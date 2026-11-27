@@ -28,7 +28,7 @@ Bedeutung wie im P&L-Visual (Vorgabe dwg CLI, `notation-2.5a`):
 | `data-len` | Länge der Achse in CSS-px für [min, max] |
 | `data-zero` | Abstand der Nulllinie vom Achsenanfang (Ende bei `data-min`) in px, = \|min\| · px |
 | `data-px` | px je Einheit wie gezeichnet (= len / (max − min)), ungerundet |
-| `data-fixed` | `1`, wenn der Maßstab festgelegt ist: Basis mit `capOverflow`, oder `fixedMax` > 0 und Domain-Ende (ohne Kopfraum) = `fixedMax` (die Daten liegen darunter); Δ mit `fixedVarMax` > 0 und Δ-Domain-Ende = ±`fixedVarMax`. Liegen die Daten über dem Wert, gilt `0` |
+| `data-fixed` | `1`, wenn der Maßstab festgelegt ist: Basis mit `capOverflow`, oder `fixedMax` > 0 und Domain-Ende (ohne Kopfraum) = `fixedMax` (die Daten liegen darunter), oder `fixedMin` < 0 und Domain-Anfang = `fixedMin`; ein Wert der Rollen `scaleMax`/`scaleVarMax` zählt wie die Zahl; Δ mit `fixedVarMax` > 0 und Δ-Domain-Ende = ±`fixedVarMax`. Liegen die Daten über dem Wert, gilt `0` |
 | `data-path` | gewählter Layout-Pfad (Liste unten) |
 | `data-cell` | Index der Small-Multiples-Kachel in der Reihenfolge der gezeichneten Kacheln (`shownGroups`, auch im Zoom auf eine Kachel), sonst leer |
 | `data-zoom` | Faktor gegenüber der Basisachse, wie im Diagramm genannt („×f“): Δ-Panel im Pfad `same` die Lupe (`data-px` = Basis-px × Lupe), Brücken-Panel, Jahressäule, Monatssäulen, Bezugskachel, Fluss und Netto; leer, wo es keine feste Beziehung gibt (Δ im Pfad `share` und `varonly`) |
@@ -83,6 +83,42 @@ integrierte Brücke, Kategorie-Brücke, GuV-Statement und Pareto kennen weder `f
 wenn das Domain-Minimum (ohne Kopfraum) = `fixedMin` ist. Ohne Wert bytegleich. 1017 resjson-Keys je Sprache. Tests c1190
 bis c1191 (Säulen mit und ohne Wert, Daten unter dem Minimum, nur positive Werte mit fixedMin und fixedMax, Balken,
 Wasserfall, Tabelle, Stapel, Serienlinien).
+
+*K1 · Datenrollen `scaleMax` und `scaleVarMax`.* Zwei optionale Measure-Rollen am Ende von `dataRoles` („Skalen-Maximum
+(Measure)“, „Abweichungs-Skalen-Maximum (Measure)“, Keys `Role_ScaleMax`, `Role_ScaleVarMax`, `RoleDesc_…`), je `max: 1`
+in den Bedingungen und als letzte `bind`-Einträge der `values`; Kategorien, Fenster (1000) und die übrigen Rollen sind
+unverändert, ohne Bindung ist die Abfrage dieselbe. `parseData` nimmt je Rolle den größten endlichen Wert aller Zeilen
+(`roleScaleMax`, `roleScaleVarMax`; ≤ 0 oder leer = keine Wirkung). `fixMax()` und `fixVarMax()` geben ihn vor
+`scale.fixedMax` bzw. `scale.fixedVarMax` zurück (Vorrang, auch wenn er kleiner ist), also wirkt die Rolle überall, wo die
+Zahl wirkt, auch als Kappung mit `capOverflow` (der Schalter erscheint im Formatbereich auch ohne Zahl, sobald die Rolle
+einen Wert hat). K3: `data-fixed=1` nach derselben Regel wie bei der Zahl (Domain-Ende = Rollenwert). Für ein
+Minimum gibt es keine Rolle (`scale.fixedMin` bleibt die Zahl).
+
+DAX-Beispiel (gleicher Maßstab für alle Visuals einer Seite, folgt den Slicern; Bezugsgröße mit `ALLSELECTED`):
+
+```DAX
+Skala Max Umsatz =
+VAR _max =
+    CALCULATE (
+        MAXX (
+            SUMMARIZE ( 'Umsatz', 'Region'[Region], 'Datum'[Monat], 'Datum'[Monat Sort] ),
+            MAX ( MAX ( [Umsatz AC], [Umsatz PY] ), [Umsatz PL] )
+        ),
+        ALLSELECTED ( 'Region'[Region] ),
+        ALLSELECTED ( 'Datum'[Monat], 'Datum'[Monat Sort] )
+    )
+RETURN
+    IF ( NOT ISBLANK ( [Umsatz AC] ), _max )
+```
+
+Hinweise: Hat die Kategorie eine Sortierspalte (`sortByColumn`), muss `ALLSELECTED` beide Spalten nennen, sonst filtert
+jede Visual-Zeile die Sortierspalte weiter und das Maximum gilt nur für die eigene Zeile. Das `IF ( NOT ISBLANK ( … ) )`
+hält die Rolle leer, wo kein Ist steht: ein Measure, das in jeder Kombination einen Wert liefert, bringt sonst leere
+Kategorien in die Abfrage (siehe DAX-Regel unter „Feld-Rollen“). Das Maximum muss über dieselbe Ebene laufen, die das
+Visual zeichnet (hier Region × Monat für Small Multiples; ohne Kacheln reicht der Monat). Tests c1195 bis c1199 (Rolle wie
+`fixedMax` bis aufs Byte, Vorrang über die Zahl, leere Rolle, größter Wert je Abfrage, `scaleVarMax`, Small Multiples,
+Kappung, Wasserfall, Tabelle). 1021 resjson-Keys je Sprache. Offen: Feld-Einführung (Startseite ohne Daten) und Hub
+nennen die beiden Rollen nicht (die Seiten blieben sonst nicht bytegleich).
 
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
@@ -889,6 +925,8 @@ Interne Rollennamen für PBIR (`projections`) — Reihenfolge egal, Semantik nic
 | `trend` | Grouping | Zeitachse je Karte: macht KPI-Karten zu Zeitreihen (`cardTrendChart`), wirkt NUR im `cards`-Modus |
 | `comments` | Measure (Text) | nummerierte Marker ①② + Fußnoten-Panel |
 | `filterInfo` | Measure (Text) | Filterkontext-Text für die Fußzeile |
+| `scaleMax` | Measure | ab 1.60: Skalen-Maximum für das ganze Visual (größter Wert der Abfrage), wirkt wie `scale.fixedMax` mit Vorrang; DAX mit `ALLSELECTED`, siehe „Neu in 1.60“ |
+| `scaleVarMax` | Measure | ab 1.60: dasselbe für die absoluten Abweichungs-Panels (wie `scale.fixedVarMax`) |
 
 **DAX-Regel (wichtigste Falle überhaupt):** Ein Measure, das für nicht
 existierende Kategorie-Kombinationen non-blank liefert (`COALESCE(x, 0)`,
@@ -1142,6 +1180,8 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | `rowType` | Grouping | Waterfall-Typ (sum/delta) | 1 | beliebig |
 | `trend` | Grouping | Trend (Zeit) | 1 | beliebig |
 | `fcFlag` | Grouping | Forecast-Flag (0=Ist · 1=FC · 2=vorläufig) | 1 | beliebig |
+| `scaleMax` | Measure | Skalen-Maximum (Measure) | 1 | numeric / integer |
+| `scaleVarMax` | Measure | Abweichungs-Skalen-Maximum (Measure) | 1 | numeric / integer |
 
 ### Objekt `chart` (Karte „Chart“)
 

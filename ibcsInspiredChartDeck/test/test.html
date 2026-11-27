@@ -12449,6 +12449,66 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   }
 }
 // ---- CK160-K2-END
+// ---- CK160-K1-START
+// 1.60 (K1): data roles scaleMax / scaleVarMax (one value per query, wins over the pane number)
+{
+  const { marks, mk, A, consistent, hasLen, desc } = window.__k3;
+  const ac6 = [820, 771, 900, 955, 1020, 980], py6 = [760, 800, 850, 900, 940, 1010];
+  const m6 = months.slice(0, 6);
+  const rep = (v, n) => Array.from({ length: n || 6 }, () => v);
+  const dvR = (objs, extra) => dataView(m6, [col("actual", ac6, "#,0"), col("previousYear", py6, "#,0")].concat(extra || []), objs || {});
+  // ---- c1195 · scaleMax 2000 like fixedMax 2000 (c1160f): same drawing, fixed
+  addStage("c1195", "CK160 · K1 · Rolle scaleMax = 2000 · wie fixedMax 2000 (c1160f)", 960, 420);
+  {
+    runCap("c1195", dvR({}, [col("scaleMax", rep(2000))]), 960, 420);
+    const b = mk("c1195", { axis: "base" })[0], f = mk("c1160f", { axis: "base" })[0];
+    const svgOf = id => document.querySelector(`#${id} svg`).outerHTML.replace(/icd-(hatch-good|hatch-bad|hatch|prelim|mxclip|scclip)-\d+(-\d+)?/g, "icd-$1-N");
+    check(b && b.getAttribute("data-fixed") === "1" && Math.abs(A(b, "max") - 2040) < 1e-6 && svgOf("c1195") === svgOf("c1160f"),
+      `c1195: ${desc(b)} · SVG wie fixedMax ${svgOf("c1195") === svgOf("c1160f")}`);
+  }
+  // ---- c1196 · the role wins over the pane number (smaller and larger); blank role → pane number
+  addStage("c1196", "CK160 · K1 · scaleMax 1500 schlägt fixedMax 3000", 960, 420);
+  addStage("c1196b", "CK160 · K1 · scaleMax leer → fixedMax 3000 gilt", 960, 420);
+  addStage("c1196m", "CK160 · K1 · scaleMax unterschiedlich je Zeile → größter Wert (1800)", 960, 420);
+  {
+    runCap("c1196", dvR({ scale: { fixedMax: 3000 } }, [col("scaleMax", rep(1500))]), 960, 420);
+    runCap("c1196b", dvR({ scale: { fixedMax: 3000 } }, [col("scaleMax", rep(null))]), 960, 420);
+    runCap("c1196m", dvR({}, [col("scaleMax", [1200, null, 1800, 1500, 900, null])]), 960, 420);
+    const b = mk("c1196", { axis: "base" })[0], c = mk("c1196b", { axis: "base" })[0], m = mk("c1196m", { axis: "base" })[0];
+    check(b && Math.abs(A(b, "max") - 1530) < 1e-6 && c && Math.abs(A(c, "max") - 3060) < 1e-6 && m && Math.abs(A(m, "max") - 1836) < 1e-6
+      && m.getAttribute("data-fixed") === "1", `c1196: ${desc(b)} · leer ${desc(c)} · Zeilen ${desc(m)}`);
+  }
+  // ---- c1197 · scaleVarMax like fixedVarMax
+  addStage("c1197", "CK160 · K1 · Rolle scaleVarMax = 400 · wie fixedVarMax (c1160v)", 960, 420);
+  {
+    runCap("c1197", dvR({ scale: { fixedVarMax: 100 } }, [col("scaleVarMax", rep(400))]), 960, 420);
+    const v = mk("c1197", { axis: "var" })[0], r = mk("c1160v", { axis: "var" })[0];
+    check(v && r && v.getAttribute("data-fixed") === "1" && A(v, "min") === A(r, "min") && A(v, "max") === A(r, "max") && A(v, "px") === A(r, "px"),
+      `c1197: ${desc(v)} · Referenz ${desc(r)}`);
+  }
+  // ---- c1198 · small multiples: one role value for all tiles; with capOverflow the role is the cap
+  addStage("c1198", "CK160 · K1 · Small Multiples mit scaleMax 2500 · alle Kacheln gleich, fixed", 960, 560);
+  addStage("c1198c", "CK160 · K1 · scaleMax 1000 + capOverflow · Kappung an der Rolle", 960, 420);
+  {
+    runCap("c1198", dataView(smCats, [col("actual", smAc), col("plan", smPl), col("scaleMax", smCats.map(() => 2500))], {}, smMult), 960, 560);
+    const bs = mk("c1198", { axis: "base" });
+    check(bs.length === 4 && bs.every(m => Math.abs(A(m, "max") - 2550) < 1e-6 && m.getAttribute("data-fixed") === "1"), `c1198: ${bs.map(desc).join(" · ")}`);
+    runCap("c1198c", dvR({ scale: { capOverflow: true } }, [col("scaleMax", rep(1000))]), 960, 420);
+    const c = mk("c1198c", { axis: "base" })[0];
+    check(c && c.getAttribute("data-cap") === "1" && Math.abs(A(c, "max") - 1020) < 1e-6, `c1198c: ${desc(c)}`);
+  }
+  // ---- c1199 · waterfall and table follow the role like fixedMax
+  addStage("c1199", "CK160 · K1 · Wasserfall mit scaleMax 12000", 960, 420);
+  addStage("c1199t", "CK160 · K1 · Tabelle mit scaleMax 12000", 1200, 420);
+  {
+    runCap("c1199", dataView(pnlCats, [col("actual", pnlVals, "#,0"), col("scaleMax", rep(12000, 7))], { chart: { orientation: "waterfall", showTotal: false } }, null, pnlTypes), 960, 420);
+    runCap("c1199t", dataView(tabRows, [col("actual", tabAc, "#,0"), col("previousYear", tabPy, "#,0"), col("scaleMax", rep(12000, 7))], { chart: { orientation: "table" } }, null, tabTypes), 1200, 420);
+    const w = mk("c1199", { axis: "base" })[0], t = mk("c1199t", { axis: "base" })[0];
+    check(w && w.getAttribute("data-fixed") === "1" && A(w, "max") > 12000 && t && A(t, "max") === 12000 && t.getAttribute("data-fixed") === "1",
+      `c1199: ${desc(w)} · ${desc(t)}`);
+  }
+}
+// ---- CK160-K1-END
 </script>
 </body>
 </html>

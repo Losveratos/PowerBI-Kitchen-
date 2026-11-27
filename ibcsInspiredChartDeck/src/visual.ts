@@ -1742,6 +1742,10 @@ export class Visual implements IVisual {
     private tableColWidthsDragging = false;
     /** bound Filter-Info text measure (filter context for the filter footer) */
     private filterInfo: string | null = null;
+    /** 1.60 (K1): value of the roles scaleMax / scaleVarMax (largest value of the query,
+     *  null = not bound or no positive value); they win over scale.fixedMax / fixedVarMax */
+    private roleScaleMax: number | null = null;
+    private roleScaleVarMax: number | null = null;
     /** table header sort, e.g. "dabs_desc" ("" = data order), persisted */
     private tableSort = "";
     private pendingTableSort: string | null = null;
@@ -2776,7 +2780,8 @@ export class Visual implements IVisual {
         fs.chartCard.scatterQuadLabelBR.visible = isScatter && quadOn;
         fs.scaleCard.refLineLabel.visible = String(fs.scaleCard.refLine.value || "").trim() !== "";
         // 1.56 review (M4): the stacked area ignores the cap, so the switch is hidden there
-        fs.scaleCard.capOverflow.visible = (fs.scaleCard.fixedMax.value ?? 0) > 0 && orient !== "stockflow" && !isArea;
+        fs.scaleCard.capOverflow.visible = ((fs.scaleCard.fixedMax.value ?? 0) > 0 || this.roleScaleMax != null)
+            && orient !== "stockflow" && !isArea;
         fs.scaleCard.fixedVarMax.visible = fs.chartCard.showAbsoluteVariance.value && orient !== "stockflow" && !seriesLineOn;
         // comments card stays visible without a comment measure — the in-chart
         // capture mode works on any category
@@ -2981,6 +2986,7 @@ export class Visual implements IVisual {
         // the card itself, so a swapped measure must not leave the old name standing
         this.measureName = undefined;
         this.filterInfo = null;
+        this.roleScaleMax = this.roleScaleVarMax = null;
         this.xName = this.xFormat = this.sizeName = this.sizeFormat = undefined;
         this.xPrevName = undefined;
         this.sizePrevName = undefined;
@@ -3031,6 +3037,15 @@ export class Visual implements IVisual {
             if (roles["comments"]) {
                 comments = col.values.map(v =>
                     v != null && String(v).trim() !== "" ? String(v) : null);
+            }
+            // 1.60 (K1): one scale value per query (the largest one over the rows; a measure
+            // with ALLSELECTED repeats it in every row) — like fixedMax / fixedVarMax
+            if (roles["scaleMax"] || roles["scaleVarMax"]) {
+                const nums = col.values.filter((x): x is number => typeof x === "number" && isFinite(x));
+                const mx = nums.length > 0 ? Math.max(...nums) : null;
+                const v = mx != null && mx > 0 ? mx : null;
+                if (roles["scaleMax"]) { this.roleScaleMax = v; }
+                if (roles["scaleVarMax"]) { this.roleScaleVarMax = v; }
             }
             if (roles["filterInfo"]) {
                 // scalar text measure — same value in every row, take the first set one
@@ -3397,7 +3412,15 @@ export class Visual implements IVisual {
 
     /** effective fixed maximum of the value axis (scale.fixedMax), 0 = automatic */
     private fixMax(): number {
+        // 1.60 (K1): a bound scaleMax measure wins over the pane number
+        if (this.roleScaleMax != null) { return this.roleScaleMax; }
         return this.formattingSettings.scaleCard.fixedMax.value ?? 0;
+    }
+
+    /** effective fixed maximum of the absolute Δ panels (scaleVarMax role, else scale.fixedVarMax) */
+    private fixVarMax(): number {
+        if (this.roleScaleVarMax != null) { return this.roleScaleVarMax; }
+        return this.formattingSettings.scaleCard.fixedVarMax.value ?? 0;
     }
 
     /** 1.60 (K2): effective fixed minimum (scale.fixedMin, only below zero), 0 = automatic */
@@ -6756,9 +6779,8 @@ export class Visual implements IVisual {
 
     /** 1.60 (K3): does a fixed maximum / minimum (or the cap) decide this domain? */
     private scaleFixed(axis: "base" | "var", dom: [number, number], capped = false): boolean {
-        const sc = this.formattingSettings.scaleCard;
         if (axis === "var") {
-            const fv = sc.fixedVarMax.value ?? 0;
+            const fv = this.fixVarMax();
             return fv > 0 && (dom[1] === fv || dom[0] === -fv);
         }
         if (capped) { return true; }
@@ -7639,7 +7661,7 @@ export class Visual implements IVisual {
         // to fixedMin (smaller data still extend it); the Δ panels stay symmetric
         const fixedMin = this.fixMin();
         if (fixedMin < 0) { domains.main = [Math.min(domains.main[0], fixedMin), domains.main[1]]; }
-        const fixedVarMax = s.scaleCard.fixedVarMax.value ?? 0;
+        const fixedVarMax = this.fixVarMax();
         if (fixedVarMax > 0) {
             domains.abs = [
                 Math.min(domains.abs[0], -fixedVarMax),

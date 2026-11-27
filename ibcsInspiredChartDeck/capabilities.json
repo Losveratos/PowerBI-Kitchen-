@@ -180,6 +180,24 @@
             "displayNameKey": "Role_FcFlag",
             "name": "fcFlag",
             "kind": "Grouping"
+        },
+        {
+            "displayName": "Scale maximum (measure)",
+            "description": "Optional: one value for the whole visual (the largest value of the query is used), e.g. the largest value of all visuals on the page via ALLSELECTED. Acts like Scale minimum maximum and wins over that number; the scale then follows the slicers.",
+            "descriptionKey": "RoleDesc_ScaleMax",
+            "displayNameKey": "Role_ScaleMax",
+            "name": "scaleMax",
+            "kind": "Measure",
+            "requiredTypes": [ { "numeric": true }, { "integer": true } ]
+        },
+        {
+            "displayName": "Variance scale maximum (measure)",
+            "description": "Optional: like Scale maximum, for the absolute variance panels; acts like Variance minimum maximum and wins over that number.",
+            "descriptionKey": "RoleDesc_ScaleVarMax",
+            "displayNameKey": "Role_ScaleVarMax",
+            "name": "scaleVarMax",
+            "kind": "Measure",
+            "requiredTypes": [ { "numeric": true }, { "integer": true } ]
         }
     ],
     "objects": {
@@ -918,7 +936,9 @@
                     "benchmark": { "max": 1 },
                     "comments": { "max": 1 },
                     "filterInfo": { "max": 1 },
-                    "colgroup": { "max": 2 }
+                    "colgroup": { "max": 2 },
+                    "scaleMax": { "max": 1 },
+                    "scaleVarMax": { "max": 1 }
                 }
             ],
             "categorical": {
@@ -949,7 +969,9 @@
                         { "bind": { "to": "bubbleSizePrevious" } },
                         { "bind": { "to": "bubbleShare" } },
                         { "bind": { "to": "comments" } },
-                        { "bind": { "to": "filterInfo" } }
+                        { "bind": { "to": "filterInfo" } },
+                        { "bind": { "to": "scaleMax" } },
+                        { "bind": { "to": "scaleVarMax" } }
                     ]
                 }
             }

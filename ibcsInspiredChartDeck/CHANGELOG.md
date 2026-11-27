@@ -16,6 +16,11 @@
   denselben Maßstab haben. Wirkt in Säulen, Balken, Linie, Wasserfall, Tabelle, Stapel, gestapelter Fläche, Serienlinien,
   Bestand & Fluss und Dumbbell mit gemeinsamer Skala; Abweichungs-Panels bleiben symmetrisch. Standard 0 = automatisch,
   bestehende Berichte zeichnen unverändert.
+- **Neue Datenrollen „Skalen-Maximum (Measure)“ und „Abweichungs-Skalen-Maximum (Measure)“ (`scaleMax`,
+  `scaleVarMax`, K1).** Ein Measure, etwa der größte Wert aller Visuals einer Seite über `ALLSELECTED`, legt das
+  Skalen-Mindest-Maximum bzw. das Abweichungs-Mindest-Maximum fest und hat Vorrang vor der Zahl im Formatbereich; so
+  folgt der gemeinsame Maßstab den Slicern. Es gilt der größte Wert der Abfrage. Ohne gebundenes Feld bleibt alles wie
+  bisher (gleiche Abfrage, gleiche Zeichnung).
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 
