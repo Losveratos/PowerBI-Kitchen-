@@ -13,6 +13,9 @@
 //   path, bubbles         scatter time path (07E), bubbles with share (10E France, C24)
 //   bubblesMult (1.57)    bubble tiles Germany + France (10E, C24): small multiples
 //                         without zoom button ⤢, titles only (B25)
+//   ELLIPSE_CASES (1.59)  emphasis ellipses on single numbers (chart.highlightTarget,
+//                         addresses Σ and Tile|Category): export and interactive render
+//                         ring the same numbers (parity), the export writes nothing
 //
 // Sizes: A4-quer full page 1100×620 · half page 540×620 · PowerPoint 16:9 960×540.
 // Presets: every sheet × size with HD (compact, default) and Full HD; UHD once.
@@ -237,6 +240,63 @@ function pageLib() {
                     }, preset), [["series", "Branche", C], ["multiples", "Land", M]]);
             }
         }
+    };
+
+    // ---- 1.59: ellipse on single numbers — the export (static render) rings the same
+    // numbers as the interactive visual
+    const usSt = ["California", "Ohio", "New York", "Texas", "Virginia", "Missouri", "Kansas"];
+    const usAc = [188, 131, 211, 197, 69, 59, 45], usPl = [154, 100, 201, 201, 166, 88, 43];
+    const ch3 = ["Direct", "Retail", "Wholesale"];
+    const r02 = [["Switzerland", 172, 136, 188], ["Germany", 160, 135, 142], ["Austria", 102, 188, 125], ["France", 178, 88, 78], ["Spain", 83, 83, 58]];
+    const sC = [], sS = [], sV = [];
+    r02.forEach(rw => ch3.forEach((c, j) => { sC.push(rw[0]); sS.push(c); sV.push(rw[j + 1]); }));
+    const smR = ["Nord", "Süd", "West", "Ost"], mC = [], mM = [], mA = [], mP = [];
+    smR.forEach((r, ri) => mon12.forEach((m, mi) => {
+        mC.push(m); mM.push(r);
+        mA.push(Math.round([1200, 900, 600, 300][ri] * (1 + 0.04 * Math.sin(mi / 2) + mi * 0.01)));
+        mP.push(Math.round([1200, 900, 600, 300][ri] * (1 + 0.03 * Math.cos(mi / 2) + mi * 0.012)));
+    }));
+    window.ELLIPSE_CASES = {
+        // C14 (04A): ΔPL of two rows
+        table: () => dv("Land", usSt, [col("actual", usAc, "#,0", "Umsatz AC"), col("plan", usPl, "#,0", "Umsatz PL")],
+            { chart: { template: "C14", highlight: "California, Texas", highlightStyle: "ellipse" } }),
+        // 02B: Σ row of stacked bars, value only (the grand total)
+        stack: () => dv("Land", sC, [col("actual", sV, "#,0", "Umsatz")],
+            { chart: { orientation: "bars", sortMode: "ac", stackTotalRow: true, stackTotalLabel: "World", highlight: "Σ",
+                highlightStyle: "ellipse", highlightTarget: "value" } }, [["series", "Kanal", sS]]),
+        // C19 (03B): the year Δ via Σ
+        year: () => dv("Monat", mon12, [col("actual", acY, "#,0", "Umsatz AC"), col("plan", plY, "#,0", "Umsatz PL")],
+            { chart: { template: "C19", highlight: "Σ", highlightStyle: "ellipse", highlightTarget: "delta" } }),
+        // small multiples: one tile only
+        tile: () => dv("Monat", mC, [col("actual", mA, "#,0", "Umsatz AC"), col("plan", mP, "#,0", "Umsatz PL")],
+            { chart: { highlight: "Süd|Jun", highlightStyle: "ellipse" } }, [["multiples", "Region", mM]])
+    };
+    // renders one case; returns the ellipses as "target|address|ringed text" plus the host log
+    window.renderEllipse = function (id, key, interactive, w, h) {
+        const wrap = document.createElement("div");
+        wrap.className = "case";
+        const st = document.createElement("div");
+        st.className = "stage";
+        st.id = id;
+        st.style.width = w + "px";
+        st.style.height = h + "px";
+        wrap.append(st);
+        document.body.appendChild(wrap);
+        const log = { started: 0, finished: 0, failed: 0, errors: [], persist: [], drill: [], select: 0, launch: 0 };
+        const host = window.makeExportHost(log);
+        if (interactive) { host.hostCapabilities = { allowInteractions: true }; }
+        const v = new Visual({ element: st, host });
+        v.update({ viewport: { width: w, height: h }, dataViews: [window.ELLIPSE_CASES[key]()], viewMode: interactive ? 1 : 0, type: 2 });
+        const texts = [...st.querySelectorAll("text")];
+        const ells = [...st.querySelectorAll('[data-icd="emph-ellipse"]')].map(e => {
+            const cx = +e.getAttribute("cx"), rx = +e.getAttribute("rx");
+            const t = texts.find(x => { const b = x.getBBox(); return Math.abs(b.x + b.width / 2 - cx) < 0.05 && Math.abs(b.width / 2 + 5 - rx) < 0.05; });
+            // the Σ row rings the number inside "= 3.733": match by the ellipse's left edge
+            const inner = t ? t.textContent : (texts.find(x => { const b = x.getBBox(); return cx > b.x && cx < b.x + b.width
+                && Math.abs(b.y + b.height / 2 - +e.getAttribute("cy")) < 2; }) || { textContent: "?" }).textContent;
+            return `${e.getAttribute("data-target")}|${e.getAttribute("data-addr") || ""}|${inner}`;
+        }).sort();
+        return { ells, persist: log.persist.length, failed: log.failed };
     };
 
     // ---- render one export tile
@@ -496,6 +556,22 @@ function pageLib() {
         const c0 = fontMed[`${sheet}|a4|compact`], p0 = fontMed[`${sheet}|a4|presentation`];
         measure(`${sheet} a4: Median-Schrift UHD ${p0} (×${(p0 / c0).toFixed(2)})`);
         check(p0 / c0 >= 1.8 && p0 / c0 <= 2.2, `(e) ${sheet} 1100×620: UHD ≈ ×2 HD`, `×${(p0 / c0).toFixed(2)}`);
+    }
+    // 1.59: ellipse parity export vs. interactive (same numbers ringed, export writes nothing)
+    if (!only.length || only.includes("ellipse")) {
+        const ellWant = { table: 2, stack: 1, year: 1, tile: 3 };
+        for (const key of await page.evaluate(() => Object.keys(window.ELLIPSE_CASES))) {
+            for (const size of [SIZES[0], SIZES[2]]) {
+                const ex = await page.evaluate(([k, w, h]) => window.renderEllipse(`ell-${k}-${w}-x`, k, false, w, h), [key, size.w, size.h]);
+                const ia = await page.evaluate(([k, w, h]) => window.renderEllipse(`ell-${k}-${w}-i`, k, true, w, h), [key, size.w, size.h]);
+                const tag = `Ellipse ${key} ${size.w}×${size.h}`;
+                check(ex.ells.length === ellWant[key] && ex.ells.every(x => !/\|\?$/.test(x)),
+                    `${tag}: Export umkreist ${ellWant[key]} Zahl(en)`, ex.ells.join("; "));
+                check(JSON.stringify(ex.ells) === JSON.stringify(ia.ells), `${tag}: Export gleich interaktiv`,
+                    `Export ${ex.ells.join("; ")} · interaktiv ${ia.ells.join("; ")}`);
+                check(ex.persist === 0 && ex.failed === 0, `${tag}: Export schreibt nichts, kein Fehler`);
+            }
+        }
     }
     await browser.close();
     console.log(oks + " checks ok, " + fails.length + " FAIL, " + errors + " errors");

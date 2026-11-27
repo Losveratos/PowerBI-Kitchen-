@@ -11497,6 +11497,398 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   }
 }
 // ---- KPI58-END
+// ======================================================================
+// 1.59 · Ellipse an Einzelelementen: chart.highlightTarget (all | value | delta |
+// deltaPct) und Adressen in chart.highlight („Dez@Software“, „Süd|Jun“, „Σ“,
+// „Strahl:0,70“). Neue Ellipsen tragen data-target (und data-addr bei Adressen);
+// jede Ellipse muss genau um die gemeinte Zahl liegen (Bounding-Box der Zahl)
+// ======================================================================
+// ---- CK159-START
+{
+  const eQ = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const ells = id => eQ(id, '[data-icd="emph-ellipse"]');
+  const eSvg = id => [...document.querySelectorAll(`#${id} svg`)].map(x => x.outerHTML).join("\n")
+    .replace(/(icd-(?:hatch-good|hatch-bad|hatch|prelim|mxclip|scclip))-\d+(?:-\d+)?/g, "$1-N");
+  const subBox = (t, sub) => {
+    const r0 = t.getExtentOfChar(sub[0]), r1 = t.getExtentOfChar(sub[0] + sub[1] - 1);
+    const x0 = Math.min(r0.x, r1.x), x1 = Math.max(r0.x + r0.width, r1.x + r1.width);
+    const y0 = Math.min(r0.y, r1.y), y1 = Math.max(r0.y + r0.height, r1.y + r1.height);
+    return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
+  };
+  // ellipse around box b: center on the box center, radii box/2 + 5 and + 3 (as drawEmphEllipses)
+  const fitsE = (e, b) => Math.abs(+e.getAttribute("cx") - (b.x + b.width / 2)) < 0.05
+    && Math.abs(+e.getAttribute("cy") - (b.y + b.height / 2)) < 0.05
+    && Math.abs(+e.getAttribute("rx") - (b.width / 2 + 5)) < 0.05 && Math.abs(+e.getAttribute("ry") - (b.height / 2 + 3)) < 0.05;
+  // every ellipse with the one text it rings (null = around nothing known)
+  const ringed = id => ells(id).map(e => {
+    const t = eQ(id, "text").find(x => { try { return fitsE(e, x.getBBox()); } catch { return false; } });
+    return { e, t: t || null, txt: t ? t.textContent : null, tgt: e.getAttribute("data-target"), addr: e.getAttribute("data-addr") };
+  });
+  const roles = (r, t) => t ? (r.v.emphTags.get(t) || []).map(x => x.role + (x.seg ? "/seg" : "")) : [];
+  const rowOf = (id, name) => eQ(id, "g.icd-cat").find(g => [...g.querySelectorAll("text")].some(t => t.textContent === name));
+  const tblC = tpl => ({ chart: { template: tpl, highlightStyle: "ellipse", highlight: "" } });
+
+  // ---- c1123 · Tabelle C14 (Blatt 04A): nur ΔPL der hervorgehobenen Zeilen
+  addStage("c1123", "CK159 · Tabelle C14 (04A) · California, Texas hervorgehoben · Ellipse nur um ΔPL (Vorlage setzt highlightTarget=delta)", 1280, 620);
+  {
+    const o = tblC("C14"); o.chart.highlight = "California, Texas";
+    const r = runCap("c1123", usDv(o), 1280, 620);
+    const rg = ringed("c1123");
+    check(rg.length === 2 && rg.every(x => x.tgt === "delta" && x.t && roles(r, x.t).includes("delta")),
+      `c1123: zwei Ellipsen um ΔPL (${rg.map(x => x.txt + " " + x.tgt).join(", ")})`);
+    const ca = rowOf("c1123", "California"), tx = rowOf("c1123", "Texas");
+    check(!!ca && !!tx && rg.some(x => ca.contains(x.e) && /^\+34$/.test(x.txt)) && rg.some(x => tx.contains(x.e) && /^[−-]4$/.test(x.txt)),
+      `c1123: California +34 und Texas −4 umkreist (${rg.map(x => x.txt).join(", ")})`);
+  }
+  // ---- c1124 · Tabelle C15 (Blatt 04B): nur ΔPL % zweier Zeilen
+  addStage("c1124", "CK159 · Tabelle C15 (04B) · Virginia, Missouri · Ellipse nur um ΔPL % (Pin-Beschriftung)", 1280, 620);
+  {
+    const o = tblC("C15"); o.chart.highlight = "Virginia, Missouri";
+    const r = runCap("c1124", usDv(o), 1280, 620);
+    const rg = ringed("c1124");
+    const va = rowOf("c1124", "Virginia"), mo = rowOf("c1124", "Missouri");
+    check(rg.length === 2 && rg.every(x => x.tgt === "deltaPct" && roles(r, x.t).includes("deltaPct") && /%$/.test(x.txt || ""))
+      && rg.some(x => va && va.contains(x.e) && /^[−-]58/.test(x.txt)) && rg.some(x => mo && mo.contains(x.e) && /^[−-]33/.test(x.txt)),
+      `c1124: Δ % von Virginia und Missouri (${rg.map(x => x.txt).join(", ")})`);
+  }
+  // ---- c1125 · Tabelle C16 (Blatt 04C): nur AC der drei größten
+  addStage("c1125", "CK159 · Tabelle C16 (04C) · New York, Texas, California · Ellipse nur um AC", 1280, 620);
+  {
+    const o = tblC("C16"); o.chart.highlight = "New York, Texas, California";
+    const r = runCap("c1125", usDv(o), 1280, 620);
+    const rg = ringed("c1125");
+    check(rg.length === 3 && rg.every(x => x.tgt === "value" && roles(r, x.t).includes("value"))
+      && ["211", "197", "188"].every(v => rg.some(x => x.txt === v)), `c1125: AC 211, 197, 188 (${rg.map(x => x.txt).join(", ")})`);
+  }
+  // ---- c1126 · Säulen gestapelt: Stapelsumme über der Säule (01B/01C)
+  const segM = ["Jul", "Aug", "Sep", "Okt", "Nov", "Dez"], segS = ["Hardware", "Software", "Service"];
+  const segDv = chart => {
+    const C = [], S = [], V = [];
+    segM.forEach((m, mi) => segS.forEach((s, si) => { C.push(m); S.push(s); V.push((60 + 8 * mi) * (3 - si) + 10 * si); }));
+    return { metadata: { columns: [], objects: { chart: Object.assign({ orientation: "columns" }, chart) } }, categorical: {
+      categories: [{ source: { displayName: "Monat", roles: { category: true } }, values: C },
+        { source: { displayName: "Sparte", roles: { series: true } }, values: S }],
+      values: [col("actual", V, "#,0")] } };
+  };
+  addStage("c1126", "CK159 · Stapel-Säulen · Nov hervorgehoben · highlightTarget=value: Ellipse nur um die Stapelsumme", 960, 460);
+  {
+    const r = runCap("c1126", segDv({ highlight: "Nov", highlightStyle: "ellipse", highlightTarget: "value" }), 960, 460);
+    const rg = ringed("c1126");
+    const sum = (60 + 32) * 3 + (60 + 32) * 2 + 10 + (60 + 32) + 20;
+    check(rg.length === 1 && rg[0].tgt === "value" && rg[0].txt === sum.toLocaleString("de-DE") && roles(r, rg[0].t).join() === "value",
+      `c1126: eine Ellipse um die Summe ${sum} (${rg.map(x => x.txt).join(", ")})`);
+    // the same with all numbers: the segments as up to 1.58, no data-target
+    addStage("c1126b", "CK159 · Zwilling mit „Alle Zahlen“: Segmentwerte wie 1.58, ohne data-target", 960, 460);
+    runCap("c1126b", segDv({ highlight: "Nov", highlightStyle: "ellipse" }), 960, 460);
+    check(ells("c1126b").length === 3 && ells("c1126b").every(e => !e.hasAttribute("data-target")), `c1126b: drei Segment-Ellipsen ohne data-target (${ells("c1126b").length})`);
+  }
+  // ---- c1127 · Segment-Adresse Dez@Software (01C bis 01E)
+  addStage("c1127", "CK159 · Stapel-Säulen · Adresse „Dez@Software“: nur das Segment Software im Dez", 960, 460);
+  {
+    const r = runCap("c1127", segDv({ highlight: "Dez@Software", highlightStyle: "ellipse" }), 960, 460);
+    const rg = ringed("c1127");
+    const v = (60 + 40) * 2 + 10;
+    check(rg.length === 1 && rg[0].addr === "seg" && rg[0].tgt === "all" && rg[0].txt === String(v) && roles(r, rg[0].t).join() === "value/seg",
+      `c1127: Software Dez ${v} umkreist (${rg.map(x => x.txt + " " + x.addr).join(", ")})`);
+    addStage("c1127b", "CK159 · „Dez@Software“ mit highlightTarget=delta: kein Ziel, keine Ellipse", 960, 460);
+    runCap("c1127b", segDv({ highlight: "Dez@Software", highlightStyle: "ellipse", highlightTarget: "delta" }), 960, 460);
+    check(ells("c1127b").length === 0, "c1127b: keine Ellipse (Segment hat kein Δ)");
+    // bars: the segment address on stacked bars, sheet 02B style
+    addStage("c1127c", "CK159 · Stapel-Balken · „Okt@Hardware“", 960, 460);
+    const r2 = runCap("c1127c", segDv({ orientation: "bars", highlight: "Okt@Hardware", highlightStyle: "ellipse" }), 960, 460);
+    const rg2 = ringed("c1127c");
+    check(rg2.length === 1 && rg2[0].txt === String((60 + 24) * 3) && roles(r2, rg2[0].t).join() === "value/seg", `c1127c: Hardware Okt (${rg2.map(x => x.txt).join()})`);
+  }
+  // ---- c1128 · Jahressäule Σ + delta (C19, Blatt 03B)
+  const c19Dv = chart => dataView(months, [col("actual", ac, "#,0 €"), col("forecast", fc, "#,0 €"), col("plan", pl, "#,0 €")],
+    { chart: Object.assign({ template: "C19" }, chart) });
+  addStage("c1128", "CK159 · C19 (03B) · „Σ“ mit highlightTarget=delta: Ellipse um das Jahres-Δ", 1100, 560);
+  {
+    const r = runCap("c1128", c19Dv({ highlight: "Σ", highlightStyle: "ellipse", highlightTarget: "delta" }), 1100, 560);
+    const rg = ringed("c1128");
+    const yc = eQ("c1128", '[data-icd="year-column"]')[0];
+    check(rg.length === 1 && rg[0].addr === "sum" && rg[0].tgt === "delta" && yc && yc.contains(rg[0].e) && roles(r, rg[0].t).join() === "delta",
+      `c1128: Jahres-Δ in der Jahressäule umkreist (${rg.map(x => x.txt).join()})`);
+    addStage("c1128b", "CK159 · C19 · „Σ“ mit „Alle Zahlen“: Wert, Jahres-Δ und Jahres-Δ % der Jahressäule", 1100, 560);
+    const r2 = runCap("c1128b", c19Dv({ highlight: "Σ", highlightStyle: "ellipse" }), 1100, 560);
+    const rg2 = ringed("c1128b");
+    const rs = rg2.map(x => roles(r2, x.t).join()).sort().join(",");
+    check(rg2.length === 3 && rs === "delta,deltaPct,value" && rg2.every(x => yc && eQ("c1128b", '[data-icd="year-column"]')[0].contains(x.e)),
+      `c1128b: drei Zahlen der Jahressäule (${rg2.map(x => x.txt).join(", ")})`);
+    addStage("c1128c", "CK159 · C19 · Jul mit highlightTarget=deltaPct: nur der Pin von Jul", 1100, 560);
+    const r3 = runCap("c1128c", c19Dv({ highlight: "Jul", highlightStyle: "ellipse", highlightTarget: "deltaPct" }), 1100, 560);
+    const rg3 = ringed("c1128c");
+    check(rg3.length === 1 && rg3[0].tgt === "deltaPct" && roles(r3, rg3[0].t).join() === "deltaPct", `c1128c: Pin-Label Jul (${rg3.map(x => x.txt).join()})`);
+    addStage("c1128d", "CK159 · C19 · Jul mit highlightTarget=value: nur das Wertlabel von Jul", 1100, 560);
+    const r4 = runCap("c1128d", c19Dv({ highlight: "Jul", highlightStyle: "ellipse", highlightTarget: "value" }), 1100, 560);
+    const rg4 = ringed("c1128d");
+    check(rg4.length === 1 && roles(r4, rg4[0].t).join() === "value", `c1128d: Wertlabel Jul (${rg4.map(x => x.txt).join()})`);
+  }
+  // ---- c1129 · Integrierte Brücke Σ + deltaPct (C05, Blatt 05X)
+  const c05Dv = chart => dataView(iwCats, [col("actual", iwAc), col("previousYear", iwPy), col("forecast", iwFc)],
+    { chart: Object.assign({ template: "C05" }, chart) });
+  addStage("c1129", "CK159 · C05 (05X) · „Σ“ mit highlightTarget=deltaPct: Ellipse um den Jahrespin", 1120, 620);
+  {
+    const r = runCap("c1129", c05Dv({ highlight: "Σ", highlightStyle: "ellipse", highlightTarget: "deltaPct" }), 1120, 620);
+    const rg = ringed("c1129");
+    const ySum = iwPy.reduce((a, v) => a + v, 0), vSum = iwAc.concat(iwFc).reduce((a, v) => a + (v || 0), 0);
+    const pct = (vSum - ySum) / ySum * 100;
+    check(rg.length === 1 && rg[0].addr === "sum" && roles(r, rg[0].t).join() === "deltaPct" && rg[0].txt.replace(/\s/g, "").startsWith(pct >= 0 ? "+" : "−"),
+      `c1129: Jahres-Δ % ${pct.toFixed(1)} (${rg.map(x => x.txt).join()})`);
+    addStage("c1129b", "CK159 · C05 · „Σ“ mit highlightTarget=delta: das Netto-Callout", 1120, 620);
+    const r2 = runCap("c1129b", c05Dv({ highlight: "Σ", highlightStyle: "ellipse", highlightTarget: "delta" }), 1120, 620);
+    const rg2 = ringed("c1129b");
+    check(rg2.length === 1 && roles(r2, rg2[0].t).join() === "delta" && /^[−+]\d/.test(rg2[0].txt)
+      && rg2[0].t.previousElementSibling && rg2[0].t.previousElementSibling.hasAttribute("rx"), `c1129b: Netto-Callout ${rg2.map(x => x.txt).join()}`);
+    addStage("c1129c", "CK159 · C05 · „Σ“ mit „Alle Zahlen“: Jahressumme, Netto und Jahrespin", 1120, 620);
+    runCap("c1129c", c05Dv({ highlight: "Σ", highlightStyle: "ellipse" }), 1120, 620);
+    check(ringed("c1129c").length === 3 && ringed("c1129c").every(x => x.t), `c1129c: drei Ellipsen (${ringed("c1129c").map(x => x.txt).join(", ")})`);
+    addStage("c1129d", "CK159 · C05 · Monat Jul mit highlightTarget=deltaPct: der Monatspin steht außerhalb der Gruppe und wird umkreist", 1120, 620);
+    const r4 = runCap("c1129d", c05Dv({ highlight: "Jul", highlightStyle: "ellipse", highlightTarget: "deltaPct" }), 1120, 620);
+    const rg4 = ringed("c1129d");
+    check(rg4.length === 1 && roles(r4, rg4[0].t).join() === "deltaPct", `c1129d: Pin Jul (${rg4.map(x => x.txt).join()})`);
+  }
+  // ---- c1130 · Kumulierte Linie (C21, Blatt 07C): Abstandsmarker der Kategorie
+  const b7M = ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+  const b7Dv = chart => dataView(b7M, [col("actual", [145,155,178,189,156,165,176,168,null,null,null,null], "#,0"),
+    col("forecast", [null,null,null,null,null,null,null,null,212,188,189,156], "#,0"), col("plan", [170,215,217,217,171,169,176,189,143,127,108,88], "#,0"),
+    col("previousYear", [119,140,148,150,154,160,166,170,186,190,188,189], "#,0")], { chart: Object.assign({ template: "C21" }, chart) });
+  addStage("c1130", "CK159 · C21 (07C) · Aug (letztes Ist) mit highlightTarget=delta: Ellipse um den Abstandsmarker −192", 1280, 640);
+  {
+    const r = runCap("c1130", b7Dv({ highlight: "Aug", highlightStyle: "ellipse", highlightTarget: "delta" }), 1280, 640);
+    const rg = ringed("c1130");
+    const gm = eQ("c1130", '[data-icd="gap-marker"][data-at="actual"]')[0];
+    check(rg.length === 1 && gm && gm.contains(rg[0].e) && /^[−-]192$/.test(rg[0].txt) && roles(r, rg[0].t).join() === "delta",
+      `c1130: Abstandsmarker ${rg.map(x => x.txt).join()}`);
+    addStage("c1130b", "CK159 · C21 · Aug mit „Alle Zahlen“: wie 1.58 (kein Abstandsmarker, ohne data-target)", 1280, 640);
+    runCap("c1130b", b7Dv({ highlight: "Aug", highlightStyle: "ellipse" }), 1280, 640);
+    check(ells("c1130b").every(e => !e.hasAttribute("data-target")) && !ells("c1130b").some(e => e.closest('[data-icd="gap-marker"]')),
+      `c1130b: ${ells("c1130b").length} Ellipsen wie bisher`);
+  }
+  // ---- c1131 / c1132 · Scatter-Zeitpfad Δ Y (07D) und Quotenstrahl (07E)
+  const yrs9 = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"];
+  const p07D = { Trucks: [[2, 12.5], [3, 12], [5, 11.7], [7, 11.5], [9, 12], [11, 11], [12, 11], [15, 11], [18, 8.2]],
+    Cars: [[2, 1], [4, 4], [5, 6], [7, 9], [9, 9.8], [13, 10], [13, 9], [15, 9.5], [18.5, 10]] };
+  const p07E = { Germany: [[2, 1], [3, 2], [3, 5], [7, 9], [9, 10], [13, 8], [14, 8.3], [15, 12], [17, 12.2]],
+    France: [[3, 0.5], [4, 2], [5, 3], [6, 3], [8, 4], [11, 4], [11, 4.3], [11, 5], [15, 6]] };
+  const pathDv = (data, chart, objs) => {
+    const C = [], S = [], X = [], Y = [];
+    yrs9.forEach((c, i) => Object.keys(data).forEach(u => { C.push(c); S.push(u); X.push(data[u][i][0]); Y.push(data[u][i][1]); }));
+    return { metadata: { columns: [], objects: Object.assign({ chart: Object.assign({ orientation: "scatter", scatterPath: "line",
+      scatterPathLabels: "auto", scatterColorBy: "group", scatterQuadrant: "off", scatterTrend: "off" }, chart) }, objs || {}) },
+      categorical: { categories: [{ source: { displayName: "Jahr", roles: { category: true } }, values: C },
+        { source: { displayName: "Sparte", roles: { series: true } }, values: S }],
+        values: [col("actual", Y, "#,0.0", null, "Net sales"), col("xValue", X, "#,0", null, "Sales reps")] } };
+  };
+  addStage("c1131", "CK159 · Scatter-Pfad (07D) · Trucks mit highlightTarget=delta: Ellipse um Δ Y −4,3", 1280, 720);
+  {
+    const r = runCap("c1131", pathDv(p07D, { scatterPathDelta: true, highlight: "Trucks", highlightStyle: "ellipse", highlightTarget: "delta" }), 1280, 720);
+    const rg = ringed("c1131");
+    const gy = eQ("c1131", '[data-icd="scatter-path-delta"][data-axis="y"]')[0];
+    check(rg.length === 1 && gy && gy.contains(rg[0].e) && /^[−-]4,3$/.test(rg[0].txt) && roles(r, rg[0].t).join() === "delta",
+      `c1131: Δ Y ${rg.map(x => x.txt).join()}`);
+  }
+  const rays = { scale: { ratioRays: "1; 0,7; 0,35", ratioRayUnit: "mEUR/Rep", xMin: "0", xMax: "20", yMin: "0", yMax: "14" } };
+  addStage("c1132", "CK159 · Scatter (07E) · Adresse „Strahl:0,70“: Ellipse um die Beschriftung des Strahls 0,7", 1280, 720);
+  addStage("c1132b", "CK159 · Zwilling „ray:0.70“ (en-Schreibweise): SVG gleich", 1280, 720);
+  addStage("c1132c", "CK159 · „Strahl:0,7“ mit highlightTarget=delta: keine Ellipse (der Strahl hat kein Δ)", 1280, 720);
+  {
+    const r = runCap("c1132", pathDv(p07E, { highlight: "Strahl:0,70", highlightStyle: "ellipse" }, rays), 1280, 720);
+    runCap("c1132b", pathDv(p07E, { highlight: "ray:0.70", highlightStyle: "ellipse" }, rays), 1280, 720);
+    runCap("c1132c", pathDv(p07E, { highlight: "Strahl:0,7", highlightStyle: "ellipse", highlightTarget: "delta" }, rays), 1280, 720);
+    const rg = ringed("c1132");
+    check(rg.length === 1 && rg[0].addr === "ray" && rg[0].t && rg[0].t.getAttribute("data-k") === "0.7" && roles(r, rg[0].t).join() === "value",
+      `c1132: Strahl 0,7 (${rg.map(x => x.txt + " k=" + (x.t && x.t.getAttribute("data-k"))).join()})`);
+    check(eSvg("c1132") === eSvg("c1132b"), "c1132b: „ray:0.70“ zeichnet wie „Strahl:0,70“");
+    check(ells("c1132c").length === 0, "c1132c: keine Ellipse");
+  }
+  // ---- c1133 · Small Multiples: Kachel-Adresse (13A bis 13D)
+  const smDv = chart => dataView(smCats, [col("actual", smAc), col("plan", smPl)], { chart }, smMult);
+  addStage("c1133", "CK159 · Small Multiples · „Süd|Jun“: nur Jun in der Kachel Süd", 960, 560);
+  addStage("c1133r", "CK159 · Referenz „Jun“ in allen Kacheln", 960, 560);
+  {
+    runCap("c1133", smDv({ highlight: "Süd|Jun", highlightStyle: "ellipse" }), 960, 560);
+    runCap("c1133r", smDv({ highlight: "Jun", highlightStyle: "ellipse" }), 960, 560);
+    const a = ells("c1133"), all = ells("c1133r");
+    const key = e => ["cx", "cy", "rx", "ry"].map(k => (+e.getAttribute(k)).toFixed(2)).join();
+    const ref = new Set(all.map(key));
+    const per = all.length / 4;
+    // tile order Nord, Süd, West, Ost in a 2 × 2 grid: Süd is top right
+    const svgW = document.querySelector("#c1133 svg").getBoundingClientRect().width;
+    check(a.length === per && per > 0 && a.every(e => ref.has(key(e)) && e.getAttribute("data-addr") === "tile" && e.getAttribute("data-target") === "all"
+      && +e.getAttribute("cx") > svgW / 2), `c1133: ${a.length} von ${all.length} Ellipsen, alle in der Kachel Süd`);
+    addStage("c1133b", "CK159 · Small Multiples mit Σ-Kachel · „Σ Total|Jun“: nur in der Gesamt-Kachel", 960, 560);
+    runCap("c1133b", smDv({ highlight: "Σ Total|Jun", highlightStyle: "ellipse", multiplesTotal: true }), 960, 560);
+    const b = ells("c1133b");
+    check(b.length === per && b.every(e => e.getAttribute("data-addr") === "tile"), `c1133b: ${b.length} Ellipsen in der Σ-Kachel`);
+    addStage("c1133c", "CK159 · „Süd|Jun“ im Stil band: Band nur in Süd (Rückfall auf die Kategorie der Kachel)", 960, 560);
+    runCap("c1133c", smDv({ highlight: "Süd|Jun" }), 960, 560);
+    check(eQ("c1133c", 'rect[fill-opacity="0.07"]').length === 1 && ells("c1133c").length === 0, `c1133c: ein Band (${eQ("c1133c", 'rect[fill-opacity="0.07"]').length})`);
+  }
+  // ---- c1134 · Σ-Zeile der Stapelbalken (Blatt 02B: World 3 733)
+  const ch3 = ["Direct", "Retail", "Wholesale"];
+  const r02 = [["Austria", 102, 188, 125], ["Rest of Europe", 41, 88, 47], ["Brazil", 52, 36, 27], ["Switzerland", 172, 136, 188],
+    ["Canada", 15, 5, 12], ["Denmark", 7, 24, 21], ["Finland", 48, 35, 13], ["France", 178, 88, 78], ["Germany", 160, 135, 142],
+    ["Ireland", 56, 34, 7], ["Japan", 22, 16, 26], ["Norway", 4, 5, 13], ["Poland", 87, 100, 66], ["Portugal", 61, 44, 12],
+    ["Spain", 83, 83, 58], ["Sweden", 42, 42, 17], ["UK", 79, 105, 84], ["USA", 82, 96, 109], ["Rest of world", 60, 48, 29]];
+  const dv02b = chart => {
+    const C = [], S = [], V = [];
+    r02.forEach(rw => ch3.forEach((s, j) => { C.push(rw[0]); S.push(s); V.push(rw[j + 1]); }));
+    return { metadata: { columns: [], objects: { chart: Object.assign({ orientation: "bars", sortMode: "ac", stackTotalRow: true, stackTotalLabel: "World" }, chart) } },
+      categorical: { categories: [{ source: { displayName: "Land", roles: { category: true } }, values: C },
+        { source: { displayName: "Kanal", roles: { series: true } }, values: S }], values: [col("actual", V, "#,0")] } };
+  };
+  addStage("c1134", "CK159 · Stapel-Balken 02B · „Σ“ mit highlightTarget=value: Ellipse um 3.733 (ohne „= “)", 1200, 720);
+  {
+    const r = runCap("c1134", dv02b({ highlight: "Σ", highlightStyle: "ellipse", highlightTarget: "value" }), 1200, 720);
+    const es = ells("c1134"), gt = eQ("c1134", '[data-icd="stack-total-grand"]')[0];
+    const ok = es.length === 1 && gt && gt.textContent === "= 3.733" && fitsE(es[0], subBox(gt, [2, 5]))
+      && es[0].getAttribute("data-addr") === "sum" && eQ("c1134", '[data-icd="stack-total-row"]')[0].contains(es[0]);
+    check(ok, `c1134: eine Ellipse um „3.733“ (${es.length})`);
+    addStage("c1134b", "CK159 · 02B · „Σ“ mit „Alle Zahlen“: Kanalsummen und Gesamtsumme", 1200, 720);
+    runCap("c1134b", dv02b({ highlight: "Σ", highlightStyle: "ellipse" }), 1200, 720);
+    check(ells("c1134b").length === 4 && ells("c1134b").every(e => e.closest('[data-icd="stack-total-row"]')), `c1134b: vier Ellipsen in der Σ-Zeile (${ells("c1134b").length})`);
+    addStage("c1134c", "CK159 · 02B · Germany mit highlightTarget=value: Ellipse um die Zeilensumme am Balkenende", 1200, 720);
+    const r3 = runCap("c1134c", dv02b({ highlight: "Germany", highlightStyle: "ellipse", highlightTarget: "value" }), 1200, 720);
+    const rg3 = ringed("c1134c");
+    check(rg3.length === 1 && rg3[0].txt === "437" && roles(r3, rg3[0].t).join() === "value", `c1134c: Germany 437 (${rg3.map(x => x.txt).join()})`);
+  }
+  // ---- c1135 · Differenzmarker Δ % (Blatt 01A: +12%)
+  const yDv = chart => dataView(["2023", "2024", "2025", "2026"], [col("actual", [180, 210, 250, 280], "#,0")],
+    { chart: Object.assign({ diffMarkers: "2025 > 2026" }, chart) });
+  addStage("c1135", "CK159 · Differenzmarker 2025 > 2026 · 2026 mit highlightTarget=deltaPct: Ellipse nur um „+12%“ im Label", 960, 460);
+  {
+    runCap("c1135", yDv({ highlight: "2026", highlightStyle: "ellipse", highlightTarget: "deltaPct" }), 960, 460);
+    const dm = eQ("c1135", '[data-icd="diff-marker"] text')[0], es = ells("c1135");
+    const txt = dm ? dm.textContent : "";
+    const open = txt.lastIndexOf(" (");
+    const ok = es.length === 1 && open > 0 && fitsE(es[0], subBox(dm, [open + 2, txt.length - open - 3]))
+      && eQ("c1135", '[data-icd="diff-marker"]')[0].contains(es[0]);
+    check(ok, `c1135: Ellipse um „${txt.slice(open + 2, -1)}“ in „${txt}“ (${es.length})`);
+    addStage("c1135b", "CK159 · Differenzmarker mit highlightTarget=delta: Ellipse um das Δ vor der Klammer", 960, 460);
+    runCap("c1135b", yDv({ highlight: "2026", highlightStyle: "ellipse", highlightTarget: "delta" }), 960, 460);
+    const dm2 = eQ("c1135b", '[data-icd="diff-marker"] text')[0], t2 = dm2 ? dm2.textContent : "";
+    const es2 = ells("c1135b").filter(e => e.closest('[data-icd="diff-marker"]'));
+    check(es2.length === 1 && fitsE(es2[0], subBox(dm2, [0, t2.lastIndexOf(" (")])), `c1135b: Δ „${t2.slice(0, t2.lastIndexOf(" ("))}“`);
+  }
+  // ---- c1136 / c1137 · Hochkontrast und dunkles Theme
+  addStage("c1136", "CK159 · Hochkontrast · C14 mit California: Ellipse in der Auswahlfarbe des Hosts", 1280, 620, "#000");
+  addStage("c1137", "CK159 · Dunkles Theme · C14 mit California: Ellipse in der gedämpften Tinte", 1280, 620);
+  {
+    const o = tblC("C14"); o.chart.highlight = "California";
+    runCap("c1136", usDv(o), 1280, 620, { palette: hcPal });
+    const od = tblC("C14"); od.chart.highlight = "California"; od.colors = { appearance: "dark" };
+    runCap("c1137", usDv(od), 1280, 620);
+    const h = ringed("c1136"), d = ringed("c1137");
+    check(h.length === 1 && h[0].e.getAttribute("stroke") === "#00FFFF" && /^\+34$/.test(h[0].txt), `c1136: Hochkontrast ${h.map(x => x.txt + " " + x.e.getAttribute("stroke")).join()}`);
+    check(d.length === 1 && d[0].e.getAttribute("stroke") === "#A6A6A6" && /^\+34$/.test(d[0].txt), `c1137: dunkel ${d.map(x => x.txt + " " + x.e.getAttribute("stroke")).join()}`);
+  }
+  // ---- c1138 bis c1142 · Schutzfälle
+  // c1138: a category literally named "A@B" (and one named "Σ") is a name, not an address
+  addStage("c1138", "CK159 · Schutz · Kategorien „A@B“ und „Σ“ heißen so: hervorgehoben wie bisher (alle Zahlen, ohne data-target)", 960, 420);
+  addStage("c1138r", "CK159 · Referenz mit Kategorienamen „AB“ und „S“", 960, 420);
+  {
+    const mk = (n1, n2, hl) => dataView([n1, "C", n2, "D"], [col("actual", [120, 90, 140, 100], "#,0"), col("previousYear", [110, 95, 120, 98], "#,0")],
+      { chart: { highlight: hl, highlightStyle: "ellipse", showAbsoluteVariance: true, showRelativeVariance: true } });
+    runCap("c1138", mk("A@B", "Σ", "A@B, Σ"), 960, 420);
+    runCap("c1138r", mk("AB", "S", "AB, S"), 960, 420);
+    const a = ells("c1138"), b = ells("c1138r");
+    check(a.length > 0 && a.length === b.length && a.every(e => !e.hasAttribute("data-target")), `c1138: ${a.length} Ellipsen wie die Referenz (${b.length}), ohne data-target`);
+  }
+  // c1139: band style with a segment address falls back to the band of its category
+  addStage("c1139", "CK159 · Schutz · Stil band mit „Dez@Software“: SVG gleich „Dez“ im Stil band", 960, 460);
+  addStage("c1139r", "CK159 · Referenz „Dez“ im Stil band", 960, 460);
+  {
+    runCap("c1139", segDv({ highlight: "Dez@Software" }), 960, 460);
+    runCap("c1139r", segDv({ highlight: "Dez" }), 960, 460);
+    check(eSvg("c1139") === eSvg("c1139r") && ells("c1139").length === 0, "c1139: band mit Adresse = band der Kategorie");
+  }
+  // c1140: unknown addresses are skipped silently
+  addStage("c1140", "CK159 · Schutz · unbekannte Adressen „Foo@Bar, Nirgendwo|Jan, Strahl:9“: keine Ellipse, SVG gleich ohne Hervorhebung", 960, 460);
+  addStage("c1140r", "CK159 · Referenz ohne Hervorhebung", 960, 460);
+  {
+    runCap("c1140", segDv({ highlight: "Foo@Bar, Nirgendwo|Jan, Strahl:9", highlightStyle: "ellipse" }), 960, 460);
+    runCap("c1140r", segDv({ highlightStyle: "ellipse" }), 960, 460);
+    check(eSvg("c1140") === eSvg("c1140r") && ells("c1140").length === 0, "c1140: unbekannte Adressen ohne Wirkung");
+  }
+  // c1141: Σ in band style has no effect (year column)
+  addStage("c1141", "CK159 · Schutz · „Σ“ im Stil band: ohne Wirkung (SVG gleich ohne Hervorhebung)", 1100, 560);
+  addStage("c1141r", "CK159 · Referenz C19 ohne Hervorhebung", 1100, 560);
+  {
+    runCap("c1141", c19Dv({ highlight: "Σ" }), 1100, 560);
+    runCap("c1141r", c19Dv({}), 1100, 560);
+    check(eSvg("c1141") === eSvg("c1141r"), "c1141: Σ im Stil band ohne Wirkung");
+  }
+  // c1142: highlightTarget = all set explicitly draws exactly like 1.58 (property absent)
+  addStage("c1142", "CK159 · Schutz · highlightTarget=all ausdrücklich: SVG gleich ohne die Eigenschaft (c1142r)", 1280, 620);
+  addStage("c1142r", "CK159 · Referenz ohne highlightTarget", 1280, 620);
+  {
+    runCap("c1142", usDv({ chart: { orientation: "table", comparisonMode: "plan", highlight: "California", highlightStyle: "ellipse", highlightTarget: "all" } }), 1280, 620);
+    runCap("c1142r", usDv({ chart: { orientation: "table", comparisonMode: "plan", highlight: "California", highlightStyle: "ellipse" } }), 1280, 620);
+    check(eSvg("c1142") === eSvg("c1142r") && ells("c1142").length > 1 && ells("c1142").every(e => !e.hasAttribute("data-target")),
+      `c1142: gleich, ${ells("c1142").length} Ellipsen ohne data-target`);
+  }
+  // ---- c1143 · Vorlagen: C14 schreibt highlightTarget=delta, ein Wechsel auf C03 setzt es zurück
+  addStage("c1143", "CK159 · Vorlage C14 im Bearbeitungsmodus schreibt highlightTarget=delta; Wechsel auf C03 setzt „all“", 1100, 560);
+  {
+    const r = runCap("c1143", usDv({ chart: { template: "C14" } }), 1100, 560, { viewMode: 1 });
+    const pp = window.__persist.c1143;
+    const p14 = pp[0] && pp[0].merge[0].properties;
+    check(p14 && p14.highlightTarget === "delta", `c1143: C14 schreibt highlightTarget ${p14 && p14.highlightTarget}`);
+    r.upd(usDv({ chart: Object.assign({}, p14, { template: "C03" }) }));
+    const p03 = pp[pp.length - 1].merge[0].properties;
+    check(p03.templateApplied === "C03" && p03.highlightTarget === "all", `c1143: C03 setzt highlightTarget ${p03.highlightTarget} zurück`);
+  }
+  // ---- c1144 · Formatbereich: „Ellipse um“ nur beim Stil Ellipse
+  {
+    const vis = style => {
+      const el = document.createElement("div");
+      const v = new Visual({ element: el, host: makeHost() });
+      v.update({ viewport: { width: 600, height: 300 }, dataViews: [usDv({ chart: { highlightStyle: style } })] });
+      v.getFormattingModel();
+      return v.formattingSettings.chartCard.highlightTarget.visible !== false;
+    };
+    check(vis("ellipse") && !vis("band"), "c1144: „Ellipse um“ im Formatbereich nur bei Stil Ellipse");
+  }
+  // ---- c1145 · Bestand & Fluss (C20): value rings the stock number, a tile address keeps all
+  {
+    const per = ["P1", "P2", "P3", "P4", "P5", "P6"];
+    const sfMini = (chart, regions) => {
+      const C = [], S = [], T = [], V = [], M = [];
+      for (const [rg, f] of (regions || [[null, 1]])) {
+        let st = 500 * f;
+        per.forEach((p, i) => {
+          const inf = Math.round((80 + 10 * i) * f), outf = -Math.round((60 + 15 * (i % 3)) * f);
+          st += inf + outf;
+          for (const [s, t, v] of [["Bestand", "stock", st], ["Zugang", "inflow", inf], ["Abgang", "outflow", outf]]) {
+            C.push(p); S.push(s); T.push(t); V.push(v); M.push(rg);
+          }
+        });
+      }
+      const cats = [{ source: { displayName: "Periode", roles: { category: true } }, values: C },
+        { source: { displayName: "Art", roles: { series: true } }, values: S },
+        { source: { displayName: "Typ", roles: { rowType: true } }, values: T }];
+      if (regions) { cats.push({ source: { displayName: "Region", roles: { multiples: true } }, values: M }); }
+      return { metadata: { columns: [], objects: { chart: Object.assign({ orientation: "stockflow", highlightStyle: "ellipse" }, chart) } },
+        categorical: { categories: cats, values: [col("actual", V, "#,0")] } };
+    };
+    addStage("c1145", "CK159 · Bestand & Fluss · P4 mit highlightTarget=value: Ellipse um die Bestandszahl", 960, 460);
+    runCap("c1145", sfMini({ highlight: "P4", highlightTarget: "value" }), 960, 460);
+    addStage("c1145b", "CK159 · Bestand & Fluss · P4 mit highlightTarget=delta: keine Ellipse", 960, 460);
+    runCap("c1145b", sfMini({ highlight: "P4", highlightTarget: "delta" }), 960, 460);
+    const a = ells("c1145"), lb = eQ("c1145", '[data-icd="sf-stock-label"][data-i="3"]')[0];
+    check(a.length === 1 && lb && fitsE(a[0], lb.getBBox()) && a[0].getAttribute("data-target") === "value",
+      `c1145: Bestandszahl P4 umkreist (${a.length})`);
+    check(ells("c1145b").length === 0, "c1145b: keine Ellipse");
+    addStage("c1145c", "CK159 · Bestand & Fluss in Kacheln · „Süd|P4“: nur die Bestandszahl in Süd, mit data-addr", 960, 460);
+    runCap("c1145c", sfMini({ highlight: "Süd|P4" }, [["Nord", 1], ["Süd", 0.6]]), 960, 460);
+    const c = ells("c1145c");
+    const svgW = document.querySelector("#c1145c svg").getBoundingClientRect().width;
+    check(c.length === 1 && c[0].getAttribute("data-addr") === "tile" && +c[0].getAttribute("cx") > svgW / 2,
+      `c1145c: eine Ellipse in der Kachel Süd (${c.length})`);
+  }
+}
+// ---- CK159-END
 </script>
 </body>
 </html>
