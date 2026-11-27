@@ -385,15 +385,15 @@ Mit der Art der Hervorhebung „Ellipse um die Werte“ umkreist ChartKitchen bi
 1. **Ellipse um** (Chart → Daten & Zeit, `chart.highlightTarget`, nur beim Stil Ellipse sichtbar): „Alle Zahlen der Kategorie“ (Standard, wie bisher), „Wert“, „Abweichung Δ“ oder „Abweichung Δ %“. Wert ist in der Tabelle die AC-Spalte, bei Säulen und Balken das Wertlabel, im Stapel die Stapelsumme, in der Linie der Punktwert, bei Bestand und Fluss die Bestandszahl. Δ ist die Δ-Spalte bzw. das Δ-Panel der ersten Basis, der Abstandsmarker der kumulierten Linie (07C) und Δ Y am Scatter-Zeitpfad (07D). Δ % ist die Δ%-Spalte bzw. der Pin und am Differenzmarker nur die Prozentzahl in der Klammer (01A). Gibt es die gewählte Zahl im Diagramm nicht, entfällt die Ellipse.
 2. **Adressen in „Kategorien hervorheben“** (zusätzlich zu Kategorienamen, mit Komma getrennt): `Dez@Software` umkreist nur das Segment Software im Dez (Stapelsäulen und -balken; gilt nur, wenn es diese Kombination in den Daten gibt); `Süd|Jun` hebt Jun nur in der Kachel Süd hervor (auch Gesamt-, Ø- und Rest-Kachel über ihren Titel); `Σ` oder der Text der Jahressäule bzw. der Σ-Zeile im Stapel (z. B. „World“) meint Jahressäule, Σ-Zeile von Tabelle und Stapelbalken und bei der integrierten Brücke Jahressumme, Netto und Jahrespin; `Strahl:0,70` (auch `ray:0.70` oder `Strahl:70%`) umkreist die Beschriftung des Quotenstrahls 0,7 im Scatter.
 3. **Beides zusammen:** „Ellipse um“ wirkt innerhalb der Adresse. `Σ` mit „Abweichung Δ“ ist das Jahres-Δ, `Σ` mit „Abweichung Δ %“ der Jahrespin der integrierten Brücke (nach IBCS-Blatt 05X).
-4. **Vorlagen:** C14, C15 und C16 setzen „Ellipse um“ auf Δ, Δ % bzw. Wert. Das wirkt, sobald du den Stil Ellipse wählst und Kategorien hervorhebst (Blätter 04A bis 04C).
+4. **Vorlagen:** C14, C15 und C16 setzen „Ellipse um“ auf Δ, Δ % bzw. Wert. Das wirkt mit dem Stil Ellipse und hervorgehobenen Kategorien (Blätter 04A bis 04C). Ein Bericht, der die Vorlage schon vor 1.59 angewandt hat, bleibt bei „Alle Zahlen“, bis du die Vorlage erneut anwendest oder „Ellipse um“ selbst setzt.
 5. **Regeln:** Ein gleichnamiger Kategoriename geht immer vor (eine Kategorie „A@B“ oder „Σ“ wird wie bisher hervorgehoben). Unbekannte Adressen bleiben ohne Wirkung. Im Stil band fällt eine gültige Segment-Adresse auf das Band ihrer Kategorie zurück, eine Kachel-Adresse auf das Band der Kategorie in dieser Kachel; `Σ` und `Strahl:` wirken nur mit dem Stil Ellipse. Jede Zahl bekommt höchstens eine Ellipse; am Rand rückt die Ellipse ins Visual. Hochkontrast, dunkles Theme und Export zeichnen dieselben Ellipsen.
-6. **Grenzen:** `Süd|Σ` und `Süd|Dez@Software` werden nicht unterstützt. Die zweite Basis (Δ2, Δ2 %), PY- und PL-Spalten der Tabelle, Wasserfall, Kategorie-Brücke, GuV-Statement, Matrix, Pareto, Dumbbell, Slope und KPI-Karten haben kein Ziel für Wert, Δ oder Δ %. Nach `Strahl:` mit Dezimalkomma braucht der nächste Eintrag ein Leerzeichen (`Strahl:0,70, 2025`) oder du schreibst `ray:0.70`.
+6. **Grenzen:** `Süd|Σ` und `Süd|Dez@Software` werden nicht unterstützt. Die zweite Basis (Δ2, Δ2 %), PY- und PL-Spalten der Tabelle, Wasserfall, Kategorie-Brücke, GuV-Statement, Matrix, Pareto, Dumbbell, Slope und KPI-Karten haben kein Ziel für Wert, Δ oder Δ %, ebenso der Endwert der Serienlinien. Scatter-Marker werden nur mit „Alle Zahlen“ umkreist, der Quotenstrahl zählt als Wert. Stehen Name und Segment-Adresse derselben Kategorie in der Liste (`Dez, Dez@Software`), gilt der Name. Nach `Strahl:` mit Dezimalkomma braucht der nächste Eintrag ein Leerzeichen (`Strahl:0,70, 2025`) oder du schreibst `ray:0.70`.
 
 ![Gestapelte Säulen mit Ellipse um ein Segment](../doku-assets/feature-ellipse-segment.png)
 
 *Gestapelte Säulen mit der Adresse „Dez@Software“: umkreist wird nur der Wert des Segments Software im Dezember.*
 
-> **Bestehende Berichte:** Namenslisten wirken wie bisher, mit dem Standard „Alle Zahlen“ ändert sich kein Bild. Neu wirken Einträge, die bisher ohne Wirkung waren: `Σ`, der Text der Jahressäule oder der Σ-Zeile, `Kachel|Kategorie` und `Strahl:…` mit dem Stil Ellipse, `Kachel|Kategorie` und gültiges `Kategorie@Serie` auch mit dem Stil band. Einträge mit `Strahl:` gelten nie als Kategoriename.
+> **Bestehende Berichte:** Namenslisten wirken wie bisher, mit dem Standard „Alle Zahlen“ ändert sich kein Bild. Neu wirken Einträge, die bisher ohne Wirkung waren: `Σ`, der Text der Jahressäule oder der Σ-Zeile, `Kachel|Kategorie` und `Strahl:…` mit dem Stil Ellipse, `Kachel|Kategorie` und gültiges `Kategorie@Serie` auch mit dem Stil band. Einträge mit `Strahl:` oder `ray:` gelten nie als Kategoriename; eine Kategorie, deren Name so beginnt, lässt sich nicht per Name hervorheben.
 
 ### Pinköpfe in Szenario-Notation (seit 1.58)
 
@@ -867,7 +867,7 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 
 #### Layout
 
-![Schema: Formatbereich → Chart: Chart-Typ (vormals „Ausrichtung“), Abweichungsbasis und die Abweichungs-Optionen (Skizze: Stand vor 1.45). Stand vor 1.58: Die in 1.58 neuen Einstellungen fehlen im Bild, die Tabelle nennt sie.](../doku-assets/pane/pane-chart-layout.png)
+![Schema: Formatbereich → Chart: Chart-Typ (vormals „Ausrichtung“), Abweichungsbasis und die Abweichungs-Optionen (Skizze: Stand vor 1.45). Stand vor 1.58: Die seit 1.58 neuen Einstellungen fehlen im Bild, die Tabelle nennt sie.](../doku-assets/pane/pane-chart-layout.png)
 
 | Einstellung | Beschreibung | Optionen / Standard |
 | --- | --- | --- |
@@ -886,7 +886,7 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 
 #### Analyse
 
-![Schema: Formatbereich → Chart → Analyse: Kumulierung (YTD), gleitender Durchschnitt, Top N, Hervorhebung, Invertierung, Wesentlichkeit und Pin-Form. Stand vor 1.58: Die in 1.58 neuen Einstellungen fehlen im Bild, die Tabelle nennt sie.](../doku-assets/pane/pane-chart-analyse.png)
+![Schema: Formatbereich → Chart → Analyse: Kumulierung (YTD), gleitender Durchschnitt, Top N, Hervorhebung, Invertierung, Wesentlichkeit und Pin-Form. Stand vor 1.58: Die seit 1.58 neuen Einstellungen fehlen im Bild, die Tabelle nennt sie.](../doku-assets/pane/pane-chart-analyse.png)
 
 | Einstellung | Beschreibung | Optionen / Standard |
 | --- | --- | --- |
@@ -1083,7 +1083,7 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 
 ### Datenbeschriftungen
 
-![Schema: Formatbereich → Datenbeschriftungen: Anzeige, Dichte, Größen-Preset, Skalierung, Textgröße, Dezimalstellen, Einheiten, Finance-Format und Σ-treue Rundung. Stand vor 1.58: Die in 1.58 neuen Einstellungen fehlen im Bild, die Tabelle nennt sie.](../doku-assets/pane/pane-beschriftungen.png)
+![Schema: Formatbereich → Datenbeschriftungen: Anzeige, Dichte, Größen-Preset, Skalierung, Textgröße, Dezimalstellen, Einheiten, Finance-Format und Σ-treue Rundung. Stand vor 1.58: Die seit 1.58 neuen Einstellungen fehlen im Bild, die Tabelle nennt sie.](../doku-assets/pane/pane-beschriftungen.png)
 
 | Einstellung | Beschreibung | Optionen / Standard |
 | --- | --- | --- |

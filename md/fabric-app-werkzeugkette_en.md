@@ -33,7 +33,7 @@ Above it all: Claude Code orchestrates. The agent plans, the CLI executes, the c
 | MockupKitchen | ours | mockups for Power BI pages and Fabric apps in the browser | business team sees the result early; `dwg mockup import` turns it into a spec |
 | Data source | existing or generated | existing lakehouse, warehouse or semantic model; synthetic Parquet data with Python for demos | same path for real data and demos |
 | App spec (JSON) | ours, part of the dwg cli | pages, tiles, roles, filters, formats, navigation, template per tile | versioned in Git, `dwg check` validates against the model |
-| ChartKitchen byDatenWG 1.58.0.0 | ours | custom visual, 14 chart modes, 24 templates (C01 to C25), scenario notation and scaling | one visual for Power BI and Fabric app |
+| ChartKitchen byDatenWG 1.59.0.0 | ours | custom visual, 14 chart modes, 24 templates (C01 to C25), scenario notation and scaling | one visual for Power BI and Fabric app |
 | P&L Statement byDatenWG 1.8.4.0 | ours | income statements and financial tables, 23 templates, ROI tree, Sankey, balance sheet, cash flow | pick a template instead of formatting |
 | fab (Fabric CLI) | Microsoft | workspaces, lakehouse upload, `table load`, import, refresh, rebind | scriptable instead of portal clicks |
 | te (Tabular Editor CLI) | Tabular Editor, preview | load semantic models as TMDL, validate, change by script | model changes as text, validated before deployment |

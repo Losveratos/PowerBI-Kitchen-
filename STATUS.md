@@ -48,7 +48,7 @@ jeweiligen Visual-Ordner.
   Kachel, Altfehler seit 0.13.1; Kopf folgt dem Zeilenfenster bei mehr als 300 Zeilen): Code, Tests, Paket,
   Downloads, Doku DE/EN und Paketprüfung der Sicherheitsseite in PR #80 (Branch
   `claude/pnl-185-floathead`), wartet auf den Merge. Danach Schwester-Repo und dwg/Showcase.
-- **Showcase** (dwg-cli) auf ChartKitchen 1.58 und P&L 1.8.4 heben und deployen. Offen ist auch die Doku von
+- **Showcase** (dwg-cli) auf ChartKitchen 1.59 und P&L 1.8.5 heben und deployen. Offen ist auch die Doku von
   dwg-cli (Visual-Versionen, Template-Katalog).
 - **Talk „One Model, Three Visual Stacks"** (Budapest BI Forum, 17.11.2026):
   fertiges Demo-Repo-Staging unter `talk-repo-staging/` auf dem Arbeitsbranch —

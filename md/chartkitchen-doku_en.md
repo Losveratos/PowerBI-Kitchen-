@@ -385,15 +385,15 @@ With the highlight style “Ellipse around the values”, ChartKitchen used to c
 1. **Ellipse around** (Chart → Data & time, `chart.highlightTarget`, shown only with the ellipse style): “All numbers of the category” (default, as before), “Value”, “Variance Δ” or “Variance Δ %”. Value is the AC column in the table, the value label on columns and bars, the stack total in stacks, the point value on a line and the stock in stock and flow. Δ is the Δ column or Δ panel of the first basis, the gap marker of the cumulated line (07C) and Δ Y at the scatter time path (07D). Δ % is the Δ% column or the pin, and at a difference marker only the percentage in brackets (01A). If the chart has no such number, there is no ellipse.
 2. **Addresses in “Highlight categories”** (in addition to category names, separated by commas): `Dec@Software` circles only the Software segment in Dec (stacked columns and bars; valid only when this combination exists in the data); `South|Jun` highlights Jun only in the tile South (also the total, Ø and rest tile by their title); `Σ` or the text of the year column or of the Σ row of a stack (e.g. “World”) means the year column, the Σ row of table and stacked bars and, in the integrated bridge, the year total, the net and the year pin; `ray:0.70` (also `Strahl:0,70` or `ray:70%`) circles the label of the ratio ray 0.7 in the scatter.
 3. **Both together:** “Ellipse around” applies inside the address. `Σ` with “Variance Δ” is the year Δ, `Σ` with “Variance Δ %” the year pin of the integrated bridge (after IBCS sheet 05X).
-4. **Templates:** C14, C15 and C16 set “Ellipse around” to Δ, Δ % and Value. It applies as soon as you choose the ellipse style and highlight categories (sheets 04A to 04C).
+4. **Templates:** C14, C15 and C16 set “Ellipse around” to Δ, Δ % and Value. It applies with the ellipse style and highlighted categories (sheets 04A to 04C). A report that applied the template before 1.59 keeps “All numbers” until you apply the template again or set “Ellipse around” yourself.
 5. **Rules:** a category of the same name always wins (a category “A@B” or “Σ” is highlighted as before). Unknown addresses have no effect. In the band style a valid segment address falls back to the band of its category, a tile address to the band of the category in that tile; `Σ` and `ray:` only work with the ellipse style. Each number gets at most one ellipse; at the edge the ellipse moves into the visual. High contrast, dark theme and export draw the same ellipses.
-6. **Limits:** `South|Σ` and `South|Dec@Software` are not supported. The second basis (Δ2, Δ2 %), the PY and PL columns of the table, waterfall, category bridge, P&L statement, matrix, Pareto, dumbbell, slope and KPI cards have no target for Value, Δ or Δ %. After `Strahl:` with a decimal comma the next entry needs a space (`Strahl:0,70, 2025`), or write `ray:0.70`.
+6. **Limits:** `South|Σ` and `South|Dec@Software` are not supported. The second basis (Δ2, Δ2 %), the PY and PL columns of the table, waterfall, category bridge, P&L statement, matrix, Pareto, dumbbell, slope and KPI cards have no target for Value, Δ or Δ %, nor does the end value of series lines. Scatter markers are circled only with “All numbers”, the ratio ray counts as Value. If the list holds both the name and a segment address of the same category (`Dec, Dec@Software`), the name wins. After `Strahl:` with a decimal comma the next entry needs a space (`Strahl:0,70, 2025`), or write `ray:0.70`.
 
 ![Stacked columns with an ellipse around one segment](../doku-assets/feature-ellipse-segment.png)
 
 *Stacked columns with the address “Dez@Software”: only the value of the Software segment in December is circled.*
 
-> **Existing reports:** name lists work as before, with the default “All numbers” no picture changes. Entries that had no effect so far now work: `Σ`, the text of the year column or of the Σ row, `Tile|Category` and `ray:…` with the ellipse style, `Tile|Category` and a valid `Category@Series` also with the band style. Entries starting with `Strahl:` or `ray:` never count as a category name.
+> **Existing reports:** name lists work as before, with the default “All numbers” no picture changes. Entries that had no effect so far now work: `Σ`, the text of the year column or of the Σ row, `Tile|Category` and `ray:…` with the ellipse style, `Tile|Category` and a valid `Category@Series` also with the band style. Entries starting with `Strahl:` or `ray:` never count as a category name; a category whose name starts that way cannot be highlighted by name.
 
 ### Pin heads in scenario notation (since 1.58)
 
@@ -867,7 +867,7 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 
 #### Layout
 
-![Schematic: Format pane → Chart: chart type (formerly “Orientation”), variance basis and the deviation options (sketch: state before 1.45). German format pane shown; the English pane has the identical structure. State before 1.58: the settings new in 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-chart-layout.png)
+![Schematic: Format pane → Chart: chart type (formerly “Orientation”), variance basis and the deviation options (sketch: state before 1.45). German format pane shown; the English pane has the identical structure. State before 1.58: the settings new since 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-chart-layout.png)
 
 | Setting | Description | Options / default |
 | --- | --- | --- |
@@ -886,7 +886,7 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 
 #### Analysis
 
-![Schematic: Format pane → Chart → Analysis: cumulation (YTD), moving average, Top N, highlighting, inversion, materiality and pin shape. German format pane shown; the English pane has the identical structure. State before 1.58: the settings new in 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-chart-analyse.png)
+![Schematic: Format pane → Chart → Analysis: cumulation (YTD), moving average, Top N, highlighting, inversion, materiality and pin shape. German format pane shown; the English pane has the identical structure. State before 1.58: the settings new since 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-chart-analyse.png)
 
 | Setting | Description | Options / default |
 | --- | --- | --- |
@@ -1083,7 +1083,7 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 
 ### Data Labels
 
-![Schematic: Format pane → Data labels: display, density, size preset, scaling, text size, decimals, units, finance format and sum-safe rounding. German format pane shown; the English pane has the identical structure. State before 1.58: the settings new in 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-beschriftungen.png)
+![Schematic: Format pane → Data labels: display, density, size preset, scaling, text size, decimals, units, finance format and sum-safe rounding. German format pane shown; the English pane has the identical structure. State before 1.58: the settings new since 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-beschriftungen.png)
 
 | Setting | Description | Options / default |
 | --- | --- | --- |
