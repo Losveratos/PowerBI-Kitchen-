@@ -401,10 +401,10 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
      * month of the period or a fixed month. A bound role reportMonth wins.
      */
     reportMonth = dropdown("reportMonth", "Columns_ReportMonth", "Report month",
-        "Month of the month block, end of the _YTD window and of the \"_Nov\" marker (also the reporting date of stocks). Last month with AC data: as before (without AC the last month of the period). Last month of the analysed scenario: FC also counts the AC months (AC&FC), PL its PL months. Last month of the period: follows a slicer on the period. Fixed month: the text field below. A bound report month field wins. Default: last month with AC data",
+        "Month of the month block, end of the _YTD window and of the \"_Nov\" marker (also the reporting date of stocks). Last month with AC data: as before (without AC the last month of the period). Last month of the analysed scenario: FC also counts the AC months (AC&FC), PL its PL months. Last month of the period: meant for a period cut by a slicer; with AC as the analysed scenario the months after the last actuals otherwise show empty AC against full comparison values. Fixed month: the text field below. A bound report month field wins. Default: last month with AC data",
         reportMonthItems);
     reportMonthFixed = textInput("reportMonthFixed", "Columns_ReportMonthFixed", "Fixed report month",
-        "Period key (2026-11), month name (Nov, November) or number 1 to 12. With two years on the axis the later month counts. No match or empty: last month with AC data and a note below the table. Default: empty",
+        "Period key (2026-11), month name (Nov, November) or number 1 to 12. With two years on the axis the later month counts. No match or empty: the default report month and a note below the table. Default: empty",
         "e.g. 2026-11 or Nov");
     pctRevenue = toggle("pctRevenue", "Columns_PctRev", "% of revenue column",
         "Share of every row in the revenue base row, next to AC. Default: on", true);

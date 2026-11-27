@@ -1271,9 +1271,12 @@ export function modelHasStock(model: PnlModel): boolean {
  *  - a flow total with stocks below: sign × Σ of its children's window values.
  *
  * Without monthly series (no period role) every row keeps its delivered value
- * (node.computed). KPI rows without a stock keep node.computed, like the visual.
+ * (node.computed). KPI rows without a stock keep node.computed, like the visual —
+ * 1.9 with `kpiWindow` they are evaluated on the window values of their operands
+ * too (a margin of January to June, not of the whole period: the visual asks for
+ * it when the report month leaves its default, columns.reportMonth).
  */
-export function windowValue(model: PnlModel, node: PnlNode, s: Scenario, lo: number, hi: number): number | null {
+export function windowValue(model: PnlModel, node: PnlNode, s: Scenario, lo: number, hi: number, kpiWindow = false): number | null {
     if (model.months.length === 0 || FY_SCENARIOS.includes(s)) { return node.computed[s] ?? null; }
     let resolve = RESOLVER_OF.get(model);
     if (!resolve) { resolve = nodeResolver(model); RESOLVER_OF.set(model, resolve); }
@@ -1287,7 +1290,7 @@ export function windowValue(model: PnlModel, node: PnlNode, s: Scenario, lo: num
             v = null;
         } else if (t === "formula" || t === "kpi") {
             const ast = AST_OF.get(n);
-            if (ast && stockish(n)) {
+            if (ast && (stockish(n) || (kpiWindow && t === "kpi"))) {
                 v = evalAst(ast, resolve, () => undefined, n, rec);
                 if (n.error) { v = null; }
             } else {

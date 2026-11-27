@@ -109,8 +109,8 @@ export const UI_EN: Record<string, string> = {
     UI_ComboDeltaMag: "Variances magnified ×{0} against the value columns (scaling indicator)",
     UI_AcUnposted: "AC returns 0 instead of blank for {0} ({1} month(s) without postings, forecast present): treated as not posted, the forecast counts there. Better: let the actuals measure return BLANK for months nobody has posted.",
     // 1.9 the report month named by the fixed text or the role is not on the period axis
-    UI_RmMiss: "Report month \"{0}\" is not on the period axis: the table shows the last month with AC data.",
-    UI_RmEmpty: "The fixed report month is empty: the table shows the last month with AC data.",
+    UI_RmMiss: "Report month \"{0}\" is not on the period axis: the table shows the default report month.",
+    UI_RmEmpty: "The fixed report month is empty: the table shows the default report month.",
     UI_TreeNeedsRows: "The driver tree needs rows to grow from — an account or dimension hierarchy, or a formula / KPI row that references other rows (e.g. [EBIT]/[Net revenue]). Bind the level or account field first; a root row named in the format pane starts the tree at that card instead.",
     UI_BackToCard: "Back to this card",
     UI_TreeHint: "Value driver tree — ▾ opens and closes one node (Shift: whole limb), ⌖ makes a card the root, hovering a card zooms into its IBCS detail view, clicking its chart opens the tile view.",

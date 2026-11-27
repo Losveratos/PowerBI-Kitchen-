@@ -816,6 +816,8 @@ export class Visual implements IVisual {
     private mtdCache = -2;
     private mtdCacheVer = -1;
     private mtdCacheSeq = -1;
+    /** 1.9 the report month differs from the default index (the ac rule): every view reads the window */
+    private rmShift = false;
     /** 1.9 render counter: the report month is decided once per render */
     private renderSeq = 0;
     /** 1.9 last month with AC / FC / PL data, per model version (see reportmonth.lastMonthWith) */
@@ -1039,6 +1041,8 @@ export class Visual implements IVisual {
             this.applyPalette();
             if (!dataView) {
                 this.resetSegments();
+                // 1.9 no data view, no role value: a later view must not inherit the old month
+                this.rmRole = null;
                 this.showStart(undefined, null); this.events.renderingFinished(options); return;
             }
             this.trackSegments(dataView, options.operationKind);
@@ -1168,6 +1172,11 @@ export class Visual implements IVisual {
                 + "#" + String(v[0] ?? "") + "#" + String(v[v.length - 1] ?? ""));
         }
         for (const m of cat.values ?? []) {
+            // 1.9 the report-month and filter-info measures are no model data: a slicer that
+            // picks another month (a number like 202606 included) must not rebuild the model
+            // and drop the selection — the report month is decided afresh in every render
+            const rl = m.source.roles;
+            if (rl && (rl["reportMonth"] || rl["filterInfo"])) { continue; }
             const v = m.values;
             let sum = 0; let cnt = 0;
             for (let i = 0; i < v.length; i++) {
@@ -2444,7 +2453,7 @@ export class Visual implements IVisual {
         // the same window as the whole it is drawn in (hlFull has the same months)
         const model = this.hlFull ?? this.model!;
         const n = model.months.length;
-        if (n === 0) { return -1; }
+        if (n === 0) { this.rmShift = false; return -1; }
         // 1.9 the report month follows the settings, the role value and the analysed
         // scenario as well: decided once per render (and per model version)
         if (this.mtdCacheVer === this.modelVer && this.mtdCacheSeq === this.renderSeq && this.mtdCache >= -1) { return this.mtdCache; }
@@ -2460,6 +2469,10 @@ export class Visual implements IVisual {
             n, mode, minuend: min === "FC" ? "fc" : min === "PL" ? "pl" : "ac", last: this.rmLast,
             fixed: fx.source == null ? null : fx.idx,
         });
+        // 1.9 the default index (the ac rule, as up to 1.8): only a month that differs from it
+        // switches the views that read whole-period values (bars, waterfall YTD, tree, KPI rows)
+        // to the window — the default renders exactly as before
+        this.rmShift = this.mtdCache !== reportMonthIndex({ n, mode: "ac", minuend: "ac", last: this.rmLast, fixed: null });
         this.mtdCacheVer = this.modelVer;
         this.mtdCacheSeq = this.renderSeq;
         return this.mtdCache;
@@ -2468,6 +2481,29 @@ export class Visual implements IVisual {
     /** 1.9 columns.reportMonth (ac · minuend · period · fixed) */
     private rmMode(): ReportMonthMode {
         return reportMonthMode(this.settings?.columnsCard.reportMonth.value?.value);
+    }
+
+    /**
+     * 1.9 the report month left its default index: the views that read whole-period
+     * values (bars, waterfall YTD, tree cards and tiles, KPI rows) read the YTD window
+     * instead, so AC, reference and Δ talk about the same months. False under the
+     * default — those views render exactly as up to 1.8.
+     */
+    private rmShifted(): boolean {
+        this.mtdIndex();
+        return this.rmShift;
+    }
+
+    /** 1.9 the AC of the tree (cards, mini bridge, tile grid): the YTD window when the report month is shifted */
+    private treeAc(node: PnlNode): number | null {
+        return this.rmShifted() ? this.ytdDisplay(node, "ac") : displayValue(node, "ac");
+    }
+
+    /** 1.9 a KPI row over the YTD window (raw, calculation-signed), or undefined when the engine value applies */
+    private kpiWin(node: PnlNode, sc: Scenario, model: PnlModel = this.model!): number | null | undefined {
+        if (node.row.rowType !== "kpi" || this.stockWin(node) || sc === "fcfy" || sc === "plfy") { return undefined; }
+        if (!this.rmShifted() || this.ytdFull()) { return undefined; }
+        return windowValue(model, node, sc, 0, this.mtdIndex(), true);
     }
 
     /**
@@ -2524,7 +2560,8 @@ export class Visual implements IVisual {
      * without stocks keeps the whole bound period, exactly as before.
      */
     private viewDisplay(node: PnlNode, block: "mtd" | "ytd" | "fy", scen: Scenario): number | null {
-        if (block !== "fy" && this.stockModel()) { return this.blockDisplay(node, block, scen); }
+        // 1.9 a shifted report month: the window as well (AC and reference over the same months as Δ)
+        if (block !== "fy" && (this.stockModel() || this.rmShifted())) { return this.blockDisplay(node, block, scen); }
         return displayValue(node, scen);
     }
 
@@ -2564,6 +2601,9 @@ export class Visual implements IVisual {
      * intensive figures, not month sums.
      */
     private ytdDisplay(node: PnlNode, sc: Scenario, model: PnlModel = this.model!): number | null {
+        // 1.9 a KPI row over the window of a shifted report month (a margin of Jan..Jun)
+        const kw = this.kpiWin(node, sc, model);
+        if (kw !== undefined) { return kw == null ? null : (node.row.displayInvert ? -kw : kw); }
         // 1.7 a stock always reads its window (the same Stichtag for every scenario)
         if ((!this.stockWin(node) && (this.ytdFull() || node.row.rowType === "kpi"))
             || sc === "fcfy" || sc === "plfy") { return displayValue(node, sc); }
@@ -2578,6 +2618,9 @@ export class Visual implements IVisual {
         if (this.stockWin(node)) {
             return varianceOf(this.ytdRawSum(node, "ac"), this.ytdRawSum(node, ref), node.row.varianceInvert);
         }
+        // 1.9 a KPI row over the window of a shifted report month (Δ in pp of the window margins)
+        const ka = this.kpiWin(node, "ac");
+        if (ka !== undefined) { return varianceOf(ka, this.kpiWin(node, ref) ?? null, node.row.varianceInvert); }
         if (this.ytdFull() || node.row.rowType === "kpi") { return variance(node, ref, "ac"); }
         const a = this.ytdRawSum(node, "ac");
         const r = this.ytdRawSum(node, ref);
@@ -4400,8 +4443,10 @@ export class Visual implements IVisual {
         const deltaCombos = this.deltaCombos();
         for (const node of model.byId.values()) {
             if (node.row.rowType === "kpi") { continue; }
+            // 1.9 a shifted report month scales the bars by the window they draw
+            const shifted = this.rmShifted();
             for (const s of ["ac", "py", "pl", "fc", "fcfy", "plfy"] as Scenario[]) {
-                const v = node.computed[s];
+                const v = shifted && s !== "fcfy" && s !== "plfy" ? this.ytdRawSum(node, s) : node.computed[s];
                 if (v != null) { maxAbsVal = Math.max(maxAbsVal, Math.abs(v)); }
             }
             for (const dc of deltaCombos) {
@@ -6356,8 +6401,9 @@ export class Visual implements IVisual {
             if (wf.has(wkey)) { continue; }
             const read = c.block === "mtd"
                 ? (n: PnlNode): number | null => n.series[c.scen!]?.[li] ?? null
-                // 1.7 a model with stocks reads the YTD window (opening, flows and closing of one window)
-                : this.stockModel() && c.block !== "fy" ? (n: PnlNode): number | null => this.ytdRawSum(n, c.scen!)
+                // 1.7 a model with stocks reads the YTD window (opening, flows and closing of one window);
+                // 1.9 so does a shifted report month
+                : (this.stockModel() || this.rmShifted()) && c.block !== "fy" ? (n: PnlNode): number | null => this.ytdRawSum(n, c.scen!)
                     : (n: PnlNode): number | null => n.computed[c.scen!];
             wf.set(wkey, this.cascadeSegments(read));
         }
@@ -6710,8 +6756,10 @@ export class Visual implements IVisual {
             } else if (c.kind === "pct") {
                 cell = this.cell(geo.valW, "right", geo.fs - 1);
                 cell.style.cssText += `color:${C.soft};font-variant-numeric:tabular-nums;`;
-                const base = revBase?.computed.ac;
-                const v = node.computed.ac;
+                // 1.9 a shifted report month: the share of the block's own window
+                const shiftedPct = this.rmShifted() && c.block !== "fy";
+                const base = shiftedPct && revBase ? this.blockDisplay(revBase, c.block ?? "ytd", "ac") : revBase?.computed.ac;
+                const v = shiftedPct ? this.blockDisplay(node, c.block ?? "ytd", "ac") : node.computed.ac;
                 cell.textContent = !isRatio && base != null && base !== 0 && v != null
                     ? fmt.pct(Math.abs(v / base)) : "";
             } else {
@@ -7023,7 +7071,8 @@ export class Visual implements IVisual {
         const scen = c.scen!;
         if (isRatio) {
             cell.style.cssText += `font-style:italic;color:${C.soft};text-align:center;`;
-            cell.textContent = this.kpiText(node, displayValue(node, scen), fmt);
+            // 1.9 a shifted report month: the margin of the window
+            cell.textContent = this.kpiText(node, this.rmShifted() ? this.viewDisplay(node, c.block ?? "ytd", scen) : displayValue(node, scen), fmt);
             return cell;
         }
         const block = c.block ?? "ytd";
@@ -7078,11 +7127,12 @@ export class Visual implements IVisual {
         axis.setAttribute("stroke", C.ac); axis.setAttribute("stroke-width", "1");
         svg.appendChild(axis);
         // label: display value, outside — right of segment for growth, left for decrease.
-        // 1.9 a chosen report month labels the bar's own month (the segment reads mtdIndex);
-        // the default keeps the label of the last period month exactly as up to 1.8
-        const li = this.rmMode() === "ac" && this.rmRole == null ? this.model!.months.length - 1 : this.mtdIndex();
-        // 1.7 a model with stocks labels the value of the bar's own window
-        const rawV = this.stockModel() && block !== "fy"
+        // The month block's label reads the last period month while the segment reads
+        // mtdIndex — kept as up to 1.8 under the default report month (backlog); a shifted
+        // report month labels the bar's own window
+        const li = this.model!.months.length - 1;
+        // 1.7 a model with stocks labels the value of the bar's own window (1.9: a shifted report month too)
+        const rawV = (this.stockModel() || this.rmShifted()) && block !== "fy"
             ? (block === "mtd" ? (node.series[scen]?.[this.mtdIndex()] ?? null) : this.ytdRawSum(node, scen))
             : block === "mtd" ? (node.series[scen]?.[li] ?? null) : node.computed[scen];
         const dv = rawV == null ? null : (node.row.displayInvert ? -rawV : rawV);
@@ -7121,7 +7171,8 @@ export class Visual implements IVisual {
         const h = geo.rowH - 3;
         if (isRatio) {
             cell.style.cssText += `font-style:italic;color:${C.soft};text-align:center;`;
-            cell.textContent = this.kpiText(node, displayValue(node, c.scen!), fmt);
+            // 1.9 a shifted report month: the margin of the window
+            cell.textContent = this.kpiText(node, this.rmShifted() ? this.viewDisplay(node, c.block ?? "ytd", c.scen!) : displayValue(node, c.scen!), fmt);
             return cell;
         }
         // 1.7 a model with stocks reads the block's period window (viewDisplay)
@@ -8201,7 +8252,8 @@ export class Visual implements IVisual {
         const ns = "http://www.w3.org/2000/svg";
         const ref = this.ui!.ref;
         const isRatio = node.row.rowType === "kpi";
-        const acv = displayValue(node, "ac");
+        // 1.9 AC over the same window as the reference (a shifted report month)
+        const acv = this.treeAc(node);
         const refv = this.has[ref] ? this.ytdDisplay(node, ref) : null;
         if (acv == null && refv == null) { this.treeHint(g, box, s, "–"); return; }
         const lfs = 7.5 * s;
@@ -8525,7 +8577,7 @@ export class Visual implements IVisual {
         // references read over the same window as AC — "YTD _Aug" says so
         const ytdLbl = this.ytdFull() ? "YTD" : `YTD _${this.ytdMarker()}`;
         row(["", ytdLbl, isRatio && !node.row.kfmt ? "Δ " + this.ppUnit() : "Δ AC", "Δ%"], { bold: false });
-        row(["AC", num(displayValue(node, "ac")), "", ""], { bold: true });
+        row(["AC", num(this.treeAc(node)), "", ""], { bold: true });
         for (const sc of ["py", "pl", "fc"] as Scenario[]) {
             if (!this.has[sc]) { continue; }
             const v = this.ytdVariance(node, sc);
@@ -8782,7 +8834,7 @@ export class Visual implements IVisual {
             // compact card: no mini chart, only the AC value — the monthly
             // series the chart would have shown moves into the tooltip
             const vfs = 11 * s;
-            const acv = displayValue(card.node, "ac");
+            const acv = this.treeAc(card.node);
             const v = document.createElementNS(ns, "text");
             v.setAttribute("x", (card.x + pad + (vColor ? 3 * s : 0)).toFixed(2));
             v.setAttribute("y", (card.y + cardH - pad - 1.5 * s).toFixed(2));
@@ -11260,6 +11312,9 @@ export class Visual implements IVisual {
         }
         // the period-matched YTD window of the classic table (see ytdDisplay);
         // 1.7 a stock always reads its window
+        // 1.9 a KPI row over the window of a shifted report month
+        const kw = this.kpiWin(node, s);
+        if (kw !== undefined) { return kw; }
         if (!this.stockWin(node) && (this.ytdFull() || node.row.rowType === "kpi")) { return node.computed[s]; }
         return this.ytdRawSum(node, s);
     }
