@@ -1,6 +1,6 @@
 # Projekt-Status · PowerBI-Kitchen
 
-_Stand: 2026-11-25 · Übergabe-Notiz, damit eine neue Session/Person sofort anknüpfen kann._
+_Stand: 2026-11-27 · Übergabe-Notiz, damit eine neue Session/Person sofort anknüpfen kann._
 
 ## Was ist das
 
@@ -15,11 +15,11 @@ Vorbereitung (hängt organisatorisch, technisch ready). Die Visuals sind
   (wird nach jedem Squash-Merge auf `origin/main` zurückgesetzt)
 - **Schwester-Repo (nur Downloads):** `Losveratos/power-bi-custom-visuals-bydatenwg`
 
-## Die Produkte (Stand 25.11.2026)
+## Die Produkte (Stand 27.11.2026)
 
 | Produkt | Version | Ordner | Hinweise |
 | --- | --- | --- | --- |
-| ChartKitchen byDatenWG | 1.58.0.0 | `ibcsInspiredChartDeck/` | 14 Chart-Modi, Start-Hub, IBCS-Vorlagen C01–C25 (ohne C11), Jahressäule, Szenarien im Stapel, Stapel-Struktur und -Blöcke, Marimekko, gestapelte Fläche, kumulierte Linie mit R12, Serienlinien mit Index, Scatter-Zeitpfad und Quotenstrahlen, Blasen mit Anteil, Differenzmarker, Portfolio-Blasen, Small Multiples gegen Ø mit großer Kachel und fester Spaltenzahl, 21 Feldrollen, 4 Sprachen. Alle 62 Referenzblätter der IBCS-Vorlagen lassen sich nachbauen (1.56/1.57 live seit 23.11.2026, PR #69). 1.58 (Welle 1 aus dem Template-Prüfstand): Pinköpfe in Szenario-Notation, Abweichungsachse der Tabelle nach Basis, Scatter und technische Paneltitel ohne Typ-Titel, gerundete Null `labels.roundedZero`, KPI-Karten mit festem Raster, „PY n.a.“ und „+n Δ“; Doku DE/EN mit Bildern. GUID `chartKitchenByDatenWGD9DE0F7AD44D41058672C6FBF6F5A18D` |
+| ChartKitchen byDatenWG | 1.59.0.0 | `ibcsInspiredChartDeck/` | 14 Chart-Modi, Start-Hub, IBCS-Vorlagen C01–C25 (ohne C11), Jahressäule, Szenarien im Stapel, Stapel-Struktur und -Blöcke, Marimekko, gestapelte Fläche, kumulierte Linie mit R12, Serienlinien mit Index, Scatter-Zeitpfad und Quotenstrahlen, Blasen mit Anteil, Differenzmarker, Portfolio-Blasen, Small Multiples gegen Ø mit großer Kachel und fester Spaltenzahl, 21 Feldrollen, 4 Sprachen. Alle 62 Referenzblätter der IBCS-Vorlagen lassen sich nachbauen (1.56/1.57 live seit 23.11.2026, PR #69). 1.58 (Welle 1 aus dem Template-Prüfstand): Pinköpfe in Szenario-Notation, Abweichungsachse der Tabelle nach Basis, Scatter und technische Paneltitel ohne Typ-Titel, gerundete Null `labels.roundedZero`, KPI-Karten mit festem Raster, „PY n.a.“ und „+n Δ“; 1.59: Ellipse an Einzelelementen („Ellipse um“ Wert, Δ oder Δ %, Adressen Kategorie@Serie, Kachel|Kategorie, Σ, Strahl:), C14 bis C16 umkreisen ΔPL, ΔPL % bzw. AC; Doku DE/EN mit Bildern. GUID `chartKitchenByDatenWGD9DE0F7AD44D41058672C6FBF6F5A18D` |
 | P&L Statement byDatenWG | 1.8.5.0 | `pnlByDatenWG/` | Mega-Table (Templates T01A–12H inkl. T01C, T01D, T02D; Blatt-Optionen Ellipse, Margen-Δ% und Margen-Δ an der Achse, Notation wie im Referenzblatt; 1.8.4: Δ% n.a. bei Vorzeichenwechsel, Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins mit Kopf, FY-Kopf nach 12G, flache Listen, Maximieren ohne Überlauf; 1.8.5: fixierter Spaltenkopf breiter Tabellen wieder über seinen Spalten), Gesamtzeile über mehrere Wurzeln, Sortierung nach Δ%, Treiberbaum mit ROI-Baum 11A, Sankey, Bilanz/Cashflow (Bestandsgrößen), ⚡ Nur Ausnahmen, Start-Hub, IBCS-2.0-Skalierung. GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358` |
 | dataKitchenGantt | 2.3.1.0 | `dataKitchenGantt/` | Gruppenzeilen-Klick überall, skalierungs-fest (Version laut pbiviz.json, Stand 11/2026) |
 | fabscan | 0.6.1 | `fabric-app-scanner/` | Governance-Prüfung für Fabric Apps und den Tenant (PR #56): Abruf auch ohne Admin-Rechte, Monitoring-Item, Lauf über den ganzen Tenant, Ausnahmen mit Begründung, Abdeckung im Bericht, weniger Fehlalarme. Skill-ZIP in `downloads/`, Roadmap in `fabric-app-scanner/recherche/` |
@@ -40,6 +40,10 @@ jeweiligen Visual-Ordner.
 - **P&L Statement:** abgeschnittene Beschriftung „Jan“ in `test:render`, Fix in Arbeit (noch kein PR).
 - **Release ChartKitchen 1.58.0.0 und P&L Statement 1.8.4.0:** auf `main` (PR #77, 536970c). Offen sind der
   Browser-Lauf ohne Netzwerk für 1.58/1.8.4, das Schwester-Repo und dwg/Showcase.
+- **Release ChartKitchen 1.59.0.0** (Ellipse an Einzelelementen): Code, Tests, Paket, Downloads, cert-export,
+  Doku und Schnellstart DE/EN (neue Bilder `doku-assets/feature-ellipse-target.png`, `feature-ellipse-segment.png`)
+  und Paketprüfung der Sicherheitsseite liegen auf Branch `claude/ck-159-ellipse-77a440`; offen sind Merge nach
+  `main`, Browser-Lauf ohne Netzwerk, Schwester-Repo und dwg/Showcase.
 - **P&L Statement 1.8.5.0** (fixierter Spaltenkopf der klassischen Tabelle bei Tabellen breiter als die
   Kachel, Altfehler seit 0.13.1; Kopf folgt dem Zeilenfenster bei mehr als 300 Zeilen): Code, Tests, Paket,
   Downloads, Doku DE/EN und Paketprüfung der Sicherheitsseite in PR #80 (Branch
