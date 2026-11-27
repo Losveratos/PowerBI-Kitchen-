@@ -434,18 +434,60 @@ interface EmphAddr {
  * An entry that names a known category, series or tile stays a name (exact names win);
  * unknown forms are skipped. `sumNames` are the lower-cased names of the year column.
  */
+const EMPH_RAY_RX = /^(?:strahl|ray)\s*:/i;
+/** 1.59: the entries of chart.highlight; a comma between digits after "Strahl:"/"ray:"
+ *  belongs to the number (decimal comma, thousands), not to the list */
+export function splitEmphList(raw: string): string[] {
+    const text = String(raw || "").replace(/((?:strahl|ray)\s*:\s*[-\d.,]*\d),(?=\d)/gi, "$1\u0000")
+        .replace(/((?:strahl|ray)\s*:\s*[-\d.,\u0000]*\d),(?=\d)/gi, "$1\u0000");
+    return text.split(",").map(x => x.replace(/\u0000/g, ","));
+}
+/** 1.59: chart.highlight without its "Strahl:" entries (they name a ray, never a category) */
+export function stripEmphRays(raw: string): string {
+    const raw0 = String(raw || "");
+    if (!/(?:strahl|ray)\s*:/i.test(raw0)) { return raw0; }
+    return splitEmphList(raw0).filter(x => !EMPH_RAY_RX.test(x.trim())).join(",");
+}
+/**
+ * 1.59: the ratio of a "Strahl:" entry, as candidates: "0,70" and "0.70" read 0.7; "70%" or
+ * "70 %" read 0.7; one separator with exactly three digits behind a non-zero integer
+ * ("1.250", "1,250") reads both ways (1.25 and 1250, the shown precision decides);
+ * "1.250,5" and "1,250.5" read 1250.5; anything else is unknown (empty list)
+ */
+export function emphRayValues(num: string): number[] {
+    let t = num.replace(/\s+/g, "");
+    let div = 1;
+    if (t.endsWith("%")) { div = 100; t = t.slice(0, -1); }
+    if (!/^\d[\d.,]*$/.test(t)) { return []; }
+    const out: number[] = [];
+    const seps = t.replace(/\d/g, "");
+    if (seps.length === 0) { out.push(Number(t)); }
+    else if (seps.length === 1) {
+        const [a, b] = t.split(/[.,]/);
+        out.push(Number(`${a}.${b}`));
+        if (b.length === 3 && Number(a) > 0) { out.push(Number(a + b)); }
+    } else {
+        // thousands groups, the last separator differs: "1.250,5" / "1,250.5"
+        const last = seps[seps.length - 1], grp = seps.slice(0, -1);
+        if (grp.split("").every(c => c === grp[0]) && grp[0] !== last) {
+            const i = t.lastIndexOf(last);
+            out.push(Number(t.slice(0, i).replace(/[.,]/g, "") + "." + t.slice(i + 1)));
+        } else if (seps.split("").every(c => c === seps[0])) {
+            out.push(Number(t.replace(/[.,]/g, "")));
+        }
+    }
+    return out.map(v => v / div).filter(v => isFinite(v) && v > 0);
+}
 export function parseEmphAddr(raw: string, known: Set<string>, sumNames: string[]): EmphAddr | null {
-    const text = String(raw || "").replace(/((?:strahl|ray)\s*:\s*-?\d+),(\d)/gi, "$1\u0000$2");
     const out: EmphAddr = { segs: [], tiles: [], sum: false, rays: [] };
-    for (const part of text.split(",")) {
-        const e = part.replace(/\u0000/g, ",").trim().toLowerCase();
-        if (!e || known.has(e)) { continue; }
-        const ray = /^(?:strahl|ray)\s*:\s*(-?\d+(?:[.,]\d+)?)$/.exec(e);
+    for (const part of splitEmphList(raw)) {
+        const e = part.trim().toLowerCase();
+        const ray = /^(?:strahl|ray)\s*:\s*(.+)$/.exec(e);
         if (ray) {
-            const k = Number(ray[1].replace(",", "."));
-            if (isFinite(k) && k > 0) { out.rays.push(k); }
+            out.rays.push(...emphRayValues(ray[1]));
             continue;
         }
+        if (!e || known.has(e)) { continue; }
         if (e === "σ" || sumNames.includes(e)) { out.sum = true; continue; }
         const bar = e.indexOf("|");
         if (bar >= 0) {
@@ -1465,6 +1507,8 @@ export class Visual implements IVisual {
     private root: HTMLElement;
     private svg: SVGSVGElement;
     private viewW = 0;
+    /** 1.59: viewport height (keeps the single-number ellipses inside the visual) */
+    private viewH = 0;
     private selectionManager: ISelectionManager;
     private tooltipService: ITooltipService;
     private formattingSettings: VisualFormattingSettingsModel;
@@ -1969,6 +2013,7 @@ export class Visual implements IVisual {
             const width = options.viewport.width;
             const height = options.viewport.height;
             this.viewW = width;
+            this.viewH = height;
             this.svg.setAttribute("width", String(width));
             this.svg.setAttribute("height", String(height));
 
@@ -7123,7 +7168,8 @@ export class Visual implements IVisual {
             faint: hc ? fg : dark ? DARK_FAINT : FAINT,
             wash: hc ? bgc : dark ? DARK_WASH : WASH,
             band: hc ? bgc : dark ? DARK_BAND : BAND,
-            highlight: this.listWithFlag(String(s.chartCard.highlight.value), "emphasize"),
+            // 1.59: "Strahl:" entries name a ray, never a category ("Strahl:0,70" is no "70")
+            highlight: this.listWithFlag(stripEmphRays(String(s.chartCard.highlight.value)), "emphasize"),
             highlightEllipse: String((s.chartCard.highlightStyle.value as powerbi.IEnumMember)?.value) === "ellipse",
             emphTarget: this.emphTargetOf(String((s.chartCard.highlightTarget.value as powerbi.IEnumMember)?.value ?? "all")),
             emphAddr: this.emphAddrOf(points),
@@ -9562,6 +9608,7 @@ export class Visual implements IVisual {
         if (this.emphSum(cfg)) {
             this.pushEmphTarget(bg, cfg, { role: cfg.emphTarget, strict: true, addr: "sum",
                 texts: [iwfTotVal, this.tagEmph(pt as SVGTextElement, "delta"), iwfTotPin] });
+            this.emphCapsule.set(pt, { cx: pcx, cy: pcy, w: pw, h: ph });
         }
 
         // ------- 1.55 (B09, IBCS 05X): second net element (see `second` above): a thin
@@ -11988,7 +12035,9 @@ export class Visual implements IVisual {
 
             this.attachInteraction(g, p, cfg);
             // 1.59: the Σ address rings the Σ row (sheets 04A to 04C)
-            if (row.isTotal && this.emphSum(cfg)) { this.pushEmphTarget(g, cfg, { role: cfg.emphTarget, strict: true, addr: "sum", cat: p.cat }); }
+            if (row.isTotal && this.emphSum(cfg) && !this.emphPlain(cfg, p.cat)) {
+                this.pushEmphTarget(g, cfg, { role: cfg.emphTarget, strict: true, addr: "sum", cat: p.cat });
+            }
             if (isParent) {
                 // clicking a parent row toggles its children (crossfilter stays on the
                 // child rows — the parent's sel is null, so attachInteraction is inert)
@@ -17632,7 +17681,12 @@ export class Visual implements IVisual {
                 "font-size": lf, fill: yCol, "font-family": FONT, ...halo }, gy);
             tY.textContent = d.ty;
             // 1.59: highlightTarget = delta rings Δ Y of the highlighted unit (sheet 07D)
-            if (cfg.highlightEllipse && cfg.emphTarget === "delta") {
+            // (a named unit listed in chart.highlight; a single unnamed path only when one of
+            // its periods is listed)
+            const unitHit = d.u.name != null
+                ? this.emphPlain(cfg, d.u.name) || this.emphTileHit(cfg, d.u.name.trim().toLowerCase())
+                : d.u.nodes.some(q => q != null && this.emphPlain(cfg, q.cat));
+            if (cfg.highlightEllipse && cfg.emphTarget === "delta" && unitHit) {
                 this.pushEmphTarget(gy, cfg, { role: "delta", texts: [this.tagEmph(tY as SVGTextElement, "delta")], cat: d.u.name ?? "" });
             }
             // B18 review (m2): arrow column and both delta texts are reserved for the labels
@@ -19456,6 +19510,9 @@ export class Visual implements IVisual {
                     if (!emphAt(i)) { continue; }
                     const t = lbl.querySelector(`[data-icd="area-total-label"][data-i="${i}"]`);
                     const plain = this.emphPlain(cfg, cats[i]) || (leaf[i] !== cats[i] && this.emphPlain(cfg, leaf[i]));
+                    const tile = !plain && (this.emphTileHit(cfg, cats[i].trim().toLowerCase())
+                        || this.emphTileHit(cfg, leaf[i].trim().toLowerCase()));
+                    if (!plain && !tile) { continue; }
                     if (tgt == null && plain) { ringAround(t); }
                     else if (t) {
                         // a tile address (or a role) takes the marked path with data-target
@@ -20682,6 +20739,7 @@ export class Visual implements IVisual {
             P.forEach((_, i) => {
                 if (!emphAt(i)) { return; }
                 const plain = this.emphPlain(cfg, P[i].cat);
+                if (!plain && !this.emphTileHit(cfg, P[i].cat.trim().toLowerCase())) { return; }
                 if (tgt == null && plain) {
                     ring(lbl.querySelector(`[data-icd="sf-stock-label"][data-i="${i}"]`)
                         ?? lbl.querySelector(`[data-icd="sf-label-net"][data-i="${i}"]`));
@@ -21639,8 +21697,9 @@ export class Visual implements IVisual {
                             const gap = orientation === "columns"
                                 ? cfg.labelFont + 2
                                 : valueTexts[i].length * cfg.labelFont * 0.56 + 8;
-                            this.drawEndLabelAt(g, cx, anchor, p.value >= 0, mainScale,
-                                orientation, vText, cfg.labelFont, vColor, gap, cfg.paper);
+                            // 1.59: the coloured second label is the Δ % (else the Δ)
+                            this.tagEmph(this.drawEndLabelAt(g, cx, anchor, p.value >= 0, mainScale,
+                                orientation, vText, cfg.labelFont, vColor, gap, cfg.paper), p.varRel != null ? "deltaPct" : "delta");
                         }
                     }
                 } else if (plOnly(p) && cfg.showLabels && showValueAt(i)) {
@@ -21661,8 +21720,8 @@ export class Visual implements IVisual {
                         const gap = orientation === "columns"
                             ? cfg.labelFont + 2
                             : valueTexts[i].length * cfg.labelFont * 0.56 + 8;
-                        this.drawEndLabelAt(g, pcx, anchor, plv >= 0, mainScale,
-                            orientation, vText, cfg.labelFont, vColor, gap, cfg.paper);
+                        this.tagEmph(this.drawEndLabelAt(g, pcx, anchor, plv >= 0, mainScale,
+                            orientation, vText, cfg.labelFont, vColor, gap, cfg.paper), p.varRel != null ? "deltaPct" : "delta");
                     }
                 }
             }
@@ -23338,7 +23397,8 @@ export class Visual implements IVisual {
             // 1.59: Δ and Δ % of the marker at a highlighted To category (sheet 01A: +12%);
             // a marker on a series also answers its "To@Series" address
             if (cfg.highlightEllipse && cfg.emphTarget != null && t
-                && (this.isEmph(cfg, m.spec.to) || this.emphSegHit(cfg, m.spec.to, m.spec.series))) {
+                && (this.emphPlain(cfg, m.spec.to) || this.emphTileHit(cfg, m.spec.to.trim().toLowerCase())
+                    || (m.spec.series != null && this.emphSegHit(cfg, m.spec.to, m.spec.series)))) {
                 const open = text.lastIndexOf(" (");
                 const hasPct = !m.pp && open > 0 && text.endsWith(")");
                 const tt = t as SVGTextElement;
@@ -23620,10 +23680,11 @@ export class Visual implements IVisual {
         if (cfg.highlight.size === 0 || name == null) { return false; }
         const n = name.trim().toLowerCase();
         if (cfg.highlight.has(n)) { return true; }
-        // 1.59: an address names its category too (band style: the band of that category,
-        // a tile address only inside its tile)
+        // 1.59: a tile address names its category inside its tile; a (valid) segment
+        // address falls back to its category only in the band style (the ellipse rings
+        // the segment itself, the category stays unmarked)
         const a = cfg.emphAddr;
-        return a != null && (a.segs.some(sg => sg.cat === n) || this.emphTileHit(cfg, n));
+        return a != null && ((!cfg.highlightEllipse && a.segs.some(sg => sg.cat === n)) || this.emphTileHit(cfg, n));
     }
 
     /** 1.59: the category is listed by name (not only through an address) */
@@ -23660,13 +23721,27 @@ export class Visual implements IVisual {
         const raw = String(this.formattingSettings.chartCard.highlight.value || "");
         if (!raw.trim()) { return null; }
         const known = new Set<string>();
-        const add = (x: string | null | undefined) => { if (x != null) { known.add(x.trim().toLowerCase()); } };
+        // stack cells that exist: "category¦series" (the full category name of the stack row)
+        const cells = new Set<string>();
+        const lc = (x: string) => x.trim().toLowerCase();
+        const add = (x: string | null | undefined) => { if (x != null) { known.add(lc(x)); } };
         for (const p of points) {
             add(p.cat); add(p.stackSeries); add(p.group);
             if (p.catLevels) { p.catLevels.forEach(add); }
+            if (p.stackSeries != null) {
+                cells.add(`${lc(p.cat)}¦${lc(p.stackSeries)}`);
+            }
         }
-        const own = (this.formattingSettings.chartCard.yearColumnLabel.value || "").trim().toLowerCase();
-        return parseEmphAddr(raw, known, own ? [own] : []);
+        // the Σ names: the year column label and (decision 27.11.2026) the Σ row label of stacks
+        const cc = this.formattingSettings.chartCard;
+        const sumNames = [cc.yearColumnLabel.value, cc.stackTotalLabel.value]
+            .map(v => lc(String(v || ""))).filter(v => v);
+        const a = parseEmphAddr(raw, known, sumNames);
+        if (!a) { return null; }
+        // a segment address is valid only when its category and series meet in the data;
+        // otherwise it is skipped silently (no band, no bold category)
+        a.segs = a.segs.filter(sg => cells.has(`${sg.cat}¦${sg.series}`));
+        return a.segs.length || a.tiles.length || a.sum || a.rays.length ? a : null;
     }
 
     /** 1.59: the tile drawn now (lower-cased name, null outside small multiples) */
@@ -24253,7 +24328,8 @@ export class Visual implements IVisual {
             t.textContent = text;
             g.setAttribute("aria-label", `${p.cat}: ${cfg.scenL.ac}${m.fc ? "+" + cfg.scenL.fc : ""} − ${basisName} ${text}`);
             // 1.59: highlightTarget = delta rings the gap of a highlighted category (sheet 07C)
-            if (cfg.highlightEllipse && cfg.emphTarget === "delta" && this.isEmph(cfg, p.cat)) {
+            if (cfg.highlightEllipse && cfg.emphTarget === "delta"
+                && (this.emphPlain(cfg, p.cat) || this.emphTileHit(cfg, p.cat.trim().toLowerCase()))) {
                 this.pushEmphTarget(g, cfg, { role: "delta", texts: [this.tagEmph(t as SVGTextElement, "delta")], cat: p.cat });
             }
         });
@@ -25167,6 +25243,13 @@ export class Visual implements IVisual {
     private drawEmphEllipses(): void {
         const list = this.ellipseTargets;
         this.ellipseTargets = [];
+        // 1.59: at most one ellipse per number once a filtered target is involved (a name
+        // and an address on the same row); plain targets among themselves stay as in 1.58
+        const ringedAny = new Map<Element, Set<string>>(), ringedFilt = new Map<Element, Set<string>>();
+        const seen = (m: Map<Element, Set<string>>, el: Element, k: string) => m.get(el)?.has(k) === true;
+        const mark = (m: Map<Element, Set<string>>, el: Element, k: string) => {
+            const set = m.get(el) ?? new Set<string>(); set.add(k); m.set(el, set);
+        };
         for (const t of list) {
             const filt = t.role !== undefined || t.seg === true || t.texts !== undefined || t.strict === true || t.addr !== undefined;
             const extra = filt ? { "data-target": t.role ?? "all", ...(t.addr ? { "data-addr": t.addr } : {}) } : {};
@@ -25196,18 +25279,46 @@ export class Visual implements IVisual {
                     parts = fit.some(tg => !tg.sub) ? [null] : fit.map(tg => tg.sub as [number, number]);
                 }
                 for (const sub of parts) {
+                    const key = sub ? sub.join(":") : "";
+                    if (filt ? seen(ringedAny, tx, key) : seen(ringedFilt, tx, key)) { continue; }
                     let b: { x: number; y: number; width: number; height: number };
                     try { b = sub ? this.subTextBox(tx, sub) : tx.getBBox(); } catch { continue; }
                     if (!b || b.width <= 0 || b.height <= 0) { continue; }
+                    let cx = b.x + b.width / 2, cy = b.y + b.height / 2, rx = b.width / 2 + 5, ry = b.height / 2 + 3;
+                    if (filt) {
+                        // 1.59: a number in a pill (net callout of the bridge) gets an ellipse
+                        // set off around the pill
+                        const cap = this.emphCapsule.get(tx);
+                        if (cap) { ({ cx, cy, rx, ry } = this.capsuleEllipse(cap)); }
+                        // 1.59: kept inside the visual (a number at the right or left edge
+                        // would lose part of its ellipse to the viewport)
+                        if (this.viewW > 0) { cx = Math.min(Math.max(cx, rx + 1), this.viewW - rx - 1); }
+                        if (this.viewH > 0) { cy = Math.min(Math.max(cy, ry + 1), this.viewH - ry - 1); }
+                    }
+                    mark(ringedAny, tx, key);
+                    if (filt) { mark(ringedFilt, tx, key); }
                     const e = this.el("ellipse", {
-                        cx: b.x + b.width / 2, cy: b.y + b.height / 2,
-                        rx: b.width / 2 + 5, ry: b.height / 2 + 3,
+                        cx, cy, rx, ry,
                         fill: "none", stroke: t.ink, "stroke-width": 1.3, "data-icd": "emph-ellipse", ...extra
                     }, t.g);
                     e.setAttribute("pointer-events", "none");
                 }
             }
         }
+    }
+
+    /** 1.59: pill (capsule) behind a number, ringed with a visible gap of 4 px */
+    private emphCapsule = new WeakMap<Element, { cx: number; cy: number; w: number; h: number }>();
+
+    /** 1.59: smallest axis-parallel ellipse that keeps 4 px (ends 6 px) around a capsule */
+    private capsuleEllipse(c: { cx: number; cy: number; w: number; h: number }): { cx: number; cy: number; rx: number; ry: number } {
+        const m = 4, r = c.h / 2 + m, ctr = Math.max(0, c.w / 2 - c.h / 2), a = ctr + r + 2;
+        let b = r;
+        for (let d = 0; d <= 90; d += 3) {
+            const x = ctr + r * Math.cos(d * Math.PI / 180), y = r * Math.sin(d * Math.PI / 180);
+            if (x < a) { b = Math.max(b, y / Math.sqrt(1 - (x / a) * (x / a))); }
+        }
+        return { cx: c.cx, cy: c.cy, rx: a, ry: b };
     }
 
     /** 1.59: box of the characters [start, start + n) of a text (difference marker Δ %) */
