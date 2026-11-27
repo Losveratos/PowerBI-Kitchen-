@@ -3712,13 +3712,20 @@ export class Visual implements IVisual {
         return /^[-−]/.test(t) ? "−" + t.slice(1) : t.charAt(0) === "(" ? t : "−" + t;
     }
 
+    /** Intl.NumberFormat instances of fmtPercent by locale and decimals: constructing
+     *  one per label dominated renders with many categories */
+    private pctFmtCache = new Map<string, Intl.NumberFormat>();
+
     private fmtPercent(v: number, whole = false): string {
         // 1.52: at most 3 digits ("+123%", not "+123,4%"); an exact zero is unsigned
         // 1.56 (B13 part 2 review, m4): whole percent in Δ-only tiles (sheet 13D)
         const dec = whole || Math.abs(v) >= 99.95 ? 0 : 1;
-        const nf = new Intl.NumberFormat(this.host.locale, {
-            minimumFractionDigits: dec, maximumFractionDigits: dec
-        });
+        const nfKey = `${this.host.locale}|${dec}`;
+        let nf = this.pctFmtCache.get(nfKey);
+        if (!nf) {
+            nf = new Intl.NumberFormat(this.host.locale, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+            this.pctFmtCache.set(nfKey, nf);
+        }
         const body = nf.format(Math.abs(v));
         // 1.52.2: only an exact zero is unsigned; "+0,0%" / "−0,0%" keep the direction
         // 1.58 (Welle 1): … unless labels.roundedZero = plain
