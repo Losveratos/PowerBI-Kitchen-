@@ -92,6 +92,8 @@ const OP_APPEND = 1;
 /** safety cap of the segmented loading: beyond this many category rows the visual
  *  requests no further segments (an SVG chart with 30k marks is not readable anyway) */
 const FETCH_MAX_ROWS = 30000;
+/** SVG attributes that must not be negative (see el()) */
+const SIZE_ATTRS = new Set(["width", "height", "r", "rx", "ry", "stroke-width"]);
 
 /**
  * 1.49 IBCS chart templates (C01–C13 of the IBCS template library; 1.54: + C14–C19) as presets of
@@ -25260,7 +25262,12 @@ export class Visual implements IVisual {
     ): SVGElementTagNameMap[K] {
         const node = document.createElementNS(SVG_NS, tag);
         for (const k of Object.keys(attrs)) {
-            node.setAttribute(k, String(attrs[k]));
+            let v = attrs[k];
+            // a negative size or a non-finite number is an invalid SVG attribute and the
+            // browser logs a console error for it (tiny viewports, thousands of cards);
+            // clamp to 0, the element then simply draws nothing
+            if (typeof v === "number" && (!Number.isFinite(v) || (v < 0 && SIZE_ATTRS.has(k)))) { v = 0; }
+            node.setAttribute(k, String(v));
         }
         parent.appendChild(node);
         return node;
