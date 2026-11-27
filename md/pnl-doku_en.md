@@ -6,7 +6,7 @@ Power BI visual · End-user documentation
 
 The IBCS-inspired P&L visual for Power BI: a statement straight from your account dimension — as a classic table or as a mega table with the IBCS templates T01–T04, 12A, 12G and 12H as well as balance sheet and cash flow (T05A/T05B), plus structure bars, row waterfall, value driver tree, Sankey and tile zoom. This documentation leads from the import through data model, views and templates to the complete settings reference.
 
-Version · **1.8.5.0** · As of · **2026-11-27** · IBCS-inspired
+Version · **1.9.0.0** · As of · **2026-11-27** · IBCS-inspired
 
 ## Contents
 
@@ -21,7 +21,7 @@ Version · **1.8.5.0** · As of · **2026-11-27** · IBCS-inspired
 9. [Interaction](#interaction)
 10. [Deviations from the IBCS sheets](#deviations)
 11. [Troubleshooting](#faq)
-12. [Version note 1.8.5.0](#version)
+12. [Version note 1.9.0.0](#version)
 
 ## 01 · What is the visual?
 
@@ -47,7 +47,7 @@ The notation follows the **IBCS® principles**: AC filled in dark gray (#404040)
 
 > **Thank you, IBCS.** This visual is heavily inspired by the ideas of IBCS® – International Business Communication Standards. Without their great resources, exceptional content and, above all, groundbreaking conceptual work, something like this visual would not have been possible. Therefore: thank you. Not sponsored by, licensed by or associated with the IBCS Association.
 
-This guide describes version **1.8.5.0**. Every default in the settings reference has been checked against the visual's settings model. New in 1.8.5: the frozen column header sits over its columns again in tables wider than the tile. New in 1.8.4: Δ% “n.a.” at a sign change and at reference 0, threshold red and ⚡ on the printed value, capped pins with their head and an adjustable outlier threshold, the FY head AC&FC as in sheet 12G, flat lists without spacer rows, “Use the whole tile” without overflow and the rounded zero without a sign in every template (chapters 06, 08 and 09, [notation since 1.8.4](#notation184)). New in 1.8.3: margin values in the value cascade (12G), the notation as in the reference sheet for 11A, 12G and 12H (chapter 08). New in 1.8.2: an ellipse around the Δ number of highlighted rows, the relative change of margins in the Δ% field, and the margin Δ at the axis can be switched off (chapter 08). New in 1.7.1: tile zoom with its own variance zone and scaling indicator, stocks in the tile as stands, AC 0 in unposted months treated as not posted (chapters 06 and 11). New in 1.7: **stocks & flows** with the templates T05A balance sheet and T05B cash flow (chapters 05 and 07), **⚡ Only exceptions** (chapter 09), the cards **Layout** and **Toolbar colours** (chapter 08) and **cross-highlight** in the Sankey (chapters 06 and 09). New in 1.6: the fifth view, Sankey (chapter 06), and the “offer views” switches (chapter 08). New since 1.5: scaling following IBCS 2.0 / ISO 24896 as the default in every view (one scale per unit, outlier zone, scale note; chapter 06), collapsible control bars (☰, chapter 08) and the auto headline as a full sentence. Since 1.3 and 1.4: the start hub (chapter 03) with the template gallery by purpose, “🚀 Get started”, the HD · Full HD · UHD font-size bar and docs button, ☰ Start as the first toolbar button, “↺ Back to template” including re-apply, and the calm landing card for readers.
+This guide describes version **1.9.0.0**. Every default in the settings reference has been checked against the visual's settings model. New in 1.9: the selectable [report month](#reportmonth) (a setting with four modes and a role for a separate slicer); the FC templates set it to the last month of the analysed scenario. New in 1.8.5: the frozen column header sits over its columns again in tables wider than the tile. New in 1.8.4: Δ% “n.a.” at a sign change and at reference 0, threshold red and ⚡ on the printed value, capped pins with their head and an adjustable outlier threshold, the FY head AC&FC as in sheet 12G, flat lists without spacer rows, “Use the whole tile” without overflow and the rounded zero without a sign in every template (chapters 06, 08 and 09, [notation since 1.8.4](#notation184)). New in 1.8.3: margin values in the value cascade (12G), the notation as in the reference sheet for 11A, 12G and 12H (chapter 08). New in 1.8.2: an ellipse around the Δ number of highlighted rows, the relative change of margins in the Δ% field, and the margin Δ at the axis can be switched off (chapter 08). New in 1.7.1: tile zoom with its own variance zone and scaling indicator, stocks in the tile as stands, AC 0 in unposted months treated as not posted (chapters 06 and 11). New in 1.7: **stocks & flows** with the templates T05A balance sheet and T05B cash flow (chapters 05 and 07), **⚡ Only exceptions** (chapter 09), the cards **Layout** and **Toolbar colours** (chapter 08) and **cross-highlight** in the Sankey (chapters 06 and 09). New in 1.6: the fifth view, Sankey (chapter 06), and the “offer views” switches (chapter 08). New since 1.5: scaling following IBCS 2.0 / ISO 24896 as the default in every view (one scale per unit, outlier zone, scale note; chapter 06), collapsible control bars (☰, chapter 08) and the auto headline as a full sentence. Since 1.3 and 1.4: the start hub (chapter 03) with the template gallery by purpose, “🚀 Get started”, the HD · Full HD · UHD font-size bar and docs button, ☰ Start as the first toolbar button, “↺ Back to template” including re-apply, and the calm landing card for readers.
 
 ## 02 · The product family
 
@@ -183,7 +183,7 @@ Readers, PDF export and subscriptions never see the hub, the overlay or the bar.
 
 ### 1 · Import the visual
 
-1. Download the file [`pnlByDatenWG…1.8.5.0.pbiviz`](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.8.5.0.pbiviz) (extension `.pbiviz`, also via the button at the top right).
+1. Download the file [`pnlByDatenWG…1.9.0.0.pbiviz`](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.9.0.0.pbiviz) (extension `.pbiviz`, also via the button at the top right).
 2. In Power BI Desktop: *Visualizations* → *⋯* → *Import a visual from a file* and pick the `.pbiviz`. An older version is replaced.
 3. Draw the visual generously (at least about 1200 × 800 px) — the toolbar and two column blocks need width. Freshly placed, it shows the **start hub** in edit mode (chapter 03): “🚀 Get started” walks you through fields, template and fine-tuning with ticks, “Show demo” opens the example statement on which views, toolbar and templates already work.
 
@@ -226,7 +226,7 @@ At most one field per role, at most eight level columns. The visual reads every 
 | PY (Previous Year) | Measure | Previous-year value, drawn gray — basis of ΔPY. |
 | PL (Plan / Budget) | Measure | Plan or budget value, drawn outlined — basis of ΔPL; in the mega table also the analysed scenario (plan statement, 12H). |
 | FC (Forecast) | Measure | Forecast value, drawn hatched; can be the analysed scenario of the mega table (T02E/F, T03B, T04D/E). |
-| Period (month) | Grouping | Month column for sparklines, the month and YTD block, the second period block and the monthly cards. Read formats: YYYY-MM, YYYY-MM-DD, ISO timestamps, YYYY/MM, date columns, German and English month names (long/short, with year) and numbers 1–12. “Month” is the last month *with AC data*; YTD is the period-matched window up to it. |
+| Period (month) | Grouping | Month column for sparklines, the month and YTD block, the second period block and the monthly cards. Read formats: YYYY-MM, YYYY-MM-DD, ISO timestamps, YYYY/MM, date columns, German and English month names (long/short, with year) and numbers 1–12. “Month” is by default the last month *with AC data*, selectable since 1.9 ([report month](#reportmonth)); YTD is the period-matched window up to it. |
 | Column category | Grouping · 1.2 | Optional, classic table only: the column set of the YTD block repeats once per value of this field (e.g. segment or quarter) under a group header, followed by the total block. Mega table, bars and waterfall ignore the field. |
 | Row type | Grouping | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (case-insensitive). KPI is a margin row: % display, Δ in percentage points. Since 1.7 a token may follow in the same cell: `stock` (stock) or `opening` (opening balance), e.g. `Account stock` (since 1.8 a token on KPI rows sets the number format: `factor` for a capital turnover of 1.3 or `amount` for an amount with its unit, e.g. `KPI factor`) — see “Stocks & flows” below. |
 | Formula definition | Grouping | For formula and KPI rows, e.g. `[EBITDA]/[Revenue]`: `+ − * /` and parentheses, reference by unique row name, formula on formula allowed. A circular reference shows as an error on the row. |
@@ -236,6 +236,7 @@ At most one field per role, at most eight level columns. The visual reads every 
 | Sort order | Grouping | Number per row that fixes the P&L order within the parent (e.g. 10, 20, 30). |
 | Comment | Grouping | Comment text per row — shown as a numbered marker (①, ②) with a footnote and in the tooltip. |
 | Filter info (footer) | Measure (text) | Text measure carrying the current filter context (e.g. via `CONCATENATEX`/`SELECTEDVALUE`) — shown as a second footer line when the filter footer is enabled. Report filters are otherwise invisible to custom visuals. |
+| Report month | Measure (text or number) · 1.9 | Optional: measure naming the report month, e.g. from a separate month slicer (`SELECTEDVALUE`). Wins over the *Report month* setting; the period axis keeps every month. See “Report month (1.9)” below. |
 | FC Full Year (outlook) | Measure | Full-year forecast (AC&FC) as a scalar, repeated on every month row; the first value wins, never summed. Unlocks the FY outlook (mega table block kind FY, template 12G). |
 | PL Full Year | Measure | Full-year plan scalar for the outlook block. The FY block of the classic table needs both FY fields. |
 
@@ -285,6 +286,41 @@ Cells without a token are read as before 1.7 (a row type such as “net margin�
 ### Column category (1.2)
 
 A field such as segment or quarter in **Column category** makes the classic table repeat its column set per category value — the column set of the YTD block (otherwise of the first block) stands under one group header per value, followed by the existing blocks as “Total”. Each category calculates completely, formulas and margins included; the months lie on the calendar of the overall model, and one uniform Δ scale applies across all blocks. At most 24 categories; further values are named in a footnote. “% of revenue” and sum-safe rounding stay in the total block. Measures must be additive (total = sum of the categories), otherwise the total block shows the sum instead of the model value. Mega table, bars and waterfall ignore the role; in edit mode a note below the table says so.
+
+### Report month (1.9)
+
+The **report month** is the month the table talks about: the month block, the end of the _YTD window (PY, PL and FC are cut to it), the “_Nov” marker in the heads and the reporting date of stocks. Up to 1.8 it was always the last month with AC data. The forecast sheets T01D, T02E and T02F, however, show “November FC” while actuals only reach August. Since 1.9 you pick the month under Columns & mega table → Table → *Report month* (visible with a bound period):
+
+| Setting | Month | Use |
+| --- | --- | --- |
+| Last month with AC data | as up to 1.8; without AC data the last month of the period | default, actuals reports |
+| Last month of the analysed scenario | FC: the last month with AC or FC data (AC&FC), PL: the last PL month; the classic views analyse AC | forecast and plan reports, set by the FC templates |
+| Last month of the period | the last month of the bound period | a period cut by a slicer; on a full axis with AC the months after the last actuals show empty AC against full comparison values |
+| Fixed month (text field) | text field *Fixed report month*: `2026-11`, `Nov`, `November` or `11`; with two years on the axis the later one | a fixed reporting date |
+
+- **FC templates:** T01D, T02E, T02F, T03B, T04D and T04E set “Last month of the analysed scenario” when applied, every other template “Last month with AC data”. A template applied before 1.9 keeps the default until you apply it again.
+- **December trap:** “Last month of the analysed scenario” takes the last month with AC or FC data. If the forecast runs to December (the usual case), a freshly applied FC template shows December. For the sheet’s November use the fixed month or the role below.
+- **The FC measure delivers AC&FC:** the visual does not join actuals and forecast itself. When the FC measure returns the actuals in the actual months and the forecast afterwards, FC _November = actuals January to August plus forecast September to November, as in the sheet.
+- **Only the month moves:** the month block shows the values of the chosen month, the _YTD block January up to it. When the report month differs from the default, bars, row waterfall, driver tree and the margin rows read the same window too. The FY block stays with the full year.
+- **No match:** when the fixed month is not on the period axis (or the field is empty), the table shows the default report month and says so below the table.
+- **Title texts:** block heads, “_Nov” and the automatic period line follow the month. A fixed text in the title block’s period line (“November 2026 FC”) does not move with it.
+- **AC stays required:** for a plan or forecast-only table an empty AC measure is enough.
+
+**A separate slicer for the report month.** A slicer on the period itself cuts the axis: FY blocks and 12G then lose the months after the selection. Better: a month table of its own without a relationship to the model as the slicer (single select) and a measure in the role *Report month*. The role wins over the setting, the period axis keeps every month. The measure returns text or a number (`2026-11`, `Nov`, `11` or `202611`); return a date as text, for example with `FORMAT ( …, "yyyy-MM" )`.
+
+```
+Report month selection =
+    DATATABLE ( "Month", STRING,
+        { { "2026-01" }, { "2026-02" }, { "2026-03" }, { "2026-04" }, { "2026-05" }, { "2026-06" },
+          { "2026-07" }, { "2026-08" }, { "2026-09" }, { "2026-10" }, { "2026-11" }, { "2026-12" } } )
+
+Report month =
+    IF ( NOT ISEMPTY ( 'Facts' ), SELECTEDVALUE ( 'Report month selection'[Month] ) )
+```
+
+- **The guard is required:** `NOT ISEMPTY ( 'Facts' )` keeps the measure blank for account and period combinations without data. Without it the slicer value pulls ghost rows and periods without data into the table (the same rule as for filter info).
+- **Multi-select or no slicer:** the measure is blank, then the Report month setting applies.
+- **Bookmarks:** a bookmark stores slicers but no format settings. To switch the month per bookmark, use the role with a separate slicer or “Last month of the period” with a slicer on the period; a fixed month in the format pane is not stored in the bookmark.
 
 > **DAX rules models fail on:** FY measures with `MAX`, not `SUM` (the full-year values repeat on every month row); filter one reporting year, otherwise AC/PY/PL/FC sum across years; measures that return a value for non-existing account/period combinations (`COALESCE(x, 0)`, `+0`) create ghost rows — guard pattern `IF(COUNTROWS('Fact') > 0, …)`. Time intelligence, currency conversion and row-level security stay in the model: the visual only computes with the data it receives.
 
@@ -516,6 +552,8 @@ Classic table, bars and waterfall. The defaults of this group apply when the rep
 | Bars view: overlapping scenario bars | AC in front at full strength, the reference (PY gray / PL outlined / FC hatched) behind it and slightly offset — the ChartKitchen notation. Visible in the bars view. | On / Off · Default Off |
 | Bars view: triangle marks for further scenarios | Small triangles at the value of every other bound scenario (PY gray, PL outlined, FC hatched) above the bars. Visible in the bars view. | On / Off · Default Off |
 | Period sort order | Automatic reads YYYY-MM keys, dates and month names; data order keeps the model's own sequence (fiscal years); calendar year forces Jan..Dec. Visible with the period bound. | Options: Automatic \| Data order (fiscal year) \| Calendar year · Default “Automatic” |
+| Report month (1.9) | Month of the month block, end of the _YTD window and of the “_Nov” marker (also the reporting date of stocks). The four modes are described under [Report month (1.9)](#reportmonth); a bound Report month role wins. Visible with a bound period. | Options: Last month with AC data \| Last month of the analysed scenario \| Last month of the period \| Fixed month (text field) · default “Last month with AC data” |
+| Fixed report month (1.9) | Period key (2026-11), month name (Nov, November) or number 1 to 12. With two years on the axis the later month counts. No match or empty: the default report month and a note below the table. Visible with Report month “Fixed month”. | Text · default empty |
 | % of revenue column | Share of every row in the revenue base row, next to AC. | On / Off · Default On |
 | Revenue base row (id or name) | Row the % of revenue refers to. Empty = first top-level row. Visible when one of the two % of revenue columns is on. | Text · Default empty |
 | Hide zero rows (default) | Rows without any value disappear; readers can switch it in the toolbar. | On / Off · Default Off |
@@ -823,7 +861,7 @@ Since 1.7 the visual understands *highlighting*. If a reader clicks an element i
 
 ### Bookmarks
 
-All toolbar states are saved in the report and bookmarkable: view, column preset and value columns, Δ reference, unit, density, options, period blocks, collapsed rows and open sparklines, root, folding, card chart, status and zoom of the tree (the Sankey shares root, folding and zoom), the reader view of the mega table and the state of ⚡ Only exceptions (switch, thresholds, reference, direction, mode). A bookmark with a foreign state acts immediately. A default changed in the format pane wins only for the changed setting; the reader's other choices stay. A bookmark with a selection restores the filter through Power BI; the marking inside the visual is not redrawn, and a bookmark without a selection removes it. If a bookmark points to a view that is no longer offered, the first offered one appears (chapter 08).
+All toolbar states are saved in the report and bookmarkable: view, column preset and value columns, Δ reference, unit, density, options, period blocks, collapsed rows and open sparklines, root, folding, card chart, status and zoom of the tree (the Sankey shares root, folding and zoom), the reader view of the mega table and the state of ⚡ Only exceptions (switch, thresholds, reference, direction, mode). A bookmark with a foreign state acts immediately. A default changed in the format pane wins only for the changed setting; the reader's other choices stay. A bookmark with a selection restores the filter through Power BI; the marking inside the visual is not redrawn, and a bookmark without a selection removes it. If a bookmark points to a view that is no longer offered, the first offered one appears (chapter 08). The report month is a format setting and therefore not part of a bookmark; for bookmarks per month see [Report month (1.9)](#reportmonth).
 
 ### Tooltips
 
@@ -914,6 +952,10 @@ The FY measure is defined as `SUM` instead of `MAX` (or `AVERAGE`); the full-yea
 
 The period label is not readable or it is a fiscal year — set Columns & mega table → Table → *Period sort order* to “Data order (fiscal year)”.
 
+### The FC template shows December or August instead of November.
+
+December: since 1.9 the FC templates set the report month to “Last month of the analysed scenario”, and the forecast runs to December. For the sheet’s month choose “Fixed month” under Columns & mega table → Table → *Report month* or bind the Report month role. August: the template was applied before 1.9 (the report month is at its default) or the FC measure does not deliver AC&FC; apply the template again or check the measure ([chapter 05](#reportmonth)).
+
 ### A row shows “·” or “⚠ cycle”.
 
 “·”: the reference name in the formula is not unique, or the scenario has no data. “⚠ cycle”: a circular reference in the formula definition or in parent-child.
@@ -958,10 +1000,11 @@ Edit mode only: a formula or total mixes stocks and flows without a token fixing
 
 Intended (cross-highlight, since 1.7): the Sankey shows the mark within the total — the whole gray, the marked part colored, “… 923 of 1 685 …” in the footer. All other views behave as if filtered. If the Sankey should filter too, switch the interaction in Power BI Desktop under Format → *Edit interactions* on the triggering visual to the filter icon (chapter 09).
 
-## 12 · Version note 1.8.5.0
+## 12 · Version note 1.9.0.0
 
-This documentation describes **version 1.8.5.0** of 27 November 2026 (GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358`). The visual is not listed in Microsoft AppSource and therefore not certified by Microsoft. Field roles, property names and the saved toolbar state are stable since 1.0; every new setting is off by default or behaves as before. Changed defaults since 1.2: in edit mode without fields the start hub appears instead of the demo statement (1.3); since 1.5 scaling following IBCS 2.0 / ISO 24896 is the default, so existing reports change their picture.
+This documentation describes **version 1.9.0.0** of 27 November 2026 (GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358`). The visual is not listed in Microsoft AppSource and therefore not certified by Microsoft. Field roles, property names and the saved toolbar state are stable since 1.0; every new setting is off by default or behaves as before. Changed defaults since 1.2: in edit mode without fields the start hub appears instead of the demo statement (1.3); since 1.5 scaling following IBCS 2.0 / ISO 24896 is the default, so existing reports change their picture.
 
+- **1.9.0.0 · Report month:** the month of the month block, the end of the _YTD window and the “_Nov” marker are selectable (last month with AC data as the default, last month of the analysed scenario, last month of the period, fixed month), plus the *Report month* role for a separate slicer. The FC templates set the last month of the analysed scenario when applied. Without the setting and the role existing reports render as in 1.8.5.
 - **1.8.5.0 · Frozen column header:** When the classic table is wider than the tile, the frozen column header sits exactly over its columns again, unscrolled and while scrolling sideways (up to 1.8.4 it was squeezed and moved up to 134 px to the left). With more than 300 rows the header also follows the column widths of the row window currently shown.
 - **1.8.4.0 · Notation fixes:** Δ% “n.a.” at a sign change and at reference 0 (cost rows with negative values on both sides keep their Δ%), threshold red and ⚡ on the printed value, capped pins keep their head (new: “Outlier arrows for pins” and “Outlier threshold (× IQR)”), FY head AC&FC of the classic table hatched as in sheet 12G, flat lists without spacer rows, “Use the whole tile” as a checked search without overflow with a lower limit for the chart columns, rounded zero without a sign in every template (the option's default stays “Keep the sign”), numbers follow a language change of the host at runtime. With the defaults a report renders as in 1.8.3, apart from these fixes.
 - **1.8.3.0 · Sheet notation 11A, 12G, 12H:** margin values in italics in the value cascade (12G); in the ROI tree with every period labelled the same decimals on each card, a line between actual and plan, negative actuals middle gray, plan periods light; “Notation as in the reference sheet” with the heads “YTD / Year” and “PL 2026” and whole 12G margins.
@@ -987,13 +1030,13 @@ This documentation describes **version 1.8.5.0** of 27 November 2026 (GUID `pnlB
 
 The complete version history is in the [CHANGELOG](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/CHANGELOG.md) (German).
 
-**P&L Statement byDatenWG** · Version 1.8.5.0
+**P&L Statement byDatenWG** · Version 1.9.0.0
 
 Sister visual: [ChartKitchen byDatenWG – documentation](../chartkitchen-doku_en.html) · For IT & admins: [Security & deployment](../visuals-sicherheit_en.html)
 
 Contact: Michael Tenner · [michael.tenner84@gmail.com](mailto:michael.tenner84@gmail.com)
 
-Quick start: [pnl-schnellstart_en.html](../pnl-schnellstart_en.html) · Download: [.pbiviz 1.8.5.0](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.8.5.0.pbiviz) · Source code and changelog: [pnlByDatenWG in the repository](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/pnlByDatenWG) · For AI agents: [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)
+Quick start: [pnl-schnellstart_en.html](../pnl-schnellstart_en.html) · Download: [.pbiviz 1.9.0.0](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.9.0.0.pbiviz) · Source code and changelog: [pnlByDatenWG in the repository](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/pnlByDatenWG) · For AI agents: [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)
 
 > Notation follows the IBCS® Standards 2.0 (ISO 24896) of the IBCS Association (CC BY-SA 4.0, ibcs.com). Documented deviation: teal replaces the IBCS variance green to stay readable with red–green color-vision deficiency. IBCS® is a registered trademark of the IBCS Institute. This visual is not certified by the IBCS Association and is not affiliated with it.
 

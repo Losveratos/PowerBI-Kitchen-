@@ -6,7 +6,7 @@ Power-BI-Visual · Enddokumentation
 
 Das IBCS-inspirierte GuV-Visual für Power BI: ein Statement direkt aus deiner Kontendimension — als klassische Tabelle oder als Mega-Table mit den IBCS-Templates T01–T04, 12A, 12G und 12H sowie Bilanz und Cashflow (T05A/T05B), dazu Struktur-Bars, Zeilen-Waterfall, Werttreiberbaum, Sankey und Kachel-Zoom. Diese Dokumentation führt vom Import über Datenmodell, Ansichten und Templates bis zur vollständigen Einstellungs-Referenz.
 
-Version · **1.8.5.0** · Stand · **2026-11-27** · IBCS-inspired
+Version · **1.9.0.0** · Stand · **2026-11-27** · IBCS-inspired
 
 ## Inhalt
 
@@ -21,7 +21,7 @@ Version · **1.8.5.0** · Stand · **2026-11-27** · IBCS-inspired
 9. [Interaktion](#interaction)
 10. [Abweichungen von den IBCS-Blättern](#deviations)
 11. [Troubleshooting](#faq)
-12. [Versionshinweis 1.8.5.0](#version)
+12. [Versionshinweis 1.9.0.0](#version)
 
 ## 01 · Was ist das Visual?
 
@@ -47,7 +47,7 @@ Die Notation folgt den **IBCS®-Prinzipien**: AC ausgefüllt in Dunkelgrau (#404
 
 > **Danke an IBCS.** Das Visual ist stark von den Ideen der IBCS® – International Business Communication Standards inspiriert. Ohne ihre großartigen Ressourcen, die außergewöhnlichen Inhalte und vor allem die bahnbrechende konzeptionelle Arbeit wäre so etwas wie dieses Visual nicht möglich gewesen. Dafür: Danke. Nicht gesponsert, nicht lizenziert und nicht mit der IBCS Association verbunden.
 
-Diese Anleitung beschreibt den Stand der Version **1.8.5.0**. Alle Standardwerte der Einstellungs-Referenz sind gegen das Settings-Modell des Visuals geprüft. Neu in 1.8.5: Der fixierte Spaltenkopf steht bei Tabellen, die breiter als die Kachel sind, wieder über seinen Spalten. Neu in 1.8.4: Δ% „n.a.“ bei Vorzeichenwechsel und Referenz 0, Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins mit Kopf und einstellbarer Ausreißer-Schwelle, der FY-Kopf AC&FC nach Blatt 12G, flache Listen ohne Leerzeilen, „Ganze Kachel nutzen“ ohne Überlauf und die gerundete Null ohne Vorzeichen in allen Templates (Kapitel 06, 08 und 09, [Notation seit 1.8.4](#notation184)). Neu in 1.8.3: Margenwerte in der Wertkaskade (12G), die Notation wie im Referenzblatt für 11A, 12G und 12H (Kapitel 08). Neu in 1.8.2: Ellipse um die Δ-Zahl hervorgehobener Zeilen, relative Änderung der Margen im Δ%-Feld und Margen-Δ an der Achse abschaltbar (Kapitel 08). Neu in 1.7.1: Kachel-Zoom mit eigener Abweichungszone und Skalierungshinweis, Bestände in der Kachel als Stände, Ist = 0 in ungebuchten Monaten als nicht gebucht (Kapitel 06 und 11). Neu in 1.7: **Bestand & Fluss** mit den Templates T05A Bilanz und T05B Cashflow (Kapitel 05 und 07), **⚡ Nur Ausnahmen** (Kapitel 09), die Karten **Fläche** und **Toolbar-Farben** (Kapitel 08) sowie **Cross-Highlight** im Sankey (Kapitel 06 und 09). Neu in 1.6: die fünfte Ansicht Sankey (Kapitel 06) und die Schalter „Ansichten anbieten“ (Kapitel 08). Neu seit 1.5: die Skalierung nach IBCS 2.0 / ISO 24896 als Standard in allen Ansichten (eine Skala je Einheit, Ausreißerzone, Skalenhinweis; Kapitel 06), einklappbare Bedienleisten (☰, Kapitel 08) und die Auto-Headline als ganzer Satz. Seit 1.3 und 1.4: der Start-Hub (Kapitel 03) mit Template-Galerie nach Zweck, „🚀 Loslegen“, Schriftgrößen-Leiste HD · Full HD · UHD und Doku-Knopf, ☰ Start als erster Toolbar-Knopf, „↺ Zum Template zurück“ samt Wiederanwenden und die ruhige Landing-Karte für Leser.
+Diese Anleitung beschreibt den Stand der Version **1.9.0.0**. Alle Standardwerte der Einstellungs-Referenz sind gegen das Settings-Modell des Visuals geprüft. Neu in 1.9: der wählbare [Berichtsmonat](#reportmonth) (Eigenschaft mit vier Modi und Rolle für einen getrennten Slicer), die FC-Templates setzen ihn auf den letzten Monat des analysierten Szenarios. Neu in 1.8.5: Der fixierte Spaltenkopf steht bei Tabellen, die breiter als die Kachel sind, wieder über seinen Spalten. Neu in 1.8.4: Δ% „n.a.“ bei Vorzeichenwechsel und Referenz 0, Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins mit Kopf und einstellbarer Ausreißer-Schwelle, der FY-Kopf AC&FC nach Blatt 12G, flache Listen ohne Leerzeilen, „Ganze Kachel nutzen“ ohne Überlauf und die gerundete Null ohne Vorzeichen in allen Templates (Kapitel 06, 08 und 09, [Notation seit 1.8.4](#notation184)). Neu in 1.8.3: Margenwerte in der Wertkaskade (12G), die Notation wie im Referenzblatt für 11A, 12G und 12H (Kapitel 08). Neu in 1.8.2: Ellipse um die Δ-Zahl hervorgehobener Zeilen, relative Änderung der Margen im Δ%-Feld und Margen-Δ an der Achse abschaltbar (Kapitel 08). Neu in 1.7.1: Kachel-Zoom mit eigener Abweichungszone und Skalierungshinweis, Bestände in der Kachel als Stände, Ist = 0 in ungebuchten Monaten als nicht gebucht (Kapitel 06 und 11). Neu in 1.7: **Bestand & Fluss** mit den Templates T05A Bilanz und T05B Cashflow (Kapitel 05 und 07), **⚡ Nur Ausnahmen** (Kapitel 09), die Karten **Fläche** und **Toolbar-Farben** (Kapitel 08) sowie **Cross-Highlight** im Sankey (Kapitel 06 und 09). Neu in 1.6: die fünfte Ansicht Sankey (Kapitel 06) und die Schalter „Ansichten anbieten“ (Kapitel 08). Neu seit 1.5: die Skalierung nach IBCS 2.0 / ISO 24896 als Standard in allen Ansichten (eine Skala je Einheit, Ausreißerzone, Skalenhinweis; Kapitel 06), einklappbare Bedienleisten (☰, Kapitel 08) und die Auto-Headline als ganzer Satz. Seit 1.3 und 1.4: der Start-Hub (Kapitel 03) mit Template-Galerie nach Zweck, „🚀 Loslegen“, Schriftgrößen-Leiste HD · Full HD · UHD und Doku-Knopf, ☰ Start als erster Toolbar-Knopf, „↺ Zum Template zurück“ samt Wiederanwenden und die ruhige Landing-Karte für Leser.
 
 ## 02 · Die Produktfamilie
 
@@ -183,7 +183,7 @@ Leser, PDF-Export und Abos sehen nie Hub, Overlay oder Leiste. Ohne Daten zeigt 
 
 ### 1 · Visual importieren
 
-1. Lade die Datei [`pnlByDatenWG…1.8.5.0.pbiviz`](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.8.5.0.pbiviz) herunter (Endung `.pbiviz`, auch über den Button oben rechts).
+1. Lade die Datei [`pnlByDatenWG…1.9.0.0.pbiviz`](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.9.0.0.pbiviz) herunter (Endung `.pbiviz`, auch über den Button oben rechts).
 2. In Power BI Desktop: *Visualisierungen* → *⋯* → *Visual aus einer Datei importieren* und die `.pbiviz` wählen. Eine ältere Version wird dabei ersetzt.
 3. Das Visual großzügig aufziehen (mindestens etwa 1200 × 800 px) — Toolbar und zwei Spaltenblöcke brauchen Breite. Frisch auf der Seite zeigt es im Bearbeitungsmodus den **Start-Hub** (Kapitel 03): „🚀 Loslegen“ führt mit Häkchen durch Felder, Template und Feinschliff, „Demo ansehen“ öffnet die Beispiel-GuV, auf der Ansichten, Toolbar und Templates schon funktionieren.
 
@@ -226,7 +226,7 @@ Je Rolle höchstens ein Feld, die Ebenen-Spalten höchstens acht. Das Visual lie
 | PY (Vorjahr) | Kennzahl | Vorjahreswert, grau gezeichnet — Basis für ΔPY. |
 | PL (Plan / Budget) | Kennzahl | Plan- bzw. Budgetwert, umrandet gezeichnet — Basis für ΔPL; im Mega-Table auch analysiertes Szenario (Planrechnung, 12H). |
 | FC (Forecast) | Kennzahl | Forecast-Wert, schraffiert gezeichnet; kann im Mega-Table das analysierte Szenario sein (T02E/F, T03B, T04D/E). |
-| Periode (Monat) | Gruppierung | Monatsspalte für Sparklines, Monats- und YTD-Block, den zweiten Perioden-Block und die Monatskarten. Gelesen werden JJJJ-MM, JJJJ-MM-TT, ISO-Zeitstempel, JJJJ/MM, Datumsspalten, deutsche und englische Monatsnamen (lang/kurz, mit Jahr) und Zahlen 1–12. „Monat“ ist der letzte Monat *mit AC-Daten*; YTD ist das periodengleiche Fenster bis dorthin. |
+| Periode (Monat) | Gruppierung | Monatsspalte für Sparklines, Monats- und YTD-Block, den zweiten Perioden-Block und die Monatskarten. Gelesen werden JJJJ-MM, JJJJ-MM-TT, ISO-Zeitstempel, JJJJ/MM, Datumsspalten, deutsche und englische Monatsnamen (lang/kurz, mit Jahr) und Zahlen 1–12. „Monat“ ist im Standard der letzte Monat *mit AC-Daten*, seit 1.9 wählbar ([Berichtsmonat](#reportmonth)); YTD ist das periodengleiche Fenster bis dorthin. |
 | Spalten-Kategorie | Gruppierung · 1.2 | Optional, nur klassische Tabelle: Der Spaltensatz des YTD-Blocks wiederholt sich je Wert dieses Felds (z. B. Segment oder Quartal) unter einer Gruppen-Kopfzeile, danach folgt der Gesamt-Block. Mega-Table, Balken und Waterfall ignorieren das Feld. |
 | Zeilentyp | Gruppierung | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (Groß-/Kleinschreibung egal). KPI ist eine Margenzeile: %-Anzeige, Δ in Prozentpunkten. Seit 1.7 darf in derselben Zelle ein Token folgen: `stock` (Bestand) oder `opening` (Anfangsbestand), z. B. `Account stock` — siehe „Bestand & Fluss“ unten. Seit 1.8 legt bei KPI-Zeilen ein Token das Zahlformat fest: `factor` (Kapitalumschlag 1,3) oder `amount` (Betrag mit Einheit), z. B. `KPI factor`. |
 | Formeldefinition | Gruppierung | Für Formel- und KPI-Zeilen, z. B. `[EBITDA]/[Umsatz]`: `+ − * /` und Klammern, Verweis per eindeutigem Zeilennamen, Formel auf Formel erlaubt. Ein Zirkelbezug erscheint als Fehler an der Zeile. |
@@ -236,6 +236,7 @@ Je Rolle höchstens ein Feld, die Ebenen-Spalten höchstens acht. Das Visual lie
 | Sortierung | Gruppierung | Zahl je Zeile, die die GuV-Reihenfolge innerhalb des Elternknotens festlegt (z. B. 10, 20, 30). |
 | Kommentar | Gruppierung | Kommentartext je Zeile — erscheint als nummerierter Marker (①, ②) mit Fußnote und im Tooltip. |
 | Filter-Info (Fußzeile) | Kennzahl (Text) | Text-Measure mit dem aktuellen Filterkontext (z. B. per `CONCATENATEX`/`SELECTEDVALUE`) — erscheint als zweite Fußzeile, wenn die Filter-Fußzeile aktiv ist. Berichtsfilter sind für Custom Visuals sonst unsichtbar. |
+| Berichtsmonat | Kennzahl (Text oder Zahl) · 1.9 | Optional: Measure mit dem Berichtsmonat, etwa aus einem getrennten Monats-Slicer (`SELECTEDVALUE`). Gewinnt vor der Einstellung *Berichtsmonat*; die Periodenachse behält alle Monate. Siehe „Berichtsmonat (1.9)“ unten. |
 | FC Gesamtjahr (Ausblick) | Kennzahl | Forecast fürs Gesamtjahr (AC&FC) als Einzelwert, auf jeder Monatszeile wiederholt; der erste Wert gilt, nie summiert. Schaltet den FY-Ausblick frei (Mega-Table Block-Art FY, Template 12G). |
 | PL Gesamtjahr | Kennzahl | Plan fürs Gesamtjahr als Einzelwert für den Ausblicks-Block. Der FY-Block der klassischen Tabelle braucht beide FY-Felder. |
 
@@ -285,6 +286,41 @@ Zellen ohne Token liest das Visual wie vor 1.7 (ein Zeilentyp wie „net margin�
 ### Spalten-Kategorie (1.2)
 
 Ein Feld wie Segment oder Quartal in **Spalten-Kategorie** lässt die klassische Tabelle ihren Spaltensatz je Kategoriewert wiederholen — der Spaltensatz des YTD-Blocks (sonst des ersten Blocks) steht unter einer Gruppen-Kopfzeile je Wert, danach folgen die bisherigen Blöcke als „Gesamt“. Jede Kategorie rechnet vollständig, auch Formeln und Margen; die Monate liegen auf dem Kalender des Gesamtmodells, ein einheitlicher Δ-Maßstab gilt über alle Blöcke. Höchstens 24 Kategorien, weitere Werte nennt eine Fußnote. „% vom Umsatz“ und Σ-treue Rundung bleiben im Gesamt-Block. Die Measures müssen additiv sein (Gesamt = Summe der Kategorien), sonst zeigt der Gesamt-Block die Summe statt des Modellwerts. Mega-Table, Balken und Waterfall ignorieren die Rolle; im Bearbeitungsmodus steht dann ein Hinweis unter der Tabelle.
+
+### Berichtsmonat (1.9)
+
+Der **Berichtsmonat** ist der Monat, über den die Tabelle spricht: Monatsblock, Ende des _YTD-Fensters (PY, PL und FC werden darauf gekürzt), die Marke „_Nov“ in den Köpfen und der Stichtag der Bestände. Bis 1.8 war das immer der letzte Monat mit AC-Daten. Die Forecast-Blätter T01D, T02E und T02F zeigen aber „November FC“, obwohl das Ist nur bis August reicht. Seit 1.9 wählst du den Monat unter Spalten & Mega-Table → Tabelle → *Berichtsmonat* (sichtbar mit gebundener Periode):
+
+| Einstellung | Monat | Wofür |
+| --- | --- | --- |
+| Letzter Monat mit AC-Daten | wie bis 1.8; ohne AC-Daten der letzte Monat der Periode | Standard, Ist-Berichte |
+| Letzter Monat des analysierten Szenarios | bei FC der letzte Monat mit AC- oder FC-Daten (AC&FC), bei PL der letzte PL-Monat; die klassischen Ansichten analysieren AC | Forecast- und Planberichte, setzen die FC-Templates |
+| Letzter Monat der Periode | der letzte Monat der gebundenen Periode | eine per Slicer gekürzte Periode; auf voller Achse mit AC stehen sonst leere AC-Monate gegen volle Vergleichswerte |
+| Fester Monat (Textfeld) | Textfeld *Fester Berichtsmonat*: `2026-11`, `Nov`, `November` oder `11`; bei zwei Jahren auf der Achse der spätere | ein fest gewählter Stichtag |
+
+- **FC-Templates:** T01D, T02E, T02F, T03B, T04D und T04E setzen beim Anwenden „Letzter Monat des analysierten Szenarios“, alle anderen Templates „Letzter Monat mit AC-Daten“. Ein vor 1.9 angewendetes Template bleibt beim Standard, bis du es neu anwendest.
+- **Dezember-Falle:** „Letzter Monat des analysierten Szenarios“ nimmt den letzten Monat mit AC- oder FC-Daten. Reicht die Prognose bis Dezember (der übliche Fall), zeigt ein frisch angewendetes FC-Template Dezember. Für den November des Blatts nimmst du dann den festen Monat oder die Rolle unten.
+- **FC-Measure liefert AC&FC:** Das Visual setzt Ist und Prognose nicht selbst zusammen. Liefert das FC-Measure in den Ist-Monaten das Ist und danach die Prognose, ist FC _November = Ist Januar bis August plus Prognose September bis November, wie im Blatt.
+- **Nur der Monat wandert:** Der Monatsblock zeigt die Werte des gewählten Monats, der _YTD-Block Januar bis zu diesem Monat. Weicht der Berichtsmonat vom Standard ab, lesen auch Balken, Zeilen-Waterfall, Werttreiberbaum und die Margenzeilen dasselbe Fenster. Der FY-Block bleibt beim Gesamtjahr.
+- **Kein Treffer:** Steht der feste Monat nicht auf der Periodenachse (oder ist das Feld leer), zeigt die Tabelle den Standard-Berichtsmonat und nennt das unter der Tabelle.
+- **Titeltexte:** Blockköpfe, „_Nov“ und die automatische Periodenzeile folgen dem Monat. Ein fester Text in der Periodenzeile des Titelblocks („November 2026 FC“) wandert nicht mit.
+- **AC bleibt Pflicht:** Für eine reine Plan- oder Forecast-Tabelle genügt ein leeres AC-Measure.
+
+**Getrennter Slicer für den Berichtsmonat.** Ein Slicer direkt auf der Periode kürzt die Achse: FY-Blöcke und 12G verlieren dann die Monate nach der Auswahl. Besser ist eine eigene Monatstabelle ohne Beziehung zum Modell als Slicer (Einfachauswahl) und ein Measure in der Rolle *Berichtsmonat*. Die Rolle gewinnt vor der Einstellung, die Periodenachse behält alle Monate. Das Measure liefert Text oder Zahl (`2026-11`, `Nov`, `11` oder `202611`); ein Datum als Text liefern, zum Beispiel mit `FORMAT ( …, "yyyy-MM" )`.
+
+```
+Berichtsmonat Auswahl =
+    DATATABLE ( "Monat", STRING,
+        { { "2026-01" }, { "2026-02" }, { "2026-03" }, { "2026-04" }, { "2026-05" }, { "2026-06" },
+          { "2026-07" }, { "2026-08" }, { "2026-09" }, { "2026-10" }, { "2026-11" }, { "2026-12" } } )
+
+Berichtsmonat =
+    IF ( NOT ISEMPTY ( 'Fakten' ), SELECTEDVALUE ( 'Berichtsmonat Auswahl'[Monat] ) )
+```
+
+- **Der Wächter ist Pflicht:** `NOT ISEMPTY ( 'Fakten' )` hält das Measure für Konto-/Perioden-Kombinationen ohne Daten leer. Ohne ihn holt der Slicer-Wert Geisterzeilen und Perioden ohne Daten in die Tabelle (dieselbe Regel wie bei Filter-Info).
+- **Mehrfachauswahl oder kein Slicer:** Das Measure ist leer, dann gilt die Einstellung Berichtsmonat.
+- **Lesezeichen:** Ein Lesezeichen speichert Slicer, aber keine Format-Einstellungen. Den Monat je Lesezeichen wechselst du deshalb über die Rolle mit getrenntem Slicer oder über „Letzter Monat der Periode“ mit einem Slicer auf der Periode; ein fester Monat im Formatbereich wird nicht im Lesezeichen gespeichert.
 
 > **DAX-Regeln, an denen Modelle scheitern:** FY-Measures mit `MAX` statt `SUM` (die Jahreswerte stehen auf jeder Monatszeile); ein Berichtsjahr filtern, sonst summieren AC/PY/PL/FC über Jahre; Measures, die für nicht existierende Konto-/Perioden-Kombinationen einen Wert liefern (`COALESCE(x, 0)`, `+0`), erzeugen Geisterzeilen — Wächter-Muster `IF(COUNTROWS('Fakt') > 0, …)`. Zeitintelligenz, Währungsumrechnung und Row-Level Security bleiben im Modell: das Visual verrechnet ausschließlich die gelieferten Daten.
 
@@ -516,6 +552,8 @@ Klassische Tabelle, Balken und Wasserfall. Die Vorgaben dieser Gruppe gelten bei
 | Balken-Ansicht: Szenario-Balken überlappt | AC vorn in voller Stärke, die Referenz (PY grau / PL umrandet / FC schraffiert) dahinter, leicht versetzt — die ChartKitchen-Notation. Sichtbar in der Ansicht Balken. | An / Aus · Standard Aus |
 | Balken-Ansicht: Dreieck-Marker weiterer Szenarien | Kleine Dreiecke über den Balken am Wert jedes weiteren gebundenen Szenarios (PY grau, PL umrandet, FC schraffiert). Sichtbar in der Ansicht Balken. | An / Aus · Standard Aus |
 | Perioden-Sortierung | Automatisch liest JJJJ-MM-Schlüssel, Datumswerte und Monatsnamen; Datenreihenfolge behält die Reihenfolge des Modells (Fiskaljahre); Kalenderjahr erzwingt Jan..Dez. Sichtbar mit gebundener Periode. | Optionen: Automatisch \| Datenreihenfolge (Fiskaljahr) \| Kalenderjahr · Standard „Automatisch“ |
+| Berichtsmonat (1.9) | Monat des Monatsblocks, Ende des _YTD-Fensters und der Marke „_Nov“ (auch Stichtag der Bestände). Die vier Modi stehen unter [Berichtsmonat (1.9)](#reportmonth); eine gebundene Rolle Berichtsmonat gewinnt. Sichtbar mit gebundener Periode. | Optionen: Letzter Monat mit AC-Daten \| Letzter Monat des analysierten Szenarios \| Letzter Monat der Periode \| Fester Monat (Textfeld) · Standard „Letzter Monat mit AC-Daten“ |
+| Fester Berichtsmonat (1.9) | Periodenschlüssel (2026-11), Monatsname (Nov, November) oder Nummer 1 bis 12. Bei zwei Jahren auf der Achse zählt der spätere Monat. Kein Treffer oder leer: der Standard-Berichtsmonat und ein Hinweis unter der Tabelle. Sichtbar bei Berichtsmonat „Fester Monat“. | Text · Standard leer |
 | %-vom-Umsatz-Spalte | Anteil jeder Zeile an der Umsatz-Basiszeile, neben AC. | An / Aus · Standard An |
 | Umsatz-Basiszeile (ID oder Name) | Zeile, auf die sich % vom Umsatz bezieht. Leer = erste Zeile der obersten Ebene. Sichtbar, wenn eine der beiden %-vom-Umsatz-Spalten an ist. | Text · Standard leer |
 | Nullzeilen ausblenden (Standard) | Zeilen ohne jeden Wert verschwinden; Leser schalten es in der Toolbar um. | An / Aus · Standard Aus |
@@ -823,7 +861,7 @@ Seit 1.7 versteht das Visual das *Hervorheben*. Klickt ein Leser in einem andere
 
 ### Lesezeichen (Bookmarks)
 
-Alle Toolbar-Zustände sind im Bericht gespeichert und lesezeichenfähig: Ansicht, Spalten-Preset und Wertspalten, Δ-Referenz, Einheit, Dichte, Optionen, Perioden-Blöcke, zugeklappte Zeilen und offene Sparklines, Wurzel, Faltung, Karten-Diagramm, Status und Zoom des Baums (der Sankey teilt Wurzel, Faltung und Zoom) sowie die Leser-Sicht des Mega-Tables und der Zustand von ⚡ Nur Ausnahmen (Schalter, Schwellen, Referenz, Richtung, Modus). Ein Lesezeichen mit einem fremden Zustand wirkt sofort. Eine im Formatbereich geänderte Vorgabe gewinnt nur für die geänderte Einstellung, die übrigen Leser-Entscheidungen bleiben. Ein Lesezeichen mit Selektion stellt den Filter über Power BI wieder her; die Markierung im Visual wird dabei nicht nachgezeichnet, ein Lesezeichen ohne Selektion entfernt sie. Zeigt ein Lesezeichen auf eine inzwischen nicht mehr angebotene Ansicht, erscheint die erste angebotene (Kapitel 08).
+Alle Toolbar-Zustände sind im Bericht gespeichert und lesezeichenfähig: Ansicht, Spalten-Preset und Wertspalten, Δ-Referenz, Einheit, Dichte, Optionen, Perioden-Blöcke, zugeklappte Zeilen und offene Sparklines, Wurzel, Faltung, Karten-Diagramm, Status und Zoom des Baums (der Sankey teilt Wurzel, Faltung und Zoom) sowie die Leser-Sicht des Mega-Tables und der Zustand von ⚡ Nur Ausnahmen (Schalter, Schwellen, Referenz, Richtung, Modus). Ein Lesezeichen mit einem fremden Zustand wirkt sofort. Eine im Formatbereich geänderte Vorgabe gewinnt nur für die geänderte Einstellung, die übrigen Leser-Entscheidungen bleiben. Ein Lesezeichen mit Selektion stellt den Filter über Power BI wieder her; die Markierung im Visual wird dabei nicht nachgezeichnet, ein Lesezeichen ohne Selektion entfernt sie. Zeigt ein Lesezeichen auf eine inzwischen nicht mehr angebotene Ansicht, erscheint die erste angebotene (Kapitel 08). Der Berichtsmonat ist eine Format-Einstellung und damit nicht im Lesezeichen; für Lesezeichen je Monat siehe [Berichtsmonat (1.9)](#reportmonth).
 
 ### Tooltips
 
@@ -914,6 +952,10 @@ Das FY-Measure ist als `SUM` statt `MAX` (oder `AVERAGE`) definiert; der Jahresw
 
 Das Perioden-Label ist nicht lesbar oder es ist ein Fiskaljahr — Spalten & Mega-Table → Tabelle → *Perioden-Sortierung* auf „Datenreihenfolge (Fiskaljahr)“ stellen.
 
+### Das FC-Template zeigt Dezember oder August statt November.
+
+Dezember: Seit 1.9 setzen die FC-Templates den Berichtsmonat auf „Letzter Monat des analysierten Szenarios“, und die Prognose reicht bis Dezember. Für den Monat des Blatts unter Spalten & Mega-Table → Tabelle → *Berichtsmonat* „Fester Monat“ wählen oder die Rolle Berichtsmonat binden. August: Das Template wurde vor 1.9 angewendet (der Berichtsmonat steht auf dem Standard) oder das FC-Measure liefert kein AC&FC; Template neu anwenden bzw. das Measure prüfen ([Kapitel 05](#reportmonth)).
+
 ### Eine Zeile zeigt „·“ oder „⚠ Zyklus“.
 
 „·“: Der Referenzname der Formel ist nicht eindeutig oder das Szenario hat keine Daten. „⚠ Zyklus“: Zirkelbezug in der Formeldefinition oder in Parent-Child.
@@ -958,10 +1000,11 @@ Nur im Bearbeitungsmodus: Eine Formel oder Summe mischt Bestände und Flüsse, o
 
 Gewollt (Cross-Highlight, seit 1.7): Der Sankey zeigt die Markierung im Gesamt — das Ganze grau, der markierte Teil farbig, in der Fußzeile „… 923 von 1 685 …“. Alle anderen Ansichten verhalten sich wie gefiltert. Soll auch der Sankey filtern, stelle die Interaktion in Power BI Desktop unter Format → *Interaktionen bearbeiten* am auslösenden Visual auf das Filter-Symbol um (Kapitel 09).
 
-## 12 · Versionshinweis 1.8.5.0
+## 12 · Versionshinweis 1.9.0.0
 
-Diese Dokumentation beschreibt **Version 1.8.5.0** vom 27.11.2026 (GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358`). Das Visual ist nicht im Microsoft AppSource gelistet und damit nicht von Microsoft zertifiziert. Feldrollen, Property-Namen und der gespeicherte Toolbar-Zustand sind seit 1.0 stabil; jede neue Einstellung steht per Standard aus oder verhält sich wie bisher. Standard-Änderungen seit 1.2: Im Bearbeitungsmodus ohne Felder erscheint der Start-Hub statt der Demo-GuV (1.3); seit 1.5 gilt die Skalierung nach IBCS 2.0 / ISO 24896 als Standard, bestehende Berichte ändern dadurch ihr Bild.
+Diese Dokumentation beschreibt **Version 1.9.0.0** vom 27.11.2026 (GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358`). Das Visual ist nicht im Microsoft AppSource gelistet und damit nicht von Microsoft zertifiziert. Feldrollen, Property-Namen und der gespeicherte Toolbar-Zustand sind seit 1.0 stabil; jede neue Einstellung steht per Standard aus oder verhält sich wie bisher. Standard-Änderungen seit 1.2: Im Bearbeitungsmodus ohne Felder erscheint der Start-Hub statt der Demo-GuV (1.3); seit 1.5 gilt die Skalierung nach IBCS 2.0 / ISO 24896 als Standard, bestehende Berichte ändern dadurch ihr Bild.
 
+- **1.9.0.0 · Berichtsmonat:** Monat des Monatsblocks, Ende des _YTD-Fensters und Marke „_Nov“ sind wählbar (letzter Monat mit AC-Daten als Standard, letzter Monat des analysierten Szenarios, letzter Monat der Periode, fester Monat), dazu die Rolle *Berichtsmonat* für einen getrennten Slicer. Die FC-Templates setzen beim Anwenden den letzten Monat des analysierten Szenarios. Ohne Einstellung und Rolle rendern bestehende Berichte wie in 1.8.5.
 - **1.8.5.0 · Fixierter Spaltenkopf:** Ist die klassische Tabelle breiter als die Kachel, steht der fixierte Spaltenkopf wieder genau über seinen Spalten, ungescrollt und beim waagerechten Scrollen (bis 1.8.4 war er gestaucht und rückte bis zu 134 px nach links). Bei mehr als 300 Zeilen folgt der Kopf auch den Spaltenbreiten des gerade sichtbaren Zeilenfensters.
 - **1.8.4.0 · Notationskorrekturen:** Δ% „n.a.“ bei Vorzeichenwechsel und Referenz 0 (Kostenzeilen mit beidseitig negativen Werten behalten ihr Δ%), Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins behalten ihren Kopf (neu: „Ausreißer-Pfeile für Pins“ und „Ausreißer-Schwelle (× IQR)“), FY-Kopf AC&FC der klassischen Tabelle schraffiert nach Blatt 12G, flache Listen ohne Leerzeilen, „Ganze Kachel nutzen“ als geprüfte Suche ohne Überlauf mit Untergrenze für die Diagrammspalten, gerundete Null ohne Vorzeichen in allen Templates (Standard der Einstellung bleibt „Vorzeichen behalten“), Zahlen folgen einem Sprachwechsel des Hosts zur Laufzeit. Mit den Standards rendert ein Bericht wie 1.8.3, bis auf diese Korrekturen.
 - **1.8.3.0 · Blatt-Notation 11A, 12G, 12H:** Margenwerte kursiv in der Wertkaskade (12G); im ROI-Baum mit allen Perioden einheitliche Nachkommastellen je Karte, Linie zwischen Ist und Plan, negative Ist-Werte mittelgrau, Planperioden hell; „Notation wie im Referenzblatt“ mit Köpfen „YTD / Jahr“ und „PL 2026“ und ganzzahligen 12G-Margen.
@@ -987,13 +1030,13 @@ Diese Dokumentation beschreibt **Version 1.8.5.0** vom 27.11.2026 (GUID `pnlByDa
 
 Die vollständige Versionshistorie steht im [CHANGELOG](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/CHANGELOG.md).
 
-**P&L Statement byDatenWG** · Version 1.8.5.0
+**P&L Statement byDatenWG** · Version 1.9.0.0
 
 Schwester-Visual: [ChartKitchen byDatenWG – Dokumentation](../chartkitchen-doku.html) · Für IT & Admins: [Sicherheit & Betrieb](../visuals-sicherheit.html)
 
 Kontakt: Michael Tenner · [michael.tenner84@gmail.com](mailto:michael.tenner84@gmail.com)
 
-Schnellstart: [pnl-schnellstart.html](../pnl-schnellstart.html) · Download: [.pbiviz 1.8.5.0](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.8.5.0.pbiviz) · Quellcode und Änderungsprotokoll: [pnlByDatenWG im Repository](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/pnlByDatenWG) · Für KI-Agenten: [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)
+Schnellstart: [pnl-schnellstart.html](../pnl-schnellstart.html) · Download: [.pbiviz 1.9.0.0](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.9.0.0.pbiviz) · Quellcode und Änderungsprotokoll: [pnlByDatenWG im Repository](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/pnlByDatenWG) · Für KI-Agenten: [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)
 
 > Notation nach den IBCS®-Standards 2.0 (ISO 24896) der IBCS Association (CC BY-SA 4.0, ibcs.com). Dokumentierte Abweichung: Teal ersetzt das IBCS-Varianz-Grün, um bei Rot-Grün-Sehschwäche lesbar zu bleiben. IBCS® ist eine eingetragene Marke des IBCS Institute. Dieses Visual ist nicht von der IBCS Association zertifiziert und steht in keiner Verbindung zu ihr.
 
