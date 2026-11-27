@@ -12391,6 +12391,64 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   }
 }
 // ---- CK160-KOMMA-END
+// ---- CK160-K2-START
+// 1.60 (K2): scale.fixedMin, the counterpart of fixedMax for negative values
+{
+  const { marks, mk, A, consistent, hasLen, desc, dv6 } = window.__k3;
+  const neg = [120, -80, 60, -40, 90, 30], negP = [100, -50, 80, -60, 70, 50];
+  // ---- c1190 · columns with negative values, fixedMin −300: axis reaches −300 (+2 % headroom), fixed
+  addStage("c1190", "CK160 · K2 · Säulen mit negativen Werten, fixedMin −300 · Achse bis −300", 960, 420);
+  addStage("c1190r", "CK160 · K2 · Referenz ohne fixedMin", 960, 420);
+  {
+    runCap("c1190", dv6({ scale: { fixedMin: -300 } }, neg, negP), 960, 420);
+    runCap("c1190r", dv6({}, neg, negP), 960, 420);
+    const b = mk("c1190", { axis: "base" })[0], r = mk("c1190r", { axis: "base" })[0];
+    const span = 120 + 300;
+    check(b && Math.abs(A(b, "min") - (-300 - span * 0.02)) < 1e-6 && Math.abs(A(b, "max") - (120 + span * 0.02)) < 1e-6
+      && b.getAttribute("data-fixed") === "1" && consistent("c1190") && hasLen("c1190", 80 * A(b, "px"), "height")
+      && r && r.getAttribute("data-fixed") === "0" && A(r, "px") > A(b, "px"),
+      `c1190: ${desc(b)} · ohne ${desc(r)}`);
+    // the Δ panel keeps its own (symmetric) rule: unchanged by fixedMin
+    const v = mk("c1190", { axis: "var" })[0], vr = mk("c1190r", { axis: "var" })[0];
+    check(v && vr && A(v, "min") === A(vr, "min") && A(v, "max") === A(vr, "max"), `c1190: Δ-Domain unverändert ${desc(v)}`);
+  }
+  // ---- c1190d · data below fixedMin: the data decide, not fixed
+  addStage("c1190d", "CK160 · K2 · fixedMin −50 über dem Datenminimum −80 · data-fixed=0", 960, 420);
+  {
+    runCap("c1190d", dv6({ scale: { fixedMin: -50 } }, neg, negP), 960, 420);
+    const b = mk("c1190d", { axis: "base" })[0];
+    check(b && b.getAttribute("data-fixed") === "0" && Math.abs(A(b, "min") - (-80 - 200 * 0.02)) < 1e-6, `c1190d: ${desc(b)}`);
+  }
+  // ---- c1190p · positive data: fixedMin opens room below zero (pages with loss tiles)
+  addStage("c1190p", "CK160 · K2 · nur positive Werte, fixedMin −500 · Nulllinie hebt sich", 960, 420);
+  {
+    runCap("c1190p", dv6({ scale: { fixedMin: -500, fixedMax: 1500 } }), 960, 420);
+    const b = mk("c1190p", { axis: "base" })[0];
+    check(b && A(b, "min") < -500 && A(b, "max") > 1500 && A(b, "zero") > 0 && b.getAttribute("data-fixed") === "1" && consistent("c1190p")
+      && hasLen("c1190p", 1020 * A(b, "px"), "height"), `c1190p: ${desc(b)} zero ${b ? A(b, "zero") : "-"}`);
+  }
+  // ---- c1191 · bars, waterfall, table, stack, series lines, stock and flow honour fixedMin
+  addStage("c1191", "CK160 · K2 · Balken fixedMin −2000", 960, 420);
+  addStage("c1191w", "CK160 · K2 · Wasserfall fixedMin −3000", 960, 420);
+  addStage("c1191t", "CK160 · K2 · Tabelle fixedMin −6000", 1200, 420);
+  addStage("c1191s", "CK160 · K2 · Stapel fixedMin −100000", 960, 440);
+  addStage("c1191l", "CK160 · K2 · Serienlinien fixedMin −100000", 960, 420);
+  {
+    runCap("c1191", dataView(countries, [col("actual", costAc), col("previousYear", costPy)], { chart: { orientation: "bars" }, scale: { fixedMin: -2000 } }), 960, 420);
+    runCap("c1191w", dataView(pnlCats, [col("actual", pnlVals, "#,0")], { chart: { orientation: "waterfall", showTotal: false }, scale: { fixedMin: -3000 } }, null, pnlTypes), 960, 420);
+    runCap("c1191t", dataView(tabRows, [col("actual", tabAc, "#,0"), col("previousYear", tabPy, "#,0")], { chart: { orientation: "table" }, scale: { fixedMin: -6000 } }, null, tabTypes), 1200, 420);
+    const st = o => ({ metadata: { columns: [], objects: { chart: o, scale: { fixedMin: -100000 } } }, categorical: {
+      categories: [{ source: { displayName: "Monat", roles: { category: true } }, values: stCats },
+        { source: { displayName: "Produkt", roles: { series: true } }, values: stSeries }],
+      values: [col("actual", stAc, "#,0")] } });
+    runCap("c1191s", st({}), 960, 440);
+    runCap("c1191l", st({ orientation: "line", lineSeries: true }), 960, 420);
+    const lo = (id, v) => { const b = mk(id, { axis: "base" })[0]; return !!b && A(b, "min") <= v + 1e-9 && b.getAttribute("data-fixed") === "1"; };
+    check(lo("c1191", -2000) && lo("c1191w", -3000) && lo("c1191t", -6000) && lo("c1191s", -100000) && lo("c1191l", -100000),
+      `c1191: ${["c1191", "c1191w", "c1191t", "c1191s", "c1191l"].map(id => desc(mk(id, { axis: "base" })[0])).join(" · ")}`);
+  }
+}
+// ---- CK160-K2-END
 </script>
 </body>
 </html>

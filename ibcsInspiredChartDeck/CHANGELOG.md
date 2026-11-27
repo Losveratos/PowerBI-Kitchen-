@@ -11,6 +11,11 @@
   (`#,##0.0,;(#,##0.0,)`) und Formate ohne Tausendertrennzeichen (`0.0,`) ebenso. Ist im Formatbereich eine
   Anzeigeeinheit (Tausend, Millionen …) gewählt, gilt sie und das Format teilt nicht zusätzlich. Es ändern sich nur
   Berichte mit solchen Formaten; ein Komma in Anführungszeichen (`"T,€"`) bleibt Text.
+- **Neue Einstellung „Skalen-Höchst-Minimum“ (`scale.fixedMin`, K2).** Gegenstück zum Skalen-Mindest-Maximum für
+  negative Werte: die Wertachse reicht nach unten mindestens bis zu diesem Wert, damit Kacheln mit und ohne Verluste
+  denselben Maßstab haben. Wirkt in Säulen, Balken, Linie, Wasserfall, Tabelle, Stapel, gestapelter Fläche, Serienlinien,
+  Bestand & Fluss und Dumbbell mit gemeinsamer Skala; Abweichungs-Panels bleiben symmetrisch. Standard 0 = automatisch,
+  bestehende Berichte zeichnen unverändert.
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 

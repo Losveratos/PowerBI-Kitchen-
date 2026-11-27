@@ -71,6 +71,19 @@ die Genauigkeit nicht mehr auf 0 (die geteilten Werte sind keine ganzen Zahlen) 
 bisher bei formattingutils. Tests c1180 bis c1186 (`#,##0.0,`, `#,##0,,`, `#,##0.0,;(#,##0.0,)`, `0.0,`, Literal
 `"T,€"`, Anzeigeeinheit K, Tabelle, KPI-Karten).
 
+*K2 · `scale.fixedMin`.* Zahl (`NumUpDown`, Standard 0 = automatisch, Höchstwert 0), Formatbereich-Gruppe
+„Skalen-Sync“ direkt nach `fixedMax` (Keys `Scale_FixedMin`, `Desc_Scale_FixedMin`). Gegenstück zu `fixedMax`: die
+Wertachse reicht nach unten mindestens bis `fixedMin` (Höchst-Minimum), kleinere Datenwerte erweitern sie weiter; die
+Achsen sind nullbasiert, ein positiver Wert hätte daher keine Wirkung. `fixMin()` liest den Wert (nur < 0), `fixMax()`
+den von `fixedMax`. Wirkt überall, wo `fixedMax` wirkt: `domains.main` in `renderDeck` (Säulen, Balken, Linie, Wasserfall
+über `sharedWfDomain`, Tabelle und Dumbbell mit gemeinsamer Skala über `cfg.mainDomain`), Domain je Seite der großen Kachel
+(`domOf`), eigene Domain der Bezugskachel eines Δ-only-Decks, Stapel und gestapelte Fläche (`cfg.stackDomain`, nicht bei
+100 %), Serienlinien ohne Index, Bestand & Fluss (`sfDeckOf(…, fixedMin)`). Δ-Panels bleiben symmetrisch (`fixedVarMax`),
+integrierte Brücke, Kategorie-Brücke, GuV-Statement und Pareto kennen weder `fixedMax` noch `fixedMin`. K3: `data-fixed=1`,
+wenn das Domain-Minimum (ohne Kopfraum) = `fixedMin` ist. Ohne Wert bytegleich. 1017 resjson-Keys je Sprache. Tests c1190
+bis c1191 (Säulen mit und ohne Wert, Daten unter dem Minimum, nur positive Werte mit fixedMin und fixedMax, Balken,
+Wasserfall, Tabelle, Stapel, Serienlinien).
+
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
 *Property.* `chart.highlightTarget` („Ellipse um“: `all` | `value` | `delta` | `deltaPct`, Standard `all`, Gruppe
@@ -1501,6 +1514,7 @@ Enum-Labels:
 | Property | Typ | Standard | Werte / Beschreibung |
 | --- | --- | --- | --- |
 | `fixedMax` | numeric | `0` | Minimum 0 — Skaliert das Basis-Chart mindestens bis zu diesem Wert — für identische Skalen über mehrere Visuals (IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin. |
+| `fixedMin` | numeric | `0` | Maximum 0 — Skaliert das Basis-Chart nach unten mindestens bis zu diesem negativen Wert, als Gegenstück zum Mindest-Maximum für gleiche Skalen mit negativen Werten. 0 = automatisch. Kleinere Datenwerte erweitern die Skala weiterhin. |
 | `fixedVarMax` | numeric | `0` | Minimum 0 — Wie oben, für das absolute Abweichungs-Panel (symmetrisch ±). 0 = automatisch. |
 | `capOverflow` | bool | `false` | Macht das Skalen-Maximum hart: größere Werte werden gekappt und mit Doppelstrich markiert (Label zeigt den echten Wert). Nicht bei der gestapelten Fläche. |
 

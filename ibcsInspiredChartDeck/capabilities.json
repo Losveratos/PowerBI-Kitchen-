@@ -863,6 +863,7 @@
             "properties": {
                 "fixedMax": { "type": { "numeric": true } },
                 "fixedVarMax": { "type": { "numeric": true } },
+                "fixedMin": { "type": { "numeric": true } },
                 "capOverflow": { "type": { "bool": true } },
                 "refLine": { "type": { "text": true } },
                 "refLineLabel": { "type": { "text": true } },

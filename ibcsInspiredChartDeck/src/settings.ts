@@ -2491,6 +2491,20 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         }
     });
 
+    // 1.60 (K2): counterpart of fixedMax for negative values (a maximum of the axis
+    // minimum); 0 = automatic, positive values have no effect (zero-based axes)
+    fixedMin = new formattingSettings.NumUpDown({
+        name: "fixedMin",
+        displayName: "Scale maximum minimum",
+        displayNameKey: "Scale_FixedMin",
+        description: "Skaliert das Basis-Chart nach unten mindestens bis zu diesem negativen Wert, als Gegenstück zum Mindest-Maximum für gleiche Skalen mit negativen Werten. 0 = automatisch. Kleinere Datenwerte erweitern die Skala weiterhin.",
+        descriptionKey: "Desc_Scale_FixedMin",
+        value: 0,
+        options: {
+            maxValue: { type: 1 /* ValidatorType.Max */, value: 0 }
+        }
+    });
+
     fixedVarMax = new formattingSettings.NumUpDown({
         name: "fixedVarMax",
         displayName: "Variance minimum-maximum",
@@ -2651,7 +2665,7 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         name: "scaleSync",
         displayName: "Scale sync",
         displayNameKey: "Group_ScaleSync",
-        slices: [this.fixedMax, this.fixedVarMax, this.capOverflow]
+        slices: [this.fixedMax, this.fixedMin, this.fixedVarMax, this.capOverflow]
     });
 
     // Scatter v3: eigene Gruppe „Scatter-Achsen" (Min/Max-Fixierung + Log), nur im

@@ -3395,6 +3395,17 @@ export class Visual implements IVisual {
         return { unit: unitValue, prec: precision };
     }
 
+    /** effective fixed maximum of the value axis (scale.fixedMax), 0 = automatic */
+    private fixMax(): number {
+        return this.formattingSettings.scaleCard.fixedMax.value ?? 0;
+    }
+
+    /** 1.60 (K2): effective fixed minimum (scale.fixedMin, only below zero), 0 = automatic */
+    private fixMin(): number {
+        const v = this.formattingSettings.scaleCard.fixedMin.value ?? 0;
+        return Number.isFinite(v) && v < 0 ? v : 0;
+    }
+
     /** 1.60: divisor of the printed numbers — the display unit, else the scaling commas
      *  of the format ("#,##0.0," → 1000), else 1 (label quanta, precision, tick decimals) */
     private dispDiv(unit: number, formatOverride?: string): number {
@@ -6751,8 +6762,8 @@ export class Visual implements IVisual {
             return fv > 0 && (dom[1] === fv || dom[0] === -fv);
         }
         if (capped) { return true; }
-        const fm = sc.fixedMax.value ?? 0;
-        return fm > 0 && dom[1] === fm;
+        const fm = this.fixMax(), fn = this.fixMin();
+        return (fm > 0 && dom[1] === fm) || (fn < 0 && dom[0] === fn);
     }
 
     /** 1.60 (K3): writes the noted axes of the live svg as empty marker groups */
@@ -7369,8 +7380,8 @@ export class Visual implements IVisual {
             emphAddr: this.emphAddrOf(points),
             // 1.56 review (M4): the stacked area ignores the cap (a cut area and a flat
             // total line are not readable); fixedMax still widens its scale
-            capMax: (s.scaleCard.capOverflow.value && (s.scaleCard.fixedMax.value ?? 0) > 0 && !stackAreaWanted)
-                ? s.scaleCard.fixedMax.value : null,
+            capMax: (s.scaleCard.capOverflow.value && this.fixMax() > 0 && !stackAreaWanted)
+                ? this.fixMax() : null,
             cumulative: cumulativeOn,
             refLine: this.parseRefLine(),
             refLineLabel: (s.scaleCard.refLineLabel.value || "").trim(),
@@ -7618,12 +7629,16 @@ export class Visual implements IVisual {
         // with capping enabled the maximum is hard instead. Applied AFTER the
         // waterfall override — otherwise two waterfalls on a page could never be
         // synced and a persisted cap would silently do nothing there (S7)
-        const fixedMax = s.scaleCard.fixedMax.value ?? 0;
+        const fixedMax = this.fixMax();
         if (fixedMax > 0) {
             domains.main = cfg.capMax != null
                 ? [domains.main[0], fixedMax]
                 : [domains.main[0], Math.max(domains.main[1], fixedMax)];
         }
+        // 1.60 (K2): the counterpart for negative values — the axis reaches at least down
+        // to fixedMin (smaller data still extend it); the Δ panels stay symmetric
+        const fixedMin = this.fixMin();
+        if (fixedMin < 0) { domains.main = [Math.min(domains.main[0], fixedMin), domains.main[1]]; }
         const fixedVarMax = s.scaleCard.fixedVarMax.value ?? 0;
         if (fixedVarMax > 0) {
             domains.abs = [
@@ -7754,6 +7769,7 @@ export class Visual implements IVisual {
                 hi = Math.max(hi, ...st.pos);
             }
             if (fixedMax > 0) { hi = cfg.capMax != null ? fixedMax : Math.max(hi, fixedMax); }
+            if (fixedMin < 0) { lo = Math.min(lo, fixedMin); }
             // 1.54 (B06): the reference line is drawn in stacks too — keep it on the scale
             if (cfg.refLine != null) {
                 lo = Math.min(lo, cfg.refLine);
@@ -7767,7 +7783,7 @@ export class Visual implements IVisual {
         if (isStockFlow) {
             const openingOn = s.chartCard.sfOpening.value !== false;
             cfg.sfDeck = this.sfDeckOf(shownGroups.map(g => this.stockFlowLayout(g.pts, openingOn)),
-                s.chartCard.sfFlowZoom.value === true, fixedMax, cfg.refLine);
+                s.chartCard.sfFlowZoom.value === true, fixedMax, cfg.refLine, fixedMin);
         }
 
         // bridge modes scale each tile for itself by default — the pane toggle
@@ -7857,6 +7873,7 @@ export class Visual implements IVisual {
             }
             if (lnSeries.index) { hi = Math.max(hi, 100); } else {
                 if (fixedMax > 0) { hi = Math.max(hi, fixedMax); }
+                if (fixedMin < 0) { lo = Math.min(lo, fixedMin); }
                 if (cfg.refLine != null) { lo = Math.min(lo, cfg.refLine); hi = Math.max(hi, cfg.refLine); }
             }
             lnSeries.domain = [lo, hi > lo ? hi : lo + 1];
@@ -8241,6 +8258,7 @@ export class Visual implements IVisual {
                 if (fixedMax > 0) {
                     main = cfg.capMax != null ? [main[0], fixedMax] : [main[0], Math.max(main[1], fixedMax)];
                 }
+                if (fixedMin < 0) { main = [Math.min(main[0], fixedMin), main[1]]; }
                 if (cfg.refLine != null) {
                     const refHi = cfg.capMax != null ? Math.min(cfg.refLine, cfg.capMax) : cfg.refLine;
                     main = [Math.min(main[0], cfg.refLine), Math.max(main[1], refHi)];
@@ -20416,7 +20434,8 @@ export class Visual implements IVisual {
      * net get the largest round factor from ZOOM_FACTORS that keeps the zoomed flows
      * within a third of the stock level; no factor when they are that tall already.
      */
-    private sfDeckOf(layouts: SfLayout[], zoomOn: boolean, fixedMax: number, refLine: number | null): SfDeck {
+    private sfDeckOf(layouts: SfLayout[], zoomOn: boolean, fixedMax: number, refLine: number | null,
+        fixedMin = 0): SfDeck {
         let sLo = 0, sHi = 0, fLo = 0, fHi = 0, nLo = 0, nHi = 0;
         for (const L of layouts) {
             for (const per of L.periods) {
@@ -20437,6 +20456,7 @@ export class Visual implements IVisual {
         }
         let lo = Math.min(sLo, f * fLo), hi = Math.max(sHi, f * fHi);
         if (fixedMax > 0) { hi = Math.max(hi, fixedMax); }
+        if (fixedMin < 0) { lo = Math.min(lo, fixedMin); }
         if (refLine != null) { lo = Math.min(lo, refLine); hi = Math.max(hi, refLine); }
         return { lo, hi: hi > lo ? hi : lo + 1, nLo, nHi, ...(f !== 1 ? { f, fLo, fHi } : {}) };
     }
@@ -21311,8 +21331,9 @@ export class Visual implements IVisual {
             }
             // review n1: a fixed maximum of the value axis holds here too (the only
             // value axis of the deck); with capping it is the hard end
-            const fixedMax = this.formattingSettings.scaleCard.fixedMax.value ?? 0;
+            const fixedMax = this.fixMax();
             if (cfg.capMax != null) { own[1] = cfg.capMax; } else if (fixedMax > 0) { own[1] = Math.max(own[1], fixedMax); }
+            if (this.fixMin() < 0) { own[0] = Math.min(own[0], this.fixMin()); }
             domains = { ...domains, main: own };
         }
 
