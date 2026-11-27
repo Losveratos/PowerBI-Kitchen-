@@ -75,6 +75,12 @@ Kompakt-Kachel: das farbige zweite Label ist `deltaPct` (ohne Δ % `delta`).
 
 *Grenzen.* `Kachel|Σ` und `Kachel|Kategorie@Serie` nicht unterstützt (ohne Wirkung). Zweite Basis ohne Rolle
 (Backlog). Hierarchische Kategorien im Stapel: die Segment-Adresse nennt den vollen Kategorienamen der Stapelzeile (`p.cat`), ein Ebenenname allein gilt nicht.
+`splitEmphList` schützt jedes Komma zwischen Ziffern hinter `Strahl:`: „Strahl:0,70,2025“ ist eine Zahl, beide Einträge
+bleiben ohne Wirkung. Agenten schreiben deshalb `Strahl:0,70, 2025` (Leerzeichen), `ray:0.70` oder den Strahl zuletzt.
+Kategorien, deren Name mit `Strahl:`/`ray:` beginnt, sind per Name nicht hervorhebbar (Ausnahme vom Namensvorrang).
+Name und Segment-Adresse derselben Kategorie (`Dez, Dez@Software`): der Name gilt, mit `value` also nur die Summe.
+Ränder: läuft eine Beschriftung schon über den Rand (sehr schmale Balken), rückt ihre Ellipse bis zu ~20 px nach innen
+und kann einen Nachbarwert schneiden.
 
 *Vorlagen.* C14 `highlightTarget: "delta"`, C15 `"deltaPct"`, C16 `"value"` (wirkt mit `highlightStyle=ellipse`).
 `highlightTarget` steht in `TPL_SINCE_158` (Bestandsberichte mit angewandter Vorlage bekommen keinen ↺-Chip, solange

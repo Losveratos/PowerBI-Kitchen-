@@ -30,7 +30,11 @@
 - **Grenzen:** `Kachel|Σ` und `Kachel|Kategorie@Serie` werden nicht unterstützt (ohne Wirkung). Die zweite Basis
   (Δ2, Δ2 %) hat keine Rolle (Backlog). Ohne Rolle und daher ohne Ellipse bei Wert, Δ oder Δ %: PY/PL-Spalten der
   Tabelle, Wasserfall, Kategorie-Brücke, GuV-Statement, Matrix, Pareto, Dumbbell, Slope, KPI-Karten, Endwert der
-  Serienlinien; Scatter-Marker nur mit „Alle Zahlen“.
+  Serienlinien; Scatter-Marker nur mit „Alle Zahlen“. Nach einem `Strahl:`-Eintrag mit Dezimalkomma braucht der
+  nächste Eintrag ein Leerzeichen nach dem Komma (`Strahl:0,70, 2025`), sonst liest das Visual „0,70,2025“ als eine
+  Zahl und beide Einträge bleiben ohne Wirkung; alternativ `ray:0.70` oder den Strahl ans Ende stellen. Kategorien,
+  deren Name mit `Strahl:` oder `ray:` beginnt, lassen sich nicht per Name hervorheben. Steht dieselbe Kategorie als
+  Name und als Segment-Adresse in der Liste (`Dez, Dez@Software`), gilt der Name (mit Ziel Wert also nur die Summe).
 
 ## 1.58.0.0 (2026-11-25, Welle 1 aus dem Template-Prüfstand: Notation und KPI-Karten)
 
