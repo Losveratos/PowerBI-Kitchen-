@@ -321,14 +321,14 @@ function readMega(id) {
     // margin AC 52.0 %, PL 50.0 %, +2.0 pp (over all months 55.6 % / 59.4 %)
     const RB = await page.evaluate(() => {
         const out = {};
-        for (const id of ["p31", "p32", "p33", "p34"]) {
+        for (const id of ["p31", "p32", "p33", "p34", "p35"]) {
             const st = document.getElementById(id);
             out[id] = [...st.querySelectorAll("svg text")].map(t => t.textContent)
                 .concat(st.innerText.split(/[\n\t]+/)).map(t => t.trim()).filter(Boolean);
         }
         return out;
     });
-    for (const id of ["p31", "p32", "p33", "p34"]) {
+    for (const id of ["p31", "p32", "p33", "p34", "p35"]) {
         const el = await page.$("#" + id);
         await el.screenshot({ path: `${__dirname}/rm-${id}.png` });
     }
@@ -344,6 +344,10 @@ function readMega(id) {
         ["780", "750", "-30", "50.0%", "52.0%"].every(t => rbHas("p33", t)) && rbNone("p33", ["1 080", "1 920"]), RB.p33.slice(0, 60).join("|"));
     check("p34 1.9 tree mini bridges, fixed Jun: Revenue PL 780 · Δ −30.0 · AC 750, margin PL 50.0% · AC 52.0% · +2.0pp",
         ["780", "-30.0", "750", "50.0%", "52.0%", "+2.0pp"].every(t => rbHas("p34", t)) && rbNone("p34", ["1 080", "55.6%"]), RB.p34.slice(0, 60).join("|"));
+    // p35: the margin row of a column category reads its window in the category's own model
+    const p35 = RB.p35.join("|");
+    check("p35 1.9 column category, fixed Jun: margin A 52.0% / 50.0% +2.0pp, B 10.0% / 9.8% +0.2pp, total 26.2% / 25.4% +0.8pp",
+        /52\.0%\|50\.0%\|\+2\.0pp\|10\.0%\|9\.8%\|\+0\.2pp\|26\.2%\|25\.4%\|\+0\.8pp/.test(p35), p35.slice(p35.indexOf("Margin"), p35.indexOf("Margin") + 160));
     check("m100 1.9 T03A, fixed Jun: revenue PY 720 · PL 780 · AC 750, margin 54.2% / 50.0% / 52.0%, ΔPL +2.0 pp",
         ["720.0", "780.0", "750.0", "54.2%", "50.0%", "52.0%", "+2.0 pp"].every(t => anyText("m100", t)) && !anyText("m100", "1 080.0"),
         allTexts("m100").slice(0, 40).join("|"));

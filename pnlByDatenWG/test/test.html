@@ -131,6 +131,7 @@
 <div class="case"><h4>p33 · 1.9 · Wasserfall · YTD · fester Berichtsmonat Jun</h4><div class="stage" id="p33" style="width:1320px;height:360px"></div></div>
 <div class="case"><h4>p34 · 1.9 · Baum · Mini-Brücken · fester Berichtsmonat Jun (Revenue PL 780, Δ −30, AC 750)</h4><div class="stage" id="p34" style="width:1320px;height:620px"></div></div>
 <div class="case"><h4>m100 · 1.9 · T03A · fester Berichtsmonat Jun: Marge über das Fenster (52.0 % / 50.0 %, +2.0 pp)</h4><div class="stage" id="m100" style="width:1320px;height:420px"></div></div>
+<div class="case"><h4>p35 · 1.9 · Spalten-Kategorie A/B · fester Berichtsmonat Jun: Marge je Kategorie aus dem eigenen Modell (A 52.0 %, B 10.0 %, Gesamt 26.2 %)</h4><div class="stage" id="p35" style="width:1850px;height:360px"></div></div>
 <div class="case"><h4>m46 · 1.7 · ⚡ Hochkontrast · T02A · Nicht-Ausnahmen gestrichelt ohne Füllung und Muster</h4><div class="stage" id="m46" style="width:1320px;height:800px"></div></div>
 <script src="locales.js"></script>
 <script src="visual.bundle.js"></script>
@@ -800,6 +801,37 @@ function runRmApplied(id, rows, tpl, cols, role) {
   runRm("p33", rows, { ...B, ...ui({ view: "waterfall" }) });
   runRm("p34", rows, { ...B, ...ui({ view: "tree", treeV: 2, treeCard: "bridge" }) });
   runRmApplied("m100", rows, "T03A", { reportMonth: "fixed", reportMonthFixed: "Jun" });
+})();
+// p35 — 1.9 column category + KPI row under a shifted report month (fixed Jun, AC Jan..Aug):
+// segment A = MEGA_DEMO.statementRm, segment B revenue 200 / cost 180 flat; every margin reads
+// its own category's window (A 52.0 %, B 10.0 %, total 26.2 %; PL A 50.0 %, B 9.8 %, total 25.4 %)
+(function () {
+  const a = MEGA_DEMO.statementRm().map(r => ({ ...r, seg: "A" }));
+  const b = MEGA_DEMO.statementRm().map(r => {
+    if (r.values.ac === undefined && r.values.py === undefined) { return { ...r, seg: "B" }; }
+    const mi = Number(r.month.slice(5, 7)) - 1;
+    const v = r.account === "rev" ? 200 : 180;
+    return { ...r, seg: "B", values: { ac: mi <= 7 ? v : null, py: v - 5, pl: v + 5, fc: v + 1 } };
+  });
+  const rows = [...a, ...b];
+  const col = (role, name, vals) => ({ source: { roles: { [role]: true }, displayName: name, index: 0 }, values: vals });
+  const categories = [
+    col("levels", "L1", rows.map(r => r.levels[0])), col("account", "AccountID", rows.map(r => r.account)),
+    col("sortOrder", "Sort", rows.map(r => r.sort)), col("rowType", "RowType", rows.map(r => r.rowType)),
+    col("formulaDef", "Formula", rows.map(r => r.formulaDef)), col("signConvention", "Sign", rows.map(r => r.sign)),
+    col("displayInvert", "DispInv", rows.map(r => r.displayInvert)), col("varianceInvert", "VarInv", rows.map(r => r.varianceInvert)),
+    col("period", "Monat", rows.map(r => r.month)), col("colCategory", "Segment", rows.map(r => r.seg)),
+  ];
+  const values = [col("ac", "AC", rows.map(r => r.values.ac ?? null)), col("py", "PY", rows.map(r => r.values.py ?? null)),
+    col("pl", "PL", rows.map(r => r.values.pl ?? null))];
+  const metaCols = [...categories, ...values].map(c => ({ roles: c.source.roles, displayName: c.source.displayName }));
+  const objects = { titleBlock: { periodLine: "2026" }, hierarchy: { defaultLevel: 0 }, toolbar: { show: false },
+    numbers: { scaling: "none", decimals: 0, pctDecimals: 1 }, columns: { preset: "acpldpl", pctRevenue: false, reportMonth: "fixed", reportMonthFixed: "Jun" },
+    state: { uiState: JSON.stringify({ blocks: { mtd: false, ytd: true, fy: false } }) } };
+  const el = document.getElementById("p35");
+  const v = new Visual({ element: el, host: makeHost("en-US") });
+  v.update({ dataViews: [{ categorical: { categories, values }, metadata: { objects, columns: metaCols } }],
+    viewport: { width: el.clientWidth, height: el.clientHeight }, type: 2 });
 })();
 // p30 — 1.8.4 classic table, Δ% pins: Financial income crosses zero ("n.a.", no pin), Other revenue +62.7 % capped with its head
 runRows("p30", W1_T03, { titleBlock: { ...MT, periodLine: "2026" }, hierarchy: { defaultLevel: 0 }, columns: { preset: "dpct" } });
