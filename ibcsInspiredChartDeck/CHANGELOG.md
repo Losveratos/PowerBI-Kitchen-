@@ -1,5 +1,12 @@
 # Changelog · ChartKitchen byDatenWG
 
+## 1.60.0.0 (Entwurf)
+
+- **Skalenwerte am DOM (K3).** Jede gezeichnete Wertachse trägt ein unsichtbares, leeres Element
+  `<g data-icd="scale">` mit Domain, Länge, Nulllage, px je Einheit, Pfad und Kachel (Namen wie im P&L-Visual). Werkzeuge
+  wie die dwg CLI messen damit den Maßstab mehrerer Kacheln einer Seite. Die Zeichnung ändert sich nicht (Hash aller
+  1124 Bestands-Stufen gleich, sobald die Marken herausgefiltert sind). Ohne Marke: KPI-Karten, Scatter, Slope, Matrix.
+
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 
 - **Neue Einstellung „Ellipse um“ (`chart.highlightTarget`).** Mit dem Stil Ellipse lässt sich wählen, welche Zahl

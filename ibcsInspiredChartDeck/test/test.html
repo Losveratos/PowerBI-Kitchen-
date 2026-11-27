@@ -6835,7 +6835,7 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   addStage("c737b", "B11 Teil 2 · Referenz zu c737 ohne sfFlowZoom", 960, 420);
   runCap("c737", sfDv(hObj({ sfFlowZoom: true }), ["Jahr", "Quartal"], sfH), 960, 420);
   runCap("c737b", sfDv(hObj({}), ["Jahr", "Quartal"], sfH), 960, 420);
-  check(!q2("c737", '[data-icd="scale-zoom"]').length && !q2("c737", "[data-zoom]").length && sfSvg("c737") === sfSvg("c737b"),
+  check(!q2("c737", '[data-icd="scale-zoom"]').length && !q2("c737", "[data-zoom]:not([data-icd=scale])").length && sfSvg("c737") === sfSvg("c737b"),
     "c737: kein Zoom, SVG-gleich ohne die Option");
   // c738: Konsistenzhinweis (Bestand Q2 2024 um 3 zu hoch → Q2 und Q3 2024 weichen ab)
   addStage("c738", "B11 Teil 2 · Bestand & Fluss · Bestand passt nicht zum Netto (Q2 2024) · Hinweis im Bearbeitungsmodus", 960, 420);
@@ -12049,6 +12049,282 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   }
 }
 // ---- CK159-END
+// ---- CK160-START
+// 1.60 (K3): <g data-icd="scale"> per value axis, written at the end of render()
+{
+  const kQ = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const marks = id => kQ(id, 'svg > g[data-icd="scale"]');
+  const mk = (id, f) => marks(id).filter(m => Object.entries(f).every(([a, v]) => m.getAttribute("data-" + a) === String(v)));
+  const A = (m, a) => +m.getAttribute("data-" + a);
+  // every mark: min < max, px = len / (max − min), zero = |min| · px (rounding of the attributes)
+  const consistent = id => marks(id).length > 0 && marks(id).every(m => A(m, "max") > A(m, "min")
+    && Math.abs(A(m, "len") / (A(m, "max") - A(m, "min")) / A(m, "px") - 1) < 1e-4
+    && Math.abs(A(m, "zero") - Math.abs(A(m, "min")) * A(m, "px")) < 0.02);
+  // a drawn rect of this length along the value axis (independent of the mark)
+  const hasLen = (id, len, attr, tol) => kQ(id, "rect").some(r => Math.abs(+r.getAttribute(attr) - len) < (tol || 0.02));
+  const desc = m => m ? `${m.getAttribute("data-kind")}/${m.getAttribute("data-panel")} ${m.getAttribute("data-path")} px ${A(m, "px").toFixed(4)} [${A(m, "min")}, ${A(m, "max")}]` : "–";
+  const listOf = id => marks(id).map(m => `${m.getAttribute("data-axis")}:${m.getAttribute("data-panel")}`).join(",");
+  window.__k3 = { marks, mk, A, consistent, hasLen, desc, listOf };
+  const ac6 = [820, 771, 900, 955, 1020, 980], py6 = [760, 800, 850, 900, 940, 1010];
+  const m6 = months.slice(0, 6);
+  const dv6 = (objs, a, b) => dataView(m6, [col("actual", a || ac6, "#,0"), col("previousYear", b || py6, "#,0")], objs);
+  const maxAbsD = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
+  window.__k3.dv6 = dv6;
+
+  // ---- c1160 · columns AC + PY: base and Δ mark, px against the drawn bars
+  addStage("c1160", "CK160 · K3 · Säulen AC + PY · Marken base/main und var/abs", 960, 420);
+  {
+    const r = runCap("c1160", dv6({}), 960, 420);
+    const b = mk("c1160", { axis: "base", panel: "main" })[0], v = mk("c1160", { axis: "var", panel: "abs" })[0];
+    check(marks("c1160").length === 2 && !!b && !!v && consistent("c1160"), `c1160: ${listOf("c1160")}`);
+    check(b && b.getAttribute("data-dir") === "v" && b.getAttribute("data-path") === "same" && b.getAttribute("data-cell") === ""
+      && b.getAttribute("data-fixed") === "0" && b.getAttribute("data-kind") === "columns" && A(b, "zero") === 0 && A(b, "min") === 0,
+      `c1160: Basis ${desc(b)}`);
+    check(b && Math.abs(A(b, "px") - r.v.lastPanelK.main) < 1e-9 && hasLen("c1160", 1020 * A(b, "px"), "height"),
+      `c1160: Basis-px = gezeichnete Säule (1020 · ${b ? A(b, "px").toFixed(4) : "-"})`);
+    check(v && Math.abs(A(v, "px") - A(b, "px") * A(v, "zoom")) < 1e-9 && hasLen("c1160", maxAbsD(ac6, py6) * A(v, "px"), "height")
+      && A(v, "zero") > 0, `c1160: Δ-px = Basis × Lupe ${v ? A(v, "zoom") : "-"} (${desc(v)})`);
+    // written last: the marks are the trailing children of the svg
+    const kids = [...document.querySelector("#c1160 svg").children];
+    check(kids.slice(-2).every(k => k.getAttribute("data-icd") === "scale") && kids.slice(-2).every(k => k.childNodes.length === 0),
+      "c1160: Marken leer und am Ende der SVG");
+  }
+  // ---- c1160f · fixedMax above the data: fixed, domain holds the maximum and its 2 % headroom
+  addStage("c1160f", "CK160 · K3 · Säulen mit fixedMax 2000 · data-fixed=1, data-max = 2000 + 2 %", 960, 420);
+  {
+    runCap("c1160f", dv6({ scale: { fixedMax: 2000 } }), 960, 420);
+    const b = mk("c1160f", { axis: "base" })[0];
+    check(b && b.getAttribute("data-fixed") === "1" && Math.abs(A(b, "max") - 2040) < 1e-6 && consistent("c1160f")
+      && hasLen("c1160f", 1020 * A(b, "px"), "height"), `c1160f: ${desc(b)}`);
+  }
+  // ---- c1160d · fixedMax below the data: not fixed (the data decide)
+  addStage("c1160d", "CK160 · K3 · Säulen mit fixedMax 500 unter den Daten · data-fixed=0", 960, 420);
+  {
+    runCap("c1160d", dv6({ scale: { fixedMax: 500 } }), 960, 420);
+    const b = mk("c1160d", { axis: "base" })[0];
+    check(b && b.getAttribute("data-fixed") === "0" && Math.abs(A(b, "max") - 1040.4) < 1e-6, `c1160d: ${desc(b)}`);
+  }
+  // ---- c1160n · negative values: zero line inside the axis
+  addStage("c1160n", "CK160 · K3 · Säulen mit negativen Werten · data-zero > 0", 960, 420);
+  {
+    const a = [120, -80, 60, -40, 90, 30], p = [100, -50, 80, -60, 70, 50];
+    runCap("c1160n", dv6({}, a, p), 960, 420);
+    const b = mk("c1160n", { axis: "base" })[0], v = mk("c1160n", { axis: "var" })[0];
+    check(b && A(b, "min") < 0 && A(b, "zero") > 0 && consistent("c1160n") && hasLen("c1160n", 120 * A(b, "px"), "height")
+      && hasLen("c1160n", 80 * A(b, "px"), "height") && v && hasLen("c1160n", maxAbsD(a, p) * A(v, "px"), "height"),
+      `c1160n: ${desc(b)} zero ${b ? A(b, "zero") : "-"}`);
+  }
+  // ---- c1160c · capOverflow: hard end at the cap
+  addStage("c1160c", "CK160 · K3 · Säulen mit fixedMax 900 + capOverflow · data-cap=1, data-fixed=1", 960, 420);
+  {
+    runCap("c1160c", dv6({ scale: { fixedMax: 900, capOverflow: true } }), 960, 420);
+    const b = mk("c1160c", { axis: "base" })[0];
+    check(b && b.getAttribute("data-cap") === "1" && b.getAttribute("data-fixed") === "1" && Math.abs(A(b, "max") - 918) < 1e-6,
+      `c1160c: ${desc(b)}`);
+  }
+  // ---- c1160v · fixedVarMax: the Δ mark is fixed
+  addStage("c1160v", "CK160 · K3 · Säulen mit fixedVarMax 400 · var data-fixed=1", 960, 420);
+  {
+    runCap("c1160v", dv6({ scale: { fixedVarMax: 400 } }), 960, 420);
+    const v = mk("c1160v", { axis: "var" })[0], b = mk("c1160v", { axis: "base" })[0];
+    check(v && v.getAttribute("data-fixed") === "1" && b && b.getAttribute("data-fixed") === "0" && consistent("c1160v"), `c1160v: ${desc(v)}`);
+  }
+  // ---- c1161 · bars: horizontal value axis, widths
+  addStage("c1161", "CK160 · K3 · Balken AC + PY · data-dir=h", 960, 420);
+  {
+    runCap("c1161", dataView(countries, [col("actual", costAc), col("previousYear", costPy)], { chart: { orientation: "bars" } }), 960, 420);
+    const b = mk("c1161", { axis: "base" })[0], v = mk("c1161", { axis: "var" })[0];
+    check(b && v && b.getAttribute("data-dir") === "h" && b.getAttribute("data-kind") === "bars" && consistent("c1161")
+      && hasLen("c1161", 5400 * A(b, "px"), "width") && hasLen("c1161", maxAbsD(costAc, costPy) * A(v, "px"), "width"),
+      `c1161: ${desc(b)} · ${desc(v)}`);
+  }
+  // ---- c1162 · line: base mark like lastPanelK
+  addStage("c1162", "CK160 · K3 · Linie AC + PY · Marke wie gezeichnet", 960, 420);
+  {
+    const r = runCap("c1162", dataView(months, [col("actual", ac.map((x, i) => x ?? fc[i])), col("previousYear", py)], { chart: { orientation: "line" } }), 960, 420);
+    const b = mk("c1162", { axis: "base" })[0];
+    check(b && b.getAttribute("data-kind") === "line" && Math.abs(A(b, "px") - r.v.lastPanelK.main) < 1e-9 && consistent("c1162"),
+      `c1162: ${desc(b)} · ${listOf("c1162")}`);
+  }
+  // ---- c1163 · small multiples: one mark set per tile, same px, cell index
+  addStage("c1163", "CK160 · K3 · Small Multiples 4 Regionen · je Kachel base + var, data-cell 0 bis 3", 960, 560);
+  {
+    runCap("c1163", dataView(smCats, [col("actual", smAc), col("plan", smPl)], {}, smMult), 960, 560);
+    const bs = mk("c1163", { axis: "base" });
+    const cells = bs.map(m => m.getAttribute("data-cell")).sort().join(",");
+    check(marks("c1163").length === 8 && cells === "0,1,2,3" && bs.every(m => Math.abs(A(m, "px") / A(bs[0], "px") - 1) < 1e-9)
+      && consistent("c1163"), `c1163: ${marks("c1163").length} Marken, Kacheln ${cells}`);
+  }
+  // ---- c1163h · named large tile: the dry runs leave no marks; px = mult-hero data-px-per-unit
+  addStage("c1163h", "CK160 · K3 · Große Kachel Nord (Messläufe ohne Marken) · px = mult-hero", 960, 560);
+  {
+    runCap("c1163h", dataView(smCats, [col("actual", smAc), col("plan", smPl)], { chart: { multiplesHeroTile: "Nord" } }, smMult), 960, 560);
+    const hero = kQ("c1163h", '[data-icd="mult-hero"]');
+    const a = mk("c1163h", { axis: "base" }).map(m => A(m, "px").toFixed(4)).sort().join(",");
+    const h = hero.map(m => (+m.getAttribute("data-px-per-unit")).toFixed(4)).sort().join(",");
+    check(hero.length === 4 && marks("c1163h").length === 8 && a === h && consistent("c1163h"), `c1163h: Marken ${a} · mult-hero ${h}`);
+  }
+  // ---- c1163z · zoom on one tile: one mark set, its cell index
+  addStage("c1163z", "CK160 · K3 · Zoom auf Kachel Süd · eine Kachel, Index 1", 960, 560);
+  {
+    const r = runCap("c1163z", dataView(smCats, [col("actual", smAc), col("plan", smPl)], {}, smMult), 960, 560);
+    r.v.zoomGroup = "Süd"; r.v.rerender();
+    const cells = [...new Set(marks("c1163z").map(m => m.getAttribute("data-cell")))].join(",");
+    check(marks("c1163z").length === 2 && cells === "1", `c1163z: ${marks("c1163z").length} Marken, Kachel ${cells}`);
+  }
+  // ---- c1164 · year column: own base mark, zoom = its reduction
+  addStage("c1164", "CK160 · K3 · Jahressäule · eigene Marke base/year", 1100, 460);
+  {
+    runCap("c1164", dataView(months, [col("actual", ac.map((x, i) => x ?? fc[i])), col("previousYear", py)], { chart: { yearColumn: true } }), 1100, 460);
+    const b = mk("c1164", { panel: "main" })[0], y = mk("c1164", { panel: "year" })[0];
+    check(b && y && Math.abs(A(y, "px") - A(b, "px") * A(y, "zoom")) < 1e-9 && A(y, "zoom") < 1 && consistent("c1164"),
+      `c1164: ${desc(y)} · ${listOf("c1164")}`);
+  }
+  // ---- c1165 · waterfall + Δ tier
+  addStage("c1165", "CK160 · K3 · Wasserfall GuV + ΔPY-Stufe", 960, 520);
+  {
+    const pyV = [9200, -3900, -2300, 3000, -850, -640, 1510];
+    const r = runCap("c1165", dataView(pnlCats, [col("actual", pnlVals, "#,0"), col("previousYear", pyV, "#,0")],
+      { chart: { orientation: "waterfall", showTotal: false } }, null, pnlTypes), 960, 520);
+    const b = mk("c1165", { axis: "base" })[0], v = mk("c1165", { axis: "var" })[0];
+    check(b && v && b.getAttribute("data-kind") === "waterfall" && Math.abs(A(b, "px") - r.v.lastScaleK) < 1e-9
+      && Math.abs(A(v, "px") - A(b, "px") * A(v, "zoom")) < 1e-9 && hasLen("c1165", 9800 * A(b, "px"), "height") && consistent("c1165"),
+      `c1165: ${desc(b)} · ${desc(v)}`);
+  }
+  // ---- c1165b · waterfall with axis break: the linear part, data-break
+  addStage("c1165b", "CK160 · K3 · Wasserfall mit Achsenschnitt · Marke beschreibt den linearen Teil", 960, 420);
+  {
+    const vals = [5000, 300, -200, 150, 5250], types = ["sum", "delta", "delta", "delta", "sum"];
+    const r = runCap("c1165b", dataView(["Start", "A", "B", "C", "Ende"], [col("actual", vals, "#,0")],
+      { chart: { orientation: "waterfall", showTotal: false }, scale: { wfAxisBreak: "on" } }, null, types), 960, 420);
+    const b = mk("c1165b", { axis: "base" })[0];
+    check(b && b.getAttribute("data-break") != null && A(b, "min") === A(b, "break") && Math.abs(A(b, "px") - r.v.lastScaleK) < 1e-9
+      && hasLen("c1165b", 300 * A(b, "px"), "height") && consistent("c1165b"), `c1165b: ${desc(b)} Schnitt ${b ? b.getAttribute("data-break") : "-"}`);
+  }
+  // ---- c1166 · integrated bridge: cascade and monthly columns
+  addStage("c1166", "CK160 · K3 · Integrierte Brücke · base/main und base/month", 1120, 660);
+  {
+    const r = runCap("c1166", dataView(iwCats, [col("actual", iwAc), col("previousYear", iwPy), col("forecast", iwFc)],
+      { chart: { orientation: "intwaterfall" } }), 1120, 660);
+    const b = mk("c1166", { panel: "main" })[0], m = mk("c1166", { panel: "month" })[0];
+    check(b && m && Math.abs(A(b, "px") - r.v.lastScaleK) < 1e-9 && Math.abs(A(m, "px") - A(b, "px") * A(m, "zoom")) < 1e-9
+      && b.getAttribute("data-path") === "zero" && consistent("c1166"), `c1166: ${desc(b)} · ${desc(m)}`);
+  }
+  // ---- c1167 · category bridges (horizontal, vertical)
+  addStage("c1167", "CK160 · K3 · Kategorie-Brücke waagrecht", 1340, 790);
+  addStage("c1167v", "CK160 · K3 · Kategorie-Brücke senkrecht", 1340, 620);
+  {
+    const d = o => dataView(cbCats, [col("actual", cbAc), col("previousYear", cbPy), col("plan", cbPl)], { chart: Object.assign({ orientation: "catbridge" }, o) });
+    const r1 = runCap("c1167", d({}), 1340, 790);
+    const r2 = runCap("c1167v", d({ bridgeOrientation: "columns" }), 1340, 620);
+    const h = marks("c1167")[0], v = marks("c1167v")[0];
+    check(marks("c1167").length === 1 && h.getAttribute("data-dir") === "h" && Math.abs(A(h, "px") - r1.v.lastScaleK) < 1e-9 && consistent("c1167"),
+      `c1167: ${desc(h)}`);
+    check(marks("c1167v").length === 1 && v.getAttribute("data-dir") === "v" && Math.abs(A(v, "px") - r2.v.lastScaleK) < 1e-9 && consistent("c1167v"),
+      `c1167v: ${desc(v)}`);
+  }
+  // ---- c1168 · table: bar column and Δ bar column
+  addStage("c1168", "CK160 · K3 · Tabelle · base/main (AC·PY-Balken) und var/abs (Δ-Balken)", 1200, 420);
+  {
+    runCap("c1168", dataView(tabRows, [col("actual", tabAc, "#,0"), col("previousYear", tabPy, "#,0")], { chart: { orientation: "table" } }, null, tabTypes), 1200, 420);
+    const b = mk("c1168", { axis: "base" })[0], v = mk("c1168", { axis: "var" })[0];
+    check(b && v && b.getAttribute("data-kind") === "table" && hasLen("c1168", 9800 * A(b, "px"), "width", 0.6)
+      && Math.abs(A(v, "px") - A(b, "px") * A(v, "zoom")) < 1e-9 && consistent("c1168"), `c1168: ${desc(b)} · ${desc(v)}`);
+  }
+  // ---- c1169 · P&L statement
+  addStage("c1169", "CK160 · K3 · GuV-Statement · base/main und var/abs", 1280, 480);
+  {
+    const r = runCap("c1169", dataView(guvCats, [col("actual", guvAc, "#,0"), col("previousYear", guvPy, "#,0")], { chart: { orientation: "pnl" } }, null, guvTypes), 1280, 480);
+    const b = mk("c1169", { axis: "base" })[0], v = mk("c1169", { axis: "var" })[0];
+    check(b && v && Math.abs(A(b, "px") - r.v.lastScaleK) < 1e-9 && Math.abs(A(v, "px") - A(b, "px") * A(v, "zoom")) < 1e-9 && consistent("c1169"),
+      `c1169: ${desc(b)} · ${desc(v)}`);
+  }
+  // ---- c1170 · stacked columns, 100 % bars with the totals panel
+  addStage("c1170", "CK160 · K3 · Stapel-Säulen · eine Marke", 960, 440);
+  addStage("c1170p", "CK160 · K3 · 100-%-Stapelbalken mit Summen-Panel · nur base/total", 960, 440);
+  {
+    const sdv = o => ({ metadata: { columns: [], objects: { chart: o } }, categorical: {
+      categories: [{ source: { displayName: "Monat", roles: { category: true } }, values: stCats },
+        { source: { displayName: "Produkt", roles: { series: true } }, values: stSeries }],
+      values: [col("actual", stAc, "#,0")] } });
+    runCap("c1170", sdv({}), 960, 440);
+    const b = marks("c1170")[0];
+    check(marks("c1170").length === 1 && b.getAttribute("data-kind") === "stacked" && consistent("c1170")
+      && hasLen("c1170", stAc[stAc.length - 3] * A(b, "px"), "height"), `c1170: ${desc(b)}`);
+    runCap("c1170p", sdv({ orientation: "bars", stackNormalize: "pct100", showTotal: true }), 960, 440);
+    const t = marks("c1170p")[0];
+    check(marks("c1170p").length === 1 && t && t.getAttribute("data-panel") === "total" && consistent("c1170p"), `c1170p: ${desc(t)}`);
+  }
+  // ---- c1171 · stacked area
+  addStage("c1171", "CK160 · K3 · Gestapelte Fläche · eine Marke", 960, 440);
+  {
+    runCap("c1171", { metadata: { columns: [], objects: { chart: { stackShape: "area" } } }, categorical: {
+      categories: [{ source: { displayName: "Monat", roles: { category: true } }, values: stCats },
+        { source: { displayName: "Produkt", roles: { series: true } }, values: stSeries }],
+      values: [col("actual", stAc, "#,0")] } }, 960, 440);
+    check(marks("c1171").length === 1 && marks("c1171")[0].getAttribute("data-kind") === "area" && consistent("c1171"), `c1171: ${desc(marks("c1171")[0])}`);
+  }
+  // ---- c1172 · stock and flow: stock axis + net panel
+  addStage("c1172", "CK160 · K3 · Bestand & Fluss · base/main und base/net", 960, 460);
+  {
+    const per = ["Q1", "Q2", "Q3", "Q4"], C = [], S = [], T = [], V = [];
+    let st = 200;
+    [[40, 25], [30, 35], [55, 20], [20, 30]].forEach(([i, o], j) => {
+      st += i - o;
+      [["Zugang", "inflow", i], ["Abgang", "outflow", o], ["Bestand", "stock", st]].forEach(([n, t, v]) => { C.push(per[j]); S.push(n); T.push(t); V.push(v); });
+    });
+    runCap("c1172", { metadata: { columns: [], objects: { chart: { orientation: "stockflow" } } }, categorical: {
+      categories: [{ source: { displayName: "Quartal", roles: { category: true } }, values: C },
+        { source: { displayName: "Art", roles: { series: true } }, values: S },
+        { source: { displayName: "Typ", roles: { rowType: true } }, values: T }],
+      values: [col("actual", V, "#,0")] } }, 960, 460);
+    const b = mk("c1172", { panel: "main" })[0];
+    check(b && b.getAttribute("data-kind") === "stockflow" && consistent("c1172"), `c1172: ${listOf("c1172")} · ${desc(b)}`);
+  }
+  // ---- c1173 · series lines (absolute), c1173i · index view without a mark
+  addStage("c1173", "CK160 · K3 · Serienlinien · eine Marke", 960, 420);
+  addStage("c1173i", "CK160 · K3 · Serienlinien als Index · keine Marke (andere Einheit)", 960, 420);
+  {
+    const ldv = o => ({ metadata: { columns: [], objects: { chart: Object.assign({ orientation: "line", lineSeries: true }, o) } }, categorical: {
+      categories: [{ source: { displayName: "Monat", roles: { category: true } }, values: stCats },
+        { source: { displayName: "Produkt", roles: { series: true } }, values: stSeries }],
+      values: [col("actual", stAc, "#,0")] } });
+    runCap("c1173", ldv({}), 960, 420);
+    runCap("c1173i", ldv({ lineIndex: "base100" }), 960, 420);
+    check(marks("c1173").length === 1 && marks("c1173")[0].getAttribute("data-kind") === "lineseries" && consistent("c1173")
+      && marks("c1173i").length === 0, `c1173: ${desc(marks("c1173")[0])} · Index ${marks("c1173i").length}`);
+  }
+  // ---- c1174 · pareto, dumbbell
+  addStage("c1174", "CK160 · K3 · Pareto · eine Marke (kumulierte % ohne)", 960, 420);
+  addStage("c1174d", "CK160 · K3 · Dumbbell · eine Marke", 960, 420);
+  {
+    runCap("c1174", dataView(many, [col("actual", mAc)], { chart: { orientation: "pareto" } }), 960, 420);
+    runCap("c1174d", dataView(countries, [col("actual", costAc), col("previousYear", costPy)], { chart: { orientation: "dumbbell" } }), 960, 420);
+    const p = marks("c1174")[0], d = marks("c1174d")[0];
+    check(marks("c1174").length === 1 && hasLen("c1174", 5400 * A(p, "px"), "height") && consistent("c1174"), `c1174: ${desc(p)}`);
+    check(marks("c1174d").length === 1 && d.getAttribute("data-dir") === "h" && consistent("c1174d"), `c1174d: ${desc(d)}`);
+  }
+  // ---- c1175 · cards, scatter, slope: no marks
+  addStage("c1175", "CK160 · K3 · KPI-Karten · keine Marke", 960, 260);
+  addStage("c1175s", "CK160 · K3 · Scatter · keine Marke", 960, 440);
+  addStage("c1175l", "CK160 · K3 · Slope · keine Marke", 760, 440);
+  {
+    runCap("c1175", dataView(["Umsatz", "EBIT"], [col("actual", [9800, 1300]), col("previousYear", [9100, 1200])], { chart: { orientation: "cards" } }), 960, 260);
+    runCap("c1175s", dataView(scatU, scatCols(), scatObj()), 960, 440);
+    runCap("c1175l", dataView(countries, [col("actual", costAc), col("previousYear", costPy)], { chart: { orientation: "slope" } }), 760, 440);
+    check(marks("c1175").length + marks("c1175s").length + marks("c1175l").length === 0, "c1175: Karten, Scatter, Slope ohne Marke");
+  }
+  // ---- c1176 · Δ-only deck: Δ marks only (no base), reference tile with its own base
+  addStage("c1176", "CK160 · K3 · Small Multiples nur Δ + Ø-Kachel · var-Marken, Bezugskachel base/ref", 960, 560);
+  {
+    runCap("c1176", dataView(smCats, [col("actual", smAc), col("plan", smPl)],
+      { chart: { varianceOnly: true, multiplesTotal: true, multiplesAgg: "mean", multiplesTotalPos: "last", multiplesBasis: "avg" } }, smMult), 960, 560);
+    const vo = mk("c1176", { path: "varonly" }), ref = mk("c1176", { path: "ref" });
+    check(vo.length >= 4 && vo.every(m => m.getAttribute("data-axis") === "var") && ref.length === 1 && ref[0].getAttribute("data-axis") === "base"
+      && consistent("c1176"), `c1176: ${listOf("c1176")} · ${marks("c1176").map(m => m.getAttribute("data-path")).join(",")}`);
+  }
+}
+// ---- CK160-END
 </script>
 </body>
 </html>

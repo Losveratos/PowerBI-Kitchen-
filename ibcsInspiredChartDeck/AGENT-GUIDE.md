@@ -13,6 +13,49 @@ im Abschnitt „Settings-Referenz“ nie von Hand ändern, sondern `settings.ts`
 Stand: **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
 Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
 
+**Neu in 1.60 (Entwurf, Welle 3 Teil 2, Stand 27.11.2026; Versionsnummer noch 1.59.0.0):**
+
+*K3 · Skalenwerte am DOM.* Keine Property. Je gezeichneter Wertachse bzw. Panel ein leeres `<g data-icd="scale">`
+als letztes Kind der SVG-Wurzel, geschrieben am Ende von `render()` (Wrapper um `renderDeck()`), also vor
+`renderingFinished`; danach hängen `update()`-Schritte wie Ellipsen und Chips weitere Elemente an. Gleiche Namen und
+Bedeutung wie im P&L-Visual (Vorgabe dwg CLI, `notation-2.5a`):
+
+| Attribut | Bedeutung |
+|---|---|
+| `data-axis` | `base` (Werteinheit) oder `var` (absolute Abweichung); Δ % und andere Einheiten (100-%-Stapel, Index der Serienlinien, kumulierte % im Pareto, Linien-Measure der Kombi) bekommen keine Marke |
+| `data-dir` | `v` (Wertachse senkrecht) oder `h` (waagrecht), wie gezeichnet |
+| `data-min`, `data-max` | Domain wie gezeichnet, in Dateneinheiten: inklusive 2 % Kopfraum von `makePanelScale` und injiziertem `fixedMax`/`fixedVarMax`; bei Achsen, die über ein Pixelband gerechnet werden, aus dem Band zurückgerechnet (10 Stellen) |
+| `data-len` | Länge der Achse in CSS-px für [min, max] |
+| `data-zero` | Abstand der Nulllinie vom Achsenanfang (Ende bei `data-min`) in px, = \|min\| · px |
+| `data-px` | px je Einheit wie gezeichnet (= len / (max − min)), ungerundet |
+| `data-fixed` | `1`, wenn der Maßstab festgelegt ist: Basis mit `capOverflow`, oder `fixedMax` > 0 und Domain-Ende (ohne Kopfraum) = `fixedMax` (die Daten liegen darunter); Δ mit `fixedVarMax` > 0 und Δ-Domain-Ende = ±`fixedVarMax`. Liegen die Daten über dem Wert, gilt `0` |
+| `data-path` | gewählter Layout-Pfad (Liste unten) |
+| `data-cell` | Index der Small-Multiples-Kachel in der Reihenfolge der gezeichneten Kacheln (`shownGroups`, auch im Zoom auf eine Kachel), sonst leer |
+| `data-zoom` | Faktor gegenüber der Basisachse, wie im Diagramm genannt („×f“): Δ-Panel im Pfad `same` die Lupe (`data-px` = Basis-px × Lupe), Brücken-Panel, Jahressäule, Monatssäulen, Bezugskachel, Fluss und Netto; leer, wo es keine feste Beziehung gibt (Δ im Pfad `share` und `varonly`) |
+| `data-kind` | Modus: `columns`, `bars`, `line`, `waterfall`, `intwaterfall`, `catbridge`, `table`, `pnl`, `stacked`, `area`, `stockflow`, `lineseries`, `pareto`, `dumbbell` |
+| `data-panel` | `main` (Basis; für die Seitenskala diese nehmen), `abs`, `abs2` (zweite Basis), `bridge` (Brücken-Panel der Säulen), `year` (Jahressäule), `year-abs`/`year-abs2` (Jahres-Δ auf eigener Reduktion, `data-zoom` relativ zur Δ-Achse der Monate), `month` (Monatssäulen der integrierten Brücke), `total` (Summen-Panel neben 100-%-Stapelbalken), `flow`, `net` (Bestand & Fluss) |
+| `data-cap` | `1` mit `capOverflow` (harte Kappung), sonst `0` |
+| `data-break` | nur mit Achsenschnitt (Wasserfall `wfAxisBreak`, `bridgeBreak` der Brücken): der Schnittwert; die Marke beschreibt dann den linearen Teil jenseits des Schnitts (`data-min` = Schnitt, bei rein negativen Brücken `data-max` = −Schnitt), `data-zero` ist dort die gedachte Lage der Null |
+
+Pfade (`data-path`): Säulen, Balken, Linie `same` (Δ-Panel auf dem Basismaßstab, `splitPanelsSameScale`), `share`
+(Rückfall auf die Anteilsaufteilung, Δ mit eigenem Maßstab), `single` (kein absolutes Δ-Panel), `compact` (Kompakt-Kachel,
+Δ als Beschriftung), `varonly` (Δ-only-Kachel, nur `var`-Marken), `ref` (Bezugskachel eines Δ-only-Decks, `data-zoom` =
+Reduktion gegenüber dem Δ der Gruppenkacheln). Wasserfall `same` | `share` | `single` (ohne Δ-Stufe). Integrierte Brücke
+`zero` | `break` | `split` | `split-break`. Kategorie-Brücke `own` | `shared` (`multiplesSameScale`) | `break`. Pareto und
+Dumbbell `own` | `shared`. Tabelle `same` (Δ-Balken auf dem px der AC·PY-Balken × `tblZoom`) | `own` (ohne Balkenspalte).
+GuV-Statement, Stapel, Fläche, Bestand & Fluss, Serienlinien `same`. Mit Marke: Säulen, Balken, Linie (jede Kachel inkl.
+großer Kachel und Zoom; Jahressäule eigene Marke), Wasserfall, integrierte Brücke, Kategorie-Brücken, Tabelle, GuV-Statement,
+Stapel, gestapelte Fläche, Bestand & Fluss, Serienlinien, Pareto, Dumbbell. Ohne: KPI-Karten, Scatter, Slope, Matrix.
+
+Technik: `linearScale` legt Pixelbereich und Domain in `SCALE_RANGE` (WeakMap) ab; `noteScale(scale, o)` liest sie
+(abgeleitete Skalen mit `o.range`) und merkt die Achse mit `this.svg` vor, `writeScaleMarks()` schreibt nur Marken der
+aktuellen SVG, Messläufe (`measureScaleK`, Große-Kachel-Abgleich) hinterlassen daher keine. `this.scaleCell` setzt
+`renderCell`. `scaleFixed(axis, dom, capped)` entscheidet `data-fixed`. Achtung Tests: der Selektor `[data-zoom]` trifft
+jetzt auch die Marken (c737 nimmt `:not([data-icd=scale])`). Hash aller 1124 Bestands-Stufen gleich, sobald die Marken
+herausgefiltert sind (`<g data-icd="scale" …></g>`). Tests c1160 bis c1176 (Block `CK160`, Helfer über `window.__k3`):
+Zählung je Modus, `data-px` gegen gezeichnete Rechtecke, `lastPanelK`, `lastScaleK` und `mult-hero data-px-per-unit`,
+fixedMax über und unter den Daten, negative Werte, Kappung, fixedVarMax, Achsenschnitt, Zoom, Δ-only.
+
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
 *Property.* `chart.highlightTarget` („Ellipse um“: `all` | `value` | `delta` | `deltaPct`, Standard `all`, Gruppe

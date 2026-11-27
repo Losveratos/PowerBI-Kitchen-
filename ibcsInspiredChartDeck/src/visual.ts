@@ -1267,7 +1267,25 @@ interface Cascade {
 
 function linearScale(d0: number, d1: number, r0: number, r1: number): Scale {
     const dd = (d1 - d0) || 1;
-    return (v: number) => r0 + ((v - d0) / dd) * (r1 - r0);
+    const f = (v: number) => r0 + ((v - d0) / dd) * (r1 - r0);
+    SCALE_RANGE.set(f, [r0, r1, d0, d1]);
+    return f;
+}
+
+/** 1.60 (K3): pixel range and domain of every scale built by linearScale (r0, r1, d0,
+ *  d1), read by noteScale; nothing else depends on it */
+const SCALE_RANGE = new WeakMap<Scale, [number, number, number, number]>();
+
+/** 1.60 (K3): one value axis as drawn, written as an empty `<g data-icd="scale">`
+ *  at the end of render() (only for marks noted while drawing into the live svg) */
+interface ScaleMark {
+    svg: SVGSVGElement;
+    axis: "base" | "var";
+    dir: "v" | "h";
+    min: number; max: number; len: number; zero: number; px: number;
+    fixed: boolean; path: string; cell: number | null;
+    zoom: number | null; kind: string; panel: string; cap: boolean;
+    brk?: number;
 }
 
 /** 1.52.1: a label formatter that also exposes the unit-bearing raw text */
@@ -1604,6 +1622,10 @@ export class Visual implements IVisual {
     private varOnlyNormal: { abs: [number, number]; rel: [number, number] } | null = null;
     /** 1.52: px per value unit of the last drawn base panel (zoom scale note) */
     private lastScaleK: number | null = null;
+    /** 1.60 (K3): value axes noted while drawing (written at the end of render()) */
+    private scaleMarks: ScaleMark[] = [];
+    /** 1.60 (K3): index of the small-multiples tile drawn now (null = single chart) */
+    private scaleCell: number | null = null;
     /** 1.57 (B13 part 1b): px per unit of the base, Δ and Δ % panel of the last drawn
      *  chart (renderChartBody); the named large tile is fitted to the grid tiles on it */
     private lastPanelK: { main: number | null; abs: number | null; rel: number | null; zoom: number | null } | null = null;
@@ -6587,6 +6609,82 @@ export class Visual implements IVisual {
     // ---------------------------------------------------------------- render
 
     private render(points: DataPoint[], width: number, height: number): void {
+        // 1.60 (K3): the scale marks of this render, written as the last children of the
+        // svg once everything is drawn (dry runs into detached svgs leave none)
+        this.scaleMarks = [];
+        this.scaleCell = null;
+        try { this.renderDeck(points, width, height); } finally { this.scaleCell = null; }
+        this.writeScaleMarks();
+    }
+
+    /**
+     * 1.60 (K3): notes one value axis as drawn. `range` = pixel position of the axis
+     * start and end (default: the range of a linearScale); the domain is read back from
+     * the scale, so it holds the label headroom and every injected maximum.
+     */
+    private noteScale(scale: Scale | null | undefined, o: { axis: "base" | "var"; dir: "v" | "h";
+        kind: string; panel: string; path: string; zoom?: number | null; fixed?: boolean; cap?: boolean;
+        range?: readonly number[]; brk?: number; }): void {
+        if (!scale) { return; }
+        const own = SCALE_RANGE.get(scale);
+        const range = o.range ?? own;
+        if (!range) { return; }
+        const z = scale(0), k = scale(1) - z;
+        if (!(Math.abs(k) > 0) || !Number.isFinite(k)) { return; }
+        // the axis runs from its smaller to its larger value, whatever the pixel direction;
+        // a plain linearScale knows its domain, a derived scale is read back (10 digits)
+        const back = (px: number) => Number(((px - z) / k).toPrecision(10));
+        let a = !o.range && own ? own[2] : back(range[0]), b = !o.range && own ? own[3] : back(range[1]);
+        if (a > b) { [a, b] = [b, a]; }
+        const len = Math.abs(range[1] - range[0]);
+        if (!(len > 0)) { return; }
+        this.scaleMarks.push({
+            svg: this.svg, axis: o.axis, dir: o.dir, min: a, max: b, len,
+            zero: Math.abs(z - scale(a)), px: Math.abs(k),
+            fixed: o.fixed === true, path: o.path, cell: this.scaleCell,
+            zoom: o.zoom === undefined ? 1 : o.zoom, kind: o.kind, panel: o.panel, cap: o.cap === true,
+            brk: o.brk
+        });
+    }
+
+    /** 1.60 (K3): does a fixed maximum / minimum (or the cap) decide this domain? */
+    private scaleFixed(axis: "base" | "var", dom: [number, number], capped = false): boolean {
+        const sc = this.formattingSettings.scaleCard;
+        if (axis === "var") {
+            const fv = sc.fixedVarMax.value ?? 0;
+            return fv > 0 && (dom[1] === fv || dom[0] === -fv);
+        }
+        if (capped) { return true; }
+        const fm = sc.fixedMax.value ?? 0;
+        return fm > 0 && dom[1] === fm;
+    }
+
+    /** 1.60 (K3): writes the noted axes of the live svg as empty marker groups */
+    private writeScaleMarks(): void {
+        const num = (v: number, d: number) => {
+            const r = Math.round(v * Math.pow(10, d)) / Math.pow(10, d);
+            return String(Object.is(r, -0) ? 0 : r);
+        };
+        for (const m of this.scaleMarks) {
+            if (m.svg !== this.svg) { continue; }
+            const g = document.createElementNS(SVG_NS, "g");
+            const attrs: [string, string][] = [
+                ["data-icd", "scale"], ["data-axis", m.axis], ["data-dir", m.dir],
+                ["data-min", num(m.min, 6)], ["data-max", num(m.max, 6)],
+                ["data-len", num(m.len, 4)], ["data-zero", num(m.zero, 4)], ["data-px", String(m.px)],
+                ["data-fixed", m.fixed ? "1" : "0"], ["data-path", m.path],
+                ["data-cell", m.cell != null ? String(m.cell) : ""],
+                ["data-zoom", m.zoom != null ? String(m.zoom) : ""], ["data-kind", m.kind],
+                ["data-panel", m.panel], ["data-cap", m.cap ? "1" : "0"]
+            ];
+            if (m.brk != null) { attrs.push(["data-break", String(m.brk)]); }
+            for (const [k, v] of attrs) { g.setAttribute(k, v); }
+            this.svg.appendChild(g);
+        }
+        this.scaleMarks = [];
+    }
+
+    private renderDeck(points: DataPoint[], width: number, height: number): void {
         while (this.svg.firstChild) { this.svg.removeChild(this.svg.firstChild); }
         this.catGroups = [];
         this.selHooks = [];
@@ -7789,8 +7887,14 @@ export class Visual implements IVisual {
         const renderCell = (grp: { name: string | null; pts: DataPoint[] }, region: Rect,
             dom: Partial<Domains> | null = null) => {
             const prevTile = this.emphTile;
+            const prevCell = this.scaleCell;
             this.emphTile = grp.name != null ? grp.name.trim().toLowerCase() : null;
-            try { renderCellRaw(grp, region, dom); } finally { this.emphTile = prevTile; }
+            // 1.60 (K3): the scale marks name the tile by its place in the drawn tiles
+            if (groups.length > 1) {
+                const ci = shownGroups.indexOf(grp as typeof shownGroups[number]);
+                this.scaleCell = ci >= 0 ? ci : groups.indexOf(grp as typeof groups[number]);
+            }
+            try { renderCellRaw(grp, region, dom); } finally { this.emphTile = prevTile; this.scaleCell = prevCell; }
         };
         // in-chart chrome only where the host allows interactions — exports to
         // PDF/PowerPoint and subscription mails get a clean chart without buttons
@@ -8732,6 +8836,7 @@ export class Visual implements IVisual {
         // 1.52: the ΔBasis tier shares the waterfall's px per unit (IBCS: same scale
         // as the base); with an axis break that is the linear part above the cut
         let wfZoom = 1;
+        let wfSame = false;
         if (wantRel || wantAbs) {
             let yCur = outer.y;
             if (wantRel) {
@@ -8748,7 +8853,7 @@ export class Visual implements IVisual {
                 const sp = this.sameScaleSplit(avail, base, [tier],
                     Math.max(10, Math.round(8 * k)));
                 const absH = sp ? sp.tierPlots[0] + tier.ov : Math.round(outer.h * 0.24);
-                if (sp) { wfZoom = sp.factor; }
+                if (sp) { wfZoom = sp.factor; wfSame = true; }
                 absRect = { x: outer.x, y: yCur, w: outer.w, h: absH };
                 yCur += absRect.h;
             }
@@ -8761,6 +8866,21 @@ export class Visual implements IVisual {
         this.lastScaleK = brk != null && domain[1] > brk
             ? Math.abs(scale(domain[1]) - scale(brk)) / (domain[1] - brk)
             : Math.abs(scale(1) - scale(0));
+        // 1.60 (K3): with the axis break the mark describes the linear part above the cut
+        const wfPath = absRect ? (wfSame ? "same" : "share") : "single";
+        const wfFixed = this.scaleFixed("base", domain, cap != null);
+        if (brk != null) {
+            const mxB = Math.max(domain[1], brk), mxpB = mxB + (mxB - brk) * 0.02;
+            const yB = scale(brk), kB = (scale(mxB) - yB) / ((mxB - brk) || 1);
+            if (mxB > brk && kB !== 0) {
+                this.noteScale((v: number) => yB + (v - brk) * kB, { axis: "base", dir: "v", kind: "waterfall",
+                    panel: "main", path: wfPath, range: [yB, yB + (mxpB - brk) * kB], fixed: wfFixed,
+                    cap: cap != null, brk });
+            }
+        } else {
+            this.noteScale(scale, { axis: "base", dir: "v", kind: "waterfall", panel: "main", path: wfPath,
+                fixed: wfFixed, cap: cap != null });
+        }
         const n = segs.length;
         const step = (bandEnd - bandStart) / n;
         const slotW = Math.max(2, step * SLOT_ABS);
@@ -8815,6 +8935,8 @@ export class Visual implements IVisual {
         if (absRect) {
             const tg = this.el("g", {}, this.svg);
             const absScale = this.makePanelScale(absDomain, absRect, "columns", absPad, true);
+            this.noteScale(absScale, { axis: "var", dir: "v", kind: "waterfall", panel: "abs", path: wfPath,
+                zoom: wfSame ? wfZoom : null, fixed: this.scaleFixed("var", absDomain) });
             this.drawBaseline(tg, absRect, absScale, "columns", bandStart, bandEnd, cfg.basisMode, cfg.colors);
             this.drawPanelTitle(tg, absRect, `Δ${cfg.basisLabel}${wfZoom > 1 ? ` ×${wfZoom}` : ""}`,
                 "columns", titleH, region, undefined, cfg.subtle);
@@ -9248,6 +9370,26 @@ export class Visual implements IVisual {
         }
         this.lastScaleK = kS;
         const BS = (v: number) => v * kS * monZoom;
+        // 1.60 (K3): cascade axis (with a break: its linear part beyond the cut) and the
+        // monthly columns (same unit, ×monZoom; domain = the tile's month range)
+        {
+            const iwPath = split ? (cut > 0 ? "split-break" : "split") : (cut > 0 ? "break" : "zero");
+            if (cut > 0 && !split) {
+                const yK = S(cut);
+                this.noteScale((v: number) => yK - (v - cut) * kS, { axis: "base", dir: "v", kind: "intwaterfall",
+                    panel: "main", path: iwPath, range: [yK, yK - (maxTot - cut) * kS], brk: cut });
+            } else if (cut > 0) {
+                const yK = S(-cut);
+                this.noteScale((v: number) => yK - (v + cut) * kS, { axis: "base", dir: "v", kind: "intwaterfall",
+                    panel: "main", path: iwPath, range: [yK - (lo + cut) * kS, yK], brk: -cut });
+            } else {
+                this.noteScale(S, { axis: "base", dir: "v", kind: "intwaterfall", panel: "main", path: iwPath });
+            }
+            if (ownHiR > ownLoR) {
+                this.noteScale((v: number) => yMZ - BS(v), { axis: "base", dir: "v", kind: "intwaterfall",
+                    panel: "month", path: iwPath, zoom: monZoom, range: [yMZ - BS(ownLoR), yMZ - BS(ownHiR)] });
+            }
+        }
         // anchors and totals: a bar from the zero line, its label beyond the end
         const vLblY = (v: number) => v >= 0 ? S(v) - 5 : S(v) + lf + 2;
         // …centered on its column but kept inside the tile: an edge column is
@@ -9846,6 +9988,9 @@ export class Visual implements IVisual {
                 ...[hasPl ? PLt : 0, hasPy ? PYt : 0, ACt].map(v => v < 0 ? this.textWidth(cfg.fmt.format(v), lf, true) + 12 : 0));
         const X = linearScale(minV, maxV, x0 + Math.min(negLblW, (xValEnd - x0) * 0.25), xValEnd);
         this.lastScaleK = Math.abs(X(1) - X(0));
+        // 1.60 (K3): one value axis for anchors, row bars and the cascade
+        this.noteScale(X, { axis: "base", dir: "h", kind: "catbridge", panel: "main",
+            path: cfg.sharedCatBridge ? "shared" : "own" });
         // zero line of all bars (== x0 unless something is negative)
         const xZ = X(0);
         const hBar = (v: number) => ({ x: Math.min(xZ, X(v)), width: Math.max(Math.abs(X(v) - xZ), 1) });
@@ -10370,6 +10515,16 @@ export class Visual implements IVisual {
                 : this.brokenBridgeScale(plotBottom, plotBottom - stubPx, cut, kLin, 1))
             : linearScale(minV, maxV, plotBottom, plotTop);
         this.lastScaleK = cut > 0 ? kLin : Math.abs(Y(1) - Y(0));
+        // 1.60 (K3): with the break the mark describes the linear part beyond the cut
+        if (cut > 0) {
+            const yK = negBr ? plotTop + stubPx : plotBottom - stubPx;
+            const lin = negBr ? (v: number) => yK - (v + cut) * kLin : (v: number) => yK - (v - cut) * kLin;
+            this.noteScale(lin, { axis: "base", dir: "v", kind: "catbridge", panel: "main", path: "break",
+                range: negBr ? [lin(minV), yK] : [yK, lin(maxV)], brk: negBr ? -cut : cut });
+        } else {
+            this.noteScale(Y, { axis: "base", dir: "v", kind: "catbridge", panel: "main",
+                path: cfg.sharedCatBridge ? "shared" : "own" });
+        }
         const yZ = Y(0);
         const breakY = negBr ? plotTop + stubPx * 0.5 : plotBottom - stubPx * 0.5;
         const breakAt = (i: number, parent: SVGElement) => {
@@ -10806,6 +10961,13 @@ export class Visual implements IVisual {
         // a round factor only where Δ would not fit or stay invisible ("×f" in the head)
         const pnlZoom = this.sameScaleFactor(PX, dFitPX, maxD, Math.max(6, Math.round(6 * k)));
         const dPX = PX * pnlZoom;
+        // 1.60 (K3): the cascade columns (reference and scenario share PX) and the Δ column
+        this.noteScale((v: number) => xM + (v - lo) * PX, { axis: "base", dir: "h", kind: "pnl", panel: "main",
+            path: "same", range: [xM, xM + (hi - lo) * PX] });
+        if (showD) {
+            this.noteScale((v: number) => dAxis + v * dPX, { axis: "var", dir: "h", kind: "pnl", panel: "abs",
+                path: "same", zoom: pnlZoom, range: [xD, xD + wD] });
+        }
         if (showD && pnlZoom !== 1) {
             txt(xD + wD - 2, region.y + pad + cf, this.zoomText(pnlZoom), "end", cf, false, cfg.subtle, bg)
                 .setAttribute("data-icd", "scale-zoom-pnl");
@@ -11719,6 +11881,25 @@ export class Visual implements IVisual {
         const d2Unit = colX["d2bar"] ? (kBar > 0 && Number.isFinite(fitMin) ? kBar * tblZoom : d2Fit) : 0;
         // the second Δ compares against the second basis (the real one from parseData)
         if (colX["d2bar"]) { varAxis(d2Axis, this.basis2Mode, false); }
+        // 1.60 (K3): AC·PY bar column and the Δ bar columns (Δ on the bar px × tblZoom)
+        {
+            const tPath = kBar > 0 && Number.isFinite(fitMin) ? "same" : "own";
+            if (barScale) {
+                this.noteScale(barScale, { axis: "base", dir: "h", kind: "table", panel: "main", path: tPath,
+                    fixed: this.scaleFixed("base", [Math.min(barDomain[0], 0), Math.max(barDomain[1], 1)]) });
+            }
+            const tz = tPath === "same" ? tblZoom : null;
+            if (colX["dbar"] && dUnit > 0) {
+                const c = colX["dbar"];
+                this.noteScale((v: number) => dAxis + v * dUnit, { axis: "var", dir: "h", kind: "table", panel: "abs",
+                    path: tPath, zoom: tz, range: [c.x + 4, c.x + c.w - 4] });
+            }
+            if (colX["d2bar"] && d2Unit > 0) {
+                const c = colX["d2bar"];
+                this.noteScale((v: number) => d2Axis + v * d2Unit, { axis: "var", dir: "h", kind: "table", panel: "abs2",
+                    path: tPath, zoom: tz, range: [c.x + 4, c.x + c.w - 4] });
+            }
+        }
 
         // sum-safe rounding: adjust the level-0 detail labels (largest remainder)
         // so they visibly add up to the synthetic Σ row
@@ -14950,6 +15131,10 @@ export class Visual implements IVisual {
         const scale = this.makePanelScale(
             [0, cfg.sharedScale ? Math.max(cfg.mainDomain[1], 1) : Math.max(...pts.map(p => p.value as number), 1)],
             rect, "columns", labelPad);
+        // 1.60 (K3): the AC columns (the cumulative % line has its own unit, no mark)
+        this.noteScale(scale, { axis: "base", dir: "v", kind: "pareto", panel: "main",
+            path: cfg.sharedScale ? "shared" : "own",
+            fixed: cfg.sharedScale && this.scaleFixed("base", [0, Math.max(cfg.mainDomain[1], 1)]) });
         // own cumulative-% scale sharing the plot area (top padding for the line labels)
         const pctTop = rect.y + titleH + lf + 10;
         const pctBottom = rect.y + rect.h - 2;
@@ -15077,6 +15262,9 @@ export class Visual implements IVisual {
             ? [cfg.mainDomain[0], cfg.mainDomain[1]]
             : extent(points.flatMap(p => [p.value, p.basis]));
         const scale = this.makePanelScale(domain, rect, "bars", labelPad);
+        // 1.60 (K3): one value axis for basis and AC dots
+        this.noteScale(scale, { axis: "base", dir: "h", kind: "dumbbell", panel: "main",
+            path: cfg.sharedScale ? "shared" : "own", fixed: cfg.sharedScale && this.scaleFixed("base", domain) });
 
         const step = (bandEnd - bandStart) / n;
         const rowMid = (i: number) => bandStart + i * step + step / 2;
@@ -18227,6 +18415,11 @@ export class Visual implements IVisual {
         const names = directWanted ? directNames(L) : null;
         if (directWanted && !names) { L = layout(false); }
         const { bandStart, bandEnd, rect, scale, step, slotW, pos, posS, slotY, slotH, barW, rowH, mkClamped, mkTooMany } = L;
+        // 1.60 (K3): the stack axis (100 % stacks: shares, no mark like Δ %)
+        if (!norm) {
+            this.noteScale(scale, { axis: "base", dir: orientation === "columns" ? "v" : "h", kind: "stacked",
+                panel: "main", path: "same", fixed: this.scaleFixed("base", domain, cap != null), cap: cap != null });
+        }
 
         const bg = this.el("g", norm ? { "data-norm": "pct100" } : {}, this.svg);
         if (blocksActive) { bg.setAttribute("data-blocks", String(blocks.length)); }
@@ -18805,6 +18998,9 @@ export class Visual implements IVisual {
             const labelRoom = this.textWidth(cfg.fmt.format(cfg.stackTotalMax), lf, true) + 6;
             const kSide = Math.max(0, (sideBase - labelRoom - 4) / cfg.stackTotalMax);
             pg.setAttribute("data-px-per-unit", String(kSide));
+            // 1.60 (K3): the absolute totals beside a 100 % stack
+            this.noteScale((v: number) => x0 + v * kSide, { axis: "base", dir: "h", kind: "stacked", panel: "total",
+                path: "same", range: [x0, x0 + cfg.stackTotalMax * kSide] });
             this.el("line", { x1: x0, y1: bandStart, x2: x0, y2: slotY(rowsEnd), stroke: cfg.subtle, "stroke-width": 1 }, pg);
             const head = this.el("text", { x: x0, y: yHead, "font-size": headFont,
                 fill: cfg.subtle, "font-family": FONT }, pg);
@@ -19147,6 +19343,11 @@ export class Visual implements IVisual {
         if (!(step >= 2) || !(plotH >= 40) || !(rect.w > 60)) {
             this.areaHint(region, cfg, "space");
             return;
+        }
+        // 1.60 (K3): the stacked area's value axis (100 %: shares, no mark)
+        if (!norm) {
+            this.noteScale(scale, { axis: "base", dir: "v", kind: "area", panel: "main", path: "same",
+                fixed: this.scaleFixed("base", domain, cap != null), cap: cap != null });
         }
         this.fcCuts = [];
         const X = (i: number) => x0 + i * step;
@@ -19747,6 +19948,11 @@ export class Visual implements IVisual {
             this.lineSeriesHint(region, cfg, "space", this.locStr("Hint_SeriesSpace", "Not enough space for the series lines"));
             return;
         }
+        // 1.60 (K3): the series lines' value axis (index view: other unit, no mark)
+        if (!so.index) {
+            this.noteScale(scale, { axis: "base", dir: "v", kind: "lineseries", panel: "main", path: "same",
+                fixed: this.scaleFixed("base", domain) });
+        }
         const Y = (v: number) => scale(v);
         const axisTop = rect.y + rect.h;
         const yTick = axisTop + cf + 2;
@@ -20294,6 +20500,21 @@ export class Visual implements IVisual {
         const YN: Scale = (v: number) => netZero - kpx * F * v;
         // flows on the main panel: the stock scale, zoomed by F (sfFlowZoom)
         const YF: Scale = F !== 1 ? (v: number) => mainZero - kpx * F * v : Y;
+        // 1.60 (K3): stock axis, flows on it (×F) and the net panel (×F)
+        {
+            const sfFixed = this.scaleFixed("base", [deck.lo, deck.hi]);
+            const mainR: [number, number] = [Y(deck.lo), Y(deck.hi)];
+            this.noteScale(Y, { axis: "base", dir: "v", kind: "stockflow", panel: "main", path: "same",
+                range: mainR, fixed: sfFixed });
+            if (F !== 1) {
+                this.noteScale(YF, { axis: "base", dir: "v", kind: "stockflow", panel: "flow", path: "same",
+                    zoom: F, range: mainR });
+            }
+            if (netOn) {
+                this.noteScale(YN, { axis: "base", dir: "v", kind: "stockflow", panel: "net", path: "same",
+                    zoom: F, range: [YN(deck.nLo), YN(deck.nHi)] });
+            }
+        }
         const axisTop = mainBottom;
         const axisBottom = axisTop + axisH;
         const slotW = Math.max(1, step * SLOT_ABS);
@@ -21208,6 +21429,7 @@ export class Visual implements IVisual {
 
         // ------- scales
         let mainScale = this.makePanelScale(domains.main, panels.main, orientation, mainPadB);
+        const mainRange = SCALE_RANGE.get(mainScale);
         this.lastScaleK = Math.abs(mainScale(1) - mainScale(0));
         const absScale = panels.abs
             ? this.makePanelScale(domains.abs, panels.abs, orientation, absPadB) : null;
@@ -21278,6 +21500,7 @@ export class Visual implements IVisual {
         // 1.54 (B05): the year column's own scale — the base unit at a round reduction
         // of the months' px per unit (like the bridge panel), never a silent own scale
         let yearScale: Scale | null = null;
+        let yearRange: [number, number] | null = null;
         let yearF = 1;
         if (year && yr) {
             // one zero line for months and year (as in the sheets): the year scale
@@ -21293,6 +21516,36 @@ export class Visual implements IVisual {
                 yearF = this.sameScaleFactor(kMain, kFit, Math.max(Math.abs(yMin), Math.abs(yMax)), 0);
                 const dir = Math.sign(mainScale(1) - z0) || -1, kY = kMain * yearF;
                 yearScale = yearF === 1 ? mainScale : (v: number) => z0 + dir * v * kY;
+                yearRange = [bottom, top];
+            }
+        }
+
+        // 1.60 (K3): the value axes of this chart as drawn (Δ % has its own unit, no mark)
+        {
+            const kind = cfg.lineMode ? "line" : orientation === "columns" ? "columns" : "bars";
+            const dir = orientation === "columns" ? "v" : "h";
+            const path = varOnly ? "varonly" : refOwn ? "ref" : compact ? "compact"
+                : !panels.abs ? "single" : sameUsed ? "same" : "share";
+            const capped = cfg.capMax != null;
+            if (!varOnly) {
+                this.noteScale(mainScale, { axis: "base", dir, kind, panel: "main", path, range: refOwn ? mainRange : undefined,
+                    zoom: refOwn ? refFactor : 1, fixed: this.scaleFixed("base", domains.main, capped), cap: capped });
+            }
+            const vz = sameUsed ? zoom : null;
+            const vFixed = this.scaleFixed("var", domains.abs);
+            if (panels.abs && absScale && !this.refTileNoDelta) {
+                this.noteScale(absScale, { axis: "var", dir, kind, panel: "abs", path, zoom: varOnly ? null : vz, fixed: vFixed });
+            }
+            if (panels.abs2 && abs2Scale) {
+                this.noteScale(abs2Scale, { axis: "var", dir, kind, panel: "abs2", path, zoom: vz,
+                    fixed: this.scaleFixed("var", domains.abs2) });
+            }
+            if (panels.bridge && bridgeScale && bridgeNat) {
+                this.noteScale(bridgeScale, { axis: "base", dir, kind, panel: "bridge", path, zoom: bridgeZoom,
+                    range: SCALE_RANGE.get(bridgeNat) });
+            }
+            if (year && yearScale && yearRange) {
+                this.noteScale(yearScale, { axis: "base", dir, kind, panel: "year", path, zoom: yearF, range: yearRange });
             }
         }
 
@@ -23081,6 +23334,15 @@ export class Visual implements IVisual {
             return (x: number) => z + k * x * f;
         };
         const absS = ownD(sc.abs), abs2S = ownD(sc.abs2);
+        // 1.60 (K3): the year Δ on its own reduction of the monthly Δ axis (zoom = f of it)
+        if (cfg.yearDeltaOwn) {
+            for (const [nm, own, mon] of [["year-abs", absS, sc.abs], ["year-abs2", abs2S, sc.abs2]] as [string, Scale | null, Scale | null][]) {
+                if (own && mon) {
+                    this.noteScale(own, { axis: "var", dir: "v", kind: "columns", panel: nm, path: "year",
+                        zoom: f, range: SCALE_RANGE.get(mon) });
+                }
+            }
+        }
         varBar(panels.abs, absS, p.varAbs, cfg.isMaterial(p), true);
         pin(panels.rel, sc.rel, p.varRel, cfg.isMaterial(p), false);
         varBar(panels.abs2, abs2S, p.var2Abs, cfg.isMaterial(p, p.var2Abs, p.var2Rel));
