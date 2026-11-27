@@ -198,6 +198,14 @@ const highlightStyleItems: LocEnumMember[] = [
     { value: "ellipse", displayName: "Ellipse around the values", key: "Enum_HlStyle_Ellipse" }
 ];
 
+// 1.59: which number of a highlighted category the ellipse rings (all = up to 1.58)
+const highlightTargetItems: LocEnumMember[] = [
+    { value: "all", displayName: "All numbers of the category", key: "Enum_HlTarget_All" },
+    { value: "value", displayName: "Value", key: "Enum_HlTarget_Value" },
+    { value: "delta", displayName: "Variance Δ", key: "Enum_HlTarget_Delta" },
+    { value: "deltaPct", displayName: "Variance Δ %", key: "Enum_HlTarget_DeltaPct" }
+];
+
 const totalRowPositionItems: LocEnumMember[] = [
     { value: "bottom", displayName: "Bottom (below rows)", key: "Enum_TotalPos_Bottom" },
     { value: "top", displayName: "Top (below header)", key: "Enum_TotalPos_Top" }
@@ -393,7 +401,7 @@ export function localizeEnumItems(lm: powerbi.extensibility.ILocalizationManager
         multiplesBasisItems, sfStockAtItems, axisGroupsItems, timeAggregationItems, stackShapeItems, areaValueLabelsItems,
         linePeriodColumnsItems, lineGapMarkersItems, lineMarkerShapeItems, lineIndexItems, lineSeriesColorItems,
         lineSeriesLabelsItems, stackThicknessItems, scatterPathItems, scatterPathLabelsItems, scatterShareAsItems,
-        roundedZeroItems, pinHeadColorItems];
+        roundedZeroItems, pinHeadColorItems, highlightTargetItems];
     for (const items of lists) {
         for (const it of items) {
             const loc = lm.getDisplayName(it.key);
@@ -670,7 +678,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "highlight",
         displayName: "Highlight categories",
         displayNameKey: "Chart_Highlight",
-        description: "Kommagetrennte Kategorie-Namen, die hervorgehoben werden (IBCS EMPHASIZE), z. B. der aktuelle Monat. Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „emphasize“ — Feld und Liste ergänzen sich.",
+        description: "Kommagetrennte Kategorie-Namen, die hervorgehoben werden (IBCS EMPHASIZE), z. B. der aktuelle Monat. Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „emphasize“; Feld und Liste ergänzen sich. Mit Stil Ellipse auch Adressen: „Dez@Software“ (ein Stapelsegment), „Nord|Jan“ (nur in der Kachel Nord), „Σ“ (Jahressäule, Σ-Zeile, Netto der Brücke), „Strahl:0,70“ (Quotenstrahl im Scatter). Ein gleichnamiger Kategoriename geht immer vor.",
         descriptionKey: "Desc_Chart_Highlight",
         placeholder: "z. B. Jul, Aug",
         value: ""
@@ -695,6 +703,17 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         descriptionKey: "Desc_Chart_HighlightStyle",
         items: highlightStyleItems,
         value: highlightStyleItems[0]
+    });
+
+    // 1.59: the number the ellipse rings (only shown with highlightStyle = ellipse)
+    highlightTarget = new formattingSettings.ItemDropdown({
+        name: "highlightTarget",
+        displayName: "Ellipse around",
+        displayNameKey: "Chart_HighlightTarget",
+        description: "Nur mit Stil Ellipse: welche Zahl der hervorgehobenen Kategorie umkreist wird. „Alle Zahlen“ (Standard) wie bisher; „Wert“ nur den Wert (Tabelle AC, Säule und Balken das Wertlabel, Stapel die Stapelsumme, Linie den Punktwert, Bestand und Fluss die Bestandszahl); „Abweichung Δ“ nur die absolute Abweichung (Tabellenspalte Δ, Δ-Panel, Abstandsmarker der kumulierten Linie, Δ Y am Pfad des Scatter); „Abweichung Δ %“ nur die relative Abweichung (Tabellenspalte Δ %, Pin, Differenzmarker). Gibt es das Ziel im Diagramm nicht, entfällt die Ellipse.",
+        descriptionKey: "Desc_Chart_HighlightTarget",
+        items: highlightTargetItems,
+        value: highlightTargetItems[0]
     });
 
     compareClick = new formattingSettings.ToggleSwitch({
@@ -1714,7 +1733,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         displayNameKey: "Group_DataTime",
         slices: [this.cumulative, this.cumulativeKind, this.fiscalStart, this.timeAggregation, this.acFcSplit,
             this.topN, this.showTotal, this.yearColumn, this.yearColumnLabel, this.hideBlankCat, this.movingAverage,
-            this.highlight, this.highlightStyle, this.diffMarkers, this.groupEvery]
+            this.highlight, this.highlightStyle, this.highlightTarget, this.diffMarkers, this.groupEvery]
     });
 
     // End-User-Bedienung im Bericht als EINE Familie (In-Chart-Buttons, YTD-Chip,

@@ -358,7 +358,7 @@
   "Desc_Chart_Cumulative": "Switches all panels to a cumulative view: columns, Δbasis and Δbasis % show year-to-date values.",
   "Desc_Chart_CumKind": "YTD resets at the start of the fiscal year, QTD at each quarter start, R12 sums the last 12 periods on a rolling basis. Month detection uses the category labels (Jan…Dec, 01…12).",
   "Desc_Chart_FiscalStart": "1 = January … 12 = December. Determines where YTD/QTD reset (e.g. 4 for a fiscal year starting in April).",
-  "Desc_Chart_Highlight": "Comma-separated category names to emphasize (IBCS EMPHASIZE), e.g. the current month. Or data-driven via the \"Waterfall type\" field (row type): token \"emphasize\" — field and list add up.",
+  "Desc_Chart_Highlight": "Comma-separated category names to emphasize (IBCS EMPHASIZE), e.g. the current month. Or data-driven via the \"Waterfall type\" field (row type): token \"emphasize\"; field and list add up. With the ellipse style also addresses: \"Dec@Software\" (one stack segment), \"North|Jan\" (only in the tile North), \"Σ\" (year column, Σ row, net of the bridge), \"ray:0.70\" (ratio ray of the scatter). A category of the same name always wins.",
   "Desc_Chart_HighlightStyle": "How highlighted categories are marked: as a subtle band behind the category (default) or as an ellipse around their numbers, like the circles in the IBCS sheets.",
   "Desc_Chart_DiffMarkers": "Difference markers between two categories, separated by semicolons: “2025 > 2026” shows a bar with Δ and Δ % beside the second column, “2025 > 2026@Software” the same for one series in a stack, a “!” at the end drops Δ %. At most four markers; unknown names are skipped.",
   "Desc_Chart_CompareClick": "Columns/Bars only: clicking two columns/bars shows the difference (absolute + %) as an overlay — clicks then no longer cross-filter. Clicking empty space resets. Off by default.",
@@ -1007,5 +1007,11 @@
   "Chart_PinHeadColor": "Δ%-pin head",
   "Desc_Chart_PinHeadColor": "Fill of the Δ% pin heads. \"Scenario\" (default from 1.58) draws the head in the notation of the compared scenario like IBCS sheets 03A, 04A and 06E: AC solid dark, FC finely hatched, PL outlined; only the stem carries the variance color (on very short pins also the label). \"Variance color\" fills the head in green or red (FC hatched in the variance color, PL outlined) in all modes: in columns, bars, line and waterfall as up to 1.57 (stem 1.6 px, head not reduced), in table, bridges and P&L newly colored instead of dark. The head shape is set by \"Δ%-pin shape\". In high contrast the head keeps filled = good, outlined = bad.",
   "Enum_PinHeadColor_Scenario": "Scenario (AC solid, FC hatched, PL outlined)",
-  "Enum_PinHeadColor_Variance": "Variance color (all modes, incl. table and bridges)"
+  "Enum_PinHeadColor_Variance": "Variance color (all modes, incl. table and bridges)",
+  "Chart_HighlightTarget": "Ellipse around",
+  "Desc_Chart_HighlightTarget": "Only with the ellipse style: which number of a highlighted category is circled. \"All numbers\" (default) as before; \"Value\" only the value (table AC, columns and bars the value label, stacks the stack total, line the point value, stock and flow the stock); \"Variance Δ\" only the absolute variance (table column Δ, Δ panel, gap marker of the cumulated line, Δ Y at the scatter path); \"Variance Δ %\" only the relative variance (table column Δ %, pin, difference marker). If the chart has no such number, there is no ellipse.",
+  "Enum_HlTarget_All": "All numbers of the category",
+  "Enum_HlTarget_Value": "Value",
+  "Enum_HlTarget_Delta": "Variance Δ",
+  "Enum_HlTarget_DeltaPct": "Variance Δ %"
 }

@@ -358,7 +358,7 @@
   "Desc_Chart_Cumulative": "Cambia todos los paneles a una vista acumulada: columnas, Δbase y Δbase % muestran valores acumulados del año (YTD).",
   "Desc_Chart_CumKind": "YTD se reinicia al comienzo del año fiscal, QTD en cada inicio de trimestre, R12 suma de forma móvil los últimos 12 periodos. La detección de mes usa las etiquetas de categoría (ene…dic, 01…12).",
   "Desc_Chart_FiscalStart": "1 = enero … 12 = diciembre. Determina dónde se reinician YTD/QTD (p. ej. 4 para un año fiscal que empieza en abril).",
-  "Desc_Chart_Highlight": "Nombres de categoría separados por comas que se resaltan (IBCS EMPHASIZE), p. ej. el mes actual. O, basado en datos, mediante el campo «Tipo de cascada» (tipo de fila): token «emphasize» — campo y lista se suman.",
+  "Desc_Chart_Highlight": "Nombres de categoría separados por comas que se resaltan (IBCS EMPHASIZE), p. ej. el mes actual. O, basado en datos, mediante el campo «Tipo de cascada» (tipo de fila): token «emphasize»; campo y lista se suman. Con el estilo elipse también direcciones: «Dic@Software» (un segmento apilado), «Norte|Ene» (solo en el mosaico Norte), «Σ» (columna del año, fila Σ, neto del puente), «ray:0.70» (rayo de cociente del gráfico de dispersión). Una categoría con el mismo nombre siempre tiene prioridad.",
   "Desc_Chart_HighlightStyle": "Cómo se marcan las categorías resaltadas: como una banda discreta detrás de la categoría (predeterminado) o como una elipse alrededor de sus números, como los círculos de las hojas IBCS.",
   "Desc_Chart_DiffMarkers": "Marcadores de diferencia entre dos categorías, separados por punto y coma: «2025 > 2026» muestra junto a la segunda columna una barra con Δ y Δ %, «2025 > 2026@Software» lo mismo para una serie de la pila, un «!» al final omite Δ %. Como máximo cuatro marcadores; los nombres desconocidos se omiten.",
   "Desc_Chart_CompareClick": "Solo Columnas/Barras: hacer clic en dos columnas/barras muestra la diferencia (absoluta + %) como superposición — entonces los clics dejan de filtrar de forma cruzada. Hacer clic en un espacio vacío reinicia. Desactivado por defecto.",
@@ -1007,5 +1007,11 @@
   "Chart_PinHeadColor": "Cabeza del pin Δ%",
   "Desc_Chart_PinHeadColor": "Relleno de la cabeza de los pines Δ%. «Escenario» (predeterminado desde 1.58) dibuja la cabeza en la notación del escenario comparado, como las hojas IBCS 03A, 04A y 06E: AC sólido oscuro, FC con rayado fino, PL hueco; solo el tallo lleva el color de la desviación (en pines muy cortos también la etiqueta). «Color de desviación» rellena la cabeza en verde o rojo (FC rayado en el color de la desviación, PL hueco) en todos los modos: en columnas, barras, línea y cascada como hasta 1.57 (tallo de 1,6 px, cabeza sin reducir), en tabla, puentes y cuenta de resultados ahora en color en lugar de oscuro. La forma de la cabeza se elige en «Forma del pin Δ%». En alto contraste la cabeza mantiene relleno = bueno, hueco = malo.",
   "Enum_PinHeadColor_Scenario": "Escenario (AC sólido, FC rayado, PL hueco)",
-  "Enum_PinHeadColor_Variance": "Color de desviación (todos los modos, también tabla y puentes)"
+  "Enum_PinHeadColor_Variance": "Color de desviación (todos los modos, también tabla y puentes)",
+  "Chart_HighlightTarget": "Elipse alrededor de",
+  "Desc_Chart_HighlightTarget": "Solo con el estilo elipse: qué número de la categoría resaltada se rodea. «Todos los números» (predeterminado) como hasta ahora; «Valor» solo el valor (tabla AC, columnas y barras la etiqueta de valor, apilado el total, línea el valor del punto, stock y flujo el stock); «Desviación Δ» solo la desviación absoluta (columna Δ de la tabla, panel Δ, marcador de distancia de la línea acumulada, Δ Y en la ruta del gráfico de dispersión); «Desviación Δ %» solo la desviación relativa (columna Δ % de la tabla, pin, marcador de diferencia). Si el gráfico no tiene ese número, no hay elipse.",
+  "Enum_HlTarget_All": "Todos los números de la categoría",
+  "Enum_HlTarget_Value": "Valor",
+  "Enum_HlTarget_Delta": "Desviación Δ",
+  "Enum_HlTarget_DeltaPct": "Desviación Δ %"
 }

@@ -146,18 +146,20 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
     // C14–C16 = 04A/04B/04C bar table vs. PL sorted by ΔPL · ΔPL% · AC with the Σ
     // row as scenario legend (+ its ΔPL bar and pin); tableSort is the persisted
     // header sort, written in the same merge
+    // 1.59: the ellipse of a highlighted row rings ΔPL (C14), ΔPL % (C15) or AC (C16)
+    // like the circles on the sheets (with highlightStyle = ellipse)
     C14: { orientation: "table", comparisonMode: "plan", showAbsoluteVariance: true,
         showRelativeVariance: true, dualVariance: false, showTotal: true, totalRowPosition: "bottom",
         tableTotalLegend: true, tableSort: "dabs_desc", gridLines: "none", cumulative: false, topN: 0,
-        "labels.roundedZero": "plain" },
+        "labels.roundedZero": "plain", highlightTarget: "delta" },
     C15: { orientation: "table", comparisonMode: "plan", showAbsoluteVariance: true,
         showRelativeVariance: true, dualVariance: false, showTotal: true, totalRowPosition: "bottom",
         tableTotalLegend: true, tableSort: "drel_desc", gridLines: "none", cumulative: false, topN: 0,
-        "labels.roundedZero": "plain" },
+        "labels.roundedZero": "plain", highlightTarget: "deltaPct" },
     C16: { orientation: "table", comparisonMode: "plan", showAbsoluteVariance: true,
         showRelativeVariance: true, dualVariance: false, showTotal: true, totalRowPosition: "bottom",
         tableTotalLegend: true, tableSort: "ac_desc", gridLines: "none", cumulative: false, topN: 0,
-        "labels.roundedZero": "plain" },
+        "labels.roundedZero": "plain", highlightTarget: "value" },
     // C17 = 06E: horizontal category bridge PY → AC, PY as grey bar behind AC (no
     // triangle), separators every 4 rows, no driver note
     C17: { orientation: "catbridge", bridgeOrientation: "bars", comparisonMode: "py",
@@ -218,8 +220,10 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
         stackLegendDirect: true, panelTypeTitles: false, "labels.roundedZero": "plain" }
 };
 
-/** 1.58 (Welle 1 review B3): template keys added in 1.58 — not a deviation while at their default */
-const TPL_SINCE_158 = new Set(["panelTypeTitles", "scatterTypeTitle", "scatterScenarioTag", "labels.roundedZero"]);
+/** 1.58 (Welle 1 review B3): template keys added in 1.58 — not a deviation while at their default.
+ *  1.59: highlightTarget (C14 to C16) likewise */
+const TPL_SINCE_158 = new Set(["panelTypeTitles", "scatterTypeTitle", "scatterScenarioTag", "labels.roundedZero",
+    "highlightTarget"]);
 
 /** 1.50 start hub: schematic preview per IBCS template — keys of drawModeMini, the
  *  same SVG pipeline as the demo gallery (nothing is embedded as a bitmap) */
@@ -411,6 +415,51 @@ interface DiffMarkerDraw {
     /** 1.57 review (B20 m5): bars, the label's baseline inside the To row (Marimekko:
      *  the rows touch, the gap holds no label) */
     labelY?: number;
+}
+/** 1.59: the number an emphasis ellipse rings (chart.highlightTarget; "all" = null) */
+type EmphRole = "value" | "delta" | "deltaPct";
+/** 1.59: role of a drawn number, kept beside the DOM (no attribute, SVG unchanged);
+ *  `seg` = a number of one stack segment, `sub` = character range inside the text */
+interface EmphTag { role: EmphRole; seg?: boolean; sub?: [number, number] }
+/** 1.59: addresses in chart.highlight (lower-cased): stack segment, tile, Σ, ratio ray */
+interface EmphAddr {
+    segs: { cat: string; series: string }[];
+    tiles: { tile: string; cat: string }[];
+    sum: boolean;
+    rays: number[];
+}
+/**
+ * 1.59: reads the addresses of chart.highlight. Commas separate the entries like the
+ * category list (a comma between digits after "Strahl:"/"ray:" is the decimal comma).
+ * An entry that names a known category, series or tile stays a name (exact names win);
+ * unknown forms are skipped. `sumNames` are the lower-cased names of the year column.
+ */
+export function parseEmphAddr(raw: string, known: Set<string>, sumNames: string[]): EmphAddr | null {
+    const text = String(raw || "").replace(/((?:strahl|ray)\s*:\s*-?\d+),(\d)/gi, "$1\u0000$2");
+    const out: EmphAddr = { segs: [], tiles: [], sum: false, rays: [] };
+    for (const part of text.split(",")) {
+        const e = part.replace(/\u0000/g, ",").trim().toLowerCase();
+        if (!e || known.has(e)) { continue; }
+        const ray = /^(?:strahl|ray)\s*:\s*(-?\d+(?:[.,]\d+)?)$/.exec(e);
+        if (ray) {
+            const k = Number(ray[1].replace(",", "."));
+            if (isFinite(k) && k > 0) { out.rays.push(k); }
+            continue;
+        }
+        if (e === "σ" || sumNames.includes(e)) { out.sum = true; continue; }
+        const bar = e.indexOf("|");
+        if (bar >= 0) {
+            const tile = e.slice(0, bar).trim(), cat = e.slice(bar + 1).trim();
+            if (tile && cat && cat.indexOf("|") < 0) { out.tiles.push({ tile, cat }); }
+            continue;
+        }
+        const at = e.indexOf("@");
+        if (at > 0 && at === e.lastIndexOf("@")) {
+            const cat = e.slice(0, at).trim(), series = e.slice(at + 1).trim();
+            if (cat && series) { out.segs.push({ cat, series }); }
+        }
+    }
+    return out.segs.length || out.tiles.length || out.sum || out.rays.length ? out : null;
 }
 /** side, edge and offset slot of each marker (side +1 = towards the higher index).
  *  Markers share a slot counter per gap (gap g lies between category g and g+1), so
@@ -886,6 +935,10 @@ interface ChartConfig {
     highlight: Set<string>;
     /** 1.54 (B14): EMPHASIZE as shaded band (default) or ellipses around the numbers */
     highlightEllipse: boolean;
+    /** 1.59: chart.highlightTarget — the number an ellipse rings (null = all, as up to 1.58) */
+    emphTarget: EmphRole | null;
+    /** 1.59: addresses in chart.highlight (segment, tile, Σ, ray); null = none */
+    emphAddr: EmphAddr | null;
     /** hard scale maximum: larger base values are capped with a break marker */
     capMax: number | null;
     /** cumulative (YTD) view: totals header shows the last running value */
@@ -2416,6 +2469,8 @@ export class Visual implements IVisual {
             && String((fs.chartCard.stackBlocks.value as powerbi.IEnumMember)?.value ?? "off").startsWith("subtotals");
         // 1.55 (B09)
         fs.chartCard.diffMarkers.visible = orient === "columns" || orient === "bars";
+        // 1.59: "Ellipse around" only matters with the ellipse style
+        fs.chartCard.highlightTarget.visible = String((fs.chartCard.highlightStyle.value as powerbi.IEnumMember)?.value) === "ellipse";
         fs.chartCard.bridgeSecondNet.visible = orient === "intwaterfall";
         fs.chartCard.sortByImpact.visible = false;
         fs.chartCard.stackLegendDirect.visible = orient === "columns" || orient === "bars";
@@ -7070,6 +7125,8 @@ export class Visual implements IVisual {
             band: hc ? bgc : dark ? DARK_BAND : BAND,
             highlight: this.listWithFlag(String(s.chartCard.highlight.value), "emphasize"),
             highlightEllipse: String((s.chartCard.highlightStyle.value as powerbi.IEnumMember)?.value) === "ellipse",
+            emphTarget: this.emphTargetOf(String((s.chartCard.highlightTarget.value as powerbi.IEnumMember)?.value ?? "all")),
+            emphAddr: this.emphAddrOf(points),
             // 1.56 review (M4): the stacked area ignores the cap (a cut area and a flat
             // total line are not readable); fixedMax still widens its scale
             capMax: (s.scaleCard.capOverflow.value && (s.scaleCard.fixedMax.value ?? 0) > 0 && !stackAreaWanted)
@@ -7577,7 +7634,7 @@ export class Visual implements IVisual {
         // measures its peer in a regular grid cell on the regular tiles' domains (never in
         // the large cell, review M1 of part 2); null = in the tile's own region
         let heroPeer: { region: Rect; dom: Partial<Domains>; hero: object } | null = null;
-        const renderCell = (grp: { name: string | null; pts: DataPoint[] }, region: Rect,
+        const renderCellRaw = (grp: { name: string | null; pts: DataPoint[] }, region: Rect,
             dom: Partial<Domains> | null = null) => {
             if (isWaterfall) {
                 this.renderWaterfall(wfByGroup.get(grp.name) || [], region, cfg,
@@ -7681,6 +7738,13 @@ export class Visual implements IVisual {
                 this.lineSeriesHint(region, cfg, "series",
                     this.locStr("Hint_LineSeriesNoSeries", "Series lines: bind the Stack series field, drawn as a plain line"));
             }
+        };
+        // 1.59: "Tile|Category" addresses read the tile drawn now (isEmph, attachInteraction)
+        const renderCell = (grp: { name: string | null; pts: DataPoint[] }, region: Rect,
+            dom: Partial<Domains> | null = null) => {
+            const prevTile = this.emphTile;
+            this.emphTile = grp.name != null ? grp.name.trim().toLowerCase() : null;
+            try { renderCellRaw(grp, region, dom); } finally { this.emphTile = prevTile; }
         };
         // in-chart chrome only where the host allows interactions — exports to
         // PDF/PowerPoint and subscription mails get a clean chart without buttons
@@ -9179,6 +9243,10 @@ export class Visual implements IVisual {
             }
         }
 
+        // 1.59: Δ% labels of the pins (monthly and the year pin) and the year total for the ellipse
+        const iwfPin: (SVGTextElement | undefined)[] = [];
+        let iwfTotPin: SVGTextElement | null = null;
+        let iwfTotVal: SVGTextElement | null = null;
         // ------- ΔBasis% pin chart (top)
         if (showPins) {
             const axisY = region.y + pad + pinArea * 0.55;
@@ -9200,7 +9268,7 @@ export class Visual implements IVisual {
                 stroke: cfg.colors.py, "stroke-width": 2.4
             }, bg);
             // pin direction follows the sign, color follows the business impact (invert-aware)
-            const pin = (x: number, pct: number, hollow: boolean, parent: SVGElement, pp?: DataPoint) => {
+            const pin = (x: number, pct: number, hollow: boolean, parent: SVGElement, pp?: DataPoint): SVGTextElement => {
                 const h = PS(pct);
                 const yEnd = pct >= 0 ? axisY - h : axisY + h;
                 this.el("line", { x1: x, y1: axisY, x2: x, y2: yEnd, stroke: colOf(pct, pp), "stroke-width": 2.2 }, parent);
@@ -9215,8 +9283,9 @@ export class Visual implements IVisual {
                     x, y: pct >= 0 ? yEnd - r - 3 : yEnd + r + lf, "text-anchor": "middle",
                     "font-size": lf, fill: cfg.ink, "font-family": FONT,
                     stroke: cfg.paper, "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round"
-                }, parent);
+                }, parent) as SVGTextElement;
                 lt.textContent = this.fmtPercent(pct);
+                return this.tagEmph(lt, "deltaPct");
             };
             const showPinAt = this.labelPredicate(pts, pts.map(p => this.relText(p)), lf, step, "columns", p => p.varRel);
             pts.forEach((p, i) => {
@@ -9225,9 +9294,9 @@ export class Visual implements IVisual {
                     return;
                 }
                 if (!showPinAt(i)) { return; }
-                pin(cx(i), p.varRel, p.isFc, marks, p);
+                iwfPin[i] = pin(cx(i), p.varRel, p.isFc, marks, p);
             });
-            if (pctTot != null) { pin(cxTot, pctTot, true, bg); }
+            if (pctTot != null) { iwfTotPin = pin(cxTot, pctTot, true, bg); }
             else { this.drawRelNa(bg, cxTot, axisY, "columns", cfg); }
         }
 
@@ -9317,6 +9386,7 @@ export class Visual implements IVisual {
                         stroke: cfg.paper, "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round"
                     }, g);
                     lt.textContent = stepText(i, d);
+                    this.tagEmph(lt, "delta");
                 }
             }
 
@@ -9368,6 +9438,7 @@ export class Visual implements IVisual {
                         stroke: cfg.paper, "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round"
                     }, g);
                     vt.textContent = cfg.fmt.format(p.value);
+                    this.tagEmph(vt, "value");
                 }
             }
 
@@ -9389,6 +9460,9 @@ export class Visual implements IVisual {
                 ft.textContent = "FC";
             }
 
+            // 1.59: the monthly Δ% pin stands in the pin tier, outside the month's group
+            const ip = iwfPin[i];
+            if (ip) { this.emphExtra.set(g, [ip]); }
             this.attachInteraction(g, p, cfg);
             this.catGroups.push({ g, sel: p.sel, dim: p.dim });
             this.animGroups.push([g]);
@@ -9457,6 +9531,7 @@ export class Visual implements IVisual {
             fill: cfg.ink, "font-family": FONT, "font-weight": 600
         }, bg);
         tv.textContent = fmtA.format(vTot);
+        iwfTotVal = this.tagEmph(tv as SVGTextElement, "value");
         const tc = this.el("text", {
             x: xT + totW / 2, y: yBase + cf + 4, "text-anchor": "middle", "font-size": cf,
             fill: cfg.ink, "font-family": FONT
@@ -9482,6 +9557,12 @@ export class Visual implements IVisual {
             "font-weight": 600, fill: colOf(dTot), "font-family": FONT
         }, bg);
         pt.textContent = text;
+        // 1.59: the Σ address rings the year total (value), the net callout (Δ) and the
+        // year pin (Δ %), sheet 05X
+        if (this.emphSum(cfg)) {
+            this.pushEmphTarget(bg, cfg, { role: cfg.emphTarget, strict: true, addr: "sum",
+                texts: [iwfTotVal, this.tagEmph(pt as SVGTextElement, "delta"), iwfTotPin] });
+        }
 
         // ------- 1.55 (B09, IBCS 05X): second net element (see `second` above): a thin
         // level line of the other basis, the Δ bar as wide as the first net bar, the label
@@ -11688,9 +11769,9 @@ export class Visual implements IVisual {
             // 1.54: with the Σ legend the AC sum stands once, in the legend
             if (p.value != null && cfg.showLabels && !(totalLegend && row.isTotal && barScale)) {
                 const shownVal = sumSafeVals?.has(p) ? sumSafeVals.get(p) as number : p.value;
-                txt(colX["val"].x + colX["val"].w, yMid + rowFont * 0.35,
+                this.tagEmph(txt(colX["val"].x + colX["val"].w, yMid + rowFont * 0.35,
                     rowPct ? pctText(p.value) : rf ? rf(shownVal) : cfg.fmt.format(shownVal),
-                    "end", rowFont, sum, rowPct || skip ? cfg.subtle : cfg.ink, g);
+                    "end", rowFont, sum, rowPct || skip ? cfg.subtle : cfg.ink, g), "value");
             }
             // numeric reference columns (PY/PL or the variance basis)
             if (cfg.showLabels) {
@@ -11728,7 +11809,9 @@ export class Visual implements IVisual {
                     const need = sq + 4 + this.textWidth(label, rowFont, true) + 14;
                     if (lx + need > xEnd + 1) { continue; }
                     this.el("rect", { x: lx, y: yMid - sq / 2, width: sq, height: sq, ...style }, lg);
-                    txt(lx + sq + 4, yMid + rowFont * 0.35, label, "start", rowFont, true, cfg.ink, lg);
+                    const lt = txt(lx + sq + 4, yMid + rowFont * 0.35, label, "start", rowFont, true, cfg.ink, lg);
+                    // 1.59: the AC sum of the legend is the value of the Σ row
+                    if (scen === cfg.scenL.ac) { this.tagEmph(lt, "value"); }
                     lx += need;
                 }
                 const lt = this.el("title", {}, lg);
@@ -11789,16 +11872,16 @@ export class Visual implements IVisual {
                         ? `(${rf(Math.abs(p.varAbs))})`
                         : deltaSign(p.varAbs, rf(Math.abs(p.varAbs)), zp) + rf(Math.abs(p.varAbs)))
                     : this.fmtSigned(cfg.fmtVar, p.varAbs);
-                txt(colX["dval"].x + colX["dval"].w, yMid + rowFont * 0.35,
+                this.tagEmph(txt(colX["dval"].x + colX["dval"].w, yMid + rowFont * 0.35,
                     dIcon(p.varAbs, cfg.isMaterial(p)) + dTxt, "end", rowFont, sum,
-                    p.varAbs === 0 ? cfg.subtle : colOf(p.varAbs, p), g);
+                    p.varAbs === 0 ? cfg.subtle : colOf(p.varAbs, p), g), "delta");
             }
             // numeric Δ% fallback column (pin column dropped on narrow tiles)
             if ((p.varRel != null || this.relNa(p)) && colX["dpctval"] && !rowPct && cfg.showLabels) {
                 // basis ≤ 0 → "n.a." in neutral grey (UN 4.1)
-                txt(colX["dpctval"].x + colX["dpctval"].w, yMid + rowFont * 0.35,
+                this.tagEmph(txt(colX["dpctval"].x + colX["dpctval"].w, yMid + rowFont * 0.35,
                     this.relText(p), "end", rowFont, sum,
-                    p.varRel == null || p.varRel === 0 ? cfg.subtle : colOf(p.varRel, p), g);
+                    p.varRel == null || p.varRel === 0 ? cfg.subtle : colOf(p.varRel, p), g), "deltaPct");
             }
             // round 3b (S3): at a double line an exact zero draws no bar (PY keeps its 1-px mark)
             if (p.varAbs != null && colX["dbar"] && !rowPct && rowChart && !(dOff > 1 && p.varAbs === 0)) {
@@ -11821,9 +11904,9 @@ export class Visual implements IVisual {
             // rows outside the chart list keep the plain Δ%-number, just no pin
             if ((p.varRel != null || this.relNa(p)) && colX["pct"] && !rowPct && !rowChart && cfg.showLabels) {
                 // Zahl bleibt in der Spaltenmitte (die Achse kann seitlich sitzen)
-                txt(colX["pct"].x + colX["pct"].w / 2, yMid + rowFont * 0.35, this.relText(p),
+                this.tagEmph(txt(colX["pct"].x + colX["pct"].w / 2, yMid + rowFont * 0.35, this.relText(p),
                     "middle", Math.round(rowFont * 0.92), sum,
-                    p.varRel != null ? colOf(p.varRel, p) : cfg.subtle, g);
+                    p.varRel != null ? colOf(p.varRel, p) : cfg.subtle, g), "deltaPct");
             }
             if (p.varRel == null && this.relNa(p) && colX["pct"] && !rowPct && rowChart && cfg.showLabels) {
                 // no pin for a basis ≤ 0 — "n.a." right of the pin axis instead
@@ -11848,8 +11931,8 @@ export class Visual implements IVisual {
                     ? { fill: p.isFc ? cfg.paper : cfg.ink, stroke: cfg.ink, "stroke-width": p.isFc ? 1 : 0 }
                     : this.pinHeadScen(cfg, p.isFc ? "fc" : "ac", c, 0, { fill: cfg.ink, stroke: cfg.ink, "stroke-width": 0 }));
                 if (cfg.showLabels) {
-                    txt(endX + dir * (r + 4), yMid + rowFont * 0.35, this.fmtPercent(p.varRel),
-                        dir > 0 ? "start" : "end", Math.round(rowFont * 0.92), sum, this.pinLabelInk(cfg, endX - pctAxis, r, c, this.fmtPercent(p.varRel)), g);
+                    this.tagEmph(txt(endX + dir * (r + 4), yMid + rowFont * 0.35, this.fmtPercent(p.varRel),
+                        dir > 0 ? "start" : "end", Math.round(rowFont * 0.92), sum, this.pinLabelInk(cfg, endX - pctAxis, r, c, this.fmtPercent(p.varRel)), g), "deltaPct");
                 }
             }
 
@@ -11904,6 +11987,8 @@ export class Visual implements IVisual {
             }
 
             this.attachInteraction(g, p, cfg);
+            // 1.59: the Σ address rings the Σ row (sheets 04A to 04C)
+            if (row.isTotal && this.emphSum(cfg)) { this.pushEmphTarget(g, cfg, { role: cfg.emphTarget, strict: true, addr: "sum", cat: p.cat }); }
             if (isParent) {
                 // clicking a parent row toggles its children (crossfilter stays on the
                 // child rows — the parent's sel is null, so attachInteraction is inert)
@@ -17415,6 +17500,12 @@ export class Visual implements IVisual {
                     "font-size": lf, fill: cfg.ink, "font-family": FONT, ...halo
                 }, g);
                 t.textContent = txt;
+                // 1.59: the address "Strahl:0,70" (also "ray:0.70") rings this ray's label,
+                // compared at the shown precision; the ratio counts as the value
+                if (cfg.highlightEllipse && (cfg.emphTarget == null || cfg.emphTarget === "value") && cfg.emphAddr
+                    && cfg.emphAddr.rays.some(r => this.scatterRatioText(r, "") === this.scatterRatioText(e.k, ""))) {
+                    this.pushEmphTarget(g, cfg, { role: cfg.emphTarget, texts: [this.tagEmph(t as SVGTextElement, "value")], addr: "ray" });
+                }
                 ctx.placed.push(pick.b);
                 if (e.side === "right") { ctx.rayLabelRight = Math.max(ctx.rayLabelRight ?? -Infinity, pick.b.x1); }
                 done = true;
@@ -17540,6 +17631,10 @@ export class Visual implements IVisual {
             const tY = this.el("text", { x: xA + 5, y: (a.y + b.y) / 2 + lf * 0.35, "text-anchor": "start",
                 "font-size": lf, fill: yCol, "font-family": FONT, ...halo }, gy);
             tY.textContent = d.ty;
+            // 1.59: highlightTarget = delta rings Δ Y of the highlighted unit (sheet 07D)
+            if (cfg.highlightEllipse && cfg.emphTarget === "delta") {
+                this.pushEmphTarget(gy, cfg, { role: "delta", texts: [this.tagEmph(tY as SVGTextElement, "delta")], cat: d.u.name ?? "" });
+            }
             // B18 review (m2): arrow column and both delta texts are reserved for the labels
             const wy = this.textWidth(d.ty, lf), wx = this.textWidth(d.tx, lf);
             ctx.placed.push({ x0: xA - s, y0: Math.min(a.y, b.y), x1: xA + 5 + wy, y1: Math.max(a.y, b.y) + 1 });
@@ -18314,9 +18409,12 @@ export class Visual implements IVisual {
             this.el("g", { "data-icd": "stack-mekko-skip", "data-i": i, "data-kind": kind }, parent);
         };
         const mkSegFont = Math.round(lf * 0.92);
+        // 1.59: per row the group and its total numbers (label, Σ panel, total column)
+        const emphRowVal: { g: SVGGElement; texts: SVGTextElement[] }[] = [];
 
         cats.forEach((c, i) => {
             const gCat = this.el("g", {}, blocksActive ? blockGs[blockOfRow[i]] : marks) as SVGGElement;
+            emphRowVal[i] = { g: gCat, texts: [] };
             // 1.57 (B20): bar thickness and slot height of this row
             const bw = barW(i), rh = rowH(i);
             // positive segments stack upward from 0, negative ones downward (S5) —
@@ -18377,6 +18475,7 @@ export class Visual implements IVisual {
                         ...(kind === "fc" || splitFc ? { stroke: cfg.paper, "stroke-width": 3, "paint-order": "stroke" } : {})
                     }, g);
                     st.textContent = mekko ? mkTxt : segText(v);
+                    this.tagEmph(st, "value", true);
                     if (mekko) { st.setAttribute("data-v", String(Math.round(rawSv(i, s) * 1e6) / 1e6)); }
                     if (mekko && restRow(i)) { st.setAttribute("font-style", "italic"); }
                     segLabelled++;
@@ -18423,8 +18522,8 @@ export class Visual implements IVisual {
             // labelled segment shows its value once, not "2,5M | 2,5M"
             if (cfg.showLabels && !norm && showTotalAt(i) && !(segN === 1 && segLabelled === 1)) {
                 const up = posTot[i] > 0 || negTot[i] === 0;
-                this.drawEndLabelAt(gCat, pos(i) + bw / 2, up ? capV(posTot[i]) : negTot[i], up, scale,
-                    orientation, totalTexts[i], lf, cfg.ink, 0, cfg.paper);
+                emphRowVal[i].texts.push(this.tagEmph(this.drawEndLabelAt(gCat, pos(i) + bw / 2, up ? capV(posTot[i]) : negTot[i], up, scale,
+                    orientation, totalTexts[i], lf, cfg.ink, 0, cfg.paper), "value"));
             }
             const isHl = emphRow(i);
             if (mekko) {
@@ -18575,6 +18674,7 @@ export class Visual implements IVisual {
                             "font-size": Math.round(lf * 0.92), "font-weight": 700,
                             fill: cfg.hc ? cfg.ink : segInk(si, light), "font-family": FONT }, sg);
                         t.textContent = mekko ? mkTxt : shareNf.format(share);
+                        this.tagEmph(t, "value", true);
                         if (mekko) { t.setAttribute("data-v", String(Math.round(sums[si] * 1e6) / 1e6)); }
                     }
                     cum += share;
@@ -18605,11 +18705,14 @@ export class Visual implements IVisual {
                     const t = this.el("text", { x: lx + sq + 4, y: yMid + lf * 0.35, "font-size": lf, "font-weight": 700,
                         fill: cfg.ink, "font-family": FONT }, sg);
                     t.textContent = sLabel;
+                    this.tagEmph(t, "value", true);
                     lx += need;
                 });
                 const gt = this.el("text", { x: lx + 4, y: yMid + lf * 0.35, "font-size": lf, "font-weight": 700,
                     fill: cfg.ink, "font-family": FONT, "data-icd": grandIcd }, tg);
                 gt.textContent = allFit ? grandTxt : cfg.fmt.format(total);
+                // 1.59: the ellipse rings the number, not the "= "
+                this.tagEmph(gt, "value", false, allFit ? [2, grandTxt.length - 2] : undefined);
                 if (share != null) {
                     const rx = shareW(share) / 2;
                     shareEllipse(tg, lx + 4 + this.textWidth(gt.textContent, lf, true) + 6 + rx, yMid, share, "stack-block-share");
@@ -18635,6 +18738,8 @@ export class Visual implements IVisual {
             const tg = this.el("g", { "data-icd": "stack-total-row" }, marks);
             drawStackSumRow(tg, cfg.stackTotalLabel || "Σ", seriesSums, grand, sumSlot, "stack-total-grand",
                 shareOn && grand > 0 ? 100 : null);
+            // 1.59: the Σ address rings the Σ row (sheet 02B: World 3 733)
+            if (this.emphSum(cfg)) { this.pushEmphTarget(tg, cfg, { role: cfg.emphTarget, strict: true, addr: "sum" }); }
         }
         const xCols = rect.x + rect.w + 8;
         const yHead = region.y + legendH + Math.round(10 * k);
@@ -18661,6 +18766,7 @@ export class Visual implements IVisual {
                     const t = this.el("text", { x: x0 + w + 3, y: pos(i) + barW(i) / 2 + lf * 0.35, "font-size": lf,
                         fill: cfg.ink, "font-family": FONT }, pg);
                     t.textContent = cfg.fmt.format(rawPos[i]);
+                    emphRowVal[i]?.texts.push(this.tagEmph(t, "value"));
                 }
             }
             // 1.56 (B10 part 2): block subtotals as the bold number only (a bar would
@@ -18681,6 +18787,9 @@ export class Visual implements IVisual {
                 const t = this.el("text", { x: x0 + 3, y: posS(sumSlot) + slotW / 2 + lf * 0.35, "font-size": lf, "font-weight": 700,
                     fill: cfg.ink, "font-family": FONT, "data-icd": "stack-total-grand" }, pg);
                 t.textContent = cfg.fmt.format(grand);
+                if (scenSet.size <= 1 && this.emphSum(cfg)) {
+                    this.pushEmphTarget(pg, cfg, { role: cfg.emphTarget, texts: [this.tagEmph(t, "value")], strict: true, addr: "sum" });
+                }
                 if (shareOn && grand > 0 && scenSet.size <= 1 && !shareColOn) { panelShare(sumSlot, t.textContent, 100); }
             }
         }
@@ -18700,6 +18809,7 @@ export class Visual implements IVisual {
                     fill: cfg.ink, "font-family": FONT, "data-icd": "stack-total-num", "data-total": Math.round(rawPos[i] * 1e6) / 1e6 }, cg);
                 if (restRow(i)) { t.setAttribute("font-style", "italic"); }
                 t.textContent = cfg.fmt.format(rawPos[i]);
+                emphRowVal[i]?.texts.push(this.tagEmph(t, "value"));
             }
             // 1.57 review (B20 m3): without the share column the block share stands in an
             // ellipse behind the number (room reserved in mkBlkShW)
@@ -18719,6 +18829,9 @@ export class Visual implements IVisual {
                     "font-weight": 700, fill: cfg.ink, "font-family": FONT, "data-icd": "stack-total-grand",
                     "data-total": Math.round(grand * 1e6) / 1e6 }, cg);
                 t.textContent = cfg.fmt.format(grand);
+                if (this.emphSum(cfg)) {
+                    this.pushEmphTarget(cg, cfg, { role: cfg.emphTarget, texts: [this.tagEmph(t, "value")], strict: true, addr: "sum" });
+                }
                 mkBlkShare(sumSlot, 100);
             }
         }
@@ -18757,6 +18870,16 @@ export class Visual implements IVisual {
                 "font-size": fs, fill: cfg.subtle, "font-family": FONT, "font-style": "italic", "data-icd": "stack-mekko-hint" }, this.svg);
             t.textContent = this.truncate(this.locStr("Hint_MekkoTooManyRows", "Marimekko: too many rows for the minimum thickness, try Top N"),
                 region.w * 0.6, fs);
+        }
+        // 1.59: highlightTarget = value rings the stack total of a highlighted row (above the
+        // column, at the bar end or in the total column); the segments keep their own numbers
+        if (cfg.highlightEllipse && cfg.emphTarget === "value") {
+            emphRowVal.forEach((r, i) => {
+                if (r && (this.emphPlain(cfg, cats[i]) || (blocksActive && this.emphPlain(cfg, rowLabels[i]))
+                    || this.emphTileHit(cfg, cats[i].trim().toLowerCase()))) {
+                    this.pushEmphTarget(r.g, cfg, { role: "value", texts: r.texts, cat: cats[i] });
+                }
+            });
         }
         this.cutFcLines();
     }
@@ -19325,10 +19448,23 @@ export class Visual implements IVisual {
                     ry: b.height / 2 + 3, fill: "none", stroke: ink, "stroke-width": 1.3, "data-icd": "emph-ellipse" }, lbl);
                 e.setAttribute("pointer-events", "none");
             };
-            for (const i of presIdx) {
-                if (emphAt(i)) { ringAround(lbl.querySelector(`[data-icd="area-total-label"][data-i="${i}"]`)); }
+            // 1.59: highlightTarget — the period total is the value; Δ and Δ % have no number
+            // here, and a group label is no number (rings only with all numbers)
+            const tgt = cfg.emphTarget;
+            if (tgt == null || tgt === "value") {
+                for (const i of presIdx) {
+                    if (!emphAt(i)) { continue; }
+                    const t = lbl.querySelector(`[data-icd="area-total-label"][data-i="${i}"]`);
+                    const plain = this.emphPlain(cfg, cats[i]) || (leaf[i] !== cats[i] && this.emphPlain(cfg, leaf[i]));
+                    if (tgt == null && plain) { ringAround(t); }
+                    else if (t) {
+                        // a tile address (or a role) takes the marked path with data-target
+                        this.pushEmphTarget(lbl, cfg, { role: tgt, texts: [this.tagEmph(t as SVGTextElement, "value")],
+                            ...(plain ? {} : { addr: "tile" as const }) });
+                    }
+                }
             }
-            for (const gt of groupTexts) { if (this.isEmph(cfg, gt.label)) { ringAround(gt.t); } }
+            if (tgt == null) { for (const gt of groupTexts) { if (this.isEmph(cfg, gt.label)) { ringAround(gt.t); } } }
         }
 
         // ---- interaction: one invisible cell per period and series (tooltip with share
@@ -19745,7 +19881,12 @@ export class Visual implements IVisual {
             g.setAttribute("aria-label", `${series[si]}: ${t.textContent}`);
             // review nit: highlight as ellipse on a series circles its Δ (sheet 07A: −93%)
             if (cfg.highlightEllipse && this.isEmph(cfg, series[si])) {
-                this.ellipseTargets.push({ g: g as SVGGElement, cat: series[si], ink: cfg.hc ? cfg.hcSel : cfg.dark ? cfg.subtle : "#0064FF" });
+                // 1.59: the Δ at the line end is the series' Δ (highlightTarget = delta)
+                if (cfg.emphTarget == null) {
+                    this.ellipseTargets.push({ g: g as SVGGElement, cat: series[si], ink: cfg.hc ? cfg.hcSel : cfg.dark ? cfg.subtle : "#0064FF" });
+                } else {
+                    this.pushEmphTarget(g, cfg, { role: cfg.emphTarget, texts: [this.tagEmph(t, "delta")], cat: series[si] });
+                }
             }
             colItems.push({ y: (ya + yb) / 2, t, si, delta: true });
         });
@@ -20535,12 +20676,25 @@ export class Visual implements IVisual {
                     ry: b.height / 2 + 3, fill: "none", stroke: ink, "stroke-width": 1.3, "data-icd": "emph-ellipse" }, lbl);
                 e.setAttribute("pointer-events", "none");
             };
+            // 1.59: highlightTarget = value rings the stock number only (no net fallback);
+            // Δ and Δ % have no number in this chart, group labels ring only with all numbers
+            const tgt = cfg.emphTarget;
             P.forEach((_, i) => {
                 if (!emphAt(i)) { return; }
-                ring(lbl.querySelector(`[data-icd="sf-stock-label"][data-i="${i}"]`)
-                    ?? lbl.querySelector(`[data-icd="sf-label-net"][data-i="${i}"]`));
+                const plain = this.emphPlain(cfg, P[i].cat);
+                if (tgt == null && plain) {
+                    ring(lbl.querySelector(`[data-icd="sf-stock-label"][data-i="${i}"]`)
+                        ?? lbl.querySelector(`[data-icd="sf-label-net"][data-i="${i}"]`));
+                } else if (tgt == null || tgt === "value") {
+                    // a tile address keeps the 1.58 choice (stock, else net) on the marked path
+                    const t = (lbl.querySelector(`[data-icd="sf-stock-label"][data-i="${i}"]`)
+                        ?? (tgt == null ? lbl.querySelector(`[data-icd="sf-label-net"][data-i="${i}"]`) : null)) as SVGTextElement | null;
+                    if (t) {
+                        this.pushEmphTarget(lbl, cfg, { role: tgt, texts: [this.tagEmph(t, "value")], ...(plain ? {} : { addr: "tile" as const }) });
+                    }
+                }
             });
-            for (const gt of groupTexts) { if (this.isEmph(cfg, gt.g.label)) { ring(gt.t); } }
+            if (tgt == null) { for (const gt of groupTexts) { if (this.isEmph(cfg, gt.g.label)) { ring(gt.t); } } }
         }
 
         // ---- edit-mode hints: no stock / no flow (readers and exports see nothing)
@@ -21473,8 +21627,8 @@ export class Visual implements IVisual {
                                 const w = this.textWidth(valueTexts[i], cfg.labelFont);
                                 lnLblBoxes.push({ x0: cx - w / 2, x1: cx + w / 2, y0: box[0], y1: box[1] });
                             }
-                            this.drawEndLabelAt(g, cx, anchor, up, mainScale,
-                                orientation, valueTexts[i], cfg.labelFont, cfg.ink, gapL, cfg.paper);
+                            this.tagEmph(this.drawEndLabelAt(g, cx, anchor, up, mainScale,
+                                orientation, valueTexts[i], cfg.labelFont, cfg.ink, gapL, cfg.paper), "value");
                         }
                         // compact mode: variance becomes a colored second label at the bar end
                         if (compact && p.varAbs != null) {
@@ -21548,8 +21702,9 @@ export class Visual implements IVisual {
                                 ? { fill: `url(#${good ? cfg.patGood : cfg.patBad})`, stroke: brickColor, "stroke-width": 1 }
                                 : { fill: brickColor });
                     if (cfg.showLabels && showValueAt(i)) {
-                        this.drawEndLabelAt(g, bCx, bTo, bTo >= bFrom, bridgeScale,
+                        const bl = this.drawEndLabelAt(g, bCx, bTo, bTo >= bFrom, bridgeScale,
                             orientation, absTexts[i] || valueTexts[i], cfg.labelFont, cfg.ink, 0, cfg.paper);
+                        if (absTexts[i]) { this.tagEmph(bl, "delta"); }
                     }
                 }
             }
@@ -21580,8 +21735,8 @@ export class Visual implements IVisual {
                             ? { fill: `url(#${good ? cfg.patGood : cfg.patBad})`, stroke: color, "stroke-width": 1 }
                             : { fill: color });
                 if (cfg.showLabels && showAbsAt(i)) {
-                    this.drawEndLabel(g, vx + vw / 2, p.varAbs, absScale, orientation,
-                        absTexts[i], cfg.labelFont, cfg.ink, 0, cfg.paper);
+                    this.tagEmph(this.drawEndLabel(g, vx + vw / 2, p.varAbs, absScale, orientation,
+                        absTexts[i], cfg.labelFont, cfg.ink, 0, cfg.paper), "delta");
                 }
             }
 
@@ -21626,8 +21781,8 @@ export class Visual implements IVisual {
                         && this.collidesPanelTitle(c, relTexts[i], cfg.labelFont,
                             relScale(p.varRel) - (r + 3) - cfg.labelFont,
                             panels.rel.y, region.x, `Δ${cfg.basisLabel} %`);
-                    this.drawEndLabelAt(g, c, p.varRel, p.varRel >= 0 && !flip, relScale, orientation,
-                        relTexts[i], cfg.labelFont, this.pinLabelInk(cfg, end - zero, r, color, relTexts[i]), r + 3, cfg.paper);
+                    this.tagEmph(this.drawEndLabelAt(g, c, p.varRel, p.varRel >= 0 && !flip, relScale, orientation,
+                        relTexts[i], cfg.labelFont, this.pinLabelInk(cfg, end - zero, r, color, relTexts[i]), r + 3, cfg.paper), "deltaPct");
                 }
             } else if (panels.rel && relScale && cfg.showLabels && showRelAt(i) && this.relNa(p)) {
                 this.drawRelNa(g, cx, relScale(0), orientation, cfg);
@@ -22783,8 +22938,8 @@ export class Visual implements IVisual {
             if (cfg.showLabels) {
                 const cand = [v, ...(p.pl != null ? [p.pl] : [])];
                 const anchor = v >= 0 ? Math.max(...cand) : Math.min(...cand);
-                this.drawEndLabelAt(g, cx, anchor, v >= 0, yScale, "columns", cfg.fmt.format(v),
-                    cfg.labelFont, cfg.ink, 0, cfg.paper);
+                this.tagEmph(this.drawEndLabelAt(g, cx, anchor, v >= 0, yScale, "columns", cfg.fmt.format(v),
+                    cfg.labelFont, cfg.ink, 0, cfg.paper), "value");
                 // part values inside the segments when both parts exist and fit; with
                 // sum-safe labels the two parts add up to the total shown above
                 if (fcP !== 0) {
@@ -22820,7 +22975,7 @@ export class Visual implements IVisual {
             }
         }
         const anyFc = anyFcPart;
-        const varBar = (rect: Rect | undefined, scale: Scale | null, dv: number | null, mat: boolean) => {
+        const varBar = (rect: Rect | undefined, scale: Scale | null, dv: number | null, mat: boolean, first = false) => {
             if (!rect || !scale || dv == null) { return; }
             const good = cfg.isGood(dv, p);
             const color = (dv === 0 || !mat) ? cfg.colors.py : (good ? cfg.colors.good : cfg.colors.bad);
@@ -22831,8 +22986,9 @@ export class Visual implements IVisual {
                     ? { fill: `url(#${good ? cfg.patGood : cfg.patBad})`, stroke: color, "stroke-width": 1, "data-part": "dabs" }
                     : { fill: color, "data-part": "dabs" });
             if (cfg.showLabels) {
-                this.drawEndLabel(g, cx, dv, scale, "columns", this.fmtSigned(cfg.fmtVar, dv),
+                const t = this.drawEndLabel(g, cx, dv, scale, "columns", this.fmtSigned(cfg.fmtVar, dv),
                     cfg.labelFont, cfg.ink, 0, cfg.paper);
+                if (first) { this.tagEmph(t, "delta"); }
             }
         };
         const pin = (rect: Rect | undefined, scale: Scale | null, dr: number | null, mat: boolean, second: boolean) => {
@@ -22853,8 +23009,9 @@ export class Visual implements IVisual {
                 ? { fill: anyFc || (!good && dr !== 0) ? cfg.paper : color, stroke: color, "stroke-width": 1.6 }
                 : this.pinHeadScen(cfg, anyFc ? "fc" : "ac", color, 1.6));
             if (cfg.showLabels) {
-                this.drawEndLabelAt(g, cx, dr, dr >= 0, scale, "columns", this.relText(p, second),
+                const t = this.drawEndLabelAt(g, cx, dr, dr >= 0, scale, "columns", this.relText(p, second),
                     cfg.labelFont, this.pinLabelInk(cfg, end - zero, r, color, this.relText(p, second)), r + 3, cfg.paper);
+                if (!second) { this.tagEmph(t, "deltaPct"); }
             }
         };
         // Δ far beyond the monthly Δ (cfg.yearDeltaOwn): the year Δ runs on the year
@@ -22865,7 +23022,7 @@ export class Visual implements IVisual {
             return (x: number) => z + k * x * f;
         };
         const absS = ownD(sc.abs), abs2S = ownD(sc.abs2);
-        varBar(panels.abs, absS, p.varAbs, cfg.isMaterial(p));
+        varBar(panels.abs, absS, p.varAbs, cfg.isMaterial(p), true);
         pin(panels.rel, sc.rel, p.varRel, cfg.isMaterial(p), false);
         varBar(panels.abs2, abs2S, p.var2Abs, cfg.isMaterial(p, p.var2Abs, p.var2Rel));
         pin(panels.rel2, sc.rel2, p.var2Rel, cfg.isMaterial(p, p.var2Abs, p.var2Rel), true);
@@ -22900,6 +23057,8 @@ export class Visual implements IVisual {
         tt.textContent = tipParts.join(" · ");
         g.setAttribute("role", "img");
         g.setAttribute("aria-label", tipParts.join(" · "));
+        // 1.59: the Σ address rings the numbers of the year column (C19, sheets 03A/03B)
+        if (this.emphSum(cfg)) { this.pushEmphTarget(g, cfg, { role: cfg.emphTarget, strict: true, addr: "sum", cat: p.cat }); }
     }
 
     /**
@@ -23176,6 +23335,17 @@ export class Visual implements IVisual {
             }
             t.textContent = text;
             g.setAttribute("aria-label", `${m.spec.from} → ${m.spec.to}${m.spec.series ? ` (${m.spec.series})` : ""}: ${text}`);
+            // 1.59: Δ and Δ % of the marker at a highlighted To category (sheet 01A: +12%);
+            // a marker on a series also answers its "To@Series" address
+            if (cfg.highlightEllipse && cfg.emphTarget != null && t
+                && (this.isEmph(cfg, m.spec.to) || this.emphSegHit(cfg, m.spec.to, m.spec.series))) {
+                const open = text.lastIndexOf(" (");
+                const hasPct = !m.pp && open > 0 && text.endsWith(")");
+                const tt = t as SVGTextElement;
+                this.tagEmph(tt, "delta", false, hasPct ? [0, open] : undefined);
+                if (hasPct) { this.tagEmph(tt, "deltaPct", false, [open + 2, text.length - open - 3]); }
+                this.pushEmphTarget(g, cfg, { role: cfg.emphTarget, texts: [tt], cat: m.spec.to });
+            }
         }
         // bars: one line per gap, left to right (right to left below zero), inside the visual;
         // pushed back so far that it would cover its bars → one line beyond the outermost bar
@@ -23447,7 +23617,78 @@ export class Visual implements IVisual {
 
     /** category / segment name is listed in the EMPHASIZE setting (chart.highlight) */
     private isEmph(cfg: ChartConfig, name: string | null | undefined): boolean {
+        if (cfg.highlight.size === 0 || name == null) { return false; }
+        const n = name.trim().toLowerCase();
+        if (cfg.highlight.has(n)) { return true; }
+        // 1.59: an address names its category too (band style: the band of that category,
+        // a tile address only inside its tile)
+        const a = cfg.emphAddr;
+        return a != null && (a.segs.some(sg => sg.cat === n) || this.emphTileHit(cfg, n));
+    }
+
+    /** 1.59: the category is listed by name (not only through an address) */
+    private emphPlain(cfg: ChartConfig, name: string | null | undefined): boolean {
         return cfg.highlight.size > 0 && name != null && cfg.highlight.has(name.trim().toLowerCase());
+    }
+
+    /** 1.59: a "Tile|Category" address names this (lower-cased) category in the tile drawn now */
+    private emphTileHit(cfg: ChartConfig, n: string): boolean {
+        const a = cfg.emphAddr;
+        return a != null && this.emphTile != null && a.tiles.some(t => t.cat === n && t.tile === this.emphTile);
+    }
+
+    /** 1.59: a "Category@Series" address names this stack cell */
+    private emphSegHit(cfg: ChartConfig, cat: string | null | undefined, series: string | null | undefined): boolean {
+        const a = cfg.emphAddr;
+        if (!a || cat == null || series == null) { return false; }
+        const c = cat.trim().toLowerCase(), s = series.trim().toLowerCase();
+        return a.segs.some(sg => sg.cat === c && sg.series === s);
+    }
+
+    /** 1.59: the Σ address (year column, Σ row, net of the integrated bridge) — ellipse only */
+    private emphSum(cfg: ChartConfig): boolean {
+        return cfg.highlightEllipse && cfg.emphAddr != null && cfg.emphAddr.sum;
+    }
+
+    /** 1.59: chart.highlightTarget → role (null = every number, as up to 1.58) */
+    private emphTargetOf(v: string): EmphRole | null {
+        return v === "value" || v === "delta" || v === "deltaPct" ? v : null;
+    }
+
+    /** 1.59: addresses of chart.highlight; exact category, series and tile names win */
+    private emphAddrOf(points: DataPoint[]): EmphAddr | null {
+        const raw = String(this.formattingSettings.chartCard.highlight.value || "");
+        if (!raw.trim()) { return null; }
+        const known = new Set<string>();
+        const add = (x: string | null | undefined) => { if (x != null) { known.add(x.trim().toLowerCase()); } };
+        for (const p of points) {
+            add(p.cat); add(p.stackSeries); add(p.group);
+            if (p.catLevels) { p.catLevels.forEach(add); }
+        }
+        const own = (this.formattingSettings.chartCard.yearColumnLabel.value || "").trim().toLowerCase();
+        return parseEmphAddr(raw, known, own ? [own] : []);
+    }
+
+    /** 1.59: the tile drawn now (lower-cased name, null outside small multiples) */
+    private emphTile: string | null = null;
+    /** 1.59: roles of the numbers drawn in this render (no DOM attribute) */
+    private emphTags = new WeakMap<Element, EmphTag[]>();
+    /** 1.59: numbers of a category drawn outside its group (integrated bridge: the monthly pins) */
+    private emphExtra = new WeakMap<Element, SVGTextElement[]>();
+
+    /** 1.59: notes the role of a drawn number; returns the element */
+    private tagEmph<T extends Element | null | undefined>(el: T, role: EmphRole, seg = false, sub?: [number, number]): T {
+        if (el) {
+            const list = this.emphTags.get(el) ?? [];
+            list.push({ role, ...(seg ? { seg: true } : {}), ...(sub ? { sub } : {}) });
+            this.emphTags.set(el, list);
+        }
+        return el;
+    }
+
+    /** ellipse ink: host selection colour in high contrast, subtle on dark pages, else blue */
+    private emphInk(cfg: ChartConfig): string {
+        return cfg.hc ? cfg.hcSel : cfg.dark ? cfg.subtle : "#0064FF";
     }
 
     /** IBCS EMPHASIZE: shaded band behind the slot of a highlighted category. In
@@ -24011,6 +24252,10 @@ export class Visual implements IVisual {
                 "data-icd": "gap-label" }, g);
             t.textContent = text;
             g.setAttribute("aria-label", `${p.cat}: ${cfg.scenL.ac}${m.fc ? "+" + cfg.scenL.fc : ""} − ${basisName} ${text}`);
+            // 1.59: highlightTarget = delta rings the gap of a highlighted category (sheet 07C)
+            if (cfg.highlightEllipse && cfg.emphTarget === "delta" && this.isEmph(cfg, p.cat)) {
+                this.pushEmphTarget(g, cfg, { role: "delta", texts: [this.tagEmph(t as SVGTextElement, "delta")], cat: p.cat });
+            }
         });
     }
 
@@ -24704,12 +24949,12 @@ export class Visual implements IVisual {
     }
 
     private drawEndLabel(parent: SVGElement, bandCenter: number, v: number, scale: Scale,
-        orientation: Orientation, text: string, fontSize: number, fill: string, extraGap = 0, halo = "#FFFFFF"): void {
-        this.drawEndLabelAt(parent, bandCenter, v, v >= 0, scale, orientation, text, fontSize, fill, extraGap, halo);
+        orientation: Orientation, text: string, fontSize: number, fill: string, extraGap = 0, halo = "#FFFFFF"): SVGTextElement {
+        return this.drawEndLabelAt(parent, bandCenter, v, v >= 0, scale, orientation, text, fontSize, fill, extraGap, halo);
     }
 
     private drawEndLabelAt(parent: SVGElement, bandCenter: number, anchorValue: number, positive: boolean,
-        scale: Scale, orientation: Orientation, text: string, fontSize: number, fill: string, extraGap = 0, halo = "#FFFFFF"): void {
+        scale: Scale, orientation: Orientation, text: string, fontSize: number, fill: string, extraGap = 0, halo = "#FFFFFF"): SVGTextElement {
         const end = scale(anchorValue);
         let attrs: Record<string, string | number>;
         if (orientation === "columns") {
@@ -24734,8 +24979,9 @@ export class Visual implements IVisual {
             "font-family": FONT,
             stroke: halo, "stroke-width": 3, "paint-order": "stroke",
             "stroke-linejoin": "round"
-        }, parent);
+        }, parent) as SVGTextElement;
         t.textContent = text;
+        return t;
     }
 
     private drawCategoryLabel(parent: SVGElement, text: string, bandCenter: number,
@@ -24890,43 +25136,87 @@ export class Visual implements IVisual {
 
     // ---------------------------------------------------------- interaction
 
-    /** 1.54 (B14): category groups whose numbers get an emphasis ellipse after drawing */
+    /** 1.54 (B14): category groups whose numbers get an emphasis ellipse after drawing.
+     *  1.59: `role` rings only the numbers of that role, `seg` only those of a stack
+     *  segment, `texts` limits the candidates, `strict` takes only numbers with a role;
+     *  `addr` names the address that set the target (testmarker `data-addr`) */
     private ellipseTargets: { g: SVGGElement; cat: string; ink: string;
-        mark?: { cx: number; cy: number; r: number } }[] = [];
+        mark?: { cx: number; cy: number; r: number };
+        role?: EmphRole; seg?: boolean; texts?: SVGTextElement[]; strict?: boolean;
+        addr?: "seg" | "tile" | "sum" | "ray" }[] = [];
+
+    /** 1.59: pushes a filtered ellipse target (role, address); never used for the
+     *  plain "all numbers" emphasis, which keeps the 1.58 path */
+    private pushEmphTarget(g: SVGElement, cfg: ChartConfig, o: { role?: EmphRole | null; seg?: boolean;
+        texts?: (SVGTextElement | null | undefined)[]; strict?: boolean; addr?: "seg" | "tile" | "sum" | "ray"; cat?: string }): void {
+        const texts = o.texts ? o.texts.filter((t): t is SVGTextElement => t != null) : undefined;
+        if (texts && texts.length === 0) { return; }
+        this.ellipseTargets.push({ g: g as SVGGElement, cat: o.cat ?? "", ink: this.emphInk(cfg),
+            ...(o.role ? { role: o.role } : {}), ...(o.seg ? { seg: true } : {}), ...(texts ? { texts } : {}),
+            ...(o.strict ? { strict: true } : {}), ...(o.addr ? { addr: o.addr } : {}) });
+    }
 
     /**
      * 1.54 (B14): ellipse emphasis (IBCS sheets 04A, 06E): after the chart is drawn,
      * every numeric label of a highlighted category gets a thin ellipse around its
      * bounding box. The category name itself is not circled.
+     * 1.59: a target with a role, a segment, explicit texts or an address rings only the
+     * numbers whose role (emphTags) fits; these ellipses carry `data-target` (and
+     * `data-addr`), the plain targets draw exactly as in 1.58.
      */
     private drawEmphEllipses(): void {
         const list = this.ellipseTargets;
         this.ellipseTargets = [];
         for (const t of list) {
+            const filt = t.role !== undefined || t.seg === true || t.texts !== undefined || t.strict === true || t.addr !== undefined;
+            const extra = filt ? { "data-target": t.role ?? "all", ...(t.addr ? { "data-addr": t.addr } : {}) } : {};
             // 1.55 (Review B12 m3): a scatter marker carries its ellipse itself
             if (t.mark) {
+                // 1.59: a marker is no value, Δ or Δ % — only the "all numbers" target rings it
+                if (t.role !== undefined) { continue; }
                 const e = this.el("ellipse", {
                     cx: t.mark.cx, cy: t.mark.cy, rx: t.mark.r, ry: t.mark.r,
-                    fill: "none", stroke: t.ink, "stroke-width": 1.3, "data-icd": "emph-ellipse"
+                    fill: "none", stroke: t.ink, "stroke-width": 1.3, "data-icd": "emph-ellipse", ...extra
                 }, t.g);
                 e.setAttribute("pointer-events", "none");
                 continue;
             }
-            const texts = Array.from(t.g.querySelectorAll("text")) as SVGTextElement[];
+            const texts = t.texts ? [...t.texts] : Array.from(t.g.querySelectorAll("text")) as SVGTextElement[];
+            if (filt && !t.texts) { texts.push(...(this.emphExtra.get(t.g) ?? [])); }
             for (const tx of texts) {
                 const s = (tx.textContent || "").trim();
                 if (!/\d/.test(s) || s === t.cat) { continue; }
-                let b: DOMRect;
-                try { b = tx.getBBox(); } catch { continue; }
-                if (b.width <= 0 || b.height <= 0) { continue; }
-                const e = this.el("ellipse", {
-                    cx: b.x + b.width / 2, cy: b.y + b.height / 2,
-                    rx: b.width / 2 + 5, ry: b.height / 2 + 3,
-                    fill: "none", stroke: t.ink, "stroke-width": 1.3, "data-icd": "emph-ellipse"
-                }, t.g);
-                e.setAttribute("pointer-events", "none");
+                // 1.59: which parts of the text this target rings (whole text = null)
+                let parts: ([number, number] | null)[] = [null];
+                if (filt && (t.role !== undefined || t.seg || t.strict || (!t.texts && t.addr !== "tile"))) {
+                    const tags = this.emphTags.get(tx) ?? [];
+                    const fit = tags.filter(tg => t.seg ? tg.seg === true && (t.role === undefined || tg.role === t.role)
+                        : t.role !== undefined ? !tg.seg && tg.role === t.role : true);
+                    if (fit.length === 0) { continue; }
+                    parts = fit.some(tg => !tg.sub) ? [null] : fit.map(tg => tg.sub as [number, number]);
+                }
+                for (const sub of parts) {
+                    let b: { x: number; y: number; width: number; height: number };
+                    try { b = sub ? this.subTextBox(tx, sub) : tx.getBBox(); } catch { continue; }
+                    if (!b || b.width <= 0 || b.height <= 0) { continue; }
+                    const e = this.el("ellipse", {
+                        cx: b.x + b.width / 2, cy: b.y + b.height / 2,
+                        rx: b.width / 2 + 5, ry: b.height / 2 + 3,
+                        fill: "none", stroke: t.ink, "stroke-width": 1.3, "data-icd": "emph-ellipse", ...extra
+                    }, t.g);
+                    e.setAttribute("pointer-events", "none");
+                }
             }
         }
+    }
+
+    /** 1.59: box of the characters [start, start + n) of a text (difference marker Δ %) */
+    private subTextBox(tx: SVGTextElement, sub: [number, number]): { x: number; y: number; width: number; height: number } {
+        const [a, n] = sub;
+        const r0 = tx.getExtentOfChar(a), r1 = tx.getExtentOfChar(a + n - 1);
+        const x0 = Math.min(r0.x, r1.x), x1 = Math.max(r0.x + r0.width, r1.x + r1.width);
+        const y0 = Math.min(r0.y, r1.y), y1 = Math.max(r0.y + r0.height, r1.y + r1.height);
+        return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
     }
 
     private attachInteraction(g: SVGGElement, p: DataPoint, cfg: ChartConfig,
@@ -24935,9 +25225,22 @@ export class Visual implements IVisual {
         // category — no ellipse target and no own focus stop, a PY screen-reader
         // label; scatter AC marks anchor the ellipse at the marker
         const isPy = opts?.py === true;
-        if (cfg.highlightEllipse && this.isEmph(cfg, p.cat) && !isPy) {
-            this.ellipseTargets.push({ g, cat: p.cat, ink: cfg.hc ? cfg.hcSel : cfg.dark ? cfg.subtle : "#0064FF",
-                ...(opts?.mark ? { mark: opts.mark } : {}) });
+        if (cfg.highlightEllipse && !isPy) {
+            // 1.59: listed by name → all numbers (as up to 1.58) or those of
+            // chart.highlightTarget; a tile address only in its tile, a segment address only
+            // on its stack cell
+            const plain = this.emphPlain(cfg, p.cat);
+            const tile = !plain && this.emphTileHit(cfg, p.cat.trim().toLowerCase());
+            const seg = !plain && !tile && this.emphSegHit(cfg, p.cat, p.stackSeries);
+            if (plain && cfg.emphTarget == null) {
+                this.ellipseTargets.push({ g, cat: p.cat, ink: cfg.hc ? cfg.hcSel : cfg.dark ? cfg.subtle : "#0064FF",
+                    ...(opts?.mark ? { mark: opts.mark } : {}) });
+            } else if (plain || tile || seg) {
+                this.ellipseTargets.push({ g, cat: p.cat, ink: this.emphInk(cfg),
+                    ...(opts?.mark ? { mark: opts.mark } : {}),
+                    ...(cfg.emphTarget ? { role: cfg.emphTarget } : {}), ...(seg ? { seg: true } : {}),
+                    ...(tile ? { addr: "tile" as const } : seg ? { addr: "seg" as const } : {}) });
+            }
         }
         // dashboards disable interactions — keep tooltips, skip selection affordances
         const allow = this.host.hostCapabilities?.allowInteractions !== false;

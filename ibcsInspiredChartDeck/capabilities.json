@@ -300,6 +300,16 @@
                         ]
                     }
                 },
+                "highlightTarget": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "all", "displayName": "All numbers of the category" },
+                            { "value": "value", "displayName": "Value" },
+                            { "value": "delta", "displayName": "Variance Δ" },
+                            { "value": "deltaPct", "displayName": "Variance Δ %" }
+                        ]
+                    }
+                },
                 "zebraStripes": { "type": { "bool": true } },
                 "acFcSplit": {
                     "type": {
