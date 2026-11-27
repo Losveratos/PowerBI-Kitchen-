@@ -1,5 +1,24 @@
 # Changelog · ChartKitchen byDatenWG
 
+## 1.59.0.0 (Entwurf, noch nicht released: Ellipse an Einzelelementen)
+
+- **Neue Einstellung „Ellipse um“ (`chart.highlightTarget`).** Mit dem Stil Ellipse lässt sich wählen, welche Zahl
+  einer hervorgehobenen Kategorie umkreist wird: alle Zahlen (Standard, wie bisher), nur der Wert, nur die Abweichung Δ
+  oder nur die Abweichung Δ %. Beispiele: in der Balkentabelle nur ΔPL (Blatt 04A), nur ΔPL % (04B) oder nur AC (04C);
+  im Stapel die Stapelsumme; in der kumulierten Linie der Abstandsmarker (07C); im Scatter-Zeitpfad Δ Y (07D); am
+  Differenzmarker nur „+12%“ (01A). Gibt es die gewählte Zahl im Diagramm nicht, entfällt die Ellipse.
+- **Adressen im Feld „Kategorien hervorheben“.** Mit dem Stil Ellipse zusätzlich zu Kategorienamen: `Dez@Software`
+  (ein Stapelsegment), `Süd|Jun` (nur in der Kachel Süd, auch Σ-, Ø- und Rest-Kachel), `Σ` bzw. der Text der
+  Jahressäule (Jahressäule, Σ-Zeile von Tabelle und Stapelbalken, Netto und Jahrespin der integrierten Brücke),
+  `Strahl:0,70` bzw. `ray:0.70` (Quotenstrahl im Scatter). „Ellipse um“ wirkt innerhalb der Adresse (`Σ` mit Δ ist das
+  Jahres-Δ). Ein gleichnamiger Kategoriename geht immer vor; unbekannte Adressen bleiben ohne Wirkung; im Stil band
+  fällt eine Adresse auf das Band ihrer Kategorie bzw. Kachel zurück.
+- **Vorlagen C14, C15, C16** setzen „Ellipse um“ auf Δ, Δ % bzw. Wert (wirkt beim Neu-Anwenden der Vorlage und
+  zusammen mit dem Stil Ellipse).
+- **Bestehende Berichte:** unverändert. Mit dem Standard „Alle Zahlen“ und ohne Adressen zeichnet das Visual
+  bytegleich zu 1.58 (Hash aller 1044 Bestands-Stufen gleich); Berichte mit angewandter Vorlage C14 bis C16 bekommen
+  keinen „↺ Zum Template zurück“-Chip.
+
 ## 1.58.0.0 (2026-11-25, Welle 1 aus dem Template-Prüfstand: Notation und KPI-Karten)
 
 - **1 · FC-Pinköpfe schraffiert statt hohl.** Vorher: Δ%-Pins an Forecast-Perioden hatten einen hohlen Kopf; hohl ist

@@ -13,6 +13,59 @@ im Abschnitt „Settings-Referenz“ nie von Hand ändern, sondern `settings.ts`
 Stand: **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
 Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
 
+**Neu in 1.59 (Entwurf, noch nicht released): Ellipse an Einzelelementen (27.11.2026):**
+
+*Property.* `chart.highlightTarget` („Ellipse um“: `all` | `value` | `delta` | `deltaPct`, Standard `all`, Gruppe
+„Daten & Zeit“ hinter `highlightStyle`, im Formatbereich nur bei `highlightStyle=ellipse`), `cfg.emphTarget` (null =
+alle Zahlen wie 1.58). Rollen der Zahlen: Tabelle AC (`value`), Δ-Spalte der ersten Basis (`delta`), Δ%-Spalte, Δ%-Zahl
+und Pin-Beschriftung (`deltaPct`), AC-Summe der Σ-Legende (`value`); Säulen, Balken und Linie Wertlabel bzw. Punktwert
+(`value`), Δ-Panel und Brückenbaustein der ersten Basis (`delta`), Pin-Beschriftung der ersten Basis (`deltaPct`);
+Jahressäule Wert, Jahres-Δ, Jahres-Δ %; Stapel: Stapelsumme über der Säule bzw. am Balkenende, Zeilensumme im Σ-Panel
+und in der Summenspalte des Marimekko (`value`), Segmentwerte und Kanalsummen der Σ-Zeile (`value` mit `seg`);
+integrierte Brücke Monatswert (`value`), Monats-Δ (`delta`), Monatspin (`deltaPct`, steht außerhalb der Monatsgruppe,
+über `emphExtra`); Bestand und Fluss Bestandszahl (`value`, ohne Rückfall auf die Netto-Zahl); gestapelte Fläche
+Periodensumme (`value`); Serienlinien das Δ am Linienende (`delta`); kumulierte Linie der Abstandsmarker der Kategorie
+(`gap-marker`, `delta`, Blatt 07C); Scatter-Zeitpfad Δ Y der hervorgehobenen Einheit (`delta`, 07D); Differenzmarker
+Δ vor der Klammer (`delta`) und Δ % in der Klammer (`deltaPct`, Teilbereich des Textes, 01A). Gibt es ein Ziel in
+einem Modus nicht, entfällt die Ellipse (kein Rückfall auf alle Zahlen); Scatter-Marker (`mark`) nur mit `all`.
+Nicht markiert und daher ohne Ellipse bei `value`/`delta`/`deltaPct`: zweite Basis (Δ2, Δ2 %), PY/PL-Spalten der
+Tabelle, Wasserfall, Kategorie-Brücke, GuV-Statement, Matrix, Pareto, Dumbbell, Slope, KPI-Karten.
+
+*Technik.* `tagEmph(el, role, seg?, sub?)` legt die Rolle in `emphTags` (WeakMap, kein DOM-Attribut); `ellipseTargets`
+tragen optional `role`, `seg`, `texts`, `strict` und `addr`, `pushEmphTarget()` legt solche Ziele an. `drawEmphEllipses`
+nimmt bei gefilterten Zielen nur Texte mit passender Rolle (Segmentziele nur `seg`, Rollenziele nur nicht-`seg`;
+`strict` ohne Rolle: jede markierte Zahl), mit `sub` nur den Zeichenbereich (`getExtentOfChar`). Gefilterte Ellipsen
+tragen `data-target` (Rolle oder `all`) und bei Adressen `data-addr` (`seg`, `tile`, `sum`, `ray`). Der Weg „Name
+gelistet und `all`“ ist unverändert: gleiche Attribute, gleiche Reihenfolge, SVG bytegleich zu 1.58.
+`drawEndLabel`/`drawEndLabelAt` geben jetzt den Text zurück.
+
+*Adressen in `chart.highlight`.* `parseEmphAddr(raw, bekannt, Σ-Namen)` (exportiert), `cfg.emphAddr`. Einträge wie bisher
+mit Komma getrennt; ein Komma zwischen Ziffern nach `Strahl:`/`ray:` ist das Dezimalkomma. Ein Eintrag, der eine
+Kategorie, einen Ebenennamen, eine Serie oder eine Kachel der Daten exakt benennt, bleibt ein Name (Kategorie „A@B“
+oder „Σ“ wie bisher). `cfg.highlight` selbst ist unverändert.
+- `Kategorie@Serie` (genau ein `@`): nur das Stapelsegment (`emphSegHit`, in `attachInteraction` über
+  `p.stackSeries`); auch Differenzmarker mit `@Serie`.
+- `Kachel|Kategorie`: nur in der Kachel, deren Name (lower case) `this.emphTile` trägt; `renderCell` setzt den Wert
+  je Kachel (Wrapper um `renderCellRaw`), also auch Σ-, Ø- und Rest-Kachel über ihren Titel. Mit `all` alle Zahlen wie
+  1.58, nur mit `data-target`/`data-addr` (Bestand und Fluss, gestapelte Fläche: dieselbe Zahl wie 1.58 über den markierten Weg).
+- `Σ` oder der Text von `chart.yearColumnLabel`: Jahressäule (`drawYearColumn`), Σ-Zeile der Tabelle, Σ-Zeile der
+  Stapelbalken samt Gesamtsumme im Σ-Panel bzw. in der Marimekko-Summenspalte (die Gesamtsumme „= 3.733“ ohne „= “),
+  integrierte Brücke: Jahressumme (`value`), Netto-Callout (`delta`), Jahrespin (`deltaPct`).
+- `Strahl:0,70` bzw. `ray:0.70`: Beschriftung des Quotenstrahls, Vergleich über `scatterRatioText(k, "")`; zählt als
+  `value` (mit `delta`/`deltaPct` keine Ellipse).
+`isEmph` kennt die Kategorien der Adressen (`Dez@Software` → Dez, `Süd|Jun` → Jun nur in Süd): mit Stil band fällt eine
+Adresse auf das Band ihrer Kategorie bzw. Kachel zurück, die Kategorie wird fett. `Σ` und `Strahl:` wirken nur mit
+Ellipse. Unbekannte Adressen entfallen still.
+
+*Vorlagen.* C14 `highlightTarget: "delta"`, C15 `"deltaPct"`, C16 `"value"` (wirkt mit `highlightStyle=ellipse`).
+`highlightTarget` steht in `TPL_SINCE_158` (Bestandsberichte mit angewandter Vorlage bekommen keinen ↺-Chip, solange
+der Wert `all` ist); ein Vorlagenwechsel setzt es über `templateDefault` auf `all` zurück.
+
+Tests c1123 bis c1145 (Block `CK159`, 47 Stufen), Export-Parität `ELLIPSE_CASES` in `test/export-cases.js` (Tabelle, Stapel-Σ,
+Jahressäule, Kachel; Export und interaktiv umkreisen dieselben Zahlen). 1015 resjson-Keys je Sprache
+(`Chart_HighlightTarget`, `Desc_Chart_HighlightTarget`, `Enum_HlTarget_All`, `_Value`, `_Delta`, `_DeltaPct`;
+`Desc_Chart_Highlight` nennt die Adressen). Hash aller 1044 Bestands-Stufen gleich.
+
 **Neu in 1.58 (Welle 1 aus dem Template-Prüfstand: Notation und KPI-Karten, 25.11.2026):**
 
 *1/2 · Pinköpfe szenariocodiert.* `pinHeadScen(cfg, "ac" | "fc" | "pl")` liefert die Kopf-Attribute: AC `fill = cfg.ink`,
