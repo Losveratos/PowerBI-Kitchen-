@@ -96,10 +96,10 @@ Jedes Template ist nur ein Preset: Es setzt alle Schalter
 | **T01A** | Struktur flach, PY·PL·AC + ΔPY/ΔPY%/ΔPL/ΔPL% als Zahlen, Monat \| _YTD, Schwellen-Rot + Fußzeile | Struktur + Periode + AC/PY/PL |
 | **T01B** | wie T01A mit Zwischensummen-Blöcken (Europe/Americas/RoW) | Hierarchie-Ebenen |
 | **T01C** (1.8) | wie T01B, je Block nach ΔPY des _YTD-Blocks absteigend sortiert („ΔPY(↓)"; ohne PY-Rolle nach ΔPL), „Other" bleibt unten, Blöcke in Kategoriereihenfolge | wie T01B |
-| **T01D** (1.8) | wie T01B mit FC als analysiertem Szenario, je Block nach ΔPY% des Monats sortiert („ΔPY%(↓)") | wie T01B + FC |
+| **T01D** (1.8) | wie T01B mit FC als analysiertem Szenario, je Block nach ΔPY% des Monats sortiert („ΔPY%(↓)"); 1.9: Berichtsmonat = letzter AC&FC-Monat (siehe unten) | wie T01B + FC (Measure liefert AC&FC) |
 | **T02A** | PL·AC + ΔPL-Balken + ΔPL%-Pins, zwei Blöcke | AC/PL |
 | **T02B/C/D** | wie T02A, sortiert nach AC↓, ΔPL↓ bzw. (1.8) ΔPL%↓ („(↓)" im Kopf, bei D am Pin-Kopf); Blöcke seit 1.8 in Kategoriereihenfolge; 1.8.4: auf einer flachen Liste (Kunden, Biere ohne Hierarchie) dichte Zeilen ohne Leerzeilen, Leerzeile nur vor Gesamt | — |
-| **T02E/F** | FC statt AC (schraffierte Balken), Referenz PY bzw. PL (graue bzw. Doppellinien-Achse) | FC + PY bzw. PL |
+| **T02E/F** | FC statt AC (schraffierte Balken), Referenz PY bzw. PL (graue bzw. Doppellinien-Achse); 1.9: Berichtsmonat = letzter AC&FC-Monat (siehe unten) | FC (Measure liefert AC&FC) + PY bzw. PL |
 | **T03A/B** | GuV-Statement: +/−/=-Zeilen, PY·PL·AC(bzw. FC) + Δ-Zahlenspalten, Margen-Zeile in pp | Kontendimension mit RowType |
 | **T04A–E** | Statement mit **integriertem Δ-Wasserfall** (kaskadierende Balken, =-Anker) + Δ%-Pins; A/B = vs. PL, C = vs. PY, D/E = FC | wie T03 |
 | **12A** | PY- und AC-**Wert-Kaskaden** als eigene Spalten + ΔPY-Balken/Pins (Headline bleibt aus; nur 12G und 12H schalten sie ein) | wie T03 |
@@ -114,6 +114,76 @@ FC schraffiert · PL umrandet), Referenz bestimmt die Achse
 (PY = grau · PL = Doppellinie). Minuend AC/FC/PL: Karte Spalten →
 **Analysiertes Szenario**; für Leser optional als Toolbar-Buttons
 (Karte Toolbar → **Szenario-Gruppe**, Standard aus).
+
+### Berichtsmonat (1.9) · T01D, T02E, T02F und die übrigen FC-Templates
+
+Die Blätter T01D, T02E und T02F zeigen „November FC“, obwohl das Ist nur bis August
+reicht. Bis 1.8 nahm das Visual für Monatsblock, _YTD-Fenster und die Marke „_Nov“
+immer den letzten Monat mit AC-Daten, der FC-Monatsblock stand dann auf August. Seit
+1.9 gibt es dafür **Spalten & Mega-Table → Tabelle → Berichtsmonat**:
+
+| Einstellung | Monat |
+|---|---|
+| Letzter Monat mit AC-Daten (Standard) | wie bisher; ohne AC-Daten der letzte Monat der Periode |
+| Letzter Monat des analysierten Szenarios | bei FC der letzte Monat mit AC- oder FC-Daten, bei PL der letzte PL-Monat; die klassische Tabelle analysiert AC |
+| Letzter Monat der Periode | der letzte Monat der gebundenen Periode, folgt also einem Slicer auf der Periode |
+| Fester Monat | Textfeld **Fester Berichtsmonat**: `2026-11`, `Nov`, `November` oder `11`; bei zwei Jahren auf der Achse der spätere |
+
+- **Templates:** T01D, T02E, T02F, T03B, T04D und T04E setzen beim Anwenden „Letzter
+  Monat des analysierten Szenarios“, alle anderen Templates „Letzter Monat mit
+  AC-Daten“. Ein Bericht, in dem eines davon schon vor 1.9 angewendet wurde, bleibt
+  beim Standard; Template erneut anwenden oder die Einstellung selbst setzen.
+- **Was wandert:** nur der Monat. Der Monatsblock zeigt die Werte jedes Szenarios in
+  diesem Monat, der _YTD-Block die Summe Januar bis Berichtsmonat (PY, PL und FC
+  werden gekürzt), dazu die Kopfmarke „_Nov“ und der Stichtag der Bestände. Spätere
+  Monate (Dezember) liest kein Block.
+- **FC-Measure liefert AC&FC:** Das Visual setzt Ist und Forecast nicht selbst
+  zusammen. Das FC-Measure muss in den Ist-Monaten das Ist liefern und danach den
+  Forecast, dann ist FC _November = Ist Januar bis August + Forecast September bis
+  November wie im Blatt. Ein reines Forecast-Measure ohne Ist-Monate ergibt im
+  _YTD-Block nur die Forecast-Summe.
+  ```DAX
+  FC (AC&FC) =
+  VAR LetzterIstTag = CALCULATE ( MAX ( 'Ist'[Datum] ), REMOVEFILTERS () )
+  RETURN
+      SUMX (
+          VALUES ( 'Kalender'[Monat] ),
+          IF ( CALCULATE ( MAX ( 'Kalender'[Datum] ) ) <= LetzterIstTag, [AC], [FC Prognose] )
+      )
+  ```
+  `SUMX` über die Monate hält das Measure auch in Summen über mehrere Monate richtig.
+- **Hinweis unter der Tabelle:** Findet das Visual den festen Monat nicht auf der
+  Periodenachse (oder das Feld ist leer), zeigt es den letzten Monat mit AC-Daten und
+  nennt das in den Fußnoten.
+
+**Getrennter Slicer für den Berichtsmonat.** Ein Slicer direkt auf der Periode
+kürzt die Achse: FY-Blöcke und 12G verlieren dann die Monate nach der Auswahl. Besser
+eine eigene, nicht verbundene Monatstabelle als Slicer und ein Measure in der Rolle
+**Berichtsmonat** (Feldliste unter Filter-Info). Die Rolle gewinnt vor der Einstellung,
+die Periodenachse behält alle Monate, Lesezeichen merken sich den Slicer.
+
+```DAX
+Berichtsmonat Auswahl =
+    DATATABLE ( "Monat", STRING, { { "2026-01" }, { "2026-02" }, { "2026-03" }, { "2026-04" },
+        { "2026-05" }, { "2026-06" }, { "2026-07" }, { "2026-08" }, { "2026-09" },
+        { "2026-10" }, { "2026-11" }, { "2026-12" } } )
+
+Berichtsmonat =
+    IF (
+        NOT ISEMPTY ( 'Fakten' ),
+        SELECTEDVALUE ( 'Berichtsmonat Auswahl'[Monat] )
+    )
+```
+
+- Die Tabelle `Berichtsmonat Auswahl` hat **keine Beziehung** zum Modell; Slicer auf
+  `'Berichtsmonat Auswahl'[Monat]` (Einfachauswahl). Statt `DATATABLE` geht jede
+  berechnete Tabelle mit denselben Schlüsseln wie die Periode, z. B. `2026-11`.
+  Monatsnamen (`Nov`), Nummern (`11`, `202611`) und Datumswerte versteht das Visual auch.
+- Der Wächter `NOT ISEMPTY ( 'Fakten' )` ist Pflicht: Ein Measure, das für jede
+  Kombination aus Konto und Periode einen Wert liefert, holt sonst Geisterzeilen und
+  Perioden ohne Daten in die Tabelle (dieselbe Regel wie bei Filter-Info).
+- Mehrfachauswahl oder kein Slicer: das Measure ist leer, dann gilt die Einstellung
+  Berichtsmonat.
 
 ## 4 · Die wichtigsten Einstellungen (1.1 bis 1.5.1)
 
@@ -227,6 +297,10 @@ Präsentation „IBCS-Templates Befunde in den Originalblättern 2026-11".
   in der **Tabellen-Ansicht**.
 - **ΔPL-Spalten leer:** PL-Rolle nicht gebunden (Pane blendet die Schalter
   dann aus). FC-Minuend braucht die FC-Rolle.
+- **FC-Template zeigt August statt November (1.9):** Template vor 1.9 angewendet,
+  der Berichtsmonat steht auf dem Standard. Template neu anwenden oder Tabelle →
+  Berichtsmonat auf „Letzter Monat des analysierten Szenarios“ stellen. Endet auch das
+  FC-Measure im August, liefert es kein AC&FC (siehe Berichtsmonat in Abschnitt 3).
 - **Schwellen färben nicht:** Schwellen gelten in **Anzeige-Einheiten**
   (nach k/m-Skalierung). Die Standardwerte rechnet das Visual seit 1.5.1 bei
   Mio./Mrd. um; ein selbst gesetztes −20 heißt bei Mio. −20 Mio.
