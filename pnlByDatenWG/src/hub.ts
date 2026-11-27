@@ -24,6 +24,13 @@ export interface TemplateSwitches {
  */
 export const TEMPLATE_SWITCHES_1_8 = ["structureTotal", "keepBlockOrder"];
 
+/**
+ * 1.9 columns.reportMonth: every template writes it (the FC templates "minuend", the
+ * others "ac"); like the 1.8 switches it counts as a deviation only when the report
+ * stores it, so a template applied before 1.9 keeps "ac" and offers no "back to template"
+ */
+export const TEMPLATE_SWITCHES_1_9 = ["reportMonth"];
+
 /** 1.7 the templates of the stock group: the balance sheet and the cash flow */
 export const STOCK_TEMPLATES = ["T05A", "T05B"];
 
@@ -65,6 +72,11 @@ export function templateSwitches(tpl: string, tokens = false, curStockMode = "au
         // or month | that block with the second block
         blockKind: p.blockKind, leftBlockKind: "month",
     };
+    // 1.9 the report month: a template that analyses FC talks about the last month of its
+    // forecast (AC&FC, the sheet's "November FC"), every other template about the last AC
+    // month. Written like every switch, so the result never depends on the template applied
+    // before; "off" (the classic table) leaves the author's choice alone, like the number format
+    if (tpl !== "off") { cols.reportMonth = p.min === "FC" ? "minuend" : "ac"; }
     // 1.8 (B14) numbers.sheetPctDecimals: the Δ% decimals of the reference sheet instead of the one-decimal rule
     const nums: Record<string, number | string> = tpl === "off" ? {} : { decimals: p.decimals, pctDecimals: sheetDec ? p.sheetPdec : p.pctDecimals };
     // 1.8.4 every template writes numbers.roundedZero = plain (a rounded zero without sign, as the

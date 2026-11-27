@@ -52,7 +52,7 @@ import { buildStockDemoRows } from "./demo-stock";
 import { buildRoiDemoRows } from "./demo-roi";
 import { templateSwitches, HUB_TEMPLATES, TOUR_CARDS, MiniSpec, miniObjects, templateNeedsFc, templateDemo, templateStockMode,
     HUB_GALLERY, GalleryTile, FIELD_GROUPS, START_FIELD_STEPS, startFieldTicks, FONT_PRESETS, docsUrl, TEMPLATE_SWITCHES_1_8,
-    VIEW_PRESETS } from "./hub";
+    TEMPLATE_SWITCHES_1_9, VIEW_PRESETS } from "./hub";
 
 const FONT = "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif";
 const NBSP_GROUP = " "; // narrow space, IBCS number grouping
@@ -5420,7 +5420,7 @@ export class Visual implements IVisual {
         // "back to template" (and does not change) because 1.8's T01A adds a switch
         const stored = this.lastDv?.metadata?.objects?.["columns"];
         for (const [k, v] of Object.entries(sw.cols)) {
-            if (TEMPLATE_SWITCHES_1_8.includes(k) && (stored == null || stored[k] == null)) { continue; }
+            if ((TEMPLATE_SWITCHES_1_8.includes(k) || TEMPLATE_SWITCHES_1_9.includes(k)) && (stored == null || stored[k] == null)) { continue; }
             if (!this.megaSliceIs(k, v)) { return tpl; }
         }
         if (sw.title.headline != null && this.settings.titleCard.headline.value !== sw.title.headline) { return tpl; }
