@@ -126,7 +126,7 @@ immer den letzten Monat mit AC-Daten, der FC-Monatsblock stand dann auf August. 
 |---|---|
 | Letzter Monat mit AC-Daten (Standard) | wie bisher; ohne AC-Daten der letzte Monat der Periode |
 | Letzter Monat des analysierten Szenarios | bei FC der letzte Monat mit AC- oder FC-Daten, bei PL der letzte PL-Monat; die klassische Tabelle analysiert AC |
-| Letzter Monat der Periode | der letzte Monat der gebundenen Periode, folgt also einem Slicer auf der Periode |
+| Letzter Monat der Periode | der letzte Monat der gebundenen Periode; gedacht für eine per Slicer gekürzte Periode. Auf einer vollen Achse mit AC als analysiertem Szenario stehen nach dem letzten Ist sonst leere AC-Werte gegen volle Vergleichswerte |
 | Fester Monat | Textfeld **Fester Berichtsmonat**: `2026-11`, `Nov`, `November` oder `11`; bei zwei Jahren auf der Achse der spätere |
 
 - **Templates:** T01D, T02E, T02F, T03B, T04D und T04E setzen beim Anwenden „Letzter
@@ -135,8 +135,15 @@ immer den letzten Monat mit AC-Daten, der FC-Monatsblock stand dann auf August. 
   beim Standard; Template erneut anwenden oder die Einstellung selbst setzen.
 - **Was wandert:** nur der Monat. Der Monatsblock zeigt die Werte jedes Szenarios in
   diesem Monat, der _YTD-Block die Summe Januar bis Berichtsmonat (PY, PL und FC
-  werden gekürzt), dazu die Kopfmarke „_Nov“ und der Stichtag der Bestände. Spätere
-  Monate (Dezember) liest kein Block.
+  werden gekürzt), dazu die Kopfmarke „_Nov“ und der Stichtag der Bestände. Weicht der
+  Berichtsmonat vom Standard ab, lesen auch Balken, Wasserfall, Baum und die
+  Margen-Zeilen (KPI) dasselbe Fenster, zum Beispiel die Marge Januar bis Juni.
+  Über den Berichtsmonat hinaus lesen nur der FY-Block (Jahreswerte), die
+  Kachel-Kombigrafik des Baums (ganze Achse) und die Auto-Skalierung k/m/b, die sich nach
+  den Gesamtsummen richtet; unter dem Standard zeigen Margen-Zeilen wie bisher den
+  Wert über alle Monate.
+- **AC bleibt Pflicht:** Die Rolle AC muss gebunden sein. Für eine reine Plan- oder
+  Forecast-Tabelle genügt ein leeres AC-Measure, dann entscheidet FC bzw. PL.
 - **FC-Measure liefert AC&FC:** Das Visual setzt Ist und Forecast nicht selbst
   zusammen. Das FC-Measure muss in den Ist-Monaten das Ist liefern und danach den
   Forecast, dann ist FC _November = Ist Januar bis August + Forecast September bis
@@ -144,17 +151,24 @@ immer den letzten Monat mit AC-Daten, der FC-Monatsblock stand dann auf August. 
   _YTD-Block nur die Forecast-Summe.
   ```DAX
   FC (AC&FC) =
-  VAR LetzterIstTag = CALCULATE ( MAX ( 'Ist'[Datum] ), REMOVEFILTERS () )
+  VAR LetzterIstTag =
+      CALCULATE ( MAX ( 'Fakten'[Datum] ), REMOVEFILTERS (), NOT ISBLANK ( 'Fakten'[Ist] ) )
   RETURN
       SUMX (
-          VALUES ( 'Kalender'[Monat] ),
-          IF ( CALCULATE ( MAX ( 'Kalender'[Datum] ) ) <= LetzterIstTag, [AC], [FC Prognose] )
+          VALUES ( 'Kalender'[Monatsschlüssel] ),   -- mit Jahr, z. B. "2026-11"
+          IF ( CALCULATE ( MIN ( 'Kalender'[Datum] ) ) <= LetzterIstTag, [AC], [FC Prognose] )
       )
   ```
-  `SUMX` über die Monate hält das Measure auch in Summen über mehrere Monate richtig.
+  `SUMX` über den Monatsschlüssel (mit Jahr, sonst fallen gleiche Monate zweier Jahre
+  zusammen) hält das Measure auch in Summen über mehrere Monate richtig; `MIN` nimmt den
+  ersten Tag des Monats, ein Monat mit Ist bis zum 15. zählt also noch als Ist-Monat.
 - **Hinweis unter der Tabelle:** Findet das Visual den festen Monat nicht auf der
-  Periodenachse (oder das Feld ist leer), zeigt es den letzten Monat mit AC-Daten und
+  Periodenachse (oder das Feld ist leer), zeigt es den Standard-Berichtsmonat und
   nennt das in den Fußnoten.
+- **Vorkonfigurieren (PBIR, dwg):** `template` und `templateApplied` immer zusammen
+  schreiben und bei den FC-Templates `reportMonth: 'minuend'` dazu. Ohne
+  `templateApplied` wendet das Visual das Template beim ersten Rendern an und
+  überschreibt die geschriebenen Schalter, auch `reportMonth`.
 
 **Getrennter Slicer für den Berichtsmonat.** Ein Slicer direkt auf der Periode
 kürzt die Achse: FY-Blöcke und 12G verlieren dann die Monate nach der Auswahl. Besser

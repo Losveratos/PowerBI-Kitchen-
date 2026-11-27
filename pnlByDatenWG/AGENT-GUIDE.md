@@ -47,7 +47,7 @@ Interne Rollennamen für PBIR (`projections`) — je Rolle max. 1 Feld, `levels`
 | `sortOrder` | Grouping | Reihenfolge innerhalb des Elternknotens |
 | `comment` | Grouping | Kommentar je Zeile → Marker ①② + Fußnote |
 | `filterInfo` | Measure (Text) | Filterkontext-Text für die Filter-Fußzeile (`titleBlock.filterFooter`) — Berichtsfilter sind für Custom Visuals unsichtbar |
-| `reportMonth` | Measure (Text, Zahl oder Datum) | **1.9** Berichtsmonat, z. B. `SELECTEDVALUE` einer eigenen Monatstabelle (getrennter Slicer, die Periodenachse behält alle Monate). Gebunden und nicht leer gewinnt die Rolle vor `columns.reportMonth`; der erste nicht leere Wert zählt. Aufgelöst wie `reportMonthFixed` (Periodenschlüssel `2026-11`, Monatsname, `1..12`, dazu `202611`, `20261130`, `11.2026` und Datumswerte). Kein Treffer: Rückfall auf den letzten AC-Monat plus Hinweis (Falle 31). Wie bei `filterInfo` muss das Measure für Konto/Periode-Kombinationen ohne Fakten BLANK liefern (Wächter-Muster unten), sonst entstehen Geisterzeilen und zusätzliche Perioden |
+| `reportMonth` | Measure (Text, Zahl oder Datum) | **1.9** Berichtsmonat, z. B. `SELECTEDVALUE` einer eigenen Monatstabelle (getrennter Slicer, die Periodenachse behält alle Monate). Gebunden und nicht leer gewinnt die Rolle vor `columns.reportMonth`; der erste nicht leere Wert zählt. Aufgelöst wie `reportMonthFixed` (Periodenschlüssel `2026-11`, Monatsname, `1..12`, dazu `202611`, `20261130`, `11.2026` und Datumswerte). Kein Treffer: Rückfall auf den Standard-Berichtsmonat plus Hinweis (Falle 31). Wie bei `filterInfo` muss das Measure für Konto/Periode-Kombinationen ohne Fakten BLANK liefern (Wächter-Muster unten), sonst entstehen Geisterzeilen und zusätzliche Perioden |
 | `fcFy` / `plFy` | Measure | FY-Ausblick: AC&FC Gesamtjahr / PL Gesamtjahr (Skalar, auf jeder Monatszeile wiederholt — das Visual nimmt den ersten Wert). Schaltet den FY-Block frei (Mega `blockKind = fy`, 12G). **1.7:** für Bestände ist der Wert der Endstand (Dezember), für Anfangsbestände der Stand am Jahresanfang — nie die Summe. Ohne gebundene FY-Rollen nimmt ein Modell **mit Beständen** den FY-Ausblick aus den Monatsreihen (Bestand: FC- bzw. PL-Endstand; Fluss: AC bis zum Ist-Monat + FC-Rest bzw. Σ PL) und bietet den FY-Block an |
 
 Reihenfolge = Feldliste seit 1.2 (Ebenen → Schlüssel → AC · PY · PL · FC → Periode → Spalten-Kategorie → Spezialrollen → Filter-Info → 1.9 Berichtsmonat → FY). Das Visual liest jede Spalte über ihre **Rolle**, nie über die Position.
@@ -220,8 +220,8 @@ Enums als String-Wert aus der Tabelle. Leere Texte = Automatik.
 | `barOverlap` | bool | `false` | Balken-Ansicht: Szenario-Balken überlappt: AC vorn in voller Stärke, die Referenz (PY grau / PL umrandet / FC schraffiert) dahinter, leicht versetzt — die ChartKitchen-Notation. Standard: aus |
 | `barTriangles` | bool | `false` | Balken-Ansicht: Dreieck-Marker weiterer Szenarien: Kleine Dreiecke über den Balken am Wert jedes weiteren gebundenen Szenarios (PY grau, PL umrandet, FC schraffiert). Standard: aus |
 | `periodSort` | enum `auto` · `data` · `calendar` | `auto` | Perioden-Sortierung: Automatisch liest JJJJ-MM-Schlüssel, Datumswerte und Monatsnamen; Datenreihenfolge behält die Reihenfolge des Modells (Fiskaljahre). Standard: Automatisch |
-| `reportMonth` | enum `ac` · `minuend` · `period` · `fixed` | `ac` | Berichtsmonat (1.9): Monat des Monatsblocks, Ende des _YTD-Fensters und der Marke „_Nov“ (auch Stichtag der Bestände). `ac` = letzter Monat mit AC-Daten (wie bisher, ohne AC der letzte Periodenmonat); `minuend` = letzter Monat des analysierten Szenarios (FC zählt die AC-Monate mit, AC&FC; PL die PL-Monate; klassische Ansichten = AC); `period` = letzter Monat der Periode (folgt einem Slicer auf der Periode); `fixed` = Textfeld darunter. Eine gebundene Rolle `reportMonth` gewinnt. Standard: letzter Monat mit AC-Daten. Sichtbar mit gebundener Periode. FC-Templates schreiben `minuend` (Falle 31) |
-| `reportMonthFixed` | text | `""` | Fester Berichtsmonat (1.9): Periodenschlüssel (`2026-11`), Monatsname (`Nov`, `November`, auch in der Berichtssprache) oder Nummer `1` bis `12`. Bei zwei Jahren auf der Achse zählt der spätere Monat. Kein Treffer oder leer: letzter Monat mit AC-Daten und ein Hinweis unter der Tabelle. Standard: leer. Sichtbar nur bei `reportMonth = fixed` |
+| `reportMonth` | enum `ac` · `minuend` · `period` · `fixed` | `ac` | Berichtsmonat (1.9): Monat des Monatsblocks, Ende des _YTD-Fensters und der Marke „_Nov“ (auch Stichtag der Bestände). `ac` = letzter Monat mit AC-Daten (wie bisher, ohne AC der letzte Periodenmonat); `minuend` = letzter Monat des analysierten Szenarios (FC zählt die AC-Monate mit, AC&FC; PL die PL-Monate; klassische Ansichten = AC); `period` = letzter Monat der Periode (gedacht für eine per Slicer gekürzte Periode; auf voller Achse mit AC als Minuend sonst Geisterwerte nach dem letzten Ist); `fixed` = Textfeld darunter. Eine gebundene Rolle `reportMonth` gewinnt. Standard: letzter Monat mit AC-Daten. Sichtbar mit gebundener Periode. FC-Templates schreiben `minuend` (Falle 31) |
+| `reportMonthFixed` | text | `""` | Fester Berichtsmonat (1.9): Periodenschlüssel (`2026-11`), Monatsname (`Nov`, `November`, auch in der Berichtssprache) oder Nummer `1` bis `12`. Bei zwei Jahren auf der Achse zählt der spätere Monat. Kein Treffer oder leer: der Standard-Berichtsmonat (`ac`) und ein Hinweis unter der Tabelle. Standard: leer. Sichtbar nur bei `reportMonth = fixed` |
 | `pctRevenue` | bool | `true` | %-vom-Umsatz-Spalte: Anteil jeder Zeile an der Umsatz-Basiszeile, neben AC. Standard: an |
 | `revenueBase` | text | `—` | Umsatz-Basiszeile (ID oder Name): Zeile, auf die sich % vom Umsatz bezieht. Leer = erste Zeile der obersten Ebene |
 | `hideZeroRows` | bool | `false` | Nullzeilen ausblenden (Standard): Zeilen ohne jeden Wert verschwinden; Leser schalten es in der Toolbar um. Standard: aus |
@@ -1068,35 +1068,54 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       Tests in `test/engine-test.js`). Alles, was bisher am letzten AC-Monat hing, folgt: Monatsblock,
       Ende des _YTD-Fensters (PY, PL und FC werden gekürzt, `ytdFull()` ist nur beim letzten
       Achsenmonat voll), Kopfmarke „_Nov“, Stichtag der Bestände, Kreuzhervorhebung (`hlFull`).
-      Monate nach dem Berichtsmonat liest kein Block (Monat = `series[idx]`, YTD = Summe 0..idx).
-    - **Cache:** die letzten AC-/FC-/PL-Monate je `modelVer`, der Index selbst einmal je Render
-      (`renderSeq`, hochgezählt in `renderView`), weil er an Einstellungen, Rollenwert und Leser-Szenario
-      hängt. `scanKey()` enthält den Index, damit Δ-Skalen und Geometrie nicht veralten. Aufrufe
-      außerhalb eines Renders (Tooltips, Fenster-Scroll) lesen den Wert des letzten Renders.
+    - **Verschobener Berichtsmonat (`rmShifted()`):** weicht der Index vom Standard-Index (Regel `ac`)
+      ab, lesen auch die Stellen das Fenster, die sonst Werte über alle Monate nehmen: Balken
+      (`viewDisplay`, Skala in `scans()`), Wasserfall-YTD (Segmente und Zahl), Baum (Mini-Brücke,
+      kompakte Karte, Kachel-Raster über `treeAc`), % vom Umsatz der klassischen Tabelle und
+      KPI-Zeilen. KPI-Zeilen rechnet `engine.windowValue(…, kpiWindow = true)` aus den Fensterwerten
+      ihrer Operanden (Marge Januar bis Juni statt über alle Monate), in Tabelle, Mega-Tabelle
+      (`megaRaw`), Balken und Baum; Δ in pp aus den beiden Fenster-Margen. Unter dem Standard-Index
+      bleibt alles wie bis 1.8 (dort zeigen Balken und KPI-Zeilen weiter Werte über alle Monate).
+    - **Was trotzdem über den Berichtsmonat hinaus liest:** der FY-Block (AC&FC und PL FY sind
+      Jahreswerte), die Kachel-Kombigrafik des Baums (Monatssäulen und Brücke über die ganze Achse,
+      AC plus FC), Sparklines und Spannen-Labels (`Jan..Dez`) und die Auto-Skalierung k/m/b, die sich
+      nach den Gesamtsummen richtet. Unter dem Standard-Index zusätzlich die KPI-Zeilen (siehe oben).
+    - **Cache:** die letzten AC-/FC-/PL-Monate je `modelVer`, der Index und `rmShift` einmal je Render
+      (`renderSeq`, hochgezählt in `renderView`), weil sie an Einstellungen, Rollenwert und
+      Leser-Szenario hängen. `scanKey()` enthält den Index, damit Δ-Skalen und Geometrie nicht veralten.
+      Aufrufe außerhalb eines Renders (Tooltips, Fenster-Scroll) lesen den Wert des letzten Renders.
+      Rolle `reportMonth` und `filterInfo` zählen nicht zum `fingerprint`: ein Slicer-Wechsel (auch
+      als Zahl 202606) baut das Modell nicht neu und lässt die Auswahl stehen. Ohne Datenansicht wird
+      der Rollenwert gelöscht.
     - **minuend:** in der Mega-Tabelle das Szenario aus `megaToggles().min` (Pane plus Leser-Szenario der
       Toolbar), in allen klassischen Ansichten AC. FC: `max(letzter AC-Monat, letzter FC-Monat)`, PL:
       letzter PL-Monat (ohne PL-Daten wie `ac`). Ohne AC-Daten reichen FC bzw. PL. Die AC-Rolle selbst
       bleibt Pflicht (`parseRows`), „ohne AC“ heißt: AC gebunden, aber leer.
+    - **period:** gedacht für eine per Slicer gekürzte Periode. Auf einer vollen Achse mit AC als
+      analysiertem Szenario steht nach dem letzten Ist sonst ein leerer AC-Monat gegen volle
+      Vergleichswerte (Geisterwerte, die der Standard `ac` vermeidet).
     - **fixed / Rolle:** Reihenfolge exakter Schlüssel, Monatslabel der Berichtssprache (`monthLabel`,
       `megaMonthName`), Kalendermonat über `parsePeriod(…, false)` (eine Jahreszahl im Text muss passen,
       reine Jahresachsen haben keinen Monat 1). Mehrere Treffer: der letzte. Kein Treffer oder leerer
-      fester Text: Index wie `ac`, Hinweis `UI_RmMiss` / `UI_RmEmpty` in den Fußnoten (für alle Leser,
-      er erklärt den gezeigten Monat). Eine leere Rolle (BLANK, Mehrfachauswahl im Slicer) zählt als
-      nicht gebunden, dann gilt die Eigenschaft.
-    - **Wertebildung unverändert (Variante A):** nur der Monat wandert. Ein FC-Measure, das selbst
-      AC&FC liefert, ergibt das Blatt („November FC“ bei Ist bis August). Ein reines FC-Measure ohne
-      Ist-Monate summiert im _YTD-Block nur FC. Die FY-Logik der Engine (`acFc` mit `lastAc`,
-      FY-Rückfall) bleibt beim letzten AC-Monat. KPI-Zeilen zeigen im gekürzten YTD wie bisher den
-      Engine-Wert über alle Monate.
+      fester Text: der Standard-Index (`ac`), Hinweis `UI_RmMiss` / `UI_RmEmpty` („Standard-Berichtsmonat“)
+      in den Fußnoten (für alle Leser, er erklärt den gezeigten Monat). Eine leere Rolle (BLANK,
+      Mehrfachauswahl im Slicer) zählt als nicht gebunden, dann gilt die Eigenschaft.
+    - **Wertebildung (Variante A):** nur der Monat wandert. Ein FC-Measure, das selbst AC&FC liefert,
+      ergibt das Blatt („November FC“ bei Ist bis August). Ein reines FC-Measure ohne Ist-Monate
+      summiert im _YTD-Block nur FC. Die FY-Logik der Engine (`acFc` mit `lastAc`, FY-Rückfall) bleibt
+      beim letzten AC-Monat.
     - **Templates:** `templateSwitches().cols.reportMonth` = `minuend` für die FC-Templates
       (`templateNeedsFc`), `ac` für alle anderen, „off“ schreibt nichts. Nur beim (Neu-)Anwenden; keine
       Migration. `TEMPLATE_SWITCHES_1_9` = `["reportMonth"]`: in Berichten, die es nicht speichern,
-      zählt es nicht als Abweichung (kein „↺ Zum Template zurück“), sie bleiben bei `ac`. PBIR: wer
-      T01D/T02E/T02F mit `templateApplied` vorkonfiguriert, schreibt `reportMonth: 'minuend'` selbst.
+      zählt es nicht als Abweichung (kein „↺ Zum Template zurück“), sie bleiben bei `ac`; ein
+      gespeicherter, geänderter Wert zählt als Abweichung.
+    - **PBIR / dwg:** wer ein Template vorkonfiguriert, schreibt `template` **und** `templateApplied`
+      (gleicher Code) und bei T01D, T02E, T02F, T03B, T04D, T04E zusätzlich `reportMonth: 'minuend'`.
+      Fehlt `templateApplied`, wendet das Visual das Template beim ersten Rendern an und überschreibt
+      `reportMonth` (und jeden anderen Schalter) mit den Template-Werten.
     - **Wasserfall-Ansicht, Monatsblock:** das Segment liest seit jeher `mtdIndex()`, die Zahl daneben
-      den letzten Achsenmonat. Mit `ac` und ohne Rolle bleibt das so (pixelgleich); mit einem anderen
-      Modus oder einer Rolle folgt auch die Zahl dem Berichtsmonat. Bewusst nicht umgestellt: die
-      Spannen-Labels (`Jan..Dez`, Sparklines, Baum-Karten), die die ganze Achse beschreiben.
+      unter dem Standard-Index den letzten Achsenmonat. Das bleibt in 1.9 so (Backlog, Wirkung auf
+      bestehende Berichte); bei verschobenem Berichtsmonat lesen Segment und Zahl denselben Monat.
 
 ## Verwandte Dateien
 
