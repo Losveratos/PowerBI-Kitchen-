@@ -96,10 +96,10 @@ Jedes Template ist nur ein Preset: Es setzt alle Schalter
 | **T01A** | Struktur flach, PY·PL·AC + ΔPY/ΔPY%/ΔPL/ΔPL% als Zahlen, Monat \| _YTD, Schwellen-Rot + Fußzeile | Struktur + Periode + AC/PY/PL |
 | **T01B** | wie T01A mit Zwischensummen-Blöcken (Europe/Americas/RoW) | Hierarchie-Ebenen |
 | **T01C** (1.8) | wie T01B, je Block nach ΔPY des _YTD-Blocks absteigend sortiert („ΔPY(↓)"; ohne PY-Rolle nach ΔPL), „Other" bleibt unten, Blöcke in Kategoriereihenfolge | wie T01B |
-| **T01D** (1.8) | wie T01B mit FC als analysiertem Szenario, je Block nach ΔPY% des Monats sortiert („ΔPY%(↓)"); 1.9: Berichtsmonat = letzter AC&FC-Monat (siehe unten) | wie T01B + FC (Measure liefert AC&FC) |
+| **T01D** (1.8) | wie T01B mit FC als analysiertem Szenario, je Block nach ΔPY% des Monats sortiert („ΔPY%(↓)"); 1.9: Berichtsmonat = letzter AC&FC-Monat; reicht die Prognose bis Dezember, steht dort Dezember, für den November des Blatts festen Monat oder Rolle nehmen (siehe unten) | wie T01B + FC (Measure liefert AC&FC) |
 | **T02A** | PL·AC + ΔPL-Balken + ΔPL%-Pins, zwei Blöcke | AC/PL |
 | **T02B/C/D** | wie T02A, sortiert nach AC↓, ΔPL↓ bzw. (1.8) ΔPL%↓ („(↓)" im Kopf, bei D am Pin-Kopf); Blöcke seit 1.8 in Kategoriereihenfolge; 1.8.4: auf einer flachen Liste (Kunden, Biere ohne Hierarchie) dichte Zeilen ohne Leerzeilen, Leerzeile nur vor Gesamt | — |
-| **T02E/F** | FC statt AC (schraffierte Balken), Referenz PY bzw. PL (graue bzw. Doppellinien-Achse); 1.9: Berichtsmonat = letzter AC&FC-Monat (siehe unten) | FC (Measure liefert AC&FC) + PY bzw. PL |
+| **T02E/F** | FC statt AC (schraffierte Balken), Referenz PY bzw. PL (graue bzw. Doppellinien-Achse); 1.9: Berichtsmonat = letzter AC&FC-Monat; reicht die Prognose bis Dezember, steht dort Dezember, für den November des Blatts festen Monat oder Rolle nehmen (siehe unten) | FC (Measure liefert AC&FC) + PY bzw. PL |
 | **T03A/B** | GuV-Statement: +/−/=-Zeilen, PY·PL·AC(bzw. FC) + Δ-Zahlenspalten, Margen-Zeile in pp | Kontendimension mit RowType |
 | **T04A–E** | Statement mit **integriertem Δ-Wasserfall** (kaskadierende Balken, =-Anker) + Δ%-Pins; A/B = vs. PL, C = vs. PY, D/E = FC | wie T03 |
 | **12A** | PY- und AC-**Wert-Kaskaden** als eigene Spalten + ΔPY-Balken/Pins (Headline bleibt aus; nur 12G und 12H schalten sie ein) | wie T03 |
@@ -131,7 +131,10 @@ immer den letzten Monat mit AC-Daten, der FC-Monatsblock stand dann auf August. 
 
 - **Templates:** T01D, T02E, T02F, T03B, T04D und T04E setzen beim Anwenden „Letzter
   Monat des analysierten Szenarios“, alle anderen Templates „Letzter Monat mit
-  AC-Daten“. Ein Bericht, in dem eines davon schon vor 1.9 angewendet wurde, bleibt
+  AC-Daten“. **Dezember-Falle:** dieser Modus nimmt den letzten Monat mit AC- oder
+  FC-Daten. Reicht die Prognose bis Dezember (der übliche Fall), zeigt ein frisch
+  angewendetes FC-Template Dezember. Für den Berichtsmonat des Blatts (November)
+  dann „Fester Monat“ oder die Rolle Berichtsmonat nehmen. Ein Bericht, in dem eines davon schon vor 1.9 angewendet wurde, bleibt
   beim Standard; Template erneut anwenden oder die Einstellung selbst setzen.
 - **Was wandert:** nur der Monat. Der Monatsblock zeigt die Werte jedes Szenarios in
   diesem Monat, der _YTD-Block die Summe Januar bis Berichtsmonat (PY, PL und FC
@@ -162,6 +165,10 @@ immer den letzten Monat mit AC-Daten, der FC-Monatsblock stand dann auf August. 
   `SUMX` über den Monatsschlüssel (mit Jahr, sonst fallen gleiche Monate zweier Jahre
   zusammen) hält das Measure auch in Summen über mehrere Monate richtig; `MIN` nimmt den
   ersten Tag des Monats, ein Monat mit Ist bis zum 15. zählt also noch als Ist-Monat.
+- **Titeltexte:** Die Autotexte (Blockköpfe, „_Nov“, Periodenzeile ohne eigenen Text)
+  folgen dem Berichtsmonat, auch per Rolle. Ein fester Titeltext wie „November 2026 FC“
+  in Titelblock → Periodenzeile wandert nicht mit; bei einem Monats-Slicer die
+  Periodenzeile leer lassen oder per Measure füllen.
 - **Hinweis unter der Tabelle:** Findet das Visual den festen Monat nicht auf der
   Periodenachse (oder das Feld ist leer), zeigt es den Standard-Berichtsmonat und
   nennt das in den Fußnoten.
@@ -249,8 +256,11 @@ Berichtsmonat =
 ### 5.1 · Notation und Regeln, die wir bewusst anders machen
 
 1. **T02F:** Das Original kappt Pins schon bei 1,35× Sprung; unsere
-   Tukey-Automatik (Q3+4×IQR) kappt dort nicht. Jede Regel, die das träfe,
-   würde in T02A fälschlich kappen.
+   Tukey-Regel (Q3 + Faktor × IQR, Standard 4) kappt dort nicht. Seit 1.8.4 ist der
+   Faktor einstellbar (`columns.capFactor`, 1 bis 20, kleiner = mehr Pfeile) und die
+   Pin-Kappung abschaltbar (`columns.capPins`); eine feste, manuelle Kappungsgrenze
+   gibt es nicht. Eine Regel, die genau den Sprung des Blatts träfe, würde in T02A
+   fälschlich kappen.
 2. **12A, 12G:** Die Blätter staffeln die Pfeilspitzen gekappter Werte nach
    Überlauf (12A +983 drei, 12G +1 633 zwei, +685 eine Spitze); die Regel ist
    nicht dokumentiert, 12A im Abgleich nicht am Bild geprüft. Bei uns immer eine

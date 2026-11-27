@@ -38,3 +38,16 @@ Produktverantwortlichen (29.10.2026): Farbsemantik des Sankey bleibt vorerst, wi
 - Monatsspalte des Abschlussmonats neben YTD in T04B-Preset anbieten.
 - Cashflow-Demo (`demoData/cashflow-*.csv`) auf die GuV-Demo abstimmen (JÜ 1 246, AfA 1 127).
 - Zertifizierung → Service-Export (PDF/PPT/Abo): liegt organisatorisch bei Artur.
+
+## Berichtsmonat (1.9, Review 27.11.2026)
+- **Wasserfall-Zahl im Monatsblock unter `ac`:** das Segment liest den Berichtsmonat
+  (`mtdIndex`), die Zahl daneben den letzten Periodenmonat (seit jeher so). Endet AC vor dem
+  Periodenende, passt die Zahl nicht zum Balken. In 1.9 bewusst nicht geändert (Wirkung auf
+  bestehende Berichte); nur ein verschobener Berichtsmonat liest beides aus demselben Monat.
+- **KPI-Zeilen im YTD unter dem Standard:** sie zeigen den Engine-Wert über alle Monate, ein
+  verschobener Berichtsmonat dagegen die Marge des Fensters (`windowValue(…, kpiWindow)`).
+  Beim Wechsel zwischen verschobenem Monat und Standard springt die Marge (Beispiel PY-Marge
+  Jul 56,0 % → Aug 63,3 %). Später KPI-Zeilen immer über das Fenster rechnen.
+- **Bestände in Spalten-Kategorien:** `ytdRawSum`/`ytdVariance` lösen Formeln über Bestände
+  mit `windowValue` im Hauptmodell auf, nicht im Kategorie-Modell (seit 1.7). Für KPI-Zeilen
+  in 1.9 behoben (eigenes Kategorie-Modell), für Bestandsformeln offen.

@@ -1074,7 +1074,10 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       kompakte Karte, Kachel-Raster über `treeAc`), % vom Umsatz der klassischen Tabelle und
       KPI-Zeilen. KPI-Zeilen rechnet `engine.windowValue(…, kpiWindow = true)` aus den Fensterwerten
       ihrer Operanden (Marge Januar bis Juni statt über alle Monate), in Tabelle, Mega-Tabelle
-      (`megaRaw`), Balken und Baum; Δ in pp aus den beiden Fenster-Margen. Unter dem Standard-Index
+      (`megaRaw`), Balken und Baum; Δ in pp aus den beiden Fenster-Margen. In Spalten-Kategorien
+      rechnet die KPI-Zeile im Modell ihrer Kategorie (`catCell` reicht `catModels[c].model` an
+      `blockDisplay` / `blockVariance` / `ytdVariance` durch), sonst stünde in jeder Kategorie die
+      Marge des Gesamtmodells. Unter dem Standard-Index
       bleibt alles wie bis 1.8 (dort zeigen Balken und KPI-Zeilen weiter Werte über alle Monate).
     - **Was trotzdem über den Berichtsmonat hinaus liest:** der FY-Block (AC&FC und PL FY sind
       Jahreswerte), die Kachel-Kombigrafik des Baums (Monatssäulen und Brücke über die ganze Achse,
