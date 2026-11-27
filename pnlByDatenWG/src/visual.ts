@@ -2532,8 +2532,9 @@ export class Visual implements IVisual {
     }
 
     /** block-aware displayed value: MTD reads the last month *with* AC data */
-    private blockDisplay(node: PnlNode, block: "mtd" | "ytd" | "fy", scen: Scenario): number | null {
-        if (block === "ytd") { return this.ytdDisplay(node, scen); }
+    private blockDisplay(node: PnlNode, block: "mtd" | "ytd" | "fy", scen: Scenario, model: PnlModel = this.model!): number | null {
+        // 1.9 `model`: the model the node belongs to (a column category's own model for its KPI rows)
+        if (block === "ytd") { return this.ytdDisplay(node, scen, model); }
         if (block !== "mtd") { return displayValue(node, scen); }
         const li = this.mtdIndex();
         const v = li >= 0 ? (node.series[scen]?.[li] ?? null) : null;
@@ -2613,14 +2614,15 @@ export class Visual implements IVisual {
     }
 
     /** Δ = AC − reference over the period-matched YTD window (raw, no invert) */
-    private ytdVariance(node: PnlNode, ref: Scenario): Variance {
+    private ytdVariance(node: PnlNode, ref: Scenario, model: PnlModel = this.model!): Variance {
         // 1.7 stocks: Δ of the stands at the same Stichtag (the last actuals month)
         if (this.stockWin(node)) {
             return varianceOf(this.ytdRawSum(node, "ac"), this.ytdRawSum(node, ref), node.row.varianceInvert);
         }
         // 1.9 a KPI row over the window of a shifted report month (Δ in pp of the window margins)
-        const ka = this.kpiWin(node, "ac");
-        if (ka !== undefined) { return varianceOf(ka, this.kpiWin(node, ref) ?? null, node.row.varianceInvert); }
+        // (`model`: the node's own model — a column category resolves its operands in its category)
+        const ka = this.kpiWin(node, "ac", model);
+        if (ka !== undefined) { return varianceOf(ka, this.kpiWin(node, ref, model) ?? null, node.row.varianceInvert); }
         if (this.ytdFull() || node.row.rowType === "kpi") { return variance(node, ref, "ac"); }
         const a = this.ytdRawSum(node, "ac");
         const r = this.ytdRawSum(node, ref);
@@ -5202,8 +5204,8 @@ export class Visual implements IVisual {
     }
 
     /** variance for a period block: MTD reads the last month *with* AC data */
-    private blockVariance(node: PnlNode, block: "mtd" | "ytd" | "fy", ref: Scenario, minuend: Scenario): Variance {
-        if (block === "ytd" && minuend === "ac") { return this.ytdVariance(node, ref); }
+    private blockVariance(node: PnlNode, block: "mtd" | "ytd" | "fy", ref: Scenario, minuend: Scenario, model: PnlModel = this.model!): Variance {
+        if (block === "ytd" && minuend === "ac") { return this.ytdVariance(node, ref, model); }
         if (block !== "mtd") { return variance(node, ref, minuend); }
         const li = this.mtdIndex();
         if (li < 0) { return { delta: null, deltaPct: null, good: true }; }
@@ -6825,15 +6827,18 @@ export class Visual implements IVisual {
         const w = c.kind === "val" || c.kind === "pct" ? geo.valW : c.kind === "bar" ? geo.barW : geo.pinW;
         const n = this.catNode(c.cat!, node);
         if (!n) { return this.cell(w, c.kind === "val" ? "right" : "left", geo.fs); }
+        // 1.9 a KPI row of a category reads its window in the category's own model (its operands
+        // are the category's rows); value rows keep the reading they had up to 1.8
+        const cm = isRatio ? this.catModels?.[c.cat!]?.model : undefined;
         if (c.kind === "val") {
             const cell = this.cell(geo.valW, "right", geo.fs);
             cell.style.cssText += "font-variant-numeric:tabular-nums;";
             if (isSum) { cell.style.fontWeight = "600"; }
-            const bv = this.blockDisplay(n, c.block ?? "ytd", c.scen!);
+            const bv = this.blockDisplay(n, c.block ?? "ytd", c.scen!, cm);
             cell.textContent = isRatio ? this.kpiText(n, bv, fmt) : fmt.val(bv);
             return cell;
         }
-        const v = this.blockVariance(n, c.block ?? "ytd", c.ref!, c.minuend!);
+        const v = this.blockVariance(n, c.block ?? "ytd", c.ref!, c.minuend!, cm);
         if (isRatio) {
             const cell = this.cell(c.kind === "bar" ? geo.barW : geo.pinW, "center", geo.fs - 1);
             if (c.kind === "bar" && v.delta != null) {
