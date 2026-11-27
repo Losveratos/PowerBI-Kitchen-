@@ -108,6 +108,9 @@ export const UI_EN: Record<string, string> = {
     UI_ComboCaptionStock: "{0} → AC{1} · stands + Δ per month",
     UI_ComboDeltaMag: "Variances magnified ×{0} against the value columns (scaling indicator)",
     UI_AcUnposted: "AC returns 0 instead of blank for {0} ({1} month(s) without postings, forecast present): treated as not posted, the forecast counts there. Better: let the actuals measure return BLANK for months nobody has posted.",
+    // 1.9 the report month named by the fixed text or the role is not on the period axis
+    UI_RmMiss: "Report month \"{0}\" is not on the period axis: the table shows the last month with AC data.",
+    UI_RmEmpty: "The fixed report month is empty: the table shows the last month with AC data.",
     UI_TreeNeedsRows: "The driver tree needs rows to grow from — an account or dimension hierarchy, or a formula / KPI row that references other rows (e.g. [EBIT]/[Net revenue]). Bind the level or account field first; a root row named in the format pane starts the tree at that card instead.",
     UI_BackToCard: "Back to this card",
     UI_TreeHint: "Value driver tree — ▾ opens and closes one node (Shift: whole limb), ⌖ makes a card the root, hovering a card zooms into its IBCS detail view, clicking its chart opens the tile view.",
@@ -418,6 +421,7 @@ export const UI_EN: Record<string, string> = {
     UI_FrComment: "Comment per row → marker ①② on the row and a footnote under the statement.",
     UI_FrColCat: "Repeats the column set per segment or quarter with a total block (classic table).",
     UI_FrFilterInfo: "Text measure with the filter context for the filter footer — the visual cannot see report filters otherwise.",
+    UI_FrReportMonth: "Measure naming the report month, e.g. from a separate month slicer. The period axis keeps every month.",
     UI_FpNotation: "IBCS notation",
     UI_FpAc: "AC · actual: solid fill",
     UI_FpPy: "PY · previous year: gray",

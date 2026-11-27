@@ -69,6 +69,14 @@ const periodSortItems: LocEnumMember[] = [
     { value: "calendar", displayName: "Calendar year", key: "Enum_PeriodSort_Calendar" }
 ];
 
+/** 1.9 columns.reportMonth: which month the month block, the _YTD window and the "_Nov" marker talk about */
+const reportMonthItems: LocEnumMember[] = [
+    { value: "ac", displayName: "Last month with AC data", key: "Enum_ReportMonth_Ac" },
+    { value: "minuend", displayName: "Last month of the analysed scenario", key: "Enum_ReportMonth_Minuend" },
+    { value: "period", displayName: "Last month of the period", key: "Enum_ReportMonth_Period" },
+    { value: "fixed", displayName: "Fixed month (text field)", key: "Enum_ReportMonth_Fixed" }
+];
+
 const colorModeItems: LocEnumMember[] = [
     { value: "teal", displayName: "Teal deviation (color-vision safe)", key: "Enum_ColorMode_Teal" },
     { value: "ibcs", displayName: "IBCS classic green", key: "Enum_ColorMode_Ibcs" }
@@ -387,6 +395,17 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
     periodSort = dropdown("periodSort", "Columns_PeriodSort", "Period sort order",
         "Automatic reads YYYY-MM keys, dates and month names; data order keeps the model's own sequence (fiscal years). Default: Automatic",
         periodSortItems);
+    /**
+     * 1.9 the report month (see reportmonth.ts): the last AC month (default, the
+     * behaviour up to 1.8), the last month of the analysed scenario, the last
+     * month of the period or a fixed month. A bound role reportMonth wins.
+     */
+    reportMonth = dropdown("reportMonth", "Columns_ReportMonth", "Report month",
+        "Month of the month block, end of the _YTD window and of the \"_Nov\" marker (also the reporting date of stocks). Last month with AC data: as before (without AC the last month of the period). Last month of the analysed scenario: FC also counts the AC months (AC&FC), PL its PL months. Last month of the period: follows a slicer on the period. Fixed month: the text field below. A bound report month field wins. Default: last month with AC data",
+        reportMonthItems);
+    reportMonthFixed = textInput("reportMonthFixed", "Columns_ReportMonthFixed", "Fixed report month",
+        "Period key (2026-11), month name (Nov, November) or number 1 to 12. With two years on the axis the later month counts. No match or empty: last month with AC data and a note below the table. Default: empty",
+        "e.g. 2026-11 or Nov");
     pctRevenue = toggle("pctRevenue", "Columns_PctRev", "% of revenue column",
         "Share of every row in the revenue base row, next to AC. Default: on", true);
     revenueBase = textInput("revenueBase", "Columns_RevBase", "Revenue base row (id or name)",
@@ -507,7 +526,7 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
         description: "Classic table, bars and waterfall",
         descriptionKey: "Desc_Columns_GroupGeneral",
         slices: [this.preset, this.colAc, this.colPy, this.colPl, this.colFc, this.colDelta,
-            this.reference, this.barOverlap, this.barTriangles, this.periodSort, this.pctRevenue, this.revenueBase,
+            this.reference, this.barOverlap, this.barTriangles, this.periodSort, this.reportMonth, this.reportMonthFixed, this.pctRevenue, this.revenueBase,
             this.hideZeroRows, this.fitWidth, this.exportExpandAll, this.highlight, this.highlightStyle, this.materialityAbs, this.materialityPct]
     });
 
@@ -960,6 +979,9 @@ export function applyPaneGates(m: VisualFormattingSettingsModel, ctx: PaneContex
     c.revenueBase.visible = c.pctRevenue.value || c.pctOfRevenue.value;
     const fy = has == null || has.fy !== false;
     c.periodSort.visible = period;
+    // 1.9 the report month needs the period field; its text field belongs to the mode "fixed"
+    c.reportMonth.visible = period;
+    c.reportMonthFixed.visible = period && String(c.reportMonth.value?.value ?? "ac") === "fixed";
     // the own-selection switches only matter for the preset that reads them
     const custom = String(c.preset.value?.value ?? "full") === "custom";
     for (const s of [c.colAc, c.colPy, c.colPl, c.colFc, c.colDelta]) { s.visible = custom; }

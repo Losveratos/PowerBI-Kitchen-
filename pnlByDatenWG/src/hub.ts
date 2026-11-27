@@ -209,6 +209,7 @@ export const FIELD_GROUPS: FieldGroup[] = [
         fr("comment", "Role_Comment", "UI_FrComment"),
         fr("colCategory", "Role_ColCategory", "UI_FrColCat"),
         fr("filterInfo", "Role_FilterInfo", "UI_FrFilterInfo"),
+        fr("reportMonth", "Role_ReportMonth", "UI_FrReportMonth"),
     ] },
 ];
 

@@ -147,6 +147,15 @@
             "descriptionKey": "RoleDesc_FilterInfo"
         },
         {
+            "name": "reportMonth",
+            "displayName": "Report month",
+            "displayNameKey": "Role_ReportMonth",
+            "kind": "Measure",
+            "requiredTypes": [ { "text": true }, { "numeric": true }, { "integer": true }, { "dateTime": true } ],
+            "description": "Measure (text, number or date) naming the report month, e.g. SELECTEDVALUE of a separate month table. Wins over the format pane setting; the period axis keeps every month.",
+            "descriptionKey": "RoleDesc_ReportMonth"
+        },
+        {
             "name": "fcFy",
             "displayName": "FC Full Year (outlook)",
             "displayNameKey": "Role_FCFY",
@@ -225,6 +234,9 @@
                         "max": 1
                     },
                     "filterInfo": {
+                        "max": 1
+                    },
+                    "reportMonth": {
                         "max": 1
                     }
                 }
@@ -339,6 +351,11 @@
                         {
                             "bind": {
                                 "to": "filterInfo"
+                            }
+                        },
+                        {
+                            "bind": {
+                                "to": "reportMonth"
                             }
                         }
                     ]
@@ -565,6 +582,33 @@
                                 "displayName": "Kalenderjahr"
                             }
                         ]
+                    }
+                },
+                "reportMonth": {
+                    "type": {
+                        "enumeration": [
+                            {
+                                "value": "ac",
+                                "displayName": "Letzter Monat mit AC-Daten"
+                            },
+                            {
+                                "value": "minuend",
+                                "displayName": "Letzter Monat des analysierten Szenarios"
+                            },
+                            {
+                                "value": "period",
+                                "displayName": "Letzter Monat der Periode"
+                            },
+                            {
+                                "value": "fixed",
+                                "displayName": "Fester Monat (Textfeld)"
+                            }
+                        ]
+                    }
+                },
+                "reportMonthFixed": {
+                    "type": {
+                        "text": true
                     }
                 },
                 "pctRevenue": {

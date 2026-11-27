@@ -45,6 +45,8 @@ import {
     MegaBlock, MegaDelta, MegaRef, MegaRow, MegaScen, MegaToggles, MegaLayout, MegaPaintOpts, MegaPainted,
 } from "./megatable";
 import { cascade, CascadeNode } from "./waterfall";
+import { reportMonthMode, ReportMonthMode, lastMonthWith, reportMonthToken, resolveMonthIndex, reportMonthPick,
+    reportMonthIndex, ReportMonthScen } from "./reportmonth";
 import { buildDemoRows } from "./demo";
 import { buildStockDemoRows } from "./demo-stock";
 import { buildRoiDemoRows } from "./demo-roi";
@@ -810,9 +812,17 @@ export class Visual implements IVisual {
     private tbOpen: boolean | null = null;
     /** pager refresh of the tile-view neighbour columns (rebuilt every render) */
     private pagerSync: (() => void)[] = [];
-    /** memoized "last month with AC data" over the whole model (see mtdIndex) */
+    /** memoized report month (see mtdIndex): per model version and per render (1.9: it follows settings + role) */
     private mtdCache = -2;
     private mtdCacheVer = -1;
+    private mtdCacheSeq = -1;
+    /** 1.9 render counter: the report month is decided once per render */
+    private renderSeq = 0;
+    /** 1.9 last month with AC / FC / PL data, per model version (see reportmonth.lastMonthWith) */
+    private rmLast: Record<ReportMonthScen, number> | null = null;
+    private rmLastVer = -1;
+    /** 1.9 value of the bound reportMonth role (first non-empty), null = unbound or empty */
+    private rmRole: string | null = null;
     /** 1.7 memoized "the model carries stocks" (see stockModel) */
     private stockMemo = false;
     private stockVer = -1;
@@ -1033,6 +1043,7 @@ export class Visual implements IVisual {
             }
             this.trackSegments(dataView, options.operationKind);
             this.filterInfo = this.readFilterInfo(dataView);
+            this.rmRole = this.readReportMonthRole(dataView);
 
             // parse + build only when the data actually changed — toolbar clicks
             // and resizes reuse the model (rerender() never enters this path)
@@ -1122,6 +1133,12 @@ export class Visual implements IVisual {
             const span = a.length === 1 ? this.monthLabel(a[0])
                 : `${this.monthLabel(a[0])}–${this.monthLabel(a[a.length - 1])}`;
             this.statusWarnings.push(this.tr("UI_AcUnposted", span, a.length));
+        }
+        // 1.9 a fixed report month or a role value that names no month of the period: the
+        // table falls back to the last AC month and says so (readers too: it explains the month shown)
+        const rm = this.rmFixed();
+        if (rm.miss) {
+            this.statusWarnings.push(rm.token == null ? this.tr("UI_RmEmpty") : this.tr("UI_RmMiss", rm.token));
         }
     }
 
@@ -2428,19 +2445,54 @@ export class Visual implements IVisual {
         const model = this.hlFull ?? this.model!;
         const n = model.months.length;
         if (n === 0) { return -1; }
-        if (this.mtdCacheVer === this.modelVer && this.mtdCache >= -1) { return this.mtdCache; }
-        let idx = -1;
-        for (const node of model.byId.values()) {
-            const arr = node.series.ac;
-            if (!arr) { continue; }
-            for (let i = n - 1; i > idx; i--) {
-                if (arr[i] != null) { idx = i; break; }
-            }
-            if (idx === n - 1) { break; }
+        // 1.9 the report month follows the settings, the role value and the analysed
+        // scenario as well: decided once per render (and per model version)
+        if (this.mtdCacheVer === this.modelVer && this.mtdCacheSeq === this.renderSeq && this.mtdCache >= -1) { return this.mtdCache; }
+        if (this.rmLast == null || this.rmLastVer !== this.modelVer) {
+            this.rmLast = { ac: lastMonthWith(model, "ac"), fc: lastMonthWith(model, "fc"), pl: lastMonthWith(model, "pl") };
+            this.rmLastVer = this.modelVer;
         }
-        this.mtdCache = idx < 0 ? n - 1 : idx;
+        const mode = this.rmMode();
+        // the classic views analyse AC; the mega table its minuend (pane + reader's scenario view)
+        const min = mode === "minuend" && this.megaInView() ? this.megaToggles().min : "AC";
+        const fx = this.rmFixed(model.months);
+        this.mtdCache = reportMonthIndex({
+            n, mode, minuend: min === "FC" ? "fc" : min === "PL" ? "pl" : "ac", last: this.rmLast,
+            fixed: fx.source == null ? null : fx.idx,
+        });
         this.mtdCacheVer = this.modelVer;
+        this.mtdCacheSeq = this.renderSeq;
         return this.mtdCache;
+    }
+
+    /** 1.9 columns.reportMonth (ac · minuend · period · fixed) */
+    private rmMode(): ReportMonthMode {
+        return reportMonthMode(this.settings?.columnsCard.reportMonth.value?.value);
+    }
+
+    /**
+     * 1.9 the month named by the role reportMonth (wins when it carries a value) or, in
+     * mode fixed, by columns.reportMonthFixed: its index on the period axis (-1 = none),
+     * `miss` when it names no month (or the fixed text is empty) — the table then reads
+     * the last AC month and the warnings say so. Without a period axis nothing applies.
+     */
+    private rmFixed(months: string[] = this.model?.months ?? []): { source: "role" | "fixed" | null; token: string | null; idx: number; miss: boolean } {
+        const pick = reportMonthPick(this.rmMode(), this.settings?.columnsCard.reportMonthFixed.value, this.rmRole);
+        if (pick.source == null || months.length === 0) { return { source: null, token: null, idx: -1, miss: false }; }
+        const idx = pick.token == null ? -1
+            : resolveMonthIndex(months, pick.token, k => [this.monthLabel(k), this.megaMonthName(k)]);
+        return { source: pick.source, token: pick.token, idx, miss: idx < 0 };
+    }
+
+    /** 1.9 first non-empty value of the bound reportMonth measure (text, number or date) */
+    private readReportMonthRole(dataView: DataView): string | null {
+        const col = (dataView.categorical?.values ?? []).find(v => v.source.roles && v.source.roles["reportMonth"]);
+        if (!col) { return null; }
+        for (const v of col.values) {
+            const t = reportMonthToken(v);
+            if (t != null) { return t; }
+        }
+        return null;
     }
 
     /** block-aware displayed value: MTD reads the last month *with* AC data */
@@ -4327,6 +4379,8 @@ export class Visual implements IVisual {
         const ui = this.ui!;
         const k: (string | number | boolean)[] = [this.modelVer, this.view(), ui.preset, ui.ref,
             ui.blocks.mtd, ui.blocks.ytd, ui.blocks.fy];
+        // 1.9 the month and YTD Δ read the report month, which no longer follows the model alone
+        k.push(this.mtdIndex());
         // 1.2: the own selection and the column categories change the Δ columns too
         if (ui.preset === "custom") { k.push(JSON.stringify(ui.vals)); }
         if (this.catInView()) { k.push("cat"); }
@@ -4395,6 +4449,8 @@ export class Visual implements IVisual {
     }
 
     private renderView(): void {
+        // 1.9 every render decides the report month afresh (settings, role, scenario view)
+        this.renderSeq++;
         if (!this.model || !this.ui) { return; }
         // 1.7 cross-highlight: the Sankey reads the marked part in the whole, every other view the filter model
         if (!this.hlSelect()) { this.renderEmpty(); return; }
@@ -7021,8 +7077,10 @@ export class Visual implements IVisual {
         axis.setAttribute("y1", "0"); axis.setAttribute("y2", String(h));
         axis.setAttribute("stroke", C.ac); axis.setAttribute("stroke-width", "1");
         svg.appendChild(axis);
-        // label: display value, outside — right of segment for growth, left for decrease
-        const li = this.model!.months.length - 1;
+        // label: display value, outside — right of segment for growth, left for decrease.
+        // 1.9 a chosen report month labels the bar's own month (the segment reads mtdIndex);
+        // the default keeps the label of the last period month exactly as up to 1.8
+        const li = this.rmMode() === "ac" && this.rmRole == null ? this.model!.months.length - 1 : this.mtdIndex();
         // 1.7 a model with stocks labels the value of the bar's own window
         const rawV = this.stockModel() && block !== "fy"
             ? (block === "mtd" ? (node.series[scen]?.[this.mtdIndex()] ?? null) : this.ytdRawSum(node, scen))
