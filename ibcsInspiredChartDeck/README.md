@@ -14,7 +14,7 @@ in **einem** Visual löst:
 > DAX-Fallen, komplette Property-Referenz fürs PBIR-Authoring (inkl.
 > persistierter Zustände), Modus-Matrix und bekannte Stolperfallen.
 
-## Stand 1.58.0.0 (25.11.2026)
+## Stand 1.59.0.0 (27.11.2026)
 
 - **25 Vorlagen C01 bis C25** (ohne C11) im Start-Hub, nach Zweck gruppiert. Damit lassen sich alle 62
   Referenzblätter der IBCS-Vorlagen nachbauen; Abweichungen vom Blatt stehen in der Doku.
@@ -31,9 +31,12 @@ in **einem** Visual löst:
   (`scatterTypeTitle`, `scatterScenarioTag`, `panelTypeTitles`), gerundete Null `labels.roundedZero` (alle
   Vorlagen ohne Vorzeichen), KPI-Karten mit festem Δ-Block, „PY n.a.“, „+n Δ“ und eigenem Platz für Sortier-
   und Ausnahmeknopf. Ändert das Bild bestehender Berichte (Notationskorrekturen, siehe CHANGELOG).
+- **Neu in 1.59** (Ellipse an Einzelelementen): „Ellipse um“ (`chart.highlightTarget`: alle Zahlen, Wert, Δ oder
+  Δ %) und Adressen in „Kategorien hervorheben“: `Dez@Software` (Stapelsegment), `Süd|Jun` (eine Kachel), `Σ`
+  (Jahressäule, Σ-Zeile, Netto der Brücke), `Strahl:0,70` (Quotenstrahl). C14 bis C16 umkreisen ΔPL, ΔPL % bzw. AC.
 - **21 Feldrollen**, 14 Chart-Modi, vier Sprachen (de · en · es · ja).
 - Vollständige Liste: [CHANGELOG.md](CHANGELOG.md), Property-Namen: [AGENT-GUIDE.md](AGENT-GUIDE.md)
-  („Neu in 1.56“ bis „Neu in 1.58“), Bedienung: [Doku](../chartkitchen-doku.html).
+  („Neu in 1.56“ bis „Neu in 1.59“), Bedienung: [Doku](../chartkitchen-doku.html).
 
 ## Features
 
@@ -204,7 +207,7 @@ in **einem** Visual löst:
 
 ## Installation in Power BI
 
-1. Fertiges Paket: [`dist/`](dist/) (`chartKitchenByDatenWG….pbiviz`, derzeit 1.58.0.0) oder der stabile Download
+1. Fertiges Paket: [`dist/`](dist/) (`chartKitchenByDatenWG….pbiviz`, derzeit 1.59.0.0) oder der stabile Download
    [`chartkitchen-byDatenWG-latest.pbiviz`](../downloads/chartkitchen-byDatenWG-latest.pbiviz)
 2. In Power BI Desktop: **Visualisierungen → ⋯ → Visual aus Datei importieren**
    und die `.pbiviz`-Datei auswählen.

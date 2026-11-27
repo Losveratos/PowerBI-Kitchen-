@@ -1,6 +1,6 @@
 # Changelog · ChartKitchen byDatenWG
 
-## 1.59.0.0 (Entwurf, noch nicht released: Ellipse an Einzelelementen)
+## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 
 - **Neue Einstellung „Ellipse um“ (`chart.highlightTarget`).** Mit dem Stil Ellipse lässt sich wählen, welche Zahl
   einer hervorgehobenen Kategorie umkreist wird: alle Zahlen (Standard, wie bisher), nur der Wert, nur die Abweichung Δ
