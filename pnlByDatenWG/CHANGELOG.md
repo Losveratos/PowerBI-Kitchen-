@@ -1,5 +1,47 @@
 # Changelog — P&L Statement byDatenWG
 
+## 1.9.0.0 (2026-11-27): wählbarer Berichtsmonat
+
+Die Blätter T01D, T02E und T02F zeigen „November FC“, obwohl das Ist nur bis August reicht. Bis 1.8.5
+hing der Berichtsmonat (Monatsblock, Ende des _YTD-Fensters, Kopfmarke „_Nov“, Stichtag der Bestände,
+Kreuzhervorhebung) immer am letzten Monat mit AC-Daten; der FC-Monatsblock stand dann auf August.
+
+- **Neue Eigenschaft `columns.reportMonth`** (Karte Spalten & Mega-Table, Gruppe Tabelle nach der
+  Perioden-Sortierung, sichtbar mit gebundener Periode): `ac` letzter Monat mit AC-Daten (Standard, wie
+  bisher), `minuend` letzter Monat des analysierten Szenarios (FC zählt die AC-Monate mit, AC&FC; PL die
+  PL-Monate; die klassischen Ansichten analysieren AC), `period` letzter Monat der Periode (gedacht für
+  eine per Slicer gekürzte Periode), `fixed` mit dem Textfeld **`columns.reportMonthFixed`**
+  (Periodenschlüssel `2026-11`, Monatsname auch in der Berichtssprache, Nummer 1 bis 12; bei zwei Jahren
+  der spätere Monat).
+- **Neue Daten-Rolle „Berichtsmonat“ (`reportMonth`)**: Measure mit Text oder Zahl (`2026-11`, `Nov`, `11`, `202611`; ein Datum als Text oder Zahl liefern),
+  etwa `SELECTEDVALUE` einer eigenen, nicht verbundenen Monatstabelle. Gebunden und nicht leer gewinnt sie
+  vor der Eigenschaft; die Periodenachse behält alle Monate (FY-Blöcke, 12G). Ein Slicer-Wechsel baut das
+  Modell nicht neu auf und lässt die Auswahl stehen.
+- **Kein Treffer oder leerer fester Monat:** der Standard-Berichtsmonat und ein Hinweis in den Fußnoten
+  (`UI_RmMiss`, `UI_RmEmpty`).
+- **Nur der Monat wandert** (Wertebildung unverändert): Monatsblock = Wert des Szenarios im Berichtsmonat,
+  _YTD = Januar bis Berichtsmonat je Szenario. Weicht der Berichtsmonat vom Standard ab, lesen auch Balken,
+  Wasserfall-YTD, Baum (Mini-Brücke, Karten, Kachel-Raster), % vom Umsatz und die KPI-Zeilen dasselbe
+  Fenster (Marge aus den Fensterwerten, `engine.windowValue(…, kpiWindow)`; in Spalten-Kategorien im
+  Modell der jeweiligen Kategorie). FY-Block und FY-Logik der
+  Engine bleiben unverändert. Ein FC-Measure, das selbst AC&FC liefert, ergibt das Blatt.
+- **Templates:** T01D, T02E, T02F, T03B, T04D und T04E schreiben beim (Neu-)Anwenden
+  `reportMonth = minuend`, alle anderen Templates `ac`, „off“ lässt die Eigenschaft stehen. Ein geänderter,
+  gespeicherter Wert bietet „↺ Zum Template zurück“ an.
+- **Wirkung auf bestehende Berichte: keine.** Ohne Eigenschaft und Rolle gilt `ac`, Berichte rendern wie
+  1.8.5 (DOM-Vergleich aller Bestands-Stufen gegen 1.8.5). Berichte mit schon angewendetem FC-Template
+  bleiben beim Standard, bis das Template neu angewendet oder die Eigenschaft gesetzt wird; es gibt keine
+  Migration. Die Zahl am Wasserfall-Balken im Monatsblock liest unter dem Standard weiter den letzten
+  Periodenmonat (Backlog).
+- **Hinweis für PBIR und dwg:** beim Vorkonfigurieren `template` und `templateApplied` immer zusammen
+  schreiben, bei den FC-Templates zusätzlich `reportMonth: 'minuend'`. Ohne `templateApplied` wendet das
+  Visual das Template beim ersten Rendern an und überschreibt die geschriebenen Schalter.
+- **Tests:** `test/engine-test.js` (Index je Modus, Monatsauflösung, Rolle vor Eigenschaft, KPI-Fenster),
+  `test/hub-test.js` und `test/hub-interact.js` (Template-Schalter), Mega-Shot-Stufen m87 bis m100 und
+  p31 bis p35 (T01D, T02E, T02F je mit und ohne AC-Daten, Berichtsmonat vor dem letzten Ist in Tabelle,
+  Mega-Tabelle, Balken, Wasserfall, Baum und mit Spalten-Kategorie) sowie Interaktion (Rollenwechsel, Leser-Szenario,
+  „↺ Zum Template zurück“, Rolle ohne Treffer).
+
 ## 1.8.5.0 (2026-11-27): fixierter Spaltenkopf bei breiter Tabelle
 
 - **Der fixierte Spaltenkopf der klassischen Tabelle steht wieder über seinen Spalten**

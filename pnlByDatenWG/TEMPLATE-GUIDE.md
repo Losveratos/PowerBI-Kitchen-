@@ -1,6 +1,6 @@
 # IBCS-Templates mit „P&L Statement byDatenWG" nachstellen · Kurzanleitung
 
-Stand: **Visual 1.8.5.0** (27.11.2026), dazu die Bestands-Templates T05A/T05B
+Stand: **Visual 1.9.0.0** (27.11.2026), dazu die Bestands-Templates T05A/T05B
 (1.7, in Arbeit). Für die lokale Arbeit in Power BI Desktop —
 alles Nötige, um die offiziellen IBCS-Templates (T01A–T04E, 12A, 12G, 12H)
 nachzubauen, plus Bilanz (T05A) und Cashflow-Brücke (T05B). Referenzbilder liegen in `prototype/refs/`, der interaktive
@@ -199,7 +199,8 @@ Berichtsmonat =
 - Die Tabelle `Berichtsmonat Auswahl` hat **keine Beziehung** zum Modell; Slicer auf
   `'Berichtsmonat Auswahl'[Monat]` (Einfachauswahl). Statt `DATATABLE` geht jede
   berechnete Tabelle mit denselben Schlüsseln wie die Periode, z. B. `2026-11`.
-  Monatsnamen (`Nov`), Nummern (`11`, `202611`) und Datumswerte versteht das Visual auch.
+  Monatsnamen (`Nov`) und Nummern (`11`, `202611`) versteht das Visual auch; ein
+  Datum als Text oder Zahl liefern (`FORMAT ( …, "yyyy-MM" )`), die Rolle nimmt keine Datums-Measures an.
 - Der Wächter `NOT ISEMPTY ( 'Fakten' )` ist Pflicht: Ein Measure, das für jede
   Kombination aus Konto und Periode einen Wert liefert, holt sonst Geisterzeilen und
   Perioden ohne Daten in die Tabelle (dieselbe Regel wie bei Filter-Info).
