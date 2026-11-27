@@ -11637,12 +11637,17 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
       `c1129: Jahres-Δ % ${pct.toFixed(1)} (${rg.map(x => x.txt).join()})`);
     addStage("c1129b", "CK159 · C05 · „Σ“ mit highlightTarget=delta: das Netto-Callout", 1120, 620);
     const r2 = runCap("c1129b", c05Dv({ highlight: "Σ", highlightStyle: "ellipse", highlightTarget: "delta" }), 1120, 620);
-    const rg2 = ringed("c1129b");
-    check(rg2.length === 1 && roles(r2, rg2[0].t).join() === "delta" && /^[−+]\d/.test(rg2[0].txt)
-      && rg2[0].t.previousElementSibling && rg2[0].t.previousElementSibling.hasAttribute("rx"), `c1129b: Netto-Callout ${rg2.map(x => x.txt).join()}`);
+    // the net callout stands in a pill: the ellipse rings the pill with a visible gap (review)
+    const e2 = ells("c1129b"), pill = eQ("c1129b", "rect[rx]").find(x => x.nextElementSibling && /^[−+]\d/.test(x.nextElementSibling.textContent));
+    const pb = pill ? pill.getBBox() : null;
+    check(e2.length === 1 && pb && e2[0].getAttribute("data-target") === "delta"
+      && Math.abs(+e2[0].getAttribute("cx") - (pb.x + pb.width / 2)) < 0.05 && Math.abs(+e2[0].getAttribute("cy") - (pb.y + pb.height / 2)) < 0.05
+      && +e2[0].getAttribute("rx") >= pb.width / 2 + 4 && +e2[0].getAttribute("ry") >= pb.height / 2 + 4
+      && roles(r2, pill.nextElementSibling).join() === "delta",
+      `c1129b: Netto-Callout ${pill && pill.nextElementSibling.textContent}, Ellipse ${e2.map(e => (+e.getAttribute("rx")).toFixed(1) + "×" + (+e.getAttribute("ry")).toFixed(1)).join()} um Pille ${pb && pb.width.toFixed(1)}×${pb && pb.height.toFixed(1)}`);
     addStage("c1129c", "CK159 · C05 · „Σ“ mit „Alle Zahlen“: Jahressumme, Netto und Jahrespin", 1120, 620);
     runCap("c1129c", c05Dv({ highlight: "Σ", highlightStyle: "ellipse" }), 1120, 620);
-    check(ringed("c1129c").length === 3 && ringed("c1129c").every(x => x.t), `c1129c: drei Ellipsen (${ringed("c1129c").map(x => x.txt).join(", ")})`);
+    check(ells("c1129c").length === 3 && ringed("c1129c").filter(x => x.t).length === 2, `c1129c: drei Ellipsen, zwei direkt um Zahlen, eine um die Pille (${ringed("c1129c").map(x => x.txt).join(", ")})`);
     addStage("c1129d", "CK159 · C05 · Monat Jul mit highlightTarget=deltaPct: der Monatspin steht außerhalb der Gruppe und wird umkreist", 1120, 620);
     const r4 = runCap("c1129d", c05Dv({ highlight: "Jul", highlightStyle: "ellipse", highlightTarget: "deltaPct" }), 1120, 620);
     const rg4 = ringed("c1129d");
@@ -11696,9 +11701,14 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     const r = runCap("c1132", pathDv(p07E, { highlight: "Strahl:0,70", highlightStyle: "ellipse" }, rays), 1280, 720);
     runCap("c1132b", pathDv(p07E, { highlight: "ray:0.70", highlightStyle: "ellipse" }, rays), 1280, 720);
     runCap("c1132c", pathDv(p07E, { highlight: "Strahl:0,7", highlightStyle: "ellipse", highlightTarget: "delta" }, rays), 1280, 720);
-    const rg = ringed("c1132");
-    check(rg.length === 1 && rg[0].addr === "ray" && rg[0].t && rg[0].t.getAttribute("data-k") === "0.7" && roles(r, rg[0].t).join() === "value",
-      `c1132: Strahl 0,7 (${rg.map(x => x.txt + " k=" + (x.t && x.t.getAttribute("data-k"))).join()})`);
+    // the label of ray 0,7 ends at the right edge: the ellipse is shifted inward (review), it
+    // still covers the label and stays inside the 1280 px of the visual
+    const es = ells("c1132"), lb = eQ("c1132", '[data-icd="scatter-ray-label"][data-k="0.7"]')[0];
+    const bb = lb ? lb.getBBox() : null, e0 = es[0];
+    const ex = e => +e0.getAttribute(e);
+    check(es.length === 1 && bb && e0.getAttribute("data-addr") === "ray" && roles(r, lb).join() === "value"
+      && Math.abs(ex("cy") - (bb.y + bb.height / 2)) < 0.05 && ex("cx") - ex("rx") <= bb.x && ex("cx") + ex("rx") >= bb.x + bb.width
+      && ex("cx") + ex("rx") <= 1279 + 1e-6, `c1132: Strahl 0,7 (${es.length}, rechts ${e0 ? (ex("cx") + ex("rx")).toFixed(1) : "-"})`);
     check(eSvg("c1132") === eSvg("c1132b"), "c1132b: „ray:0.70“ zeichnet wie „Strahl:0,70“");
     check(ells("c1132c").length === 0, "c1132c: keine Ellipse");
   }
@@ -11714,9 +11724,12 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     const ref = new Set(all.map(key));
     const per = all.length / 4;
     // tile order Nord, Süd, West, Ost in a 2 × 2 grid: Süd is top right
-    const svgW = document.querySelector("#c1133 svg").getBoundingClientRect().width;
-    check(a.length === per && per > 0 && a.every(e => ref.has(key(e)) && e.getAttribute("data-addr") === "tile" && e.getAttribute("data-target") === "all"
-      && +e.getAttribute("cx") > svgW / 2), `c1133: ${a.length} von ${all.length} Ellipsen, alle in der Kachel Süd`);
+    // review: the tile is told by the ringed value (AC of Süd in Jun), not by the half of the visual
+    const sudJun = String(smAc[smMult.indexOf("Süd") + months.indexOf("Jun")]);
+    const rg = ringed("c1133");
+    check(a.length === per && per > 0 && a.every(e => ref.has(key(e)) && e.getAttribute("data-addr") === "tile" && e.getAttribute("data-target") === "all")
+      && rg.some(x => x.txt === sudJun),
+      `c1133: ${a.length} von ${all.length} Ellipsen, darunter AC Süd Jun ${sudJun} (${rg.map(x => x.txt).join(", ")})`);
     addStage("c1133b", "CK159 · Small Multiples mit Σ-Kachel · „Σ Total|Jun“: nur in der Gesamt-Kachel", 960, 560);
     runCap("c1133b", smDv({ highlight: "Σ Total|Jun", highlightStyle: "ellipse", multiplesTotal: true }), 960, 560);
     const b = ells("c1133b");
@@ -11886,6 +11899,153 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     const svgW = document.querySelector("#c1145c svg").getBoundingClientRect().width;
     check(c.length === 1 && c[0].getAttribute("data-addr") === "tile" && +c[0].getAttribute("cx") > svgW / 2,
       `c1145c: eine Ellipse in der Kachel Süd (${c.length})`);
+  }
+  // ======================================================================
+  // Nacharbeit nach dem Review (W1 bis W3, Kleinteile)
+  // ======================================================================
+  // ---- c1146 · W1: a segment address with an unknown series (or without segments) does
+  // nothing: no band, no bold category, no ellipse anywhere
+  {
+    const twin = (id, title, w, h, dvA, dvB) => {
+      addStage(id, title, w, h); addStage(id + "r", "CK159 · Referenz ohne Hervorhebung", w, h);
+      runCap(id, dvA, w, h); runCap(id + "r", dvB, w, h);
+      return eSvg(id) === eSvg(id + "r") && ells(id).length === 0;
+    };
+    const colDv = hl => dataView(months, [col("actual", ac, "#,0 €"), col("previousYear", py, "#,0 €")], { chart: Object.assign({}, hl) });
+    check(twin("c1146", "CK159 · W1 · Säulen „Jul@Foo“ im Stil band: ohne Wirkung (1.58: kein Band)", 960, 420,
+      colDv({ highlight: "Jul@Foo" }), colDv({})), "c1146: Jul@Foo ohne Serie wirkungslos");
+    check(twin("c1146b", "CK159 · W1 · Tabelle „California@Foo“ im Stil band: ohne Wirkung", 1280, 620,
+      usDv({ chart: { orientation: "table", highlight: "California@Foo" } }), usDv({ chart: { orientation: "table" } })), "c1146b: California@Foo wirkungslos");
+    check(twin("c1146c", "CK159 · W1 · Stapel „Dez@Nope“ im Stil band: kein Band", 960, 460,
+      segDv({ highlight: "Dez@Nope" }), segDv({})), "c1146c: Dez@Nope im Stil band wirkungslos");
+    check(twin("c1146d", "CK159 · W1 · Stapel „Dez@Nope“ im Stil Ellipse: Kategorie nicht fett, keine Ellipse", 960, 460,
+      segDv({ highlight: "Dez@Nope", highlightStyle: "ellipse" }), segDv({ highlightStyle: "ellipse" })), "c1146d: Dez@Nope mit Ellipse wirkungslos");
+    check(twin("c1146e", "CK159 · W1 · Stapel „Dez@Software“ im Stil Ellipse: Kategorie nicht fett (nur das Segment)", 960, 460,
+      segDv({ highlight: "Dez@Software", highlightStyle: "ellipse", highlightTarget: "delta" }), segDv({ highlightStyle: "ellipse", highlightTarget: "delta" })),
+      "c1146e: gültige Segment-Adresse ohne Ziel (delta) zeichnet nichts, kein Fettdruck");
+    const areaDv2 = chart => segDv(Object.assign({ stackShape: "area" }, chart));
+    check(twin("c1146f", "CK159 · W1 · Fläche „Dez@Software“: kein Segmentziel in der Fläche, keine Ellipse", 960, 460,
+      areaDv2({ highlight: "Dez@Software", highlightStyle: "ellipse" }), areaDv2({ highlightStyle: "ellipse" })), "c1146f: Fläche ohne Ellipse");
+    check(twin("c1146g", "CK159 · W1 · Fläche „Dez@Nope“: keine Ellipse", 960, 460,
+      areaDv2({ highlight: "Dez@Nope", highlightStyle: "ellipse" }), areaDv2({ highlightStyle: "ellipse" })), "c1146g: Fläche ohne Ellipse");
+    check(twin("c1146h", "CK159 · W1 · kumulierte Linie „Aug@Foo“ mit delta: kein Abstandsmarker umkreist", 1280, 640,
+      b7Dv({ highlight: "Aug@Foo", highlightStyle: "ellipse", highlightTarget: "delta" }), b7Dv({ highlightStyle: "ellipse", highlightTarget: "delta" })),
+      "c1146h: Aug@Foo wirkungslos");
+    check(twin("c1146i", "CK159 · W1 · Differenzmarker „2026@Foo“ mit deltaPct: keine Ellipse", 960, 460,
+      yDv({ highlight: "2026@Foo", highlightStyle: "ellipse", highlightTarget: "deltaPct" }), yDv({ highlightStyle: "ellipse", highlightTarget: "deltaPct" })),
+      "c1146i: 2026@Foo wirkungslos");
+    // band style with a valid address keeps the band of its category (c1139) — and a valid
+    // address in the ellipse style rings the segment only, the category label stays regular
+    addStage("c1146k", "CK159 · W1 · „Dez@Software“ im Stil Ellipse: Kategoriename Dez nicht fett", 960, 460);
+    runCap("c1146k", segDv({ highlight: "Dez@Software", highlightStyle: "ellipse" }), 960, 460);
+    const dz = eQ("c1146k", "text").filter(t => t.textContent === "Dez");
+    check(dz.length === 1 && dz[0].getAttribute("font-weight") !== "600" && ells("c1146k").length === 1, `c1146k: Dez normal, eine Ellipse (${dz.map(t => t.getAttribute("font-weight"))})`);
+  }
+  // ---- c1147 · W1 Bestand & Fluss: a segment address rings nothing
+  {
+    const per = ["P1", "P2", "P3", "P4", "P5", "P6"];
+    const sfM = chart => {
+      const C = [], S = [], T = [], V = [];
+      let st = 500;
+      per.forEach((p, i) => {
+        const inf = 80 + 10 * i, outf = -(60 + 15 * (i % 3));
+        st += inf + outf;
+        for (const [sn, t, v] of [["Bestand", "stock", st], ["Zugang", "inflow", inf], ["Abgang", "outflow", outf]]) { C.push(p); S.push(sn); T.push(t); V.push(v); }
+      });
+      return { metadata: { columns: [], objects: { chart: Object.assign({ orientation: "stockflow", highlightStyle: "ellipse" }, chart) } },
+        categorical: { categories: [{ source: { displayName: "Periode", roles: { category: true } }, values: C },
+          { source: { displayName: "Art", roles: { series: true } }, values: S },
+          { source: { displayName: "Typ", roles: { rowType: true } }, values: T }], values: [col("actual", V, "#,0")] } };
+    };
+    for (const [id, hl] of [["c1147", "P4@Zugang"], ["c1147b", "P4@Nope"]]) {
+      addStage(id, `CK159 · W1 · Bestand & Fluss „${hl}“: keine Ellipse um die Bestandszahl`, 960, 460);
+      runCap(id, sfM({ highlight: hl }), 960, 460);
+    }
+    addStage("c1147r", "CK159 · Referenz ohne Hervorhebung", 960, 460);
+    runCap("c1147r", sfM({}), 960, 460);
+    check(ells("c1147").length === 0 && ells("c1147b").length === 0 && eSvg("c1147") === eSvg("c1147r") && eSvg("c1147b") === eSvg("c1147r"),
+      "c1147: P4@Zugang und P4@Nope wirkungslos");
+  }
+  // ---- c1148 · W2: a scatter path without the series field (one unnamed unit) needs a highlight
+  {
+    const oneDv = chart => {
+      const C = yrs9, X = p07D.Trucks.map(v => v[0]), Y = p07D.Trucks.map(v => v[1]);
+      return { metadata: { columns: [], objects: { chart: Object.assign({ orientation: "scatter", scatterPath: "line", scatterPathDelta: true,
+        scatterQuadrant: "off", scatterTrend: "off", highlightStyle: "ellipse", highlightTarget: "delta" }, chart) } },
+        categorical: { categories: [{ source: { displayName: "Jahr", roles: { category: true } }, values: C }],
+          values: [col("actual", Y, "#,0.0", null, "Net sales"), col("xValue", X, "#,0", null, "Sales reps")] } };
+    };
+    addStage("c1148", "CK159 · W2 · Scatter-Pfad ohne Serienfeld, leere Hervorhebung, Ziel delta: keine Ellipse", 960, 520);
+    runCap("c1148", oneDv({}), 960, 520);
+    addStage("c1148b", "CK159 · W2 · derselbe Pfad mit „2025“ hervorgehoben: Ellipse um Δ Y", 960, 520);
+    runCap("c1148b", oneDv({ highlight: "2025" }), 960, 520);
+    const dy = eQ("c1148", '[data-icd="scatter-path-delta"][data-axis="y"]');
+    check(dy.length === 1 && ells("c1148").length === 0, `c1148: Δ Y gezeichnet (${dy.length}), keine Ellipse (${ells("c1148").length})`);
+    const gy = eQ("c1148b", '[data-icd="scatter-path-delta"][data-axis="y"]')[0];
+    check(!!gy && eQ("c1148b", '[data-icd="emph-ellipse"]').filter(e => gy.contains(e)).length === 1, "c1148b: Δ Y umkreist");
+  }
+  // ---- c1149 · Kompakt-Kachel: the coloured second label is Δ %
+  addStage("c1149", "CK159 · Kompakt-Kachel 960×160 · Jul mit deltaPct: Ellipse um das farbige Δ%-Label", 960, 160);
+  {
+    const r = runCap("c1149", dataView(months, [col("actual", ac, "#,0 €"), col("previousYear", py, "#,0 €")],
+      { chart: { highlight: "Jul", highlightStyle: "ellipse", highlightTarget: "deltaPct" } }), 960, 160);
+    const rg = ringed("c1149");
+    check(rg.length === 1 && roles(r, rg[0].t).join() === "deltaPct" && /%$/.test(rg[0].txt), `c1149: ${rg.map(x => x.txt).join()}`);
+  }
+  // ---- c1150 · W3 Doppeltreffer: name and Σ address on the same row ring each number once
+  addStage("c1150", "CK159 · W3 · Tabelle „Σ Total, Σ“: drei Ellipsen, nicht sechs", 1280, 620);
+  {
+    runCap("c1150", usDv({ chart: { orientation: "table", comparisonMode: "plan", highlight: "Σ Total, Σ", highlightStyle: "ellipse", showTotal: true } }), 1280, 620);
+    check(ells("c1150").length === 3, `c1150: ${ells("c1150").length} Ellipsen`);
+  }
+  // ---- c1151 · stackTotalLabel as Σ address (decision 27.11.2026); exact category wins
+  addStage("c1151", "CK159 · 02B · „World“ (Text der Σ-Zeile) mit value: wie „Σ“ (c1134)", 1200, 720);
+  {
+    runCap("c1151", dv02b({ highlight: "World", highlightStyle: "ellipse", highlightTarget: "value" }), 1200, 720);
+    const k = e => ["cx", "cy", "rx", "ry"].map(a => e.getAttribute(a)).join();
+    check(ells("c1151").length === 1 && k(ells("c1151")[0]) === k(ells("c1134")[0]) && ells("c1151")[0].getAttribute("data-addr") === "sum",
+      "c1151: World rings 3.733 like Σ");
+  }
+  // ---- c1152 · ray numbers: "Strahl:70%" and "Strahl:0,7" read 0,7; the list keeps "70" out
+  addStage("c1152", "CK159 · „Strahl:70%“ wie „Strahl:0,70“ (c1132)", 1280, 720);
+  addStage("c1152b", "CK159 · Kategorie „70“: „Strahl:0,70“ hebt sie nicht hervor", 960, 420);
+  {
+    runCap("c1152", pathDv(p07E, { highlight: "Strahl:70%", highlightStyle: "ellipse" }, rays), 1280, 720);
+    check(eSvg("c1152") === eSvg("c1132"), "c1152: Strahl:70% = Strahl:0,70");
+    const d70 = hl => dataView(["60", "70", "80"], [col("actual", [3, 4, 5], "#,0")], { chart: { highlight: hl, highlightStyle: "ellipse" } });
+    runCap("c1152b", d70("Strahl:0,70"), 960, 420);
+    check(ells("c1152b").length === 0, `c1152b: keine Ellipse an „70“ (${ells("c1152b").length})`);
+    const vals = ChartKitchen.emphRayValues;
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    check(same(vals("0,70"), [0.7]) && same(vals("0.7"), [0.7]) && same(vals("70%"), [0.7]) && same(vals("1.250"), [1.25, 1250])
+      && same(vals("1.250,5"), [1250.5]) && same(vals("abc"), []) && same(ChartKitchen.splitEmphList("Strahl:1,25, Jan"), ["Strahl:1,25", " Jan"]),
+      "c1152: Zahlenformen der Strahl-Adresse");
+  }
+  // ---- c1153 · Ø- and rest tile addresses
+  addStage("c1153", "CK159 · Small Multiples Top 3 + Rest + Ø · „Other (3)|Mär“: nur in der Rest-Kachel", 960, 560);
+  addStage("c1153b", "CK159 · „Ø Average (6)|Mär“: nur in der Ø-Kachel", 960, 560);
+  addStage("c1153r", "CK159 · Referenz „Mär“ in allen Kacheln", 960, 560);
+  {
+    const m6dv = hl => dataView(m6Cats, [col("actual", m6Ac), col("plan", m6Pl)],
+      { chart: { multiplesTopN: 3, multiplesTotal: true, multiplesAgg: "mean", highlight: hl, highlightStyle: "ellipse" } }, m6Mult);
+    runCap("c1153", m6dv("Other (3)|Mär"), 960, 560);
+    runCap("c1153b", m6dv("Ø Average (6)|Mär"), 960, 560);
+    runCap("c1153r", m6dv("Mär"), 960, 560);
+    const per = ells("c1153r").length / 5;
+    const key = e => ["cx", "cy"].map(k => (+e.getAttribute(k)).toFixed(2)).join();
+    const ref = new Set(ells("c1153r").map(key));
+    const a = ells("c1153"), b = ells("c1153b");
+    check(per > 0 && a.length === per && b.length === per && a.concat(b).every(e => ref.has(key(e)) && e.getAttribute("data-addr") === "tile")
+      && !a.some(e => b.some(f => key(e) === key(f))), `c1153: Rest ${a.length}, Ø ${b.length}, je Kachel ${per}`);
+  }
+  // ---- c1154 · right edge: a single-number ellipse stays inside the visual
+  addStage("c1154", "CK159 · Rand · C15 schmal, Ohio (+31,0 % am rechten Rand) mit deltaPct: Ellipse ganz im Visual", 760, 620);
+  {
+    const o = tblC("C15"); o.chart.highlight = "Ohio";
+    runCap("c1154", usDv(o), 760, 620);
+    const e = ells("c1154")[0];
+    check(!!e && +e.getAttribute("cx") + +e.getAttribute("rx") <= 760 - 1 + 1e-6 && +e.getAttribute("cx") - +e.getAttribute("rx") >= 1 - 1e-6,
+      `c1154: Ellipse ${e ? (+e.getAttribute("cx") + +e.getAttribute("rx")).toFixed(1) : "-"} ≤ 759`);
   }
 }
 // ---- CK159-END
