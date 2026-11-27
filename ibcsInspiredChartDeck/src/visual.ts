@@ -1,7 +1,9 @@
 /*
- *  IBCS Inspired Chart Deck — IBCS business chart custom visual for Power BI
- *  © 2026 Michael Tenner · PowerBI Kitchen — MIT License (see LICENSE in the repo root):
- *  free to use and modify, keep this author notice.
+ *  ChartKitchen byDatenWG: business chart custom visual for Power BI, inspired by IBCS
+ *  Copyright 2026 Daten-WG and ChartKitchen contributors.
+ *  Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE in the repo root).
+ *  "IBCS" is a registered trademark of the IBCS Association; this visual is not certified
+ *  by and not affiliated with the IBCS Association.
  *
  *  One visual that covers the core IBCS report chart:
  *    - Base chart with scenario notation: AC solid, PY grey, PL outlined, FC hatched
@@ -2295,16 +2297,22 @@ export class Visual implements IVisual {
     /** re-render from the last update args — used by in-chart interactions (zoom, compare) */
     private rerender(): void {
         if (!this.lastRender) { return; }
-        this.hideDarkTip();
-        // render() mutates order in place via groups — pass a copy of the point list
-        this.render([...this.lastRender.points], this.lastRender.width, this.lastRender.height);
-        this.drawEmphEllipses();
-        this.finishChips();
-        this.applyChipMenu();
-        this.drawLoadState(this.lastRender.width, this.lastRender.height);
-        this.drawRowTypeNote(this.lastRender.width, this.lastRender.height);
-        this.applySelectionOpacity(this.selectionManager.getSelectionIds() as ISelectionId[]);
-        this.updateChipBar();
+        // certification prep: an exception in an interaction re-render must not escape
+        // to the host console; the next update() renders again and reports the result
+        try {
+            this.hideDarkTip();
+            // render() mutates order in place via groups — pass a copy of the point list
+            this.render([...this.lastRender.points], this.lastRender.width, this.lastRender.height);
+            this.drawEmphEllipses();
+            this.finishChips();
+            this.applyChipMenu();
+            this.drawLoadState(this.lastRender.width, this.lastRender.height);
+            this.drawRowTypeNote(this.lastRender.width, this.lastRender.height);
+            this.applySelectionOpacity(this.selectionManager.getSelectionIds() as ISelectionId[]);
+            this.updateChipBar();
+        } catch {
+            // keep the last frame
+        }
     }
 
     // ------------------------------------------------------------ IBCS templates (1.49)
@@ -12790,7 +12798,11 @@ export class Visual implements IVisual {
                 const aggDen = denT ? evalTerms(denT, aggGet) : null;
                 if (!aggNum || (denT && !aggDen)) { fxErrRow(label); continue; }
                 const fAgg = mkPoint(label, aggNum, denT != null, aggDen);
+                // memo per block: formula rows may reference earlier formula rows, and
+                // without the cache a chain "B = A + A; C = B + B; …" costs 2^n per cell
+                const memo = new Map<number, DataPoint | null>();
                 const cellFn = (bi: number): DataPoint | null => {
+                    if (memo.has(bi)) { return memo.get(bi) ?? null; }
                     const getP = (l2: string) => {
                         const src = byLabel.get(l2);
                         if (!src) { return null; }
@@ -12798,8 +12810,9 @@ export class Visual implements IVisual {
                     };
                     const n2 = evalTerms(numT, getP);
                     const d2 = denT ? evalTerms(denT, getP) : null;
-                    if (!n2 || (denT && !d2)) { return null; }
-                    return mkPoint(label, n2, denT != null, d2);
+                    const res = !n2 || (denT && !d2) ? null : mkPoint(label, n2, denT != null, d2);
+                    memo.set(bi, res);
+                    return res;
                 };
                 rows.push({ label, depth: 0, pts: null, agg: fAgg, formula: true, cellFn });
                 const kk = label.trim().toLowerCase();
@@ -13690,7 +13703,8 @@ export class Visual implements IVisual {
             const mDot = pat.match(/\.(0+)(?!.*\.0)/);
             const mComma = !mDot && !pat.includes(".")
                 ? pat.match(/(?:^|[^#]),(0+)(?!.*,0)/) : null;
-            const decs = mDot ? mDot[1].length : mComma ? mComma[1].length : 0;
+            // capped: Intl.NumberFormat throws a RangeError above 20 (older engines) fraction digits
+            const decs = Math.min(10, mDot ? mDot[1].length : mComma ? mComma[1].length : 0);
             const grouping = pat.includes("#") || /,(?!0)/.test(pat) || pat.includes(",0");
             const nf = new Intl.NumberFormat(this.host.locale, {
                 minimumFractionDigits: decs, maximumFractionDigits: decs, useGrouping: grouping
