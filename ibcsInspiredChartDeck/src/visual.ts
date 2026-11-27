@@ -2297,7 +2297,7 @@ export class Visual implements IVisual {
     /** re-render from the last update args — used by in-chart interactions (zoom, compare) */
     private rerender(): void {
         if (!this.lastRender) { return; }
-        // certification prep: an exception in an interaction re-render must not escape
+        // an exception in an interaction re-render must not escape
         // to the host console; the next update() renders again and reports the result
         try {
             this.hideDarkTip();
