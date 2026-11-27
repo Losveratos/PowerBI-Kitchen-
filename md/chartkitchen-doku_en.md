@@ -6,7 +6,7 @@ Power BI visual · End-user documentation
 
 An IBCS-inspired chart deck for Power BI: 14 chart modes in a single visual, with a consistent scenario notation (AC filled, PY grey, PL outlined, FC hatched) and variances built in throughout. This documentation takes you from import through the 14 modes and the key features to the complete settings reference.
 
-Version · **1.58.0.0** · As of · **2026-11-25** · IBCS-inspired
+Version · **1.59.0.0** · As of · **2026-11-27** · IBCS-inspired
 
 ## Contents
 
@@ -26,7 +26,7 @@ Version · **1.58.0.0** · As of · **2026-11-25** · IBCS-inspired
 
 The design is inspired by the **IBCS® principles** (International Business Communication Standards): one consistent scenario notation — **AC** (actual) filled, **PY** (prior year) grey, **PL** (plan) outlined, **FC** (forecast) hatched — and variances that are always present: absolute and relative variance panels appear automatically next to or above the base chart. Every chart reads by the same rules, whichever mode you choose.
 
-This guide describes the state of version **1.58.0.0**. The count matches the visual itself: 14 chart types (since 1.55 with “Stock & flow”) — the matrix is not a separate type but the table with the column role filled; it still gets its own card in chapter 05. New since 1.48: the start hub for getting started (chapter 03), the IBCS templates C01–C13, loading up to 30,000 rows, bookmarks that restore the selection, locked instead of silent chips, selectable empty states and real high contrast (chapter 07). Since 1.52 the visual scales according to IBCS 2.0 / ISO 24896 (chapter 07, “Scaling according to IBCS 2.0 / ISO 24896”). New in 1.53: row structure as a data contract via [rowType tokens](#rowtype), negative values in both bridges (chapter 05) and a tested [export layout](#export) with honest limits in the Power BI service (chapter 07). New in 1.54: six more IBCS templates C14 to C19 (bar tables vs. plan, horizontal category bridge, variance scatter, columns with year column), the year column on its own scale, sorting by |Δ|, Δ, Δ % or AC with a fixed rest row, the scenario notation in stacks and the ellipse highlight (chapter 07). New in 1.55: the chart type [“Stock & flow (time)”](#stockflow) with template C20 for cash, headcount and inventory (chapter 07). New in 1.56: [stack blocks with subtotals](#stackblocks), the [variance panel alone in small multiples](#varianceonly), aggregation over time and YTD for [stock and flow](#stockflow), the stacked area with template C07, the [cumulated line with the rolling year, month columns and gap markers](#cumline) with template C21 and the [series lines with an index](#serieslines) with template C22 (chapter 07). New in 1.57: the [Marimekko](#marimekko) with template C25 and the [scatter time path with ratio rays](#scatterpath) with template C23 and the [bubbles with a share sector and a total bubble](#bubbleshare) with template C24 (chapter 07). New in 1.58: [pin heads in scenario notation](#pinheads) with a fine FC hatch, the [variance axis of the table by basis](#tableaxis), [leaner titles](#paneltitles) on scatter and stacked charts, the [rounded zero](#roundedzero) without a sign in every template and a calm grid for the [KPI cards](#cards158) (chapter 07).
+This guide describes the state of version **1.59.0.0**. The count matches the visual itself: 14 chart types (since 1.55 with “Stock & flow”) — the matrix is not a separate type but the table with the column role filled; it still gets its own card in chapter 05. New since 1.48: the start hub for getting started (chapter 03), the IBCS templates C01–C13, loading up to 30,000 rows, bookmarks that restore the selection, locked instead of silent chips, selectable empty states and real high contrast (chapter 07). Since 1.52 the visual scales according to IBCS 2.0 / ISO 24896 (chapter 07, “Scaling according to IBCS 2.0 / ISO 24896”). New in 1.53: row structure as a data contract via [rowType tokens](#rowtype), negative values in both bridges (chapter 05) and a tested [export layout](#export) with honest limits in the Power BI service (chapter 07). New in 1.54: six more IBCS templates C14 to C19 (bar tables vs. plan, horizontal category bridge, variance scatter, columns with year column), the year column on its own scale, sorting by |Δ|, Δ, Δ % or AC with a fixed rest row, the scenario notation in stacks and the ellipse highlight (chapter 07). New in 1.55: the chart type [“Stock & flow (time)”](#stockflow) with template C20 for cash, headcount and inventory (chapter 07). New in 1.56: [stack blocks with subtotals](#stackblocks), the [variance panel alone in small multiples](#varianceonly), aggregation over time and YTD for [stock and flow](#stockflow), the stacked area with template C07, the [cumulated line with the rolling year, month columns and gap markers](#cumline) with template C21 and the [series lines with an index](#serieslines) with template C22 (chapter 07). New in 1.57: the [Marimekko](#marimekko) with template C25 and the [scatter time path with ratio rays](#scatterpath) with template C23 and the [bubbles with a share sector and a total bubble](#bubbleshare) with template C24 (chapter 07). New in 1.58: [pin heads in scenario notation](#pinheads) with a fine FC hatch, the [variance axis of the table by basis](#tableaxis), [leaner titles](#paneltitles) on scatter and stacked charts, the [rounded zero](#roundedzero) without a sign in every template and a calm grid for the [KPI cards](#cards158) (chapter 07). New in 1.59: the [ellipse on single elements](#ellipsetarget) with the setting “Ellipse around” and addresses such as “Dec@Software”, “South|Jun” or “Σ” (chapter 07).
 
 ## 02 · The product family
 
@@ -155,7 +155,7 @@ Readers in reading view and exports (PDF, PowerPoint, subscriptions) see neither
 
 ### 1 · Import the visual
 
-1. Download the file [`chartkitchen-byDatenWG-latest.pbiviz`](../downloads/chartkitchen-byDatenWG-latest.pbiviz) (extension `.pbiviz`) — the link always delivers the current version, at present 1.58.0.0.
+1. Download the file [`chartkitchen-byDatenWG-latest.pbiviz`](../downloads/chartkitchen-byDatenWG-latest.pbiviz) (extension `.pbiviz`) — the link always delivers the current version, at present 1.59.0.0.
 2. In Power BI Desktop: in the *Visualizations* pane click *… (More options)* → *Import a visual from a file* and select the `.pbiviz`.
 3. The ChartKitchen icon appears in the Visualizations pane. Drag it onto the report page.
 
@@ -373,6 +373,27 @@ For PBIR authors: set `chart.template` and the hidden property `chart.templateAp
 3. With three scenarios (AC + PY + PL) IBCS shows PY as a grey triangle on the column. Turn it off under Chart → “PY as triangle”. In the integrated bridge (C05) PY is a grey column with only two scenarios (AC&FC + PY).
 4. For a target value per category fill the Benchmark role — it appears as a tick marker (triangle).
 5. For a fixed target or threshold line use Scale → Reference line (value + label) instead.
+
+### Ellipse on single elements (since 1.59)
+
+With the highlight style “Ellipse around the values”, ChartKitchen used to circle every number of a highlighted category. Since 1.59 you choose which number is meant, and you can address single elements directly: a stack segment, a tile, the year column or a ratio ray, like the circles on the IBCS sheets.
+
+![Bar table C14 with ellipses around ΔPL only](../doku-assets/feature-ellipse-target.png)
+
+*Template C14 (after IBCS sheet 04A) with “California, Texas” and the ellipse style: only ΔPL (+34, −4) is circled, not AC and ΔPL %.*
+
+1. **Ellipse around** (Chart → Data & time, `chart.highlightTarget`, shown only with the ellipse style): “All numbers of the category” (default, as before), “Value”, “Variance Δ” or “Variance Δ %”. Value is the AC column in the table, the value label on columns and bars, the stack total in stacks, the point value on a line and the stock in stock and flow. Δ is the Δ column or Δ panel of the first basis, the gap marker of the cumulated line (07C) and Δ Y at the scatter time path (07D). Δ % is the Δ% column or the pin, and at a difference marker only the percentage in brackets (01A). If the chart has no such number, there is no ellipse.
+2. **Addresses in “Highlight categories”** (in addition to category names, separated by commas): `Dec@Software` circles only the Software segment in Dec (stacked columns and bars; valid only when this combination exists in the data); `South|Jun` highlights Jun only in the tile South (also the total, Ø and rest tile by their title); `Σ` or the text of the year column or of the Σ row of a stack (e.g. “World”) means the year column, the Σ row of table and stacked bars and, in the integrated bridge, the year total, the net and the year pin; `ray:0.70` (also `Strahl:0,70` or `ray:70%`) circles the label of the ratio ray 0.7 in the scatter.
+3. **Both together:** “Ellipse around” applies inside the address. `Σ` with “Variance Δ” is the year Δ, `Σ` with “Variance Δ %” the year pin of the integrated bridge (after IBCS sheet 05X).
+4. **Templates:** C14, C15 and C16 set “Ellipse around” to Δ, Δ % and Value. It applies as soon as you choose the ellipse style and highlight categories (sheets 04A to 04C).
+5. **Rules:** a category of the same name always wins (a category “A@B” or “Σ” is highlighted as before). Unknown addresses have no effect. In the band style a valid segment address falls back to the band of its category, a tile address to the band of the category in that tile; `Σ` and `ray:` only work with the ellipse style. Each number gets at most one ellipse; at the edge the ellipse moves into the visual. High contrast, dark theme and export draw the same ellipses.
+6. **Limits:** `South|Σ` and `South|Dec@Software` are not supported. The second basis (Δ2, Δ2 %), the PY and PL columns of the table, waterfall, category bridge, P&L statement, matrix, Pareto, dumbbell, slope and KPI cards have no target for Value, Δ or Δ %. After `Strahl:` with a decimal comma the next entry needs a space (`Strahl:0,70, 2025`), or write `ray:0.70`.
+
+![Stacked columns with an ellipse around one segment](../doku-assets/feature-ellipse-segment.png)
+
+*Stacked columns with the address “Dez@Software”: only the value of the Software segment in December is circled.*
+
+> **Existing reports:** name lists work as before, with the default “All numbers” no picture changes. Entries that had no effect so far now work: `Σ`, the text of the year column or of the Σ row, `Tile|Category` and `ray:…` with the ellipse style, `Tile|Category` and a valid `Category@Series` also with the band style. Entries starting with `Strahl:` or `ray:` never count as a category name.
 
 ### Pin heads in scenario notation (since 1.58)
 
@@ -876,8 +897,9 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 | YTD button in chart | Shows a clickable "YTD" button at the top right of the chart (Columns/Line) — the end user toggles the cumulative view directly in the report; the choice is persisted. Off by default. | On / Off · default Off |
 | Moving average (periods) | Thin overlay line with a moving average over N periods (Columns/Line). 0 = off. | 0–24 · default 0 |
 | Top N (bars) | Structure modes (Bars, Category bridge, Table, Dumbbell, KPI cards): shows the N largest categories, the rest is aggregated. 0 = all. | 0–50 · default 0 |
-| Highlight categories | Comma-separated category names to emphasize (IBCS EMPHASIZE), e.g. the current month. Since 1.53 alternatively as token `emphasize` in the “Waterfall type” role (rowType, [token table](#rowtype)) — what applies is the union of role and list. | Free text · z. B. Jul, Aug |
+| Highlight categories | Comma-separated category names to emphasize (IBCS EMPHASIZE), e.g. the current month. Since 1.53 alternatively as token `emphasize` in the “Waterfall type” role (rowType, [token table](#rowtype)) — what applies is the union of role and list. Since 1.59 also addresses such as `Dec@Software`, `South\|Jun`, `Σ` and `ray:0.70` (see [Ellipse on single elements](#ellipsetarget)). | Free text · z. B. Jul, Aug |
 | Highlight style | Since 1.54 (`chart.highlightStyle`): highlighted categories as a subtle band behind the category (default) or as an ellipse around their numbers (value, Δ, Δ %), like the circles in the IBCS sheets 04A and 06E. The category name is not circled. | Options: Band behind the category \| Ellipse around the values · default Band |
+| Ellipse around | Since 1.59 (`chart.highlightTarget`, only with the ellipse style): which number of a highlighted category is circled, see [Ellipse on single elements](#ellipsetarget). If the chart has no such number, there is no ellipse. Templates C14, C15 and C16 set Δ, Δ % and Value. | Options: All numbers of the category \| Value \| Variance Δ \| Variance Δ % · default “All numbers of the category” |
 | Difference markers | Since 1.55 (`chart.diffMarkers`): stored differences between two categories, separated by “;”, at most 4. “2025 > 2026” draws a level line, difference bar and Δ with Δ % beside the second category; “@Series” measures one series in a stack, a trailing “!” drops Δ %. Unknown names are skipped. | Free text · e.g. 2025 > 2026 |
 | Invert (higher is bad) | For cost KPIs: a higher value is bad (red), a lower value is good (green). | On / Off · default Off |
 | Invert per category | Comma-separated categories whose rating is reversed (e.g. cost rows next to revenue rows in KPI cards or the P&L table). Applies in addition to the global invert switch. Since 1.53 alternatively as token `invert` in the “Waterfall type” role (rowType, [token table](#rowtype)) — what applies is the union of role and list. | Free text · z. B. Opex, Materialaufwand |
@@ -1236,7 +1258,7 @@ It is locked because it would have no effect in the current state; the tooltip n
 
 An IBCS template is set and at least one of its settings has been changed. A click restores the template state; to keep your changes, set Chart → IBCS chart template to “Off”. Readers and exports never see the chip.
 
-**ChartKitchen byDatenWG** · Version 1.58.0.0
+**ChartKitchen byDatenWG** · Version 1.59.0.0
 
 Download: [chartkitchen-byDatenWG-latest.pbiviz](../downloads/chartkitchen-byDatenWG-latest.pbiviz) (always the current version) · Sister visual: [P&L Statement byDatenWG – documentation](../pnl-doku_en.html) · For IT & admins: [Security & deployment](../visuals-sicherheit_en.html)
 

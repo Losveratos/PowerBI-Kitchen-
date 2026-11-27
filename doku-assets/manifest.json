@@ -127,5 +127,11 @@
     "captionEn": "Template C14 against plan: a double line as the axis of the ΔPL and ΔPL % columns, the Δ bars start at its outer edge." },
   { "file": "feature-cards-158.png", "w": 1630, "h": 590,
     "captionDe": "Oben: Sortierknopf in der Titelzeile, Δ-Blöcke aller Karten an derselben Stelle, typografisches Minus. Mitte: „+1 Δ“ über dem Δ-Block meldet eine verdeckte Zeile. Unten: Der ersten Jahreskarte fehlt das Vorjahr, sie zeigt „PY n.a.“.",
-    "captionEn": "Top: sort button in the title row, the Δ blocks of all cards in the same place, typographic minus. Middle: “+1 Δ” above the Δ block reports a hidden row. Bottom: the first year card has no previous year and shows “PY n.a.”." }
+    "captionEn": "Top: sort button in the title row, the Δ blocks of all cards in the same place, typographic minus. Middle: “+1 Δ” above the Δ block reports a hidden row. Bottom: the first year card has no previous year and shows “PY n.a.”." },
+  { "file": "feature-ellipse-target.png", "w": 2560, "h": 1070,
+    "captionDe": "Vorlage C14 (nach IBCS-Blatt 04A) mit „California, Texas“ und Stil Ellipse: umkreist wird nur ΔPL (+34, −4), nicht AC und ΔPL %.",
+    "captionEn": "Template C14 (after IBCS sheet 04A) with “California, Texas” and the ellipse style: only ΔPL (+34, −4) is circled, not AC and ΔPL %." },
+  { "file": "feature-ellipse-segment.png", "w": 1920, "h": 920,
+    "captionDe": "Gestapelte Säulen mit der Adresse „Dez@Software“: umkreist wird nur der Wert des Segments Software im Dezember.",
+    "captionEn": "Stacked columns with the address “Dez@Software”: only the value of the Software segment in December is circled." }
 ]
