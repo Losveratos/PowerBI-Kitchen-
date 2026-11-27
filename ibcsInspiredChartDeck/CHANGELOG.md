@@ -6,6 +6,11 @@
   `<g data-icd="scale">` mit Domain, Länge, Nulllage, px je Einheit, Pfad und Kachel (Namen wie im P&L-Visual). Werkzeuge
   wie die dwg CLI messen damit den Maßstab mehrerer Kacheln einer Seite. Die Zeichnung ändert sich nicht (Hash aller
   1124 Bestands-Stufen gleich, sobald die Marken herausgefiltert sind). Ohne Marke: KPI-Karten, Scatter, Slope, Matrix.
+- **Fehlerkorrektur: skalierende Kommas im Formatstring.** Ein Measure mit Format wie `#,##0.0,` (Tausender) oder
+  `#,##0,,` (Millionen) zeigt 81.512 jetzt als „81,5“ statt „82“ oder „81.512,0,“; Abschnitte für negative Werte
+  (`#,##0.0,;(#,##0.0,)`) und Formate ohne Tausendertrennzeichen (`0.0,`) ebenso. Ist im Formatbereich eine
+  Anzeigeeinheit (Tausend, Millionen …) gewählt, gilt sie und das Format teilt nicht zusätzlich. Es ändern sich nur
+  Berichte mit solchen Formaten; ein Komma in Anführungszeichen (`"T,€"`) bleibt Text.
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 

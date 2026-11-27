@@ -12325,6 +12325,72 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   }
 }
 // ---- CK160-END
+// ---- CK160-KOMMA-START
+// 1.60: scaling commas in the measure format ("#,##0.0," prints 81,5 for 81512)
+{
+  const tQ = (id) => [...document.querySelectorAll(`#${id} svg text`)].map(t => t.textContent);
+  const has = (id, s) => tQ(id).some(t => t === s);
+  const sc = ChartKitchen.formatScaling, fd = ChartKitchen.formatDivisor;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  check(same(sc("#,##0.0,"), { divs: [1000], stripped: "#,##0.0" }) && same(sc("#,##0,,"), { divs: [1e6], stripped: "#,##0" })
+    && same(sc("#,##0.0,;(#,##0.0,)"), { divs: [1000, 1000], stripped: "#,##0.0;(#,##0.0)" })
+    && same(sc("0.0,"), { divs: [1000], stripped: "0.0" }) && sc("#,0 \"T,€\"") === null && sc("#,##0") === null
+    && sc("#,##0.0 'a,'") === null && sc("0\\,") === null && sc("[$€-de-DE] #,##0") === null
+    && same(sc("#,##0.0,\" Tsd\""), { divs: [1000], stripped: "#,##0.0\" Tsd\"" }) && fd("#,##0.0,") === 1000 && fd("#,0") === 1
+    && same(sc("#,##0,;-#,##0"), { divs: [1000, 1], stripped: "#,##0;-#,##0" }),
+    "c1180: formatScaling liest Kommas hinter dem letzten Platzhalter je Abschnitt, Literale nicht");
+  const kc = ["Nord", "Süd", "West"];
+  const kv = [81512, 72388, 90150], kp = [79000, 75100, 88000];
+  const kdv = (fmt, objs, a, b) => dataView(kc, [col("actual", a || kv, fmt), col("previousYear", b || kp, fmt)], objs || {});
+  // ---- c1180 · "#,##0.0," → 81,5 (before: 82 or "81.512,0,")
+  addStage("c1180", "CK160 · Kommas · Säulen Format „#,##0.0,“ · 81.512 zeigt 81,5", 960, 420);
+  {
+    runCap("c1180", kdv("#,##0.0,"), 960, 420);
+    check(has("c1180", "81,5") && has("c1180", "72,4") && has("c1180", "90,2") && !tQ("c1180").some(t => /\d,$|81\.512/.test(t)),
+      `c1180: ${tQ("c1180").filter(t => /\d/.test(t)).slice(0, 12).join(" | ")}`);
+  }
+  // ---- c1181 · "#,##0,," → millions
+  addStage("c1181", "CK160 · Kommas · Format „#,##0,,“ · 81.512.345 zeigt 81,5", 960, 420);
+  {
+    runCap("c1181", kdv("#,##0,,", {}, kv.map(v => v * 1000 + 345), kp.map(v => v * 1000)), 960, 420);
+    check(has("c1181", "81,5") && !tQ("c1181").some(t => /\d,$|81\.512/.test(t)), `c1181: ${tQ("c1181").filter(t => /\d/.test(t)).slice(0, 8).join(" | ")}`);
+  }
+  // ---- c1182 · two sections, negative values in parentheses
+  addStage("c1182", "CK160 · Kommas · Format „#,##0.0,;(#,##0.0,)“ mit negativen Werten", 960, 420);
+  {
+    runCap("c1182", kdv("#,##0.0,;(#,##0.0,)", {}, [81512, -72388, 90150], [79000, -75100, 88000]), 960, 420);
+    check(has("c1182", "81,5") && tQ("c1182").some(t => /72,4/.test(t)) && !tQ("c1182").some(t => /\d,\)?$|72\.388/.test(t)),
+      `c1182: ${tQ("c1182").filter(t => /\d/.test(t)).slice(0, 10).join(" | ")}`);
+  }
+  // ---- c1183 · "0.0," without thousands separator
+  addStage("c1183", "CK160 · Kommas · Format „0.0,“", 960, 420);
+  {
+    runCap("c1183", kdv("0.0,"), 960, 420);
+    check(has("c1183", "81,5") && !tQ("c1183").some(t => /\d,$|81512/.test(t)), `c1183: ${tQ("c1183").filter(t => /\d/.test(t)).slice(0, 8).join(" | ")}`);
+  }
+  // ---- c1184 · a comma inside a literal stays text (unchanged from 1.59)
+  addStage("c1184", "CK160 · Kommas · Literal „#,0 \"T,€\"“ ohne Anzeigeeinheit: Komma bleibt Text", 960, 420);
+  {
+    runCap("c1184", kdv("#,0 \"T,€\"", { labels: { displayUnits: "none" } }), 960, 420);
+    check(has("c1184", "81.512 T,€"), `c1184: ${tQ("c1184").filter(t => /\d/.test(t)).slice(0, 6).join(" | ")}`);
+  }
+  // ---- c1185 · a display unit from the pane wins, the format divisor is dropped
+  addStage("c1185", "CK160 · Kommas · „#,##0.0,“ mit Anzeigeeinheit K · 81,5K (nicht geteilt durch 10⁶)", 960, 420);
+  {
+    runCap("c1185", kdv("#,##0.0,", { labels: { displayUnits: "k" } }), 960, 420);
+    check(tQ("c1185").some(t => /^81,5\s?K$/.test(t)) && !tQ("c1185").some(t => /\d,$|0,08/.test(t)), `c1185: ${tQ("c1185").filter(t => /\d/.test(t)).slice(0, 8).join(" | ")}`);
+  }
+  // ---- c1186 · table (keeps decimals), KPI cards, sum-safe Σ
+  addStage("c1186", "CK160 · Kommas · Tabelle mit „#,##0.0,“", 960, 300);
+  addStage("c1186k", "CK160 · Kommas · KPI-Karten mit „#,##0.0,“", 960, 200);
+  {
+    runCap("c1186", kdv("#,##0.0,", { chart: { orientation: "table", showTotal: true } }), 960, 300);
+    check(has("c1186", "81,5") && !tQ("c1186").some(t => /\d,$|81\.512/.test(t)), `c1186: ${tQ("c1186").filter(t => /\d/.test(t)).slice(0, 12).join(" | ")}`);
+    runCap("c1186k", kdv("#,##0.0,", { chart: { orientation: "cards" } }), 960, 200);
+    check(tQ("c1186k").some(t => /^81,5$/.test(t)) && !tQ("c1186k").some(t => /\d,$|81\.512/.test(t)), `c1186k: ${tQ("c1186k").filter(t => /\d/.test(t)).slice(0, 12).join(" | ")}`);
+  }
+}
+// ---- CK160-KOMMA-END
 </script>
 </body>
 </html>

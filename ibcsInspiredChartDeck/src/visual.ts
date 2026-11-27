@@ -1475,12 +1475,88 @@ export function deltaSign(v: number, body: string, plain: boolean): string {
  */
 function formatCarriesMagnitude(fmt: string | undefined): boolean {
     if (!fmt) { return false; }
+    // 1.60: scaling commas as formatScaling reads them (literals and escapes excluded)
+    if (formatDivisor(fmt) > 1) { return true; }
     // scaling commas directly behind the last digit placeholder ("#,0," / "0.0,,")
     const unquoted = fmt.replace(/"[^"]*"/g, " ");
     if (/[0#],+(?![0#,])/.test(unquoted)) { return true; }
     const lit = fmt.replace(/["\\]/g, " ");
     return /(?:^|[^A-Za-z])(?:[TkKMB]\s?(?:€|EUR|\$|USD|CHF|£|GBP)|Tsd|Mio|Mrd|Mn|Bn|Tausend|Millionen|Milliarden)(?![a-z])/.test(lit)
         || /(?:^|\s)[KM]\s*$/.test(lit);
+}
+
+/**
+ * 1.60: scaling commas of a format string (Excel style "#,##0.0," = thousands, "0,," =
+ * millions). Per ";" section: the commas behind the last digit placeholder (0 # ?)
+ * divide by 1000 each; text in "…" or '…', escapes (\x) and […] blocks do not count.
+ * Returns the divisor of every section and the format without those commas, or null
+ * when no section scales (the format then stays exactly as it was).
+ */
+export function formatScaling(fmt: string | undefined): { divs: number[]; stripped: string } | null {
+    if (!fmt) { return null; }
+    const divs: number[] = [];
+    const out: string[] = [];
+    let any = false;
+    for (const sec of splitFormatSections(fmt)) {
+        // per character: outside every literal?
+        const plain: boolean[] = [];
+        for (let i = 0; i < sec.length; i++) {
+            const ch = sec[i];
+            if (ch === "\\") {
+                plain.push(false);
+                if (i + 1 < sec.length) { plain.push(false); i++; }
+                continue;
+            }
+            const close = ch === "\"" ? "\"" : ch === "'" ? "'" : ch === "[" ? "]" : null;
+            if (close) {
+                const j = sec.indexOf(close, i + 1);
+                const end = j < 0 ? sec.length - 1 : j;
+                for (let k = i; k <= end; k++) { plain.push(false); }
+                i = end;
+                continue;
+            }
+            plain.push(true);
+        }
+        let last = -1;
+        for (let i = 0; i < sec.length; i++) { if (plain[i] && /[0#?]/.test(sec[i])) { last = i; } }
+        let n = 0, txt = "";
+        for (let i = 0; i < sec.length; i++) {
+            if (last >= 0 && i > last && plain[i] && sec[i] === ",") { n++; continue; }
+            txt += sec[i];
+        }
+        divs.push(Math.pow(1000, n));
+        out.push(n > 0 ? txt : sec);
+        if (n > 0) { any = true; }
+    }
+    return any ? { divs, stripped: out.join(";") } : null;
+}
+
+/** 1.60: divisor of the scaling commas in the positive section ("#,##0.0," → 1000), 1 without */
+export function formatDivisor(fmt: string | undefined): number {
+    const sc = formatScaling(fmt);
+    return sc ? sc.divs[0] : 1;
+}
+
+/** ";" sections of a format string (quoted text, […] and escapes keep their ";") */
+function splitFormatSections(fmt: string): string[] {
+    const sections: string[] = [];
+    let cur = "", close: string | null = null;
+    for (let i = 0; i < fmt.length; i++) {
+        const ch = fmt[i];
+        if (!close && ch === "\\" && i + 1 < fmt.length) { cur += ch + fmt[++i]; continue; }
+        if (close) {
+            if (ch === close) { close = null; }
+        } else if (ch === "\"" || ch === "'") {
+            close = ch;
+        } else if (ch === "[") {
+            close = "]";
+        } else if (ch === ";") {
+            sections.push(cur); cur = ""; continue;
+        }
+        cur += ch;
+    }
+    sections.push(cur);
+    return sections;
 }
 
 /**
@@ -3312,9 +3388,18 @@ export class Visual implements IVisual {
                     : maxAbs >= 1e9 ? 1e9 : maxAbs >= 1e6 ? 1e6 : maxAbs >= 1e4 ? 1e3 : 0;
                 break;
         }
-        // unscaled integers need no forced decimals
-        const precision = unitValue === 0 && allIntegers ? 0 : decimals;
+        // unscaled integers need no forced decimals (1.60: a format with scaling commas
+        // shows them divided, "#,##0.0," prints 81,5 for 81512 — not an integer then)
+        const precision = unitValue === 0 && allIntegers && formatDivisor(formatOverride ?? this.measureFormat) === 1
+            ? 0 : decimals;
         return { unit: unitValue, prec: precision };
+    }
+
+    /** 1.60: divisor of the printed numbers — the display unit, else the scaling commas
+     *  of the format ("#,##0.0," → 1000), else 1 (label quanta, precision, tick decimals) */
+    private dispDiv(unit: number, formatOverride?: string): number {
+        if (unit > 0) { return unit; }
+        return formatDivisor(formatOverride === "" ? undefined : (formatOverride ?? this.measureFormat));
     }
 
     private makeFormatter(maxAbs: number, allIntegers: boolean, formatOverride?: string): IValueFormatter {
@@ -3337,8 +3422,10 @@ export class Visual implements IVisual {
     private makeVarFormatter(maxAbs: number, maxVarAbs: number, allIntegers: boolean,
         formatOverride?: string, commonPrec?: number, fixedPrec = false): IValueFormatter {
         const { unit, prec } = this.formatterParams(Math.max(maxAbs, maxVarAbs), allIntegers, formatOverride);
-        if (!(unit > 0)) { return this.buildFormatter(unit, prec, formatOverride); }
-        const pCommon = commonPrec ?? (maxVarAbs > 0 ? sigDecimals(maxVarAbs / unit) : prec);
+        // 1.60: a format with scaling commas counts its decimals in its own unit
+        const div = this.dispDiv(unit, formatOverride);
+        if (!(unit > 0) && div === 1) { return this.buildFormatter(unit, prec, formatOverride); }
+        const pCommon = commonPrec ?? (maxVarAbs > 0 ? sigDecimals(maxVarAbs / div) : prec);
         const cache = new Map<number, IValueFormatter>();
         const at = (pp: number): IValueFormatter => {
             let f = cache.get(pp);
@@ -3352,7 +3439,7 @@ export class Visual implements IVisual {
                 // ("27,0 · ΔPY −0,1"); a Δ that rounds to zero stays at that precision
                 // and keeps its sign ("−0,0", fmtSigned) instead of growing digits
                 if (fixedPrec) { return at(pCommon).format(v); }
-                const q = Math.abs(v) / unit;
+                const q = Math.abs(v) / div;
                 const budget = sigDecimals(q);
                 let pp = Math.min(pCommon, budget);
                 while (pp < budget && Math.round(q * Math.pow(10, pp)) === 0) { pp++; }
@@ -3366,14 +3453,22 @@ export class Visual implements IVisual {
     private buildFormatter(unit: number, prec: number, formatOverride?: string,
         capDigits = true): IValueFormatter {
         const cache = new Map<number, IValueFormatter>();
+        // "" = the measure has NO format string (scatter X/size) — must neither
+        // inherit the AC format nor reach valueFormatter as "" (it then ignores
+        // the precision and prints every float digit)
+        const fmtStr = formatOverride === "" ? undefined : (formatOverride ?? this.measureFormat);
+        // 1.60: scaling commas ("#,##0.0,") — formattingutils scales them only in some
+        // positions and keeps the precision of the unscaled value. The value is divided
+        // here and the format goes on without those commas; a display unit from the
+        // pane (k/M) wins, then the format's divisor is dropped
+        const sc = formatScaling(fmtStr);
+        const fdiv = (v: number): number => !sc || unit > 0 ? 1
+            : sc.divs[v < 0 && sc.divs.length > 1 ? 1 : v === 0 && sc.divs.length > 2 ? 2 : 0];
         const at = (pp: number): IValueFormatter => {
             let f = cache.get(pp);
             if (!f) {
                 f = valueFormatter.create({
-                    // "" = the measure has NO format string (scatter X/size) — must neither
-                    // inherit the AC format nor reach valueFormatter as "" (it then ignores
-                    // the precision and prints every float digit)
-                    format: formatOverride === "" ? undefined : (formatOverride ?? this.measureFormat),
+                    format: sc ? sc.stripped : fmtStr,
                     value: unit,
                     precision: pp,
                     cultureSelector: this.host.locale
@@ -3386,12 +3481,12 @@ export class Visual implements IVisual {
         const cap = capDigits && this.digitCap;
         const suffix = this.unitSuffixOn;
         const fin = this.financeFmt;
-        const ppOf = (v: number): number => cap ? capDecimals(v / (unit || 1), prec) : prec;
+        const ppOf = (v: number): number => cap ? capDecimals(v / ((unit || 1) * fdiv(v)), prec) : prec;
         const plain = (v: number): string => {
             // at most 3 digits (IBCS): 161,8K → 162K, 18,46M → 18,5M; never more
             // decimals than the pane asks for
             const pp = ppOf(v);
-            let t = at(pp).format(v);
+            let t = at(pp).format(v / fdiv(v));
             // below the display limit ("0,00M"): a plain zero, no unit, no sign
             if (!/[1-9]/.test(t)) { return "0"; }
             if (!suffix) { t = stripUnitText(t); }
@@ -3407,9 +3502,9 @@ export class Visual implements IVisual {
                 return body === "0" ? "–" : v < 0 ? `(${body})` : body;
             },
             // unit extraction (title block, scatter axis titles): always with the suffix
-            raw: (v: number) => at(prec).format(v),
+            raw: (v: number) => at(prec).format(v / fdiv(v)),
             zeroAt: (v: number) => {
-                const t = at(ppOf(v)).format(Math.abs(v)).replace(/^[-−]/, "");
+                const t = at(ppOf(v)).format(Math.abs(v) / fdiv(Math.abs(v))).replace(/^[-−]/, "");
                 return suffix ? t : stripUnitText(t);
             }
         };
@@ -3425,17 +3520,18 @@ export class Visual implements IVisual {
      */
     private bridgeLabels(items: { anchor: boolean; from: number; to: number }[],
         cfg: ChartConfig): { texts: string[]; fmt: IValueFormatter } {
-        const u = cfg.fmtUnit;
+        // 1.60: u = divisor of the printed numbers (display unit or scaling commas)
+        const u = this.dispDiv(cfg.fmtUnit);
         const steps = items.filter(it => !it.anchor).map(it => Math.abs(it.to - it.from));
         const maxStep = Math.max(0, ...steps);
         const maxAnchor = Math.max(0, ...items.filter(it => it.anchor).map(it => Math.abs(it.to)));
-        if (!(u > 0)) {
+        if (!(cfg.fmtUnit > 0) && u === 1) {
             return { texts: items.map(it => it.anchor ? cfg.fmt.format(it.to) : this.fmtSigned(cfg.fmtVar, it.to - it.from)),
                 fmt: cfg.fmt };
         }
         const pStep = maxStep > 0 ? sigDecimals(maxStep / u) : cfg.fmtPrec;
         const P = Math.min(pStep, capDecimals(maxAnchor / u, 3));
-        const f = this.buildFormatter(u, P);
+        const f = this.buildFormatter(cfg.fmtUnit, P);
         const q = Math.pow(10, P) / u;
         const vals = items.map(it => it.anchor ? it.to : it.to - it.from);
         if (cfg.sumSafe && !cfg.cumulative) {
@@ -3486,7 +3582,7 @@ export class Visual implements IVisual {
      * Returns adjusted values that format exactly at the label precision.
      */
     private sumSafeAdjust(values: (number | null)[], unit: number, prec: number): (number | null)[] {
-        const div = unit || 1;
+        const div = this.dispDiv(unit);
         const f = Math.pow(10, prec);
         const quanta = values.map(v => v == null ? null : (v / div) * f);
         const total = quanta.reduce((a: number, v) => a + (v ?? 0), 0);
@@ -7417,9 +7513,9 @@ export class Visual implements IVisual {
         // and Σ, set by the largest of them (Σ 408K over "162K · 196K · 50K"), so the
         // labels a reader adds up really give the Σ shown. Without sum-safe rounding
         // every number keeps its own 3-digit precision
-        if (cfg.sumSafe && this.digitCap && cfg.fmtUnit > 0 && !cfg.cumulative && !isStockFlow) {
+        if (cfg.sumSafe && this.digitCap && (cfg.fmtUnit > 0 || this.dispDiv(0) > 1) && !cfg.cumulative && !isStockFlow) {
             const sums = groups.map(g => Math.abs(g.pts.reduce((a, p) => a + (p.value ?? 0), 0)));
-            const pS = capDecimals(Math.max(maxAbs, ...sums) / cfg.fmtUnit, cfg.fmtPrec);
+            const pS = capDecimals(Math.max(maxAbs, ...sums) / this.dispDiv(cfg.fmtUnit), cfg.fmtPrec);
             if (pS < cfg.fmtPrec) {
                 cfg.fmtPrec = pS;
                 cfg.fmt = this.buildFormatter(cfg.fmtUnit, pS);
@@ -11913,7 +12009,7 @@ export class Visual implements IVisual {
                 const adj = this.sumSafeAdjust(base.map(q => q.value), cfg.fmtUnit, cfg.fmtPrec);
                 const m = new Map<DataPoint, number | null>();
                 base.forEach((q, ix) => m.set(q, adj[ix]));
-                const div = cfg.fmtUnit || 1, f = Math.pow(10, cfg.fmtPrec);
+                const div = this.dispDiv(cfg.fmtUnit), f = Math.pow(10, cfg.fmtPrec);
                 if (totalRow.p.value != null) {
                     m.set(totalRow.p, Math.round((totalRow.p.value / div) * f) / f * div);
                 }
@@ -14303,8 +14399,9 @@ export class Visual implements IVisual {
         }
         const cardPrec = (q: DataPoint) => {
             const fp = unitOfCard(q);
-            if (!(fp.unit > 0)) { return fp.prec; }
-            return this.digitCap ? capDecimals((unitValMax.get(fp.unit) ?? 0) / fp.unit, fp.prec) : fp.prec;
+            const dd = this.dispDiv(fp.unit);
+            if (!(fp.unit > 0) && dd === 1) { return fp.prec; }
+            return this.digitCap ? capDecimals((unitValMax.get(fp.unit) ?? 0) / dd, fp.prec) : fp.prec;
         };
 
         // wired to the pane: data-label size drives value/Δ rows, category-axis
@@ -16309,7 +16406,7 @@ export class Visual implements IVisual {
             const step = logAxis && ticks.length > 0
                 ? Math.min(...ticks.filter(t => t > 0))
                 : ticks.length > 1 ? Math.abs(ticks[1] - ticks[0]) : 1;
-            const scaled = Number((step / (div || 1) * (pct ? 100 : 1)).toPrecision(6));
+            const scaled = Number((step / this.dispDiv(div, fmtStr) * (pct ? 100 : 1)).toPrecision(6));
             const frac = /\.(\d+)$/.exec(String(scaled));
             const f = this.buildFormatter(div, Math.min(4, frac ? frac[1].length : 0), fmtStr, false);
             return ticks.map(v => {
@@ -17576,7 +17673,7 @@ export class Visual implements IVisual {
         // (like the ticks: "+16", "−4,3"); the unit stands in the axis title
         const dTxt = (v: number, div: number, fmtStr: string | undefined): string => {
             const pct = /%/.test((fmtStr ?? this.measureFormat ?? "").replace(/"[^"]*"/g, ""));
-            const scaled = Number((Math.abs(v) / (div || 1) * (pct ? 100 : 1)).toPrecision(6));
+            const scaled = Number((Math.abs(v) / this.dispDiv(div, fmtStr) * (pct ? 100 : 1)).toPrecision(6));
             const frac = /\.(\d+)$/.exec(String(scaled));
             return stripUnitText(this.fmtSigned(this.buildFormatter(div, Math.min(2, frac ? frac[1].length : 0), fmtStr, false), v));
         };
@@ -20997,7 +21094,7 @@ export class Visual implements IVisual {
                 // (tolerance: half a unit of the label precision). A stock measure that is
                 // not semi-additive or a missing flow kind shows up here; synthetic tiles
                 // (Σ, Ø, rest) and running totals are not checked
-                const tol = 0.5 * (cfg.fmtUnit || 1) * Math.pow(10, -(cfg.fmtPrec ?? 0));
+                const tol = 0.5 * this.dispDiv(cfg.fmtUnit) * Math.pow(10, -(cfg.fmtPrec ?? 0));
                 const off: string[] = [];
                 for (let i = 1; i < n; i++) {
                     const a = P[i - 1].stock, b = P[i].stock;
@@ -24114,7 +24211,7 @@ export class Visual implements IVisual {
         // with sum-safe labels the Σ must be quantized identically to the labels,
         // otherwise formatter edge-rounding could still disagree by one quantum
         const sumShown = cfg.sumSafe && !cfg.cumulative && !lastVal
-            ? (() => { const div = cfg.fmtUnit || 1, f = Math.pow(10, cfg.fmtPrec);
+            ? (() => { const div = this.dispDiv(cfg.fmtUnit), f = Math.pow(10, cfg.fmtPrec);
                 return Math.round((sum / div) * f) / f * div; })()
             : sum;
         span(`${lastVal ? this.locStr("Label_LastValue", "End") : "Σ"} ${cfg.fmt.format(sumShown)}`, cfg.ink, true);
@@ -24137,7 +24234,7 @@ export class Visual implements IVisual {
         if (!cfg.sumSafe && !cfg.cumulative && !lastVal && cfg.showLabels) {
             // 1.52.1: compare what is printed — with the 3-digit rule every number has
             // its own decimals ("162K" + "49,5K" against "Σ 408K")
-            const div = cfg.fmtUnit || 1;
+            const div = this.dispDiv(cfg.fmtUnit);
             const shown = (v: number) => {
                 const pp = this.digitCap ? capDecimals(v / div, cfg.fmtPrec) : cfg.fmtPrec;
                 const f = Math.pow(10, pp);

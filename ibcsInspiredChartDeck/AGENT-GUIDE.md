@@ -56,6 +56,21 @@ herausgefiltert sind (`<g data-icd="scale" …></g>`). Tests c1160 bis c1176 (Bl
 Zählung je Modus, `data-px` gegen gezeichnete Rechtecke, `lastPanelK`, `lastScaleK` und `mult-hero data-px-per-unit`,
 fixedMax über und unter den Daten, negative Werte, Kappung, fixedVarMax, Achsenschnitt, Zoom, Δ-only.
 
+*Skalierende Kommas (Fehlerkorrektur).* Keine Property. `formatScaling(fmt)` (exportiert) liest je `;`-Abschnitt die
+Kommas hinter dem letzten Ziffernplatzhalter (`0`, `#`, `?`) als Teiler 1000 je Komma; Text in `"…"` und `'…'`,
+Escapes (`\x`) und `[…]` zählen nicht. Ergebnis `{ divs, stripped }` (Teiler je Abschnitt, Format ohne diese Kommas)
+oder null; `formatDivisor(fmt)` gibt den Teiler des positiven Abschnitts (1 ohne). `buildFormatter` teilt den Wert
+vorab (Abschnitt nach Vorzeichen: negativ → zweiter, null → dritter, sonst erster) und gibt `stripped` an
+formattingutils; `capDecimals` rechnet mit dem geteilten Wert. Eine Anzeigeeinheit aus dem Formatbereich (k/M/Mrd.) gewinnt,
+der Format-Teiler entfällt dann. `dispDiv(unit, fmt)` (Anzeigeeinheit, sonst Format-Teiler, sonst 1) ersetzt `unit || 1`
+in `sumSafeAdjust`, Tabellen-Σ, Rundungshinweis, `bridgeLabels`, `makeVarFormatter`, Kartengenauigkeit,
+Tick- und Δ-Texten im Scatter und der Konsistenzprüfung von Bestand & Fluss; `formatterParams` setzt bei solchen Formaten
+die Genauigkeit nicht mehr auf 0 (die geteilten Werte sind keine ganzen Zahlen) und `formatCarriesMagnitude` erkennt sie
+über `formatDivisor`. Vorher: `#,##0.0,` zeigte 81 512 als „82“ (Grafik) bzw. „81.512,0,“ (Tabelle), mit Anzeigeeinheit
+„81,5K,“. Formate ohne skalierende Kommas bleiben bytegleich, ein Komma vor dem Dezimalpunkt (`#,##0,.00`) bleibt wie
+bisher bei formattingutils. Tests c1180 bis c1186 (`#,##0.0,`, `#,##0,,`, `#,##0.0,;(#,##0.0,)`, `0.0,`, Literal
+`"T,€"`, Anzeigeeinheit K, Tabelle, KPI-Karten).
+
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
 *Property.* `chart.highlightTarget` („Ellipse um“: `all` | `value` | `delta` | `deltaPct`, Standard `all`, Gruppe
