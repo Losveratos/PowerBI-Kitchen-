@@ -1418,4 +1418,32 @@ test("1.9 the role wins over the property; the fixed text counts in mode fixed o
     assert.strictEqual(E.reportMonthIndex({ n: 12, mode: "fixed", minuend: "fc", last: { ac: -1, fc: 11, pl: 11 }, fixed: -1 }), 11);
 });
 
+test("1.9 windowValue(…, kpiWindow): a margin over the window of its operands; without the flag the engine value", () => {
+    // revenue 100 + 10 × month, cost 60 flat (sign −1), AC Jan..Aug; window Jan..Jun = index 0..5
+    const rows = [];
+    M12.forEach((m, i) => {
+        rows.push({ ...row("r1", "rev", { values: { ac: i <= 7 ? 100 + 10 * i : null, pl: 105 + 10 * i } }), month: m });
+        rows.push({ ...row("c1", "cost", { values: { ac: i <= 7 ? 60 : null, pl: 65 } }), month: m });
+    });
+    const dims = [
+        row("rev", null, { rowType: "subtotal" }),
+        row("cost", null, { rowType: "subtotal", sign: -1, displayInvert: true }),
+        row("ebit", null, { rowType: "formula", formulaDef: "[rev]+[cost]" }),
+        row("mg", null, { rowType: "kpi", formulaDef: "[ebit]/[rev]" }),
+        row("mg2", null, { rowType: "kpi", formulaDef: "[mg]*100" }),
+    ];
+    const agg = E.aggregateMonthly(rows);
+    const m = E.buildModel([...dims, ...agg.rows], "U", agg.months);
+    const mg = m.byId.get("mg");
+    // the engine value: all AC months (1 080 − 480) / 1 080
+    assert.ok(Math.abs(mg.computed.ac - 600 / 1080) < 1e-12);
+    assert.strictEqual(E.windowValue(m, mg, "ac", 0, 5), mg.computed.ac, "without the flag: unchanged");
+    assert.ok(Math.abs(E.windowValue(m, mg, "ac", 0, 5, true) - 390 / 750) < 1e-12, "AC Jan..Jun: 52.0 %");
+    assert.ok(Math.abs(E.windowValue(m, mg, "pl", 0, 5, true) - 390 / 780) < 1e-12, "PL Jan..Jun: 50.0 %");
+    // a KPI on a KPI is windowed too; flows keep their window sums
+    assert.ok(Math.abs(E.windowValue(m, m.byId.get("mg2"), "ac", 0, 5, true) - 100 * 390 / 750) < 1e-9);
+    assert.strictEqual(E.windowValue(m, m.byId.get("rev"), "ac", 0, 5, true), 750);
+    assert.strictEqual(E.windowValue(m, m.byId.get("ebit"), "pl", 0, 5, true), 390);
+});
+
 console.log(`\n${n} engine test blocks passed`);

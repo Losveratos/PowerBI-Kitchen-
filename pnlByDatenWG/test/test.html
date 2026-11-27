@@ -126,6 +126,11 @@
 <div class="case"><h4>m97 · 1.9 · T01D · fester Berichtsmonat „Foo“ ohne Treffer · Rückfall auf den letzten AC-Monat August + Hinweis</h4><div class="stage" id="m97" style="width:1320px;height:800px"></div></div>
 <div class="case"><h4>m98 · 1.9 · T01D · vor 1.9 angewendet (reportMonth nicht gespeichert) · bleibt beim letzten AC-Monat August</h4><div class="stage" id="m98" style="width:1320px;height:800px"></div></div>
 <div class="case"><h4>m99 · 1.9 · klassische Tabelle · AC&FC bis Dez · Berichtsmonat period (Dezember) · Rolle leer</h4><div class="stage" id="m99" style="width:1320px;height:560px"></div></div>
+<div class="case"><h4>p31 · 1.9 · klassische Tabelle · Monat | YTD · fester Berichtsmonat Jun vor dem letzten Ist (Aug)</h4><div class="stage" id="p31" style="width:1320px;height:360px"></div></div>
+<div class="case"><h4>p32 · 1.9 · Balken · fester Berichtsmonat Jun: AC und PL über Jan bis Jun</h4><div class="stage" id="p32" style="width:1320px;height:360px"></div></div>
+<div class="case"><h4>p33 · 1.9 · Wasserfall · YTD · fester Berichtsmonat Jun</h4><div class="stage" id="p33" style="width:1320px;height:360px"></div></div>
+<div class="case"><h4>p34 · 1.9 · Baum · Mini-Brücken · fester Berichtsmonat Jun (Revenue PL 780, Δ −30, AC 750)</h4><div class="stage" id="p34" style="width:1320px;height:620px"></div></div>
+<div class="case"><h4>m100 · 1.9 · T03A · fester Berichtsmonat Jun: Marge über das Fenster (52.0 % / 50.0 %, +2.0 pp)</h4><div class="stage" id="m100" style="width:1320px;height:420px"></div></div>
 <div class="case"><h4>m46 · 1.7 · ⚡ Hochkontrast · T02A · Nicht-Ausnahmen gestrichelt ohne Füllung und Muster</h4><div class="stage" id="m46" style="width:1320px;height:800px"></div></div>
 <script src="locales.js"></script>
 <script src="visual.bundle.js"></script>
@@ -782,6 +787,19 @@ function runRmApplied(id, rows, tpl, cols, role) {
   runRmApplied("m98", R({ fc: "T01D", fcTo: 12 }), "T01D", { reportMonth: undefined });
   runRm("m99", R({ fcTo: 12 }), { titleBlock: { ...MT, periodLine: "2026" }, hierarchy: { defaultLevel: 1 }, toolbar: { show: false },
     numbers: { scaling: "none", decimals: 0 }, columns: { reportMonth: "period" }, state: { uiState: JSON.stringify({ blocks: { mtd: true, ytd: true, fy: false } }) } }, null);
+})();
+// p31 … p34, m100 — 1.9 report month BEFORE the last actuals month (fixed Jun, AC Jan..Aug):
+// every view reads the window Jan..Jun for AC, reference, Δ and the margin (MEGA_DEMO.statementRm)
+(function () {
+  const rows = MEGA_DEMO.statementRm();
+  const B = { titleBlock: { periodLine: "2026" }, hierarchy: { defaultLevel: 0 }, toolbar: { show: false },
+    numbers: { scaling: "none", decimals: 0, pctDecimals: 1 }, columns: { reportMonth: "fixed", reportMonthFixed: "Jun" } };
+  const ui = (o) => ({ state: { uiState: JSON.stringify(o) } });
+  runRm("p31", rows, { ...B, ...ui({ blocks: { mtd: true, ytd: true, fy: false } }) });
+  runRm("p32", rows, { ...B, ...ui({ view: "bars" }) });
+  runRm("p33", rows, { ...B, ...ui({ view: "waterfall" }) });
+  runRm("p34", rows, { ...B, ...ui({ view: "tree", treeV: 2, treeCard: "bridge" }) });
+  runRmApplied("m100", rows, "T03A", { reportMonth: "fixed", reportMonthFixed: "Jun" });
 })();
 // p30 — 1.8.4 classic table, Δ% pins: Financial income crosses zero ("n.a.", no pin), Other revenue +62.7 % capped with its head
 runRows("p30", W1_T03, { titleBlock: { ...MT, periodLine: "2026" }, hierarchy: { defaultLevel: 0 }, columns: { preset: "dpct" } });

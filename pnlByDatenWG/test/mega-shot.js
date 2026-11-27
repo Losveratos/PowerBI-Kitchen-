@@ -124,7 +124,7 @@ function readMega(id) {
         "m34", "m35", "m36", "m37", "m38", "m39", "m40", "m41", "m42", "m43", "m44", "m45", "m46", "m47", "m48", "m49", "m50", "m51", "m52", "m53", "m54", "m55", "m56", "m57", "m58", "m59", "m60", "m61", "m62", "m63", "m64", "m65", "m66", "m67", "m68", "m69", "m70", "m71",
         "m72", "m73", "m74", "m75", "m76", "m77", "m78", "m79", "m80", "m81", "m82", "m83", "m84", "m85", "m86",
         // 1.9 report month
-        "m87", "m88", "m89", "m90", "m91", "m92", "m93", "m94", "m95", "m96", "m97", "m98"];
+        "m87", "m88", "m89", "m90", "m91", "m92", "m93", "m94", "m95", "m96", "m97", "m98", "m100"];
     const S = {};
     for (const id of ids) {
         S[id] = await page.evaluate(readMega, id);
@@ -310,11 +310,106 @@ function readMega(id) {
     check("m87 1.9 a hit leaves no report-month note", !/Report month/.test(RM.n87), RM.n87);
     check("m96 1.9 T01D without AC data, minuend, AC&FC to Dec: the last FC month December", blocksAre("m96", "December"), heads("m96").slice(0, 2).join("|"));
     check("m97 1.9 fixed “Foo” names no month: back to the last AC month (August | _August)", blocksAre("m97", "August"), heads("m97").slice(0, 2).join("|"));
-    check("m97 1.9 … and the warnings say so", /Report month "Foo" is not on the period axis: the table shows the last month with AC data\./.test(RM.n97), RM.n97);
+    check("m97 1.9 … and the warnings say so", /Report month "Foo" is not on the period axis: the table shows the default report month\./.test(RM.n97), RM.n97);
     check("m98 1.9 T01D applied before 1.9 (no reportMonth stored): stays at the last AC month (August), no note",
         blocksAre("m98", "August") && RM.o98 && !("reportMonth" in RM.o98) && !/Report month/.test(RM.n98), heads("m98").slice(0, 2).join("|"));
     check("m99 1.9 classic table, reportMonth period (empty role value = unbound): month block December, YTD _Dec",
         /MTD Dec/.test(RM.classicHead) && /\(_Dec\)/.test(RM.classicHead), RM.classicHead.slice(0, 300));
+
+    // ---- 1.9 report month BEFORE the last actuals month (fixed Jun, AC Jan..Aug, MEGA_DEMO.statementRm):
+    // every view reads Jan..Jun — revenue AC 750 (all AC months would be 1 080), PL 780, ΔPL −30;
+    // margin AC 52.0 %, PL 50.0 %, +2.0 pp (over all months 55.6 % / 59.4 %)
+    const RB = await page.evaluate(() => {
+        const out = {};
+        for (const id of ["p31", "p32", "p33", "p34"]) {
+            const st = document.getElementById(id);
+            out[id] = [...st.querySelectorAll("svg text")].map(t => t.textContent)
+                .concat(st.innerText.split(/[\n\t]+/)).map(t => t.trim()).filter(Boolean);
+        }
+        return out;
+    });
+    for (const id of ["p31", "p32", "p33", "p34"]) {
+        const el = await page.$("#" + id);
+        await el.screenshot({ path: `${__dirname}/rm-${id}.png` });
+    }
+    const rbHas = (id, t) => RB[id].includes(nb(t));
+    const rbNone = (id, ts) => ts.every(t => !RB[id].some(x => x.includes(nb(t))));
+    check("p31 1.9 classic table, fixed Jun: YTD revenue AC 750 · PL 780 · ΔPL −30, cost 360 / 390, margin 52.0% vs PL 50.0% (+2.0pp)",
+        ["750", "780", "-30", "360", "390", "52.0%", "50.0%", "+2.0pp"].every(t => rbHas("p31", t)) && rbNone("p31", ["1 080", "55.6%", "59.4%"]),
+        RB.p31.slice(0, 80).join("|"));
+    check("p31 1.9 the month block is June (revenue AC 150, margin 60.0%)", rbHas("p31", "150") && rbHas("p31", "60.0%"));
+    check("p32 1.9 bars, fixed Jun: AC 750 (not 1 080), ΔPL −30, margin 52.0% +2.0pp",
+        ["750", "-30", "52.0%", "+2.0pp"].every(t => rbHas("p32", t)) && rbNone("p32", ["1 080", "55.6%"]), RB.p32.slice(0, 60).join("|"));
+    check("p33 1.9 waterfall YTD, fixed Jun: PL 780 → AC 750, ΔPL −30, margin 50.0% / 52.0%",
+        ["780", "750", "-30", "50.0%", "52.0%"].every(t => rbHas("p33", t)) && rbNone("p33", ["1 080", "1 920"]), RB.p33.slice(0, 60).join("|"));
+    check("p34 1.9 tree mini bridges, fixed Jun: Revenue PL 780 · Δ −30.0 · AC 750, margin PL 50.0% · AC 52.0% · +2.0pp",
+        ["780", "-30.0", "750", "50.0%", "52.0%", "+2.0pp"].every(t => rbHas("p34", t)) && rbNone("p34", ["1 080", "55.6%"]), RB.p34.slice(0, 60).join("|"));
+    check("m100 1.9 T03A, fixed Jun: revenue PY 720 · PL 780 · AC 750, margin 54.2% / 50.0% / 52.0%, ΔPL +2.0 pp",
+        ["720.0", "780.0", "750.0", "54.2%", "50.0%", "52.0%", "+2.0 pp"].every(t => anyText("m100", t)) && !anyText("m100", "1 080.0"),
+        allTexts("m100").slice(0, 40).join("|"));
+
+    // ---- 1.9 interaction: role changes between updates (cache, no rebuild), the reader's scenario
+    // under minuend, "back to template" after a changed report month, a role without a match
+    const RI = await page.evaluate(() => {
+        const out = {};
+        const mk = (id, w, h) => { const d = document.createElement("div"); d.id = id; d.className = "stage"; d.style.cssText = `width:${w}px;height:${h}px`; document.body.appendChild(d); return d; };
+        const rows = MEGA_DEMO.statementRm();
+        const base = { titleBlock: { periodLine: "2026" }, hierarchy: { defaultLevel: 0 }, toolbar: { show: false },
+            numbers: { scaling: "none", decimals: 0 }, state: { uiState: JSON.stringify({ blocks: { mtd: true, ytd: true, fy: false } }) } };
+        const head = (id) => (document.getElementById(id).innerText.match(/MTD \w+|\(_\w+\)/g) || []).join(" ");
+        const notes = (id) => [...document.getElementById(id).querySelectorAll('[data-pnl="footnotes"] div')].map(d => d.textContent).join(" | ");
+        // I1: one visual, the role changes from update to update
+        mk("ri1", 1500, 400);
+        const { v } = runRm("ri1", rows, base, "2026-05");
+        const up = (role, objects) => v.update({ dataViews: [rmDv(rows, objects || base, role)], viewport: { width: 1500, height: 400 }, type: 2 });
+        const ver0 = v.modelVer;
+        out.i1 = [["2026-05", head("ri1")]];
+        up("2026-06"); out.i1.push(["2026-06", head("ri1")]);
+        up(202605); out.i1.push(["202605", head("ri1")]);
+        up(202606); out.i1.push(["202606", head("ri1")]);
+        out.i1ver = v.modelVer - ver0;
+        // I4: a role without a match, then the role gone again
+        up("Quatsch"); out.i4miss = [head("ri1"), notes("ri1")];
+        up(undefined); out.i4none = [head("ri1"), notes("ri1")];
+        // I2: the reader's scenario view under minuend (T01D: AC to Aug, AC&FC to Nov)
+        const reg = MEGA_DEMO.regionsRm({ fc: "T01D" });
+        const R0 = { titleBlock: { periodLine: "2026" }, hierarchy: { defaultLevel: 0 }, toolbar: { show: false }, numbers: { scaling: "none" } };
+        mk("ri2", 1320, 800);
+        const r2 = runRm("ri2", reg, { ...R0, columns: { template: "T01D" } });
+        const megaHead = () => [...document.querySelectorAll('#ri2 svg[data-pnl="mega-head"] text')].slice(0, 2).map(t => t.textContent).join("|");
+        const written = (window.__persist || []).filter(x => x.id === "ri2").map(x => x.p)[0];
+        const cols = {}; const nums = {};
+        for (const m of written.merge) { if (m.objectName === "columns") { Object.assign(cols, m.properties); } if (m.objectName === "numbers") { Object.assign(nums, m.properties); } }
+        const stored = { ...R0, columns: { ...cols, template: "T01D", templateApplied: "T01D" }, numbers: { ...nums, scaling: "none" } };
+        const up2 = (extra, uiState) => r2.v.update({ dataViews: [rmDv(reg, { ...stored, ...(extra || {}), ...(uiState ? { state: { uiState: JSON.stringify(uiState) } } : {}) })],
+            viewport: { width: 1320, height: 800 }, type: 2 });
+        up2(); out.i2 = [["pane FC", megaHead()]];
+        up2(null, { megaMin: "ac" }); out.i2.push(["reader AC", megaHead()]);
+        up2(null, { megaMin: "fc" }); out.i2.push(["reader FC", megaHead()]);
+        // I3: "back to template" (edit mode, toolbar on) after a changed report month
+        mk("ri3", 1320, 800);
+        const h3 = makeHost("en-US"); h3.persistProperties = () => {};
+        const v3 = new Visual({ element: document.getElementById("ri3"), host: h3 });
+        const ed = (c) => { v3.update({ dataViews: [rmDv(reg, { ...stored, toolbar: { show: true }, columns: c })], viewport: { width: 1320, height: 800 }, type: 2, viewMode: 1 });
+            return !!document.querySelector('#ri3 [data-pnl="tb-template-reset"]'); };
+        out.i3 = {
+            asApplied: ed({ ...stored.columns }),
+            changed: ed({ ...stored.columns, reportMonth: "fixed", reportMonthFixed: "Oct" }),
+            pre19: ed(Object.fromEntries(Object.entries(stored.columns).filter(([k]) => k !== "reportMonth"))),
+            picker: !!document.querySelector('#ri3 [data-pnl="tb-template"]'),
+        };
+        return out;
+    });
+    check("I1 1.9 role between updates: May → Jun (text), 202605 → 202606 (number) switch the month block and the YTD marker",
+        JSON.stringify(RI.i1.map(x => x[1])) === JSON.stringify(["MTD May (_May)", "MTD Jun (_Jun)", "MTD May (_May)", "MTD Jun (_Jun)"]), JSON.stringify(RI.i1));
+    check("I1 1.9 … without rebuilding the model (the role is not in the fingerprint)", RI.i1ver === 0, String(RI.i1ver));
+    check("I4 1.9 a role without a match: the default month (Aug) and the note naming the value; the role gone: no note",
+        RI.i4miss[0] === "MTD Aug (_Aug)" && /Report month "Quatsch" is not on the period axis/.test(RI.i4miss[1])
+        && RI.i4none[0] === "MTD Aug (_Aug)" && !/Report month/.test(RI.i4none[1]), JSON.stringify([RI.i4miss, RI.i4none]));
+    check("I2 1.9 minuend follows the reader's scenario view: FC → November, AC → August, FC again → November",
+        JSON.stringify(RI.i2.map(x => x[1])) === JSON.stringify(["November|_November", "August|_August", "November|_November"]), JSON.stringify(RI.i2));
+    check("I3 1.9 back to template: none as applied, offered after reportMonth was changed, none for a report applied before 1.9",
+        RI.i3.picker && RI.i3.asApplied === false && RI.i3.changed === true && RI.i3.pre19 === false, JSON.stringify(RI.i3));
 
     // ---- 1.8 (B04) sort by Δ%, block order of the sheets (m53..m55) ----------------
     const leavesOf = (id, g) => S[id].rowIds.filter(x => x.startsWith(g + ":")).map(x => x.slice(g.length + 1)).join();
