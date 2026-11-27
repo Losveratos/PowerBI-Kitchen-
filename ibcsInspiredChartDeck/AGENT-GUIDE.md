@@ -42,26 +42,45 @@ gelistet und `all`“ ist unverändert: gleiche Attribute, gleiche Reihenfolge, 
 *Adressen in `chart.highlight`.* `parseEmphAddr(raw, bekannt, Σ-Namen)` (exportiert), `cfg.emphAddr`. Einträge wie bisher
 mit Komma getrennt; ein Komma zwischen Ziffern nach `Strahl:`/`ray:` ist das Dezimalkomma. Ein Eintrag, der eine
 Kategorie, einen Ebenennamen, eine Serie oder eine Kachel der Daten exakt benennt, bleibt ein Name (Kategorie „A@B“
-oder „Σ“ wie bisher). `cfg.highlight` selbst ist unverändert.
+oder „Σ“ wie bisher). `cfg.highlight` ist bis auf die `Strahl:`-Einträge unverändert: `stripEmphRays()` nimmt sie vor
+`listWithFlag` heraus (vorher wäre „Strahl:0,70“ als „strahl:0“ und „70“ gelistet). `splitEmphList()` schützt ein
+Komma zwischen Ziffern hinter `Strahl:`; `emphRayValues()` liest „0,70“, „0.70“, „70%“, „1.250,5“; eine einzelne
+Dreiergruppe („1.250“) gilt in beiden Lesarten, die Anzeigegenauigkeit entscheidet; sonst unbekannt.
 - `Kategorie@Serie` (genau ein `@`): nur das Stapelsegment (`emphSegHit`, in `attachInteraction` über
-  `p.stackSeries`); auch Differenzmarker mit `@Serie`.
+  `p.stackSeries`); auch Differenzmarker mit `@Serie`. `emphAddrOf` behält nur Adressen, deren Kategorie (voller Name der Stapelzeile) und Serie in den Daten zusammen vorkommen; andere entfallen still.
 - `Kachel|Kategorie`: nur in der Kachel, deren Name (lower case) `this.emphTile` trägt; `renderCell` setzt den Wert
   je Kachel (Wrapper um `renderCellRaw`), also auch Σ-, Ø- und Rest-Kachel über ihren Titel. Mit `all` alle Zahlen wie
   1.58, nur mit `data-target`/`data-addr` (Bestand und Fluss, gestapelte Fläche: dieselbe Zahl wie 1.58 über den markierten Weg).
-- `Σ` oder der Text von `chart.yearColumnLabel`: Jahressäule (`drawYearColumn`), Σ-Zeile der Tabelle, Σ-Zeile der
+- `Σ`, der Text von `chart.yearColumnLabel` oder (Entscheidung 27.11.2026) von `chart.stackTotalLabel`: Jahressäule (`drawYearColumn`), Σ-Zeile der Tabelle, Σ-Zeile der
   Stapelbalken samt Gesamtsumme im Σ-Panel bzw. in der Marimekko-Summenspalte (die Gesamtsumme „= 3.733“ ohne „= “),
   integrierte Brücke: Jahressumme (`value`), Netto-Callout (`delta`), Jahrespin (`deltaPct`).
 - `Strahl:0,70` bzw. `ray:0.70`: Beschriftung des Quotenstrahls, Vergleich über `scatterRatioText(k, "")`; zählt als
   `value` (mit `delta`/`deltaPct` keine Ellipse).
-`isEmph` kennt die Kategorien der Adressen (`Dez@Software` → Dez, `Süd|Jun` → Jun nur in Süd): mit Stil band fällt eine
-Adresse auf das Band ihrer Kategorie bzw. Kachel zurück, die Kategorie wird fett. `Σ` und `Strahl:` wirken nur mit
-Ellipse. Unbekannte Adressen entfallen still.
+`isEmph` kennt die Kategorien der Adressen: `Süd|Jun` → Jun nur in Süd (beide Stile), eine gültige Segment-Adresse
+`Dez@Software` → Dez nur im Stil band (Band und fett wie „Dez“); im Stil Ellipse bleibt die Kategorie unmarkiert und nur
+das Segment wird umkreist. Fläche, Bestand & Fluss, Abstandsmarker und Differenzmarker fragen `emphPlain` bzw.
+`emphTileHit` (kein Rückfall auf die Kategorie einer Segment-Adresse; die Fläche hat kein Segmentziel). Der
+Scatter-Zeitpfad umkreist Δ Y nur für eine gelistete Einheit; ein einzelner Pfad ohne Serienfeld nur, wenn eine
+seiner Perioden gelistet ist. `Σ` und `Strahl:` wirken nur mit Ellipse. Unbekannte Adressen entfallen still.
+**Verhaltensänderung für Bestandsberichte:** bisher wirkungslose Texte (`Σ`, Text von `yearColumnLabel` oder
+`stackTotalLabel`, `Kachel|Kategorie`, gültiges `Kategorie@Serie`, `Strahl:`) wirken jetzt (mit Ellipse bzw. band, wie
+oben). Namenslisten unverändert.
+
+*Ellipsen-Geometrie (nur gefilterte Ziele).* Pro Zahl (und Teilbereich) höchstens eine Ellipse, sobald ein gefiltertes
+Ziel beteiligt ist (Tabelle „Σ Total, Σ“: drei statt sechs; zusätzlich lässt die Tabelle das Σ-Ziel aus, wenn die
+Σ-Zeile schon per Name gelistet ist); Paare rein alter Ziele bleiben wie 1.58. Die Ellipse rückt in den Viewport
+(`viewW`/`viewH`, 1 px Rand), etwa Δ % am rechten Tabellenrand oder ein Strahl-Label an der Kante. Das Netto-Callout
+der integrierten Brücke trägt `emphCapsule` (Pille), `capsuleEllipse()` legt die Ellipse mit 4 px Abstand um die Pille.
+Kompakt-Kachel: das farbige zweite Label ist `deltaPct` (ohne Δ % `delta`).
+
+*Grenzen.* `Kachel|Σ` und `Kachel|Kategorie@Serie` nicht unterstützt (ohne Wirkung). Zweite Basis ohne Rolle
+(Backlog). Hierarchische Kategorien im Stapel: die Segment-Adresse nennt den vollen Kategorienamen der Stapelzeile (`p.cat`), ein Ebenenname allein gilt nicht.
 
 *Vorlagen.* C14 `highlightTarget: "delta"`, C15 `"deltaPct"`, C16 `"value"` (wirkt mit `highlightStyle=ellipse`).
 `highlightTarget` steht in `TPL_SINCE_158` (Bestandsberichte mit angewandter Vorlage bekommen keinen ↺-Chip, solange
 der Wert `all` ist); ein Vorlagenwechsel setzt es über `templateDefault` auf `all` zurück.
 
-Tests c1123 bis c1145 (Block `CK159`, 47 Stufen), Export-Parität `ELLIPSE_CASES` in `test/export-cases.js` (Tabelle, Stapel-Σ,
+Tests c1123 bis c1154 (Block `CK159`), Export-Parität `ELLIPSE_CASES` in `test/export-cases.js` (Tabelle, Stapel-Σ,
 Jahressäule, Kachel; Export und interaktiv umkreisen dieselben Zahlen). 1015 resjson-Keys je Sprache
 (`Chart_HighlightTarget`, `Desc_Chart_HighlightTarget`, `Enum_HlTarget_All`, `_Value`, `_Delta`, `_DeltaPct`;
 `Desc_Chart_Highlight` nennt die Adressen). Hash aller 1044 Bestands-Stufen gleich.

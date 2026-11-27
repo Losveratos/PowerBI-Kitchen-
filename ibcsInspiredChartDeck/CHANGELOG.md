@@ -10,14 +10,27 @@
 - **Adressen im Feld „Kategorien hervorheben“.** Mit dem Stil Ellipse zusätzlich zu Kategorienamen: `Dez@Software`
   (ein Stapelsegment), `Süd|Jun` (nur in der Kachel Süd, auch Σ-, Ø- und Rest-Kachel), `Σ` bzw. der Text der
   Jahressäule (Jahressäule, Σ-Zeile von Tabelle und Stapelbalken, Netto und Jahrespin der integrierten Brücke),
-  `Strahl:0,70` bzw. `ray:0.70` (Quotenstrahl im Scatter). „Ellipse um“ wirkt innerhalb der Adresse (`Σ` mit Δ ist das
-  Jahres-Δ). Ein gleichnamiger Kategoriename geht immer vor; unbekannte Adressen bleiben ohne Wirkung; im Stil band
-  fällt eine Adresse auf das Band ihrer Kategorie bzw. Kachel zurück.
+  `Strahl:0,70` bzw. `ray:0.70` (Quotenstrahl im Scatter, auch `Strahl:70%`). Auch der Text der Σ-Zeile im Stapel
+  (`chart.stackTotalLabel`, z. B. „World“ auf Blatt 02B) gilt als `Σ`. „Ellipse um“ wirkt innerhalb der Adresse (`Σ`
+  mit Δ ist das Jahres-Δ). Ein gleichnamiger Kategoriename geht immer vor. `Kategorie@Serie` gilt nur, wenn Kategorie
+  und Serie in den Daten zusammen vorkommen; sonst bleibt der Eintrag ohne Wirkung, ebenso unbekannte Adressen. Im
+  Stil band fällt eine gültige Segment-Adresse auf das Band ihrer Kategorie zurück, eine Kachel-Adresse auf das Band
+  der Kategorie in dieser Kachel; `Σ` und `Strahl:` wirken nur mit dem Stil Ellipse. Jede Zahl erhält höchstens eine
+  Ellipse (Name und Adresse auf derselben Zeile), Ellipsen am Rand rücken ins Visual, das Netto-Callout der
+  integrierten Brücke wird mit sichtbarem Abstand um die Pille umkreist.
 - **Vorlagen C14, C15, C16** setzen „Ellipse um“ auf Δ, Δ % bzw. Wert (wirkt beim Neu-Anwenden der Vorlage und
   zusammen mit dem Stil Ellipse).
-- **Bestehende Berichte:** unverändert. Mit dem Standard „Alle Zahlen“ und ohne Adressen zeichnet das Visual
-  bytegleich zu 1.58 (Hash aller 1044 Bestands-Stufen gleich); Berichte mit angewandter Vorlage C14 bis C16 bekommen
-  keinen „↺ Zum Template zurück“-Chip.
+- **Bestehende Berichte:** Namenslisten in „Kategorien hervorheben“ wirken wie bisher; mit dem Standard „Alle Zahlen“
+  zeichnet ein Bericht ohne Adressen bytegleich zu 1.58 (Hash aller 1044 Bestands-Stufen gleich), und Berichte mit
+  angewandter Vorlage C14 bis C16 bekommen keinen „↺ Zum Template zurück“-Chip. **Verhaltensänderung:** Einträge,
+  die bisher wirkungslos waren, wirken jetzt: `Σ`, der Text von `yearColumnLabel` oder `stackTotalLabel`,
+  `Kachel|Kategorie` und `Strahl:…` mit dem Stil Ellipse, `Kachel|Kategorie` und gültige `Kategorie@Serie` auch mit dem
+  Stil band. `Strahl:`-Einträge zählen nie als Kategorienamen (vorher hätte „Strahl:0,70“ eine Kategorie „70“
+  hervorgehoben).
+- **Grenzen:** `Kachel|Σ` und `Kachel|Kategorie@Serie` werden nicht unterstützt (ohne Wirkung). Die zweite Basis
+  (Δ2, Δ2 %) hat keine Rolle (Backlog). Ohne Rolle und daher ohne Ellipse bei Wert, Δ oder Δ %: PY/PL-Spalten der
+  Tabelle, Wasserfall, Kategorie-Brücke, GuV-Statement, Matrix, Pareto, Dumbbell, Slope, KPI-Karten, Endwert der
+  Serienlinien; Scatter-Marker nur mit „Alle Zahlen“.
 
 ## 1.58.0.0 (2026-11-25, Welle 1 aus dem Template-Prüfstand: Notation und KPI-Karten)
 
