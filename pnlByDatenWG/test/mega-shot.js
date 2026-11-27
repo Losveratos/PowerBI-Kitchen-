@@ -122,7 +122,9 @@ function readMega(id) {
     const ids = ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12", "m13", "m14", "m15", "m16",
         "m17", "m18", "m19", "m20", "m21", "m22", "m23", "m24", "m25", "m26", "m27", "m28", "m29", "m30", "m31", "m32", "m33",
         "m34", "m35", "m36", "m37", "m38", "m39", "m40", "m41", "m42", "m43", "m44", "m45", "m46", "m47", "m48", "m49", "m50", "m51", "m52", "m53", "m54", "m55", "m56", "m57", "m58", "m59", "m60", "m61", "m62", "m63", "m64", "m65", "m66", "m67", "m68", "m69", "m70", "m71",
-        "m72", "m73", "m74", "m75", "m76", "m77", "m78", "m79", "m80", "m81", "m82", "m83", "m84", "m85", "m86"];
+        "m72", "m73", "m74", "m75", "m76", "m77", "m78", "m79", "m80", "m81", "m82", "m83", "m84", "m85", "m86",
+        // 1.9 report month
+        "m87", "m88", "m89", "m90", "m91", "m92", "m93", "m94", "m95", "m96", "m97", "m98"];
     const S = {};
     for (const id of ids) {
         S[id] = await page.evaluate(readMega, id);
@@ -266,6 +268,54 @@ function readMega(id) {
             ids52[ids52.length - 1] === "__TOTAL__" && ids52.indexOf("L:Europe") < ids52.indexOf("L:Americas")
             && ids52.indexOf("L:Americas") < ids52.indexOf("L:Rest of World"), ids52.filter(x => x.startsWith("L:") || x === "__TOTAL__").join(","));
     }
+    // ---- 1.9 report month (m87..m99): T01D / T02E / T02F over the year 2026, AC Jan..Aug,
+    // the FC measure AC&FC, PY / PL the whole year, every December value 4 321 (never printed
+    // while November is the report month). Austria: FC Nov 690 (T01D) / 590 (T02E/F); FC
+    // _November = AC Jan..Aug 3 960 + FC Sep..Oct + Nov = 5 597 / 5 517; PY 5 078 · PL 5 611.
+    const RM = await page.evaluate(() => {
+        const box = (id) => document.getElementById(id);
+        const notes = (id) => [...box(id).querySelectorAll('[data-pnl="footnotes"] div')].map(d => d.textContent).join(" | ");
+        // the classic table (m99): the texts of its head
+        const classicHead = box("m99").innerText;
+        return { n97: notes("m97"), n98: notes("m98"), n87: notes("m87"), n89: notes("m89"), classicHead,
+            o98: (window.__rmObjects || {}).m98 || null, o89: (window.__rmObjects || {}).m89 || null,
+            dec: window.MEGA_DEMO.RM_DEC };
+    });
+    {
+        const el = await page.$("#m99");
+        await el.screenshot({ path: `${__dirname}/mega-m99.png` });
+    }
+    const anyText = (id, t) => S[id] && (S[id].body.some(x => x.t === nb(t)) || S[id].charts.some(c => c.labels.some(l => l.t === nb(t))));
+    const allTexts = (id) => S[id] ? S[id].body.map(x => x.t).concat(S[id].charts.flatMap(c => c.labels.map(l => l.t))) : [];
+    const blocksAre = (id, m) => heads(id)[0] === m && heads(id)[1] === "_" + m;
+    const noDec = (id) => !allTexts(id).some(t => t.replace(/ /g, " ").includes("4 321"));
+    for (const [id, how] of [["m87", "minuend, AC&FC to Nov"], ["m88", "role “November”, AC&FC to Dec"], ["m89", "no AC data, fixed “Nov”"]]) {
+        check(`${id} 1.9 T01D (${how}): blocks November | _November`, blocksAre(id, "November"), heads(id).slice(0, 2).join("|"));
+        check(`${id} 1.9 T01D: FC of November (Austria 690, World 3 921), _November = Jan..Nov (Austria FC 5 597, PY 5 078, PL 5 611)`,
+            anyText(id, "690") && anyText(id, "3 921") && anyText(id, "5 597") && anyText(id, "5 078") && anyText(id, "5 611"));
+        check(`${id} 1.9 T01D: December (4 321) never printed`, noDec(id));
+    }
+    for (const [id, how] of [["m90", "minuend, AC&FC to Nov"], ["m91", "fixed “2026-11”, AC&FC to Dec"], ["m92", "no AC data, role 202611"]]) {
+        check(`${id} 1.9 T02E (${how}): blocks November | _November`, blocksAre(id, "November"), heads(id).slice(0, 2).join("|"));
+        check(`${id} 1.9 T02E: FC Austria 590 in the month, 5 517 _November, PY 5 078; no December`,
+            anyText(id, "590") && anyText(id, "5 517") && anyText(id, "5 078") && noDec(id));
+    }
+    for (const [id, how] of [["m93", "minuend, AC&FC to Nov"], ["m94", "role as a date 30.11.2026"], ["m95", "no AC data, minuend"]]) {
+        check(`${id} 1.9 T02F (${how}): blocks November | _November`, blocksAre(id, "November"), heads(id).slice(0, 2).join("|"));
+        check(`${id} 1.9 T02F: FC Austria 590 / 5 517, PL 5 611 _November; no December`,
+            anyText(id, "590") && anyText(id, "5 517") && anyText(id, "5 611") && noDec(id));
+    }
+    check("m89 1.9 the author's fixed month over an applied T01D is kept (no template re-apply)",
+        RM.o89 && RM.o89.reportMonth === "fixed" && RM.o89.reportMonthFixed === "Nov" && !/Report month/.test(RM.n89), JSON.stringify(RM.o89 && RM.o89.reportMonth) + " " + RM.n89);
+    check("m87 1.9 a hit leaves no report-month note", !/Report month/.test(RM.n87), RM.n87);
+    check("m96 1.9 T01D without AC data, minuend, AC&FC to Dec: the last FC month December", blocksAre("m96", "December"), heads("m96").slice(0, 2).join("|"));
+    check("m97 1.9 fixed “Foo” names no month: back to the last AC month (August | _August)", blocksAre("m97", "August"), heads("m97").slice(0, 2).join("|"));
+    check("m97 1.9 … and the warnings say so", /Report month "Foo" is not on the period axis: the table shows the last month with AC data\./.test(RM.n97), RM.n97);
+    check("m98 1.9 T01D applied before 1.9 (no reportMonth stored): stays at the last AC month (August), no note",
+        blocksAre("m98", "August") && RM.o98 && !("reportMonth" in RM.o98) && !/Report month/.test(RM.n98), heads("m98").slice(0, 2).join("|"));
+    check("m99 1.9 classic table, reportMonth period (empty role value = unbound): month block December, YTD _Dec",
+        /MTD Dec/.test(RM.classicHead) && /\(_Dec\)/.test(RM.classicHead), RM.classicHead.slice(0, 300));
+
     // ---- 1.8 (B04) sort by Δ%, block order of the sheets (m53..m55) ----------------
     const leavesOf = (id, g) => S[id].rowIds.filter(x => x.startsWith(g + ":")).map(x => x.slice(g.length + 1)).join();
     const blockOrder = (id) => S[id].rowIds.filter(x => /^L:World¦/.test(x)).map(x => x.slice(8)).join();

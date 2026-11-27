@@ -35,12 +35,52 @@ test("every template writes exactly the switch set of the pre-1.3 inline code (n
             showPctRows: p.showPctRows,
             thresholds: p.thresholds, scenarioMarks: p.scenarioMarks, chartLabels: p.chartLabels,
             capBars: p.capBars, sort: p.sort, sortBlock: p.sortBlock, keepBlockOrder: p.keepBlockOrder, blockKind: p.blockKind, leftBlockKind: "month",
+            // 1.9 the report month: every template except "off" (FC templates minuend, the others ac)
+            ...(tpl === "off" ? {} : { reportMonth: p.min === "FC" ? "minuend" : "ac" }),
         }, tpl);
         // 1.8.4 roundedZero = plain travels with the templates whose sheets print 0.0
         assert.deepStrictEqual(sw.nums, tpl === "off" ? {} : { decimals: p.decimals, pctDecimals: p.pctDecimals,
             ...(p.roundedZero ? { roundedZero: p.roundedZero } : {}) }, tpl + " numbers");
         assert.deepStrictEqual(sw.title, p.headline ? { headline: true } : {}, tpl + " headline");
     }
+});
+
+test("1.9 report month: the FC templates write minuend, every other template ac, \"off\" leaves it alone", () => {
+    const fc = ["T01D", "T02E", "T02F", "T03B", "T04D", "T04E"];
+    for (const t of Object.keys(M.MEGA_PRESETS)) {
+        const want = t === "off" ? undefined : fc.includes(t) ? "minuend" : "ac";
+        assert.strictEqual(M.templateSwitches(t).cols.reportMonth, want, t);
+    }
+    // exactly the templates the gallery flags as forecast templates
+    assert.deepStrictEqual(M.HUB_TEMPLATES.filter(t => M.templateSwitches(t).cols.reportMonth === "minuend"), M.HUB_TEMPLATES.filter(M.templateNeedsFc));
+    // a report that does not store it (template applied before 1.9) shows no deviation for it
+    assert.deepStrictEqual(M.TEMPLATE_SWITCHES_1_9, ["reportMonth"]);
+    // the gallery preview carries it with the other switches
+    assert.strictEqual(M.miniObjects({ view: "table", tpl: "T01D", w: 1, h: 1 }, false).columns.reportMonth, "minuend");
+    assert.strictEqual(M.miniObjects({ view: "table", tpl: "T02A", w: 1, h: 1 }, false).columns.reportMonth, "ac");
+    // the property: default ac, the text field empty; capabilities carry both (PBIR writes them)
+    const cc = new M.VisualFormattingSettingsModel().columnsCard;
+    assert.strictEqual(String(cc.reportMonth.value.value), "ac");
+    assert.deepStrictEqual(cc.reportMonth.items.map(i => i.value), ["ac", "minuend", "period", "fixed"]);
+    assert.strictEqual(cc.reportMonthFixed.value, "");
+    const capCols = JSON.parse(fs.readFileSync(path.join(ROOT, "capabilities.json"), "utf8")).objects.columns.properties;
+    assert.deepStrictEqual(capCols.reportMonth.type.enumeration.map(e => e.value), ["ac", "minuend", "period", "fixed"]);
+    assert.deepStrictEqual(capCols.reportMonthFixed.type, { text: true });
+    // in the group Table right after the period sort
+    const names = cc.general.slices.map(x => x.name);
+    assert.strictEqual(names.indexOf("reportMonth"), names.indexOf("periodSort") + 1);
+    assert.strictEqual(names.indexOf("reportMonthFixed"), names.indexOf("periodSort") + 2);
+});
+
+test("1.9 the role reportMonth: a measure like filterInfo (max 1, values), in the field guide next to it", () => {
+    const caps = JSON.parse(fs.readFileSync(path.join(ROOT, "capabilities.json"), "utf8"));
+    const r = caps.dataRoles.find(x => x.name === "reportMonth");
+    assert.ok(r && r.kind === "Measure" && r.displayNameKey === "Role_ReportMonth" && r.descriptionKey === "RoleDesc_ReportMonth");
+    const map = caps.dataViewMappings[0];
+    assert.deepStrictEqual(map.conditions[0].reportMonth, { max: 1 });
+    assert.ok(map.categorical.values.select.some(x => x.bind && x.bind.to === "reportMonth"));
+    const extras = M.FIELD_GROUPS.find(g => g.id === "extras").roles.map(x => x.role);
+    assert.strictEqual(extras.indexOf("reportMonth"), extras.indexOf("filterInfo") + 1);
 });
 
 test("only 12G and 12H switch the headline on", () => {

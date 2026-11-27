@@ -113,6 +113,19 @@
 <div class="case"><h4>m78 · 1.8.4 · Gleitkomma-Rauschen ist kein Vorzeichenwechsel (Investment income 0.0, ΔPY% −100.0 %) · m79 negativer gekappter Pin mit Kopf · m80 Hochkontrast: gekappte FC-Pins behalten den Kopf</h4><div class="stage" id="m78" style="width:1320px;height:600px"></div><div class="stage" id="m79" style="width:1320px;height:700px"></div><div class="stage" id="m80" style="width:1320px;height:700px"></div></div>
 <div class="case"><h4>m81 · 1.8.4 · T02B auf einer flachen Kundenliste: keine Leerzeilen, Leerzeile nur vor Gesamt · m82 T02C Bierranking 1566 × 742 mit „Fläche maximieren“: wächst nur so weit, wie die Breite reicht · m83 ⚡ auf dem gedruckten Δ% (−9,96 % druckt −10,0 % und ist Ausnahme bei 10 %)</h4><div class="stage" id="m81" style="width:1320px;height:480px"></div><div class="stage" id="m82" style="width:1566px;height:742px"></div><div class="stage" id="m83" style="width:1320px;height:640px"></div></div>
 <div class="case"><h4>m84 · 1.8.4 · Liste aus Einkind-Gruppen behält ihre Blöcke · m85 Mischliste behält ihre Blöcke · m86 flache Liste unter ⚡ ausblenden bleibt dicht</h4><div class="stage" id="m84" style="width:1320px;height:420px"></div><div class="stage" id="m85" style="width:1320px;height:420px"></div><div class="stage" id="m86" style="width:1320px;height:480px"></div></div>
+<div class="case"><h4>m87 · 1.9 · T01D · AC Jan bis Aug, AC&FC bis Nov · Berichtsmonat minuend (frisch angewendet)</h4><div class="stage" id="m87" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m88 · 1.9 · T01D · AC&FC bis Dez · Rolle Berichtsmonat „November“ (Dezember nie gedruckt)</h4><div class="stage" id="m88" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m89 · 1.9 · T01D · ohne AC-Daten (nur PY/PL/FC bis Dez) · fester Berichtsmonat „Nov“</h4><div class="stage" id="m89" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m90 · 1.9 · T02E · AC Jan bis Aug, AC&FC bis Nov · minuend</h4><div class="stage" id="m90" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m91 · 1.9 · T02E · AC&FC bis Dez · fester Berichtsmonat „2026-11“</h4><div class="stage" id="m91" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m92 · 1.9 · T02E · ohne AC-Daten · Rolle als Zahl 202611</h4><div class="stage" id="m92" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m93 · 1.9 · T02F · AC Jan bis Aug, AC&FC bis Nov · minuend</h4><div class="stage" id="m93" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m94 · 1.9 · T02F · AC&FC bis Dez · Rolle als Datum 30.11.2026</h4><div class="stage" id="m94" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m95 · 1.9 · T02F · ohne AC-Daten · minuend (AC&FC bis Nov)</h4><div class="stage" id="m95" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m96 · 1.9 · T01D · ohne AC-Daten, AC&FC bis Dez · minuend: Dezember (letzter FC-Monat)</h4><div class="stage" id="m96" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m97 · 1.9 · T01D · fester Berichtsmonat „Foo“ ohne Treffer · Rückfall auf den letzten AC-Monat August + Hinweis</h4><div class="stage" id="m97" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m98 · 1.9 · T01D · vor 1.9 angewendet (reportMonth nicht gespeichert) · bleibt beim letzten AC-Monat August</h4><div class="stage" id="m98" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>m99 · 1.9 · klassische Tabelle · AC&FC bis Dez · Berichtsmonat period (Dezember) · Rolle leer</h4><div class="stage" id="m99" style="width:1320px;height:560px"></div></div>
 <div class="case"><h4>m46 · 1.7 · ⚡ Hochkontrast · T02A · Nicht-Ausnahmen gestrichelt ohne Füllung und Muster</h4><div class="stage" id="m46" style="width:1320px;height:800px"></div></div>
 <script src="locales.js"></script>
 <script src="visual.bundle.js"></script>
@@ -710,6 +723,65 @@ runRows("m83", MEGA_DEMO.regions().map(r => r.month === "2026-11" && r.account =
     ["Kaufpark", 2600, 2770], ["Billa Nord", 2400, 2510], ["Coop Süd", 2050, 2470], ["Mini Markt", 1500, 1340]];
   runRows("m86", cust.map(([c, pl, ac], i) => C(["Gesamt", c], i, pl, ac)), { titleBlock: { ...MT, measureLine: "Umsatz in kEUR", periodLine: "August 2026" },
     ...REG, columns: { template: "T02B" }, exceptions: { enabled: true, thresholdPct: 8, reference: "pl", mode: "hide" } }, "de-DE");
+})();
+// m87 … m99 — 1.9 report month (columns.reportMonth / reportMonthFixed, role reportMonth).
+// rmDv: the regions of the whole year 2026 (MEGA_DEMO.regionsRm), optionally with the
+// reportMonth role (one value on every row, as SELECTEDVALUE of a separate month table)
+function rmDv(rows, objects, role) {
+  const d = dvRows(rows, objects);
+  if (role !== undefined) {
+    d.categorical.values.push({ source: { roles: { reportMonth: true }, displayName: "Berichtsmonat", index: 0 }, values: rows.map(() => role) });
+  }
+  return d;
+}
+function runRm(id, rows, objects, role) {
+  const el = document.getElementById(id);
+  const host = makeHost("en-US");
+  host.persistProperties = (p) => { (window.__persist = window.__persist || []).push({ id, p }); };
+  const v = new Visual({ element: el, host });
+  v.update({ dataViews: [rmDv(rows, objects, role)], viewport: { width: el.clientWidth, height: el.clientHeight }, type: 2 });
+  (window.__visuals = window.__visuals || {})[id] = v;
+  return { el, v };
+}
+// a template applied in an earlier session (its switches stored, the host echoed them), then
+// the author's own columns on top: what a report saved after applying looks like
+function runRmApplied(id, rows, tpl, cols, role) {
+  const probe = document.createElement("div");
+  probe.style.cssText = "width:1320px;height:800px;position:absolute;left:-5000px;";
+  document.body.appendChild(probe);
+  let written = null;
+  const host = makeHost("en-US");
+  host.persistProperties = (p) => { written = written || p; };
+  new Visual({ element: probe, host }).update({ dataViews: [rmDv(rows, { columns: { template: tpl } })], viewport: { width: 1320, height: 800 }, type: 2 });
+  probe.remove();
+  const obj = {};
+  for (const m of written.merge) { obj[m.objectName] = { ...m.properties }; }
+  obj.columns = { ...obj.columns, template: tpl, templateApplied: tpl, ...cols };
+  obj.numbers = { ...obj.numbers, scaling: "none" };
+  for (const k of Object.keys(obj.columns)) { if (obj.columns[k] === undefined) { delete obj.columns[k]; } }
+  const out = runRm(id, rows, { titleBlock: { ...MT, periodLine: "November 2026 FC" }, ...REG, ...obj }, role);
+  window.__rmObjects = window.__rmObjects || {};
+  window.__rmObjects[id] = obj.columns;
+  return out;
+}
+(function () {
+  // scaling none: the full-year totals (December included) would switch the auto scaling to thousands
+  const RT = { titleBlock: { ...MT, periodLine: "November 2026 FC" }, ...REG, numbers: { scaling: "none" } };
+  const R = MEGA_DEMO.regionsRm;
+  runRm("m87", R({ fc: "T01D" }), { ...RT, columns: { template: "T01D" } });
+  runRm("m88", R({ fc: "T01D", fcTo: 12 }), { ...RT, columns: { template: "T01D" } }, "November");
+  runRmApplied("m89", R({ fc: "T01D", fcTo: 12, noAc: true }), "T01D", { reportMonth: "fixed", reportMonthFixed: "Nov" });
+  runRm("m90", R(), { ...RT, columns: { template: "T02E" } });
+  runRmApplied("m91", R({ fcTo: 12 }), "T02E", { reportMonth: "fixed", reportMonthFixed: "2026-11" });
+  runRm("m92", R({ fcTo: 12, noAc: true }), { ...RT, columns: { template: "T02E" } }, 202611);
+  runRm("m93", R(), { ...RT, columns: { template: "T02F" } });
+  runRm("m94", R({ fcTo: 12 }), { ...RT, columns: { template: "T02F" } }, new Date(2026, 10, 30));
+  runRm("m95", R({ noAc: true }), { ...RT, columns: { template: "T02F" } });
+  runRm("m96", R({ fc: "T01D", fcTo: 12, noAc: true }), { ...RT, columns: { template: "T01D" } });
+  runRmApplied("m97", R({ fc: "T01D", fcTo: 12 }), "T01D", { reportMonth: "fixed", reportMonthFixed: "Foo" });
+  runRmApplied("m98", R({ fc: "T01D", fcTo: 12 }), "T01D", { reportMonth: undefined });
+  runRm("m99", R({ fcTo: 12 }), { titleBlock: { ...MT, periodLine: "2026" }, hierarchy: { defaultLevel: 1 }, toolbar: { show: false },
+    numbers: { scaling: "none", decimals: 0 }, columns: { reportMonth: "period" }, state: { uiState: JSON.stringify({ blocks: { mtd: true, ytd: true, fy: false } }) } }, null);
 })();
 // p30 — 1.8.4 classic table, Δ% pins: Financial income crosses zero ("n.a.", no pin), Other revenue +62.7 % capped with its head
 runRows("p30", W1_T03, { titleBlock: { ...MT, periodLine: "2026" }, hierarchy: { defaultLevel: 0 }, columns: { preset: "dpct" } });
