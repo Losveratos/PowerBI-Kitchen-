@@ -1487,8 +1487,9 @@ function formatCarriesMagnitude(fmt: string | undefined): boolean {
 
 /**
  * 1.60: scaling commas of a format string (Excel style "#,##0.0," = thousands, "0,," =
- * millions). Per ";" section: the commas behind the last digit placeholder (0 # ?)
- * divide by 1000 each; text in "…" or '…', escapes (\x) and […] blocks do not count.
+ * millions). Per ";" section: the commas behind the last digit placeholder (0 # ?) and
+ * a run of commas right before the decimal point ("#,##0,.00") divide by 1000 each;
+ * text in "…" or '…', escapes (\x) and […] blocks do not count.
  * Returns the divisor of every section and the format without those commas, or null
  * when no section scales (the format then stays exactly as it was).
  */
@@ -1519,9 +1520,20 @@ export function formatScaling(fmt: string | undefined): { divs: number[]; stripp
         }
         let last = -1;
         for (let i = 0; i < sec.length; i++) { if (plain[i] && /[0#?]/.test(sec[i])) { last = i; } }
+        // 1.60 (Nachtrag): a run of commas directly between a digit placeholder and the
+        // decimal point scales as well ("#,##0,.00" = thousands, "0,,.0" = millions)
+        const beforePoint = new Set<number>();
+        const pt = sec.split("").findIndex((c, i) => plain[i] && c === ".");
+        if (pt > 0) {
+            let j = pt - 1;
+            while (j >= 0 && plain[j] && sec[j] === ",") { j--; }
+            if (j >= 0 && j < pt - 1 && plain[j] && /[0#?]/.test(sec[j])) {
+                for (let k = j + 1; k < pt; k++) { beforePoint.add(k); }
+            }
+        }
         let n = 0, txt = "";
         for (let i = 0; i < sec.length; i++) {
-            if (last >= 0 && i > last && plain[i] && sec[i] === ",") { n++; continue; }
+            if ((last >= 0 && i > last && plain[i] && sec[i] === ",") || beforePoint.has(i)) { n++; continue; }
             txt += sec[i];
         }
         divs.push(Math.pow(1000, n));

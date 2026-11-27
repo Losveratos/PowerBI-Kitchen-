@@ -12389,6 +12389,20 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     runCap("c1186k", kdv("#,##0.0,", { chart: { orientation: "cards" } }), 960, 200);
     check(tQ("c1186k").some(t => /^81,5$/.test(t)) && !tQ("c1186k").some(t => /\d,$|81\.512/.test(t)), `c1186k: ${tQ("c1186k").filter(t => /\d/.test(t)).slice(0, 12).join(" | ")}`);
   }
+  // ---- c1187 · Nachtrag: commas right before the decimal point ("#,##0,.00") scale as well
+  check(same(sc("#,##0,.00"), { divs: [1000], stripped: "#,##0.00" }) && same(sc("0,,.0"), { divs: [1e6], stripped: "0.0" })
+    && same(sc("#,##0,.0,"), { divs: [1e6], stripped: "#,##0.0" }) && sc("#,##0.00") === null && sc("#,##0 \",.\"") === null
+    && same(sc("#,##0,.00;(#,##0,.00)"), { divs: [1000, 1000], stripped: "#,##0.00;(#,##0.00)" }),
+    "c1187: Kommas vor dem Dezimalpunkt teilen ebenfalls");
+  addStage("c1187", "CK160 · Kommas · Format „#,##0,.00“ (Komma vor dem Dezimalpunkt) · 81.512 zeigt 81,5", 960, 420);
+  addStage("c1187t", "CK160 · Kommas · Tabelle mit „#,##0,.00“", 960, 300);
+  {
+    runCap("c1187", kdv("#,##0,.00"), 960, 420);
+    check(has("c1187", "81,5") && has("c1187", "72,4") && !tQ("c1187").some(t => /^82$|81\.512/.test(t)),
+      `c1187: ${tQ("c1187").filter(t => /\d/.test(t)).slice(0, 10).join(" | ")}`);
+    runCap("c1187t", kdv("#,##0,.00", { chart: { orientation: "table", showTotal: true } }), 960, 300);
+    check(has("c1187t", "81,5") && !tQ("c1187t").some(t => /81\.512/.test(t)), `c1187t: ${tQ("c1187t").filter(t => /\d/.test(t)).slice(0, 10).join(" | ")}`);
+  }
 }
 // ---- CK160-KOMMA-END
 // ---- CK160-K2-START

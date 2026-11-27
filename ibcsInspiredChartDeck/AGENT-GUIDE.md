@@ -57,7 +57,8 @@ Zählung je Modus, `data-px` gegen gezeichnete Rechtecke, `lastPanelK`, `lastSca
 fixedMax über und unter den Daten, negative Werte, Kappung, fixedVarMax, Achsenschnitt, Zoom, Δ-only.
 
 *Skalierende Kommas (Fehlerkorrektur).* Keine Property. `formatScaling(fmt)` (exportiert) liest je `;`-Abschnitt die
-Kommas hinter dem letzten Ziffernplatzhalter (`0`, `#`, `?`) als Teiler 1000 je Komma; Text in `"…"` und `'…'`,
+Kommas hinter dem letzten Ziffernplatzhalter (`0`, `#`, `?`) und (Nachtrag) eine Kommafolge direkt zwischen einem
+Platzhalter und dem Dezimalpunkt (`#,##0,.00`, `0,,.0`) als Teiler 1000 je Komma; Text in `"…"` und `'…'`,
 Escapes (`\x`) und `[…]` zählen nicht. Ergebnis `{ divs, stripped }` (Teiler je Abschnitt, Format ohne diese Kommas)
 oder null; `formatDivisor(fmt)` gibt den Teiler des positiven Abschnitts (1 ohne). `buildFormatter` teilt den Wert
 vorab (Abschnitt nach Vorzeichen: negativ → zweiter, null → dritter, sonst erster) und gibt `stripped` an
@@ -67,9 +68,9 @@ in `sumSafeAdjust`, Tabellen-Σ, Rundungshinweis, `bridgeLabels`, `makeVarFormat
 Tick- und Δ-Texten im Scatter und der Konsistenzprüfung von Bestand & Fluss; `formatterParams` setzt bei solchen Formaten
 die Genauigkeit nicht mehr auf 0 (die geteilten Werte sind keine ganzen Zahlen) und `formatCarriesMagnitude` erkennt sie
 über `formatDivisor`. Vorher: `#,##0.0,` zeigte 81 512 als „82“ (Grafik) bzw. „81.512,0,“ (Tabelle), mit Anzeigeeinheit
-„81,5K,“. Formate ohne skalierende Kommas bleiben bytegleich, ein Komma vor dem Dezimalpunkt (`#,##0,.00`) bleibt wie
-bisher bei formattingutils. Tests c1180 bis c1186 (`#,##0.0,`, `#,##0,,`, `#,##0.0,;(#,##0.0,)`, `0.0,`, Literal
-`"T,€"`, Anzeigeeinheit K, Tabelle, KPI-Karten).
+„81,5K,“; `#,##0,.00` (von formattingutils selbst skaliert, aber mit der Genauigkeit des ungeteilten Werts) zeigte „82“.
+Formate ohne skalierende Kommas bleiben bytegleich. Tests c1180 bis c1187 (`#,##0.0,`, `#,##0,,`, `#,##0.0,;(#,##0.0,)`,
+`0.0,`, Literal `"T,€"`, Anzeigeeinheit K, Tabelle, KPI-Karten, `#,##0,.00` in Säulen und Tabelle).
 
 *K2 · `scale.fixedMin`.* Zahl (`NumUpDown`, Standard 0 = automatisch, Höchstwert 0), Formatbereich-Gruppe
 „Skalen-Sync“ direkt nach `fixedMax` (Keys `Scale_FixedMin`, `Desc_Scale_FixedMin`). Gegenstück zu `fixedMax`: die

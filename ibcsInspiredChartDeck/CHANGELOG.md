@@ -8,7 +8,8 @@
   1124 Bestands-Stufen gleich, sobald die Marken herausgefiltert sind). Ohne Marke: KPI-Karten, Scatter, Slope, Matrix.
 - **Fehlerkorrektur: skalierende Kommas im Formatstring.** Ein Measure mit Format wie `#,##0.0,` (Tausender) oder
   `#,##0,,` (Millionen) zeigt 81.512 jetzt als „81,5“ statt „82“ oder „81.512,0,“; Abschnitte für negative Werte
-  (`#,##0.0,;(#,##0.0,)`) und Formate ohne Tausendertrennzeichen (`0.0,`) ebenso. Ist im Formatbereich eine
+  (`#,##0.0,;(#,##0.0,)`), Formate ohne Tausendertrennzeichen (`0.0,`) und Kommas direkt vor dem Dezimalpunkt
+  (`#,##0,.00`, vorher ebenfalls „82“) ebenso. Ist im Formatbereich eine
   Anzeigeeinheit (Tausend, Millionen …) gewählt, gilt sie und das Format teilt nicht zusätzlich. Es ändern sich nur
   Berichte mit solchen Formaten; ein Komma in Anführungszeichen (`"T,€"`) bleibt Text.
 - **Neue Einstellung „Skalen-Höchst-Minimum“ (`scale.fixedMin`, K2).** Gegenstück zum Skalen-Mindest-Maximum für
