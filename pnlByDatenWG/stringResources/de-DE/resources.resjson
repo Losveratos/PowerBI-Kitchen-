@@ -592,7 +592,7 @@
   "Role_FilterInfo": "Filter-Info (Fußzeile)",
   "RoleDesc_FilterInfo": "Text-Measure mit dem aktuellen Filterkontext (z. B. via CONCATENATEX/SELECTEDVALUE) — wird als zweite Fußzeile angezeigt, wenn die Filter-Fußzeile aktiv ist.",
   "Role_ReportMonth": "Berichtsmonat",
-  "RoleDesc_ReportMonth": "Measure (Text, Zahl oder Datum) mit dem Berichtsmonat, z. B. SELECTEDVALUE einer eigenen Monatstabelle. Gewinnt vor der Einstellung im Formatbereich; die Periodenachse behält alle Monate.",
+  "RoleDesc_ReportMonth": "Measure (Text oder Zahl) mit dem Berichtsmonat, z. B. SELECTEDVALUE einer eigenen Monatstabelle. Gewinnt vor der Einstellung im Formatbereich; die Periodenachse behält alle Monate.",
   "UI_TipRow": "Zeile",
   "UI_TipMateriality": "Wesentlichkeit",
   "UI_TipMaterialityBelow": "unter Schwelle — grau dargestellt",

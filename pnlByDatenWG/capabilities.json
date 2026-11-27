@@ -151,8 +151,8 @@
             "displayName": "Report month",
             "displayNameKey": "Role_ReportMonth",
             "kind": "Measure",
-            "requiredTypes": [ { "text": true }, { "numeric": true }, { "integer": true }, { "dateTime": true } ],
-            "description": "Measure (text, number or date) naming the report month, e.g. SELECTEDVALUE of a separate month table. Wins over the format pane setting; the period axis keeps every month.",
+            "requiredTypes": [ { "text": true }, { "numeric": true }, { "integer": true } ],
+            "description": "Measure (text or number) naming the report month, e.g. SELECTEDVALUE of a separate month table. Wins over the format pane setting; the period axis keeps every month.",
             "descriptionKey": "RoleDesc_ReportMonth"
         },
         {

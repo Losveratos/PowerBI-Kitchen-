@@ -592,7 +592,7 @@
   "Role_FilterInfo": "Información de filtros (pie)",
   "RoleDesc_FilterInfo": "Medida de texto con el contexto de filtro actual (p. ej. mediante CONCATENATEX/SELECTEDVALUE) — se muestra como una segunda línea de pie de página cuando el pie de filtro está activo.",
   "Role_ReportMonth": "Mes del informe",
-  "RoleDesc_ReportMonth": "Medida (texto, número o fecha) con el mes del informe, p. ej. SELECTEDVALUE de una tabla de meses propia. Tiene prioridad sobre el ajuste del panel de formato; el eje de períodos conserva todos los meses.",
+  "RoleDesc_ReportMonth": "Medida (texto o número) con el mes del informe, p. ej. SELECTEDVALUE de una tabla de meses propia. Tiene prioridad sobre el ajuste del panel de formato; el eje de períodos conserva todos los meses.",
   "UI_TipRow": "Fila",
   "UI_TipMateriality": "Materialidad",
   "UI_TipMaterialityBelow": "por debajo del umbral: se muestra en gris",

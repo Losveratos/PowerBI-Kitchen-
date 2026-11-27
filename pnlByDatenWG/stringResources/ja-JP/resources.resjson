@@ -592,7 +592,7 @@
   "Role_FilterInfo": "フィルター情報（フッター）",
   "RoleDesc_FilterInfo": "現在のフィルターコンテキストを保持するテキストメジャー（例：CONCATENATEX/SELECTEDVALUE経由）。フィルターフッターが有効な場合、2行目のフッターとして表示される。",
   "Role_ReportMonth": "報告月",
-  "RoleDesc_ReportMonth": "報告月を返すメジャー（テキスト、数値、日付）。例：別の月テーブルの SELECTEDVALUE。書式ペインの設定より優先され、期間軸はすべての月を保ちます。",
+  "RoleDesc_ReportMonth": "報告月を返すメジャー（テキストまたは数値）。例：別の月テーブルの SELECTEDVALUE。書式ペインの設定より優先され、期間軸はすべての月を保ちます。",
   "UI_TipRow": "行",
   "UI_TipMateriality": "重要性",
   "UI_TipMaterialityBelow": "しきい値未満 — グレー表示",

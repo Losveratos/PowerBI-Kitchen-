@@ -592,7 +592,7 @@
   "Role_FilterInfo": "Filter info (footer)",
   "RoleDesc_FilterInfo": "Text measure carrying the current filter context (e.g. via CONCATENATEX/SELECTEDVALUE) — shown as a second footer line when the filter footer is enabled.",
   "Role_ReportMonth": "Report month",
-  "RoleDesc_ReportMonth": "Measure (text, number or date) naming the report month, e.g. SELECTEDVALUE of a separate month table. Wins over the format pane setting; the period axis keeps every month.",
+  "RoleDesc_ReportMonth": "Measure (text or number) naming the report month, e.g. SELECTEDVALUE of a separate month table. Wins over the format pane setting; the period axis keeps every month.",
   "UI_TipRow": "Row",
   "UI_TipMateriality": "Materiality",
   "UI_TipMaterialityBelow": "below threshold — shown in gray",

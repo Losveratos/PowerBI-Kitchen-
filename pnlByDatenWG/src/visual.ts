@@ -2520,7 +2520,7 @@ export class Visual implements IVisual {
         return { source: pick.source, token: pick.token, idx, miss: idx < 0 };
     }
 
-    /** 1.9 first non-empty value of the bound reportMonth measure (text, number or date) */
+    /** 1.9 first non-empty value of the bound reportMonth measure (text or number; a Date is read too) */
     private readReportMonthRole(dataView: DataView): string | null {
         const col = (dataView.categorical?.values ?? []).find(v => v.source.roles && v.source.roles["reportMonth"]);
         if (!col) { return null; }
