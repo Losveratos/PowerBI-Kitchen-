@@ -40,6 +40,8 @@
   "Title_Show": "Show IBCS title",
   "Title_Kpi": "KPI name (auto if empty)",
   "Title_Period": "Period (auto if empty)",
+  "Title_UnitLine": "Reporting unit (line above)",
+  "Desc_Title_UnitLine": "Line above the KPI name: who reports, e.g. company, segment or consolidation scope. Empty = no line.",
   "Title_Message": "Message line",
   "Chart_Orientation": "Chart type",
   "Chart_SmartStart": "Smart-Start suggestions",

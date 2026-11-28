@@ -170,6 +170,14 @@ vor dem Titel gezeichnet) liegt, bis 8 px vor den Chip; der Zeilenumbruch bleibt
 Umschalten nicht). Ohne Chip (Lesemodus, Export ohne Interaktion) bytegleich. Gilt für alle Modi mit IBCS-Titel, nicht
 nur KPI-Karten. Tests c1204 (Titelende vor dem Chip, „…“, gleiche Zeilenzahl), c1204x gegen c1204xr (Export gleich).
 
+*K4 · `ibcsTitle.unitLine`* (Text, leer; Karte „IBCS-Titel“ direkt nach `show`; Keys `Title_UnitLine`,
+`Desc_Title_UnitLine`). Die IBCS-Zeile „wer“ (Unternehmen, Segment, Konsolidierungskreis) über der KPI-Zeile, gleicher
+Name und gleiche Rolle wie `titleBlock.unitLine` im P&L-Visual. `drawTitleBlock` zeichnet sie als
+`text[data-icd="title-unit-line"]` (Schrift wie die KPI-Zeile, normal, Grundlinie `f1 + 2`) und schiebt KPI-Zeile und
+Botschaft um eine Titelzeile (`round(1,25 · f1)`, bei Schrift 12: 15 px) nach unten; die Plotfläche wird entsprechend
+niedriger. Die Zeile wird am Rand und vor einem Modus-Chip gekürzt, zählt für `titleRightX` mit (KPI-Knöpfe). Leer =
+bytegleich. Test c1205 (Säulen, Referenz, KPI-Karten). 1029 resjson-Keys je Sprache.
+
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
 *Property.* `chart.highlightTarget` („Ellipse um“: `all` | `value` | `delta` | `deltaPct`, Standard `all`, Gruppe
@@ -1541,6 +1549,7 @@ Enum-Labels:
 | Property | Typ | Standard | Werte / Beschreibung |
 | --- | --- | --- | --- |
 | `show` | bool | `true` | Standardisierter IBCS-Titel: KPI · Einheit · Zeitraum: Szenarien. |
+| `unitLine` | text | leer | Zeile über dem KPI-Namen: wer berichtet, z. B. Unternehmen, Segment oder Konsolidierungskreis. Leer = keine Zeile. |
 | `kpi` | text | leer | – |
 | `period` | text | leer | – |
 | `message` | text | leer | – |

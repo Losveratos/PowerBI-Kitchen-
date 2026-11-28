@@ -40,6 +40,8 @@
   "Title_Show": "IBCS-Titel anzeigen",
   "Title_Kpi": "KPI-Name (leer = automatisch)",
   "Title_Period": "Zeitraum (leer = automatisch)",
+  "Title_UnitLine": "Berichtseinheit (Zeile darüber)",
+  "Desc_Title_UnitLine": "Zeile über dem KPI-Namen: wer berichtet, z. B. Unternehmen, Segment oder Konsolidierungskreis. Leer = keine Zeile.",
   "Title_Message": "Botschafts-Zeile",
   "Chart_Orientation": "Chart-Typ",
   "Chart_SmartStart": "Smart-Start-Vorschläge",

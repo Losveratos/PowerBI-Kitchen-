@@ -12710,6 +12710,25 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
       && svgOf("c1204x") === svgOf("c1204xr"),
       `c1204: Titelende ${firstLineRight.toFixed(0)} vor Chip ${chip ? chip.getAttribute("x") : "-"}, Zeilen ${lines("c1204")}/${lines("c1204r")}, „…“ ${/…/.test(title("c1204").textContent)}, Export gleich ${svgOf("c1204x") === svgOf("c1204xr")}`);
   }
+  // ---- c1205 · K4: ibcsTitle.unitLine above the KPI line (like the P&L visual's titleBlock.unitLine)
+  addStage("c1205", "CK160 · K4 · Titelzeile „wer“ (ibcsTitle.unitLine) über der KPI-Zeile", 960, 420);
+  addStage("c1205r", "CK160 · K4 · Referenz ohne unitLine", 960, 420);
+  addStage("c1205k", "CK160 · K4 · KPI-Karten mit unitLine", 960, 220);
+  {
+    const uDv = (t, o) => dataView(months.slice(0, 6), [col("actual", ac.slice(0, 6), "#,0 €"), col("previousYear", py.slice(0, 6), "#,0 €")],
+      Object.assign({ ibcsTitle: Object.assign({ kpi: "Umsatz", period: "Jan bis Jun 2026" }, t) }, o || {}));
+    runCap("c1205", uDv({ unitLine: "Contoso Konzern · konsolidiert" }), 960, 420);
+    runCap("c1205r", uDv({}), 960, 420);
+    runCap("c1205k", uDv({ unitLine: "Contoso Konzern · konsolidiert" }, { chart: { orientation: "cards" } }), 960, 220);
+    const ul = qq("c1205", '[data-icd="title-unit-line"]')[0];
+    const tt = id => qq(id, "svg > text").find(t => /Umsatz/.test(t.textContent));
+    const len = id => +qq(id, 'svg > g[data-icd="scale"][data-panel="main"]')[0].getAttribute("data-len");
+    const f1 = 12, uH = Math.round(f1 * 1.25);
+    check(!!ul && ul.textContent === "Contoso Konzern · konsolidiert" && +ul.getAttribute("y") === f1 + 2
+      && +tt("c1205").getAttribute("y") === f1 + 2 + uH && +tt("c1205r").getAttribute("y") === f1 + 2
+      && !qq("c1205r", '[data-icd="title-unit-line"]').length && len("c1205r") > len("c1205") && qq("c1205k", '[data-icd="title-unit-line"]').length === 1,
+      `c1205: Zeile ${ul ? ul.getAttribute("y") : "-"}, KPI-Zeile ${tt("c1205").getAttribute("y")} statt ${tt("c1205r").getAttribute("y")}, Plot ${len("c1205")} statt ${len("c1205r")}`);
+  }
 }
 // ---- CK160-KPI-END
 </script>

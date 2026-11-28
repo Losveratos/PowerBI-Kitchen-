@@ -40,6 +40,8 @@
   "Title_Show": "Mostrar título IBCS",
   "Title_Kpi": "Nombre del KPI (automático si vacío)",
   "Title_Period": "Periodo (automático si vacío)",
+  "Title_UnitLine": "Unidad informante (línea superior)",
+  "Desc_Title_UnitLine": "Línea sobre el nombre del KPI: quién informa, p. ej. empresa, segmento o perímetro de consolidación. Vacío = sin línea.",
   "Title_Message": "Línea de mensaje",
   "Chart_Orientation": "Tipo de gráfico",
   "Chart_SmartStart": "Sugerencias Smart-Start",

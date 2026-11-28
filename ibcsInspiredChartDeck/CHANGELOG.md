@@ -37,6 +37,8 @@
   Δ-Block. Nur Karten mit dieser Überlappung ändern sich.
 - **Titel vor dem Modus-Chip:** Im Kommentar-, Struktur- und Vergleichsmodus endet ein langer Titel mit „…“ vor dem
   Chip, statt unter ihm weiterzulaufen. Lesemodus und Export bleiben unverändert.
+- **Neue Einstellung „Berichtseinheit (Zeile darüber)“ (`ibcsTitle.unitLine`, K4).** Die Titelzeile „wer“
+  (Unternehmen, Segment, Konsolidierungskreis) über dem KPI-Namen, wie im P&L-Visual. Leer = keine Zeile, wie bisher.
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 

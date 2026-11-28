@@ -425,6 +425,18 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
         value: true
     });
 
+    // 1.60 (K4): the IBCS "who" line above the KPI line, same name and role as the P&L
+    // visual's titleBlock.unitLine; empty = no line (the title block stays as it was)
+    unitLine = new formattingSettings.TextInput({
+        name: "unitLine",
+        displayName: "Reporting unit (line above)",
+        displayNameKey: "Title_UnitLine",
+        description: "Zeile über dem KPI-Namen: wer berichtet, z. B. Unternehmen, Segment oder Konsolidierungskreis. Leer = keine Zeile.",
+        descriptionKey: "Desc_Title_UnitLine",
+        placeholder: "z. B. Contoso Konzern · konsolidiert",
+        value: ""
+    });
+
     kpi = new formattingSettings.TextInput({
         name: "kpi",
         displayName: "KPI name (auto if empty)",
@@ -480,7 +492,7 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
     name: string = "ibcsTitle";
     displayName: string = "IBCS title";
     displayNameKey: string = "Card_IbcsTitle";
-    slices: Array<FormattingSettingsSlice> = [this.show, this.kpi, this.period, this.message, this.autoMessage, this.footer, this.filterFooter];
+    slices: Array<FormattingSettingsSlice> = [this.show, this.unitLine, this.kpi, this.period, this.message, this.autoMessage, this.footer, this.filterFooter];
 }
 
 export class ChartCardSettings extends formattingSettings.CompositeCard {

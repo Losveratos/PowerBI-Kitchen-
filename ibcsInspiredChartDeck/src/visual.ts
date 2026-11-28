@@ -22823,8 +22823,15 @@ export class Visual implements IVisual {
 
         const k = this.fontK;
         const f1 = Math.round(12 * k), f2 = Math.round(11 * k);
+        // 1.60 (K4): "who" line above the KPI line (ibcsTitle.unitLine, like the P&L visual's
+        // titleBlock.unitLine); empty = no line, every other line keeps its place
+        const unitLine = String(s.unitLine.value || "").trim();
+        const uH = unitLine ? Math.round(f1 * 1.25) : 0;
+        const ut = unitLine ? this.el("text", {
+            x: 6, y: f1 + 2, "font-size": f1, "font-family": FONT, fill: cfg.ink, "data-icd": "title-unit-line"
+        }, this.svg) : null;
         const t = this.el("text", {
-            x: 6, y: f1 + 2, "font-size": f1, "font-family": FONT, fill: cfg.ink
+            x: 6, y: f1 + 2 + uH, "font-size": f1, "font-family": FONT, fill: cfg.ink
         }, this.svg);
         // 1.52.1: the unit is named ONCE, where the measure name says it
         // („Nettoumsatz in Mio. EUR je Kanal“), or appended when it says none
@@ -22843,9 +22850,12 @@ export class Visual implements IVisual {
         // The line break stays as without the chip (no jump of the chart when the mode toggles)
         const chipBottom = 6 + Math.round(18 * k);
         const chipCap = Number.isFinite(this.modeChipLeft) ? this.modeChipLeft - 8 - 6 : Infinity;
+        if (ut) {
+            ut.textContent = this.truncate(unitLine, Math.min(width - 12, chipCap), f1);
+        }
         if (Number.isFinite(chipCap)) {
             lines.forEach((ln, li) => {
-                const top = f1 + 2 + li * lineH - f1 * 0.75;
+                const top = f1 + 2 + uH + li * lineH - f1 * 0.75;
                 if (top >= chipBottom) { return; }
                 let used = 0;
                 for (let si = 0; si < ln.length; si++) {
@@ -22869,10 +22879,12 @@ export class Visual implements IVisual {
                 t.appendChild(ts);
             });
         });
-        const extraH = (lines.length - 1) * lineH;
+        // 1.60 (K4): the unit line counts as one more title line
+        const extraH = (lines.length - 1) * lineH + uH;
         // 1.58 (round 3): right end of the title lines (the KPI cards' chips keep clear of it)
         this.titleRightX = 6 + Math.max(0, ...lines.map(ln =>
-            ln.reduce((a, sg) => a + this.textWidth(sg.text, f1) * (sg.bold ? 1.06 : 1), 0)));
+            ln.reduce((a, sg) => a + this.textWidth(sg.text, f1) * (sg.bold ? 1.06 : 1), 0)),
+            ut ? this.textWidth(ut.textContent ?? "", f1) : 0);
 
         let message = (s.message.value || "").trim();
         if (!message && s.autoMessage.value) {

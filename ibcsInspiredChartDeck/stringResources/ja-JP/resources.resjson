@@ -40,6 +40,8 @@
   "Title_Show": "IBCSタイトルを表示",
   "Title_Kpi": "KPI名(空欄で自動)",
   "Title_Period": "期間(空欄で自動)",
+  "Title_UnitLine": "報告単位（上の行）",
+  "Desc_Title_UnitLine": "KPI名の上の行：報告主体（会社、セグメント、連結範囲など）。空欄 = 行なし。",
   "Title_Message": "メッセージ行",
   "Chart_Orientation": "チャートの種類",
   "Chart_SmartStart": "スマートスタート提案",

@@ -205,6 +205,7 @@
             "properties": {
                 "show": { "type": { "bool": true } },
                 "kpi": { "type": { "text": true } },
+                "unitLine": { "type": { "text": true } },
                 "period": { "type": { "text": true } },
                 "message": { "type": { "text": true } },
                 "autoMessage": { "type": { "bool": true } },
