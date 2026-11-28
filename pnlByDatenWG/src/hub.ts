@@ -229,6 +229,8 @@ export const FIELD_GROUPS: FieldGroup[] = [
         fr("colCategory", "Role_ColCategory", "UI_FrColCat"),
         fr("filterInfo", "Role_FilterInfo", "UI_FrFilterInfo"),
         fr("reportMonth", "Role_ReportMonth", "UI_FrReportMonth"),
+        fr("scaleMax", "Role_ScaleMax", "UI_FrScaleMax"),
+        fr("scaleVarMax", "Role_ScaleVarMax", "UI_FrScaleVarMax"),
     ] },
 ];
 

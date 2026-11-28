@@ -326,6 +326,8 @@ export interface MegaInput {
      * width; larger data still widens the scale
      */
     fixedMax?: number;
+    /** 1.10 (K2) numbers.fixedMin in display units (negative): the value cascades reach down at least to it */
+    fixedMin?: number;
     fixedVarMax?: number;
     /**
      * 1.5.1: row height in font sizes (default 1.7, clamped to 1.3..1.7) — the
@@ -1319,9 +1321,15 @@ export function layoutMega(input: MegaInput): MegaLayout {
     // least at [0, max] (value cascades) / ±max (Δ bars and Δ waterfalls),
     // label room of the bold max number included — CK "minimum maximum"
     const phantom = (c: MegaCol): void => {
-        if (c.type === "vwf" && input.fixedMax && input.fixedMax > 0) {
-            const F = input.fixedMax;
-            c.els!.push({ p: 0, q: F, a: 0, c: lblW(fmt.val(F), true) });
+        if (c.type === "vwf" && (input.fixedMax && input.fixedMax > 0 || input.fixedMin && input.fixedMin < 0)) {
+            if (input.fixedMax && input.fixedMax > 0) {
+                const F = input.fixedMax;
+                c.els!.push({ p: 0, q: F, a: 0, c: lblW(fmt.val(F), true) });
+            }
+            if (input.fixedMin && input.fixedMin < 0) {
+                const F = input.fixedMin;
+                c.els!.push({ p: F, q: 0, a: lblW(fmt.val(F), true), c: 0 });
+            }
         } else if ((c.type === "bar" || c.type === "wf") && input.fixedVarMax && input.fixedVarMax > 0) {
             const F = input.fixedVarMax;
             c.els!.push({ p: -F, q: 0, a: lblW(fmt.delta(-F), true), c: 0 }, { p: 0, q: F, a: 0, c: lblW(fmt.delta(F), true) });

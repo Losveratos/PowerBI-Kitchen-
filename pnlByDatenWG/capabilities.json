@@ -156,6 +156,24 @@
             "descriptionKey": "RoleDesc_ReportMonth"
         },
         {
+            "name": "scaleMax",
+            "displayName": "Scale maximum (measure)",
+            "displayNameKey": "Role_ScaleMax",
+            "kind": "Measure",
+            "requiredTypes": [ { "numeric": true }, { "integer": true } ],
+            "description": "Optional: one value for the whole visual (the largest value of the query is used), e.g. the largest value of all visuals on the page via ALLSELECTED. Acts like Scale minimum-maximum (values) and wins over that text; the scale then follows the slicers.",
+            "descriptionKey": "RoleDesc_ScaleMax"
+        },
+        {
+            "name": "scaleVarMax",
+            "displayName": "Variance scale maximum (measure)",
+            "displayNameKey": "Role_ScaleVarMax",
+            "kind": "Measure",
+            "requiredTypes": [ { "numeric": true }, { "integer": true } ],
+            "description": "Optional: like Scale maximum, for the Δ bars and integrated Δ waterfalls; acts like Scale minimum-maximum (Δ) and wins over that text.",
+            "descriptionKey": "RoleDesc_ScaleVarMax"
+        },
+        {
             "name": "fcFy",
             "displayName": "FC Full Year (outlook)",
             "displayNameKey": "Role_FCFY",
@@ -237,6 +255,12 @@
                         "max": 1
                     },
                     "reportMonth": {
+                        "max": 1
+                    },
+                    "scaleMax": {
+                        "max": 1
+                    },
+                    "scaleVarMax": {
                         "max": 1
                     }
                 }
@@ -356,6 +380,16 @@
                         {
                             "bind": {
                                 "to": "reportMonth"
+                            }
+                        },
+                        {
+                            "bind": {
+                                "to": "scaleMax"
+                            }
+                        },
+                        {
+                            "bind": {
+                                "to": "scaleVarMax"
                             }
                         }
                     ]
@@ -1185,6 +1219,11 @@
                     }
                 },
                 "fixedMax": {
+                    "type": {
+                        "text": true
+                    }
+                },
+                "fixedMin": {
                     "type": {
                         "text": true
                     }

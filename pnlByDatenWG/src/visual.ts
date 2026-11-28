@@ -862,6 +862,11 @@ export class Visual implements IVisual {
     private rmLastVer = -1;
     /** 1.9 value of the bound reportMonth role (first non-empty), null = unbound or empty */
     private rmRole: string | null = null;
+    /**
+     * 1.10 (K1) the largest finite value of the bound roles scaleMax / scaleVarMax (data units);
+     * null = unbound, empty or not above 0. Like reportMonth no model data (not in the fingerprint)
+     */
+    private roleScale: { max: number | null; varMax: number | null } = { max: null, varMax: null };
     /** 1.7 memoized "the model carries stocks" (see stockModel) */
     private stockMemo = false;
     private stockVer = -1;
@@ -1092,11 +1097,13 @@ export class Visual implements IVisual {
                 this.resetSegments();
                 // 1.9 no data view, no role value: a later view must not inherit the old month
                 this.rmRole = null;
+                this.roleScale = { max: null, varMax: null };
                 this.showStart(undefined, null); this.events.renderingFinished(options); return;
             }
             this.trackSegments(dataView, options.operationKind);
             this.filterInfo = this.readFilterInfo(dataView);
             this.rmRole = this.readReportMonthRole(dataView);
+            this.roleScale = { max: this.readScaleRole(dataView, "scaleMax"), varMax: this.readScaleRole(dataView, "scaleVarMax") };
 
             // parse + build only when the data actually changed — toolbar clicks
             // and resizes reuse the model (rerender() never enters this path)
@@ -1225,7 +1232,8 @@ export class Visual implements IVisual {
             // picks another month (a number like 202606 included) must not rebuild the model
             // and drop the selection — the report month is decided afresh in every render
             const rl = m.source.roles;
-            if (rl && (rl["reportMonth"] || rl["filterInfo"])) { continue; }
+            // 1.10 the scale roles (K1) follow the slicers the same way: a new maximum redraws, never rebuilds
+            if (rl && (rl["reportMonth"] || rl["filterInfo"] || rl["scaleMax"] || rl["scaleVarMax"])) { continue; }
             const v = m.values;
             let sum = 0; let cnt = 0;
             for (let i = 0; i < v.length; i++) {
@@ -4952,7 +4960,7 @@ export class Visual implements IVisual {
      * stay short. Readers and exports never see it.
      */
     private appendScaleFixedNote(): void {
-        if (this.fixedMax() == null && this.fixedVarMax() == null) { return; }
+        if (this.fixedMax() == null && this.fixedVarMax() == null && this.fixedMin() == null) { return; }
         if ((this.viewMode != null && this.viewMode < 1) || this.exporting()) { return; }
         const note = document.createElement("div");
         note.setAttribute("data-pnl", "scale-fixed");
@@ -4963,7 +4971,8 @@ export class Visual implements IVisual {
         const part = (v: number | null, key: string): string =>
             v == null ? "" : this.tr(key, fmt.val(v) + (unit ? " " + unit : ""));
         note.textContent = this.tr("UI_ScaleFixed") + ": " +
-            [part(this.fixedMax(), "UI_ScaleFixedVal"), part(this.fixedVarMax(), "UI_ScaleFixedVar")].filter(Boolean).join(" · ");
+            [part(this.fixedMax(), "UI_ScaleFixedVal"), part(this.fixedMin(), "UI_ScaleFixedMin"),
+                part(this.fixedVarMax(), "UI_ScaleFixedVar")].filter(Boolean).join(" · ");
         this.root.appendChild(note);
     }
 
@@ -5020,12 +5029,13 @@ export class Visual implements IVisual {
             parts.push(this.tr("UI_MegaScaleMag", list.join(", ")));
         }
         const authorNote = (this.viewMode == null || this.viewMode >= 1) && !this.exporting();
-        if (!authorNote && (this.fixedMax() != null || this.fixedVarMax() != null)) {
+        if (!authorNote && (this.fixedMax() != null || this.fixedVarMax() != null || this.fixedMin() != null)) {
             const unit = fmt.suffix + this.settings.numbersCard.unitText.value;
             const part = (v: number | null, key: string): string =>
                 v == null ? "" : this.tr(key, fmt.val(v) + (unit ? " " + unit : ""));
             parts.push(this.tr("UI_MegaScaleFixed",
-                [part(this.fixedMax(), "UI_ScaleFixedVal"), part(this.fixedVarMax(), "UI_ScaleFixedVar")].filter(Boolean).join(" · ")));
+                [part(this.fixedMax(), "UI_ScaleFixedVal"), part(this.fixedMin(), "UI_ScaleFixedMin"),
+                    part(this.fixedVarMax(), "UI_ScaleFixedVar")].filter(Boolean).join(" · ")));
         }
         if (!parts.length) { return null; }
         const note = document.createElement("div");
@@ -6253,8 +6263,10 @@ export class Visual implements IVisual {
             const span = Math.max(full * k, FIT_SPAN_MIN);
             // scale sync (numbers.fixedMax): the value / cascade bars reach at least fixedMax
             const posD = Math.max(gc.maxPosD, this.fixedMax() ?? 0);
-            vPpu = span / ((posD + gc.maxNegD) || 1);
-            vAxisX = 4 + vLabelW + gc.maxNegD * vPpu;
+            // 1.10 (K2) numbers.fixedMin: they reach down at least to fixedMin
+            const negD = Math.max(gc.maxNegD, -(this.fixedMin() ?? 0));
+            vPpu = span / ((posD + negD) || 1);
+            vAxisX = 4 + vLabelW + negD * vPpu;
             vbarW = span + 2 * (vLabelW + 4) + 8;
         }
         // 1.5: same unit, same scale — next to value bars or cascades the Δ
@@ -11881,6 +11893,7 @@ export class Visual implements IVisual {
             ytdHead: stockOnlyHead ? "" : "YTD",
             // scale sync (numbers.fixedMax / fixedVarMax): data units → display units
             fixedMax: this.fixedMax() != null ? this.fixedMax()! / div : undefined,
+            fixedMin: this.fixedMin() != null ? this.fixedMin()! / div : undefined,
             fixedVarMax: this.fixedVarMax() != null ? this.fixedVarMax()! / div : undefined,
             rowK,
             // 1.8.4 the outlier cap of the pins (columns.capPins) and its fence factor (columns.capFactor)
@@ -12034,12 +12047,38 @@ export class Visual implements IVisual {
         return s === "PY" ? (this.has.py ? "py" : null) : s === "PL" ? (this.has.plfy ? "plfy" : null) : "fcfy";
     }
 
-    /** numbers.fixedMax / fixedVarMax in data units (k/m/b suffixes); null = automatic */
+    /**
+     * numbers.fixedMax / fixedVarMax in data units (k/m/b suffixes); null = automatic.
+     * 1.10 (K1) a bound role scaleMax / scaleVarMax with a value above 0 wins (even when smaller)
+     */
     private fixedMax(): number | null {
+        if (this.roleScale.max != null) { return this.roleScale.max; }
         return parseAmount(String(this.settings?.numbersCard?.fixedMax?.value ?? ""));
     }
     private fixedVarMax(): number | null {
+        if (this.roleScale.varMax != null) { return this.roleScale.varMax; }
         return parseAmount(String(this.settings?.numbersCard?.fixedVarMax?.value ?? ""));
+    }
+    /**
+     * 1.10 (K2) numbers.fixedMin: the value axis reaches down at least to this amount (a negative
+     * number in data units; "-500k" and "500k" both read −500 000). null = automatic
+     */
+    private fixedMin(): number | null {
+        const raw = String(this.settings?.numbersCard?.fixedMin?.value ?? "").trim().replace(/^[-−]\s*/, "");
+        const v = parseAmount(raw);
+        return v == null ? null : -v;
+    }
+
+    /** 1.10 (K1) largest finite value above 0 of a bound scale role (scaleMax / scaleVarMax), else null */
+    private readScaleRole(dataView: DataView, role: string): number | null {
+        const col = (dataView.categorical?.values ?? []).find(v => v.source.roles && v.source.roles[role]);
+        if (!col) { return null; }
+        let best: number | null = null;
+        for (const v of col.values) {
+            const x = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+            if (isFinite(x) && x > 0 && (best == null || x > best)) { best = x; }
+        }
+        return best;
     }
 
     // ---------------- 1.1 Paket B: finance features ----------------
