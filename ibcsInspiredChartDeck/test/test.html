@@ -12624,7 +12624,7 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     .concat(withCm ? [col("comments", cm12)] : []),
     Object.assign({ chart: Object.assign({ orientation: "columns", comparisonMode: "plan", yearColumn: true, scenarioLabels: true }, chart) }, objs || {}));
   addStage("c1202", "CK160 · 3c · Jahressäule mit chart.yearComment · Marker ② am Jahres-Δ, Fußnote nach Mär ①", 1280, 560);
-  addStage("c1202s", "CK160 · 3c · Kommentar aus dem Speicher (Schlüssel ¦Σ) zusätzlich zum Formatbereich-Text", 1280, 560);
+  addStage("c1202s", "CK160 · 3c · Kommentar aus dem Speicher (Schlüssel Gruppe¦Steuerzeichen Σ) zusätzlich zum Formatbereich-Text", 1280, 560);
   addStage("c1202r", "CK160 · 3c · Referenz ohne Jahreskommentar", 1280, 560);
   {
     runCap("c1202", yDv({ yearComment: "Großauftrag im Dezember" }, null, true), 1280, 560);
@@ -12638,14 +12638,14 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     check(yc && yc.getAttribute("data-no") === "2" && yc.querySelector("text").textContent === "2" && inBar
       && /Großauftrag im Dezember/.test(panelTxt("c1202")) && !lQ("c1202r", '[data-icd="year-comment"]').length,
       `c1202: Marker ${yc ? yc.getAttribute("data-no") : "-"} am Jahres-Δ ${inBar}, Panel ${/Großauftrag/.test(panelTxt("c1202"))}`);
-    runCap("c1202s", yDv({ yearComment: "Großauftrag im Dezember" }, { commentsPanel: { userComments: JSON.stringify({ "¦Σ": "Quelle Vertrieb" }) } }), 1280, 560);
+    runCap("c1202s", yDv({ yearComment: "Großauftrag im Dezember" }, { commentsPanel: { userComments: JSON.stringify({ "¦\u0001Σ": "Quelle Vertrieb" }) } }), 1280, 560);
     check(/Großauftrag im Dezember · ✎ Quelle/.test(panelTxt("c1202s")) && /Vertrieb/.test(panelTxt("c1202s"))
       && lQ("c1202s", '[data-icd="year-comment"] title')[0]?.textContent === "1: Großauftrag im Dezember · ✎ Quelle Vertrieb"
       && lQ("c1202s", '[data-icd="year-comment"]')[0]?.getAttribute("data-no") === "1",
       `c1202s: ${lQ("c1202s", '[data-icd="year-comment"] title')[0]?.textContent}`);
   }
   // ---- c1202e · comment mode: a click on the year column opens the editor, saving stores "¦Σ"
-  addStage("c1202e", "CK160 · 3c · Kommentarmodus: Klick auf die Jahressäule öffnet den Editor, Speichern unter ¦Σ", 1280, 560);
+  addStage("c1202e", "CK160 · 3c · Kommentarmodus: Klick auf die Jahressäule öffnet den Editor, Speichern unter Gruppe¦Steuerzeichen Σ", 1280, 560);
   {
     runCap("c1202e", yDv({}, { commentsPanel: { editComments: true } }), 1280, 560, { viewMode: 1 });
     // the editor focuses its textarea: give the focus back afterwards (the tour card of c998
@@ -12660,7 +12660,7 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     if (focus0 && focus0.focus) { focus0.focus(); }
     const pp = window.__persist.c1202e;
     const store = pp.length ? JSON.parse(pp[pp.length - 1].merge[0].properties.userComments || "{}") : {};
-    check(!!ta && store["¦Σ"] === "Jahreskommentar", `c1202e: Editor ${!!ta}, Speicher ${JSON.stringify(store)}`);
+    check(!!ta && store["¦\u0001Σ"] === "Jahreskommentar", `c1202e: Editor ${!!ta}, Speicher ${JSON.stringify(store)}`);
   }
 }
 // ---- CK160-LINIE-END
@@ -13171,6 +13171,91 @@ setTimeout(() => {
   }
 }
 // ---- CK160-K3R-END
+</script>
+<script>
+// ---- CK160-T2R · part 2 after the review (segment arrow in every style, negative segment,
+// chip menu and title, short year Δ, shared scatter axes with an empty tile, one plot box)
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const rowsR = ["Deutschland", "Frankreich", "Italien"], serR = ["A", "B", "C", "Rabatte"];
+  const valR = { Deutschland: [300, 400, 200, -150], Frankreich: [250, 350, 180, -90], Italien: [220, 260, 150, -70] };
+  const stR = chart => {
+    const C = [], S = [], V = [];
+    rowsR.forEach(r => serR.forEach((s, si) => { C.push(r); S.push(s); V.push(valR[r][si]); }));
+    return { metadata: { columns: [], objects: { chart: Object.assign({ orientation: "bars" }, chart) } }, categorical: {
+      categories: [{ source: { displayName: "Land", roles: { category: true } }, values: C },
+        { source: { displayName: "Produkt", roles: { series: true } }, values: S }], values: [col("actual", V, "#,0")] } };
+  };
+  const tipOf = id => { const ar = q(id, '[data-icd="stack-hl-arrow"]')[0];
+    return ar ? { s: ar.getAttribute("data-series"), x: +ar.getAttribute("d").match(/L([-\d.]+),[-\d.]+ L[-\d.]+,[-\d.]+ L[-\d.]+,[-\d.]+ Z$/)[1] } : null; };
+  const pxOf = id => { const m = q(id, 'svg > g[data-icd="scale"][data-panel="main"]')[0]; return m ? +m.getAttribute("data-px") : 0; };
+  // c1235: segment address with the band style → arrow at the end of segment B (review M1)
+  addStage("c1235", "CK160 · T2R · Stil band, „Deutschland@B“, Pfeil: Pfeil am Ende von Segment B", 960, 300);
+  addStage("c1235n", "CK160 · T2R · negatives Segment „Deutschland@Rabatte“: Pfeil am negativen Ende", 960, 300);
+  {
+    runCap("c1235", stR({ highlight: "Deutschland@B", highlightStyle: "band", stackHighlightMarks: "arrow" }), 960, 300);
+    runCap("c1235n", stR({ highlight: "Deutschland@Rabatte", highlightStyle: "ellipse", stackHighlightMarks: "arrow" }), 960, 300);
+    const zeroX = id => { const px = pxOf(id); const r = q(id, "rect").find(e => Math.abs(+e.getAttribute("width") - 300 * px) < 0.05); return r ? +r.getAttribute("x") : NaN; };
+    const t1 = tipOf("c1235"), t2 = tipOf("c1235n");
+    const want1 = zeroX("c1235") + 700 * pxOf("c1235"), want2 = zeroX("c1235n") - 150 * pxOf("c1235n");
+    check(!!t1 && t1.s === "B" && Math.abs(t1.x - want1) < 0.6 && !q("c1235", '[data-icd="stack-row-share"]').length
+      && !!t2 && t2.s === "Rabatte" && Math.abs(t2.x - want2) < 0.6,
+      `c1235: band ${t1 && t1.s} ${t1 && t1.x.toFixed(1)}/${want1.toFixed(1)} · negativ ${t2 && t2.s} ${t2 && t2.x.toFixed(1)}/${want2.toFixed(1)}`);
+  }
+  // c1236: comment mode with the chip menu closed → the hidden chip does not cut the title (M3)
+  addStage("c1236", "CK160 · T2R · Kommentarmodus, Chip-Menü zu: Titel läuft durch", 760, 360);
+  addStage("c1236o", "CK160 · T2R · gleicher Bericht ohne Chip-Menü: Titel endet vor dem Chip", 760, 360);
+  {
+    const kpiL = "Nettoumsatz aller Vertriebskanäle in Mitteleuropa einschließlich Großhandel und Export";
+    const dvT = menu => dataView(months.slice(0, 6), [col("actual", ac.slice(0, 6), "#,0 €"), col("previousYear", py.slice(0, 6), "#,0 €")],
+      { ibcsTitle: { kpi: kpiL, period: "Jan bis Jun 2026" }, commentsPanel: { editComments: true }, chart: { chipMenu: menu } });
+    runCap("c1236", dvT(true), 760, 360, { viewMode: 1 });
+    runCap("c1236o", dvT(false), 760, 360, { viewMode: 1 });
+    const ttl = id => (q(id, "svg > text")[0] || {}).textContent || "";
+    check(!/…/.test(ttl("c1236")) && /…/.test(ttl("c1236o")), `c1236: Menü zu „…“ ${/…/.test(ttl("c1236"))}, ohne Menü „…“ ${/…/.test(ttl("c1236o"))}`);
+  }
+  // c1237: short year Δ bar → the comment marker sits on the other side of the zero line (N8)
+  addStage("c1237", "CK160 · T2R · Jahres-Δ fast null: Kommentar-Marker auf der Gegenseite der Zahl", 1280, 560);
+  {
+    const acY = months.map(() => 100), plY = months.map((_, i) => i === 0 ? 99.5 : 100);
+    runCap("c1237", dataView(months, [col("actual", acY, "#,0.0"), col("plan", plY, "#,0.0")],
+      { chart: { orientation: "columns", comparisonMode: "plan", yearColumn: true, yearComment: "Kaum Abweichung" } }), 1280, 560);
+    const yc = q("c1237", '[data-icd="year-comment"] circle')[0];
+    const bar = q("c1237", '[data-icd="year-column"] rect[data-part="dabs"]')[0];
+    const cy = yc ? +yc.getAttribute("cy") : NaN, r = yc ? +yc.getAttribute("r") : 0;
+    const top = bar ? +bar.getAttribute("y") : NaN, bot = bar ? top + +bar.getAttribute("height") : NaN;
+    // positive Δ: the number stands above the bar, the marker below the zero line (bar bottom)
+    check(!!yc && !!bar && cy - r >= bot, `c1237: Marker ${cy.toFixed(1)} (r ${r}) unter dem Balken ${top.toFixed(1)}…${bot.toFixed(1)}`);
+  }
+  // c1238: shared scatter axes, the bottom-left tile has no X values → Nord shows the X values,
+  // Ost the Y values (M4)
+  addStage("c1238", "CK160 · T2R · Scatter 2 × 2 gemeinsame Achsen, Kachel West leer: Nachbarn tragen die Werte", 960, 560);
+  {
+    const reg4 = ["Nord", "Süd", "West", "Ost"], multU = scatU.map((_, i) => reg4[i % 4]);
+    const xNull = scatX.map((v, i) => multU[i] === "West" ? null : v);
+    const cols = [col("actual", scatAc, "#,0 T€"), col("xValue", xNull, "0.0 %", null, "EBIT-Marge")];
+    runCap("c1238", dataView(scatU, cols, scatObj({ multiplesSharedAxes: "rowcol", multiplesColumns: 2 }), multU), 960, 560);
+    const bgs = q("c1238", "g[data-shared-axes]").map(g => g.getAttribute("data-shared-axes")).join(",");
+    check(bgs === "yxY,,yxX", `c1238: Kacheln ${bgs} (Soll yxY,,yxX)`);
+  }
+  // c1239: shared scatter axes with large bubbles → one plot box for every tile (N7)
+  addStage("c1239", "CK160 · T2R · Scatter gemeinsame Achsen mit großen Blasen: gleiche Plotfläche in allen Kacheln", 960, 560);
+  {
+    const reg4 = ["Nord", "Süd", "West", "Ost"], multU = scatU.map((_, i) => reg4[i % 4]);
+    const size = scatU.map((_, i) => i === 0 ? 900 : 60 + i * 5);
+    const P = Visual.prototype, o = P.renderDeck; let calls = 0;
+    P.renderDeck = function (...a) { calls++; return o.apply(this, a); };
+    try {
+      runCap("c1239", dataView(scatU, [col("actual", scatAc, "#,0 T€"), col("xValue", scatX, "0.0 %", null, "EBIT-Marge"), col("bubbleSize", size, "#,0")],
+        scatObj({ multiplesSharedAxes: "rowcol", multiplesColumns: 2, scatterMaxRadius: 60 }), multU), 960, 560);
+    } finally { P.renderDeck = o; }
+    // the x axis line of each tile (first line in the tile's background group) has the same length
+    const lens = q("c1239", "g[data-shared-axes]").map(g => { const xs = [...g.querySelectorAll("line")].map(l => Math.abs(+l.getAttribute("x2") - +l.getAttribute("x1")));
+      return Math.max(0, ...xs).toFixed(1); });
+    check(new Set(lens).size === 1 && calls >= 1, `c1239: Achsenlängen ${lens.join("/")}, Zeichnungen ${calls}`);
+  }
+}
+// ---- CK160-T2R-END
 </script>
 </body>
 </html>

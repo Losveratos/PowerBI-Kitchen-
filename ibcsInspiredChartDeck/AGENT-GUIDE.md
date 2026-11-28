@@ -130,7 +130,9 @@ beiden Rollen bewusst nicht (Entscheidung 28.11.2026: die Seiten bleiben bytegle
 
 *Vorlagen-Schlüssel.* `TPL_SINCE_158` heißt jetzt `TPL_LATER_KEYS` (gleiche Regel: ein Vorlagen-Schlüssel, der nach der
 ersten Auslieferung der Vorlage dazukam, zählt nicht als Abweichung, solange er den Pane-Standard trägt; er wirkt beim
-Neu-Anwenden). 1.60: `scatterPathDeltaXColor` (C23).
+Neu-Anwenden). 1.60: C02 `stackHighlightMarks=arrowShare`, `restRowSort=rank`, `labels.restItalic=all`; C13
+`varianceTagAt=zero`; C18 `multiplesSharedAxes=rowcol`; C23 `scatterPathDeltaXColor=emph`; C24 `multiplesSharedAxes=rowcol`,
+`scatterTotalLayer=front`; C25 `labels.restItalic=all`.
 
 *3a · Endspalte der Linie entzerrt (Fehlerkorrektur, Blatt 07C).* Keine Property. `declutterLineEnd()` läuft in
 `renderChartBody` nach den R12-Beschriftungen und vor Kürzeln (`drawLineEndCodes`) und Abstandsmarkern: die Beschriftungen
@@ -189,11 +191,14 @@ bytegleich. Test c1205 (Säulen, Referenz, KPI-Karten). 1029 resjson-Keys je Spr
 Standard = wie 1.59. Enum-Listen in `localizeEnumItems` (dort fehlte in Commit b auch `scatterPathDeltaXColorItems`, jetzt
 ergänzt). 1048 resjson-Keys je Sprache.
 - **1a `multiplesSharedAxes`** (`off` | `rowcol`, nur Scatter im Formatbereich; Vorlagen C18 und C24 `rowcol`): das
-  Raster setzt je regulärer Kachel `this.tilePos` (`firstCol`, `noneBelow`, `first`, `last`; nicht für die große
+  Raster setzt je regulärer Kachel `this.tilePos` (`firstCol`, `noneBelow`, `first`, `last`, gezählt über die Kacheln,
+  die zeichnen: eine Scatter-Kachel ohne gültige Punkte zählt nicht; nicht für die große
   Kachel `multiplesHero` und nicht im Zoom). `renderScatter` zeichnet Y-Werte nur in der ersten Spalte, X-Werte nur in der
   untersten Kachel einer Spalte, den Y-Titel nur in der ersten und den X-Titel nur in der letzten Kachel; Achsenlinien und
   Tick-Striche bleiben. Der Platz der Beschriftungen bleibt reserviert: jede Kachel hat dieselbe Plotgröße und denselben
-  Maßstab wie mit `off` (geprüft: alle Linien gleich). Marker `bg[data-shared-axes]` (`y`, `x`, `Y`, `X` = was die Kachel
+  Maßstab wie mit `off` (geprüft: alle Linien gleich). Weichen die Plotränder der Kacheln ab (große Blasen am Rand),
+  zeichnet `render()` das Deck ein zweites Mal mit dem größten Rand je Seite (`scatterMg.force`, gesammelt in
+  `scatterMg.seen`). Marker `bg[data-shared-axes]` (`y`, `x`, `Y`, `X` = was die Kachel
   zeichnet). Offen: den reservierten Platz zurückgewinnen (gemeinsame Achsenspalte und -zeile am Rand des Rasters), und
   dasselbe für Säulen und Balken (13A).
 - **1b `scatterTotalLayer`** (`back` | `front`, sichtbar mit Gesamtblase; Vorlage C24 `front`): mit `front` hängt
@@ -205,9 +210,9 @@ ergänzt). 1048 resjson-Keys je Sprache.
   baut die Rest-Kachel; `aggOfTile(g)` liefert die Aggregation je Kachelart für die Genauigkeit (`meanTilePts`), die
   Ø-Basis der Rest-Kachel (Faktor bei Summe) und `data-agg` an `mult-tile` (Marker erscheinen auch, wenn nur
   `multiplesRestAgg` gesetzt ist).
-- **1e `varianceTagAt`** (`title` | `zero`, Säulen und Linie mit Δ-Panel; Vorlage C13 `zero`): `renderChartBody`
-  reserviert rechts `varTagRoom` (breitester möglicher Text `ΔBasis ×10`, `ΔBasis %`, zweite Basis, Schrift 10 · k fett,
-  + 8 px; in allen Kacheln gleich, nicht neben der Jahressäule) und zeichnet die Kennung jedes Δ-Panels als
+- **1e `varianceTagAt`** (`title` | `zero`, Säulen und Linie mit Δ-Panel, Gruppe „Darstellung“; Vorlage C13 `zero`): `renderChartBody`
+  reserviert rechts `varTagRoom` (breitester möglicher Text mit der größten Lupe `ΔBasis ×1000`, `ΔBasis %`, zweite Basis, Schrift 10 · k fett,
+  + 8 px; in allen Kacheln gleich, auch in der Bezugskachel eines Nur-Δ-Decks (`varOnlyRef`), nicht neben der Jahressäule) und zeichnet die Kennung jedes Δ-Panels als
   `text[data-icd="var-tag"]` bei `bandEnd + 6` auf der Nulllinie statt des Paneltitels. Der Δ-Maßstab ändert sich
   nicht (K3-Marken gleich).
 Die neuen Vorlagen-Schlüssel stehen in `TPL_LATER_KEYS`. **Gewollt geänderte Bestands-Stufe:** c930 (Vorlage C24 wird
@@ -220,21 +225,27 @@ erwartet die Gesamtblase jetzt vorn). Tests c1206 bis c1210.
   nur mit Blöcken und Stil Ellipse, Zeilenanteil `stack-row-share` nur mit Blockanteil). `arrow`/`arrowShare` zeichnen den
   Pfeil an hervorgehobenen Zeilen auch ohne Blöcke und in jedem Hervorhebungsstil; `arrowShare` zusätzlich den Anteil der
   Zeile an der Gesamtsumme (`rowSharesSane`: alle Zeilensummen ≥ 0, Summe > 0). `none`: weder Pfeil noch Zeilenanteil
-  (Blockanteile bleiben).
-- **2b Pfeil am Segment** (keine Property): ist eine Zeile nicht als Ganzes hervorgehoben, aber eine gültige
-  Segment-Adresse `Kategorie@Serie` (1.59) trifft sie, und Pfeile sind an (siehe 2a), zeigt der Pfeil auf das Ende
-  dieses Segments (`segTop`), `data-series` am Pfeil; ohne Zeilenanteil.
-- **2c `chart.restRowSort`** (`end` | `rank`, sichtbar mit Serie; Vorlage C02 `rank`): `sortStackCats(…, restRank)`
+  (Blockanteile bleiben). Grenze: unter einer längeren Nachbarzeile ist der Pfeil nur so hoch wie die Lücke; stehen die
+  Zeilen enger als etwa 21 px (Lücke unter 6 px), entfällt er ohne Hinweis (gilt auch für den Pfeil am Segment).
+- **2b Pfeil am Segment** (keine Property): steht eine Zeile nicht beim Namen in `chart.highlight` (`emphPlain`), aber
+  eine gültige Segment-Adresse `Kategorie@Serie` (1.59) trifft sie, und Pfeile sind an (siehe 2a), zeigt der Pfeil auf das
+  Ende dieses Segments, in jedem Hervorhebungsstil (außerhalb der Ellipse hebt die Adresse zusätzlich die ganze Zeile
+  hervor); `segEnd`: ein negatives Segment endet links (Summe der negativen Segmente bis zu ihm). `data-series` am
+  Pfeil; ohne Zeilenanteil. Wirkung auf 1.59-Berichte: Blöcke + Stil Ellipse + Segment-Adresse zeigen in `auto` jetzt
+  den Segmentpfeil.
+- **2c `chart.restRowSort`** (`end` | `rank`, sichtbar bei Balken mit Serie und Sortierung `ac` bzw. `series`; Vorlage C02 `rank`): `sortStackCats(…, restRank)`
   sortiert benannte Rest-Zeilen (`REST_ROW_RX`, auch die letzte Ebene im Block) auf ihren Rang; die aus Top N gebildete
   Rest-Zeile (`isRest`) bleibt unten. Nur Stapel.
 - **2d `labels.restItalic`** (`all` | `name`, **Standard `all`**, Karte „Datenbeschriftungen“ nach `roundedZero`; C02 und
   C25 setzen `all` ausdrücklich): Notationskorrektur, in Stapelsäulen und -balken stehen bei Rest-Zeilen (`restRow(i)`)
-  jetzt auch Segmentwerte, Zeilensumme und die Zahl im Summen-Panel kursiv (der Marimekko hatte das schon; Kommentar-
+  jetzt auch Segmentwerte, Zeilensumme, der Anteil in der Anteilsspalte und die Zahl im Summen-Panel kursiv (der Marimekko hatte das schon; Kommentar-
   Nummern bleiben aufrecht). `name` = wie 1.59. Andere Modi (Balken mit Top N, Tabelle) unverändert.
 **Gewollt geänderte Bestands-Stufen (nur `font-style="italic"` an Zahlen der Rest-Zeile, per Token-Vergleich geprüft):**
 c283, c286, c287, c288, c300, c835, c836, c837, c840, c843, c844, c846, c848, c852, c853, c960, c960L, c970, c970L, c971,
 c971L, c974, c987c, c1134, c1134b, c1134c, c1151 (27 Stufen). Neue Vorlagen-Schlüssel in `TPL_LATER_KEYS`
-(`stackHighlightMarks`, `restRowSort`, `labels.restItalic`). Tests c1211 bis c1214. 1062 resjson-Keys je Sprache.
+(`stackHighlightMarks`, `restRowSort`, `labels.restItalic`). Tests c1211 bis c1214, nach dem Review c1235 bis c1239.
+1062 resjson-Keys je Sprache (damals). Jahreskommentar (3c): Schlüssel `Gruppe¦\u0001Σ` (Steuerzeichen, kein
+Zusammenstoß mit einer Kategorie „Σ“); bei kurzem Jahres-Δ-Balken steht der Marker auf der Gegenseite der Zahl.
 
 *Teil 3 · Zertifizierung.* Übernommen per `cherry-pick -x` aus `claude/ck-zertifizierung-d2ddd4`: Lizenzkopf,
 `rerender()` mit try/catch, Matrix-Formeln je Zeichnung gemerkt, Zeilenformat-Dezimalen ≤ 10, keine negativen/NaN-
@@ -948,7 +959,7 @@ reserviert (Fläche, Boxplot). Zuordnung Vorlage → IBCS-Blatt:
 | C15 Balkentabelle nach ΔPL % | 04B | wie C14 mit tableSort=`drel_desc` |
 | C16 Balkentabelle nach AC | 04C | wie C14 mit tableSort=`ac_desc` |
 | C17 Kategorie-Brücke waagerecht | 06E (06F/06G/06H mit `sortMode` signed/pct/ac) | orientation=catbridge · bridgeOrientation=bars · comparisonMode=py · showAbs/showRel=true · dualVariance=false · pyTriangle=false · groupEvery=4 · driverNote=false |
-| C18 Abweichungs-Scatter | 10F | orientation=scatter · comparisonMode=auto · scatterQuadrant=off · scatterColorBy=group · scatterSizeLegend=true · scatterTrend=off · scatterArrows/scatterShapes=false · `scale.refLine`=0 · `scale.xRefLine`=0 · scatterTypeTitle=false · scatterScenarioTag=false (ab 1.58) |
+| C18 Abweichungs-Scatter | 10F | orientation=scatter · comparisonMode=auto · scatterQuadrant=off · scatterColorBy=group · scatterSizeLegend=true · scatterTrend=off · scatterArrows/scatterShapes=false · `scale.refLine`=0 · `scale.xRefLine`=0 · scatterTypeTitle=false · scatterScenarioTag=false (ab 1.58) · multiplesSharedAxes=rowcol (ab 1.60) |
 | C19 Säulen gegen Plan + Jahressäule | 03B (03A mit comparisonMode=py) | siehe B05 unten |
 
 Datenvertrag C18: `actual` = ΔPL %-Measure, `xValue` = ΔPY %-Measure, `series` = Produktlinie,
@@ -1222,7 +1233,7 @@ gleich setzen (dann wird nichts angewandt) — nur `template` ohne
 | Vorlage | Properties (Objekt `chart`) |
 | --- | --- |
 | C01 Gestapelte Säulen | orientation=columns · comparisonMode=auto · showAbs/showRel=false · dualVariance=false · waterfallStyle=false (Stapel über Rolle `series`) · panelTypeTitles=false (ab 1.58) |
-| C02 Gestapelte Balken | wie C01 mit orientation=bars |
+| C02 Gestapelte Balken | wie C01 mit orientation=bars · stackHighlightMarks=arrowShare · restRowSort=rank · `labels.restItalic`=all (ab 1.60) |
 | C03 Säulen + Varianzen | orientation=columns · comparisonMode=py · showAbs/showRel=true · dualVariance=false · waterfallStyle=false |
 | C04 Balken + Varianzen | orientation=bars · comparisonMode=plan · showAbs/showRel=true · dualVariance=false · waterfallStyle=false |
 | C05 Integrierte Brücke | orientation=intwaterfall · comparisonMode=py · showAbs/showRel=true · dualVariance=false · panelTypeTitles=false (ab 1.58) |
@@ -1232,14 +1243,14 @@ gleich setzen (dann wird nichts angewandt) — nur `template` ohne
 | C09 Scatter | orientation=scatter · comparisonMode=auto · scatterQuadrant=mean · scatterColorBy=single · scatterTypeTitle=false · scatterScenarioTag=false (ab 1.58) |
 | C10 Bubble | wie C09 + scatterSizeLegend=true (Rolle `bubbleSize` binden) |
 | C12 Waterfall | orientation=waterfall · comparisonMode=auto · showAbs/showRel=true · dualVariance=false |
-| C13 Small Multiples | multiplesTotal=true · multiplesSameScale=true (orientation bleibt; Rolle `multiples` binden) |
+| C13 Small Multiples | multiplesTotal=true · multiplesSameScale=true (orientation bleibt; Rolle `multiples` binden) · varianceTagAt=zero (ab 1.60) |
 | C14 bis C19 | ab 1.54, siehe „Neu in 1.54“ (Zuordnung zu den IBCS-Blättern 04A, 04B, 04C, 06E, 10F, 03B) |
 | C20 Bestand und Fluss (08E bis 08H, ab 1.55) | orientation=stockflow · sfNet=true · sfArea=true · scenarioLabels=true · showTotal=false · highlightStyle=ellipse (Rollen `series` + `rowType` mit `stock`/`inflow`/`outflow`, siehe B11) |
 | C21 Kumulierte Linie mit R12 und Monatssäulen (07C, ab 1.56) | orientation=line · comparisonMode=plan · cumulative=true · cumulativeKind=ytd · lineR12=true · linePeriodColumns=same · lineGapMarkers=both · lineBasisLabels=true · lineMarkerShape=square · scenarioLabels=true · showAbs/showRel=false · dualVariance=false · showTotal=false (PL binden, siehe B15) |
 | C22 Serienlinien mit Index (07A, ab 1.56) | orientation=line · lineSeries=true · lineIndex=base100 · lineSeriesLabels=groups · lineSeriesColor=tones · lineMarkerShape=square · showAbs/showRel=false · dualVariance=false · cumulative=false · showTotal=false (Rolle `series` binden, siehe B17) |
-| C23 Scatter-Zeitpfad (07D, 07E, ab 1.57) | orientation=scatter · comparisonMode=auto · scatterPath=line · scatterPathLabels=auto · scatterColorBy=group · scatterQuadrant=off · scatterTrend=off · scatterArrows=false · scatterPlay=false (Rolle `xValue` binden, Quotenstrahlen über `scale.ratioRays`, siehe B18) · scatterTypeTitle=false · scatterScenarioTag=false (ab 1.58) |
-| C24 Blasen mit Anteil (10E, 10G, ab 1.57) | orientation=scatter · comparisonMode=auto · scatterQuadrant=off · scatterColorBy=group · scatterSizeLegend=false · scatterValueLabels=true · scatterBubbleOpacity=100 · scatterTotalBubble=true · scatterMaxRadius=100 · scatterTrend=off · scatterArrows=false · scatterPath=off · scatterPlay=false · scale.xRefLine=1 (Rollen `bubbleSize` und `bubbleShare` binden) · scatterTypeTitle=false · scatterScenarioTag=false (ab 1.58) |
-| C25 Marimekko (02F, ab 1.57) | orientation=bars · comparisonMode=auto · showAbs/showRel=false · dualVariance=false · waterfallStyle=false · stackNormalize=pct100 · stackThickness=total · stackShareColumn=true · showTotal=true · stackTotalRow=true · sortMode=ac · stackLegendDirect=true (Rolle `series` binden) · panelTypeTitles=false (ab 1.58) |
+| C23 Scatter-Zeitpfad (07D, 07E, ab 1.57) | orientation=scatter · comparisonMode=auto · scatterPath=line · scatterPathLabels=auto · scatterColorBy=group · scatterQuadrant=off · scatterTrend=off · scatterArrows=false · scatterPlay=false (Rolle `xValue` binden, Quotenstrahlen über `scale.ratioRays`, siehe B18) · scatterTypeTitle=false · scatterScenarioTag=false (ab 1.58) · scatterPathDeltaXColor=emph (ab 1.60) |
+| C24 Blasen mit Anteil (10E, 10G, ab 1.57) | orientation=scatter · comparisonMode=auto · scatterQuadrant=off · scatterColorBy=group · scatterSizeLegend=false · scatterValueLabels=true · scatterBubbleOpacity=100 · scatterTotalBubble=true · scatterMaxRadius=100 · scatterTrend=off · scatterArrows=false · scatterPath=off · scatterPlay=false · scale.xRefLine=1 (Rollen `bubbleSize` und `bubbleShare` binden) · scatterTypeTitle=false · scatterScenarioTag=false (ab 1.58) · multiplesSharedAxes=rowcol · scatterTotalLayer=front (ab 1.60) |
+| C25 Marimekko (02F, ab 1.57) | orientation=bars · comparisonMode=auto · showAbs/showRel=false · dualVariance=false · waterfallStyle=false · stackNormalize=pct100 · stackThickness=total · stackShareColumn=true · showTotal=true · stackTotalRow=true · sortMode=ac · stackLegendDirect=true (Rolle `series` binden) · panelTypeTitles=false (ab 1.58) · `labels.restItalic`=all (ab 1.60) |
 | Alle Vorlagen (ab 1.58) | zusätzlich `labels.roundedZero=plain` (eigener Merge-Eintrag `labels`), siehe „Neu in 1.58“ |
 
 **Nicht enthalten:** C11 (Verteilung/Boxplot), die Darstellungsform gibt es
@@ -1430,6 +1441,7 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | `restRowSort` | enum | `end` | `end` · `rank` — Sortierte Stapel: benannte Rest-Zeilen („Sonstige“, „Rest of …“) am Ende (Standard, wie bisher) oder auf ihrem Rang wie jede andere Zeile. Die aus Top N gebildete Rest-Zeile bleibt immer unten. |
 | `scenarioLabels` | bool | `false` | Säulen, Linie, Bestand & Fluss: schreibt die Szenario-Kürzel an: AC unter den ersten Ist-Monat, FC unter den ersten Forecast-Monat, AC und FC neben die Teile der Jahressäule; in der Linie zusätzlich das Kürzel am Ende jeder Linie (FC, PL) … |
 | `panelTypeTitles` | bool | `false` | Graue Paneltitel, die nur den Charttyp nennen: „gestapelt“ über gestapelten Säulen, Balken und Flächen (bei AC allein entfällt der Titel ganz), „Brücke + Monatssäulen“ in der Integrierten Brücke und die Leseanleitung des Marimekko … |
+| `varianceTagAt` | enum | `title` | `title` · `zero` — Säulen: wo die Kennung der Abweichungs-Panels steht (z. B. „ΔPL“, „ΔØ“): als Paneltitel oben links (Standard) oder rechts an der Nulllinie des Panels. Dafür bleibt rechts ein schmaler Rand frei, in allen Kacheln gleich. |
 | `exportExpandAll` | bool | `true` | PDF-/PowerPoint-Export und Abo-Mails rendern Tabelle, Matrix und GuV-Statement mit allen Zeilen- und Spalten-Ebenen aufgeklappt — der Ausdruck zeigt alles, unabhängig vom Klapp-Zustand am Bildschirm … |
 
 **Bestand & Fluss**
@@ -1482,7 +1494,6 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | `multiplesRestLabel` | text | leer | Eigener Titel der Rest-Kachel bei „Top N Kacheln“, {n} steht für die Zahl der zusammengefassten Gruppen, z. B. „{n} weitere kleine Standorte“. Leer = „Rest (n)“. |
 | `multiplesBasis` | enum | `scenario` | `scenario` · `avg` — Szenario (Standard): jede Kachel vergleicht mit PY bzw. PL. „Durchschnitt aller Kacheln (Ø)“: jede Kachel vergleicht je Kategorie mit dem Durchschnitt aller Gruppen, ohne Hilfs-Measure (Panel „ΔØ“) … |
 | `varianceOnly` | bool | `false` | Small Multiples mit Säulen oder Balken: jede Kachel zeigt nur ihr Abweichungs-Panel (ΔØ bzw. ΔPY/ΔPL, Balken oder Pins) auf einer gemeinsamen Δ-Skala, Kategorie- und Szenario-Beschriftung stehen unten … |
-| `varianceTagAt` | enum | `title` | `title` · `zero` — Säulen: wo die Kennung der Abweichungs-Panels steht (z. B. „ΔPL“, „ΔØ“): als Paneltitel oben links (Standard) oder rechts an der Nulllinie des Panels. Dafür bleibt rechts ein schmaler Rand frei, in allen Kacheln gleich. |
 
 **Brücke**
 
@@ -1622,6 +1633,7 @@ Enum-Labels:
 - `stackHighlightMarks`: `auto` = Automatisch; `arrow` = Pfeil; `arrowShare` = Pfeil und Anteil;
   `none` = Keine
 - `restRowSort`: `end` = Am Ende; `rank` = Auf ihrem Rang
+- `varianceTagAt`: `title` = Paneltitel; `zero` = An der Nulllinie
 - `sfStockAt`: `end` = Ende der Periode; `center` = Mitte der Periode
 - `axisGroups`: `auto` = Aus der Hierarchie; `off` = Aus
 - `lineMarkerShape`: `circle` = Kreise; `square` = Quadrate (AC gefüllt, FC schraffiert, PL hohl)
@@ -1637,7 +1649,6 @@ Enum-Labels:
 - `multiplesRestAgg`: `same` = Wie die Bezugskachel; `sum` = Summe; `mean` = Durchschnitt
 - `multiplesTotalPos`: `first` = Erste Kachel; `last` = Letzte Kachel
 - `multiplesBasis`: `scenario` = Szenario (PY / PL); `avg` = Durchschnitt aller Kacheln (Ø)
-- `varianceTagAt`: `title` = Paneltitel; `zero` = An der Nulllinie
 - `sortMode`: `off` = Aus (Datenreihenfolge); `abs` = Nach Wirkung |Δ|;
   `signed` = Nach Δ (größtes Plus zuerst); `pct` = Nach Δ %; `ac` = Nach AC;
   `series` = Nach erster Serie (Stapel)
@@ -1692,7 +1703,7 @@ Enum-Labels:
 | `displayUnits` | enum | `auto` | `auto` · `none` · `k` · `m` · `b` |
 | `financeFormat` | bool | `false` | Finanzkonvention für Zahlen: negative Werte in Klammern statt Minuszeichen — (1.234) — und Null als „–". Gilt für Wert- und Δ-Beschriftungen inkl. Δ %. |
 | `roundedZero` | enum | `signed` | `signed` · `plain` — Eine Abweichung, die nicht null ist, aber auf null rundet: Vorzeichen behalten („+0,0“, die Richtung bleibt neben Pin oder Balken lesbar) oder ohne Vorzeichen wie in den Referenzblättern („0,0“). Gilt für Δ, Δ % und Pp … |
-| `restItalic` | enum | `all` | `all` · `name` — Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Summen-Panel); nur Name: wie bis 1.59. |
+| `restItalic` | enum | `all` | `all` · `name` — Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Anteil, Summen-Panel); nur Name: wie bis 1.59. |
 | `sumSafeRounding` | bool | `false` | Rundet die Wertbeschriftungen nach dem Restwertverfahren so, dass sie exakt auf die Σ-Kopfzeile aufaddieren — keine Rundungsdifferenz-Nachfragen mehr … |
 | `unitSuffix` | bool | `true` | An = jede Beschriftung trägt Größenordnung und Einheit („18,5M“). Aus = nur die Zahl („18,5“), die Einheit steht einmal im Titel („Nettoumsatz in Mio. EUR“), angelehnt an IBCS. |
 | `labelAc` | text | leer | Eigener Begriff für AC in Titeln, Spaltenköpfen und Legenden (z. B. „Ist"). Leer = AC. |

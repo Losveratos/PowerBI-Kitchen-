@@ -39,7 +39,8 @@
 - **Korrektur KPI-Karten:** In schmalen flachen Karten lag die Kommentarnummer auf dem Δ-Text; sie steht jetzt über dem
   Δ-Block. Nur Karten mit dieser Überlappung ändern sich.
 - **Titel vor dem Modus-Chip:** Im Kommentar-, Struktur- und Vergleichsmodus endet ein langer Titel mit „…“ vor dem
-  Chip, statt unter ihm weiterzulaufen. Lesemodus und Export bleiben unverändert.
+  Chip, statt unter ihm weiterzulaufen; bei geschlossenem Chip-Menü (Chip unsichtbar) läuft er durch. Lesemodus und Export
+  bleiben unverändert.
 - **Neue Einstellung „Berichtseinheit (Zeile darüber)“ (`ibcsTitle.unitLine`, K4).** Die Titelzeile „wer“
   (Unternehmen, Segment, Konsolidierungskreis) über dem KPI-Namen, wie im P&L-Visual. Leer = keine Zeile, wie bisher.
 - **Small Multiples, neue Einstellungen (Standard jeweils wie bisher):** „Achsen der Kacheln“
@@ -49,15 +50,24 @@
   Blatt 13B), „Rest-Kachel“ (`chart.multiplesRestAgg`, Summe oder Durchschnitt unabhängig von der Bezugskachel; Blatt
   13A) und „Kennung der Abweichung“ (`chart.varianceTagAt`, „ΔØ“ bzw. „ΔPL“ rechts an der Nulllinie; Blätter 13C/13D).
   Die Vorlagen C18 und C24 setzen gemeinsame Achsen, C24 zusätzlich die Gesamtblase davor, C13 die Kennung an der
-  Nulllinie, jeweils beim Neu-Anwenden; Berichte mit angewandter Vorlage bekommen keinen „↺“-Chip.
+  Nulllinie, jeweils beim Neu-Anwenden; Berichte mit angewandter Vorlage bekommen keinen „↺“-Chip. „Kennung der
+  Abweichung“ steht in der Gruppe „Darstellung“ und ist damit auch im Einzeldiagramm erreichbar; der Rand reicht für
+  die größte Lupe (×1000), die Bezugskachel eines Nur-Δ-Decks hält denselben Rand frei. Säulen-Brücken (Wasserfall-Stil)
+  zeigen die Kennung ebenso, die integrierte Brücke kennt sie nicht. Gemeinsame Scatter-Achsen: eine Kachel ohne
+  Werte nimmt Zeile und Spalte nicht mehr die Achsenwerte, und alle Kacheln haben dieselbe Plotfläche (große Blasen
+  am Rand einer Kachel verkleinern alle Kacheln gleich).
 - **Stapel, neue Einstellungen:** „Marken hervorgehobener Zeilen“ (`chart.stackHighlightMarks`: Pfeil und Anteil an der
   Gesamtsumme auch ohne Blöcke; Blätter 02B bis 02E), „Rest-Zeilen beim Sortieren“ (`chart.restRowSort`: benannte
   Rest-Zeilen auf ihrem Rang, die Top-N-Rest-Zeile bleibt unten). Eine Segment-Adresse (`Kategorie@Serie`) setzt den
-  Pfeil an das Ende des Segments (Blatt 02C). Standard jeweils wie bisher; die Vorlage C02 setzt Pfeil und Anteil sowie
-  den Rang beim Neu-Anwenden.
+  Pfeil an das Ende des Segments (Blatt 02C), in jedem Hervorhebungsstil; ein negatives Segment an sein negatives Ende.
+  Pfeile entfallen, wenn die Zeilen enger als etwa 21 px stehen und die Zeile darüber über das Pfeilende reicht.
+  „Rest-Zeilen beim Sortieren“ erscheint nur, wenn der Stapel sortiert ist. Standard jeweils wie bisher; die Vorlage C02
+  setzt Pfeil und Anteil sowie den Rang beim Neu-Anwenden. **Wirkung auf Bestandsberichte:** Ein Bericht aus 1.59 mit
+  Stapelblöcken, Stil Ellipse und einer Segment-Adresse `Kategorie@Serie` zeigt jetzt in „Automatisch“ einen Pfeil am
+  Segmentende, den es dort vorher nicht gab.
 - **Notationskorrektur: Zahlen der Rest-Zeilen kursiv** (`labels.restItalic`, Standard „Name und Zahlen“). In
-  gestapelten Säulen und Balken sind bei Rest-Zeilen („Sonstige“, Top-N-Rest) jetzt auch Segmentwerte, Summe und die Zahl
-  im Summen-Panel kursiv, nicht nur der Name. **Bestehende Stapel mit Rest-Zeile ändern sich sichtbar**; mit „nur Name“
+  gestapelten Säulen und Balken sind bei Rest-Zeilen („Sonstige“, Top-N-Rest) jetzt auch Segmentwerte, Summe, der Anteil
+  in der Anteilsspalte und die Zahl im Summen-Panel kursiv, nicht nur der Name. **Bestehende Stapel mit Rest-Zeile ändern sich sichtbar**; mit „nur Name“
   bleibt es wie bis 1.59.
 - **Robustheit (aus der Zertifizierungsprüfung):** Lizenzkopf Apache-2.0 im Quelltext (verweist auf LICENSE und
   NOTICE im Ordner des Visuals). Scheitert ein Neuzeichnen nach einer Interaktion (Zoom, Vergleich, Chips), gelangt die

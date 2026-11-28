@@ -1141,7 +1141,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
             this.multiplesHero, this.multiplesHeroTile,
             this.multiplesSameScale, this.multiplesAgg, this.multiplesRestAgg, this.multiplesTotalPos,
             this.multiplesTotalShade, this.multiplesTotalLabel, this.multiplesRestLabel,
-            this.multiplesBasis, this.varianceOnly, this.varianceTagAt]
+            this.multiplesBasis, this.varianceOnly]
     });
 
     bridgeOrientation = new formattingSettings.ItemDropdown({
@@ -2064,7 +2064,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         slices: [this.pinStyle, this.pinHeadColor, this.deltaIcons, this.driverNote, this.stackShape, this.areaTotalLine, this.areaValueLabels,
             this.stackLegendDirect, this.stackLegendPos,
             this.stackNormalize, this.stackThickness, this.stackShareColumn, this.stackTotalRow, this.stackTotalLabel, this.stackShareBracket,
-            this.stackBlocks, this.stackBlockShare, this.stackHighlightMarks, this.restRowSort, this.scenarioLabels, this.panelTypeTitles,
+            this.stackBlocks, this.stackBlockShare, this.stackHighlightMarks, this.restRowSort, this.scenarioLabels, this.panelTypeTitles, this.varianceTagAt,
             this.exportExpandAll]
     });
 
@@ -2499,7 +2499,7 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         name: "restItalic",
         displayName: "Rest rows italic",
         displayNameKey: "Labels_RestItalic",
-        description: "Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Summen-Panel); nur Name: wie bis 1.59.",
+        description: "Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Anteil, Summen-Panel); nur Name: wie bis 1.59.",
         descriptionKey: "Desc_Labels_RestItalic",
         items: restItalicItems,
         value: restItalicItems[0]

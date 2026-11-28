@@ -1050,7 +1050,7 @@
   "Labels_RoundedZero": "Rounded zero",
   "Desc_Labels_RoundedZero": "A variance that is not zero but rounds to zero: keep its sign (\"+0.0\", the direction stays readable next to a pin or bar) or print it without a sign like the reference sheets (\"0.0\"). Applies to Δ, Δ % and pp. Exact zeros never carry a sign. Default keep the sign.",
   "Labels_RestItalic": "Rest rows italic",
-  "Desc_Labels_RestItalic": "Stacked columns and bars: rest rows (“Others”, Top N rest) in italics. All (default from 1.60): name and numbers of the row (segment values, total, totals panel); name only: as up to 1.59.",
+  "Desc_Labels_RestItalic": "Stacked columns and bars: rest rows (“Others”, Top N rest) in italics. All (default from 1.60): name and numbers of the row (segment values, total, share, totals panel); name only: as up to 1.59.",
   "Enum_RestItalic_All": "Name and numbers",
   "Enum_RestItalic_Name": "Name only",
   "Enum_RoundedZero_Signed": "Keep the sign (+0.0)",

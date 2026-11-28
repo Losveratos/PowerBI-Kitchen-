@@ -1050,7 +1050,7 @@
   "Labels_RoundedZero": "Cero redondeado",
   "Desc_Labels_RoundedZero": "Una desviación que no es cero pero se redondea a cero: mantener el signo («+0,0», la dirección sigue legible junto al alfiler o la barra) o mostrarla sin signo como en las hojas de referencia («0,0»). Se aplica a Δ, Δ % y pp. Los ceros exactos nunca llevan signo. Por defecto se mantiene el signo.",
   "Labels_RestItalic": "Filas de resto en cursiva",
-  "Desc_Labels_RestItalic": "Columnas y barras apiladas: filas de resto («Otros», resto de Top N) en cursiva. Todo (predeterminado desde 1.60): nombre y números de la fila (valores de segmento, total, panel de totales); solo nombre: como hasta 1.59.",
+  "Desc_Labels_RestItalic": "Columnas y barras apiladas: filas de resto («Otros», resto de Top N) en cursiva. Todo (predeterminado desde 1.60): nombre y números de la fila (valores de segmento, total, proporción, panel de totales); solo nombre: como hasta 1.59.",
   "Enum_RestItalic_All": "Nombre y números",
   "Enum_RestItalic_Name": "Solo nombre",
   "Enum_RoundedZero_Signed": "Mantener el signo (+0,0)",

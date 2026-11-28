@@ -1050,7 +1050,7 @@
   "Labels_RoundedZero": "Gerundete Null",
   "Desc_Labels_RoundedZero": "Eine Abweichung, die nicht null ist, aber auf null rundet: Vorzeichen behalten („+0,0“, die Richtung bleibt neben Pin oder Balken lesbar) oder ohne Vorzeichen wie in den Referenzblättern („0,0“). Gilt für Δ, Δ % und Pp. Exakte Nullen tragen nie ein Vorzeichen. Standard Vorzeichen behalten.",
   "Labels_RestItalic": "Rest-Zeilen kursiv",
-  "Desc_Labels_RestItalic": "Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Summen-Panel); nur Name: wie bis 1.59.",
+  "Desc_Labels_RestItalic": "Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Anteil, Summen-Panel); nur Name: wie bis 1.59.",
   "Enum_RestItalic_All": "Name und Zahlen",
   "Enum_RestItalic_Name": "Nur Name",
   "Enum_RoundedZero_Signed": "Vorzeichen behalten (+0,0)",

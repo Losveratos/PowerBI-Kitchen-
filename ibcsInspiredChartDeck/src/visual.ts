@@ -1711,6 +1711,10 @@ export class Visual implements IVisual {
     private animTimers: number[] = [];
     /** small multiples: currently zoomed-in group (transient, ⤢/← in the chart) */
     private zoomGroup: string | null = null;
+    /** 1.60 review (N7): plot margins of the scatter tiles with shared axes (seen) and the
+     *  deck-wide margins of the second pass (force) */
+    private scatterMg: { force: { l: number; r: number; t: number; b: number } | null;
+        seen: { l: number; r: number; t: number; b: number }[] } = { force: null, seen: [] };
     /** 1.60 (review): message of the last failed interaction re-render, null = none */
     private lastRerenderError: string | null = null;
     /** 1.55 (B13 review): points carry the Ø basis (multiplesBasis=avg) — collector
@@ -2892,7 +2896,10 @@ export class Visual implements IVisual {
         fs.chartCard.multiplesAgg.visible = multTotalOn || multTopOn;
         // 1.60 (2a, 2c, 2d): stack options only with a bound series
         fs.chartCard.stackHighlightMarks.visible = orient === "bars" && this.seriesName != null;
-        fs.chartCard.restRowSort.visible = (orient === "bars" || orient === "columns") && this.seriesName != null;
+        // review (N9): the rank only matters in a sorted stack of bars
+        const smPane = this.sortMode();
+        fs.chartCard.restRowSort.visible = orient === "bars" && this.seriesName != null && this.sortModeStored
+            && (smPane === "ac" || smPane === "series");
         fs.labelsCard.restItalic.visible = (orient === "bars" || orient === "columns") && this.seriesName != null;
         // 1.60 (1a to 1e)
         fs.chartCard.multiplesRestAgg.visible = multTopOn;
@@ -6871,7 +6878,23 @@ export class Visual implements IVisual {
         this.scaleMarks = [];
         this.scaleCell = null;
         this.drawCap = null;
+        const pts0 = points.slice();
+        this.scatterMg = { force: null, seen: [] };
         try { this.renderDeck(points, width, height); } finally { this.scaleCell = null; }
+        // 1.60 review (N7): scatter tiles with shared axes whose plot margins differed are drawn
+        // once more with the widest margin of every side
+        const seen = this.scatterMg.seen;
+        if (seen.length > 1) {
+            const F = { l: Math.max(...seen.map(m => m.l)), r: Math.max(...seen.map(m => m.r)),
+                t: Math.max(...seen.map(m => m.t)), b: Math.max(...seen.map(m => m.b)) };
+            if (seen.some(m => F.l - m.l > 0.25 || F.r - m.r > 0.25 || F.t - m.t > 0.25 || F.b - m.b > 0.25)) {
+                this.scaleMarks = [];
+                this.drawCap = null;
+                this.scatterMg = { force: F, seen: [] };
+                try { this.renderDeck(pts0, width, height); } finally { this.scaleCell = null; }
+            }
+        }
+        this.scatterMg = { force: null, seen: [] };
         this.writeScaleMarks();
     }
 
@@ -8606,6 +8629,10 @@ export class Visual implements IVisual {
         }
         // the "+n more" note sits on the last group tile, not on a reference tile placed last
         const moreAt = lastIsTotal ? rn - 2 : rn - 1;
+        // 1.60 review (M4): an empty scatter tile (only its hint) carries no axis values, so the
+        // shared-axes places count the tiles that draw
+        const draws = rest.slice(0, rn).map(g => !cfg.scatter || this.scatterValid(g.pts).length > 0);
+        const drawAt = (j: number) => j >= 0 && j < rn && draws[j];
         for (let gi = 0; gi < rn; gi++) {
             const cx = gridX + (gi % cols) * cellW;
             const cy = topOffset + Math.floor(gi / cols) * cellH;
@@ -8618,7 +8645,15 @@ export class Visual implements IVisual {
             // of any chart marks (labels can reach into the strip), or clicks get eaten
             this.tileHead = { x: cx, y: cy, w: cellW, h: groupTitleH };
             // 1.60 (1a): place of the tile in the grid (shared scatter axes per row and column)
-            this.tilePos = { firstCol: gi % cols === 0, noneBelow: gi + cols >= rn, first: gi === 0, last: gi === rn - 1 };
+            {
+                const col0 = gi % cols, row0 = gi - col0;
+                let firstCol = true, noneBelow = true, first = true, last = true;
+                for (let j = row0; j < gi; j++) { if (drawAt(j)) { firstCol = false; } }
+                for (let j = gi + cols; j < rn; j += cols) { if (drawAt(j)) { noneBelow = false; } }
+                for (let j = 0; j < gi; j++) { if (drawAt(j)) { first = false; } }
+                for (let j = gi + 1; j < rn; j++) { if (drawAt(j)) { last = false; } }
+                this.tilePos = { firstCol, noneBelow, first, last };
+            }
             try {
                 renderCell(rest[gi],
                     { x: cx + 2, y: cy + groupTitleH, w: cellW - 4, h: cellH - groupTitleH - 2 });
@@ -16771,6 +16806,12 @@ export class Visual implements IVisual {
         // 1.57 (B18): ray labels and delta arrows reserve their room up front (0 without)
         const mg0 = this.scatterExtraMargins(sc, ax, ay, pathDeltas, region, inset, pad, sh);
         const mg = { l: 0, r: mg0.r, t: mg0.t, b: mg0.b };
+        // 1.60 review (N7): with shared axes every tile gets the deck's widest margins (render()
+        // draws the deck a second time when the tiles' own margins differed), so the unlabelled
+        // ticks of an inner tile mean the same as the labelled ones of the edge tile
+        const mgShared = !!sh && sc.sharedAxes && this.tilePos != null;
+        const mgF = mgShared ? this.scatterMg.force : null;
+        if (mgF) { mg.l = Math.max(mg.l, mgF.l); mg.r = Math.max(mg.r, mgF.r); mg.t = Math.max(mg.t, mgF.t); mg.b = Math.max(mg.b, mgF.b); }
         let lay = layout(mg);
         for (let pass = 0; pass < 6; pass++) {
             const o = { l: 0, r: 0, t: 0, b: 0 };
@@ -16788,6 +16829,7 @@ export class Visual implements IVisual {
             mg.b += Math.max(0, o.b) + (o.b > 0 ? 0.5 : 0);
             lay = layout(mg);
         }
+        if (mgShared) { this.scatterMg.seen.push({ ...mg }); }
         const shrunk = mg.l + (mg.r - mg0.r) + (mg.t - mg0.t) + (mg.b - mg0.b) > 0;
         const { plotTop, plotBottom, plotH, plotLeft, plotRight, plotW, insB, insT, insL, insR,
             yLoS, yHiS, yPer, xLoS, xHiS, xPer, yTicks, yTickTxt, xTicks, xTickTxt, X, Y } = lay;
@@ -18597,6 +18639,13 @@ export class Visual implements IVisual {
             for (let j = 0; j <= si; j++) { cum += Math.max(sv(ci, series[j]), 0); }
             return cum;
         };
+        // 1.60 review (N6): the outer end of a segment — a negative one stacks to the left
+        const segEnd = (ci: number, si: number) => {
+            if (sv(ci, series[si]) >= 0) { return segTop(ci, si); }
+            let cum = 0;
+            for (let j = 0; j <= si; j++) { cum += Math.min(sv(ci, series[j]), 0); }
+            return cum;
+        };
         type StackDiff = { m: DiffMarkerSpec; fi: number; ti: number; si: number; vf: number; vt: number; topF: number; topT: number };
         const stackDiff = cfg.diffMarkers.map((m0): StackDiff | null => {
             let m = m0;
@@ -19177,11 +19226,14 @@ export class Visual implements IVisual {
                 : (hlMarks === "arrow" || hlMarks === "arrowShare") && !mekko;
             const rowShareOn = hlMarks === "auto" ? shareOn : hlMarks === "arrowShare" && rowSharesSane;
             // 1.60 (2b, sheet 02C): a segment address (Category@Series) puts the arrow on the end of
-            // that segment (the row itself is not highlighted then, no row share)
-            const segI = arrowOn && !isHl && orientation === "bars" && !mekko
+            // that segment, in every highlight style (review M1: outside the ellipse the address
+            // highlights the whole row, the arrow still points at the segment); only a row named
+            // as a whole keeps the row arrow. No row share at a segment. A negative segment gets
+            // the arrow at its negative end (review N6)
+            const segI = arrowOn && !this.emphPlain(cfg, c) && orientation === "bars" && !mekko
                 ? series.findIndex(sn => this.emphSegHit(cfg, c, sn)) : -1;
             if ((isHl || segI >= 0) && orientation === "bars" && !mekko && (arrowOn || rowShareOn)) {
-                const xEnd = segI >= 0 ? scale(capV(segTop(i, segI)))
+                const xEnd = segI >= 0 ? scale(capV(segEnd(i, segI)))
                     : scale(norm ? 100 : capV(Math.max(posTot[i], 0)));
                 const wH = Math.max(8, 11 * k);
                 // 1.56 review (M2): the gap above the bar belongs to the row above when it
@@ -19495,7 +19547,7 @@ export class Visual implements IVisual {
             for (let i = 0; i < n; i++) {
                 if (mekko && !mkLabelY.has(i)) { mkSkip(sg, i, "share"); continue; }
                 const t = shareText(sg, rowY(i), rawPos[i] / grandPos * 100, false, { "data-icd": "stack-share", "data-i": i });
-                if (mekko && restRow(i)) { t.setAttribute("font-style", "italic"); }
+                if ((mekko || restItalicAll) && restRow(i)) { t.setAttribute("font-style", "italic"); }
             }
             blocks.forEach((b, bi) => {
                 if (b.sub == null) { return; }
@@ -21691,11 +21743,13 @@ export class Visual implements IVisual {
         let panels: { main: Rect; abs?: Rect; rel?: Rect; abs2?: Rect; rel2?: Rect; bridge?: Rect };
         // 1.60 (1e, sheets 13C/13D): the Δ tags right at the zero lines (columns, not beside a
         // year column); the room is the same in every tile (texts of the deck, widest zoom)
-        const varTagZero = orientation === "columns" && !compact && (cfg.showAbs || cfg.showRel || varOnly)
+        const varTagZero = orientation === "columns" && !compact
+            && (cfg.showAbs || cfg.showRel || varOnly || this.varOnlyRef != null)
             && String((this.formattingSettings.chartCard.varianceTagAt.value as powerbi.IEnumMember)?.value) === "zero";
         const varTagFont = Math.round(10 * this.fontK);
         const varTagRoom = varTagZero && !(yearDeck && cfg.yearPts)
-            ? Math.max(...[`Δ${cfg.basisLabel} ×10`, `Δ${cfg.basisLabel} %`, `Δ${cfg.basis2Label} ×10`, `Δ${cfg.basis2Label} %`]
+            ? Math.max(...[`Δ${cfg.basisLabel} ${this.zoomText(ZOOM_FACTORS[ZOOM_FACTORS.length - 1])}`, `Δ${cfg.basisLabel} %`,
+                `Δ${cfg.basis2Label} ${this.zoomText(ZOOM_FACTORS[ZOOM_FACTORS.length - 1])}`, `Δ${cfg.basis2Label} %`]
                 .map(t => this.textWidth(t, varTagFont, true))) + 8
             : 0;
         const labelPad = cfg.showLabels ? cfg.labelFont + 6 : 6;
@@ -23812,7 +23866,11 @@ export class Visual implements IVisual {
         if (p.commentNo != null) {
             const cm = this.el("g", { "data-icd": "year-comment", "data-no": p.commentNo }, g);
             if (panels.abs && absS && p.varAbs != null) {
-                this.drawCommentMarker(cm, cx, { ...p, value: p.varAbs }, absS, "columns", cfg);
+                // 1.60 review (N8): a short Δ bar would put the marker onto its number — the
+                // marker goes to the other side of the zero line
+                const rM = Math.round(7 * this.fontK), z0 = absS(0), len = Math.abs(absS(p.varAbs) - z0);
+                const at = len < 2 * rM + 8 ? { cx, cy: z0 + (p.varAbs >= 0 ? rM + 3 : -(rM + 3)) } : undefined;
+                this.drawCommentMarker(cm, cx, { ...p, value: p.varAbs }, absS, "columns", cfg, at);
             } else if (panels.rel && sc.rel && p.varRel != null) {
                 this.drawCommentMarker(cm, cx, { ...p, value: p.varRel }, sc.rel, "columns", cfg);
             } else {
@@ -26513,7 +26571,8 @@ export class Visual implements IVisual {
 
     /** 1.60 (3c): store key of the comment at a tile's year column (the "Σ" of commentKey) */
     private yearCommentKey(group: string | null): string {
-        return `${group ?? ""}¦Σ`;
+        // review (N9): a control character keeps it apart from a category named "Σ"
+        return `${group ?? ""}¦\u0001Σ`;
     }
 
     /** persists the table drill state so it survives reload and bookmarks */
@@ -26973,7 +27032,8 @@ export class Visual implements IVisual {
         // (ja-JP!) liefen sonst aus der Pille (UX-10 teilweise)
         const w = Math.round(this.textWidth(text, font)) + Math.round(16 * k);
         const g = this.el("g", { role: "button", "data-ck-ctl": "1", tabindex: "0" }, this.svg) as SVGGElement;
-        this.modeChipLeft = xRight - w;
+        // 1.60 review (M3): inside a closed chip menu the chip is hidden, the title keeps its room
+        if (!(this.ctlInset > 0 && !this.ctlOpen)) { this.modeChipLeft = xRight - w; }
         this.el("rect", {
             x: xRight - w, y: 6, width: w, height: bh, rx: bh / 2,
             fill: cfg.hc ? cfg.paper : cfg.colors.ac,
