@@ -331,8 +331,8 @@ function check(label, cond, detail) {
         const p = T.g1.persists[T.g1.persists.length - 1].merge[0].properties;
         return { tpl: p.template, rm: p.reportMonth, min: p.minuend };
     });
-    check("G 1.8 the ROI tree tile writes the card settings and the tree view, no template",
-        G.roi && JSON.stringify(G.roi.cols) === JSON.stringify({ treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true }) && G.roi.view === "tree" && !G.roi.tpl,
+    check("G 1.8 the ROI tree tile writes the card settings and the tree view, no template (1.10: plus treeFill)",
+        G.roi && JSON.stringify(G.roi.cols) === JSON.stringify({ treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true, treeFill: true }) && G.roi.view === "tree" && !G.roi.tpl,
         JSON.stringify(G.roi));
     check("G without fields: the note says the choice is saved and applies on binding", /^No fields bound yet/.test(G.noteNoFields || ""), G.noteNoFields);
     check("G the classic table is the active tile before any pick, nothing persisted by browsing",
