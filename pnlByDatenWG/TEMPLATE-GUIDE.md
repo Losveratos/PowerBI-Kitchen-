@@ -213,7 +213,7 @@ Das Blatt 11A füllt die Seite mit sechs Karten, beschriftet jede Säule mit Wer
 setzt „AC“ unter das erste Ist-Jahr und „PL“ unter das erste Planjahr (mit Trennlinie) und
 umkreist die Zahl der Botschaft (19,2 bei 2026 PL in der ROI-Karte). Rezept:
 
-1. Galerie → Report-Ansichten → **ROI-Baum (11A)** anklicken. Die Vorlage schreibt die Ansicht
+1. Galerie → Report-Ansichten → **ROI-Baum (DuPont)** (Blatt 11A) anklicken. Die Vorlage schreibt die Ansicht
    Baum, `treeCard = months`, `treeStatus = false`, `treeLevel = 0`, `treeAllLabels = true` und seit
    1.10 **`treeFill = true`** (Spalten & Mega-Table → Werttreiberbaum → **Karten füllen die Kachel**).
    Die Karten wachsen dann in Breite und Höhe bis zum Kachelrand, Werte und Jahre bleiben mindestens
