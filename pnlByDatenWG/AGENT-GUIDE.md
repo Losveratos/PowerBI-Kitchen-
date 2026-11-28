@@ -113,7 +113,8 @@ Ellipsen-Stil), `numbers.fixedMin` (Text, nach `fixedMax`), die Rollen `scaleMax
 Adress-Grammatik `Zeile@Periode[@Szenario]` in `columns.highlight` und die Skalen-Marke
 `<g data-icd="scale">` (K3, keine Eigenschaft). Die Vorlage 11A schreibt zusätzlich `treeFill = true`.
 Ohne die neuen Eigenschaften und Rollen rendert ein Bericht wie 1.9, bis auf zwei Notationskorrekturen im
-Baum (Zahl über der höheren von Säule und PL-Kontur; Szenario-Tags AC · FC · PL in der Karte). Neue Texte
+Baum (Zahl über der höheren von Säule und PL-Kontur; Szenario-Tags AC · FC · PL in der Karte) und den
+Ringen, die eine vorhandene Hervorhebung mit Ellipsen-Stil jetzt auch in der Baum-Ansicht zeichnet. Neue Texte
 `UI_ScaleFixedMin`, `UI_FrScaleMax`, `UI_FrScaleVarMax`. Details in den Fallen 32 bis 35.
 
 **Neu in 1.9** (Berichtsmonat, 27.11.2026): `columns.reportMonth` (enum `ac` ·
@@ -1143,7 +1144,14 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       wachsen nur). Mit `treeFill` läuft die `treeK`-Schleife von `layout.maximize` nicht.
     - **Mindestschrift:** `treeLblMin` (10 px, `TREE_FILL_MIN_PX`) über `treeFs()` für Werte (7,5 × s),
       Perioden-Tags (7 × s), Δ-Werte, Mini-Brücke; der Tag-Streifen wächst mit (`tagFs × 15/7`).
-      Ohne `treeFill` ist `treeLblMin` 0 und jede Größe wie in 1.9.
+      Ohne `treeFill` ist `treeLblMin` 0 und jede Größe wie in 1.9. **Nur, wo sie passt (Review):**
+      Würde unter der Untergrenze ein Perioden-Tag gekürzt, eine Säulen- oder Δ-Zahl breiter als ihr
+      Platz (ein Slot mit `treeAllLabels`, sonst zwei), oder liefe eine Zahl der Mini-Brücke aus der
+      Karte, setzt der Aufbau `treeFloorMiss`; `renderView` zeichnet den Baum dann einmal ohne Untergrenze
+      (`treeFloorOff`), die Karten behalten ihr Wachstum, die Schrift wächst nur mit min(fx, fy). In
+      kleinen Kacheln (11A in 600 × 742 oder 640 × 360, fx ≈ 1) sind das die kompakten Karten wie ohne
+      `treeFill`. Die Untergrenze lebt nur während `buildTree` (am Ende und zu Beginn jedes Renders 0):
+      Hover-Panel und Kachel-Ansicht zeichnen ohne sie, gleich, ob vorher ein gefüllter Baum stand.
     - **Zahl an der Plan-Kontur (ändert bestehende Bäume):** `treeMini` setzt die Zahl einer Säule mit PL
       (oder PL FY) als Referenz über `max(Wert, Plan)` (negativ: unter `min`). Prüfung in `mega-shot`
       (q3, p8, t11c) und `tree-interact` über die Bounding-Boxen der Säulen.
@@ -1153,9 +1161,11 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       Prognose, wenn danach nur Prognose kommt). Zweizeilige Tags bekommen den Streifen
       `tagOff + 1,45 × tagFs` (bis 1.9 saß die zweite Zeile auf dem Kartenrand), zentrierte Tags werden
       an den Kartenrand geschoben statt überzulaufen.
-    - **Hub:** die Vorlage 11A (`VIEW_PRESETS`) schreibt `treeFill: true`; `TEMPLATE_SWITCHES_1_10`
-      nimmt den Schalter wie die 1.8/1.9-Listen aus der Abweichungsprüfung, solange ein Bericht ihn nicht
-      speichert. Die Galerie-Vorschau 11A zeigt deshalb die gefüllte Kachel.
+    - **Hub:** die Vorlage 11A (`VIEW_PRESETS`) schreibt `treeFill: true`. Sie ist kein Mega-Template
+      (setzt weder `template` noch `templateApplied`), `templateDeviation()` sieht sie nicht; eine
+      Schalterliste wie `TEMPLATE_SWITCHES_1_9` braucht es deshalb nicht (die im Kandidaten angelegte
+      `TEMPLATE_SWITCHES_1_10` war wirkungslos und ist entfernt). Ein 11A-Bericht aus 1.8 oder 1.9 bleibt
+      kompakt, bis die Vorlage neu angeklickt wird. Die Galerie-Vorschau 11A zeigt die gefüllte Kachel.
     - **Offen (Backlog):** die Einheit „mEUR“ im Kartenkopf trotz Titel „Mio. EUR“; die Karten wachsen
       gleichmäßig (das Blatt hat eine größere Wurzelkarte).
 
@@ -1167,9 +1177,14 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
     - **Baum:** `treeCardG` sammelt die druckbaren Zahlen der Karte (`TreeHlCand`: Säulenwerte mit
       Periode und Szenario, Δ-Säulen, Δ-Zeile der Mini-Brücke, Δ % im Kopf, Wert der kompakten Karte) und
       `treeEllipses()` zeichnet die Ringe (`data-pnl="tree-ellipse"`, `data-kind`, `data-i`), Tinte wie die
-      Karten. Eine Adresse trifft nur eine gedruckte Zahl ihrer Periode (Monatskarten ohne
-      `treeAllLabels` beschriften nur erste, letzte und Extremwerte). Der Baum kennt kein Band; im
-      hohen Kontrast behält er seine Farben (Falle 17).
+      Karten. Gemessen wird nur der gedruckte Text (Textknoten, `<tspan>` in ihrer eigenen Größe, nie der
+      `<title>`-Tooltip; im Kandidaten maß der Ring um Δ % den Tooltip mit und war doppelt so breit, auf
+      kompakten Karten über 350 px). Der Ring bleibt in seiner Karte (Radien an den Kartenrand
+      gekappt). Eine Adresse trifft nur eine gedruckte Zahl ihrer Periode (Monatskarten ohne
+      `treeAllLabels` beschriften nur erste, letzte und Extremwerte); steht eine FC-Säule vor der
+      PL-Kontur, druckt die Karte nur die FC-Zahl: `ROI@2026@PL` trifft dann nichts, `ROI@2026` oder
+      `ROI@2026@FC` trifft die FC-Zahl. Der Baum kennt kein Band; im hohen Kontrast behält er seine
+      Farben (Falle 17).
     - **Mega-Tabelle:** `paintMega` legt die Ziele vor dem Zahlen-Durchlauf fest (`ell.nums`, `ell.charts`):
       `auto` = die Spalte von 1.8.2, `value` / `delta` / `deltaPct` = erste passende Zahlenspalte des
       letzten Blocks, sonst die passende Diagrammspalte (Wert-Kaskade, Δ-Balken bzw. Wasserfall, Pins),
@@ -1178,7 +1193,8 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       nur am Stil, nicht am Ziel: ein Zielwechsel ändert das Layout nicht. Zeilen ohne Ring behalten bei
       `ellipse` das Band.
     - **PBIR / dwg:** Blatt 11A = `highlight: 'ROI@2026'`, `highlightStyle: 'ellipse'`; Ziel nur setzen,
-      wenn nicht `auto`.
+      wenn nicht `auto`. Bestandsberichte mit `highlight` und Stil Ellipse (12G, 12H) zeichnen in der
+      Baum-Ansicht seit 1.10 Ringe (Ziel `auto`: Δ, sonst Δ % im Kartenkopf).
 
 34. **Skalenwerte am DOM (1.10, K3, keine Eigenschaft):**
     - **Wo:** Mega-Tabelle: je Diagrammspalte eines Betrags ein leeres `<g data-icd="scale">` am Ende des
@@ -1197,9 +1213,15 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       Wasserfall `bridge`/`waterfall`. `data-path` `combined` (eine Skala je Einheit), `reduced` für Δ mit
       Lupe; `data-zoom` 1 für Werte, für Δ der Faktor neben einer Wert-Kaskade bzw. den Wertbalken, leer ohne
       feste Beziehung (Δ-Spalten ohne Kaskade); `data-cell` leer (keine getrennten Skalen je Block).
-    - **`data-fixed`** = 1, wenn eine Ausreißerzone die Δ-Balken kappt (`data-cap` = 1) oder der feste Wert
-      (`fixedMax`, `fixedMin`, `fixedVarMax` oder die Rolle) über allen Daten seiner Familie in der Tabelle
-      liegt; liegen Daten darüber, 0.
+    - **`data-fixed`** = 1, wenn eine Ausreißerzone die Δ-Balken kappt (`data-cap` = 1) oder ein fester Wert
+      den Maßstab bestimmt. Mega-Tabelle (Review): Wert-Kaskaden und Δ-Spalten teilen **eine** Skala je
+      Einheit; `layoutMega` vergleicht das kleinste eigene k der Spalten mit und ohne Phantom-Elemente
+      (`MegaEl.ph`, aus `fixedMax`, `fixedMin`, `fixedVarMax` oder den Rollen) und setzt
+      `L.unitFixed.amount`; dann tragen **alle** Marken der Einheit 1 (ein `fixedVarMax`, das die Kaskaden
+      stauchen lässt, fixiert auch deren Marken, ein `fixedMax`, dessen Lupe die Δ-Spalten bestimmt, auch
+      die Δ-Marken). Klassische Ansichten: Wertbalken und Wasserfall 1, wenn `fixedMax` bzw. `fixedMin`
+      über den Daten liegt; Δ-Balken 1, wenn der Wertmaßstab fest ist (sie nehmen ihn mal Lupe) oder
+      `fixedVarMax` über allen Δ liegt (es bestimmt Spur und Lupe). Liegen die Daten darüber, 0.
     - **Tests, die Markup vergleichen,** filtern `<g data-icd="scale"…></g>` und
       `<svg data-pnl="scale-marks"…></svg>` heraus (DOM-Vergleich gegen 1.9 bytegleich, bis auf die
       Notationskorrekturen aus Falle 32).
@@ -1213,7 +1235,10 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
     - `fixedMin()` liest den Text mit oder ohne Minus als negativen Betrag: Phantom-Element `[F, 0]` in
       jeder Wert-Kaskade der Mega-Tabelle (`MegaInput.fixedMin`, Anzeigeeinheiten), `negD` der
       klassischen Wertbalken und Wasserfälle. Δ bleibt symmetrisch, eine Rolle für das Minimum gibt es
-      nicht (wie ChartKitchen).
+      nicht (wie ChartKitchen). Wie `fixedMax` reserviert das Phantom links der Achse Platz für seine
+      Zahl: ein `fixedMin` knapp unter null kostet auch ohne negative Daten etwas Maßstab (12A mit
+      `-1`: px 0,260 auf 0,244) und setzt `data-fixed = 1`. Ohne Wirkung ist ein `fixedMin` nur, wenn die
+      Daten (mit ihrer Beschriftung) schon weiter links reichen.
     - **DAX-Muster** (gleicher Maßstab für alle Visuals einer Seite, folgt den Slicern):
 
       ```DAX

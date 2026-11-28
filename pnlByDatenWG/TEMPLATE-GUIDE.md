@@ -217,11 +217,14 @@ umkreist die Zahl der Botschaft (19,2 bei 2026 PL in der ROI-Karte). Rezept:
    Baum, `treeCard = months`, `treeStatus = false`, `treeLevel = 0`, `treeAllLabels = true` und seit
    1.10 **`treeFill = true`** (Spalten & Mega-Table → Werttreiberbaum → **Karten füllen die Kachel**).
    Die Karten wachsen dann in Breite und Höhe bis zum Kachelrand, Werte und Jahre bleiben mindestens
-   10 px groß. Ein Bericht, in dem 11A vor 1.10 angewendet wurde, bleibt kompakt, bis die Vorlage
+   10 px groß, wo das passt. In schmalen Kacheln (unter etwa 800 px Breite) fällt die Untergrenze weg,
+   damit kein Jahr gekürzt und keine Zahl verdeckt wird; dort bleiben die Karten kompakt. Ein Bericht, in dem 11A vor 1.10 angewendet wurde, bleibt kompakt, bis die Vorlage
    neu angeklickt oder der Schalter gesetzt wird.
 2. **Zeilen hervorheben** (Gruppe Tabelle) = `ROI@2026`, **Art der Hervorhebung** = Ellipse. Die
-   Adresse `Zeile@Periode` meint den Säulenwert dieser Periode; bei zwei Szenarien im selben Jahr
-   (FC und PL) mit Szenario: `ROI@2026@PL`. Ein Zeilenname geht immer vor (heißt eine Zeile wirklich
+   Adresse `Zeile@Periode` meint den gedruckten Säulenwert dieser Periode. Die Adresse trifft nur eine
+   gedruckte Zahl: ohne FC (wie im Blatt) ist das die PL-Zahl, `ROI@2026` und `ROI@2026@PL` treffen sie;
+   steht eine FC-Säule vor der PL-Kontur, druckt die Karte nur die FC-Zahl, dann `ROI@2026` oder
+   `ROI@2026@FC` schreiben (`@PL` trifft nichts und wird übersprungen). Ein Zeilenname geht immer vor (heißt eine Zeile wirklich
    „ROI@2026“, ist sie gemeint), eine Adresse, die nichts trifft, wird übersprungen.
 3. Botschaft als eigener Text im Titelblock (`titleBlock.message`), Einheit im Kartenkopf.
 

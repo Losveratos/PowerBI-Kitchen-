@@ -67,3 +67,10 @@ Produktverantwortlichen (29.10.2026): Farbsemantik des Sankey bleibt vorerst, wi
   Bedarf für die Kachel-Kombigrafik nachziehen.
 - **Ellipse im Baum bei hohem Kontrast:** der Baum behält seine Farben (Falle 17), der Ring nimmt die
   Tinte der Karten; die Mega-Tabelle zeichnet ihn in der Vordergrundfarbe.
+- **`data-fixed` und dwg CLI (Review 28.11.2026):** seit dem Review heißt 1 „ein fester Wert bestimmt
+  den Maßstab der Einheit“ (alle Marken einer Mega-Tabelle). Mit der CLI abstimmen, ob sie das so liest.
+- **Sparkline-Label „Jan“ (p6):** der Glyph „J“ steht 1 px vor dem SVG; `test/shot.js` duldet den
+  Überhang am linken Rand (bis 1,5 px). Ein echter Fix (Label 1 px einrücken) ändert jede Stufe mit
+  Sparkline und wartet auf eine Runde mit Notationskorrekturen.
+- **Mindestschrift im Baum:** die Prüfung, ob 10 px passen, ist eine Schätzung (0,56 × Schriftgröße je
+  Zeichen); eine Messung am eingehängten SVG wäre genauer.

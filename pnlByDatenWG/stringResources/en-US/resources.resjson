@@ -649,7 +649,7 @@
   "Desc_Numbers_FixedMax": "Value bars and value cascades are scaled at least up to this amount — identical scales across several visuals (IBCS). Data units, k / m / b allowed (e.g. 1.5m). Larger values still widen the scale. Empty = automatic",
   "Ph_Numbers_FixedMax": "e.g. 2m",
   "Numbers_FixedMin": "Scale maximum-minimum (values)",
-  "Desc_Numbers_FixedMin": "Value bars and value cascades reach down at least to this negative amount, the counterpart of the minimum maximum for identical scales with negative values. Data units, k / m / b allowed (e.g. -500k; the sign may be left out). Smaller values still widen the scale. Empty = automatic",
+  "Desc_Numbers_FixedMin": "Value bars and value cascades reach down at least to this negative amount, the counterpart of the minimum maximum for identical scales with negative values. Data units, k / m / b allowed (e.g. -500k; the sign may be left out). Smaller values still widen the scale. Like the minimum maximum it reserves room for its number left of the axis, so it costs some scale even without negative data. Empty = automatic",
   "Ph_Numbers_FixedMin": "e.g. -500k",
   "Numbers_FixedVarMax": "Scale minimum-maximum (Δ)",
   "Desc_Numbers_FixedVarMax": "Same for the Δ bars and integrated Δ waterfalls (symmetric ±). Data units, k / m / b allowed. Empty = automatic",

@@ -649,7 +649,7 @@
   "Desc_Numbers_FixedMax": "Las barras y cascadas de valor se escalan al menos hasta este importe: escalas idénticas en varios objetos visuales (IBCS). Unidades de datos, se admiten k / m / b (p. ej. 1.5m). Los valores mayores siguen ampliando la escala. Vacío = automático",
   "Ph_Numbers_FixedMax": "p. ej. 2m",
   "Numbers_FixedMin": "Mínimo máximo de escala (valores)",
-  "Desc_Numbers_FixedMin": "Las barras y cascadas de valor llegan hacia abajo al menos hasta este importe negativo, como contrapartida del máximo mínimo para escalas idénticas con valores negativos. Unidades de datos, se admiten k / m / b (p. ej. -500k; el signo puede omitirse). Los valores menores siguen ampliando la escala. Vacío = automático",
+  "Desc_Numbers_FixedMin": "Las barras y cascadas de valor llegan hacia abajo al menos hasta este importe negativo, como contrapartida del máximo mínimo para escalas idénticas con valores negativos. Unidades de datos, se admiten k / m / b (p. ej. -500k; el signo puede omitirse). Los valores menores siguen ampliando la escala. Como el máximo mínimo, reserva espacio para su número a la izquierda del eje, por lo que reduce algo la escala incluso sin datos negativos. Vacío = automático",
   "Ph_Numbers_FixedMin": "p. ej. -500k",
   "Numbers_FixedVarMax": "Máximo mínimo de escala (Δ)",
   "Desc_Numbers_FixedVarMax": "Lo mismo para las barras Δ y las cascadas Δ integradas (simétrico ±). Unidades de datos, se admiten k / m / b. Vacío = automático",

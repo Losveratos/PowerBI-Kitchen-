@@ -649,7 +649,7 @@
   "Desc_Numbers_FixedMax": "Wertbalken und Wert-Kaskaden reichen mindestens bis zu diesem Betrag — gleiche Skalen über mehrere Visuals (IBCS). Dateneinheiten, k / m / b erlaubt (z. B. 1.5m). Größere Werte erweitern die Skala weiterhin. Leer = automatisch",
   "Ph_Numbers_FixedMax": "z. B. 2m",
   "Numbers_FixedMin": "Skalen-Höchstminimum (Werte)",
-  "Desc_Numbers_FixedMin": "Wertbalken und Wert-Kaskaden reichen nach unten mindestens bis zu diesem negativen Betrag, als Gegenstück zum Mindestmaximum für gleiche Skalen mit negativen Werten. Dateneinheiten, k / m / b erlaubt (z. B. -500k; das Minus darf fehlen). Kleinere Werte erweitern die Skala weiterhin. Leer = automatisch",
+  "Desc_Numbers_FixedMin": "Wertbalken und Wert-Kaskaden reichen nach unten mindestens bis zu diesem negativen Betrag, als Gegenstück zum Mindestmaximum für gleiche Skalen mit negativen Werten. Dateneinheiten, k / m / b erlaubt (z. B. -500k; das Minus darf fehlen). Kleinere Werte erweitern die Skala weiterhin. Wie das Mindestmaximum reserviert der Wert Platz für seine Zahl links der Achse, kostet also auch ohne negative Daten etwas Maßstab. Leer = automatisch",
   "Ph_Numbers_FixedMin": "z. B. -500k",
   "Numbers_FixedVarMax": "Skalen-Mindestmaximum (Δ)",
   "Desc_Numbers_FixedVarMax": "Dasselbe für Δ-Balken und integrierte Δ-Wasserfälle (symmetrisch ±). Dateneinheiten, k / m / b erlaubt. Leer = automatisch",

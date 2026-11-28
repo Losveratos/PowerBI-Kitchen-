@@ -637,7 +637,7 @@ export class NumbersCardSettings extends FormattingSettingsCard {
         "e.g. 2m");
     /** 1.10 (K2) the value axis reaches down at least to this amount (ChartKitchen scale.fixedMin) */
     fixedMin = textInput("fixedMin", "Numbers_FixedMin", "Scale maximum-minimum (values)",
-        "Value bars and value cascades reach down at least to this negative amount — the counterpart of the minimum maximum for identical scales with negative values. Data units, k / m / b allowed (e.g. -500k; the sign may be left out). Smaller values still widen the scale. Empty = automatic",
+        "Value bars and value cascades reach down at least to this negative amount — the counterpart of the minimum maximum for identical scales with negative values. Data units, k / m / b allowed (e.g. -500k; the sign may be left out). Smaller values still widen the scale. Like the minimum maximum it reserves room for its number left of the axis, so it costs some scale even without negative data. Empty = automatic",
         "e.g. -500k");
     fixedVarMax = textInput("fixedVarMax", "Numbers_FixedVarMax", "Scale minimum-maximum (Δ)",
         "Same for the Δ bars and integrated Δ waterfalls (symmetric ±). Data units, k / m / b allowed. Empty = automatic",
