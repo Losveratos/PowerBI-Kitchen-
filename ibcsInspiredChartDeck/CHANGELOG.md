@@ -20,6 +20,8 @@
   Bestand & Fluss und Dumbbell mit gemeinsamer Skala; Abweichungs-Panels bleiben symmetrisch. Standard 0 = automatisch,
   bestehende Berichte zeichnen unverändert. Grenze: ein Wasserfall mit Achsenschnitt zeichnet ab dem Schnitt, dort wirkt
   der Wert nicht.
+- **Formatbereich:** „Ausreißer am Maximum kappen“ erscheint nur, wenn ein festes Maximum wirkt (Zahl oder Rolle mit
+  Wert).
 - **Neue Datenrollen „Skalen-Maximum (Measure)“ und „Abweichungs-Skalen-Maximum (Measure)“ (`scaleMax`,
   `scaleVarMax`, K1).** Ein Measure, etwa der größte Wert aller Visuals einer Seite über `ALLSELECTED`, legt das
   Skalen-Mindest-Maximum bzw. das Abweichungs-Mindest-Maximum fest und hat Vorrang vor der Zahl im Formatbereich; so
@@ -56,7 +58,9 @@
   die größte Lupe (×1000), die Bezugskachel eines Nur-Δ-Decks hält denselben Rand frei. Säulen-Brücken (Wasserfall-Stil)
   zeigen die Kennung ebenso, die integrierte Brücke kennt sie nicht. Gemeinsame Scatter-Achsen: eine Kachel ohne
   Werte nimmt Zeile und Spalte nicht mehr die Achsenwerte, und alle Kacheln haben dieselbe Plotfläche (große Blasen
-  am Rand einer Kachel verkleinern alle Kacheln gleich).
+  am Rand einer Kachel verkleinern alle Kacheln gleich; dafür wird das Deck ein zweites Mal gezeichnet, nur wenn ein Rand
+  um mindestens 1 px abweicht, das kostet gemessen 9,6 statt 5,6 ms für 4 Kacheln mit 12 Blasen, `perf2\scatter-n9b.json`). Eine
+  Kachel, deren Punkte alle außerhalb fester Achsgrenzen liegen, zählt wie eine leere Kachel.
 - **Stapel, neue Einstellungen:** „Marken hervorgehobener Zeilen“ (`chart.stackHighlightMarks`: Pfeil und Anteil an der
   Gesamtsumme auch ohne Blöcke; Blätter 02B bis 02E), „Rest-Zeilen beim Sortieren“ (`chart.restRowSort`: benannte
   Rest-Zeilen auf ihrem Rang, die Top-N-Rest-Zeile bleibt unten). Eine Segment-Adresse (`Kategorie@Serie`) setzt den
@@ -73,7 +77,8 @@
 - **Robustheit (aus der Zertifizierungsprüfung):** Lizenzkopf Apache-2.0 im Quelltext (verweist auf LICENSE und
   NOTICE im Ordner des Visuals). Scheitert ein Neuzeichnen nach einer Interaktion (Zoom, Vergleich, Chips), gelangt die
   Ausnahme nicht in die Konsole des Hosts; das Visual merkt sich den Fehler (`data-icd-error="rerender"` am SVG) und
-  zeichnet einmal ohne Zoom und Vergleich neu, statt eine halbe Zeichnung stehen zu lassen. Formelzeilen der Matrix
+  zeichnet einmal ohne Zoom und Vergleich neu, statt eine halbe Zeichnung stehen zu lassen (Grenze: ein Fehler aus
+  einem anderen Zustand, etwa Sortier- oder Kumulations-Chip, scheitert auch im zweiten Lauf, die Marke bleibt). Formelzeilen der Matrix
   werden je Zeichnung nur einmal ausgewertet, Dezimalstellen aus Zeilenformaten höchstens 10. Keine negativen oder
   NaN-Größen an SVG-Elementen (Konsolenfehler bei sehr kleinen Flächen, z. B. 30.000 KPI-Karten): Geometrie und Größen
   werden 0, andere Attribute (Deckkraft, Schriftgröße) ohne gültige Zahl entfallen und behalten den Standard. Das

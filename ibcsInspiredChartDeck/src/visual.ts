@@ -2961,7 +2961,7 @@ export class Visual implements IVisual {
         fs.chartCard.scatterQuadLabelBR.visible = isScatter && quadOn;
         fs.scaleCard.refLineLabel.visible = String(fs.scaleCard.refLine.value || "").trim() !== "";
         // 1.56 review (M4): the stacked area ignores the cap, so the switch is hidden there
-        fs.scaleCard.capOverflow.visible = ((fs.scaleCard.fixedMax.value ?? 0) > 0 || this.roleScaleMax != null)
+        fs.scaleCard.capOverflow.visible = ((fs.scaleCard.fixedMax.value ?? 0) > 0 || (this.roleScaleMax ?? 0) > 0)
             && orient !== "stockflow" && !isArea;
         fs.scaleCard.fixedVarMax.visible = fs.chartCard.showAbsoluteVariance.value && orient !== "stockflow" && !seriesLineOn;
         // comments card stays visible without a comment measure — the in-chart
@@ -7069,7 +7069,7 @@ export class Visual implements IVisual {
         if (seen.length > 1) {
             const F = { l: Math.max(...seen.map(m => m.l)), r: Math.max(...seen.map(m => m.r)),
                 t: Math.max(...seen.map(m => m.t)), b: Math.max(...seen.map(m => m.b)) };
-            if (seen.some(m => F.l - m.l > 0.25 || F.r - m.r > 0.25 || F.t - m.t > 0.25 || F.b - m.b > 0.25)) {
+            if (seen.some(m => F.l - m.l >= 1 || F.r - m.r >= 1 || F.t - m.t >= 1 || F.b - m.b >= 1)) {
                 this.scaleMarks = [];
                 this.drawCap = null;
                 this.scatterMg = { force: F, seen: [] };
@@ -8814,7 +8814,10 @@ export class Visual implements IVisual {
         const moreAt = lastIsTotal ? rn - 2 : rn - 1;
         // 1.60 review (M4): an empty scatter tile (only its hint) carries no axis values, so the
         // shared-axes places count the tiles that draw
-        const draws = rest.slice(0, rn).map(g => !cfg.scatter || this.scatterValid(g.pts).length > 0);
+        // review N8: with fixed axis bounds a tile whose points all lie outside only draws its hint
+        const shD = cfg.scatter?.shared;
+        const draws = rest.slice(0, rn).map(g => !cfg.scatter || this.scatterValid(g.pts).some(p => !shD
+            || ((p.xVal as number) >= shD.xLo && (p.xVal as number) <= shD.xHi && (p.value as number) >= shD.yLo && (p.value as number) <= shD.yHi)));
         const drawAt = (j: number) => j >= 0 && j < rn && draws[j];
         for (let gi = 0; gi < rn; gi++) {
             const cx = gridX + (gi % cols) * cellW;
@@ -24053,7 +24056,13 @@ export class Visual implements IVisual {
                 // marker goes to the other side of the zero line
                 const rM = Math.round(7 * this.fontK), z0 = absS(0), len = Math.abs(absS(p.varAbs) - z0);
                 const at = len < 2 * rM + 8 ? { cx, cy: z0 + (p.varAbs >= 0 ? rM + 3 : -(rM + 3)) } : undefined;
-                this.drawCommentMarker(cm, cx, { ...p, value: p.varAbs }, absS, "columns", cfg, at);
+                const pa = panels.abs;
+                if (at && (at.cy + rM > pa.y + pa.h || at.cy - rM < pa.y)) {
+                    // review N13: no room beyond the zero line inside the panel: the year column takes it
+                    this.drawCommentMarker(cm, cx, p, yScale, "columns", cfg);
+                } else {
+                    this.drawCommentMarker(cm, cx, { ...p, value: p.varAbs }, absS, "columns", cfg, at);
+                }
             } else if (panels.rel && sc.rel && p.varRel != null) {
                 this.drawCommentMarker(cm, cx, { ...p, value: p.varRel }, sc.rel, "columns", cfg);
             } else {

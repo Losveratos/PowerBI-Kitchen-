@@ -47,7 +47,8 @@ Reduktion gegenüber dem Δ der Gruppenkacheln). Wasserfall `same` | `share` | `
 `zero` | `break` | `split` | `split-break`. Kategorie-Brücke `own` | `shared` (`multiplesSameScale`) | `break`. Pareto und
 Dumbbell `own` | `shared`. Tabelle `same` (Δ-Balken auf dem px der AC·PY-Balken × `tblZoom`) | `own` (ohne Balkenspalte).
 Jahressäule und Jahres-Δ (`data-panel` `year`, `year-abs`, `year-abs2`): `data-path="year"`, `data-kind="columns"`.
-`data-min`/`data-max` mit 12 signifikanten Stellen (auch sehr kleine Werte bleiben ablesbar).
+`data-min`/`data-max` mit 12 signifikanten Stellen (auch sehr kleine Werte bleiben ablesbar; unter 1e-6 in
+Exponentschreibweise wie `1.2546e-7`, mit `Number()` lesbar).
 GuV-Statement, Stapel, Fläche, Bestand & Fluss, Serienlinien `same`. Mit Marke: Säulen, Balken, Linie (jede Kachel inkl.
 großer Kachel und Zoom; Jahressäule eigene Marke), Wasserfall, integrierte Brücke, Kategorie-Brücken, Tabelle, GuV-Statement,
 Stapel, gestapelte Fläche, Bestand & Fluss, Serienlinien, Pareto, Dumbbell. Ohne: KPI-Karten, Scatter, Slope, Matrix.
@@ -189,12 +190,12 @@ Hochkontrast), c1201t (Vorlage schreibt den Wert), c1201b (Bestandsbericht C23 a
 
 *3c · Kommentar am Jahres-Δ (Blätter 03A/03B).* `chart.yearComment` (Text, leer, Gruppe der Jahressäule nach
 `yearColumnLabel`, sichtbar wie diese; Keys `Chart_YearComment`, `Desc_Chart_YearComment`) und im Kommentarspeicher
-der Schlüssel `Gruppe¦Σ` (`yearCommentKey(group)`; ohne Kacheln `¦Σ`). In `renderDeck` bekommt jede Jahressäule
+der Schlüssel `Gruppe¦\u0001Σ` (Steuerzeichen U+0001, `yearCommentKey(group)`; ohne Kacheln `¦\u0001Σ`). In `renderDeck` bekommt jede Jahressäule
 (`cfg.yearPts`) den Text `Formatbereich · ✎ Speicher` und eine Nummer nach der höchsten Monatsnummer (bei Kacheln in
 Kachelreihenfolge). `drawYearColumn` zeichnet `g[data-icd="year-comment"]` (`data-no`, `<title>` mit Nummer und Text)
 mit `drawCommentMarker` im Jahres-Δ-Balken, sonst am Δ %-Pin, sonst in der Jahressäule; das Kommentar-Panel führt den
 Eintrag als letzten. Im Kommentarmodus (`commentsPanel.editComments`, interaktiv) ist die Jahressäule anklickbar
-(`openCommentEditor(p, e, keyOverride)`), Speichern schreibt `userComments["Gruppe¦Σ"]`. Ohne Text und ohne Eintrag
+(`openCommentEditor(p, e, keyOverride)`), Speichern schreibt `userComments["Gruppe¦\u0001Σ"]`. Ohne Text und ohne Eintrag
 bytegleich; im Kommentarmodus trägt die Jahressäule `cursor: pointer`. Tests c1202 (Formatbereich, Nummer 2 nach Mär,
 Marker im Δ-Balken, Panel), c1202s (Speicher plus Text), c1202e (Klick, Editor, Speichern). 1027 resjson-Keys je Sprache.
 
@@ -230,7 +231,9 @@ ergänzt). 1048 resjson-Keys je Sprache.
   Tick-Striche bleiben. Der Platz der Beschriftungen bleibt reserviert: jede Kachel hat dieselbe Plotgröße und denselben
   Maßstab wie mit `off` (geprüft: alle Linien gleich). Weichen die Plotränder der Kacheln ab (große Blasen am Rand),
   zeichnet `render()` das Deck ein zweites Mal mit dem größten Rand je Seite (`scatterMg.force`, gesammelt in
-  `scatterMg.seen`). Marker `bg[data-shared-axes]` (`y`, `x`, `Y`, `X` = was die Kachel
+  `scatterMg.seen`), nur bei einer Abweichung von mindestens 1 px (4 Kacheln, 12 Blasen: 5,6 ms ohne, 9,6 ms mit zweitem
+  Lauf, `perf2\scatter-n9b.json`). Als zeichnend zählt eine Kachel nur mit einem Punkt innerhalb der Achsgrenzen
+  des Decks (`sc.shared`), wie der Hinweis „keine Kategorie mit X und AC“. Marker `bg[data-shared-axes]` (`y`, `x`, `Y`, `X` = was die Kachel
   zeichnet). Offen: den reservierten Platz zurückgewinnen (gemeinsame Achsenspalte und -zeile am Rand des Rasters), und
   dasselbe für Säulen und Balken (13A).
 - **1b `scatterTotalLayer`** (`back` | `front`, sichtbar mit Gesamtblase; Vorlage C24 `front`): mit `front` hängt
@@ -277,7 +280,8 @@ c283, c286, c287, c288, c300, c835, c836, c837, c840, c843, c844, c846, c848, c8
 c971L, c974, c987c, c1134, c1134b, c1134c, c1151 (27 Stufen). Neue Vorlagen-Schlüssel in `TPL_LATER_KEYS`
 (`stackHighlightMarks`, `restRowSort`, `labels.restItalic`). Tests c1211 bis c1214, nach dem Review c1235 bis c1239.
 1062 resjson-Keys je Sprache (damals). Jahreskommentar (3c): Schlüssel `Gruppe¦\u0001Σ` (Steuerzeichen, kein
-Zusammenstoß mit einer Kategorie „Σ“); bei kurzem Jahres-Δ-Balken steht der Marker auf der Gegenseite der Zahl.
+Zusammenstoß mit einer Kategorie „Σ“); bei kurzem Jahres-Δ-Balken steht der Marker auf der Gegenseite der Zahl, ragte er
+dort aus dem Δ-Panel, in der Jahressäule.
 
 *Teil 3 · Zertifizierung.* Übernommen per `cherry-pick -x` aus `claude/ck-zertifizierung-d2ddd4`: Lizenzkopf,
 `rerender()` mit try/catch, Matrix-Formeln je Zeichnung gemerkt, Zeilenformat-Dezimalen ≤ 10, keine negativen/NaN-
@@ -285,7 +289,8 @@ SVG-Größen, `pctFmtCache` (Intl.NumberFormat je Gebietsschema und Dezimalen). 
 Nach dem Review: `rerender()` ruft `rerenderPass()`; eine Ausnahme setzt `lastRerenderError` und
 `data-icd-error="rerender"` am SVG, setzt Zoom (`zoomGroup`) und Vergleich (`compareActive`, `compareCats`) zurück und
 zeichnet einmal neu; `update()` löscht beides. Der Harness prüft am Ende, dass keine Stufe die Marke trägt (Test c1231
-erzwingt den Fehler). `el()`: nicht endliche Zahlen werden nur in `GEOM_ATTRS` (x, y, x1 bis y2, cx, cy, width, height,
+erzwingt den Fehler). Grenze: zurückgesetzt werden nur Zoom und Vergleich; ein Fehler aus einem anderen Zustand
+(Sortier-, Kumulations-Chip, Drill) scheitert auch im zweiten Lauf, die Marke bleibt. `el()`: nicht endliche Zahlen werden nur in `GEOM_ATTRS` (x, y, x1 bis y2, cx, cy, width, height,
 r, rx, ry) zu 0, jedes andere Attribut entfällt dann; negative Größen (`SIZE_ATTRS`) weiter 0. `zeroKey`-Merkspeicher:
 `memoOk` prüft das Format ohne Literale (Anführungszeichen, eckige Klammern, maskierte Zeichen), Exponent nur als
 `E+0` bzw. `e-0`.

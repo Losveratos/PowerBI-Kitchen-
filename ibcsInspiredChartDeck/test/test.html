@@ -12644,7 +12644,7 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
       && lQ("c1202s", '[data-icd="year-comment"]')[0]?.getAttribute("data-no") === "1",
       `c1202s: ${lQ("c1202s", '[data-icd="year-comment"] title')[0]?.textContent}`);
   }
-  // ---- c1202e · comment mode: a click on the year column opens the editor, saving stores "¦Σ"
+  // ---- c1202e · comment mode: a click on the year column opens the editor, saving stores "¦\u0001Σ"
   addStage("c1202e", "CK160 · 3c · Kommentarmodus: Klick auf die Jahressäule öffnet den Editor, Speichern unter Gruppe¦Steuerzeichen Σ", 1280, 560);
   {
     runCap("c1202e", yDv({}, { commentsPanel: { editComments: true } }), 1280, 560, { viewMode: 1 });
@@ -13215,7 +13215,7 @@ setTimeout(() => {
     check(!/…/.test(ttl("c1236")) && /…/.test(ttl("c1236o")), `c1236: Menü zu „…“ ${/…/.test(ttl("c1236"))}, ohne Menü „…“ ${/…/.test(ttl("c1236o"))}`);
   }
   // c1237: short year Δ bar → the comment marker sits on the other side of the zero line (N8)
-  addStage("c1237", "CK160 · T2R · Jahres-Δ fast null: Kommentar-Marker auf der Gegenseite der Zahl", 1280, 560);
+  addStage("c1237", "CK160 · T2R · Jahres-Δ fast null: Marker nicht auf der Zahl (Gegenseite, ohne Platz im Panel in der Jahressäule)", 1280, 560);
   {
     const acY = months.map(() => 100), plY = months.map((_, i) => i === 0 ? 99.5 : 100);
     runCap("c1237", dataView(months, [col("actual", acY, "#,0.0"), col("plan", plY, "#,0.0")],
@@ -13435,6 +13435,19 @@ setTimeout(() => {
   }
 }
 // ---- CK160-DEZ2-END
+</script>
+<script>
+// ---- CK160-N8 · shared scatter axes: a tile whose points all lie outside fixed bounds draws only its hint
+{
+  addStage("c1247", "CK160 · N8 · Scatter 2 × 2 gemeinsame Achsen, X fest bis 0,3, Kachel West nur außerhalb: Nachbarn tragen die Werte", 960, 560);
+  const reg4 = ["Nord", "Süd", "West", "Ost"], multU = scatU.map((_, i) => reg4[i % 4]);
+  const xOut = scatX.map((v, i) => multU[i] === "West" ? 0.5 : v);
+  runCap("c1247", dataView(scatU, [col("actual", scatAc, "#,0 T€"), col("xValue", xOut, "0.0 %", null, "EBIT-Marge")],
+    scatObj({ multiplesSharedAxes: "rowcol", multiplesColumns: 2 }, { scale: { xMax: "0.3" } }), multU), 960, 560);
+  const bgs = [...document.querySelectorAll("#c1247 g[data-shared-axes]")].map(g => g.getAttribute("data-shared-axes")).join(",");
+  check(bgs === "yxY,,yxX", `c1247: Kacheln ${bgs} (Soll yxY,,yxX)`);
+}
+// ---- CK160-N8-END
 </script>
 </body>
 </html>
