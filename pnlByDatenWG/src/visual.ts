@@ -9203,7 +9203,7 @@ export class Visual implements IVisual {
         };
         g.appendChild(zoomHit);
         // 1.10 the ellipse of columns.highlight (target or address) around numbers of this card
-        if (hlCands) { this.treeEllipses(g, card.node, hlCands); }
+        if (hlCands) { this.treeEllipses(g, card.node, hlCands, { x: card.x, y: card.y, w: geo.cw, h: cardH }); }
 
         if (card.node.error && !card.compact) {
             const e = document.createElementNS(ns, "text");
@@ -12849,7 +12849,7 @@ export class Visual implements IVisual {
      * the Δ row of the bridge), deltaPct = the Δ % in the card head (with the status indicator), all =
      * every one of them, auto = delta, else deltaPct. A number the card does not print gets no ring.
      */
-    private treeEllipses(g: SVGGElement, node: PnlNode, cands: TreeHlCand[]): void {
+    private treeEllipses(g: SVGGElement, node: PnlNode, cands: TreeHlCand[], card: { x: number; y: number; w: number; h: number }): void {
         const P = this.hlParsed();
         const name = node.row.name.trim().toLowerCase(); const id = node.row.id.trim().toLowerCase();
         const out: TreeHlCand[] = [];
@@ -12881,13 +12881,26 @@ export class Visual implements IVisual {
             const t = c.el;
             const fs = Number(t.getAttribute("font-size")) || 9;
             const bold = (t.getAttribute("font-weight") ?? "") !== "";
-            const w = this.megaMeasure(t.textContent ?? "", fs, bold, false);
+            // 1.10 (review) only the printed text: no <title> (tooltip), a <tspan> in its own size
+            let w = 0;
+            t.childNodes.forEach(n => {
+                if (n.nodeType === 3) { w += this.megaMeasure(n.textContent ?? "", fs, bold, false); }
+                else if (n.nodeName === "tspan") {
+                    const sp = n as SVGTSpanElement;
+                    w += this.megaMeasure(sp.textContent ?? "", Number(sp.getAttribute("font-size")) || fs,
+                        (sp.getAttribute("font-weight") ?? (bold ? "600" : "400")) !== "400", false);
+                }
+            });
             const x = Number(t.getAttribute("x")) || 0; const y = Number(t.getAttribute("y")) || 0;
             const anchor = t.getAttribute("text-anchor") ?? "start";
             const cx = anchor === "end" ? x - w / 2 : anchor === "middle" ? x : x + w / 2;
             const e = document.createElementNS(ns, "ellipse");
-            e.setAttribute("cx", cx.toFixed(2)); e.setAttribute("cy", (y - fs * 0.32).toFixed(2));
-            e.setAttribute("rx", (w / 2 + Math.max(3, fs * 0.45)).toFixed(2)); e.setAttribute("ry", (fs * 0.78).toFixed(2));
+            // the ring stays inside its card (a number near the edge gets a tighter ring)
+            const cy = y - fs * 0.32;
+            const rx = Math.max(w / 2 + 1, Math.min(w / 2 + Math.max(3, fs * 0.45), cx - card.x - 1, card.x + card.w - 1 - cx));
+            const ry = Math.max(fs * 0.6, Math.min(fs * 0.78, cy - card.y - 1, card.y + card.h - 1 - cy));
+            e.setAttribute("cx", cx.toFixed(2)); e.setAttribute("cy", cy.toFixed(2));
+            e.setAttribute("rx", rx.toFixed(2)); e.setAttribute("ry", ry.toFixed(2));
             e.setAttribute("fill", "none"); e.setAttribute("stroke", ink); e.setAttribute("stroke-width", "1.4");
             e.setAttribute("pointer-events", "none");
             e.setAttribute("data-pnl", "tree-ellipse");
