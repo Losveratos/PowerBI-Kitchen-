@@ -8345,7 +8345,8 @@ export class Visual implements IVisual {
             const txt = isRatio
                 ? this.kpiDelta(node, d, fmt, x => this.treeNum(x, fmt))
                 : this.treeNum(d, fmt, true);
-            this.treeLabel(g, box, cx, d >= 0 ? yOf(d) - 2.5 : yOf(d) + lfs, txt, lfs, color);
+            const el = this.treeLabel(g, box, cx, d >= 0 ? yOf(d) - 2.5 : yOf(d) + lfs, txt, lfs, color);
+            this.treeHlC?.push({ el, kind: "delta", i });
         });
 
         // the axis carries the reference scenario (IBCS UN 4.1)
@@ -8427,7 +8428,7 @@ export class Visual implements IVisual {
             t.textContent = this.fitLabel(text, labW, lfs);
             g.appendChild(t);
         };
-        const valLabel = (y: number, v: number, text: string, color: string, bold: boolean): void => {
+        const valLabel = (y: number, v: number, text: string, color: string, bold: boolean): SVGTextElement => {
             const t = document.createElementNS(ns, "text");
             const grow = v >= 0;
             t.setAttribute("x", (grow ? xOf(v) + 2.5 * s : xOf(v) - 2.5 * s).toFixed(2));
@@ -8439,6 +8440,7 @@ export class Visual implements IVisual {
             t.setAttribute("fill", color);
             t.textContent = text;
             g.appendChild(t);
+            return t;
         };
 
         // zero anchor (no axis, no gridlines — just the line the bars start on)
@@ -8474,11 +8476,13 @@ export class Visual implements IVisual {
             t.setAttribute("fill", vColor);
             t.textContent = texts[1];
             g.appendChild(t);
+            this.treeHlC?.push({ el: t, kind: "delta" });
         }
         if (acv != null) {
             bar(yA, acv, C.ac, null);
             rowLabel(yA, "AC", C.text, true);
-            valLabel(yA, acv, texts[2], C.text, true);
+            const acEl = valLabel(yA, acv, texts[2], C.text, true);
+            this.treeHlC?.push({ el: acEl, kind: "value", scen: "ac" });
         }
     }
 
@@ -8772,6 +8776,8 @@ export class Visual implements IVisual {
         const pad = (card.compact ? 6 : 8) * s;
         const isRatio = card.node.row.rowType === "kpi";
         const unit = isRatio ? this.kpiUnit(card.node, geo.fmt) : geo.fmt.suffix + this.settings.numbersCard.unitText.value;
+        // 1.10 the numbers of this card an ellipse may ring (columns.highlight with an ellipse style)
+        const hlCands: TreeHlCand[] | null = this.treeHlActive(card.node) ? [] : null;
         const tfs = 9.5 * s; const ufs = 7.5 * s;
         const headY = card.y + pad + tfs * 0.85;
 
@@ -8853,6 +8859,7 @@ export class Visual implements IVisual {
             pt.textContent = `Δ${this.ui!.ref.toUpperCase()} ${txt}`;
             p.appendChild(pt);
             g.appendChild(p);
+            hlCands?.push({ el: p, kind: "deltaPct" });
             pctW = txt.length * ufs * 0.6 + 4 * s;
             rightX -= pctW;
         } else if (va) {
@@ -8978,6 +8985,7 @@ export class Visual implements IVisual {
                 v.appendChild(vt);
             }
             if (card.node.error) { v.setAttribute("fill", this.badColor()); }
+            hlCands?.push({ el: v, kind: "value", scen: "ac" });
             const top = card.y + pad + tfs + 2 * s;
             face = {
                 x: card.x + pad, y: top,
@@ -9000,9 +9008,11 @@ export class Visual implements IVisual {
                 w: geo.cw - 2 * pad - (vColor ? 3 * s : 0), h: cardH - (chartTop - card.y) - bottom,
             };
             const inset = card.hasKids ? 14 * s : 0;
+            this.treeHlC = hlCands;
             if (ui.treeCard === "delta") { this.treeMiniDelta(g, card.node, area, s, geo.fmt, inset); }
             else if (ui.treeCard === "bridge") { this.treeMiniBridge(g, card.node, area, s, geo.fmt, geo.svg, inset); }
             else { this.treeMini(g, card.node, area, s, geo.fmt, geo.svg, inset); }
+            this.treeHlC = null;
             face = area;
         }
 
@@ -9023,6 +9033,8 @@ export class Visual implements IVisual {
             this.persistUi(); this.rerender();
         };
         g.appendChild(zoomHit);
+        // 1.10 the ellipse of columns.highlight (target or address) around numbers of this card
+        if (hlCands) { this.treeEllipses(g, card.node, hlCands); }
 
         if (card.node.error && !card.compact) {
             const e = document.createElementNS(ns, "text");
@@ -11891,7 +11903,7 @@ export class Visual implements IVisual {
             selAccent: this.accent(),
             highlight: this.highlightSet().size > 0
                 ? { ids: new Set(rows.filter(r => r.id !== "" && nodes.has(r.id) && this.isHighlighted(nodes.get(r.id)!)).map(r => r.id)),
-                    ink: this.hc ? this.hc.fg : C.ac, hc: this.hc != null, style: this.highlightStyle() }
+                    ink: this.hc ? this.hc.fg : C.ac, hc: this.hc != null, style: this.highlightStyle(), target: this.highlightTarget() }
                 : undefined,
         };
         // virtualization (1.1): a long statement paints only the rows around the
@@ -12574,7 +12586,111 @@ export class Visual implements IVisual {
 
     private isHighlighted(node: PnlNode): boolean {
         const hl = this.highlightSet();
-        return hl.size > 0 && (hl.has(node.row.name.trim().toLowerCase()) || hl.has(node.row.id.trim().toLowerCase()));
+        if (hl.size === 0) { return false; }
+        const name = node.row.name.trim().toLowerCase(); const id = node.row.id.trim().toLowerCase();
+        if (hl.has(name) || hl.has(id)) { return true; }
+        // 1.10 an address Row@Period[@Scenario] highlights its row wherever no single value can carry
+        // the mark (band, tables): the address falls back to its row
+        return this.hlParsed().addr.some(a => a.row === name || a.row === id);
+    }
+
+    /** 1.10 columns.highlightTarget: auto (default) | all | value | delta | deltaPct */
+    private highlightTarget(): "auto" | "all" | "value" | "delta" | "deltaPct" {
+        const v = String(this.settings?.columnsCard?.highlightTarget?.value?.value ?? "auto");
+        return v === "all" || v === "value" || v === "delta" || v === "deltaPct" ? v : "auto";
+    }
+
+    /**
+     * 1.10 columns.highlight read as row tokens and addresses: a token that names a row (name or id,
+     * case-insensitive) is a row, always, even with an "@" in it; otherwise "Row@Period" or
+     * "Row@Period@Scenario" (AC, FC, PL, PY) is an address; anything else stays a row token (it
+     * simply matches nothing). Memoized per text and model version.
+     */
+    private hlParsed(): { rows: Set<string>; addr: { row: string; period: string; scen: string | null }[] } {
+        const raw = String(this.settings?.columnsCard?.highlight?.value ?? "");
+        const key = raw + "\u0001" + this.modelVer;
+        if (this.hlParseMemo && this.hlParseMemo.key === key) { return this.hlParseMemo.val; }
+        const names = new Set<string>();
+        if (this.model) {
+            for (const n of this.model.byId.values()) { names.add(n.row.name.trim().toLowerCase()); names.add(n.row.id.trim().toLowerCase()); }
+        }
+        const rows = new Set<string>();
+        const addr: { row: string; period: string; scen: string | null }[] = [];
+        for (const t of raw.split(",").map(x => x.trim().toLowerCase()).filter(x => x !== "")) {
+            if (names.has(t) || !t.includes("@")) { rows.add(t); continue; }
+            const parts = t.split("@").map(x => x.trim());
+            const scen = parts.length === 3 ? parts[2] : null;
+            if (parts.length < 2 || parts.length > 3 || parts[0] === "" || parts[1] === ""
+                || (scen != null && !["ac", "fc", "pl", "py"].includes(scen))) { rows.add(t); continue; }
+            addr.push({ row: parts[0], period: parts[1], scen });
+        }
+        const val = { rows, addr };
+        this.hlParseMemo = { key, val };
+        return val;
+    }
+
+    /** 1.10 does a tree card need its ringable numbers: an ellipse style and the row or an address of it */
+    private treeHlActive(node: PnlNode): boolean {
+        if (this.highlightStyle() === "band" || this.highlightSet().size === 0) { return false; }
+        const P = this.hlParsed();
+        const name = node.row.name.trim().toLowerCase(); const id = node.row.id.trim().toLowerCase();
+        return P.rows.has(name) || P.rows.has(id) || P.addr.some(a => a.row === name || a.row === id);
+    }
+
+    /**
+     * 1.10 the ellipses of a tree card. An address rings the column value of its period (with a
+     * scenario only the number of that scenario: the front column AC / FC or the plan-only value);
+     * the row itself rings by columns.highlightTarget: value = the last printed value of the front
+     * column (compact card: its value, bridge: the AC row), delta = the last printed Δ (Δ columns,
+     * the Δ row of the bridge), deltaPct = the Δ % in the card head (with the status indicator), all =
+     * every one of them, auto = delta, else deltaPct. A number the card does not print gets no ring.
+     */
+    private treeEllipses(g: SVGGElement, node: PnlNode, cands: TreeHlCand[]): void {
+        const P = this.hlParsed();
+        const name = node.row.name.trim().toLowerCase(); const id = node.row.id.trim().toLowerCase();
+        const out: TreeHlCand[] = [];
+        const add = (c: TreeHlCand | undefined): void => { if (c && !out.includes(c)) { out.push(c); } };
+        const months = this.model?.months ?? [];
+        for (const a of P.addr) {
+            if (a.row !== name && a.row !== id) { continue; }
+            const idx = months.findIndex(m => m.trim().toLowerCase() === a.period || this.monthLabel(m).trim().toLowerCase() === a.period);
+            if (idx < 0) { continue; }
+            add(cands.find(c => c.kind === "value" && c.i === idx && (a.scen == null || c.scen === a.scen)));
+        }
+        if (P.rows.has(name) || P.rows.has(id)) {
+            const vals = cands.filter(c => c.kind === "value");
+            const front = vals.filter(c => c.scen === "ac" || c.scen === "fc");
+            const last = (arr: TreeHlCand[]): TreeHlCand | undefined => arr[arr.length - 1];
+            const value = last(front.length ? front : vals);
+            const delta = last(cands.filter(c => c.kind === "delta"));
+            const dpct = last(cands.filter(c => c.kind === "deltaPct"));
+            const tg = this.highlightTarget();
+            if (tg === "value") { add(value); }
+            else if (tg === "delta") { add(delta); }
+            else if (tg === "deltaPct") { add(dpct); }
+            else if (tg === "all") { cands.forEach(add); }
+            else { add(delta ?? dpct); }
+        }
+        const ns = "http://www.w3.org/2000/svg";
+        const ink = this.hc ? this.hc.fg : C.ac;
+        for (const c of out) {
+            const t = c.el;
+            const fs = Number(t.getAttribute("font-size")) || 9;
+            const bold = (t.getAttribute("font-weight") ?? "") !== "";
+            const w = this.megaMeasure(t.textContent ?? "", fs, bold, false);
+            const x = Number(t.getAttribute("x")) || 0; const y = Number(t.getAttribute("y")) || 0;
+            const anchor = t.getAttribute("text-anchor") ?? "start";
+            const cx = anchor === "end" ? x - w / 2 : anchor === "middle" ? x : x + w / 2;
+            const e = document.createElementNS(ns, "ellipse");
+            e.setAttribute("cx", cx.toFixed(2)); e.setAttribute("cy", (y - fs * 0.32).toFixed(2));
+            e.setAttribute("rx", (w / 2 + Math.max(3, fs * 0.45)).toFixed(2)); e.setAttribute("ry", (fs * 0.78).toFixed(2));
+            e.setAttribute("fill", "none"); e.setAttribute("stroke", ink); e.setAttribute("stroke-width", "1.4");
+            e.setAttribute("pointer-events", "none");
+            e.setAttribute("data-pnl", "tree-ellipse");
+            e.setAttribute("data-kind", c.kind);
+            if (c.i != null) { e.setAttribute("data-i", String(c.i)); }
+            g.appendChild(e);
+        }
     }
 
     /** the ink (C.ac) as rgba — ChartKitchen's emphasis band is ink at 7 % */

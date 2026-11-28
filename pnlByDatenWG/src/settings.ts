@@ -55,6 +55,19 @@ const highlightStyleItems: LocEnumMember[] = [
     { value: "both", displayName: "Band and ellipse", key: "Enum_HighlightStyle_Both" },
 ];
 
+/**
+ * 1.10 which number the ellipse rings (ChartKitchen chart.highlightTarget, same values and names);
+ * "auto" keeps the 1.8.2 behaviour: mega table the Δ number of the first Δ bar or waterfall
+ * column of the last block, driver tree the Δ of the card
+ */
+const highlightTargetItems: LocEnumMember[] = [
+    { value: "auto", displayName: "Automatic (Δ number, as before)", key: "Enum_HlTarget_Auto" },
+    { value: "all", displayName: "All numbers of the category", key: "Enum_HlTarget_All" },
+    { value: "value", displayName: "Value", key: "Enum_HlTarget_Value" },
+    { value: "delta", displayName: "Variance Δ", key: "Enum_HlTarget_Delta" },
+    { value: "deltaPct", displayName: "Variance Δ %", key: "Enum_HlTarget_DeltaPct" },
+];
+
 const scalingItems: LocEnumMember[] = [
     { value: "auto", displayName: "Auto", key: "Enum_Scaling_Auto" },
     { value: "none", displayName: "None", key: "Enum_Scaling_None" },
@@ -422,6 +435,9 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
         "e.g. EBIT, Net income");
     highlightStyle = dropdown("highlightStyle", "Columns_HighlightStyle", "Highlight style",
         "Band over the whole row, or (mega table) an ellipse around the row's Δ number in the first Δ bar or waterfall column of the last block, as the IBCS sheets 12G and 12H mark the numbers of the message. Default: band", highlightStyleItems);
+    /** 1.10 the number the ellipse rings (mega table and driver tree), visible with an ellipse style */
+    highlightTarget = dropdown("highlightTarget", "Columns_HighlightTarget", "Ellipse around",
+        "Only with an ellipse: which number of a highlighted row is ringed. Automatic as before (mega table: the Δ number of the first Δ bar or waterfall column of the last block; driver tree: the Δ of the card). Value, variance Δ or variance Δ %: that number of the last block (mega table) or of the card (driver tree). All numbers: every number of the row. An address Row@Period (e.g. ROI@2026) rings that column value of a tree card. Default: automatic", highlightTargetItems);
     /**
      * Materiality (ChartKitchen chart.materialityAbs / materialityPct): Δ
      * numbers, bars and pins below the threshold are dampened to the soft ink.
@@ -530,7 +546,7 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
         descriptionKey: "Desc_Columns_GroupGeneral",
         slices: [this.preset, this.colAc, this.colPy, this.colPl, this.colFc, this.colDelta,
             this.reference, this.barOverlap, this.barTriangles, this.periodSort, this.reportMonth, this.reportMonthFixed, this.pctRevenue, this.revenueBase,
-            this.hideZeroRows, this.fitWidth, this.exportExpandAll, this.highlight, this.highlightStyle, this.materialityAbs, this.materialityPct]
+            this.hideZeroRows, this.fitWidth, this.exportExpandAll, this.highlight, this.highlightStyle, this.highlightTarget, this.materialityAbs, this.materialityPct]
     });
 
     mega = new formattingSettings.Group({
@@ -1032,6 +1048,9 @@ export function applyPaneGates(m: VisualFormattingSettingsModel, ctx: PaneContex
     // 1.8.4 the pin cap and the fence factor of every capped family
     c.capPins.visible = pins;
     c.capFactor.visible = (pins && c.capPins.value) || (bars && c.capBars.value);
+
+    // 1.10 the ellipse target belongs to a style that draws an ellipse
+    c.highlightTarget.visible = String(c.highlightStyle.value?.value ?? "band") !== "band";
 
     const t = m.titleCard;
     for (const s of [t.unitLine, t.measureLine, t.periodLine, t.message, t.autoMessage, t.headline, t.footer, t.filterFooter]) {

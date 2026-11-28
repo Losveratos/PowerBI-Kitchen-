@@ -1533,7 +1533,15 @@ export interface MegaPaintOpts {
          * highlighted row that gets no ellipse (no such column, labels off, a
          * margin row, no Δ) keeps the band under "ellipse" as well
          */
-        style?: "band" | "ellipse" | "both" };
+        style?: "band" | "ellipse" | "both";
+        /**
+         * 1.10 columns.highlightTarget: which number the ellipse rings. "auto" (default) = 1.8.2 (the Δ
+         * number of the first Δ bar / waterfall column of the last block); "value" = the minuend's value
+         * column of the last block (else its value cascade); "delta" = the first Δ number column of the
+         * last block (else its first Δ bar / waterfall column); "deltaPct" = the first Δ % column of the
+         * last block (else its first pin column); "all" = every number of the row
+         */
+        target?: "auto" | "all" | "value" | "delta" | "deltaPct" };
     /**
      * virtualization (1.1, long statements): paint only the rows L.R[from, to)
      * of the body — the layout stays complete, so the body keeps its full
@@ -1731,6 +1739,37 @@ export function paintMega(L: MegaLayout, o: MegaPaintOpts): MegaPainted {
         }
     }
 
+    // 1.8.2 the ellipse goes around the Δ number of the first Δ bar / waterfall column of the last block
+    // 1.10 or, by columns.highlightTarget, around the value, Δ, Δ % or every number of the row
+    const hlTarget = o.highlight?.target ?? "auto";
+    const ell: (MegaEll & { col: MegaCol | null; charts: Set<MegaCol>; nums: Set<MegaCol> }) | null = o.highlight && o.highlight.ids.size > 0
+        && (o.highlight.style === "ellipse" || o.highlight.style === "both")
+        ? { ids: o.highlight.ids, ink: o.highlight.ink, drawn: new Set<string>(), charts: new Set<MegaCol>(), nums: new Set<MegaCol>(),
+            col: (() => {
+                if (L.charts.length === 0) { return null; }
+                const lastB = Math.max(...L.charts.map(x => x.block));
+                return L.charts.find(x => x.block === lastB && (x.type === "bar" || x.type === "wf")) ?? null;
+            })() }
+        : null;
+    if (ell) {
+        if (hlTarget === "auto") { if (ell.col) { ell.charts.add(ell.col); } }
+        else if (hlTarget === "all") {
+            for (const c of cols) {
+                if (c.type === "label") { continue; }
+                (megaIsChart(c) ? ell.charts : ell.nums).add(c);
+            }
+        } else {
+            const data = cols.filter(c => c.type !== "label");
+            const lastB = data.length ? Math.max(...data.map(c => c.block)) : 0;
+            const inB = data.filter(c => c.block === lastB);
+            const num = hlTarget === "value" ? inB.find(c => c.type === "value" && c.scen === input.t.min)
+                : hlTarget === "delta" ? inB.find(c => c.type === "delta") : inB.find(c => c.type === "dpct");
+            const chart = hlTarget === "value" ? inB.find(c => c.type === "vwf" && c.scen === input.t.min)
+                : hlTarget === "delta" ? inB.find(c => c.type === "bar" || c.type === "wf") : inB.find(c => c.type === "pin");
+            if (num) { ell.nums.add(num); } else if (chart) { ell.charts.add(chart); }
+        }
+    }
+
     // ---- body: numbers + labels ------------------------------------------------
     for (let i = 0; i < R.length; i++) {
         if (!inW(i)) { continue; }
@@ -1754,22 +1793,16 @@ export function paintMega(L: MegaLayout, o: MegaPaintOpts): MegaPainted {
             if (ct) {
                 text(B, c.x + c.w - G.pad, base(y, h, ct.fs), ct.t,
                     { anchor: "end", bold: ct.bold, italic: ct.italic, fs: ct.fs, color: ct.color, underline: ct.underline });
+                // 1.10 a ringed number column (columns.highlightTarget value / delta / deltaPct / all)
+                if (ell && ell.nums.has(c) && ell.ids.has(r.id) && ct.t) {
+                    megaEllipseAt(L, ell, r, c.x + c.w - G.pad, base(y, h, ct.fs), ct.t, "end", !!ct.bold, B.text);
+                }
             }
         }
     }
 
     // ---- body: chart columns ---------------------------------------------------
-    // 1.8.2 the ellipse goes around the Δ number of the first Δ bar / waterfall column of the last block
-    const ell: (MegaEll & { col: MegaCol | null }) | null = o.highlight && o.highlight.ids.size > 0
-        && (o.highlight.style === "ellipse" || o.highlight.style === "both")
-        ? { ids: o.highlight.ids, ink: o.highlight.ink, drawn: new Set<string>(),
-            col: (() => {
-                if (L.charts.length === 0) { return null; }
-                const lastB = Math.max(...L.charts.map(x => x.block));
-                return L.charts.find(x => x.block === lastB && (x.type === "bar" || x.type === "wf")) ?? null;
-            })() }
-        : null;
-    for (const c of L.charts) { paintChartColumn(L, c, B, text, base, vline, rect, pal, win, ell && ell.col === c ? ell : undefined); }
+    for (const c of L.charts) { paintChartColumn(L, c, B, text, base, vline, rect, pal, win, ell && ell.charts.has(c) ? ell : undefined); }
     // style "ellipse": a highlighted row without its ring keeps the band (behind all of the body)
     if (ell && o.highlight!.style === "ellipse") {
         const hl = o.highlight!;
@@ -1931,7 +1964,7 @@ function paintChartColumn(
     if (c.casc) {
         // the drawn axis band (the 12A value line sits half a pixel right)
         paintCascade(L, c, B, g, X, label, vline, rect, paintAxis, pal,
-            { x: axisKind === "value" ? ax + 0.5 : ax, half: axisHalf }, win, avoid, c.type === "wf" ? ell : undefined);
+            { x: axisKind === "value" ? ax + 0.5 : ax, half: axisHalf }, win, avoid, ell);
         return;
     }
     const byRow = new Map(c.vals!.map(v => [v.r, v]));
@@ -1991,11 +2024,16 @@ function paintChartColumn(
                 // it ends the stem inside the outlier zone, the triangle follows it as the cap mark
                 rect(dir > 0 ? xh - hs : xh, cy - hs / 2, hs, hs, head, gBars).setAttribute("data-pnl", "mega-pin-head");
                 arrow(xh + dir * G.arrowW, cy, dir, G.pinHead + 2, color, bad || quiet);
-                label(xh + dir * (G.arrowW + G.lblGap), ty, fmt.pin(ov.D.p!), dir > 0 ? "start" : "end", bold);
+                // 1.10 a ringed pin number (highlightTarget deltaPct / all) moves out like a bar's
+                const sh = megaEllShift(L, ell, r) * dir;
+                label(xh + dir * (G.arrowW + G.lblGap) + sh, ty, fmt.pin(ov.D.p!), dir > 0 ? "start" : "end", bold);
+                megaEllipse(L, ell, r, xh + dir * (G.arrowW + G.lblGap) + sh, ty, fmt.pin(ov.D.p!), dir > 0 ? "start" : "end", bold, g);
             } else {
                 rect(xh - hs / 2, cy - hs / 2, hs, hs, head, gBars);
-                const lx = dir > 0 ? Math.max(xh, c.x0!) + hs / 2 + G.lblGap : Math.min(xh, c.x0!) - hs / 2 - G.lblGap;
+                const sh = megaEllShift(L, ell, r) * dir;
+                const lx = (dir > 0 ? Math.max(xh, c.x0!) + hs / 2 + G.lblGap : Math.min(xh, c.x0!) - hs / 2 - G.lblGap) + sh;
                 label(lx, ty, fmt.pin(ov.D.p!), dir > 0 ? "start" : "end", bold);
+                megaEllipse(L, ell, r, lx, ty, fmt.pin(ov.D.p!), dir > 0 ? "start" : "end", bold, g);
             }
         }
     }
@@ -2024,6 +2062,12 @@ function megaEllShift(L: MegaLayout, ell: MegaEll | undefined, r: MegaRow): numb
 function megaEllipse(L: MegaLayout, ell: MegaEll | undefined, r: MegaRow, x: number, y: number, s: string,
     anchor: string, bold: boolean, parent: Element): void {
     if (!ell || !ell.ids.has(r.id) || !L.input.t.labels || !s) { return; }
+    megaEllipseAt(L, ell, r, x, y, s, anchor, bold, parent);
+}
+
+/** 1.10 the ring itself (also around a number column's cell, which needs no chart labels) */
+function megaEllipseAt(L: MegaLayout, ell: MegaEll, r: MegaRow, x: number, y: number, s: string,
+    anchor: string, bold: boolean, parent: Element): void {
     const { G } = L;
     const w = L.input.measure(s, G.fs, bold, false);
     const cx = anchor === "end" ? x - w / 2 : anchor === "middle" ? x : x + w / 2;
