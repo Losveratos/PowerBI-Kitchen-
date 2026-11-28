@@ -918,6 +918,8 @@ export class Visual implements IVisual {
     private megaVs: {
         L: MegaLayout; opts: MegaPaintOpts; body: SVGSVGElement;
         from: number; to: number; bind: (hits: MegaPainted["hits"]) => void;
+        /** 1.10 (K3) the scale marks of the table, written again into every repainted body */
+        marks: ScaleMark[];
     } | null = null;
     /** template applied in this session — a lost echo must not re-apply it in a loop */
     private megaSessionTpl: string | null = null;
@@ -6423,7 +6425,123 @@ export class Visual implements IVisual {
         // 1.8.4 one hatch definition for every AC&FC pin head of this table
         if (cols.some(c => c.kind === "pin" && c.minuend === "fcfy")) { wrap.appendChild(this.tablePinHatch()); }
         wrap.appendChild(table);
+        // 1.10 (K3) the bars and the waterfall view: the scale marks of their chart columns. The cells draw
+        // one svg per row, so the marks live in an svg of their own (no size, no layout) after the table
+        const vwk = this.view();
+        if (vwk === "bars" || vwk === "waterfall") {
+            const marks = this.classicScaleMarks(cols, geo, gc, vwk);
+            if (marks.length > 0) {
+                const ns = "http://www.w3.org/2000/svg";
+                const ms = document.createElementNS(ns, "svg") as SVGSVGElement;
+                ms.setAttribute("data-pnl", "scale-marks");
+                ms.setAttribute("width", "0"); ms.setAttribute("height", "0");
+                ms.setAttribute("aria-hidden", "true");
+                ms.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;";
+                this.writeScaleMarks(ms, marks);
+                wrap.appendChild(ms);
+            }
+        }
         return wrap;
+    }
+
+    /**
+     * 1.10 (K3) writes the marks as empty <g data-icd="scale"> at the end of `svg` (ChartKitchen 1.60
+     * writeScaleMarks: min / max 6 decimals, len / zero 4, px unrounded)
+     */
+    private writeScaleMarks(svg: SVGSVGElement, marks: ScaleMark[]): void {
+        const num = (v: number, d: number): string => {
+            const r = Math.round(v * Math.pow(10, d)) / Math.pow(10, d);
+            return String(Object.is(r, -0) ? 0 : r);
+        };
+        const ns = "http://www.w3.org/2000/svg";
+        for (const m of marks) {
+            const g = document.createElementNS(ns, "g");
+            const attrs: [string, string][] = [
+                ["data-icd", "scale"], ["data-axis", m.axis], ["data-dir", m.dir],
+                ["data-min", num(-m.zero / m.px, 6)], ["data-max", num((m.len - m.zero) / m.px, 6)],
+                ["data-len", num(m.len, 4)], ["data-zero", num(m.zero, 4)], ["data-px", String(m.px)],
+                ["data-fixed", m.fixed ? "1" : "0"], ["data-path", m.path],
+                ["data-cell", m.cell != null ? String(m.cell) : ""],
+                ["data-zoom", m.zoom != null ? String(m.zoom) : ""], ["data-kind", m.kind],
+                ["data-panel", m.panel], ["data-cap", m.cap ? "1" : "0"],
+            ];
+            for (const [k, v] of attrs) { g.setAttribute(k, v); }
+            svg.appendChild(g);
+        }
+    }
+
+    /**
+     * 1.10 (K3) the marks of a mega table: every chart column of an amount (Δ bars, Δ waterfalls,
+     * value cascades; no pins). The domain is the drawn inner width of the column (label room
+     * included), one scale per unit over all blocks ("combined"); Δ columns magnified against the
+     * cascades ("ΔPY ×5") are "reduced" with the factor as data-zoom. data-fixed: the column is capped
+     * (outlier zone), or fixedMax / fixedMin / the role (base) or fixedVarMax / its role (Δ) reach
+     * beyond every data value of their family, so the set amount and not the data decides the domain
+     */
+    private megaScaleMarks(L: MegaLayout, div: number): ScaleMark[] {
+        const out: ScaleMark[] = [];
+        const fmax = this.fixedMax(); const fmin = this.fixedMin(); const fvm = this.fixedVarMax();
+        let bMax = 0; let bMin = 0; let dAbs = 0;
+        const hasCasc = L.charts.some(c => c.type === "vwf");
+        for (const c of L.charts) {
+            if (c.type === "vwf") {
+                for (const seg of c.casc?.values() ?? []) { bMax = Math.max(bMax, seg.s, seg.e); bMin = Math.min(bMin, seg.s, seg.e); }
+            } else if (c.type === "wf") {
+                for (const seg of c.casc?.values() ?? []) { dAbs = Math.max(dAbs, Math.abs(seg.s), Math.abs(seg.e)); }
+            } else if (c.type === "bar") {
+                for (const o of c.vals ?? []) { dAbs = Math.max(dAbs, Math.abs(o.v)); }
+            }
+        }
+        for (const c of L.charts) {
+            if (c.type === "pin" || c.k == null || c.x0 == null || c.inner == null) { continue; }
+            const px = c.k / (div || 1);
+            const len = c.inner;
+            if (!(px > 0) || !(len > 0)) { continue; }
+            const zero = c.x0 - (c.x + L.G.pad);
+            const base = c.type === "vwf";
+            const cap = c.type === "bar" && c.cap != null && isFinite(c.cap) && (c.vals ?? []).some(o => Math.abs(o.v) > c.cap!);
+            const fixed = cap || (base
+                ? (fmax != null && fmax >= bMax * div) || (fmin != null && fmin <= bMin * div)
+                : fvm != null && fvm >= dAbs * div);
+            const mag = c.mag ?? 1;
+            out.push({
+                axis: base ? "base" : "var", dir: "h", len, zero, px, fixed,
+                path: !base && mag > 1 ? "reduced" : "combined", cell: null,
+                zoom: base ? 1 : hasCasc ? mag : null,
+                kind: c.type === "bar" ? "bar" : c.type === "wf" ? "waterfall" : "cascade",
+                panel: base ? (c.scen === L.input.t.min ? "main" : "ref") : c.type === "bar" ? "delta" : "bridge",
+                cap,
+            });
+        }
+        return out;
+    }
+
+    /**
+     * 1.10 (K3) the marks of the bars and the waterfall view (classic statement): every value bar /
+     * waterfall column and every Δ bar column, one scale over all blocks. Domain = the drawn cell svg
+     * (label lanes included), px per data unit; the Δ bars take the value scale (× the magnification
+     * named in their head, data-zoom), pins have none
+     */
+    private classicScaleMarks(cols: ColSpec[], geo: TableGeo, gc: GeoCache, vw: "bars" | "waterfall"): ScaleMark[] {
+        const out: ScaleMark[] = [];
+        const fmax = this.fixedMax(); const fmin = this.fixedMin(); const fvm = this.fixedVarMax();
+        const rawD = this.scans().maxAbsDelta;
+        const baseFixed = (fmax != null && fmax >= gc.maxPosD) || (fmin != null && -fmin >= gc.maxNegD);
+        for (const c of cols) {
+            if ((c.kind === "vbar" || c.kind === "wbar") && geo.vPpu > 0) {
+                out.push({ axis: "base", dir: "h", len: geo.vbarW - 8, zero: geo.vAxisX, px: geo.vPpu, fixed: baseFixed,
+                    path: "combined", cell: null, zoom: 1, kind: vw === "bars" ? "bar" : "waterfall",
+                    panel: vw === "bars" ? "main" : "bridge", cap: false });
+            } else if (c.kind === "bar") {
+                const px = geo.dPpu > 0 ? geo.dPpu : geo.maxAbsDelta > 0 ? geo.BAR_HALF / geo.maxAbsDelta : 0;
+                if (!(px > 0)) { continue; }
+                const len = geo.barW - 8;
+                out.push({ axis: "var", dir: "h", len, zero: len / 2, px, fixed: fvm != null && fvm >= rawD,
+                    path: geo.dMag > 1 ? "reduced" : "combined", cell: null, zoom: geo.dPpu > 0 ? geo.dMag : null,
+                    kind: "bar", panel: "delta", cap: false });
+            }
+        }
+        return out;
     }
 
     /**
@@ -11927,7 +12045,10 @@ export class Visual implements IVisual {
         const painted = paintMega(L, win ? { ...opts, window: win } : opts);
         const bind = (hits: MegaPainted["hits"]): void => this.megaBindHits(hits, nodes, fmt, keys, t, scenOf);
         bind(painted.hits);
-        this.megaVs = win ? { L, opts, body: painted.body, from: win.from, to: win.to, bind } : null;
+        // 1.10 (K3) one scale mark per chart column of an amount (no pins), last children of the body svg
+        const marks = this.megaScaleMarks(L, div);
+        this.writeScaleMarks(painted.body, marks);
+        this.megaVs = win ? { L, opts, body: painted.body, from: win.from, to: win.to, bind, marks } : null;
 
         const wrap = document.createElement("div");
         wrap.setAttribute("data-pnl", "mega");
@@ -12019,6 +12140,7 @@ export class Visual implements IVisual {
         const from = Math.max(0, vf - MEGA_VIRT_BUFFER);
         const to = Math.min(R.length, vt + MEGA_VIRT_BUFFER);
         const painted = paintMega(vs.L, { ...vs.opts, window: { from, to } });
+        this.writeScaleMarks(painted.body, vs.marks);
         vs.body.replaceWith(painted.body);
         vs.body = painted.body; vs.from = from; vs.to = to;
         vs.bind(painted.hits);
