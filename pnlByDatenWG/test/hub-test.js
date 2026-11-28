@@ -83,6 +83,47 @@ test("1.9 the role reportMonth: a measure like filterInfo (max 1, values), in th
     assert.strictEqual(extras.indexOf("reportMonth"), extras.indexOf("filterInfo") + 1);
 });
 
+test("1.10 the roles scaleMax / scaleVarMax: numeric measures (max 1, values) after reportMonth, in the field guide after it", () => {
+    const caps = JSON.parse(fs.readFileSync(path.join(ROOT, "capabilities.json"), "utf8"));
+    const names = caps.dataRoles.map(x => x.name);
+    assert.strictEqual(names.indexOf("scaleMax"), names.indexOf("reportMonth") + 1);
+    assert.strictEqual(names.indexOf("scaleVarMax"), names.indexOf("reportMonth") + 2);
+    const map = caps.dataViewMappings[0];
+    for (const role of ["scaleMax", "scaleVarMax"]) {
+        const r = caps.dataRoles.find(x => x.name === role);
+        assert.ok(r && r.kind === "Measure" && r.displayNameKey === "Role_" + role[0].toUpperCase() + role.slice(1));
+        assert.deepStrictEqual(r.requiredTypes, [{ numeric: true }, { integer: true }]);
+        assert.deepStrictEqual(map.conditions[0][role], { max: 1 });
+        assert.ok(map.categorical.values.select.some(x => x.bind && x.bind.to === role));
+    }
+    const extras = M.FIELD_GROUPS.find(g => g.id === "extras").roles.map(x => x.role);
+    assert.deepStrictEqual(extras.slice(extras.indexOf("reportMonth")), ["reportMonth", "scaleMax", "scaleVarMax"]);
+});
+
+test("1.10 treeFill, highlightTarget, fixedMin in pane and capabilities; the view preset 11A writes treeFill", () => {
+    const caps = JSON.parse(fs.readFileSync(path.join(ROOT, "capabilities.json"), "utf8"));
+    const m = new M.VisualFormattingSettingsModel();
+    const cc = m.columnsCard;
+    assert.strictEqual(cc.treeFill.value, false);
+    assert.deepStrictEqual(cc.tree.slices.map(s => s.name).slice(-2), ["treeAllLabels", "treeFill"]);
+    assert.strictEqual(String(cc.highlightTarget.value.value), "auto");
+    assert.deepStrictEqual(cc.highlightTarget.items.map(i => i.value), ["auto", "all", "value", "delta", "deltaPct"]);
+    const gen = cc.general.slices.map(s => s.name);
+    assert.strictEqual(gen.indexOf("highlightTarget"), gen.indexOf("highlightStyle") + 1);
+    assert.deepStrictEqual(caps.objects.columns.properties.highlightTarget.type.enumeration.map(e => e.value), ["auto", "all", "value", "delta", "deltaPct"]);
+    assert.deepStrictEqual(caps.objects.columns.properties.treeFill.type, { bool: true });
+    assert.deepStrictEqual(caps.objects.numbers.properties.fixedMin.type, { text: true });
+    const nums = m.numbersCard.slices.map(s => s.name);
+    assert.deepStrictEqual(nums.slice(nums.indexOf("fixedMax")), ["fixedMax", "fixedMin", "fixedVarMax"]);
+    assert.strictEqual(M.VIEW_PRESETS["11A"].cols.treeFill, true);
+    assert.deepStrictEqual(M.TEMPLATE_SWITCHES_1_10, ["treeFill"]);
+    // the mega templates never write treeFill (a tree setting): no template counts it as a deviation
+    for (const t of Object.keys(M.MEGA_PRESETS)) { assert.ok(!("treeFill" in M.templateSwitches(t).cols), t); }
+    for (const k of ["Columns_TreeFill", "Columns_HighlightTarget", "Enum_HlTarget_Auto", "Numbers_FixedMin", "Role_ScaleMax", "Role_ScaleVarMax"]) {
+        assert.ok(typeof res[k] === "string" && res[k] !== "", k);
+    }
+});
+
 test("only 12G and 12H switch the headline on", () => {
     const on = Object.keys(M.MEGA_PRESETS).filter(t => M.templateSwitches(t).title.headline === true);
     assert.deepStrictEqual(on, ["12G", "12H"]);
@@ -207,7 +248,7 @@ test("1.4 gallery: five purpose groups in the owner's order (1.7: balance sheet 
     // 1.8 (B07) plus the view presets (ROI tree 11A), which are no pane template
     assert.deepStrictEqual(all.filter(t => !M.VIEW_PRESETS[t]).sort(), M.HUB_TEMPLATES.slice().sort(), "the pane's templates, no more, no less");
     assert.deepStrictEqual(all.filter(t => M.VIEW_PRESETS[t]), ["11A"]);
-    assert.deepStrictEqual(M.VIEW_PRESETS["11A"], { view: "tree", cols: { treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true }, demo: "roi" });
+    assert.deepStrictEqual(M.VIEW_PRESETS["11A"], { view: "tree", cols: { treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true, treeFill: true }, demo: "roi" });
 });
 
 test("1.4 gallery: every group head and every tile title + use line exists in all four languages (no T number in the title)", () => {

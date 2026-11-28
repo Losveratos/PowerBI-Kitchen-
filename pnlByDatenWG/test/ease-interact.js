@@ -43,9 +43,9 @@ function check(label, cond, detail) {
     // ---- R (static part) · capabilities.json ---------------------------------
     const caps = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "capabilities.json"), "utf8"));
     const order = caps.dataRoles.map(r => r.name);
-    check("R role order: levels → keys → AC PY PL FC → period → column category → specials → filter info → 1.9 report month → FY",
+    check("R role order: levels → keys → AC PY PL FC → period → column category → specials → filter info → 1.9 report month → 1.10 scale roles → FY",
         order.join(",") === "levels,account,accountName,parent,ac,py,pl,fc,period,colCategory,rowType,formulaDef,"
-            + "signConvention,displayInvert,varianceInvert,sortOrder,comment,filterInfo,reportMonth,fcFy,plFy", order.join(","));
+            + "signConvention,displayInvert,varianceInvert,sortOrder,comment,filterInfo,reportMonth,scaleMax,scaleVarMax,fcFy,plFy", order.join(","));
     const map = caps.dataViewMappings[0];
     const cond = Object.keys(map.conditions[0]);
     const sel = [...map.categorical.categories.select.map(x => x.for.in), ...map.categorical.values.select.map(x => x.bind.to)];

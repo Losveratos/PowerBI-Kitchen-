@@ -17,7 +17,10 @@
  * classic table over stocks. 1.7 ⚡ "only exceptions" (m43..m46): the rest
  * greys in T01A while the red thresholds stay, mode "hide" in T04A takes out
  * exactly the counted detail rows, over the T04B cascade it greys instead,
- * high contrast draws the rest dashed.
+ * high contrast draws the rest dashed. 1.10 (q1..q22): the ROI tree 11A with columns.treeFill
+ * (width, height, 10 px labels, tags inside the card, the number over the plan outline), the ellipse
+ * targets and addresses in tree and mega table, high contrast, the K3 scale marks against the drawn
+ * bars and cascades, K2 numbers.fixedMin and the K1 roles scaleMax / scaleVarMax.
  *
  * Run: node test/mega-shot.js  (after node test/build.js; npm run test:mega)
  */
@@ -1379,6 +1382,254 @@ function readMega(id) {
             exc.close11.n >= 3 && exc.close11.bad === 0 && exc.close45.n >= 3 && exc.close45.bad === 0, JSON.stringify([exc.close11, exc.close45]));
         check("m46 ⚡ high contrast: non-exceptions are dashed outlines (no grey, no pattern); without ⚡ nothing is dashed",
             exc.d46 > 4 && exc.d5 === 0 && /Colour only/.test(exc.n46), `${exc.d46} / ${exc.d5}`);
+    }
+
+    // ---- 1.10 ROI tree 11A (treeFill, tags, plan outline), ellipse targets, K3 scale marks, K1 / K2 ----
+    {
+        for (const id of ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16",
+            "q17", "q18", "q19", "q20", "q21", "q22"]) {
+            const el = await page.$("#" + id);
+            await el.screenshot({ path: `${__dirname}/mega-${id}.png` });
+        }
+        const Q = await page.evaluate(() => {
+            const treeSvg = (id) => [...document.querySelectorAll(`#${id} svg`)].find(s => s.querySelector(":scope > g[transform='translate(6,6)']"));
+            const box = (e) => e.getBoundingClientRect();
+            const isNum = (t) => /^[−-]?\d+([.,]\d+)?%?$/.test(t);
+            const tree = (id) => {
+                const st = document.getElementById(id);
+                const svg = treeSvg(id);
+                if (!svg) { return null; }
+                const cards = [...svg.querySelectorAll("rect[rx='4'][stroke-width='1']")].filter(r => +r.getAttribute("height") > 40).map(box);
+                const texts = [...svg.querySelectorAll("text")];
+                const tags = texts.filter(t => /^(20\d\d|AC|PL|FC|AC&FC|AC&…)$/.test(t.textContent));
+                const nums = texts.filter(t => isNum(t.textContent) && t.getAttribute("text-anchor") === "middle");
+                const inCard = (t) => { const b = box(t); return cards.some(c => b.left >= c.left - 0.5 && b.right <= c.right + 0.5 && b.top >= c.top - 0.5 && b.bottom <= c.bottom + 0.5); };
+                // a value label over its column: positive numbers stand above every column rect under their x
+                const rects = [...svg.querySelectorAll("rect")].filter(r => !r.getAttribute("rx") && !r.getAttribute("fill-opacity") && +r.getAttribute("height") > 1.5);
+                const over = nums.filter(t => !/^[−-]/.test(t.textContent)).map(t => {
+                    const b = box(t); const cx = (b.left + b.right) / 2;
+                    const under = rects.map(box).filter(r => r.left <= cx + 1 && r.right >= cx - 1 && r.top < b.bottom + 30 && r.bottom > b.bottom);
+                    return { t: t.textContent, ok: under.every(r => b.bottom <= r.top + 1.5) };
+                });
+                const ell = [...svg.querySelectorAll("[data-pnl='tree-ellipse']")].map(e => {
+                    const eb = box(e);
+                    const inner = texts.filter(t => { const b = box(t); const cx = (b.left + b.right) / 2; const cy = (b.top + b.bottom) / 2;
+                        return cx > eb.left && cx < eb.right && cy > eb.top && cy < eb.bottom; }).map(t => t.textContent);
+                    return { kind: e.getAttribute("data-kind"), i: e.getAttribute("data-i"), stroke: e.getAttribute("stroke"), inner };
+                });
+                const lbl = texts.filter(t => isNum(t.textContent) || /^(20\d\d|AC|PL|FC)$/.test(t.textContent));
+                return {
+                    w: +svg.getAttribute("width"), h: +svg.getAttribute("height"), stW: st.clientWidth, stH: st.clientHeight,
+                    scroll: st.scrollHeight > st.clientHeight + 1 || st.scrollWidth > st.clientWidth + 1,
+                    minLbl: Math.min(...lbl.map(t => +t.getAttribute("font-size"))),
+                    tags: tags.map(t => t.textContent), tagsIn: tags.filter(inCard).length, nTags: tags.length,
+                    over, ell,
+                };
+            };
+            const megaEll = (id) => {
+                const st = document.getElementById(id);
+                const texts = [...st.querySelectorAll("svg[data-pnl='mega-body'] text")];
+                return [...st.querySelectorAll("[data-pnl='mega-ellipse']")].map(e => {
+                    const eb = box(e);
+                    return texts.filter(t => { const b = box(t); const cx = (b.left + b.right) / 2; const cy = (b.top + b.bottom) / 2;
+                        return cx > eb.left && cx < eb.right && cy > eb.top && cy < eb.bottom; }).map(t => t.textContent).join("|");
+                });
+            };
+            const marks = (id) => [...document.querySelectorAll(`#${id} g[data-icd='scale']`)].map(g => Object.fromEntries(
+                [...g.attributes].map(a => [a.name, a.value])));
+            const stripUid = (id) => {
+                const v = (window.__visuals || {})[id];
+                let h = document.getElementById(id).innerHTML;
+                if (v && v.uid) { h = h.split(v.uid).join("UID"); }
+                return h;
+            };
+            // K3 against the drawn bars of a mega table: every uncapped Δ bar is |Δ| · px wide, every
+            // bar starts at the zero position of its mark; every mark is a trailing child of the body svg
+            const k3 = (id) => {
+                const v = window.__visuals[id]; const L = v.megaLast;
+                const st = document.getElementById(id);
+                const body = st.querySelector("svg[data-pnl='mega-body']");
+                const groups = [...body.querySelectorAll("g[data-pnl='mega-chart']")];
+                const ms = [...body.querySelectorAll("g[data-icd='scale']")];
+                const kids = [...body.children];
+                const trailing = ms.every((m, i) => kids[kids.length - ms.length + i] === m);
+                let mi = 0; const bad = []; let n = 0;
+                const div = 1;
+                L.charts.forEach((c, gi) => {
+                    if (c.type === "pin") { return; }
+                    const m = ms[mi++];
+                    if (!m) { bad.push("no mark " + gi); return; }
+                    const px = +m.getAttribute("data-px"); const len = +m.getAttribute("data-len"); const zero = +m.getAttribute("data-zero");
+                    const min = +m.getAttribute("data-min"); const max = +m.getAttribute("data-max");
+                    if (Math.abs(px - len / (max - min)) > 1e-6 * Math.max(1, px) + 1e-9) { bad.push("px≠len/(max−min) " + gi); }
+                    if (Math.abs(zero - Math.abs(min) * px) > 0.01) { bad.push("zero≠|min|·px " + gi); }
+                    const ax = c.x + L.G.pad + zero;
+                    if (c.type === "bar") {
+                        const rects = [...groups[gi].querySelectorAll("rect")].filter(r => !r.getAttribute("data-pnl"));
+                        for (const o of c.vals) {
+                            if (Math.abs(o.v) > c.cap || o.v === 0) { continue; }
+                            const row = L.R.find(x => x.r === o.r); if (!row) { continue; }
+                            const r = rects.find(x => +x.getAttribute("y") > row.y - 1 && +x.getAttribute("y") < row.y + row.h);
+                            if (!r) { continue; }
+                            const w = +r.getAttribute("width"); const x = +r.getAttribute("x");
+                            n++;
+                            if (Math.abs(w - Math.abs(o.v) * div * px) > 1) { bad.push(`bar ${gi} w ${w} vs ${Math.abs(o.v) * px}`); }
+                            if (Math.abs((o.v >= 0 ? x : x + w) - ax) > 1) { bad.push(`bar ${gi} start ${x} vs axis ${ax}`); }
+                        }
+                    } else if (c.casc) {
+                        const rects = [...groups[gi].querySelectorAll("rect")].filter(r => !r.getAttribute("data-pnl") && +r.getAttribute("height") > 2);
+                        for (const row of L.R) {
+                            const seg = c.casc.get(row.r.id); if (!seg || seg.s === seg.e) { continue; }
+                            const r = rects.find(x => +x.getAttribute("y") > row.y - 1 && +x.getAttribute("y") < row.y + row.h);
+                            if (!r || c.stack) { continue; }
+                            n++;
+                            const w = +r.getAttribute("width");
+                            if (Math.abs(w - Math.abs(seg.e - seg.s) * px) > 1) { bad.push(`casc ${gi} w ${w} vs ${Math.abs(seg.e - seg.s) * px}`); }
+                        }
+                    }
+                });
+                return { marks: ms.length, pins: L.charts.filter(c => c.type === "pin").length, charts: L.charts.length, trailing, bad, n,
+                    list: marks(id) };
+            };
+            // K3 in the bars view: the axis of every value-bar cell sits at data-zero, the cell svg is data-len wide,
+            // and the AC bar of EBITDA (YTD AC 571.2) is 571.2 · px long
+            const k3bars = (id) => {
+                const st = document.getElementById(id);
+                const ms = marks(id);
+                const base = ms.find(m => m["data-axis"] === "base");
+                const row = [...st.querySelectorAll("div")].filter(r => r.style.display === "table-row")
+                    .find(r => /EBITDA/.test((r.firstElementChild || {}).textContent || "") && !/margin/i.test((r.firstElementChild || {}).textContent || ""));
+                let acW = null;
+                if (row) {
+                    const svgs = [...row.querySelectorAll("svg")];
+                    const sv = svgs.find(s => +s.getAttribute("width") === Math.round(+base["data-len"]) || Math.abs(+s.getAttribute("width") - +base["data-len"]) < 0.01);
+                    const r = sv ? [...sv.querySelectorAll("rect")].find(x => x.getAttribute("fill") && !x.getAttribute("stroke")) : null;
+                    if (r) { acW = +r.getAttribute("width"); }
+                }
+                return { ms, acW, axisX: [...st.querySelectorAll("svg line")].filter(l => Math.abs(+l.getAttribute("x1") - +base["data-zero"]) < 0.01).length };
+            };
+            // K1: a new role value (another slicer state) redraws without rebuilding the model
+            const v16 = window.__visuals.q16; const ver0 = v16.modelVer;
+            const px0 = +document.querySelector("#q16 g[data-icd='scale'][data-axis='base']").getAttribute("data-px");
+            const d = dv({ titleBlock: { measureLine: "Income statement (P&L) in mEUR" }, state: { uiState: JSON.stringify({ view: "bars" }) } });
+            d.categorical.values.push({ source: { roles: { scaleMax: true }, displayName: "scaleMax", index: 0 }, values: d.categorical.categories[0].values.map(() => 8000) });
+            const el16 = document.getElementById("q16");
+            v16.update({ dataViews: [d], viewport: { width: el16.clientWidth, height: el16.clientHeight }, type: 2 });
+            const px1 = +document.querySelector("#q16 g[data-icd='scale'][data-axis='base']").getAttribute("data-px");
+            const ver1 = v16.modelVer;
+            // back to 5000 for the screenshot comparison below
+            d.categorical.values[d.categorical.values.length - 1].values = d.categorical.categories[0].values.map((_, i) => i === 3 ? 5000 : i % 2 ? 1200 : null);
+            v16.update({ dataViews: [d], viewport: { width: el16.clientWidth, height: el16.clientHeight }, type: 2 });
+            return {
+                t: Object.fromEntries(["q1", "q2", "q3", "q4", "q5", "q6", "q11", "t11c", "p8"].map(id => [id, tree(id)])),
+                me: Object.fromEntries(["q7", "q8", "q9", "q10", "m61", "m65"].map(id => [id, megaEll(id)])),
+                k3: Object.fromEntries(["m15", "m27", "m28", "m11", "m5", "q12", "q13", "q14", "q19", "q20"].map(id => [id, k3(id)])),
+                bars: Object.fromEntries(["p7", "q15", "q16", "q17", "q18"].map(id => [id, k3bars(id)])),
+                wf: marks("p2"), q21: marks("q21"), m1: marks("m1"),
+                hc22: [...document.querySelectorAll("#q22 [data-pnl='mega-ellipse']")].map(e => e.getAttribute("stroke")),
+                same: { q16q17: JSON.stringify(marks("q16")) === JSON.stringify(marks("q17")),
+                    q18p7: stripUid("q18") === stripUid("p7"), q19q20: stripUid("q19") === stripUid("q20"),
+                    // the table itself (the author note "Scale fixed" under it names fixedMin, that is wanted)
+                    q12q13: document.querySelector("#q12 [data-pnl='mega']").innerHTML.split(window.__visuals.q12.uid).join("UID")
+                        === document.querySelector("#q13 [data-pnl='mega']").innerHTML.split(window.__visuals.q13.uid).join("UID") },
+                k1: { ver0, ver1, px0, px1 },
+            };
+        });
+        const T = Q.t;
+        // treeFill: the tree takes the tile width (stage minus 2 × 14 px gutter, 4 px reserve) without scrolling
+        const room = (x) => x.stW - 2 * 14 - 4;
+        check("q2 1.10 treeFill: the tree fills the tile width (≥ 97 % of 1 538 px), no scrolling",
+            T.q2 && T.q2.w >= 0.97 * room(T.q2) && T.q2.w <= room(T.q2) + 1 && !T.q2.scroll, JSON.stringify(T.q2 && [T.q2.w, room(T.q2), T.q2.scroll]));
+        check("q1 1.10 without treeFill the cards stay compact (tree well under half the tile, as in 1.9)",
+            T.q1 && T.q1.w < 0.5 * T.q1.stW, String(T.q1 && T.q1.w));
+        check("q2 1.10 treeFill: the tree grows in height as well (taller than without)", T.q2.h > T.q1.h * 1.05, `${T.q1.h} → ${T.q2.h}`);
+        check("q2/q3/q11 1.10 treeFill: values and periods on the cards at least 10 px",
+            [T.q2, T.q3, T.q11].every(x => x.minLbl >= 10 - 1e-9), JSON.stringify([T.q2.minLbl, T.q3.minLbl, T.q11.minLbl]));
+        check("q1 / t11c without treeFill the labels keep their size (7 / 7.5 px)", T.q1.minLbl < 8 && T.t11c.minLbl < 8, String(T.q1.minLbl));
+        // tags: AC under the first year, PL (q2) or FC (q3) under the first non-actual year, all inside their cards
+        const cnt = (arr, x) => arr.filter(t => t === x).length;
+        check("q2 1.10 tags as the sheet: AC under 2021, PL under 2026 on all six cards, no AC&FC",
+            cnt(T.q2.tags, "AC") === 6 && cnt(T.q2.tags, "PL") === 6 && !T.q2.tags.some(t => /&/.test(t)), JSON.stringify(T.q2.tags));
+        check("q3 1.10 tags with a forecast: AC under 2021, FC under 2026 (until 1.9: AC&FC under the first year)",
+            cnt(T.q3.tags, "AC") === 6 && cnt(T.q3.tags, "FC") === 6 && !T.q3.tags.some(t => /&/.test(t)), JSON.stringify(T.q3.tags));
+        check("q1/q2/q3/t11c 1.10 every period tag stays inside its card (also the scenario code on the second line)",
+            ["q1", "q2", "q3", "t11c"].every(id => T[id].tagsIn === T[id].nTags && T[id].nTags >= 42), JSON.stringify(["q1", "q2", "q3", "t11c"].map(id => [T[id].tagsIn, T[id].nTags])));
+        // the number over the higher of column and plan outline
+        for (const id of ["q3", "p8", "t11c", "q2"]) {
+            const badOver = T[id].over.filter(o => !o.ok);
+            check(`${id} 1.10 every positive value label stands over the higher of its column and the plan outline`,
+                T[id].over.length > 5 && badOver.length === 0, JSON.stringify(badOver.slice(0, 6)));
+        }
+        // ellipses in the tree
+        const e2 = T.q2.ell;
+        check("q2 1.10 11A recipe: one ellipse, around 19.2 at 2026 (ROI@2026)",
+            e2.length === 1 && e2[0].i === "5" && e2[0].inner.includes("19.2") && e2[0].kind === "value", JSON.stringify(e2));
+        // the tree keeps its palette in high contrast (Falle 17): the ring in the ink of the cards
+        check("q11 1.10 high contrast in the tree: the same ellipse, in the card ink like the tree itself", T.q11.ell.length === 1
+            && T.q11.ell[0].stroke === T.q2.ell[0].stroke && T.q11.ell[0].inner.includes("19.2"), JSON.stringify(T.q11.ell));
+        check("q22 1.10 high contrast in the mega table: every ring in the foreground colour (#FFFF00), target all",
+            Q.hc22.length >= 4 && Q.hc22.every(c => /^#ffff00$/i.test(c)), JSON.stringify(Q.hc22));
+        check("q3 1.10 without highlight no ellipse", T.q3.ell.length === 0);
+        check("q4 1.10 tree target value: the AC number of the Gross profit bridge",
+            T.q4.ell.length === 1 && T.q4.ell[0].kind === "value" && /\d/.test(T.q4.ell[0].inner.join("")), JSON.stringify(T.q4.ell));
+        check("q5 1.10 tree target delta: the Δ number of the bridge (signed)",
+            T.q5.ell.length === 1 && T.q5.ell[0].kind === "delta" && /^[+−-]/.test(T.q5.ell[0].inner[0] || ""), JSON.stringify(T.q5.ell));
+        check("q6 1.10 tree target deltaPct: the Δ % in the card head of Net income",
+            T.q6.ell.length === 1 && T.q6.ell[0].kind === "deltaPct" && /%$/.test(T.q6.ell[0].inner[0] || ""), JSON.stringify(T.q6.ell));
+        // ellipses in the mega table
+        const M = Q.me;
+        check("q7 1.10 mega target value: one ring around the AC value of Operating result (no Δ sign)",
+            M.q7.length === 1 && /^\d/.test(M.q7[0]) && !/%/.test(M.q7[0]), JSON.stringify(M.q7));
+        check("q8 1.10 mega target deltaPct: one ring around a Δ % number", M.q8.length === 1 && /%$/.test(M.q8[0]), JSON.stringify(M.q8));
+        check("q9 1.10 mega target all: every number of the row is ringed (values, Δ, Δ %, waterfall)", M.q9.length >= 4, JSON.stringify(M.q9));
+        check("q10 1.10 mega target value in 12G: the value cascade numbers of both rows", M.q10.length === 2 && M.q10.every(t => /^\d/.test(t)), JSON.stringify(M.q10));
+        check("m61/m65 1.10 target auto unchanged: the Δ numbers as in 1.8.2", M.m61.length === 2 && M.m61.every(t => /^[+−-]/.test(t)) && M.m65.length === 1, JSON.stringify([M.m61, M.m65]));
+        // K3 scale marks
+        const K = Q.k3;
+        for (const id of ["m15", "m27", "m28", "m11", "m5", "q14"]) {
+            const k = K[id];
+            check(`${id} 1.10 K3: one mark per amount column (no pins), trailing children of the body svg, data-px = len/(max−min), zero = |min|·px, drawn bars and cascade steps ±1 px`,
+                k.marks === k.charts - k.pins && k.marks > 0 && k.trailing && k.bad.length === 0 && k.n > 5,
+                JSON.stringify([k.marks, k.charts, k.pins, k.trailing, k.n, k.bad.slice(0, 4)]));
+        }
+        const all = (id, f) => K[id].list.every(f);
+        check("m15/m27/m28 1.10 K3: one scale over all columns (combined), value cascades main / ref, Δ bars delta with their zoom",
+            ["m15", "m27", "m28"].every(id => all(id, m => m["data-path"] === "combined" || m["data-path"] === "reduced")
+                && K[id].list.some(m => m["data-axis"] === "base" && m["data-panel"] === "main" && m["data-kind"] === "cascade")
+                && K[id].list.filter(m => m["data-axis"] === "var").every(m => m["data-panel"] === "delta" && /^\d+$/.test(m["data-zoom"]))),
+            JSON.stringify(K.m15.list));
+        check("m15/m28 1.10 K3: PY / PL cascades are ref panels", K.m15.list.some(m => m["data-panel"] === "ref") && K.m28.list.some(m => m["data-panel"] === "ref"));
+        check("m11 1.10 K3: the Δ waterfall is a bridge panel (kind waterfall, axis var), no zoom without a value cascade",
+            K.m11.list.some(m => m["data-kind"] === "waterfall" && m["data-panel"] === "bridge" && m["data-axis"] === "var" && m["data-zoom"] === ""), JSON.stringify(K.m11.list));
+        check("m5 1.10 K3: T02A Δ bars carry marks, the pins none", K.m5.list.length > 0 && K.m5.list.every(m => m["data-kind"] === "bar"), JSON.stringify(K.m5.list));
+        check("m1 1.10 K3: a table without chart columns carries no mark", Q.m1.length === 0);
+        check("m15 1.10 K3: no fixed amount, no cap → data-fixed 0; capped Δ bars say data-cap",
+            all("m15", m => m["data-fixed"] === (m["data-cap"] === "1" ? "1" : "0")), JSON.stringify(K.m15.list));
+        // K2 fixedMin
+        const baseOf = (id) => K[id].list.filter(m => m["data-axis"] === "base");
+        check("q12 1.10 K2 data: the tripled costs drive the value cascade below zero", baseOf("q12").some(m => +m["data-min"] < 0), JSON.stringify(baseOf("q12")));
+        check("q13 1.10 K2: fixedMin above the data minimum changes nothing (same table as q12, data-fixed 0)",
+            Q.same.q12q13 && baseOf("q13").every(m => m["data-fixed"] === "0"));
+        check("q14 1.10 K2: fixedMin -5k holds the value cascades down to -5 000 (data-min ≤ -5 000, data-fixed 1)",
+            baseOf("q14").length >= 2 && baseOf("q14").every(m => +m["data-min"] <= -5000 && m["data-fixed"] === "1"), JSON.stringify(baseOf("q14")));
+        const B = Q.bars;
+        const bb = (id) => B[id].ms.find(m => m["data-axis"] === "base");
+        check("p7 1.10 K3 bars view: value marks (main, bar) and Δ marks (delta, zoom = magnification), cell width = data-len, axis line at data-zero, EBITDA 571.2 · px ±1",
+            bb("p7") && bb("p7")["data-panel"] === "main" && B.p7.ms.some(m => m["data-axis"] === "var" && m["data-panel"] === "delta")
+            && B.p7.axisX > 10 && B.p7.acW != null && Math.abs(B.p7.acW - 571.2 * +bb("p7")["data-px"]) <= 1,
+            JSON.stringify([B.p7.ms, B.p7.acW, B.p7.axisX]));
+        check("q15 1.10 K2 bars view: fixedMin -2000 → data-min ≤ -2000, fixed", bb("q15") && +bb("q15")["data-min"] <= -2000 && bb("q15")["data-fixed"] === "1", JSON.stringify(bb("q15")));
+        check("p2 1.10 K3 waterfall view: bridge marks (kind waterfall) for the waterfall columns, delta marks for the Δ bars",
+            Q.wf.some(m => m["data-panel"] === "bridge" && m["data-kind"] === "waterfall" && m["data-axis"] === "base") && Q.wf.some(m => m["data-panel"] === "delta"), JSON.stringify(Q.wf));
+        check("q21 1.10 K3 waterfall view with fixedMax 4000 above the data: data-fixed 1, data-max ≥ 4000",
+            Q.q21.filter(m => m["data-axis"] === "base").every(m => m["data-fixed"] === "1" && +m["data-max"] >= 4000) && Q.q21.length > 0, JSON.stringify(Q.q21));
+        // K1 roles
+        check("q16 = q17 1.10 K1: the role scaleMax (largest value of the query, 5000) draws exactly like fixedMax 5000", Q.same.q16q17);
+        check("q16 1.10 K1: the role holds the scale (data-fixed 1, data-max ≥ 5000)", bb("q16")["data-fixed"] === "1" && +bb("q16")["data-max"] >= 5000);
+        check("q18 = p7 1.10 K1: a bound but empty role has no effect (identical DOM)", Q.same.q18p7);
+        check("q19 = q20 1.10 K1: roles scaleMax / scaleVarMax win over the text and draw like fixedMax / fixedVarMax (identical DOM)", Q.same.q19q20);
+        check("q16 1.10 K1: a slicer that changes the role value redraws without rebuilding the model (5000 → 8000: px × 5/8)",
+            Q.k1.ver1 === Q.k1.ver0 && Math.abs(Q.k1.px1 / Q.k1.px0 - 5000 / 8000) < 0.02, JSON.stringify(Q.k1));
     }
 
     await browser.close();
