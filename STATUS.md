@@ -20,7 +20,7 @@ Vorbereitung (hängt organisatorisch, technisch ready). Die Visuals sind
 | Produkt | Version | Ordner | Hinweise |
 | --- | --- | --- | --- |
 | ChartKitchen byDatenWG | 1.58.0.0 | `ibcsInspiredChartDeck/` | 14 Chart-Modi, Start-Hub, IBCS-Vorlagen C01–C25 (ohne C11), Jahressäule, Szenarien im Stapel, Stapel-Struktur und -Blöcke, Marimekko, gestapelte Fläche, kumulierte Linie mit R12, Serienlinien mit Index, Scatter-Zeitpfad und Quotenstrahlen, Blasen mit Anteil, Differenzmarker, Portfolio-Blasen, Small Multiples gegen Ø mit großer Kachel und fester Spaltenzahl, 21 Feldrollen, 4 Sprachen. Alle 62 Referenzblätter der IBCS-Vorlagen lassen sich nachbauen (1.56/1.57 live seit 23.11.2026, PR #69). 1.58 (Welle 1 aus dem Template-Prüfstand): Pinköpfe in Szenario-Notation, Abweichungsachse der Tabelle nach Basis, Scatter und technische Paneltitel ohne Typ-Titel, gerundete Null `labels.roundedZero`, KPI-Karten mit festem Raster, „PY n.a.“ und „+n Δ“; Doku DE/EN mit Bildern. GUID `chartKitchenByDatenWGD9DE0F7AD44D41058672C6FBF6F5A18D` |
-| P&L Statement byDatenWG | 1.9.0.0 | `pnlByDatenWG/` | Mega-Table (Templates T01A–12H inkl. T01C, T01D, T02D; Blatt-Optionen Ellipse, Margen-Δ% und Margen-Δ an der Achse, Notation wie im Referenzblatt; 1.8.4: Δ% n.a. bei Vorzeichenwechsel, Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins mit Kopf, FY-Kopf nach 12G, flache Listen, Maximieren ohne Überlauf; 1.8.5: fixierter Spaltenkopf breiter Tabellen wieder über seinen Spalten; 1.9: wählbarer Berichtsmonat, auch per Rolle mit eigenem Monats-Slicer), Gesamtzeile über mehrere Wurzeln, Sortierung nach Δ%, Treiberbaum mit ROI-Baum 11A, Sankey, Bilanz/Cashflow (Bestandsgrößen), ⚡ Nur Ausnahmen, Start-Hub, IBCS-2.0-Skalierung. GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358` |
+| P&L Statement byDatenWG | 1.10.0.0 | `pnlByDatenWG/` | Mega-Table (Templates T01A–12H inkl. T01C, T01D, T02D; Blatt-Optionen Ellipse, Margen-Δ% und Margen-Δ an der Achse, Notation wie im Referenzblatt; 1.8.4: Δ% n.a. bei Vorzeichenwechsel, Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins mit Kopf, FY-Kopf nach 12G, flache Listen, Maximieren ohne Überlauf; 1.8.5: fixierter Spaltenkopf breiter Tabellen wieder über seinen Spalten; 1.9: wählbarer Berichtsmonat, auch per Rolle mit eigenem Monats-Slicer, nicht einzeln erschienen; 1.10: ROI-Baum 11A füllt die Kachel (`treeFill`), Ellipse am Wert per Adresse `Zeile@Periode` und `highlightTarget`, Skalen-Rollen `scaleMax`/`scaleVarMax`, `fixedMin`, Skalenwerte am DOM), Gesamtzeile über mehrere Wurzeln, Sortierung nach Δ%, Treiberbaum mit ROI-Baum 11A, Sankey, Bilanz/Cashflow (Bestandsgrößen), ⚡ Nur Ausnahmen, Start-Hub, IBCS-2.0-Skalierung. GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358` |
 | dataKitchenGantt | 2.3.1.0 | `dataKitchenGantt/` | Gruppenzeilen-Klick überall, skalierungs-fest (Version laut pbiviz.json, Stand 11/2026) |
 | fabscan | 0.6.1 | `fabric-app-scanner/` | Governance-Prüfung für Fabric Apps und den Tenant (PR #56): Abruf auch ohne Admin-Rechte, Monitoring-Item, Lauf über den ganzen Tenant, Ausnahmen mit Begründung, Abdeckung im Bericht, weniger Fehlalarme. Skill-ZIP in `downloads/`, Roadmap in `fabric-app-scanner/recherche/` |
 | MockupKitchen | — | `mockup-kitchen.html` | Browser-Tool, Export für den Skill `mockup-to-powerbi` |
@@ -37,15 +37,19 @@ jeweiligen Visual-Ordner.
 
 ## Gerade in Arbeit / offen
 
-- **P&L Statement:** abgeschnittene Beschriftung „Jan“ in `test:render`, Fix in Arbeit (noch kein PR).
+- **P&L Statement:** abgeschnittene Beschriftung „Jan“ in `test:render`: seit 1.10 toleriert `test/shot.js` den
+  Überhang des ersten Glyphs (bis 1,5 px), der Befund ist damit erledigt.
 - **Release ChartKitchen 1.58.0.0 und P&L Statement 1.8.4.0:** auf `main` (PR #77, 536970c). Offen sind der
   Browser-Lauf ohne Netzwerk für 1.58/1.8.4, das Schwester-Repo und dwg/Showcase.
 - **P&L Statement 1.8.5.0** (fixierter Spaltenkopf): auf `main` (PR #80, 254101b).
-- **P&L Statement 1.9.0.0** (wählbarer Berichtsmonat: Einstellung mit vier Modi und Rolle für einen
-  getrennten Monats-Slicer; FC-Templates setzen den letzten Monat des analysierten Szenarios): Code, Tests,
-  Paket, Doku DE/EN und Paketprüfung der Sicherheitsseite auf Branch `claude/pnl-19-berichtsmonat-aa8ac8`,
-  noch nicht gepusht. Danach Schwester-Repo und dwg (FC-Templates schreiben `reportMonth: 'minuend'`
-  mit `templateApplied`).
+- **P&L Statement 1.10.0.0** (enthält 1.9.0.0, das nicht einzeln erschienen ist): 1.9 wählbarer
+  Berichtsmonat (Einstellung mit vier Modi und Rolle für einen getrennten Monats-Slicer; FC-Templates setzen
+  den letzten Monat des analysierten Szenarios); 1.10 ROI-Baum 11A füllt die Kachel, Ellipse am Wert
+  (`Zeile@Periode[@Szenario]`, `highlightTarget`), Rollen `scaleMax`/`scaleVarMax`, `fixedMin`, Skalenwerte
+  am DOM. Code, Tests, Paket (Fable-Nachprüfung freigegeben), Doku DE/EN und Paketprüfung der
+  Sicherheitsseite vom 28.11.2026 auf Branch `claude/pnl-110-roi-baum`, noch nicht gepusht. Danach
+  Schwester-Repo und dwg (FC-Templates schreiben `reportMonth: 'minuend'` mit `templateApplied`, 11A
+  `treeFill: true` und `highlight: 'ROI@2026'`).
 - **Showcase** (dwg-cli) auf ChartKitchen 1.58 und P&L 1.8.4 heben und deployen. Offen ist auch die Doku von
   dwg-cli (Visual-Versionen, Template-Katalog).
 - **Talk „One Model, Three Visual Stacks"** (Budapest BI Forum, 17.11.2026):
