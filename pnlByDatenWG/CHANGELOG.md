@@ -1,5 +1,78 @@
 # Changelog — P&L Statement byDatenWG
 
+## 1.10.0.0 (2026-11-28): ROI-Baum 11A füllt die Kachel, Ellipse am Knoten, Skalenwerte am DOM
+
+Ziel ist das Blatt 11A (ROI-Baum) und die Skalen-Schnittstelle der dwg CLI. Laut Template-Prüfstand
+belegte der Baum in der Blatt-Kachel (1 566 × 742 px) nur etwa 690 px, Werte und Jahre standen bei 7 bis
+9 px, die Ellipse um „19,2 bei 2026 PL“ fehlte, die FC-Zahl lag auf der PL-Kontur und der Tag „AC&FC“
+unter dem ersten Jahr ragte aus der Karte. IBCS dient nur als Bezug.
+
+- **Neue Eigenschaft `columns.treeFill`** (Gruppe Werttreiberbaum, nach `treeAllLabels`, Standard aus):
+  die Karten wachsen in der Breite, bis der Baum die Kachelbreite füllt, und in der Höhe bis zur
+  Kachelhöhe (die Abstände wachsen mit); die Schrift wächst mit der kleineren der beiden Reserven,
+  höchstens ×1,6. Werte und Perioden auf den Karten bleiben mindestens 10 px groß, der Rest der Karte
+  passt sich an. Die Vorlage 11A (Galerie, Report-Ansichten) schreibt `treeFill = true`;
+  `TEMPLATE_SWITCHES_1_10` in `hub.ts`. Die Kachel-Ansicht (Zoom auf eine Karte) bleibt, wie sie ist.
+  Mit `layout.maximize` und `treeFill` gilt `treeFill`. Gemessen (Stufe q2): Baum 1 534 statt 596 px
+  breit, 549 statt 466 px hoch, Werte und Jahre 10 px.
+- **Notationskorrektur Zahl an der Plan-Kontur (ändert bestehende Bäume):** die Zahl einer Säule mit
+  PL-Kontur dahinter (FC-Säule, auch eine AC-Säule eines Monats mit Plan) steht jetzt immer über der
+  höheren von Säule und Kontur. Bis 1.9 saß sie auf der Säule und überdeckte eine höhere Kontur. Gilt in
+  jedem Baum mit PL als Referenz, mit und ohne `treeAllLabels`; Bild ändert sich nur, wo die Kontur höher
+  ist als die Säule.
+- **Notationskorrektur Szenario-Tags (ändert Bäume mit `treeAllLabels`):** „AC“ unter dem ersten
+  Ist-Jahr, „FC“ unter dem ersten Prognose-Jahr, „PL“ unter dem ersten reinen Planjahr; bis 1.9 stand
+  unter dem ersten Jahr der Code der ganzen Reihe („AC&FC“). Die Trennlinie steht vor dem ersten Planjahr
+  wie in 1.8.3, ohne Planjahre vor dem ersten Prognose-Jahr. Der zweizeilige Tag bleibt in der Karte
+  (die Diagrammfläche gibt dafür etwa 3 px ab); zentrierte Tags rücken an den Kartenrand, statt
+  überzulaufen.
+- **Neue Eigenschaft `columns.highlightTarget`** (`auto` Standard, `all`, `value`, `delta`, `deltaPct`;
+  Anzeigenamen wie ChartKitchen `chart.highlightTarget`, sichtbar mit Stil Ellipse oder Band und Ellipse):
+  welche Zahl einer hervorgehobenen Zeile die Ellipse umkreist. `auto` ist das Verhalten von 1.8.2
+  (Mega-Tabelle: Δ-Zahl der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks). Mega-Tabelle:
+  `value` die Wertspalte des analysierten Szenarios im letzten Block (sonst seine Wert-Kaskade),
+  `delta` die erste Δ-Zahlenspalte (sonst die erste Δ-Balken- oder Wasserfallspalte), `deltaPct` die
+  erste Δ%-Spalte (sonst die Pins), `all` jede Zahl der Zeile. Werttreiberbaum (neu, bis 1.9 wirkte die
+  Hervorhebung dort nicht): `value` der zuletzt gedruckte Wert der Karte, `delta` das letzte gedruckte Δ
+  (Δ-Säulen, Δ-Zeile der Mini-Brücke), `deltaPct` das Δ% im Kartenkopf (mit Status-Indikator), `auto` Δ,
+  sonst Δ%.
+- **Adressen in `columns.highlight`:** `Zeile@Periode[@Szenario]`, z. B. `ROI@2026` oder `ROI@2026@PL`
+  (Szenario AC, FC, PL oder PY), umkreist im Baum den Säulenwert dieser Periode. Ein Text, der eine Zeile
+  exakt trifft, ist immer eine Zeile; unbekannte Adressen werden still übersprungen; mit Stil Band und in
+  Tabellen gilt die Adresse für ihre Zeile. Blatt 11A: `highlight = ROI@2026`,
+  `highlightStyle = ellipse`.
+- **K3 Skalenwerte am DOM** (keine Eigenschaft): je Wertachse ein leeres `<g data-icd="scale">` als
+  letztes Kind der SVG-Wurzel, mit den Attributen und Bedeutungen von ChartKitchen 1.60 (`data-axis`,
+  `data-dir`, `data-min`, `data-max`, `data-len`, `data-zero`, `data-px`, `data-fixed`, `data-path`,
+  `data-cell`, `data-zoom`, `data-kind`, `data-panel`, `data-cap`). Mega-Tabelle: jede Diagrammspalte
+  eines Betrags (Δ-Balken `bar`/`delta`, Δ-Wasserfall `waterfall`/`bridge`, Wert-Kaskade
+  `cascade`/`main` bzw. `ref`), Marken am Ende des Body-SVG, auch nach dem Nachzeichnen eines
+  Zeilenfensters. Balken- und Wasserfall-Ansicht: Wertbalken (`main`), Wasserfall (`bridge`) und
+  Δ-Balken (`delta`) in einem eigenen SVG ohne Größe nach der Tabelle (die Zellen zeichnen je Zeile ein
+  SVG). Keine Marke für Pins (Δ%), KPI-Zeilen und den Baum. Domain wie gezeichnet in Dateneinheiten
+  (Platz für Beschriftungen eingeschlossen), `data-px` = `data-len` / (`data-max` − `data-min`),
+  `data-path` `combined` (eine Skala je Einheit über alle Blöcke) oder `reduced` (Δ mit Lupe, `data-zoom`
+  = Faktor). Das Bild bleibt gleich.
+- **K2 `numbers.fixedMin`** (Text in Dateneinheiten wie `fixedMax`, k / m / b, nach `fixedMax`; `-500k`
+  und `500k` bedeuten beide −500 000): Wert-Kaskaden der Mega-Tabelle, Wertbalken und Wasserfall der
+  klassischen Ansichten reichen nach unten mindestens bis dorthin; kleinere Daten erweitern weiter.
+  Δ-Achsen bleiben symmetrisch (kein `fixedVarMin`, wie ChartKitchen). „Skala fixiert“ nennt den Wert
+  (`UI_ScaleFixedMin`).
+- **K1 Datenrollen `scaleMax` und `scaleVarMax`** (Measure, numerisch, je max. 1, nach dem
+  Berichtsmonat): gebunden mit einem Wert über 0 gewinnt der größte Wert der Abfrage vor `fixedMax` bzw.
+  `fixedVarMax`, auch wenn er kleiner ist; leer oder ≤ 0 ohne Wirkung. Wie `reportMonth` nicht im
+  Fingerprint: ein Slicer, der den Wert ändert, zeichnet neu, ohne das Modell neu zu bauen. Feld-Intro des
+  Hubs nennt beide Rollen.
+- **Wirkung auf bestehende Berichte:** keine, bis auf die zwei Notationskorrekturen im Baum. DOM-Vergleich
+  aller 138 Bestands-Stufen gegen 1.9.0.0 (Marken herausgefiltert): abweichend nur t11c (ROI-Baum mit
+  allen Perioden: die Diagrammfläche gibt Platz für die zweite Tag-Zeile ab), p24 (Tour-Mini Baum mit PL,
+  Zahl über der Kontur) und p23 (Galerie: die Vorschau der Vorlage 11A zeigt die gefüllte Kachel).
+  Eine hervorgehobene Adresse mit „@“, die bis 1.9 nichts traf, hebt jetzt ihre Zeile hervor.
+- **Tests:** `test/mega-shot.js` Stufen q1 bis q22 (11A ohne und mit `treeFill`, FC vor PL, Ellipse je
+  Ziel in Baum und Mega-Tabelle, hoher Kontrast, K3 gegen die gezeichneten Balken und Kaskaden, K2, K1),
+  `test/tree-interact.js` (`treeFill` bei 1 566 und 1 200 px, Mindestschrift, Kontur, Tags, Maximieren),
+  `test/hub-test.js` (Rollen, Eigenschaften, Vorlage 11A), `test/ease-interact.js` (Rollenreihenfolge).
+
 ## 1.9.0.0 (2026-11-27): wählbarer Berichtsmonat
 
 Die Blätter T01D, T02E und T02F zeigen „November FC“, obwohl das Ist nur bis August reicht. Bis 1.8.5
