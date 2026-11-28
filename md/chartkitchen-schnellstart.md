@@ -6,7 +6,7 @@ Power-BI-Visual · Schnellstart
 
 Ein einzelnes Power-BI-Visual mit 14 IBCS-inspirierten Modi — von Säulen, Linien und Wasserfall über Tabelle, Matrix und KPI-Karten bis zu GuV-Statement und Scatter/Bubble. Mit Dark Mode für dunkle Berichtsseiten und Trend-Mini-Charts auf den KPI-Karten. In zwei Minuten verstehen, was das Visual kann, wie du loslegst und wo die ausführliche Dokumentation steht.
 
-14 Modi · DE · EN · ES · JA · Version 1.59.0.0
+14 Modi · DE · EN · ES · JA · Version 1.60.0.0
 
 ![Komplette Power-BI-Berichtsseite mit KPI-Karten und Brücken, aus ChartKitchen-Visuals gebaut](../doku-assets/pbi/pbi-demo-report.png)
 
@@ -14,7 +14,7 @@ Ein einzelnes Power-BI-Visual mit 14 IBCS-inspirierten Modi — von Säulen, Lin
 
 ### Visual herunterladen
 
-Version **1.59.0.0** · **.pbiviz** · 27.11.2026
+Version **1.60.0.0** · **.pbiviz** · 28.11.2026
 
 Direkt-Download, keine Registrierung — der Link liefert immer die aktuelle Version. Import in Power BI Desktop: *Visualisierungen → „…" → Visual aus einer Datei importieren*. Alternativ gibt es alle Builds auch auf [GitHub](https://github.com/Losveratos/Power-BI-Custom-Visuals-byDatenWG).
 
@@ -36,7 +36,7 @@ Direktlink zum Kopieren für den Agenten-Chat: `datenwgknowledgekitchen.com/ibcs
 
 ## 01 · In drei Schritten loslegen
 
-Von der Import-Datei zum fertigen IBCS-Chart — mit zwei, drei Feldern steht das erste Diagramm.
+Von der Import-Datei zum fertigen Chart in Szenario-Notation — mit zwei, drei Feldern steht das erste Diagramm.
 
 1. **.pbiviz importieren** — In Power BI Desktop im Bereich *Visualisierungen* auf `…` → *Visual aus Datei importieren* klicken und die `.pbiviz`-Datei wählen. Das ChartKitchen-Icon erscheint und lässt sich auf die Seite ziehen.
 2. **Kategorie + AC befüllen** — Weise der Rolle *Kategorie* deine Achse zu und der Rolle *Ist (AC)* deine Kennzahl. Es erscheinen Landing-Kacheln — klick einen Modus an, und das Visual zeichnet ihn sofort. Den Modus wechselst du jederzeit über die Karte „Chart-Typ“ — seit 1.45 die erste Karte im Formatbereich.
@@ -56,7 +56,7 @@ Jede Kachel springt direkt in die passende Sektion der ausführlichen Doku.
 - **[FAQ & Troubleshooting](../chartkitchen-doku.html#faq)** · Kapitel 07 — Häufige Fragen, typische Stolpersteine und schnelle Antworten rund um das Visual.
 - **[Doku als PDF (DE)](../chartkitchen-doku.pdf)** · Download — Die komplette deutsche Dokumentation als PDF zum Offline-Lesen und Weitergeben.
 
-**ChartKitchen byDatenWG** · Version 1.59.0.0
+**ChartKitchen byDatenWG** · Version 1.60.0.0
 
 Kontakt: Michael Tenner · [michael.tenner84@gmail.com](mailto:michael.tenner84@gmail.com)
 

@@ -6,7 +6,7 @@ Power-BI-Visual · Enddokumentation
 
 Ein IBCS-inspiriertes Chart-Deck für Power BI: 14 Diagramm-Modi in einem einzigen Visual, mit einheitlicher Szenario-Notation (AC ausgefüllt, PY grau, PL umrandet, FC schraffiert) und mitgedachten Varianzen. Diese Dokumentation führt vom Import über die 14 Modi und die wichtigsten Funktionen bis zur vollständigen Einstellungs-Referenz.
 
-Version · **1.59.0.0** · Stand · **2026-11-27** · IBCS-inspired
+Version · **1.60.0.0** · Stand · **2026-11-28** · IBCS-inspired
 
 ## Inhalt
 
@@ -26,11 +26,11 @@ Version · **1.59.0.0** · Stand · **2026-11-27** · IBCS-inspired
 
 Die Gestaltung ist von den **IBCS®-Prinzipien** (International Business Communication Standards) inspiriert: eine einheitliche Szenario-Notation — **AC** (Ist) ausgefüllt, **PY** (Vorjahr) grau, **PL** (Plan) umrandet, **FC** (Forecast) schraffiert — und Abweichungen, die immer mitgedacht sind: absolute und relative Varianz-Panels stehen automatisch neben oder über dem Basis-Chart. So liest sich jede Grafik nach denselben Regeln, egal welcher Modus.
 
-Diese Anleitung beschreibt den Stand der Version **1.59.0.0**. Gezählt wird wie im Visual selbst: 14 Chart-Typen (seit 1.55 mit „Bestand & Fluss“) — die Matrix ist dabei kein eigener Typ, sondern die Tabelle mit gefüllter Spalten-Rolle; sie bekommt in Kapitel 05 trotzdem eine eigene Karte. Neu seit 1.48: der Start-Hub für den Einstieg (Kapitel 03), die IBCS-Vorlagen C01–C13, das Nachladen bis 30.000 Zeilen, Lesezeichen, die die Auswahl wiederherstellen, gesperrte statt stummer Chips, wählbare Leer-Zustände und echter Hochkontrast (Kapitel 07). Seit 1.52 skaliert das Visual nach IBCS 2.0 / ISO 24896 (Kapitel 07, „Skalierung nach IBCS 2.0 / ISO 24896“). Neu in 1.53: die Zeilenstruktur als Datenvertrag über [rowType-Token](#rowtype), negative Werte in beiden Brücken (Kapitel 05) und ein geprüftes [Export-Layout](#export) mit ehrlichen Grenzen im Power-BI-Service (Kapitel 07). Neu in 1.54: sechs weitere IBCS-Vorlagen C14 bis C19 (Balkentabellen gegen Plan, waagerechte Kategorie-Brücke, Abweichungs-Scatter, Säulen mit Jahressäule), die Jahressäule mit eigener Skala, Sortierung nach |Δ|, Δ, Δ % oder AC mit fester Rest-Zeile, die Szenario-Notation im Stapel und die Hervorhebung als Ellipse (Kapitel 07). Neu in 1.55: der Chart-Typ [„Bestand & Fluss (Zeit)“](#stockflow) mit der Vorlage C20 für Kasse, Personal und Lager (Kapitel 07). Neu in 1.56: [Stapel-Blöcke mit Zwischensummen](#stackblocks), das [Abweichungs-Panel allein in Small Multiples](#varianceonly), Aggregation über die Zeit und YTD für [Bestand und Fluss](#stockflow), die gestapelte Fläche mit der Vorlage C07, die [kumulierte Linie mit gleitender Jahressumme, Monatssäulen und Abstandsmarkern](#cumline) mit der Vorlage C21 und die [Serienlinien mit Index](#serieslines) mit der Vorlage C22 (Kapitel 07). Neu in 1.57: das [Marimekko](#marimekko) mit der Vorlage C25 und der [Scatter-Zeitpfad mit Quotenstrahlen](#scatterpath) mit der Vorlage C23 und die [Blasen mit Kreissegment und Gesamtblase](#bubbleshare) mit der Vorlage C24 (Kapitel 07). Neu in 1.58: [Pinköpfe in Szenario-Notation](#pinheads) mit feiner FC-Schraffur, die [Abweichungsachse der Tabelle nach Basis](#tableaxis), [schlankere Titel](#paneltitles) bei Scatter und gestapelten Charts, die [gerundete Null](#roundedzero) ohne Vorzeichen in allen Vorlagen und ein ruhiges Raster für die [KPI-Karten](#cards158) (Kapitel 07). Neu in 1.59: die [Ellipse an Einzelelementen](#ellipsetarget) mit der Einstellung „Ellipse um“ und Adressen wie „Dez@Software“, „Süd|Jun“ oder „Σ“ (Kapitel 07).
+Diese Anleitung beschreibt den Stand der Version **1.60.0.0**. Gezählt wird wie im Visual selbst: 14 Chart-Typen (seit 1.55 mit „Bestand & Fluss“) — die Matrix ist dabei kein eigener Typ, sondern die Tabelle mit gefüllter Spalten-Rolle; sie bekommt in Kapitel 05 trotzdem eine eigene Karte. Neu seit 1.48: der Start-Hub für den Einstieg (Kapitel 03), die Chart-Vorlagen C01–C13, das Nachladen bis 30.000 Zeilen, Lesezeichen, die die Auswahl wiederherstellen, gesperrte statt stummer Chips, wählbare Leer-Zustände und echter Hochkontrast (Kapitel 07). Seit 1.52 skaliert das Visual nach IBCS 2.0 / ISO 24896 (Kapitel 07, „Skalierung nach IBCS 2.0 / ISO 24896“). Neu in 1.53: die Zeilenstruktur als Datenvertrag über [rowType-Token](#rowtype), negative Werte in beiden Brücken (Kapitel 05) und ein geprüftes [Export-Layout](#export) mit ehrlichen Grenzen im Power-BI-Service (Kapitel 07). Neu in 1.54: sechs weitere Chart-Vorlagen C14 bis C19 (Balkentabellen gegen Plan, waagerechte Kategorie-Brücke, Abweichungs-Scatter, Säulen mit Jahressäule), die Jahressäule mit eigener Skala, Sortierung nach |Δ|, Δ, Δ % oder AC mit fester Rest-Zeile, die Szenario-Notation im Stapel und die Hervorhebung als Ellipse (Kapitel 07). Neu in 1.55: der Chart-Typ [„Bestand & Fluss (Zeit)“](#stockflow) mit der Vorlage C20 für Kasse, Personal und Lager (Kapitel 07). Neu in 1.56: [Stapel-Blöcke mit Zwischensummen](#stackblocks), das [Abweichungs-Panel allein in Small Multiples](#varianceonly), Aggregation über die Zeit und YTD für [Bestand und Fluss](#stockflow), die gestapelte Fläche mit der Vorlage C07, die [kumulierte Linie mit gleitender Jahressumme, Monatssäulen und Abstandsmarkern](#cumline) mit der Vorlage C21 und die [Serienlinien mit Index](#serieslines) mit der Vorlage C22 (Kapitel 07). Neu in 1.57: das [Marimekko](#marimekko) mit der Vorlage C25 und der [Scatter-Zeitpfad mit Quotenstrahlen](#scatterpath) mit der Vorlage C23 und die [Blasen mit Kreissegment und Gesamtblase](#bubbleshare) mit der Vorlage C24 (Kapitel 07). Neu in 1.58: [Pinköpfe in Szenario-Notation](#pinheads) mit feiner FC-Schraffur, die [Abweichungsachse der Tabelle nach Basis](#tableaxis), [schlankere Titel](#paneltitles) bei Scatter und gestapelten Charts, die [gerundete Null](#roundedzero) ohne Vorzeichen in allen Vorlagen und ein ruhiges Raster für die [KPI-Karten](#cards158) (Kapitel 07). Neu in 1.59: die [Ellipse an Einzelelementen](#ellipsetarget) mit der Einstellung „Ellipse um“ und Adressen wie „Dez@Software“, „Süd|Jun“ oder „Σ“ (Kapitel 07). Neu in 1.60: ein gemeinsamer Maßstab mit [Skalen-Höchst-Minimum und Skalen-Measure](#scalesync), [skalierende Kommas im Formatstring und „Dezimalstellen wie Format“](#formatcommas), der [Deckel bei 5.000 Kategorien](#drawcap), neue Optionen für [Small Multiples](#multiples160), [Stapel](#stack160) sowie [Linie, Scatter-Zeitpfad und Jahressäule](#lines160), die Titelzeile „wer“ ([Berichtseinheit](#titlefoot)) und [ruhigere KPI-Karten](#cards160). Karten und Chart-Typen tragen IBCS nicht mehr im Namen ([Kapitel 08](#names160)).
 
 ## 02 · Die Produktfamilie
 
-ChartKitchen und P&L Statement sind zwei Visuals aus einer Küche: dieselbe IBCS-Notation, dieselbe Bedienung, derselbe Start-Hub. Sie konkurrieren nicht, sie ergänzen sich — ChartKitchen deckt die **Breite** der Diagrammformen ab, P&L Statement die **Tiefe** der Ergebnisrechnung.
+ChartKitchen und P&L Statement sind zwei Visuals aus einer Küche: dieselbe Szenario-Notation, dieselbe Bedienung, derselbe Start-Hub. Sie konkurrieren nicht, sie ergänzen sich — ChartKitchen deckt die **Breite** der Diagrammformen ab, P&L Statement die **Tiefe** der Ergebnisrechnung.
 
 ### Wofür welches Visual?
 
@@ -71,11 +71,11 @@ Wer eines der beiden Visuals bedienen kann, kann auch das andere: Einstieg, Vorl
 | Gemeinsam | ChartKitchen | P&L Statement |
 | --- | --- | --- |
 | **Start-Hub** 🚀 Loslegen plus vier Knöpfe: Tour · Vorlagen-Galerie · Demo · Felder erklären — nur im Bearbeitungsmodus. | Tour mit 11 Karten, Demo = Galerie der 14 Chart-Typen, Feld-Intro mit allen 21 Rollen. | Tour mit 7 Karten (echte Mini-Renderings), Demo = Beispiel-GuV, Feld-Intro mit allen 20 Rollen. |
-| **Vorlagen als Presets** Galerie nach Zweck; ein Klick setzt alle Schalter, danach ist alles frei. „↺ Zum Template zurück“ stellt den Vorlagen-Stand wieder her. | 24 IBCS-Chart-Vorlagen C01 bis C25 (ohne C11) in fünf Gruppen; ↺ unten links im Chart. | 19 Templates T01A–12H plus T05A Bilanz/T05B Cashflow und klassische Tabelle in fünf Gruppen; ↺ neben dem Template-Dropdown. |
+| **Vorlagen als Presets** Galerie nach Zweck; ein Klick setzt alle Schalter, danach ist alles frei. „↺ Zum Template zurück“ stellt den Vorlagen-Stand wieder her. | 24 Chart-Vorlagen C01 bis C25 (ohne C11) in fünf Gruppen; ↺ unten links im Chart. | 19 Templates T01A–12H plus T05A Bilanz/T05B Cashflow und klassische Tabelle in fünf Gruppen; ↺ neben dem Template-Dropdown. |
 | **Schriftgröße HD · Full HD · UHD** Leiste unten auf jeder Hub-Seite, rechts daneben „📖 Doku öffnen“. | Speichert *Datenbeschriftungen → Größen-Preset* (im Formatbereich HD · Full HD · UHD; ×1 · ×1,5 · ×2). | Speichert *Stil → Schriftgrößen-Preset* (HD · Full HD · UHD; ×1 · ×1,25 · ×1,6). |
-| **IBCS-Notation, Teal als Standard** AC voll, PY grau, PL Rahmen, FC schraffiert; günstige Abweichungen Teal statt Grün — lesbar bei Rot-Grün-Schwäche. | Teal #1E8F9E · Rot #D64541; Farbpreset Blau/Orange. | Teal #0E8585 · Rot #E02B1D; Presets IBCS-Grün und Blau/Orange. |
+| **Szenario-Notation, Teal als Standard** AC voll, PY grau, PL Rahmen, FC schraffiert; günstige Abweichungen Teal statt Grün — lesbar bei Rot-Grün-Schwäche. | Teal #1E8F9E · Rot #D64541; Farbpreset Blau/Orange. | Teal #0E8585 · Rot #E02B1D; Presets IBCS-Grün und Blau/Orange. |
 | **Vier Sprachen** Deutsch, Englisch, Spanisch, Japanisch — folgt der Berichtssprache, auch im Hub. | Formatbereich, Chart-Texte und Hub. | Formatbereich, Toolbar, Statement und Hub. |
-| **Dark Mode & Hochkontrast** „Auto“ erkennt dunkle Berichts-Themes; im Hochkontrast tragen Muster statt Farben die Aussage. | *IBCS-Farben → Erscheinungsbild*. | *Stil → Erscheinungsbild*. |
+| **Dark Mode & Hochkontrast** „Auto“ erkennt dunkle Berichts-Themes; im Hochkontrast tragen Muster statt Farben die Aussage. | *Farben → Erscheinungsbild*. | *Stil → Erscheinungsbild*. |
 | **Tastatur** Alle Knöpfe per Tab, Enter oder Leertaste lösen aus, Esc geht eine Ebene zurück bzw. schließt. | Tour: ‹ ›, Pfeiltasten, Pos1/Ende. | Hub: Ziffern 1–4 öffnen die Knöpfe; Tour: ‹ › und Pfeiltasten. |
 | **Leser-Landing** Ohne Daten sehen Leser und Exporte eine ruhige Karte ohne Knöpfe; der eigene Leer-Zustand-Text gewinnt. | Seit 1.51.1. | Seit 1.4.1. |
 
@@ -90,13 +90,13 @@ Oben stehen der Produktname und die Zeile „Start — womit möchtest du beginn
 - **Was kann das Visual?** — eine Feature-Tour in 11 Karten mit Mini-Vorschau: die 14 Chart-Modi in vier Gruppen (Zeitreihen, Struktur, Brücken & GuV, Analyse), Varianz-Panels, Small Multiples, Kommentare, Dark Mode & Hochkontrast, Play & Animation, YTD/Wesentlichkeit/Exceptions sowie Vorlagen & Smart-Start. Blättern mit ‹ ›, den Pfeiltasten oder Pos1/Ende; „Vorlagen öffnen →“ springt in die Galerie, die letzte Karte führt mit „← Zurück zum Start“ heim.
 - **Templates** — die Vorlagen-Galerie nach Zweck (siehe unten).
 - **Demo ansehen** — die Galerie aller 14 Chart-Typen mit Mini-Vorschau und den je Modus benötigten Feldern; ein Klick wählt den Modus. Bis 1.49 war das die Startseite.
-- **Felder erklären** — alle 19 Datenrollen in vier Abschnitten (Pflicht & Achse · Szenarien · Gliederung · Spezial), je mit kurzem Zweck und ✓, sobald gebunden. Dazu zwei Prämissen-Boxen: *IBCS-Notation* (AC voll · PY grau · PL Rahmen · FC schraffiert, gut/schlecht) und *Zeit vs. Struktur* („Zeit läuft horizontal, Struktur vertikal“). Was nicht auf eine Seite passt, blättert mit ‹ n / N ›.
+- **Felder erklären** — alle 19 Datenrollen in vier Abschnitten (Pflicht & Achse · Szenarien · Gliederung · Spezial), je mit kurzem Zweck und ✓, sobald gebunden. Dazu zwei Prämissen-Boxen: *Szenario-Notation* (AC voll · PY grau · PL Rahmen · FC schraffiert, gut/schlecht) und *Zeit vs. Struktur* („Zeit läuft horizontal, Struktur vertikal“). Was nicht auf eine Seite passt, blättert mit ‹ n / N ›.
 
 Jede Unterseite trägt oben links die Pille **„← Zurück“**; Esc führt ebenfalls zurück. Alle Knöpfe sind per Tab erreichbar und lösen mit Enter oder Leertaste aus. Dark Mode und Hochkontrast gelten auch im Hub.
 
 ### Die Vorlagen-Galerie nach Zweck
 
-Die 19 IBCS-Vorlagen (Kapitel 07) stehen als Kacheln mit Vorschau in fünf Gruppen. Jede Kachel nennt den Zweck in Finance-Sprache, darunter eine Nutzen-Zeile; die C-Nummer steht als kleines Badge in der Vorschau. Gruppen, die nebeneinander passen, teilen sich eine Reihe; bei wenig Platz blättert die Galerie reihenweise.
+Die 19 Chart-Vorlagen (Kapitel 07) stehen als Kacheln mit Vorschau in fünf Gruppen. Jede Kachel nennt den Zweck in Finance-Sprache, darunter eine Nutzen-Zeile; die C-Nummer steht als kleines Badge in der Vorschau. Gruppen, die nebeneinander passen, teilen sich eine Reihe; bei wenig Platz blättert die Galerie reihenweise.
 
 | Gruppe | Vorlage | Kachel-Titel | Nutzen-Zeile |
 | --- | --- | --- | --- |
@@ -130,14 +130,14 @@ Der hervorgehobene Knopf öffnet eine geführte Checkliste. Die Häkchen gehen l
 
 1. **Felder binden** — ✓ je Rolle: Ist (AC) ist Pflicht, Kategorie, Vorjahr (PY) und Plan (PL) sind empfohlen; ein Hinweis zeigt, wo die Feldbereiche sitzen.
 2. **Template wählen** — Sprung in die Vorlagen-Galerie; ✓, sobald eine Vorlage gesetzt ist.
-3. **Feinschliff** — Vergleich & Abweichung, IBCS-Titel und Größen-Preset.
+3. **Feinschliff** — Vergleich & Abweichung, ChartKitchen-Titel und Größen-Preset.
 
 ### Die untere Leiste: Schriftgröße und Doku
 
 Jede Hub-Seite — Start, Loslegen, Tour, Vorlagen, Demo, Felder — endet in derselben Leiste:
 
 - **Aa · HD · Full HD · UHD** — drei Pillen, die aktive Teal gefüllt, daneben der Hinweis „Schriftgröße — HD für Laptops · Full HD für Monitore · UHD für Beamer & 4K“. Ein Klick speichert sofort das Größen-Preset (HD ×1, Full HD ×1,5, UHD ×2) und zeichnet den Hub in der neuen Größe; im Overlay erscheint der Chart beim Schließen in der neuen Größe.
-- **📖 Doku öffnen** — rechts als umrandete Pille: öffnet diese Seite im Browser, bei deutscher Berichtssprache die deutsche, sonst die englische Fassung.
+- **📖 Doku öffnen** — rechts als umrandete Pille: öffnet diese Seite im Browser, bei deutscher Berichtssprache die deutsche, sonst die englische Fassung. Seit 1.60 lässt sich der Knopf in der Karte Leer-Zustand mit „Doku-Knopf im Start-Hub“ ausblenden.
 - Darunter steht mittig die Signatur „made by Daten-WG“.
 
 ### Mit Daten: ☰ Start und ↺ Zum Template zurück
@@ -155,7 +155,7 @@ Leser im Lesemodus und Exporte (PDF, PowerPoint, Abos) sehen weder Hub noch Chip
 
 ### 1 · Visual importieren
 
-1. Lade die Datei [`chartkitchen-byDatenWG-latest.pbiviz`](../downloads/chartkitchen-byDatenWG-latest.pbiviz) herunter (Endung `.pbiviz`) — der Link liefert immer die aktuelle Version, derzeit 1.59.0.0.
+1. Lade die Datei [`chartkitchen-byDatenWG-latest.pbiviz`](../downloads/chartkitchen-byDatenWG-latest.pbiviz) herunter (Endung `.pbiviz`) — der Link liefert immer die aktuelle Version, derzeit 1.60.0.0.
 2. In Power BI Desktop: im Bereich *Visualisierungen* auf *… (Weitere Optionen)* → *Visual aus Datei importieren* klicken und die `.pbiviz` auswählen.
 3. Das ChartKitchen-Icon erscheint im Visualisierungsbereich. Ziehe es auf die Berichtsseite.
 
@@ -163,7 +163,7 @@ Leser im Lesemodus und Exporte (PDF, PowerPoint, Abos) sehen weder Hub noch Chip
 
 1. Weise der Rolle **Kategorie** deine Achse zu — eine Zeitachse (Monate, Quartale) oder eine Struktur (Regionen, Produkte, Konten).
 2. Weise der Rolle **Ist (AC)** deine Hauptkennzahl zu. Mit nur diesen beiden Feldern zeichnet das Visual bereits Säulen mit Beschriftung, Titel und Σ-Kopfzeile.
-3. Solange Felder fehlen, zeigt ChartKitchen im Bearbeitungsmodus den **Start-Hub** (Kapitel 03): „🚀 Loslegen“ führt mit Häkchen durch Felder, Vorlage und Feinschliff, „Templates“ setzt eine IBCS-Vorlage mit einem Klick, „Demo ansehen“ zeigt die Kachel-Galerie aller Modi mit den je Modus benötigten Feldern.
+3. Solange Felder fehlen, zeigt ChartKitchen im Bearbeitungsmodus den **Start-Hub** (Kapitel 03): „🚀 Loslegen“ führt mit Häkchen durch Felder, Vorlage und Feinschliff, „Templates“ setzt eine Chart-Vorlage mit einem Klick, „Demo ansehen“ zeigt die Kachel-Galerie aller Modi mit den je Modus benötigten Feldern.
 
 ### Feldrollen
 
@@ -190,6 +190,8 @@ Leser im Lesemodus und Exporte (PDF, PowerPoint, Abos) sehen weder Hub noch Chip
 | Blasengröße VJ | Kennzahl | Nur Scatter/Bubble, optional (seit 1.55, max. 1 Feld): Vorjahreswert der Blasengröße. Mit Vorjahr (PY, Y-Lage) und optional „X-Achse VJ“ bekommt jede Kategorie eine eigene PY-Blase in PY-Grau mit eigener Größe hinter der AC-Blase (Portfolio-Blatt 10D); beide Jahre teilen eine Größenskala. |
 | Blasenanteil | Kennzahl | Nur Scatter/Bubble mit Blasengröße, optional (seit 1.57, max. 1 Feld): unser Teil jeder Blase, gezeichnet als Kreissegment ab 12 Uhr im Uhrzeigersinn (Blätter 10E, 10G); als Wert in der Einheit der Blasengröße oder als Quote 0 bis 1 („Blasenanteil als“). |
 | Trend (Zeit) | Gruppierung | Nur KPI-Karten (seit 1.47): ein Zeitfeld macht jede Karte zur Zeitreihe mit Mini-Chart (Sparkline oder Säulen). Andere Modi ignorieren die Rolle und aggregieren die Zeilen. |
+| Skalen-Maximum (Measure) | Kennzahl | Optional, seit 1.60: ein Wert für das ganze Visual (es gilt der größte Wert der Abfrage), etwa der größte Wert aller Visuals der Seite über `ALLSELECTED`. Wirkt wie das Skalen-Mindest-Maximum und hat Vorrang vor der Zahl im Formatbereich; die Skala folgt dann den Slicern. Gebunden, aber leer oder nicht positiv = automatisch. Siehe [Gemeinsamer Maßstab](#scalesync). |
+| Abweichungs-Skalen-Maximum (Measure) | Kennzahl | Optional, seit 1.60: wie Skalen-Maximum, für die absoluten Abweichungs-Panels; wirkt wie das Abweichungs-Mindest-Maximum und hat Vorrang vor dieser Zahl. |
 
 ![Demo-Galerie (im Start-Hub unter „Demo ansehen“, bis 1.49 die Startseite): Kachel-Übersicht aller Modi mit den je Modus benötigten Feldern — ein Klick wählt den Modus.](../doku-assets/feature-landing.png)
 
@@ -198,7 +200,7 @@ Leser im Lesemodus und Exporte (PDF, PowerPoint, Abos) sehen weder Hub noch Chip
 1. Füge der Rolle **Vorjahr (PY)** die entsprechende Kennzahl hinzu. Sofort erscheinen über dem Basis-Chart die Varianz-Panels *ΔPY absolut* und *ΔPY %* — grün, wenn besser, rot, wenn schlechter.
 2. Für einen Plan-Vergleich bindest du zusätzlich **Plan / Budget (PL)**; über *Chart → Abweichungsbasis* wählst du, wogegen die Panels rechnen (Auto nimmt PL, sonst PY).
 3. Von hier aus änderst du über *Chart → Chart-Typ* den Modus — seit 1.45 ist die Chart-Karte die erste Karte im Formatbereich. Alle folgenden Kapitel bauen darauf auf.
-4. Abkürzung: Eine IBCS-Vorlage setzt Modus, Basis und Panels in einem Schritt — etwa *C03 · Säulen + Varianzen (PY)* unter Chart → IBCS-Chart-Vorlage oder per Klick in der Vorlagen-Galerie des Start-Hubs.
+4. Abkürzung: Eine Chart-Vorlage setzt Modus, Basis und Panels in einem Schritt — etwa *C03 · Säulen + Varianzen (PY)* unter Chart → Chart-Vorlage oder per Klick in der Vorlagen-Galerie des Start-Hubs.
 
 ## 05 · Die 14 Modi
 
@@ -248,7 +250,7 @@ Die Treiber-Brücke über Kategorien: PY-Zeile oben, je Treiber ein AC-PY-Balken
 
 ### 07 · Tabelle
 
-![Tabelle (IBCS): flache Wertetabelle mit AC-PY-Balken, ΔPL-Balkenspalte, ΔPL-%-Pins und Σ-Total-Zeile.](../doku-assets/mode-table.png)
+![Tabelle: flache Wertetabelle mit AC-PY-Balken, ΔPL-Balkenspalte, ΔPL-%-Pins und Σ-Total-Zeile.](../doku-assets/mode-table.png)
 
 ![So sieht es in Power BI Desktop aus: Tabelle nach Ländern: AC-PY-PL-Balken je Zeile, eine eigene ΔPL-Balkenspalte, ΔPL-%-Pins und die Σ-Gesamt-Zeile unten. Aufnahme vor 1.58.](../doku-assets/pbi/pbi-table.png)
 
@@ -324,11 +326,11 @@ Die folgenden Aufnahmen stammen direkt aus Power BI Desktop, mit Beispieldaten a
 
 ## 07 · Funktionen im Detail
 
-### IBCS-Vorlagen C01 bis C25
+### Chart-Vorlagen C01 bis C25
 
-Seit 1.49 bringt ChartKitchen die IBCS-Chart-Templates als **Presets** mit — dasselbe Muster wie die Tabellen-Templates im Schwester-Visual P&L Statement. Eine Vorlage ist nur ein Startpunkt: Sie setzt Chart-Typ, Vergleichsbasis, Abweichungs-Panels und die passenden Schalter in einem Speichervorgang, danach ist jede Einstellung frei änderbar.
+Seit 1.49 bringt ChartKitchen Chart-Vorlagen nach den IBCS-Chart-Templates als **Presets** mit — dasselbe Muster wie die Tabellen-Templates im Schwester-Visual P&L Statement. Eine Vorlage ist nur ein Startpunkt: Sie setzt Chart-Typ, Vergleichsbasis, Abweichungs-Panels und die passenden Schalter in einem Speichervorgang, danach ist jede Einstellung frei änderbar.
 
-1. Formatbereich → *Chart* → Gruppe *Chart-Typ* → *IBCS-Chart-Vorlage* (erste Position der Chart-Karte, Standard „Aus“) — oder ein Klick auf eine Kachel der Vorlagen-Galerie im Start-Hub (Kapitel 03).
+1. Formatbereich → *Chart* → Gruppe *Chart-Typ* → *Chart-Vorlage* (erste Position der Chart-Karte, Standard „Aus“) — oder ein Klick auf eine Kachel der Vorlagen-Galerie im Start-Hub (Kapitel 03).
 2. Weicht danach eine Einstellung der Vorlage ab, erscheint im Bearbeitungsmodus unten links **„↺ Zum Template zurück“**: Ein Klick stellt den Vorlagen-Stand wieder her, alle übrigen Einstellungen bleiben.
 3. Dieselbe Vorlage erneut anwenden: in der Galerie die aktive Kachel klicken — das Dropdown im Formatbereich kann einen bereits gewählten Eintrag nicht noch einmal melden.
 4. C11 (Verteilung) gibt es im Visual nicht; sie fehlt deshalb in der Liste. C07 (gestapelte Fläche), C21 (kumulierte Linie mit R12), C22 (Serienlinien mit Index), C23 (Scatter-Zeitpfad), C24 (Blasen mit Anteil) und C25 (Marimekko) sind neu seit 1.56 bzw. 1.57.
@@ -361,6 +363,8 @@ Seit 1.49 bringt ChartKitchen die IBCS-Chart-Templates als **Presets** mit — d
 | C25 · Marimekko (Blatt 02F, seit 1.57) | 100-%-Balken mit Zeilendicke nach Zeilensumme, Werte in den Segmenten, Summen- und Anteilsspalte, Σ-Zeile, sortiert nach Summe, Seriennamen am Stapel | Stack-Serie |
 
 Seit 1.54 räumt ein Vorlagenwechsel auf: Was die vorherige Vorlage gesetzt hat und die neue nicht nennt, geht auf den Standard zurück (etwa die Referenzlinien von C18, wenn danach C09 gewählt wird). „Aus“ ändert weiterhin nichts. Ein Klick auf einen Spaltenkopf in C14 bis C16 gilt als Abweichung, „↺ Zum Template zurück“ stellt die Sortierung der Vorlage wieder her.
+
+> **Vorlagen, die sich beim Neu-Anwenden ändern (ab 1.60):** C02 setzt „Marken hervorgehobener Zeilen“ auf „Pfeil und Anteil“, „Rest-Zeilen beim Sortieren“ auf „Auf ihrem Rang“ und „Rest-Zeilen kursiv“ auf „Name und Zahlen“. C13 setzt „Kennung der Abweichung“ auf „An der Nulllinie“. C18 setzt „Achsen der Kacheln“ auf „Gemeinsam je Zeile und Spalte“. C23 setzt „Farbe von Δ X“ auf „Hervorhebungsfarbe“. C24 setzt gemeinsame Achsen und die Gesamtblase „Davor, halbtransparent“. C25 setzt „Rest-Zeilen kursiv“ auf „Name und Zahlen“. Ein Bericht, der die Vorlage schon vor 1.60 angewandt hat, behält seine Werte und bekommt deswegen keinen „↺ Zum Template zurück“-Chip; die neuen Werte wirken, sobald du die Vorlage erneut anwendest (in der Galerie die aktive Kachel klicken).
 
 Für PBIR-Autoren: `chart.template` und die versteckte Property `chart.templateApplied` auf denselben Wert setzen — sonst wendet das Visual die Vorlage beim ersten Rendern an (Details im [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/ibcsInspiredChartDeck/AGENT-GUIDE.md)).
 
@@ -450,6 +454,21 @@ Kacheln gegen den Durchschnitt zeigen unter dem ΔØ-Panel normalerweise auch ih
 4. **Bezugskachel:** Die Ø- bzw. Σ-Kachel behält ihre Säulen, im selben Maßstab wie die ΔØ-Balken, sonst mit rundem Faktor im Titel („AC · PL ×0,5“).
 5. **Grenzen:** Kacheln unter 110 px Höhe (Säulen) bzw. 240 px Breite (Balken) fallen auf die normale Ansicht zurück. In dieser Ansicht sind Kommentar-Marken, Hervorhebungsband, Differenzmarker, Jahressäule, Σ-Kopf, Referenzlinie und gleitender Durchschnitt aus.
 
+### Small Multiples: gemeinsame Achsen, Gesamtblase, Reihenfolge und Kennung (seit 1.60)
+
+![Vier Scatter-Kacheln mit gemeinsamen Achsen und Gesamtblase davor](../doku-assets/feature-multiples-shared-axes.png)
+
+*Scatter je Region mit „Achsen der Kacheln“ gemeinsam: Y-Werte nur in der ersten Spalte, X-Werte nur unten, die Achsentitel einmal. Die Gesamtblase steht halbtransparent vor den Blasen.*
+
+Die neuen Einstellungen stehen unter Chart → Small Multiples, die Ebene der Gesamtblase unter Scatter / Bubble und die Kennung unter Darstellung. Der Standard ist jeweils wie bisher.
+
+1. **Achsen der Kacheln** (`chart.multiplesSharedAxes`, nur Scatter): „Je Kachel“ (Standard) oder „Gemeinsam je Zeile und Spalte“. Gemeinsam heißt: Y-Werte nur in der ersten Spalte, X-Werte nur in der untersten Kachel jeder Spalte, der Y-Titel oben links und der X-Titel unten rechts (Blätter 10F, 10G). Achsenlinien und Striche bleiben, alle Kacheln behalten dieselbe Plotgröße und denselben Maßstab. Große Blasen am Rand einer Kachel verkleinern alle Kacheln gleich; eine Kachel ohne gültige Punkte nimmt ihrer Zeile und Spalte nicht die Achsenwerte.
+2. **Ebene der Gesamtblase** (`chart.scatterTotalLayer`, mit Gesamtblase): „Hinter den Blasen“ (Standard) oder „Davor, halbtransparent“ (Blatt 10E). Davor nimmt nur der Umriss Klick und Tooltip an, die Blasen darunter bleiben auswählbar.
+3. **Reihenfolge der Top-N-Kacheln** (`chart.multiplesOrder`, mit Top N Kacheln): „Nach Größe“ (Standard) oder „Wie in den Daten“. Die Rest-Kachel folgt, eine große Kachel bleibt an ihrer Stelle (Blatt 13B).
+4. **Rest-Kachel** (`chart.multiplesRestAgg`, mit Top N Kacheln): „Wie die Bezugskachel“ (Standard), „Summe“ oder „Durchschnitt“. So zeigt etwa die Ø-Kachel den Durchschnitt und die Rest-Kachel die Summe (Blatt 13A).
+5. **Kennung der Abweichung** (`chart.varianceTagAt`, Säulen und Linie mit Abweichungs-Panel): „Paneltitel“ (Standard) oder „An der Nulllinie“. Die Kennung wie „ΔØ“ oder „ΔPL“ steht dann rechts an der Nulllinie jedes Δ-Panels statt darüber (Blätter 13C, 13D). Das geht auch im Einzeldiagramm und in Säulen-Brücken im Wasserfall-Stil, die integrierte Brücke kennt die Kennung nicht. Der Rand rechts reicht für die größte Lupe (×1000) und ist in allen Kacheln gleich breit, auch in der Bezugskachel eines Nur-Δ-Decks; der Δ-Maßstab ändert sich nicht.
+6. **Grenzen:** Der Platz der Achsenbeschriftungen bleibt in jeder Kachel reserviert, auch wo die Werte entfallen. Gemeinsame Achsen gibt es nur im Scatter, nicht in Säulen und Balken.
+
 ### Matrix: Spaltengruppen, Drill & horizontales Scrollen
 
 ![Breite Matrix im schmalen Visual: der Blockstreifen wird horizontal scrollbar, Namensspalte links und Σ-Block rechts bleiben fixiert.](../doku-assets/feature-matrix-scroll.png)
@@ -524,6 +543,20 @@ Ein 100-%-Balken zeigt den Mix je Zeile, aber nicht, wie groß die Zeile ist. Im
 3. **„Anteilsspalte“** (`chart.stackShareColumn`) ergänzt den Anteil jeder Zeile an der Gesamtsumme; die Summenspalte kommt mit „Summen-Kopfzeile (Σ)“.
 4. Sortierung, Top N mit „Rest (n)“, Stapel-Blöcke, Small Multiples, Forecast-Schraffur, Differenzmarker, Dunkel und Hochkontrast bleiben nutzbar.
 5. **Details und Grenzen:** „Zeilendicke“ (`chart.stackThickness`) macht aus 100-%-Balken ein Marimekko nach IBCS-Blatt 02F: Mit „Nach Zeilensumme“ ist jede Zeile so dick wie ihre Summe, die Fläche eines Segments ist sein Wert. Die Segmente zeigen dann die Werte statt der Anteile, rechts steht die Summe als Zahlenspalte, die Zeilen stoßen mit einer Haarlinie aneinander. Σ-Zeile und Zwischensummen behalten die normale Höhe, sehr dünne Zeilen bekommen eine Mindestdicke (3 px, Hochkontrast 5 px). Name, Segmentwerte, Summe und Anteil einer Zeile stehen auf einer Linie; in Zeilen, die dicker als die Schrift sind, rutscht sie, bis sie frei steht, sonst entfallen die Beschriftungen und stehen im Tooltip (Vorrang: Hervorhebung, Rest-Zeile, dann die dicksten Zeilen). Referenzlinie und Gruppentrenner liegen über den Zeilen. „Anteilsspalte“ (`chart.stackShareColumn`) ergänzt den Anteil jeder Zeile an der Gesamtsumme, auch ohne Marimekko hinter dem Summenbalken. Ohne Anteilsspalte steht ein Blockanteil hinter der Zwischensumme der Zahlenspalte. Mit „Beschriftungen anzeigen“ aus entfallen nur die Segmentwerte. Ohne Wirkung bei Werten, bei Säulen und sobald eine Zelle negativ ist. Vorlage C25.
+
+### Stapel: Pfeil und Anteil, Rest-Zeilen auf ihrem Rang (seit 1.60)
+
+![Gestapelte Balken mit Pfeil und Anteil an Frankreich, Sonstige auf ihrem Rang und kursiv](../doku-assets/feature-stack-arrow-share.png)
+
+*Gestapelte Balken nach AC sortiert: „Frankreich“ hervorgehoben mit Pfeil auf das Balkenende und Anteil an der Gesamtsumme (21 %), „Sonstige“ auf ihrem Rang, Name und Zahlen kursiv.*
+
+1. **Marken hervorgehobener Zeilen** (Chart → Darstellung, `chart.stackHighlightMarks`, gestapelte Balken): „Automatisch“ (Standard, wie bisher: Pfeil nur mit Stapel-Blöcken und Stil Ellipse, Anteil nur mit Blockanteil), „Pfeil“, „Pfeil und Anteil“ oder „Keine“. Pfeil und Anteil erscheinen dann auch ohne Blöcke und in jedem Hervorhebungsstil; der Anteil ist der Anteil der Zeile an der Gesamtsumme in einer Ellipse (Blätter 02B bis 02E). Bei „Keine“ entfallen Pfeil und Zeilenanteil, Blockanteile bleiben.
+2. **Pfeil am Segment:** Trifft eine Segment-Adresse wie `Frankreich@Linie B` (seit 1.59, siehe [Ellipse an Einzelelementen](#ellipsetarget)) eine Zeile, zeigt der Pfeil auf das Ende dieses Segments (Blatt 02C), bei einem negativen Segment auf sein negatives Ende. Am Segment steht kein Zeilenanteil.
+3. **Rest-Zeilen beim Sortieren** (`chart.restRowSort`, nur bei sortiertem Stapel): „Am Ende“ (Standard) oder „Auf ihrem Rang“. Benannte Rest-Zeilen wie „Sonstige“ sortieren dann mit, die aus Top N gebildete Rest-Zeile bleibt unten.
+4. **Rest-Zeilen kursiv** (Datenbeschriftungen, `labels.restItalic`, Notationskorrektur): Standard seit 1.60 „Name und Zahlen“. In gestapelten Säulen und Balken stehen bei Rest-Zeilen („Sonstige“, Top-N-Rest) jetzt auch Segmentwerte, Summe, der Anteil in der Anteilsspalte und die Zahl im Summen-Panel kursiv. „Nur Name“ zeichnet wie bis 1.59. Kommentarnummern bleiben aufrecht, andere Modi sind unverändert.
+5. **Grenzen:** Unter einer längeren Nachbarzeile ist der Pfeil nur so hoch wie die Lücke. Stehen die Zeilen enger als etwa 21 px und reicht die Zeile darüber über das Pfeilende, entfällt der Pfeil ohne Hinweis; das gilt auch für den Pfeil am Segment.
+
+> **Bestehende Berichte:** Stapel mit Rest-Zeile zeigen die Zahlen dieser Zeile jetzt kursiv (zurück mit „Nur Name“). Ein Bericht aus 1.59 mit Stapel-Blöcken, Stil Ellipse und einer Segment-Adresse `Kategorie@Serie` zeigt in „Automatisch“ jetzt einen Pfeil am Segmentende.
 
 ### Differenzmarker und zweite Überleitung
 
@@ -626,6 +659,12 @@ Wie groß ist jeder Markt, und welchen Teil davon haben wir? Die Vorlage **C24**
 5. **Legende:** hinter den Branchen ein Segment-Symbol mit dem Namen des Teils und „Σ“ mit dem Namen der Größe. Hochkontrast: Papierkreis mit Umriss, Segment in Vordergrundfarbe, Gesamtblase gestrichelt.
 6. **Abweichungen vom Blatt:** Gesamtblase hinter statt über den Blasen, Standardfarbe grau statt Rot. Für 10G mit 24 Ländern: auf 1920 × 1080 „Spalten“ 6 (4 Zeilen × 6 Spalten wie das Blatt) und „Max. Blasenradius“ 50, sonst wie 10E; ohne feste Spaltenzahl ordnet das Visual 24 Kacheln als 5 × 5 an (dann Radius 40), Kacheltitel und Achsentitel kosten Höhe, sehr kleine Blasen (unter 6 px) zeigen kein Segment.
 
+### Linie, Scatter-Zeitpfad und Jahressäule (seit 1.60)
+
+1. **Endspalte der Linie entzerrt** (Fehlerkorrektur, Blatt 07C): In der kumulierten Linie mit Optionen weichen die Werte der letzten Kategorie (Ist bzw. Forecast, Vergleichslinie, gleitendes Jahr R12) den Markern und einander aus, nach oben bzw. unten bis an den Rand des Panels. Das gleitende Jahr entfällt am Jahresende, wenn es dieselbe Zahl wie Ist bzw. Forecast zeigt und sonst auf einem Marker läge. Kürzel und Abstandsmarker folgen. Es ändern sich nur Diagramme, in denen dort etwas übereinanderlag.
+2. **Farbe von Δ X** (Chart → Scatter / Bubble, `chart.scatterPathDeltaXColor`, mit Zeitpfad und Start-Ende-Abweichungen): „Neutral (Tinte)“ (Standard) oder „Hervorhebungsfarbe“. Pfeil, Spitze und Zahl Δ X stehen dann in der Hervorhebungsfarbe des Scatters (Blatt 07D), im Hochkontrast in Tinte. Δ Y bleibt unverändert.
+3. **Kommentar am Jahres-Δ** (Blätter 03A, 03B): Die Jahressäule nimmt einen Kommentar auf, über „Kommentar zur Jahressäule“ (Chart → Daten & Zeit, `chart.yearComment`) oder im Kommentarmodus per Klick auf die Jahressäule. Der nummerierte Marker sitzt im Jahres-Δ-Balken (sonst am Δ %-Pin oder in der Jahressäule), die Nummer folgt auf die Monatskommentare, die Fußnote steht zuletzt im Kommentar-Panel. Ohne Kommentar bleibt alles wie bisher.
+
 ### Jahressäule mit eigener Skala
 
 ![Monate gegen Plan, rechts die Jahressäule AC + FC auf eigener Skala (×0,1). Das blaue Band steht in beiden Skalen beim selben Wert, die schräge Linie verbindet die beiden Bänder; ΔPL und ΔPL % der Jahressumme stehen in den Abweichungs-Panels (IBCS-Blätter 03A und 03B).](../doku-assets/feature-year-column.png)
@@ -711,6 +750,17 @@ Zeilennamen sind kein stabiler Datenvertrag: Wer eine Zeile umbenennt oder über
 1. Unter Datenbeschriftungen → „Finance-Format (Klammern)“ werden negative Werte in Klammern statt mit Minuszeichen dargestellt — (1.234) — und Null als „–“.
 2. Das gilt für Wert- und Δ-Beschriftungen inklusive Δ % und passt zu den GuV-Zeilentypen Summe, Delta und Marge.
 
+### Formatstring: skalierende Kommas und Dezimalstellen wie Format (seit 1.60)
+
+![Säulen AC gegen PY mit Format #,##0.0, und Berichtseinheit über dem Titel](../doku-assets/feature-format-commas.png)
+
+*Format „#,##0.0,“ am Measure: 81.512 steht als „81,5“, die Abweichungen mit derselben Nachkommastelle. Darüber die Titelzeile „wer“ aus „Berichtseinheit (Zeile darüber)“.*
+
+1. **Skalierende Kommas** (Fehlerkorrektur, keine Einstellung): Ein Komma direkt hinter dem letzten Ziffernplatzhalter teilt durch 1.000, zwei Kommas teilen durch 1 Mio., wie in Excel und Power BI. Bis 1.59 zeigte ChartKitchen 81.512 mit `#,##0.0,` als „82“ in der Grafik und als „81.512,0,“ in der Tabelle. Seit 1.60: `#,##0,` → „82“, `#,##0.0,` → „81,5“, `#,##0,,` zeigt 81.512.345 als „82“, `#,##0,.00` → „81,51“. Die Nachkommastellen kommen bei diesen Formaten immer aus dem Format, Abweichungen zeigen dieselben Stellen, ohne die Regel „höchstens drei Ziffern“. Abschnitte für negative Werte (`#,##0.0,;(#,##0.0,)`) und Formate ohne Tausendertrennzeichen (`0.0,`) gehen ebenso.
+2. Ist unter Datenbeschriftungen → Einheiten eine Anzeigeeinheit (Tausend, Millionen …) gewählt, gilt sie, und das Format teilt nicht zusätzlich. Ein Komma in Anführungszeichen (`"T,€"`) bleibt Text. Es ändern sich nur Berichte mit solchen Formaten.
+3. **Dezimalstellen wie Format** (Datenbeschriftungen, `labels.decimalsFromFormat`, Standard aus): Ist die Option an, zeigen die Beschriftungen die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals: `#,0` → 0, `#,0.0` → 1, `#,0.00 €` → 2; `#` ist wahlweise (`#,0.##` zeigt „12,5“ und „12“). Es gilt nicht die Regel „höchstens drei Ziffern“, Abweichungen zeigen dieselben Stellen. „Dezimalstellen“ wird ausgeblendet, wenn die Option an ist, die Anzeigeeinheit „Keine“ ist und das Format Stellen nennt; sonst gilt es weiter.
+4. **Grenzen:** Die Option wirkt nur, solange das Visual nicht selbst skaliert (Anzeigeeinheit Tsd. oder Mio. im Formatbereich oder automatisch ab 10.000); dann bleibt es bei der Regel des Visuals. Prozent, Promille, Exponent und Formate ohne Ziffernplatzhalter behalten ebenfalls die Regel des Visuals. Abschnitte mit verschiedenen Stellen (`#,0;(#,0.00)`) nehmen die Stellen des positiven Abschnitts. Bestehende Berichte zeichnen unverändert, solange die Option aus ist.
+
 ### Gerundete Null mit oder ohne Vorzeichen (seit 1.58)
 
 Eine Abweichung, die nicht null ist, aber auf null rundet, druckt standardmäßig mit Vorzeichen („+0,00M“, „−0,0%“): Die Richtung bleibt neben Pin oder Balken lesbar. Die Referenzblätter schreiben sie ohne Vorzeichen.
@@ -720,14 +770,15 @@ Eine Abweichung, die nicht null ist, aber auf null rundet, druckt standardmäßi
 3. Alle Vorlagen C01 bis C25 setzen „Ohne Vorzeichen“. Ein Bericht, der eine Vorlage schon vor 1.58 angewandt hat, behält seine Anzeige, bis die Vorlage erneut angewandt wird; der Chip „↺ Zum Template zurück“ erscheint dadurch nicht.
 4. KPI-Karten drucken eine gerundete Null immer ohne Vorzeichen, unabhängig von dieser Einstellung.
 
-### IBCS-Titel, Fußzeilen & Beschriftungen
+### ChartKitchen-Titel, Fußzeilen & Beschriftungen
 
-![IBCS-Titel und Fußzeilen: „KPI · Einheit · Zeitraum: Szenarien“ mit Botschaftszeile oben, Filterkontext und Datenstand als Fußzeilen unten.](../doku-assets/feature-title.png)
+![ChartKitchen-Titel und Fußzeilen: „KPI · Einheit · Zeitraum: Szenarien“ mit Botschaftszeile oben, Filterkontext und Datenstand als Fußzeilen unten.](../doku-assets/feature-title.png)
 
-1. Der IBCS-Titel („KPI · Einheit · Zeitraum: Szenarien“) entsteht automatisch; KPI-Name und Zeitraum überschreibst du in der Karte „IBCS-Titel“. Seit 1.52.1 nennt er die Einheit einmal in Langform („in Mio. EUR“) und hängt kein Szenario-Suffix an, wenn der Zeitraum schon Szenariokürzel nennt (Abschnitt „Skalierung nach IBCS 2.0 / ISO 24896“).
-2. Eine Botschaftszeile (IBCS: SAY) trägst du oben ein oder lässt sie über „Automatische Botschaft“ aus Gesamtabweichung und größten Treibern erzeugen.
-3. Zwei Fußzeilen sind möglich: „Fußzeile (Datenstand · Quelle)“ unten links und die Filter-Fußzeile mit der gebundenen Filter-Info-Measure plus dem Anzeige-Zustand (YTD, Top-N, Sortierung …).
-4. Alle Schriften skalierst du zentral über Datenbeschriftungen → Größen-Preset (HD/Full HD/UHD — identisch zur Start-Hub-Leiste) und den Faktor „Alle Beschriftungen skalieren %“; die Beschriftungs-Dichte steuert das Ausdünnen.
+1. Der Titel („KPI · Einheit · Zeitraum: Szenarien“) entsteht automatisch; KPI-Name und Zeitraum überschreibst du in der Karte „ChartKitchen-Titel“. Seit 1.52.1 nennt er die Einheit einmal in Langform („in Mio. EUR“) und hängt kein Szenario-Suffix an, wenn der Zeitraum schon Szenariokürzel nennt (Abschnitt „Skalierung nach IBCS 2.0 / ISO 24896“).
+2. **Berichtseinheit (Zeile darüber)** (seit 1.60, `ibcsTitle.unitLine`): die Titelzeile „wer“ über dem KPI-Namen, also Unternehmen, Segment oder Konsolidierungskreis, wie im P&L Statement. Leer = keine Zeile. Mit Zeile rücken KPI-Zeile und Botschaft eine Zeile tiefer, die Plotfläche wird entsprechend niedriger (Beispiel im Bild unter [Formatstring](#formatcommas)).
+3. Eine Botschaftszeile (IBCS: SAY) trägst du oben ein oder lässt sie über „Automatische Botschaft“ aus Gesamtabweichung und größten Treibern erzeugen.
+4. Zwei Fußzeilen sind möglich: „Fußzeile (Datenstand · Quelle)“ unten links und die Filter-Fußzeile mit der gebundenen Filter-Info-Measure plus dem Anzeige-Zustand (YTD, Top-N, Sortierung …).
+5. Alle Schriften skalierst du zentral über Datenbeschriftungen → Größen-Preset (HD/Full HD/UHD — identisch zur Start-Hub-Leiste) und den Faktor „Alle Beschriftungen skalieren %“; die Beschriftungs-Dichte steuert das Ausdünnen.
 
 ### Schlankere Titel: Scatter und technische Paneltitel (seit 1.58)
 
@@ -775,9 +826,14 @@ Ein Kartenband liest sich seit 1.58 wie eine Tabelle: gleiche Positionen, gleich
 
 > **Bestehende Berichte:** Im flachen Layout steht der Δ-Block an neuer Position, bei ausgeschalteten Balken weiter rechts. Gerundete Nullen verlieren Vorzeichen und Finanzklammer, negative Kartenwerte zeigen „−“, Karten ohne eine Basis zeigen „PY n.a.“ bzw. „PL n.a.“. Im Stapel-Layout ändern sich nur die Breite der Label-Spalte und die n.a.-Zeilen.
 
+### KPI-Karten und Titel im Bearbeitungsmodus (seit 1.60)
+
+1. **Kommentarnummer der KPI-Karte:** In schmalen flachen Karten lag die Nummer auf dem Δ-Text. Sie steht jetzt über dem Δ-Block; nur Karten mit dieser Überlappung ändern sich.
+2. **Titel vor dem Modus-Chip:** Im Kommentar-, Struktur- und Vergleichsmodus endet ein langer Titel mit „…“ vor dem Chip, statt unter ihm weiterzulaufen. Der Zeilenumbruch bleibt wie ohne Chip, die Grafik springt beim Umschalten nicht. Bei geschlossenem Chip-Menü läuft der Titel durch, Lesemodus und Export bleiben unverändert. Das gilt für alle Modi mit Titel, nicht nur für KPI-Karten.
+
 ### Dark Mode (Erscheinungsbild)
 
-1. Unter IBCS-Farben → „Erscheinungsbild“ wählst du Auto · Hell · Dunkel (seit 1.43). „Auto“ erkennt dunkle Berichts-Themes an der Luminanz der Theme-Hintergrundfarbe; für manuell dunkel eingefärbte Seiten ohne dunkles Theme gibt es „Dunkel“ als expliziten Schalter.
+1. Unter Farben → „Erscheinungsbild“ wählst du Auto · Hell · Dunkel (seit 1.43). „Auto“ erkennt dunkle Berichts-Themes an der Luminanz der Theme-Hintergrundfarbe; für manuell dunkel eingefärbte Seiten ohne dunkles Theme gibt es „Dunkel“ als expliziten Schalter.
 2. Im Dark Mode wechseln Tinte, Papier und Sekundärgrau auf helle Töne; Halos und hohle Marker füllen mit dem dunklen Seitenhintergrund, damit sie mit der Seite verschmelzen.
 3. Farbwähler, die noch auf ihrem hellen Standard stehen (AC/PL, PY, Gut, Schlecht), werden automatisch durch die helle Entsprechung ersetzt — selbst gewählte Farben bleiben unangetastet. Auch das Blau/Orange-Preset hellt analog auf.
 4. Start-Hub, Demo-Galerie und HTML-Overlays (Zeilensuche, Struktur-Menü, Kommentar-Editor) folgen dem Erscheinungsbild; der Hochkontrast-Modus bleibt ein eigener Pfad.
@@ -788,7 +844,24 @@ Ein Kartenband liest sich seit 1.58 wie eine Tabelle: gleiche Positionen, gleich
 1. Power BI liefert einem Visual die Daten in Fenstern zu 1.000 Kategoriezeilen. Bis 1.48 blieb es still beim ersten Fenster; seit 1.49 lädt ChartKitchen die weiteren Segmente nach.
 2. Während des Ladens steht unten rechts dezent „⏳ n Zeilen geladen …“. Gezeichnet wird zuerst das erste Fenster und, sobald alles da ist, einmal der vollständige Bestand.
 3. Verweigert Power BI weitere Segmente (Speichergrenze des Hosts, rund 100 MB) oder greift die Sicherheitsgrenze von 30.000 Kategoriezeilen, sagt ein Hinweis im Chart, dass die Daten unvollständig sind — eine stille Kappung gibt es nicht mehr.
-4. Bis 1.000 Zeilen ändert sich nichts.
+4. Seit 1.60 zeichnen Säulen, Balken, Linie und die anderen zeichnenden Modi höchstens 5.000 Kategorien (siehe [nächsten Abschnitt](#drawcap)); die Tabelle zeigt weiter bis 30.000 Zeilen.
+5. Bis 1.000 Zeilen ändert sich nichts.
+
+### Höchstens 5.000 Kategorien je Zeichnung (seit 1.60)
+
+![Säulen über 6.000 Tage, gezeichnet die letzten 5.000, Hinweis unten rechts](../doku-assets/feature-draw-cap.png)
+
+*6.000 Tageswerte als Säulen: Auf der Zeitachse zeichnet das Visual die letzten 5.000 Perioden ohne Rest, unten rechts steht „Letzte 5.000 von 6.000 Perioden gezeichnet“.*
+
+1. Säulen, Balken, Linie, Stapel, KPI-Karten und die anderen zeichnenden Modi zeichnen ab 5.002 Kategorien (gezählt über alle Kacheln) höchstens 5.000; bis 5.001 bleibt alles gleich. So bleiben auch sehr lange Achsen bedienbar: Stapel mit 10.000 × 3 Werten zeichnen in rund einer Sekunde statt in 23 bis 34 s.
+2. **Ohne Zeitachse** bleiben die 5.000 Kategorien mit dem größten Betrag (Summe von |AC bzw. PL bzw. FC| über alle ihre Punkte), große Verluste und reine Planperioden also auch. Sie stehen mit allen Serien in der Reihenfolge der Daten, der Rest wird am Ende zu „Rest (n)“ zusammengefasst, je Serie eine Rest-Zeile; eine Rest-Zeile aus Top N nimmt den Deckel-Rest mit auf. Hinweis unten rechts: „5.000 von N Kategorien gezeichnet, Rest zusammengefasst“.
+3. **Auf einer Zeitachse** (die gezeichnete, unterste Kategorie-Ebene hat Datumswerte oder überwiegend Zeitbeschriftungen wie Monat, Quartal, KW, Jahr, Datum) und bei kumulierter Sicht bleiben die letzten 5.000 Perioden, ohne Rest: nach Datum bzw. nach der erkannten Periode (auch bei absteigend sortierten Daten die neuesten), sonst in der Achsenreihenfolge der Kacheln. Eine Hierarchie Jahr › Kunde gilt nicht als Zeitachse. Hinweis: „Letzte 5.000 von N Perioden gezeichnet“.
+4. **Zuerst gezeichnet** (ohne Zeitachse; sie zählen zu den 5.000 und werden bei mehr als 5.000 selbst nach Rang gekappt): Rest-Zeilen der Daten („Sonstige“) und hervorgehobene Kategorien („Kategorien hervorheben“, Zeilentyp-Flag `emphasize`, Ellipsen-Adressen, Blattnamen einer Hierarchie); danach Kategorien mit Kommentar, solange Platz ist.
+5. Der Deckel greift erst nach YTD, QTD und R12, Top N, Ausnahmefilter, Σ- und Ø-Kacheln und Ø-Basis, die damit alle Daten sehen; kürzt Top N oder der Filter ohnehin, gibt es keinen Deckel. In Small Multiples zeigen alle Kacheln dieselbe Auswahl und denselben Rest. Der Hinweis steht auch in der Leseansicht; greift zusätzlich die Obergrenze von 30.000 Zeilen, stehen beide Zeilen übereinander.
+6. **Ohne Deckel:** Tabelle (bis 30.000 Zeilen), Scatter, GuV-Statement und Daten mit Zeilentyp.
+7. **Grenzen:** Auf der Zeitachse gibt es keine Ausnahmen, die Achse bleibt lückenlos. Kommentare und Hervorhebungen älterer Perioden entfallen dann (die Kommentarnummern zählen weiter ab der ersten Periode der Daten), Titel-Σ und Jahressäule rechnen über die gezeichneten Perioden, kumulierte Werte über alle. Gezählt wird die Vereinigung der Kategorien, nicht die Marken: 6 Kacheln mit denselben 5.000 Kategorien bleiben ungedeckelt, 4 Kacheln mit je 2.000 eigenen werden gedeckelt. Mit Stapel-Blöcken steht die Deckel-Rest-Zeile außerhalb der Blöcke.
+
+> **Bestehende Berichte:** Bis 5.001 Kategorien bleibt alles gleich. Mit mehr Kategorien in einem zeichnenden Modus ändert sich das Bild sichtbar: eine Rest-Kategorie mit großem Wert, Skala und Beschriftungen danach; auf Zeitachsen fehlen die ältesten Perioden.
 
 ### Gesperrte statt stummer Chips
 
@@ -808,6 +881,7 @@ Ein Kartenband liest sich seit 1.58 wie eine Tabelle: gleiche Positionen, gleich
 2. Feld-Intro und eigene Nachricht tragen Umschalt-Knöpfe, darunter „☰ Start-Hub“; ein Klick darauf speichert den gewählten Modus.
 3. Eigener Titel und eigener Text (seit 1.44) ersetzen das „ChartKitchen byDatenWG“-Branding, wenn keine Daten dargestellt werden (Felder leer oder Auswahl ohne Zeilen).
 4. Leser und Exporte sehen nie Hub, Galerie oder Knöpfe, sondern seit 1.51.1 die ruhige Landing-Karte — mit deinem Titel und Text, falls gesetzt.
+5. Seit 1.60 blendet „Doku-Knopf im Start-Hub“ (`emptyState.showDocsButton`, Standard an) den Knopf „📖 Doku öffnen“ in der Leiste des Start-Hubs aus; dann öffnet das Visual keine Webseite.
 
 ### Skalierung nach IBCS 2.0 / ISO 24896
 
@@ -823,7 +897,7 @@ Seit 1.52 skaliert ChartKitchen in allen Chart-Typen nach IBCS 2.0 / ISO 24896: 
 6. **Integrierte Brücke (C05).** Anker, Brückensteine und Monatspaare sind gleich breit (2/3 der Kategorie), die Monatssäulen stehen auf der Ankerskala. Nur wenn sie in die Kaskade ragen oder unlesbar klein wären, bekommen sie einen runden Faktor, ausgewiesen als „Monatssäulen ×0,5“ in der Überschrift plus Skalenband. Die Brückenstufen zeichnen in echter Höhe mit einer 1-px-Haarlinie darunter, eine Mindesthöhe gibt es nicht mehr. Bei AC&FC und PY (zwei Szenarien) ist PY eine graue, versetzte Säule wie in C03; das PY-Dreieck erscheint nur beim dritten Szenario (AC + PY + PL).
 7. **Gekürzte Brückenanker.** Chart → Brücke → „Anker kürzen (Achsenbruch)“ (`chart.bridgeBreak`, Standard aus) kürzt die Summen-Anker mit sichtbarem ⫽, die Stufen laufen darüber in einer linearen Skala und werden lesbar hoch. C05: Monatssäulen im unteren Band mit ausgewiesenem Faktor, der Schnitt steht im Titel („Achse ab 45,0M geschnitten“). C06 senkrecht: Anker PY, PL und AC mit ⫽. C12: schaltet den Achsenschnitt unter Skala → Wasserfall-Achse ein, solange dieser auf „Aus“ steht. Gekürzt wird nur, wenn alle Stände über dem Schnitt liegen; Small Multiples mit gleicher Skala bleiben nullbasiert.
 8. **Einheit einmal im Titel.** Der Titel nennt Größenordnung und Einheit in Langform („Nettoumsatz in Mio. EUR je Kanal“, „in Tsd. hl“), nie „M“ oder „K“. Steht keine Einheit im Kennzahlnamen, ergänzt das Visual sie aus dem Formatstring. Scatter und Bubble tragen die Einheiten an den Achsentiteln. Schaltest du Datenbeschriftungen → „Einheit an jeder Beschriftung“ aus (`labels.unitSuffix`, Standard an), zeigen die Beschriftungen nur die Zahl („18,5“), und KPI-Karten nehmen eine gemeinsame Einheit für alle Karten. Die Abkürzung bleibt „K“ wie in Power BI.
-9. **Szenario-Suffix ohne Dopplung.** Nennt der Zeitraum in der Karte IBCS-Titel schon Szenariokürzel (AC, PY, PL, BU, FC), hängt das Visual nichts an. Sonst bildet es den Suffix aus Abweichungsbasis und gebundenen Rollen; der Ist-Wert heißt „AC&FC“, wenn ein Forecast-Anteil gezeigt wird. Wasserfall, Kategorie-Brücke, Pareto, Dumbbell und Slope nennen nur die Basis.
+9. **Szenario-Suffix ohne Dopplung.** Nennt der Zeitraum in der Karte ChartKitchen-Titel schon Szenariokürzel (AC, PY, PL, BU, FC), hängt das Visual nichts an. Sonst bildet es den Suffix aus Abweichungsbasis und gebundenen Rollen; der Ist-Wert heißt „AC&FC“, wenn ein Forecast-Anteil gezeigt wird. Wasserfall, Kategorie-Brücke, Pareto, Dumbbell und Slope nennen nur die Basis.
 10. **Linien-Notation (C08).** Alle absoluten Linien haben dieselbe Stärke: AC dunkel durchgezogen, PY hellgrau durchgezogen, PL hohl (Rand mit hellem Kern), nur FC gestrichelt. Die AC-Beschriftung steht über dem Punkt, wenn AC oben liegt, und darunter, wenn AC unten liegt.
 11. **Stapellegende am Stapel.** Bei gestapelten Säulen und Balken (C01/C02) stehen die Seriennamen direkt am Stapel: bei Säulen rechts neben der letzten Säule, bei Balken jede Serie über ihrem breitesten Segment (seit 1.52.2 auch, wenn der erste Balken nicht alle Serien trägt). Passen sie nicht (Überlappung, negative Segmente, Small Multiples), bleibt der Schlüssel oben. Schalter: Chart → Darstellung → „Stapellegende am Stapel“ (`chart.stackLegendDirect`, Standard an). Ein Stapel aus nur einem beschrifteten Segment zeigt den Wert einmal.
 12. **Bedienmenü ☰.** Chart → Interaktion im Bericht → „Bedienleisten einklappen (☰)“ (`chart.chipMenu`, Standard aus) legt die Bedienelemente im Chart (Sortieren ⇅, YTD, ⫽ Achse, ΔPY|ΔPL, ▶, Ausnahme-Chip, Modus-Chips, Karten-Sortierung, Scatter-Play, GuV-Ansicht) hinter ein kleines ☰ oben rechts. Ein Klick klappt sie auf, ✕ wieder zu; gespeichert wird nichts. Aus: alles wie bisher sichtbar.
@@ -835,6 +909,34 @@ Seit 1.52 skaliert ChartKitchen in allen Chart-Typen nach IBCS 2.0 / ISO 24896: 
 3. Δ% zeigt „n.a.“ bei Basis 0 oder Vorzeichenwechsel zwischen Basis und Ist — statt irreführender Werte wie „−250 %“. GuV-Kostenzeilen mit durchgängig negativer Basis behalten ihre Prozente.
 4. Achsenschnitt im Wasserfall (IBCS UN 5.3, seit 1.45): Unter Skala → „Wasserfall-Achse“ stellst du den Schnitt auf Aus · Auto · An; geschnitten wird nur, wenn alle Anker und Deltas vollständig über dem Schnitt liegen. Anker werden zu Stummeln mit ⫽ über die volle Balkenbreite; Titel-Suffix und Export-Fußzeile weisen den Schnitt aus, Small Multiples teilen EINEN Schnitt. Für Integrierte Brücke und senkrechte Kategorie-Brücke gibt es seit 1.52.1 „Anker kürzen (Achsenbruch)“ unter Chart → Brücke; seit 1.53 wird der Schnitt bei rein negativen Brücken gespiegelt unter die Nulllinie gelegt, über die Null hinweg nie.
 5. Alternativ klickst du den In-Chart-Chip „⫽ Achse“: Er schaltet den Schnitt an/aus, hebt sich bei Auto-Vorschlag hervor und ist bei unzulässigem Schnitt deaktiviert — der Tooltip nennt den Grund bzw. die blockierende Kachel.
+
+### Gemeinsamer Maßstab: Höchst-Minimum und Skalen-Measure (seit 1.60)
+
+Gleiche Beträge sollen auf einer Berichtsseite gleich lang sein. Dafür gab es bisher das Skalen-Mindest-Maximum als feste Zahl. Seit 1.60 kommen zwei Wege dazu: ein Gegenstück für negative Werte und ein Measure, das den Maßstab mit den Slicern mitführt.
+
+1. **Skalen-Höchst-Minimum** (Skala & Referenzlinie → Skalen-Sync, `scale.fixedMin`, direkt nach dem Mindest-Maximum): Die Wertachse reicht nach unten mindestens bis zu diesem negativen Wert, kleinere Datenwerte erweitern sie weiter. So haben Kacheln und Visuals mit und ohne Verluste denselben Maßstab. Standard 0 = automatisch; ein positiver Wert hat keine Wirkung, weil die Achsen bei null beginnen. Wirkt in Säulen, Balken, Linie, Wasserfall, Tabelle, Stapel, gestapelter Fläche, Serienlinien, Bestand & Fluss und Dumbbell mit gemeinsamer Skala; die Abweichungs-Panels bleiben symmetrisch.
+2. **Feldrollen „Skalen-Maximum (Measure)“ und „Abweichungs-Skalen-Maximum (Measure)“** (`scaleMax`, `scaleVarMax`): Ein Measure legt das Skalen-Mindest-Maximum bzw. das Abweichungs-Mindest-Maximum fest und hat Vorrang vor der Zahl im Formatbereich, auch wenn es kleiner ist. Es gilt der größte Wert der Abfrage. Ist das Feld gebunden, aber leer oder nicht positiv, skaliert das Visual automatisch, die Zahl im Formatbereich gilt dann nicht. Mit „Ausreißer am Maximum kappen“ wirkt der Wert auch als harte Kappung; der Schalter erscheint, sobald die Rolle einen Wert liefert.
+3. **Typisches Measure:** der größte Wert aller Visuals der Seite über `ALLSELECTED`, damit der Maßstab den Slicern folgt.
+
+```
+Skala Max Umsatz =
+VAR _max =
+    CALCULATE (
+        MAXX (
+            SUMMARIZE ( 'Umsatz', 'Region'[Region], 'Datum'[Monat], 'Datum'[Monat Sort] ),
+            MAX ( MAX ( [Umsatz AC], [Umsatz PY] ), [Umsatz PL] )
+        ),
+        ALLSELECTED ( 'Region'[Region] ),
+        ALLSELECTED ( 'Datum'[Monat], 'Datum'[Monat Sort] )
+    )
+RETURN
+    IF ( NOT ISBLANK ( [Umsatz AC] ), _max )
+```
+
+1. Hat die Kategorie eine Sortierspalte, muss `ALLSELECTED` beide Spalten nennen (hier Monat und Monat Sort). Sonst filtert jede Zeile des Visuals die Sortierspalte weiter, und das Maximum gilt nur für die eigene Zeile.
+2. Das `IF ( NOT ISBLANK ( … ) )` hält die Rolle leer, wo kein Ist steht. Ein Measure, das in jeder Kombination einen Wert liefert, bringt sonst leere Kategorien in die Abfrage.
+3. Das Maximum läuft über dieselbe Ebene, die das Visual zeichnet: hier Region × Monat für Small Multiples, ohne Kacheln reicht der Monat.
+4. **Grenzen:** Für ein Minimum gibt es keine Rolle, das Höchst-Minimum bleibt eine Zahl. Ein Wasserfall mit Achsenschnitt zeichnet ab dem Schnitt, dort wirkt das Höchst-Minimum nicht. Integrierte Brücke, Kategorie-Brücke, GuV-Statement und Pareto kennen weder Mindest-Maximum noch Höchst-Minimum. Ohne gebundenes Feld bleibt alles wie bisher (gleiche Abfrage, gleiche Zeichnung).
 
 ### Cross-Filter, Tooltips & Bookmarks
 
@@ -857,11 +959,13 @@ Seit 1.52 skaliert ChartKitchen in allen Chart-Typen nach IBCS 2.0 / ISO 24896: 
 
 Die folgenden Darstellungen zeigen Aufbau und Reihenfolge des Formatbereichs (Schema — Benennung wie in Power BI). Jede Karte und Untergruppe erscheint als schematische Skizze neben ihrer Einstellungstabelle, sodass du Schalter und Auswahlfelder direkt im Pane wiederfindest.
 
-Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an Position 1, „Ausrichtung“ heißt jetzt „Chart-Typ“, und die Kartenreihenfolge ist Chart → IBCS-Titel → Datenbeschriftungen → Kategorienachse → IBCS-Farben → Skala & Referenzlinie → Kommentare → Leer-Zustand. Die Skizzen zeigen die Karten schematisch (Stand vor dem Panel-Umbau); alle Einstellungsnamen und -wirkungen sind unverändert.
+Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an Position 1, „Ausrichtung“ heißt jetzt „Chart-Typ“, und die Kartenreihenfolge ist Chart → ChartKitchen-Titel → Datenbeschriftungen → Kategorienachse → Farben → Skala & Referenzlinie → Kommentare → Leer-Zustand. Die Skizzen zeigen die Karten schematisch (Stand vor dem Panel-Umbau); alle Einstellungsnamen und -wirkungen sind unverändert.
 
-![Schema: Formatbereich: die acht Karten des Visuals (zugeklappt). Pane-Reihenfolge seit 1.45: Chart, IBCS-Titel, Datenbeschriftungen, Kategorienachse, IBCS-Farben, Skala & Referenzlinie, Kommentare, Leer-Zustand (Skizze: Anordnung vor 1.45).](../doku-assets/pane/pane-overview.png)
+![Schema: Formatbereich: die acht Karten des Visuals (zugeklappt). Pane-Reihenfolge seit 1.45: Chart, ChartKitchen-Titel, Datenbeschriftungen, Kategorienachse, Farben, Skala & Referenzlinie, Kommentare, Leer-Zustand (Skizze: Anordnung vor 1.45, Kartennamen bis 1.59).](../doku-assets/pane/pane-overview.png)
 
 > Die folgenden Tabellen listen alle Einstellungen des Formatbereichs, gegliedert nach Karten und Gruppen. Seit 1.45 ist die Chart-Karte neu gruppiert (Chart-Typ · Vergleich & Abweichung · Daten & Zeit · Interaktion im Bericht · Darstellung · Small Multiples · Brücke · Tabelle · KPI-Karten) — eine reine Anzeige-Umsortierung, Namen und Wirkung der Einstellungen sind unverändert. Die Karte „Chart“ bündelt die meisten Einstellungen; viele wirken nur in bestimmten Modi (z. B. die Gruppen „Tabelle“, „Small Multiples“, „Brücke“, „KPI-Karten“).
+
+> **Namen seit 1.60:** Formatbereich und Oberfläche nennen IBCS nicht mehr als Bezeichnung. Die Karte „IBCS-Titel“ heißt „ChartKitchen-Titel“ (Schalter „Titel anzeigen“), „IBCS-Farben“ heißt „Farben“, „IBCS-Chart-Vorlage“ heißt „Chart-Vorlage“, die Chart-Typen „Tabelle (IBCS)“ und „GuV-Statement (IBCS)“ heißen „Tabelle“ und „GuV-Statement“. Start-Hub, Tour und Feld-Intro sprechen von „Chart-Vorlagen“ und „Szenario-Notation“. Property- und Objektnamen bleiben (`ibcsTitle`, `colors`, `chart.template`), bestehende Berichte laden unverändert. Die Skizzen des Formatbereichs zeigen noch die alten Namen.
 
 ### Chart
 
@@ -871,17 +975,18 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 
 | Einstellung | Beschreibung | Optionen / Standard |
 | --- | --- | --- |
-| IBCS-Chart-Vorlage | Seit 1.49, erste Position der Chart-Karte (Gruppe Chart-Typ): Startpunkt nach den IBCS-Chart-Templates — setzt Chart-Typ, Vergleichsbasis, Abweichungs-Panels und die passenden Schalter in einem Schritt, danach ist jede Einstellung frei änderbar. C01/C02 stapeln über das Feld „Stack-Serie“, C10 braucht zusätzlich „Blasengröße“, C13 behält den Chart-Typ und braucht „Small Multiples“. C14 bis C16 sind Balkentabellen gegen Plan (sortiert nach ΔPL, ΔPL % bzw. AC), C17 die waagerechte Kategorie-Brücke, C18 der Abweichungs-Scatter, C19 Säulen gegen Plan mit Jahressäule, C20 Bestand und Fluss über die Zeit, C07 die gestapelte Fläche über die Zeit mit Summenlinie, C21 die kumulierte Linie mit R12 und Monatssäulen, C22 die Serienlinien mit Index, C23 der Scatter-Zeitpfad (07D, 07E), C24 die Blasen mit Anteil als Kreissegment und Gesamtblase (10E, 10G), C25 der Marimekko (02F). Nicht enthalten: C11. | Optionen: Aus (keine Vorlage) \| C01 · Gestapelte Säulen (Serie) \| C02 · Gestapelte Balken (Serie) \| C03 · Säulen + Varianzen (PY) \| C04 · Balken + Varianzen (PL) \| C05 · Integrierte Brücke (Zeit) \| C06 · Kategorie-Brücke vertikal \| C07 · Gestapelte Fläche (08A) \| C08 · Linie (lange Zeitreihe) \| C09 · Scatter \| C10 · Bubble (Scatter + Größe) \| C12 · Waterfall / Brücke \| C13 · Small Multiples \| C14 · Balkentabelle nach ΔPL (04A) \| C15 · Balkentabelle nach ΔPL % (04B) \| C16 · Balkentabelle nach AC (04C) \| C17 · Kategorie-Brücke waagerecht (06E) \| C18 · Abweichungs-Scatter ΔPY % × ΔPL % (10F) \| C19 · Säulen gegen Plan + Jahressäule (03B) \| C20 · Bestand und Fluss (08E bis 08H) \| C21 · Kumulierte Linie mit R12 und Monatssäulen (07C) \| C22 · Serienlinien mit Index (07A) \| C23 · Scatter-Zeitpfad (07D, 07E) \| C24 · Blasen mit Anteil (10E, 10G) \| C25 · Marimekko (02F) · Standard „Aus (keine Vorlage)“ |
-| Chart-Typ | Der Diagramm-Modus — hieß bis 1.45 „Ausrichtung“ und steht seitdem ganz oben in der ersten Karte des Formatbereichs. | Optionen: Columns (Zeit) \| Bars (Struktur) \| Line (Zeit, viele Punkte) \| Waterfall / Brücke \| Integrierte Brücke (Zeit) \| Kategorie-Brücke (Struktur) \| Tabelle (IBCS) \| Pareto (Struktur) \| Dumbbell (Struktur) \| Slope · Vorher/Nachher \| KPI-Karten (Kacheln) \| GuV-Statement (IBCS) \| Scatter / Bubble (Korrelation) \| Bestand & Fluss (Zeit), seit 1.55 · Standard „Columns (Zeit)“ |
+| Chart-Vorlage | Seit 1.49, erste Position der Chart-Karte (Gruppe Chart-Typ): Startpunkt nach den IBCS-Chart-Templates — setzt Chart-Typ, Vergleichsbasis, Abweichungs-Panels und die passenden Schalter in einem Schritt, danach ist jede Einstellung frei änderbar. C01/C02 stapeln über das Feld „Stack-Serie“, C10 braucht zusätzlich „Blasengröße“, C13 behält den Chart-Typ und braucht „Small Multiples“. C14 bis C16 sind Balkentabellen gegen Plan (sortiert nach ΔPL, ΔPL % bzw. AC), C17 die waagerechte Kategorie-Brücke, C18 der Abweichungs-Scatter, C19 Säulen gegen Plan mit Jahressäule, C20 Bestand und Fluss über die Zeit, C07 die gestapelte Fläche über die Zeit mit Summenlinie, C21 die kumulierte Linie mit R12 und Monatssäulen, C22 die Serienlinien mit Index, C23 der Scatter-Zeitpfad (07D, 07E), C24 die Blasen mit Anteil als Kreissegment und Gesamtblase (10E, 10G), C25 der Marimekko (02F). Nicht enthalten: C11. | Optionen: Aus (keine Vorlage) \| C01 · Gestapelte Säulen (Serie) \| C02 · Gestapelte Balken (Serie) \| C03 · Säulen + Varianzen (PY) \| C04 · Balken + Varianzen (PL) \| C05 · Integrierte Brücke (Zeit) \| C06 · Kategorie-Brücke vertikal \| C07 · Gestapelte Fläche (08A) \| C08 · Linie (lange Zeitreihe) \| C09 · Scatter \| C10 · Bubble (Scatter + Größe) \| C12 · Waterfall / Brücke \| C13 · Small Multiples \| C14 · Balkentabelle nach ΔPL (04A) \| C15 · Balkentabelle nach ΔPL % (04B) \| C16 · Balkentabelle nach AC (04C) \| C17 · Kategorie-Brücke waagerecht (06E) \| C18 · Abweichungs-Scatter ΔPY % × ΔPL % (10F) \| C19 · Säulen gegen Plan + Jahressäule (03B) \| C20 · Bestand und Fluss (08E bis 08H) \| C21 · Kumulierte Linie mit R12 und Monatssäulen (07C) \| C22 · Serienlinien mit Index (07A) \| C23 · Scatter-Zeitpfad (07D, 07E) \| C24 · Blasen mit Anteil (10E, 10G) \| C25 · Marimekko (02F) · Standard „Aus (keine Vorlage)“ |
+| Chart-Typ | Der Diagramm-Modus — hieß bis 1.45 „Ausrichtung“ und steht seitdem ganz oben in der ersten Karte des Formatbereichs. | Optionen: Columns (Zeit) \| Bars (Struktur) \| Line (Zeit, viele Punkte) \| Waterfall / Brücke \| Integrierte Brücke (Zeit) \| Kategorie-Brücke (Struktur) \| Tabelle \| Pareto (Struktur) \| Dumbbell (Struktur) \| Slope · Vorher/Nachher \| KPI-Karten (Kacheln) \| GuV-Statement \| Scatter / Bubble (Korrelation) \| Bestand & Fluss (Zeit), seit 1.55 · Standard „Columns (Zeit)“ |
 | Smart-Start-Vorschläge | Zeigt einen dezenten Vorschlags-Chip oben links im Chart, wenn die gebundenen Felder eindeutig auf einen passenderen Modus hindeuten (z. B. Datum + AC + PL → Säulen mit ΔPL). Nur im Bearbeitungsmodus sichtbar, nie in der Leseansicht oder in Exporten. | An / Aus · Standard An |
 | Abweichungsbasis | Basis für die Abweichungs-Panels. Auto: PL wenn vorhanden, sonst PY. | Optionen: Auto \| Vorjahr (PY) \| Plan (PL) \| FC Vormonat (Revision) · Standard „Auto“ |
 | Absolute Abweichung (ΔAC) | — | An / Aus · Standard An |
 | Relative Abweichung (ΔAC %) | — | An / Aus · Standard An |
 | Doppelte Abweichung (PL + PY) | Zeigt zusätzlich die Abweichungs-Panels zur zweiten Basis — ΔPL und ΔPY gleichzeitig (benötigt PY und PL). | An / Aus · Standard Aus |
-| PY als Dreieck (bei AC + PY + PL) | IBCS-Notation bei drei Szenarien: Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (▶) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule — weniger überladen. Aus = PY wieder als graue Säule. In der Integrierten Brücke (C05) erscheint das Dreieck seit 1.52 nur beim dritten Szenario; bei AC&FC + PY ist PY eine graue, versetzte Säule. | An / Aus · Standard An |
+| PY als Dreieck (bei AC + PY + PL) | Notation nach IBCS bei drei Szenarien: Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (▶) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule — weniger überladen. Aus = PY wieder als graue Säule. In der Integrierten Brücke (C05) erscheint das Dreieck seit 1.52 nur beim dritten Szenario; bei AC&FC + PY ist PY eine graue, versetzte Säule. | An / Aus · Standard An |
 | Summen-Kopfzeile (Σ) | Zeigt Summe und Gesamtabweichung als Kopfzeile. | An / Aus · Standard An |
 | Jahressäule (eigene Skala) | Seit 1.54 (Property `chart.yearColumn`), nur Säulen: rechts neben den Monaten eine Σ-Säule (AC + FC gegen PY bzw. PL) mit eigener Skala. Ein blaues Skalenband beim selben Wert in Monaten und Jahressäule zeigt den Unterschied der Skalen; ΔBasis und ΔBasis % der Jahressumme stehen in den Abweichungs-Panels. Ersetzt die Σ-Kopfzeile. Nicht bei kumulierter Sicht, Wasserfall-Brücke oder Stapel. | An / Aus · Standard Aus |
 | Beschriftung der Jahressäule | Seit 1.54 (`chart.yearColumnLabel`): Text unter der Jahressäule, z. B. „2025“. Leer = „Σ“. | Freitext · Standard leer |
+| Kommentar zur Jahressäule | Seit 1.60 (`chart.yearComment`), mit Jahressäule: nummerierter Marker am Jahres-Δ (Nummer nach den Monaten) und Fußnote im Kommentar-Panel. Gilt für jede Jahressäule; ein im Kommentarmodus an der Jahressäule erfasster Text kommt dazu. Leer = kein Kommentar. Siehe [Linie, Scatter-Zeitpfad und Jahressäule](#lines160). | Freitext · Standard leer |
 | Trennlinie alle N Kategorien | Zeichnet eine dünne Trennlinie nach jeweils N Kategorien, quer durch alle Panels — für Struktur-Vergleiche mit natürlichen Untergruppen (z. B. Regionen). 0 = aus. | 0–50 · Standard 0 |
 
 #### Analyse
@@ -916,6 +1021,8 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 | Anteils-Klammer (erste Zeilen) | Seit 1.55 (`chart.stackShareBracket`), nur gestapelte Balken: eine Klammer um die ersten N Zeilen mit ihrem Anteil an der Gesamtsumme, z. B. „38 %“ links der Namen (IBCS-Blatt 02C). Bezug ist die erste Serie, wenn nach ihr sortiert wird, sonst die Stapelsumme. Rest- und Σ-Zeile zählen nie dazu; nicht bei 100 %. | 0 bis 20 · Standard 0 (aus) |
 | Stapel-Blöcke | Seit 1.56 (`chart.stackBlocks`), nur gestapelte Balken mit Kategorie-Hierarchie: die erste Ebene (z. B. Region) bildet Blöcke, die Zeilen zeigen nur die unteren Ebenen. Abstand: halbe Zeile zwischen den Blöcken. Zwischensumme: je Block eine fette Summenzeile mit der Summe je Serie und der Blocksumme, bei 100 % ein Balken mit dem Blockmix (nach IBCS-Blatt 02A). Sortierung und Top N wirken je Block (Top N zählt je Block), mit Sortierung folgen die Blöcke der Blocksumme. Zwei Felder in „Kategorie“, die Ebenen klappt das Visual selbst auf. | Optionen: Aus \| Abstand zwischen Blöcken \| Zwischensumme je Block \| Zwischensummen außer letztem Block · Standard Aus |
 | Blockanteil | Seit 1.56 (`chart.stackBlockShare`), nur mit Zwischensummen: der Anteil des Blocks an der Gesamtsumme in einer Ellipse hinter der Blocksumme, „100 %“ an der Σ-Zeile und über hervorgehobenen Zeilen deren Anteil. | An / Aus · Standard Aus |
+| Marken hervorgehobener Zeilen | Seit 1.60 (`chart.stackHighlightMarks`), gestapelte Balken: was an hervorgehobenen Zeilen steht. Automatisch: Pfeil auf das Balkenende nur mit Blöcken und Stil Ellipse, Anteil nur mit Blockanteil (wie bis 1.59). Pfeil: auch ohne Blöcke. Pfeil und Anteil: zusätzlich der Anteil der Zeile an der Gesamtsumme in einer Ellipse. Keine: weder Pfeil noch Anteil. Eine Segment-Adresse (Kategorie@Serie) setzt den Pfeil an das Ende des Segments. Vorlage C02: Pfeil und Anteil. Siehe [Stapel](#stack160). | Optionen: Automatisch \| Pfeil \| Pfeil und Anteil \| Keine · Standard „Automatisch“ |
+| Rest-Zeilen beim Sortieren | Seit 1.60 (`chart.restRowSort`), nur bei sortiertem Stapel: benannte Rest-Zeilen wie „Sonstige“ am Ende oder auf ihrem Rang; die aus Top N gebildete Rest-Zeile bleibt unten. Vorlage C02: auf ihrem Rang. | Optionen: Am Ende \| Auf ihrem Rang · Standard „Am Ende“ |
 | Zeilendicke | Seit 1.57 (`chart.stackThickness`), nur Balken mit 100 %: gleiche Zeilenhöhe oder Dicke nach Zeilensumme (Marimekko, Blatt 02F) mit Werten in den Segmenten und Summen als Zahlenspalte. | Gleich / Nach Zeilensumme (Marimekko) · Standard Gleich |
 | Anteilsspalte | Seit 1.57 (`chart.stackShareColumn`), nur Balken mit 100 % und Σ: Spalte „Anteil“ mit dem Anteil jeder Zeile an der Gesamtsumme, „100 %“ an der Σ-Zeile, Blockanteil an der Zwischensumme. | An / Aus · Standard Aus |
 | Stapel-Form | Seit 1.56 (`chart.stackShape`), nur Säulen mit Feld „Stack-Serie“: als Säulen oder als gestapelte Fläche über die Zeit mit Summenlinie, Punkten je Periode und Seriennamen am Ende (IBCS-Blatt 08A). | Optionen: Säulen \| Fläche · Standard Säulen |
@@ -963,17 +1070,21 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 | --- | --- | --- |
 | Gesamt-Kachel (Σ) | Stellt eine „Σ Gesamt"-Kachel voran — Summe über alle Gruppen, auf derselben Skala (IBCS). | An / Aus · Standard Aus |
 | Top N Kacheln | Zeigt nur die N größten Gruppen (nach Summe AC) als Kacheln — die übrigen werden zu einer „Rest"-Kachel aggregiert. 0 = alle. | 0–24 · Standard 0 |
+| Reihenfolge der Top-N-Kacheln | Seit 1.60 (`chart.multiplesOrder`), mit Top N Kacheln: nach Größe oder wie in den Daten; die Rest-Kachel folgt, eine große Kachel bleibt an ihrer Stelle (Blatt 13B). | Optionen: Nach Größe \| Wie in den Daten · Standard „Nach Größe“ |
 | Spalten | Seit 1.57: feste Spaltenzahl des Kachelrasters, z. B. 6 für 24 Kacheln in 4 Zeilen wie auf dem IBCS-Blatt 10G. 0 = automatisch (bisheriges Verhalten). Begrenzt auf 1 bis zur Zahl der Kacheln. Wären die Kacheln schmaler als 110 px (kleineres Visual, Fokusmodus aus, Dashboard), zeigt das Visual weniger Spalten und im Bearbeitungsmodus einen Hinweis. Gilt in allen Kachel-Modi (auch Streu- und Blasendiagramm, Bezugs-, Rest- und Zoom-Kachel); neben „Erste Kachel groß“ für das Raster rechts davon, wenige Spalten stauchen dort die Höhe der kleinen Kacheln. Mit einer großen Kachel (Gruppenname) zählt diese wie zwei Plätze: Säulen und Linie zeigen höchstens so viele Spalten, dass zwei Zeilen gefüllt sind, Balken höchstens eine Zeile und mindestens 2 Spalten (eine 1 wird zu 2). Alle Kacheln behalten dieselbe Skala. | 0–24 · Standard 0 |
+| Achsen der Kacheln | Seit 1.60 (`chart.multiplesSharedAxes`), nur Scatter mit Small Multiples: Achsenbeschriftung je Kachel oder gemeinsam je Zeile und Spalte (Y-Werte nur in der ersten Spalte, X-Werte nur in der untersten Kachel jeder Spalte, Achsentitel einmal). Alle Kacheln behalten dieselbe Plotgröße und denselben Maßstab. Vorlagen C18 und C24: gemeinsam. Siehe [Small Multiples (seit 1.60)](#multiples160). | Optionen: Je Kachel \| Gemeinsam je Zeile und Spalte · Standard „Je Kachel“ |
 | Erste Kachel groß | Gibt der ersten Kachel (z. B. „Σ Gesamt" oder der größten Gruppe) mehr Platz — alle Kacheln behalten dieselbe Skala (IBCS CT 13). | An / Aus · Standard Aus |
 | Große Kachel (Gruppenname) | Seit 1.57: Name der Gruppe, die groß gezeigt wird (Groß- und Kleinschreibung egal, auch der Titel der Bezugs- oder Rest-Kachel), unabhängig von „Erste Kachel groß“; mit einem gefundenen Namen wirkt dieser Schalter nicht. Die Kachel bleibt an ihrem Platz und reicht bei Säulen und Linie über zwei Zeilen, bei Balken über zwei Spalten (dort ist die Werteachse waagrecht, die doppelte Breite gibt ihr die Länge). Die übrigen Kacheln füllen die freien Plätze, eine Bezugskachel „zuletzt“ steht unten rechts (nach IBCS-Blatt 13B: Berlin oben rechts über zwei Zeilen, Durchschnitt unten rechts). Das Raster nimmt unter den Spaltenzahlen mit mindestens 220 px breiten Kacheln die mit den wenigsten leeren Plätzen (sechs Gruppen: 4 × 2 statt 3 × 3). Große und kleine Kacheln zeichnen dieselben Pixel je Einheit, in den Werten und in allen Abweichungs-Panels: die große Kachel skaliert auf ihre eigenen Werte und Abweichungen, die kleinen auf die übrigen, und die Seite mit mehr Platz je Einheit bekommt eine längere Achse, bis beide gleich sind. Ein Ausreißer wie Berlin staucht so die kleinen Kacheln nicht mehr, auch nicht über sein Δ-Panel. Ein vergrößertes Δ-Panel (Faktor „×2“) gilt dann für alle Kacheln gleich. Lässt sich der Maßstab nicht angleichen, bleibt das bisherige Raster. Die Nulllinie der großen Kachel liegt, wo ihre Werte es zulassen, auf der Nulllinie der Zeile bzw. Spalte daneben (Blätter 13C und 13D). Mit „Nur Abweichungs-Panel“ gilt eine Δ-Skala für große und kleine Kacheln (13C und 13D mit doppelt hoher Berlin-Kachel); ist die Bezugskachel selbst groß, misst sie die Δ-Skala an einer Kachel des Rasters. Der Zoom zeigt eine Kachel auf ihrer eigenen Achse, der Faktor neben dem Namen bezieht sich auf ihre Größe im Raster. Zu beachten: Ist die große Kachel hoch genug für Abweichungs-Panels, die kleinen aber nicht, zeigen die kleinen die kompakte Ansicht (Δ als Beschriftung). Mit „Überlauf kappen“ endet auch die große Kachel an der festen Obergrenze und nutzt dann nur einen Teil ihrer Höhe. Nur Säulen, Balken und Linie ohne Stapel, Serienlinien und Wasserfall-Stil; sonst und bei unbekanntem Namen bleibt alles wie bisher. | Freitext · leer = aus |
 | Brücken: gleiche Skala für alle Kacheln | Skaliert auch die Brücken-Modi (Integrierte Brücke, Kategorie-Brücke) über alle Kacheln identisch (IBCS). Standard: aus — jede Brücken-Kachel skaliert für sich. Säulen, Balken und Wasserfall teilen sich die Skala immer. | An / Aus · Standard Aus |
 | Bezugs- und Rest-Kachel | Was die Bezugskachel (Σ) und die Rest-Kachel von „Top N Kacheln“ zeigen (seit 1.55): die Summe der Gruppen oder ihren Durchschnitt. Der Durchschnitt teilt je Kategorie durch die Zahl der Kacheln mit Wert (ein fehlender Zeitraum zählt nicht als 0) und rechnet immer über alle Gruppen, nie aus der Rest-Kachel. Bei Balken (Strukturachse) zählt eine Kachel ohne die Kategorie als 0, bei Stapeln ein fehlendes Segment, solange die Kachel die Kategorie hat; der Ø-Stapel ist so der Durchschnitt der Stapelsummen. Mit YTD/QTD/R12 ist die Kachel der Durchschnitt der kumulierten Gruppen. Ein „Σ“ im Kopf der Ø-Kachel (Summen-Kopfzeile, Jahressäule) summiert die gezeigten Durchschnittswerte. AC, FC und reine Planwerte werden je Periode gemeinsam gemittelt; Ø-ΔPY nutzt nur Kacheln mit Wert und Vorjahr. So bleibt die Bezugskachel im Wertebereich der Kacheln und staucht die gemeinsame Skala nicht (nach IBCS-Blatt 13A). Bei Quoten ist es ein ungewichteter Mittelwert. | Summe / Durchschnitt · Standard Summe |
+| Rest-Kachel | Seit 1.60 (`chart.multiplesRestAgg`), mit Top N Kacheln: was die Rest-Kachel zeigt, wie die Bezugskachel (Einstellung darüber), die Summe oder den Durchschnitt der übrigen Gruppen. So zeigt etwa die Ø-Kachel den Durchschnitt und die Rest-Kachel die Summe (Blatt 13A). | Optionen: Wie die Bezugskachel \| Summe \| Durchschnitt · Standard „Wie die Bezugskachel“ |
 | Position der Bezugskachel | Erste Kachel oder letzte Kachel, unten rechts wie auf Blatt 13A (seit 1.55). Zuletzt bleibt die Kachel auch bei mehr als 24 Kacheln sichtbar. | Erste / Letzte Kachel · Standard Erste |
 | Bezugskachel hinterlegen | Hinterlegt die Bezugskachel grau (seit 1.55), im Hochkontrast ein Rahmen statt der Fläche. | An / Aus · Standard Aus |
 | Titel der Bezugskachel | Eigener Titel, {n} = Zahl der Gruppen, z. B. „Durchschnitt {n} Standorte“ (seit 1.55). | Text · leer = „Σ Gesamt“ bzw. „Ø Durchschnitt (n)“ |
 | Titel der Rest-Kachel | Eigener Titel der Rest-Kachel, {n} = Zahl der zusammengefassten Gruppen, z. B. „{n} weitere kleine Standorte“ (seit 1.55). | Text · leer = „Rest (n)“ |
 | Abweichungsbasis der Kacheln | Seit 1.55: „Durchschnitt aller Kacheln (Ø)“ vergleicht jede Kachel je Kategorie mit dem Durchschnitt aller Gruppen, ohne Hilfs-Measure (Panels „ΔØ“, „ΔØ %“). Reine Planjahre vergleichen den Plan mit dem Durchschnitt der Pläne und stehen in Plan-Notation (umrandet, Pin hohl). Die Bezugskachel zeigt keine Abweichung (ihre Δ-Panels bleiben als Platz ohne Titel und Achse), die doppelte Abweichung ist aus. Top N je Kachel und „Nur Auffälliges“ arbeiten mit ΔØ: Der Ø kommt aus allen Kategorien, eine Sammelzeile vergleicht mit der Summe der Ø ihrer Mitglieder. Die Summen-Kopfzeile nennt ΔØ nur über Ist und Forecast. Bei Balken zählt eine Kachel ohne die Kategorie als 0. Nur Säulen, Balken und Linie ohne Stapel und Brücke, bei Stapeln und Brücke ist die Option ausgeblendet (nach IBCS-Blatt 13C; die Ansicht nur mit dem Abweichungs-Panel steht in der nächsten Zeile). | Szenario (PY / PL) / Durchschnitt aller Kacheln (Ø) · Standard Szenario |
 | Nur Abweichungs-Panel | Seit 1.56: Jede Gruppen-Kachel zeigt nur ihr Abweichungs-Panel, mit absoluter Abweichung die ΔØ-Balken (IBCS-Blatt 13C), mit relativer Abweichung die ΔØ %-Pins (Blatt 13D), alle auf einer gemeinsamen Δ-Skala. Kategorie- und Szenario-Kürzel stehen unten, helle Hilfslinien führen von jeder Marke zur Kategoriezeile, Planjahre bleiben umrandet bzw. mit hohlem Pin-Kopf. Die Bezugskachel (Σ bzw. Ø) behält ihre Säulen bzw. Balken, im selben px-Wert je Einheit wie die ΔØ-Balken, wenn ihre Werte hineinpassen, sonst mit rundem Faktor im Titel (z. B. „AC · PL ×0,5“); nur mit Δ % skaliert sie für sich, ein festes Maximum der Werteachse gilt auch in ihr. Δ % steht ganzzahlig wie auf Blatt 13D. Im Hochkontrast tragen Plan-Δ einen gestrichelten Rand (Balken) bzw. Stiel (Pins), günstige bleiben gefüllt. Wirkt auch mit der Szenario-Basis (ΔPY, ΔPL). Kommentar-Marken, Hervorhebungsband, Differenzmarker, Jahressäule, „Erste Kachel groß“ und doppelte Abweichung entfallen in dieser Ansicht, die Hervorhebung als Ellipse bleibt; eine benannte große Kachel (seit 1.57) bleibt auf derselben Δ-Skala. Kacheln unter 110 px Höhe (Balken: 240 px Breite) zeigen samt Bezugskachel die normale Ansicht mit Kommentaren, Band und Markern, nur die Heldenkachel bleibt aus. Nur Säulen und Balken ohne Stapel und ohne Wasserfall-Stil, nur mit Small Multiples. | Ein / Aus · Standard Aus |
+| Kennung der Abweichung | Seit 1.60 (`chart.varianceTagAt`, im Formatbereich in der Gruppe Darstellung), Säulen und Linie mit Abweichungs-Panel: die Kennung wie „ΔØ“ oder „ΔPL“ als Paneltitel oder rechts an der Nulllinie (Blätter 13C, 13D). Der Δ-Maßstab bleibt gleich. Vorlage C13: an der Nulllinie. | Optionen: Paneltitel \| An der Nulllinie · Standard „Paneltitel“ |
 
 #### Brücke
 
@@ -1063,17 +1174,20 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 | Periodenlabels | `chart.scatterPathLabels`, nur mit Zeitpfad: Start und Ende jeder Einheit immer, die übrigen nach Platz (Auto) oder alle; Jahre als „'17“. | Auto (wo Platz ist) \| Start und Ende \| Alle Perioden \| Aus · Standard Auto |
 | Pfeil am Pfadende | `chart.scatterPathArrow`, nur mit Zeitpfad: Pfeilspitze am letzten Segment jeder Einheit. | An / Aus · Standard Aus |
 | Start-Ende-Abweichungen | `chart.scatterPathDelta`, nur mit Zeitpfad: für hervorgehobene Einheiten Hilfslinien zu den Achsen, Δ X unter der X-Achse, Δ Y rechts neben dem Plot in Gut- bzw. Schlecht-Farbe. | An / Aus · Standard Aus |
+| Farbe von Δ X | Seit 1.60 (`chart.scatterPathDeltaXColor`), mit Zeitpfad und Start-Ende-Abweichungen: Pfeil, Spitze und Zahl Δ X neutral oder in der Hervorhebungsfarbe (Blatt 07D). Vorlage C23: Hervorhebungsfarbe. | Optionen: Neutral (Tinte) \| Hervorhebungsfarbe · Standard „Neutral (Tinte)“ |
 | Blasenanteil als | `chart.scatterShareAs`, nur mit Feld „Blasenanteil“: Wert = Teil in der Einheit der Blasengröße (Anteil = Teil ÷ Größe), Quote = Anteil 0 bis 1; gezeichnet als Kreissegment ab 12 Uhr. | Wert (Teil der Blasengröße) \| Quote (0 bis 1) · Standard Wert |
-| Gesamtblase | `chart.scatterTotalBubble`, nur mit Blasengröße: je Kachel ab zwei Blasen eine Blase mit Fläche = Summe, Lage = größengewichtetes Mittel, Segment = Summe der Teile; hinter allen Blasen, Summe und Teil darüber, wächst über den Radius der größten Einzelblase hinaus, nicht auswählbar; nicht im Play-Modus und nicht auf dem Zeitpfad. | An / Aus · Standard Aus |
+| Gesamtblase | `chart.scatterTotalBubble`, nur mit Blasengröße: je Kachel ab zwei Blasen eine Blase mit Fläche = Summe, Lage = größengewichtetes Mittel, Segment = Summe der Teile; hinter allen Blasen, Summe und Teil darüber, wächst über den Radius der größten Einzelblase hinaus, nicht auswählbar; nicht im Play-Modus und nicht auf dem Zeitpfad. Seit 1.60 wahlweise vor den Blasen (Ebene der Gesamtblase). | An / Aus · Standard Aus |
+| Ebene der Gesamtblase | Seit 1.60 (`chart.scatterTotalLayer`), mit Gesamtblase: hinter den Blasen oder davor, halbtransparent; davor nimmt nur der Umriss Klick und Tooltip an (Blatt 10E). Vorlage C24: davor. | Optionen: Hinter den Blasen \| Davor, halbtransparent · Standard „Hinter den Blasen“ |
 | Farbe der Gesamtblase | `chart.scatterTotalColor`, nur mit Gesamtblase: Umriss, Segment und Schrift (Blatt: Rot). | Farbe · Standard #404040 (dunkel #D9D9D9) |
 
-### IBCS-Titel
+### ChartKitchen-Titel
 
-![Schema: Formatbereich → IBCS-Titel: Titel-Anzeige, KPI-Name, Zeitraum, Botschafts-Zeile, automatische Botschaft, Fußzeile und Filter-Fußzeile.](../doku-assets/pane/pane-ibcs-titel.png)
+![Schema: Formatbereich → ChartKitchen-Titel: Titel-Anzeige, KPI-Name, Zeitraum, Botschafts-Zeile, automatische Botschaft, Fußzeile und Filter-Fußzeile. Skizze mit den Namen bis 1.59; die seit 1.60 neue Berichtseinheit fehlt im Bild, die Tabelle nennt sie.](../doku-assets/pane/pane-ibcs-titel.png)
 
 | Einstellung | Beschreibung | Optionen / Standard |
 | --- | --- | --- |
-| Beschriftungen anzeigen | — | An / Aus · Standard An |
+| Titel anzeigen | — | An / Aus · Standard An |
+| Berichtseinheit (Zeile darüber) | Seit 1.60 (`ibcsTitle.unitLine`): Zeile über dem KPI-Namen, wer berichtet, z. B. Unternehmen, Segment oder Konsolidierungskreis. Leer = keine Zeile. | Freitext · Standard leer |
 | KPI-Name (leer = automatisch) | — | Freitext · z. B. Umsatz |
 | Zeitraum (leer = automatisch) | — | Freitext · z. B. 2026 |
 | Botschafts-Zeile | — | Freitext · Kernbotschaft der Grafik (IBCS: SAY) |
@@ -1092,10 +1206,12 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 | Größen-Preset | Skaliert alle Schriften im Visual auf einmal: HD ×1 (Standard) · Full HD ×1,5 (empfohlen für 1080p-Berichte) · UHD ×2. Im Start-Hub steht dieselbe Einstellung als Leiste HD · Full HD · UHD. | Optionen: HD (Dashboard-Kachel) \| Full HD (1080p) \| UHD (4K / Beamer) · Standard „HD (Dashboard-Kachel)“ |
 | Alle Beschriftungen skalieren % | Vergrößert bzw. verkleinert ALLE Beschriftungen zusätzlich zum Preset um einen freien Faktor (50–300 %). 100 = neutral. Preset × Faktor ergibt die effektive Schriftgröße. | 50–300 · Standard 100 |
 | Textgröße | — | 6–24 · Standard 10 |
-| Dezimalstellen | Gilt unverändert für Tabelle und GuV-Statement. In Grafiken hat jede Zahl seit 1.52.1 höchstens drei Ziffern: ab 10 der Anzeige-Einheit höchstens eine Nachkommastelle, ab 100 keine. | 0–3 · Standard 1 |
+| Dezimalstellen wie Format | Seit 1.60 (`labels.decimalsFromFormat`): Die Beschriftungen zeigen die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals, ohne die Regel „höchstens drei Ziffern“; Abweichungen mit denselben Stellen. Gilt nur, solange das Visual nicht selbst in Tsd. oder Mio. skaliert; Prozent- und Promilleformate behalten die Regel des Visuals; `#` ist eine wahlweise Stelle. „Dezimalstellen“ wird ausgeblendet, wenn die Option an ist, die Anzeigeeinheit „Keine“ ist und das Format Stellen nennt. Formate mit skalierenden Kommas (`#,##0.0,`) nehmen ihre Stellen immer aus dem Format, siehe [Formatstring](#formatcommas). | An / Aus · Standard Aus |
+| Dezimalstellen | Gilt unverändert für Tabelle und GuV-Statement. In Grafiken hat jede Zahl seit 1.52.1 höchstens drei Ziffern: ab 10 der Anzeige-Einheit höchstens eine Nachkommastelle, ab 100 keine. Seit 1.60 ausgeblendet, wenn „Dezimalstellen wie Format“ an ist, die Anzeigeeinheit „Keine“ ist und das Format Stellen nennt. | 0–3 · Standard 1 |
 | Einheiten | — | Optionen: Auto \| Keine \| Tausend (k) \| Millionen (M) \| Milliarden (B) · Standard „Auto“ |
 | Finance-Format (Klammern) | Finanzkonvention für Zahlen: negative Werte in Klammern statt Minuszeichen — (1.234) — und Null als „–". Gilt für Wert- und Δ-Beschriftungen inkl. Δ %. | An / Aus · Standard Aus |
 | Gerundete Null | Seit 1.58 (`labels.roundedZero`): Eine Abweichung, die nicht null ist, aber auf null rundet, behält ihr Vorzeichen („+0,0“, die Richtung bleibt neben Pin oder Balken lesbar) oder steht ohne Vorzeichen wie in den Referenzblättern („0,0“). Gilt für Δ, Δ % und Pp. Exakte Nullen tragen nie ein Vorzeichen. Alle Vorlagen setzen „Ohne Vorzeichen“; KPI-Karten drucken eine gerundete Null immer ohne Vorzeichen. | Optionen: Vorzeichen behalten (+0,0) \| Ohne Vorzeichen (0,0) · Standard „Vorzeichen behalten (+0,0)“ |
+| Rest-Zeilen kursiv | Seit 1.60 (`labels.restItalic`), gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. „Name und Zahlen“: Name, Segmentwerte, Summe, Anteil und Zahl im Summen-Panel; „Nur Name“: wie bis 1.59. Die Vorlagen C02 und C25 setzen „Name und Zahlen“. | Optionen: Name und Zahlen \| Nur Name · Standard „Name und Zahlen“ |
 | Σ-treue Rundung der Beschriftungen | Rundet die Wertbeschriftungen nach dem Restwertverfahren so, dass sie exakt auf die Σ-Kopfzeile aufaddieren — keine Rundungsdifferenz-Nachfragen mehr. Aus = mathematisch exakte Einzelrundung, dafür erscheint bei Abweichung ein Rundungshinweis unter der Σ-Zeile. Seit 1.52.1 gilt mit der Option eine Präzision für Beschriftungen und Σ, gesetzt von der größten Zahl; ohne die Option vergleicht der Rundungshinweis die gedruckten Zahlen. | An / Aus · Standard Aus |
 | Einheit an jeder Beschriftung | Seit 1.52.1 (Property `labels.unitSuffix`): An = jede Beschriftung trägt Größenordnung und Einheit („18,5M“). Aus = nur die Zahl („18,5“), die Einheit steht einmal im Titel („Nettoumsatz in Mio. EUR“), wie es IBCS empfiehlt; KPI-Karten nehmen dann eine gemeinsame Einheit. Die Abkürzung bleibt „K“ wie in Power BI. | An / Aus · Standard An |
 
@@ -1107,9 +1223,9 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 | --- | --- | --- |
 | Textgröße | — | 6–24 · Standard 10 |
 
-### IBCS-Farben
+### Farben
 
-![Schema: Formatbereich → IBCS-Farben: Theme-Übernahme sowie die Szenario-Farben – Ist (AC) dunkelgrau, Vorjahr (PY) hellgrau, Plan (PL) als Umriss, gute Abweichung Teal, schlechte Abweichung Rot.](../doku-assets/pane/pane-ibcs-farben.png)
+![Schema: Formatbereich → Farben (Skizze mit dem Namen bis 1.59): Theme-Übernahme sowie die Szenario-Farben – Ist (AC) dunkelgrau, Vorjahr (PY) hellgrau, Plan (PL) als Umriss, gute Abweichung Teal, schlechte Abweichung Rot.](../doku-assets/pane/pane-ibcs-farben.png)
 
 | Einstellung | Beschreibung | Optionen / Standard |
 | --- | --- | --- |
@@ -1126,12 +1242,13 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 
 #### Skalen-Sync
 
-![Schema: Formatbereich → Skala & Referenzlinie: Untergruppe Skalen-Sync (Mindest-Maxima, Ausreißer kappen) und Untergruppe Referenzlinie (Wert & Beschriftung).](../doku-assets/pane/pane-skala.png)
+![Schema: Formatbereich → Skala & Referenzlinie: Untergruppe Skalen-Sync (Mindest-Maxima, Ausreißer kappen; das Höchst-Minimum seit 1.60 fehlt im Bild) und Untergruppe Referenzlinie (Wert & Beschriftung).](../doku-assets/pane/pane-skala.png)
 
 | Einstellung | Beschreibung | Optionen / Standard |
 | --- | --- | --- |
-| Skalen-Mindest-Maximum | Skaliert das Basis-Chart mindestens bis zu diesem Wert — für identische Skalen über mehrere Visuals (IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin. Wirkt seit 1.45 auch im Wasserfall. | ab 0 · Standard 0 |
-| Abweichungs-Mindest-Maximum | Wie oben, für die Abweichungs-Panels (symmetrisch ±). 0 = automatisch. Seit 1.45 teilen ΔPY- und ΔPL-Panel EINE Skala — der Wert wirkt auf beide. Seit 1.52 laufen die Δ-Panels im Maßstab der Basis; der Wert wirkt als Untergrenze der Δ-Spanne. | ab 0 · Standard 0 |
+| Skalen-Mindest-Maximum | Skaliert das Basis-Chart mindestens bis zu diesem Wert — für identische Skalen über mehrere Visuals (IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin. Wirkt seit 1.45 auch im Wasserfall. Seit 1.60 hat ein Measure in der Rolle „Skalen-Maximum (Measure)“ Vorrang vor dieser Zahl ([Gemeinsamer Maßstab](#scalesync)). | ab 0 · Standard 0 |
+| Skalen-Höchst-Minimum | Seit 1.60 (`scale.fixedMin`): Skaliert das Basis-Chart nach unten mindestens bis zu diesem negativen Wert, als Gegenstück zum Mindest-Maximum für gleiche Skalen mit negativen Werten. 0 = automatisch, kleinere Datenwerte erweitern die Skala weiterhin. Ohne Wirkung im Wasserfall mit Achsenschnitt, in integrierter Brücke, Kategorie-Brücke, GuV-Statement und Pareto. Siehe [Gemeinsamer Maßstab](#scalesync). | bis 0 · Standard 0 |
+| Abweichungs-Mindest-Maximum | Wie oben, für die Abweichungs-Panels (symmetrisch ±). 0 = automatisch. Seit 1.45 teilen ΔPY- und ΔPL-Panel EINE Skala — der Wert wirkt auf beide. Seit 1.52 laufen die Δ-Panels im Maßstab der Basis; der Wert wirkt als Untergrenze der Δ-Spanne. Seit 1.60 hat ein Measure in der Rolle „Abweichungs-Skalen-Maximum (Measure)“ Vorrang vor dieser Zahl. | ab 0 · Standard 0 |
 | Ausreißer am Maximum kappen | Macht das Skalen-Maximum hart: größere Werte werden gekappt und mit ⫽-Doppelstrich markiert (Label zeigt den echten Wert). Seit 1.45 trägt jedes gekappte Element den Marker (auch PY, PL, BM und Linien); eine Ziellinie über dem Cap dehnt die Achse nicht mehr. | An / Aus · Standard Aus |
 
 #### Scatter-Achsen
@@ -1176,7 +1293,8 @@ Seit 1.45 führt der Formatbereich nach Arbeitslogik: Die Chart-Karte steht an P
 
 | Einstellung | Beschreibung | Optionen / Standard |
 | --- | --- | --- |
-| Leer-Zustand im Bearbeitungsmodus | Was der Bericht-Autor sieht, solange keine Daten dargestellt werden: der Start-Hub (Checkliste „Loslegen“, Feature-Tour, IBCS-Vorlagen nach Zweck, Demo-Galerie, Feld-Intro mit allen Rollen; unten HD · Full HD · UHD und die Doku), nur die Demo-Galerie zur Chart-Typ-Wahl (Verhalten bis 1.49), das Feld-Intro oder die eigene Nachricht aus Titel/Text darunter. Seit 1.49, Start-Hub seit 1.50. Leser und Exporte sehen unabhängig davon die ruhige Landing-Karte. | Optionen: Start-Hub (Loslegen, Tour, Vorlagen, Demo, Felder) \| Demo-Galerie (Chart-Typ wählen) \| Feld-Intro (welches Feld wohin) \| Eigene Nachricht (Titel / Text unten) · Standard „Start-Hub (Loslegen, Tour, Vorlagen, Demo, Felder)“ |
+| Leer-Zustand im Bearbeitungsmodus | Was der Bericht-Autor sieht, solange keine Daten dargestellt werden: der Start-Hub (Checkliste „Loslegen“, Feature-Tour, Chart-Vorlagen nach Zweck, Demo-Galerie, Feld-Intro mit allen Rollen; unten HD · Full HD · UHD und die Doku), nur die Demo-Galerie zur Chart-Typ-Wahl (Verhalten bis 1.49), das Feld-Intro oder die eigene Nachricht aus Titel/Text darunter. Seit 1.49, Start-Hub seit 1.50. Leser und Exporte sehen unabhängig davon die ruhige Landing-Karte. | Optionen: Start-Hub (Loslegen, Tour, Vorlagen, Demo, Felder) \| Demo-Galerie (Chart-Typ wählen) \| Feld-Intro (welches Feld wohin) \| Eigene Nachricht (Titel / Text unten) · Standard „Start-Hub (Loslegen, Tour, Vorlagen, Demo, Felder)“ |
+| Doku-Knopf im Start-Hub | Seit 1.60 (`emptyState.showDocsButton`): Zeigt in der Leiste des Start-Hubs (auch über „☰ Start“) den Knopf „📖 Doku öffnen“, der diese Dokumentation im Browser öffnet. Aus = kein Knopf, das Visual öffnet keine Webseite. Leser sehen den Hub ohnehin nicht. | An / Aus · Standard An |
 | Eigener Titel | Ersetzt im Leer-Zustand (keine Felder gebunden oder Auswahl ohne Zeilen) die Überschrift „ChartKitchen byDatenWG“ — für Leser und Exporte auf der ruhigen Landing-Karte (seit 1.51.1), beim Bearbeiten im Modus „Eigene Nachricht“. Seit 1.44. | Freitext · leer = Standard |
 | Eigener Text | Eigener Text unter dem Titel — z. B. ein Hinweis, welche Felder zu binden sind oder warum die Auswahl leer ist. | Freitext · leer = Standard |
 
@@ -1216,7 +1334,7 @@ Für Kosten ist ein höherer Wert schlecht. Aktiviere Chart → „Invertieren�
 
 ### Der Filterkontext steht nicht in der Fußzeile.
 
-Report-Filter sind für Custom Visuals nicht per API sichtbar. Binde eine Text-Measure (z. B. via SELECTEDVALUE/CONCATENATEX) in die Rolle „Filter-Info“ und aktiviere die Filter-Fußzeile in der Karte „IBCS-Titel“.
+Report-Filter sind für Custom Visuals nicht per API sichtbar. Binde eine Text-Measure (z. B. via SELECTEDVALUE/CONCATENATEX) in die Rolle „Filter-Info“ und aktiviere die Filter-Fußzeile in der Karte „ChartKitchen-Titel“.
 
 ### Unter der Σ-Zeile erscheint ein Rundungshinweis.
 
@@ -1240,7 +1358,7 @@ Gewollt (seit 1.46): Die Visual-Wechselwirkung steht für ChartKitchen immer auf
 
 ### Auf dunklen Berichtsseiten ist die Schrift kaum lesbar.
 
-Stelle IBCS-Farben → „Erscheinungsbild“ auf „Auto“ (erkennt dunkle Themes an der Hintergrund-Luminanz) oder explizit auf „Dunkel“ — Tinte, Achsen, Flächen und seit 1.44 auch der Hover-Tooltip wechseln dann auf dunkle Darstellung mit heller Schrift.
+Stelle Farben → „Erscheinungsbild“ auf „Auto“ (erkennt dunkle Themes an der Hintergrund-Luminanz) oder explizit auf „Dunkel“ — Tinte, Achsen, Flächen und seit 1.44 auch der Hover-Tooltip wechseln dann auf dunkle Darstellung mit heller Schrift.
 
 ### Statt der Modus-Galerie erscheint ein Start-Hub mit großen Knöpfen.
 
@@ -1250,15 +1368,23 @@ Seit 1.50 der Standard für Autoren (Kapitel 03). Die bisherige Galerie steckt h
 
 Das Visual lädt seit 1.49 mehr als 1.000 Kategoriezeilen nach. Der Hinweis auf unvollständige Daten erscheint, wenn Power BI keine weiteren Segmente liefert oder die Grenze von 30.000 Zeilen greift — dann die Kategorie verdichten oder die Seite filtern.
 
+### Unten rechts steht „5.000 von N Kategorien gezeichnet“ oder „Letzte 5.000 von N Perioden gezeichnet“.
+
+Seit 1.60 zeichnen Säulen, Balken, Linie, Stapel, KPI-Karten und die anderen zeichnenden Modi höchstens 5.000 Kategorien ([Kapitel 07](#drawcap)). Sollen alle sichtbar sein, die Kategorie verdichten (Woche statt Tag), die Seite filtern oder die Tabelle nutzen, die bis 30.000 Zeilen zeigt.
+
+### Seit dem Update zeigt ein Measure „81,5“ statt „82“.
+
+Das Format des Measures enthält skalierende Kommas, etwa `#,##0.0,`. Seit 1.60 liest ChartKitchen sie wie Power BI: Teiler 1.000 je Komma, Nachkommastellen aus dem Format ([Kapitel 07](#formatcommas)). Bis 1.59 rundete das Visual in diesem Fall falsch.
+
 ### Ein Knopf im Chart ist grau und reagiert nicht.
 
 Er ist gesperrt, weil er im aktuellen Zustand nichts bewirken würde; der Tooltip nennt den Grund (Kapitel 07, „Gesperrte statt stummer Chips“).
 
 ### Unten links steht „↺ Zum Template zurück“.
 
-Eine IBCS-Vorlage ist gesetzt, und mindestens eine ihrer Einstellungen wurde geändert. Ein Klick stellt den Vorlagen-Stand wieder her; wer die Änderungen behalten will, stellt Chart → IBCS-Chart-Vorlage auf „Aus“. Leser und Exporte sehen den Chip nie.
+Eine Chart-Vorlage ist gesetzt, und mindestens eine ihrer Einstellungen wurde geändert. Ein Klick stellt den Vorlagen-Stand wieder her; wer die Änderungen behalten will, stellt Chart → Chart-Vorlage auf „Aus“. Leser und Exporte sehen den Chip nie.
 
-**ChartKitchen byDatenWG** · Version 1.59.0.0
+**ChartKitchen byDatenWG** · Version 1.60.0.0
 
 Download: [chartkitchen-byDatenWG-latest.pbiviz](../downloads/chartkitchen-byDatenWG-latest.pbiviz) (immer die aktuelle Version) · Schwester-Visual: [P&L Statement byDatenWG – Dokumentation](../pnl-doku.html) · Für IT & Admins: [Sicherheit & Betrieb](../visuals-sicherheit.html)
 

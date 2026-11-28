@@ -6,7 +6,7 @@ Power BI visual · Quick start
 
 One Power BI visual with 14 IBCS-inspired modes — from columns, lines and waterfall through table, matrix and KPI cards to the P&L statement and scatter/bubble. With a dark mode for dark report pages and trend mini charts on the KPI cards. Understand in two minutes what the visual does, how to get going and where to find the full documentation.
 
-14 modes · DE · EN · ES · JA · Version 1.59.0.0
+14 modes · DE · EN · ES · JA · Version 1.60.0.0
 
 ![A complete Power BI report page with KPI cards and bridges, built from ChartKitchen visuals](../doku-assets/pbi/pbi-demo-report.png)
 
@@ -14,7 +14,7 @@ One Power BI visual with 14 IBCS-inspired modes — from columns, lines and wate
 
 ### Download the visual
 
-Version **1.59.0.0** · **.pbiviz** · 27.11.2026
+Version **1.60.0.0** · **.pbiviz** · 28.11.2026
 
 Direct download, no registration — this link always serves the latest release. Import in Power BI Desktop: *Visualizations → “…” → Import a visual from a file*. All builds are also available on [GitHub](https://github.com/Losveratos/Power-BI-Custom-Visuals-byDatenWG).
 
@@ -36,7 +36,7 @@ Direct link to paste into your agent chat: `datenwgknowledgekitchen.com/ibcsInsp
 
 ## 01 · Get going in three steps
 
-From the import file to a finished IBCS chart — two or three fields are enough for the first diagram.
+From the import file to a finished chart in scenario notation — two or three fields are enough for the first diagram.
 
 1. **Import the .pbiviz** — In Power BI Desktop, in the *Visualizations* pane click `…` → *Import a visual from a file* and pick the `.pbiviz` file. The ChartKitchen icon appears and can be dragged onto the page.
 2. **Fill Category + AC** — Assign your axis to the *Category* role and your measure to the *Actual (AC)* role. Landing tiles appear — click a mode and the visual draws it right away. You can switch the mode at any time via the “Chart type” card — the first card in the format pane since 1.45.
@@ -56,7 +56,7 @@ Each tile jumps straight to the matching section of the full documentation.
 - **[FAQ & troubleshooting](../chartkitchen-doku_en.html#faq)** · Chapter 07 — Common questions, typical pitfalls and quick answers around the visual.
 - **[Docs as PDF (EN)](../chartkitchen-doku_en.pdf)** · Download — The complete English documentation as a PDF for offline reading and sharing.
 
-**ChartKitchen byDatenWG** · Version 1.59.0.0
+**ChartKitchen byDatenWG** · Version 1.60.0.0
 
 Contact: Michael Tenner · [michael.tenner84@gmail.com](mailto:michael.tenner84@gmail.com)
 
