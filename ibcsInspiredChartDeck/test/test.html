@@ -12659,6 +12659,59 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   }
 }
 // ---- CK160-LINIE-END
+// ---- CK160-KPI-START
+// 1.60 Welle 3 Teil 2: KPI cards and title (4a comment number, 4b mode chip over a long title)
+{
+  const qq = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const kM6 = 1e6;
+  const kDv = objs => dataView(["Umsatz", "Finanzierungs-Cashflow"], [col("actual", [18.46 * kM6, -4.2 * kM6], "#,0 €"),
+    col("previousYear", [18.44 * kM6, -3.9 * kM6], "#,0 €"), col("plan", [18.0 * kM6, -4.3 * kM6], "#,0 €"),
+    col("comments", ["Preiseffekt", "Refinanzierung"])], Object.assign({ chart: { orientation: "cards", cardBars: false } }, objs || {}));
+  const circ = t => /^[①-⑳]$/.test(t.textContent.trim());
+  const gBox = t => { const b = t.getBBox(), f = +t.getAttribute("font-size"), y = +t.getAttribute("y");
+    return { x0: b.x, x1: b.x + b.width, y0: y - f * 0.75, y1: y + f * 0.1 }; };
+  const numHits = id => {
+    const tx = qq(id, "svg text").filter(t => t.textContent.trim());
+    return tx.filter(circ).flatMap(n => { const a = gBox(n); return tx.filter(t => t !== n && !circ(t)).filter(t => { const b = gBox(t);
+      return Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0 && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0; })
+      .map(t => `${n.textContent}×${t.textContent}`); });
+  };
+  // ---- c1203 · 4a: two flat cards on 800 px with the comment panel; before 1.60 ① and ② sat on the Δ PL text
+  addStage("c1203", "CK160 · 4a · KPI-Karten 800 × 96 mit Kommentaren · Nummer weicht dem Δ-Block aus", 800, 96);
+  addStage("c1203b", "CK160 · 4a · gleiche Karten 560 × 96 · keine Kollision, Nummer bleibt", 560, 96);
+  {
+    runCap("c1203", kDv(), 800, 96);
+    runCap("c1203b", kDv(), 560, 96);
+    const moved = qq("c1203", '[data-moved="delta-block"]');
+    check(moved.length === 2 && numHits("c1203").length === 0 && qq("c1203b", "[data-moved]").length === 0 && numHits("c1203b").length === 0,
+      `c1203: verschoben ${moved.length}, Treffer ${numHits("c1203").join(", ") || "keine"}`);
+  }
+  // ---- c1204 · 4b: comment mode over a long title — the title ends before the chip; export unchanged
+  const longKpi = "Nettoumsatz aller Vertriebskanäle in Mitteleuropa einschließlich Großhandel und Export";
+  const tDv = edit => dataView(months.slice(0, 6), [col("actual", ac.slice(0, 6), "#,0 €"), col("previousYear", py.slice(0, 6), "#,0 €")],
+    { ibcsTitle: { kpi: longKpi, period: "Jan bis Jun 2026" }, commentsPanel: { editComments: edit } });
+  addStage("c1204", "CK160 · 4b · Kommentarmodus mit langem Titel · Titel endet vor dem Modus-Chip", 760, 360);
+  addStage("c1204r", "CK160 · 4b · gleicher Titel ohne Modus: Zeilen unverändert", 760, 360);
+  addStage("c1204x", "CK160 · 4b · Export (keine Interaktion) im Kommentarmodus: wie ohne Modus", 760, 360);
+  addStage("c1204xr", "CK160 · 4b · Export ohne Kommentarmodus (Referenz zu c1204x)", 760, 360);
+  {
+    runCap("c1204", tDv(true), 760, 360, { viewMode: 1 });
+    runCap("c1204r", tDv(false), 760, 360, { viewMode: 1 });
+    runCap("c1204x", tDv(true), 760, 360, { viewMode: 1, noInteract: true });
+    runCap("c1204xr", tDv(false), 760, 360, { viewMode: 1, noInteract: true });
+    const title = id => qq(id, "svg > text")[0];
+    const chip = qq("c1204", 'g[role="button"] rect')[0];
+    const tb = title("c1204").getBBox();
+    const lines = id => title(id).querySelectorAll("tspan[dy]").length;
+    const svgOf = id => document.querySelector(`#${id} svg`).outerHTML.replace(/icd-(hatch-good|hatch-bad|hatch|prelim|mxclip|scclip)-\d+/g, "icd-$1-N");
+    const firstLineRight = (() => { const ts = [...title("c1204").childNodes]; let r = 0;
+      for (const t of ts) { if (t.getAttribute && t.getAttribute("dy")) { break; } const b = t.getBBox(); r = Math.max(r, b.x + b.width); } return r; })();
+    check(!!chip && firstLineRight <= +chip.getAttribute("x") - 6 && lines("c1204") === lines("c1204r") && /…/.test(title("c1204").textContent)
+      && svgOf("c1204x") === svgOf("c1204xr"),
+      `c1204: Titelende ${firstLineRight.toFixed(0)} vor Chip ${chip ? chip.getAttribute("x") : "-"}, Zeilen ${lines("c1204")}/${lines("c1204r")}, „…“ ${/…/.test(title("c1204").textContent)}, Export gleich ${svgOf("c1204x") === svgOf("c1204xr")}`);
+  }
+}
+// ---- CK160-KPI-END
 </script>
 </body>
 </html>

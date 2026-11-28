@@ -157,6 +157,19 @@ Eintrag als letzten. Im Kommentarmodus (`commentsPanel.editComments`, interaktiv
 bytegleich; im Kommentarmodus trägt die Jahressäule `cursor: pointer`. Tests c1202 (Formatbereich, Nummer 2 nach Mär,
 Marker im Δ-Balken, Panel), c1202s (Speicher plus Text), c1202e (Klick, Editor, Speichern). 1027 resjson-Keys je Sprache.
 
+*4a · Kommentarnummer der KPI-Karte weicht dem Δ-Block aus (Korrektur).* Keine Property. `renderCards` merkt sich im
+flachen Layout den Glyphenkasten des gezeichneten Δ-Blocks (`dBlock`: `refX` bis `refX + refLabelW + maxRefW`, erste bis
+letzte Zeile). Läge die Nummer (rechts oben, `rEdge`, Grundlinie `y + pad + titleF`) darauf, rückt sie über den Block
+(Grundlinie 2 px über dessen Oberkante), ohne Platz dort links neben den Block; der Text trägt dann
+`data-moved="delta-block"`. Sonst unverändert. Fall: zwei flache Karten auf 800 × 96 mit Kommentar-Panel (vorher ① auf
+„+2,6%“). Tests c1203 (verschoben, keine Überlappung), c1203b (560 × 96, nichts verschoben).
+
+*4b · Titel endet vor dem Modus-Chip.* Keine Property. `drawTitleBlock` kürzt Titelzeilen (und die Botschaftszeile),
+deren Glyphenoberkante über der Unterkante des Modus-Chips (Kommentar-, Struktur-, Vergleichsmodus; `modeChipLeft`,
+vor dem Titel gezeichnet) liegt, bis 8 px vor den Chip; der Zeilenumbruch bleibt wie ohne Chip (die Grafik springt beim
+Umschalten nicht). Ohne Chip (Lesemodus, Export ohne Interaktion) bytegleich. Gilt für alle Modi mit IBCS-Titel, nicht
+nur KPI-Karten. Tests c1204 (Titelende vor dem Chip, „…“, gleiche Zeilenzahl), c1204x gegen c1204xr (Export gleich).
+
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
 *Property.* `chart.highlightTarget` („Ellipse um“: `all` | `value` | `delta` | `deltaPct`, Standard `all`, Gruppe

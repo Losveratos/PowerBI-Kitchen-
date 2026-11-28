@@ -33,6 +33,10 @@
   oder über die neue Einstellung „Kommentar zur Jahressäule“ (`chart.yearComment`). Der nummerierte Marker sitzt am
   Jahres-Δ, die Nummer folgt auf die Monatskommentare, die Fußnote steht zuletzt im Kommentar-Panel. Ohne Kommentar
   bleibt alles wie bisher.
+- **Korrektur KPI-Karten:** In schmalen flachen Karten lag die Kommentarnummer auf dem Δ-Text; sie steht jetzt über dem
+  Δ-Block. Nur Karten mit dieser Überlappung ändern sich.
+- **Titel vor dem Modus-Chip:** Im Kommentar-, Struktur- und Vergleichsmodus endet ein langer Titel mit „…“ vor dem
+  Chip, statt unter ihm weiterzulaufen. Lesemodus und Export bleiben unverändert.
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 

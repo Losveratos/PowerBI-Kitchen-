@@ -15057,6 +15057,8 @@ export class Visual implements IVisual {
             // the top right corner. Blank grid slots never count
             let shownRows: CardRow[] = [];
             let moreX: number | null = null, moreY = 0, moreBeside = false;
+            // 1.60 (4a): glyph box of the flat Δ block (the comment number gives way to it)
+            let dBlock: { x0: number; x1: number; y0: number; y1: number } | null = null;
             if (flatLay) {
                 // round 3b (M1): a very low card (800 × 44) shrinks the value font until title
                 // and value (with its descent) fit inside the card; taller cards unchanged
@@ -15096,6 +15098,8 @@ export class Visual implements IVisual {
                     } else {
                         refRowAt(refX, yMid + refF * 0.35, rowsShown[0]);
                     }
+                    const yLast = !flatLay.twoRows ? y1 : rowsShown.length > 1 ? yMid + refF + Math.round(4 * k) : y1;
+                    dBlock = { x0: refX, x1: refX + refLabelW + maxRefW, y0: y1 - refF * 0.75, y1: yLast + refF * 0.1 };
                     refX += flatLay.blockMax + Math.round(24 * k);
                 }
                 // bullet next to the Δ rows when benchmark is bound
@@ -15170,8 +15174,20 @@ export class Visual implements IVisual {
 
             // comment marker number, if present
             if (p.commentNo != null) {
-                txt(rEdge, y + pad + titleF, this.circledNo(p.commentNo),
-                    Math.round(10 * k), false, cfg.subtle, "end");
+                // 1.60 (4a): in a narrow flat card the number would sit on the Δ block; it then
+                // moves above the block (or left of it when there is no room above)
+                const nF = Math.round(10 * k), nT = this.circledNo(p.commentNo);
+                let nx = rEdge, ny = y + pad + titleF;
+                const nW = this.textWidth(nT, nF);
+                let moved = false;
+                if (dBlock && nx - nW < dBlock.x1 + 1 && nx > dBlock.x0 - 1
+                    && ny - nF * 0.75 < dBlock.y1 + 1 && ny + nF * 0.1 > dBlock.y0 - 1) {
+                    const up = dBlock.y0 - 2 - nF * 0.1;
+                    if (up - nF * 0.75 >= y + 1) { ny = up; } else { nx = dBlock.x0 - Math.round(4 * k); }
+                    moved = true;
+                }
+                const nt = txt(nx, ny, nT, nF, false, cfg.subtle, "end");
+                if (moved && nt) { nt.setAttribute("data-moved", "delta-block"); }
             }
             const hidden = refRows.filter(r => r.kind !== "blank" && !shownRows.includes(r));
             if (hidden.length > 0) {
@@ -22822,6 +22838,25 @@ export class Visual implements IVisual {
         // second line at a word boundary; only a still too long second line is cut
         const lineH = Math.round(f1 * 1.25);
         const lines = this.wrapTitle(segs, width - 12, f1);
+        // 1.60 (4b): an active mode chip (comment, structure, compare; drawn before the title)
+        // covers the right end of the lines at its height — those lines end before the chip.
+        // The line break stays as without the chip (no jump of the chart when the mode toggles)
+        const chipBottom = 6 + Math.round(18 * k);
+        const chipCap = Number.isFinite(this.modeChipLeft) ? this.modeChipLeft - 8 - 6 : Infinity;
+        if (Number.isFinite(chipCap)) {
+            lines.forEach((ln, li) => {
+                const top = f1 + 2 + li * lineH - f1 * 0.75;
+                if (top >= chipBottom) { return; }
+                let used = 0;
+                for (let si = 0; si < ln.length; si++) {
+                    const sw = this.textWidth(ln[si].text, f1, ln[si].bold);
+                    if (used + sw <= chipCap) { used += sw; continue; }
+                    ln[si] = { text: this.truncate(ln[si].text, Math.max(chipCap - used, f1), f1), bold: ln[si].bold };
+                    ln.splice(si + 1);
+                    break;
+                }
+            });
+        }
         lines.forEach((ln, li) => {
             ln.forEach((sg, si) => {
                 const ts = document.createElementNS(SVG_NS, "tspan");
@@ -22848,7 +22883,8 @@ export class Visual implements IVisual {
                 x: 6, y: f1 + f2 + 7 + extraH, "font-size": f2, "font-family": FONT,
                 fill: cfg.ink, "font-style": "italic"
             }, this.svg);
-            m.textContent = this.truncate(message, width - 12, f2);
+            const mTop = f1 + f2 + 7 + extraH - f2 * 0.75;
+            m.textContent = this.truncate(message, mTop < chipBottom ? Math.min(width - 12, chipCap) : width - 12, f2);
             this.titleRightX = Math.max(this.titleRightX, 6 + this.textWidth(m.textContent, f2));
             return f1 + f2 + 15 + extraH;
         }
