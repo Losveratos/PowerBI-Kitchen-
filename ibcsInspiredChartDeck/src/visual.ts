@@ -107,7 +107,7 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
     // (panelTypeTitles, scatterTypeTitle, scatterScenarioTag = off) explicitly, so a later
     // change of the pane default does not change the template look; every template prints a
     // rounded zero without its sign like the sheets (labels.roundedZero = plain, review
-    // decision). TPL_SINCE_158 keeps these keys from flagging older reports as deviating
+    // decision). TPL_LATER_KEYS keeps these keys from flagging older reports as deviating
     C01: { orientation: "columns", comparisonMode: "auto", showAbsoluteVariance: false,
         showRelativeVariance: false, dualVariance: false, waterfallStyle: false, panelTypeTitles: false,
         "labels.roundedZero": "plain" },
@@ -205,7 +205,8 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
     // thin line per unit through its periods, period labels, unit name at the end point
     C23: { orientation: "scatter", comparisonMode: "auto", scatterPath: "line", scatterPathLabels: "auto",
         scatterColorBy: "group", scatterQuadrant: "off", scatterTrend: "off", scatterArrows: false,
-        scatterPlay: false, scatterTypeTitle: false, scatterScenarioTag: false, "labels.roundedZero": "plain" },
+        scatterPlay: false, scatterTypeTitle: false, scatterScenarioTag: false, "labels.roundedZero": "plain",
+        scatterPathDeltaXColor: "emph" },
     // 1.57 (B19) C24 = 10E/10G: bubbles with a share sector (role bubbleShare) and a total
     // bubble per tile, group colors, values in the bubbles, opaque, X reference at 1
     C24: { orientation: "scatter", comparisonMode: "auto", scatterQuadrant: "off", scatterColorBy: "group",
@@ -220,10 +221,13 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
         stackLegendDirect: true, panelTypeTitles: false, "labels.roundedZero": "plain" }
 };
 
-/** 1.58 (Welle 1 review B3): template keys added in 1.58 — not a deviation while at their default.
- *  1.59: highlightTarget (C14 to C16) likewise */
-const TPL_SINCE_158 = new Set(["panelTypeTitles", "scatterTypeTitle", "scatterScenarioTag", "labels.roundedZero",
-    "highlightTarget"]);
+/** template keys added after a template was first released (1.58 and later): not a deviation
+ *  while the slice is at its pane default, so reports with an already applied template get no
+ *  "↺ back to template" chip; the new key acts when the template is applied again.
+ *  1.58: panelTypeTitles, scatterTypeTitle, scatterScenarioTag, labels.roundedZero (Welle 1 review B3);
+ *  1.59: highlightTarget (C14 to C16); 1.60: scatterPathDeltaXColor (C23) */
+const TPL_LATER_KEYS = new Set(["panelTypeTitles", "scatterTypeTitle", "scatterScenarioTag", "labels.roundedZero",
+    "highlightTarget", "scatterPathDeltaXColor"]);
 
 /** 1.50 start hub: schematic preview per IBCS template — keys of drawModeMini, the
  *  same SVG pipeline as the demo gallery (nothing is embedded as a bitmap) */
@@ -1095,6 +1099,8 @@ interface ChartConfig {
         pathLabels: string;
         pathArrow: boolean;
         pathDelta: boolean;
+        /** 1.60 (3b): Δ X of the start-to-end deltas in the highlight colour (sheet 07D) */
+        pathDeltaXEmph: boolean;
         rays: number[];
         rayUnit: string;
     } | null;
@@ -2395,7 +2401,7 @@ export class Visual implements IVisual {
             // 1.58 (Welle 1 review B3): keys a template gained in 1.58 are no deviation while
             // they still carry their pane default — reports that applied the template before
             // (template = templateApplied) must not show "↺ back to template" unasked
-            if (TPL_SINCE_158.has(k) && this.chartSliceIs(k, this.templateDefault(k) as TplValue)) { continue; }
+            if (TPL_LATER_KEYS.has(k) && this.chartSliceIs(k, this.templateDefault(k) as TplValue)) { continue; }
             return tpl;
         }
         return null;
@@ -2639,6 +2645,7 @@ export class Visual implements IVisual {
         // 1.54 (B05): year column and scenario labels exist only in the column chart
         fs.chartCard.yearColumn.visible = orient === "columns";
         fs.chartCard.yearColumnLabel.visible = orient === "columns" && fs.chartCard.yearColumn.value === true;
+        fs.chartCard.yearComment.visible = fs.chartCard.yearColumnLabel.visible;
         fs.chartCard.scenarioLabels.visible = orient === "columns" || orient === "stockflow" || orient === "line";
         // 1.56 (B15): line options only in the line mode, the YTD parts (R12, period
         // columns, gap markers) only with the cumulated YTD view
@@ -2749,6 +2756,7 @@ export class Visual implements IVisual {
         fs.chartCard.scatterPathLabels.visible = pathPane;
         fs.chartCard.scatterPathArrow.visible = pathPane;
         fs.chartCard.scatterPathDelta.visible = pathPane;
+        fs.chartCard.scatterPathDeltaXColor.visible = pathPane && fs.chartCard.scatterPathDelta.value === true;
         fs.scaleCard.ratioRays.visible = isScatter;
         fs.scaleCard.ratioRayUnit.visible = isScatter && String(fs.scaleCard.ratioRays.value || "").trim() !== "";
         fs.chartCard.scatterArrows.visible = isScatter && this.paneHasPy && !pathPane;
@@ -7624,6 +7632,15 @@ export class Visual implements IVisual {
             }
             if (yearPts.size > 0) {
                 cfg.yearPts = yearPts;
+                // 1.60 (3c, sheets 03A/03B): comment at the year Δ — the pane text (every year
+                // column) and the in-chart store under "Group¦Σ"; numbered after the months
+                const yTxt = String(s.chartCard.yearComment.value || "").trim();
+                let no = Math.max(0, ...points.map(p => p.commentNo ?? 0));
+                yearPts.forEach((y, gName) => {
+                    const uc = this.userComments.get(this.yearCommentKey(gName));
+                    const text = [yTxt, uc ? `✎ ${uc}` : ""].filter(t => t !== "").join(" · ");
+                    if (text) { y.p.comment = text; y.p.commentNo = ++no; }
+                });
                 const ys = [...yearPts.values()].map(y => y.p);
                 cfg.yearDomain = extent(ys.flatMap(p => [p.value, p.py, p.pl, 0]));
                 cfg.yearDelta = {
@@ -8216,6 +8233,8 @@ export class Visual implements IVisual {
 
         // comment panel: numbered footnote list to the right of the chart
         const commentPts = points.filter(p => p.commentNo != null);
+        // 1.60 (3c): the year column's comment closes the list (its number follows the months)
+        if (cfg.yearPts) { cfg.yearPts.forEach(y => { if (y.p.commentNo != null) { commentPts.push(y.p); } }); }
         let chartW = width;
         if (this.formattingSettings.commentsCard.showPanel.value
             && commentPts.length > 0 && groups.length <= 1 && width >= 480) {
@@ -15689,6 +15708,7 @@ export class Visual implements IVisual {
             pathLabels: String(cc.scatterPathLabels.value?.value ?? "auto"),
             pathArrow: pathOn && cc.scatterPathArrow.value === true,
             pathDelta: pathOn && cc.scatterPathDelta.value === true,
+            pathDeltaXEmph: String(cc.scatterPathDeltaXColor.value?.value ?? "ink") === "emph",
             rays: this.parseRatioRays(String(s.scaleCard.ratioRays.value || "")),
             rayUnit: String(s.scaleCard.ratioRayUnit.value || "").trim(),
             // filled by prepareScatterDeck once the tiles are known
@@ -17996,15 +18016,17 @@ export class Visual implements IVisual {
             }
             const s = Math.max(4, 5 * Math.min(k, 1.6));
             const ink = cfg.ink;
+            // 1.60 (3b, sheet 07D): Δ X in the scatter's highlight colour (high contrast: ink)
+            const xCol = sc.pathDeltaXEmph && !cfg.hc ? sc.emphColor : ink;
             const gx = this.el("g", { "data-icd": "scatter-path-delta", "data-axis": "x", "data-v": d.dx,
-                "data-series": d.u.name ?? "" }, lineG);
+                "data-series": d.u.name ?? "", ...(sc.pathDeltaXEmph ? { "data-color": "emph" } : {}) }, lineG);
             if (Math.abs(b.x - a.x) > s + 1) {
                 const ux = Math.sign(b.x - a.x);
-                this.el("line", { x1: a.x, y1: yA, x2: b.x - ux * s, y2: yA, stroke: ink, "stroke-width": 1.4 }, gx);
-                head(gx, b.x, yA, ux, 0, s, ink, "scatter-path-delta-head");
+                this.el("line", { x1: a.x, y1: yA, x2: b.x - ux * s, y2: yA, stroke: xCol, "stroke-width": 1.4 }, gx);
+                head(gx, b.x, yA, ux, 0, s, xCol, "scatter-path-delta-head");
             }
             const tX = this.el("text", { x: (a.x + b.x) / 2, y: yA + lf + 2, "text-anchor": "middle",
-                "font-size": lf, fill: ink, "font-family": FONT, ...halo }, gx);
+                "font-size": lf, fill: xCol, "font-family": FONT, ...halo }, gx);
             tX.textContent = d.tx;
             const yCol = cfg.hc || d.dy === 0 ? ink : cfg.isGood(d.dy, d.b) ? cfg.colors.good : cfg.colors.bad;
             const gy = this.el("g", { "data-icd": "scatter-path-delta", "data-axis": "y", "data-v": d.dy,
@@ -21893,6 +21915,9 @@ export class Visual implements IVisual {
         const lnLblBoxes: { x0: number; x1: number; y0: number; y1: number }[] = [];
         // B15 review (m6): side of the AC/FC label per category (comment marker opposite)
         const lnLblUp: (boolean | null)[] = points.map(() => null);
+        // 1.60 (3a): value labels of the last category (AC/FC, basis, R12), de-cluttered
+        // together before the scenario codes and gap markers are placed
+        const lnEnd: { el: SVGTextElement; up: boolean; bi: number | null; kind: "ac" | "basis" | "r12" }[] = [];
 
         // ------- moving average overlay (time series only)
         if (cfg.movingAvg >= 2 && orientation === "columns" && !varOnly) {
@@ -22090,8 +22115,9 @@ export class Visual implements IVisual {
                                 const w = this.textWidth(valueTexts[i], cfg.labelFont);
                                 lnLblBoxes.push({ x0: cx - w / 2, x1: cx + w / 2, y0: box[0], y1: box[1] });
                             }
-                            this.tagEmph(this.drawEndLabelAt(g, cx, anchor, up, mainScale,
+                            const lt = this.tagEmph(this.drawEndLabelAt(g, cx, anchor, up, mainScale,
                                 orientation, valueTexts[i], cfg.labelFont, cfg.ink, gapL, cfg.paper), "value");
+                            if (box && i === n - 1) { lnEnd.push({ el: lt, up, bi: lnLblBoxes.length - 1, kind: "ac" }); }
                         }
                         // compact mode: variance becomes a colored second label at the bar end
                         if (compact && p.varAbs != null) {
@@ -22144,6 +22170,9 @@ export class Visual implements IVisual {
                         g.lastElementChild?.setAttribute("data-icd", "line-basis-label");
                         const w = this.textWidth(lnBasisTexts[i], cfg.labelFont);
                         lnLblBoxes.push({ x0: cx - w / 2, x1: cx + w / 2, y0: box[0], y1: box[1] });
+                        if (i === n - 1) {
+                            lnEnd.push({ el: g.lastElementChild as SVGTextElement, up, bi: lnLblBoxes.length - 1, kind: "basis" });
+                        }
                     }
                 }
             }
@@ -22390,7 +22419,12 @@ export class Visual implements IVisual {
 
         // ------- 1.56 (B15): R12 labels, scenario codes at the line ends, gap markers, hints
         if (lineMode && lo) {
-            if (r12Lbl && cfg.showLabels) { r12Lbl(lnAcBox, lnInCols); }
+            if (r12Lbl && cfg.showLabels) {
+                r12Lbl(lnAcBox, lnInCols, (i, el) => { if (i === n - 1) { lnEnd.push({ el, up: true, bi: null, kind: "r12" }); } });
+            }
+            // 1.60 (3a, sheet 07C): the end column — labels that run into a marker or into
+            // each other give way vertically (codes and gap markers follow the new boxes)
+            if (lnEnd.length > 0) { this.declutterLineEnd(lnEnd, points[n - 1], lnCx(n - 1), lnHalf, mainScale, cfg, panels.main, lnLblBoxes, lnSq); }
             const r12Name = lnR12AtEnd && lo.r12 && lnR12Last >= 0
                 ? [{ i: lnR12Last, v: points[lnR12Last].r12 as number, t: lo.r12.label, icd: "line-r12-name" }] : [];
             const ends = lnCodes.length > 0 || r12Name.length > 0
@@ -23499,6 +23533,28 @@ export class Visual implements IVisual {
         pin(panels.rel, sc.rel, p.varRel, cfg.isMaterial(p), false);
         varBar(panels.abs2, abs2S, p.var2Abs, cfg.isMaterial(p, p.var2Abs, p.var2Rel));
         pin(panels.rel2, sc.rel2, p.var2Rel, cfg.isMaterial(p, p.var2Abs, p.var2Rel), true);
+        // 1.60 (3c, sheets 03A/03B): the comment marker sits at the year Δ (bar, else the Δ %
+        // pin, else the year column itself)
+        if (p.commentNo != null) {
+            const cm = this.el("g", { "data-icd": "year-comment", "data-no": p.commentNo }, g);
+            if (panels.abs && absS && p.varAbs != null) {
+                this.drawCommentMarker(cm, cx, { ...p, value: p.varAbs }, absS, "columns", cfg);
+            } else if (panels.rel && sc.rel && p.varRel != null) {
+                this.drawCommentMarker(cm, cx, { ...p, value: p.varRel }, sc.rel, "columns", cfg);
+            } else {
+                this.drawCommentMarker(cm, cx, p, yScale, "columns", cfg);
+            }
+            const tc = this.el("title", {}, cm);
+            tc.textContent = `${p.commentNo}: ${p.comment ?? ""}`;
+        }
+        // 1.60 (3c): in the comment mode the year column takes a comment ("Group¦Σ")
+        if (this.commentEdit && this.allowInteractions) {
+            g.style.cursor = "pointer";
+            g.addEventListener("click", (e: MouseEvent) => {
+                e.stopPropagation();
+                this.openCommentEditor(p, e, this.yearCommentKey(p.group));
+            });
+        }
         if (cfg.yearDeltaOwn && f !== 1) {
             for (const [rect, scale] of [[panels.abs, absS], [panels.abs2, abs2S]] as [Rect | undefined, Scale | null][]) {
                 if (!rect || !scale) { continue; }
@@ -23515,8 +23571,8 @@ export class Visual implements IVisual {
         const label = partialOf ? `${p.cat} (${partialOf[0]}/${partialOf[1]})` : p.cat;
         this.drawCategoryLabel(g, label, yr.x0 + yr.w / 2, "columns", cfg.catFont, catRegion, geo.step + geo.gap,
             panels.main, cfg.ink, true);
-        // tooltip text + aria only: the year column filters nothing, takes no comment,
-        // no compare click and no structure menu, and is not dimmed by a selection
+        // tooltip text + aria only: the year column filters nothing, takes no compare click
+        // and no structure menu, and is not dimmed by a selection (1.60: a comment, see above)
         // B11T2 review (nit): a pure forecast value (last value in a FC month) says FC
         const scenTip = p.isFc && !p.fcPart ? cfg.scenL.fc : `${cfg.scenL.ac}${anyFc ? "&" + cfg.scenL.fc : ""}`;
         const tipParts = [label, `${scenTip} ${cfg.fmt.format(v)}`];
@@ -24546,7 +24602,8 @@ export class Visual implements IVisual {
      */
     private drawR12Line(parent: SVGElement, points: DataPoint[], cxOf: (i: number) => number, scale: Scale,
         cfg: ChartConfig, sq: boolean, mk: number, src: "measure" | "py" | "window" | null,
-        nameAtEnd = false): (acBoxes: ([number, number] | null)[], inCols?: (i: number, box: [number, number]) => boolean) => void {
+        nameAtEnd = false): (acBoxes: ([number, number] | null)[], inCols?: (i: number, box: [number, number]) => boolean,
+            onLabel?: (i: number, el: SVGTextElement) => void) => void {
         const lo = cfg.lineOpts as LineOpts;
         const cap = (v: number) => cfg.capMax != null ? Math.min(v, cfg.capMax) : v;
         const g = this.el("g", { "data-icd": "line-r12", "data-src": src ?? "none" }, parent);
@@ -24589,7 +24646,8 @@ export class Visual implements IVisual {
                 "data-icd": "line-r12-name" }, g);
             t.textContent = lo.r12 ? lo.r12.label : "R12";
         }
-        return (acBoxes: ([number, number] | null)[], inCols?: (i: number, box: [number, number]) => boolean) => {
+        return (acBoxes: ([number, number] | null)[], inCols?: (i: number, box: [number, number]) => boolean,
+            onLabel?: (i: number, el: SVGTextElement) => void) => {
             if (idx.length === 0) { return; }
             const texts = points.map(p => p.r12 != null ? cfg.fmt.format(p.r12) : "");
             const step = points.length > 1 ? Math.abs(cxOf(1) - cxOf(0)) : 1000;
@@ -24611,8 +24669,64 @@ export class Visual implements IVisual {
                 this.drawEndLabelAt(g, cxOf(i), cap(points[i].r12 as number), true, scale, "columns", texts[i],
                     cfg.labelFont, cfg.ink, gap, cfg.paper);
                 g.lastElementChild?.setAttribute("data-icd", "line-r12-label");
+                if (onLabel) { onLabel(i, g.lastElementChild as SVGTextElement); }
             }
         };
+    }
+
+    /**
+     * 1.60 (3a, sheet 07C): value labels of the last category (AC/FC first, then the basis,
+     * then R12) against the markers of that category and against each other, on glyph
+     * boxes (digits: 0,72 font above the baseline). A label that hits something moves on
+     * its side (above: up, below: down) until it is free, inside the base panel; an R12
+     * label that repeats the AC/FC number of a drawn label is dropped instead. Labels that
+     * hit nothing stay where they are (charts without a collision are unchanged).
+     */
+    private declutterLineEnd(items: { el: SVGTextElement; up: boolean; bi: number | null; kind: "ac" | "basis" | "r12" }[],
+        p: DataPoint, x: number, half: number, scale: Scale, cfg: ChartConfig, panel: Rect,
+        boxes: { x0: number; x1: number; y0: number; y1: number }[], sq: boolean): void {
+        type Box = { x0: number; x1: number; y0: number; y1: number };
+        const cap = (v: number) => cfg.capMax != null ? Math.min(v, cfg.capMax) : v;
+        const f = cfg.labelFont;
+        // the drawn markers: AC/FC point, PL square (square markers only), R12 point
+        const marks: Box[] = [p.value, sq && cfg.hasPl ? p.pl : null, p.r12 ?? null]
+            .filter((v): v is number => v != null && Number.isFinite(v))
+            .map(v => { const y = scale(cap(v)); return { x0: x - half - 0.5, x1: x + half + 0.5, y0: y - half - 0.5, y1: y + half + 0.5 }; });
+        const glyph = (el: SVGTextElement, base: number): Box => {
+            const w = this.textWidth(el.textContent ?? "", f);
+            const cx = Number(el.getAttribute("x"));
+            return { x0: cx - w / 2, x1: cx + w / 2, y0: base - f * 0.72, y1: base + f * 0.05 };
+        };
+        const hits = (b: Box, obs: Box[]) => obs.filter(o => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 + 1 && b.y1 > o.y0 - 1);
+        const order = { ac: 0, basis: 1, r12: 2 };
+        const placed: Box[] = [];
+        const acText = items.find(it => it.kind === "ac")?.el.textContent ?? null;
+        for (const it of [...items].sort((a, b) => order[a.kind] - order[b.kind])) {
+            const base0 = Number(it.el.getAttribute("y"));
+            let base = base0;
+            let b = glyph(it.el, base);
+            if (hits(b, [...marks, ...placed]).length > 0) {
+                if (it.kind === "r12" && acText != null && it.el.textContent === acText) {
+                    it.el.parentNode?.removeChild(it.el);
+                    continue;
+                }
+                for (let guard = 0; guard < 8; guard++) {
+                    const h = hits(b, [...marks, ...placed]);
+                    if (h.length === 0) { break; }
+                    base = it.up ? Math.min(...h.map(o => o.y0)) - 1.5 - f * 0.05 : Math.max(...h.map(o => o.y1)) + 1.5 + f * 0.72;
+                    b = glyph(it.el, base);
+                }
+                // never out of the base panel: then the label keeps its place
+                if (b.y0 < panel.y || b.y1 > panel.y + panel.h) { base = base0; b = glyph(it.el, base); }
+                if (base !== base0) {
+                    it.el.setAttribute("y", String(base));
+                    it.el.setAttribute("data-moved", "end");
+                    if (it.bi != null && boxes[it.bi]) { boxes[it.bi] = { ...boxes[it.bi], y0: base - f, y1: base }; }
+                    else if (it.bi == null) { boxes.push({ x0: b.x0, x1: b.x1, y0: base - f, y1: base }); }
+                }
+            }
+            placed.push(b);
+        }
     }
 
     /**
@@ -26029,6 +26143,11 @@ export class Visual implements IVisual {
         return `${p.group ?? ""}¦${p.cat}`;
     }
 
+    /** 1.60 (3c): store key of the comment at a tile's year column (the "Σ" of commentKey) */
+    private yearCommentKey(group: string | null): string {
+        return `${group ?? ""}¦Σ`;
+    }
+
     /** persists the table drill state so it survives reload and bookmarks */
     private persistTableExpanded(): void {
         const json = JSON.stringify([...this.expandedRows]);
@@ -26403,9 +26522,9 @@ export class Visual implements IVisual {
         this.root.appendChild(box);
     }
 
-    private openCommentEditor(p: DataPoint, e: MouseEvent): void {
+    private openCommentEditor(p: DataPoint, e: MouseEvent, keyOverride?: string): void {
         this.closeCommentEditor();
-        const key = this.commentKey(p);
+        const key = keyOverride ?? this.commentKey(p);
         const rootRect = this.root.getBoundingClientRect();
         if (window.getComputedStyle(this.root).position === "static") {
             this.root.style.position = "relative";

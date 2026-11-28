@@ -118,8 +118,44 @@ hält die Rolle leer, wo kein Ist steht: ein Measure, das in jeder Kombination e
 Kategorien in die Abfrage (siehe DAX-Regel unter „Feld-Rollen“). Das Maximum muss über dieselbe Ebene laufen, die das
 Visual zeichnet (hier Region × Monat für Small Multiples; ohne Kacheln reicht der Monat). Tests c1195 bis c1199 (Rolle wie
 `fixedMax` bis aufs Byte, Vorrang über die Zahl, leere Rolle, größter Wert je Abfrage, `scaleVarMax`, Small Multiples,
-Kappung, Wasserfall, Tabelle). 1021 resjson-Keys je Sprache. Offen: Feld-Einführung (Startseite ohne Daten) und Hub
-nennen die beiden Rollen nicht (die Seiten blieben sonst nicht bytegleich).
+Kappung, Wasserfall, Tabelle). 1021 resjson-Keys je Sprache. Feld-Einführung (Startseite ohne Daten) und Hub nennen die
+beiden Rollen bewusst nicht (Entscheidung 28.11.2026: die Seiten bleiben bytegleich).
+
+*Vorlagen-Schlüssel.* `TPL_SINCE_158` heißt jetzt `TPL_LATER_KEYS` (gleiche Regel: ein Vorlagen-Schlüssel, der nach der
+ersten Auslieferung der Vorlage dazukam, zählt nicht als Abweichung, solange er den Pane-Standard trägt; er wirkt beim
+Neu-Anwenden). 1.60: `scatterPathDeltaXColor` (C23).
+
+*3a · Endspalte der Linie entzerrt (Fehlerkorrektur, Blatt 07C).* Keine Property. `declutterLineEnd()` läuft in
+`renderChartBody` nach den R12-Beschriftungen und vor Kürzeln (`drawLineEndCodes`) und Abstandsmarkern: die Beschriftungen
+der letzten Kategorie (AC/FC-Wert, Wert der Vergleichslinie `line-basis-label`, R12 `line-r12-label`; gesammelt in
+`lnEnd`) werden in dieser Reihenfolge gegen die Marker dieser Kategorie (AC/FC-Punkt, PL-Quadrat bei Quadrat-Markern,
+R12-Punkt) und gegeneinander geprüft, mit Glyphenkasten (0,72 Schrift über, 0,05 unter der Grundlinie, 1 px Abstand).
+Trifft eine Beschriftung etwas, rückt sie auf ihrer Seite weiter (oben: höher, unten: tiefer), höchstens bis an den Rand
+des Basis-Panels (sonst bleibt sie); eine R12-Beschriftung, die dieselbe Zahl wie die gezeichnete AC/FC-Beschriftung
+trägt (Jahresende), entfällt stattdessen. Verschobene Texte tragen `data-moved="end"`, ihre Kästen in `lnLblBoxes`
+werden nachgeführt, damit Kürzel und Abstandsmarker weiter ausweichen. Die R12-Beschriftungs-Funktion von `drawR12Line`
+nimmt dafür einen dritten Parameter `onLabel(i, el)`. Ohne Kollision bleibt alles stehen: von allen Bestands-Stufen ändert
+sich nur c762 (FC-Wert „2.077“ lag auf dem R12-Quadrat am Dez, steht jetzt darüber). Stufen c1200 (07C wie im Showcase,
+1500 × 680: vorher lag „40,1“ von R12 auf dem PL-Quadrat; jetzt entfällt sie, keine Kollision mehr in der Endspalte) und
+c1200b (gleiche Daten höher, nichts verschoben). Bilder `c1200-ende-vorher/nachher.png`, `c762-ende-vorher/nachher.png`.
+
+*3b · `chart.scatterPathDeltaXColor`* (`ink` | `emph`, Standard `ink`, Gruppe „Scatter / Bubble“ nach `scatterPathDelta`,
+sichtbar mit Zeitpfad und eingeschalteten Start-Ende-Abweichungen; Keys `Chart_ScatterPathDeltaXColor`,
+`Desc_Chart_ScatterPathDeltaXColor`, `Enum_PathDeltaX_Ink`, `_Emph`). `emph`: Pfeil, Spitze und Zahl Δ X in
+`sc.emphColor` (`chart.scatterEmphColor`, Standard #0064FF), Gruppe `scatter-path-delta` mit `data-color="emph"`; im
+Hochkontrast Tinte. Δ Y unverändert. Vorlage C23 setzt `emph` (in `TPL_LATER_KEYS`). Tests c1201 (Farben, Standard,
+Hochkontrast), c1201t (Vorlage schreibt den Wert), c1201b (Bestandsbericht C23 aus 1.59 ohne Chip und ohne Persist).
+
+*3c · Kommentar am Jahres-Δ (Blätter 03A/03B).* `chart.yearComment` (Text, leer, Gruppe der Jahressäule nach
+`yearColumnLabel`, sichtbar wie diese; Keys `Chart_YearComment`, `Desc_Chart_YearComment`) und im Kommentarspeicher
+der Schlüssel `Gruppe¦Σ` (`yearCommentKey(group)`; ohne Kacheln `¦Σ`). In `renderDeck` bekommt jede Jahressäule
+(`cfg.yearPts`) den Text `Formatbereich · ✎ Speicher` und eine Nummer nach der höchsten Monatsnummer (bei Kacheln in
+Kachelreihenfolge). `drawYearColumn` zeichnet `g[data-icd="year-comment"]` (`data-no`, `<title>` mit Nummer und Text)
+mit `drawCommentMarker` im Jahres-Δ-Balken, sonst am Δ %-Pin, sonst in der Jahressäule; das Kommentar-Panel führt den
+Eintrag als letzten. Im Kommentarmodus (`commentsPanel.editComments`, interaktiv) ist die Jahressäule anklickbar
+(`openCommentEditor(p, e, keyOverride)`), Speichern schreibt `userComments["Gruppe¦Σ"]`. Ohne Text und ohne Eintrag
+bytegleich; im Kommentarmodus trägt die Jahressäule `cursor: pointer`. Tests c1202 (Formatbereich, Nummer 2 nach Mär,
+Marker im Δ-Balken, Panel), c1202s (Speicher plus Text), c1202e (Klick, Editor, Speichern). 1027 resjson-Keys je Sprache.
 
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
@@ -1222,6 +1258,7 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | `showTotal` | bool | `true` | Zeigt Summe und Gesamtabweichung als Kopfzeile. |
 | `yearColumn` | bool | `false` | Nur Säulen: rechts neben den Monaten eine Σ-Säule (AC + FC gegen PY bzw. PL) mit eigener Skala auf derselben Nulllinie … |
 | `yearColumnLabel` | text | leer | Beschriftung der Jahressäule unter der Achse, z. B. „2025“. Leer = „Σ“. |
+| `yearComment` | text | leer | Kommentar zur Jahressäule: nummerierter Marker am Jahres-Δ (Nummer nach den Monaten) und Fußnote im Kommentar-Panel. Gilt für jede Jahressäule; ein im Kommentarmodus an der Jahressäule erfasster Text kommt dazu … |
 | `hideBlankCat` | bool | `false` | Blendet Zeilen ohne Kategoriewert aus — sie erscheinen sonst als „(blank)"-Balken, -Zeile oder -KPI-Karte. Standard aus, damit keine Daten unbemerkt verschwinden (Beta-Feedback). |
 | `movingAverage` | numeric | `0` | Bereich 0–24 — Dünne Overlay-Linie mit gleitendem Durchschnitt über N Perioden (Columns/Line). 0 = aus. |
 | `highlight` | text | leer | Kommagetrennte Kategorie-Namen, die hervorgehoben werden (IBCS EMPHASIZE), z. B. der aktuelle Monat. Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „emphasize“; Feld und Liste ergänzen sich … |
@@ -1398,6 +1435,7 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | `scatterPathLabels` | enum | `auto` | `auto` · `ends` · `all` · `off` — Zeitpfad: Periodenlabels an den Punkten (Jahreszahlen werden zu „'17“ verkürzt) … |
 | `scatterPathArrow` | bool | `false` | Zeitpfad: Pfeilspitze am letzten Segment jeder Einheit, zeigt die Richtung der jüngsten Bewegung. Die IBCS-Blätter zeichnen ohne. Standard aus. |
 | `scatterPathDelta` | bool | `false` | Zeitpfad: für die hervorgehobenen Einheiten (Liste „Kategorien hervorheben“) dünne Hilfslinien vom ersten und letzten Punkt zu den Achsen, Δ X als Pfeil unter der X-Achse und Δ Y als Pfeil rechts neben dem Plot, Δ Y in … |
+| `scatterPathDeltaXColor` | enum | `ink` | `ink` · `emph` — Zeitpfad mit Start-Ende-Abweichungen: Farbe von Pfeil und Zahl Δ X unter der X-Achse. Neutral in Tinte (Standard) oder in der Hervorhebungsfarbe des Scatters, wie im IBCS-Blatt 07D. Im Hochkontrast immer Tinte. |
 | `scatterPlay` | bool | `false` | Blendet einen ▶-Button ein (Rosling-Modus): die Kategorie wird zur Zeitachse — je Periode ein Bild, die Punkte (je Wert des Felds „Serie") gleiten von Periode zu Periode, die Periode steht groß im Hintergrund … |
 
 **Persistierte Zustände** (nicht im Format-Pane; das Visual schreibt sie per `persistProperties`, ein Agent kann sie
@@ -1483,6 +1521,7 @@ Enum-Labels:
 - `scatterPath`: `off` = Aus; `line` = Linie durch die Perioden
 - `scatterPathLabels`: `auto` = Auto (wo Platz ist); `ends` = Start und Ende; `all` = Alle Perioden;
   `off` = Aus
+- `scatterPathDeltaXColor`: `ink` = Neutral (Tinte); `emph` = Hervorhebungsfarbe
 
 ### Objekt `ibcsTitle` (Karte „IBCS-Titel“)
 

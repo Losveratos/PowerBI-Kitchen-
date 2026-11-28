@@ -339,6 +339,11 @@ const scatterPathLabelsItems: LocEnumMember[] = [
     { value: "all", displayName: "All periods", key: "Enum_ScatterPathLabels_All" },
     { value: "off", displayName: "Off", key: "Enum_ScatterPathLabels_Off" }
 ];
+// 1.60 (3b, IBCS sheet 07D): colour of the Δ X arrow and text of the start-to-end deltas
+const scatterPathDeltaXColorItems: LocEnumMember[] = [
+    { value: "ink", displayName: "Neutral (ink)", key: "Enum_PathDeltaX_Ink" },
+    { value: "emph", displayName: "Highlight color", key: "Enum_PathDeltaX_Emph" }
+];
 // 1.57 (backlog B19, IBCS sheets 10E/10G): how the bubble share role reads, as a part in
 // the unit of the bubble size (share = part / size) or as a ratio 0..1
 const scatterShareAsItems: LocEnumMember[] = [
@@ -594,6 +599,17 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         description: "Beschriftung der Jahressäule unter der Achse, z. B. „2025“. Leer = „Σ“.",
         descriptionKey: "Desc_Chart_YearColumnLabel",
         placeholder: "Σ",
+        value: ""
+    });
+
+    // 1.60 (3c, IBCS sheets 03A/03B): comment at the year Δ without the in-chart editor
+    yearComment = new formattingSettings.TextInput({
+        name: "yearComment",
+        displayName: "Year column comment",
+        displayNameKey: "Chart_YearComment",
+        description: "Kommentar zur Jahressäule: nummerierter Marker am Jahres-Δ (Nummer nach den Monaten) und Fußnote im Kommentar-Panel. Gilt für jede Jahressäule; ein im Kommentarmodus an der Jahressäule erfasster Text kommt dazu. Leer = kein Kommentar.",
+        descriptionKey: "Desc_Chart_YearComment",
+        placeholder: "",
         value: ""
     });
 
@@ -1635,6 +1651,16 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         value: false
     });
 
+    scatterPathDeltaXColor = new formattingSettings.ItemDropdown({
+        name: "scatterPathDeltaXColor",
+        displayName: "Color of Δ X",
+        displayNameKey: "Chart_ScatterPathDeltaXColor",
+        description: "Zeitpfad mit Start-Ende-Abweichungen: Farbe von Pfeil und Zahl Δ X unter der X-Achse. Neutral in Tinte (Standard) oder in der Hervorhebungsfarbe des Scatters, wie im IBCS-Blatt 07D. Im Hochkontrast immer Tinte.",
+        descriptionKey: "Desc_Chart_ScatterPathDeltaXColor",
+        items: scatterPathDeltaXColorItems,
+        value: scatterPathDeltaXColorItems[0]
+    });
+
     // 1.57 (backlog B19, IBCS-Blätter 10E/10G): Blasen mit Kreissegment (Rolle
     // bubbleShare) und Gesamtblase je Kachel. Alles im Standard ohne Wirkung.
     scatterShareAs = new formattingSettings.ItemDropdown({
@@ -1703,7 +1729,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
             this.scatterGroupColor4, this.scatterGroupColor5, this.scatterGroupColor6,
             this.scatterQuadLabelTR, this.scatterQuadLabelTL,
             this.scatterQuadLabelBL, this.scatterQuadLabelBR, this.scatterPath, this.scatterPathLabels,
-            this.scatterPathArrow, this.scatterPathDelta, this.scatterPlay]
+            this.scatterPathArrow, this.scatterPathDelta, this.scatterPathDeltaXColor, this.scatterPlay]
     });
 
     // UX-5 (AUDIT-2026-10-UX §1.5): die Mega-Gruppen „Layout"/„Analyse" aufgabenorientiert
@@ -1732,7 +1758,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         displayName: "Data & time",
         displayNameKey: "Group_DataTime",
         slices: [this.cumulative, this.cumulativeKind, this.fiscalStart, this.timeAggregation, this.acFcSplit,
-            this.topN, this.showTotal, this.yearColumn, this.yearColumnLabel, this.hideBlankCat, this.movingAverage,
+            this.topN, this.showTotal, this.yearColumn, this.yearColumnLabel, this.yearComment, this.hideBlankCat, this.movingAverage,
             this.highlight, this.highlightStyle, this.highlightTarget, this.diffMarkers, this.groupEvery]
     });
 

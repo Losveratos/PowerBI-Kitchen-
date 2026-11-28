@@ -499,6 +499,14 @@
                 },
                 "scatterPathArrow": { "type": { "bool": true } },
                 "scatterPathDelta": { "type": { "bool": true } },
+                "scatterPathDeltaXColor": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "ink", "displayName": "Neutral (ink)" },
+                            { "value": "emph", "displayName": "Highlight color" }
+                        ]
+                    }
+                },
                 "scatterShareAs": {
                     "type": {
                         "enumeration": [
@@ -531,6 +539,7 @@
                 "showTotal": { "type": { "bool": true } },
                 "yearColumn": { "type": { "bool": true } },
                 "yearColumnLabel": { "type": { "text": true } },
+                "yearComment": { "type": { "text": true } },
                 "topN": { "type": { "numeric": true } },
                 "movingAverage": { "type": { "numeric": true } },
                 "dualVariance": { "type": { "bool": true } },

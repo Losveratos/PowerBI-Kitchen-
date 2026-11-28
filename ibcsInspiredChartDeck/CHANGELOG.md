@@ -22,6 +22,17 @@
   Skalen-Mindest-Maximum bzw. das Abweichungs-Mindest-Maximum fest und hat Vorrang vor der Zahl im Formatbereich; so
   folgt der gemeinsame Maßstab den Slicern. Es gilt der größte Wert der Abfrage. Ohne gebundenes Feld bleibt alles wie
   bisher (gleiche Abfrage, gleiche Zeichnung).
+- **Fehlerkorrektur: Beschriftungen am Linienende entzerrt (Blatt 07C).** In der kumulierten Linie mit Optionen weichen
+  die Werte der letzten Kategorie (Ist/Forecast, Vergleichslinie, gleitendes Jahr) den Markern und einander aus; das
+  gleitende Jahr entfällt am Jahresende, wenn es dieselbe Zahl wie Ist/Forecast zeigt und sonst auf einem Marker läge.
+  Kürzel und Abstandsmarker folgen. Es ändern sich nur Diagramme, in denen dort etwas übereinanderlag.
+- **Neue Einstellung „Farbe von Δ X“ (`chart.scatterPathDeltaXColor`).** Im Scatter-Zeitpfad mit Start-Ende-Abweichungen
+  lässt sich Δ X in der Hervorhebungsfarbe zeichnen (Blatt 07D); Standard neutral wie bisher. Die Vorlage C23 setzt die
+  Hervorhebungsfarbe beim Neu-Anwenden; Berichte mit angewandter Vorlage bekommen keinen „↺ Zum Template zurück“-Chip.
+- **Kommentar am Jahres-Δ (Blätter 03A/03B).** Die Jahressäule nimmt einen Kommentar auf: im Kommentarmodus per Klick
+  oder über die neue Einstellung „Kommentar zur Jahressäule“ (`chart.yearComment`). Der nummerierte Marker sitzt am
+  Jahres-Δ, die Nummer folgt auf die Monatskommentare, die Fußnote steht zuletzt im Kommentar-Panel. Ohne Kommentar
+  bleibt alles wie bisher.
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 

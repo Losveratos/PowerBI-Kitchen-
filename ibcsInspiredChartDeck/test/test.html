@@ -12523,6 +12523,142 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   }
 }
 // ---- CK160-K1-END
+// ---- CK160-LINIE-START
+// 1.60 Welle 3 Teil 2: lines (3a end column, 3b Δ X colour, 3c comment at the year Δ)
+{
+  const lQ = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  // glyph box of a text (digits and capitals: 0,72 font above the baseline, 0,05 below)
+  const glyph = t => { const b = t.getBBox(), f = +t.getAttribute("font-size"), y = +t.getAttribute("y");
+    return { x0: b.x, x1: b.x + b.width, y0: y - f * 0.72, y1: y + f * 0.05 }; };
+  const boxOf = e => { const b = e.getBBox(); return { x0: b.x, x1: b.x + b.width, y0: b.y, y1: b.y + b.height }; };
+  const meet = (a, b) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0.5 && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0.5;
+  // collisions in the end column: value labels, codes, gap labels and the markers of the last point
+  const endHits = id => {
+    const pts = lQ(id, '[data-icd="line-pt"]').concat(lQ(id, '[data-icd="line-r12-pt"]'));
+    const xEnd = Math.max(...pts.map(p => { const b = p.getBBox(); return b.x + b.width / 2; }));
+    const tx = lQ(id, "svg text").filter(t => t.textContent.trim() && (() => { const b = t.getBBox(); return b.width > 0 && b.x + b.width > xEnd - 30; })())
+      .map(t => ({ t, b: glyph(t) }));
+    const mk = pts.map(p => ({ t: p, b: boxOf(p) })).filter(o => o.b.x1 > xEnd - 2);
+    const out = [];
+    tx.forEach((a, i) => {
+      tx.slice(i + 1).forEach(c => { if (meet(a.b, c.b)) { out.push(`${a.t.textContent}×${c.t.textContent}`); } });
+      mk.forEach(m => { if (meet(a.b, m.b)) { out.push(`${a.t.textContent}×Marke`); } });
+    });
+    return out;
+  };
+  window.__lin = { lQ, endHits };
+  // sheet 07C as in the showcase: AC Jan to Aug, FC Sep to Dez below the plan, R12 from PY
+  const m12 = months;
+  const acM = [2.6, 2.6, 3.1, 3.2, 3.6, 4.0, 4.3, 4.1, null, null, null, null];
+  const fcM = [null, null, null, null, null, null, null, null, 3.5, 3.1, 2.8, 3.2];
+  const plM = [2.7, 2.6, 3.0, 3.4, 3.7, 4.3, 4.4, 4.5, 3.6, 3.3, 2.9, 3.3];
+  const pyM = [2.7, 2.5, 3.0, 3.1, 3.4, 3.9, 4.2, 4.0, 3.4, 3.0, 2.8, 3.1];
+  const c21 = { orientation: "line", comparisonMode: "plan", showAbsoluteVariance: false, showRelativeVariance: false,
+    dualVariance: false, cumulative: true, cumulativeKind: "ytd", lineR12: true, linePeriodColumns: "same",
+    lineGapMarkers: "both", lineBasisLabels: true, lineMarkerShape: "square", scenarioLabels: true, showTotal: false };
+  const dv07c = (w) => dataView(m12, [col("actual", acM, "#,0.0"), col("forecast", fcM, "#,0.0"), col("plan", plM, "#,0.0"),
+    col("previousYear", pyM, "#,0.0")], { chart: Object.assign({}, c21, w || {}), labels: { roundedZero: "plain" } });
+  // ---- c1200 · 07C end column: before 1.60 the R12 label (same number as FC) sat on the PL square
+  addStage("c1200", "CK160 · 3a · 07C wie im Showcase · Endspalte entzerrt (R12 wiederholt FC und entfällt)", 1500, 680);
+  {
+    runCap("c1200", dv07c(), 1500, 680);
+    const hits = endHits("c1200");
+    const r12End = lQ("c1200", '[data-icd="line-r12-label"]').filter(t => +t.getAttribute("x") > 1300);
+    check(hits.length === 0 && r12End.length === 0 && lQ("c1200", '[data-icd="line-end-code"]').length === 2,
+      `c1200: Endspalte frei (${hits.join(", ") || "keine Kollision"}), R12 am Dez ${r12End.map(t => t.textContent).join(",") || "entfällt"}`);
+  }
+  // ---- c1200b · without a collision the end column keeps its place (narrower, same data)
+  addStage("c1200b", "CK160 · 3a · 07C hoch (900 px) · ohne Kollision nichts verschoben", 1500, 900);
+  {
+    runCap("c1200b", dv07c(), 1500, 900);
+    check(lQ("c1200b", "[data-moved]").length === 0 && endHits("c1200b").length === 0, `c1200b: verschoben ${lQ("c1200b", "[data-moved]").length}, ${endHits("c1200b").join(", ")}`);
+  }
+  // ---- c1201 · 3b: Δ X of the scatter path in the highlight colour (sheet 07D)
+  const yrs9 = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"];
+  const d07D = { Trucks: [[2, 12.5], [3, 12], [5, 11.7], [7, 11.5], [9, 12], [11, 11], [12, 11], [15, 11], [18, 8.2]],
+    Cars: [[2, 1], [4, 4], [5, 6], [7, 9], [9, 9.8], [13, 10], [13, 9], [15, 9.5], [18.5, 10]] };
+  const pDv = (chart, objs) => {
+    const C = [], S = [], X = [], Y = [];
+    yrs9.forEach((c, i) => Object.keys(d07D).forEach(u => { C.push(c); S.push(u); X.push(d07D[u][i][0]); Y.push(d07D[u][i][1]); }));
+    return { metadata: { columns: [], objects: Object.assign({ chart: Object.assign({ orientation: "scatter", scatterPath: "line",
+      scatterPathLabels: "auto", scatterColorBy: "group", scatterQuadrant: "off", scatterTrend: "off" }, chart) }, objs || {}) },
+      categorical: { categories: [{ source: { displayName: "Jahr", roles: { category: true } }, values: C },
+        { source: { displayName: "Sparte", roles: { series: true } }, values: S }],
+        values: [col("actual", Y, "#,0.0", null, "Net sales"), col("xValue", X, "#,0", null, "Sales reps")] } };
+  };
+  addStage("c1201", "CK160 · 3b · Scatter-Pfad 07D · Δ X in Hervorhebungsfarbe (scatterPathDeltaXColor=emph)", 1280, 720);
+  addStage("c1201r", "CK160 · 3b · Referenz Δ X neutral (Standard ink)", 1280, 720);
+  addStage("c1201h", "CK160 · 3b · emph im Hochkontrast: Tinte", 1280, 720);
+  {
+    runCap("c1201", pDv({ scatterPathDelta: true, highlight: "Trucks", scatterPathDeltaXColor: "emph" }), 1280, 720);
+    runCap("c1201r", pDv({ scatterPathDelta: true, highlight: "Trucks" }), 1280, 720);
+    runCap("c1201h", pDv({ scatterPathDelta: true, highlight: "Trucks", scatterPathDeltaXColor: "emph" }), 1280, 720, { hc: true });
+    const gx = id => lQ(id, '[data-icd="scatter-path-delta"][data-axis="x"]')[0];
+    const cols = id => { const g = gx(id); return g ? [g.querySelector("line")?.getAttribute("stroke"), g.querySelector("polygon")?.getAttribute("fill"), g.querySelector("text")?.getAttribute("fill")].join("/") : "-"; };
+    const gy = id => lQ(id, '[data-icd="scatter-path-delta"][data-axis="y"]')[0]?.outerHTML;
+    check(cols("c1201") === "#0064FF/#0064FF/#0064FF" && gx("c1201").getAttribute("data-color") === "emph" && !gx("c1201r").hasAttribute("data-color")
+      && cols("c1201r").split("/").every(c => c !== "#0064FF") && cols("c1201h").split("/").every(c => c !== "#0064FF") && gy("c1201") === gy("c1201r"),
+      `c1201: emph ${cols("c1201")} · Standard ${cols("c1201r")} · HC ${cols("c1201h")}, Δ Y unverändert`);
+  }
+  // ---- c1201t · template C23 writes emph; a report with C23 applied in 1.59 gets no ↺ chip
+  addStage("c1201t", "CK160 · 3b · Vorlage C23 schreibt scatterPathDeltaXColor=emph", 1280, 720);
+  addStage("c1201b", "CK160 · 3b · Bestandsbericht C23 aus 1.59 (ohne den neuen Schlüssel): kein ↺-Chip, nichts persistiert", 1280, 720);
+  {
+    runCap("c1201t", pDv({ template: "C23" }), 1280, 720, { viewMode: 1 });
+    const p = (window.__persist.c1201t[0] || { merge: [{ properties: {} }] }).merge[0].properties;
+    check(p.scatterPathDeltaXColor === "emph" && p.templateApplied === "C23", `c1201t: C23 schreibt ${p.scatterPathDeltaXColor}`);
+    const old23 = { template: "C23", templateApplied: "C23", orientation: "scatter", comparisonMode: "auto", scatterPath: "line",
+      scatterPathLabels: "auto", scatterColorBy: "group", scatterQuadrant: "off", scatterTrend: "off", scatterArrows: false,
+      scatterPlay: false, scatterTypeTitle: false, scatterScenarioTag: false };
+    runCap("c1201b", pDv(old23, { labels: { roundedZero: "plain" } }), 1280, 720, { viewMode: 1 });
+    check(!hubQ("c1201b", "tpl-reset") && window.__persist.c1201b.length === 0, "c1201b: kein ↺-Chip, kein Persist");
+  }
+  // ---- c1202 · 3c: comment at the year Δ (sheets 03A/03B)
+  const cm12 = [null, null, "Werk 2 still", null, null, null, null, null, null, null, null, null];
+  const yDv = (chart, objs, withCm) => dataView(months, [col("actual", ac, "#,0 €"), col("forecast", fc, "#,0 €"), col("plan", pl, "#,0 €")]
+    .concat(withCm ? [col("comments", cm12)] : []),
+    Object.assign({ chart: Object.assign({ orientation: "columns", comparisonMode: "plan", yearColumn: true, scenarioLabels: true }, chart) }, objs || {}));
+  addStage("c1202", "CK160 · 3c · Jahressäule mit chart.yearComment · Marker ② am Jahres-Δ, Fußnote nach Mär ①", 1280, 560);
+  addStage("c1202s", "CK160 · 3c · Kommentar aus dem Speicher (Schlüssel ¦Σ) zusätzlich zum Formatbereich-Text", 1280, 560);
+  addStage("c1202r", "CK160 · 3c · Referenz ohne Jahreskommentar", 1280, 560);
+  {
+    runCap("c1202", yDv({ yearComment: "Großauftrag im Dezember" }, null, true), 1280, 560);
+    runCap("c1202r", yDv({}, null, true), 1280, 560);
+    const yc = lQ("c1202", '[data-icd="year-column"] [data-icd="year-comment"]')[0];
+    const panelTxt = id => lQ(id, "svg text").map(t => t.textContent).join(" | ");
+    const absBar = lQ("c1202", '[data-icd="year-column"] rect[data-part="dabs"]')[0];
+    const circ = yc && yc.querySelector("circle");
+    const inBar = absBar && circ && +circ.getAttribute("cy") >= +absBar.getAttribute("y") - 1
+      && +circ.getAttribute("cy") <= +absBar.getAttribute("y") + +absBar.getAttribute("height") + 1;
+    check(yc && yc.getAttribute("data-no") === "2" && yc.querySelector("text").textContent === "2" && inBar
+      && /Großauftrag im Dezember/.test(panelTxt("c1202")) && !lQ("c1202r", '[data-icd="year-comment"]').length,
+      `c1202: Marker ${yc ? yc.getAttribute("data-no") : "-"} am Jahres-Δ ${inBar}, Panel ${/Großauftrag/.test(panelTxt("c1202"))}`);
+    runCap("c1202s", yDv({ yearComment: "Großauftrag im Dezember" }, { commentsPanel: { userComments: JSON.stringify({ "¦Σ": "Quelle Vertrieb" }) } }), 1280, 560);
+    check(/Großauftrag im Dezember · ✎ Quelle/.test(panelTxt("c1202s")) && /Vertrieb/.test(panelTxt("c1202s"))
+      && lQ("c1202s", '[data-icd="year-comment"] title')[0]?.textContent === "1: Großauftrag im Dezember · ✎ Quelle Vertrieb"
+      && lQ("c1202s", '[data-icd="year-comment"]')[0]?.getAttribute("data-no") === "1",
+      `c1202s: ${lQ("c1202s", '[data-icd="year-comment"] title')[0]?.textContent}`);
+  }
+  // ---- c1202e · comment mode: a click on the year column opens the editor, saving stores "¦Σ"
+  addStage("c1202e", "CK160 · 3c · Kommentarmodus: Klick auf die Jahressäule öffnet den Editor, Speichern unter ¦Σ", 1280, 560);
+  {
+    runCap("c1202e", yDv({}, { commentsPanel: { editComments: true } }), 1280, 560, { viewMode: 1 });
+    // the editor focuses its textarea: give the focus back afterwards (the tour card of c998
+    // keeps its focus frame, otherwise this stage would change an older one)
+    const focus0 = document.activeElement;
+    const g = lQ("c1202e", '[data-icd="year-column"]')[0];
+    g.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 600, clientY: 200 }));
+    const ta = document.querySelector("#c1202e textarea");
+    if (ta) { ta.value = "Jahreskommentar"; }
+    const save = [...document.querySelectorAll("#c1202e button")].find(b => /Save|Speichern/.test(b.textContent));
+    if (save) { save.click(); }
+    if (focus0 && focus0.focus) { focus0.focus(); }
+    const pp = window.__persist.c1202e;
+    const store = pp.length ? JSON.parse(pp[pp.length - 1].merge[0].properties.userComments || "{}") : {};
+    check(!!ta && store["¦Σ"] === "Jahreskommentar", `c1202e: Editor ${!!ta}, Speicher ${JSON.stringify(store)}`);
+  }
+}
+// ---- CK160-LINIE-END
 </script>
 </body>
 </html>
