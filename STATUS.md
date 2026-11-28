@@ -41,7 +41,7 @@ jeweiligen Visual-Ordner.
 - **Release ChartKitchen 1.58.0.0 und P&L Statement 1.8.4.0:** auf `main` (PR #77, 536970c). Offen sind der
   Browser-Lauf ohne Netzwerk für 1.58/1.8.4, das Schwester-Repo und dwg/Showcase.
 - **P&L Statement 1.8.5.0** (fixierter Spaltenkopf): auf `main` (PR #80, 254101b).
-- **P&L Statement 1.9.0.0** (wählbarer Berichtsmonat: Eigenschaft mit vier Modi und Rolle für einen
+- **P&L Statement 1.9.0.0** (wählbarer Berichtsmonat: Einstellung mit vier Modi und Rolle für einen
   getrennten Monats-Slicer; FC-Templates setzen den letzten Monat des analysierten Szenarios): Code, Tests,
   Paket, Doku DE/EN und Paketprüfung der Sicherheitsseite auf Branch `claude/pnl-19-berichtsmonat-aa8ac8`,
   noch nicht gepusht. Danach Schwester-Repo und dwg (FC-Templates schreiben `reportMonth: 'minuend'`

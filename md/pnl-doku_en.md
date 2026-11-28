@@ -301,8 +301,8 @@ The **report month** is the month the table talks about: the month block, the en
 - **FC templates:** T01D, T02E, T02F, T03B, T04D and T04E set “Last month of the analysed scenario” when applied, every other template “Last month with AC data”. A template applied before 1.9 keeps the default until you apply it again.
 - **December trap:** “Last month of the analysed scenario” takes the last month with AC or FC data. If the forecast runs to December (the usual case), a freshly applied FC template shows December. For the sheet’s November use the fixed month or the role below.
 - **The FC measure delivers AC&FC:** the visual does not join actuals and forecast itself. When the FC measure returns the actuals in the actual months and the forecast afterwards, FC _November = actuals January to August plus forecast September to November, as in the sheet.
-- **Only the month moves:** the month block shows the values of the chosen month, the _YTD block January up to it. When the report month differs from the default, bars, row waterfall, driver tree and the margin rows read the same window too. The FY block stays with the full year.
-- **No match:** when the fixed month is not on the period axis (or the field is empty), the table shows the default report month and says so below the table.
+- **Only the month moves:** the month block shows the values of the chosen month, the _YTD block January up to it. When the report month differs from the default, bars, row waterfall, driver tree, % of revenue and the margin rows read the same window too. The FY block, sparklines and the monthly columns of the tree tiles keep showing every month.
+- **No match:** when the fixed month or the role value is not on the period axis (or the text field is empty), the table shows the last month with AC data and says so below the table. This also holds when the setting is on another mode.
 - **Title texts:** block heads, “_Nov” and the automatic period line follow the month. A fixed text in the title block’s period line (“November 2026 FC”) does not move with it.
 - **AC stays required:** for a plan or forecast-only table an empty AC measure is enough.
 
@@ -315,12 +315,12 @@ Report month selection =
           { "2026-07" }, { "2026-08" }, { "2026-09" }, { "2026-10" }, { "2026-11" }, { "2026-12" } } )
 
 Report month =
-    IF ( NOT ISEMPTY ( 'Facts' ), SELECTEDVALUE ( 'Report month selection'[Month] ) )
+    IF ( NOT ISEMPTY ( 'Fact' ), SELECTEDVALUE ( 'Report month selection'[Month] ) )
 ```
 
-- **The guard is required:** `NOT ISEMPTY ( 'Facts' )` keeps the measure blank for account and period combinations without data. Without it the slicer value pulls ghost rows and periods without data into the table (the same rule as for filter info).
+- **The guard is required:** `NOT ISEMPTY ( 'Fact' )` keeps the measure blank for account and period combinations without data. Without it the slicer value pulls ghost rows and periods without data into the table (the same rule as for every measure, see the DAX rules below; it also applies to filter info).
 - **Multi-select or no slicer:** the measure is blank, then the Report month setting applies.
-- **Bookmarks:** a bookmark stores slicers but no format settings. To switch the month per bookmark, use the role with a separate slicer or “Last month of the period” with a slicer on the period; a fixed month in the format pane is not stored in the bookmark.
+- **Bookmarks:** a bookmark remembers the slicer. To switch the month per bookmark, use the role with a separate slicer or “Last month of the period” with a slicer on the period. Do not rely on a bookmark switching the fixed month from the format pane.
 
 > **DAX rules models fail on:** FY measures with `MAX`, not `SUM` (the full-year values repeat on every month row); filter one reporting year, otherwise AC/PY/PL/FC sum across years; measures that return a value for non-existing account/period combinations (`COALESCE(x, 0)`, `+0`) create ghost rows — guard pattern `IF(COUNTROWS('Fact') > 0, …)`. Time intelligence, currency conversion and row-level security stay in the model: the visual only computes with the data it receives.
 
@@ -552,8 +552,8 @@ Classic table, bars and waterfall. The defaults of this group apply when the rep
 | Bars view: overlapping scenario bars | AC in front at full strength, the reference (PY gray / PL outlined / FC hatched) behind it and slightly offset — the ChartKitchen notation. Visible in the bars view. | On / Off · Default Off |
 | Bars view: triangle marks for further scenarios | Small triangles at the value of every other bound scenario (PY gray, PL outlined, FC hatched) above the bars. Visible in the bars view. | On / Off · Default Off |
 | Period sort order | Automatic reads YYYY-MM keys, dates and month names; data order keeps the model's own sequence (fiscal years); calendar year forces Jan..Dec. Visible with the period bound. | Options: Automatic \| Data order (fiscal year) \| Calendar year · Default “Automatic” |
-| Report month (1.9) | Month of the month block, end of the _YTD window and of the “_Nov” marker (also the reporting date of stocks). The four modes are described under [Report month (1.9)](#reportmonth); a bound Report month role wins. Visible with a bound period. | Options: Last month with AC data \| Last month of the analysed scenario \| Last month of the period \| Fixed month (text field) · default “Last month with AC data” |
-| Fixed report month (1.9) | Period key (2026-11), month name (Nov, November) or number 1 to 12. With two years on the axis the later month counts. No match or empty: the default report month and a note below the table. Visible with Report month “Fixed month”. | Text · default empty |
+| Report month (1.9) | Month of the month block, end of the _YTD window and of the “_Nov” marker (also the reporting date of stocks). The four modes are described under [Report month (1.9)](#reportmonth); a bound Report month role wins. Visible with the period bound. | Options: Last month with AC data \| Last month of the analysed scenario \| Last month of the period \| Fixed month (text field) · Default “Last month with AC data” |
+| Fixed report month (1.9) | Period key (2026-11), month name (Nov, November) or number 1 to 12. With two years on the axis the later month counts. No match or empty: the last month with AC data and a note below the table. Visible with Report month “Fixed month”. | Text · Default empty |
 | % of revenue column | Share of every row in the revenue base row, next to AC. | On / Off · Default On |
 | Revenue base row (id or name) | Row the % of revenue refers to. Empty = first top-level row. Visible when one of the two % of revenue columns is on. | Text · Default empty |
 | Hide zero rows (default) | Rows without any value disappear; readers can switch it in the toolbar. | On / Off · Default Off |
@@ -861,7 +861,7 @@ Since 1.7 the visual understands *highlighting*. If a reader clicks an element i
 
 ### Bookmarks
 
-All toolbar states are saved in the report and bookmarkable: view, column preset and value columns, Δ reference, unit, density, options, period blocks, collapsed rows and open sparklines, root, folding, card chart, status and zoom of the tree (the Sankey shares root, folding and zoom), the reader view of the mega table and the state of ⚡ Only exceptions (switch, thresholds, reference, direction, mode). A bookmark with a foreign state acts immediately. A default changed in the format pane wins only for the changed setting; the reader's other choices stay. A bookmark with a selection restores the filter through Power BI; the marking inside the visual is not redrawn, and a bookmark without a selection removes it. If a bookmark points to a view that is no longer offered, the first offered one appears (chapter 08). The report month is a format setting and therefore not part of a bookmark; for bookmarks per month see [Report month (1.9)](#reportmonth).
+All toolbar states are saved in the report and bookmarkable: view, column preset and value columns, Δ reference, unit, density, options, period blocks, collapsed rows and open sparklines, root, folding, card chart, status and zoom of the tree (the Sankey shares root, folding and zoom), the reader view of the mega table and the state of ⚡ Only exceptions (switch, thresholds, reference, direction, mode). A bookmark with a foreign state acts immediately. A default changed in the format pane wins only for the changed setting; the reader's other choices stay. A bookmark with a selection restores the filter through Power BI; the marking inside the visual is not redrawn, and a bookmark without a selection removes it. If a bookmark points to a view that is no longer offered, the first offered one appears (chapter 08). For bookmarks per month use the Report month role with a separate slicer, see [Report month (1.9)](#reportmonth).
 
 ### Tooltips
 
@@ -954,7 +954,7 @@ The period label is not readable or it is a fiscal year — set Columns & mega t
 
 ### The FC template shows December or August instead of November.
 
-December: since 1.9 the FC templates set the report month to “Last month of the analysed scenario”, and the forecast runs to December. For the sheet’s month choose “Fixed month” under Columns & mega table → Table → *Report month* or bind the Report month role. August: the template was applied before 1.9 (the report month is at its default) or the FC measure does not deliver AC&FC; apply the template again or check the measure ([chapter 05](#reportmonth)).
+December: since 1.9 the FC templates set the report month to “Last month of the analysed scenario”, and the forecast runs to December. For the sheet’s month choose “Fixed month” under Columns & mega table → Table → *Report month* or bind the Report month role. August: the template was applied before 1.9 (the report month is at its default) so apply it again. Or the FC measure has no values after August, so check the measure. If the month is right but the _YTD total is too small, the FC measure returns the forecast only and not AC&FC ([chapter 05](#reportmonth)).
 
 ### A row shows “·” or “⚠ cycle”.
 
