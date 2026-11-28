@@ -116,7 +116,8 @@ test("1.10 treeFill, highlightTarget, fixedMin in pane and capabilities; the vie
     const nums = m.numbersCard.slices.map(s => s.name);
     assert.deepStrictEqual(nums.slice(nums.indexOf("fixedMax")), ["fixedMax", "fixedMin", "fixedVarMax"]);
     assert.strictEqual(M.VIEW_PRESETS["11A"].cols.treeFill, true);
-    assert.deepStrictEqual(M.TEMPLATE_SWITCHES_1_10, ["treeFill"]);
+    // 1.10 (review) a view preset is no template: no switch list, templateDeviation never sees treeFill
+    assert.strictEqual(M.TEMPLATE_SWITCHES_1_10, undefined);
     // the mega templates never write treeFill (a tree setting): no template counts it as a deviation
     for (const t of Object.keys(M.MEGA_PRESETS)) { assert.ok(!("treeFill" in M.templateSwitches(t).cols), t); }
     for (const k of ["Columns_TreeFill", "Columns_HighlightTarget", "Enum_HlTarget_Auto", "Numbers_FixedMin", "Role_ScaleMax", "Role_ScaleVarMax"]) {

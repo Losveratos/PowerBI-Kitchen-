@@ -143,6 +143,10 @@
 <div class="case"><h4>q15 · 1.10 · K2 · Balken-Ansicht mit fixedMin -2000 · q16 K1 Rolle scaleMax 5000 · q17 fixedMax 5000 als Text (gleich q16) · q18 Rolle gebunden, aber leer (gleich p7)</h4><div class="stage" id="q15" style="width:1250px;height:640px"></div><div class="stage" id="q16" style="width:1250px;height:640px"></div><div class="stage" id="q17" style="width:1250px;height:640px"></div><div class="stage" id="q18" style="width:1250px;height:640px"></div></div>
 <div class="case"><h4>q19 · 1.10 · K1 · 12A mit Rollen scaleMax 3000 / scaleVarMax 800 · q20 dieselben Werte als Text (gleich q19) · q21 Wasserfall-Ansicht mit fixedMax</h4><div class="stage" id="q19" style="width:1320px;height:760px"></div><div class="stage" id="q20" style="width:1320px;height:760px"></div><div class="stage" id="q21" style="width:1250px;height:640px"></div></div>
 <div class="case"><h4>q22 · 1.10 · T04C im hohen Kontrast, Ellipse um alle Zahlen von Operating result (Vordergrundfarbe)</h4><div class="stage" id="q22" style="width:1320px;height:700px"></div></div>
+<div class="case"><h4>q23 · 1.10 Review · ganzer Baum in flacher Kachel: kompakte Karten, Ellipse um alle Zahlen (Wert, Δ % im Kopf) von Net income, Gross profit, EBITDA</h4><div class="stage" id="q23" style="width:1250px;height:300px"></div></div>
+<div class="case"><h4>q24 · 1.10 Review · 11A-Rezept in 600 × 742 · q25 in 640 × 360 · q26 in 800 × 742: Mindestschrift nur, wo sie passt (keine gekürzten Jahre, keine überdeckten Zahlen)</h4><div class="stage" id="q24" style="width:600px;height:742px"></div><div class="stage" id="q25" style="width:640px;height:360px"></div><div class="stage" id="q26" style="width:800px;height:742px"></div></div>
+<div class="case"><h4>q27 · 1.10 Review · P&amp;L-Demo, ganzer Baum mit Mini-Brücken und treeFill in 1 566 × 742 (Baum breiter als die Kachel): Zahlen in der Karte</h4><div class="stage" id="q27" style="width:1566px;height:742px"></div></div>
+<div class="case"><h4>q28 · 1.10 Review · T02A mit Rolle Berichtsmonat Jun und Rolle scaleVarMax 5000: Kopf Jun, Δ-Skala fest</h4><div class="stage" id="q28" style="width:1320px;height:800px"></div></div>
 <script src="locales.js"></script>
 <script src="visual.bundle.js"></script>
 <script src="demo-data.js"></script>
@@ -970,6 +974,15 @@ runDv("q18", withRole(dv(QBARS({ fixedMax: "" })), "scaleMax", null));
 runDv("q19", withRole(withRole(dvRows(MEGA_DEMO.statement("12A"), Q12O({ fixedMax: "100" })), "scaleMax", 3000), "scaleVarMax", 800));
 runRows("q20", MEGA_DEMO.statement("12A"), Q12O({ fixedMax: "3000", fixedVarMax: "800" }));
 runRows("q22", MEGA_DEMO.statement("T04"), QT("T04C", { highlightTarget: "all" }), null, { palette: HC });
+// 1.10 review: compact cards with rings, the 10 px floor only where it fits, a wide tree, both roles together
+run("q23", QTB({ highlight: "Net income, Gross profit, EBITDA", highlightTarget: "all" }, { treeLevel: 0 }));
+runRows("q24", MEGA_DEMO.roi(), Q11F);
+runRows("q25", MEGA_DEMO.roi(), Q11F);
+runRows("q26", MEGA_DEMO.roi(), Q11F);
+run("q27", { titleBlock: { measureLine: "Income statement (P&L) in mEUR" }, toolbar: { show: false }, columns: { treeFill: true },
+  state: { uiState: JSON.stringify({ view: "tree", treeV: 2, treeCard: "bridge" }) } });
+runDv("q28", withRole(rmDv(MEGA_DEMO.regionsRm(), { titleBlock: { ...MT, periodLine: "Juni 2026" }, ...REG, numbers: { scaling: "none" },
+  columns: { template: "T02A" } }, "Jun"), "scaleVarMax", 5000));
 run("q21", { titleBlock: { measureLine: "Income statement (P&L) in mEUR" }, numbers: { fixedMax: "4000" },
   state: { uiState: JSON.stringify({ view: "waterfall" }) } });
 

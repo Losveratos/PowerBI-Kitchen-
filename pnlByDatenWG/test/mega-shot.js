@@ -1387,7 +1387,7 @@ function readMega(id) {
     // ---- 1.10 ROI tree 11A (treeFill, tags, plan outline), ellipse targets, K3 scale marks, K1 / K2 ----
     {
         for (const id of ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16",
-            "q17", "q18", "q19", "q20", "q21", "q22"]) {
+            "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28"]) {
             const el = await page.$("#" + id);
             await el.screenshot({ path: `${__dirname}/mega-${id}.png` });
         }
@@ -1630,6 +1630,129 @@ function readMega(id) {
         check("q19 = q20 1.10 K1: roles scaleMax / scaleVarMax win over the text and draw like fixedMax / fixedVarMax (identical DOM)", Q.same.q19q20);
         check("q16 1.10 K1: a slicer that changes the role value redraws without rebuilding the model (5000 → 8000: px × 5/8)",
             Q.k1.ver1 === Q.k1.ver0 && Math.abs(Q.k1.px1 / Q.k1.px0 - 5000 / 8000) < 0.02, JSON.stringify(Q.k1));
+        check("q20 1.10 review: fixedMax decides the one scale of the unit, so the Δ marks are fixed as well (data-fixed 1 on every mark)",
+            K.q20.list.length > 0 && K.q20.list.every(m => m["data-fixed"] === "1"), JSON.stringify(K.q20.list));
+    }
+
+    // ---- 1.10 review (Fable): ring size and place, the floor only where it fits, tile view, K3 Δ bars, K1 with report month
+    {
+        const R = await page.evaluate(() => {
+            const box = (e) => e.getBoundingClientRect();
+            const treeSvg = (id) => [...document.querySelectorAll(`#${id} svg`)].find(s => s.querySelector(":scope > g[transform='translate(6,6)']"));
+            // width of the printed text of a <text>: a clone without <title>, in the same svg
+            const ownW = (t) => {
+                const c = t.cloneNode(true);
+                c.querySelectorAll("title").forEach(x => x.remove());
+                t.ownerSVGElement.appendChild(c);
+                const w = c.getComputedTextLength();
+                c.remove();
+                return w;
+            };
+            const rings = (id) => {
+                const svg = treeSvg(id);
+                if (!svg) { return null; }
+                const cards = [...svg.querySelectorAll("rect[rx='4'][stroke-width='1']")].map(box);
+                const texts = [...svg.querySelectorAll("text")];
+                return [...svg.querySelectorAll("[data-pnl='tree-ellipse']")].map(e => {
+                    const eb = box(e);
+                    const inside = texts.filter(t => { const b = box(t); const cx = (b.left + b.right) / 2; const cy = (b.top + b.bottom) / 2;
+                        return cx > eb.left && cx < eb.right && cy > eb.top && cy < eb.bottom; });
+                    const tw = inside.length ? ownW(inside[0]) : 0;
+                    const inCard = cards.some(c => eb.left >= c.left - 0.5 && eb.right <= c.right + 0.5 && eb.top >= c.top - 0.5 && eb.bottom <= c.bottom + 0.5);
+                    return { kind: e.getAttribute("data-kind"), n: inside.length, t: inside.map(t => t.firstChild ? t.firstChild.textContent : "").join("|"),
+                        margin: +((eb.width - tw) / 2).toFixed(2), inCard };
+                });
+            };
+            // labels of a tree: tags (years, months, scenario codes) and the numbers on the charts
+            const labels = (id) => {
+                const svg = treeSvg(id);
+                const cards = [...svg.querySelectorAll("rect[rx='4'][stroke-width='1']")].filter(r => +r.getAttribute("height") > 30).map(box);
+                const texts = [...svg.querySelectorAll("text")].filter(t => !t.closest("[data-pnl='tree-rest']"));
+                const isTag = (s) => /^(20\d\d|[A-Z][a-z]{2}|AC|PL|FC|PY)…?$/.test(s) || /^_?[A-Z][a-z]{2} [AΔ]/.test(s);
+                const isNum = (s) => /^[+−-]?\d/.test(s);
+                const lab = texts.filter(t => isTag(t.firstChild ? t.firstChild.textContent : "") || isNum(t.firstChild ? t.firstChild.textContent : ""));
+                const short = lab.map(t => t.firstChild.textContent).filter(s => /…$/.test(s));
+                const nums = lab.filter(t => isNum(t.firstChild.textContent)).map(t => ({ t: t.firstChild.textContent, b: box(t) }));
+                let overlaps = 0; const ex = [];
+                for (let i = 0; i < nums.length; i++) {
+                    for (let j = i + 1; j < nums.length; j++) {
+                        const a = nums[i].b; const b = nums[j].b;
+                        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                        const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                        if (ox > 0.5 && oy > 0.5) { overlaps++; if (ex.length < 4) { ex.push(nums[i].t + "/" + nums[j].t); } }
+                    }
+                }
+                const out = lab.filter(t => { const b = box(t); return !cards.some(c => b.left >= c.left - 0.5 && b.right <= c.right + 0.5 && b.top >= c.top - 0.5 && b.bottom <= c.bottom + 0.5); })
+                    .map(t => t.firstChild.textContent);
+                return { n: lab.length, short, overlaps, ex, out: out.slice(0, 6), nOut: out.length,
+                    minFs: Math.min(...lab.map(t => +t.getAttribute("font-size"))), w: +svg.getAttribute("width") };
+            };
+            // tile view after a filled tree = tile view opened directly (the floor is gone)
+            const zoomSame = (() => {
+                const mk = (id) => { const d = document.createElement("div"); d.id = id; d.className = "stage"; d.style.cssText = "width:1566px;height:742px;"; document.body.appendChild(d); return d; };
+                const base = { titleBlock: { unitLine: "Alpha Software Corporation, Germany", measureLine: "ROI tree" }, toolbar: { show: false },
+                    hierarchy: { defaultLevel: 0 }, numbers: { pctDecimals: 1 },
+                    columns: { treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true, treeFill: true } };
+                const upd = (v, d, ui) => v.update({ dataViews: [dvRows(MEGA_DEMO.roi(), { ...base, state: { uiState: JSON.stringify(ui) } })],
+                    viewport: { width: 1566, height: 742 }, type: 2 });
+                const da = mk("zs-a"); const va = new Visual({ element: da, host: makeHost("en-US") });
+                upd(va, da, { view: "tree", treeV: 2 });
+                const treeMin = Math.min(...[...da.querySelectorAll("svg text")].filter(t => /^\d/.test(t.textContent)).map(t => +t.getAttribute("font-size")));
+                upd(va, da, { view: "tree", treeV: 2, treeZoom: "roi" });
+                const db = mk("zs-b"); const vb = new Visual({ element: db, host: makeHost("en-US") });
+                upd(vb, db, { view: "tree", treeV: 2, treeZoom: "roi" });
+                const a = da.innerHTML.split(va.uid).join("UID"); const b = db.innerHTML.split(vb.uid).join("UID");
+                const res = { same: a === b, treeMin, floorAfter: va.treeLblMin, len: [a.length, b.length] };
+                da.remove(); db.remove();
+                return res;
+            })();
+            // K3 bars view: the Δ bar of EBITDA (ΔPL = 571.2 − 532.0 = 39.2) is 39.2 · px of its mark long
+            const dbar = (() => {
+                const st = document.getElementById("p7");
+                const vm = [...st.querySelectorAll("g[data-icd='scale'][data-axis='var']")][0];
+                const row = [...st.querySelectorAll("div")].filter(r => r.style.display === "table-row")
+                    .find(r => /EBITDA/.test((r.firstElementChild || {}).textContent || "") && !/margin/i.test((r.firstElementChild || {}).textContent || ""));
+                const sv = row ? [...row.querySelectorAll("svg")].find(s => Math.abs(+s.getAttribute("width") - +vm.getAttribute("data-len")) < 0.01) : null;
+                const r = sv ? [...sv.querySelectorAll("rect")].find(x => +x.getAttribute("height") > 2) : null;
+                return { w: r ? +r.getAttribute("width") : null, px: +vm.getAttribute("data-px"), zoom: vm.getAttribute("data-zoom"), path: vm.getAttribute("data-path") };
+            })();
+            // K1 with the report month: head Jun, Δ scale fixed by the role; Mar + 8000 in one update, no rebuild
+            const k1rm = (() => {
+                const st = document.getElementById("q28"); const v = window.__visuals.q28;
+                const head = () => [...st.querySelectorAll("svg[data-pnl='mega-head'] text")].map(t => t.textContent).join(" ");
+                const vm = () => [...st.querySelectorAll("g[data-icd='scale'][data-axis='var']")].map(g => [g.getAttribute("data-fixed"), +g.getAttribute("data-max")]);
+                const h0 = head(); const m0 = vm(); const ver0 = v.modelVer;
+                const d = rmDv(MEGA_DEMO.regionsRm(), { titleBlock: { ...MT, periodLine: "Juni 2026" }, ...REG, numbers: { scaling: "none" },
+                    columns: { template: "T02A" } }, "Mar");
+                d.categorical.values.push({ source: { roles: { scaleVarMax: true }, displayName: "v", index: 0 }, values: d.categorical.categories[0].values.map(() => 8000) });
+                v.update({ dataViews: [d], viewport: { width: st.clientWidth, height: st.clientHeight }, type: 2 });
+                return { h0: /Jun/.test(h0), h1: /Mar/.test(head()), m0, m1: vm(), same: v.modelVer === ver0 };
+            })();
+            return { r: Object.fromEntries(["q2", "q4", "q5", "q6", "q11", "q23", "q24", "q26"].map(id => [id, rings(id)])),
+                l: Object.fromEntries(["q24", "q25", "q26", "q27", "q2"].map(id => [id, labels(id)])), zoomSame, dbar, k1rm };
+        });
+        const allRings = Object.entries(R.r).flatMap(([id, rs]) => (rs || []).map(x => ({ id, ...x })));
+        check("1.10 review: every ring in the tree holds exactly its own number, 0 to 8 px margin per side (no tooltip text, no unit), inside its card",
+            allRings.length >= 10 && allRings.every(x => x.n === 1 && x.margin >= -0.5 && x.margin <= 8 && x.inCard), JSON.stringify(allRings.filter(x => !(x.n === 1 && x.margin >= -0.5 && x.margin <= 8 && x.inCard)).slice(0, 6)));
+        check("q6 1.10 review: the Δ % ring in the card head is as wide as the number (until the fix 67 px with the unit)",
+            R.r.q6.length === 1 && R.r.q6[0].margin <= 8, JSON.stringify(R.r.q6));
+        check("q23 1.10 review: compact cards carry their rings (value and Δ % of three cards), none runs out of its card",
+            R.r.q23.length >= 4 && R.r.q23.some(x => x.kind === "value") && R.r.q23.some(x => x.kind === "deltaPct") && R.r.q23.every(x => x.inCard), JSON.stringify(R.r.q23));
+        for (const id of ["q24", "q25", "q26", "q27"]) {
+            const L = R.l[id];
+            check(`${id} 1.10 review: with treeFill no shortened period tag, no number over another, every label inside its card`,
+                L.n > 10 && L.short.length === 0 && L.overlaps === 0 && L.nOut === 0, JSON.stringify(L));
+        }
+        check("q24/q25 1.10 review: in a small tile the floor stays off (labels below 10 px, as the cards without it)",
+            R.l.q24.minFs < 10 && R.l.q25.minFs < 10, JSON.stringify([R.l.q24.minFs, R.l.q25.minFs]));
+        check("q2 1.10 review: where it fits the floor stays (1 566 px: 10 px)", R.l.q2.minFs >= 10, String(R.l.q2.minFs));
+        check("1.10 review: the tile view after a filled tree draws exactly like the tile view opened directly; the floor is gone after the tree",
+            R.zoomSame.same && R.zoomSame.treeMin >= 10 && R.zoomSame.floorAfter === 0, JSON.stringify(R.zoomSame));
+        check("p7 1.10 review K3: the Δ bar of EBITDA is 39.2 · px of its Δ mark long (±1 px), magnified like the head says",
+            R.dbar.w != null && Math.abs(R.dbar.w - 39.2 * R.dbar.px) <= 1 && R.dbar.path === "reduced" && +R.dbar.zoom > 1, JSON.stringify(R.dbar));
+        check("q28 1.10 review K1 + report month: head Jun, Δ marks fixed at ±5000; Mar + 8000 in one update: head Mar, ±8000, no rebuild",
+            R.k1rm.h0 && R.k1rm.h1 && R.k1rm.same && R.k1rm.m0.length > 0 && R.k1rm.m0.every(([f, m]) => f === "1" && m >= 5000)
+            && R.k1rm.m1.every(([f, m]) => f === "1" && m >= 8000), JSON.stringify(R.k1rm));
     }
 
     await browser.close();
