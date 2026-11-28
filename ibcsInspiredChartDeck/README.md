@@ -70,7 +70,7 @@ in **einem** Visual löst:
   plus optionale Botschafts-Zeile (SAY) — alle Teile überschreibbar
 - **Waterfall / Brücke**: GuV-Wasserfall (sum/delta-Rolle), Varianz-Brücke PL→AC
   oder Beitrags-Wasserfall mit Σ-Anker — inkl. Konnektoren und FC-Schraffur
-- **GuV-Statement (IBCS)** (eigener Chart-Modus): P&L-Zeilen mit PY- und
+- **GuV-Statement** (eigener Chart-Modus): P&L-Zeilen mit PY- und
   Szenario-Kaskaden-Spalten (Wasserfall-Positionierung), ΔPY-Balken und
   ΔPY%-Pins an Referenzachsen; Szenario-Sichten AC · AC&FC (Split schraffiert)
   · PL (Umriss) als In-Chart-Buttons (nur gebundene Szenarien, persistiert);
@@ -90,7 +90,7 @@ in **einem** Visual löst:
   mit natürlichen Untergruppen (z. B. Regionen), 0 = aus
 - **Margen-%-Zeilen** (Waterfall-Typ „pct"): GuV-Zeilen wie „Marge %" zeigen
   Prozente statt €, Abweichungen in Prozentpunkten — ohne die €-Skalen zu stören
-- **Tabelle (IBCS)** (eigener Chart-Modus): Kennzahlen-Tabelle mit integrierten
+- **Tabelle** (eigener Chart-Modus): Kennzahlen-Tabelle mit integrierten
   Chart-Spalten — AC·PY·PL-Balken, ΔBasis-Zahl + -Balken, ΔBasis %-Pins, fette
   'sum'-Zwischensummen (GuV), Doppel-Varianz-Spalten inkl. Δ2-%-Zahl; auto-
   berechnete **Σ-Gesamtzeile** (unten fixiert, abschaltbar über „Summen-Kopfzeile");
@@ -202,7 +202,7 @@ in **einem** Visual löst:
 - Wertelabels mit Halo, kompakte Einheiten (k/M/B, auto), Hover-Feedback,
   Tooltips (AC/FC/PY/PL/ΔBasis/ΔBasis %), Cross-Filtering per Klick (Strg = Mehrfachauswahl),
   Kontextmenü (Rechtsklick), Start-Hub bei leeren Feldern (🚀 Loslegen-Checkliste,
-  Feature-Tour, IBCS-Vorlagen nach Zweck, Demo, Feld-Intro mit allen Rollen; unten
+  Feature-Tour, Chart-Vorlagen nach Zweck, Demo, Feld-Intro mit allen Rollen; unten
   HD · Full HD · UHD und die Doku; ab 1.50 auch per „☰ Start“ im Bearbeitungsmodus)
 
 ## Installation in Power BI
@@ -232,12 +232,12 @@ Im Formatbereich unter **Chart → Variance basis** umstellbar.
 
 ## Formatbereich
 
-- **IBCS title**: an/aus, KPI-Name, Zeitraum, Botschafts-Zeile (auto wenn leer)
+- **ChartKitchen title**: an/aus, KPI-Name, Zeitraum, Botschafts-Zeile (auto wenn leer)
 - **Chart**: unterteilt in die Gruppen **Layout** (Orientation Columns/Bars/Line/Waterfall,
   Variance basis, Absolute/Relative variance, Dual variance, Total-Header, Group separator
   every N), **Analysis** (Cumulative YTD, Moving average, Top N, Highlight, Invert) und
   **Bridge** (Waterfall bridge, Sort by impact — nur bei Columns/Bars sichtbar)
-- **IBCS colors**: AC, PY, PL-Outline, Good/Bad
+- **Colors**: AC, PY, PL-Outline, Good/Bad
 - **Data labels**: an/aus, Textgröße, Dezimalstellen, Einheiten (Auto/k/M/B)
 - **Comments**: Kommentarliste rechts an/aus
 - **Scale sync**: Skalen-Mindest-Maximum für Basis-Chart und Varianz-Panel

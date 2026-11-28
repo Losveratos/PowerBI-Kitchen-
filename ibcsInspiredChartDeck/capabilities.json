@@ -28,7 +28,7 @@
         },
         {
             "displayName": "Plan / Budget (PL)",
-            "description": "Plan/Budget measure. Rendered as outlined columns (IBCS notation) and used as the ΔPL variance basis.",
+            "description": "Plan/Budget measure. Rendered as outlined columns (notation inspired by IBCS) and used as the ΔPL variance basis.",
             "descriptionKey": "RoleDesc_Plan",
             "displayNameKey": "Role_Plan",
             "name": "plan",
@@ -151,7 +151,7 @@
         },
         {
             "displayName": "Small Multiples",
-            "description": "Splits the chart into small-multiple tiles per group, all sharing the same scale (IBCS small multiples). Scatter: one point cloud per group, X and Y scale, quadrant lines and bubble size shared across all tiles — deliberately without a Σ total or Top-N/Rest tile (sums over ratios such as margins would be wrong).",
+            "description": "Splits the chart into small-multiple tiles per group, all sharing the same scale (inspired by IBCS). Scatter: one point cloud per group, X and Y scale, quadrant lines and bubble size shared across all tiles — deliberately without a Σ total or Top-N/Rest tile (sums over ratios such as margins would be wrong).",
             "descriptionKey": "RoleDesc_Multiples",
             "displayNameKey": "Role_Multiples",
             "name": "multiples",
@@ -256,13 +256,13 @@
                             { "value": "waterfall", "displayName": "Waterfall / Brücke" },
                             { "value": "intwaterfall", "displayName": "Integrierte Brücke (Zeit)" },
                             { "value": "catbridge", "displayName": "Kategorie-Brücke (Struktur)" },
-                            { "value": "table", "displayName": "Tabelle (IBCS)" },
+                            { "value": "table", "displayName": "Tabelle" },
                             { "value": "pareto", "displayName": "Pareto (Struktur)" },
                             { "value": "dumbbell", "displayName": "Dumbbell · Vorher/Nachher (Struktur)" },
                             { "value": "slope", "displayName": "Slope · Vorher/Nachher" },
                             { "value": "scatter", "displayName": "Scatter / Bubble (Korrelation)" },
                             { "value": "cards", "displayName": "KPI-Karten (Kacheln)" },
-                            { "value": "pnl", "displayName": "GuV-Statement (IBCS)" },
+                            { "value": "pnl", "displayName": "GuV-Statement" },
                             { "value": "stockflow", "displayName": "Bestand & Fluss (Zeit)" }
                         ]
                     }

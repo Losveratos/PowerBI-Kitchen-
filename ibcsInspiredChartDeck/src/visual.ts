@@ -4108,7 +4108,7 @@ export class Visual implements IVisual {
             { v: "catbridge", key: "Enum_Orientation_CatBridge", en: "Category Bridge",
                 use: this.locStr("Demo_Use_CatBridge", "Driver bridge across categories + reconciliation"),
                 fields: this.locStr("Demo_F_CatBridge", "Category, AC, PY/PL") },
-            { v: "table", key: "Enum_Orientation_Table", en: "Table (IBCS)",
+            { v: "table", key: "Enum_Orientation_Table", en: "Table",
                 use: this.locStr("Demo_Use_Table", "KPI table: bars, hierarchy, Σ, matrix columns"),
                 fields: this.locStr("Demo_F_Table", "Category(ies), AC, PY/PL (+ columns)") },
             { v: "pnl", key: "Enum_Orientation_Pnl", en: "P&L Statement",
@@ -4601,7 +4601,7 @@ export class Visual implements IVisual {
                 this.drawPremiseBox(g, u.id, cx, p.y, colW, u.h, c, fB, fS, lhS, picW, picH, axisLines);
                 maxY = Math.max(maxY, p.y + u.h);
             } else if (u.kind === "hint") {
-                const h = txt(g, cx, p.y, this.locStr("FI_Hint", "Then pick an IBCS template: format pane → Chart → IBCS chart template."),
+                const h = txt(g, cx, p.y, this.locStr("FI_Hint", "Then pick a template: format pane → Chart → Chart template."),
                     fB, c.subtle, false, colW);
                 h.setAttribute("font-style", "italic");
                 maxY = Math.max(maxY, p.y + 4);
@@ -4671,7 +4671,7 @@ export class Visual implements IVisual {
             x: ix, y: hy, "font-size": fB, "font-weight": 700, fill: c.ink, "font-family": FONT
         }, bx);
         if (id === "notation") {
-            head.textContent = this.truncate(this.locStr("FI_NotTitle", "IBCS notation"), w * 0.5, fB);
+            head.textContent = this.truncate(this.locStr("FI_NotTitle", "Scenario notation"), w * 0.5, fB);
             // good / bad colours right-aligned in the heading line
             const good = this.locStr("FI_NotGood", "good"), bad = this.locStr("FI_NotBad", "bad");
             const sq = Math.round(fS * 0.85);
@@ -5378,7 +5378,7 @@ export class Visual implements IVisual {
         }
         if (start) {
             const sb = mk("hub-chip", this.locStr("Hub_Chip", "☰ Start"),
-                this.locStr("Hub_ChipTip", "Start hub: feature tour, IBCS templates, demo gallery, field guide — only visible while editing"),
+                this.locStr("Hub_ChipTip", "Start hub: feature tour, chart templates, demo gallery, field guide — only visible while editing"),
                 () => this.openHub());
             // 1.51: always visible while editing — subdued at rest, full on hover/focus
             sb.setAttribute("data-rest", "0.5");
@@ -5455,7 +5455,7 @@ export class Visual implements IVisual {
                 desc: this.locStr("Hub_TourDesc", "Feature tour in 11 cards: chart modes, variances, small multiples, comments …") },
             { id: "templates", label: this.locStr("Hub_Templates", "Templates"),
                 desc: CHART_TEMPLATES[tplNow]
-                    ? this.locStr("Hub_TemplatesDescOn", "IBCS templates with preview — active: {0}").replace("{0}", tplNow)
+                    ? this.locStr("Hub_TemplatesDescOn", "Chart templates with preview — active: {0}").replace("{0}", tplNow)
                     : this.locStr("Hub_TemplatesDesc", "By purpose: time series · structure · correlation · bridges — one click applies") },
             { id: "demo", label: this.locStr("Hub_Demo", "View demo"),
                 desc: this.locStr("Hub_DemoDesc", "All {0} chart types as a gallery — a click picks the mode")
@@ -5603,7 +5603,7 @@ export class Visual implements IVisual {
             x: pad, y: pad + fT + 5 + fS, "font-size": fS, fill: c.soft, "font-family": FONT
         }, this.svg);
         hS.textContent = this.truncate(this.locStr("Start_Sub",
-            "Three steps to a finished IBCS chart — the ticks follow your fields live, nothing is saved"), width - 2 * pad, fS);
+            "Three steps to a finished chart — the ticks follow your fields live, nothing is saved"), width - 2 * pad, fS);
         const top = pad + fT + 5 + fS + 12;
         const bottom = height - this.hubFootH() - 8;
         const roles = this.boundRoles();
@@ -5623,7 +5623,7 @@ export class Visual implements IVisual {
         ];
         const tips: [string, string][] = [
             ["Start_T1", "Comparison & variance — basis PY or plan (Chart card)"],
-            ["Start_T2", "IBCS title — KPI · period · message (IBCS title card)"],
+            ["Start_T2", "Title — KPI · period · message (ChartKitchen title card)"],
             ["Start_T3", "Size preset — HD · Full HD · UHD (footer below)"]
         ];
         const availW = width - 2 * pad, availH = bottom - top;
@@ -5809,7 +5809,7 @@ export class Visual implements IVisual {
             columns: ["Enum_Orientation_Columns", "Columns (Time)"], bars: ["Enum_Orientation_Bars", "Bars (Structure)"],
             line: ["Enum_Orientation_Line", "Line"], waterfall: ["Enum_Orientation_Waterfall", "Waterfall / Bridge"],
             intwaterfall: ["Enum_Orientation_IntWaterfall", "Integrated Bridge"],
-            catbridge: ["Enum_Orientation_CatBridge", "Category Bridge"], table: ["Enum_Orientation_Table", "Table (IBCS)"],
+            catbridge: ["Enum_Orientation_CatBridge", "Category Bridge"], table: ["Enum_Orientation_Table", "Table"],
             pnl: ["Enum_Orientation_Pnl", "P&L Statement"], cards: ["Enum_Orientation_Cards", "KPI Cards"],
             pareto: ["Enum_Orientation_Pareto", "Pareto"], dumbbell: ["Enum_Orientation_Dumbbell", "Dumbbell"],
             slope: ["Enum_Orientation_Slope", "Slope"], scatter: ["Enum_Orientation_Scatter", "Scatter / bubble"],
@@ -5828,9 +5828,9 @@ export class Visual implements IVisual {
         const L = (k: string, en: string) => this.locStr(k, en).replace("{0}", nModes);
         return [
             { t: L("Tour_1_T", "{0} chart modes · time series"), minis: ["columns", "line", "stockflow"],
-                b: L("Tour_1_B", "Columns for months and quarters, line for long series (weeks, days), stock & flow for cash or inventory — AC solid, PY grey, PL outlined, FC hatched, as IBCS prescribes.") },
+                b: L("Tour_1_B", "Columns for months and quarters, line for long series (weeks, days), stock & flow for cash or inventory — AC solid, PY grey, PL outlined, FC hatched.") },
             { t: L("Tour_2_T", "{0} chart modes · structure"), minis: ["bars", "table", "cards"],
-                b: L("Tour_2_B", "Bars compare regions and products; the IBCS table adds hierarchy, Σ row and matrix columns; KPI cards show the status at a glance.") },
+                b: L("Tour_2_B", "Bars compare regions and products; the table adds hierarchy, Σ row and matrix columns; KPI cards show the status at a glance.") },
             { t: L("Tour_3_T", "{0} chart modes · bridges & P&L"), minis: ["waterfall", "intwaterfall", "catbridge", "pnl"],
                 b: L("Tour_3_B", "Waterfall for P&L rows, the integrated bridge PY → AC across the months, the category bridge per driver and the P&L statement with cascade columns.") },
             { t: L("Tour_4_T", "{0} chart modes · analysis"), minis: ["pareto", "dumbbell", "slope", "scatter"],
@@ -5848,7 +5848,7 @@ export class Visual implements IVisual {
             { t: L("Tour_10_T", "YTD, materiality & exceptions"), minis: ["tour-ytd"],
                 b: L("Tour_10_B", "YTD, QTD or R12 at the click of a chip, small variances greyed out, exception reporting folds the unremarkable rows into one.") },
             { t: L("Tour_11_T", "Templates & Smart-Start"), minis: ["stackcols", "catbridgecols", "bubble"], action: "templates",
-                b: this.locStr("Tour_11_B", "{0} IBCS templates set mode, comparison and panels in one click; Smart-Start suggests a better chart type from the bound fields.")
+                b: this.locStr("Tour_11_B", "{0} chart templates set mode, comparison and panels in one click; Smart-Start suggests a better chart type from the bound fields.")
                     .replace("{0}", this.hubCount("templates")) }
         ];
     }
@@ -6103,7 +6103,7 @@ export class Visual implements IVisual {
         const hT = this.el("text", {
             x: pad + backW + 10, y: pad + fT, "font-size": fT, "font-weight": 700, fill: c.ink, "font-family": FONT
         }, this.svg);
-        hT.textContent = this.truncate(this.locStr("Hub_TplTitle", "IBCS templates"), width - 2 * pad - backW - 10, fT);
+        hT.textContent = this.truncate(this.locStr("Hub_TplTitle", "Chart templates"), width - 2 * pad - backW - 10, fT);
         const hasData = this.lastRender != null;
         const saved = !hasData ? this.hubTplSaved : null;
         const avail = new Set(this.formattingSettings.chartCard.template.items
@@ -27010,7 +27010,7 @@ export class Visual implements IVisual {
                 : this.locStr("ChipTip_WfBreakNa",
                     "Axis break not possible: an anchor or a variance reaches below the cut value — the axis stays zero-based"))
             : on
-                ? this.locStr("ChipTip_WfBreakOn", "Axis broken from {0} (IBCS UN 5.3) — click to show the zero-based axis again")
+                ? this.locStr("ChipTip_WfBreakOn", "Axis broken from {0} — click to show the zero-based axis again")
                 : hint
                     ? this.locStr("ChipTip_WfBreakSuggest",
                         "Suggestion: the variances are small against the base — click to break the axis from {0} (anchors shortened with ⫽)")

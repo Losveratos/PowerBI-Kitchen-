@@ -3475,7 +3475,7 @@ addStage("c237", "Hub-Leiste (Familie) · „Aa“ · HD · Full HD · UHD als P
   hubClick("c237", "hub-templates");
   hubQ("c237", "hub-back").dispatchEvent(new FocusEvent("blur")); // Ruhezustand (nach Navigation trägt sie den Fokusring)
   const bk = frameOf("c237", "hub-back");
-  const ttl = [...document.querySelectorAll("#c237 svg > text")].find(t => /IBCS/.test(t.textContent));
+  const ttl = [...document.querySelectorAll("#c237 svg > text")].find(t => /Chart templates|Chart-Vorlagen/.test(t.textContent));
   const ey = hubQ("c237", "hub-tpl-group-time");
   check(pill(bk) && Number(attr(bk, "x")) === 12 && attr(bk, "stroke") === "#404040" && attr(bk, "fill") === "#FFFFFF"
     && Number(attr(ttl, "x")) > Number(attr(bk, "x")) + Number(attr(bk, "width")), "c237: „← Zurück“ outlined Pille links oben, Titel rechts daneben");
@@ -9379,7 +9379,7 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     hubKey("c998", "hub-tour-card", "End");
     const n = r.v.formattingSettings.chartCard.template.items.filter(i => String(i.value) !== "off").length;
     const all = dTxt("c998").join(" ");
-    check(n >= 23 && all.includes(`${n} IBCS templates set mode`) && !all.includes("17 IBCS templates"), `c998: Tour nennt ${n} Vorlagen`);
+    check(n >= 23 && all.includes(`${n} chart templates set mode`) && !all.includes("17 chart templates") && !/IBCS/.test(all), `c998: Tour nennt ${n} Vorlagen`);
   }
 
   addStage("c999", "Demo-Galerie · Preset Präsentation (1300 × 560) · Liste 3 Spalten, Pills, Bestand & Fluss", 1300, 560);

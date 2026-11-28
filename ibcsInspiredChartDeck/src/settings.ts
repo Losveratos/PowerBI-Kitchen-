@@ -23,13 +23,13 @@ const orientationItems: LocEnumMember[] = [
     { value: "waterfall", displayName: "Waterfall / Bridge", key: "Enum_Orientation_Waterfall" },
     { value: "intwaterfall", displayName: "Integrated Bridge (Time)", key: "Enum_Orientation_IntWaterfall" },
     { value: "catbridge", displayName: "Category Bridge (Structure)", key: "Enum_Orientation_CatBridge" },
-    { value: "table", displayName: "Table (IBCS)", key: "Enum_Orientation_Table" },
+    { value: "table", displayName: "Table", key: "Enum_Orientation_Table" },
     { value: "pareto", displayName: "Pareto (Structure)", key: "Enum_Orientation_Pareto" },
     { value: "dumbbell", displayName: "Dumbbell · Before/After (Structure)", key: "Enum_Orientation_Dumbbell" },
     { value: "slope", displayName: "Slope · Before/After", key: "Enum_Orientation_Slope" },
     { value: "scatter", displayName: "Scatter / bubble (correlation)", key: "Enum_Orientation_Scatter" },
     { value: "cards", displayName: "KPI Cards (Tiles)", key: "Enum_Orientation_Cards" },
-    { value: "pnl", displayName: "P&L Statement (IBCS)", key: "Enum_Orientation_Pnl" },
+    { value: "pnl", displayName: "P&L Statement", key: "Enum_Orientation_Pnl" },
     // 1.55 (backlog B11, IBCS sheets 08E to 08H): flows as columns, stock as line with area
     { value: "stockflow", displayName: "Stock & flow (time)", key: "Enum_Orientation_StockFlow" }
 ];
@@ -457,9 +457,9 @@ export function localizeEnumItems(lm: powerbi.extensibility.ILocalizationManager
 export class IbcsTitleCardSettings extends FormattingSettingsCard {
     show = new formattingSettings.ToggleSwitch({
         name: "show",
-        displayName: "Show IBCS title",
+        displayName: "Show title",
         displayNameKey: "Title_Show",
-        description: "Standardisierter IBCS-Titel: KPI · Einheit · Zeitraum: Szenarien.",
+        description: "Standardisierter Titel angelehnt an IBCS: KPI · Einheit · Zeitraum: Szenarien.",
         descriptionKey: "Desc_Title_Show",
         value: true
     });
@@ -496,7 +496,7 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
         name: "message",
         displayName: "Message line",
         displayNameKey: "Title_Message",
-        placeholder: "Kernbotschaft der Grafik (IBCS: SAY)",
+        placeholder: "Kernbotschaft der Grafik",
         value: ""
     });
 
@@ -529,7 +529,7 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
     });
 
     name: string = "ibcsTitle";
-    displayName: string = "IBCS title";
+    displayName: string = "ChartKitchen title";
     displayNameKey: string = "Card_IbcsTitle";
     slices: Array<FormattingSettingsSlice> = [this.show, this.unitLine, this.kpi, this.period, this.message, this.autoMessage, this.footer, this.filterFooter];
 }
@@ -537,7 +537,7 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
 export class ChartCardSettings extends formattingSettings.CompositeCard {
     template = new formattingSettings.ItemDropdown({
         name: "template",
-        displayName: "IBCS chart template",
+        displayName: "Chart template",
         displayNameKey: "Chart_Template",
         description: "Startpunkt nach den IBCS-Chart-Templates: setzt Chart-Typ, Vergleichsbasis, Abweichungs-Panels und die passenden Schalter in einem Schritt — danach ist jede Einstellung frei änderbar. C01/C02 stapeln über das Feld „Stack-Serie\", C10 braucht zusätzlich das Feld „Blasengröße\", C13 behält den Chart-Typ und braucht das Feld „Small Multiples\". C14 bis C16 sind Balkentabellen gegen Plan (sortiert nach ΔPL, ΔPL % bzw. AC), C17 die waagerechte Kategorie-Brücke, C18 der Abweichungs-Scatter (X = ΔPY %, Y = ΔPL % als Measures), C19 Säulen gegen Plan mit Jahressäule, C20 Bestand und Fluss über die Zeit (Zu- und Abflüsse als Säulen, Bestand als Linie, Felder „Stack-Serie“ und „Waterfall-Typ“ mit stock, inflow, outflow), C07 die gestapelte Fläche über die Zeit mit Summenlinie (Feld „Stack-Serie“), C21 die kumulierte Linie YTD gegen Plan mit gleitender Jahressumme (R12), Monatssäulen und Abstandsmarkern (07C), C22 Serienlinien je Mitglied des Felds „Stack-Serie“, indexiert auf 100 (07A), C25 das Marimekko: 100-%-Balken mit Zeilendicke nach Zeilensumme, Summen- und Anteilsspalte (02F, Feld „Stack-Serie“), C23 der Scatter-Zeitpfad je Einheit des Felds „Stack-Serie“ über die Perioden der Kategorie (07D, 07E, Feld „X-Achse (Scatter)“), C24 die Blasen mit Anteil als Kreissegment und Gesamtblase (10E, 10G, Felder „Blasengröße“ und „Blasenanteil“). Nicht enthalten: C11. Aus = keine Vorlage.",
         descriptionKey: "Desc_Chart_Template",
@@ -745,7 +745,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "highlight",
         displayName: "Highlight categories",
         displayNameKey: "Chart_Highlight",
-        description: "Kommagetrennte Kategorie-Namen, die hervorgehoben werden (IBCS EMPHASIZE), z. B. der aktuelle Monat. Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „emphasize“; Feld und Liste ergänzen sich. Mit Stil Ellipse auch Adressen: „Dez@Software“ (ein Stapelsegment), „Nord|Jan“ (nur in der Kachel Nord), „Σ“ (Jahressäule, Σ-Zeile, Netto der Brücke), „Strahl:0,70“ (Quotenstrahl im Scatter). Ein gleichnamiger Kategoriename geht immer vor.",
+        description: "Kommagetrennte Kategorie-Namen, die hervorgehoben werden (angelehnt an IBCS EMPHASIZE), z. B. der aktuelle Monat. Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „emphasize“; Feld und Liste ergänzen sich. Mit Stil Ellipse auch Adressen: „Dez@Software“ (ein Stapelsegment), „Nord|Jan“ (nur in der Kachel Nord), „Σ“ (Jahressäule, Σ-Zeile, Netto der Brücke), „Strahl:0,70“ (Quotenstrahl im Scatter). Ein gleichnamiger Kategoriename geht immer vor.",
         descriptionKey: "Desc_Chart_Highlight",
         placeholder: "z. B. Jul, Aug",
         value: ""
@@ -866,7 +866,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "pyTriangle",
         displayName: "PY as triangle (AC + PY + PL)",
         displayNameKey: "Chart_PyTriangle",
-        description: "IBCS-Notation bei drei Szenarien: Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (\u25b6) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule — weniger überladen. Aus = PY wieder als graue Säule.",
+        description: "Notation bei drei Szenarien (angelehnt an IBCS): Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (\u25b6) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule — weniger überladen. Aus = PY wieder als graue Säule.",
         descriptionKey: "Desc_Chart_PyTriangle",
         value: true
     });
@@ -956,7 +956,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "multiplesTotal",
         displayName: "Total tile (Σ)",
         displayNameKey: "Chart_MultiplesTotal",
-        description: "Stellt eine „Σ Gesamt\"-Kachel voran — Summe über alle Gruppen, auf derselben Skala (IBCS).",
+        description: "Stellt eine „Σ Gesamt\"-Kachel voran — Summe über alle Gruppen, auf derselben Skala (angelehnt an IBCS).",
         descriptionKey: "Desc_Chart_MultiplesTotal",
         value: false
     });
@@ -992,7 +992,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "multiplesHero",
         displayName: "First tile large",
         displayNameKey: "Chart_MultiplesHero",
-        description: "Gibt der ersten Kachel (z. B. „Σ Gesamt\" oder der größten Gruppe) mehr Platz — alle Kacheln behalten dieselbe Skala (IBCS CT 13). Mit einem gefundenen Namen unter „Große Kachel (Gruppenname)“ ist diese Kachel groß, der Schalter wirkt dann nicht.",
+        description: "Gibt der ersten Kachel (z. B. „Σ Gesamt\" oder der größten Gruppe) mehr Platz — alle Kacheln behalten dieselbe Skala (nach IBCS CT 13). Mit einem gefundenen Namen unter „Große Kachel (Gruppenname)“ ist diese Kachel groß, der Schalter wirkt dann nicht.",
         descriptionKey: "Desc_Chart_MultiplesHero",
         value: false
     });
@@ -1012,7 +1012,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "multiplesSameScale",
         displayName: "Bridges: same scale for all tiles",
         displayNameKey: "Chart_MultiplesSameScale",
-        description: "Skaliert auch die Brücken-Modi (Integrierte Brücke, Kategorie-Brücke) über alle Kacheln identisch (IBCS). Standard: aus — jede Brücken-Kachel skaliert für sich. Säulen, Balken und Wasserfall teilen sich die Skala immer.",
+        description: "Skaliert auch die Brücken-Modi (Integrierte Brücke, Kategorie-Brücke) über alle Kacheln identisch (angelehnt an IBCS). Standard: aus — jede Brücken-Kachel skaliert für sich. Säulen, Balken und Wasserfall teilen sich die Skala immer.",
         descriptionKey: "Desc_Chart_MultiplesSameScale",
         value: false
     });
@@ -1277,7 +1277,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "totalRowPosition",
         displayName: "Total (Σ) row position",
         displayNameKey: "Table_TotalRowPos",
-        description: "Wo die Σ-Gesamtzeile steht: „Unten“ (Standard, deutsche GuV-Lesart) unter allen Zeilen, „Oben“ direkt unter dem Kopf (IBCS). Bleibt beim Scrollen fixiert.",
+        description: "Wo die Σ-Gesamtzeile steht: „Unten“ (Standard, deutsche GuV-Lesart) unter allen Zeilen, „Oben“ direkt unter dem Kopf (angelehnt an IBCS). Bleibt beim Scrollen fixiert.",
         descriptionKey: "Desc_Table_TotalRowPos",
         items: totalRowPositionItems,
         value: totalRowPositionItems[0]
@@ -1434,7 +1434,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "cardSameScale",
         displayName: "Same scale for all cards",
         displayNameKey: "Cards_SameScale",
-        description: "Alle Mini-Brücken teilen einen Maßstab: gleiche Beträge ergeben gleich hohe Balken (IBCS: identische Skalen). Für Karten derselben Kennzahl je Kategorie (z. B. Umsatz je Kanal). Aus: jede Karte skaliert für sich, nötig bei Karten mit verschiedenen Einheiten.",
+        description: "Alle Mini-Brücken teilen einen Maßstab: gleiche Beträge ergeben gleich hohe Balken (angelehnt an IBCS: identische Skalen). Für Karten derselben Kennzahl je Kategorie (z. B. Umsatz je Kanal). Aus: jede Karte skaliert für sich, nötig bei Karten mit verschiedenen Einheiten.",
         descriptionKey: "Desc_Cards_SameScale",
         value: false
     });
@@ -2367,7 +2367,7 @@ export class ColorsCardSettings extends FormattingSettingsCard {
     });
 
     name: string = "colors";
-    displayName: string = "IBCS colors";
+    displayName: string = "Colors";
     displayNameKey: string = "Card_Colors";
     slices: Array<FormattingSettingsSlice> = [
         this.appearance,
@@ -2459,7 +2459,7 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         name: "unitSuffix",
         displayName: "Unit on every label",
         displayNameKey: "Labels_UnitSuffix",
-        description: "An = jede Beschriftung trägt Größenordnung und Einheit („18,5M“). Aus = nur die Zahl („18,5“), die Einheit steht einmal im Titel („Nettoumsatz in Mio. EUR“), so wie es IBCS empfiehlt.",
+        description: "An = jede Beschriftung trägt Größenordnung und Einheit („18,5M“). Aus = nur die Zahl („18,5“), die Einheit steht einmal im Titel („Nettoumsatz in Mio. EUR“), angelehnt an IBCS.",
         descriptionKey: "Desc_Labels_UnitSuffix",
         value: true
     });
@@ -2575,7 +2575,7 @@ export class EmptyStateCardSettings extends FormattingSettingsCard {
         name: "mode",
         displayName: "Empty state in edit mode",
         displayNameKey: "Empty_Mode",
-        description: "Was der Bericht-Autor im Bearbeitungsmodus sieht, solange keine Daten dargestellt werden: der Start-Hub (Standard: Checkliste „Loslegen“, Feature-Tour, IBCS-Vorlagen nach Zweck, Demo-Galerie, Feld-Intro mit allen Rollen; unten HD · Full HD · UHD und die Doku), nur die Demo-Galerie zur Chart-Typ-Wahl (Verhalten bis 1.49), das Feld-Intro (welches Feld wohin, ✓ an bereits gebundenen Feldern) oder die eigene Nachricht aus Titel/Text unten. Leser und Exporte sehen weiterhin Galerie bzw. eigene Nachricht wie bisher.",
+        description: "Was der Bericht-Autor im Bearbeitungsmodus sieht, solange keine Daten dargestellt werden: der Start-Hub (Standard: Checkliste „Loslegen“, Feature-Tour, Chart-Vorlagen nach Zweck, Demo-Galerie, Feld-Intro mit allen Rollen; unten HD · Full HD · UHD und die Doku), nur die Demo-Galerie zur Chart-Typ-Wahl (Verhalten bis 1.49), das Feld-Intro (welches Feld wohin, ✓ an bereits gebundenen Feldern) oder die eigene Nachricht aus Titel/Text unten. Leser und Exporte sehen weiterhin Galerie bzw. eigene Nachricht wie bisher.",
         descriptionKey: "Desc_Empty_Mode",
         items: emptyModeItems,
         value: emptyModeItems[0]
@@ -2650,7 +2650,7 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         name: "fixedMax",
         displayName: "Scale minimum-maximum",
         displayNameKey: "Scale_FixedMax",
-        description: "Skaliert das Basis-Chart mindestens bis zu diesem Wert — für identische Skalen über mehrere Visuals (IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin.",
+        description: "Skaliert das Basis-Chart mindestens bis zu diesem Wert — für identische Skalen über mehrere Visuals (angelehnt an IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin.",
         descriptionKey: "Desc_Scale_FixedMax",
         value: 0,
         options: {
@@ -2810,7 +2810,7 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         name: "wfAxisBreak",
         displayName: "Axis break (waterfall)",
         displayNameKey: "Scale_WfAxisBreak",
-        description: "IBCS-Achsenschnitt (UN 5.3) für Wasserfälle mit großem Sockel: Anker und Zwischensummen werden mit ⫽ gekürzt, die Abweichungen darüber werden lesbar. Aus = immer nullbasiert, kein Chip. Auto = nullbasiert, der Leser schneidet per „⫽ Achse\"-Chip (hervorgehoben, wenn die Abweichungen klein gegenüber dem Sockel sind). An = geschnitten, der Chip schaltet zurück. Geschnitten wird nur, wenn alle Anker und Abweichungen oberhalb des Schnitts liegen — sonst bleibt die Achse nullbasiert.",
+        description: "Achsenschnitt (angelehnt an IBCS UN 5.3) für Wasserfälle mit großem Sockel: Anker und Zwischensummen werden mit ⫽ gekürzt, die Abweichungen darüber werden lesbar. Aus = immer nullbasiert, kein Chip. Auto = nullbasiert, der Leser schneidet per „⫽ Achse\"-Chip (hervorgehoben, wenn die Abweichungen klein gegenüber dem Sockel sind). An = geschnitten, der Chip schaltet zurück. Geschnitten wird nur, wenn alle Anker und Abweichungen oberhalb des Schnitts liegen — sonst bleibt die Achse nullbasiert.",
         descriptionKey: "Desc_Scale_WfAxisBreak",
         items: wfAxisBreakItems,
         value: wfAxisBreakItems[0]

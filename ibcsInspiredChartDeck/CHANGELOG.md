@@ -71,6 +71,13 @@
   nur einmal formatiert). **Bestehende Berichte mit mehr als 5.000 Kategorien in einem zeichnenden Modus ändern
   sich sichtbar** (Rest-Kategorie mit großem Wert, Skala und Beschriftungen danach); bis 5.000 Kategorien bleibt alles
   gleich.
+- **Namen ohne „IBCS“.** Formatbereich und Oberfläche nennen IBCS nicht mehr als Bezeichnung (alle vier Sprachen):
+  Karte „IBCS-Titel“ heißt „ChartKitchen-Titel“ (Schalter „Titel anzeigen“), „IBCS-Farben“ heißt „Farben“, die
+  Chart-Typen „Tabelle (IBCS)“ und „GuV-Statement (IBCS)“ heißen „Tabelle“ und „GuV-Statement“, „IBCS-Chart-Vorlage“
+  heißt „Chart-Vorlage“; Start-Hub, Tour, Feld-Intro und Chip-Tooltips sprechen von „Chart-Vorlagen“ und
+  „Szenario-Notation“. In Beschreibungen steht IBCS nur noch als Quelle („angelehnt an IBCS“, „nach IBCS-Blatt …“).
+  Property- und Objektnamen bleiben (`ibcsTitle`, `colors`, `chart.template`), Berichte laden unverändert; sichtbar
+  ändern sich nur Texte im Start-Hub, in der Tour und in der Feld-Intro.
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 
