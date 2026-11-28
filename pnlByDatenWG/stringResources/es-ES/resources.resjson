@@ -121,6 +121,8 @@
   "Desc_Columns_TreeStatus": "Borde de la tarjeta y Δ% en su cabecera con el color de la desviación. Predeterminado: activado",
   "Columns_TreeAllLabels": "Rotular todos los periodos de las tarjetas",
   "Desc_Columns_TreeAllLabels": "Cada columna del gráfico de la tarjeta lleva su valor y su periodo; se nombra el primer periodo de plan. Para series cortas como años (árbol ROI). Como en la hoja 11A (1.8.3): un decimal por tarjeta, reales negativos en gris medio, periodos de plan con relleno claro, una línea entre real y plan (no en alto contraste ni frente a PY). Desactivado: solo primero, último y extremo. Predeterminado: desactivado",
+  "Columns_TreeFill": "Las tarjetas llenan el mosaico",
+  "Desc_Columns_TreeFill": "Las tarjetas crecen en anchura hasta que el árbol llena el ancho del mosaico y en altura hasta la altura del mosaico; la letra crece con la menor de ambas reservas, como máximo ×1,6. Los valores y períodos de las tarjetas miden al menos 10 px. La plantilla 11A lo activa. Predeterminado: desactivado",
   "Mega_Template": "Plantilla (tabla IBCS)",
   "Desc_Mega_Template": "Ajusta los interruptores de abajo a los valores de la plantilla; después cada interruptor es libre. Balance (T05A) y flujo de caja (T05B) ajustan además Saldos y flujos. Predeterminado: desactivado (tabla clásica)",
   "Mega_Minuend": "Escenario analizado (minuendo)",

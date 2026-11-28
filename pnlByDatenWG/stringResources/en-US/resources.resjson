@@ -121,6 +121,8 @@
   "Desc_Columns_TreeStatus": "Card edge and Δ% in the card head in the variance colour. Default: on",
   "Columns_TreeAllLabels": "Label every period on the cards",
   "Desc_Columns_TreeAllLabels": "Every column of the card chart carries its value and its period, the first plan period is named. For short series such as years (ROI tree). As in the sheet 11A (1.8.3): one decimal per card, negative actuals middle gray, plan periods lightly filled, a line between actual and plan (not in high contrast, not against PY). Off: first, last and extreme value only. Default: off",
+  "Columns_TreeFill": "Cards fill the tile",
+  "Desc_Columns_TreeFill": "The cards grow in width until the tree fills the tile width and in height up to the tile height; the type grows with the smaller of both, at most ×1.6. Values and periods on the cards stay at least 10 px. The template 11A switches it on. Default: off",
   "Mega_Template": "Template (IBCS table)",
   "Desc_Mega_Template": "Sets the switches below to the template defaults — afterwards every switch is free. Balance sheet (T05A) and cash flow (T05B) also set Stocks & flows. Default: off (classic table)",
   "Mega_Minuend": "Analysed scenario (minuend)",

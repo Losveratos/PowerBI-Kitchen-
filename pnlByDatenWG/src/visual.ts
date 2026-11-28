@@ -52,7 +52,7 @@ import { buildStockDemoRows } from "./demo-stock";
 import { buildRoiDemoRows } from "./demo-roi";
 import { templateSwitches, HUB_TEMPLATES, TOUR_CARDS, MiniSpec, miniObjects, templateNeedsFc, templateDemo, templateStockMode,
     HUB_GALLERY, GalleryTile, FIELD_GROUPS, START_FIELD_STEPS, startFieldTicks, FONT_PRESETS, docsUrl, TEMPLATE_SWITCHES_1_8,
-    TEMPLATE_SWITCHES_1_9, VIEW_PRESETS } from "./hub";
+    TEMPLATE_SWITCHES_1_9, TEMPLATE_SWITCHES_1_10, VIEW_PRESETS } from "./hub";
 
 const FONT = "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif";
 const NBSP_GROUP = " "; // narrow space, IBCS number grouping
@@ -240,6 +240,8 @@ const TREE_COMPACT_STAGE = 3;
 const TREE_BUS_FRAC = 0.62;
 /** Fixed distance between the tree hint line and the first card row. */
 const TREE_HEAD_GAP = 10;
+/** 1.10 columns.treeFill: smallest font of the values and periods on the cards (px) */
+const TREE_FILL_MIN_PX = 10;
 /**
  * Safety budget for the expanded graph — there is no depth limit any more
  * (readers open and close subtrees themselves), but a pathological model with
@@ -577,6 +579,41 @@ interface TreeSeries {
      * only its plan / forecast reference, the one before carries an actual. -1 = none
      */
     planStart?: number;
+    /**
+     * 1.10 every period labelled: the separator line before the first period that is not an actual
+     * (the plan-only tail as in 1.8.3, else the first forecast period). -1 / absent = none
+     */
+    sep?: number;
+}
+
+/**
+ * 1.10 (K3) one value axis as drawn, for the empty <g data-icd="scale"> mark (same names and meaning as
+ * ChartKitchen 1.60, dwg notation 2.5a). Geometry in CSS px along the axis, `px` per data unit (before
+ * k / m / b scaling); min / max follow from it: min = −zero / px, max = (len − zero) / px
+ */
+interface ScaleMark {
+    axis: "base" | "var";
+    dir: "h" | "v";
+    len: number;
+    zero: number;
+    px: number;
+    fixed: boolean;
+    path: "combined" | "separate" | "reduced";
+    cell: number | null;
+    zoom: number | null;
+    kind: "bar" | "cascade" | "waterfall";
+    panel: "main" | "ref" | "delta" | "bridge";
+    cap: boolean;
+}
+
+/** 1.10 a number on a tree card the ellipse (columns.highlight, highlightStyle ellipse) can ring */
+interface TreeHlCand {
+    el: SVGTextElement;
+    kind: "value" | "delta" | "deltaPct";
+    /** period index of a column label (months / years), absent for the bridge, the head and compact cards */
+    i?: number;
+    /** scenario the printed number belongs to: ac / fc (the front column) or the plan-only reference */
+    scen?: string;
 }
 
 interface ColSpec {
@@ -953,6 +990,18 @@ export class Visual implements IVisual {
     private bodyK = 1;
     /** 1.7 layout.maximize: the factor on the card / bar size of the tree, and the extra flow height of the Sankey */
     private treeK = 1;
+    /**
+     * 1.10 columns.treeFill: width and height factors of the cards (and the gaps between them) that
+     * make the tree fill the tile; the type grows with the smaller one (at most ×1.6). 1 / 1 otherwise
+     */
+    private treeFx = 1;
+    private treeFy = 1;
+    /** 1.10 columns.treeFill: smallest font of the values and periods on the cards (px), 0 = no floor */
+    private treeLblMin = 0;
+    /** 1.10 the ringable numbers of the card being drawn (null outside treeCardG) */
+    private treeHlC: TreeHlCand[] | null = null;
+    /** 1.10 memo of hlParsed (text of columns.highlight + model version) */
+    private hlParseMemo: { key: string; val: { rows: Set<string>; addr: { row: string; period: string; scen: string | null }[] } } | null = null;
     private skExtraH = 0;
     /**
      * 1.7 per render, mode "hide": what the count means — rows taken out (table,
@@ -2390,6 +2439,10 @@ export class Visual implements IVisual {
         return this.settings?.layoutCard?.maximize?.value === true && !this.miniSpec;
     }
     /** side gutter of head, notes, footer, tree and Sankey: 14 px, maximized 4 px */
+    /** 1.10 columns.treeFill: the tree (not its tile view) fills the tile */
+    private treeFillOn(): boolean {
+        return this.settings?.columnsCard?.treeFill?.value === true && this.ui?.treeZoom == null;
+    }
     private gut(): number {
         return this.maxi() ? 4 : 14;
     }
@@ -4535,6 +4588,7 @@ export class Visual implements IVisual {
         this.excPlanCache = undefined;
         // 1.7 maximize: every render starts from the plain scale and measures again
         this.bodyK = 1; this.treeK = 1; this.skExtraH = 0;
+        this.treeFx = 1; this.treeFy = 1;
         this.root.replaceChildren();
         this.root.style.background = this.pageBg();
         this.comments = [];
@@ -4623,8 +4677,28 @@ export class Visual implements IVisual {
             this.root.appendChild(tree);
             this.buildFootnotes(fmt);
             this.root.appendChild(this.buildFooter());
+            // 1.10 columns.treeFill: the cards grow in width until the tree fills the tile width and in
+            // height up to the tile height (the gaps with them); never smaller than at ×1
+            const fill = this.treeFillOn();
+            for (let pass = 0; fill && pass < 4; pass++) {
+                const svg = tree.querySelector("svg") as SVGSVGElement | null;
+                const availH = this.root.clientHeight;
+                if (!svg || !availH) { break; }
+                const r = this.rect(svg);
+                if (r.width <= 0 || r.height <= 0) { break; }
+                const roomH = availH - (this.contentHeight() - r.height) - 2;
+                const roomW = this.root.clientWidth - 2 * this.gut() - 4;
+                // the svg carries a fixed 6 px pad on each side: only the rest grows with the factor
+                const nx = Math.max(1, this.treeFx * (roomW - 12) / Math.max(1, r.width - 12));
+                const ny = Math.max(1, this.treeFy * (roomH - 12) / Math.max(1, r.height - 12));
+                if (Math.abs(nx - this.treeFx) < 0.005 && Math.abs(ny - this.treeFy) < 0.005) { break; }
+                this.treeFx = Math.floor(nx * 1000) / 1000; this.treeFy = Math.floor(ny * 1000) / 1000;
+                const fresh = this.buildTree(fmt);
+                this.root.replaceChild(fresh, tree);
+                tree = fresh;
+            }
             // 1.7 maximize: the cards grow (or shrink) until the tree fills the tile — ×0.8 … ×1.6
-            for (let pass = 0; this.maxi() && ui.treeZoom == null && pass < 3; pass++) {
+            for (let pass = 0; this.maxi() && !fill && ui.treeZoom == null && pass < 3; pass++) {
                 const svg = tree.querySelector("svg") as SVGSVGElement | null;
                 const availH = this.root.clientHeight;
                 if (!svg || !availH) { break; }
@@ -5467,7 +5541,8 @@ export class Visual implements IVisual {
         // "back to template" (and does not change) because 1.8's T01A adds a switch
         const stored = this.lastDv?.metadata?.objects?.["columns"];
         for (const [k, v] of Object.entries(sw.cols)) {
-            if ((TEMPLATE_SWITCHES_1_8.includes(k) || TEMPLATE_SWITCHES_1_9.includes(k)) && (stored == null || stored[k] == null)) { continue; }
+            if ((TEMPLATE_SWITCHES_1_8.includes(k) || TEMPLATE_SWITCHES_1_9.includes(k) || TEMPLATE_SWITCHES_1_10.includes(k))
+                && (stored == null || stored[k] == null)) { continue; }
             if (!this.megaSliceIs(k, v)) { return tpl; }
         }
         if (sw.title.headline != null && this.settings.titleCard.headline.value !== sw.title.headline) { return tpl; }
@@ -7814,12 +7889,21 @@ export class Visual implements IVisual {
                 const tail = lastAc + 1;
                 const planStart = refScen !== "" && refScen !== "py" && tail > 0 && tail < slots.length
                     && slots.slice(tail).every(sl => sl.v == null && sl.ref != null) ? tail : -1;
+                // 1.10 the scenario tags of the sheet 11A: "AC" under the first actual period, "FC"
+                // under the first forecast period, "PL" under the first plan-only period (until 1.9 the
+                // first tag named the whole series, "AC&FC", and ran out of the card)
+                const firstFc = slots.findIndex(sl => sl.v != null && sl.style === "fc");
+                const code0 = firstFc === 0 ? "FC" : "AC";
                 slots.forEach((sl, i) => {
-                    sl.tag = this.monthLabel(months[i]) + (i === 0 ? " " + front
-                        : i === planStart ? " " + refScen.toUpperCase() : "");
+                    sl.tag = this.monthLabel(months[i]) + (i === 0 ? " " + code0
+                        : i === firstFc ? " FC"
+                            : i === planStart ? " " + refScen.toUpperCase() : "");
                     sl.label = sl.v != null || sl.ref != null;
                 });
-                return { slots, refScen, ref2Scen, all: true, planStart };
+                // the line between actual and plan (1.8.3); without a plan-only tail before the forecast
+                const sep = planStart >= 0 ? planStart
+                    : firstFc > 0 && slots.slice(firstFc).every(sl => sl.v == null || sl.style === "fc") ? firstFc : -1;
+                return { slots, refScen, ref2Scen, all: true, planStart, sep };
             }
             slots[0].tag = `${this.monthLabel(months[0])} ${front}`;
             slots[n - 1].tag = `${this.monthLabel(months[n - 1])} ${scen}`;
@@ -7897,7 +7981,7 @@ export class Visual implements IVisual {
 
     /** value/period label of a card chart, clamped into the chart box */
     private treeLabel(g: SVGGElement, box: { x: number; w: number }, cx: number, y: number,
-        text: string, fs: number, color: string): void {
+        text: string, fs: number, color: string): SVGTextElement {
         const ns = "http://www.w3.org/2000/svg";
         const t = document.createElementNS(ns, "text");
         const half = text.length * fs * 0.3;
@@ -7909,6 +7993,12 @@ export class Visual implements IVisual {
         t.setAttribute("fill", color);
         t.textContent = text;
         g.appendChild(t);
+        return t;
+    }
+
+    /** 1.10 columns.treeFill: a value / period font on a card, never below the floor of a filled tree */
+    private treeFs(px: number): number {
+        return this.treeLblMin > px ? this.treeLblMin : px;
     }
 
     /** period/scenario tags under a card chart: first one left, last one right */
@@ -7916,8 +8006,12 @@ export class Visual implements IVisual {
         slotW: number, s: number, rightInset: number, every = false): void {
         const ns = "http://www.w3.org/2000/svg";
         const n = tags.length;
-        const tfs = 7 * s;
-        const y = box.y + box.h + 8 * s;
+        const tfs = this.treeFs(7 * s);
+        // 1.10 a larger floor font (treeFill) keeps the gap in proportion to the type
+        const y = box.y + box.h + (tfs > 7 * s ? tfs * 8 / 7 : 8 * s);
+        // 1.10 a centred tag stays inside the card: it may reach under the chevron strip on the
+        // right, never past the chart's left edge (it is shortened instead, see fitLabel)
+        const right = box.x + box.w + rightInset;
         tags.forEach((tag, i) => {
             if (!tag) { return; }
             const first = i === 0;
@@ -7925,8 +8019,14 @@ export class Visual implements IVisual {
             // 1.8 every period labelled (treeAllLabels): each tag centred under its column
             const wide = n <= 4 || every;
             const maxW = wide ? slotW : box.w * 0.5 - (first ? 0 : rightInset);
+            const sp = every ? tag.indexOf(" ") : -1;
+            const line1 = this.fitLabel(sp > 0 ? tag.slice(0, sp) : tag, maxW, tfs);
+            const line2 = sp > 0 ? this.fitLabel(tag.slice(sp + 1), maxW, tfs) : "";
             if (wide) {
-                t.setAttribute("x", (box.x + (i + 0.5) * slotW).toFixed(2));
+                const cx = box.x + (i + 0.5) * slotW;
+                const half = Math.max(line1.length, line2.length) * tfs * 0.28;
+                const x = Math.min(Math.max(cx, box.x + half), right - half);
+                t.setAttribute("x", (half * 2 > right - box.x ? cx : x).toFixed(2));
                 t.setAttribute("text-anchor", "middle");
             } else {
                 t.setAttribute("x", (first ? box.x : box.x + box.w - rightInset).toFixed(2));
@@ -7938,13 +8038,12 @@ export class Visual implements IVisual {
             t.setAttribute("fill", C.soft);
             // 1.8 every period labelled: "2021 AC" as the sheet prints it, the
             // scenario code on a second line under the year (no truncation)
-            const sp = every ? tag.indexOf(" ") : -1;
-            t.textContent = this.fitLabel(sp > 0 ? tag.slice(0, sp) : tag, maxW, tfs);
+            t.textContent = line1;
             g.appendChild(t);
             if (sp > 0) {
                 const t2 = t.cloneNode(false) as SVGTextElement;
                 t2.setAttribute("y", (y + tfs * 1.05).toFixed(2));
-                t2.textContent = this.fitLabel(tag.slice(sp + 1), maxW, tfs);
+                t2.textContent = line2;
                 g.appendChild(t2);
             }
         });
@@ -8026,7 +8125,7 @@ export class Visual implements IVisual {
         // parent and leaf cards stay on one grid)
         if (series.all) { box = { ...box, w: box.w - Math.max(rightInset, 14 * s) }; rightInset = 0; }
         const isRatio = node.row.rowType === "kpi";
-        const lfs = 7.5 * s;
+        const lfs = this.treeFs(7.5 * s);
         let min = 0; let max = 0;
         for (const sl of slots) {
             for (const v of [sl.v, sl.ref, sl.ref2]) {
@@ -8122,10 +8221,16 @@ export class Visual implements IVisual {
                 ? (series.all && !node.row.kfmt ? fmt.pct(x).replace("%", "") : this.kpiText(node, x, fmt, false, y => this.treeNum(y, fmt, false, cardDec)))
                 : this.treeNum(x, fmt, false, cardDec);
             if (sl.v != null && sl.label) {
-                this.treeLabel(g, box, acCx, sl.v >= 0 ? yOf(sl.v) - 2.5 : yOf(sl.v) + lfs, lbl(sl.v), lfs, C.text);
+                // 1.10 a column with the plan outline behind it: the number stands over the higher of
+                // both (until 1.9 it sat on the column and covered a higher outline)
+                const outline = sl.ref != null && (series.refScen === "pl" || series.refScen === "plfy");
+                const top = !outline ? sl.v : sl.v >= 0 ? Math.max(sl.v, sl.ref!) : Math.min(sl.v, sl.ref!);
+                const el = this.treeLabel(g, box, acCx, sl.v >= 0 ? yOf(top) - 2.5 : yOf(top) + lfs, lbl(sl.v), lfs, C.text);
+                this.treeHlC?.push({ el, kind: "value", i, scen: sl.style });
             } else if (sl.v == null && sl.ref != null && sl.label) {
                 // 1.8 a plan-only period (ROI tree 2026 / 2027 PL): the plan value over its outline
-                this.treeLabel(g, box, refCx, sl.ref >= 0 ? yOf(sl.ref) - 2.5 : yOf(sl.ref) + lfs, lbl(sl.ref), lfs, C.text);
+                const el = this.treeLabel(g, box, refCx, sl.ref >= 0 ? yOf(sl.ref) - 2.5 : yOf(sl.ref) + lfs, lbl(sl.ref), lfs, C.text);
+                this.treeHlC?.push({ el, kind: "value", i, scen: series.refScen === "plfy" ? "pl" : series.refScen });
             }
         });
 
@@ -8137,13 +8242,14 @@ export class Visual implements IVisual {
         g.appendChild(axis);
         // 1.8.3 every period labelled (11A): a thin line separates the actual periods
         // from the plan-only tail, from half the chart height down through the tags
-        const k = series.planStart ?? -1;
+        const k = series.sep ?? series.planStart ?? -1;
         if (series.all && k > 0) {
             const sx = Math.round(box.x + k * slotW) + 0.5;
             const sep = document.createElementNS(ns, "line");
             sep.setAttribute("x1", sx.toFixed(2)); sep.setAttribute("x2", sx.toFixed(2));
             sep.setAttribute("y1", (zeroY - (zeroY - top) * 0.5).toFixed(2));
-            sep.setAttribute("y2", (box.y + box.h + 8 * s + 7 * s * 1.05).toFixed(2));
+            const tfs = this.treeFs(7 * s);
+            sep.setAttribute("y2", (box.y + box.h + (tfs > 7 * s ? tfs * 8 / 7 + tfs * 1.05 : 8 * s + 7 * s * 1.05)).toFixed(2));
             sep.setAttribute("stroke", C.ac); sep.setAttribute("stroke-width", "1");
             sep.setAttribute("shape-rendering", "crispEdges");
             sep.setAttribute("data-pnl", "tree-scen-sep");
@@ -8163,7 +8269,7 @@ export class Visual implements IVisual {
         const ref = this.ui!.ref;
         const months = this.model!.months;
         const isRatio = node.row.rowType === "kpi";
-        const lfs = 7.5 * s;
+        const lfs = this.treeFs(7.5 * s);
         const refLabel = "Δ" + ref.toUpperCase();
         const acs = node.series.ac; const refs = node.series[ref];
         const inv = node.row.displayInvert ? -1 : 1;
@@ -8261,7 +8367,7 @@ export class Visual implements IVisual {
         const acv = this.treeAc(node);
         const refv = this.has[ref] ? this.ytdDisplay(node, ref) : null;
         if (acv == null && refv == null) { this.treeHint(g, box, s, "–"); return; }
-        const lfs = 7.5 * s;
+        const lfs = this.treeFs(7.5 * s);
         const num = (v: number, plus: boolean): string =>
             isRatio ? this.kpiText(node, v, fmt, plus, x => this.treeNum(x, fmt)) : this.treeNum(v, fmt, plus);
 
@@ -8881,7 +8987,14 @@ export class Visual implements IVisual {
         } else {
             // chart area — the bridge needs no period tags, so it may use the strip
             const chartTop = card.y + pad + tfs + 6 * s;
-            const bottom = ui.treeCard === "bridge" ? 7 * s : 15 * s;
+            // 1.10 a floor font (treeFill) widens the strip of the period tags with it
+            const tagFs = this.treeFs(7 * s);
+            const tagOff = tagFs > 7 * s ? tagFs * 8 / 7 : 8 * s;
+            // 1.10 every period labelled: the scenario code on the second tag line stays inside the card
+            // (until 1.9 its baseline sat on the card edge and the code ran out of the card)
+            const twoLine = ui.treeCard === "months" && this.settings.columnsCard.treeAllLabels.value === true;
+            const bottom = ui.treeCard === "bridge" ? 7 * s : twoLine ? tagOff + tagFs * 1.45
+                : tagFs > 7 * s ? tagFs * 15 / 7 : 15 * s;
             const area = {
                 x: card.x + pad + (vColor ? 3 * s : 0), y: chartTop,
                 w: geo.cw - 2 * pad - (vColor ? 3 * s : 0), h: cardH - (chartTop - card.y) - bottom,
@@ -10085,10 +10198,16 @@ export class Visual implements IVisual {
         }
 
         // 1.7 maximize: treeK lets the cards fill the tile (1 otherwise)
-        const s = this.fontScale() * (ui.density === "compact" ? 0.9 : 1) * this.treeK;
-        const cw = TREE_CARD_W * s;
-        const chFull = TREE_CARD_H * s; const chSmall = TREE_CARD_H_COMPACT * s;
-        const gx = TREE_GAP_X * s; const gy = TREE_GAP_Y * s; const sub = TREE_GAP_SUB * s;
+        const base = this.fontScale() * (ui.density === "compact" ? 0.9 : 1) * this.treeK;
+        // 1.10 columns.treeFill: the cards take the width (fx) and height (fy) of the tile, the type the
+        // smaller of both (at most ×1.6); values and periods keep at least 10 px. Off: fx = fy = 1
+        const fill = this.treeFillOn();
+        const fx = fill ? this.treeFx : 1; const fy = fill ? this.treeFy : 1;
+        const s = fill ? base * Math.min(fx, fy, 1.6) : base;
+        this.treeLblMin = fill ? TREE_FILL_MIN_PX : 0;
+        const cw = TREE_CARD_W * base * fx;
+        const chFull = TREE_CARD_H * base * fy; const chSmall = TREE_CARD_H_COMPACT * base * fy;
+        const gx = TREE_GAP_X * base * fx; const gy = TREE_GAP_Y * base * fy; const sub = TREE_GAP_SUB * base * fy;
         const rootCard = ctx.rootCard;
         const all = ctx.cards;
         // card size follows fontScale/density; on top of that a deep level

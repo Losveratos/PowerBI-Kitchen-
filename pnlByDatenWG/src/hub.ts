@@ -31,6 +31,13 @@ export const TEMPLATE_SWITCHES_1_8 = ["structureTotal", "keepBlockOrder"];
  */
 export const TEMPLATE_SWITCHES_1_9 = ["reportMonth"];
 
+/**
+ * 1.10 columns.treeFill: the view preset 11A writes it (the cards fill the tile). Same rule as the
+ * 1.8 / 1.9 switches: a report that does not store it keeps the default (off) and never counts as
+ * deviating; only the next pick of the preset writes it
+ */
+export const TEMPLATE_SWITCHES_1_10 = ["treeFill"];
+
 /** 1.7 the templates of the stock group: the balance sheet and the cash flow */
 export const STOCK_TEMPLATES = ["T05A", "T05B"];
 
@@ -104,7 +111,7 @@ export const HUB_TEMPLATES: string[] = MEGA_PRESET_KEYS.slice();
  * ("KPI factor" for the capital turnover).
  */
 export const VIEW_PRESETS: Record<string, { view: "tree"; cols: Record<string, string | number | boolean>; demo?: "roi" }> = {
-    "11A": { view: "tree", cols: { treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true }, demo: "roi" },
+    "11A": { view: "tree", cols: { treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true, treeFill: true }, demo: "roi" },
 };
 
 /** a tile of the 1.4 gallery: the template plus its finance title and its use line (resjson keys) */

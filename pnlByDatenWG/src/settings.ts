@@ -445,6 +445,9 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
     // 1.8 (B07) short series (years): every column carries its value and its period
     treeAllLabels = toggle("treeAllLabels", "Columns_TreeAllLabels", "Label every period on the cards",
         "Every column of the card chart carries its value and its period, the first plan period is named. For short series such as years (ROI tree). As in the sheet 11A (1.8.3): one decimal per card, negative actuals middle gray, plan periods lightly filled, a line between actual and plan (not in high contrast, not against PY). Off: first, last and extreme value only. Default: off", false);
+    // 1.10 (sheet 11A) the cards grow until the tree fills the tile
+    treeFill = toggle("treeFill", "Columns_TreeFill", "Cards fill the tile",
+        "The cards grow in width until the tree fills the tile width and in height up to the tile height; the type grows with the smaller of both, at most ×1.6. Values and periods on the cards stay at least 10 px. The template 11A switches it on. Default: off", false);
 
     // ---- mega table (IBCS templates T01–T04, 12A–12H, 1.7 T05A / T05B) ----
     template = dropdown("template", "Mega_Template", "Template (IBCS table)",
@@ -554,7 +557,7 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
         description: "Start of the tree and Sankey views — visible in those views",
         descriptionKey: "Desc_Columns_GroupTree",
         collapsible: true,
-        slices: [this.treeRoot, this.treeLevel, this.treeCard, this.treeStatus, this.treeAllLabels]
+        slices: [this.treeRoot, this.treeLevel, this.treeCard, this.treeStatus, this.treeAllLabels, this.treeFill]
     });
 
     name: string = "columns";

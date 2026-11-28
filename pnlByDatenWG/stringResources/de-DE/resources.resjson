@@ -121,6 +121,8 @@
   "Desc_Columns_TreeStatus": "Kartenrand und Δ% im Kartenkopf in der Abweichungsfarbe. Standard: an",
   "Columns_TreeAllLabels": "Alle Perioden der Karten beschriften",
   "Desc_Columns_TreeAllLabels": "Jede Säule des Kartendiagramms trägt ihren Wert und ihre Periode, die erste Planperiode wird benannt. Für kurze Reihen wie Jahre (ROI-Baum). Wie im Blatt 11A (1.8.3): eine Nachkommastelle je Karte, negative Ist-Werte mittelgrau, Planperioden hell gefüllt, Linie zwischen Ist und Plan (nicht im hohen Kontrast, nicht gegen PY). Aus: nur erster, letzter und Extremwert. Standard: aus",
+  "Columns_TreeFill": "Karten füllen die Kachel",
+  "Desc_Columns_TreeFill": "Die Karten wachsen in der Breite, bis der Baum die Kachelbreite füllt, und in der Höhe bis zur Kachelhöhe; die Schrift wächst mit der kleineren der beiden Reserven, höchstens ×1,6. Werte und Perioden auf den Karten bleiben mindestens 10 px groß. Die Vorlage 11A schaltet es an. Standard: aus",
   "Mega_Template": "Template (IBCS-Tabelle)",
   "Desc_Mega_Template": "Setzt die Schalter darunter auf die Template-Vorgaben — danach ist jeder Schalter frei. Bilanz (T05A) und Cashflow (T05B) setzen zusätzlich Bestand & Fluss. Standard: aus (klassische Tabelle)",
   "Mega_Minuend": "Analysiertes Szenario (Minuend)",

@@ -646,6 +646,11 @@
                         "bool": true
                     }
                 },
+                "treeFill": {
+                    "type": {
+                        "bool": true
+                    }
+                },
                 "treeLevel": {
                     "type": {
                         "numeric": true
