@@ -685,10 +685,14 @@ export function periodKey(label: string, slashDayFirst = false): { kind: string;
 }
 
 /** 1.60: a label predicate of a thinned category axis; catSpan = bands of room per label */
-type CatPredicate = ((i: number) => boolean) & { catSpan?: number; catSpanEnd?: number };
+type CatPredicate = ((i: number) => boolean) & { catSpan?: number; catSpanEnd?: number; catWMax?: number };
 /** 1.60: room factor of a thinned category label (1 = one band) */
 function catSpanOf(pred: (i: number) => boolean): number {
     return (pred as CatPredicate).catSpan ?? 1;
+}
+/** 1.60: widest label of a thinned axis (the neighbour estimate of thinnedLabelX), 0 = unknown */
+function catWMaxOf(pred: (i: number) => boolean): number {
+    return (pred as CatPredicate).catWMax ?? 0;
 }
 /** 1.60 (RC review N2): bands between the last period (labelled flush right) and the label before */
 function catEndOf(pred: (i: number) => boolean): number {
@@ -3205,7 +3209,20 @@ export class Visual implements IVisual {
                     }
                     return dt || this.looksLikeTime(labels);
                 };
-                this.capTimeAxis = (leafDate || this.looksLikeTime(leafLabels)) && lv.slice(0, -1).every(levelTime);
+                // final review A-N4: an upper level also counts as time with quarter names ("Qtr 1",
+                // "Qrtl 1", "Quartal 1") or, below a time level, month and day numbers (1 to 31)
+                const looseTime = (l: typeof leaf, parentTime: boolean): boolean => {
+                    const labels = [...new Set(l.values.map(v => this.categoryLabel(v).trim()))];
+                    if (labels.length > 0 && labels.every(x => /^(q|qtr|qrtl|quartal|quarter|trim)\.?\s*[1-4]$/i.test(x))) { return true; }
+                    return parentTime && labels.length > 0 && labels.every(x => /^\d{1,2}$/.test(x) && +x >= 1 && +x <= 31);
+                };
+                let upperOk = true, parentTime = false;
+                for (const l of lv.slice(0, -1)) {
+                    const isT = levelTime(l) || looseTime(l, parentTime);
+                    if (!isT) { upperOk = false; break; }
+                    parentTime = true;
+                }
+                this.capTimeAxis = (leafDate || this.looksLikeTime(leafLabels)) && upperOk;
                 if (this.capTimeAxis) {
                     const keys = new Map<string, number>();
                     let kind: string | null = null, ok = true;
@@ -3222,7 +3239,7 @@ export class Visual implements IVisual {
                         const cat = labels.join(" · ");
                         if (keys.has(cat)) { continue; }
                         const raw = leaf.values[i];
-                        if (lv.length === 1 && raw instanceof Date) {
+                        if (raw instanceof Date) {
                             if (kind != null && kind !== "date") { ok = false; break; }
                             kind = "date";
                             keys.set(cat, raw.getTime());
@@ -10204,10 +10221,10 @@ export class Visual implements IVisual {
             const isHl = this.isEmph(cfg, p.cat);
             if (showCatAt(i) || isHl) {
                 const spanW = showCatAt(i) ? catSpanOf(showCatAt) : 1;
-                const ctTxt = this.truncate(p.cat, step * spanW - 2, cf);
+                const ctTxt = this.truncate(p.cat, spanW > 1 ? Math.min(step * spanW - 2, bandEnd - bandStart - 4) : step * spanW - 2, cf);
                 // RC review N4: thinned labels stay inside the band area
                 const atW = spanW > 1 ? this.thinnedLabelX(x, this.textWidth(ctTxt, cf, isHl), bandStart, bandEnd, step * spanW,
-                    step * catEndOf(showCatAt))
+                    step * catEndOf(showCatAt), catWMaxOf(showCatAt), isHl)
                     : { x, anchor: "middle" as const };
                 if (atW) {
                     const ct = this.el("text", {
@@ -15795,7 +15812,7 @@ export class Visual implements IVisual {
             const isHl = this.isEmph(cfg, p.cat);
             if (showCatAt(i) || isHl) {
                 this.drawCategoryLabel(g, p.cat, cx(i), "columns", cf, region, step, rect, cfg.ink, isHl,
-                    showCatAt(i) ? catSpanOf(showCatAt) : 1, catEndOf(showCatAt));
+                    showCatAt(i) ? catSpanOf(showCatAt) : 1, catEndOf(showCatAt), catWMaxOf(showCatAt));
             }
             cum += Math.max(p.value as number, 0) / (total || 1) * 100;
             if (cross < 0 && cum >= 80) { cross = i; }
@@ -19314,7 +19331,7 @@ export class Visual implements IVisual {
         };
         const mkSegFont = Math.round(lf * 0.92);
         // 1.59: per row the group and its total numbers (label, Σ panel, total column)
-        const emphRowVal: { g: SVGGElement; texts: SVGTextElement[]; seg?: boolean }[] = [];
+        const emphRowVal: { g: SVGGElement; texts: SVGTextElement[]; segOnly?: SVGTextElement }[] = [];
 
         cats.forEach((c, i) => {
             const gCat = this.el("g", {}, blocksActive ? blockGs[blockOfRow[i]] : marks) as SVGGElement;
@@ -19428,7 +19445,7 @@ export class Visual implements IVisual {
             // labelled segment shows its value once, not "2,5M | 2,5M"
             // review B1 (since 1.59): a row of ONE labelled segment has no total label; its segment
             // value is the total and takes the "value" ellipse
-            if (segN === 1 && segLabelled === 1 && segOnly && !mekko) { emphRowVal[i].texts.push(segOnly); emphRowVal[i].seg = true; }
+            if (segN === 1 && segLabelled === 1 && segOnly && !mekko && !norm) { emphRowVal[i].segOnly = segOnly; }
             if (cfg.showLabels && !norm && showTotalAt(i) && !(segN === 1 && segLabelled === 1)) {
                 const up = posTot[i] > 0 || negTot[i] === 0;
                 emphRowVal[i].texts.push(this.tagEmph(this.drawEndLabelAt(gCat, pos(i) + bw / 2, up ? capV(posTot[i]) : negTot[i], up, scale,
@@ -19444,7 +19461,7 @@ export class Visual implements IVisual {
             if (mekko ? mkLabelY.has(i) : showCatAt(i) || isHl) {
                 this.drawCategoryLabel(gCat, rowLabels[i], mekko ? rowY(i) : pos(i) + bw / 2, orientation, cf,
                     scenOn ? { ...region, h: region.h - (cf + 2) } : region, rh, rect, cfg.ink, isHl,
-                    !mekko && showCatAt(i) ? catSpanOf(showCatAt) : 1, catEndOf(showCatAt));
+                    !mekko && showCatAt(i) ? catSpanOf(showCatAt) : 1, catEndOf(showCatAt), catWMaxOf(showCatAt));
                 // rest categories (top-N rest, "Sonstige") italic while the stack is
                 // sorted or the rest is the top-N aggregate (B04 rule)
                 const restCat = series.some(sn => cell.get(`${c}¦${sn}`)?.isRest);
@@ -19812,7 +19829,10 @@ export class Visual implements IVisual {
             emphRowVal.forEach((r, i) => {
                 if (r && (this.emphPlain(cfg, cats[i]) || (blocksActive && this.emphPlain(cfg, rowLabels[i]))
                     || this.emphTileHit(cfg, cats[i].trim().toLowerCase()))) {
-                    this.pushEmphTarget(r.g, cfg, { role: "value", texts: r.texts, cat: cats[i], ...(r.seg ? { seg: true } : {}) });
+                    this.pushEmphTarget(r.g, cfg, { role: "value", texts: r.texts, cat: cats[i] });
+                    // review B1: a value stack of ONE segment rings that segment (it is the total);
+                    // a separate target, so the totals panel of a 100 % stack keeps its ring
+                    if (r.segOnly) { this.pushEmphTarget(r.g, cfg, { role: "value", seg: true, texts: [r.segOnly], cat: cats[i] }); }
                 }
             });
         }
@@ -20333,10 +20353,11 @@ export class Visual implements IVisual {
         for (let i = 0; i < n; i++) {
             const hl = emphAt(i);
             if (!showCatAt(i) && !hl) { continue; }
-            const txt = this.truncate(leaf[i], Math.max(step * Math.max(2, spanA) - 4, cf), cf);
+            const txt = this.truncate(leaf[i], spanA > 1 ? Math.min(step * spanA - 4, bandEnd - bandStart - 4)
+                : Math.max(step * Math.max(2, spanA) - 4, cf), cf);
             // RC review N4: thinned labels stay inside the band area
             const at = spanA > 1 ? this.thinnedLabelX(X(i), this.textWidth(txt, cf, hl), bandStart, bandEnd, step * spanA,
-                step * catEndOf(showCatAt))
+                step * catEndOf(showCatAt), catWMaxOf(showCatAt), hl)
                 : { x: X(i), anchor: "middle" as const };
             if (!at) { continue; }
             const t = this.el("text", { x: at.x, y: yTick, "text-anchor": at.anchor, "font-size": cf, fill: cfg.ink,
@@ -21575,10 +21596,11 @@ export class Visual implements IVisual {
         P.forEach((per, i) => {
             const hl = emphAt(i);
             if (!showCatAt(i) && !hl) { return; }
-            const txt = this.truncate(per.label, Math.max(step * spanS + 4, cf), cf);
+            const txt = this.truncate(per.label, spanS > 1 ? Math.min(step * spanS + 4, bandEnd - bandStart - 4)
+                : Math.max(step * spanS + 4, cf), cf);
             // RC review N4: thinned labels stay inside the band area
             const at = spanS > 1 ? this.thinnedLabelX(center(i), this.textWidth(txt, cf, hl), bandStart, bandEnd, step * spanS,
-                step * catEndOf(showCatAt))
+                step * catEndOf(showCatAt), catWMaxOf(showCatAt), hl)
                 : { x: center(i), anchor: "middle" as const };
             if (!at) { return; }
             const t = this.el("text", { x: at.x, y: yTick, "text-anchor": at.anchor, "font-size": cf, fill: cfg.ink,
@@ -22891,7 +22913,8 @@ export class Visual implements IVisual {
             const isHl = this.isEmph(cfg, p.cat);
             if (showCatAt(i) || isHl) {
                 this.drawCategoryLabel(g, p.cat, pos + slotW / 2, orientation, cfg.catFont,
-                    catRegion, step, panels.main, cfg.ink, isHl, showCatAt(i) ? catSpanOf(showCatAt) : 1, catEndOf(showCatAt));
+                    catRegion, step, panels.main, cfg.ink, isHl, showCatAt(i) ? catSpanOf(showCatAt) : 1, catEndOf(showCatAt),
+                    catWMaxOf(showCatAt));
                 if (cfg.sortByImpact && isRestRow(p)) { g.lastElementChild?.setAttribute("font-style", "italic"); }
             }
 
@@ -25804,7 +25827,10 @@ export class Visual implements IVisual {
             // that would run into it are left out
             const hl = new Set<number>();
             if (hlAt) { for (let i = 0; i < n; i++) { if (hlAt(i)) { hl.add(i); } } }
-            const nearHl = (i: number) => { for (const h of hl) { if (h !== i && Math.abs(h - i) < kc) { return true; } } return false; };
+            // final review A-N1: thinned labels keep kEnd bands (1,5 × the widest label) from a
+            // highlight, so neither the flush last label nor an edge-clamped highlight overlaps
+            const kEndH = Math.max(kc, Math.ceil((1.5 * wMax + 6) / Math.max(step, 1e-3)));
+            const nearHl = (i: number) => { for (const h of hl) { if (h !== i && Math.abs(h - i) < kEndH) { return true; } } return false; };
             // RC review N2: the last period keeps its label (flush right at the edge), the raster
             // before it starts far enough away for that
             const kEnd = Math.max(kc, Math.ceil((1.5 * wMax + 6) / Math.max(step, 1e-3)));
@@ -25812,6 +25838,7 @@ export class Visual implements IVisual {
             const every = ((i: number) => hl.has(i) || (onGrid(i) && (hl.size === 0 || !nearHl(i)))) as CatPredicate;
             every.catSpan = kc;
             every.catSpanEnd = kEnd;
+            every.catWMax = wMax;
             return every;
         }
         return extremes();
@@ -26359,33 +26386,39 @@ export class Visual implements IVisual {
     /**
      * 1.60 (RC review N2, N4): x and anchor of a thinned category label inside [lo, hi]: centred
      * when it fits, flush to the edge it would cross when it stays clear of the neighbour
-     * `gap` px away (so the last and first periods keep their label), else null (left out)
+     * `gap` (left) or `gapEnd` (right) px away, else null (left out). The raster keeps the
+     * last period clear (gapEnd = 1,5 × the widest label), at the left edge a label rarely fits
+     * flush. wN = width assumed for the neighbour (the widest label of the axis), so unequal
+     * labels never touch. force (highlights): never null, clamped into [lo, hi]
      */
-    private thinnedLabelX(center: number, w: number, lo: number, hi: number, gap: number, gapEnd = gap):
-        { x: number; anchor: "middle" | "start" | "end" } | null {
+    private thinnedLabelX(center: number, w: number, lo: number, hi: number, gap: number, gapEnd = gap,
+        wN = w, force = false): { x: number; anchor: "middle" | "start" | "end" } | null {
         // 1 px inside the edges (canvas metrics run a little narrower than the drawn text)
         lo += 1; hi -= 1;
         if (center - w / 2 >= lo && center + w / 2 <= hi) { return { x: center, anchor: "middle" }; }
-        if (w > hi - lo) { return null; }
+        const nW = Math.max(w, wN);
         if (center + w / 2 > hi) {
-            return hi - w >= center - gapEnd + w / 2 + 4 ? { x: hi, anchor: "end" } : null;
+            if (force || hi - w >= center - gapEnd + nW / 2 + 4) { return { x: hi, anchor: "end" }; }
+            return null;
         }
-        return lo + w <= center + gap - w / 2 - 4 ? { x: lo, anchor: "start" } : null;
+        if (force || lo + w <= center + gap - nW / 2 - 4) { return { x: lo, anchor: "start" }; }
+        return null;
     }
 
     private drawCategoryLabel(parent: SVGElement, text: string, bandCenter: number,
         orientation: Orientation, fontSize: number, region: Rect,
-        step: number, mainRect: Rect, ink = INK, bold = false, span = 1, spanEnd = span): void {
+        step: number, mainRect: Rect, ink = INK, bold = false, span = 1, spanEnd = span, wN = 0): void {
         let attrs: Record<string, string | number>;
         let maxW: number;
         if (orientation === "columns") {
             attrs = { x: bandCenter, y: region.y + region.h - 3, "text-anchor": "middle" };
-            maxW = step * span - 2;
+            // final review A-N2: never wider than the region (a label wider than a tile is cut, not dropped)
+            maxW = span > 1 ? Math.min(step * span - 2, region.w - 4) : step * span - 2;
             // 1.60: a thinned label (span > 1) that would reach over the edge of its region sits
             // flush at that edge when it clears its neighbour, else it is left out
             if (span > 1) {
                 const w = this.textWidth(this.truncate(text, maxW, fontSize), fontSize, bold);
-                const at = this.thinnedLabelX(bandCenter, w, region.x, region.x + region.w, step * span, step * spanEnd);
+                const at = this.thinnedLabelX(bandCenter, w, region.x, region.x + region.w, step * span, step * spanEnd, wN, bold);
                 if (!at) { return; }
                 attrs = { ...attrs, x: at.x, "text-anchor": at.anchor };
             }

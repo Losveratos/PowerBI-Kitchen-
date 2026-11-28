@@ -331,7 +331,8 @@ Stufe c1250 bytegleich mit 1.59). Dann ab k > 4 Kategorien je Beschriftung
 (k aus der geschätzten Textbreite und der echten Bandbreite, nicht auf 1 px geklemmt) jede k-te Beschriftung ab der
 letzten, als `CatPredicate` mit `catSpan = k` (Breite an den 24 längsten Beschriftungen gemessen), die letzte Periode
 immer, die Beschriftung davor `catSpanEnd` Bänder entfernt; hervorgehobene Kategorien (`hlAt`) voll, ausgedünnte Nachbarn
-näher als k entfallen; `drawCategoryLabel(…, span, spanEnd)` gibt ihr `step · span − 2` Platz;
+näher als 1,5 × die breiteste Beschriftung entfallen, die Hervorhebung selbst wird nie ausgelassen (`thinnedLabelX(…, force)`
+klemmt sie bündig an den Rand); Beschriftungen höchstens so breit wie die Region (breiter: gekürzt); `drawCategoryLabel(…, span, spanEnd)` gibt ihr `step · span − 2` Platz;
 `thinnedLabelX` setzt sie mittig, bündig an den Rand, den sie schneiden würde (wenn sie den Nachbarn freihält), sonst
 entfällt sie. Mehrjahres-Säulen, Fläche sowie Bestand und Fluss nutzen dieselbe Hilfsfunktion. Vorher: Rand und Extremwerte, auf eine Bandbreite gekürzt.
 Aufrufer: `renderChartBody` (Säulen, Linie), Stapel, Pareto, Wasserfall, Fläche, Bestand & Fluss. Der Deckel-Hinweis
@@ -339,7 +340,10 @@ bekommt eine eigene Zeile (`capRowH` in `renderDeck`, Diagramm und Fußzeile rü
 `selfCapped`/`hostCapped` zwei Zeilen). Geändert: c16, c95, c101,
 c103, c208, c208b, c209, c210, c210b, c211 (nur dort standen Ein-Zeichen-Beschriftungen). Tests c1250 bis c1259.
 Fehlerkorrektur B1: `emphRowVal` nimmt bei einer Stapelzeile mit einem beschrifteten Segment dessen Wert auf
-(`seg: true`, die Ellipse findet Segment-Tags).
+(eigenes Ziel mit `seg: true` neben dem Ziel der Summenbeschriftung; nicht im 100-%-Stapel, dort bleibt die Summenspalte).
+Zeitachse über Ebenen: jede obere Ebene muss Zeit sein (`levelTime`) oder Quartalsnamen tragen bzw. unter einer
+Zeitebene Monats- und Tagesnummern (`looseTime`); ein `Date`-Blatt liefert seinen Zeitstempel auch unter anderen Ebenen.
+Tests c1260 bis c1262, c1250 mit Prüfung der vier 1.59-Beschriftungen.
 
 *Namen ohne „IBCS“.* Nur Texte: Anzeigenamen (`Card_IbcsTitle` „ChartKitchen-Titel“, `Card_Colors` „Farben“,
 `Title_Show`, `Enum_Orientation_Table`/`_Pnl`, `Chart_Template` „Chart-Vorlage“), Oberfläche (`Hub_*`, `Tour_1_B`,

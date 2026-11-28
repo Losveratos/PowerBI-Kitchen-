@@ -101,7 +101,8 @@
   Zeile unter dem Diagramm steht der Hinweis „5.000 von N Kategorien gezeichnet, Rest zusammengefasst“ bzw. „Letzte 5.000
   von N Perioden gezeichnet“, auch in der Leseansicht; greift zusätzlich die Obergrenze von 30.000 Zeilen, stehen beide
   Zeilen übereinander unter dem Diagramm. Als Zeitachse gilt eine Achse nur, wenn jede Kategorie-Ebene Zeit ist (Jahr ›
-  Monat ja, Kunde › Monat nein); Textdaten der Form „a/b/jjjj“ werden für die ganze Spalte gleich gelesen (Tag zuerst,
+  Monat ja, Kunde › Monat nein; eine obere Ebene mit Quartalsnamen wie „Qtr 1“ oder mit Monats- und Tagesnummern unter
+  einer Zeitebene zählt mit, also auch Jahr › Quartal › Datum); Textdaten der Form „a/b/jjjj“ werden für die ganze Spalte gleich gelesen (Tag zuerst,
   sobald ein Wert über 12 vorn steht), widersprechen sich die Werte, gilt die Reihenfolge der Achse.
   Ungedeckelt bleiben Tabelle (bis 30.000 Zeilen), Scatter, GuV und Daten mit Zeilentyp. Grenzen: Auf der Zeitachse gibt
   es keine Ausnahmen, die Achse bleibt lückenlos; Kommentare und Hervorhebungen älterer Perioden entfallen dann (die
@@ -116,7 +117,8 @@
 - **Sehr dichte Kategorienachsen in Säulen und Linie:** Ist ein Band schmaler als etwa drei Zeichen und die Auslassung
   (bisher blieben dort nur Rand und Extremwerte, auf ein bis zwei Zeichen gekürzt, etwa „2“), zeigt die Achse jede n-te
   Beschriftung in voller Länge; die letzte Periode ist beschriftet (bündig am rechten Rand), eine hervorgehobene Kategorie
-  steht fett in voller Länge und Nachbarn, die sie schneiden würden, entfallen. Die Breite wird an den längsten
+  steht immer fett in voller Länge (am Rand bündig) und Nachbarn, die sie schneiden würden, entfallen. Ist ein Name
+  breiter als die Kachel, wird er auf die Kachel gekürzt. Die Breite wird an den längsten
   Beschriftungen gemessen (auch japanische Datumsangaben bleiben ungekürzt). Eine Beschriftung, die über den Rand ihrer
   Kachel reichen würde und nicht bündig passt, entfällt. Gilt auch für Stapel, Pareto, Wasserfall, Fläche sowie Bestand
   und Fluss. Breitere Bänder (zum Beispiel 12 Säulen mit langen Namen) zeichnen unverändert wie 1.59. Bestehende
@@ -124,7 +126,8 @@
   c208 bis c211).
 - **Fehlerkorrektur (seit 1.59): Ellipse an einteiligen Stapelzeilen.** Eine beim Namen hervorgehobene Stapelzeile mit
   nur einem Segment bekommt mit Stil Ellipse und „Ellipse um: Wert“ die Ellipse um ihren Segmentwert (er ist die Summe;
-  eine eigene Summenbeschriftung gibt es dort nicht). Mehrteilige Zeilen bleiben wie bisher.
+  eine eigene Summenbeschriftung gibt es dort nicht). Mehrteilige Zeilen und 100-%-Stapel bleiben wie bisher (dort trägt
+  die absolute Summe in der Summenspalte die Ellipse, nicht „100,0“).
 - **Namen ohne „IBCS“.** Formatbereich und Oberfläche nennen IBCS nicht mehr als Bezeichnung (alle vier Sprachen):
   Karte „IBCS-Titel“ heißt „ChartKitchen-Titel“ (Schalter „Titel anzeigen“), „IBCS-Farben“ heißt „Farben“, die
   Chart-Typen „Tabelle (IBCS)“ und „GuV-Statement (IBCS)“ heißen „Tabelle“ und „GuV-Statement“, „IBCS-Chart-Vorlage“
