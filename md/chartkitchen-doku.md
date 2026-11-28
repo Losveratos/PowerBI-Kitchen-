@@ -849,17 +849,18 @@ Ein Kartenband liest sich seit 1.58 wie eine Tabelle: gleiche Positionen, gleich
 
 ### Höchstens 5.000 Kategorien je Zeichnung (seit 1.60)
 
-![Säulen über 6.000 Tage, gezeichnet die letzten 5.000, Hinweis unten rechts](../doku-assets/feature-draw-cap.png)
+![Säulen über 6.000 Tage, gezeichnet die letzten 5.000, Datumsachse in Abständen beschriftet, Hinweis darunter](../doku-assets/feature-draw-cap.png)
 
-*6.000 Tageswerte als Säulen: Auf der Zeitachse zeichnet das Visual die letzten 5.000 Perioden ohne Rest, unten rechts steht „Letzte 5.000 von 6.000 Perioden gezeichnet“.*
+*6.000 Tageswerte als Säulen: Auf der Zeitachse zeichnet das Visual die letzten 5.000 Perioden ohne Rest. Die dichte Achse zeigt volle Datumsbeschriftungen in Abständen, der Hinweis „Letzte 5.000 von 6.000 Perioden gezeichnet“ steht in einer eigenen Zeile darunter.*
 
 1. Säulen, Balken, Linie, Stapel, KPI-Karten und die anderen zeichnenden Modi zeichnen ab 5.002 Kategorien (gezählt über alle Kacheln) höchstens 5.000; bis 5.001 bleibt alles gleich. So bleiben auch sehr lange Achsen bedienbar: Stapel mit 10.000 × 3 Werten zeichnen in rund einer Sekunde statt in 23 bis 34 s.
-2. **Ohne Zeitachse** bleiben die 5.000 Kategorien mit dem größten Betrag (Summe von |AC bzw. PL bzw. FC| über alle ihre Punkte), große Verluste und reine Planperioden also auch. Sie stehen mit allen Serien in der Reihenfolge der Daten, der Rest wird am Ende zu „Rest (n)“ zusammengefasst, je Serie eine Rest-Zeile; eine Rest-Zeile aus Top N nimmt den Deckel-Rest mit auf. Hinweis unten rechts: „5.000 von N Kategorien gezeichnet, Rest zusammengefasst“.
+2. **Ohne Zeitachse** bleiben die 5.000 Kategorien mit dem größten Betrag (Summe von |AC bzw. PL bzw. FC| über alle ihre Punkte), große Verluste und reine Planperioden also auch. Sie stehen mit allen Serien in der Reihenfolge der Daten, der Rest wird am Ende zu „Rest (n)“ zusammengefasst, je Serie eine Rest-Zeile; eine Rest-Zeile aus Top N nimmt den Deckel-Rest mit auf. Hinweis in einer eigenen Zeile unter dem Diagramm: „5.000 von N Kategorien gezeichnet, Rest zusammengefasst“.
 3. **Auf einer Zeitachse** (die gezeichnete, unterste Kategorie-Ebene hat Datumswerte oder überwiegend Zeitbeschriftungen wie Monat, Quartal, KW, Jahr, Datum) und bei kumulierter Sicht bleiben die letzten 5.000 Perioden, ohne Rest: nach Datum bzw. nach der erkannten Periode (auch bei absteigend sortierten Daten die neuesten), sonst in der Achsenreihenfolge der Kacheln. Eine Hierarchie Jahr › Kunde gilt nicht als Zeitachse. Hinweis: „Letzte 5.000 von N Perioden gezeichnet“.
 4. **Zuerst gezeichnet** (ohne Zeitachse; sie zählen zu den 5.000 und werden bei mehr als 5.000 selbst nach Rang gekappt): Rest-Zeilen der Daten („Sonstige“) und hervorgehobene Kategorien („Kategorien hervorheben“, Zeilentyp-Flag `emphasize`, Ellipsen-Adressen, Blattnamen einer Hierarchie); danach Kategorien mit Kommentar, solange Platz ist.
-5. Der Deckel greift erst nach YTD, QTD und R12, Top N, Ausnahmefilter, Σ- und Ø-Kacheln und Ø-Basis, die damit alle Daten sehen; kürzt Top N oder der Filter ohnehin, gibt es keinen Deckel. In Small Multiples zeigen alle Kacheln dieselbe Auswahl und denselben Rest. Der Hinweis steht auch in der Leseansicht; greift zusätzlich die Obergrenze von 30.000 Zeilen, stehen beide Zeilen übereinander.
-6. **Ohne Deckel:** Tabelle (bis 30.000 Zeilen), Scatter, GuV-Statement und Daten mit Zeilentyp.
-7. **Grenzen:** Auf der Zeitachse gibt es keine Ausnahmen, die Achse bleibt lückenlos. Kommentare und Hervorhebungen älterer Perioden entfallen dann (die Kommentarnummern zählen weiter ab der ersten Periode der Daten), Titel-Σ und Jahressäule rechnen über die gezeichneten Perioden, kumulierte Werte über alle. Gezählt wird die Vereinigung der Kategorien, nicht die Marken: 6 Kacheln mit denselben 5.000 Kategorien bleiben ungedeckelt, 4 Kacheln mit je 2.000 eigenen werden gedeckelt. Mit Stapel-Blöcken steht die Deckel-Rest-Zeile außerhalb der Blöcke.
+5. Der Deckel greift erst nach YTD, QTD und R12, Top N, Ausnahmefilter, Σ- und Ø-Kacheln und Ø-Basis, die damit alle Daten sehen; kürzt Top N oder der Filter ohnehin, gibt es keinen Deckel. In Small Multiples zeigen alle Kacheln dieselbe Auswahl und denselben Rest. Der Hinweis steht auch in der Leseansicht und verdeckt keine Achsenbeschriftung; greift zusätzlich die Obergrenze von 30.000 Zeilen, stehen beide Zeilen übereinander.
+6. **Dichte Kategorienachsen:** Stehen die Kategorien enger als ihre Beschriftungen (mehr als 4 Kategorien je Beschriftung, etwa tausende Tage), zeigt die Achse seit 1.60 jede n-te Beschriftung in voller Länge, statt nur die erste und letzte auf ein Zeichen gekürzt („2“). Eine Beschriftung, die über den Rand ihrer Kachel reichen würde, entfällt. Das gilt in Säulen und Linie sowie in Stapel, Pareto, Wasserfall, Fläche und Bestand und Fluss, auch ohne Deckel.
+7. **Ohne Deckel:** Tabelle (bis 30.000 Zeilen), Scatter, GuV-Statement und Daten mit Zeilentyp.
+8. **Grenzen:** Auf der Zeitachse gibt es keine Ausnahmen, die Achse bleibt lückenlos. Kommentare und Hervorhebungen älterer Perioden entfallen dann (die Kommentarnummern zählen weiter ab der ersten Periode der Daten), Titel-Σ und Jahressäule rechnen über die gezeichneten Perioden, kumulierte Werte über alle. Gezählt wird die Vereinigung der Kategorien, nicht die Marken: 6 Kacheln mit denselben 5.000 Kategorien bleiben ungedeckelt, 4 Kacheln mit je 2.000 eigenen werden gedeckelt. Mit Stapel-Blöcken steht die Deckel-Rest-Zeile außerhalb der Blöcke.
 
 > **Bestehende Berichte:** Bis 5.001 Kategorien bleibt alles gleich. Mit mehr Kategorien in einem zeichnenden Modus ändert sich das Bild sichtbar: eine Rest-Kategorie mit großem Wert, Skala und Beschriftungen danach; auf Zeitachsen fehlen die ältesten Perioden.
 
@@ -1368,7 +1369,7 @@ Seit 1.50 der Standard für Autoren (Kapitel 03). Die bisherige Galerie steckt h
 
 Das Visual lädt seit 1.49 mehr als 1.000 Kategoriezeilen nach. Der Hinweis auf unvollständige Daten erscheint, wenn Power BI keine weiteren Segmente liefert oder die Grenze von 30.000 Zeilen greift — dann die Kategorie verdichten oder die Seite filtern.
 
-### Unten rechts steht „5.000 von N Kategorien gezeichnet“ oder „Letzte 5.000 von N Perioden gezeichnet“.
+### Unter dem Diagramm steht „5.000 von N Kategorien gezeichnet“ oder „Letzte 5.000 von N Perioden gezeichnet“.
 
 Seit 1.60 zeichnen Säulen, Balken, Linie, Stapel, KPI-Karten und die anderen zeichnenden Modi höchstens 5.000 Kategorien ([Kapitel 07](#drawcap)). Sollen alle sichtbar sein, die Kategorie verdichten (Woche statt Tag), die Seite filtern oder die Tabelle nutzen, die bis 30.000 Zeilen zeigt.
 

@@ -849,17 +849,18 @@ Since 1.58 a card band reads like a table: same positions, same rows, same notat
 
 ### At most 5,000 categories per drawing (since 1.60)
 
-![Columns over 6,000 days, the last 5,000 drawn, note at the bottom right](../doku-assets/feature-draw-cap.png)
+![Columns over 6,000 days, the last 5,000 drawn, date axis labelled at intervals, note below](../doku-assets/feature-draw-cap.png)
 
-*6,000 daily values as columns: on the time axis the visual draws the last 5,000 periods without a rest; the note at the bottom right reads “Letzte 5.000 von 6.000 Perioden gezeichnet” (English: “Last 5,000 of 6,000 periods drawn”).*
+*6,000 daily values as columns: on the time axis the visual draws the last 5,000 periods without a rest. The dense axis shows full date labels at intervals; the note “Letzte 5.000 von 6.000 Perioden gezeichnet” (English: “Last 5,000 of 6,000 periods drawn”) sits on its own line below.*
 
 1. Columns, bars, line, stacks, KPI cards and the other drawing modes draw at most 5,000 categories from 5,002 categories on (counted across all tiles); up to 5,001 everything stays the same. This keeps very long axes usable: stacks with 10,000 × 3 values draw in about one second instead of 23 to 34 s.
-2. **Without a time axis** the 5,000 categories with the largest magnitude stay (sum of |AC or PL or FC| over all their points), so large losses and pure plan periods stay too. They keep all series in data order, the rest is combined at the end into “Rest (n)”, one rest row per series; a rest row from Top N takes in the cap rest. Note at the bottom right: “5,000 of N categories drawn, the rest combined”.
+2. **Without a time axis** the 5,000 categories with the largest magnitude stay (sum of |AC or PL or FC| over all their points), so large losses and pure plan periods stay too. They keep all series in data order, the rest is combined at the end into “Rest (n)”, one rest row per series; a rest row from Top N takes in the cap rest. Note on its own line below the chart: “5,000 of N categories drawn, the rest combined”.
 3. **On a time axis** (the drawn, lowest category level has date values or mostly time labels such as month, quarter, week, year, date) and in the cumulative view the last 5,000 periods stay, without a rest: by date or by the detected period (the newest also with descending data), otherwise in the axis order of the tiles. A hierarchy year › customer does not count as a time axis. Note: “Last 5,000 of N periods drawn”.
 4. **Drawn first** (without a time axis; they count towards the 5,000 and are themselves capped by rank beyond 5,000): rest rows of the data (“Others”) and highlighted categories (“Highlight categories”, row type flag `emphasize`, ellipse addresses, leaf names of a hierarchy); then categories with a comment, as long as there is room.
-5. The cap only applies after YTD, QTD and R12, Top N, exception filter, Σ and Ø tiles and Ø basis, so these see all data; if Top N or the filter already shorten the list, there is no cap. In small multiples all tiles show the same selection and the same rest. The note also shows in reading view; if the 30,000-row limit applies as well, both lines stack.
-6. **No cap:** table (up to 30,000 rows), scatter, P&L statement and data with a row type.
-7. **Limits:** On the time axis there are no exceptions, the axis stays without gaps. Comments and highlights of older periods are then dropped (comment numbers still count from the first period of the data), title Σ and year column add up the drawn periods, cumulated values all of them. The union of categories counts, not the marks: 6 tiles with the same 5,000 categories stay uncapped, 4 tiles with 2,000 own categories each are capped. With stack blocks the cap rest row sits outside the blocks.
+5. The cap only applies after YTD, QTD and R12, Top N, exception filter, Σ and Ø tiles and Ø basis, so these see all data; if Top N or the filter already shorten the list, there is no cap. In small multiples all tiles show the same selection and the same rest. The note also shows in reading view and covers no axis label; if the 30,000-row limit applies as well, both lines stack.
+6. **Dense category axes:** If categories stand closer than their labels (more than 4 categories per label, e.g. thousands of days), since 1.60 the axis shows every n-th label in full length instead of only the first and last cut to one character (“2”). A label that would reach past the edge of its tile is dropped. This applies in columns and line as well as in stacks, Pareto, waterfall, area and stock and flow, also without the cap.
+7. **No cap:** table (up to 30,000 rows), scatter, P&L statement and data with a row type.
+8. **Limits:** On the time axis there are no exceptions, the axis stays without gaps. Comments and highlights of older periods are then dropped (comment numbers still count from the first period of the data), title Σ and year column add up the drawn periods, cumulated values all of them. The union of categories counts, not the marks: 6 tiles with the same 5,000 categories stay uncapped, 4 tiles with 2,000 own categories each are capped. With stack blocks the cap rest row sits outside the blocks.
 
 > **Existing reports:** Up to 5,001 categories nothing changes. With more categories in a drawing mode the picture changes visibly: a rest category with a large value, scale and labels follow it; on time axes the oldest periods are missing.
 
@@ -1368,7 +1369,7 @@ The default for authors since 1.50 (chapter 03). The previous gallery sits behin
 
 Since 1.49 the visual fetches more than 1,000 category rows. The note about incomplete data appears when Power BI delivers no further segments or the 30,000-row limit kicks in — then condense the category or filter the page.
 
-### The bottom right reads “5,000 of N categories drawn” or “Last 5,000 of N periods drawn”.
+### Below the chart it reads “5,000 of N categories drawn” or “Last 5,000 of N periods drawn”.
 
 Since 1.60 columns, bars, line, stacks, KPI cards and the other drawing modes draw at most 5,000 categories ([chapter 07](#drawcap)). To see all of them, condense the category (week instead of day), filter the page or use the table, which shows up to 30,000 rows.
 
