@@ -3065,6 +3065,8 @@ export class Visual implements IVisual {
             this.smartStartCatIsTime = false;
         }
         const valueCols = dataView?.categorical?.values;
+        // 1.60 review: reset before the early return, a stale role value kept capOverflow visible
+        this.roleScaleMax = this.roleScaleVarMax = null;
         // no category is legitimate: measures alone make a single KPI tile (the
         // "one big number" case). Only the value columns are mandatory.
         if (!valueCols || valueCols.length === 0) { return null; }
@@ -3083,7 +3085,6 @@ export class Visual implements IVisual {
         // the card itself, so a swapped measure must not leave the old name standing
         this.measureName = undefined;
         this.filterInfo = null;
-        this.roleScaleMax = this.roleScaleVarMax = null;
         this.xName = this.xFormat = this.sizeName = this.sizeFormat = undefined;
         this.xPrevName = undefined;
         this.sizePrevName = undefined;
@@ -3140,7 +3141,9 @@ export class Visual implements IVisual {
             if (roles["scaleMax"] || roles["scaleVarMax"]) {
                 const nums = col.values.filter((x): x is number => typeof x === "number" && isFinite(x));
                 const mx = nums.length > 0 ? Math.max(...nums) : null;
-                const v = mx != null && mx > 0 ? mx : null;
+                // review: a bound role that is empty or not positive means "automatic" (0)
+                // and does not fall back to the pane number
+                const v = mx != null && mx > 0 ? mx : 0;
                 if (roles["scaleMax"]) { this.roleScaleMax = v; }
                 if (roles["scaleVarMax"]) { this.roleScaleVarMax = v; }
             }
@@ -6902,21 +6905,26 @@ export class Visual implements IVisual {
         });
     }
 
-    /** 1.60 (K3): does a fixed maximum / minimum (or the cap) decide this domain? */
-    private scaleFixed(axis: "base" | "var", dom: [number, number], capped = false): boolean {
+    /** 1.60 (K3): is this domain independent of the data? Only when EVERY end that could
+     *  follow the data is fixed (review): Δ both ends ±fixedVarMax; the base the maximum at
+     *  fixedMax (or the cap) and the minimum at 0 or at fixedMin. maxOnly: the minimum is
+     *  not data-driven (waterfall with axis break, the cut is the lower end) */
+    private scaleFixed(axis: "base" | "var", dom: [number, number], capped = false, maxOnly = false): boolean {
         if (axis === "var") {
             const fv = this.fixVarMax();
-            return fv > 0 && (dom[1] === fv || dom[0] === -fv);
+            return fv > 0 && dom[1] === fv && dom[0] === -fv;
         }
-        if (capped) { return true; }
         const fm = this.fixMax(), fn = this.fixMin();
-        return (fm > 0 && dom[1] === fm) || (fn < 0 && dom[0] === fn);
+        const maxFixed = capped || (fm > 0 && dom[1] === fm);
+        if (maxOnly) { return maxFixed; }
+        return maxFixed && (dom[0] === 0 || (fn < 0 && dom[0] === fn));
     }
 
     /** 1.60 (K3): writes the noted axes of the live svg as empty marker groups */
     private writeScaleMarks(): void {
+        // review: 12 significant digits (fixed decimals lost tiny domains such as shares)
         const num = (v: number, d: number) => {
-            const r = Math.round(v * Math.pow(10, d)) / Math.pow(10, d);
+            const r = d >= 6 ? Number(v.toPrecision(12)) : Math.round(v * Math.pow(10, d)) / Math.pow(10, d);
             return String(Object.is(r, -0) ? 0 : r);
         };
         for (const m of this.scaleMarks) {
@@ -8181,7 +8189,8 @@ export class Visual implements IVisual {
             const prevCell = this.scaleCell;
             this.emphTile = grp.name != null ? grp.name.trim().toLowerCase() : null;
             // 1.60 (K3): the scale marks name the tile by its place in the drawn tiles
-            if (groups.length > 1) {
+            // review: with the Small Multiples field bound a single remaining tile is cell 0
+            if (groups.length > 1 || this.paneHasMultiples) {
                 const ci = shownGroups.indexOf(grp as typeof shownGroups[number]);
                 this.scaleCell = ci >= 0 ? ci : groups.indexOf(grp as typeof groups[number]);
             }
@@ -9166,7 +9175,8 @@ export class Visual implements IVisual {
             : Math.abs(scale(1) - scale(0));
         // 1.60 (K3): with the axis break the mark describes the linear part above the cut
         const wfPath = absRect ? (wfSame ? "same" : "share") : "single";
-        const wfFixed = this.scaleFixed("base", domain, cap != null);
+        // review: with the axis break fixedMin has no effect (the cut is the lower end)
+        const wfFixed = this.scaleFixed("base", domain, cap != null, brk != null);
         if (brk != null) {
             const mxB = Math.max(domain[1], brk), mxpB = mxB + (mxB - brk) * 0.02;
             const yB = scale(brk), kB = (scale(mxB) - yB) / ((mxB - brk) || 1);
@@ -9234,7 +9244,7 @@ export class Visual implements IVisual {
             const tg = this.el("g", {}, this.svg);
             const absScale = this.makePanelScale(absDomain, absRect, "columns", absPad, true);
             this.noteScale(absScale, { axis: "var", dir: "v", kind: "waterfall", panel: "abs", path: wfPath,
-                zoom: wfSame ? wfZoom : null, fixed: this.scaleFixed("var", absDomain) });
+                zoom: wfSame ? wfZoom : null, fixed: !wfSame && this.scaleFixed("var", absDomain) });
             this.drawBaseline(tg, absRect, absScale, "columns", bandStart, bandEnd, cfg.basisMode, cfg.colors);
             this.drawPanelTitle(tg, absRect, `Δ${cfg.basisLabel}${wfZoom > 1 ? ` ×${wfZoom}` : ""}`,
                 "columns", titleH, region, undefined, cfg.subtle);
@@ -12190,12 +12200,14 @@ export class Visual implements IVisual {
             if (colX["dbar"] && dUnit > 0) {
                 const c = colX["dbar"];
                 this.noteScale((v: number) => dAxis + v * dUnit, { axis: "var", dir: "h", kind: "table", panel: "abs",
-                    path: tPath, zoom: tz, range: [c.x + 4, c.x + c.w - 4] });
+                    path: tPath, zoom: tz, range: [c.x + 4, c.x + c.w - 4],
+                    fixed: tPath === "own" && this.scaleFixed("var", cfg.varDomain) });
             }
             if (colX["d2bar"] && d2Unit > 0) {
                 const c = colX["d2bar"];
                 this.noteScale((v: number) => d2Axis + v * d2Unit, { axis: "var", dir: "h", kind: "table", panel: "abs2",
-                    path: tPath, zoom: tz, range: [c.x + 4, c.x + c.w - 4] });
+                    path: tPath, zoom: tz, range: [c.x + 4, c.x + c.w - 4],
+                    fixed: tPath === "own" && this.scaleFixed("var", cfg.varDomain) });
             }
         }
 
@@ -21920,16 +21932,19 @@ export class Visual implements IVisual {
             const capped = cfg.capMax != null;
             if (!varOnly) {
                 this.noteScale(mainScale, { axis: "base", dir, kind, panel: "main", path, range: refOwn ? mainRange : undefined,
-                    zoom: refOwn ? refFactor : 1, fixed: this.scaleFixed("base", domains.main, capped), cap: capped });
+                    zoom: refOwn ? refFactor : 1, cap: capped,
+                    // review: a reference tile drawn on the Δ tiles' px is no natural scale
+                    fixed: (!refOwn || refOwn.kDelta == null) && this.scaleFixed("base", domains.main, capped) });
             }
             const vz = sameUsed ? zoom : null;
-            const vFixed = this.scaleFixed("var", domains.abs);
+            // review: in the path "same" the Δ px is base px × zoom, fixedVarMax only splits the room
+            const vFixed = path !== "same" && this.scaleFixed("var", domains.abs);
             if (panels.abs && absScale && !this.refTileNoDelta) {
                 this.noteScale(absScale, { axis: "var", dir, kind, panel: "abs", path, zoom: varOnly ? null : vz, fixed: vFixed });
             }
             if (panels.abs2 && abs2Scale) {
                 this.noteScale(abs2Scale, { axis: "var", dir, kind, panel: "abs2", path, zoom: vz,
-                    fixed: this.scaleFixed("var", domains.abs2) });
+                    fixed: path !== "same" && this.scaleFixed("var", domains.abs2) });
             }
             if (panels.bridge && bridgeScale && bridgeNat) {
                 this.noteScale(bridgeScale, { axis: "base", dir, kind, panel: "bridge", path, zoom: bridgeZoom,

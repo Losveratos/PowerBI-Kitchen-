@@ -12124,11 +12124,12 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
       `c1160c: ${desc(b)}`);
   }
   // ---- c1160v · fixedVarMax: the Δ mark is fixed
-  addStage("c1160v", "CK160 · K3 · Säulen mit fixedVarMax 400 · var data-fixed=1", 960, 420);
+  addStage("c1160v", "CK160 · K3 · Säulen mit fixedVarMax 400 · Pfad same: var data-fixed=0 (Review: px = Basis × Lupe)", 960, 420);
   {
     runCap("c1160v", dv6({ scale: { fixedVarMax: 400 } }), 960, 420);
     const v = mk("c1160v", { axis: "var" })[0], b = mk("c1160v", { axis: "base" })[0];
-    check(v && v.getAttribute("data-fixed") === "1" && b && b.getAttribute("data-fixed") === "0" && consistent("c1160v"), `c1160v: ${desc(v)}`);
+    check(v && v.getAttribute("data-path") === "same" && v.getAttribute("data-fixed") === "0" && b && b.getAttribute("data-fixed") === "0"
+      && A(v, "min") === -A(v, "max") && consistent("c1160v"), `c1160v: ${desc(v)}`);
   }
   // ---- c1161 · bars: horizontal value axis, widths
   addStage("c1161", "CK160 · K3 · Balken AC + PY · data-dir=h", 960, 420);
@@ -12412,7 +12413,7 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   const { marks, mk, A, consistent, hasLen, desc, dv6 } = window.__k3;
   const neg = [120, -80, 60, -40, 90, 30], negP = [100, -50, 80, -60, 70, 50];
   // ---- c1190 · columns with negative values, fixedMin −300: axis reaches −300 (+2 % headroom), fixed
-  addStage("c1190", "CK160 · K2 · Säulen mit negativen Werten, fixedMin −300 · Achse bis −300", 960, 420);
+  addStage("c1190", "CK160 · K2 · Säulen mit negativen Werten, fixedMin −300 · Achse bis −300, Maximum aus den Daten: data-fixed=0", 960, 420);
   addStage("c1190r", "CK160 · K2 · Referenz ohne fixedMin", 960, 420);
   {
     runCap("c1190", dv6({ scale: { fixedMin: -300 } }, neg, negP), 960, 420);
@@ -12420,7 +12421,7 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     const b = mk("c1190", { axis: "base" })[0], r = mk("c1190r", { axis: "base" })[0];
     const span = 120 + 300;
     check(b && Math.abs(A(b, "min") - (-300 - span * 0.02)) < 1e-6 && Math.abs(A(b, "max") - (120 + span * 0.02)) < 1e-6
-      && b.getAttribute("data-fixed") === "1" && consistent("c1190") && hasLen("c1190", 80 * A(b, "px"), "height")
+      && b.getAttribute("data-fixed") === "0" && consistent("c1190") && hasLen("c1190", 80 * A(b, "px"), "height")
       && r && r.getAttribute("data-fixed") === "0" && A(r, "px") > A(b, "px"),
       `c1190: ${desc(b)} · ohne ${desc(r)}`);
     // the Δ panel keeps its own (symmetric) rule: unchanged by fixedMin
@@ -12458,7 +12459,8 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
       values: [col("actual", stAc, "#,0")] } });
     runCap("c1191s", st({}), 960, 440);
     runCap("c1191l", st({ orientation: "line", lineSeries: true }), 960, 420);
-    const lo = (id, v) => { const b = mk(id, { axis: "base" })[0]; return !!b && A(b, "min") <= v + 1e-9 && b.getAttribute("data-fixed") === "1"; };
+    // the maximum comes from the data: data-fixed=0 (review, strict rule)
+    const lo = (id, v) => { const b = mk(id, { axis: "base" })[0]; return !!b && A(b, "min") <= v + 1e-9 && b.getAttribute("data-fixed") === "0"; };
     check(lo("c1191", -2000) && lo("c1191w", -3000) && lo("c1191t", -6000) && lo("c1191s", -100000) && lo("c1191l", -100000),
       `c1191: ${["c1191", "c1191w", "c1191t", "c1191s", "c1191l"].map(id => desc(mk(id, { axis: "base" })[0])).join(" · ")}`);
   }
@@ -12483,14 +12485,15 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   }
   // ---- c1196 · the role wins over the pane number (smaller and larger); blank role → pane number
   addStage("c1196", "CK160 · K1 · scaleMax 1500 schlägt fixedMax 3000", 960, 420);
-  addStage("c1196b", "CK160 · K1 · scaleMax leer → fixedMax 3000 gilt", 960, 420);
+  addStage("c1196b", "CK160 · K1 · scaleMax gebunden, aber leer → automatisch (fixedMax 3000 gilt nicht, Review)", 960, 420);
   addStage("c1196m", "CK160 · K1 · scaleMax unterschiedlich je Zeile → größter Wert (1800)", 960, 420);
   {
     runCap("c1196", dvR({ scale: { fixedMax: 3000 } }, [col("scaleMax", rep(1500))]), 960, 420);
     runCap("c1196b", dvR({ scale: { fixedMax: 3000 } }, [col("scaleMax", rep(null))]), 960, 420);
     runCap("c1196m", dvR({}, [col("scaleMax", [1200, null, 1800, 1500, 900, null])]), 960, 420);
     const b = mk("c1196", { axis: "base" })[0], c = mk("c1196b", { axis: "base" })[0], m = mk("c1196m", { axis: "base" })[0];
-    check(b && Math.abs(A(b, "max") - 1530) < 1e-6 && c && Math.abs(A(c, "max") - 3060) < 1e-6 && m && Math.abs(A(m, "max") - 1836) < 1e-6
+    check(b && Math.abs(A(b, "max") - 1530) < 1e-6 && c && Math.abs(A(c, "max") - 1020 * 1.02) < 1e-6 && c.getAttribute("data-fixed") === "0"
+      && m && Math.abs(A(m, "max") - 1836) < 1e-6
       && m.getAttribute("data-fixed") === "1", `c1196: ${desc(b)} · leer ${desc(c)} · Zeilen ${desc(m)}`);
   }
   // ---- c1197 · scaleVarMax like fixedVarMax
@@ -12498,7 +12501,7 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   {
     runCap("c1197", dvR({ scale: { fixedVarMax: 100 } }, [col("scaleVarMax", rep(400))]), 960, 420);
     const v = mk("c1197", { axis: "var" })[0], r = mk("c1160v", { axis: "var" })[0];
-    check(v && r && v.getAttribute("data-fixed") === "1" && A(v, "min") === A(r, "min") && A(v, "max") === A(r, "max") && A(v, "px") === A(r, "px"),
+    check(v && r && v.getAttribute("data-fixed") === "0" && A(v, "min") === A(r, "min") && A(v, "max") === A(r, "max") && A(v, "px") === A(r, "px"),
       `c1197: ${desc(v)} · Referenz ${desc(r)}`);
   }
   // ---- c1198 · small multiples: one role value for all tiles; with capOverflow the role is the cap
@@ -12519,7 +12522,8 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     runCap("c1199", dataView(pnlCats, [col("actual", pnlVals, "#,0"), col("scaleMax", rep(12000, 7))], { chart: { orientation: "waterfall", showTotal: false } }, null, pnlTypes), 960, 420);
     runCap("c1199t", dataView(tabRows, [col("actual", tabAc, "#,0"), col("previousYear", tabPy, "#,0"), col("scaleMax", rep(12000, 7))], { chart: { orientation: "table" } }, null, tabTypes), 1200, 420);
     const w = mk("c1199", { axis: "base" })[0], t = mk("c1199t", { axis: "base" })[0];
-    check(w && w.getAttribute("data-fixed") === "1" && A(w, "max") > 12000 && t && A(t, "max") === 12000 && t.getAttribute("data-fixed") === "1",
+    // the table minimum comes from the data (−4.200): not fixed under the strict rule
+    check(w && w.getAttribute("data-fixed") === "1" && A(w, "max") > 12000 && t && A(t, "max") === 12000 && t.getAttribute("data-fixed") === "0",
       `c1199: ${desc(w)} · ${desc(t)}`);
   }
 }
@@ -13133,6 +13137,40 @@ setTimeout(() => {
   check(bad.length === 0, "rerender ohne Fehler in allen Stufen" + (bad.length ? ": " + bad.join(", ") : ""));
 }, 300);
 // ---- CK160-RR-END
+</script>
+<script>
+// ---- CK160-K3R · scale marks after the review (strict data-fixed, axis break, digits, data-cell)
+{
+  const { mk, A, desc } = window.__k3;
+  // c1232: waterfall with axis break: fixedMin has no effect there, the mark judges the maximum only
+  addStage("c1232", "CK160 · K3R · Wasserfall mit Achsenschnitt, fixedMin −1 Mio und fixedMax 120 Mio → data-fixed=1 (nur Maximum)", 960, 420);
+  addStage("c1232n", "CK160 · K3R · wie c1232 ohne fixedMax → data-fixed=0 (fixedMin wirkt beim Schnitt nicht)", 960, 420);
+  {
+    runCap("c1232", dataView(brProds, [col("actual", brAc, "#,0 €"), col("previousYear", brPy, "#,0 €")],
+      brObj("on", { scale: { wfAxisBreak: "on", fixedMin: -1e6, fixedMax: 120e6 } })), 960, 420);
+    runCap("c1232n", dataView(brProds, [col("actual", brAc, "#,0 €"), col("previousYear", brPy, "#,0 €")],
+      brObj("on", { scale: { wfAxisBreak: "on", fixedMin: -1e6 } })), 960, 420);
+    const b = mk("c1232", { axis: "base" })[0], n = mk("c1232n", { axis: "base" })[0];
+    check(b && b.hasAttribute("data-break") && b.getAttribute("data-fixed") === "1" && n && n.hasAttribute("data-break")
+      && n.getAttribute("data-fixed") === "0" && A(n, "min") > 0, `c1232: ${desc(b)} · ohne fixedMax ${desc(n)}`);
+  }
+  // c1233: tiny values keep their digits (12 significant digits instead of 6 decimals)
+  addStage("c1233", "CK160 · K3R · Werte um 0,00001 → data-max mit signifikanten Stellen, px stimmt", 600, 300);
+  {
+    runCap("c1233", dataView(months.slice(0, 3), [col("actual", [0.0000123, 0.0000101, 0.0000087])], { labels: { show: false } }), 600, 300);
+    const b = mk("c1233", { axis: "base" })[0];
+    const px = b ? A(b, "len") / (A(b, "max") - A(b, "min")) : 0;
+    check(b && A(b, "max") > 0.0000123 && Math.abs(px / A(b, "px") - 1) < 1e-6, `c1233: ${desc(b)} · len/(max−min) ${px} gegen px ${b && A(b, "px")}`);
+  }
+  // c1234: Small Multiples field bound, one group left → data-cell="0"
+  addStage("c1234", "CK160 · K3R · Small-Multiples-Feld gebunden, nur eine Gruppe → data-cell=0", 600, 300);
+  {
+    runCap("c1234", dataView(months.slice(0, 3), [col("actual", [10, 12, 9]), col("previousYear", [9, 11, 10])], {}, ["Nord", "Nord", "Nord"]), 600, 300);
+    const ms = mk("c1234", { axis: "base" });
+    check(ms.length > 0 && ms.every(m => m.getAttribute("data-cell") === "0"), `c1234: data-cell ${ms.map(m => m.getAttribute("data-cell")).join(",")}`);
+  }
+}
+// ---- CK160-K3R-END
 </script>
 </body>
 </html>

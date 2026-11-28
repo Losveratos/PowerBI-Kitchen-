@@ -183,7 +183,7 @@
         },
         {
             "displayName": "Scale maximum (measure)",
-            "description": "Optional: one value for the whole visual (the largest value of the query is used), e.g. the largest value of all visuals on the page via ALLSELECTED. Acts like Scale minimum maximum and wins over that number; the scale then follows the slicers.",
+            "description": "Optional: one value for the whole visual (the largest value of the query is used), e.g. the largest value of all visuals on the page via ALLSELECTED. Acts like Scale minimum maximum and wins over that number; the scale then follows the slicers. If the field is bound but empty or not positive, the visual scales automatically; the number in the format pane does not apply then.",
             "descriptionKey": "RoleDesc_ScaleMax",
             "displayNameKey": "Role_ScaleMax",
             "name": "scaleMax",
@@ -192,7 +192,7 @@
         },
         {
             "displayName": "Variance scale maximum (measure)",
-            "description": "Optional: like Scale maximum, for the absolute variance panels; acts like Variance minimum maximum and wins over that number.",
+            "description": "Optional: like Scale maximum, for the absolute variance panels; acts like Variance minimum maximum and wins over that number. If the field is bound but empty or not positive, the visual scales automatically; the number in the format pane does not apply then.",
             "descriptionKey": "RoleDesc_ScaleVarMax",
             "displayNameKey": "Role_ScaleVarMax",
             "name": "scaleVarMax",

@@ -5,7 +5,8 @@
 - **Skalenwerte am DOM (K3).** Jede gezeichnete Wertachse trägt ein unsichtbares, leeres Element
   `<g data-icd="scale">` mit Domain, Länge, Nulllage, px je Einheit, Pfad und Kachel (Namen wie im P&L-Visual). Werkzeuge
   wie die dwg CLI messen damit den Maßstab mehrerer Kacheln einer Seite. Die Zeichnung ändert sich nicht (Hash aller
-  1124 Bestands-Stufen gleich, sobald die Marken herausgefiltert sind). Ohne Marke: KPI-Karten, Scatter, Slope, Matrix.
+  1124 Bestands-Stufen gleich, sobald die Marken herausgefiltert sind). Ohne Marke: KPI-Karten, Scatter, Slope, Matrix. `data-fixed` ist streng: `1` nur, wenn kein Ende der
+  Achse den Daten folgt (Maximum fest und Minimum 0 oder `fixedMin`, Δ beide Enden ±`fixedVarMax`).
 - **Fehlerkorrektur: skalierende Kommas im Formatstring.** Ein Measure mit Format wie `#,##0.0,` (Tausender) oder
   `#,##0,,` (Millionen) zeigt 81.512 jetzt als „81,5“ statt „82“ oder „81.512,0,“; Abschnitte für negative Werte
   (`#,##0.0,;(#,##0.0,)`), Formate ohne Tausendertrennzeichen (`0.0,`) und Kommas direkt vor dem Dezimalpunkt
@@ -16,12 +17,14 @@
   negative Werte: die Wertachse reicht nach unten mindestens bis zu diesem Wert, damit Kacheln mit und ohne Verluste
   denselben Maßstab haben. Wirkt in Säulen, Balken, Linie, Wasserfall, Tabelle, Stapel, gestapelter Fläche, Serienlinien,
   Bestand & Fluss und Dumbbell mit gemeinsamer Skala; Abweichungs-Panels bleiben symmetrisch. Standard 0 = automatisch,
-  bestehende Berichte zeichnen unverändert.
+  bestehende Berichte zeichnen unverändert. Grenze: ein Wasserfall mit Achsenschnitt zeichnet ab dem Schnitt, dort wirkt
+  der Wert nicht.
 - **Neue Datenrollen „Skalen-Maximum (Measure)“ und „Abweichungs-Skalen-Maximum (Measure)“ (`scaleMax`,
   `scaleVarMax`, K1).** Ein Measure, etwa der größte Wert aller Visuals einer Seite über `ALLSELECTED`, legt das
   Skalen-Mindest-Maximum bzw. das Abweichungs-Mindest-Maximum fest und hat Vorrang vor der Zahl im Formatbereich; so
-  folgt der gemeinsame Maßstab den Slicern. Es gilt der größte Wert der Abfrage. Ohne gebundenes Feld bleibt alles wie
-  bisher (gleiche Abfrage, gleiche Zeichnung).
+  folgt der gemeinsame Maßstab den Slicern. Es gilt der größte Wert der Abfrage; ist das gebundene Feld leer oder nicht
+  positiv, skaliert das Visual automatisch (die Zahl im Formatbereich gilt dann nicht). Ohne gebundenes Feld bleibt alles
+  wie bisher (gleiche Abfrage, gleiche Zeichnung).
 - **Fehlerkorrektur: Beschriftungen am Linienende entzerrt (Blatt 07C).** In der kumulierten Linie mit Optionen weichen
   die Werte der letzten Kategorie (Ist/Forecast, Vergleichslinie, gleitendes Jahr) den Markern und einander aus; das
   gleitende Jahr entfällt am Jahresende, wenn es dieselbe Zahl wie Ist/Forecast zeigt und sonst auf einem Marker läge.

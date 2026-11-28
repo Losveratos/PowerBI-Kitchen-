@@ -31,9 +31,9 @@ Bedeutung wie im P&L-Visual (Vorgabe dwg CLI, `notation-2.5a`):
 | `data-len` | Länge der Achse in CSS-px für [min, max] |
 | `data-zero` | Abstand der Nulllinie vom Achsenanfang (Ende bei `data-min`) in px, = \|min\| · px |
 | `data-px` | px je Einheit wie gezeichnet (= len / (max − min)), ungerundet |
-| `data-fixed` | `1`, wenn der Maßstab festgelegt ist: Basis mit `capOverflow`, oder `fixedMax` > 0 und Domain-Ende (ohne Kopfraum) = `fixedMax` (die Daten liegen darunter), oder `fixedMin` < 0 und Domain-Anfang = `fixedMin`; ein Wert der Rollen `scaleMax`/`scaleVarMax` zählt wie die Zahl; Δ mit `fixedVarMax` > 0 und Δ-Domain-Ende = ±`fixedVarMax`. Liegen die Daten über dem Wert, gilt `0` |
+| `data-fixed` | `1` nur, wenn kein datenabhängiges Ende bleibt (Review, streng): Basis mit Maximum fest (`capOverflow`, oder `fixedMax` > 0 und Domain-Ende ohne Kopfraum = `fixedMax`) UND Minimum 0 oder = `fixedMin` (< 0); Δ mit `fixedVarMax` > 0 und beiden Enden = ±`fixedVarMax`. Im Pfad `same` ist das Δ-Panel immer `0` (px = Basis-px × Lupe), ebenso die Bezugskachel eines Δ-only-Decks auf dem px der Δ-Kacheln. Wasserfall mit Achsenschnitt: nur das Maximum zählt (`fixedMin` wirkt dort nicht). Tabelle im Pfad `own`: Δ-Spalten nach der Δ-Regel. Ein Wert der Rollen `scaleMax`/`scaleVarMax` zählt wie die Zahl. Liegen die Daten über dem Wert, gilt `0` |
 | `data-path` | gewählter Layout-Pfad (Liste unten) |
-| `data-cell` | Index der Small-Multiples-Kachel in der Reihenfolge der gezeichneten Kacheln (`shownGroups`, auch im Zoom auf eine Kachel), sonst leer |
+| `data-cell` | Index der Small-Multiples-Kachel in der Reihenfolge der gezeichneten Kacheln (`shownGroups`, auch im Zoom auf eine Kachel); mit gebundenem Small-Multiples-Feld auch bei nur einer Gruppe `0`, sonst leer |
 | `data-zoom` | Faktor gegenüber der Basisachse, wie im Diagramm genannt („×f“): Δ-Panel im Pfad `same` die Lupe (`data-px` = Basis-px × Lupe), Brücken-Panel, Jahressäule, Monatssäulen, Bezugskachel, Fluss und Netto; leer, wo es keine feste Beziehung gibt (Δ im Pfad `share` und `varonly`) |
 | `data-kind` | Modus: `columns`, `bars`, `line`, `waterfall`, `intwaterfall`, `catbridge`, `table`, `pnl`, `stacked`, `area`, `stockflow`, `lineseries`, `pareto`, `dumbbell` |
 | `data-panel` | `main` (Basis; für die Seitenskala diese nehmen), `abs`, `abs2` (zweite Basis), `bridge` (Brücken-Panel der Säulen), `year` (Jahressäule), `year-abs`/`year-abs2` (Jahres-Δ auf eigener Reduktion, `data-zoom` relativ zur Δ-Achse der Monate), `month` (Monatssäulen der integrierten Brücke), `total` (Summen-Panel neben 100-%-Stapelbalken), `flow`, `net` (Bestand & Fluss) |
@@ -46,6 +46,8 @@ Pfade (`data-path`): Säulen, Balken, Linie `same` (Δ-Panel auf dem Basismaßst
 Reduktion gegenüber dem Δ der Gruppenkacheln). Wasserfall `same` | `share` | `single` (ohne Δ-Stufe). Integrierte Brücke
 `zero` | `break` | `split` | `split-break`. Kategorie-Brücke `own` | `shared` (`multiplesSameScale`) | `break`. Pareto und
 Dumbbell `own` | `shared`. Tabelle `same` (Δ-Balken auf dem px der AC·PY-Balken × `tblZoom`) | `own` (ohne Balkenspalte).
+Jahressäule und Jahres-Δ (`data-panel` `year`, `year-abs`, `year-abs2`): `data-path="year"`, `data-kind="columns"`.
+`data-min`/`data-max` mit 12 signifikanten Stellen (auch sehr kleine Werte bleiben ablesbar).
 GuV-Statement, Stapel, Fläche, Bestand & Fluss, Serienlinien `same`. Mit Marke: Säulen, Balken, Linie (jede Kachel inkl.
 großer Kachel und Zoom; Jahressäule eigene Marke), Wasserfall, integrierte Brücke, Kategorie-Brücken, Tabelle, GuV-Statement,
 Stapel, gestapelte Fläche, Bestand & Fluss, Serienlinien, Pareto, Dumbbell. Ohne: KPI-Karten, Scatter, Slope, Matrix.
@@ -84,7 +86,8 @@ den von `fixedMax`. Wirkt überall, wo `fixedMax` wirkt: `domains.main` in `rend
 (`domOf`), eigene Domain der Bezugskachel eines Δ-only-Decks, Stapel und gestapelte Fläche (`cfg.stackDomain`, nicht bei
 100 %), Serienlinien ohne Index, Bestand & Fluss (`sfDeckOf(…, fixedMin)`). Δ-Panels bleiben symmetrisch (`fixedVarMax`),
 integrierte Brücke, Kategorie-Brücke, GuV-Statement und Pareto kennen weder `fixedMax` noch `fixedMin`. K3: `data-fixed=1`,
-wenn das Domain-Minimum (ohne Kopfraum) = `fixedMin` ist. Ohne Wert bytegleich. 1017 resjson-Keys je Sprache. Tests c1190
+nur zusammen mit einem festen Maximum (strenge Regel). Grenze: Wasserfall mit Achsenschnitt (`wfAxisBreak`, `bridgeBreak`)
+zeichnet ab dem Schnitt, `fixedMin` wirkt dort nicht. Ohne Wert bytegleich. Damals 1017 resjson-Keys je Sprache. Tests c1190
 bis c1191 (Säulen mit und ohne Wert, Daten unter dem Minimum, nur positive Werte mit fixedMin und fixedMax, Balken,
 Wasserfall, Tabelle, Stapel, Serienlinien).
 
@@ -92,7 +95,8 @@ Wasserfall, Tabelle, Stapel, Serienlinien).
 (Measure)“, „Abweichungs-Skalen-Maximum (Measure)“, Keys `Role_ScaleMax`, `Role_ScaleVarMax`, `RoleDesc_…`), je `max: 1`
 in den Bedingungen und als letzte `bind`-Einträge der `values`; Kategorien, Fenster (1000) und die übrigen Rollen sind
 unverändert, ohne Bindung ist die Abfrage dieselbe. `parseData` nimmt je Rolle den größten endlichen Wert aller Zeilen
-(`roleScaleMax`, `roleScaleVarMax`; ≤ 0 oder leer = keine Wirkung). `fixMax()` und `fixVarMax()` geben ihn vor
+(`roleScaleMax`, `roleScaleVarMax`; gebunden, aber leer oder ≤ 0 = 0, also automatisch: die Zahl im Formatbereich
+gilt dann nicht; Reset vor dem frühen Ausstieg ohne Wertespalten). `fixMax()` und `fixVarMax()` geben ihn vor
 `scale.fixedMax` bzw. `scale.fixedVarMax` zurück (Vorrang, auch wenn er kleiner ist), also wirkt die Rolle überall, wo die
 Zahl wirkt, auch als Kappung mit `capOverflow` (der Schalter erscheint im Formatbereich auch ohne Zahl, sobald die Rolle
 einen Wert hat). K3: `data-fixed=1` nach derselben Regel wie bei der Zahl (Domain-Ende = Rollenwert). Für ein
@@ -121,7 +125,7 @@ hält die Rolle leer, wo kein Ist steht: ein Measure, das in jeder Kombination e
 Kategorien in die Abfrage (siehe DAX-Regel unter „Feld-Rollen“). Das Maximum muss über dieselbe Ebene laufen, die das
 Visual zeichnet (hier Region × Monat für Small Multiples; ohne Kacheln reicht der Monat). Tests c1195 bis c1199 (Rolle wie
 `fixedMax` bis aufs Byte, Vorrang über die Zahl, leere Rolle, größter Wert je Abfrage, `scaleVarMax`, Small Multiples,
-Kappung, Wasserfall, Tabelle). 1021 resjson-Keys je Sprache. Feld-Einführung (Startseite ohne Daten) und Hub nennen die
+Kappung, Wasserfall, Tabelle). Damals 1021 resjson-Keys je Sprache, heute 1066. Feld-Einführung (Startseite ohne Daten) und Hub nennen die
 beiden Rollen bewusst nicht (Entscheidung 28.11.2026: die Seiten bleiben bytegleich).
 
 *Vorlagen-Schlüssel.* `TPL_SINCE_158` heißt jetzt `TPL_LATER_KEYS` (gleiche Regel: ein Vorlagen-Schlüssel, der nach der
