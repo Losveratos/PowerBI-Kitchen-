@@ -1,7 +1,7 @@
 /*
  *  ChartKitchen byDatenWG: business chart custom visual for Power BI, inspired by IBCS
  *  Copyright 2026 Daten-WG and ChartKitchen contributors.
- *  Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE in the repo root).
+ *  Licensed under the Apache License, Version 2.0 (see LICENSE and NOTICE in the visual's root folder).
  *  "IBCS" is a registered trademark of the IBCS Association; this visual is not certified
  *  by and not affiliated with the IBCS Association.
  *
@@ -94,11 +94,14 @@ const OP_APPEND = 1;
 const FETCH_MAX_ROWS = 30000;
 /** 1.60 (certification B4): categories one tile of a drawing mode draws at most (the rest
  *  becomes one "Other" category, on a time axis the last periods are kept without one);
- *  the table keeps FETCH_MAX_ROWS. Measured: 30.000
- *  categories draw in 0,9 to 1,5 s with this cap instead of 6 to 10 s */
+ *  the table keeps FETCH_MAX_ROWS. Measured: 30.000 categories draw in about 1 to 2 s
+ *  with this cap instead of 6 to 10 s */
 const DRAW_CAT_CAP = 5000;
 /** SVG attributes that must not be negative (see el()) */
 const SIZE_ATTRS = new Set(["width", "height", "r", "rx", "ry", "stroke-width"]);
+/** geometry attributes a non-finite number is replaced in (see el()); any other attribute
+ *  with a non-finite number is left out, so the browser default applies */
+const GEOM_ATTRS = new Set(["x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "width", "height", "r", "rx", "ry"]);
 
 /**
  * 1.49 IBCS chart templates (C01–C13 of the IBCS template library; 1.54: + C14–C19) as presets of
@@ -1708,6 +1711,8 @@ export class Visual implements IVisual {
     private animTimers: number[] = [];
     /** small multiples: currently zoomed-in group (transient, ⤢/← in the chart) */
     private zoomGroup: string | null = null;
+    /** 1.60 (review): message of the last failed interaction re-render, null = none */
+    private lastRerenderError: string | null = null;
     /** 1.55 (B13 review): points carry the Ø basis (multiplesBasis=avg) — collector
      *  rows (Top N, exception filter, year column) keep Δ against the Ø, no Δ2 */
     private avgRows = false;
@@ -2036,6 +2041,8 @@ export class Visual implements IVisual {
 
     public update(options: VisualUpdateOptions): void {
         this.events.renderingStarted(options);
+        this.svg?.removeAttribute("data-icd-error");
+        this.lastRerenderError = null;
         try {
             const dataView: DataView | undefined = options.dataViews && options.dataViews[0];
             this.formattingSettings = this.formattingSettingsService
@@ -2303,25 +2310,41 @@ export class Visual implements IVisual {
         }
     }
 
-    /** re-render from the last update args — used by in-chart interactions (zoom, compare) */
+    /** re-render from the last update args — used by in-chart interactions (zoom, compare).
+     *  1.60 (review): an exception must not escape to the host console, but it must not
+     *  vanish either. render() empties the SVG first, so the frame before is gone: the error
+     *  is kept (lastRerenderError, data-icd-error="rerender" on the SVG, the harness asserts
+     *  it never appears) and the chart is drawn once more without the interaction state
+     *  (zoom, compare); the next update() renders again and clears the mark */
     private rerender(): void {
         if (!this.lastRender) { return; }
-        // an exception in an interaction re-render must not escape
-        // to the host console; the next update() renders again and reports the result
         try {
-            this.hideDarkTip();
-            // render() mutates order in place via groups — pass a copy of the point list
-            this.render([...this.lastRender.points], this.lastRender.width, this.lastRender.height);
-            this.drawEmphEllipses();
-            this.finishChips();
-            this.applyChipMenu();
-            this.drawLoadState(this.lastRender.width, this.lastRender.height);
-            this.drawRowTypeNote(this.lastRender.width, this.lastRender.height);
-            this.applySelectionOpacity(this.selectionManager.getSelectionIds() as ISelectionId[]);
-            this.updateChipBar();
-        } catch {
-            // keep the last frame
+            this.rerenderPass();
+            this.lastRerenderError = null;
+            this.svg.removeAttribute("data-icd-error");
+        } catch (e) {
+            this.lastRerenderError = String(e);
+            this.zoomGroup = null;
+            this.compareActive = false;
+            this.compareCats = [];
+            try { this.rerenderPass(); } catch { /* the mark below is the trace */ }
+            this.svg.setAttribute("data-icd-error", "rerender");
         }
+    }
+
+    /** one pass of rerender() */
+    private rerenderPass(): void {
+        if (!this.lastRender) { return; }
+        this.hideDarkTip();
+        // render() mutates order in place via groups — pass a copy of the point list
+        this.render([...this.lastRender.points], this.lastRender.width, this.lastRender.height);
+        this.drawEmphEllipses();
+        this.finishChips();
+        this.applyChipMenu();
+        this.drawLoadState(this.lastRender.width, this.lastRender.height);
+        this.drawRowTypeNote(this.lastRender.width, this.lastRender.height);
+        this.applySelectionOpacity(this.selectionManager.getSelectionIds() as ISelectionId[]);
+        this.updateChipBar();
     }
 
     // ------------------------------------------------------------ IBCS templates (1.49)
@@ -3595,7 +3618,8 @@ export class Visual implements IVisual {
         // once per precision, sign and kind; percent, per mille and exponent formats scale the
         // value and keep the full path
         const zeroMemo = new Map<number, string>();
-        const memoOk = !/[%‰eE]/.test((sc ? sc.stripped : fmtStr) ?? "");
+        const memoOk = !/[%‰]|[eE][+-]?0/.test(((sc ? sc.stripped : fmtStr) ?? "")
+            .replace(/"[^"]*"|'[^']*'|\[[^\]]*\]|\\./g, " "));
         const zeroKey = (v: number, pp: number, kind: number): number =>
             memoOk && v !== 0 && Math.abs(v) / ((unit || 1) * fdiv(v)) * Math.pow(10, pp) < 0.4
                 ? pp * 4 + (v < 0 ? 2 : 0) + kind : -1;
@@ -25410,9 +25434,14 @@ export class Visual implements IVisual {
         for (const k of Object.keys(attrs)) {
             let v = attrs[k];
             // a negative size or a non-finite number is an invalid SVG attribute and the
-            // browser logs a console error for it (tiny viewports, thousands of cards);
-            // clamp to 0, the element then simply draws nothing
-            if (typeof v === "number" && (!Number.isFinite(v) || (v < 0 && SIZE_ATTRS.has(k)))) { v = 0; }
+            // browser logs a console error for it (tiny viewports, thousands of cards):
+            // geometry and sizes clamp to 0 (the element then simply draws nothing), any
+            // other attribute (opacity, font-size, …) is left out and keeps its default
+            if (typeof v === "number" && !Number.isFinite(v)) {
+                if (!GEOM_ATTRS.has(k)) { continue; }
+                v = 0;
+            }
+            if (typeof v === "number" && v < 0 && SIZE_ATTRS.has(k)) { v = 0; }
             node.setAttribute(k, String(v));
         }
         parent.appendChild(node);

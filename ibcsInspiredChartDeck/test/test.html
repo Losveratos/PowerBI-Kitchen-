@@ -13110,5 +13110,29 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
 }
 // ---- CK160-B4R-END
 </script>
+<script>
+// ---- CK160-RR · rerender(): a failed interaction re-render is kept and drawn again without it
+{
+  addStage("c1231", "CK160 · rerender · Fehler im Zoom → data-icd-error, neu gezeichnet ohne Zoom, update() löscht die Marke", 600, 300);
+  const C = ["Jan", "Feb", "Mrz", "Jan", "Feb", "Mrz"], M = ["Nord", "Nord", "Nord", "Süd", "Süd", "Süd"];
+  const dv = dataView(C, [col("actual", [10, 12, 14, 8, 9, 11]), col("previousYear", [9, 11, 15, 7, 10, 10])], {}, M);
+  const r = runCap("c1231", dv, 600, 300);
+  const P = Visual.prototype, o = P.renderDeck;
+  P.renderDeck = function (...a) { if (this.zoomGroup != null) { throw new Error("Testfehler im Zoom"); } return o.apply(this, a); };
+  try { r.v.zoomGroup = "Nord"; r.v.rerender(); } finally { P.renderDeck = o; }
+  const svg = document.querySelector("#c1231 svg");
+  const marked = svg.getAttribute("data-icd-error") === "rerender" && /Testfehler/.test(r.v.lastRerenderError || "");
+  const redrawn = r.v.zoomGroup === null && svg.querySelectorAll("rect").length > 4;
+  r.upd(dv);
+  check(marked && redrawn && !svg.hasAttribute("data-icd-error") && r.v.lastRerenderError === null,
+    `c1231: Marke ${marked}, ohne Zoom neu gezeichnet ${redrawn}, nach update() gelöscht ${!svg.hasAttribute("data-icd-error")}`);
+}
+// no stage of the harness may end with a failed interaction re-render
+setTimeout(() => {
+  const bad = [...document.querySelectorAll(".stage svg[data-icd-error]")].map(s => s.closest(".stage").id);
+  check(bad.length === 0, "rerender ohne Fehler in allen Stufen" + (bad.length ? ": " + bad.join(", ") : ""));
+}, 300);
+// ---- CK160-RR-END
+</script>
 </body>
 </html>

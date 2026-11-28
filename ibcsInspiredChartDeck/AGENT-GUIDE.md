@@ -235,6 +235,13 @@ c971L, c974, c987c, c1134, c1134b, c1134c, c1151 (27 Stufen). Neue Vorlagen-Schl
 *Teil 3 · Zertifizierung.* Übernommen per `cherry-pick -x` aus `claude/ck-zertifizierung-d2ddd4`: Lizenzkopf,
 `rerender()` mit try/catch, Matrix-Formeln je Zeichnung gemerkt, Zeilenformat-Dezimalen ≤ 10, keine negativen/NaN-
 SVG-Größen, `pctFmtCache` (Intl.NumberFormat je Gebietsschema und Dezimalen). Keine Bühne des Harness ändert sich.
+Nach dem Review: `rerender()` ruft `rerenderPass()`; eine Ausnahme setzt `lastRerenderError` und
+`data-icd-error="rerender"` am SVG, setzt Zoom (`zoomGroup`) und Vergleich (`compareActive`, `compareCats`) zurück und
+zeichnet einmal neu; `update()` löscht beides. Der Harness prüft am Ende, dass keine Stufe die Marke trägt (Test c1231
+erzwingt den Fehler). `el()`: nicht endliche Zahlen werden nur in `GEOM_ATTRS` (x, y, x1 bis y2, cx, cy, width, height,
+r, rx, ry) zu 0, jedes andere Attribut entfällt dann; negative Größen (`SIZE_ATTRS`) weiter 0. `zeroKey`-Merkspeicher:
+`memoOk` prüft das Format ohne Literale (Anführungszeichen, eckige Klammern, maskierte Zeichen), Exponent nur als
+`E+0` bzw. `e-0`.
 
 *B4 · Kategorien-Deckel der zeichnenden Modi.* Keine Property. `DRAW_CAT_CAP = 5000` (neben `FETCH_MAX_ROWS = 30000`).
 `capDrawGroups(groups, time)` läuft in `renderDeck` direkt nach dem Block „cumulative (YTD) view“, also nach Kumulation,
@@ -1356,7 +1363,7 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | `showAbsoluteVariance` | bool | `true` | – |
 | `showRelativeVariance` | bool | `true` | – |
 | `dualVariance` | bool | `false` | Zeigt zusätzlich die Abweichungs-Panels zur zweiten Basis — ΔPL und ΔPY gleichzeitig (benötigt PY und PL). |
-| `pyTriangle` | bool | `true` | Notation bei drei Szenarien (angelehnt an IBCS): Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (▶) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule — weniger überladen … |
+| `pyTriangle` | bool | `true` | Notation bei drei Szenarien (angelehnt an IBCS): Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (▶) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule, das ist weniger überladen … |
 | `invert` | bool | `false` | Für Kosten-KPIs: Mehrwert ist schlecht (rot), Minderwert ist gut (grün). |
 | `invertList` | text | leer | Kommagetrennte Kategorien, deren Wertung umgekehrt wird (z. B. Kosten-Zeilen neben Umsatz-Zeilen in KPI-Karten oder der GuV-Tabelle). Wirkt zusätzlich zum globalen Invert-Schalter … |
 | `materialityAbs` | numeric | `0` | Minimum 0 — Wesentlichkeits-Schwelle: Abweichungen unter diesem absoluten Betrag werden grau statt rot/grün dargestellt (Panels, Wasserfall-Stufen, Tabelle). 0 = aus. |
@@ -1455,14 +1462,14 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 
 | Property | Typ | Standard | Werte / Beschreibung |
 | --- | --- | --- | --- |
-| `multiplesTotal` | bool | `false` | Stellt eine „Σ Gesamt"-Kachel voran — Summe über alle Gruppen, auf derselben Skala (angelehnt an IBCS). |
+| `multiplesTotal` | bool | `false` | Stellt eine „Σ Gesamt"-Kachel voran: Summe über alle Gruppen, auf derselben Skala (angelehnt an IBCS). |
 | `multiplesTopN` | numeric | `0` | Bereich 0–24 — Zeigt nur die N größten Gruppen (nach Summe AC) als Kacheln — die übrigen werden zu einer „Rest"-Kachel aggregiert. 0 = alle. |
 | `multiplesOrder` | enum | `rank` | `rank` · `data` — Reihenfolge der Kacheln bei Top N: nach Größe (Standard) oder wie in den Daten geliefert (Sortierung im Modell). Mit „wie in den Daten“ bleibt eine große Kachel an ihrer Stelle … |
 | `multiplesColumns` | numeric | `0` | Bereich 0–24 — Feste Spaltenzahl des Kachelrasters, z. B. 6 für 24 Kacheln in 4 Zeilen wie auf dem IBCS-Blatt 10G. 0 = automatisch (bisheriges Verhalten). Begrenzt auf 1 bis zur Zahl der Kacheln … |
 | `multiplesSharedAxes` | enum | `off` | `off` · `rowcol` — Nur Scatter mit Small Multiples: je Kachel eigene Achsenbeschriftung (Standard) oder gemeinsam je Zeile und Spalte … |
-| `multiplesHero` | bool | `false` | Gibt der ersten Kachel (z. B. „Σ Gesamt" oder der größten Gruppe) mehr Platz — alle Kacheln behalten dieselbe Skala (nach IBCS CT 13) … |
+| `multiplesHero` | bool | `false` | Gibt der ersten Kachel (z. B. „Σ Gesamt" oder der größten Gruppe) mehr Platz; alle Kacheln behalten dieselbe Skala (nach IBCS CT 13) … |
 | `multiplesHeroTile` | text | leer | Name der Gruppe, die groß gezeigt wird (Groß-/Kleinschreibung egal, auch der Titel der Bezugs- oder Rest-Kachel), unabhängig vom Schalter „Erste Kachel groß“ … |
-| `multiplesSameScale` | bool | `false` | Skaliert auch die Brücken-Modi (Integrierte Brücke, Kategorie-Brücke) über alle Kacheln identisch (angelehnt an IBCS). Standard: aus — jede Brücken-Kachel skaliert für sich … |
+| `multiplesSameScale` | bool | `false` | Skaliert auch die Brücken-Modi (Integrierte Brücke, Kategorie-Brücke) über alle Kacheln identisch (angelehnt an IBCS). Standard: aus, jede Brücken-Kachel skaliert für sich … |
 | `multiplesAgg` | enum | `sum` | `sum` · `mean` — Was die Bezugskachel und die Rest-Kachel zeigen: die Summe der Gruppen (Standard) oder ihren Durchschnitt … |
 | `multiplesRestAgg` | enum | `same` | `same` · `sum` · `mean` — Was die Rest-Kachel (Top N) zeigt: wie die Bezugskachel (Standard, Einstellung darüber), die Summe oder den Durchschnitt der übrigen Gruppen. So zeigt etwa die Ø-Kachel den Durchschnitt und die Rest-Kachel die Summe. |
 | `multiplesTotalPos` | enum | `first` | `first` · `last` — Wo die Bezugskachel (Σ bzw. Ø) steht: als erste Kachel (Standard) oder als letzte, unten rechts wie auf dem IBCS-Blatt 13A. |
@@ -1729,7 +1736,7 @@ Enum-Labels:
 
 | Property | Typ | Standard | Werte / Beschreibung |
 | --- | --- | --- | --- |
-| `fixedMax` | numeric | `0` | Minimum 0 — Skaliert das Basis-Chart mindestens bis zu diesem Wert — für identische Skalen über mehrere Visuals (angelehnt an IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin. |
+| `fixedMax` | numeric | `0` | Minimum 0 — Skaliert das Basis-Chart mindestens bis zu diesem Wert, für identische Skalen über mehrere Visuals (angelehnt an IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin. |
 | `fixedMin` | numeric | `0` | Maximum 0 — Skaliert das Basis-Chart nach unten mindestens bis zu diesem negativen Wert, als Gegenstück zum Mindest-Maximum für gleiche Skalen mit negativen Werten. 0 = automatisch. Kleinere Datenwerte erweitern die Skala weiterhin. |
 | `fixedVarMax` | numeric | `0` | Minimum 0 — Wie oben, für das absolute Abweichungs-Panel (symmetrisch ±). 0 = automatisch. |
 | `capOverflow` | bool | `false` | Macht das Skalen-Maximum hart: größere Werte werden gekappt und mit Doppelstrich markiert (Label zeigt den echten Wert). Nicht bei der gestapelten Fläche. |

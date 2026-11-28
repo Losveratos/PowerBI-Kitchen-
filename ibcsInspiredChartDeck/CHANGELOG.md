@@ -56,11 +56,15 @@
   gestapelten Säulen und Balken sind bei Rest-Zeilen („Sonstige“, Top-N-Rest) jetzt auch Segmentwerte, Summe und die Zahl
   im Summen-Panel kursiv, nicht nur der Name. **Bestehende Stapel mit Rest-Zeile ändern sich sichtbar**; mit „nur Name“
   bleibt es wie bis 1.59.
-- **Robustheit (aus der Zertifizierungsprüfung):** Lizenzkopf Apache-2.0 im Quelltext, ein Fehler beim Neuzeichnen
-  wird abgefangen statt das Visual leer zu lassen, Formelzeilen der Matrix werden je Zeichnung nur einmal ausgewertet,
-  Dezimalstellen aus Zeilenformaten höchstens 10, keine negativen oder NaN-Größen an SVG-Elementen (Konsolenfehler bei
-  sehr kleinen Flächen, z. B. 30.000 KPI-Karten), das Prozentformat wird je Gebietsschema zwischengespeichert (bei
-  30.000 Kategorien etwa 60 % schneller). Die Zeichnung bleibt gleich.
+- **Robustheit (aus der Zertifizierungsprüfung):** Lizenzkopf Apache-2.0 im Quelltext (verweist auf LICENSE und
+  NOTICE im Ordner des Visuals). Scheitert ein Neuzeichnen nach einer Interaktion (Zoom, Vergleich, Chips), gelangt die
+  Ausnahme nicht in die Konsole des Hosts; das Visual merkt sich den Fehler (`data-icd-error="rerender"` am SVG) und
+  zeichnet einmal ohne Zoom und Vergleich neu, statt eine halbe Zeichnung stehen zu lassen. Formelzeilen der Matrix
+  werden je Zeichnung nur einmal ausgewertet, Dezimalstellen aus Zeilenformaten höchstens 10. Keine negativen oder
+  NaN-Größen an SVG-Elementen (Konsolenfehler bei sehr kleinen Flächen, z. B. 30.000 KPI-Karten): Geometrie und Größen
+  werden 0, andere Attribute (Deckkraft, Schriftgröße) ohne gültige Zahl entfallen und behalten den Standard. Das
+  Prozentformat wird je Gebietsschema zwischengespeichert (bei 30.000 Kategorien etwa 60 % schneller). Die Zeichnung
+  bleibt gleich.
 - **Höchstens 5.000 Kategorien in zeichnenden Modi.** Säulen, Balken, Linie, Stapel, KPI-Karten und die anderen
   zeichnenden Modi zeichnen ab 5.002 Kategorien höchstens 5.000. Gerankt wird je Kategorie nach dem Betrag
   (Summe von |AC bzw. PL bzw. FC| über alle ihre Punkte), große Verluste und reine Planperioden bleiben also sichtbar. Die

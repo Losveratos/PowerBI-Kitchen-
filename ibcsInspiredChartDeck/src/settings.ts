@@ -866,7 +866,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "pyTriangle",
         displayName: "PY as triangle (AC + PY + PL)",
         displayNameKey: "Chart_PyTriangle",
-        description: "Notation bei drei Szenarien (angelehnt an IBCS): Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (\u25b6) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule — weniger überladen. Aus = PY wieder als graue Säule.",
+        description: "Notation bei drei Szenarien (angelehnt an IBCS): Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (\u25b6) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule, das ist weniger überladen. Aus = PY wieder als graue Säule.",
         descriptionKey: "Desc_Chart_PyTriangle",
         value: true
     });
@@ -956,7 +956,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "multiplesTotal",
         displayName: "Total tile (Σ)",
         displayNameKey: "Chart_MultiplesTotal",
-        description: "Stellt eine „Σ Gesamt\"-Kachel voran — Summe über alle Gruppen, auf derselben Skala (angelehnt an IBCS).",
+        description: "Stellt eine „Σ Gesamt\"-Kachel voran: Summe über alle Gruppen, auf derselben Skala (angelehnt an IBCS).",
         descriptionKey: "Desc_Chart_MultiplesTotal",
         value: false
     });
@@ -992,7 +992,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "multiplesHero",
         displayName: "First tile large",
         displayNameKey: "Chart_MultiplesHero",
-        description: "Gibt der ersten Kachel (z. B. „Σ Gesamt\" oder der größten Gruppe) mehr Platz — alle Kacheln behalten dieselbe Skala (nach IBCS CT 13). Mit einem gefundenen Namen unter „Große Kachel (Gruppenname)“ ist diese Kachel groß, der Schalter wirkt dann nicht.",
+        description: "Gibt der ersten Kachel (z. B. „Σ Gesamt\" oder der größten Gruppe) mehr Platz; alle Kacheln behalten dieselbe Skala (nach IBCS CT 13). Mit einem gefundenen Namen unter „Große Kachel (Gruppenname)“ ist diese Kachel groß, der Schalter wirkt dann nicht.",
         descriptionKey: "Desc_Chart_MultiplesHero",
         value: false
     });
@@ -1012,7 +1012,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "multiplesSameScale",
         displayName: "Bridges: same scale for all tiles",
         displayNameKey: "Chart_MultiplesSameScale",
-        description: "Skaliert auch die Brücken-Modi (Integrierte Brücke, Kategorie-Brücke) über alle Kacheln identisch (angelehnt an IBCS). Standard: aus — jede Brücken-Kachel skaliert für sich. Säulen, Balken und Wasserfall teilen sich die Skala immer.",
+        description: "Skaliert auch die Brücken-Modi (Integrierte Brücke, Kategorie-Brücke) über alle Kacheln identisch (angelehnt an IBCS). Standard: aus, jede Brücken-Kachel skaliert für sich. Säulen, Balken und Wasserfall teilen sich die Skala immer.",
         descriptionKey: "Desc_Chart_MultiplesSameScale",
         value: false
     });
@@ -2661,7 +2661,7 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         name: "fixedMax",
         displayName: "Scale minimum-maximum",
         displayNameKey: "Scale_FixedMax",
-        description: "Skaliert das Basis-Chart mindestens bis zu diesem Wert — für identische Skalen über mehrere Visuals (angelehnt an IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin.",
+        description: "Skaliert das Basis-Chart mindestens bis zu diesem Wert, für identische Skalen über mehrere Visuals (angelehnt an IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin.",
         descriptionKey: "Desc_Scale_FixedMax",
         value: 0,
         options: {
@@ -2821,7 +2821,7 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         name: "wfAxisBreak",
         displayName: "Axis break (waterfall)",
         displayNameKey: "Scale_WfAxisBreak",
-        description: "Achsenschnitt (angelehnt an IBCS UN 5.3) für Wasserfälle mit großem Sockel: Anker und Zwischensummen werden mit ⫽ gekürzt, die Abweichungen darüber werden lesbar. Aus = immer nullbasiert, kein Chip. Auto = nullbasiert, der Leser schneidet per „⫽ Achse\"-Chip (hervorgehoben, wenn die Abweichungen klein gegenüber dem Sockel sind). An = geschnitten, der Chip schaltet zurück. Geschnitten wird nur, wenn alle Anker und Abweichungen oberhalb des Schnitts liegen — sonst bleibt die Achse nullbasiert.",
+        description: "Achsenschnitt (angelehnt an IBCS UN 5.3) für Wasserfälle mit großem Sockel: Anker und Zwischensummen werden mit ⫽ gekürzt, die Abweichungen darüber werden lesbar. Aus = immer nullbasiert, kein Chip. Auto = nullbasiert, der Leser schneidet per „⫽ Achse\"-Chip (hervorgehoben, wenn die Abweichungen klein gegenüber dem Sockel sind). An = geschnitten, der Chip schaltet zurück. Geschnitten wird nur, wenn alle Anker und Abweichungen oberhalb des Schnitts liegen, sonst bleibt die Achse nullbasiert.",
         descriptionKey: "Desc_Scale_WfAxisBreak",
         items: wfAxisBreakItems,
         value: wfAxisBreakItems[0]
