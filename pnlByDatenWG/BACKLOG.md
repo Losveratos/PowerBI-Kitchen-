@@ -51,3 +51,19 @@ Produktverantwortlichen (29.10.2026): Farbsemantik des Sankey bleibt vorerst, wi
 - **Bestände in Spalten-Kategorien:** `ytdRawSum`/`ytdVariance` lösen Formeln über Bestände
   mit `windowValue` im Hauptmodell auf, nicht im Kategorie-Modell (seit 1.7). Für KPI-Zeilen
   in 1.9 behoben (eigenes Kategorie-Modell), für Bestandsformeln offen.
+
+## Nach 1.10 (ROI-Baum 11A, Ellipse, Skalen, 28.11.2026)
+- **Einheit im Baum:** die Karten nennen „mEUR“ bzw. „kEUR“ (Skalierung + `unitText`), der Titel
+  „Mio. EUR“. Konzeptpunkt 7, in 1.10 nicht nötig (lag nicht im Weg).
+- **Wurzelkarte größer wie im Blatt 11A:** `treeFill` vergrößert alle Karten gleich; das Blatt
+  zeichnet die ROI-Karte größer als die Treiber.
+- **Schwellen nach Blockart statt Blockposition** (T01D-Nebenpunkt: ein einzelner YTD-Block erbt die
+  Monatsschwelle). Konzeptpunkt 7, offen.
+- **K4 `titleBlock.unitLine`:** Abgleich von Name, Leer-Verhalten und Position mit ChartKitchen 1.60,
+  sobald deren Konzept steht.
+- **K6 Zahlen ohne Gebietsschema-Falle** (Punkt als Dezimaltrenner in `fixedMax` und Co.): nicht in
+  dieser Runde (Entscheidung 28.11.2026).
+- **K3 im Baum, im Sankey und in der Kachel-Ansicht:** bewusst ohne Marke (kein Seitenmaßstab); bei
+  Bedarf für die Kachel-Kombigrafik nachziehen.
+- **Ellipse im Baum bei hohem Kontrast:** der Baum behält seine Farben (Falle 17), der Ring nimmt die
+  Tinte der Karten; die Mega-Tabelle zeichnet ihn in der Vordergrundfarbe.

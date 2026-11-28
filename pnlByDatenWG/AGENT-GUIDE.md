@@ -48,9 +48,10 @@ Interne Rollennamen für PBIR (`projections`) — je Rolle max. 1 Feld, `levels`
 | `comment` | Grouping | Kommentar je Zeile → Marker ①② + Fußnote |
 | `filterInfo` | Measure (Text) | Filterkontext-Text für die Filter-Fußzeile (`titleBlock.filterFooter`) — Berichtsfilter sind für Custom Visuals unsichtbar |
 | `reportMonth` | Measure (Text oder Zahl) | **1.9** Berichtsmonat, z. B. `SELECTEDVALUE` einer eigenen Monatstabelle (getrennter Slicer, die Periodenachse behält alle Monate). Gebunden und nicht leer gewinnt die Rolle vor `columns.reportMonth`; der erste nicht leere Wert zählt. Aufgelöst wie `reportMonthFixed` (Periodenschlüssel `2026-11`, Monatsname, `1..12`, dazu `202611`, `20261130`, `11.2026`). Ein Datums-Measure lässt die Rolle nicht zu (`requiredTypes` kennt kein Datum): `FORMAT ( …, "yyyy-MM" )` oder `YEAR ( … ) * 100 + MONTH ( … )` liefern. Kein Treffer: Rückfall auf den Standard-Berichtsmonat plus Hinweis (Falle 31). Wie bei `filterInfo` muss das Measure für Konto/Periode-Kombinationen ohne Fakten BLANK liefern (Wächter-Muster unten), sonst entstehen Geisterzeilen und zusätzliche Perioden |
+| `scaleMax` / `scaleVarMax` | Measure (Zahl) | **1.10** Skalen-Maximum für Werte bzw. Δ (K1, gleiche Namen und Bedeutung wie ChartKitchen 1.60). Gebunden mit einem Wert über 0 gewinnt der **größte** Wert der Abfrage vor `numbers.fixedMax` bzw. `fixedVarMax` (auch wenn er kleiner ist), leer oder ≤ 0 ohne Wirkung. Nicht im Fingerprint: ein Slicer, der den Wert ändert, zeichnet neu, ohne das Modell neu zu bauen (Auswahl bleibt). DAX-Muster und Fallen in Falle 35 |
 | `fcFy` / `plFy` | Measure | FY-Ausblick: AC&FC Gesamtjahr / PL Gesamtjahr (Skalar, auf jeder Monatszeile wiederholt — das Visual nimmt den ersten Wert). Schaltet den FY-Block frei (Mega `blockKind = fy`, 12G). **1.7:** für Bestände ist der Wert der Endstand (Dezember), für Anfangsbestände der Stand am Jahresanfang — nie die Summe. Ohne gebundene FY-Rollen nimmt ein Modell **mit Beständen** den FY-Ausblick aus den Monatsreihen (Bestand: FC- bzw. PL-Endstand; Fluss: AC bis zum Ist-Monat + FC-Rest bzw. Σ PL) und bietet den FY-Block an |
 
-Reihenfolge = Feldliste seit 1.2 (Ebenen → Schlüssel → AC · PY · PL · FC → Periode → Spalten-Kategorie → Spezialrollen → Filter-Info → 1.9 Berichtsmonat → FY). Das Visual liest jede Spalte über ihre **Rolle**, nie über die Position.
+Reihenfolge = Feldliste seit 1.2 (Ebenen → Schlüssel → AC · PY · PL · FC → Periode → Spalten-Kategorie → Spezialrollen → Filter-Info → 1.9 Berichtsmonat → 1.10 Skalen-Rollen → FY). Das Visual liest jede Spalte über ihre **Rolle**, nie über die Position.
 
 **Vorzeichen-Dreierlogik:** SignConvention (rechnen) · DisplayInvert (zeigen) ·
 VarianceInvert (bewerten) sind unabhängig. Typische Kostenzeile: `SignConvention -1` · `DisplayInvert true` · `VarianceInvert false` (so rechnen Engine-Tests und Pharma-Demo). **Warnung:** `-1` zusammen mit `VarianceInvert true` dreht die Bewertung doppelt — eine Kostenüberschreitung würde als günstig gefärbt.
@@ -104,6 +105,16 @@ Ansicht, sondern ein Template der Tabelle — `viewTable` gilt für beide.
   (+30 Zeilen Puffer); Export zeichnet immer alles.
 
 ## Settings-Referenz (aus Settings-Modell + capabilities.json generiert, 1.9.0.0)
+
+**Neu in 1.10** (ROI-Baum 11A, Ellipse am Knoten, Skalen, 28.11.2026): `columns.treeFill` (bool,
+Standard aus, Gruppe Werttreiberbaum nach `treeAllLabels`), `columns.highlightTarget` (enum `auto` ·
+`all` · `value` · `delta` · `deltaPct`, Standard `auto`, nach `highlightStyle`, sichtbar mit einem
+Ellipsen-Stil), `numbers.fixedMin` (Text, nach `fixedMax`), die Rollen `scaleMax` und `scaleVarMax`, die
+Adress-Grammatik `Zeile@Periode[@Szenario]` in `columns.highlight` und die Skalen-Marke
+`<g data-icd="scale">` (K3, keine Eigenschaft). Die Vorlage 11A schreibt zusätzlich `treeFill = true`.
+Ohne die neuen Eigenschaften und Rollen rendert ein Bericht wie 1.9, bis auf zwei Notationskorrekturen im
+Baum (Zahl über der höheren von Säule und PL-Kontur; Szenario-Tags AC · FC · PL in der Karte). Neue Texte
+`UI_ScaleFixedMin`, `UI_FrScaleMax`, `UI_FrScaleVarMax`. Details in den Fallen 32 bis 35.
 
 **Neu in 1.9** (Berichtsmonat, 27.11.2026): `columns.reportMonth` (enum `ac` ·
 `minuend` · `period` · `fixed`, Standard `ac`) und `columns.reportMonthFixed` (Text) in der Gruppe
@@ -227,8 +238,9 @@ Enums als String-Wert aus der Tabelle. Leere Texte = Automatik.
 | `hideZeroRows` | bool | `false` | Nullzeilen ausblenden (Standard): Zeilen ohne jeden Wert verschwinden; Leser schalten es in der Toolbar um. Standard: aus |
 | `fitWidth` | bool | `false` | Tabelle auf Breite einpassen (Standard): Staucht die Diagramm-Spalten, bis die Tabelle in den Viewport passt — kein Querscrollen. Standard: aus |
 | `exportExpandAll` | bool | `true` | Export: alle Zeilen aufklappen: PDF-/PowerPoint-Export und Abonnements drucken jede Zeile aufgeklappt, egal was am Bildschirm zugeklappt ist. Standard: an |
-| `highlight` | text | `—` | Zeilen hervorheben: Kommagetrennte Zeilennamen (oder IDs), ohne Groß-/Kleinschreibung: ein dezentes Band läuft über alle Spalten dieser Zeilen (IBCS EMPHASIZE). Leer = aus |
-| `highlightStyle` | enum `band` · `ellipse` · `both` | `band` | Art der Hervorhebung (1.8.2): Band über die Zeile, oder (Mega-Tabelle) Ellipse um die Δ-Zahl in der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks (12G/12H). Zeilen ohne Ring behalten bei `ellipse` das Band; die klassische Tabelle zeigt immer das Band |
+| `highlight` | text | `—` | Zeilen hervorheben: Kommagetrennte Zeilennamen (oder IDs), ohne Groß-/Kleinschreibung: ein dezentes Band läuft über alle Spalten dieser Zeilen (IBCS EMPHASIZE). **1.10:** eine Adresse `Zeile@Periode[@Szenario]` (z. B. `ROI@2026`, `ROI@2026@PL`) meint einen Säulenwert einer Baumkarte; ein exakter Zeilenname geht immer vor, unbekannte Adressen werden übersprungen, in Tabellen und mit Stil Band gilt die Adresse für ihre Zeile (Falle 33). Leer = aus |
+| `highlightStyle` | enum `band` · `ellipse` · `both` | `band` | Art der Hervorhebung (1.8.2): Band über die Zeile, oder (Mega-Tabelle) Ellipse um die Δ-Zahl in der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks (12G/12H). Zeilen ohne Ring behalten bei `ellipse` das Band; die klassische Tabelle zeigt immer das Band. 1.10: welche Zahl, legt `highlightTarget` fest; im Baum umkreist die Ellipse eine Zahl der Karte (ohne Band) |
+| `highlightTarget` | enum `auto` · `all` · `value` · `delta` · `deltaPct` | `auto` | Ellipse um (1.10, Anzeigenamen wie ChartKitchen `chart.highlightTarget`): `auto` wie 1.8.2 (Mega-Tabelle: Δ-Zahl der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks; Baum: Δ der Karte, sonst Δ %); `value` / `delta` / `deltaPct` diese Zahl des letzten Blocks bzw. der Karte; `all` jede Zahl der Zeile. Sichtbar mit `highlightStyle` `ellipse` oder `both`. Falle 33 |
 | `materialityAbs` | numeric | `0` | Wesentlichkeit ab (absolut): Abweichungen unter diesem absoluten Betrag (Dateneinheiten, vor k/m-Skalierung) werden in sanftem Grau statt in den Abweichungsfarben dargestellt — Zahlen, Balken, Pins und Wasserfall-Stufen. 0 = aus |
 | `materialityPct` | numeric | `0` | Wesentlichkeit ab (%): Abweichungen unter diesem Δ % werden in sanftem Grau dargestellt. Sind beide Schwellen gesetzt, muss eine Abweichung beide überschreiten, um farbig zu sein. 0 = aus |
 | `template` | enum `off` · `T01A` · `T01B` · `T01C` · `T01D` · `T02A` · `T02B` · `T02C` · `T02D` · `T02E` · `T02F` · `T03A` · `T03B` · `T04A` · `T04B` · `T04C` · `T04D` · `T04E` · `12A` · `12G` · `12H` · `T05A` · `T05B` | `off` | Template (IBCS-Tabelle): Setzt die Schalter darunter auf die Template-Vorgaben — danach ist jeder Schalter frei. Bilanz (T05A) und Cashflow (T05B) setzen zusätzlich Bestand & Fluss. Standard: aus (klassische Tabelle) |
@@ -272,6 +284,7 @@ Enums als String-Wert aus der Tabelle. Leere Texte = Automatik.
 | `treeLevel` | numeric | `0` | Start-Tiefe Treiberbaum (0 = ganzer Baum): Wie viele Ebenen des Baums beim Start offen sind. 0 = ganzer Baum. Standard: 0 |
 | `treeCard` | enum `months` · `delta` · `bridge` | `months` | Karten-Diagramm im Treiberbaum: Mini-Diagramm auf jeder Karte: Monatssäulen, Abweichungssäulen oder Mini-Brücke. Standard: Monatssäulen |
 | `treeStatus` | bool | `true` | Status-Indikator der Karten (Δ-Farbe): Kartenrand und Δ% im Kartenkopf in der Abweichungsfarbe. Standard: an |
+| `treeFill` | bool | `false` | Karten füllen die Kachel (1.10): die Karten wachsen in der Breite, bis der Baum die Kachelbreite füllt, und in der Höhe bis zur Kachelhöhe; die Schrift wächst mit der kleineren der beiden Reserven, höchstens ×1,6; Werte und Perioden mindestens 10 px. Die Vorlage 11A schaltet es an. Falle 32 |
 | `treeAllLabels` | bool | `false` | Alle Perioden der Karten beschriften (1.8): Jede Säule des Kartendiagramms trägt ihren Wert und ihre Periode, die erste Planperiode wird benannt (Szenario-Kürzel in zweiter Zeile, Prozent ohne %-Zeichen, die Einheit steht im Kartenkopf). Für kurze Reihen wie Jahre (ROI-Baum). Aus: nur erster, letzter und Extremwert. Standard: aus. 1.8.3 wie Blatt 11A: einheitliche Nachkommastellen je Karte (1; 0 ab 100; 2 unter 1), Linie Ist/Plan; negative Ist mittelgrau und Plan hell gefüllt (nicht HC, nicht gegen PY-Säulen, nicht bei eigener Kartenfarbe) |
 
 ### Objekt `toolbar` — Darstellung & Toolbar
@@ -315,8 +328,9 @@ Enums als String-Wert aus der Tabelle. Leere Texte = Automatik.
 | `marginAxisPp` | bool | `true` | Margen-Δ an der Achse (1.8.2): Punktdifferenz der Margen an der Achse von Δ-Balken und Δ-Wasserfall (T04); aus wie in den Blättern |
 | `financeFormat` | bool | `false` | Finance-Format (Klammern): Finanzkonvention: negative Werte in Klammern statt Minuszeichen — (1 234) — und Null als „–“. Gilt für Werte, Δ und Δ %; positive Δ behalten ihr „+“. Standard: aus |
 | `sumSafeRounding` | bool | `false` | Σ-treue Rundung: Rundet die Wertspalten nach dem Restwertverfahren, sodass die gedruckten Kinder exakt ihre gedruckte Zwischensumme ergeben (Formel- und Margenzeilen behalten die exakte Rundung). Standard: aus |
-| `fixedMax` | text | `—` | Skalen-Mindestmaximum (Werte): Wertbalken und Wert-Kaskaden reichen mindestens bis zu diesem Betrag — gleiche Skalen über mehrere Visuals (IBCS). Dateneinheiten, k / m / b erlaubt (z. B. 1.5m). Größere Werte erweitern die Skala weiterhin. Leer = automatisch |
-| `fixedVarMax` | text | `—` | Skalen-Mindestmaximum (Δ): Dasselbe für Δ-Balken und integrierte Δ-Wasserfälle (symmetrisch ±). Dateneinheiten, k / m / b erlaubt. Leer = automatisch |
+| `fixedMax` | text | `—` | Skalen-Mindestmaximum (Werte): Wertbalken und Wert-Kaskaden reichen mindestens bis zu diesem Betrag — gleiche Skalen über mehrere Visuals (IBCS). Dateneinheiten, k / m / b erlaubt (z. B. 1.5m). Größere Werte erweitern die Skala weiterhin. Leer = automatisch. 1.10: eine gebundene Rolle `scaleMax` gewinnt |
+| `fixedMin` | text | `—` | Skalen-Höchstminimum (Werte) (1.10, K2): Wertbalken und Wert-Kaskaden reichen nach unten mindestens bis zu diesem negativen Betrag. Dateneinheiten, k / m / b; `-500k` und `500k` bedeuten beide −500 000. Kleinere Werte erweitern weiter. Leer = automatisch. Kein `fixedVarMin` (Δ bleibt symmetrisch) |
+| `fixedVarMax` | text | `—` | Skalen-Mindestmaximum (Δ): Dasselbe für Δ-Balken und integrierte Δ-Wasserfälle (symmetrisch ±). Dateneinheiten, k / m / b erlaubt. Leer = automatisch. 1.10: eine gebundene Rolle `scaleVarMax` gewinnt |
 
 ### Objekt `labels` — Szenario-Begriffe
 
@@ -1120,6 +1134,111 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       unter dem Standard-Index den letzten Achsenmonat. Das bleibt in 1.9 so (Backlog, Wirkung auf
       bestehende Berichte); bei verschobenem Berichtsmonat lesen Segment und Zahl denselben Monat.
 
+32. **Baum füllt die Kachel, Kontur und Tags (1.10, `columns.treeFill`, Blatt 11A):**
+    - **Geometrie:** `buildTree` rechnet mit `base` (Schriftgrad × Dichte × `treeK`) und, mit `treeFill`,
+      den Faktoren `treeFx` (Breite der Karten und Spaltenabstände) und `treeFy` (Höhe der Karten und
+      Zeilenabstände); die Schrift der Karten `s = base × min(fx, fy, 1,6)`. `renderView` misst das
+      Baum-SVG nach dem Aufbau und setzt die Faktoren aus der Restbreite (Kachel − 2 × Rand − 4 px) und
+      der Resthöhe, ohne die festen 6 px Rand des SVG, höchstens vier Durchläufe, nie unter 1 (die Karten
+      wachsen nur). Mit `treeFill` läuft die `treeK`-Schleife von `layout.maximize` nicht.
+    - **Mindestschrift:** `treeLblMin` (10 px, `TREE_FILL_MIN_PX`) über `treeFs()` für Werte (7,5 × s),
+      Perioden-Tags (7 × s), Δ-Werte, Mini-Brücke; der Tag-Streifen wächst mit (`tagFs × 15/7`).
+      Ohne `treeFill` ist `treeLblMin` 0 und jede Größe wie in 1.9.
+    - **Zahl an der Plan-Kontur (ändert bestehende Bäume):** `treeMini` setzt die Zahl einer Säule mit PL
+      (oder PL FY) als Referenz über `max(Wert, Plan)` (negativ: unter `min`). Prüfung in `mega-shot`
+      (q3, p8, t11c) und `tree-interact` über die Bounding-Boxen der Säulen.
+    - **Tags (ändert Bäume mit `treeAllLabels`):** `treeSeries` schreibt „AC“ (oder „FC“, wenn die Reihe mit
+      Prognose beginnt) unter die erste Periode, „FC“ unter die erste Prognose-Periode nach Ist, den Code
+      der Referenz unter `planStart`; die Trennlinie steht an `sep` (= `planStart`, sonst vor der ersten
+      Prognose, wenn danach nur Prognose kommt). Zweizeilige Tags bekommen den Streifen
+      `tagOff + 1,45 × tagFs` (bis 1.9 saß die zweite Zeile auf dem Kartenrand), zentrierte Tags werden
+      an den Kartenrand geschoben statt überzulaufen.
+    - **Hub:** die Vorlage 11A (`VIEW_PRESETS`) schreibt `treeFill: true`; `TEMPLATE_SWITCHES_1_10`
+      nimmt den Schalter wie die 1.8/1.9-Listen aus der Abweichungsprüfung, solange ein Bericht ihn nicht
+      speichert. Die Galerie-Vorschau 11A zeigt deshalb die gefüllte Kachel.
+    - **Offen (Backlog):** die Einheit „mEUR“ im Kartenkopf trotz Titel „Mio. EUR“; die Karten wachsen
+      gleichmäßig (das Blatt hat eine größere Wurzelkarte).
+
+33. **Ellipse am Knoten und `highlightTarget` (1.10):**
+    - **Lesen:** `hlParsed()` zerlegt `columns.highlight` je Modellversion in Zeilen und Adressen. Ein Text,
+      der einen Zeilennamen oder eine ID trifft, ist immer eine Zeile, auch mit „@“; sonst ist
+      `Zeile@Periode` oder `Zeile@Periode@Szenario` (AC, FC, PL, PY) eine Adresse, alles andere bleibt ein
+      Zeilentext ohne Treffer. `isHighlighted()` nimmt Adressen als ihre Zeile (Band, Tabellen).
+    - **Baum:** `treeCardG` sammelt die druckbaren Zahlen der Karte (`TreeHlCand`: Säulenwerte mit
+      Periode und Szenario, Δ-Säulen, Δ-Zeile der Mini-Brücke, Δ % im Kopf, Wert der kompakten Karte) und
+      `treeEllipses()` zeichnet die Ringe (`data-pnl="tree-ellipse"`, `data-kind`, `data-i`), Tinte wie die
+      Karten. Eine Adresse trifft nur eine gedruckte Zahl ihrer Periode (Monatskarten ohne
+      `treeAllLabels` beschriften nur erste, letzte und Extremwerte). Der Baum kennt kein Band; im
+      hohen Kontrast behält er seine Farben (Falle 17).
+    - **Mega-Tabelle:** `paintMega` legt die Ziele vor dem Zahlen-Durchlauf fest (`ell.nums`, `ell.charts`):
+      `auto` = die Spalte von 1.8.2, `value` / `delta` / `deltaPct` = erste passende Zahlenspalte des
+      letzten Blocks, sonst die passende Diagrammspalte (Wert-Kaskade, Δ-Balken bzw. Wasserfall, Pins),
+      `all` = alle Spalten. Zahlenspalten ringen ohne Diagramm-Beschriftung (`megaEllipseAt`), Pins und
+      Kaskaden über `megaEllipse` mit demselben Versatz wie die Δ-Balken. Die Reserve `ellipseRoom` hängt
+      nur am Stil, nicht am Ziel: ein Zielwechsel ändert das Layout nicht. Zeilen ohne Ring behalten bei
+      `ellipse` das Band.
+    - **PBIR / dwg:** Blatt 11A = `highlight: 'ROI@2026'`, `highlightStyle: 'ellipse'`; Ziel nur setzen,
+      wenn nicht `auto`.
+
+34. **Skalenwerte am DOM (1.10, K3, keine Eigenschaft):**
+    - **Wo:** Mega-Tabelle: je Diagrammspalte eines Betrags ein leeres `<g data-icd="scale">` am Ende des
+      Body-SVG (`svg[data-pnl="mega-body"]`), in Spaltenreihenfolge, auch nach dem Nachzeichnen eines
+      Zeilenfensters (`megaVs.marks`). Balken- und Wasserfall-Ansicht: ein SVG ohne Größe
+      (`svg[data-pnl="scale-marks"]`, `position:absolute`) nach der Tabelle, darin je Wertbalken-,
+      Wasserfall- und Δ-Balken-Spalte eine Marke (die Zellen zeichnen je Zeile ein eigenes SVG). Keine
+      Marke für Pins (Δ %), die klassische Tabellen-Ansicht, den Baum, den Sankey und die Kachel.
+    - **Werte** (`writeScaleMarks`, Rundung wie ChartKitchen: min/max 6 Stellen, len/zero 4, px ungerundet):
+      `data-len` = gezeichnete Breite der Spalte (Mega: innere Breite `c.inner`; klassisch: Breite des
+      Zell-SVG), `data-zero` = Lage der Nulllinie darin, `data-px` = px je **Dateneinheit** (Mega: `c.k / div`),
+      `data-min` = −zero / px, `data-max` = (len − zero) / px; damit gilt exakt px = len / (max − min) und
+      zero = |min| · px. Die Domain schließt den Platz der Beschriftungen ein.
+    - **Zuordnung:** Wert-Kaskade `base`/`cascade`, `main` für den Minuenden, sonst `ref`; Δ-Balken
+      `var`/`bar`/`delta`; Δ-Wasserfall `var`/`waterfall`/`bridge`; klassisch Wertbalken `main`/`bar`,
+      Wasserfall `bridge`/`waterfall`. `data-path` `combined` (eine Skala je Einheit), `reduced` für Δ mit
+      Lupe; `data-zoom` 1 für Werte, für Δ der Faktor neben einer Wert-Kaskade bzw. den Wertbalken, leer ohne
+      feste Beziehung (Δ-Spalten ohne Kaskade); `data-cell` leer (keine getrennten Skalen je Block).
+    - **`data-fixed`** = 1, wenn eine Ausreißerzone die Δ-Balken kappt (`data-cap` = 1) oder der feste Wert
+      (`fixedMax`, `fixedMin`, `fixedVarMax` oder die Rolle) über allen Daten seiner Familie in der Tabelle
+      liegt; liegen Daten darüber, 0.
+    - **Tests, die Markup vergleichen,** filtern `<g data-icd="scale"…></g>` und
+      `<svg data-pnl="scale-marks"…></svg>` heraus (DOM-Vergleich gegen 1.9 bytegleich, bis auf die
+      Notationskorrekturen aus Falle 32).
+
+35. **Skalen-Rollen und Höchstminimum (1.10, K1 `scaleMax`/`scaleVarMax`, K2 `fixedMin`):**
+    - `readScaleRole` nimmt je Rolle den größten endlichen Wert über 0 aller Zeilen; `fixedMax()` und
+      `fixedVarMax()` geben ihn vor dem Text zurück, also wirkt die Rolle überall, wo der Text wirkt
+      (Mega-Wert-Kaskaden, Δ-Balken, Δ-Wasserfälle, Wertbalken und Wasserfall der klassischen Ansichten,
+      „Skala fixiert“, Skalenhinweis). Die Rollen zählen nicht zum `fingerprint` (wie `reportMonth`).
+      Ohne Datenansicht wird der Wert gelöscht.
+    - `fixedMin()` liest den Text mit oder ohne Minus als negativen Betrag: Phantom-Element `[F, 0]` in
+      jeder Wert-Kaskade der Mega-Tabelle (`MegaInput.fixedMin`, Anzeigeeinheiten), `negD` der
+      klassischen Wertbalken und Wasserfälle. Δ bleibt symmetrisch, eine Rolle für das Minimum gibt es
+      nicht (wie ChartKitchen).
+    - **DAX-Muster** (gleicher Maßstab für alle Visuals einer Seite, folgt den Slicern):
+
+      ```DAX
+      Skala Max GuV =
+      VAR _max =
+          CALCULATE (
+              MAXX (
+                  SUMMARIZE ( 'Fakten', 'Konten'[L1], 'Datum'[Monat], 'Datum'[Monat Sort] ),
+                  MAX ( MAX ( [AC], [PY] ), [PL] )
+              ),
+              ALLSELECTED ( 'Konten'[L1] ),
+              ALLSELECTED ( 'Datum'[Monat], 'Datum'[Monat Sort] )
+          )
+      RETURN
+          IF ( NOT ISBLANK ( [AC] ), _max )
+      ```
+
+      Hat eine Spalte eine Sortierspalte (`sortByColumn`), muss `ALLSELECTED` beide nennen, sonst filtert
+      jede Visual-Zeile die Sortierspalte weiter und das Maximum gilt nur für die eigene Zeile. Das
+      `IF ( NOT ISBLANK ( [AC] ), … )` hält die Rolle leer, wo kein Ist steht: ein Measure mit einem Wert in
+      jeder Kombination holt sonst Geisterzeilen und leere Perioden in die Abfrage (DAX-Regel oben). Das
+      Maximum muss über die Ebene laufen, die das Visual zeichnet; für Wert-Kaskaden ist die laufende Summe
+      maßgeblich (für 12A und 12G die Umsatzzeile bzw. die größte Zwischensumme), für Δ ein Maximum über
+      `ABS ( [AC] - [PY] )`.
+
 ## Verwandte Dateien
 
 - `capabilities.json` — Rollen/Objekte (Quelle der Tabellen oben)
@@ -1131,5 +1250,5 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
 - `CHANGELOG.md` · `README.md` · `QUICKSTART.md`
 - `../.claude/skills/pnl-report/` — Claude-Skill: GuV-Seite in ein PBIP bauen
 - `src/hub.ts` — Start-Hub, reiner Teil (Template-Schalter, Tour-Karten, Mini-Objekte; 1.4: Galerie-Gruppen, Feld-Rollen, Loslegen-Schritte, Schrift-Presets, Doku-URL)
-- `test/test.html` — Render-Fälle p1–p29 · m1–m46 als lebende Beispiele (1.7: m39–m42, p28, p29 Bestände; m43–m46 ⚡ Nur Ausnahmen, m45 = ⊘ ausblenden im Δ-Wasserfall mit „übrige (n)“; 1.9: m87 bis m99 Berichtsmonat)
+- `test/test.html` — Render-Fälle p1–p29 · m1–m46 als lebende Beispiele (1.7: m39–m42, p28, p29 Bestände; m43–m46 ⚡ Nur Ausnahmen, m45 = ⊘ ausblenden im Δ-Wasserfall mit „übrige (n)“; 1.9: m87 bis m99 Berichtsmonat; 1.10: q1 bis q22 ROI-Baum mit `treeFill`, Ellipsen-Ziele, K1/K2/K3)
 - `src/demo-stock.ts`, `test/gen-stock.js`, `test/stock-data.js`, `demoData/bilanz-*.csv`, `demoData/cashflow-*.csv` — 1.7 Bilanz- und Cashflow-Beispiel aus einem Generator

@@ -105,7 +105,7 @@ Jedes Template ist nur ein Preset: Es setzt alle Schalter
 | **12A** | PY- und AC-**Wert-Kaskaden** als eigene Spalten + ΔPY-Balken/Pins (Headline bleibt aus; nur 12G und 12H schalten sie ein) | wie T03 |
 | **12G** | FY-Block: YTD voll + Restjahr **schraffiert im selben Balken**, Δ aufs Jahr | FC (+ FY-Werte) |
 | **12H** | Plan-Kaskade umrandet, Varianzbalken **rot/grün umrandet** | PL als Minuend |
-| **11A** (1.8, Baum) | **ROI-Baum (DuPont):** Werttreiberbaum ROI = Umsatzrendite × Kapitalumschlag, je Karte Säulen über die Jahre (AC voll, PL umrandet), ohne Statusfarbe. Galerie-Kachel unter Report-Ansichten, setzt die Ansicht Baum. Kapitalumschlag als Faktor (1,3) über RowType `KPI factor` | Return, Net sales, Invested capital (`Account stock`), KPI-Formeln; Periode = Jahr (`2021`), PL nur für Planjahre |
+| **11A** (1.8, Baum) | **ROI-Baum (DuPont):** Werttreiberbaum ROI = Umsatzrendite × Kapitalumschlag, je Karte Säulen über die Jahre (AC voll, PL umrandet), ohne Statusfarbe. Galerie-Kachel unter Report-Ansichten, setzt die Ansicht Baum. Kapitalumschlag als Faktor (1,3) über RowType `KPI factor`. 1.10: die Vorlage schaltet `treeFill` an (Karten füllen die Kachel), Ellipse über `highlight = ROI@2026` (Rezept unten) | Return, Net sales, Invested capital (`Account stock`), KPI-Formeln; Periode = Jahr (`2021`), PL nur für Planjahre |
 | **T05A** (1.7) | **Bilanz zum Stichtag:** PY (Vorjahresstichtag) · AC · ΔPY · ΔPY%, ein Block mit dem Stichtag-Monat als Titel; Aktiva- und Passiva-Block als „="-Summen mit **Doppelstrich**. PL bei Bedarf per `showPL` / `dPlAbs` dazu. Setzt `statement.stockMode = allStock`, wenn die Daten keine Token tragen (sonst `auto`) | Monatsstände, Periode, AC/PY (PL optional) |
 | **T05B** (1.7) | **Cashflow-Brücke:** Anfangsbestand → operativ · investiv · finanziell → Endbestand als **PY- und AC-Wert-Kaskaden** (Bestände ankern auf der Nulllinie, Flüsse floaten), ΔPY · ΔPY%, Monat \| _YTD; FY-Ausblick über `blockKind = fy` (ohne FY-Measures: FC-Endstand). Setzt `statement.stockMode = auto` | Token `opening` / `stock`, Periode, AC/PY (FC für FY) |
 
@@ -207,6 +207,33 @@ Berichtsmonat =
 - Mehrfachauswahl oder kein Slicer: das Measure ist leer, dann gilt die Einstellung
   Berichtsmonat.
 
+### ROI-Baum 11A wie im Blatt (1.10)
+
+Das Blatt 11A füllt die Seite mit sechs Karten, beschriftet jede Säule mit Wert und Jahr,
+setzt „AC“ unter das erste Ist-Jahr und „PL“ unter das erste Planjahr (mit Trennlinie) und
+umkreist die Zahl der Botschaft (19,2 bei 2026 PL in der ROI-Karte). Rezept:
+
+1. Galerie → Report-Ansichten → **ROI-Baum (11A)** anklicken. Die Vorlage schreibt die Ansicht
+   Baum, `treeCard = months`, `treeStatus = false`, `treeLevel = 0`, `treeAllLabels = true` und seit
+   1.10 **`treeFill = true`** (Spalten & Mega-Table → Werttreiberbaum → **Karten füllen die Kachel**).
+   Die Karten wachsen dann in Breite und Höhe bis zum Kachelrand, Werte und Jahre bleiben mindestens
+   10 px groß. Ein Bericht, in dem 11A vor 1.10 angewendet wurde, bleibt kompakt, bis die Vorlage
+   neu angeklickt oder der Schalter gesetzt wird.
+2. **Zeilen hervorheben** (Gruppe Tabelle) = `ROI@2026`, **Art der Hervorhebung** = Ellipse. Die
+   Adresse `Zeile@Periode` meint den Säulenwert dieser Periode; bei zwei Szenarien im selben Jahr
+   (FC und PL) mit Szenario: `ROI@2026@PL`. Ein Zeilenname geht immer vor (heißt eine Zeile wirklich
+   „ROI@2026“, ist sie gemeint), eine Adresse, die nichts trifft, wird übersprungen.
+3. Botschaft als eigener Text im Titelblock (`titleBlock.message`), Einheit im Kartenkopf.
+
+PBIR: `columns` = `{ treeCard: 'months', treeStatus: false, treeLevel: 0, treeAllLabels: true,
+treeFill: true, highlight: 'ROI@2026', highlightStyle: 'ellipse' }` plus `state.uiState` mit
+`"view":"tree"`. Ohne `highlightTarget` gilt `auto`; für eine Zeile statt einer Adresse umkreist
+`value` den letzten Wert der Karte, `delta` das letzte Δ, `deltaPct` das Δ % im Kartenkopf (nur mit
+Status-Indikator).
+
+Seit 1.10 steht die Zahl einer Säule mit PL-Kontur dahinter (FC-Säule im Planjahr) immer über der
+höheren von Säule und Kontur, und der Tag unter dem ersten Jahr heißt „AC“ (bis 1.9 „AC&FC“).
+
 ## 4 · Die wichtigsten Einstellungen (1.1 bis 1.5.1)
 
 - **Spalten** einzeln: PY/PL/AC(FC) · je Referenz getrennt Δ-Zahl, Δ-Balken,
@@ -268,7 +295,9 @@ Berichtsmonat =
    Spitze, der Wert steht als Zahl daneben.
 3. **11A (ROI-Baum):** Das Blatt beschriftet jede Säule mit dem Jahr (bis auf
    2022 und 2023, siehe 5.2). Die Karten des Werttreiberbaums beschriften
-   bewusst nur die erste und letzte Periode.
+   ohne `treeAllLabels` bewusst nur die erste und letzte Periode; die Vorlage
+   11A schaltet alle Perioden an (1.8). Das Blatt hat eine größere Wurzelkarte,
+   `treeFill` (1.10) vergrößert alle Karten gleich.
 
 ### 5.1a · Sortierung (1.8)
 
