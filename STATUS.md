@@ -38,7 +38,8 @@ jeweiligen Visual-Ordner.
 ## Gerade in Arbeit / offen
 
 - **P&L Statement:** abgeschnittene Beschriftung „Jan“ in `test:render`: seit 1.10 toleriert `test/shot.js` den
-  Überhang des ersten Glyphs (bis 1,5 px), der Befund ist damit erledigt.
+  Überhang des ersten Glyphs (bis 1,5 px), die Suite ist grün. Der Fix im Visual (Label 1 px einrücken) steht im
+  P&L-Backlog und wartet auf eine Runde mit Notationskorrekturen.
 - **Release ChartKitchen 1.58.0.0 und P&L Statement 1.8.4.0:** auf `main` (PR #77, 536970c). Offen sind der
   Browser-Lauf ohne Netzwerk für 1.58/1.8.4, das Schwester-Repo und dwg/Showcase.
 - **P&L Statement 1.8.5.0** (fixierter Spaltenkopf): auf `main` (PR #80, 254101b).
