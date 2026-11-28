@@ -1,5 +1,178 @@
 # Changelog · ChartKitchen byDatenWG
 
+## 1.60.0.0 (2026-11-28, Welle 3 aus dem Template-Prüfstand: Skalen, Formate, Small Multiples, Stapel, Deckel 5.000)
+
+- **Skalenwerte am DOM (K3).** Jede gezeichnete Wertachse trägt ein unsichtbares, leeres Element
+  `<g data-icd="scale">` mit Domain, Länge, Nulllage, px je Einheit, Pfad und Kachel (Namen wie im P&L-Visual). Werkzeuge
+  wie die dwg CLI messen damit den Maßstab mehrerer Kacheln einer Seite. Die Zeichnung ändert sich nicht (Hash aller
+  1124 Bestands-Stufen gleich, sobald die Marken herausgefiltert sind). Ohne Marke: KPI-Karten, Scatter, Slope, Matrix. `data-fixed` ist streng: `1` nur, wenn kein Ende der
+  Achse den Daten folgt (Maximum fest und Minimum 0 oder `fixedMin`, Δ beide Enden ±`fixedVarMax`).
+- **Fehlerkorrektur: skalierende Kommas im Formatstring.** Ein Measure mit Format wie `#,##0.0,` (Tausender) zeigt 81.512
+  jetzt als „81,5“ statt „82“ oder „81.512,0,“, mit `#,##0,` als „82“ und mit `#,##0,,` (Millionen) 81.512.345 als „82“:
+  die Nachkommastellen kommen bei diesen Formaten immer aus dem Format, Abweichungen mit denselben Stellen, ohne die
+  Regel „höchstens 3 Ziffern“. Abschnitte für negative Werte (`#,##0.0,;(#,##0.0,)`), Formate ohne Tausendertrennzeichen
+  (`0.0,`) und Kommas direkt vor dem Dezimalpunkt (`#,##0,.00` zeigt „81,51“, vorher „82“) ebenso. Ist im Formatbereich eine
+  Anzeigeeinheit (Tausend, Millionen …) gewählt, gilt sie und das Format teilt nicht zusätzlich. Es ändern sich nur
+  Berichte mit solchen Formaten; ein Komma in Anführungszeichen (`"T,€"`) bleibt Text.
+- **Neue Einstellung „Skalen-Höchst-Minimum“ (`scale.fixedMin`, K2).** Gegenstück zum Skalen-Mindest-Maximum für
+  negative Werte: die Wertachse reicht nach unten mindestens bis zu diesem Wert, damit Kacheln mit und ohne Verluste
+  denselben Maßstab haben. Wirkt in Säulen, Balken, Linie, Wasserfall, Tabelle, Stapel, gestapelter Fläche, Serienlinien,
+  Bestand & Fluss und Dumbbell mit gemeinsamer Skala; Abweichungs-Panels bleiben symmetrisch. Standard 0 = automatisch,
+  bestehende Berichte zeichnen unverändert. Grenze: ein Wasserfall mit Achsenschnitt zeichnet ab dem Schnitt, dort wirkt
+  der Wert nicht.
+- **Formatbereich:** „Ausreißer am Maximum kappen“ erscheint nur, wenn ein festes Maximum wirkt (Zahl oder Rolle mit
+  Wert).
+- **Neue Datenrollen „Skalen-Maximum (Measure)“ und „Abweichungs-Skalen-Maximum (Measure)“ (`scaleMax`,
+  `scaleVarMax`, K1).** Ein Measure, etwa der größte Wert aller Visuals einer Seite über `ALLSELECTED`, legt das
+  Skalen-Mindest-Maximum bzw. das Abweichungs-Mindest-Maximum fest und hat Vorrang vor der Zahl im Formatbereich; so
+  folgt der gemeinsame Maßstab den Slicern. Es gilt der größte Wert der Abfrage; ist das gebundene Feld leer oder nicht
+  positiv, skaliert das Visual automatisch (die Zahl im Formatbereich gilt dann nicht). Ohne gebundenes Feld bleibt alles
+  wie bisher (gleiche Abfrage, gleiche Zeichnung).
+- **Fehlerkorrektur: Beschriftungen am Linienende entzerrt (Blatt 07C).** In der kumulierten Linie mit Optionen weichen
+  die Werte der letzten Kategorie (Ist/Forecast, Vergleichslinie, gleitendes Jahr) den Markern und einander aus; das
+  gleitende Jahr entfällt am Jahresende, wenn es dieselbe Zahl wie Ist/Forecast zeigt und sonst auf einem Marker läge.
+  Kürzel und Abstandsmarker folgen. Es ändern sich nur Diagramme, in denen dort etwas übereinanderlag.
+- **Neue Einstellung „Farbe von Δ X“ (`chart.scatterPathDeltaXColor`).** Im Scatter-Zeitpfad mit Start-Ende-Abweichungen
+  lässt sich Δ X in der Hervorhebungsfarbe zeichnen (Blatt 07D); Standard neutral wie bisher. Die Vorlage C23 setzt die
+  Hervorhebungsfarbe beim Neu-Anwenden; Berichte mit angewandter Vorlage bekommen keinen „↺ Zum Template zurück“-Chip.
+- **Kommentar am Jahres-Δ (Blätter 03A/03B).** Die Jahressäule nimmt einen Kommentar auf: im Kommentarmodus per Klick
+  oder über die neue Einstellung „Kommentar zur Jahressäule“ (`chart.yearComment`). Der nummerierte Marker sitzt am
+  Jahres-Δ, die Nummer folgt auf die Monatskommentare, die Fußnote steht zuletzt im Kommentar-Panel. Ohne Kommentar
+  bleibt alles wie bisher.
+- **Korrektur KPI-Karten:** In schmalen flachen Karten lag die Kommentarnummer auf dem Δ-Text; sie steht jetzt über dem
+  Δ-Block. Nur Karten mit dieser Überlappung ändern sich.
+- **Titel vor dem Modus-Chip:** Im Kommentar-, Struktur- und Vergleichsmodus endet ein langer Titel mit „…“ vor dem
+  Chip, statt unter ihm weiterzulaufen; bei geschlossenem Chip-Menü (Chip unsichtbar) läuft er durch. Lesemodus und Export
+  bleiben unverändert.
+- **Neue Einstellung „Berichtseinheit (Zeile darüber)“ (`ibcsTitle.unitLine`, K4).** Die Titelzeile „wer“
+  (Unternehmen, Segment, Konsolidierungskreis) über dem KPI-Namen, wie im P&L-Visual. Leer = keine Zeile, wie bisher.
+- **Small Multiples, neue Einstellungen (Standard jeweils wie bisher):** „Achsen der Kacheln“
+  (`chart.multiplesSharedAxes`, Scatter: Werte je Zeile und Spalte nur einmal, Achsentitel einmal; Blätter 10F/10G),
+  „Ebene der Gesamtblase“ (`chart.scatterTotalLayer`, Gesamtblase halbtransparent vor den Blasen; Blatt 10E),
+  „Reihenfolge der Top-N-Kacheln“ (`chart.multiplesOrder`, wie in den Daten, die große Kachel bleibt an ihrer Stelle;
+  Blatt 13B), „Rest-Kachel“ (`chart.multiplesRestAgg`, Summe oder Durchschnitt unabhängig von der Bezugskachel; Blatt
+  13A) und „Kennung der Abweichung“ (`chart.varianceTagAt`, „ΔØ“ bzw. „ΔPL“ rechts an der Nulllinie; Blätter 13C/13D).
+  Die Vorlagen C18 und C24 setzen gemeinsame Achsen, C24 zusätzlich die Gesamtblase davor, C13 die Kennung an der
+  Nulllinie, jeweils beim Neu-Anwenden; Berichte mit angewandter Vorlage bekommen keinen „↺“-Chip. „Kennung der
+  Abweichung“ steht in der Gruppe „Darstellung“ und ist damit auch im Einzeldiagramm erreichbar; der Rand reicht für
+  die größte Lupe (×1000), die Bezugskachel eines Nur-Δ-Decks hält denselben Rand frei. Säulen-Brücken (Wasserfall-Stil)
+  zeigen die Kennung ebenso, die integrierte Brücke kennt sie nicht. Gemeinsame Scatter-Achsen: eine Kachel ohne
+  Werte nimmt Zeile und Spalte nicht mehr die Achsenwerte, und alle Kacheln haben dieselbe Plotfläche (große Blasen
+  am Rand einer Kachel verkleinern alle Kacheln gleich; dafür wird das Deck ein zweites Mal gezeichnet, nur wenn ein Rand
+  um mindestens 1 px abweicht, das kostet gemessen 9,6 statt 5,6 ms für 4 Kacheln mit 12 Blasen, `perf2\scatter-n9b.json`). Eine
+  Kachel, deren Punkte alle außerhalb fester Achsgrenzen liegen, zählt wie eine leere Kachel.
+- **Stapel, neue Einstellungen:** „Marken hervorgehobener Zeilen“ (`chart.stackHighlightMarks`: Pfeil und Anteil an der
+  Gesamtsumme auch ohne Blöcke; Blätter 02B bis 02E), „Rest-Zeilen beim Sortieren“ (`chart.restRowSort`: benannte
+  Rest-Zeilen auf ihrem Rang, die Top-N-Rest-Zeile bleibt unten). Eine Segment-Adresse (`Kategorie@Serie`) setzt den
+  Pfeil an das Ende des Segments (Blatt 02C), in jedem Hervorhebungsstil; ein negatives Segment an sein negatives Ende.
+  Pfeile entfallen, wenn die Zeilen enger als etwa 21 px stehen und die Zeile darüber über das Pfeilende reicht.
+  „Rest-Zeilen beim Sortieren“ erscheint nur, wenn der Stapel sortiert ist. Standard jeweils wie bisher; die Vorlage C02
+  setzt Pfeil und Anteil sowie den Rang beim Neu-Anwenden. **Wirkung auf Bestandsberichte:** Ein Bericht aus 1.59 mit
+  Stapelblöcken, Stil Ellipse und einer Segment-Adresse `Kategorie@Serie` zeigt jetzt in „Automatisch“ einen Pfeil am
+  Segmentende, den es dort vorher nicht gab.
+- **Notationskorrektur: Zahlen der Rest-Zeilen kursiv** (`labels.restItalic`, Standard „Name und Zahlen“). In
+  gestapelten Säulen und Balken sind bei Rest-Zeilen („Sonstige“, Top-N-Rest) jetzt auch Segmentwerte, Summe, der Anteil
+  in der Anteilsspalte und die Zahl im Summen-Panel kursiv, nicht nur der Name. **Bestehende Stapel mit Rest-Zeile ändern sich sichtbar**; mit „nur Name“
+  bleibt es wie bis 1.59.
+- **Robustheit (aus der Zertifizierungsprüfung):** Lizenzkopf Apache-2.0 im Quelltext (verweist auf LICENSE und
+  NOTICE im Ordner des Visuals). Scheitert ein Neuzeichnen nach einer Interaktion (Zoom, Vergleich, Chips), gelangt die
+  Ausnahme nicht in die Konsole des Hosts; das Visual merkt sich den Fehler (`data-icd-error="rerender"` am SVG) und
+  zeichnet einmal ohne Zoom und Vergleich neu, statt eine halbe Zeichnung stehen zu lassen (Grenze: ein Fehler aus
+  einem anderen Zustand, etwa Sortier- oder Kumulations-Chip, scheitert auch im zweiten Lauf, die Marke bleibt). Formelzeilen der Matrix
+  werden je Zeichnung nur einmal ausgewertet, Dezimalstellen aus Zeilenformaten höchstens 10. Keine negativen oder
+  NaN-Größen an SVG-Elementen (Konsolenfehler bei sehr kleinen Flächen, z. B. 30.000 KPI-Karten): Geometrie und Größen
+  werden 0, andere Attribute (Deckkraft, Schriftgröße) ohne gültige Zahl entfallen und behalten den Standard. Das
+  Prozentformat wird je Gebietsschema zwischengespeichert (bei 30.000 Kategorien etwa 60 % schneller). Die Zeichnung
+  bleibt gleich.
+- **Höchstens 5.000 Kategorien in zeichnenden Modi.** Säulen, Balken, Linie, Stapel, KPI-Karten und die anderen
+  zeichnenden Modi zeichnen ab 5.002 Kategorien (gezählt über alle Kacheln) höchstens 5.000. Gerankt wird je Kategorie
+  nach dem Betrag (Summe von |AC bzw. PL bzw. FC| über alle ihre Punkte), große Verluste und reine Planperioden bleiben
+  also sichtbar. Die 5.000 stehen mit allen ihren Punkten (alle Serien) in der Reihenfolge der Daten, der Rest wird am
+  Ende zu „Rest (n)“ zusammengefasst, je Serie eine Rest-Zeile; eine Rest-Zeile aus Top N nimmt den Deckel-Rest mit auf.
+  Zuerst gezeichnet (sie zählen zu den 5.000 und werden bei mehr als 5.000 selbst nach Rang gekappt): Rest-Zeilen der
+  Daten („Sonstige“) und hervorgehobene Kategorien („Kategorien hervorheben“, Zeilentyp-Flag „emphasize“, Ellipsen-
+  Adressen, Blattnamen einer Hierarchie); danach Kategorien mit Kommentar, solange Platz ist. Auf einer Zeitachse (die
+  gezeichnete, unterste Kategorie-Ebene hat Datumswerte oder überwiegend Zeitbeschriftungen wie Monat, Quartal, KW, Jahr,
+  Datum) und bei kumulierter Sicht bleiben stattdessen die letzten 5.000 Perioden, ohne Rest: nach Datum bzw. nach der
+  erkannten Periode (auch bei absteigend sortierten Daten die neuesten), sonst in der Achsenreihenfolge der Kacheln;
+  eine Hierarchie Jahr › Kunde gilt nicht als Zeitachse. Der Deckel greift erst nach kumulierten Werten (YTD, QTD, R12),
+  Top N, Ausnahmefilter, Σ-/Ø-Kacheln und Ø-Basis, die damit alle Daten sehen; kürzt Top N oder der Filter ohnehin,
+  gibt es keinen Deckel. In Small Multiples zeigen alle Kacheln dieselbe Auswahl und denselben Rest. Unten rechts steht
+  der Hinweis „5.000 von N Kategorien gezeichnet, Rest zusammengefasst“ bzw. „Letzte 5.000 von N Perioden gezeichnet“,
+  auch in der Leseansicht; greift zusätzlich die Obergrenze von 30.000 Zeilen, stehen beide Zeilen übereinander.
+  Ungedeckelt bleiben Tabelle (bis 30.000 Zeilen), Scatter, GuV und Daten mit Zeilentyp. Grenzen: Auf der Zeitachse gibt
+  es keine Ausnahmen, die Achse bleibt lückenlos; Kommentare und Hervorhebungen älterer Perioden entfallen dann (die
+  Kommentarnummern zählen weiter ab der ersten Periode der Daten), Titel-Σ und Jahressäule rechnen über die gezeichneten
+  Perioden, kumulierte Werte über alle. Gezählt wird die Vereinigung der Kategorien, nicht die Marken: 6 Kacheln mit
+  denselben 5.000 Kategorien bleiben ungedeckelt (30.000 Marken), 4 Kacheln mit je 2.000 eigenen werden gedeckelt. Mit
+  Stapelblöcken steht die Deckel-Rest-Zeile außerhalb der Blöcke. Wirkung (Nachladen bis 30.000, Zeit bis zum nächsten Bild, Dateien `perf2\repro-b4n-1.json` und `-2.json`): Säulen 0,87 bis 0,91 s, Balken 0,92 bis 0,95 s, Linie 0,80 bis 0,83 s, KPI-Karten 0,81 s, Tabelle 0,53 bis 0,54 s; Stapelsäulen 10.000 × 3 0,66 bis 0,67 s und Stapelbalken 15.000 × 2 0,58 bis 0,61 s für ein `update()` bei 800 × 400 (`perf2\stack-b4n-1.out`, `-2.out`; vorher 23 bis 34 s). Auf einem belasteten Rechner lagen dieselben Läufe bis 3,6 s (`perf2\repro-capA.json`, `repro-cmp.json`); vorher 6 bis 10 s. Zusätzlich werden auf null gerundete
+  Beschriftungen je Genauigkeit nur einmal formatiert. **Bestehende Berichte mit mehr als 5.001 Kategorien in einem
+  zeichnenden Modus ändern sich sichtbar** (Rest-Kategorie mit großem Wert, Skala und Beschriftungen danach, auf
+  Zeitachsen fehlen die ältesten Perioden); bis 5.001 Kategorien bleibt alles gleich. Interne Folge: `applyTopNStacked`
+  und `stackLayout` arbeiten mit Maps und Sets und sind auch bei großem Top N linear (Zeichnung unverändert).
+- **Dichte Kategorienachsen in Säulen und Linie:** Stehen die Kategorien enger als ihre Beschriftungen (mehr als 4
+  Kategorien je Beschriftung, etwa tausende Tage), zeigt die Achse jede n-te Beschriftung in voller Länge statt der
+  ersten und letzten, auf ein Zeichen gekürzt („2“). Eine Beschriftung, die über den Rand ihrer Kachel reichen würde,
+  entfällt. Gilt auch für Stapel, Pareto, Wasserfall, Fläche sowie Bestand und Fluss. Der Hinweis des Kategorien-Deckels
+  steht in einer eigenen Zeile unter dem Diagramm und verdeckt keine Achsenbeschriftung mehr. Bestehende Berichte ändern
+  sich nur dort, wo vorher Ein-Zeichen-Beschriftungen standen (Stufen c16, c95, c101, c103, c208 bis c211).
+- **Namen ohne „IBCS“.** Formatbereich und Oberfläche nennen IBCS nicht mehr als Bezeichnung (alle vier Sprachen):
+  Karte „IBCS-Titel“ heißt „ChartKitchen-Titel“ (Schalter „Titel anzeigen“), „IBCS-Farben“ heißt „Farben“, die
+  Chart-Typen „Tabelle (IBCS)“ und „GuV-Statement (IBCS)“ heißen „Tabelle“ und „GuV-Statement“, „IBCS-Chart-Vorlage“
+  heißt „Chart-Vorlage“; Start-Hub, Tour, Feld-Intro und Chip-Tooltips sprechen von „Chart-Vorlagen“ und
+  „Szenario-Notation“. In Beschreibungen steht IBCS nur noch als Quelle („angelehnt an IBCS“, „nach IBCS-Blatt …“).
+  Property- und Objektnamen bleiben (`ibcsTitle`, `colors`, `chart.template`), Berichte laden unverändert; sichtbar
+  ändern sich nur Texte im Start-Hub, in der Tour und in der Feld-Intro.
+- **Neue Einstellung „Dezimalstellen wie Format“ (`labels.decimalsFromFormat`, Standard aus).** Ist sie an, zeigen die
+  Beschriftungen die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals
+  (`#,0` → 0, `#,0.0` → 1, `#,0.00` → 2; `#` ist wahlweise: `#,0.##` zeigt „12,5“ und „12“, `#,0.0#` „12,0“ und
+  „12,25“): ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen.
+  Das gilt nur, solange das Visual nicht selbst skaliert (Anzeigeeinheit „Keine“, automatisch unter 10.000 oder ein
+  Format mit eigener Größenordnung); mit Tsd./Mio. des Visuals bleibt es wie bisher. Prozent, Promille, Exponent und
+  Formate ohne Ziffernplatzhalter (auch Exponent ohne Vorzeichen wie `0.00E00`) behalten die Regel des Visuals; dort
+  gilt weiter „Dezimalstellen“. Ausgeblendet wird „Dezimalstellen“ nur, wenn die Option an ist, die Anzeigeeinheit
+  „Keine“ und das Format Stellen nennt. Brücken mit skalierenden Kommas runden summensicher mit den Stellen des Formats.
+  Grenze: Abschnitte mit verschiedenen Stellen (`#,0;(#,0.00)`) nehmen die Stellen des positiven Abschnitts. Bestehende Berichte zeichnen unverändert (Option aus); geändert haben sich nur Formate mit skalierenden
+  Kommas (siehe oben), in den Stufen c1180 bis c1183, c1186, c1186k, c1187 und c1187t. Befund B2 der Testmatrix.
+- **Neue Einstellung „Doku-Knopf im Start-Hub“ (`emptyState.showDocsButton`).** Blendet den Knopf „📖 Doku öffnen“
+  in der Leiste des Start-Hubs aus; dann öffnet das Visual keine Webseite. Standard an, wie bisher.
+
+## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
+
+- **Neue Einstellung „Ellipse um“ (`chart.highlightTarget`).** Mit dem Stil Ellipse lässt sich wählen, welche Zahl
+  einer hervorgehobenen Kategorie umkreist wird: alle Zahlen (Standard, wie bisher), nur der Wert, nur die Abweichung Δ
+  oder nur die Abweichung Δ %. Beispiele: in der Balkentabelle nur ΔPL (Blatt 04A), nur ΔPL % (04B) oder nur AC (04C);
+  im Stapel die Stapelsumme; in der kumulierten Linie der Abstandsmarker (07C); im Scatter-Zeitpfad Δ Y (07D); am
+  Differenzmarker nur „+12%“ (01A). Gibt es die gewählte Zahl im Diagramm nicht, entfällt die Ellipse.
+- **Adressen im Feld „Kategorien hervorheben“.** Mit dem Stil Ellipse zusätzlich zu Kategorienamen: `Dez@Software`
+  (ein Stapelsegment), `Süd|Jun` (nur in der Kachel Süd, auch Σ-, Ø- und Rest-Kachel), `Σ` bzw. der Text der
+  Jahressäule (Jahressäule, Σ-Zeile von Tabelle und Stapelbalken, Netto und Jahrespin der integrierten Brücke),
+  `Strahl:0,70` bzw. `ray:0.70` (Quotenstrahl im Scatter, auch `Strahl:70%`). Auch der Text der Σ-Zeile im Stapel
+  (`chart.stackTotalLabel`, z. B. „World“ auf Blatt 02B) gilt als `Σ`. „Ellipse um“ wirkt innerhalb der Adresse (`Σ`
+  mit Δ ist das Jahres-Δ). Ein gleichnamiger Kategoriename geht immer vor. `Kategorie@Serie` gilt nur, wenn Kategorie
+  und Serie in den Daten zusammen vorkommen; sonst bleibt der Eintrag ohne Wirkung, ebenso unbekannte Adressen. Im
+  Stil band fällt eine gültige Segment-Adresse auf das Band ihrer Kategorie zurück, eine Kachel-Adresse auf das Band
+  der Kategorie in dieser Kachel; `Σ` und `Strahl:` wirken nur mit dem Stil Ellipse. Jede Zahl erhält höchstens eine
+  Ellipse (Name und Adresse auf derselben Zeile), Ellipsen am Rand rücken ins Visual, das Netto-Callout der
+  integrierten Brücke wird mit sichtbarem Abstand um die Pille umkreist.
+- **Vorlagen C14, C15, C16** setzen „Ellipse um“ auf Δ, Δ % bzw. Wert (wirkt beim Neu-Anwenden der Vorlage und
+  zusammen mit dem Stil Ellipse).
+- **Bestehende Berichte:** Namenslisten in „Kategorien hervorheben“ wirken wie bisher; mit dem Standard „Alle Zahlen“
+  zeichnet ein Bericht ohne Adressen bytegleich zu 1.58 (Hash aller 1044 Bestands-Stufen gleich), und Berichte mit
+  angewandter Vorlage C14 bis C16 bekommen keinen „↺ Zum Template zurück“-Chip. **Verhaltensänderung:** Einträge,
+  die bisher wirkungslos waren, wirken jetzt: `Σ`, der Text von `yearColumnLabel` oder `stackTotalLabel`,
+  `Kachel|Kategorie` und `Strahl:…` mit dem Stil Ellipse, `Kachel|Kategorie` und gültige `Kategorie@Serie` auch mit dem
+  Stil band. `Strahl:`-Einträge zählen nie als Kategorienamen (vorher hätte „Strahl:0,70“ eine Kategorie „70“
+  hervorgehoben).
+- **Grenzen:** `Kachel|Σ` und `Kachel|Kategorie@Serie` werden nicht unterstützt (ohne Wirkung). Die zweite Basis
+  (Δ2, Δ2 %) hat keine Rolle (Backlog). Ohne Rolle und daher ohne Ellipse bei Wert, Δ oder Δ %: PY/PL-Spalten der
+  Tabelle, Wasserfall, Kategorie-Brücke, GuV-Statement, Matrix, Pareto, Dumbbell, Slope, KPI-Karten, Endwert der
+  Serienlinien; Scatter-Marker nur mit „Alle Zahlen“. Nach einem `Strahl:`-Eintrag mit Dezimalkomma braucht der
+  nächste Eintrag ein Leerzeichen nach dem Komma (`Strahl:0,70, 2025`), sonst liest das Visual „0,70,2025“ als eine
+  Zahl und beide Einträge bleiben ohne Wirkung; alternativ `ray:0.70` oder den Strahl ans Ende stellen. Kategorien,
+  deren Name mit `Strahl:` oder `ray:` beginnt, lassen sich nicht per Name hervorheben. Steht dieselbe Kategorie als
+  Name und als Segment-Adresse in der Liste (`Dez, Dez@Software`), gilt der Name (mit Ziel Wert also nur die Summe).
+
 ## 1.58.0.0 (2026-11-25, Welle 1 aus dem Template-Prüfstand: Notation und KPI-Karten)
 
 - **1 · FC-Pinköpfe schraffiert statt hohl.** Vorher: Δ%-Pins an Forecast-Perioden hatten einen hohlen Kopf; hohl ist

@@ -23,13 +23,17 @@ npx pbiviz package
 ```
 
 The `.pbiviz` package is written to `dist/`. The build is deterministic from
-`package-lock.json` (`npm ci`), `npm audit` reports 0 vulnerabilities.
+`package-lock.json` (`npm ci`). `npm audit --omit=dev` reports 0 vulnerabilities in the
+runtime dependencies; the build toolchain (dev dependencies) currently reports findings
+(27 as of 2026-11-28), none of which ship in the `.pbiviz`.
 
 ## Verify
 
 ```bash
 npx eslint src/          # eslint-plugin-powerbi-visuals, recommended profile
-npm run test:render      # headless render suite (68 cases, needs Chromium/Playwright)
+npm run test:render      # headless render suite (about 1,750 checks, needs Chromium/Playwright)
+npm run test:scale       # scale and geometry checks
+npm run test:notation    # scenario notation checks
 ```
 
 ## Repository layout
