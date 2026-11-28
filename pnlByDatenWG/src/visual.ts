@@ -52,7 +52,7 @@ import { buildStockDemoRows } from "./demo-stock";
 import { buildRoiDemoRows } from "./demo-roi";
 import { templateSwitches, HUB_TEMPLATES, TOUR_CARDS, MiniSpec, miniObjects, templateNeedsFc, templateDemo, templateStockMode,
     HUB_GALLERY, GalleryTile, FIELD_GROUPS, START_FIELD_STEPS, startFieldTicks, FONT_PRESETS, docsUrl, TEMPLATE_SWITCHES_1_8,
-    TEMPLATE_SWITCHES_1_9, TEMPLATE_SWITCHES_1_10, VIEW_PRESETS } from "./hub";
+    TEMPLATE_SWITCHES_1_9, VIEW_PRESETS } from "./hub";
 
 const FONT = "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif";
 const NBSP_GROUP = " "; // narrow space, IBCS number grouping
@@ -5570,8 +5570,7 @@ export class Visual implements IVisual {
         // "back to template" (and does not change) because 1.8's T01A adds a switch
         const stored = this.lastDv?.metadata?.objects?.["columns"];
         for (const [k, v] of Object.entries(sw.cols)) {
-            if ((TEMPLATE_SWITCHES_1_8.includes(k) || TEMPLATE_SWITCHES_1_9.includes(k) || TEMPLATE_SWITCHES_1_10.includes(k))
-                && (stored == null || stored[k] == null)) { continue; }
+            if ((TEMPLATE_SWITCHES_1_8.includes(k) || TEMPLATE_SWITCHES_1_9.includes(k)) && (stored == null || stored[k] == null)) { continue; }
             if (!this.megaSliceIs(k, v)) { return tpl; }
         }
         if (sw.title.headline != null && this.settings.titleCard.headline.value !== sw.title.headline) { return tpl; }
@@ -6497,18 +6496,7 @@ export class Visual implements IVisual {
      */
     private megaScaleMarks(L: MegaLayout, div: number): ScaleMark[] {
         const out: ScaleMark[] = [];
-        const fmax = this.fixedMax(); const fmin = this.fixedMin(); const fvm = this.fixedVarMax();
-        let bMax = 0; let bMin = 0; let dAbs = 0;
         const hasCasc = L.charts.some(c => c.type === "vwf");
-        for (const c of L.charts) {
-            if (c.type === "vwf") {
-                for (const seg of c.casc?.values() ?? []) { bMax = Math.max(bMax, seg.s, seg.e); bMin = Math.min(bMin, seg.s, seg.e); }
-            } else if (c.type === "wf") {
-                for (const seg of c.casc?.values() ?? []) { dAbs = Math.max(dAbs, Math.abs(seg.s), Math.abs(seg.e)); }
-            } else if (c.type === "bar") {
-                for (const o of c.vals ?? []) { dAbs = Math.max(dAbs, Math.abs(o.v)); }
-            }
-        }
         for (const c of L.charts) {
             if (c.type === "pin" || c.k == null || c.x0 == null || c.inner == null) { continue; }
             const px = c.k / (div || 1);
@@ -6517,9 +6505,9 @@ export class Visual implements IVisual {
             const zero = c.x0 - (c.x + L.G.pad);
             const base = c.type === "vwf";
             const cap = c.type === "bar" && c.cap != null && isFinite(c.cap) && (c.vals ?? []).some(o => Math.abs(o.v) > c.cap!);
-            const fixed = cap || (base
-                ? (fmax != null && fmax >= bMax * div) || (fmin != null && fmin <= bMin * div)
-                : fvm != null && fvm >= dAbs * div);
+            // 1.10 (review) value cascades and Δ columns share ONE scale per unit: a set amount that
+            // decides the scale of the unit (layoutMega: unitFixed) fixes every mark of that unit
+            const fixed = cap || L.unitFixed?.amount === true;
             const mag = c.mag ?? 1;
             out.push({
                 axis: base ? "base" : "var", dir: "h", len, zero, px, fixed,
@@ -6553,7 +6541,9 @@ export class Visual implements IVisual {
                 const px = geo.dPpu > 0 ? geo.dPpu : geo.maxAbsDelta > 0 ? geo.BAR_HALF / geo.maxAbsDelta : 0;
                 if (!(px > 0)) { continue; }
                 const len = geo.barW - 8;
-                out.push({ axis: "var", dir: "h", len, zero: len / 2, px, fixed: fvm != null && fvm >= rawD,
+                // 1.10 (review) the Δ bars take the value scale (× magnification): fixed with it, or
+                // when fixedVarMax / its role reaches past every Δ (it sets the lane and the magnification)
+                out.push({ axis: "var", dir: "h", len, zero: len / 2, px, fixed: (geo.dPpu > 0 && baseFixed) || (fvm != null && fvm >= rawD),
                     path: geo.dMag > 1 ? "reduced" : "combined", cell: null, zoom: geo.dPpu > 0 ? geo.dMag : null,
                     kind: "bar", panel: "delta", cap: false });
             }

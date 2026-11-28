@@ -737,7 +737,11 @@ export function outlierCap(values: number[], factor: number = MEGA_OUTLIER.fence
 }
 
 /** one element of a chart column: span [p, q] in units + label need left a / right c in px */
-export interface MegaEl { p: number; q: number; a: number; c: number; }
+export interface MegaEl {
+    p: number; q: number; a: number; c: number;
+    /** 1.10 a phantom of fixedMax / fixedMin / fixedVarMax (scale sync), no data */
+    ph?: boolean;
+}
 
 export function megaNeeds(els: MegaEl[], k: number): [number, number] {
     let L = 0; let R = 0;
@@ -856,6 +860,11 @@ export interface MegaLayout {
      * cascades of every block; "pct": every pin) and the magnified groups
      */
     unitK: Record<string, number>;
+    /**
+     * 1.10 (K3 data-fixed) per unit: the set amounts (phantom elements) decide the shared scale, i.e.
+     * the scale with them is smaller than the scale the data alone would get
+     */
+    unitFixed: Record<string, boolean>;
     mags: MegaMag[];
     cellText: (c: MegaCol, r: MegaRow) => MegaCellText | null;
 }
@@ -1324,15 +1333,15 @@ export function layoutMega(input: MegaInput): MegaLayout {
         if (c.type === "vwf" && (input.fixedMax && input.fixedMax > 0 || input.fixedMin && input.fixedMin < 0)) {
             if (input.fixedMax && input.fixedMax > 0) {
                 const F = input.fixedMax;
-                c.els!.push({ p: 0, q: F, a: 0, c: lblW(fmt.val(F), true) });
+                c.els!.push({ p: 0, q: F, a: 0, c: lblW(fmt.val(F), true), ph: true });
             }
             if (input.fixedMin && input.fixedMin < 0) {
                 const F = input.fixedMin;
-                c.els!.push({ p: F, q: 0, a: lblW(fmt.val(F), true), c: 0 });
+                c.els!.push({ p: F, q: 0, a: lblW(fmt.val(F), true), c: 0, ph: true });
             }
         } else if ((c.type === "bar" || c.type === "wf") && input.fixedVarMax && input.fixedVarMax > 0) {
             const F = input.fixedVarMax;
-            c.els!.push({ p: -F, q: 0, a: lblW(fmt.delta(-F), true), c: 0 }, { p: 0, q: F, a: 0, c: lblW(fmt.delta(F), true) });
+            c.els!.push({ p: -F, q: 0, a: lblW(fmt.delta(-F), true), c: 0, ph: true }, { p: 0, q: F, a: 0, c: lblW(fmt.delta(F), true), ph: true });
         }
     };
     const blk0 = (c: MegaCol): MegaBlock => blocks[c.block];
@@ -1432,6 +1441,26 @@ export function layoutMega(input: MegaInput): MegaLayout {
         const u = unitOf(family(cs[0]));
         unitK[u] = Math.min(unitK[u] ?? Infinity, groupK.get(key)!);
     }
+    // 1.10 (K3) does a set amount decide the scale of a unit? The smallest own k of its columns with
+    // the phantom elements against the same without them (both at the starting width of the column)
+    const unitFixed: Record<string, boolean> = {};
+    {
+        const kAll: Record<string, number> = {}; const kData: Record<string, number> = {};
+        for (const cs of fams.values()) {
+            const u = unitOf(family(cs[0]));
+            for (const c of cs) {
+                if (!c.els!.some(e => e.ph)) { continue; }
+                kAll[u] = Math.min(kAll[u] ?? Infinity, solveK(c.els!, c.baseInner!));
+                kData[u] = Math.min(kData[u] ?? Infinity, solveK(c.els!.filter(e => !e.ph), c.baseInner!));
+            }
+            for (const c of cs) {
+                if (c.els!.some(e => e.ph)) { continue; }
+                const k = solveK(c.els!, c.baseInner!);
+                kAll[u] = Math.min(kAll[u] ?? Infinity, k); kData[u] = Math.min(kData[u] ?? Infinity, k);
+            }
+        }
+        for (const u of Object.keys(kAll)) { unitFixed[u] = kAll[u] < kData[u] * (1 - 1e-6); }
+    }
     // (3) 1.5.1: blocks of one table (month | YTD | FY) never get a factor
     // against each other — every Δ bar / Δ waterfall of every block draws at
     // ONE Δ scale, every pin at ONE pin scale (T02B drew "ΔPL ×2" on the month
@@ -1496,7 +1525,7 @@ export function layoutMega(input: MegaInput): MegaLayout {
 
     return {
         G, input, fmt, rows, R, cols, charts, N, NB, style, sortInfo, tableW,
-        blockTitleY, colHeadY, markY, bodyTop, headH, headFs, headRowH, bodyBottom, footY, height, famK, unitK, mags, cellText,
+        blockTitleY, colHeadY, markY, bodyTop, headH, headFs, headRowH, bodyBottom, footY, height, famK, unitK, unitFixed, mags, cellText,
     };
 }
 
