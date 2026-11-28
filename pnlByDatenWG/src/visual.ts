@@ -1005,6 +1005,13 @@ export class Visual implements IVisual {
     private treeFy = 1;
     /** 1.10 columns.treeFill: smallest font of the values and periods on the cards (px), 0 = no floor */
     private treeLblMin = 0;
+    /**
+     * 1.10 (review) the floor does not fit: a label of the filled tree would be shortened, run out of
+     * its card or cover its neighbour (treeFloorMiss, set while drawing); the render then draws the
+     * tree once more without the floor (treeFloorOff), the cards keep their growth
+     */
+    private treeFloorMiss = false;
+    private treeFloorOff = false;
     /** 1.10 the ringable numbers of the card being drawn (null outside treeCardG) */
     private treeHlC: TreeHlCand[] | null = null;
     /** 1.10 memo of hlParsed (text of columns.highlight + model version) */
@@ -4599,6 +4606,8 @@ export class Visual implements IVisual {
         // 1.7 maximize: every render starts from the plain scale and measures again
         this.bodyK = 1; this.treeK = 1; this.skExtraH = 0;
         this.treeFx = 1; this.treeFy = 1;
+        // 1.10 (review) the floor of a filled tree lives only while the tree draws its cards
+        this.treeLblMin = 0; this.treeFloorOff = false; this.treeFloorMiss = false;
         this.root.replaceChildren();
         this.root.style.background = this.pageBg();
         this.comments = [];
@@ -4703,6 +4712,14 @@ export class Visual implements IVisual {
                 const ny = Math.max(1, this.treeFy * (roomH - 12) / Math.max(1, r.height - 12));
                 if (Math.abs(nx - this.treeFx) < 0.005 && Math.abs(ny - this.treeFy) < 0.005) { break; }
                 this.treeFx = Math.floor(nx * 1000) / 1000; this.treeFy = Math.floor(ny * 1000) / 1000;
+                const fresh = this.buildTree(fmt);
+                this.root.replaceChild(fresh, tree);
+                tree = fresh;
+            }
+            // 1.10 (review) the 10 px floor only where it fits: a shortened period, a number out of its
+            // card or over its neighbour draws the filled tree once more without the floor
+            if (fill && this.treeFloorMiss && !this.treeFloorOff) {
+                this.treeFloorOff = true;
                 const fresh = this.buildTree(fmt);
                 this.root.replaceChild(fresh, tree);
                 tree = fresh;
@@ -8126,6 +8143,14 @@ export class Visual implements IVisual {
         return t;
     }
 
+    /**
+     * 1.10 (review) a number drawn under the floor (font above its own size `own`) must fit its room
+     * (one slot with every period labelled, else two: first, last and extreme are never neighbours)
+     */
+    private treeFloorCheck(text: string, fs: number, own: number, room: number): void {
+        if (fs > own && text.length * fs * 0.56 > room + 0.5) { this.treeFloorMiss = true; }
+    }
+
     /** 1.10 columns.treeFill: a value / period font on a card, never below the floor of a filled tree */
     private treeFs(px: number): number {
         return this.treeLblMin > px ? this.treeLblMin : px;
@@ -8152,9 +8177,14 @@ export class Visual implements IVisual {
             const sp = every ? tag.indexOf(" ") : -1;
             const line1 = this.fitLabel(sp > 0 ? tag.slice(0, sp) : tag, maxW, tfs);
             const line2 = sp > 0 ? this.fitLabel(tag.slice(sp + 1), maxW, tfs) : "";
+            // 1.10 (review) under the floor a tag must stay whole
+            if (tfs > 7 * s && (line1 !== (sp > 0 ? tag.slice(0, sp) : tag) || line2 !== (sp > 0 ? tag.slice(sp + 1) : ""))) {
+                this.treeFloorMiss = true;
+            }
             if (wide) {
                 const cx = box.x + (i + 0.5) * slotW;
                 const half = Math.max(line1.length, line2.length) * tfs * 0.28;
+                if (tfs > 7 * s && half * 2 > right - box.x) { this.treeFloorMiss = true; }
                 const x = Math.min(Math.max(cx, box.x + half), right - half);
                 t.setAttribute("x", (half * 2 > right - box.x ? cx : x).toFixed(2));
                 t.setAttribute("text-anchor", "middle");
@@ -8356,10 +8386,12 @@ export class Visual implements IVisual {
                 const outline = sl.ref != null && (series.refScen === "pl" || series.refScen === "plfy");
                 const top = !outline ? sl.v : sl.v >= 0 ? Math.max(sl.v, sl.ref!) : Math.min(sl.v, sl.ref!);
                 const el = this.treeLabel(g, box, acCx, sl.v >= 0 ? yOf(top) - 2.5 : yOf(top) + lfs, lbl(sl.v), lfs, C.text);
+                this.treeFloorCheck(el.textContent ?? "", lfs, 7.5 * s, series.all ? slotW : 2 * slotW);
                 this.treeHlC?.push({ el, kind: "value", i, scen: sl.style });
             } else if (sl.v == null && sl.ref != null && sl.label) {
                 // 1.8 a plan-only period (ROI tree 2026 / 2027 PL): the plan value over its outline
                 const el = this.treeLabel(g, box, refCx, sl.ref >= 0 ? yOf(sl.ref) - 2.5 : yOf(sl.ref) + lfs, lbl(sl.ref), lfs, C.text);
+                this.treeFloorCheck(el.textContent ?? "", lfs, 7.5 * s, series.all ? slotW : 2 * slotW);
                 this.treeHlC?.push({ el, kind: "value", i, scen: series.refScen === "plfy" ? "pl" : series.refScen });
             }
         });
@@ -8476,6 +8508,7 @@ export class Visual implements IVisual {
                 ? this.kpiDelta(node, d, fmt, x => this.treeNum(x, fmt))
                 : this.treeNum(d, fmt, true);
             const el = this.treeLabel(g, box, cx, d >= 0 ? yOf(d) - 2.5 : yOf(d) + lfs, txt, lfs, color);
+            this.treeFloorCheck(txt, lfs, 7.5 * s, 2 * slotW);
             this.treeHlC?.push({ el, kind: "delta", i });
         });
 
@@ -8513,6 +8546,12 @@ export class Visual implements IVisual {
         const valW = Math.max(...texts.map(t => t.length)) * lfs * 0.58 + 3 * s;
         const labW = 14 * s;
         const x0 = box.x + labW;
+        // 1.10 (review) under the floor the numbers stay in the card: right of the bars the value lane,
+        // a negative value's number left of its bar end over the row label strip and the card padding
+        if (lfs > 7.5 * s) {
+            const negW = Math.max(0, ...[refv, dRaw, acv].map((v, i) => v != null && v < 0 ? texts[i].length * lfs * 0.58 : 0));
+            if (box.w - labW - valW - rightInset < 8 * s || (negW > 0 && negW + 2.5 * s > labW + 8 * s)) { this.treeFloorMiss = true; }
+        }
         const availW = Math.max(box.w - labW - valW - rightInset, 8 * s);
         const lo = Math.min(0, acv ?? 0, refv ?? 0);
         const hi = Math.max(0, acv ?? 0, refv ?? 0);
@@ -10346,7 +10385,8 @@ export class Visual implements IVisual {
         const fill = this.treeFillOn();
         const fx = fill ? this.treeFx : 1; const fy = fill ? this.treeFy : 1;
         const s = fill ? base * Math.min(fx, fy, 1.6) : base;
-        this.treeLblMin = fill ? TREE_FILL_MIN_PX : 0;
+        this.treeLblMin = fill && !this.treeFloorOff ? TREE_FILL_MIN_PX : 0;
+        this.treeFloorMiss = false;
         const cw = TREE_CARD_W * base * fx;
         const chFull = TREE_CARD_H * base * fy; const chSmall = TREE_CARD_H_COMPACT * base * fy;
         const gx = TREE_GAP_X * base * fx; const gy = TREE_GAP_Y * base * fy; const sub = TREE_GAP_SUB * base * fy;
@@ -10483,6 +10523,9 @@ export class Visual implements IVisual {
         note.textContent += " " + this.tr(mags > 0 ? "UI_TreeScaleMag" : "UI_TreeScale");
         note.setAttribute("data-pnl", "tree-scale-note");
         wrap.appendChild(svg);
+        // 1.10 (review) the floor belongs to these cards only: hover panel, tile view and the next
+        // render start without it
+        this.treeLblMin = 0;
         return wrap;
     }
 
