@@ -644,7 +644,7 @@ const SMARTSTART_MONTHS = [
  * or without a year, calendar weeks. kind tells the patterns apart (keys of different kinds
  * do not compare); 2-digit years count as 20xx.
  */
-export function periodKey(label: string): { kind: string; key: number } | null {
+export function periodKey(label: string, slashDayFirst = false): { kind: string; key: number } | null {
     const t = label.trim().toLowerCase();
     const yr = (y: string) => { const n = parseInt(y, 10); return y.length <= 2 ? 2000 + n : n; };
     const mon = (w: string): number => {
@@ -661,7 +661,7 @@ export function periodKey(label: string): { kind: string; key: number } | null {
     m = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(t);
     if (m) {
         const a = +m[1], b = +m[2];
-        return a > 12 ? { kind: "d", key: yr(m[3]) * 10000 + b * 100 + a } : { kind: "d", key: yr(m[3]) * 10000 + a * 100 + b };
+        return slashDayFirst || a > 12 ? { kind: "d", key: yr(m[3]) * 10000 + b * 100 + a } : { kind: "d", key: yr(m[3]) * 10000 + a * 100 + b };
     }
     m = /^((?:19|20|21)\d{2})$/.exec(t);
     if (m) { return { kind: "y", key: +m[1] }; }
@@ -685,10 +685,18 @@ export function periodKey(label: string): { kind: string; key: number } | null {
 }
 
 /** 1.60: a label predicate of a thinned category axis; catSpan = bands of room per label */
-type CatPredicate = ((i: number) => boolean) & { catSpan?: number };
+type CatPredicate = ((i: number) => boolean) & { catSpan?: number; catSpanEnd?: number; catWMax?: number };
 /** 1.60: room factor of a thinned category label (1 = one band) */
 function catSpanOf(pred: (i: number) => boolean): number {
     return (pred as CatPredicate).catSpan ?? 1;
+}
+/** 1.60: widest label of a thinned axis (the neighbour estimate of thinnedLabelX), 0 = unknown */
+function catWMaxOf(pred: (i: number) => boolean): number {
+    return (pred as CatPredicate).catWMax ?? 0;
+}
+/** 1.60 (RC review N2): bands between the last period (labelled flush right) and the label before */
+function catEndOf(pred: (i: number) => boolean): number {
+    return (pred as CatPredicate).catSpanEnd ?? catSpanOf(pred);
 }
 
 interface DataPoint {
@@ -3191,22 +3199,53 @@ export class Visual implements IVisual {
                     const lbl = this.categoryLabel(v);
                     if (!seen.has(lbl)) { seen.add(lbl); leafLabels.push(lbl); }
                 }
-                this.capTimeAxis = leafDate || this.looksLikeTime(leafLabels);
+                // RC review N8: every level must be time (Year › Month › Day yes, Customer › Month no)
+                const levelTime = (l: typeof leaf): boolean => {
+                    const seenL = new Set<string>(); const labels: string[] = []; let dt = false;
+                    for (const v of l.values) {
+                        if (v instanceof Date) { dt = true; }
+                        const lbl = this.categoryLabel(v);
+                        if (!seenL.has(lbl)) { seenL.add(lbl); labels.push(lbl); }
+                    }
+                    return dt || this.looksLikeTime(labels);
+                };
+                // final review A-N4: an upper level also counts as time with quarter names ("Qtr 1",
+                // "Qrtl 1", "Quartal 1") or, below a time level, month and day numbers (1 to 31)
+                const looseTime = (l: typeof leaf, parentTime: boolean): boolean => {
+                    const labels = [...new Set(l.values.map(v => this.categoryLabel(v).trim()))];
+                    if (labels.length > 0 && labels.every(x => /^(q|qtr|qrtl|quartal|quarter|trim)\.?\s*[1-4]$/i.test(x))) { return true; }
+                    return parentTime && labels.length > 0 && labels.every(x => /^\d{1,2}$/.test(x) && +x >= 1 && +x <= 31);
+                };
+                let upperOk = true, parentTime = false;
+                for (const l of lv.slice(0, -1)) {
+                    const isT = levelTime(l) || looseTime(l, parentTime);
+                    if (!isT) { upperOk = false; break; }
+                    parentTime = true;
+                }
+                this.capTimeAxis = (leafDate || this.looksLikeTime(leafLabels)) && upperOk;
                 if (this.capTimeAxis) {
                     const keys = new Map<string, number>();
                     let kind: string | null = null, ok = true;
+                    // RC review N9: "a/b/yyyy" is read the same way for the whole column
+                    let dayFirst: boolean | null = null;
+                    for (const v of leaf.values) {
+                        const mm = /^(\d{1,2})\/(\d{1,2})\/\d{2,4}$/.exec(this.categoryLabel(v).trim());
+                        if (!mm) { continue; }
+                        if (+mm[1] > 12) { if (dayFirst === false) { ok = false; break; } dayFirst = true; }
+                        if (+mm[2] > 12) { if (dayFirst === true) { ok = false; break; } dayFirst = false; }
+                    }
                     for (let i = 0; i < leaf.values.length && ok; i++) {
                         const labels = lv.map(l => this.categoryLabel(l.values[i]));
                         const cat = labels.join(" · ");
                         if (keys.has(cat)) { continue; }
                         const raw = leaf.values[i];
-                        if (lv.length === 1 && raw instanceof Date) {
+                        if (raw instanceof Date) {
                             if (kind != null && kind !== "date") { ok = false; break; }
                             kind = "date";
                             keys.set(cat, raw.getTime());
                             continue;
                         }
-                        const pk = periodKey(labels.join(" "));
+                        const pk = periodKey(labels.join(" "), dayFirst ?? false);
                         if (!pk || (kind != null && kind !== pk.kind)) { ok = false; break; }
                         kind = pk.kind;
                         keys.set(cat, pk.key);
@@ -3806,7 +3845,10 @@ export class Visual implements IVisual {
         // formatter prints the most, trailing zeros go down to the required count
         const fdRange = this.fmtDecimals(unit, formatOverride) != null
             ? formatDecimalRange(formatOverride === "" ? undefined : (formatOverride ?? this.measureFormat)) : null;
-        const decSep = new Intl.NumberFormat(this.host.locale || undefined).format(1.5).replace(/[0-9]/g, "").charAt(0) || ".";
+        // RC review N1: the decimal separator of the formatter itself (formattingutils falls back
+        // to en-US for some locales where Intl differs, e.g. en-DE)
+        const decSep = fdRange ? (valueFormatter.create({ format: "0.0", cultureSelector: this.host.locale })
+            .format(1.5).replace(/[0-9]/g, "").charAt(0) || ".") : ".";
         const trimOpt = (txt: string, pp: number): string => {
             if (!fdRange || fdRange.min >= pp || pp <= 0) { return txt; }
             const esc = decSep.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -8565,7 +8607,10 @@ export class Visual implements IVisual {
             + (footerText && line2Text ? lineF : 0);
         // 1.60: the category-cap hint (drawLoadState) gets its own row at the bottom, the chart
         // and the footer move up, so it never covers axis labels
-        const capRowH = this.drawCap ? Math.round(9.5 * this.fontK) + 16 : 0;
+        // RC review N6: with the row limit as well, both lines sit below the chart
+        const capF = Math.round(9.5 * this.fontK);
+        const capRowH = !this.drawCap ? 0
+            : capF + 16 + (this.selfCapped || this.hostCapped ? capF + 9 : 0);
         const availH = height - topOffset - footerH - capRowH;
         const ff = Math.round(9.5 * this.fontK);
         let fy = height - 5 - capRowH;
@@ -10075,6 +10120,9 @@ export class Visual implements IVisual {
         // ------- cascade + mini columns
         const showValAt = this.labelPredicate(pts, pts.map((p, i) => p.varAbs != null ? stepText(i, p.varAbs) : ""), lf, step, "columns", p => p.varAbs);
         let level = basisSum;
+        // category label thinning once for all bars (the predicate was built per bar before)
+        const showCatAt = this.labelPredicate(pts, pts.map(q => q.cat), cf, step, "columns", undefined, true,
+            j => this.isEmph(cfg, pts[j].cat));
         pts.forEach((p, i) => {
             const g = this.el("g", { "class": "icd-cat" }, marks) as SVGGElement;
             const x = cx(i);
@@ -10170,14 +10218,21 @@ export class Visual implements IVisual {
             }
 
             // category labels (month + FC/first-year hint)
-            const showCatAt = this.labelPredicate(pts, pts.map(q => q.cat), cf, step, "columns", undefined, true);
             const isHl = this.isEmph(cfg, p.cat);
             if (showCatAt(i) || isHl) {
-                const ct = this.el("text", {
-                    x, y: yBase + cf + 4, "text-anchor": "middle", "font-size": cf,
-                    fill: cfg.ink, "font-family": FONT, "font-weight": isHl ? 600 : 400
-                }, g);
-                ct.textContent = this.truncate(p.cat, step * (showCatAt(i) ? catSpanOf(showCatAt) : 1) - 2, cf);
+                const spanW = showCatAt(i) ? catSpanOf(showCatAt) : 1;
+                const ctTxt = this.truncate(p.cat, spanW > 1 ? Math.min(step * spanW - 2, bandEnd - bandStart - 4) : step * spanW - 2, cf);
+                // RC review N4: thinned labels stay inside the band area
+                const atW = spanW > 1 ? this.thinnedLabelX(x, this.textWidth(ctTxt, cf, isHl), bandStart, bandEnd, step * spanW,
+                    step * catEndOf(showCatAt), catWMaxOf(showCatAt), isHl)
+                    : { x, anchor: "middle" as const };
+                if (atW) {
+                    const ct = this.el("text", {
+                        x: atW.x, y: yBase + cf + 4, "text-anchor": atW.anchor, "font-size": cf,
+                        fill: cfg.ink, "font-family": FONT, "font-weight": isHl ? 600 : 400
+                    }, g);
+                    ct.textContent = ctTxt;
+                }
             }
             if (i === firstFc) {
                 const ft = this.el("text", {
@@ -15738,7 +15793,8 @@ export class Visual implements IVisual {
         const marks = this.el("g", {}, this.svg);
         const valueTexts = pts.map(p => cfg.fmt.format(p.value as number));
         const showValueAt = this.labelPredicate(pts, valueTexts, lf, step, "columns");
-        const showCatAt = this.labelPredicate(pts, pts.map(p => p.cat), cf, step, "columns", undefined, true);
+        const showCatAt = this.labelPredicate(pts, pts.map(p => p.cat), cf, step, "columns", undefined, true,
+            j => this.isEmph(cfg, pts[j].cat));
 
         let cum = 0;
         let cross = -1;
@@ -15756,7 +15812,7 @@ export class Visual implements IVisual {
             const isHl = this.isEmph(cfg, p.cat);
             if (showCatAt(i) || isHl) {
                 this.drawCategoryLabel(g, p.cat, cx(i), "columns", cf, region, step, rect, cfg.ink, isHl,
-                    showCatAt(i) ? catSpanOf(showCatAt) : 1);
+                    showCatAt(i) ? catSpanOf(showCatAt) : 1, catEndOf(showCatAt), catWMaxOf(showCatAt));
             }
             cum += Math.max(p.value as number, 0) / (total || 1) * 100;
             if (cross < 0 && cum >= 80) { cross = i; }
@@ -19227,7 +19283,7 @@ export class Visual implements IVisual {
         const totalTexts = totals.map(t => cfg.fmt.format(t));
         const fakePts = cats.map((c, i) => ({ cat: c, value: totals[i] } as DataPoint));
         const showTotalAt = this.labelPredicate(fakePts, totalTexts, lf, step, orientation);
-        const showCatAt = this.labelPredicate(fakePts, rowLabels, cf, step, orientation, undefined, true);
+        const showCatAt = this.labelPredicate(fakePts, rowLabels, cf, step, orientation, undefined, true, j => emphRow(j));
         // 1.56 (B10 part 2): one group per block around its rows
         const blockGs = blocks.map(b => this.el("g", { "data-icd": "stack-block", "data-block": b.key }, marks));
         // 1.57 (B20): rest rows (top-N rest, "Rest of world") — italic names and, in the
@@ -19275,7 +19331,7 @@ export class Visual implements IVisual {
         };
         const mkSegFont = Math.round(lf * 0.92);
         // 1.59: per row the group and its total numbers (label, Σ panel, total column)
-        const emphRowVal: { g: SVGGElement; texts: SVGTextElement[] }[] = [];
+        const emphRowVal: { g: SVGGElement; texts: SVGTextElement[]; segOnly?: SVGTextElement }[] = [];
 
         cats.forEach((c, i) => {
             const gCat = this.el("g", {}, blocksActive ? blockGs[blockOfRow[i]] : marks) as SVGGElement;
@@ -19286,6 +19342,7 @@ export class Visual implements IVisual {
             // they used to be dropped silently, also from the total
             let cumPos = 0, cumNeg = 0;
             let segN = 0, segLabelled = 0;
+            let segOnly: SVGTextElement | null = null;
             series.forEach((s, si) => {
                 const p = cell.get(`${c}¦${s}`);
                 const v = sv(i, s);
@@ -19344,6 +19401,7 @@ export class Visual implements IVisual {
                     if (mekko) { st.setAttribute("data-v", String(Math.round(rawSv(i, s) * 1e6) / 1e6)); }
                     if (mekko && restRow(i)) { st.setAttribute("font-style", "italic"); }
                     segLabelled++;
+                    segOnly = st as SVGTextElement;
                 } else if (mekko && cfg.showLabels) {
                     mkSkip(g, i, "seg");
                 }
@@ -19385,6 +19443,9 @@ export class Visual implements IVisual {
             // net total label at the outer end of the positive stack (or of the
             // negative one when there is nothing above zero). 1.52.1: a stack of ONE
             // labelled segment shows its value once, not "2,5M | 2,5M"
+            // review B1 (since 1.59): a row of ONE labelled segment has no total label; its segment
+            // value is the total and takes the "value" ellipse
+            if (segN === 1 && segLabelled === 1 && segOnly && !mekko && !norm) { emphRowVal[i].segOnly = segOnly; }
             if (cfg.showLabels && !norm && showTotalAt(i) && !(segN === 1 && segLabelled === 1)) {
                 const up = posTot[i] > 0 || negTot[i] === 0;
                 emphRowVal[i].texts.push(this.tagEmph(this.drawEndLabelAt(gCat, pos(i) + bw / 2, up ? capV(posTot[i]) : negTot[i], up, scale,
@@ -19400,7 +19461,7 @@ export class Visual implements IVisual {
             if (mekko ? mkLabelY.has(i) : showCatAt(i) || isHl) {
                 this.drawCategoryLabel(gCat, rowLabels[i], mekko ? rowY(i) : pos(i) + bw / 2, orientation, cf,
                     scenOn ? { ...region, h: region.h - (cf + 2) } : region, rh, rect, cfg.ink, isHl,
-                    !mekko && showCatAt(i) ? catSpanOf(showCatAt) : 1);
+                    !mekko && showCatAt(i) ? catSpanOf(showCatAt) : 1, catEndOf(showCatAt), catWMaxOf(showCatAt));
                 // rest categories (top-N rest, "Sonstige") italic while the stack is
                 // sorted or the rest is the top-N aggregate (B04 rule)
                 const restCat = series.some(sn => cell.get(`${c}¦${sn}`)?.isRest);
@@ -19769,6 +19830,9 @@ export class Visual implements IVisual {
                 if (r && (this.emphPlain(cfg, cats[i]) || (blocksActive && this.emphPlain(cfg, rowLabels[i]))
                     || this.emphTileHit(cfg, cats[i].trim().toLowerCase()))) {
                     this.pushEmphTarget(r.g, cfg, { role: "value", texts: r.texts, cat: cats[i] });
+                    // review B1: a value stack of ONE segment rings that segment (it is the total);
+                    // a separate target, so the totals panel of a 100 % stack keeps its ring
+                    if (r.segOnly) { this.pushEmphTarget(r.g, cfg, { role: "value", seg: true, texts: [r.segOnly], cat: cats[i] }); }
                 }
             });
         }
@@ -20283,13 +20347,22 @@ export class Visual implements IVisual {
 
         // ---- axis: period labels (leaf of the hierarchy), group rows, scenario labels
         const ax = this.el("g", { "data-icd": "area-axis" }, root);
-        const showCatAt = this.labelPredicate(leaf.map(c => ({ cat: c, value: 0 } as DataPoint)), leaf, cf, step, "columns", undefined, true);
+        const showCatAt = this.labelPredicate(leaf.map(c => ({ cat: c, value: 0 } as DataPoint)), leaf, cf, step, "columns", undefined, true,
+            emphAt);
+        const spanA = catSpanOf(showCatAt);
         for (let i = 0; i < n; i++) {
             const hl = emphAt(i);
             if (!showCatAt(i) && !hl) { continue; }
-            const t = this.el("text", { x: X(i), y: yTick, "text-anchor": "middle", "font-size": cf, fill: cfg.ink,
+            const txt = this.truncate(leaf[i], spanA > 1 ? Math.min(step * spanA - 4, bandEnd - bandStart - 4)
+                : Math.max(step * Math.max(2, spanA) - 4, cf), cf);
+            // RC review N4: thinned labels stay inside the band area
+            const at = spanA > 1 ? this.thinnedLabelX(X(i), this.textWidth(txt, cf, hl), bandStart, bandEnd, step * spanA,
+                step * catEndOf(showCatAt), catWMaxOf(showCatAt), hl)
+                : { x: X(i), anchor: "middle" as const };
+            if (!at) { continue; }
+            const t = this.el("text", { x: at.x, y: yTick, "text-anchor": at.anchor, "font-size": cf, fill: cfg.ink,
                 "font-family": FONT, "font-weight": hl ? 600 : 400 }, ax);
-            t.textContent = this.truncate(leaf[i], Math.max(step * Math.max(2, catSpanOf(showCatAt)) - 4, cf), cf);
+            t.textContent = txt;
         }
         const groupTexts: { label: string; t: SVGTextElement }[] = [];
         for (const g of axGroups) {
@@ -21518,13 +21591,21 @@ export class Visual implements IVisual {
         const ax = this.el("g", { "data-icd": "sf-axis" }, root);
         const yTick = axisTop + cf + 2;
         const showCatAt = this.labelPredicate(P.map(p => ({ cat: p.label, value: 0 } as DataPoint)),
-            P.map(p => p.label), cf, step, "columns", undefined, true);
+            P.map(p => p.label), cf, step, "columns", undefined, true, emphAt);
+        const spanS = catSpanOf(showCatAt);
         P.forEach((per, i) => {
             const hl = emphAt(i);
             if (!showCatAt(i) && !hl) { return; }
-            const t = this.el("text", { x: center(i), y: yTick, "text-anchor": "middle", "font-size": cf, fill: cfg.ink,
+            const txt = this.truncate(per.label, spanS > 1 ? Math.min(step * spanS + 4, bandEnd - bandStart - 4)
+                : Math.max(step * spanS + 4, cf), cf);
+            // RC review N4: thinned labels stay inside the band area
+            const at = spanS > 1 ? this.thinnedLabelX(center(i), this.textWidth(txt, cf, hl), bandStart, bandEnd, step * spanS,
+                step * catEndOf(showCatAt), catWMaxOf(showCatAt), hl)
+                : { x: center(i), anchor: "middle" as const };
+            if (!at) { return; }
+            const t = this.el("text", { x: at.x, y: yTick, "text-anchor": at.anchor, "font-size": cf, fill: cfg.ink,
                 "font-family": FONT, "font-weight": hl ? 600 : 400 }, ax);
-            t.textContent = this.truncate(per.label, Math.max(step * catSpanOf(showCatAt) + 4, cf), cf);
+            t.textContent = txt;
         });
         const groupTexts: { g: AxGroup; t: SVGTextElement }[] = [];
         for (const g of axGroups) {
@@ -22080,7 +22161,8 @@ export class Visual implements IVisual {
         const showRelAt = this.labelPredicate(points, relTexts, cfg.labelFont, step, orientation, p => p.varRel);
         const showAbs2At = this.labelPredicate(points, abs2Texts, cfg.labelFont, step, orientation, p => p.var2Abs);
         const showRel2At = this.labelPredicate(points, rel2Texts, cfg.labelFont, step, orientation, p => p.var2Rel);
-        const showCatAt = this.labelPredicate(points, points.map(p => p.cat), cfg.catFont, step, orientation, undefined, true);
+        const showCatAt = this.labelPredicate(points, points.map(p => p.cat), cfg.catFont, step, orientation, undefined, true,
+            j => this.isEmph(cfg, points[j].cat));
 
         // ------- scales
         let mainScale = this.makePanelScale(domains.main, panels.main, orientation, mainPadB);
@@ -22831,7 +22913,8 @@ export class Visual implements IVisual {
             const isHl = this.isEmph(cfg, p.cat);
             if (showCatAt(i) || isHl) {
                 this.drawCategoryLabel(g, p.cat, pos + slotW / 2, orientation, cfg.catFont,
-                    catRegion, step, panels.main, cfg.ink, isHl, showCatAt(i) ? catSpanOf(showCatAt) : 1);
+                    catRegion, step, panels.main, cfg.ink, isHl, showCatAt(i) ? catSpanOf(showCatAt) : 1, catEndOf(showCatAt),
+                    catWMaxOf(showCatAt));
                 if (cfg.sortByImpact && isRestRow(p)) { g.lastElementChild?.setAttribute("font-style", "italic"); }
             }
 
@@ -24527,11 +24610,11 @@ export class Visual implements IVisual {
      * same rest row in every tile), linear in the number of points.
      * - time axis: the last DRAW_CAT_CAP categories in axis (= data) order, nothing aggregated
      * - otherwise: the categories ranked by Σ |value ?? PL ?? FC| over all their points and
-     *   tiles; the first DRAW_CAT_CAP stay with ALL their points, in data order. Always kept
-     *   (counted against the cap): rest rows already in the data (named rest, Top N, exception
-     *   filter) and categories with a comment, a name in chart.highlight or an ellipse address
-     *   on them. The others become one rest row "Rest (n)" at the end, one per series and
-     *   stock & flow kind, so lines and stacks keep their series.
+     *   tiles; the first DRAW_CAT_CAP stay with ALL their points, in data order. Filled first
+     *   (counted against the cap, capped by rank themselves): rest rows of the data and the
+     *   exception filter and highlighted categories, then categories with a comment; a Top N
+     *   rest row takes the capped tail. The others become one rest row "Rest (n)" at the end,
+     *   one per series and stock & flow kind, so lines and stacks keep their series.
      * Returns what the load-state line says, null when nothing was capped.
      */
     private capDrawGroups(groups: { pts: DataPoint[]; name: string | null }[], time: boolean):
@@ -25697,7 +25780,7 @@ export class Visual implements IVisual {
     private labelPredicate(points: DataPoint[], texts: string[], fontSize: number,
         step: number, orientation: Orientation,
         valueOf: (p: DataPoint) => number | null = p => p.value,
-        isCategory = false): (i: number) => boolean {
+        isCategory = false, hlAt?: (i: number) => boolean): (i: number) => boolean {
         const n = points.length;
         const extremes = (): ((i: number) => boolean) => {
             // min/max over the series actually being labeled — variance panels pass
@@ -25731,12 +25814,31 @@ export class Visual implements IVisual {
         if (k <= 1) { return () => true; }
         if (k <= 4) { return (i: number) => (n - 1 - i) % k === 0; }
         // 1.60: a dense category axis of columns (thousands of days) keeps every k-th label in
-        // full length (catSpan = k bands of room) instead of the extremes cut to one band ("2")
-        if (isCategory && orientation === "columns") {
-            // the real band (k above clamps it to 1 px for the old rule)
-            const kc = Math.max(k, Math.ceil(need / Math.max(step, 1e-3)));
-            const every = ((i: number) => (n - 1 - i) % kc === 0) as CatPredicate;
+        // full length (catSpan = k bands of room) instead of the extremes cut to one band ("2").
+        // RC review M1: only where the old rule left at most about two characters (band
+        // narrower than three characters and the ellipsis); wider bands keep the 1.59 axis
+        if (isCategory && orientation === "columns" && step - 2 < this.textWidth("000…", fontSize)) {
+            // RC review N5: the width of the widest labels measured (full-width CJK characters)
+            const longest = texts.map((t, i) => ({ t, i })).sort((a, b) => b.t.length - a.t.length).slice(0, 24);
+            const wMax = Math.max(0, ...longest.map(x => this.textWidth(x.t, fontSize, true)));
+            const needC = Math.max(need, wMax + 6);
+            const kc = Math.max(k, Math.ceil(needC / Math.max(step, 1e-3)));
+            // RC review N3: a highlighted category is labelled in full length, thinned labels
+            // that would run into it are left out
+            const hl = new Set<number>();
+            if (hlAt) { for (let i = 0; i < n; i++) { if (hlAt(i)) { hl.add(i); } } }
+            // final review A-N1: thinned labels keep kEnd bands (1,5 × the widest label) from a
+            // highlight, so neither the flush last label nor an edge-clamped highlight overlaps
+            const kEndH = Math.max(kc, Math.ceil((1.5 * wMax + 6) / Math.max(step, 1e-3)));
+            const nearHl = (i: number) => { for (const h of hl) { if (h !== i && Math.abs(h - i) < kEndH) { return true; } } return false; };
+            // RC review N2: the last period keeps its label (flush right at the edge), the raster
+            // before it starts far enough away for that
+            const kEnd = Math.max(kc, Math.ceil((1.5 * wMax + 6) / Math.max(step, 1e-3)));
+            const onGrid = (i: number) => i === n - 1 || (i <= n - 1 - kEnd && (n - 1 - kEnd - i) % kc === 0);
+            const every = ((i: number) => hl.has(i) || (onGrid(i) && (hl.size === 0 || !nearHl(i)))) as CatPredicate;
             every.catSpan = kc;
+            every.catSpanEnd = kEnd;
+            every.catWMax = wMax;
             return every;
         }
         return extremes();
@@ -26281,19 +26383,44 @@ export class Visual implements IVisual {
         return t;
     }
 
+    /**
+     * 1.60 (RC review N2, N4): x and anchor of a thinned category label inside [lo, hi]: centred
+     * when it fits, flush to the edge it would cross when it stays clear of the neighbour
+     * `gap` (left) or `gapEnd` (right) px away, else null (left out). The raster keeps the
+     * last period clear (gapEnd = 1,5 × the widest label), at the left edge a label rarely fits
+     * flush. wN = width assumed for the neighbour (the widest label of the axis), so unequal
+     * labels never touch. force (highlights): never null, clamped into [lo, hi]
+     */
+    private thinnedLabelX(center: number, w: number, lo: number, hi: number, gap: number, gapEnd = gap,
+        wN = w, force = false): { x: number; anchor: "middle" | "start" | "end" } | null {
+        // 1 px inside the edges (canvas metrics run a little narrower than the drawn text)
+        lo += 1; hi -= 1;
+        if (center - w / 2 >= lo && center + w / 2 <= hi) { return { x: center, anchor: "middle" }; }
+        const nW = Math.max(w, wN);
+        if (center + w / 2 > hi) {
+            if (force || hi - w >= center - gapEnd + nW / 2 + 4) { return { x: hi, anchor: "end" }; }
+            return null;
+        }
+        if (force || lo + w <= center + gap - nW / 2 - 4) { return { x: lo, anchor: "start" }; }
+        return null;
+    }
+
     private drawCategoryLabel(parent: SVGElement, text: string, bandCenter: number,
         orientation: Orientation, fontSize: number, region: Rect,
-        step: number, mainRect: Rect, ink = INK, bold = false, span = 1): void {
+        step: number, mainRect: Rect, ink = INK, bold = false, span = 1, spanEnd = span, wN = 0): void {
         let attrs: Record<string, string | number>;
         let maxW: number;
         if (orientation === "columns") {
             attrs = { x: bandCenter, y: region.y + region.h - 3, "text-anchor": "middle" };
-            maxW = step * span - 2;
-            // 1.60: a thinned label (span > 1) that would reach over the edge of its region is
-            // left out, the neighbours keep their full length
+            // final review A-N2: never wider than the region (a label wider than a tile is cut, not dropped)
+            maxW = span > 1 ? Math.min(step * span - 2, region.w - 4) : step * span - 2;
+            // 1.60: a thinned label (span > 1) that would reach over the edge of its region sits
+            // flush at that edge when it clears its neighbour, else it is left out
             if (span > 1) {
-                const half = this.textWidth(this.truncate(text, maxW, fontSize), fontSize, bold) / 2;
-                if (bandCenter - half < region.x || bandCenter + half > region.x + region.w) { return; }
+                const w = this.textWidth(this.truncate(text, maxW, fontSize), fontSize, bold);
+                const at = this.thinnedLabelX(bandCenter, w, region.x, region.x + region.w, step * span, step * spanEnd, wN, bold);
+                if (!at) { return; }
+                attrs = { ...attrs, x: at.x, "text-anchor": at.anchor };
             }
         } else {
             attrs = { x: mainRect.x - 6, y: bandCenter + fontSize * 0.35, "text-anchor": "end" };

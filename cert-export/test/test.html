@@ -13465,5 +13465,171 @@ setTimeout(() => {
 }
 // ---- CK160-AXIS-END
 </script>
+<script>
+// ---- CK160-RC · RC review: dense axis only where 1.59 cut to about two characters, edges, highlights,
+// CJK widths, both load lines below the axis, separators of the formatter, time levels, one-segment ellipse
+{
+  const txt = (id, rx) => [...document.querySelectorAll(`#${id} svg text`)].filter(t => rx.test(t.textContent));
+  const day0 = Date.UTC(2023, 0, 1), iso = i => new Date(day0 + i * 864e5).toISOString().slice(0, 10);
+  const inStage = id => { const st = document.querySelector(`#${id} svg`).getBoundingClientRect();
+    return [...document.querySelectorAll(`#${id} svg text`)].every(t => { const b = t.getBoundingClientRect(); return b.width === 0 || (b.left >= st.left - 0.5 && b.right <= st.right + 0.5); }); };
+  const noOverlap = list => { const bb = list.map(t => t.getBBox()).sort((a, b) => a.x - b.x);
+    return bb.every((b, i) => i === 0 || bb[i - 1].x + bb[i - 1].width <= b.x + 0.5 || Math.abs(bb[i - 1].y - b.y) > 20); };
+  // c1250: 12 columns with long names at 400 × 240: the axis of 1.59 (edges and extremes, cut to the band)
+  addStage("c1250", "CK160 · RC · 12 Säulen mit langen Namen, 400 × 240: Achse wie 1.59 (Rand und Extremwerte gekürzt)", 400, 240);
+  const longN = ["Industriekunden Nord", "Software und Lizenzen", "Beratung und Projekte", "Ersatzteile und Service",
+    "Hardware Handelsware", "Schulungen und Training", "Wartungsverträge Süd", "Cloud-Abonnements West",
+    "Finanzierung und Leasing", "Logistik und Versand", "Sonderanfertigungen Ost", "Garantie und Kulanz"];
+  const longV = [120, 95, 140, 210, 80, 60, 75, 40, 150, 110, 90, 130];
+  window.__c1250dv = dataView(longN, [col("actual", longV, "#,0"), col("previousYear", longV.map(v => v - 8), "#,0")]);
+  runCap("c1250", window.__c1250dv, 400, 240);
+  // c1251: 400 days → the last period keeps its label (flush right when the centre does not fit)
+  addStage("c1251", "CK160 · RC · 400 Tage: die letzte Periode ist beschriftet", 420, 240);
+  addStage("c1252", "CK160 · RC · dichte Achse mit Hervorhebung: volle fette Beschriftung, Nachbarn weichen", 420, 240);
+  addStage("c1253", "CK160 · RC · gestapelte Fläche, 300 Tage: Beschriftungen in der Bühne, ohne Überlappung", 1200, 300);
+  addStage("c1254", "CK160 · RC · Bestand und Fluss, 300 Tage: Beschriftungen in der Bühne, ohne Überlappung", 1200, 300);
+  addStage("c1255", "CK160 · RC · japanische Datumsbeschriftungen: ohne „…“", 420, 240);
+  {
+    const D = Array.from({ length: 400 }, (_, i) => iso(i));
+    runCap("c1251", dataView(D, [col("actual", D.map((_, i) => 50 + i % 7))], { labels: { show: false } }), 420, 240);
+    const l1 = txt("c1251", /^\d{4}-/);
+    check(l1.some(t => t.textContent === iso(399)) && noOverlap(l1) && inStage("c1251"), `c1251: ${l1.map(t => t.textContent).join(" ")}`);
+    runCap("c1252", dataView(D, [col("actual", D.map((_, i) => 50 + i % 7))], { labels: { show: false }, chart: { highlight: iso(200) } }), 420, 240);
+    const l2 = txt("c1252", /^\d{4}-/);
+    const hl = l2.find(t => t.textContent === iso(200));
+    check(!!hl && hl.getAttribute("font-weight") === "600" && noOverlap(l2), `c1252: ${l2.map(t => t.textContent).join(" ")}`);
+    const C = [], S = [], V = [];
+    D.slice(0, 300).forEach((d, i) => ["A", "B"].forEach((s2, si) => { C.push(d); S.push(s2); V.push(30 + (i + si) % 9); }));
+    const sdv = chart => ({ metadata: { columns: [], objects: { labels: { show: false }, chart } }, categorical: {
+      categories: [{ source: { displayName: "Tag", roles: { category: true } }, values: C },
+        { source: { displayName: "Serie", roles: { series: true } }, values: S }], values: [col("actual", V, "#,0")] } });
+    runCap("c1253", sdv({ orientation: "columns", stackShape: "area" }), 1200, 300);
+    const l3 = txt("c1253", /^\d{4}-/);
+    check(l3.length >= 2 && noOverlap(l3) && inStage("c1253"), `c1253: ${l3.map(t => t.textContent).join(" ")}`);
+    const R = [], F = [], VF = [];
+    D.slice(0, 300).forEach((d, i) => { R.push(d); F.push("stock"); VF.push(1000 + i); R.push(d); F.push("inflow"); VF.push(20); });
+    runCap("c1254", dataView(R, [col("actual", VF, "#,0")], { labels: { show: false }, chart: { orientation: "stockflow" } }, null, F), 1200, 300);
+    const l4 = txt("c1254", /^\d{4}-/);
+    check(l4.length >= 2 && noOverlap(l4) && inStage("c1254"), `c1254: ${l4.map(t => t.textContent).join(" ")}`);
+    const J = Array.from({ length: 400 }, (_, i) => { const d = new Date(day0 + i * 864e5); return `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日`; });
+    runCap("c1255", dataView(J, [col("actual", J.map(() => 5))], { labels: { show: false } }), 420, 240);
+    const l5 = txt("c1255", /年/);
+    check(l5.length >= 2 && l5.every(t => !/…/.test(t.textContent)) && noOverlap(l5), `c1255: ${l5.map(t => t.textContent).join(" ")}`);
+  }
+  // c1256: cap and 30.000-row limit together: both lines below the axis labels (c211)
+  {
+    const lab = [...document.querySelectorAll("#c211 svg text")].filter(t => /^S\d+$/.test(t.textContent));
+    const rects = [...document.querySelectorAll('#c211 [data-icd="load-state"] rect')];
+    const top = Math.min(...rects.map(r => +r.getAttribute("y")));
+    check(rects.length === 2 && lab.length > 0 && lab.every(t => { const b = t.getBBox(); return b.y + b.height <= top + 0.5; }),
+      `c1256 (c211): ${rects.length} Hinweiszeilen, oberste bei ${top}, Achse bis ${Math.max(...lab.map(t => t.getBBox().y + t.getBBox().height)).toFixed(1)}`);
+  }
+  // c1257: the decimal separator comes from the formatter (en-DE: formattingutils prints en-US)
+  addStage("c1257", "CK160 · RC · #,0.## mit Option, Gebietsschema en-DE: Trennzeichen wie der Formatter", 600, 260);
+  {
+    runCap("c1257", dataView(months.slice(0, 3), [col("actual", [1230.5, 1240, 1250.25], "#,0.##")], { labels: { show: true, decimalsFromFormat: true } }),
+      600, 260, { hostPatch: h => { h.locale = "en-DE"; } });
+    const t7 = [...document.querySelectorAll("#c1257 svg text")].map(t => t.textContent).filter(x => /^\d/.test(x));
+    const ok = t7.some(x => x === "1,230.5" || x === "1.230,5") && t7.some(x => x === "1,240" || x === "1.240") && !t7.some(x => /1,23\.5|1\.23,5/.test(x));
+    check(ok, `c1257: ${t7.join(" | ")}`);
+  }
+  // c1258: hierarchy Customer › Month is no time axis (ranking with a rest row); "a/b/yyyy" read once per column
+  addStage("c1258", "CK160 · RC · Kunde › Monat (500 × 12) → Rang mit Rest, kein Zeitzweig", 600, 300);
+  {
+    const mon = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+    const K = [], M = [], V = [];
+    for (let c = 0; c < 500; c++) { mon.forEach((m, mi) => { K.push("Kunde " + (c + 1)); M.push(m); V.push(10 + (c * 7 + mi) % 50); }); }
+    const dv = { metadata: { columns: [], objects: { labels: { show: false }, chart: { orientation: "columns" } } }, categorical: {
+      categories: [{ source: { displayName: "Kunde", roles: { category: true } }, values: K },
+        { source: { displayName: "Monat", roles: { category: true } }, values: M }], values: [col("actual", V)] } };
+    const P = Visual.prototype, o = P.capDrawGroups; let rec = null;
+    P.capDrawGroups = function (g, time) { const r = o.call(this, g, time); rec = { r, time }; return r; };
+    try { runCap("c1258", dv, 600, 300); } finally { P.capDrawGroups = o; }
+    const pk = (x, d) => { const k = ChartKitchen.periodKey(x, d); return k ? k.key : null; };
+    check(!!rec && rec.time === false && rec.r && !rec.r.time && pk("05/03/2024", true) === 20240305 && pk("05/03/2024", false) === 20240503,
+      `c1258: Zeitzweig ${rec && rec.time}, periodKey ${pk("05/03/2024", true)} / ${pk("05/03/2024", false)}`);
+  }
+  // c1259: a highlighted stack row of ONE segment gets the "value" ellipse around that segment (since 1.59, B1)
+  addStage("c1259", "CK160 · RC · Stapelzeile mit einem Segment hervorgehoben, Ellipse um den Wert", 800, 300);
+  {
+    const rows = ["Prag", "Mähren", "Brünn"], C = [], S = [], V = [];
+    const vals = { Prag: [8, 6, 4], "Mähren": [2.5, null, null], "Brünn": [5, 3, 2] };
+    rows.forEach(r => ["A", "B", "C"].forEach((s2, si) => { if (vals[r][si] != null) { C.push(r); S.push(s2); V.push(vals[r][si]); } }));
+    const dv = { metadata: { columns: [], objects: { chart: { orientation: "bars", highlight: "Mähren", highlightStyle: "ellipse", highlightTarget: "value" } } },
+      categorical: { categories: [{ source: { displayName: "Region", roles: { category: true } }, values: C },
+        { source: { displayName: "Produkt", roles: { series: true } }, values: S }], values: [col("actual", V, "#,0.0")] } };
+    runCap("c1259", dv, 800, 300);
+    check(document.querySelectorAll('#c1259 [data-icd="emph-ellipse"]').length === 1, `c1259: Ellipsen ${document.querySelectorAll('#c1259 [data-icd="emph-ellipse"]').length}`);
+  }
+}
+// ---- CK160-RC-END
+</script>
+<script>
+// ---- CK160-FIN · final review: one-segment ring in 100 % stacks, highlights at the edges, labels wider than
+// a tile, time hierarchies Year › Quarter › Date, c1250 as in 1.59
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const noOverlap = list => { const bb = list.map(t => t.getBBox()).sort((a, b) => a.x - b.x);
+    return bb.every((b, i) => i === 0 || bb[i - 1].x + bb[i - 1].width <= b.x + 0.5 || Math.abs(bb[i - 1].y - b.y) > 20); };
+  // c1250 check (A-N5): exactly the four labels of 1.59, cut to the band
+  {
+    const labs = q("c1250", "svg text").map(t => t.textContent).filter(x => /…$/.test(x) && !/💡/.test(x));
+    check(labs.join("|") === "Indu…|Ersat…|Clou…|Gara…", `c1250: ${labs.join(" | ")} (wie 1.59)`);
+  }
+  // c1260: 100 % stack with the totals panel, a one-segment row highlighted (value): the panel total keeps
+  // the ring as in 1.59; c1260v: the value stack rings the segment
+  addStage("c1260", "CK160 · FIN · 100-%-Stapel mit Summenspalte, einteilige Zeile hervorgehoben: Ellipse an der absoluten Summe (wie 1.59)", 900, 300);
+  addStage("c1260v", "CK160 · FIN · Wertestapel, einteilige Zeile: Ellipse um den Segmentwert", 900, 300);
+  {
+    const rows = ["Prag", "Mähren", "Brünn"], C = [], S = [], V = [];
+    const vals = { Prag: [8, 6, 4], "Mähren": [2.5, null, null], "Brünn": [5, 3, 2] };
+    rows.forEach(r => ["A", "B", "C"].forEach((s2, si) => { if (vals[r][si] != null) { C.push(r); S.push(s2); V.push(vals[r][si]); } }));
+    const dv = chart => ({ metadata: { columns: [], objects: { chart: Object.assign({ orientation: "bars", highlight: "Mähren",
+        highlightStyle: "ellipse", highlightTarget: "value" }, chart) } },
+      categorical: { categories: [{ source: { displayName: "Region", roles: { category: true } }, values: C },
+        { source: { displayName: "Produkt", roles: { series: true } }, values: S }], values: [col("actual", V, "#,0.0")] } });
+    runCap("c1260", dv({ stackNormalize: "pct100", stackTotalRow: true }), 900, 300);
+    runCap("c1260v", dv({}), 900, 300);
+    const ringed = id => q(id, '[data-icd="emph-ellipse"]').map(e => {
+      const cx = +e.getAttribute("cx"), cy = +e.getAttribute("cy");
+      const t = q(id, "svg text").find(tt => { const b = tt.getBBox(); return Math.abs(b.x + b.width / 2 - cx) < 2 && Math.abs(b.y + b.height / 2 - cy) < 3; });
+      return t ? t.textContent : "?";
+    });
+    const r1 = ringed("c1260"), r2 = ringed("c1260v");
+    check(!r1.some(x => /100/.test(x)) && r2.length === 1 && r2[0] === "2,5", `c1260: 100 % ${r1.join(",") || "keine"} · Wertestapel ${r2.join(",")}`);
+  }
+  // c1261: 16 columns, 20-character names, 21 px bands: a highlight on the first and the second-to-last
+  // column keeps its bold label (clamped to the edge), nothing overlaps the flush last label
+  addStage("c1261", "CK160 · FIN · 16 Säulen, 20-Zeichen-Namen, Hervorhebung erste und vorletzte Säule: fett beschriftet", 360, 240);
+  addStage("c1261w", "CK160 · FIN · Name breiter als die Kachel: gekürzt statt leer", 120, 200);
+  {
+    const N = Array.from({ length: 16 }, (_, i) => "Industriekunde Nr " + String(i + 1).padStart(2, "0"));
+    runCap("c1261", dataView(N, [col("actual", N.map((_, i) => 50 + (i * 7) % 30))], { labels: { show: false },
+      chart: { highlight: N[0] + "," + N[14] } }), 360, 240);
+    const labs = q("c1261", "svg text").filter(t => /^Industrie/.test(t.textContent));
+    const bold = labs.filter(t => t.getAttribute("font-weight") === "600").map(t => t.textContent);
+    check(bold.includes(N[0]) && bold.includes(N[14]) && noOverlap(labs), `c1261: fett ${bold.join(" | ")} · alle ${labs.map(t => t.textContent.slice(-2)).join(",")}`);
+    const W = Array.from({ length: 12 }, (_, i) => "Sehr langer Kategoriename Nr " + (i + 1));
+    runCap("c1261w", dataView(W, [col("actual", W.map((_, i) => 10 + i))], { labels: { show: false } }), 120, 200);
+    const lw = q("c1261w", "svg text").filter(t => /^Sehr|…$/.test(t.textContent) && !/💡/.test(t.textContent));
+    check(lw.length >= 1, `c1261w: ${lw.map(t => t.textContent).join(" | ")}`);
+  }
+  // c1262: hierarchy Year › Quarter ("Qtr 1") › Date with more than 5.001 days → time branch
+  addStage("c1262", "CK160 · FIN · Jahr › Quartal (Qtr) › Datum, 6.000 Tage → Zeitzweig ohne Rest", 600, 300);
+  {
+    const day0 = Date.UTC(2005, 0, 1), Y = [], Qt = [], Dd = [];
+    for (let i = 0; i < 6000; i++) { const d = new Date(day0 + i * 864e5); Y.push(String(d.getUTCFullYear())); Qt.push("Qtr " + (Math.floor(d.getUTCMonth() / 3) + 1)); Dd.push(d.toISOString().slice(0, 10)); }
+    const dv = { metadata: { columns: [], objects: { labels: { show: false }, chart: { orientation: "columns" } } }, categorical: {
+      categories: [{ source: { displayName: "Jahr", roles: { category: true } }, values: Y },
+        { source: { displayName: "Quartal", roles: { category: true } }, values: Qt },
+        { source: { displayName: "Datum", roles: { category: true } }, values: Dd }], values: [col("actual", Dd.map(() => 3))] } };
+    const P = Visual.prototype, o = P.capDrawGroups; let rec = null;
+    P.capDrawGroups = function (g, time) { const r = o.call(this, g, time); rec = { r, time }; return r; };
+    try { runCap("c1262", dv, 600, 300); } finally { P.capDrawGroups = o; }
+    check(!!rec && rec.time === true && rec.r && rec.r.time === true, `c1262: Zeitzweig ${rec && rec.time}`);
+  }
+}
+// ---- CK160-FIN-END
+</script>
 </body>
 </html>
