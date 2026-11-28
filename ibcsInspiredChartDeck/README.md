@@ -214,7 +214,7 @@ in **einem** Visual löst:
 
 ## Installation in Power BI
 
-1. Fertiges Paket: [`dist/`](dist/) (`chartKitchenByDatenWG….pbiviz`, derzeit 1.59.0.0) oder der stabile Download
+1. Fertiges Paket: [`dist/`](dist/) (`chartKitchenByDatenWG….pbiviz`, derzeit 1.60.0.0) oder der stabile Download
    [`chartkitchen-byDatenWG-latest.pbiviz`](../downloads/chartkitchen-byDatenWG-latest.pbiviz)
 2. In Power BI Desktop: **Visualisierungen → ⋯ → Visual aus Datei importieren**
    und die `.pbiviz`-Datei auswählen.

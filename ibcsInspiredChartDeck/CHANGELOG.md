@@ -97,9 +97,12 @@
   erkannten Periode (auch bei absteigend sortierten Daten die neuesten), sonst in der Achsenreihenfolge der Kacheln;
   eine Hierarchie Jahr › Kunde gilt nicht als Zeitachse. Der Deckel greift erst nach kumulierten Werten (YTD, QTD, R12),
   Top N, Ausnahmefilter, Σ-/Ø-Kacheln und Ø-Basis, die damit alle Daten sehen; kürzt Top N oder der Filter ohnehin,
-  gibt es keinen Deckel. In Small Multiples zeigen alle Kacheln dieselbe Auswahl und denselben Rest. Unten rechts steht
-  der Hinweis „5.000 von N Kategorien gezeichnet, Rest zusammengefasst“ bzw. „Letzte 5.000 von N Perioden gezeichnet“,
-  auch in der Leseansicht; greift zusätzlich die Obergrenze von 30.000 Zeilen, stehen beide Zeilen übereinander.
+  gibt es keinen Deckel. In Small Multiples zeigen alle Kacheln dieselbe Auswahl und denselben Rest. In einer eigenen
+  Zeile unter dem Diagramm steht der Hinweis „5.000 von N Kategorien gezeichnet, Rest zusammengefasst“ bzw. „Letzte 5.000
+  von N Perioden gezeichnet“, auch in der Leseansicht; greift zusätzlich die Obergrenze von 30.000 Zeilen, stehen beide
+  Zeilen übereinander unter dem Diagramm. Als Zeitachse gilt eine Achse nur, wenn jede Kategorie-Ebene Zeit ist (Jahr ›
+  Monat ja, Kunde › Monat nein); Textdaten der Form „a/b/jjjj“ werden für die ganze Spalte gleich gelesen (Tag zuerst,
+  sobald ein Wert über 12 vorn steht), widersprechen sich die Werte, gilt die Reihenfolge der Achse.
   Ungedeckelt bleiben Tabelle (bis 30.000 Zeilen), Scatter, GuV und Daten mit Zeilentyp. Grenzen: Auf der Zeitachse gibt
   es keine Ausnahmen, die Achse bleibt lückenlos; Kommentare und Hervorhebungen älterer Perioden entfallen dann (die
   Kommentarnummern zählen weiter ab der ersten Periode der Daten), Titel-Σ und Jahressäule rechnen über die gezeichneten
@@ -110,12 +113,18 @@
   zeichnenden Modus ändern sich sichtbar** (Rest-Kategorie mit großem Wert, Skala und Beschriftungen danach, auf
   Zeitachsen fehlen die ältesten Perioden); bis 5.001 Kategorien bleibt alles gleich. Interne Folge: `applyTopNStacked`
   und `stackLayout` arbeiten mit Maps und Sets und sind auch bei großem Top N linear (Zeichnung unverändert).
-- **Dichte Kategorienachsen in Säulen und Linie:** Stehen die Kategorien enger als ihre Beschriftungen (mehr als 4
-  Kategorien je Beschriftung, etwa tausende Tage), zeigt die Achse jede n-te Beschriftung in voller Länge statt der
-  ersten und letzten, auf ein Zeichen gekürzt („2“). Eine Beschriftung, die über den Rand ihrer Kachel reichen würde,
-  entfällt. Gilt auch für Stapel, Pareto, Wasserfall, Fläche sowie Bestand und Fluss. Der Hinweis des Kategorien-Deckels
-  steht in einer eigenen Zeile unter dem Diagramm und verdeckt keine Achsenbeschriftung mehr. Bestehende Berichte ändern
-  sich nur dort, wo vorher Ein-Zeichen-Beschriftungen standen (Stufen c16, c95, c101, c103, c208 bis c211).
+- **Sehr dichte Kategorienachsen in Säulen und Linie:** Ist ein Band schmaler als etwa drei Zeichen und die Auslassung
+  (bisher blieben dort nur Rand und Extremwerte, auf ein bis zwei Zeichen gekürzt, etwa „2“), zeigt die Achse jede n-te
+  Beschriftung in voller Länge; die letzte Periode ist beschriftet (bündig am rechten Rand), eine hervorgehobene Kategorie
+  steht fett in voller Länge und Nachbarn, die sie schneiden würden, entfallen. Die Breite wird an den längsten
+  Beschriftungen gemessen (auch japanische Datumsangaben bleiben ungekürzt). Eine Beschriftung, die über den Rand ihrer
+  Kachel reichen würde und nicht bündig passt, entfällt. Gilt auch für Stapel, Pareto, Wasserfall, Fläche sowie Bestand
+  und Fluss. Breitere Bänder (zum Beispiel 12 Säulen mit langen Namen) zeichnen unverändert wie 1.59. Bestehende
+  Berichte ändern sich nur dort, wo vorher Beschriftungen mit ein bis zwei Zeichen standen (Stufen c16, c95, c101, c103,
+  c208 bis c211).
+- **Fehlerkorrektur (seit 1.59): Ellipse an einteiligen Stapelzeilen.** Eine beim Namen hervorgehobene Stapelzeile mit
+  nur einem Segment bekommt mit Stil Ellipse und „Ellipse um: Wert“ die Ellipse um ihren Segmentwert (er ist die Summe;
+  eine eigene Summenbeschriftung gibt es dort nicht). Mehrteilige Zeilen bleiben wie bisher.
 - **Namen ohne „IBCS“.** Formatbereich und Oberfläche nennen IBCS nicht mehr als Bezeichnung (alle vier Sprachen):
   Karte „IBCS-Titel“ heißt „ChartKitchen-Titel“ (Schalter „Titel anzeigen“), „IBCS-Farben“ heißt „Farben“, die
   Chart-Typen „Tabelle (IBCS)“ und „GuV-Statement (IBCS)“ heißen „Tabelle“ und „GuV-Statement“, „IBCS-Chart-Vorlage“
@@ -132,6 +141,8 @@
   Formate ohne Ziffernplatzhalter (auch Exponent ohne Vorzeichen wie `0.00E00`) behalten die Regel des Visuals; dort
   gilt weiter „Dezimalstellen“. Ausgeblendet wird „Dezimalstellen“ nur, wenn die Option an ist, die Anzeigeeinheit
   „Keine“ und das Format Stellen nennt. Brücken mit skalierenden Kommas runden summensicher mit den Stellen des Formats.
+  Das Dezimalzeichen zum Kürzen nachlaufender Nullen kommt aus dem Formatter selbst (bei Gebietsschemata wie en-DE druckt
+  er wie en-US).
   Grenze: Abschnitte mit verschiedenen Stellen (`#,0;(#,0.00)`) nehmen die Stellen des positiven Abschnitts. Bestehende Berichte zeichnen unverändert (Option aus); geändert haben sich nur Formate mit skalierenden
   Kommas (siehe oben), in den Stufen c1180 bis c1183, c1186, c1186k, c1187 und c1187t. Befund B2 der Testmatrix.
 - **Neue Einstellung „Doku-Knopf im Start-Hub“ (`emptyState.showDocsButton`).** Blendet den Knopf „📖 Doku öffnen“
