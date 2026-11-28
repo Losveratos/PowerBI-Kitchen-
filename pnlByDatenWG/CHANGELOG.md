@@ -11,8 +11,12 @@ unter dem ersten Jahr ragte aus der Karte. IBCS dient nur als Bezug.
   die Karten wachsen in der Breite, bis der Baum die Kachelbreite füllt, und in der Höhe bis zur
   Kachelhöhe (die Abstände wachsen mit); die Schrift wächst mit der kleineren der beiden Reserven,
   höchstens ×1,6. Werte und Perioden auf den Karten bleiben mindestens 10 px groß, der Rest der Karte
-  passt sich an. Die Vorlage 11A (Galerie, Report-Ansichten) schreibt `treeFill = true`;
-  `TEMPLATE_SWITCHES_1_10` in `hub.ts`. Die Kachel-Ansicht (Zoom auf eine Karte) bleibt, wie sie ist.
+  passt sich an, aber nur, wo das passt: würde ein Jahr gekürzt, eine Zahl breiter als ihr Platz oder
+  eine Zahl der Mini-Brücke aus der Karte laufen, zeichnet der Baum ohne Untergrenze (in schmalen
+  Kacheln wie 600 × 742 oder 640 × 360 die kompakten Karten wie ohne `treeFill`). Die Vorlage 11A
+  (Galerie, Report-Ansichten) schreibt `treeFill = true`; sie ist kein Mega-Template, eine eigene
+  Schalterliste braucht es nicht. Die Kachel-Ansicht (Zoom auf eine Karte) und das Hover-Panel zeichnen
+  ohne Untergrenze, auch nach einem gefüllten Baum.
   Mit `layout.maximize` und `treeFill` gilt `treeFill`. Gemessen (Stufe q2): Baum 1 534 statt 596 px
   breit, 549 statt 466 px hoch, Werte und Jahre 10 px.
 - **Notationskorrektur Zahl an der Plan-Kontur (ändert bestehende Bäume):** die Zahl einer Säule mit
@@ -35,9 +39,12 @@ unter dem ersten Jahr ragte aus der Karte. IBCS dient nur als Bezug.
   erste Δ%-Spalte (sonst die Pins), `all` jede Zahl der Zeile. Werttreiberbaum (neu, bis 1.9 wirkte die
   Hervorhebung dort nicht): `value` der zuletzt gedruckte Wert der Karte, `delta` das letzte gedruckte Δ
   (Δ-Säulen, Δ-Zeile der Mini-Brücke), `deltaPct` das Δ% im Kartenkopf (mit Status-Indikator), `auto` Δ,
-  sonst Δ%.
+  sonst Δ%. Der Ring misst nur die gedruckte Zahl (ohne Tooltip, ohne Einheit) und bleibt in seiner
+  Karte, auch auf kompakten Karten.
 - **Adressen in `columns.highlight`:** `Zeile@Periode[@Szenario]`, z. B. `ROI@2026` oder `ROI@2026@PL`
-  (Szenario AC, FC, PL oder PY), umkreist im Baum den Säulenwert dieser Periode. Ein Text, der eine Zeile
+  (Szenario AC, FC, PL oder PY), umkreist im Baum den gedruckten Säulenwert dieser Periode (steht eine
+  FC-Säule vor der PL-Kontur, ist die gedruckte Zahl die FC-Zahl: dann `@FC` oder ohne Szenario, `@PL`
+  trifft nichts). Ein Text, der eine Zeile
   exakt trifft, ist immer eine Zeile; unbekannte Adressen werden still übersprungen; mit Stil Band und in
   Tabellen gilt die Adresse für ihre Zeile. Blatt 11A: `highlight = ROI@2026`,
   `highlightStyle = ellipse`.
@@ -52,12 +59,16 @@ unter dem ersten Jahr ragte aus der Karte. IBCS dient nur als Bezug.
   SVG). Keine Marke für Pins (Δ%), KPI-Zeilen und den Baum. Domain wie gezeichnet in Dateneinheiten
   (Platz für Beschriftungen eingeschlossen), `data-px` = `data-len` / (`data-max` − `data-min`),
   `data-path` `combined` (eine Skala je Einheit über alle Blöcke) oder `reduced` (Δ mit Lupe, `data-zoom`
-  = Faktor). Das Bild bleibt gleich.
+  = Faktor). `data-fixed` = 1, wenn ein fester Wert den Maßstab der Einheit bestimmt (Wert-Kaskaden und
+  Δ-Spalten teilen ihn, dann alle Marken der Einheit) oder eine Ausreißerzone kappt. Das Bild bleibt
+  gleich.
 - **K2 `numbers.fixedMin`** (Text in Dateneinheiten wie `fixedMax`, k / m / b, nach `fixedMax`; `-500k`
   und `500k` bedeuten beide −500 000): Wert-Kaskaden der Mega-Tabelle, Wertbalken und Wasserfall der
   klassischen Ansichten reichen nach unten mindestens bis dorthin; kleinere Daten erweitern weiter.
   Δ-Achsen bleiben symmetrisch (kein `fixedVarMin`, wie ChartKitchen). „Skala fixiert“ nennt den Wert
-  (`UI_ScaleFixedMin`).
+  (`UI_ScaleFixedMin`). Wie `fixedMax` reserviert der Wert Platz für seine Zahl (links der Achse): knapp
+  unter null kostet er auch ohne negative Daten etwas Maßstab; ohne Wirkung bleibt er nur, wenn die Daten
+  schon weiter links reichen.
 - **K1 Datenrollen `scaleMax` und `scaleVarMax`** (Measure, numerisch, je max. 1, nach dem
   Berichtsmonat): gebunden mit einem Wert über 0 gewinnt der größte Wert der Abfrage vor `fixedMax` bzw.
   `fixedVarMax`, auch wenn er kleiner ist; leer oder ≤ 0 ohne Wirkung. Wie `reportMonth` nicht im
@@ -67,11 +78,21 @@ unter dem ersten Jahr ragte aus der Karte. IBCS dient nur als Bezug.
   aller 138 Bestands-Stufen gegen 1.9.0.0 (Marken herausgefiltert): abweichend nur t11c (ROI-Baum mit
   allen Perioden: die Diagrammfläche gibt Platz für die zweite Tag-Zeile ab), p24 (Tour-Mini Baum mit PL,
   Zahl über der Kontur) und p23 (Galerie: die Vorschau der Vorlage 11A zeigt die gefüllte Kachel).
-  Eine hervorgehobene Adresse mit „@“, die bis 1.9 nichts traf, hebt jetzt ihre Zeile hervor.
+  Eine hervorgehobene Adresse mit „@“, die bis 1.9 nichts traf, hebt jetzt ihre Zeile hervor. Ein Bericht
+  mit `columns.highlight` und Stil Ellipse oder Band und Ellipse (etwa 12G, 12H) zeichnet in der
+  Baum-Ansicht jetzt Ringe (`auto`: Δ, sonst Δ % im Kartenkopf); bis 1.9 wirkte die Hervorhebung im Baum
+  nicht. Mega-Tabelle mit `auto` unverändert.
 - **Tests:** `test/mega-shot.js` Stufen q1 bis q22 (11A ohne und mit `treeFill`, FC vor PL, Ellipse je
   Ziel in Baum und Mega-Tabelle, hoher Kontrast, K3 gegen die gezeichneten Balken und Kaskaden, K2, K1),
   `test/tree-interact.js` (`treeFill` bei 1 566 und 1 200 px, Mindestschrift, Kontur, Tags, Maximieren),
   `test/hub-test.js` (Rollen, Eigenschaften, Vorlage 11A), `test/ease-interact.js` (Rollenreihenfolge).
+  Nach dem Review: Stufen q23 bis q28 (kompakte Karten mit Ringen, 11A in 600 × 742, 640 × 360 und
+  800 × 742, ganzer P&L-Baum mit Mini-Brücken und `treeFill`, Berichtsmonat zusammen mit `scaleVarMax`)
+  mit Prüfung der Ringbreite gegen die Zahl (höchstens 8 px Rand je Seite, nur die eigene Zahl, in der
+  Karte), gekürzter Tags und überdeckter Zahlen, Kachel-Ansicht nach Baum gleich direkt geöffnet, Δ-Balken
+  der Balken-Ansicht gegen ihre Marke. `test/shot.js` (`test:render`): ein Label ab x = 0 darf den
+  Überhang seines ersten Glyphs haben (bis 1,5 px; „Jan“ der Sparkline in p6, „J“ in Segoe UI: −1,0 px,
+  seit jeher), alle anderen weiter 0,5 px; der ganzseitige Screenshot bekommt 120 s.
 
 ## 1.9.0.0 (2026-11-27): wählbarer Berichtsmonat
 
