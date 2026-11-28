@@ -93,7 +93,8 @@ const OP_APPEND = 1;
  *  requests no further segments (an SVG chart with 30k marks is not readable anyway) */
 const FETCH_MAX_ROWS = 30000;
 /** 1.60 (certification B4): categories one tile of a drawing mode draws at most (the rest
- *  becomes one "Other" category); the table keeps FETCH_MAX_ROWS. Measured: 30.000
+ *  becomes one "Other" category, on a time axis the last periods are kept without one);
+ *  the table keeps FETCH_MAX_ROWS. Measured: 30.000
  *  categories draw in 0,9 to 1,5 s with this cap instead of 6 to 10 s */
 const DRAW_CAT_CAP = 5000;
 /** SVG attributes that must not be negative (see el()) */
@@ -1732,7 +1733,7 @@ export class Visual implements IVisual {
     /** 1.52: px per value unit of the last drawn base panel (zoom scale note) */
     private lastScaleK: number | null = null;
     /** 1.60 (B4): the category cap of the drawing modes took effect (shown, largest tile total) */
-    private drawCap: { shown: number; total: number } | null = null;
+    private drawCap: { shown: number; total: number; time: boolean } | null = null;
     /** 1.60 (K3): value axes noted while drawing (written at the end of render()) */
     private scaleMarks: ScaleMark[] = [];
     /** 1.60 (K3): index of the small-multiples tile drawn now (null = single chart) */
@@ -2511,7 +2512,9 @@ export class Visual implements IVisual {
             lines.push(this.locStr("Load_HostCap", "Row limit reached — the host delivers no further segments, data incomplete"));
         }
         if (capOn && this.drawCap) {
-            lines.push(this.locStr("Load_DrawCap", "{0} of {1} categories drawn, the rest combined")
+            lines.push((this.drawCap.time
+                ? this.locStr("Load_DrawCapTime", "Last {0} of {1} periods drawn")
+                : this.locStr("Load_DrawCap", "{0} of {1} categories drawn, the rest combined"))
                 .replace("{0}", nf.format(this.drawCap.shown)).replace("{1}", nf.format(this.drawCap.total)));
         }
         const dk = this.uiDark;
@@ -7142,20 +7145,6 @@ export class Visual implements IVisual {
             const known = members.filter(m => this.lineR12Src.has(m.name)).map(m => this.lineR12Src.get(m.name) ?? null);
             if (known.length > 0) { this.lineR12Src.set(name, known.find(x => x != null) ?? null); }
         };
-        // 1.60 (certification B4): drawing modes keep at most DRAW_CAT_CAP categories per tile —
-        // the largest ones (by value, stacks by total) in data order plus one rest category;
-        // the table, the P&L statement, rowType structures and the scatter keep all rows
-        this.drawCap = null;
-        if (!isTable && !isPnl && !isScatter && !points.some(p => p.rowType != null)) {
-            for (const g of groups) {
-                const capped = this.capDrawCategories(g.pts, isStacked);
-                if (capped) {
-                    this.drawCap = { shown: DRAW_CAT_CAP, total: Math.max(this.drawCap?.total ?? 0, capped.total) };
-                    g.pts = capped.pts;
-                }
-            }
-            if (this.drawCap) { points = groups.flatMap(g => g.pts); }
-        }
         // the original groups before Top N (the reference tile and the Ø basis use all of them)
         let multOrig: { name: string | null; pts: DataPoint[] }[] | null = null;
         if (groups.length > 1 && groups[0].name != null && !isScatter) {
@@ -7351,6 +7340,17 @@ export class Visual implements IVisual {
         if (cumulativeOn) {
             for (const g of groups) { if (!g.preCum) { g.pts = cumOf(g.pts); } }
             applyAvgBasis();
+        }
+        // 1.60 (certification B4): drawing modes draw at most DRAW_CAT_CAP categories. It runs
+        // after everything that needs all rows (running totals, R12, Σ / Ø tiles and the
+        // Ø basis, exception filter, Top N), so those stay exact and a Top N or filter that
+        // already shortened the axis leaves nothing to cap. The table, the P&L statement,
+        // rowType structures and the scatter keep all rows
+        this.drawCap = null;
+        if (!isTable && !isPnl && !isScatter && !points.some(p => p.rowType != null)) {
+            // a time axis (the Smart-Start detection: Date values or mostly time labels; a
+            // running total implies one) keeps the LAST periods, without a rest row
+            this.drawCap = this.capDrawGroups(groups, this.smartStartCatIsTime || cumulativeOn);
         }
         // 1.49: the ⇅ chip is locked when impact order and data order coincide in
         // every tile — the click would change nothing either way
@@ -18358,10 +18358,12 @@ export class Visual implements IVisual {
         const cats: string[] = [];
         const series: string[] = [];
         const cell = new Map<string, DataPoint>();
+        // 1.60 (B4 review): sets for the membership test (thousands of categories)
+        const catSet = new Set<string>(), serSet = new Set<string>();
         for (const p of points) {
-            if (!cats.includes(p.cat)) { cats.push(p.cat); }
+            if (!catSet.has(p.cat)) { catSet.add(p.cat); cats.push(p.cat); }
             const s = p.stackSeries ?? "(leer)";
-            if (!series.includes(s)) { series.push(s); }
+            if (!serSet.has(s)) { serSet.add(s); series.push(s); }
             const key = `${p.cat}¦${s}`;
             if (!cell.has(key)) { cell.set(key, p); }
         }
@@ -24141,7 +24143,15 @@ export class Visual implements IVisual {
         const L = this.stackLayout(points);
         if (L.cats.length <= topN + 1) { return points; }
         const leaf = (c: string) => this.stackBlockLeaf(c, block);
-        const isRestCat = (c: string) => REST_ROW_RX.test(leaf(c).trim()) || points.some(p => p.cat === c && p.isRest);
+        // 1.60 (B4 review): maps instead of a scan per category (linear for large N)
+        const byCat = new Map<string, DataPoint[]>();
+        const restFlag = new Set<string>();
+        for (const p of points) {
+            const list = byCat.get(p.cat);
+            if (list) { list.push(p); } else { byCat.set(p.cat, [p]); }
+            if (p.isRest) { restFlag.add(p.cat); }
+        }
+        const isRestCat = (c: string) => REST_ROW_RX.test(leaf(c).trim()) || restFlag.has(c);
         const ranked = L.cats.map((c, i) => ({ c, t: L.pos[i] + L.neg[i], i }))
             .filter(x => !isRestCat(x.c))
             .sort((a, b) => (b.t - a.t) || (a.i - b.i));
@@ -24149,11 +24159,18 @@ export class Visual implements IVisual {
         const keepSet = new Set(keep);
         const tailN = L.cats.filter(c => !keepSet.has(c)).length;
         const label = `${this.locStr("Label_Rest", "Other")} (${tailN})`;
-        const head = keep.flatMap(c => points.filter(p => p.cat === c));
+        const head = keep.flatMap(c => byCat.get(c) ?? []);
         const group = points[0]?.group ?? null;
         const rest: DataPoint[] = [];
+        const tailBySeries = new Map<string, DataPoint[]>();
+        for (const p of points) {
+            if (keepSet.has(p.cat)) { continue; }
+            const sn = p.stackSeries ?? "(leer)";
+            const list = tailBySeries.get(sn);
+            if (list) { list.push(p); } else { tailBySeries.set(sn, [p]); }
+        }
         for (const sName of L.series) {
-            const cells = points.filter(p => !keepSet.has(p.cat) && (p.stackSeries ?? "(leer)") === sName);
+            const cells = tailBySeries.get(sName) ?? [];
             if (cells.length === 0) { continue; }
             const a = this.aggregateTail(cells, label, group);
             a.stackSeries = sName === "(leer)" ? null : sName;
@@ -24204,19 +24221,71 @@ export class Visual implements IVisual {
     }
 
     /**
-     * 1.60 (certification B4): more than DRAW_CAT_CAP categories in a tile of a drawing mode —
-     * the largest ones by the Top-N ranking (applyTopN, stacks applyTopNStacked) stay, IN DATA
-     * ORDER (a time axis keeps its order), the rest is one "Other (n)" category at the end.
-     * null = at most DRAW_CAT_CAP categories, nothing changes.
+     * 1.60 (certification B4): more than DRAW_CAT_CAP + 1 categories over the drawn tiles of a
+     * drawing mode. ONE choice for all tiles (Small Multiples show the same categories and the
+     * same rest row in every tile), linear in the number of points.
+     * - time axis: the last DRAW_CAT_CAP categories in axis (= data) order, nothing aggregated
+     * - otherwise: the categories ranked by Σ |value ?? PL ?? FC| over all their points and
+     *   tiles; the first DRAW_CAT_CAP stay with ALL their points, in data order. Always kept
+     *   (counted against the cap): rest rows already in the data (named rest, Top N, exception
+     *   filter) and categories with a comment, a name in chart.highlight or an ellipse address
+     *   on them. The others become one rest row "Rest (n)" at the end, one per series and
+     *   stock & flow kind, so lines and stacks keep their series.
+     * Returns what the load-state line says, null when nothing was capped.
      */
-    private capDrawCategories(pts: DataPoint[], stacked: boolean): { pts: DataPoint[]; total: number } | null {
-        const cats = new Map<string, number>();
-        for (const p of pts) { if (!cats.has(p.cat)) { cats.set(p.cat, cats.size); } }
-        if (cats.size <= DRAW_CAT_CAP) { return null; }
-        const top = stacked ? this.applyTopNStacked(pts, DRAW_CAT_CAP) : this.applyTopN(pts, DRAW_CAT_CAP);
-        const restKey = (p: DataPoint) => !cats.has(p.cat);
-        const head = top.filter(p => !restKey(p)).sort((a, b) => (cats.get(a.cat) as number) - (cats.get(b.cat) as number));
-        return { pts: [...head, ...top.filter(restKey)], total: cats.size };
+    private capDrawGroups(groups: { pts: DataPoint[]; name: string | null }[], time: boolean):
+        { shown: number; total: number; time: boolean } | null {
+        const order = new Map<string, number>();
+        for (const g of groups) { for (const p of g.pts) { if (!order.has(p.cat)) { order.set(p.cat, order.size); } } }
+        const total = order.size;
+        if (total <= DRAW_CAT_CAP + 1) { return null; }
+        if (time) {
+            const from = total - DRAW_CAT_CAP;
+            for (const g of groups) { g.pts = g.pts.filter(p => (order.get(p.cat) as number) >= from); }
+            return { shown: DRAW_CAT_CAP, total, time: true };
+        }
+        // categories that never fold: rest rows of the data and of earlier steps, comments,
+        // highlight names and ellipse addresses ("Dez@Software", "Nord|Jan" → Dez, Jan)
+        const tokens = new Set<string>();
+        for (const raw of String(this.formattingSettings.chartCard.highlight.value || "").split(",")) {
+            const t = raw.trim().toLowerCase();
+            if (!t) { continue; }
+            const tile = t.split("|").pop() as string;
+            [t, t.split("@")[0], tile, tile.split("@")[0]].forEach(x => tokens.add(x.trim()));
+        }
+        const keep = new Set<string>();
+        const score = new Map<string, number>();
+        for (const g of groups) {
+            for (const p of g.pts) {
+                if (isRestRow(p) || p.comment != null || tokens.has(p.cat.trim().toLowerCase())) { keep.add(p.cat); }
+                score.set(p.cat, (score.get(p.cat) ?? 0) + Math.abs(p.value ?? p.pl ?? p.fc ?? 0));
+            }
+        }
+        const ranked = [...order.keys()].filter(c => !keep.has(c))
+            .sort((a, b) => ((score.get(b) as number) - (score.get(a) as number)) || ((order.get(a) as number) - (order.get(b) as number)));
+        for (const c of ranked) { if (keep.size >= DRAW_CAT_CAP) { break; } keep.add(c); }
+        const tailN = total - keep.size;
+        if (tailN <= 0) { return null; }
+        const label = `${this.locStr("Label_Rest", "Other")} (${tailN})`;
+        for (const g of groups) {
+            const head: DataPoint[] = [];
+            const tails = new Map<string, DataPoint[]>();
+            for (const p of g.pts) {
+                if (keep.has(p.cat)) { head.push(p); continue; }
+                const k = `${p.stackSeries ?? ""}\u0001${p.sfKind ?? ""}`;
+                const list = tails.get(k);
+                if (list) { list.push(p); } else { tails.set(k, [p]); }
+            }
+            const rest: DataPoint[] = [];
+            tails.forEach(list => {
+                const a = this.aggregateTail(list, label, g.pts[0]?.group ?? null);
+                a.stackSeries = list[0].stackSeries ?? null;
+                if (list[0].sfKind != null) { a.sfKind = list[0].sfKind; }
+                rest.push(a);
+            });
+            g.pts = [...head, ...rest];
+        }
+        return { shown: keep.size, total, time: false };
     }
 
     /** keeps the N largest categories (by base value) and aggregates the tail into one "Rest" row */

@@ -237,17 +237,26 @@ c971L, c974, c987c, c1134, c1134b, c1134c, c1151 (27 Stufen). Neue Vorlagen-Schl
 SVG-Größen, `pctFmtCache` (Intl.NumberFormat je Gebietsschema und Dezimalen). Keine Bühne des Harness ändert sich.
 
 *B4 · Kategorien-Deckel der zeichnenden Modi.* Keine Property. `DRAW_CAT_CAP = 5000` (neben `FETCH_MAX_ROWS = 30000`).
-In `renderDeck` vor „the original groups before Top N“: je Gruppe (Kachel) `capDrawCategories(pts, isStacked)`, wenn
-mehr als 5.000 verschiedene Kategorien da sind: `applyTopN` bzw. `applyTopNStacked` mit 5.000, der Kopf zurück in die
-Reihenfolge der Daten (Zeitachsen bleiben geordnet), die Rest-Kategorie (`Label_Rest` „Rest (n)“) am Ende. Nicht für
-Tabelle, GuV, Scatter und Daten mit Zeilentyp. `this.drawCap = { shown, total }` (in `render()` zurückgesetzt) speist
-`drawLoadState`: Zeile `Load_DrawCap` („{0} von {1} Kategorien gezeichnet, Rest zusammengefasst“), über einer
-Lade-/Obergrenzen-Zeile, falls beide gelten (gleiche Farbe, Abstand 3 px); in jeder Ansicht. Dazu im `buildFormatter`
-ein Merkspeicher für Beschriftungen, die auf null runden (`zeroKey`: Genauigkeit, Vorzeichen, `plain`/`zeroAt`; nicht
-bei `%`, `‰`, Exponent): neben einem Rest mit sehr großem Wert runden fast alle Beschriftungen auf null. Messung wie
-`belege\03-performance.md` (Nachladen bis 30.000, „bis Frame“): Säulen 1,56 s, Balken 1,00 s, Linie 0,79 s,
-KPI-Karten 0,84 s, Tabelle 0,56 s (vorher 8,5 bis 10,1 s). Gewollt geändert: c211 (30.000 Zeilen, jetzt 5.000 +
-Rest und zwei Hinweiszeilen). Tests c1220 bis c1220s. 1063 resjson-Keys je Sprache.
+`capDrawGroups(groups, time)` läuft in `renderDeck` direkt nach dem Block „cumulative (YTD) view“, also nach Kumulation,
+R12/Periodenspalten, Σ-/Ø-/Rest-Kacheln, Ø-Basis (`applyAvgBasis`), Ausnahmefilter und Top N; nicht für Tabelle, GuV,
+Scatter und Daten mit Zeilentyp. Erst ab `DRAW_CAT_CAP + 1` = 5.001 verschiedenen Kategorien über alle Kacheln wird
+gedeckelt (5.001 bleiben, kein „Rest (1)“). Eine gemeinsame Auswahl für alle Kacheln:
+- Zeitachse (`smartStartCatIsTime` aus `parseData`: Kategorie mit `Date`-Werten oder `looksLikeTime` für die Mehrheit
+  der Beschriftungen; zusätzlich jede kumulierte Sicht): die letzten 5.000 Kategorien in Achsen- bzw. Datenreihenfolge,
+  ohne Rest. Hinweis `Load_DrawCapTime` („Letzte {0} von {1} Perioden gezeichnet“).
+- sonst: Rang je Kategorie = Σ |`value ?? pl ?? fc`| über alle Punkte und Kacheln, Gleichstand nach Datenreihenfolge.
+  Fest im Kopf (zählen mit): `isRestRow` (benannte Rest-Zeilen, Top-N-Rest, Sammelzeile des Ausnahmefilters),
+  Kategorien mit Kommentar und Kategorien, deren Name in `chart.highlight` steht (auch `Kat@Serie` und `Kachel|Kat`).
+  Kopf-Kategorien behalten alle Punkte in Datenreihenfolge; der Rest wird je `stackSeries` und `sfKind` mit
+  `aggregateTail` zu „Rest (n)“ am Ende (n = Zahl der Kategorien). Hinweis `Load_DrawCap`.
+`this.drawCap = { shown, total, time }` nur, wenn wirklich gedeckelt wurde; `drawLoadState` setzt die Zeile über eine
+Lade-/Obergrenzen-Zeile (gleiche Farbe, Abstand 3 px), in jeder Ansicht. `applyTopNStacked` und `stackLayout` nutzen
+Maps/Sets (vorher quadratisch: Stapel 10.000 × 3 brauchte 23 s), Ausgabe unverändert. Dazu im `buildFormatter` ein
+Merkspeicher für Beschriftungen, die auf null runden (`zeroKey`). Messung wie `belege\03-performance.md` (Nachladen bis
+30.000, „bis Frame“): Säulen etwa 1,2 s (erster Lauf einer Sitzung bis 3,9 s), Balken 1,2 bis 1,6 s, Linie 1,2 bis 1,5 s, KPI-Karten 1,1 bis 1,8 s, Tabelle 0,8 s; Stapel 10.000 × 3 und 15.000 × 2 (800 × 400, ein update) 1,9 bis 2,5 s statt 23 bis 34 s. Gewollt geändert: c211 (30.000 Zeilen, 5.000 + Rest und zwei Hinweiszeilen). Tests c1220
+bis c1220s, c1223 bis c1223m (Zeitachse, Small Multiples), c1224 (Stapel 10.000 × 3 mit Zeitgrenze), c1225 (Serien),
+c1226 (YTD), c1227 (Top N), c1228 (Σ-Kachel), c1229 (Betrag, feste Kategorien), c1230 (5.001). 1063 resjson-Keys je
+Sprache, mit `Load_DrawCapTime` 1066.
 
 *Namen ohne „IBCS“.* Nur Texte: Anzeigenamen (`Card_IbcsTitle` „ChartKitchen-Titel“, `Card_Colors` „Farben“,
 `Title_Show`, `Enum_Orientation_Table`/`_Pnl`, `Chart_Template` „Chart-Vorlage“), Oberfläche (`Hub_*`, `Tour_1_B`,

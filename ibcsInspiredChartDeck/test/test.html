@@ -12967,5 +12967,148 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
 }
 // ---- CK160-DOCS-END
 </script>
+<script>
+// ---- CK160-B4T · time axis: the last 5.000 periods in axis order, no rest row
+{
+  const day0 = Date.UTC(2005, 0, 1);
+  const days = n => Array.from({ length: n }, (_, i) => new Date(day0 + i * 864e5).toISOString().slice(0, 10));
+  const tVal = i => 100 + (i * 7919) % 997;
+  const tDv = (n, mode, mult) => {
+    const c = days(n), C = mult ? [...c, ...c] : c, M = mult ? [...c.map(() => "Nord"), ...c.map(() => "Süd")] : null;
+    return dataView(C, [col("actual", C.map((_, i) => tVal(i))), col("previousYear", C.map((_, i) => tVal(i) - 5))],
+      { labels: { show: false }, chart: { orientation: mode } }, M);
+  };
+  const optNames = id => [...document.querySelectorAll(`#${id} [role="option"]`)].map(g => (g.getAttribute("aria-label") || "").split(",")[0]);
+  const loadTexts = id => [...document.querySelectorAll(`#${id} [data-icd="load-state"] text`)].map(t => t.textContent);
+  const last = (n, k) => days(n).slice(n - k);
+  addStage("c1223", "CK160 · B4 Zeitachse · Linie 6.000 Tage → die letzten 5.000 in Achsenreihenfolge, ohne Rest", 420, 240);
+  addStage("c1223c", "CK160 · B4 Zeitachse · Säulen 6.000 Tage → die letzten 5.000, ohne Rest", 420, 240);
+  addStage("c1223e", "CK160 · B4 Zeitachse · genau 5.000 Tage → kein Deckel, kein Hinweis", 420, 240);
+  addStage("c1223m", "CK160 · B4 Zeitachse · Small Multiples 2 × 5.200 Tage → je Kachel die letzten 5.000", 840, 300);
+  {
+    const want = last(6000, 5000).join("|");
+    for (const [id, mode] of [["c1223", "line"], ["c1223c", "columns"]]) {
+      runCap(id, tDv(6000, mode), 420, 240);
+      const nm = optNames(id), lt = loadTexts(id);
+      check(nm.join("|") === want && !nm.some(c => /(d+)$/.test(c)) && lt.length === 1 && /5.000/.test(lt[0]) && /6.000/.test(lt[0]),
+        `${id}: ${nm.length} Perioden ${nm[0]} bis ${nm[nm.length - 1]}, Hinweis „${lt[0]}“`);
+    }
+    runCap("c1223e", tDv(5000, "columns"), 420, 240);
+    const ne = optNames("c1223e");
+    check(ne.length === 5000 && ne[0] === "2005-01-01" && loadTexts("c1223e").length === 0, "c1223e: 5.000 Perioden ohne Deckel und ohne Hinweis");
+    runCap("c1223m", tDv(5200, "columns", true), 840, 300);
+    const nm = optNames("c1223m"), w5 = last(5200, 5000).join("|"), lm = loadTexts("c1223m");
+    check(nm.length === 10000 && nm.slice(0, 5000).join("|") === w5 && nm.slice(5000).join("|") === w5 && lm.length === 1 && /5.200/.test(lm[0]),
+      `c1223m: ${nm.length} Perioden in 2 Kacheln, Hinweis „${lm[0]}“`);
+  }
+}
+// ---- CK160-B4T-END
+</script>
+<script>
+// ---- CK160-B4R · cap after the review: per category, after totals / Top N / Σ tiles, linear
+{
+  // records the tiles as capDrawGroups leaves them
+  const capSpy = (fn) => {
+    const P = Visual.prototype, o = P.capDrawGroups; let rec = null;
+    P.capDrawGroups = function (groups, time) {
+      const r = o.call(this, groups, time);
+      rec = { res: r, time, tiles: groups.map(g => ({ name: g.name, pts: g.pts.slice() })) };
+      return r;
+    };
+    try { fn(); } finally { P.capDrawGroups = o; }
+    return rec;
+  };
+  const K = n => Array.from({ length: n }, (_, i) => "K" + String(i + 1).padStart(5, "0"));
+  const rv = i => 100 + (i * 7919) % 997;
+  const cats = pts => [...new Set(pts.map(p => p.cat))];
+  const rests = pts => pts.filter(p => p.isRest && /\(\d+\)$/.test(p.cat));
+  const loadTexts = id => [...document.querySelectorAll(`#${id} [data-icd="load-state"] text`)].map(t => t.textContent);
+  const serDv = (C, S, V, objs, extraCols) => ({ metadata: { columns: [], objects: objs },
+    categorical: { categories: [{ source: { displayName: "Kategorie", roles: { category: true } }, values: C },
+      { source: { displayName: "Serie", roles: { series: true } }, values: S }], values: [col("actual", V, "#,0")].concat(extraCols || []) } });
+
+  // c1224: stacked columns 10.000 × 3 — linear cap (review: 23 s before), rest per series
+  addStage("c1224", "CK160 · B4R · Stapelsäulen 10.000 × 3 → 5.000 + Rest je Serie, Zeitgrenze", 800, 400);
+  {
+    const k = K(10000), C = [], S = [], V = [];
+    k.forEach((c, i) => ["S1", "S2", "S3"].forEach((s, si) => { C.push(c); S.push(s); V.push(rv(i) + si); }));
+    let ms = 0;
+    const r = capSpy(() => { const t0 = performance.now(); runCap("c1224", serDv(C, S, V, { labels: { show: false }, chart: { orientation: "columns" } }), 800, 400); ms = performance.now() - t0; });
+    const t = r.tiles[0], rs = rests(t.pts);
+    check(cats(t.pts).length === 5001 && rs.length === 3 && rs.every(p => p.cat === "Rest (5000)" || p.cat === "Other (5000)")
+      && new Set(rs.map(p => p.stackSeries)).size === 3 && ms < 8000 && loadTexts("c1224").length === 1,
+      `c1224: ${cats(t.pts).length} Kategorien, Rest je Serie ${rs.map(p => p.stackSeries).join("/")}, ${Math.round(ms)} ms`);
+  }
+  // c1225: line series 3 × 6.000 (not a time axis) — every series keeps its 5.000 + own rest
+  addStage("c1225", "CK160 · B4R · Serienlinien 3 × 6.000 → alle drei Serien, je eigener Rest", 600, 300);
+  {
+    const k = K(6000), C = [], S = [], V = [];
+    k.forEach((c, i) => ["S1", "S2", "S3"].forEach((s, si) => { C.push(c); S.push(s); V.push(100 + si * 100 + (i % 50)); }));
+    const r = capSpy(() => runCap("c1225", serDv(C, S, V, { labels: { show: false }, chart: { orientation: "line", lineSeries: true } }), 600, 300));
+    const t = r.tiles[0], per = ["S1", "S2", "S3"].map(s => t.pts.filter(p => p.stackSeries === s));
+    check(!r.time && per.every(x => x.length === 5001 && rests(x).length === 1) && /6\.000/.test(loadTexts("c1225")[0] || ""),
+      `c1225: Punkte je Serie ${per.map(x => x.length).join("/")}, Hinweis „${loadTexts("c1225")[0]}“`);
+  }
+  // c1226: running total (YTD) over 6.000 periods — capped AFTER the totals: the last period
+  // carries all 6.000 periods; a running total counts as a time axis (no rest)
+  addStage("c1226", "CK160 · B4R · Linie kumuliert, 6.000 Perioden → letzte 5.000, Summe enthält alle Perioden", 600, 300);
+  {
+    const k = Array.from({ length: 6000 }, (_, i) => "T" + String(i).padStart(5, "0"));
+    const r = capSpy(() => runCap("c1226", dataView(k, [col("actual", k.map((_, i) => i < 1000 ? 0.5 : 1)), col("previousYear", k.map(() => 1))],
+      { labels: { show: false }, chart: { orientation: "line", cumulative: true } }), 600, 300));
+    const pts = r.tiles[0].pts, lastP = pts[pts.length - 1];
+    check(r.time && pts.length === 5000 && pts[0].cat === "T01000" && lastP.cat === "T05999" && lastP.value === 5500 && rests(pts).length === 0,
+      `c1226: ${pts.length} Perioden ${pts[0].cat} bis ${lastP.cat}, letzter Wert ${lastP.value} (Soll 5500)`);
+  }
+  // c1227: Top N 10 on 6.000 bars — Top N first, nothing left to cap, rest counts all 5.990
+  addStage("c1227", "CK160 · B4R · Balken 6.000 mit Top N 10 → „Rest (5990)“, kein Deckel-Hinweis", 600, 300);
+  {
+    const k = K(6000);
+    const r = capSpy(() => runCap("c1227", dataView(k, [col("actual", k.map((_, i) => rv(i)))], { chart: { orientation: "bars", topN: 10 } }), 600, 300));
+    const pts = r.tiles[0].pts;
+    check(r.res === null && pts.length === 11 && /\(5990\)$/.test(pts[10].cat) && loadTexts("c1227").length === 0,
+      `c1227: ${pts.length} Zeilen, ${pts[10].cat}, Hinweis ${loadTexts("c1227").length}`);
+  }
+  // c1228: Small Multiples 2 × 6.000 with Σ tile — Σ from the uncapped tiles, one choice for all
+  addStage("c1228", "CK160 · B4R · Small Multiples 2 × 6.000 + Σ-Kachel → Σ je Kategorie aus allen Daten, gleicher Rest", 900, 360);
+  {
+    const k = K(6000), C = [...k, ...k], M = [...k.map(() => "A"), ...k.map(() => "B")];
+    const V = [...k.map((_, i) => i + 1), ...k.map((_, i) => 6000 - i)];
+    const r = capSpy(() => runCap("c1228", dataView(C, [col("actual", V)], { labels: { show: false }, chart: { orientation: "bars", multiplesTotal: true } }, M), 900, 360));
+    const tot = r.tiles.find(t => /Σ|Total|Gesamt/.test(t.name || "")), a = r.tiles.find(t => t.name === "A");
+    const k1 = tot && tot.pts.find(p => p.cat === "K00001");
+    const restNames = r.tiles.map(t => rests(t.pts).map(p => p.cat).join("|"));
+    check(!!tot && !!k1 && k1.value === 6001 && new Set(restNames).size === 1 && /\(1000\)$/.test(restNames[0])
+      && r.tiles.every(t => cats(t.pts).length === 5001) && !!a,
+      `c1228: Σ K00001 = ${k1 && k1.value} (Soll 6001), Rest je Kachel ${restNames.join(" / ")}`);
+  }
+  // c1229: ranking by magnitude; named rest row of the data, comment and highlight always stay
+  addStage("c1229", "CK160 · B4R · Betrag: große Verluste bleiben, „Sonstige“, Kommentar und Hervorhebung bleiben", 600, 300);
+  {
+    const k = ["Sonstige", ...K(6000)];
+    const ac = k.map((c, i) => c === "Sonstige" ? 999999 : i <= 1000 ? -1000000 - i : i);
+    const cm = k.map(c => c === "K01003" ? "Wichtig" : null);
+    const r = capSpy(() => runCap("c1229", dataView(k, [col("actual", ac), col("comments", cm)],
+      { labels: { show: false }, chart: { orientation: "bars", highlight: "K01002" } }), 600, 300));
+    const cs = new Set(cats(r.tiles[0].pts));
+    const lossesKept = k.slice(1, 1001).every(c => cs.has(c));
+    check(lossesKept && cs.has("Sonstige") && cs.has("K01003") && cs.has("K01002") && cs.size === 5001,
+      `c1229: Verluste ${lossesKept}, Sonstige ${cs.has("Sonstige")}, Kommentar ${cs.has("K01003")}, Hervorhebung ${cs.has("K01002")}, ${cs.size} Kategorien`);
+  }
+  // c1230: exactly 5.001 categories (plain and stacked) — no cap, no hint
+  addStage("c1230", "CK160 · B4R · genau 5.001 Kategorien → kein Deckel, kein Hinweis", 600, 300);
+  addStage("c1230s", "CK160 · B4R · Stapel 5.001 × 2 → kein Deckel, kein Hinweis", 600, 300);
+  {
+    const k = K(5001);
+    const r1 = capSpy(() => runCap("c1230", dataView(k, [col("actual", k.map((_, i) => rv(i)))], { labels: { show: false }, chart: { orientation: "columns" } }), 600, 300));
+    const C = [], S = [], V = [];
+    k.forEach((c, i) => ["S1", "S2"].forEach(s => { C.push(c); S.push(s); V.push(rv(i)); }));
+    const r2 = capSpy(() => runCap("c1230s", serDv(C, S, V, { labels: { show: false }, chart: { orientation: "columns" } }), 600, 300));
+    check(r1.res === null && r2.res === null && loadTexts("c1230").length === 0 && loadTexts("c1230s").length === 0
+      && cats(r1.tiles[0].pts).length === 5001 && cats(r2.tiles[0].pts).length === 5001, "c1230: 5.001 Kategorien ohne Deckel und ohne Hinweis");
+  }
+}
+// ---- CK160-B4R-END
+</script>
 </body>
 </html>

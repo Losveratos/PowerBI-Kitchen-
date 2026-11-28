@@ -699,6 +699,7 @@
   "Load_Progress": "⏳ {0} Zeilen geladen … weitere werden nachgeladen",
   "Load_SelfCap": "{0} Zeilen geladen — Obergrenze des Visuals, weitere Zeilen werden nicht nachgeladen",
   "Load_DrawCap": "{0} von {1} Kategorien gezeichnet, Rest zusammengefasst",
+  "Load_DrawCapTime": "Letzte {0} von {1} Perioden gezeichnet",
   "Load_HostCap": "Zeilenlimit erreicht — der Host liefert keine weiteren Segmente, Daten unvollständig",
   "Enum_EmptyMode_Hub": "Start-Hub (Loslegen, Tour, Vorlagen, Demo, Felder)",
   "Es_Hub": "☰ Start-Hub",
