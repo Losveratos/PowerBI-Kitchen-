@@ -14,7 +14,7 @@ in **einem** Visual löst:
 > DAX-Fallen, komplette Property-Referenz fürs PBIR-Authoring (inkl.
 > persistierter Zustände), Modus-Matrix und bekannte Stolperfallen.
 
-## Stand 1.59.0.0 (27.11.2026)
+## Stand 1.60.0.0 (28.11.2026)
 
 - **25 Vorlagen C01 bis C25** (ohne C11) im Start-Hub, nach Zweck gruppiert. Damit lassen sich alle 62
   Referenzblätter der IBCS-Vorlagen nachbauen; Abweichungen vom Blatt stehen in der Doku.
@@ -34,9 +34,16 @@ in **einem** Visual löst:
 - **Neu in 1.59** (Ellipse an Einzelelementen): „Ellipse um“ (`chart.highlightTarget`: alle Zahlen, Wert, Δ oder
   Δ %) und Adressen in „Kategorien hervorheben“: `Dez@Software` (Stapelsegment), `Süd|Jun` (eine Kachel), `Σ`
   (Jahressäule, Σ-Zeile, Netto der Brücke), `Strahl:0,70` (Quotenstrahl). C14 bis C16 umkreisen ΔPL, ΔPL % bzw. AC.
-- **21 Feldrollen**, 14 Chart-Modi, vier Sprachen (de · en · es · ja).
+- **Neu in 1.60** (Welle 3): gemeinsamer Maßstab über Seiten mit `scale.fixedMin` und den Rollen „Skalen-Maximum“
+  und „Abweichungs-Skalen-Maximum“ (Measure), Skalen-Marken `data-icd="scale"` für Werkzeuge, skalierende Kommas im
+  Formatstring (`#,##0.0,` zeigt 81,5), „Dezimalen: wie Format“ (`labels.decimalsFromFormat`), höchstens 5.000
+  Kategorien je Zeichnung (Datumsachse: letzte 5.000 Perioden, sonst Top 5.000 plus Rest), dichte Achsen ausgedünnt
+  statt gekürzt, Small Multiples mit gemeinsamen Achsen, Stapel mit Pfeil und Anteil, Titel-Zeile „wer“, abschaltbarer
+  Doku-Knopf und Anzeigenamen ohne „IBCS“ (ChartKitchen-Titel, Farben, Szenario-Notation). Ändert das Bild einzelner
+  bestehender Berichte (Kommas, Endspalte, kursive Rest-Zahlen, Achsen; siehe CHANGELOG).
+- **23 Feldrollen**, 14 Chart-Modi, vier Sprachen (de · en · es · ja).
 - Vollständige Liste: [CHANGELOG.md](CHANGELOG.md), Property-Namen: [AGENT-GUIDE.md](AGENT-GUIDE.md)
-  („Neu in 1.56“ bis „Neu in 1.59“), Bedienung: [Doku](../chartkitchen-doku.html).
+  („Neu in 1.56“ bis „Neu in 1.60“), Bedienung: [Doku](../chartkitchen-doku.html).
 
 ## Features
 

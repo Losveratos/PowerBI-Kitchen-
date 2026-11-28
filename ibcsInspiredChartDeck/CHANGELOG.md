@@ -1,6 +1,6 @@
 # Changelog · ChartKitchen byDatenWG
 
-## 1.60.0.0 (Entwurf)
+## 1.60.0.0 (2026-11-28, Welle 3 aus dem Template-Prüfstand: Skalen, Formate, Small Multiples, Stapel, Deckel 5.000)
 
 - **Skalenwerte am DOM (K3).** Jede gezeichnete Wertachse trägt ein unsichtbares, leeres Element
   `<g data-icd="scale">` mit Domain, Länge, Nulllage, px je Einheit, Pfad und Kachel (Namen wie im P&L-Visual). Werkzeuge
