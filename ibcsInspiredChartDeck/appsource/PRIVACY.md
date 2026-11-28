@@ -1,6 +1,6 @@
 # Privacy Policy — ChartKitchen byDatenWG
 
-_Last updated: 2026-07-13_
+_Last updated: 2026-11-28_
 
 ChartKitchen byDatenWG is a Power BI custom visual. It processes the data you
 bind to it **only inside the Power BI visual sandbox**, on your own machine or
@@ -22,4 +22,4 @@ tenant. The authors have no access to it.
 The visual is provided free of charge under the Apache License 2.0, without
 warranty of any kind.
 
-**Contact:** https://github.com/Losveratos/DevCustomVizPowerBI/issues
+**Contact:** https://github.com/Losveratos/PowerBI-Kitchen-/issues
