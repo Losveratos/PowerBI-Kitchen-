@@ -13449,5 +13449,21 @@ setTimeout(() => {
 }
 // ---- CK160-N8-END
 </script>
+<script>
+// ---- CK160-AXIS · dense category axis: every n-th label in full length, cap hint below the axis
+{
+  const lab = id => [...document.querySelectorAll(`#${id} svg text`)].filter(t => /^[0-9]{4}-[0-9]{2}-[0-9]{2}$|^[0-9]$/.test(t.textContent));
+  const res = ["c1223c", "c1223", "c1241"].map(id => {
+    const ts = lab(id), bb = ts.map(t => t.getBBox()).sort((a, b) => a.x - b.x);
+    const full = ts.length >= 3 && ts.every(t => t.textContent.length === 10);
+    const noOverlap = bb.every((b, i) => i === 0 || bb[i - 1].x + bb[i - 1].width <= b.x + 0.5 || Math.abs(bb[i - 1].y - b.y) > 20);
+    const hint = document.querySelector(`#${id} [data-icd="load-state"] rect`);
+    const below = !!hint && ts.every(t => { const b = t.getBBox(); return b.y + b.height <= +hint.getAttribute("y") + 0.5; });
+    return [id, full, noOverlap, below, ts.length];
+  });
+  check(res.every(r => r[1] && r[2] && r[3]), `Achse: ${res.map(r => r.join(" ")).join(" · ")}`);
+}
+// ---- CK160-AXIS-END
+</script>
 </body>
 </html>
