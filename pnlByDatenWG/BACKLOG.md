@@ -74,3 +74,7 @@ Produktverantwortlichen (29.10.2026): Farbsemantik des Sankey bleibt vorerst, wi
   Sparkline und wartet auf eine Runde mit Notationskorrekturen.
 - **Mindestschrift im Baum:** die Prüfung, ob 10 px passen, ist eine Schätzung (0,56 × Schriftgröße je
   Zeichen); eine Messung am eingehängten SVG wäre genauer.
+- **Ring in engen Karten:** In der kompakten 11A-Karte (600 × 742) streift der Ring um 19,2 die
+  Nachbarzahlen, der Ring um Δ % im Kartenkopf berührt die Einheit „EUR“ (Fable-Nachprüfung und
+  Prüfstand 1.10, beide niedrig). Die Grenze der Mindestschrift liegt bei 11A bei etwa 900 px, die
+  Schätzung 0,56 × Schrift ist eher vorsichtig; zwischen etwa 820 und 950 px hätten 10 px gepasst.

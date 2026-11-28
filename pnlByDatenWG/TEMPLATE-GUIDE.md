@@ -217,7 +217,7 @@ umkreist die Zahl der Botschaft (19,2 bei 2026 PL in der ROI-Karte). Rezept:
    Baum, `treeCard = months`, `treeStatus = false`, `treeLevel = 0`, `treeAllLabels = true` und seit
    1.10 **`treeFill = true`** (Spalten & Mega-Table → Werttreiberbaum → **Karten füllen die Kachel**).
    Die Karten wachsen dann in Breite und Höhe bis zum Kachelrand, Werte und Jahre bleiben mindestens
-   10 px groß, wo das passt. In schmalen Kacheln (unter etwa 800 px Breite) fällt die Untergrenze weg,
+   10 px groß, wo das passt. In schmalen Kacheln (bei der 11A-Demo unter etwa 900 px Breite) fällt die Untergrenze weg,
    damit kein Jahr gekürzt und keine Zahl verdeckt wird; dort bleiben die Karten kompakt. Ein Bericht, in dem 11A vor 1.10 angewendet wurde, bleibt kompakt, bis die Vorlage
    neu angeklickt oder der Schalter gesetzt wird.
 2. **Zeilen hervorheben** (Gruppe Tabelle) = `ROI@2026`, **Art der Hervorhebung** = Ellipse. Die
