@@ -13,7 +13,9 @@ im Abschnitt „Settings-Referenz“ nie von Hand ändern, sondern `settings.ts`
 Stand: **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
 Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
 
-**Neu in 1.60 (Entwurf, Welle 3 Teil 2, Stand 27.11.2026; Versionsnummer noch 1.59.0.0):**
+**Neu in 1.60 (Entwurf, Welle 3 Teil 2, Stand 28.11.2026; Versionsnummer noch 1.59.0.0):** K3, skalierende Kommas,
+K2, K1, Linien (3a bis 3c), KPI (4a, 4b), K4, Small Multiples (1a bis 1e), Stapel (2a bis 2d); Abschnitte unten in
+dieser Reihenfolge.
 
 *K3 · Skalenwerte am DOM.* Keine Property. Je gezeichneter Wertachse bzw. Panel ein leeres `<g data-icd="scale">`
 als letztes Kind der SVG-Wurzel, geschrieben am Ende von `render()` (Wrapper um `renderDeck()`), also vor
@@ -206,6 +208,28 @@ ergänzt). 1048 resjson-Keys je Sprache.
 Die neuen Vorlagen-Schlüssel stehen in `TPL_LATER_KEYS`. **Gewollt geänderte Bestands-Stufe:** c930 (Vorlage C24 wird
 in der Stufe frisch angewendet und setzt jetzt `scatterTotalLayer=front` und `multiplesSharedAxes=rowcol`; die Prüfung
 erwartet die Gesamtblase jetzt vorn). Tests c1206 bis c1210.
+
+*Stapel 2a bis 2d.*
+- **2a `chart.stackHighlightMarks`** (`auto` | `arrow` | `arrowShare` | `none`, Gruppe „Darstellung“ nach
+  `stackBlockShare`, sichtbar bei Balken mit Serie; Vorlage C02 `arrowShare`): `auto` = bis 1.59 (Pfeil `stack-hl-arrow`
+  nur mit Blöcken und Stil Ellipse, Zeilenanteil `stack-row-share` nur mit Blockanteil). `arrow`/`arrowShare` zeichnen den
+  Pfeil an hervorgehobenen Zeilen auch ohne Blöcke und in jedem Hervorhebungsstil; `arrowShare` zusätzlich den Anteil der
+  Zeile an der Gesamtsumme (`rowSharesSane`: alle Zeilensummen ≥ 0, Summe > 0). `none`: weder Pfeil noch Zeilenanteil
+  (Blockanteile bleiben).
+- **2b Pfeil am Segment** (keine Property): ist eine Zeile nicht als Ganzes hervorgehoben, aber eine gültige
+  Segment-Adresse `Kategorie@Serie` (1.59) trifft sie, und Pfeile sind an (siehe 2a), zeigt der Pfeil auf das Ende
+  dieses Segments (`segTop`), `data-series` am Pfeil; ohne Zeilenanteil.
+- **2c `chart.restRowSort`** (`end` | `rank`, sichtbar mit Serie; Vorlage C02 `rank`): `sortStackCats(…, restRank)`
+  sortiert benannte Rest-Zeilen (`REST_ROW_RX`, auch die letzte Ebene im Block) auf ihren Rang; die aus Top N gebildete
+  Rest-Zeile (`isRest`) bleibt unten. Nur Stapel.
+- **2d `labels.restItalic`** (`all` | `name`, **Standard `all`**, Karte „Datenbeschriftungen“ nach `roundedZero`; C02 und
+  C25 setzen `all` ausdrücklich): Notationskorrektur, in Stapelsäulen und -balken stehen bei Rest-Zeilen (`restRow(i)`)
+  jetzt auch Segmentwerte, Zeilensumme und die Zahl im Summen-Panel kursiv (der Marimekko hatte das schon; Kommentar-
+  Nummern bleiben aufrecht). `name` = wie 1.59. Andere Modi (Balken mit Top N, Tabelle) unverändert.
+**Gewollt geänderte Bestands-Stufen (nur `font-style="italic"` an Zahlen der Rest-Zeile, per Token-Vergleich geprüft):**
+c283, c286, c287, c288, c300, c835, c836, c837, c840, c843, c844, c846, c848, c852, c853, c960, c960L, c970, c970L, c971,
+c971L, c974, c987c, c1134, c1134b, c1134c, c1151 (27 Stufen). Neue Vorlagen-Schlüssel in `TPL_LATER_KEYS`
+(`stackHighlightMarks`, `restRowSort`, `labels.restItalic`). Tests c1211 bis c1214. 1062 resjson-Keys je Sprache.
 
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
@@ -1347,6 +1371,8 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | `stackShareBracket` | numeric | `0` | Bereich 0–20 — Gestapelte Balken: eine Klammer um die ersten N Zeilen mit ihrem Anteil an der Gesamtsumme, z. B. „38 %“. Bezug ist die erste Serie, wenn nach ihr sortiert wird, sonst die Stapelsumme … |
 | `stackBlocks` | enum | `off` | `off` · `gap` · `subtotals` · `subtotalsButLast` — Gestapelte Balken mit Kategorie-Hierarchie: die erste Ebene bildet Blöcke (z. B. Region), die Zeilen zeigen nur die unteren Ebenen. Abstand: halbe Zeile zwischen den Blöcken … |
 | `stackBlockShare` | bool | `false` | Mit Zwischensummen: der Anteil des Blocks an der Gesamtsumme in einer Ellipse hinter der Blocksumme, „100 %“ an der Σ-Zeile und der Anteil hervorgehobener Zeilen über ihrer Summe (unter einer längeren Nachbarzeile rechts daneben) … |
+| `stackHighlightMarks` | enum | `auto` | `auto` · `arrow` · `arrowShare` · `none` — Gestapelte Balken: was an hervorgehobenen Zeilen steht. Automatisch (Standard, wie bisher): Pfeil auf das Balkenende nur mit Blöcken und Stil Ellipse, Anteil nur mit Blockanteil … |
+| `restRowSort` | enum | `end` | `end` · `rank` — Sortierte Stapel: benannte Rest-Zeilen („Sonstige“, „Rest of …“) am Ende (Standard, wie bisher) oder auf ihrem Rang wie jede andere Zeile. Die aus Top N gebildete Rest-Zeile bleibt immer unten. |
 | `scenarioLabels` | bool | `false` | Säulen, Linie, Bestand & Fluss: schreibt die Szenario-Kürzel an: AC unter den ersten Ist-Monat, FC unter den ersten Forecast-Monat, AC und FC neben die Teile der Jahressäule; in der Linie zusätzlich das Kürzel am Ende jeder Linie (FC, PL) … |
 | `panelTypeTitles` | bool | `false` | Graue Paneltitel, die nur den Charttyp nennen: „gestapelt“ über gestapelten Säulen, Balken und Flächen (bei AC allein entfällt der Titel ganz), „Brücke + Monatssäulen“ in der Integrierten Brücke und die Leseanleitung des Marimekko … |
 | `exportExpandAll` | bool | `true` | PDF-/PowerPoint-Export und Abo-Mails rendern Tabelle, Matrix und GuV-Statement mit allen Zeilen- und Spalten-Ebenen aufgeklappt — der Ausdruck zeigt alles, unabhängig vom Klapp-Zustand am Bildschirm … |
@@ -1538,6 +1564,9 @@ Enum-Labels:
 - `stackThickness`: `equal` = Gleich; `total` = Nach Zeilensumme (Marimekko)
 - `stackBlocks`: `off` = Aus; `gap` = Abstand zwischen Blöcken; `subtotals` = Zwischensumme je Block;
   `subtotalsButLast` = Zwischensummen außer letztem Block
+- `stackHighlightMarks`: `auto` = Automatisch; `arrow` = Pfeil; `arrowShare` = Pfeil und Anteil;
+  `none` = Keine
+- `restRowSort`: `end` = Am Ende; `rank` = Auf ihrem Rang
 - `sfStockAt`: `end` = Ende der Periode; `center` = Mitte der Periode
 - `axisGroups`: `auto` = Aus der Hierarchie; `off` = Aus
 - `lineMarkerShape`: `circle` = Kreise; `square` = Quadrate (AC gefüllt, FC schraffiert, PL hohl)
@@ -1608,6 +1637,7 @@ Enum-Labels:
 | `displayUnits` | enum | `auto` | `auto` · `none` · `k` · `m` · `b` |
 | `financeFormat` | bool | `false` | Finanzkonvention für Zahlen: negative Werte in Klammern statt Minuszeichen — (1.234) — und Null als „–". Gilt für Wert- und Δ-Beschriftungen inkl. Δ %. |
 | `roundedZero` | enum | `signed` | `signed` · `plain` — Eine Abweichung, die nicht null ist, aber auf null rundet: Vorzeichen behalten („+0,0“, die Richtung bleibt neben Pin oder Balken lesbar) oder ohne Vorzeichen wie in den Referenzblättern („0,0“). Gilt für Δ, Δ % und Pp … |
+| `restItalic` | enum | `all` | `all` · `name` — Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Summen-Panel); nur Name: wie bis 1.59. |
 | `sumSafeRounding` | bool | `false` | Rundet die Wertbeschriftungen nach dem Restwertverfahren so, dass sie exakt auf die Σ-Kopfzeile aufaddieren — keine Rundungsdifferenz-Nachfragen mehr … |
 | `unitSuffix` | bool | `true` | An = jede Beschriftung trägt Größenordnung und Einheit („18,5M“). Aus = nur die Zahl („18,5“), die Einheit steht einmal im Titel („Nettoumsatz in Mio. EUR“), so wie es IBCS empfiehlt. |
 | `labelAc` | text | leer | Eigener Begriff für AC in Titeln, Spaltenköpfen und Legenden (z. B. „Ist"). Leer = AC. |
@@ -1623,6 +1653,7 @@ Enum-Labels:
   `presentation` = UHD (4K / Beamer)
 - `displayUnits`: `auto` = Auto; `none` = Keine; `k` = Tausend (k); `m` = Millionen (M); `b` = Milliarden (B)
 - `roundedZero`: `signed` = Vorzeichen behalten (+0,0); `plain` = Ohne Vorzeichen (0,0)
+- `restItalic`: `all` = Name und Zahlen; `name` = Nur Name
 
 ### Objekt `categoryAxis` (Karte „Kategorienachse“)
 

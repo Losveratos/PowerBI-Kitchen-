@@ -47,6 +47,15 @@
   13A) und „Kennung der Abweichung“ (`chart.varianceTagAt`, „ΔØ“ bzw. „ΔPL“ rechts an der Nulllinie; Blätter 13C/13D).
   Die Vorlagen C18 und C24 setzen gemeinsame Achsen, C24 zusätzlich die Gesamtblase davor, C13 die Kennung an der
   Nulllinie, jeweils beim Neu-Anwenden; Berichte mit angewandter Vorlage bekommen keinen „↺“-Chip.
+- **Stapel, neue Einstellungen:** „Marken hervorgehobener Zeilen“ (`chart.stackHighlightMarks`: Pfeil und Anteil an der
+  Gesamtsumme auch ohne Blöcke; Blätter 02B bis 02E), „Rest-Zeilen beim Sortieren“ (`chart.restRowSort`: benannte
+  Rest-Zeilen auf ihrem Rang, die Top-N-Rest-Zeile bleibt unten). Eine Segment-Adresse (`Kategorie@Serie`) setzt den
+  Pfeil an das Ende des Segments (Blatt 02C). Standard jeweils wie bisher; die Vorlage C02 setzt Pfeil und Anteil sowie
+  den Rang beim Neu-Anwenden.
+- **Notationskorrektur: Zahlen der Rest-Zeilen kursiv** (`labels.restItalic`, Standard „Name und Zahlen“). In
+  gestapelten Säulen und Balken sind bei Rest-Zeilen („Sonstige“, Top-N-Rest) jetzt auch Segmentwerte, Summe und die Zahl
+  im Summen-Panel kursiv, nicht nur der Name. **Bestehende Stapel mit Rest-Zeile ändern sich sichtbar**; mit „nur Name“
+  bleibt es wie bis 1.59.
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 

@@ -113,7 +113,7 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
         "labels.roundedZero": "plain" },
     C02: { orientation: "bars", comparisonMode: "auto", showAbsoluteVariance: false,
         showRelativeVariance: false, dualVariance: false, waterfallStyle: false, panelTypeTitles: false,
-        "labels.roundedZero": "plain" },
+        "labels.roundedZero": "plain", stackHighlightMarks: "arrowShare", restRowSort: "rank", "labels.restItalic": "all" },
     // C03: multi-tier columns — AC/PY base, ΔPY panel, ΔPY% pins
     C03: { orientation: "columns", comparisonMode: "py", showAbsoluteVariance: true,
         showRelativeVariance: true, dualVariance: false, waterfallStyle: false, "labels.roundedZero": "plain" },
@@ -219,7 +219,7 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
     C25: { orientation: "bars", comparisonMode: "auto", showAbsoluteVariance: false,
         showRelativeVariance: false, dualVariance: false, waterfallStyle: false, stackNormalize: "pct100",
         stackThickness: "total", stackShareColumn: true, showTotal: true, stackTotalRow: true, sortMode: "ac",
-        stackLegendDirect: true, panelTypeTitles: false, "labels.roundedZero": "plain" }
+        stackLegendDirect: true, panelTypeTitles: false, "labels.roundedZero": "plain", "labels.restItalic": "all" }
 };
 
 /** template keys added after a template was first released (1.58 and later): not a deviation
@@ -227,9 +227,10 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
  *  "↺ back to template" chip; the new key acts when the template is applied again.
  *  1.58: panelTypeTitles, scatterTypeTitle, scatterScenarioTag, labels.roundedZero (Welle 1 review B3);
  *  1.59: highlightTarget (C14 to C16); 1.60: scatterPathDeltaXColor (C23), multiplesSharedAxes (C18, C24),
- *  scatterTotalLayer (C24), varianceTagAt (C13) */
+ *  scatterTotalLayer (C24), varianceTagAt (C13), stackHighlightMarks and restRowSort (C02), labels.restItalic (C02, C25) */
 const TPL_LATER_KEYS = new Set(["panelTypeTitles", "scatterTypeTitle", "scatterScenarioTag", "labels.roundedZero",
-    "highlightTarget", "scatterPathDeltaXColor", "multiplesSharedAxes", "scatterTotalLayer", "varianceTagAt"]);
+    "highlightTarget", "scatterPathDeltaXColor", "multiplesSharedAxes", "scatterTotalLayer", "varianceTagAt",
+    "stackHighlightMarks", "restRowSort", "labels.restItalic"]);
 
 /** 1.50 start hub: schematic preview per IBCS template — keys of drawModeMini, the
  *  same SVG pipeline as the demo gallery (nothing is embedded as a bitmap) */
@@ -2833,6 +2834,10 @@ export class Visual implements IVisual {
         const multTotalOn = !isScatter && fs.chartCard.multiplesTotal.value === true;
         const multTopOn = !isScatter && (fs.chartCard.multiplesTopN.value ?? 0) > 0;
         fs.chartCard.multiplesAgg.visible = multTotalOn || multTopOn;
+        // 1.60 (2a, 2c, 2d): stack options only with a bound series
+        fs.chartCard.stackHighlightMarks.visible = orient === "bars" && this.seriesName != null;
+        fs.chartCard.restRowSort.visible = (orient === "bars" || orient === "columns") && this.seriesName != null;
+        fs.labelsCard.restItalic.visible = (orient === "bars" || orient === "columns") && this.seriesName != null;
         // 1.60 (1a to 1e)
         fs.chartCard.multiplesRestAgg.visible = multTopOn;
         fs.chartCard.multiplesOrder.visible = multTopOn;
@@ -7301,19 +7306,21 @@ export class Visual implements IVisual {
         const stackNormWanted = isStacked
             && String((s.chartCard.stackNormalize.value as powerbi.IEnumMember)?.value) === "pct100";
         const stackNormOk = stackNormWanted && groups.every(g => this.stackLayout(g.pts).neg.every(v => v === 0));
+        // 1.60 (2c): named rest rows on their rank (the Top-N rest row stays last)
+        const restRank = String((s.chartCard.restRowSort.value as powerbi.IEnumMember)?.value) === "rank";
         if (stackSortMode !== "off" && stackBlocksMode !== "off") {
             // 1.56 (B10 part 2): rows sorted within their block, blocks by block total
             for (const g of groups) {
                 const blocks = this.stackBlockSplit(g.pts).map((b, i) => {
                     const L = this.stackLayout(b.pts);
-                    return { pts: this.sortStackCats(b.pts, stackSortMode, stackNormOk, b.key), i,
+                    return { pts: this.sortStackCats(b.pts, stackSortMode, stackNormOk, b.key, restRank), i,
                         t: L.pos.reduce((a, v) => a + v, 0) + L.neg.reduce((a, v) => a + v, 0) };
                 });
                 blocks.sort((a, b) => (b.t - a.t) || (a.i - b.i));
                 g.pts = blocks.flatMap(b => b.pts);
             }
         } else if (stackSortMode !== "off") {
-            for (const g of groups) { g.pts = this.sortStackCats(g.pts, stackSortMode, stackNormOk); }
+            for (const g of groups) { g.pts = this.sortStackCats(g.pts, stackSortMode, stackNormOk, undefined, restRank); }
         }
         points = groups.reduce<DataPoint[]>((acc, g) => acc.concat(g.pts), []);
 
@@ -18445,6 +18452,13 @@ export class Visual implements IVisual {
         };
         const shareOn = blocksActive && cfg.stackBlockShare
             && (cfg.stackBlocks === "subtotals" || cfg.stackBlocks === "subtotalsButLast") && sharesSane();
+        // 1.60 (2a): marks of highlighted rows (auto = as up to 1.59); the row share needs
+        // non-negative row totals (a share of a negative row reads as nonsense)
+        const hlMarks = String((this.formattingSettings.chartCard.stackHighlightMarks.value as powerbi.IEnumMember)?.value ?? "auto");
+        const rowSharesSane = orientation === "bars" && cats.every((_, i) => rowTotRaw(i) >= 0)
+            && cats.reduce((a, _, i) => a + rowTotRaw(i), 0) > 0;
+        // 1.60 (2d, notation correction): the numbers of rest rows italic like their name
+        const restItalicAll = String((this.formattingSettings.labelsCard.restItalic.value as powerbi.IEnumMember)?.value ?? "all") !== "name";
         // 1.57 review (B20 m3): Marimekko without the share column, the block share
         // (subtotals, Σ row) stands in an ellipse behind the number; the number column
         // widens by it while the 30 % rule allows, else it drops like the share column
@@ -19041,9 +19055,19 @@ export class Visual implements IVisual {
             // 1.56 review (m3): the arrow only with stack blocks, a plain stack keeps its
             // 1.55 look (bold name only)
             // (the Marimekko has no gap above a row: its shares stand in the share column)
-            const arrowOn = cfg.highlightEllipse && blocksActive && !mekko;
-            if (isHl && orientation === "bars" && !mekko && (arrowOn || shareOn)) {
-                const xEnd = scale(norm ? 100 : capV(Math.max(posTot[i], 0)));
+            // 1.60 (2a, sheets 02B to 02E): chart.stackHighlightMarks — auto as above; arrow /
+            // arrowShare also without blocks (any highlight style), arrowShare with the row's
+            // share of the grand total; none: neither (block shares stay)
+            const arrowOn = hlMarks === "auto" ? cfg.highlightEllipse && blocksActive && !mekko
+                : (hlMarks === "arrow" || hlMarks === "arrowShare") && !mekko;
+            const rowShareOn = hlMarks === "auto" ? shareOn : hlMarks === "arrowShare" && rowSharesSane;
+            // 1.60 (2b, sheet 02C): a segment address (Category@Series) puts the arrow on the end of
+            // that segment (the row itself is not highlighted then, no row share)
+            const segI = arrowOn && !isHl && orientation === "bars" && !mekko
+                ? series.findIndex(sn => this.emphSegHit(cfg, c, sn)) : -1;
+            if ((isHl || segI >= 0) && orientation === "bars" && !mekko && (arrowOn || rowShareOn)) {
+                const xEnd = segI >= 0 ? scale(capV(segTop(i, segI)))
+                    : scale(norm ? 100 : capV(Math.max(posTot[i], 0)));
                 const wH = Math.max(8, 11 * k);
                 // 1.56 review (M2): the gap above the bar belongs to the row above when it
                 // is the neighbour in the same block and reaches past the arrow (always in
@@ -19063,12 +19087,13 @@ export class Visual implements IVisual {
                         this.el("path", {
                             d: `M${xEnd - wS / 2},${top} L${xEnd + wS / 2},${top} L${xEnd + wS / 2},${yHead} L${xEnd + wH / 2},${yHead}`
                                 + ` L${xEnd},${tip} L${xEnd - wH / 2},${yHead} L${xEnd - wS / 2},${yHead} Z`,
-                            fill: shareInk, "data-icd": "stack-hl-arrow"
+                            fill: shareInk, "data-icd": "stack-hl-arrow",
+                            ...(segI >= 0 ? { "data-series": series[segI] } : {})
                         }, gCat);
                     }
                 }
                 const rowSum = rowTotRaw(i);
-                if (shareOn && grand > 0 && rowSum >= 0) {
+                if (rowShareOn && segI < 0 && grand > 0 && rowSum >= 0) {
                     // right of the arrow, else centered over the total label; under a longer
                     // neighbour at the row's own height, right of its total label
                     const rowShare = rowSum / grand * 100;
@@ -19081,6 +19106,13 @@ export class Visual implements IVisual {
                         shareEllipse(gCat, cx, pos(i) - ry - 1, rowShare, "stack-row-share");
                     }
                 }
+            }
+            // 1.60 (2d): rest rows — segment values and total italic like the name (the
+            // Marimekko had them italic already; comment badges keep their upright number)
+            if (restItalicAll && !mekko && restRow(i)) {
+                gCat.querySelectorAll("text").forEach(t => {
+                    if (!t.closest('[data-icd="stack-comment"]')) { t.setAttribute("font-style", "italic"); }
+                });
             }
             this.animGroups.push([gCat]);
         });
@@ -19259,6 +19291,7 @@ export class Visual implements IVisual {
                     const t = this.el("text", { x: x0 + w + 3, y: pos(i) + barW(i) / 2 + lf * 0.35, "font-size": lf,
                         fill: cfg.ink, "font-family": FONT }, pg);
                     t.textContent = cfg.fmt.format(rawPos[i]);
+                    if (restItalicAll && restRow(i)) { t.setAttribute("font-style", "italic"); }
                     emphRowVal[i]?.texts.push(this.tagEmph(t, "value"));
                 }
             }
@@ -24077,7 +24110,7 @@ export class Visual implements IVisual {
     /** 1.55 (B10): orders the categories of a stack (points stay grouped per
      *  category): "ac" by stack total, "series" by the first series (its share in
      *  100 % stacks), descending; rest categories keep the data order at the end */
-    private sortStackCats(points: DataPoint[], mode: "ac" | "series", norm: boolean, block?: string): DataPoint[] {
+    private sortStackCats(points: DataPoint[], mode: "ac" | "series", norm: boolean, block?: string, restRank = false): DataPoint[] {
         const L = this.stackLayout(points);
         // 1.56 review (nit): inside a block also the last level counts ("DACH · Rest of DACH")
         const isRestCat = (c: string) => REST_ROW_RX.test(this.stackBlockLeaf(c, block).trim())
@@ -24086,7 +24119,8 @@ export class Visual implements IVisual {
                 && REST_ROW_RX.test(String(p.catLevels[p.catLevels.length - 1]).trim())));
         const key = (i: number) => mode === "ac" ? L.pos[i] + L.neg[i]
             : norm ? (L.rawPos[i] > 0 ? L.rawSv(i, L.series[0]) / L.rawPos[i] : 0) : L.rawSv(i, L.series[0]);
-        const order = L.cats.map((c, i) => ({ c, i, k: key(i), r: isRestCat(c) }))
+        // 1.60 (2c): with restRank only the Top-N rest row (isRest) stays last
+        const order = L.cats.map((c, i) => ({ c, i, k: key(i), r: restRank ? points.some(p => p.cat === c && p.isRest) : isRestCat(c) }))
             .sort((a, b) => (Number(a.r) - Number(b.r)) || (a.r ? a.i - b.i : (b.k - a.k) || (a.i - b.i)))
             .map(x => x.c);
         return order.flatMap(c => points.filter(p => p.cat === c));

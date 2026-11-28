@@ -152,6 +152,21 @@ const varianceTagAtItems: LocEnumMember[] = [
     { value: "title", displayName: "Panel title", key: "Enum_VarTag_Title" },
     { value: "zero", displayName: "At the zero line", key: "Enum_VarTag_Zero" }
 ];
+// 1.60 (2a, 2c, 2d): stack options; "auto", "end" are as up to 1.59, "all" is the corrected notation
+const stackHighlightMarksItems: LocEnumMember[] = [
+    { value: "auto", displayName: "Automatic", key: "Enum_StackHlMarks_Auto" },
+    { value: "arrow", displayName: "Arrow", key: "Enum_StackHlMarks_Arrow" },
+    { value: "arrowShare", displayName: "Arrow and share", key: "Enum_StackHlMarks_ArrowShare" },
+    { value: "none", displayName: "None", key: "Enum_StackHlMarks_None" }
+];
+const restRowSortItems: LocEnumMember[] = [
+    { value: "end", displayName: "At the end", key: "Enum_RestRowSort_End" },
+    { value: "rank", displayName: "On their rank", key: "Enum_RestRowSort_Rank" }
+];
+const restItalicItems: LocEnumMember[] = [
+    { value: "all", displayName: "Name and numbers", key: "Enum_RestItalic_All" },
+    { value: "name", displayName: "Name only", key: "Enum_RestItalic_Name" }
+];
 const multiplesTotalPosItems: LocEnumMember[] = [
     { value: "first", displayName: "First tile", key: "Enum_MultPos_First" },
     { value: "last", displayName: "Last tile", key: "Enum_MultPos_Last" }
@@ -429,7 +444,8 @@ export function localizeEnumItems(lm: powerbi.extensibility.ILocalizationManager
         linePeriodColumnsItems, lineGapMarkersItems, lineMarkerShapeItems, lineIndexItems, lineSeriesColorItems,
         lineSeriesLabelsItems, stackThicknessItems, scatterPathItems, scatterPathLabelsItems, scatterShareAsItems,
         roundedZeroItems, pinHeadColorItems, highlightTargetItems, scatterPathDeltaXColorItems,
-        multiplesSharedAxesItems, scatterTotalLayerItems, multiplesOrderItems, multiplesRestAggItems, varianceTagAtItems];
+        multiplesSharedAxesItems, scatterTotalLayerItems, multiplesOrderItems, multiplesRestAggItems, varianceTagAtItems,
+        stackHighlightMarksItems, restRowSortItems, restItalicItems];
     for (const items of lists) {
         for (const it of items) {
             const loc = lm.getDisplayName(it.key);
@@ -1959,6 +1975,28 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         value: false
     });
 
+    // 1.60 (2a, IBCS sheets 02B to 02E): arrow and row share of highlighted rows without blocks
+    stackHighlightMarks = new formattingSettings.ItemDropdown({
+        name: "stackHighlightMarks",
+        displayName: "Marks of highlighted rows",
+        displayNameKey: "Chart_StackHighlightMarks",
+        description: "Gestapelte Balken: was an hervorgehobenen Zeilen steht. Automatisch (Standard, wie bisher): Pfeil auf das Balkenende nur mit Blöcken und Stil Ellipse, Anteil nur mit Blockanteil. Pfeil: Pfeil auf das Balkenende, auch ohne Blöcke. Pfeil und Anteil: zusätzlich der Anteil der Zeile an der Gesamtsumme in einer Ellipse. Keine: weder Pfeil noch Anteil. Eine Segment-Adresse (Kategorie@Serie) setzt den Pfeil an das Ende des Segments.",
+        descriptionKey: "Desc_Chart_StackHighlightMarks",
+        items: stackHighlightMarksItems,
+        value: stackHighlightMarksItems[0]
+    });
+
+    // 1.60 (2c): named rest rows ("Others") on their rank instead of last (Top-N rest stays last)
+    restRowSort = new formattingSettings.ItemDropdown({
+        name: "restRowSort",
+        displayName: "Rest rows when sorted",
+        displayNameKey: "Chart_RestRowSort",
+        description: "Sortierte Stapel: benannte Rest-Zeilen („Sonstige“, „Rest of …“) am Ende (Standard, wie bisher) oder auf ihrem Rang wie jede andere Zeile. Die aus Top N gebildete Rest-Zeile bleibt immer unten.",
+        descriptionKey: "Desc_Chart_RestRowSort",
+        items: restRowSortItems,
+        value: restRowSortItems[0]
+    });
+
     stackLegendPos = new formattingSettings.ItemDropdown({
         name: "stackLegendPos",
         displayName: "Series names (columns)",
@@ -2026,7 +2064,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         slices: [this.pinStyle, this.pinHeadColor, this.deltaIcons, this.driverNote, this.stackShape, this.areaTotalLine, this.areaValueLabels,
             this.stackLegendDirect, this.stackLegendPos,
             this.stackNormalize, this.stackThickness, this.stackShareColumn, this.stackTotalRow, this.stackTotalLabel, this.stackShareBracket,
-            this.stackBlocks, this.stackBlockShare, this.scenarioLabels, this.panelTypeTitles,
+            this.stackBlocks, this.stackBlockShare, this.stackHighlightMarks, this.restRowSort, this.scenarioLabels, this.panelTypeTitles,
             this.exportExpandAll]
     });
 
@@ -2456,6 +2494,17 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         value: roundedZeroItems[0]
     });
 
+    // 1.60 (2d, notation correction): the numbers of rest rows italic like their name
+    restItalic = new formattingSettings.ItemDropdown({
+        name: "restItalic",
+        displayName: "Rest rows italic",
+        displayNameKey: "Labels_RestItalic",
+        description: "Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Summen-Panel); nur Name: wie bis 1.59.",
+        descriptionKey: "Desc_Labels_RestItalic",
+        items: restItalicItems,
+        value: restItalicItems[0]
+    });
+
     // Hausbegriffe: die IBCS-Szenariokürzel in Titeln, Spaltenköpfen und
     // Δ-Beschriftungen umbenennen (leer = Standardkürzel) — Backlog-Wunsch
     labelAc = new formattingSettings.TextInput({
@@ -2510,6 +2559,7 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         this.displayUnits,
         this.financeFormat,
         this.roundedZero,
+        this.restItalic,
         this.sumSafeRounding,
         this.unitSuffix,
         this.labelAc,

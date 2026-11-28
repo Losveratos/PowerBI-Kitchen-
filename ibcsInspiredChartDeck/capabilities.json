@@ -767,6 +767,18 @@
                     }
                 },
                 "stackBlockShare": { "type": { "bool": true } },
+                "stackHighlightMarks": {
+                    "type": { "enumeration": [
+                        { "value": "auto", "displayName": "Automatic" },
+                        { "value": "arrow", "displayName": "Arrow" },
+                        { "value": "arrowShare", "displayName": "Arrow and share" },
+                        { "value": "none", "displayName": "None" } ] }
+                },
+                "restRowSort": {
+                    "type": { "enumeration": [
+                        { "value": "end", "displayName": "At the end" },
+                        { "value": "rank", "displayName": "On their rank" } ] }
+                },
                 "stackLegendPos": {
                     "type": {
                         "enumeration": [
@@ -850,6 +862,11 @@
                             { "value": "plain", "displayName": "Without sign (0.0)" }
                         ]
                     }
+                },
+                "restItalic": {
+                    "type": { "enumeration": [
+                        { "value": "all", "displayName": "Name and numbers" },
+                        { "value": "name", "displayName": "Name only" } ] }
                 },
                 "labelAc": { "type": { "text": true } },
                 "labelPy": { "type": { "text": true } },

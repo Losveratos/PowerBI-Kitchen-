@@ -12817,6 +12817,78 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   }
 }
 // ---- CK160-SM-END
+// ---- CK160-STAPEL-START
+// 1.60 Welle 3 Teil 2: stacks (2a marks of highlighted rows, 2b arrow at a segment, 2c rest rows on
+// their rank, 2d rest rows italic)
+{
+  const tq = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const rows = ["Deutschland", "Frankreich", "Sonstige", "Italien", "Spanien"];
+  const ser = ["Produkt A", "Produkt B", "Produkt C"];
+  const val = { Deutschland: [400, 300, 200], Frankreich: [250, 200, 150], Sonstige: [300, 200, 100], Italien: [150, 120, 80], Spanien: [90, 60, 50] };
+  const stDv = (chart, labels) => {
+    const C = [], S = [], V = [];
+    rows.forEach(r => ser.forEach((s, si) => { C.push(r); S.push(s); V.push(val[r][si]); }));
+    return { metadata: { columns: [], objects: Object.assign({ chart: Object.assign({ orientation: "bars" }, chart) }, labels ? { labels } : {}) },
+      categorical: { categories: [{ source: { displayName: "Land", roles: { category: true } }, values: C },
+        { source: { displayName: "Produkt", roles: { series: true } }, values: S }], values: [col("actual", V, "#,0")] } };
+  };
+  const svgOf = id => document.querySelector(`#${id} svg`).outerHTML.replace(/icd-(hatch-good|hatch-bad|hatch|prelim|mxclip|scclip)-\d+/g, "icd-$1-N");
+  // ---- c1211 · 2a: arrow and share without blocks (sheet 02B); auto stays as before
+  addStage("c1211", "CK160 · 2a · Stapelbalken ohne Blöcke · Deutschland hervorgehoben · Pfeil und Anteil", 960, 360);
+  addStage("c1211a", "CK160 · 2a · nur Pfeil (Stil band)", 960, 360);
+  addStage("c1211r", "CK160 · 2a · Automatisch (Standard) ohne Blöcke: kein Pfeil, wie 1.59", 960, 360);
+  addStage("c1211n", "CK160 · 2a · Keine (gleich wie Automatisch ohne Blöcke)", 960, 360);
+  {
+    runCap("c1211", stDv({ highlight: "Deutschland", stackHighlightMarks: "arrowShare" }), 960, 360);
+    runCap("c1211a", stDv({ highlight: "Deutschland", stackHighlightMarks: "arrow" }), 960, 360);
+    runCap("c1211r", stDv({ highlight: "Deutschland" }), 960, 360);
+    runCap("c1211n", stDv({ highlight: "Deutschland", stackHighlightMarks: "none" }), 960, 360);
+    const sh = tq("c1211", '[data-icd="stack-row-share"]')[0];
+    const total = Object.values(val).reduce((a, v) => a + v[0] + v[1] + v[2], 0);
+    check(tq("c1211", '[data-icd="stack-hl-arrow"]').length === 1 && !!sh && Math.abs(+sh.getAttribute("data-share") - Math.round(900 / total * 1000) / 10) < 0.06
+      && tq("c1211a", '[data-icd="stack-hl-arrow"]').length === 1 && !tq("c1211a", '[data-icd="stack-row-share"]').length
+      && !tq("c1211r", '[data-icd="stack-hl-arrow"]').length && svgOf("c1211n") === svgOf("c1211r"),
+      `c1211: Anteil ${sh ? sh.getAttribute("data-share") : "-"} % (erwartet ${(900 / total * 100).toFixed(1)}), Pfeil nur/aus/keine gleich`);
+  }
+  // ---- c1212 · 2b: segment address puts the arrow on the end of the segment (sheet 02C)
+  addStage("c1212", "CK160 · 2b · „Deutschland@Produkt B“ mit Pfeil: Pfeil am Ende des Segments B", 960, 360);
+  {
+    runCap("c1212", stDv({ highlight: "Deutschland@Produkt B", highlightStyle: "ellipse", stackHighlightMarks: "arrow" }), 960, 360);
+    const ar = tq("c1212", '[data-icd="stack-hl-arrow"]')[0];
+    const tipX = ar ? +ar.getAttribute("d").match(/L([\d.]+),[\d.]+ L[\d.]+,[\d.]+ L[\d.]+,[\d.]+ Z$/)[1] : NaN;
+    const k3 = tq("c1212", 'svg > g[data-icd="scale"]')[0];
+    const x0 = k3 ? null : null;
+    // the segment B of Deutschland ends at A + B = 700: the bar start plus 700 · px
+    const px = k3 ? +k3.getAttribute("data-px") : 0;
+    const bars = tq("c1212", "rect").filter(r => Math.abs(+r.getAttribute("width") - 400 * px) < 0.05);
+    const segEnd = bars.length ? +bars[0].getAttribute("x") + 700 * px : NaN;
+    check(!!ar && ar.getAttribute("data-series") === "Produkt B" && Math.abs(tipX - segEnd) < 0.6,
+      `c1212: Pfeilspitze ${tipX.toFixed(1)} am Segmentende ${segEnd.toFixed(1)}`);
+  }
+  // ---- c1213 · 2c: rest rows on their rank; the Top-N rest stays last
+  addStage("c1213", "CK160 · 2c · sortiert nach AC · „Sonstige“ (600) am Ende (Standard)", 960, 360);
+  addStage("c1213r", "CK160 · 2c · restRowSort=rank: „Sonstige“ auf Rang 2", 960, 360);
+  {
+    const names = id => tq(id, "text").filter(t => rows.includes(t.textContent)).map(t => t.textContent)
+      .filter((t, i, a) => a.indexOf(t) === i).join(",");
+    runCap("c1213", stDv({ sortMode: "ac" }), 960, 360);
+    runCap("c1213r", stDv({ sortMode: "ac", restRowSort: "rank" }), 960, 360);
+    check(names("c1213") === "Deutschland,Frankreich,Italien,Spanien,Sonstige" && names("c1213r") === "Deutschland,Frankreich,Sonstige,Italien,Spanien",
+      `c1213: Ende ${names("c1213")} · Rang ${names("c1213r")}`);
+  }
+  // ---- c1214 · 2d: rest row numbers italic (default), name only as up to 1.59
+  addStage("c1214", "CK160 · 2d · Rest-Zeile „Sonstige“: Name und Zahlen kursiv (Standard ab 1.60)", 960, 360);
+  addStage("c1214n", "CK160 · 2d · labels.restItalic=name: nur der Name kursiv (wie 1.59)", 960, 360);
+  {
+    runCap("c1214", stDv({ sortMode: "ac" }), 960, 360);
+    runCap("c1214n", stDv({ sortMode: "ac" }, { restItalic: "name" }), 960, 360);
+    const restTexts = id => tq(id, '[data-icd="stack-rest"] text');
+    const it = id => restTexts(id).filter(t => t.getAttribute("font-style") === "italic").length;
+    check(restTexts("c1214").length > 1 && it("c1214") === restTexts("c1214").length && it("c1214n") === 1,
+      `c1214: kursiv ${it("c1214")}/${restTexts("c1214").length}, nur Name ${it("c1214n")}`);
+  }
+}
+// ---- CK160-STAPEL-END
 </script>
 </body>
 </html>
