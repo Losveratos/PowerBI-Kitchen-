@@ -56,6 +56,21 @@
   gestapelten Säulen und Balken sind bei Rest-Zeilen („Sonstige“, Top-N-Rest) jetzt auch Segmentwerte, Summe und die Zahl
   im Summen-Panel kursiv, nicht nur der Name. **Bestehende Stapel mit Rest-Zeile ändern sich sichtbar**; mit „nur Name“
   bleibt es wie bis 1.59.
+- **Robustheit (aus der Zertifizierungsprüfung):** Lizenzkopf Apache-2.0 im Quelltext, ein Fehler beim Neuzeichnen
+  wird abgefangen statt das Visual leer zu lassen, Formelzeilen der Matrix werden je Zeichnung nur einmal ausgewertet,
+  Dezimalstellen aus Zeilenformaten höchstens 10, keine negativen oder NaN-Größen an SVG-Elementen (Konsolenfehler bei
+  sehr kleinen Flächen, z. B. 30.000 KPI-Karten), das Prozentformat wird je Gebietsschema zwischengespeichert (bei
+  30.000 Kategorien etwa 60 % schneller). Die Zeichnung bleibt gleich.
+- **Höchstens 5.000 Kategorien in zeichnenden Modi.** Säulen, Balken, Linie, Stapel, KPI-Karten und die anderen
+  zeichnenden Modi zeichnen bei mehr als 5.000 Kategorien die 5.000 größten (nach Wert, wie Top N) in der Reihenfolge der
+  Daten und fassen den Rest in einer Kategorie „Rest (n)“ am Ende zusammen. Unten rechts steht dann der Hinweis
+  „5.000 von N Kategorien gezeichnet, Rest zusammengefasst“, auch in der Leseansicht; greift zusätzlich die Obergrenze
+  von 30.000 Zeilen, stehen beide Zeilen übereinander. In Small Multiples gilt die Grenze je Kachel. Ungedeckelt
+  bleiben Tabelle (bis 30.000 Zeilen), Scatter, GuV und Daten mit Zeilentyp. Wirkung: bei 30.000 Kategorien fällt das
+  Zeichnen von 6 bis 10 s auf etwa 0,8 bis 1,6 s (zusätzlich werden auf null gerundete Beschriftungen je Genauigkeit
+  nur einmal formatiert). **Bestehende Berichte mit mehr als 5.000 Kategorien in einem zeichnenden Modus ändern
+  sich sichtbar** (Rest-Kategorie mit großem Wert, Skala und Beschriftungen danach); bis 5.000 Kategorien bleibt alles
+  gleich.
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 

@@ -12890,5 +12890,61 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
 }
 // ---- CK160-STAPEL-END
 </script>
+<script>
+// ---- CK160-B4 · drawing modes draw at most 5.000 categories (Top 5.000 + Rest), the table keeps all
+{
+  const capCats = n => Array.from({ length: n }, (_, i) => "K" + String(i + 1).padStart(5, "0"));
+  const capVal = i => 100 + (i * 7919) % 997;
+  const capDv = (n, mode, extra) => {
+    const c = capCats(n);
+    return dataView(c, [col("actual", c.map((_, i) => capVal(i))), col("previousYear", c.map((_, i) => capVal(i) - 5))],
+      Object.assign({ labels: { show: false }, chart: { orientation: mode } }, extra || {}));
+  };
+  const optNames = id => [...document.querySelectorAll(`#${id} [role="option"]`)].map(g => (g.getAttribute("aria-label") || "").split(",")[0]);
+  const loadTexts = id => [...document.querySelectorAll(`#${id} [data-icd="load-state"] text`)].map(t => t.textContent);
+  addStage("c1220", "CK160 · B4 · Säulen 6.000 Kategorien → Top 5.000 in Datenreihenfolge + Rest (1000), Hinweis unten rechts", 420, 240);
+  addStage("c1220v", "CK160 · B4 · wie c1220 in der Leseansicht: Hinweis bleibt", 420, 240);
+  addStage("c1220b", "CK160 · B4 · Balken 6.000 Kategorien → 5.000 + Rest", 420, 240);
+  addStage("c1220e", "CK160 · B4 · genau 5.000 Kategorien → kein Deckel, kein Hinweis", 420, 240);
+  addStage("c1220t", "CK160 · B4 · Tabelle 6.000 Zeilen → kein Deckel", 420, 240);
+  addStage("c1220s", "CK160 · B4 · Stapelsäulen 5.100 Kategorien × 2 Reihen → 5.000 + Rest (100)", 420, 240);
+  {
+    runCap("c1220", capDv(6000, "columns"), 420, 240);
+    const nm = optNames("c1220"), head = nm.slice(0, -1), rest = nm[nm.length - 1];
+    const inOrder = head.every((c, i) => i === 0 || c > head[i - 1]);
+    const kept = new Set(head), idx = c => +c.slice(1) - 1;
+    const minHead = Math.min(...head.map(c => capVal(idx(c))));
+    const maxTail = Math.max(...capCats(6000).filter(c => !kept.has(c)).map(c => capVal(idx(c))));
+    const lt = loadTexts("c1220");
+    check(nm.length === 5001 && /\(1000\)/.test(rest) && inOrder && minHead >= maxTail
+      && lt.length === 1 && /5\.000/.test(lt[0]) && /6\.000/.test(lt[0]),
+      `c1220: ${nm.length} Kategorien, Rest „${rest}“, Reihenfolge ${inOrder}, min Kopf ${minHead} ≥ max Rest ${maxTail}, Hinweis „${lt[0]}“`);
+    runCap("c1220v", capDv(6000, "columns"), 420, 240, { viewMode: 0 });
+    check(loadTexts("c1220v").length === 1, "c1220v: Hinweis auch in der Leseansicht");
+    runCap("c1220b", capDv(6000, "bars"), 420, 240);
+    const nb = optNames("c1220b");
+    check(nb.length === 5001 && nb.some(c => /\(1000\)/.test(c)) && loadTexts("c1220b").length === 1,
+      `c1220b: Balken ${nb.length} Kategorien, Hinweis ${loadTexts("c1220b").length}`);
+    runCap("c1220e", capDv(5000, "columns"), 420, 240);
+    check(optNames("c1220e").length === 5000 && loadTexts("c1220e").length === 0, "c1220e: 5.000 ohne Deckel und ohne Hinweis");
+    const rt = runCap("c1220t", capDv(6000, "table"), 420, 240);
+    check(loadTexts("c1220t").length === 0 && !document.querySelector("#c1220t svg").textContent.includes("(1000)")
+      && rt.v.lastRender.points.length === 6000, "c1220t: Tabelle ohne Deckel und ohne Hinweis");
+    const sc = capCats(5100), C = [], S = [], V = [];
+    sc.forEach((c, i) => ["A", "B"].forEach((s, si) => { C.push(c); S.push(s); V.push(capVal(i) + si * 10); }));
+    runCap("c1220s", { metadata: { columns: [], objects: { labels: { show: false }, chart: { orientation: "columns" } } },
+      categorical: { categories: [{ source: { displayName: "Kategorie", roles: { category: true } }, values: C },
+        { source: { displayName: "Reihe", roles: { series: true } }, values: S }], values: [col("actual", V, "#,0")] } }, 420, 240);
+    const ns = new Set(optNames("c1220s"));
+    const ls = loadTexts("c1220s");
+    check(ns.size === 5001 && [...ns].some(c => /\(100\)/.test(c)) && ls.length === 1 && /5\.100/.test(ls[0]),
+      `c1220s: Stapel ${ns.size} Kategorien, Hinweis „${ls[0]}“`);
+    // c211 (30.000 rows, upper limit of the visual) now shows both lines: limit below, cap above
+    const l211 = loadTexts("c211");
+    check(l211.length === 2 && /30\.000/.test(l211[0]) && /5\.000/.test(l211[1]), `c211: zwei Zeilen „${l211.join(" | ")}“`);
+  }
+}
+// ---- CK160-B4-END
+</script>
 </body>
 </html>

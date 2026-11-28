@@ -696,6 +696,7 @@
   "Es_MessageEmpty": "No own message yet — enter title and text in the format pane under “Empty state”.",
   "Load_Progress": "⏳ {0} rows loaded … loading more",
   "Load_SelfCap": "{0} rows loaded — upper limit of the visual, further rows are not loaded",
+  "Load_DrawCap": "{0} of {1} categories drawn, the rest combined",
   "Load_HostCap": "Row limit reached — the host delivers no further segments, data incomplete",
   "Enum_EmptyMode_Hub": "Start hub (get started, tour, templates, demo, fields)",
   "Es_Hub": "☰ Start hub",

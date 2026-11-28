@@ -231,6 +231,23 @@ c283, c286, c287, c288, c300, c835, c836, c837, c840, c843, c844, c846, c848, c8
 c971L, c974, c987c, c1134, c1134b, c1134c, c1151 (27 Stufen). Neue Vorlagen-Schlüssel in `TPL_LATER_KEYS`
 (`stackHighlightMarks`, `restRowSort`, `labels.restItalic`). Tests c1211 bis c1214. 1062 resjson-Keys je Sprache.
 
+*Teil 3 · Zertifizierung.* Übernommen per `cherry-pick -x` aus `claude/ck-zertifizierung-d2ddd4`: Lizenzkopf,
+`rerender()` mit try/catch, Matrix-Formeln je Zeichnung gemerkt, Zeilenformat-Dezimalen ≤ 10, keine negativen/NaN-
+SVG-Größen, `pctFmtCache` (Intl.NumberFormat je Gebietsschema und Dezimalen). Keine Bühne des Harness ändert sich.
+
+*B4 · Kategorien-Deckel der zeichnenden Modi.* Keine Property. `DRAW_CAT_CAP = 5000` (neben `FETCH_MAX_ROWS = 30000`).
+In `renderDeck` vor „the original groups before Top N“: je Gruppe (Kachel) `capDrawCategories(pts, isStacked)`, wenn
+mehr als 5.000 verschiedene Kategorien da sind: `applyTopN` bzw. `applyTopNStacked` mit 5.000, der Kopf zurück in die
+Reihenfolge der Daten (Zeitachsen bleiben geordnet), die Rest-Kategorie (`Label_Rest` „Rest (n)“) am Ende. Nicht für
+Tabelle, GuV, Scatter und Daten mit Zeilentyp. `this.drawCap = { shown, total }` (in `render()` zurückgesetzt) speist
+`drawLoadState`: Zeile `Load_DrawCap` („{0} von {1} Kategorien gezeichnet, Rest zusammengefasst“), über einer
+Lade-/Obergrenzen-Zeile, falls beide gelten (gleiche Farbe, Abstand 3 px); in jeder Ansicht. Dazu im `buildFormatter`
+ein Merkspeicher für Beschriftungen, die auf null runden (`zeroKey`: Genauigkeit, Vorzeichen, `plain`/`zeroAt`; nicht
+bei `%`, `‰`, Exponent): neben einem Rest mit sehr großem Wert runden fast alle Beschriftungen auf null. Messung wie
+`belege\03-performance.md` (Nachladen bis 30.000, „bis Frame“): Säulen 1,56 s, Balken 1,00 s, Linie 0,79 s,
+KPI-Karten 0,84 s, Tabelle 0,56 s (vorher 8,5 bis 10,1 s). Gewollt geändert: c211 (30.000 Zeilen, jetzt 5.000 +
+Rest und zwei Hinweiszeilen). Tests c1220 bis c1220s. 1063 resjson-Keys je Sprache.
+
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
 *Property.* `chart.highlightTarget` („Ellipse um“: `all` | `value` | `delta` | `deltaPct`, Standard `all`, Gruppe

@@ -92,6 +92,10 @@ const OP_APPEND = 1;
 /** safety cap of the segmented loading: beyond this many category rows the visual
  *  requests no further segments (an SVG chart with 30k marks is not readable anyway) */
 const FETCH_MAX_ROWS = 30000;
+/** 1.60 (certification B4): categories one tile of a drawing mode draws at most (the rest
+ *  becomes one "Other" category); the table keeps FETCH_MAX_ROWS. Measured: 30.000
+ *  categories draw in 0,9 to 1,5 s with this cap instead of 6 to 10 s */
+const DRAW_CAT_CAP = 5000;
 /** SVG attributes that must not be negative (see el()) */
 const SIZE_ATTRS = new Set(["width", "height", "r", "rx", "ry", "stroke-width"]);
 
@@ -1727,6 +1731,8 @@ export class Visual implements IVisual {
     private varOnlyNormal: { abs: [number, number]; rel: [number, number] } | null = null;
     /** 1.52: px per value unit of the last drawn base panel (zoom scale note) */
     private lastScaleK: number | null = null;
+    /** 1.60 (B4): the category cap of the drawing modes took effect (shown, largest tile total) */
+    private drawCap: { shown: number; total: number } | null = null;
     /** 1.60 (K3): value axes noted while drawing (written at the end of render()) */
     private scaleMarks: ScaleMark[] = [];
     /** 1.60 (K3): index of the small-multiples tile drawn now (null = single chart) */
@@ -2490,30 +2496,44 @@ export class Visual implements IVisual {
     /** subtle load-state line bottom right: progress while segments are on their way,
      *  a warning when the total stays incomplete (host or safety cap) */
     private drawLoadState(width: number, height: number): void {
-        if (!this.awaitingSegment && !this.hostCapped && !this.selfCapped) { return; }
-        const n = new Intl.NumberFormat(this.host.locale || "de-DE").format(this.loadedRows);
-        const text = this.awaitingSegment
-            ? this.locStr("Load_Progress", "⏳ {0} rows loaded … loading more").replace("{0}", n)
-            : this.selfCapped
-                ? this.locStr("Load_SelfCap", "{0} rows loaded — upper limit of the visual, further rows are not loaded").replace("{0}", n)
-                : this.locStr("Load_HostCap", "Row limit reached — the host delivers no further segments, data incomplete");
+        // 1.60 (B4): the category cap of the drawing modes names itself in the same line
+        const capOn = this.drawCap != null && !this.awaitingSegment;
+        if (!this.awaitingSegment && !this.hostCapped && !this.selfCapped && !capOn) { return; }
+        const nf = new Intl.NumberFormat(this.host.locale || "de-DE");
+        const n = nf.format(this.loadedRows);
+        // bottom line first: progress or an incomplete load; the category cap sits above it
+        const lines: string[] = [];
+        if (this.awaitingSegment) {
+            lines.push(this.locStr("Load_Progress", "⏳ {0} rows loaded … loading more").replace("{0}", n));
+        } else if (this.selfCapped) {
+            lines.push(this.locStr("Load_SelfCap", "{0} rows loaded — upper limit of the visual, further rows are not loaded").replace("{0}", n));
+        } else if (this.hostCapped) {
+            lines.push(this.locStr("Load_HostCap", "Row limit reached — the host delivers no further segments, data incomplete"));
+        }
+        if (capOn && this.drawCap) {
+            lines.push(this.locStr("Load_DrawCap", "{0} of {1} categories drawn, the rest combined")
+                .replace("{0}", nf.format(this.drawCap.shown)).replace("{1}", nf.format(this.drawCap.total)));
+        }
         const dk = this.uiDark;
         const palette = this.host.colorPalette as powerbi.extensibility.ISandboxExtendedColorPalette;
         const hc = !!(palette && palette.isHighContrast);
         const fg = hc ? palette.foreground.value : this.awaitingSegment ? (dk ? DARK_SUBTLE : "#6E6E6E") : (dk ? "#F0821E" : "#B35A00");
         const bg = hc ? palette.background.value : dk ? this.darkPaper() : "#FFFFFF";
         const f = Math.round(9.5 * this.fontK);
-        const w = Math.min(width - 12, this.textWidth(text, f) + 12);
         const g = this.el("g", { "data-icd": "load-state" }, this.svg);
-        this.el("rect", {
-            x: width - 6 - w, y: height - 6 - f - 6, width: w, height: f + 6, rx: 3,
-            fill: bg, "fill-opacity": 0.92, stroke: fg, "stroke-width": 0.8
-        }, g);
-        const t = this.el("text", {
-            x: width - 12, y: height - 6 - 4.5, "text-anchor": "end", "font-size": f,
-            fill: fg, "font-family": FONT
-        }, g);
-        t.textContent = this.truncate(text, w - 10, f);
+        lines.forEach((text, i) => {
+            const up = i * (f + 6 + 3);
+            const w = Math.min(width - 12, this.textWidth(text, f) + 12);
+            this.el("rect", {
+                x: width - 6 - w, y: height - 6 - f - 6 - up, width: w, height: f + 6, rx: 3,
+                fill: bg, "fill-opacity": 0.92, stroke: fg, "stroke-width": 0.8
+            }, g);
+            const t = this.el("text", {
+                x: width - 12, y: height - 6 - 4.5 - up, "text-anchor": "end", "font-size": f,
+                fill: fg, "font-family": FONT
+            }, g);
+            t.textContent = this.truncate(text, w - 10, f);
+        });
     }
 
     /** 1.53: unknown rowType tokens are ignored, but never silently — one subtle
@@ -3567,14 +3587,26 @@ export class Visual implements IVisual {
         const suffix = this.unitSuffixOn;
         const fin = this.financeFmt;
         const ppOf = (v: number): number => cap ? capDecimals(v / ((unit || 1) * fdiv(v)), prec) : prec;
+        // 1.60 (certification B4): beside an "Other" of thousands of categories nearly every
+        // label rounds to zero, and that text depends only on precision and sign. It is built
+        // once per precision, sign and kind; percent, per mille and exponent formats scale the
+        // value and keep the full path
+        const zeroMemo = new Map<number, string>();
+        const memoOk = !/[%‰eE]/.test((sc ? sc.stripped : fmtStr) ?? "");
+        const zeroKey = (v: number, pp: number, kind: number): number =>
+            memoOk && v !== 0 && Math.abs(v) / ((unit || 1) * fdiv(v)) * Math.pow(10, pp) < 0.4
+                ? pp * 4 + (v < 0 ? 2 : 0) + kind : -1;
         const plain = (v: number): string => {
             // at most 3 digits (IBCS): 161,8K → 162K, 18,46M → 18,5M; never more
             // decimals than the pane asks for
             const pp = ppOf(v);
+            const k = zeroKey(v, pp, 0);
+            const hit = k >= 0 ? zeroMemo.get(k) : undefined;
+            if (hit != null) { return hit; }
             let t = at(pp).format(v / fdiv(v));
             // below the display limit ("0,00M"): a plain zero, no unit, no sign
-            if (!/[1-9]/.test(t)) { return "0"; }
-            if (!suffix) { t = stripUnitText(t); }
+            if (!/[1-9]/.test(t)) { t = "0"; } else if (!suffix) { t = stripUnitText(t); }
+            if (k >= 0) { zeroMemo.set(k, t); }
             return t;
         };
         const f: CkFormatter = {
@@ -3589,8 +3621,13 @@ export class Visual implements IVisual {
             // unit extraction (title block, scatter axis titles): always with the suffix
             raw: (v: number) => at(prec).format(v / fdiv(v)),
             zeroAt: (v: number) => {
-                const t = at(ppOf(v)).format(Math.abs(v) / fdiv(Math.abs(v))).replace(/^[-−]/, "");
-                return suffix ? t : stripUnitText(t);
+                const pp = ppOf(v), k = zeroKey(Math.abs(v), pp, 1);
+                const hit = k >= 0 ? zeroMemo.get(k) : undefined;
+                if (hit != null) { return hit; }
+                let t = at(pp).format(Math.abs(v) / fdiv(Math.abs(v))).replace(/^[-−]/, "");
+                t = suffix ? t : stripUnitText(t);
+                if (k >= 0) { zeroMemo.set(k, t); }
+                return t;
             }
         };
         return f as IValueFormatter;
@@ -6801,6 +6838,7 @@ export class Visual implements IVisual {
         // svg once everything is drawn (dry runs into detached svgs leave none)
         this.scaleMarks = [];
         this.scaleCell = null;
+        this.drawCap = null;
         try { this.renderDeck(points, width, height); } finally { this.scaleCell = null; }
         this.writeScaleMarks();
     }
@@ -7102,6 +7140,20 @@ export class Visual implements IVisual {
             const known = members.filter(m => this.lineR12Src.has(m.name)).map(m => this.lineR12Src.get(m.name) ?? null);
             if (known.length > 0) { this.lineR12Src.set(name, known.find(x => x != null) ?? null); }
         };
+        // 1.60 (certification B4): drawing modes keep at most DRAW_CAT_CAP categories per tile —
+        // the largest ones (by value, stacks by total) in data order plus one rest category;
+        // the table, the P&L statement, rowType structures and the scatter keep all rows
+        this.drawCap = null;
+        if (!isTable && !isPnl && !isScatter && !points.some(p => p.rowType != null)) {
+            for (const g of groups) {
+                const capped = this.capDrawCategories(g.pts, isStacked);
+                if (capped) {
+                    this.drawCap = { shown: DRAW_CAT_CAP, total: Math.max(this.drawCap?.total ?? 0, capped.total) };
+                    g.pts = capped.pts;
+                }
+            }
+            if (this.drawCap) { points = groups.flatMap(g => g.pts); }
+        }
         // the original groups before Top N (the reference tile and the Ø basis use all of them)
         let multOrig: { name: string | null; pts: DataPoint[] }[] | null = null;
         if (groups.length > 1 && groups[0].name != null && !isScatter) {
@@ -24147,6 +24199,22 @@ export class Visual implements IVisual {
             .sort((a, b) => (Number(a.r) - Number(b.r)) || (a.r ? a.i - b.i : (b.k - a.k) || (a.i - b.i)))
             .map(x => x.c);
         return order.flatMap(c => points.filter(p => p.cat === c));
+    }
+
+    /**
+     * 1.60 (certification B4): more than DRAW_CAT_CAP categories in a tile of a drawing mode —
+     * the largest ones by the Top-N ranking (applyTopN, stacks applyTopNStacked) stay, IN DATA
+     * ORDER (a time axis keeps its order), the rest is one "Other (n)" category at the end.
+     * null = at most DRAW_CAT_CAP categories, nothing changes.
+     */
+    private capDrawCategories(pts: DataPoint[], stacked: boolean): { pts: DataPoint[]; total: number } | null {
+        const cats = new Map<string, number>();
+        for (const p of pts) { if (!cats.has(p.cat)) { cats.set(p.cat, cats.size); } }
+        if (cats.size <= DRAW_CAT_CAP) { return null; }
+        const top = stacked ? this.applyTopNStacked(pts, DRAW_CAT_CAP) : this.applyTopN(pts, DRAW_CAT_CAP);
+        const restKey = (p: DataPoint) => !cats.has(p.cat);
+        const head = top.filter(p => !restKey(p)).sort((a, b) => (cats.get(a.cat) as number) - (cats.get(b.cat) as number));
+        return { pts: [...head, ...top.filter(restKey)], total: cats.size };
     }
 
     /** keeps the N largest categories (by base value) and aggregates the tail into one "Rest" row */

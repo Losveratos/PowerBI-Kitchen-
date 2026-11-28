@@ -696,6 +696,7 @@
   "Es_MessageEmpty": "Aún no hay mensaje propio: introduce el título y el texto en el panel de formato, en «Estado vacío».",
   "Load_Progress": "⏳ {0} filas cargadas … cargando más",
   "Load_SelfCap": "{0} filas cargadas: límite superior del objeto visual, no se cargan más filas",
+  "Load_DrawCap": "{0} de {1} categorías dibujadas, el resto agrupado",
   "Load_HostCap": "Límite de filas alcanzado: el host no entrega más segmentos, datos incompletos",
   "Enum_EmptyMode_Hub": "Centro de inicio (empezar, recorrido, plantillas, demostración, campos)",
   "Es_Hub": "☰ Centro de inicio",
