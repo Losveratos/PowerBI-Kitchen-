@@ -638,6 +638,52 @@ const SMARTSTART_MONTHS = [
     "dez", "dezember", "dec", "december"
 ];
 
+/**
+ * 1.60 (review R2): sortable key of a period label for the category cap of a time axis, or
+ * null. Whole-label patterns only: ISO and German/US dates, years, quarters, month names with
+ * or without a year, calendar weeks. kind tells the patterns apart (keys of different kinds
+ * do not compare); 2-digit years count as 20xx.
+ */
+export function periodKey(label: string): { kind: string; key: number } | null {
+    const t = label.trim().toLowerCase();
+    const yr = (y: string) => { const n = parseInt(y, 10); return y.length <= 2 ? 2000 + n : n; };
+    const mon = (w: string): number => {
+        const m = w.replace(/\.$/, "");
+        const pre = m.slice(0, 3);
+        const idx: { [k: string]: number } = { jan: 1, feb: 2, "mär": 3, mar: 3, mrz: 3, mae: 3, apr: 4, mai: 5, may: 5, jun: 6,
+            jul: 7, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, dez: 12, dec: 12 };
+        return SMARTSTART_MONTHS.includes(m) || (m.length === 3 && idx[pre] != null) ? (idx[pre] ?? 0) : 0;
+    };
+    let m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(t);
+    if (m) { return { kind: "d", key: +m[1] * 10000 + +m[2] * 100 + +m[3] }; }
+    m = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/.exec(t);
+    if (m) { return { kind: "d", key: yr(m[3]) * 10000 + +m[2] * 100 + +m[1] }; }
+    m = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(t);
+    if (m) {
+        const a = +m[1], b = +m[2];
+        return a > 12 ? { kind: "d", key: yr(m[3]) * 10000 + b * 100 + a } : { kind: "d", key: yr(m[3]) * 10000 + a * 100 + b };
+    }
+    m = /^((?:19|20|21)\d{2})$/.exec(t);
+    if (m) { return { kind: "y", key: +m[1] }; }
+    m = /^q(?:uartal)?\s*([1-4])\s*[/-]?\s*(\d{2}|\d{4})$/.exec(t) || null;
+    if (m) { return { kind: "q", key: yr(m[2]) * 10 + +m[1] }; }
+    m = /^(\d{4})\s*[-/ ·]*\s*q(?:uartal)?\s*([1-4])$/.exec(t);
+    if (m) { return { kind: "q", key: +m[1] * 10 + +m[2] }; }
+    m = /^q(?:uartal)?\s*([1-4])$/.exec(t);
+    if (m) { return { kind: "q0", key: +m[1] }; }
+    m = /^([a-zäöüß]+\.?)\s*[-/ ]?\s*('?\d{2}|\d{4})$/.exec(t);
+    if (m && mon(m[1]) > 0) { return { kind: "m", key: yr(m[2].replace("'", "")) * 100 + mon(m[1]) }; }
+    m = /^(\d{4})\s*[-/ ·]*\s*([a-zäöüß]+\.?)$/.exec(t);
+    if (m && mon(m[2]) > 0) { return { kind: "m", key: +m[1] * 100 + mon(m[2]) }; }
+    m = /^([a-zäöüß]+\.?)$/.exec(t);
+    if (m && mon(m[1]) > 0) { return { kind: "m0", key: mon(m[1]) }; }
+    m = /^(?:kw|cw|w)\s?(\d{1,2})(?:\s*[-/ ]\s*(\d{2}|\d{4}))?$/.exec(t);
+    if (m) { return m[2] ? { kind: "w", key: yr(m[2]) * 100 + +m[1] } : { kind: "w0", key: +m[1] }; }
+    m = /^(\d{4})\s*[-/ ·]*\s*(?:kw|cw|w)\s?(\d{1,2})$/.exec(t);
+    if (m) { return { kind: "w", key: +m[1] * 100 + +m[2] }; }
+    return null;
+}
+
 interface DataPoint {
     cat: string;
     /** per-level labels when the category field is an expanded hierarchy (else null) */
@@ -1988,6 +2034,12 @@ export class Visual implements IVisual {
      *  and its display name (used in the dismiss signature) — computed once in parseData */
     private smartStartCatCount = 0;
     private smartStartCatIsTime = false;
+    /** 1.60 (review R2): the DRAWN category axis is a time axis (its leaf level holds Date
+     *  values or mostly period labels); a hierarchy Year › Customer is none */
+    private capTimeAxis = false;
+    /** 1.60 (review R1, R2): time key per category (Date value, else periodKey of the joined
+     *  levels) when every category has one of the same kind, else null (axis order) */
+    private capTimeKey: Map<string, number> | null = null;
     private smartStartCatFieldName: string | null = null;
     /** Smart-Start: signature of the suggestion the user last dismissed (bookmarkable,
      *  chart.smartStartDismissed) — NOT a pane slice, same pattern as cardSortSel */
@@ -3102,6 +3154,46 @@ export class Visual implements IVisual {
         } else {
             this.smartStartCatCount = 0;
             this.smartStartCatIsTime = false;
+        }
+        // 1.60 (review R1, R2): is the drawn axis (the leaf level that forms p.cat) a time
+        // axis, and which time key does each category carry
+        this.capTimeAxis = false;
+        this.capTimeKey = null;
+        {
+            const lv = catCols?.filter(c => c.source.roles?.["category"]) ?? [];
+            const leaf = lv[lv.length - 1];
+            if (leaf) {
+                const seen = new Set<string>();
+                const leafLabels: string[] = [];
+                let leafDate = false;
+                for (const v of leaf.values) {
+                    if (v instanceof Date) { leafDate = true; }
+                    const lbl = this.categoryLabel(v);
+                    if (!seen.has(lbl)) { seen.add(lbl); leafLabels.push(lbl); }
+                }
+                this.capTimeAxis = leafDate || this.looksLikeTime(leafLabels);
+                if (this.capTimeAxis) {
+                    const keys = new Map<string, number>();
+                    let kind: string | null = null, ok = true;
+                    for (let i = 0; i < leaf.values.length && ok; i++) {
+                        const labels = lv.map(l => this.categoryLabel(l.values[i]));
+                        const cat = labels.join(" · ");
+                        if (keys.has(cat)) { continue; }
+                        const raw = leaf.values[i];
+                        if (lv.length === 1 && raw instanceof Date) {
+                            if (kind != null && kind !== "date") { ok = false; break; }
+                            kind = "date";
+                            keys.set(cat, raw.getTime());
+                            continue;
+                        }
+                        const pk = periodKey(labels.join(" "));
+                        if (!pk || (kind != null && kind !== pk.kind)) { ok = false; break; }
+                        kind = pk.kind;
+                        keys.set(cat, pk.key);
+                    }
+                    this.capTimeKey = ok && keys.size > 0 ? keys : null;
+                }
+            }
         }
         const valueCols = dataView?.categorical?.values;
         // 1.60 review: reset before the early return, a stale role value kept capOverflow visible
@@ -7460,9 +7552,9 @@ export class Visual implements IVisual {
         // rowType structures and the scatter keep all rows
         this.drawCap = null;
         if (!isTable && !isPnl && !isScatter && !points.some(p => p.rowType != null)) {
-            // a time axis (the Smart-Start detection: Date values or mostly time labels; a
+            // a time axis (the drawn leaf level holds Date values or mostly period labels; a
             // running total implies one) keeps the LAST periods, without a rest row
-            this.drawCap = this.capDrawGroups(groups, this.smartStartCatIsTime || cumulativeOn);
+            this.drawCap = this.capDrawGroups(groups, this.capTimeAxis || cumulativeOn);
         }
         // 1.49: the ⇅ chip is locked when impact order and data order coincide in
         // every tile — the click would change nothing either way
@@ -24395,33 +24487,63 @@ export class Visual implements IVisual {
         const total = order.size;
         if (total <= DRAW_CAT_CAP + 1) { return null; }
         if (time) {
-            const from = total - DRAW_CAT_CAP;
-            for (const g of groups) { g.pts = g.pts.filter(p => (order.get(p.cat) as number) >= from); }
+            // review R1/R2: the last periods by time (Date value or period key), else by the axis
+            // order of the tiles merged (a tile without the early periods does not move them back)
+            const keys = this.capTimeKey;
+            let seq: string[];
+            if (keys && [...order.keys()].every(c => keys.has(c))) {
+                seq = [...order.keys()].sort((a, b) => ((keys.get(a) as number) - (keys.get(b) as number))
+                    || ((order.get(a) as number) - (order.get(b) as number)));
+            } else {
+                seq = this.mergeAxisOrder(groups);
+            }
+            const keepT = new Set(seq.slice(seq.length - DRAW_CAT_CAP));
+            for (const g of groups) { g.pts = g.pts.filter(p => keepT.has(p.cat)); }
             return { shown: DRAW_CAT_CAP, total, time: true };
         }
-        // categories that never fold: rest rows of the data and of earlier steps, comments,
-        // highlight names and ellipse addresses ("Dez@Software", "Nord|Jan" → Dez, Jan)
+        // categories that stay before the ranking (review R3: they count against the cap and
+        // are capped by rank themselves when they exceed it): rest rows of the data and of
+        // earlier steps and highlighted categories (names, row type flag "emphasize", ellipse
+        // addresses "Dez@Software", "Nord|Jan", also a hierarchy's leaf name) first, categories
+        // with a comment while room is left
         const tokens = new Set<string>();
-        for (const raw of String(this.formattingSettings.chartCard.highlight.value || "").split(",")) {
-            const t = raw.trim().toLowerCase();
-            if (!t) { continue; }
+        for (const t0 of this.listWithFlag(stripEmphRays(String(this.formattingSettings.chartCard.highlight.value)), "emphasize")) {
+            const t = t0.trim();
             const tile = t.split("|").pop() as string;
             [t, t.split("@")[0], tile, tile.split("@")[0]].forEach(x => tokens.add(x.trim()));
         }
-        const keep = new Set<string>();
         const score = new Map<string, number>();
+        const tier1 = new Set<string>(), tier2 = new Set<string>();
+        // review N7: a Top N rest row takes the capped tail instead of a second rest row
+        const restLbl = this.locStr("Label_Rest", "Other");
+        const topRestRx = new RegExp(`^${restLbl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\((\\d+)\\)$`);
+        let topRest: string | null = null;
         for (const g of groups) {
             for (const p of g.pts) {
-                if (isRestRow(p) || p.comment != null || tokens.has(p.cat.trim().toLowerCase())) { keep.add(p.cat); }
                 score.set(p.cat, (score.get(p.cat) ?? 0) + Math.abs(p.value ?? p.pl ?? p.fc ?? 0));
+                if (p.isRest && topRestRx.test(p.cat)) { topRest = p.cat; continue; }
+                const leaf = p.catLevels && p.catLevels.length > 1 ? p.catLevels[p.catLevels.length - 1] : null;
+                if (isRestRow(p) || tokens.has(p.cat.trim().toLowerCase()) || (leaf != null && tokens.has(leaf.trim().toLowerCase()))) {
+                    tier1.add(p.cat);
+                } else if (p.comment != null) {
+                    tier2.add(p.cat);
+                }
             }
         }
-        const ranked = [...order.keys()].filter(c => !keep.has(c))
-            .sort((a, b) => ((score.get(b) as number) - (score.get(a) as number)) || ((order.get(a) as number) - (order.get(b) as number)));
-        for (const c of ranked) { if (keep.size >= DRAW_CAT_CAP) { break; } keep.add(c); }
-        const tailN = total - keep.size;
-        if (tailN <= 0) { return null; }
-        const label = `${this.locStr("Label_Rest", "Other")} (${tailN})`;
+        const byRank = (a: string, b: string) => ((score.get(b) as number) - (score.get(a) as number))
+            || ((order.get(a) as number) - (order.get(b) as number));
+        const keep = new Set<string>();
+        for (const tier of [[...tier1], [...tier2], [...order.keys()]]) {
+            for (const c of tier.sort(byRank)) {
+                if (keep.size >= DRAW_CAT_CAP) { break; }
+                if (c !== topRest) { keep.add(c); }
+            }
+        }
+        const tailCats = [...order.keys()].filter(c => !keep.has(c) && c !== topRest).length;
+        // review N7: never a rest row of a single category
+        if (tailCats <= 1 && topRest == null) { return null; }
+        const prevN = topRest ? parseInt((topRestRx.exec(topRest) as RegExpExecArray)[1], 10) : 0;
+        const label = `${restLbl} (${prevN + tailCats})`;
         for (const g of groups) {
             const head: DataPoint[] = [];
             const tails = new Map<string, DataPoint[]>();
@@ -24441,6 +24563,30 @@ export class Visual implements IVisual {
             g.pts = [...head, ...rest];
         }
         return { shown: keep.size, total, time: false };
+    }
+
+    /** 1.60 (review R1): the category order of a deck as drawn: the tile with the most
+     *  categories, the others' categories inserted after their predecessor in their own tile */
+    private mergeAxisOrder(groups: { pts: DataPoint[] }[]): string[] {
+        const lists = groups.map(g => {
+            const seen = new Set<string>(); const out: string[] = [];
+            for (const p of g.pts) { if (!seen.has(p.cat)) { seen.add(p.cat); out.push(p.cat); } }
+            return out;
+        }).sort((a, b) => b.length - a.length);
+        const seq = lists[0] ? lists[0].slice() : [];
+        const at = new Set(seq);
+        for (const l of lists.slice(1)) {
+            let prev: string | null = null;
+            for (const c of l) {
+                if (!at.has(c)) {
+                    const pos = prev == null ? 0 : seq.indexOf(prev) + 1;
+                    seq.splice(pos, 0, c);
+                    at.add(c);
+                }
+                prev = c;
+            }
+        }
+        return seq;
     }
 
     /** keeps the N largest categories (by base value) and aggregates the tail into one "Rest" row */

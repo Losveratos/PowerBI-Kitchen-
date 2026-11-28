@@ -150,7 +150,7 @@ hält die Rolle leer, wo kein Ist steht: ein Measure, das in jeder Kombination e
 Kategorien in die Abfrage (siehe DAX-Regel unter „Feld-Rollen“). Das Maximum muss über dieselbe Ebene laufen, die das
 Visual zeichnet (hier Region × Monat für Small Multiples; ohne Kacheln reicht der Monat). Tests c1195 bis c1199 (Rolle wie
 `fixedMax` bis aufs Byte, Vorrang über die Zahl, leere Rolle, größter Wert je Abfrage, `scaleVarMax`, Small Multiples,
-Kappung, Wasserfall, Tabelle). Damals 1021 resjson-Keys je Sprache, heute 1066. Feld-Einführung (Startseite ohne Daten) und Hub nennen die
+Kappung, Wasserfall, Tabelle). Damals 1021 resjson-Keys je Sprache, heute 1068. Feld-Einführung (Startseite ohne Daten) und Hub nennen die
 beiden Rollen bewusst nicht (Entscheidung 28.11.2026: die Seiten bleiben bytegleich).
 
 *Vorlagen-Schlüssel.* `TPL_SINCE_158` heißt jetzt `TPL_LATER_KEYS` (gleiche Regel: ein Vorlagen-Schlüssel, der nach der
@@ -286,24 +286,32 @@ r, rx, ry) zu 0, jedes andere Attribut entfällt dann; negative Größen (`SIZE_
 *B4 · Kategorien-Deckel der zeichnenden Modi.* Keine Property. `DRAW_CAT_CAP = 5000` (neben `FETCH_MAX_ROWS = 30000`).
 `capDrawGroups(groups, time)` läuft in `renderDeck` direkt nach dem Block „cumulative (YTD) view“, also nach Kumulation,
 R12/Periodenspalten, Σ-/Ø-/Rest-Kacheln, Ø-Basis (`applyAvgBasis`), Ausnahmefilter und Top N; nicht für Tabelle, GuV,
-Scatter und Daten mit Zeilentyp. Erst ab `DRAW_CAT_CAP + 1` = 5.001 verschiedenen Kategorien über alle Kacheln wird
-gedeckelt (5.001 bleiben, kein „Rest (1)“). Eine gemeinsame Auswahl für alle Kacheln:
-- Zeitachse (`smartStartCatIsTime` aus `parseData`: Kategorie mit `Date`-Werten oder `looksLikeTime` für die Mehrheit
-  der Beschriftungen; zusätzlich jede kumulierte Sicht): die letzten 5.000 Kategorien in Achsen- bzw. Datenreihenfolge,
-  ohne Rest. Hinweis `Load_DrawCapTime` („Letzte {0} von {1} Perioden gezeichnet“).
+Scatter und Daten mit Zeilentyp. Gedeckelt wird erst ab `DRAW_CAT_CAP + 2` = 5.002 verschiedenen Kategorien über alle
+Kacheln (bei 5.001 bleibt alles, kein „Rest (1)“). Eine gemeinsame Auswahl für alle Kacheln:
+- Zeitachse: `capTimeAxis` aus `parseData` (die unterste Kategorie-Ebene, die `p.cat` bildet, hat `Date`-Werte oder
+  `looksLikeTime` trifft die Mehrheit ihrer Beschriftungen; eine Hierarchie Jahr › Kunde ist keine Zeitachse), zusätzlich
+  jede kumulierte Sicht. Die letzten 5.000 nach `capTimeKey` (Zeitstempel bei `Date`-Werten einer Ebene, sonst
+  `periodKey(Ebenen mit Leerzeichen)` für alle Kategorien derselben Art: Datum, Jahr, Quartal, Monat, KW), sonst nach
+  `mergeAxisOrder` (Kachel mit den meisten Kategorien, fehlende Kategorien der anderen hinter ihrem Vorgänger). Ohne
+  Rest und ohne Ausnahmen für markierte Kategorien. Hinweis `Load_DrawCapTime` („Letzte {0} von {1} Perioden gezeichnet“).
 - sonst: Rang je Kategorie = Σ |`value ?? pl ?? fc`| über alle Punkte und Kacheln, Gleichstand nach Datenreihenfolge.
-  Fest im Kopf (zählen mit): `isRestRow` (benannte Rest-Zeilen, Top-N-Rest, Sammelzeile des Ausnahmefilters),
-  Kategorien mit Kommentar und Kategorien, deren Name in `chart.highlight` steht (auch `Kat@Serie` und `Kachel|Kat`).
-  Kopf-Kategorien behalten alle Punkte in Datenreihenfolge; der Rest wird je `stackSeries` und `sfKind` mit
+  Reihenfolge der Auffüllung bis 5.000: (1) `isRestRow` (benannte Rest-Zeilen, Sammelzeile des Ausnahmefilters) und
+  Hervorhebungen (`listWithFlag(stripEmphRays(chart.highlight), "emphasize")`, Adressen `Kat@Serie`, `Kachel|Kat`, auch
+  der Blattname bei Hierarchien), (2) Kategorien mit Kommentar, (3) alle übrigen, jeweils nach Rang; auch (1) und (2)
+  werden so gekappt. Eine Top-N-Rest-Zeile („Rest (n)“ mit `isRest`) nimmt den Deckel-Rest auf (eine Zeile, Zahl
+  addiert). Kopf-Kategorien behalten alle Punkte in Datenreihenfolge; der Rest wird je `stackSeries` und `sfKind` mit
   `aggregateTail` zu „Rest (n)“ am Ende (n = Zahl der Kategorien). Hinweis `Load_DrawCap`.
 `this.drawCap = { shown, total, time }` nur, wenn wirklich gedeckelt wurde; `drawLoadState` setzt die Zeile über eine
 Lade-/Obergrenzen-Zeile (gleiche Farbe, Abstand 3 px), in jeder Ansicht. `applyTopNStacked` und `stackLayout` nutzen
 Maps/Sets (vorher quadratisch: Stapel 10.000 × 3 brauchte 23 s), Ausgabe unverändert. Dazu im `buildFormatter` ein
-Merkspeicher für Beschriftungen, die auf null runden (`zeroKey`). Messung wie `belege\03-performance.md` (Nachladen bis
-30.000, „bis Frame“): Säulen etwa 1,2 s (erster Lauf einer Sitzung bis 3,9 s), Balken 1,2 bis 1,6 s, Linie 1,2 bis 1,5 s, KPI-Karten 1,1 bis 1,8 s, Tabelle 0,8 s; Stapel 10.000 × 3 und 15.000 × 2 (800 × 400, ein update) 1,9 bis 2,5 s statt 23 bis 34 s. Gewollt geändert: c211 (30.000 Zeilen, 5.000 + Rest und zwei Hinweiszeilen). Tests c1220
+Merkspeicher für Beschriftungen, die auf null runden (`zeroKey`). Grenzen: Zählung über die Vereinigung der Kategorien
+(6 Kacheln × 5.000 bleiben ungedeckelt); mit Stapelblöcken steht die Deckel-Rest-Zeile außerhalb der Blöcke; auf der
+Zeitachse rechnen Titel-Σ und Jahressäule über die gezeichneten Perioden. Messung wie `belege\03-performance.md`:
+(Nachladen bis 30.000, Zeit bis zum nächsten Bild, Dateien `perf2\repro-b4n-1.json` und `-2.json`): Säulen 0,87 bis 0,91 s, Balken 0,92 bis 0,95 s, Linie 0,80 bis 0,83 s, KPI-Karten 0,81 s, Tabelle 0,53 bis 0,54 s; Stapelsäulen 10.000 × 3 0,66 bis 0,67 s und Stapelbalken 15.000 × 2 0,58 bis 0,61 s für ein `update()` bei 800 × 400 (`perf2\stack-b4n-1.out`, `-2.out`; vorher 23 bis 34 s). Auf einem belasteten Rechner lagen dieselben Läufe bis 3,6 s (`perf2\repro-capA.json`, `repro-cmp.json`); vorher 6 bis 10 s. Gewollt geändert: c211 (30.000 Zeilen, 5.000 + Rest und zwei Hinweiszeilen). Tests c1220
 bis c1220s, c1223 bis c1223m (Zeitachse, Small Multiples), c1224 (Stapel 10.000 × 3 mit Zeitgrenze), c1225 (Serien),
-c1226 (YTD), c1227 (Top N), c1228 (Σ-Kachel), c1229 (Betrag, feste Kategorien), c1230 (5.001). 1063 resjson-Keys je
-Sprache, mit `Load_DrawCapTime` 1066.
+c1226 (YTD), c1227 (Top N), c1228 (Σ-Kachel), c1229 (Betrag, feste Kategorien), c1230 (5.001), c1241 bis c1244
+(versetzte Kacheln, Achsenreihenfolge, Jahr › Kunde, absteigende Daten, Kommentar überall, Flag emphasize, Top N 5.500,
+`periodKey`). 1068 resjson-Keys je Sprache.
 
 *Namen ohne „IBCS“.* Nur Texte: Anzeigenamen (`Card_IbcsTitle` „ChartKitchen-Titel“, `Card_Colors` „Farben“,
 `Title_Show`, `Enum_Orientation_Table`/`_Pnl`, `Chart_Template` „Chart-Vorlage“), Oberfläche (`Hub_*`, `Tour_1_B`,

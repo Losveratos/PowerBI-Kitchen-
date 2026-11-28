@@ -80,24 +80,31 @@
   Prozentformat wird je Gebietsschema zwischengespeichert (bei 30.000 Kategorien etwa 60 % schneller). Die Zeichnung
   bleibt gleich.
 - **Höchstens 5.000 Kategorien in zeichnenden Modi.** Säulen, Balken, Linie, Stapel, KPI-Karten und die anderen
-  zeichnenden Modi zeichnen ab 5.002 Kategorien höchstens 5.000. Gerankt wird je Kategorie nach dem Betrag
-  (Summe von |AC bzw. PL bzw. FC| über alle ihre Punkte), große Verluste und reine Planperioden bleiben also sichtbar. Die
-  5.000 stehen mit allen ihren Punkten (alle Serien) in der Reihenfolge der Daten, der Rest wird am Ende zu „Rest (n)“
-  zusammengefasst, je Serie eine Rest-Zeile. Immer gezeichnet (sie zählen zu den 5.000): Rest-Zeilen der Daten
-  („Sonstige“), Kategorien mit Kommentar und Kategorien aus „Kategorien hervorheben“ (auch als Ellipsen-Adresse). Auf
-  einer Zeitachse (Datumswerte oder überwiegend Zeitbeschriftungen wie Monat, Quartal, KW, Jahr, Datum; dieselbe
-  Erkennung wie Smart-Start) und bei kumulierter Sicht bleiben stattdessen die letzten 5.000 Perioden in der Reihenfolge
-  der Achse, ohne Rest. Der Deckel greift erst nach kumulierten Werten (YTD, QTD, R12), Top N, Ausnahmefilter,
-  Σ-/Ø-Kacheln und Ø-Basis, die damit alle Daten sehen; kürzt Top N oder der Filter ohnehin, gibt es keinen Deckel. In
-  Small Multiples zeigen alle Kacheln dieselbe Auswahl und denselben Rest. Unten rechts steht der Hinweis „5.000 von N
-  Kategorien gezeichnet, Rest zusammengefasst“ bzw. „Letzte 5.000 von N Perioden gezeichnet“, auch in der Leseansicht;
-  greift zusätzlich die Obergrenze von 30.000 Zeilen, stehen beide Zeilen übereinander. Ungedeckelt bleiben Tabelle
-  (bis 30.000 Zeilen), Scatter, GuV und Daten mit Zeilentyp. Wirkung (Nachladen bis 30.000, Zeit bis zum nächsten
-  Bild): Säulen etwa 1,2 s (erster Lauf einer Sitzung bis 3,9 s), Balken 1,2 bis 1,6 s, Linie 1,2 bis 1,5 s, KPI-Karten 1,1 bis 1,8 s, Tabelle 0,8 s; Stapel 10.000 × 3 und 15.000 × 2 (800 × 400, ein update) 1,9 bis 2,5 s statt 23 bis 34 s (vorher 6 bis 10 s; zusätzlich werden auf null gerundete Beschriftungen je Genauigkeit nur einmal
-  formatiert). **Bestehende Berichte mit mehr als 5.001 Kategorien in einem zeichnenden Modus ändern sich sichtbar**
-  (Rest-Kategorie mit großem Wert, Skala und Beschriftungen danach, auf Zeitachsen fehlen die ältesten Perioden); bis
-  5.001 Kategorien bleibt alles gleich. Interne Folge: `applyTopNStacked` und `stackLayout` arbeiten mit Maps und
-  Sets und sind auch bei großem Top N linear (Zeichnung unverändert).
+  zeichnenden Modi zeichnen ab 5.002 Kategorien (gezählt über alle Kacheln) höchstens 5.000. Gerankt wird je Kategorie
+  nach dem Betrag (Summe von |AC bzw. PL bzw. FC| über alle ihre Punkte), große Verluste und reine Planperioden bleiben
+  also sichtbar. Die 5.000 stehen mit allen ihren Punkten (alle Serien) in der Reihenfolge der Daten, der Rest wird am
+  Ende zu „Rest (n)“ zusammengefasst, je Serie eine Rest-Zeile; eine Rest-Zeile aus Top N nimmt den Deckel-Rest mit auf.
+  Zuerst gezeichnet (sie zählen zu den 5.000 und werden bei mehr als 5.000 selbst nach Rang gekappt): Rest-Zeilen der
+  Daten („Sonstige“) und hervorgehobene Kategorien („Kategorien hervorheben“, Zeilentyp-Flag „emphasize“, Ellipsen-
+  Adressen, Blattnamen einer Hierarchie); danach Kategorien mit Kommentar, solange Platz ist. Auf einer Zeitachse (die
+  gezeichnete, unterste Kategorie-Ebene hat Datumswerte oder überwiegend Zeitbeschriftungen wie Monat, Quartal, KW, Jahr,
+  Datum) und bei kumulierter Sicht bleiben stattdessen die letzten 5.000 Perioden, ohne Rest: nach Datum bzw. nach der
+  erkannten Periode (auch bei absteigend sortierten Daten die neuesten), sonst in der Achsenreihenfolge der Kacheln;
+  eine Hierarchie Jahr › Kunde gilt nicht als Zeitachse. Der Deckel greift erst nach kumulierten Werten (YTD, QTD, R12),
+  Top N, Ausnahmefilter, Σ-/Ø-Kacheln und Ø-Basis, die damit alle Daten sehen; kürzt Top N oder der Filter ohnehin,
+  gibt es keinen Deckel. In Small Multiples zeigen alle Kacheln dieselbe Auswahl und denselben Rest. Unten rechts steht
+  der Hinweis „5.000 von N Kategorien gezeichnet, Rest zusammengefasst“ bzw. „Letzte 5.000 von N Perioden gezeichnet“,
+  auch in der Leseansicht; greift zusätzlich die Obergrenze von 30.000 Zeilen, stehen beide Zeilen übereinander.
+  Ungedeckelt bleiben Tabelle (bis 30.000 Zeilen), Scatter, GuV und Daten mit Zeilentyp. Grenzen: Auf der Zeitachse gibt
+  es keine Ausnahmen, die Achse bleibt lückenlos; Kommentare und Hervorhebungen älterer Perioden entfallen dann (die
+  Kommentarnummern zählen weiter ab der ersten Periode der Daten), Titel-Σ und Jahressäule rechnen über die gezeichneten
+  Perioden, kumulierte Werte über alle. Gezählt wird die Vereinigung der Kategorien, nicht die Marken: 6 Kacheln mit
+  denselben 5.000 Kategorien bleiben ungedeckelt (30.000 Marken), 4 Kacheln mit je 2.000 eigenen werden gedeckelt. Mit
+  Stapelblöcken steht die Deckel-Rest-Zeile außerhalb der Blöcke. Wirkung (Nachladen bis 30.000, Zeit bis zum nächsten Bild, Dateien `perf2\repro-b4n-1.json` und `-2.json`): Säulen 0,87 bis 0,91 s, Balken 0,92 bis 0,95 s, Linie 0,80 bis 0,83 s, KPI-Karten 0,81 s, Tabelle 0,53 bis 0,54 s; Stapelsäulen 10.000 × 3 0,66 bis 0,67 s und Stapelbalken 15.000 × 2 0,58 bis 0,61 s für ein `update()` bei 800 × 400 (`perf2\stack-b4n-1.out`, `-2.out`; vorher 23 bis 34 s). Auf einem belasteten Rechner lagen dieselben Läufe bis 3,6 s (`perf2\repro-capA.json`, `repro-cmp.json`); vorher 6 bis 10 s. Zusätzlich werden auf null gerundete
+  Beschriftungen je Genauigkeit nur einmal formatiert. **Bestehende Berichte mit mehr als 5.001 Kategorien in einem
+  zeichnenden Modus ändern sich sichtbar** (Rest-Kategorie mit großem Wert, Skala und Beschriftungen danach, auf
+  Zeitachsen fehlen die ältesten Perioden); bis 5.001 Kategorien bleibt alles gleich. Interne Folge: `applyTopNStacked`
+  und `stackLayout` arbeiten mit Maps und Sets und sind auch bei großem Top N linear (Zeichnung unverändert).
 - **Namen ohne „IBCS“.** Formatbereich und Oberfläche nennen IBCS nicht mehr als Bezeichnung (alle vier Sprachen):
   Karte „IBCS-Titel“ heißt „ChartKitchen-Titel“ (Schalter „Titel anzeigen“), „IBCS-Farben“ heißt „Farben“, die
   Chart-Typen „Tabelle (IBCS)“ und „GuV-Statement (IBCS)“ heißen „Tabelle“ und „GuV-Statement“, „IBCS-Chart-Vorlage“

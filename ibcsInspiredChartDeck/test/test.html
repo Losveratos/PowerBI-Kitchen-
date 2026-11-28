@@ -13311,5 +13311,88 @@ setTimeout(() => {
 }
 // ---- CK160-DEZ-END
 </script>
+<script>
+// ---- CK160-B4N · cap after the second review (time order, drawn axis, fixed categories, Top N)
+{
+  const capSpy = (fn) => {
+    const P = Visual.prototype, o = P.capDrawGroups; let rec = null;
+    P.capDrawGroups = function (groups, time) {
+      const r = o.call(this, groups, time);
+      rec = { res: r, time, tiles: groups.map(g => ({ name: g.name, pts: g.pts.slice() })) };
+      return r;
+    };
+    try { fn(); } finally { P.capDrawGroups = o; }
+    return rec;
+  };
+  const day0 = Date.UTC(2005, 0, 1);
+  const iso = i => new Date(day0 + i * 864e5).toISOString().slice(0, 10);
+  const cats = pts => [...new Set(pts.map(p => p.cat))];
+  const rests = pts => pts.filter(p => p.isRest && /\(\d+\)$/.test(p.cat));
+  const lt = id => [...document.querySelectorAll(`#${id} [data-icd="load-state"] text`)].map(t => t.textContent);
+  // c1241: Small Multiples on a time axis, the first tile starts later → the last 5.000 days by time
+  addStage("c1241", "CK160 · B4N · Zeitachse, Kachel A ab Tag 3.001 vor Kachel B mit allen 6.000 Tagen → beide bis Tag 6.000, keine Lücke", 900, 320);
+  addStage("c1241m", "CK160 · B4N · kumuliert ohne Datumsform, versetzte Kacheln → Achsenreihenfolge der Kacheln zusammengeführt", 900, 320);
+  {
+    const C = [], M = [], V = [];
+    for (let i = 3000; i < 6000; i++) { C.push(iso(i)); M.push("A"); V.push(10); }
+    for (let i = 0; i < 6000; i++) { C.push(iso(i)); M.push("B"); V.push(20); }
+    const r = capSpy(() => runCap("c1241", dataView(C, [col("actual", V)], { labels: { show: false }, chart: { orientation: "columns" } }, M), 900, 320));
+    const a = cats(r.tiles[0].pts), b = cats(r.tiles[1].pts);
+    check(r.time && a.length === 3000 && a[0] === iso(3000) && b.length === 5000 && b[0] === iso(1000) && b[4999] === iso(5999)
+      && /6\.000/.test(lt("c1241")[0] || ""), `c1241: A ${a.length} ab ${a[0]}, B ${b.length} ${b[0]} bis ${b[b.length - 1]}, Hinweis „${lt("c1241")[0]}“`);
+    const T = i => "T" + String(i).padStart(5, "0"), C2 = [], M2 = [], V2 = [];
+    for (let i = 3000; i < 6000; i++) { C2.push(T(i)); M2.push("A"); V2.push(1); }
+    for (let i = 0; i < 6000; i++) { C2.push(T(i)); M2.push("B"); V2.push(1); }
+    const r2 = capSpy(() => runCap("c1241m", dataView(C2, [col("actual", V2)], { labels: { show: false }, chart: { orientation: "line", cumulative: true } }, M2), 900, 320));
+    const b2 = cats(r2.tiles.find(t => t.name === "B").pts);
+    check(r2.time && b2.length === 5000 && b2[0] === T(1000) && b2[4999] === T(5999), `c1241m: B ${b2[0]} bis ${b2[b2.length - 1]}`);
+  }
+  // c1242: hierarchy Year › Customer in bars → not a time axis, ranking with a rest row
+  addStage("c1242", "CK160 · B4N · Balken Jahr › Kunde (6.000 Kunden) → Rang mit Rest, kein Zeitzweig", 600, 300);
+  addStage("c1242d", "CK160 · B4N · Datumsachse absteigend sortiert → die neuesten 5.000 Tage bleiben", 600, 300);
+  {
+    const K = Array.from({ length: 6000 }, (_, i) => "Kunde " + String(i + 1).padStart(5, "0"));
+    const Y = K.map((_, i) => i < 3000 ? "2025" : "2026");
+    const dv = { metadata: { columns: [], objects: { labels: { show: false }, chart: { orientation: "bars" } } }, categorical: {
+      categories: [{ source: { displayName: "Jahr", roles: { category: true } }, values: Y },
+        { source: { displayName: "Kunde", roles: { category: true } }, values: K }],
+      values: [col("actual", K.map((_, i) => 100 + (i * 7919) % 997))] } };
+    const r = capSpy(() => runCap("c1242", dv, 600, 300));
+    check(!r.time && rests(r.tiles[0].pts).length === 1 && cats(r.tiles[0].pts).length === 5001 && /Kategorien|categories/.test(lt("c1242")[0] || ""),
+      `c1242: Zeitzweig ${r.time}, ${cats(r.tiles[0].pts).length} Kategorien, Hinweis „${lt("c1242")[0]}“`);
+    const D = Array.from({ length: 6000 }, (_, i) => iso(5999 - i));
+    const r2 = capSpy(() => runCap("c1242d", dataView(D, [col("actual", D.map(() => 5))], { labels: { show: false }, chart: { orientation: "columns" } }), 600, 300));
+    const cs = new Set(cats(r2.tiles[0].pts));
+    check(r2.time && cs.size === 5000 && cs.has(iso(5999)) && cs.has(iso(1000)) && !cs.has(iso(999)), `c1242d: ${cs.size} Tage, neuester ${cs.has(iso(5999))}, ältester behaltener ${cs.has(iso(1000))}`);
+  }
+  // c1243: every category carries a comment → the cap still holds (5.000 + rest)
+  addStage("c1243", "CK160 · B4N · 6.000 Kategorien, alle mit Kommentar → 5.000 + Rest", 600, 300);
+  addStage("c1243f", "CK160 · B4N · Zeilentyp-Flag emphasize auf einer kleinen Kategorie → bleibt", 600, 300);
+  {
+    const K = Array.from({ length: 6000 }, (_, i) => "K" + String(i + 1).padStart(5, "0"));
+    const r = capSpy(() => runCap("c1243", dataView(K, [col("actual", K.map((_, i) => i + 1)), col("comments", K.map(() => "Status offen"))],
+      { labels: { show: false }, chart: { orientation: "bars" } }), 600, 300));
+    check(cats(r.tiles[0].pts).length === 5001 && rests(r.tiles[0].pts).length === 1, `c1243: ${cats(r.tiles[0].pts).length} Kategorien mit Kommentar-Deckel`);
+    const rt = K.map(c => c === "K00002" ? "emphasize" : null);
+    const r2 = capSpy(() => runCap("c1243f", dataView(K, [col("actual", K.map((_, i) => i + 1))], { labels: { show: false }, chart: { orientation: "bars" } }, null, rt), 600, 300));
+    check(cats(r2.tiles[0].pts).includes("K00002") && !cats(r2.tiles[0].pts).includes("K00003"), "c1243f: K00002 bleibt über das Flag emphasize");
+  }
+  // c1244: Top N 5.500 on 6.000 bars → one rest row only (Top N rest takes the capped tail)
+  addStage("c1244", "CK160 · B4N · Balken 6.000 mit Top N 5.500 → eine Rest-Zeile „Rest (1000)“", 600, 300);
+  {
+    const K = Array.from({ length: 6000 }, (_, i) => "K" + String(i + 1).padStart(5, "0"));
+    const r = capSpy(() => runCap("c1244", dataView(K, [col("actual", K.map((_, i) => i + 1))], { labels: { show: false }, chart: { orientation: "bars", topN: 5500 } }), 600, 300));
+    const rs = rests(r.tiles[0].pts);
+    check(rs.length === 1 && /\(1000\)$/.test(rs[0].cat) && Math.abs(rs[0].value - 500500) < 1e-6, `c1244: Rest ${rs.map(p => p.cat + "=" + p.value).join(", ")}`);
+  }
+  // periodKey: the period patterns of the time order
+  {
+    const pk = x => { const k = ChartKitchen.periodKey(x); return k ? k.kind + ":" + k.key : "null"; };
+    const got = ["2026-03-05", "05.03.2026", "13/03/26", "2026", "Q2 2026", "2026 Q2", "Mär 26", "März 2026", "2026 · Jan", "KW 12 2026", "Jan", "Kunde 7"].map(pk).join(" ");
+    check(got === "d:20260305 d:20260305 d:20260313 y:2026 q:20262 q:20262 m:202603 m:202603 m:202601 w:202612 m0:1 null", `periodKey: ${got}`);
+  }
+}
+// ---- CK160-B4N-END
+</script>
 </body>
 </html>
