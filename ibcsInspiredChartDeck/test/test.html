@@ -9508,9 +9508,10 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     check(totals("c930").length === 2, `c930: zwei Gesamtblasen (${totals("c930").length})`);
     const tc = totals("c930")[0].querySelector("circle");
     check((tc.getAttribute("stroke") || "").toUpperCase() === "#FF0000", "c930: Gesamtblase in der Rezeptfarbe Rot");
-    // die Gesamtblase liegt hinter allen Blasen
-    check(totals("c930").every(t => { const sib = [...t.parentNode.children]; return sib.slice(0, sib.indexOf(t)).every(e => !e.classList.contains("icd-cat"))
-      && sib.some(e => e.classList.contains("icd-cat")); }), "c930: Gesamtblasen vor (unter) den Blasen ihrer Kachel gezeichnet");
+    // 1.60 (1b): C24 setzt scatterTotalLayer=front (Blatt 10E): die Gesamtblase liegt vor allen Blasen
+    // ihrer Kachel (bis 1.59: dahinter, siehe c1207r für den Standard)
+    check(totals("c930").every(t => { const sib = [...t.parentNode.children]; return sib.slice(sib.indexOf(t) + 1).every(e => !e.classList.contains("icd-cat"))
+      && sib.some(e => e.classList.contains("icd-cat")) && t.getAttribute("data-layer") === "front"; }), "c930: Gesamtblasen nach (über) den Blasen ihrer Kachel gezeichnet (C24 front)");
     const vals = sQ("c930", '[data-icd="scatter-value"]').map(t => t.textContent);
     check(["79", "23", "35", "18", "45", "25", "5", "15", "7"].every(v => vals.includes(v)), `c930: Werte in den Blasen (${vals.join(" ")})`);
     const tv = sQ("c930", '[data-icd="scatter-total-value"]').map(t => t.textContent).sort().join(",");
@@ -12731,6 +12732,91 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
   }
 }
 // ---- CK160-KPI-END
+// ---- CK160-SM-START
+// 1.60 Welle 3 Teil 2: small multiples (1a shared scatter axes, 1b total bubble in front, 1c Top N
+// order, 1d rest aggregation, 1e Δ tag at the zero line)
+{
+  const sq = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const svgOf = id => document.querySelector(`#${id} svg`).outerHTML.replace(/icd-(hatch-good|hatch-bad|hatch|prelim|mxclip|scclip)-\d+/g, "icd-$1-N");
+  const reg4 = ["Nord", "Süd", "West", "Ost"];
+  const multU = scatU.map((_, i) => reg4[i % 4]);
+  const scDv = (chart, extra) => dataView(scatU, scatCols(extra || []), scatObj(chart), multU);
+  // ---- c1206 · 1a: 2 × 2 scatter tiles with shared axes; geometry as without
+  addStage("c1206", "CK160 · 1a · Scatter-Kacheln 2 × 2 · gemeinsame Achsen je Zeile und Spalte", 960, 560);
+  addStage("c1206r", "CK160 · 1a · Referenz: Achsen je Kachel", 960, 560);
+  {
+    runCap("c1206", scDv({ multiplesSharedAxes: "rowcol", multiplesColumns: 2 }), 960, 560);
+    runCap("c1206r", scDv({ multiplesColumns: 2 }), 960, 560);
+    const bgs = sq("c1206", "g[data-shared-axes]").map(g => g.getAttribute("data-shared-axes")).join(",");
+    const lines = id => sq(id, "line").map(l => ["x1", "y1", "x2", "y2"].map(a => (+l.getAttribute(a)).toFixed(1)).join()).join("|");
+    const xt = id => sq(id, '[data-icd="scatter-xtick"]').length;
+    check(bgs === "yY,,yx,xX" && lines("c1206") === lines("c1206r") && xt("c1206") * 2 === xt("c1206r"),
+      `c1206: Kacheln ${bgs}, Achsenlinien gleich ${lines("c1206") === lines("c1206r")}, X-Werte ${xt("c1206")} statt ${xt("c1206r")}`);
+  }
+  // ---- c1207 · 1b: the total bubble in front (last mark, outline takes the pointer)
+  addStage("c1207", "CK160 · 1b · Gesamtblase davor (scatterTotalLayer=front)", 960, 460);
+  addStage("c1207r", "CK160 · 1b · Referenz Gesamtblase dahinter", 960, 460);
+  {
+    const bub = [col("bubbleSize", scatSize, "#,0", null, "Mitarbeitende")];
+    runCap("c1207", dataView(scatU, scatCols(bub), scatObj({ scatterTotalBubble: true, scatterTotalLayer: "front" })), 960, 460);
+    runCap("c1207r", dataView(scatU, scatCols(bub), scatObj({ scatterTotalBubble: true })), 960, 460);
+    const tot = id => sq(id, '[data-icd="scatter-total"]')[0];
+    const isLast = id => { const t = tot(id); return !!t && t.parentNode.lastElementChild === t; };
+    check(isLast("c1207") && tot("c1207").getAttribute("pointer-events") === "visibleStroke" && !isLast("c1207r")
+      && !tot("c1207r").hasAttribute("data-layer"), `c1207: vorn ${isLast("c1207")}, Referenz hinten ${!isLast("c1207r")}`);
+  }
+  // ---- c1208 · 1c: Top N in data order (the large tile keeps its place)
+  const regs = ["Nord", "Süd", "West", "Ost", "Mitte"], baseR = [300, 900, 600, 1200, 200];
+  const sC = [], sM = [], sA = [], sP = [];
+  regs.forEach((r, ri) => months.forEach((m, mi) => { sC.push(m); sM.push(r);
+    sA.push(Math.round(baseR[ri] * (1 + 0.03 * Math.sin(mi)))); sP.push(Math.round(baseR[ri] * (1 + 0.02 * Math.cos(mi)))); }));
+  const smDv = chart => dataView(sC, [col("actual", sA), col("plan", sP)], { chart }, sM);
+  const titles = id => sq(id, '[data-icd="mult-title"]').map(t => t.textContent.replace(/\s+\(.*$/, "")).join(",");
+  addStage("c1208", "CK160 · 1c · Top 3 nach Größe (Standard): Ost, Süd, West, Rest", 960, 520);
+  addStage("c1208d", "CK160 · 1c · Top 3 wie in den Daten: Süd, West, Ost, Rest", 960, 520);
+  addStage("c1208h", "CK160 · 1c · Top 3 wie in den Daten mit großer Kachel Ost an ihrer Stelle", 960, 520);
+  {
+    runCap("c1208", smDv({ multiplesTopN: 3 }), 960, 520, { noInteract: true });
+    runCap("c1208d", smDv({ multiplesTopN: 3, multiplesOrder: "data" }), 960, 520, { noInteract: true });
+    runCap("c1208h", smDv({ multiplesTopN: 3, multiplesOrder: "data", multiplesHeroTile: "Ost" }), 960, 520, { noInteract: true });
+    const hero = sq("c1208h", '[data-icd="mult-hero"][data-role="hero"]')[0];
+    check(titles("c1208").startsWith("Ost,Süd,West,") && titles("c1208d").startsWith("Süd,West,Ost,")
+      && !!hero && hero.getAttribute("data-group") === "Ost" && hero.getAttribute("data-col") === "2",
+      `c1208: Rang ${titles("c1208")} · Daten ${titles("c1208d")} · große Kachel Spalte ${hero ? hero.getAttribute("data-col") : "-"}`);
+  }
+  // ---- c1209 · 1d: Ø tile averages, the rest tile sums
+  addStage("c1209", "CK160 · 1d · Top 2 + Ø-Kachel (Durchschnitt) + Rest-Kachel als Summe", 960, 520);
+  {
+    runCap("c1209", smDv({ multiplesTopN: 2, multiplesTotal: true, multiplesAgg: "mean", multiplesRestAgg: "sum" }), 960, 520, { noInteract: true });
+    const tile = kind => sq("c1209", `[data-icd="mult-tile"][data-kind="${kind}"]`)[0];
+    // rest = Nord + West + Mitte in Jan (sum), not their mean
+    const restJan = sA[0] + sA[24] + sA[48];
+    const restTxt = sq("c1209", "text").some(t => t.textContent.replace(/\./g, "") === String(restJan));
+    check(tile("total")?.getAttribute("data-agg") === "mean" && tile("rest")?.getAttribute("data-agg") === "sum" && restTxt,
+      `c1209: Ø ${tile("total")?.getAttribute("data-agg")}, Rest ${tile("rest")?.getAttribute("data-agg")}, Jan-Summe ${restJan} gezeichnet ${restTxt}`);
+  }
+  // ---- c1210 · 1e: Δ tags at the zero lines (single chart and tiles)
+  addStage("c1210", "CK160 · 1e · Säulen mit ΔPL und ΔPL %: Kennungen rechts an der Nulllinie", 960, 420);
+  addStage("c1210m", "CK160 · 1e · Small Multiples nur Δ gegen Ø: „ΔØ“ an der Nulllinie jeder Kachel", 960, 560);
+  {
+    runCap("c1210", dataView(months, [col("actual", ac.map((x, i) => x ?? fc[i])), col("plan", pl)],
+      { chart: { varianceTagAt: "zero" } }), 960, 420);
+    const tags = sq("c1210", '[data-icd="var-tag"]');
+    // the PL basis is a double line (±1,1 px around zero): the tag sits on the zero between them
+    const baseLines = id => sq(id, "line").filter(l => l.getAttribute("y1") === l.getAttribute("y2"));
+    const okY = tags.every(t => baseLines("c1210").some(l => Math.abs(+l.getAttribute("y1") + 10 * 0.35 - +t.getAttribute("y")) < 2
+      && Math.abs(+l.getAttribute("x2") + 6 - +t.getAttribute("x")) < 0.6))
+      && !sq("c1210", "text").some(t => /^ΔPL/.test(t.textContent) && !t.hasAttribute("data-icd"));
+    check(tags.map(t => t.textContent).join("|") === "ΔPL|ΔPL %" && okY, `c1210: ${tags.map(t => `${t.textContent}@${t.getAttribute("x")},${t.getAttribute("y")}`).join(" ")}`);
+    runCap("c1210m", smDv({ varianceOnly: true, multiplesBasis: "avg", multiplesTotal: true, multiplesAgg: "mean", multiplesTotalPos: "last",
+      varianceTagAt: "zero" }), 960, 560);
+    const mt = sq("c1210m", '[data-icd="var-tag"]');
+    const marks = sq("c1210m", 'svg > g[data-icd="scale"][data-axis="var"]').map(m => +m.getAttribute("data-px"));
+    check(mt.length >= 4 && mt.every(t => /^ΔØ/.test(t.textContent)) && marks.every(k => Math.abs(k / marks[0] - 1) < 1e-9),
+      `c1210m: ${mt.length} Kennungen ${mt.map(t => t.textContent).join(",")}, Δ-px gleich`);
+  }
+}
+// ---- CK160-SM-END
 </script>
 </body>
 </html>

@@ -140,7 +140,7 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
     C12: { orientation: "waterfall", comparisonMode: "auto", showAbsoluteVariance: true,
         showRelativeVariance: true, dualVariance: false, "labels.roundedZero": "plain" },
     // C13: small multiples — chart type stays, Σ tile + same scale for bridges too
-    C13: { multiplesTotal: true, multiplesSameScale: true, "labels.roundedZero": "plain" },
+    C13: { multiplesTotal: true, multiplesSameScale: true, "labels.roundedZero": "plain", varianceTagAt: "zero" },
     // 1.54 (backlog B01) — presets for IBCS sheets that were already configurable.
     // C07/C11 stay reserved (area, box plot); the new codes map to the sheets:
     // C14–C16 = 04A/04B/04C bar table vs. PL sorted by ΔPL · ΔPL% · AC with the Σ
@@ -171,7 +171,7 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
     C18: { orientation: "scatter", comparisonMode: "auto", scatterQuadrant: "off",
         scatterColorBy: "group", scatterSizeLegend: true, scatterTrend: "off",
         scatterArrows: false, scatterShapes: false, scatterTypeTitle: false, scatterScenarioTag: false,
-        "scale.refLine": "0", "scale.xRefLine": "0", "labels.roundedZero": "plain" },
+        "scale.refLine": "0", "scale.xRefLine": "0", "labels.roundedZero": "plain", multiplesSharedAxes: "rowcol" },
     // 1.54 (B05) C19 = 03B: monthly columns vs. plan with the year column on its own
     // scale (AC + FC), scenario labels at the axis; 03A is the same with basis PY
     C19: { orientation: "columns", comparisonMode: "plan", showAbsoluteVariance: true,
@@ -212,7 +212,8 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
     C24: { orientation: "scatter", comparisonMode: "auto", scatterQuadrant: "off", scatterColorBy: "group",
         scatterSizeLegend: false, scatterValueLabels: true, scatterBubbleOpacity: 100, scatterTotalBubble: true,
         scatterMaxRadius: 100, scatterTrend: "off", scatterArrows: false, scatterPath: "off", scatterPlay: false,
-        scatterTypeTitle: false, scatterScenarioTag: false, "scale.xRefLine": "1", "labels.roundedZero": "plain" },
+        scatterTypeTitle: false, scatterScenarioTag: false, "scale.xRefLine": "1", "labels.roundedZero": "plain",
+        multiplesSharedAxes: "rowcol", scatterTotalLayer: "front" },
     // 1.57 (B20) C25 = 02F: Marimekko — 100 % bars, row thickness by the row total,
     // values in the segments, total and share columns, Σ row, sorted by the total
     C25: { orientation: "bars", comparisonMode: "auto", showAbsoluteVariance: false,
@@ -225,9 +226,10 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
  *  while the slice is at its pane default, so reports with an already applied template get no
  *  "↺ back to template" chip; the new key acts when the template is applied again.
  *  1.58: panelTypeTitles, scatterTypeTitle, scatterScenarioTag, labels.roundedZero (Welle 1 review B3);
- *  1.59: highlightTarget (C14 to C16); 1.60: scatterPathDeltaXColor (C23) */
+ *  1.59: highlightTarget (C14 to C16); 1.60: scatterPathDeltaXColor (C23), multiplesSharedAxes (C18, C24),
+ *  scatterTotalLayer (C24), varianceTagAt (C13) */
 const TPL_LATER_KEYS = new Set(["panelTypeTitles", "scatterTypeTitle", "scatterScenarioTag", "labels.roundedZero",
-    "highlightTarget", "scatterPathDeltaXColor"]);
+    "highlightTarget", "scatterPathDeltaXColor", "multiplesSharedAxes", "scatterTotalLayer", "varianceTagAt"]);
 
 /** 1.50 start hub: schematic preview per IBCS template — keys of drawModeMini, the
  *  same SVG pipeline as the demo gallery (nothing is embedded as a bitmap) */
@@ -1101,6 +1103,10 @@ interface ChartConfig {
         pathDelta: boolean;
         /** 1.60 (3b): Δ X of the start-to-end deltas in the highlight colour (sheet 07D) */
         pathDeltaXEmph: boolean;
+        /** 1.60 (1a): tiles share their axis labels per row and column (sheets 10F/10G) */
+        sharedAxes: boolean;
+        /** 1.60 (1b): total bubble in front of the bubbles (sheet 10E) */
+        totalFront: boolean;
         rays: number[];
         rayUnit: string;
     } | null;
@@ -1720,6 +1726,8 @@ export class Visual implements IVisual {
     private scaleMarks: ScaleMark[] = [];
     /** 1.60 (K3): index of the small-multiples tile drawn now (null = single chart) */
     private scaleCell: number | null = null;
+    /** 1.60 (1a): grid place of the regular tile drawn now (null = single chart, large tile, zoom) */
+    private tilePos: { firstCol: boolean; noneBelow: boolean; first: boolean; last: boolean } | null = null;
     /** 1.57 (B13 part 1b): px per unit of the base, Δ and Δ % panel of the last drawn
      *  chart (renderChartBody); the named large tile is fitted to the grid tiles on it */
     private lastPanelK: { main: number | null; abs: number | null; rel: number | null; zoom: number | null } | null = null;
@@ -2825,6 +2833,14 @@ export class Visual implements IVisual {
         const multTotalOn = !isScatter && fs.chartCard.multiplesTotal.value === true;
         const multTopOn = !isScatter && (fs.chartCard.multiplesTopN.value ?? 0) > 0;
         fs.chartCard.multiplesAgg.visible = multTotalOn || multTopOn;
+        // 1.60 (1a to 1e)
+        fs.chartCard.multiplesRestAgg.visible = multTopOn;
+        fs.chartCard.multiplesOrder.visible = multTopOn;
+        fs.chartCard.multiplesSharedAxes.visible = isScatter;
+        fs.chartCard.varianceTagAt.visible = !isScatter && (orient === "columns" || orient === "line")
+            && (fs.chartCard.showAbsoluteVariance.value === true || fs.chartCard.showRelativeVariance.value === true);
+        fs.chartCard.scatterTotalLayer.visible = fs.chartCard.scatterTotalBubble.visible === true
+            && fs.chartCard.scatterTotalBubble.value === true;
         fs.chartCard.multiplesTotalPos.visible = multTotalOn;
         fs.chartCard.multiplesTotalShade.visible = multTotalOn;
         fs.chartCard.multiplesTotalLabel.visible = multTotalOn;
@@ -7006,6 +7022,10 @@ export class Visual implements IVisual {
         const mAgg: "sum" | "mean" = String((s.chartCard.multiplesAgg.value as powerbi.IEnumMember)?.value) === "mean"
             ? "mean" : "sum";
         const mTotalLast = String((s.chartCard.multiplesTotalPos.value as powerbi.IEnumMember)?.value) === "last";
+        // 1.60 (1d, sheet 13A): the rest tile may aggregate on its own ("same" = like mAgg)
+        const mRestSet = String((s.chartCard.multiplesRestAgg.value as powerbi.IEnumMember)?.value ?? "same");
+        const mRestAgg: "sum" | "mean" = mRestSet === "sum" ? "sum" : mRestSet === "mean" ? "mean" : mAgg;
+        const aggOfTile = (g: { kind?: "total" | "rest" }): "sum" | "mean" => g.kind === "rest" ? mRestAgg : mAgg;
         // running totals (YTD/QTD/R12) of one point list, identity without cumulation
         const cumArgs = cumulativeOn ? {
             basisMode: this.resolveBasisLabel(),
@@ -7023,7 +7043,7 @@ export class Visual implements IVisual {
             : isStacked || isStockFlow ? "series" : "none";
         // B13 review (m1): with YTD the average is the mean of the cumulated groups
         // (average YTD per location), so these tiles are built from cumulated copies
-        const meanPreCum = cumulativeOn && mAgg === "mean";
+        const meanPreCum = cumulativeOn && (mAgg === "mean" || mRestAgg === "mean");
         const srcPts = (g: { pts: DataPoint[] }) => meanPreCum ? cumOf(g.pts) : g.pts;
         // 1.56 (B15, IBCS sheet 07C): line + YTD keeps each period's own values (period
         // columns) and the rolling year (R12) on the points BEFORE the running totals.
@@ -7078,11 +7098,14 @@ export class Visual implements IVisual {
                 const restName = restTpl !== "" ? fillN(restTpl, rest.length)
                     : `${this.locStr("Label_Rest", "Other")} (${rest.length})`;
                 const restTile: { name: string | null; pts: DataPoint[]; kind?: "total" | "rest"; preCum?: boolean } =
-                    this.aggregateGroups(rest.map(srcPts), restName, mAgg, meanZero);
+                    this.aggregateGroups(rest.map(srcPts), restName, mRestAgg, meanZero);
                 restTile.kind = "rest";
                 if (meanPreCum) { restTile.preCum = true; }
                 r12SrcTile(restName, rest);
-                groups.push(...ranked.slice(0, mTopN), restTile);
+                // 1.60 (1c, sheet 13B): the Top N in data order keep a large tile at its place
+                const top = ranked.slice(0, mTopN);
+                const dataOrder = String((s.chartCard.multiplesOrder.value as powerbi.IEnumMember)?.value) === "data";
+                groups.push(...(dataOrder ? allGroups.filter(g => top.includes(g)) : top), restTile);
             }
             if (s.chartCard.multiplesTotal.value) {
                 const totTpl = (s.chartCard.multiplesTotalLabel.value || "").trim();
@@ -7169,7 +7192,7 @@ export class Visual implements IVisual {
                         p.basis = null; p.varAbs = null; p.varRel = null;
                         return p;
                     }
-                    const f = g.kind === "rest" && mAgg === "sum"
+                    const f = g.kind === "rest" && mRestAgg === "sum"
                         ? (structZero ? hiddenWithData
                             : ((p.value != null ? restV : restP).get(keyOf(p)) ?? 1))
                         : 1;
@@ -7313,7 +7336,9 @@ export class Visual implements IVisual {
             Math.max(Math.abs(p.varAbs ?? 0), Math.abs(p.var2Abs ?? 0))), 0);
         // 1.55 (B13): an average tile keeps the precision of the data (Ø 57,1 of integer
         // data is labelled 57 like its neighbours, not every tile with one decimal)
-        const meanTilePts = mAgg === "mean" ? new Set(groups.filter(g => g.kind != null).flatMap(g => g.pts)) : null;
+        // 1.60 (1d): per tile kind (the rest tile may aggregate differently)
+        const meanTilePts = mAgg === "mean" || mRestAgg === "mean"
+            ? new Set(groups.filter(g => g.kind != null && aggOfTile(g) === "mean").flatMap(g => g.pts)) : null;
         const intPts = meanTilePts ? fmtPts.filter(p => !meanTilePts.has(p)) : fmtPts;
         const allInt = intPts.every(p =>
             [p.value, p.py, p.pl, p.fc, p.r12].every(v => v == null || Number.isInteger(v)));
@@ -8269,7 +8294,7 @@ export class Visual implements IVisual {
         // set, so decks without them keep their SVG byte for byte
         const mShade = s.chartCard.multiplesTotalShade.value === true;
         if (multBasisAvg) { this.el("g", { "data-icd": "mult-basis", "data-basis": "avg" }, this.svg); }
-        const multMarks = multBasisAvg || mAgg !== "sum" || mTotalLast || mShade
+        const multMarks = multBasisAvg || mAgg !== "sum" || mTotalLast || mShade || mRestSet !== "same"
             || (s.chartCard.multiplesTotalLabel.value || "").trim() !== ""
             || (s.chartCard.multiplesRestLabel.value || "").trim() !== "";
         const tileFrame = (grp: { name: string | null; kind?: "total" | "rest" }, x: number, y: number, w: number, h: number) => {
@@ -8279,7 +8304,7 @@ export class Visual implements IVisual {
                 "data-icd": "mult-tile", "data-group": grp.name ?? "", "data-kind": kind,
                 "data-x": Math.round(x), "data-y": Math.round(y), "data-w": Math.round(w), "data-h": Math.round(h)
             }, this.svg);
-            if (kind !== "group") { frame.setAttribute("data-agg", mAgg); }
+            if (kind !== "group") { frame.setAttribute("data-agg", aggOfTile(grp)); }
             if (kind === "total" && mShade) {
                 this.el("rect", cfg.hc
                     ? { "data-icd": "mult-ref-bg", x: x + 1, y: y + 1, width: Math.max(w - 2, 1), height: Math.max(h - 2, 1),
@@ -8481,8 +8506,12 @@ export class Visual implements IVisual {
             // cell content first, header strip after — the click target must sit ON TOP
             // of any chart marks (labels can reach into the strip), or clicks get eaten
             this.tileHead = { x: cx, y: cy, w: cellW, h: groupTitleH };
-            renderCell(rest[gi],
-                { x: cx + 2, y: cy + groupTitleH, w: cellW - 4, h: cellH - groupTitleH - 2 });
+            // 1.60 (1a): place of the tile in the grid (shared scatter axes per row and column)
+            this.tilePos = { firstCol: gi % cols === 0, noneBelow: gi + cols >= rn, first: gi === 0, last: gi === rn - 1 };
+            try {
+                renderCell(rest[gi],
+                    { x: cx + 2, y: cy + groupTitleH, w: cellW - 4, h: cellH - groupTitleH - 2 });
+            } finally { this.tilePos = null; }
             this.tileHead = null;
             this.drawTileHeader(cx, cy, cellW, groupTitleH, title, rest[gi].name ?? "", cfg, zoomKey(rest[gi]));
         }
@@ -15725,6 +15754,8 @@ export class Visual implements IVisual {
             pathArrow: pathOn && cc.scatterPathArrow.value === true,
             pathDelta: pathOn && cc.scatterPathDelta.value === true,
             pathDeltaXEmph: String(cc.scatterPathDeltaXColor.value?.value ?? "ink") === "emph",
+            sharedAxes: String(cc.multiplesSharedAxes.value?.value ?? "off") === "rowcol",
+            totalFront: String(cc.scatterTotalLayer.value?.value ?? "back") === "front",
             rays: this.parseRatioRays(String(s.scaleCard.ratioRays.value || "")),
             rayUnit: String(s.scaleCard.ratioRayUnit.value || "").trim(),
             // filled by prepareScatterDeck once the tiles are known
@@ -16673,18 +16704,31 @@ export class Visual implements IVisual {
         // variance axis (ΔPL % as a measure) it is wrong; a nameless axis keeps the code
         const yName = sc.yName ? (cc58.scatterScenarioTag.value === true ? `${sc.yName} (${cfg.scenL.ac})` : sc.yName)
             : cfg.scenL.ac;
-        const yt = this.el("text", {
-            x: region.x + pad + 2, y: yTitleBase, "font-size": axF, fill: cfg.subtle, "font-family": FONT
-        }, bg);
+        // 1.60 (1a, sheets 10F/10G): shared axes per row and column — Y values in the first
+        // column, X values in the bottom tile of a column, each axis title once (Y in the first
+        // tile, X in the last); the room stays reserved, so every plot keeps its size
+        const tp = sh && sc.sharedAxes ? this.tilePos : null;
+        const showYVals = !tp || tp.firstCol, showXVals = !tp || tp.noneBelow;
+        const showYTitle = !tp || tp.first, showXTitle = !tp || tp.last;
+        if (tp) {
+            bg.setAttribute("data-shared-axes", [showYVals ? "y" : "", showXVals ? "x" : "", showYTitle ? "Y" : "", showXTitle ? "X" : ""].join(""));
+        }
         // 1.52.2: the unit in its long form („in Tsd.“, „in Mio. EUR“), as in the title
         const yUnitL = this.unitLong(cfg.fmtUnit, yUnit);
         const xUnitL = this.unitLong(sc.xDiv, xUnit);
-        yt.textContent = this.truncate(`${yName}${yUnitL ? ` in ${yUnitL}` : ""}`, region.w - 12, axF);
-        const xt = this.el("text", {
-            x: plotRight, y: xTitleBase, "text-anchor": "end", "font-size": axF,
-            fill: cfg.subtle, "font-family": FONT
-        }, bg);
-        xt.textContent = this.truncate(`${sc.xName}${xUnitL ? ` in ${xUnitL}` : ""}`, plotW, axF);
+        if (showYTitle) {
+            const yt = this.el("text", {
+                x: region.x + pad + 2, y: yTitleBase, "font-size": axF, fill: cfg.subtle, "font-family": FONT
+            }, bg);
+            yt.textContent = this.truncate(`${yName}${yUnitL ? ` in ${yUnitL}` : ""}`, region.w - 12, axF);
+        }
+        if (showXTitle) {
+            const xt = this.el("text", {
+                x: plotRight, y: xTitleBase, "text-anchor": "end", "font-size": axF,
+                fill: cfg.subtle, "font-family": FONT
+            }, bg);
+            xt.textContent = this.truncate(`${sc.xName}${xUnitL ? ` in ${xUnitL}` : ""}`, plotW, axF);
+        }
 
         // thin axis lines + short tick marks, no grid (IBCS: no decoration)
         const axis = { stroke: cfg.subtle, "stroke-width": 1 };
@@ -16693,6 +16737,7 @@ export class Visual implements IVisual {
         yTicks.forEach((v, i) => {
             const y = Y(v);
             this.el("line", { x1: plotLeft - 3, y1: y, x2: plotLeft, y2: y, ...axis }, bg);
+            if (!showYVals) { return; }
             const t = this.el("text", {
                 x: plotLeft - 5, y: y + axF * 0.35, "text-anchor": "end", "font-size": axF,
                 fill: cfg.subtle, "font-family": FONT
@@ -16702,6 +16747,7 @@ export class Visual implements IVisual {
         xTicks.forEach((v, i) => {
             const x = X(v);
             this.el("line", { x1: x, y1: plotBottom, x2: x, y2: plotBottom + 3, ...axis }, bg);
+            if (!showXVals) { return; }
             // edge ticks stay inside the visual instead of being clipped
             const half = this.textWidth(xTickTxt[i], axF) / 2;
             const t = this.el("text", {
@@ -17385,6 +17431,16 @@ export class Visual implements IVisual {
             }
         }
 
+        // 1.60 (1b, sheet 10E): the total bubble in front of the bubbles (translucent fill as
+        // before); only its outline takes the pointer, the bubbles beneath stay usable
+        if (sc.totalFront && total && totGeo) {
+            const tg = marks.querySelector('[data-icd="scatter-total"]');
+            if (tg) {
+                marks.appendChild(tg);
+                tg.setAttribute("data-layer", "front");
+                tg.setAttribute("pointer-events", "visibleStroke");
+            }
+        }
         if (totLblG) { this.svg.appendChild(totLblG); }
         if (pathLblG) { this.svg.appendChild(pathLblG); }
 
@@ -21485,6 +21541,15 @@ export class Visual implements IVisual {
 
         let bandStart: number, bandEnd: number;
         let panels: { main: Rect; abs?: Rect; rel?: Rect; abs2?: Rect; rel2?: Rect; bridge?: Rect };
+        // 1.60 (1e, sheets 13C/13D): the Δ tags right at the zero lines (columns, not beside a
+        // year column); the room is the same in every tile (texts of the deck, widest zoom)
+        const varTagZero = orientation === "columns" && !compact && (cfg.showAbs || cfg.showRel || varOnly)
+            && String((this.formattingSettings.chartCard.varianceTagAt.value as powerbi.IEnumMember)?.value) === "zero";
+        const varTagFont = Math.round(10 * this.fontK);
+        const varTagRoom = varTagZero && !(yearDeck && cfg.yearPts)
+            ? Math.max(...[`Δ${cfg.basisLabel} ×10`, `Δ${cfg.basisLabel} %`, `Δ${cfg.basis2Label} ×10`, `Δ${cfg.basis2Label} %`]
+                .map(t => this.textWidth(t, varTagFont, true))) + 8
+            : 0;
         const labelPad = cfg.showLabels ? cfg.labelFont + 6 : 6;
         const compactLabelPad = compact && cfg.showLabels && orientation === "columns"
             ? labelPad + cfg.labelFont + 4 : labelPad;
@@ -21561,7 +21626,7 @@ export class Visual implements IVisual {
             const catArea = cfg.catFont + 10 + (scenOn ? cfg.catFont + 2 : 0);
             bandStart = region.x + pad + 2 + diffRooms.lo + lnRoom.lo;
             bandEnd = yr ? bandStart + n * yr.w
-                : region.x + region.w - pad - diffRooms.hi - lnRoom.hi;
+                : region.x + region.w - pad - diffRooms.hi - lnRoom.hi - varTagRoom;
             const plotTop = region.y + pad + headerH, plotBottom = region.y + region.h - catArea;
             panels = varOnly ? this.splitVarOnly(plotTop, plotBottom - plotTop, showAbs, showRel, true, region)
                 : split(plotTop, plotBottom - plotTop, true);
@@ -21778,21 +21843,31 @@ export class Visual implements IVisual {
         }
         // magnified Δ panels say so: "×f" in the title (IBCS CH 4.5) …
         const zoomTag = zoom > 1 ? ` ×${zoom}` : "";
+        // 1.60 (1e): the tag right of the band at the panel's zero line instead of the title
+        const varTitle = (rect: Rect, scale: Scale, text: string) => {
+            if (varTagRoom > 0) {
+                const tt = this.el("text", { x: bandEnd + 6, y: scale(0) + varTagFont * 0.35, "font-size": varTagFont,
+                    fill: cfg.subtle, "font-family": FONT, "font-weight": 600, "data-icd": "var-tag" }, bg);
+                tt.textContent = text;
+            } else {
+                this.drawPanelTitle(bg, rect, text, orientation, titleH, region, barsTitleY, cfg.subtle);
+            }
+        };
         if (panels.abs && absScale && !noDelta) {
             // 1.55 (B13): the Ø is no scenario, its Δ axis is a plain line
             baseline(panels.abs, absScale, cfg.basisAvg ? "ac" : cfg.basisMode);
-            this.drawPanelTitle(bg, panels.abs, `Δ${cfg.basisLabel}${zoomTag}`, orientation, titleH, region, barsTitleY, cfg.subtle);
+            varTitle(panels.abs, absScale, `Δ${cfg.basisLabel}${zoomTag}`);
         }
         if (panels.rel && relScale && !noDelta) {
             baseline(panels.rel, relScale, cfg.basisAvg ? "ac" : cfg.basisMode);
-            this.drawPanelTitle(bg, panels.rel, `Δ${cfg.basisLabel} %`, orientation, titleH, region, barsTitleY, cfg.subtle);
+            varTitle(panels.rel, relScale, `Δ${cfg.basisLabel} %`);
         }
         // the REAL second basis from parseData — a local re-derivation would miss
         // the fcrev-without-plan case (second basis PY, not PL)
         const basis2Mode: Basis = this.basis2Mode;
         if (panels.abs2 && abs2Scale) {
             baseline(panels.abs2, abs2Scale, basis2Mode);
-            this.drawPanelTitle(bg, panels.abs2, `Δ${cfg.basis2Label}${zoomTag}`, orientation, titleH, region, barsTitleY, cfg.subtle);
+            varTitle(panels.abs2, abs2Scale, `Δ${cfg.basis2Label}${zoomTag}`);
         }
         // … and a scale band at the same value in the base and the Δ panel(s) (CH 4.3)
         if (zoom > 1 && panels.abs && absScale && !noDelta) {
@@ -21802,7 +21877,7 @@ export class Visual implements IVisual {
         }
         if (panels.rel2 && rel2Scale) {
             baseline(panels.rel2, rel2Scale, basis2Mode);
-            this.drawPanelTitle(bg, panels.rel2, `Δ${cfg.basis2Label} %`, orientation, titleH, region, barsTitleY, cfg.subtle);
+            varTitle(panels.rel2, rel2Scale, `Δ${cfg.basis2Label} %`);
         }
         // 1.54 (B05): baseline pieces under the year column in every panel + the scale
         // band at the same value on both scales (the reader sees the two scales)

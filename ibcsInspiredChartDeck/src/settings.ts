@@ -130,6 +130,28 @@ const multiplesAggItems: LocEnumMember[] = [
     { value: "sum", displayName: "Sum", key: "Enum_MultAgg_Sum" },
     { value: "mean", displayName: "Average", key: "Enum_MultAgg_Mean" }
 ];
+// 1.60 (Welle 3 Teil 2, 1a to 1e): small multiples options, every default = as up to 1.59
+const multiplesSharedAxesItems: LocEnumMember[] = [
+    { value: "off", displayName: "Per tile", key: "Enum_MultAxes_Off" },
+    { value: "rowcol", displayName: "Shared per row and column", key: "Enum_MultAxes_RowCol" }
+];
+const scatterTotalLayerItems: LocEnumMember[] = [
+    { value: "back", displayName: "Behind the bubbles", key: "Enum_TotalLayer_Back" },
+    { value: "front", displayName: "In front, translucent", key: "Enum_TotalLayer_Front" }
+];
+const multiplesOrderItems: LocEnumMember[] = [
+    { value: "rank", displayName: "By size", key: "Enum_MultOrder_Rank" },
+    { value: "data", displayName: "As in the data", key: "Enum_MultOrder_Data" }
+];
+const multiplesRestAggItems: LocEnumMember[] = [
+    { value: "same", displayName: "Like the reference tile", key: "Enum_MultRestAgg_Same" },
+    { value: "sum", displayName: "Sum", key: "Enum_MultAgg_Sum" },
+    { value: "mean", displayName: "Average", key: "Enum_MultAgg_Mean" }
+];
+const varianceTagAtItems: LocEnumMember[] = [
+    { value: "title", displayName: "Panel title", key: "Enum_VarTag_Title" },
+    { value: "zero", displayName: "At the zero line", key: "Enum_VarTag_Zero" }
+];
 const multiplesTotalPosItems: LocEnumMember[] = [
     { value: "first", displayName: "First tile", key: "Enum_MultPos_First" },
     { value: "last", displayName: "Last tile", key: "Enum_MultPos_Last" }
@@ -406,7 +428,8 @@ export function localizeEnumItems(lm: powerbi.extensibility.ILocalizationManager
         multiplesBasisItems, sfStockAtItems, axisGroupsItems, timeAggregationItems, stackShapeItems, areaValueLabelsItems,
         linePeriodColumnsItems, lineGapMarkersItems, lineMarkerShapeItems, lineIndexItems, lineSeriesColorItems,
         lineSeriesLabelsItems, stackThicknessItems, scatterPathItems, scatterPathLabelsItems, scatterShareAsItems,
-        roundedZeroItems, pinHeadColorItems, highlightTargetItems];
+        roundedZeroItems, pinHeadColorItems, highlightTargetItems, scatterPathDeltaXColorItems,
+        multiplesSharedAxesItems, scatterTotalLayerItems, multiplesOrderItems, multiplesRestAggItems, varianceTagAtItems];
     for (const items of lists) {
         for (const it of items) {
             const loc = lm.getDisplayName(it.key);
@@ -990,6 +1013,50 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         value: multiplesAggItems[0]
     });
 
+    // 1.60 (1d, IBCS sheet 13A): rest tile aggregated on its own
+    multiplesRestAgg = new formattingSettings.ItemDropdown({
+        name: "multiplesRestAgg",
+        displayName: "Rest tile",
+        displayNameKey: "Chart_MultiplesRestAgg",
+        description: "Was die Rest-Kachel (Top N) zeigt: wie die Bezugskachel (Standard, Einstellung darüber), die Summe oder den Durchschnitt der übrigen Gruppen. So zeigt etwa die Ø-Kachel den Durchschnitt und die Rest-Kachel die Summe.",
+        descriptionKey: "Desc_Chart_MultiplesRestAgg",
+        items: multiplesRestAggItems,
+        value: multiplesRestAggItems[0]
+    });
+
+    // 1.60 (1c, IBCS sheet 13B): Top N tiles in data order (the large tile keeps its place)
+    multiplesOrder = new formattingSettings.ItemDropdown({
+        name: "multiplesOrder",
+        displayName: "Order of the Top N tiles",
+        displayNameKey: "Chart_MultiplesOrder",
+        description: "Reihenfolge der Kacheln bei Top N: nach Größe (Standard) oder wie in den Daten geliefert (Sortierung im Modell). Mit „wie in den Daten“ bleibt eine große Kachel an ihrer Stelle. Die Rest-Kachel steht immer hinter den Top N.",
+        descriptionKey: "Desc_Chart_MultiplesOrder",
+        items: multiplesOrderItems,
+        value: multiplesOrderItems[0]
+    });
+
+    // 1.60 (1a, IBCS sheets 10F/10G): scatter tiles share their axes per row and column
+    multiplesSharedAxes = new formattingSettings.ItemDropdown({
+        name: "multiplesSharedAxes",
+        displayName: "Axes of the tiles",
+        displayNameKey: "Chart_MultiplesSharedAxes",
+        description: "Nur Scatter mit Small Multiples: je Kachel eigene Achsenbeschriftung (Standard) oder gemeinsam je Zeile und Spalte. Gemeinsam: Y-Werte nur in der ersten Spalte, X-Werte nur in der untersten Kachel jeder Spalte, die Achsentitel einmal (Y oben links, X unten rechts). Alle Kacheln behalten dieselbe Plotgröße und denselben Maßstab.",
+        descriptionKey: "Desc_Chart_MultiplesSharedAxes",
+        items: multiplesSharedAxesItems,
+        value: multiplesSharedAxesItems[0]
+    });
+
+    // 1.60 (1e, IBCS sheets 13C/13D): the Δ tag at the zero line instead of the panel title
+    varianceTagAt = new formattingSettings.ItemDropdown({
+        name: "varianceTagAt",
+        displayName: "Variance tag",
+        displayNameKey: "Chart_VarianceTagAt",
+        description: "Säulen: wo die Kennung der Abweichungs-Panels steht (z. B. „ΔPL“, „ΔØ“): als Paneltitel oben links (Standard) oder rechts an der Nulllinie des Panels. Dafür bleibt rechts ein schmaler Rand frei, in allen Kacheln gleich.",
+        descriptionKey: "Desc_Chart_VarianceTagAt",
+        items: varianceTagAtItems,
+        value: varianceTagAtItems[0]
+    });
+
     multiplesTotalPos = new formattingSettings.ItemDropdown({
         name: "multiplesTotalPos",
         displayName: "Reference tile position",
@@ -1054,10 +1121,11 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "chartMultiples",
         displayName: "Small Multiples",
         displayNameKey: "Group_Multiples",
-        slices: [this.multiplesTotal, this.multiplesTopN, this.multiplesColumns, this.multiplesHero, this.multiplesHeroTile,
-            this.multiplesSameScale, this.multiplesAgg, this.multiplesTotalPos,
+        slices: [this.multiplesTotal, this.multiplesTopN, this.multiplesOrder, this.multiplesColumns, this.multiplesSharedAxes,
+            this.multiplesHero, this.multiplesHeroTile,
+            this.multiplesSameScale, this.multiplesAgg, this.multiplesRestAgg, this.multiplesTotalPos,
             this.multiplesTotalShade, this.multiplesTotalLabel, this.multiplesRestLabel,
-            this.multiplesBasis, this.varianceOnly]
+            this.multiplesBasis, this.varianceOnly, this.varianceTagAt]
     });
 
     bridgeOrientation = new formattingSettings.ItemDropdown({
@@ -1694,6 +1762,17 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         value: false
     });
 
+    // 1.60 (1b, IBCS sheet 10E): the total bubble in front of the bubbles, translucent
+    scatterTotalLayer = new formattingSettings.ItemDropdown({
+        name: "scatterTotalLayer",
+        displayName: "Total bubble layer",
+        displayNameKey: "Chart_ScatterTotalLayer",
+        description: "Gesamtblase hinter den Blasen (Standard) oder halbtransparent davor, wie im IBCS-Blatt 10E. Davor nimmt nur ihr Umriss Klicks und Tooltips an, die Blasen darunter bleiben bedienbar.",
+        descriptionKey: "Desc_Chart_ScatterTotalLayer",
+        items: scatterTotalLayerItems,
+        value: scatterTotalLayerItems[0]
+    });
+
     scatterTotalColor = new formattingSettings.ColorPicker({
         name: "scatterTotalColor",
         displayName: "Total bubble color",
@@ -1735,7 +1814,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
             this.scatterArrows, this.scatterTrend, this.scatterTrendR2,
             this.scatterTypeTitle, this.scatterScenarioTag,
             this.scatterSizeLegend, this.scatterValueLabels, this.scatterMaxRadius,
-            this.scatterBubbleOpacity, this.scatterShareAs, this.scatterTotalBubble, this.scatterTotalColor,
+            this.scatterBubbleOpacity, this.scatterShareAs, this.scatterTotalBubble, this.scatterTotalLayer, this.scatterTotalColor,
             this.scatterEmphFill, this.scatterEmphColor, this.scatterEmphLabel,
             this.scatterGroupColor1, this.scatterGroupColor2, this.scatterGroupColor3,
             this.scatterGroupColor4, this.scatterGroupColor5, this.scatterGroupColor6,

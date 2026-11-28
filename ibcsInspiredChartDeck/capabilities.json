@@ -596,6 +596,32 @@
                     }
                 },
                 "varianceOnly": { "type": { "bool": true } },
+                "multiplesSharedAxes": {
+                    "type": { "enumeration": [
+                        { "value": "off", "displayName": "Per tile" },
+                        { "value": "rowcol", "displayName": "Shared per row and column" } ] }
+                },
+                "scatterTotalLayer": {
+                    "type": { "enumeration": [
+                        { "value": "back", "displayName": "Behind the bubbles" },
+                        { "value": "front", "displayName": "In front, translucent" } ] }
+                },
+                "multiplesOrder": {
+                    "type": { "enumeration": [
+                        { "value": "rank", "displayName": "By size" },
+                        { "value": "data", "displayName": "As in the data" } ] }
+                },
+                "multiplesRestAgg": {
+                    "type": { "enumeration": [
+                        { "value": "same", "displayName": "Like the reference tile" },
+                        { "value": "sum", "displayName": "Sum" },
+                        { "value": "mean", "displayName": "Average" } ] }
+                },
+                "varianceTagAt": {
+                    "type": { "enumeration": [
+                        { "value": "title", "displayName": "Panel title" },
+                        { "value": "zero", "displayName": "At the zero line" } ] }
+                },
                 "waterfallStyle": { "type": { "bool": true } },
                 "sortByImpact": { "type": { "bool": true } },
                 "sortMode": {

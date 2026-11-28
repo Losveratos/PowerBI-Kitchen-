@@ -39,6 +39,14 @@
   Chip, statt unter ihm weiterzulaufen. Lesemodus und Export bleiben unverändert.
 - **Neue Einstellung „Berichtseinheit (Zeile darüber)“ (`ibcsTitle.unitLine`, K4).** Die Titelzeile „wer“
   (Unternehmen, Segment, Konsolidierungskreis) über dem KPI-Namen, wie im P&L-Visual. Leer = keine Zeile, wie bisher.
+- **Small Multiples, neue Einstellungen (Standard jeweils wie bisher):** „Achsen der Kacheln“
+  (`chart.multiplesSharedAxes`, Scatter: Werte je Zeile und Spalte nur einmal, Achsentitel einmal; Blätter 10F/10G),
+  „Ebene der Gesamtblase“ (`chart.scatterTotalLayer`, Gesamtblase halbtransparent vor den Blasen; Blatt 10E),
+  „Reihenfolge der Top-N-Kacheln“ (`chart.multiplesOrder`, wie in den Daten, die große Kachel bleibt an ihrer Stelle;
+  Blatt 13B), „Rest-Kachel“ (`chart.multiplesRestAgg`, Summe oder Durchschnitt unabhängig von der Bezugskachel; Blatt
+  13A) und „Kennung der Abweichung“ (`chart.varianceTagAt`, „ΔØ“ bzw. „ΔPL“ rechts an der Nulllinie; Blätter 13C/13D).
+  Die Vorlagen C18 und C24 setzen gemeinsame Achsen, C24 zusätzlich die Gesamtblase davor, C13 die Kennung an der
+  Nulllinie, jeweils beim Neu-Anwenden; Berichte mit angewandter Vorlage bekommen keinen „↺“-Chip.
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 

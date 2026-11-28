@@ -178,6 +178,35 @@ Botschaft um eine Titelzeile (`round(1,25 · f1)`, bei Schrift 12: 15 px) nach u
 niedriger. Die Zeile wird am Rand und vor einem Modus-Chip gekürzt, zählt für `titleRightX` mit (KPI-Knöpfe). Leer =
 bytegleich. Test c1205 (Säulen, Referenz, KPI-Karten). 1029 resjson-Keys je Sprache.
 
+*Small Multiples 1a bis 1e.* Alle Properties im Objekt `chart`, Gruppe „Small Multiples“ (1b: „Scatter / Bubble“),
+Standard = wie 1.59. Enum-Listen in `localizeEnumItems` (dort fehlte in Commit b auch `scatterPathDeltaXColorItems`, jetzt
+ergänzt). 1048 resjson-Keys je Sprache.
+- **1a `multiplesSharedAxes`** (`off` | `rowcol`, nur Scatter im Formatbereich; Vorlagen C18 und C24 `rowcol`): das
+  Raster setzt je regulärer Kachel `this.tilePos` (`firstCol`, `noneBelow`, `first`, `last`; nicht für die große
+  Kachel `multiplesHero` und nicht im Zoom). `renderScatter` zeichnet Y-Werte nur in der ersten Spalte, X-Werte nur in der
+  untersten Kachel einer Spalte, den Y-Titel nur in der ersten und den X-Titel nur in der letzten Kachel; Achsenlinien und
+  Tick-Striche bleiben. Der Platz der Beschriftungen bleibt reserviert: jede Kachel hat dieselbe Plotgröße und denselben
+  Maßstab wie mit `off` (geprüft: alle Linien gleich). Marker `bg[data-shared-axes]` (`y`, `x`, `Y`, `X` = was die Kachel
+  zeichnet). Offen: den reservierten Platz zurückgewinnen (gemeinsame Achsenspalte und -zeile am Rand des Rasters), und
+  dasselbe für Säulen und Balken (13A).
+- **1b `scatterTotalLayer`** (`back` | `front`, sichtbar mit Gesamtblase; Vorlage C24 `front`): mit `front` hängt
+  `renderScatter` die Gruppe `scatter-total` nach allen Blasen ans Ende von `marks` (`data-layer="front"`,
+  `pointer-events="visibleStroke"`: nur der Umriss nimmt Klick und Tooltip an). Füllung wie bisher (6 %, Segment 14 %).
+- **1c `multiplesOrder`** (`rank` | `data`, sichtbar mit Top N): `data` übernimmt die Top N in Datenreihenfolge
+  (`allGroups.filter`), die Rest-Kachel folgt; eine große Kachel (`multiplesHeroTile`) bleibt damit an ihrer Stelle.
+- **1d `multiplesRestAgg`** (`same` | `sum` | `mean`, sichtbar mit Top N): `mRestAgg` (bei `same` = `multiplesAgg`)
+  baut die Rest-Kachel; `aggOfTile(g)` liefert die Aggregation je Kachelart für die Genauigkeit (`meanTilePts`), die
+  Ø-Basis der Rest-Kachel (Faktor bei Summe) und `data-agg` an `mult-tile` (Marker erscheinen auch, wenn nur
+  `multiplesRestAgg` gesetzt ist).
+- **1e `varianceTagAt`** (`title` | `zero`, Säulen und Linie mit Δ-Panel; Vorlage C13 `zero`): `renderChartBody`
+  reserviert rechts `varTagRoom` (breitester möglicher Text `ΔBasis ×10`, `ΔBasis %`, zweite Basis, Schrift 10 · k fett,
+  + 8 px; in allen Kacheln gleich, nicht neben der Jahressäule) und zeichnet die Kennung jedes Δ-Panels als
+  `text[data-icd="var-tag"]` bei `bandEnd + 6` auf der Nulllinie statt des Paneltitels. Der Δ-Maßstab ändert sich
+  nicht (K3-Marken gleich).
+Die neuen Vorlagen-Schlüssel stehen in `TPL_LATER_KEYS`. **Gewollt geänderte Bestands-Stufe:** c930 (Vorlage C24 wird
+in der Stufe frisch angewendet und setzt jetzt `scatterTotalLayer=front` und `multiplesSharedAxes=rowcol`; die Prüfung
+erwartet die Gesamtblase jetzt vorn). Tests c1206 bis c1210.
+
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
 *Property.* `chart.highlightTarget` („Ellipse um“: `all` | `value` | `delta` | `deltaPct`, Standard `all`, Gruppe
@@ -1358,17 +1387,21 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | --- | --- | --- | --- |
 | `multiplesTotal` | bool | `false` | Stellt eine „Σ Gesamt"-Kachel voran — Summe über alle Gruppen, auf derselben Skala (IBCS). |
 | `multiplesTopN` | numeric | `0` | Bereich 0–24 — Zeigt nur die N größten Gruppen (nach Summe AC) als Kacheln — die übrigen werden zu einer „Rest"-Kachel aggregiert. 0 = alle. |
+| `multiplesOrder` | enum | `rank` | `rank` · `data` — Reihenfolge der Kacheln bei Top N: nach Größe (Standard) oder wie in den Daten geliefert (Sortierung im Modell). Mit „wie in den Daten“ bleibt eine große Kachel an ihrer Stelle … |
 | `multiplesColumns` | numeric | `0` | Bereich 0–24 — Feste Spaltenzahl des Kachelrasters, z. B. 6 für 24 Kacheln in 4 Zeilen wie auf dem IBCS-Blatt 10G. 0 = automatisch (bisheriges Verhalten). Begrenzt auf 1 bis zur Zahl der Kacheln … |
+| `multiplesSharedAxes` | enum | `off` | `off` · `rowcol` — Nur Scatter mit Small Multiples: je Kachel eigene Achsenbeschriftung (Standard) oder gemeinsam je Zeile und Spalte … |
 | `multiplesHero` | bool | `false` | Gibt der ersten Kachel (z. B. „Σ Gesamt" oder der größten Gruppe) mehr Platz — alle Kacheln behalten dieselbe Skala (IBCS CT 13) … |
 | `multiplesHeroTile` | text | leer | Name der Gruppe, die groß gezeigt wird (Groß-/Kleinschreibung egal, auch der Titel der Bezugs- oder Rest-Kachel), unabhängig vom Schalter „Erste Kachel groß“ … |
 | `multiplesSameScale` | bool | `false` | Skaliert auch die Brücken-Modi (Integrierte Brücke, Kategorie-Brücke) über alle Kacheln identisch (IBCS). Standard: aus — jede Brücken-Kachel skaliert für sich. Säulen, Balken und Wasserfall teilen sich die Skala immer. |
 | `multiplesAgg` | enum | `sum` | `sum` · `mean` — Was die Bezugskachel und die Rest-Kachel zeigen: die Summe der Gruppen (Standard) oder ihren Durchschnitt … |
+| `multiplesRestAgg` | enum | `same` | `same` · `sum` · `mean` — Was die Rest-Kachel (Top N) zeigt: wie die Bezugskachel (Standard, Einstellung darüber), die Summe oder den Durchschnitt der übrigen Gruppen. So zeigt etwa die Ø-Kachel den Durchschnitt und die Rest-Kachel die Summe. |
 | `multiplesTotalPos` | enum | `first` | `first` · `last` — Wo die Bezugskachel (Σ bzw. Ø) steht: als erste Kachel (Standard) oder als letzte, unten rechts wie auf dem IBCS-Blatt 13A. |
 | `multiplesTotalShade` | bool | `false` | Hinterlegt die Bezugskachel grau, damit sie sich von den Gruppen abhebt. Im Hochkontrast ein Rahmen statt der Fläche. |
 | `multiplesTotalLabel` | text | leer | Eigener Titel der Bezugskachel, {n} steht für die Zahl der Gruppen, z. B. „Durchschnitt {n} Standorte“. Leer = „Σ Gesamt“ bzw. „Ø Durchschnitt (n)“. |
 | `multiplesRestLabel` | text | leer | Eigener Titel der Rest-Kachel bei „Top N Kacheln“, {n} steht für die Zahl der zusammengefassten Gruppen, z. B. „{n} weitere kleine Standorte“. Leer = „Rest (n)“. |
 | `multiplesBasis` | enum | `scenario` | `scenario` · `avg` — Szenario (Standard): jede Kachel vergleicht mit PY bzw. PL. „Durchschnitt aller Kacheln (Ø)“: jede Kachel vergleicht je Kategorie mit dem Durchschnitt aller Gruppen, ohne Hilfs-Measure (Panel „ΔØ“) … |
 | `varianceOnly` | bool | `false` | Small Multiples mit Säulen oder Balken: jede Kachel zeigt nur ihr Abweichungs-Panel (ΔØ bzw. ΔPY/ΔPL, Balken oder Pins) auf einer gemeinsamen Δ-Skala, Kategorie- und Szenario-Beschriftung stehen unten … |
+| `varianceTagAt` | enum | `title` | `title` · `zero` — Säulen: wo die Kennung der Abweichungs-Panels steht (z. B. „ΔPL“, „ΔØ“): als Paneltitel oben links (Standard) oder rechts an der Nulllinie des Panels. Dafür bleibt rechts ein schmaler Rand frei, in allen Kacheln gleich. |
 
 **Brücke**
 
@@ -1438,6 +1471,7 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | `scatterBubbleOpacity` | numeric | `55` | Bereich 10–100 — Nur mit gebundener Blasengröße: Deckkraft der Blasen in Prozent (10 bis 100). Standard 55, damit Überlappungen lesbar bleiben; 100 = deckend wie im Portfolio-Blatt 10A. |
 | `scatterShareAs` | enum | `value` | `value` · `ratio` — Nur mit gebundenem Feld „Blasenanteil“: Wert = Teil in der Einheit der Blasengröße (Anteil = Teil ÷ Größe, z. B. 23 von 199), Quote = Anteil 0 bis 1 … |
 | `scatterTotalBubble` | bool | `false` | Nur mit gebundener Blasengröße: eine Gesamtblase je Kachel bzw. je Diagramm, Fläche = Summe der Blasen, Lage = größengewichtetes Mittel von X und Y, Kreissegment = Summe der Anteile (Feld „Blasenanteil“) … |
+| `scatterTotalLayer` | enum | `back` | `back` · `front` — Gesamtblase hinter den Blasen (Standard) oder halbtransparent davor, wie im IBCS-Blatt 10E. Davor nimmt nur ihr Umriss Klicks und Tooltips an, die Blasen darunter bleiben bedienbar. |
 | `scatterTotalColor` | color | `#404040` | Umriss, Kreissegment und Schrift der Gesamtblase. Standard Dunkelgrau; das Blatt zeichnet Rot, das in ChartKitchen sonst für ungünstige Abweichungen steht. |
 | `scatterEmphFill` | bool | `false` | Hervorgehobene Punkte (Liste „Kategorien hervorheben“ bzw. Token emphasize) bekommen die Hervorhebungsfarbe als Füllung statt eines Rings, etwa für Zukäufe. Im Hochkontrast-Modus bleibt die Füllung in Vordergrundfarbe. |
 | `scatterEmphColor` | color | `#0064FF` | Füllfarbe der hervorgehobenen Punkte, wenn „Hervorhebung als Farbe“ an ist. |
@@ -1513,9 +1547,13 @@ Enum-Labels:
 - `lineSeriesColor`: `tones` = Grautöne; `palette` = Gruppenpalette
 - `lineSeriesLabels`: `ends` = Endwerte; `groups` = Gruppenanfänge und Ende; `all` = Alle Punkte;
   `none` = Keine
+- `multiplesOrder`: `rank` = Nach Größe; `data` = Wie in den Daten
+- `multiplesSharedAxes`: `off` = Je Kachel; `rowcol` = Gemeinsam je Zeile und Spalte
 - `multiplesAgg`: `sum` = Summe; `mean` = Durchschnitt
+- `multiplesRestAgg`: `same` = Wie die Bezugskachel; `sum` = Summe; `mean` = Durchschnitt
 - `multiplesTotalPos`: `first` = Erste Kachel; `last` = Letzte Kachel
 - `multiplesBasis`: `scenario` = Szenario (PY / PL); `avg` = Durchschnitt aller Kacheln (Ø)
+- `varianceTagAt`: `title` = Paneltitel; `zero` = An der Nulllinie
 - `sortMode`: `off` = Aus (Datenreihenfolge); `abs` = Nach Wirkung |Δ|;
   `signed` = Nach Δ (größtes Plus zuerst); `pct` = Nach Δ %; `ac` = Nach AC;
   `series` = Nach erster Serie (Stapel)
@@ -1539,6 +1577,7 @@ Enum-Labels:
   `group` = Nach Gruppe/Serie (Legende)
 - `scatterTrend`: `off` = Aus; `linear` = Linear
 - `scatterShareAs`: `value` = Wert (Teil der Blasengröße); `ratio` = Quote (0 bis 1)
+- `scatterTotalLayer`: `back` = Hinter den Blasen; `front` = Davor, halbtransparent
 - `scatterPath`: `off` = Aus; `line` = Linie durch die Perioden
 - `scatterPathLabels`: `auto` = Auto (wo Platz ist); `ends` = Start und Ende; `all` = Alle Perioden;
   `off` = Aus
