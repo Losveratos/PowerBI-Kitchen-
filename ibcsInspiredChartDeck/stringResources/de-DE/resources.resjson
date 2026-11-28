@@ -90,6 +90,8 @@
   "Desc_Empty_Title": "Ersetzt die Überschrift „ChartKitchen byDatenWG“, wenn keine Daten dargestellt werden (Felder leer oder Auswahl ohne Zeilen). Im Lesemodus erscheint dann nur Titel + Text statt der Modus-Galerie.",
   "Empty_Body": "Eigener Text",
   "Desc_Empty_Body": "Textkörper unter dem Titel im Leer-Zustand — z. B. ein Hinweis, welche Filter der Leser prüfen soll.",
+  "Empty_ShowDocs": "Doku-Knopf im Start-Hub",
+  "Desc_Empty_ShowDocs": "Zeigt in der Leiste des Start-Hubs (auch über „☰ Start“) den Knopf „📖 Doku öffnen“, der die ChartKitchen-Dokumentation im Browser öffnet. Aus = kein Knopf, das Visual öffnet keine Webseite. Leser sehen den Hub ohnehin nicht.",
   "Comments_ShowPanel": "Kommentarliste anzeigen",
   "Comments_FontSize": "Kommentar-Schriftgröße",
   "Chart_Cumulative": "Kumuliert (YTD)",

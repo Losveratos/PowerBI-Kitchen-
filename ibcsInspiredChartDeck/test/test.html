@@ -12946,5 +12946,26 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
 }
 // ---- CK160-B4-END
 </script>
+<script>
+// ---- CK160-DOCS · emptyState.showDocsButton (default true in settings.ts, stable channel false)
+{
+  addStage("c1222", "CK160 · Doku-Knopf · emptyState.showDocsButton = false → Leiste ohne „📖“, Rest wie c233", 960, 300);
+  addStage("c1222t", "CK160 · Doku-Knopf · showDocsButton = true ausdrücklich → wie Standard (c1222s)", 960, 300);
+  addStage("c1222s", "CK160 · Doku-Knopf · Standard (nichts gesetzt)", 960, 300);
+  const r = runCap("c1222", emptyDv({ emptyState: { showDocsButton: false } }), 960, 300, { viewMode: 1 });
+  runCap("c1222t", emptyDv({ emptyState: { showDocsButton: true } }), 960, 300, { viewMode: 1 });
+  runCap("c1222s", emptyDv({}), 960, 300, { viewMode: 1 });
+  const svgOf = id => document.querySelector(`#${id} svg`).innerHTML.replace(/icd-([a-z-]+)-\d+/g, "icd-$1-N");
+  check(!hubQ("c1222", "hub-docs") && !!hubQ("c1222", "hub-size-compact") && !!hubQ("c1222", "hub-foot")
+    && r.v.formattingSettings.emptyStateCard.showDocsButton.value === false,
+    "c1222: aus → kein Doku-Knopf, Leiste mit Größen-Pillen bleibt");
+  check(!!hubQ("c1222s", "hub-docs") && svgOf("c1222t") === svgOf("c1222s"), "c1222s: Standard und true zeigen den Knopf, gleiche Zeichnung");
+  // the pane lists the switch right after the mode, default true
+  const es = r.v.formattingSettings.emptyStateCard;
+  check(es.slices[1] === es.showDocsButton && new (es.constructor)().showDocsButton.value === true,
+    "c1222: Schalter nach dem Modus, Standard true");
+}
+// ---- CK160-DOCS-END
+</script>
 </body>
 </html>

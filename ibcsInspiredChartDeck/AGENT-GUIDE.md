@@ -13,8 +13,9 @@ im Abschnitt „Settings-Referenz“ nie von Hand ändern, sondern `settings.ts`
 Stand: **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
 Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
 
-**Neu in 1.60 (Entwurf, Welle 3 Teil 2, Stand 28.11.2026; Versionsnummer noch 1.59.0.0):** K3, skalierende Kommas,
-K2, K1, Linien (3a bis 3c), KPI (4a, 4b), K4, Small Multiples (1a bis 1e), Stapel (2a bis 2d); Abschnitte unten in
+**Neu in 1.60 (Entwurf, Welle 3 Teil 3, Stand 28.11.2026; Versionsnummer noch 1.59.0.0):** K3, skalierende Kommas,
+K2, K1, Linien (3a bis 3c), KPI (4a, 4b), K4, Small Multiples (1a bis 1e), Stapel (2a bis 2d), Teil 3 (Zertifizierung,
+B4-Deckel, Namen ohne „IBCS“, `showDocsButton`); Abschnitte unten in
 dieser Reihenfolge.
 
 *K3 · Skalenwerte am DOM.* Keine Property. Je gezeichneter Wertachse bzw. Panel ein leeres `<g data-icd="scale">`
@@ -257,6 +258,13 @@ und `capabilities.json` gleichgezogen. Property-, Objekt- und Key-Namen unverän
 Bühnen mit geändertem Text (nur Text, per Ersetzungsvergleich geprüft): Start-Hub, Tour, Feld-Intro, Achsenschnitt-
 Chip (c149 bis c155, c203 bis c236, c263 bis c274b, c566, c610, c735, c763, c784, c867 bis c877c, c919, c990 bis c999,
 c1051 bis c1053, c1084, c1097, c1121, c1143, c1165b, c1201t, c1201b, c1202e, c1204, c1204r; 66 Stufen).
+
+*`emptyState.showDocsButton`* (bool, Standard `true` nur in `settings.ts`, Karte „Leer-Zustand“ direkt nach `mode`;
+Keys `Empty_ShowDocs`, `Desc_Empty_ShowDocs`): `drawHubFooter` zeichnet die Pille `hub-docs` nur, wenn
+`canLaunchDocs()` und der Schalter an ist; `visual.ts` liest `.value` ohne eigenen Rückfallwert. Die Stable-Fassung
+überlagert den Standard per `tools/cert-overrides.json` › `settingsDefaults` (`showDocsButton` = `false`); das
+Sync-Skript sucht `name: "showDocsButton"` und ersetzt das erste `value:` im Block, daher keinen zweiten Eintrag
+dieses Namens und kein „value:“ in der Beschreibung. Tests c1222, c1222t, c1222s. 1065 resjson-Keys je Sprache.
 
 **Neu in 1.59 (Ellipse an Einzelelementen, 27.11.2026):**
 
@@ -1768,6 +1776,7 @@ vorkonfigurieren — Formate siehe „Persistierte Zustände“ außerhalb diese
 | Property | Typ | Standard | Werte / Beschreibung |
 | --- | --- | --- | --- |
 | `mode` | enum | `hub` | `hub` · `demo` · `fields` · `message` — Was der Bericht-Autor im Bearbeitungsmodus sieht, solange keine Daten dargestellt werden: der Start-Hub (Standard: Checkliste „Loslegen“, Feature-Tour, Chart-Vorlagen nach Zweck, Demo-Galerie, Feld-Intro mit allen … |
+| `showDocsButton` | bool | `true` | Zeigt in der Leiste des Start-Hubs (auch über „☰ Start“) den Knopf „📖 Doku öffnen“, der die ChartKitchen-Dokumentation im Browser öffnet. Aus = kein Knopf, das Visual öffnet keine Webseite … |
 | `title` | text | leer | Ersetzt die Überschrift „ChartKitchen byDatenWG", wenn keine Daten dargestellt werden (Felder leer oder Auswahl ohne Zeilen). Im Lesemodus erscheint dann nur Titel + Text statt der Modus-Galerie. |
 | `body` | text | leer | Textkörper unter dem Titel im Leer-Zustand — z. B. ein Hinweis, welche Filter der Leser prüfen soll. |
 

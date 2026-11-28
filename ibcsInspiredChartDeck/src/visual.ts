@@ -5211,9 +5211,11 @@ export class Visual implements IVisual {
             t.textContent = s.label;
             x += w + (i < HUB_SIZES.length - 1 ? pillGap : 0);
         });
-        // right-aligned „📖 Open docs“ — the same pill, outlined (paper ground, ink frame)
+        // right-aligned „📖 Open docs“ — the same pill, outlined (paper ground, ink frame).
+        // 1.60: emptyState.showDocsButton; its default lives only in settings.ts (the
+        // stable channel overlays it), so no fallback here
         let right = width - padX;
-        if (this.canLaunchDocs()) {
+        if (this.canLaunchDocs() && this.formattingSettings.emptyStateCard.showDocsButton.value) {
             const label = this.locStr("Hub_Docs", "📖 Open docs");
             const w = Math.ceil(this.textWidth(label, f)) + 20;
             const dx = width - padX - w;

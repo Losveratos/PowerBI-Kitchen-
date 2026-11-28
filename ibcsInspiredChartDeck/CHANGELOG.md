@@ -78,6 +78,8 @@
   „Szenario-Notation“. In Beschreibungen steht IBCS nur noch als Quelle („angelehnt an IBCS“, „nach IBCS-Blatt …“).
   Property- und Objektnamen bleiben (`ibcsTitle`, `colors`, `chart.template`), Berichte laden unverändert; sichtbar
   ändern sich nur Texte im Start-Hub, in der Tour und in der Feld-Intro.
+- **Neue Einstellung „Doku-Knopf im Start-Hub“ (`emptyState.showDocsButton`).** Blendet den Knopf „📖 Doku öffnen“
+  in der Leiste des Start-Hubs aus; dann öffnet das Visual keine Webseite. Standard an, wie bisher.
 
 ## 1.59.0.0 (2026-11-27, Ellipse an Einzelelementen)
 

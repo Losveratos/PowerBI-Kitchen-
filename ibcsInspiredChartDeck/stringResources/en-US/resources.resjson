@@ -90,6 +90,8 @@
   "Desc_Empty_Title": "Replaces the “ChartKitchen byDatenWG” heading when nothing is displayed (no fields bound or the selection returns no rows). In reading mode, only title + text appear instead of the mode gallery.",
   "Empty_Body": "Custom text",
   "Desc_Empty_Body": "Body text below the title in the empty state — e.g. a hint which filters the reader should check.",
+  "Empty_ShowDocs": "Docs button in the start hub",
+  "Desc_Empty_ShowDocs": "Shows the “📖 Open docs” button in the bar of the start hub (also via “☰ Start”); it opens the ChartKitchen documentation in the browser. Off = no button, the visual opens no web page. Readers never see the hub.",
   "Comments_ShowPanel": "Show comment list",
   "Comments_FontSize": "Comment font size",
   "Chart_Cumulative": "Cumulative (YTD)",

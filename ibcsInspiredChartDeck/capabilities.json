@@ -918,6 +918,7 @@
                         ]
                     }
                 },
+                "showDocsButton": { "type": { "bool": true } },
                 "title": { "type": { "text": true } },
                 "body": { "type": { "text": true } }
             }

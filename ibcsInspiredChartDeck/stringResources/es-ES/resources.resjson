@@ -90,6 +90,8 @@
   "Desc_Empty_Title": "Sustituye el encabezado «ChartKitchen byDatenWG» cuando no se muestra nada (sin campos o la selección no devuelve filas). En modo lectura solo aparecen título + texto en lugar de la galería de modos.",
   "Empty_Body": "Texto propio",
   "Desc_Empty_Body": "Cuerpo de texto bajo el título en el estado vacío — p. ej. una indicación de qué filtros debe revisar el lector.",
+  "Empty_ShowDocs": "Botón de documentación en el centro de inicio",
+  "Desc_Empty_ShowDocs": "Muestra en la barra del centro de inicio (también mediante «☰ Inicio») el botón «📖 Abrir documentación», que abre la documentación de ChartKitchen en el navegador. Desactivado = sin botón, el objeto visual no abre ninguna página web. Los lectores no ven el centro de inicio.",
   "Comments_ShowPanel": "Mostrar lista de comentarios",
   "Comments_FontSize": "Tamaño de fuente de comentarios",
   "Chart_Cumulative": "Acumulado (YTD)",

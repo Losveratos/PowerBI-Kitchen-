@@ -2581,6 +2581,17 @@ export class EmptyStateCardSettings extends FormattingSettingsCard {
         value: emptyModeItems[0]
     });
 
+    // 1.60: the docs pill in the hub bar (host.launchUrl). The default lives only here:
+    // the stable channel's sync script sets it to false (cert-overrides › settingsDefaults)
+    showDocsButton = new formattingSettings.ToggleSwitch({
+        name: "showDocsButton",
+        displayName: "Docs button in the start hub",
+        displayNameKey: "Empty_ShowDocs",
+        description: "Zeigt in der Leiste des Start-Hubs (auch über „☰ Start“) den Knopf „📖 Doku öffnen“, der die ChartKitchen-Dokumentation im Browser öffnet. Aus = kein Knopf, das Visual öffnet keine Webseite. Leser sehen den Hub ohnehin nicht.",
+        descriptionKey: "Desc_Empty_ShowDocs",
+        value: true
+    });
+
     title = new formattingSettings.TextInput({
         name: "title",
         displayName: "Eigener Titel",
@@ -2604,7 +2615,7 @@ export class EmptyStateCardSettings extends FormattingSettingsCard {
     name: string = "emptyState";
     displayName: string = "Leer-Zustand";
     displayNameKey: string = "Card_EmptyState";
-    slices: Array<FormattingSettingsSlice> = [this.mode, this.title, this.body];
+    slices: Array<FormattingSettingsSlice> = [this.mode, this.showDocsButton, this.title, this.body];
 }
 
 export class CommentsCardSettings extends FormattingSettingsCard {
