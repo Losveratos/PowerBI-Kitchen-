@@ -113,12 +113,15 @@
   Property- und Objektnamen bleiben (`ibcsTitle`, `colors`, `chart.template`), Berichte laden unverändert; sichtbar
   ändern sich nur Texte im Start-Hub, in der Tour und in der Feld-Intro.
 - **Neue Einstellung „Dezimalstellen wie Format“ (`labels.decimalsFromFormat`, Standard aus).** Ist sie an, zeigen die
-  Beschriftungen genau die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals
-  (`#,0` → 0, `#,0.0` → 1, `#,0.00` → 2): ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen.
+  Beschriftungen die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals
+  (`#,0` → 0, `#,0.0` → 1, `#,0.00` → 2; `#` ist wahlweise: `#,0.##` zeigt „12,5“ und „12“, `#,0.0#` „12,0“ und
+  „12,25“): ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen.
   Das gilt nur, solange das Visual nicht selbst skaliert (Anzeigeeinheit „Keine“, automatisch unter 10.000 oder ein
   Format mit eigener Größenordnung); mit Tsd./Mio. des Visuals bleibt es wie bisher. Prozent, Promille, Exponent und
-  Formate ohne Ziffernplatzhalter behalten die Regel des Visuals. Solange die Option an ist, ist „Dezimalstellen“
-  ausgeblendet. Bestehende Berichte zeichnen unverändert (Option aus); geändert haben sich nur Formate mit skalierenden
+  Formate ohne Ziffernplatzhalter (auch Exponent ohne Vorzeichen wie `0.00E00`) behalten die Regel des Visuals; dort
+  gilt weiter „Dezimalstellen“. Ausgeblendet wird „Dezimalstellen“ nur, wenn die Option an ist, die Anzeigeeinheit
+  „Keine“ und das Format Stellen nennt. Brücken mit skalierenden Kommas runden summensicher mit den Stellen des Formats.
+  Grenze: Abschnitte mit verschiedenen Stellen (`#,0;(#,0.00)`) nehmen die Stellen des positiven Abschnitts. Bestehende Berichte zeichnen unverändert (Option aus); geändert haben sich nur Formate mit skalierenden
   Kommas (siehe oben), in den Stufen c1180 bis c1183, c1186, c1186k, c1187 und c1187t. Befund B2 der Testmatrix.
 - **Neue Einstellung „Doku-Knopf im Start-Hub“ (`emptyState.showDocsButton`).** Blendet den Knopf „📖 Doku öffnen“
   in der Leiste des Start-Hubs aus; dann öffnet das Visual keine Webseite. Standard an, wie bisher.

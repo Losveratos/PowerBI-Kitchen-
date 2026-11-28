@@ -78,7 +78,7 @@
   "Labels_FontSize": "Text size (pt) · fine-tuning",
   "Labels_Decimals": "Decimal places",
   "Labels_DecimalsFromFormat": "Decimals as in the format",
-  "Desc_Labels_DecimalsFromFormat": "On = labels show exactly the decimals of the measure's format string, like tooltips and the standard visuals (without the at-most-3-digits rule, variances with the same decimals). Only while the visual does not scale by itself into thousands or millions; percent and per mille formats keep the visual's rule. Decimal places has no effect then. Formats with scaling commas (#,##0.0,) always take their decimals from the format.",
+  "Desc_Labels_DecimalsFromFormat": "On = labels show the decimals of the measure's format string, like tooltips and the standard visuals: 0 are fixed places, # optional (#,0.## shows 12.5 and 12), without the at-most-3-digits rule, variances with the same decimals. Only while the visual does not scale by itself into thousands or millions; percent, per mille, exponent and formats without digit placeholders keep the visual's rule. Decimal places still applies there; it is hidden only with display units “None” and a format that names its decimals. Formats with scaling commas (#,##0.0,) always take their decimals from the format.",
   "Labels_DisplayUnits": "Display units",
   "Scale_FixedMax": "Scale minimum maximum",
   "Scale_FixedVarMax": "Variance minimum maximum",

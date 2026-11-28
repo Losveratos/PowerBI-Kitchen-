@@ -2432,7 +2432,7 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         name: "decimalsFromFormat",
         displayName: "Decimals as in the format",
         displayNameKey: "Labels_DecimalsFromFormat",
-        description: "An = die Beschriftungen zeigen genau die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals (ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen). Gilt nur, solange das Visual nicht selbst in Tsd. oder Mio. skaliert; Prozent- und Promilleformate bleiben bei der Regel des Visuals. Dezimalstellen ist dann ohne Wirkung. Formate mit skalierenden Kommas (#,##0.0,) nehmen ihre Stellen immer aus dem Format.",
+        description: "An = die Beschriftungen zeigen die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals: 0 sind feste Stellen, # wahlweise (#,0.## zeigt 12,5 und 12), ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen. Gilt nur, solange das Visual nicht selbst in Tsd. oder Mio. skaliert; Prozent, Promille, Exponent und Formate ohne Ziffernplatzhalter bleiben bei der Regel des Visuals. Dort gilt weiter Dezimalstellen; ausgeblendet wird es nur bei Anzeigeeinheit „Keine“ und einem Format mit Stellen. Formate mit skalierenden Kommas (#,##0.0,) nehmen ihre Stellen immer aus dem Format.",
         descriptionKey: "Desc_Labels_DecimalsFromFormat",
         value: false
     });

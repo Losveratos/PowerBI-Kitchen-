@@ -78,7 +78,7 @@
   "Labels_FontSize": "Textgröße (pt) · Feinjustierung",
   "Labels_Decimals": "Dezimalstellen",
   "Labels_DecimalsFromFormat": "Dezimalstellen wie Format",
-  "Desc_Labels_DecimalsFromFormat": "An = die Beschriftungen zeigen genau die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals (ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen). Gilt nur, solange das Visual nicht selbst in Tsd. oder Mio. skaliert; Prozent- und Promilleformate bleiben bei der Regel des Visuals. Dezimalstellen ist dann ohne Wirkung. Formate mit skalierenden Kommas (#,##0.0,) nehmen ihre Stellen immer aus dem Format.",
+  "Desc_Labels_DecimalsFromFormat": "An = die Beschriftungen zeigen die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals: 0 sind feste Stellen, # wahlweise (#,0.## zeigt 12,5 und 12), ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen. Gilt nur, solange das Visual nicht selbst in Tsd. oder Mio. skaliert; Prozent, Promille, Exponent und Formate ohne Ziffernplatzhalter bleiben bei der Regel des Visuals. Dort gilt weiter Dezimalstellen; ausgeblendet wird es nur bei Anzeigeeinheit „Keine“ und einem Format mit Stellen. Formate mit skalierenden Kommas (#,##0.0,) nehmen ihre Stellen immer aus dem Format.",
   "Labels_DisplayUnits": "Einheiten",
   "Scale_FixedMax": "Skalen-Mindest-Maximum",
   "Scale_FixedVarMax": "Abweichungs-Mindest-Maximum",

@@ -1625,10 +1625,12 @@ export function formatDivisor(fmt: string | undefined): number {
  * positive section: the digit placeholders (0 # ?) after the decimal point, outside
  * quoted text, escapes and […] blocks ("#,0.00 €" → 2, "#,##0.0," → 1, "#,0" → 0).
  * null when the format says nothing about decimals: no format, no digit placeholder
- * (General, dates), percent or per mille (they keep the visual's rule) and exponents.
- * At most 10, like the row formats of the table.
+ * (General, dates), percent or per mille (they keep the visual's rule) and exponents
+ * (with or without sign: "0.00E+00", "0.00E00", "0.00e0"). At most 10, like the row
+ * formats of the table. max = every placeholder, min = the required ones (0 and ?; a #
+ * is optional, review R4: "#,0.##" prints "12,5" and "12" like tooltips).
  */
-export function formatDecimals(fmt: string | undefined): number | null {
+export function formatDecimalRange(fmt: string | undefined): { min: number; max: number } | null {
     if (!fmt) { return null; }
     const sec = splitFormatSections(fmt)[0] ?? "";
     let plain = "";
@@ -1644,10 +1646,18 @@ export function formatDecimals(fmt: string | undefined): number | null {
         }
         plain += ch;
     }
-    if (/[%‰]/.test(plain) || /[eE][+-]/.test(plain) || !/[0#?]/.test(plain)) { return null; }
+    if (/[%‰]/.test(plain) || /[eE][+-]?[0#]/.test(plain) || !/[0#?]/.test(plain)) { return null; }
     const pt = plain.indexOf(".");
-    if (pt < 0) { return 0; }
-    return Math.min(10, (plain.slice(pt + 1).match(/[0#?]/g) || []).length);
+    if (pt < 0) { return { min: 0, max: 0 }; }
+    const dec = plain.slice(pt + 1);
+    const max = Math.min(10, (dec.match(/[0#?]/g) || []).length);
+    return { min: Math.min(max, (dec.match(/[0?]/g) || []).length), max };
+}
+
+/** 1.60 (certification B2): the most decimals of a format (formatDecimalRange max), or null */
+export function formatDecimals(fmt: string | undefined): number | null {
+    const r = formatDecimalRange(fmt);
+    return r ? r.max : null;
 }
 
 /** ";" sections of a format string (quoted text, […] and escapes keep their ";") */
@@ -2979,7 +2989,10 @@ export class Visual implements IVisual {
         // 1.60 (2a, 2c, 2d): stack options only with a bound series
         fs.chartCard.stackHighlightMarks.visible = orient === "bars" && this.seriesName != null;
         // 1.60 (B2, variant C): with "decimals as in the format" the decimals field has no effect
-        fs.labelsCard.decimals.visible = fs.labelsCard.decimalsFromFormat.value !== true;
+        // review N2: hidden only where it has no effect: no display unit of the visual and a
+        // format that names its decimals (else the field still decides)
+        fs.labelsCard.decimals.visible = !(fs.labelsCard.decimalsFromFormat.value === true
+            && String(fs.labelsCard.displayUnits.value.value) === "none" && formatDecimals(this.measureFormat) != null);
         // review (N9): the rank only matters in a sorted stack of bars
         const smPane = this.sortMode();
         fs.chartCard.restRowSort.visible = orient === "bars" && this.seriesName != null && this.sortModeStored
@@ -3782,6 +3795,23 @@ export class Visual implements IVisual {
         const zeroKey = (v: number, pp: number, kind: number): number =>
             memoOk && v !== 0 && Math.abs(v) / ((unit || 1) * fdiv(v)) * Math.pow(10, pp) < 0.4
                 ? pp * 4 + (v < 0 ? 2 : 0) + kind : -1;
+        // 1.60 (review R4): decimals from the format with optional places ("#,0.##"): the
+        // formatter prints the most, trailing zeros go down to the required count
+        const fdRange = this.fmtDecimals(unit, formatOverride) != null
+            ? formatDecimalRange(formatOverride === "" ? undefined : (formatOverride ?? this.measureFormat)) : null;
+        const decSep = new Intl.NumberFormat(this.host.locale || undefined).format(1.5).replace(/[0-9]/g, "").charAt(0) || ".";
+        const trimOpt = (txt: string, pp: number): string => {
+            if (!fdRange || fdRange.min >= pp || pp <= 0) { return txt; }
+            const esc = decSep.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const rx = new RegExp(`(\\d)${esc}(\\d{${pp}})(?!\\d)`, "g");
+            let last: RegExpExecArray | null = null, m: RegExpExecArray | null;
+            while ((m = rx.exec(txt)) !== null) { last = m; }
+            if (!last) { return txt; }
+            let d = last[2];
+            while (d.length > fdRange.min && d.endsWith("0")) { d = d.slice(0, -1); }
+            const rpl = last[1] + (d.length > 0 ? decSep + d : "");
+            return txt.slice(0, last.index) + rpl + txt.slice(last.index + last[0].length);
+        };
         const plain = (v: number): string => {
             // at most 3 digits (IBCS): 161,8K → 162K, 18,46M → 18,5M; never more
             // decimals than the pane asks for
@@ -3789,7 +3819,7 @@ export class Visual implements IVisual {
             const k = zeroKey(v, pp, 0);
             const hit = k >= 0 ? zeroMemo.get(k) : undefined;
             if (hit != null) { return hit; }
-            let t = at(pp).format(v / fdiv(v));
+            let t = trimOpt(at(pp).format(v / fdiv(v)), pp);
             // below the display limit ("0,00M"): a plain zero, no unit, no sign
             if (!/[1-9]/.test(t)) { t = "0"; } else if (!suffix) { t = stripUnitText(t); }
             if (k >= 0) { zeroMemo.set(k, t); }
@@ -3810,7 +3840,7 @@ export class Visual implements IVisual {
                 const pp = ppOf(v), k = zeroKey(Math.abs(v), pp, 1);
                 const hit = k >= 0 ? zeroMemo.get(k) : undefined;
                 if (hit != null) { return hit; }
-                let t = at(pp).format(Math.abs(v) / fdiv(Math.abs(v))).replace(/^[-−]/, "");
+                let t = trimOpt(at(pp).format(Math.abs(v) / fdiv(Math.abs(v))), pp).replace(/^[-−]/, "");
                 t = suffix ? t : stripUnitText(t);
                 if (k >= 0) { zeroMemo.set(k, t); }
                 return t;
@@ -3833,12 +3863,15 @@ export class Visual implements IVisual {
         const steps = items.filter(it => !it.anchor).map(it => Math.abs(it.to - it.from));
         const maxStep = Math.max(0, ...steps);
         const maxAnchor = Math.max(0, ...items.filter(it => it.anchor).map(it => Math.abs(it.to)));
-        if ((!(cfg.fmtUnit > 0) && u === 1) || this.fmtDecimals(cfg.fmtUnit) != null) {
+        const fdB = this.fmtDecimals(cfg.fmtUnit);
+        if ((!(cfg.fmtUnit > 0) && u === 1) || (fdB != null && !cfg.sumSafe)) {
             return { texts: items.map(it => it.anchor ? cfg.fmt.format(it.to) : this.fmtSigned(cfg.fmtVar, it.to - it.from)),
                 fmt: cfg.fmt };
         }
+        // review N4: with the decimals of the format (scaling commas) the steps still add up to
+        // the rounded anchors, at the format's precision
         const pStep = maxStep > 0 ? sigDecimals(maxStep / u) : cfg.fmtPrec;
-        const P = Math.min(pStep, capDecimals(maxAnchor / u, 3));
+        const P = fdB != null ? fdB : Math.min(pStep, capDecimals(maxAnchor / u, 3));
         const f = this.buildFormatter(cfg.fmtUnit, P);
         const q = Math.pow(10, P) / u;
         const vals = items.map(it => it.anchor ? it.to : it.to - it.from);

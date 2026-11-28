@@ -13304,9 +13304,19 @@ setTimeout(() => {
     check(has("c1240k", ["82", "64", "90"]) && has("c1240k1", ["81,5", "64,2", "90,4"]),
       `c1240k: ${txts("c1240k").filter(t => /\d/.test(t)).slice(0, 3).join(" | ")} · ${txts("c1240k1").filter(t => /\d/.test(t)).slice(0, 3).join(" | ")}`);
     // the pane: decimals hidden while the option is on
-    const rv = runCap("c1240a", dvF(v, "#,0", { decimalsFromFormat: true }), 600, 260).v;
+    // review N2: hidden only where it has no effect (display units "none" and a format with places)
+    addStage("c1240v", "CK160 · Dezimalen · Sichtbarkeit von Dezimalstellen (Keine, #,0)", 600, 260);
+    const rv = runCap("c1240v", dvF(v, "#,0", { decimalsFromFormat: true, displayUnits: "none" }), 600, 260).v;
     rv.getFormattingModel && rv.getFormattingModel();
-    check(rv.formattingSettings.labelsCard.decimals.visible === false, "c1240: Dezimalstellen bei Option an ausgeblendet");
+    addStage("c1240va", "CK160 · Dezimalen · Sichtbarkeit von Dezimalstellen (Automatisch, #,0)", 600, 260);
+    const ra = runCap("c1240va", dvF(v, "#,0", { decimalsFromFormat: true }), 600, 260).v;
+    ra.getFormattingModel && ra.getFormattingModel();
+    addStage("c1240vp", "CK160 · Dezimalen · Sichtbarkeit von Dezimalstellen (Keine, Prozent)", 600, 260);
+    const rp = runCap("c1240vp", dvF(v, "0.0 %", { decimalsFromFormat: true, displayUnits: "none" }), 600, 260).v;
+    rp.getFormattingModel && rp.getFormattingModel();
+    check(rv.formattingSettings.labelsCard.decimals.visible === false && ra.formattingSettings.labelsCard.decimals.visible !== false
+      && rp.formattingSettings.labelsCard.decimals.visible !== false,
+      "c1240: Dezimalstellen nur bei Anzeigeeinheit Keine und Format mit Stellen ausgeblendet");
   }
 }
 // ---- CK160-DEZ-END
@@ -13393,6 +13403,38 @@ setTimeout(() => {
   }
 }
 // ---- CK160-B4N-END
+</script>
+<script>
+// ---- CK160-DEZ2 · optional places (#), exponent without sign, sum-safe bridge with scaling commas
+{
+  const txts = id => [...document.querySelectorAll(`#${id} svg text`)].map(t => t.textContent);
+  const has = (id, list) => list.every(x => txts(id).includes(x));
+  const m3 = months.slice(0, 3);
+  const dvF = (vals, fmt, labels) => dataView(m3, [col("actual", vals, fmt)], { labels: Object.assign({ show: true }, labels || {}) });
+  addStage("c1245", "CK160 · Dezimalen · #,0.## mit Option: 12,5 · 12 · 12,25 (wie Tooltip)", 600, 260);
+  addStage("c1245b", "CK160 · Dezimalen · #,0.0# mit Option: 12,5 · 12,0 · 12,25", 600, 260);
+  addStage("c1245k", "CK160 · Dezimalen · skalierende Kommas #,##0.##, (immer): 81,5 · 82 · 81,51", 600, 260);
+  addStage("c1246", "CK160 · Dezimalen · Brücke mit #,##0, und summensicherer Rundung: Schritte ergeben die Differenz der Anker", 700, 320);
+  addStage("c1246n", "CK160 · Dezimalen · dieselbe Brücke ohne summensichere Rundung", 700, 320);
+  {
+    runCap("c1245", dvF([12.5, 12, 12.25], "#,0.##", { decimalsFromFormat: true }), 600, 260);
+    runCap("c1245b", dvF([12.5, 12, 12.25], "#,0.0#", { decimalsFromFormat: true }), 600, 260);
+    runCap("c1245k", dvF([81500, 82000, 81512], "#,##0.##,"), 600, 260);
+    check(has("c1245", ["12,5", "12", "12,25"]) && has("c1245b", ["12,5", "12,0", "12,25"]) && has("c1245k", ["81,5", "82", "81,51"]),
+      `c1245: ${["c1245", "c1245b", "c1245k"].map(id => txts(id).filter(t => /^\d/.test(t)).slice(0, 4).join(" | ")).join(" · ")}`);
+    const fd = x => String(ChartKitchen.formatDecimals(x));
+    const got = ["0.00E00", "0.00e0", "0.00E+00", "#,0.##", "#,0.0#", "0 \"e-Bikes\""].map(fd).join(" ");
+    check(got === "null null null 2 2 0", `formatDecimals: ${got}`);
+    const br = sum => dataView(["A", "B"], [col("actual", [81000, 81000], "#,##0,"), col("previousYear", [40400, 40400], "#,##0,")],
+      { chart: { orientation: "waterfall", comparisonMode: "py" }, labels: { show: true, sumSafeRounding: sum } });
+    runCap("c1246", br(true), 700, 320);
+    runCap("c1246n", br(false), 700, 320);
+    const steps = id => txts(id).filter(t => /^[+−-]\d+$/.test(t));
+    check(steps("c1246").includes("+40") && steps("c1246").includes("+41") && steps("c1246n").filter(t => t === "+41").length >= 2,
+      `c1246: summensicher ${steps("c1246").join(" ")} · ohne ${steps("c1246n").join(" ")}`);
+  }
+}
+// ---- CK160-DEZ2-END
 </script>
 </body>
 </html>

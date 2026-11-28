@@ -82,24 +82,31 @@ Variante C): ohne Anzeigeeinheit des Visuals nehmen diese Formate die Dezimalen 
 *Dezimalen aus dem Formatstring (`labels.decimalsFromFormat`, Befund B2, Variante C).* ToggleSwitch, Standard `false`
 nur in `settings.ts` (Karte „Datenbeschriftungen“ vor `decimals`, Keys `Labels_DecimalsFromFormat`,
 `Desc_Labels_DecimalsFromFormat`); `visual.ts` liest `.value` ohne Rückfallwert, die Stable-Fassung kann den Standard
-per `settingsDefaults` überlagern. `formatDecimals(fmt)` (exportiert) zählt im positiven Abschnitt die Platzhalter `0`,
-`#`, `?` hinter dem Dezimalpunkt außerhalb von Literalen (`"…"`, `'…'`, `[…]`, Escapes), höchstens 10; null bei
-`%`, `‰`, Exponent oder ohne Ziffernplatzhalter. `fmtDecimals(unit, fmt)`: null bei `unit > 0` (das Visual skaliert);
+per `settingsDefaults` überlagern. `formatDecimalRange(fmt)` (exportiert) zählt im positiven Abschnitt die Platzhalter
+hinter dem Dezimalpunkt außerhalb von Literalen (`"…"`, `'…'`, `[…]`, Escapes): `max` = `0`, `#`, `?`, `min` = `0`,
+`?` (`#` ist wahlweise), höchstens 10; null bei `%`, `‰`, Exponent (`[eE][+-]?[0#]`, also auch `0.00E00`) oder ohne
+Ziffernplatzhalter. `formatDecimals(fmt)` = `max`. `buildFormatter` druckt `max` Stellen und kürzt nachlaufende Nullen
+bis `min` (`trimOpt`, Dezimaltrenner des Gebietsschemas), auch im Text der gerundeten Null. `fmtDecimals(unit, fmt)`: null bei `unit > 0` (das Visual skaliert);
 bei Formaten mit skalierenden Kommas immer `formatDecimals`, sonst nur mit der Option. Wo es eine Zahl liefert:
 `formatterParams` gibt sie als Genauigkeit, `buildFormatter` ohne 3-Ziffern-Regel, `makeVarFormatter` und
 `bridgeLabels` ohne signifikante Stellen, Summen-Genauigkeit (sumSafe), Kartengenauigkeit und Rundungshinweis ohne
-Kappung. `labels.decimals` ist bei Option an ausgeblendet. Regel:
+Kappung; `bridgeLabels` rundet mit `labels.sumSafeRounding` weiter summensicher, mit den Format-Stellen. `labels.decimals`
+ist nur ausgeblendet, wenn die Option an ist, `displayUnits` = `none` und `formatDecimals(measureFormat)` eine Zahl
+liefert (sonst wirkt es weiter). Regel:
 
 | Fall | Dezimalen der Beschriftungen |
 |---|---|
 | Option aus (Standard), Format ohne skalierende Kommas | wie bis 1.59: `labels.decimals` (Standard 1) mit 3-Ziffern-Regel |
 | Option an, Visual skaliert nicht, Format `#,0` / `#,0.0` / `#,0.00 €` | 0 / 1 / 2, ohne 3-Ziffern-Regel, Δ gleich |
+| Option an, Visual skaliert nicht, Format `#,0.##` / `#,0.0#` | bis 2, nachlaufende Nullen bis 0 bzw. 1 gekürzt |
 | Option an, Visual skaliert selbst (Tsd./Mio. aus dem Formatbereich oder automatisch ab 10.000) | wie Option aus |
 | Prozent, Promille, Exponent, kein Ziffernplatzhalter, kein Format | wie Option aus |
 | Skalierende Kommas `#,##0,` / `#,##0.0,` / `#,##0,,` / `#,##0,.00`, ohne Anzeigeeinheit des Visuals | immer aus dem Format: 0 / 1 / 0 / 2 |
 | Skalierende Kommas mit Anzeigeeinheit aus dem Formatbereich (K) | wie bisher, die Einheit gewinnt |
 
-Tests c1240a bis c1240k1 (0, 1, 2 Dezimalen mit Option an und aus, Visual skaliert, Prozent, explizite Dezimalen, Kommas).
+Tests c1240a bis c1240k1 (0, 1, 2 Dezimalen mit Option an und aus, Visual skaliert, Prozent, explizite Dezimalen, Kommas),
+c1245 bis c1245k (`#` wahlweise, auch mit skalierenden Kommas), c1246 (summensichere Brücke mit `#,##0,`).
+Grenze: Abschnitte mit verschiedenen Stellen (`#,0;(#,0.00)`) nehmen die Stellen des positiven Abschnitts.
 1068 resjson-Keys je Sprache.
 
 *K2 · `scale.fixedMin`.* Zahl (`NumUpDown`, Standard 0 = automatisch, Höchstwert 0), Formatbereich-Gruppe
@@ -1732,7 +1739,7 @@ Enum-Labels:
 | `labelDensity` | enum | `auto` | `auto` · `all` · `ends` — Steuert die Ausdünnung der Wertbeschriftungen: „Automatisch" blendet bei Platzmangel aus (bisheriges Verhalten), „Alle" beschriftet jeden Punkt (kann überlappen), „Anfang · Ende · Extrema" zeigt nur ersten/letzten Wert sowie … |
 | `fontPreset` | enum | `compact` | `compact` · `fullhd` · `presentation` — Skaliert alle Schriften im Visual auf einmal: HD ×1 (Standard) · Full HD ×1,5 (empfohlen für 1080p-Berichte) · UHD ×2. |
 | `fontScale` | numeric | `100` | Bereich 50–300 — Vergrößert bzw. verkleinert ALLE Beschriftungen zusätzlich zum Preset um einen freien Faktor (50–300 %). 100 = neutral. Preset × Faktor ergibt die effektive Schriftgröße. |
-| `decimalsFromFormat` | bool | `false` | An = die Beschriftungen zeigen genau die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals (ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen) … |
+| `decimalsFromFormat` | bool | `false` | An = die Beschriftungen zeigen die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals: 0 sind feste Stellen, # wahlweise (#,0.## zeigt 12,5 und 12), ohne die Regel „höchstens 3 … |
 | `decimals` | numeric | `1` | Bereich 0–3 |
 | `displayUnits` | enum | `auto` | `auto` · `none` · `k` · `m` · `b` |
 | `financeFormat` | bool | `false` | Finanzkonvention für Zahlen: negative Werte in Klammern statt Minuszeichen — (1.234) — und Null als „–". Gilt für Wert- und Δ-Beschriftungen inkl. Δ %. |
