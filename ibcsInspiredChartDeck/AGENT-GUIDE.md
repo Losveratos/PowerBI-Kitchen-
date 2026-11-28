@@ -325,6 +325,14 @@ c1226 (YTD), c1227 (Top N), c1228 (Σ-Kachel), c1229 (Betrag, feste Kategorien),
 (versetzte Kacheln, Achsenreihenfolge, Jahr › Kunde, absteigende Daten, Kommentar überall, Flag emphasize, Top N 5.500,
 `periodKey`). 1068 resjson-Keys je Sprache.
 
+*Dichte Kategorienachse.* `labelPredicate(…, isCategory = true)` für Säulen-Achsen: ab k > 4 Kategorien je Beschriftung
+(k aus der geschätzten Textbreite und der echten Bandbreite, nicht auf 1 px geklemmt) jede k-te Beschriftung ab der
+letzten, als `CatPredicate` mit `catSpan = k`; `drawCategoryLabel(…, span)` gibt ihr `step · span − 2` Platz und lässt
+sie weg, wenn sie über den Rand ihrer Region reichen würde. Vorher: Rand und Extremwerte, auf eine Bandbreite gekürzt.
+Aufrufer: `renderChartBody` (Säulen, Linie), Stapel, Pareto, Wasserfall, Fläche, Bestand & Fluss. Der Deckel-Hinweis
+bekommt eine eigene Zeile (`capRowH` in `renderDeck`, Diagramm und Fußzeile rücken hoch). Geändert: c16, c95, c101,
+c103, c208, c208b, c209, c210, c210b, c211 (nur dort standen Ein-Zeichen-Beschriftungen).
+
 *Namen ohne „IBCS“.* Nur Texte: Anzeigenamen (`Card_IbcsTitle` „ChartKitchen-Titel“, `Card_Colors` „Farben“,
 `Title_Show`, `Enum_Orientation_Table`/`_Pnl`, `Chart_Template` „Chart-Vorlage“), Oberfläche (`Hub_*`, `Tour_1_B`,
 `Tour_2_B`, `Tour_11_B`, `FI_Hint`, `FI_NotTitle` „Szenario-Notation“, `Start_Sub`, `Start_T2`, `ChipTip_WfBreakOn`)

@@ -684,6 +684,13 @@ export function periodKey(label: string): { kind: string; key: number } | null {
     return null;
 }
 
+/** 1.60: a label predicate of a thinned category axis; catSpan = bands of room per label */
+type CatPredicate = ((i: number) => boolean) & { catSpan?: number };
+/** 1.60: room factor of a thinned category label (1 = one band) */
+function catSpanOf(pred: (i: number) => boolean): number {
+    return (pred as CatPredicate).catSpan ?? 1;
+}
+
 interface DataPoint {
     cat: string;
     /** per-level labels when the category field is an expanded hierarchy (else null) */
@@ -8556,9 +8563,12 @@ export class Visual implements IVisual {
         const lineF = Math.round(11 * this.fontK) + 2;
         const footerH = (footerText || line2Text ? Math.round(11 * this.fontK) + 6 : 0)
             + (footerText && line2Text ? lineF : 0);
-        const availH = height - topOffset - footerH;
+        // 1.60: the category-cap hint (drawLoadState) gets its own row at the bottom, the chart
+        // and the footer move up, so it never covers axis labels
+        const capRowH = this.drawCap ? Math.round(9.5 * this.fontK) + 16 : 0;
+        const availH = height - topOffset - footerH - capRowH;
         const ff = Math.round(9.5 * this.fontK);
-        let fy = height - 5;
+        let fy = height - 5 - capRowH;
         if (footerText) {
             const ft = this.el("text", {
                 x: 6, y: fy, "font-size": ff, fill: cfg.subtle, "font-family": FONT
@@ -10167,7 +10177,7 @@ export class Visual implements IVisual {
                     x, y: yBase + cf + 4, "text-anchor": "middle", "font-size": cf,
                     fill: cfg.ink, "font-family": FONT, "font-weight": isHl ? 600 : 400
                 }, g);
-                ct.textContent = this.truncate(p.cat, step - 2, cf);
+                ct.textContent = this.truncate(p.cat, step * (showCatAt(i) ? catSpanOf(showCatAt) : 1) - 2, cf);
             }
             if (i === firstFc) {
                 const ft = this.el("text", {
@@ -15745,7 +15755,8 @@ export class Visual implements IVisual {
             }
             const isHl = this.isEmph(cfg, p.cat);
             if (showCatAt(i) || isHl) {
-                this.drawCategoryLabel(g, p.cat, cx(i), "columns", cf, region, step, rect, cfg.ink, isHl);
+                this.drawCategoryLabel(g, p.cat, cx(i), "columns", cf, region, step, rect, cfg.ink, isHl,
+                    showCatAt(i) ? catSpanOf(showCatAt) : 1);
             }
             cum += Math.max(p.value as number, 0) / (total || 1) * 100;
             if (cross < 0 && cum >= 80) { cross = i; }
@@ -19388,7 +19399,8 @@ export class Visual implements IVisual {
             }
             if (mekko ? mkLabelY.has(i) : showCatAt(i) || isHl) {
                 this.drawCategoryLabel(gCat, rowLabels[i], mekko ? rowY(i) : pos(i) + bw / 2, orientation, cf,
-                    scenOn ? { ...region, h: region.h - (cf + 2) } : region, rh, rect, cfg.ink, isHl);
+                    scenOn ? { ...region, h: region.h - (cf + 2) } : region, rh, rect, cfg.ink, isHl,
+                    !mekko && showCatAt(i) ? catSpanOf(showCatAt) : 1);
                 // rest categories (top-N rest, "Sonstige") italic while the stack is
                 // sorted or the rest is the top-N aggregate (B04 rule)
                 const restCat = series.some(sn => cell.get(`${c}¦${sn}`)?.isRest);
@@ -20277,7 +20289,7 @@ export class Visual implements IVisual {
             if (!showCatAt(i) && !hl) { continue; }
             const t = this.el("text", { x: X(i), y: yTick, "text-anchor": "middle", "font-size": cf, fill: cfg.ink,
                 "font-family": FONT, "font-weight": hl ? 600 : 400 }, ax);
-            t.textContent = this.truncate(leaf[i], Math.max(step * 2 - 4, cf), cf);
+            t.textContent = this.truncate(leaf[i], Math.max(step * Math.max(2, catSpanOf(showCatAt)) - 4, cf), cf);
         }
         const groupTexts: { label: string; t: SVGTextElement }[] = [];
         for (const g of axGroups) {
@@ -21512,7 +21524,7 @@ export class Visual implements IVisual {
             if (!showCatAt(i) && !hl) { return; }
             const t = this.el("text", { x: center(i), y: yTick, "text-anchor": "middle", "font-size": cf, fill: cfg.ink,
                 "font-family": FONT, "font-weight": hl ? 600 : 400 }, ax);
-            t.textContent = this.truncate(per.label, Math.max(step + 4, cf), cf);
+            t.textContent = this.truncate(per.label, Math.max(step * catSpanOf(showCatAt) + 4, cf), cf);
         });
         const groupTexts: { g: AxGroup; t: SVGTextElement }[] = [];
         for (const g of axGroups) {
@@ -22819,7 +22831,7 @@ export class Visual implements IVisual {
             const isHl = this.isEmph(cfg, p.cat);
             if (showCatAt(i) || isHl) {
                 this.drawCategoryLabel(g, p.cat, pos + slotW / 2, orientation, cfg.catFont,
-                    catRegion, step, panels.main, cfg.ink, isHl);
+                    catRegion, step, panels.main, cfg.ink, isHl, showCatAt(i) ? catSpanOf(showCatAt) : 1);
                 if (cfg.sortByImpact && isRestRow(p)) { g.lastElementChild?.setAttribute("font-style", "italic"); }
             }
 
@@ -25718,6 +25730,15 @@ export class Visual implements IVisual {
         const k = Math.max(1, Math.ceil(need / Math.max(step, 1)));
         if (k <= 1) { return () => true; }
         if (k <= 4) { return (i: number) => (n - 1 - i) % k === 0; }
+        // 1.60: a dense category axis of columns (thousands of days) keeps every k-th label in
+        // full length (catSpan = k bands of room) instead of the extremes cut to one band ("2")
+        if (isCategory && orientation === "columns") {
+            // the real band (k above clamps it to 1 px for the old rule)
+            const kc = Math.max(k, Math.ceil(need / Math.max(step, 1e-3)));
+            const every = ((i: number) => (n - 1 - i) % kc === 0) as CatPredicate;
+            every.catSpan = kc;
+            return every;
+        }
         return extremes();
     }
 
@@ -26262,12 +26283,18 @@ export class Visual implements IVisual {
 
     private drawCategoryLabel(parent: SVGElement, text: string, bandCenter: number,
         orientation: Orientation, fontSize: number, region: Rect,
-        step: number, mainRect: Rect, ink = INK, bold = false): void {
+        step: number, mainRect: Rect, ink = INK, bold = false, span = 1): void {
         let attrs: Record<string, string | number>;
         let maxW: number;
         if (orientation === "columns") {
             attrs = { x: bandCenter, y: region.y + region.h - 3, "text-anchor": "middle" };
-            maxW = step - 2;
+            maxW = step * span - 2;
+            // 1.60: a thinned label (span > 1) that would reach over the edge of its region is
+            // left out, the neighbours keep their full length
+            if (span > 1) {
+                const half = this.textWidth(this.truncate(text, maxW, fontSize), fontSize, bold) / 2;
+                if (bandCenter - half < region.x || bandCenter + half > region.x + region.w) { return; }
+            }
         } else {
             attrs = { x: mainRect.x - 6, y: bandCenter + fontSize * 0.35, "text-anchor": "end" };
             maxW = mainRect.x - region.x - 8;

@@ -110,6 +110,12 @@
   zeichnenden Modus ändern sich sichtbar** (Rest-Kategorie mit großem Wert, Skala und Beschriftungen danach, auf
   Zeitachsen fehlen die ältesten Perioden); bis 5.001 Kategorien bleibt alles gleich. Interne Folge: `applyTopNStacked`
   und `stackLayout` arbeiten mit Maps und Sets und sind auch bei großem Top N linear (Zeichnung unverändert).
+- **Dichte Kategorienachsen in Säulen und Linie:** Stehen die Kategorien enger als ihre Beschriftungen (mehr als 4
+  Kategorien je Beschriftung, etwa tausende Tage), zeigt die Achse jede n-te Beschriftung in voller Länge statt der
+  ersten und letzten, auf ein Zeichen gekürzt („2“). Eine Beschriftung, die über den Rand ihrer Kachel reichen würde,
+  entfällt. Gilt auch für Stapel, Pareto, Wasserfall, Fläche sowie Bestand und Fluss. Der Hinweis des Kategorien-Deckels
+  steht in einer eigenen Zeile unter dem Diagramm und verdeckt keine Achsenbeschriftung mehr. Bestehende Berichte ändern
+  sich nur dort, wo vorher Ein-Zeichen-Beschriftungen standen (Stufen c16, c95, c101, c103, c208 bis c211).
 - **Namen ohne „IBCS“.** Formatbereich und Oberfläche nennen IBCS nicht mehr als Bezeichnung (alle vier Sprachen):
   Karte „IBCS-Titel“ heißt „ChartKitchen-Titel“ (Schalter „Titel anzeigen“), „IBCS-Farben“ heißt „Farben“, die
   Chart-Typen „Tabelle (IBCS)“ und „GuV-Statement (IBCS)“ heißen „Tabelle“ und „GuV-Statement“, „IBCS-Chart-Vorlage“
