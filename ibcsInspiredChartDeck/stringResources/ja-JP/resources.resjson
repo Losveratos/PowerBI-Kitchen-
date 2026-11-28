@@ -77,6 +77,8 @@
   "Labels_FontPreset": "サイズプリセット",
   "Labels_FontSize": "テキストサイズ (pt)・微調整",
   "Labels_Decimals": "小数点以下の桁数",
+  "Labels_DecimalsFromFormat": "書式どおりの小数桁",
+  "Desc_Labels_DecimalsFromFormat": "オン = ラベルはメジャーの書式文字列の小数桁をそのまま表示します（ツールヒントや標準ビジュアルと同じ。「最大 3 桁」のルールなし、差異も同じ桁数）。ビジュアル自身が千・百万単位に換算しない場合のみ有効です。パーセントとパーミルの書式はビジュアルのルールのままです。このとき小数点以下の桁数は無効です。桁区切りで換算する書式（#,##0.0,）は常に書式の桁数を使います。",
   "Labels_DisplayUnits": "表示単位",
   "Scale_FixedMax": "スケールの最小最大値",
   "Scale_FixedVarMax": "差異の最小最大値",

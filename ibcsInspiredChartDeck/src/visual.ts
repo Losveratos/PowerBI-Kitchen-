@@ -1574,6 +1574,36 @@ export function formatDivisor(fmt: string | undefined): number {
     return sc ? sc.divs[0] : 1;
 }
 
+/**
+ * 1.60 (certification B2): decimals a measure format string asks for, read from its
+ * positive section: the digit placeholders (0 # ?) after the decimal point, outside
+ * quoted text, escapes and […] blocks ("#,0.00 €" → 2, "#,##0.0," → 1, "#,0" → 0).
+ * null when the format says nothing about decimals: no format, no digit placeholder
+ * (General, dates), percent or per mille (they keep the visual's rule) and exponents.
+ * At most 10, like the row formats of the table.
+ */
+export function formatDecimals(fmt: string | undefined): number | null {
+    if (!fmt) { return null; }
+    const sec = splitFormatSections(fmt)[0] ?? "";
+    let plain = "";
+    for (let i = 0; i < sec.length; i++) {
+        const ch = sec[i];
+        if (ch === "\\") { i++; plain += " "; continue; }
+        const close = ch === "\"" ? "\"" : ch === "'" ? "'" : ch === "[" ? "]" : null;
+        if (close) {
+            const j = sec.indexOf(close, i + 1);
+            i = j < 0 ? sec.length : j;
+            plain += " ";
+            continue;
+        }
+        plain += ch;
+    }
+    if (/[%‰]/.test(plain) || /[eE][+-]/.test(plain) || !/[0#?]/.test(plain)) { return null; }
+    const pt = plain.indexOf(".");
+    if (pt < 0) { return 0; }
+    return Math.min(10, (plain.slice(pt + 1).match(/[0#?]/g) || []).length);
+}
+
 /** ";" sections of a format string (quoted text, […] and escapes keep their ";") */
 function splitFormatSections(fmt: string): string[] {
     const sections: string[] = [];
@@ -2896,6 +2926,8 @@ export class Visual implements IVisual {
         fs.chartCard.multiplesAgg.visible = multTotalOn || multTopOn;
         // 1.60 (2a, 2c, 2d): stack options only with a bound series
         fs.chartCard.stackHighlightMarks.visible = orient === "bars" && this.seriesName != null;
+        // 1.60 (B2, variant C): with "decimals as in the format" the decimals field has no effect
+        fs.labelsCard.decimals.visible = fs.labelsCard.decimalsFromFormat.value !== true;
         // review (N9): the rank only matters in a sorted stack of bars
         const smPane = this.sortMode();
         fs.chartCard.restRowSort.visible = orient === "bars" && this.seriesName != null && this.sortModeStored
@@ -3510,11 +3542,34 @@ export class Visual implements IVisual {
                     : maxAbs >= 1e9 ? 1e9 : maxAbs >= 1e6 ? 1e6 : maxAbs >= 1e4 ? 1e3 : 0;
                 break;
         }
+        // 1.60 (B2): labels.decimalsFromFormat (or a format with scaling commas) and no own
+        // scaling → the decimals of the format
+        const fd = this.fmtDecimals(unitValue, formatOverride);
+        if (fd != null) { return { unit: unitValue, prec: fd }; }
         // unscaled integers need no forced decimals (1.60: a format with scaling commas
         // shows them divided, "#,##0.0," prints 81,5 for 81512 — not an integer then)
         const precision = unitValue === 0 && allIntegers && formatDivisor(formatOverride ?? this.measureFormat) === 1
             ? 0 : decimals;
         return { unit: unitValue, prec: precision };
+    }
+
+    /**
+     * 1.60 (certification B2, variant C): the decimals of the measure format when the labels
+     * follow it, like tooltips and the standard visuals. Only while the visual does not scale
+     * itself (no display unit of its own: pane "none", automatic below 10.000 or a format with
+     * its own magnitude), and then
+     * - always for a format with scaling commas ("#,##0," → 0, "#,##0.0," → 1): the format
+     *   scales, so its decimals are the ones of the printed unit (review part 1, finding 8),
+     * - with labels.decimalsFromFormat for every other format.
+     * Percent, per mille, exponent and formats without a digit placeholder give null (the rule
+     * up to 1.59). Those labels print exactly these decimals: no 3-digit rule, Δ with the same
+     * decimals instead of significant digits. labels.decimals has no effect then.
+     */
+    private fmtDecimals(unit: number, formatOverride?: string): number | null {
+        if (unit > 0) { return null; }
+        const fmt = formatOverride === "" ? undefined : (formatOverride ?? this.measureFormat);
+        if (formatDivisor(fmt) > 1) { return formatDecimals(fmt); }
+        return this.formattingSettings.labelsCard.decimalsFromFormat.value ? formatDecimals(fmt) : null;
     }
 
     /** effective fixed maximum of the value axis (scale.fixedMax), 0 = automatic */
@@ -3565,7 +3620,9 @@ export class Visual implements IVisual {
         const { unit, prec } = this.formatterParams(Math.max(maxAbs, maxVarAbs), allIntegers, formatOverride);
         // 1.60: a format with scaling commas counts its decimals in its own unit
         const div = this.dispDiv(unit, formatOverride);
-        if (!(unit > 0) && div === 1) { return this.buildFormatter(unit, prec, formatOverride); }
+        if ((!(unit > 0) && div === 1) || this.fmtDecimals(unit, formatOverride) != null) {
+            return this.buildFormatter(unit, prec, formatOverride);
+        }
         const pCommon = commonPrec ?? (maxVarAbs > 0 ? sigDecimals(maxVarAbs / div) : prec);
         const cache = new Map<number, IValueFormatter>();
         const at = (pp: number): IValueFormatter => {
@@ -3619,7 +3676,7 @@ export class Visual implements IVisual {
             return f;
         };
         // 1.52.1: read once — the render sets them before any formatter is built
-        const cap = capDigits && this.digitCap;
+        const cap = capDigits && this.digitCap && this.fmtDecimals(unit, formatOverride) == null;
         const suffix = this.unitSuffixOn;
         const fin = this.financeFmt;
         const ppOf = (v: number): number => cap ? capDecimals(v / ((unit || 1) * fdiv(v)), prec) : prec;
@@ -3684,7 +3741,7 @@ export class Visual implements IVisual {
         const steps = items.filter(it => !it.anchor).map(it => Math.abs(it.to - it.from));
         const maxStep = Math.max(0, ...steps);
         const maxAnchor = Math.max(0, ...items.filter(it => it.anchor).map(it => Math.abs(it.to)));
-        if (!(cfg.fmtUnit > 0) && u === 1) {
+        if ((!(cfg.fmtUnit > 0) && u === 1) || this.fmtDecimals(cfg.fmtUnit) != null) {
             return { texts: items.map(it => it.anchor ? cfg.fmt.format(it.to) : this.fmtSigned(cfg.fmtVar, it.to - it.from)),
                 fmt: cfg.fmt };
         }
@@ -7724,7 +7781,8 @@ export class Visual implements IVisual {
         // and Σ, set by the largest of them (Σ 408K over "162K · 196K · 50K"), so the
         // labels a reader adds up really give the Σ shown. Without sum-safe rounding
         // every number keeps its own 3-digit precision
-        if (cfg.sumSafe && this.digitCap && (cfg.fmtUnit > 0 || this.dispDiv(0) > 1) && !cfg.cumulative && !isStockFlow) {
+        if (cfg.sumSafe && this.digitCap && (cfg.fmtUnit > 0 || this.dispDiv(0) > 1) && !cfg.cumulative && !isStockFlow
+            && this.fmtDecimals(cfg.fmtUnit) == null) {
             const sums = groups.map(g => Math.abs(g.pts.reduce((a, p) => a + (p.value ?? 0), 0)));
             const pS = capDecimals(Math.max(maxAbs, ...sums) / this.dispDiv(cfg.fmtUnit), cfg.fmtPrec);
             if (pS < cfg.fmtPrec) {
@@ -14655,7 +14713,7 @@ export class Visual implements IVisual {
         const cardPrec = (q: DataPoint) => {
             const fp = unitOfCard(q);
             const dd = this.dispDiv(fp.unit);
-            if (!(fp.unit > 0) && dd === 1) { return fp.prec; }
+            if ((!(fp.unit > 0) && dd === 1) || this.fmtDecimals(fp.unit) != null) { return fp.prec; }
             return this.digitCap ? capDecimals((unitValMax.get(fp.unit) ?? 0) / dd, fp.prec) : fp.prec;
         };
 
@@ -24763,7 +24821,7 @@ export class Visual implements IVisual {
             // its own decimals ("162K" + "49,5K" against "Σ 408K")
             const div = this.dispDiv(cfg.fmtUnit);
             const shown = (v: number) => {
-                const pp = this.digitCap ? capDecimals(v / div, cfg.fmtPrec) : cfg.fmtPrec;
+                const pp = this.digitCap && this.fmtDecimals(cfg.fmtUnit) == null ? capDecimals(v / div, cfg.fmtPrec) : cfg.fmtPrec;
                 const f = Math.pow(10, pp);
                 return Math.round((v / div) * f) / f;
             };

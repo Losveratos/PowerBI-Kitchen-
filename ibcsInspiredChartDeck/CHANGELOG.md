@@ -7,10 +7,11 @@
   wie die dwg CLI messen damit den Maßstab mehrerer Kacheln einer Seite. Die Zeichnung ändert sich nicht (Hash aller
   1124 Bestands-Stufen gleich, sobald die Marken herausgefiltert sind). Ohne Marke: KPI-Karten, Scatter, Slope, Matrix. `data-fixed` ist streng: `1` nur, wenn kein Ende der
   Achse den Daten folgt (Maximum fest und Minimum 0 oder `fixedMin`, Δ beide Enden ±`fixedVarMax`).
-- **Fehlerkorrektur: skalierende Kommas im Formatstring.** Ein Measure mit Format wie `#,##0.0,` (Tausender) oder
-  `#,##0,,` (Millionen) zeigt 81.512 jetzt als „81,5“ statt „82“ oder „81.512,0,“; Abschnitte für negative Werte
-  (`#,##0.0,;(#,##0.0,)`), Formate ohne Tausendertrennzeichen (`0.0,`) und Kommas direkt vor dem Dezimalpunkt
-  (`#,##0,.00`, vorher ebenfalls „82“) ebenso. Ist im Formatbereich eine
+- **Fehlerkorrektur: skalierende Kommas im Formatstring.** Ein Measure mit Format wie `#,##0.0,` (Tausender) zeigt 81.512
+  jetzt als „81,5“ statt „82“ oder „81.512,0,“, mit `#,##0,` als „82“ und mit `#,##0,,` (Millionen) 81.512.345 als „82“:
+  die Nachkommastellen kommen bei diesen Formaten immer aus dem Format, Abweichungen mit denselben Stellen, ohne die
+  Regel „höchstens 3 Ziffern“. Abschnitte für negative Werte (`#,##0.0,;(#,##0.0,)`), Formate ohne Tausendertrennzeichen
+  (`0.0,`) und Kommas direkt vor dem Dezimalpunkt (`#,##0,.00` zeigt „81,51“, vorher „82“) ebenso. Ist im Formatbereich eine
   Anzeigeeinheit (Tausend, Millionen …) gewählt, gilt sie und das Format teilt nicht zusätzlich. Es ändern sich nur
   Berichte mit solchen Formaten; ein Komma in Anführungszeichen (`"T,€"`) bleibt Text.
 - **Neue Einstellung „Skalen-Höchst-Minimum“ (`scale.fixedMin`, K2).** Gegenstück zum Skalen-Mindest-Maximum für
@@ -104,6 +105,14 @@
   „Szenario-Notation“. In Beschreibungen steht IBCS nur noch als Quelle („angelehnt an IBCS“, „nach IBCS-Blatt …“).
   Property- und Objektnamen bleiben (`ibcsTitle`, `colors`, `chart.template`), Berichte laden unverändert; sichtbar
   ändern sich nur Texte im Start-Hub, in der Tour und in der Feld-Intro.
+- **Neue Einstellung „Dezimalstellen wie Format“ (`labels.decimalsFromFormat`, Standard aus).** Ist sie an, zeigen die
+  Beschriftungen genau die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals
+  (`#,0` → 0, `#,0.0` → 1, `#,0.00` → 2): ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen.
+  Das gilt nur, solange das Visual nicht selbst skaliert (Anzeigeeinheit „Keine“, automatisch unter 10.000 oder ein
+  Format mit eigener Größenordnung); mit Tsd./Mio. des Visuals bleibt es wie bisher. Prozent, Promille, Exponent und
+  Formate ohne Ziffernplatzhalter behalten die Regel des Visuals. Solange die Option an ist, ist „Dezimalstellen“
+  ausgeblendet. Bestehende Berichte zeichnen unverändert (Option aus); geändert haben sich nur Formate mit skalierenden
+  Kommas (siehe oben), in den Stufen c1180 bis c1183, c1186, c1186k, c1187 und c1187t. Befund B2 der Testmatrix.
 - **Neue Einstellung „Doku-Knopf im Start-Hub“ (`emptyState.showDocsButton`).** Blendet den Knopf „📖 Doku öffnen“
   in der Leiste des Start-Hubs aus; dann öffnet das Visual keine Webseite. Standard an, wie bisher.
 

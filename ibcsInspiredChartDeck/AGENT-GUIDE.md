@@ -75,7 +75,32 @@ die Genauigkeit nicht mehr auf 0 (die geteilten Werte sind keine ganzen Zahlen) 
 über `formatDivisor`. Vorher: `#,##0.0,` zeigte 81 512 als „82“ (Grafik) bzw. „81.512,0,“ (Tabelle), mit Anzeigeeinheit
 „81,5K,“; `#,##0,.00` (von formattingutils selbst skaliert, aber mit der Genauigkeit des ungeteilten Werts) zeigte „82“.
 Formate ohne skalierende Kommas bleiben bytegleich. Tests c1180 bis c1187 (`#,##0.0,`, `#,##0,,`, `#,##0.0,;(#,##0.0,)`,
-`0.0,`, Literal `"T,€"`, Anzeigeeinheit K, Tabelle, KPI-Karten, `#,##0,.00` in Säulen und Tabelle).
+`0.0,`, Literal `"T,€"`, Anzeigeeinheit K, Tabelle, KPI-Karten, `#,##0,.00` in Säulen und Tabelle). Nachtrag (Dezimalen,
+Variante C): ohne Anzeigeeinheit des Visuals nehmen diese Formate die Dezimalen immer aus dem Format (`fmtDecimals`):
+`#,##0,` → „82“, `#,##0.0,` → „81,5“, `#,##0,,` → „82“, `#,##0,.00` → „81,51“.
+
+*Dezimalen aus dem Formatstring (`labels.decimalsFromFormat`, Befund B2, Variante C).* ToggleSwitch, Standard `false`
+nur in `settings.ts` (Karte „Datenbeschriftungen“ vor `decimals`, Keys `Labels_DecimalsFromFormat`,
+`Desc_Labels_DecimalsFromFormat`); `visual.ts` liest `.value` ohne Rückfallwert, die Stable-Fassung kann den Standard
+per `settingsDefaults` überlagern. `formatDecimals(fmt)` (exportiert) zählt im positiven Abschnitt die Platzhalter `0`,
+`#`, `?` hinter dem Dezimalpunkt außerhalb von Literalen (`"…"`, `'…'`, `[…]`, Escapes), höchstens 10; null bei
+`%`, `‰`, Exponent oder ohne Ziffernplatzhalter. `fmtDecimals(unit, fmt)`: null bei `unit > 0` (das Visual skaliert);
+bei Formaten mit skalierenden Kommas immer `formatDecimals`, sonst nur mit der Option. Wo es eine Zahl liefert:
+`formatterParams` gibt sie als Genauigkeit, `buildFormatter` ohne 3-Ziffern-Regel, `makeVarFormatter` und
+`bridgeLabels` ohne signifikante Stellen, Summen-Genauigkeit (sumSafe), Kartengenauigkeit und Rundungshinweis ohne
+Kappung. `labels.decimals` ist bei Option an ausgeblendet. Regel:
+
+| Fall | Dezimalen der Beschriftungen |
+|---|---|
+| Option aus (Standard), Format ohne skalierende Kommas | wie bis 1.59: `labels.decimals` (Standard 1) mit 3-Ziffern-Regel |
+| Option an, Visual skaliert nicht, Format `#,0` / `#,0.0` / `#,0.00 €` | 0 / 1 / 2, ohne 3-Ziffern-Regel, Δ gleich |
+| Option an, Visual skaliert selbst (Tsd./Mio. aus dem Formatbereich oder automatisch ab 10.000) | wie Option aus |
+| Prozent, Promille, Exponent, kein Ziffernplatzhalter, kein Format | wie Option aus |
+| Skalierende Kommas `#,##0,` / `#,##0.0,` / `#,##0,,` / `#,##0,.00`, ohne Anzeigeeinheit des Visuals | immer aus dem Format: 0 / 1 / 0 / 2 |
+| Skalierende Kommas mit Anzeigeeinheit aus dem Formatbereich (K) | wie bisher, die Einheit gewinnt |
+
+Tests c1240a bis c1240k1 (0, 1, 2 Dezimalen mit Option an und aus, Visual skaliert, Prozent, explizite Dezimalen, Kommas).
+1068 resjson-Keys je Sprache.
 
 *K2 · `scale.fixedMin`.* Zahl (`NumUpDown`, Standard 0 = automatisch, Höchstwert 0), Formatbereich-Gruppe
 „Skalen-Sync“ direkt nach `fixedMax` (Keys `Scale_FixedMin`, `Desc_Scale_FixedMin`). Gegenstück zu `fixedMax`: die
@@ -1699,6 +1724,7 @@ Enum-Labels:
 | `labelDensity` | enum | `auto` | `auto` · `all` · `ends` — Steuert die Ausdünnung der Wertbeschriftungen: „Automatisch" blendet bei Platzmangel aus (bisheriges Verhalten), „Alle" beschriftet jeden Punkt (kann überlappen), „Anfang · Ende · Extrema" zeigt nur ersten/letzten Wert sowie … |
 | `fontPreset` | enum | `compact` | `compact` · `fullhd` · `presentation` — Skaliert alle Schriften im Visual auf einmal: HD ×1 (Standard) · Full HD ×1,5 (empfohlen für 1080p-Berichte) · UHD ×2. |
 | `fontScale` | numeric | `100` | Bereich 50–300 — Vergrößert bzw. verkleinert ALLE Beschriftungen zusätzlich zum Preset um einen freien Faktor (50–300 %). 100 = neutral. Preset × Faktor ergibt die effektive Schriftgröße. |
+| `decimalsFromFormat` | bool | `false` | An = die Beschriftungen zeigen genau die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals (ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen) … |
 | `decimals` | numeric | `1` | Bereich 0–3 |
 | `displayUnits` | enum | `auto` | `auto` · `none` · `k` · `m` · `b` |
 | `financeFormat` | bool | `false` | Finanzkonvention für Zahlen: negative Werte in Klammern statt Minuszeichen — (1.234) — und Null als „–". Gilt für Wert- und Δ-Beschriftungen inkl. Δ %. |

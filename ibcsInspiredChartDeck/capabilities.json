@@ -892,6 +892,7 @@
                     }
                 },
                 "fontSize": { "type": { "formatting": { "fontSize": true } } },
+                "decimalsFromFormat": { "type": { "bool": true } },
                 "decimals": { "type": { "numeric": true } },
                 "displayUnits": {
                     "type": {

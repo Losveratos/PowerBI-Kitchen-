@@ -77,6 +77,8 @@
   "Labels_FontPreset": "Tamaño predefinido",
   "Labels_FontSize": "Tamaño del texto (pt) · ajuste fino",
   "Labels_Decimals": "Decimales",
+  "Labels_DecimalsFromFormat": "Decimales como el formato",
+  "Desc_Labels_DecimalsFromFormat": "Activado = las etiquetas muestran exactamente los decimales de la cadena de formato de la medida, como la información sobre herramientas y los objetos visuales estándar (sin la regla de 3 dígitos como máximo, desviaciones con los mismos decimales). Solo mientras el objeto visual no escala por sí mismo a miles o millones; los formatos de porcentaje y por mil mantienen la regla del objeto visual. Decimales no tiene efecto entonces. Los formatos con comas de escala (#,##0.0,) toman siempre sus decimales del formato.",
   "Labels_DisplayUnits": "Unidades de visualización",
   "Scale_FixedMax": "Máximo mínimo de la escala",
   "Scale_FixedVarMax": "Máximo mínimo de la desviación",

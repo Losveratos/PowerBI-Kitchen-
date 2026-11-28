@@ -2425,6 +2425,18 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         }
     });
 
+    // 1.60 (certification B2, variant C): labels take the decimals of the measure format, like
+    // tooltips and the standard visuals. The default lives only here (the stable channel may
+    // overlay it via cert-overrides › settingsDefaults); visual.ts reads it without a fallback
+    decimalsFromFormat = new formattingSettings.ToggleSwitch({
+        name: "decimalsFromFormat",
+        displayName: "Decimals as in the format",
+        displayNameKey: "Labels_DecimalsFromFormat",
+        description: "An = die Beschriftungen zeigen genau die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals (ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen). Gilt nur, solange das Visual nicht selbst in Tsd. oder Mio. skaliert; Prozent- und Promilleformate bleiben bei der Regel des Visuals. Dezimalstellen ist dann ohne Wirkung. Formate mit skalierenden Kommas (#,##0.0,) nehmen ihre Stellen immer aus dem Format.",
+        descriptionKey: "Desc_Labels_DecimalsFromFormat",
+        value: false
+    });
+
     decimals = new formattingSettings.NumUpDown({
         name: "decimals",
         displayName: "Decimals",
@@ -2555,7 +2567,7 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         this.labelDensity,
         this.fontPreset,
         this.fontScale,
-        this.decimals,
+        this.decimalsFromFormat, this.decimals,
         this.displayUnits,
         this.financeFormat,
         this.roundedZero,

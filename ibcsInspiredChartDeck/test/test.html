@@ -12352,10 +12352,10 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
       `c1180: ${tQ("c1180").filter(t => /\d/.test(t)).slice(0, 12).join(" | ")}`);
   }
   // ---- c1181 · "#,##0,," → millions
-  addStage("c1181", "CK160 · Kommas · Format „#,##0,,“ · 81.512.345 zeigt 81,5", 960, 420);
+  addStage("c1181", "CK160 · Kommas · Format „#,##0,,“ · 81.512.345 zeigt 82 (Dezimalen aus dem Format)", 960, 420);
   {
     runCap("c1181", kdv("#,##0,,", {}, kv.map(v => v * 1000 + 345), kp.map(v => v * 1000)), 960, 420);
-    check(has("c1181", "81,5") && !tQ("c1181").some(t => /\d,$|81\.512/.test(t)), `c1181: ${tQ("c1181").filter(t => /\d/.test(t)).slice(0, 8).join(" | ")}`);
+    check(has("c1181", "82") && has("c1181", "72") && !tQ("c1181").some(t => /\d,$|81\.512|81,5/.test(t)), `c1181: ${tQ("c1181").filter(t => /\d/.test(t)).slice(0, 8).join(" | ")}`);
   }
   // ---- c1182 · two sections, negative values in parentheses
   addStage("c1182", "CK160 · Kommas · Format „#,##0.0,;(#,##0.0,)“ mit negativen Werten", 960, 420);
@@ -12396,14 +12396,14 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
     && same(sc("#,##0,.0,"), { divs: [1e6], stripped: "#,##0.0" }) && sc("#,##0.00") === null && sc("#,##0 \",.\"") === null
     && same(sc("#,##0,.00;(#,##0,.00)"), { divs: [1000, 1000], stripped: "#,##0.00;(#,##0.00)" }),
     "c1187: Kommas vor dem Dezimalpunkt teilen ebenfalls");
-  addStage("c1187", "CK160 · Kommas · Format „#,##0,.00“ (Komma vor dem Dezimalpunkt) · 81.512 zeigt 81,5", 960, 420);
+  addStage("c1187", "CK160 · Kommas · Format „#,##0,.00“ (Komma vor dem Dezimalpunkt) · 81.512 zeigt 81,51 (Dezimalen aus dem Format)", 960, 420);
   addStage("c1187t", "CK160 · Kommas · Tabelle mit „#,##0,.00“", 960, 300);
   {
     runCap("c1187", kdv("#,##0,.00"), 960, 420);
-    check(has("c1187", "81,5") && has("c1187", "72,4") && !tQ("c1187").some(t => /^82$|81\.512/.test(t)),
+    check(has("c1187", "81,51") && has("c1187", "72,39") && !tQ("c1187").some(t => /^82$|81\.512/.test(t)),
       `c1187: ${tQ("c1187").filter(t => /\d/.test(t)).slice(0, 10).join(" | ")}`);
     runCap("c1187t", kdv("#,##0,.00", { chart: { orientation: "table", showTotal: true } }), 960, 300);
-    check(has("c1187t", "81,5") && !tQ("c1187t").some(t => /81\.512/.test(t)), `c1187t: ${tQ("c1187t").filter(t => /\d/.test(t)).slice(0, 10).join(" | ")}`);
+    check(has("c1187t", "81,51") && !tQ("c1187t").some(t => /81\.512/.test(t)), `c1187t: ${tQ("c1187t").filter(t => /\d/.test(t)).slice(0, 10).join(" | ")}`);
   }
 }
 // ---- CK160-KOMMA-END
@@ -13256,6 +13256,60 @@ setTimeout(() => {
   }
 }
 // ---- CK160-T2R-END
+</script>
+<script>
+// ---- CK160-DEZ · labels.decimalsFromFormat (variant C) and scaling commas
+{
+  const txts = id => [...document.querySelectorAll(`#${id} svg text`)].map(t => t.textContent);
+  const has = (id, list) => list.every(x => txts(id).includes(x));
+  const svgOf = id => document.querySelector(`#${id} svg`).innerHTML.replace(/icd-([a-z-]+)-\d+/g, "icd-$1-N");
+  const m3 = months.slice(0, 3);
+  const dvF = (vals, fmt, labels, py) => dataView(m3, [col("actual", vals, fmt)].concat(py ? [col("previousYear", py, fmt)] : []),
+    { labels: Object.assign({ show: true }, labels || {}) });
+  const v = [123.456, 98.7654, 110.1];
+  const cases = [
+    ["c1240a", "#,0", true, ["123", "99", "110"]],
+    ["c1240b", "#,0.0", true, ["123,5", "98,8", "110,1"]],
+    ["c1240c", "#,0.00", true, ["123,46", "98,77", "110,10"]],
+    ["c1240o", "#,0.00", false, ["123", "98,8", "110"]]
+  ];
+  for (const [id, fmt, on] of cases) { addStage(id, `CK160 · Dezimalen · Format ${fmt} · decimalsFromFormat ${on ? "an" : "aus"}`, 600, 260); }
+  addStage("c1240s", "CK160 · Dezimalen · Visual skaliert selbst (Tsd.): Option an wie aus", 600, 260);
+  addStage("c1240sr", "CK160 · Dezimalen · Referenz zu c1240s ohne Option", 600, 260);
+  addStage("c1240p", "CK160 · Dezimalen · Prozentformat 0.0 %: Option an wie aus", 600, 260);
+  addStage("c1240pr", "CK160 · Dezimalen · Referenz zu c1240p ohne Option", 600, 260);
+  addStage("c1240e", "CK160 · Dezimalen · Option aus, Dezimalstellen 2 ausdrücklich: 1,23", 600, 260);
+  addStage("c1240k", "CK160 · Dezimalen · skalierende Kommas #,##0, → 82 (immer aus dem Format)", 600, 260);
+  addStage("c1240k1", "CK160 · Dezimalen · skalierende Kommas #,##0.0, → 81,5", 600, 260);
+  {
+    const res = [];
+    for (const [id, fmt, on, want] of cases) {
+      runCap(id, dvF(v, fmt, { decimalsFromFormat: on }), 600, 260);
+      res.push([id, has(id, want)]);
+    }
+    check(res.every(r => r[1]), `c1240: ${res.map(r => r.join(" ")).join(" · ")} (${txts("c1240c").filter(t => /\d/.test(t)).slice(0, 4).join(" | ")})`);
+    const big = [12345.6, 23456.7, 34567.8];
+    runCap("c1240s", dvF(big, "#,0.00", { decimalsFromFormat: true }), 600, 260);
+    runCap("c1240sr", dvF(big, "#,0.00", {}), 600, 260);
+    const pct = [0.1234, 0.2345, 0.3456];
+    runCap("c1240p", dvF(pct, "0.0 %", { decimalsFromFormat: true }), 600, 260);
+    runCap("c1240pr", dvF(pct, "0.0 %", {}), 600, 260);
+    check(svgOf("c1240s") === svgOf("c1240sr") && svgOf("c1240p") === svgOf("c1240pr"),
+      `c1240s/p: skaliert ${svgOf("c1240s") === svgOf("c1240sr")}, Prozent ${svgOf("c1240p") === svgOf("c1240pr")}`);
+    const r = runCap("c1240e", dvF([1.2345, 2.3456, 1.8765], "#,0", { decimals: 2 }), 600, 260);
+    check(has("c1240e", ["1,23", "2,35", "1,88"]) && r.v.formattingSettings.labelsCard.decimals.visible !== false,
+      `c1240e: ${txts("c1240e").filter(t => /\d/.test(t)).slice(0, 3).join(" | ")}`);
+    runCap("c1240k", dvF([81512, 64230, 90417], "#,##0,"), 600, 260);
+    runCap("c1240k1", dvF([81512, 64230, 90417], "#,##0.0,"), 600, 260);
+    check(has("c1240k", ["82", "64", "90"]) && has("c1240k1", ["81,5", "64,2", "90,4"]),
+      `c1240k: ${txts("c1240k").filter(t => /\d/.test(t)).slice(0, 3).join(" | ")} · ${txts("c1240k1").filter(t => /\d/.test(t)).slice(0, 3).join(" | ")}`);
+    // the pane: decimals hidden while the option is on
+    const rv = runCap("c1240a", dvF(v, "#,0", { decimalsFromFormat: true }), 600, 260).v;
+    rv.getFormattingModel && rv.getFormattingModel();
+    check(rv.formattingSettings.labelsCard.decimals.visible === false, "c1240: Dezimalstellen bei Option an ausgeblendet");
+  }
+}
+// ---- CK160-DEZ-END
 </script>
 </body>
 </html>
