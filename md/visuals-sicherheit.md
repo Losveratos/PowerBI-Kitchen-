@@ -6,7 +6,7 @@ Power-BI-Visuals · für Admins, IT-Security, Datenschutz
 
 Eine Seite für alle, die ein Custom Visual freigeben müssen: was die Visuals tun, was sie nicht tun, was im Bericht gespeichert wird, wie die Freigabe im Organisations-Store läuft und wo die Grenzen liegen. Sachlich und prüfbar — jede Aussage ist am Quellcode oder an der Microsoft-Dokumentation nachvollziehbar, die Checkliste in Abschnitt 07 führt Sie durch die Prüfung.
 
-Stand 27.11.2026 · privileges: [] in allen drei Visuals · Quellcode offen · nicht von Microsoft zertifiziert
+Stand 28.11.2026 · privileges: [] in allen drei Visuals · Quellcode offen · nicht von Microsoft zertifiziert
 
 ## 00 · Kurzfassung
 
@@ -208,7 +208,7 @@ Danach: in einer Testumgebung als Organisationsvisual hochladen, mit den Tenant-
 - **Stand dieser Seite:** 28.11.2026 für Versionen und Paketprüfung, die übrigen Angaben vom 23.10.2026 · ChartKitchen 1.60.0.0 · P&L Statement 1.8.5.0 · dataKitchenGantt 2.3.1.0. Neuere Releases tragen höhere Versionsnummern; prüfen Sie jede Datei nach Abschnitt 07.
 - **Gewährleistung:** Die Visuals werden ohne Gewähr bereitgestellt (Lizenztexte im Repository). Diese Seite ist keine Zusicherung im Rechtssinn, sondern eine Prüfhilfe.
 
-**Sicherheit & Betrieb · byDatenWG-Visuals** · Stand 27.11.2026
+**Sicherheit & Betrieb · byDatenWG-Visuals** · Stand 28.11.2026
 
 Dokumentation: [ChartKitchen](../chartkitchen-doku.html) · [P&L Statement](../pnl-doku.html) · Schnellstart: [ChartKitchen](../chartkitchen-schnellstart.html) · [P&L](../pnl-schnellstart.html)
 

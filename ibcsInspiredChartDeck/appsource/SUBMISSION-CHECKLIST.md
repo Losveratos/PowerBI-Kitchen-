@@ -25,7 +25,7 @@ later. Status legend: ✅ done here · 🟡 your action.
 
 ## 3. Sample report (required by AppSource)
 - 🟡 A `.pbix` with the visual on a page and demo data. Demo data lives in
-      this repo (`demo/demo-daten.csv`, `demoData/`): load it in Power BI Desktop,
+      this repo (`demoData/`): load it in Power BI Desktop,
       drop the visual on a page, bind the demo fields, save as `.pbix`.
       (Can't be produced without Power BI Desktop.)
 

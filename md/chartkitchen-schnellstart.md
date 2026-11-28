@@ -48,12 +48,12 @@ Alle Schritte im Detail — Import, Minimal-Setup und Feldrollen — stehen im [
 
 Jede Kachel springt direkt in die passende Sektion der ausführlichen Doku.
 
-- **[Schnellstart](../chartkitchen-doku.html#quickstart)** · Kapitel 02 — Import, Minimal-Setup und die Feldrollen Kategorie, AC, PY, PL — Schritt für Schritt.
-- **[Die 14 Modi](../chartkitchen-doku.html#modes)** · Kapitel 03 — Säulen, Balken, Linie, Wasserfall, Brücke, Tabelle, Matrix, KPI-Karten, GuV, Scatter/Bubble, Bestand & Fluss und mehr — jeder Modus erklärt.
-- **[Im Einsatz](../chartkitchen-doku.html#inaction)** · Kapitel 04 — Echte Power-BI-Beispiele: komplette Berichtsseiten, Monitoring, Vergleiche und mehr.
-- **[Funktionen im Detail](../chartkitchen-doku.html#features)** · Kapitel 05 — Szenario-Notation, Small Multiples, Dark Mode, Trend-Karten, Kommentare, Kumulierung, Top N und die weiteren Funktionen.
-- **[Einstellungs-Referenz](../chartkitchen-doku.html#settings)** · Kapitel 06 — Alle Einstellungen in acht Format-Karten — mit Schema-Skizzen des Formatbereichs.
-- **[FAQ & Troubleshooting](../chartkitchen-doku.html#faq)** · Kapitel 07 — Häufige Fragen, typische Stolpersteine und schnelle Antworten rund um das Visual.
+- **[Schnellstart](../chartkitchen-doku.html#quickstart)** · Kapitel 04 — Import, Minimal-Setup und die Feldrollen Kategorie, AC, PY, PL — Schritt für Schritt.
+- **[Die 14 Modi](../chartkitchen-doku.html#modes)** · Kapitel 05 — Säulen, Balken, Linie, Wasserfall, Brücke, Tabelle, Matrix, KPI-Karten, GuV, Scatter/Bubble, Bestand & Fluss und mehr — jeder Modus erklärt.
+- **[Im Einsatz](../chartkitchen-doku.html#inaction)** · Kapitel 06 — Echte Power-BI-Beispiele: komplette Berichtsseiten, Monitoring, Vergleiche und mehr.
+- **[Funktionen im Detail](../chartkitchen-doku.html#features)** · Kapitel 07 — Szenario-Notation, Small Multiples, Dark Mode, Trend-Karten, Kommentare, Kumulierung, Top N und die weiteren Funktionen.
+- **[Einstellungs-Referenz](../chartkitchen-doku.html#settings)** · Kapitel 08 — Alle Einstellungen in acht Format-Karten — mit Schema-Skizzen des Formatbereichs.
+- **[FAQ & Troubleshooting](../chartkitchen-doku.html#faq)** · Kapitel 09 — Häufige Fragen, typische Stolpersteine und schnelle Antworten rund um das Visual.
 - **[Doku als PDF (DE)](../chartkitchen-doku.pdf)** · Download — Die komplette deutsche Dokumentation als PDF zum Offline-Lesen und Weitergeben.
 
 **ChartKitchen byDatenWG** · Version 1.60.0.0

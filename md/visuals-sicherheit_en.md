@@ -6,7 +6,7 @@ Power BI visuals · for admins, IT security, data protection
 
 One page for everyone who has to approve a custom visual: what the visuals do, what they do not do, what is stored in the report, how release through the organizational store works, and where the limits are. Factual and verifiable — every statement can be traced to the source code or to Microsoft's documentation, and the checklist in section 07 walks you through the audit.
 
-As of 27 Nov 2026 · privileges: [] in all three visuals · Source code open · not certified by Microsoft
+As of 28 Nov 2026 · privileges: [] in all three visuals · Source code open · not certified by Microsoft
 
 ## 00 · Summary
 
@@ -208,7 +208,7 @@ Then: upload it as an organizational visual in a test environment, test it with 
 - **State of this page:** 28 Nov 2026 for versions and package audit, all other details of 23 Oct 2026 · ChartKitchen 1.60.0.0 · P&L Statement 1.8.5.0 · dataKitchenGantt 2.3.1.0. Newer releases carry higher version numbers; audit every file according to section 07.
 - **Warranty:** The visuals are provided without warranty (license texts in the repository). This page is not a legal assurance but an audit aid.
 
-**Security & deployment · byDatenWG visuals** · as of 27 Nov 2026
+**Security & deployment · byDatenWG visuals** · as of 28 Nov 2026
 
 Documentation: [ChartKitchen](../chartkitchen-doku_en.html) · [P&L Statement](../pnl-doku_en.html) · Quick start: [ChartKitchen](../chartkitchen-schnellstart_en.html) · [P&L](../pnl-schnellstart_en.html)
 

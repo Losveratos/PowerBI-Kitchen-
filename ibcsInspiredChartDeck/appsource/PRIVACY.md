@@ -19,6 +19,12 @@ in your own Power BI tenant, for the sole purpose of rendering the chart.
 All data you visualize stays within your Power BI report and your Microsoft
 tenant. The authors have no access to it.
 
+The one outbound link is the "Open docs" button in the start hub, which only
+report authors see in edit mode: on click it asks Power BI (`host.launchUrl`) to open the fixed
+documentation page https://datenwgknowledgekitchen.com/chartkitchen-doku.html
+(or the English version) in your browser. No report data is passed. The button
+can be hidden with the setting `emptyState.showDocsButton` (since 1.60).
+
 The visual is provided free of charge under the Apache License 2.0, without
 warranty of any kind.
 
