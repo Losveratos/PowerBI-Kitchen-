@@ -1305,7 +1305,8 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
 
 36. **„davon“-Zeilen (1.11, Token `davon`, `columns.thereofList`):**
     - **Engine:** `InputRow.thereof`; `contributes()` (jetzt exportiert) ist für sie falsch. Damit fehlen sie
-      in `childSum`, `childSeriesSum`, `windowValue`, `syntheticTotal`, der Bestands-Klassifikation und
+      in `childSum`, `childSeriesSum`, `windowValue`, `syntheticTotal`, `excQuiet` (nie in „übrige (n)“), der
+      Wurzelliste des Wasserfalls, der Bestands-Klassifikation und
       `sumSafeRound` (sie runden für sich, die Elternzeile verteilt ihren gedruckten Wert nur an echte
       Kinder). Hat eine Zeile nur davon-Kinder, liefert `aggregateSubtotal` ihren eigenen Wert (Rückfall),
       eine Konto-Elternzeile rechnet eigenen Wert plus echte Kinder.
@@ -1330,13 +1331,18 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       Tabelle und Wasserfall).
     - Gefaltet wird nur eine reine Detail-Liste: jedes Mitglied (ohne Trenn- und davon-Zeilen) ist eine
       Konto- oder Summenzeile ohne echte Kinder. Rangfolge nach |Betrag| des analysierten Szenarios über die
-      Periode (`topNScenario`: Mega-Minuend, sonst AC); Zeilen namens Other, Sonstige, Übrige, Rest …
+      Periode im gezeigten Fenster (`megaRaw(n, rankKey, scen)`: YTD, in der Mega-Tabelle ohne YTD-Block der
+      letzte Block; `topNScenario`: Mega-Minuend, sonst AC); eine ⚡-Ausnahme (`excOf` = true) bleibt immer
+      stehen; Zeilen namens Other, Sonstige, Übrige, Rest …
       (`OTHER_RX`, derselbe Ausdruck wie beim Sortieren) werden nie gezählt, sie gehen in den Rest. Ein Rest
       aus einer Zeile entsteht nicht.
     - Die Restzeile ist ein `excRestNode` mit `topN: true` (`isTopNRest`): weiche Kursive in der klassischen
       Tabelle, `data-pnl-topn` = Anzahl, Tooltip `UI_TopNRestTip`, in der Mega-Tabelle `other` (bleibt beim
       Sortieren unten). Die Zähler der ⚡-Fußzeile bleiben unberührt; mit ⚡ „ausblenden“ faltet erst die
-      Ausnahme, dann Top N.
+      Ausnahme, dann Top N; eine Liste, in der ⚡ schon eine Restzeile gebildet hat, faltet Top N nicht mehr.
+      Im ⚡-Modus „grau“ ist die Top-N-Restzeile grau (sie ist nie eine Ausnahme). Eine Liste mit KPI-Zeile
+      oder einem Mitglied mit Kindern faltet ohne Hinweis nicht. Mit Spalten-Kategorie summiert `catRest`
+      die Mitglieder je Kategorie; Restzeilen bekommen keinen Kommentar-Editor (kein Speicherplatz).
 38. **Spalten-Kategorie in der Mega-Tabelle (1.11, `columns.megaCategory`):**
     - `megaCatBlocks` baut je `catModels[k]` einen Block der Art, die der Gesamtblock wiederholt (YTD, sonst
       der letzte), über dieselbe Fabrik `mkBlock` wie die Gesamt-Blöcke; Werte über `megaRaw(…, model)` im

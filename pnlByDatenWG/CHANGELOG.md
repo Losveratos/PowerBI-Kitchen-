@@ -20,11 +20,13 @@ Bundle von main 9a6248f: keine Abweichung).
   leere Platzhalterzeile gleichen Namens sie aufgenommen).
 - **Top N mit Rest** (Punkt 10): `columns.topN` (0 bis 50, Standard 0 = aus) und `columns.topNLabel`
   (leer = „Übrige (n)“, `{0}` = Anzahl). Jede Liste von Detailzeilen (Zeilen ohne Kinder unter einer
-  Elternzeile) behält ihre N größten Zeilen nach dem Betrag des analysierten Szenarios, der Rest wird zu
-  einer Zeile am Ende der Liste; eine „Other / Sonstige“-Zeile der Daten zählt nie zu den N, sondern geht
+  Elternzeile) behält ihre N größten Zeilen nach dem Betrag des analysierten Szenarios im gezeigten Fenster
+  (YTD bis zum Berichtsmonat, in der Mega-Tabelle sonst der Block), der Rest wird zu einer Zeile am Ende der
+  Liste; eine Ausnahme von ⚡ „Nur Ausnahmen“ bleibt immer stehen; eine „Other / Sonstige“-Zeile der Daten zählt nie zu den N, sondern geht
   in den Rest. Ein Rest aus nur einer Zeile entsteht nicht. Summen bleiben exakt. Klassische Tabelle,
   Mega-Tabelle (die Restzeile bleibt beim Sortieren unten) und Wasserfall; Baum, Sankey und Balken
-  behalten jede Zeile. Tooltip der Restzeile: „Zusammengefasst: …“.
+  behalten jede Zeile. Tooltip der Restzeile: „Zusammengefasst: …“. Mit Spalten-Kategorie füllt die
+  Restzeile auch die Kategorie-Spalten der klassischen Tabelle.
 - **Spalten-Kategorie in der Mega-Tabelle** (Punkt 10): neuer Schalter `columns.megaCategory` (Gruppe
   Mega-Table, Standard aus). Mit gebundener Rolle `colCategory` wiederholt sich der YTD-Block (sonst der
   letzte Block) je Kategoriewert, danach folgen die Gesamt-Blöcke („Gesamt · …“); die Zeilenbeschriftung
@@ -61,6 +63,13 @@ Bundle von main 9a6248f: keine Abweichung).
 - **Doku aus dem Desktop-Termin:** Lesezeichen schalten den festen Berichtsmonat (Formatbereich) nicht um,
   für Lesezeichen die Rolle Berichtsmonat mit einem Slicer nutzen; T01D setzt beim Anwenden
   `numbers.decimals = 0` (wie jede Vorlage ihre Dezimalen), danach eigene Dezimalen setzen.
+
+Nach dem Fable-Review (freigabereif mit Nacharbeit, Bericht `pnl-111-review-fable.md`): eine davon-Zeile geht
+nie in „übrige (n)“ von ⚡ ausblenden und ist auch auf oberster Ebene keine Wasserfallstufe, die Gesamtzeile
+eines Kategorie-Blocks bewertet wie die des Ganzen (Abweichung drehen), Top N rangiert im gezeigten Fenster und
+faltet keine Ausnahme weg, Restzeilen bieten keinen Kommentar-Editor an, Legende und Fußzeile nennen die
+Kreuzschraffur nur, solange sie gezeichnet wird, Kopf „Gesamt“ statt „Gesamt · Gesamt“, Präfix „うち“
+ohne Wortgrenze erkannt, Esc schließt den Editor aus jedem Knopf, Hinweiszeile des Kommentarmodus nur in der Tabelle.
 
 Neue Texte: `UI_LgNeutral`, `UI_LgBw`, `UI_FooterDevBw`, `UI_TopNRest`, `UI_TopNRestTip`, `UI_ThereofRow`,
 `UI_FootSource`, `UI_FootAsOf`, `UI_CmtTitle`, `UI_CmtDelete`, `UI_CmtCancel`, `UI_CmtSave`, `UI_CmtMode`

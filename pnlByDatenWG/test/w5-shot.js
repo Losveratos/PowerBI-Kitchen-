@@ -177,6 +177,18 @@ function check(label, cond, detail) {
             expanded: a ? a.getAttribute("aria-expanded") : null, wasConnected: el.isConnected };
     });
     check("focus stays on the fold control after the rebuild", fold && fold.focused && !fold.wasConnected, JSON.stringify(fold));
+    // ---- 1.11 review (Fable) regressions
+    const RV = await page.evaluate(() => {
+        const st = (id) => document.getElementById(id);
+        const segs = (id) => { const m = window.__visuals[id].wfSegs; const o = {}; m.forEach((v, k) => { o[k] = {}; v.forEach((s, id2) => { o[k][id2] = [s.s, s.e]; }); }); return o; };
+        const r11 = st("r11").textContent;
+        const r13rest = [...st("r13").querySelectorAll("[data-pnl-topn]")].map(r => [...r.children].map(c => c.textContent.trim()));
+        return { r11other: (r11.match(/other \((\d)\)/) || [])[1] || null, r12: segs("r12"), r13rest };
+    });
+    check("review 1: a davon row never joins the ⚡ rest (other (2), not (3))", RV.r11other === "2", String(RV.r11other));
+    const s12 = RV.r12["ytd:ac"] || {};
+    check("review 2: a top-level davon row is no waterfall step (COGS 100 → 40)", !("exp" in s12) && s12.cogs && s12.cogs[0] === 100 && s12.cogs[1] === 40, JSON.stringify(RV.r12));
+    check("review 4: the Top N rest row fills the category columns", RV.r13rest.length > 0 && RV.r13rest[0].filter(t => /\d/.test(t)).length >= 3, JSON.stringify(RV.r13rest));
     for (const id of ["r1", "r3", "r5", "r6", "r7", "r8", "r9", "r10"]) {
         const el = await page.$("#" + id);
         if (el) { await el.screenshot({ path: __dirname + "/w5-" + id + ".png" }); }

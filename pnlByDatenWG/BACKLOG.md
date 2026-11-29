@@ -87,13 +87,19 @@ Produktverantwortlichen (29.10.2026): Farbsemantik des Sankey bleibt vorerst, wi
 - **Schwarzweiß-Druck im Baum und Sankey:** dort nur Grautöne, keine Kreuzschraffur. FC-Elemente verlieren
   bei „ungünstig“ ihre einfache Schraffur (Kreuzschraffur gewinnt); prüfen, ob eine eigene Kombination
   besser liest.
-- **Top N:** Rangfolge über den Periodenwert des analysierten Szenarios, nicht über den Block (Monat,
-  YTD); Balken-Ansicht, Baum und Sankey ohne Top N; Restzeile ohne Aufklappen ihrer Mitglieder.
+- **Top N:** Balken-Ansicht, Baum und Sankey ohne Top N; Restzeile ohne Aufklappen ihrer Mitglieder; im
+  ⚡-Modus „grau“ ist die Restzeile immer grau; Listen mit KPI-Zeile oder Mitglied mit Kindern falten ohne
+  Hinweis nicht (Fable-Review 14, 15).
 - **Spalten-Kategorie:** Balken und Wasserfall ignorieren sie weiter; in der Mega-Tabelle wiederholt sich
   nur ein Block (YTD), nicht Monat und YTD zusammen.
 - **Kommentare (Punkt 8, Rest):** Editor nur per Maus (Tastatur offen), in der Mega-Tabelle klappt im
   Kommentarmodus keine Zeile; Metadaten (Autor, Datum, Status) und Kommentare je Zelle (Periode) fehlen;
   Kommentare an Kategorie-Blöcken und im Cross-Highlight-Zwilling nicht.
+- **Aus dem Fable-Review 1.11 (niedrig, offen):** neutral (#8C8C8C) und günstig (#6E6E6E) sind im
+  Schwarzweiß-Druck kaum zu trennen (zweiter Kanal für neutral fehlt), im hohen Kontrast der Mega-Tabelle
+  neutral nicht von günstig; der Kommentar-Editor schließt bei jedem Neuaufbau des Hosts samt Text; `{ytd}`
+  über zwei Jahre nennt nur Monate („Jan..Mar“ für 15 Monate); eine davon-Zeile zeigt im Wasserfall nur Δ;
+  Σ-treue Rundung fehlt in Kategorie-Blöcken (nur im AGENT-GUIDE genannt).
 - **Neutrale Abweichung in ChartKitchen:** Namen `neutralList`, `neutralColor`, Preset `bw` mit CK 1.61
   abgleichen (dieselben Werte und Farben).
 - **Abgleich Punkte 1, 12, 13:** sichtbarer Hinweis bei abweichender Skala über die Seite (Punkt 1),
