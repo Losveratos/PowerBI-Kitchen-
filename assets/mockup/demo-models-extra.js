@@ -1,5 +1,5 @@
 /* MockupKitchen · weitere Demo-Modelle (ab 0.11.0)
- * GuV-Dashboard, Lager und Bestände, Liquidität und Bilanz. Gleiche Struktur wie demoModel() in catalog.js
+ * GuV-Dashboard, Lager und Bestände, Liquidität und Cashflow. Gleiche Struktur wie demoModel() in catalog.js
  * (Tabellen mit columns und measures), die Measures mit DAX-Ausdruck (expr), damit Export und TMDL-Wunschliste sie tragen.
  * Die Modelle passen zu den Templates der Visuals (templates-visuals.js): Konten mit Zeilentyp, Formel und Vorzeichen für
  * P&L Statement byDatenWG, Bestand und Fluss für ChartKitchen C20, Bilanz und Cashflow für T05A und T05B.
@@ -14,7 +14,7 @@
   // ------------------------------------------------------------------ Texte (flache Schlüssel wie i18n-app.js)
   // demo.mn.* sind Measure-Namen: catalog.js leitet daraus die Entsprechungen DE ↔ EN ab (fieldAliases), Vorlagen binden in beiden Sprachen
   const DE = {
-    'demo.models.guv': 'GuV-Dashboard', 'demo.models.stock': 'Lager und Bestände', 'demo.models.cash': 'Liquidität und Bilanz',
+    'demo.models.guv': 'GuV-Dashboard', 'demo.models.stock': 'Lager und Bestände', 'demo.models.cash': 'Liquidität und Cashflow',
     'demo.x.accountsGuv': 'GuV-Konten mit Hierarchie L1 bis L3, Zeilentyp, Formel und Vorzeichen (Rollen des P&L Statement)',
     'demo.x.formula': 'Formel der Summen- und Kennzahlzeilen, z. B. [Umsatzerlöse] - [Materialaufwand]',
     'demo.x.parent': 'Elternkonto (alternativ zu den Ebenen)', 'demo.x.dispInv': 'Anzeige umkehren: Aufwand positiv zeigen',
@@ -48,7 +48,7 @@
     'demo.mn.dsoAc': 'DSO Tage AC', 'demo.mn.dpoAc': 'DPO Tage AC', 'demo.mn.netDebtAc': 'Nettoverschuldung AC',
   };
   const EN = {
-    'demo.models.guv': 'P&L dashboard', 'demo.models.stock': 'Inventory and stock', 'demo.models.cash': 'Liquidity and balance sheet',
+    'demo.models.guv': 'P&L dashboard', 'demo.models.stock': 'Inventory and stock', 'demo.models.cash': 'Liquidity and cash flow',
     'demo.x.accountsGuv': 'P&L accounts with hierarchy L1 to L3, row type, formula and sign (roles of P&L Statement)',
     'demo.x.formula': 'Formula of subtotal and KPI rows, e.g. [Net sales] - [Material]',
     'demo.x.parent': 'Parent account (instead of the levels)', 'demo.x.dispInv': 'Display invert: show expenses as positive',

@@ -26,7 +26,7 @@ weil alles hinter einem Schalter liegt, der standardmäßig aus ist.
   Zeilentyp, Formel, Vorzeichen, Umkehr; GuV AC/PL/PY/FC, FC und PL Gesamtjahr, PY und PL bis Ist, Umsatz, Rohertrag,
   EBITDA, EBIT, Margen), **Lager und Bestände** (Artikel mit ABC/XYZ, Lager, Bewegungsarten mit Token stock/inflow/
   outflow; Lagerwert AC/PL/PY/FC, Bewegungen, Reichweite, Umschlag, Lieferbereitschaft, Fehlmengen, Überbestand,
-  Ladenhüter, Inventurdifferenz), **Liquidität und Bilanz** (Bilanz- und Cashflow-Konten mit Token, Bankkonten;
+  Ladenhüter, Inventurdifferenz), **Liquidität und Cashflow** (Bilanz- und Cashflow-Konten mit Token, Bankkonten;
   Bilanz und Cashflow AC/PL/PY, Liquidität AC/PL/PY/FC, Free Cashflow, Eigenkapitalquote, Net Working Capital, DSO,
   DPO, Nettoverschuldung). Szenario-Schema wie im Kitchen, keine echten Firmennamen.
 - **Export:** `visuals[].visualTemplate { id, visual, version, objects }` (zählt zum specHash, fehlt ohne Template). Bei
