@@ -23730,10 +23730,10 @@ export class Visual implements IVisual {
             const bm = `BM ${(this.bmName || "").trim()}`.trim();
             scenPart = scenPart ? `${scenPart}, ${bm}` : bm;
         }
-        if (s.sortInTitle?.value === true && this.titleSorted(cfg, orientation)) {
-            const so = `${this.locStr("Title_Sorted", "sorted")} (↓)`;
-            scenPart = scenPart ? `${scenPart} · ${so}` : so;
-        }
+        // Prüfstand 1.61 (B1): the sort note is its own segment, joined with „ · “ — a period text that
+        // names the scenarios leaves scenPart empty, the note then followed „:“ („… AC: sorted (↓)“)
+        const sortPart = s.sortInTitle?.value === true && this.titleSorted(cfg, orientation)
+            ? `${this.locStr("Title_Sorted", "sorted")} (↓)` : "";
 
         const k = this.fontK;
         const f1 = Math.round(12 * k), f2 = Math.round(11 * k);
@@ -23766,7 +23766,8 @@ export class Visual implements IVisual {
         // 1.52.1: the unit is named ONCE, where the measure name says it
         // („Nettoumsatz in Mio. EUR je Kanal“), or appended when it says none
         const head = before || unitPart || after;
-        const tail = period && scenPart ? `${period}: ${scenPart}` : period || scenPart;
+        const tail0 = period && scenPart ? `${period}: ${scenPart}` : period || scenPart;
+        const tail = sortPart ? (tail0 ? `${tail0} · ${sortPart}` : sortPart) : tail0;
         const segs = [
             { text: before, bold: true }, { text: unitPart, bold: false }, { text: after, bold: true },
             { text: `${head && tail ? " · " : ""}${tail}`, bold: false }

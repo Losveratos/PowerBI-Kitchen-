@@ -13953,5 +13953,16 @@ setTimeout(() => {
 }
 // ---- CK161-FIX-END
 </script>
+<script>
+// ---- CK161-B1 · Prüfstand 1.61 B1: period text naming the scenarios + sortInTitle → „… AC · sorted (↓)“, never „AC: sorted“
+{
+  addStage("c1367", "CK161 · B1 · Zeitraum nennt Szenario, Sortierung im Titel: „… AC · sortiert (↓)“", 700, 320);
+  runCap("c1367", dataView(["A", "B", "C", "D"], [col("actual", [10, 50, 30, 20]), col("previousYear", [12, 30, 31, 10])],
+    { chart: { orientation: "bars", sortMode: "abs" }, ibcsTitle: { period: "Jan..Aug 2026 (YTD) AC", sortInTitle: true } }), 700, 320);
+  const t = ([...document.querySelectorAll("#c1367 svg > text")].find(x => x.querySelector("tspan")) || {}).textContent || "";
+  check(/Jan\.\.Aug 2026 \(YTD\) AC · sorted \(↓\)/.test(t) && !/AC: sorted/.test(t), `c1367: ${t}`);
+}
+// ---- CK161-B1-END
+</script>
 </body>
 </html>

@@ -51,9 +51,11 @@ gesetzt oder eine Vorlage neu angewandt wird.
   („☰ Start“, „↺ Zum Template zurück“), hob das Visual sie eine Stufe an und deckte damit die vorletzte Zeile ab; im
   Desktop-PDF aus der Bearbeitungsansicht lag sie über der letzten. Liegt auch dort Text, ruhen die Chips jetzt
   unsichtbar (ohne Klickfläche) und erscheinen bei Hover oder Tastaturfokus; beim Drucken (`@media print`) sind sie immer ausgeblendet.
+- **Fehlerkorrektur (Prüfstand 1.61, B1):** Nennt der Zeitraumtext die Szenarien und ist „Sortierung im Titel“ an,
+  hing „sortiert (↓)“ mit Doppelpunkt an („Jan..Aug 2026 (YTD) AC: sortiert (↓)“); jetzt „… AC · sortiert (↓)“ (C02, C25).
 - **Doku:** Lesezeichen schalten keine Format-Eigenschaften um (Ellipse um, Hervorheben, Vorlage); umschaltbare
   Sichten über Daten steuern.
-- **Tests:** Blöcke `CK161-*` (c1300 bis c1366, `CK161-FIX` nach dem Fable-Review). Bestandstests c195, c222, c223 und c1030 erwarten jetzt, dass C03
+- **Tests:** Blöcke `CK161-*` (c1300 bis c1367, `CK161-FIX` nach dem Fable-Review, `CK161-B1`). Bestandstests c195, c222, c223 und c1030 erwarten jetzt, dass C03
   und C04 auch das Objekt `scale` schreiben.
 
 ## 1.60.0.0 (2026-11-28, Welle 3 aus dem Template-Prüfstand: Skalen, Formate, Small Multiples, Stapel, Deckel 5.000)
