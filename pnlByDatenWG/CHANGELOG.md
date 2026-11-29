@@ -1,5 +1,72 @@
 # Changelog — P&L Statement byDatenWG
 
+## 1.11.0.0 (2026-11-29): Tabellentypen, neutrale Abweichung, Schwarzweiß-Druck, Kommentare im Bericht
+
+Welle 5 aus dem Best-in-Class-Abgleich (Punkte 10, 3 und der P&L-Anteil an 5, 8 und 14). IBCS dient nur als
+Bezug. Alle neuen Funktionen hängen an neuen Eigenschaften, Zeilentyp-Token oder einer Rolle, die bisher
+nichts bedeutete: Ohne sie rendert ein Bericht wie 1.10 (DOM-Vergleich aller 166 Teststufen gegen das
+Bundle von main 9a6248f: keine Abweichung).
+
+- **„davon“-Zeilen** (Punkt 10): Zeilentyp-Token `davon` (Aliasse `thereof`, `ofwhich`, `of-which`,
+  `darunter`, `うち`, z. B. `Account davon`) oder die neue Eigenschaft `columns.thereofList` (Zeilennamen
+  oder IDs, kommagetrennt). Eine davon-Zeile ist ein Teil ihrer Elternzeile: Sie geht in keine Summe,
+  keine Gesamtzeile, keine Formel über die Elternzeile, keine Kaskade (Wasserfall, 12A, T04), keinen Baum
+  und keinen Sankey ein und rundet bei Σ-treuer Rundung für sich. Darstellung: klassische Tabelle und
+  Mega-Tabelle kleiner und in weicher Tinte, Name mit „davon …“ (in der Berichtssprache), solange er nicht
+  schon so beginnt. In der Mega-Tabelle steht sie unter ihrer Summe, eine Stufe eingerückt, ohne
+  Vorzeichen, und wandert beim Sortieren mit ihrer Elternzeile. Eine Elternzeile, deren Kinder nur
+  davon-Zeilen sind, behält ihren eigenen Wert und bleibt eine Detailzeile (nicht fett). Im Ebenen-Modus
+  mit gebundener Konto-ID hängt das Visual davon-Zeilen an das gleichnamige Konto (bis 1.10 hätte eine
+  leere Platzhalterzeile gleichen Namens sie aufgenommen).
+- **Top N mit Rest** (Punkt 10): `columns.topN` (0 bis 50, Standard 0 = aus) und `columns.topNLabel`
+  (leer = „Übrige (n)“, `{0}` = Anzahl). Jede Liste von Detailzeilen (Zeilen ohne Kinder unter einer
+  Elternzeile) behält ihre N größten Zeilen nach dem Betrag des analysierten Szenarios, der Rest wird zu
+  einer Zeile am Ende der Liste; eine „Other / Sonstige“-Zeile der Daten zählt nie zu den N, sondern geht
+  in den Rest. Ein Rest aus nur einer Zeile entsteht nicht. Summen bleiben exakt. Klassische Tabelle,
+  Mega-Tabelle (die Restzeile bleibt beim Sortieren unten) und Wasserfall; Baum, Sankey und Balken
+  behalten jede Zeile. Tooltip der Restzeile: „Zusammengefasst: …“.
+- **Spalten-Kategorie in der Mega-Tabelle** (Punkt 10): neuer Schalter `columns.megaCategory` (Gruppe
+  Mega-Table, Standard aus). Mit gebundener Rolle `colCategory` wiederholt sich der YTD-Block (sonst der
+  letzte Block) je Kategoriewert, danach folgen die Gesamt-Blöcke („Gesamt · …“); die Zeilenbeschriftung
+  steht vorn. Jede Kategorie liest ihr eigenes Modell (Formeln, Margen, Bestände im eigenen Fenster),
+  alle Blöcke teilen eine Skala, die Sortierung folgt dem Gesamt-Block. Ohne den Schalter ignoriert die
+  Mega-Tabelle das Feld wie bisher.
+- **Neutrale Abweichung** (Punkt 3): Zeilentyp-Token `neutral` oder `style.neutralList`. Δ-Balken, Pins,
+  Wasserfallstufen und Baumkarten dieser Zeilen stehen in der neutralen Farbe (Standard Blau `#3A6FB0`,
+  Wähler `style.neutralColor`), nie rot oder grün, nie Schwellen-Rot, nie das Muster für „ungünstig“;
+  die Auto-Botschaft nennt sie nicht als Treiber. Die Legende zeigt „neutrale Δ“, sobald eine solche
+  Zeile vorkommt.
+- **Preset „Schwarzweiß-Druck“** (Punkt 3): `style.variancePreset = bw`. Günstig dunkelgrau, ungünstig
+  schwarz mit Kreuzschraffur als zweitem Kanal (Δ-Balken, Wasserfallstufen; Pin-Köpfe und Ausreißer-Pfeile
+  als Ring), neutral mittelgrau, Schwellen-Zahlen unterstrichen. Legende mit kreuzschraffiertem Kästchen,
+  Hinweis- und Fußzeile nennen die dokumentierte Abweichung. Ein eigener Wähler für „ungünstig“ schaltet
+  die Kreuzschraffur ab. Hoher Kontrast hat Vorrang (dort bleibt „ungünstig“ hohl). Baum und Sankey
+  übernehmen nur die Grautöne. Beschreibung von Blau / Orange korrigiert: unterscheidbar bei
+  Rot-Grün-Sehschwäche, im Schwarzweiß-Druck nicht.
+- **Kommentare im Bericht** (Punkt 8, wie ChartKitchen `editComments`): neue Karte „Kommentare“ mit
+  `commentsPanel.editComments` (Standard aus) und dem versteckten Speicher `commentsPanel.userComments`
+  (JSON nach Zeilen-ID). Im Bearbeitungsmodus öffnet ein Klick auf eine Zeilenbeschriftung (klassische
+  Tabelle und Mega-Tabelle) ein kleines Eingabefeld (Speichern mit Strg+Enter, Esc bricht ab, Löschen);
+  der Text erscheint mit „✎“ hinter dem Kommentar des Kommentarfelds, mit Marker und Fußnote in allen
+  Ansichten und im Export. Eine Hinweiszeile über dem Titel nennt den Modus, Leser sehen nie den Editor.
+- **Quellenzeile und Bereinigung** (Punkt 14): `titleBlock.source` und `titleBlock.asOf` drucken unter
+  dem Statement „Quelle: … · Stand: …“, `titleBlock.adjusted` setzt ein Sternchen hinter die
+  Kennzahlzeile des Titels und druckt „* …“ als Fußnote (z. B. währungsbereinigt).
+- **Platzhalter in den Titeltexten** (Desktop-Termin, Unterzeile): `{month}` (Berichtsmonat wie im
+  Monatsblock, „Juni“), `{mon}` („Jun“), `{ytd}` („Jan..Jun“), `{year}` sowie `{monat}`, `{jahr}` in
+  Zeile 1 bis 3, Botschaft, Fußzeile und Quellenzeile. So nennt eine eigene Unterzeile den Monat, den
+  Slicer oder Rolle Berichtsmonat gerade zeigen. Texte ohne geschweifte Klammern bleiben, wie sie sind.
+- **Fokus nach Neuaufbau** (Punkt 5): Klappt ein Leser eine Zeile per Tastatur oder drückt einen Knopf
+  der Toolbar, bleibt der Fokus nach dem Neuzeichnen auf demselben Bedienelement.
+- **Doku aus dem Desktop-Termin:** Lesezeichen schalten den festen Berichtsmonat (Formatbereich) nicht um,
+  für Lesezeichen die Rolle Berichtsmonat mit einem Slicer nutzen; T01D setzt beim Anwenden
+  `numbers.decimals = 0` (wie jede Vorlage ihre Dezimalen), danach eigene Dezimalen setzen.
+
+Neue Texte: `UI_LgNeutral`, `UI_LgBw`, `UI_FooterDevBw`, `UI_TopNRest`, `UI_TopNRestTip`, `UI_ThereofRow`,
+`UI_FootSource`, `UI_FootAsOf`, `UI_CmtTitle`, `UI_CmtDelete`, `UI_CmtCancel`, `UI_CmtSave`, `UI_CmtMode`
+und die Formatbereich-Texte der neuen Eigenschaften (vier Sprachen). Tests: `npm run test:w5` (neue Stufen
+r1 bis r10), Engine- und Layout-Tests für davon-Zeilen, Spalten-Kategorie und Sortierung.
+
 ## 1.10.0.0 (2026-11-28): ROI-Baum 11A füllt die Kachel, Ellipse am Knoten, Skalenwerte am DOM
 
 Ziel ist das Blatt 11A (ROI-Baum) und die Skalen-Schnittstelle der dwg CLI. Laut Template-Prüfstand

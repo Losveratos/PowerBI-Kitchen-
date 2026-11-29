@@ -1446,4 +1446,58 @@ test("1.9 windowValue(…, kpiWindow): a margin over the window of its operands;
     assert.strictEqual(E.windowValue(m, m.byId.get("ebit"), "pl", 0, 5, true), 390);
 });
 
+
+test("1.11 row-type tokens davon / neutral: parsed, only where they mean something", () => {
+    const P = E.parseRowTypeInfo;
+    assert.deepStrictEqual(P("davon"), { rowType: "account", stock: null, flow: false, thereof: true });
+    assert.deepStrictEqual(P("Account davon"), { rowType: "account", stock: null, flow: false, thereof: true });
+    assert.deepStrictEqual(P("Subtotal; thereof"), { rowType: "subtotal", stock: null, flow: false, thereof: true });
+    assert.deepStrictEqual(P("of-which"), { rowType: "account", stock: null, flow: false, thereof: true });
+    assert.deepStrictEqual(P("KPI davon"), { rowType: "kpi", stock: null, flow: false }, "a margin is never a davon row");
+    assert.deepStrictEqual(P("Account neutral"), { rowType: "account", stock: null, flow: false, neutral: true });
+    assert.deepStrictEqual(P("KPI neutral"), { rowType: "kpi", stock: null, flow: false, neutral: true });
+    assert.deepStrictEqual(P("Account stock davon"), { rowType: "account", stock: "last", flow: false, thereof: true });
+    // a value without a token is read whole, exactly as before 1.11
+    assert.deepStrictEqual(P("Account"), { rowType: "account", stock: null, flow: false });
+    assert.deepStrictEqual(P("davonlaufen"), { rowType: "account", stock: null, flow: false });
+});
+
+test("1.11 a davon row is never summed: parent, totals, formulas and sum-safe rounding ignore it", () => {
+    const m = E.buildModel([
+        row("rev", null, { rowType: "subtotal" }),
+        row("dom", "rev", { values: { ac: 600, py: 500 } }),
+        row("exp", "rev", { values: { ac: 400, py: 450 } }),
+        { ...row("onl", "rev", { values: { ac: 150, py: 100 } }), thereof: true },
+        row("pers", null, { values: { ac: -300, py: -280 } }),
+        { ...row("soc", "pers", { values: { ac: -60, py: -50 } }), thereof: true },
+        row("ebit", null, { rowType: "formula", formulaDef: "[rev]+[pers]" }),
+    ], "U");
+    assert.strictEqual(m.byId.get("rev").computed.ac, 1000, "children without the davon row");
+    assert.strictEqual(m.byId.get("rev").computed.py, 950);
+    assert.strictEqual(m.byId.get("pers").computed.ac, -300, "a parent with davon children only keeps its own value");
+    assert.strictEqual(m.byId.get("ebit").computed.ac, 700);
+    assert.strictEqual(m.byId.get("onl").computed.ac, 150, "the davon row keeps its own value");
+    assert.strictEqual(E.contributes(m.byId.get("onl")), false);
+    assert.strictEqual(E.contributes(m.byId.get("dom")), true);
+    const tot = E.syntheticTotal(m);
+    assert.strictEqual(tot.computed.ac, 700, "the virtual total: rev + pers, no davon row");
+    // sum-safe rounding never hands a printed parent value down to a davon row
+    const ss = E.sumSafeRound(m.roots, n => n.computed.ac, 100);
+    assert.strictEqual(ss.get("dom") + ss.get("exp"), ss.get("rev"), "the children add up to their parent");
+    assert.strictEqual(ss.get("onl"), 200, "the davon row rounds on its own (150 → 200)");
+});
+
+test("1.11 davon rows in the level mode: the leaf token travels, the synthetic parent ignores it", () => {
+    const m = buildLevels([
+        lrow(["Umsatz", "Inland"], { values: { ac: 600 }, index: 0 }),
+        lrow(["Umsatz", "Export"], { values: { ac: 400 }, index: 1 }),
+        { ...lrow(["Umsatz", "davon Online"], { values: { ac: 150 }, index: 2 }), thereof: true },
+    ]);
+    const u = [...m.byId.values()].find(x => x.row.name === "Umsatz");
+    const on = [...m.byId.values()].find(x => x.row.name === "davon Online");
+    assert.strictEqual(u.computed.ac, 1000);
+    assert.strictEqual(on.row.thereof, true);
+    assert.strictEqual(on.computed.ac, 150);
+});
+
 console.log(`\n${n} engine test blocks passed`);

@@ -1249,4 +1249,35 @@ test("1.8.4 roundedZero = plain in every preset (a rounded zero without sign, as
     for (const k of M.MEGA_PRESET_KEYS) { assert.equal(M.MEGA_PRESETS[k].roundedZero, "plain", k); }
 });
 
+
+test("1.11 column categories: the label first, one block per category, then the totals", () => {
+    const t = toggles(M.MEGA_PRESETS.T01B);
+    const plain2 = M.buildColumns(t, 2);
+    assert.equal(plain2[0].block, 0, "two blocks without categories: month | label | YTD as before");
+    const c = M.buildColumns(t, 4, 3);
+    assert.equal(c[0].type, "label");
+    assert.deepEqual([...new Set(c.slice(1).map(x => x.block))], [0, 1, 2, 3]);
+    const firstOf = (b) => c.find(x => x.block === b);
+    assert.equal(firstOf(1).gap, "block");
+    assert.equal(firstOf(3).gap, "block");
+    assert.deepEqual(M.buildColumns(t, 1, 0).map(x => x.type), M.buildColumns(t, 1).map(x => x.type), "cats = 0 changes nothing");
+});
+
+test("1.11 davon rows: no cascade step, and they travel with their parent when the table sorts", () => {
+    const r = (id, kind, group, extra = {}) => ({ id, label: id, kind, op: "", level: 1, group, other: false, ...extra });
+    const rows = [
+        r("a", "acc", "g"), r("a1", "acc", "a", { thereof: true }),
+        r("b", "acc", "g"), r("c", "acc", "g"),
+        r("g", "sum", null, { level: 0 }),
+    ];
+    const val = { a: 10, a1: 4, b: 30, c: 20, g: 60 };
+    const casc = M.megaCascade(rows, x => val[x.id]);
+    assert.equal(casc.has("a1"), false, "a davon row is no step");
+    assert.deepEqual([casc.get("a").s, casc.get("a").e, casc.get("b").e, casc.get("c").e], [0, 10, 40, 60], "the run skips it");
+    const blk = { name: "", th: { abs: 0, pct: 0 }, value: (x) => val[x.id] ?? null, delta: () => null };
+    const t = Object.assign(toggles(M.MEGA_PRESETS.T02B), { sort: "min", sortBlock: 0 });
+    const out = M.orderRows({ rows, blocks: [blk], t, statement: false }).rows.map(x => x.id);
+    assert.deepEqual(out, ["b", "c", "a", "a1", "g"], "a1 stays right below a");
+});
+
 console.log(`\n${n} mega-table layout test blocks passed`);

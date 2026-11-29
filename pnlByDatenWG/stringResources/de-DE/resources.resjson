@@ -1026,5 +1026,6 @@
   "Comments_Edit": "Kommentarmodus",
   "Desc_Comments_Edit": "Im Bearbeitungsmodus öffnet ein Klick auf eine Zeilenbeschriftung ein Eingabefeld, statt die Zeile zu klappen; der Kommentar wird im Bericht gespeichert (wandert mit der PBIX) und bekommt Marker und Fußnote wie das Kommentarfeld. Leser und Exporte sehen die Kommentare, nie den Editor. Standard: aus",
   "Mega_MegaCategory": "Spalten-Kategorie: ein Block je Wert",
-  "Desc_Mega_MegaCategory": "Braucht das Feld Spalten-Kategorie. Der YTD-Block (sonst der letzte Block) wiederholt sich für jeden Kategoriewert (Segment, Region, Quartal), die Gesamt-Blöcke folgen; die Zeilenbeschriftung steht vorn. Jede Kategorie rechnet ein eigenes Modell (Formeln, Margen, Bestände), alle Blöcke teilen eine Skala. Aus: Die Mega-Tabelle ignoriert das Feld wie bis 1.10. Standard: aus"
+  "Desc_Mega_MegaCategory": "Braucht das Feld Spalten-Kategorie. Der YTD-Block (sonst der letzte Block) wiederholt sich für jeden Kategoriewert (Segment, Region, Quartal), die Gesamt-Blöcke folgen; die Zeilenbeschriftung steht vorn. Jede Kategorie rechnet ein eigenes Modell (Formeln, Margen, Bestände), alle Blöcke teilen eine Skala. Aus: Die Mega-Tabelle ignoriert das Feld wie bis 1.10. Standard: aus",
+  "UI_FooterDevBw": " Dokumentierte Abweichung: Schwarzweiß-Druck, ungünstige Abweichungen kreuzschraffiert statt rot, günstige grau statt grün."
 }

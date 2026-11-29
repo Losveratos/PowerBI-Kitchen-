@@ -11,7 +11,7 @@ Fallen. Menschen lesen besser [README.md](README.md) und
 Geometrie und Notation des Mega-Tables: [SPEC-MEGATABLE.md](SPEC-MEGATABLE.md).
 Vorbild dieser Datei: `../ibcsInspiredChartDeck/AGENT-GUIDE.md` (ChartKitchen).
 
-Stand: **1.10.0.0** (28.11.2026). Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
+Stand: **1.11.0.0** (29.11.2026). Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
 
 ## Steckbrief
 
@@ -19,7 +19,7 @@ Stand: **1.10.0.0** (28.11.2026). Bei Versionssprüngen: CHANGELOG.md zuerst les
 | --- | --- |
 | GUID | `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358` |
 | visual.json `visualType` | GUID wie oben (Import ersetzt ältere Version automatisch) |
-| Paket | `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.10.0.0.pbiviz` |
+| Paket | `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.11.0.0.pbiviz` |
 | API | `powerbi-visuals-api` 5.11 |
 | Datenfenster | `dataReductionAlgorithm window 30000` Zeilen; weitere Segmente lädt das Visual per `fetchMoreData` nach (Ladebalken + „≈" an Summen, bis alles da ist) |
 | Fähigkeiten | Tooltips (default + canvas) · Tastaturfokus · Landing Page · Multi-Visual-Selektion · `supportsHighlight: true` (1.7: nur der Sankey zeigt eine Markierung anderer Visuals im Gesamt, alle anderen Ansichten verhalten sich wie gefiltert — Falle 22) |
@@ -38,8 +38,8 @@ Interne Rollennamen für PBIR (`projections`) — je Rolle max. 1 Feld, `levels`
 | `ac` | Measure | AC (Pflicht) |
 | `py` / `pl` / `fc` | Measure | PY / PL / FC je Periode |
 | `period` | Grouping | Monat/Periode — schaltet Sparklines, MTD/YTD-Blöcke, `secondBlock` frei. Formate: `2026-03`, Datum, Monatsnamen deutsch/englisch (lang/kurz), `1..12`, **1.8:** Jahre `2021` (vierstellig 1900 bis 2200, chronologisch sortiert; ROI-Baum 11A); Fiskaljahr → `columns.periodSort = data` |
-| `colCategory` | Grouping | **1.2** Spalten-Kategorie (max. 1), nur klassische Tabelle: der Spaltensatz des YTD-Blocks (sonst des ersten) wiederholt sich je Kategoriewert (Segment, Quartal …) mit Gruppen-Kopf, danach der Block als „Gesamt". Jede Kategorie rechnet ein eigenes Modell (Formeln, Margen), Monate auf den Kalender des Gesamtmodells gelegt; einheitlicher Δ-Maßstab; max. 24 Werte (Rest → Fußnote). Mega-Table/Balken/Waterfall ignorieren die Rolle (Hinweis im Bearbeitungsmodus). Measures müssen additiv sein (Gesamt = Σ Kategorien, wie bei der Periode) |
-| `rowType` | Grouping | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (Groß/klein egal). KPI = Margenzeile (%-Anzeige mit `pctDecimals`, Δ in pp, kein Δ%). **1.7:** dazu in derselben Zelle das Token `stock` (Aliasse `bestand`, `balance`, `stichtag`, `point`; Stand am Periodenende), `opening` (`anfangsbestand`, `eröffnung`, `open`, `begin`; Stand am Periodenanfang) oder `flow` (`fluss`, `bewegung`, `movement`), getrennt durch Leerzeichen, Komma, Semikolon oder `\|` — z. B. `Account stock`, `Formula; stock`, `Account opening`. Zellen ohne Token liest das Visual wie vor 1.7 (Falle 20). **1.8:** Zahlformat einer KPI-Zeile per Token `factor` (`faktor`, `times`, `multiple`, `×`; z. B. Kapitalumschlag 1,3, Δ als Zahl mit Vorzeichen), `amount` (`betrag`, `absolute`, `currency`; skaliert wie ein Betrag, mit Einheit) oder `pct` (Standard), z. B. `KPI factor`. Auf anderen Zeilen wird das Token ignoriert (Falle 28) |
+| `colCategory` | Grouping | **1.2** Spalten-Kategorie (max. 1), nur klassische Tabelle: der Spaltensatz des YTD-Blocks (sonst des ersten) wiederholt sich je Kategoriewert (Segment, Quartal …) mit Gruppen-Kopf, danach der Block als „Gesamt". Jede Kategorie rechnet ein eigenes Modell (Formeln, Margen), Monate auf den Kalender des Gesamtmodells gelegt; einheitlicher Δ-Maßstab; max. 24 Werte (Rest → Fußnote). Mega-Table/Balken/Waterfall ignorieren die Rolle (Hinweis im Bearbeitungsmodus). **1.11:** mit `columns.megaCategory` wiederholt auch die Mega-Tabelle ihren YTD-Block (sonst den letzten) je Kategoriewert (Falle 38). Measures müssen additiv sein (Gesamt = Σ Kategorien, wie bei der Periode) |
+| `rowType` | Grouping | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (Groß/klein egal). KPI = Margenzeile (%-Anzeige mit `pctDecimals`, Δ in pp, kein Δ%). **1.7:** dazu in derselben Zelle das Token `stock` (Aliasse `bestand`, `balance`, `stichtag`, `point`; Stand am Periodenende), `opening` (`anfangsbestand`, `eröffnung`, `open`, `begin`; Stand am Periodenanfang) oder `flow` (`fluss`, `bewegung`, `movement`), getrennt durch Leerzeichen, Komma, Semikolon oder `\|` — z. B. `Account stock`, `Formula; stock`, `Account opening`. Zellen ohne Token liest das Visual wie vor 1.7 (Falle 20). **1.8:** Zahlformat einer KPI-Zeile per Token `factor` (`faktor`, `times`, `multiple`, `×`; z. B. Kapitalumschlag 1,3, Δ als Zahl mit Vorzeichen), `amount` (`betrag`, `absolute`, `currency`; skaliert wie ein Betrag, mit Einheit) oder `pct` (Standard), z. B. `KPI factor`. Auf anderen Zeilen wird das Token ignoriert (Falle 28). **1.11:** `davon` (Aliasse `thereof`, `ofwhich`, `of-which`, `darunter`, `うち`) macht eine Konto- oder Summenzeile zur davon-Zeile (Teil der Elternzeile, nie summiert, Falle 36); `neutral` (`neutr`, `wertneutral`) bewertet ihre Abweichung weder gut noch schlecht (Falle 39). Beide auch allein in der Zelle (`davon` = `Account davon`) |
 | `formulaDef` | Grouping | für Formula/KPI: `[EBITDA]/[Umsatz]`, `+ - * /`, Klammern; Verweis per eindeutigem Zeilennamen, Formel-auf-Formel erlaubt, Zirkel → Fehler an der Zeile |
 | `signConvention` | Grouping | Rechenvorzeichen: Erlös `1`, Kosten `-1` (Subtotal = Vorzeichen × Σ Kinder) |
 | `displayInvert` | Grouping | Kosten positiv anzeigen (Anzeige ≠ Rechnung) |
@@ -104,7 +104,16 @@ Ansicht, sondern ein Template der Tabelle — `viewTable` gilt für beide.
 - Ab 150 sichtbaren Zeilen zeichnet der Mega-Table nur das Fenster um den Viewport
   (+30 Zeilen Puffer); Export zeichnet immer alles.
 
-## Settings-Referenz (aus Settings-Modell + capabilities.json generiert, 1.10.0.0)
+## Settings-Referenz (aus Settings-Modell + capabilities.json generiert, 1.11.0.0)
+
+**Neu in 1.11** (Welle 5, 29.11.2026): `columns.thereofList` (Text), `columns.topN` (0 bis 50, Standard 0),
+`columns.topNLabel` (Text), `columns.megaCategory` (bool, Gruppe Mega-Table, Standard aus),
+`style.variancePreset` += `bw`, `style.neutralList` (Text), `style.neutralColor` (Farbe),
+`titleBlock.source`, `titleBlock.asOf`, `titleBlock.adjusted` (Text), die Karte `commentsPanel` mit
+`editComments` (bool, Standard aus) und dem versteckten `userComments` (JSON), die Zeilentyp-Token `davon`
+und `neutral` sowie die Platzhalter `{month}` `{mon}` `{ytd}` `{year}` in den Titeltexten. Keine neue Rolle.
+Ohne die neuen Eigenschaften und Token rendert ein Bericht wie 1.10 (DOM-Vergleich aller 166 Teststufen).
+Details in den Fallen 36 bis 41.
 
 **Neu in 1.10** (ROI-Baum 11A, Ellipse am Knoten, Skalen, 28.11.2026): `columns.treeFill` (bool,
 Standard aus, Gruppe Werttreiberbaum nach `treeAllLabels`), `columns.highlightTarget` (enum `auto` ·
@@ -243,6 +252,9 @@ Enums als String-Wert aus der Tabelle. Leere Texte = Automatik.
 | `highlightStyle` | enum `band` · `ellipse` · `both` | `band` | Art der Hervorhebung (1.8.2): Band über die Zeile, oder (Mega-Tabelle) Ellipse um die Δ-Zahl in der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks (12G/12H). Zeilen ohne Ring behalten bei `ellipse` das Band; die klassische Tabelle zeigt immer das Band. 1.10: welche Zahl, legt `highlightTarget` fest; im Baum umkreist die Ellipse eine Zahl der Karte (ohne Band) |
 | `highlightTarget` | enum `auto` · `all` · `value` · `delta` · `deltaPct` | `auto` | Ellipse um (1.10, Anzeigenamen wie ChartKitchen `chart.highlightTarget`): `auto` wie 1.8.2 (Mega-Tabelle: Δ-Zahl der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks; Baum: Δ der Karte, sonst Δ %); `value` / `delta` / `deltaPct` diese Zahl des letzten Blocks bzw. der Karte; `all` jede Zahl der Zeile. Sichtbar mit `highlightStyle` `ellipse` oder `both`. Falle 33 |
 | `materialityAbs` | numeric | `0` | Wesentlichkeit ab (absolut): Abweichungen unter diesem absoluten Betrag (Dateneinheiten, vor k/m-Skalierung) werden in sanftem Grau statt in den Abweichungsfarben dargestellt — Zahlen, Balken, Pins und Wasserfall-Stufen. 0 = aus |
+| `thereofList` | text | `—` | „davon“-Zeilen (1.11): kommagetrennte Zeilennamen oder IDs (ohne Groß-/Kleinschreibung), die als Teil ihrer Elternzeile gelten: unter ihr, kleiner und eingerückt, nie in einer Summe, Kaskade oder im Baum. Wie das Zeilentyp-Token `davon`, aber ohne Datenspalte; Parse-Zeit (im Fingerprint). Falle 36 |
+| `topN` | numeric | `0` | Top N mit Rest (1.11): jede Liste von Detailzeilen behält ihre N größten Zeilen nach dem Betrag des analysierten Szenarios, der Rest (mit einer „Other“-Zeile der Daten) wird eine Zeile am Ende. Tabelle, Mega-Tabelle, Wasserfall. 0 = aus, bis 50. Falle 37 |
+| `topNLabel` | text | `—` | Name der Restzeile (1.11): leer = „Übrige (n)“, `{0}` = Anzahl. Sichtbar mit `topN` > 0 |
 | `materialityPct` | numeric | `0` | Wesentlichkeit ab (%): Abweichungen unter diesem Δ % werden in sanftem Grau dargestellt. Sind beide Schwellen gesetzt, muss eine Abweichung beide überschreiten, um farbig zu sein. 0 = aus |
 | `template` | enum `off` · `T01A` · `T01B` · `T01C` · `T01D` · `T02A` · `T02B` · `T02C` · `T02D` · `T02E` · `T02F` · `T03A` · `T03B` · `T04A` · `T04B` · `T04C` · `T04D` · `T04E` · `12A` · `12G` · `12H` · `T05A` · `T05B` | `off` | Template (IBCS-Tabelle): Setzt die Schalter darunter auf die Template-Vorgaben — danach ist jeder Schalter frei. Bilanz (T05A) und Cashflow (T05B) setzen zusätzlich Bestand & Fluss. Standard: aus (klassische Tabelle) |
 | `minuend` | enum `ac` · `fc` · `pl` | `ac` | Analysiertes Szenario (Minuend): AC gefüllt, FC schraffiert, PL umrandet; die Δ-Balken folgen dem Minuenden (bei PL rot/grün umrandet, Planrechnung 12H). Die Δ-Spalten vergleichen es mit PY / PL. FC / PL brauchen ihr Feld. Standard: AC |
@@ -280,6 +292,7 @@ Enums als String-Wert aus der Tabelle. Leere Texte = Automatik.
 | `capFactor` | numeric | `4` | Ausreißer-Schwelle (× IQR) (1.8.4): Ein Wert gilt als Ausreißer jenseits von Q3 + Faktor × Interquartilsabstand seiner Spaltenfamilie (Pins; mit `capBars` auch die Δ-Balken), ab 8 Werten. Kleiner = mehr Pfeile. Bereich 1 bis 20, Standard: 4 (= bis 1.8.3 fest) |
 | `sort` | enum `cat` · `min` · `delta` · `pct` | `cat` | Sortierung (Strukturdaten): Je Zwischensummen-Block; Zeilen namens Sonstige … bleiben unten. `pct` (1.8) = Δ% der Sortier-Referenz. Standard: Kategoriereihenfolge |
 | `sortBlock` | enum `period` · `ytd` | `ytd` | Sortierender Block: Welcher Perioden-Block die Reihenfolge bestimmt. Standard: YTD-Block |
+| `megaCategory` | bool | `false` | Spalten-Kategorie: ein Block je Wert (1.11, Gruppe Mega-Table): mit gebundener Rolle `colCategory` wiederholt sich der YTD-Block (sonst der letzte) je Kategoriewert, die Gesamt-Blöcke folgen, die Zeilenbeschriftung steht vorn. Aus = die Mega-Tabelle ignoriert das Feld wie bis 1.10. Falle 38 |
 | `keepBlockOrder` | bool | `false` | Blockreihenfolge beibehalten (1.8): Zwischensummen-Blöcke (Regionen) bleiben in Kategoriereihenfolge, sortiert werden nur die Zeilen darin, wie in den IBCS-Blättern. Aus: die Blöcke werden zusätzlich nach ihrer Summe sortiert (1.5.2). Zeilen namens Other … und die Gesamtzeile bleiben in beiden Fällen unten. Standard: aus |
 | `treeRoot` | text | `—` | Wurzelzeile Treiberbaum (ID, Name oder Kategorie): Leer = letzte Formel-/KPI-Zeile mit Operanden, sonst die Modell-Wurzel |
 | `treeLevel` | numeric | `0` | Start-Tiefe Treiberbaum (0 = ganzer Baum): Wie viele Ebenen des Baums beim Start offen sind. 0 = ganzer Baum. Standard: 0 |
@@ -347,10 +360,12 @@ Enums als String-Wert aus der Tabelle. Leere Texte = Automatik.
 | Property | Typ | Default | Bedeutung (de-DE-Pane) |
 | --- | --- | --- | --- |
 | `appearance` | enum `auto` · `light` · `dark` | `auto` | Erscheinungsbild: „Auto“ erkennt dunkle Berichts-Themes an der Hintergrundfarbe und stellt Tinte, Achsen und Flächen auf helle Töne um; von Hand dunkel gefärbte Seiten brauchen „Dunkel“. Standard: Auto |
-| `variancePreset` | enum `auto` · `teal` · `ibcs` · `blueOrange` | `auto` | Abweichungsfarben-Preset: Blau / Orange ist das ColorBrewer-Paar #2C7BB6 / #E66101 — auch bei vollständiger Farbenblindheit und im Schwarzweiß-Druck unterscheidbar. Auto behält die Abweichungsfarben oben. Die beiden Farbwähler darunter übersteuern weiterhin. Standard: Auto |
+| `variancePreset` | enum `auto` · `teal` · `ibcs` · `blueOrange` · `bw` | `auto` | Abweichungsfarben-Preset: Blau / Orange ist das ColorBrewer-Paar #2C7BB6 / #E66101, bei Rot-Grün-Sehschwäche unterscheidbar, im Schwarzweiß-Druck nicht (1.11 korrigiert). **1.11 `bw` Schwarzweiß-Druck:** günstig dunkelgrau, ungünstig schwarz kreuzschraffiert (Pin-Köpfe als Ring), neutral mittelgrau. Auto behält die Abweichungsfarben oben. Die beiden Farbwähler darunter übersteuern weiterhin (ein Wähler für ungünstig schaltet die Kreuzschraffur ab). Standard: Auto. Falle 40 |
 | `colorMode` | enum `teal` · `ibcs` | `teal` | Abweichungsfarben: Teal ersetzt IBCS-Grün, damit es bei Rot-Grün-Sehschwäche lesbar bleibt (dokumentierte Abweichung). Standard: Teal |
 | `goodColor` | color | `—` | Farbe günstige Δ (Überschreibung): Leer = Farbe des Abweichungsmodus |
 | `badColor` | color | `—` | Farbe ungünstige Δ (Überschreibung): Leer = Farbe des Abweichungsmodus |
+| `neutralList` | text | `—` | Neutrale Abweichungen (1.11): kommagetrennte Zeilennamen oder IDs, deren Δ-Elemente in der neutralen Farbe stehen, nie rot oder grün, nie Schwellen-Rot. Wie das Token `neutral`; Render-Zeit (kein Neubau). Falle 39 |
+| `neutralColor` | color | `—` | Farbe neutrale Δ (1.11): leer = Blau #3A6FB0 (dunkel #6FA0DC), Schwarzweiß-Druck mittelgrau, hoher Kontrast Vordergrund |
 | `accentColor` | color | `#404040` | Akzentfarbe Bedienelemente: Aktive Toolbar-Knöpfe, Zurück-Knopf und Breadcrumb-Hover — nie Datenmarken oder Achsen. Standard: #404040 |
 | `pageBackground` | color | `#FFFFFF` | Hintergrund Seite: Grund des Statements, des Baums und der Kachel-Ansicht. Standard: weiß (im Dunkelmodus dunkel) |
 | `cardBackground` | color | `#FFFFFF` | Hintergrund Kacheln: Füllung der Baumkarten, Kacheln und des Hover-Panels. Standard: weiß (im Dunkelmodus dunkel) |
@@ -374,7 +389,21 @@ Enums als String-Wert aus der Tabelle. Leere Texte = Automatik.
 | `autoMessage` | bool | `false` | Automatische Botschaft: Erzeugt die Botschafts-Zeile aus der Abweichung der Ergebniszeile und dem stärksten / schwächsten Treiber, wenn keine eigene Botschaft eingegeben ist. Standard: aus |
 | `headline` | bool | `false` | Headline-Slot (große Botschaft): Zeigt die Botschaft als große Headline neben dem Titel (Layout der IBCS-12er-Serie); ohne eigene Botschaft die generierte Auto-Botschaft. Standard: aus |
 | `footer` | text | `—` | Fußzeile (Datenstand · Quelle): Fußzeile unter dem Statement — z. B. Datenstand und Quelle; wird auch im Export gedruckt |
+| `source` | text | `—` | Quelle (1.11): unter dem Statement als „Quelle: …“, auch im Export. Falle 41 |
+| `asOf` | text | `—` | Datenstand (1.11): in derselben Zeile als „Stand: …“ |
+| `adjusted` | text | `—` | Bereinigung (1.11): Sternchen hinter der Kennzahlzeile, Fußnote „* …“ (z. B. währungsbereinigt) |
 | `filterFooter` | bool | `false` | Filter-Fußzeile anzeigen: Zweite Fußzeile mit dem Filterkontext: die gebundene „Filter-Info“-Text-Measure (Report-Filter sind für Custom Visuals nicht sichtbar) plus der eigene Zustand des Visuals — ausgeblendete Nullzeilen, Szenario-Sicht des Lesers. Standard: aus |
+
+Platzhalter (1.11) in `unitLine`, `measureLine`, `periodLine`, `message`, `footer`, `source`, `asOf`,
+`adjusted`: `{month}` Berichtsmonat wie im Monatsblock („Juni“), `{mon}` kurz („Jun“), `{ytd}` Fenster
+(„Jan..Jun“), `{year}` Jahr der Periode; deutsch `{monat}`, `{jahr}`. Ohne geschweifte Klammern bleibt jeder Text
+unverändert.
+
+### Objekt `commentsPanel` — Kommentare (1.11)
+
+| Property | Typ | Default | Bedeutung (de-DE-Pane) |
+| --- | --- | --- | --- |
+| `editComments` | bool | `false` | Kommentarmodus: im Bearbeitungsmodus öffnet ein Klick auf eine Zeilenbeschriftung (klassische Tabelle, Mega-Tabelle) ein Eingabefeld statt die Zeile zu klappen; der Kommentar wird im Bericht gespeichert und bekommt Marker und Fußnote wie das Kommentarfeld. Leser und Exporte sehen die Kommentare, nie den Editor. Falle 41 |
 
 ### Objekt `hierarchy` — Hierarchie
 
@@ -437,6 +466,7 @@ der Start-Hub und sein „☰ Start“-Knopf behalten den Familien-Look.
 | --- | --- | --- |
 | `columns.templateApplied` | text | zuletzt angewendetes Template (Echo-Guard). **Beim Vorkonfigurieren = `template` setzen**, sonst wendet das Visual das Template beim ersten Rendern an und überschreibt die Schalter |
 | `state.uiState` | text (JSON) | Leser-Zustand der Toolbar, bookmark-fähig (Schema unten) |
+| `commentsPanel.userComments` | text (JSON) | 1.11: im Bericht erfasste Kommentare, `{ "<Zeilen-ID>": "Text" }` (IDs wie im Datenvertrag: Konto-ID, im Ebenen-Modus ohne Konto `L:Ebene1¦Ebene2`). Vorkonfigurierbar; leere Texte werden ignoriert |
 
 `state.uiState` (alle Felder optional, Unbekanntes wird ignoriert):
 
@@ -608,7 +638,8 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
     `columns.preset` oder `colAc…colDelta` im Pane gewinnt wie jede
     Pane-Vorgabe. Ein PBIR-Agent setzt für eine feste freie Kombination
     `preset = 'custom'` plus die `col*`-Schalter.
-13. **Spalten-Kategorie (1.2)** wirkt nur in der klassischen Tabellen-Ansicht.
+13. **Spalten-Kategorie (1.2)** wirkt in der klassischen Tabellen-Ansicht und (1.11) mit
+    `columns.megaCategory` in der Mega-Tabelle (Falle 38).
     Die Kategorie-Blöcke rechnen ohne Σ-treue Rundung und ohne „% vom Umsatz"
     (beides bleibt im Gesamt-Block). Nicht-additive Measures (Durchschnitte,
     distinct counts) ergeben im Gesamt-Block die Summe der Kategorien, nicht
@@ -1134,6 +1165,14 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
     - **Wasserfall-Ansicht, Monatsblock:** das Segment liest seit jeher `mtdIndex()`, die Zahl daneben
       unter dem Standard-Index den letzten Achsenmonat. Das bleibt in 1.9 so (Backlog, Wirkung auf
       bestehende Berichte); bei verschobenem Berichtsmonat lesen Segment und Zahl denselben Monat.
+    - **Lesezeichen (Desktop-Test 29.11.2026):** Power-BI-Lesezeichen speichern Filter, Slicer und
+      Sichtbarkeit, aber keine Formateigenschaften. Ein Lesezeichen schaltet `reportMonth = fixed` mit
+      `reportMonthFixed` daher nicht um. Wer den Monat per Lesezeichen wechseln will, bindet die Rolle
+      `reportMonth` an eine eigene Monatstabelle und legt einen Slicer darauf; das Lesezeichen speichert
+      dann die Slicer-Auswahl. Die Unterzeile nennt den Monat mit dem Platzhalter `{month}` (1.11).
+    - **T01D und die Dezimalen:** jede Vorlage schreibt beim Anwenden ihre Dezimalen; T01D setzt
+      `numbers.decimals = 0` (Blatt in ganzen Tausend). Werte in Mio. EUR werden dann 0 oder 1. Wer T01D
+      auf andere Einheiten anwendet (auch die dwg CLI), setzt `decimals` nach der Vorlage.
 
 32. **Baum füllt die Kachel, Kontur und Tags (1.10, `columns.treeFill`, Blatt 11A):**
     - **Geometrie:** `buildTree` rechnet mit `base` (Schriftgrad × Dichte × `treeK`) und, mit `treeFill`,
@@ -1264,6 +1303,82 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       maßgeblich (für 12A und 12G die Umsatzzeile bzw. die größte Zwischensumme), für Δ ein Maximum über
       `ABS ( [AC] - [PY] )`.
 
+36. **„davon“-Zeilen (1.11, Token `davon`, `columns.thereofList`):**
+    - **Engine:** `InputRow.thereof`; `contributes()` (jetzt exportiert) ist für sie falsch. Damit fehlen sie
+      in `childSum`, `childSeriesSum`, `windowValue`, `syntheticTotal`, der Bestands-Klassifikation und
+      `sumSafeRound` (sie runden für sich, die Elternzeile verteilt ihren gedruckten Wert nur an echte
+      Kinder). Hat eine Zeile nur davon-Kinder, liefert `aggregateSubtotal` ihren eigenen Wert (Rückfall),
+      eine Konto-Elternzeile rechnet eigenen Wert plus echte Kinder.
+    - **Ebenen-Modus mit Konto-ID:** ein Pfad `Personal / Sozialabgaben` mit Token `davon` hängt in
+      `rowsFromLevels` an das Konto mit dem Pfad `Personal`, wenn die Platzhalterzeile dort nur davon-Zeilen
+      hält (`leafAt`). Die Liste `thereofList` reicht das Visual als dritten Parameter herein, damit das auch
+      für Namen aus der Liste gilt. Ohne Konto-ID hatte die Platzhalterzeile schon dieselbe ID wie das Konto.
+    - **Ansichten:** klassische Tabelle `data-pnl-thereof="1"` (Name und Zahlen 0,88 × Schrift, weiche
+      Tinte); Mega-Tabelle `MegaRow.thereof` (Schrift `fsSmall`, `MEGA_C.soft`, Label `data-pnl="mega-thereof"`),
+      in `megaRows` nach der Elternzeile ausgegeben, eine Stufe eingerückt, ohne Vorzeichen, keine Leerzeile
+      davor; `megaCascade` lässt sie aus, `orderRows` hängt sie als Einheit an ihre Elternzeile. Wasserfall
+      (`cascadeSegments`), Baum und Sankey (`treeBranches`) und die Auto-Botschaft lassen sie aus.
+    - **Name:** `thereofLabel` setzt „davon …“ (`UI_ThereofRow`) davor, solange der Name nicht mit davon,
+      darunter, thereof, of which, うち oder de ello beginnt.
+    - **Grenzen:** Formel-, KPI- und Trennzeilen ignorieren das Token. Eine davon-Zeile, auf die eine Formel
+      direkt verweist, liefert ihren Wert (die Formel entscheidet). Bis 1.10 war der Text „davon“ allein in der
+      Zeilentyp-Spalte eine gewöhnliche Kontozeile.
+37. **Top N mit Rest (1.11, `columns.topN`, `topNLabel`):**
+    - Hängt am Faltplan der Ausnahmen (`excPlan`, `topFold`), wirkt also überall, wo `excKids`/`excRoots`
+      lesen: klassische Tabelle (`excFlatten`), Mega-Tabelle (`megaRows`) und Wasserfall
+      (`cascadeSegments`). Baum, Sankey und Balken behalten jede Zeile (`topNActive()` = 0 außerhalb von
+      Tabelle und Wasserfall).
+    - Gefaltet wird nur eine reine Detail-Liste: jedes Mitglied (ohne Trenn- und davon-Zeilen) ist eine
+      Konto- oder Summenzeile ohne echte Kinder. Rangfolge nach |Betrag| des analysierten Szenarios über die
+      Periode (`topNScenario`: Mega-Minuend, sonst AC); Zeilen namens Other, Sonstige, Übrige, Rest …
+      (`OTHER_RX`, derselbe Ausdruck wie beim Sortieren) werden nie gezählt, sie gehen in den Rest. Ein Rest
+      aus einer Zeile entsteht nicht.
+    - Die Restzeile ist ein `excRestNode` mit `topN: true` (`isTopNRest`): weiche Kursive in der klassischen
+      Tabelle, `data-pnl-topn` = Anzahl, Tooltip `UI_TopNRestTip`, in der Mega-Tabelle `other` (bleibt beim
+      Sortieren unten). Die Zähler der ⚡-Fußzeile bleiben unberührt; mit ⚡ „ausblenden“ faltet erst die
+      Ausnahme, dann Top N.
+38. **Spalten-Kategorie in der Mega-Tabelle (1.11, `columns.megaCategory`):**
+    - `megaCatBlocks` baut je `catModels[k]` einen Block der Art, die der Gesamtblock wiederholt (YTD, sonst
+      der letzte), über dieselbe Fabrik `mkBlock` wie die Gesamt-Blöcke; Werte über `megaRaw(…, model)` im
+      Modell der Kategorie (KPI-Fenster und Bestände dort, anders als die klassische Tabelle, die für
+      Wertzeilen das Hauptmodell liest). Gesamtzeile (`TOTAL_ID`) und Restzeilen werden je Kategorie aus deren
+      Mitgliedern gebildet. Σ-treue Rundung gilt nur im Gesamt-Block.
+    - `MegaInput.cats` = Zahl der Kategorie-Blöcke: `buildColumns(t, nb, cats)` setzt die Beschriftung nach
+      vorn (sonst Monat | Beschriftung | YTD). Die Gesamt-Blöcke heißen „Gesamt · …“ (`UI_ColCatTotal`),
+      `sortBlock` zeigt auf den Gesamt-Block (`tL`). Ohne Schalter kein Unterschied zu 1.10, auch nicht mit
+      gebundener Rolle (dann weiter der Hinweis `UI_ColCatIgnored` im Bearbeitungsmodus).
+    - Breite: jede Kategorie bringt den ganzen Spaltensatz; ab etwa drei Kategorien scrollt eine Kachel quer.
+39. **Neutrale Abweichung (1.11, Token `neutral`, `style.neutralList`, `style.neutralColor`):**
+    - `isNeutral(node)` (Token oder Liste, die Liste zur Render-Zeit, kein Neubau). `vCol(node, good)` ersetzt
+      `good ? goodColor : badColor` in Tabelle, Baum, Kacheln; die Mega-Tabelle bekommt `MegaDelta.neutral`
+      und `pal.neutral`: eigene Farbe, nie das Muster für „ungünstig“, nie Schwellen-Rot.
+    - Die Bewertung selbst (`Variance.good`) bleibt unberührt; ⚡ „Nur Ausnahmen“ misst neutrale Zeilen wie
+      jede andere (Richtung, nicht Bewertung). Legende `data-pnl="lg-neutral"` nur, wenn eine Zeile neutral ist.
+40. **Schwarzweiß-Druck (1.11, `style.variancePreset = bw`):**
+    - Farben `C.bwGood` #6E6E6E, `C.bwBad` #1A1A1A, `C.bwNeutral` #8C8C8C (dunkel #9A9A9A, #E6E6E6, #7A7A7A).
+      `bwOn()` ist wahr, solange kein hoher Kontrast gilt und kein eigener Wähler für „ungünstig“ gesetzt ist.
+    - Zweiter Kanal: `crossPattern` (beide Diagonalen, `<pattern data-pnl="cross">`) für ungünstige Δ-Balken
+      (klassisch und Mega) und Wasserfallstufen der Mega-Tabelle; ungünstige Pin-Köpfe als Ring
+      (`data-pnl-bw`), Ausreißer-Pfeile hohl, Schwellen-Zahlen unterstrichen (wie im hohen Kontrast).
+      FC-Elemente verlieren bei „ungünstig“ ihre einfache Schraffur zugunsten der Kreuzschraffur.
+    - Baum und Sankey nehmen nur die Grautöne. Legende: kreuzschraffiertes Kästchen (`lg-bad-cross`),
+      Hinweis `UI_LgBw`, Fußzeile `UI_FooterDevBw`.
+41. **Kommentare, Quellenzeile, Platzhalter, Fokus (1.11):**
+    - **Kommentare:** `syncUserComments` liest `commentsPanel.userComments`; ein eigener Schreibvorgang gewinnt,
+      bis das Echo des Hosts kommt (TTL `UI_ECHO_TTL` Updates). `applyUserComments` setzt in jedem Update
+      `row.comment` = Kommentar des Feldes + „ · ✎ “ + Eingabe (Original in `origComment`); alle Ansichten
+      lesen danach wie bisher `row.comment`. Der Editor (`data-pnl="cmt-editor"`, `role="dialog"`) erscheint nur
+      mit `commentMode()` = Schalter an, Bearbeitungsmodus, kein Export, keine Demo. In diesem Modus klappt ein
+      Klick auf die Beschriftung nicht (klassische Tabelle: der Pfeil ▾ klappt weiter; Mega-Tabelle: im
+      Modus klappt keine Zeile), die Zahlen selektieren weiter. Der Editor öffnet nur per Maus.
+    - **Quellenzeile:** `titleFooterLines` druckt nach der Fußzeile „Quelle: … · Stand: …“ und „* …“; das
+      Sternchen hängt an der Kennzahlzeile (auch an einem eigenen Text).
+    - **Platzhalter:** `fillTokens` ersetzt `{month}`, `{mon}`, `{ytd}`, `{year}`, `{monat}`, `{jahr}` (Groß-
+      und Kleinschreibung egal) aus `mtdIndex()`; Texte ohne „{“ bleiben byte-gleich.
+    - **Fokus:** `render()` merkt sich vor dem Neuaufbau das fokussierte Bedienelement (Klapp-Steuerung über
+      `data-pnl-kb` + `aria-label`, Knöpfe über Text, Titel und Position) und setzt den Fokus danach wieder,
+      sofern der Render ihn nicht selbst gesetzt hat.
+
 ## Verwandte Dateien
 
 - `capabilities.json` — Rollen/Objekte (Quelle der Tabellen oben)
@@ -1275,5 +1390,5 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
 - `CHANGELOG.md` · `README.md` · `QUICKSTART.md`
 - `../.claude/skills/pnl-report/` — Claude-Skill: GuV-Seite in ein PBIP bauen
 - `src/hub.ts` — Start-Hub, reiner Teil (Template-Schalter, Tour-Karten, Mini-Objekte; 1.4: Galerie-Gruppen, Feld-Rollen, Loslegen-Schritte, Schrift-Presets, Doku-URL)
-- `test/test.html` — Render-Fälle p1–p29 · m1–m46 als lebende Beispiele (1.7: m39–m42, p28, p29 Bestände; m43–m46 ⚡ Nur Ausnahmen, m45 = ⊘ ausblenden im Δ-Wasserfall mit „übrige (n)“; 1.9: m87 bis m99 Berichtsmonat; 1.10: q1 bis q22 ROI-Baum mit `treeFill`, Ellipsen-Ziele, K1/K2/K3)
+- `test/test.html` — Render-Fälle p1–p29 · m1–m46 als lebende Beispiele (1.7: m39–m42, p28, p29 Bestände; m43–m46 ⚡ Nur Ausnahmen, m45 = ⊘ ausblenden im Δ-Wasserfall mit „übrige (n)“; 1.9: m87 bis m99 Berichtsmonat; 1.10: q1 bis q22 ROI-Baum mit `treeFill`, Ellipsen-Ziele, K1/K2/K3; 1.11: r1 bis r10 davon-Zeilen, Top N, neutral, Schwarzweiß-Druck, Spalten-Kategorie der Mega-Tabelle, Kommentare, Quellenzeile, geprüft von `test/w5-shot.js`)
 - `src/demo-stock.ts`, `test/gen-stock.js`, `test/stock-data.js`, `demoData/bilanz-*.csv`, `demoData/cashflow-*.csv` — 1.7 Bilanz- und Cashflow-Beispiel aus einem Generator

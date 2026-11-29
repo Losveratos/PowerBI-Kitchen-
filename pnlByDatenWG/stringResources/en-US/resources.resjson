@@ -1026,5 +1026,6 @@
   "Comments_Edit": "Comment mode",
   "Desc_Comments_Edit": "In edit mode a click on a row label opens an input field instead of folding the row; the comment is stored in the report (travels with the PBIX) and gets a marker and a footnote like the comment field. Readers and exports see the comments, never the editor. Default: off",
   "Mega_MegaCategory": "Column category: one block per value",
-  "Desc_Mega_MegaCategory": "Needs the Column category field. The YTD block (else the last block) repeats for every category value (segment, region, quarter), the total blocks follow; the row label stands first. Every category computes its own model (formulas, margins, stocks), all blocks share one scale. Off: the mega table ignores the field, as up to 1.10. Default: off"
+  "Desc_Mega_MegaCategory": "Needs the Column category field. The YTD block (else the last block) repeats for every category value (segment, region, quarter), the total blocks follow; the row label stands first. Every category computes its own model (formulas, margins, stocks), all blocks share one scale. Off: the mega table ignores the field, as up to 1.10. Default: off",
+  "UI_FooterDevBw": " Documented deviation: black-and-white print, unfavorable variances cross-hatched instead of red, favorable gray instead of green."
 }

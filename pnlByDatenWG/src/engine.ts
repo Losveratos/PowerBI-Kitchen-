@@ -410,10 +410,12 @@ export function dropActuals(rows: InputRow[], months: string[], labels: string[]
  * double counting.
  */
 export function rowsFromLevels(
-    rows: LevelInputRow[], sort: PeriodSort = "auto"
+    rows: LevelInputRow[], sort: PeriodSort = "auto", thereofNames?: ReadonlySet<string>
 ): { rows: InputRow[]; months: string[] } {
     const synth = new Map<string, InputRow>();
     const leaves: (InputRow & { month: string | null })[] = [];
+    /** 1.11 path id of a leaf whose own id differs from it (account bound): davon rows below it attach to it */
+    const leafAt = new Map<string, string>();
 
     for (const r of rows) {
         const path: string[] = [];
@@ -442,6 +444,7 @@ export function rowsFromLevels(
         }
 
         const leafId = (r.account ?? "").trim() || pref[path.length - 1];
+        if (leafId !== pref[path.length - 1] && !leafAt.has(pref[path.length - 1])) { leafAt.set(pref[path.length - 1], leafId); }
         leaves.push({
             id: leafId,
             parent: path.length > 1 ? pref[path.length - 2] : null,
@@ -464,6 +467,29 @@ export function rowsFromLevels(
     const agg = aggregateMonthly(leaves, sort);
     // a real data row at a synthetic parent's path replaces the synthetic
     for (const leaf of agg.rows) { synth.delete(leaf.id); }
+    // 1.11 davon rows: by name (columns.thereofList) on the leaves, and a placeholder that holds
+    // nothing but davon rows below a posted account with an id of its own gives them to that account
+    if (thereofNames && thereofNames.size > 0) {
+        for (const r of agg.rows) {
+            if ((r.rowType === "account" || r.rowType === "subtotal")
+                && (thereofNames.has(r.name.trim().toLowerCase()) || thereofNames.has(r.id.trim().toLowerCase()))) { r.thereof = true; }
+        }
+    }
+    if (leafAt.size > 0 && agg.rows.some(r => r.thereof)) {
+        const kidsOf = new Map<string, InputRow[]>();
+        for (const r of [...synth.values(), ...agg.rows]) {
+            if (r.parent == null) { continue; }
+            const l = kidsOf.get(r.parent);
+            if (l) { l.push(r); } else { kidsOf.set(r.parent, [r]); }
+        }
+        for (const [sid] of [...synth]) {
+            const owner = leafAt.get(sid);
+            const kids = kidsOf.get(sid) ?? [];
+            if (!owner || kids.length === 0 || !kids.every(k => k.thereof)) { continue; }
+            for (const k of kids) { k.parent = owner; }
+            synth.delete(sid);
+        }
+    }
     const out = [...synth.values(), ...agg.rows];
 
     // synthetic parents inherit the smallest child sort — otherwise their

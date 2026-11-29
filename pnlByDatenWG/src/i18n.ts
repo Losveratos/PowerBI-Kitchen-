@@ -514,6 +514,7 @@ export const UI_EN: Record<string, string> = {
     UI_CmtCancel: "Cancel",
     UI_CmtSave: "Save",
     UI_CmtMode: "Comment mode: a click on a row label opens the input (visible while editing only).",
+    UI_FooterDevBw: " Documented deviation: black-and-white print, unfavorable variances cross-hatched instead of red, favorable gray instead of green.",
 };
 
 /** fill {0} {1} … placeholders */

@@ -355,6 +355,8 @@ interface ExcPlan {
 }
 /** id prefix of a ⚡ rest row / card / band (never a real row id) */
 const EXC_REST = "__exc_rest__";
+/** "Other …" rows stay last when the mega table sorts; 1.11 Top N puts them into its rest */
+const OTHER_RX = /^(other|others|sonstige|übrige|rest|otros|otras|resto)\b|^その他/i;
 /** threshold steps of the ⚡ stepper (whole percent) */
 const EXC_STEPS = [1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100];
 
@@ -1609,7 +1611,7 @@ export class Visual implements IVisual {
                     index: i,
                 } as LevelInputRow, i));
             }
-            const lr = rowsFromLevels(lrows, sortMode);
+            const lr = rowsFromLevels(lrows, sortMode, this.nameSet(this.settings?.columnsCard?.thereofList?.value));
             return { rows: this.applyThereofList(this.trimUnposted(lr.rows, lr.months, only, marked)), months: lr.months, rowCount: n, has };
         }
         if (!idCol) { return null; }
@@ -4635,13 +4637,51 @@ export class Visual implements IVisual {
             try { this.renderView(); } finally { this.ui = ui; }
             return;
         }
+        // 1.11 keyboard focus survives the rebuild (a fold by Enter, a toolbar button by Space)
+        const fk = this.focusKey();
         this.renderView();
+        if (fk) { this.restoreFocus(fk); }
         // 1.4 the hub's demo page (no fields, emptyState.mode = hub) carries the hub's bottom bar too
         if (this.demo && !this.miniSpec && this.hubPage === "demo" && !this.hubOverlay && this.emptyMode() === "hub") {
             const f = this.hubFooter(0);
             this.root.appendChild(f);
             this.hubFitNote(f);
         }
+    }
+
+    /**
+     * 1.11 the focused control of the visual as a key that survives a rebuild: a fold control
+     * (data-pnl-kb + its label) or a button (its text, title and position among equal buttons)
+     */
+    private focusKey(): { sel: string; key: string; nth: number } | null {
+        const a = document.activeElement as HTMLElement | null;
+        if (!a || a === this.root || !this.root.contains(a)) { return null; }
+        const sig = (el: Element): string | null => {
+            const kb = el.getAttribute("data-pnl-kb");
+            if (kb) { return "kb|" + kb + "|" + (el.getAttribute("aria-label") ?? ""); }
+            if (el.tagName === "BUTTON") { return "btn|" + (el.textContent ?? "") + "|" + ((el as HTMLElement).title ?? ""); }
+            return null;
+        };
+        const key = sig(a);
+        if (!key) { return null; }
+        const sel = "[data-pnl-kb], button";
+        const same = [...this.root.querySelectorAll(sel)].filter(el => sig(el) === key);
+        return { sel, key, nth: Math.max(0, same.indexOf(a)) };
+    }
+
+    /** 1.11 focus the control of the same key after a rebuild, unless the render placed the focus itself */
+    private restoreFocus(fk: { sel: string; key: string; nth: number }): void {
+        const a = document.activeElement;
+        if (a && a !== this.root && this.root.contains(a)) { return; }
+        const sig = (el: Element): string | null => {
+            const kb = el.getAttribute("data-pnl-kb");
+            if (kb) { return "kb|" + kb + "|" + (el.getAttribute("aria-label") ?? ""); }
+            if (el.tagName === "BUTTON") { return "btn|" + (el.textContent ?? "") + "|" + ((el as HTMLElement).title ?? ""); }
+            return null;
+        };
+        const same = [...this.root.querySelectorAll(fk.sel)].filter(el => sig(el) === fk.key);
+        const el = (same[fk.nth] ?? same[0]) as HTMLElement | SVGElement | undefined;
+        if (el && typeof el.focus === "function") { el.focus({ preventScroll: true }); }
     }
 
     private renderView(): void {
@@ -11878,6 +11918,8 @@ export class Visual implements IVisual {
         // stands alone, named after both ("Germany · Saxony"), like a region
         // without countries (Poland)
         const single = new Map<string, string>();
+        // 1.11 the indentation of every emitted row: a davon row stands one step right of its parent
+        const lvlOf = new Map<string, number>();
 
         const emit = (n: PnlNode, under: PnlNode | null): void => {
             const t = n.row.rowType;
@@ -11914,6 +11956,9 @@ export class Visual implements IVisual {
                 else if (n.level === 0) { op = t === "formula" || n === chainStart || n.stock != null ? "=" : glyph(n); }
                 else if (inChain) { op = glyph(n); }
             }
+            // 1.11 a davon row is no summand: no sign, one level below its parent
+            if (n.row.thereof) { op = ""; level = (n.row.parent != null ? lvlOf.get(n.row.parent) ?? 0 : 0) + 1; }
+            lvlOf.set(n.row.id, level);
             items.push({ node: n, kind, level, op });
             if (open) { for (const c of kidsOf(n)) { if (c.row.thereof) { emit(c, n); } } }
         };
@@ -12008,8 +12053,7 @@ export class Visual implements IVisual {
                 label: (n.isOrphanBucket ? "⚠ " : "") + (n.row.thereof ? this.thereofLabel(name) : name),
                 kind: it.kind, op: it.op, level: it.level,
                 group: n.row.parent,
-                other: !isTotal && !n.row.thereof && (/^(other|others|sonstige|übrige|rest|otros|otras|resto)\b|^その他/i.test(n.row.name.trim())
-                    || this.isTopNRest(n)),
+                other: !isTotal && !n.row.thereof && (OTHER_RX.test(n.row.name.trim()) || this.isTopNRest(n)),
                 suffix: suffix.length ? suffix : undefined,
                 eff: anchor ? disp : disp * this.megaParentSign(n),
                 anchor,
@@ -12818,11 +12862,15 @@ export class Visual implements IVisual {
             const body = list.filter(n => n.row.rowType !== "separator" && !n.row.thereof);
             const leaf = (n: PnlNode): boolean => (n.row.rowType === "account" || n.row.rowType === "subtotal")
                 && !n.isOrphanBucket && !n.row.id.startsWith(EXC_REST) && !n.children.some(c => !c.row.thereof);
-            if (body.length <= topN + 1 || !body.every(leaf)) { return null; }
+            if (body.length <= topN || !body.every(leaf)) { return null; }
+            // an "Other …" row of the data is never ranked: it joins the rest
+            const isOther = (n: PnlNode): boolean => OTHER_RX.test(n.row.name.trim());
             const amt = (n: PnlNode): number => { const v = n.computed[scen] ?? n.computed.ac; return v == null || !isFinite(v) ? -1 : Math.abs(v); };
-            const ranked = body.slice().sort((a, b) => amt(b) - amt(a));
+            const ranked = body.filter(n => !isOther(n)).sort((a, b) => amt(b) - amt(a));
             const keepSet = new Set(ranked.slice(0, topN));
             const restM = body.filter(n => !keepSet.has(n));
+            // a rest of one row would only rename it
+            if (restM.length < 2) { return null; }
             const out = list.filter(n => !restM.includes(n));
             out.push(this.excRestNode(parent, restM, "n" + (topRests++), true));
             return out;
@@ -13971,7 +14019,7 @@ export class Visual implements IVisual {
             `font-size:${this.kpx(8.5)};color:${C.soft};line-height:1.5;` +
             `max-width:${this.k(960)}px;`;
         const vm = this.varianceMode();
-        const dev = vm !== "ibcs" && !this.hc ? this.tr(vm === "blueOrange" ? "UI_FooterDevBo" : "UI_FooterDev") : "";
+        const dev = vm !== "ibcs" && !this.hc ? this.tr(vm === "blueOrange" ? "UI_FooterDevBo" : vm === "bw" ? "UI_FooterDevBw" : "UI_FooterDev") : "";
         // 1.6: the Sankey is a deliberate addition next to the IBCS views — the
         // footer says so instead of letting it pass as IBCS notation
         const flowNote = flow ? this.tr("UI_FooterSankey") : "";

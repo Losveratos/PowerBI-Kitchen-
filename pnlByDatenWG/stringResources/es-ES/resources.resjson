@@ -1026,5 +1026,6 @@
   "Comments_Edit": "Modo de comentarios",
   "Desc_Comments_Edit": "En el modo de edición, un clic en la etiqueta de una fila abre un campo de entrada en lugar de plegar la fila; el comentario se guarda en el informe (viaja con el PBIX) y recibe marcador y nota al pie como el campo de comentarios. Lectores y exportaciones ven los comentarios, nunca el editor. Predeterminado: desactivado",
   "Mega_MegaCategory": "Categoría de columna: un bloque por valor",
-  "Desc_Mega_MegaCategory": "Requiere el campo Categoría de columna. El bloque YTD (si no, el último bloque) se repite para cada valor de la categoría (segmento, región, trimestre) y siguen los bloques de total; la etiqueta de fila va primero. Cada categoría calcula su propio modelo (fórmulas, márgenes, saldos) y todos los bloques comparten una escala. Desactivado: la megatabla ignora el campo, como hasta la 1.10. Predeterminado: desactivado"
+  "Desc_Mega_MegaCategory": "Requiere el campo Categoría de columna. El bloque YTD (si no, el último bloque) se repite para cada valor de la categoría (segmento, región, trimestre) y siguen los bloques de total; la etiqueta de fila va primero. Cada categoría calcula su propio modelo (fórmulas, márgenes, saldos) y todos los bloques comparten una escala. Desactivado: la megatabla ignora el campo, como hasta la 1.10. Predeterminado: desactivado",
+  "UI_FooterDevBw": " Desviación documentada: impresión en blanco y negro, desviaciones desfavorables con trama cruzada en lugar de rojo, favorables en gris en lugar de verde."
 }

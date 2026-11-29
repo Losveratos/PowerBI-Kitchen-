@@ -167,8 +167,16 @@ immer den letzten Monat mit AC-Daten, der FC-Monatsblock stand dann auf August. 
   ersten Tag des Monats, ein Monat mit Ist bis zum 15. zählt also noch als Ist-Monat.
 - **Titeltexte:** Die Autotexte (Blockköpfe, „_Nov“, Periodenzeile ohne eigenen Text)
   folgen dem Berichtsmonat, auch per Rolle. Ein fester Titeltext wie „November 2026 FC“
-  in Titelblock → Periodenzeile wandert nicht mit; bei einem Monats-Slicer die
-  Periodenzeile leer lassen oder per Measure füllen.
+  in Titelblock → Periodenzeile wandert nicht mit; seit 1.11 setzt `{month}` den Monat
+  ein („{month} 2026 FC“ wird „Juni 2026 FC“), dazu `{mon}` („Jun“), `{ytd}`
+  („Jan..Jun“) und `{year}`. Ohne geschweifte Klammern bleibt ein Text, wie er ist.
+- **Lesezeichen:** Ein Power-BI-Lesezeichen speichert Filter, Slicer und Sichtbarkeit,
+  aber keine Einstellungen des Formatbereichs. Ein fester Berichtsmonat (Textfeld)
+  wechselt mit einem Lesezeichen deshalb nicht (Desktop-Test 29.11.2026). Für
+  Lesezeichen die Rolle Berichtsmonat mit einem eigenen Slicer nutzen (unten).
+- **T01D und Dezimalen:** Jede Vorlage schreibt beim Anwenden ihre Dezimalen, T01D
+  `Dezimalstellen (Werte) = 0` wie das Blatt (ganze Tausend). Bei Werten in Mio. EUR
+  werden Monatswerte dann zu 0 oder 1: nach dem Anwenden die Dezimalen selbst setzen.
 - **Hinweis unter der Tabelle:** Findet das Visual den festen Monat nicht auf der
   Periodenachse (oder das Feld ist leer), zeigt es den Standard-Berichtsmonat und
   nennt das in den Fußnoten.
@@ -236,6 +244,30 @@ Status-Indikator).
 
 Seit 1.10 steht die Zahl einer Säule mit PL-Kontur dahinter (FC-Säule im Planjahr) immer über der
 höheren von Säule und Kontur, und der Tag unter dem ersten Jahr heißt „AC“ (bis 1.9 „AC&FC“).
+
+### Tabellentypen, Farben und Kommentare (1.11)
+
+Keine Vorlage schaltet diese Funktionen ein; sie ergänzen jede Vorlage und die klassische Tabelle.
+
+- **„davon“-Zeilen:** in der Zeilentyp-Spalte `davon` (oder `Account davon`) oder die Namen in
+  Tabelle → **„davon“-Zeilen** eintragen. Die Zeile steht unter ihrer Summe, kleiner und eingerückt,
+  und geht in keine Summe, Kaskade und keinen Baum ein. Im Ebenen-Modus mit Konto-ID ein Pfad unter das
+  Konto legen (z. B. `Personalaufwand / Sozialabgaben`), das Visual hängt die Zeile an das Konto.
+- **Top N mit Rest:** Tabelle → **Top N mit Rest** = 5 behält in jeder Liste von Detailzeilen (Kunden,
+  Produkte, Länder) die fünf größten Zeilen, der Rest samt einer „Other“-Zeile der Daten wird „Übrige (n)“
+  (Name in **Name der Restzeile**, `{0}` = Anzahl). Gesamtsummen ändern sich nicht. Passt zu T01, T02 und
+  der klassischen Tabelle, im Wasserfall ebenso.
+- **Spalten-Kategorie in der Mega-Tabelle:** Feld **Spalten-Kategorie** binden und Mega-Table →
+  **Spalten-Kategorie: ein Block je Wert** einschalten. Der YTD-Block wiederholt sich je Segment, danach
+  der Gesamt-Block; ab drei Segmenten wird die Kachel breit (Querscrollen).
+- **Neutrale Abweichung:** Stil → **Neutrale Abweichungen (Zeilen)** oder Token `neutral` für Zeilen ohne
+  Bewertung (Mitarbeitende, Währungseffekt): blau statt rot oder grün.
+- **Schwarzweiß-Druck:** Stil → Abweichungsfarben-Preset **Schwarzweiß-Druck**: günstig grau, ungünstig
+  kreuzschraffiert, auch ohne Farbe lesbar.
+- **Kommentare im Bericht:** Karte **Kommentare** → **Kommentarmodus**; im Bearbeitungsmodus auf eine
+  Zeilenbeschriftung klicken, Text eingeben, Strg+Enter. Der Kommentar steht als Fußnote mit „✎“ im
+  Bericht und im Export.
+- **Quelle und Bereinigung:** Titelblock → **Quelle**, **Datenstand** und **Bereinigung (Fußnote mit *)**.
 
 ## 4 · Die wichtigsten Einstellungen (1.1 bis 1.5.1)
 
