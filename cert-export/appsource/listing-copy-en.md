@@ -30,7 +30,7 @@ One visual, many modes:
   variance panels.
 - **Waterfalls & bridges** — P&L waterfalls, integrated time bridges and
   category bridges with cascade and double reconciliation.
-- **IBCS-style table** — multi-level row hierarchy, collapsible column
+- **Reporting table** — multi-level row hierarchy, collapsible column
   hierarchy (matrix), frozen header + total row, in-cell bars and variance
   pins, header sort, formula rows, per-row number formats, hide/chart-only
   lists, and a live row search.
@@ -50,7 +50,7 @@ Free and open source (Apache-2.0). Community-supported, best-effort maintenance.
 > descriptively.
 
 ## Support
-GitHub Issues: https://github.com/Losveratos/DevCustomVizPowerBI/issues
+GitHub Issues: https://github.com/Losveratos/PowerBI-Kitchen-/issues
 
 ## Privacy policy URL
 (see PRIVACY.md — host it at a public URL, e.g. the repo's raw file or GitHub Pages)

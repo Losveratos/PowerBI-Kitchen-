@@ -23,13 +23,13 @@ const orientationItems: LocEnumMember[] = [
     { value: "waterfall", displayName: "Waterfall / Bridge", key: "Enum_Orientation_Waterfall" },
     { value: "intwaterfall", displayName: "Integrated Bridge (Time)", key: "Enum_Orientation_IntWaterfall" },
     { value: "catbridge", displayName: "Category Bridge (Structure)", key: "Enum_Orientation_CatBridge" },
-    { value: "table", displayName: "Table (IBCS)", key: "Enum_Orientation_Table" },
+    { value: "table", displayName: "Table", key: "Enum_Orientation_Table" },
     { value: "pareto", displayName: "Pareto (Structure)", key: "Enum_Orientation_Pareto" },
     { value: "dumbbell", displayName: "Dumbbell · Before/After (Structure)", key: "Enum_Orientation_Dumbbell" },
     { value: "slope", displayName: "Slope · Before/After", key: "Enum_Orientation_Slope" },
     { value: "scatter", displayName: "Scatter / bubble (correlation)", key: "Enum_Orientation_Scatter" },
     { value: "cards", displayName: "KPI Cards (Tiles)", key: "Enum_Orientation_Cards" },
-    { value: "pnl", displayName: "P&L Statement (IBCS)", key: "Enum_Orientation_Pnl" },
+    { value: "pnl", displayName: "P&L Statement", key: "Enum_Orientation_Pnl" },
     // 1.55 (backlog B11, IBCS sheets 08E to 08H): flows as columns, stock as line with area
     { value: "stockflow", displayName: "Stock & flow (time)", key: "Enum_Orientation_StockFlow" }
 ];
@@ -130,6 +130,43 @@ const multiplesAggItems: LocEnumMember[] = [
     { value: "sum", displayName: "Sum", key: "Enum_MultAgg_Sum" },
     { value: "mean", displayName: "Average", key: "Enum_MultAgg_Mean" }
 ];
+// 1.60 (Welle 3 Teil 2, 1a to 1e): small multiples options, every default = as up to 1.59
+const multiplesSharedAxesItems: LocEnumMember[] = [
+    { value: "off", displayName: "Per tile", key: "Enum_MultAxes_Off" },
+    { value: "rowcol", displayName: "Shared per row and column", key: "Enum_MultAxes_RowCol" }
+];
+const scatterTotalLayerItems: LocEnumMember[] = [
+    { value: "back", displayName: "Behind the bubbles", key: "Enum_TotalLayer_Back" },
+    { value: "front", displayName: "In front, translucent", key: "Enum_TotalLayer_Front" }
+];
+const multiplesOrderItems: LocEnumMember[] = [
+    { value: "rank", displayName: "By size", key: "Enum_MultOrder_Rank" },
+    { value: "data", displayName: "As in the data", key: "Enum_MultOrder_Data" }
+];
+const multiplesRestAggItems: LocEnumMember[] = [
+    { value: "same", displayName: "Like the reference tile", key: "Enum_MultRestAgg_Same" },
+    { value: "sum", displayName: "Sum", key: "Enum_MultAgg_Sum" },
+    { value: "mean", displayName: "Average", key: "Enum_MultAgg_Mean" }
+];
+const varianceTagAtItems: LocEnumMember[] = [
+    { value: "title", displayName: "Panel title", key: "Enum_VarTag_Title" },
+    { value: "zero", displayName: "At the zero line", key: "Enum_VarTag_Zero" }
+];
+// 1.60 (2a, 2c, 2d): stack options; "auto", "end" are as up to 1.59, "all" is the corrected notation
+const stackHighlightMarksItems: LocEnumMember[] = [
+    { value: "auto", displayName: "Automatic", key: "Enum_StackHlMarks_Auto" },
+    { value: "arrow", displayName: "Arrow", key: "Enum_StackHlMarks_Arrow" },
+    { value: "arrowShare", displayName: "Arrow and share", key: "Enum_StackHlMarks_ArrowShare" },
+    { value: "none", displayName: "None", key: "Enum_StackHlMarks_None" }
+];
+const restRowSortItems: LocEnumMember[] = [
+    { value: "end", displayName: "At the end", key: "Enum_RestRowSort_End" },
+    { value: "rank", displayName: "On their rank", key: "Enum_RestRowSort_Rank" }
+];
+const restItalicItems: LocEnumMember[] = [
+    { value: "all", displayName: "Name and numbers", key: "Enum_RestItalic_All" },
+    { value: "name", displayName: "Name only", key: "Enum_RestItalic_Name" }
+];
 const multiplesTotalPosItems: LocEnumMember[] = [
     { value: "first", displayName: "First tile", key: "Enum_MultPos_First" },
     { value: "last", displayName: "Last tile", key: "Enum_MultPos_Last" }
@@ -196,6 +233,14 @@ const lineSeriesLabelsItems: LocEnumMember[] = [
 const highlightStyleItems: LocEnumMember[] = [
     { value: "band", displayName: "Band behind the category", key: "Enum_HlStyle_Band" },
     { value: "ellipse", displayName: "Ellipse around the values", key: "Enum_HlStyle_Ellipse" }
+];
+
+// 1.59: which number of a highlighted category the ellipse rings (all = up to 1.58)
+const highlightTargetItems: LocEnumMember[] = [
+    { value: "all", displayName: "All numbers of the category", key: "Enum_HlTarget_All" },
+    { value: "value", displayName: "Value", key: "Enum_HlTarget_Value" },
+    { value: "delta", displayName: "Variance Δ", key: "Enum_HlTarget_Delta" },
+    { value: "deltaPct", displayName: "Variance Δ %", key: "Enum_HlTarget_DeltaPct" }
 ];
 
 const totalRowPositionItems: LocEnumMember[] = [
@@ -331,6 +376,11 @@ const scatterPathLabelsItems: LocEnumMember[] = [
     { value: "all", displayName: "All periods", key: "Enum_ScatterPathLabels_All" },
     { value: "off", displayName: "Off", key: "Enum_ScatterPathLabels_Off" }
 ];
+// 1.60 (3b, IBCS sheet 07D): colour of the Δ X arrow and text of the start-to-end deltas
+const scatterPathDeltaXColorItems: LocEnumMember[] = [
+    { value: "ink", displayName: "Neutral (ink)", key: "Enum_PathDeltaX_Ink" },
+    { value: "emph", displayName: "Highlight color", key: "Enum_PathDeltaX_Emph" }
+];
 // 1.57 (backlog B19, IBCS sheets 10E/10G): how the bubble share role reads, as a part in
 // the unit of the bubble size (share = part / size) or as a ratio 0..1
 const scatterShareAsItems: LocEnumMember[] = [
@@ -393,7 +443,9 @@ export function localizeEnumItems(lm: powerbi.extensibility.ILocalizationManager
         multiplesBasisItems, sfStockAtItems, axisGroupsItems, timeAggregationItems, stackShapeItems, areaValueLabelsItems,
         linePeriodColumnsItems, lineGapMarkersItems, lineMarkerShapeItems, lineIndexItems, lineSeriesColorItems,
         lineSeriesLabelsItems, stackThicknessItems, scatterPathItems, scatterPathLabelsItems, scatterShareAsItems,
-        roundedZeroItems, pinHeadColorItems];
+        roundedZeroItems, pinHeadColorItems, highlightTargetItems, scatterPathDeltaXColorItems,
+        multiplesSharedAxesItems, scatterTotalLayerItems, multiplesOrderItems, multiplesRestAggItems, varianceTagAtItems,
+        stackHighlightMarksItems, restRowSortItems, restItalicItems];
     for (const items of lists) {
         for (const it of items) {
             const loc = lm.getDisplayName(it.key);
@@ -405,11 +457,23 @@ export function localizeEnumItems(lm: powerbi.extensibility.ILocalizationManager
 export class IbcsTitleCardSettings extends FormattingSettingsCard {
     show = new formattingSettings.ToggleSwitch({
         name: "show",
-        displayName: "Show IBCS title",
+        displayName: "Show title",
         displayNameKey: "Title_Show",
-        description: "Standardisierter IBCS-Titel: KPI · Einheit · Zeitraum: Szenarien.",
+        description: "Standardisierter Titel angelehnt an IBCS: KPI · Einheit · Zeitraum: Szenarien.",
         descriptionKey: "Desc_Title_Show",
         value: true
+    });
+
+    // 1.60 (K4): the IBCS "who" line above the KPI line, same name and role as the P&L
+    // visual's titleBlock.unitLine; empty = no line (the title block stays as it was)
+    unitLine = new formattingSettings.TextInput({
+        name: "unitLine",
+        displayName: "Reporting unit (line above)",
+        displayNameKey: "Title_UnitLine",
+        description: "Zeile über dem KPI-Namen: wer berichtet, z. B. Unternehmen, Segment oder Konsolidierungskreis. Leer = keine Zeile.",
+        descriptionKey: "Desc_Title_UnitLine",
+        placeholder: "z. B. Contoso Konzern · konsolidiert",
+        value: ""
     });
 
     kpi = new formattingSettings.TextInput({
@@ -432,7 +496,7 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
         name: "message",
         displayName: "Message line",
         displayNameKey: "Title_Message",
-        placeholder: "Kernbotschaft der Grafik (IBCS: SAY)",
+        placeholder: "Kernbotschaft der Grafik",
         value: ""
     });
 
@@ -465,15 +529,15 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
     });
 
     name: string = "ibcsTitle";
-    displayName: string = "IBCS title";
+    displayName: string = "ChartKitchen title";
     displayNameKey: string = "Card_IbcsTitle";
-    slices: Array<FormattingSettingsSlice> = [this.show, this.kpi, this.period, this.message, this.autoMessage, this.footer, this.filterFooter];
+    slices: Array<FormattingSettingsSlice> = [this.show, this.unitLine, this.kpi, this.period, this.message, this.autoMessage, this.footer, this.filterFooter];
 }
 
 export class ChartCardSettings extends formattingSettings.CompositeCard {
     template = new formattingSettings.ItemDropdown({
         name: "template",
-        displayName: "IBCS chart template",
+        displayName: "Chart template",
         displayNameKey: "Chart_Template",
         description: "Startpunkt nach den IBCS-Chart-Templates: setzt Chart-Typ, Vergleichsbasis, Abweichungs-Panels und die passenden Schalter in einem Schritt — danach ist jede Einstellung frei änderbar. C01/C02 stapeln über das Feld „Stack-Serie\", C10 braucht zusätzlich das Feld „Blasengröße\", C13 behält den Chart-Typ und braucht das Feld „Small Multiples\". C14 bis C16 sind Balkentabellen gegen Plan (sortiert nach ΔPL, ΔPL % bzw. AC), C17 die waagerechte Kategorie-Brücke, C18 der Abweichungs-Scatter (X = ΔPY %, Y = ΔPL % als Measures), C19 Säulen gegen Plan mit Jahressäule, C20 Bestand und Fluss über die Zeit (Zu- und Abflüsse als Säulen, Bestand als Linie, Felder „Stack-Serie“ und „Waterfall-Typ“ mit stock, inflow, outflow), C07 die gestapelte Fläche über die Zeit mit Summenlinie (Feld „Stack-Serie“), C21 die kumulierte Linie YTD gegen Plan mit gleitender Jahressumme (R12), Monatssäulen und Abstandsmarkern (07C), C22 Serienlinien je Mitglied des Felds „Stack-Serie“, indexiert auf 100 (07A), C25 das Marimekko: 100-%-Balken mit Zeilendicke nach Zeilensumme, Summen- und Anteilsspalte (02F, Feld „Stack-Serie“), C23 der Scatter-Zeitpfad je Einheit des Felds „Stack-Serie“ über die Perioden der Kategorie (07D, 07E, Feld „X-Achse (Scatter)“), C24 die Blasen mit Anteil als Kreissegment und Gesamtblase (10E, 10G, Felder „Blasengröße“ und „Blasenanteil“). Nicht enthalten: C11. Aus = keine Vorlage.",
         descriptionKey: "Desc_Chart_Template",
@@ -589,6 +653,17 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         value: ""
     });
 
+    // 1.60 (3c, IBCS sheets 03A/03B): comment at the year Δ without the in-chart editor
+    yearComment = new formattingSettings.TextInput({
+        name: "yearComment",
+        displayName: "Year column comment",
+        displayNameKey: "Chart_YearComment",
+        description: "Kommentar zur Jahressäule: nummerierter Marker am Jahres-Δ (Nummer nach den Monaten) und Fußnote im Kommentar-Panel. Gilt für jede Jahressäule; ein im Kommentarmodus an der Jahressäule erfasster Text kommt dazu. Leer = kein Kommentar.",
+        descriptionKey: "Desc_Chart_YearComment",
+        placeholder: "",
+        value: ""
+    });
+
     topN = new formattingSettings.NumUpDown({
         name: "topN",
         displayName: "Top N (structure modes)",
@@ -670,7 +745,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "highlight",
         displayName: "Highlight categories",
         displayNameKey: "Chart_Highlight",
-        description: "Kommagetrennte Kategorie-Namen, die hervorgehoben werden (IBCS EMPHASIZE), z. B. der aktuelle Monat. Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „emphasize“ — Feld und Liste ergänzen sich.",
+        description: "Kommagetrennte Kategorie-Namen, die hervorgehoben werden (angelehnt an IBCS EMPHASIZE), z. B. der aktuelle Monat. Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „emphasize“; Feld und Liste ergänzen sich. Mit Stil Ellipse auch Adressen: „Dez@Software“ (ein Stapelsegment), „Nord|Jan“ (nur in der Kachel Nord), „Σ“ (Jahressäule, Σ-Zeile, Netto der Brücke), „Strahl:0,70“ (Quotenstrahl im Scatter). Ein gleichnamiger Kategoriename geht immer vor.",
         descriptionKey: "Desc_Chart_Highlight",
         placeholder: "z. B. Jul, Aug",
         value: ""
@@ -695,6 +770,17 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         descriptionKey: "Desc_Chart_HighlightStyle",
         items: highlightStyleItems,
         value: highlightStyleItems[0]
+    });
+
+    // 1.59: the number the ellipse rings (only shown with highlightStyle = ellipse)
+    highlightTarget = new formattingSettings.ItemDropdown({
+        name: "highlightTarget",
+        displayName: "Ellipse around",
+        displayNameKey: "Chart_HighlightTarget",
+        description: "Nur mit Stil Ellipse: welche Zahl der hervorgehobenen Kategorie umkreist wird. „Alle Zahlen“ (Standard) wie bisher; „Wert“ nur den Wert (Tabelle AC, Säule und Balken das Wertlabel, Stapel die Stapelsumme, Linie den Punktwert, Bestand und Fluss die Bestandszahl); „Abweichung Δ“ nur die absolute Abweichung (Tabellenspalte Δ, Δ-Panel, Abstandsmarker der kumulierten Linie, Δ Y am Pfad des Scatter); „Abweichung Δ %“ nur die relative Abweichung (Tabellenspalte Δ %, Pin, Differenzmarker). Gibt es das Ziel im Diagramm nicht, entfällt die Ellipse.",
+        descriptionKey: "Desc_Chart_HighlightTarget",
+        items: highlightTargetItems,
+        value: highlightTargetItems[0]
     });
 
     compareClick = new formattingSettings.ToggleSwitch({
@@ -780,7 +866,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "pyTriangle",
         displayName: "PY as triangle (AC + PY + PL)",
         displayNameKey: "Chart_PyTriangle",
-        description: "IBCS-Notation bei drei Szenarien: Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (\u25b6) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule — weniger überladen. Aus = PY wieder als graue Säule.",
+        description: "Notation bei drei Szenarien (angelehnt an IBCS): Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (\u25b6) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule, das ist weniger überladen. Aus = PY wieder als graue Säule.",
         descriptionKey: "Desc_Chart_PyTriangle",
         value: true
     });
@@ -870,7 +956,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "multiplesTotal",
         displayName: "Total tile (Σ)",
         displayNameKey: "Chart_MultiplesTotal",
-        description: "Stellt eine „Σ Gesamt\"-Kachel voran — Summe über alle Gruppen, auf derselben Skala (IBCS).",
+        description: "Stellt eine „Σ Gesamt\"-Kachel voran: Summe über alle Gruppen, auf derselben Skala (angelehnt an IBCS).",
         descriptionKey: "Desc_Chart_MultiplesTotal",
         value: false
     });
@@ -906,7 +992,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "multiplesHero",
         displayName: "First tile large",
         displayNameKey: "Chart_MultiplesHero",
-        description: "Gibt der ersten Kachel (z. B. „Σ Gesamt\" oder der größten Gruppe) mehr Platz — alle Kacheln behalten dieselbe Skala (IBCS CT 13). Mit einem gefundenen Namen unter „Große Kachel (Gruppenname)“ ist diese Kachel groß, der Schalter wirkt dann nicht.",
+        description: "Gibt der ersten Kachel (z. B. „Σ Gesamt\" oder der größten Gruppe) mehr Platz; alle Kacheln behalten dieselbe Skala (nach IBCS CT 13). Mit einem gefundenen Namen unter „Große Kachel (Gruppenname)“ ist diese Kachel groß, der Schalter wirkt dann nicht.",
         descriptionKey: "Desc_Chart_MultiplesHero",
         value: false
     });
@@ -926,7 +1012,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "multiplesSameScale",
         displayName: "Bridges: same scale for all tiles",
         displayNameKey: "Chart_MultiplesSameScale",
-        description: "Skaliert auch die Brücken-Modi (Integrierte Brücke, Kategorie-Brücke) über alle Kacheln identisch (IBCS). Standard: aus — jede Brücken-Kachel skaliert für sich. Säulen, Balken und Wasserfall teilen sich die Skala immer.",
+        description: "Skaliert auch die Brücken-Modi (Integrierte Brücke, Kategorie-Brücke) über alle Kacheln identisch (angelehnt an IBCS). Standard: aus, jede Brücken-Kachel skaliert für sich. Säulen, Balken und Wasserfall teilen sich die Skala immer.",
         descriptionKey: "Desc_Chart_MultiplesSameScale",
         value: false
     });
@@ -941,6 +1027,50 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         descriptionKey: "Desc_Chart_MultiplesAgg",
         items: multiplesAggItems,
         value: multiplesAggItems[0]
+    });
+
+    // 1.60 (1d, IBCS sheet 13A): rest tile aggregated on its own
+    multiplesRestAgg = new formattingSettings.ItemDropdown({
+        name: "multiplesRestAgg",
+        displayName: "Rest tile",
+        displayNameKey: "Chart_MultiplesRestAgg",
+        description: "Was die Rest-Kachel (Top N) zeigt: wie die Bezugskachel (Standard, Einstellung darüber), die Summe oder den Durchschnitt der übrigen Gruppen. So zeigt etwa die Ø-Kachel den Durchschnitt und die Rest-Kachel die Summe.",
+        descriptionKey: "Desc_Chart_MultiplesRestAgg",
+        items: multiplesRestAggItems,
+        value: multiplesRestAggItems[0]
+    });
+
+    // 1.60 (1c, IBCS sheet 13B): Top N tiles in data order (the large tile keeps its place)
+    multiplesOrder = new formattingSettings.ItemDropdown({
+        name: "multiplesOrder",
+        displayName: "Order of the Top N tiles",
+        displayNameKey: "Chart_MultiplesOrder",
+        description: "Reihenfolge der Kacheln bei Top N: nach Größe (Standard) oder wie in den Daten geliefert (Sortierung im Modell). Mit „wie in den Daten“ bleibt eine große Kachel an ihrer Stelle. Die Rest-Kachel steht immer hinter den Top N.",
+        descriptionKey: "Desc_Chart_MultiplesOrder",
+        items: multiplesOrderItems,
+        value: multiplesOrderItems[0]
+    });
+
+    // 1.60 (1a, IBCS sheets 10F/10G): scatter tiles share their axes per row and column
+    multiplesSharedAxes = new formattingSettings.ItemDropdown({
+        name: "multiplesSharedAxes",
+        displayName: "Axes of the tiles",
+        displayNameKey: "Chart_MultiplesSharedAxes",
+        description: "Nur Scatter mit Small Multiples: je Kachel eigene Achsenbeschriftung (Standard) oder gemeinsam je Zeile und Spalte. Gemeinsam: Y-Werte nur in der ersten Spalte, X-Werte nur in der untersten Kachel jeder Spalte, die Achsentitel einmal (Y oben links, X unten rechts). Alle Kacheln behalten dieselbe Plotgröße und denselben Maßstab.",
+        descriptionKey: "Desc_Chart_MultiplesSharedAxes",
+        items: multiplesSharedAxesItems,
+        value: multiplesSharedAxesItems[0]
+    });
+
+    // 1.60 (1e, IBCS sheets 13C/13D): the Δ tag at the zero line instead of the panel title
+    varianceTagAt = new formattingSettings.ItemDropdown({
+        name: "varianceTagAt",
+        displayName: "Variance tag",
+        displayNameKey: "Chart_VarianceTagAt",
+        description: "Säulen: wo die Kennung der Abweichungs-Panels steht (z. B. „ΔPL“, „ΔØ“): als Paneltitel oben links (Standard) oder rechts an der Nulllinie des Panels. Dafür bleibt rechts ein schmaler Rand frei, in allen Kacheln gleich.",
+        descriptionKey: "Desc_Chart_VarianceTagAt",
+        items: varianceTagAtItems,
+        value: varianceTagAtItems[0]
     });
 
     multiplesTotalPos = new formattingSettings.ItemDropdown({
@@ -1007,8 +1137,9 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "chartMultiples",
         displayName: "Small Multiples",
         displayNameKey: "Group_Multiples",
-        slices: [this.multiplesTotal, this.multiplesTopN, this.multiplesColumns, this.multiplesHero, this.multiplesHeroTile,
-            this.multiplesSameScale, this.multiplesAgg, this.multiplesTotalPos,
+        slices: [this.multiplesTotal, this.multiplesTopN, this.multiplesOrder, this.multiplesColumns, this.multiplesSharedAxes,
+            this.multiplesHero, this.multiplesHeroTile,
+            this.multiplesSameScale, this.multiplesAgg, this.multiplesRestAgg, this.multiplesTotalPos,
             this.multiplesTotalShade, this.multiplesTotalLabel, this.multiplesRestLabel,
             this.multiplesBasis, this.varianceOnly]
     });
@@ -1146,7 +1277,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "totalRowPosition",
         displayName: "Total (Σ) row position",
         displayNameKey: "Table_TotalRowPos",
-        description: "Wo die Σ-Gesamtzeile steht: „Unten“ (Standard, deutsche GuV-Lesart) unter allen Zeilen, „Oben“ direkt unter dem Kopf (IBCS). Bleibt beim Scrollen fixiert.",
+        description: "Wo die Σ-Gesamtzeile steht: „Unten“ (Standard, deutsche GuV-Lesart) unter allen Zeilen, „Oben“ direkt unter dem Kopf (angelehnt an IBCS). Bleibt beim Scrollen fixiert.",
         descriptionKey: "Desc_Table_TotalRowPos",
         items: totalRowPositionItems,
         value: totalRowPositionItems[0]
@@ -1303,7 +1434,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         name: "cardSameScale",
         displayName: "Same scale for all cards",
         displayNameKey: "Cards_SameScale",
-        description: "Alle Mini-Brücken teilen einen Maßstab: gleiche Beträge ergeben gleich hohe Balken (IBCS: identische Skalen). Für Karten derselben Kennzahl je Kategorie (z. B. Umsatz je Kanal). Aus: jede Karte skaliert für sich, nötig bei Karten mit verschiedenen Einheiten.",
+        description: "Alle Mini-Brücken teilen einen Maßstab: gleiche Beträge ergeben gleich hohe Balken (angelehnt an IBCS: identische Skalen). Für Karten derselben Kennzahl je Kategorie (z. B. Umsatz je Kanal). Aus: jede Karte skaliert für sich, nötig bei Karten mit verschiedenen Einheiten.",
         descriptionKey: "Desc_Cards_SameScale",
         value: false
     });
@@ -1616,6 +1747,16 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         value: false
     });
 
+    scatterPathDeltaXColor = new formattingSettings.ItemDropdown({
+        name: "scatterPathDeltaXColor",
+        displayName: "Color of Δ X",
+        displayNameKey: "Chart_ScatterPathDeltaXColor",
+        description: "Zeitpfad mit Start-Ende-Abweichungen: Farbe von Pfeil und Zahl Δ X unter der X-Achse. Neutral in Tinte (Standard) oder in der Hervorhebungsfarbe des Scatters, wie im IBCS-Blatt 07D. Im Hochkontrast immer Tinte.",
+        descriptionKey: "Desc_Chart_ScatterPathDeltaXColor",
+        items: scatterPathDeltaXColorItems,
+        value: scatterPathDeltaXColorItems[0]
+    });
+
     // 1.57 (backlog B19, IBCS-Blätter 10E/10G): Blasen mit Kreissegment (Rolle
     // bubbleShare) und Gesamtblase je Kachel. Alles im Standard ohne Wirkung.
     scatterShareAs = new formattingSettings.ItemDropdown({
@@ -1635,6 +1776,17 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         description: "Nur mit gebundener Blasengröße: eine Gesamtblase je Kachel bzw. je Diagramm, Fläche = Summe der Blasen, Lage = größengewichtetes Mittel von X und Y, Kreissegment = Summe der Anteile (Feld „Blasenanteil“). Erst ab zwei Blasen in der Kachel. Kreis und Segment liegen hinter allen Blasen, Summe und Teil darüber; sie ist nicht auswählbar und rechnet immer über alle sichtbaren Blasen, auch bei Auswahl. Der Radius der Einzelblasen bleibt, die Gesamtblase wächst darüber hinaus (höchstens 40 % der kürzeren Plotkante). Nicht im Play-Modus und nicht auf dem Zeitpfad. Wie in den IBCS-Blättern 10E und 10G. Standard aus.",
         descriptionKey: "Desc_Chart_ScatterTotalBubble",
         value: false
+    });
+
+    // 1.60 (1b, IBCS sheet 10E): the total bubble in front of the bubbles, translucent
+    scatterTotalLayer = new formattingSettings.ItemDropdown({
+        name: "scatterTotalLayer",
+        displayName: "Total bubble layer",
+        displayNameKey: "Chart_ScatterTotalLayer",
+        description: "Gesamtblase hinter den Blasen (Standard) oder halbtransparent davor, wie im IBCS-Blatt 10E. Davor nimmt nur ihr Umriss Klicks und Tooltips an, die Blasen darunter bleiben bedienbar.",
+        descriptionKey: "Desc_Chart_ScatterTotalLayer",
+        items: scatterTotalLayerItems,
+        value: scatterTotalLayerItems[0]
     });
 
     scatterTotalColor = new formattingSettings.ColorPicker({
@@ -1678,13 +1830,13 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
             this.scatterArrows, this.scatterTrend, this.scatterTrendR2,
             this.scatterTypeTitle, this.scatterScenarioTag,
             this.scatterSizeLegend, this.scatterValueLabels, this.scatterMaxRadius,
-            this.scatterBubbleOpacity, this.scatterShareAs, this.scatterTotalBubble, this.scatterTotalColor,
+            this.scatterBubbleOpacity, this.scatterShareAs, this.scatterTotalBubble, this.scatterTotalLayer, this.scatterTotalColor,
             this.scatterEmphFill, this.scatterEmphColor, this.scatterEmphLabel,
             this.scatterGroupColor1, this.scatterGroupColor2, this.scatterGroupColor3,
             this.scatterGroupColor4, this.scatterGroupColor5, this.scatterGroupColor6,
             this.scatterQuadLabelTR, this.scatterQuadLabelTL,
             this.scatterQuadLabelBL, this.scatterQuadLabelBR, this.scatterPath, this.scatterPathLabels,
-            this.scatterPathArrow, this.scatterPathDelta, this.scatterPlay]
+            this.scatterPathArrow, this.scatterPathDelta, this.scatterPathDeltaXColor, this.scatterPlay]
     });
 
     // UX-5 (AUDIT-2026-10-UX §1.5): die Mega-Gruppen „Layout"/„Analyse" aufgabenorientiert
@@ -1713,8 +1865,8 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         displayName: "Data & time",
         displayNameKey: "Group_DataTime",
         slices: [this.cumulative, this.cumulativeKind, this.fiscalStart, this.timeAggregation, this.acFcSplit,
-            this.topN, this.showTotal, this.yearColumn, this.yearColumnLabel, this.hideBlankCat, this.movingAverage,
-            this.highlight, this.highlightStyle, this.diffMarkers, this.groupEvery]
+            this.topN, this.showTotal, this.yearColumn, this.yearColumnLabel, this.yearComment, this.hideBlankCat, this.movingAverage,
+            this.highlight, this.highlightStyle, this.highlightTarget, this.diffMarkers, this.groupEvery]
     });
 
     // End-User-Bedienung im Bericht als EINE Familie (In-Chart-Buttons, YTD-Chip,
@@ -1823,6 +1975,28 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         value: false
     });
 
+    // 1.60 (2a, IBCS sheets 02B to 02E): arrow and row share of highlighted rows without blocks
+    stackHighlightMarks = new formattingSettings.ItemDropdown({
+        name: "stackHighlightMarks",
+        displayName: "Marks of highlighted rows",
+        displayNameKey: "Chart_StackHighlightMarks",
+        description: "Gestapelte Balken: was an hervorgehobenen Zeilen steht. Automatisch (Standard, wie bisher): Pfeil auf das Balkenende nur mit Blöcken und Stil Ellipse, Anteil nur mit Blockanteil. Pfeil: Pfeil auf das Balkenende, auch ohne Blöcke. Pfeil und Anteil: zusätzlich der Anteil der Zeile an der Gesamtsumme in einer Ellipse. Keine: weder Pfeil noch Anteil. Eine Segment-Adresse (Kategorie@Serie) setzt den Pfeil an das Ende des Segments.",
+        descriptionKey: "Desc_Chart_StackHighlightMarks",
+        items: stackHighlightMarksItems,
+        value: stackHighlightMarksItems[0]
+    });
+
+    // 1.60 (2c): named rest rows ("Others") on their rank instead of last (Top-N rest stays last)
+    restRowSort = new formattingSettings.ItemDropdown({
+        name: "restRowSort",
+        displayName: "Rest rows when sorted",
+        displayNameKey: "Chart_RestRowSort",
+        description: "Sortierte Stapel: benannte Rest-Zeilen („Sonstige“, „Rest of …“) am Ende (Standard, wie bisher) oder auf ihrem Rang wie jede andere Zeile. Die aus Top N gebildete Rest-Zeile bleibt immer unten.",
+        descriptionKey: "Desc_Chart_RestRowSort",
+        items: restRowSortItems,
+        value: restRowSortItems[0]
+    });
+
     stackLegendPos = new formattingSettings.ItemDropdown({
         name: "stackLegendPos",
         displayName: "Series names (columns)",
@@ -1890,7 +2064,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         slices: [this.pinStyle, this.pinHeadColor, this.deltaIcons, this.driverNote, this.stackShape, this.areaTotalLine, this.areaValueLabels,
             this.stackLegendDirect, this.stackLegendPos,
             this.stackNormalize, this.stackThickness, this.stackShareColumn, this.stackTotalRow, this.stackTotalLabel, this.stackShareBracket,
-            this.stackBlocks, this.stackBlockShare, this.scenarioLabels, this.panelTypeTitles,
+            this.stackBlocks, this.stackBlockShare, this.stackHighlightMarks, this.restRowSort, this.scenarioLabels, this.panelTypeTitles, this.varianceTagAt,
             this.exportExpandAll]
     });
 
@@ -2193,7 +2367,7 @@ export class ColorsCardSettings extends FormattingSettingsCard {
     });
 
     name: string = "colors";
-    displayName: string = "IBCS colors";
+    displayName: string = "Colors";
     displayNameKey: string = "Card_Colors";
     slices: Array<FormattingSettingsSlice> = [
         this.appearance,
@@ -2251,6 +2425,18 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         }
     });
 
+    // 1.60 (certification B2, variant C): labels take the decimals of the measure format, like
+    // tooltips and the standard visuals. The default lives only here (the stable channel may
+    // overlay it via cert-overrides › settingsDefaults); visual.ts reads it without a fallback
+    decimalsFromFormat = new formattingSettings.ToggleSwitch({
+        name: "decimalsFromFormat",
+        displayName: "Decimals as in the format",
+        displayNameKey: "Labels_DecimalsFromFormat",
+        description: "An = die Beschriftungen zeigen die Nachkommastellen aus dem Formatstring des Measures, wie Tooltips und die Standard-Visuals: 0 sind feste Stellen, # wahlweise (#,0.## zeigt 12,5 und 12), ohne die Regel „höchstens 3 Ziffern“, Abweichungen mit denselben Stellen. Gilt nur, solange das Visual nicht selbst in Tsd. oder Mio. skaliert; Prozent, Promille, Exponent und Formate ohne Ziffernplatzhalter bleiben bei der Regel des Visuals. Dort gilt weiter Dezimalstellen; ausgeblendet wird es nur bei Anzeigeeinheit „Keine“ und einem Format mit Stellen. Formate mit skalierenden Kommas (#,##0.0,) nehmen ihre Stellen immer aus dem Format.",
+        descriptionKey: "Desc_Labels_DecimalsFromFormat",
+        value: false
+    });
+
     decimals = new formattingSettings.NumUpDown({
         name: "decimals",
         displayName: "Decimals",
@@ -2285,7 +2471,7 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         name: "unitSuffix",
         displayName: "Unit on every label",
         displayNameKey: "Labels_UnitSuffix",
-        description: "An = jede Beschriftung trägt Größenordnung und Einheit („18,5M“). Aus = nur die Zahl („18,5“), die Einheit steht einmal im Titel („Nettoumsatz in Mio. EUR“), so wie es IBCS empfiehlt.",
+        description: "An = jede Beschriftung trägt Größenordnung und Einheit („18,5M“). Aus = nur die Zahl („18,5“), die Einheit steht einmal im Titel („Nettoumsatz in Mio. EUR“), angelehnt an IBCS.",
         descriptionKey: "Desc_Labels_UnitSuffix",
         value: true
     });
@@ -2318,6 +2504,17 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         descriptionKey: "Desc_Labels_RoundedZero",
         items: roundedZeroItems,
         value: roundedZeroItems[0]
+    });
+
+    // 1.60 (2d, notation correction): the numbers of rest rows italic like their name
+    restItalic = new formattingSettings.ItemDropdown({
+        name: "restItalic",
+        displayName: "Rest rows italic",
+        displayNameKey: "Labels_RestItalic",
+        description: "Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Anteil, Summen-Panel); nur Name: wie bis 1.59.",
+        descriptionKey: "Desc_Labels_RestItalic",
+        items: restItalicItems,
+        value: restItalicItems[0]
     });
 
     // Hausbegriffe: die IBCS-Szenariokürzel in Titeln, Spaltenköpfen und
@@ -2370,10 +2567,11 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         this.labelDensity,
         this.fontPreset,
         this.fontScale,
-        this.decimals,
+        this.decimalsFromFormat, this.decimals,
         this.displayUnits,
         this.financeFormat,
         this.roundedZero,
+        this.restItalic,
         this.sumSafeRounding,
         this.unitSuffix,
         this.labelAc,
@@ -2389,10 +2587,21 @@ export class EmptyStateCardSettings extends FormattingSettingsCard {
         name: "mode",
         displayName: "Empty state in edit mode",
         displayNameKey: "Empty_Mode",
-        description: "Was der Bericht-Autor im Bearbeitungsmodus sieht, solange keine Daten dargestellt werden: der Start-Hub (Standard: Checkliste „Loslegen“, Feature-Tour, IBCS-Vorlagen nach Zweck, Demo-Galerie, Feld-Intro mit allen Rollen; unten HD · Full HD · UHD und die Doku), nur die Demo-Galerie zur Chart-Typ-Wahl (Verhalten bis 1.49), das Feld-Intro (welches Feld wohin, ✓ an bereits gebundenen Feldern) oder die eigene Nachricht aus Titel/Text unten. Leser und Exporte sehen weiterhin Galerie bzw. eigene Nachricht wie bisher.",
+        description: "Was der Bericht-Autor im Bearbeitungsmodus sieht, solange keine Daten dargestellt werden: der Start-Hub (Standard: Checkliste „Loslegen“, Feature-Tour, Chart-Vorlagen nach Zweck, Demo-Galerie, Feld-Intro mit allen Rollen; unten HD · Full HD · UHD und die Doku), nur die Demo-Galerie zur Chart-Typ-Wahl (Verhalten bis 1.49), das Feld-Intro (welches Feld wohin, ✓ an bereits gebundenen Feldern) oder die eigene Nachricht aus Titel/Text unten. Leser und Exporte sehen weiterhin Galerie bzw. eigene Nachricht wie bisher.",
         descriptionKey: "Desc_Empty_Mode",
         items: emptyModeItems,
         value: emptyModeItems[0]
+    });
+
+    // 1.60: the docs pill in the hub bar (host.launchUrl). The default lives only here:
+    // the stable channel's sync script sets it to false (cert-overrides › settingsDefaults)
+    showDocsButton = new formattingSettings.ToggleSwitch({
+        name: "showDocsButton",
+        displayName: "Docs button in the start hub",
+        displayNameKey: "Empty_ShowDocs",
+        description: "Zeigt in der Leiste des Start-Hubs (auch über „☰ Start“) den Knopf „📖 Doku öffnen“, der die ChartKitchen-Dokumentation im Browser öffnet. Aus = kein Knopf, das Visual öffnet keine Webseite. Leser sehen den Hub ohnehin nicht.",
+        descriptionKey: "Desc_Empty_ShowDocs",
+        value: true
     });
 
     title = new formattingSettings.TextInput({
@@ -2418,7 +2627,7 @@ export class EmptyStateCardSettings extends FormattingSettingsCard {
     name: string = "emptyState";
     displayName: string = "Leer-Zustand";
     displayNameKey: string = "Card_EmptyState";
-    slices: Array<FormattingSettingsSlice> = [this.mode, this.title, this.body];
+    slices: Array<FormattingSettingsSlice> = [this.mode, this.showDocsButton, this.title, this.body];
 }
 
 export class CommentsCardSettings extends FormattingSettingsCard {
@@ -2464,11 +2673,25 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         name: "fixedMax",
         displayName: "Scale minimum-maximum",
         displayNameKey: "Scale_FixedMax",
-        description: "Skaliert das Basis-Chart mindestens bis zu diesem Wert — für identische Skalen über mehrere Visuals (IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin.",
+        description: "Skaliert das Basis-Chart mindestens bis zu diesem Wert, für identische Skalen über mehrere Visuals (angelehnt an IBCS). 0 = automatisch. Größere Datenwerte erweitern die Skala weiterhin.",
         descriptionKey: "Desc_Scale_FixedMax",
         value: 0,
         options: {
             minValue: { type: 0 /* ValidatorType.Min */, value: 0 }
+        }
+    });
+
+    // 1.60 (K2): counterpart of fixedMax for negative values (a maximum of the axis
+    // minimum); 0 = automatic, positive values have no effect (zero-based axes)
+    fixedMin = new formattingSettings.NumUpDown({
+        name: "fixedMin",
+        displayName: "Scale maximum minimum",
+        displayNameKey: "Scale_FixedMin",
+        description: "Skaliert das Basis-Chart nach unten mindestens bis zu diesem negativen Wert, als Gegenstück zum Mindest-Maximum für gleiche Skalen mit negativen Werten. 0 = automatisch. Kleinere Datenwerte erweitern die Skala weiterhin.",
+        descriptionKey: "Desc_Scale_FixedMin",
+        value: 0,
+        options: {
+            maxValue: { type: 1 /* ValidatorType.Max */, value: 0 }
         }
     });
 
@@ -2610,7 +2833,7 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         name: "wfAxisBreak",
         displayName: "Axis break (waterfall)",
         displayNameKey: "Scale_WfAxisBreak",
-        description: "IBCS-Achsenschnitt (UN 5.3) für Wasserfälle mit großem Sockel: Anker und Zwischensummen werden mit ⫽ gekürzt, die Abweichungen darüber werden lesbar. Aus = immer nullbasiert, kein Chip. Auto = nullbasiert, der Leser schneidet per „⫽ Achse\"-Chip (hervorgehoben, wenn die Abweichungen klein gegenüber dem Sockel sind). An = geschnitten, der Chip schaltet zurück. Geschnitten wird nur, wenn alle Anker und Abweichungen oberhalb des Schnitts liegen — sonst bleibt die Achse nullbasiert.",
+        description: "Achsenschnitt (angelehnt an IBCS UN 5.3) für Wasserfälle mit großem Sockel: Anker und Zwischensummen werden mit ⫽ gekürzt, die Abweichungen darüber werden lesbar. Aus = immer nullbasiert, kein Chip. Auto = nullbasiert, der Leser schneidet per „⫽ Achse\"-Chip (hervorgehoben, wenn die Abweichungen klein gegenüber dem Sockel sind). An = geschnitten, der Chip schaltet zurück. Geschnitten wird nur, wenn alle Anker und Abweichungen oberhalb des Schnitts liegen, sonst bleibt die Achse nullbasiert.",
         descriptionKey: "Desc_Scale_WfAxisBreak",
         items: wfAxisBreakItems,
         value: wfAxisBreakItems[0]
@@ -2632,7 +2855,7 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         name: "scaleSync",
         displayName: "Scale sync",
         displayNameKey: "Group_ScaleSync",
-        slices: [this.fixedMax, this.fixedVarMax, this.capOverflow]
+        slices: [this.fixedMax, this.fixedMin, this.fixedVarMax, this.capOverflow]
     });
 
     // Scatter v3: eigene Gruppe „Scatter-Achsen" (Min/Max-Fixierung + Log), nur im
