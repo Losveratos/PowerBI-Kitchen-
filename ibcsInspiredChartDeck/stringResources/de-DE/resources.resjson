@@ -1117,5 +1117,15 @@
   "Msg_Below": "{0} liegt {1} ({2}) unter {3}{4}.",
   "Msg_Equal": "{0} liegt auf Höhe von {3}{4}.",
   "Msg_Drivers": "; stärkster Treiber {0} ({1}), schwächster {2} ({3})",
-  "Msg_Value": "Der Wert"
+  "Msg_Value": "Der Wert",
+  "Enum_RatioNarrow_Off": "Aus",
+  "Enum_RatioNarrow_Auto": "Automatisch (Format mit %)",
+  "Enum_RatioNarrow_On": "Immer",
+  "Chart_RatioNarrow": "Verhältniszahlen schmal",
+  "Desc_Chart_RatioNarrow": "Verhältniszahlen (Quoten, Margen, Anteile) zeichnet die IBCS-angelehnte Notation halb so breit wie absolute Werte: Säulen und Balken nehmen dann 1/3 statt 2/3 der Kategorie. Aus (Standard), Automatisch (Formatstring der Measure mit % oder ‰) oder Immer.",
+  "Chart_CagrArrow": "Trendpfeil mit CAGR",
+  "Desc_Chart_CagrArrow": "Säulen und Linie über die Zeit: Pfeil vom ersten zum letzten positiven Wert mit der durchschnittlichen Wachstumsrate je Periode („CAGR +4,3 %“). Für Jahresreihen gedacht; bei Monaten ist es die Rate je Monat. Standard aus.",
+  "Chart_AvgMarker": "Durchschnitt markieren (⌀)",
+  "Desc_Chart_AvgMarker": "Zeichnet den Durchschnitt der Werte als Referenzlinie mit „⌀ Wert“ (Rest-Zeilen zählen nicht mit), solange keine eigene Referenzlinie gesetzt ist. Standard aus.",
+  "Label_Cagr": "CAGR"
 }

@@ -13839,5 +13839,39 @@ setTimeout(() => {
 }
 // ---- CK161-P2-END
 </script>
+<script>
+// ---- CK161-P69 · Welle 5 Punkt 6 (narrow ratio elements) and Punkt 9 (CAGR arrow, ⌀ marker)
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const acRects = id => q(id, "svg rect").filter(r => (r.getAttribute("fill") || "").toUpperCase() === "#404040");
+  const w0 = id => Math.max(...acRects(id).map(r => +r.getAttribute("width")));
+  const yrs = ["2021", "2022", "2023", "2024", "2025", "2026"];
+  addStage("c1340", "CK161 · P6 · Quote mit Format 0,0 % und ratioNarrow = auto: halbe Säulenbreite", 700, 300);
+  addStage("c1340d", "CK161 · P6 · dieselbe Quote im Standard (aus): volle Breite", 700, 300);
+  addStage("c1340a", "CK161 · P6 · absolute Werte mit ratioNarrow = auto: volle Breite", 700, 300);
+  addStage("c1341", "CK161 · P9 · Jahresreihe mit CAGR-Pfeil: 100 → 146,9 in 5 Jahren ≈ +8,0 %", 700, 320);
+  addStage("c1342", "CK161 · P9 · Balken mit ⌀-Linie", 600, 320);
+  addStage("c1342r", "CK161 · P9 · eigene Referenzlinie gewinnt gegen ⌀", 600, 320);
+  {
+    const quote = [0.12, 0.15, 0.11, 0.14, 0.13, 0.16];
+    runCap("c1340", dataView(months.slice(0, 6), [col("actual", quote, "0.0%")], { chart: { ratioNarrow: "auto" } }), 700, 300);
+    runCap("c1340d", dataView(months.slice(0, 6), [col("actual", quote, "0.0%")]), 700, 300);
+    runCap("c1340a", dataView(months.slice(0, 6), [col("actual", [12, 15, 11, 14, 13, 16], "#,0")], { chart: { ratioNarrow: "auto" } }), 700, 300);
+    check(Math.abs(w0("c1340") * 2 - w0("c1340d")) < 1 && Math.abs(w0("c1340a") - w0("c1340d")) < 1,
+      `c1340: schmal ${w0("c1340").toFixed(1)} · Standard ${w0("c1340d").toFixed(1)} · absolut ${w0("c1340a").toFixed(1)}`);
+    const v = [100, 108, 116.6, 126, 136.05, 146.93];
+    runCap("c1341", dataView(yrs, [col("actual", v, "#,0.0")], { chart: { cagrArrow: true } }), 700, 320);
+    const cg = q("c1341", '[data-icd="cagr"]')[0];
+    check(!!cg && Math.abs(+cg.getAttribute("data-rate") - 8.0) < 0.05 && /^CAGR \+8,0%$/.test(cg.querySelector("text").textContent),
+      `c1341: ${cg ? cg.getAttribute("data-rate") + " " + cg.querySelector("text").textContent : "fehlt"}`);
+    runCap("c1342", dataView(["A", "B", "C", "D"], [col("actual", [10, 20, 30, 60], "#,0")], { chart: { orientation: "bars", avgMarker: true } }), 600, 320);
+    runCap("c1342r", dataView(["A", "B", "C", "D"], [col("actual", [10, 20, 30, 60], "#,0")], { chart: { orientation: "bars", avgMarker: true }, scale: { refLine: "50", refLineLabel: "Ziel" } }), 600, 320);
+    const tx = id => q(id, "svg text").map(t => t.textContent);
+    check(tx("c1342").includes("⌀ 30") && !tx("c1342r").some(t => /⌀/.test(t)) && tx("c1342r").some(t => /Ziel/.test(t)),
+      `c1342: ${tx("c1342").filter(t => /⌀/.test(t)).join(",")} · ${tx("c1342r").filter(t => /Ziel|⌀/.test(t)).join(",")}`);
+  }
+}
+// ---- CK161-P69-END
+</script>
 </body>
 </html>

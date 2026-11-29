@@ -1486,6 +1486,9 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 
 | Property | Typ | Standard | Werte / Beschreibung |
 | --- | --- | --- | --- |
+| `ratioNarrow` | enum | `off` | `off` · `auto` · `on` — Verhältniszahlen (Quoten, Margen, Anteile) zeichnet die IBCS-angelehnte Notation halb so breit wie absolute Werte: Säulen und Balken nehmen dann 1/3 statt 2/3 der Kategorie … |
+| `cagrArrow` | bool | `false` | Säulen und Linie über die Zeit: Pfeil vom ersten zum letzten positiven Wert mit der durchschnittlichen Wachstumsrate je Periode („CAGR +4,3 %“). Für Jahresreihen gedacht; bei Monaten ist es die Rate je Monat … |
+| `avgMarker` | bool | `false` | Zeichnet den Durchschnitt der Werte als Referenzlinie mit „⌀ Wert“ (Rest-Zeilen zählen nicht mit), solange keine eigene Referenzlinie gesetzt ist. Standard aus. |
 | `pinStyle` | enum | `auto` | `auto` · `round` · `square` — Form des Lollipop-Kopfes der Δ%-Pins. „Automatisch" behält den bisherigen Stil je Modus (Säulen/Balken/Wasserfall rund, Brücken und Tabelle quadratisch); „Rund" oder „Quadratisch" vereinheitlichen alle Modi. |
 | `pinHeadColor` | enum | `scenario` | `scenario` · `variance` — Füllung des Kopfes der Δ%-Pins … |
 | `deltaIcons` | bool | `false` | Stellt den Δ-Werten in Tabelle und KPI-Karten Richtungspfeile voran: ▲ Anstieg, ▼ Rückgang, ● unwesentlich (unter der Materialitätsschwelle) … |
@@ -1686,6 +1689,7 @@ Enum-Labels:
 - `highlightStyle`: `band` = Band hinter der Kategorie; `ellipse` = Ellipse um die Werte
 - `highlightTarget`: `all` = Alle Zahlen der Kategorie; `value` = Wert; `delta` = Abweichung Δ;
   `deltaPct` = Abweichung Δ %
+- `ratioNarrow`: `off` = Aus; `auto` = Automatisch (Format mit %); `on` = Immer
 - `pinStyle`: `auto` = Automatisch (je Modus); `round` = Rund; `square` = Quadratisch
 - `pinHeadColor`: `scenario` = Szenario (AC massiv, FC schraffiert, PL hohl);
   `variance` = Abweichungsfarbe (alle Modi, auch Tabelle und Brücken)

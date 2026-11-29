@@ -1098,6 +1098,10 @@ interface ChartConfig {
     emphAddr: EmphAddr | null;
     /** hard scale maximum: larger base values are capped with a break marker */
     capMax: number | null;
+    /** 1.61 (Punkt 6): ratio measure, elements half as wide (UN 3.1, chart.ratioNarrow) */
+    ratioNarrow: boolean;
+    /** 1.61 (Punkt 9): CAGR trend arrow over a time series (chart.cagrArrow) */
+    cagrArrow: boolean;
     /** 1.61 (Punkt 7): Tukey cap of the Δ % pins / Δ bars (scale.capOutliers), null = none */
     relCap: number | null;
     absCap: number | null;
@@ -3051,6 +3055,9 @@ export class Visual implements IVisual {
         fs.scaleCard.fixedVarMax.visible = fs.chartCard.showAbsoluteVariance.value && orient !== "stockflow" && !seriesLineOn;
         // 1.61 (Punkt 7): the outlier cap works in columns, bars and line
         fs.scaleCard.capOutliers.visible = orient === "columns" || orient === "bars" || orient === "line";
+        // 1.61 (Punkt 6, 9): narrow ratio elements in columns, bars and line; the CAGR arrow over time
+        fs.chartCard.ratioNarrow.visible = fs.scaleCard.capOutliers.visible;
+        fs.chartCard.cagrArrow.visible = orient === "columns" || orient === "line";
         fs.scaleCard.capFactor.visible = fs.scaleCard.capOutliers.visible
             && String((fs.scaleCard.capOutliers.value as powerbi.IEnumMember)?.value ?? "off") !== "off";
         // comments card stays visible without a comment measure — the in-chart
@@ -7990,8 +7997,15 @@ export class Visual implements IVisual {
                 ? this.fixMax() : null,
             relCap: null,
             absCap: null,
+            // 1.61 (Punkt 6): auto = the measure's format string shows a percent (outside literals)
+            ratioNarrow: ((m: string) => m === "on" || (m === "auto"
+                && /[%‰]/.test(String(this.measureFormat ?? "").replace(/"[^"]*"|'[^']*'|\[[^\]]*\]|\\./g, ""))))(
+                String((s.chartCard.ratioNarrow?.value as powerbi.IEnumMember)?.value ?? "off")),
+            cagrArrow: s.chartCard.cagrArrow?.value === true,
             cumulative: cumulativeOn,
-            refLine: this.parseRefLine(),
+            // 1.61 (Punkt 9): chart.avgMarker draws the mean of the values as the reference
+            // line („⌀ 123“) when no own reference line is set
+            refLine: this.parseRefLine() ?? (s.chartCard.avgMarker?.value === true ? this.meanOf(points) : null),
             refLineLabel: (s.scaleCard.refLineLabel.value || "").trim(),
             lineMode,
             lineOpts,
@@ -8140,6 +8154,11 @@ export class Visual implements IVisual {
                 cfg.fmtPrec = pS;
                 cfg.fmt = this.buildFormatter(cfg.fmtUnit, pS);
             }
+        }
+
+        // 1.61 (Punkt 9): the ⌀ label of the mean line, in the label format of the chart
+        if (s.chartCard.avgMarker?.value === true && this.parseRefLine() == null && cfg.refLine != null) {
+            cfg.refLineLabel = `⌀ ${cfg.fmt.format(cfg.refLine)}`;
         }
 
         // hatch patterns for forecast (base chart + good/bad variance colors)
@@ -22346,7 +22365,8 @@ export class Visual implements IVisual {
 
         const bandSpan = bandEnd - bandStart;
         const step = bandSpan / n;
-        const slotW = Math.max(2, step * SLOT_ABS);
+        // 1.61 (Punkt 6, UN 3.1): a ratio measure draws its elements half as wide (1/3 of the category)
+        const slotW = Math.max(2, step * SLOT_ABS * (cfg.ratioNarrow ? 0.5 : 1));
         // with the PY triangle the third column disappears — AC/PL get the full slot back.
         // scenario bars are OFFSET, never stacked on top of each other (table look):
         // PY at the back, the PL outline slightly shifted, AC in front
@@ -23165,6 +23185,35 @@ export class Visual implements IVisual {
 
             this.attachInteraction(g, p, cfg);
             this.catGroups.push({ g, sel: p.sel, dim: p.dim });
+        }
+
+        // ------- 1.61 (Punkt 9, UN 5.1): CAGR trend arrow from the first to the last value of
+        // a column or line series, above both value labels; rate per period of the axis
+        if (cfg.cagrArrow && orientation === "columns" && !varOnly && n >= 2) {
+            const iv = points.map((p, i) => (p.value != null && p.value > 0 ? i : -1)).filter(i => i >= 0);
+            const i0 = iv[0], i1 = iv[iv.length - 1];
+            if (iv.length >= 2 && i1 > i0) {
+                const v0 = points[i0].value as number, v1 = points[i1].value as number;
+                const rate = (Math.pow(v1 / v0, 1 / (i1 - i0)) - 1) * 100;
+                const capV = (v: number) => cfg.capMax != null ? Math.min(v, cfg.capMax) : v;
+                const xOf = (i: number) => lineMode ? slotPos(i) + slotW / 2 : slotPos(i) + acShift + barW / 2;
+                const top = panels.main.y + cfg.labelFont + 4;
+                const yOf = (v: number) => Math.max(top, mainScale(capV(v)) - cfg.labelFont - 8);
+                const x0 = xOf(i0), y0 = yOf(v0), x1 = xOf(i1), y1 = yOf(v1);
+                const ga = this.el("g", { "data-icd": "cagr", "data-rate": rate.toFixed(4) }, this.svg);
+                const ang = Math.atan2(y1 - y0, x1 - x0), ah = 6;
+                this.el("line", { x1: x0, y1: y0, x2: x1 - Math.cos(ang) * ah, y2: y1 - Math.sin(ang) * ah,
+                    stroke: cfg.ink, "stroke-width": 1.2 }, ga);
+                const pa = [[x1, y1], [x1 - Math.cos(ang - 0.45) * ah * 1.4, y1 - Math.sin(ang - 0.45) * ah * 1.4],
+                    [x1 - Math.cos(ang + 0.45) * ah * 1.4, y1 - Math.sin(ang + 0.45) * ah * 1.4]];
+                this.el("polygon", { points: pa.map(pt => pt.map(x => x.toFixed(2)).join(",")).join(" "), fill: cfg.ink }, ga);
+                const lt = this.el("text", {
+                    x: (x0 + x1) / 2, y: Math.max(top - 2, (y0 + y1) / 2 - 5), "text-anchor": "middle",
+                    "font-size": cfg.labelFont, "font-weight": 600, fill: cfg.ink, "font-family": FONT,
+                    stroke: cfg.paper, "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round"
+                }, ga);
+                lt.textContent = `${this.locStr("Label_Cagr", "CAGR")} ${this.fmtPercent(rate)}`;
+            }
         }
 
         // ------- 1.56 (B13 part 2): Δ-only columns get light guide lines from each Δ
@@ -25922,6 +25971,12 @@ export class Visual implements IVisual {
                 this.pushEmphTarget(g, cfg, { role: "delta", texts: [this.tagEmph(t as SVGTextElement, "delta")], cat: p.cat });
             }
         });
+    }
+
+    /** 1.61 (Punkt 9): mean of the drawn values (rest rows and empty values left out) */
+    private meanOf(points: DataPoint[]): number | null {
+        const v = points.filter(p => p.value != null && !isRestRow(p)).map(p => p.value as number);
+        return v.length > 0 ? v.reduce((a, b) => a + b, 0) / v.length : null;
     }
 
     private parseRefLine(): number | null {

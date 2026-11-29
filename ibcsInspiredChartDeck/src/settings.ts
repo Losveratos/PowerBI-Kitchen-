@@ -325,6 +325,12 @@ const roundedZeroItems: LocEnumMember[] = [
 
 // 1.61 (Welle 5, Punkt 4): number, unit and time style as switches; the first value of
 // each list is the behavior up to 1.60
+// 1.61 (Punkt 6): narrow elements for ratio measures
+const ratioNarrowItems: LocEnumMember[] = [
+    { value: "off", displayName: "Off", key: "Enum_RatioNarrow_Off" },
+    { value: "auto", displayName: "Automatic (% format)", key: "Enum_RatioNarrow_Auto" },
+    { value: "on", displayName: "Always", key: "Enum_RatioNarrow_On" }
+];
 // 1.61 (Punkt 2): title package
 const messagePositionItems: LocEnumMember[] = [
     { value: "below", displayName: "Below the title", key: "Enum_MsgPos_Below" },
@@ -2153,11 +2159,41 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         value: false
     });
 
+    // 1.61 (Welle 5, Punkt 6 und 9): narrow ratio elements, CAGR arrow, mean marker
+    ratioNarrow = new formattingSettings.ItemDropdown({
+        name: "ratioNarrow",
+        displayName: "Narrow ratio elements",
+        displayNameKey: "Chart_RatioNarrow",
+        description: "Verhältniszahlen (Quoten, Margen, Anteile) zeichnet die IBCS-angelehnte Notation halb so breit wie absolute Werte: Säulen und Balken nehmen dann 1/3 statt 2/3 der Kategorie. Aus (Standard), Automatisch (Formatstring der Measure mit % oder ‰) oder Immer.",
+        descriptionKey: "Desc_Chart_RatioNarrow",
+        items: ratioNarrowItems,
+        value: ratioNarrowItems[0]
+    });
+
+    cagrArrow = new formattingSettings.ToggleSwitch({
+        name: "cagrArrow",
+        displayName: "CAGR trend arrow",
+        displayNameKey: "Chart_CagrArrow",
+        description: "Säulen und Linie über die Zeit: Pfeil vom ersten zum letzten positiven Wert mit der durchschnittlichen Wachstumsrate je Periode („CAGR +4,3 %“). Für Jahresreihen gedacht; bei Monaten ist es die Rate je Monat. Standard aus.",
+        descriptionKey: "Desc_Chart_CagrArrow",
+        value: false
+    });
+
+    avgMarker = new formattingSettings.ToggleSwitch({
+        name: "avgMarker",
+        displayName: "Average marker (⌀)",
+        displayNameKey: "Chart_AvgMarker",
+        description: "Zeichnet den Durchschnitt der Werte als Referenzlinie mit „⌀ Wert“ (Rest-Zeilen zählen nicht mit), solange keine eigene Referenzlinie gesetzt ist. Standard aus.",
+        descriptionKey: "Desc_Chart_AvgMarker",
+        value: false
+    });
+
     displayGroup = new formattingSettings.Group({
         name: "chartDisplay",
         displayName: "Display",
         displayNameKey: "Group_Display",
-        slices: [this.pinStyle, this.pinHeadColor, this.deltaIcons, this.driverNote, this.stackShape, this.areaTotalLine, this.areaValueLabels,
+        slices: [this.ratioNarrow, this.cagrArrow, this.avgMarker,
+            this.pinStyle, this.pinHeadColor, this.deltaIcons, this.driverNote, this.stackShape, this.areaTotalLine, this.areaValueLabels,
             this.stackLegendDirect, this.stackLegendPos,
             this.stackNormalize, this.stackThickness, this.stackShareColumn, this.stackTotalRow, this.stackTotalLabel, this.stackShareBracket,
             this.stackBlocks, this.stackBlockShare, this.stackHighlightMarks, this.restRowSort, this.scenarioLabels, this.panelTypeTitles, this.varianceTagAt,

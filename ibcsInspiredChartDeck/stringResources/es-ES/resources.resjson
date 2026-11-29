@@ -1117,5 +1117,15 @@
   "Msg_Below": "{0} está {1} ({2}) por debajo de {3}{4}.",
   "Msg_Equal": "{0} está al nivel de {3}{4}.",
   "Msg_Drivers": "; mayor impulsor {0} ({1}), el más débil {2} ({3})",
-  "Msg_Value": "El valor"
+  "Msg_Value": "El valor",
+  "Enum_RatioNarrow_Off": "Desactivado",
+  "Enum_RatioNarrow_Auto": "Automático (formato con %)",
+  "Enum_RatioNarrow_On": "Siempre",
+  "Chart_RatioNarrow": "Elementos estrechos para ratios",
+  "Desc_Chart_RatioNarrow": "La notación inspirada en IBCS dibuja los ratios (tasas, márgenes, cuotas) con la mitad de ancho que los valores absolutos: columnas y barras ocupan entonces 1/3 en lugar de 2/3 de la categoría. Desactivado (por defecto), automático (cadena de formato con % o ‰) o siempre.",
+  "Chart_CagrArrow": "Flecha de tendencia con CAGR",
+  "Desc_Chart_CagrArrow": "Columnas y línea en el tiempo: flecha del primer al último valor positivo con la tasa media de crecimiento por periodo («CAGR +4,3 %»). Pensado para series anuales; con meses es la tasa mensual. Desactivado por defecto.",
+  "Chart_AvgMarker": "Marcar el promedio (⌀)",
+  "Desc_Chart_AvgMarker": "Dibuja el promedio de los valores como línea de referencia con «⌀ valor» (las filas de resto no cuentan), mientras no haya una línea de referencia propia. Desactivado por defecto.",
+  "Label_Cagr": "TCAC"
 }

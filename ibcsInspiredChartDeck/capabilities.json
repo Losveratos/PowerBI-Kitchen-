@@ -846,7 +846,18 @@
                 "compareClick": { "type": { "bool": true } },
                 "invert": { "type": { "bool": true } },
                 "invertList": { "type": { "text": true } },
-                "neutralList": { "type": { "text": true } }
+                "neutralList": { "type": { "text": true } },
+                "ratioNarrow": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "off", "displayName": "Off" },
+                            { "value": "auto", "displayName": "Automatic (% format)" },
+                            { "value": "on", "displayName": "Always" }
+                        ]
+                    }
+                },
+                "cagrArrow": { "type": { "bool": true } },
+                "avgMarker": { "type": { "bool": true } }
             }
         },
         "colors": {
