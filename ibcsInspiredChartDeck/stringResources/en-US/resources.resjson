@@ -1088,5 +1088,12 @@
   "Labels_UnitStyle": "Unit style",
   "Desc_Labels_UnitStyle": "By language (default): German „Mio. EUR“, „Tsd. EUR“, otherwise “mEUR”, “kEUR”. Always short: “kEUR”, “mEUR”, “bnEUR” in German too (titles, axis titles, legends).",
   "Labels_TimeStyle": "Time style",
-  "Desc_Labels_TimeStyle": "Classic (default): date axes “Mar 26”, “YTD”, “R12”, periods “Jan – Mar”. Notation: ISO date (“2026-03”, with days “2026-03-05”), cumulated up to the last month “_Jun”, rolling “~Jun”, periods “Jan..Mar”."
+  "Desc_Labels_TimeStyle": "Classic (default): date axes “Mar 26”, “YTD”, “R12”, periods “Jan – Mar”. Notation: ISO date (“2026-03”, with days “2026-03-05”), cumulated up to the last month “_Jun”, rolling “~Jun”, periods “Jan..Mar”.",
+  "Enum_CapOutliers_Off": "Off",
+  "Enum_CapOutliers_Pins": "Δ % pins",
+  "Enum_CapOutliers_All": "Pins and Δ bars",
+  "Scale_CapOutliers": "Cap variance outliers",
+  "Desc_Scale_CapOutliers": "Caps single variances far beyond the others (Tukey: above Q3 + factor × interquartile range, from 8 values on). The capped pin or bar ends at the largest regular variance, carries the double stroke and a triangle in the growth direction; the label shows the true value. Columns, bars and line. Off (default), Δ % pins only, or pins and Δ bars. A fixed Δ scale (scale sync) takes precedence over capping the Δ bars.",
+  "Scale_CapFactor": "Outlier threshold (× IQR)",
+  "Desc_Scale_CapFactor": "From which distance a variance counts as an outlier: Q3 + this factor × the interquartile range of the magnitudes. Smaller = more caps. Default 4 as in the P&L Statement byDatenWG."
 }

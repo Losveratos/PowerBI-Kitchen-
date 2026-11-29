@@ -1088,5 +1088,12 @@
   "Labels_UnitStyle": "Estilo de unidades",
   "Desc_Labels_UnitStyle": "Según idioma (por defecto): en alemán «Mio. EUR», «Tsd. EUR», en otros idiomas «mEUR», «kEUR». Siempre corto: «kEUR», «mEUR», «bnEUR» también en alemán (títulos, títulos de eje, leyendas).",
   "Labels_TimeStyle": "Estilo temporal",
-  "Desc_Labels_TimeStyle": "Clásico (por defecto): ejes de fecha «mar 26», «YTD», «R12», periodos «ene – mar». Notación: fecha ISO («2026-03», con días «2026-03-05»), acumulado hasta el último mes «_jun», móvil «~jun», periodos «ene..mar»."
+  "Desc_Labels_TimeStyle": "Clásico (por defecto): ejes de fecha «mar 26», «YTD», «R12», periodos «ene – mar». Notación: fecha ISO («2026-03», con días «2026-03-05»), acumulado hasta el último mes «_jun», móvil «~jun», periodos «ene..mar».",
+  "Enum_CapOutliers_Off": "Desactivado",
+  "Enum_CapOutliers_Pins": "Pines Δ %",
+  "Enum_CapOutliers_All": "Pines y barras Δ",
+  "Scale_CapOutliers": "Recortar valores atípicos (desviaciones)",
+  "Desc_Scale_CapOutliers": "Recorta desviaciones aisladas muy por encima de las demás (Tukey: por encima de Q3 + factor × rango intercuartílico, a partir de 8 valores). El pin o la barra recortados terminan en la mayor desviación regular, llevan el doble trazo y un triángulo en la dirección de crecimiento; la etiqueta muestra el valor real. Columnas, barras y línea. Desactivado (por defecto), solo pines Δ % o pines y barras Δ. Una escala Δ fija (sincronización) tiene prioridad sobre el recorte de las barras Δ.",
+  "Scale_CapFactor": "Umbral de atípicos (× RIC)",
+  "Desc_Scale_CapFactor": "A partir de qué distancia una desviación cuenta como atípica: Q3 + este factor × el rango intercuartílico de los valores absolutos. Menor = más recortes. Por defecto 4, como en P&L Statement byDatenWG."
 }

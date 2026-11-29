@@ -1088,5 +1088,12 @@
   "Labels_UnitStyle": "Einheitenstil",
   "Desc_Labels_UnitStyle": "Nach Sprache (Standard): deutsch „Mio. EUR“, „Tsd. EUR“, sonst „mEUR“, „kEUR“. Immer kurz: „kEUR“, „mEUR“, „bnEUR“ auch auf Deutsch (Titel, Achsentitel, Legenden).",
   "Labels_TimeStyle": "Zeitstil",
-  "Desc_Labels_TimeStyle": "Klassisch (Standard): Datumsachsen „Mär 26“, „YTD“, „R12“, Zeiträume „Jan – Mär“. Notation: ISO-Datum („2026-03“, mit Tagen „2026-03-05“), kumuliert bis zum letzten Monat „_Jun“, gleitend „~Jun“, Zeiträume „Jan..Mär“."
+  "Desc_Labels_TimeStyle": "Klassisch (Standard): Datumsachsen „Mär 26“, „YTD“, „R12“, Zeiträume „Jan – Mär“. Notation: ISO-Datum („2026-03“, mit Tagen „2026-03-05“), kumuliert bis zum letzten Monat „_Jun“, gleitend „~Jun“, Zeiträume „Jan..Mär“.",
+  "Enum_CapOutliers_Off": "Aus",
+  "Enum_CapOutliers_Pins": "Δ-%-Pins",
+  "Enum_CapOutliers_All": "Pins und Δ-Balken",
+  "Scale_CapOutliers": "Ausreißer kappen (Abweichungen)",
+  "Desc_Scale_CapOutliers": "Kappt einzelne Abweichungen, die weit über den übrigen liegen (Tukey: über Q3 + Faktor × Interquartilsabstand, ab 8 Werten). Der gekappte Pin bzw. Balken endet an der größten regulären Abweichung, trägt den Doppelstrich und ein Dreieck in Wachstumsrichtung; die Beschriftung zeigt den echten Wert. Säulen, Balken und Linie. Aus (Standard), nur Δ-%-Pins oder Pins und Δ-Balken. Eine feste Δ-Skala (Skalen-Sync) hat Vorrang vor der Kappung der Δ-Balken.",
+  "Scale_CapFactor": "Ausreißer-Schwelle (× IQR)",
+  "Desc_Scale_CapFactor": "Ab welchem Abstand eine Abweichung als Ausreißer gilt: Q3 + dieser Faktor × Interquartilsabstand der Beträge. Kleiner = mehr Kappungen. Standard 4 wie im P&L Statement byDatenWG."
 }

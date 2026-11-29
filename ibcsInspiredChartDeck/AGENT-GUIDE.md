@@ -1833,6 +1833,8 @@ Enum-Labels:
 | `fixedMin` | numeric | `0` | Maximum 0 — Skaliert das Basis-Chart nach unten mindestens bis zu diesem negativen Wert, als Gegenstück zum Mindest-Maximum für gleiche Skalen mit negativen Werten. 0 = automatisch. Kleinere Datenwerte erweitern die Skala weiterhin. |
 | `fixedVarMax` | numeric | `0` | Minimum 0 — Wie oben, für das absolute Abweichungs-Panel (symmetrisch ±). 0 = automatisch. |
 | `capOverflow` | bool | `false` | Macht das Skalen-Maximum hart: größere Werte werden gekappt und mit Doppelstrich markiert (Label zeigt den echten Wert). Nicht bei der gestapelten Fläche. |
+| `capOutliers` | enum | `off` | `off` · `pins` · `all` — Kappt einzelne Abweichungen, die weit über den übrigen liegen (Tukey: über Q3 + Faktor × Interquartilsabstand, ab 8 Werten) … |
+| `capFactor` | numeric | `4` | Bereich 1–20 — Ab welchem Abstand eine Abweichung als Ausreißer gilt: Q3 + dieser Faktor × Interquartilsabstand der Beträge. Kleiner = mehr Kappungen. Standard 4 wie im P&L Statement byDatenWG. |
 
 **Scatter-Achsen**
 
@@ -1864,6 +1866,7 @@ Enum-Labels:
 
 Enum-Labels:
 
+- `capOutliers`: `off` = Aus; `pins` = Δ-%-Pins; `all` = Pins und Δ-Balken
 - `wfAxisBreak`: `off` = Aus (nullbasiert); `auto` = Auto (Leser entscheidet per Chip);
   `on` = An (Achse geschnitten)
 

@@ -1956,12 +1956,14 @@ for (const [id, tpl, title, w, h, mk] of tplCases) {
   const echoed = Object.assign({ template: "C03" }, window.__persist.c195[0].merge[0].properties);
   // 1.58: the host echoes every merged object, labels.roundedZero (template default) included
   const lab195 = window.__persist.c195[0].merge[1].properties;
-  r.upd(base({ chart: echoed, labels: lab195 }));
+  // 1.61 (Punkt 7): C03 also writes scale.capOutliers — the echo carries that object too
+  const sc195 = (window.__persist.c195[0].merge.find(o => o.objectName === "scale") || {}).properties;
+  r.upd(base({ chart: echoed, labels: lab195, scale: sc195 }));
   check(r.v.templatePending === null, "echo-guard (3): Host-Echo beendet den Guard");
-  r.upd(base({ chart: Object.assign({}, echoed, { orientation: "bars" }), labels: lab195 }));
+  r.upd(base({ chart: Object.assign({}, echoed, { orientation: "bars" }), labels: lab195, scale: sc195 }));
   check(String(cc().orientation.value.value) === "bars" && window.__persist.c195.length === 1,
     "echo-guard (4): Einstellungen danach frei änderbar, kein Re-Apply");
-  r.upd(base({ chart: Object.assign({}, echoed, { orientation: "bars", template: "off" }), labels: lab195 }));
+  r.upd(base({ chart: Object.assign({}, echoed, { orientation: "bars", template: "off" }), labels: lab195, scale: sc195 }));
   const last = window.__persist.c195[window.__persist.c195.length - 1].merge[0].properties;
   check(window.__persist.c195.length === 2 && JSON.stringify(last) === '{"templateApplied":"off"}'
     && String(cc().orientation.value.value) === "bars", "echo-guard (5): „Aus“ schreibt nur templateApplied=off");
@@ -2316,9 +2318,10 @@ addStage("c222", "Vorlagen-Galerie ohne Felder · Klick C03 → EIN Merge · Ech
     "c222: Kachel ✓ + Hinweis „gespeichert … aktiv, sobald Felder gebunden sind“");
   // 1.58: the echo carries the labels object of the same merge
   const lab222 = pp[0].merge[1].properties;
-  r.upd(emptyDv({ chart: Object.assign({}, m.properties), labels: lab222 }));
+  const sc222 = (pp[0].merge.find(o => o.objectName === "scale") || {}).properties;
+  r.upd(emptyDv({ chart: Object.assign({}, m.properties), labels: lab222, scale: sc222 }));
   check(pp.length === 1 && hubQ("c222", "hub-tpl-C03").getAttribute("aria-pressed") === "true", "c222: Host-Echo → kein zweiter Merge, Galerie bleibt");
-  r.upd(bound({ chart: Object.assign({}, m.properties, { orientation: "bars" }), labels: lab222 }));
+  r.upd(bound({ chart: Object.assign({}, m.properties, { orientation: "bars" }), labels: lab222, scale: sc222 }));
   // Felder gebunden: die gespeicherte Wahl ist schon angewandt — bars aus dem Pane bleibt frei änderbar
   check(pp.length === 1 && String(r.v.formattingSettings.chartCard.orientation.value.value) === "bars" && !!r.v.lastRender,
     "c222: Binden wendet nicht erneut an (frei änderbar), kein Merge");
@@ -2360,7 +2363,7 @@ addStage("c223", "↺-Chip · C03 gesetzt, Chart-Typ auf Balken umgestellt → K
   check(String(r.v.formattingSettings.chartCard.orientation.value.value) === "columns" && pp.length === 1,
     "c223: stale Update kippt nicht zurück (Echo-Guard)");
   // 1.58: the echo carries labels.roundedZero = plain like the merge
-  r.upd(bound({ chart: Object.assign({}, c03), labels: { roundedZero: "plain" } }));
+  r.upd(bound({ chart: Object.assign({}, c03), labels: { roundedZero: "plain" }, scale: { capOutliers: "pins" } }));
   check(r.v.templatePending === null && !hubQ("c223", "tpl-reset") && pp.length === 1, "c223: Echo beendet den Guard");
 }
 addStage("c223b", "↺-Chip-Gegenproben · keine Abweichung (links) · Leser mit Abweichung (rechts)", 960, 300);
@@ -10606,7 +10609,7 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
       `c1030: gerundete Null ohne Vorzeichen (${t30.filter(zeroTxt).join(" ")})`);
     check(t31.some(s => /^\+0,00/.test(s)) && t31.includes("+0,0%"), `c1031: Standard behält „+0,00“ (${t31.filter(zeroTxt).join(" ")})`);
     const pp = window.__persist.c1030[0].merge;
-    check(pp.length === 2 && pp[1].objectName === "labels" && pp[1].properties.roundedZero === "plain", "c1030: C04 schreibt labels.roundedZero = plain im selben Merge");
+    check(pp.length === 3 && pp[1].objectName === "labels" && pp[1].properties.roundedZero === "plain" && pp[2].objectName === "scale", "c1030: C04 schreibt labels.roundedZero = plain im selben Merge");
   }
   addStage("c1032", "Welle 1 · C14 Tabelle mit Δ +0,3: „0“ und „0,0%“ ohne Vorzeichen, exakte Null ohne", 1280, 360);
   runCap("c1032", dataView(tiny.cats, [col("actual", tiny.ac, "#,0"), col("plan", tiny.pl, "#,0")], { chart: { template: "C14" } }), 1280, 360);
@@ -13732,6 +13735,67 @@ setTimeout(() => {
   }
 }
 // ---- CK161-P4-END
+</script>
+<script>
+// ---- CK161-P7 · Welle 5 Punkt 7: Tukey outlier cap of the Δ panels, same scale for bridge multiples via templates
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const txts = id => q(id, "svg text").map(t => t.textContent);
+  const m12 = months.slice();
+  const acO = [100, 104, 98, 102, 105, 99, 101, 103, 97, 100, 106, 260];
+  const pyO = m12.map(() => 100);
+  const dvO = (scaleObj, chartObj) => dataView(m12, [col("actual", acO), col("previousYear", pyO)],
+    { scale: scaleObj || {}, chart: Object.assign({ comparisonMode: "py" }, chartObj || {}) });
+  addStage("c1320", "CK161 · P7 · Säulen, Dez +160 %: Pins gekappt (Dreieck, Beschriftung echter Wert)", 900, 400);
+  addStage("c1320o", "CK161 · P7 · dieselben Daten ohne Kappung (Standard)", 900, 400);
+  addStage("c1321", "CK161 · P7 · Pins und Δ-Balken gekappt", 900, 400);
+  addStage("c1322", "CK161 · P7 · Balken (bars) mit gekapptem Pin", 600, 520);
+  addStage("c1323", "CK161 · P7 · feste Δ-Skala hat Vorrang: Δ-Balken ungekappt, Pins gekappt", 900, 400);
+  addStage("c1324", "CK161 · P7 · weniger als 8 Werte: nichts gekappt", 600, 360);
+  addStage("c1325", "CK161 · P7 · Vorlage C03 setzt capOutliers = pins (ein Merge), Bestand ohne Vorlage bleibt aus", 900, 400);
+  {
+    runCap("c1320", dvO({ capOutliers: "pins" }), 900, 400);
+    runCap("c1320o", dvO({}), 900, 400);
+    const tri = id => q(id, '[data-icd="outlier"]').length;
+    check(tri("c1320") === 1 && tri("c1320o") === 0 && txts("c1320").includes("+160%"), `c1320: Dreiecke ${tri("c1320")} · ohne ${tri("c1320o")} · Text ${txts("c1320").filter(t => /160/.test(t)).join(",")}`);
+    // the regular pins get longer: the +6 % pin of Nov
+    const pinLen = id => { const L = q(id, "svg line").filter(l => (l.getAttribute("stroke") || "").toUpperCase() === "#1E8F9E" && l.getAttribute("x1") === l.getAttribute("x2"));
+      return Math.max(...L.map(l => Math.abs(+l.getAttribute("y2") - +l.getAttribute("y1"))).filter(v => v < 200).sort((a, b) => b - a).slice(1, 2)); };
+    check(pinLen("c1320") > pinLen("c1320o") * 1.5, `c1320: zweitlängster Pin ${pinLen("c1320").toFixed(1)} gegen ${pinLen("c1320o").toFixed(1)} px`);
+    runCap("c1321", dvO({ capOutliers: "all" }), 900, 400);
+    check(tri("c1321") === 2 && txts("c1321").includes("+160"), `c1321: Dreiecke ${tri("c1321")}`);
+    runCap("c1322", dvO({ capOutliers: "pins" }, { orientation: "bars" }), 600, 520);
+    check(tri("c1322") === 1, `c1322: Balken Dreiecke ${tri("c1322")}`);
+    runCap("c1323", dvO({ capOutliers: "all", fixedVarMax: 200 }), 900, 400);
+    check(tri("c1323") === 1, `c1323: nur Pin gekappt ${tri("c1323")}`);
+    runCap("c1324", dataView(m12.slice(0, 6), [col("actual", [100, 101, 99, 102, 100, 300]), col("previousYear", [100, 100, 100, 100, 100, 100])], { scale: { capOutliers: "all" } }), 600, 360);
+    check(tri("c1324") === 0, `c1324: ${tri("c1324")}`);
+    const r = runCap("c1325", dvO({}, { template: "C03" }), 900, 400, { viewMode: 1 });
+    const merged = (window.__persist.c1325 || []).flatMap(ch => ch.merge || []);
+    const sc = merged.find(o => o.objectName === "scale");
+    check(sc && sc.properties.capOutliers === "pins" && tri("c1325") === 1, `c1325: Merge scale ${sc ? JSON.stringify(sc.properties) : "–"} · Dreiecke ${tri("c1325")}`);
+  }
+  // a report that applied C03 before 1.61 (template = templateApplied, capOutliers unset) shows no reset chip
+  addStage("c1325b", "CK161 · P7 · C03 vor 1.61 angewandt (capOutliers nicht gesetzt): kein „↺ Zum Template zurück“", 900, 400);
+  {
+    runCap("c1325b", dataView(m12, [col("actual", acO), col("previousYear", pyO)], { labels: { roundedZero: "plain" }, chart: { template: "C03", templateApplied: "C03",
+      orientation: "columns", comparisonMode: "py", showAbsoluteVariance: true, showRelativeVariance: true, dualVariance: false, waterfallStyle: false } }), 900, 400, { viewMode: 1 });
+    check(q("c1325b", '[data-icd="tpl-reset"]').length === 0 && q("c1325b", '[data-icd="outlier"]').length === 0
+      && (window.__persist.c1325b || []).length === 0, `c1325b: Chip ${q("c1325b", '[data-icd="tpl-reset"]').length}, Merges ${(window.__persist.c1325b || []).length}`);
+  }
+  // bridge multiples: C12 brings multiplesSameScale, older C12 reports stay without the chip
+  addStage("c1326", "CK161 · P7 · Vorlage C12 setzt multiplesSameScale (gleiche Skala der Brücken-Multiples)", 900, 400);
+  {
+    const W = ["Umsatz", "Kosten", "Ergebnis"];
+    runCap("c1326", dataView(W, [col("actual", [100, -60, 40]), col("previousYear", [90, -55, 35])], { chart: { template: "C12" } }), 900, 400, { viewMode: 1 });
+    const merged = (window.__persist.c1326 || []).flatMap(ch => ch.merge || []);
+    const ch = merged.find(o => o.objectName === "chart");
+    check(ch && ch.properties.multiplesSameScale === true && ch.properties.templateApplied === "C12", `c1326: ${ch ? Object.keys(ch.properties).join(",") : "–"}`);
+  }
+  check(ChartKitchen.outlierCap([1, 2, 3, 4, 5, 6, 7, 100]) === 7 && ChartKitchen.outlierCap([1, 2, 3, 4, 5, 6, 7, 8]) === Infinity
+    && ChartKitchen.outlierCap([1, 2, 100]) === Infinity, "outlierCap: Tukey wie P&L");
+}
+// ---- CK161-P7-END
 </script>
 </body>
 </html>

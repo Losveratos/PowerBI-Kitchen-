@@ -967,6 +967,16 @@
                 "fixedVarMax": { "type": { "numeric": true } },
                 "fixedMin": { "type": { "numeric": true } },
                 "capOverflow": { "type": { "bool": true } },
+                "capOutliers": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "off", "displayName": "Off" },
+                            { "value": "pins", "displayName": "Δ % pins" },
+                            { "value": "all", "displayName": "Pins and Δ bars" }
+                        ]
+                    }
+                },
+                "capFactor": { "type": { "numeric": true } },
                 "refLine": { "type": { "text": true } },
                 "refLineLabel": { "type": { "text": true } },
                 "xRefLine": { "type": { "text": true } },

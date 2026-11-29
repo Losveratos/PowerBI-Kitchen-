@@ -1088,5 +1088,12 @@
   "Labels_UnitStyle": "単位スタイル",
   "Desc_Labels_UnitStyle": "言語に応じて（既定）：ドイツ語は「Mio. EUR」「Tsd. EUR」、それ以外は「mEUR」「kEUR」。常に短縮：ドイツ語でも「kEUR」「mEUR」「bnEUR」（タイトル、軸タイトル、凡例）。",
   "Labels_TimeStyle": "時間スタイル",
-  "Desc_Labels_TimeStyle": "クラシック（既定）：日付軸「Mar 26」、「YTD」、「R12」、期間「Jan – Mar」。表記法：ISO 日付（「2026-03」、日付ありは「2026-03-05」）、最終月までの累計「_Jun」、移動「~Jun」、期間「Jan..Mar」。"
+  "Desc_Labels_TimeStyle": "クラシック（既定）：日付軸「Mar 26」、「YTD」、「R12」、期間「Jan – Mar」。表記法：ISO 日付（「2026-03」、日付ありは「2026-03-05」）、最終月までの累計「_Jun」、移動「~Jun」、期間「Jan..Mar」。",
+  "Enum_CapOutliers_Off": "オフ",
+  "Enum_CapOutliers_Pins": "Δ % ピン",
+  "Enum_CapOutliers_All": "ピンと Δ バー",
+  "Scale_CapOutliers": "差異の外れ値をカット",
+  "Desc_Scale_CapOutliers": "他より大きく外れた差異をカットします（Tukey：Q3 + 係数 × 四分位範囲を超えるもの、8 値以上）。カットされたピンやバーは最大の通常差異で終わり、二重線と成長方向の三角形が付きます。ラベルは実際の値を表示します。縦棒、横棒、折れ線。オフ（既定）、Δ % ピンのみ、ピンと Δ バー。固定の Δ スケール（スケール同期）は Δ バーのカットより優先されます。",
+  "Scale_CapFactor": "外れ値のしきい値（× IQR）",
+  "Desc_Scale_CapFactor": "差異を外れ値とみなす距離：Q3 + この係数 × 絶対値の四分位範囲。小さいほど多くカットされます。既定は P&L Statement byDatenWG と同じ 4。"
 }

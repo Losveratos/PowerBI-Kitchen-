@@ -137,17 +137,20 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
         "labels.roundedZero": "plain", stackHighlightMarks: "arrowShare", restRowSort: "rank", "labels.restItalic": "all" },
     // C03: multi-tier columns — AC/PY base, ΔPY panel, ΔPY% pins
     C03: { orientation: "columns", comparisonMode: "py", showAbsoluteVariance: true,
-        showRelativeVariance: true, dualVariance: false, waterfallStyle: false, "labels.roundedZero": "plain" },
+        showRelativeVariance: true, dualVariance: false, waterfallStyle: false, "labels.roundedZero": "plain",
+        "scale.capOutliers": "pins" },
     // C04: bars with ΔPL panel + ΔPL% pins
     C04: { orientation: "bars", comparisonMode: "plan", showAbsoluteVariance: true,
-        showRelativeVariance: true, dualVariance: false, waterfallStyle: false, "labels.roundedZero": "plain" },
+        showRelativeVariance: true, dualVariance: false, waterfallStyle: false, "labels.roundedZero": "plain",
+        "scale.capOutliers": "pins" },
     // C05: integrated bridge over time (PY total → monthly Δ → AC/FC total)
     C05: { orientation: "intwaterfall", comparisonMode: "py", showAbsoluteVariance: true,
-        showRelativeVariance: true, dualVariance: false, panelTypeTitles: false, "labels.roundedZero": "plain" },
+        showRelativeVariance: true, dualVariance: false, panelTypeTitles: false, "labels.roundedZero": "plain",
+        multiplesSameScale: true },
     // C06: category bridge drawn as vertical column cascade
     C06: { orientation: "catbridge", comparisonMode: "py", showAbsoluteVariance: true,
         showRelativeVariance: true, dualVariance: false, bridgeOrientation: "columns",
-        "labels.roundedZero": "plain" },
+        "labels.roundedZero": "plain", multiplesSameScale: true },
     // C08: line for long time series — ΔBasis panel, no Δ%-pin forest
     C08: { orientation: "line", comparisonMode: "auto", showAbsoluteVariance: true,
         showRelativeVariance: false, dualVariance: false, "labels.roundedZero": "plain" },
@@ -159,7 +162,7 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
         "labels.roundedZero": "plain" },
     // C12: waterfall (sum/delta rows or bridge from the basis)
     C12: { orientation: "waterfall", comparisonMode: "auto", showAbsoluteVariance: true,
-        showRelativeVariance: true, dualVariance: false, "labels.roundedZero": "plain" },
+        showRelativeVariance: true, dualVariance: false, "labels.roundedZero": "plain", multiplesSameScale: true },
     // C13: small multiples — chart type stays, Σ tile + same scale for bridges too
     C13: { multiplesTotal: true, multiplesSameScale: true, "labels.roundedZero": "plain", varianceTagAt: "zero" },
     // 1.54 (backlog B01) — presets for IBCS sheets that were already configurable.
@@ -185,7 +188,7 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
     // triangle), separators every 4 rows, no driver note
     C17: { orientation: "catbridge", bridgeOrientation: "bars", comparisonMode: "py",
         showAbsoluteVariance: true, showRelativeVariance: true, dualVariance: false,
-        pyTriangle: false, groupEvery: 4, driverNote: false, "labels.roundedZero": "plain" },
+        pyTriangle: false, groupEvery: 4, driverNote: false, "labels.roundedZero": "plain", multiplesSameScale: true },
     // C18 = 10F: variance scatter (X = ΔPY %, Y = ΔPL % as measures), colour per
     // group, axis cross at 0 instead of mean quadrants — "object.property" keys
     // address another card (here the scale card's reference lines)
@@ -197,7 +200,8 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
     // scale (AC + FC), scenario labels at the axis; 03A is the same with basis PY
     C19: { orientation: "columns", comparisonMode: "plan", showAbsoluteVariance: true,
         showRelativeVariance: true, dualVariance: false, waterfallStyle: false, cumulative: false,
-        yearColumn: true, scenarioLabels: true, pinStyle: "square", "labels.roundedZero": "plain" },
+        yearColumn: true, scenarioLabels: true, pinStyle: "square", "labels.roundedZero": "plain",
+        "scale.capOutliers": "pins" },
     // 1.55 (B11) C20 = 08E to 08H: stock & flow over time (net panel, flows ±, stock line
     // with area), scenario labels at the axis, emphasis as ellipse around the stock label
     C20: { orientation: "stockflow", sfNet: true, sfArea: true, scenarioLabels: true, showTotal: false,
@@ -251,7 +255,15 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
  *  scatterTotalLayer (C24), varianceTagAt (C13), stackHighlightMarks and restRowSort (C02), labels.restItalic (C02, C25) */
 const TPL_LATER_KEYS = new Set(["panelTypeTitles", "scatterTypeTitle", "scatterScenarioTag", "labels.roundedZero",
     "highlightTarget", "scatterPathDeltaXColor", "multiplesSharedAxes", "scatterTotalLayer", "varianceTagAt",
-    "stackHighlightMarks", "restRowSort", "labels.restItalic"]);
+    "stackHighlightMarks", "restRowSort", "labels.restItalic",
+    // 1.61 (Welle 5, Punkt 7): the outlier cap (C03, C04, C19) only with the next template
+    // application, never silently
+    "scale.capOutliers"]);
+/** 1.61 (Punkt 7): keys that only some templates gained later (C13 has carried
+ *  multiplesSameScale since 1.49 and keeps flagging it); same rule as TPL_LATER_KEYS */
+const TPL_LATER_BY: Record<string, string[]> = {
+    C05: ["multiplesSameScale"], C06: ["multiplesSameScale"], C12: ["multiplesSameScale"], C17: ["multiplesSameScale"]
+};
 
 /** 1.50 start hub: schematic preview per IBCS template — keys of drawModeMini, the
  *  same SVG pipeline as the demo gallery (nothing is embedded as a bitmap) */
@@ -1086,6 +1098,9 @@ interface ChartConfig {
     emphAddr: EmphAddr | null;
     /** hard scale maximum: larger base values are capped with a break marker */
     capMax: number | null;
+    /** 1.61 (Punkt 7): Tukey cap of the Δ % pins / Δ bars (scale.capOutliers), null = none */
+    relCap: number | null;
+    absCap: number | null;
     /** cumulative (YTD) view: totals header shows the last running value */
     cumulative: boolean;
     /** target / threshold line across the base chart */
@@ -1571,6 +1586,25 @@ const REL_NA = "n.a.";
  * numbers.roundedZero); otherwise "+" / "−" by the sign of v, "" at an exact zero —
  * the same result as the inline ternaries it replaces. Exported for the KPI cards.
  */
+/**
+ * 1.61 (Welle 5, Punkt 7): Tukey outlier cap like the P&L visual (outlierCap in its
+ * megatable): over the magnitudes > 0, from 8 values on, fence = Q3 + k × (Q3 − Q1).
+ * Returns the largest regular magnitude when some value lies beyond the fence, else
+ * Infinity (nothing to cap). A broken factor falls back to 4.
+ */
+export function outlierCap(values: number[], factor = 4): number {
+    const a = values.map(Math.abs).filter(x => isFinite(x) && x > 0).sort((x, y) => x - y);
+    if (a.length < 8) { return Infinity; }
+    const q = (p: number): number => {
+        const i = (a.length - 1) * p, lo = Math.floor(i);
+        return a[lo] + (a[Math.ceil(i)] - a[lo]) * (i - lo);
+    };
+    const k = isFinite(factor) && factor > 0 ? factor : 4;
+    const fence = q(0.75) + k * (q(0.75) - q(0.25));
+    const inside = a.filter(x => x <= fence);
+    return inside.length === a.length || inside.length === 0 ? Infinity : inside[inside.length - 1];
+}
+
 export function deltaSign(v: number, body: string, plain: boolean): string {
     if (plain && !/[1-9]/.test(body)) { return ""; }
     return v > 0 ? "+" : v < 0 ? "−" : "";
@@ -2594,7 +2628,8 @@ export class Visual implements IVisual {
             // 1.58 (Welle 1 review B3): keys a template gained in 1.58 are no deviation while
             // they still carry their pane default — reports that applied the template before
             // (template = templateApplied) must not show "↺ back to template" unasked
-            if (TPL_LATER_KEYS.has(k) && this.chartSliceIs(k, this.templateDefault(k) as TplValue)) { continue; }
+            if ((TPL_LATER_KEYS.has(k) || (TPL_LATER_BY[tpl] ?? []).includes(k))
+                && this.chartSliceIs(k, this.templateDefault(k) as TplValue)) { continue; }
             return tpl;
         }
         return null;
@@ -3012,6 +3047,10 @@ export class Visual implements IVisual {
         fs.scaleCard.capOverflow.visible = ((fs.scaleCard.fixedMax.value ?? 0) > 0 || (this.roleScaleMax ?? 0) > 0)
             && orient !== "stockflow" && !isArea;
         fs.scaleCard.fixedVarMax.visible = fs.chartCard.showAbsoluteVariance.value && orient !== "stockflow" && !seriesLineOn;
+        // 1.61 (Punkt 7): the outlier cap works in columns, bars and line
+        fs.scaleCard.capOutliers.visible = orient === "columns" || orient === "bars" || orient === "line";
+        fs.scaleCard.capFactor.visible = fs.scaleCard.capOutliers.visible
+            && String((fs.scaleCard.capOutliers.value as powerbi.IEnumMember)?.value ?? "off") !== "off";
         // comments card stays visible without a comment measure — the in-chart
         // capture mode works on any category
         fs.commentsCard.visible = true;
@@ -7944,6 +7983,8 @@ export class Visual implements IVisual {
             // total line are not readable); fixedMax still widens its scale
             capMax: (s.scaleCard.capOverflow.value && this.fixMax() > 0 && !stackAreaWanted)
                 ? this.fixMax() : null,
+            relCap: null,
+            absCap: null,
             cumulative: cumulativeOn,
             refLine: this.parseRefLine(),
             refLineLabel: (s.scaleCard.refLineLabel.value || "").trim(),
@@ -8279,6 +8320,34 @@ export class Visual implements IVisual {
             domains.rel = extent(vPts.map(p => p.varRel));
             if (fixedVarMax > 0) {
                 domains.abs = [Math.min(domains.abs[0], -fixedVarMax), Math.max(domains.abs[1], fixedVarMax)];
+            }
+        }
+
+        // 1.61 (Welle 5, Punkt 7): Tukey outlier cap of the Δ panels in columns, bars and
+        // line over the drawn tiles (one cap per family, like the same-scale rule). The pins
+        // end at the largest regular Δ %, the Δ bars (option "all") at the largest regular Δ;
+        // a fixed Δ scale (fixedVarMax, its role) keeps the bars uncapped
+        {
+            const capMode = String((s.scaleCard.capOutliers?.value as powerbi.IEnumMember)?.value ?? "off");
+            const capModes = (orientationRaw === "columns" || orientationRaw === "bars" || orientationRaw === "line")
+                && !isStacked && !lineSeriesOn;
+            if (capMode !== "off" && capModes) {
+                const k = Number(s.scaleCard.capFactor?.value ?? 4);
+                const cPts = shownGroups.filter(g => g.kind !== "total").flatMap(g => g.pts);
+                const relC = outlierCap(cPts.flatMap(p => [p.varRel ?? 0, cfg.showDual ? p.var2Rel ?? 0 : 0]), k);
+                const clampD = (d: [number, number], c: number): [number, number] => [Math.max(d[0], -c), Math.min(d[1], c)];
+                if (isFinite(relC)) {
+                    cfg.relCap = relC;
+                    domains.rel = clampD(domains.rel, relC);
+                    if (cfg.showDual) { domains.rel2 = clampD(domains.rel2, relC); }
+                }
+                const absC = capMode === "all" && !(fixedVarMax > 0)
+                    ? outlierCap(cPts.flatMap(p => [p.varAbs ?? 0, cfg.showDual ? p.var2Abs ?? 0 : 0]), k) : Infinity;
+                if (isFinite(absC)) {
+                    cfg.absCap = absC;
+                    domains.abs = clampD(domains.abs, absC);
+                    if (cfg.showDual) { domains.abs2 = clampD(domains.abs2, absC); }
+                }
             }
         }
 
@@ -22317,10 +22386,12 @@ export class Visual implements IVisual {
         let mainScale = this.makePanelScale(domains.main, panels.main, orientation, mainPadB);
         const mainRange = SCALE_RANGE.get(mainScale);
         this.lastScaleK = Math.abs(mainScale(1) - mainScale(0));
+        // 1.61 (Punkt 7): with an outlier cap the Δ scales clamp at ±cap (pin, bar and label
+        // stop there, drawOutlierMark marks the cut)
         const absScale = panels.abs
-            ? this.makePanelScale(domains.abs, panels.abs, orientation, absPadB) : null;
+            ? this.capScale(this.makePanelScale(domains.abs, panels.abs, orientation, absPadB), cfg.absCap) : null;
         const relScale = panels.rel
-            ? this.makePanelScale(domains.rel, panels.rel, orientation, relPadB) : null;
+            ? this.capScale(this.makePanelScale(domains.rel, panels.rel, orientation, relPadB), cfg.relCap) : null;
         // 1.56 (B13 part 2): the Δ-only tile reports the px per unit of its Δ panel
         // (absolute Δ first) — the reference tile and the zoom note compare with it
         if (varOnly) {
@@ -22361,9 +22432,9 @@ export class Visual implements IVisual {
             zoom: sameUsed ? zoom : null
         };
         const abs2Scale = panels.abs2
-            ? this.makePanelScale(domains.abs2, panels.abs2, orientation, abs2PadB) : null;
+            ? this.capScale(this.makePanelScale(domains.abs2, panels.abs2, orientation, abs2PadB), cfg.absCap) : null;
         const rel2Scale = panels.rel2
-            ? this.makePanelScale(domains.rel2, panels.rel2, orientation, rel2PadB) : null;
+            ? this.capScale(this.makePanelScale(domains.rel2, panels.rel2, orientation, rel2PadB), cfg.relCap) : null;
         // the bridge domain is zero-based like its anchor bars (S2) — label room only
         // on the side(s) away from zero, exactly like the main panel
         const bridgeNat = panels.bridge
@@ -22952,9 +23023,11 @@ export class Visual implements IVisual {
                         : p.isFc && mat
                             ? { fill: `url(#${cfg.vp(good, p)})`, stroke: color, "stroke-width": 1 }
                             : { fill: color });
+                const absCut = cfg.absCap != null && Math.abs(p.varAbs) > cfg.absCap;
+                if (absCut) { this.drawOutlierMark(g, vx, vw, absScale(0), absScale(p.varAbs), orientation, cfg, 2); }
                 if (cfg.showLabels && showAbsAt(i)) {
                     this.tagEmph(this.drawEndLabel(g, vx + vw / 2, p.varAbs, absScale, orientation,
-                        absTexts[i], cfg.labelFont, cfg.ink, 0, cfg.paper), "delta");
+                        absTexts[i], cfg.labelFont, cfg.ink, absCut ? 9 : 0, cfg.paper), "delta");
                 }
             }
 
@@ -22994,13 +23067,16 @@ export class Visual implements IVisual {
                     this.el("line", { x1: zero, y1: c, x2: end, y2: c, ...stem }, g);
                     this.pinHead(g, end, c, r, "round", cfg.pinStyle, headAttrs);
                 }
+                const relCut = cfg.relCap != null && Math.abs(p.varRel) > cfg.relCap;
+                if (relCut) { this.drawOutlierMark(g, c - 5, 10, zero, end, orientation, cfg, r + 2); }
+                const rOff = relCut ? r + 3 + 9 : r + 3;
                 if (cfg.showLabels && showRelAt(i)) {
                     const flip = orientation === "columns" && p.varRel > 0 && panels.rel != null
                         && this.collidesPanelTitle(c, relTexts[i], cfg.labelFont,
-                            relScale(p.varRel) - (r + 3) - cfg.labelFont,
+                            relScale(p.varRel) - rOff - cfg.labelFont,
                             panels.rel.y, region.x, `Δ${cfg.basisLabel} %`);
                     this.tagEmph(this.drawEndLabelAt(g, c, p.varRel, p.varRel >= 0 && !flip, relScale, orientation,
-                        relTexts[i], cfg.labelFont, this.pinLabelInk(cfg, end - zero, r, color, relTexts[i]), r + 3, cfg.paper), "deltaPct");
+                        relTexts[i], cfg.labelFont, this.pinLabelInk(cfg, end - zero, r, color, relTexts[i]), rOff, cfg.paper), "deltaPct");
                 }
             } else if (panels.rel && relScale && cfg.showLabels && showRelAt(i) && this.relNa(p)) {
                 this.drawRelNa(g, cx, relScale(0), orientation, cfg);
@@ -23020,9 +23096,11 @@ export class Visual implements IVisual {
                         : p.isFc && mat
                             ? { fill: `url(#${cfg.vp(good, p)})`, stroke: color, "stroke-width": 1 }
                             : { fill: color });
+                const abs2Cut = cfg.absCap != null && Math.abs(p.var2Abs) > cfg.absCap;
+                if (abs2Cut) { this.drawOutlierMark(g, vx, vw, abs2Scale(0), abs2Scale(p.var2Abs), orientation, cfg, 2); }
                 if (cfg.showLabels && showAbs2At(i)) {
                     this.drawEndLabel(g, cx, p.var2Abs, abs2Scale, orientation,
-                        abs2Texts[i], cfg.labelFont, cfg.ink, 0, cfg.paper);
+                        abs2Texts[i], cfg.labelFont, cfg.ink, abs2Cut ? 9 : 0, cfg.paper);
                 }
             }
             if (panels.rel2 && rel2Scale && p.var2Rel != null) {
@@ -23046,13 +23124,16 @@ export class Visual implements IVisual {
                     this.el("line", { x1: zero, y1: cx, x2: end, y2: cx, stroke: color, "stroke-width": sw2 }, g);
                     this.pinHead(g, end, cx, r, "round", cfg.pinStyle, head2);
                 }
+                const rel2Cut = cfg.relCap != null && Math.abs(p.var2Rel) > cfg.relCap;
+                if (rel2Cut) { this.drawOutlierMark(g, cx - 5, 10, zero, end, orientation, cfg, r + 2); }
+                const r2Off = rel2Cut ? r + 3 + 9 : r + 3;
                 if (cfg.showLabels && showRel2At(i)) {
                     const flip = orientation === "columns" && p.var2Rel > 0 && panels.rel2 != null
                         && this.collidesPanelTitle(cx, rel2Texts[i], cfg.labelFont,
-                            rel2Scale(p.var2Rel) - (r + 3) - cfg.labelFont,
+                            rel2Scale(p.var2Rel) - r2Off - cfg.labelFont,
                             panels.rel2.y, region.x, `Δ${cfg.basis2Label} %`);
                     this.drawEndLabelAt(g, cx, p.var2Rel, p.var2Rel >= 0 && !flip, rel2Scale, orientation,
-                        rel2Texts[i], cfg.labelFont, this.pinLabelInk(cfg, end - zero, r, color, rel2Texts[i]), r + 3, cfg.paper);
+                        rel2Texts[i], cfg.labelFont, this.pinLabelInk(cfg, end - zero, r, color, rel2Texts[i]), r2Off, cfg.paper);
                 }
             } else if (panels.rel2 && rel2Scale && cfg.showLabels && showRel2At(i) && this.relNa(p, true)) {
                 this.drawRelNa(g, cx, rel2Scale(0), orientation, cfg);
@@ -25840,6 +25921,36 @@ export class Visual implements IVisual {
             stroke: cfg.paper, "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round"
         }, parent);
         t.textContent = REL_NA;
+    }
+
+    /** 1.61 (Punkt 7): a scale that clamps its input at ±cap (outlier cap of a Δ panel);
+     *  the clamped scale keeps the pixel range and domain of the original (K3 marks) */
+    private capScale(s: Scale, cap: number | null): Scale {
+        if (cap == null || !isFinite(cap)) { return s; }
+        const f = (v: number) => s(Math.max(-cap, Math.min(cap, v)));
+        const r = SCALE_RANGE.get(s);
+        if (r) { SCALE_RANGE.set(f, r); }
+        return f;
+    }
+
+    /**
+     * 1.61 (Punkt 7): outlier notation of a capped Δ pin or bar, angelehnt an IBCS UN 5.3:
+     * the break glyph across the element 10 px inside its cut end and a small ink triangle
+     * beyond the end (after the pin head: `gap`) pointing in the growth direction.
+     * `bp`/`bw` = position and width across the element, `zero`/`end` = pixel ends.
+     */
+    private drawOutlierMark(parent: SVGElement, bp: number, bw: number, zero: number, end: number,
+        orientation: Orientation, cfg: ChartConfig, gap: number): void {
+        const dir = end >= zero ? 1 : -1;
+        if (Math.abs(end - zero) > 16) { this.drawAxisBreak(parent, bp, bw, end - dir * 10, orientation, cfg); }
+        const c = bp + bw / 2, a = end + dir * gap, b = end + dir * (gap + 6);
+        const pts = orientation === "columns"
+            ? [[c - 4, a], [c + 4, a], [c, b]]
+            : [[a, c - 4], [a, c + 4], [b, c]];
+        this.el("polygon", {
+            points: pts.map(pt => pt.map(x => x.toFixed(2)).join(",")).join(" "),
+            fill: cfg.ink, "data-icd": "outlier"
+        }, parent);
     }
 
     /** IBCS outlier notation: double break stroke near the capped bar end */

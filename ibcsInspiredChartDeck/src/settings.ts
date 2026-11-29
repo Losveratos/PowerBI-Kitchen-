@@ -325,6 +325,12 @@ const roundedZeroItems: LocEnumMember[] = [
 
 // 1.61 (Welle 5, Punkt 4): number, unit and time style as switches; the first value of
 // each list is the behavior up to 1.60
+// 1.61 (Punkt 7): automatic outlier cap of the Δ panels
+const capOutliersItems: LocEnumMember[] = [
+    { value: "off", displayName: "Off", key: "Enum_CapOutliers_Off" },
+    { value: "pins", displayName: "Δ % pins", key: "Enum_CapOutliers_Pins" },
+    { value: "all", displayName: "Pins and Δ bars", key: "Enum_CapOutliers_All" }
+];
 const numberStyleItems: LocEnumMember[] = [
     { value: "locale", displayName: "Like the locale (1.234 · -5)", key: "Enum_NumberStyle_Locale" },
     { value: "notation", displayName: "Narrow space, true minus (1 234 · −5)", key: "Enum_NumberStyle_Notation" }
@@ -2915,6 +2921,30 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         value: false
     });
 
+    // 1.61 (Welle 5, Punkt 7): automatic outlier cap of the Δ panels (Tukey like the P&L visual)
+    capOutliers = new formattingSettings.ItemDropdown({
+        name: "capOutliers",
+        displayName: "Cap variance outliers",
+        displayNameKey: "Scale_CapOutliers",
+        description: "Kappt einzelne Abweichungen, die weit über den übrigen liegen (Tukey: über Q3 + Faktor × Interquartilsabstand, ab 8 Werten). Der gekappte Pin bzw. Balken endet an der größten regulären Abweichung, trägt den Doppelstrich und ein Dreieck in Wachstumsrichtung; die Beschriftung zeigt den echten Wert. Säulen, Balken und Linie. Aus (Standard), nur Δ-%-Pins oder Pins und Δ-Balken. Eine feste Δ-Skala (Skalen-Sync) hat Vorrang vor der Kappung der Δ-Balken.",
+        descriptionKey: "Desc_Scale_CapOutliers",
+        items: capOutliersItems,
+        value: capOutliersItems[0]
+    });
+
+    capFactor = new formattingSettings.NumUpDown({
+        name: "capFactor",
+        displayName: "Outlier threshold (× IQR)",
+        displayNameKey: "Scale_CapFactor",
+        description: "Ab welchem Abstand eine Abweichung als Ausreißer gilt: Q3 + dieser Faktor × Interquartilsabstand der Beträge. Kleiner = mehr Kappungen. Standard 4 wie im P&L Statement byDatenWG.",
+        descriptionKey: "Desc_Scale_CapFactor",
+        value: 4,
+        options: {
+            minValue: { type: 0 /* ValidatorType.Min */, value: 1 },
+            maxValue: { type: 1 /* ValidatorType.Max */, value: 20 }
+        }
+    });
+
     wfAxisBreak = new formattingSettings.ItemDropdown({
         name: "wfAxisBreak",
         displayName: "Axis break (waterfall)",
@@ -2941,7 +2971,7 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         name: "scaleSync",
         displayName: "Scale sync",
         displayNameKey: "Group_ScaleSync",
-        slices: [this.fixedMax, this.fixedMin, this.fixedVarMax, this.capOverflow]
+        slices: [this.fixedMax, this.fixedMin, this.fixedVarMax, this.capOverflow, this.capOutliers, this.capFactor]
     });
 
     // Scatter v3: eigene Gruppe „Scatter-Achsen" (Min/Max-Fixierung + Log), nur im
