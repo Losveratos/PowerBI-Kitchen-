@@ -26,7 +26,8 @@
   Object.assign(I.dict.de, {
     'vt.switch': 'IBCS-inspired Templates',
     'vt.switchTip': 'Zeigt die Templates der Visuals ChartKitchen und P&L Statement byDatenWG. Aus: die gewohnten Seitenvorlagen.',
-    'vt.intro': '{n} Templates aus ChartKitchen {ck} und P&L Statement {pnl}. Ein Klick legt eine Seite an: Kontextkarten oben, darunter die Kachel mit dem Template. Die Schalter des Templates gehen unverändert in den Export.',
+    'vt.intro': '{n} Templates aus ChartKitchen {ck} und P&L Statement {pnl}. {act} Die Schalter des Templates gehen unverändert in den Export.',
+    'vt.actPage': 'Ein Klick legt die Seite an: Kontextkarten oben, darunter die Kachel mit dem Template.', 'vt.actTile': 'Ein Klick setzt das Template auf die gewählte Kachel.',
     'vt.ref': 'An IBCS angelehnt, ohne Zertifizierung.',
     'vt.all': 'Alle', 'vt.ck': 'ChartKitchen', 'vt.pnl': 'P&L Statement',
     'vt.scopePage': 'Neue Seite', 'vt.scopeTile': 'Nur gewählte Kachel', 'vt.scopeTip': 'Wohin das Template kommt: ganze Seite (mit Kontextkarten) oder nur die gewählte Kachel.',
@@ -46,7 +47,8 @@
   if (I.dict.en) Object.assign(I.dict.en, {
     'vt.switch': 'IBCS-inspired Templates',
     'vt.switchTip': 'Shows the templates of the visuals ChartKitchen and P&L Statement byDatenWG. Off: the usual page templates.',
-    'vt.intro': '{n} templates from ChartKitchen {ck} and P&L Statement {pnl}. One click creates a page: context cards on top, below the tile with the template. The template switches go into the export unchanged.',
+    'vt.intro': '{n} templates from ChartKitchen {ck} and P&L Statement {pnl}. {act} The template switches go into the export unchanged.',
+    'vt.actPage': 'One click sets up the page: context cards on top, below the tile with the template.', 'vt.actTile': 'One click puts the template on the selected tile.',
     'vt.ref': 'Inspired by IBCS, not certified.',
     'vt.all': 'All', 'vt.ck': 'ChartKitchen', 'vt.pnl': 'P&L Statement',
     'vt.scopePage': 'New page', 'vt.scopeTile': 'Selected tile only', 'vt.scopeTip': 'Where the template goes: the whole page (with context cards) or only the selected tile.',
@@ -250,7 +252,7 @@
     b.innerHTML = `<label class="vt-switch" title="${esc(t('vt.switchTip'))}"><input type="checkbox" id="vtOn"${on ? ' checked' : ''}><span class="vt-knob" aria-hidden="true"></span><span>${esc(t('vt.switch'))}</span></label>`
       + (on ? `<span class="vt-chips" role="group">${['all', 'chartkitchen', 'pnl'].map(f => `<button type="button" class="vt-chip${filter === f ? ' cur' : ''}" data-vtf="${f}" aria-pressed="${filter === f}">${esc(t(f === 'all' ? 'vt.all' : f === 'pnl' ? 'vt.pnl' : 'vt.ck'))}</button>`).join('')}</span>`
         + (sel ? `<span class="vt-chips" role="group" title="${esc(t('vt.scopeTip'))}">${['page', 'tile'].map(s => `<button type="button" class="vt-chip${scope === s ? ' cur' : ''}" data-vts="${s}" aria-pressed="${scope === s}">${esc(t(s === 'page' ? 'vt.scopePage' : 'vt.scopeTile'))}</button>`).join('')}</span>` : '')
-        + `<p class="vt-intro">${esc(t('vt.intro', { n: LIST.length, ck: DATA.versions.chartkitchen.replace(/\.0\.0$/, ''), pnl: DATA.versions.pnl.replace(/\.0\.0$/, '') }))} <em>${esc(t('vt.ref'))}</em></p>` : '');
+        + `<p class="vt-intro">${esc(t('vt.intro', { n: LIST.length, ck: DATA.versions.chartkitchen.replace(/\.0\.0$/, ''), pnl: DATA.versions.pnl.replace(/\.0\.0$/, ''), act: t(scope === 'tile' ? 'vt.actTile' : 'vt.actPage') }))} <em>${esc(t('vt.ref'))}</em></p>` : '');
     if (!on) return;
     const grid = $('#tplGrid'); if (!grid) return;
     const groups = [];
