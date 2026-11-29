@@ -6,7 +6,7 @@ Power-BI-Visual · Enddokumentation
 
 Das IBCS-inspirierte GuV-Visual für Power BI: ein Statement direkt aus deiner Kontendimension — als klassische Tabelle oder als Mega-Table mit den IBCS-Templates T01–T04, 12A, 12G und 12H sowie Bilanz und Cashflow (T05A/T05B), dazu Struktur-Bars, Zeilen-Waterfall, Werttreiberbaum, Sankey und Kachel-Zoom. Diese Dokumentation führt vom Import über Datenmodell, Ansichten und Templates bis zur vollständigen Einstellungs-Referenz.
 
-Version · **1.10.0.0** · Stand · **2026-11-28** · IBCS-inspired
+Version · **1.11.0.0** · Stand · **2026-11-29** · IBCS-inspired
 
 ## Inhalt
 
@@ -21,7 +21,7 @@ Version · **1.10.0.0** · Stand · **2026-11-28** · IBCS-inspired
 9. [Interaktion](#interaction)
 10. [Abweichungen von den IBCS-Blättern](#deviations)
 11. [Troubleshooting](#faq)
-12. [Versionshinweis 1.10.0.0](#version)
+12. [Versionshinweis 1.11.0.0](#version)
 
 ## 01 · Was ist das Visual?
 
@@ -43,11 +43,11 @@ Alle Bilder: Demo-Daten der fiktiven Daten-WG Brauerei, gerendert mit Version 1.
 
 Die Notation folgt den **IBCS®-Prinzipien**: AC ausgefüllt in Dunkelgrau (#404040), PY grau, PL weiß mit Rahmen, FC schraffiert; Beschriftungen außen mit explizitem „+“, eine Skala je Einheit über alle Zeilen und Perioden-Blöcke (nach IBCS 2.0 / ISO 24896), Margenzeilen mit Δ in Prozentpunkten, keine Gitterlinien. Die Oberfläche spricht Deutsch, Englisch, Spanisch und Japanisch (sie folgt der Berichtssprache), kennt einen Dunkelmodus und Hochkontrast und begrüßt Autoren beim Hineinziehen mit einem Start-Hub (Kapitel 03). Das Visual macht keine externen Aufrufe, speichert nichts außerhalb des Berichts und sendet keine Telemetrie.
 
-> **Dokumentierte Abweichung: Teal statt Grün.** Günstige Abweichungen sind standardmäßig Teal (#0E8585), ungünstige Rot (#E02B1D) — statt des IBCS-Grüns #8CB400 / Rot #FF2600. So bleiben die Abweichungen bei Rot-Grün-Sehschwäche lesbar; Legende und Fußzeile nennen die Abweichung. Umschaltbar unter Stil → Abweichungsfarben (IBCS-Grün klassisch) oder per Abweichungsfarben-Preset Blau / Orange (ColorBrewer #2C7BB6 / #E66101, auch ohne Farbsehen und im Schwarzweiß-Druck unterscheidbar). Im Dunkelmodus gilt das ChartKitchen-Paar #3FB3C2 / #E4635F.
+> **Dokumentierte Abweichung: Teal statt Grün.** Günstige Abweichungen sind standardmäßig Teal (#0E8585), ungünstige Rot (#E02B1D) — statt des IBCS-Grüns #8CB400 / Rot #FF2600. So bleiben die Abweichungen bei Rot-Grün-Sehschwäche lesbar; Legende und Fußzeile nennen die Abweichung. Umschaltbar unter Stil → Abweichungsfarben (IBCS-Grün klassisch) oder per Abweichungsfarben-Preset Blau / Orange (ColorBrewer #2C7BB6 / #E66101, bei Rot-Grün-Sehschwäche unterscheidbar, im Schwarzweiß-Druck nicht) und seit 1.11 per Preset Schwarzweiß-Druck (Grau, ungünstige Abweichungen kreuzschraffiert). Im Dunkelmodus gilt das ChartKitchen-Paar #3FB3C2 / #E4635F.
 
 > **Danke an IBCS.** Das Visual ist stark von den Ideen der IBCS® – International Business Communication Standards inspiriert. Ohne ihre großartigen Ressourcen, die außergewöhnlichen Inhalte und vor allem die bahnbrechende konzeptionelle Arbeit wäre so etwas wie dieses Visual nicht möglich gewesen. Dafür: Danke. Nicht gesponsert, nicht lizenziert und nicht mit der IBCS Association verbunden.
 
-Diese Anleitung beschreibt den Stand der Version **1.10.0.0**. Alle Standardwerte der Einstellungs-Referenz sind gegen das Settings-Modell des Visuals geprüft. Neu in 1.10: der [ROI-Baum 11A wie im Blatt](#roi11a) (die Karten füllen die Kachel, eine Adresse wie `ROI@2026` lässt die Ellipse einen einzelnen Wert umkreisen, *Ellipse um* wählt die Zahl auch in der Mega-Tabelle) und die [Skala per Measure](#scalerole) (Rollen für Skalen-Maximum und Abweichungs-Skalen-Maximum, Skalen-Höchstminimum, Skalenwerte am DOM). Dazu der wählbare [Berichtsmonat](#reportmonth) aus Version 1.9, die nicht einzeln erschienen ist (Einstellung mit vier Modi und Rolle für einen getrennten Slicer). Die FC-Templates setzen ihn auf den letzten Monat des analysierten Szenarios. Neu in 1.8.5: Der fixierte Spaltenkopf steht bei Tabellen, die breiter als die Kachel sind, wieder über seinen Spalten. Neu in 1.8.4: Δ% „n.a.“ bei Vorzeichenwechsel und Referenz 0, Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins mit Kopf und einstellbarer Ausreißer-Schwelle, der FY-Kopf AC&FC nach Blatt 12G, flache Listen ohne Leerzeilen, „Ganze Kachel nutzen“ ohne Überlauf und die gerundete Null ohne Vorzeichen in allen Templates (Kapitel 06, 08 und 09, [Notation seit 1.8.4](#notation184)). Neu in 1.8.3: Margenwerte in der Wertkaskade (12G), die Notation wie im Referenzblatt für 11A, 12G und 12H (Kapitel 08). Neu in 1.8.2: Ellipse um die Δ-Zahl hervorgehobener Zeilen, relative Änderung der Margen im Δ%-Feld und Margen-Δ an der Achse abschaltbar (Kapitel 08). Neu in 1.7.1: Kachel-Zoom mit eigener Abweichungszone und Skalierungshinweis, Bestände in der Kachel als Stände, Ist = 0 in ungebuchten Monaten als nicht gebucht (Kapitel 06 und 11). Neu in 1.7: **Bestand & Fluss** mit den Templates T05A Bilanz und T05B Cashflow (Kapitel 05 und 07), **⚡ Nur Ausnahmen** (Kapitel 09), die Karten **Fläche** und **Toolbar-Farben** (Kapitel 08) sowie **Cross-Highlight** im Sankey (Kapitel 06 und 09). Neu in 1.6: die fünfte Ansicht Sankey (Kapitel 06) und die Schalter „Ansichten anbieten“ (Kapitel 08). Neu seit 1.5: die Skalierung nach IBCS 2.0 / ISO 24896 als Standard in allen Ansichten (eine Skala je Einheit, Ausreißerzone, Skalenhinweis; Kapitel 06), einklappbare Bedienleisten (☰, Kapitel 08) und die Auto-Headline als ganzer Satz. Seit 1.3 und 1.4: der Start-Hub (Kapitel 03) mit Template-Galerie nach Zweck, „🚀 Loslegen“, Schriftgrößen-Leiste HD · Full HD · UHD und Doku-Knopf, ☰ Start als erster Toolbar-Knopf, „↺ Zum Template zurück“ samt Wiederanwenden und die ruhige Landing-Karte für Leser.
+Diese Anleitung beschreibt den Stand der Version **1.11.0.0**. Alle Standardwerte der Einstellungs-Referenz sind gegen das Settings-Modell des Visuals geprüft. Neu in 1.11: drei [Tabellentypen](#tabletypes) (davon-Zeilen unter ihrer Summe, Top N mit Rest, Spalten-Kategorie auch in der Mega-Tabelle), die [neutrale Abweichung und der Schwarzweiß-Druck](#colors111), [Kommentare im Bericht, Quellenzeile und Bereinigung](#comments111), Platzhalter wie `{month}` in den Titeltexten und ein Fokus, der nach dem Klappen per Tastatur auf der Zeile bleibt. Neu in 1.10: der [ROI-Baum 11A wie im Blatt](#roi11a) (die Karten füllen die Kachel, eine Adresse wie `ROI@2026` lässt die Ellipse einen einzelnen Wert umkreisen, *Ellipse um* wählt die Zahl auch in der Mega-Tabelle) und die [Skala per Measure](#scalerole) (Rollen für Skalen-Maximum und Abweichungs-Skalen-Maximum, Skalen-Höchstminimum, Skalenwerte am DOM). Dazu der wählbare [Berichtsmonat](#reportmonth) aus Version 1.9, die nicht einzeln erschienen ist (Einstellung mit vier Modi und Rolle für einen getrennten Slicer). Die FC-Templates setzen ihn auf den letzten Monat des analysierten Szenarios. Neu in 1.8.5: Der fixierte Spaltenkopf steht bei Tabellen, die breiter als die Kachel sind, wieder über seinen Spalten. Neu in 1.8.4: Δ% „n.a.“ bei Vorzeichenwechsel und Referenz 0, Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins mit Kopf und einstellbarer Ausreißer-Schwelle, der FY-Kopf AC&FC nach Blatt 12G, flache Listen ohne Leerzeilen, „Ganze Kachel nutzen“ ohne Überlauf und die gerundete Null ohne Vorzeichen in allen Templates (Kapitel 06, 08 und 09, [Notation seit 1.8.4](#notation184)). Neu in 1.8.3: Margenwerte in der Wertkaskade (12G), die Notation wie im Referenzblatt für 11A, 12G und 12H (Kapitel 08). Neu in 1.8.2: Ellipse um die Δ-Zahl hervorgehobener Zeilen, relative Änderung der Margen im Δ%-Feld und Margen-Δ an der Achse abschaltbar (Kapitel 08). Neu in 1.7.1: Kachel-Zoom mit eigener Abweichungszone und Skalierungshinweis, Bestände in der Kachel als Stände, Ist = 0 in ungebuchten Monaten als nicht gebucht (Kapitel 06 und 11). Neu in 1.7: **Bestand & Fluss** mit den Templates T05A Bilanz und T05B Cashflow (Kapitel 05 und 07), **⚡ Nur Ausnahmen** (Kapitel 09), die Karten **Fläche** und **Toolbar-Farben** (Kapitel 08) sowie **Cross-Highlight** im Sankey (Kapitel 06 und 09). Neu in 1.6: die fünfte Ansicht Sankey (Kapitel 06) und die Schalter „Ansichten anbieten“ (Kapitel 08). Neu seit 1.5: die Skalierung nach IBCS 2.0 / ISO 24896 als Standard in allen Ansichten (eine Skala je Einheit, Ausreißerzone, Skalenhinweis; Kapitel 06), einklappbare Bedienleisten (☰, Kapitel 08) und die Auto-Headline als ganzer Satz. Seit 1.3 und 1.4: der Start-Hub (Kapitel 03) mit Template-Galerie nach Zweck, „🚀 Loslegen“, Schriftgrößen-Leiste HD · Full HD · UHD und Doku-Knopf, ☰ Start als erster Toolbar-Knopf, „↺ Zum Template zurück“ samt Wiederanwenden und die ruhige Landing-Karte für Leser.
 
 ## 02 · Die Produktfamilie
 
@@ -96,7 +96,7 @@ Wer eines der beiden Visuals bedienen kann, kann auch das andere: Einstieg, Vorl
 | **Start-Hub** 🚀 Loslegen plus vier Knöpfe: Tour · Vorlagen-Galerie · Demo · Felder erklären — nur im Bearbeitungsmodus. | Tour mit 11 Karten, Demo = Galerie der 14 Chart-Typen, Feld-Intro mit allen 19 Rollen. | Tour mit 8 Karten (echte Mini-Renderings), Demo = Beispiel-GuV, Feld-Intro mit allen 23 Rollen. |
 | **Vorlagen als Presets** Galerie nach Zweck; ein Klick setzt alle Schalter, danach ist alles frei. „↺ Zum Template zurück“ stellt den Vorlagen-Stand wieder her. | 11 IBCS-Chart-Vorlagen C01–C13 (ohne C07/C11) in vier Gruppen; ↺ unten links im Chart. | 19 IBCS-Tabellen-Templates T01A–12H und T05A/T05B plus klassische Tabelle in fünf Gruppen; ↺ neben dem Template-Dropdown. |
 | **Schriftgröße HD · Full HD · UHD** Leiste unten auf jeder Hub-Seite, rechts daneben „📖 Doku öffnen“. | Speichert *Datenbeschriftungen → Größen-Preset* (im Formatbereich Kompakt · Full HD · Präsentation; ×1 · ×1,5 · ×2). | Speichert *Stil → Schriftgrößen-Preset* (HD · Full HD · UHD; ×1 · ×1,25 · ×1,6). |
-| **IBCS-Notation, Teal als Standard** AC voll, PY grau, PL Rahmen, FC schraffiert; günstige Abweichungen Teal statt Grün — lesbar bei Rot-Grün-Schwäche. | Teal #1E8F9E · Rot #D64541; Farbpreset Blau/Orange. | Teal #0E8585 · Rot #E02B1D; Presets IBCS-Grün und Blau/Orange. |
+| **IBCS-Notation, Teal als Standard** AC voll, PY grau, PL Rahmen, FC schraffiert; günstige Abweichungen Teal statt Grün — lesbar bei Rot-Grün-Schwäche. | Teal #1E8F9E · Rot #D64541; Farbpreset Blau/Orange. | Teal #0E8585 · Rot #E02B1D; Presets IBCS-Grün, Blau/Orange und Schwarzweiß-Druck. |
 | **Vier Sprachen** Deutsch, Englisch, Spanisch, Japanisch — folgt der Berichtssprache, auch im Hub. | Formatbereich, Chart-Texte und Hub. | Formatbereich, Toolbar, Statement und Hub. |
 | **Dark Mode & Hochkontrast** „Auto“ erkennt dunkle Berichts-Themes; im Hochkontrast tragen Muster statt Farben die Aussage. | *IBCS-Farben → Erscheinungsbild*. | *Stil → Erscheinungsbild*. |
 | **Tastatur** Alle Knöpfe per Tab, Enter oder Leertaste lösen aus, Esc geht eine Ebene zurück bzw. schließt. | Tour: ‹ ›, Pfeiltasten, Pos1/Ende. | Hub: Ziffern 1–4 öffnen die Knöpfe; Tour: ‹ › und Pfeiltasten. |
@@ -183,7 +183,7 @@ Leser, PDF-Export und Abos sehen nie Hub, Overlay oder Leiste. Ohne Daten zeigt 
 
 ### 1 · Visual importieren
 
-1. Lade die Datei [`pnlByDatenWG…1.10.0.0.pbiviz`](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.10.0.0.pbiviz) herunter (Endung `.pbiviz`, auch über den Button oben rechts).
+1. Lade die Datei [`pnlByDatenWG…1.11.0.0.pbiviz`](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.11.0.0.pbiviz) herunter (Endung `.pbiviz`, auch über den Button oben rechts).
 2. In Power BI Desktop: *Visualisierungen* → *⋯* → *Visual aus einer Datei importieren* und die `.pbiviz` wählen. Eine ältere Version wird dabei ersetzt.
 3. Das Visual großzügig aufziehen (mindestens etwa 1200 × 800 px) — Toolbar und zwei Spaltenblöcke brauchen Breite. Frisch auf der Seite zeigt es im Bearbeitungsmodus den **Start-Hub** (Kapitel 03): „🚀 Loslegen“ führt mit Häkchen durch Felder, Template und Feinschliff, „Demo ansehen“ öffnet die Beispiel-GuV, auf der Ansichten, Toolbar und Templates schon funktionieren.
 
@@ -227,14 +227,14 @@ Je Rolle höchstens ein Feld, die Ebenen-Spalten höchstens acht. Das Visual lie
 | PL (Plan / Budget) | Kennzahl | Plan- bzw. Budgetwert, umrandet gezeichnet — Basis für ΔPL; im Mega-Table auch analysiertes Szenario (Planrechnung, 12H). |
 | FC (Forecast) | Kennzahl | Forecast-Wert, schraffiert gezeichnet; kann im Mega-Table das analysierte Szenario sein (T02E/F, T03B, T04D/E). |
 | Periode (Monat) | Gruppierung | Monatsspalte für Sparklines, Monats- und YTD-Block, den zweiten Perioden-Block und die Monatskarten. Gelesen werden JJJJ-MM, JJJJ-MM-TT, ISO-Zeitstempel, JJJJ/MM, Datumsspalten, deutsche und englische Monatsnamen (lang/kurz, mit Jahr) und Zahlen 1–12. „Monat“ ist im Standard der letzte Monat *mit AC-Daten*, seit 1.9 wählbar ([Berichtsmonat](#reportmonth)); YTD ist das periodengleiche Fenster bis dorthin. |
-| Spalten-Kategorie | Gruppierung · 1.2 | Optional, nur klassische Tabelle: Der Spaltensatz des YTD-Blocks wiederholt sich je Wert dieses Felds (z. B. Segment oder Quartal) unter einer Gruppen-Kopfzeile, danach folgt der Gesamt-Block. Mega-Table, Balken und Waterfall ignorieren das Feld. |
-| Zeilentyp | Gruppierung | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (Groß-/Kleinschreibung egal). KPI ist eine Margenzeile: %-Anzeige, Δ in Prozentpunkten. Seit 1.7 darf in derselben Zelle ein Token folgen: `stock` (Bestand) oder `opening` (Anfangsbestand), z. B. `Account stock` — siehe „Bestand & Fluss“ unten. Seit 1.8 legt bei KPI-Zeilen ein Token das Zahlformat fest: `factor` (Kapitalumschlag 1,3) oder `amount` (Betrag mit Einheit), z. B. `KPI factor`. |
+| Spalten-Kategorie | Gruppierung · 1.2 | Optional, klassische Tabelle: Der Spaltensatz des YTD-Blocks wiederholt sich je Wert dieses Felds (z. B. Segment oder Quartal) unter einer Gruppen-Kopfzeile, danach folgt der Gesamt-Block. Seit 1.11 wiederholt auch die Mega-Tabelle ihren YTD-Block je Wert, wenn Mega-Table → *Spalten-Kategorie: ein Block je Wert* an ist; ohne den Schalter ignoriert sie das Feld. Balken und Waterfall ignorieren es immer. |
+| Zeilentyp | Gruppierung | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (Groß-/Kleinschreibung egal). KPI ist eine Margenzeile: %-Anzeige, Δ in Prozentpunkten. Seit 1.7 darf in derselben Zelle ein Token folgen: `stock` (Bestand) oder `opening` (Anfangsbestand), z. B. `Account stock` — siehe „Bestand & Fluss“ unten. Seit 1.8 legt bei KPI-Zeilen ein Token das Zahlformat fest: `factor` (Kapitalumschlag 1,3) oder `amount` (Betrag mit Einheit), z. B. `KPI factor`. Seit 1.11 macht das Token `davon` eine Konto- oder Summenzeile zur davon-Zeile (Teil der Elternzeile, nie summiert; Aliasse `thereof`, `ofwhich`, `of-which`, `darunter`, `うち`), und `neutral` bewertet die Abweichung der Zeile weder gut noch schlecht (Aliasse `neutr`, `wertneutral`). Beide stehen auch allein in der Zelle, `davon` heißt dann `Account davon` ([Tabellentypen](#tabletypes), [Farben](#colors111)). |
 | Formeldefinition | Gruppierung | Für Formel- und KPI-Zeilen, z. B. `[EBITDA]/[Umsatz]`: `+ − * /` und Klammern, Verweis per eindeutigem Zeilennamen, Formel auf Formel erlaubt. Ein Zirkelbezug erscheint als Fehler an der Zeile. |
 | Rechenvorzeichen (±1) | Gruppierung | Vorzeichen, mit dem die Zeile rechnet: Erlöse `1`, Kosten `-1`. Eine Zwischensumme ist Vorzeichen × Summe der Kinder. |
 | Anzeige invertieren | Gruppierung | Positiv anzeigen, obwohl der gerechnete Wert negativ ist (Kostenzeilen). Ändert nur die Anzeige, nicht die Rechnung. |
 | Abweichungsfarbe drehen | Gruppierung | Dreht die Bewertung günstig / ungünstig einer Zeile. |
 | Sortierung | Gruppierung | Zahl je Zeile, die die GuV-Reihenfolge innerhalb des Elternknotens festlegt (z. B. 10, 20, 30). |
-| Kommentar | Gruppierung | Kommentartext je Zeile — erscheint als nummerierter Marker (①, ②) mit Fußnote und im Tooltip. |
+| Kommentar | Gruppierung | Kommentartext je Zeile — erscheint als nummerierter Marker (①, ②) mit Fußnote und im Tooltip. Seit 1.11 lassen sich Kommentare zusätzlich im Bericht erfassen (Karte Kommentare, [Kapitel 07](#comments111)). |
 | Filter-Info (Fußzeile) | Kennzahl (Text) | Text-Measure mit dem aktuellen Filterkontext (z. B. per `CONCATENATEX`/`SELECTEDVALUE`) — erscheint als zweite Fußzeile, wenn die Filter-Fußzeile aktiv ist. Berichtsfilter sind für Custom Visuals sonst unsichtbar. |
 | Berichtsmonat | Kennzahl (Text oder Zahl) · 1.9 | Optional: Measure mit dem Berichtsmonat, etwa aus einem getrennten Monats-Slicer (`SELECTEDVALUE`). Gewinnt vor der Einstellung *Berichtsmonat*; die Periodenachse behält alle Monate. Siehe „Berichtsmonat (1.9)“ unten. |
 | Skalen-Maximum (Measure) | Kennzahl (Zahl) · 1.10 | Optional: ein Wert für das ganze Visual, es gilt der größte Wert der Abfrage. Über 0 gewinnt er vor *Skalen-Mindestmaximum (Werte)*, auch wenn er kleiner ist; leer oder ≤ 0 ohne Wirkung. So folgt die gemeinsame Skala mehrerer Visuals den Slicern. Siehe „Skala per Measure (1.10)“ unten. |
@@ -287,7 +287,7 @@ Zellen ohne Token liest das Visual wie vor 1.7 (ein Zeilentyp wie „net margin�
 
 ### Spalten-Kategorie (1.2)
 
-Ein Feld wie Segment oder Quartal in **Spalten-Kategorie** lässt die klassische Tabelle ihren Spaltensatz je Kategoriewert wiederholen — der Spaltensatz des YTD-Blocks (sonst des ersten Blocks) steht unter einer Gruppen-Kopfzeile je Wert, danach folgen die bisherigen Blöcke als „Gesamt“. Jede Kategorie rechnet vollständig, auch Formeln und Margen; die Monate liegen auf dem Kalender des Gesamtmodells, ein einheitlicher Δ-Maßstab gilt über alle Blöcke. Höchstens 24 Kategorien, weitere Werte nennt eine Fußnote. „% vom Umsatz“ und Σ-treue Rundung bleiben im Gesamt-Block. Die Measures müssen additiv sein (Gesamt = Summe der Kategorien), sonst zeigt der Gesamt-Block die Summe statt des Modellwerts. Mega-Table, Balken und Waterfall ignorieren die Rolle; im Bearbeitungsmodus steht dann ein Hinweis unter der Tabelle.
+Ein Feld wie Segment oder Quartal in **Spalten-Kategorie** lässt die klassische Tabelle ihren Spaltensatz je Kategoriewert wiederholen — der Spaltensatz des YTD-Blocks (sonst des ersten Blocks) steht unter einer Gruppen-Kopfzeile je Wert, danach folgen die bisherigen Blöcke als „Gesamt“. Jede Kategorie rechnet vollständig, auch Formeln und Margen; die Monate liegen auf dem Kalender des Gesamtmodells, ein einheitlicher Δ-Maßstab gilt über alle Blöcke. Höchstens 24 Kategorien, weitere Werte nennt eine Fußnote. „% vom Umsatz“ und Σ-treue Rundung bleiben im Gesamt-Block. Die Measures müssen additiv sein (Gesamt = Summe der Kategorien), sonst zeigt der Gesamt-Block die Summe statt des Modellwerts. Balken und Waterfall ignorieren die Rolle. Die Mega-Tabelle wiederholt seit 1.11 ihren YTD-Block (sonst den letzten Block) je Kategoriewert, wenn Mega-Table → *Spalten-Kategorie: ein Block je Wert* an ist ([Tabellentypen](#tabletypes)). Ohne den Schalter ignoriert sie das Feld wie bisher, und im Bearbeitungsmodus steht ein Hinweis unter der Tabelle.
 
 ### Berichtsmonat (1.9)
 
@@ -301,11 +301,12 @@ Der **Berichtsmonat** ist der Monat, über den die Tabelle spricht: Monatsblock,
 | Fester Monat (Textfeld) | Textfeld *Fester Berichtsmonat*: `2026-11`, `Nov`, `November` oder `11`; bei zwei Jahren auf der Achse der spätere | ein fest gewählter Stichtag |
 
 - **FC-Templates:** T01D, T02E, T02F, T03B, T04D und T04E setzen beim Anwenden „Letzter Monat des analysierten Szenarios“, alle anderen Templates „Letzter Monat mit AC-Daten“. Ein vor 1.9 angewendetes Template bleibt beim Standard, bis du es neu anwendest.
+- **T01D und die Dezimalen:** Jede Vorlage schreibt beim Anwenden ihre Dezimalstellen. T01D setzt *Dezimalstellen (Werte)* auf 0, weil das Blatt in ganzen Tausend rechnet. Werte in Mio. EUR werden dann zu 0 oder 1. Wer T01D auf andere Einheiten anwendet, setzt die Dezimalstellen nach der Vorlage neu.
 - **Dezember-Falle:** „Letzter Monat des analysierten Szenarios“ nimmt den letzten Monat mit AC- oder FC-Daten. Reicht die Prognose bis Dezember (der übliche Fall), zeigt ein frisch angewendetes FC-Template Dezember. Für den November des Blatts nimmst du dann den festen Monat oder die Rolle unten.
 - **FC-Measure liefert AC&FC:** Das Visual setzt Ist und Prognose nicht selbst zusammen. Liefert das FC-Measure in den Ist-Monaten das Ist und danach die Prognose, ist FC _November = Ist Januar bis August plus Prognose September bis November, wie im Blatt.
 - **Nur der Monat wandert:** Der Monatsblock zeigt die Werte des gewählten Monats, der _YTD-Block Januar bis zu diesem Monat. Weicht der Berichtsmonat vom Standard ab, lesen auch Balken, Zeilen-Waterfall, Werttreiberbaum, % vom Umsatz und die Margenzeilen dasselbe Fenster. FY-Block, Sparklines und die Monatssäulen der Baum-Kacheln zeigen weiter alle Monate.
 - **Kein Treffer:** Steht der feste Monat oder der Wert der Rolle nicht auf der Periodenachse (oder ist das Textfeld leer), zeigt die Tabelle den letzten Monat mit AC-Daten und nennt das unter der Tabelle. Das gilt auch, wenn die Einstellung auf einem anderen Modus steht.
-- **Titeltexte:** Blockköpfe, „_Nov“ und die automatische Periodenzeile folgen dem Monat. Ein fester Text in der Periodenzeile des Titelblocks („November 2026 FC“) wandert nicht mit.
+- **Titeltexte:** Blockköpfe, „_Nov“ und die automatische Periodenzeile folgen dem Monat. Ein fester Text in der Periodenzeile des Titelblocks („November 2026 FC“) wandert nicht mit. Seit 1.11 wandert ein eigener Text mit, wenn er Platzhalter enthält: `{month}` (Berichtsmonat wie im Monatsblock, „Juni“), `{mon}` („Jun“), `{ytd}` („Jan..Jun“) und `{year}`, deutsch auch `{monat}` und `{jahr}`, etwa „{month} {year} FC“ ([Kapitel 07](#comments111)).
 - **AC bleibt Pflicht:** Für eine reine Plan- oder Prognose-Tabelle genügt ein leeres AC-Measure.
 
 **Getrennter Slicer für den Berichtsmonat.** Ein Slicer direkt auf der Periode kürzt die Achse: FY-Blöcke und 12G verlieren dann die Monate nach der Auswahl. Besser ist eine eigene Monatstabelle ohne Beziehung zum Modell als Slicer (Einfachauswahl) und ein Measure in der Rolle *Berichtsmonat*. Die Rolle gewinnt vor der Einstellung, die Periodenachse behält alle Monate. Das Measure liefert Text oder Zahl (`2026-11`, `Nov`, `11` oder `202611`); ein Datum als Text liefern, zum Beispiel mit `FORMAT ( …, "yyyy-MM" )`.
@@ -322,7 +323,7 @@ Berichtsmonat =
 
 - **Der Wächter ist Pflicht:** `NOT ISEMPTY ( 'Fakt' )` hält das Measure für Konto-/Perioden-Kombinationen ohne Daten leer. Ohne ihn holt der Slicer-Wert Geisterzeilen und Perioden ohne Daten in die Tabelle (dieselbe Regel wie für jedes Measure, siehe DAX-Regeln unten; sie gilt auch für Filter-Info).
 - **Mehrfachauswahl oder kein Slicer:** Das Measure ist leer, dann gilt die Einstellung Berichtsmonat.
-- **Lesezeichen:** Ein Lesezeichen merkt sich den Slicer. Den Monat je Lesezeichen wechselst du deshalb über die Rolle mit getrenntem Slicer oder über „Letzter Monat der Periode“ mit einem Slicer auf der Periode. Verlass dich nicht darauf, dass ein Lesezeichen den festen Monat aus dem Formatbereich umschaltet.
+- **Lesezeichen:** Ein Lesezeichen schaltet den festen Monat aus dem Formatbereich nicht um, das hat der Test in Power BI Desktop bestätigt. Power-BI-Lesezeichen speichern Filter, Slicer und Sichtbarkeit, aber keine Formateigenschaften. Für einen Monat je Lesezeichen bindest du die Rolle *Berichtsmonat* an eine eigene Monatstabelle und legst einen Slicer darauf; das Lesezeichen speichert dann die Slicer-Auswahl. Ebenso geht „Letzter Monat der Periode“ mit einem Slicer auf der Periode. Eine eigene Unterzeile nennt den Monat mit dem Platzhalter `{month}` (1.11).
 
 ### Skala per Measure (1.10)
 
@@ -561,9 +562,76 @@ Der **ROI-Baum 11A** ist eine Vorlage der Galerie (Gruppe Report-Ansichten), kei
 
 Wer Berichte per PBIR schreibt, setzt in `columns` `treeCard: 'months'`, `treeStatus: false`, `treeLevel: 0`, `treeAllLabels: true`, `treeFill: true`, `highlight: 'ROI@2026'` und `highlightStyle: 'ellipse'`, dazu `"view":"tree"` im gespeicherten Zustand; `highlightTarget` nur, wenn es nicht `auto` sein soll ([TEMPLATE-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/TEMPLATE-GUIDE.md), Rezept 11A).
 
+### Tabellentypen (1.11)
+
+Drei Bausteine, die Finanztabellen oft brauchen: Teilbeträge unter ihrer Summe, lange Listen mit einem Rest und Segmente nebeneinander. Keine Vorlage schaltet sie ein; sie ergänzen jede Vorlage und die klassische Tabelle. Ohne die neuen Einstellungen und Token rendert ein Bericht wie in 1.10.
+
+**„davon“-Zeilen.** Eine davon-Zeile ist ein Teil ihrer Elternzeile, etwa die Sozialabgaben im Personalaufwand. Du markierst sie im *Zeilentyp* mit dem Token `davon` (allein oder hinter dem Zeilentyp, z. B. `Account davon`; Aliasse `thereof`, `ofwhich`, `of-which`, `darunter`, `うち`) oder trägst ihre Namen oder IDs kommagetrennt unter Spalten & Mega-Table → Tabelle → *„davon“-Zeilen* ein (ohne Datenspalte).
+
+- **Nie summiert:** Die Zeile geht in keine Summe, keine Gesamtzeile, keine Formel über die Elternzeile, keine Kaskade (Zeilen-Waterfall, 12A, T04), keinen Baum und keinen Sankey ein. Mit Σ-treuer Rundung rundet sie für sich.
+- **Darstellung:** In klassischer Tabelle und Mega-Tabelle steht sie kleiner und in weicher Tinte, ihr Name beginnt mit „davon …“ in der Berichtssprache, solange er nicht schon so beginnt. In der Mega-Tabelle steht sie unter ihrer Summe, eine Stufe eingerückt und ohne Vorzeichen, und wandert beim Sortieren mit ihrer Elternzeile.
+- **Elternzeile:** Hat eine Zeile nur davon-Zeilen als Kinder, behält sie ihren eigenen Wert und bleibt eine Detailzeile (nicht fett).
+- **Ebenen-Modus mit Konto-ID:** Lege die davon-Zeile als Pfad unter das Konto, etwa `Personalaufwand / Sozialabgaben`. Das Visual hängt sie an das Konto gleichen Namens.
+- **Grenzen:** Formel-, KPI- und Trennzeilen ignorieren das Token. Verweist eine Formel direkt auf eine davon-Zeile, rechnet sie mit deren Wert. Bis 1.10 war „davon“ allein in der Zeilentyp-Spalte eine gewöhnliche Kontozeile; solche Zeilen zählen seit 1.11 nicht mehr in die Summe.
+
+**Top N mit Rest.** Tabelle → *Top N mit Rest* = 5 behält in jeder Liste von Detailzeilen (Zeilen ohne Kinder unter einer Elternzeile, etwa Kunden, Produkte oder Länder) die fünf größten Zeilen. Der Rest wird eine Zeile am Ende der Liste, „Übrige (n)“; einen eigenen Namen setzt *Name der Restzeile*, `{0}` steht für die Anzahl.
+
+- **Rangfolge:** nach dem Betrag des analysierten Szenarios über die Periode (in der Mega-Tabelle der Minuend, sonst AC). Eine Zeile der Daten namens „Other“, „Sonstige“, „Übrige“ oder „Rest“ zählt nie zu den N, sie geht in den Rest. Ein Rest aus nur einer Zeile entsteht nicht.
+- **Summen bleiben exakt.** Der Tooltip der Restzeile nennt die zusammengefassten Zeilen („Zusammengefasst: …“); in der klassischen Tabelle steht sie in weicher Kursive.
+- **Wo:** klassische Tabelle, Mega-Tabelle (die Restzeile bleibt beim Sortieren unten) und Zeilen-Waterfall. Baum, Sankey und Balken behalten jede Zeile. Mit ⚡ „ausblenden“ wirkt erst die Regel der Ausnahmen, danach Top N.
+
+**Spalten-Kategorie in der Mega-Tabelle.** Feld *Spalten-Kategorie* binden und Mega-Table → *Spalten-Kategorie: ein Block je Wert* einschalten. Der YTD-Block (sonst der letzte Block) wiederholt sich je Kategoriewert, etwa je Segment, danach folgen die Gesamt-Blöcke („Gesamt · …“); die Zeilenbeschriftung steht vorn.
+
+- **Eigenes Modell je Kategorie:** Formeln, Margen und Bestände rechnen im Fenster der Kategorie. Alle Blöcke teilen eine Skala, die Sortierung folgt dem Gesamt-Block, und nur dort gilt die Σ-treue Rundung.
+- **Breite:** Jede Kategorie bringt den ganzen Spaltensatz mit; ab etwa drei Kategorien scrollt die Kachel quer.
+- **Ohne Schalter** ignoriert die Mega-Tabelle das Feld wie bis 1.10, im Bearbeitungsmodus nennt ein Hinweis unter der Tabelle das. Die Measures müssen additiv sein wie in der klassischen Tabelle (Kapitel 05).
+
+### Farben: neutrale Abweichung und Schwarzweiß-Druck (1.11)
+
+**Neutrale Abweichung.** Manche Zeilen haben keine Richtung, die gut oder schlecht ist, etwa die Zahl der Mitarbeitenden oder ein Währungseffekt. Das Token `neutral` im Zeilentyp (Aliasse `neutr`, `wertneutral`) oder Stil → *Neutrale Abweichungen (Zeilen)* (Namen oder IDs, kommagetrennt) zeichnet ihre Δ-Balken, Pins, Wasserfallstufen und Baumkarten in der neutralen Farbe: Standard Blau #3A6FB0 (dunkel #6FA0DC), wählbar unter *Farbe neutrale Δ (Überschreibung)*.
+
+- **Keine Wertung:** nie rot oder grün, nie Schwellen-Rot, nie das Muster für „ungünstig“. Die Auto-Botschaft nennt diese Zeilen nicht als Treiber.
+- **Legende:** Sie zeigt „neutrale Δ“, sobald eine solche Zeile vorkommt.
+- **⚡ Nur Ausnahmen** misst neutrale Zeilen wie jede andere, denn ⚡ fragt nach der Richtung der Abweichung, nicht nach ihrer Bewertung.
+
+**Schwarzweiß-Druck.** Stil → *Abweichungsfarben-Preset* = *Schwarzweiß-Druck* macht die Tabelle ohne Farbe lesbar. Die Kreuzschraffur ist der zweite Kanal neben dem Grauwert:
+
+| Element | Günstig | Ungünstig | Neutral |
+| --- | --- | --- | --- |
+| Δ-Balken, Wasserfallstufen | dunkelgrau | schwarz mit Kreuzschraffur | mittelgrau |
+| Δ%-Pins, Ausreißer-Pfeile | dunkelgrau | Pin-Kopf als Ring, Ausreißer-Pfeil hohl | mittelgrau |
+| Δ-Zahlen unter der Schwelle | unterstrichen statt rot |  |  |
+
+- **Legende und Fußzeile:** Die Legende zeigt ein kreuzschraffiertes Kästchen, Hinweis- und Fußzeile nennen die dokumentierte Abweichung (günstig grau statt grün, ungünstig kreuzschraffiert statt rot).
+- **Vorrang:** Ein eigener Farbwähler für „ungünstig“ schaltet die Kreuzschraffur ab. Hoher Kontrast hat Vorrang, dort bleibt „ungünstig“ hohl. Baum und Sankey übernehmen nur die Grautöne.
+- **Blau / Orange** bleibt die Wahl bei Rot-Grün-Sehschwäche am Bildschirm. Im Schwarzweiß-Druck werden beide Farben zu ähnlichem Grau; die Beschreibung im Formatbereich ist seit 1.11 entsprechend korrigiert.
+
+### Kommentare, Quelle und Bereinigung (1.11)
+
+**Kommentare im Bericht.** Neben der Rolle *Kommentar* lassen sich Kommentare direkt im Bericht erfassen. Karte *Kommentare* → *Kommentarmodus* einschalten, dann im Bearbeitungsmodus auf eine Zeilenbeschriftung klicken (klassische Tabelle oder Mega-Tabelle).
+
+- **Eingabe:** Ein kleines Eingabefeld öffnet sich. `Strg`+`Enter` speichert, `Esc` bricht ab, „Löschen“ entfernt den Kommentar. Der Text wird im Bericht gespeichert und wandert mit der PBIX.
+- **Anzeige:** Der Text steht mit „✎“ hinter dem Kommentar aus dem Feld, mit Marker und Fußnote in allen Ansichten und im Export.
+- **Solange der Modus an ist:** Ein Klick auf die Beschriftung klappt die Zeile nicht. In der klassischen Tabelle klappt weiter der Pfeil ▾, in der Mega-Tabelle klappt im Modus keine Zeile; die Zahlen selektieren wie gewohnt. Eine Hinweiszeile über dem Titel nennt den Modus. Das Eingabefeld öffnet nur per Maus.
+- **Leser** sehen die Kommentare, nie den Editor und nie den Hinweis.
+- **PBIR:** Die Kommentare stehen im versteckten `commentsPanel.userComments` als JSON nach Zeilen-ID (Konto-ID, im Ebenen-Modus ohne Konto `L:Ebene1¦Ebene2`), etwa `{ "4100": "Einmaleffekt Lizenz" }`. Das lässt sich vorkonfigurieren; leere Texte zählen nicht.
+
+**Quelle, Datenstand und Bereinigung.** Titelblock → *Quelle* und *Datenstand* drucken unter dem Statement eine Zeile „Quelle: … · Stand: …“, auch im Export. *Bereinigung (Fußnote mit *)* setzt ein Sternchen hinter die Kennzahlzeile des Titels, auch hinter einen eigenen Text, und druckt den Hinweis als Fußnote „* …“, z. B. „währungsbereinigt“.
+
+**Platzhalter in den Titeltexten.** Zeile 1 bis 3, Message-Zeile, Fußzeile, Quelle, Datenstand und Bereinigung verstehen Platzhalter in geschweiften Klammern (Groß- und Kleinschreibung egal). Sie folgen dem [Berichtsmonat](#reportmonth):
+
+| Platzhalter | Wird zu | Beispiel |
+| --- | --- | --- |
+| `{month}` · `{monat}` | Berichtsmonat wie im Monatsblock | Juni |
+| `{mon}` | Berichtsmonat kurz | Jun |
+| `{ytd}` | Fenster des _YTD-Blocks | Jan..Jun |
+| `{year}` · `{jahr}` | Jahr der Periode | 2026 |
+
+So nennt eine eigene Unterzeile wie „{month} {year} · AC vs. PL“ den Monat, den Slicer oder Rolle Berichtsmonat gerade zeigen. Texte ohne geschweifte Klammern bleiben, wie sie sind.
+
 ## 08 · Einstellungs-Referenz
 
-Der Formatbereich hat zwölf Karten in dieser Reihenfolge: **Spalten & Mega-Table** → **Darstellung & Toolbar** → **Ausnahmen** (1.7) → **Toolbar-Farben** (1.7) → **Zahlen** → **Szenario-Begriffe** → **Stil** → **Fläche** (1.7) → **Titelblock** → **Hierarchie** → **Bestand & Fluss** (1.7) → **Leer-Zustand**. Die Tabellen listen alle Einstellungen mit Optionen und Standardwert; die Namen entsprechen der deutschen Oberfläche.
+Der Formatbereich hat dreizehn Karten in dieser Reihenfolge: **Spalten & Mega-Table** → **Darstellung & Toolbar** → **Ausnahmen** (1.7) → **Toolbar-Farben** (1.7) → **Zahlen** → **Szenario-Begriffe** → **Stil** → **Fläche** (1.7) → **Titelblock** → **Kommentare** (1.11) → **Hierarchie** → **Bestand & Fluss** (1.7) → **Leer-Zustand**. Die Tabellen listen alle Einstellungen mit Optionen und Standardwert; die Namen entsprechen der deutschen Oberfläche.
 
 > **Sichtbarkeit:** Der Formatbereich zeigt nur, was zur aktuellen Ansicht und zu den gebundenen Feldern passt — die Mega-Table-Gruppe nur in der Ansicht Tabelle, die Werttreiberbaum-Gruppe nur in Baum und Sankey, ΔPY-Schalter nur mit PY, Schwellen-Felder nur bei eingeschalteten Schwellen. Ein ausgeblendeter Schalter behält seinen Wert; die Ausblendung ändert nie, was gerendert wird. Ohne Daten (und in der Demo) bleibt alles sichtbar. Die Hinweise „Sichtbar …“ in den Tabellen nennen diese Bedingungen.
 
@@ -612,6 +680,7 @@ Seit 1.2 die erste Gruppe der Karte. Sichtbar in der Ansicht Tabelle. Jeder Scha
 | Sortierung (Strukturdaten) | Je Zwischensummen-Block; Zeilen namens Sonstige … bleiben unten. Sichtbar bei Strukturdaten. | Optionen: Kategoriereihenfolge \| AC/FC absteigend \| Δ absteigend \| Δ% absteigend (1.8) · Standard „Kategoriereihenfolge“ |
 | Sortierender Block | Welcher Perioden-Block die Reihenfolge bestimmt. Sichtbar bei Strukturdaten, zweitem Block, Periode und einer Sortierung außer Kategoriereihenfolge. | Optionen: Monats-Block \| YTD-Block · Standard „YTD-Block“ |
 | Blockreihenfolge beibehalten (1.8) | Zwischensummen-Blöcke (Regionen) bleiben in Kategoriereihenfolge, sortiert werden nur die Zeilen darin, wie in den IBCS-Blättern; einzelne Zeilen zwischen den Blöcken werden untereinander gereiht. Aus: die Blöcke werden zusätzlich nach ihrer Summe sortiert. Alle sortierenden Templates setzen den Schalter. Sichtbar bei Strukturdaten mit Zwischensummen und einer Sortierung außer Kategoriereihenfolge. | An / Aus · Standard Aus |
+| Spalten-Kategorie: ein Block je Wert (1.11) | Braucht das Feld Spalten-Kategorie. Der YTD-Block (sonst der letzte Block) wiederholt sich für jeden Kategoriewert (Segment, Region, Quartal), die Gesamt-Blöcke folgen; die Zeilenbeschriftung steht vorn. Jede Kategorie rechnet ein eigenes Modell (Formeln, Margen, Bestände), alle Blöcke teilen eine Skala. Aus: Die Mega-Tabelle ignoriert das Feld wie bis 1.10 ([Tabellentypen](#tabletypes)). | An / Aus · Standard Aus |
 
 #### Tabelle
 
@@ -641,6 +710,9 @@ Klassische Tabelle, Balken und Wasserfall. Die Vorgaben dieser Gruppe gelten bei
 | Ellipse um (1.10) | Welche Zahl einer hervorgehobenen Zeile umkreist wird. Automatisch wie bisher (Mega-Tabelle: die Δ-Zahl der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks; Werttreiberbaum: das Δ der Karte, sonst Δ %). Wert, Abweichung Δ oder Abweichung Δ %: diese Zahl des letzten Blocks (Mega-Tabelle) bzw. der Karte (Baum). Alle Zahlen der Kategorie: jede Zahl der Zeile. Die Ziele im Einzelnen stehen unter [ROI-Baum 11A und Ellipse am Wert](#roi11a). Sichtbar mit Art der Hervorhebung „Ellipse um die Δ-Zahl“ oder „Band und Ellipse“. | Optionen: Automatisch (Δ-Zahl wie bisher) \| Alle Zahlen der Kategorie \| Wert \| Abweichung Δ \| Abweichung Δ % · Standard „Automatisch (Δ-Zahl wie bisher)“ |
 | Wesentlichkeit ab (absolut) | Abweichungen unter diesem absoluten Betrag (Dateneinheiten, vor k/m-Skalierung) werden in sanftem Grau statt in den Abweichungsfarben dargestellt — Zahlen, Balken, Pins und Wasserfall-Stufen. 0 = aus. Die Toolbar-Gruppe Ausnahmen (⚡) bietet diesen Wert als absolute Schwelle an (Kapitel 09). | ≥ 0 · Standard 0 |
 | Wesentlichkeit ab (%) | Abweichungen unter diesem Δ % werden in sanftem Grau dargestellt. Sind beide Schwellen gesetzt, muss eine Abweichung beide überschreiten, um farbig zu sein. 0 = aus. | 0–100 · Standard 0 |
+| „davon“-Zeilen (1.11) | Kommagetrennte Zeilennamen (oder IDs), ohne Groß-/Kleinschreibung: Diese Zeilen sind ein Teil ihrer Elternzeile („davon“). Sie stehen unter ihr, kleiner und eingerückt, und gehen in keine Summe, keine Kaskade und keinen Baum ein. Das Zeilentyp-Token `davon` wirkt je Zeile genauso ([Tabellentypen](#tabletypes)). Leer = aus. | Text · Standard leer |
+| Top N mit Rest (1.11) | Jede Liste von Detailzeilen (Zeilen ohne Kinder unter einer Elternzeile, z. B. Produkte oder Kunden) behält ihre N größten Zeilen nach dem Betrag des analysierten Szenarios; der Rest wird zu einer Zeile am Ende der Liste. Summen bleiben exakt. Klassische Tabelle, Mega-Tabelle und Wasserfall; Baum, Sankey und Balken behalten jede Zeile. 0 = aus. | 0 bis 50 · Standard 0 |
+| Name der Restzeile (1.11) | Leer = „Übrige (n)“ in der Berichtssprache; `{0}` steht für die Zahl der zusammengefassten Zeilen. Sichtbar mit Top N mit Rest über 0. | Text · Standard leer |
 
 #### Werttreiberbaum
 
@@ -759,10 +831,12 @@ Hausbegriffe für AC, PY, PL und FC — etwa „Ist“, „VJ“ oder „Budget�
 | Einstellung | Beschreibung | Optionen / Standard |
 | --- | --- | --- |
 | Erscheinungsbild | Dark Mode: „Auto“ erkennt dunkle Berichts-Themes an der Hintergrundfarbe (Luminanz unter 0,35) und stellt Tinte, Achsen und Flächen auf helle Töne um; von Hand dunkel gefärbte Seiten brauchen „Dunkel“. Im hellen Bericht rendert Auto identisch zu Hell. | Optionen: Auto (Berichtsthema folgen) \| Hell \| Dunkel · Standard „Auto (Berichtsthema folgen)“ |
-| Abweichungsfarben-Preset | Blau / Orange ist das ColorBrewer-Paar #2C7BB6 / #E66101 (dunkel #5BA3DC / #F0821E) — auch bei vollständiger Farbenblindheit und im Schwarzweiß-Druck unterscheidbar. Auto behält die Abweichungsfarben darunter. Die beiden Farbwähler übersteuern weiterhin. | Optionen: Wie Abweichungsfarben (Teal / IBCS) \| Teal / Rot (farbfehlsicht-tauglich) \| IBCS Grün / Rot \| Blau / Orange (ColorBrewer) · Standard „Wie Abweichungsfarben (Teal / IBCS)“ |
+| Abweichungsfarben-Preset | Blau / Orange ist das ColorBrewer-Paar #2C7BB6 / #E66101 (dunkel #5BA3DC / #F0821E), bei Rot-Grün-Sehschwäche unterscheidbar; im Schwarzweiß-Druck werden beide zu ähnlichem Grau (Beschreibung 1.11 korrigiert). Seit 1.11 *Schwarzweiß-Druck*: günstig dunkelgrau, ungünstig schwarz kreuzschraffiert (Pin-Köpfe als Ring), neutral mittelgrau, ohne Farbe lesbar ([Farben](#colors111)). Auto behält die Abweichungsfarben darunter. Die beiden Farbwähler übersteuern weiterhin; ein Wähler für „ungünstig“ schaltet die Kreuzschraffur ab. | Optionen: Wie Abweichungsfarben (Teal / IBCS) \| Teal / Rot (farbfehlsicht-tauglich) \| IBCS Grün / Rot \| Blau / Orange (ColorBrewer) \| Schwarzweiß-Druck (Grau, ungünstig kreuzschraffiert) (1.11) · Standard „Wie Abweichungsfarben (Teal / IBCS)“ |
 | Abweichungsfarben | Teal ersetzt IBCS-Grün, damit es bei Rot-Grün-Sehschwäche lesbar bleibt (dokumentierte Abweichung). Sichtbar, solange das Preset auf „Wie Abweichungsfarben“ steht. | Optionen: Teal-Abweichung (farbfehlsichtig-tauglich) \| IBCS-Grün klassisch · Standard „Teal-Abweichung“ |
 | Farbe günstige Δ (Überschreibung) | Leer = Farbe des Abweichungsmodus. | Farbe · Standard leer |
 | Farbe ungünstige Δ (Überschreibung) | Leer = Farbe des Abweichungsmodus. | Farbe · Standard leer |
+| Neutrale Abweichungen (Zeilen) (1.11) | Kommagetrennte Zeilennamen (oder IDs), ohne Groß-/Kleinschreibung: Ihre Δ-Elemente stehen in der neutralen Farbe, nie rot oder grün, und werden unter einer Schwelle nie rot. Das Zeilentyp-Token `neutral` wirkt je Zeile genauso ([Farben](#colors111)). Leer = aus. | Text · Standard leer |
+| Farbe neutrale Δ (Überschreibung) (1.11) | Leer = Blau #3A6FB0 (dunkel #6FA0DC); Schwarzweiß-Druck: mittelgrau; hoher Kontrast: Vordergrund. | Farbe · Standard leer |
 | Akzentfarbe Bedienelemente | Aktive Toolbar-Knöpfe, Zurück-Knopf und Breadcrumb-Hover — nie Datenmarken oder Achsen. | Farbe · Standard #404040 |
 | Hintergrund Seite | Grund des Statements, des Baums und der Kachel-Ansicht (im Dunkelmodus dunkel). | Farbe · Standard #FFFFFF |
 | Hintergrund Kacheln | Füllung der Baumkarten, Kacheln und des Hover-Panels (im Dunkelmodus dunkel). | Farbe · Standard #FFFFFF |
@@ -803,7 +877,7 @@ Wie viel der Kachel das Statement nutzt. Der Schalter steht standardmäßig aus;
 
 ### Titelblock
 
-Der dreizeilige IBCS-Titel (Berichtseinheit · Kennzahl + Einheit · Zeitraum + Szenarien) mit Botschaft, Headline und Fußzeilen. Alle Felder außer dem Hauptschalter sind nur bei eingeschaltetem Titelblock sichtbar.
+Der dreizeilige IBCS-Titel (Berichtseinheit · Kennzahl + Einheit · Zeitraum + Szenarien) mit Botschaft, Headline und Fußzeilen. Alle Felder außer dem Hauptschalter und den drei Feldern der Quellenzeile (1.11) sind nur bei eingeschaltetem Titelblock sichtbar.
 
 | Einstellung | Beschreibung | Optionen / Standard |
 | --- | --- | --- |
@@ -815,7 +889,20 @@ Der dreizeilige IBCS-Titel (Berichtseinheit · Kennzahl + Einheit · Zeitraum + 
 | Automatische Botschaft | Erzeugt die Botschafts-Zeile aus der Abweichung der Ergebniszeile und dem stärksten / schwächsten Treiber, wenn keine eigene Botschaft eingegeben ist. Seit 1.5 ein ganzer Satz, z. B. „EBIT liegt 691 Tsd. EUR (−29 %) unter Vorjahr; stärkster Treiber ist Lizenzen mit +120 Tsd. EUR Mehrertrag, größte Belastung ist Logistik mit +813 Tsd. EUR Mehrkosten.“ Die Einheit kommt aus der zweiten Titelzeile („… in Mio. EUR“), sonst aus Skalierung und Einheit; ist der Minuend nicht AC, steht das Szenario im Satz („liegt im Plan …“). | An / Aus · Standard Aus |
 | Headline-Slot (große Botschaft) | Zeigt die Botschaft als große Headline neben dem Titel (Layout der IBCS-12er-Serie); ohne eigene Botschaft die generierte Auto-Botschaft. 12G und 12H schalten ihn an. | An / Aus · Standard Aus |
 | Fußzeile (Datenstand · Quelle) | Fußzeile unter dem Statement — z. B. Datenstand und Quelle; wird auch im Export gedruckt. | Text · Standard leer |
+| Quelle (1.11) | Woher die Zahlen kommen; gedruckt unter dem Statement als „Quelle: …“, auch im Export. Leer = keine Quellenzeile. Sichtbar auch bei ausgeschaltetem Titelblock, ebenso Datenstand und Bereinigung. | Text · Standard leer |
+| Datenstand (1.11) | Datum oder Stand der Daten, in derselben Zeile als „Stand: …“. Leer = keiner. | Text · Standard leer |
+| Bereinigung (Fußnote mit *) (1.11) | Markiert die Kennzahlzeile des Titels mit einem Sternchen und druckt den Hinweis als Fußnote „* …“, z. B. bereinigt um Währungs- oder Inflationseffekte. Leer = keine Markierung. | Text · Standard leer |
 | Filter-Fußzeile anzeigen | Zweite Fußzeile mit dem Filterkontext: die gebundene „Filter-Info“-Text-Measure (Report-Filter sind für Custom Visuals nicht sichtbar) plus der eigene Zustand des Visuals — ausgeblendete Nullzeilen, Szenario-Sicht des Lesers. | An / Aus · Standard Aus |
+
+**Platzhalter (1.11):** Zeile 1 bis 3, Message-Zeile, Fußzeile, Quelle, Datenstand und Bereinigung ersetzen `{month}`, `{mon}`, `{ytd}` und `{year}` (deutsch auch `{monat}`, `{jahr}`) durch den Berichtsmonat. Texte ohne geschweifte Klammern bleiben unverändert ([Kapitel 07](#comments111)).
+
+### Kommentare (1.11)
+
+Im Bericht erfasste Kommentare, neben der Rolle Kommentar. Ablauf und Anzeige stehen in [Kapitel 07](#comments111).
+
+| Einstellung | Beschreibung | Optionen / Standard |
+| --- | --- | --- |
+| Kommentarmodus | Im Bearbeitungsmodus öffnet ein Klick auf eine Zeilenbeschriftung (klassische Tabelle, Mega-Tabelle) ein Eingabefeld, statt die Zeile zu klappen; `Strg`+`Enter` speichert, `Esc` bricht ab. Der Kommentar wird im Bericht gespeichert (wandert mit der PBIX) und bekommt Marker und Fußnote wie das Kommentarfeld. Leser und Exporte sehen die Kommentare, nie den Editor. | An / Aus · Standard Aus |
 
 ### Hierarchie
 
@@ -844,7 +931,7 @@ Was das Visual zeigt, wenn nichts darzustellen ist. Start-Hub, Demo und Feld-Int
 | Eigener Titel | Ersetzt die Überschrift, wenn nichts dargestellt wird (im Lesemodus keine Felder gebunden oder Auswahl ohne Zeilen). Leer = Standardtext. | Text · Standard leer |
 | Eigener Text | Textkörper unter dem Titel im Leer-Zustand — z. B. ein Hinweis, welche Filter der Leser prüfen soll. Leer = Standardtext. | Text · Standard leer |
 
-> Zwei Properties stehen nicht im Formatbereich: `columns.templateApplied` (zuletzt angewendetes Template, Echo-Guard) und `state.uiState` (der Leser-Zustand der Toolbar als JSON, lesezeichenfähig). Property-Namen, Typen und das Schema für das PBIR-Authoring stehen im [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md).
+> Drei Properties stehen nicht im Formatbereich: `columns.templateApplied` (zuletzt angewendetes Template, Echo-Guard), `state.uiState` (der Leser-Zustand der Toolbar als JSON, lesezeichenfähig) und seit 1.11 `commentsPanel.userComments` (die im Bericht erfassten Kommentare als JSON nach Zeilen-ID). Property-Namen, Typen und das Schema für das PBIR-Authoring stehen im [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md).
 
 ## 09 · Interaktion
 
@@ -941,7 +1028,7 @@ Seit 1.7 versteht das Visual das *Hervorheben*. Klickt ein Leser in einem andere
 
 ### Lesezeichen (Bookmarks)
 
-Alle Toolbar-Zustände sind im Bericht gespeichert und lesezeichenfähig: Ansicht, Spalten-Preset und Wertspalten, Δ-Referenz, Einheit, Dichte, Optionen, Perioden-Blöcke, zugeklappte Zeilen und offene Sparklines, Wurzel, Faltung, Karten-Diagramm, Status und Zoom des Baums (der Sankey teilt Wurzel, Faltung und Zoom) sowie die Leser-Sicht des Mega-Tables und der Zustand von ⚡ Nur Ausnahmen (Schalter, Schwellen, Referenz, Richtung, Modus). Ein Lesezeichen mit einem fremden Zustand wirkt sofort. Eine im Formatbereich geänderte Vorgabe gewinnt nur für die geänderte Einstellung, die übrigen Leser-Entscheidungen bleiben. Ein Lesezeichen mit Selektion stellt den Filter über Power BI wieder her; die Markierung im Visual wird dabei nicht nachgezeichnet, ein Lesezeichen ohne Selektion entfernt sie. Zeigt ein Lesezeichen auf eine inzwischen nicht mehr angebotene Ansicht, erscheint die erste angebotene (Kapitel 08). Für Lesezeichen je Monat nimm die Rolle Berichtsmonat mit getrenntem Slicer, siehe [Berichtsmonat (1.9)](#reportmonth).
+Alle Toolbar-Zustände sind im Bericht gespeichert und lesezeichenfähig: Ansicht, Spalten-Preset und Wertspalten, Δ-Referenz, Einheit, Dichte, Optionen, Perioden-Blöcke, zugeklappte Zeilen und offene Sparklines, Wurzel, Faltung, Karten-Diagramm, Status und Zoom des Baums (der Sankey teilt Wurzel, Faltung und Zoom) sowie die Leser-Sicht des Mega-Tables und der Zustand von ⚡ Nur Ausnahmen (Schalter, Schwellen, Referenz, Richtung, Modus). Ein Lesezeichen mit einem fremden Zustand wirkt sofort. Eine im Formatbereich geänderte Vorgabe gewinnt nur für die geänderte Einstellung, die übrigen Leser-Entscheidungen bleiben. Ein Lesezeichen mit Selektion stellt den Filter über Power BI wieder her; die Markierung im Visual wird dabei nicht nachgezeichnet, ein Lesezeichen ohne Selektion entfernt sie. Zeigt ein Lesezeichen auf eine inzwischen nicht mehr angebotene Ansicht, erscheint die erste angebotene (Kapitel 08). Formateigenschaften speichert ein Lesezeichen nicht: Den festen Berichtsmonat aus dem Formatbereich schaltet es nicht um. Für Lesezeichen je Monat nimm die Rolle Berichtsmonat mit getrenntem Slicer, siehe [Berichtsmonat (1.9)](#reportmonth).
 
 ### Tooltips
 
@@ -949,7 +1036,7 @@ In Tabelle, Mega-Table, Balken und Waterfall zeigen Zeilen, Zellen, Balken, Pins
 
 ### Tastatur
 
-Toolbar-Knöpfe und die Auf-/Zuklapp-Elemente der Zeilen sind per `Tab` erreichbar; `Enter` oder `Leertaste` löst aus bzw. klappt auf und zu. Der Fokus ist als Ring sichtbar — auch auf nachgezeichneten Zeilen langer Mega-Tables. Im Start-Hub öffnen die Ziffern 1–4 die vier Kacheln, ‹ › und die Pfeiltasten blättern die Tour, Esc geht eine Ebene zurück bzw. schließt das Overlay.
+Toolbar-Knöpfe und die Auf-/Zuklapp-Elemente der Zeilen sind per `Tab` erreichbar; `Enter` oder `Leertaste` löst aus bzw. klappt auf und zu. Der Fokus ist als Ring sichtbar — auch auf nachgezeichneten Zeilen langer Mega-Tables. Seit 1.11 bleibt er nach dem Neuzeichnen auf demselben Bedienelement, wenn du eine Zeile per Tastatur klappst oder einen Knopf der Toolbar drückst. Im Start-Hub öffnen die Ziffern 1–4 die vier Kacheln, ‹ › und die Pfeiltasten blättern die Tour, Esc geht eine Ebene zurück bzw. schließt das Overlay.
 
 ## 10 · Bekannte Abweichungen von den IBCS-Blättern
 
@@ -1010,7 +1097,11 @@ Es erscheint nur im Bearbeitungsmodus und in der Ansicht *Tabelle*. Den Schalter
 
 ### Spalten-Kategorie gebunden, aber keine Blöcke.
 
-Der Mega-Table ignoriert die Spalten-Kategorie (Hinweis unter der Tabelle im Bearbeitungsmodus). Sie wirkt in der klassischen Tabelle, also mit Template „Aus“.
+In der Mega-Tabelle braucht es seit 1.11 den Schalter Mega-Table → *Spalten-Kategorie: ein Block je Wert*; ohne ihn ignoriert sie das Feld (Hinweis unter der Tabelle im Bearbeitungsmodus). Die klassische Tabelle, also Template „Aus“, zeigt die Blöcke immer. Balken und Waterfall ignorieren das Feld ([Kapitel 07](#tabletypes)).
+
+### Eine Zeile mit Zeilentyp „davon“ fehlt seit 1.11 in der Summe.
+
+Gewollt: Seit 1.11 ist `davon` ein Token, die Zeile gilt als Teil ihrer Elternzeile und geht in keine Summe ein. Bis 1.10 war sie eine gewöhnliche Kontozeile. Soll sie mitzählen, trage einen anderen Zeilentyp ein, etwa `Account` ([Kapitel 07](#tabletypes)).
 
 ### Export/PDF sieht anders aus als der Bildschirm.
 
@@ -1035,6 +1126,14 @@ Das Perioden-Label ist nicht lesbar oder es ist ein Fiskaljahr — Spalten & Meg
 ### Das FC-Template zeigt Dezember oder August statt November.
 
 Dezember: Seit 1.9 setzen die FC-Templates den Berichtsmonat auf „Letzter Monat des analysierten Szenarios“, und die Prognose reicht bis Dezember. Für den Monat des Blatts unter Spalten & Mega-Table → Tabelle → *Berichtsmonat* „Fester Monat“ wählen oder die Rolle Berichtsmonat binden. August: Das Template wurde vor 1.9 angewendet (der Berichtsmonat steht auf dem Standard), dann das Template neu anwenden. Oder das FC-Measure hat nach August keine Werte, dann das Measure prüfen. Stimmt der Monat, aber die _YTD-Summe ist zu klein, liefert das FC-Measure nur die Prognose und kein AC&FC ([Kapitel 05](#reportmonth)).
+
+### Ein Lesezeichen wechselt den Berichtsmonat nicht.
+
+Lesezeichen speichern Filter, Slicer und Sichtbarkeit, aber keine Formateigenschaften. Ein fester Berichtsmonat aus dem Formatbereich bleibt daher stehen. Binde die Rolle *Berichtsmonat* an eine eigene Monatstabelle mit Slicer; das Lesezeichen speichert dann die Slicer-Auswahl. Die Unterzeile nennt den Monat mit `{month}` ([Kapitel 05](#reportmonth)).
+
+### Nach T01D zeigt die Tabelle nur noch 0 und 1.
+
+T01D setzt beim Anwenden *Dezimalstellen (Werte)* auf 0, wie jede Vorlage ihre Dezimalen schreibt; das Blatt rechnet in ganzen Tausend. Bei Werten in Mio. EUR setzt du die Dezimalstellen nach der Vorlage neu ([Kapitel 05](#reportmonth)).
 
 ### Der ROI-Baum füllt die Kachel nicht.
 
@@ -1088,10 +1187,11 @@ Nur im Bearbeitungsmodus: Eine Formel oder Summe mischt Bestände und Flüsse, o
 
 Gewollt (Cross-Highlight, seit 1.7): Der Sankey zeigt die Markierung im Gesamt — das Ganze grau, der markierte Teil farbig, in der Fußzeile „… 923 von 1 685 …“. Alle anderen Ansichten verhalten sich wie gefiltert. Soll auch der Sankey filtern, stelle die Interaktion in Power BI Desktop unter Format → *Interaktionen bearbeiten* am auslösenden Visual auf das Filter-Symbol um (Kapitel 09).
 
-## 12 · Versionshinweis 1.10.0.0
+## 12 · Versionshinweis 1.11.0.0
 
-Diese Dokumentation beschreibt **Version 1.10.0.0** vom 28.11.2026 (GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358`). Das Visual ist nicht im Microsoft AppSource gelistet und damit nicht von Microsoft zertifiziert. Feldrollen, Property-Namen und der gespeicherte Toolbar-Zustand sind seit 1.0 stabil; jede neue Einstellung steht per Standard aus oder verhält sich wie bisher. Standard-Änderungen seit 1.2: Im Bearbeitungsmodus ohne Felder erscheint der Start-Hub statt der Demo-GuV (1.3); seit 1.5 gilt die Skalierung nach IBCS 2.0 / ISO 24896 als Standard, bestehende Berichte ändern dadurch ihr Bild.
+Diese Dokumentation beschreibt **Version 1.11.0.0** vom 29.11.2026 (GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358`). Das Visual ist nicht im Microsoft AppSource gelistet und damit nicht von Microsoft zertifiziert. Feldrollen, Property-Namen und der gespeicherte Toolbar-Zustand sind seit 1.0 stabil; jede neue Einstellung steht per Standard aus oder verhält sich wie bisher. Standard-Änderungen seit 1.2: Im Bearbeitungsmodus ohne Felder erscheint der Start-Hub statt der Demo-GuV (1.3); seit 1.5 gilt die Skalierung nach IBCS 2.0 / ISO 24896 als Standard, bestehende Berichte ändern dadurch ihr Bild.
 
+- **1.11.0.0 · Tabellentypen, neutrale Abweichung, Schwarzweiß-Druck, Kommentare im Bericht:** davon-Zeilen (Zeilentyp-Token `davon` oder *„davon“-Zeilen*), *Top N mit Rest*, *Spalten-Kategorie: ein Block je Wert* in der Mega-Tabelle, neutrale Abweichung (Token `neutral` oder *Neutrale Abweichungen (Zeilen)*, eigene Farbe), Preset *Schwarzweiß-Druck* mit Kreuzschraffur, Karte *Kommentare* mit Kommentarmodus, *Quelle*, *Datenstand* und *Bereinigung* im Titelblock, Platzhalter `{month}`, `{mon}`, `{ytd}` und `{year}` in den Titeltexten, der Fokus bleibt nach dem Neuaufbau auf dem Bedienelement. Die Beschreibung von Blau / Orange ist korrigiert (im Schwarzweiß-Druck nicht unterscheidbar). Keine neue Rolle. Ohne die neuen Einstellungen und Token rendern bestehende Berichte wie in 1.10; nur eine Zeile, deren Zeilentyp schon „davon“ lautet, ist jetzt eine davon-Zeile.
 - **1.10.0.0 · ROI-Baum 11A, Ellipse am Wert, Skala per Measure:** *Karten füllen die Kachel* (Standard aus, die Vorlage 11A schaltet es an), Adressen `Zeile@Periode[@Szenario]` in *Zeilen hervorheben* und *Ellipse um* für Baum und Mega-Tabelle, die Rollen *Skalen-Maximum* und *Abweichungs-Skalen-Maximum*, *Skalen-Höchstminimum (Werte)* und Skalenwerte am DOM (`<g data-icd="scale">`). Enthält den Berichtsmonat aus 1.9.0.0. Ohne die neuen Einstellungen und Rollen rendern bestehende Berichte wie in 1.8.5, bis auf zwei Notationskorrekturen im Baum (Zahl über der höheren von Säule und PL-Kontur, Szenario-Tags AC · FC · PL in der Karte) und die Ringe, die eine vorhandene Hervorhebung mit Ellipse jetzt auch im Baum zeichnet. Eine Adresse mit „@“, die bisher nichts traf, hebt jetzt ihre Zeile hervor.
 - **1.9.0.0 · Berichtsmonat (nicht einzeln erschienen, enthalten in 1.10.0.0):** Monat des Monatsblocks, Ende des _YTD-Fensters und Marke „_Nov“ sind wählbar (letzter Monat mit AC-Daten als Standard, letzter Monat des analysierten Szenarios, letzter Monat der Periode, fester Monat), dazu die Rolle *Berichtsmonat* für einen getrennten Slicer. Die FC-Templates setzen beim Anwenden den letzten Monat des analysierten Szenarios. Ohne Einstellung und Rolle rendern bestehende Berichte wie in 1.8.5.
 - **1.8.5.0 · Fixierter Spaltenkopf:** Ist die klassische Tabelle breiter als die Kachel, steht der fixierte Spaltenkopf wieder genau über seinen Spalten, ungescrollt und beim waagerechten Scrollen (bis 1.8.4 war er gestaucht und rückte bis zu 134 px nach links). Bei mehr als 300 Zeilen folgt der Kopf auch den Spaltenbreiten des gerade sichtbaren Zeilenfensters.
@@ -1119,13 +1219,13 @@ Diese Dokumentation beschreibt **Version 1.10.0.0** vom 28.11.2026 (GUID `pnlByD
 
 Die vollständige Versionshistorie steht im [CHANGELOG](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/CHANGELOG.md).
 
-**P&L Statement byDatenWG** · Version 1.10.0.0
+**P&L Statement byDatenWG** · Version 1.11.0.0
 
 Schwester-Visual: [ChartKitchen byDatenWG – Dokumentation](../chartkitchen-doku.html) · Für IT & Admins: [Sicherheit & Betrieb](../visuals-sicherheit.html)
 
 Kontakt: Michael Tenner · [michael.tenner84@gmail.com](mailto:michael.tenner84@gmail.com)
 
-Schnellstart: [pnl-schnellstart.html](../pnl-schnellstart.html) · Download: [.pbiviz 1.10.0.0](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.10.0.0.pbiviz) · Quellcode und Änderungsprotokoll: [pnlByDatenWG im Repository](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/pnlByDatenWG) · Für KI-Agenten: [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)
+Schnellstart: [pnl-schnellstart.html](../pnl-schnellstart.html) · Download: [.pbiviz 1.11.0.0](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.11.0.0.pbiviz) · Quellcode und Änderungsprotokoll: [pnlByDatenWG im Repository](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/pnlByDatenWG) · Für KI-Agenten: [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)
 
 > Notation nach den IBCS®-Standards 2.0 (ISO 24896) der IBCS Association (CC BY-SA 4.0, ibcs.com). Dokumentierte Abweichung: Teal ersetzt das IBCS-Varianz-Grün, um bei Rot-Grün-Sehschwäche lesbar zu bleiben. IBCS® ist eine eingetragene Marke des IBCS Institute. Dieses Visual ist nicht von der IBCS Association zertifiziert und steht in keiner Verbindung zu ihr.
 

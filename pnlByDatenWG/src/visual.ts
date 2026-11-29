@@ -4665,7 +4665,7 @@ export class Visual implements IVisual {
         const key = sig(a);
         if (!key) { return null; }
         const sel = "[data-pnl-kb], button";
-        const same = [...this.root.querySelectorAll(sel)].filter(el => sig(el) === key);
+        const same = Array.from(this.root.querySelectorAll(sel)).filter(el => sig(el) === key);
         return { sel, key, nth: Math.max(0, same.indexOf(a)) };
     }
 
@@ -4679,7 +4679,7 @@ export class Visual implements IVisual {
             if (el.tagName === "BUTTON") { return "btn|" + (el.textContent ?? "") + "|" + ((el as HTMLElement).title ?? ""); }
             return null;
         };
-        const same = [...this.root.querySelectorAll(fk.sel)].filter(el => sig(el) === fk.key);
+        const same = Array.from(this.root.querySelectorAll(fk.sel)).filter(el => sig(el) === fk.key);
         const el = (same[fk.nth] ?? same[0]) as HTMLElement | SVGElement | undefined;
         if (el && typeof el.focus === "function") { el.focus({ preventScroll: true }); }
     }
