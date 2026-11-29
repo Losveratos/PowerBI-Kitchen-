@@ -156,7 +156,8 @@
     K('table', 'table', { roles: [R.rows, R.ac, R.ref], native: { type: 'tableEx', map: { rows: 'Values', ac: 'Values', ref: 'Values' } } }),
     K('pnl', 'table', { roles: [R.rows, R.ac, RX(R.ref, { max: 3 }), RX(R.fc, { kind: 'measure', labelKey: 'fcM' }), R.rowType], engines: ['custom'], engine: 'custom', ck: null, native: null, customVisual: PNL_CV }),
     // P&L Statement byDatenWG: Mega-Table (columns.template, ab 1.2) sowie Bilanz und Cashflow (T05A/T05B, ab 1.7)
-    K('pnlmega', 'table', Object.assign({ roles: [R.rows, RX(PERIOD, { req: true }), R.ac, RX(R.ref, { max: 3 }), RX(R.fc, { kind: 'measure', labelKey: 'fcM' }), R.rowType], customVisual: PNL_CV_T }, PNL)),
+    // ab 0.11: Periode freiwillig. Ohne sie zeigt das Visual einen Block (GuV-Templates T03 bis 12H wie im Showcase), mit ihr Monat | YTD
+    K('pnlmega', 'table', Object.assign({ roles: [R.rows, RX(PERIOD, { req: false }), R.ac, RX(R.ref, { max: 3 }), RX(R.fc, { kind: 'measure', labelKey: 'fcM' }), R.rowType], customVisual: PNL_CV_T }, PNL)),
     K('pnlbs', 'table', Object.assign({ roles: [R.rows, RX(PERIOD, { req: true }), R.ac, RX(R.ref, { max: 3 }), RX(R.rowType, { labelKey: 'rowTypeBs' })], customVisual: PNL_CV_T }, PNL)),
     // ChartKitchen selbst: Modus pnl (GuV mit Kaskade) und table mit Spaltengruppen (Rolle colgroup = Matrix)
     K('ckpnl', 'table', { roles: [R.rows, R.ac, R.ref, R.fc, R.rowType], engines: ['ck', 'deneb'], native: null }),
@@ -212,7 +213,8 @@
                { key: 'scatterPathArrow', values: ['off', 'on'], def: 'off', bool: true }],
     bubshare: [{ key: 'scatterTotalBubble', values: ['off', 'on'], def: 'off', bool: true }],
     // P&L Statement byDatenWG (engine custom). obj = Objekt der capabilities.json; Export über cvPropsOf, nicht chartKitchenProps
-    pnlmega: [{ key: 'template', obj: 'columns', values: ['T01A', 'T01B', 'T02A', 'T02E', 'T03A', 'T04A', '12A', '12G', '12H'], def: 'T01A' }],
+    // ab 0.11 alle Mega-Templates von P&L 1.10 (MEGA_PRESETS ohne off; Bilanz und Cashflow stehen bei pnlbs)
+    pnlmega: [{ key: 'template', obj: 'columns', values: ['T01A', 'T01B', 'T01C', 'T01D', 'T02A', 'T02B', 'T02C', 'T02D', 'T02E', 'T02F', 'T03A', 'T03B', 'T04A', 'T04B', 'T04C', 'T04D', 'T04E', '12A', '12G', '12H'], def: 'T01A' }],
     pnlbs: [{ key: 'template', obj: 'columns', values: ['T05A', 'T05B'], def: 'T05A' }],
     pnltree: [{ key: 'treeCard', obj: 'columns', values: ['months', 'delta', 'bridge'], def: 'months' }],
   };

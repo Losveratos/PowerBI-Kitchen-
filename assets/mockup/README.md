@@ -3,6 +3,50 @@
 Positionierung (aus dem Review): kein Report-Generator, sondern ein **Anforderungswerkzeug mit deterministischem
 Ausgang**. Der Workshop legt Struktur, Felder und Entscheidungen fest; der Bau ist eine Ableitung.
 
+## Neu in v0.11.0 (29.11.2026, lokal auf `claude/mockup-visual-templates`)
+
+Die Vorschauen und Vorlagen zeigen jetzt, was ChartKitchen und P&L Statement byDatenWG können. Einfach bleibt es,
+weil alles hinter einem Schalter liegt, der standardmäßig aus ist.
+
+- **Schalter „IBCS-inspired Templates“** im Dialog „Vorlagen“ (`templates-visuals.js`, gemerkt unter
+  `mockupkitchen.vtpl.v1`, Vorgabe aus). Aus: die gewohnten Seitenvorlagen. An: alle **47 Templates** der Visuals
+  (24 ChartKitchen 1.60, 23 P&L 1.10), gruppiert nach Zweck wie in den Galerien der Visuals, Filter ChartKitchen / P&L.
+  Jede Karte zeigt die echte Skizze des Templates (P&L-Tabellen mit ihrem Template, Brücken mit Ausrichtung,
+  Bestand und Fluss usw.), Zweck, Pflichtrollen, Ziele (Power BI, Fabric App) und das passende Demo-Modell.
+  IBCS nur als Bezug: „An IBCS angelehnt, ohne Zertifizierung“.
+- **Direkt nutzen:** Ein Klick legt die Seite an wie im Showcase: drei Kontextkarten oben, darunter die Kachel mit dem
+  Template, Felder gebunden. Ist eine Kachel gewählt, kann das Template auch nur auf sie (Schalter „Nur gewählte
+  Kachel“). Ist kein Modell geladen, kommt das passende Demo-Modell; bei einem anderen, unveränderten Demo-Modell
+  fragt das Tool nach. Ein Rückgängig-Schritt.
+- **Quelle der Templates:** `templates-visuals-data.js`, erzeugt mit `node scripts/build_mockup_templates.mjs` aus dem
+  Generator der dwg cli (`dwg-cli/visuals/templates.mjs`) über die Visuals dieses Repos. Titel, Zweck, Gruppe,
+  Rollen und alle Format-Objekte kommen aus dem Visual-Code, nicht von Hand. Nach einem Visual-Release neu erzeugen.
+  Welche Kachel ein Template trägt (Typ, Szenario, Felder), steht in `MAP` in `templates-visuals.js`.
+- **Drei neue Demo-Modelle mit DAX** (`demo-models-extra.js`, DE und EN): **GuV-Dashboard** (Konten L1 bis L3 mit
+  Zeilentyp, Formel, Vorzeichen, Umkehr; GuV AC/PL/PY/FC, FC und PL Gesamtjahr, PY und PL bis Ist, Umsatz, Rohertrag,
+  EBITDA, EBIT, Margen), **Lager und Bestände** (Artikel mit ABC/XYZ, Lager, Bewegungsarten mit Token stock/inflow/
+  outflow; Lagerwert AC/PL/PY/FC, Bewegungen, Reichweite, Umschlag, Lieferbereitschaft, Fehlmengen, Überbestand,
+  Ladenhüter, Inventurdifferenz), **Liquidität und Bilanz** (Bilanz- und Cashflow-Konten mit Token, Bankkonten;
+  Bilanz und Cashflow AC/PL/PY, Liquidität AC/PL/PY/FC, Free Cashflow, Eigenkapitalquote, Net Working Capital, DSO,
+  DPO, Nettoverschuldung). Szenario-Schema wie im Kitchen, keine echten Firmennamen.
+- **Export:** `visuals[].visualTemplate { id, visual, version, objects }` (zählt zum specHash, fehlt ohne Template). Bei
+  P&L stehen dieselben Werte flach in `customVisualProps`; `pnlmega` und `pnlbs` schreiben jetzt immer alle Schalter des
+  gewählten Templates, nicht nur `template`. Der Agent-Brief nennt das Template je Kachel.
+- **Katalog:** `pnlmega` kennt alle 20 Mega-Templates, die Periode ist freiwillig (ohne sie ein Block, wie die GuV-
+  und Forecast-Templates im Showcase).
+- **Skill `mockup-to-powerbi`:** `ck_template_settings` schreibt die ChartKitchen-Template-Objekte nach
+  `visual.objects` (nach den abgeleiteten Einstellungen, vor den Workshop-Optionen); `visualTemplate` im Hash, im Schema
+  und in `spec-format.md`. Nachgezogen: die Typen aus 0.7 (`stockflow` bis `pnlsankey`) fehlten im Schema, der
+  Konverter brach bei ihnen ab.
+- **Geprüft:** `templates-visuals-test.js` (1 254 Prüfungen: jedes Template hat eine Kachel, Modus passt zum Visual,
+  alle Felder binden in DE und EN, jede Pflichtrolle gebunden oder gekennzeichnet, DAX-Bezüge der Demo-Modelle
+  bekannt), Skill-Tests 616/616, Hash JS gleich Python, Konverter-Lauf mit C14, C06, C20, C24, T04B und 11A. Im Browser
+  (Chromium, Playwright) ohne Konsolenfehler, DE und EN.
+- **Nicht baubar bzw. offen:** 12G braucht FC Gesamtjahr (`fcFy`), der ROI-Baum 11A die Formel-Spalte; beide Rollen
+  kennt MockupKitchen nicht, die Karte sagt es („Im Bericht ergänzen“). C15 sortiert im Visual nach ΔPL %, die Skizze
+  nach Δ. `dwg mockup import` liest `visualTemplate` noch nicht (dwg-Seite offen); `dwg tile add --template` nutzt
+  denselben Katalog.
+
 ## Neu in v0.9.0 (25.11.2026, `feat/mockup-kitchen`, PR #78)
 
 - **Arbeitsbereich „Visual einrichten“** (`studio.js`, `MK_STUDIO.open(leafId)`): „Einrichten“ in der Kachel-Leiste

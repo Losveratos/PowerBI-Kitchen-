@@ -1765,6 +1765,22 @@ def ck157_tests(res: Results):
               and P.native_palette("neutral") == M.NATIVE_PALETTES["neutral"])
     res.check("0.7 · Custom Visual ohne customVisualProps bleibt ohne Einstellungen",
               P.custom_settings({"kind": "pnl", "customVisual": pv["customVisual"]}, None) == ({}, []))
+    # Tool 0.11.0: Templates der Visuals (visualTemplate)
+    with_vt = json.loads(json.dumps(base))
+    with_vt["pages"][0]["visuals"][0]["visualTemplate"] = {
+        "id": "C14", "visual": "chartkitchen", "version": "1.60.0.0",
+        "objects": {"chart": {"template": "C14", "templateApplied": "C14", "orientation": "table", "tableSort": "dabs_desc"},
+                    "labels": {"roundedZero": "plain"}}}
+    res.check("0.11 · specHash: visualTemplate zaehlt mit, ohne Schluessel unveraendert",
+              M.spec_hash(json.loads(json.dumps(base))) == h0 and M.spec_hash(with_vt) != h0)
+    vt = with_vt["pages"][0]["visuals"][0]
+    ts = P.ck_template_settings(vt)
+    res.check("0.11 · ChartKitchen-Template wird zu Einstellungen aller Objekte",
+              ts.get("chart.template") == "C14" and ts.get("chart.templateApplied") == "C14"
+              and ts.get("labels.roundedZero") == "plain" and ts.get("chart.tableSort") == "dabs_desc", repr(ts))
+    res.check("0.11 · P&L-Template und fehlendes Template schreiben nichts ueber ck_template_settings",
+              P.ck_template_settings({"visualTemplate": {"id": "T04A", "visual": "pnl", "objects": {"columns": {"template": "T04A"}}}}) == {}
+              and P.ck_template_settings({}) == {})
 
 
 # --------------------------------------------------------------------------- #
