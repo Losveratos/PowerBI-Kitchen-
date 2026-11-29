@@ -6,7 +6,7 @@ Power BI visual · End-user documentation
 
 An IBCS-inspired chart deck for Power BI: 14 chart modes in a single visual, with a consistent scenario notation (AC filled, PY grey, PL outlined, FC hatched) and variances built in throughout. This documentation takes you from import through the 14 modes and the key features to the complete settings reference.
 
-Version · **1.58.0.0** · As of · **2026-11-25** · IBCS-inspired
+Version · **1.60.0.0** · As of · **2026-11-28** · IBCS-inspired
 
 ## Contents
 
@@ -26,11 +26,11 @@ Version · **1.58.0.0** · As of · **2026-11-25** · IBCS-inspired
 
 The design is inspired by the **IBCS® principles** (International Business Communication Standards): one consistent scenario notation — **AC** (actual) filled, **PY** (prior year) grey, **PL** (plan) outlined, **FC** (forecast) hatched — and variances that are always present: absolute and relative variance panels appear automatically next to or above the base chart. Every chart reads by the same rules, whichever mode you choose.
 
-This guide describes the state of version **1.58.0.0**. The count matches the visual itself: 14 chart types (since 1.55 with “Stock & flow”) — the matrix is not a separate type but the table with the column role filled; it still gets its own card in chapter 05. New since 1.48: the start hub for getting started (chapter 03), the IBCS templates C01–C13, loading up to 30,000 rows, bookmarks that restore the selection, locked instead of silent chips, selectable empty states and real high contrast (chapter 07). Since 1.52 the visual scales according to IBCS 2.0 / ISO 24896 (chapter 07, “Scaling according to IBCS 2.0 / ISO 24896”). New in 1.53: row structure as a data contract via [rowType tokens](#rowtype), negative values in both bridges (chapter 05) and a tested [export layout](#export) with honest limits in the Power BI service (chapter 07). New in 1.54: six more IBCS templates C14 to C19 (bar tables vs. plan, horizontal category bridge, variance scatter, columns with year column), the year column on its own scale, sorting by |Δ|, Δ, Δ % or AC with a fixed rest row, the scenario notation in stacks and the ellipse highlight (chapter 07). New in 1.55: the chart type [“Stock & flow (time)”](#stockflow) with template C20 for cash, headcount and inventory (chapter 07). New in 1.56: [stack blocks with subtotals](#stackblocks), the [variance panel alone in small multiples](#varianceonly), aggregation over time and YTD for [stock and flow](#stockflow), the stacked area with template C07, the [cumulated line with the rolling year, month columns and gap markers](#cumline) with template C21 and the [series lines with an index](#serieslines) with template C22 (chapter 07). New in 1.57: the [Marimekko](#marimekko) with template C25 and the [scatter time path with ratio rays](#scatterpath) with template C23 and the [bubbles with a share sector and a total bubble](#bubbleshare) with template C24 (chapter 07). New in 1.58: [pin heads in scenario notation](#pinheads) with a fine FC hatch, the [variance axis of the table by basis](#tableaxis), [leaner titles](#paneltitles) on scatter and stacked charts, the [rounded zero](#roundedzero) without a sign in every template and a calm grid for the [KPI cards](#cards158) (chapter 07).
+This guide describes the state of version **1.60.0.0**. The count matches the visual itself: 14 chart types (since 1.55 with “Stock & flow”) — the matrix is not a separate type but the table with the column role filled; it still gets its own card in chapter 05. New since 1.48: the start hub for getting started (chapter 03), the chart templates C01–C13, loading up to 30,000 rows, bookmarks that restore the selection, locked instead of silent chips, selectable empty states and real high contrast (chapter 07). Since 1.52 the visual scales according to IBCS 2.0 / ISO 24896 (chapter 07, “Scaling according to IBCS 2.0 / ISO 24896”). New in 1.53: row structure as a data contract via [rowType tokens](#rowtype), negative values in both bridges (chapter 05) and a tested [export layout](#export) with honest limits in the Power BI service (chapter 07). New in 1.54: six more chart templates C14 to C19 (bar tables vs. plan, horizontal category bridge, variance scatter, columns with year column), the year column on its own scale, sorting by |Δ|, Δ, Δ % or AC with a fixed rest row, the scenario notation in stacks and the ellipse highlight (chapter 07). New in 1.55: the chart type [“Stock & flow (time)”](#stockflow) with template C20 for cash, headcount and inventory (chapter 07). New in 1.56: [stack blocks with subtotals](#stackblocks), the [variance panel alone in small multiples](#varianceonly), aggregation over time and YTD for [stock and flow](#stockflow), the stacked area with template C07, the [cumulated line with the rolling year, month columns and gap markers](#cumline) with template C21 and the [series lines with an index](#serieslines) with template C22 (chapter 07). New in 1.57: the [Marimekko](#marimekko) with template C25 and the [scatter time path with ratio rays](#scatterpath) with template C23 and the [bubbles with a share sector and a total bubble](#bubbleshare) with template C24 (chapter 07). New in 1.58: [pin heads in scenario notation](#pinheads) with a fine FC hatch, the [variance axis of the table by basis](#tableaxis), [leaner titles](#paneltitles) on scatter and stacked charts, the [rounded zero](#roundedzero) without a sign in every template and a calm grid for the [KPI cards](#cards158) (chapter 07). New in 1.59: the [ellipse on single elements](#ellipsetarget) with the setting “Ellipse around” and addresses such as “Dec@Software”, “South|Jun” or “Σ” (chapter 07). New in 1.60: a common scale with [scale maximum minimum and scale measure](#scalesync), [scaling commas in the format string and “Decimals as in the format”](#formatcommas), the [cap at 5,000 categories](#drawcap), new options for [small multiples](#multiples160), [stacks](#stack160) and [line, scatter time path and year column](#lines160), the title line “who” ([reporting unit](#titlefoot)) and [calmer KPI cards](#cards160). Cards and chart types no longer carry IBCS in their names ([chapter 08](#names160)).
 
 ## 02 · The product family
 
-ChartKitchen and P&L Statement are two visuals from one kitchen: the same IBCS notation, the same handling, the same start hub. They do not compete, they complement each other — ChartKitchen covers the **breadth** of chart forms, P&L Statement the **depth** of the income statement.
+ChartKitchen and P&L Statement are two visuals from one kitchen: the same scenario notation, the same handling, the same start hub. They do not compete, they complement each other — ChartKitchen covers the **breadth** of chart forms, P&L Statement the **depth** of the income statement.
 
 ### Which visual for what?
 
@@ -71,11 +71,11 @@ If you can operate one of the two visuals, you can operate the other: getting st
 | Shared | ChartKitchen | P&L Statement |
 | --- | --- | --- |
 | **Start hub** 🚀 Get started plus four buttons: tour · template gallery · demo · explain fields — edit mode only. | Tour with 11 cards, demo = gallery of the 14 chart types, field guide with all 21 roles. | Tour with 7 cards (real mini renderings), demo = example P&L, field guide with all 20 roles. |
-| **Templates as presets** Gallery by purpose; one click sets every switch, afterwards everything is free. “↺ Back to template” restores the template state. | 24 IBCS chart templates C01–C25 (without C11) in five groups; ↺ at the bottom left of the chart. | 19 templates T01A–12H plus T05A balance sheet/T05B cash flow and the classic table in five groups; ↺ next to the template dropdown. |
+| **Templates as presets** Gallery by purpose; one click sets every switch, afterwards everything is free. “↺ Back to template” restores the template state. | 24 chart templates C01–C25 (without C11) in five groups; ↺ at the bottom left of the chart. | 19 templates T01A–12H plus T05A balance sheet/T05B cash flow and the classic table in five groups; ↺ next to the template dropdown. |
 | **Font size HD · Full HD · UHD** Bar at the bottom of every hub page, with “📖 Open docs” on the right. | Saves *Data labels → Size preset* (in the format pane HD · Full HD · UHD; ×1 · ×1.5 · ×2). | Saves *Style → Font size preset* (HD · Full HD · UHD; ×1 · ×1.25 · ×1.6). |
-| **IBCS notation, teal by default** AC filled, PY grey, PL outlined, FC hatched; favourable variances teal instead of green — readable with red–green colour-vision deficiency. | Teal #1E8F9E · red #D64541; colour preset blue/orange. | Teal #0E8585 · red #E02B1D; presets IBCS green and blue/orange. |
+| **Scenario notation, teal by default** AC filled, PY grey, PL outlined, FC hatched; favourable variances teal instead of green — readable with red–green colour-vision deficiency. | Teal #1E8F9E · red #D64541; colour preset blue/orange. | Teal #0E8585 · red #E02B1D; presets IBCS green and blue/orange. |
 | **Four languages** German, English, Spanish, Japanese — follows the report language, in the hub too. | Format pane, chart texts and hub. | Format pane, toolbar, statement and hub. |
-| **Dark mode & high contrast** “Auto” detects dark report themes; in high contrast, patterns instead of colours carry the message. | *IBCS colors → Appearance*. | *Style → Appearance*. |
+| **Dark mode & high contrast** “Auto” detects dark report themes; in high contrast, patterns instead of colours carry the message. | *Colors → Appearance*. | *Style → Appearance*. |
 | **Keyboard** Every button via Tab, Enter or Space triggers, Esc goes back one level or closes. | Tour: ‹ ›, arrow keys, Home/End. | Hub: digits 1–4 open the buttons; tour: ‹ › and arrow keys. |
 | **Reader landing** Without data, readers and exports see a calm card without buttons; the author's own empty-state text wins. | Since 1.51.1. | Since 1.4.1. |
 
@@ -90,13 +90,13 @@ At the top sit the product name and the line “Start — pick what you want to 
 - **What can the visual do?** — a feature tour in 11 cards with mini previews: the 14 chart modes in four groups (time series, structure, bridges & P&L, analysis), variance panels, small multiples, comments, dark mode & high contrast, play & animation, YTD/materiality/exceptions, and templates & Smart-Start. Page with ‹ ›, the arrow keys or Home/End; “Open templates →” jumps to the gallery, the last card leads home with “← Back to start”.
 - **Templates** — the template gallery by purpose (see below).
 - **View demo** — the gallery of all 14 chart types with mini previews and the fields each mode needs; a click picks the mode. Up to 1.49 this was the landing page.
-- **Explain fields** — all 19 data roles in four sections (required & axis · scenarios · breakdown · special), each with a short purpose and ✓ once bound. Plus two premise boxes: *IBCS notation* (AC filled · PY grey · PL outlined · FC hatched, good/bad) and *time vs. structure* (“time runs horizontally, structure vertically”). Whatever does not fit on one page pages with ‹ n / N ›.
+- **Explain fields** — all 21 data roles in four sections (required & axis · scenarios · breakdown · special), each with a short purpose and ✓ once bound. Plus two premise boxes: *Scenario notation* (AC filled · PY grey · PL outlined · FC hatched, good/bad) and *time vs. structure* (“time runs horizontally, structure vertically”). Whatever does not fit on one page pages with ‹ n / N ›.
 
 Every sub-page carries the **“← Back”** pill at the top left; Esc goes back as well. Every button is reachable with Tab and triggers with Enter or Space. Dark mode and high contrast apply in the hub too.
 
 ### The template gallery by purpose
 
-The 19 IBCS templates (chapter 07) appear as tiles with a preview in five groups. Every tile names its purpose in finance language, with a benefit line below; the C number sits as a small badge in the preview. Groups that fit side by side share a row; with little space the gallery pages row by row.
+The 19 chart templates (chapter 07) appear as tiles with a preview in five groups. Every tile names its purpose in finance language, with a benefit line below; the C number sits as a small badge in the preview. Groups that fit side by side share a row; with little space the gallery pages row by row.
 
 | Group | Template | Tile title | Benefit line |
 | --- | --- | --- | --- |
@@ -130,14 +130,14 @@ The highlighted button opens a guided checklist. The ticks follow live; none of 
 
 1. **Bind fields** — ✓ per role: Actual (AC) is required, category, previous year (PY) and plan (PL) are recommended; a hint shows where the field wells are.
 2. **Pick a template** — jump into the template gallery; ✓ once a template is set.
-3. **Fine-tune** — comparison & variance, IBCS title and size preset.
+3. **Fine-tune** — comparison & variance, ChartKitchen title and size preset.
 
 ### The bottom bar: font size and docs
 
 Every hub page — start, get started, tour, templates, demo, fields — ends in the same bar:
 
 - **Aa · HD · Full HD · UHD** — three pills, the active one filled teal, next to them the hint “Font size — HD for laptops · Full HD for monitors · UHD for projectors & 4K”. A click saves the size preset at once (HD ×1, Full HD ×1.5, UHD ×2) and redraws the hub in the new size; in the overlay the chart appears in the new size when you close it.
-- **📖 Open docs** — an outlined pill on the right: opens this page in the browser, the German version for a German report language, otherwise the English one.
+- **📖 Open docs** — an outlined pill on the right: opens this page in the browser, the German version for a German report language, otherwise the English one. Since 1.60 you can hide the button in the Empty state card with “Docs button in the start hub”.
 - Below, centred, the signature “made by Daten-WG”.
 
 ### With data: ☰ Start and ↺ Back to template
@@ -155,7 +155,7 @@ Readers in reading view and exports (PDF, PowerPoint, subscriptions) see neither
 
 ### 1 · Import the visual
 
-1. Download the file [`chartkitchen-byDatenWG-latest.pbiviz`](../downloads/chartkitchen-byDatenWG-latest.pbiviz) (extension `.pbiviz`) — the link always delivers the current version, at present 1.58.0.0.
+1. Download the file [`chartkitchen-byDatenWG-latest.pbiviz`](../downloads/chartkitchen-byDatenWG-latest.pbiviz) (extension `.pbiviz`) — the link always delivers the current version, at present 1.60.0.0.
 2. In Power BI Desktop: in the *Visualizations* pane click *… (More options)* → *Import a visual from a file* and select the `.pbiviz`.
 3. The ChartKitchen icon appears in the Visualizations pane. Drag it onto the report page.
 
@@ -163,7 +163,7 @@ Readers in reading view and exports (PDF, PowerPoint, subscriptions) see neither
 
 1. Assign your axis to the **Category** role — a time axis (months, quarters) or a structure (regions, products, accounts).
 2. Assign your main measure to the **Actual (AC)** role. With just these two fields the visual already draws labelled columns with a title and a Σ header.
-3. While fields are missing, ChartKitchen shows the **start hub** in edit mode (chapter 03): “🚀 Get started” walks you through fields, template and fine-tuning with ticks, “Templates” sets an IBCS template in one click, “View demo” shows the tile gallery of every mode with the fields each one needs.
+3. While fields are missing, ChartKitchen shows the **start hub** in edit mode (chapter 03): “🚀 Get started” walks you through fields, template and fine-tuning with ticks, “Templates” sets a chart template in one click, “View demo” shows the tile gallery of every mode with the fields each one needs.
 
 ### Field roles
 
@@ -190,6 +190,8 @@ Readers in reading view and exports (PDF, PowerPoint, subscriptions) see neither
 | Bubble size PY | Measure | Scatter/bubble only, optional (since 1.55, max. 1 field): previous-year value of the bubble size. With Previous Year (PY, Y position) and optionally “X axis PY” every category gets its own PY bubble in PY grey with its own size behind the AC bubble (portfolio sheet 10D); both years share one size scale. |
 | Bubble share | Measure | Scatter/bubble with bubble size only, optional (since 1.57, max. 1 field): our part of each bubble, drawn as a sector from 12 o'clock clockwise (sheets 10E, 10G); as a value in the unit of the bubble size or as a ratio 0 to 1 (“Bubble share as”). |
 | Trend (time) | Grouping | KPI cards only (since 1.47): a time field turns every card into a time series with a mini chart (sparkline or columns). Other modes ignore the role and re-aggregate the rows. |
+| Scale maximum (measure) | Measure | Optional, since 1.60: one value for the whole visual (the largest value of the query is used), e.g. the largest value of all visuals on the page via `ALLSELECTED`. Acts like Scale minimum maximum and wins over the number in the format pane; the scale then follows the slicers. Bound but empty or not positive = automatic. See [Common scale](#scalesync). |
+| Variance scale maximum (measure) | Measure | Optional, since 1.60: like Scale maximum, for the absolute variance panels; acts like Variance minimum maximum and wins over that number. |
 
 ![Demo gallery (in the start hub under “View demo”, the landing page up to 1.49): a tile overview of every mode with the fields each one needs — a click picks the mode.](../doku-assets/feature-landing.png)
 
@@ -198,7 +200,7 @@ Readers in reading view and exports (PDF, PowerPoint, subscriptions) see neither
 1. Add the matching measure to the **Previous Year (PY)** role. The variance panels *ΔPY absolute* and *ΔPY %* appear above the base chart immediately — green when better, red when worse.
 2. For a plan comparison also bind **Plan / Budget (PL)**; under *Chart → Variance basis* you choose what the panels compute against (Auto uses PL, otherwise PY).
 3. From here you change the mode under *Chart → Chart type* — since 1.45 the Chart card is the first card in the format pane. Everything that follows builds on that.
-4. Shortcut: an IBCS template sets mode, basis and panels in one step — for example *C03 · Columns + variances (PY)* under Chart → IBCS chart template, or with one click in the template gallery of the start hub.
+4. Shortcut: a chart template sets mode, basis and panels in one step — for example *C03 · Columns + variances (PY)* under Chart → Chart template, or with one click in the template gallery of the start hub.
 
 ## 05 · The 14 modes
 
@@ -248,7 +250,7 @@ The driver bridge across categories: a PY row on top, each driver as an AC-PY ba
 
 ### 07 · Table
 
-![Table (IBCS): flat value table with AC-PY bars, a ΔPL bar column, ΔPL% pins and a Σ total row.](../doku-assets/mode-table.png)
+![Table: flat value table with AC-PY bars, a ΔPL bar column, ΔPL% pins and a Σ total row.](../doku-assets/mode-table.png)
 
 ![As it looks in Power BI Desktop: Table by country: AC-PY-PL bars per row, a dedicated ΔPL bar column, ΔPL % pins and the Σ total row at the bottom. Captured before 1.58.](../doku-assets/pbi/pbi-table.png)
 
@@ -324,11 +326,11 @@ The following captures come straight from Power BI Desktop, with sample data fro
 
 ## 07 · Features in detail
 
-### IBCS templates C01–C25
+### Chart templates C01–C25
 
-Since 1.49 ChartKitchen ships the IBCS chart templates as **presets** — the same pattern as the table templates in the sister visual P&L Statement. A template is only a starting point: it sets chart type, variance basis, variance panels and the matching switches in one save; afterwards every setting is free to change.
+Since 1.49 ChartKitchen ships chart templates after the IBCS chart templates as **presets** — the same pattern as the table templates in the sister visual P&L Statement. A template is only a starting point: it sets chart type, variance basis, variance panels and the matching switches in one save; afterwards every setting is free to change.
 
-1. Format pane → *Chart* → group *Chart type* → *IBCS chart template* (first position of the Chart card, default “Off”) — or click a tile in the template gallery of the start hub (chapter 03).
+1. Format pane → *Chart* → group *Chart type* → *Chart template* (first position of the Chart card, default “Off”) — or click a tile in the template gallery of the start hub (chapter 03).
 2. If a setting of the template deviates afterwards, **“↺ Back to template”** appears at the bottom left in edit mode: a click restores the template state, every other setting stays.
 3. To apply the same template again, click the active tile in the gallery — the dropdown in the format pane cannot report an entry that is already selected.
 4. C11 (distribution) does not exist in the visual, so it is missing from the list. C07 (stacked area), C21 (cumulated line with R12), C22 (series lines with an index), C23 (scatter time path), C24 (bubbles with share) and C25 (Marimekko) are new since 1.56 and 1.57.
@@ -362,6 +364,8 @@ Since 1.49 ChartKitchen ships the IBCS chart templates as **presets** — the sa
 
 Since 1.54 switching templates cleans up: whatever the previous template set and the new one does not mention returns to its default (for example the reference lines of C18 when C09 is picked next). “Off” still changes nothing. Clicking a column header in C14 to C16 counts as a deviation; “↺ Back to template” restores the template’s sort.
 
+> **Templates that change when re-applied (from 1.60):** C02 sets “Marks of highlighted rows” to “Arrow and share”, “Rest rows when sorted” to “On their rank” and “Rest rows italic” to “Name and numbers”. C13 sets “Variance tag” to “At the zero line”. C18 sets “Axes of the tiles” to “Shared per row and column”. C23 sets “Color of Δ X” to “Highlight color”. C24 sets shared axes and the total bubble “In front, translucent”. C25 sets “Rest rows italic” to “Name and numbers”. A report that applied the template before 1.60 keeps its values and therefore gets no “↺ Back to template” chip; the new values take effect once you apply the template again (click the active tile in the gallery).
+
 For PBIR authors: set `chart.template` and the hidden property `chart.templateApplied` to the same value — otherwise the visual applies the template on its first render (details in the [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/ibcsInspiredChartDeck/AGENT-GUIDE.md)).
 
 ### Scenarios, forecast hatching & benchmark
@@ -373,6 +377,27 @@ For PBIR authors: set `chart.template` and the hidden property `chart.templateAp
 3. With three scenarios (AC + PY + PL) IBCS shows PY as a grey triangle on the column. Turn it off under Chart → “PY as triangle”. In the integrated bridge (C05) PY is a grey column with only two scenarios (AC&FC + PY).
 4. For a target value per category fill the Benchmark role — it appears as a tick marker (triangle).
 5. For a fixed target or threshold line use Scale → Reference line (value + label) instead.
+
+### Ellipse on single elements (since 1.59)
+
+With the highlight style “Ellipse around the values”, ChartKitchen used to circle every number of a highlighted category. Since 1.59 you choose which number is meant, and you can address single elements directly: a stack segment, a tile, the year column or a ratio ray, like the circles on the IBCS sheets.
+
+![Bar table C14 with ellipses around ΔPL only](../doku-assets/feature-ellipse-target.png)
+
+*Template C14 (after IBCS sheet 04A) with “California, Texas” and the ellipse style: only ΔPL (+34, −4) is circled, not AC and ΔPL %.*
+
+1. **Ellipse around** (Chart → Data & time, `chart.highlightTarget`, shown only with the ellipse style): “All numbers of the category” (default, as before), “Value”, “Variance Δ” or “Variance Δ %”. Value is the AC column in the table, the value label on columns and bars, the stack total in stacks, the point value on a line and the stock in stock and flow. Δ is the Δ column or Δ panel of the first basis, the gap marker of the cumulated line (07C) and Δ Y at the scatter time path (07D). Δ % is the Δ% column or the pin, and at a difference marker only the percentage in brackets (01A). If the chart has no such number, there is no ellipse.
+2. **Addresses in “Highlight categories”** (in addition to category names, separated by commas): `Dec@Software` circles only the Software segment in Dec (stacked columns and bars; valid only when this combination exists in the data); `South|Jun` highlights Jun only in the tile South (also the total, Ø and rest tile by their title); `Σ` or the text of the year column or of the Σ row of a stack (e.g. “World”) means the year column, the Σ row of table and stacked bars and, in the integrated bridge, the year total, the net and the year pin; `ray:0.70` (also `Strahl:0,70` or `ray:70%`) circles the label of the ratio ray 0.7 in the scatter.
+3. **Both together:** “Ellipse around” applies inside the address. `Σ` with “Variance Δ” is the year Δ, `Σ` with “Variance Δ %” the year pin of the integrated bridge (after IBCS sheet 05X).
+4. **Templates:** C14, C15 and C16 set “Ellipse around” to Δ, Δ % and Value. It applies with the ellipse style and highlighted categories (sheets 04A to 04C). A report that applied the template before 1.59 keeps “All numbers” until you apply the template again or set “Ellipse around” yourself.
+5. **Rules:** a category of the same name always wins (a category “A@B” or “Σ” is highlighted as before). Unknown addresses have no effect. In the band style a valid segment address falls back to the band of its category, a tile address to the band of the category in that tile; `Σ` and `ray:` only work with the ellipse style. Each number gets at most one ellipse; at the edge the ellipse moves into the visual. High contrast, dark theme and export draw the same ellipses.
+6. **Limits:** `South|Σ` and `South|Dec@Software` are not supported. The second basis (Δ2, Δ2 %), the PY and PL columns of the table, waterfall, category bridge, P&L statement, matrix, Pareto, dumbbell, slope and KPI cards have no target for Value, Δ or Δ %, nor does the end value of series lines. Scatter markers are circled only with “All numbers”, the ratio ray counts as Value. If the list holds both the name and a segment address of the same category (`Dec, Dec@Software`), the name wins. After `Strahl:` with a decimal comma the next entry needs a space (`Strahl:0,70, 2025`), or write `ray:0.70`.
+
+![Stacked columns with an ellipse around one segment](../doku-assets/feature-ellipse-segment.png)
+
+*Stacked columns with the address “Dez@Software”: only the value of the Software segment in December is circled.*
+
+> **Existing reports:** name lists work as before, with the default “All numbers” no picture changes. Entries that had no effect so far now work: `Σ`, the text of the year column or of the Σ row, `Tile|Category` and `ray:…` with the ellipse style, `Tile|Category` and a valid `Category@Series` also with the band style. Entries starting with `Strahl:` or `ray:` never count as a category name; a category whose name starts that way cannot be highlighted by name.
 
 ### Pin heads in scenario notation (since 1.58)
 
@@ -428,6 +453,21 @@ Tiles compared with the average normally show their columns below the ΔØ panel
 3. Switch on **“Variance panel only”** (`chart.varianceOnly`). Also works with the scenario basis (ΔPY, ΔPL).
 4. **Reference tile:** the Ø or Σ tile keeps its columns, on the same scale as the ΔØ bars, otherwise with a round factor in the title (“AC · PL ×0.5”).
 5. **Limits:** tiles below 110 px height (columns) or 240 px width (bars) fall back to the normal view. In this view comment marks, highlight band, difference markers, year column, Σ header, reference line and moving average are off.
+
+### Small multiples: shared axes, total bubble, order and tag (since 1.60)
+
+![Four scatter tiles with shared axes and the total bubble in front](../doku-assets/feature-multiples-shared-axes.png)
+
+*Scatter per region with “Axes of the tiles” shared: Y values only in the first column, X values only at the bottom, the axis titles once. The total bubble sits translucent in front of the bubbles.*
+
+The new settings live under Chart → Small Multiples, the total bubble layer under Scatter / bubble and the tag under Display. Each default is as before.
+
+1. **Axes of the tiles** (`chart.multiplesSharedAxes`, scatter only): “Per tile” (default) or “Shared per row and column”. Shared means: Y values only in the first column, X values only in the bottom tile of each column, the Y title top left and the X title bottom right (sheets 10F, 10G). Axis lines and ticks stay, all tiles keep the same plot size and the same scale. Large bubbles at the edge of one tile shrink all tiles equally; a tile without valid points does not take the axis values away from its row and column.
+2. **Total bubble layer** (`chart.scatterTotalLayer`, with total bubble): “Behind the bubbles” (default) or “In front, translucent” (sheet 10E). In front, only the outline takes clicks and the tooltip, the bubbles below stay selectable.
+3. **Order of the Top N tiles** (`chart.multiplesOrder`, with Top N tiles): “By size” (default) or “As in the data”. The rest tile follows, a large tile keeps its place (sheet 13B).
+4. **Rest tile** (`chart.multiplesRestAgg`, with Top N tiles): “Like the reference tile” (default), “Sum” or “Average”. For example, the Ø tile shows the average and the rest tile the sum (sheet 13A).
+5. **Variance tag** (`chart.varianceTagAt`, columns and line with a variance panel): “Panel title” (default) or “At the zero line”. The tag such as “ΔØ” or “ΔPL” then sits to the right on the zero line of each Δ panel instead of above it (sheets 13C, 13D). This also works in a single chart and in column bridges in waterfall style; the integrated bridge has no tag. The right margin fits the largest magnifier (×1000) and is equally wide in all tiles, including the reference tile of a Δ-only deck; the Δ scale does not change.
+6. **Limits:** The room for the axis labels stays reserved in every tile, also where the values are dropped. Shared axes exist for the scatter only, not for columns and bars.
 
 ### Matrix: column groups, drill & horizontal scrolling
 
@@ -503,6 +543,20 @@ A 100 % bar shows the mix per row, but not how big the row is. In a Marimekko ev
 3. **“Share column”** (`chart.stackShareColumn`) adds each row's share of the grand total; the total column comes with “Total header (Σ)”.
 4. Sorting, Top N with “Rest (n)”, stack blocks, small multiples, forecast hatching, difference markers, dark mode and high contrast stay usable.
 5. **Details and limits:** “Row thickness” (`chart.stackThickness`) turns 100 % bars into a Marimekko after IBCS sheet 02F: with “By row total” each row is as thick as its total, so the area of a segment is its value. The segments then show the values instead of the shares, the totals stand on the right as a number column and the rows touch with a hairline. The Σ row and subtotals keep the normal height, very thin rows get a minimum thickness (3 px, high contrast 5 px). Name, segment values, total and share of a row share one line; in rows thicker than the font it slides until it is clear, otherwise the labels are dropped and shown in the tooltip (priority: highlight, rest row, then the thickest rows). Reference line and group separators lie on top of the rows. “Share column” (`chart.stackShareColumn`) adds each row's share of the grand total, without the Marimekko after the total bar. Without the share column a block share stands behind the subtotal in the number column. With “Show labels” off only the segment values are dropped. No effect with values, with columns and as soon as a cell is negative. Template C25.
+
+### Stacks: arrow and share, rest rows on their rank (since 1.60)
+
+![Stacked bars with arrow and share at France, Others on its rank and in italics](../doku-assets/feature-stack-arrow-share.png)
+
+*Stacked bars sorted by AC: “Frankreich” (France) highlighted with an arrow onto the bar end and its share of the grand total (21 %), “Sonstige” (Others) on its rank, name and numbers in italics.*
+
+1. **Marks of highlighted rows** (Chart → Display, `chart.stackHighlightMarks`, stacked bars): “Automatic” (default, as before: arrow only with stack blocks and the ellipse style, share only with the block share), “Arrow”, “Arrow and share” or “None”. Arrow and share then also appear without blocks and in every highlight style; the share is the row's share of the grand total in an ellipse (sheets 02B to 02E). With “None” arrow and row share are dropped, block shares stay.
+2. **Arrow at a segment:** If a segment address such as `Frankreich@Linie B` (since 1.59, see [Ellipse on single elements](#ellipsetarget)) hits a row, the arrow points at the end of that segment (sheet 02C), for a negative segment at its negative end. No row share at a segment.
+3. **Rest rows when sorted** (`chart.restRowSort`, sorted stack only): “At the end” (default) or “On their rank”. Named rest rows such as “Others” then sort with the rest, the rest row built from Top N stays at the bottom.
+4. **Rest rows italic** (Data labels, `labels.restItalic`, notation fix): default since 1.60 “Name and numbers”. In stacked columns and bars, rest rows (“Others”, Top N rest) now also show segment values, total, the share in the share column and the number in the totals panel in italics. “Name only” draws as up to 1.59. Comment numbers stay upright, other modes are unchanged.
+5. **Limits:** Below a longer neighbouring row the arrow is only as tall as the gap. If rows stand closer than about 21 px and the row above reaches past the arrow end, the arrow is dropped without a note; this also applies to the arrow at a segment.
+
+> **Existing reports:** Stacks with a rest row now show that row's numbers in italics (back with “Name only”). A 1.59 report with stack blocks, the ellipse style and a segment address `Category@Series` now shows an arrow at the segment end in “Automatic”.
 
 ### Difference markers and second reconciliation
 
@@ -605,6 +659,12 @@ How big is each market, and which part of it is ours? Template **C24** follows I
 5. **Legend:** after the industries a sector symbol with the name of the part and “Σ” with the name of the size. High contrast: paper circle with outline, sector in the foreground colour, total bubble dashed.
 6. **Deviations from the sheet:** total bubble behind instead of over the bubbles, default colour grey instead of red. For 10G with 24 countries: on 1920 × 1080 “Columns” 6 (4 rows × 6 columns as on the sheet) and “Max. bubble radius” 50, otherwise as 10E; without a fixed column count the visual lays out 24 tiles as 5 × 5 (then radius 40), tile and axis titles take height, very small bubbles (below 6 px) show no sector.
 
+### Line, scatter time path and year column (since 1.60)
+
+1. **Line end column decluttered** (bug fix, sheet 07C): In the cumulated line with options, the values of the last category (actual or forecast, comparison line, rolling year R12) move out of the way of the markers and of each other, upwards or downwards up to the edge of the panel. The rolling year is dropped at year end when it shows the same number as actual or forecast and would otherwise sit on a marker. Labels and gap markers follow. Only charts in which something overlapped there change.
+2. **Color of Δ X** (Chart → Scatter / bubble, `chart.scatterPathDeltaXColor`, with time path and start-to-end deltas): “Neutral (ink)” (default) or “Highlight color”. Arrow, head and number Δ X then use the scatter's highlight color (sheet 07D), in high contrast ink. Δ Y is unchanged.
+3. **Comment on the year Δ** (sheets 03A, 03B): The year column takes a comment, via “Year column comment” (Chart → Data & time, `chart.yearComment`) or in comment mode by clicking the year column. The numbered marker sits in the year Δ bar (otherwise at the Δ % pin or in the year column), the number follows the monthly comments, the footnote comes last in the comment panel. Without a comment everything stays as before.
+
 ### Year column with its own scale
 
 ![Months against plan, on the right the year column AC + FC on its own scale (×0.1). The blue band sits at the same value on both scales, the slanted line joins the two bands; ΔPL and ΔPL % of the year sum sit in the variance panels (IBCS sheets 03A and 03B).](../doku-assets/feature-year-column.png)
@@ -690,6 +750,17 @@ Row names are not a stable data contract: rename or translate a row and the name
 1. Under Data labels → “Finance format (parentheses)” negative values are shown in parentheses instead of a minus sign — (1,234) — and zero as “–”.
 2. This applies to value and Δ labels including Δ % and matches the P&L row types subtotal, delta and margin.
 
+### Format string: scaling commas and decimals as in the format (since 1.60)
+
+![Columns AC against PY with format #,##0.0, and the reporting unit above the title](../doku-assets/feature-format-commas.png)
+
+*Format “#,##0.0,” on the measure: 81,512 shows as “81,5” (German report locale), the variances with the same decimal. Above it the title line “who” from “Reporting unit (line above)”.*
+
+1. **Scaling commas** (bug fix, no setting): A comma right after the last digit placeholder divides by 1,000, two commas divide by 1 million, as in Excel and Power BI. Up to 1.59 ChartKitchen showed 81,512 with `#,##0.0,` as “82” in the chart and as “81,512.0,” in the table. Since 1.60: `#,##0,` → “82”, `#,##0.0,` → “81.5”, `#,##0,,` shows 81,512,345 as “82”, `#,##0,.00` → “81.51”. With these formats the decimals always come from the format, variances show the same decimals, without the at-most-three-digits rule. Sections for negative values (`#,##0.0,;(#,##0.0,)`) and formats without a thousands separator (`0.0,`) work the same way.
+2. If a display unit (thousands, millions …) is selected under Data labels → Display units, it applies and the format does not divide on top. A comma in quotes (`"T,€"`) stays text. Only reports with such formats change.
+3. **Decimals as in the format** (Data labels, `labels.decimalsFromFormat`, default off): When on, the labels show the decimals of the measure's format string, like tooltips and the standard visuals: `#,0` → 0, `#,0.0` → 1, `#,0.00 €` → 2; `#` is optional (`#,0.##` shows “12.5” and “12”). The at-most-three-digits rule does not apply, variances show the same decimals. “Decimal places” is hidden when the option is on, the display unit is “None” and the format names decimals; otherwise it still applies.
+4. **Limits:** The option only applies while the visual does not scale by itself (display unit thousands or millions in the format pane, or automatically from 10,000); then the visual's rule stays. Percent, per mille, exponent and formats without digit placeholders also keep the visual's rule. Sections with different decimals (`#,0;(#,0.00)`) take the decimals of the positive section. Existing reports draw unchanged while the option is off.
+
 ### Rounded zero with or without a sign (since 1.58)
 
 A variance that is not zero but rounds to zero prints with a sign by default (“+0.00M”, “−0.0%”): the direction stays readable next to a pin or bar. The reference sheets write it without a sign.
@@ -699,14 +770,15 @@ A variance that is not zero but rounds to zero prints with a sign by default (�
 3. All templates C01 to C25 set “Without sign”. A report that applied a template before 1.58 keeps its display until the template is applied again; the chip “↺ Back to template” does not appear because of it.
 4. KPI cards always print a rounded zero without a sign, regardless of this option.
 
-### IBCS title, footers & labels
+### ChartKitchen title, footers & labels
 
-![IBCS title and footers: "KPI · unit · period: scenarios" with a message line on top, filter context and data status as footers at the bottom.](../doku-assets/feature-title.png)
+![ChartKitchen title and footers: "KPI · unit · period: scenarios" with a message line on top, filter context and data status as footers at the bottom.](../doku-assets/feature-title.png)
 
-1. The IBCS title (“KPI · unit · period: scenarios”) is built automatically; override the KPI name and period in the “IBCS title” card. Since 1.52.1 it states the unit once in long form (“in mEUR”) and adds no scenario suffix when the period already names scenario codes (section “Scaling according to IBCS 2.0 / ISO 24896”).
-2. Enter a message line (IBCS: SAY) at the top or let “Auto message” build it from the total variance and the biggest drivers.
-3. Two footers are available: “Footer (data status · source)” at the bottom left and the filter footer with the bound filter-info measure plus the display state (YTD, Top-N, sorting …).
-4. Scale all fonts centrally via Data labels → Size preset (HD/Full HD/UHD — identical to the start-hub bar) and the “Scale all labels %” factor; label density controls the thinning.
+1. The title (“KPI · unit · period: scenarios”) is built automatically; override the KPI name and period in the “ChartKitchen title” card. Since 1.52.1 it states the unit once in long form (“in mEUR”) and adds no scenario suffix when the period already names scenario codes (section “Scaling according to IBCS 2.0 / ISO 24896”).
+2. **Reporting unit (line above)** (since 1.60, `ibcsTitle.unitLine`): the title line “who” above the KPI name, i.e. company, segment or consolidation scope, as in the P&L Statement. Empty = no line. With the line, KPI line and message move down one line and the plot area gets lower accordingly (example in the picture under [Format string](#formatcommas)).
+3. Enter a message line (IBCS: SAY) at the top or let “Auto message” build it from the total variance and the biggest drivers.
+4. Two footers are available: “Footer (data status · source)” at the bottom left and the filter footer with the bound filter-info measure plus the display state (YTD, Top-N, sorting …).
+5. Scale all fonts centrally via Data labels → Size preset (HD/Full HD/UHD — identical to the start-hub bar) and the “Scale all labels %” factor; label density controls the thinning.
 
 ### Leaner titles: scatter and technical panel titles (since 1.58)
 
@@ -754,9 +826,14 @@ Since 1.58 a card band reads like a table: same positions, same rows, same notat
 
 > **Existing reports:** in the flat layout the Δ block sits at a new position, further right when the bars are off. Rounded zeros lose their sign and finance parentheses, negative card values show “−”, cards without a basis show “PY n.a.” or “PL n.a.”. In the stacked layout only the width of the label column and the n.a. rows change.
 
+### KPI cards and titles in edit mode (since 1.60)
+
+1. **Comment number of the KPI card:** In narrow flat cards the number sat on the Δ text. It now sits above the Δ block; only cards with this overlap change.
+2. **Title before the mode chip:** In comment, structure and compare mode a long title ends with “…” before the chip instead of running underneath it. The line breaks stay as without the chip, so the chart does not jump when switching. With the chip menu closed the title runs through; reading mode and export stay unchanged. This applies to every mode with a title, not just KPI cards.
+
 ### Dark mode (appearance)
 
-1. Under IBCS colors → “Appearance” choose Auto · Light · Dark (since 1.43). “Auto” detects dark report themes from the luminance of the theme background color; for manually darkened pages without a dark theme, “Dark” is the explicit switch.
+1. Under Colors → “Appearance” choose Auto · Light · Dark (since 1.43). “Auto” detects dark report themes from the luminance of the theme background color; for manually darkened pages without a dark theme, “Dark” is the explicit switch.
 2. In dark mode, ink, paper and secondary grey switch to light tones; halos and hollow markers fill with the dark page background so they blend with the page.
 3. Color pickers still on their light defaults (AC/PL, PY, good, bad) are replaced automatically by their light counterparts — colors you chose yourself stay untouched. The blue/orange preset lightens accordingly.
 4. The start hub, the demo gallery and the HTML overlays (row search, structure menu, comment editor) follow the appearance; high-contrast mode remains its own path.
@@ -767,7 +844,25 @@ Since 1.58 a card band reads like a table: same positions, same rows, same notat
 1. Power BI hands a visual its data in windows of 1,000 category rows. Up to 1.48 the visual silently stopped at the first window; since 1.49 ChartKitchen fetches the further segments.
 2. While loading, a subtle “⏳ n rows loaded …” appears at the bottom right. The first window is drawn right away and, once everything has arrived, the complete data set once.
 3. If Power BI refuses further segments (the host's memory limit of about 100 MB) or the safety limit of 30,000 category rows kicks in, a note in the chart says that the data is incomplete — there is no silent truncation any more.
-4. Up to 1,000 rows nothing changes.
+4. Since 1.60 columns, bars, line and the other drawing modes draw at most 5,000 categories (see [next section](#drawcap)); the table still shows up to 30,000 rows.
+5. Up to 1,000 rows nothing changes.
+
+### At most 5,000 categories per drawing (since 1.60)
+
+![Columns over 6,000 days, the last 5,000 drawn, date axis labelled at intervals, note below](../doku-assets/feature-draw-cap.png)
+
+*6,000 daily values as columns: on the time axis the visual draws the last 5,000 periods without a rest. The dense axis shows full date labels at intervals; the note “Letzte 5.000 von 6.000 Perioden gezeichnet” (English: “Last 5,000 of 6,000 periods drawn”) sits on its own line below.*
+
+1. Columns, bars, line, stacks, KPI cards and the other drawing modes draw at most 5,000 categories from 5,002 categories on (counted across all tiles); up to 5,001 everything stays the same. This keeps very long axes usable: stacks with 10,000 × 3 values draw in about one second instead of 23 to 34 s.
+2. **Without a time axis** the 5,000 categories with the largest magnitude stay (sum of |AC or PL or FC| over all their points), so large losses and pure plan periods stay too. They keep all series in data order, the rest is combined at the end into “Rest (n)”, one rest row per series; a rest row from Top N takes in the cap rest. Note on its own line below the chart: “5,000 of N categories drawn, the rest combined”.
+3. **On a time axis** (every category level is time: date values or mostly time labels such as month, quarter, week, year, date, e.g. year › quarter › date; customer › month is not a time axis) and in the cumulative view the last 5,000 periods stay, without a rest: by date or by the detected period (the newest also with descending data), otherwise in the axis order of the tiles. A hierarchy year › customer does not count as a time axis. Note: “Last 5,000 of N periods drawn”.
+4. **Drawn first** (without a time axis; they count towards the 5,000 and are themselves capped by rank beyond 5,000): rest rows of the data (“Others”) and highlighted categories (“Highlight categories”, row type flag `emphasize`, ellipse addresses, leaf names of a hierarchy); then categories with a comment, as long as there is room.
+5. The cap only applies after YTD, QTD and R12, Top N, exception filter, Σ and Ø tiles and Ø basis, so these see all data; if Top N or the filter already shorten the list, there is no cap. In small multiples all tiles show the same selection and the same rest. The note also shows in reading view and covers no axis label; if the 30,000-row limit applies as well, both lines stack.
+6. **Dense category axes:** If a band is narrower than about three characters (e.g. thousands of days), since 1.60 the axis shows every n-th label in full length instead of only the edges and extremes cut to one or two characters (“2”). The last period is labelled, a highlighted category stays bold in full length; a label that would reach past the edge of its tile is dropped. Wider bands (e.g. 12 columns with long names) draw as before. This applies in columns and line as well as in stacks, Pareto, waterfall, area and stock and flow, also without the cap.
+7. **No cap:** table (up to 30,000 rows), scatter, P&L statement and data with a row type.
+8. **Limits:** On the time axis there are no exceptions, the axis stays without gaps. Comments and highlights of older periods are then dropped (comment numbers still count from the first period of the data), title Σ and year column add up the drawn periods, cumulated values all of them. The union of categories counts, not the marks: 6 tiles with the same 5,000 categories stay uncapped, 4 tiles with 2,000 own categories each are capped. With stack blocks the cap rest row sits outside the blocks.
+
+> **Existing reports:** Up to 5,001 categories nothing changes. With more categories in a drawing mode the picture changes visibly: a rest category with a large value, scale and labels follow it; on time axes the oldest periods are missing.
 
 ### Locked instead of silent chips
 
@@ -787,6 +882,7 @@ Since 1.58 a card band reads like a table: same positions, same rows, same notat
 2. The field guide and the own message carry switch buttons, among them “☰ Start hub”; a click saves the chosen mode.
 3. Custom title and custom text (since 1.44) replace the “ChartKitchen byDatenWG” branding whenever no data is shown (empty field wells or a selection without rows).
 4. Readers and exports never see the hub, the gallery or buttons, but since 1.51.1 the calm landing card — with your title and text, if set.
+5. Since 1.60 “Docs button in the start hub” (`emptyState.showDocsButton`, default on) hides the “📖 Open docs” button in the start hub bar; the visual then opens no web page.
 
 ### Scaling according to IBCS 2.0 / ISO 24896
 
@@ -802,7 +898,7 @@ Since 1.52 ChartKitchen scales every chart type according to IBCS 2.0 / ISO 2489
 6. **Integrated bridge (C05).** Anchors, bridge steps and month pairs have the same width (2/3 of the category), the month columns stand on the anchor scale. Only when they would reach into the cascade or be unreadably small do they get a round factor, stated in the panel caption (for example “×0.5”) plus a scale band. The bridge steps are drawn at their true height with a 1 px hairline below; there is no minimum height any more. With AC&FC and PY (two scenarios) PY is a grey, offset column as in C03; the PY triangle only appears with the third scenario (AC + PY + PL).
 7. **Shortened bridge anchors.** Chart → Bridge → “Shorten anchors (axis break)” (`chart.bridgeBreak`, default off) shortens the total anchors with a visible ⫽; the steps above run on one linear scale and become readable. C05: month columns in the lower band with a stated factor, the cut is named in the caption (“axis broken from 45.0M”). C06 vertical: anchors PY, PL and AC with ⫽. C12: switches on the axis break under Scale → Waterfall axis while that is set to “Off”. The axis is only cut when every level lies above the cut; small multiples with the same scale stay zero-based.
 8. **Unit once in the title.** The title states magnitude and unit in long form (“Net revenue in mEUR per channel”, “in k hl”), never a bare “M” or “K”. If the measure name has no unit, the visual adds it from the format string. Scatter and bubble carry their units on the axis titles. If you switch Data Labels → “Unit on every label” off (`labels.unitSuffix`, default on), labels show the number only (“18.5”) and KPI cards use one common unit for all cards. The abbreviation stays “K” as in Power BI.
-9. **Scenario suffix without repetition.** If the period in the IBCS Title card already names scenario codes (AC, PY, PL, BU, FC), the visual appends nothing. Otherwise it builds the suffix from the variance basis and the bound roles; the actual is called “AC&FC” when a forecast share is shown. Waterfall, category bridge, Pareto, dumbbell and slope name only the basis.
+9. **Scenario suffix without repetition.** If the period in the ChartKitchen title card already names scenario codes (AC, PY, PL, BU, FC), the visual appends nothing. Otherwise it builds the suffix from the variance basis and the bound roles; the actual is called “AC&FC” when a forecast share is shown. Waterfall, category bridge, Pareto, dumbbell and slope name only the basis.
 10. **Line notation (C08).** All absolute lines have the same weight: AC dark solid, PY light grey solid, PL hollow (outline with a light core), only FC dashed. The AC label sits above the point when AC is on top and below it when AC is at the bottom.
 11. **Stack legend at the stack.** For stacked columns and bars (C01/C02) the series names sit right at the stack: next to the last column for columns, for bars each series above its widest segment (since 1.52.2 also when the first bar does not carry every series). When they do not fit (overlap, negative segments, small multiples), the key stays at the top. Switch: Chart → Display → “Stack legend at the stack” (`chart.stackLegendDirect`, default on). A stack with only one labelled segment shows the value once.
 12. **Control menu ☰.** Chart → Interaction in the report → “Fold chart controls (☰)” (`chart.chipMenu`, default off) puts the in-chart controls (sort ⇅, YTD, ⫽ axis, ΔPY|ΔPL, ▶, exception chip, mode chips, card sorting, scatter play, P&L view) behind a small ☰ at the top right. One click unfolds them, ✕ folds them again; nothing is saved. Off: everything visible as before.
@@ -814,6 +910,34 @@ Since 1.52 ChartKitchen scales every chart type according to IBCS 2.0 / ISO 2489
 3. Δ% shows “n.a.” when the basis is 0 or the sign flips between basis and actual — instead of misleading values like “−250 %”. P&L cost rows with a consistently negative basis keep their percentages.
 4. Axis break in the waterfall (IBCS UN 5.3, since 1.45): under Scale → “Waterfall axis” set the break to Off · Auto · On; the axis is only cut when all anchors and deltas sit entirely above the break. Anchors become stubs with ⫽ across the full bar width; a title suffix and the export footer disclose the break, and small multiples share ONE break. For the integrated bridge and the vertical category bridge, “Shorten anchors (axis break)” under Chart → Bridge is available since 1.52.1; since 1.53 the cut on all-negative bridges is mirrored below the zero line, and a cut never crosses zero.
 5. Alternatively click the in-chart chip “⫽ axis”: it toggles the break, highlights itself on an auto suggestion, and is disabled when a break would be invalid — the tooltip names the reason or the blocking tile.
+
+### Common scale: maximum minimum and scale measure (since 1.60)
+
+Equal amounts should be equally long on a report page. So far the scale minimum maximum did this as a fixed number. Since 1.60 two more ways exist: a counterpart for negative values and a measure that carries the scale along with the slicers.
+
+1. **Scale maximum minimum** (Scale & reference line → Scale sync, `scale.fixedMin`, right after the minimum maximum): the value axis reaches down at least to this negative value, smaller data values still extend it. So tiles and visuals with and without losses share the same scale. Default 0 = automatic; a positive value has no effect because the axes start at zero. Applies in columns, bars, line, waterfall, table, stacks, stacked area, series lines, stock & flow and dumbbell with a shared scale; the variance panels stay symmetric.
+2. **Field roles “Scale maximum (measure)” and “Variance scale maximum (measure)”** (`scaleMax`, `scaleVarMax`): a measure sets the scale minimum maximum or the variance minimum maximum and wins over the number in the format pane, even when it is smaller. The largest value of the query counts. If the field is bound but empty or not positive, the visual scales automatically; the number in the format pane does not apply then. With “Cap outliers at maximum” the value also acts as a hard cap; the switch appears as soon as the role delivers a value.
+3. **Typical measure:** the largest value of all visuals on the page via `ALLSELECTED`, so the scale follows the slicers.
+
+```
+Skala Max Umsatz =
+VAR _max =
+    CALCULATE (
+        MAXX (
+            SUMMARIZE ( 'Umsatz', 'Region'[Region], 'Datum'[Monat], 'Datum'[Monat Sort] ),
+            MAX ( MAX ( [Umsatz AC], [Umsatz PY] ), [Umsatz PL] )
+        ),
+        ALLSELECTED ( 'Region'[Region] ),
+        ALLSELECTED ( 'Datum'[Monat], 'Datum'[Monat Sort] )
+    )
+RETURN
+    IF ( NOT ISBLANK ( [Umsatz AC] ), _max )
+```
+
+1. If the category has a sort-by column, `ALLSELECTED` must name both columns (here Monat and Monat Sort, month and month sort). Otherwise every row of the visual keeps filtering the sort column, and the maximum only applies to its own row.
+2. The `IF ( NOT ISBLANK ( … ) )` keeps the role empty where there is no actual. A measure that returns a value in every combination otherwise brings empty categories into the query.
+3. The maximum runs over the same level the visual draws: here region × month for small multiples; without tiles the month is enough.
+4. **Limits:** There is no role for a minimum; the maximum minimum stays a number. A waterfall with an axis break draws from the break, the maximum minimum has no effect there. Integrated bridge, category bridge, P&L statement and Pareto know neither the minimum maximum nor the maximum minimum. Without a bound field everything stays as before (same query, same drawing).
 
 ### Cross-filter, tooltips & bookmarks
 
@@ -836,36 +960,39 @@ Since 1.52 ChartKitchen scales every chart type according to IBCS 2.0 / ISO 2489
 
 The following schematics show the structure and order of the format pane (naming as in Power BI). Each card and subgroup appears as a schematic sketch next to its settings table, so you can locate every toggle and dropdown in the pane itself. The German format pane is shown; the English pane is laid out identically.
 
-Since 1.45 the format pane follows the working order: the Chart card sits at position 1, “Orientation” is now called “Chart type”, and the card order is Chart → IBCS title → Data labels → Category axis → IBCS colors → Scale & reference line → Comments → Empty state. The sketches show the cards schematically (state before the pane rework); all setting names and effects are unchanged.
+Since 1.45 the format pane follows the working order: the Chart card sits at position 1, “Orientation” is now called “Chart type”, and the card order is Chart → ChartKitchen title → Data labels → Category axis → Colors → Scale & reference line → Comments → Empty state. The sketches show the cards schematically (state before the pane rework); all setting names and effects are unchanged.
 
-![Schematic: Format pane: the visual's eight cards (collapsed). Pane order since 1.45: Chart, IBCS title, Data labels, Category axis, IBCS colors, Scale & reference line, Comments, Empty state (sketch: arrangement before 1.45). German format pane shown; the English pane has the identical structure.](../doku-assets/pane/pane-overview.png)
+![Schematic: Format pane: the visual's eight cards (collapsed). Pane order since 1.45: Chart, ChartKitchen title, Data labels, Category axis, Colors, Scale & reference line, Comments, Empty state (sketch: arrangement before 1.45, card names up to 1.59). German format pane shown; the English pane has the identical structure.](../doku-assets/pane/pane-overview.png)
 
 > The tables below list every setting in the format pane, grouped by cards and groups. Since 1.45 the Chart card is regrouped in the pane (Chart type · Comparison & variance · Data & time · Interaction in the report · Appearance · Small Multiples · Bridge · Table · KPI cards) — a pure display reordering; names and effects of the settings are unchanged. The “Chart” card bundles most settings; many apply only in certain modes (e.g. the “Table”, “Small Multiples”, “Bridge” and “KPI cards” groups).
+
+> **Names since 1.60:** the format pane and the interface no longer use IBCS as a label. The card “IBCS title” is called “ChartKitchen title” (switch “Show title”), “IBCS colors” is called “Colors”, “IBCS chart template” is called “Chart template”, the chart types “Table (IBCS)” and “P&L Statement (IBCS)” are called “Table” and “P&L Statement”. Start hub, tour and field guide speak of “chart templates” and “scenario notation”. Property and object names stay (`ibcsTitle`, `colors`, `chart.template`), existing reports load unchanged. The format pane sketches still show the old names.
 
 ### Chart
 
 #### Layout
 
-![Schematic: Format pane → Chart: chart type (formerly “Orientation”), variance basis and the deviation options (sketch: state before 1.45). German format pane shown; the English pane has the identical structure. State before 1.58: the settings new in 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-chart-layout.png)
+![Schematic: Format pane → Chart: chart type (formerly “Orientation”), variance basis and the deviation options (sketch: state before 1.45). German format pane shown; the English pane has the identical structure. State before 1.58: the settings new since 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-chart-layout.png)
 
 | Setting | Description | Options / default |
 | --- | --- | --- |
-| IBCS chart template | Since 1.49, first position of the Chart card (group Chart type): a starting point after the IBCS chart templates — sets chart type, variance basis, variance panels and the matching switches in one step; afterwards every setting is free to change. C01/C02 stack via the “Stack series” field, C10 additionally needs “Bubble size”, C13 keeps the chart type and needs “Small Multiples”. C14 to C16 are bar tables vs. plan (sorted by ΔPL, ΔPL % or AC), C17 the horizontal category bridge, C18 the variance scatter, C19 columns vs. plan with a year column, C20 stock and flow over time, C07 the stacked area over time with a total line, C21 the cumulated line with R12 and month columns, C22 the series lines with an index, C23 the scatter time path (07D, 07E), C24 the bubbles with a share sector and a total bubble (10E, 10G), C25 the Marimekko (02F). Not included: C11. | Options: Off (no template) \| C01 · Stacked columns (series) \| C02 · Stacked bars (series) \| C03 · Columns + variances (PY) \| C04 · Bars + variances (PL) \| C05 · Integrated bridge (time) \| C06 · Category bridge vertical \| C07 · Stacked area (08A) \| C08 · Line (long time series) \| C09 · Scatter \| C10 · Bubble (scatter + size) \| C12 · Waterfall / bridge \| C13 · Small multiples \| C14 · Bar table by ΔPL (04A) \| C15 · Bar table by ΔPL % (04B) \| C16 · Bar table by AC (04C) \| C17 · Category bridge horizontal (06E) \| C18 · Variance scatter ΔPY % × ΔPL % (10F) \| C19 · Columns vs. plan + year column (03B) \| C20 · Stock & flow (08E to 08H) \| C21 · Cumulated line with R12 and month columns (07C) \| C22 · Series lines with index (07A) \| C23 · Scatter time path (07D, 07E) \| C24 · Bubbles with share (10E, 10G) \| C25 · Marimekko (02F) · default “Off (no template)” |
-| Chart type | The chart mode — called “Orientation” until 1.45; since then at the very top of the first card in the format pane. | Options: Columns (Time) \| Bars (Structure) \| Line (Time, many points) \| Waterfall / Bridge \| Integrated Bridge (Time) \| Category Bridge (Structure) \| Table (IBCS) \| Pareto (Structure) \| Dumbbell (Structure) \| Slope · Before/After \| KPI Cards (Tiles) \| P&L Statement (IBCS) \| Scatter / Bubble (Correlation) \| Stock & flow (time), since 1.55 · default „Columns (Time)“ |
+| Chart template | Since 1.49, first position of the Chart card (group Chart type): a starting point after the IBCS chart templates — sets chart type, variance basis, variance panels and the matching switches in one step; afterwards every setting is free to change. C01/C02 stack via the “Stack series” field, C10 additionally needs “Bubble size”, C13 keeps the chart type and needs “Small Multiples”. C14 to C16 are bar tables vs. plan (sorted by ΔPL, ΔPL % or AC), C17 the horizontal category bridge, C18 the variance scatter, C19 columns vs. plan with a year column, C20 stock and flow over time, C07 the stacked area over time with a total line, C21 the cumulated line with R12 and month columns, C22 the series lines with an index, C23 the scatter time path (07D, 07E), C24 the bubbles with a share sector and a total bubble (10E, 10G), C25 the Marimekko (02F). Not included: C11. | Options: Off (no template) \| C01 · Stacked columns (series) \| C02 · Stacked bars (series) \| C03 · Columns + variances (PY) \| C04 · Bars + variances (PL) \| C05 · Integrated bridge (time) \| C06 · Category bridge vertical \| C07 · Stacked area (08A) \| C08 · Line (long time series) \| C09 · Scatter \| C10 · Bubble (scatter + size) \| C12 · Waterfall / bridge \| C13 · Small multiples \| C14 · Bar table by ΔPL (04A) \| C15 · Bar table by ΔPL % (04B) \| C16 · Bar table by AC (04C) \| C17 · Category bridge horizontal (06E) \| C18 · Variance scatter ΔPY % × ΔPL % (10F) \| C19 · Columns vs. plan + year column (03B) \| C20 · Stock & flow (08E to 08H) \| C21 · Cumulated line with R12 and month columns (07C) \| C22 · Series lines with index (07A) \| C23 · Scatter time path (07D, 07E) \| C24 · Bubbles with share (10E, 10G) \| C25 · Marimekko (02F) · default “Off (no template)” |
+| Chart type | The chart mode — called “Orientation” until 1.45; since then at the very top of the first card in the format pane. | Options: Columns (Time) \| Bars (Structure) \| Line (Time, many points) \| Waterfall / Bridge \| Integrated Bridge (Time) \| Category Bridge (Structure) \| Table \| Pareto (Structure) \| Dumbbell (Structure) \| Slope · Before/After \| KPI Cards (Tiles) \| P&L Statement \| Scatter / Bubble (Correlation) \| Stock & flow (time), since 1.55 · default „Columns (Time)“ |
 | Smart-Start suggestions | Shows a subtle suggestion chip top-left of the chart when the bound fields clearly point to a better-fitting mode (e.g. date + AC + PL → columns with ΔPL). Only visible in edit mode, never in the read view or in exports. | On / Off · default On |
 | Variance basis | Basis for the variance panels. Auto: PL if available, otherwise PY. | Options: Auto \| Previous Year (PY) \| Plan (PL) \| Prior-month FC (revision) · default „Auto“ |
 | Absolute variance (ΔAC) | — | On / Off · default On |
 | Relative variance (ΔAC %) | — | On / Off · default On |
 | Dual variance (PL + PY) | Additionally shows the variance panels for the second basis — ΔPL and ΔPY at the same time (requires PY and PL). | On / Off · default Off |
-| PY as triangle (AC + PY + PL) | IBCS notation with three scenarios: when AC, PY and PL are bound, the previous year is shown as a grey triangle (▶) at the column/bar edge at PY height instead of as a third column — less cluttered. Off = PY shown as a grey column again. In the integrated bridge (C05) the triangle only appears with the third scenario since 1.52; with AC&FC + PY, PY is a grey, offset column. | On / Off · default On |
+| PY as triangle (AC + PY + PL) | Notation after IBCS with three scenarios: when AC, PY and PL are bound, the previous year is shown as a grey triangle (▶) at the column/bar edge at PY height instead of as a third column — less cluttered. Off = PY shown as a grey column again. In the integrated bridge (C05) the triangle only appears with the third scenario since 1.52; with AC&FC + PY, PY is a grey, offset column. | On / Off · default On |
 | Total (Σ) header | Shows the total and the total variance as a header row. | On / Off · default On |
 | Year column (own scale) | Since 1.54 (property `chart.yearColumn`), columns only: a Σ column (AC + FC against PY or PL) to the right of the months, on its own scale. A blue scale band at the same value in the months and the year column shows the difference between the scales; Δbasis and Δbasis % of the year sum sit in the variance panels. Replaces the Σ header. Not with cumulative view, waterfall bridge or stacks. | On / Off · default Off |
 | Year column label | Since 1.54 (`chart.yearColumnLabel`): text under the year column, e.g. “2025”. Empty = “Σ”. | Free text · default empty |
+| Year column comment | Since 1.60 (`chart.yearComment`), with the year column: numbered marker at the year Δ (number after the months) and a footnote in the comment panel. Applies to every year column; a text entered at the year column in comment mode is added. Empty = no comment. See [Line, scatter time path and year column](#lines160). | Free text · default empty |
 | Group separator every N categories | Draws a thin separator line after every N categories, across all panels — for structural comparisons with natural subgroups (e.g. regions). 0 = off. | 0–50 · default 0 |
 
 #### Analysis
 
-![Schematic: Format pane → Chart → Analysis: cumulation (YTD), moving average, Top N, highlighting, inversion, materiality and pin shape. German format pane shown; the English pane has the identical structure. State before 1.58: the settings new in 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-chart-analyse.png)
+![Schematic: Format pane → Chart → Analysis: cumulation (YTD), moving average, Top N, highlighting, inversion, materiality and pin shape. German format pane shown; the English pane has the identical structure. State before 1.58: the settings new since 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-chart-analyse.png)
 
 | Setting | Description | Options / default |
 | --- | --- | --- |
@@ -876,8 +1003,9 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 | YTD button in chart | Shows a clickable "YTD" button at the top right of the chart (Columns/Line) — the end user toggles the cumulative view directly in the report; the choice is persisted. Off by default. | On / Off · default Off |
 | Moving average (periods) | Thin overlay line with a moving average over N periods (Columns/Line). 0 = off. | 0–24 · default 0 |
 | Top N (bars) | Structure modes (Bars, Category bridge, Table, Dumbbell, KPI cards): shows the N largest categories, the rest is aggregated. 0 = all. | 0–50 · default 0 |
-| Highlight categories | Comma-separated category names to emphasize (IBCS EMPHASIZE), e.g. the current month. Since 1.53 alternatively as token `emphasize` in the “Waterfall type” role (rowType, [token table](#rowtype)) — what applies is the union of role and list. | Free text · z. B. Jul, Aug |
+| Highlight categories | Comma-separated category names to emphasize (IBCS EMPHASIZE), e.g. the current month. Since 1.53 alternatively as token `emphasize` in the “Waterfall type” role (rowType, [token table](#rowtype)) — what applies is the union of role and list. Since 1.59 also addresses such as `Dec@Software`, `South\|Jun`, `Σ` and `ray:0.70` (see [Ellipse on single elements](#ellipsetarget)). | Free text · z. B. Jul, Aug |
 | Highlight style | Since 1.54 (`chart.highlightStyle`): highlighted categories as a subtle band behind the category (default) or as an ellipse around their numbers (value, Δ, Δ %), like the circles in the IBCS sheets 04A and 06E. The category name is not circled. | Options: Band behind the category \| Ellipse around the values · default Band |
+| Ellipse around | Since 1.59 (`chart.highlightTarget`, only with the ellipse style): which number of a highlighted category is circled, see [Ellipse on single elements](#ellipsetarget). If the chart has no such number, there is no ellipse. Templates C14, C15 and C16 set Δ, Δ % and Value. | Options: All numbers of the category \| Value \| Variance Δ \| Variance Δ % · default “All numbers of the category” |
 | Difference markers | Since 1.55 (`chart.diffMarkers`): stored differences between two categories, separated by “;”, at most 4. “2025 > 2026” draws a level line, difference bar and Δ with Δ % beside the second category; “@Series” measures one series in a stack, a trailing “!” drops Δ %. Unknown names are skipped. | Free text · e.g. 2025 > 2026 |
 | Invert (higher is bad) | For cost KPIs: a higher value is bad (red), a lower value is good (green). | On / Off · default Off |
 | Invert per category | Comma-separated categories whose rating is reversed (e.g. cost rows next to revenue rows in KPI cards or the P&L table). Applies in addition to the global invert switch. Since 1.53 alternatively as token `invert` in the “Waterfall type” role (rowType, [token table](#rowtype)) — what applies is the union of role and list. | Free text · z. B. Opex, Materialaufwand |
@@ -894,6 +1022,8 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 | Share bracket (top rows) | Since 1.55 (`chart.stackShareBracket`), stacked bars only: a bracket around the first N rows with their share of the grand total, e.g. “38 %” left of the names (IBCS sheet 02C). The reference is the first series when sorted by it, otherwise the stack total. Rest and Σ rows never count; not in 100 % mode. | 0 to 20 · default 0 (off) |
 | Stack blocks | Since 1.56 (`chart.stackBlocks`), stacked bars with a category hierarchy only: the first level (e.g. region) forms blocks, the rows show the lower levels only. Gap: half a row between the blocks. Subtotal: a bold sum row per block with the sum per series and the block total, in 100 % mode a bar with the block mix (based on IBCS sheet 02A). Sorting and top N work per block (top N counts per block); with sorting the blocks follow the block total. Two fields in “Category”, the visual expands the levels itself. | Options: Off \| Gap between blocks \| Subtotal per block \| Subtotals except the last block · default Off |
 | Block share | Since 1.56 (`chart.stackBlockShare`), with subtotals only: the block's share of the grand total in an ellipse after the block total, “100 %” at the Σ row and the share of highlighted rows above their total. | On / Off · default Off |
+| Marks of highlighted rows | Since 1.60 (`chart.stackHighlightMarks`), stacked bars: what highlighted rows carry. Automatic: arrow onto the bar end only with blocks and the ellipse style, share only with the block share (as up to 1.59). Arrow: also without blocks. Arrow and share: in addition the row's share of the grand total in an ellipse. None: neither arrow nor share. A segment address (Category@Series) puts the arrow on the end of that segment. Template C02: arrow and share. See [Stacks](#stack160). | Options: Automatic \| Arrow \| Arrow and share \| None · default “Automatic” |
+| Rest rows when sorted | Since 1.60 (`chart.restRowSort`), sorted stack only: named rest rows such as “Others” at the end or on their rank; the rest row built from Top N stays at the bottom. Template C02: on their rank. | Options: At the end \| On their rank · default “At the end” |
 | Row thickness | Since 1.57 (`chart.stackThickness`), 100 % bars only: equal row height or thickness by row total (Marimekko, sheet 02F) with values in the segments and the totals as a number column. | Equal / By row total (Marimekko) · default Equal |
 | Share column | Since 1.57 (`chart.stackShareColumn`), 100 % bars with Σ only: a “Share” column with each row's share of the grand total, “100 %” at the Σ row, the block share at the subtotal. | On / Off · default Off |
 | Stack shape | Since 1.56 (`chart.stackShape`), columns with the “Stack series” field only: as columns or as a stacked area over time with a total line, one point per period and the series names at the end (IBCS sheet 08A). | Options: Columns \| Area · default Columns |
@@ -941,17 +1071,21 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 | --- | --- | --- |
 | Total tile (Σ) | Prepends a "Σ Total" tile — the sum across all groups, on the same scale (IBCS). | On / Off · default Off |
 | Top N tiles | Shows only the N largest groups (by total AC) as tiles — the rest are aggregated into a "Remainder" tile. 0 = all. | 0–24 · default 0 |
+| Order of the Top N tiles | Since 1.60 (`chart.multiplesOrder`), with Top N tiles: by size or as in the data; the rest tile follows, a large tile keeps its place (sheet 13B). | Options: By size \| As in the data · default “By size” |
 | Columns | Since 1.57: fixed column count of the tile grid, e.g. 6 for 24 tiles in 4 rows as on IBCS sheet 10G. 0 = automatic (behaviour as before). Limited to 1 up to the number of tiles. If the tiles would be narrower than 110 px (smaller visual, outside focus mode, dashboard), the visual shows fewer columns and a hint in edit mode. Applies in every tile mode (scatter and bubbles too, reference, rest and zoom tile); next to “First tile large” to the grid beside it, where few columns squeeze the height of the small tiles. With a large tile (group name) that tile counts as two slots: columns and line show at most as many columns as fill two rows, bars at most one row and at least 2 columns (a 1 becomes 2). All tiles keep the same scale. | 0–24 · default 0 |
+| Axes of the tiles | Since 1.60 (`chart.multiplesSharedAxes`), scatter with small multiples only: axis labels per tile or shared per row and column (Y values only in the first column, X values only in the bottom tile of each column, axis titles once). All tiles keep the same plot size and scale. Templates C18 and C24: shared. See [Small multiples (since 1.60)](#multiples160). | Options: Per tile \| Shared per row and column · default “Per tile” |
 | First tile large | Gives the first tile (e.g. "Σ Total" or the largest group) more room — all tiles keep the same scale (IBCS CT 13). | On / Off · default Off |
 | Large tile (group name) | Since 1.57: name of the group shown large (case does not matter, also the title of the reference or rest tile), independent of “First tile large”; with a name that is found, that switch has no effect. The tile keeps its place and spans two rows for columns and line, two columns for bars (the value axis is horizontal there, the double width gives it the length). The other tiles fill the free slots, a reference tile placed last sits bottom right (after IBCS sheet 13B: Berlin top right over two rows, the average bottom right). Among the column counts with tiles at least 220 px wide the grid takes the one with the fewest empty slots (six groups: 4 × 2 instead of 3 × 3). Large and small tiles draw the same pixels per unit, for the values and in every variance panel: the large tile scales to its own values and variances, the small ones to the others, and the side with more room per unit gets a longer axis until both match. An outlier like Berlin no longer squeezes the small tiles, not through its Δ panel either. A magnified Δ panel (factor “×2”) then applies to all tiles alike. If the scales cannot be matched, the grid stays as before. Where its values allow it, the zero line of the large tile lies on the zero line of the row or column next to it (sheets 13C and 13D). With “Variance panel only” one Δ scale holds for large and small tiles (13C and 13D with a double-height Berlin tile); if the reference tile itself is large, it measures the Δ scale on a grid tile. The zoom shows a tile on its own axis, the factor next to its name refers to its size in the grid. Note: if the large tile is tall enough for variance panels but the small ones are not, the small ones show the compact view (Δ as labels). With “Cap overflow” the large tile also ends at the fixed maximum and then uses only part of its height. Columns, bars and line only, without stacks, series lines and the waterfall style; otherwise, and with an unknown name, everything stays as before. | Free text · empty = off |
 | Bridges: same scale for all tiles | Also scales the bridge modes (Integrated bridge, Category bridge) identically across all tiles (IBCS). Default: off — each bridge tile scales on its own. Columns, bars and waterfall always share the scale. | On / Off · default Off |
 | Reference and rest tile | What the reference tile (Σ) and the rest tile of “Top N tiles” show (since 1.55): the sum of the groups or their average. The average divides per category by the number of tiles with a value (a missing period does not count as 0) and always runs over all groups, never over the rest tile. In bars (structure axis) a tile without the category counts as 0, in stacks a missing segment does as long as the tile has the category; the average stack is thus the average of the stack totals. With YTD/QTD/R12 the tile is the average of the cumulated groups. A “Σ” in the header of the average tile (total header, year column) sums the averages shown. AC, FC and plan-only values are averaged together per period; average ΔPY uses only tiles with a value and a previous year. The reference tile thus stays within the range of the tiles and does not squeeze the shared scale (after IBCS sheet 13A). For ratios it is an unweighted mean. | Sum / Average · default Sum |
+| Rest tile | Since 1.60 (`chart.multiplesRestAgg`), with Top N tiles: what the rest tile shows, like the reference tile (setting above), the sum or the average of the remaining groups. For example, the Ø tile shows the average and the rest tile the sum (sheet 13A). | Options: Like the reference tile \| Sum \| Average · default “Like the reference tile” |
 | Reference tile position | First tile or last tile, bottom right as on sheet 13A (since 1.55). Placed last, the tile stays visible beyond 24 tiles. | First / Last tile · default First |
 | Shade reference tile | Shades the reference tile grey (since 1.55), a frame instead of the fill in high contrast. | On / Off · default Off |
 | Reference tile label | Own title, {n} = number of groups, e.g. “average {n} locations” (since 1.55). | Text · empty = “Σ Total” or “Ø Average (n)” |
 | Rest tile label | Own title of the rest tile, {n} = number of merged groups, e.g. “{n} more small locations” (since 1.55). | Text · empty = “Other (n)” |
 | Variance basis of the tiles | Since 1.55: “Average of all tiles (Ø)” compares every tile per category with the average of all groups, without a helper measure (panels “ΔØ”, “ΔØ %”). Plan-only years compare the plan with the average of the plans and appear in plan notation (outlined, hollow pin). The reference tile shows no variance (its Δ panels stay as space without title and axis), dual variance is off. Top N per tile and “Exceptions only” work on ΔØ: the average comes from all categories, a collector row compares with the sum of its members' averages. The total header states ΔØ over actual and forecast only. In bars a tile without the category counts as 0. Columns, bars and line only, without stacks and bridges; with stacks and bridges the option is hidden (after IBCS sheet 13C; the view with the variance panel only is in the next row). | Scenario (PY / PL) / Average of all tiles (Ø) · default Scenario |
 | Variance panel only | Since 1.56: every group tile shows only its variance panel, with absolute variance the ΔØ bars (IBCS sheet 13C), with relative variance the ΔØ % pins (sheet 13D), all on one shared Δ scale. Category and scenario labels sit at the bottom, light guide lines lead from each mark to the category row, plan years stay outlined or with a hollow pin head. The reference tile (Σ or Ø) keeps its columns or bars, at the same px per unit as the ΔØ bars when its values fit, otherwise with a round factor in its title (e.g. “AC · PL ×0.5”); with Δ % only it scales on its own, a fixed maximum of the value axis applies to it as well. Δ % shows whole percent as on sheet 13D. In high contrast, plan variances get a dashed edge (bars) or stem (pins), favourable ones stay filled. Also works with the scenario basis (ΔPY, ΔPL). Comment markers, highlight band, difference markers, the year column, “First tile large” and the dual variance are off in this view, emphasis as an ellipse stays; a named large tile (since 1.57) stays on the same Δ scale. Tiles below 110 px height (bars: 240 px width) show the normal view including the reference tile, with comments, band and markers; only the hero tile stays off. Columns and bars only, without stacks and without the waterfall style, only with small multiples. | On / Off · default Off |
+| Variance tag | Since 1.60 (`chart.varianceTagAt`, in the format pane in the Display group), columns and line with a variance panel: the tag such as “ΔØ” or “ΔPL” as the panel title or to the right on the zero line (sheets 13C, 13D). The Δ scale stays the same. Template C13: at the zero line. | Options: Panel title \| At the zero line · default “Panel title” |
 
 #### Bridge
 
@@ -1041,17 +1175,20 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 | Period labels | `chart.scatterPathLabels`, time path only: start and end of each unit always, the others by room (auto) or all; years as “'17”. | Auto (where there is room) \| Start and end \| All periods \| Off · default Auto |
 | Arrow at path end | `chart.scatterPathArrow`, time path only: arrow head on the last segment of each unit. | On / Off · default Off |
 | Start-to-end deltas | `chart.scatterPathDelta`, time path only: for highlighted units guide lines to the axes, Δ X below the X axis, Δ Y right of the plot in the good or bad colour. | On / Off · default Off |
+| Color of Δ X | Since 1.60 (`chart.scatterPathDeltaXColor`), with time path and start-to-end deltas: arrow, head and number Δ X neutral or in the highlight color (sheet 07D). Template C23: highlight color. | Options: Neutral (ink) \| Highlight color · default “Neutral (ink)” |
 | Bubble share as | `chart.scatterShareAs`, only with the field “Bubble share”: value = part in the unit of the bubble size (share = part ÷ size), ratio = share 0 to 1; drawn as a sector from 12 o'clock. | Value (part of the bubble size) \| Ratio (0 to 1) · default Value |
-| Total bubble | `chart.scatterTotalBubble`, bubble size only: per tile from two bubbles one bubble with area = sum, position = size-weighted mean, sector = sum of the parts; behind all bubbles, sum and part above them, grows beyond the radius of the largest single bubble, not selectable; not in play mode and not on the time path. | On / Off · default Off |
+| Total bubble | `chart.scatterTotalBubble`, bubble size only: per tile from two bubbles one bubble with area = sum, position = size-weighted mean, sector = sum of the parts; behind all bubbles, sum and part above them, grows beyond the radius of the largest single bubble, not selectable; not in play mode and not on the time path. Since 1.60 optionally in front of the bubbles (Total bubble layer). | On / Off · default Off |
+| Total bubble layer | Since 1.60 (`chart.scatterTotalLayer`), with total bubble: behind the bubbles or in front, translucent; in front only the outline takes clicks and the tooltip (sheet 10E). Template C24: in front. | Options: Behind the bubbles \| In front, translucent · default “Behind the bubbles” |
 | Total bubble color | `chart.scatterTotalColor`, total bubble only: outline, sector and text (sheet: red). | Colour · default #404040 (dark #D9D9D9) |
 
-### IBCS Title
+### ChartKitchen title
 
-![Schematic: Format pane → IBCS title: title toggle, KPI name, period, message line, auto message, footer and filter footer. German format pane shown; the English pane has the identical structure.](../doku-assets/pane/pane-ibcs-titel.png)
+![Schematic: Format pane → ChartKitchen title: title toggle, KPI name, period, message line, auto message, footer and filter footer. Sketch with the names up to 1.59; the reporting unit (since 1.60) is missing in the picture, the table lists it. German format pane shown; the English pane has the identical structure.](../doku-assets/pane/pane-ibcs-titel.png)
 
 | Setting | Description | Options / default |
 | --- | --- | --- |
-| Show labels | — | On / Off · default On |
+| Show title | — | On / Off · default On |
+| Reporting unit (line above) | Since 1.60 (`ibcsTitle.unitLine`): line above the KPI name, who reports, e.g. company, segment or consolidation scope. Empty = no line. | Free text · default empty |
 | KPI name (auto if empty) | — | Free text · z. B. Umsatz |
 | Period (auto if empty) | — | Free text · z. B. 2026 |
 | Message line | — | Free text · Kernbotschaft der Grafik (IBCS: SAY) |
@@ -1061,7 +1198,7 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 
 ### Data Labels
 
-![Schematic: Format pane → Data labels: display, density, size preset, scaling, text size, decimals, units, finance format and sum-safe rounding. German format pane shown; the English pane has the identical structure. State before 1.58: the settings new in 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-beschriftungen.png)
+![Schematic: Format pane → Data labels: display, density, size preset, scaling, text size, decimals, units, finance format and sum-safe rounding. German format pane shown; the English pane has the identical structure. State before 1.58: the settings new since 1.58 are not shown, the table lists them.](../doku-assets/pane/pane-beschriftungen.png)
 
 | Setting | Description | Options / default |
 | --- | --- | --- |
@@ -1070,10 +1207,12 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 | Size preset | Scales all fonts in the visual at once: HD ×1 (default) · Full HD ×1.5 (recommended for 1080p reports) · UHD ×2. In the start hub the same setting appears as the bar HD · Full HD · UHD. | Options: HD (dashboard tile) \| Full HD (1080p) \| UHD (4K / projector) · default „HD (dashboard tile)“ |
 | Scale all labels % | Enlarges or shrinks ALL labels on top of the preset by a free factor (50–300 %). 100 = neutral. Preset × factor gives the effective font size. | 50–300 · default 100 |
 | Font size | — | 6–24 · default 10 |
-| Decimal places | Applies unchanged to the table and the P&L statement. In charts every number has at most three digits since 1.52.1: from 10 of the display unit at most one decimal, from 100 none. | 0–3 · default 1 |
+| Decimals as in the format | Since 1.60 (`labels.decimalsFromFormat`): labels show the decimals of the measure's format string, like tooltips and the standard visuals, without the at-most-three-digits rule; variances with the same decimals. Only while the visual does not scale by itself into thousands or millions; percent and per mille formats keep the visual's rule; `#` is an optional place. “Decimal places” is hidden when the option is on, the display unit is “None” and the format names decimals. Formats with scaling commas (`#,##0.0,`) always take their decimals from the format, see [Format string](#formatcommas). | On / Off · default Off |
+| Decimal places | Applies unchanged to the table and the P&L statement. In charts every number has at most three digits since 1.52.1: from 10 of the display unit at most one decimal, from 100 none. Since 1.60 hidden when “Decimals as in the format” is on, the display unit is “None” and the format names decimals. | 0–3 · default 1 |
 | Display units | — | Options: Auto \| None \| Thousands (k) \| Millions (M) \| Billions (B) · default „Auto“ |
 | Finance format (parentheses) | Finance convention for numbers: negative values in parentheses instead of a minus sign — (1,234) — and zero as "–". Applies to value and Δ labels including Δ %. | On / Off · default Off |
 | Rounded zero | Since 1.58 (`labels.roundedZero`): a variance that is not zero but rounds to zero keeps its sign (“+0.0”, the direction stays readable next to a pin or bar) or is printed without a sign like the reference sheets (“0.0”). Applies to Δ, Δ % and pp. Exact zeros never carry a sign. All templates set “Without sign”; KPI cards always print a rounded zero without a sign. | Options: Keep the sign (+0.0) \| Without sign (0.0) · default “Keep the sign (+0.0)” |
+| Rest rows italic | Since 1.60 (`labels.restItalic`), stacked columns and bars: rest rows (“Others”, Top N rest) in italics. “Name and numbers”: name, segment values, total, share and the number in the totals panel; “Name only”: as up to 1.59. Templates C02 and C25 set “Name and numbers”. | Options: Name and numbers \| Name only · default “Name and numbers” |
 | Sum-safe label rounding | Rounds the value labels using the largest-remainder method so they add up exactly to the Σ header — no more rounding-difference questions. Off = mathematically exact individual rounding, but a rounding note appears below the Σ row when there is a discrepancy. Since 1.52.1 the option applies one precision to labels and Σ, set by the largest number; without it the rounding note compares the printed numbers. | On / Off · default Off |
 | Unit on every label | Since 1.52.1 (property `labels.unitSuffix`): On = every label carries magnitude and unit (“18.5M”). Off = the number only (“18.5”), the unit appears once in the title (“Net revenue in mEUR”), as IBCS recommends; KPI cards then use one common unit. The abbreviation stays “K” as in Power BI. | On / Off · default On |
 
@@ -1085,9 +1224,9 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 | --- | --- | --- |
 | Font size | — | 6–24 · default 10 |
 
-### IBCS Colors
+### Colors
 
-![Schematic: Format pane → IBCS colors: theme adoption plus the scenario colors – Actual (AC) dark grey, Previous year (PY) light grey, Plan (PL) as outline, good variance teal, bad variance red. German format pane shown; the English pane has the identical structure.](../doku-assets/pane/pane-ibcs-farben.png)
+![Schematic: Format pane → Colors (sketch with the name up to 1.59): theme adoption plus the scenario colors – Actual (AC) dark grey, Previous year (PY) light grey, Plan (PL) as outline, good variance teal, bad variance red. German format pane shown; the English pane has the identical structure.](../doku-assets/pane/pane-ibcs-farben.png)
 
 | Setting | Description | Options / default |
 | --- | --- | --- |
@@ -1104,12 +1243,13 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 
 #### Scale sync
 
-![Schematic: Format pane → Scale & reference line: Scale-sync subgroup (minimum maxima, cap outliers) and Reference-line subgroup (value & label). German format pane shown; the English pane has the identical structure.](../doku-assets/pane/pane-skala.png)
+![Schematic: Format pane → Scale & reference line: Scale-sync subgroup (minimum maxima, cap outliers; the maximum minimum from 1.60 is missing in the picture) and Reference-line subgroup (value & label). German format pane shown; the English pane has the identical structure.](../doku-assets/pane/pane-skala.png)
 
 | Setting | Description | Options / default |
 | --- | --- | --- |
-| Scale minimum maximum | Scales the base chart at least up to this value — for identical scales across multiple visuals (IBCS). 0 = automatic. Larger data values still extend the scale. Since 1.45 it also applies in the waterfall. | from 0 · default 0 |
-| Variance minimum maximum | As above, for the variance panels (symmetric ±). 0 = automatic. Since 1.45 the ΔPY and ΔPL panels share ONE scale — the value applies to both. Since 1.52 the Δ panels run at the scale of the base; the value acts as the lower limit of the Δ span. | from 0 · default 0 |
+| Scale minimum maximum | Scales the base chart at least up to this value — for identical scales across multiple visuals (IBCS). 0 = automatic. Larger data values still extend the scale. Since 1.45 it also applies in the waterfall. Since 1.60 a measure in the role “Scale maximum (measure)” wins over this number ([Common scale](#scalesync)). | from 0 · default 0 |
+| Scale maximum minimum | Since 1.60 (`scale.fixedMin`): scales the base chart down at least to this negative value, the counterpart of the minimum maximum for identical scales with negative values. 0 = automatic, smaller data values still extend the scale. No effect in a waterfall with an axis break, in the integrated bridge, category bridge, P&L statement and Pareto. See [Common scale](#scalesync). | up to 0 · default 0 |
+| Variance minimum maximum | As above, for the variance panels (symmetric ±). 0 = automatic. Since 1.45 the ΔPY and ΔPL panels share ONE scale — the value applies to both. Since 1.52 the Δ panels run at the scale of the base; the value acts as the lower limit of the Δ span. Since 1.60 a measure in the role “Variance scale maximum (measure)” wins over this number. | from 0 · default 0 |
 | Cap outliers at maximum | Makes the scale maximum hard: larger values are capped and marked with a ⫽ double stroke (the label shows the real value). Since 1.45 every capped element carries the marker (including PY, PL, BM and lines); a target line above the cap no longer stretches the axis. | On / Off · default Off |
 
 #### Scatter axes
@@ -1154,7 +1294,8 @@ Since 1.45 the format pane follows the working order: the Chart card sits at pos
 
 | Setting | Description | Options / default |
 | --- | --- | --- |
-| Empty state in edit mode | What the report author sees while no data is displayed: the start hub (“Get started” checklist, feature tour, IBCS templates by purpose, demo gallery, field guide with every role; HD · Full HD · UHD and the docs at the bottom), only the demo gallery for picking the chart type (behaviour up to 1.49), the field guide or the own message from title/text below. Since 1.49, start hub since 1.50. Readers and exports see the calm landing card regardless. | Options: Start hub (get started, tour, templates, demo, fields) \| Demo gallery (pick a chart type) \| Field guide (which field goes where) \| Own message (title / text below) · default „Start hub (get started, tour, templates, demo, fields)“ |
+| Empty state in edit mode | What the report author sees while no data is displayed: the start hub (“Get started” checklist, feature tour, chart templates by purpose, demo gallery, field guide with every role; HD · Full HD · UHD and the docs at the bottom), only the demo gallery for picking the chart type (behaviour up to 1.49), the field guide or the own message from title/text below. Since 1.49, start hub since 1.50. Readers and exports see the calm landing card regardless. | Options: Start hub (get started, tour, templates, demo, fields) \| Demo gallery (pick a chart type) \| Field guide (which field goes where) \| Own message (title / text below) · default „Start hub (get started, tour, templates, demo, fields)“ |
+| Docs button in the start hub | Since 1.60 (`emptyState.showDocsButton`): shows the “📖 Open docs” button in the bar of the start hub (also via “☰ Start”); it opens this documentation in the browser. Off = no button, the visual opens no web page. Readers never see the hub. | On / Off · default On |
 | Custom title | Replaces the “ChartKitchen byDatenWG” heading in the empty state (no fields bound, or a selection without rows) — for readers and exports on the calm landing card (since 1.51.1), while editing in the “Own message” mode. Since 1.44. | Free text · empty = default |
 | Custom text | Your own text below the title — e.g. a hint which fields to bind or why the selection is empty. | Free text · empty = default |
 
@@ -1194,7 +1335,7 @@ For costs a higher value is bad. Enable Chart → “Invert” globally or “In
 
 ### The filter context is not shown in the footer.
 
-Report filters are not exposed to custom visuals via API. Bind a text measure (e.g. via SELECTEDVALUE/CONCATENATEX) to the “Filter info” role and enable the filter footer in the “IBCS title” card.
+Report filters are not exposed to custom visuals via API. Bind a text measure (e.g. via SELECTEDVALUE/CONCATENATEX) to the “Filter info” role and enable the filter footer in the “ChartKitchen title” card.
 
 ### A rounding note appears below the Σ row.
 
@@ -1218,7 +1359,7 @@ Intended (since 1.46): the visual interaction for ChartKitchen is always “filt
 
 ### On dark report pages the text is barely readable.
 
-Set IBCS colors → “Appearance” to “Auto” (detects dark themes from the background luminance) or explicitly to “Dark” — ink, axes, areas and, since 1.44, the hover tooltip then switch to a dark rendering with light text.
+Set Colors → “Appearance” to “Auto” (detects dark themes from the background luminance) or explicitly to “Dark” — ink, axes, areas and, since 1.44, the hover tooltip then switch to a dark rendering with light text.
 
 ### Instead of the mode gallery a start hub with large buttons appears.
 
@@ -1228,15 +1369,23 @@ The default for authors since 1.50 (chapter 03). The previous gallery sits behin
 
 Since 1.49 the visual fetches more than 1,000 category rows. The note about incomplete data appears when Power BI delivers no further segments or the 30,000-row limit kicks in — then condense the category or filter the page.
 
+### Below the chart it reads “5,000 of N categories drawn” or “Last 5,000 of N periods drawn”.
+
+Since 1.60 columns, bars, line, stacks, KPI cards and the other drawing modes draw at most 5,000 categories ([chapter 07](#drawcap)). To see all of them, condense the category (week instead of day), filter the page or use the table, which shows up to 30,000 rows.
+
+### Since the update a measure shows “81.5” instead of “82”.
+
+The measure's format contains scaling commas, e.g. `#,##0.0,`. Since 1.60 ChartKitchen reads them like Power BI: a divisor of 1,000 per comma, decimals from the format ([chapter 07](#formatcommas)). Up to 1.59 the visual rounded wrongly in this case.
+
 ### A button in the chart is grey and does not react.
 
 It is locked because it would have no effect in the current state; the tooltip names the reason (chapter 07, “Locked instead of silent chips”).
 
 ### “↺ Back to template” appears at the bottom left.
 
-An IBCS template is set and at least one of its settings has been changed. A click restores the template state; to keep your changes, set Chart → IBCS chart template to “Off”. Readers and exports never see the chip.
+A chart template is set and at least one of its settings has been changed. A click restores the template state; to keep your changes, set Chart → Chart template to “Off”. Readers and exports never see the chip.
 
-**ChartKitchen byDatenWG** · Version 1.58.0.0
+**ChartKitchen byDatenWG** · Version 1.60.0.0
 
 Download: [chartkitchen-byDatenWG-latest.pbiviz](../downloads/chartkitchen-byDatenWG-latest.pbiviz) (always the current version) · Sister visual: [P&L Statement byDatenWG – documentation](../pnl-doku_en.html) · For IT & admins: [Security & deployment](../visuals-sicherheit_en.html)
 

@@ -33,7 +33,7 @@ So entstehen die Fabric Apps und Power-BI-Berichte der Daten-WG: Aus einer Skizz
 | MockupKitchen | eigen | Mockups für Power-BI-Seiten und Fabric Apps im Browser | Fachbereich sieht das Ergebnis früh, `dwg mockup import` macht daraus eine Spec |
 | Datenquelle | vorhanden oder generiert | vorhandenes Lakehouse, Warehouse oder Semantikmodell; für Demos synthetische Parquet-Daten mit Python | gleicher Weg für echte Daten und Demos |
 | App-Spec (JSON) | eigen, Teil der dwg cli | Seiten, Kacheln, Rollen, Filter, Formate, Navigation, Template je Kachel | versioniert in Git, `dwg check` prüft gegen das Modell |
-| ChartKitchen byDatenWG 1.58.0.0 | eigen | Custom Visual, 14 Chart-Modi, 24 Vorlagen (C01 bis C25), Szenario-Notation und Skalierung | ein Visual für Power BI und Fabric App |
+| ChartKitchen byDatenWG 1.60.0.0 | eigen | Custom Visual, 14 Chart-Modi, 24 Vorlagen (C01 bis C25), Szenario-Notation und Skalierung | ein Visual für Power BI und Fabric App |
 | P&L Statement byDatenWG 1.8.4.0 | eigen | GuV und Finanztabellen, 23 Templates, ROI-Baum, Sankey, Bilanz, Cashflow | Template wählen statt formatieren |
 | fab (Fabric CLI) | Microsoft | Workspaces, Lakehouse-Upload, `table load`, Import, Refresh, Rebind | skriptbar statt Klicks im Portal |
 | te (Tabular Editor CLI) | Tabular Editor, Preview | Semantikmodelle als TMDL laden, prüfen, per Skript ändern | Modelländerungen als Text, geprüft vor dem Deploy |

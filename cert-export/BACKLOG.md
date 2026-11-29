@@ -246,8 +246,10 @@ markiert Punkte, die dort bereits (oder besser) gelöst sind.
 
 ### Technik
 
-- [ ] **fetchMoreData für große Matrizen** (L) — Segmente > 30k Zeilen
-      nachladen + Hinweis „n von m geladen" statt stillem Abschneiden.
+- [x] **fetchMoreData** — erledigt in 1.49.0.0 (window 1000 + Nachladen,
+      Fortschrittszeile, Host-/Sicherheitsgrenze 30.000 sichtbar gemeldet).
+      Offen: Sicherheitsgrenze konfigurierbar machen; virtualisiertes Rendern
+      für Tabellen > 30k Zeilen (P&L-Muster „windowed rendering").
 - [ ] **Vertikales Scrolling im Export** (—/Doku) — bewusst deaktiviert;
       dokumentieren statt bauen.
 
@@ -260,6 +262,29 @@ markiert Punkte, die dort bereits (oder besser) gelöst sind.
       nur auto (flat vs. stacked).
 
 ## Charts & Brücken
+
+### IBCS-Template-Abgleich (Oktober 2026, gegen C01–C13 / T01–T05)
+
+Seit 1.49.0.0 als Vorlagen-Dropdown `chart.template` wählbar (C01–C06,
+C08–C10, C12, C13). C07 (Fläche) und C11 fehlen weiterhin als
+Darstellungsform — sobald gebaut, auch als Vorlage ergänzen.
+
+Abgleich der offiziellen IBCS-Template-Bibliothek gegen 1.48: ~14 von 18
+Templates voll erfüllt (C03–C06, C08–C10, C12, C13, T01–T04). Offene Lücken:
+
+- [ ] **100 %-Stapelung** (S–M) — C01/C02-Anteilsanalysen; Grund-Stapelung
+      über die Serie-Rolle existiert, es fehlt nur die Prozent-Normierung
+      als Option im Stapel-Panel.
+- [ ] **Area-Chart (Flächen)** (M) — C07; kumulierte Anteile über Zeit,
+      als Variante des Linien-Modus (gestapelte Flächen, Szenario-Notation).
+- [ ] **Boxplot / Verteilungen** (L) — EX-1.1-Katalog (vermutlich C11);
+      für Controlling-Zielgruppe nachrangig.
+- [ ] **Varianz-Maßstab-Option / Skalierungsindikatoren** (M) — aus dem
+      IBCS-Audit 2026-10; hängt mit „Skalierungsbänder" (unten) zusammen.
+- [ ] **Achsenschnitt für die übrigen Brücken** (M) — wfAxisBreak gilt
+      bisher nur im Wasserfall (Audit 2026-10).
+- [ ] **Preset „IBCS-Standard" / „S/W-Druck"** (M) — siehe auch
+      „Design-Presets + fx-Farben" im Builder-UX-Block.
 
 - [ ] **Best-/Worst-Case-Korridor am Forecast-Ende** (M) — Bandbreite um FC.
 - [ ] **Index-Darstellung (PY = 100)** (M) — Zusatzmodus für Zeitreihen.
@@ -383,3 +408,54 @@ Persona-Vorlagen/Share-Code auf die Builder-UX ein.
 - [ ] **Zertifizierung** (optional, nach Listing) — Vorarbeiten erledigt.
 - [ ] **IBCS-Markenrichtlinien gegenlesen** — Disclaimer steht in NOTICE;
       vor größerer Sichtbarkeit einmal prüfen (lassen).
+
+## Offen aus 1.51 (Hub-Polish)
+
+- [ ] **Feld-Intro in schmalen Spalten** (S) — Zweck-Texte werden bei drei
+      Spalten und langen Rollennamen gekürzt (voller Text im Tooltip); eine
+      zweizeilige Variante bräuchte Seiten auch bei 960 × 380.
+- [ ] **☰-Kollisionsprüfung** (S) — prüft nur Text-Elemente und rückt genau
+      eine Stufe; Marken (Säulen, Dreiecke) dürfen weiter darunter liegen.
+- [ ] **Doku-Link je Kapitel** (S) — „📖 Doku öffnen“ springt auf die
+      Startseite der Doku; Anker je Hub-Seite (Vorlagen, Felder) wären
+      hilfreicher.
+
+## Offen aus 1.50 (Start-Hub)
+
+- [ ] **Demo-Galerie im Hochkontrast** (S) — die Hub-Seiten (Start, Tour,
+      Vorlagen, ab 1.51 auch Loslegen und Feld-Intro) zeichnen mit der
+      Host-Palette; die Galerie-Unterseite bleibt bewusst unverändert (feste
+      Markenfarben bzw. Dark).
+- [ ] **Vorschauen mit dem echten Render-Pfad** (M) — Tour- und
+      Vorlagen-Kacheln nutzen die schematischen Minis der Galerie
+      (`drawModeMini`). Echte Mini-Charts aus Demo-Datenpunkten über
+      `render()` wären originalgetreuer, brauchen aber eine eigene
+      Render-Oberfläche (render() leert das Haupt-SVG und setzt Zustand).
+- [ ] **„AC fehlt"-Hinweis lokalisieren** (S) — `missingHint` ist seit
+      jeher deutsch fest verdrahtet; erscheint auch im Hub-Untertitel.
+- [ ] **Dropdown-Re-Apply** — ein natives Dropdown meldet die erneute Wahl
+      des aktiven Eintrags nicht; Re-Apply läuft über Hub-Galerie und
+      „↺ Zum Template zurück“. Nur lösbar, falls der Host künftig ein
+      Aktions-Slice (Button) im Formatbereich anbietet.
+
+## Offen aus 1.49 (P&L-Muster-Übernahme)
+
+- [ ] **Hochkontrast vollständig** (M) — 1.49 deckt Säulen/Balken/Linie/
+      Wasserfall/Tabelle/Karten/Scatter mit Mustern ab (gut gefüllt ·
+      schlecht hohl · unwesentlich gestrichelt · PY gestrichelt · FC
+      schraffiert). Noch nicht umgestellt: aktive In-Chart-Chips nutzen
+      Vordergrund statt `foregroundSelected`; Landing-Galerie und Feld-Intro
+      zeichnen mit festen Markenfarben (kein HC-Pfad);
+      eigene Auswahl dimmt per Opacity statt Rahmen in `foregroundSelected`;
+      gestapelte Serien (Stack) unterscheiden sich im HC nur über Umrisse
+      (Muster je Serie fehlen); Pareto/Dumbbell/Slope/GuV-Statement/
+      Integrierte und Kategorie-Brücke laufen über den bisherigen HC-Pfad
+      (schlecht hohl ist dort schon umgesetzt, `foregroundSelected` nicht);
+      selbst gezeichneter Dark-Tooltip ist im HC aus (nativer Tooltip).
+- [x] **Leer-Zustand-Umschalter in der Demo-Galerie** (S) — erledigt in 1.50
+      über den Start-Hub (Default): Demo und Feld-Intro sind dort Unterseiten
+      mit „← Zurück“. Der Modus `demo` bleibt bewusst die unveränderte Galerie.
+- [ ] **ΔPY|ΔPL-Chip sperren statt ausblenden** (S) — der Brücken-Umschalter
+      erscheint nur, wenn PY UND PL gebunden sind; eine gesperrte Hälfte mit
+      Grund („PL nicht gebunden") wäre selbsterklärender, ändert aber
+      Bestandsbilder.

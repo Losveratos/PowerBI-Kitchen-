@@ -14,7 +14,7 @@ in **einem** Visual löst:
 > DAX-Fallen, komplette Property-Referenz fürs PBIR-Authoring (inkl.
 > persistierter Zustände), Modus-Matrix und bekannte Stolperfallen.
 
-## Stand 1.58.0.0 (25.11.2026)
+## Stand 1.60.0.0 (28.11.2026)
 
 - **25 Vorlagen C01 bis C25** (ohne C11) im Start-Hub, nach Zweck gruppiert. Damit lassen sich alle 62
   Referenzblätter der IBCS-Vorlagen nachbauen; Abweichungen vom Blatt stehen in der Doku.
@@ -31,9 +31,19 @@ in **einem** Visual löst:
   (`scatterTypeTitle`, `scatterScenarioTag`, `panelTypeTitles`), gerundete Null `labels.roundedZero` (alle
   Vorlagen ohne Vorzeichen), KPI-Karten mit festem Δ-Block, „PY n.a.“, „+n Δ“ und eigenem Platz für Sortier-
   und Ausnahmeknopf. Ändert das Bild bestehender Berichte (Notationskorrekturen, siehe CHANGELOG).
-- **21 Feldrollen**, 14 Chart-Modi, vier Sprachen (de · en · es · ja).
+- **Neu in 1.59** (Ellipse an Einzelelementen): „Ellipse um“ (`chart.highlightTarget`: alle Zahlen, Wert, Δ oder
+  Δ %) und Adressen in „Kategorien hervorheben“: `Dez@Software` (Stapelsegment), `Süd|Jun` (eine Kachel), `Σ`
+  (Jahressäule, Σ-Zeile, Netto der Brücke), `Strahl:0,70` (Quotenstrahl). C14 bis C16 umkreisen ΔPL, ΔPL % bzw. AC.
+- **Neu in 1.60** (Welle 3): gemeinsamer Maßstab über Seiten mit `scale.fixedMin` und den Rollen „Skalen-Maximum“
+  und „Abweichungs-Skalen-Maximum“ (Measure), Skalen-Marken `data-icd="scale"` für Werkzeuge, skalierende Kommas im
+  Formatstring (`#,##0.0,` zeigt 81,5), „Dezimalen: wie Format“ (`labels.decimalsFromFormat`), höchstens 5.000
+  Kategorien je Zeichnung (Datumsachse: letzte 5.000 Perioden, sonst Top 5.000 plus Rest), dichte Achsen ausgedünnt
+  statt gekürzt, Small Multiples mit gemeinsamen Achsen, Stapel mit Pfeil und Anteil, Titel-Zeile „wer“, abschaltbarer
+  Doku-Knopf und Anzeigenamen ohne „IBCS“ (ChartKitchen-Titel, Farben, Szenario-Notation). Ändert das Bild einzelner
+  bestehender Berichte (Kommas, Endspalte, kursive Rest-Zahlen, Achsen; siehe CHANGELOG).
+- **23 Feldrollen**, 14 Chart-Modi, vier Sprachen (de · en · es · ja).
 - Vollständige Liste: [CHANGELOG.md](CHANGELOG.md), Property-Namen: [AGENT-GUIDE.md](AGENT-GUIDE.md)
-  („Neu in 1.56“ bis „Neu in 1.58“), Bedienung: [Doku](../chartkitchen-doku.html).
+  („Neu in 1.56“ bis „Neu in 1.60“), Bedienung: [Doku](../chartkitchen-doku.html).
 
 ## Features
 
@@ -67,7 +77,7 @@ in **einem** Visual löst:
   plus optionale Botschafts-Zeile (SAY) — alle Teile überschreibbar
 - **Waterfall / Brücke**: GuV-Wasserfall (sum/delta-Rolle), Varianz-Brücke PL→AC
   oder Beitrags-Wasserfall mit Σ-Anker — inkl. Konnektoren und FC-Schraffur
-- **GuV-Statement (IBCS)** (eigener Chart-Modus): P&L-Zeilen mit PY- und
+- **GuV-Statement** (eigener Chart-Modus): P&L-Zeilen mit PY- und
   Szenario-Kaskaden-Spalten (Wasserfall-Positionierung), ΔPY-Balken und
   ΔPY%-Pins an Referenzachsen; Szenario-Sichten AC · AC&FC (Split schraffiert)
   · PL (Umriss) als In-Chart-Buttons (nur gebundene Szenarien, persistiert);
@@ -87,7 +97,7 @@ in **einem** Visual löst:
   mit natürlichen Untergruppen (z. B. Regionen), 0 = aus
 - **Margen-%-Zeilen** (Waterfall-Typ „pct"): GuV-Zeilen wie „Marge %" zeigen
   Prozente statt €, Abweichungen in Prozentpunkten — ohne die €-Skalen zu stören
-- **Tabelle (IBCS)** (eigener Chart-Modus): Kennzahlen-Tabelle mit integrierten
+- **Tabelle** (eigener Chart-Modus): Kennzahlen-Tabelle mit integrierten
   Chart-Spalten — AC·PY·PL-Balken, ΔBasis-Zahl + -Balken, ΔBasis %-Pins, fette
   'sum'-Zwischensummen (GuV), Doppel-Varianz-Spalten inkl. Δ2-%-Zahl; auto-
   berechnete **Σ-Gesamtzeile** (unten fixiert, abschaltbar über „Summen-Kopfzeile");
@@ -199,12 +209,12 @@ in **einem** Visual löst:
 - Wertelabels mit Halo, kompakte Einheiten (k/M/B, auto), Hover-Feedback,
   Tooltips (AC/FC/PY/PL/ΔBasis/ΔBasis %), Cross-Filtering per Klick (Strg = Mehrfachauswahl),
   Kontextmenü (Rechtsklick), Start-Hub bei leeren Feldern (🚀 Loslegen-Checkliste,
-  Feature-Tour, IBCS-Vorlagen nach Zweck, Demo, Feld-Intro mit allen Rollen; unten
+  Feature-Tour, Chart-Vorlagen nach Zweck, Demo, Feld-Intro mit allen Rollen; unten
   HD · Full HD · UHD und die Doku; ab 1.50 auch per „☰ Start“ im Bearbeitungsmodus)
 
 ## Installation in Power BI
 
-1. Fertiges Paket: [`dist/`](dist/) (`chartKitchenByDatenWG….pbiviz`, derzeit 1.58.0.0) oder der stabile Download
+1. Fertiges Paket: [`dist/`](dist/) (`chartKitchenByDatenWG….pbiviz`, derzeit 1.60.0.0) oder der stabile Download
    [`chartkitchen-byDatenWG-latest.pbiviz`](../downloads/chartkitchen-byDatenWG-latest.pbiviz)
 2. In Power BI Desktop: **Visualisierungen → ⋯ → Visual aus Datei importieren**
    und die `.pbiviz`-Datei auswählen.
@@ -229,12 +239,12 @@ Im Formatbereich unter **Chart → Variance basis** umstellbar.
 
 ## Formatbereich
 
-- **IBCS title**: an/aus, KPI-Name, Zeitraum, Botschafts-Zeile (auto wenn leer)
+- **ChartKitchen title**: an/aus, KPI-Name, Zeitraum, Botschafts-Zeile (auto wenn leer)
 - **Chart**: unterteilt in die Gruppen **Layout** (Orientation Columns/Bars/Line/Waterfall,
   Variance basis, Absolute/Relative variance, Dual variance, Total-Header, Group separator
   every N), **Analysis** (Cumulative YTD, Moving average, Top N, Highlight, Invert) und
   **Bridge** (Waterfall bridge, Sort by impact — nur bei Columns/Bars sichtbar)
-- **IBCS colors**: AC, PY, PL-Outline, Good/Bad
+- **Colors**: AC, PY, PL-Outline, Good/Bad
 - **Data labels**: an/aus, Textgröße, Dezimalstellen, Einheiten (Auto/k/M/B)
 - **Comments**: Kommentarliste rechts an/aus
 - **Scale sync**: Skalen-Mindest-Maximum für Basis-Chart und Varianz-Panel

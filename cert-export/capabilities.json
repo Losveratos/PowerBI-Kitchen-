@@ -28,7 +28,7 @@
         },
         {
             "displayName": "Plan / Budget (PL)",
-            "description": "Plan/Budget measure. Rendered as outlined columns (IBCS notation) and used as the ΔPL variance basis.",
+            "description": "Plan/Budget measure. Rendered as outlined columns (notation inspired by IBCS) and used as the ΔPL variance basis.",
             "descriptionKey": "RoleDesc_Plan",
             "displayNameKey": "Role_Plan",
             "name": "plan",
@@ -151,7 +151,7 @@
         },
         {
             "displayName": "Small Multiples",
-            "description": "Splits the chart into small-multiple tiles per group, all sharing the same scale (IBCS small multiples). Scatter: one point cloud per group, X and Y scale, quadrant lines and bubble size shared across all tiles — deliberately without a Σ total or Top-N/Rest tile (sums over ratios such as margins would be wrong).",
+            "description": "Splits the chart into small-multiple tiles per group, all sharing the same scale (inspired by IBCS). Scatter: one point cloud per group, X and Y scale, quadrant lines and bubble size shared across all tiles — deliberately without a Σ total or Top-N/Rest tile (sums over ratios such as margins would be wrong).",
             "descriptionKey": "RoleDesc_Multiples",
             "displayNameKey": "Role_Multiples",
             "name": "multiples",
@@ -180,6 +180,24 @@
             "displayNameKey": "Role_FcFlag",
             "name": "fcFlag",
             "kind": "Grouping"
+        },
+        {
+            "displayName": "Scale maximum (measure)",
+            "description": "Optional: one value for the whole visual (the largest value of the query is used), e.g. the largest value of all visuals on the page via ALLSELECTED. Acts like Scale minimum maximum and wins over that number; the scale then follows the slicers. If the field is bound but empty or not positive, the visual scales automatically; the number in the format pane does not apply then.",
+            "descriptionKey": "RoleDesc_ScaleMax",
+            "displayNameKey": "Role_ScaleMax",
+            "name": "scaleMax",
+            "kind": "Measure",
+            "requiredTypes": [ { "numeric": true }, { "integer": true } ]
+        },
+        {
+            "displayName": "Variance scale maximum (measure)",
+            "description": "Optional: like Scale maximum, for the absolute variance panels; acts like Variance minimum maximum and wins over that number. If the field is bound but empty or not positive, the visual scales automatically; the number in the format pane does not apply then.",
+            "descriptionKey": "RoleDesc_ScaleVarMax",
+            "displayNameKey": "Role_ScaleVarMax",
+            "name": "scaleVarMax",
+            "kind": "Measure",
+            "requiredTypes": [ { "numeric": true }, { "integer": true } ]
         }
     ],
     "objects": {
@@ -187,6 +205,7 @@
             "properties": {
                 "show": { "type": { "bool": true } },
                 "kpi": { "type": { "text": true } },
+                "unitLine": { "type": { "text": true } },
                 "period": { "type": { "text": true } },
                 "message": { "type": { "text": true } },
                 "autoMessage": { "type": { "bool": true } },
@@ -237,13 +256,13 @@
                             { "value": "waterfall", "displayName": "Waterfall / Brücke" },
                             { "value": "intwaterfall", "displayName": "Integrierte Brücke (Zeit)" },
                             { "value": "catbridge", "displayName": "Kategorie-Brücke (Struktur)" },
-                            { "value": "table", "displayName": "Tabelle (IBCS)" },
+                            { "value": "table", "displayName": "Tabelle" },
                             { "value": "pareto", "displayName": "Pareto (Struktur)" },
                             { "value": "dumbbell", "displayName": "Dumbbell · Vorher/Nachher (Struktur)" },
                             { "value": "slope", "displayName": "Slope · Vorher/Nachher" },
                             { "value": "scatter", "displayName": "Scatter / Bubble (Korrelation)" },
                             { "value": "cards", "displayName": "KPI-Karten (Kacheln)" },
-                            { "value": "pnl", "displayName": "GuV-Statement (IBCS)" },
+                            { "value": "pnl", "displayName": "GuV-Statement" },
                             { "value": "stockflow", "displayName": "Bestand & Fluss (Zeit)" }
                         ]
                     }
@@ -297,6 +316,16 @@
                         "enumeration": [
                             { "value": "band", "displayName": "Band behind the category" },
                             { "value": "ellipse", "displayName": "Ellipse around the values" }
+                        ]
+                    }
+                },
+                "highlightTarget": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "all", "displayName": "All numbers of the category" },
+                            { "value": "value", "displayName": "Value" },
+                            { "value": "delta", "displayName": "Variance Δ" },
+                            { "value": "deltaPct", "displayName": "Variance Δ %" }
                         ]
                     }
                 },
@@ -471,6 +500,14 @@
                 },
                 "scatterPathArrow": { "type": { "bool": true } },
                 "scatterPathDelta": { "type": { "bool": true } },
+                "scatterPathDeltaXColor": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "ink", "displayName": "Neutral (ink)" },
+                            { "value": "emph", "displayName": "Highlight color" }
+                        ]
+                    }
+                },
                 "scatterShareAs": {
                     "type": {
                         "enumeration": [
@@ -503,6 +540,7 @@
                 "showTotal": { "type": { "bool": true } },
                 "yearColumn": { "type": { "bool": true } },
                 "yearColumnLabel": { "type": { "text": true } },
+                "yearComment": { "type": { "text": true } },
                 "topN": { "type": { "numeric": true } },
                 "movingAverage": { "type": { "numeric": true } },
                 "dualVariance": { "type": { "bool": true } },
@@ -558,6 +596,32 @@
                     }
                 },
                 "varianceOnly": { "type": { "bool": true } },
+                "multiplesSharedAxes": {
+                    "type": { "enumeration": [
+                        { "value": "off", "displayName": "Per tile" },
+                        { "value": "rowcol", "displayName": "Shared per row and column" } ] }
+                },
+                "scatterTotalLayer": {
+                    "type": { "enumeration": [
+                        { "value": "back", "displayName": "Behind the bubbles" },
+                        { "value": "front", "displayName": "In front, translucent" } ] }
+                },
+                "multiplesOrder": {
+                    "type": { "enumeration": [
+                        { "value": "rank", "displayName": "By size" },
+                        { "value": "data", "displayName": "As in the data" } ] }
+                },
+                "multiplesRestAgg": {
+                    "type": { "enumeration": [
+                        { "value": "same", "displayName": "Like the reference tile" },
+                        { "value": "sum", "displayName": "Sum" },
+                        { "value": "mean", "displayName": "Average" } ] }
+                },
+                "varianceTagAt": {
+                    "type": { "enumeration": [
+                        { "value": "title", "displayName": "Panel title" },
+                        { "value": "zero", "displayName": "At the zero line" } ] }
+                },
                 "waterfallStyle": { "type": { "bool": true } },
                 "sortByImpact": { "type": { "bool": true } },
                 "sortMode": {
@@ -703,6 +767,18 @@
                     }
                 },
                 "stackBlockShare": { "type": { "bool": true } },
+                "stackHighlightMarks": {
+                    "type": { "enumeration": [
+                        { "value": "auto", "displayName": "Automatic" },
+                        { "value": "arrow", "displayName": "Arrow" },
+                        { "value": "arrowShare", "displayName": "Arrow and share" },
+                        { "value": "none", "displayName": "None" } ] }
+                },
+                "restRowSort": {
+                    "type": { "enumeration": [
+                        { "value": "end", "displayName": "At the end" },
+                        { "value": "rank", "displayName": "On their rank" } ] }
+                },
                 "stackLegendPos": {
                     "type": {
                         "enumeration": [
@@ -787,6 +863,11 @@
                         ]
                     }
                 },
+                "restItalic": {
+                    "type": { "enumeration": [
+                        { "value": "all", "displayName": "Name and numbers" },
+                        { "value": "name", "displayName": "Name only" } ] }
+                },
                 "labelAc": { "type": { "text": true } },
                 "labelPy": { "type": { "text": true } },
                 "labelPl": { "type": { "text": true } },
@@ -811,6 +892,7 @@
                     }
                 },
                 "fontSize": { "type": { "formatting": { "fontSize": true } } },
+                "decimalsFromFormat": { "type": { "bool": true } },
                 "decimals": { "type": { "numeric": true } },
                 "displayUnits": {
                     "type": {
@@ -837,6 +919,7 @@
                         ]
                     }
                 },
+                "showDocsButton": { "type": { "bool": true } },
                 "title": { "type": { "text": true } },
                 "body": { "type": { "text": true } }
             }
@@ -853,6 +936,7 @@
             "properties": {
                 "fixedMax": { "type": { "numeric": true } },
                 "fixedVarMax": { "type": { "numeric": true } },
+                "fixedMin": { "type": { "numeric": true } },
                 "capOverflow": { "type": { "bool": true } },
                 "refLine": { "type": { "text": true } },
                 "refLineLabel": { "type": { "text": true } },
@@ -907,7 +991,9 @@
                     "benchmark": { "max": 1 },
                     "comments": { "max": 1 },
                     "filterInfo": { "max": 1 },
-                    "colgroup": { "max": 2 }
+                    "colgroup": { "max": 2 },
+                    "scaleMax": { "max": 1 },
+                    "scaleVarMax": { "max": 1 }
                 }
             ],
             "categorical": {
@@ -938,7 +1024,9 @@
                         { "bind": { "to": "bubbleSizePrevious" } },
                         { "bind": { "to": "bubbleShare" } },
                         { "bind": { "to": "comments" } },
-                        { "bind": { "to": "filterInfo" } }
+                        { "bind": { "to": "filterInfo" } },
+                        { "bind": { "to": "scaleMax" } },
+                        { "bind": { "to": "scaleVarMax" } }
                     ]
                 }
             }
