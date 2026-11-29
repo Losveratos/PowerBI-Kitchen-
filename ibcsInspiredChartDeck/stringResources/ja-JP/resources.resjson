@@ -1127,5 +1127,13 @@
   "Desc_Chart_CagrArrow": "時系列の縦棒と折れ線：最初の正の値から最後の正の値への矢印と、期間あたりの平均成長率（「CAGR +4.3%」）。年次系列向けです。月次では月あたりの率になります。既定はオフ。",
   "Chart_AvgMarker": "平均マーカー（⌀）",
   "Desc_Chart_AvgMarker": "値の平均を「⌀ 値」付きの参照線として描きます（残り行は含めません）。独自の参照線が設定されていない場合のみ。既定はオフ。",
-  "Label_Cagr": "CAGR"
+  "Label_Cagr": "CAGR",
+  "Title_Source": "出典",
+  "Desc_Title_Source": "フッターに表示するデータの出典（「出典: SAP FI」）。空 = 表示なし。",
+  "Title_AsOf": "データ時点",
+  "Desc_Title_AsOf": "フッターに表示するデータ時点（「時点: 2026-07-05」）。空 = 表示なし。",
+  "Title_AdjustedNote": "調整の注記",
+  "Desc_Title_AdjustedNote": "調整済みの KPI を示します。タイトルの KPI 名に「*」を付け、フッターで説明します（「* 為替影響を調整済み」）。空 = 表示なし。",
+  "Foot_Source": "出典",
+  "Foot_AsOf": "時点"
 }

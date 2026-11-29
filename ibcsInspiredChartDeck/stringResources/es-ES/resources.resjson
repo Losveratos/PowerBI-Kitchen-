@@ -1127,5 +1127,13 @@
   "Desc_Chart_CagrArrow": "Columnas y línea en el tiempo: flecha del primer al último valor positivo con la tasa media de crecimiento por periodo («CAGR +4,3 %»). Pensado para series anuales; con meses es la tasa mensual. Desactivado por defecto.",
   "Chart_AvgMarker": "Marcar el promedio (⌀)",
   "Desc_Chart_AvgMarker": "Dibuja el promedio de los valores como línea de referencia con «⌀ valor» (las filas de resto no cuentan), mientras no haya una línea de referencia propia. Desactivado por defecto.",
-  "Label_Cagr": "TCAC"
+  "Label_Cagr": "TCAC",
+  "Title_Source": "Fuente",
+  "Desc_Title_Source": "Fuente de los datos para el pie («Fuente: SAP FI»). Vacío = sin indicación.",
+  "Title_AsOf": "Fecha de los datos",
+  "Desc_Title_AsOf": "Fecha de los datos para el pie («A fecha de: 05/07/2026»). Vacío = sin indicación.",
+  "Title_AdjustedNote": "Nota de ajuste",
+  "Desc_Title_AdjustedNote": "Marca un KPI ajustado: el nombre del KPI en el título lleva «*» y el pie lo explica («* ajustado por efectos de divisa»). Vacío = sin marca.",
+  "Foot_Source": "Fuente",
+  "Foot_AsOf": "A fecha de"
 }

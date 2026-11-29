@@ -5757,6 +5757,10 @@ export class Visual implements IVisual {
         this.root.style.position = "relative";
         const bar = document.createElement("div");
         bar.setAttribute("data-icd", "chip-bar");
+        // 1.61 (Desktop-Termin 1.60): printing never shows the edit chips
+        const prn = document.createElement("style");
+        prn.textContent = "@media print{[data-icd=\"chip-bar\"]{display:none !important}}";
+        bar.appendChild(prn);
         Object.assign(bar.style, {
             position: "absolute", left: "4px", bottom: "4px", display: "flex", gap: "4px", zIndex: "4"
         });
@@ -5812,17 +5816,26 @@ export class Visual implements IVisual {
         if (!bar) { return; }
         bar.style.bottom = "4px";
         bar.removeAttribute("data-lift");
+        bar.removeAttribute("data-covers");
         const br = bar.getBoundingClientRect();
-        if (br.width <= 0 || br.height <= 0) { return; }
-        const texts = this.svg.querySelectorAll("text");
-        for (let i = 0; i < texts.length; i++) {
-            const r = texts[i].getBoundingClientRect();
-            if (r.width > 0 && r.right > br.left && r.left < br.right && r.bottom > br.top && r.top < br.bottom) {
-                bar.style.bottom = `${4 + Math.ceil(br.height) + 4}px`;
+        if (br.width <= 0 || br.height <= 0) { this.syncHubChipOpacity(); return; }
+        const texts = Array.from(this.svg.querySelectorAll("text")).map(t => t.getBoundingClientRect()).filter(r => r.width > 0);
+        const hits = (top: number, bottom: number): boolean =>
+            texts.some(r => r.right > br.left && r.left < br.right && r.bottom > top && r.top < bottom);
+        if (hits(br.top, br.bottom)) {
+            const lift = Math.ceil(br.height) + 4;
+            if (!hits(br.top - lift, br.bottom - lift)) {
+                bar.style.bottom = `${4 + lift}px`;
                 bar.setAttribute("data-lift", "1");
-                return;
+            } else {
+                // 1.61 (Desktop-Termin 1.60): a table or a dense chart has text in both places —
+                // lifting only covered the row above the last one. The chips then rest invisible
+                // (hover or keyboard focus shows them), so a PDF export of the edit view keeps
+                // every data row readable
+                bar.setAttribute("data-covers", "1");
             }
         }
+        this.syncHubChipOpacity();
     }
 
     private removeChipBar(): void {
@@ -5836,9 +5849,10 @@ export class Visual implements IVisual {
     private syncHubChipOpacity(): void {
         const bar = this.chipBar;
         if (!bar) { return; }
+        const covers = bar.getAttribute("data-covers") === "1";
         for (const b of Array.from(bar.querySelectorAll("button"))) {
             const on = this.rootHover || document.activeElement === b;
-            b.style.opacity = on ? "1" : (b.getAttribute("data-rest") ?? "0");
+            b.style.opacity = on ? "1" : covers ? "0" : (b.getAttribute("data-rest") ?? "0");
         }
     }
 
@@ -8799,7 +8813,15 @@ export class Visual implements IVisual {
             && (this.commentEdit || this.compareActive || this.structureEdit) && this.allowInteractions
             ? 6 + Math.round(18 * this.fontK) + Math.round(4 * this.fontK) : 0;
         const topOffset = titleH + smartStartH + scatterLegH + cardModeBand;
-        const footerText = (s.ibcsTitleCard.footer.value || "").trim();
+        // 1.61 (Welle 5, Punkt 14): structured source line (source, as of) and the note of an
+        // adjusted KPI („* bereinigt um Währungseffekte“, the title KPI carries the asterisk)
+        const srcT = String(s.ibcsTitleCard.source?.value || "").trim();
+        const asOfT = String(s.ibcsTitleCard.asOf?.value || "").trim();
+        const adjT = String(s.ibcsTitleCard.adjustedNote?.value || "").trim();
+        const footerText = [(s.ibcsTitleCard.footer.value || "").trim(),
+            srcT ? `${this.locStr("Foot_Source", "Source")}: ${srcT}` : "",
+            asOfT ? `${this.locStr("Foot_AsOf", "As of")}: ${asOfT}` : "",
+            adjT ? `* ${adjT}` : ""].filter(x => x).join(" · ");
         // optional second footer line: the applied-filter context. Report/page
         // filters are not exposed to custom visuals, so the author binds a text
         // measure (Filter-Info role); the visual appends its OWN view state
@@ -23666,7 +23688,12 @@ export class Visual implements IVisual {
             && (periodAuto !== "time" || this.catsAreTime(points))) {
             period = this.spanText(points[0].cat, points[points.length - 1].cat);
         }
-        const { unitPart, before, after } = this.titleUnit(kpi, cfg, maxAbs);
+        const tu = this.titleUnit(kpi, cfg, maxAbs);
+        // 1.61 (Punkt 14): an adjusted KPI carries „*“ at the end of its name, the footer explains it
+        const star = String(s.adjustedNote?.value || "").trim() && (tu.before || tu.after) ? "*" : "";
+        const unitPart = tu.unitPart;
+        const before = tu.before + (star && !tu.after ? star : "");
+        const after = tu.after ? tu.after + star : tu.after;
         let scenPart = this.titleScenarios(periodSet, cfg, points);
         // 1.61 (Punkt 2): benchmark by name and the sort order in the title (both opt-in)
         if (s.benchmarkInTitle?.value === true && cfg.hasBm && !cfg.scatter) {

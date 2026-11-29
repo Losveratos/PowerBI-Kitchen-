@@ -1764,6 +1764,9 @@ Enum-Labels:
 | `benchmarkInTitle` | bool | `false` | Nennt den gebundenen Benchmark (Rolle „Benchmark“) mit seinem Namen im Titel, z. B. „AC vs. PY, BM Markt“. Standard aus. |
 | `periodAuto` | enum | `columns` | `columns` · `time` — Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste – letzte Kategorie“. Wie bisher (Standard): bei allen Säulen … |
 | `footer` | text | leer | Fußzeile unten links — z. B. Datenstand und Quelle: „Ist per Jun 2026 · Stand 05.07. · Quelle: SAP FI". |
+| `source` | text | leer | Quelle der Daten für die Fußzeile („Quelle: SAP FI“). Leer = keine Angabe. |
+| `asOf` | text | leer | Datenstand für die Fußzeile („Stand: 05.07.2026“). Leer = keine Angabe. |
+| `adjustedNote` | text | leer | Kennzeichnet eine bereinigte Kennzahl: der KPI-Name im Titel bekommt ein „*“, die Fußzeile erklärt es („* bereinigt um Währungseffekte“). Leer = keine Kennung. |
 | `filterFooter` | bool | `false` | Zweite Fußzeile mit dem Filterkontext: zeigt die gebundene „Filter-Info“-Text-Measure (Report-Filter sind für Custom Visuals nicht per API sichtbar) plus den Anzeige-Zustand des Visuals selbst — YTD, Top-N, In-Chart-Sortierung, Σ-Ausschlüsse, Vergleich. |
 
 Enum-Labels:

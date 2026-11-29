@@ -559,6 +559,37 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
         value: false
     });
 
+    // 1.61 (Welle 5, Punkt 14): source line and adjustment note (empty = footer as before)
+    source = new formattingSettings.TextInput({
+        name: "source",
+        displayName: "Source",
+        displayNameKey: "Title_Source",
+        description: "Quelle der Daten für die Fußzeile („Quelle: SAP FI“). Leer = keine Angabe.",
+        descriptionKey: "Desc_Title_Source",
+        placeholder: "z. B. SAP FI",
+        value: ""
+    });
+
+    asOf = new formattingSettings.TextInput({
+        name: "asOf",
+        displayName: "As of",
+        displayNameKey: "Title_AsOf",
+        description: "Datenstand für die Fußzeile („Stand: 05.07.2026“). Leer = keine Angabe.",
+        descriptionKey: "Desc_Title_AsOf",
+        placeholder: "z. B. 05.07.2026",
+        value: ""
+    });
+
+    adjustedNote = new formattingSettings.TextInput({
+        name: "adjustedNote",
+        displayName: "Adjustment note",
+        displayNameKey: "Title_AdjustedNote",
+        description: "Kennzeichnet eine bereinigte Kennzahl: der KPI-Name im Titel bekommt ein „*“, die Fußzeile erklärt es („* bereinigt um Währungseffekte“). Leer = keine Kennung.",
+        descriptionKey: "Desc_Title_AdjustedNote",
+        placeholder: "z. B. bereinigt um Währungseffekte",
+        value: ""
+    });
+
     // 1.61 (Welle 5, Punkt 2): title package; every default keeps the title of 1.60
     messagePosition = new formattingSettings.ItemDropdown({
         name: "messagePosition",
@@ -622,7 +653,7 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
     displayNameKey: string = "Card_IbcsTitle";
     slices: Array<FormattingSettingsSlice> = [this.show, this.unitLine, this.kpi, this.period, this.message, this.autoMessage,
         this.messagePosition, this.autoMessageStyle, this.sortInTitle, this.benchmarkInTitle, this.periodAuto,
-        this.footer, this.filterFooter];
+        this.footer, this.source, this.asOf, this.adjustedNote, this.filterFooter];
 }
 
 export class ChartCardSettings extends formattingSettings.CompositeCard {

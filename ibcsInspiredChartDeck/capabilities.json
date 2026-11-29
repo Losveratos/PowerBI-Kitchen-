@@ -226,6 +226,9 @@
                     }
                 },
                 "sortInTitle": { "type": { "bool": true } },
+                "source": { "type": { "text": true } },
+                "asOf": { "type": { "text": true } },
+                "adjustedNote": { "type": { "text": true } },
                 "benchmarkInTitle": { "type": { "bool": true } },
                 "periodAuto": {
                     "type": {

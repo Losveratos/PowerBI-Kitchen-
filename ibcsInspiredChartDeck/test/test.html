@@ -13873,5 +13873,36 @@ setTimeout(() => {
 }
 // ---- CK161-P69-END
 </script>
+<script>
+// ---- CK161-CHIP · Desktop-Termin 1.60: the edit chips never rest over the last data rows (PDF export of the edit view)
+{
+  addStage("c1350", "CK161 · Chips · Tabelle mit 14 Zeilen im Bearbeitungsmodus: Chips ruhen unsichtbar (nur Hover/Fokus)", 600, 320);
+  const R = Array.from({ length: 14 }, (_, i) => "Sorte " + String(i + 1).padStart(2, "0"));
+  const r = runCap("c1350", dataView(R, [col("actual", R.map((_, i) => 100 + i * 7)), col("previousYear", R.map((_, i) => 95 + i * 6))],
+    { chart: { orientation: "table" } }), 600, 320, { viewMode: 1 });
+  const bar = document.querySelector('#c1350 [data-icd="chip-bar"]');
+  const btns = bar ? [...bar.querySelectorAll("button")] : [];
+  const style = bar && bar.querySelector("style");
+  check(!!bar && bar.getAttribute("data-covers") === "1" && btns.length > 0 && btns.every(b => b.style.opacity === "0")
+    && !!style && /@media print/.test(style.textContent),
+    `c1350: covers ${bar && bar.getAttribute("data-covers")} · Opacity ${btns.map(b => b.style.opacity).join(",")}`);
+  void r;
+}
+// ---- CK161-CHIP-END
+</script>
+<script>
+// ---- CK161-P14 · Welle 5 Punkt 14: source line, as of, adjusted KPI (*)
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  addStage("c1355", "CK161 · P14 · Quelle, Stand und „*“ für eine bereinigte Kennzahl", 700, 320);
+  runCap("c1355", dataView(months.slice(0, 6), [col("actual", [10, 12, 9, 13, 8, 11]), col("previousYear", [11, 10, 10, 10, 10, 10])],
+    { ibcsTitle: { kpi: "Umsatz in EUR", source: "SAP FI", asOf: "05.07.2026", adjustedNote: "bereinigt um Währungseffekte" } }), 700, 320);
+  const tx = q("c1355", "svg text").map(t => t.textContent);
+  const head = q("c1355", "svg > text").find(x => x.querySelector("tspan"));
+  check(tx.some(t => t === "Source: SAP FI · As of: 05.07.2026 · * bereinigt um Währungseffekte") && !!head && /^Umsatz\* in EUR/.test(head.textContent),
+    `c1355: ${head && head.textContent} · ${tx.filter(t => /Source/.test(t)).join(" | ")}`);
+}
+// ---- CK161-P14-END
+</script>
 </body>
 </html>

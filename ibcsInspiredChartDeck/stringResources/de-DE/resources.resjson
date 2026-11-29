@@ -1127,5 +1127,13 @@
   "Desc_Chart_CagrArrow": "Säulen und Linie über die Zeit: Pfeil vom ersten zum letzten positiven Wert mit der durchschnittlichen Wachstumsrate je Periode („CAGR +4,3 %“). Für Jahresreihen gedacht; bei Monaten ist es die Rate je Monat. Standard aus.",
   "Chart_AvgMarker": "Durchschnitt markieren (⌀)",
   "Desc_Chart_AvgMarker": "Zeichnet den Durchschnitt der Werte als Referenzlinie mit „⌀ Wert“ (Rest-Zeilen zählen nicht mit), solange keine eigene Referenzlinie gesetzt ist. Standard aus.",
-  "Label_Cagr": "CAGR"
+  "Label_Cagr": "CAGR",
+  "Title_Source": "Quelle",
+  "Desc_Title_Source": "Quelle der Daten für die Fußzeile („Quelle: SAP FI“). Leer = keine Angabe.",
+  "Title_AsOf": "Datenstand",
+  "Desc_Title_AsOf": "Datenstand für die Fußzeile („Stand: 05.07.2026“). Leer = keine Angabe.",
+  "Title_AdjustedNote": "Bereinigungshinweis",
+  "Desc_Title_AdjustedNote": "Kennzeichnet eine bereinigte Kennzahl: der KPI-Name im Titel bekommt ein „*“, die Fußzeile erklärt es („* bereinigt um Währungseffekte“). Leer = keine Kennung.",
+  "Foot_Source": "Quelle",
+  "Foot_AsOf": "Stand"
 }

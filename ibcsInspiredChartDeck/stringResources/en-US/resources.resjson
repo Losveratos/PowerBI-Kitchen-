@@ -1127,5 +1127,13 @@
   "Desc_Chart_CagrArrow": "Columns and line over time: an arrow from the first to the last positive value with the average growth rate per period (“CAGR +4.3%”). Meant for yearly series; with months it is the rate per month. Default off.",
   "Chart_AvgMarker": "Average marker (⌀)",
   "Desc_Chart_AvgMarker": "Draws the average of the values as a reference line labelled “⌀ value” (rest rows do not count), as long as no own reference line is set. Default off.",
-  "Label_Cagr": "CAGR"
+  "Label_Cagr": "CAGR",
+  "Title_Source": "Source",
+  "Desc_Title_Source": "Data source for the footer (“Source: SAP FI”). Empty = none.",
+  "Title_AsOf": "As of",
+  "Desc_Title_AsOf": "Data as of for the footer (“As of: 2026-07-05”). Empty = none.",
+  "Title_AdjustedNote": "Adjustment note",
+  "Desc_Title_AdjustedNote": "Marks an adjusted KPI: the KPI name in the title gets an “*”, the footer explains it (“* adjusted for currency effects”). Empty = no mark.",
+  "Foot_Source": "Source",
+  "Foot_AsOf": "As of"
 }
