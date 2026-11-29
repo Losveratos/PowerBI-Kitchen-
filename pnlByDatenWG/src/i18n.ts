@@ -502,6 +502,18 @@ export const UI_EN: Record<string, string> = {
     UI_HlMarked: "Marked {0} of {1} ({2})",
     UI_HlOfShort: "of {0}",
     UI_SankeyHintHl: "Sankey — {0}: bar and band height ∝ the whole, the coloured inside ∝ the marked part (each node: marked of whole). Clicking a node opens its tile view, hovering shows the IBCS detail, ▾ folds a branch (Shift: whole limb).",
+    UI_LgNeutral: "neutral Δ",
+    UI_LgBw: "Black-and-white print: unfavorable Δ cross-hatched, favorable gray.",
+    UI_TopNRest: "Other ({0})",
+    UI_TopNRestTip: "Combined: {0}",
+    UI_ThereofRow: "of which {0}",
+    UI_FootSource: "Source: {0}",
+    UI_FootAsOf: "As of: {0}",
+    UI_CmtTitle: "Comment on {0}",
+    UI_CmtDelete: "Delete",
+    UI_CmtCancel: "Cancel",
+    UI_CmtSave: "Save",
+    UI_CmtMode: "Comment mode: a click on a row label opens the input (visible while editing only).",
 };
 
 /** fill {0} {1} … placeholders */

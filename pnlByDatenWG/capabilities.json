@@ -1119,6 +1119,26 @@
                     "type": {
                         "numeric": true
                     }
+                },
+                "megaCategory": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "thereofList": {
+                    "type": {
+                        "text": true
+                    }
+                },
+                "topN": {
+                    "type": {
+                        "numeric": true
+                    }
+                },
+                "topNLabel": {
+                    "type": {
+                        "text": true
+                    }
                 }
             }
         },
@@ -1255,6 +1275,10 @@
                             {
                                 "value": "blueOrange",
                                 "displayName": "Blue / orange (ColorBrewer)"
+                            },
+                            {
+                                "value": "bw",
+                                "displayName": "Black-and-white print"
                             }
                         ]
                     }
@@ -1360,6 +1384,20 @@
                         }
                     }
                 },
+                "neutralList": {
+                    "type": {
+                        "text": true
+                    }
+                },
+                "neutralColor": {
+                    "type": {
+                        "fill": {
+                            "solid": {
+                                "color": true
+                            }
+                        }
+                    }
+                },
                 "accentColor": {
                     "type": {
                         "fill": {
@@ -1437,6 +1475,21 @@
                     }
                 },
                 "footer": {
+                    "type": {
+                        "text": true
+                    }
+                },
+                "source": {
+                    "type": {
+                        "text": true
+                    }
+                },
+                "asOf": {
+                    "type": {
+                        "text": true
+                    }
+                },
+                "adjusted": {
                     "type": {
                         "text": true
                     }
@@ -1662,6 +1715,20 @@
                                 "color": true
                             }
                         }
+                    }
+                }
+            }
+        },
+        "commentsPanel": {
+            "properties": {
+                "editComments": {
+                    "type": {
+                        "bool": true
+                    }
+                },
+                "userComments": {
+                    "type": {
+                        "text": true
                     }
                 }
             }

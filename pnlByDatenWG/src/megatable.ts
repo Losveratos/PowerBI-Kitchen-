@@ -169,6 +169,11 @@ export interface MegaRow {
      * absent = percent (45.3 %, Δ in pp)
      */
     kfmt?: "factor" | "amount";
+    /**
+     * 1.11 a "davon" row: a part of the row above it (its parent), printed smaller and in the
+     * soft ink, never a step of a cascade, kept right below its parent when the table sorts
+     */
+    thereof?: boolean;
 }
 
 /** Display-oriented variance of one row (engine.displayVariance, scaled). */
@@ -185,6 +190,11 @@ export interface MegaDelta {
     pp: boolean;
     /** below the materiality threshold (columns.materialityAbs / Pct): soft ink instead of good / bad */
     immaterial?: boolean;
+    /**
+     * 1.11 a neutral variance (row-type token neutral, style.neutralList): drawn in pal.neutral,
+     * never in the bad pattern, never red under a threshold
+     */
+    neutral?: boolean;
     /**
      * 1.7 ⚡ "only exceptions": the row is no exception (always together with
      * `immaterial`, so it greys like it). High contrast cannot grey — there it
@@ -277,8 +287,14 @@ export interface MegaInput {
     num: (abs: number, dec: number) => string;
     /** text width in px */
     measure: (t: string, fs: number, bold: boolean, italic: boolean) => number;
-    /** good / bad colors of the current color mode */
-    pal: { good: string; bad: string };
+    /** good / bad colors of the current color mode; 1.11 neutral: colour of a neutral variance (default the soft ink) */
+    pal: { good: string; bad: string; neutral?: string };
+    /**
+     * 1.11 style.variancePreset = bw (black-and-white print): unfavourable bars and waterfall
+     * steps are cross-hatched in pal.bad, unfavourable pin heads and outlier arrows hollow — a
+     * second channel besides the gray tone (needs MegaPaintOpts.crossPattern)
+     */
+    bw?: boolean;
     /** labels of the threshold footer */
     redIf: string;
     /** head text of the "% of revenue" column */
@@ -326,6 +342,12 @@ export interface MegaInput {
      * width; larger data still widens the scale
      */
     fixedMax?: number;
+    /**
+     * 1.11 column categories (columns.megaCategory): the first `cats` blocks are category blocks
+     * (one per value of the column category), the blocks after them the totals. The label column
+     * then stands first. Default 0 = the layout up to 1.10 (one block, or month | label | YTD).
+     */
+    cats?: number;
     /** 1.10 (K2) numbers.fixedMin in display units (negative): the value cascades reach down at least to it */
     fixedMin?: number;
     fixedVarMax?: number;
@@ -899,7 +921,7 @@ export function megaActive(t: MegaToggles): boolean {
 }
 
 /** Column list from the toggles (no template special case). */
-export function buildColumns(t: MegaToggles, nb: number): MegaCol[] {
+export function buildColumns(t: MegaToggles, nb: number, cats = 0): MegaCol[] {
     const mk = (o: Partial<MegaCol>): MegaCol => ({ type: "value", block: 0, gap: "edge", head: "", x: 0, w: 0, ...o });
     const blockCols = (b: number): MegaCol[] => {
         const groups: MegaCol[][] = [];
@@ -933,11 +955,13 @@ export function buildColumns(t: MegaToggles, nb: number): MegaCol[] {
         return out;
     };
     const label = mk({ type: "label", block: -1, gap: "edge" });
-    const parts = nb === 2 ? [blockCols(0), [label], blockCols(1)] : [[label], blockCols(0)];
+    // 1.11 column categories: the label first, then one block per category, then the total blocks
+    const parts = cats > 0 ? [[label], ...Array.from({ length: nb }, (_, b) => blockCols(b))]
+        : nb === 2 ? [blockCols(0), [label], blockCols(1)] : [[label], blockCols(0)];
     const cols = ([] as MegaCol[]).concat(...parts);
     cols.forEach((c, i) => {
         if (i === 0) { c.gap = "none"; }
-        else if (c.gap === "edge") { c.gap = nb === 2 ? "block" : "group"; }
+        else if (c.gap === "edge") { c.gap = nb === 2 || cats > 0 ? "block" : "group"; }
     });
     return cols;
 }
@@ -969,20 +993,26 @@ export function orderRows(input: MegaInput): { rows: MegaRow[]; info: { ref: Meg
     // descending; rows without a key last in their input order (two −∞ gave NaN until 1.8)
     const cmp = (kx: number, ky: number): number =>
         kx === ky ? 0 : kx === -Infinity ? 1 : ky === -Infinity ? -1 : ky - kx;
+    // 1.11 a davon row travels with the row above it (its parent): units of a row and its davon rows
+    type Unit = { r: MegaRow; tail: MegaRow[] };
     const sortRuns = (list: MegaRow[]): MegaRow[] => {
-        const out: MegaRow[] = []; let run: MegaRow[] = [];
+        const out: Unit[] = []; let run: Unit[] = [];
+        let last: Unit | null = null;
         const flush = (): void => {
-            const rest = run.filter(r => !r.other).sort((x, y) => cmp(key(x), key(y)));
-            out.push(...rest, ...run.filter(r => r.other)); run = [];
+            const rest = run.filter(u => !u.r.other).sort((x, y) => cmp(key(x.r), key(y.r)));
+            out.push(...rest, ...run.filter(u => u.r.other)); run = [];
         };
         for (const r of list) {
-            if (r.kind === "acc") {
-                if (run.length && run[0].group !== r.group) { flush(); }
-                run.push(r);
-            } else { flush(); out.push(r); }
+            if (r.thereof && last) { last.tail.push(r); continue; }
+            const u: Unit = { r, tail: [] };
+            if (r.kind === "acc" && !r.thereof) {
+                if (run.length && run[0].r.group !== r.group) { flush(); }
+                run.push(u);
+            } else { flush(); out.push(u); }
+            last = u;
         }
         flush();
-        return out;
+        return out.flatMap(u => [u.r, ...u.tail]);
     };
     // 1.5.2: the elements of the top visible level (the stretches between
     // spacer rows: a region block, a one-child group "Germany · Saxony", a
@@ -999,7 +1029,9 @@ export function orderRows(input: MegaInput): { rows: MegaRow[]; info: { ref: Meg
     const real = segs.filter(s => s.length > 0);
     if (real.length < 2) { return { rows: sortRuns(rows), info: { ref, block: bi } }; }
     const fixed = (s: MegaRow[]): boolean => s.some(r => megaAnchor(r));
-    const segKey = (s: MegaRow[]): number => key(s[s.length - 1]);
+    // 1.11 the key of a segment is its last row that is no davon row (the block total)
+    const segLast = (s: MegaRow[]): MegaRow => { for (let i = s.length - 1; i >= 0; i--) { if (!s[i].thereof) { return s[i]; } } return s[s.length - 1]; };
+    const segKey = (s: MegaRow[]): number => key(segLast(s));
     const free = real.filter(s => !fixed(s));
     // 1.8 (B04) keepBlockOrder: the blocks (segments of more than one row) stay
     // in category order, only the rows inside them are sorted (the IBCS sheets
@@ -1008,8 +1040,8 @@ export function orderRows(input: MegaInput): { rows: MegaRow[]; info: { ref: Meg
     // their direct neighbours, as since 1.5.2, and an "Other …" block still
     // goes last — the switch keeps the blocks, it does not switch sorting off
     const bySeg = (list: MegaRow[][]): MegaRow[][] => list.sort((x, y) => cmp(segKey(x), segKey(y)));
-    const plain = free.filter(s => !s[s.length - 1].other);
-    const others = free.filter(s => s[s.length - 1].other);
+    const plain = free.filter(s => !segLast(s).other);
+    const others = free.filter(s => segLast(s).other);
     let order: MegaRow[][];
     if (t.keepBlockOrder) {
         order = []; let singles: MegaRow[][] = [];
@@ -1042,7 +1074,8 @@ export const megaAnchor = (r: MegaRow): boolean => r.anchor ?? r.kind === "formu
  * spacers carry no segment (the connector runs through them).
  */
 export function megaCascade(rows: MegaRow[], val: (r: MegaRow) => number | null): Map<string, CascadeSeg> {
-    const list = rows.filter(r => r.kind !== "gap" && r.kind !== "pct");
+    // 1.11 a davon row is a part of its parent, never a step
+    const list = rows.filter(r => r.kind !== "gap" && r.kind !== "pct" && !r.thereof);
     const nodes = new Map<string, CascadeNode>();
     for (const r of list) {
         const v = val(r);
@@ -1079,7 +1112,7 @@ export function layoutMega(input: MegaInput): MegaLayout {
     const kpiPp = (r: MegaRow, d: number): string => megaKpiPp(fmt, r, d);
     const N = notation(t.min, activeRefs(t)[0] ?? null, !!input.hc);
     const NB = blocks.map(b => b.minFill && b.minFill !== t.min ? notation(b.minFill, activeRefs(t)[0] ?? null, !!input.hc) : N);
-    const cols = buildColumns(t, nb);
+    const cols = buildColumns(t, nb, input.cats ?? 0);
     // 12G: the minuend value cascade of a block that knows its YTD share stacks
     for (const c of cols) {
         if (c.type === "vwf" && c.scen === t.min && blocks[c.block]?.ytd) { c.stack = true; }
@@ -1109,7 +1142,8 @@ export function layoutMega(input: MegaInput): MegaLayout {
         const blk = blocks[c.block];
         if (!blk || r.kind === "gap") { return null; }
         const bold = megaIsBold(r); const pct = r.kind === "pct";
-        const base = { bold, italic: pct, fs: pct ? G.fsSmall : G.fs, color: MEGA_C.text };
+        // 1.11 a davon row prints small and soft, like the margins but upright
+        const base = { bold, italic: pct, fs: pct || r.thereof ? G.fsSmall : G.fs, color: r.thereof ? MEGA_C.soft : MEGA_C.text };
         if (c.type === "value") {
             const v = blk.value(r, c.scen!);
             return v == null ? null : { ...base, t: pct ? kpiVal(r, v) : fmt.val(v) };
@@ -1122,8 +1156,11 @@ export function layoutMega(input: MegaInput): MegaLayout {
         const D = blk.delta(r, t.min, c.ref!);
         if (!D) { return null; }
         // an explicit "Δ in red if" rule wins over the materiality dampening
-        const redText = (red: boolean): Partial<MegaCellText> =>
-            ({ color: red ? input.pal.bad : D.immaterial ? MEGA_C.soft : MEGA_C.text, underline: red && input.hc ? true : undefined });
+        // 1.11 a neutral variance never turns red
+        const redText = (red0: boolean): Partial<MegaCellText> => {
+            const red = red0 && !D.neutral;
+            return { color: red ? input.pal.bad : D.immaterial ? MEGA_C.soft : MEGA_C.text, underline: red && (input.hc || input.bw) ? true : undefined };
+        };
         if (c.type === "delta") {
             // 1.8.4 the test reads the printed Δ (rounded to the value decimals), not the raw one
             const red = t.thresholds && !pct && megaRound(D.impact, input.dec) < blk.th.abs - 1e-9;
@@ -1172,7 +1209,7 @@ export function layoutMega(input: MegaInput): MegaLayout {
         if (sortInfo && !sortCol && c.type === "label") {
             const key = t.sort === "min" ? (blocks[sortInfo.block]?.alias?.[t.min] ?? t.min)
                 : "Δ" + sortInfo.ref + (t.sort === "pct" ? "%" : "");
-            s = "(↓) " + key + (nb === 2 && blocks[sortInfo.block].name ? " " + blocks[sortInfo.block].name : "");
+            s = "(↓) " + key + ((nb === 2 || (input.cats ?? 0) > 0) && blocks[sortInfo.block].name ? " " + blocks[sortInfo.block].name : "");
         }
         return input.relabel ? input.relabel(s) : s;
     };
@@ -1186,7 +1223,7 @@ export function layoutMega(input: MegaInput): MegaLayout {
             let w = 0;
             for (const r of rows) {
                 if (r.kind === "gap") { continue; }
-                const fsx = r.kind === "pct" ? G.fsSmall : G.fs;
+                const fsx = r.kind === "pct" || r.thereof ? G.fsSmall : G.fs;
                 w = Math.max(w, (style.signs ? G.signW : 0) + r.level * G.indent
                     + tw(labelText(r), fsx, megaIsBold(r), r.kind === "pct"));
             }
@@ -1553,6 +1590,8 @@ export interface MegaPaintOpts {
     headInk: string;
     /** adds a hatch pattern of `color` to `svg` under `id` (visual.hatchPattern) */
     hatchPattern: (svg: SVGSVGElement, id: string, color: string) => void;
+    /** 1.11 adds a cross-hatch pattern of `color` (black-and-white print: unfavourable elements) */
+    crossPattern?: (svg: SVGSVGElement, id: string, color: string) => void;
     /** unique prefix for pattern ids (several visuals per page) */
     uid: string;
     selectedId: string | null;
@@ -1607,6 +1646,7 @@ export function paintMega(L: MegaLayout, o: MegaPaintOpts): MegaPainted {
 
     const mkSvg = (y0: number, h: number, kind: string): {
         svg: SVGSVGElement; rules: SVGGElement; charts: SVGGElement; text: SVGGElement; hatch: (c: string) => string;
+        cross: (c: string) => string;
     } => {
         const svg = svgEl("svg", {
             width: W, height: Math.max(1, Math.ceil(h)), viewBox: `0 ${y0} ${W} ${Math.max(1, Math.ceil(h))}`,
@@ -1625,10 +1665,23 @@ export function paintMega(L: MegaLayout, o: MegaPaintOpts): MegaPainted {
             }
             return ref;
         };
+        // 1.11 cross-hatch of the black-and-white print (falls back to the plain hatch)
+        const crosses = new Map<string, string>();
+        const cross = (color: string): string => {
+            if (!o.crossPattern) { return hatch(color); }
+            let ref = crosses.get(color);
+            if (!ref) {
+                const id = `${o.uid}mx${kind}${crosses.size}`;
+                o.crossPattern(svg, id, color);
+                ref = `url(#${id})`;
+                crosses.set(color, ref);
+            }
+            return ref;
+        };
         const rules = svgEl("g", { "shape-rendering": "crispEdges" }, svg);
         const charts = svgEl("g", {}, svg);
         const text = svgEl("g", {}, svg);
-        return { svg, rules, charts, text, hatch };
+        return { svg, rules, charts, text, hatch, cross };
     };
     const H = mkSvg(0, L.headH, "head");
     const B = mkSvg(L.headH, L.height - L.headH, "body");
@@ -1813,12 +1866,13 @@ export function paintMega(L: MegaLayout, o: MegaPaintOpts): MegaPainted {
         const { r, y, h } = R[i];
         for (const c of cols) {
             if (c.type === "label") {
-                const fsx = r.kind === "pct" ? G.fsSmall : G.fs;
+                const fsx = r.kind === "pct" || r.thereof ? G.fsSmall : G.fs;
                 const ty = base(y, h, fsx);
                 const bold = megaIsBold(r);
                 if (style.signs && r.op) { text(B, c.x + G.pad, ty, r.op, { bold }); }
                 const tn = text(B, c.x + G.pad + (style.signs ? G.signW : 0) + r.level * G.indent, ty, r.label,
-                    { bold, italic: r.kind === "pct", fs: fsx });
+                    { bold, italic: r.kind === "pct", fs: fsx, ...(r.thereof ? { color: MEGA_C.soft } : {}) });
+                if (r.thereof) { tn.setAttribute("data-pnl", "mega-thereof"); }
                 for (const sfx of r.suffix ?? []) {
                     const sp = svgEl("tspan", { fill: sfx.color, "font-weight": "normal", "font-style": "normal" }, tn);
                     sp.textContent = sfx.t;
@@ -1898,12 +1952,12 @@ type TextFn = (ly: { text: SVGGElement; hatch: (c: string) => string }, x: numbe
 
 function paintChartColumn(
     L: MegaLayout, c: MegaCol,
-    B: { svg: SVGSVGElement; rules: SVGGElement; charts: SVGGElement; text: SVGGElement; hatch: (c: string) => string },
+    B: { svg: SVGSVGElement; rules: SVGGElement; charts: SVGGElement; text: SVGGElement; hatch: (c: string) => string; cross?: (c: string) => string },
     text: TextFn,
     base: (y: number, h: number, fs?: number) => number,
     vline: (ly: typeof B, x: number, y1: number, y2: number, color: string, sw: number, parent?: Element) => void,
     rect: (x: number, y: number, w: number, h: number, st: MegaPaint, parent: Element) => SVGRectElement,
-    pal: { good: string; bad: string },
+    pal: { good: string; bad: string; neutral?: string },
     win?: { from: number; to: number },
     ell?: MegaEll,
 ): void {
@@ -2023,8 +2077,12 @@ function paintChartColumn(
         const capped = Math.abs(v) > c.cap!;
         const vv = capped ? dir * c.cap! : v;
         // below materiality: soft ink, and in high contrast never the hollow "bad" pattern
-        const color = ov.D.immaterial ? MEGA_C.soft : ov.D.good ? pal.good : pal.bad;
-        const bad = hc && !ov.D.good && !ov.D.immaterial;
+        // 1.11 a neutral variance in its own colour, never in the bad pattern
+        const color = ov.D.immaterial ? MEGA_C.soft : ov.D.neutral ? pal.neutral ?? MEGA_C.soft : ov.D.good ? pal.good : pal.bad;
+        const bad = hc && !ov.D.good && !ov.D.immaterial && !ov.D.neutral;
+        // 1.11 black-and-white print: unfavourable bars cross-hatched, heads and arrows hollow
+        const bwBad = !hc && !!input.bw && !ov.D.good && !ov.D.immaterial && !ov.D.neutral && ov.D.quiet !== true;
+        const crossed: MegaPaint | null = bwBad && B.cross ? { fill: B.cross(color), stroke: color, sw: 1 } : null;
         // 1.7 ⚡ high contrast: no exception = dashed outline, no fill, no pattern
         const quiet = hc && ov.D.quiet === true;
         const dashed: MegaPaint = { fill: MEGA_C.white, stroke: MEGA_C.ink, sw: 1, dash: "2,2" };
@@ -2036,12 +2094,12 @@ function paintChartColumn(
         if (c.type === "bar") {
             const xr = X(vv); const x2 = xr + dir * zone;
             const bx = Math.min(c.x0!, x2); const bw = Math.abs(x2 - c.x0!);
-            if (v !== 0) { rect(Math.round(bx * 2) / 2, cy - G.barH / 2, Math.max(bw, 1), G.barH, quiet ? dashed : bad ? hollow : N.area(color, hatch), gBars); }
+            if (v !== 0) { rect(Math.round(bx * 2) / 2, cy - G.barH / 2, Math.max(bw, 1), G.barH, quiet ? dashed : bad ? hollow : crossed ?? N.area(color, hatch), gBars); }
             // 1.8.2 a ringed number moves out a little, so the ring stays off the bar
             const sh = megaEllShift(L, ell, r) * dir;
             if (capped) {
                 breakMark(xr + dir * Math.min(5, zone / 3), cy, dir, G.barH);
-                arrow(x2 + dir * G.arrowW, cy, dir, G.barH + 4, color, bad || quiet);
+                arrow(x2 + dir * G.arrowW, cy, dir, G.barH + 4, color, bad || quiet || bwBad);
                 label(x2 + dir * (G.arrowW + G.lblGap) + sh, ty, fmt.delta(v), dir > 0 ? "start" : "end", bold);
                 megaEllipse(L, ell, r, x2 + dir * (G.arrowW + G.lblGap) + sh, ty, fmt.delta(v), dir > 0 ? "start" : "end", bold, g);
             } else {
@@ -2054,13 +2112,14 @@ function paintChartColumn(
             svgEl("line", { x1: c.x0!, x2: xh, y1: cy, y2: cy, stroke: color, "stroke-width": G.pinStem,
                 "stroke-dasharray": quiet ? "2,2" : null }, gBars);
             const hs = G.pinHead;
-            const head: MegaPaint = quiet ? dashed : bad ? { fill: MEGA_C.white, stroke: MEGA_C.ink, sw: 1 } : N.head(hatch);
+            const head: MegaPaint = quiet ? dashed : bad ? { fill: MEGA_C.white, stroke: MEGA_C.ink, sw: 1 }
+                : bwBad ? { fill: MEGA_C.white, stroke: color, sw: 1.2 } : N.head(hatch);
             if (capped) {
                 breakMark(xr + dir * Math.min(5, zone / 3), cy, dir, G.pinHead);
                 // 1.8.4 the head keeps its scenario mark (AC filled, FC hatched, PL hollow):
                 // it ends the stem inside the outlier zone, the triangle follows it as the cap mark
                 rect(dir > 0 ? xh - hs : xh, cy - hs / 2, hs, hs, head, gBars).setAttribute("data-pnl", "mega-pin-head");
-                arrow(xh + dir * G.arrowW, cy, dir, G.pinHead + 2, color, bad || quiet);
+                arrow(xh + dir * G.arrowW, cy, dir, G.pinHead + 2, color, bad || quiet || bwBad);
                 // 1.10 a ringed pin number (highlightTarget deltaPct / all) moves out like a bar's
                 const sh = megaEllShift(L, ell, r) * dir;
                 label(xh + dir * (G.arrowW + G.lblGap) + sh, ty, fmt.pin(ov.D.p!), dir > 0 ? "start" : "end", bold);
@@ -2115,14 +2174,14 @@ function megaEllipseAt(L: MegaLayout, ell: MegaEll, r: MegaRow, x: number, y: nu
 
 function paintCascade(
     L: MegaLayout, c: MegaCol,
-    B: { svg: SVGSVGElement; rules: SVGGElement; charts: SVGGElement; text: SVGGElement; hatch: (c: string) => string },
+    B: { svg: SVGSVGElement; rules: SVGGElement; charts: SVGGElement; text: SVGGElement; hatch: (c: string) => string; cross?: (c: string) => string },
     g: SVGGElement,
     X: (v: number) => number,
     label: (x: number, y: number, s: string, anchor: string, bold: boolean, halo?: boolean) => void,
     vline: (ly: typeof B, x: number, y1: number, y2: number, color: string, sw: number, parent?: Element) => void,
     rect: (x: number, y: number, w: number, h: number, st: MegaPaint, parent: Element) => SVGRectElement,
     paintAxis: () => void,
-    pal: { good: string; bad: string },
+    pal: { good: string; bad: string; neutral?: string },
     axis: { x: number; half: number },
     win?: { from: number; to: number },
     avoid: { x0: number; x1: number; y0: number; y1: number }[] = [],
@@ -2180,9 +2239,13 @@ function paintCascade(
         if (c.type === "wf") {
             const D = blk.delta(r, input.t.min, c.ref!)!;
             // high contrast: an unfavourable step is hollow (good / bad share the foreground)
+            // 1.11 neutral: own colour; black-and-white print: an unfavourable step cross-hatched
+            const wfCol = D.immaterial ? MEGA_C.soft : D.neutral ? pal.neutral ?? MEGA_C.soft : D.good ? pal.good : pal.bad;
             st = input.hc && D.quiet ? { fill: MEGA_C.white, stroke: MEGA_C.ink, sw: 1, dash: "2,2" }
-                : input.hc && !D.good && D.d !== 0 && !D.immaterial ? { fill: MEGA_C.white, stroke: MEGA_C.ink, sw: 1.4 }
-                : N.area(D.immaterial ? MEGA_C.soft : D.good ? pal.good : pal.bad, B.hatch);
+                : input.hc && !D.good && D.d !== 0 && !D.immaterial && !D.neutral ? { fill: MEGA_C.white, stroke: MEGA_C.ink, sw: 1.4 }
+                : input.bw && !input.hc && !D.good && D.d !== 0 && !D.immaterial && !D.neutral && !D.quiet && B.cross
+                    ? { fill: B.cross(wfCol), stroke: wfCol, sw: 1 }
+                    : N.area(wfCol, B.hatch);
             txt = fmt.delta(D.d);
         } else {
             // high contrast: the PY cascade (gray otherwise) is dashed, AC stays solid
