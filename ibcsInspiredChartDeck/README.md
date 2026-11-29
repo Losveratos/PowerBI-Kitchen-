@@ -14,7 +14,7 @@ in **einem** Visual löst:
 > DAX-Fallen, komplette Property-Referenz fürs PBIR-Authoring (inkl.
 > persistierter Zustände), Modus-Matrix und bekannte Stolperfallen.
 
-## Stand 1.60.0.0 (28.11.2026)
+## Stand 1.61.0.0 (29.11.2026)
 
 - **25 Vorlagen C01 bis C25** (ohne C11) im Start-Hub, nach Zweck gruppiert. Damit lassen sich alle 62
   Referenzblätter der IBCS-Vorlagen nachbauen; Abweichungen vom Blatt stehen in der Doku.
@@ -41,9 +41,16 @@ in **einem** Visual löst:
   statt gekürzt, Small Multiples mit gemeinsamen Achsen, Stapel mit Pfeil und Anteil, Titel-Zeile „wer“, abschaltbarer
   Doku-Knopf und Anzeigenamen ohne „IBCS“ (ChartKitchen-Titel, Farben, Szenario-Notation). Ändert das Bild einzelner
   bestehender Berichte (Kommas, Endspalte, kursive Rest-Zahlen, Achsen; siehe CHANGELOG).
+- **Neu in 1.61** (Welle 5): neutrale Abweichung (`chart.neutralList`, Token `neutral`, blau), Farbpresets Grün/Rot
+  (klassisch) und S/W-Druck mit Streifen für „schlecht“, Zahlen-, Einheiten- und Zeitstil (U+202F, echtes Minus,
+  kEUR/mEUR, ISO-Datum, `_Dez`, `~Dez`, `Jan..Mär`), Ausreißer-Kappung nach Tukey wie im P&L (Vorlagen C03, C04),
+  Brücken-Multiples auf gleicher Skala (Vorlagen C05, C06, C12, C17), Titel-Paket (Botschaft oben, Auto-Botschaft als
+  Satz in vier Sprachen, „sortiert (↓)“, Benchmark, Zeitraum nur auf Zeitachsen), schmale Verhältniszahlen, CAGR-Pfeil,
+  ⌀-Linie, Quelle/Stand/Bereinigung; Chips verdecken im Desktop-PDF keine Datenzeile mehr. Bestehende Berichte
+  unverändert.
 - **23 Feldrollen**, 14 Chart-Modi, vier Sprachen (de · en · es · ja).
 - Vollständige Liste: [CHANGELOG.md](CHANGELOG.md), Property-Namen: [AGENT-GUIDE.md](AGENT-GUIDE.md)
-  („Neu in 1.56“ bis „Neu in 1.60“), Bedienung: [Doku](../chartkitchen-doku.html).
+  („Neu in 1.56“ bis „Neu in 1.61“), Bedienung: [Doku](../chartkitchen-doku.html).
 
 ## Features
 

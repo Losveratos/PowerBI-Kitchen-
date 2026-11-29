@@ -10,8 +10,47 @@ Setting-Beschreibungen stehen in [src/settings.ts](src/settings.ts).
 **Property-Referenz wird generiert: `npm run guide`** (Prüfung: `npm run guide:check`) — die Tabellen
 im Abschnitt „Settings-Referenz“ nie von Hand ändern, sondern `settings.ts`/`capabilities.json` anpassen.
 
-Stand: **1.60.0.0** (28.11.2026): Welle 3 aus dem Template-Prüfstand, Skalen-Marken, gemeinsamer Maßstab, Formatstring-Dezimalen, Small Multiples, Stapel, Deckel 5.000 Kategorien, Namen ohne „IBCS“ (siehe „Neu in 1.60“); davor **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
+Stand: **1.61.0.0** (29.11.2026): Welle 5 aus dem Best-in-Class-Abgleich, neutrale Abweichung und Farbpresets, Zahlen- und Zeitstil, Ausreißer-Kappung, Titel-Paket (siehe „Neu in 1.61“); davor **1.60.0.0** (28.11.2026): Welle 3 aus dem Template-Prüfstand, Skalen-Marken, gemeinsamer Maßstab, Formatstring-Dezimalen, Small Multiples, Stapel, Deckel 5.000 Kategorien, Namen ohne „IBCS“ (siehe „Neu in 1.60“); davor **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
 Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
+
+**Neu in 1.61 (Welle 5, 29.11.2026):** nur neue Schalter und Vorlagen-Werte; alle Standards zeichnen wie 1.60.
+
+| Property | Werte (Standard zuerst) | Wirkung |
+|---|---|---|
+| `chart.neutralList` | Text | Kategorien ohne Wertung; Token `neutral` (`unbewertet`, `unrated`) in `rowType` wirkt gleich. Farbe `colors.neutralColor` |
+| `colors.neutralColor` | `#2F75B5` | dunkel `#6FA8DC`; Preset `blueOrange` nimmt `#7B3294`, `mono` `#949494` |
+| `colors.variancePreset` | `custom` · `blueOrange` · `greenRed` · `mono` | `greenRed` = #8CB400/#FF2600 (wie P&L), `mono` = #262626/#6E6E6E plus Streifen |
+| `colors.badHatch` | `false` | waagrechte Streifen (`data-stripe="bad"`, Muster `icd-stripe-bad-<id>`) über schlechten Flächen; in `mono` immer an, in Hochkontrast aus |
+| `labels.numberStyle` | `locale` · `notation` | U+202F als Tausendertrenner, U+2212 als Minus (`notateNum` in `buildFormatter` und `fmtPercent`; Scatter-Achsen, Tabellen-Zeilenformate und Anteile noch nicht) |
+| `labels.unitStyle` | `auto` · `short` | `short`: kEUR/mEUR/bnEUR auch deutsch |
+| `labels.timeStyle` | `classic` · `notation` | ISO-Datum (Date-Kategorien der Rolle category; ändert `p.cat`, Listen müssen „2026-03“ nennen), `_<letzte Periode>` (YTD), `~<letzte Periode>` (R12), Spannen `a..b` |
+| `scale.capOutliers` | `off` · `pins` · `all` | Tukey-Kappung (Säulen, Balken, Linie; nicht gestapelt, keine Serienlinien, nicht mit Jahressäule, `multiplesHeroTile`, `varianceOnly` oder Σ/Ø/Rest-Kacheln), Dreieck `data-icd="outlier"`; geclampte Skala über `capScale` (`CAP_BASE`, Steigung über `slopeOf`), K3-Marke `data-cap="1"` |
+| `scale.capFactor` | `4` (1 bis 20) | Faktor k in Q3 + k × IQR, ab 8 Beträgen > 0 |
+| `ibcsTitle.messagePosition` | `below` · `above` | Botschaft (`data-icd="title-message"`) vor dem Titel |
+| `ibcsTitle.autoMessageStyle` | `excerpt` · `sentence` | Satz aus resjson `Msg_Above`/`Msg_Below`/`Msg_Equal`/`Msg_Drivers` |
+| `ibcsTitle.sortInTitle` | `false` | „sortiert (↓)“ bei `sortMode` ≠ off/series, `stackSort` ac oder Tabellen-Kopfsortierung `_desc` |
+| `ibcsTitle.benchmarkInTitle` | `false` | „, BM <Name der Benchmark-Measure>“ an den Szenarien |
+| `ibcsTitle.periodAuto` | `columns` · `time` | `time`: automatischer Zeitraum nur, wenn die Kategorien Perioden sind |
+| `ibcsTitle.unitLine` | Text | 1.61: `{filter}` = Text der Filter-Info-Rolle |
+| `ibcsTitle.source`, `asOf`, `adjustedNote` | Text | Fußzeile „Quelle: …“, „Stand: …“, „* …“; `adjustedNote` setzt „*“ hinter den KPI-Namen |
+| `chart.ratioNarrow` | `off` · `auto` · `on` | Säulen/Balken 1/3 der Kategorie; `auto` bei `%`/`‰` im Measure-Format |
+| `chart.cagrArrow` | `false` | Pfeil `data-icd="cagr"` mit `data-rate` (Prozent je Periode) |
+| `chart.avgMarker` | `false` | Mittelwert als Referenzlinie „⌀ Wert“, wenn `scale.refLine` leer ist; nur Säulen, Balken, Linie ohne Stapel, Serienlinien und Small Multiples; ohne Rest- und `sum`-Zeilen |
+
+*Vorlagen.* C03 und C04 tragen `"scale.capOutliers": "pins"` (C19 bewusst nicht, Blatt 03B); C05, C06, C12, C17 tragen `multiplesSameScale: true`.
+`TPL_LATER_KEYS` (global) bzw. `TPL_LATER_BY` (je Vorlage) halten Berichte, die die Vorlage vorher angewandt haben, ohne
+„↺“-Chip, solange der Wert noch auf dem Standard steht. Per PBIR: wer das alte Bild der Vorlage will, setzt
+`scale.capOutliers = "off"` bzw. `chart.multiplesSameScale = false` ausdrücklich. Der Merge einer Vorlagen-Anwendung
+von C03/C04 enthält jetzt drei Objekte (`chart`, `labels`, `scale`).
+
+*Chips.* `placeChipBar` setzt `data-covers="1"`, wenn Text unter der Chip-Leiste und eine Stufe darüber liegt; die Knöpfe
+ruhen dann mit Opacity 0 (Hover/Fokus = 1). Ein `<style>` in der Leiste blendet sie mit `@media print` aus.
+
+*Lesezeichen.* Power-BI-Lesezeichen speichern keine Format-Eigenschaften: `chart.highlight`, `highlightTarget`,
+`template` und P&L-`reportMonthFixed` wechseln nicht mit dem Lesezeichen (Desktop-Termin 29.11.2026). Für umschaltbare
+Sichten Rollen/Slicer/Measures oder zwei Visuals mit Sichtbarkeits-Lesezeichen nehmen.
+
+Tests: Blöcke `CK161-P3`, `-P4`, `-P7`, `-P2`, `-P69`, `-CHIP`, `-P14` (c1300 bis c1355).
 
 **Neu in 1.60 (Welle 3 aus dem Template-Prüfstand, 28.11.2026):** K3, skalierende Kommas,
 K2, K1, Linien (3a bis 3c), KPI (4a, 4b), K4, Small Multiples (1a bis 1e), Stapel (2a bis 2d), Teil 3 (Zertifizierung,
@@ -1389,7 +1428,7 @@ PBIR: `visual.json → objects.<objekt>.properties.<property>`. Enums als String
 
 <!-- gen:properties:start -->
 Generiert von `test/gen-agent-guide.js` (`npm run guide`) aus `capabilities.json` und
-`src/settings.ts`, Paketstand **1.60.0.0**. Nicht von Hand ändern — Korrekturen gehören in
+`src/settings.ts`, Paketstand **1.61.0.0**. Nicht von Hand ändern — Korrekturen gehören in
 `settings.ts`/`capabilities.json` (bzw. in die handgeschriebenen Abschnitte außerhalb dieses Blocks).
 Beschreibungen sind die deutschen Pane-Tooltips, in Tabellen auf ganze Sätze bis ca. 220 Zeichen
 gekürzt (`…` = gekürzt, Volltext in `src/settings.ts`). Enum-Labels stammen aus der
@@ -1759,10 +1798,10 @@ Enum-Labels:
 | `message` | text | leer | – |
 | `autoMessage` | bool | `false` | Erzeugt die Botschafts-Zeile (Treiber-Text) automatisch aus Gesamtabweichung und größten Treibern, wenn keine eigene Botschaft eingegeben ist. Standard aus. |
 | `messagePosition` | enum | `below` | `below` · `above` — Unter dem Titel (Standard, wie bisher) oder darüber: die Botschaft zuerst, angelehnt an die IBCS-Regel „Botschaft vor dem Titel“. |
-| `autoMessageStyle` | enum | `excerpt` | `excerpt` · `sentence` — Datenauszug (Standard, wie bisher: „ΔPL +171 (+1,4 %) · stärkster Treiber: …“) oder ganzer Satz in der Sprache des Berichts (Deutsch, Englisch, Spanisch, Japanisch): „Umsatz liegt +171 (+1,4 %) über PL; stärkster Treiber … |
+| `autoMessageStyle` | enum | `excerpt` | `excerpt` · `sentence` — Datenauszug (Standard, wie bisher: „ΔPL +171 (+1,4 %) · stärkster Treiber: …“) oder ganzer Satz in der Sprache des Berichts (Deutsch, Englisch, Spanisch, Japanisch): „Umsatz liegt 171 (1,4 %) über PL; stärkster Treiber Jul … |
 | `sortInTitle` | bool | `false` | Hängt „sortiert (↓)“ an den Titel, wenn die Kategorien absteigend sortiert sind (Sortierung nach Wirkung, Wert oder Kopfsortierung der Tabelle). Standard aus. |
 | `benchmarkInTitle` | bool | `false` | Nennt den gebundenen Benchmark (Rolle „Benchmark“) mit seinem Namen im Titel, z. B. „AC vs. PY, BM Markt“. Standard aus. |
-| `periodAuto` | enum | `columns` | `columns` · `time` — Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste – letzte Kategorie“. Wie bisher (Standard): bei allen Säulen … |
+| `periodAuto` | enum | `columns` | `columns` · `time` — Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste bis letzte Kategorie“. Wie bisher (Standard): bei allen Säulen … |
 | `footer` | text | leer | Fußzeile unten links — z. B. Datenstand und Quelle: „Ist per Jun 2026 · Stand 05.07. · Quelle: SAP FI". |
 | `source` | text | leer | Quelle der Daten für die Fußzeile („Quelle: SAP FI“). Leer = keine Angabe. |
 | `asOf` | text | leer | Datenstand für die Fußzeile („Stand: 05.07.2026“). Leer = keine Angabe. |
@@ -1788,7 +1827,7 @@ Enum-Labels:
 | `displayUnits` | enum | `auto` | `auto` · `none` · `k` · `m` · `b` |
 | `financeFormat` | bool | `false` | Finanzkonvention für Zahlen: negative Werte in Klammern statt Minuszeichen — (1.234) — und Null als „–". Gilt für Wert- und Δ-Beschriftungen inkl. Δ %. |
 | `roundedZero` | enum | `signed` | `signed` · `plain` — Eine Abweichung, die nicht null ist, aber auf null rundet: Vorzeichen behalten („+0,0“, die Richtung bleibt neben Pin oder Balken lesbar) oder ohne Vorzeichen wie in den Referenzblättern („0,0“). Gilt für Δ, Δ % und Pp … |
-| `numberStyle` | enum | `locale` | `locale` · `notation` — Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen. Notation: schmales Leerzeichen (U+202F) als Tausendertrenner und echtes Minus (−) in allen Zahlen, angelehnt an die IBCS-Notation. |
+| `numberStyle` | enum | `locale` | `locale` · `notation` — Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen … |
 | `unitStyle` | enum | `auto` | `auto` · `short` — Nach Sprache (Standard): deutsch „Mio. EUR“, „Tsd. EUR“, sonst „mEUR“, „kEUR“. Immer kurz: „kEUR“, „mEUR“, „bnEUR“ auch auf Deutsch (Titel, Achsentitel, Legenden). |
 | `timeStyle` | enum | `classic` | `classic` · `notation` — Klassisch (Standard): Datumsachsen „Mär 26“, „YTD“, „R12“, Zeiträume „Jan – Mär“. Notation: ISO-Datum („2026-03“, mit Tagen „2026-03-05“), kumuliert bis zum letzten Monat „_Jun“, gleitend „~Jun“, Zeiträume „Jan..Mär“. |
 | `restItalic` | enum | `all` | `all` · `name` — Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Anteil, Summen-Panel); nur Name: wie bis 1.59. |
