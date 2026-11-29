@@ -35,11 +35,93 @@ test("every template writes exactly the switch set of the pre-1.3 inline code (n
             showPctRows: p.showPctRows,
             thresholds: p.thresholds, scenarioMarks: p.scenarioMarks, chartLabels: p.chartLabels,
             capBars: p.capBars, sort: p.sort, sortBlock: p.sortBlock, keepBlockOrder: p.keepBlockOrder, blockKind: p.blockKind, leftBlockKind: "month",
+            // 1.9 the report month: every template except "off" (FC templates minuend, the others ac)
+            ...(tpl === "off" ? {} : { reportMonth: p.min === "FC" ? "minuend" : "ac" }),
         }, tpl);
         // 1.8.4 roundedZero = plain travels with the templates whose sheets print 0.0
         assert.deepStrictEqual(sw.nums, tpl === "off" ? {} : { decimals: p.decimals, pctDecimals: p.pctDecimals,
             ...(p.roundedZero ? { roundedZero: p.roundedZero } : {}) }, tpl + " numbers");
         assert.deepStrictEqual(sw.title, p.headline ? { headline: true } : {}, tpl + " headline");
+    }
+});
+
+test("1.9 report month: the FC templates write minuend, every other template ac, \"off\" leaves it alone", () => {
+    const fc = ["T01D", "T02E", "T02F", "T03B", "T04D", "T04E"];
+    for (const t of Object.keys(M.MEGA_PRESETS)) {
+        const want = t === "off" ? undefined : fc.includes(t) ? "minuend" : "ac";
+        assert.strictEqual(M.templateSwitches(t).cols.reportMonth, want, t);
+    }
+    // exactly the templates the gallery flags as forecast templates
+    assert.deepStrictEqual(M.HUB_TEMPLATES.filter(t => M.templateSwitches(t).cols.reportMonth === "minuend"), M.HUB_TEMPLATES.filter(M.templateNeedsFc));
+    // a report that does not store it (template applied before 1.9) shows no deviation for it
+    assert.deepStrictEqual(M.TEMPLATE_SWITCHES_1_9, ["reportMonth"]);
+    // the gallery preview carries it with the other switches
+    assert.strictEqual(M.miniObjects({ view: "table", tpl: "T01D", w: 1, h: 1 }, false).columns.reportMonth, "minuend");
+    assert.strictEqual(M.miniObjects({ view: "table", tpl: "T02A", w: 1, h: 1 }, false).columns.reportMonth, "ac");
+    // the property: default ac, the text field empty; capabilities carry both (PBIR writes them)
+    const cc = new M.VisualFormattingSettingsModel().columnsCard;
+    assert.strictEqual(String(cc.reportMonth.value.value), "ac");
+    assert.deepStrictEqual(cc.reportMonth.items.map(i => i.value), ["ac", "minuend", "period", "fixed"]);
+    assert.strictEqual(cc.reportMonthFixed.value, "");
+    const capCols = JSON.parse(fs.readFileSync(path.join(ROOT, "capabilities.json"), "utf8")).objects.columns.properties;
+    assert.deepStrictEqual(capCols.reportMonth.type.enumeration.map(e => e.value), ["ac", "minuend", "period", "fixed"]);
+    assert.deepStrictEqual(capCols.reportMonthFixed.type, { text: true });
+    // in the group Table right after the period sort
+    const names = cc.general.slices.map(x => x.name);
+    assert.strictEqual(names.indexOf("reportMonth"), names.indexOf("periodSort") + 1);
+    assert.strictEqual(names.indexOf("reportMonthFixed"), names.indexOf("periodSort") + 2);
+});
+
+test("1.9 the role reportMonth: a measure like filterInfo (max 1, values), in the field guide next to it", () => {
+    const caps = JSON.parse(fs.readFileSync(path.join(ROOT, "capabilities.json"), "utf8"));
+    const r = caps.dataRoles.find(x => x.name === "reportMonth");
+    assert.ok(r && r.kind === "Measure" && r.displayNameKey === "Role_ReportMonth" && r.descriptionKey === "RoleDesc_ReportMonth");
+    const map = caps.dataViewMappings[0];
+    assert.deepStrictEqual(map.conditions[0].reportMonth, { max: 1 });
+    assert.ok(map.categorical.values.select.some(x => x.bind && x.bind.to === "reportMonth"));
+    const extras = M.FIELD_GROUPS.find(g => g.id === "extras").roles.map(x => x.role);
+    assert.strictEqual(extras.indexOf("reportMonth"), extras.indexOf("filterInfo") + 1);
+});
+
+test("1.10 the roles scaleMax / scaleVarMax: numeric measures (max 1, values) after reportMonth, in the field guide after it", () => {
+    const caps = JSON.parse(fs.readFileSync(path.join(ROOT, "capabilities.json"), "utf8"));
+    const names = caps.dataRoles.map(x => x.name);
+    assert.strictEqual(names.indexOf("scaleMax"), names.indexOf("reportMonth") + 1);
+    assert.strictEqual(names.indexOf("scaleVarMax"), names.indexOf("reportMonth") + 2);
+    const map = caps.dataViewMappings[0];
+    for (const role of ["scaleMax", "scaleVarMax"]) {
+        const r = caps.dataRoles.find(x => x.name === role);
+        assert.ok(r && r.kind === "Measure" && r.displayNameKey === "Role_" + role[0].toUpperCase() + role.slice(1));
+        assert.deepStrictEqual(r.requiredTypes, [{ numeric: true }, { integer: true }]);
+        assert.deepStrictEqual(map.conditions[0][role], { max: 1 });
+        assert.ok(map.categorical.values.select.some(x => x.bind && x.bind.to === role));
+    }
+    const extras = M.FIELD_GROUPS.find(g => g.id === "extras").roles.map(x => x.role);
+    assert.deepStrictEqual(extras.slice(extras.indexOf("reportMonth")), ["reportMonth", "scaleMax", "scaleVarMax"]);
+});
+
+test("1.10 treeFill, highlightTarget, fixedMin in pane and capabilities; the view preset 11A writes treeFill", () => {
+    const caps = JSON.parse(fs.readFileSync(path.join(ROOT, "capabilities.json"), "utf8"));
+    const m = new M.VisualFormattingSettingsModel();
+    const cc = m.columnsCard;
+    assert.strictEqual(cc.treeFill.value, false);
+    assert.deepStrictEqual(cc.tree.slices.map(s => s.name).slice(-2), ["treeAllLabels", "treeFill"]);
+    assert.strictEqual(String(cc.highlightTarget.value.value), "auto");
+    assert.deepStrictEqual(cc.highlightTarget.items.map(i => i.value), ["auto", "all", "value", "delta", "deltaPct"]);
+    const gen = cc.general.slices.map(s => s.name);
+    assert.strictEqual(gen.indexOf("highlightTarget"), gen.indexOf("highlightStyle") + 1);
+    assert.deepStrictEqual(caps.objects.columns.properties.highlightTarget.type.enumeration.map(e => e.value), ["auto", "all", "value", "delta", "deltaPct"]);
+    assert.deepStrictEqual(caps.objects.columns.properties.treeFill.type, { bool: true });
+    assert.deepStrictEqual(caps.objects.numbers.properties.fixedMin.type, { text: true });
+    const nums = m.numbersCard.slices.map(s => s.name);
+    assert.deepStrictEqual(nums.slice(nums.indexOf("fixedMax")), ["fixedMax", "fixedMin", "fixedVarMax"]);
+    assert.strictEqual(M.VIEW_PRESETS["11A"].cols.treeFill, true);
+    // 1.10 (review) a view preset is no template: no switch list, templateDeviation never sees treeFill
+    assert.strictEqual(M.TEMPLATE_SWITCHES_1_10, undefined);
+    // the mega templates never write treeFill (a tree setting): no template counts it as a deviation
+    for (const t of Object.keys(M.MEGA_PRESETS)) { assert.ok(!("treeFill" in M.templateSwitches(t).cols), t); }
+    for (const k of ["Columns_TreeFill", "Columns_HighlightTarget", "Enum_HlTarget_Auto", "Numbers_FixedMin", "Role_ScaleMax", "Role_ScaleVarMax"]) {
+        assert.ok(typeof res[k] === "string" && res[k] !== "", k);
     }
 });
 
@@ -167,7 +249,7 @@ test("1.4 gallery: five purpose groups in the owner's order (1.7: balance sheet 
     // 1.8 (B07) plus the view presets (ROI tree 11A), which are no pane template
     assert.deepStrictEqual(all.filter(t => !M.VIEW_PRESETS[t]).sort(), M.HUB_TEMPLATES.slice().sort(), "the pane's templates, no more, no less");
     assert.deepStrictEqual(all.filter(t => M.VIEW_PRESETS[t]), ["11A"]);
-    assert.deepStrictEqual(M.VIEW_PRESETS["11A"], { view: "tree", cols: { treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true }, demo: "roi" });
+    assert.deepStrictEqual(M.VIEW_PRESETS["11A"], { view: "tree", cols: { treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true, treeFill: true }, demo: "roi" });
 });
 
 test("1.4 gallery: every group head and every tile title + use line exists in all four languages (no T number in the title)", () => {

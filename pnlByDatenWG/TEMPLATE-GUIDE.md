@@ -1,6 +1,6 @@
 # IBCS-Templates mit „P&L Statement byDatenWG" nachstellen · Kurzanleitung
 
-Stand: **Visual 1.8.5.0** (27.11.2026), dazu die Bestands-Templates T05A/T05B
+Stand: **Visual 1.10.0.0** (28.11.2026), dazu die Bestands-Templates T05A/T05B
 (1.7, in Arbeit). Für die lokale Arbeit in Power BI Desktop —
 alles Nötige, um die offiziellen IBCS-Templates (T01A–T04E, 12A, 12G, 12H)
 nachzubauen, plus Bilanz (T05A) und Cashflow-Brücke (T05B). Referenzbilder liegen in `prototype/refs/`, der interaktive
@@ -96,16 +96,16 @@ Jedes Template ist nur ein Preset: Es setzt alle Schalter
 | **T01A** | Struktur flach, PY·PL·AC + ΔPY/ΔPY%/ΔPL/ΔPL% als Zahlen, Monat \| _YTD, Schwellen-Rot + Fußzeile | Struktur + Periode + AC/PY/PL |
 | **T01B** | wie T01A mit Zwischensummen-Blöcken (Europe/Americas/RoW) | Hierarchie-Ebenen |
 | **T01C** (1.8) | wie T01B, je Block nach ΔPY des _YTD-Blocks absteigend sortiert („ΔPY(↓)"; ohne PY-Rolle nach ΔPL), „Other" bleibt unten, Blöcke in Kategoriereihenfolge | wie T01B |
-| **T01D** (1.8) | wie T01B mit FC als analysiertem Szenario, je Block nach ΔPY% des Monats sortiert („ΔPY%(↓)") | wie T01B + FC |
+| **T01D** (1.8) | wie T01B mit FC als analysiertem Szenario, je Block nach ΔPY% des Monats sortiert („ΔPY%(↓)"); 1.9: Berichtsmonat = letzter AC&FC-Monat; reicht die Prognose bis Dezember, steht dort Dezember, für den November des Blatts festen Monat oder Rolle nehmen (siehe unten) | wie T01B + FC (Measure liefert AC&FC) |
 | **T02A** | PL·AC + ΔPL-Balken + ΔPL%-Pins, zwei Blöcke | AC/PL |
 | **T02B/C/D** | wie T02A, sortiert nach AC↓, ΔPL↓ bzw. (1.8) ΔPL%↓ („(↓)" im Kopf, bei D am Pin-Kopf); Blöcke seit 1.8 in Kategoriereihenfolge; 1.8.4: auf einer flachen Liste (Kunden, Biere ohne Hierarchie) dichte Zeilen ohne Leerzeilen, Leerzeile nur vor Gesamt | — |
-| **T02E/F** | FC statt AC (schraffierte Balken), Referenz PY bzw. PL (graue bzw. Doppellinien-Achse) | FC + PY bzw. PL |
+| **T02E/F** | FC statt AC (schraffierte Balken), Referenz PY bzw. PL (graue bzw. Doppellinien-Achse); 1.9: Berichtsmonat = letzter AC&FC-Monat; reicht die Prognose bis Dezember, steht dort Dezember, für den November des Blatts festen Monat oder Rolle nehmen (siehe unten) | FC (Measure liefert AC&FC) + PY bzw. PL |
 | **T03A/B** | GuV-Statement: +/−/=-Zeilen, PY·PL·AC(bzw. FC) + Δ-Zahlenspalten, Margen-Zeile in pp | Kontendimension mit RowType |
 | **T04A–E** | Statement mit **integriertem Δ-Wasserfall** (kaskadierende Balken, =-Anker) + Δ%-Pins; A/B = vs. PL, C = vs. PY, D/E = FC | wie T03 |
 | **12A** | PY- und AC-**Wert-Kaskaden** als eigene Spalten + ΔPY-Balken/Pins (Headline bleibt aus; nur 12G und 12H schalten sie ein) | wie T03 |
 | **12G** | FY-Block: YTD voll + Restjahr **schraffiert im selben Balken**, Δ aufs Jahr | FC (+ FY-Werte) |
 | **12H** | Plan-Kaskade umrandet, Varianzbalken **rot/grün umrandet** | PL als Minuend |
-| **11A** (1.8, Baum) | **ROI-Baum (DuPont):** Werttreiberbaum ROI = Umsatzrendite × Kapitalumschlag, je Karte Säulen über die Jahre (AC voll, PL umrandet), ohne Statusfarbe. Galerie-Kachel unter Report-Ansichten, setzt die Ansicht Baum. Kapitalumschlag als Faktor (1,3) über RowType `KPI factor` | Return, Net sales, Invested capital (`Account stock`), KPI-Formeln; Periode = Jahr (`2021`), PL nur für Planjahre |
+| **11A** (1.8, Baum) | **ROI-Baum (DuPont):** Werttreiberbaum ROI = Umsatzrendite × Kapitalumschlag, je Karte Säulen über die Jahre (AC voll, PL umrandet), ohne Statusfarbe. Galerie-Kachel unter Report-Ansichten, setzt die Ansicht Baum. Kapitalumschlag als Faktor (1,3) über RowType `KPI factor`. 1.10: die Vorlage schaltet `treeFill` an (Karten füllen die Kachel), Ellipse über `highlight = ROI@2026` (Rezept unten) | Return, Net sales, Invested capital (`Account stock`), KPI-Formeln; Periode = Jahr (`2021`), PL nur für Planjahre |
 | **T05A** (1.7) | **Bilanz zum Stichtag:** PY (Vorjahresstichtag) · AC · ΔPY · ΔPY%, ein Block mit dem Stichtag-Monat als Titel; Aktiva- und Passiva-Block als „="-Summen mit **Doppelstrich**. PL bei Bedarf per `showPL` / `dPlAbs` dazu. Setzt `statement.stockMode = allStock`, wenn die Daten keine Token tragen (sonst `auto`) | Monatsstände, Periode, AC/PY (PL optional) |
 | **T05B** (1.7) | **Cashflow-Brücke:** Anfangsbestand → operativ · investiv · finanziell → Endbestand als **PY- und AC-Wert-Kaskaden** (Bestände ankern auf der Nulllinie, Flüsse floaten), ΔPY · ΔPY%, Monat \| _YTD; FY-Ausblick über `blockKind = fy` (ohne FY-Measures: FC-Endstand). Setzt `statement.stockMode = auto` | Token `opening` / `stock`, Periode, AC/PY (FC für FY) |
 
@@ -114,6 +114,128 @@ FC schraffiert · PL umrandet), Referenz bestimmt die Achse
 (PY = grau · PL = Doppellinie). Minuend AC/FC/PL: Karte Spalten →
 **Analysiertes Szenario**; für Leser optional als Toolbar-Buttons
 (Karte Toolbar → **Szenario-Gruppe**, Standard aus).
+
+### Berichtsmonat (1.9) · T01D, T02E, T02F und die übrigen FC-Templates
+
+Die Blätter T01D, T02E und T02F zeigen „November FC“, obwohl das Ist nur bis August
+reicht. Bis 1.8 nahm das Visual für Monatsblock, _YTD-Fenster und die Marke „_Nov“
+immer den letzten Monat mit AC-Daten, der FC-Monatsblock stand dann auf August. Seit
+1.9 gibt es dafür **Spalten & Mega-Table → Tabelle → Berichtsmonat**:
+
+| Einstellung | Monat |
+|---|---|
+| Letzter Monat mit AC-Daten (Standard) | wie bisher; ohne AC-Daten der letzte Monat der Periode |
+| Letzter Monat des analysierten Szenarios | bei FC der letzte Monat mit AC- oder FC-Daten, bei PL der letzte PL-Monat; die klassische Tabelle analysiert AC |
+| Letzter Monat der Periode | der letzte Monat der gebundenen Periode; gedacht für eine per Slicer gekürzte Periode. Auf einer vollen Achse mit AC als analysiertem Szenario stehen nach dem letzten Ist sonst leere AC-Werte gegen volle Vergleichswerte |
+| Fester Monat | Textfeld **Fester Berichtsmonat**: `2026-11`, `Nov`, `November` oder `11`; bei zwei Jahren auf der Achse der spätere |
+
+- **Templates:** T01D, T02E, T02F, T03B, T04D und T04E setzen beim Anwenden „Letzter
+  Monat des analysierten Szenarios“, alle anderen Templates „Letzter Monat mit
+  AC-Daten“. **Dezember-Falle:** dieser Modus nimmt den letzten Monat mit AC- oder
+  FC-Daten. Reicht die Prognose bis Dezember (der übliche Fall), zeigt ein frisch
+  angewendetes FC-Template Dezember. Für den Berichtsmonat des Blatts (November)
+  dann „Fester Monat“ oder die Rolle Berichtsmonat nehmen. Ein Bericht, in dem eines davon schon vor 1.9 angewendet wurde, bleibt
+  beim Standard; Template erneut anwenden oder die Einstellung selbst setzen.
+- **Was wandert:** nur der Monat. Der Monatsblock zeigt die Werte jedes Szenarios in
+  diesem Monat, der _YTD-Block die Summe Januar bis Berichtsmonat (PY, PL und FC
+  werden gekürzt), dazu die Kopfmarke „_Nov“ und der Stichtag der Bestände. Weicht der
+  Berichtsmonat vom Standard ab, lesen auch Balken, Wasserfall, Baum und die
+  Margen-Zeilen (KPI) dasselbe Fenster, zum Beispiel die Marge Januar bis Juni.
+  Über den Berichtsmonat hinaus lesen nur der FY-Block (Jahreswerte), die
+  Kachel-Kombigrafik des Baums (ganze Achse) und die Auto-Skalierung k/m/b, die sich nach
+  den Gesamtsummen richtet; unter dem Standard zeigen Margen-Zeilen wie bisher den
+  Wert über alle Monate.
+- **AC bleibt Pflicht:** Die Rolle AC muss gebunden sein. Für eine reine Plan- oder
+  Forecast-Tabelle genügt ein leeres AC-Measure, dann entscheidet FC bzw. PL.
+- **FC-Measure liefert AC&FC:** Das Visual setzt Ist und Forecast nicht selbst
+  zusammen. Das FC-Measure muss in den Ist-Monaten das Ist liefern und danach den
+  Forecast, dann ist FC _November = Ist Januar bis August + Forecast September bis
+  November wie im Blatt. Ein reines Forecast-Measure ohne Ist-Monate ergibt im
+  _YTD-Block nur die Forecast-Summe.
+  ```DAX
+  FC (AC&FC) =
+  VAR LetzterIstTag =
+      CALCULATE ( MAX ( 'Fakten'[Datum] ), REMOVEFILTERS (), NOT ISBLANK ( 'Fakten'[Ist] ) )
+  RETURN
+      SUMX (
+          VALUES ( 'Kalender'[Monatsschlüssel] ),   -- mit Jahr, z. B. "2026-11"
+          IF ( CALCULATE ( MIN ( 'Kalender'[Datum] ) ) <= LetzterIstTag, [AC], [FC Prognose] )
+      )
+  ```
+  `SUMX` über den Monatsschlüssel (mit Jahr, sonst fallen gleiche Monate zweier Jahre
+  zusammen) hält das Measure auch in Summen über mehrere Monate richtig; `MIN` nimmt den
+  ersten Tag des Monats, ein Monat mit Ist bis zum 15. zählt also noch als Ist-Monat.
+- **Titeltexte:** Die Autotexte (Blockköpfe, „_Nov“, Periodenzeile ohne eigenen Text)
+  folgen dem Berichtsmonat, auch per Rolle. Ein fester Titeltext wie „November 2026 FC“
+  in Titelblock → Periodenzeile wandert nicht mit; bei einem Monats-Slicer die
+  Periodenzeile leer lassen oder per Measure füllen.
+- **Hinweis unter der Tabelle:** Findet das Visual den festen Monat nicht auf der
+  Periodenachse (oder das Feld ist leer), zeigt es den Standard-Berichtsmonat und
+  nennt das in den Fußnoten.
+- **Vorkonfigurieren (PBIR, dwg):** `template` und `templateApplied` immer zusammen
+  schreiben und bei den FC-Templates `reportMonth: 'minuend'` dazu. Ohne
+  `templateApplied` wendet das Visual das Template beim ersten Rendern an und
+  überschreibt die geschriebenen Schalter, auch `reportMonth`.
+
+**Getrennter Slicer für den Berichtsmonat.** Ein Slicer direkt auf der Periode
+kürzt die Achse: FY-Blöcke und 12G verlieren dann die Monate nach der Auswahl. Besser
+eine eigene, nicht verbundene Monatstabelle als Slicer und ein Measure in der Rolle
+**Berichtsmonat** (Feldliste unter Filter-Info). Die Rolle gewinnt vor der Einstellung,
+die Periodenachse behält alle Monate, Lesezeichen merken sich den Slicer.
+
+```DAX
+Berichtsmonat Auswahl =
+    DATATABLE ( "Monat", STRING, { { "2026-01" }, { "2026-02" }, { "2026-03" }, { "2026-04" },
+        { "2026-05" }, { "2026-06" }, { "2026-07" }, { "2026-08" }, { "2026-09" },
+        { "2026-10" }, { "2026-11" }, { "2026-12" } } )
+
+Berichtsmonat =
+    IF (
+        NOT ISEMPTY ( 'Fakten' ),
+        SELECTEDVALUE ( 'Berichtsmonat Auswahl'[Monat] )
+    )
+```
+
+- Die Tabelle `Berichtsmonat Auswahl` hat **keine Beziehung** zum Modell; Slicer auf
+  `'Berichtsmonat Auswahl'[Monat]` (Einfachauswahl). Statt `DATATABLE` geht jede
+  berechnete Tabelle mit denselben Schlüsseln wie die Periode, z. B. `2026-11`.
+  Monatsnamen (`Nov`) und Nummern (`11`, `202611`) versteht das Visual auch; ein
+  Datum als Text oder Zahl liefern (`FORMAT ( …, "yyyy-MM" )`), die Rolle nimmt keine Datums-Measures an.
+- Der Wächter `NOT ISEMPTY ( 'Fakten' )` ist Pflicht: Ein Measure, das für jede
+  Kombination aus Konto und Periode einen Wert liefert, holt sonst Geisterzeilen und
+  Perioden ohne Daten in die Tabelle (dieselbe Regel wie bei Filter-Info).
+- Mehrfachauswahl oder kein Slicer: das Measure ist leer, dann gilt die Einstellung
+  Berichtsmonat.
+
+### ROI-Baum 11A wie im Blatt (1.10)
+
+Das Blatt 11A füllt die Seite mit sechs Karten, beschriftet jede Säule mit Wert und Jahr,
+setzt „AC“ unter das erste Ist-Jahr und „PL“ unter das erste Planjahr (mit Trennlinie) und
+umkreist die Zahl der Botschaft (19,2 bei 2026 PL in der ROI-Karte). Rezept:
+
+1. Galerie → Report-Ansichten → **ROI-Baum (DuPont)** (Blatt 11A) anklicken. Die Vorlage schreibt die Ansicht
+   Baum, `treeCard = months`, `treeStatus = false`, `treeLevel = 0`, `treeAllLabels = true` und seit
+   1.10 **`treeFill = true`** (Spalten & Mega-Table → Werttreiberbaum → **Karten füllen die Kachel**).
+   Die Karten wachsen dann in Breite und Höhe bis zum Kachelrand, Werte und Jahre bleiben mindestens
+   10 px groß, wo das passt. In schmalen Kacheln (bei der 11A-Demo unter etwa 900 px Breite) fällt die Untergrenze weg,
+   damit kein Jahr gekürzt und keine Zahl verdeckt wird; dort bleiben die Karten kompakt. Ein Bericht, in dem 11A vor 1.10 angewendet wurde, bleibt kompakt, bis die Vorlage
+   neu angeklickt oder der Schalter gesetzt wird.
+2. **Zeilen hervorheben** (Gruppe Tabelle) = `ROI@2026`, **Art der Hervorhebung** = Ellipse. Die
+   Adresse `Zeile@Periode` meint den gedruckten Säulenwert dieser Periode. Die Adresse trifft nur eine
+   gedruckte Zahl: ohne FC (wie im Blatt) ist das die PL-Zahl, `ROI@2026` und `ROI@2026@PL` treffen sie;
+   steht eine FC-Säule vor der PL-Kontur, druckt die Karte nur die FC-Zahl, dann `ROI@2026` oder
+   `ROI@2026@FC` schreiben (`@PL` trifft nichts und wird übersprungen). Ein Zeilenname geht immer vor (heißt eine Zeile wirklich
+   „ROI@2026“, ist sie gemeint), eine Adresse, die nichts trifft, wird übersprungen.
+3. Botschaft als eigener Text im Titelblock (`titleBlock.message`), Einheit im Kartenkopf.
+
+PBIR: `columns` = `{ treeCard: 'months', treeStatus: false, treeLevel: 0, treeAllLabels: true,
+treeFill: true, highlight: 'ROI@2026', highlightStyle: 'ellipse' }` plus `state.uiState` mit
+`"view":"tree"`. Ohne `highlightTarget` gilt `auto`; für eine Zeile statt einer Adresse umkreist
+`value` den letzten Wert der Karte, `delta` das letzte Δ, `deltaPct` das Δ % im Kartenkopf (nur mit
+Status-Indikator).
+
+Seit 1.10 steht die Zahl einer Säule mit PL-Kontur dahinter (FC-Säule im Planjahr) immer über der
+höheren von Säule und Kontur, und der Tag unter dem ersten Jahr heißt „AC“ (bis 1.9 „AC&FC“).
 
 ## 4 · Die wichtigsten Einstellungen (1.1 bis 1.5.1)
 
@@ -165,15 +287,20 @@ FC schraffiert · PL umrandet), Referenz bestimmt die Achse
 ### 5.1 · Notation und Regeln, die wir bewusst anders machen
 
 1. **T02F:** Das Original kappt Pins schon bei 1,35× Sprung; unsere
-   Tukey-Automatik (Q3+4×IQR) kappt dort nicht. Jede Regel, die das träfe,
-   würde in T02A fälschlich kappen.
+   Tukey-Regel (Q3 + Faktor × IQR, Standard 4) kappt dort nicht. Seit 1.8.4 ist der
+   Faktor einstellbar (`columns.capFactor`, 1 bis 20, kleiner = mehr Pfeile) und die
+   Pin-Kappung abschaltbar (`columns.capPins`); eine feste, manuelle Kappungsgrenze
+   gibt es nicht. Eine Regel, die genau den Sprung des Blatts träfe, würde in T02A
+   fälschlich kappen.
 2. **12A, 12G:** Die Blätter staffeln die Pfeilspitzen gekappter Werte nach
    Überlauf (12A +983 drei, 12G +1 633 zwei, +685 eine Spitze); die Regel ist
    nicht dokumentiert, 12A im Abgleich nicht am Bild geprüft. Bei uns immer eine
    Spitze, der Wert steht als Zahl daneben.
 3. **11A (ROI-Baum):** Das Blatt beschriftet jede Säule mit dem Jahr (bis auf
    2022 und 2023, siehe 5.2). Die Karten des Werttreiberbaums beschriften
-   bewusst nur die erste und letzte Periode.
+   ohne `treeAllLabels` bewusst nur die erste und letzte Periode; die Vorlage
+   11A schaltet alle Perioden an (1.8). Das Blatt hat eine größere Wurzelkarte,
+   `treeFill` (1.10) vergrößert alle Karten gleich.
 
 ### 5.1a · Sortierung (1.8)
 
@@ -227,6 +354,10 @@ Präsentation „IBCS-Templates Befunde in den Originalblättern 2026-11".
   in der **Tabellen-Ansicht**.
 - **ΔPL-Spalten leer:** PL-Rolle nicht gebunden (Pane blendet die Schalter
   dann aus). FC-Minuend braucht die FC-Rolle.
+- **FC-Template zeigt August statt November (1.9):** Template vor 1.9 angewendet,
+  der Berichtsmonat steht auf dem Standard. Template neu anwenden oder Tabelle →
+  Berichtsmonat auf „Letzter Monat des analysierten Szenarios“ stellen. Endet auch das
+  FC-Measure im August, liefert es kein AC&FC (siehe Berichtsmonat in Abschnitt 3).
 - **Schwellen färben nicht:** Schwellen gelten in **Anzeige-Einheiten**
   (nach k/m-Skalierung). Die Standardwerte rechnet das Visual seit 1.5.1 bei
   Mio./Mrd. um; ein selbst gesetztes −20 heißt bei Mio. −20 Mio.

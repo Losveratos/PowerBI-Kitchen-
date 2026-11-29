@@ -45,12 +45,14 @@ import {
     MegaBlock, MegaDelta, MegaRef, MegaRow, MegaScen, MegaToggles, MegaLayout, MegaPaintOpts, MegaPainted,
 } from "./megatable";
 import { cascade, CascadeNode } from "./waterfall";
+import { reportMonthMode, ReportMonthMode, lastMonthWith, reportMonthToken, resolveMonthIndex, reportMonthPick,
+    reportMonthIndex, ReportMonthScen } from "./reportmonth";
 import { buildDemoRows } from "./demo";
 import { buildStockDemoRows } from "./demo-stock";
 import { buildRoiDemoRows } from "./demo-roi";
 import { templateSwitches, HUB_TEMPLATES, TOUR_CARDS, MiniSpec, miniObjects, templateNeedsFc, templateDemo, templateStockMode,
     HUB_GALLERY, GalleryTile, FIELD_GROUPS, START_FIELD_STEPS, startFieldTicks, FONT_PRESETS, docsUrl, TEMPLATE_SWITCHES_1_8,
-    VIEW_PRESETS } from "./hub";
+    TEMPLATE_SWITCHES_1_9, VIEW_PRESETS } from "./hub";
 
 const FONT = "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif";
 const NBSP_GROUP = " "; // narrow space, IBCS number grouping
@@ -238,6 +240,8 @@ const TREE_COMPACT_STAGE = 3;
 const TREE_BUS_FRAC = 0.62;
 /** Fixed distance between the tree hint line and the first card row. */
 const TREE_HEAD_GAP = 10;
+/** 1.10 columns.treeFill: smallest font of the values and periods on the cards (px) */
+const TREE_FILL_MIN_PX = 10;
 /**
  * Safety budget for the expanded graph — there is no depth limit any more
  * (readers open and close subtrees themselves), but a pathological model with
@@ -575,6 +579,41 @@ interface TreeSeries {
      * only its plan / forecast reference, the one before carries an actual. -1 = none
      */
     planStart?: number;
+    /**
+     * 1.10 every period labelled: the separator line before the first period that is not an actual
+     * (the plan-only tail as in 1.8.3, else the first forecast period). -1 / absent = none
+     */
+    sep?: number;
+}
+
+/**
+ * 1.10 (K3) one value axis as drawn, for the empty <g data-icd="scale"> mark (same names and meaning as
+ * ChartKitchen 1.60, dwg notation 2.5a). Geometry in CSS px along the axis, `px` per data unit (before
+ * k / m / b scaling); min / max follow from it: min = −zero / px, max = (len − zero) / px
+ */
+interface ScaleMark {
+    axis: "base" | "var";
+    dir: "h" | "v";
+    len: number;
+    zero: number;
+    px: number;
+    fixed: boolean;
+    path: "combined" | "separate" | "reduced";
+    cell: number | null;
+    zoom: number | null;
+    kind: "bar" | "cascade" | "waterfall";
+    panel: "main" | "ref" | "delta" | "bridge";
+    cap: boolean;
+}
+
+/** 1.10 a number on a tree card the ellipse (columns.highlight, highlightStyle ellipse) can ring */
+interface TreeHlCand {
+    el: SVGTextElement;
+    kind: "value" | "delta" | "deltaPct";
+    /** period index of a column label (months / years), absent for the bridge, the head and compact cards */
+    i?: number;
+    /** scenario the printed number belongs to: ac / fc (the front column) or the plan-only reference */
+    scen?: string;
 }
 
 interface ColSpec {
@@ -810,9 +849,24 @@ export class Visual implements IVisual {
     private tbOpen: boolean | null = null;
     /** pager refresh of the tile-view neighbour columns (rebuilt every render) */
     private pagerSync: (() => void)[] = [];
-    /** memoized "last month with AC data" over the whole model (see mtdIndex) */
+    /** memoized report month (see mtdIndex): per model version and per render (1.9: it follows settings + role) */
     private mtdCache = -2;
     private mtdCacheVer = -1;
+    private mtdCacheSeq = -1;
+    /** 1.9 the report month differs from the default index (the ac rule): every view reads the window */
+    private rmShift = false;
+    /** 1.9 render counter: the report month is decided once per render */
+    private renderSeq = 0;
+    /** 1.9 last month with AC / FC / PL data, per model version (see reportmonth.lastMonthWith) */
+    private rmLast: Record<ReportMonthScen, number> | null = null;
+    private rmLastVer = -1;
+    /** 1.9 value of the bound reportMonth role (first non-empty), null = unbound or empty */
+    private rmRole: string | null = null;
+    /**
+     * 1.10 (K1) the largest finite value of the bound roles scaleMax / scaleVarMax (data units);
+     * null = unbound, empty or not above 0. Like reportMonth no model data (not in the fingerprint)
+     */
+    private roleScale: { max: number | null; varMax: number | null } = { max: null, varMax: null };
     /** 1.7 memoized "the model carries stocks" (see stockModel) */
     private stockMemo = false;
     private stockVer = -1;
@@ -864,6 +918,8 @@ export class Visual implements IVisual {
     private megaVs: {
         L: MegaLayout; opts: MegaPaintOpts; body: SVGSVGElement;
         from: number; to: number; bind: (hits: MegaPainted["hits"]) => void;
+        /** 1.10 (K3) the scale marks of the table, written again into every repainted body */
+        marks: ScaleMark[];
     } | null = null;
     /** template applied in this session — a lost echo must not re-apply it in a loop */
     private megaSessionTpl: string | null = null;
@@ -941,6 +997,25 @@ export class Visual implements IVisual {
     private bodyK = 1;
     /** 1.7 layout.maximize: the factor on the card / bar size of the tree, and the extra flow height of the Sankey */
     private treeK = 1;
+    /**
+     * 1.10 columns.treeFill: width and height factors of the cards (and the gaps between them) that
+     * make the tree fill the tile; the type grows with the smaller one (at most ×1.6). 1 / 1 otherwise
+     */
+    private treeFx = 1;
+    private treeFy = 1;
+    /** 1.10 columns.treeFill: smallest font of the values and periods on the cards (px), 0 = no floor */
+    private treeLblMin = 0;
+    /**
+     * 1.10 (review) the floor does not fit: a label of the filled tree would be shortened, run out of
+     * its card or cover its neighbour (treeFloorMiss, set while drawing); the render then draws the
+     * tree once more without the floor (treeFloorOff), the cards keep their growth
+     */
+    private treeFloorMiss = false;
+    private treeFloorOff = false;
+    /** 1.10 the ringable numbers of the card being drawn (null outside treeCardG) */
+    private treeHlC: TreeHlCand[] | null = null;
+    /** 1.10 memo of hlParsed (text of columns.highlight + model version) */
+    private hlParseMemo: { key: string; val: { rows: Set<string>; addr: { row: string; period: string; scen: string | null }[] } } | null = null;
     private skExtraH = 0;
     /**
      * 1.7 per render, mode "hide": what the count means — rows taken out (table,
@@ -1029,10 +1104,15 @@ export class Visual implements IVisual {
             this.applyPalette();
             if (!dataView) {
                 this.resetSegments();
+                // 1.9 no data view, no role value: a later view must not inherit the old month
+                this.rmRole = null;
+                this.roleScale = { max: null, varMax: null };
                 this.showStart(undefined, null); this.events.renderingFinished(options); return;
             }
             this.trackSegments(dataView, options.operationKind);
             this.filterInfo = this.readFilterInfo(dataView);
+            this.rmRole = this.readReportMonthRole(dataView);
+            this.roleScale = { max: this.readScaleRole(dataView, "scaleMax"), varMax: this.readScaleRole(dataView, "scaleVarMax") };
 
             // parse + build only when the data actually changed — toolbar clicks
             // and resizes reuse the model (rerender() never enters this path)
@@ -1123,6 +1203,12 @@ export class Visual implements IVisual {
                 : `${this.monthLabel(a[0])}–${this.monthLabel(a[a.length - 1])}`;
             this.statusWarnings.push(this.tr("UI_AcUnposted", span, a.length));
         }
+        // 1.9 a fixed report month or a role value that names no month of the period: the
+        // table falls back to the last AC month and says so (readers too: it explains the month shown)
+        const rm = this.rmFixed();
+        if (rm.miss) {
+            this.statusWarnings.push(rm.token == null ? this.tr("UI_RmEmpty") : this.tr("UI_RmMiss", rm.token));
+        }
     }
 
     private loadingText(): string {
@@ -1151,6 +1237,12 @@ export class Visual implements IVisual {
                 + "#" + String(v[0] ?? "") + "#" + String(v[v.length - 1] ?? ""));
         }
         for (const m of cat.values ?? []) {
+            // 1.9 the report-month and filter-info measures are no model data: a slicer that
+            // picks another month (a number like 202606 included) must not rebuild the model
+            // and drop the selection — the report month is decided afresh in every render
+            const rl = m.source.roles;
+            // 1.10 the scale roles (K1) follow the slicers the same way: a new maximum redraws, never rebuilds
+            if (rl && (rl["reportMonth"] || rl["filterInfo"] || rl["scaleMax"] || rl["scaleVarMax"])) { continue; }
             const v = m.values;
             let sum = 0; let cnt = 0;
             for (let i = 0; i < v.length; i++) {
@@ -2364,6 +2456,10 @@ export class Visual implements IVisual {
         return this.settings?.layoutCard?.maximize?.value === true && !this.miniSpec;
     }
     /** side gutter of head, notes, footer, tree and Sankey: 14 px, maximized 4 px */
+    /** 1.10 columns.treeFill: the tree (not its tile view) fills the tile */
+    private treeFillOn(): boolean {
+        return this.settings?.columnsCard?.treeFill?.value === true && this.ui?.treeZoom == null;
+    }
     private gut(): number {
         return this.maxi() ? 4 : 14;
     }
@@ -2427,25 +2523,88 @@ export class Visual implements IVisual {
         // the same window as the whole it is drawn in (hlFull has the same months)
         const model = this.hlFull ?? this.model!;
         const n = model.months.length;
-        if (n === 0) { return -1; }
-        if (this.mtdCacheVer === this.modelVer && this.mtdCache >= -1) { return this.mtdCache; }
-        let idx = -1;
-        for (const node of model.byId.values()) {
-            const arr = node.series.ac;
-            if (!arr) { continue; }
-            for (let i = n - 1; i > idx; i--) {
-                if (arr[i] != null) { idx = i; break; }
-            }
-            if (idx === n - 1) { break; }
+        if (n === 0) { this.rmShift = false; return -1; }
+        // 1.9 the report month follows the settings, the role value and the analysed
+        // scenario as well: decided once per render (and per model version)
+        if (this.mtdCacheVer === this.modelVer && this.mtdCacheSeq === this.renderSeq && this.mtdCache >= -1) { return this.mtdCache; }
+        if (this.rmLast == null || this.rmLastVer !== this.modelVer) {
+            this.rmLast = { ac: lastMonthWith(model, "ac"), fc: lastMonthWith(model, "fc"), pl: lastMonthWith(model, "pl") };
+            this.rmLastVer = this.modelVer;
         }
-        this.mtdCache = idx < 0 ? n - 1 : idx;
+        const mode = this.rmMode();
+        // the classic views analyse AC; the mega table its minuend (pane + reader's scenario view)
+        const min = mode === "minuend" && this.megaInView() ? this.megaToggles().min : "AC";
+        const fx = this.rmFixed(model.months);
+        this.mtdCache = reportMonthIndex({
+            n, mode, minuend: min === "FC" ? "fc" : min === "PL" ? "pl" : "ac", last: this.rmLast,
+            fixed: fx.source == null ? null : fx.idx,
+        });
+        // 1.9 the default index (the ac rule, as up to 1.8): only a month that differs from it
+        // switches the views that read whole-period values (bars, waterfall YTD, tree, KPI rows)
+        // to the window — the default renders exactly as before
+        this.rmShift = this.mtdCache !== reportMonthIndex({ n, mode: "ac", minuend: "ac", last: this.rmLast, fixed: null });
         this.mtdCacheVer = this.modelVer;
+        this.mtdCacheSeq = this.renderSeq;
         return this.mtdCache;
     }
 
+    /** 1.9 columns.reportMonth (ac · minuend · period · fixed) */
+    private rmMode(): ReportMonthMode {
+        return reportMonthMode(this.settings?.columnsCard.reportMonth.value?.value);
+    }
+
+    /**
+     * 1.9 the report month left its default index: the views that read whole-period
+     * values (bars, waterfall YTD, tree cards and tiles, KPI rows) read the YTD window
+     * instead, so AC, reference and Δ talk about the same months. False under the
+     * default — those views render exactly as up to 1.8.
+     */
+    private rmShifted(): boolean {
+        this.mtdIndex();
+        return this.rmShift;
+    }
+
+    /** 1.9 the AC of the tree (cards, mini bridge, tile grid): the YTD window when the report month is shifted */
+    private treeAc(node: PnlNode): number | null {
+        return this.rmShifted() ? this.ytdDisplay(node, "ac") : displayValue(node, "ac");
+    }
+
+    /** 1.9 a KPI row over the YTD window (raw, calculation-signed), or undefined when the engine value applies */
+    private kpiWin(node: PnlNode, sc: Scenario, model: PnlModel = this.model!): number | null | undefined {
+        if (node.row.rowType !== "kpi" || this.stockWin(node) || sc === "fcfy" || sc === "plfy") { return undefined; }
+        if (!this.rmShifted() || this.ytdFull()) { return undefined; }
+        return windowValue(model, node, sc, 0, this.mtdIndex(), true);
+    }
+
+    /**
+     * 1.9 the month named by the role reportMonth (wins when it carries a value) or, in
+     * mode fixed, by columns.reportMonthFixed: its index on the period axis (-1 = none),
+     * `miss` when it names no month (or the fixed text is empty) — the table then reads
+     * the last AC month and the warnings say so. Without a period axis nothing applies.
+     */
+    private rmFixed(months: string[] = this.model?.months ?? []): { source: "role" | "fixed" | null; token: string | null; idx: number; miss: boolean } {
+        const pick = reportMonthPick(this.rmMode(), this.settings?.columnsCard.reportMonthFixed.value, this.rmRole);
+        if (pick.source == null || months.length === 0) { return { source: null, token: null, idx: -1, miss: false }; }
+        const idx = pick.token == null ? -1
+            : resolveMonthIndex(months, pick.token, k => [this.monthLabel(k), this.megaMonthName(k)]);
+        return { source: pick.source, token: pick.token, idx, miss: idx < 0 };
+    }
+
+    /** 1.9 first non-empty value of the bound reportMonth measure (text or number; a Date is read too) */
+    private readReportMonthRole(dataView: DataView): string | null {
+        const col = (dataView.categorical?.values ?? []).find(v => v.source.roles && v.source.roles["reportMonth"]);
+        if (!col) { return null; }
+        for (const v of col.values) {
+            const t = reportMonthToken(v);
+            if (t != null) { return t; }
+        }
+        return null;
+    }
+
     /** block-aware displayed value: MTD reads the last month *with* AC data */
-    private blockDisplay(node: PnlNode, block: "mtd" | "ytd" | "fy", scen: Scenario): number | null {
-        if (block === "ytd") { return this.ytdDisplay(node, scen); }
+    private blockDisplay(node: PnlNode, block: "mtd" | "ytd" | "fy", scen: Scenario, model: PnlModel = this.model!): number | null {
+        // 1.9 `model`: the model the node belongs to (a column category's own model for its KPI rows)
+        if (block === "ytd") { return this.ytdDisplay(node, scen, model); }
         if (block !== "mtd") { return displayValue(node, scen); }
         const li = this.mtdIndex();
         const v = li >= 0 ? (node.series[scen]?.[li] ?? null) : null;
@@ -2472,7 +2631,8 @@ export class Visual implements IVisual {
      * without stocks keeps the whole bound period, exactly as before.
      */
     private viewDisplay(node: PnlNode, block: "mtd" | "ytd" | "fy", scen: Scenario): number | null {
-        if (block !== "fy" && this.stockModel()) { return this.blockDisplay(node, block, scen); }
+        // 1.9 a shifted report month: the window as well (AC and reference over the same months as Δ)
+        if (block !== "fy" && (this.stockModel() || this.rmShifted())) { return this.blockDisplay(node, block, scen); }
         return displayValue(node, scen);
     }
 
@@ -2512,6 +2672,9 @@ export class Visual implements IVisual {
      * intensive figures, not month sums.
      */
     private ytdDisplay(node: PnlNode, sc: Scenario, model: PnlModel = this.model!): number | null {
+        // 1.9 a KPI row over the window of a shifted report month (a margin of Jan..Jun)
+        const kw = this.kpiWin(node, sc, model);
+        if (kw !== undefined) { return kw == null ? null : (node.row.displayInvert ? -kw : kw); }
         // 1.7 a stock always reads its window (the same Stichtag for every scenario)
         if ((!this.stockWin(node) && (this.ytdFull() || node.row.rowType === "kpi"))
             || sc === "fcfy" || sc === "plfy") { return displayValue(node, sc); }
@@ -2521,11 +2684,15 @@ export class Visual implements IVisual {
     }
 
     /** Δ = AC − reference over the period-matched YTD window (raw, no invert) */
-    private ytdVariance(node: PnlNode, ref: Scenario): Variance {
+    private ytdVariance(node: PnlNode, ref: Scenario, model: PnlModel = this.model!): Variance {
         // 1.7 stocks: Δ of the stands at the same Stichtag (the last actuals month)
         if (this.stockWin(node)) {
             return varianceOf(this.ytdRawSum(node, "ac"), this.ytdRawSum(node, ref), node.row.varianceInvert);
         }
+        // 1.9 a KPI row over the window of a shifted report month (Δ in pp of the window margins)
+        // (`model`: the node's own model — a column category resolves its operands in its category)
+        const ka = this.kpiWin(node, "ac", model);
+        if (ka !== undefined) { return varianceOf(ka, this.kpiWin(node, ref, model) ?? null, node.row.varianceInvert); }
         if (this.ytdFull() || node.row.rowType === "kpi") { return variance(node, ref, "ac"); }
         const a = this.ytdRawSum(node, "ac");
         const r = this.ytdRawSum(node, ref);
@@ -4327,6 +4494,8 @@ export class Visual implements IVisual {
         const ui = this.ui!;
         const k: (string | number | boolean)[] = [this.modelVer, this.view(), ui.preset, ui.ref,
             ui.blocks.mtd, ui.blocks.ytd, ui.blocks.fy];
+        // 1.9 the month and YTD Δ read the report month, which no longer follows the model alone
+        k.push(this.mtdIndex());
         // 1.2: the own selection and the column categories change the Δ columns too
         if (ui.preset === "custom") { k.push(JSON.stringify(ui.vals)); }
         if (this.catInView()) { k.push("cat"); }
@@ -4346,8 +4515,10 @@ export class Visual implements IVisual {
         const deltaCombos = this.deltaCombos();
         for (const node of model.byId.values()) {
             if (node.row.rowType === "kpi") { continue; }
+            // 1.9 a shifted report month scales the bars by the window they draw
+            const shifted = this.rmShifted();
             for (const s of ["ac", "py", "pl", "fc", "fcfy", "plfy"] as Scenario[]) {
-                const v = node.computed[s];
+                const v = shifted && s !== "fcfy" && s !== "plfy" ? this.ytdRawSum(node, s) : node.computed[s];
                 if (v != null) { maxAbsVal = Math.max(maxAbsVal, Math.abs(v)); }
             }
             for (const dc of deltaCombos) {
@@ -4395,6 +4566,8 @@ export class Visual implements IVisual {
     }
 
     private renderView(): void {
+        // 1.9 every render decides the report month afresh (settings, role, scenario view)
+        this.renderSeq++;
         if (!this.model || !this.ui) { return; }
         // 1.7 cross-highlight: the Sankey reads the marked part in the whole, every other view the filter model
         if (!this.hlSelect()) { this.renderEmpty(); return; }
@@ -4432,6 +4605,9 @@ export class Visual implements IVisual {
         this.excPlanCache = undefined;
         // 1.7 maximize: every render starts from the plain scale and measures again
         this.bodyK = 1; this.treeK = 1; this.skExtraH = 0;
+        this.treeFx = 1; this.treeFy = 1;
+        // 1.10 (review) the floor of a filled tree lives only while the tree draws its cards
+        this.treeLblMin = 0; this.treeFloorOff = false; this.treeFloorMiss = false;
         this.root.replaceChildren();
         this.root.style.background = this.pageBg();
         this.comments = [];
@@ -4520,8 +4696,36 @@ export class Visual implements IVisual {
             this.root.appendChild(tree);
             this.buildFootnotes(fmt);
             this.root.appendChild(this.buildFooter());
+            // 1.10 columns.treeFill: the cards grow in width until the tree fills the tile width and in
+            // height up to the tile height (the gaps with them); never smaller than at ×1
+            const fill = this.treeFillOn();
+            for (let pass = 0; fill && pass < 4; pass++) {
+                const svg = tree.querySelector("svg") as SVGSVGElement | null;
+                const availH = this.root.clientHeight;
+                if (!svg || !availH) { break; }
+                const r = this.rect(svg);
+                if (r.width <= 0 || r.height <= 0) { break; }
+                const roomH = availH - (this.contentHeight() - r.height) - 2;
+                const roomW = this.root.clientWidth - 2 * this.gut() - 4;
+                // the svg carries a fixed 6 px pad on each side: only the rest grows with the factor
+                const nx = Math.max(1, this.treeFx * (roomW - 12) / Math.max(1, r.width - 12));
+                const ny = Math.max(1, this.treeFy * (roomH - 12) / Math.max(1, r.height - 12));
+                if (Math.abs(nx - this.treeFx) < 0.005 && Math.abs(ny - this.treeFy) < 0.005) { break; }
+                this.treeFx = Math.floor(nx * 1000) / 1000; this.treeFy = Math.floor(ny * 1000) / 1000;
+                const fresh = this.buildTree(fmt);
+                this.root.replaceChild(fresh, tree);
+                tree = fresh;
+            }
+            // 1.10 (review) the 10 px floor only where it fits: a shortened period, a number out of its
+            // card or over its neighbour draws the filled tree once more without the floor
+            if (fill && this.treeFloorMiss && !this.treeFloorOff) {
+                this.treeFloorOff = true;
+                const fresh = this.buildTree(fmt);
+                this.root.replaceChild(fresh, tree);
+                tree = fresh;
+            }
             // 1.7 maximize: the cards grow (or shrink) until the tree fills the tile — ×0.8 … ×1.6
-            for (let pass = 0; this.maxi() && ui.treeZoom == null && pass < 3; pass++) {
+            for (let pass = 0; this.maxi() && !fill && ui.treeZoom == null && pass < 3; pass++) {
                 const svg = tree.querySelector("svg") as SVGSVGElement | null;
                 const availH = this.root.clientHeight;
                 if (!svg || !availH) { break; }
@@ -4775,7 +4979,7 @@ export class Visual implements IVisual {
      * stay short. Readers and exports never see it.
      */
     private appendScaleFixedNote(): void {
-        if (this.fixedMax() == null && this.fixedVarMax() == null) { return; }
+        if (this.fixedMax() == null && this.fixedVarMax() == null && this.fixedMin() == null) { return; }
         if ((this.viewMode != null && this.viewMode < 1) || this.exporting()) { return; }
         const note = document.createElement("div");
         note.setAttribute("data-pnl", "scale-fixed");
@@ -4786,7 +4990,8 @@ export class Visual implements IVisual {
         const part = (v: number | null, key: string): string =>
             v == null ? "" : this.tr(key, fmt.val(v) + (unit ? " " + unit : ""));
         note.textContent = this.tr("UI_ScaleFixed") + ": " +
-            [part(this.fixedMax(), "UI_ScaleFixedVal"), part(this.fixedVarMax(), "UI_ScaleFixedVar")].filter(Boolean).join(" · ");
+            [part(this.fixedMax(), "UI_ScaleFixedVal"), part(this.fixedMin(), "UI_ScaleFixedMin"),
+                part(this.fixedVarMax(), "UI_ScaleFixedVar")].filter(Boolean).join(" · ");
         this.root.appendChild(note);
     }
 
@@ -4843,12 +5048,13 @@ export class Visual implements IVisual {
             parts.push(this.tr("UI_MegaScaleMag", list.join(", ")));
         }
         const authorNote = (this.viewMode == null || this.viewMode >= 1) && !this.exporting();
-        if (!authorNote && (this.fixedMax() != null || this.fixedVarMax() != null)) {
+        if (!authorNote && (this.fixedMax() != null || this.fixedVarMax() != null || this.fixedMin() != null)) {
             const unit = fmt.suffix + this.settings.numbersCard.unitText.value;
             const part = (v: number | null, key: string): string =>
                 v == null ? "" : this.tr(key, fmt.val(v) + (unit ? " " + unit : ""));
             parts.push(this.tr("UI_MegaScaleFixed",
-                [part(this.fixedMax(), "UI_ScaleFixedVal"), part(this.fixedVarMax(), "UI_ScaleFixedVar")].filter(Boolean).join(" · ")));
+                [part(this.fixedMax(), "UI_ScaleFixedVal"), part(this.fixedMin(), "UI_ScaleFixedMin"),
+                    part(this.fixedVarMax(), "UI_ScaleFixedVar")].filter(Boolean).join(" · ")));
         }
         if (!parts.length) { return null; }
         const note = document.createElement("div");
@@ -5101,8 +5307,8 @@ export class Visual implements IVisual {
     }
 
     /** variance for a period block: MTD reads the last month *with* AC data */
-    private blockVariance(node: PnlNode, block: "mtd" | "ytd" | "fy", ref: Scenario, minuend: Scenario): Variance {
-        if (block === "ytd" && minuend === "ac") { return this.ytdVariance(node, ref); }
+    private blockVariance(node: PnlNode, block: "mtd" | "ytd" | "fy", ref: Scenario, minuend: Scenario, model: PnlModel = this.model!): Variance {
+        if (block === "ytd" && minuend === "ac") { return this.ytdVariance(node, ref, model); }
         if (block !== "mtd") { return variance(node, ref, minuend); }
         const li = this.mtdIndex();
         if (li < 0) { return { delta: null, deltaPct: null, good: true }; }
@@ -5364,7 +5570,7 @@ export class Visual implements IVisual {
         // "back to template" (and does not change) because 1.8's T01A adds a switch
         const stored = this.lastDv?.metadata?.objects?.["columns"];
         for (const [k, v] of Object.entries(sw.cols)) {
-            if (TEMPLATE_SWITCHES_1_8.includes(k) && (stored == null || stored[k] == null)) { continue; }
+            if ((TEMPLATE_SWITCHES_1_8.includes(k) || TEMPLATE_SWITCHES_1_9.includes(k)) && (stored == null || stored[k] == null)) { continue; }
             if (!this.megaSliceIs(k, v)) { return tpl; }
         }
         if (sw.title.headline != null && this.settings.titleCard.headline.value !== sw.title.headline) { return tpl; }
@@ -6075,8 +6281,10 @@ export class Visual implements IVisual {
             const span = Math.max(full * k, FIT_SPAN_MIN);
             // scale sync (numbers.fixedMax): the value / cascade bars reach at least fixedMax
             const posD = Math.max(gc.maxPosD, this.fixedMax() ?? 0);
-            vPpu = span / ((posD + gc.maxNegD) || 1);
-            vAxisX = 4 + vLabelW + gc.maxNegD * vPpu;
+            // 1.10 (K2) numbers.fixedMin: they reach down at least to fixedMin
+            const negD = Math.max(gc.maxNegD, -(this.fixedMin() ?? 0));
+            vPpu = span / ((posD + negD) || 1);
+            vAxisX = 4 + vLabelW + negD * vPpu;
             vbarW = span + 2 * (vLabelW + 4) + 8;
         }
         // 1.5: same unit, same scale — next to value bars or cascades the Δ
@@ -6233,7 +6441,114 @@ export class Visual implements IVisual {
         // 1.8.4 one hatch definition for every AC&FC pin head of this table
         if (cols.some(c => c.kind === "pin" && c.minuend === "fcfy")) { wrap.appendChild(this.tablePinHatch()); }
         wrap.appendChild(table);
+        // 1.10 (K3) the bars and the waterfall view: the scale marks of their chart columns. The cells draw
+        // one svg per row, so the marks live in an svg of their own (no size, no layout) after the table
+        const vwk = this.view();
+        if (vwk === "bars" || vwk === "waterfall") {
+            const marks = this.classicScaleMarks(cols, geo, gc, vwk);
+            if (marks.length > 0) {
+                const ns = "http://www.w3.org/2000/svg";
+                const ms = document.createElementNS(ns, "svg") as SVGSVGElement;
+                ms.setAttribute("data-pnl", "scale-marks");
+                ms.setAttribute("width", "0"); ms.setAttribute("height", "0");
+                ms.setAttribute("aria-hidden", "true");
+                ms.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;";
+                this.writeScaleMarks(ms, marks);
+                wrap.appendChild(ms);
+            }
+        }
         return wrap;
+    }
+
+    /**
+     * 1.10 (K3) writes the marks as empty <g data-icd="scale"> at the end of `svg` (ChartKitchen 1.60
+     * writeScaleMarks: min / max 6 decimals, len / zero 4, px unrounded)
+     */
+    private writeScaleMarks(svg: SVGSVGElement, marks: ScaleMark[]): void {
+        const num = (v: number, d: number): string => {
+            const r = Math.round(v * Math.pow(10, d)) / Math.pow(10, d);
+            return String(Object.is(r, -0) ? 0 : r);
+        };
+        const ns = "http://www.w3.org/2000/svg";
+        for (const m of marks) {
+            const g = document.createElementNS(ns, "g");
+            const attrs: [string, string][] = [
+                ["data-icd", "scale"], ["data-axis", m.axis], ["data-dir", m.dir],
+                ["data-min", num(-m.zero / m.px, 6)], ["data-max", num((m.len - m.zero) / m.px, 6)],
+                ["data-len", num(m.len, 4)], ["data-zero", num(m.zero, 4)], ["data-px", String(m.px)],
+                ["data-fixed", m.fixed ? "1" : "0"], ["data-path", m.path],
+                ["data-cell", m.cell != null ? String(m.cell) : ""],
+                ["data-zoom", m.zoom != null ? String(m.zoom) : ""], ["data-kind", m.kind],
+                ["data-panel", m.panel], ["data-cap", m.cap ? "1" : "0"],
+            ];
+            for (const [k, v] of attrs) { g.setAttribute(k, v); }
+            svg.appendChild(g);
+        }
+    }
+
+    /**
+     * 1.10 (K3) the marks of a mega table: every chart column of an amount (Δ bars, Δ waterfalls,
+     * value cascades; no pins). The domain is the drawn inner width of the column (label room
+     * included), one scale per unit over all blocks ("combined"); Δ columns magnified against the
+     * cascades ("ΔPY ×5") are "reduced" with the factor as data-zoom. data-fixed: the column is capped
+     * (outlier zone), or fixedMax / fixedMin / the role (base) or fixedVarMax / its role (Δ) reach
+     * beyond every data value of their family, so the set amount and not the data decides the domain
+     */
+    private megaScaleMarks(L: MegaLayout, div: number): ScaleMark[] {
+        const out: ScaleMark[] = [];
+        const hasCasc = L.charts.some(c => c.type === "vwf");
+        for (const c of L.charts) {
+            if (c.type === "pin" || c.k == null || c.x0 == null || c.inner == null) { continue; }
+            const px = c.k / (div || 1);
+            const len = c.inner;
+            if (!(px > 0) || !(len > 0)) { continue; }
+            const zero = c.x0 - (c.x + L.G.pad);
+            const base = c.type === "vwf";
+            const cap = c.type === "bar" && c.cap != null && isFinite(c.cap) && (c.vals ?? []).some(o => Math.abs(o.v) > c.cap!);
+            // 1.10 (review) value cascades and Δ columns share ONE scale per unit: a set amount that
+            // decides the scale of the unit (layoutMega: unitFixed) fixes every mark of that unit
+            const fixed = cap || L.unitFixed?.amount === true;
+            const mag = c.mag ?? 1;
+            out.push({
+                axis: base ? "base" : "var", dir: "h", len, zero, px, fixed,
+                path: !base && mag > 1 ? "reduced" : "combined", cell: null,
+                zoom: base ? 1 : hasCasc ? mag : null,
+                kind: c.type === "bar" ? "bar" : c.type === "wf" ? "waterfall" : "cascade",
+                panel: base ? (c.scen === L.input.t.min ? "main" : "ref") : c.type === "bar" ? "delta" : "bridge",
+                cap,
+            });
+        }
+        return out;
+    }
+
+    /**
+     * 1.10 (K3) the marks of the bars and the waterfall view (classic statement): every value bar /
+     * waterfall column and every Δ bar column, one scale over all blocks. Domain = the drawn cell svg
+     * (label lanes included), px per data unit; the Δ bars take the value scale (× the magnification
+     * named in their head, data-zoom), pins have none
+     */
+    private classicScaleMarks(cols: ColSpec[], geo: TableGeo, gc: GeoCache, vw: "bars" | "waterfall"): ScaleMark[] {
+        const out: ScaleMark[] = [];
+        const fmax = this.fixedMax(); const fmin = this.fixedMin(); const fvm = this.fixedVarMax();
+        const rawD = this.scans().maxAbsDelta;
+        const baseFixed = (fmax != null && fmax >= gc.maxPosD) || (fmin != null && -fmin >= gc.maxNegD);
+        for (const c of cols) {
+            if ((c.kind === "vbar" || c.kind === "wbar") && geo.vPpu > 0) {
+                out.push({ axis: "base", dir: "h", len: geo.vbarW - 8, zero: geo.vAxisX, px: geo.vPpu, fixed: baseFixed,
+                    path: "combined", cell: null, zoom: 1, kind: vw === "bars" ? "bar" : "waterfall",
+                    panel: vw === "bars" ? "main" : "bridge", cap: false });
+            } else if (c.kind === "bar") {
+                const px = geo.dPpu > 0 ? geo.dPpu : geo.maxAbsDelta > 0 ? geo.BAR_HALF / geo.maxAbsDelta : 0;
+                if (!(px > 0)) { continue; }
+                const len = geo.barW - 8;
+                // 1.10 (review) the Δ bars take the value scale (× magnification): fixed with it, or
+                // when fixedVarMax / its role reaches past every Δ (it sets the lane and the magnification)
+                out.push({ axis: "var", dir: "h", len, zero: len / 2, px, fixed: (geo.dPpu > 0 && baseFixed) || (fvm != null && fvm >= rawD),
+                    path: geo.dMag > 1 ? "reduced" : "combined", cell: null, zoom: geo.dPpu > 0 ? geo.dMag : null,
+                    kind: "bar", panel: "delta", cap: false });
+            }
+        }
+        return out;
     }
 
     /**
@@ -6300,8 +6615,9 @@ export class Visual implements IVisual {
             if (wf.has(wkey)) { continue; }
             const read = c.block === "mtd"
                 ? (n: PnlNode): number | null => n.series[c.scen!]?.[li] ?? null
-                // 1.7 a model with stocks reads the YTD window (opening, flows and closing of one window)
-                : this.stockModel() && c.block !== "fy" ? (n: PnlNode): number | null => this.ytdRawSum(n, c.scen!)
+                // 1.7 a model with stocks reads the YTD window (opening, flows and closing of one window);
+                // 1.9 so does a shifted report month
+                : (this.stockModel() || this.rmShifted()) && c.block !== "fy" ? (n: PnlNode): number | null => this.ytdRawSum(n, c.scen!)
                     : (n: PnlNode): number | null => n.computed[c.scen!];
             wf.set(wkey, this.cascadeSegments(read));
         }
@@ -6654,8 +6970,10 @@ export class Visual implements IVisual {
             } else if (c.kind === "pct") {
                 cell = this.cell(geo.valW, "right", geo.fs - 1);
                 cell.style.cssText += `color:${C.soft};font-variant-numeric:tabular-nums;`;
-                const base = revBase?.computed.ac;
-                const v = node.computed.ac;
+                // 1.9 a shifted report month: the share of the block's own window
+                const shiftedPct = this.rmShifted() && c.block !== "fy";
+                const base = shiftedPct && revBase ? this.blockDisplay(revBase, c.block ?? "ytd", "ac") : revBase?.computed.ac;
+                const v = shiftedPct ? this.blockDisplay(node, c.block ?? "ytd", "ac") : node.computed.ac;
                 cell.textContent = !isRatio && base != null && base !== 0 && v != null
                     ? fmt.pct(Math.abs(v / base)) : "";
             } else {
@@ -6721,15 +7039,18 @@ export class Visual implements IVisual {
         const w = c.kind === "val" || c.kind === "pct" ? geo.valW : c.kind === "bar" ? geo.barW : geo.pinW;
         const n = this.catNode(c.cat!, node);
         if (!n) { return this.cell(w, c.kind === "val" ? "right" : "left", geo.fs); }
+        // 1.9 a KPI row of a category reads its window in the category's own model (its operands
+        // are the category's rows); value rows keep the reading they had up to 1.8
+        const cm = isRatio ? this.catModels?.[c.cat!]?.model : undefined;
         if (c.kind === "val") {
             const cell = this.cell(geo.valW, "right", geo.fs);
             cell.style.cssText += "font-variant-numeric:tabular-nums;";
             if (isSum) { cell.style.fontWeight = "600"; }
-            const bv = this.blockDisplay(n, c.block ?? "ytd", c.scen!);
+            const bv = this.blockDisplay(n, c.block ?? "ytd", c.scen!, cm);
             cell.textContent = isRatio ? this.kpiText(n, bv, fmt) : fmt.val(bv);
             return cell;
         }
-        const v = this.blockVariance(n, c.block ?? "ytd", c.ref!, c.minuend!);
+        const v = this.blockVariance(n, c.block ?? "ytd", c.ref!, c.minuend!, cm);
         if (isRatio) {
             const cell = this.cell(c.kind === "bar" ? geo.barW : geo.pinW, "center", geo.fs - 1);
             if (c.kind === "bar" && v.delta != null) {
@@ -6967,7 +7288,8 @@ export class Visual implements IVisual {
         const scen = c.scen!;
         if (isRatio) {
             cell.style.cssText += `font-style:italic;color:${C.soft};text-align:center;`;
-            cell.textContent = this.kpiText(node, displayValue(node, scen), fmt);
+            // 1.9 a shifted report month: the margin of the window
+            cell.textContent = this.kpiText(node, this.rmShifted() ? this.viewDisplay(node, c.block ?? "ytd", scen) : displayValue(node, scen), fmt);
             return cell;
         }
         const block = c.block ?? "ytd";
@@ -7021,10 +7343,13 @@ export class Visual implements IVisual {
         axis.setAttribute("y1", "0"); axis.setAttribute("y2", String(h));
         axis.setAttribute("stroke", C.ac); axis.setAttribute("stroke-width", "1");
         svg.appendChild(axis);
-        // label: display value, outside — right of segment for growth, left for decrease
+        // label: display value, outside — right of segment for growth, left for decrease.
+        // The month block's label reads the last period month while the segment reads
+        // mtdIndex — kept as up to 1.8 under the default report month (backlog); a shifted
+        // report month labels the bar's own window
         const li = this.model!.months.length - 1;
-        // 1.7 a model with stocks labels the value of the bar's own window
-        const rawV = this.stockModel() && block !== "fy"
+        // 1.7 a model with stocks labels the value of the bar's own window (1.9: a shifted report month too)
+        const rawV = (this.stockModel() || this.rmShifted()) && block !== "fy"
             ? (block === "mtd" ? (node.series[scen]?.[this.mtdIndex()] ?? null) : this.ytdRawSum(node, scen))
             : block === "mtd" ? (node.series[scen]?.[li] ?? null) : node.computed[scen];
         const dv = rawV == null ? null : (node.row.displayInvert ? -rawV : rawV);
@@ -7063,7 +7388,8 @@ export class Visual implements IVisual {
         const h = geo.rowH - 3;
         if (isRatio) {
             cell.style.cssText += `font-style:italic;color:${C.soft};text-align:center;`;
-            cell.textContent = this.kpiText(node, displayValue(node, c.scen!), fmt);
+            // 1.9 a shifted report month: the margin of the window
+            cell.textContent = this.kpiText(node, this.rmShifted() ? this.viewDisplay(node, c.block ?? "ytd", c.scen!) : displayValue(node, c.scen!), fmt);
             return cell;
         }
         // 1.7 a model with stocks reads the block's period window (viewDisplay)
@@ -7700,12 +8026,21 @@ export class Visual implements IVisual {
                 const tail = lastAc + 1;
                 const planStart = refScen !== "" && refScen !== "py" && tail > 0 && tail < slots.length
                     && slots.slice(tail).every(sl => sl.v == null && sl.ref != null) ? tail : -1;
+                // 1.10 the scenario tags of the sheet 11A: "AC" under the first actual period, "FC"
+                // under the first forecast period, "PL" under the first plan-only period (until 1.9 the
+                // first tag named the whole series, "AC&FC", and ran out of the card)
+                const firstFc = slots.findIndex(sl => sl.v != null && sl.style === "fc");
+                const code0 = firstFc === 0 ? "FC" : "AC";
                 slots.forEach((sl, i) => {
-                    sl.tag = this.monthLabel(months[i]) + (i === 0 ? " " + front
-                        : i === planStart ? " " + refScen.toUpperCase() : "");
+                    sl.tag = this.monthLabel(months[i]) + (i === 0 ? " " + code0
+                        : i === firstFc ? " FC"
+                            : i === planStart ? " " + refScen.toUpperCase() : "");
                     sl.label = sl.v != null || sl.ref != null;
                 });
-                return { slots, refScen, ref2Scen, all: true, planStart };
+                // the line between actual and plan (1.8.3); without a plan-only tail before the forecast
+                const sep = planStart >= 0 ? planStart
+                    : firstFc > 0 && slots.slice(firstFc).every(sl => sl.v == null || sl.style === "fc") ? firstFc : -1;
+                return { slots, refScen, ref2Scen, all: true, planStart, sep };
             }
             slots[0].tag = `${this.monthLabel(months[0])} ${front}`;
             slots[n - 1].tag = `${this.monthLabel(months[n - 1])} ${scen}`;
@@ -7783,7 +8118,7 @@ export class Visual implements IVisual {
 
     /** value/period label of a card chart, clamped into the chart box */
     private treeLabel(g: SVGGElement, box: { x: number; w: number }, cx: number, y: number,
-        text: string, fs: number, color: string): void {
+        text: string, fs: number, color: string): SVGTextElement {
         const ns = "http://www.w3.org/2000/svg";
         const t = document.createElementNS(ns, "text");
         const half = text.length * fs * 0.3;
@@ -7795,6 +8130,20 @@ export class Visual implements IVisual {
         t.setAttribute("fill", color);
         t.textContent = text;
         g.appendChild(t);
+        return t;
+    }
+
+    /**
+     * 1.10 (review) a number drawn under the floor (font above its own size `own`) must fit its room
+     * (one slot with every period labelled, else two: first, last and extreme are never neighbours)
+     */
+    private treeFloorCheck(text: string, fs: number, own: number, room: number): void {
+        if (fs > own && text.length * fs * 0.56 > room + 0.5) { this.treeFloorMiss = true; }
+    }
+
+    /** 1.10 columns.treeFill: a value / period font on a card, never below the floor of a filled tree */
+    private treeFs(px: number): number {
+        return this.treeLblMin > px ? this.treeLblMin : px;
     }
 
     /** period/scenario tags under a card chart: first one left, last one right */
@@ -7802,8 +8151,12 @@ export class Visual implements IVisual {
         slotW: number, s: number, rightInset: number, every = false): void {
         const ns = "http://www.w3.org/2000/svg";
         const n = tags.length;
-        const tfs = 7 * s;
-        const y = box.y + box.h + 8 * s;
+        const tfs = this.treeFs(7 * s);
+        // 1.10 a larger floor font (treeFill) keeps the gap in proportion to the type
+        const y = box.y + box.h + (tfs > 7 * s ? tfs * 8 / 7 : 8 * s);
+        // 1.10 a centred tag stays inside the card: it may reach under the chevron strip on the
+        // right, never past the chart's left edge (it is shortened instead, see fitLabel)
+        const right = box.x + box.w + rightInset;
         tags.forEach((tag, i) => {
             if (!tag) { return; }
             const first = i === 0;
@@ -7811,8 +8164,19 @@ export class Visual implements IVisual {
             // 1.8 every period labelled (treeAllLabels): each tag centred under its column
             const wide = n <= 4 || every;
             const maxW = wide ? slotW : box.w * 0.5 - (first ? 0 : rightInset);
+            const sp = every ? tag.indexOf(" ") : -1;
+            const line1 = this.fitLabel(sp > 0 ? tag.slice(0, sp) : tag, maxW, tfs);
+            const line2 = sp > 0 ? this.fitLabel(tag.slice(sp + 1), maxW, tfs) : "";
+            // 1.10 (review) under the floor a tag must stay whole
+            if (tfs > 7 * s && (line1 !== (sp > 0 ? tag.slice(0, sp) : tag) || line2 !== (sp > 0 ? tag.slice(sp + 1) : ""))) {
+                this.treeFloorMiss = true;
+            }
             if (wide) {
-                t.setAttribute("x", (box.x + (i + 0.5) * slotW).toFixed(2));
+                const cx = box.x + (i + 0.5) * slotW;
+                const half = Math.max(line1.length, line2.length) * tfs * 0.28;
+                if (tfs > 7 * s && half * 2 > right - box.x) { this.treeFloorMiss = true; }
+                const x = Math.min(Math.max(cx, box.x + half), right - half);
+                t.setAttribute("x", (half * 2 > right - box.x ? cx : x).toFixed(2));
                 t.setAttribute("text-anchor", "middle");
             } else {
                 t.setAttribute("x", (first ? box.x : box.x + box.w - rightInset).toFixed(2));
@@ -7824,13 +8188,12 @@ export class Visual implements IVisual {
             t.setAttribute("fill", C.soft);
             // 1.8 every period labelled: "2021 AC" as the sheet prints it, the
             // scenario code on a second line under the year (no truncation)
-            const sp = every ? tag.indexOf(" ") : -1;
-            t.textContent = this.fitLabel(sp > 0 ? tag.slice(0, sp) : tag, maxW, tfs);
+            t.textContent = line1;
             g.appendChild(t);
             if (sp > 0) {
                 const t2 = t.cloneNode(false) as SVGTextElement;
                 t2.setAttribute("y", (y + tfs * 1.05).toFixed(2));
-                t2.textContent = this.fitLabel(tag.slice(sp + 1), maxW, tfs);
+                t2.textContent = line2;
                 g.appendChild(t2);
             }
         });
@@ -7912,7 +8275,7 @@ export class Visual implements IVisual {
         // parent and leaf cards stay on one grid)
         if (series.all) { box = { ...box, w: box.w - Math.max(rightInset, 14 * s) }; rightInset = 0; }
         const isRatio = node.row.rowType === "kpi";
-        const lfs = 7.5 * s;
+        const lfs = this.treeFs(7.5 * s);
         let min = 0; let max = 0;
         for (const sl of slots) {
             for (const v of [sl.v, sl.ref, sl.ref2]) {
@@ -8008,10 +8371,18 @@ export class Visual implements IVisual {
                 ? (series.all && !node.row.kfmt ? fmt.pct(x).replace("%", "") : this.kpiText(node, x, fmt, false, y => this.treeNum(y, fmt, false, cardDec)))
                 : this.treeNum(x, fmt, false, cardDec);
             if (sl.v != null && sl.label) {
-                this.treeLabel(g, box, acCx, sl.v >= 0 ? yOf(sl.v) - 2.5 : yOf(sl.v) + lfs, lbl(sl.v), lfs, C.text);
+                // 1.10 a column with the plan outline behind it: the number stands over the higher of
+                // both (until 1.9 it sat on the column and covered a higher outline)
+                const outline = sl.ref != null && (series.refScen === "pl" || series.refScen === "plfy");
+                const top = !outline ? sl.v : sl.v >= 0 ? Math.max(sl.v, sl.ref!) : Math.min(sl.v, sl.ref!);
+                const el = this.treeLabel(g, box, acCx, sl.v >= 0 ? yOf(top) - 2.5 : yOf(top) + lfs, lbl(sl.v), lfs, C.text);
+                this.treeFloorCheck(el.textContent ?? "", lfs, 7.5 * s, series.all ? slotW : 2 * slotW);
+                this.treeHlC?.push({ el, kind: "value", i, scen: sl.style });
             } else if (sl.v == null && sl.ref != null && sl.label) {
                 // 1.8 a plan-only period (ROI tree 2026 / 2027 PL): the plan value over its outline
-                this.treeLabel(g, box, refCx, sl.ref >= 0 ? yOf(sl.ref) - 2.5 : yOf(sl.ref) + lfs, lbl(sl.ref), lfs, C.text);
+                const el = this.treeLabel(g, box, refCx, sl.ref >= 0 ? yOf(sl.ref) - 2.5 : yOf(sl.ref) + lfs, lbl(sl.ref), lfs, C.text);
+                this.treeFloorCheck(el.textContent ?? "", lfs, 7.5 * s, series.all ? slotW : 2 * slotW);
+                this.treeHlC?.push({ el, kind: "value", i, scen: series.refScen === "plfy" ? "pl" : series.refScen });
             }
         });
 
@@ -8023,13 +8394,14 @@ export class Visual implements IVisual {
         g.appendChild(axis);
         // 1.8.3 every period labelled (11A): a thin line separates the actual periods
         // from the plan-only tail, from half the chart height down through the tags
-        const k = series.planStart ?? -1;
+        const k = series.sep ?? series.planStart ?? -1;
         if (series.all && k > 0) {
             const sx = Math.round(box.x + k * slotW) + 0.5;
             const sep = document.createElementNS(ns, "line");
             sep.setAttribute("x1", sx.toFixed(2)); sep.setAttribute("x2", sx.toFixed(2));
             sep.setAttribute("y1", (zeroY - (zeroY - top) * 0.5).toFixed(2));
-            sep.setAttribute("y2", (box.y + box.h + 8 * s + 7 * s * 1.05).toFixed(2));
+            const tfs = this.treeFs(7 * s);
+            sep.setAttribute("y2", (box.y + box.h + (tfs > 7 * s ? tfs * 8 / 7 + tfs * 1.05 : 8 * s + 7 * s * 1.05)).toFixed(2));
             sep.setAttribute("stroke", C.ac); sep.setAttribute("stroke-width", "1");
             sep.setAttribute("shape-rendering", "crispEdges");
             sep.setAttribute("data-pnl", "tree-scen-sep");
@@ -8049,7 +8421,7 @@ export class Visual implements IVisual {
         const ref = this.ui!.ref;
         const months = this.model!.months;
         const isRatio = node.row.rowType === "kpi";
-        const lfs = 7.5 * s;
+        const lfs = this.treeFs(7.5 * s);
         const refLabel = "Δ" + ref.toUpperCase();
         const acs = node.series.ac; const refs = node.series[ref];
         const inv = node.row.displayInvert ? -1 : 1;
@@ -8125,7 +8497,9 @@ export class Visual implements IVisual {
             const txt = isRatio
                 ? this.kpiDelta(node, d, fmt, x => this.treeNum(x, fmt))
                 : this.treeNum(d, fmt, true);
-            this.treeLabel(g, box, cx, d >= 0 ? yOf(d) - 2.5 : yOf(d) + lfs, txt, lfs, color);
+            const el = this.treeLabel(g, box, cx, d >= 0 ? yOf(d) - 2.5 : yOf(d) + lfs, txt, lfs, color);
+            this.treeFloorCheck(txt, lfs, 7.5 * s, 2 * slotW);
+            this.treeHlC?.push({ el, kind: "delta", i });
         });
 
         // the axis carries the reference scenario (IBCS UN 4.1)
@@ -8143,10 +8517,11 @@ export class Visual implements IVisual {
         const ns = "http://www.w3.org/2000/svg";
         const ref = this.ui!.ref;
         const isRatio = node.row.rowType === "kpi";
-        const acv = displayValue(node, "ac");
+        // 1.9 AC over the same window as the reference (a shifted report month)
+        const acv = this.treeAc(node);
         const refv = this.has[ref] ? this.ytdDisplay(node, ref) : null;
         if (acv == null && refv == null) { this.treeHint(g, box, s, "–"); return; }
-        const lfs = 7.5 * s;
+        const lfs = this.treeFs(7.5 * s);
         const num = (v: number, plus: boolean): string =>
             isRatio ? this.kpiText(node, v, fmt, plus, x => this.treeNum(x, fmt)) : this.treeNum(v, fmt, plus);
 
@@ -8161,6 +8536,12 @@ export class Visual implements IVisual {
         const valW = Math.max(...texts.map(t => t.length)) * lfs * 0.58 + 3 * s;
         const labW = 14 * s;
         const x0 = box.x + labW;
+        // 1.10 (review) under the floor the numbers stay in the card: right of the bars the value lane,
+        // a negative value's number left of its bar end over the row label strip and the card padding
+        if (lfs > 7.5 * s) {
+            const negW = Math.max(0, ...[refv, dRaw, acv].map((v, i) => v != null && v < 0 ? texts[i].length * lfs * 0.58 : 0));
+            if (box.w - labW - valW - rightInset < 8 * s || (negW > 0 && negW + 2.5 * s > labW + 8 * s)) { this.treeFloorMiss = true; }
+        }
         const availW = Math.max(box.w - labW - valW - rightInset, 8 * s);
         const lo = Math.min(0, acv ?? 0, refv ?? 0);
         const hi = Math.max(0, acv ?? 0, refv ?? 0);
@@ -8206,7 +8587,7 @@ export class Visual implements IVisual {
             t.textContent = this.fitLabel(text, labW, lfs);
             g.appendChild(t);
         };
-        const valLabel = (y: number, v: number, text: string, color: string, bold: boolean): void => {
+        const valLabel = (y: number, v: number, text: string, color: string, bold: boolean): SVGTextElement => {
             const t = document.createElementNS(ns, "text");
             const grow = v >= 0;
             t.setAttribute("x", (grow ? xOf(v) + 2.5 * s : xOf(v) - 2.5 * s).toFixed(2));
@@ -8218,6 +8599,7 @@ export class Visual implements IVisual {
             t.setAttribute("fill", color);
             t.textContent = text;
             g.appendChild(t);
+            return t;
         };
 
         // zero anchor (no axis, no gridlines — just the line the bars start on)
@@ -8253,11 +8635,13 @@ export class Visual implements IVisual {
             t.setAttribute("fill", vColor);
             t.textContent = texts[1];
             g.appendChild(t);
+            this.treeHlC?.push({ el: t, kind: "delta" });
         }
         if (acv != null) {
             bar(yA, acv, C.ac, null);
             rowLabel(yA, "AC", C.text, true);
-            valLabel(yA, acv, texts[2], C.text, true);
+            const acEl = valLabel(yA, acv, texts[2], C.text, true);
+            this.treeHlC?.push({ el: acEl, kind: "value", scen: "ac" });
         }
     }
 
@@ -8467,7 +8851,7 @@ export class Visual implements IVisual {
         // references read over the same window as AC — "YTD _Aug" says so
         const ytdLbl = this.ytdFull() ? "YTD" : `YTD _${this.ytdMarker()}`;
         row(["", ytdLbl, isRatio && !node.row.kfmt ? "Δ " + this.ppUnit() : "Δ AC", "Δ%"], { bold: false });
-        row(["AC", num(displayValue(node, "ac")), "", ""], { bold: true });
+        row(["AC", num(this.treeAc(node)), "", ""], { bold: true });
         for (const sc of ["py", "pl", "fc"] as Scenario[]) {
             if (!this.has[sc]) { continue; }
             const v = this.ytdVariance(node, sc);
@@ -8551,6 +8935,8 @@ export class Visual implements IVisual {
         const pad = (card.compact ? 6 : 8) * s;
         const isRatio = card.node.row.rowType === "kpi";
         const unit = isRatio ? this.kpiUnit(card.node, geo.fmt) : geo.fmt.suffix + this.settings.numbersCard.unitText.value;
+        // 1.10 the numbers of this card an ellipse may ring (columns.highlight with an ellipse style)
+        const hlCands: TreeHlCand[] | null = this.treeHlActive(card.node) ? [] : null;
         const tfs = 9.5 * s; const ufs = 7.5 * s;
         const headY = card.y + pad + tfs * 0.85;
 
@@ -8632,6 +9018,7 @@ export class Visual implements IVisual {
             pt.textContent = `Δ${this.ui!.ref.toUpperCase()} ${txt}`;
             p.appendChild(pt);
             g.appendChild(p);
+            hlCands?.push({ el: p, kind: "deltaPct" });
             pctW = txt.length * ufs * 0.6 + 4 * s;
             rightX -= pctW;
         } else if (va) {
@@ -8724,7 +9111,7 @@ export class Visual implements IVisual {
             // compact card: no mini chart, only the AC value — the monthly
             // series the chart would have shown moves into the tooltip
             const vfs = 11 * s;
-            const acv = displayValue(card.node, "ac");
+            const acv = this.treeAc(card.node);
             const v = document.createElementNS(ns, "text");
             v.setAttribute("x", (card.x + pad + (vColor ? 3 * s : 0)).toFixed(2));
             v.setAttribute("y", (card.y + cardH - pad - 1.5 * s).toFixed(2));
@@ -8757,6 +9144,7 @@ export class Visual implements IVisual {
                 v.appendChild(vt);
             }
             if (card.node.error) { v.setAttribute("fill", this.badColor()); }
+            hlCands?.push({ el: v, kind: "value", scen: "ac" });
             const top = card.y + pad + tfs + 2 * s;
             face = {
                 x: card.x + pad, y: top,
@@ -8766,15 +9154,24 @@ export class Visual implements IVisual {
         } else {
             // chart area — the bridge needs no period tags, so it may use the strip
             const chartTop = card.y + pad + tfs + 6 * s;
-            const bottom = ui.treeCard === "bridge" ? 7 * s : 15 * s;
+            // 1.10 a floor font (treeFill) widens the strip of the period tags with it
+            const tagFs = this.treeFs(7 * s);
+            const tagOff = tagFs > 7 * s ? tagFs * 8 / 7 : 8 * s;
+            // 1.10 every period labelled: the scenario code on the second tag line stays inside the card
+            // (until 1.9 its baseline sat on the card edge and the code ran out of the card)
+            const twoLine = ui.treeCard === "months" && this.settings.columnsCard.treeAllLabels.value === true;
+            const bottom = ui.treeCard === "bridge" ? 7 * s : twoLine ? tagOff + tagFs * 1.45
+                : tagFs > 7 * s ? tagFs * 15 / 7 : 15 * s;
             const area = {
                 x: card.x + pad + (vColor ? 3 * s : 0), y: chartTop,
                 w: geo.cw - 2 * pad - (vColor ? 3 * s : 0), h: cardH - (chartTop - card.y) - bottom,
             };
             const inset = card.hasKids ? 14 * s : 0;
+            this.treeHlC = hlCands;
             if (ui.treeCard === "delta") { this.treeMiniDelta(g, card.node, area, s, geo.fmt, inset); }
             else if (ui.treeCard === "bridge") { this.treeMiniBridge(g, card.node, area, s, geo.fmt, geo.svg, inset); }
             else { this.treeMini(g, card.node, area, s, geo.fmt, geo.svg, inset); }
+            this.treeHlC = null;
             face = area;
         }
 
@@ -8795,6 +9192,8 @@ export class Visual implements IVisual {
             this.persistUi(); this.rerender();
         };
         g.appendChild(zoomHit);
+        // 1.10 the ellipse of columns.highlight (target or address) around numbers of this card
+        if (hlCands) { this.treeEllipses(g, card.node, hlCands, { x: card.x, y: card.y, w: geo.cw, h: cardH }); }
 
         if (card.node.error && !card.compact) {
             const e = document.createElementNS(ns, "text");
@@ -9970,10 +10369,17 @@ export class Visual implements IVisual {
         }
 
         // 1.7 maximize: treeK lets the cards fill the tile (1 otherwise)
-        const s = this.fontScale() * (ui.density === "compact" ? 0.9 : 1) * this.treeK;
-        const cw = TREE_CARD_W * s;
-        const chFull = TREE_CARD_H * s; const chSmall = TREE_CARD_H_COMPACT * s;
-        const gx = TREE_GAP_X * s; const gy = TREE_GAP_Y * s; const sub = TREE_GAP_SUB * s;
+        const base = this.fontScale() * (ui.density === "compact" ? 0.9 : 1) * this.treeK;
+        // 1.10 columns.treeFill: the cards take the width (fx) and height (fy) of the tile, the type the
+        // smaller of both (at most ×1.6); values and periods keep at least 10 px. Off: fx = fy = 1
+        const fill = this.treeFillOn();
+        const fx = fill ? this.treeFx : 1; const fy = fill ? this.treeFy : 1;
+        const s = fill ? base * Math.min(fx, fy, 1.6) : base;
+        this.treeLblMin = fill && !this.treeFloorOff ? TREE_FILL_MIN_PX : 0;
+        this.treeFloorMiss = false;
+        const cw = TREE_CARD_W * base * fx;
+        const chFull = TREE_CARD_H * base * fy; const chSmall = TREE_CARD_H_COMPACT * base * fy;
+        const gx = TREE_GAP_X * base * fx; const gy = TREE_GAP_Y * base * fy; const sub = TREE_GAP_SUB * base * fy;
         const rootCard = ctx.rootCard;
         const all = ctx.cards;
         // card size follows fontScale/density; on top of that a deep level
@@ -10107,6 +10513,9 @@ export class Visual implements IVisual {
         note.textContent += " " + this.tr(mags > 0 ? "UI_TreeScaleMag" : "UI_TreeScale");
         note.setAttribute("data-pnl", "tree-scale-note");
         wrap.appendChild(svg);
+        // 1.10 (review) the floor belongs to these cards only: hover panel, tile view and the next
+        // render start without it
+        this.treeLblMin = 0;
         return wrap;
     }
 
@@ -11202,6 +11611,9 @@ export class Visual implements IVisual {
         }
         // the period-matched YTD window of the classic table (see ytdDisplay);
         // 1.7 a stock always reads its window
+        // 1.9 a KPI row over the window of a shifted report month
+        const kw = this.kpiWin(node, s);
+        if (kw !== undefined) { return kw; }
         if (!this.stockWin(node) && (this.ytdFull() || node.row.rowType === "kpi")) { return node.computed[s]; }
         return this.ytdRawSum(node, s);
     }
@@ -11632,6 +12044,7 @@ export class Visual implements IVisual {
             ytdHead: stockOnlyHead ? "" : "YTD",
             // scale sync (numbers.fixedMax / fixedVarMax): data units → display units
             fixedMax: this.fixedMax() != null ? this.fixedMax()! / div : undefined,
+            fixedMin: this.fixedMin() != null ? this.fixedMin()! / div : undefined,
             fixedVarMax: this.fixedVarMax() != null ? this.fixedVarMax()! / div : undefined,
             rowK,
             // 1.8.4 the outlier cap of the pins (columns.capPins) and its fence factor (columns.capFactor)
@@ -11654,7 +12067,7 @@ export class Visual implements IVisual {
             selAccent: this.accent(),
             highlight: this.highlightSet().size > 0
                 ? { ids: new Set(rows.filter(r => r.id !== "" && nodes.has(r.id) && this.isHighlighted(nodes.get(r.id)!)).map(r => r.id)),
-                    ink: this.hc ? this.hc.fg : C.ac, hc: this.hc != null, style: this.highlightStyle() }
+                    ink: this.hc ? this.hc.fg : C.ac, hc: this.hc != null, style: this.highlightStyle(), target: this.highlightTarget() }
                 : undefined,
         };
         // virtualization (1.1): a long statement paints only the rows around the
@@ -11665,7 +12078,10 @@ export class Visual implements IVisual {
         const painted = paintMega(L, win ? { ...opts, window: win } : opts);
         const bind = (hits: MegaPainted["hits"]): void => this.megaBindHits(hits, nodes, fmt, keys, t, scenOf);
         bind(painted.hits);
-        this.megaVs = win ? { L, opts, body: painted.body, from: win.from, to: win.to, bind } : null;
+        // 1.10 (K3) one scale mark per chart column of an amount (no pins), last children of the body svg
+        const marks = this.megaScaleMarks(L, div);
+        this.writeScaleMarks(painted.body, marks);
+        this.megaVs = win ? { L, opts, body: painted.body, from: win.from, to: win.to, bind, marks } : null;
 
         const wrap = document.createElement("div");
         wrap.setAttribute("data-pnl", "mega");
@@ -11757,6 +12173,7 @@ export class Visual implements IVisual {
         const from = Math.max(0, vf - MEGA_VIRT_BUFFER);
         const to = Math.min(R.length, vt + MEGA_VIRT_BUFFER);
         const painted = paintMega(vs.L, { ...vs.opts, window: { from, to } });
+        this.writeScaleMarks(painted.body, vs.marks);
         vs.body.replaceWith(painted.body);
         vs.body = painted.body; vs.from = from; vs.to = to;
         vs.bind(painted.hits);
@@ -11785,12 +12202,38 @@ export class Visual implements IVisual {
         return s === "PY" ? (this.has.py ? "py" : null) : s === "PL" ? (this.has.plfy ? "plfy" : null) : "fcfy";
     }
 
-    /** numbers.fixedMax / fixedVarMax in data units (k/m/b suffixes); null = automatic */
+    /**
+     * numbers.fixedMax / fixedVarMax in data units (k/m/b suffixes); null = automatic.
+     * 1.10 (K1) a bound role scaleMax / scaleVarMax with a value above 0 wins (even when smaller)
+     */
     private fixedMax(): number | null {
+        if (this.roleScale.max != null) { return this.roleScale.max; }
         return parseAmount(String(this.settings?.numbersCard?.fixedMax?.value ?? ""));
     }
     private fixedVarMax(): number | null {
+        if (this.roleScale.varMax != null) { return this.roleScale.varMax; }
         return parseAmount(String(this.settings?.numbersCard?.fixedVarMax?.value ?? ""));
+    }
+    /**
+     * 1.10 (K2) numbers.fixedMin: the value axis reaches down at least to this amount (a negative
+     * number in data units; "-500k" and "500k" both read −500 000). null = automatic
+     */
+    private fixedMin(): number | null {
+        const raw = String(this.settings?.numbersCard?.fixedMin?.value ?? "").trim().replace(/^[-−]\s*/, "");
+        const v = parseAmount(raw);
+        return v == null ? null : -v;
+    }
+
+    /** 1.10 (K1) largest finite value above 0 of a bound scale role (scaleMax / scaleVarMax), else null */
+    private readScaleRole(dataView: DataView, role: string): number | null {
+        const col = (dataView.categorical?.values ?? []).find(v => v.source.roles && v.source.roles[role]);
+        if (!col) { return null; }
+        let best: number | null = null;
+        for (const v of col.values) {
+            const x = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+            if (isFinite(x) && x > 0 && (best == null || x > best)) { best = x; }
+        }
+        return best;
     }
 
     // ---------------- 1.1 Paket B: finance features ----------------
@@ -12337,7 +12780,124 @@ export class Visual implements IVisual {
 
     private isHighlighted(node: PnlNode): boolean {
         const hl = this.highlightSet();
-        return hl.size > 0 && (hl.has(node.row.name.trim().toLowerCase()) || hl.has(node.row.id.trim().toLowerCase()));
+        if (hl.size === 0) { return false; }
+        const name = node.row.name.trim().toLowerCase(); const id = node.row.id.trim().toLowerCase();
+        if (hl.has(name) || hl.has(id)) { return true; }
+        // 1.10 an address Row@Period[@Scenario] highlights its row wherever no single value can carry
+        // the mark (band, tables): the address falls back to its row
+        return this.hlParsed().addr.some(a => a.row === name || a.row === id);
+    }
+
+    /** 1.10 columns.highlightTarget: auto (default) | all | value | delta | deltaPct */
+    private highlightTarget(): "auto" | "all" | "value" | "delta" | "deltaPct" {
+        const v = String(this.settings?.columnsCard?.highlightTarget?.value?.value ?? "auto");
+        return v === "all" || v === "value" || v === "delta" || v === "deltaPct" ? v : "auto";
+    }
+
+    /**
+     * 1.10 columns.highlight read as row tokens and addresses: a token that names a row (name or id,
+     * case-insensitive) is a row, always, even with an "@" in it; otherwise "Row@Period" or
+     * "Row@Period@Scenario" (AC, FC, PL, PY) is an address; anything else stays a row token (it
+     * simply matches nothing). Memoized per text and model version.
+     */
+    private hlParsed(): { rows: Set<string>; addr: { row: string; period: string; scen: string | null }[] } {
+        const raw = String(this.settings?.columnsCard?.highlight?.value ?? "");
+        const key = raw + "\u0001" + this.modelVer;
+        if (this.hlParseMemo && this.hlParseMemo.key === key) { return this.hlParseMemo.val; }
+        const names = new Set<string>();
+        if (this.model) {
+            for (const n of this.model.byId.values()) { names.add(n.row.name.trim().toLowerCase()); names.add(n.row.id.trim().toLowerCase()); }
+        }
+        const rows = new Set<string>();
+        const addr: { row: string; period: string; scen: string | null }[] = [];
+        for (const t of raw.split(",").map(x => x.trim().toLowerCase()).filter(x => x !== "")) {
+            if (names.has(t) || !t.includes("@")) { rows.add(t); continue; }
+            const parts = t.split("@").map(x => x.trim());
+            const scen = parts.length === 3 ? parts[2] : null;
+            if (parts.length < 2 || parts.length > 3 || parts[0] === "" || parts[1] === ""
+                || (scen != null && !["ac", "fc", "pl", "py"].includes(scen))) { rows.add(t); continue; }
+            addr.push({ row: parts[0], period: parts[1], scen });
+        }
+        const val = { rows, addr };
+        this.hlParseMemo = { key, val };
+        return val;
+    }
+
+    /** 1.10 does a tree card need its ringable numbers: an ellipse style and the row or an address of it */
+    private treeHlActive(node: PnlNode): boolean {
+        if (this.highlightStyle() === "band" || this.highlightSet().size === 0) { return false; }
+        const P = this.hlParsed();
+        const name = node.row.name.trim().toLowerCase(); const id = node.row.id.trim().toLowerCase();
+        return P.rows.has(name) || P.rows.has(id) || P.addr.some(a => a.row === name || a.row === id);
+    }
+
+    /**
+     * 1.10 the ellipses of a tree card. An address rings the column value of its period (with a
+     * scenario only the number of that scenario: the front column AC / FC or the plan-only value);
+     * the row itself rings by columns.highlightTarget: value = the last printed value of the front
+     * column (compact card: its value, bridge: the AC row), delta = the last printed Δ (Δ columns,
+     * the Δ row of the bridge), deltaPct = the Δ % in the card head (with the status indicator), all =
+     * every one of them, auto = delta, else deltaPct. A number the card does not print gets no ring.
+     */
+    private treeEllipses(g: SVGGElement, node: PnlNode, cands: TreeHlCand[], card: { x: number; y: number; w: number; h: number }): void {
+        const P = this.hlParsed();
+        const name = node.row.name.trim().toLowerCase(); const id = node.row.id.trim().toLowerCase();
+        const out: TreeHlCand[] = [];
+        const add = (c: TreeHlCand | undefined): void => { if (c && !out.includes(c)) { out.push(c); } };
+        const months = this.model?.months ?? [];
+        for (const a of P.addr) {
+            if (a.row !== name && a.row !== id) { continue; }
+            const idx = months.findIndex(m => m.trim().toLowerCase() === a.period || this.monthLabel(m).trim().toLowerCase() === a.period);
+            if (idx < 0) { continue; }
+            add(cands.find(c => c.kind === "value" && c.i === idx && (a.scen == null || c.scen === a.scen)));
+        }
+        if (P.rows.has(name) || P.rows.has(id)) {
+            const vals = cands.filter(c => c.kind === "value");
+            const front = vals.filter(c => c.scen === "ac" || c.scen === "fc");
+            const last = (arr: TreeHlCand[]): TreeHlCand | undefined => arr[arr.length - 1];
+            const value = last(front.length ? front : vals);
+            const delta = last(cands.filter(c => c.kind === "delta"));
+            const dpct = last(cands.filter(c => c.kind === "deltaPct"));
+            const tg = this.highlightTarget();
+            if (tg === "value") { add(value); }
+            else if (tg === "delta") { add(delta); }
+            else if (tg === "deltaPct") { add(dpct); }
+            else if (tg === "all") { cands.forEach(add); }
+            else { add(delta ?? dpct); }
+        }
+        const ns = "http://www.w3.org/2000/svg";
+        const ink = this.hc ? this.hc.fg : C.ac;
+        for (const c of out) {
+            const t = c.el;
+            const fs = Number(t.getAttribute("font-size")) || 9;
+            const bold = (t.getAttribute("font-weight") ?? "") !== "";
+            // 1.10 (review) only the printed text: no <title> (tooltip), a <tspan> in its own size
+            let w = 0;
+            t.childNodes.forEach(n => {
+                if (n.nodeType === 3) { w += this.megaMeasure(n.textContent ?? "", fs, bold, false); }
+                else if (n.nodeName === "tspan") {
+                    const sp = n as SVGTSpanElement;
+                    w += this.megaMeasure(sp.textContent ?? "", Number(sp.getAttribute("font-size")) || fs,
+                        (sp.getAttribute("font-weight") ?? (bold ? "600" : "400")) !== "400", false);
+                }
+            });
+            const x = Number(t.getAttribute("x")) || 0; const y = Number(t.getAttribute("y")) || 0;
+            const anchor = t.getAttribute("text-anchor") ?? "start";
+            const cx = anchor === "end" ? x - w / 2 : anchor === "middle" ? x : x + w / 2;
+            const e = document.createElementNS(ns, "ellipse");
+            // the ring stays inside its card (a number near the edge gets a tighter ring)
+            const cy = y - fs * 0.32;
+            const rx = Math.max(w / 2 + 1, Math.min(w / 2 + Math.max(3, fs * 0.45), cx - card.x - 1, card.x + card.w - 1 - cx));
+            const ry = Math.max(fs * 0.6, Math.min(fs * 0.78, cy - card.y - 1, card.y + card.h - 1 - cy));
+            e.setAttribute("cx", cx.toFixed(2)); e.setAttribute("cy", cy.toFixed(2));
+            e.setAttribute("rx", rx.toFixed(2)); e.setAttribute("ry", ry.toFixed(2));
+            e.setAttribute("fill", "none"); e.setAttribute("stroke", ink); e.setAttribute("stroke-width", "1.4");
+            e.setAttribute("pointer-events", "none");
+            e.setAttribute("data-pnl", "tree-ellipse");
+            e.setAttribute("data-kind", c.kind);
+            if (c.i != null) { e.setAttribute("data-i", String(c.i)); }
+            g.appendChild(e);
+        }
     }
 
     /** the ink (C.ac) as rgba — ChartKitchen's emphasis band is ink at 7 % */

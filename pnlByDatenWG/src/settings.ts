@@ -55,6 +55,19 @@ const highlightStyleItems: LocEnumMember[] = [
     { value: "both", displayName: "Band and ellipse", key: "Enum_HighlightStyle_Both" },
 ];
 
+/**
+ * 1.10 which number the ellipse rings (ChartKitchen chart.highlightTarget, same values and names);
+ * "auto" keeps the 1.8.2 behaviour: mega table the Δ number of the first Δ bar or waterfall
+ * column of the last block, driver tree the Δ of the card
+ */
+const highlightTargetItems: LocEnumMember[] = [
+    { value: "auto", displayName: "Automatic (Δ number, as before)", key: "Enum_HlTarget_Auto" },
+    { value: "all", displayName: "All numbers of the category", key: "Enum_HlTarget_All" },
+    { value: "value", displayName: "Value", key: "Enum_HlTarget_Value" },
+    { value: "delta", displayName: "Variance Δ", key: "Enum_HlTarget_Delta" },
+    { value: "deltaPct", displayName: "Variance Δ %", key: "Enum_HlTarget_DeltaPct" },
+];
+
 const scalingItems: LocEnumMember[] = [
     { value: "auto", displayName: "Auto", key: "Enum_Scaling_Auto" },
     { value: "none", displayName: "None", key: "Enum_Scaling_None" },
@@ -67,6 +80,14 @@ const periodSortItems: LocEnumMember[] = [
     { value: "auto", displayName: "Automatic", key: "Enum_PeriodSort_Auto" },
     { value: "data", displayName: "Data order (fiscal year)", key: "Enum_PeriodSort_Data" },
     { value: "calendar", displayName: "Calendar year", key: "Enum_PeriodSort_Calendar" }
+];
+
+/** 1.9 columns.reportMonth: which month the month block, the _YTD window and the "_Nov" marker talk about */
+const reportMonthItems: LocEnumMember[] = [
+    { value: "ac", displayName: "Last month with AC data", key: "Enum_ReportMonth_Ac" },
+    { value: "minuend", displayName: "Last month of the analysed scenario", key: "Enum_ReportMonth_Minuend" },
+    { value: "period", displayName: "Last month of the period", key: "Enum_ReportMonth_Period" },
+    { value: "fixed", displayName: "Fixed month (text field)", key: "Enum_ReportMonth_Fixed" }
 ];
 
 const colorModeItems: LocEnumMember[] = [
@@ -387,6 +408,17 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
     periodSort = dropdown("periodSort", "Columns_PeriodSort", "Period sort order",
         "Automatic reads YYYY-MM keys, dates and month names; data order keeps the model's own sequence (fiscal years). Default: Automatic",
         periodSortItems);
+    /**
+     * 1.9 the report month (see reportmonth.ts): the last AC month (default, the
+     * behaviour up to 1.8), the last month of the analysed scenario, the last
+     * month of the period or a fixed month. A bound role reportMonth wins.
+     */
+    reportMonth = dropdown("reportMonth", "Columns_ReportMonth", "Report month",
+        "Month of the month block, end of the _YTD window and of the \"_Nov\" marker (also the reporting date of stocks). Last month with AC data: as before (without AC the last month of the period). Last month of the analysed scenario: FC also counts the AC months (AC&FC), PL its PL months. Last month of the period: meant for a period cut by a slicer; with AC as the analysed scenario the months after the last actuals otherwise show empty AC against full comparison values. Fixed month: the text field below. A bound report month field wins. Default: last month with AC data",
+        reportMonthItems);
+    reportMonthFixed = textInput("reportMonthFixed", "Columns_ReportMonthFixed", "Fixed report month",
+        "Period key (2026-11), month name (Nov, November) or number 1 to 12. With two years on the axis the later month counts. No match or empty: the default report month and a note below the table. Default: empty",
+        "e.g. 2026-11 or Nov");
     pctRevenue = toggle("pctRevenue", "Columns_PctRev", "% of revenue column",
         "Share of every row in the revenue base row, next to AC. Default: on", true);
     revenueBase = textInput("revenueBase", "Columns_RevBase", "Revenue base row (id or name)",
@@ -403,6 +435,9 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
         "e.g. EBIT, Net income");
     highlightStyle = dropdown("highlightStyle", "Columns_HighlightStyle", "Highlight style",
         "Band over the whole row, or (mega table) an ellipse around the row's Δ number in the first Δ bar or waterfall column of the last block, as the IBCS sheets 12G and 12H mark the numbers of the message. Default: band", highlightStyleItems);
+    /** 1.10 the number the ellipse rings (mega table and driver tree), visible with an ellipse style */
+    highlightTarget = dropdown("highlightTarget", "Columns_HighlightTarget", "Ellipse around",
+        "Only with an ellipse: which number of a highlighted row is ringed. Automatic as before (mega table: the Δ number of the first Δ bar or waterfall column of the last block; driver tree: the Δ of the card). Value, variance Δ or variance Δ %: that number of the last block (mega table) or of the card (driver tree). All numbers: every number of the row. An address Row@Period (e.g. ROI@2026) rings that column value of a tree card. Default: automatic", highlightTargetItems);
     /**
      * Materiality (ChartKitchen chart.materialityAbs / materialityPct): Δ
      * numbers, bars and pins below the threshold are dampened to the soft ink.
@@ -426,6 +461,9 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
     // 1.8 (B07) short series (years): every column carries its value and its period
     treeAllLabels = toggle("treeAllLabels", "Columns_TreeAllLabels", "Label every period on the cards",
         "Every column of the card chart carries its value and its period, the first plan period is named. For short series such as years (ROI tree). As in the sheet 11A (1.8.3): one decimal per card, negative actuals middle gray, plan periods lightly filled, a line between actual and plan (not in high contrast, not against PY). Off: first, last and extreme value only. Default: off", false);
+    // 1.10 (sheet 11A) the cards grow until the tree fills the tile
+    treeFill = toggle("treeFill", "Columns_TreeFill", "Cards fill the tile",
+        "The cards grow in width until the tree fills the tile width and in height up to the tile height; the type grows with the smaller of both, at most ×1.6. Values and periods on the cards stay at least 10 px. The template 11A switches it on. Default: off", false);
 
     // ---- mega table (IBCS templates T01–T04, 12A–12H, 1.7 T05A / T05B) ----
     template = dropdown("template", "Mega_Template", "Template (IBCS table)",
@@ -507,8 +545,8 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
         description: "Classic table, bars and waterfall",
         descriptionKey: "Desc_Columns_GroupGeneral",
         slices: [this.preset, this.colAc, this.colPy, this.colPl, this.colFc, this.colDelta,
-            this.reference, this.barOverlap, this.barTriangles, this.periodSort, this.pctRevenue, this.revenueBase,
-            this.hideZeroRows, this.fitWidth, this.exportExpandAll, this.highlight, this.highlightStyle, this.materialityAbs, this.materialityPct]
+            this.reference, this.barOverlap, this.barTriangles, this.periodSort, this.reportMonth, this.reportMonthFixed, this.pctRevenue, this.revenueBase,
+            this.hideZeroRows, this.fitWidth, this.exportExpandAll, this.highlight, this.highlightStyle, this.highlightTarget, this.materialityAbs, this.materialityPct]
     });
 
     mega = new formattingSettings.Group({
@@ -535,7 +573,7 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
         description: "Start of the tree and Sankey views — visible in those views",
         descriptionKey: "Desc_Columns_GroupTree",
         collapsible: true,
-        slices: [this.treeRoot, this.treeLevel, this.treeCard, this.treeStatus, this.treeAllLabels]
+        slices: [this.treeRoot, this.treeLevel, this.treeCard, this.treeStatus, this.treeAllLabels, this.treeFill]
     });
 
     name: string = "columns";
@@ -597,13 +635,17 @@ export class NumbersCardSettings extends FormattingSettingsCard {
     fixedMax = textInput("fixedMax", "Numbers_FixedMax", "Scale minimum-maximum (values)",
         "Value bars and value cascades are scaled at least up to this amount — identical scales across several visuals (IBCS). Data units, k / m / b allowed (e.g. 1.5m). Larger values still widen the scale. Empty = automatic",
         "e.g. 2m");
+    /** 1.10 (K2) the value axis reaches down at least to this amount (ChartKitchen scale.fixedMin) */
+    fixedMin = textInput("fixedMin", "Numbers_FixedMin", "Scale maximum-minimum (values)",
+        "Value bars and value cascades reach down at least to this negative amount — the counterpart of the minimum maximum for identical scales with negative values. Data units, k / m / b allowed (e.g. -500k; the sign may be left out). Smaller values still widen the scale. Like the minimum maximum it reserves room for its number left of the axis, so it costs some scale even without negative data. Empty = automatic",
+        "e.g. -500k");
     fixedVarMax = textInput("fixedVarMax", "Numbers_FixedVarMax", "Scale minimum-maximum (Δ)",
         "Same for the Δ bars and integrated Δ waterfalls (symmetric ±). Data units, k / m / b allowed. Empty = automatic",
         "e.g. 250k");
 
     slices = [this.scaling, this.unitText, this.decimals, this.pctDecimals, this.sheetPctDecimals, this.ppUnit, this.roundedZero, this.marginRel, this.marginAxisPp,
         this.financeFormat, this.sumSafeRounding,
-        this.fixedMax, this.fixedVarMax];
+        this.fixedMax, this.fixedMin, this.fixedVarMax];
 }
 
 /**
@@ -960,6 +1002,9 @@ export function applyPaneGates(m: VisualFormattingSettingsModel, ctx: PaneContex
     c.revenueBase.visible = c.pctRevenue.value || c.pctOfRevenue.value;
     const fy = has == null || has.fy !== false;
     c.periodSort.visible = period;
+    // 1.9 the report month needs the period field; its text field belongs to the mode "fixed"
+    c.reportMonth.visible = period;
+    c.reportMonthFixed.visible = period && String(c.reportMonth.value?.value ?? "ac") === "fixed";
     // the own-selection switches only matter for the preset that reads them
     const custom = String(c.preset.value?.value ?? "full") === "custom";
     for (const s of [c.colAc, c.colPy, c.colPl, c.colFc, c.colDelta]) { s.visible = custom; }
@@ -1007,6 +1052,9 @@ export function applyPaneGates(m: VisualFormattingSettingsModel, ctx: PaneContex
     // 1.8.4 the pin cap and the fence factor of every capped family
     c.capPins.visible = pins;
     c.capFactor.visible = (pins && c.capPins.value) || (bars && c.capBars.value);
+
+    // 1.10 the ellipse target belongs to a style that draws an ellipse
+    c.highlightTarget.visible = String(c.highlightStyle.value?.value ?? "band") !== "band";
 
     const t = m.titleCard;
     for (const s of [t.unitLine, t.measureLine, t.periodLine, t.message, t.autoMessage, t.headline, t.footer, t.filterFooter]) {

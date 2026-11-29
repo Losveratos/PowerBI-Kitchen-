@@ -1,5 +1,141 @@
 # Changelog — P&L Statement byDatenWG
 
+## 1.10.0.0 (2026-11-28): ROI-Baum 11A füllt die Kachel, Ellipse am Knoten, Skalenwerte am DOM
+
+Ziel ist das Blatt 11A (ROI-Baum) und die Skalen-Schnittstelle der dwg CLI. Laut Template-Prüfstand
+belegte der Baum in der Blatt-Kachel (1 566 × 742 px) nur etwa 690 px, Werte und Jahre standen bei 7 bis
+9 px, die Ellipse um „19,2 bei 2026 PL“ fehlte, die FC-Zahl lag auf der PL-Kontur und der Tag „AC&FC“
+unter dem ersten Jahr ragte aus der Karte. IBCS dient nur als Bezug.
+
+- **Neue Eigenschaft `columns.treeFill`** (Gruppe Werttreiberbaum, nach `treeAllLabels`, Standard aus):
+  die Karten wachsen in der Breite, bis der Baum die Kachelbreite füllt, und in der Höhe bis zur
+  Kachelhöhe (die Abstände wachsen mit); die Schrift wächst mit der kleineren der beiden Reserven,
+  höchstens ×1,6. Werte und Perioden auf den Karten bleiben mindestens 10 px groß, der Rest der Karte
+  passt sich an, aber nur, wo das passt: würde ein Jahr gekürzt, eine Zahl breiter als ihr Platz oder
+  eine Zahl der Mini-Brücke aus der Karte laufen, zeichnet der Baum ohne Untergrenze (in schmalen
+  Kacheln wie 600 × 742 oder 640 × 360 die kompakten Karten wie ohne `treeFill`). Die Vorlage 11A
+  (Galerie, Report-Ansichten) schreibt `treeFill = true`; sie ist kein Mega-Template, eine eigene
+  Schalterliste braucht es nicht. Die Kachel-Ansicht (Zoom auf eine Karte) und das Hover-Panel zeichnen
+  ohne Untergrenze, auch nach einem gefüllten Baum.
+  Mit `layout.maximize` und `treeFill` gilt `treeFill`. Gemessen (Stufe q2): Baum 1 534 statt 596 px
+  breit, 549 statt 466 px hoch, Werte und Jahre 10 px.
+- **Notationskorrektur Zahl an der Plan-Kontur (ändert bestehende Bäume):** die Zahl einer Säule mit
+  PL-Kontur dahinter (FC-Säule, auch eine AC-Säule eines Monats mit Plan) steht jetzt immer über der
+  höheren von Säule und Kontur. Bis 1.9 saß sie auf der Säule und überdeckte eine höhere Kontur. Gilt in
+  jedem Baum mit PL als Referenz, mit und ohne `treeAllLabels`; Bild ändert sich nur, wo die Kontur höher
+  ist als die Säule.
+- **Notationskorrektur Szenario-Tags (ändert Bäume mit `treeAllLabels`):** „AC“ unter dem ersten
+  Ist-Jahr, „FC“ unter dem ersten Prognose-Jahr, „PL“ unter dem ersten reinen Planjahr; bis 1.9 stand
+  unter dem ersten Jahr der Code der ganzen Reihe („AC&FC“). Die Trennlinie steht vor dem ersten Planjahr
+  wie in 1.8.3, ohne Planjahre vor dem ersten Prognose-Jahr. Der zweizeilige Tag bleibt in der Karte
+  (die Diagrammfläche gibt dafür etwa 3 px ab); zentrierte Tags rücken an den Kartenrand, statt
+  überzulaufen.
+- **Neue Eigenschaft `columns.highlightTarget`** (`auto` Standard, `all`, `value`, `delta`, `deltaPct`;
+  Anzeigenamen wie ChartKitchen `chart.highlightTarget`, sichtbar mit Stil Ellipse oder Band und Ellipse):
+  welche Zahl einer hervorgehobenen Zeile die Ellipse umkreist. `auto` ist das Verhalten von 1.8.2
+  (Mega-Tabelle: Δ-Zahl der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks). Mega-Tabelle:
+  `value` die Wertspalte des analysierten Szenarios im letzten Block (sonst seine Wert-Kaskade),
+  `delta` die erste Δ-Zahlenspalte (sonst die erste Δ-Balken- oder Wasserfallspalte), `deltaPct` die
+  erste Δ%-Spalte (sonst die Pins), `all` jede Zahl der Zeile. Werttreiberbaum (neu, bis 1.9 wirkte die
+  Hervorhebung dort nicht): `value` der zuletzt gedruckte Wert der Karte, `delta` das letzte gedruckte Δ
+  (Δ-Säulen, Δ-Zeile der Mini-Brücke), `deltaPct` das Δ% im Kartenkopf (mit Status-Indikator), `auto` Δ,
+  sonst Δ%. Der Ring misst nur die gedruckte Zahl (ohne Tooltip, ohne Einheit) und bleibt in seiner
+  Karte, auch auf kompakten Karten.
+- **Adressen in `columns.highlight`:** `Zeile@Periode[@Szenario]`, z. B. `ROI@2026` oder `ROI@2026@PL`
+  (Szenario AC, FC, PL oder PY), umkreist im Baum den gedruckten Säulenwert dieser Periode (steht eine
+  FC-Säule vor der PL-Kontur, ist die gedruckte Zahl die FC-Zahl: dann `@FC` oder ohne Szenario, `@PL`
+  trifft nichts). Ein Text, der eine Zeile
+  exakt trifft, ist immer eine Zeile; unbekannte Adressen werden still übersprungen; mit Stil Band und in
+  Tabellen gilt die Adresse für ihre Zeile. Blatt 11A: `highlight = ROI@2026`,
+  `highlightStyle = ellipse`.
+- **K3 Skalenwerte am DOM** (keine Eigenschaft): je Wertachse ein leeres `<g data-icd="scale">` als
+  letztes Kind der SVG-Wurzel, mit den Attributen und Bedeutungen von ChartKitchen 1.60 (`data-axis`,
+  `data-dir`, `data-min`, `data-max`, `data-len`, `data-zero`, `data-px`, `data-fixed`, `data-path`,
+  `data-cell`, `data-zoom`, `data-kind`, `data-panel`, `data-cap`). Mega-Tabelle: jede Diagrammspalte
+  eines Betrags (Δ-Balken `bar`/`delta`, Δ-Wasserfall `waterfall`/`bridge`, Wert-Kaskade
+  `cascade`/`main` bzw. `ref`), Marken am Ende des Body-SVG, auch nach dem Nachzeichnen eines
+  Zeilenfensters. Balken- und Wasserfall-Ansicht: Wertbalken (`main`), Wasserfall (`bridge`) und
+  Δ-Balken (`delta`) in einem eigenen SVG ohne Größe nach der Tabelle (die Zellen zeichnen je Zeile ein
+  SVG). Keine Marke für Pins (Δ%), KPI-Zeilen und den Baum. Domain wie gezeichnet in Dateneinheiten
+  (Platz für Beschriftungen eingeschlossen), `data-px` = `data-len` / (`data-max` − `data-min`),
+  `data-path` `combined` (eine Skala je Einheit über alle Blöcke) oder `reduced` (Δ mit Lupe, `data-zoom`
+  = Faktor). `data-fixed` = 1, wenn ein fester Wert den Maßstab der Einheit bestimmt (Wert-Kaskaden und
+  Δ-Spalten teilen ihn, dann alle Marken der Einheit) oder eine Ausreißerzone kappt. Das Bild bleibt
+  gleich.
+- **K2 `numbers.fixedMin`** (Text in Dateneinheiten wie `fixedMax`, k / m / b, nach `fixedMax`; `-500k`
+  und `500k` bedeuten beide −500 000): Wert-Kaskaden der Mega-Tabelle, Wertbalken und Wasserfall der
+  klassischen Ansichten reichen nach unten mindestens bis dorthin; kleinere Daten erweitern weiter.
+  Δ-Achsen bleiben symmetrisch (kein `fixedVarMin`, wie ChartKitchen). „Skala fixiert“ nennt den Wert
+  (`UI_ScaleFixedMin`). Wie `fixedMax` reserviert der Wert Platz für seine Zahl (links der Achse): knapp
+  unter null kostet er auch ohne negative Daten etwas Maßstab; ohne Wirkung bleibt er nur, wenn die Daten
+  schon weiter links reichen.
+- **K1 Datenrollen `scaleMax` und `scaleVarMax`** (Measure, numerisch, je max. 1, nach dem
+  Berichtsmonat): gebunden mit einem Wert über 0 gewinnt der größte Wert der Abfrage vor `fixedMax` bzw.
+  `fixedVarMax`, auch wenn er kleiner ist; leer oder ≤ 0 ohne Wirkung. Wie `reportMonth` nicht im
+  Fingerprint: ein Slicer, der den Wert ändert, zeichnet neu, ohne das Modell neu zu bauen. Feld-Intro des
+  Hubs nennt beide Rollen.
+- **Wirkung auf bestehende Berichte:** keine, bis auf die zwei Notationskorrekturen im Baum. DOM-Vergleich
+  aller 138 Bestands-Stufen gegen 1.9.0.0 (Marken herausgefiltert): abweichend nur t11c (ROI-Baum mit
+  allen Perioden: die Diagrammfläche gibt Platz für die zweite Tag-Zeile ab), p24 (Tour-Mini Baum mit PL,
+  Zahl über der Kontur) und p23 (Galerie: die Vorschau der Vorlage 11A zeigt die gefüllte Kachel).
+  Eine hervorgehobene Adresse mit „@“, die bis 1.9 nichts traf, hebt jetzt ihre Zeile hervor. Ein Bericht
+  mit `columns.highlight` und Stil Ellipse oder Band und Ellipse (etwa 12G, 12H) zeichnet in der
+  Baum-Ansicht jetzt Ringe (`auto`: Δ, sonst Δ % im Kartenkopf); bis 1.9 wirkte die Hervorhebung im Baum
+  nicht. Mega-Tabelle mit `auto` unverändert.
+- **Tests:** `test/mega-shot.js` Stufen q1 bis q22 (11A ohne und mit `treeFill`, FC vor PL, Ellipse je
+  Ziel in Baum und Mega-Tabelle, hoher Kontrast, K3 gegen die gezeichneten Balken und Kaskaden, K2, K1),
+  `test/tree-interact.js` (`treeFill` bei 1 566 und 1 200 px, Mindestschrift, Kontur, Tags, Maximieren),
+  `test/hub-test.js` (Rollen, Eigenschaften, Vorlage 11A), `test/ease-interact.js` (Rollenreihenfolge).
+  Nach dem Review: Stufen q23 bis q28 (kompakte Karten mit Ringen, 11A in 600 × 742, 640 × 360 und
+  800 × 742, ganzer P&L-Baum mit Mini-Brücken und `treeFill`, Berichtsmonat zusammen mit `scaleVarMax`)
+  mit Prüfung der Ringbreite gegen die Zahl (höchstens 8 px Rand je Seite, nur die eigene Zahl, in der
+  Karte), gekürzter Tags und überdeckter Zahlen, Kachel-Ansicht nach Baum gleich direkt geöffnet, Δ-Balken
+  der Balken-Ansicht gegen ihre Marke. `test/shot.js` (`test:render`): ein Label ab x = 0 darf den
+  Überhang seines ersten Glyphs haben (bis 1,5 px; „Jan“ der Sparkline in p6, „J“ in Segoe UI: −1,0 px,
+  seit jeher), alle anderen weiter 0,5 px; der ganzseitige Screenshot bekommt 120 s.
+
+## 1.9.0.0 (2026-11-27): wählbarer Berichtsmonat
+
+Die Blätter T01D, T02E und T02F zeigen „November FC“, obwohl das Ist nur bis August reicht. Bis 1.8.5
+hing der Berichtsmonat (Monatsblock, Ende des _YTD-Fensters, Kopfmarke „_Nov“, Stichtag der Bestände,
+Kreuzhervorhebung) immer am letzten Monat mit AC-Daten; der FC-Monatsblock stand dann auf August.
+
+- **Neue Eigenschaft `columns.reportMonth`** (Karte Spalten & Mega-Table, Gruppe Tabelle nach der
+  Perioden-Sortierung, sichtbar mit gebundener Periode): `ac` letzter Monat mit AC-Daten (Standard, wie
+  bisher), `minuend` letzter Monat des analysierten Szenarios (FC zählt die AC-Monate mit, AC&FC; PL die
+  PL-Monate; die klassischen Ansichten analysieren AC), `period` letzter Monat der Periode (gedacht für
+  eine per Slicer gekürzte Periode), `fixed` mit dem Textfeld **`columns.reportMonthFixed`**
+  (Periodenschlüssel `2026-11`, Monatsname auch in der Berichtssprache, Nummer 1 bis 12; bei zwei Jahren
+  der spätere Monat).
+- **Neue Daten-Rolle „Berichtsmonat“ (`reportMonth`)**: Measure mit Text oder Zahl (`2026-11`, `Nov`, `11`, `202611`; ein Datum als Text oder Zahl liefern),
+  etwa `SELECTEDVALUE` einer eigenen, nicht verbundenen Monatstabelle. Gebunden und nicht leer gewinnt sie
+  vor der Eigenschaft; die Periodenachse behält alle Monate (FY-Blöcke, 12G). Ein Slicer-Wechsel baut das
+  Modell nicht neu auf und lässt die Auswahl stehen.
+- **Kein Treffer oder leerer fester Monat:** der Standard-Berichtsmonat und ein Hinweis in den Fußnoten
+  (`UI_RmMiss`, `UI_RmEmpty`).
+- **Nur der Monat wandert** (Wertebildung unverändert): Monatsblock = Wert des Szenarios im Berichtsmonat,
+  _YTD = Januar bis Berichtsmonat je Szenario. Weicht der Berichtsmonat vom Standard ab, lesen auch Balken,
+  Wasserfall-YTD, Baum (Mini-Brücke, Karten, Kachel-Raster), % vom Umsatz und die KPI-Zeilen dasselbe
+  Fenster (Marge aus den Fensterwerten, `engine.windowValue(…, kpiWindow)`; in Spalten-Kategorien im
+  Modell der jeweiligen Kategorie). FY-Block und FY-Logik der
+  Engine bleiben unverändert. Ein FC-Measure, das selbst AC&FC liefert, ergibt das Blatt.
+- **Templates:** T01D, T02E, T02F, T03B, T04D und T04E schreiben beim (Neu-)Anwenden
+  `reportMonth = minuend`, alle anderen Templates `ac`, „off“ lässt die Eigenschaft stehen. Ein geänderter,
+  gespeicherter Wert bietet „↺ Zum Template zurück“ an.
+- **Wirkung auf bestehende Berichte: keine.** Ohne Eigenschaft und Rolle gilt `ac`, Berichte rendern wie
+  1.8.5 (DOM-Vergleich aller Bestands-Stufen gegen 1.8.5). Berichte mit schon angewendetem FC-Template
+  bleiben beim Standard, bis das Template neu angewendet oder die Eigenschaft gesetzt wird; es gibt keine
+  Migration. Die Zahl am Wasserfall-Balken im Monatsblock liest unter dem Standard weiter den letzten
+  Periodenmonat (Backlog).
+- **Hinweis für PBIR und dwg:** beim Vorkonfigurieren `template` und `templateApplied` immer zusammen
+  schreiben, bei den FC-Templates zusätzlich `reportMonth: 'minuend'`. Ohne `templateApplied` wendet das
+  Visual das Template beim ersten Rendern an und überschreibt die geschriebenen Schalter.
+- **Tests:** `test/engine-test.js` (Index je Modus, Monatsauflösung, Rolle vor Eigenschaft, KPI-Fenster),
+  `test/hub-test.js` und `test/hub-interact.js` (Template-Schalter), Mega-Shot-Stufen m87 bis m100 und
+  p31 bis p35 (T01D, T02E, T02F je mit und ohne AC-Daten, Berichtsmonat vor dem letzten Ist in Tabelle,
+  Mega-Tabelle, Balken, Wasserfall, Baum und mit Spalten-Kategorie) sowie Interaktion (Rollenwechsel, Leser-Szenario,
+  „↺ Zum Template zurück“, Rolle ohne Treffer).
+
 ## 1.8.5.0 (2026-11-27): fixierter Spaltenkopf bei breiter Tabelle
 
 - **Der fixierte Spaltenkopf der klassischen Tabelle steht wieder über seinen Spalten**

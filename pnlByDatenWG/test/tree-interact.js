@@ -3271,6 +3271,71 @@ function tidyChecks(geom, tag) {
             JSON.stringify([na.es, na.ja]));
     }
 
+    // ---- 1.10 columns.treeFill (sheet 11A): the cards fill the tile in width and height, values and periods
+    // at least 10 px, the number over the higher of column and plan outline, every tag inside its card;
+    // the fill follows a resize, maximize keeps its own growth without treeFill
+    {
+        const tf = await page.evaluate(() => {
+            const base = { titleBlock: { unitLine: "Alpha Software Corporation, Germany", measureLine: "ROI tree" },
+                toolbar: { show: false }, hierarchy: { defaultLevel: 0 }, numbers: { pctDecimals: 1 },
+                columns: { treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true },
+                state: { uiState: JSON.stringify({ view: "tree", treeV: 2 }) } };
+            const d = document.createElement("div");
+            d.className = "stage"; d.id = "tf110"; d.style.cssText = "width:1566px;height:742px;";
+            document.body.appendChild(d);
+            const v = new PnlByDatenWG.Visual({ element: d, host: makeHost("en-US") });
+            // FC in the plan years in front of a higher plan: the outline rule and the FC tag
+            const rows = MEGA_DEMO.roi().map(r => r.values.pl != null ? { ...r, values: { ...r.values, fc: r.values.pl * 0.9 } } : r);
+            const read = (w, h, cols) => {
+                d.style.width = w + "px"; d.style.height = h + "px";
+                v.update({ dataViews: [dvRows(rows, { ...base, columns: { ...base.columns, ...cols } })], viewport: { width: w, height: h }, type: 2 });
+                const svg = [...d.querySelectorAll("svg")].find(s => s.querySelector(":scope > g[transform='translate(6,6)']"));
+                const box = (e) => e.getBoundingClientRect();
+                const cards = [...svg.querySelectorAll("rect[rx='4'][stroke-width='1']")].filter(r => +r.getAttribute("height") > 40).map(box);
+                const texts = [...svg.querySelectorAll("text")];
+                const lbl = texts.filter(t => /^[−-]?\d+([.,]\d+)?$|^(20\d\d|AC|PL|FC)$/.test(t.textContent));
+                const tags = texts.filter(t => /^(20\d\d|AC|PL|FC|AC&FC)$/.test(t.textContent));
+                const inCard = (t) => { const b = box(t); return cards.some(c => b.left >= c.left - 0.5 && b.right <= c.right + 0.5 && b.top >= c.top - 0.5 && b.bottom <= c.bottom + 0.5); };
+                const rects = [...svg.querySelectorAll("rect")].filter(r => !r.getAttribute("rx") && !r.getAttribute("fill-opacity") && +r.getAttribute("height") > 1.5).map(box);
+                const overBad = lbl.filter(t => /^\d/.test(t.textContent) && t.getAttribute("text-anchor") === "middle").filter(t => {
+                    const b = box(t); const cx = (b.left + b.right) / 2;
+                    return rects.some(r => r.left <= cx + 1 && r.right >= cx - 1 && r.top < b.bottom + 30 && r.bottom > b.bottom && b.bottom > r.top + 1.5);
+                }).map(t => t.textContent);
+                return { w: +svg.getAttribute("width"), h: +svg.getAttribute("height"), room: w - 2 * 14 - 4,
+                    scroll: d.scrollHeight > d.clientHeight + 1 || d.scrollWidth > d.clientWidth + 1,
+                    minFs: Math.min(...lbl.map(t => +t.getAttribute("font-size"))), tagsIn: tags.filter(inCard).length, nTags: tags.length,
+                    codes: tags.map(t => t.textContent).filter(t => !/^20/.test(t)), overBad };
+            };
+            const out = { on: read(1566, 742, { treeFill: true }), small: read(1200, 600, { treeFill: true }),
+                off: read(1566, 742, { treeFill: false }), maxi: null };
+            out.maxi = (() => {
+                const r = read(1566, 742, { treeFill: false });
+                d.style.width = "1566px";
+                v.update({ dataViews: [dvRows(rows, { ...base, layout: { maximize: true } })], viewport: { width: 1566, height: 742 }, type: 2 });
+                const svg = [...d.querySelectorAll("svg")].find(s => s.querySelector(":scope > g[transform='translate(6,6)']"));
+                return { w0: r.w, w: +svg.getAttribute("width") };
+            })();
+            d.remove();
+            return out;
+        });
+        check("1.10 treeFill at 1 566 × 742 (sheet 11A): the tree fills the tile width (≥ 97 %), no scrolling",
+            tf.on.w >= 0.97 * tf.on.room && tf.on.w <= tf.on.room + 1 && !tf.on.scroll, JSON.stringify(tf.on));
+        check("1.10 treeFill follows a resize to 1 200 × 600 (≥ 97 % of the new width, no scrolling)",
+            tf.small.w >= 0.97 * tf.small.room && tf.small.w <= tf.small.room + 1 && !tf.small.scroll, JSON.stringify(tf.small));
+        check("1.10 treeFill: values and periods at least 10 px (1 566 and 1 200 px)", tf.on.minFs >= 10 && tf.small.minFs >= 10,
+            `${tf.on.minFs} / ${tf.small.minFs}`);
+        check("1.10 treeFill off: the compact cards of 1.9 (tree under half the tile, 7 px tags)", tf.off.w < 0.5 * 1566 && tf.off.minFs < 8,
+            JSON.stringify([tf.off.w, tf.off.minFs]));
+        check("1.10 the number of an FC column stands over the higher plan outline (1 566 and 1 200 px)",
+            tf.on.overBad.length === 0 && tf.small.overBad.length === 0, JSON.stringify([tf.on.overBad, tf.small.overBad]));
+        check("1.10 tags: AC under the first year, FC under the first forecast year, every tag inside its card",
+            tf.on.tagsIn === tf.on.nTags && tf.small.tagsIn === tf.small.nTags && tf.off.tagsIn === tf.off.nTags
+            && tf.on.codes.filter(c => c === "AC").length === 6 && tf.on.codes.filter(c => c === "FC").length === 6 && !tf.on.codes.includes("AC&FC"),
+            JSON.stringify([tf.on.tagsIn, tf.on.nTags, tf.small.tagsIn, tf.small.nTags, tf.off.tagsIn, tf.off.nTags, tf.on.codes]));
+        check("1.10 maximize without treeFill keeps its own growth (×0.8 to ×1.6, wider than the plain tree)", tf.maxi.w > tf.maxi.w0,
+            JSON.stringify(tf.maxi));
+    }
+
     await page.screenshot({ path: __dirname + "/tree-interact.png", fullPage: false });
     await browser.close();
 

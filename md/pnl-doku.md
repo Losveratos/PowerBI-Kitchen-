@@ -6,7 +6,7 @@ Power-BI-Visual · Enddokumentation
 
 Das IBCS-inspirierte GuV-Visual für Power BI: ein Statement direkt aus deiner Kontendimension — als klassische Tabelle oder als Mega-Table mit den IBCS-Templates T01–T04, 12A, 12G und 12H sowie Bilanz und Cashflow (T05A/T05B), dazu Struktur-Bars, Zeilen-Waterfall, Werttreiberbaum, Sankey und Kachel-Zoom. Diese Dokumentation führt vom Import über Datenmodell, Ansichten und Templates bis zur vollständigen Einstellungs-Referenz.
 
-Version · **1.8.5.0** · Stand · **2026-11-27** · IBCS-inspired
+Version · **1.10.0.0** · Stand · **2026-11-28** · IBCS-inspired
 
 ## Inhalt
 
@@ -21,7 +21,7 @@ Version · **1.8.5.0** · Stand · **2026-11-27** · IBCS-inspired
 9. [Interaktion](#interaction)
 10. [Abweichungen von den IBCS-Blättern](#deviations)
 11. [Troubleshooting](#faq)
-12. [Versionshinweis 1.8.5.0](#version)
+12. [Versionshinweis 1.10.0.0](#version)
 
 ## 01 · Was ist das Visual?
 
@@ -47,7 +47,7 @@ Die Notation folgt den **IBCS®-Prinzipien**: AC ausgefüllt in Dunkelgrau (#404
 
 > **Danke an IBCS.** Das Visual ist stark von den Ideen der IBCS® – International Business Communication Standards inspiriert. Ohne ihre großartigen Ressourcen, die außergewöhnlichen Inhalte und vor allem die bahnbrechende konzeptionelle Arbeit wäre so etwas wie dieses Visual nicht möglich gewesen. Dafür: Danke. Nicht gesponsert, nicht lizenziert und nicht mit der IBCS Association verbunden.
 
-Diese Anleitung beschreibt den Stand der Version **1.8.5.0**. Alle Standardwerte der Einstellungs-Referenz sind gegen das Settings-Modell des Visuals geprüft. Neu in 1.8.5: Der fixierte Spaltenkopf steht bei Tabellen, die breiter als die Kachel sind, wieder über seinen Spalten. Neu in 1.8.4: Δ% „n.a.“ bei Vorzeichenwechsel und Referenz 0, Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins mit Kopf und einstellbarer Ausreißer-Schwelle, der FY-Kopf AC&FC nach Blatt 12G, flache Listen ohne Leerzeilen, „Ganze Kachel nutzen“ ohne Überlauf und die gerundete Null ohne Vorzeichen in allen Templates (Kapitel 06, 08 und 09, [Notation seit 1.8.4](#notation184)). Neu in 1.8.3: Margenwerte in der Wertkaskade (12G), die Notation wie im Referenzblatt für 11A, 12G und 12H (Kapitel 08). Neu in 1.8.2: Ellipse um die Δ-Zahl hervorgehobener Zeilen, relative Änderung der Margen im Δ%-Feld und Margen-Δ an der Achse abschaltbar (Kapitel 08). Neu in 1.7.1: Kachel-Zoom mit eigener Abweichungszone und Skalierungshinweis, Bestände in der Kachel als Stände, Ist = 0 in ungebuchten Monaten als nicht gebucht (Kapitel 06 und 11). Neu in 1.7: **Bestand & Fluss** mit den Templates T05A Bilanz und T05B Cashflow (Kapitel 05 und 07), **⚡ Nur Ausnahmen** (Kapitel 09), die Karten **Fläche** und **Toolbar-Farben** (Kapitel 08) sowie **Cross-Highlight** im Sankey (Kapitel 06 und 09). Neu in 1.6: die fünfte Ansicht Sankey (Kapitel 06) und die Schalter „Ansichten anbieten“ (Kapitel 08). Neu seit 1.5: die Skalierung nach IBCS 2.0 / ISO 24896 als Standard in allen Ansichten (eine Skala je Einheit, Ausreißerzone, Skalenhinweis; Kapitel 06), einklappbare Bedienleisten (☰, Kapitel 08) und die Auto-Headline als ganzer Satz. Seit 1.3 und 1.4: der Start-Hub (Kapitel 03) mit Template-Galerie nach Zweck, „🚀 Loslegen“, Schriftgrößen-Leiste HD · Full HD · UHD und Doku-Knopf, ☰ Start als erster Toolbar-Knopf, „↺ Zum Template zurück“ samt Wiederanwenden und die ruhige Landing-Karte für Leser.
+Diese Anleitung beschreibt den Stand der Version **1.10.0.0**. Alle Standardwerte der Einstellungs-Referenz sind gegen das Settings-Modell des Visuals geprüft. Neu in 1.10: der [ROI-Baum 11A wie im Blatt](#roi11a) (die Karten füllen die Kachel, eine Adresse wie `ROI@2026` lässt die Ellipse einen einzelnen Wert umkreisen, *Ellipse um* wählt die Zahl auch in der Mega-Tabelle) und die [Skala per Measure](#scalerole) (Rollen für Skalen-Maximum und Abweichungs-Skalen-Maximum, Skalen-Höchstminimum, Skalenwerte am DOM). Dazu der wählbare [Berichtsmonat](#reportmonth) aus Version 1.9, die nicht einzeln erschienen ist (Einstellung mit vier Modi und Rolle für einen getrennten Slicer). Die FC-Templates setzen ihn auf den letzten Monat des analysierten Szenarios. Neu in 1.8.5: Der fixierte Spaltenkopf steht bei Tabellen, die breiter als die Kachel sind, wieder über seinen Spalten. Neu in 1.8.4: Δ% „n.a.“ bei Vorzeichenwechsel und Referenz 0, Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins mit Kopf und einstellbarer Ausreißer-Schwelle, der FY-Kopf AC&FC nach Blatt 12G, flache Listen ohne Leerzeilen, „Ganze Kachel nutzen“ ohne Überlauf und die gerundete Null ohne Vorzeichen in allen Templates (Kapitel 06, 08 und 09, [Notation seit 1.8.4](#notation184)). Neu in 1.8.3: Margenwerte in der Wertkaskade (12G), die Notation wie im Referenzblatt für 11A, 12G und 12H (Kapitel 08). Neu in 1.8.2: Ellipse um die Δ-Zahl hervorgehobener Zeilen, relative Änderung der Margen im Δ%-Feld und Margen-Δ an der Achse abschaltbar (Kapitel 08). Neu in 1.7.1: Kachel-Zoom mit eigener Abweichungszone und Skalierungshinweis, Bestände in der Kachel als Stände, Ist = 0 in ungebuchten Monaten als nicht gebucht (Kapitel 06 und 11). Neu in 1.7: **Bestand & Fluss** mit den Templates T05A Bilanz und T05B Cashflow (Kapitel 05 und 07), **⚡ Nur Ausnahmen** (Kapitel 09), die Karten **Fläche** und **Toolbar-Farben** (Kapitel 08) sowie **Cross-Highlight** im Sankey (Kapitel 06 und 09). Neu in 1.6: die fünfte Ansicht Sankey (Kapitel 06) und die Schalter „Ansichten anbieten“ (Kapitel 08). Neu seit 1.5: die Skalierung nach IBCS 2.0 / ISO 24896 als Standard in allen Ansichten (eine Skala je Einheit, Ausreißerzone, Skalenhinweis; Kapitel 06), einklappbare Bedienleisten (☰, Kapitel 08) und die Auto-Headline als ganzer Satz. Seit 1.3 und 1.4: der Start-Hub (Kapitel 03) mit Template-Galerie nach Zweck, „🚀 Loslegen“, Schriftgrößen-Leiste HD · Full HD · UHD und Doku-Knopf, ☰ Start als erster Toolbar-Knopf, „↺ Zum Template zurück“ samt Wiederanwenden und die ruhige Landing-Karte für Leser.
 
 ## 02 · Die Produktfamilie
 
@@ -85,7 +85,7 @@ Die Ergebnisrechnung Zeile für Zeile — „Was steht in der GuV, und warum wei
 
 ✓ Diese Dokumentation
 
-> **Die typische Berichtsseite nutzt beide nebeneinander** — links die GuV aus P&L Statement, rechts ChartKitchen mit Monatsverlauf, Treiber-Brücke oder KPI-Karten. Mit `fixedMax` teilen sie den Maßstab: denselben Betrag in ChartKitchen unter *Skala & Referenzlinie → Skalen-Mindest-Maximum* und im P&L Statement unter *Zahlen → Skalen-Mindestmaximum (Werte)* eintragen — gleiche Beträge ergeben dann gleich lange Balken (IBCS: identische Skalen).
+> **Die typische Berichtsseite nutzt beide nebeneinander** — links die GuV aus P&L Statement, rechts ChartKitchen mit Monatsverlauf, Treiber-Brücke oder KPI-Karten. Mit `fixedMax` teilen sie den Maßstab: denselben Betrag in ChartKitchen unter *Skala & Referenzlinie → Skalen-Mindest-Maximum* und im P&L Statement unter *Zahlen → Skalen-Mindestmaximum (Werte)* eintragen — gleiche Beträge ergeben dann gleich lange Balken (IBCS: identische Skalen). Seit 1.10 kann im P&L Statement ein Measure den Betrag liefern, dann folgt die Skala den Slicern ([Skala per Measure](#scalerole)).
 
 ### Gemeinsame Bedienung
 
@@ -93,7 +93,7 @@ Wer eines der beiden Visuals bedienen kann, kann auch das andere: Einstieg, Vorl
 
 | Gemeinsam | ChartKitchen | P&L Statement |
 | --- | --- | --- |
-| **Start-Hub** 🚀 Loslegen plus vier Knöpfe: Tour · Vorlagen-Galerie · Demo · Felder erklären — nur im Bearbeitungsmodus. | Tour mit 11 Karten, Demo = Galerie der 14 Chart-Typen, Feld-Intro mit allen 19 Rollen. | Tour mit 8 Karten (echte Mini-Renderings), Demo = Beispiel-GuV, Feld-Intro mit allen 20 Rollen. |
+| **Start-Hub** 🚀 Loslegen plus vier Knöpfe: Tour · Vorlagen-Galerie · Demo · Felder erklären — nur im Bearbeitungsmodus. | Tour mit 11 Karten, Demo = Galerie der 14 Chart-Typen, Feld-Intro mit allen 19 Rollen. | Tour mit 8 Karten (echte Mini-Renderings), Demo = Beispiel-GuV, Feld-Intro mit allen 23 Rollen. |
 | **Vorlagen als Presets** Galerie nach Zweck; ein Klick setzt alle Schalter, danach ist alles frei. „↺ Zum Template zurück“ stellt den Vorlagen-Stand wieder her. | 11 IBCS-Chart-Vorlagen C01–C13 (ohne C07/C11) in vier Gruppen; ↺ unten links im Chart. | 19 IBCS-Tabellen-Templates T01A–12H und T05A/T05B plus klassische Tabelle in fünf Gruppen; ↺ neben dem Template-Dropdown. |
 | **Schriftgröße HD · Full HD · UHD** Leiste unten auf jeder Hub-Seite, rechts daneben „📖 Doku öffnen“. | Speichert *Datenbeschriftungen → Größen-Preset* (im Formatbereich Kompakt · Full HD · Präsentation; ×1 · ×1,5 · ×2). | Speichert *Stil → Schriftgrößen-Preset* (HD · Full HD · UHD; ×1 · ×1,25 · ×1,6). |
 | **IBCS-Notation, Teal als Standard** AC voll, PY grau, PL Rahmen, FC schraffiert; günstige Abweichungen Teal statt Grün — lesbar bei Rot-Grün-Schwäche. | Teal #1E8F9E · Rot #D64541; Farbpreset Blau/Orange. | Teal #0E8585 · Rot #E02B1D; Presets IBCS-Grün und Blau/Orange. |
@@ -113,7 +113,7 @@ Oben steht der Produktname mit dem Untertitel „Entdecke das Visual, bevor du F
 - **Was kann das Visual?** — eine Tour in 8 Karten: GuV als Tabelle, Mega-Table mit IBCS-Templates, Werttreiberbaum, Struktur-Balken, Zeilen-Waterfall, Kacheln, Dunkel & Hochkontrast und — Karte 8 — „Sankey: wohin das Geld fließt“ (mit dem Hinweis, dass er außerhalb der IBCS-Notation liegt). Jede Karte zeigt ein echtes, verkleinertes Rendering des Visuals über der eingebauten Demo — keine Bilder. Blättern mit ‹ › oder den Pfeiltasten.
 - **Templates** — die Template-Galerie nach Zweck (siehe unten).
 - **Demo ansehen** — die Beispiel-GuV mit Pharma-Daten (Smart Start), auf der Ansichten, Toolbar und Templates schon funktionieren.
-- **Felder erklären** — alle 20 Datenrollen in vier Gruppen („Pflicht · Struktur und Ist“, „Szenarien und Zeit“, „Statement-Logik“, „Extras“), je mit einem Satz Zweck und ✓, sobald gebunden. Dazu zwei Prämissen: *IBCS-Notation* (AC voll · PY grau · PL Rahmen bzw. Doppellinie · FC schraffiert; Regel „Minuend → Füllung, Referenz → Achse“) und *Struktur vs. Zeit* (Konten laufen vertikal in Zeilen, die Zeit horizontal in Blöcken Monat | _YTD | FY).
+- **Felder erklären** — alle 23 Datenrollen in vier Gruppen („Pflicht · Struktur und Ist“, „Szenarien und Zeit“, „Statement-Logik“, „Extras“), je mit einem Satz Zweck und ✓, sobald gebunden. Dazu zwei Prämissen: *IBCS-Notation* (AC voll · PY grau · PL Rahmen bzw. Doppellinie · FC schraffiert; Regel „Minuend → Füllung, Referenz → Achse“) und *Struktur vs. Zeit* (Konten laufen vertikal in Zeilen, die Zeit horizontal in Blöcken Monat | _YTD | FY).
 
 Jede Unterseite und Ebene trägt oben links die Pille **„← Zurück“**; Esc geht eine Ebene zurück, der Fokus kehrt auf die Kachel bzw. den Loslegen-Knopf zurück. Alles sind native Buttons (Tab · Enter · Leertaste); Dark Mode und Hochkontrast gelten auch im Hub.
 
@@ -183,7 +183,7 @@ Leser, PDF-Export und Abos sehen nie Hub, Overlay oder Leiste. Ohne Daten zeigt 
 
 ### 1 · Visual importieren
 
-1. Lade die Datei [`pnlByDatenWG…1.8.5.0.pbiviz`](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.8.5.0.pbiviz) herunter (Endung `.pbiviz`, auch über den Button oben rechts).
+1. Lade die Datei [`pnlByDatenWG…1.10.0.0.pbiviz`](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.10.0.0.pbiviz) herunter (Endung `.pbiviz`, auch über den Button oben rechts).
 2. In Power BI Desktop: *Visualisierungen* → *⋯* → *Visual aus einer Datei importieren* und die `.pbiviz` wählen. Eine ältere Version wird dabei ersetzt.
 3. Das Visual großzügig aufziehen (mindestens etwa 1200 × 800 px) — Toolbar und zwei Spaltenblöcke brauchen Breite. Frisch auf der Seite zeigt es im Bearbeitungsmodus den **Start-Hub** (Kapitel 03): „🚀 Loslegen“ führt mit Häkchen durch Felder, Template und Feinschliff, „Demo ansehen“ öffnet die Beispiel-GuV, auf der Ansichten, Toolbar und Templates schon funktionieren.
 
@@ -226,7 +226,7 @@ Je Rolle höchstens ein Feld, die Ebenen-Spalten höchstens acht. Das Visual lie
 | PY (Vorjahr) | Kennzahl | Vorjahreswert, grau gezeichnet — Basis für ΔPY. |
 | PL (Plan / Budget) | Kennzahl | Plan- bzw. Budgetwert, umrandet gezeichnet — Basis für ΔPL; im Mega-Table auch analysiertes Szenario (Planrechnung, 12H). |
 | FC (Forecast) | Kennzahl | Forecast-Wert, schraffiert gezeichnet; kann im Mega-Table das analysierte Szenario sein (T02E/F, T03B, T04D/E). |
-| Periode (Monat) | Gruppierung | Monatsspalte für Sparklines, Monats- und YTD-Block, den zweiten Perioden-Block und die Monatskarten. Gelesen werden JJJJ-MM, JJJJ-MM-TT, ISO-Zeitstempel, JJJJ/MM, Datumsspalten, deutsche und englische Monatsnamen (lang/kurz, mit Jahr) und Zahlen 1–12. „Monat“ ist der letzte Monat *mit AC-Daten*; YTD ist das periodengleiche Fenster bis dorthin. |
+| Periode (Monat) | Gruppierung | Monatsspalte für Sparklines, Monats- und YTD-Block, den zweiten Perioden-Block und die Monatskarten. Gelesen werden JJJJ-MM, JJJJ-MM-TT, ISO-Zeitstempel, JJJJ/MM, Datumsspalten, deutsche und englische Monatsnamen (lang/kurz, mit Jahr) und Zahlen 1–12. „Monat“ ist im Standard der letzte Monat *mit AC-Daten*, seit 1.9 wählbar ([Berichtsmonat](#reportmonth)); YTD ist das periodengleiche Fenster bis dorthin. |
 | Spalten-Kategorie | Gruppierung · 1.2 | Optional, nur klassische Tabelle: Der Spaltensatz des YTD-Blocks wiederholt sich je Wert dieses Felds (z. B. Segment oder Quartal) unter einer Gruppen-Kopfzeile, danach folgt der Gesamt-Block. Mega-Table, Balken und Waterfall ignorieren das Feld. |
 | Zeilentyp | Gruppierung | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (Groß-/Kleinschreibung egal). KPI ist eine Margenzeile: %-Anzeige, Δ in Prozentpunkten. Seit 1.7 darf in derselben Zelle ein Token folgen: `stock` (Bestand) oder `opening` (Anfangsbestand), z. B. `Account stock` — siehe „Bestand & Fluss“ unten. Seit 1.8 legt bei KPI-Zeilen ein Token das Zahlformat fest: `factor` (Kapitalumschlag 1,3) oder `amount` (Betrag mit Einheit), z. B. `KPI factor`. |
 | Formeldefinition | Gruppierung | Für Formel- und KPI-Zeilen, z. B. `[EBITDA]/[Umsatz]`: `+ − * /` und Klammern, Verweis per eindeutigem Zeilennamen, Formel auf Formel erlaubt. Ein Zirkelbezug erscheint als Fehler an der Zeile. |
@@ -236,6 +236,9 @@ Je Rolle höchstens ein Feld, die Ebenen-Spalten höchstens acht. Das Visual lie
 | Sortierung | Gruppierung | Zahl je Zeile, die die GuV-Reihenfolge innerhalb des Elternknotens festlegt (z. B. 10, 20, 30). |
 | Kommentar | Gruppierung | Kommentartext je Zeile — erscheint als nummerierter Marker (①, ②) mit Fußnote und im Tooltip. |
 | Filter-Info (Fußzeile) | Kennzahl (Text) | Text-Measure mit dem aktuellen Filterkontext (z. B. per `CONCATENATEX`/`SELECTEDVALUE`) — erscheint als zweite Fußzeile, wenn die Filter-Fußzeile aktiv ist. Berichtsfilter sind für Custom Visuals sonst unsichtbar. |
+| Berichtsmonat | Kennzahl (Text oder Zahl) · 1.9 | Optional: Measure mit dem Berichtsmonat, etwa aus einem getrennten Monats-Slicer (`SELECTEDVALUE`). Gewinnt vor der Einstellung *Berichtsmonat*; die Periodenachse behält alle Monate. Siehe „Berichtsmonat (1.9)“ unten. |
+| Skalen-Maximum (Measure) | Kennzahl (Zahl) · 1.10 | Optional: ein Wert für das ganze Visual, es gilt der größte Wert der Abfrage. Über 0 gewinnt er vor *Skalen-Mindestmaximum (Werte)*, auch wenn er kleiner ist; leer oder ≤ 0 ohne Wirkung. So folgt die gemeinsame Skala mehrerer Visuals den Slicern. Siehe „Skala per Measure (1.10)“ unten. |
+| Abweichungs-Skalen-Maximum (Measure) | Kennzahl (Zahl) · 1.10 | Optional: dasselbe für Δ-Balken und integrierte Δ-Wasserfälle; gewinnt vor *Skalen-Mindestmaximum (Δ)*. |
 | FC Gesamtjahr (Ausblick) | Kennzahl | Forecast fürs Gesamtjahr (AC&FC) als Einzelwert, auf jeder Monatszeile wiederholt; der erste Wert gilt, nie summiert. Schaltet den FY-Ausblick frei (Mega-Table Block-Art FY, Template 12G). |
 | PL Gesamtjahr | Kennzahl | Plan fürs Gesamtjahr als Einzelwert für den Ausblicks-Block. Der FY-Block der klassischen Tabelle braucht beide FY-Felder. |
 
@@ -285,6 +288,80 @@ Zellen ohne Token liest das Visual wie vor 1.7 (ein Zeilentyp wie „net margin�
 ### Spalten-Kategorie (1.2)
 
 Ein Feld wie Segment oder Quartal in **Spalten-Kategorie** lässt die klassische Tabelle ihren Spaltensatz je Kategoriewert wiederholen — der Spaltensatz des YTD-Blocks (sonst des ersten Blocks) steht unter einer Gruppen-Kopfzeile je Wert, danach folgen die bisherigen Blöcke als „Gesamt“. Jede Kategorie rechnet vollständig, auch Formeln und Margen; die Monate liegen auf dem Kalender des Gesamtmodells, ein einheitlicher Δ-Maßstab gilt über alle Blöcke. Höchstens 24 Kategorien, weitere Werte nennt eine Fußnote. „% vom Umsatz“ und Σ-treue Rundung bleiben im Gesamt-Block. Die Measures müssen additiv sein (Gesamt = Summe der Kategorien), sonst zeigt der Gesamt-Block die Summe statt des Modellwerts. Mega-Table, Balken und Waterfall ignorieren die Rolle; im Bearbeitungsmodus steht dann ein Hinweis unter der Tabelle.
+
+### Berichtsmonat (1.9)
+
+Der **Berichtsmonat** ist der Monat, über den die Tabelle spricht: Monatsblock, Ende des _YTD-Fensters (PY, PL und FC werden darauf gekürzt), die Marke „_Nov“ in den Köpfen und der Stichtag der Bestände. Bis 1.8 war das immer der letzte Monat mit AC-Daten. Die Forecast-Blätter T01D, T02E und T02F zeigen aber „November FC“, obwohl das Ist nur bis August reicht. Seit 1.9 wählst du den Monat unter Spalten & Mega-Table → Tabelle → *Berichtsmonat* (sichtbar mit gebundener Periode):
+
+| Einstellung | Monat | Wofür |
+| --- | --- | --- |
+| Letzter Monat mit AC-Daten | wie bis 1.8; ohne AC-Daten der letzte Monat der Periode | Standard, Ist-Berichte |
+| Letzter Monat des analysierten Szenarios | bei FC der letzte Monat mit AC- oder FC-Daten (AC&FC), bei PL der letzte PL-Monat; die klassischen Ansichten analysieren AC | Forecast- und Planberichte. Die FC-Templates setzen diesen Modus. |
+| Letzter Monat der Periode | der letzte Monat der gebundenen Periode | für eine per Slicer gekürzte Periode. Auf voller Achse mit AC als analysiertem Szenario stehen nach dem letzten Ist leere AC-Werte gegen volle Vergleichswerte |
+| Fester Monat (Textfeld) | Textfeld *Fester Berichtsmonat*: `2026-11`, `Nov`, `November` oder `11`; bei zwei Jahren auf der Achse der spätere | ein fest gewählter Stichtag |
+
+- **FC-Templates:** T01D, T02E, T02F, T03B, T04D und T04E setzen beim Anwenden „Letzter Monat des analysierten Szenarios“, alle anderen Templates „Letzter Monat mit AC-Daten“. Ein vor 1.9 angewendetes Template bleibt beim Standard, bis du es neu anwendest.
+- **Dezember-Falle:** „Letzter Monat des analysierten Szenarios“ nimmt den letzten Monat mit AC- oder FC-Daten. Reicht die Prognose bis Dezember (der übliche Fall), zeigt ein frisch angewendetes FC-Template Dezember. Für den November des Blatts nimmst du dann den festen Monat oder die Rolle unten.
+- **FC-Measure liefert AC&FC:** Das Visual setzt Ist und Prognose nicht selbst zusammen. Liefert das FC-Measure in den Ist-Monaten das Ist und danach die Prognose, ist FC _November = Ist Januar bis August plus Prognose September bis November, wie im Blatt.
+- **Nur der Monat wandert:** Der Monatsblock zeigt die Werte des gewählten Monats, der _YTD-Block Januar bis zu diesem Monat. Weicht der Berichtsmonat vom Standard ab, lesen auch Balken, Zeilen-Waterfall, Werttreiberbaum, % vom Umsatz und die Margenzeilen dasselbe Fenster. FY-Block, Sparklines und die Monatssäulen der Baum-Kacheln zeigen weiter alle Monate.
+- **Kein Treffer:** Steht der feste Monat oder der Wert der Rolle nicht auf der Periodenachse (oder ist das Textfeld leer), zeigt die Tabelle den letzten Monat mit AC-Daten und nennt das unter der Tabelle. Das gilt auch, wenn die Einstellung auf einem anderen Modus steht.
+- **Titeltexte:** Blockköpfe, „_Nov“ und die automatische Periodenzeile folgen dem Monat. Ein fester Text in der Periodenzeile des Titelblocks („November 2026 FC“) wandert nicht mit.
+- **AC bleibt Pflicht:** Für eine reine Plan- oder Prognose-Tabelle genügt ein leeres AC-Measure.
+
+**Getrennter Slicer für den Berichtsmonat.** Ein Slicer direkt auf der Periode kürzt die Achse: FY-Blöcke und 12G verlieren dann die Monate nach der Auswahl. Besser ist eine eigene Monatstabelle ohne Beziehung zum Modell als Slicer (Einfachauswahl) und ein Measure in der Rolle *Berichtsmonat*. Die Rolle gewinnt vor der Einstellung, die Periodenachse behält alle Monate. Das Measure liefert Text oder Zahl (`2026-11`, `Nov`, `11` oder `202611`); ein Datum als Text liefern, zum Beispiel mit `FORMAT ( …, "yyyy-MM" )`.
+
+```
+Berichtsmonat Auswahl =
+    DATATABLE ( "Monat", STRING,
+        { { "2026-01" }, { "2026-02" }, { "2026-03" }, { "2026-04" }, { "2026-05" }, { "2026-06" },
+          { "2026-07" }, { "2026-08" }, { "2026-09" }, { "2026-10" }, { "2026-11" }, { "2026-12" } } )
+
+Berichtsmonat =
+    IF ( NOT ISEMPTY ( 'Fakt' ), SELECTEDVALUE ( 'Berichtsmonat Auswahl'[Monat] ) )
+```
+
+- **Der Wächter ist Pflicht:** `NOT ISEMPTY ( 'Fakt' )` hält das Measure für Konto-/Perioden-Kombinationen ohne Daten leer. Ohne ihn holt der Slicer-Wert Geisterzeilen und Perioden ohne Daten in die Tabelle (dieselbe Regel wie für jedes Measure, siehe DAX-Regeln unten; sie gilt auch für Filter-Info).
+- **Mehrfachauswahl oder kein Slicer:** Das Measure ist leer, dann gilt die Einstellung Berichtsmonat.
+- **Lesezeichen:** Ein Lesezeichen merkt sich den Slicer. Den Monat je Lesezeichen wechselst du deshalb über die Rolle mit getrenntem Slicer oder über „Letzter Monat der Periode“ mit einem Slicer auf der Periode. Verlass dich nicht darauf, dass ein Lesezeichen den festen Monat aus dem Formatbereich umschaltet.
+
+### Skala per Measure (1.10)
+
+Gleiche Beträge sollen in allen Visuals einer Seite gleich lang sein. Ein fester Text in *Skalen-Mindestmaximum* leistet das nur, solange niemand filtert: Wählt ein Leser eine kleinere Region, bleibt die Skala beim festen Betrag. Seit 1.10 liefert ein Measure den Maßstab, und er folgt den Slicern. Dazu kommt das Gegenstück für negative Werte:
+
+| Rolle oder Einstellung | Wirkt auf | Regel |
+| --- | --- | --- |
+| Skalen-Maximum (Measure) | Wert-Kaskaden der Mega-Tabelle, Wertbalken und Wasserfall der klassischen Ansichten | es gilt der größte Wert der Abfrage; über 0 gewinnt er vor *Skalen-Mindestmaximum (Werte)*, auch wenn er kleiner ist; leer oder ≤ 0 ohne Wirkung |
+| Abweichungs-Skalen-Maximum (Measure) | Δ-Balken und integrierte Δ-Wasserfälle (symmetrisch ±) | dasselbe, gewinnt vor *Skalen-Mindestmaximum (Δ)* |
+| Skalen-Höchstminimum (Werte) | Wert-Kaskaden, Wertbalken und Wasserfall nach unten | Text in Dateneinheiten wie das Mindestmaximum; `-500k` und `500k` bedeuten beide −500 000; kleinere Werte erweitern weiter |
+
+```
+Skala Max GuV =
+VAR _max =
+    CALCULATE (
+        MAXX (
+            SUMMARIZE ( 'Fakt', 'Konten'[L1], 'Datum'[Monat], 'Datum'[Monat Sort] ),
+            MAX ( MAX ( [AC], [PY] ), [PL] )
+        ),
+        ALLSELECTED ( 'Konten'[L1] ),
+        ALLSELECTED ( 'Datum'[Monat], 'Datum'[Monat Sort] )
+    )
+RETURN
+    IF ( NOT ISBLANK ( [AC] ), _max )
+```
+
+- **Der ISBLANK-Schutz ist Pflicht:** `IF ( NOT ISBLANK ( [AC] ), … )` hält die Rolle leer, wo kein Ist steht. Ein Measure mit einem Wert in jeder Kombination holt sonst Geisterzeilen und leere Perioden in die Tabelle (DAX-Regeln unten).
+- **Beide Spalten nennen:** Hat eine Spalte eine Sortierspalte, muss `ALLSELECTED` beide nennen. Sonst filtert jede Zeile des Visuals die Sortierspalte weiter, und das Maximum gilt nur für die eigene Zeile.
+- **Die gezeichnete Ebene:** Das Maximum läuft über die Ebene, die das Visual zeichnet. Für Wert-Kaskaden zählt die laufende Summe (in 12A und 12G die Umsatzzeile bzw. die größte Zwischensumme), für Δ ein Maximum über `ABS ( [AC] - [PY] )`.
+- **Slicer-Wechsel:** Ändert ein Slicer den Wert, zeichnet das Visual neu, ohne das Modell neu aufzubauen; die Auswahl bleibt stehen.
+- **Höchstminimum kostet Platz:** Wie das Mindestmaximum reserviert *Skalen-Höchstminimum* links der Achse Platz für seine Zahl. Ein Wert knapp unter null kostet deshalb auch ohne negative Daten etwas Maßstab; ohne Wirkung bleibt er nur, wenn die Daten schon weiter links reichen. Δ bleibt symmetrisch, ein Höchstminimum für Δ gibt es nicht.
+
+**Skalenwerte für Werkzeuge.** Seit 1.10 legt das Visual je Wertachse eine leere Marke `<g data-icd="scale">` ins SVG, mit denselben Attributnamen wie ChartKitchen. Werkzeuge, die Berichte prüfen oder mehrere Visuals auf eine Skala bringen, lesen dort den gezeichneten Maßstab ab. Das Bild ändert sich nicht.
+
+- **Wo:** in der Mega-Tabelle je Diagrammspalte eines Betrags (Wert-Kaskade, Δ-Balken, Δ-Wasserfall) am Ende des Tabellen-SVG, in der Balken- und Wasserfall-Ansicht in einem eigenen SVG ohne Größe nach der Tabelle. Keine Marke für Δ%-Pins, die klassische Tabelle, den Baum, den Sankey und die Kachel.
+- **Art:** `data-axis` `base` (Werte) oder `var` (Δ), `data-dir` `h`, `data-kind` `cascade` · `bar` · `waterfall`, `data-panel` `main` (analysiertes Szenario) · `ref` · `delta` · `bridge`.
+- **Maßstab:** `data-min` und `data-max` in Dateneinheiten wie gezeichnet, Platz für Beschriftungen eingeschlossen; `data-len` Länge der Achse in px, `data-zero` Lage der Nulllinie, `data-px` px je Dateneinheit (= `data-len` / (`data-max` − `data-min`)).
+- **Pfad und Lupe:** `data-path` `combined` (eine Skala je Einheit über alle Blöcke) oder `reduced` (Δ mit Lupe), `data-zoom` der Faktor der Lupe, `data-cell` leer (keine getrennten Skalen je Block).
+- **Fest oder gekappt:** `data-fixed` 1, wenn ein fester Wert (Text oder Rolle) den Maßstab der Einheit bestimmt oder eine Ausreißerzone kappt; `data-cap` 1 bei gekappten Δ-Balken.
 
 > **DAX-Regeln, an denen Modelle scheitern:** FY-Measures mit `MAX` statt `SUM` (die Jahreswerte stehen auf jeder Monatszeile); ein Berichtsjahr filtern, sonst summieren AC/PY/PL/FC über Jahre; Measures, die für nicht existierende Konto-/Perioden-Kombinationen einen Wert liefern (`COALESCE(x, 0)`, `+0`), erzeugen Geisterzeilen — Wächter-Muster `IF(COUNTROWS('Fakt') > 0, …)`. Zeitintelligenz, Währungsumrechnung und Row-Level Security bleiben im Modell: das Visual verrechnet ausschließlich die gelieferten Daten.
 
@@ -348,7 +425,7 @@ Die GuV als Kaskade auf der Wurzelebene der Hierarchie: Beiträge kaskadieren, S
 
 ### 05 · Werttreiberbaum
 
-Der Ergebnisbaum als DuPont-Graph: Wurzel ist die letzte Formel-/KPI-Zeile mit Operanden (oder die im Formatbereich genannte Wurzelzeile), die Kanten tragen die Operatoren : × + − als Kreise. Ohne Formelzeilen wächst der Baum direkt aus der Hierarchie — bei genau einer Wurzel ist sie die Baum-Wurzel, bei mehreren trägt eine virtuelle **Gesamt-Wurzel** sie als Kinder; die Kanten tragen dann das Rechenvorzeichen. Tidy-Layout mit einer Spalte je Ebene, Kompakt-Karten in der Tiefe. Jede Karte zeigt ein Mini-Chart nach Wahl — *Monatssäulen* (AC solide, Referenz dahinter), *Abweichungssäulen* (AC − Referenz je Monat) oder *Mini-Brücke* (Referenz → Δ → AC, YTD) — und optional einen Status-Rand in der Abweichungsfarbe. ▾ klappt einen Knoten auf und zu (Shift: der ganze Ast), ⌖ macht eine Karte zur Wurzel, die Breadcrumb und ⌂ führen zurück; der Hover über einer Karte öffnet die IBCS-Detailansicht. Wird das Kartenbudget erreicht, nennt ein Hinweis die nicht gezeichneten Zweige. Seit 1.5 zeichnen alle Karten derselben Einheit (Beträge; Prozent-Kennzahlen getrennt) in einem Maßstab; bedeckte eine Karte damit weniger als ein Viertel ihrer Fläche, zeichnet sie mit rundem Faktor vergrößert und trägt „×5“ oben rechts, der Tooltip erklärt es. Die Hover-Detailansicht hat bewusst eine eigene Skala und sagt das („Lupe“). Mega-Table- und Finance-Schalter wirken im Baum nicht; er hat seinen eigenen Klapp-Zustand.
+Der Ergebnisbaum als DuPont-Graph: Wurzel ist die letzte Formel-/KPI-Zeile mit Operanden (oder die im Formatbereich genannte Wurzelzeile), die Kanten tragen die Operatoren : × + − als Kreise. Ohne Formelzeilen wächst der Baum direkt aus der Hierarchie — bei genau einer Wurzel ist sie die Baum-Wurzel, bei mehreren trägt eine virtuelle **Gesamt-Wurzel** sie als Kinder; die Kanten tragen dann das Rechenvorzeichen. Tidy-Layout mit einer Spalte je Ebene, Kompakt-Karten in der Tiefe. Jede Karte zeigt ein Mini-Chart nach Wahl — *Monatssäulen* (AC solide, Referenz dahinter), *Abweichungssäulen* (AC − Referenz je Monat) oder *Mini-Brücke* (Referenz → Δ → AC, YTD) — und optional einen Status-Rand in der Abweichungsfarbe. ▾ klappt einen Knoten auf und zu (Shift: der ganze Ast), ⌖ macht eine Karte zur Wurzel, die Breadcrumb und ⌂ führen zurück; der Hover über einer Karte öffnet die IBCS-Detailansicht. Wird das Kartenbudget erreicht, nennt ein Hinweis die nicht gezeichneten Zweige. Seit 1.5 zeichnen alle Karten derselben Einheit (Beträge; Prozent-Kennzahlen getrennt) in einem Maßstab; bedeckte eine Karte damit weniger als ein Viertel ihrer Fläche, zeichnet sie mit rundem Faktor vergrößert und trägt „×5“ oben rechts, der Tooltip erklärt es. Die Hover-Detailansicht hat bewusst eine eigene Skala und sagt das („Lupe“). Mega-Table- und Finance-Schalter wirken im Baum nicht; er hat seinen eigenen Klapp-Zustand. Seit 1.10 füllen die Karten auf Wunsch die Kachel, und die Ellipse umkreist einzelne Werte einer Karte ([ROI-Baum 11A und Ellipse am Wert](#roi11a)); die Zahl einer Säule mit PL-Kontur steht über der höheren von Säule und Kontur.
 
 ![Werttreiberbaum](../assets/docs/pnl/p06-baum.webp)
 
@@ -448,6 +525,42 @@ Die beiden Bestands-Templates stehen in der Galerie-Gruppe **Bilanz & Cashflow**
 
 > Dasselbe Template erneut anwenden geht seit 1.3: ein Klick auf die aktive Kachel der Galerie oder „↺ Zum Template zurück“ neben dem Toolbar-Dropdown stellt den Template-Stand wieder her — das native Dropdown selbst kann einen schon gewählten Eintrag nicht noch einmal melden. Wer Berichte per PBIR schreibt, setzt `columns.template` und `columns.templateApplied` auf denselben Wert, sonst wendet das Visual das Template beim ersten Rendern an und überschreibt die mitgeschriebenen Schalter (siehe [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)). Die Referenzblätter im Vergleich: [TEMPLATE-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/TEMPLATE-GUIDE.md) und der HTML-Prototyp `pnlByDatenWG/prototype/megatable.html`.
 
+### ROI-Baum 11A und Ellipse am Wert (1.10)
+
+Der **ROI-Baum 11A** ist eine Vorlage der Galerie (Gruppe Report-Ansichten), kein Mega-Template: der Werttreiberbaum ROI = Umsatzrendite × Kapitalumschlag, je Karte Säulen über die Jahre, Plan umrandet. Das Referenzblatt füllt die Seite mit sechs Karten, beschriftet jede Säule mit Wert und Jahr, setzt „AC“ unter das erste Ist-Jahr und „PL“ unter das erste Planjahr und umkreist die Zahl der Botschaft. Bisher nutzte der Baum in einer breiten Kachel nur einen Teil der Fläche, Werte und Jahre standen bei 7 bis 9 px, und die Ellipse fehlte. Seit 1.10 baust du das Blatt so nach:
+
+1. **Vorlage anwenden:** Galerie → Report-Ansichten → *ROI-Baum (DuPont)*. Die Vorlage setzt die Ansicht Baum, das Karten-Diagramm Monatssäulen, den Status-Indikator aus, die Start-Tiefe 0, *Alle Perioden der Karten beschriften* und seit 1.10 *Karten füllen die Kachel* (Spalten & Mega-Table → Werttreiberbaum).
+2. **Wert umkreisen:** Spalten & Mega-Table → Tabelle → *Zeilen hervorheben* = `ROI@2026` und *Art der Hervorhebung* = Ellipse um die Δ-Zahl (so heißt die Option; mit einer Adresse umkreist sie den Säulenwert). Die Adresse `Zeile@Periode` meint den gedruckten Säulenwert dieser Periode auf der Karte der Zeile.
+3. **Botschaft:** als eigener Text in der *Message-Zeile* des Titelblocks, die Einheit steht im Kartenkopf.
+
+- **Karten füllen die Kachel:** Die Karten wachsen in der Breite, bis der Baum die Kachelbreite füllt, und in der Höhe bis zur Kachelhöhe; die Abstände wachsen mit, die Schrift mit der kleineren der beiden Reserven, höchstens ×1,6. Werte und Perioden bleiben mindestens 10 px groß, wo das passt. In einer Kachel von 1 566 × 742 px ist der Baum damit 1 534 statt 596 px breit.
+- **Kleine Kacheln:** Würde unter der Untergrenze ein Jahr gekürzt, eine Zahl breiter als ihr Platz oder eine Zahl der Mini-Brücke aus der Karte laufen, fällt die Untergrenze weg. In schmalen Kacheln (bei 11A unter etwa 900 px Breite) zeichnet der Baum dann die kompakten Karten wie ohne den Schalter. Kachel-Ansicht und Hover-Detail zeichnen immer ohne Untergrenze.
+- **Standard aus:** Nur die Vorlage 11A schaltet *Karten füllen die Kachel* an. Ein Bericht, in dem 11A vor 1.10 angewendet wurde, bleibt kompakt, bis du die Vorlage neu anklickst oder den Schalter setzt. Stehen *Ganze Kachel nutzen* und der Schalter beide an, gilt der Schalter.
+
+**Die Adresse `Zeile@Periode[@Szenario]`.** In *Zeilen hervorheben* darf seit 1.10 statt eines Zeilennamens eine Adresse stehen, etwa `ROI@2026` oder `ROI@2026@PL` (Szenario AC, FC, PL oder PY). Im Baum umkreist die Ellipse dann den gedruckten Säulenwert dieser Periode.
+
+- **Nur gedruckte Zahlen:** Eine Adresse trifft nur eine Zahl, die auf der Karte steht. Ohne FC (wie im Blatt) ist das die PL-Zahl, `ROI@2026` und `ROI@2026@PL` treffen sie. Steht eine FC-Säule vor der PL-Kontur, druckt die Karte nur die FC-Zahl: dann `ROI@2026` oder `ROI@2026@FC` schreiben, `@PL` trifft nichts. Monatskarten ohne *Alle Perioden der Karten beschriften* beschriften nur erste, letzte und Extremwerte.
+- **Der Zeilenname geht vor:** Heißt eine Zeile wirklich „ROI@2026“, ist sie gemeint. Eine Adresse, die nichts trifft, wird still übersprungen. In Tabellen und mit Stil Band gilt die Adresse für ihre Zeile.
+- **Der Ring:** Er misst nur die gedruckte Zahl (ohne Einheit und Tooltip) und bleibt in seiner Karte, auch auf kompakten Karten. Der Baum kennt kein Band.
+
+**Welche Zahl: *Ellipse um*.** Die Einstellung unter *Art der Hervorhebung* (sichtbar mit Ellipse oder Band und Ellipse) legt fest, welche Zahl einer hervorgehobenen Zeile den Ring bekommt, im Baum und in der Mega-Tabelle:
+
+| Einstellung | Mega-Tabelle | Werttreiberbaum |
+| --- | --- | --- |
+| Automatisch (Δ-Zahl wie bisher) | Δ-Zahl der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks (wie seit 1.8.2) | das Δ der Karte, sonst Δ % im Kartenkopf |
+| Wert | Wertspalte des analysierten Szenarios im letzten Block, sonst seine Wert-Kaskade | der zuletzt gedruckte Wert der Karte |
+| Abweichung Δ | erste Δ-Zahlenspalte, sonst die erste Δ-Balken- oder Wasserfallspalte | das zuletzt gedruckte Δ (Δ-Säulen, Δ-Zeile der Mini-Brücke) |
+| Abweichung Δ % | erste Δ%-Spalte, sonst die Pins | Δ % im Kartenkopf (mit Status-Indikator) |
+| Alle Zahlen der Kategorie | jede Zahl der Zeile | jede gedruckte Zahl der Karte |
+
+**Was sich in bestehenden Bäumen ändert.** Drei Dinge ändern das Bild auch ohne die neuen Einstellungen: zwei Notationskorrekturen und die Ringe einer schon vorhandenen Hervorhebung.
+
+- **Zahl über der Kontur:** Die Zahl einer Säule mit PL-Kontur dahinter (FC-Säule, auch eine AC-Säule eines Monats mit Plan) steht über der höheren von Säule und Kontur. Bisher saß sie auf der Säule und überdeckte eine höhere Kontur. Das Bild ändert sich nur, wo die Kontur höher ist als die Säule.
+- **Szenario-Tags in der Karte:** Mit *Alle Perioden der Karten beschriften* steht „AC“ unter dem ersten Ist-Jahr, „FC“ unter dem ersten Prognose-Jahr und „PL“ unter dem ersten reinen Planjahr. Bisher stand unter dem ersten Jahr der Code der ganzen Reihe („AC&FC“) und ragte aus der Karte. Der zweizeilige Tag bleibt in der Karte (die Diagrammfläche gibt dafür etwa 3 px ab), zentrierte Tags rücken an den Kartenrand.
+- **Ringe im Baum:** Ein Bericht mit *Zeilen hervorheben* und Ellipse (etwa 12G oder 12H) zeichnet in der Baum-Ansicht jetzt Ringe (Automatisch: Δ, sonst Δ % im Kartenkopf); bisher wirkte die Hervorhebung im Baum nicht. Die Mega-Tabelle bleibt mit Automatisch unverändert.
+
+Wer Berichte per PBIR schreibt, setzt in `columns` `treeCard: 'months'`, `treeStatus: false`, `treeLevel: 0`, `treeAllLabels: true`, `treeFill: true`, `highlight: 'ROI@2026'` und `highlightStyle: 'ellipse'`, dazu `"view":"tree"` im gespeicherten Zustand; `highlightTarget` nur, wenn es nicht `auto` sein soll ([TEMPLATE-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/TEMPLATE-GUIDE.md), Rezept 11A).
+
 ## 08 · Einstellungs-Referenz
 
 Der Formatbereich hat zwölf Karten in dieser Reihenfolge: **Spalten & Mega-Table** → **Darstellung & Toolbar** → **Ausnahmen** (1.7) → **Toolbar-Farben** (1.7) → **Zahlen** → **Szenario-Begriffe** → **Stil** → **Fläche** (1.7) → **Titelblock** → **Hierarchie** → **Bestand & Fluss** (1.7) → **Leer-Zustand**. Die Tabellen listen alle Einstellungen mit Optionen und Standardwert; die Namen entsprechen der deutschen Oberfläche.
@@ -516,13 +629,16 @@ Klassische Tabelle, Balken und Wasserfall. Die Vorgaben dieser Gruppe gelten bei
 | Balken-Ansicht: Szenario-Balken überlappt | AC vorn in voller Stärke, die Referenz (PY grau / PL umrandet / FC schraffiert) dahinter, leicht versetzt — die ChartKitchen-Notation. Sichtbar in der Ansicht Balken. | An / Aus · Standard Aus |
 | Balken-Ansicht: Dreieck-Marker weiterer Szenarien | Kleine Dreiecke über den Balken am Wert jedes weiteren gebundenen Szenarios (PY grau, PL umrandet, FC schraffiert). Sichtbar in der Ansicht Balken. | An / Aus · Standard Aus |
 | Perioden-Sortierung | Automatisch liest JJJJ-MM-Schlüssel, Datumswerte und Monatsnamen; Datenreihenfolge behält die Reihenfolge des Modells (Fiskaljahre); Kalenderjahr erzwingt Jan..Dez. Sichtbar mit gebundener Periode. | Optionen: Automatisch \| Datenreihenfolge (Fiskaljahr) \| Kalenderjahr · Standard „Automatisch“ |
+| Berichtsmonat (1.9) | Monat des Monatsblocks, Ende des _YTD-Fensters und der Marke „_Nov“ (auch Stichtag der Bestände). Die vier Modi stehen unter [Berichtsmonat (1.9)](#reportmonth); eine gebundene Rolle Berichtsmonat gewinnt. Sichtbar mit gebundener Periode. | Optionen: Letzter Monat mit AC-Daten \| Letzter Monat des analysierten Szenarios \| Letzter Monat der Periode \| Fester Monat (Textfeld) · Standard „Letzter Monat mit AC-Daten“ |
+| Fester Berichtsmonat (1.9) | Periodenschlüssel (2026-11), Monatsname (Nov, November) oder Nummer 1 bis 12. Bei zwei Jahren auf der Achse zählt der spätere Monat. Kein Treffer oder leer: der letzte Monat mit AC-Daten und ein Hinweis unter der Tabelle. Sichtbar bei Berichtsmonat „Fester Monat“. | Text · Standard leer |
 | %-vom-Umsatz-Spalte | Anteil jeder Zeile an der Umsatz-Basiszeile, neben AC. | An / Aus · Standard An |
 | Umsatz-Basiszeile (ID oder Name) | Zeile, auf die sich % vom Umsatz bezieht. Leer = erste Zeile der obersten Ebene. Sichtbar, wenn eine der beiden %-vom-Umsatz-Spalten an ist. | Text · Standard leer |
 | Nullzeilen ausblenden (Standard) | Zeilen ohne jeden Wert verschwinden; Leser schalten es in der Toolbar um. | An / Aus · Standard Aus |
 | Tabelle auf Breite einpassen (Standard) | Staucht die Diagramm-Spalten, bis die Tabelle in den Viewport passt — kein Querscrollen. | An / Aus · Standard Aus |
 | Export: alle Zeilen aufklappen | PDF-/PowerPoint-Export und Abonnements drucken jede Zeile aufgeklappt, egal was am Bildschirm zugeklappt ist. | An / Aus · Standard An |
-| Zeilen hervorheben | Kommagetrennte Zeilennamen (oder IDs), ohne Groß-/Kleinschreibung: ein dezentes Band läuft über alle Spalten dieser Zeilen (IBCS EMPHASIZE). Leer = aus. | Text · Standard leer |
-| Art der Hervorhebung (1.8.2) | Band über die ganze Zeile, oder in der Mega-Tabelle eine Ellipse um die Δ-Zahl der Zeile in der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks, wie die Blätter 12G und 12H die Zahlen der Botschaft markieren. Eine hervorgehobene Zeile ohne Ring (keine solche Spalte, Beschriftung aus, Margenzeile, kein Δ) behält das Band. Die klassische Tabelle zeigt immer das Band. | Optionen: Band über die Zeile \| Ellipse um die Δ-Zahl \| Band und Ellipse · Standard „Band über die Zeile“ |
+| Zeilen hervorheben | Kommagetrennte Zeilennamen (oder IDs), ohne Groß-/Kleinschreibung: ein dezentes Band läuft über alle Spalten dieser Zeilen (IBCS EMPHASIZE). Seit 1.10 auch eine Adresse `Zeile@Periode[@Szenario]` (z. B. `ROI@2026` oder `ROI@2026@PL`): Sie meint einen einzelnen Säulenwert einer Baumkarte. Ein exakter Zeilenname geht immer vor, unbekannte Adressen werden übersprungen, in Tabellen gilt die Adresse für ihre Zeile ([ROI-Baum 11A und Ellipse am Wert](#roi11a)). Leer = aus. | Text · Standard leer |
+| Art der Hervorhebung (1.8.2) | Band über die ganze Zeile, oder in der Mega-Tabelle eine Ellipse um die Δ-Zahl der Zeile in der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks, wie die Blätter 12G und 12H die Zahlen der Botschaft markieren. Eine hervorgehobene Zeile ohne Ring (keine solche Spalte, Beschriftung aus, Margenzeile, kein Δ) behält das Band. Die klassische Tabelle zeigt immer das Band. Seit 1.10 legt *Ellipse um* fest, welche Zahl den Ring bekommt; im Werttreiberbaum umkreist die Ellipse eine Zahl der Karte oder den Säulenwert einer Adresse (ohne Band). | Optionen: Band über die Zeile \| Ellipse um die Δ-Zahl \| Band und Ellipse · Standard „Band über die Zeile“ |
+| Ellipse um (1.10) | Welche Zahl einer hervorgehobenen Zeile umkreist wird. Automatisch wie bisher (Mega-Tabelle: die Δ-Zahl der ersten Δ-Balken- oder Wasserfallspalte des letzten Blocks; Werttreiberbaum: das Δ der Karte, sonst Δ %). Wert, Abweichung Δ oder Abweichung Δ %: diese Zahl des letzten Blocks (Mega-Tabelle) bzw. der Karte (Baum). Alle Zahlen der Kategorie: jede Zahl der Zeile. Die Ziele im Einzelnen stehen unter [ROI-Baum 11A und Ellipse am Wert](#roi11a). Sichtbar mit Art der Hervorhebung „Ellipse um die Δ-Zahl“ oder „Band und Ellipse“. | Optionen: Automatisch (Δ-Zahl wie bisher) \| Alle Zahlen der Kategorie \| Wert \| Abweichung Δ \| Abweichung Δ % · Standard „Automatisch (Δ-Zahl wie bisher)“ |
 | Wesentlichkeit ab (absolut) | Abweichungen unter diesem absoluten Betrag (Dateneinheiten, vor k/m-Skalierung) werden in sanftem Grau statt in den Abweichungsfarben dargestellt — Zahlen, Balken, Pins und Wasserfall-Stufen. 0 = aus. Die Toolbar-Gruppe Ausnahmen (⚡) bietet diesen Wert als absolute Schwelle an (Kapitel 09). | ≥ 0 · Standard 0 |
 | Wesentlichkeit ab (%) | Abweichungen unter diesem Δ % werden in sanftem Grau dargestellt. Sind beide Schwellen gesetzt, muss eine Abweichung beide überschreiten, um farbig zu sein. 0 = aus. | 0–100 · Standard 0 |
 
@@ -537,6 +653,7 @@ Start der Baum- und der Sankey-Ansicht. Sichtbar in den Ansichten Baum und Sanke
 | Karten-Diagramm im Treiberbaum | Mini-Diagramm auf jeder Karte: Monatssäulen, Abweichungssäulen oder Mini-Brücke. | Optionen: Monatssäulen (AC vs. PL) \| Abweichungssäulen (Δ vs. Referenz) \| Mini-Brücke (REF → Δ → AC) · Standard „Monatssäulen (AC vs. PL)“ |
 | Status-Indikator der Karten (Δ-Farbe) | Kartenrand und Δ% im Kartenkopf in der Abweichungsfarbe. | An / Aus · Standard An |
 | Alle Perioden der Karten beschriften (1.8) | Jede Säule des Kartendiagramms trägt ihren Wert und ihre Periode, die erste Planperiode wird benannt. Für kurze Reihen wie Jahre (ROI-Baum 11A). Seit 1.8.3 wie im Blatt 11A: einheitliche Nachkommastellen je Karte, eine Linie zwischen Ist und Plan, negative Ist-Werte mittelgrau und Planperioden hell gefüllt (nicht im hohen Kontrast, nicht gegen PY-Säulen, nicht bei eigener Kartenfarbe). Aus: nur erster, letzter und Extremwert. | An / Aus · Standard Aus |
+| Karten füllen die Kachel (1.10) | Die Karten wachsen in der Breite, bis der Baum die Kachelbreite füllt, und in der Höhe bis zur Kachelhöhe; die Schrift wächst mit der kleineren der beiden Reserven, höchstens ×1,6. Werte und Perioden auf den Karten bleiben mindestens 10 px groß, wo das passt; in kleinen Kacheln zeichnet der Baum die kompakten Karten. Die Vorlage 11A schaltet es an. Gilt auch, wenn *Ganze Kachel nutzen* an ist. Wirkt nur im Baum ([ROI-Baum 11A](#roi11a)). | An / Aus · Standard Aus |
 
 ### Darstellung & Toolbar
 
@@ -616,8 +733,9 @@ Die Knöpfe der Berichts-Toolbar in deinen Farben. Alle Farben leer = **automati
 | Margen-Δ an der Achse (1.8.2) | Margenzeilen zeigen ihre Punktdifferenz an der Achse einer Δ-Balken- oder Wasserfallspalte (T04). Aus: nur die Margenwerte, wie in den Blättern T04. | Schalter · Standard an |
 | Finance-Format (Klammern) | Finanzkonvention: negative Werte in Klammern statt Minuszeichen — (1 234) — und Null als „–“. Gilt für Werte, Δ und Δ %; positive Δ behalten ihr „+“. | An / Aus · Standard Aus |
 | Σ-treue Rundung | Rundet die Wertspalten nach dem Restwertverfahren, sodass die gedruckten Kinder exakt ihre gedruckte Zwischensumme ergeben (Formel- und Margenzeilen behalten die exakte Rundung). Die Δ-Zahl ist dann die Differenz der gedruckten Werte. | An / Aus · Standard Aus |
-| Skalen-Mindestmaximum (Werte) | Wertbalken und Wert-Kaskaden reichen mindestens bis zu diesem Betrag — gleiche Skalen über mehrere Visuals (IBCS), auch neben ChartKitchen. Dateneinheiten, k / m / b erlaubt (z. B. 1.5m). Der Text gilt in Dateneinheiten vor der k/m/b-Skalierung (Komma oder Punkt). Es ist ein Mindest-Maximum: Größere Werte erweitern die Skala weiterhin. Hält die Wert-Kaskaden (12A, 12G, 12H) bei [0, max]; Δ%-Pins bleiben immer automatisch. Im Bearbeitungsmodus steht „Skala fixiert“ unter der Tabelle, für Leser und im Export nennt der Skalenhinweis des Mega-Tables die fixierte Skala. | Text · Standard leer (automatisch) |
-| Skalen-Mindestmaximum (Δ) | Dasselbe für Δ-Balken und integrierte Δ-Wasserfälle (symmetrisch ±max). Dateneinheiten vor der Skalierung, k / m / b erlaubt. In 12A, 12G und 12H sind Kaskade und Δ eine Einheit: beide Werte setzen, sonst kann ein Reiter „ΔPY ×5“ bekommen und ein anderer nicht. Gleiche Pixel je Betrag über Reiter einer Seitengruppe gibt es bei gleich großen Kacheln, gleichem Template-Spaltensatz und gleicher Schriftgröße, solange kein Reiter über die Werte hinausgeht. | Text · Standard leer (automatisch) |
+| Skalen-Mindestmaximum (Werte) | Wertbalken und Wert-Kaskaden reichen mindestens bis zu diesem Betrag — gleiche Skalen über mehrere Visuals (IBCS), auch neben ChartKitchen. Dateneinheiten, k / m / b erlaubt (z. B. 1.5m). Der Text gilt in Dateneinheiten vor der k/m/b-Skalierung (Komma oder Punkt). Es ist ein Mindest-Maximum: Größere Werte erweitern die Skala weiterhin. Hält die Wert-Kaskaden (12A, 12G, 12H) bei [0, max]; Δ%-Pins bleiben immer automatisch. Im Bearbeitungsmodus steht „Skala fixiert“ unter der Tabelle, für Leser und im Export nennt der Skalenhinweis des Mega-Tables die fixierte Skala. Seit 1.10 gewinnt eine gebundene Rolle *Skalen-Maximum (Measure)* ([Skala per Measure](#scalerole)). | Text · Standard leer (automatisch) |
+| Skalen-Höchstminimum (Werte) (1.10) | Wertbalken und Wert-Kaskaden reichen nach unten mindestens bis zu diesem negativen Betrag, als Gegenstück zum Mindestmaximum für gleiche Skalen mit negativen Werten. Dateneinheiten, k / m / b erlaubt (z. B. -500k; das Minus darf fehlen). Kleinere Werte erweitern die Skala weiterhin. Wie das Mindestmaximum reserviert der Wert Platz für seine Zahl links der Achse, kostet also auch ohne negative Daten etwas Maßstab. „Skala fixiert“ nennt den Wert. Für Δ gibt es kein Höchstminimum, die Δ-Achsen bleiben symmetrisch. | Text · Standard leer (automatisch) |
+| Skalen-Mindestmaximum (Δ) | Dasselbe für Δ-Balken und integrierte Δ-Wasserfälle (symmetrisch ±max). Dateneinheiten vor der Skalierung, k / m / b erlaubt. In 12A, 12G und 12H sind Kaskade und Δ eine Einheit: beide Werte setzen, sonst kann ein Reiter „ΔPY ×5“ bekommen und ein anderer nicht. Gleiche Pixel je Betrag über Reiter einer Seitengruppe gibt es bei gleich großen Kacheln, gleichem Template-Spaltensatz und gleicher Schriftgröße, solange kein Reiter über die Werte hinausgeht. Seit 1.10 gewinnt eine gebundene Rolle *Abweichungs-Skalen-Maximum (Measure)*. | Text · Standard leer (automatisch) |
 
 ### Szenario-Begriffe
 
@@ -823,7 +941,7 @@ Seit 1.7 versteht das Visual das *Hervorheben*. Klickt ein Leser in einem andere
 
 ### Lesezeichen (Bookmarks)
 
-Alle Toolbar-Zustände sind im Bericht gespeichert und lesezeichenfähig: Ansicht, Spalten-Preset und Wertspalten, Δ-Referenz, Einheit, Dichte, Optionen, Perioden-Blöcke, zugeklappte Zeilen und offene Sparklines, Wurzel, Faltung, Karten-Diagramm, Status und Zoom des Baums (der Sankey teilt Wurzel, Faltung und Zoom) sowie die Leser-Sicht des Mega-Tables und der Zustand von ⚡ Nur Ausnahmen (Schalter, Schwellen, Referenz, Richtung, Modus). Ein Lesezeichen mit einem fremden Zustand wirkt sofort. Eine im Formatbereich geänderte Vorgabe gewinnt nur für die geänderte Einstellung, die übrigen Leser-Entscheidungen bleiben. Ein Lesezeichen mit Selektion stellt den Filter über Power BI wieder her; die Markierung im Visual wird dabei nicht nachgezeichnet, ein Lesezeichen ohne Selektion entfernt sie. Zeigt ein Lesezeichen auf eine inzwischen nicht mehr angebotene Ansicht, erscheint die erste angebotene (Kapitel 08).
+Alle Toolbar-Zustände sind im Bericht gespeichert und lesezeichenfähig: Ansicht, Spalten-Preset und Wertspalten, Δ-Referenz, Einheit, Dichte, Optionen, Perioden-Blöcke, zugeklappte Zeilen und offene Sparklines, Wurzel, Faltung, Karten-Diagramm, Status und Zoom des Baums (der Sankey teilt Wurzel, Faltung und Zoom) sowie die Leser-Sicht des Mega-Tables und der Zustand von ⚡ Nur Ausnahmen (Schalter, Schwellen, Referenz, Richtung, Modus). Ein Lesezeichen mit einem fremden Zustand wirkt sofort. Eine im Formatbereich geänderte Vorgabe gewinnt nur für die geänderte Einstellung, die übrigen Leser-Entscheidungen bleiben. Ein Lesezeichen mit Selektion stellt den Filter über Power BI wieder her; die Markierung im Visual wird dabei nicht nachgezeichnet, ein Lesezeichen ohne Selektion entfernt sie. Zeigt ein Lesezeichen auf eine inzwischen nicht mehr angebotene Ansicht, erscheint die erste angebotene (Kapitel 08). Für Lesezeichen je Monat nimm die Rolle Berichtsmonat mit getrenntem Slicer, siehe [Berichtsmonat (1.9)](#reportmonth).
 
 ### Tooltips
 
@@ -914,6 +1032,18 @@ Das FY-Measure ist als `SUM` statt `MAX` (oder `AVERAGE`) definiert; der Jahresw
 
 Das Perioden-Label ist nicht lesbar oder es ist ein Fiskaljahr — Spalten & Mega-Table → Tabelle → *Perioden-Sortierung* auf „Datenreihenfolge (Fiskaljahr)“ stellen.
 
+### Das FC-Template zeigt Dezember oder August statt November.
+
+Dezember: Seit 1.9 setzen die FC-Templates den Berichtsmonat auf „Letzter Monat des analysierten Szenarios“, und die Prognose reicht bis Dezember. Für den Monat des Blatts unter Spalten & Mega-Table → Tabelle → *Berichtsmonat* „Fester Monat“ wählen oder die Rolle Berichtsmonat binden. August: Das Template wurde vor 1.9 angewendet (der Berichtsmonat steht auf dem Standard), dann das Template neu anwenden. Oder das FC-Measure hat nach August keine Werte, dann das Measure prüfen. Stimmt der Monat, aber die _YTD-Summe ist zu klein, liefert das FC-Measure nur die Prognose und kein AC&FC ([Kapitel 05](#reportmonth)).
+
+### Der ROI-Baum füllt die Kachel nicht.
+
+*Karten füllen die Kachel* steht aus, etwa weil die Vorlage 11A vor 1.10 angewendet wurde: die Vorlage neu anklicken oder den Schalter unter Spalten & Mega-Table → Werttreiberbaum setzen. In schmalen Kacheln bleibt der Baum bewusst kompakt, damit kein Jahr gekürzt wird ([Kapitel 07](#roi11a)).
+
+### Die Ellipse um ROI@2026 fehlt.
+
+*Art der Hervorhebung* muss auf Ellipse oder Band und Ellipse stehen. Die Adresse trifft nur eine gedruckte Zahl: Steht eine FC-Säule vor der PL-Kontur, druckt die Karte die FC-Zahl, dann `ROI@2026` oder `ROI@2026@FC` schreiben. Ohne *Alle Perioden der Karten beschriften* tragen Monatskarten nur erste, letzte und Extremwerte ([Kapitel 07](#roi11a)).
+
 ### Eine Zeile zeigt „·“ oder „⚠ Zyklus“.
 
 „·“: Der Referenzname der Formel ist nicht eindeutig oder das Szenario hat keine Daten. „⚠ Zyklus“: Zirkelbezug in der Formeldefinition oder in Parent-Child.
@@ -958,10 +1088,12 @@ Nur im Bearbeitungsmodus: Eine Formel oder Summe mischt Bestände und Flüsse, o
 
 Gewollt (Cross-Highlight, seit 1.7): Der Sankey zeigt die Markierung im Gesamt — das Ganze grau, der markierte Teil farbig, in der Fußzeile „… 923 von 1 685 …“. Alle anderen Ansichten verhalten sich wie gefiltert. Soll auch der Sankey filtern, stelle die Interaktion in Power BI Desktop unter Format → *Interaktionen bearbeiten* am auslösenden Visual auf das Filter-Symbol um (Kapitel 09).
 
-## 12 · Versionshinweis 1.8.5.0
+## 12 · Versionshinweis 1.10.0.0
 
-Diese Dokumentation beschreibt **Version 1.8.5.0** vom 27.11.2026 (GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358`). Das Visual ist nicht im Microsoft AppSource gelistet und damit nicht von Microsoft zertifiziert. Feldrollen, Property-Namen und der gespeicherte Toolbar-Zustand sind seit 1.0 stabil; jede neue Einstellung steht per Standard aus oder verhält sich wie bisher. Standard-Änderungen seit 1.2: Im Bearbeitungsmodus ohne Felder erscheint der Start-Hub statt der Demo-GuV (1.3); seit 1.5 gilt die Skalierung nach IBCS 2.0 / ISO 24896 als Standard, bestehende Berichte ändern dadurch ihr Bild.
+Diese Dokumentation beschreibt **Version 1.10.0.0** vom 28.11.2026 (GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358`). Das Visual ist nicht im Microsoft AppSource gelistet und damit nicht von Microsoft zertifiziert. Feldrollen, Property-Namen und der gespeicherte Toolbar-Zustand sind seit 1.0 stabil; jede neue Einstellung steht per Standard aus oder verhält sich wie bisher. Standard-Änderungen seit 1.2: Im Bearbeitungsmodus ohne Felder erscheint der Start-Hub statt der Demo-GuV (1.3); seit 1.5 gilt die Skalierung nach IBCS 2.0 / ISO 24896 als Standard, bestehende Berichte ändern dadurch ihr Bild.
 
+- **1.10.0.0 · ROI-Baum 11A, Ellipse am Wert, Skala per Measure:** *Karten füllen die Kachel* (Standard aus, die Vorlage 11A schaltet es an), Adressen `Zeile@Periode[@Szenario]` in *Zeilen hervorheben* und *Ellipse um* für Baum und Mega-Tabelle, die Rollen *Skalen-Maximum* und *Abweichungs-Skalen-Maximum*, *Skalen-Höchstminimum (Werte)* und Skalenwerte am DOM (`<g data-icd="scale">`). Enthält den Berichtsmonat aus 1.9.0.0. Ohne die neuen Einstellungen und Rollen rendern bestehende Berichte wie in 1.8.5, bis auf zwei Notationskorrekturen im Baum (Zahl über der höheren von Säule und PL-Kontur, Szenario-Tags AC · FC · PL in der Karte) und die Ringe, die eine vorhandene Hervorhebung mit Ellipse jetzt auch im Baum zeichnet. Eine Adresse mit „@“, die bisher nichts traf, hebt jetzt ihre Zeile hervor.
+- **1.9.0.0 · Berichtsmonat (nicht einzeln erschienen, enthalten in 1.10.0.0):** Monat des Monatsblocks, Ende des _YTD-Fensters und Marke „_Nov“ sind wählbar (letzter Monat mit AC-Daten als Standard, letzter Monat des analysierten Szenarios, letzter Monat der Periode, fester Monat), dazu die Rolle *Berichtsmonat* für einen getrennten Slicer. Die FC-Templates setzen beim Anwenden den letzten Monat des analysierten Szenarios. Ohne Einstellung und Rolle rendern bestehende Berichte wie in 1.8.5.
 - **1.8.5.0 · Fixierter Spaltenkopf:** Ist die klassische Tabelle breiter als die Kachel, steht der fixierte Spaltenkopf wieder genau über seinen Spalten, ungescrollt und beim waagerechten Scrollen (bis 1.8.4 war er gestaucht und rückte bis zu 134 px nach links). Bei mehr als 300 Zeilen folgt der Kopf auch den Spaltenbreiten des gerade sichtbaren Zeilenfensters.
 - **1.8.4.0 · Notationskorrekturen:** Δ% „n.a.“ bei Vorzeichenwechsel und Referenz 0 (Kostenzeilen mit beidseitig negativen Werten behalten ihr Δ%), Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins behalten ihren Kopf (neu: „Ausreißer-Pfeile für Pins“ und „Ausreißer-Schwelle (× IQR)“), FY-Kopf AC&FC der klassischen Tabelle schraffiert nach Blatt 12G, flache Listen ohne Leerzeilen, „Ganze Kachel nutzen“ als geprüfte Suche ohne Überlauf mit Untergrenze für die Diagrammspalten, gerundete Null ohne Vorzeichen in allen Templates (Standard der Einstellung bleibt „Vorzeichen behalten“), Zahlen folgen einem Sprachwechsel des Hosts zur Laufzeit. Mit den Standards rendert ein Bericht wie 1.8.3, bis auf diese Korrekturen.
 - **1.8.3.0 · Blatt-Notation 11A, 12G, 12H:** Margenwerte kursiv in der Wertkaskade (12G); im ROI-Baum mit allen Perioden einheitliche Nachkommastellen je Karte, Linie zwischen Ist und Plan, negative Ist-Werte mittelgrau, Planperioden hell; „Notation wie im Referenzblatt“ mit Köpfen „YTD / Jahr“ und „PL 2026“ und ganzzahligen 12G-Margen.
@@ -987,13 +1119,13 @@ Diese Dokumentation beschreibt **Version 1.8.5.0** vom 27.11.2026 (GUID `pnlByDa
 
 Die vollständige Versionshistorie steht im [CHANGELOG](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/CHANGELOG.md).
 
-**P&L Statement byDatenWG** · Version 1.8.5.0
+**P&L Statement byDatenWG** · Version 1.10.0.0
 
 Schwester-Visual: [ChartKitchen byDatenWG – Dokumentation](../chartkitchen-doku.html) · Für IT & Admins: [Sicherheit & Betrieb](../visuals-sicherheit.html)
 
 Kontakt: Michael Tenner · [michael.tenner84@gmail.com](mailto:michael.tenner84@gmail.com)
 
-Schnellstart: [pnl-schnellstart.html](../pnl-schnellstart.html) · Download: [.pbiviz 1.8.5.0](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.8.5.0.pbiviz) · Quellcode und Änderungsprotokoll: [pnlByDatenWG im Repository](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/pnlByDatenWG) · Für KI-Agenten: [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)
+Schnellstart: [pnl-schnellstart.html](../pnl-schnellstart.html) · Download: [.pbiviz 1.10.0.0](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.10.0.0.pbiviz) · Quellcode und Änderungsprotokoll: [pnlByDatenWG im Repository](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/pnlByDatenWG) · Für KI-Agenten: [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)
 
 > Notation nach den IBCS®-Standards 2.0 (ISO 24896) der IBCS Association (CC BY-SA 4.0, ibcs.com). Dokumentierte Abweichung: Teal ersetzt das IBCS-Varianz-Grün, um bei Rot-Grün-Sehschwäche lesbar zu bleiben. IBCS® ist eine eingetragene Marke des IBCS Institute. Dieses Visual ist nicht von der IBCS Association zertifiziert und steht in keiner Verbindung zu ihr.
 

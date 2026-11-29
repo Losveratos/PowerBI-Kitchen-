@@ -17,7 +17,10 @@
  * classic table over stocks. 1.7 ⚡ "only exceptions" (m43..m46): the rest
  * greys in T01A while the red thresholds stay, mode "hide" in T04A takes out
  * exactly the counted detail rows, over the T04B cascade it greys instead,
- * high contrast draws the rest dashed.
+ * high contrast draws the rest dashed. 1.10 (q1..q22): the ROI tree 11A with columns.treeFill
+ * (width, height, 10 px labels, tags inside the card, the number over the plan outline), the ellipse
+ * targets and addresses in tree and mega table, high contrast, the K3 scale marks against the drawn
+ * bars and cascades, K2 numbers.fixedMin and the K1 roles scaleMax / scaleVarMax.
  *
  * Run: node test/mega-shot.js  (after node test/build.js; npm run test:mega)
  */
@@ -122,7 +125,9 @@ function readMega(id) {
     const ids = ["m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10", "m11", "m12", "m13", "m14", "m15", "m16",
         "m17", "m18", "m19", "m20", "m21", "m22", "m23", "m24", "m25", "m26", "m27", "m28", "m29", "m30", "m31", "m32", "m33",
         "m34", "m35", "m36", "m37", "m38", "m39", "m40", "m41", "m42", "m43", "m44", "m45", "m46", "m47", "m48", "m49", "m50", "m51", "m52", "m53", "m54", "m55", "m56", "m57", "m58", "m59", "m60", "m61", "m62", "m63", "m64", "m65", "m66", "m67", "m68", "m69", "m70", "m71",
-        "m72", "m73", "m74", "m75", "m76", "m77", "m78", "m79", "m80", "m81", "m82", "m83", "m84", "m85", "m86"];
+        "m72", "m73", "m74", "m75", "m76", "m77", "m78", "m79", "m80", "m81", "m82", "m83", "m84", "m85", "m86",
+        // 1.9 report month
+        "m87", "m88", "m89", "m90", "m91", "m92", "m93", "m94", "m95", "m96", "m97", "m98", "m100"];
     const S = {};
     for (const id of ids) {
         S[id] = await page.evaluate(readMega, id);
@@ -266,6 +271,153 @@ function readMega(id) {
             ids52[ids52.length - 1] === "__TOTAL__" && ids52.indexOf("L:Europe") < ids52.indexOf("L:Americas")
             && ids52.indexOf("L:Americas") < ids52.indexOf("L:Rest of World"), ids52.filter(x => x.startsWith("L:") || x === "__TOTAL__").join(","));
     }
+    // ---- 1.9 report month (m87..m99): T01D / T02E / T02F over the year 2026, AC Jan..Aug,
+    // the FC measure AC&FC, PY / PL the whole year, every December value 4 321 (never printed
+    // while November is the report month). Austria: FC Nov 690 (T01D) / 590 (T02E/F); FC
+    // _November = AC Jan..Aug 3 960 + FC Sep..Oct + Nov = 5 597 / 5 517; PY 5 078 · PL 5 611.
+    const RM = await page.evaluate(() => {
+        const box = (id) => document.getElementById(id);
+        const notes = (id) => [...box(id).querySelectorAll('[data-pnl="footnotes"] div')].map(d => d.textContent).join(" | ");
+        // the classic table (m99): the texts of its head
+        const classicHead = box("m99").innerText;
+        return { n97: notes("m97"), n98: notes("m98"), n87: notes("m87"), n89: notes("m89"), classicHead,
+            o98: (window.__rmObjects || {}).m98 || null, o89: (window.__rmObjects || {}).m89 || null,
+            dec: window.MEGA_DEMO.RM_DEC };
+    });
+    {
+        const el = await page.$("#m99");
+        await el.screenshot({ path: `${__dirname}/mega-m99.png` });
+    }
+    const anyText = (id, t) => S[id] && (S[id].body.some(x => x.t === nb(t)) || S[id].charts.some(c => c.labels.some(l => l.t === nb(t))));
+    const allTexts = (id) => S[id] ? S[id].body.map(x => x.t).concat(S[id].charts.flatMap(c => c.labels.map(l => l.t))) : [];
+    const blocksAre = (id, m) => heads(id)[0] === m && heads(id)[1] === "_" + m;
+    const noDec = (id) => !allTexts(id).some(t => t.replace(/ /g, " ").includes("4 321"));
+    for (const [id, how] of [["m87", "minuend, AC&FC to Nov"], ["m88", "role “November”, AC&FC to Dec"], ["m89", "no AC data, fixed “Nov”"]]) {
+        check(`${id} 1.9 T01D (${how}): blocks November | _November`, blocksAre(id, "November"), heads(id).slice(0, 2).join("|"));
+        check(`${id} 1.9 T01D: FC of November (Austria 690, World 3 921), _November = Jan..Nov (Austria FC 5 597, PY 5 078, PL 5 611)`,
+            anyText(id, "690") && anyText(id, "3 921") && anyText(id, "5 597") && anyText(id, "5 078") && anyText(id, "5 611"));
+        check(`${id} 1.9 T01D: December (4 321) never printed`, noDec(id));
+    }
+    for (const [id, how] of [["m90", "minuend, AC&FC to Nov"], ["m91", "fixed “2026-11”, AC&FC to Dec"], ["m92", "no AC data, role 202611"]]) {
+        check(`${id} 1.9 T02E (${how}): blocks November | _November`, blocksAre(id, "November"), heads(id).slice(0, 2).join("|"));
+        check(`${id} 1.9 T02E: FC Austria 590 in the month, 5 517 _November, PY 5 078; no December`,
+            anyText(id, "590") && anyText(id, "5 517") && anyText(id, "5 078") && noDec(id));
+    }
+    for (const [id, how] of [["m93", "minuend, AC&FC to Nov"], ["m94", "role as a date 30.11.2026"], ["m95", "no AC data, minuend"]]) {
+        check(`${id} 1.9 T02F (${how}): blocks November | _November`, blocksAre(id, "November"), heads(id).slice(0, 2).join("|"));
+        check(`${id} 1.9 T02F: FC Austria 590 / 5 517, PL 5 611 _November; no December`,
+            anyText(id, "590") && anyText(id, "5 517") && anyText(id, "5 611") && noDec(id));
+    }
+    check("m89 1.9 the author's fixed month over an applied T01D is kept (no template re-apply)",
+        RM.o89 && RM.o89.reportMonth === "fixed" && RM.o89.reportMonthFixed === "Nov" && !/Report month/.test(RM.n89), JSON.stringify(RM.o89 && RM.o89.reportMonth) + " " + RM.n89);
+    check("m87 1.9 a hit leaves no report-month note", !/Report month/.test(RM.n87), RM.n87);
+    check("m96 1.9 T01D without AC data, minuend, AC&FC to Dec: the last FC month December", blocksAre("m96", "December"), heads("m96").slice(0, 2).join("|"));
+    check("m97 1.9 fixed “Foo” names no month: back to the last AC month (August | _August)", blocksAre("m97", "August"), heads("m97").slice(0, 2).join("|"));
+    check("m97 1.9 … and the warnings say so", /Report month "Foo" is not on the period axis: the table shows the default report month\./.test(RM.n97), RM.n97);
+    check("m98 1.9 T01D applied before 1.9 (no reportMonth stored): stays at the last AC month (August), no note",
+        blocksAre("m98", "August") && RM.o98 && !("reportMonth" in RM.o98) && !/Report month/.test(RM.n98), heads("m98").slice(0, 2).join("|"));
+    check("m99 1.9 classic table, reportMonth period (empty role value = unbound): month block December, YTD _Dec",
+        /MTD Dec/.test(RM.classicHead) && /\(_Dec\)/.test(RM.classicHead), RM.classicHead.slice(0, 300));
+
+    // ---- 1.9 report month BEFORE the last actuals month (fixed Jun, AC Jan..Aug, MEGA_DEMO.statementRm):
+    // every view reads Jan..Jun — revenue AC 750 (all AC months would be 1 080), PL 780, ΔPL −30;
+    // margin AC 52.0 %, PL 50.0 %, +2.0 pp (over all months 55.6 % / 59.4 %)
+    const RB = await page.evaluate(() => {
+        const out = {};
+        for (const id of ["p31", "p32", "p33", "p34", "p35"]) {
+            const st = document.getElementById(id);
+            out[id] = [...st.querySelectorAll("svg text")].map(t => t.textContent)
+                .concat(st.innerText.split(/[\n\t]+/)).map(t => t.trim()).filter(Boolean);
+        }
+        return out;
+    });
+    for (const id of ["p31", "p32", "p33", "p34", "p35"]) {
+        const el = await page.$("#" + id);
+        await el.screenshot({ path: `${__dirname}/rm-${id}.png` });
+    }
+    const rbHas = (id, t) => RB[id].includes(nb(t));
+    const rbNone = (id, ts) => ts.every(t => !RB[id].some(x => x.includes(nb(t))));
+    check("p31 1.9 classic table, fixed Jun: YTD revenue AC 750 · PL 780 · ΔPL −30, cost 360 / 390, margin 52.0% vs PL 50.0% (+2.0pp)",
+        ["750", "780", "-30", "360", "390", "52.0%", "50.0%", "+2.0pp"].every(t => rbHas("p31", t)) && rbNone("p31", ["1 080", "55.6%", "59.4%"]),
+        RB.p31.slice(0, 80).join("|"));
+    check("p31 1.9 the month block is June (revenue AC 150, margin 60.0%)", rbHas("p31", "150") && rbHas("p31", "60.0%"));
+    check("p32 1.9 bars, fixed Jun: AC 750 (not 1 080), ΔPL −30, margin 52.0% +2.0pp",
+        ["750", "-30", "52.0%", "+2.0pp"].every(t => rbHas("p32", t)) && rbNone("p32", ["1 080", "55.6%"]), RB.p32.slice(0, 60).join("|"));
+    check("p33 1.9 waterfall YTD, fixed Jun: PL 780 → AC 750, ΔPL −30, margin 50.0% / 52.0%",
+        ["780", "750", "-30", "50.0%", "52.0%"].every(t => rbHas("p33", t)) && rbNone("p33", ["1 080", "1 920"]), RB.p33.slice(0, 60).join("|"));
+    check("p34 1.9 tree mini bridges, fixed Jun: Revenue PL 780 · Δ −30.0 · AC 750, margin PL 50.0% · AC 52.0% · +2.0pp",
+        ["780", "-30.0", "750", "50.0%", "52.0%", "+2.0pp"].every(t => rbHas("p34", t)) && rbNone("p34", ["1 080", "55.6%"]), RB.p34.slice(0, 60).join("|"));
+    // p35: the margin row of a column category reads its window in the category's own model
+    const p35 = RB.p35.join("|");
+    check("p35 1.9 column category, fixed Jun: margin A 52.0% / 50.0% +2.0pp, B 10.0% / 9.8% +0.2pp, total 26.2% / 25.4% +0.8pp",
+        /52\.0%\|50\.0%\|\+2\.0pp\|10\.0%\|9\.8%\|\+0\.2pp\|26\.2%\|25\.4%\|\+0\.8pp/.test(p35), p35.slice(p35.indexOf("Margin"), p35.indexOf("Margin") + 160));
+    check("m100 1.9 T03A, fixed Jun: revenue PY 720 · PL 780 · AC 750, margin 54.2% / 50.0% / 52.0%, ΔPL +2.0 pp",
+        ["720.0", "780.0", "750.0", "54.2%", "50.0%", "52.0%", "+2.0 pp"].every(t => anyText("m100", t)) && !anyText("m100", "1 080.0"),
+        allTexts("m100").slice(0, 40).join("|"));
+
+    // ---- 1.9 interaction: role changes between updates (cache, no rebuild), the reader's scenario
+    // under minuend, "back to template" after a changed report month, a role without a match
+    const RI = await page.evaluate(() => {
+        const out = {};
+        const mk = (id, w, h) => { const d = document.createElement("div"); d.id = id; d.className = "stage"; d.style.cssText = `width:${w}px;height:${h}px`; document.body.appendChild(d); return d; };
+        const rows = MEGA_DEMO.statementRm();
+        const base = { titleBlock: { periodLine: "2026" }, hierarchy: { defaultLevel: 0 }, toolbar: { show: false },
+            numbers: { scaling: "none", decimals: 0 }, state: { uiState: JSON.stringify({ blocks: { mtd: true, ytd: true, fy: false } }) } };
+        const head = (id) => (document.getElementById(id).innerText.match(/MTD \w+|\(_\w+\)/g) || []).join(" ");
+        const notes = (id) => [...document.getElementById(id).querySelectorAll('[data-pnl="footnotes"] div')].map(d => d.textContent).join(" | ");
+        // I1: one visual, the role changes from update to update
+        mk("ri1", 1500, 400);
+        const { v } = runRm("ri1", rows, base, "2026-05");
+        const up = (role, objects) => v.update({ dataViews: [rmDv(rows, objects || base, role)], viewport: { width: 1500, height: 400 }, type: 2 });
+        const ver0 = v.modelVer;
+        out.i1 = [["2026-05", head("ri1")]];
+        up("2026-06"); out.i1.push(["2026-06", head("ri1")]);
+        up(202605); out.i1.push(["202605", head("ri1")]);
+        up(202606); out.i1.push(["202606", head("ri1")]);
+        out.i1ver = v.modelVer - ver0;
+        // I4: a role without a match, then the role gone again
+        up("Quatsch"); out.i4miss = [head("ri1"), notes("ri1")];
+        up(undefined); out.i4none = [head("ri1"), notes("ri1")];
+        // I2: the reader's scenario view under minuend (T01D: AC to Aug, AC&FC to Nov)
+        const reg = MEGA_DEMO.regionsRm({ fc: "T01D" });
+        const R0 = { titleBlock: { periodLine: "2026" }, hierarchy: { defaultLevel: 0 }, toolbar: { show: false }, numbers: { scaling: "none" } };
+        mk("ri2", 1320, 800);
+        const r2 = runRm("ri2", reg, { ...R0, columns: { template: "T01D" } });
+        const megaHead = () => [...document.querySelectorAll('#ri2 svg[data-pnl="mega-head"] text')].slice(0, 2).map(t => t.textContent).join("|");
+        const written = (window.__persist || []).filter(x => x.id === "ri2").map(x => x.p)[0];
+        const cols = {}; const nums = {};
+        for (const m of written.merge) { if (m.objectName === "columns") { Object.assign(cols, m.properties); } if (m.objectName === "numbers") { Object.assign(nums, m.properties); } }
+        const stored = { ...R0, columns: { ...cols, template: "T01D", templateApplied: "T01D" }, numbers: { ...nums, scaling: "none" } };
+        const up2 = (extra, uiState) => r2.v.update({ dataViews: [rmDv(reg, { ...stored, ...(extra || {}), ...(uiState ? { state: { uiState: JSON.stringify(uiState) } } : {}) })],
+            viewport: { width: 1320, height: 800 }, type: 2 });
+        up2(); out.i2 = [["pane FC", megaHead()]];
+        up2(null, { megaMin: "ac" }); out.i2.push(["reader AC", megaHead()]);
+        up2(null, { megaMin: "fc" }); out.i2.push(["reader FC", megaHead()]);
+        // I3: "back to template" (edit mode, toolbar on) after a changed report month
+        mk("ri3", 1320, 800);
+        const h3 = makeHost("en-US"); h3.persistProperties = () => {};
+        const v3 = new Visual({ element: document.getElementById("ri3"), host: h3 });
+        const ed = (c) => { v3.update({ dataViews: [rmDv(reg, { ...stored, toolbar: { show: true }, columns: c })], viewport: { width: 1320, height: 800 }, type: 2, viewMode: 1 });
+            return !!document.querySelector('#ri3 [data-pnl="tb-template-reset"]'); };
+        out.i3 = {
+            asApplied: ed({ ...stored.columns }),
+            changed: ed({ ...stored.columns, reportMonth: "fixed", reportMonthFixed: "Oct" }),
+            pre19: ed(Object.fromEntries(Object.entries(stored.columns).filter(([k]) => k !== "reportMonth"))),
+            picker: !!document.querySelector('#ri3 [data-pnl="tb-template"]'),
+        };
+        return out;
+    });
+    check("I1 1.9 role between updates: May → Jun (text), 202605 → 202606 (number) switch the month block and the YTD marker",
+        JSON.stringify(RI.i1.map(x => x[1])) === JSON.stringify(["MTD May (_May)", "MTD Jun (_Jun)", "MTD May (_May)", "MTD Jun (_Jun)"]), JSON.stringify(RI.i1));
+    check("I1 1.9 … without rebuilding the model (the role is not in the fingerprint)", RI.i1ver === 0, String(RI.i1ver));
+    check("I4 1.9 a role without a match: the default month (Aug) and the note naming the value; the role gone: no note",
+        RI.i4miss[0] === "MTD Aug (_Aug)" && /Report month "Quatsch" is not on the period axis/.test(RI.i4miss[1])
+        && RI.i4none[0] === "MTD Aug (_Aug)" && !/Report month/.test(RI.i4none[1]), JSON.stringify([RI.i4miss, RI.i4none]));
+    check("I2 1.9 minuend follows the reader's scenario view: FC → November, AC → August, FC again → November",
+        JSON.stringify(RI.i2.map(x => x[1])) === JSON.stringify(["November|_November", "August|_August", "November|_November"]), JSON.stringify(RI.i2));
+    check("I3 1.9 back to template: none as applied, offered after reportMonth was changed, none for a report applied before 1.9",
+        RI.i3.picker && RI.i3.asApplied === false && RI.i3.changed === true && RI.i3.pre19 === false, JSON.stringify(RI.i3));
+
     // ---- 1.8 (B04) sort by Δ%, block order of the sheets (m53..m55) ----------------
     const leavesOf = (id, g) => S[id].rowIds.filter(x => x.startsWith(g + ":")).map(x => x.slice(g.length + 1)).join();
     const blockOrder = (id) => S[id].rowIds.filter(x => /^L:World¦/.test(x)).map(x => x.slice(8)).join();
@@ -1230,6 +1382,377 @@ function readMega(id) {
             exc.close11.n >= 3 && exc.close11.bad === 0 && exc.close45.n >= 3 && exc.close45.bad === 0, JSON.stringify([exc.close11, exc.close45]));
         check("m46 ⚡ high contrast: non-exceptions are dashed outlines (no grey, no pattern); without ⚡ nothing is dashed",
             exc.d46 > 4 && exc.d5 === 0 && /Colour only/.test(exc.n46), `${exc.d46} / ${exc.d5}`);
+    }
+
+    // ---- 1.10 ROI tree 11A (treeFill, tags, plan outline), ellipse targets, K3 scale marks, K1 / K2 ----
+    {
+        for (const id of ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15", "q16",
+            "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q24", "q25", "q26", "q27", "q28"]) {
+            const el = await page.$("#" + id);
+            await el.screenshot({ path: `${__dirname}/mega-${id}.png` });
+        }
+        const Q = await page.evaluate(() => {
+            const treeSvg = (id) => [...document.querySelectorAll(`#${id} svg`)].find(s => s.querySelector(":scope > g[transform='translate(6,6)']"));
+            const box = (e) => e.getBoundingClientRect();
+            const isNum = (t) => /^[−-]?\d+([.,]\d+)?%?$/.test(t);
+            const tree = (id) => {
+                const st = document.getElementById(id);
+                const svg = treeSvg(id);
+                if (!svg) { return null; }
+                const cards = [...svg.querySelectorAll("rect[rx='4'][stroke-width='1']")].filter(r => +r.getAttribute("height") > 40).map(box);
+                const texts = [...svg.querySelectorAll("text")];
+                const tags = texts.filter(t => /^(20\d\d|AC|PL|FC|AC&FC|AC&…)$/.test(t.textContent));
+                const nums = texts.filter(t => isNum(t.textContent) && t.getAttribute("text-anchor") === "middle");
+                const inCard = (t) => { const b = box(t); return cards.some(c => b.left >= c.left - 0.5 && b.right <= c.right + 0.5 && b.top >= c.top - 0.5 && b.bottom <= c.bottom + 0.5); };
+                // a value label over its column: positive numbers stand above every column rect under their x
+                const rects = [...svg.querySelectorAll("rect")].filter(r => !r.getAttribute("rx") && !r.getAttribute("fill-opacity") && +r.getAttribute("height") > 1.5);
+                const over = nums.filter(t => !/^[−-]/.test(t.textContent)).map(t => {
+                    const b = box(t); const cx = (b.left + b.right) / 2;
+                    const under = rects.map(box).filter(r => r.left <= cx + 1 && r.right >= cx - 1 && r.top < b.bottom + 30 && r.bottom > b.bottom);
+                    return { t: t.textContent, ok: under.every(r => b.bottom <= r.top + 1.5) };
+                });
+                const ell = [...svg.querySelectorAll("[data-pnl='tree-ellipse']")].map(e => {
+                    const eb = box(e);
+                    const inner = texts.filter(t => { const b = box(t); const cx = (b.left + b.right) / 2; const cy = (b.top + b.bottom) / 2;
+                        return cx > eb.left && cx < eb.right && cy > eb.top && cy < eb.bottom; }).map(t => t.textContent);
+                    return { kind: e.getAttribute("data-kind"), i: e.getAttribute("data-i"), stroke: e.getAttribute("stroke"), inner };
+                });
+                const lbl = texts.filter(t => isNum(t.textContent) || /^(20\d\d|AC|PL|FC)$/.test(t.textContent));
+                return {
+                    w: +svg.getAttribute("width"), h: +svg.getAttribute("height"), stW: st.clientWidth, stH: st.clientHeight,
+                    scroll: st.scrollHeight > st.clientHeight + 1 || st.scrollWidth > st.clientWidth + 1,
+                    minLbl: Math.min(...lbl.map(t => +t.getAttribute("font-size"))),
+                    tags: tags.map(t => t.textContent), tagsIn: tags.filter(inCard).length, nTags: tags.length,
+                    over, ell,
+                };
+            };
+            const megaEll = (id) => {
+                const st = document.getElementById(id);
+                const texts = [...st.querySelectorAll("svg[data-pnl='mega-body'] text")];
+                return [...st.querySelectorAll("[data-pnl='mega-ellipse']")].map(e => {
+                    const eb = box(e);
+                    return texts.filter(t => { const b = box(t); const cx = (b.left + b.right) / 2; const cy = (b.top + b.bottom) / 2;
+                        return cx > eb.left && cx < eb.right && cy > eb.top && cy < eb.bottom; }).map(t => t.textContent).join("|");
+                });
+            };
+            const marks = (id) => [...document.querySelectorAll(`#${id} g[data-icd='scale']`)].map(g => Object.fromEntries(
+                [...g.attributes].map(a => [a.name, a.value])));
+            const stripUid = (id) => {
+                const v = (window.__visuals || {})[id];
+                let h = document.getElementById(id).innerHTML;
+                if (v && v.uid) { h = h.split(v.uid).join("UID"); }
+                return h;
+            };
+            // K3 against the drawn bars of a mega table: every uncapped Δ bar is |Δ| · px wide, every
+            // bar starts at the zero position of its mark; every mark is a trailing child of the body svg
+            const k3 = (id) => {
+                const v = window.__visuals[id]; const L = v.megaLast;
+                const st = document.getElementById(id);
+                const body = st.querySelector("svg[data-pnl='mega-body']");
+                const groups = [...body.querySelectorAll("g[data-pnl='mega-chart']")];
+                const ms = [...body.querySelectorAll("g[data-icd='scale']")];
+                const kids = [...body.children];
+                const trailing = ms.every((m, i) => kids[kids.length - ms.length + i] === m);
+                let mi = 0; const bad = []; let n = 0;
+                const div = 1;
+                L.charts.forEach((c, gi) => {
+                    if (c.type === "pin") { return; }
+                    const m = ms[mi++];
+                    if (!m) { bad.push("no mark " + gi); return; }
+                    const px = +m.getAttribute("data-px"); const len = +m.getAttribute("data-len"); const zero = +m.getAttribute("data-zero");
+                    const min = +m.getAttribute("data-min"); const max = +m.getAttribute("data-max");
+                    if (Math.abs(px - len / (max - min)) > 1e-6 * Math.max(1, px) + 1e-9) { bad.push("px≠len/(max−min) " + gi); }
+                    if (Math.abs(zero - Math.abs(min) * px) > 0.01) { bad.push("zero≠|min|·px " + gi); }
+                    const ax = c.x + L.G.pad + zero;
+                    if (c.type === "bar") {
+                        const rects = [...groups[gi].querySelectorAll("rect")].filter(r => !r.getAttribute("data-pnl"));
+                        for (const o of c.vals) {
+                            if (Math.abs(o.v) > c.cap || o.v === 0) { continue; }
+                            const row = L.R.find(x => x.r === o.r); if (!row) { continue; }
+                            const r = rects.find(x => +x.getAttribute("y") > row.y - 1 && +x.getAttribute("y") < row.y + row.h);
+                            if (!r) { continue; }
+                            const w = +r.getAttribute("width"); const x = +r.getAttribute("x");
+                            n++;
+                            if (Math.abs(w - Math.abs(o.v) * div * px) > 1) { bad.push(`bar ${gi} w ${w} vs ${Math.abs(o.v) * px}`); }
+                            if (Math.abs((o.v >= 0 ? x : x + w) - ax) > 1) { bad.push(`bar ${gi} start ${x} vs axis ${ax}`); }
+                        }
+                    } else if (c.casc) {
+                        const rects = [...groups[gi].querySelectorAll("rect")].filter(r => !r.getAttribute("data-pnl") && +r.getAttribute("height") > 2);
+                        for (const row of L.R) {
+                            const seg = c.casc.get(row.r.id); if (!seg || seg.s === seg.e) { continue; }
+                            const r = rects.find(x => +x.getAttribute("y") > row.y - 1 && +x.getAttribute("y") < row.y + row.h);
+                            if (!r || c.stack) { continue; }
+                            n++;
+                            const w = +r.getAttribute("width");
+                            if (Math.abs(w - Math.abs(seg.e - seg.s) * px) > 1) { bad.push(`casc ${gi} w ${w} vs ${Math.abs(seg.e - seg.s) * px}`); }
+                        }
+                    }
+                });
+                return { marks: ms.length, pins: L.charts.filter(c => c.type === "pin").length, charts: L.charts.length, trailing, bad, n,
+                    list: marks(id) };
+            };
+            // K3 in the bars view: the axis of every value-bar cell sits at data-zero, the cell svg is data-len wide,
+            // and the AC bar of EBITDA (YTD AC 571.2) is 571.2 · px long
+            const k3bars = (id) => {
+                const st = document.getElementById(id);
+                const ms = marks(id);
+                const base = ms.find(m => m["data-axis"] === "base");
+                const row = [...st.querySelectorAll("div")].filter(r => r.style.display === "table-row")
+                    .find(r => /EBITDA/.test((r.firstElementChild || {}).textContent || "") && !/margin/i.test((r.firstElementChild || {}).textContent || ""));
+                let acW = null;
+                if (row) {
+                    const svgs = [...row.querySelectorAll("svg")];
+                    const sv = svgs.find(s => +s.getAttribute("width") === Math.round(+base["data-len"]) || Math.abs(+s.getAttribute("width") - +base["data-len"]) < 0.01);
+                    const r = sv ? [...sv.querySelectorAll("rect")].find(x => x.getAttribute("fill") && !x.getAttribute("stroke")) : null;
+                    if (r) { acW = +r.getAttribute("width"); }
+                }
+                return { ms, acW, axisX: [...st.querySelectorAll("svg line")].filter(l => Math.abs(+l.getAttribute("x1") - +base["data-zero"]) < 0.01).length };
+            };
+            // K1: a new role value (another slicer state) redraws without rebuilding the model
+            const v16 = window.__visuals.q16; const ver0 = v16.modelVer;
+            const px0 = +document.querySelector("#q16 g[data-icd='scale'][data-axis='base']").getAttribute("data-px");
+            const d = dv({ titleBlock: { measureLine: "Income statement (P&L) in mEUR" }, state: { uiState: JSON.stringify({ view: "bars" }) } });
+            d.categorical.values.push({ source: { roles: { scaleMax: true }, displayName: "scaleMax", index: 0 }, values: d.categorical.categories[0].values.map(() => 8000) });
+            const el16 = document.getElementById("q16");
+            v16.update({ dataViews: [d], viewport: { width: el16.clientWidth, height: el16.clientHeight }, type: 2 });
+            const px1 = +document.querySelector("#q16 g[data-icd='scale'][data-axis='base']").getAttribute("data-px");
+            const ver1 = v16.modelVer;
+            // back to 5000 for the screenshot comparison below
+            d.categorical.values[d.categorical.values.length - 1].values = d.categorical.categories[0].values.map((_, i) => i === 3 ? 5000 : i % 2 ? 1200 : null);
+            v16.update({ dataViews: [d], viewport: { width: el16.clientWidth, height: el16.clientHeight }, type: 2 });
+            return {
+                t: Object.fromEntries(["q1", "q2", "q3", "q4", "q5", "q6", "q11", "t11c", "p8"].map(id => [id, tree(id)])),
+                me: Object.fromEntries(["q7", "q8", "q9", "q10", "m61", "m65"].map(id => [id, megaEll(id)])),
+                k3: Object.fromEntries(["m15", "m27", "m28", "m11", "m5", "q12", "q13", "q14", "q19", "q20"].map(id => [id, k3(id)])),
+                bars: Object.fromEntries(["p7", "q15", "q16", "q17", "q18"].map(id => [id, k3bars(id)])),
+                wf: marks("p2"), q21: marks("q21"), m1: marks("m1"),
+                hc22: [...document.querySelectorAll("#q22 [data-pnl='mega-ellipse']")].map(e => e.getAttribute("stroke")),
+                same: { q16q17: JSON.stringify(marks("q16")) === JSON.stringify(marks("q17")),
+                    q18p7: stripUid("q18") === stripUid("p7"), q19q20: stripUid("q19") === stripUid("q20"),
+                    // the table itself (the author note "Scale fixed" under it names fixedMin, that is wanted)
+                    q12q13: document.querySelector("#q12 [data-pnl='mega']").innerHTML.split(window.__visuals.q12.uid).join("UID")
+                        === document.querySelector("#q13 [data-pnl='mega']").innerHTML.split(window.__visuals.q13.uid).join("UID") },
+                k1: { ver0, ver1, px0, px1 },
+            };
+        });
+        const T = Q.t;
+        // treeFill: the tree takes the tile width (stage minus 2 × 14 px gutter, 4 px reserve) without scrolling
+        const room = (x) => x.stW - 2 * 14 - 4;
+        check("q2 1.10 treeFill: the tree fills the tile width (≥ 97 % of 1 538 px), no scrolling",
+            T.q2 && T.q2.w >= 0.97 * room(T.q2) && T.q2.w <= room(T.q2) + 1 && !T.q2.scroll, JSON.stringify(T.q2 && [T.q2.w, room(T.q2), T.q2.scroll]));
+        check("q1 1.10 without treeFill the cards stay compact (tree well under half the tile, as in 1.9)",
+            T.q1 && T.q1.w < 0.5 * T.q1.stW, String(T.q1 && T.q1.w));
+        check("q2 1.10 treeFill: the tree grows in height as well (taller than without)", T.q2.h > T.q1.h * 1.05, `${T.q1.h} → ${T.q2.h}`);
+        check("q2/q3/q11 1.10 treeFill: values and periods on the cards at least 10 px",
+            [T.q2, T.q3, T.q11].every(x => x.minLbl >= 10 - 1e-9), JSON.stringify([T.q2.minLbl, T.q3.minLbl, T.q11.minLbl]));
+        check("q1 / t11c without treeFill the labels keep their size (7 / 7.5 px)", T.q1.minLbl < 8 && T.t11c.minLbl < 8, String(T.q1.minLbl));
+        // tags: AC under the first year, PL (q2) or FC (q3) under the first non-actual year, all inside their cards
+        const cnt = (arr, x) => arr.filter(t => t === x).length;
+        check("q2 1.10 tags as the sheet: AC under 2021, PL under 2026 on all six cards, no AC&FC",
+            cnt(T.q2.tags, "AC") === 6 && cnt(T.q2.tags, "PL") === 6 && !T.q2.tags.some(t => /&/.test(t)), JSON.stringify(T.q2.tags));
+        check("q3 1.10 tags with a forecast: AC under 2021, FC under 2026 (until 1.9: AC&FC under the first year)",
+            cnt(T.q3.tags, "AC") === 6 && cnt(T.q3.tags, "FC") === 6 && !T.q3.tags.some(t => /&/.test(t)), JSON.stringify(T.q3.tags));
+        check("q1/q2/q3/t11c 1.10 every period tag stays inside its card (also the scenario code on the second line)",
+            ["q1", "q2", "q3", "t11c"].every(id => T[id].tagsIn === T[id].nTags && T[id].nTags >= 42), JSON.stringify(["q1", "q2", "q3", "t11c"].map(id => [T[id].tagsIn, T[id].nTags])));
+        // the number over the higher of column and plan outline
+        for (const id of ["q3", "p8", "t11c", "q2"]) {
+            const badOver = T[id].over.filter(o => !o.ok);
+            check(`${id} 1.10 every positive value label stands over the higher of its column and the plan outline`,
+                T[id].over.length > 5 && badOver.length === 0, JSON.stringify(badOver.slice(0, 6)));
+        }
+        // ellipses in the tree
+        const e2 = T.q2.ell;
+        check("q2 1.10 11A recipe: one ellipse, around 19.2 at 2026 (ROI@2026)",
+            e2.length === 1 && e2[0].i === "5" && e2[0].inner.includes("19.2") && e2[0].kind === "value", JSON.stringify(e2));
+        // the tree keeps its palette in high contrast (Falle 17): the ring in the ink of the cards
+        check("q11 1.10 high contrast in the tree: the same ellipse, in the card ink like the tree itself", T.q11.ell.length === 1
+            && T.q11.ell[0].stroke === T.q2.ell[0].stroke && T.q11.ell[0].inner.includes("19.2"), JSON.stringify(T.q11.ell));
+        check("q22 1.10 high contrast in the mega table: every ring in the foreground colour (#FFFF00), target all",
+            Q.hc22.length >= 4 && Q.hc22.every(c => /^#ffff00$/i.test(c)), JSON.stringify(Q.hc22));
+        check("q3 1.10 without highlight no ellipse", T.q3.ell.length === 0);
+        check("q4 1.10 tree target value: the AC number of the Gross profit bridge",
+            T.q4.ell.length === 1 && T.q4.ell[0].kind === "value" && /\d/.test(T.q4.ell[0].inner.join("")), JSON.stringify(T.q4.ell));
+        check("q5 1.10 tree target delta: the Δ number of the bridge (signed)",
+            T.q5.ell.length === 1 && T.q5.ell[0].kind === "delta" && /^[+−-]/.test(T.q5.ell[0].inner[0] || ""), JSON.stringify(T.q5.ell));
+        check("q6 1.10 tree target deltaPct: the Δ % in the card head of Net income",
+            T.q6.ell.length === 1 && T.q6.ell[0].kind === "deltaPct" && /%$/.test(T.q6.ell[0].inner[0] || ""), JSON.stringify(T.q6.ell));
+        // ellipses in the mega table
+        const M = Q.me;
+        check("q7 1.10 mega target value: one ring around the AC value of Operating result (no Δ sign)",
+            M.q7.length === 1 && /^\d/.test(M.q7[0]) && !/%/.test(M.q7[0]), JSON.stringify(M.q7));
+        check("q8 1.10 mega target deltaPct: one ring around a Δ % number", M.q8.length === 1 && /%$/.test(M.q8[0]), JSON.stringify(M.q8));
+        check("q9 1.10 mega target all: every number of the row is ringed (values, Δ, Δ %, waterfall)", M.q9.length >= 4, JSON.stringify(M.q9));
+        check("q10 1.10 mega target value in 12G: the value cascade numbers of both rows", M.q10.length === 2 && M.q10.every(t => /^\d/.test(t)), JSON.stringify(M.q10));
+        check("m61/m65 1.10 target auto unchanged: the Δ numbers as in 1.8.2", M.m61.length === 2 && M.m61.every(t => /^[+−-]/.test(t)) && M.m65.length === 1, JSON.stringify([M.m61, M.m65]));
+        // K3 scale marks
+        const K = Q.k3;
+        for (const id of ["m15", "m27", "m28", "m11", "m5", "q14"]) {
+            const k = K[id];
+            check(`${id} 1.10 K3: one mark per amount column (no pins), trailing children of the body svg, data-px = len/(max−min), zero = |min|·px, drawn bars and cascade steps ±1 px`,
+                k.marks === k.charts - k.pins && k.marks > 0 && k.trailing && k.bad.length === 0 && k.n > 5,
+                JSON.stringify([k.marks, k.charts, k.pins, k.trailing, k.n, k.bad.slice(0, 4)]));
+        }
+        const all = (id, f) => K[id].list.every(f);
+        check("m15/m27/m28 1.10 K3: one scale over all columns (combined), value cascades main / ref, Δ bars delta with their zoom",
+            ["m15", "m27", "m28"].every(id => all(id, m => m["data-path"] === "combined" || m["data-path"] === "reduced")
+                && K[id].list.some(m => m["data-axis"] === "base" && m["data-panel"] === "main" && m["data-kind"] === "cascade")
+                && K[id].list.filter(m => m["data-axis"] === "var").every(m => m["data-panel"] === "delta" && /^\d+$/.test(m["data-zoom"]))),
+            JSON.stringify(K.m15.list));
+        check("m15/m28 1.10 K3: PY / PL cascades are ref panels", K.m15.list.some(m => m["data-panel"] === "ref") && K.m28.list.some(m => m["data-panel"] === "ref"));
+        check("m11 1.10 K3: the Δ waterfall is a bridge panel (kind waterfall, axis var), no zoom without a value cascade",
+            K.m11.list.some(m => m["data-kind"] === "waterfall" && m["data-panel"] === "bridge" && m["data-axis"] === "var" && m["data-zoom"] === ""), JSON.stringify(K.m11.list));
+        check("m5 1.10 K3: T02A Δ bars carry marks, the pins none", K.m5.list.length > 0 && K.m5.list.every(m => m["data-kind"] === "bar"), JSON.stringify(K.m5.list));
+        check("m1 1.10 K3: a table without chart columns carries no mark", Q.m1.length === 0);
+        check("m15 1.10 K3: no fixed amount, no cap → data-fixed 0; capped Δ bars say data-cap",
+            all("m15", m => m["data-fixed"] === (m["data-cap"] === "1" ? "1" : "0")), JSON.stringify(K.m15.list));
+        // K2 fixedMin
+        const baseOf = (id) => K[id].list.filter(m => m["data-axis"] === "base");
+        check("q12 1.10 K2 data: the tripled costs drive the value cascade below zero", baseOf("q12").some(m => +m["data-min"] < 0), JSON.stringify(baseOf("q12")));
+        check("q13 1.10 K2: fixedMin above the data minimum changes nothing (same table as q12, data-fixed 0)",
+            Q.same.q12q13 && baseOf("q13").every(m => m["data-fixed"] === "0"));
+        check("q14 1.10 K2: fixedMin -5k holds the value cascades down to -5 000 (data-min ≤ -5 000, data-fixed 1)",
+            baseOf("q14").length >= 2 && baseOf("q14").every(m => +m["data-min"] <= -5000 && m["data-fixed"] === "1"), JSON.stringify(baseOf("q14")));
+        const B = Q.bars;
+        const bb = (id) => B[id].ms.find(m => m["data-axis"] === "base");
+        check("p7 1.10 K3 bars view: value marks (main, bar) and Δ marks (delta, zoom = magnification), cell width = data-len, axis line at data-zero, EBITDA 571.2 · px ±1",
+            bb("p7") && bb("p7")["data-panel"] === "main" && B.p7.ms.some(m => m["data-axis"] === "var" && m["data-panel"] === "delta")
+            && B.p7.axisX > 10 && B.p7.acW != null && Math.abs(B.p7.acW - 571.2 * +bb("p7")["data-px"]) <= 1,
+            JSON.stringify([B.p7.ms, B.p7.acW, B.p7.axisX]));
+        check("q15 1.10 K2 bars view: fixedMin -2000 → data-min ≤ -2000, fixed", bb("q15") && +bb("q15")["data-min"] <= -2000 && bb("q15")["data-fixed"] === "1", JSON.stringify(bb("q15")));
+        check("p2 1.10 K3 waterfall view: bridge marks (kind waterfall) for the waterfall columns, delta marks for the Δ bars",
+            Q.wf.some(m => m["data-panel"] === "bridge" && m["data-kind"] === "waterfall" && m["data-axis"] === "base") && Q.wf.some(m => m["data-panel"] === "delta"), JSON.stringify(Q.wf));
+        check("q21 1.10 K3 waterfall view with fixedMax 4000 above the data: data-fixed 1, data-max ≥ 4000",
+            Q.q21.filter(m => m["data-axis"] === "base").every(m => m["data-fixed"] === "1" && +m["data-max"] >= 4000) && Q.q21.length > 0, JSON.stringify(Q.q21));
+        // K1 roles
+        check("q16 = q17 1.10 K1: the role scaleMax (largest value of the query, 5000) draws exactly like fixedMax 5000", Q.same.q16q17);
+        check("q16 1.10 K1: the role holds the scale (data-fixed 1, data-max ≥ 5000)", bb("q16")["data-fixed"] === "1" && +bb("q16")["data-max"] >= 5000);
+        check("q18 = p7 1.10 K1: a bound but empty role has no effect (identical DOM)", Q.same.q18p7);
+        check("q19 = q20 1.10 K1: roles scaleMax / scaleVarMax win over the text and draw like fixedMax / fixedVarMax (identical DOM)", Q.same.q19q20);
+        check("q16 1.10 K1: a slicer that changes the role value redraws without rebuilding the model (5000 → 8000: px × 5/8)",
+            Q.k1.ver1 === Q.k1.ver0 && Math.abs(Q.k1.px1 / Q.k1.px0 - 5000 / 8000) < 0.02, JSON.stringify(Q.k1));
+        check("q20 1.10 review: fixedMax decides the one scale of the unit, so the Δ marks are fixed as well (data-fixed 1 on every mark)",
+            K.q20.list.length > 0 && K.q20.list.every(m => m["data-fixed"] === "1"), JSON.stringify(K.q20.list));
+    }
+
+    // ---- 1.10 review (Fable): ring size and place, the floor only where it fits, tile view, K3 Δ bars, K1 with report month
+    {
+        const R = await page.evaluate(() => {
+            const box = (e) => e.getBoundingClientRect();
+            const treeSvg = (id) => [...document.querySelectorAll(`#${id} svg`)].find(s => s.querySelector(":scope > g[transform='translate(6,6)']"));
+            // width of the printed text of a <text>: a clone without <title>, in the same svg
+            const ownW = (t) => {
+                const c = t.cloneNode(true);
+                c.querySelectorAll("title").forEach(x => x.remove());
+                t.ownerSVGElement.appendChild(c);
+                const w = c.getComputedTextLength();
+                c.remove();
+                return w;
+            };
+            const rings = (id) => {
+                const svg = treeSvg(id);
+                if (!svg) { return null; }
+                const cards = [...svg.querySelectorAll("rect[rx='4'][stroke-width='1']")].map(box);
+                const texts = [...svg.querySelectorAll("text")];
+                return [...svg.querySelectorAll("[data-pnl='tree-ellipse']")].map(e => {
+                    const eb = box(e);
+                    const inside = texts.filter(t => { const b = box(t); const cx = (b.left + b.right) / 2; const cy = (b.top + b.bottom) / 2;
+                        return cx > eb.left && cx < eb.right && cy > eb.top && cy < eb.bottom; });
+                    const tw = inside.length ? ownW(inside[0]) : 0;
+                    const inCard = cards.some(c => eb.left >= c.left - 0.5 && eb.right <= c.right + 0.5 && eb.top >= c.top - 0.5 && eb.bottom <= c.bottom + 0.5);
+                    return { kind: e.getAttribute("data-kind"), n: inside.length, t: inside.map(t => t.firstChild ? t.firstChild.textContent : "").join("|"),
+                        margin: +((eb.width - tw) / 2).toFixed(2), inCard };
+                });
+            };
+            // labels of a tree: tags (years, months, scenario codes) and the numbers on the charts
+            const labels = (id) => {
+                const svg = treeSvg(id);
+                const cards = [...svg.querySelectorAll("rect[rx='4'][stroke-width='1']")].filter(r => +r.getAttribute("height") > 30).map(box);
+                const texts = [...svg.querySelectorAll("text")].filter(t => !t.closest("[data-pnl='tree-rest']"));
+                const isTag = (s) => /^(20\d\d|[A-Z][a-z]{2}|AC|PL|FC|PY)…?$/.test(s) || /^_?[A-Z][a-z]{2} [AΔ]/.test(s);
+                const isNum = (s) => /^[+−-]?\d/.test(s);
+                const lab = texts.filter(t => isTag(t.firstChild ? t.firstChild.textContent : "") || isNum(t.firstChild ? t.firstChild.textContent : ""));
+                const short = lab.map(t => t.firstChild.textContent).filter(s => /…$/.test(s));
+                const nums = lab.filter(t => isNum(t.firstChild.textContent)).map(t => ({ t: t.firstChild.textContent, b: box(t) }));
+                let overlaps = 0; const ex = [];
+                for (let i = 0; i < nums.length; i++) {
+                    for (let j = i + 1; j < nums.length; j++) {
+                        const a = nums[i].b; const b = nums[j].b;
+                        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                        const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                        if (ox > 0.5 && oy > 0.5) { overlaps++; if (ex.length < 4) { ex.push(nums[i].t + "/" + nums[j].t); } }
+                    }
+                }
+                const out = lab.filter(t => { const b = box(t); return !cards.some(c => b.left >= c.left - 0.5 && b.right <= c.right + 0.5 && b.top >= c.top - 0.5 && b.bottom <= c.bottom + 0.5); })
+                    .map(t => t.firstChild.textContent);
+                return { n: lab.length, short, overlaps, ex, out: out.slice(0, 6), nOut: out.length,
+                    minFs: Math.min(...lab.map(t => +t.getAttribute("font-size"))), w: +svg.getAttribute("width") };
+            };
+            // tile view after a filled tree = tile view opened directly (the floor is gone)
+            const zoomSame = (() => {
+                const mk = (id) => { const d = document.createElement("div"); d.id = id; d.className = "stage"; d.style.cssText = "width:1566px;height:742px;"; document.body.appendChild(d); return d; };
+                const base = { titleBlock: { unitLine: "Alpha Software Corporation, Germany", measureLine: "ROI tree" }, toolbar: { show: false },
+                    hierarchy: { defaultLevel: 0 }, numbers: { pctDecimals: 1 },
+                    columns: { treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true, treeFill: true } };
+                const upd = (v, d, ui) => v.update({ dataViews: [dvRows(MEGA_DEMO.roi(), { ...base, state: { uiState: JSON.stringify(ui) } })],
+                    viewport: { width: 1566, height: 742 }, type: 2 });
+                const da = mk("zs-a"); const va = new Visual({ element: da, host: makeHost("en-US") });
+                upd(va, da, { view: "tree", treeV: 2 });
+                const treeMin = Math.min(...[...da.querySelectorAll("svg text")].filter(t => /^\d/.test(t.textContent)).map(t => +t.getAttribute("font-size")));
+                upd(va, da, { view: "tree", treeV: 2, treeZoom: "roi" });
+                const db = mk("zs-b"); const vb = new Visual({ element: db, host: makeHost("en-US") });
+                upd(vb, db, { view: "tree", treeV: 2, treeZoom: "roi" });
+                const a = da.innerHTML.split(va.uid).join("UID"); const b = db.innerHTML.split(vb.uid).join("UID");
+                const res = { same: a === b, treeMin, floorAfter: va.treeLblMin, len: [a.length, b.length] };
+                da.remove(); db.remove();
+                return res;
+            })();
+            // K3 bars view: the Δ bar of EBITDA (ΔPL = 571.2 − 532.0 = 39.2) is 39.2 · px of its mark long
+            const dbar = (() => {
+                const st = document.getElementById("p7");
+                const vm = [...st.querySelectorAll("g[data-icd='scale'][data-axis='var']")][0];
+                const row = [...st.querySelectorAll("div")].filter(r => r.style.display === "table-row")
+                    .find(r => /EBITDA/.test((r.firstElementChild || {}).textContent || "") && !/margin/i.test((r.firstElementChild || {}).textContent || ""));
+                const sv = row ? [...row.querySelectorAll("svg")].find(s => Math.abs(+s.getAttribute("width") - +vm.getAttribute("data-len")) < 0.01) : null;
+                const r = sv ? [...sv.querySelectorAll("rect")].find(x => +x.getAttribute("height") > 2) : null;
+                return { w: r ? +r.getAttribute("width") : null, px: +vm.getAttribute("data-px"), zoom: vm.getAttribute("data-zoom"), path: vm.getAttribute("data-path") };
+            })();
+            // K1 with the report month: head Jun, Δ scale fixed by the role; Mar + 8000 in one update, no rebuild
+            const k1rm = (() => {
+                const st = document.getElementById("q28"); const v = window.__visuals.q28;
+                const head = () => [...st.querySelectorAll("svg[data-pnl='mega-head'] text")].map(t => t.textContent).join(" ");
+                const vm = () => [...st.querySelectorAll("g[data-icd='scale'][data-axis='var']")].map(g => [g.getAttribute("data-fixed"), +g.getAttribute("data-max")]);
+                const h0 = head(); const m0 = vm(); const ver0 = v.modelVer;
+                const d = rmDv(MEGA_DEMO.regionsRm(), { titleBlock: { ...MT, periodLine: "Juni 2026" }, ...REG, numbers: { scaling: "none" },
+                    columns: { template: "T02A" } }, "Mar");
+                d.categorical.values.push({ source: { roles: { scaleVarMax: true }, displayName: "v", index: 0 }, values: d.categorical.categories[0].values.map(() => 8000) });
+                v.update({ dataViews: [d], viewport: { width: st.clientWidth, height: st.clientHeight }, type: 2 });
+                return { h0: /Jun/.test(h0), h1: /Mar/.test(head()), m0, m1: vm(), same: v.modelVer === ver0 };
+            })();
+            return { r: Object.fromEntries(["q2", "q4", "q5", "q6", "q11", "q23", "q24", "q26"].map(id => [id, rings(id)])),
+                l: Object.fromEntries(["q24", "q25", "q26", "q27", "q2"].map(id => [id, labels(id)])), zoomSame, dbar, k1rm };
+        });
+        const allRings = Object.entries(R.r).flatMap(([id, rs]) => (rs || []).map(x => ({ id, ...x })));
+        check("1.10 review: every ring in the tree holds exactly its own number, 0 to 8 px margin per side (no tooltip text, no unit), inside its card",
+            allRings.length >= 10 && allRings.every(x => x.n === 1 && x.margin >= -0.5 && x.margin <= 8 && x.inCard), JSON.stringify(allRings.filter(x => !(x.n === 1 && x.margin >= -0.5 && x.margin <= 8 && x.inCard)).slice(0, 6)));
+        check("q6 1.10 review: the Δ % ring in the card head is as wide as the number (until the fix 67 px with the unit)",
+            R.r.q6.length === 1 && R.r.q6[0].margin <= 8, JSON.stringify(R.r.q6));
+        check("q23 1.10 review: compact cards carry their rings (value and Δ % of three cards), none runs out of its card",
+            R.r.q23.length >= 4 && R.r.q23.some(x => x.kind === "value") && R.r.q23.some(x => x.kind === "deltaPct") && R.r.q23.every(x => x.inCard), JSON.stringify(R.r.q23));
+        for (const id of ["q24", "q25", "q26", "q27"]) {
+            const L = R.l[id];
+            check(`${id} 1.10 review: with treeFill no shortened period tag, no number over another, every label inside its card`,
+                L.n > 10 && L.short.length === 0 && L.overlaps === 0 && L.nOut === 0, JSON.stringify(L));
+        }
+        check("q24/q25 1.10 review: in a small tile the floor stays off (labels below 10 px, as the cards without it)",
+            R.l.q24.minFs < 10 && R.l.q25.minFs < 10, JSON.stringify([R.l.q24.minFs, R.l.q25.minFs]));
+        check("q2 1.10 review: where it fits the floor stays (1 566 px: 10 px)", R.l.q2.minFs >= 10, String(R.l.q2.minFs));
+        check("1.10 review: the tile view after a filled tree draws exactly like the tile view opened directly; the floor is gone after the tree",
+            R.zoomSame.same && R.zoomSame.treeMin >= 10 && R.zoomSame.floorAfter === 0, JSON.stringify(R.zoomSame));
+        check("p7 1.10 review K3: the Δ bar of EBITDA is 39.2 · px of its Δ mark long (±1 px), magnified like the head says",
+            R.dbar.w != null && Math.abs(R.dbar.w - 39.2 * R.dbar.px) <= 1 && R.dbar.path === "reduced" && +R.dbar.zoom > 1, JSON.stringify(R.dbar));
+        check("q28 1.10 review K1 + report month: head Jun, Δ marks fixed at ±5000; Mar + 8000 in one update: head Mar, ±8000, no rebuild",
+            R.k1rm.h0 && R.k1rm.h1 && R.k1rm.same && R.k1rm.m0.length > 0 && R.k1rm.m0.every(([f, m]) => f === "1" && m >= 5000)
+            && R.k1rm.m1.every(([f, m]) => f === "1" && m >= 8000), JSON.stringify(R.k1rm));
     }
 
     await browser.close();

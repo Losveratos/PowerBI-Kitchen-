@@ -152,6 +152,62 @@
     return rows;
   }
 
+  // 1.9 report month: the regions over the whole year 2026-01..2026-12 as a forecast
+  // report "November FC" looks in practice — AC posted only Jan..Aug (opt.noAc: no AC data
+  // at all, only PY / PL / FC), the FC measure delivers AC&FC (the actuals Jan..Aug, the
+  // sheet's forecast Sep..Nov, opt.fcTo 12: also December), PY / PL the whole year.
+  // Jan..Nov reproduce the sheet (November = its month, Jan..Nov = its _November YTD);
+  // every December value is RM_DEC, a number the table must never print (Nov is the report month).
+  const RM_DEC = 4321;
+  const MONTHS12 = [...MONTHS, "2026-12"];
+  function regionsRm(opt) {
+    const o = opt || {};
+    const rows = [];
+    let sort = 0;
+    for (const [g, leaves] of GROUPS) {
+      for (const leaf of leaves) {
+        sort++;
+        const k = g + ":" + leaf;
+        const b = BASE[k]; const f = (o.fc === "T01D" ? FC_T01D[k] : FC[k]) || [b[2], b[5]];
+        MONTHS12.forEach((m, mi) => {
+          const dec = mi === 11;
+          const ac = mi <= 7 ? split(b[2], b[5], mi) : null;
+          const fc = mi <= 7 ? ac : mi <= 10 ? split(f[0], f[1], mi) : (o.fcTo === 12 ? RM_DEC : null);
+          const values = { py: dec ? RM_DEC : split(b[0], b[3], mi), pl: dec ? RM_DEC : split(b[1], b[4], mi) };
+          if (!o.noAc) { values.ac = ac; }
+          if (fc != null) { values.fc = fc; }
+          rows.push({
+            levels: ["World", g, leaf], account: k, sort, rowType: "account", formulaDef: null,
+            sign: 1, displayInvert: false, varianceInvert: false, month: m, comment: null, values,
+          });
+        });
+      }
+    }
+    return rows;
+  }
+
+  // 1.9 report month BEFORE the last actuals month: a monthly statement over 2026, revenue
+  // 100 + 10 × month index, cost 60 flat; AC Jan..Aug, PY = AC − 5, PL = AC + 5, FC = AC + 1
+  // over the whole year; EBIT formula and a margin KPI. Report month June: AC revenue
+  // Jan..Jun 750 (all AC months: 1 080), PL 780, ΔPL −30; margin AC 52.0 % (390 / 750),
+  // PL 50.0 % (390 / 780), Δ +2.0 pp — the whole period would read 55.6 % / 59.4 %.
+  function statementRm() {
+    const rows = [];
+    const acc = [[["Revenue"], "rev", 10, 1, false], [["Cost"], "cost", 20, -1, true]];
+    for (const [levels, account, sort, sign, di] of acc) {
+      MONTHS12.forEach((m, mi) => {
+        const v = account === "rev" ? 100 + 10 * mi : 60;
+        rows.push({ levels, account, sort, rowType: "account", formulaDef: null, sign, displayInvert: di, varianceInvert: false,
+          month: m, comment: null, values: { ac: mi <= 7 ? v : null, py: v - 5, pl: v + 5, fc: v + 1 } });
+      });
+    }
+    rows.push({ levels: ["EBIT"], account: "ebit", sort: 30, rowType: "formula", formulaDef: "[Revenue]+[Cost]", sign: 1,
+      displayInvert: false, varianceInvert: false, month: null, comment: null, values: {} });
+    rows.push({ levels: ["Margin"], account: "mg", sort: 40, rowType: "kpi", formulaDef: "[EBIT]/[Revenue]", sign: 1,
+      displayInvert: false, varianceInvert: false, month: null, comment: null, values: {} });
+    return rows;
+  }
+
   // 12G (1.1): "2025 as of May" — AC Jan..May (YTD), PY the whole year, the FY
   // outlook AC&FC (fcFy) and PL FY (plFy) on every month row (FY scalars)
   const YTD12G = [538, 54, 6, 39, 10, 227, 32, 76, 24, 92, 40, 31, 67, 33];
@@ -227,5 +283,5 @@
     return rows;
   }
 
-  window.MEGA_DEMO = { statement, statement12G, long, regions, roi, months: MONTHS };
+  window.MEGA_DEMO = { statement, statement12G, long, regions, regionsRm, statementRm, roi, months: MONTHS, RM_DEC };
 })();

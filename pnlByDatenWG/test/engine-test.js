@@ -6,8 +6,9 @@ const assert = require("assert");
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(__dirname, ".tmp-engine.cjs");
 
+// 1.9 the pure report-month helpers (src/reportmonth.ts) travel in the same bundle
 esbuild.buildSync({
-    entryPoints: [path.join(ROOT, "src/engine.ts")],
+    stdin: { contents: 'export * from "./src/engine"; export * from "./src/reportmonth";', resolveDir: ROOT, loader: "ts" },
     bundle: true, format: "cjs", platform: "node", outfile: OUT,
 });
 const E = require("./.tmp-engine.cjs");
@@ -1291,6 +1292,158 @@ test("1.8 (B07) KPI number format tokens and years as the period", () => {
     assert.strictEqual(E.isExceptionVariance(row("factor"), { delta: 0.2, deltaPct: 0.15, good: true }, rule), true);
     assert.strictEqual(E.isExceptionVariance(row("amount"), { delta: 600, deltaPct: 0.02, good: true }, rule), true);
     assert.strictEqual(E.isExceptionVariance(row("amount"), { delta: 100, deltaPct: 0.02, good: true }, rule), false);
+});
+
+// ---- 1.9 report month (src/reportmonth.ts) ----
+const M12 = ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06",
+    "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"];
+/** a model as lastMonthWith reads it: months + series per row (AC Jan..Aug, FC Jan..to, PL the whole year) */
+const rmModel = (opt = {}) => {
+    const s = (to) => M12.map((_, i) => (i <= to ? 1 : null));
+    const series = { pl: s(11), py: s(11) };
+    if (!opt.noAc) { series.ac = s(7); }
+    if (opt.fcTo != null) { series.fc = s(opt.fcTo); }
+    // a second row carries AC one month further only in September: the model-wide last AC month is Sep
+    const other = opt.acSep ? { ac: M12.map((_, i) => (i === 8 ? 5 : null)) } : {};
+    return { months: M12, byId: new Map([["a", { series }], ["b", { series: other }]]) };
+};
+const rmLast = (m) => ({ ac: E.lastMonthWith(m, "ac"), fc: E.lastMonthWith(m, "fc"), pl: E.lastMonthWith(m, "pl") });
+
+test("1.9 report month: the index per mode (ac · minuend AC/FC/PL · period), AC from the whole model", () => {
+    const m = rmModel({ fcTo: 10 });
+    const last = rmLast(m);
+    assert.deepStrictEqual(last, { ac: 7, fc: 10, pl: 11 });
+    assert.strictEqual(E.lastMonthWith(rmModel({ acSep: true }), "ac"), 8, "the last AC month over every row");
+    const idx = (mode, minuend, fixed = null, lst = last) => E.reportMonthIndex({ n: 12, mode, minuend, last: lst, fixed });
+    assert.strictEqual(idx("ac", "fc"), 7, "ac: the last AC month whatever the minuend (Aug)");
+    assert.strictEqual(idx("minuend", "ac"), 7, "minuend AC = ac");
+    assert.strictEqual(idx("minuend", "fc"), 10, "minuend FC: last month with AC or FC (Nov)");
+    assert.strictEqual(idx("minuend", "pl"), 11, "minuend PL: the last PL month (Dec)");
+    assert.strictEqual(idx("period", "ac"), 11, "period: the last month of the axis");
+    // FC shorter than AC: the AC months count for FC (AC&FC)
+    assert.strictEqual(idx("minuend", "fc", null, { ac: 7, fc: 5, pl: 11 }), 7);
+    // no period axis: no month
+    assert.strictEqual(E.reportMonthIndex({ n: 0, mode: "period", minuend: "ac", last, fixed: 3 }), -1);
+    // unknown pane values read as the default
+    assert.strictEqual(E.reportMonthMode("minuend"), "minuend");
+    assert.strictEqual(E.reportMonthMode("weird"), "ac");
+    assert.strictEqual(E.reportMonthMode(undefined), "ac");
+});
+
+test("1.9 report month without AC data (only PY / PL / FC): ac = last month of the period, minuend FC / PL alone", () => {
+    const last = rmLast(rmModel({ noAc: true, fcTo: 10 }));
+    assert.deepStrictEqual(last, { ac: -1, fc: 10, pl: 11 });
+    const idx = (mode, minuend) => E.reportMonthIndex({ n: 12, mode, minuend, last, fixed: null });
+    assert.strictEqual(idx("ac", "ac"), 11, "as up to 1.8: the last month of the axis");
+    assert.strictEqual(idx("minuend", "fc"), 10, "FC alone decides (Nov)");
+    assert.strictEqual(idx("minuend", "pl"), 11);
+    // neither AC nor FC: the last month of the axis
+    assert.strictEqual(E.reportMonthIndex({ n: 12, mode: "minuend", minuend: "fc", last: { ac: -1, fc: -1, pl: -1 }, fixed: null }), 11);
+    // minuend PL without PL data falls back to ac
+    assert.strictEqual(E.reportMonthIndex({ n: 12, mode: "minuend", minuend: "pl", last: { ac: 7, fc: -1, pl: -1 }, fixed: null }), 7);
+});
+
+test("1.9 fixed month: key, label, name, number, two years -> the last, no match -> -1", () => {
+    const R = E.resolveMonthIndex;
+    assert.strictEqual(R(M12, "2026-11"), 10, "exact key");
+    assert.strictEqual(R(M12, "Nov"), 10, "short name");
+    assert.strictEqual(R(M12, "november"), 10, "long name, any case");
+    assert.strictEqual(R(M12, "Nov."), 10, "with a dot");
+    assert.strictEqual(R(M12, "11"), 10, "number 1..12");
+    assert.strictEqual(R(M12, "Dezember"), 11, "German name");
+    assert.strictEqual(R(M12, "März"), 2, "umlaut");
+    // a label of the visual (the report language): Japanese month name
+    const ja = (k) => [Number(k.slice(5, 7)) + "月"];
+    assert.strictEqual(R(M12, "11月", ja), 10, "label of the key");
+    // two years on the axis: the later one; a year in the token picks its own
+    const two = ["2025-10", "2025-11", "2025-12", "2026-01", "2026-10", "2026-11"];
+    assert.strictEqual(R(two, "Nov"), 5);
+    assert.strictEqual(R(two, "11"), 5);
+    assert.strictEqual(R(two, "2025-11"), 1);
+    assert.strictEqual(R(two, "Nov 2025"), 1);
+    // date keys (a date column on the period role) match a month key
+    const dates = ["2026-10-01", "2026-11-01", "2026-12-01"];
+    assert.strictEqual(R(dates, "2026-11"), 1);
+    assert.strictEqual(R(dates, "Nov"), 1);
+    // month names as keys
+    assert.strictEqual(R(["Jan", "Feb", "Nov", "Dez"], "11"), 2);
+    assert.strictEqual(R(["Jan", "Feb", "Nov", "Dez"], "December"), 3);
+    // no match
+    assert.strictEqual(R(M12, "Foo"), -1);
+    assert.strictEqual(R(M12, "13"), -1);
+    assert.strictEqual(R(M12, "2025-11"), -1, "another year");
+    assert.strictEqual(R(M12, ""), -1);
+    // a year axis (ROI tree) has no month 1
+    assert.strictEqual(R(["2021", "2022", "2023"], "1"), -1);
+    assert.strictEqual(R(["2021", "2022", "2023"], "2022"), 1, "the year key itself");
+});
+
+test("1.9 tokens of the role and the text field: text, numbers 202611 / 11, dates; empty -> null", () => {
+    const T = E.reportMonthToken;
+    assert.strictEqual(T(null), null);
+    assert.strictEqual(T(undefined), null);
+    assert.strictEqual(T("  "), null);
+    assert.strictEqual(T(" Nov "), "Nov");
+    assert.strictEqual(T(202611), "2026-11");
+    assert.strictEqual(T("202611"), "2026-11");
+    assert.strictEqual(T(20261130), "2026-11-30");
+    assert.strictEqual(T(11), "11");
+    assert.strictEqual(T("11.2026"), "2026-11");
+    assert.strictEqual(T("11/2026"), "2026-11");
+    assert.strictEqual(T(new Date(2026, 10, 30)), "2026-11-30");
+    assert.strictEqual(T(new Date(NaN)), null);
+    assert.strictEqual(T(new Date(2026, 10, 15).getTime()), "2026-11-15", "epoch milliseconds");
+    assert.strictEqual(T(202613), "202613", "no month 13: stays text (no match later)");
+    // every token form resolves to November on a month axis
+    for (const v of [202611, "Nov", 11, new Date(2026, 10, 30), "11.2026"]) {
+        assert.strictEqual(E.resolveMonthIndex(M12, T(v)), 10, String(v));
+    }
+});
+
+test("1.9 the role wins over the property; the fixed text counts in mode fixed only; a miss falls back to ac", () => {
+    const P = E.reportMonthPick;
+    assert.deepStrictEqual(P("ac", "", null), { token: null, source: null });
+    assert.deepStrictEqual(P("minuend", "Nov", null), { token: null, source: null }, "the text waits for mode fixed");
+    assert.deepStrictEqual(P("fixed", " Nov ", null), { token: "Nov", source: "fixed" });
+    assert.deepStrictEqual(P("fixed", "", null), { token: null, source: "fixed" }, "empty fixed text: a miss");
+    assert.deepStrictEqual(P("fixed", "Nov", "2026-10"), { token: "2026-10", source: "role" }, "role before fixed");
+    assert.deepStrictEqual(P("period", "", "Oct"), { token: "Oct", source: "role" }, "role before every mode");
+    const last = { ac: 7, fc: 11, pl: 11 };
+    const idx = (fixed, mode = "fixed") => E.reportMonthIndex({ n: 12, mode, minuend: "fc", last, fixed });
+    assert.strictEqual(idx(10), 10, "a hit is the month");
+    assert.strictEqual(idx(-1), 7, "no match / empty: the last AC month");
+    assert.strictEqual(idx(-1, "minuend"), 7, "a missed role falls back to ac, not to the mode");
+    assert.strictEqual(idx(4, "period"), 4, "the role decides in every mode");
+    // without AC data a miss reads the last month of the axis (ac without AC)
+    assert.strictEqual(E.reportMonthIndex({ n: 12, mode: "fixed", minuend: "fc", last: { ac: -1, fc: 11, pl: 11 }, fixed: -1 }), 11);
+});
+
+test("1.9 windowValue(…, kpiWindow): a margin over the window of its operands; without the flag the engine value", () => {
+    // revenue 100 + 10 × month, cost 60 flat (sign −1), AC Jan..Aug; window Jan..Jun = index 0..5
+    const rows = [];
+    M12.forEach((m, i) => {
+        rows.push({ ...row("r1", "rev", { values: { ac: i <= 7 ? 100 + 10 * i : null, pl: 105 + 10 * i } }), month: m });
+        rows.push({ ...row("c1", "cost", { values: { ac: i <= 7 ? 60 : null, pl: 65 } }), month: m });
+    });
+    const dims = [
+        row("rev", null, { rowType: "subtotal" }),
+        row("cost", null, { rowType: "subtotal", sign: -1, displayInvert: true }),
+        row("ebit", null, { rowType: "formula", formulaDef: "[rev]+[cost]" }),
+        row("mg", null, { rowType: "kpi", formulaDef: "[ebit]/[rev]" }),
+        row("mg2", null, { rowType: "kpi", formulaDef: "[mg]*100" }),
+    ];
+    const agg = E.aggregateMonthly(rows);
+    const m = E.buildModel([...dims, ...agg.rows], "U", agg.months);
+    const mg = m.byId.get("mg");
+    // the engine value: all AC months (1 080 − 480) / 1 080
+    assert.ok(Math.abs(mg.computed.ac - 600 / 1080) < 1e-12);
+    assert.strictEqual(E.windowValue(m, mg, "ac", 0, 5), mg.computed.ac, "without the flag: unchanged");
+    assert.ok(Math.abs(E.windowValue(m, mg, "ac", 0, 5, true) - 390 / 750) < 1e-12, "AC Jan..Jun: 52.0 %");
+    assert.ok(Math.abs(E.windowValue(m, mg, "pl", 0, 5, true) - 390 / 780) < 1e-12, "PL Jan..Jun: 50.0 %");
+    // a KPI on a KPI is windowed too; flows keep their window sums
+    assert.ok(Math.abs(E.windowValue(m, m.byId.get("mg2"), "ac", 0, 5, true) - 100 * 390 / 750) < 1e-9);
+    assert.strictEqual(E.windowValue(m, m.byId.get("rev"), "ac", 0, 5, true), 750);
+    assert.strictEqual(E.windowValue(m, m.byId.get("ebit"), "pl", 0, 5, true), 390);
 });
 
 console.log(`\n${n} engine test blocks passed`);

@@ -38,3 +38,43 @@ Produktverantwortlichen (29.10.2026): Farbsemantik des Sankey bleibt vorerst, wi
 - Monatsspalte des Abschlussmonats neben YTD in T04B-Preset anbieten.
 - Cashflow-Demo (`demoData/cashflow-*.csv`) auf die GuV-Demo abstimmen (JÜ 1 246, AfA 1 127).
 - Zertifizierung → Service-Export (PDF/PPT/Abo): liegt organisatorisch bei Artur.
+
+## Berichtsmonat (1.9, Review 27.11.2026)
+- **Wasserfall-Zahl im Monatsblock unter `ac`:** das Segment liest den Berichtsmonat
+  (`mtdIndex`), die Zahl daneben den letzten Periodenmonat (seit jeher so). Endet AC vor dem
+  Periodenende, passt die Zahl nicht zum Balken. In 1.9 bewusst nicht geändert (Wirkung auf
+  bestehende Berichte); nur ein verschobener Berichtsmonat liest beides aus demselben Monat.
+- **KPI-Zeilen im YTD unter dem Standard:** sie zeigen den Engine-Wert über alle Monate, ein
+  verschobener Berichtsmonat dagegen die Marge des Fensters (`windowValue(…, kpiWindow)`).
+  Beim Wechsel zwischen verschobenem Monat und Standard springt die Marge (Beispiel PY-Marge
+  Jul 56,0 % → Aug 63,3 %). Später KPI-Zeilen immer über das Fenster rechnen.
+- **Bestände in Spalten-Kategorien:** `ytdRawSum`/`ytdVariance` lösen Formeln über Bestände
+  mit `windowValue` im Hauptmodell auf, nicht im Kategorie-Modell (seit 1.7). Für KPI-Zeilen
+  in 1.9 behoben (eigenes Kategorie-Modell), für Bestandsformeln offen.
+
+## Nach 1.10 (ROI-Baum 11A, Ellipse, Skalen, 28.11.2026)
+- **Einheit im Baum:** die Karten nennen „mEUR“ bzw. „kEUR“ (Skalierung + `unitText`), der Titel
+  „Mio. EUR“. Konzeptpunkt 7, in 1.10 nicht nötig (lag nicht im Weg).
+- **Wurzelkarte größer wie im Blatt 11A:** `treeFill` vergrößert alle Karten gleich; das Blatt
+  zeichnet die ROI-Karte größer als die Treiber.
+- **Schwellen nach Blockart statt Blockposition** (T01D-Nebenpunkt: ein einzelner YTD-Block erbt die
+  Monatsschwelle). Konzeptpunkt 7, offen.
+- **K4 `titleBlock.unitLine`:** Abgleich von Name, Leer-Verhalten und Position mit ChartKitchen 1.60,
+  sobald deren Konzept steht.
+- **K6 Zahlen ohne Gebietsschema-Falle** (Punkt als Dezimaltrenner in `fixedMax` und Co.): nicht in
+  dieser Runde (Entscheidung 28.11.2026).
+- **K3 im Baum, im Sankey und in der Kachel-Ansicht:** bewusst ohne Marke (kein Seitenmaßstab); bei
+  Bedarf für die Kachel-Kombigrafik nachziehen.
+- **Ellipse im Baum bei hohem Kontrast:** der Baum behält seine Farben (Falle 17), der Ring nimmt die
+  Tinte der Karten; die Mega-Tabelle zeichnet ihn in der Vordergrundfarbe.
+- **`data-fixed` und dwg CLI (Review 28.11.2026):** seit dem Review heißt 1 „ein fester Wert bestimmt
+  den Maßstab der Einheit“ (alle Marken einer Mega-Tabelle). Mit der CLI abstimmen, ob sie das so liest.
+- **Sparkline-Label „Jan“ (p6):** der Glyph „J“ steht 1 px vor dem SVG; `test/shot.js` duldet den
+  Überhang am linken Rand (bis 1,5 px). Ein echter Fix (Label 1 px einrücken) ändert jede Stufe mit
+  Sparkline und wartet auf eine Runde mit Notationskorrekturen.
+- **Mindestschrift im Baum:** die Prüfung, ob 10 px passen, ist eine Schätzung (0,56 × Schriftgröße je
+  Zeichen); eine Messung am eingehängten SVG wäre genauer.
+- **Ring in engen Karten:** In der kompakten 11A-Karte (600 × 742) streift der Ring um 19,2 die
+  Nachbarzahlen, der Ring um Δ % im Kartenkopf berührt die Einheit „EUR“ (Fable-Nachprüfung und
+  Prüfstand 1.10, beide niedrig). Die Grenze der Mindestschrift liegt bei 11A bei etwa 900 px, die
+  Schätzung 0,56 × Schrift ist eher vorsichtig; zwischen etwa 820 und 950 px hätten 10 px gepasst.

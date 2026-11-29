@@ -270,7 +270,7 @@ function check(label, cond, detail) {
         out.objs = m ? m.map(x => x.objectName) : [];
         const cols = m && m[0].properties;
         out.cols = cols ? { template: cols.template, applied: cols.templateApplied, showPY: cols.showPY, showPL: cols.showPL, showMinuend: cols.showMinuend,
-            dPyAbs: cols.dPyAbs, dPlPct: cols.dPlPct, blockKind: cols.blockKind } : null;
+            dPyAbs: cols.dPyAbs, dPlPct: cols.dPlPct, blockKind: cols.blockKind, reportMonth: cols.reportMonth } : null;
         out.nums = m && m[1] ? m[1].properties : null;
         out.savedNote = (T.q("g1", '[data-pnl="hub-tpl-note"]') || {}).textContent;
         out.activeNow = T.qa("g1", '[data-pnl^="tpl-"][data-active="1"]').map(b => b.getAttribute("data-pnl"));
@@ -298,7 +298,8 @@ function check(label, cond, detail) {
         // "off": the classic table tile
         T.click("g1", "tpl-off");
         const off = st.persists[st.persists.length - 1].merge;
-        out.off = { tpl: off[0].properties.template, applied: off[0].properties.templateApplied, nums: off.length };
+        out.off = { tpl: off[0].properties.template, applied: off[0].properties.templateApplied, nums: off.length,
+            rm: "reportMonth" in off[0].properties };
         // 1.8 (B07) the ROI tree tile: card settings in columns, the view in the ui state, no template written
         const n0 = st.persists.length;
         T.click("g1", "tpl-11A");
@@ -322,8 +323,16 @@ function check(label, cond, detail) {
         const el = await page.$('#g1 [data-pnl="tpl-11A"]');
         if (el) { await el.screenshot({ path: `${__dirname}/hub-tpl-11A.png` }); }
     }
-    check("G 1.8 the ROI tree tile writes the card settings and the tree view, no template",
-        G.roi && JSON.stringify(G.roi.cols) === JSON.stringify({ treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true }) && G.roi.view === "tree" && !G.roi.tpl,
+    // 1.9 a forecast tile writes the report month of its minuend (the last AC&FC month);
+    // picked after the screenshot above, so the gallery image stays as before
+    G.fcRm = await ev(async () => {
+        const T = window.__T;
+        T.click("g1", "tpl-T01D");
+        const p = T.g1.persists[T.g1.persists.length - 1].merge[0].properties;
+        return { tpl: p.template, rm: p.reportMonth, min: p.minuend };
+    });
+    check("G 1.8 the ROI tree tile writes the card settings and the tree view, no template (1.10: plus treeFill)",
+        G.roi && JSON.stringify(G.roi.cols) === JSON.stringify({ treeCard: "months", treeStatus: false, treeLevel: 0, treeAllLabels: true, treeFill: true }) && G.roi.view === "tree" && !G.roi.tpl,
         JSON.stringify(G.roi));
     check("G without fields: the note says the choice is saved and applies on binding", /^No fields bound yet/.test(G.noteNoFields || ""), G.noteNoFields);
     check("G the classic table is the active tile before any pick, nothing persisted by browsing",
@@ -340,6 +349,9 @@ function check(label, cond, detail) {
     check("G re-apply: the same template again writes again and restores a switch changed by hand", G.reapply === 2 && G.reapplyDPy === true, `${G.reapply} ${G.reapplyDPy}`);
     check("G the stored pick applies when fields are bound (mega table, no write)", G.boundMega && G.boundPersist === 0);
     check("G the classic-table tile writes template off", G.off.tpl === "off" && G.off.applied === "off" && G.off.nums === 1, JSON.stringify(G.off));
+    check("G 1.9 report month: T03A writes ac, the forecast tile T01D minuend, the classic table leaves it alone",
+        G.cols && G.cols.reportMonth === "ac" && G.fcRm.tpl === "T01D" && G.fcRm.rm === "minuend" && G.fcRm.min === "fc" && G.off.rm === false,
+        JSON.stringify([G.cols && G.cols.reportMonth, G.fcRm, G.off.rm]));
 
     // ================================================================== N · navigation, keyboard
     const N = await ev(async () => {
