@@ -246,6 +246,11 @@ Tests auf diesem Stand: `pixelgrid-test` 49, `gridcheck-test` 8, `a11y-test` 30,
 Skill `run_tests.py` 620 von 620. Nächster Schritt laut `KONZEPT-PIXELRASTER.md`: Stufe 2 (Einrasten beim Ziehen,
 „Pixelgenau machen“, Skill wertet `canvas.pixel` aus).
 
+**Basisbreite in `pixelgrid.js`** (29.11.2026): `zones(canvas, chrome, { base: 400 })` rechnet `k = Breite / base`
+(Handy 2,7) statt `Breite / 1280`; dazu `kOf(width, base)` und `BASE = 1280`. Ohne `base` ist alles wie bisher,
+MockupKitchen bleibt bei `uiComp()`. Gedacht für die dwg-Shell, die damit dieselben Handy-Maße rechnet (Kopf und
+Tab-Leiste 151, Rand 52, Zwischenraum 32, Schritt 84). `pixelgrid-test` jetzt 56, einer davon gegen den `uiComp()`-Weg.
+
 ## Pixelraster als gemeinsames Modul (20.10.2026)
 
 - **`pixelgrid.js`** setzt Stufe 1 aus `KONZEPT-PIXELRASTER.md` als reines Rechenmodul um: `zones()` (Raster als

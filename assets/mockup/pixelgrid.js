@@ -6,7 +6,7 @@
    Fabric App und PBIP). Nicht kopieren und dort ändern, sondern hier ändern und in dwg neu holen.
    Typen: pixelgrid.d.ts. Tests: pixelgrid-test.js (Kitchen), dwg/layout/test.mjs (dwg).
 
-   Regel: k = clamp(W/1280; 0,6; 3,2), R(x) = floor(x + 0,5), Zwischenraum g = R(12·k), Rand m0 = R(18·k).
+   Regel: k = clamp(W/B; 0,6; 3,2) mit Basisbreite B (Vorgabe 1280, Handy 400 über opts.base), R(x) = floor(x + 0,5), Zwischenraum g = R(12·k), Rand m0 = R(18·k).
    Je Achse liegen die Ränder mL ∈ [m0-3; m0+3], mR ∈ {mL; mL+1} so, dass der Schritt P = Zone - mL - mR + g durch
    n (12) teilbar ist; Vorrang P mod 2n = 0, dann symmetrisch, dann nah an m0. Linie L(a/d) = floor((2·a·P + d) / (2·d)),
    ganzzahlig (BigInt). Kachel über a..b: x = content.x + L(a), w = L(b) - L(a) - g. Gleicher Bruch heißt gleiches
@@ -16,7 +16,9 @@
 (function (root) {
   'use strict';
 
-  /** Basismaße bei 1280 px Breite (k = 1) */
+  /** Basisbreite, auf die sich alle Basismaße beziehen (k = 1); Handy-Format: opts.base = 400 */
+  const BASE = 1280;
+  /** Basismaße bei der Basisbreite (k = 1) */
   const SPACING = { margin: 18, gutter: 12 };
   /** Chrome wie MockupKitchen defaultState: Kopf 56, Filter rechts 200, Fuß 24, Navigation aus */
   const MOCKUP_CHROME = {
@@ -36,8 +38,8 @@
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   /** Rundung wie im Konzept (nicht Python-round, nicht Bankers Rounding) */
   const R = x => Math.floor(x + 0.5);
-  /** Skalierungsfaktor der Canvas-Breite */
-  const kOf = width => clamp(width / 1280, 0.6, 3.2);
+  /** Skalierungsfaktor der Canvas-Breite; base = logische Breite der Basismaße (Vorgabe 1280, Handy 400) */
+  const kOf = (width, base) => clamp(width / (base > 0 ? base : BASE), 0.6, 3.2);
 
   // ---- Brüche (BigInt, gekürzt) ----------------------------------------------
   const big = v => (typeof v === 'bigint' ? v : BigInt(v));
@@ -99,14 +101,14 @@
   /**
    * Zonen einer Canvas wie MockupKitchen zones(): Navigation links über die volle Höhe, Kopfband und Fußleiste rechts
    * davon, Filter rechts, links oder oben (burger: keine Zone), dazwischen der Inhalt mit Rändern nach dem Raster.
-   * chrome mit Basismaßen bei 1280 px; Teile ohne on gelten als aus.
-   * @param opts { margin, gutter, n } Basiswerte; { legacy: true, margin } = fester Rand wie MockupKitchen bis 0.6.2
+   * chrome mit Basismaßen bei der Basisbreite (opts.base, Vorgabe 1280); Teile ohne on gelten als aus.
+   * @param opts { margin, gutter, n, base } Basiswerte; base = logische Breite (Handy 400: k = 1080/400 = 2,7); { legacy: true, margin } = fester Rand wie MockupKitchen bis 0.6.2
    * @returns Raster: { k, g, m0, n, nav?, header?, footer?, filter?, area, margins, pitch, content, exact }
    *          legacy: { nav?, header?, footer?, filter?, area, content }
    */
   function zones(canvas, chrome, opts) {
     const o = opts || {}, c = chrome === undefined ? MOCKUP_CHROME : (chrome || {});
-    const w = canvas.w, h = canvas.h, k = kOf(w);
+    const w = canvas.w, h = canvas.h, k = kOf(w, o.base);
     const on = part => !!(c[part] && c[part].on);
     let top = 0, bottom = h, left = 0, right = w; const z = {};
     if (on('nav')) { const nw = R(c.nav.w * k); z.nav = box(0, 0, nw, h); left = nw; }
@@ -254,7 +256,7 @@
     return { mode: 'lattice', n: z.n, pitchX: z.pitch.x / z.n, pitchY: z.pitch.y / z.n, gutter: z.g, margins: Object.assign({}, z.margins), exact: z.exact };
   }
 
-  const api = { SPACING, MOCKUP_CHROME, DWG_CHROME, R, clamp, kOf, frac, line, solveMargins, lattice, zones, place, placeFrac, spans, cellOf, transfer, slicerStack, inside, layout, lines, pixelBlock };
+  const api = { BASE, SPACING, MOCKUP_CHROME, DWG_CHROME, R, clamp, kOf, frac, line, solveMargins, lattice, zones, place, placeFrac, spans, cellOf, transfer, slicerStack, inside, layout, lines, pixelBlock };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.MK_PIXELGRID = api;
 })(typeof window !== 'undefined' ? window : globalThis);
