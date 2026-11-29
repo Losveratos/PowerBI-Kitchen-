@@ -819,7 +819,8 @@
                 "driverNote": { "type": { "bool": true } },
                 "compareClick": { "type": { "bool": true } },
                 "invert": { "type": { "bool": true } },
-                "invertList": { "type": { "text": true } }
+                "invertList": { "type": { "text": true } },
+                "neutralList": { "type": { "text": true } }
             }
         },
         "colors": {
@@ -837,7 +838,9 @@
                     "type": {
                         "enumeration": [
                             { "value": "custom", "displayName": "Farbwähler unten (Teal/Rot)" },
-                            { "value": "blueOrange", "displayName": "Blau/Orange (ColorBrewer)" }
+                            { "value": "blueOrange", "displayName": "Blau/Orange (ColorBrewer)" },
+                            { "value": "greenRed", "displayName": "Grün/Rot (klassisch)" },
+                            { "value": "mono", "displayName": "S/W-Druck (Graustufen, Schraffur)" }
                         ]
                     }
                 },
@@ -846,7 +849,9 @@
                 "previousYearColor": { "type": { "fill": { "solid": { "color": true } } } },
                 "planColor": { "type": { "fill": { "solid": { "color": true } } } },
                 "goodColor": { "type": { "fill": { "solid": { "color": true } } } },
-                "badColor": { "type": { "fill": { "solid": { "color": true } } } }
+                "badColor": { "type": { "fill": { "solid": { "color": true } } } },
+                "neutralColor": { "type": { "fill": { "solid": { "color": true } } } },
+                "badHatch": { "type": { "bool": true } }
             }
         },
         "labels": {

@@ -484,7 +484,7 @@
   "Chart_ExportExpandAll": "Export: expand all levels",
   "Desc_Chart_ExportExpandAll": "PDF/PowerPoint export and subscription mails render table, matrix and P&L statement with all row and column levels expanded — the printout shows everything regardless of the on-screen collapse state. Off = export shows the current state.",
   "Colors_VariancePreset": "Variance color preset",
-  "Desc_Colors_VariancePreset": "“Blue/Orange” sets good/bad to the ColorBrewer pair #2C7BB6/#E66101 — distinguishable by lightness even with complete color blindness (achromatopsia). Overrides the two color pickers below; theme colors still take precedence.",
+  "Desc_Colors_VariancePreset": "“Blue/orange” sets good/bad to the ColorBrewer pair #2C7BB6/#E66101, distinguishable by lightness even with color blindness; because blue means “neutral” in the IBCS-inspired notation, this preset shows neutral variances in purple. “Green/red (classic)” uses #8CB400/#FF2600. “B/W print” draws good in dark grey, bad in mid grey with horizontal stripes, neutral in light grey. Overrides the color pickers below; theme colors still take precedence.",
   "Labels_RenameAc": "Rename AC",
   "Labels_RenamePy": "Rename PY",
   "Labels_RenamePl": "Rename PL",
@@ -1066,5 +1066,15 @@
   "Enum_HlTarget_All": "All numbers of the category",
   "Enum_HlTarget_Value": "Value",
   "Enum_HlTarget_Delta": "Variance Δ",
-  "Enum_HlTarget_DeltaPct": "Variance Δ %"
+  "Enum_HlTarget_DeltaPct": "Variance Δ %",
+  "Enum_VarPreset_Custom": "Color pickers below (teal/red)",
+  "Enum_VarPreset_BlueOrange": "Blue/orange (ColorBrewer)",
+  "Enum_VarPreset_GreenRed": "Green/red (classic)",
+  "Enum_VarPreset_Mono": "B/W print (greys, stripes)",
+  "Colors_Neutral": "Neutral variance",
+  "Desc_Colors_Neutral": "Color for variances without a rating (categories in “Neutral per category” or with row type “neutral”). Default blue #2F75B5 as in the IBCS-inspired notation.",
+  "Colors_BadHatch": "Stripes for bad variance",
+  "Desc_Colors_BadHatch": "Also draws bad variances with horizontal stripes so they read without color (greyscale print, color-vision deficiency). The diagonal hatch stays reserved for the forecast (FC). Always on with the “B/W print” preset.",
+  "Chart_NeutralList": "Neutral per category",
+  "Desc_Chart_NeutralList": "Comma-separated categories whose variance is not rated (neither good nor bad, e.g. reclassifications or balances). They appear in the “Neutral variance” color (default blue). Or data-driven via the “Waterfall type” field (row type): token “neutral”."
 }

@@ -13634,5 +13634,58 @@ setTimeout(() => {
 }
 // ---- CK160-FIN-END
 </script>
+<script>
+// ---- CK161-P3 · Welle 5 Punkt 3: neutral variance (neutralList, token), presets Grün/Rot and S/W, stripes for "bad"
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const fills = id => ["rect", "path", "circle"].flatMap(t => q(id, "svg " + t)).map(e => (e.getAttribute("fill") || "").toUpperCase());
+  const m6 = months.slice(0, 6);
+  const a6 = [100, 120, 90, 130, 80, 110], p6 = [110, 100, 100, 100, 100, 100];
+  const dv3 = (objs, rt, fcv) => dataView(m6, [col("actual", fcv ? a6.map((v, i) => i < 4 ? v : null) : a6), col("previousYear", p6)]
+    .concat(fcv ? [col("forecast", a6.map((v, i) => i < 4 ? null : v))] : []), objs, null, rt);
+  addStage("c1300", "CK161 · P3 · neutralList „Mär“: Δ von März blau, übrige Teal/Rot", 700, 340);
+  addStage("c1300t", "CK161 · P3 · dasselbe per Zeilentyp-Token „neutral“", 700, 340);
+  addStage("c1301", "CK161 · P3 · Preset Grün/Rot (klassisch)", 700, 340);
+  addStage("c1302", "CK161 · P3 · Preset S/W-Druck: Gut dunkelgrau, Schlecht gestreift", 700, 340);
+  addStage("c1303", "CK161 · P3 · Streifen für Schlecht mit Teal/Rot", 700, 340);
+  addStage("c1304", "CK161 · P3 · Blau/Orange mit neutralList: neutral violett", 700, 340);
+  addStage("c1305", "CK161 · P3 · Hochkontrast mit S/W und neutralList: nur Vordergrund, keine Streifen", 700, 340);
+  addStage("c1306", "CK161 · P3 · FC-Monate neutral: Schraffur in Blau", 700, 340);
+  addStage("c1307", "CK161 · P3 · dunkles Theme: neutral #6FA8DC", 700, 340, "#1E1E1E");
+  addStage("c1308", "CK161 · P3 · Tabelle mit neutralList und Streifen", 700, 300);
+  {
+    runCap("c1300", dv3({ chart: { neutralList: "Mär" } }), 700, 340);
+    runCap("c1300t", dv3({}, [null, null, "neutral", null, null, null]), 700, 340);
+    const f0 = fills("c1300"), ft = fills("c1300t");
+    // Mär: AC 90 vs PY 100 → would be red; now blue (bar + pin head)
+    check(f0.includes("#2F75B5") && f0.includes("#1E8F9E") && f0.includes("#D64541") && ft.filter(c => c === "#2F75B5").length === f0.filter(c => c === "#2F75B5").length,
+      `c1300: blau ${f0.filter(c => c === "#2F75B5").length} · Token ${ft.filter(c => c === "#2F75B5").length}`);
+    runCap("c1301", dv3({ colors: { variancePreset: "greenRed" } }), 700, 340);
+    const f1 = fills("c1301");
+    check(f1.includes("#8CB400") && f1.includes("#FF2600") && !f1.includes("#1E8F9E"), `c1301: ${[...new Set(f1)].join(" ")}`);
+    runCap("c1302", dv3({ colors: { variancePreset: "mono" } }), 700, 340);
+    const st2 = q("c1302", '[data-stripe="bad"]');
+    check(fills("c1302").includes("#262626") && st2.length >= 2 && st2.every(e => /^url\(#icd-stripe-bad-/.test(e.getAttribute("fill")))
+      && q("c1302", "pattern[id^=icd-stripe-bad-]").length === 1, `c1302: Streifen ${st2.length}`);
+    runCap("c1303", dv3({ colors: { badHatch: true } }), 700, 340);
+    check(q("c1303", '[data-stripe="bad"]').length >= 2 && q("c1300", "[data-stripe]").length === 0 && q("c1300", "pattern[id^=icd-stripe]").length === 0
+      && q("c1300", "pattern[id^=icd-hatch-neutral]").length === 1 && q("c1301", "pattern[id^=icd-hatch-neutral]").length === 0,
+      `c1303: Streifen ${q("c1303", '[data-stripe="bad"]').length}, ohne Schalter keine`);
+    runCap("c1304", dv3({ chart: { neutralList: "Mär" }, colors: { variancePreset: "blueOrange" } }), 700, 340);
+    check(fills("c1304").includes("#7B3294") && fills("c1304").includes("#2C7BB6"), `c1304: ${[...new Set(fills("c1304"))].join(" ")}`);
+    runCap("c1305", dv3({ chart: { neutralList: "Mär" }, colors: { variancePreset: "mono" } }), 700, 340, { hc: true });
+    check(q("c1305", "[data-stripe]").length === 0 && !fills("c1305").includes("#2F75B5") && !fills("c1305").includes("#949494"), "c1305: Hochkontrast ohne Streifen und ohne Neutralfarbe");
+    runCap("c1306", dv3({ chart: { neutralList: "Mai,Jun" } }, null, true), 700, 340);
+    const hn = q("c1306", "svg rect").filter(e => /icd-hatch-neutral-/.test(e.getAttribute("fill") || ""));
+    check(hn.length >= 2 && hn.every(e => (e.getAttribute("stroke") || "").toUpperCase() === "#2F75B5"), `c1306: FC neutral ${hn.length}`);
+    runCap("c1307", dv3({ chart: { neutralList: "Mär" }, colors: { appearance: "dark" } }), 700, 340);
+    check(fills("c1307").includes("#6FA8DC") && !fills("c1307").includes("#2F75B5"), "c1307: dunkel #6FA8DC");
+    runCap("c1308", dataView(["Umsatz", "Umbuchung", "Kosten"], [col("actual", [120, 30, 50]), col("previousYear", [100, 40, 60])],
+      { chart: { orientation: "table", neutralList: "Umbuchung" }, colors: { badHatch: true } }), 700, 300);
+    check(fills("c1308").includes("#2F75B5") && q("c1308", '[data-stripe="bad"]').length >= 1, `c1308: Tabelle blau und Streifen ${q("c1308", '[data-stripe="bad"]').length}`);
+  }
+}
+// ---- CK161-P3-END
+</script>
 </body>
 </html>

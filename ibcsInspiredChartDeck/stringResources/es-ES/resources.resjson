@@ -484,7 +484,7 @@
   "Chart_ExportExpandAll": "Exportar: expandir todos los niveles",
   "Desc_Chart_ExportExpandAll": "La exportación a PDF/PowerPoint y los correos de suscripción muestran tabla, matriz y estado P&L con todos los niveles expandidos — independientemente del estado en pantalla. Desactivado = la exportación muestra el estado actual.",
   "Colors_VariancePreset": "Preajuste de colores de desviación",
-  "Desc_Colors_VariancePreset": "«Azul/Naranja» fija favorable/desfavorable al par ColorBrewer #2C7BB6/#E66101 — distinguible por luminosidad incluso con ceguera total al color. Anula los dos selectores de color; los colores del tema siguen teniendo prioridad.",
+  "Desc_Colors_VariancePreset": "«Azul/naranja» usa el par ColorBrewer #2C7BB6/#E66101, distinguible por la luminosidad incluso con daltonismo; como el azul significa «neutral» en la notación inspirada en IBCS, este preset muestra las desviaciones neutrales en violeta. «Verde/rojo (clásico)» usa #8CB400/#FF2600. «Impresión B/N» dibuja lo favorable en gris oscuro, lo desfavorable en gris medio con rayas horizontales y lo neutral en gris claro. Sustituye a los selectores de color; los colores del tema siguen teniendo prioridad.",
   "Labels_RenameAc": "Renombrar AC",
   "Labels_RenamePy": "Renombrar PY",
   "Labels_RenamePl": "Renombrar PL",
@@ -1066,5 +1066,15 @@
   "Enum_HlTarget_All": "Todos los números de la categoría",
   "Enum_HlTarget_Value": "Valor",
   "Enum_HlTarget_Delta": "Desviación Δ",
-  "Enum_HlTarget_DeltaPct": "Desviación Δ %"
+  "Enum_HlTarget_DeltaPct": "Desviación Δ %",
+  "Enum_VarPreset_Custom": "Selectores de color (teal/rojo)",
+  "Enum_VarPreset_BlueOrange": "Azul/naranja (ColorBrewer)",
+  "Enum_VarPreset_GreenRed": "Verde/rojo (clásico)",
+  "Enum_VarPreset_Mono": "Impresión B/N (grises, rayado)",
+  "Colors_Neutral": "Desviación neutral",
+  "Desc_Colors_Neutral": "Color de las desviaciones sin valoración (categorías en «Neutral por categoría» o con tipo de fila «neutral»). Por defecto azul #2F75B5, como en la notación inspirada en IBCS.",
+  "Colors_BadHatch": "Rayas en desviación desfavorable",
+  "Desc_Colors_BadHatch": "Dibuja además las desviaciones desfavorables con rayas horizontales para que se lean sin color (impresión en grises, daltonismo). El rayado diagonal queda reservado al pronóstico (FC). Siempre activo con el preset «Impresión B/N».",
+  "Chart_NeutralList": "Neutral por categoría",
+  "Desc_Chart_NeutralList": "Categorías separadas por comas cuya desviación no se valora (ni favorable ni desfavorable, p. ej. reclasificaciones o saldos). Aparecen en el color «Desviación neutral» (azul por defecto). O, basado en datos, mediante el campo «Tipo de cascada» (tipo de fila): token «neutral»."
 }

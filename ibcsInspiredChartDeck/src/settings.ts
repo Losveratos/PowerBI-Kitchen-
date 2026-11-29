@@ -605,6 +605,17 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         value: ""
     });
 
+    /** 1.61 (Punkt 3): variances without a rating, drawn in colors.neutralColor */
+    neutralList = new formattingSettings.TextInput({
+        name: "neutralList",
+        displayName: "Neutral per category",
+        displayNameKey: "Chart_NeutralList",
+        description: "Kommagetrennte Kategorien, deren Abweichung nicht gewertet wird (weder gut noch schlecht, z. B. Umbuchungen oder Bestände). Sie erscheinen in der Farbe „Neutrale Abweichung“ (Standard Blau). Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „neutral“.",
+        descriptionKey: "Desc_Chart_NeutralList",
+        placeholder: "z. B. Umbuchung, Bestand",
+        value: ""
+    });
+
     acFcSplit = new formattingSettings.ItemDropdown({
         name: "acFcSplit",
         displayName: "AC + FC in the same period",
@@ -1856,7 +1867,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         displayName: "Comparison & variance",
         displayNameKey: "Group_Variance",
         slices: [this.comparisonMode, this.showAbsoluteVariance, this.showRelativeVariance,
-            this.dualVariance, this.pyTriangle, this.invert, this.invertList,
+            this.dualVariance, this.pyTriangle, this.invert, this.invertList, this.neutralList,
             this.materialityAbs, this.materialityPct, this.exceptionOnly]
     });
 
@@ -2294,9 +2305,13 @@ const appearanceItems: LocEnumMember[] = [
     { value: "dark", displayName: "Dunkel", key: "Enum_Appearance_Dark" }
 ];
 
-const variancePresetItems: powerbi.IEnumMember[] = [
-    { value: "custom", displayName: "Farbwähler unten (Teal/Rot)" },
-    { value: "blueOrange", displayName: "Blau/Orange (ColorBrewer)" }
+/** 1.61 (Welle 5, Punkt 3): Grün/Rot (klassisch) and S/W-Druck join the two presets
+ *  of 1.42; the order of the first two stays, so saved values keep their meaning */
+const variancePresetItems: LocEnumMember[] = [
+    { value: "custom", displayName: "Farbwähler unten (Teal/Rot)", key: "Enum_VarPreset_Custom" },
+    { value: "blueOrange", displayName: "Blau/Orange (ColorBrewer)", key: "Enum_VarPreset_BlueOrange" },
+    { value: "greenRed", displayName: "Grün/Rot (klassisch)", key: "Enum_VarPreset_GreenRed" },
+    { value: "mono", displayName: "S/W-Druck (Graustufen, Schraffur)", key: "Enum_VarPreset_Mono" }
 ];
 
 export class ColorsCardSettings extends FormattingSettingsCard {
@@ -2314,7 +2329,7 @@ export class ColorsCardSettings extends FormattingSettingsCard {
         name: "variancePreset",
         displayName: "Variance color preset",
         displayNameKey: "Colors_VariancePreset",
-        description: "„Blau/Orange\" setzt Good/Bad auf das ColorBrewer-Paar #2C7BB6/#E66101 — auch bei vollständiger Farbenblindheit (Achromatopsie) und im Schwarzweiß-Druck über die Helligkeit unterscheidbar. Übersteuert die beiden Farbwähler unten; Theme-Farben haben weiter Vorrang.",
+        description: "„Blau/Orange\" setzt Gut/Schlecht auf das ColorBrewer-Paar #2C7BB6/#E66101, über die Helligkeit auch bei Farbenblindheit unterscheidbar; weil Blau in der IBCS-angelehnten Notation „neutral\" bedeutet, zeigt dieses Preset neutrale Abweichungen violett. „Grün/Rot (klassisch)\" nimmt #8CB400/#FF2600. „S/W-Druck\" zeichnet Gut dunkelgrau, Schlecht mittelgrau und waagrecht gestreift, Neutral hellgrau. Übersteuert die Farbwähler unten; Theme-Farben haben weiter Vorrang.",
         descriptionKey: "Desc_Colors_VariancePreset",
         items: variancePresetItems,
         value: variancePresetItems[0]
@@ -2366,6 +2381,26 @@ export class ColorsCardSettings extends FormattingSettingsCard {
         value: { value: "#D64541" }
     });
 
+    /** 1.61 (Punkt 3): neutral variance (chart.neutralList, rowType token „neutral“) */
+    neutralColor = new formattingSettings.ColorPicker({
+        name: "neutralColor",
+        displayName: "Neutral variance",
+        displayNameKey: "Colors_Neutral",
+        description: "Farbe für Abweichungen ohne Wertung (Kategorien in „Neutral je Kategorie“ oder mit Zeilentyp „neutral“). Standard Blau #2F75B5 wie in der IBCS-angelehnten Notation.",
+        descriptionKey: "Desc_Colors_Neutral",
+        value: { value: "#2F75B5" }
+    });
+
+    /** 1.61 (Punkt 3): second channel for "bad" — horizontal stripes over the bad fill */
+    badHatch = new formattingSettings.ToggleSwitch({
+        name: "badHatch",
+        displayName: "Stripes for bad variance",
+        displayNameKey: "Colors_BadHatch",
+        description: "Zeichnet schlechte Abweichungen zusätzlich waagrecht gestreift, damit sie auch ohne Farbe (Graustufendruck, Farbsehschwäche) erkennbar sind. Die diagonale Schraffur bleibt der Prognose (FC) vorbehalten. Im Preset „S/W-Druck\" immer an.",
+        descriptionKey: "Desc_Colors_BadHatch",
+        value: false
+    });
+
     name: string = "colors";
     displayName: string = "Colors";
     displayNameKey: string = "Card_Colors";
@@ -2377,7 +2412,9 @@ export class ColorsCardSettings extends FormattingSettingsCard {
         this.previousYearColor,
         this.planColor,
         this.goodColor,
-        this.badColor
+        this.badColor,
+        this.neutralColor,
+        this.badHatch
     ];
 }
 

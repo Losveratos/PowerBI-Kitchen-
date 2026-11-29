@@ -1446,6 +1446,7 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | `pyTriangle` | bool | `true` | Notation bei drei Szenarien (angelehnt an IBCS): Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (▶) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule, das ist weniger überladen … |
 | `invert` | bool | `false` | Für Kosten-KPIs: Mehrwert ist schlecht (rot), Minderwert ist gut (grün). |
 | `invertList` | text | leer | Kommagetrennte Kategorien, deren Wertung umgekehrt wird (z. B. Kosten-Zeilen neben Umsatz-Zeilen in KPI-Karten oder der GuV-Tabelle). Wirkt zusätzlich zum globalen Invert-Schalter … |
+| `neutralList` | text | leer | Kommagetrennte Kategorien, deren Abweichung nicht gewertet wird (weder gut noch schlecht, z. B. Umbuchungen oder Bestände). Sie erscheinen in der Farbe „Neutrale Abweichung“ (Standard Blau) … |
 | `materialityAbs` | numeric | `0` | Minimum 0 — Wesentlichkeits-Schwelle: Abweichungen unter diesem absoluten Betrag werden grau statt rot/grün dargestellt (Panels, Wasserfall-Stufen, Tabelle). 0 = aus. |
 | `materialityPct` | numeric | `0` | Bereich 0–100 — Wesentlichkeits-Schwelle in Prozent: Abweichungen unter diesem Δ % werden grau dargestellt. Sind beide Schwellen gesetzt, muss eine Abweichung beide überschreiten, um farbig zu sein. 0 = aus. |
 | `exceptionOnly` | bool | `false` | Exception-Reporting: Zeigt nur Kategorien, deren Abweichung die Wesentlichkeits-Schwelle überschreitet; alle übrigen werden zu EINER Sammelzeile „Unauffällig (n)" verdichtet — deren Werte werden aufsummiert, die Σ-Kopfzeile bleibt also unverändert … |
@@ -1798,18 +1799,21 @@ Enum-Labels:
 | Property | Typ | Standard | Werte / Beschreibung |
 | --- | --- | --- | --- |
 | `appearance` | enum | `auto` | `auto` · `light` · `dark` — „Auto" erkennt dunkle Berichts-Themes an der Hintergrundfarbe und stellt Schrift, Achsen und Flächen auf helle Töne um. Bei manuell dunkel eingefärbten Seiten (ohne dunkles Theme) „Dunkel" wählen. |
-| `variancePreset` | enum | `custom` | `custom` · `blueOrange` — „Blau/Orange" setzt Good/Bad auf das ColorBrewer-Paar #2C7BB6/#E66101 — auch bei vollständiger Farbenblindheit (Achromatopsie) und im Schwarzweiß-Druck über die Helligkeit unterscheidbar … |
+| `variancePreset` | enum | `custom` | `custom` · `blueOrange` · `greenRed` · `mono` — „Blau/Orange" setzt Gut/Schlecht auf das ColorBrewer-Paar #2C7BB6/#E66101, über die Helligkeit auch bei Farbenblindheit unterscheidbar; weil Blau in der IBCS-angelehnten Notation „neutral" bedeutet … |
 | `useTheme` | bool | `false` | Übernimmt Good/Bad und Neutralfarben aus dem Berichtsdesign (Theme) statt der Farbwähler unten. |
 | `actualColor` | color | `#404040` | – |
 | `previousYearColor` | color | `#B3B3B3` | – |
 | `planColor` | color | `#404040` | – |
 | `goodColor` | color | `#1E8F9E` | Standard ist das DatenWG-Teal (#1E8F9E) statt klassischem Grün — durch den Blauanteil bleibt „gut“ auch bei Rot-Grün-Schwäche klar vom Rot unterscheidbar. Hier übersteuerbar. |
 | `badColor` | color | `#D64541` | – |
+| `neutralColor` | color | `#2F75B5` | Farbe für Abweichungen ohne Wertung (Kategorien in „Neutral je Kategorie“ oder mit Zeilentyp „neutral“). Standard Blau #2F75B5 wie in der IBCS-angelehnten Notation. |
+| `badHatch` | bool | `false` | Zeichnet schlechte Abweichungen zusätzlich waagrecht gestreift, damit sie auch ohne Farbe (Graustufendruck, Farbsehschwäche) erkennbar sind. Die diagonale Schraffur bleibt der Prognose (FC) vorbehalten … |
 
 Enum-Labels:
 
 - `appearance`: `auto` = Auto (Theme erkennen); `light` = Hell; `dark` = Dunkel
-- `variancePreset`: `custom` = Farbwähler unten (Teal/Rot); `blueOrange` = Blau/Orange (ColorBrewer)
+- `variancePreset`: `custom` = Farbwähler unten (Teal/Rot); `blueOrange` = Blau/Orange (ColorBrewer);
+  `greenRed` = Grün/Rot (klassisch); `mono` = S/W-Druck (Graustufen, Schraffur)
 
 ### Objekt `scale` (Karte „Skala & Referenzlinie“)
 

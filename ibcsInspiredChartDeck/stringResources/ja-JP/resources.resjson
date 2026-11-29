@@ -484,7 +484,7 @@
   "Chart_ExportExpandAll": "エクスポート: 全階層を展開",
   "Desc_Chart_ExportExpandAll": "PDF/PowerPointエクスポートと購読メールでは、テーブル・マトリックス・P&Lステートメントを全階層展開で描画します — 画面上の折りたたみ状態に関係なくすべて表示されます。オフ = 現在の状態で出力。",
   "Colors_VariancePreset": "差異カラープリセット",
-  "Desc_Colors_VariancePreset": "「青/オレンジ」は良い/悪いをColorBrewerのペア #2C7BB6/#E66101 に設定します — 全色盲でも明度で区別できます。下の2つのカラーピッカーより優先され、テーマカラーが引き続き最優先です。",
+  "Desc_Colors_VariancePreset": "「青/オレンジ」は良い/悪いを ColorBrewer の組 #2C7BB6/#E66101 にします（色覚特性があっても明度で区別可能）。IBCS に倣った表記では青が「中立」を表すため、このプリセットでは中立の差異を紫で表示します。「緑/赤（クラシック）」は #8CB400/#FF2600。「白黒印刷」は良いを濃いグレー、悪いを中間グレーの横縞、中立を明るいグレーで描きます。下のカラーピッカーより優先され、テーマの色はさらに優先されます。",
   "Labels_RenameAc": "ACの名前を変更",
   "Labels_RenamePy": "PYの名前を変更",
   "Labels_RenamePl": "PLの名前を変更",
@@ -1066,5 +1066,15 @@
   "Enum_HlTarget_All": "カテゴリのすべての数値",
   "Enum_HlTarget_Value": "値",
   "Enum_HlTarget_Delta": "差異 Δ",
-  "Enum_HlTarget_DeltaPct": "差異 Δ %"
+  "Enum_HlTarget_DeltaPct": "差異 Δ %",
+  "Enum_VarPreset_Custom": "下のカラーピッカー（ティール/赤）",
+  "Enum_VarPreset_BlueOrange": "青/オレンジ（ColorBrewer）",
+  "Enum_VarPreset_GreenRed": "緑/赤（クラシック）",
+  "Enum_VarPreset_Mono": "白黒印刷（グレー、ストライプ）",
+  "Colors_Neutral": "中立の差異",
+  "Desc_Colors_Neutral": "評価しない差異の色（「カテゴリ別に中立」のカテゴリ、または行タイプ「neutral」）。既定は IBCS に倣った青 #2F75B5。",
+  "Colors_BadHatch": "悪い差異にストライプ",
+  "Desc_Colors_BadHatch": "悪い差異に横縞を重ね、色がなくても（グレースケール印刷、色覚特性）判別できるようにします。斜線のハッチは予測（FC）専用のままです。「白黒印刷」プリセットでは常にオン。",
+  "Chart_NeutralList": "カテゴリ別に中立",
+  "Desc_Chart_NeutralList": "差異を評価しないカテゴリをカンマ区切りで指定します（良くも悪くもない、例：振替や残高）。「中立の差異」の色（既定は青）で表示されます。データ駆動なら「ウォーターフォール種別」フィールド（行タイプ）のトークン「neutral」でも指定できます。"
 }

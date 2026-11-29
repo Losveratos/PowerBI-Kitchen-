@@ -54,7 +54,16 @@ const DARK_COLOR_SWAP: Record<string, string> = {
     "#404040": "#D9D9D9",   // AC / PL outline: near-black → light grey
     "#B3B3B3": "#8A8A8A",   // PY: stays the dimmer grey relative to AC
     "#1E8F9E": "#3FB3C2",   // good: DatenWG teal, brightened for dark ground
-    "#D64541": "#E4635F"    // bad: red, brightened for dark ground
+    "#D64541": "#E4635F",   // bad: red, brightened for dark ground
+    "#2F75B5": "#6FA8DC"    // 1.61: neutral variance blue, brightened for dark ground
+};
+/** 1.61 (Welle 5, Punkt 3): variance presets beyond the pickers. Light / dark pairs;
+ *  greenRed = the classic pair of the P&L visual (#8CB400 / #FF2600), mono = print in
+ *  greys with stripes on "bad" as the second channel (the diagonal hatch stays FC) */
+const VAR_PRESETS: Record<string, { good: [string, string]; bad: [string, string]; neutral: [string, string] | null }> = {
+    blueOrange: { good: ["#2C7BB6", "#5BA3DC"], bad: ["#E66101", "#F0821E"], neutral: ["#7B3294", "#C2A5CF"] },
+    greenRed: { good: ["#8CB400", "#9CCB19"], bad: ["#FF2600", "#FF5A3C"], neutral: null },
+    mono: { good: ["#262626", "#E0E0E0"], bad: ["#6E6E6E", "#9E9E9E"], neutral: ["#949494", "#6A6A6A"] }
 };
 /** WCAG relative luminance of a #rgb/#rrggbb color; unparseable → 1 (treat as light) */
 function relLuminance(hex: string): number {
@@ -556,11 +565,13 @@ type ListProp = "invertList" | "resultList" | "skipList" | "hideList" | "chartLi
  * one DimKonto[RowType] column can feed both visuals.
  */
 type RowFlag = "invert" | "emphasize" | "exclude" | "hide" | "davon" | "graphic"
+    // 1.61 (Punkt 3): variance without a rating (neutral blue)
+    | "neutral"
     // 1.55 (B11): stock & flow roles of a row (orientation=stockflow); per row, not per name
     | "stock" | "inflow" | "outflow";
 /** 1.55 (B11): the stock & flow flags travel with the DataPoint (sfKind), not as name sets */
 const SF_FLAGS: RowFlag[] = ["stock", "inflow", "outflow"];
-const ROW_FLAGS: RowFlag[] = ["invert", "emphasize", "exclude", "hide", "davon", "graphic"];
+const ROW_FLAGS: RowFlag[] = ["invert", "emphasize", "exclude", "hide", "davon", "graphic", "neutral"];
 const ROW_TOKENS: Record<string, RowFlag | "total" | "pct" | "none"> = {
     total: "total", sum: "total", subtotal: "total", summe: "total", ergebnis: "total",
     zwischensumme: "total", result: "total", formula: "total", formel: "total",
@@ -570,6 +581,7 @@ const ROW_TOKENS: Record<string, RowFlag | "total" | "pct" | "none"> = {
     hide: "hide", ausblenden: "hide", versteckt: "hide",
     davon: "davon", "of-which": "davon", ofwhich: "davon", thereof: "davon",
     invert: "invert", invertieren: "invert", kosten: "invert", cost: "invert", costs: "invert",
+    neutral: "neutral", unbewertet: "neutral", unrated: "neutral",
     emphasize: "emphasize", highlight: "emphasize", hervorheben: "emphasize",
     graphic: "graphic", chart: "graphic", grafik: "graphic",
     // 1.55 (B11): no short aliases in/out/level, a report may carry them as free text today
@@ -876,7 +888,16 @@ interface ChartConfig {
     invert: boolean;
     /** per-point polarity: global invert XOR per-category invert list */
     isGood: (v: number, pp?: DataPoint | null) => boolean;
-    colors: { ac: string; py: string; pl: string; good: string; bad: string };
+    colors: { ac: string; py: string; pl: string; good: string; bad: string; neutral: string };
+    /** 1.61 (Punkt 3): categories whose variance has no rating (chart.neutralList + token) */
+    neutralSet: Set<string>;
+    /** 1.61: variance color of a rated value; neutral categories win over good/bad */
+    vc: (good: boolean, pp?: DataPoint | null) => string;
+    /** 1.61: FC hatch pattern id of a variance, the neutral pattern for neutral categories */
+    vp: (good: boolean, pp?: DataPoint | null) => string;
+    patNeutral: string;
+    /** 1.61: stripes over "bad" fills as the second channel (colors.badHatch, preset mono) */
+    badHatch: boolean;
     basisMode: Basis;
     basisLabel: string;
     showAbs: boolean;
@@ -888,6 +909,8 @@ interface ChartConfig {
     patId: string;
     patGood: string;
     patBad: string;
+    /** 1.61: stripe pattern laid over solid "bad" fills (badHatch) */
+    patBadStripe: string;
     /** 1.58 (Welle 1): finer FC hatch for small point markers */
     patMark: string;
     patPrelim: string;
@@ -7126,7 +7149,42 @@ export class Visual implements IVisual {
             }
         }
         this.scatterMg = { force: null, seen: [] };
+        this.applyBadStripes();
         this.writeScaleMarks();
+    }
+
+    /** 1.61 (Punkt 3): set by renderDeck when colors.badHatch (or the mono preset) is on */
+    private badStripe: { color: string; id: string } | null = null;
+
+    /**
+     * 1.61 (Punkt 3): second channel for "bad". Every solid shape filled in the bad
+     * color (variance bars, bridge steps, pin heads, legend swatches, status stripes)
+     * gets the stripe pattern. Texts, lines, translucent areas and shapes under 4 px
+     * keep their fill; FC fills are hatch patterns already and stay diagonal.
+     */
+    private applyBadStripes(): void {
+        const bs = this.badStripe;
+        this.badStripe = null;
+        if (!bs || !this.svg) { return; }
+        const col = bs.color.toLowerCase();
+        for (const el of Array.from(this.svg.querySelectorAll("rect, path, polygon, circle, ellipse"))) {
+            if ((el.getAttribute("fill") || "").toLowerCase() !== col) { continue; }
+            if (el.closest("pattern, defs")) { continue; }
+            const op = el.getAttribute("fill-opacity") ?? el.getAttribute("opacity");
+            if (op != null && Number(op) < 1) { continue; }
+            if (el.tagName === "rect") {
+                const w = Math.abs(Number(el.getAttribute("width") || 0)), h = Math.abs(Number(el.getAttribute("height") || 0));
+                if (Math.min(w, h) < 4) { continue; }
+            } else if (el.tagName === "circle") {
+                if (Number(el.getAttribute("r") || 0) < 2) { continue; }
+            }
+            el.setAttribute("fill", `url(#${bs.id})`);
+            if (!el.getAttribute("stroke") || el.getAttribute("stroke") === "none") {
+                el.setAttribute("stroke", bs.color);
+                el.setAttribute("stroke-width", "0.8");
+            }
+            el.setAttribute("data-stripe", "bad");
+        }
     }
 
     /**
@@ -7779,21 +7837,28 @@ export class Visual implements IVisual {
                 return (v: number, pp?: DataPoint | null) =>
                     (inv !== (pp != null && invSet.has(pp.cat.toLowerCase()))) ? v < 0 : v > 0;
             })(),
-            colors: hc ? { ac: fg, py: fg, pl: fg, good: fg, bad: fg } : (() => {
-                // Blau/Orange-Preset (ColorBrewer #2C7BB6/#E66101): übersteuert die
-                // Good/Bad-Picker — Achromatopsie- und S/W-Druck-tauglich über die
-                // Helligkeitsdifferenz; Theme-Farben behalten Vorrang
-                const bo = String(s.colorsCard.variancePreset.value.value) === "blueOrange";
+            colors: hc ? { ac: fg, py: fg, pl: fg, good: fg, bad: fg, neutral: fg } : (() => {
+                // Presets (Blau/Orange ColorBrewer #2C7BB6/#E66101, 1.61 Grün/Rot klassisch,
+                // S/W-Druck) übersteuern die Gut/Schlecht-Picker; Theme-Farben behalten Vorrang.
+                // Blau/Orange und S/W setzen auch die neutrale Farbe (Blau ist dort „gut“)
+                const pr = VAR_PRESETS[String(s.colorsCard.variancePreset.value.value)];
+                const di = dark ? 1 : 0;
                 return {
                     ac: themed(palette?.foregroundNeutralDark, darkable(s.colorsCard.actualColor.value.value)),
                     py: themed(palette?.foregroundNeutralTertiary, darkable(s.colorsCard.previousYearColor.value.value)),
                     pl: themed(palette?.foregroundNeutralDark, darkable(s.colorsCard.planColor.value.value)),
-                    good: themed(palette?.positive, bo ? (dark ? "#5BA3DC" : "#2C7BB6")
-                        : darkable(s.colorsCard.goodColor.value.value)),
-                    bad: themed(palette?.negative, bo ? (dark ? "#F0821E" : "#E66101")
-                        : darkable(s.colorsCard.badColor.value.value))
+                    good: themed(palette?.positive, pr ? pr.good[di] : darkable(s.colorsCard.goodColor.value.value)),
+                    bad: themed(palette?.negative, pr ? pr.bad[di] : darkable(s.colorsCard.badColor.value.value)),
+                    neutral: pr?.neutral ? pr.neutral[di] : darkable(s.colorsCard.neutralColor.value?.value || "#2F75B5")
                 };
             })(),
+            neutralSet: this.listWithFlag(String(s.chartCard.neutralList.value ?? ""), "neutral"),
+            vc: null as unknown as ChartConfig["vc"],
+            vp: null as unknown as ChartConfig["vp"],
+            patNeutral: `icd-hatch-neutral-${this.instanceId}`,
+            patBadStripe: `icd-stripe-bad-${this.instanceId}`,
+            badHatch: !hc && (s.colorsCard.badHatch.value === true
+                || String(s.colorsCard.variancePreset.value.value) === "mono"),
             hc,
             hcSel,
             dark,
@@ -7978,6 +8043,24 @@ export class Visual implements IVisual {
         makeHatch(cfg.patId, cfg.colors.ac);
         makeHatch(cfg.patGood, cfg.colors.good);
         makeHatch(cfg.patBad, cfg.colors.bad);
+        // 1.61 (Punkt 3): neutral categories (variance without a rating); the pattern only
+        // with a list, so decks without one keep their defs byte for byte
+        {
+            const nset = cfg.neutralSet;
+            const isN = (pp?: DataPoint | null): boolean => !cfg.hc && nset.size > 0 && pp != null
+                && (nset.has(pp.cat.trim().toLowerCase())
+                    || nset.has(String(pp.catLevels?.[pp.catLevels.length - 1] ?? "").trim().toLowerCase()));
+            cfg.vc = (good, pp) => isN(pp) ? cfg.colors.neutral : good ? cfg.colors.good : cfg.colors.bad;
+            cfg.vp = (good, pp) => isN(pp) ? cfg.patNeutral : good ? cfg.patGood : cfg.patBad;
+            if (nset.size > 0 && !cfg.hc) { makeHatch(cfg.patNeutral, cfg.colors.neutral); }
+        }
+        if (cfg.badHatch) {
+            // stripes: the bad color with horizontal paper lines (37 %), reads as "bad" without color
+            const st = this.el("pattern", { id: cfg.patBadStripe, patternUnits: "userSpaceOnUse", width: 4, height: 4 }, defs);
+            this.el("rect", { width: 4, height: 4, fill: cfg.colors.bad }, st);
+            this.el("line", { x1: 0, y1: 3, x2: 4, y2: 3, stroke: cfg.paper, "stroke-width": 1.5 }, st);
+            this.badStripe = { color: cfg.colors.bad, id: cfg.patBadStripe };
+        }
 
         // preliminary actuals: thin paper-colored lines OVER the solid fill —
         // reads as "almost final", clearly lighter than the dense FC hatch
@@ -9495,7 +9578,7 @@ export class Visual implements IVisual {
                 }
                 const c = pos(i) + slotW / 2;
                 const col = (v === 0 || !cfg.isMaterial(tierPts[i]))
-                    ? cfg.colors.py : (good(v, tierPts[i]) ? cfg.colors.good : cfg.colors.bad);
+                    ? cfg.colors.py : (cfg.vc(good(v, tierPts[i]), tierPts[i]));
                 const y = relScale(v);
                 // 1.58 (Welle 1): head in scenario notation, colour on the stem (hc unchanged);
                 // review B2: stem as wide as the table pins, head capped on short pins
@@ -9538,9 +9621,9 @@ export class Visual implements IVisual {
                 const v = p?.varAbs;
                 if (p == null || v == null) { continue; }
                 const mat = cfg.isMaterial(p);
-                const col = (v === 0 || !mat) ? cfg.colors.py : (good(v, p) ? cfg.colors.good : cfg.colors.bad);
+                const col = (v === 0 || !mat) ? cfg.colors.py : (cfg.vc(good(v, p), p));
                 const style = p.isFc && mat
-                    ? { fill: `url(#${good(v, p) ? cfg.patGood : cfg.patBad})`, stroke: col, "stroke-width": 1 }
+                    ? { fill: `url(#${cfg.vp(good(v, p), p)})`, stroke: col, "stroke-width": 1 }
                     : { fill: col };
                 this.drawBar(tg, pos(i), slotW, 0, v, absScale, "columns", style);
                 if (showTierLabels) {
@@ -9590,12 +9673,12 @@ export class Visual implements IVisual {
                 const delta = sg.to - sg.from;
                 // in the variance bridge the delta bars ARE variances — materiality greys them
                 const imm = isVarBridge && sg.p != null && !cfg.isMaterial(sg.p);
-                const color = (delta === 0 || imm) ? cfg.colors.py : (sg.good ? cfg.colors.good : cfg.colors.bad);
+                const color = (delta === 0 || imm) ? cfg.colors.py : cfg.vc(sg.good, sg.p);
                 const hollowBad = cfg.hc && !sg.good && delta !== 0;
                 style = hollowBad
                     ? { fill: cfg.paper, stroke: color, "stroke-width": 1.4 }
                     : sg.hatched && !imm
-                        ? { fill: `url(#${sg.good ? cfg.patGood : cfg.patBad})`, stroke: color, "stroke-width": 1 }
+                        ? { fill: `url(#${cfg.vp(sg.good, sg.p)})`, stroke: color, "stroke-width": 1 }
                         : { fill: color };
             }
             this.drawBar(g, pos(i), slotW, capV(sg.from), capV(sg.to), scale, "columns", style);
@@ -9816,7 +9899,7 @@ export class Visual implements IVisual {
         const firstFc = pts.findIndex(p => p.isFc);
         const goodOf = (v: number, pp?: DataPoint | null) => cfg.isGood(v, pp);
         const colOf = (v: number, pp?: DataPoint) => (v === 0 || (pp != null && !cfg.isMaterial(pp)))
-            ? cfg.colors.py : (goodOf(v, pp) ? cfg.colors.good : cfg.colors.bad);
+            ? cfg.colors.py : (cfg.vc(goodOf(v, pp), pp));
 
         // ------- layout
         const catArea = cf * 2 + 10;
@@ -10150,7 +10233,7 @@ export class Visual implements IVisual {
                     ...(hollowBad
                         ? { fill: cfg.paper, stroke: c, "stroke-width": 1.4 }
                         : p.isFc
-                            ? { fill: `url(#${goodOf(d, p) ? cfg.patGood : cfg.patBad})`, stroke: c, "stroke-width": 1 }
+                            ? { fill: `url(#${cfg.vp(goodOf(d, p), p)})`, stroke: c, "stroke-width": 1 }
                             : { fill: c })
                 }, g);
                 if (cfg.showLabels && showValAt(i)) {
@@ -10549,7 +10632,7 @@ export class Visual implements IVisual {
         const dRelNa = (p: DataPoint): boolean => relIsNa(dOf(p), refValOf(p));
         const colOf = (v: number, pp?: DataPoint) => (v === 0
             || (pp != null && !cfg.isMaterial(pp, dOf(pp), dRelOf(pp))))
-            ? cfg.colors.py : (goodOf(v, pp) ? cfg.colors.good : cfg.colors.bad);
+            ? cfg.colors.py : (cfg.vc(goodOf(v, pp), pp));
         const fmtD = (v: number) => this.fmtSigned(cfg.fmtVar, v);
 
         // ------- layout
@@ -10850,7 +10933,7 @@ export class Visual implements IVisual {
                     ...(hollowBad
                         ? { fill: cfg.paper, stroke: c, "stroke-width": 1.4 }
                         : p.isFc
-                            ? { fill: `url(#${goodOf(d, p) ? cfg.patGood : cfg.patBad})`, stroke: c, "stroke-width": 1 }
+                            ? { fill: `url(#${cfg.vp(goodOf(d, p), p)})`, stroke: c, "stroke-width": 1 }
                             : { fill: c })
                 }, g);
                 if (cfg.showLabels) {
@@ -11019,7 +11102,7 @@ export class Visual implements IVisual {
         const dRelNa = (p: DataPoint): boolean => relIsNa(dOf(p), refValOf(p));
         const colOf = (v: number, pp?: DataPoint) => (v === 0
             || (pp != null && !cfg.isMaterial(pp, dOf(pp), dRelOf(pp))))
-            ? cfg.colors.py : (goodOf(v, pp) ? cfg.colors.good : cfg.colors.bad);
+            ? cfg.colors.py : (cfg.vc(goodOf(v, pp), pp));
         // 1.52.1: anchors, driver steps and the reconciliation share one precision;
         // sum-safe rounding makes the steps add up to the rounded anchors
         const cbItems: { anchor: boolean; from: number; to: number }[] = [{ anchor: true, from: 0, to: REF }];
@@ -11277,7 +11360,7 @@ export class Visual implements IVisual {
                 vBar(i, a, b, hollowBad
                     ? { fill: cfg.paper, stroke: c, "stroke-width": 1.4 }
                     : p.isFc
-                        ? { fill: `url(#${goodOf(d, p) ? cfg.patGood : cfg.patBad})`, stroke: c, "stroke-width": 1 }
+                        ? { fill: `url(#${cfg.vp(goodOf(d, p), p)})`, stroke: c, "stroke-width": 1 }
                         : { fill: c }, g);
                 connector(prevSlot, i, a);
                 endLabel(i, Math.min(a, b), Math.max(a, b), d >= 0,
@@ -11512,7 +11595,7 @@ export class Visual implements IVisual {
         // chosen view/reference), not on parseData's comparisonMode-based varAbs
         const colOf = (v: number, pp?: DataPoint, vRel?: number | null) => (v === 0
             || (pp != null && !cfg.isMaterial(pp, Math.abs(v), vRel != null ? Math.abs(vRel) : undefined)))
-            ? cfg.colors.py : (cfg.isGood(v, pp) ? cfg.colors.good : cfg.colors.bad);
+            ? cfg.colors.py : (cfg.vc(cfg.isGood(v, pp), pp));
         const txt = (xx: number, yy: number, text: string, anchor: string, font: number,
             bold: boolean, color: string, parent: SVGElement, italic = false) => {
             const t = this.el("text", {
@@ -11584,7 +11667,7 @@ export class Visual implements IVisual {
         const varFill = (c: string): Record<string, unknown> => {
             if (style === "solid") { return { fill: c }; }
             if (style === "hatched") {
-                return { fill: `url(#${c === cfg.colors.good ? cfg.patGood : cfg.patBad})`, stroke: c, "stroke-width": 1 };
+                return { fill: `url(#${c === cfg.colors.good ? cfg.patGood : c === cfg.colors.neutral ? cfg.patNeutral : cfg.patBad})`, stroke: c, "stroke-width": 1 };
             }
             return { fill: cfg.paper, stroke: c, "stroke-width": 1.4 };
         };
@@ -12282,9 +12365,9 @@ export class Visual implements IVisual {
         const marks = this.el("g", {}, this.svg);
         const goodOf = (v: number, pp?: DataPoint | null) => cfg.isGood(v, pp);
         const colOf = (v: number, pp?: DataPoint) => (v === 0 || (pp != null && !cfg.isMaterial(pp)))
-            ? cfg.colors.py : (goodOf(v, pp) ? cfg.colors.good : cfg.colors.bad);
+            ? cfg.colors.py : (cfg.vc(goodOf(v, pp), pp));
         const colOf2 = (v: number, pp: DataPoint) => (v === 0 || !cfg.isMaterial(pp, pp.var2Abs, pp.var2Rel))
-            ? cfg.colors.py : (goodOf(v, pp) ? cfg.colors.good : cfg.colors.bad);
+            ? cfg.colors.py : (cfg.vc(goodOf(v, pp), pp));
         const txt = (xx: number, yy: number, text: string, anchor: string, font: number,
             bold: boolean, color: string, parent: SVGElement) => {
             const t = this.el("text", {
@@ -12719,7 +12802,7 @@ export class Visual implements IVisual {
                     ...(hollowBad
                         ? { fill: cfg.paper, stroke: c, "stroke-width": 1.2 }
                         : p.isFc && cfg.isMaterial(p)
-                            ? { fill: `url(#${goodOf(p.varAbs, p) ? cfg.patGood : cfg.patBad})`, stroke: c, "stroke-width": 1 }
+                            ? { fill: `url(#${cfg.vp(goodOf(p.varAbs, p), p)})`, stroke: c, "stroke-width": 1 }
                             : { fill: c })
                 }, g);
             }
@@ -12783,7 +12866,7 @@ export class Visual implements IVisual {
                     ...(hollowBad2
                         ? { fill: cfg.paper, stroke: c2, "stroke-width": 1.2 }
                         : p.isFc && cfg.isMaterial(p, p.var2Abs, p.var2Rel)
-                            ? { fill: `url(#${goodOf(p.var2Abs, p) ? cfg.patGood : cfg.patBad})`, stroke: c2, "stroke-width": 1 }
+                            ? { fill: `url(#${cfg.vp(goodOf(p.var2Abs, p), p)})`, stroke: c2, "stroke-width": 1 }
                             : { fill: c2 })
                 }, g);
             }
@@ -13394,7 +13477,7 @@ export class Visual implements IVisual {
         const goodOf = (v: number, pp?: DataPoint | null) => cfg.isGood(v, pp);
         const colOf = (v: number, pp: DataPoint | null, rel?: number | null) =>
             (v === 0 || (pp != null && !cfg.isMaterial(pp, v, rel ?? null)))
-                ? cfg.subtle : (goodOf(v, pp) ? cfg.colors.good : cfg.colors.bad);
+                ? cfg.subtle : (cfg.vc(goodOf(v, pp), pp));
         // same Δ direction icons as the flat table — matrix blocks and Σ column
         const dIcon = (v: number, material: boolean) => !cfg.deltaIcons ? ""
             : (v === 0 || !material) ? "● " : v > 0 ? "▲ " : "▼ ";
@@ -15142,7 +15225,7 @@ export class Visual implements IVisual {
             if (cfg.cardTint && !cfg.hc && !neutral) {
                 this.el("rect", {
                     x, y, width: w, height: h, rx: Math.round(6 * k),
-                    fill: good(sv.v as number, p) ? cfg.colors.good : cfg.colors.bad,
+                    fill: cfg.vc(good(sv.v as number, p), p),
                     "fill-opacity": cfg.cardTintPct / 100
                 }, g);
             }
@@ -15150,7 +15233,7 @@ export class Visual implements IVisual {
             // grey without status, when Δ = 0 or below the materiality thresholds
             const stripeCol = neutral
                 ? (cfg.hc ? cfg.ink : cfg.colors.py)
-                : (good(sv.v as number, p) ? cfg.colors.good : cfg.colors.bad);
+                : (cfg.vc(good(sv.v as number, p), p));
             this.el("rect", {
                 x: x + 1.2, y: y + 1.2, width: Math.round(4 * k), height: h - 2.4,
                 rx: Math.round(3 * k), fill: stripeCol,
@@ -15199,7 +15282,7 @@ export class Visual implements IVisual {
                 // neutral only when the whole row reads zero
                 const zero = m.readsZero(r.v, r.rel);
                 const col = (zero || !cfg.isMaterial(p, r.v, vRel) || !hlShow(r.v, p))
-                    ? cfg.subtle : (good(r.v, p) ? cfg.colors.good : cfg.colors.bad);
+                    ? cfg.subtle : (cfg.vc(good(r.v, p), p));
                 const icon = !cfg.deltaIcons ? ""
                     : (zero || !cfg.isMaterial(p, r.v, vRel)) ? "● "
                     : r.v > 0 ? "▲ " : "▼ ";
@@ -15244,12 +15327,12 @@ export class Visual implements IVisual {
                     const lo = Math.min(p.basis, p.value as number), hi = Math.max(p.basis, p.value as number);
                     const dTop = yOf(hi), dH = Math.max(1.5, (hi - lo) * sc);
                     const dCol = (!cfg.isMaterial(p) || !hlShow(p.varAbs, p)) ? cfg.colors.py
-                        : (good(p.varAbs, p) ? cfg.colors.good : cfg.colors.bad);
+                        : (cfg.vc(good(p.varAbs, p), p));
                     const dNeutral = !cfg.isMaterial(p) || !hlShow(p.varAbs, p);
                     this.el("rect", {
                         x: cxs[1] - colW / 2, y: dTop, width: colW, height: dH,
                         ...(p.isFc && cfg.isMaterial(p)
-                            ? { fill: `url(#${good(p.varAbs, p) ? cfg.patGood : cfg.patBad})`, stroke: dCol, "stroke-width": 1 }
+                            ? { fill: `url(#${cfg.vp(good(p.varAbs, p), p)})`, stroke: dCol, "stroke-width": 1 }
                             : cfg.hc
                                 ? this.hcStatus(dNeutral ? "neutral" : good(p.varAbs, p) ? "good" : "bad", cfg)
                                 : { fill: dCol })
@@ -15899,7 +15982,7 @@ export class Visual implements IVisual {
         const marks = this.el("g", {}, this.svg);
         const goodOf = (v: number, pp?: DataPoint | null) => cfg.isGood(v, pp);
         const colOf = (v: number, pp?: DataPoint) => (v === 0 || (pp != null && !cfg.isMaterial(pp)))
-            ? cfg.colors.py : (goodOf(v, pp) ? cfg.colors.good : cfg.colors.bad);
+            ? cfg.colors.py : (cfg.vc(goodOf(v, pp), pp));
         const showCatAt = this.labelPredicate(points, points.map(p => p.cat), cf, step, "bars", undefined, true);
         const showValAt = this.labelPredicate(points,
             points.map(p => p.value != null ? cfg.fmt.format(p.value) : ""), lf, step, "bars");
@@ -16009,7 +16092,7 @@ export class Visual implements IVisual {
 
         const goodOf = (v: number, pp?: DataPoint | null) => cfg.isGood(v, pp);
         const colOf = (v: number, pp?: DataPoint) => (v === 0 || (pp != null && !cfg.isMaterial(pp)))
-            ? cfg.colors.py : (goodOf(v, pp) ? cfg.colors.good : cfg.colors.bad);
+            ? cfg.colors.py : (cfg.vc(goodOf(v, pp), pp));
         const marks = this.el("g", {}, this.svg);
         pts.forEach((p, i) => {
             const g = this.el("g", { "class": "icd-cat" }, marks) as SVGGElement;
@@ -17483,7 +17566,7 @@ export class Visual implements IVisual {
             if (!statusOn) { return cfg.colors.ac; }
             const v = p.varAbs;
             if (v == null || v === 0 || !cfg.isMaterial(p)) { return cfg.colors.py; }
-            return cfg.isGood(v, p) ? cfg.colors.good : cfg.colors.bad;
+            return cfg.vc(cfg.isGood(v, p), p);
         };
 
         // labels: greedy, no force layout. Priority: emphasized, then the largest bubbles,
@@ -18515,7 +18598,7 @@ export class Visual implements IVisual {
             const tX = this.el("text", { x: (a.x + b.x) / 2, y: yA + lf + 2, "text-anchor": "middle",
                 "font-size": lf, fill: xCol, "font-family": FONT, ...halo }, gx);
             tX.textContent = d.tx;
-            const yCol = cfg.hc || d.dy === 0 ? ink : cfg.isGood(d.dy, d.b) ? cfg.colors.good : cfg.colors.bad;
+            const yCol = cfg.hc || d.dy === 0 ? ink : cfg.vc(cfg.isGood(d.dy, d.b), d.b);
             const gy = this.el("g", { "data-icd": "scatter-path-delta", "data-axis": "y", "data-v": d.dy,
                 "data-series": d.u.name ?? "" }, lineG);
             if (Math.abs(b.y - a.y) > s + 1) {
@@ -20841,7 +20924,7 @@ export class Visual implements IVisual {
             const si = x.si;
             const xb = X(n - 1) + 6 + k2 * (bw + 2);
             const ya = Y(x.d.base), yb = Y(x.d.end);
-            const color = x.d.d === 0 ? cfg.subtle : cfg.hc ? cfg.ink : cfg.isGood(x.d.d) ? cfg.colors.good : cfg.colors.bad;
+            const color = x.d.d === 0 ? cfg.subtle : cfg.hc ? cfg.ink : cfg.vc(cfg.isGood(x.d.d));
             const g = this.el("g", { "data-icd": "end-delta", "data-series": series[si], "data-v": Math.round(x.d.d * 100) / 100 }, root);
             if (!so.index) {
                 this.el("line", { x1: X(firstOf[si]), y1: ya, x2: xb + bw, y2: ya, stroke: cfg.subtle, "stroke-width": 0.8,
@@ -22699,7 +22782,7 @@ export class Visual implements IVisual {
                         if (compact && p.varAbs != null) {
                             const good = cfg.isGood(p.varAbs, p);
                             const vColor = (p.varAbs === 0 || !cfg.isMaterial(p))
-                                ? cfg.colors.py : (good ? cfg.colors.good : cfg.colors.bad);
+                                ? cfg.colors.py : cfg.vc(good, p);
                             const vText = p.varRel != null ? relTexts[i] : absTexts[i];
                             const gap = orientation === "columns"
                                 ? cfg.labelFont + 2
@@ -22722,7 +22805,7 @@ export class Visual implements IVisual {
                     if (compact && p.varAbs != null) {
                         const good = cfg.isGood(p.varAbs, p);
                         const vColor = (p.varAbs === 0 || !cfg.isMaterial(p))
-                            ? cfg.colors.py : (good ? cfg.colors.good : cfg.colors.bad);
+                            ? cfg.colors.py : cfg.vc(good, p);
                         const vText = p.varRel != null ? relTexts[i] : absTexts[i];
                         const gap = orientation === "columns"
                             ? cfg.labelFont + 2
@@ -22762,13 +22845,13 @@ export class Visual implements IVisual {
                     const bPos = bridgeSlotPos(i + 1);
                     const bCx = bPos + bridgeSlotW / 2;
                     const good = cfg.isGood(bTo - bFrom, p);
-                    const brickColor = bTo === bFrom ? cfg.colors.py : (good ? cfg.colors.good : cfg.colors.bad);
+                    const brickColor = bTo === bFrom ? cfg.colors.py : cfg.vc(good, p);
                     const hollowBad = cfg.hc && !good && bTo !== bFrom;
                     this.drawBar(g, bPos, bridgeSlotW, bFrom, bTo, bridgeScale, orientation,
                         hollowBad
                             ? { fill: cfg.paper, stroke: brickColor, "stroke-width": 1.4 }
                             : p.isFc
-                                ? { fill: `url(#${good ? cfg.patGood : cfg.patBad})`, stroke: brickColor, "stroke-width": 1 }
+                                ? { fill: `url(#${cfg.vp(good, p)})`, stroke: brickColor, "stroke-width": 1 }
                                 : { fill: brickColor });
                     if (cfg.showLabels && showValueAt(i)) {
                         const bl = this.drawEndLabelAt(g, bCx, bTo, bTo >= bFrom, bridgeScale,
@@ -22782,7 +22865,7 @@ export class Visual implements IVisual {
             if (panels.abs && absScale && p.varAbs != null) {
                 const good = cfg.isGood(p.varAbs, p);
                 const mat = cfg.isMaterial(p);
-                const color = (p.varAbs === 0 || !mat) ? cfg.colors.py : (good ? cfg.colors.good : cfg.colors.bad);
+                const color = (p.varAbs === 0 || !mat) ? cfg.colors.py : cfg.vc(good, p);
                 // IBCS: same width as the base bars (line mode: the 2/3 slot)
                 const vw = lineMode ? slotW : barW;
                 const vx = cx - vw / 2;
@@ -22801,7 +22884,7 @@ export class Visual implements IVisual {
                         : hollowBad
                         ? { fill: cfg.paper, stroke: color, "stroke-width": 1.4 }
                         : p.isFc && mat
-                            ? { fill: `url(#${good ? cfg.patGood : cfg.patBad})`, stroke: color, "stroke-width": 1 }
+                            ? { fill: `url(#${cfg.vp(good, p)})`, stroke: color, "stroke-width": 1 }
                             : { fill: color });
                 if (cfg.showLabels && showAbsAt(i)) {
                     this.tagEmph(this.drawEndLabel(g, vx + vw / 2, p.varAbs, absScale, orientation,
@@ -22813,7 +22896,7 @@ export class Visual implements IVisual {
             if (panels.rel && relScale && p.varRel != null) {
                 const good = cfg.isGood(p.varRel, p);
                 const color = (p.varRel === 0 || !cfg.isMaterial(p))
-                    ? cfg.colors.py : (good ? cfg.colors.good : cfg.colors.bad);
+                    ? cfg.colors.py : cfg.vc(good, p);
                 const c = cx;
                 const zero = relScale(0);
                 const end = relScale(p.varRel);
@@ -22861,7 +22944,7 @@ export class Visual implements IVisual {
             if (panels.abs2 && abs2Scale && p.var2Abs != null) {
                 const good = cfg.isGood(p.var2Abs, p);
                 const mat = cfg.isMaterial(p, p.var2Abs, p.var2Rel);
-                const color = (p.var2Abs === 0 || !mat) ? cfg.colors.py : (good ? cfg.colors.good : cfg.colors.bad);
+                const color = (p.var2Abs === 0 || !mat) ? cfg.colors.py : cfg.vc(good, p);
                 const vw = lineMode ? slotW : barW; // IBCS: same width as the base bars
                 const vx = cx - vw / 2;
                 const hollowBad = cfg.hc && !good && p.var2Abs !== 0;
@@ -22869,7 +22952,7 @@ export class Visual implements IVisual {
                     hollowBad
                         ? { fill: cfg.paper, stroke: color, "stroke-width": 1.4 }
                         : p.isFc && mat
-                            ? { fill: `url(#${good ? cfg.patGood : cfg.patBad})`, stroke: color, "stroke-width": 1 }
+                            ? { fill: `url(#${cfg.vp(good, p)})`, stroke: color, "stroke-width": 1 }
                             : { fill: color });
                 if (cfg.showLabels && showAbs2At(i)) {
                     this.drawEndLabel(g, cx, p.var2Abs, abs2Scale, orientation,
@@ -22879,7 +22962,7 @@ export class Visual implements IVisual {
             if (panels.rel2 && rel2Scale && p.var2Rel != null) {
                 const good = cfg.isGood(p.var2Rel, p);
                 const color = (p.var2Rel === 0 || !cfg.isMaterial(p, p.var2Abs, p.var2Rel))
-                    ? cfg.colors.py : (good ? cfg.colors.good : cfg.colors.bad);
+                    ? cfg.colors.py : cfg.vc(good, p);
                 const zero = rel2Scale(0);
                 const end = rel2Scale(p.var2Rel);
                 const r0 = Math.max(2.5, Math.min(4.5, slotW * 0.12));
@@ -23209,7 +23292,7 @@ export class Visual implements IVisual {
         const cx = rect.x + rect.w - w / 2 - 4;
         const cy = orientation === "columns" ? rect.y + rect.h - h / 2 - 2 : rect.y + rect.h / 2;
         const good = cfg.isGood(totalVar);
-        const color = totalVar === 0 ? cfg.subtle : (good ? cfg.colors.good : cfg.colors.bad);
+        const color = totalVar === 0 ? cfg.subtle : cfg.vc(good);
         const g = this.el("g", {}, this.svg);
         this.el("rect", {
             x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: h / 2,
@@ -24085,12 +24168,12 @@ export class Visual implements IVisual {
         const varBar = (rect: Rect | undefined, scale: Scale | null, dv: number | null, mat: boolean, first = false) => {
             if (!rect || !scale || dv == null) { return; }
             const good = cfg.isGood(dv, p);
-            const color = (dv === 0 || !mat) ? cfg.colors.py : (good ? cfg.colors.good : cfg.colors.bad);
+            const color = (dv === 0 || !mat) ? cfg.colors.py : cfg.vc(good, p);
             const hollowBad = cfg.hc && !good && dv !== 0;
             this.drawBar(g, cx - barW / 2, barW, 0, dv, scale, "columns", hollowBad
                 ? { fill: cfg.paper, stroke: color, "stroke-width": 1.4, "data-part": "dabs" }
                 : anyFc && mat
-                    ? { fill: `url(#${good ? cfg.patGood : cfg.patBad})`, stroke: color, "stroke-width": 1, "data-part": "dabs" }
+                    ? { fill: `url(#${cfg.vp(good, p)})`, stroke: color, "stroke-width": 1, "data-part": "dabs" }
                     : { fill: color, "data-part": "dabs" });
             if (cfg.showLabels) {
                 const t = this.drawEndLabel(g, cx, dv, scale, "columns", this.fmtSigned(cfg.fmtVar, dv),
@@ -24105,7 +24188,7 @@ export class Visual implements IVisual {
                 return;
             }
             const good = cfg.isGood(dr, p);
-            const color = (dr === 0 || !mat) ? cfg.colors.py : (good ? cfg.colors.good : cfg.colors.bad);
+            const color = (dr === 0 || !mat) ? cfg.colors.py : cfg.vc(good, p);
             const zero = scale(0), end = scale(dr);
             // 1.58 (review B2): wider stem, head capped on short pins (outside high contrast)
             const r0 = Math.max(2.5, Math.min(4.5, slotW * 0.12));
@@ -24402,14 +24485,14 @@ export class Visual implements IVisual {
             // the slot's own edge (further markers there would sit on the neighbour)
             const free = m.edge || m.gap >= bw + 4 + off;
             if (!free && m.k > 0) { continue; }
-            const color = m.d === 0 ? cfg.subtle : cfg.hc ? cfg.ink : cfg.isGood(m.d) ? cfg.colors.good : cfg.colors.bad;
+            const color = m.d === 0 ? cfg.subtle : cfg.hc ? cfg.ink : cfg.vc(cfg.isGood(m.d));
             const g = this.el("g", {
                 "data-icd": "diff-marker", "data-from": m.spec.from, "data-to": m.spec.to,
                 "data-series": m.spec.series ?? "", "data-delta": m.d
             }, parent);
             const gg = guideParent ?? g;
             const a = scale(m.toTop - m.d), b = scale(m.toTop);
-            const fill = m.fc && !cfg.hc ? `url(#${cfg.isGood(m.d) ? cfg.patGood : cfg.patBad})` : color;
+            const fill = m.fc && !cfg.hc ? `url(#${cfg.vp(cfg.isGood(m.d))})` : color;
             const text = this.diffText(m, cfg);
             const tw = this.textWidth(text, lf);
             const c = free ? (side > 0 ? m.toHi + 2 + off : m.toLo - 2 - off - bw) : (side > 0 ? m.toHi - bw : m.toLo);
@@ -25086,7 +25169,7 @@ export class Visual implements IVisual {
         if (lastVal) { t.setAttribute("data-agg", "last"); }
         if (anyVar) {
             const good = cfg.isGood(sumVar);
-            const color = sumVar === 0 ? cfg.subtle : (good ? cfg.colors.good : cfg.colors.bad);
+            const color = sumVar === 0 ? cfg.subtle : cfg.vc(good);
             span(`   Δ${cfg.basisLabel} `, cfg.subtle, false);
             span(this.fmtSigned(cfg.fmtVar, sumVar), color, true);
             // UN 4.1: Σ% over the net basis — "n.a." at zero or a sign change
@@ -25581,7 +25664,7 @@ export class Visual implements IVisual {
             const p = points[m.i];
             // B15 review (m3): rounded against float residue of averaged tiles
             const d = Math.round(((p.value as number) - (basisOf(p) as number)) * 1e9) / 1e9;
-            const color = d === 0 ? cfg.subtle : cfg.hc ? cfg.ink : cfg.isGood(d, p) ? cfg.colors.good : cfg.colors.bad;
+            const color = d === 0 ? cfg.subtle : cfg.hc ? cfg.ink : cfg.vc(cfg.isGood(d, p), p);
             const xb = x0 + track[k] * (bw + 2);
             const [ya, yb] = ys[k];
             const start = m.i === points.length - 1 ? Math.max(cxOf(m.i) + half + 1, x0 - 4) : cxOf(m.i) + half + 1;
@@ -25590,7 +25673,7 @@ export class Visual implements IVisual {
                     "data-icd": "gap-guide", "data-at": m.at }, guides);
             }
             const g = this.el("g", { "data-icd": "gap-marker", "data-at": m.at, "data-v": d, "data-track": track[k] }, top);
-            const fill = m.fc && !cfg.hc ? `url(#${cfg.isGood(d, p) ? cfg.patGood : cfg.patBad})` : color;
+            const fill = m.fc && !cfg.hc ? `url(#${cfg.vp(cfg.isGood(d, p), p)})` : color;
             this.el("rect", { x: xb, y: Math.min(ya, yb), width: bw, height: Math.max(Math.abs(yb - ya), 2), fill,
                 stroke: m.fc ? color : "none", "stroke-width": m.fc ? 1 : 0, "data-icd": "gap-bar" }, g);
             let ly = Math.max(clip.y + lf, Math.min((ya + yb) / 2 + lf * 0.35, clip.y + clip.h - 2));

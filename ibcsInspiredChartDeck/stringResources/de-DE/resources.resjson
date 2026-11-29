@@ -484,7 +484,7 @@
   "Chart_ExportExpandAll": "Export: alle Ebenen aufklappen",
   "Desc_Chart_ExportExpandAll": "PDF-/PowerPoint-Export und Abo-Mails rendern Tabelle, Matrix und GuV-Statement mit allen Zeilen- und Spalten-Ebenen aufgeklappt — der Ausdruck zeigt alles, unabhängig vom Klapp-Zustand am Bildschirm. Aus = Export zeigt den aktuellen Zustand.",
   "Colors_VariancePreset": "Varianzfarben-Preset",
-  "Desc_Colors_VariancePreset": "„Blau/Orange“ setzt Gut/Schlecht auf das ColorBrewer-Paar #2C7BB6/#E66101 — auch bei vollständiger Farbenblindheit (Achromatopsie) über die Helligkeit unterscheidbar. Übersteuert die beiden Farbwähler unten; Theme-Farben haben weiter Vorrang.",
+  "Desc_Colors_VariancePreset": "„Blau/Orange“ setzt Gut/Schlecht auf das ColorBrewer-Paar #2C7BB6/#E66101, über die Helligkeit auch bei Farbenblindheit unterscheidbar; weil Blau in der IBCS-angelehnten Notation „neutral“ bedeutet, zeigt dieses Preset neutrale Abweichungen violett. „Grün/Rot (klassisch)“ nimmt #8CB400/#FF2600. „S/W-Druck“ zeichnet Gut dunkelgrau, Schlecht mittelgrau und waagrecht gestreift, Neutral hellgrau. Übersteuert die Farbwähler unten; Theme-Farben haben weiter Vorrang.",
   "Labels_RenameAc": "AC umbenennen",
   "Labels_RenamePy": "PY umbenennen",
   "Labels_RenamePl": "PL umbenennen",
@@ -1066,5 +1066,15 @@
   "Enum_HlTarget_All": "Alle Zahlen der Kategorie",
   "Enum_HlTarget_Value": "Wert",
   "Enum_HlTarget_Delta": "Abweichung Δ",
-  "Enum_HlTarget_DeltaPct": "Abweichung Δ %"
+  "Enum_HlTarget_DeltaPct": "Abweichung Δ %",
+  "Enum_VarPreset_Custom": "Farbwähler unten (Teal/Rot)",
+  "Enum_VarPreset_BlueOrange": "Blau/Orange (ColorBrewer)",
+  "Enum_VarPreset_GreenRed": "Grün/Rot (klassisch)",
+  "Enum_VarPreset_Mono": "S/W-Druck (Graustufen, Schraffur)",
+  "Colors_Neutral": "Neutrale Abweichung",
+  "Desc_Colors_Neutral": "Farbe für Abweichungen ohne Wertung (Kategorien in „Neutral je Kategorie“ oder mit Zeilentyp „neutral“). Standard Blau #2F75B5 wie in der IBCS-angelehnten Notation.",
+  "Colors_BadHatch": "Streifen für schlechte Abweichung",
+  "Desc_Colors_BadHatch": "Zeichnet schlechte Abweichungen zusätzlich waagrecht gestreift, damit sie auch ohne Farbe (Graustufendruck, Farbsehschwäche) erkennbar sind. Die diagonale Schraffur bleibt der Prognose (FC) vorbehalten. Im Preset „S/W-Druck“ immer an.",
+  "Chart_NeutralList": "Neutral je Kategorie",
+  "Desc_Chart_NeutralList": "Kommagetrennte Kategorien, deren Abweichung nicht gewertet wird (weder gut noch schlecht, z. B. Umbuchungen oder Bestände). Sie erscheinen in der Farbe „Neutrale Abweichung“ (Standard Blau). Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „neutral“."
 }
