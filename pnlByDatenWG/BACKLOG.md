@@ -78,3 +78,24 @@ Produktverantwortlichen (29.10.2026): Farbsemantik des Sankey bleibt vorerst, wi
   Nachbarzahlen, der Ring um Δ % im Kartenkopf berührt die Einheit „EUR“ (Fable-Nachprüfung und
   Prüfstand 1.10, beide niedrig). Die Grenze der Mindestschrift liegt bei 11A bei etwa 900 px, die
   Schätzung 0,56 × Schrift ist eher vorsichtig; zwischen etwa 820 und 950 px hätten 10 px gepasst.
+
+## Nach 1.11 (Welle 5, 29.11.2026)
+- **Blau / Orange-Texte im Bild:** Legende `UI_LgBlueOrange` und Fußzeile `UI_FooterDevBo` sagen weiter
+  „auch ohne Farbsehen lesbar“ bzw. „im Schwarzweiß-Druck“. In 1.11 nur die Beschreibung im Formatbereich
+  korrigiert (Bestandsschutz: die Texte stehen im Bild bestehender Berichte); in einer Runde mit
+  Notationskorrekturen mitziehen.
+- **Schwarzweiß-Druck im Baum und Sankey:** dort nur Grautöne, keine Kreuzschraffur. FC-Elemente verlieren
+  bei „ungünstig“ ihre einfache Schraffur (Kreuzschraffur gewinnt); prüfen, ob eine eigene Kombination
+  besser liest.
+- **Top N:** Rangfolge über den Periodenwert des analysierten Szenarios, nicht über den Block (Monat,
+  YTD); Balken-Ansicht, Baum und Sankey ohne Top N; Restzeile ohne Aufklappen ihrer Mitglieder.
+- **Spalten-Kategorie:** Balken und Wasserfall ignorieren sie weiter; in der Mega-Tabelle wiederholt sich
+  nur ein Block (YTD), nicht Monat und YTD zusammen.
+- **Kommentare (Punkt 8, Rest):** Editor nur per Maus (Tastatur offen), in der Mega-Tabelle klappt im
+  Kommentarmodus keine Zeile; Metadaten (Autor, Datum, Status) und Kommentare je Zelle (Periode) fehlen;
+  Kommentare an Kategorie-Blöcken und im Cross-Highlight-Zwilling nicht.
+- **Neutrale Abweichung in ChartKitchen:** Namen `neutralList`, `neutralColor`, Preset `bw` mit CK 1.61
+  abgleichen (dieselben Werte und Farben).
+- **Abgleich Punkte 1, 12, 13:** sichtbarer Hinweis bei abweichender Skala über die Seite (Punkt 1),
+  FR/IT-Übersetzung (Punkt 12; der Formatbereich des P&L ist schon vollständig in vier Sprachen),
+  Notations-Selbsttest im Prüfstand (Punkt 13) offen.
