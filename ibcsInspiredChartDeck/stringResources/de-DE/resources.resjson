@@ -1112,7 +1112,7 @@
   "Title_BenchmarkInTitle": "Benchmark im Titel",
   "Desc_Title_BenchmarkInTitle": "Nennt den gebundenen Benchmark (Rolle „Benchmark“) mit seinem Namen im Titel, z. B. „AC vs. PY, BM Markt“. Standard aus.",
   "Title_PeriodAuto": "Automatischer Zeitraum",
-  "Desc_Title_PeriodAuto": "Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste – letzte Kategorie“. Bei allen Säulen (Standard, wie bisher) oder nur auf Zeitachsen (Monate, Quartale, Jahre, Datum); Strukturdiagramme bekommen dann keinen Zeitraum.",
+  "Desc_Title_PeriodAuto": "Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste bis letzte Kategorie“. Bei allen Säulen (Standard, wie bisher) oder nur auf Zeitachsen (Monate, Quartale, Jahre, Datum); Strukturdiagramme bekommen dann keinen Zeitraum.",
   "Msg_Above": "{0} liegt {1} ({2}) über {3}{4}.",
   "Msg_Below": "{0} liegt {1} ({2}) unter {3}{4}.",
   "Msg_Equal": "{0} liegt auf Höhe von {3}{4}.",

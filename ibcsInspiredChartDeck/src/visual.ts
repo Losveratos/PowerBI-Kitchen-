@@ -200,8 +200,7 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
     // scale (AC + FC), scenario labels at the axis; 03A is the same with basis PY
     C19: { orientation: "columns", comparisonMode: "plan", showAbsoluteVariance: true,
         showRelativeVariance: true, dualVariance: false, waterfallStyle: false, cumulative: false,
-        yearColumn: true, scenarioLabels: true, pinStyle: "square", "labels.roundedZero": "plain",
-        "scale.capOutliers": "pins" },
+        yearColumn: true, scenarioLabels: true, pinStyle: "square", "labels.roundedZero": "plain" },
     // 1.55 (B11) C20 = 08E to 08H: stock & flow over time (net panel, flows ±, stock line
     // with area), scenario labels at the axis, emphasis as ellipse around the stock label
     C20: { orientation: "stockflow", sfNet: true, sfArea: true, scenarioLabels: true, showTotal: false,
@@ -256,7 +255,8 @@ const CHART_TEMPLATES: Record<string, Record<string, TplValue>> = {
 const TPL_LATER_KEYS = new Set(["panelTypeTitles", "scatterTypeTitle", "scatterScenarioTag", "labels.roundedZero",
     "highlightTarget", "scatterPathDeltaXColor", "multiplesSharedAxes", "scatterTotalLayer", "varianceTagAt",
     "stackHighlightMarks", "restRowSort", "labels.restItalic",
-    // 1.61 (Welle 5, Punkt 7): the outlier cap (C03, C04, C19) only with the next template
+    // 1.61 (Welle 5, Punkt 7): the outlier cap (C03, C04; not C19, sheet 03B draws every pin in
+    // full, Prüfstand 1.61) only with the next template
     // application, never silently
     "scale.capOutliers"]);
 /** 1.61 (Punkt 7): keys that only some templates gained later (C13 has carried

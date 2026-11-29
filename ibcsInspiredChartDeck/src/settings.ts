@@ -633,7 +633,7 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
         name: "periodAuto",
         displayName: "Automatic period",
         displayNameKey: "Title_PeriodAuto",
-        description: "Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste – letzte Kategorie“. Wie bisher (Standard): bei allen Säulen. Nur Zeitachsen: nur wenn die Kategorien Zeiträume sind (Monate, Quartale, Jahre, Datum); Strukturdiagramme bekommen keinen Zeitraum.",
+        description: "Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste bis letzte Kategorie“. Wie bisher (Standard): bei allen Säulen. Nur Zeitachsen: nur wenn die Kategorien Zeiträume sind (Monate, Quartale, Jahre, Datum); Strukturdiagramme bekommen keinen Zeitraum.",
         descriptionKey: "Desc_Title_PeriodAuto",
         items: periodAutoItems,
         value: periodAutoItems[0]
