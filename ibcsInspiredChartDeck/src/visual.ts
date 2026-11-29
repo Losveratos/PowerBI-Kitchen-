@@ -1947,6 +1947,8 @@ export class Visual implements IVisual {
     private tableColWidthsDragging = false;
     /** bound Filter-Info text measure (filter context for the filter footer) */
     private filterInfo: string | null = null;
+    /** 1.61 (Punkt 2): display name of the bound benchmark measure */
+    private bmName: string | undefined;
     /** 1.60 (K1): value of the roles scaleMax / scaleVarMax (largest value of the query,
      *  null = not bound or no positive value); they win over scale.fixedMax / fixedVarMax */
     private roleScaleMax: number | null = null;
@@ -3350,6 +3352,7 @@ export class Visual implements IVisual {
         // reset with the format: it names the title block and (measure-only binding)
         // the card itself, so a swapped measure must not leave the old name standing
         this.measureName = undefined;
+        this.bmName = undefined;
         this.filterInfo = null;
         this.xName = this.xFormat = this.sizeName = this.sizeFormat = undefined;
         this.xPrevName = undefined;
@@ -3372,6 +3375,8 @@ export class Visual implements IVisual {
                         this.lineFormat = unsignedFormat(col.source.format);
                         this.lineName = col.source.displayName;
                     }
+                    // 1.61 (Punkt 2): the benchmark's name for ibcsTitle.benchmarkInTitle
+                    if (role === "benchmark") { this.bmName = col.source.displayName; }
                     if (role === "xValue") {
                         this.xFormat = unsignedFormat(col.source.format);
                         this.xName = col.source.displayName;
@@ -23606,23 +23611,46 @@ export class Visual implements IVisual {
         const kpi = (s.kpi.value || this.measureName || "").trim();
         const periodSet = (s.period.value || "").trim();
         let period = periodSet;
-        if (!period && orientation === "columns" && points.length > 1) {
+        // 1.61 (Punkt 2): ibcsTitle.periodAuto = time names a period only on a time axis
+        const periodAuto = String((s.periodAuto?.value as powerbi.IEnumMember)?.value ?? "columns");
+        if (!period && orientation === "columns" && points.length > 1
+            && (periodAuto !== "time" || this.catsAreTime(points))) {
             period = this.spanText(points[0].cat, points[points.length - 1].cat);
         }
         const { unitPart, before, after } = this.titleUnit(kpi, cfg, maxAbs);
-        const scenPart = this.titleScenarios(periodSet, cfg, points);
+        let scenPart = this.titleScenarios(periodSet, cfg, points);
+        // 1.61 (Punkt 2): benchmark by name and the sort order in the title (both opt-in)
+        if (s.benchmarkInTitle?.value === true && cfg.hasBm && !cfg.scatter) {
+            const bm = `BM ${(this.bmName || "").trim()}`.trim();
+            scenPart = scenPart ? `${scenPart}, ${bm}` : bm;
+        }
+        if (s.sortInTitle?.value === true && this.titleSorted(cfg, orientation)) {
+            const so = `${this.locStr("Title_Sorted", "sorted")} (↓)`;
+            scenPart = scenPart ? `${scenPart} · ${so}` : so;
+        }
 
         const k = this.fontK;
         const f1 = Math.round(12 * k), f2 = Math.round(11 * k);
+        // 1.61 (Punkt 2): the message (own text or auto) is known first; above the title it
+        // takes the first line and shifts every title line down by one message line
+        let message = (s.message.value || "").trim();
+        if (!message && s.autoMessage.value) {
+            message = this.buildAutoMessage(points, cfg,
+                String((s.autoMessageStyle?.value as powerbi.IEnumMember)?.value ?? "excerpt") === "sentence");
+        }
+        const msgAbove = !!message && String((s.messagePosition?.value as powerbi.IEnumMember)?.value ?? "below") === "above";
+        const mOff = msgAbove ? f2 + 5 : 0;
         // 1.60 (K4): "who" line above the KPI line (ibcsTitle.unitLine, like the P&L visual's
         // titleBlock.unitLine); empty = no line, every other line keeps its place
-        const unitLine = String(s.unitLine.value || "").trim();
+        // 1.61 (Punkt 2): „{filter}“ in the line takes the text of the Filter-Info role
+        const unitLine = String(s.unitLine.value || "").replace(/\{filter\}/gi, (this.filterInfo ?? "").trim())
+            .replace(/\s{2,}/g, " ").trim();
         const uH = unitLine ? Math.round(f1 * 1.25) : 0;
         const ut = unitLine ? this.el("text", {
-            x: 6, y: f1 + 2, "font-size": f1, "font-family": FONT, fill: cfg.ink, "data-icd": "title-unit-line"
+            x: 6, y: f1 + 2 + mOff, "font-size": f1, "font-family": FONT, fill: cfg.ink, "data-icd": "title-unit-line"
         }, this.svg) : null;
         const t = this.el("text", {
-            x: 6, y: f1 + 2 + uH, "font-size": f1, "font-family": FONT, fill: cfg.ink
+            x: 6, y: f1 + 2 + uH + mOff, "font-size": f1, "font-family": FONT, fill: cfg.ink
         }, this.svg);
         // 1.52.1: the unit is named ONCE, where the measure name says it
         // („Nettoumsatz in Mio. EUR je Kanal“), or appended when it says none
@@ -23646,7 +23674,7 @@ export class Visual implements IVisual {
         }
         if (Number.isFinite(chipCap)) {
             lines.forEach((ln, li) => {
-                const top = f1 + 2 + uH + li * lineH - f1 * 0.75;
+                const top = f1 + 2 + uH + mOff + li * lineH - f1 * 0.75;
                 if (top >= chipBottom) { return; }
                 let used = 0;
                 for (let si = 0; si < ln.length; si++) {
@@ -23677,9 +23705,15 @@ export class Visual implements IVisual {
             ln.reduce((a, sg) => a + this.textWidth(sg.text, f1) * (sg.bold ? 1.06 : 1), 0)),
             ut ? this.textWidth(ut.textContent ?? "", f1) : 0);
 
-        let message = (s.message.value || "").trim();
-        if (!message && s.autoMessage.value) {
-            message = this.buildAutoMessage(points, cfg);
+        if (message && msgAbove) {
+            const m = this.el("text", {
+                x: 6, y: f2 + 2, "font-size": f2, "font-family": FONT,
+                fill: cfg.ink, "font-style": "italic", "data-icd": "title-message"
+            }, this.svg);
+            const mTop = f2 + 2 - f2 * 0.75;
+            m.textContent = this.truncate(message, mTop < chipBottom ? Math.min(width - 12, chipCap) : width - 12, f2);
+            this.titleRightX = Math.max(this.titleRightX, 6 + this.textWidth(m.textContent, f2));
+            return f1 + 10 + extraH + mOff;
         }
         if (message) {
             const m = this.el("text", {
@@ -23848,7 +23882,40 @@ export class Visual implements IVisual {
      * IBCS SAY, automated: overall variance plus the strongest and weakest
      * driver — e.g. "ΔPL +171K€ (+1,4%) · stärkster Treiber: Jul (+55K€) · schwächster: Feb (−39K€)"
      */
-    private buildAutoMessage(points: DataPoint[], cfg: ChartConfig): string {
+    /** 1.61 (Punkt 2): the categories of the title are periods (majority, like Smart Start) */
+    private catsAreTime(points: DataPoint[]): boolean {
+        const labels = points.map(p => p.catLevels ? p.catLevels[p.catLevels.length - 1] : p.cat);
+        if (this.looksLikeTime(labels)) { return true; }
+        const hits = points.filter(p => periodKey(p.cat) != null).length;
+        return hits * 2 > points.length;
+    }
+
+    /** 1.61 (Punkt 2): the categories are drawn in a descending order (sort by impact or
+     *  value, table header sort descending, stacked sort by AC) */
+    private titleSorted(cfg: ChartConfig, orientation: Orientation): boolean {
+        void orientation;
+        if (cfg.sortMode !== "off" && cfg.sortMode !== "series") { return true; }
+        if (cfg.stackSort === "ac") { return true; }
+        return /_desc$/.test(this.tableSort || "") && String(this.formattingSettings.chartCard.orientation.value.value) === "table";
+    }
+
+    /** 1.61 (Punkt 2): the auto message as a sentence in the report language (resjson):
+     *  „Umsatz liegt 175 (14,6 %) über PY; stärkster Treiber Dez (+160), schwächster Sep (−3).“ */
+    private autoSentence(kpi: string, sumVar: number, rel: number | null, cfg: ChartConfig,
+        drivers: { best: DataPoint; worst: DataPoint } | null): string {
+        const abs = cfg.fmtVar.format(Math.abs(sumVar));
+        const pct = rel == null ? REL_NA : this.fmtPercent(Math.abs(rel)).replace(/^[+−-]/, "");
+        const key = Math.abs(sumVar) <= 1e-9 || !/[1-9]/.test(abs) ? "Msg_Equal" : sumVar > 0 ? "Msg_Above" : "Msg_Below";
+        const dflt = key === "Msg_Equal" ? "{0} is on par with {3}{4}." : key === "Msg_Above"
+            ? "{0} is {1} ({2}) above {3}{4}." : "{0} is {1} ({2}) below {3}{4}.";
+        const drv = drivers ? this.locStr("Msg_Drivers", "; strongest driver {0} ({1}), weakest {2} ({3})")
+            .replace("{0}", drivers.best.cat).replace("{1}", this.fmtSigned(cfg.fmtVar, drivers.best.varAbs as number))
+            .replace("{2}", drivers.worst.cat).replace("{3}", this.fmtSigned(cfg.fmtVar, drivers.worst.varAbs as number)) : "";
+        return this.locStr(key, dflt).replace("{0}", kpi).replace("{1}", abs).replace("{2}", pct)
+            .replace("{3}", cfg.basisLabel).replace("{4}", drv);
+    }
+
+    private buildAutoMessage(points: DataPoint[], cfg: ChartConfig, sentence = false): string {
         // 1.55 (B13 review, M2): plan-against-plan Δ (Ø basis) is no AC variance
         const withVar = points.filter(p => p.varAbs != null && !p.varPlan);
         if (withVar.length === 0) { return ""; }
@@ -23873,6 +23940,12 @@ export class Visual implements IVisual {
         const sorted = [...withVar].sort((a, b) => score(b) - score(a));
         const best = sorted[0];
         const worst = sorted[sorted.length - 1];
+        if (sentence) {
+            const kpi = (this.formattingSettings.ibcsTitleCard.kpi.value || this.measureName || "").trim()
+                || this.locStr("Msg_Value", "The value");
+            return this.autoSentence(kpi, sumVar, relVar(sumVar, sumBasis), cfg,
+                withVar.length >= 3 && best !== worst && !cfg.cumulative ? { best, worst } : null);
+        }
         const parts = [
             `Δ${cfg.basisLabel} ${this.fmtSigned(cfg.fmtVar, sumVar)}`
             + (relVar(sumVar, sumBasis) != null

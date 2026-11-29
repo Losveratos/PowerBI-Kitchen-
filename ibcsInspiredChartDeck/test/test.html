@@ -13797,5 +13797,47 @@ setTimeout(() => {
 }
 // ---- CK161-P7-END
 </script>
+<script>
+// ---- CK161-P2 · Welle 5 Punkt 2: title package (message above, auto sentence, sorted (↓), benchmark, period on time axes, {filter} in the unit line)
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const title = id => { const t = q(id, "svg > text").find(x => x.querySelector("tspan")); return t ? t.textContent : ""; };
+  const m6 = months.slice(0, 6);
+  const a6 = [100, 120, 90, 130, 80, 110], p6 = [110, 100, 100, 100, 100, 100];
+  addStage("c1330", "CK161 · P2 · Botschaft über dem Titel", 700, 320);
+  addStage("c1331", "CK161 · P2 · Auto-Botschaft als Satz (Harness: englischer Rückfalltext)", 700, 320);
+  addStage("c1332", "CK161 · P2 · sortiert (↓) im Titel bei Sortierung nach Wirkung", 700, 320);
+  addStage("c1333", "CK161 · P2 · Benchmark mit Namen im Titel", 700, 320);
+  addStage("c1334", "CK161 · P2 · Säulen über Länder mit periodAuto = time: kein Zeitraum", 700, 300);
+  addStage("c1334d", "CK161 · P2 · dieselben Säulen im Standard: Zeitraum „Deutschland – Polen“ wie bisher", 700, 300);
+  addStage("c1334m", "CK161 · P2 · Monate mit periodAuto = time: Zeitraum bleibt", 700, 300);
+  addStage("c1335", "CK161 · P2 · Zeile Berichtseinheit aus der Filter-Info: „{filter}“", 700, 320);
+  {
+    runCap("c1330", dataView(m6, [col("actual", a6), col("previousYear", p6)], { ibcsTitle: { message: "Umsatz über Vorjahr", messagePosition: "above" } }), 700, 320);
+    const msg = q("c1330", '[data-icd="title-message"]')[0];
+    const tt = q("c1330", "svg > text").find(x => x.querySelector("tspan"));
+    check(!!msg && !!tt && +msg.getAttribute("y") < +tt.getAttribute("y"), `c1330: Botschaft y ${msg && msg.getAttribute("y")} vor Titel y ${tt && tt.getAttribute("y")}`);
+    runCap("c1331", dataView(m6, [col("actual", a6), col("previousYear", p6)], { ibcsTitle: { autoMessage: true, autoMessageStyle: "sentence" } }), 700, 320);
+    const auto = q("c1331", "svg text").map(t => t.textContent).find(t => /strongest driver/.test(t)) || "";
+    check(/^Umsatz is 20 \(3,3%\) above PY; strongest driver Apr \(\+30\), weakest Mai \(−20\)\.$/.test(auto), `c1331: ${auto}`);
+    runCap("c1332", dataView(["A", "B", "C", "D"], [col("actual", [10, 50, 30, 20]), col("previousYear", [12, 30, 31, 10])],
+      { chart: { orientation: "bars", sortMode: "abs" }, ibcsTitle: { sortInTitle: true } }), 700, 320);
+    check(/sorted \(↓\)/.test(title("c1332")), `c1332: ${title("c1332")}`);
+    runCap("c1333", dataView(m6, [col("actual", a6), col("previousYear", p6), col("benchmark", p6.map(v => v * 1.1), undefined, undefined, "Markt")],
+      { ibcsTitle: { benchmarkInTitle: true } }), 700, 320);
+    check(/BM Markt/.test(title("c1333")), `c1333: ${title("c1333")}`);
+    const C = ["Deutschland", "Österreich", "Schweiz", "Polen"];
+    runCap("c1334", dataView(C, [col("actual", [5, 3, 4, 2])], { ibcsTitle: { periodAuto: "time" } }), 700, 300);
+    runCap("c1334d", dataView(C, [col("actual", [5, 3, 4, 2])]), 700, 300);
+    runCap("c1334m", dataView(m6, [col("actual", a6)], { ibcsTitle: { periodAuto: "time" } }), 700, 300);
+    check(!/Deutschland – Polen/.test(title("c1334")) && /Deutschland – Polen/.test(title("c1334d")) && /Jan – Jun/.test(title("c1334m")),
+      `c1334: ${title("c1334")} · ${title("c1334d")} · ${title("c1334m")}`);
+    runCap("c1335", dataView(m6, [col("actual", a6), col("filterInfo", m6.map(() => "Region DACH"))], { ibcsTitle: { unitLine: "Holding · {filter}" } }), 700, 320);
+    const ul = q("c1335", '[data-icd="title-unit-line"]')[0];
+    check(!!ul && ul.textContent === "Holding · Region DACH", `c1335: ${ul && ul.textContent}`);
+  }
+}
+// ---- CK161-P2-END
+</script>
 </body>
 </html>

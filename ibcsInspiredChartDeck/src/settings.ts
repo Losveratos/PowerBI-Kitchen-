@@ -325,6 +325,19 @@ const roundedZeroItems: LocEnumMember[] = [
 
 // 1.61 (Welle 5, Punkt 4): number, unit and time style as switches; the first value of
 // each list is the behavior up to 1.60
+// 1.61 (Punkt 2): title package
+const messagePositionItems: LocEnumMember[] = [
+    { value: "below", displayName: "Below the title", key: "Enum_MsgPos_Below" },
+    { value: "above", displayName: "Above the title", key: "Enum_MsgPos_Above" }
+];
+const autoMessageStyleItems: LocEnumMember[] = [
+    { value: "excerpt", displayName: "Data excerpt", key: "Enum_AutoMsg_Excerpt" },
+    { value: "sentence", displayName: "Full sentence", key: "Enum_AutoMsg_Sentence" }
+];
+const periodAutoItems: LocEnumMember[] = [
+    { value: "columns", displayName: "All column charts", key: "Enum_PeriodAuto_Columns" },
+    { value: "time", displayName: "Time axes only", key: "Enum_PeriodAuto_Time" }
+];
 // 1.61 (Punkt 7): automatic outlier cap of the Δ panels
 const capOutliersItems: LocEnumMember[] = [
     { value: "off", displayName: "Off", key: "Enum_CapOutliers_Off" },
@@ -540,6 +553,55 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
         value: false
     });
 
+    // 1.61 (Welle 5, Punkt 2): title package; every default keeps the title of 1.60
+    messagePosition = new formattingSettings.ItemDropdown({
+        name: "messagePosition",
+        displayName: "Message position",
+        displayNameKey: "Title_MessagePosition",
+        description: "Unter dem Titel (Standard, wie bisher) oder darüber: die Botschaft zuerst, angelehnt an die IBCS-Regel „Botschaft vor dem Titel“.",
+        descriptionKey: "Desc_Title_MessagePosition",
+        items: messagePositionItems,
+        value: messagePositionItems[0]
+    });
+
+    autoMessageStyle = new formattingSettings.ItemDropdown({
+        name: "autoMessageStyle",
+        displayName: "Auto message style",
+        displayNameKey: "Title_AutoMessageStyle",
+        description: "Datenauszug (Standard, wie bisher: „ΔPL +171 (+1,4 %) · stärkster Treiber: …“) oder ganzer Satz in der Sprache des Berichts (Deutsch, Englisch, Spanisch, Japanisch): „Umsatz liegt +171 (+1,4 %) über PL; stärkster Treiber Jul (+55), schwächster Feb (−39).“",
+        descriptionKey: "Desc_Title_AutoMessageStyle",
+        items: autoMessageStyleItems,
+        value: autoMessageStyleItems[0]
+    });
+
+    sortInTitle = new formattingSettings.ToggleSwitch({
+        name: "sortInTitle",
+        displayName: "Sort order in title",
+        displayNameKey: "Title_SortInTitle",
+        description: "Hängt „sortiert (↓)“ an den Titel, wenn die Kategorien absteigend sortiert sind (Sortierung nach Wirkung, Wert oder Kopfsortierung der Tabelle). Standard aus.",
+        descriptionKey: "Desc_Title_SortInTitle",
+        value: false
+    });
+
+    benchmarkInTitle = new formattingSettings.ToggleSwitch({
+        name: "benchmarkInTitle",
+        displayName: "Benchmark in title",
+        displayNameKey: "Title_BenchmarkInTitle",
+        description: "Nennt den gebundenen Benchmark (Rolle „Benchmark“) mit seinem Namen im Titel, z. B. „AC vs. PY, BM Markt“. Standard aus.",
+        descriptionKey: "Desc_Title_BenchmarkInTitle",
+        value: false
+    });
+
+    periodAuto = new formattingSettings.ItemDropdown({
+        name: "periodAuto",
+        displayName: "Automatic period",
+        displayNameKey: "Title_PeriodAuto",
+        description: "Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste – letzte Kategorie“. Wie bisher (Standard): bei allen Säulen. Nur Zeitachsen: nur wenn die Kategorien Zeiträume sind (Monate, Quartale, Jahre, Datum); Strukturdiagramme bekommen keinen Zeitraum.",
+        descriptionKey: "Desc_Title_PeriodAuto",
+        items: periodAutoItems,
+        value: periodAutoItems[0]
+    });
+
     filterFooter = new formattingSettings.ToggleSwitch({
         name: "filterFooter",
         displayName: "Show filter footer",
@@ -552,7 +614,9 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
     name: string = "ibcsTitle";
     displayName: string = "ChartKitchen title";
     displayNameKey: string = "Card_IbcsTitle";
-    slices: Array<FormattingSettingsSlice> = [this.show, this.unitLine, this.kpi, this.period, this.message, this.autoMessage, this.footer, this.filterFooter];
+    slices: Array<FormattingSettingsSlice> = [this.show, this.unitLine, this.kpi, this.period, this.message, this.autoMessage,
+        this.messagePosition, this.autoMessageStyle, this.sortInTitle, this.benchmarkInTitle, this.periodAuto,
+        this.footer, this.filterFooter];
 }
 
 export class ChartCardSettings extends formattingSettings.CompositeCard {

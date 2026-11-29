@@ -1754,8 +1754,19 @@ Enum-Labels:
 | `period` | text | leer | – |
 | `message` | text | leer | – |
 | `autoMessage` | bool | `false` | Erzeugt die Botschafts-Zeile (Treiber-Text) automatisch aus Gesamtabweichung und größten Treibern, wenn keine eigene Botschaft eingegeben ist. Standard aus. |
+| `messagePosition` | enum | `below` | `below` · `above` — Unter dem Titel (Standard, wie bisher) oder darüber: die Botschaft zuerst, angelehnt an die IBCS-Regel „Botschaft vor dem Titel“. |
+| `autoMessageStyle` | enum | `excerpt` | `excerpt` · `sentence` — Datenauszug (Standard, wie bisher: „ΔPL +171 (+1,4 %) · stärkster Treiber: …“) oder ganzer Satz in der Sprache des Berichts (Deutsch, Englisch, Spanisch, Japanisch): „Umsatz liegt +171 (+1,4 %) über PL; stärkster Treiber … |
+| `sortInTitle` | bool | `false` | Hängt „sortiert (↓)“ an den Titel, wenn die Kategorien absteigend sortiert sind (Sortierung nach Wirkung, Wert oder Kopfsortierung der Tabelle). Standard aus. |
+| `benchmarkInTitle` | bool | `false` | Nennt den gebundenen Benchmark (Rolle „Benchmark“) mit seinem Namen im Titel, z. B. „AC vs. PY, BM Markt“. Standard aus. |
+| `periodAuto` | enum | `columns` | `columns` · `time` — Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste – letzte Kategorie“. Wie bisher (Standard): bei allen Säulen … |
 | `footer` | text | leer | Fußzeile unten links — z. B. Datenstand und Quelle: „Ist per Jun 2026 · Stand 05.07. · Quelle: SAP FI". |
 | `filterFooter` | bool | `false` | Zweite Fußzeile mit dem Filterkontext: zeigt die gebundene „Filter-Info“-Text-Measure (Report-Filter sind für Custom Visuals nicht per API sichtbar) plus den Anzeige-Zustand des Visuals selbst — YTD, Top-N, In-Chart-Sortierung, Σ-Ausschlüsse, Vergleich. |
+
+Enum-Labels:
+
+- `messagePosition`: `below` = Unter dem Titel; `above` = Über dem Titel
+- `autoMessageStyle`: `excerpt` = Datenauszug; `sentence` = Ganzer Satz
+- `periodAuto`: `columns` = Bei allen Säulen; `time` = Nur Zeitachsen
 
 ### Objekt `labels` (Karte „Datenbeschriftungen“)
 

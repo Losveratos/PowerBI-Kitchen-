@@ -209,6 +209,32 @@
                 "period": { "type": { "text": true } },
                 "message": { "type": { "text": true } },
                 "autoMessage": { "type": { "bool": true } },
+                "messagePosition": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "below", "displayName": "Below the title" },
+                            { "value": "above", "displayName": "Above the title" }
+                        ]
+                    }
+                },
+                "autoMessageStyle": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "excerpt", "displayName": "Data excerpt" },
+                            { "value": "sentence", "displayName": "Full sentence" }
+                        ]
+                    }
+                },
+                "sortInTitle": { "type": { "bool": true } },
+                "benchmarkInTitle": { "type": { "bool": true } },
+                "periodAuto": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "columns", "displayName": "All column charts" },
+                            { "value": "time", "displayName": "Time axes only" }
+                        ]
+                    }
+                },
                 "footer": { "type": { "text": true } },
                 "filterFooter": { "type": { "bool": true } }
             }
