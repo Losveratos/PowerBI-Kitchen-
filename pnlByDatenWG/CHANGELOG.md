@@ -22,7 +22,8 @@ Bundle von main 9a6248f: keine Abweichung).
   (leer = „Übrige (n)“, `{0}` = Anzahl). Jede Liste von Detailzeilen (Zeilen ohne Kinder unter einer
   Elternzeile) behält ihre N größten Zeilen nach dem Betrag des analysierten Szenarios im gezeigten Fenster
   (YTD bis zum Berichtsmonat, in der Mega-Tabelle sonst der Block), der Rest wird zu einer Zeile am Ende der
-  Liste; eine Ausnahme von ⚡ „Nur Ausnahmen“ bleibt immer stehen; eine „Other / Sonstige“-Zeile der Daten zählt nie zu den N, sondern geht
+  Liste (die Rangfolge folgt dem Betrag, nicht der Sortierung der Tabelle; Zeilen mit Schwellen-Rot können im
+  Rest landen); eine Ausnahme von ⚡ „Nur Ausnahmen“ bleibt immer stehen; eine „Other / Sonstige“-Zeile der Daten zählt nie zu den N, sondern geht
   in den Rest. Ein Rest aus nur einer Zeile entsteht nicht. Summen bleiben exakt. Klassische Tabelle,
   Mega-Tabelle (die Restzeile bleibt beim Sortieren unten) und Wasserfall; Baum, Sankey und Balken
   behalten jede Zeile. Tooltip der Restzeile: „Zusammengefasst: …“. Mit Spalten-Kategorie füllt die

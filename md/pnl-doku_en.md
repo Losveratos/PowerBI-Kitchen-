@@ -576,7 +576,7 @@ Three building blocks that financial tables often need: parts listed below their
 
 **Top N with rest.** Table → *Top N with rest* = 5 keeps the five largest rows in every list of detail rows (rows without children under one parent, such as customers, products or countries). The rest becomes one row at the end of the list, “Other (n)”; *Name of the rest row* sets your own label, with `{0}` for the count.
 
-- **Ranking:** by the amount of the analysed scenario over the period (the minuend in the mega table, otherwise AC). A data row named “Other”, “Sonstige”, “Übrige” or “Rest” never counts among the N; it goes into the rest. A rest of a single row is never formed.
+- **Ranking:** by the amount of the analysed scenario in the window shown (YTD up to the report month; the minuend in the mega table, otherwise AC), not by the sort order of the table, which only orders the remaining rows. Rows in threshold red can end up in the rest; only the exceptions of ⚡ “Only exceptions” are protected. A data row named “Other”, “Sonstige”, “Übrige” or “Rest” never counts among the N; it goes into the rest. A rest of a single row is never formed.
 - **Totals stay exact.** The tooltip of the rest row lists what it combines (“Combined: …”); in the classic table it is set in soft italics.
 - **Where:** classic table, mega table (the rest row stays at the bottom when sorting) and row waterfall. Tree, Sankey and bars keep every row. With ⚡ “hide” the exceptions rule applies first, then top N.
 

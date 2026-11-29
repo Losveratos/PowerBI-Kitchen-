@@ -576,7 +576,7 @@ Drei Bausteine, die Finanztabellen oft brauchen: Teilbeträge unter ihrer Summe,
 
 **Top N mit Rest.** Tabelle → *Top N mit Rest* = 5 behält in jeder Liste von Detailzeilen (Zeilen ohne Kinder unter einer Elternzeile, etwa Kunden, Produkte oder Länder) die fünf größten Zeilen. Der Rest wird eine Zeile am Ende der Liste, „Übrige (n)“; einen eigenen Namen setzt *Name der Restzeile*, `{0}` steht für die Anzahl.
 
-- **Rangfolge:** nach dem Betrag des analysierten Szenarios über die Periode (in der Mega-Tabelle der Minuend, sonst AC). Eine Zeile der Daten namens „Other“, „Sonstige“, „Übrige“ oder „Rest“ zählt nie zu den N, sie geht in den Rest. Ein Rest aus nur einer Zeile entsteht nicht.
+- **Rangfolge:** nach dem Betrag des analysierten Szenarios im gezeigten Fenster (YTD bis zum Berichtsmonat; in der Mega-Tabelle der Minuend, sonst AC), nicht nach der Sortierung der Tabelle, die nur die verbleibenden Zeilen ordnet. Zeilen mit Schwellen-Rot können im Rest landen; geschützt sind nur die Ausnahmen von ⚡ „Nur Ausnahmen“. Eine Zeile der Daten namens „Other“, „Sonstige“, „Übrige“ oder „Rest“ zählt nie zu den N, sie geht in den Rest. Ein Rest aus nur einer Zeile entsteht nicht.
 - **Summen bleiben exakt.** Der Tooltip der Restzeile nennt die zusammengefassten Zeilen („Zusammengefasst: …“); in der klassischen Tabelle steht sie in weicher Kursive.
 - **Wo:** klassische Tabelle, Mega-Tabelle (die Restzeile bleibt beim Sortieren unten) und Zeilen-Waterfall. Baum, Sankey und Balken behalten jede Zeile. Mit ⚡ „ausblenden“ wirkt erst die Regel der Ausnahmen, danach Top N.
 

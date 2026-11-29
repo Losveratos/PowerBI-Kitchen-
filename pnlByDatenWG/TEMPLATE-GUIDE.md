@@ -256,7 +256,9 @@ Keine Vorlage schaltet diese Funktionen ein; sie ergänzen jede Vorlage und die 
 - **Top N mit Rest:** Tabelle → **Top N mit Rest** = 5 behält in jeder Liste von Detailzeilen (Kunden,
   Produkte, Länder) die fünf größten Zeilen, der Rest samt einer „Other“-Zeile der Daten wird „Übrige (n)“
   (Name in **Name der Restzeile**, `{0}` = Anzahl). Gesamtsummen ändern sich nicht. Passt zu T01, T02 und
-  der klassischen Tabelle, im Wasserfall ebenso.
+  der klassischen Tabelle, im Wasserfall ebenso. Die Rangfolge folgt dem Betrag des analysierten Szenarios im
+  gezeigten Fenster, nicht der Sortierung der Tabelle (die ordnet nur die verbleibenden Zeilen). Zeilen mit
+  Schwellen-Rot können im Rest landen; geschützt sind nur die Ausnahmen von ⚡ „Nur Ausnahmen“.
 - **Spalten-Kategorie in der Mega-Tabelle:** Feld **Spalten-Kategorie** binden und Mega-Table →
   **Spalten-Kategorie: ein Block je Wert** einschalten. Der YTD-Block wiederholt sich je Segment, danach
   der Gesamt-Block; ab drei Segmenten wird die Kachel breit (Querscrollen).

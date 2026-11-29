@@ -569,7 +569,7 @@ RETURN
 </ul>
 <p><strong>Top N mit Rest.</strong> Tabelle → <em>Top N mit Rest</em> = 5 behält in jeder Liste von Detailzeilen (Zeilen ohne Kinder unter einer Elternzeile, etwa Kunden, Produkte oder Länder) die fünf größten Zeilen. Der Rest wird eine Zeile am Ende der Liste, „Übrige (n)“; einen eigenen Namen setzt <em>Name der Restzeile</em>, <code>{0}</code> steht für die Anzahl.</p>
 <ul class="steps">
-<li><strong>Rangfolge:</strong> nach dem Betrag des analysierten Szenarios über die Periode (in der Mega-Tabelle der Minuend, sonst AC). Eine Zeile der Daten namens „Other“, „Sonstige“, „Übrige“ oder „Rest“ zählt nie zu den N, sie geht in den Rest. Ein Rest aus nur einer Zeile entsteht nicht.</li>
+<li><strong>Rangfolge:</strong> nach dem Betrag des analysierten Szenarios im gezeigten Fenster (YTD bis zum Berichtsmonat; in der Mega-Tabelle der Minuend, sonst AC), nicht nach der Sortierung der Tabelle, die nur die verbleibenden Zeilen ordnet. Zeilen mit Schwellen-Rot können im Rest landen; geschützt sind nur die Ausnahmen von ⚡ „Nur Ausnahmen“. Eine Zeile der Daten namens „Other“, „Sonstige“, „Übrige“ oder „Rest“ zählt nie zu den N, sie geht in den Rest. Ein Rest aus nur einer Zeile entsteht nicht.</li>
 <li><strong>Summen bleiben exakt.</strong> Der Tooltip der Restzeile nennt die zusammengefassten Zeilen („Zusammengefasst: …“); in der klassischen Tabelle steht sie in weicher Kursive.</li>
 <li><strong>Wo:</strong> klassische Tabelle, Mega-Tabelle (die Restzeile bleibt beim Sortieren unten) und Zeilen-Waterfall. Baum, Sankey und Balken behalten jede Zeile. Mit ⚡ „ausblenden“ wirkt erst die Regel der Ausnahmen, danach Top N.</li>
 </ul>
