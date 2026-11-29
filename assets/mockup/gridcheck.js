@@ -210,7 +210,154 @@
     return { ok: !f.some(function (x) { return x.level === 'warn'; }), findings: f };
   }
 
-  var api = { check: check, snap: snap, marginFix: marginFix, regressions: regressions, treeToGrid: treeToGrid, treeShape: treeShape, equalizeNearGroups: equalizeNearGroups, tracksNear: tracksNear, checkLattice: checkLattice, TOL: TOL };
+  // ---- Stufe 2: Gewichte in Rastereinheiten (v0.10.0) ------------------------------
+  // Eine Achse rechnet in Einheiten von 1/s px. s ist so gewählt, dass jede Linie j/2n eine ganze Zahl von Einheiten ist
+  // (Linie j/2n = j·P·s/2n), ein ganzes Pixel p ist p·s. Gewichte in diesen Einheiten heißen „Kachel plus ein Zwischenraum"
+  // (KONZEPT-PIXELRASTER.md 2b) und legen jede Linie exakt dorthin, wo sie gemeint ist. Bei P mod 2n = 0 ist s = 1, die
+  // Gewichte sind dann Pixel.
+  function gcdN(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function axisOf(lat, axis) {
+    var P = lat.pitch[axis], n = lat.n, s = (2 * n) / gcdN(2 * n, P);
+    return { axis: axis, P: P, n: n, s: s, g: lat.g, c0: lat.content[axis] };
+  }
+  // Pixel einer Linie (relativ zum Inhaltsanfang) aus Einheiten: L = floor(u/s + 1/2), wie MK_PIXELGRID.line(u, P·s, P)
+  function unitPx(ax, u) { return Math.floor((2 * u + ax.s) / (2 * ax.s)); }
+  function latticeUnits(ax, j, den) { return j * ax.P * ax.s / den; }            // ganzzahlig für den | 2n
+  function latticePx(ax, j, den) { return Math.floor((2 * j * ax.P + den) / (2 * den)); }
+  // Wert v (px, relativ zum Inhaltsanfang) einrasten: auf die nächste Linie j/2n, wenn sie höchstens tol px entfernt ist,
+  // sonst auf das ganze Pixel. Liefert { u, px, j } (j = null für eine freie Linie).
+  function snapUnits(ax, v, tol) {
+    var den = 2 * ax.n, best = null;
+    for (var j = 0; j <= den; j++) { var L = latticePx(ax, j, den), d = Math.abs(v - L); if (d <= tol && (!best || d < best.d)) best = { j: j, L: L, d: d }; }
+    if (best) return { u: latticeUnits(ax, best.j, den), px: best.L, j: best.j };
+    var p = Math.floor(v + 0.5); return { u: p * ax.s, px: p, j: null };
+  }
+
+  /**
+   * „Pixelgenau machen": Layoutbaum aufs Raster bringen, ohne seine Gewichte umzudeuten. Die Gewichte entstehen aus den
+   * sichtbaren Pixeln (Kachel plus Zwischenraum), nicht aus den alten Zahlen. Linien, die höchstens tol px auseinander
+   * liegen, werden eine Linie (über Zeilen und Ebenen hinweg); liegt sie höchstens tol px neben einer Rasterlinie j/2n,
+   * rastet sie dort ein, sonst auf das nächste ganze Pixel. Außenkanten landen damit bündig auf dem Inhaltsrand.
+   * layout: Seitenlayout (wird nicht verändert), rects: { id: {x, y, w, h} } der heutigen Geometrie,
+   * old: { content, g } der heutigen Geometrie (frei verteilt oder Raster), lat: Ziel-Raster aus MK_PIXELGRID.zones().
+   * opts.tol: Fangradius in px (Vorgabe max(3, g/2)); 0 heißt: nur in Einheiten umschreiben, kein Pixel bewegt sich.
+   * Liefert { layout, tol } oder { layout: null, reason } (z. B. eine Kachel würde zu schmal).
+   */
+  function toLattice(layout, rects, old, lat, opts) {
+    var o = opts || {}, tol = o.tol != null ? o.tol : Math.max(3, Math.round(lat.g / 2));
+    var AX = { x: axisOf(lat, 'x'), y: axisOf(lat, 'y') };
+    var tree = JSON.parse(JSON.stringify(layout));
+    var dim = { x: 'w', y: 'h' };
+    // alte Position → Pixel im neuen Pitch-Raum (proportional über Inhalt + ein Zwischenraum = Schritt)
+    function raw(axis, pos) { var span = old.content[dim[axis]] + old.g; return span > 0 ? (pos - old.content[axis]) / span * AX[axis].P : 0; }
+    var leafList = []; (function walk(n) { if (!n) return; if (n.type === 'leaf' || !n.children) { leafList.push(n); return; } n.children.forEach(function (c) { walk(c.node); }); })(tree);
+    if (leafList.some(function (l) { return !rects[l.id]; })) return { layout: null, reason: 'NO_RECT' };
+    // Linien je Achse sammeln und zu Gruppen zusammenfassen
+    var edge = {};
+    leafList.forEach(function (l) {
+      var r = rects[l.id];
+      edge[l.id] = { x0: raw('x', r.x), x1: raw('x', r.x + r.w + old.g), y0: raw('y', r.y), y1: raw('y', r.y + r.h + old.g) };
+    });
+    var groups = { x: [], y: [] };
+    ['x', 'y'].forEach(function (axis) {
+      var vals = []; leafList.forEach(function (l) { vals.push(edge[l.id][axis + '0'], edge[l.id][axis + '1']); });
+      vals.sort(function (a, b) { return a - b; });
+      var cur = null;
+      vals.forEach(function (v) { if (cur && v - cur.max <= tol) { cur.max = v; cur.vals.push(v); } else { cur = { min: v, max: v, vals: [v] }; groups[axis].push(cur); } });
+      groups[axis].forEach(function (g) { var m = sum(g.vals) / g.vals.length; g.snap = snapUnits(AX[axis], Math.min(AX[axis].P, Math.max(0, m)), tol); });
+    });
+    function unitsOf(axis, v) { var gs = groups[axis]; for (var i = 0; i < gs.length; i++) if (v >= gs[i].min - 1e-9 && v <= gs[i].max + 1e-9) return gs[i].snap.u; return snapUnits(AX[axis], v, 0).u; }
+    function ext(node) {
+      var e = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+      (function walk(n) { if (n.type === 'leaf' || !n.children) { var q = edge[n.id]; e.x0 = Math.min(e.x0, q.x0); e.x1 = Math.max(e.x1, q.x1); e.y0 = Math.min(e.y0, q.y0); e.y1 = Math.max(e.y1, q.y1); return; } n.children.forEach(function (c) { walk(c.node); }); })(node);
+      return e;
+    }
+    // kleinstes Gewicht: Kachel von 1 px plus Zwischenraum
+    var bad = null;
+    function weightsOf(B, ax) { var w = []; for (var i = 0; i < B.length - 1; i++) { var d = B[i + 1] - B[i]; if (!(d >= (ax.g + 1) * ax.s)) bad = bad || 'TOO_SMALL'; w.push(d); } return w; }
+    function fill(B, oldW) {
+      // Grenzen ohne eigene Kante (Spur ohne beginnende oder endende Zelle) anteilig nach den alten Gewichten
+      for (var i = 1; i < B.length - 1; i++) {
+        if (B[i] != null) continue;
+        var a = i - 1, b = i; while (B[b] == null) b++;
+        var tot = 0, part = 0; for (var k = a; k < b; k++) tot += oldW[k] || 0; for (var k2 = a; k2 < i; k2++) part += oldW[k2] || 0;
+        B[i] = B[a] + Math.round((B[b] - B[a]) * (tot ? part / tot : (i - a) / (b - a)));
+      }
+      return B;
+    }
+    // Gleich breite Nachbarn bleiben gleich breit (Konzept 8, Migration): Läufe von Kindern, deren sichtbare Breite sich um
+    // höchstens 1,5 px unterscheidet, werden gleichmäßig über ihre Spanne verteilt. Geht die Teilung nicht in ganzen Einheiten
+    // auf (5 Spalten), liegt die Linie auf dem nächsten Pixel: Breiten ±1 px, Kanten und Zwischenräume bleiben exakt.
+    // Ist ein Ende des Laufs eine freie innere Linie (keine Rasterlinie, nicht der Rand), rückt es um höchstens k/2 px, damit
+    // die Spanne aufgeht (Handy: zwei Kartenzeilen 7 : 7 sind danach auf das Pixel gleich hoch).
+    function evenRuns(B, rawW, ax) {
+      var a = 0, step = ax.P * ax.s / (2 * ax.n), last = B.length - 1, locked = -1;
+      var free = function (i) { return i > 0 && i < last && i !== locked && B[i] % step !== 0; };
+      while (a < rawW.length) {
+        var b = a; while (b + 1 < rawW.length && isFinite(rawW[a]) && isFinite(rawW[b + 1]) && Math.abs(rawW[b + 1] - rawW[a]) <= 1.5) b++;
+        var k = b - a + 1, q = k * ax.s;
+        if (k >= 2 && (B[b + 1] - B[a]) % q !== 0) {
+          var r = ((B[b + 1] - B[a]) % q + q) % q, end = free(b + 1) ? b + 1 : free(a) ? a : -1;
+          if (end === b + 1) B[end] += r * 2 <= q ? -r : q - r;
+          else if (end === a) B[end] += r * 2 <= q ? r : r - q;
+        }
+        if (k >= 2) { for (var i = 1; i < k; i++) { var e = B[a] + (B[b + 1] - B[a]) * i / k; B[a + i] = Number.isInteger(e) ? e : Math.floor(e / ax.s + 0.5) * ax.s; } locked = b + 1; }
+        a = b + 1;
+      }
+    }
+    function rebuild(node, X0, X1, Y0, Y1) {
+      if (!node || node.type === 'leaf' || !node.children) return;
+      if (node.type === 'grid') {
+        var nc = node.cols.length, nr = node.rows.length, BX = [X0], BY = [Y0], RX = [X0 / AX.x.s], RY = [Y0 / AX.y.s], k;
+        for (k = 1; k < nc; k++) { BX.push(null); RX.push(NaN); } BX.push(X1); RX.push(X1 / AX.x.s);
+        for (k = 1; k < nr; k++) { BY.push(null); RY.push(NaN); } BY.push(Y1); RY.push(Y1 / AX.y.s);
+        node.children.forEach(function (cl) {
+          var e = ext(cl.node);
+          if (cl.c > 0 && cl.c < nc && BX[cl.c] == null) { BX[cl.c] = unitsOf('x', e.x0); RX[cl.c] = e.x0; }
+          if (cl.c + cl.cs < nc && BX[cl.c + cl.cs] == null) { BX[cl.c + cl.cs] = unitsOf('x', e.x1); RX[cl.c + cl.cs] = e.x1; }
+          if (cl.r > 0 && cl.r < nr && BY[cl.r] == null) { BY[cl.r] = unitsOf('y', e.y0); RY[cl.r] = e.y0; }
+          if (cl.r + cl.rs < nr && BY[cl.r + cl.rs] == null) { BY[cl.r + cl.rs] = unitsOf('y', e.y1); RY[cl.r + cl.rs] = e.y1; }
+        });
+        fill(BX, node.cols); fill(BY, node.rows);
+        var dw = function (R) { var w = []; for (var i = 0; i < R.length - 1; i++) w.push(R[i + 1] - R[i]); return w; };
+        if (tol > 0) { evenRuns(BX, dw(RX), AX.x); evenRuns(BY, dw(RY), AX.y); }
+        node.cols = weightsOf(BX, AX.x); node.rows = weightsOf(BY, AX.y);
+        node.children.forEach(function (cl) { rebuild(cl.node, BX[Math.min(nc, cl.c)], BX[Math.min(nc, cl.c + cl.cs)], BY[Math.min(nr, cl.r)], BY[Math.min(nr, cl.r + cl.rs)]); });
+        return;
+      }
+      var row = node.dir === 'row', axis = row ? 'x' : 'y', B = [row ? X0 : Y0];
+      for (var i = 1; i < node.children.length; i++) B.push(unitsOf(axis, ext(node.children[i].node)[axis + '0']));
+      B.push(row ? X1 : Y1);
+      if (tol > 0) evenRuns(B, node.children.map(function (ch) { var e = ext(ch.node); return e[axis + '1'] - e[axis + '0']; }), AX[axis]);
+      var w = weightsOf(B, AX[axis]);
+      node.children.forEach(function (ch, i2) { ch.size = w[i2]; if (row) rebuild(ch.node, B[i2], B[i2 + 1], Y0, Y1); else rebuild(ch.node, X0, X1, B[i2], B[i2 + 1]); });
+    }
+    rebuild(tree, 0, AX.x.P * AX.x.s, 0, AX.y.P * AX.y.s);
+    return bad ? { layout: null, reason: bad } : { layout: tree, tol: tol };
+  }
+
+  /**
+   * Einrasten beim Ziehen eines Zwischenraums (Rastermodus). v = gewünschte Linie in px relativ zum Inhaltsanfang.
+   * Ziele: Rasterlinien j/n und, als Magnet, Linien anderer Kacheln (magnets: [{u, px}], nur innerhalb von radius px).
+   * Das nächste Ziel gewinnt. free (Shift): ganzes Pixel, kein Einrasten. lo/hi begrenzen in Einheiten.
+   * Liefert { u, px, kind: 'grid' | 'line' | 'free', j }.
+   */
+  function dragTarget(ax, v, o) {
+    o = o || {}; var cand = null;
+    function take(c) { if (c.u < o.lo || c.u > o.hi) return; var d = Math.abs(v - c.px); if (!cand || d < cand.d) cand = Object.assign({ d: d }, c); }
+    if (!o.free) {
+      for (var j = 0; j <= ax.n; j++) take({ u: latticeUnits(ax, j, ax.n), px: latticePx(ax, j, ax.n), kind: 'grid', j: j });
+      (o.magnets || []).forEach(function (m) { if (Math.abs(v - m.px) <= (o.radius || 0)) take({ u: m.u, px: m.px, kind: 'line', j: null }); });
+    }
+    if (!cand) {
+      var p = Math.floor(v + 0.5), u = Math.min(o.hi, Math.max(o.lo, p * ax.s));
+      return { u: u, px: unitPx(ax, u), kind: 'free', j: null };
+    }
+    return { u: cand.u, px: cand.px, kind: cand.kind, j: cand.j };
+  }
+
+  var api = { check: check, snap: snap, marginFix: marginFix, regressions: regressions, treeToGrid: treeToGrid, treeShape: treeShape, equalizeNearGroups: equalizeNearGroups, tracksNear: tracksNear, checkLattice: checkLattice, TOL: TOL,
+    axisOf: axisOf, unitPx: unitPx, snapUnits: snapUnits, toLattice: toLattice, dragTarget: dragTarget };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.MK_GRIDCHECK = api;
 })(typeof window !== 'undefined' ? window : globalThis);
