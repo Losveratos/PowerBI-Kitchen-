@@ -54,8 +54,7 @@ const DARK_COLOR_SWAP: Record<string, string> = {
     "#404040": "#D9D9D9",   // AC / PL outline: near-black → light grey
     "#B3B3B3": "#8A8A8A",   // PY: stays the dimmer grey relative to AC
     "#1E8F9E": "#3FB3C2",   // good: DatenWG teal, brightened for dark ground
-    "#D64541": "#E4635F",   // bad: red, brightened for dark ground
-    "#2F75B5": "#6FA8DC"    // 1.61: neutral variance blue, brightened for dark ground
+    "#D64541": "#E4635F"    // bad: red, brightened for dark ground
 };
 /** 1.61 (Welle 5, Punkt 3): variance presets beyond the pickers. Light / dark pairs;
  *  greenRed = the classic pair of the P&L visual (#8CB400 / #FF2600), mono = print in
@@ -63,7 +62,8 @@ const DARK_COLOR_SWAP: Record<string, string> = {
 const VAR_PRESETS: Record<string, { good: [string, string]; bad: [string, string]; neutral: [string, string] | null }> = {
     blueOrange: { good: ["#2C7BB6", "#5BA3DC"], bad: ["#E66101", "#F0821E"], neutral: ["#7B3294", "#C2A5CF"] },
     greenRed: { good: ["#8CB400", "#9CCB19"], bad: ["#FF2600", "#FF5A3C"], neutral: null },
-    mono: { good: ["#262626", "#E0E0E0"], bad: ["#6E6E6E", "#9E9E9E"], neutral: ["#949494", "#6A6A6A"] }
+    // Fable M5: bad #727272, not #6E6E6E (cfg.subtle, immaterial matrix bars would get the stripes)
+    mono: { good: ["#262626", "#E0E0E0"], bad: ["#727272", "#9E9E9E"], neutral: ["#949494", "#6A6A6A"] }
 };
 /** WCAG relative luminance of a #rgb/#rrggbb color; unparseable → 1 (treat as light) */
 function relLuminance(hex: string): number {
@@ -624,6 +624,9 @@ function parseRowTypeCell(raw: unknown): RowTypeParse {
     for (const t of tokens) {
         const k = ROW_TOKENS[t] ?? (t.startsWith("sum") ? "total" : t.startsWith("pct") ? "pct" : undefined);
         if (k === undefined) { unknown.push(t); structural = true; continue; }
+        // 1.61 (Fable M9): "neutral" was an unknown, structural token up to 1.60 — it stays
+        // structural (same rowType), the flag only adds the neutral colour
+        if (k === "neutral") { if (!flags.includes(k)) { flags.push(k); } structural = true; continue; }
         if (k === "total" || k === "pct") {
             structural = true;
             if (struct == null) { struct = k === "total" ? "sum" : "pct"; }
@@ -1403,6 +1406,14 @@ function linearScale(d0: number, d1: number, r0: number, r1: number): Scale {
 /** 1.60 (K3): pixel range and domain of every scale built by linearScale (r0, r1, d0,
  *  d1), read by noteScale; nothing else depends on it */
 const SCALE_RANGE = new WeakMap<Scale, [number, number, number, number]>();
+/** 1.61 (Fable M4): the unclamped scale behind a capped Δ scale (capScale); slope probes
+ *  scale(1) − scale(0) read it, a cap below 1 would otherwise shrink them */
+const CAP_BASE = new WeakMap<Scale, Scale>();
+/** px per unit of a scale, through a cap */
+function slopeOf(s: Scale): number {
+    const b = CAP_BASE.get(s) ?? s;
+    return b(1) - b(0);
+}
 
 /** 1.60 (K3): one value axis as drawn, written as an empty `<g data-icd="scale">`
  *  at the end of render() (only for marks noted while drawing into the live svg) */
@@ -3058,6 +3069,7 @@ export class Visual implements IVisual {
         // 1.61 (Punkt 6, 9): narrow ratio elements in columns, bars and line; the CAGR arrow over time
         fs.chartCard.ratioNarrow.visible = fs.scaleCard.capOutliers.visible;
         fs.chartCard.cagrArrow.visible = orient === "columns" || orient === "line";
+        fs.chartCard.avgMarker.visible = fs.scaleCard.capOutliers.visible;
         fs.scaleCard.capFactor.visible = fs.scaleCard.capOutliers.visible
             && String((fs.scaleCard.capOutliers.value as powerbi.IEnumMember)?.value ?? "off") !== "off";
         // comments card stays visible without a comment measure — the in-chart
@@ -3204,8 +3216,9 @@ export class Visual implements IVisual {
         this.missingHint = null;
         // 1.61 (Punkt 4): the time style names the categories, so it is read before them
         this.timeNotation = String((this.formattingSettings?.labelsCard.timeStyle?.value as powerbi.IEnumMember)?.value ?? "classic") === "notation";
-        this.isoDays = this.timeNotation && (dataView?.categorical?.categories ?? []).some(c =>
-            (c.values ?? []).some(v => v instanceof Date && v.getDate() !== 1));
+        // Fable L15: only the category role decides (a daily trend column must not add days)
+        this.isoDays = this.timeNotation && (dataView?.categorical?.categories ?? []).some(c => !!c.source.roles?.["category"]
+            && (c.values ?? []).some(v => v instanceof Date && v.getDate() !== 1));
         this.rowFlagNames = new Map();
         this.rowFlagRows = new Map();
         this.rowTypeUnknown = [];
@@ -5853,6 +5866,8 @@ export class Visual implements IVisual {
         for (const b of Array.from(bar.querySelectorAll("button"))) {
             const on = this.rootHover || document.activeElement === b;
             b.style.opacity = on ? "1" : covers ? "0" : (b.getAttribute("data-rest") ?? "0");
+            // Fable L13: an invisible chip takes no tap (touch without hover); keyboard focus still reaches it
+            b.style.pointerEvents = covers && !on ? "none" : "";
         }
     }
 
@@ -7306,6 +7321,11 @@ export class Visual implements IVisual {
                 if (Math.min(w, h) < 4) { continue; }
             } else if (el.tagName === "circle") {
                 if (Number(el.getAttribute("r") || 0) < 2) { continue; }
+            } else {
+                // Fable M5: small paths and triangles (markers) keep their fill
+                let bb: DOMRect | null = null;
+                try { bb = (el as SVGGraphicsElement).getBBox(); } catch { bb = null; }
+                if (!bb || Math.min(bb.width, bb.height) < 4) { continue; }
             }
             el.setAttribute("fill", `url(#${bs.id})`);
             if (!el.getAttribute("stroke") || el.getAttribute("stroke") === "none") {
@@ -7328,7 +7348,7 @@ export class Visual implements IVisual {
         const own = SCALE_RANGE.get(scale);
         const range = o.range ?? own;
         if (!range) { return; }
-        const z = scale(0), k = scale(1) - z;
+        const z = scale(0), k = slopeOf(scale);
         if (!(Math.abs(k) > 0) || !Number.isFinite(k)) { return; }
         // the axis runs from its smaller to its larger value, whatever the pixel direction;
         // a plain linearScale knows its domain, a derived scale is read back (10 digits)
@@ -7341,7 +7361,7 @@ export class Visual implements IVisual {
             svg: this.svg, axis: o.axis, dir: o.dir, min: a, max: b, len,
             zero: Math.abs(z - scale(a)), px: Math.abs(k),
             fixed: o.fixed === true, path: o.path, cell: this.scaleCell,
-            zoom: o.zoom === undefined ? 1 : o.zoom, kind: o.kind, panel: o.panel, cap: o.cap === true,
+            zoom: o.zoom === undefined ? 1 : o.zoom, kind: o.kind, panel: o.panel, cap: o.cap === true || CAP_BASE.has(scale),
             brk: o.brk
         });
     }
@@ -7956,6 +7976,10 @@ export class Visual implements IVisual {
                 series: lnSeries
             } : null;
 
+        // 1.61 (Fable M7): the ⌀ line only where the drawn marks are the values: columns, bars and
+        // line without stack, series lines or small multiples
+        const avgOk = (orientationRaw === "columns" || orientationRaw === "bars" || orientationRaw === "line")
+            && !isStacked && !lineSeriesOn && !this.paneHasMultiples;
         const cfg: ChartConfig = {
             orientation,
             showLabels: s.labelsCard.show.value,
@@ -7980,7 +8004,9 @@ export class Visual implements IVisual {
                     pl: themed(palette?.foregroundNeutralDark, darkable(s.colorsCard.planColor.value.value)),
                     good: themed(palette?.positive, pr ? pr.good[di] : darkable(s.colorsCard.goodColor.value.value)),
                     bad: themed(palette?.negative, pr ? pr.bad[di] : darkable(s.colorsCard.badColor.value.value)),
-                    neutral: pr?.neutral ? pr.neutral[di] : darkable(s.colorsCard.neutralColor.value?.value || "#2F75B5")
+                    // Fable L11: the dark swap of the neutral blue only for this picker
+                    neutral: pr?.neutral ? pr.neutral[di] : ((v: string) => dark && v.toUpperCase() === "#2F75B5" ? "#6FA8DC" : v)(
+                        s.colorsCard.neutralColor.value?.value || "#2F75B5")
                 };
             })(),
             neutralSet: this.listWithFlag(String(s.chartCard.neutralList.value ?? ""), "neutral"),
@@ -8019,7 +8045,7 @@ export class Visual implements IVisual {
             cumulative: cumulativeOn,
             // 1.61 (Punkt 9): chart.avgMarker draws the mean of the values as the reference
             // line („⌀ 123“) when no own reference line is set
-            refLine: this.parseRefLine() ?? (s.chartCard.avgMarker?.value === true ? this.meanOf(points) : null),
+            refLine: this.parseRefLine() ?? (s.chartCard.avgMarker?.value === true && avgOk ? this.meanOf(points) : null),
             refLineLabel: (s.scaleCard.refLineLabel.value || "").trim(),
             lineMode,
             lineOpts,
@@ -8171,7 +8197,7 @@ export class Visual implements IVisual {
         }
 
         // 1.61 (Punkt 9): the ⌀ label of the mean line, in the label format of the chart
-        if (s.chartCard.avgMarker?.value === true && this.parseRefLine() == null && cfg.refLine != null) {
+        if (s.chartCard.avgMarker?.value === true && avgOk && this.parseRefLine() == null && cfg.refLine != null) {
             cfg.refLineLabel = `⌀ ${cfg.fmt.format(cfg.refLine)}`;
         }
 
@@ -8367,8 +8393,12 @@ export class Visual implements IVisual {
         // a fixed Δ scale (fixedVarMax, its role) keeps the bars uncapped
         {
             const capMode = String((s.scaleCard.capOutliers?.value as powerbi.IEnumMember)?.value ?? "off");
+            // Fable review (H1, H2, M3): no cap where a panel draws on its own domain or a
+            // synthetic tile sums the others: year column, large tile, Δ-only deck, Σ/Ø/rest tiles
             const capModes = (orientationRaw === "columns" || orientationRaw === "bars" || orientationRaw === "line")
-                && !isStacked && !lineSeriesOn;
+                && !isStacked && !lineSeriesOn && cfg.yearPts == null && !cfg.varianceOnly
+                && !String(s.chartCard.multiplesHeroTile.value || "").trim()
+                && !shownGroups.some(g => g.kind != null);
             if (capMode !== "off" && capModes) {
                 const k = Number(s.scaleCard.capFactor?.value ?? 4);
                 const cPts = shownGroups.filter(g => g.kind !== "total").flatMap(g => g.pts);
@@ -22443,7 +22473,7 @@ export class Visual implements IVisual {
         // (absolute Δ first) — the reference tile and the zoom note compare with it
         if (varOnly) {
             const vs = absScale ?? relScale;
-            this.lastScaleK = vs ? Math.abs(vs(1) - vs(0)) : null;
+            this.lastScaleK = vs ? Math.abs(slopeOf(vs)) : null;
             this.varOnlyAbsK = absScale != null;
             this.el("g", {
                 "data-icd": "var-only", "data-px-per-unit": (this.lastScaleK ?? 0).toFixed(4),
@@ -22474,8 +22504,8 @@ export class Visual implements IVisual {
         // 1.57 (B13 part 1b): px per unit of every panel, read by the large-tile fit
         this.lastPanelK = {
             main: Math.abs(mainScale(1) - mainScale(0)),
-            abs: absScale ? Math.abs(absScale(1) - absScale(0)) : null,
-            rel: relScale ? Math.abs(relScale(1) - relScale(0)) : null,
+            abs: absScale ? Math.abs(slopeOf(absScale)) : null,
+            rel: relScale ? Math.abs(slopeOf(relScale)) : null,
             zoom: sameUsed ? zoom : null
         };
         const abs2Scale = panels.abs2
@@ -23719,8 +23749,13 @@ export class Visual implements IVisual {
         // 1.60 (K4): "who" line above the KPI line (ibcsTitle.unitLine, like the P&L visual's
         // titleBlock.unitLine); empty = no line, every other line keeps its place
         // 1.61 (Punkt 2): „{filter}“ in the line takes the text of the Filter-Info role
-        const unitLine = String(s.unitLine.value || "").replace(/\{filter\}/gi, (this.filterInfo ?? "").trim())
-            .replace(/\s{2,}/g, " ").trim();
+        // Fable L12: only a line with the placeholder is rewritten (function replacement, no "$" patterns);
+        // an empty filter info drops the dangling separator
+        const ulRaw = String(s.unitLine.value || "");
+        const unitLine = /\{filter\}/i.test(ulRaw)
+            ? ulRaw.replace(/\{filter\}/gi, () => (this.filterInfo ?? "").trim()).replace(/\s{2,}/g, " ").trim()
+                .replace(/^[·|,;:–-]\s*|\s*[·|,;:–-]$/g, "").trim()
+            : ulRaw.trim();
         const uH = unitLine ? Math.round(f1 * 1.25) : 0;
         const ut = unitLine ? this.el("text", {
             x: 6, y: f1 + 2 + mOff, "font-size": f1, "font-family": FONT, fill: cfg.ink, "data-icd": "title-unit-line"
@@ -23960,9 +23995,11 @@ export class Visual implements IVisual {
      */
     /** 1.61 (Punkt 2): the categories of the title are periods (majority, like Smart Start) */
     private catsAreTime(points: DataPoint[]): boolean {
+        // Fable M6: a recognized time axis (date column, month labels) first, then ISO months
+        if (this.capTimeAxis) { return true; }
         const labels = points.map(p => p.catLevels ? p.catLevels[p.catLevels.length - 1] : p.cat);
         if (this.looksLikeTime(labels)) { return true; }
-        const hits = points.filter(p => periodKey(p.cat) != null).length;
+        const hits = points.filter(p => periodKey(p.cat) != null || /^\d{4}-\d{2}(-\d{2})?$/.test(p.cat.trim())).length;
         return hits * 2 > points.length;
     }
 
@@ -23985,10 +24022,13 @@ export class Visual implements IVisual {
         const dflt = key === "Msg_Equal" ? "{0} is on par with {3}{4}." : key === "Msg_Above"
             ? "{0} is {1} ({2}) above {3}{4}." : "{0} is {1} ({2}) below {3}{4}.";
         const drv = drivers ? this.locStr("Msg_Drivers", "; strongest driver {0} ({1}), weakest {2} ({3})")
-            .replace("{0}", drivers.best.cat).replace("{1}", this.fmtSigned(cfg.fmtVar, drivers.best.varAbs as number))
-            .replace("{2}", drivers.worst.cat).replace("{3}", this.fmtSigned(cfg.fmtVar, drivers.worst.varAbs as number)) : "";
-        return this.locStr(key, dflt).replace("{0}", kpi).replace("{1}", abs).replace("{2}", pct)
-            .replace("{3}", cfg.basisLabel).replace("{4}", drv);
+            .replace("{0}", () => drivers.best.cat).replace("{1}", () => this.fmtSigned(cfg.fmtVar, drivers.best.varAbs as number))
+            .replace("{2}", () => drivers.worst.cat).replace("{3}", () => this.fmtSigned(cfg.fmtVar, drivers.worst.varAbs as number)) : "";
+        // Fable L14: without a Δ % (basis ≤ 0) the bracket is left out; function replacements keep "$" literal
+        let tpl = this.locStr(key, dflt);
+        if (rel == null) { tpl = tpl.replace(/\s?[（(]\{2\}[）)]/, ""); }
+        return tpl.replace("{0}", () => kpi).replace("{1}", () => abs).replace("{2}", () => pct)
+            .replace("{3}", () => cfg.basisLabel).replace("{4}", () => drv);
     }
 
     private buildAutoMessage(points: DataPoint[], cfg: ChartConfig, sentence = false): string {
@@ -26002,7 +26042,9 @@ export class Visual implements IVisual {
 
     /** 1.61 (Punkt 9): mean of the drawn values (rest rows and empty values left out) */
     private meanOf(points: DataPoint[]): number | null {
-        const v = points.filter(p => p.value != null && !isRestRow(p)).map(p => p.value as number);
+        // rest rows, sum rows (rowType sum…) and synthetic tiles do not count
+        const v = points.filter(p => p.value != null && !isRestRow(p) && !/^sum/.test(String(p.rowType ?? "")))
+            .map(p => p.value as number);
         return v.length > 0 ? v.reduce((a, b) => a + b, 0) / v.length : null;
     }
 
@@ -26085,6 +26127,7 @@ export class Visual implements IVisual {
         const f = (v: number) => s(Math.max(-cap, Math.min(cap, v)));
         const r = SCALE_RANGE.get(s);
         if (r) { SCALE_RANGE.set(f, r); }
+        CAP_BASE.set(f, s);
         return f;
     }
 

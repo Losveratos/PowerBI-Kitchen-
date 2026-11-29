@@ -605,7 +605,7 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
         name: "autoMessageStyle",
         displayName: "Auto message style",
         displayNameKey: "Title_AutoMessageStyle",
-        description: "Datenauszug (Standard, wie bisher: „ΔPL +171 (+1,4 %) · stärkster Treiber: …“) oder ganzer Satz in der Sprache des Berichts (Deutsch, Englisch, Spanisch, Japanisch): „Umsatz liegt +171 (+1,4 %) über PL; stärkster Treiber Jul (+55), schwächster Feb (−39).“",
+        description: "Datenauszug (Standard, wie bisher: „ΔPL +171 (+1,4 %) · stärkster Treiber: …“) oder ganzer Satz in der Sprache des Berichts (Deutsch, Englisch, Spanisch, Japanisch): „Umsatz liegt 171 (1,4 %) über PL; stärkster Treiber Jul (+55), schwächster Feb (−39).“",
         descriptionKey: "Desc_Title_AutoMessageStyle",
         items: autoMessageStyleItems,
         value: autoMessageStyleItems[0]
@@ -2700,7 +2700,7 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         name: "numberStyle",
         displayName: "Number style",
         displayNameKey: "Labels_NumberStyle",
-        description: "Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen. Notation: schmales Leerzeichen (U+202F) als Tausendertrenner und echtes Minus (−) in allen Zahlen, angelehnt an die IBCS-Notation.",
+        description: "Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen. Notation: schmales Leerzeichen (U+202F) als Tausendertrenner und echtes Minus (−) in Beschriftungen, Abweichungen, Δ % und Summen (Scatter-Achsen und Zeilenformate der Tabelle noch nicht), angelehnt an die IBCS-Notation.",
         descriptionKey: "Desc_Labels_NumberStyle",
         items: numberStyleItems,
         value: numberStyleItems[0]

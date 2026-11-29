@@ -13904,5 +13904,54 @@ setTimeout(() => {
 }
 // ---- CK161-P14-END
 </script>
+<script>
+// ---- CK161-FIX · Fable review: no cap with year column, large tile or Σ tile; slope through a cap < 1;
+// older C12 reports without chip; sentence below and n.a.; ISO months count as a time axis
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const tri = id => q(id, '[data-icd="outlier"]').length;
+  const acO = [100, 104, 98, 102, 105, 99, 101, 103, 97, 100, 106, 260], pyO = months.map(() => 100);
+  addStage("c1360", "CK161 · Fix · Jahressäule mit capOutliers: keine Kappung (eigene Domäne)", 960, 420);
+  runCap("c1360", dataView(months, [col("actual", acO), col("previousYear", pyO)], { chart: { yearColumn: true }, scale: { capOutliers: "all" } }), 960, 420);
+  check(tri("c1360") === 0, `c1360: Dreiecke ${tri("c1360")}`);
+  // multiples: 4 regions × 12 months, region Ost with one outlier month
+  const R = ["Nord", "Süd", "West", "Ost"], mc = [], mm = [], ma = [], mp = [];
+  R.forEach((r, ri) => months.forEach((m, mi) => { mc.push(m); mm.push(r); mp.push(100); ma.push(ri === 3 && mi === 5 ? 300 : 100 + ((mi * 7 + ri * 3) % 9) - 4); }));
+  addStage("c1361", "CK161 · Fix · große Kachel gesetzt: keine Kappung", 960, 520);
+  runCap("c1361", dataView(mc, [col("actual", ma), col("previousYear", mp)], { chart: { multiplesHeroTile: "Ost" }, scale: { capOutliers: "pins" } }, mm), 960, 520);
+  addStage("c1362", "CK161 · Fix · Σ-Kachel: keine Kappung", 960, 520);
+  runCap("c1362", dataView(mc, [col("actual", ma), col("previousYear", mp)], { chart: { multiplesTotal: true }, scale: { capOutliers: "all" } }, mm), 960, 520);
+  addStage("c1362m", "CK161 · Fix · dieselben Kacheln ohne Σ: Kappung über alle Kacheln", 960, 520);
+  runCap("c1362m", dataView(mc, [col("actual", ma), col("previousYear", mp)], { scale: { capOutliers: "pins" } }, mm), 960, 520);
+  check(tri("c1361") === 0 && tri("c1362") === 0 && tri("c1362m") === 1, `c1361/2: ${tri("c1361")} ${tri("c1362")} · ohne Σ ${tri("c1362m")}`);
+  // cap below 1: Δ in decimals (0,1 … 0,4) and one outlier 3,0 → K3 mark keeps the true px per unit
+  addStage("c1363", "CK161 · Fix · Kappe unter 1: Skalenmarke mit echter Steigung, data-cap=1", 960, 400);
+  const dA = [1.2, 1.3, 1.25, 1.4, 1.1, 4.2, 1.3, 1.35, 1.2, 1.15, 1.3, 1.4], dP = months.map(() => 1.0);
+  runCap("c1363", dataView(months, [col("actual", dA, "#,0.00"), col("previousYear", dP, "#,0.00")], { scale: { capOutliers: "all" }, chart: { showRelativeVariance: false } }), 960, 400);
+  const vm = q("c1363", '[data-icd="scale"][data-axis="var"]')[0];
+  const ok63 = !!vm && vm.getAttribute("data-cap") === "1"
+    && Math.abs(+vm.getAttribute("data-len") - (+vm.getAttribute("data-max") - +vm.getAttribute("data-min")) * +vm.getAttribute("data-px")) < 1;
+  check(tri("c1363") === 1 && ok63, `c1363: ${vm ? ["min", "max", "len", "px", "cap"].map(k => k + "=" + vm.getAttribute("data-" + k)).join(" ") : "keine Marke"}`);
+  // C12 applied before 1.61 (multiplesSameScale unset): no reset chip
+  addStage("c1364", "CK161 · Fix · C12 vor 1.61 angewandt: kein „↺“-Chip", 900, 360);
+  runCap("c1364", dataView(["A", "B", "C"], [col("actual", [100, 60, 40]), col("previousYear", [90, 55, 35])], { labels: { roundedZero: "plain" },
+    chart: { template: "C12", templateApplied: "C12", orientation: "waterfall", comparisonMode: "auto", showAbsoluteVariance: true, showRelativeVariance: true, dualVariance: false } }), 900, 360, { viewMode: 1 });
+  check(q("c1364", '[data-icd="tpl-reset"]').length === 0, `c1364: Chip ${q("c1364", '[data-icd="tpl-reset"]').length}`);
+  // sentence: below, and n.a. without the bracket
+  addStage("c1365", "CK161 · Fix · Auto-Satz „below“", 700, 300);
+  addStage("c1365n", "CK161 · Fix · Auto-Satz bei Basis 0: ohne Klammer", 700, 300);
+  runCap("c1365", dataView(months.slice(0, 4), [col("actual", [90, 95, 80, 85]), col("previousYear", [100, 100, 100, 100])], { ibcsTitle: { autoMessage: true, autoMessageStyle: "sentence" } }), 700, 300);
+  runCap("c1365n", dataView(months.slice(0, 2), [col("actual", [5, 5]), col("previousYear", [0, 0])], { ibcsTitle: { autoMessage: true, autoMessageStyle: "sentence" } }), 700, 300);
+  const sent = id => q(id, "svg text").map(t => t.textContent).find(t => / is .* (above|below)|on par/.test(t)) || "";
+  check(/^Umsatz is 50 \(12,5%\) below PY; strongest driver/.test(sent("c1365")) && /^Umsatz is 10 above PY\.$/.test(sent("c1365n")),
+    `c1365: ${sent("c1365")} · ${sent("c1365n")}`);
+  // ISO months with periodAuto = time keep the period
+  addStage("c1366", "CK161 · Fix · Datumsspalte, Zeitstil Notation, periodAuto = time: Zeitraum bleibt", 700, 300);
+  runCap("c1366", dataView([0, 1, 2].map(i => new Date(2026, i, 1)), [col("actual", [1, 2, 3])], { labels: { timeStyle: "notation" }, ibcsTitle: { periodAuto: "time" } }), 700, 300);
+  const t66 = (q("c1366", "svg > text").find(x => x.querySelector("tspan")) || {}).textContent || "";
+  check(/2026-01\.\.2026-03/.test(t66), `c1366: ${t66}`);
+}
+// ---- CK161-FIX-END
+</script>
 </body>
 </html>

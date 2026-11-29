@@ -1084,7 +1084,7 @@
   "Enum_TimeStyle_Classic": "Klassisch (Mär 26 · YTD · Jan – Mär)",
   "Enum_TimeStyle_Notation": "Notation (2026-03 · _Jun · ~Jun · Jan..Mär)",
   "Labels_NumberStyle": "Zahlenstil",
-  "Desc_Labels_NumberStyle": "Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen. Notation: schmales Leerzeichen (U+202F) als Tausendertrenner und echtes Minus (−) in allen Zahlen, angelehnt an die IBCS-Notation.",
+  "Desc_Labels_NumberStyle": "Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen. Notation: schmales Leerzeichen (U+202F) als Tausendertrenner und echtes Minus (−) in Beschriftungen, Abweichungen, Δ % und Summen (Scatter-Achsen und Zeilenformate der Tabelle noch nicht), angelehnt an die IBCS-Notation.",
   "Labels_UnitStyle": "Einheitenstil",
   "Desc_Labels_UnitStyle": "Nach Sprache (Standard): deutsch „Mio. EUR“, „Tsd. EUR“, sonst „mEUR“, „kEUR“. Immer kurz: „kEUR“, „mEUR“, „bnEUR“ auch auf Deutsch (Titel, Achsentitel, Legenden).",
   "Labels_TimeStyle": "Zeitstil",

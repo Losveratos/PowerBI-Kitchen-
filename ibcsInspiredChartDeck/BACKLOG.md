@@ -51,6 +51,11 @@ Offen (S bis M, je mit Test):
 - **Punkt 13 Notations-Selbsttest im Prüfstand** über `data-icd`-Marken.
 - **neutralList:** Σ-Kopf und Summenzeilen werten weiter gut/schlecht (eine Summe aus neutralen und gewerteten
   Kategorien hat keine eindeutige Wertung); prüfen, ob ein „nur neutrale Kategorien“-Fall grau/blau sein soll.
+- **Aus dem Fable-Review 1.61 (mittel/niedrig, nicht behoben):** Zahlenstil Notation auch in Scatter-Achsen,
+  Tabellen-Zeilenformaten, Anteilen und Pp-Texten; indische Gruppierung (12,34,567) nur am letzten Trenner;
+  `fmtPercent` nimmt Intl, der Trenner kommt aus valueFormatter (en-DE ab 1.000 %). Formatbereich: `capOutliers`,
+  `ratioNarrow` und `avgMarker` auch bei gestapelten Säulen und Serienlinien sichtbar, wirken dort nicht. Auto-Satz
+  einzeilig, unter etwa 480 px gekürzt. Tests für Zahlenstil mit Finanzformat, Dezimalen, Währung, en-US/fr-FR/de-CH.
 - **Σ über Verhältniszahlen:** bei Prozent-Measures zeigt der Σ-Kopf die Summe der Quoten (fachlich sinnlos);
   bei `ratioNarrow` aktiv besser Ø oder ausblenden.
 

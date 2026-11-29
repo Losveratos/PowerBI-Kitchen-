@@ -1084,7 +1084,7 @@
   "Enum_TimeStyle_Classic": "Classic (Mar 26 · YTD · Jan – Mar)",
   "Enum_TimeStyle_Notation": "Notation (2026-03 · _Jun · ~Jun · Jan..Mar)",
   "Labels_NumberStyle": "Number style",
-  "Desc_Labels_NumberStyle": "Locale (default): thousands separator and minus as in the regional settings. Notation: narrow no-break space (U+202F) as thousands separator and a true minus (−) in all numbers, inspired by the IBCS notation.",
+  "Desc_Labels_NumberStyle": "Locale (default): thousands separator and minus as in the regional settings. Notation: narrow no-break space (U+202F) as thousands separator and a true minus (−) in labels, variances, Δ % and totals (not yet scatter axes and table row formats), inspired by the IBCS notation.",
   "Labels_UnitStyle": "Unit style",
   "Desc_Labels_UnitStyle": "By language (default): German „Mio. EUR“, „Tsd. EUR“, otherwise “mEUR”, “kEUR”. Always short: “kEUR”, “mEUR”, “bnEUR” in German too (titles, axis titles, legends).",
   "Labels_TimeStyle": "Time style",

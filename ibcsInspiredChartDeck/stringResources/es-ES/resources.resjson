@@ -1084,7 +1084,7 @@
   "Enum_TimeStyle_Classic": "Clásico (mar 26 · YTD · ene – mar)",
   "Enum_TimeStyle_Notation": "Notación (2026-03 · _jun · ~jun · ene..mar)",
   "Labels_NumberStyle": "Estilo numérico",
-  "Desc_Labels_NumberStyle": "Configuración regional (por defecto): separador de miles y signo menos según la configuración regional. Notación: espacio estrecho (U+202F) como separador de miles y signo menos real (−) en todos los números, inspirado en la notación IBCS.",
+  "Desc_Labels_NumberStyle": "Configuración regional (por defecto): separador de miles y signo menos según la configuración regional. Notación: espacio estrecho (U+202F) como separador de miles y signo menos real (−) en etiquetas, desviaciones, Δ % y totales (aún no en ejes de dispersión ni formatos de fila), inspirado en la notación IBCS.",
   "Labels_UnitStyle": "Estilo de unidades",
   "Desc_Labels_UnitStyle": "Según idioma (por defecto): en alemán «Mio. EUR», «Tsd. EUR», en otros idiomas «mEUR», «kEUR». Siempre corto: «kEUR», «mEUR», «bnEUR» también en alemán (títulos, títulos de eje, leyendas).",
   "Labels_TimeStyle": "Estilo temporal",

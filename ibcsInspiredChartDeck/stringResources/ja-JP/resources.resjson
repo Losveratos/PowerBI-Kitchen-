@@ -1084,7 +1084,7 @@
   "Enum_TimeStyle_Classic": "クラシック（Mar 26 · YTD · Jan – Mar）",
   "Enum_TimeStyle_Notation": "表記法（2026-03 · _Jun · ~Jun · Jan..Mar）",
   "Labels_NumberStyle": "数値スタイル",
-  "Desc_Labels_NumberStyle": "ロケール（既定）：桁区切りとマイナスは地域設定どおり。表記法：すべての数値で桁区切りに狭いノーブレークスペース（U+202F）、正式なマイナス記号（−）を使います（IBCS 表記に倣う）。",
+  "Desc_Labels_NumberStyle": "ロケール（既定）：桁区切りとマイナスは地域設定どおり。表記法：ラベル、差異、Δ %、合計で（散布図の軸と表の行書式はまだ対象外）桁区切りに狭いノーブレークスペース（U+202F）、正式なマイナス記号（−）を使います（IBCS 表記に倣う）。",
   "Labels_UnitStyle": "単位スタイル",
   "Desc_Labels_UnitStyle": "言語に応じて（既定）：ドイツ語は「Mio. EUR」「Tsd. EUR」、それ以外は「mEUR」「kEUR」。常に短縮：ドイツ語でも「kEUR」「mEUR」「bnEUR」（タイトル、軸タイトル、凡例）。",
   "Labels_TimeStyle": "時間スタイル",
