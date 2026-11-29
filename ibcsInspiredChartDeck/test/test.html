@@ -13574,7 +13574,10 @@ setTimeout(() => {
   // c1250 check (A-N5): exactly the four labels of 1.59, cut to the band
   {
     const labs = q("c1250", "svg text").map(t => t.textContent).filter(x => /…$/.test(x) && !/💡/.test(x));
-    check(labs.join("|") === "Indu…|Ersat…|Clou…|Gara…", `c1250: ${labs.join(" | ")} (wie 1.59)`);
+    // the cut depends on font metrics (Windows "Ersat…", Linux "Ers…"): check which four names are labelled, not the cut
+    const want = ["Industriekunden Nord", "Ersatzteile und Service", "Cloud-Abonnements West", "Garantie und Kulanz"];
+    const ok = labs.length === 4 && labs.every((l, i) => l.length >= 3 && want[i].startsWith(l.slice(0, -1)));
+    check(ok, `c1250: ${labs.join(" | ")} (wie 1.59)`);
   }
   // c1260: 100 % stack with the totals panel, a one-segment row highlighted (value): the panel total keeps
   // the ring as in 1.59; c1260v: the value stack rings the segment
