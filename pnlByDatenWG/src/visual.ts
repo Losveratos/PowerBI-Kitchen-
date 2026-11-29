@@ -4687,11 +4687,11 @@ export class Visual implements IVisual {
     private renderView(): void {
         // 1.9 every render decides the report month afresh (settings, role, scenario view)
         this.renderSeq++;
-        // 1.11 the cross-highlight may hand another model to this render: its rows get the entered comments too
-        if (this.userComments.size > 0) { this.applyUserComments(); }
         if (!this.model || !this.ui) { return; }
         // 1.7 cross-highlight: the Sankey reads the marked part in the whole, every other view the filter model
         if (!this.hlSelect()) { this.renderEmpty(); return; }
+        // 1.11 the cross-highlight may have handed another model to this render: its rows get the entered comments too
+        if (this.userComments.size > 0) { this.applyUserComments(); }
         const model = this.model; const ui = this.ui;
         // 1.6: the view on screen — ui.view, or the first offered one. The tile
         // view belongs to the view it was opened from (tree or Sankey); any
@@ -5513,7 +5513,7 @@ export class Visual implements IVisual {
                 : scen && `${scen} · Δ ${this.ui!.ref.toUpperCase()}`].filter(Boolean).join(": ")),
         ].filter(s => s !== "");
         // 1.11 comment mode: one quiet line says what a click on a row label does (edit mode, table view only)
-        if (this.commentMode() && this.view() === "table") {
+        if (this.commentMode() && this.view() !== "tree" && this.view() !== "sankey") {
             const cm = document.createElement("div");
             cm.setAttribute("data-pnl", "cmt-mode");
             cm.style.cssText = `font-size:${this.kpx(10)};color:${C.comment};margin-bottom:${this.kpx(4)};`;
@@ -6183,7 +6183,7 @@ export class Visual implements IVisual {
             const vm = this.varianceMode();
             // 1.11 the bw note only while the cross-hatch is drawn (an own colour for unfavourable switches it off)
             note.textContent = vm === "bw" && !this.bwOn() ? "" : this.tr(vm === "blueOrange" ? "UI_LgBlueOrange" : vm === "bw" ? "UI_LgBw" : "UI_LgTeal");
-            bar.appendChild(note);
+            if (note.textContent) { bar.appendChild(note); }
         }
         // mega table: FC is never an axis there (it is the hatched minuend) —
         // the note names only the references that really draw a Δ axis

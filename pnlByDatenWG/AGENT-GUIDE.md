@@ -1333,7 +1333,7 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       Konto- oder Summenzeile ohne echte Kinder. Rangfolge nach |Betrag| des analysierten Szenarios über die
       Periode im gezeigten Fenster (`megaRaw(n, rankKey, scen)`: YTD, in der Mega-Tabelle ohne YTD-Block der
       letzte Block; `topNScenario`: Mega-Minuend, sonst AC); eine ⚡-Ausnahme (`excOf` = true) bleibt immer
-      stehen; Zeilen namens Other, Sonstige, Übrige, Rest …
+      stehen, in beiden ⚡-Modi zusätzlich zu den N (eine Liste kann dann mehr als N Zeilen zeigen); Zeilen namens Other, Sonstige, Übrige, Rest …
       (`OTHER_RX`, derselbe Ausdruck wie beim Sortieren) werden nie gezählt, sie gehen in den Rest. Ein Rest
       aus einer Zeile entsteht nicht.
     - Die Restzeile ist ein `excRestNode` mit `topN: true` (`isTopNRest`): weiche Kursive in der klassischen

@@ -69,12 +69,18 @@ nie in „übrige (n)“ von ⚡ ausblenden und ist auch auf oberster Ebene kein
 eines Kategorie-Blocks bewertet wie die des Ganzen (Abweichung drehen), Top N rangiert im gezeigten Fenster und
 faltet keine Ausnahme weg, Restzeilen bieten keinen Kommentar-Editor an, Legende und Fußzeile nennen die
 Kreuzschraffur nur, solange sie gezeichnet wird, Kopf „Gesamt“ statt „Gesamt · Gesamt“, Präfix „うち“
-ohne Wortgrenze erkannt, Esc schließt den Editor aus jedem Knopf, Hinweiszeile des Kommentarmodus nur in der Tabelle.
+ohne Wortgrenze erkannt, Esc schließt den Editor aus jedem Knopf, Hinweiszeile des Kommentarmodus in Tabelle, Balken und Wasserfall
+(nicht in Baum und Sankey, dort öffnet kein Editor). Fable-Nachprüfung: freigabereif.
 
 Neue Texte: `UI_LgNeutral`, `UI_LgBw`, `UI_FooterDevBw`, `UI_TopNRest`, `UI_TopNRestTip`, `UI_ThereofRow`,
 `UI_FootSource`, `UI_FootAsOf`, `UI_CmtTitle`, `UI_CmtDelete`, `UI_CmtCancel`, `UI_CmtSave`, `UI_CmtMode`
 und die Formatbereich-Texte der neuen Eigenschaften (vier Sprachen). Tests: `npm run test:w5` (neue Stufen
 r1 bis r10), Engine- und Layout-Tests für davon-Zeilen, Spalten-Kategorie und Sortierung.
+
+Paket `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.11.0.0.pbiviz`, 258 508 Byte, SHA-256
+`f047f5839469d1fed9bd9627e1b8c23668276ef96db361ad22e58994bcd6eae2` (gebaut aus einer LF-Arbeitskopie dieses Stands).
+Paketprüfung: 0 Treffer der Sicherheitsmuster in Quelle und Bundle, `privileges` und `externalJS` leer,
+`npm audit --omit=dev` ohne Befund.
 
 ## 1.10.0.0 (2026-11-28): ROI-Baum 11A füllt die Kachel, Ellipse am Knoten, Skalenwerte am DOM
 
