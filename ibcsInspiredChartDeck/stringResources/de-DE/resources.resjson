@@ -1076,5 +1076,17 @@
   "Colors_BadHatch": "Streifen für schlechte Abweichung",
   "Desc_Colors_BadHatch": "Zeichnet schlechte Abweichungen zusätzlich waagrecht gestreift, damit sie auch ohne Farbe (Graustufendruck, Farbsehschwäche) erkennbar sind. Die diagonale Schraffur bleibt der Prognose (FC) vorbehalten. Im Preset „S/W-Druck“ immer an.",
   "Chart_NeutralList": "Neutral je Kategorie",
-  "Desc_Chart_NeutralList": "Kommagetrennte Kategorien, deren Abweichung nicht gewertet wird (weder gut noch schlecht, z. B. Umbuchungen oder Bestände). Sie erscheinen in der Farbe „Neutrale Abweichung“ (Standard Blau). Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „neutral“."
+  "Desc_Chart_NeutralList": "Kommagetrennte Kategorien, deren Abweichung nicht gewertet wird (weder gut noch schlecht, z. B. Umbuchungen oder Bestände). Sie erscheinen in der Farbe „Neutrale Abweichung“ (Standard Blau). Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „neutral“.",
+  "Enum_NumberStyle_Locale": "Wie Gebietsschema (1.234 · -5)",
+  "Enum_NumberStyle_Notation": "Schmales Leerzeichen, echtes Minus (1 234 · −5)",
+  "Enum_UnitStyle_Auto": "Nach Sprache (Mio. EUR · mEUR)",
+  "Enum_UnitStyle_Short": "Immer kurz (kEUR · mEUR)",
+  "Enum_TimeStyle_Classic": "Klassisch (Mär 26 · YTD · Jan – Mär)",
+  "Enum_TimeStyle_Notation": "Notation (2026-03 · _Jun · ~Jun · Jan..Mär)",
+  "Labels_NumberStyle": "Zahlenstil",
+  "Desc_Labels_NumberStyle": "Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen. Notation: schmales Leerzeichen (U+202F) als Tausendertrenner und echtes Minus (−) in allen Zahlen, angelehnt an die IBCS-Notation.",
+  "Labels_UnitStyle": "Einheitenstil",
+  "Desc_Labels_UnitStyle": "Nach Sprache (Standard): deutsch „Mio. EUR“, „Tsd. EUR“, sonst „mEUR“, „kEUR“. Immer kurz: „kEUR“, „mEUR“, „bnEUR“ auch auf Deutsch (Titel, Achsentitel, Legenden).",
+  "Labels_TimeStyle": "Zeitstil",
+  "Desc_Labels_TimeStyle": "Klassisch (Standard): Datumsachsen „Mär 26“, „YTD“, „R12“, Zeiträume „Jan – Mär“. Notation: ISO-Datum („2026-03“, mit Tagen „2026-03-05“), kumuliert bis zum letzten Monat „_Jun“, gleitend „~Jun“, Zeiträume „Jan..Mär“."
 }

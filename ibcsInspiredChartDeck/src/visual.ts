@@ -1933,6 +1933,16 @@ export class Visual implements IVisual {
     private exceptionHidden = 0;
     /** finance number convention (negatives in parentheses, zero as "–") */
     private financeFmt = false;
+    /** 1.61 (Punkt 4): labels.numberStyle = notation (U+202F groups, true minus) */
+    private numNotation = false;
+    /** 1.61 (Punkt 4): labels.unitStyle = short (kEUR/mEUR also in German) */
+    private unitShort = false;
+    /** 1.61 (Punkt 4): labels.timeStyle = notation (ISO dates, _Jun, ~Jun, Jan..Mär) */
+    private timeNotation = false;
+    /** 1.61: ISO dates with the day (some category date is not the 1st of its month) */
+    private isoDays = false;
+    /** 1.61: group separator of the formatter's locale, read once per locale */
+    private groupSepCache: { loc: string; sep: string } | null = null;
     /** 1.58 (round 3, after stand B point 8): right end of the title block's text lines (0 = no title) */
     private titleRightX = 0;
     /** 1.58 (round 3): y of the KPI cards' chip row in the visual's title row (null = own strip) */
@@ -3144,6 +3154,10 @@ export class Visual implements IVisual {
 
     private parseData(dataView: DataView | undefined): DataPoint[] | null {
         this.missingHint = null;
+        // 1.61 (Punkt 4): the time style names the categories, so it is read before them
+        this.timeNotation = String((this.formattingSettings?.labelsCard.timeStyle?.value as powerbi.IEnumMember)?.value ?? "classic") === "notation";
+        this.isoDays = this.timeNotation && (dataView?.categorical?.categories ?? []).some(c =>
+            (c.values ?? []).some(v => v instanceof Date && v.getDate() !== 1));
         this.rowFlagNames = new Map();
         this.rowFlagRows = new Map();
         this.rowTypeUnknown = [];
@@ -3535,6 +3549,12 @@ export class Visual implements IVisual {
     private categoryLabel(v: powerbi.PrimitiveValue): string {
         if (v == null) { return "(blank)"; }
         if (v instanceof Date) {
+            // 1.61 (Punkt 4): ISO 8601 with timeStyle notation („2026-03“, with days „2026-03-05“)
+            if (this.timeNotation) {
+                const p2 = (n: number) => String(n).padStart(2, "0");
+                const ym = `${v.getFullYear()}-${p2(v.getMonth() + 1)}`;
+                return this.isoDays ? `${ym}-${p2(v.getDate())}` : ym;
+            }
             return v.toLocaleDateString(this.host.locale, { year: "2-digit", month: "short" });
         }
         return String(v);
@@ -3894,6 +3914,8 @@ export class Visual implements IVisual {
             let t = trimOpt(at(pp).format(v / fdiv(v)), pp);
             // below the display limit ("0,00M"): a plain zero, no unit, no sign
             if (!/[1-9]/.test(t)) { t = "0"; } else if (!suffix) { t = stripUnitText(t); }
+            // 1.61 (Punkt 4): number style notation (U+202F, true minus)
+            t = this.notateNum(t);
             if (k >= 0) { zeroMemo.set(k, t); }
             return t;
         };
@@ -3913,7 +3935,7 @@ export class Visual implements IVisual {
                 const hit = k >= 0 ? zeroMemo.get(k) : undefined;
                 if (hit != null) { return hit; }
                 let t = trimOpt(at(pp).format(Math.abs(v) / fdiv(Math.abs(v))), pp).replace(/^[-−]/, "");
-                t = suffix ? t : stripUnitText(t);
+                t = this.notateNum(suffix ? t : stripUnitText(t));
                 if (k >= 0) { zeroMemo.set(k, t); }
                 return t;
             }
@@ -4025,6 +4047,48 @@ export class Visual implements IVisual {
      *  to zero at its precision keeps its sign ("+0,0", "−0,0") — beside a pin
      *  or bridge step that visibly points one way, a bare "0" read like "no
      *  deviation" (C04, C05, C13). Float noise (< 1e-9) counts as zero. */
+    /**
+     * 1.61 (Punkt 4): number style "notation", angelehnt an IBCS UN 1: the group separator
+     * of the locale becomes a narrow no-break space (U+202F), a leading or inner hyphen
+     * minus before a digit the true minus (U+2212). Off = the text unchanged.
+     */
+    public notateNum(t: string): string {
+        if (!this.numNotation || !t) { return t; }
+        const loc = this.host.locale || "";
+        if (!this.groupSepCache || this.groupSepCache.loc !== loc) {
+            const s = valueFormatter.create({ format: "#,0", cultureSelector: loc }).format(1234567);
+            const m = /\d(\D)\d{3}/.exec(s);
+            this.groupSepCache = { loc, sep: m ? m[1] : "" };
+        }
+        const g = this.groupSepCache.sep;
+        let out = t;
+        if (g && g !== " ") {
+            const esc = g.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            // a group separator sits between digits and is followed by exactly three digits
+            out = out.replace(new RegExp(`(\\d)${esc}(?=\\d{3}(?!\\d))`, "g"), "$1 ");
+        }
+        return out.replace(/-(?=[\d., €$£¥]|\s?\d)/g, "−");
+    }
+
+    /** 1.61 (Punkt 4): a period span „Jan – Mär“, with timeStyle notation „Jan..Mär“ */
+    public spanText(a: string, b: string): string {
+        return this.timeNotation ? `${a}..${b}` : `${a} – ${b}`;
+    }
+
+    /** 1.61 (Punkt 4): the label of a running total in titles and the filter footer:
+     *  „YTD“ / „QTD“ / „R12“, with timeStyle notation „_Jun“ (YTD) and „~Jun“ (rolling)
+     *  up to the last drawn period (AC or FC, like the Σ header); QTD keeps its name */
+    private cumTag(points: DataPoint[]): string {
+        const kind = String(this.formattingSettings.chartCard.cumulativeKind.value.value);
+        const classic = ({ ytd: "YTD", qtd: "QTD", r12: "R12" } as Record<string, string>)[kind] ?? "YTD";
+        if (!this.timeNotation || kind === "qtd") { return classic; }
+        let last: DataPoint | null = null;
+        for (const p of points) { if (p.value != null) { last = p; } }
+        if (!last) { return classic; }
+        const lab = last.catLevels ? last.catLevels[last.catLevels.length - 1] : last.cat;
+        return (kind === "r12" ? "~" : "_") + lab;
+    }
+
     private fmtSigned(fmt: IValueFormatter, v: number): string {
         if (!isFinite(v) || Math.abs(v) <= 1e-9) { return fmt.format(0); }
         let t = fmt.format(v);
@@ -4058,9 +4122,9 @@ export class Visual implements IVisual {
         // 1.52.2: only an exact zero is unsigned; "+0,0%" / "−0,0%" keep the direction
         // 1.58 (Welle 1): … unless labels.roundedZero = plain
         if (!/[1-9]/.test(body) && (Math.abs(v) <= 1e-9 || this.roundedZeroPlain())) { return body + "%"; }
-        if (this.financeFmt && v < 0) { return `(${body}%)`; }
+        if (this.financeFmt && v < 0) { return `(${this.notateNum(body)}%)`; }
         const sign = v > 0 ? "+" : v < 0 ? "−" : "";
-        return sign + body + "%";
+        return sign + this.notateNum(body) + "%";
     }
 
     /** 1.58 (Welle 1): labels.roundedZero = plain — a Δ that is not zero but rounds to
@@ -7279,6 +7343,8 @@ export class Visual implements IVisual {
         const s = this.formattingSettings;
         // finance number convention — read BEFORE any formatter is created
         this.financeFmt = s.labelsCard.financeFormat.value === true;
+        this.numNotation = String((s.labelsCard.numberStyle?.value as powerbi.IEnumMember)?.value ?? "locale") === "notation";
+        this.unitShort = String((s.labelsCard.unitStyle?.value as powerbi.IEnumMember)?.value ?? "auto") === "short";
         const orientationRaw = String(s.chartCard.orientation.value.value);
         const isWaterfall = orientationRaw === "waterfall";
         const lineMode = orientationRaw === "line";
@@ -8647,7 +8713,7 @@ export class Visual implements IVisual {
         const filterParts: string[] = [];
         if (s.ibcsTitleCard.filterFooter.value) {
             if (this.filterInfo) { filterParts.push(this.filterInfo); }
-            if (cfg.cumulative) { filterParts.push("YTD"); }
+            if (cfg.cumulative) { filterParts.push(this.timeNotation ? this.cumTag(points) : "YTD"); }
             const topNSet = Math.round(s.chartCard.topN.value ?? 0);
             if (topNSet > 0 && orientationRaw === "bars" && !cfg.cumulative) {
                 filterParts.push(`Top ${topNSet}`);
@@ -22374,8 +22440,8 @@ export class Visual implements IVisual {
 
         // ------- background layer: baselines + panel titles
         const bg = this.el("g", {}, this.svg);
-        const cumLabel = { ytd: "YTD", qtd: "QTD", r12: "R12" }[
-            String(this.formattingSettings.chartCard.cumulativeKind.value.value)] ?? "YTD";
+        // 1.61 (Punkt 4): „_Jun“ / „~Jun“ with timeStyle notation
+        const cumLabel = this.cumTag(points);
         const scenarioTitle = (cfg.cumulative ? `${cumLabel} · ` : "")
             + [cfg.scenL.ac, cfg.hasPy ? cfg.scenL.py : "", cfg.hasPl ? cfg.scenL.pl : "",
                 cfg.hasFc ? cfg.scenL.fc : "", cfg.hasBm ? "BM ‒" : ""].filter(x => x).join(" · ");
@@ -23460,7 +23526,7 @@ export class Visual implements IVisual {
         const periodSet = (s.period.value || "").trim();
         let period = periodSet;
         if (!period && orientation === "columns" && points.length > 1) {
-            period = `${points[0].cat} – ${points[points.length - 1].cat}`;
+            period = this.spanText(points[0].cat, points[points.length - 1].cat);
         }
         const { unitPart, before, after } = this.titleUnit(kpi, cfg, maxAbs);
         const scenPart = this.titleScenarios(periodSet, cfg, points);
@@ -23617,10 +23683,17 @@ export class Visual implements IVisual {
         if (!(mag >= 1e3)) { return printed; }
         const de = /^de/i.test(this.host.locale || "");
         const base = printed.replace(/^(K|k|M|Mio\.?|Mrd\.?|Tsd\.?|bn|B|T)/, "").trim();
+        return this.magWordOf(mag, base, de);
+    }
+
+    /** 1.52.1 magnitude word + base unit; 1.61 (Punkt 4): labels.unitStyle = short writes
+     *  „kEUR“ / „mEUR“ / „bnEUR“ also in German (without a base unit German keeps „Tsd.“) */
+    private magWordOf(mag: number, base: string, de: boolean): string {
         const cur = /^([A-Z]{3}|[€$£¥₹])$/.test(base);
-        const w = mag === 1e3 ? (de ? "Tsd." : "k") : mag === 1e6 ? (de ? "Mio." : "m") : (de ? "Mrd." : "bn");
+        const deW = de && !(this.unitShort && base);
+        const w = mag === 1e3 ? (deW ? "Tsd." : "k") : mag === 1e6 ? (deW ? "Mio." : "m") : (deW ? "Mrd." : "bn");
         if (!base) { return de ? w : w === "k" ? "thousands" : w === "m" ? "millions" : "billions"; }
-        return de ? `${w} ${base}` : cur ? `${w}${base}` : `${w} ${base}`;
+        return deW ? `${w} ${base}` : cur ? `${w}${base}` : `${w} ${base}`;
     }
 
     private titleUnit(kpi: string, cfg: ChartConfig, maxAbs: number):
@@ -23632,13 +23705,7 @@ export class Visual implements IVisual {
         const printed = unitTextOf(cfg.fmt, maxAbs || 1);
         const baseOfPrinted = mag > 0
             ? printed.replace(/^(K|k|M|Mio\.?|Mrd\.?|Tsd\.?|bn|B|T)/, "").trim() : printed;
-        const magWord = (base: string): string => {
-            if (!(mag > 0)) { return base; }
-            const cur = /^([A-Z]{3}|[€$£¥₹])$/.test(base);
-            const w = mag === 1e3 ? (de ? "Tsd." : "k") : mag === 1e6 ? (de ? "Mio." : "m") : (de ? "Mrd." : "bn");
-            if (!base) { return de ? w : w === "k" ? "thousands" : w === "m" ? "millions" : "billions"; }
-            return de ? `${w} ${base}` : cur ? `${w}${base}` : `${w} ${base}`;
-        };
+        const magWord = (base: string): string => !(mag > 0) ? base : this.magWordOf(mag, base, de);
         // „in <unit>“ in the text: currency code, symbol, % or a known measuring unit;
         // an optional magnitude word in front is replaced by the actual one
         const UNIT = "[A-Z]{3}|[€$£¥₹%]|hl|l|kg|t|h|km|m²|m³|kWh|MWh|GWh|Stk\\.?|Stück|FTE";
@@ -26887,7 +26954,7 @@ export class Visual implements IVisual {
                 if (cfg.cardTrendSum) {
                     out.push({
                         displayName: cfg.trendName,
-                        value: `Σ ${cfg.trendLabels[0]} – ${cfg.trendLabels[cfg.trendLabels.length - 1]}`
+                        value: `Σ ${this.spanText(cfg.trendLabels[0], cfg.trendLabels[cfg.trendLabels.length - 1])}`
                     });
                 }
                 out.push({

@@ -868,6 +868,30 @@
                         ]
                     }
                 },
+                "numberStyle": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "locale", "displayName": "Like the locale (1.234 · -5)" },
+                            { "value": "notation", "displayName": "Narrow space, true minus (1 234 · −5)" }
+                        ]
+                    }
+                },
+                "unitStyle": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "auto", "displayName": "By language (Mio. EUR · mEUR)" },
+                            { "value": "short", "displayName": "Always short (kEUR · mEUR)" }
+                        ]
+                    }
+                },
+                "timeStyle": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "classic", "displayName": "Classic (Mär 26 · YTD · Jan – Mär)" },
+                            { "value": "notation", "displayName": "Notation (2026-03 · _Jun · ~Jun · Jan..Mär)" }
+                        ]
+                    }
+                },
                 "restItalic": {
                     "type": { "enumeration": [
                         { "value": "all", "displayName": "Name and numbers" },

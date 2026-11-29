@@ -1770,6 +1770,9 @@ Enum-Labels:
 | `displayUnits` | enum | `auto` | `auto` · `none` · `k` · `m` · `b` |
 | `financeFormat` | bool | `false` | Finanzkonvention für Zahlen: negative Werte in Klammern statt Minuszeichen — (1.234) — und Null als „–". Gilt für Wert- und Δ-Beschriftungen inkl. Δ %. |
 | `roundedZero` | enum | `signed` | `signed` · `plain` — Eine Abweichung, die nicht null ist, aber auf null rundet: Vorzeichen behalten („+0,0“, die Richtung bleibt neben Pin oder Balken lesbar) oder ohne Vorzeichen wie in den Referenzblättern („0,0“). Gilt für Δ, Δ % und Pp … |
+| `numberStyle` | enum | `locale` | `locale` · `notation` — Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen. Notation: schmales Leerzeichen (U+202F) als Tausendertrenner und echtes Minus (−) in allen Zahlen, angelehnt an die IBCS-Notation. |
+| `unitStyle` | enum | `auto` | `auto` · `short` — Nach Sprache (Standard): deutsch „Mio. EUR“, „Tsd. EUR“, sonst „mEUR“, „kEUR“. Immer kurz: „kEUR“, „mEUR“, „bnEUR“ auch auf Deutsch (Titel, Achsentitel, Legenden). |
+| `timeStyle` | enum | `classic` | `classic` · `notation` — Klassisch (Standard): Datumsachsen „Mär 26“, „YTD“, „R12“, Zeiträume „Jan – Mär“. Notation: ISO-Datum („2026-03“, mit Tagen „2026-03-05“), kumuliert bis zum letzten Monat „_Jun“, gleitend „~Jun“, Zeiträume „Jan..Mär“. |
 | `restItalic` | enum | `all` | `all` · `name` — Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Anteil, Summen-Panel); nur Name: wie bis 1.59. |
 | `sumSafeRounding` | bool | `false` | Rundet die Wertbeschriftungen nach dem Restwertverfahren so, dass sie exakt auf die Σ-Kopfzeile aufaddieren — keine Rundungsdifferenz-Nachfragen mehr … |
 | `unitSuffix` | bool | `true` | An = jede Beschriftung trägt Größenordnung und Einheit („18,5M“). Aus = nur die Zahl („18,5“), die Einheit steht einmal im Titel („Nettoumsatz in Mio. EUR“), angelehnt an IBCS. |
@@ -1786,6 +1789,11 @@ Enum-Labels:
   `presentation` = UHD (4K / Beamer)
 - `displayUnits`: `auto` = Auto; `none` = Keine; `k` = Tausend (k); `m` = Millionen (M); `b` = Milliarden (B)
 - `roundedZero`: `signed` = Vorzeichen behalten (+0,0); `plain` = Ohne Vorzeichen (0,0)
+- `numberStyle`: `locale` = Wie Gebietsschema (1.234 · -5);
+  `notation` = Schmales Leerzeichen, echtes Minus (1 234 · −5)
+- `unitStyle`: `auto` = Nach Sprache (Mio. EUR · mEUR); `short` = Immer kurz (kEUR · mEUR)
+- `timeStyle`: `classic` = Klassisch (Mär 26 · YTD · Jan – Mär);
+  `notation` = Notation (2026-03 · _Jun · ~Jun · Jan..Mär)
 - `restItalic`: `all` = Name und Zahlen; `name` = Nur Name
 
 ### Objekt `categoryAxis` (Karte „Kategorienachse“)

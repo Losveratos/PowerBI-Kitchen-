@@ -323,6 +323,21 @@ const roundedZeroItems: LocEnumMember[] = [
     { value: "plain", displayName: "Without sign (0.0)", key: "Enum_RoundedZero_Plain" }
 ];
 
+// 1.61 (Welle 5, Punkt 4): number, unit and time style as switches; the first value of
+// each list is the behavior up to 1.60
+const numberStyleItems: LocEnumMember[] = [
+    { value: "locale", displayName: "Like the locale (1.234 · -5)", key: "Enum_NumberStyle_Locale" },
+    { value: "notation", displayName: "Narrow space, true minus (1 234 · −5)", key: "Enum_NumberStyle_Notation" }
+];
+const unitStyleItems: LocEnumMember[] = [
+    { value: "auto", displayName: "By language (Mio. EUR · mEUR)", key: "Enum_UnitStyle_Auto" },
+    { value: "short", displayName: "Always short (kEUR · mEUR)", key: "Enum_UnitStyle_Short" }
+];
+const timeStyleItems: LocEnumMember[] = [
+    { value: "classic", displayName: "Classic (Mär 26 · YTD · Jan – Mär)", key: "Enum_TimeStyle_Classic" },
+    { value: "notation", displayName: "Notation (2026-03 · _Jun · ~Jun · Jan..Mär)", key: "Enum_TimeStyle_Notation" }
+];
+
 // 1.58 (round 3, after stand B): fill of the Δ%-pin heads — scenario notation (default)
 // or the variance color up to 1.57
 const pinHeadColorItems: LocEnumMember[] = [
@@ -2543,6 +2558,37 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         value: roundedZeroItems[0]
     });
 
+    // 1.61 (Punkt 4): number style, unit style, time style
+    numberStyle = new formattingSettings.ItemDropdown({
+        name: "numberStyle",
+        displayName: "Number style",
+        displayNameKey: "Labels_NumberStyle",
+        description: "Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen. Notation: schmales Leerzeichen (U+202F) als Tausendertrenner und echtes Minus (−) in allen Zahlen, angelehnt an die IBCS-Notation.",
+        descriptionKey: "Desc_Labels_NumberStyle",
+        items: numberStyleItems,
+        value: numberStyleItems[0]
+    });
+
+    unitStyle = new formattingSettings.ItemDropdown({
+        name: "unitStyle",
+        displayName: "Unit style",
+        displayNameKey: "Labels_UnitStyle",
+        description: "Nach Sprache (Standard): deutsch „Mio. EUR“, „Tsd. EUR“, sonst „mEUR“, „kEUR“. Immer kurz: „kEUR“, „mEUR“, „bnEUR“ auch auf Deutsch (Titel, Achsentitel, Legenden).",
+        descriptionKey: "Desc_Labels_UnitStyle",
+        items: unitStyleItems,
+        value: unitStyleItems[0]
+    });
+
+    timeStyle = new formattingSettings.ItemDropdown({
+        name: "timeStyle",
+        displayName: "Time style",
+        displayNameKey: "Labels_TimeStyle",
+        description: "Klassisch (Standard): Datumsachsen „Mär 26“, „YTD“, „R12“, Zeiträume „Jan – Mär“. Notation: ISO-Datum („2026-03“, mit Tagen „2026-03-05“), kumuliert bis zum letzten Monat „_Jun“, gleitend „~Jun“, Zeiträume „Jan..Mär“.",
+        descriptionKey: "Desc_Labels_TimeStyle",
+        items: timeStyleItems,
+        value: timeStyleItems[0]
+    });
+
     // 1.60 (2d, notation correction): the numbers of rest rows italic like their name
     restItalic = new formattingSettings.ItemDropdown({
         name: "restItalic",
@@ -2608,6 +2654,9 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         this.displayUnits,
         this.financeFormat,
         this.roundedZero,
+        this.numberStyle,
+        this.unitStyle,
+        this.timeStyle,
         this.restItalic,
         this.sumSafeRounding,
         this.unitSuffix,

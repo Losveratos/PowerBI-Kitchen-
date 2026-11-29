@@ -13687,5 +13687,51 @@ setTimeout(() => {
 }
 // ---- CK161-P3-END
 </script>
+<script>
+// ---- CK161-P4 · Welle 5 Punkt 4: number style (U+202F, true minus), unit style (kEUR/mEUR), time style (ISO, _Jun, ~Jun, Jan..Mär)
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const txts = id => q(id, "svg text").map(t => t.textContent);
+  const all = id => txts(id).join(" | ");
+  const NN = " ";
+  addStage("c1310", "CK161 · P4 · Zahlenstil Notation in der Tabelle: 12 345 und −6 789", 700, 220);
+  addStage("c1310d", "CK161 · P4 · dieselbe Tabelle im Standard: 12.345 und -6.789", 700, 220);
+  addStage("c1311", "CK161 · P4 · Einheitenstil kurz (deutsch): „in mEUR“", 700, 300);
+  addStage("c1311d", "CK161 · P4 · Einheitenstil Standard: „in Mio. EUR“", 700, 300);
+  addStage("c1312", "CK161 · P4 · Zeitstil Notation mit Datumskategorien: 2026-01 … und Zeitraum 2026-01..2026-06", 700, 300);
+  addStage("c1312t", "CK161 · P4 · Zeitstil Notation mit Tagesdaten: 2026-03-05", 700, 300);
+  addStage("c1313", "CK161 · P4 · YTD mit Zeitstil Notation: „_Dez“ (letzte gezeichnete Periode)", 960, 420);
+  addStage("c1313r", "CK161 · P4 · R12 mit Zeitstil Notation: „~Dez“", 960, 420);
+  addStage("c1314", "CK161 · P4 · Säulen mit Notation: negative Werte mit echtem Minus, Zeitraum Jan..Jun", 700, 300);
+  {
+    const tdv = ns => dataView(["Nord", "Süd"], [col("actual", [12345, -6789], "#,0"), col("previousYear", [10000, -5000], "#,0")],
+      { chart: { orientation: "table" }, labels: Object.assign({ displayUnits: "none" }, ns ? { numberStyle: ns } : {}) });
+    runCap("c1310", tdv("notation"), 700, 220);
+    runCap("c1310d", tdv(null), 700, 220);
+    check(txts("c1310").includes("12" + NN + "345") && txts("c1310").includes("−6" + NN + "789") && !/12\.345/.test(all("c1310"))
+      && txts("c1310d").includes("12.345") && /-6\.789/.test(all("c1310d")),
+      `c1310: ${txts("c1310").filter(t => /\d/.test(t)).slice(0, 6).join(" ; ")} · Standard ${txts("c1310d").filter(t => /\d/.test(t)).slice(0, 4).join(" ; ")}`);
+    const udv = us => dataView(months.slice(0, 6), [col("actual", [3.1e6, 3.4e6, 2.9e6, 3.6e6, 3.2e6, 3.5e6], "#,0"), col("previousYear", [3e6, 3e6, 3e6, 3e6, 3e6, 3e6], "#,0")],
+      { ibcsTitle: { kpi: "Umsatz in EUR" }, labels: us ? { unitStyle: us } : {} });
+    runCap("c1311", udv("short"), 700, 300);
+    runCap("c1311d", udv(null), 700, 300);
+    check(/in mEUR/.test(all("c1311")) && !/Mio\./.test(all("c1311")) && /in Mio\. EUR/.test(all("c1311d")), `c1311: ${txts("c1311")[0]} · ${txts("c1311d")[0]}`);
+    const D = [0, 1, 2, 3, 4, 5].map(i => new Date(2026, i, 1));
+    runCap("c1312", dataView(D, [col("actual", [10, 12, 9, 13, 8, 11]), col("previousYear", [11, 10, 10, 10, 10, 10])], { labels: { timeStyle: "notation" } }), 700, 300);
+    check(txts("c1312").includes("2026-01") && txts("c1312").includes("2026-06") && /2026-01\.\.2026-06/.test(all("c1312")), `c1312: ${txts("c1312").slice(0, 3).join(" | ")}`);
+    const D2 = [3, 4, 5, 6].map(d => new Date(2026, 2, d));
+    runCap("c1312t", dataView(D2, [col("actual", [10, 12, 9, 13])], { labels: { timeStyle: "notation" } }), 700, 300);
+    check(txts("c1312t").includes("2026-03-05"), `c1312t: ${txts("c1312t").filter(t => /2026/.test(t)).slice(0, 3).join(" | ")}`);
+    runCap("c1313", dataView(months, [col("actual", ac), col("previousYear", py), col("forecast", fc)], { chart: { cumulative: true }, labels: { timeStyle: "notation" } }), 960, 420);
+    runCap("c1313r", dataView(months, [col("actual", ac), col("previousYear", py), col("forecast", fc)], { chart: { cumulative: true, cumulativeKind: "r12" }, labels: { timeStyle: "notation" } }), 960, 420);
+    check(/_Dez/.test(all("c1313")) && !/YTD ·/.test(all("c1313")) && /~Dez/.test(all("c1313r")), `c1313: ${txts("c1313").filter(t => /_|~|YTD/.test(t)).slice(0, 3).join(" | ")} · ${txts("c1313r").filter(t => /~|R12/.test(t)).slice(0, 2).join(" | ")}`);
+    runCap("c1314", dataView(months.slice(0, 6), [col("actual", [-1200, 300, -450, 800, -90, 60], "#,0")],
+      { labels: { numberStyle: "notation", timeStyle: "notation" } }), 700, 300);
+    const neg = txts("c1314").filter(t => /^[-−]\d/.test(t));
+    check(neg.length >= 2 && neg.every(t => t.startsWith("−")) && /Jan\.\.Jun/.test(all("c1314")), `c1314: ${neg.join(" ")} · ${txts("c1314")[0]}`);
+  }
+}
+// ---- CK161-P4-END
+</script>
 </body>
 </html>
