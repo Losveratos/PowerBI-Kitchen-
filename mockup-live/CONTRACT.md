@@ -90,11 +90,11 @@ Kitchen und Agent sprechen nur über Dateien im Projektordner. Keiner ruft den a
 
 ## Kitchen-Visuals und Neustart (Runner 0.2, Paket A)
 
-- Vor dem Schreiben bestimmt der Runner, welche Kitchen-Visuals die Spec braucht: ChartKitchen für `engine: "ck"`-Kacheln mit gültigem Modus, dazu jedes Custom Visual aus `custom-visuals.json` des Konverters (Gantt, GuV, `ibcsKpiCard` für `kpi`). Abgleich: `visuals_install.catalog()` (neueste `.pbiviz` im Repo) gegen `installed()` (registriert in `report.json` und Ordner unter `CustomVisuals/`). Fehlt eines oder ist es älter, wird es installiert.
+- Vor dem Schreiben bestimmt der Runner, welche Kitchen-Visuals die Spec braucht: ChartKitchen für `engine: "ck"`-Kacheln mit gültigem Modus, dazu jedes Custom Visual aus `custom-visuals.json` des Konverters (Gantt, GuV, `ibcsKpiCard` für `kpi` nur mit `MK_KPI_CARD=ibcs`). Abgleich: `visuals_install.catalog()` (neueste `.pbiviz` im Repo) gegen `installed()` (registriert in `report.json` und Ordner unter `CustomVisuals/`). Fehlt eines oder ist es älter, wird es installiert.
 - Desktop hat das Projekt offen: Der Runner schließt **nur die Instanz, deren `currentFilePath` dieses Projekt ist** (PID aus dem Desktop-Status, Image `pbidesktop.exe` geprüft; ohne ungespeicherte Änderungen erst höflich, sonst hart), installiert, registriert bei Bedarf einmalig das Custom Theme, schreibt den Bericht und öffnet Desktop danach mit `powerbi-desktop open <pbip>` (`PBI_DESKTOP_PATH`: gesetzter Wert, sonst die exe der geschlossenen Instanz, sonst die neueste Store-Version). Nach dem frischen Öffnen gibt es keinen Reload. Andere Desktop-Instanzen werden nie angefasst.
 - Desktop lief nicht: dasselbe ohne Schließen. Ist nichts zu installieren, bleibt es bei `blocked`.
 - `--no-desktop-restart`: installiert trotzdem und meldet das To-do „Desktop neu starten" (nicht speichern, sonst überschreibt Desktop die Registrierung).
-- Mit installiertem ChartKitchen baut der Runner die Kacheln ohne Referenz-Instanz aus dem Slot (`objects`, `container`, Projektionen). Eine Referenz-Instanz wird nur noch repliziert, wenn das Paket im Bericht fehlt (z. B. Organisations-Visual). Eine eigene ChartKitchen-`cards`-Kachel oder ein Ersatzvisual einer `kpi`-Kachel ersetzt der Runner durch `ibcsKpiCard`; fremde Visuals nie.
+- Mit installiertem ChartKitchen baut der Runner die Kacheln ohne Referenz-Instanz aus dem Slot (`objects`, `container`, Projektionen). Eine Referenz-Instanz wird nur noch repliziert, wenn das Paket im Bericht fehlt (z. B. Organisations-Visual). Ab Runner 0.3.3 ist eine `kpi`-Kachel ChartKitchen `cards` mit Rolle `trend`; eine eigene `ibcsKpiCard` aus einem früheren Deploy ersetzt der Runner dadurch. Mit `MK_KPI_CARD=ibcs` gilt der frühere Weg (eigene `cards`-Kachel wird `ibcsKpiCard`). Fremde Visuals nie.
 - Theme: Hat der Bericht kein Custom Theme, registriert der Runner im selben geschlossenen Fenster eines (`pbir theme apply-template … Custom`, umbenannt in `MockupKitchen`). In eingelesenen Projekten nur nach einer Designänderung (Runner 0.3.2, siehe „Abgleich mit dem Bericht"), sonst behält der Bericht sein Theme. Danach setzt jeder Deploy nur `pbir theme set-colors`/`set-fonts` aus `out/theme-fragment.json`, wo die Theme-Datei abweicht (`report.json` bleibt unberührt). Ohne geschlossenes Fenster bleibt es beim `theme`-To-do; `--restart-for-theme` erlaubt den Neustart auch nur dafür.
 
 ## Modell-Freigaben (model-approvals.json)
@@ -298,7 +298,7 @@ Bedeutung der Antworten (`deploy-confirm.json` `{seq, action, at}`):
 
 **`scope`.** `layout`: Seiten und Kacheln (Kitchen-Visuals bei Bedarf), kein Theme, kein Modell. `theme`: nur Theme-Datei und Seitenhintergründe bestehender Seiten (Theme-Registrierung mit Neustart möglich). `model`: nur Modell-Ops über `te`, Reload mit Modell. Nach einem Teilziel gibt es keinen Schnellweg „nichts geändert".
 
-**`prepare`.** Optional `"visuals": ["chartkitchen", "kpicard", …]` (Namen aus `visuals_install.catalog()`); Vorgabe ChartKitchen und KPI-Karte plus alles, was die aktuelle Spec braucht. Ist schon alles da: `applied` mit „Sitzung bereit … kein Neustart nötig". Sonst Rückfrage `restart`, Sicherung `backup/<seq>`, Installation, Theme `MockupKitchen` registrieren und Farben aus dem Theme-Fragment setzen, `pbir validate --fields` (neue Befunde: Sicherung zurück, `failed`), Desktop öffnen. Verlaufseintrag mit `prepare: true`.
+**`prepare`.** Optional `"visuals": ["chartkitchen", "kpicard", …]` (Namen aus `visuals_install.catalog()`); Vorgabe ChartKitchen (mit `MK_KPI_CARD=ibcs` zusätzlich die KPI-Karte) plus alles, was die aktuelle Spec braucht. Ist schon alles da: `applied` mit „Sitzung bereit … kein Neustart nötig". Sonst Rückfrage `restart`, Sicherung `backup/<seq>`, Installation, Theme `MockupKitchen` registrieren und Farben aus dem Theme-Fragment setzen, `pbir validate --fields` (neue Befunde: Sicherung zurück, `failed`), Desktop öffnen. Verlaufseintrag mit `prepare: true`.
 
 **`restore`.** Quelle ist die Sicherung des nächsten Deploys nach n, der geschrieben hat (`backup/<m>/`, Stand vor m = Stand nach n). Zurückgespielt wird nur `definition/pages/`; `report.json`, Kitchen-Visuals und Theme bleiben. Vorher kommt der aktuelle Stand nach `backup/<seq>`, Seiten aus späteren Deploys liegen dort. Danach `pbir validate --fields` (neue Befunde: zurück, `failed`), Vergleichsbasis = Spec-Stand von n, Reload, Bilder, Vergleich gegen `kitchen/<n>/`. Im Status `restored: {fromBackup, source, spec}`: **Das Kitchen lädt `mockup/<spec>` (= `.state/specs/<n>.json`) als aktuelle Skizze**, sonst bringt der nächste Deploy die späteren Änderungen zurück. Fehlt die Sicherung (nur die letzten `--keep-backups`, Vorgabe 10) oder war Deploy n nicht erfolgreich: `blocked`. Verlaufseintrag mit `restoredFrom: n`.
 
@@ -417,4 +417,27 @@ Das Theme kommt aus `definition/report.json` → `themeCollection.customTheme.na
   die Kitchen-Seiten. Seiten, die das Kitchen nicht kennt (QuickInfo, übersprungene), behalten ihren Platz; nur die
   Plätze der Kitchen-Seiten werden neu belegt (`Deploy.page_order_moves`, Test `tests/test_page_order.py`).
   Schlägt ein Verschieben fehl, entsteht ein To-do, der Rest des Deploys läuft weiter.
-- **Noch nicht an echtem Desktop geprüft:** ob der Bridge-Reload eine geänderte `pages.json` ohne Neustart übernimmt.
+- **Am echten Desktop geprüft (29.11.2026, Runner 0.3.3):** Der Reload (`pbir desktop reload`) übernimmt eine geänderte
+  `pages.json` ohne Neustart; `pbir desktop list` nennt die Seiten danach in der neuen Reihenfolge. `HiddenInViewMode`
+  steht nach dem Deploy in `page.json`, der Reload lief ohne Fehler; wie Desktop die ausgeblendete Seite anzeigt, ist
+  nicht per Bild geprüft.
+
+## KPI als ChartKitchen `cards` (Runner 0.3.3, Desktop-Lauf 29.11.2026)
+
+- **Vorgabe `MK_KPI_CARD=ck`.** Der Runner setzt sie wie der Konverter (Tool 0.7.0): `kpi` mit Engine ck wird
+  ChartKitchen `cards` mit den Rollen `actual`, `previousYear` bzw. `plan` (nach Feldname) und `trend` (Zeitfeld der
+  Kachel). `MK_KPI_CARD=ibcs` vor dem Start schaltet auf das Custom Visual `ibcsKpiCard` zurück; das gilt auch für den
+  Konverter als Unterprozess. „Sitzung vorbereiten“ installiert nur noch ChartKitchen (`prepare_visuals()`), mit
+  `ibcs` zusätzlich die KPI-Karte.
+- **Umstieg:** Eine `ibcsKpiCard`, die ein früherer Runner angelegt hat (`.state/created.json`), ersetzt der nächste
+  Deploy durch ChartKitchen `cards` („Typ gewechselt“). Eine von Hand angelegte KPI-Karte bleibt (Fehler an der Kachel,
+  kein Ersatz).
+- **Versionshinweis:** Der Konverter meldet bei `trend` „… erst ab ChartKitchen **1.47** …“. Der Runner legt dafür
+  kein To-do mehr an, wenn im Bericht mindestens diese Version installiert ist (`Deploy.ck_version_covers`).
+- **Modell-Rücknahme:** Scheitert das Schreiben nach einer Modell-Op, setzt der Runner Bericht und Modell zurück und
+  lädt Desktop mit Modell neu (`pbir desktop reload --model`), samt Reload-Markierung `desktop-reload.json`. Ohne das
+  zeigte Desktop das Banner „Dateien wurden extern geändert“, und der nächste Deploy fragte nach „ungespeicherten
+  Änderungen, die nicht vom Live-Helfer stammen“.
+- **Geometrie:** Bei 360 × 200 px und `labels.fontScale` 150 zeichnet ChartKitchen 1.60 Wert und Δ, aber keine
+  Sparkline (zu wenig Resthöhe in der Karte); bei 360 × 300 px erscheint sie. Die Kachelgröße kommt aus Kitchen bzw.
+  Konverter, nicht aus dem Runner.

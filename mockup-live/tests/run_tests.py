@@ -84,6 +84,7 @@ class Project:
         # setzen default_args = [] bzw. eigene Optionen.
         self.default_args = ["--no-install"]
         self.procs = []                  # eigene Runner im Hintergrund (start_once)
+        self.extra_env = {}              # z. B. MK_KPI_CARD=ibcs (KpiIbcsTests)
         self.set_bridge()
         self.protected = self.protected_hashes()
 
@@ -134,6 +135,7 @@ class Project:
         env["PBI_DESKTOP_PATH"] = str(SHIM)
         # Fake-Desktop liefert leere Einheitsbilder: nicht auf fertiges Rendern warten
         env["MK_SHOT_WAIT"] = "0"
+        env.update(self.extra_env)
         env.update(extra)
         return env
 
@@ -1287,6 +1289,9 @@ class RunnerTests(unittest.TestCase):
 import tile_compare as TC  # noqa: E402
 
 KPI_GUID = "ibcsKpiCard2771CF65D0C343A19EAB34E43D7B8682"
+# Kitchen-Visuals, die ein Deploy mit spec_v2 installiert. Vorgabe ab Runner 0.3.3: kpi wird
+# ChartKitchen `cards` (MK_KPI_CARD=ck), ibcsKpiCard nur noch mit MK_KPI_CARD=ibcs (KpiIbcsTests).
+KITCHEN_GUIDS = {LR.CK_GUID}
 FAKE_CLOSE = HERE / "fake_close.py"
 FAKE_PBIR = HERE / "fake_pbir.py"
 FAKE_TE = HERE / "fake_te.py"
@@ -1919,7 +1924,7 @@ class V2Tests(unittest.TestCase):
         self.assertApplied(rc, out, st)
         steps = self.steps(st)
         self.assertIn("ChartKitchen", steps["visuals"]["msg"])
-        self.assertIn("IBCS KPI Card", steps["visuals"]["msg"])
+        self.assertNotIn("IBCS KPI Card", steps["visuals"]["msg"])    # kpi = ChartKitchen cards
         self.assertEqual(steps["desktop"]["state"], "ok", steps["desktop"])
         self.assertIn("geöffnet", steps["desktop"]["msg"])
         self.assertIn("frisch geöffnet", steps["reload"]["msg"])
@@ -1940,8 +1945,8 @@ class V2Tests(unittest.TestCase):
         self.assertTrue(st["desktop"]["reopened"])
         self.assertEqual(st["desktop"]["pid"], 4243)
         # Dateien: beide Visuals installiert und registriert, Theme registriert
-        self.assertTrue({LR.CK_GUID, KPI_GUID} <= self.registered())
-        for g in (LR.CK_GUID, KPI_GUID):
+        self.assertTrue(KITCHEN_GUIDS <= self.registered())
+        for g in KITCHEN_GUIDS:
             self.assertTrue((self.p.report / "CustomVisuals" / g / "resources" /
                              ("%s.pbiviz.json" % g)).is_file())
         ct = self.report_json()["themeCollection"]["customTheme"]
@@ -1966,10 +1971,11 @@ class V2Tests(unittest.TestCase):
         self.assertIs(self.obj(kb, "chart")["chartButtons"], False)
         self.assertEqual(kb["position"]["z"], slot.get("z", 10))
         self.assertIn("ChartKitchen angelegt", st["visuals"]["ckb"]["msg"])
-        # kpi -> ibcsKpiCard (Custom Visual), keine pbiviz-To-dos mehr
+        # kpi -> ChartKitchen cards (Vorgabe ck), keine pbiviz-To-dos
         k1 = self.p.visual("mk_ck1", page)
-        self.assertEqual(k1["visual"]["visualType"], KPI_GUID)
-        self.assertIn("display", k1["visual"]["objects"])
+        self.assertEqual(k1["visual"]["visualType"], LR.CK_GUID)
+        self.assertEqual(self.obj(k1, "chart")["orientation"], "cards")
+        self.assertNotIn(KPI_GUID, self.registered())
         self.assertFalse(any("pbiviz" in t["text"] for t in st["todos"]), st["todos"])
         v = self.p.validate()
         self.assertEqual(v.get("errors") or [], [])
@@ -2000,7 +2006,7 @@ class V2Tests(unittest.TestCase):
         self.assertNotIn("_close", verbs)
         self.assertIn("open", verbs)
         self.assertIn("screenshot", verbs)
-        self.assertTrue({LR.CK_GUID, KPI_GUID} <= self.registered())
+        self.assertTrue(KITCHEN_GUIDS <= self.registered())
         self.accept_report_json()
 
     # --- A · Desktop kommt nicht hoch (Anmeldedialog): blockiert -------------- #
@@ -2015,7 +2021,7 @@ class V2Tests(unittest.TestCase):
         self.assertTrue(any(t["kind"] == "manual" and "Desktop startet nicht" in t["text"]
                             for t in st["todos"]))
         # Dateien bleiben: Visuals installiert, Kacheln geschrieben
-        self.assertTrue({LR.CK_GUID, KPI_GUID} <= self.registered())
+        self.assertTrue(KITCHEN_GUIDS <= self.registered())
         self.assertIsNotNone(self.p.visual("mk_ckb"))
         self.assertFalse((self.p.mk / ".state" / "applied.json").exists())
         self.accept_report_json()
@@ -2034,7 +2040,7 @@ class V2Tests(unittest.TestCase):
         self.assertNotIn("_close", verbs)
         self.assertNotIn("open", verbs)
         self.assertIn("reload", verbs)
-        self.assertTrue({LR.CK_GUID, KPI_GUID} <= self.registered())
+        self.assertTrue(KITCHEN_GUIDS <= self.registered())
         self.assertTrue(any(t["kind"] == "manual" and "Neustart" in t["text"]
                             for t in st["todos"]), st["todos"])
         # Theme braucht ein geschlossenes Desktop -> To-do statt Registrierung
@@ -2042,8 +2048,11 @@ class V2Tests(unittest.TestCase):
         self.assertIn("theme", {t["kind"] for t in st["todos"]})
         self.accept_report_json()
 
-    # --- kpi: altes ChartKitchen-cards-Visual wird durch ibcsKpiCard ersetzt ---- #
-    def plant_ck_cards(self, page_id, name="mk_ck1", record=True):
+    # --- kpi: eigenes Visual des anderen Kartenwegs wird ersetzt ------------- #
+    def plant_card(self, page_id, vtype, name="mk_ck1", record=True):
+        """Kachel, wie sie ein früherer Runner angelegt hat: ChartKitchen `cards`
+        (vtype CK_GUID) oder ibcsKpiCard (vtype KPI_GUID). record: in created.json als
+        eigenes Visual der Kachel ck1 eintragen."""
         rep = self.p.report.as_posix()
         rc, o = self.p.pbir("add", "visual", "shape", "%s/Übersicht.Page" % rep, "-n", name,
                             "-x", 1420, "-y", 96, "-w", 320, "-h", 180)
@@ -2051,22 +2060,28 @@ class V2Tests(unittest.TestCase):
         path = Path(glob.glob(str(self.p.report / "definition" / "pages" / page_id /
                                   "visuals" / name / "visual.json"))[0])
         vj = json.loads(path.read_text(encoding="utf-8"))
-        vj["visual"] = {"visualType": LR.CK_GUID, "query": {"queryState": {"actual": {
-            "projections": [LR.ck_projection("_Measures.AC", "measure", "actual", True)]}}},
-            "objects": {"chart": [{"properties": {"orientation": LR.lit("cards")}}]}}
+        if vtype == LR.CK_GUID:
+            vj["visual"] = {"visualType": LR.CK_GUID, "query": {"queryState": {"actual": {
+                "projections": [LR.ck_projection("_Measures.AC", "measure", "actual", True)]}}},
+                "objects": {"chart": [{"properties": {"orientation": LR.lit("cards")}}]}}
+        else:
+            vj["visual"] = {"visualType": vtype, "query": {"queryState": {"ac": {
+                "projections": [LR.ck_projection("_Measures.AC", "measure", "ac", True)]}}},
+                "objects": {"display": [{"properties": {"showSparkline": LR.lit(False)}}]}}
         path.write_text(json.dumps(vj, indent=2), encoding="utf-8")
         if record:
             cj = self.p.mk / ".state" / "created.json"
             rec = json.loads(cj.read_text(encoding="utf-8"))
-            rec.setdefault(page_id, {})[name] = {"key": "ck1", "cat": "ck", "type": LR.CK_GUID}
+            rec.setdefault(page_id, {})[name] = {"key": "ck1", "cat": "ck" if vtype == LR.CK_GUID
+                                                 else "custom", "type": vtype}
             cj.write_text(json.dumps(rec), encoding="utf-8")
 
-    def test_kpi_replaces_own_ck_cards(self):
+    def kpi_replaces_own(self, planted, want):
         self.p.set_bridge(open="ok")
         rc, out, st = self.p.deploy(F.base_spec("h1"), 1)        # Theme-Neustart? nein
         self.assertApplied(rc, out, st)
         page = self.p.pages()["Übersicht"]
-        self.plant_ck_cards(page)                                # Stand eines alten Runners
+        self.plant_card(page, planted)                           # Stand eines alten Runners
         last = self.p.mk / ".state" / "last-applied-spec.json"
         spec = json.loads(last.read_text(encoding="utf-8"))
         spec["pages"][0]["visuals"].append(
@@ -2076,25 +2091,35 @@ class V2Tests(unittest.TestCase):
         spec2["meta"]["specHash"] = "h2"
         rc, out, st = self.p.deploy(spec2, 2)
         self.assertApplied(rc, out, st)
-        self.assertEqual(self.p.visual("mk_ck1", page)["visual"]["visualType"], KPI_GUID)
+        vj = self.p.visual("mk_ck1", page)
+        self.assertEqual(vj["visual"]["visualType"], want)
         self.assertEqual(st["visuals"]["ck1"]["replaced"], ["mk_ck1"])
-        self.assertEqual(self.p.created()[page]["mk_ck1"]["type"], KPI_GUID)
+        self.assertEqual(self.p.created()[page]["mk_ck1"]["type"], want)
         self.accept_report_json()
+        return vj
 
-    def test_kpi_never_replaces_foreign_visual(self):
+    def kpi_never_replaces_foreign(self, planted):
         self.p.set_bridge(open="ok")
         rc, out, st = self.p.deploy(F.base_spec("h1"), 1)
         self.assertApplied(rc, out, st)
         page = self.p.pages()["Übersicht"]
-        self.plant_ck_cards(page, record=False)                  # von Hand in Desktop
+        self.plant_card(page, planted, record=False)             # von Hand in Desktop
         spec = F.base_spec("h2")
         spec["pages"][0]["visuals"].append(
             F.ck_kpi("ck1", "Übersicht", "AC (IBCS)", "_Measures.AC", 1420, 96))
         rc, out, st = self.p.deploy(spec, 2)
         self.assertApplied(rc, out, st)
         self.assertEqual(st["visuals"]["ck1"]["state"], "error", st["visuals"]["ck1"])
-        self.assertEqual(self.p.visual("mk_ck1", page)["visual"]["visualType"], LR.CK_GUID)
+        self.assertEqual(self.p.visual("mk_ck1", page)["visual"]["visualType"], planted)
         self.accept_report_json()
+
+    # Vorgabe ck: eine ibcsKpiCard aus einem Runner bis 0.3.2 wird zu ChartKitchen cards
+    def test_kpi_replaces_own_ibcs_card(self):
+        vj = self.kpi_replaces_own(KPI_GUID, LR.CK_GUID)
+        self.assertEqual(self.obj(vj, "chart")["orientation"], "cards")
+
+    def test_kpi_never_replaces_foreign_ibcs_card(self):
+        self.kpi_never_replaces_foreign(KPI_GUID)
 
     # --- Umlaute über --from-json und batch ---------------------------------- #
     def test_umlauts_arrive_intact(self):
@@ -2309,6 +2334,26 @@ class V2Tests(unittest.TestCase):
         self.assertEqual(self.te_calls("set"), [])
         self.assertTrue(any(t.get("id") == "setFormat:_Measures.Umsatz" for t in st["todos"]))
 
+    # --- Desktop-Lauf 29.11.2026: Modell-Rücknahme lädt Desktop neu ------------- #
+    def test_model_rollback_reloads_desktop_and_marks_unsaved(self):
+        """Schreibfehler nach einer Modell-Op: Bericht und Modell zurück, Desktop mit Modell
+        neu laden und den Reload als eigenen markieren (sonst hält der nächste Deploy die
+        Markierung „ungespeichert“ für Arbeit des Menschen)."""
+        env = self.model_env()
+        env["MK_RUNNER_FAULT"] = "write"
+        self.p.set_bridge(reloadMarksUnsaved=True)
+        self.p.default_args = ["--no-install", "--desktop-cli", "pbir", "--pbir", str(FAKE_PBIR)]
+        rc, out, st = self.p.deploy(self.model_spec("h1"), 1, env=env)
+        self.assertEqual(st["state"], "failed", out[-2000:])
+        self.assertIn("Modelländerungen zurückgenommen", st["message"])
+        self.assertTrue(self.te_calls("set"))                       # setFormat lief
+        reloads = [c for c in self.p.calls() if c[1] in ("reload", "refresh")]
+        self.assertEqual(len(reloads), 1, reloads)
+        self.assertIn("--model", reloads[0])
+        marker = json.loads((self.p.mk / ".state" / "desktop-reload.json")
+                            .read_text(encoding="utf-8"))
+        self.assertEqual(marker["seq"], 1)
+
     # --- Render abwarten ------------------------------------------------------ #
     def test_shots_wait_for_render(self):
         """Fake-Desktop liefert leere Seiten: der Runner wiederholt das Bild bis zur
@@ -2392,6 +2437,46 @@ MODEL_SEED = {
     "DimProduct": {"columns": {"Product": {}, "Category": {}}},
     "DimDate": {"columns": {"Year": {}, "MonthName": {}, "Date": {}}},
 }
+
+
+# --------------------------------------------------------------------------- #
+# kpi über das Custom Visual ibcsKpiCard (Schalter MK_KPI_CARD=ibcs, Weg bis Runner 0.3.2)
+# --------------------------------------------------------------------------- #
+@unittest.skipUnless(PBIR, "pbir nicht installiert")
+class KpiIbcsTests(V2Tests):
+    """Nur die eigenen Tests, nicht die geerbten aus V2Tests (siehe unten)."""
+
+    def setUp(self):
+        super().setUp()
+        self.p.extra_env["MK_KPI_CARD"] = "ibcs"
+
+    def test_ibcs_install_and_kpi(self):
+        self.p.set_bridge(open="ok", openDelay=0.3)
+        rc, out, st = self.p.deploy(self.spec_v2(), 1)
+        self.assertApplied(rc, out, st)
+        self.assertIn("IBCS KPI Card", self.steps(st)["visuals"]["msg"])
+        self.assertTrue({LR.CK_GUID, KPI_GUID} <= self.registered())
+        k1 = self.p.visual("mk_ck1", self.p.pages()["Übersicht"])
+        self.assertEqual(k1["visual"]["visualType"], KPI_GUID)
+        self.assertIn("display", k1["visual"]["objects"])
+        self.assertFalse(any("pbiviz" in t["text"] for t in st["todos"]), st["todos"])
+        self.accept_report_json()
+
+    def test_kpi_replaces_own_ck_cards(self):
+        self.kpi_replaces_own(LR.CK_GUID, KPI_GUID)
+
+    def test_kpi_never_replaces_foreign_visual(self):
+        self.kpi_never_replaces_foreign(LR.CK_GUID)
+
+    def test_prepare_visuals_with_ibcs(self):
+        self.assertEqual(LR.prepare_visuals({"MK_KPI_CARD": "ibcs"}), ("chartkitchen", "kpicard"))
+        self.assertEqual(LR.prepare_visuals({"MK_KPI_CARD": "ck"}), ("chartkitchen",))
+        self.assertEqual(LR.prepare_visuals({}), ("chartkitchen",))
+
+
+for _name in [n for n in dir(V2Tests) if n.startswith("test_")]:
+    if _name not in KpiIbcsTests.__dict__:
+        setattr(KpiIbcsTests, _name, None)       # geerbte Tests nicht doppelt laufen lassen
 
 
 # --------------------------------------------------------------------------- #
@@ -2543,8 +2628,8 @@ class BetaTests(unittest.TestCase):
         self.assertTrue(aw["countdown"])                 # Fall A: nichts Ungespeichertes
         self.assertIn("ChartKitchen", aw["reason"])
         self.assertTrue(st["plan"]["restart"])
-        self.assertTrue({"ChartKitchen byDatenWG", "IBCS KPI Card"}
-                        <= set(st["plan"]["visualsToInstall"]), st["plan"])
+        self.assertIn("ChartKitchen byDatenWG", st["plan"]["visualsToInstall"], st["plan"])
+        self.assertNotIn("IBCS KPI Card", st["plan"]["visualsToInstall"], st["plan"])
         self.assertGreater(st["plan"]["estMs"], 40000)
         self.assertEqual(st["state"], "running")
         self.assertEqual(st["sessionMismatch"]["request"], "mk-kitchen")
@@ -2562,7 +2647,7 @@ class BetaTests(unittest.TestCase):
         verbs = self.verbs()
         self.assertLess(verbs.index("_close"), verbs.index("open"))
         self.assertTrue(st["desktop"]["reopened"])
-        self.assertTrue({LR.CK_GUID, KPI_GUID} <= self.registered())
+        self.assertTrue(KITCHEN_GUIDS <= self.registered())
         self.assertTrue(st["history"][-1]["restart"])
         steps = self.steps(st)
         self.assertTrue(all(isinstance(s["ms"], int) for s in st["steps"]))
@@ -2599,7 +2684,7 @@ class BetaTests(unittest.TestCase):
         self.assertNotIn("_close", self.verbs())
         self.assertIn("ohne Neustart gewählt", self.steps(st)["visuals"]["msg"])
         self.assertTrue(any("Ohne Neustart deployt" in t["text"] for t in st["todos"]))
-        self.assertFalse({LR.CK_GUID, KPI_GUID} & self.registered())
+        self.assertFalse(KITCHEN_GUIDS & self.registered())
         self.assertIn("reload", self.verbs())
 
     # --- Fall B: echte Arbeit in Desktop -------------------------------------- #
@@ -2784,7 +2869,7 @@ class BetaTests(unittest.TestCase):
         rc, out, st = self.p.finish(proc)
         self.assertApplied(rc, out, st)
         self.assertIn("Sitzung vorbereitet", st["message"])
-        self.assertTrue({LR.CK_GUID, KPI_GUID} <= self.registered())
+        self.assertTrue(KITCHEN_GUIDS <= self.registered())
         self.assertEqual(self.report_json()["themeCollection"]["customTheme"]["name"],
                          "MockupKitchen.json")
         self.assertEqual(set(self.p.pages()), pages0)     # keine Seite geschrieben
@@ -3467,6 +3552,22 @@ class FixUnitTests(unittest.TestCase):
         self.assertEqual(LR.container_literal("text", "Umsatz"),
                          {"expr": {"Literal": {"Value": "'Umsatz'"}}})
 
+    def test_ck_version_covers(self):
+        class D:
+            have = []
+
+            def safe_installed(self):
+                return D.have
+        d = D()
+        w = ("Rollen `trend`, `xValue`, `bubbleSize` und Modus `scatter` gibt es erst ab "
+             "ChartKitchen **1.47** — aeltere .pbiviz im Bericht vorher aktualisieren.")
+        self.assertFalse(LR.Deploy.ck_version_covers(d, w))        # nicht installiert
+        D.have = [{"guid": LR.CK_GUID, "version": "1.46.0.0"}]
+        self.assertFalse(LR.Deploy.ck_version_covers(d, w))
+        D.have = [{"guid": LR.CK_GUID, "version": "1.60.0.0"}]
+        self.assertTrue(LR.Deploy.ck_version_covers(d, w))
+        self.assertFalse(LR.Deploy.ck_version_covers(d, "`trend` wirkt nur bei cards"))
+
     def test_native_type_detection(self):
         class R:
             asked = 0
@@ -3746,8 +3847,9 @@ class FixTests(unittest.TestCase):
         self.fields_clean()
 
     def test_b9_own_kpi_card_to_native_card(self):
-        """Wie in der Demo: KPI-Karten (Custom Visual, vom Runner angelegt) im Kitchen auf
-        nativ (card) umgestellt: ersetzen statt „pbir kann den Typ nicht tauschen"."""
+        """Wie in der Demo: KPI-Karten (vom Runner angelegt, ab 0.3.3 ChartKitchen cards)
+        im Kitchen auf nativ (card) umgestellt: ersetzen statt „pbir kann den Typ nicht
+        tauschen"."""
         self.p.set_bridge(open="ok", openDelay=0.3)
         self.p.default_args = self.p.default_args + ["--auto-restart"]
         spec = F.base_spec("h1")
@@ -3757,7 +3859,7 @@ class FixTests(unittest.TestCase):
         self.assertApplied(rc, out, st)
         self.accept_report_json()
         uid = self.p.pages()["Übersicht"]
-        self.assertEqual(self.p.visual("mk_k9", uid)["visual"]["visualType"], KPI_GUID)
+        self.assertEqual(self.p.visual("mk_k9", uid)["visual"]["visualType"], LR.CK_GUID)
         spec2 = F.base_spec("h2")
         spec2["pages"][0]["visuals"].append(
             F.card("k9", "Übersicht", "Umsatz KPI", "_Measures.Umsatz", 1420, 96))
@@ -4210,7 +4312,7 @@ class FixTests(unittest.TestCase):
         rc, out, st = self.p.deploy(spec, 2, "--auto-restart", "--restart-for-theme")
         self.assertApplied(rc, out, st)
         self.accept_report_json()
-        self.assertIn(KPI_GUID, self.registered())       # KPI-Karte installiert
+        self.assertIn(LR.CK_GUID, self.registered())     # KPI-Karte = ChartKitchen cards
         self.assertIsNone(self.report_json().get("themeCollection", {}).get("customTheme"))
         self.assertFalse(st["plan"].get("themeRegister"), st["plan"])
         self.assertNotIn("Theme", st["plan"].get("restartReason") or "")
@@ -4300,6 +4402,7 @@ def main() -> int:
     if not opt.fast:
         suite.addTests(loader.loadTestsFromTestCase(RunnerTests))
         suite.addTests(loader.loadTestsFromTestCase(V2Tests))
+        suite.addTests(loader.loadTestsFromTestCase(KpiIbcsTests))
         suite.addTests(loader.loadTestsFromTestCase(BetaTests))
         suite.addTests(loader.loadTestsFromTestCase(FixTests))
         suite.addTests(loader.loadTestsFromTestCase(MkLiveTests))
