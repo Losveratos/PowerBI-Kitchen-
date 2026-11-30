@@ -27,8 +27,19 @@ Das Pixelraster ist nachgiebiger. Pixelgenauigkeit bleibt das Ziel, Bedienen geh
 - **Teilen, Löschen, Hinzufügen, Vorlagen, neue Seiten** rasten im Rastermodus danach Linien bis 3 px neben dem Raster
   ein (`settlePage`), gleich große Nachbarn bleiben gleich. Shift zieht weiter frei.
 - **Rand im Raster einstellbar** (Design › Abstände, bisher gesperrt): Basisrand bei 1280 px, Vorgabe 18
-  (`S.pixel.margin`, gab es schon im Zustand). Canvas-Breite und -Höhe werden auf ganze Pixel gerundet.
-- Tests: gridcheck 85 (vorher 65): Löschen im Grid, Baum → Grid ohne Pixelversatz, Windrad, Zonenwechsel Handy.
+  (`S.pixel.margin`, gab es schon im Zustand), das Raster rechnet neu. Canvas-Breite und -Höhe werden auf ganze Pixel
+  gerundet.
+- **Chip-Zeile ein- und ausblenden** (Zonen › Gespeicherte Filter, Schalter „Chip-Zeile anzeigen“, Vorgabe an):
+  Die gespeicherten Filter bleiben erhalten (Präsentation, App-Shell), nur die Zeile fällt weg
+  (`S.chrome.chips.on === false`; die Spec hat dann wie ohne Filter keine Zone `chips`).
+- **Raster je Seite und je Kachel:** Seite › Raster „Pixelraster auf dieser Seite“ (`page.pixelFree`) und im
+  Kachel-Panel „Am Pixelraster ausrichten“ (`leaf.pixelFree`), Vorgabe an. Aus heißt: Kanten rasten nicht ein (Ziehen
+  wie mit Shift), werden nicht geprüft und bei Teilen oder Löschen nicht eingerastet; Zonen, Ränder und exakte
+  Zwischenräume bleiben, andere Seiten und Kacheln bleiben im Raster, nichts wird umgestellt. Wieder an rastet nahe
+  Kanten ein; „Pixelgenau machen“ auf einer freien Seite schaltet sie wieder ein. Im Einfach-Modus ausgeblendet
+  (Klasse `px-adv`). Spec und Export unverändert.
+- Tests: gridcheck 88 (vorher 65): Löschen im Grid, Baum → Grid ohne Pixelversatz, Windrad, Zonenwechsel Handy,
+  freie Kachel.
 
 ## Neu in v0.12.0 (30.11.2026, lokal auf `claude/mockup-setup-wizard`)
 

@@ -222,5 +222,17 @@ const overlaps = list => list.some((a, i) => list.some((b, j) => j > i && a.x < 
   eq(GC.toLattice(t0, raw, { content: z2.content, g: z2.g }, z2, { tol: 0 }).layout, GC.toLattice(t0, raw, { content: z2.content, g: z2.g }, z2, { tol: 0 }).layout, 'tol 0 ohne even: wie bisher');
 }
 
+{
+  // Raster je Kachel: eine freie Kachel (opts.free) rastet nicht ein, die anderen schon
+  const tree = std(), cur = byId(rectList(tree, lat));
+  const off = JSON.parse(JSON.stringify(cur)); off.k1.w -= 2; off.k2.x -= 2; off.k2.w += 2;   // Linie k1|k2 2 px neben dem Raster
+  const old = { content: lat.content, g: lat.g };
+  const snapped = byId(rectList(GC.toLattice(tree, off, old, lat, { tol: GC.TOL }).layout, lat));
+  eq(snapped.k2.x, cur.k2.x, 'Raster je Kachel: ohne free rastet die Linie ein');
+  const kept = byId(rectList(GC.toLattice(tree, off, old, lat, { tol: GC.TOL, free: ['k1'] }).layout, lat));
+  eq([kept.k2.x, kept.k1.w], [off.k2.x, off.k1.w], 'Raster je Kachel: Linie an der freien Kachel bleibt stehen');
+  eq(kept.main, cur.main, 'Raster je Kachel: übrige Kacheln unverändert');
+}
+
 console.log((failures ? 'FEHLER ' : 'OK ') + passed + ' bestanden, ' + failures + ' fehlgeschlagen');
 process.exit(failures ? 1 : 0);

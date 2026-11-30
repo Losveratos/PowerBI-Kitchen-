@@ -683,10 +683,15 @@ window.MK_VERSION = '0.12.1';
   // Rastermodus: Seite in Rastereinheiten umschreiben und dabei Linien bis tol px neben dem Raster einrasten, gleich große
   // Nachbarn angleichen (gridcheck.toLattice mit even). tol 0: keine Linie rastet ein, nur gleich große bleiben auf das Pixel gleich.
   // Ohne Raster: nichts. Liefert true, wenn sich das Layout geändert hat.
+  // Raster je Seite und je Kachel (v0.11.1): p.pixelFree bzw. leaf.pixelFree heißt „nicht am Raster ausrichten". Die Seite
+  // behält Zonen, Ränder und exakte Zwischenräume, nur Linien rasten nicht ein (Ziehen wie mit Shift, kein Einrasten beim
+  // Teilen oder Löschen, keine Befunde). Spec und Export bleiben gleich.
+  const pageFree = p => !!(p && p.pixelFree);
+  const freeIdsOf = p => leaves(p.layout).filter(l => l.pixelFree).map(l => l.id);
   function settlePage(p, tol) {
     const GC = window.MK_GRIDCHECK, lat = lattice(); if (!lat || !GC || !GC.toLattice || !p) return false;
     const rects = {}; computeAll(p).leaves.forEach(l => { rects[l.node.id] = l.rect; });
-    const res = GC.toLattice(p.layout, rects, { content: lat.content, g: lat.g }, lat, { tol, even: true });
+    const res = GC.toLattice(p.layout, rects, { content: lat.content, g: lat.g }, lat, { tol: pageFree(p) ? 0 : tol, even: true, free: freeIdsOf(p) });
     if (!res.layout) return false;
     const was = JSON.stringify(p.layout); p.layout = res.layout; computeAll(p);
     return JSON.stringify(p.layout) !== was;
@@ -868,7 +873,8 @@ window.MK_VERSION = '0.12.1';
   // Chip-Zeile (gespeicherte Filter): eigener Streifen unter dem Kopfband. pixelgrid.js bleibt unberührt, die Zeile wird dem
   // Kopfband zugeschlagen und danach wieder abgetrennt (z.chips). Ohne gespeicherte Filter ist alles wie bisher.
   const CHIP_H = 30;                                             // Basis-px bei 1280
-  const chipsOn = () => !!(S.views && S.views.length);
+  // Schalter (v0.11.1): S.chrome.chips.on === false blendet die Zeile aus, die gespeicherten Filter bleiben (Export, Präsentation)
+  const chipsOn = () => !!(S.views && S.views.length) && !(S.chrome.chips && S.chrome.chips.on === false);
   function chromeEff() {
     const f = uiComp(); if (!chipsOn() && f === 1) return S.chrome;
     const c = S.chrome, h = c.header;
@@ -994,7 +1000,8 @@ window.MK_VERSION = '0.12.1';
   // Rasterstand in der Fußleiste der Bühne: „Pixelgenau · Raster 12“ oder Zahl der Kanten neben dem Raster
   function pxStatus(all) {
     const lat = lattice(); if (!lat || !window.MK_GRIDCHECK) return '';
-    const r = window.MK_GRIDCHECK.checkLattice(all.leaves.map(l => Object.assign({ id: l.node.id }, l.rect)), lat);
+    if (pageFree(page())) return ' · ' + t('px.status.pageFree');
+    const r = window.MK_GRIDCHECK.checkLattice(all.leaves.filter(l => !l.node.pixelFree).map(l => Object.assign({ id: l.node.id }, l.rect)), lat);
     const n = r.findings.reduce((a, f) => a + (f.n || (f.sides ? f.sides.length : 1)), 0);
     return ' · ' + (r.ok ? t('px.status.ok', { n: lat.n }) : t('px.status.warn', { g: lat.n, n }));
   }
@@ -1242,6 +1249,7 @@ window.MK_VERSION = '0.12.1';
       gd.kids = node.children;
     }
     const skip = new Set(moving), mags = [];
+    const fr = new Set(freeIdsOf(pg)); gd.free = pageFree(pg) || moving.some(id => fr.has(id));
     placed.forEach(l => { if (skip.has(l.node.id)) return; l.cell[axis].forEach(f => { const u = units(f, ax); mags.push({ u, px: GC.unitPx(ax, u) }); }); });
     const minU = (Math.round(48 * ui()) + lat.g) * ax.s;
     let lo = B[m - 1] + minU, hi = B[m + 1] - minU; if (lo > hi) { lo = B[m]; hi = B[m]; }   // schon unter der Mindestgröße: Linie bleibt stehen
@@ -1250,11 +1258,11 @@ window.MK_VERSION = '0.12.1';
   function latticeDragMove(gd, e) {
     const GC = window.MK_GRIDCHECK, ax = gd.ax, z = lattice();
     const dpx = (gd.axis === 'x' ? e.clientX - gd.x0 : e.clientY - gd.y0) / zoom;
-    const tg = GC.dragTarget(ax, gd.startPx + dpx, { lo: gd.lo, hi: gd.hi, magnets: gd.magnets, radius: gd.radius, free: e.shiftKey });
+    const tg = GC.dragTarget(ax, gd.startPx + dpx, { lo: gd.lo, hi: gd.hi, magnets: gd.magnets, radius: gd.radius, free: e.shiftKey || gd.free });
     const wa = tg.u - gd.B[gd.m - 1], wb = gd.B[gd.m + 1] - tg.u;
     if (gd.arr) { gd.arr[gd.m - 1] = wa; gd.arr[gd.m] = wb; } else { gd.kids[gd.m - 1].size = wa; gd.kids[gd.m].size = wb; }
     const col = ax.P * ax.s / ax.n, ca = wa / col, cb = wb / col;
-    pxHud = { axis: gd.axis, px: tg.px, kind: tg.kind, j: tg.j, n: ax.n, a: Math.round(wa / ax.s) - z.g, b: Math.round(wb / ax.s) - z.g, ca: Number.isInteger(ca) ? ca : null, cb: Number.isInteger(cb) ? cb : null, at: gd.axis === 'x' ? gd.gi.rect.y : gd.gi.rect.x, len: gd.axis === 'x' ? gd.gi.rect.h : gd.gi.rect.w };
+    pxHud = { auto: !!gd.free && !e.shiftKey, axis: gd.axis, px: tg.px, kind: tg.kind, j: tg.j, n: ax.n, a: Math.round(wa / ax.s) - z.g, b: Math.round(wb / ax.s) - z.g, ca: Number.isInteger(ca) ? ca : null, cb: Number.isInteger(cb) ? cb : null, at: gd.axis === 'x' ? gd.gi.rect.y : gd.gi.rect.x, len: gd.axis === 'x' ? gd.gi.rect.h : gd.gi.rect.w };
     commit({ noUndo: true });
   }
   // Rasterüberlagerung (Spalten bzw. Zeilen j/n) und Maßanzeige beim Ziehen; Taste G blendet das Raster dauerhaft ein
@@ -1292,7 +1300,7 @@ window.MK_VERSION = '0.12.1';
     // Druck ohne Bewegung: nichts geändert, nicht neu zeichnen (sonst verliert der folgende click sein Ziel, das „+")
     if (pending) { $$('.gutter.active', pageEl).forEach(x => x.classList.remove('active')); return; }
     mark(); render();
-    if (hud && hud.kind === 'free') toast(t('px.drag.free'));
+    if (hud && hud.kind === 'free' && !hud.auto) toast(t('px.drag.free'));
   });
 
   let dragTile = null;
@@ -1388,7 +1396,8 @@ window.MK_VERSION = '0.12.1';
     const f = sel ? findNode(sel) : null;
     if (!f) { insEl.innerHTML = `<p class="hint">${esc(t('hint.pickTile'))}</p><div class="section"><h3>${esc(t('sec.quickstart'))}</h3><ol class="list-dense hint">${[1, 2, 3, 4, 5, 6].map(i => `<li>${esc(t('quickstart.s' + i))}</li>`).join('')}</ol></div>`; return; }
     const n = f.node, v = n.visual; const rect = (lastRects.leaves.find(l => l.node.id === n.id) || {}).rect || { x: 0, y: 0, w: 0, h: 0 };
-    const dims = `<div class="kv" style="margin-top:8px"><span class="k">${esc(t('canvas.dims.xy'))}</span><span>${rect.x} · ${rect.y}</span><span class="k">${esc(t('canvas.dims.wh'))}</span><span>${rect.w} × ${rect.h} px</span></div>`;
+    const dims = `<div class="kv" style="margin-top:8px"><span class="k">${esc(t('canvas.dims.xy'))}</span><span>${rect.x} · ${rect.y}</span><span class="k">${esc(t('canvas.dims.wh'))}</span><span>${rect.w} × ${rect.h} px</span></div>`
+      + (latticeOn() && !pageFree(page()) ? `<label class="toggle px-adv" style="margin-top:6px" title="${esc(t('px.tile.tip'))}"><input type="checkbox" data-pxtile${n.pixelFree ? '' : ' checked'}> <span>${esc(t('px.tile'))}</span></label>` : '');
     if (!v) { insEl.innerHTML = `<button class="typebtn" id="btnPickType" title="${esc(t('tip.pickType'))}"><div class="pv"></div><div><b>${esc(t('btn.pickType'))}</b><small>${esc(t('hint.pickTypeSub'))}</small></div></button><p class="hint">${esc(t('hint.dragField'))}</p>${dims}<div class="section"><button class="btn sm" data-ins="rm" title="${esc(t('tip.removeTile'))}">${esc(t('btn.removeTile'))}</button></div>`; bindInspector(n); return; }
     const def = CAT.byId[v.kind] || { label: v.kind, roles: [], engines: ['native'] };
     const an = analysisOf(v); const a = v.analysis || {};
@@ -1515,6 +1524,8 @@ window.MK_VERSION = '0.12.1';
   }
   function bindInspector(n) {
     const b = $('#btnPickType'); if (b) b.onclick = openCatalog;
+    // Raster je Kachel: aus = Kanten dieser Kachel rasten nicht ein; wieder an = nahe Kanten rasten ein
+    $$('[data-pxtile]', insEl).forEach(x => x.onchange = () => { if (x.checked) { delete n.pixelFree; settlePage(page(), window.MK_GRIDCHECK.TOL); } else n.pixelFree = true; commit({ keep: true }); toastUndo(t(x.checked ? 'px.tile.on' : 'px.tile.off', { t: tileName(n.id) || t('toast.act.emptyTile') })); });
     $$('[data-ins]', insEl).forEach(x => x.onclick = () => { if (x.dataset.ins === 'rm') removeTileUi(n.id); else { n.visual = null; commit(); } });
     $$('[data-engine]', insEl).forEach(x => x.onclick = () => { if (n.visual.engine === x.dataset.engine) return; n.visual.engine = x.dataset.engine; commit({ keep: true }); toastUndo(t('toast.act.engine', { t: tileName(n.id), e: CAT.engineLabel[x.dataset.engine] })); });
     $$('[data-vk]', insEl).forEach(x => {
@@ -1598,7 +1609,7 @@ window.MK_VERSION = '0.12.1';
   function syncPageInputs() {
     renderA11y();
     const c = S.chrome, d = S.design, p = page();
-    $('#projName').value = S.name; $('#rpName').value = S.name; $('#pageName').value = p.name; $('#pageNotes').value = p.notes || ''; $('#pageQuestion').value = p.question || ''; renderPageList();
+    $('#projName').value = S.name; $('#rpName').value = S.name; $('#pageName').value = p.name; $('#pageNotes').value = p.notes || ''; { const r = $('#pagePxRow'); if (r) { r.hidden = !latticeOn(); $('#pagePx').checked = !pageFree(p); } } $('#pageQuestion').value = p.question || ''; renderPageList();
     const rp = S.report; $('#rpAudience').value = rp.audience; $('#rpPurpose').value = rp.purpose; $('#rpDecision').value = rp.decision; $('#rpVersion').value = rp.version; $('#rpDataDate').value = rp.dataDate; $('#rpParticipants').value = rp.participants; $('#rpLang').value = S.lang || 'de';
     $('#canvasPreset').value = S.canvas.preset; $('#customSize').hidden = S.canvas.preset !== 'custom'; $('#canvasW').value = S.canvas.w; $('#canvasH').value = S.canvas.h;
     $('#uiScaleInfo').textContent = t('hint.uiScaleInfo', { k: ui().toFixed(2) });
@@ -1623,6 +1634,7 @@ window.MK_VERSION = '0.12.1';
   // Eigene Eingabe löscht den Standardtext-Merker (B27): der Text folgt dann keinem Sprachwechsel mehr
   bind('projName', v => { S.name = v; dropDefault(S, 'name'); }, 'input'); bind('rpName', v => { S.name = v; dropDefault(S, 'name'); }, 'input');
   bind('pageName', v => { page().name = v; dropDefault(page(), 'name'); }, 'input');
+  bind('pagePx', v => { const p = page(); if (v) { delete p.pixelFree; settlePage(p, window.MK_GRIDCHECK.TOL); } else p.pixelFree = true; setTimeout(() => toastUndo(t(v ? 'px.page.on' : 'px.page.off')), 0); });
   bind('pageNotes', v => page().notes = v, 'input'); bind('pageQuestion', v => page().question = v, 'input');
   bind('rpAudience', v => S.report.audience = v, 'input'); bind('rpPurpose', v => S.report.purpose = v, 'input'); bind('rpDecision', v => S.report.decision = v, 'input');
   bind('rpVersion', v => S.report.version = v, 'input'); bind('rpDataDate', v => S.report.dataDate = v, 'input'); bind('rpParticipants', v => S.report.participants = v, 'input');
@@ -2023,7 +2035,8 @@ window.MK_VERSION = '0.12.1';
     before.forEach(b => {
       // Umstieg aus der freien Verteilung: Fangradius g/2 (deckt den Bedeutungswechsel der Gewichte ab). Schon im Raster: nur Kanten
       // bis 3 px neben einer Linie (OFF_LATTICE), freie Linien wie 7/37 bleiben stehen.
-      const res = GC.toLattice(b.p.layout, b.rects, { content: b.content, g: oldG }, lat, wasOn ? { tol: GC.TOL } : undefined);
+      const free = freeIdsOf(b.p), o = pageFree(b.p) ? { tol: 0, even: true } : wasOn ? { tol: GC.TOL } : {};
+      const res = GC.toLattice(b.p.layout, b.rects, { content: b.content, g: oldG }, lat, Object.assign(o, { free }));
       if (!res.layout) { out.failed.push(b.p.name); return; }
       b.p.layout = res.layout; out.pages++;
       computeAll(b.p).leaves.forEach(l => {
@@ -2041,6 +2054,8 @@ window.MK_VERSION = '0.12.1';
     return (r.moved ? t('px.exact.done', { m: r.moved, d: r.max }) : t('px.exact.none')) + fail;
   }
   function makePixelExact() {
+    // „Pixelgenau machen" auf einer freien Seite holt sie zurück ins Raster
+    if (latticeOn() && pageFree(page())) { delete page().pixelFree; }
     const was = JSON.stringify(S.pages.map(p => p.layout)) + latticeOn();
     const r = toLatticePages(false); if (!r) return;
     if (JSON.stringify(S.pages.map(p => p.layout)) + latticeOn() === was) { render(); return toast(pxExactMsg(r)); }   // nichts geändert: kein Rückgängig-Schritt
@@ -2057,7 +2072,7 @@ window.MK_VERSION = '0.12.1';
     const lat = lattice();
     if (lat && window.MK_GRIDCHECK) {
       // Rastermodus: Zwischenräume sind immer genau g, die Ränder lösen sich selbst. Es zählen Kanten neben dem Raster und Bündigkeit.
-      const lr = window.MK_GRIDCHECK.checkLattice(computeAll().leaves.map(l => Object.assign({ id: l.node.id }, l.rect)), lat);
+      const lr = pageFree(page()) ? { findings: [{ code: 'PAGE_FREE', level: 'info' }] } : window.MK_GRIDCHECK.checkLattice(computeAll().leaves.filter(l => !l.node.pixelFree).map(l => Object.assign({ id: l.node.id }, l.rect)), lat);
       res.findings = lr.findings.concat(res.findings.filter(f => f.code === 'EDGE_NEAR_X' || f.code === 'EDGE_NEAR_Y'));
     }
     const body = $('#dlgGridBody');

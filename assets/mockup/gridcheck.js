@@ -260,13 +260,21 @@
       var r = rects[l.id];
       edge[l.id] = { x0: raw('x', r.x), x1: raw('x', r.x + r.w + old.g), y0: raw('y', r.y), y1: raw('y', r.y + r.h + old.g) };
     });
+    // opts.free: ids von Kacheln, die nicht am Raster ausgerichtet werden (v0.11.1). Ihre Kanten rasten nicht ein und ziehen
+    // keine anderen Kanten an, sie bleiben auf ihrem Pixel.
+    var freeSet = {}; (o.free || []).forEach(function (id) { freeSet[id] = true; });
     var groups = { x: [], y: [] };
     ['x', 'y'].forEach(function (axis) {
-      var vals = []; leafList.forEach(function (l) { vals.push(edge[l.id][axis + '0'], edge[l.id][axis + '1']); });
-      vals.sort(function (a, b) { return a - b; });
+      // freie Kanten zuerst: je Wert eine eigene Gruppe; eine Linie, die eine freie Kachel berührt, ist frei (auch für den Nachbarn)
+      var fixed = [], same = function (a, b) { return Math.abs(a - b) <= 1e-9; };
+      leafList.forEach(function (l) { [edge[l.id][axis + '0'], edge[l.id][axis + '1']].forEach(function (v) {
+        if (!freeSet[l.id]) { fixed.push(v); return; }
+        if (!groups[axis].some(function (g) { return same(g.min, v); })) groups[axis].push({ min: v, max: v, vals: [v], free: true });
+      }); });
+      fixed = fixed.filter(function (v) { return !groups[axis].some(function (g) { return same(g.min, v); }); }).sort(function (a, b) { return a - b; });
       var cur = null;
-      vals.forEach(function (v) { if (cur && v - cur.max <= tol) { cur.max = v; cur.vals.push(v); } else { cur = { min: v, max: v, vals: [v] }; groups[axis].push(cur); } });
-      groups[axis].forEach(function (g) { var m = sum(g.vals) / g.vals.length; g.snap = snapUnits(AX[axis], Math.min(AX[axis].P, Math.max(0, m)), tol); });
+      fixed.forEach(function (v) { if (cur && v - cur.max <= tol) { cur.max = v; cur.vals.push(v); } else { cur = { min: v, max: v, vals: [v] }; groups[axis].push(cur); } });
+      groups[axis].forEach(function (g) { var m = sum(g.vals) / g.vals.length; g.snap = snapUnits(AX[axis], Math.min(AX[axis].P, Math.max(0, m)), g.free ? 0 : tol); });
     });
     function unitsOf(axis, v) { var gs = groups[axis]; for (var i = 0; i < gs.length; i++) if (v >= gs[i].min - 1e-9 && v <= gs[i].max + 1e-9) return gs[i].snap.u; return snapUnits(AX[axis], v, 0).u; }
     function ext(node) {
