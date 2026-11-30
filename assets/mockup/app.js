@@ -1,6 +1,6 @@
 /* MockupKitchen · App-Kern v0.2: Zustand (mehrere Seiten), Container-Layout, Rendering, Interaktion, Datenmodell (TMDL/Demo) */
 // Einzige Quelle der Tool-Version: Kopfzeile, meta.version der Spec, AGENT-BRIEF und WORKSHOP-DOKU lesen diesen Wert.
-window.MK_VERSION = '0.12.0';
+window.MK_VERSION = '0.12.1';
 (function () {
   'use strict';
   const CAT = window.MK_CATALOG;
@@ -407,23 +407,23 @@ window.MK_VERSION = '0.12.0';
   function syncUndoButtons() { const u = $('#btnUndo'), r = $('#btnRedo'); if (u) u.disabled = !undoStack.length && !undoDropped; if (r) r.disabled = !redoStack.length; }
   let snap = null;
   function commit(opts) {
-    if (!(opts && opts.noUndo)) { if (snap !== null) pushUndo(snap); snap = null; }
+    if (!(opts && opts.noUndo)) { if (snap !== null) pushUndo(snap); snap = null; settleZones(); }
     persist(); if (opts && opts.keep) renderFocusSoon(); else if (opts && opts.soon) renderSoon(); else render();
     if (snap === null) snap = JSON.stringify(S);
   }
-  function mark() { if (snap !== null) pushUndo(snap); snap = JSON.stringify(S); persist(); }
+  function mark() { if (snap !== null) pushUndo(snap); if (settleZones()) renderSoon(); snap = JSON.stringify(S); persist(); }
   // Wiederhergestellte Stände in die aktuelle UI-Sprache bringen (die Sprache ist eine Ansichtseinstellung, kein Bearbeitungsschritt)
   function syncLang() { if (S.lang !== I18N.lang) { relabelDefaults(I18N.lang); S.lang = I18N.lang; } }
   function undo() {
     if (!undoStack.length) return toast(undoDropped === 'new' ? t('toast.undoAfterNew') : undoDropped ? t('toast.undoLimit', { n: UNDO_MAX }) : t('toast.nothingUndo'));
     redoStack.push(JSON.stringify(S)); const lbl = undoLabels.pop() || null; redoLabels.push(lbl);
-    S = migrate(JSON.parse(undoStack.pop())); syncLang(); sel = null; snap = null; persist(); render(); snap = JSON.stringify(S); syncUndoButtons();
+    S = migrate(JSON.parse(undoStack.pop())); syncLang(); syncLatKey(); sel = null; snap = null; persist(); render(); snap = JSON.stringify(S); syncUndoButtons();
     toast(lbl ? t('toast.undoneX', { a: lbl }) : t('toast.undone'));
   }
   function redo() {
     if (!redoStack.length) return toast(t('toast.nothingRedo'));
     undoStack.push(JSON.stringify(S)); const lbl = redoLabels.pop() || null; undoLabels.push(lbl);
-    S = migrate(JSON.parse(redoStack.pop())); syncLang(); sel = null; snap = null; persist(); render(); snap = JSON.stringify(S); syncUndoButtons();
+    S = migrate(JSON.parse(redoStack.pop())); syncLang(); syncLatKey(); sel = null; snap = null; persist(); render(); snap = JSON.stringify(S); syncUndoButtons();
     toast(lbl ? t('toast.redoneX', { a: lbl }) : t('toast.redone'));
   }
   // ---- Standardtexte und Sprachwechsel (B27) -----------------------------------------------------------------
@@ -513,7 +513,7 @@ window.MK_VERSION = '0.12.0';
       if (span > 1) {
         const cells = [];
         for (let k = 0; k < span; k++) { const nd = k === 0 ? cell.node : { id: uid(), type: 'leaf', visual: null }; cells.push(dir === 'row' ? { r: cell.r, c: cell.c + k, rs: cell.rs, cs: 1, node: nd } : { r: cell.r + k, c: cell.c, rs: 1, cs: cell.cs, node: nd }); }
-        f.parent.children.splice(f.idx, 1, ...cells); commit(); return;
+        f.parent.children.splice(f.idx, 1, ...cells); settlePage(page(), window.MK_GRIDCHECK.TOL); commit(); return;
       }
     }
     if (f.parent && f.parent.dir === dir) { const ch = f.parent.children[f.idx]; const half = ch.size / 2; ch.size = half; f.parent.children.splice(f.idx + 1, 0, { size: half, node: fresh }); }
@@ -523,6 +523,7 @@ window.MK_VERSION = '0.12.0';
       if (f.parent) f.parent.children[f.idx].node = split; else page().layout = split;
       if (sel === leaf.id) sel = keep.id;
     }
+    settlePage(page(), window.MK_GRIDCHECK.TOL);
     commit();
   }
   // Zwei Nachbarn im selben Split verbinden: leere Kachel geht im Nachbarn auf, zwei Leaves werden eines (linke/obere Kachel behaelt ihr Visual)
@@ -532,11 +533,22 @@ window.MK_VERSION = '0.12.0';
     if (!ok) return toast(t('toast.mergeNotRect'));
     const has = c => c.node.type !== 'leaf' || !!c.node.visual;
     const lbl = c => c.node.type === 'leaf' && c.node.visual ? (c.node.visual.title || CAT.byId[c.node.visual.kind].label) : t('tab.el');
-    if (has(A) && has(B) && !confirm(t('ask.mergeReplace', { t: lbl(B) }))) return;
+    if (has(A) && has(B) && !confirm(t('ask.mergeReplace', { t: lbl(B) }))) return false;
     const keepNode = (has(A) || !has(B)) ? A.node : B.node;
     const merged = { r: A.r, c: A.c, rs: gi.axis === 'col' ? A.rs : A.rs + B.rs, cs: gi.axis === 'col' ? A.cs + B.cs : A.cs, node: keepNode };
     grid.children.splice(grid.children.indexOf(A), 1, merged); grid.children.splice(grid.children.indexOf(B), 1);
     sel = keepNode.type === 'leaf' ? keepNode.id : sel; commit(); toast(t('toast.merged'));
+    return true;
+  }
+  // Teilungsbaum → Grid im Rastermodus, exakt: erst in Rastereinheiten umschreiben (kein Pixel bewegt sich), dann jede Kachel als
+  // Rechteck mit ganzzahligen Kanten lesen; die Spuren sind die Abstände aller Kanten. Liefert das Grid oder null.
+  function latticeTreeToGrid(pg) {
+    const GC = window.MK_GRIDCHECK, lat = lattice(); if (!lat || !GC || !GC.layoutBoxes) return null;
+    const rects = {}; computeAll(pg).leaves.forEach(l => { rects[l.node.id] = l.rect; });
+    const norm = GC.toLattice(pg.layout, rects, { content: lat.content, g: lat.g }, lat, { tol: 0 }); if (!norm.layout) return null;
+    const ax = GC.axisOf(lat, 'x'), ay = GC.axisOf(lat, 'y');
+    const grid = GC.boxesToGrid(GC.layoutBoxes(norm.layout, 0, ax.P * ax.s, 0, ay.P * ay.s), uid());
+    return grid && grid.type === 'grid' ? grid : null;
   }
   // Baum → echtes Raster, pixelgenau (v0.5.4): alle Kacheln der Seite auf gemeinsame Spuren legen (Spurgewicht = Spurbreite in px).
   // Gibt null zurück, wenn das Raster eine Kachel um mehr als 2 px verschieben würde oder sich Kacheln überdecken.
@@ -561,7 +573,19 @@ window.MK_VERSION = '0.12.0';
     if (gi.grid) return mergeGridGutter(gi);
     // Achsen halten (Tester-Feedback 01.10.2026): im verschachtelten Baum verschiebt Verbinden die Nachbarlinien, und über Gruppen
     // hinweg ging es gar nicht. Deshalb die Seite erst pixelgenau ins Raster überführen und dort die beiden Zellen am „+" verbinden.
-    const pg = page(); const conv = pg.layout.type !== 'grid' ? pageToGrid(pg) : null;
+    const pg = page();
+    // Rastermodus (v0.11.1): Baum exakt in Rastereinheiten ins Grid (gridcheck.layoutBoxes/boxesToGrid), jede Kachel bleibt auf ihren
+    // Pixeln. Bis 0.11.0 lief das über die freie Verteilung mit bis zu 2 px Spiel und scheiterte bei unregelmäßigen Bäumen.
+    // Wird das Verbinden abgebrochen (Rückfrage), bleibt die Seite, wie sie war.
+    const exact = latticeOn() && pg.layout.type !== 'grid' ? latticeTreeToGrid(pg) : null;
+    if (exact) {
+      const old = pg.layout; pg.layout = exact;
+      const cx = gi.rect.x + gi.rect.w / 2, cy = gi.rect.y + gi.rect.h / 2;
+      const hit = PG.layout(exact, lattice()).gutters.find(x => x.dir === gi.dir && cx >= x.rect.x - 1 && cx <= x.rect.x + x.rect.w + 1 && cy >= x.rect.y - 1 && cy <= x.rect.y + x.rect.h + 1);
+      if (hit && mergeGridGutter(hit)) return;
+      pg.layout = old; computeAll(pg); return;
+    }
+    const conv = pg.layout.type !== 'grid' ? pageToGrid(pg) : null;
     if (conv) {
       const cx = gi.rect.x + gi.rect.w / 2, cy = gi.rect.y + gi.rect.h / 2;
       const hit = conv.gutters.find(x => x.grid && x.dir === gi.dir && cx >= x.rect.x - 1 && cx <= x.rect.x + x.rect.w + 1 && cy >= x.rect.y - 1 && cy <= x.rect.y + x.rect.h + 1);
@@ -589,24 +613,33 @@ window.MK_VERSION = '0.12.0';
     if (p.children.length === 1) { const only = p.children[0].node; const pf = findNode(p.id); if (pf.parent) pf.parent.children[pf.idx].node = only; else page().layout = only; }
     sel = keep.node.type === 'leaf' ? keep.node.id : sel; commit(); toast(t('toast.merged'));
   }
-  // „+" am Seitenrand: neue Kachel auf der obersten Ebene einfuegen, alle Kacheln dieser Ebene gleich verteilen (aus 2 gleichen werden 3 gleiche)
+  // „+" am Seitenrand: neue Kachel auf der obersten Ebene einfügen. Sie bekommt einen gleichen Anteil, die übrigen behalten ihr
+  // Verhältnis (aus 2 gleichen werden 3 gleiche, aus 2 : 1 wird 2 : 1 : 1,5). Bis 0.11.0 wurden alle Spuren gleich gesetzt; im Grid
+  // zerfiel damit die Aufteilung, und ein Baum anderer Richtung bekam die neue Kachel als halbe Seite.
+  // Grid und eingewickelter Baum: Anteil 1/(m+1), m = größte Zahl Kacheln nebeneinander auf dieser Achse (vier KPIs: ein Fünftel).
   // Erst an einer Kopie einfügen und nachrechnen: wird dabei eine Kachel schmaler (bzw. niedriger) als die Mindestgröße, bleibt die
   // Seite unverändert und ein Hinweis sagt warum (B49). Mindestgröße wie die Fehlergrenze in a11y.js (100 × 60 px bei 1280 px Breite).
+  function acrossMax(node, dir) {
+    const bx = window.MK_GRIDCHECK.layoutBoxes(node, 0, 1, 0, 1), a0 = dir === 'row' ? 'y0' : 'x0', a1 = dir === 'row' ? 'y1' : 'x1';
+    return Math.max(1, ...bx.map(b => { const mid = (b[a0] + b[a1]) / 2; return bx.filter(o => o[a0] <= mid && o[a1] > mid).length; }));
+  }
   function insertEdge(side) {
     const dir = (side === 'left' || side === 'right') ? 'row' : 'col'; const atStart = side === 'left' || side === 'top';
     const pg = page(); const root = JSON.parse(JSON.stringify(pg.layout)); const fresh = { id: uid(), type: 'leaf', visual: null };
     let next = root;
+    const total = arr => arr.reduce((s, v) => s + v, 0) || 1;
     if (root.type === 'grid') {
       const tracks = dir === 'row' ? root.cols : root.rows; const key = dir === 'row' ? 'c' : 'r'; const at = atStart ? 0 : tracks.length;
       if (atStart) root.children.forEach(c => { c[key] += 1; });
-      tracks.splice(at, 0, 1); tracks.forEach((v, i) => { tracks[i] = 1; });
+      tracks.splice(at, 0, total(tracks) / acrossMax(pg.layout, dir));
+      // eine Kachel über die ganze Kante (wie im Baum), nicht eine je Spur: sonst entstünden Splitter wie 114 px
       const other = dir === 'row' ? root.rows.length : root.cols.length;
-      for (let k = 0; k < other; k++) { const nd = k === 0 ? fresh : { id: uid(), type: 'leaf', visual: null }; root.children.push(dir === 'row' ? { r: k, c: at, rs: 1, cs: 1, node: nd } : { r: at, c: k, rs: 1, cs: 1, node: nd }); }
+      root.children.push(dir === 'row' ? { r: 0, c: at, rs: other, cs: 1, node: fresh } : { r: at, c: 0, rs: 1, cs: other, node: fresh });
     } else if (root.type === 'split' && root.dir === dir) {
-      root.children.splice(atStart ? 0 : root.children.length, 0, { size: 1, node: fresh });
-      root.children.forEach(c => { c.size = 1; });
+      const w = total(root.children.map(c => c.size)) / root.children.length;
+      root.children.splice(atStart ? 0 : root.children.length, 0, { size: w, node: fresh });
     } else {
-      const ch = [{ size: 1, node: root }, { size: 1, node: fresh }]; if (atStart) ch.reverse();
+      const ch = [{ size: acrossMax(root, dir), node: root }, { size: 1, node: fresh }]; if (atStart) ch.reverse();
       next = { id: uid(), type: 'split', dir, children: ch };
     }
     const k = ui(), dim = dir === 'row' ? 'w' : 'h', min = Math.round((dir === 'row' ? 100 : 60) * k * 10) / 10;
@@ -614,22 +647,78 @@ window.MK_VERSION = '0.12.0';
     const out = rectsOf(next, zones().content, { leaves: [], gutters: [] });
     const shrunk = out.leaves.map(l => l.rect[dim]).filter((v, i) => { const b = before[out.leaves[i].node.id]; return v < min && (b == null || v < b); });
     if (shrunk.length) return toast(t(dir === 'row' ? 'toast.edgeTooNarrow' : 'toast.edgeTooLow', { v: Math.min(...shrunk), min: Math.round(min) }));
-    pg.layout = next; sel = fresh.id; commit(); toast(t('toast.inserted'));
+    pg.layout = next; sel = fresh.id; settlePage(pg, window.MK_GRIDCHECK.TOL); commit(); toast(t('toast.inserted'));
   }
+  // Kachel entfernen (v0.11.1): geht in jeder Layoutform. Teilungsbaum: die Geschwister teilen sich den Platz im alten Verhältnis.
+  // Grid (nach Verbinden, „Inhalt neu aufteilen"): die Nachbarn füllen den Platz (gridcheck.removeCell), bis 0.11.0 wurde dort nur
+  // geleert. Im Rastermodus rasten danach Linien bis 3 px neben dem Raster ein, gleich große Kacheln bleiben gleich (settlePage).
+  // Ein Rückgängig-Schritt. Liefert 'removed', 'cleared' (letzte Kachel geleert), 'last' (letzte, schon leer) oder 'stuck'
+  // (Grid-Zelle ohne lückenlose Füllung: nur geleert).
+  function replaceNode(node, next) { const pf = findNode(node.id); if (!pf) return; if (pf.parent) pf.parent.children[pf.idx].node = next; else page().layout = next; }
   function removeLeaf(id) {
-    const f = findNode(id); if (!f) return;
-    if (!f.parent || f.parent.type === 'grid') { f.node.visual = null; commit(); return; }
-    f.parent.children.splice(f.idx, 1);
-    if (f.parent.children.length === 1) { const only = f.parent.children[0].node; const pf = findNode(f.parent.id); if (pf.parent) pf.parent.children[pf.idx].node = only; else page().layout = only; }
+    const f = findNode(id); if (!f) return null;
+    const clearOnly = code => { const had = !!f.node.visual; f.node.visual = null; if (had) commit(); return had || code === 'stuck' ? code : 'last'; };
+    if (!f.parent) return clearOnly('cleared');
+    if (f.parent.type === 'grid') {
+      const res = window.MK_GRIDCHECK && window.MK_GRIDCHECK.removeCell ? window.MK_GRIDCHECK.removeCell(f.parent, f.idx, f.parent.id) : null;
+      if (!res) return clearOnly('stuck');
+      replaceNode(f.parent, res.layout);
+    } else {
+      f.parent.children.splice(f.idx, 1);
+      if (f.parent.children.length === 1) replaceNode(f.parent, f.parent.children[0].node);
+    }
     if (sel === id) sel = null;
-    commit();
+    settlePage(page(), window.MK_GRIDCHECK.TOL);
+    commit(); return 'removed';
+  }
+  // Entfernen aus der Oberfläche (✕ auf der Kachel, Kachel-Panel, Entf-Taste): Ergebnis ehrlich melden
+  function removeTileUi(id) {
+    const nm = tileName(id), r = removeLeaf(id);
+    if (r === 'removed') toastUndo(nm ? t('toast.act.removed', { t: nm }) : t('toast.act.removedEmpty'));
+    else if (r === 'cleared') toastUndo(t('rm.last'));
+    else if (r === 'last') toast(t('rm.lastEmpty'));
+    else if (r === 'stuck') toast(t('rm.stuck'));
+    return r;
+  }
+  // Rastermodus: Seite in Rastereinheiten umschreiben und dabei Linien bis tol px neben dem Raster einrasten, gleich große
+  // Nachbarn angleichen (gridcheck.toLattice mit even). tol 0: keine Linie rastet ein, nur gleich große bleiben auf das Pixel gleich.
+  // Ohne Raster: nichts. Liefert true, wenn sich das Layout geändert hat.
+  function settlePage(p, tol) {
+    const GC = window.MK_GRIDCHECK, lat = lattice(); if (!lat || !GC || !GC.toLattice || !p) return false;
+    const rects = {}; computeAll(p).leaves.forEach(l => { rects[l.node.id] = l.rect; });
+    const res = GC.toLattice(p.layout, rects, { content: lat.content, g: lat.g }, lat, { tol, even: true });
+    if (!res.layout) return false;
+    const was = JSON.stringify(p.layout); p.layout = res.layout; computeAll(p);
+    return JSON.stringify(p.layout) !== was;
+  }
+  // Zonen oder Canvas geändert (Kopfband, Filter, Nav, Fußleiste, Chip-Zeile, Größe): Die Gewichte sind Anteile, die Kacheln nutzen
+  // den frei werdenden Platz von selbst und Rasterlinien bleiben Rasterlinien. Freie Linien runden aber neu, dann wären gleich hohe
+  // Kacheln um 1 px ungleich (Handy 314/313). Deshalb nach jedem Zonenwechsel alle Seiten mit tol 0 nachziehen. Der Schlüssel merkt
+  // sich die letzte Geometrie; Rückgängig, Laden und Öffnen setzen ihn nur (der Stand ist schon nachgezogen).
+  // Ohne Drift: nachgezogen wird immer vom letzten selbst bearbeiteten Stand der Seite aus (zoneBase, nicht gespeichert). Solange
+  // nach einem Zonenwechsel niemand die Seite anfasst, gilt er weiter; Kopfband aus und wieder an landet so auf denselben Pixeln.
+  let latKey = '';
+  const zoneBase = new Map();                                   // Seiten-id → { base, out } (JSON der Layouts)
+  const latKeyNow = () => { const z = latticeOn() ? lattice() : null; return z ? JSON.stringify([z.content, z.pitch, z.g]) : ''; };
+  function syncLatKey() { latKey = latKeyNow(); zoneBase.clear(); }
+  function settleZones() {
+    const k = latKeyNow(), was = latKey; latKey = k;
+    if (!k || !was || k === was) return false;
+    let ch = false;
+    S.pages.forEach(p => {
+      const cur = JSON.stringify(p.layout), e = zoneBase.get(p.id), base = e && e.out === cur ? e.base : cur;
+      p.layout = JSON.parse(base); settlePage(p, 0);
+      const out = JSON.stringify(p.layout); if (out !== cur) ch = true;
+      zoneBase.set(p.id, { base, out });
+    });
+    return ch;
   }
   function rebuildGrid(rows, cols) {
     const olds = visuals().map(l => l.visual);
     const cells = [];
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push({ r, c, rs: 1, cs: 1, node: { id: uid(), type: 'leaf', visual: olds.shift() || null } });
     page().layout = { id: uid(), type: 'grid', cols: Array.from({ length: cols }, () => 1), rows: Array.from({ length: rows }, () => 1), children: cells };
-    sel = null; commit();
+    sel = null; settlePage(page(), window.MK_GRIDCHECK.TOL); commit();
   }
   function applyTemplate(tplId) {
     const tpl = CAT.templates.find(t => t.id === tplId); if (!tpl) return;
@@ -637,7 +726,9 @@ window.MK_VERSION = '0.12.0';
     if (!S.model.tables.length) { S.model = JSON.parse(JSON.stringify(CAT.demoModel)); syncFieldFlags(); openMeasureTable(); toast(t('toast.demoLoadedTpl')); }
     const note = tpl.setup ? applyTplSetup(tpl.setup) : (S.canvas.base && S.canvas.base < 1280 && tpl.form !== 'phone' ? t('tplb.landscapeHint') : '');
     page().layout = markTemplate(ensureIds(tpl.tree())); sel = null;
+    const known = new Set(S.pages.map(p => p.id));
     const more = tpl.setup ? applyTplAfter(tpl.setup) : '';
+    S.pages.forEach(p => { if (p === page() || !known.has(p.id)) settlePage(p, window.MK_GRIDCHECK.TOL); });
     fitZoom(); commit(); toast(t('toast.tplSet', { t: tpl.label }) + [note, more].filter(Boolean).map(x => ' · ' + x).join(''));
   }
   // Vorgaben einer Vorlage vor dem Layout: Canvas (mit Basisbreite), Ziel, Rahmen. Gibt einen Hinweistext für den Toast zurück.
@@ -672,7 +763,7 @@ window.MK_VERSION = '0.12.0';
     const tpl = CAT.templates.find(t => t.id === (tplId || 'empty'));
     const p = { id: uid(), name: name || t('state.pageN', { n: S.pages.length + 1 }), notes: '', layout: markTemplate(ensureIds(tpl.tree())) };
     if (!name) setDefault(p, 'name', 'state.pageN', { n: S.pages.length + 1 });
-    S.pages.push(p); S.cur = p.id; sel = null; commit(); return p;
+    S.pages.push(p); S.cur = p.id; sel = null; settlePage(p, window.MK_GRIDCHECK.TOL); commit(); return p;
   }
   function dupPage() { const src = page(); const p = JSON.parse(JSON.stringify(src)); p.id = uid(); p.name = src.name + t('state.copySuffix'); dropDefault(p, 'name'); delete p.pbir; reId(p.layout); S.pages.splice(S.pages.indexOf(src) + 1, 0, p); S.cur = p.id; sel = null; commit(); }
   // Kopien zeigen nie auf dasselbe PBIR-Objekt wie das Original (live, CONTRACT.md)
@@ -1056,7 +1147,7 @@ window.MK_VERSION = '0.12.0';
     if (rm) { S.chrome.filter.fields.splice(+rm.dataset.rmfilter, 1); commit(); return; }
     if (act && tile) {
       e.stopPropagation(); const id = tile.dataset.leaf; const nm = tileName(id);
-      if (act.dataset.act === 'rm') { removeLeaf(id); toastUndo(nm ? t('toast.act.removed', { t: nm }) : t('toast.act.removedEmpty')); }
+      if (act.dataset.act === 'rm') removeTileUi(id);
       else { splitLeaf(id, act.dataset.act); toastUndo(t(act.dataset.act === 'row' ? 'toast.act.splitRow' : 'toast.act.splitCol', { t: nm || t('toast.act.emptyTile') })); }
       return;
     }
@@ -1424,7 +1515,7 @@ window.MK_VERSION = '0.12.0';
   }
   function bindInspector(n) {
     const b = $('#btnPickType'); if (b) b.onclick = openCatalog;
-    $$('[data-ins]', insEl).forEach(x => x.onclick = () => { if (x.dataset.ins === 'rm') removeLeaf(n.id); else { n.visual = null; commit(); } });
+    $$('[data-ins]', insEl).forEach(x => x.onclick = () => { if (x.dataset.ins === 'rm') removeTileUi(n.id); else { n.visual = null; commit(); } });
     $$('[data-engine]', insEl).forEach(x => x.onclick = () => { if (n.visual.engine === x.dataset.engine) return; n.visual.engine = x.dataset.engine; commit({ keep: true }); toastUndo(t('toast.act.engine', { t: tileName(n.id), e: CAT.engineLabel[x.dataset.engine] })); });
     $$('[data-vk]', insEl).forEach(x => {
       const isSel = x.tagName === 'SELECT';
@@ -1512,7 +1603,7 @@ window.MK_VERSION = '0.12.0';
     $('#canvasPreset').value = S.canvas.preset; $('#customSize').hidden = S.canvas.preset !== 'custom'; $('#canvasW').value = S.canvas.w; $('#canvasH').value = S.canvas.h;
     $('#uiScaleInfo').textContent = t('hint.uiScaleInfo', { k: ui().toFixed(2) });
     $('#spMargin').value = S.spacing.margin; $('#spGutter').value = S.spacing.gutter; $('#spPad').value = S.spacing.pad; $('#defScenario').value = S.defScenario;
-    { const lat = lattice(); $('#spPixel').value = lat ? String(lat.n) : 'off'; $('#spMargin').disabled = !!lat; $('#spExact').textContent = t(lat ? 'px.exact.btn' : 'px.exact.btnOn'); $('#spExact').title = t('px.exact.tip'); const inf = $('#spPixelInfo'); inf.hidden = !lat; if (lat) inf.textContent = t('hint.pixelInfo', { l: lat.margins.l, r: lat.margins.r, t: lat.margins.t, b: lat.margins.b, g: lat.g, px: lat.pitch.x / lat.n, col: lat.pitch.x / lat.n - lat.g, py: lat.pitch.y / lat.n }); }
+    { const lat = lattice(); $('#spPixel').value = lat ? String(lat.n) : 'off'; $('#spMargin').value = lat ? (S.pixel.margin == null ? 18 : S.pixel.margin) : S.spacing.margin; $('#spMargin').title = lat ? t('px.marginTip') : ''; $('#spExact').textContent = t(lat ? 'px.exact.btn' : 'px.exact.btnOn'); $('#spExact').title = t('px.exact.tip'); const inf = $('#spPixelInfo'); inf.hidden = !lat; if (lat) inf.textContent = t('hint.pixelInfo', { l: lat.margins.l, r: lat.margins.r, t: lat.margins.t, b: lat.margins.b, g: lat.g, px: lat.pitch.x / lat.n, col: lat.pitch.x / lat.n - lat.g, py: lat.pitch.y / lat.n }); }
     $('#hdOn').checked = c.header.on; $('#hdH').value = c.header.h; $('#hdLogoPos').value = c.header.logoPos || 'left'; $('#hdTitle').value = c.header.title; $('#hdSub').value = c.header.sub; $('#hdNavPos').value = navPosOf(c); $('#hdNavAuto').checked = !!c.header.navAuto; $('#hdNav').value = (c.header.nav || []).join(', '); $('#hdNav').disabled = !!c.header.navAuto;
     $('#nvOn').checked = c.nav.on; $('#nvW').value = c.nav.w;
     $('#ftOn').checked = c.filter.on; $('#ftSide').value = c.filter.side; const fh0 = c.filter.heading || {}; $('#ftHeadShow').value = fh0.show || 'auto'; $('#ftHeadText').value = fh0.text || ''; $('#ftText').value = c.filter.text || ''; const ty0 = typo(); $('#tyScale').value = String(ty0.scale); $('#tyTitle').value = ty0.title; $('#tySub').value = ty0.sub; $('#tyChart').value = ty0.chart; $('#ftW').value = c.filter.side === 'top' ? (c.filter.topH || 56) : c.filter.w; $('#ftWHint').textContent = c.filter.side === 'top' ? t('hint.height') : t('hint.width'); $('#ftW').disabled = c.filter.side === 'burger';
@@ -1551,14 +1642,16 @@ window.MK_VERSION = '0.12.0';
   $('#ftFieldList').addEventListener('change', e => { if (e.target.closest('[data-ftdef]')) mark(); const ts = e.target.closest('[data-fttype]'); if (ts) { S.chrome.filter.fields[+ts.dataset.fttype].type = ts.value; commit(); } });
   $('#btnPageDup').onclick = dupPage; $('#btnPageDel').onclick = delPage;
   bind('canvasPreset', v => { S.canvas.preset = v; if (v !== 'custom') { const m = /^(\d+)x(\d+)(?:@(\d+))?$/.exec(v); if (m) { S.canvas.w = +m[1]; S.canvas.h = +m[2]; if (m[3]) S.canvas.base = +m[3]; else delete S.canvas.base; } fitZoom(); } });
-  bind('canvasW', v => { S.canvas.w = clamp(+v || 1280, 320, 4000); fitZoom(); }); bind('canvasH', v => { S.canvas.h = clamp(+v || 720, 200, 4000); fitZoom(); });
+  // Canvas in ganzen Pixeln (Konzept Stufe 0): 1280,5 ließe sonst jede Rasterlinie auf halbe Pixel fallen
+  bind('canvasW', v => { S.canvas.w = clamp(Math.round(+v) || 1280, 320, 4000); fitZoom(); }); bind('canvasH', v => { S.canvas.h = clamp(Math.round(+v) || 720, 200, 4000); fitZoom(); });
   // Einschalten = „Pixelgenau machen" für alle Seiten (ein Rückgängig-Schritt), sonst deuteten die Gewichte um (bis zu 6 px Versatz)
   bind('spPixel', v => {
     if (v === 'off') { delete S.pixel; pxGridShow = false; return; }
-    if (latticeOn()) { S.pixel = { mode: 'lattice', n: +v }; return; }
+    if (latticeOn()) { S.pixel = Object.assign({}, S.pixel, { mode: 'lattice', n: +v }); return; }
     const r = toLatticePages(true); if (r) setTimeout(() => toastUndo(pxExactMsg(r)), 0); else S.pixel = { mode: 'lattice', n: +v };
   });
-  bind('spMargin', v => S.spacing.margin = clamp(+v, 0, 64), 'input'); bind('spGutter', v => S.spacing.gutter = clamp(+v, 0, 48), 'input'); bind('spPad', v => S.spacing.pad = clamp(+v, 0, 32), 'input');
+  // Rastermodus (v0.11.1): der Rand ist der Basisrand des Rasters (S.pixel.margin, Vorgabe 18 bei 1280 px), bis 0.11.0 gesperrt
+  bind('spMargin', v => { if (latticeOn()) S.pixel = Object.assign({}, S.pixel, { margin: clamp(+v, 0, 64) }); else S.spacing.margin = clamp(+v, 0, 64); }, 'input'); bind('spGutter', v => S.spacing.gutter = clamp(+v, 0, 48), 'input'); bind('spPad', v => S.spacing.pad = clamp(+v, 0, 32), 'input');
   bind('defScenario', v => S.defScenario = v);
   bind('hdOn', v => S.chrome.header.on = v); bind('hdH', v => S.chrome.header.h = clamp(+v, 32, 120), 'input'); bind('hdLogoPos', v => S.chrome.header.logoPos = v);
   bind('ftHeadShow', v => { S.chrome.filter.heading = Object.assign({}, S.chrome.filter.heading, { show: v }); }); bind('ftHeadText', v => { S.chrome.filter.heading = Object.assign({}, S.chrome.filter.heading, { text: v }); }, 'input'); bind('ftText', v => S.chrome.filter.text = v, 'input');
@@ -2101,7 +2194,7 @@ window.MK_VERSION = '0.12.0';
     else if (e.key.toLowerCase() === 'g' && !e.ctrlKey && !e.metaKey && !e.altKey && latticeOn()) { pxGridShow = !pxGridShow; render(); toast(t(pxGridShow ? 'px.grid.on' : 'px.grid.off')); }
     else if (e.key.toLowerCase() === 'n' && sel && !e.ctrlKey && !e.metaKey && !e.altKey) { const hit = findNode(sel); if (hit && hit.node.visual) openTileDialog(sel); }
     else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); redo(); }
-    else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { const n = findNode(sel).node; if (n.visual) { n.visual = null; commit(); toast(t('toast.tileCleared')); } else removeLeaf(sel); }
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { const n = findNode(sel).node; if (n.visual) { n.visual = null; commit(); toast(t('toast.tileCleared')); } else removeTileUi(sel); }
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); $('#btnSave').click(); }
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') { e.preventDefault(); $('#btnExport').click(); }
@@ -2131,7 +2224,7 @@ window.MK_VERSION = '0.12.0';
 
   // Öffentliche API für export.js
   window.MK = {
-    get state() { return S; }, set state(v) { S = migrate(v); try { syncFieldFlags(); } catch (e) { /* Prüfung darf das Öffnen nie verhindern */ } sel = null; commit(); },
+    get state() { return S; }, set state(v) { S = migrate(v); try { syncFieldFlags(); } catch (e) { /* Prüfung darf das Öffnen nie verhindern */ } sel = null; syncLatKey(); commit(); },
     page, visuals, leaves, zones, computeAll, lattice, ui, ckSketchOpt, toast, findNode, insertEdge, mergeGutter, fmtOf, FORMAT_WISH, rebuildGrid, splitLeaf, removeLeaf, gridCheck, samplesOf, samplesOpt, catalog: CAT, persist, pageBg: PAGE_BG, pageBgOf, isDark, analysisOf, navPosOf, navNames, roleOf, PAGE_ROLES, typo, tileScale, a11yFindings, primaryMeasure, fieldInfo, seedOf, anti: ANTI,
     fieldStatus, refMismatch, sketchScenario, basisOfName, syncFieldFlags,
     effScen, sketchOpts, sketchInfo, tileGeom, placeholderChips, hasChips: hasChipsOf,
@@ -2150,9 +2243,9 @@ window.MK_VERSION = '0.12.0';
     // Der Verlauf beginnt neu; commit() legt danach den Stand vor „Neu" als einen Schritt ab, Strg+Z holt ihn also zurück.
     // Das geladene Modell gehört zum Arbeitsplatz, nicht zum Bericht: „Neu" behält es (Review 09.10., R5: TMDL-Import war sonst still weg)
     // build(S): Start-Assistent (0.12.0) richtet den frischen Stand vor dem commit ein, so bleibt es ein Rückgängig-Schritt
-    reset(build) { const keep = S ? { model: S.model, demoId: S.demoId } : null; S = defaultState(); if (keep && keep.model) { S.model = keep.model; if (keep.demoId) S.demoId = keep.demoId; } S.pages.forEach(p => markTemplate(ensureIds(p.layout))); if (typeof build === 'function') build(S); syncFieldFlags(); sel = null; undoDropped = undoStack.length ? 'new' : undoDropped; undoStack = []; undoLabels = []; redoStack = []; redoLabels = []; commit(); syncUndoButtons(); },
+    reset(build) { const keep = S ? { model: S.model, demoId: S.demoId } : null; S = defaultState(); if (keep && keep.model) { S.model = keep.model; if (keep.demoId) S.demoId = keep.demoId; } S.pages.forEach(p => markTemplate(ensureIds(p.layout))); if (typeof build === 'function') build(S); syncFieldFlags(); sel = null; syncLatKey(); undoDropped = undoStack.length ? 'new' : undoDropped; undoStack = []; undoLabels = []; redoStack = []; redoLabels = []; commit(); syncUndoButtons(); },
   };
 
   { const vEl = $('#mkVersion'); if (vEl) vEl.textContent = window.MK_VERSION; }
-  load(); I18N.apply(document); snap = JSON.stringify(S); fitZoom(); render(); syncUndoButtons();
+  load(); syncLatKey(); I18N.apply(document); snap = JSON.stringify(S); fitZoom(); render(); syncUndoButtons();
 })();
