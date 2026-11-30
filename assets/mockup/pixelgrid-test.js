@@ -149,5 +149,26 @@ function legacyZones(S) {  // Referenz: app.js 0.6.2, Zeilen 700-714, unverände
   eq(diff, 0, 'Zonen ohne Rastermodus byte-gleich (' + n + ' Fälle)');
 }
 
+// ---- Basisbreite (opts.base): Handy-Format 1080 × 1920 auf 400 logische Pixel, Faktor 2,7 ------------------------
+{
+  const PHONE = { nav: { on: false, w: 64 }, header: { on: true, h: 56 }, footer: { on: true, h: 56 }, filter: { on: true, side: 'burger', w: 200 } };
+  const z = PG.zones({ w: 1080, h: 1920 }, PHONE, { base: 400 });
+  eq([z.k, z.g, z.header.h, z.footer.h], [2.7, 32, 151, 151], 'Handy: k 2,7, Zwischenraum 32, Kopf und Tab-Leiste 151');
+  eq([z.margins, z.pitch.x / 12, z.exact], [{ l: 52, r: 52, t: 51, b: 51 }, 84, true], 'Handy: Rand 52/51, Schritt 84, exakt');
+  eq(PG.place(z, 0, 6, 0, 12).slice(0, 3), [52, 202, 472], 'Handy: halbe Breite 472 px');
+  // gleich wie der Ausgleich in MockupKitchen (uiComp: Basismaße × 2,7 / (1080/1280), k aus 1280)
+  const f = 2.7 / (1080 / 1280);
+  const comp = PG.zones({ w: 1080, h: 1920 }, Object.assign({}, PHONE, { header: { on: true, h: 56 * f }, footer: { on: true, h: 56 * f }, filter: Object.assign({}, PHONE.filter, { w: 200 * f }) }), { margin: 18 * f, gutter: 12 * f });
+  eq([z.header, z.footer, z.margins, z.pitch, z.content], [comp.header, comp.footer, comp.margins, comp.pitch, comp.content], 'Handy: gleich wie MockupKitchen uiComp()');
+  // base 1280 und ohne base: unverändert
+  let same = 0, n = 0;
+  [[1280, 720], [1920, 1080], [1080, 1920], [1366, 768]].forEach(([w, h]) => [true, false].forEach(fl => {
+    n++; if (JSON.stringify(PG.zones({ w, h }, CHROME(fl))) === JSON.stringify(PG.zones({ w, h }, CHROME(fl), { base: 1280 }))) same++;
+  }));
+  eq(same, n, 'base 1280 gleich ohne base (' + n + ' Fälle)');
+  eq([PG.kOf(1920), PG.kOf(1080, 400), PG.kOf(1920, 0), PG.BASE], [1.5, 2.7, 1.5, 1280], 'kOf mit Basisbreite');
+  eq(PG.zones({ w: 1080, h: 1920 }, PHONE, { legacy: true, margin: 18, base: 400 }).content, { x: 49, y: 200, w: 982, h: 1520 }, 'Handy ohne Raster: Rand R(18 × 2,7)');
+}
+
 console.log((failures ? 'FEHLER ' : 'OK ') + passed + ' bestanden, ' + failures + ' fehlgeschlagen');
 process.exit(failures ? 1 : 0);
