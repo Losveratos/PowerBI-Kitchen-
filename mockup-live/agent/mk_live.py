@@ -611,7 +611,7 @@ def check_report(rep: Report, p) -> None:
     except Exception:                            # noqa: BLE001
         have = {}
     missing, old, ok = [], [], []
-    for name in LR.PREPARE_VISUALS:
+    for name in LR.prepare_visuals():
         c = cat.get(name)
         if not c:
             continue

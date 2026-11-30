@@ -82,8 +82,9 @@ def gantt(vid, page, title, task, start, x, y, w=700, h=300, **kw) -> dict:
 
 
 def ck_kpi(vid, page, title, measure, x, y, w=320, h=180, **kw) -> dict:
-    """KPI-Kachel (engine ck). Ab Konverter 0.5.5 macht mockup_spec.upgrade() daraus das
-    Custom Visual ibcsKpiCard (engine custom, engineSource ck)."""
+    """KPI-Kachel (engine ck). Vorgabe (MK_KPI_CARD=ck, Runner ab 0.3.3): ChartKitchen
+    `cards`. Mit MK_KPI_CARD=ibcs macht mockup_spec.upgrade() daraus das Custom Visual
+    ibcsKpiCard (engine custom, engineSource ck)."""
     v = _visual(vid, page, "kpi", "card", title, x, y, w, h,
                 {"Values": [bucket(measure)]}, {"indicator": [fref(measure)]}, **kw)
     v.update({"engine": "ck", "chartKitchenType": "kpi", "chartKitchenMode": "cards"})
@@ -92,8 +93,7 @@ def ck_kpi(vid, page, title, measure, x, y, w=320, h=180, **kw) -> dict:
 
 def ck_columns(vid, page, title, cat, measure, x, y, w=320, h=180, **kw) -> dict:
     """ChartKitchen-Säulen (engine ck) ohne Referenz: category + ac. Natives Ersatzvisual
-    clusteredColumnChart. (Bis Konverter 0.5.4 stand hier ck_kpi; kpi ist seit 0.5.5 das
-    Custom Visual ibcsKpiCard, siehe ck_kpi.)"""
+    clusteredColumnChart. (Bis Konverter 0.5.4 stand hier ck_kpi, siehe dort.)"""
     v = _visual(vid, page, "columns", "clusteredColumnChart", title, x, y, w, h,
                 {"Category": [bucket(cat)], "Y": [bucket(measure)]},
                 {"category": [fref(cat)], "ac": [fref(measure)]}, **kw)

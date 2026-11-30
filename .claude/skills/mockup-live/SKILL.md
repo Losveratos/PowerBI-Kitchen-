@@ -127,6 +127,8 @@ Regeln:
 | „Visualtyp geändert … nicht vom Live-Helfer" (To-do) | Kachel im Kitchen auf einen anderen Typ gestellt, Visual stammt nicht vom Helfer | Nutzer stellt in Desktop um oder löscht es, dann Deploy. Eigene Visuals ersetzt der Helfer selbst |
 | „Desktop hat seit dem Start von Deploy n ungespeicherte Änderungen" (`bridge`, `blocked`) | jemand hat während des Deploys in Desktop gearbeitet; Bericht und `.state` sind zurückgesetzt | Nutzer speichert oder verwirft in Desktop, dann Deploy |
 | neues Visual „nicht angelegt, auch nicht im zweiten Versuch" | Teil-Ablehnung beim Anlegen | `mk-live diag`, Rohausgabe steht in `mockup/.state/runner.log` |
+| KPI-Kachel in Desktop ohne Verlaufslinie (Wert und Δ da) | ab Runner 0.3.3 ist `kpi` ChartKitchen `cards` mit Rolle `trend`; die Kachel ist zu niedrig (360 × 200 px bei Schrift 150 % reicht nicht, 360 × 300 px schon) oder kein Zeitfeld gebunden | Nutzer zieht die Kachel im Kitchen höher bzw. bindet „Zeit (Sparkline)". Das frühere Visual `ibcsKpiCard` nur auf Wunsch: Helfer mit `MK_KPI_CARD=ibcs` neu starten |
+| Rückfrage „ungespeicherte Änderungen, die nicht vom Live-Helfer stammen" direkt nach einem `failed` mit „Modelländerungen zurückgenommen" | Helfer älter als 0.3.3: Desktop hat die kurzzeitige `te`-Änderung bemerkt (Banner „Dateien wurden extern geändert") | Nutzer fragen, ob er in Desktop etwas geändert hat; wenn nicht, ist **Verwerfen und neu laden** (`discard`) gefahrlos. Ab 0.3.3 lädt der Helfer nach der Rücknahme selbst neu |
 
 Stirbt der Helfer (Herzschlag alt, `runner.state` bleibt `running` oder `awaiting`): `mk-live start "$P"` erneut. Ein unterbrochener Deploy endet dabei als `failed` (er wird nicht fortgesetzt); der Nutzer deployt im Kitchen erneut.
 
