@@ -1,6 +1,6 @@
 /* MockupKitchen · App-Kern v0.2: Zustand (mehrere Seiten), Container-Layout, Rendering, Interaktion, Datenmodell (TMDL/Demo) */
 // Einzige Quelle der Tool-Version: Kopfzeile, meta.version der Spec, AGENT-BRIEF und WORKSHOP-DOKU lesen diesen Wert.
-window.MK_VERSION = '0.11.0';
+window.MK_VERSION = '0.12.0';
 (function () {
   'use strict';
   const CAT = window.MK_CATALOG;
@@ -1761,7 +1761,9 @@ window.MK_VERSION = '0.11.0';
       let name = metaNames.find(Boolean) || stripSm(opts && opts.source) || modelNameFromPath(files);
       if (!name) { const ans = prompt(t('ask.modelName'), modelFolderGuess(tmdl)); if (ans && stripSm(ans)) name = stripSm(ans); }   // Abbrechen: bisheriges Label
       const rel = relPath(tmdl[0]); const src = name || (rel.includes('/') ? rel.split('/')[0] : t('model.tmdlSrc', { n: tmdl.length }));
-      S.model = { tables: good, source: src, loadedAt: new Date().toISOString(), parser: 2 };   // parser 2 = mit DAX-Formeln (v0.5.3)
+      const mdl = { tables: good, source: src, loadedAt: new Date().toISOString(), parser: 2 };   // parser 2 = mit DAX-Formeln (v0.5.3)
+      if (opts && opts.parse) return mdl;   // Start-Assistent (0.12.0): nur lesen, das Modell setzt erst „Anlegen“
+      S.model = mdl;
       const miss = syncFieldFlags(); openMeasureTable(); commit();
       toast(t('toast.tmdlOk', { tables: good.length, measures: good.reduce((a, tb) => a + tb.measures.length, 0), columns: good.reduce((a, tb) => a + tb.columns.length, 0) }) + (miss ? ' · ' + t('toast.fieldsMissing', { n: miss }) : ''));
       return true;
@@ -2141,11 +2143,14 @@ window.MK_VERSION = '0.11.0';
     ingestTmdlFiles, setPages, setKind,
     // Template-Modus der Visuals (templates-visuals.js, ab 0.11.0): Kachel-Visual aus Vorlagenangaben bauen (roleRefs gegen das Modell)
     normVisual,
+    // Start-Assistent (ab 0.12.0): Seitenbaum wie eine Vorlage anlegen (IDs, Felder gegen das Modell, Standardtexte markiert)
+    layoutOf: tree => markTemplate(ensureIds(tree)),
     markClean() { cleanPrint = fingerprint(S); }, isUnchanged() { return (cleanPrint !== null && cleanPrint === fingerprint(S)) || isPristine(); },
     // ensureIds wie in load(): erst mit gesetztem S werden die Vorlagenfelder gebunden (sonst fehlt visual.roles)
     // Der Verlauf beginnt neu; commit() legt danach den Stand vor „Neu" als einen Schritt ab, Strg+Z holt ihn also zurück.
     // Das geladene Modell gehört zum Arbeitsplatz, nicht zum Bericht: „Neu" behält es (Review 09.10., R5: TMDL-Import war sonst still weg)
-    reset() { const keep = S ? { model: S.model, demoId: S.demoId } : null; S = defaultState(); if (keep && keep.model) { S.model = keep.model; if (keep.demoId) S.demoId = keep.demoId; } S.pages.forEach(p => markTemplate(ensureIds(p.layout))); syncFieldFlags(); sel = null; undoDropped = undoStack.length ? 'new' : undoDropped; undoStack = []; undoLabels = []; redoStack = []; redoLabels = []; commit(); syncUndoButtons(); },
+    // build(S): Start-Assistent (0.12.0) richtet den frischen Stand vor dem commit ein, so bleibt es ein Rückgängig-Schritt
+    reset(build) { const keep = S ? { model: S.model, demoId: S.demoId } : null; S = defaultState(); if (keep && keep.model) { S.model = keep.model; if (keep.demoId) S.demoId = keep.demoId; } S.pages.forEach(p => markTemplate(ensureIds(p.layout))); if (typeof build === 'function') build(S); syncFieldFlags(); sel = null; undoDropped = undoStack.length ? 'new' : undoDropped; undoStack = []; undoLabels = []; redoStack = []; redoLabels = []; commit(); syncUndoButtons(); },
   };
 
   { const vEl = $('#mkVersion'); if (vEl) vEl.textContent = window.MK_VERSION; }
