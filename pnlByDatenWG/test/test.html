@@ -147,6 +147,19 @@
 <div class="case"><h4>q24 · 1.10 Review · 11A-Rezept in 600 × 742 · q25 in 640 × 360 · q26 in 800 × 742: Mindestschrift nur, wo sie passt (keine gekürzten Jahre, keine überdeckten Zahlen)</h4><div class="stage" id="q24" style="width:600px;height:742px"></div><div class="stage" id="q25" style="width:640px;height:360px"></div><div class="stage" id="q26" style="width:800px;height:742px"></div></div>
 <div class="case"><h4>q27 · 1.10 Review · P&amp;L-Demo, ganzer Baum mit Mini-Brücken und treeFill in 1 566 × 742 (Baum breiter als die Kachel): Zahlen in der Karte</h4><div class="stage" id="q27" style="width:1566px;height:742px"></div></div>
 <div class="case"><h4>q28 · 1.10 Review · T02A mit Rolle Berichtsmonat Jun und Rolle scaleVarMax 5000: Kopf Jun, Δ-Skala fest</h4><div class="stage" id="q28" style="width:1320px;height:800px"></div></div>
+<div class="case"><h4>r1 · 1.11 · T03A mit „davon“-Zeilen (of which recurring unter Sales revenue, of which social security unter Personnel expenses): klein, grau, nicht summiert, keine Kaskade</h4><div class="stage" id="r1" style="width:1320px;height:760px"></div></div>
+<div class="case"><h4>r2 · 1.11 · dieselben Daten in der klassischen Tabelle (davon-Zeilen per Liste columns.thereofList und per Token)</h4><div class="stage" id="r2" style="width:1320px;height:700px"></div></div>
+<div class="case"><h4>r3 · 1.11 · T02A Regionen mit Top 2 je Region und Rest</h4><div class="stage" id="r3" style="width:1320px;height:620px"></div></div>
+<div class="case"><h4>r4 · 1.11 · klassische Tabelle Regionen, Top 3 mit eigenem Namen „Rest ({0})“</h4><div class="stage" id="r4" style="width:1320px;height:620px"></div></div>
+<div class="case"><h4>r5 · 1.11 · T04B im Preset Schwarzweiß-Druck, Amortization neutral: ungünstige Stufen kreuzschraffiert, neutrale Stufe mittelgrau</h4><div class="stage" id="r5" style="width:1320px;height:700px"></div></div>
+<div class="case"><h4>r6 · 1.11 · klassische Tabelle Pharma-Demo, Schwarzweiß-Druck, eine neutrale Zeile per Token: Balken kreuzschraffiert, Pin-Köpfe als Ring, Legende</h4><div class="stage" id="r6" style="width:1320px;height:620px"></div></div>
+<div class="case"><h4>r7 · 1.11 · T03A mit Spalten-Kategorie (columns.megaCategory): North, South, dann Gesamt</h4><div class="stage" id="r7" style="width:1500px;height:760px"></div></div>
+<div class="case"><h4>r8 · 1.11 · Kommentarmodus im Bearbeitungsmodus: Hinweiszeile, gespeicherter Kommentar mit ✎ in der Fußnote neben dem Kommentarfeld</h4><div class="stage" id="r8" style="width:1320px;height:700px"></div></div>
+<div class="case"><h4>r9 · 1.11 · Quellenzeile, Datenstand, Bereinigung (*) und Platzhalter {month} {year} {ytd} im Titel</h4><div class="stage" id="r9" style="width:1320px;height:620px"></div></div>
+<div class="case"><h4>r10 · 1.11 · r1 und r5 im hohen Kontrast: neutral in Vordergrundfarbe, kein Muster für neutrale Δ, davon-Zeilen lesbar</h4><div class="stage" id="r10" style="width:1320px;height:760px"></div><div class="stage" id="r10b" style="width:1320px;height:700px"></div></div>
+<div class="case"><h4>r11 · 1.11 Review · Wasserfall mit ⚡ ausblenden: die davon-Zeile X geht nicht in „other (n)“</h4><div class="stage" id="r11" style="width:1100px;height:420px"></div></div>
+<div class="case"><h4>r12 · 1.11 Review · Wasserfall mit davon-Zeile auf oberster Ebene (Export): keine Stufe, COGS ab 100</h4><div class="stage" id="r12" style="width:1100px;height:380px"></div></div>
+<div class="case"><h4>r13 · 1.11 Review · klassische Tabelle mit Spalten-Kategorie und Top 1: die Restzeile füllt North und South</h4><div class="stage" id="r13" style="width:1500px;height:700px"></div></div>
 <script src="locales.js"></script>
 <script src="visual.bundle.js"></script>
 <script src="demo-data.js"></script>
@@ -985,6 +998,68 @@ runDv("q28", withRole(rmDv(MEGA_DEMO.regionsRm(), { titleBlock: { ...MT, periodL
   columns: { template: "T02A" } }, "Jun"), "scaleVarMax", 5000));
 run("q21", { titleBlock: { measureLine: "Income statement (P&L) in mEUR" }, numbers: { fixedMax: "4000" },
   state: { uiState: JSON.stringify({ view: "waterfall" }) } });
+
+// ---- 1.11 (Welle 5): davon rows, Top N with rest, neutral variances, black-and-white print,
+// column category in the mega table, comments entered in the report, source line, placeholders
+const W5_THEREOF = () => [...MEGA_DEMO.statement("T03"),
+  { levels: ["Sales revenue", "of which recurring"], account: "rec", sort: 2.5, rowType: "Account davon", formulaDef: null, sign: 1,
+    displayInvert: false, varianceInvert: false, month: null, comment: null, values: { ac: 610.2, py: 520.4, pl: 560, fc: 612 } },
+  { levels: ["Operating expenses", "Personnel expenses", "Social security"], account: "soc", sort: 8.5, rowType: "account", formulaDef: null, sign: -1,
+    displayInvert: true, varianceInvert: false, month: null, comment: null, values: { ac: 17.5, py: 15.2, pl: 16, fc: 16.7 } },
+];
+const W5T = { titleBlock: { ...MT, measureLine: "Income statement in mEUR" }, toolbar: { show: false }, hierarchy: { defaultLevel: 0 } };
+runRows("r1", W5_THEREOF(), { ...W5T, columns: { template: "T03A", thereofList: "Social security" } });
+runRows("r2", W5_THEREOF(), { ...W5T, columns: { thereofList: "Social security" } });
+runRows("r3", MEGA_DEMO.regions(), { titleBlock: { ...MT, periodLine: "November 2026" }, ...REG, columns: { template: "T02A", topN: 2 } });
+runRows("r4", MEGA_DEMO.regions(), { titleBlock: { ...MT, periodLine: "November 2026" }, ...REG, columns: { topN: 3, topNLabel: "Rest ({0})" } });
+runRows("r5", MEGA_DEMO.statement("T04"), { ...W5T, columns: { template: "T04B" }, style: { variancePreset: "bw", neutralList: "Amortization" } });
+run("r6", { titleBlock: { measureLine: "Income statement (P&L) in mEUR" }, hierarchy: { defaultLevel: 2 },
+  style: { variancePreset: "bw", neutralList: PNL_DEMO.levelRows.find(r => r.rowType === "account").levels[1] } });
+(function () {
+  const el = document.getElementById("r7");
+  const v = new Visual({ element: el, host: makeHost("en-US") });
+  v.update({ dataViews: [dvCat({ titleBlock: { measureLine: "Income statement in mEUR" }, toolbar: { show: false },
+    hierarchy: { defaultLevel: 1 }, columns: { template: "T03A", megaCategory: true } })],
+    viewport: { width: el.clientWidth, height: el.clientHeight }, type: 2 });
+  (window.__visuals = window.__visuals || {}).r7 = v;
+})();
+(function () {
+  const el = document.getElementById("r8");
+  const host = makeHost("en-US");
+  host.persistProperties = (p) => { (window.__persist = window.__persist || []).push({ id: "r8", p }); };
+  const v = new Visual({ element: el, host });
+  const rows = MEGA_DEMO.statement("T03").map(r => r.account === "lic" ? { ...r, comment: "Two large licence deals in June" } : r);
+  v.update({ dataViews: [dvRows(rows, { ...W5T, columns: { template: "T03A" }, commentsPanel: { editComments: true,
+    userComments: JSON.stringify({ lic: "confirmed by sales", pur: "price increase from March" }) } })],
+    viewport: { width: el.clientWidth, height: el.clientHeight }, type: 2, viewMode: 1 });
+  (window.__visuals = window.__visuals || {}).r8 = v;
+})();
+run("r9", { titleBlock: { measureLine: "Income statement (P&L) in mEUR", periodLine: "{month} {year} · {ytd} · AC vs PL",
+  source: "SAP FI, consolidation", asOf: "30 Nov 2026", adjusted: "adjusted for exchange rates", footer: "Report month {mon}" },
+  hierarchy: { defaultLevel: 1 } });
+runRows("r10", W5_THEREOF(), { ...W5T, columns: { template: "T03A", thereofList: "Social security" }, style: { neutralList: "Purchases" } }, null, { palette: HC });
+runRows("r10b", MEGA_DEMO.statement("T04"), { ...W5T, columns: { template: "T04B" }, style: { variancePreset: "bw", neutralList: "Amortization" } }, null, { palette: HC });
+
+// 1.11 review (Fable): a davon row never joins ⚡ "other (n)"; a top-level davon row is no waterfall step;
+// the category total rates like the whole; a Top N rest row fills the category columns of the classic table
+const W5_R = (id, parent, name, ac, py, rt, sign) => ({ levels: parent ? [parent, name] : [name], account: id, sort: 0, rowType: rt || "account",
+  formulaDef: null, sign: sign || 1, displayInvert: false, varianceInvert: false, month: null, comment: null, values: { ac, py } });
+runRows("r11", [W5_R("a", "Revenue", "A", 100, 50), W5_R("b", "Revenue", "B", 10, 10), W5_R("c", "Revenue", "C", 12, 12),
+  W5_R("x", "Revenue", "X", 5, 5, "Account davon")],
+  { titleBlock: { measureLine: "x" }, toolbar: { show: false }, hierarchy: { defaultLevel: 0 },
+    state: { uiState: JSON.stringify({ view: "waterfall", ref: "py", exc: { on: true, pct: 5, abs: 0, ref: "auto", dir: "both", mode: "hide" } }) } });
+runRows("r12", [W5_R("rev", null, "Revenue", 100, 90), W5_R("exp", null, "Export", 40, 30, "account davon"),
+  W5_R("cogs", null, "COGS", 60, 50, "account", -1),
+  { levels: ["Gross profit"], account: "gp", sort: 0, rowType: "formula", formulaDef: "[Revenue]+[COGS]", sign: 1, displayInvert: false,
+    varianceInvert: false, month: null, comment: null, values: {} }].map((r, i) => ({ ...r, sort: i })),
+  { titleBlock: { measureLine: "x" }, toolbar: { show: false }, state: { uiState: JSON.stringify({ view: "waterfall", ref: "py" }) } });
+(function () {
+  const el = document.getElementById("r13");
+  const v = new Visual({ element: el, host: makeHost("en-US") });
+  v.update({ dataViews: [dvCat({ titleBlock: { measureLine: "x" }, toolbar: { show: false }, hierarchy: { defaultLevel: 0 },
+    columns: { topN: 1 } })], viewport: { width: el.clientWidth, height: el.clientHeight }, type: 2 });
+  (window.__visuals = window.__visuals || {}).r13 = v;
+})();
 
 // p6 — sparkline open on first account, toolbar hidden
 run("p6", {

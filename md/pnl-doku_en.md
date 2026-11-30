@@ -6,7 +6,7 @@ Power BI visual · End-user documentation
 
 The IBCS-inspired P&L visual for Power BI: a statement straight from your account dimension — as a classic table or as a mega table with the IBCS templates T01–T04, 12A, 12G and 12H as well as balance sheet and cash flow (T05A/T05B), plus structure bars, row waterfall, value driver tree, Sankey and tile zoom. This documentation leads from the import through data model, views and templates to the complete settings reference.
 
-Version · **1.10.0.0** · As of · **2026-11-28** · IBCS-inspired
+Version · **1.11.0.0** · As of · **2026-11-29** · IBCS-inspired
 
 ## Contents
 
@@ -21,7 +21,7 @@ Version · **1.10.0.0** · As of · **2026-11-28** · IBCS-inspired
 9. [Interaction](#interaction)
 10. [Deviations from the IBCS sheets](#deviations)
 11. [Troubleshooting](#faq)
-12. [Version note 1.10.0.0](#version)
+12. [Version note 1.11.0.0](#version)
 
 ## 01 · What is the visual?
 
@@ -43,11 +43,11 @@ All images: demo data of the fictitious Daten-WG Brewery, rendered with version 
 
 The notation follows the **IBCS® principles**: AC filled in dark gray (#404040), PY gray, PL white with an outline, FC hatched; labels outside with an explicit “+”, one scale per unit across all rows and period blocks (following IBCS 2.0 / ISO 24896), margin rows with Δ in percentage points, no gridlines. The interface speaks German, English, Spanish and Japanese (it follows the report language), has a dark mode and high contrast, and welcomes authors with a start hub when they drag it onto the page (chapter 03). The visual makes no external calls, stores nothing outside the report and sends no telemetry.
 
-> **Documented deviation: teal instead of green.** Favorable variances are teal (#0E8585) by default, unfavorable ones red (#E02B1D) — instead of the IBCS green #8CB400 / red #FF2600. This keeps variances readable with red–green color-vision deficiency; legend and footer name the deviation. Switch it under Style → Variance colors (IBCS classic green) or with the variance color preset Blue / orange (ColorBrewer #2C7BB6 / #E66101, distinguishable even without color vision and in black-and-white print). Dark mode uses the ChartKitchen pair #3FB3C2 / #E4635F.
+> **Documented deviation: teal instead of green.** Favorable variances are teal (#0E8585) by default, unfavorable ones red (#E02B1D) — instead of the IBCS green #8CB400 / red #FF2600. This keeps variances readable with red–green color-vision deficiency; legend and footer name the deviation. Switch it under Style → Variance colors (IBCS classic green) or with the variance color preset Blue / orange (ColorBrewer #2C7BB6 / #E66101, distinguishable with red-green color-vision deficiency, but not in black-and-white print) and, since 1.11, with the preset Black-and-white print (gray, unfavorable variances cross-hatched). Dark mode uses the ChartKitchen pair #3FB3C2 / #E4635F.
 
 > **Thank you, IBCS.** This visual is heavily inspired by the ideas of IBCS® – International Business Communication Standards. Without their great resources, exceptional content and, above all, groundbreaking conceptual work, something like this visual would not have been possible. Therefore: thank you. Not sponsored by, licensed by or associated with the IBCS Association.
 
-This guide describes version **1.10.0.0**. Every default in the settings reference has been checked against the visual's settings model. New in 1.10: the [ROI tree 11A as in the sheet](#roi11a) (the cards fill the tile, an address such as `ROI@2026` lets the ellipse ring a single value, *Ellipse around* picks the number in the mega table too) and the [scale from a measure](#scalerole) (roles for the scale maximum and the variance scale maximum, the scale maximum-minimum, scale values in the DOM). Plus the selectable [report month](#reportmonth) from version 1.9, which was not released on its own (a setting with four modes and a role for a separate slicer); the FC templates set it to the last month of the analysed scenario. New in 1.8.5: the frozen column header sits over its columns again in tables wider than the tile. New in 1.8.4: Δ% “n.a.” at a sign change and at reference 0, threshold red and ⚡ on the printed value, capped pins with their head and an adjustable outlier threshold, the FY head AC&FC as in sheet 12G, flat lists without spacer rows, “Use the whole tile” without overflow and the rounded zero without a sign in every template (chapters 06, 08 and 09, [notation since 1.8.4](#notation184)). New in 1.8.3: margin values in the value cascade (12G), the notation as in the reference sheet for 11A, 12G and 12H (chapter 08). New in 1.8.2: an ellipse around the Δ number of highlighted rows, the relative change of margins in the Δ% field, and the margin Δ at the axis can be switched off (chapter 08). New in 1.7.1: tile zoom with its own variance zone and scaling indicator, stocks in the tile as stands, AC 0 in unposted months treated as not posted (chapters 06 and 11). New in 1.7: **stocks & flows** with the templates T05A balance sheet and T05B cash flow (chapters 05 and 07), **⚡ Only exceptions** (chapter 09), the cards **Layout** and **Toolbar colours** (chapter 08) and **cross-highlight** in the Sankey (chapters 06 and 09). New in 1.6: the fifth view, Sankey (chapter 06), and the “offer views” switches (chapter 08). New since 1.5: scaling following IBCS 2.0 / ISO 24896 as the default in every view (one scale per unit, outlier zone, scale note; chapter 06), collapsible control bars (☰, chapter 08) and the auto headline as a full sentence. Since 1.3 and 1.4: the start hub (chapter 03) with the template gallery by purpose, “🚀 Get started”, the HD · Full HD · UHD font-size bar and docs button, ☰ Start as the first toolbar button, “↺ Back to template” including re-apply, and the calm landing card for readers.
+This guide describes version **1.11.0.0**. Every default in the settings reference has been checked against the visual's settings model. New in 1.11: three [table types](#tabletypes) (of-which rows below their total, top N with a rest row, the column category in the mega table too), [neutral variances and black-and-white print](#colors111), [comments entered in the report, a source line and an adjustment note](#comments111), placeholders such as `{month}` in the title texts, and focus that stays on the row after folding it with the keyboard. New in 1.10: the [ROI tree 11A as in the sheet](#roi11a) (the cards fill the tile, an address such as `ROI@2026` lets the ellipse ring a single value, *Ellipse around* picks the number in the mega table too) and the [scale from a measure](#scalerole) (roles for the scale maximum and the variance scale maximum, the scale maximum-minimum, scale values in the DOM). Plus the selectable [report month](#reportmonth) from version 1.9, which was not released on its own (a setting with four modes and a role for a separate slicer); the FC templates set it to the last month of the analysed scenario. New in 1.8.5: the frozen column header sits over its columns again in tables wider than the tile. New in 1.8.4: Δ% “n.a.” at a sign change and at reference 0, threshold red and ⚡ on the printed value, capped pins with their head and an adjustable outlier threshold, the FY head AC&FC as in sheet 12G, flat lists without spacer rows, “Use the whole tile” without overflow and the rounded zero without a sign in every template (chapters 06, 08 and 09, [notation since 1.8.4](#notation184)). New in 1.8.3: margin values in the value cascade (12G), the notation as in the reference sheet for 11A, 12G and 12H (chapter 08). New in 1.8.2: an ellipse around the Δ number of highlighted rows, the relative change of margins in the Δ% field, and the margin Δ at the axis can be switched off (chapter 08). New in 1.7.1: tile zoom with its own variance zone and scaling indicator, stocks in the tile as stands, AC 0 in unposted months treated as not posted (chapters 06 and 11). New in 1.7: **stocks & flows** with the templates T05A balance sheet and T05B cash flow (chapters 05 and 07), **⚡ Only exceptions** (chapter 09), the cards **Layout** and **Toolbar colours** (chapter 08) and **cross-highlight** in the Sankey (chapters 06 and 09). New in 1.6: the fifth view, Sankey (chapter 06), and the “offer views” switches (chapter 08). New since 1.5: scaling following IBCS 2.0 / ISO 24896 as the default in every view (one scale per unit, outlier zone, scale note; chapter 06), collapsible control bars (☰, chapter 08) and the auto headline as a full sentence. Since 1.3 and 1.4: the start hub (chapter 03) with the template gallery by purpose, “🚀 Get started”, the HD · Full HD · UHD font-size bar and docs button, ☰ Start as the first toolbar button, “↺ Back to template” including re-apply, and the calm landing card for readers.
 
 ## 02 · The product family
 
@@ -96,7 +96,7 @@ If you can operate one of the two visuals, you can operate the other: getting st
 | **Start hub** 🚀 Get started plus four buttons: tour · template gallery · demo · explain fields — edit mode only. | Tour with 11 cards, demo = gallery of the 14 chart types, field guide with all 19 roles. | Tour with 8 cards (real mini renderings), demo = example P&L, field guide with all 23 roles. |
 | **Templates as presets** Gallery by purpose; one click sets every switch, afterwards everything is free. “↺ Back to template” restores the template state. | 11 IBCS chart templates C01–C13 (without C07/C11) in four groups; ↺ at the bottom left of the chart. | 19 IBCS table templates T01A–12H and T05A/T05B plus the classic table in five groups; ↺ next to the template dropdown. |
 | **Font size HD · Full HD · UHD** Bar at the bottom of every hub page, with “📖 Open docs” on the right. | Saves *Data labels → Size preset* (in the format pane Compact · Full HD · Presentation; ×1 · ×1.5 · ×2). | Saves *Style → Font size preset* (HD · Full HD · UHD; ×1 · ×1.25 · ×1.6). |
-| **IBCS notation, teal by default** AC filled, PY grey, PL outlined, FC hatched; favourable variances teal instead of green — readable with red–green colour-vision deficiency. | Teal #1E8F9E · red #D64541; colour preset blue/orange. | Teal #0E8585 · red #E02B1D; presets IBCS green and blue/orange. |
+| **IBCS notation, teal by default** AC filled, PY grey, PL outlined, FC hatched; favourable variances teal instead of green — readable with red–green colour-vision deficiency. | Teal #1E8F9E · red #D64541; colour preset blue/orange. | Teal #0E8585 · red #E02B1D; presets IBCS green, blue/orange and black-and-white print. |
 | **Four languages** German, English, Spanish, Japanese — follows the report language, in the hub too. | Format pane, chart texts and hub. | Format pane, toolbar, statement and hub. |
 | **Dark mode & high contrast** “Auto” detects dark report themes; in high contrast, patterns instead of colours carry the message. | *IBCS colors → Appearance*. | *Style → Appearance*. |
 | **Keyboard** Every button via Tab, Enter or Space triggers, Esc goes back one level or closes. | Tour: ‹ ›, arrow keys, Home/End. | Hub: digits 1–4 open the buttons; tour: ‹ › and arrow keys. |
@@ -183,7 +183,7 @@ Readers, PDF export and subscriptions never see the hub, the overlay or the bar.
 
 ### 1 · Import the visual
 
-1. Download the file [`pnlByDatenWG…1.10.0.0.pbiviz`](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.10.0.0.pbiviz) (extension `.pbiviz`, also via the button at the top right).
+1. Download the file [`pnlByDatenWG…1.11.0.0.pbiviz`](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.11.0.0.pbiviz) (extension `.pbiviz`, also via the button at the top right).
 2. In Power BI Desktop: *Visualizations* → *⋯* → *Import a visual from a file* and pick the `.pbiviz`. An older version is replaced.
 3. Draw the visual generously (at least about 1200 × 800 px) — the toolbar and two column blocks need width. Freshly placed, it shows the **start hub** in edit mode (chapter 03): “🚀 Get started” walks you through fields, template and fine-tuning with ticks, “Show demo” opens the example statement on which views, toolbar and templates already work.
 
@@ -227,14 +227,14 @@ At most one field per role, at most eight level columns. The visual reads every 
 | PL (Plan / Budget) | Measure | Plan or budget value, drawn outlined — basis of ΔPL; in the mega table also the analysed scenario (plan statement, 12H). |
 | FC (Forecast) | Measure | Forecast value, drawn hatched; can be the analysed scenario of the mega table (T02E/F, T03B, T04D/E). |
 | Period (month) | Grouping | Month column for sparklines, the month and YTD block, the second period block and the monthly cards. Read formats: YYYY-MM, YYYY-MM-DD, ISO timestamps, YYYY/MM, date columns, German and English month names (long/short, with year) and numbers 1–12. “Month” is by default the last month *with AC data*, selectable since 1.9 ([report month](#reportmonth)); YTD is the period-matched window up to it. |
-| Column category | Grouping · 1.2 | Optional, classic table only: the column set of the YTD block repeats once per value of this field (e.g. segment or quarter) under a group header, followed by the total block. Mega table, bars and waterfall ignore the field. |
-| Row type | Grouping | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (case-insensitive). KPI is a margin row: % display, Δ in percentage points. Since 1.7 a token may follow in the same cell: `stock` (stock) or `opening` (opening balance), e.g. `Account stock` (since 1.8 a token on KPI rows sets the number format: `factor` for a capital turnover of 1.3 or `amount` for an amount with its unit, e.g. `KPI factor`) — see “Stocks & flows” below. |
+| Column category | Grouping · 1.2 | Optional, classic table: the column set of the YTD block repeats once per value of this field (e.g. segment or quarter) under a group header, followed by the total block. Since 1.11 the mega table repeats its YTD block per value as well when Mega table → *Column category: one block per value* is on; without that switch it ignores the field. Bars and waterfall always ignore it. |
+| Row type | Grouping | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (case-insensitive). KPI is a margin row: % display, Δ in percentage points. Since 1.7 a token may follow in the same cell: `stock` (stock) or `opening` (opening balance), e.g. `Account stock` (since 1.8 a token on KPI rows sets the number format: `factor` for a capital turnover of 1.3 or `amount` for an amount with its unit, e.g. `KPI factor`) — see “Stocks & flows” below. Since 1.11 the token `davon` turns an account or subtotal row into an of-which row (part of its parent, never added up; aliases `thereof`, `ofwhich`, `of-which`, `darunter`, `うち`), and `neutral` rates the row’s variance as neither good nor bad (aliases `neutr`, `wertneutral`). Both may also stand alone in the cell; `davon` alone means `Account davon` ([table types](#tabletypes), [colors](#colors111)). |
 | Formula definition | Grouping | For formula and KPI rows, e.g. `[EBITDA]/[Revenue]`: `+ − * /` and parentheses, reference by unique row name, formula on formula allowed. A circular reference shows as an error on the row. |
 | Sign convention (±1) | Grouping | The sign the row calculates with: revenue `1`, costs `-1`. A subtotal is sign × sum of its children. |
 | Display invert | Grouping | Show positive although the calculated value is negative (cost rows). Changes the display only, not the calculation. |
 | Variance invert | Grouping | Flips the favorable / unfavorable rating of a row. |
 | Sort order | Grouping | Number per row that fixes the P&L order within the parent (e.g. 10, 20, 30). |
-| Comment | Grouping | Comment text per row — shown as a numbered marker (①, ②) with a footnote and in the tooltip. |
+| Comment | Grouping | Comment text per row — shown as a numbered marker (①, ②) with a footnote and in the tooltip. Since 1.11 comments can also be entered in the report itself (Comments card, [chapter 07](#comments111)). |
 | Filter info (footer) | Measure (text) | Text measure carrying the current filter context (e.g. via `CONCATENATEX`/`SELECTEDVALUE`) — shown as a second footer line when the filter footer is enabled. Report filters are otherwise invisible to custom visuals. |
 | Report month | Measure (text or number) · 1.9 | Optional: measure naming the report month, e.g. from a separate month slicer (`SELECTEDVALUE`). Wins over the *Report month* setting; the period axis keeps every month. See “Report month (1.9)” below. |
 | Scale maximum (measure) | Measure (number) · 1.10 | Optional: one value for the whole visual, the largest value of the query is used. Above 0 it wins over *Scale minimum-maximum (values)*, even when it is smaller; empty or ≤ 0 has no effect. This way the shared scale of several visuals follows the slicers. See “Scale from a measure (1.10)” below. |
@@ -287,7 +287,7 @@ Cells without a token are read as before 1.7 (a row type such as “net margin�
 
 ### Column category (1.2)
 
-A field such as segment or quarter in **Column category** makes the classic table repeat its column set per category value — the column set of the YTD block (otherwise of the first block) stands under one group header per value, followed by the existing blocks as “Total”. Each category calculates completely, formulas and margins included; the months lie on the calendar of the overall model, and one uniform Δ scale applies across all blocks. At most 24 categories; further values are named in a footnote. “% of revenue” and sum-safe rounding stay in the total block. Measures must be additive (total = sum of the categories), otherwise the total block shows the sum instead of the model value. Mega table, bars and waterfall ignore the role; in edit mode a note below the table says so.
+A field such as segment or quarter in **Column category** makes the classic table repeat its column set per category value — the column set of the YTD block (otherwise of the first block) stands under one group header per value, followed by the existing blocks as “Total”. Each category calculates completely, formulas and margins included; the months lie on the calendar of the overall model, and one uniform Δ scale applies across all blocks. At most 24 categories; further values are named in a footnote. “% of revenue” and sum-safe rounding stay in the total block. Measures must be additive (total = sum of the categories), otherwise the total block shows the sum instead of the model value. Bars and waterfall ignore the role. Since 1.11 the mega table repeats its YTD block (else its last block) per category value when Mega table → *Column category: one block per value* is on ([table types](#tabletypes)). Without the switch it ignores the field as before, and in edit mode a note below the table says so.
 
 ### Report month (1.9)
 
@@ -301,11 +301,12 @@ The **report month** is the month the table talks about: the month block, the en
 | Fixed month (text field) | text field *Fixed report month*: `2026-11`, `Nov`, `November` or `11`; with two years on the axis the later one | a fixed reporting date |
 
 - **FC templates:** T01D, T02E, T02F, T03B, T04D and T04E set “Last month of the analysed scenario” when applied, every other template “Last month with AC data”. A template applied before 1.9 keeps the default until you apply it again.
+- **T01D and its decimals:** every template writes its decimals when applied. T01D sets *Decimals (values)* to 0, because the sheet works in whole thousands. Values in millions then show as 0 or 1. If you apply T01D to other units, set the decimals again after applying the template.
 - **December trap:** “Last month of the analysed scenario” takes the last month with AC or FC data. If the forecast runs to December (the usual case), a freshly applied FC template shows December. For the sheet’s November use the fixed month or the role below.
 - **The FC measure delivers AC&FC:** the visual does not join actuals and forecast itself. When the FC measure returns the actuals in the actual months and the forecast afterwards, FC _November = actuals January to August plus forecast September to November, as in the sheet.
 - **Only the month moves:** the month block shows the values of the chosen month, the _YTD block January up to it. When the report month differs from the default, bars, row waterfall, driver tree, % of revenue and the margin rows read the same window too. The FY block, sparklines and the monthly columns of the tree tiles keep showing every month.
 - **No match:** when the fixed month or the role value is not on the period axis (or the text field is empty), the table shows the last month with AC data and says so below the table. This also holds when the setting is on another mode.
-- **Title texts:** block heads, “_Nov” and the automatic period line follow the month. A fixed text in the title block’s period line (“November 2026 FC”) does not move with it.
+- **Title texts:** block heads, “_Nov” and the automatic period line follow the month. A fixed text in the title block’s period line (“November 2026 FC”) does not move with it. Since 1.11 your own text follows the month when it contains placeholders: `{month}` (report month as in the month block, “June”), `{mon}` (“Jun”), `{ytd}` (“Jan..Jun”) and `{year}`, for example “{month} {year} FC” ([chapter 07](#comments111)).
 - **AC stays required:** for a plan or forecast-only table an empty AC measure is enough.
 
 **A separate slicer for the report month.** A slicer on the period itself cuts the axis: FY blocks and 12G then lose the months after the selection. Better: a month table of its own without a relationship to the model as the slicer (single select) and a measure in the role *Report month*. The role wins over the setting, the period axis keeps every month. The measure returns text or a number (`2026-11`, `Nov`, `11` or `202611`); return a date as text, for example with `FORMAT ( …, "yyyy-MM" )`.
@@ -322,7 +323,7 @@ Report month =
 
 - **The guard is required:** `NOT ISEMPTY ( 'Fact' )` keeps the measure blank for account and period combinations without data. Without it the slicer value pulls ghost rows and periods without data into the table (the same rule as for every measure, see the DAX rules below; it also applies to filter info).
 - **Multi-select or no slicer:** the measure is blank, then the Report month setting applies.
-- **Bookmarks:** a bookmark remembers the slicer. To switch the month per bookmark, use the role with a separate slicer or “Last month of the period” with a slicer on the period. Do not rely on a bookmark switching the fixed month from the format pane.
+- **Bookmarks:** a bookmark does not switch the fixed month from the format pane; a test in Power BI Desktop confirmed this. Power BI bookmarks store filters, slicers and visibility, but no formatting properties. For a month per bookmark, bind the *Report month* role to a month table of its own and put a slicer on it; the bookmark then stores the slicer selection. “Last month of the period” with a slicer on the period works too. Your own subtitle names the month with the placeholder `{month}` (1.11).
 
 ### Scale from a measure (1.10)
 
@@ -561,9 +562,76 @@ The **ROI tree 11A** is a gallery template (group report views), not a mega temp
 
 If you write reports as PBIR, set `treeCard: 'months'`, `treeStatus: false`, `treeLevel: 0`, `treeAllLabels: true`, `treeFill: true`, `highlight: 'ROI@2026'` and `highlightStyle: 'ellipse'` in `columns`, plus `"view":"tree"` in the saved state; set `highlightTarget` only if it should not be `auto` ([TEMPLATE-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/TEMPLATE-GUIDE.md), recipe 11A).
 
+### Table types (1.11)
+
+Three building blocks that financial tables often need: parts listed below their total, long lists with a rest row, and segments side by side. No template switches them on; they add to every template and to the classic table. Without the new settings and tokens a report renders as in 1.10.
+
+**Of-which rows.** An of-which row is a part of its parent row, for example social security inside personnel expenses. Mark it in the *Row type* with the token `davon` (alone or after the row type, e.g. `Account davon`; aliases `thereof`, `ofwhich`, `of-which`, `darunter`, `うち`), or list the row names or ids, comma-separated, under Columns & mega table → Table → *Of-which rows* (no data column needed).
+
+- **Never added up:** the row goes into no total, no grand total, no formula over its parent, no cascade (row waterfall, 12A, T04), no tree and no Sankey. With sum-safe rounding it rounds on its own.
+- **Display:** in the classic table and the mega table it is set smaller in soft ink, and its name starts with “of which …” in the report language unless it already does. In the mega table it stands below its total, indented one level and without a sign, and moves with its parent when sorting.
+- **Parent row:** a row whose only children are of-which rows keeps its own value and stays a detail row (not bold).
+- **Level mode with an account id:** place the of-which row as a path below the account, such as `Personnel expenses / Social security`. The visual attaches it to the account of that name.
+- **Limits:** formula, KPI and separator rows ignore the token. A formula that refers to an of-which row directly uses its value. Up to 1.10 “davon” alone in the row-type column was an ordinary account row; since 1.11 such rows no longer count into the total.
+
+**Top N with rest.** Table → *Top N with rest* = 5 keeps the five largest rows in every list of detail rows (rows without children under one parent, such as customers, products or countries). The rest becomes one row at the end of the list, “Other (n)”; *Name of the rest row* sets your own label, with `{0}` for the count.
+
+- **Ranking:** by the amount of the analysed scenario in the window shown (YTD up to the report month; the minuend in the mega table, otherwise AC), not by the sort order of the table, which only orders the remaining rows. Rows in threshold red can end up in the rest; only the exceptions of ⚡ “Only exceptions” are protected. A data row named “Other”, “Sonstige”, “Übrige” or “Rest” never counts among the N; it goes into the rest. A rest of a single row is never formed.
+- **Totals stay exact.** The tooltip of the rest row lists what it combines (“Combined: …”); in the classic table it is set in soft italics.
+- **Where:** classic table, mega table (the rest row stays at the bottom when sorting) and row waterfall. Tree, Sankey and bars keep every row. With ⚡ “hide” the exceptions rule applies first, then top N.
+
+**Column category in the mega table.** Bind the *Column category* field and switch on Mega table → *Column category: one block per value*. The YTD block (else the last block) repeats per category value, for example per segment, followed by the total blocks (“Total · …”); the row label moves to the front.
+
+- **One model per category:** formulas, margins and stocks are calculated in the category’s own window. All blocks share one scale, sorting follows the total block, and sum-safe rounding applies only there.
+- **Width:** each category brings the full column set; from about three categories on the tile scrolls horizontally.
+- **Without the switch** the mega table ignores the field as up to 1.10, and in edit mode a note below the table says so. Measures must be additive, as in the classic table (chapter 05).
+
+### Colors: neutral variances and black-and-white print (1.11)
+
+**Neutral variances.** Some rows have no direction that is good or bad, such as headcount or a currency effect. The token `neutral` in the row type (aliases `neutr`, `wertneutral`) or Style → *Neutral variances (rows)* (names or ids, comma-separated) draws their Δ bars, pins, waterfall steps and tree cards in the neutral color: blue #3A6FB0 by default (dark #6FA0DC), changeable under *Neutral Δ color (override)*.
+
+- **No rating:** never red or green, never threshold red, never the pattern for “unfavorable”. The auto message does not name these rows as drivers.
+- **Legend:** it shows “neutral Δ” as soon as such a row appears.
+- **⚡ Only exceptions** measures neutral rows like any other, because ⚡ looks at the direction of a variance, not at its rating.
+
+**Black-and-white print.** Style → *Variance color preset* = *Black-and-white print* keeps the table readable without color. Cross-hatching is the second channel next to the gray value:
+
+| Element | Favorable | Unfavorable | Neutral |
+| --- | --- | --- | --- |
+| Δ bars, waterfall steps | dark gray | black, cross-hatched | middle gray |
+| Δ% pins, outlier arrows | dark gray | pin head as a ring, outlier arrow hollow | middle gray |
+| Δ numbers below the threshold | underlined instead of red |  |  |
+
+- **Legend and footer:** the legend shows a cross-hatched box; the note and the footer name the documented deviation (favorable gray instead of green, unfavorable cross-hatched instead of red).
+- **Precedence:** your own color picker for “unfavorable” switches the cross-hatching off. High contrast wins; there “unfavorable” stays hollow. Tree and Sankey take over the gray tones only.
+- **Blue / orange** remains the choice for red-green color-vision deficiency on screen. In black-and-white print both colors turn into similar grays; the description in the format pane has been corrected accordingly in 1.11.
+
+### Comments, source and adjustment note (1.11)
+
+**Comments in the report.** Besides the *Comment* role, comments can be entered directly in the report. Switch on the *Comments* card → *Comment mode*, then click a row label in edit mode (classic table or mega table).
+
+- **Input:** a small input field opens. `Ctrl`+`Enter` saves, `Esc` cancels, “Delete” removes the comment. The text is stored in the report and travels with the PBIX.
+- **Display:** the text appears with “✎” after the comment from the field, with a marker and a footnote in every view and in exports.
+- **While the mode is on:** a click on the label does not fold the row. In the classic table the ▾ arrow still folds; in the mega table no row folds in this mode; the numbers select as usual. A note above the title names the mode. The input field opens with the mouse only.
+- **Readers** see the comments, never the editor and never the note.
+- **PBIR:** the comments live in the hidden `commentsPanel.userComments` as JSON by row id (account id; in level mode without an account `L:Level1¦Level2`), e.g. `{ "4100": "One-off licence effect" }`. It can be preconfigured; empty texts are ignored.
+
+**Source, data status and adjustment note.** Title block → *Source* and *Data status* print one line below the statement, “Source: … · As of: …”, in exports too. *Adjustment note (*)* puts an asterisk after the measure line of the title, your own text included, and prints the note as a footnote “* …”, for example “adjusted for exchange rates”.
+
+**Placeholders in the title texts.** Lines 1 to 3, the message line, the footer, source, data status and the adjustment note understand placeholders in curly braces (case-insensitive). They follow the [report month](#reportmonth):
+
+| Placeholder | Becomes | Example |
+| --- | --- | --- |
+| `{month}` | report month as in the month block | June |
+| `{mon}` | report month, short | Jun |
+| `{ytd}` | window of the _YTD block | Jan..Jun |
+| `{year}` | year of the period | 2026 |
+
+The German forms `{monat}` and `{jahr}` work as well. A subtitle such as “{month} {year} · AC vs. PL” thus names the month that the slicer or the Report month role currently shows. Texts without curly braces stay as they are.
+
 ## 08 · Settings reference
 
-The format pane has twelve cards in this order: **Columns & mega table** → **Display & toolbar** → **Exceptions** (1.7) → **Toolbar colours** (1.7) → **Numbers** → **Scenario names** → **Style** → **Layout** (1.7) → **Title block** → **Hierarchy** → **Stocks & flows** (1.7) → **Empty state**. The tables list every setting with options and default; names follow the English interface.
+The format pane has thirteen cards in this order: **Columns & mega table** → **Display & toolbar** → **Exceptions** (1.7) → **Toolbar colours** (1.7) → **Numbers** → **Scenario names** → **Style** → **Layout** (1.7) → **Title block** → **Comments** (1.11) → **Hierarchy** → **Stocks & flows** (1.7) → **Empty state**. The tables list every setting with options and default; names follow the English interface.
 
 > **Visibility:** the format pane only shows what fits the current view and the bound fields — the mega table group only in the table view, the value driver tree group only in tree and Sankey, ΔPY switches only with PY, threshold fields only while thresholds are on. A hidden switch keeps its value; hiding never changes what renders. Without data (and in the demo) everything stays visible. The “Visible …” notes in the tables name these conditions.
 
@@ -612,6 +680,7 @@ The first group of the card since 1.2. Visible in the table view. Every switch a
 | Sort (structure data) | Per subtotal block; rows named Other … stay at the bottom. Visible with structure data. | Options: Category order \| AC/FC descending \| Δ descending \| Δ% descending (1.8) · Default “Category order” |
 | Sorting block | Which period block decides the order. Visible with structure data, second block, period and a sort other than category order. | Options: Month block \| YTD block · Default “YTD block” |
 | Keep the block order (1.8) | Subtotal blocks (regions) stay in category order, only the rows inside them are sorted, as in the IBCS sheets; single rows between the blocks are ranked among themselves. Off: the blocks are sorted by their total too. Every sorting template switches it on. Visible with structure data with subtotal blocks and a sort other than category order. | On / Off · Default Off |
+| Column category: one block per value (1.11) | Needs the Column category field. The YTD block (else the last block) repeats for every category value (segment, region, quarter), the total blocks follow; the row label stands first. Every category computes its own model (formulas, margins, stocks), all blocks share one scale. Off: the mega table ignores the field, as up to 1.10 ([table types](#tabletypes)). | On / Off · Default Off |
 
 #### Table
 
@@ -641,6 +710,9 @@ Classic table, bars and waterfall. The defaults of this group apply when the rep
 | Ellipse around (1.10) | Which number of a highlighted row is ringed. Automatic as before (mega table: the Δ number of the first Δ bar or waterfall column of the last block; value driver tree: the Δ of the card, else the Δ %). Value, variance Δ or variance Δ %: that number of the last block (mega table) or of the card (tree). All numbers of the category: every number of the row. The targets in detail are under [ROI tree 11A and the ellipse on a value](#roi11a). Visible with highlight style “Ellipse around the Δ number” or “Band and ellipse”. | Options: Automatic (Δ number, as before) \| All numbers of the category \| Value \| Variance Δ \| Variance Δ % · default “Automatic (Δ number, as before)” |
 | Materiality from (absolute) | Variances below this absolute amount (data units, before k/m scaling) are shown in soft gray instead of the variance colors — numbers, bars, pins and waterfall steps. 0 = off. The toolbar group Exceptions (⚡) offers this value as its absolute threshold (chapter 09). | ≥ 0 · Default 0 |
 | Materiality from (%) | Variances below this Δ% are shown in soft gray. If both thresholds are set, a variance must exceed both to be colored. 0 = off. | 0–100 · Default 0 |
+| Of-which rows (1.11) | Comma-separated row names (or ids), case-insensitive: these rows are a part of their parent (of which). They stand below the parent, smaller and indented, and are never added to any total, cascade or tree. The row-type token `davon` does the same per row ([table types](#tabletypes)). Empty = off. | Text · Default empty |
+| Top N with rest (1.11) | Every list of detail rows (rows without children under one parent, e.g. products or customers) keeps its N largest rows by the amount of the analysed scenario; the rest becomes one row at the end of the list. Totals stay exact. Classic table, mega table and waterfall; tree, Sankey and bars keep every row. 0 = off. | 0 to 50 · Default 0 |
+| Name of the rest row (1.11) | Empty = “Other (n)” in the report language; `{0}` stands for the number of combined rows. Visible with Top N with rest above 0. | Text · Default empty |
 
 #### Value driver tree
 
@@ -759,10 +831,12 @@ House terms for AC, PY, PL and FC — e.g. “Actual”, “LY” or “Budget�
 | Setting | Description | Options / Default |
 | --- | --- | --- |
 | Appearance | Dark mode: Auto detects dark report themes from the background colour (luminance below 0.35) and switches ink, axes and surfaces to light tones; pages painted dark by hand need “Dark”. In a light report Auto renders identically to Light. | Options: Auto (follow the report theme) \| Light \| Dark · Default “Auto (follow the report theme)” |
-| Variance color preset | Blue / orange is the ColorBrewer pair #2C7BB6 / #E66101 (dark #5BA3DC / #F0821E) — distinguishable even with complete color blindness and in black-and-white print. Auto keeps the variance colors below. The two color pickers still override. | Options: Like variance colors (teal / IBCS) \| Teal / red (color-vision safe) \| IBCS green / red \| Blue / orange (ColorBrewer) · Default “Like variance colors (teal / IBCS)” |
+| Variance color preset | Blue / orange is the ColorBrewer pair #2C7BB6 / #E66101 (dark #5BA3DC / #F0821E), distinguishable with red-green color-vision deficiency; in black-and-white print both turn into similar grays (description corrected in 1.11). Since 1.11 *Black-and-white print*: favorable dark gray, unfavorable cross-hatched black (pin heads as rings), neutral middle gray, readable without color ([colors](#colors111)). Auto keeps the variance colors below. The two color pickers still override; a picker for “unfavorable” switches the cross-hatching off. | Options: Like variance colors (teal / IBCS) \| Teal / red (color-vision safe) \| IBCS green / red \| Blue / orange (ColorBrewer) \| Black-and-white print (gray, cross-hatched unfavorable) (1.11) · Default “Like variance colors (teal / IBCS)” |
 | Variance colors | Teal replaces IBCS green to stay readable with red-green color-vision deficiency (documented deviation). Visible while the preset is “Like variance colors”. | Options: Teal deviation (color-vision safe) \| IBCS classic green · Default “Teal deviation” |
 | Favorable Δ color (override) | Empty = color of the variance mode. | Color · Default empty |
 | Unfavorable Δ color (override) | Empty = color of the variance mode. | Color · Default empty |
+| Neutral variances (rows) (1.11) | Comma-separated row names (or ids), case-insensitive: their Δ elements are drawn in the neutral color, never red or green, and they never turn red under a threshold. The row-type token `neutral` does the same per row ([colors](#colors111)). Empty = off. | Text · Default empty |
+| Neutral Δ color (override) (1.11) | Empty = blue #3A6FB0 (dark #6FA0DC); black-and-white print: middle gray; high contrast: foreground. | Color · Default empty |
 | Accent color (controls) | Active toolbar buttons, back button and breadcrumb hover — never data marks or axes. | Color · Default #404040 |
 | Page background | Ground of the statement, the tree and the tile view (dark in dark mode). | Color · Default #FFFFFF |
 | Card background | Fill of tree cards, tiles and the hover panel (dark in dark mode). | Color · Default #FFFFFF |
@@ -803,7 +877,7 @@ How much of the tile the statement uses. The switch is off by default; an existi
 
 ### Title block
 
-The three-line IBCS title (reporting unit · measure + unit · period + scenarios) with message, headline and footers. Every field except the main switch is visible only while the title block is on.
+The three-line IBCS title (reporting unit · measure + unit · period + scenarios) with message, headline and footers. Every field except the main switch and the three fields of the source line (1.11) is visible only while the title block is on.
 
 | Setting | Description | Options / Default |
 | --- | --- | --- |
@@ -815,7 +889,20 @@ The three-line IBCS title (reporting unit · measure + unit · period + scenario
 | Auto message | Builds the message headline from the variance of the result row and the strongest / weakest driver when no own message is entered. Since 1.5 a full sentence, e.g. “EBIT is 691 k EUR (−29 %) below previous year; strongest driver is Licences with +120 k EUR higher income, largest drag is Logistics with +813 k EUR higher costs.” The unit comes from the second title line (“… in m EUR”), otherwise from scaling and unit; if the minuend is not AC, the scenario appears in the sentence. | On / Off · Default Off |
 | Headline slot (large message) | Shows the message as a large headline next to the title (IBCS 12-series layout); without an own message the generated auto message. 12G and 12H switch it on. | On / Off · Default Off |
 | Footer (data status · source) | Footer line under the statement — e.g. data status and source; printed in exports too. | Text · Default empty |
+| Source (1.11) | Where the numbers come from; printed under the statement as “Source: …”, in exports too. Empty = no source line. Visible with the title block off as well, like Data status and Adjustment note. | Text · Default empty |
+| Data status (1.11) | Date or status of the data, printed in the same line as “As of: …”. Empty = none. | Text · Default empty |
+| Adjustment note (*) (1.11) | Marks the measure line of the title with an asterisk and prints the note as a footnote “* …”, e.g. adjusted for exchange-rate or inflation effects. Empty = no mark. | Text · Default empty |
 | Show filter footer | Second footer line with the filter context: the bound “Filter info” text measure (report filters are not visible to custom visuals) plus the visual's own state — hidden zero rows, reader scenario view. | On / Off · Default Off |
+
+**Placeholders (1.11):** lines 1 to 3, the message line, the footer, source, data status and the adjustment note replace `{month}`, `{mon}`, `{ytd}` and `{year}` (German `{monat}`, `{jahr}` too) with the report month. Texts without curly braces stay unchanged ([chapter 07](#comments111)).
+
+### Comments (1.11)
+
+Comments entered in the report, next to the Comment role. Workflow and display are described in [chapter 07](#comments111).
+
+| Setting | Description | Options / Default |
+| --- | --- | --- |
+| Comment mode | In edit mode a click on a row label (classic table, mega table) opens an input field instead of folding the row; `Ctrl`+`Enter` saves, `Esc` cancels. The comment is stored in the report (travels with the PBIX) and gets a marker and a footnote like the comment field. Readers and exports see the comments, never the editor. | On / Off · Default Off |
 
 ### Hierarchy
 
@@ -844,7 +931,7 @@ What the visual shows when there is nothing to display. Start hub, demo and fiel
 | Custom title | Replaces the heading when nothing is displayed (no fields bound in reading view, or the selection returns no rows). Empty = standard text. | Text · Default empty |
 | Custom text | Body text below the title in the empty state — e.g. which filters the reader should check. Empty = standard text. | Text · Default empty |
 
-> Two properties do not appear in the format pane: `columns.templateApplied` (the last applied template, echo guard) and `state.uiState` (the reader state of the toolbar as JSON, bookmarkable). Property names, types and the schema for PBIR authoring are in the [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md).
+> Three properties do not appear in the format pane: `columns.templateApplied` (the last applied template, echo guard), `state.uiState` (the reader state of the toolbar as JSON, bookmarkable) and, since 1.11, `commentsPanel.userComments` (the comments entered in the report as JSON by row id). Property names, types and the schema for PBIR authoring are in the [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md).
 
 ## 09 · Interaction
 
@@ -941,7 +1028,7 @@ Since 1.7 the visual understands *highlighting*. If a reader clicks an element i
 
 ### Bookmarks
 
-All toolbar states are saved in the report and bookmarkable: view, column preset and value columns, Δ reference, unit, density, options, period blocks, collapsed rows and open sparklines, root, folding, card chart, status and zoom of the tree (the Sankey shares root, folding and zoom), the reader view of the mega table and the state of ⚡ Only exceptions (switch, thresholds, reference, direction, mode). A bookmark with a foreign state acts immediately. A default changed in the format pane wins only for the changed setting; the reader's other choices stay. A bookmark with a selection restores the filter through Power BI; the marking inside the visual is not redrawn, and a bookmark without a selection removes it. If a bookmark points to a view that is no longer offered, the first offered one appears (chapter 08). For bookmarks per month use the Report month role with a separate slicer, see [Report month (1.9)](#reportmonth).
+All toolbar states are saved in the report and bookmarkable: view, column preset and value columns, Δ reference, unit, density, options, period blocks, collapsed rows and open sparklines, root, folding, card chart, status and zoom of the tree (the Sankey shares root, folding and zoom), the reader view of the mega table and the state of ⚡ Only exceptions (switch, thresholds, reference, direction, mode). A bookmark with a foreign state acts immediately. A default changed in the format pane wins only for the changed setting; the reader's other choices stay. A bookmark with a selection restores the filter through Power BI; the marking inside the visual is not redrawn, and a bookmark without a selection removes it. If a bookmark points to a view that is no longer offered, the first offered one appears (chapter 08). Bookmarks store no formatting properties, so they do not switch the fixed report month from the format pane. For bookmarks per month use the Report month role with a separate slicer, see [Report month (1.9)](#reportmonth).
 
 ### Tooltips
 
@@ -949,7 +1036,7 @@ In table, mega table, bars and waterfall, rows, cells, bars, pins and cascades s
 
 ### Keyboard
 
-Toolbar buttons and the expand/collapse controls of the rows are reachable with `Tab`; `Enter` or `Space` triggers them or folds and unfolds. The focus shows as a ring — on re-drawn rows of long mega tables too. In the start hub the digits 1–4 open the four tiles, ‹ › and the arrow keys page the tour, Esc goes back one level or closes the overlay.
+Toolbar buttons and the expand/collapse controls of the rows are reachable with `Tab`; `Enter` or `Space` triggers them or folds and unfolds. The focus shows as a ring — on re-drawn rows of long mega tables too. Since 1.11 it stays on the same control after the redraw when you fold a row with the keyboard or press a toolbar button. In the start hub the digits 1–4 open the four tiles, ‹ › and the arrow keys page the tour, Esc goes back one level or closes the overlay.
 
 ## 10 · Known deviations from the IBCS sheets
 
@@ -1010,7 +1097,11 @@ It appears only in edit mode and in the *Table* view. Check the switch Display &
 
 ### Column category bound, but no blocks.
 
-The mega table ignores the column category (note below the table in edit mode). It acts in the classic table, i.e. with template “Off”.
+Since 1.11 the mega table needs the switch Mega table → *Column category: one block per value*; without it the field is ignored (note below the table in edit mode). The classic table, i.e. template “Off”, always shows the blocks. Bars and waterfall ignore the field ([chapter 07](#tabletypes)).
+
+### Since 1.11 a row with row type “davon” is missing from its total.
+
+Intended: since 1.11 `davon` is a token, so the row counts as a part of its parent and goes into no total. Up to 1.10 it was an ordinary account row. If it should count, give it another row type such as `Account` ([chapter 07](#tabletypes)).
 
 ### Export/PDF looks different from the screen.
 
@@ -1035,6 +1126,14 @@ The period label is not readable or it is a fiscal year — set Columns & mega t
 ### The FC template shows December or August instead of November.
 
 December: since 1.9 the FC templates set the report month to “Last month of the analysed scenario”, and the forecast runs to December. For the sheet’s month choose “Fixed month” under Columns & mega table → Table → *Report month* or bind the Report month role. August: the template was applied before 1.9 (the report month is at its default) so apply it again. Or the FC measure has no values after August, so check the measure. If the month is right but the _YTD total is too small, the FC measure returns the forecast only and not AC&FC ([chapter 05](#reportmonth)).
+
+### A bookmark does not change the report month.
+
+Bookmarks store filters, slicers and visibility, but no formatting properties, so a fixed report month from the format pane stays put. Bind the *Report month* role to a month table of its own with a slicer; the bookmark then stores the slicer selection. Your subtitle names the month with `{month}` ([chapter 05](#reportmonth)).
+
+### After T01D the table shows only 0 and 1.
+
+T01D sets *Decimals (values)* to 0 when applied, as every template writes its decimals; the sheet works in whole thousands. For values in millions, set the decimals again after applying the template ([chapter 05](#reportmonth)).
 
 ### The ROI tree does not fill the tile.
 
@@ -1088,10 +1187,11 @@ Edit mode only: a formula or total mixes stocks and flows without a token fixing
 
 Intended (cross-highlight, since 1.7): the Sankey shows the mark within the total — the whole gray, the marked part colored, “… 923 of 1 685 …” in the footer. All other views behave as if filtered. If the Sankey should filter too, switch the interaction in Power BI Desktop under Format → *Edit interactions* on the triggering visual to the filter icon (chapter 09).
 
-## 12 · Version note 1.10.0.0
+## 12 · Version note 1.11.0.0
 
-This documentation describes **version 1.10.0.0** of 28 November 2026 (GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358`). The visual is not listed in Microsoft AppSource and therefore not certified by Microsoft. Field roles, property names and the saved toolbar state are stable since 1.0; every new setting is off by default or behaves as before. Changed defaults since 1.2: in edit mode without fields the start hub appears instead of the demo statement (1.3); since 1.5 scaling following IBCS 2.0 / ISO 24896 is the default, so existing reports change their picture.
+This documentation describes **version 1.11.0.0** of 29 November 2026 (GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358`). The visual is not listed in Microsoft AppSource and therefore not certified by Microsoft. Field roles, property names and the saved toolbar state are stable since 1.0; every new setting is off by default or behaves as before. Changed defaults since 1.2: in edit mode without fields the start hub appears instead of the demo statement (1.3); since 1.5 scaling following IBCS 2.0 / ISO 24896 is the default, so existing reports change their picture.
 
+- **1.11.0.0 · Table types, neutral variances, black-and-white print, comments in the report:** of-which rows (row-type token `davon` or *Of-which rows*), *Top N with rest*, *Column category: one block per value* in the mega table, neutral variances (token `neutral` or *Neutral variances (rows)*, with their own color), the *Black-and-white print* preset with cross-hatching, the *Comments* card with comment mode, *Source*, *Data status* and *Adjustment note* in the title block, the placeholders `{month}`, `{mon}`, `{ytd}` and `{year}` in the title texts, and focus that stays on its control after a redraw. The description of blue / orange is corrected (not distinguishable in black-and-white print). No new role. Without the new settings and tokens existing reports render as in 1.10; only a row whose row type already reads “davon” is now an of-which row.
 - **1.10.0.0 · ROI tree 11A, ellipse on a value, scale from a measure:** *Cards fill the tile* (off by default, the 11A template switches it on), addresses `Row@Period[@Scenario]` in *Highlight rows* and *Ellipse around* for the tree and the mega table, the roles *Scale maximum* and *Variance scale maximum*, *Scale maximum-minimum (values)* and scale values in the DOM (`<g data-icd="scale">`). Includes the report month from 1.9.0.0. Without the new settings and roles existing reports render as in 1.8.5, except for two notation fixes in the tree (number above the higher of column and PL outline, scenario tags AC · FC · PL inside the card) and the rings that an existing highlight with an ellipse now also draws in the tree. An address with “@” that hit nothing so far now highlights its row.
 - **1.9.0.0 · Report month (not released on its own, included in 1.10.0.0):** the month of the month block, the end of the _YTD window and the “_Nov” marker are selectable (last month with AC data as the default, last month of the analysed scenario, last month of the period, fixed month), plus the *Report month* role for a separate slicer. The FC templates set the last month of the analysed scenario when applied. Without the setting and the role existing reports render as in 1.8.5.
 - **1.8.5.0 · Frozen column header:** When the classic table is wider than the tile, the frozen column header sits exactly over its columns again, unscrolled and while scrolling sideways (up to 1.8.4 it was squeezed and moved up to 134 px to the left). With more than 300 rows the header also follows the column widths of the row window currently shown.
@@ -1119,13 +1219,13 @@ This documentation describes **version 1.10.0.0** of 28 November 2026 (GUID `pnl
 
 The complete version history is in the [CHANGELOG](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/CHANGELOG.md) (German).
 
-**P&L Statement byDatenWG** · Version 1.10.0.0
+**P&L Statement byDatenWG** · Version 1.11.0.0
 
 Sister visual: [ChartKitchen byDatenWG – documentation](../chartkitchen-doku_en.html) · For IT & admins: [Security & deployment](../visuals-sicherheit_en.html)
 
 Contact: Michael Tenner · [michael.tenner84@gmail.com](mailto:michael.tenner84@gmail.com)
 
-Quick start: [pnl-schnellstart_en.html](../pnl-schnellstart_en.html) · Download: [.pbiviz 1.10.0.0](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.10.0.0.pbiviz) · Source code and changelog: [pnlByDatenWG in the repository](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/pnlByDatenWG) · For AI agents: [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)
+Quick start: [pnl-schnellstart_en.html](../pnl-schnellstart_en.html) · Download: [.pbiviz 1.11.0.0](https://raw.githubusercontent.com/Losveratos/PowerBI-Kitchen-/main/pnlByDatenWG/dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.11.0.0.pbiviz) · Source code and changelog: [pnlByDatenWG in the repository](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/pnlByDatenWG) · For AI agents: [AGENT-GUIDE](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/pnlByDatenWG/AGENT-GUIDE.md)
 
 > Notation follows the IBCS® Standards 2.0 (ISO 24896) of the IBCS Association (CC BY-SA 4.0, ibcs.com). Documented deviation: teal replaces the IBCS variance green to stay readable with red–green color-vision deficiency. IBCS® is a registered trademark of the IBCS Institute. This visual is not certified by the IBCS Association and is not affiliated with it.
 

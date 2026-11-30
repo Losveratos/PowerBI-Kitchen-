@@ -333,8 +333,9 @@ const GERMAN = /[äöüÄÖÜß„]|\b(und|oder|nicht|Zeile|Zeilen|Spalte|Spalte
     // 1.1 Paket B: scenario names after numbers, the empty state last
     // 1.7: the exceptions card (⚡) right after the display card whose toolbar group writes it
     // 1.7 polish: the toolbar colours right after the exceptions, the layout (maximize) right after the style
-    check("Pane: card order columns → display → exceptions (1.7) → toolbar colours (1.7) → numbers → scenario names → style → layout (1.7) → title → hierarchy → stocks & flows (1.7) → empty state",
-        C.order.join(",") === "columns,toolbar,exceptions,toolbarColors,numbers,labels,style,layout,titleBlock,hierarchy,statement,emptyState", C.order.join(","));
+    // 1.11: the comments card (comment mode) right after the title block, whose footnotes carry the comments
+    check("Pane: card order columns → display → exceptions (1.7) → toolbar colours (1.7) → numbers → scenario names → style → layout (1.7) → title → comments (1.11) → hierarchy → stocks & flows (1.7) → empty state",
+        C.order.join(",") === "columns,toolbar,exceptions,toolbarColors,numbers,labels,style,layout,titleBlock,commentsPanel,hierarchy,statement,emptyState", C.order.join(","));
     // 1.2: the mega table group (template dropdown) comes first — the owner could not find it
     check("Pane: columns card = mega table | table (tree group gated), style card = colors | type | behavior",
         C.groups[0].startsWith("columns:columnsMega|columnsGeneral") && C.groups.includes("style:styleColors|styleType|styleBehavior"), C.groups.join(" ; "));

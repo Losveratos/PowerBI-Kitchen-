@@ -56,6 +56,14 @@ export interface InputRow {
     flow?: boolean;
     /** 1.8 (B07) number format of a KPI row (row-type token factor / amount / pct); absent = percent */
     kfmt?: KpiFormat;
+    /**
+     * 1.11 "davon" row (row-type token davon / thereof / of-which): a part of
+     * its parent shown below it, smaller and quieter, and never summed into it
+     * (IBCS "thereof"). Absent = an ordinary row.
+     */
+    thereof?: boolean;
+    /** 1.11 neutral variance (row-type token neutral or style.neutralList): Δ is shown, but rated neither good nor bad */
+    neutral?: boolean;
     values: Partial<Record<Scenario, number | null>>;
     /** Monthly series (aligned to PnlModel.months) for sparklines; signed like values. */
     series?: Partial<Record<Scenario, (number | null)[]>>;
@@ -151,6 +159,10 @@ export interface LevelInputRow {
     flow?: boolean;
     /** 1.8 KPI number format (see InputRow.kfmt) */
     kfmt?: KpiFormat;
+    /** 1.11 "davon" row (see InputRow.thereof) */
+    thereof?: boolean;
+    /** 1.11 neutral variance (see InputRow.neutral) */
+    neutral?: boolean;
     values: Partial<Record<Scenario, number | null>>;
     month: string | null;
     comment: string | null;
@@ -398,10 +410,12 @@ export function dropActuals(rows: InputRow[], months: string[], labels: string[]
  * double counting.
  */
 export function rowsFromLevels(
-    rows: LevelInputRow[], sort: PeriodSort = "auto"
+    rows: LevelInputRow[], sort: PeriodSort = "auto", thereofNames?: ReadonlySet<string>
 ): { rows: InputRow[]; months: string[] } {
     const synth = new Map<string, InputRow>();
     const leaves: (InputRow & { month: string | null })[] = [];
+    /** 1.11 path id of a leaf whose own id differs from it (account bound): davon rows below it attach to it */
+    const leafAt = new Map<string, string>();
 
     for (const r of rows) {
         const path: string[] = [];
@@ -430,6 +444,7 @@ export function rowsFromLevels(
         }
 
         const leafId = (r.account ?? "").trim() || pref[path.length - 1];
+        if (leafId !== pref[path.length - 1] && !leafAt.has(pref[path.length - 1])) { leafAt.set(pref[path.length - 1], leafId); }
         leaves.push({
             id: leafId,
             parent: path.length > 1 ? pref[path.length - 2] : null,
@@ -443,6 +458,7 @@ export function rowsFromLevels(
             // a row without a token stays shaped exactly as before
             ...(r.stock ? { stock: r.stock } : {}), ...(r.flow ? { flow: true } : {}),
             ...(r.kfmt ? { kfmt: r.kfmt } : {}),
+            ...(r.thereof ? { thereof: true } : {}), ...(r.neutral ? { neutral: true } : {}),
         });
     }
 
@@ -451,6 +467,29 @@ export function rowsFromLevels(
     const agg = aggregateMonthly(leaves, sort);
     // a real data row at a synthetic parent's path replaces the synthetic
     for (const leaf of agg.rows) { synth.delete(leaf.id); }
+    // 1.11 davon rows: by name (columns.thereofList) on the leaves, and a placeholder that holds
+    // nothing but davon rows below a posted account with an id of its own gives them to that account
+    if (thereofNames && thereofNames.size > 0) {
+        for (const r of agg.rows) {
+            if ((r.rowType === "account" || r.rowType === "subtotal")
+                && (thereofNames.has(r.name.trim().toLowerCase()) || thereofNames.has(r.id.trim().toLowerCase()))) { r.thereof = true; }
+        }
+    }
+    if (leafAt.size > 0 && agg.rows.some(r => r.thereof)) {
+        const kidsOf = new Map<string, InputRow[]>();
+        for (const r of [...synth.values(), ...agg.rows]) {
+            if (r.parent == null) { continue; }
+            const l = kidsOf.get(r.parent);
+            if (l) { l.push(r); } else { kidsOf.set(r.parent, [r]); }
+        }
+        for (const [sid] of [...synth]) {
+            const owner = leafAt.get(sid);
+            const kids = kidsOf.get(sid) ?? [];
+            if (!owner || kids.length === 0 || !kids.every(k => k.thereof)) { continue; }
+            for (const k of kids) { k.parent = owner; }
+            synth.delete(sid);
+        }
+    }
     const out = [...synth.values(), ...agg.rows];
 
     // synthetic parents inherit the smallest child sort — otherwise their
@@ -498,7 +537,7 @@ export function rowsFromLevels(
         for (const r of out) {
             if (r.index !== -1) { continue; } // only generated rows
             const kids = (childrenOf.get(r.id) ?? [])
-                .filter(c => c.rowType === "account" || c.rowType === "subtotal");
+                .filter(c => (c.rowType === "account" || c.rowType === "subtotal") && !c.thereof);
             if (kids.length === 0) { continue; }
             const allDisp = kids.every(c => c.displayInvert);
             const allVar = kids.every(c => c.varianceInvert);
@@ -518,6 +557,13 @@ function classifyRowType(s: string): RowType {
     if (s.startsWith("sep") || s.startsWith("trenn") || s.startsWith("leer")) { return "separator"; }
     return "account";
 }
+
+/**
+ * 1.11 row-type tokens of a "davon" row (part of its parent, not summed) and
+ * of a neutral variance (Δ without a good / bad rating)
+ */
+export const THEREOF_TOKENS = ["davon", "thereof", "ofwhich", "of-which", "darunter", "うち"];
+export const NEUTRAL_TOKENS = ["neutral", "neutr", "wertneutral"];
 
 /** 1.7 tokens of the row-type cell: a stock (stand at the end of the window) … */
 export const STOCK_TOKENS = ["stock", "bestand", "balance", "stichtag", "point"];
@@ -548,6 +594,10 @@ export interface RowTypeInfo {
     flow: boolean;
     /** 1.8 KPI number format token (only on KPI rows); null = none (percent) */
     kfmt?: KpiFormat | null;
+    /** 1.11 davon token (only on account / subtotal rows) */
+    thereof?: boolean;
+    /** 1.11 neutral token */
+    neutral?: boolean;
 }
 
 /**
@@ -567,6 +617,7 @@ export function parseRowTypeInfo(raw: unknown): RowTypeInfo {
     let stock: StockAgg | null = null;
     let flow = false;
     let kfmt: KpiFormat | null = null;
+    let thereof = false; let neutral = false;
     const rest: string[] = [];
     for (const t of toks) {
         if (STOCK_TOKENS.includes(t)) { stock = "last"; flow = false; }
@@ -574,6 +625,9 @@ export function parseRowTypeInfo(raw: unknown): RowTypeInfo {
         else if (FLOW_TOKENS.includes(t)) { stock = null; flow = true; }
         // 1.8 "KPI factor", "Kennzahl Betrag": the number format of a KPI row
         else if (Object.prototype.hasOwnProperty.call(KPI_FORMAT_TOKENS, t)) { kfmt = KPI_FORMAT_TOKENS[t]; }
+        // 1.11 "Account davon", "davon", "Account neutral"
+        else if (THEREOF_TOKENS.includes(t)) { thereof = true; }
+        else if (NEUTRAL_TOKENS.includes(t)) { neutral = true; }
         else { rest.push(t); }
     }
     if (rest.length === toks.length) { return { rowType: classifyRowType(s), stock: null, flow: false }; }
@@ -587,7 +641,10 @@ export function parseRowTypeInfo(raw: unknown): RowTypeInfo {
     // a format token means something on a KPI row only; elsewhere it is ignored
     // "pct" is the default: it is read (the cell splits) but not stored, so an
     // explicit "KPI %" behaves exactly like "KPI"
-    return { rowType, stock, flow, ...(kfmt && kfmt !== "pct" && rowType === "kpi" ? { kfmt } : {}) };
+    return { rowType, stock, flow, ...(kfmt && kfmt !== "pct" && rowType === "kpi" ? { kfmt } : {}),
+        // a davon row is a part of an amount: on formula, margin and separator rows the token is ignored
+        ...(thereof && (rowType === "account" || rowType === "subtotal") ? { thereof: true } : {}),
+        ...(neutral && rowType !== "separator" ? { neutral: true } : {}) };
 }
 
 export function parseRowType(raw: unknown): RowType {
@@ -783,7 +840,7 @@ function classifyStock(byId: Map<string, PnlNode>, resolve: (id: string) => PnlN
             const def = (n.row.formulaDef ?? "").trim();
             try { parts = def === "" ? [] : astRefs(parseFormula(def), resolve); } catch { parts = []; }
         } else if (t !== "separator") {
-            parts = n.children.filter(c => c.row.rowType === "account" || c.row.rowType === "subtotal");
+            parts = n.children.filter(c => (c.row.rowType === "account" || c.row.rowType === "subtotal") && !c.row.thereof);
         }
         for (const p of parts) { visit(p); }
         const stocks = parts.filter(p => p.stock != null);
@@ -810,10 +867,15 @@ function classifyStock(byId: Map<string, PnlNode>, resolve: (id: string) => PnlN
     for (const n of byId.values()) { visit(n); }
 }
 
-/** Sum contribution of a node into its parent: accounts and subtotals count, ratio/separator rows never do. */
-function contributes(node: PnlNode): boolean {
+/**
+ * Sum contribution of a node into its parent: accounts and subtotals count,
+ * ratio/separator rows never do, and neither does a 1.11 "davon" row (a part
+ * of its parent that is already inside the parent's other children or its own
+ * value).
+ */
+export function contributes(node: PnlNode): boolean {
     const t = node.row.rowType;
-    return t === "account" || t === "subtotal";
+    return (t === "account" || t === "subtotal") && !node.row.thereof;
 }
 
 /** per-scenario sum of the contributing children (null when no child carries a value) */
@@ -1542,7 +1604,7 @@ export function sumSafeRound(roots: PnlNode[], read: (n: PnlNode) => number | nu
     if (!(quantum > 0) || !isFinite(quantum)) { return out; }
     const q = (v: number): number => Math.round((v / quantum) * 1e6) / 1e6;
     const rnd = (x: number): number => (x < 0 ? -1 : 1) * Math.round(Math.abs(x));
-    const distributable = (n: PnlNode): boolean => n.row.rowType === "account" || n.row.rowType === "subtotal";
+    const distributable = (n: PnlNode): boolean => contributes(n);
     const visit = (n: PnlNode, printed: number | null): void => {
         const t = n.row.rowType;
         const v = t === "kpi" || t === "separator" ? null : read(n);

@@ -73,6 +73,8 @@ const C_LIGHT = {
     ibcsGood: "#8CB400", ibcsBad: "#FF2600",
     /** blue / orange preset (ColorBrewer, ChartKitchen colors.variancePreset) */
     boGood: "#2C7BB6", boBad: "#E66101",
+    /** 1.11 neutral variance (IBCS blue) and the black-and-white print preset (gray, bad cross-hatched) */
+    neutral: "#3A6FB0", bwGood: "#6E6E6E", bwBad: "#1A1A1A", bwNeutral: "#8C8C8C",
     comment: "#0064FF", loading: "#B35C00",
     // driver tree
     cardEdge: "#E3E1DC", cardEdgeHover: "#C6C3BC", elbow: "#B4B4B4", refGray: "#9A9A9A",
@@ -106,6 +108,7 @@ const C_DARK: typeof C_LIGHT = {
     tealGood: "#3FB3C2", tealBad: "#E4635F",
     ibcsGood: "#9CCB19", ibcsBad: "#FF5A3C",
     boGood: "#5BA3DC", boBad: "#F0821E",
+    neutral: "#6FA0DC", bwGood: "#9A9A9A", bwBad: "#E6E6E6", bwNeutral: "#7A7A7A",
     comment: "#6EA8FF", loading: "#E0913A",
     cardEdge: "#3F3F3F", cardEdgeHover: "#5E5E5E", elbow: "#6E6E6E", refGray: "#7A7A7A",
     ctlEdge: "#4A4A4A", ctlHover: "#30302C",
@@ -129,6 +132,7 @@ const C = { ...C_LIGHT };
 function hcPalette(fg: string, bg: string): Partial<typeof C_LIGHT> {
     const out: Partial<Record<keyof typeof C_LIGHT, string>> = {};
     for (const k of ["ac", "py", "text", "soft", "line", "gridSoft", "tealGood", "tealBad", "ibcsGood", "ibcsBad", "boGood", "boBad",
+        "neutral", "bwGood", "bwBad", "bwNeutral",
         "comment", "loading", "cardEdge", "cardEdgeHover", "elbow", "refGray", "ctlEdge"] as (keyof typeof C_LIGHT)[]) { out[k] = fg; }
     for (const k of ["ctlHover", "paper", "onInk", "wash"] as (keyof typeof C_LIGHT)[]) { out[k] = bg; }
     return out;
@@ -351,6 +355,8 @@ interface ExcPlan {
 }
 /** id prefix of a ⚡ rest row / card / band (never a real row id) */
 const EXC_REST = "__exc_rest__";
+/** "Other …" rows stay last when the mega table sorts; 1.11 Top N puts them into its rest */
+const OTHER_RX = /^(other|others|sonstige|übrige|rest|otros|otras|resto)\b|^その他/i;
 /** threshold steps of the ⚡ stepper (whole percent) */
 const EXC_STEPS = [1, 2, 3, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100];
 
@@ -730,6 +736,8 @@ export class Visual implements IVisual {
      * null. null = no highlight or not the Sankey (see hlSelect).
      */
     private hlFull: PnlModel | null = null;
+    /** 1.11 parsed style.neutralList (re-read when the text changes) */
+    private neutralCache: { raw: string; set: Set<string> } | null = null;
     /** 1.7 cross-highlight: the whole and the marked part in its shape (the Sankey's pair) */
     private hlWhole: PnlModel | null = null;
     private hlPart: PnlModel | null = null;
@@ -753,6 +761,13 @@ export class Visual implements IVisual {
     private hlTotalVer = -1;
     private has: Record<Scenario, boolean> = { ac: false, py: false, pl: false, fc: false, fcfy: false, plfy: false };
     private comments: { n: number; node: PnlNode; text: string }[] = [];
+    /** 1.11 comments entered in the report (commentsPanel.userComments JSON), by row id */
+    private userComments = new Map<string, string>();
+    /** 1.11 the JSON just written, until the host echoes it (TTL in updates) */
+    private pendingComments: { json: string; ttl: number } | null = null;
+    private commentEditor: HTMLElement | null = null;
+    /** 1.11 the comment of the bound field per row, before the entered one joined it */
+    private origComment = new WeakMap<InputRow, string | null>();
     private locale = "en-US";
     /** the host's localization manager (null in hosts that offer none) */
     private locMgr: powerbi.extensibility.ILocalizationManager | null = null;
@@ -1026,7 +1041,7 @@ export class Visual implements IVisual {
     /** 1.7 per render: rest rows / cards / bands built from the folded members */
     private excRestCount = 0;
     /** 1.7 per render: rest node id → its members (sum-safe values, selection, highlight twin) */
-    private excRests = new Map<string, { node: PnlNode; members: PnlNode[] }>();
+    private excRests = new Map<string, { node: PnlNode; members: PnlNode[]; topN?: boolean }>();
     /** 1.7 per render: rest node id → the same rest over the whole (cross-highlight) */
     private excRestTwin = new Map<string, PnlNode>();
     /** 1.7 per render: node id → an exception in the node or below it */
@@ -1138,6 +1153,9 @@ export class Visual implements IVisual {
                 this.geoCache = null;
                 this.resetSelection();
             }
+            // 1.11 comments entered in the report join the comment field of their row
+            this.syncUserComments(dataView);
+            this.applyUserComments();
             this.syncSelectionColumn(dataView);
             this.buildStatusWarnings();
             this.syncMegaTemplate(dataView);
@@ -1231,6 +1249,9 @@ export class Visual implements IVisual {
         const parts: string[] = ["ps:" + this.periodSortMode()];
         // 1.7 statement.stockMode decides the aggregation of the rows (parse-time)
         if (this.stockMode() !== "auto") { parts.push("sm:" + this.stockMode()); }
+        // 1.11 the davon list changes the sums (parse-time)
+        const tl = String(this.settings?.columnsCard?.thereofList?.value ?? "").trim();
+        if (tl !== "") { parts.push("tl:" + tl.toLowerCase()); }
         for (const c of cat.categories ?? []) {
             const v = c.values;
             parts.push((c.source.queryName ?? c.source.displayName ?? "") + "#" + v.length
@@ -1551,7 +1572,7 @@ export class Visual implements IVisual {
             return v;
         };
         /** the row attributes written straight into the row (1.8.2: no temporary object per row) */
-        const setAttrs = <T extends Pick<LevelInputRow, "rowType" | "formulaDef" | "sign" | "displayInvert" | "varianceInvert" | "comment" | "stock" | "flow" | "kfmt">>(o: T, i: number): T => {
+        const setAttrs = <T extends Pick<LevelInputRow, "rowType" | "formulaDef" | "sign" | "displayInvert" | "varianceInvert" | "comment" | "stock" | "flow" | "kfmt" | "thereof" | "neutral">>(o: T, i: number): T => {
             const info = rowTypeOf(i);
             o.rowType = info.rowType;
             o.formulaDef = txt(formulaCol, i);
@@ -1563,6 +1584,9 @@ export class Visual implements IVisual {
             if (info.stock) { o.stock = info.stock; }
             if (info.flow) { o.flow = true; }
             if (info.kfmt) { o.kfmt = info.kfmt; }
+            // 1.11 davon / neutral tokens
+            if (info.thereof) { o.thereof = true; }
+            if (info.neutral) { o.neutral = true; }
             return o;
         };
 
@@ -1587,8 +1611,8 @@ export class Visual implements IVisual {
                     index: i,
                 } as LevelInputRow, i));
             }
-            const lr = rowsFromLevels(lrows, sortMode);
-            return { rows: this.trimUnposted(lr.rows, lr.months, only, marked), months: lr.months, rowCount: n, has };
+            const lr = rowsFromLevels(lrows, sortMode, this.nameSet(this.settings?.columnsCard?.thereofList?.value));
+            return { rows: this.applyThereofList(this.trimUnposted(lr.rows, lr.months, only, marked)), months: lr.months, rowCount: n, has };
         }
         if (!idCol) { return null; }
 
@@ -1609,7 +1633,49 @@ export class Visual implements IVisual {
             } as InputRow & { month: string | null }, i));
         }
         const agg = aggregateMonthly(raw, sortMode);
-        return { rows: this.trimUnposted(agg.rows, agg.months, only, marked), months: agg.months, rowCount: n, has };
+        return { rows: this.applyThereofList(this.trimUnposted(agg.rows, agg.months, only, marked)), months: agg.months, rowCount: n, has };
+    }
+
+    /**
+     * 1.11 columns.thereofList: the named rows (name or id, case-insensitive, comma-separated) are
+     * "davon" rows like the row-type token davon: shown below their parent, smaller, never summed.
+     * Only account and subtotal rows qualify. Parse-time (the sums change), so the list is part of
+     * the fingerprint.
+     */
+    private applyThereofList(rows: InputRow[]): InputRow[] {
+        const set = this.nameSet(this.settings?.columnsCard?.thereofList?.value);
+        if (set.size === 0) { return rows; }
+        for (const r of rows) {
+            if (r.rowType !== "account" && r.rowType !== "subtotal") { continue; }
+            if (set.has(r.name.trim().toLowerCase()) || set.has(r.id.trim().toLowerCase())) { r.thereof = true; }
+        }
+        return rows;
+    }
+
+    /** a comma-separated name list of the pane, trimmed and lower-cased (1.11) */
+    private nameSet(raw: unknown): Set<string> {
+        return new Set(String(raw ?? "").split(",").map(x => x.trim().toLowerCase()).filter(x => x !== ""));
+    }
+
+    /** 1.11 a neutral variance: the row-type token neutral or style.neutralList (read at render time) */
+    private isNeutral(node: PnlNode | null | undefined): boolean {
+        if (!node) { return false; }
+        if (node.row.neutral) { return true; }
+        const set = this.neutralSet();
+        return set.size > 0 && (set.has(node.row.name.trim().toLowerCase()) || set.has(node.row.id.trim().toLowerCase()));
+    }
+    /** 1.11 the statement carries a neutral row (the legend then names the neutral colour) */
+    private modelHasNeutral(): boolean {
+        if (!this.model) { return false; }
+        for (const n of this.model.byId.values()) { if (this.isNeutral(n)) { return true; } }
+        return false;
+    }
+    private neutralSet(): Set<string> {
+        const raw = String(this.settings?.styleCard?.neutralList?.value ?? "");
+        if (this.neutralCache && this.neutralCache.raw === raw) { return this.neutralCache.set; }
+        const set = this.nameSet(raw);
+        this.neutralCache = { raw, set };
+        return set;
     }
 
     /**
@@ -2367,10 +2433,10 @@ export class Visual implements IVisual {
      * name) wins when set; "auto" — the default — follows the older
      * style.colorMode switch, so reports saved before 1.1 keep their colours.
      */
-    private varianceMode(): "teal" | "ibcs" | "blueOrange" {
+    private varianceMode(): "teal" | "ibcs" | "blueOrange" | "bw" {
         const st = this.settings.styleCard;
         const p = String(st.variancePreset?.value?.value ?? "auto");
-        if (p === "teal" || p === "ibcs" || p === "blueOrange") { return p; }
+        if (p === "teal" || p === "ibcs" || p === "blueOrange" || p === "bw") { return p; }
         return String(st.colorMode.value.value) === "ibcs" ? "ibcs" : "teal";
     }
     private goodColor(): string {
@@ -2378,14 +2444,29 @@ export class Visual implements IVisual {
         const o = this.settings.styleCard.goodColor.value?.value;
         if (o) { return o; }
         const m = this.varianceMode();
-        return m === "ibcs" ? C.ibcsGood : m === "blueOrange" ? C.boGood : C.tealGood;
+        return m === "ibcs" ? C.ibcsGood : m === "blueOrange" ? C.boGood : m === "bw" ? C.bwGood : C.tealGood;
     }
     private badColor(): string {
         if (this.hc) { return this.hc.fg; }
         const o = this.settings.styleCard.badColor.value?.value;
         if (o) { return o; }
         const m = this.varianceMode();
-        return m === "ibcs" ? C.ibcsBad : m === "blueOrange" ? C.boBad : C.tealBad;
+        return m === "ibcs" ? C.ibcsBad : m === "blueOrange" ? C.boBad : m === "bw" ? C.bwBad : C.tealBad;
+    }
+    /** 1.11 colour of a neutral variance: the picker, else blue (black-and-white print: middle gray) */
+    private neutralColorOf(): string {
+        if (this.hc) { return this.hc.fg; }
+        const o = this.settings.styleCard.neutralColor?.value?.value;
+        if (o) { return o; }
+        return this.varianceMode() === "bw" ? C.bwNeutral : C.neutral;
+    }
+    /** 1.11 the variance colour of a row: neutral rows in the neutral colour, else good / bad */
+    private vCol(node: PnlNode | null | undefined, good: boolean): string {
+        return this.isNeutral(node) ? this.neutralColorOf() : good ? this.goodColor() : this.badColor();
+    }
+    /** 1.11 black-and-white print preset: unfavourable elements get a cross-hatch as a second channel */
+    private bwOn(): boolean {
+        return !this.hc && this.varianceMode() === "bw" && !this.settings.styleCard.badColor.value?.value;
     }
     /**
      * Accent of the interactive chrome (active toolbar buttons, the back button
@@ -4556,7 +4637,10 @@ export class Visual implements IVisual {
             try { this.renderView(); } finally { this.ui = ui; }
             return;
         }
+        // 1.11 keyboard focus survives the rebuild (a fold by Enter, a toolbar button by Space)
+        const fk = this.focusKey();
         this.renderView();
+        if (fk) { this.restoreFocus(fk); }
         // 1.4 the hub's demo page (no fields, emptyState.mode = hub) carries the hub's bottom bar too
         if (this.demo && !this.miniSpec && this.hubPage === "demo" && !this.hubOverlay && this.emptyMode() === "hub") {
             const f = this.hubFooter(0);
@@ -4565,12 +4649,49 @@ export class Visual implements IVisual {
         }
     }
 
+    /**
+     * 1.11 the focused control of the visual as a key that survives a rebuild: a fold control
+     * (data-pnl-kb + its label) or a button (its text, title and position among equal buttons)
+     */
+    private focusKey(): { sel: string; key: string; nth: number } | null {
+        const a = document.activeElement as HTMLElement | null;
+        if (!a || a === this.root || !this.root.contains(a)) { return null; }
+        const sig = (el: Element): string | null => {
+            const kb = el.getAttribute("data-pnl-kb");
+            if (kb) { return "kb|" + kb + "|" + (el.getAttribute("aria-label") ?? ""); }
+            if (el.tagName === "BUTTON") { return "btn|" + (el.textContent ?? "") + "|" + ((el as HTMLElement).title ?? ""); }
+            return null;
+        };
+        const key = sig(a);
+        if (!key) { return null; }
+        const sel = "[data-pnl-kb], button";
+        const same = Array.from(this.root.querySelectorAll(sel)).filter(el => sig(el) === key);
+        return { sel, key, nth: Math.max(0, same.indexOf(a)) };
+    }
+
+    /** 1.11 focus the control of the same key after a rebuild, unless the render placed the focus itself */
+    private restoreFocus(fk: { sel: string; key: string; nth: number }): void {
+        const a = document.activeElement;
+        if (a && a !== this.root && this.root.contains(a)) { return; }
+        const sig = (el: Element): string | null => {
+            const kb = el.getAttribute("data-pnl-kb");
+            if (kb) { return "kb|" + kb + "|" + (el.getAttribute("aria-label") ?? ""); }
+            if (el.tagName === "BUTTON") { return "btn|" + (el.textContent ?? "") + "|" + ((el as HTMLElement).title ?? ""); }
+            return null;
+        };
+        const same = Array.from(this.root.querySelectorAll(fk.sel)).filter(el => sig(el) === fk.key);
+        const el = (same[fk.nth] ?? same[0]) as HTMLElement | SVGElement | undefined;
+        if (el && typeof el.focus === "function") { el.focus({ preventScroll: true }); }
+    }
+
     private renderView(): void {
         // 1.9 every render decides the report month afresh (settings, role, scenario view)
         this.renderSeq++;
         if (!this.model || !this.ui) { return; }
         // 1.7 cross-highlight: the Sankey reads the marked part in the whole, every other view the filter model
         if (!this.hlSelect()) { this.renderEmpty(); return; }
+        // 1.11 the cross-highlight may have handed another model to this render: its rows get the entered comments too
+        if (this.userComments.size > 0) { this.applyUserComments(); }
         const model = this.model; const ui = this.ui;
         // 1.6: the view on screen — ui.view, or the first offered one. The tile
         // view belongs to the view it was opened from (tree or Sankey); any
@@ -5002,6 +5123,8 @@ export class Visual implements IVisual {
      */
     private appendCatNote(): void {
         if (!this.catBound || this.catInView() || !this.ui || this.view() === "tree" || this.view() === "sankey") { return; }
+        // 1.11 the mega table with columns.megaCategory uses the field
+        if (this.view() === "table" && this.megaInView() && this.megaCatOn()) { return; }
         if ((this.viewMode != null && this.viewMode < 1) || this.exporting()) { return; }
         const note = document.createElement("div");
         note.setAttribute("data-pnl", "cat-note");
@@ -5353,7 +5476,7 @@ export class Visual implements IVisual {
         const wrap = document.createElement("div");
         // 1.7 maximize: a compact head
         wrap.style.cssText = this.maxi() ? "padding:4px 4px 2px 4px;" : "padding:12px 14px 4px 14px;";
-        let msg = t.message.value.trim();
+        let msg = this.fillTokens(t.message.value.trim());
         // headline slot (1.1, IBCS 12-series): the message moves out of the bold
         // line above the title into a large line beside it; without an own
         // message it is the generated one (with or without autoMessage)
@@ -5378,15 +5501,25 @@ export class Visual implements IVisual {
         const mt = this.megaInView() ? this.megaToggles() : null;
         const megaScen = mt ? [mt.showPY ? "PY" : "", mt.showPL ? "PL" : "", mt.min].filter(Boolean).join(", ") : "";
         const megaRefs = mt ? activeRefs(mt).join(", ") : "";
+        // 1.11 titleBlock.adjusted: the measure line carries the asterisk of the adjustment footnote
+        const adjMark = String(t.adjusted?.value ?? "").trim() ? "*" : "";
         const lines = [
-            t.unitLine.value.trim() || (this.demo ? this.tr("UI_DemoUnit") : ""),
-            t.measureLine.value.trim() || (fmt.suffix
+            this.fillTokens(t.unitLine.value.trim()) || (this.demo ? this.tr("UI_DemoUnit") : ""),
+            (this.fillTokens(t.measureLine.value.trim()) || (fmt.suffix
                 ? this.tr("UI_TitleMeasureUnit", fmt.suffix + this.settings.numbersCard.unitText.value)
-                : this.tr("UI_TitleMeasure")),
-            t.periodLine.value.trim() || this.relabel([autoPeriod, mt
+                : this.tr("UI_TitleMeasure"))) + adjMark,
+            this.fillTokens(t.periodLine.value.trim()) || this.relabel([autoPeriod, mt
                 ? megaScen + (megaRefs ? ` · Δ ${megaRefs}` : "")
                 : scen && `${scen} · Δ ${this.ui!.ref.toUpperCase()}`].filter(Boolean).join(": ")),
         ].filter(s => s !== "");
+        // 1.11 comment mode: one quiet line says what a click on a row label does (edit mode, table view only)
+        if (this.commentMode() && this.view() !== "tree" && this.view() !== "sankey") {
+            const cm = document.createElement("div");
+            cm.setAttribute("data-pnl", "cmt-mode");
+            cm.style.cssText = `font-size:${this.kpx(10)};color:${C.comment};margin-bottom:${this.kpx(4)};`;
+            cm.textContent = "✎ " + this.tr("UI_CmtMode");
+            wrap.appendChild(cm);
+        }
         const lineHost = hl ? document.createElement("div") : wrap;
         lines.forEach((line, i) => {
             const el = document.createElement("div");
@@ -6018,25 +6151,39 @@ export class Visual implements IVisual {
         if (mt ? shown.has("PL") : this.has.pl || this.has.plfy) { item(this.legendChip("pl"), lg("PL", "UI_LgPl")); }
         if (mt ? shown.has("FC") : this.has.fc || this.has.fcfy) { item(this.legendChip("fc"), lg("FC", "UI_LgFc")); }
         const g = document.createElement("span");
-        const sq = (color: string, hollow = false): HTMLElement => {
+        const sq = (color: string, hollow = false, cross = false): HTMLElement => {
             const el = document.createElement("span");
+            // 1.11 black-and-white print: the unfavourable chip cross-hatched like its bars
+            const crossBg = `background-color:${C.paper};background-image:repeating-linear-gradient(45deg,${color} 0 1.1px,transparent 1.1px 3.5px),` +
+                `repeating-linear-gradient(-45deg,${color} 0 1.1px,transparent 1.1px 3.5px);border:1px solid ${color};box-sizing:border-box;`;
             el.style.cssText = `display:inline-block;width:${this.kpx(10)};height:${this.kpx(10)};` +
-                (hollow ? `background:${C.paper};border:1.4px solid ${color};box-sizing:border-box;` : `background:${color};`) +
+                (cross ? crossBg : hollow ? `background:${C.paper};border:1.4px solid ${color};box-sizing:border-box;` : `background:${color};`) +
                 `margin:0 ${this.kpx(5)} 0 0;vertical-align:-1px;`;
             return el;
         };
         const fav = document.createElement("span"); fav.appendChild(sq(this.goodColor()));
         fav.appendChild(document.createTextNode(this.tr("UI_LgGood")));
         // high contrast: unfavourable is hollow, as in the mega table
-        const unfav = document.createElement("span"); unfav.appendChild(sq(this.badColor(), this.hc != null));
+        const unfav = document.createElement("span"); unfav.appendChild(sq(this.badColor(), this.hc != null, this.bwOn()));
         unfav.appendChild(document.createTextNode(this.tr("UI_LgBad")));
-        bar.appendChild(fav); bar.appendChild(unfav); bar.appendChild(g);
+        if (this.bwOn()) { unfav.setAttribute("data-pnl", "lg-bad-cross"); }
+        bar.appendChild(fav); bar.appendChild(unfav);
+        // 1.11 neutral variances get their own chip, only when the statement has some
+        if (this.modelHasNeutral()) {
+            const neu = document.createElement("span"); neu.setAttribute("data-pnl", "lg-neutral");
+            neu.appendChild(sq(this.neutralColorOf()));
+            neu.appendChild(document.createTextNode(this.tr("UI_LgNeutral")));
+            bar.appendChild(neu);
+        }
+        bar.appendChild(g);
         // (high contrast paints no teal — the deviation note would mislead there)
         if (this.varianceMode() !== "ibcs" && !this.hc) {
             const note = document.createElement("span");
             note.style.cssText = "font-style:italic;";
-            note.textContent = this.tr(this.varianceMode() === "blueOrange" ? "UI_LgBlueOrange" : "UI_LgTeal");
-            bar.appendChild(note);
+            const vm = this.varianceMode();
+            // 1.11 the bw note only while the cross-hatch is drawn (an own colour for unfavourable switches it off)
+            note.textContent = vm === "bw" && !this.bwOn() ? "" : this.tr(vm === "blueOrange" ? "UI_LgBlueOrange" : vm === "bw" ? "UI_LgBw" : "UI_LgTeal");
+            if (note.textContent) { bar.appendChild(note); }
         }
         // mega table: FC is never an axis there (it is the hatched minuend) —
         // the note names only the references that really draw a Δ axis
@@ -6565,7 +6712,7 @@ export class Visual implements IVisual {
         // 1.2 triangle marks widen the value scale of the bars view
         if (this.settings.columnsCard.barTriangles.value) { keyParts.push("tri"); }
         // 1.7 ⚡ hide in the waterfall: the folded steps change the cascade
-        if (this.excPlan()) { keyParts.push("exc", JSON.stringify(this.ui!.exc), this.ui!.collapsed.join("|")); }
+        if (this.excPlan()) { keyParts.push("exc", JSON.stringify(this.ui!.exc), this.ui!.collapsed.join("|"), "tn" + this.topNActive() + "|" + this.topNLabel(0)); }
         const key = keyParts.join("~");
         if (this.geoCache && this.geoCache.key === key) { return this.geoCache; }
 
@@ -6816,7 +6963,8 @@ export class Visual implements IVisual {
         const ui = this.ui!;
         const t = node.row.rowType;
         const isRatio = t === "kpi";
-        const isSum = t === "subtotal" || t === "formula";
+        // 1.11 a subtotal whose only children are davon rows is no sum of them: plain weight
+        const isSum = (t === "subtotal" && !(node.hasChildren && node.children.every(c => c.row.thereof))) || t === "formula";
         const indent = this.settings.hierarchyCard.indent.value;
 
         const row = document.createElement("div");
@@ -6855,6 +7003,12 @@ export class Visual implements IVisual {
             // keyboard (1.1): the label cell is the fold control — Tab, Enter / Space
             this.kbFold(name, open, node.row.name, toggle);
         }
+        // 1.11 comment mode (edit mode only): a click on the label opens the comment editor (not on a rest row)
+        if (this.commentMode() && !node.row.id.startsWith(EXC_REST) && node.row.id !== TOTAL_ID) {
+            name.style.cursor = "text";
+            name.setAttribute("data-pnl-cmt", "1");
+            name.onclick = (e: MouseEvent): void => { e.stopPropagation(); this.openCommentEditor(node, e); };
+        }
         // small account id (only when it differs from the display name and is not synthetic)
         const rid = node.row.id;
         // 1.7 ⚡ hide: a rest row "other (n)" — soft italic, its members in the tooltip
@@ -6868,7 +7022,12 @@ export class Visual implements IVisual {
         }
         if (node.isOrphanBucket) { name.appendChild(document.createTextNode("⚠ ")); }
         const label = document.createElement("span");
-        label.textContent = node.row.name;
+        // 1.11 a davon row: "davon …", smaller and in the soft ink
+        label.textContent = node.row.thereof ? this.thereofLabel(node.row.name) : node.row.name;
+        if (node.row.thereof) {
+            name.style.color = C.soft; name.style.fontSize = (geo.fs * 0.88).toFixed(1) + "px";
+            row.setAttribute("data-pnl-thereof", "1");
+        }
         name.appendChild(label);
         if (node.error) {
             const err = document.createElement("span");
@@ -6929,7 +7088,8 @@ export class Visual implements IVisual {
             row.setAttribute("data-pnl-rest", String(rest.members.length));
             const names = rest.members.slice(0, 12).map(m => m.row.name);
             if (rest.members.length > 12) { names.push("…"); }
-            name.title = this.tr("UI_ExcRestTip", names.join(" · "));
+            name.title = this.tr(rest.topN ? "UI_TopNRestTip" : "UI_ExcRestTip", names.join(" · "));
+            if (rest.topN) { row.setAttribute("data-pnl-topn", String(rest.members.length)); }
         }
         // one tooltip for the whole row — name, scenarios, Δ, comment (1.1)
         const tipBlock = (cols.find(c => c.block === "ytd") ?? cols.find(c => c.block != null))?.block ?? "ytd";
@@ -6977,14 +7137,16 @@ export class Visual implements IVisual {
                 cell.textContent = !isRatio && base != null && base !== 0 && v != null
                     ? fmt.pct(Math.abs(v / base)) : "";
             } else {
-                const v = this.blockVariance(node, c.block ?? "ytd", c.ref!, c.minuend!);
+                const v0 = this.blockVariance(node, c.block ?? "ytd", c.ref!, c.minuend!);
+                // 1.11 a neutral row: Δ elements in the neutral colour
+                const v = this.isNeutral(node) ? { ...v0, neutral: true } : v0;
                 // below materiality (columns.materialityAbs / Pct): soft ink; margin rows are exempt
                 // (1.7 ⚡: not from the exception rule — a margin that is no exception greys too)
                 const soft = !isRatio && mat(v.delta, v.deltaPct);
                 if (isRatio) {
                     cell = this.cell(c.kind === "bar" ? geo.barW : geo.pinW, "center", geo.fs - 1);
                     if (c.kind === "bar" && v.delta != null) {
-                        cell.style.color = quiet ? C.soft : v.good ? this.goodColor() : this.badColor();
+                        cell.style.color = quiet ? C.soft : this.vCol(node, v.good);
                         cell.style.fontStyle = "italic";
                         cell.textContent = node.row.kfmt ? this.kpiDelta(node, v.delta, fmt)
                             : fmt.pct(v.delta, true).replace("%", this.ppUnit());
@@ -7009,6 +7171,15 @@ export class Visual implements IVisual {
         // sum rules that sit on TOP of a subtotal row. The other rows keep their
         // look — dimming a whole statement to mark one line would make the page
         // restless and would touch the IBCS data ink
+        // 1.11 davon row: its figures small and soft as well (bar labels keep their own colour)
+        if (node.row.thereof) {
+            const kids = row.children;
+            for (let i = 1; i < kids.length; i++) {
+                const el = kids[i] as HTMLElement;
+                if (!el.style.color) { el.style.color = C.soft; }
+                el.style.fontSize = (geo.fs * 0.88).toFixed(1) + "px";
+            }
+        }
         // highlight band (columns.highlight, IBCS EMPHASIZE): ink at 7 % over every column
         if (this.isHighlighted(node)) {
             row.setAttribute("data-pnl-hl", "1");
@@ -7037,7 +7208,7 @@ export class Visual implements IVisual {
     private catCell(node: PnlNode, c: ColSpec, fmt: Fmt, geo: TableGeo, isSum: boolean, isRatio: boolean,
         mat: (d: number | null, p: number | null) => boolean): HTMLElement {
         const w = c.kind === "val" || c.kind === "pct" ? geo.valW : c.kind === "bar" ? geo.barW : geo.pinW;
-        const n = this.catNode(c.cat!, node);
+        const n = this.catNode(c.cat!, node) ?? this.catRest(c.cat!, node);
         if (!n) { return this.cell(w, c.kind === "val" ? "right" : "left", geo.fs); }
         // 1.9 a KPI row of a category reads its window in the category's own model (its operands
         // are the category's rows); value rows keep the reading they had up to 1.8
@@ -7055,7 +7226,7 @@ export class Visual implements IVisual {
             const cell = this.cell(c.kind === "bar" ? geo.barW : geo.pinW, "center", geo.fs - 1);
             if (c.kind === "bar" && v.delta != null) {
                 // 1.7 ⚡: the row of the whole statement decides (mat answers true for every Δ then)
-                cell.style.color = mat(null, null) ? C.soft : v.good ? this.goodColor() : this.badColor();
+                cell.style.color = mat(null, null) ? C.soft : this.vCol(n, v.good);
                 cell.style.fontStyle = "italic";
                 cell.textContent = n.row.kfmt ? this.kpiDelta(n, v.delta, fmt)
                     : fmt.pct(v.delta, true).replace("%", this.ppUnit());
@@ -7063,7 +7234,8 @@ export class Visual implements IVisual {
             return cell;
         }
         const soft = mat(v.delta, v.deltaPct);
-        return c.kind === "bar" ? this.deltaBarCell(v, c, geo, fmt, soft) : this.deltaPinCell(v, c, geo, fmt, soft);
+        const vn = this.isNeutral(node) ? { ...v, neutral: true } : v;
+        return c.kind === "bar" ? this.deltaBarCell(vn, c, geo, fmt, soft) : this.deltaPinCell(vn, c, geo, fmt, soft);
     }
 
     /** reference-scenario axis per IBCS: gray = PY, double line = PL, dashed = FC */
@@ -7081,6 +7253,21 @@ export class Visual implements IVisual {
         else { mk(x, "3,2", C.ac, 1); }
     }
 
+    /** 1.11 cross-hatch (both diagonals) of the black-and-white print: unfavourable bars and steps */
+    private crossPattern(svg: SVGSVGElement, ns: string, id: string, color: string): void {
+        const defs = document.createElementNS(ns, "defs");
+        const p = document.createElementNS(ns, "pattern");
+        p.setAttribute("id", id); p.setAttribute("width", "5"); p.setAttribute("height", "5");
+        p.setAttribute("patternUnits", "userSpaceOnUse");
+        p.setAttribute("data-pnl", "cross");
+        const r = document.createElementNS(ns, "rect");
+        r.setAttribute("width", "5"); r.setAttribute("height", "5"); r.setAttribute("fill", C.paper);
+        const l = document.createElementNS(ns, "path");
+        l.setAttribute("d", "M0,0 L5,5 M5,0 L0,5 M-1,4 L1,6 M4,-1 L6,1 M-1,1 L1,-1 M4,6 L6,4");
+        l.setAttribute("stroke", color); l.setAttribute("stroke-width", "1.1");
+        p.appendChild(r); p.appendChild(l); defs.appendChild(p); svg.appendChild(defs);
+    }
+
     private hatchPattern(svg: SVGSVGElement, ns: string, id: string, color: string): void {
         const defs = document.createElementNS(ns, "defs");
         const p = document.createElementNS(ns, "pattern");
@@ -7094,7 +7281,7 @@ export class Visual implements IVisual {
         p.appendChild(r); p.appendChild(l); defs.appendChild(p); svg.appendChild(defs);
     }
 
-    private deltaBarCell(v: { delta: number | null; good: boolean }, c: ColSpec,
+    private deltaBarCell(v: { delta: number | null; good: boolean; neutral?: boolean }, c: ColSpec,
         geo: { rowH: number; fs: number; barLabelFs: number; BAR_HALF: number; barW: number; maxAbsDelta: number; dPpu: number }, fmt: Fmt,
         soft = false, labelDelta: number | null = null): HTMLElement {
         const cell = this.cell(geo.barW, "left", geo.fs);
@@ -7105,14 +7292,16 @@ export class Visual implements IVisual {
             : geo.maxAbsDelta > 0 ? Math.min(Math.abs(v.delta) / geo.maxAbsDelta, 1) : 0;
         const len = Math.max(frac * geo.BAR_HALF, v.delta === 0 ? 0 : 1.5);
         const x = v.delta >= 0 ? mid : mid - len;
-        const color = soft ? C.soft : v.good ? this.goodColor() : this.badColor();
+        const color = soft ? C.soft : v.neutral ? this.neutralColorOf() : v.good ? this.goodColor() : this.badColor();
         const ns = "http://www.w3.org/2000/svg";
         const svg = document.createElementNS(ns, "svg") as SVGSVGElement;
         svg.setAttribute("width", String(w)); svg.setAttribute("height", String(h));
         svg.style.cssText = "display:block;";
-        const hatch = c.minuend === "fcfy";
-        const pid = `pnlh${Math.abs(v.delta).toFixed(2).replace(".", "")}${color.slice(1)}`;
-        if (hatch) { this.hatchPattern(svg, ns, pid, color); }
+        // 1.11 black-and-white print: an unfavourable bar is cross-hatched (second channel)
+        const cross = !soft && !v.good && !v.neutral && this.bwOn();
+        const hatch = c.minuend === "fcfy" || cross;
+        const pid = `pnlh${Math.abs(v.delta).toFixed(2).replace(".", "")}${color.slice(1)}${cross ? "x" : ""}`;
+        if (cross) { this.crossPattern(svg, ns, pid, color); } else if (hatch) { this.hatchPattern(svg, ns, pid, color); }
         this.drawAxis(svg, ns, mid, h, c.ref!);
         const rect = document.createElementNS(ns, "rect");
         rect.setAttribute("x", String(x)); rect.setAttribute("y", "2.5");
@@ -7160,7 +7349,7 @@ export class Visual implements IVisual {
         return svg;
     }
 
-    private deltaPinCell(v: { delta?: number | null; deltaPct: number | null; good: boolean }, c: ColSpec,
+    private deltaPinCell(v: { delta?: number | null; deltaPct: number | null; good: boolean; neutral?: boolean }, c: ColSpec,
         geo: { rowH: number; fs: number; barLabelFs: number; PIN_HALF: number; pinW: number; pinZone: boolean }, fmt: Fmt,
         soft = false): HTMLElement {
         const cell = this.cell(geo.pinW, "left", geo.fs);
@@ -7194,7 +7383,9 @@ export class Visual implements IVisual {
         const reg = geo.pinZone ? geo.PIN_HALF * 0.8 : geo.PIN_HALF;
         const dir = v.deltaPct >= 0 ? 1 : -1;
         const px = overflow && geo.pinZone ? mid + dir * geo.PIN_HALF : mid + (clamped / cap) * reg;
-        const color = soft ? C.soft : v.good ? this.goodColor() : this.badColor();
+        const color = soft ? C.soft : v.neutral ? this.neutralColorOf() : v.good ? this.goodColor() : this.badColor();
+        // 1.11 black-and-white print: an unfavourable pin head is a ring
+        const ring = !soft && !v.good && !v.neutral && this.bwOn();
         const svg = document.createElementNS(ns, "svg") as SVGSVGElement;
         svg.setAttribute("width", String(w)); svg.setAttribute("height", String(h));
         svg.style.cssText = "display:block;";
@@ -7211,6 +7402,9 @@ export class Visual implements IVisual {
                 head.setAttribute("fill", `url(#${this.pinHatchId()})`);
                 head.setAttribute("stroke", C.ac); head.setAttribute("stroke-width", "1");
                 head.setAttribute("data-pnl-fc", "1");
+            } else if (ring) {
+                head.setAttribute("fill", C.paper); head.setAttribute("stroke", color); head.setAttribute("stroke-width", "1.2");
+                head.setAttribute("data-pnl-bw", "1");
             } else { head.setAttribute("fill", color); }
             svg.appendChild(head);
             return head;
@@ -7273,10 +7467,12 @@ export class Visual implements IVisual {
                 value: skip ? null : read(n),
                 anchor: (root && t === "formula") || (n.stock != null && !inStock),
                 // 1.7 ⚡ hide: the sibling lists with the quiet steps folded into "other (n)"
-                children: skip ? [] : this.excKids(n).map(c => node(c, false, inStock || n.stock != null)),
+                // 1.11 a davon row is no step (it is a part of its parent)
+                children: skip ? [] : this.excKids(n).filter(c => !c.row.thereof).map(c => node(c, false, inStock || n.stock != null)),
             };
         };
-        return cascade(this.excRoots().map(r => node(r, true)), "value");
+        // 1.11 a davon row on the top level is no step either
+        return cascade(this.excRoots().filter(r => !r.row.thereof).map(r => node(r, true)), "value");
     }
 
     /** row-waterfall cell: floating segment or anchor bar in scenario notation */
@@ -7645,7 +7841,8 @@ export class Visual implements IVisual {
         }
         const kids: { child: PnlNode; op: FormulaOp }[] = [];
         for (const child of node.children) {
-            if (child.row.rowType === "separator") { continue; }
+            // 1.11 a davon row is no driver of its parent (tree and Sankey)
+            if (child.row.rowType === "separator" || child.row.thereof) { continue; }
             kids.push({ child, op: child.row.sign === -1 ? "−" : "+" });
         }
         return { kids, drill: true };
@@ -8484,7 +8681,7 @@ export class Visual implements IVisual {
         const colW = Math.min(slotW / 1.45, 18 * s);
         vals.forEach((d, i) => {
             if (d == null) { return; }
-            const color = goods[i] ? this.goodColor() : this.badColor();
+            const color = this.vCol(node, goods[i]);
             const cx = box.x + (i + 0.5) * slotW;
             const y = Math.min(yOf(d), zeroY);
             const h = Math.max(Math.abs(yOf(d) - zeroY), 0.8);
@@ -8527,7 +8724,7 @@ export class Visual implements IVisual {
 
         const va = this.treeVariance(node);
         const dRaw = va != null && acv != null && refv != null ? va.delta : null;
-        const vColor = va == null || va.good ? this.goodColor() : this.badColor();
+        const vColor = this.vCol(node, va == null || va.good);
 
         // ratios vary in percentage points (IBCS UN 4.1)
         const dText = dRaw == null ? ""
@@ -8716,7 +8913,7 @@ export class Visual implements IVisual {
 
         // ---- header: name + unit + Δ headline in the status colour
         const va = this.treeVariance(node);
-        const vColor = va == null ? null : (va.good ? this.goodColor() : this.badColor());
+        const vColor = va == null ? null : (this.vCol(node, va.good));
         const head = document.createElement("div");
         head.style.cssText = `display:flex;align-items:baseline;gap:${this.kpx(8)};margin-bottom:1px;`;
         const nm = document.createElement("div");
@@ -8855,7 +9052,7 @@ export class Visual implements IVisual {
         for (const sc of ["py", "pl", "fc"] as Scenario[]) {
             if (!this.has[sc]) { continue; }
             const v = this.ytdVariance(node, sc);
-            const col = v.delta == null ? null : (v.good ? this.goodColor() : this.badColor());
+            const col = v.delta == null ? null : (this.vCol(node, v.good));
             row([sc.toUpperCase(), num(this.ytdDisplay(node, sc)),
                 dNum(v.delta == null ? null : v.delta * inv),
                 v.deltaPct == null ? (v.delta == null ? "·" : this.relNa()) : fmt.pct(v.deltaPct * inv, true)],
@@ -8864,7 +9061,7 @@ export class Visual implements IVisual {
         }
         if (this.has.fcfy) {
             const fy = variance(node, "plfy", "fcfy");
-            const col = fy.delta == null ? null : (fy.good ? this.goodColor() : this.badColor());
+            const col = fy.delta == null ? null : (this.vCol(node, fy.good));
             row(["FY FC" + (this.has.plfy ? " · PL" : ""),
                 num(displayValue(node, "fcfy")),
                 this.has.plfy ? dNum(fy.delta == null ? null : fy.delta * inv) : "",
@@ -8946,7 +9143,7 @@ export class Visual implements IVisual {
         // 1.7 ⚡ "only exceptions": a card that is no exception steps back — grey
         // status, the whole card dimmed; exceptions keep their variance colour
         const exc = this.excOf(card.node);
-        const vColor = va == null ? null : exc === false ? C.soft : (va.good ? this.goodColor() : this.badColor());
+        const vColor = va == null ? null : exc === false ? C.soft : (this.vCol(card.node, va.good));
         if (exc != null) {
             g.setAttribute("data-pnl-exc", exc ? "1" : "0");
             if (!exc) { g.setAttribute("opacity", "0.5"); }
@@ -9448,7 +9645,7 @@ export class Visual implements IVisual {
         const unit = isRatio ? this.kpiUnit(node, fmt) : (fmt.suffix + this.settings.numbersCard.unitText.value).trim();
         // ---- head: name > formula > period, Δ headline in the status colour
         const va = this.treeVariance(node);
-        const vColor = va == null ? null : (va.good ? this.goodColor() : this.badColor());
+        const vColor = va == null ? null : (this.vCol(node, va.good));
         // the tile wears the same status edge as every card in the tree — quiet,
         // 3 px on the left, so the whole page speaks one colour language
         const edge = this.ui!.treeStatus ? vColor : null;
@@ -9722,7 +9919,7 @@ export class Visual implements IVisual {
         const ns = "http://www.w3.org/2000/svg";
         const ui = this.ui!;
         const va = this.treeVariance(node);
-        const vColor = va == null ? null : (va.good ? this.goodColor() : this.badColor());
+        const vColor = va == null ? null : (this.vCol(node, va.good));
         // status edge exactly as in the tree: 3 px on the left, in the variance
         // colour, and it follows the Status toggle of the toolbar
         const edge = ui.treeStatus ? vColor : null;
@@ -9943,7 +10140,7 @@ export class Visual implements IVisual {
         const dTot = vTot - refSum;
         const dTotRaw = dTot * inv;
         const totGood = node.row.varianceInvert ? dTotRaw < 0 : dTotRaw >= 0;
-        const totColor = totGood ? this.goodColor() : this.badColor();
+        const totColor = this.vCol(node, totGood);
         const pctTot = relDelta(vTot, refSum);
         const anyFc = stock ? endFc : fcSum !== 0;
 
@@ -10114,7 +10311,7 @@ export class Visual implements IVisual {
             line(bandStart - 4 * s, pinAxisY, bandEnd + 4 * s, pinAxisY, C.py, 2);
             line(cxTot - totW / 2 - 2 * s, pinAxisY, cxTot + totW / 2 + 2 * s, pinAxisY, C.py, 2);
             const pin = (x: number, pct: number, good: boolean, hollow: boolean): void => {
-                const color = good ? this.goodColor() : this.badColor();
+                const color = this.vCol(node, good);
                 const h = Math.max(2, (Math.abs(pct) / maxPct) * pinMax);
                 const yEnd = pct >= 0 ? pinAxisY - h : pinAxisY + h;
                 line(x, pinAxisY, x, yEnd, color, 2);
@@ -10190,7 +10387,7 @@ export class Visual implements IVisual {
         pts.forEach((p, i) => {
             const x = cx(i) - (hasTriCols ? colW * 0.18 : 0);
             if (p.d != null) {
-                const color = p.good ? this.goodColor() : this.badColor();
+                const color = this.vCol(node, p.good);
                 // flows: the floating step of the cumulated bridge; stocks: the Δ of
                 // the stands of this month, standing on the Δ axis (never cumulated)
                 const from = stock ? 0 : level;
@@ -11602,7 +11799,7 @@ export class Visual implements IVisual {
     }
 
     /** raw (calculation-signed) value of a scenario in a period block */
-    private megaRaw(node: PnlNode, block: "mtd" | "ytd" | "fy", s: Scenario): number | null {
+    private megaRaw(node: PnlNode, block: "mtd" | "ytd" | "fy", s: Scenario, model: PnlModel = this.model!): number | null {
         // FY outlook: the full-year measures (AC&FC, PL FY) as the engine rolls them
         if (block === "fy") { return node.computed[s] ?? null; }
         if (block === "mtd") {
@@ -11612,10 +11809,60 @@ export class Visual implements IVisual {
         // the period-matched YTD window of the classic table (see ytdDisplay);
         // 1.7 a stock always reads its window
         // 1.9 a KPI row over the window of a shifted report month
-        const kw = this.kpiWin(node, s);
+        // 1.11 `model`: a column category's own model (its formulas and stocks read their own rows)
+        const kw = this.kpiWin(node, s, model);
         if (kw !== undefined) { return kw; }
         if (!this.stockWin(node) && (this.ytdFull() || node.row.rowType === "kpi")) { return node.computed[s]; }
-        return this.ytdRawSum(node, s);
+        return this.ytdRawSum(node, s, model);
+    }
+
+    /** 1.11 a Top N / ⚡ rest row in a category of the classic table: the sum of its members in that category */
+    private catRest(cat: number, node: PnlNode): PnlNode | null {
+        const rest = this.excRests.get(node.row.id);
+        if (!rest) { return null; }
+        const ms = rest.members.map(m => this.catNode(cat, m)).filter((x): x is PnlNode => x != null);
+        return ms.length > 0 ? mergeNodes(ms, node.row.id, node.row.name, node.row.parent) : null;
+    }
+
+    /** 1.11 columns.megaCategory: the mega table repeats its YTD block (else its last one) per category value */
+    private megaCatOn(): boolean {
+        return this.catModels != null && this.settings?.columnsCard?.megaCategory?.value === true;
+    }
+
+    /**
+     * 1.11 the category blocks of the mega table: per category value one block of the kind the
+     * total repeats (YTD, else the last block), reading the category's model by row id. The
+     * synthetic total row and the rest rows (Top N, ⚡) are summed from the category's members.
+     */
+    private megaCatBlocks(keys: ("mtd" | "ytd" | "fy")[], nodes: Map<string, PnlNode>,
+        mk: (key: "mtd" | "ytd" | "fy", bi: number, look: (r: MegaRow) => PnlNode | undefined, cm: PnlModel, name: string) => MegaBlock): MegaBlock[] {
+        if (!this.megaCatOn() || keys.length === 0) { return []; }
+        const bi = keys.includes("ytd") ? keys.indexOf("ytd") : keys.length - 1;
+        const key = keys[bi];
+        const out: MegaBlock[] = [];
+        (this.catModels ?? []).forEach((c, k) => {
+            const cache = new Map<string, PnlNode | null>();
+            const look = (r: MegaRow): PnlNode | undefined => {
+                if (cache.has(r.id)) { return cache.get(r.id) ?? undefined; }
+                let n: PnlNode | null = c.model.byId.get(r.id) ?? null;
+                if (!n && r.id === TOTAL_ID) {
+                    // the total of a category rates like the total of the whole (megaTotalNode: varianceInvert of the roots)
+                    n = syntheticTotal(c.model);
+                    const whole = nodes.get(TOTAL_ID);
+                    if (whole) { n.row.varianceInvert = whole.row.varianceInvert; n.row.name = whole.row.name; }
+                }
+                const rest = !n ? this.excRests.get(r.id) : undefined;
+                if (rest) {
+                    const ms = rest.members.map(m => this.catNode(k, m)).filter((x): x is PnlNode => x != null);
+                    n = ms.length > 0 ? mergeNodes(ms, r.id, rest.node.row.name, rest.node.row.parent) : null;
+                }
+                if (n && !nodes.has(r.id)) { n = null; }
+                cache.set(r.id, n);
+                return n ?? undefined;
+            };
+            out.push(mk(key, bi, look, c.model, c.label));
+        });
+        return out;
     }
 
     /** long month name of a period key ("November"), the author's label otherwise */
@@ -11688,6 +11935,8 @@ export class Visual implements IVisual {
         // stands alone, named after both ("Germany · Saxony"), like a region
         // without countries (Poland)
         const single = new Map<string, string>();
+        // 1.11 the indentation of every emitted row: a davon row stands one step right of its parent
+        const lvlOf = new Map<string, number>();
 
         const emit = (n: PnlNode, under: PnlNode | null): void => {
             const t = n.row.rowType;
@@ -11695,7 +11944,8 @@ export class Visual implements IVisual {
             if (t === "kpi" && !showPct) { return; }
             const open = n.hasChildren && !collapsed.has(n.row.id);
             if (open && struct && n !== soleRoot) {
-                const kids = kidsOf(n).filter(c => c.row.rowType !== "separator" && keep(c));
+                // 1.11 a davon row is no member of the group (it follows its parent)
+                const kids = kidsOf(n).filter(c => c.row.rowType !== "separator" && !c.row.thereof && keep(c));
                 if (kids.length === 1) {
                     const k = kids[0];
                     if (k.row.name !== n.row.name) { single.set(k.row.id, `${single.get(n.row.id) ?? n.row.name} · ${k.row.name}`); }
@@ -11704,12 +11954,15 @@ export class Visual implements IVisual {
                     return;
                 }
             }
-            if (open) { for (const c of kidsOf(n)) { emit(c, n); } }
+            // 1.11 davon rows follow their parent (below the total they are a part of)
+            if (open) { for (const c of kidsOf(n)) { if (!c.row.thereof) { emit(c, n); } } }
             // structure data without subtotal blocks: only leaves and the top totals
             if (open && !subtotals && (n.level > 0 || megaTotal != null)) { return; }
             if (!keep(n)) { if (hideExc && keepZero(n)) { excHidden++; } return; }
+            // 1.11 a row whose only children are davon rows stays a detail row (it is no sum of them)
+            const realKids = n.hasChildren && n.children.some(c => !c.row.thereof);
             const kind: MegaRow["kind"] = t === "formula" ? "formula" : t === "kpi" ? "pct"
-                : t === "subtotal" || n.hasChildren || n.isOrphanBucket ? "sum" : "acc";
+                : (t === "subtotal" && (realKids || !n.hasChildren)) || realKids || n.isOrphanBucket ? "sum" : "acc";
             let level = 0; let op = "";
             if (statement) {
                 const inChain = (chainStart != null && under === chainStart) || stockChain(under);
@@ -11720,7 +11973,11 @@ export class Visual implements IVisual {
                 else if (n.level === 0) { op = t === "formula" || n === chainStart || n.stock != null ? "=" : glyph(n); }
                 else if (inChain) { op = glyph(n); }
             }
+            // 1.11 a davon row is no summand: no sign, one level below its parent
+            if (n.row.thereof) { op = ""; level = (n.row.parent != null ? lvlOf.get(n.row.parent) ?? 0 : 0) + 1; }
+            lvlOf.set(n.row.id, level);
             items.push({ node: n, kind, level, op });
+            if (open) { for (const c of kidsOf(n)) { if (c.row.thereof) { emit(c, n); } } }
         };
         for (const r of roots) { emit(r, null); }
         // 1.8 (B03) columns.structureTotal: several structure roots get a bold
@@ -11778,7 +12035,7 @@ export class Visual implements IVisual {
             // grand total) from the next one — a region block, a region
             // without countries (Poland, Slovakia: 1.5 left two such rows in
             // a row without a gap), a one-child group and the grand total
-            if (prev && prev.node && it.kind !== "pct" && (
+            if (prev && prev.node && it.kind !== "pct" && !n.row.thereof && (
                 (prev.kind === "sum" || prev.kind === "formula") && it.kind === "acc"
                 || struct && topOf(prev.node) !== topOf(n) && !(flatTop && !isGrand(prev.node) && !isGrand(n))
             )) {
@@ -11810,14 +12067,15 @@ export class Visual implements IVisual {
             const disp = n.row.displayInvert ? -1 : 1;
             const row: MegaRow = {
                 id: n.row.id,
-                label: (n.isOrphanBucket ? "⚠ " : "") + name,
+                label: (n.isOrphanBucket ? "⚠ " : "") + (n.row.thereof ? this.thereofLabel(name) : name),
                 kind: it.kind, op: it.op, level: it.level,
                 group: n.row.parent,
-                other: !isTotal && /^(other|others|sonstige|übrige|rest|otros|otras|resto)\b|^その他/i.test(n.row.name.trim()),
+                other: !isTotal && !n.row.thereof && (OTHER_RX.test(n.row.name.trim()) || this.isTopNRest(n)),
                 suffix: suffix.length ? suffix : undefined,
                 eff: anchor ? disp : disp * this.megaParentSign(n),
                 anchor,
                 ...(it.kind === "pct" && (n.row.kfmt === "factor" || n.row.kfmt === "amount") ? { kfmt: n.row.kfmt } : {}),
+                ...(n.row.thereof ? { thereof: true } : {}),
             };
             // 1.7 stocks: the FY outlook is their FC end stand (no YTD share to stack);
             // a top-level stock total carries the double rule of a balance-sheet total
@@ -11826,7 +12084,7 @@ export class Visual implements IVisual {
                 if (n.level === 0 && (it.kind === "sum" || it.kind === "formula")) { row.dbl = true; }
             }
             out.push(row);
-            if (it.kind !== "pct") { prev = it; }
+            if (it.kind !== "pct" && !n.row.thereof) { prev = it; }
         }
         while (out.length && out[out.length - 1].kind === "gap") { out.pop(); }
         if (hideExc) { this.excHidden = excHidden; this.excHiddenKind = "rows"; }
@@ -11943,12 +12201,15 @@ export class Visual implements IVisual {
         // 1.7 a table of stocks only (a balance sheet) names its single block: the Stichtag month
         const stockOnly = nodes.size > 0 && [...nodes.values()].every(n => n.stock != null
             || n.row.rowType === "kpi" || n.row.rowType === "separator");
-        const blocks: MegaBlock[] = keys.map((key, bi) => ({
-            name: key === "fy" ? "FY" + (year ? " " + year : "")
+        // 1.11 one factory for the blocks: the total blocks read the main model, a category block
+        // (columns.megaCategory) the category's model (`cm`, nodes found by row id through `look`)
+        const mkBlock = (key: BlockKey, bi: number, look: (r: MegaRow) => PnlNode | undefined, cm?: PnlModel,
+            catName?: string): MegaBlock => ({
+            name: catName != null ? catName : key === "fy" ? "FY" + (year ? " " + year : "")
                 : !monthName ? "" : key === "mtd" ? monthName : (twoBlocks || !statement ? "_" + monthName : monthName),
             th: th[bi],
             // a single month / FY block names itself (a single YTD statement never did)
-            titled: !twoBlocks && (key !== "ytd" || stockOnly),
+            titled: catName != null || (!twoBlocks && (key !== "ytd" || stockOnly)),
             // 1.8.3 the year of an FY block (sheet notation moves it into the minuend's head)
             year: key === "fy" && year ? year : undefined,
             alias: key === "fy" ? { AC: "AC&FC", FC: "FC" } : undefined,
@@ -11957,37 +12218,41 @@ export class Visual implements IVisual {
             // of the rest of the year (hatched)
             minFill: key === "fy" && fyStack ? "FC" : undefined,
             ytd: key === "fy" && fyStack ? (r: MegaRow): number | null => {
-                const n = nodes.get(r.id);
+                const n = look(r);
                 // 1.7 a stock's outlook is its FC end stand — no YTD share to stack
                 if (!n || n.row.rowType === "kpi" || n.stock != null) { return null; }
-                const rv = this.megaRaw(n, "ytd", "ac");
+                const rv = this.megaRaw(n, "ytd", "ac", cm);
                 return rv == null ? null : (n.row.displayInvert ? -rv : rv) / div;
             } : undefined,
             value: (r: MegaRow, s: MegaScen): number | null => {
-                const n = nodes.get(r.id);
+                const n = look(r);
                 if (!n) { return null; }
-                const rv = ssOn && n.row.rowType !== "kpi" ? (ssRaw(n, key, s) ?? raw(n, key, s)) : raw(n, key, s);
+                const rv = ssOn && !cm && n.row.rowType !== "kpi" ? (ssRaw(n, key, s) ?? rawC(n, key, cm, s)) : rawC(n, key, cm, s);
                 if (rv == null) { return null; }
                 const v = n.row.displayInvert ? -rv : rv;
                 // 1.8 (B07) an amount KPI is scaled like every amount
                 return n.row.rowType === "kpi" && n.row.kfmt !== "amount" ? v : v / div;
             },
             delta: (r: MegaRow, min: MegaScen, ref: MegaRef): MegaDelta | null => {
-                const n = nodes.get(r.id);
+                const n = look(r);
                 if (!n) { return null; }
-                const D = displayVariance(n.row, raw(n, key, min), raw(n, key, ref));
+                const D = displayVariance(n.row, rawC(n, key, cm, min), rawC(n, key, cm, ref));
                 if (!D) { return null; }
                 // 1.7 ⚡: a row that is no exception takes the materiality grey; `quiet`
                 // tells the high-contrast painter to draw it dashed instead of patterned
                 const quiet = this.excOf(n) === false;
+                // 1.11 a neutral row: own colour, never the bad pattern, never red
+                const neu = this.isNeutral(n);
                 if (D.pp) {
                     // 1.8 (B07) an amount KPI's Δ in display units (D.d is the raw Δ × 100)
                     const Dk = n.row.kfmt === "amount" ? { ...D, d: D.d / 100 / div } : D;
-                    return quiet ? { ...Dk, immaterial: true, quiet: true } : Dk;
+                    const Dn = neu ? { ...Dk, neutral: true } : Dk;
+                    return quiet ? { ...Dn, immaterial: true, quiet: true } : Dn;
                 }
                 const out: MegaDelta = { ...D, d: D.d / div, impact: D.impact / div };
+                if (neu) { out.neutral = true; }
                 if (quiet) { out.immaterial = true; out.quiet = true; }
-                if (ssOn) {
+                if (ssOn && !cm) {
                     // the printed Δ is the difference of the printed values
                     const a = ssRaw(n, key, min); const b = ssRaw(n, key, ref);
                     if (a != null && b != null) {
@@ -11999,13 +12264,25 @@ export class Visual implements IVisual {
                 return out;
             },
             // "% of revenue": share of the minuend in the revenue base row of this block
-            share: revBase ? (r: MegaRow): number | null => {
-                const n = nodes.get(r.id);
+            share: revBase && (!cm || look({ id: revBase.row.id } as MegaRow)) ? (r: MegaRow): number | null => {
+                const rb = cm ? look({ id: revBase.row.id } as MegaRow) ?? revBase : revBase;
+                const n = look(r);
                 if (!n) { return null; }
-                const v = raw(n, key, t.min); const b = raw(revBase, key, t.min);
+                const v = rawC(n, key, cm, t.min); const b = rawC(rb, key, cm, t.min);
                 return v == null || b == null || b === 0 ? null : Math.abs(v / b);
             } : undefined,
-        }));
+        });
+        const rawC = (n: PnlNode, key: BlockKey, cm: PnlModel | undefined, s: MegaScen): number | null => {
+            const sc = scenOf(key, s);
+            return sc == null ? null : this.megaRaw(n, key, sc, cm);
+        };
+        const mainBlocks = keys.map((key, bi) => mkBlock(key, bi, r => nodes.get(r.id)));
+        // 1.11 columns.megaCategory: the YTD block (else the last one) repeats per category value
+        const catBlocks = this.megaCatBlocks(keys, nodes, (key, bi, look, cm, nm) => mkBlock(key, bi, look, cm, nm));
+        const blocks: MegaBlock[] = catBlocks.length > 0
+            ? [...catBlocks, ...mainBlocks.map(b => ({ ...b, name: b.name ? this.tr("UI_ColCatTotal", b.name) : this.tr("UI_Total"), titled: true }))]
+            : mainBlocks;
+        const tL: MegaToggles = catBlocks.length > 0 ? { ...t, sortBlock: catBlocks.length + Math.min(t.sortBlock, keys.length - 1) } : t;
         // 1.7 layout.maximize: the body scale that fills the tile height (1 otherwise)
         const fscale = this.fontScale() * this.bodyK;
         const fs = Math.round((ui.density === "compact" ? 11 : 13) * fscale);
@@ -12017,12 +12294,14 @@ export class Visual implements IVisual {
         const headFs = hv < 7 || hv > 20 ? fs : Math.round(fs * hv / 9 * 10) / 10;
         const stockOnlyHead = stockOnly;
         const L = layoutMega({
-            rows, blocks, t, statement, fs, viewW: Math.max(320, avail),
+            rows, blocks, t: tL, statement, fs, viewW: Math.max(320, avail),
+            ...(catBlocks.length > 0 ? { cats: catBlocks.length } : {}),
             dec: this.settings.numbersCard.decimals.value,
             pdec: this.settings.numbersCard.pctDecimals.value,
             num: (a, d) => this.megaNum(a, d),
             measure: (s, f, b, i) => this.megaMeasure(s, f, b, i),
-            pal: { good: this.goodColor(), bad: this.badColor() },
+            pal: { good: this.goodColor(), bad: this.badColor(), neutral: this.neutralColorOf() },
+            bw: this.bwOn(),
             redIf: this.tr("UI_RedIf"),
             shareHead: this.tr("UI_ColPctRev"),
             headFs,
@@ -12059,6 +12338,7 @@ export class Visual implements IVisual {
             font: FONT,
             headInk: this.hc ? this.hc.fg : this.settings.styleCard.headerColor.value?.value || C.text,
             hatchPattern: (svg, id, color) => this.hatchPattern(svg, ns, id, color),
+            crossPattern: (svg, id, color) => this.crossPattern(svg, ns, id, color),
             uid: this.uid,
             // the virtual total of the tree view is no row of the table
             selectedId: this.interactive() && this.selKey !== TOTAL_ID ? this.selKey : null,
@@ -12125,6 +12405,13 @@ export class Visual implements IVisual {
             this.bindTip(h.cells, node, () => this.tipItems(node, fmt, tipKey, { min: tipMin, refs: tipRefs }));
             this.bindTip(h.label, node, () => this.tipItems(node, fmt, tipKey, { min: tipMin, refs: tipRefs }));
             if (isTotal) { continue; }
+            // 1.11 comment mode (edit mode only): the label opens the comment editor (not on a rest row: no comment store for it)
+            if (this.commentMode() && !node.row.id.startsWith(EXC_REST)) {
+                h.label.style.cursor = "text";
+                h.label.setAttribute("data-pnl-cmt", "1");
+                h.label.addEventListener("click", (e: Event) => { e.stopPropagation(); this.openCommentEditor(node, e as MouseEvent); });
+                continue;
+            }
             if (node.hasChildren) {
                 h.label.style.cursor = "pointer";
                 const open = !ui.collapsed.includes(node.row.id);
@@ -12497,7 +12784,8 @@ export class Visual implements IVisual {
      */
     private excQuiet(n: PnlNode, collapsed: ReadonlySet<string>): boolean {
         const t = n.row.rowType;
-        if ((t !== "account" && t !== "subtotal") || n.isOrphanBucket || n.row.id.startsWith(EXC_REST)) { return false; }
+        // 1.11 a davon row never folds into "other (n)" (it would be summed there) and never leaves the table alone
+        if ((t !== "account" && t !== "subtotal") || n.isOrphanBucket || n.row.id.startsWith(EXC_REST) || n.row.thereof) { return false; }
         if (n.hasChildren && (n.level === 0 || !collapsed.has(n.row.id))) { return false; }
         return !this.excBelow(n);
     }
@@ -12509,14 +12797,14 @@ export class Visual implements IVisual {
      * names the parent, the first member and the count — stable while the
      * fold stays the same, new when it changes (selection caches are per id).
      */
-    private excRestNode(parent: PnlNode | null, members: PnlNode[], tag = ""): PnlNode {
+    private excRestNode(parent: PnlNode | null, members: PnlNode[], tag = "", topN = false): PnlNode {
         const id = `${EXC_REST}${parent?.row.id ?? ""}|${tag}|${members[0].row.id}|${members.length}`;
-        const name = this.tr("UI_ExcRest", members.length);
+        const name = topN ? this.topNLabel(members.length) : this.tr("UI_ExcRest", members.length);
         const idx: number[] = [];
         for (const m of members) { for (const i of this.nodeIndices(m)) { idx.push(i); } }
         const node = mergeNodes(members, id, name, parent?.row.id ?? null, idx);
         if (parent) { node.level = parent.level + 1; }
-        this.excRests.set(id, { node, members });
+        this.excRests.set(id, topN ? { node, members, topN: true } : { node, members });
         // a rest is never an exception — its sum must not turn it into one
         this.excFn();
         this.excMemo?.set(id, false);
@@ -12539,7 +12827,10 @@ export class Visual implements IVisual {
      */
     private excPlan(): ExcPlan | null {
         if (this.excPlanCache !== undefined) { return this.excPlanCache; }
-        if (this.excHideMode() !== "sum" || !this.model || !this.ui) { this.excPlanCache = null; return null; }
+        // 1.11 columns.topN folds the small rows of every detail list as well (table, mega, waterfall)
+        const excSum = this.excHideMode() === "sum";
+        const topN = this.topNActive();
+        if ((!excSum && topN <= 0) || !this.model || !this.ui) { this.excPlanCache = null; return null; }
         const collapsed = new Set(this.ui.collapsed);
         let merged = 0; let rests = 0;
         const anchorish = (n: PnlNode, parent: PnlNode | null): boolean => {
@@ -12550,6 +12841,7 @@ export class Visual implements IVisual {
             return parent == null && n.hasChildren;
         };
         const fold = (list: PnlNode[], parent: PnlNode | null): PnlNode[] | null => {
+            if (!excSum) { return null; }
             const out: PnlNode[] = [];
             let sec: PnlNode[] = [];
             let quiet: PnlNode[] = [];
@@ -12578,20 +12870,89 @@ export class Visual implements IVisual {
             flush();
             return changed ? out : null;
         };
+        // 1.11 Top N with rest: a pure detail list (every member a leaf account, davon rows aside)
+        // keeps its N largest rows by |amount| of the analysed scenario, the rest becomes one row at
+        // its end. Never counted as an exception fold (no ⚡ footnote).
+        const scen = this.topNScenario();
+        const keysN = this.view() === "table" && this.megaInView() ? this.megaKeys() : [];
+        const rankKey: "mtd" | "ytd" | "fy" = keysN.length === 0 || keysN.includes("ytd") ? "ytd" : keysN[keysN.length - 1];
+        const excActive = this.excCfg() != null;
+        let topRests = 0;
+        const topFold = (list: PnlNode[], parent: PnlNode | null): PnlNode[] | null => {
+            if (topN <= 0) { return null; }
+            const body = list.filter(n => n.row.rowType !== "separator" && !n.row.thereof);
+            const leaf = (n: PnlNode): boolean => (n.row.rowType === "account" || n.row.rowType === "subtotal")
+                && !n.isOrphanBucket && !n.row.id.startsWith(EXC_REST) && !n.children.some(c => !c.row.thereof);
+            if (body.length <= topN || !body.every(leaf)) { return null; }
+            // an "Other …" row of the data is never ranked: it joins the rest
+            const isOther = (n: PnlNode): boolean => OTHER_RX.test(n.row.name.trim());
+            // ranked by the amount of the window the table shows (YTD of the report month, else the block)
+            const amt = (n: PnlNode): number => {
+                const v = this.megaRaw(n, rankKey, scen) ?? n.computed[scen] ?? n.computed.ac;
+                return v == null || !isFinite(v) ? -1 : Math.abs(v);
+            };
+            // ⚡ an exception never disappears in the rest (it stays, beyond the N)
+            const excRow = (n: PnlNode): boolean => excActive && this.excOf(n) === true;
+            const ranked = body.filter(n => !isOther(n) && !excRow(n)).sort((a, b) => amt(b) - amt(a));
+            const keepSet = new Set(ranked.slice(0, topN));
+            const restM = body.filter(n => !keepSet.has(n) && !excRow(n));
+            // a rest of one row would only rename it
+            if (restM.length < 2) { return null; }
+            const restSet = new Set(restM);
+            const out = list.filter(n => !restSet.has(n));
+            out.push(this.excRestNode(parent, restM, "n" + (topRests++), true));
+            return out;
+        };
         const kids = new Map<string, PnlNode[]>();
         const walk = (n: PnlNode): void => {
             if (!n.hasChildren || collapsed.has(n.row.id)) { return; }
             for (const c of n.children) { walk(c); }
             const f = fold(n.children, n);
-            if (f) { kids.set(n.row.id, f); }
+            const tf = topFold(f ?? n.children, n);
+            if (tf ?? f) { kids.set(n.row.id, (tf ?? f)!); }
         };
         for (const r of this.model.roots) { walk(r); }
-        const roots = fold(this.model.roots, null) ?? this.model.roots;
-        this.excHidden = merged;
-        this.excRestCount = rests;
-        this.excHiddenKind = "steps";
+        const r0 = fold(this.model.roots, null) ?? this.model.roots;
+        const roots = topFold(r0, null) ?? r0;
+        // the ⚡ footnote counts only the exception folds (Top N alone leaves them untouched)
+        if (excSum) {
+            this.excHidden = merged;
+            this.excRestCount = rests;
+            this.excHiddenKind = "steps";
+        }
         this.excPlanCache = { roots, kids };
         return this.excPlanCache;
+    }
+
+    /** 1.11 columns.topN in the views that fold (table, mega table, waterfall); 0 = off */
+    private topNActive(): number {
+        const n = Math.round(Number(this.settings?.columnsCard?.topN?.value) || 0);
+        if (n <= 0 || !this.ui) { return 0; }
+        const vw = this.view();
+        return vw === "table" || vw === "waterfall" ? Math.min(50, n) : 0;
+    }
+    /** 1.11 the scenario Top N ranks by: the mega table's minuend, else AC */
+    private topNScenario(): Scenario {
+        if (this.view() === "table" && this.megaInView()) {
+            const m = this.megaToggles().min;
+            return m === "FC" ? (this.has.fc ? "fc" : "ac") : m === "PL" ? "pl" : "ac";
+        }
+        return "ac";
+    }
+    /** 1.11 name of a Top N rest row: columns.topNLabel ({0} = count), else "Other (n)" */
+    private topNLabel(count: number): string {
+        const own = String(this.settings?.columnsCard?.topNLabel?.value ?? "").trim();
+        if (own) { return own.replace(/\{0\}/g, String(count)); }
+        return this.tr("UI_TopNRest", count);
+    }
+    /** 1.11 a Top N rest row (it stays last when the table sorts) */
+    private isTopNRest(n: PnlNode): boolean {
+        return this.excRests.get(n.row.id)?.topN === true;
+    }
+    /** 1.11 label of a davon row: "davon …" unless the name already says so */
+    private thereofLabel(name: string): string {
+        if (/^(davon|darunter|thereof|of which|de ello|de los cuales)\b|^うち/i.test(name.trim())) { return name; }
+        return this.tr("UI_ThereofRow", name);
     }
 
     /** 1.7 the children a cascade view shows for a row (folded by excPlan, else its own) */
@@ -13333,7 +13694,8 @@ export class Visual implements IVisual {
             : this.tr(total.d > 0 ? "UI_AutoAbove" : "UI_AutoBelow", name, amount, refName, inScen);
         const drivers: { n: PnlNode; score: number; d: number; good: boolean }[] = [];
         for (const n of model.byId.values()) {
-            if (n.hasChildren || n.row.rowType !== "account") { continue; }
+            // 1.11 davon rows and neutral variances are no drivers of the message
+            if (n.hasChildren || n.row.rowType !== "account" || n.row.thereof || this.isNeutral(n)) { continue; }
             const v = dv(n);
             if (!v || v.d === 0) { continue; }
             drivers.push({ n, score: v.good ? Math.abs(v.d) : -Math.abs(v.d), d: v.d, good: v.good });
@@ -13382,6 +13744,154 @@ export class Visual implements IVisual {
         return (key ? this.tr(key, unitText) : unitText).replace(/\s+/g, " ").trim();
     }
 
+    /**
+     * 1.11 placeholders in the texts of the title block (lines, message, footer, source): {month}
+     * the report month as the month block names it ("June"), {mon} short ("Jun"), {ytd} the
+     * year-to-date window ("Jan..Jun"), {year} the year of the period; German aliases {monat},
+     * {jahr}. A text without braces stays exactly as typed.
+     */
+    private fillTokens(s: string): string {
+        if (!s || s.indexOf("{") < 0) { return s; }
+        const months = this.model?.months ?? [];
+        if (months.length === 0) { return s; }
+        const li = this.mtdIndex();
+        const m = months[li >= 0 ? li : months.length - 1];
+        const map: Record<string, () => string> = {
+            month: () => this.megaMonthName(m), monat: () => this.megaMonthName(m),
+            mon: () => this.monthLabel(m),
+            ytd: () => `${this.monthLabel(months[0])}..${this.monthLabel(m)}`,
+            year: () => this.periodYear(m) || m.trim(), jahr: () => this.periodYear(m) || m.trim(),
+        };
+        return s.replace(/\{(month|monat|mon|ytd|year|jahr)\}/gi, (all, k: string) => {
+            const f = map[k.toLowerCase()];
+            return f ? f() : all;
+        });
+    }
+
+    // ---------------- 1.11 comments entered in the report ----------------
+
+    /** comment mode: commentsPanel.editComments, only while the host edits (never readers, never exports) */
+    private commentMode(): boolean {
+        return this.settings?.commentsCard?.editComments?.value === true && this.editMode() && !this.exporting() && !this.demo;
+    }
+
+    /** reads commentsPanel.userComments; a write of this visual wins until the host echoes it */
+    private syncUserComments(dataView: DataView | undefined): void {
+        const raw = dataView?.metadata?.objects?.["commentsPanel"]?.["userComments"];
+        const json = typeof raw === "string" ? raw : "";
+        if (this.pendingComments) {
+            if (json === this.pendingComments.json || --this.pendingComments.ttl <= 0) { this.pendingComments = null; }
+            else { return; }
+        }
+        const map = new Map<string, string>();
+        if (json.trim() !== "") {
+            try {
+                const obj = JSON.parse(json) as Record<string, unknown>;
+                for (const k of Object.keys(obj)) {
+                    const v = obj[k];
+                    if (typeof v === "string" && v.trim() !== "") { map.set(k, v.trim()); }
+                }
+            } catch { /* a broken store starts clean rather than fail the visual */ }
+        }
+        this.userComments = map;
+    }
+
+    /** the comment of every row: the bound field, then "✎ " and the entered text */
+    private applyUserComments(): void {
+        if (!this.model) { return; }
+        for (const n of this.model.byId.values()) {
+            const r = n.row;
+            if (!this.origComment.has(r)) {
+                if (!this.userComments.has(r.id)) { continue; }
+                this.origComment.set(r, r.comment);
+            }
+            const orig = this.origComment.get(r) ?? null;
+            const uc = this.userComments.get(r.id);
+            r.comment = uc ? (orig ? `${orig} · ✎ ${uc}` : `✎ ${uc}`) : orig;
+        }
+    }
+
+    private persistUserComments(): void {
+        const obj: Record<string, string> = {};
+        this.userComments.forEach((v, k) => { obj[k] = v; });
+        const json = JSON.stringify(obj);
+        this.pendingComments = { json, ttl: UI_ECHO_TTL };
+        this.host.persistProperties({ merge: [{ objectName: "commentsPanel", selector: null, properties: { userComments: json } }] });
+        this.applyUserComments();
+        this.rerender();
+    }
+
+    private closeCommentEditor(): void {
+        if (this.commentEditor) { this.commentEditor.remove(); this.commentEditor = null; }
+    }
+
+    /** small editor at the click: text area, save (Ctrl+Enter), cancel (Esc), delete */
+    private openCommentEditor(node: PnlNode, e: MouseEvent): void {
+        this.closeCommentEditor();
+        const key = node.row.id;
+        const rr = this.root.getBoundingClientRect();
+        const z = this.zoom();
+        const boxW = 260; const boxH = 140;
+        const vw = (this.root.clientWidth || 600); const vh = (this.root.clientHeight || 400);
+        const left = Math.max(2, Math.min((e.clientX - rr.left) / z, vw - boxW - 4)) + this.root.scrollLeft;
+        const top = Math.max(2, Math.min((e.clientY - rr.top) / z, vh - boxH - 4)) + this.root.scrollTop;
+        const box = document.createElement("div");
+        this.commentEditor = box;
+        box.setAttribute("data-pnl", "cmt-editor");
+        box.setAttribute("role", "dialog");
+        box.setAttribute("aria-label", this.tr("UI_CmtTitle", node.row.name));
+        box.style.cssText = `position:absolute;left:${left}px;top:${top}px;z-index:20;width:${boxW}px;box-sizing:border-box;` +
+            `background:${this.cardBg()};color:${C.text};border:1px solid ${C.cardEdge};border-radius:4px;box-shadow:${C.zoomShadow};` +
+            `padding:8px;font-family:${FONT};font-size:12px;`;
+        box.addEventListener("click", ev => ev.stopPropagation());
+        box.addEventListener("contextmenu", ev => ev.stopPropagation());
+        // Esc closes the editor from every control in it (text area, buttons)
+        box.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.stopPropagation(); this.closeCommentEditor(); } });
+        const title = document.createElement("div");
+        title.style.cssText = "font-weight:600;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
+        title.textContent = "✎ " + node.row.name;
+        box.appendChild(title);
+        const ta = document.createElement("textarea");
+        ta.rows = 3;
+        ta.setAttribute("aria-label", this.tr("UI_CmtTitle", node.row.name));
+        ta.style.cssText = `width:100%;box-sizing:border-box;resize:vertical;font-family:inherit;font-size:12px;padding:4px;` +
+            `background:${this.cardBg()};color:${C.text};border:1px solid ${C.cardEdge};`;
+        ta.value = this.userComments.get(key) ?? "";
+        const save = (): void => {
+            const text = ta.value.trim();
+            if (text) { this.userComments.set(key, text); } else { this.userComments.delete(key); }
+            this.closeCommentEditor();
+            this.persistUserComments();
+        };
+        ta.addEventListener("keydown", ev => {
+            ev.stopPropagation();
+            if (ev.key === "Escape") { this.closeCommentEditor(); }
+            if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { save(); }
+        });
+        box.appendChild(ta);
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;gap:6px;margin-top:6px;justify-content:flex-end;";
+        const btn = (label: string, primary: boolean, onClick: () => void, tag: string): void => {
+            const b = document.createElement("button");
+            b.textContent = label;
+            b.setAttribute("data-pnl", tag);
+            b.style.cssText = "font-size:12px;padding:3px 10px;cursor:pointer;border-radius:3px;font-family:inherit;" +
+                (primary ? `background:${C.text};color:${this.cardBg()};border:1px solid ${C.text};`
+                    : `background:${this.cardBg()};color:${C.text};border:1px solid ${C.cardEdge};`);
+            this.kbRing(b);
+            b.addEventListener("click", ev => { ev.stopPropagation(); onClick(); });
+            row.appendChild(b);
+        };
+        if (this.userComments.has(key)) {
+            btn(this.tr("UI_CmtDelete"), false, () => { this.userComments.delete(key); this.closeCommentEditor(); this.persistUserComments(); }, "cmt-delete");
+        }
+        btn(this.tr("UI_CmtCancel"), false, () => this.closeCommentEditor(), "cmt-cancel");
+        btn(this.tr("UI_CmtSave"), true, save, "cmt-save");
+        box.appendChild(row);
+        this.root.appendChild(box);
+        ta.focus();
+    }
+
     /** first non-empty value of the bound filterInfo text measure */
     private readFilterInfo(dataView: DataView): string | null {
         const col = (dataView.categorical?.values ?? []).find(v => v.source.roles && v.source.roles["filterInfo"]);
@@ -13402,8 +13912,16 @@ export class Visual implements IVisual {
         const t = this.settings.titleCard;
         if (!t.show.value) { return []; }
         const out: string[] = [];
-        const foot = t.footer.value.trim();
+        const foot = this.fillTokens(t.footer.value.trim());
         if (foot) { out.push(foot); }
+        // 1.11 structured source line: "Source: … · As of: …" and the adjustment footnote "* …"
+        const src = this.fillTokens(String(t.source?.value ?? "").trim());
+        const asOf = this.fillTokens(String(t.asOf?.value ?? "").trim());
+        if (src || asOf) {
+            out.push([src ? this.tr("UI_FootSource", src) : "", asOf ? this.tr("UI_FootAsOf", asOf) : ""].filter(Boolean).join(" · "));
+        }
+        const adj = this.fillTokens(String(t.adjusted?.value ?? "").trim());
+        if (adj) { out.push("* " + adj); }
         if (t.filterFooter.value) {
             const parts: string[] = [];
             if (this.filterInfo) { parts.push(this.filterInfo); }
@@ -13531,7 +14049,8 @@ export class Visual implements IVisual {
             `font-size:${this.kpx(8.5)};color:${C.soft};line-height:1.5;` +
             `max-width:${this.k(960)}px;`;
         const vm = this.varianceMode();
-        const dev = vm !== "ibcs" && !this.hc ? this.tr(vm === "blueOrange" ? "UI_FooterDevBo" : "UI_FooterDev") : "";
+        const dev = vm !== "ibcs" && !this.hc && !(vm === "bw" && !this.bwOn())
+            ? this.tr(vm === "blueOrange" ? "UI_FooterDevBo" : vm === "bw" ? "UI_FooterDevBw" : "UI_FooterDev") : "";
         // 1.6: the Sankey is a deliberate addition next to the IBCS views — the
         // footer says so instead of letting it pass as IBCS notation
         const flowNote = flow ? this.tr("UI_FooterSankey") : "";

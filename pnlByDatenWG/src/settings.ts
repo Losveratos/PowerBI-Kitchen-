@@ -105,7 +105,9 @@ const variancePresetItems: LocEnumMember[] = [
     { value: "auto", displayName: "Like variance colors (teal / IBCS)", key: "Enum_VarPreset_Auto" },
     { value: "teal", displayName: "Teal / red (color-vision safe)", key: "Enum_VarPreset_Teal" },
     { value: "ibcs", displayName: "IBCS green / red", key: "Enum_VarPreset_Ibcs" },
-    { value: "blueOrange", displayName: "Blue / orange (ColorBrewer)", key: "Enum_VarPreset_BlueOrange" }
+    { value: "blueOrange", displayName: "Blue / orange (ColorBrewer)", key: "Enum_VarPreset_BlueOrange" },
+    // 1.11 black-and-white print: gray tones, unfavourable variances cross-hatched as a second channel
+    { value: "bw", displayName: "Black-and-white print (gray, cross-hatched unfavorable)", key: "Enum_VarPreset_Bw" }
 ];
 
 const appearanceItems: LocEnumMember[] = [
@@ -423,6 +425,18 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
         "Share of every row in the revenue base row, next to AC. Default: on", true);
     revenueBase = textInput("revenueBase", "Columns_RevBase", "Revenue base row (id or name)",
         "Row the % of revenue refers to. Empty = first top-level row", "e.g. Net revenue");
+    /**
+     * 1.11 "davon" rows by name (the row-type token davon does the same per row): a part of the
+     * parent, shown below it smaller and quieter, never summed
+     */
+    thereofList = textInput("thereofList", "Columns_ThereofList", "Of-which rows",
+        "Comma-separated row names (or ids), case-insensitive: these rows are a part of their parent (of which). They stand below the parent, smaller and indented, and are never added to any total, cascade or tree. The row-type token davon does the same per row. Empty = off",
+        "e.g. Exports");
+    /** 1.11 Top N with rest: the largest N rows of every detail list, the rest in one row */
+    topN = numUpDown("topN", "Columns_TopN", "Top N with rest",
+        "Every list of detail rows (rows without children under one parent, e.g. products or customers) keeps its N largest rows by the amount of the analysed scenario; the rest becomes one row at the end of the list. Totals stay exact. Classic table, mega table and waterfall; tree and Sankey keep every row. 0 = off. Default: 0", 0, 0, 50);
+    topNLabel = textInput("topNLabel", "Columns_TopNLabel", "Name of the rest row",
+        "Empty = Other (n) in the report language; {0} stands for the number of combined rows", "e.g. Other customers");
     hideZeroRows = toggle("hideZeroRows", "Columns_HideZero", "Hide zero rows (default)",
         "Rows without any value disappear; readers can switch it in the toolbar. Default: off", false);
     fitWidth = toggle("fitWidth", "Columns_FitWidth", "Fit table to width (default)",
@@ -535,6 +549,13 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
         "Per subtotal block; rows named Other … stay at the bottom. Default: category order", megaSortItems);
     sortBlock = dropdown("sortBlock", "Mega_SortBlock", "Sorting block",
         "Which period block decides the order. Default: YTD block", sortBlockItems, 1);
+    /**
+     * 1.11 column category in the mega table: the YTD block (else the last block) repeats per
+     * value of the bound column category, the total blocks follow. Off = the mega table ignores
+     * the field, as up to 1.10
+     */
+    megaCategory = megaToggle("megaCategory", "Column category: one block per value", false,
+        "Needs the Column category field. The YTD block (else the last block) repeats for every category value (segment, region, quarter), the total blocks follow; the row label stands first. Every category computes its own model (formulas, margins, stocks), all blocks share one scale. Off: the mega table ignores the field, as up to 1.10. Default: off");
     keepBlockOrder = megaToggle("keepBlockOrder", "Keep the block order", false,
         "Subtotal blocks (regions) stay in category order, only the rows inside them are sorted, as in the IBCS sheets; single rows between the blocks are ranked among themselves. Off: the blocks are sorted by their total too. Rows and blocks named Other … and the total row stay at the bottom either way. Default: off");
 
@@ -546,7 +567,8 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
         descriptionKey: "Desc_Columns_GroupGeneral",
         slices: [this.preset, this.colAc, this.colPy, this.colPl, this.colFc, this.colDelta,
             this.reference, this.barOverlap, this.barTriangles, this.periodSort, this.reportMonth, this.reportMonthFixed, this.pctRevenue, this.revenueBase,
-            this.hideZeroRows, this.fitWidth, this.exportExpandAll, this.highlight, this.highlightStyle, this.highlightTarget, this.materialityAbs, this.materialityPct]
+            this.hideZeroRows, this.fitWidth, this.exportExpandAll, this.highlight, this.highlightStyle, this.highlightTarget, this.materialityAbs, this.materialityPct,
+            this.thereofList, this.topN, this.topNLabel]
     });
 
     mega = new formattingSettings.Group({
@@ -563,7 +585,7 @@ export class ColumnsCardSettings extends formattingSettings.CompositeCard {
             this.structureTotal, this.structureTotalLabel, this.showPctRows,
             this.thresholds, this.thresholdAbs, this.thresholdPct, this.thresholdYtdAbs, this.thresholdYtdPct,
             this.scenarioMarks, this.chartLabels, this.capBars, this.capPins, this.capFactor,
-            this.sort, this.sortBlock, this.keepBlockOrder]
+            this.sort, this.sortBlock, this.keepBlockOrder, this.megaCategory]
     });
 
     tree = new formattingSettings.Group({
@@ -710,12 +732,21 @@ export class StyleCardSettings extends formattingSettings.CompositeCard {
         "Teal replaces IBCS green to stay readable with red-green color-vision deficiency (documented deviation). Default: teal",
         colorModeItems);
     variancePreset = dropdown("variancePreset", "Style_VariancePreset", "Variance color preset",
-        "Blue / orange is the ColorBrewer pair #2C7BB6 / #E66101 — distinguishable even with complete color blindness and in black-and-white print. Auto keeps the variance colors above. The two color pickers below still override. Default: Auto",
+        "Blue / orange is the ColorBrewer pair #2C7BB6 / #E66101, distinguishable with red-green color-vision deficiency; in black-and-white print both turn into similar grays. Black-and-white print: favorable dark gray, unfavorable cross-hatched black, readable without color. Auto keeps the variance colors above. The two color pickers below still override. Default: Auto",
         variancePresetItems);
     goodColor = color("goodColor", "Style_GoodColor", "Favorable Δ color (override)",
         "Empty = color of the variance mode", "");
     badColor = color("badColor", "Style_BadColor", "Unfavorable Δ color (override)",
         "Empty = color of the variance mode", "");
+    /**
+     * 1.11 neutral variances (IBCS: blue): rows whose Δ is shown but rated neither good nor bad
+     * (exchange-rate effects, headcount, volumes). The row-type token neutral does the same per row.
+     */
+    neutralList = textInput("neutralList", "Style_NeutralList", "Neutral variances (rows)",
+        "Comma-separated row names (or ids), case-insensitive: their Δ elements are drawn in the neutral color, never red or green, and they never turn red under a threshold. The row-type token neutral does the same per row. Empty = off",
+        "e.g. Headcount, FX effect");
+    neutralColor = color("neutralColor", "Style_NeutralColor", "Neutral Δ color (override)",
+        "Empty = blue (#3A6FB0); black-and-white print: middle gray; high contrast: foreground", "");
     /**
      * Accent of the interactive chrome — active toolbar buttons, the back
      * button of the tile view, breadcrumb hover. Never a data mark: columns,
@@ -767,8 +798,8 @@ export class StyleCardSettings extends formattingSettings.CompositeCard {
         name: "styleColors",
         displayName: "Colors & appearance",
         displayNameKey: "Style_GroupColors",
-        slices: [this.appearance, this.variancePreset, this.colorMode, this.goodColor, this.badColor, this.accentColor,
-            this.pageBackground, this.cardBackground]
+        slices: [this.appearance, this.variancePreset, this.colorMode, this.goodColor, this.badColor, this.neutralList, this.neutralColor,
+            this.accentColor, this.pageBackground, this.cardBackground]
     });
     type = new formattingSettings.Group({
         name: "styleType",
@@ -814,6 +845,16 @@ export class TitleBlockCardSettings extends FormattingSettingsCard {
     footer = textInput("footer", "Title_Footer", "Footer (data status · source)",
         "Footer line under the statement — e.g. data status and source; printed in exports too",
         "e.g. Actuals as of Jun 2026 · source: SAP FI");
+    /**
+     * 1.11 structured source line (IBCS SAY / CHECK): source and data status as one line under the
+     * statement, and an adjustment note (FX, inflation …) that marks the measure line with "*"
+     */
+    source = textInput("source", "Title_Source", "Source",
+        "Where the numbers come from; printed under the statement as Source: …, in exports too. Empty = no source line", "e.g. SAP FI, consolidation");
+    asOf = textInput("asOf", "Title_AsOf", "Data status",
+        "Date or status of the data, printed in the source line as As of: …. Empty = none", "e.g. 30 Nov 2026");
+    adjusted = textInput("adjusted", "Title_Adjusted", "Adjustment note (*)",
+        "Marks the measure line of the title with an asterisk and prints the note as a footnote, e.g. adjusted for exchange-rate or inflation effects. Empty = no mark", "e.g. adjusted for exchange rates");
     filterFooter = toggle("filterFooter", "Title_FilterFooter", "Show filter footer",
         "Second footer line with the filter context: the bound “Filter info” text measure (report filters are not visible to custom visuals) plus the visual's own state — hidden zero rows, reader scenario view. Default: off", false);
 
@@ -823,7 +864,24 @@ export class TitleBlockCardSettings extends FormattingSettingsCard {
     description: string = "Three-line IBCS title and the message headline";
     descriptionKey: string = "Desc_Card_Title";
     slices = [this.show, this.unitLine, this.measureLine, this.periodLine, this.message, this.autoMessage, this.headline,
-        this.footer, this.filterFooter];
+        this.footer, this.source, this.asOf, this.adjusted, this.filterFooter];
+}
+
+/**
+ * 1.11 comments entered in the report (ChartKitchen commentsPanel.editComments): in edit mode a
+ * click on a row label opens a small editor; the text is stored in the report (hidden property
+ * commentsPanel.userComments, JSON by row id) and joins the comment of the bound field
+ */
+export class CommentsCardSettings extends FormattingSettingsCard {
+    editComments = toggle("editComments", "Comments_Edit", "Comment mode",
+        "In edit mode a click on a row label opens an input field instead of folding the row; the comment is stored in the report (travels with the PBIX) and gets a marker and a footnote like the comment field. Readers and exports see the comments, never the editor. Default: off", false);
+
+    name: string = "commentsPanel";
+    displayName: string = "Comments";
+    displayNameKey: string = "Card_Comments";
+    description: string = "Comments entered in the report, next to the comment field";
+    descriptionKey: string = "Desc_Card_Comments";
+    slices = [this.editComments];
 }
 
 export class HierarchyCardSettings extends FormattingSettingsCard {
@@ -954,6 +1012,7 @@ export class VisualFormattingSettingsModel extends FormattingSettingsModel {
     exceptionsCard = new ExceptionsCardSettings();
     toolbarColorsCard = new ToolbarColorsCardSettings();
     layoutCard = new LayoutCardSettings();
+    commentsCard = new CommentsCardSettings();
 
     /**
      * pane order by importance: columns (classic + mega) first, then display, numbers, style, title,
@@ -962,7 +1021,7 @@ export class VisualFormattingSettingsModel extends FormattingSettingsModel {
      * 1.7 layout (maximize) right after the style
      */
     cards = [this.columnsCard, this.toolbarCard, this.exceptionsCard, this.toolbarColorsCard, this.numbersCard, this.labelsCard,
-        this.styleCard, this.layoutCard, this.titleCard, this.hierarchyCard, this.statementCard, this.emptyStateCard];
+        this.styleCard, this.layoutCard, this.titleCard, this.commentsCard, this.hierarchyCard, this.statementCard, this.emptyStateCard];
 }
 
 /** what the visual knows about its data and view — drives the visibility gates of the pane */
@@ -1043,6 +1102,8 @@ export function applyPaneGates(m: VisualFormattingSettingsModel, ctx: PaneContex
     c.thresholdYtdPct.visible = th && c.secondBlock.value && period;
     c.sortBlock.visible = structure && c.secondBlock.value && period && String(c.sort.value.value) !== "cat";
     c.keepBlockOrder.visible = structure && String(c.sort.value.value) !== "cat" && c.structureSubtotals.value;
+    // 1.11 the name of the rest row only matters with Top N on
+    c.topNLabel.visible = (Number(c.topN.value) || 0) > 0;
     const anyChart = (py && (c.dPyBar.value || c.dPyPin.value || c.dPyWaterfall.value))
         || (pl && (c.dPlBar.value || c.dPlPin.value || c.dPlWaterfall.value)) || c.valueCascade.value;
     c.chartLabels.visible = anyChart;
