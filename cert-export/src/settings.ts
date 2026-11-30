@@ -323,6 +323,46 @@ const roundedZeroItems: LocEnumMember[] = [
     { value: "plain", displayName: "Without sign (0.0)", key: "Enum_RoundedZero_Plain" }
 ];
 
+// 1.61 (Welle 5, Punkt 4): number, unit and time style as switches; the first value of
+// each list is the behavior up to 1.60
+// 1.61 (Punkt 6): narrow elements for ratio measures
+const ratioNarrowItems: LocEnumMember[] = [
+    { value: "off", displayName: "Off", key: "Enum_RatioNarrow_Off" },
+    { value: "auto", displayName: "Automatic (% format)", key: "Enum_RatioNarrow_Auto" },
+    { value: "on", displayName: "Always", key: "Enum_RatioNarrow_On" }
+];
+// 1.61 (Punkt 2): title package
+const messagePositionItems: LocEnumMember[] = [
+    { value: "below", displayName: "Below the title", key: "Enum_MsgPos_Below" },
+    { value: "above", displayName: "Above the title", key: "Enum_MsgPos_Above" }
+];
+const autoMessageStyleItems: LocEnumMember[] = [
+    { value: "excerpt", displayName: "Data excerpt", key: "Enum_AutoMsg_Excerpt" },
+    { value: "sentence", displayName: "Full sentence", key: "Enum_AutoMsg_Sentence" }
+];
+const periodAutoItems: LocEnumMember[] = [
+    { value: "columns", displayName: "All column charts", key: "Enum_PeriodAuto_Columns" },
+    { value: "time", displayName: "Time axes only", key: "Enum_PeriodAuto_Time" }
+];
+// 1.61 (Punkt 7): automatic outlier cap of the Δ panels
+const capOutliersItems: LocEnumMember[] = [
+    { value: "off", displayName: "Off", key: "Enum_CapOutliers_Off" },
+    { value: "pins", displayName: "Δ % pins", key: "Enum_CapOutliers_Pins" },
+    { value: "all", displayName: "Pins and Δ bars", key: "Enum_CapOutliers_All" }
+];
+const numberStyleItems: LocEnumMember[] = [
+    { value: "locale", displayName: "Like the locale (1.234 · -5)", key: "Enum_NumberStyle_Locale" },
+    { value: "notation", displayName: "Narrow space, true minus (1 234 · −5)", key: "Enum_NumberStyle_Notation" }
+];
+const unitStyleItems: LocEnumMember[] = [
+    { value: "auto", displayName: "By language (Mio. EUR · mEUR)", key: "Enum_UnitStyle_Auto" },
+    { value: "short", displayName: "Always short (kEUR · mEUR)", key: "Enum_UnitStyle_Short" }
+];
+const timeStyleItems: LocEnumMember[] = [
+    { value: "classic", displayName: "Classic (Mär 26 · YTD · Jan – Mär)", key: "Enum_TimeStyle_Classic" },
+    { value: "notation", displayName: "Notation (2026-03 · _Jun · ~Jun · Jan..Mär)", key: "Enum_TimeStyle_Notation" }
+];
+
 // 1.58 (round 3, after stand B): fill of the Δ%-pin heads — scenario notation (default)
 // or the variance color up to 1.57
 const pinHeadColorItems: LocEnumMember[] = [
@@ -519,6 +559,86 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
         value: false
     });
 
+    // 1.61 (Welle 5, Punkt 14): source line and adjustment note (empty = footer as before)
+    source = new formattingSettings.TextInput({
+        name: "source",
+        displayName: "Source",
+        displayNameKey: "Title_Source",
+        description: "Quelle der Daten für die Fußzeile („Quelle: SAP FI“). Leer = keine Angabe.",
+        descriptionKey: "Desc_Title_Source",
+        placeholder: "z. B. SAP FI",
+        value: ""
+    });
+
+    asOf = new formattingSettings.TextInput({
+        name: "asOf",
+        displayName: "As of",
+        displayNameKey: "Title_AsOf",
+        description: "Datenstand für die Fußzeile („Stand: 05.07.2026“). Leer = keine Angabe.",
+        descriptionKey: "Desc_Title_AsOf",
+        placeholder: "z. B. 05.07.2026",
+        value: ""
+    });
+
+    adjustedNote = new formattingSettings.TextInput({
+        name: "adjustedNote",
+        displayName: "Adjustment note",
+        displayNameKey: "Title_AdjustedNote",
+        description: "Kennzeichnet eine bereinigte Kennzahl: der KPI-Name im Titel bekommt ein „*“, die Fußzeile erklärt es („* bereinigt um Währungseffekte“). Leer = keine Kennung.",
+        descriptionKey: "Desc_Title_AdjustedNote",
+        placeholder: "z. B. bereinigt um Währungseffekte",
+        value: ""
+    });
+
+    // 1.61 (Welle 5, Punkt 2): title package; every default keeps the title of 1.60
+    messagePosition = new formattingSettings.ItemDropdown({
+        name: "messagePosition",
+        displayName: "Message position",
+        displayNameKey: "Title_MessagePosition",
+        description: "Unter dem Titel (Standard, wie bisher) oder darüber: die Botschaft zuerst, angelehnt an die IBCS-Regel „Botschaft vor dem Titel“.",
+        descriptionKey: "Desc_Title_MessagePosition",
+        items: messagePositionItems,
+        value: messagePositionItems[0]
+    });
+
+    autoMessageStyle = new formattingSettings.ItemDropdown({
+        name: "autoMessageStyle",
+        displayName: "Auto message style",
+        displayNameKey: "Title_AutoMessageStyle",
+        description: "Datenauszug (Standard, wie bisher: „ΔPL +171 (+1,4 %) · stärkster Treiber: …“) oder ganzer Satz in der Sprache des Berichts (Deutsch, Englisch, Spanisch, Japanisch): „Umsatz liegt 171 (1,4 %) über PL; stärkster Treiber Jul (+55), schwächster Feb (−39).“",
+        descriptionKey: "Desc_Title_AutoMessageStyle",
+        items: autoMessageStyleItems,
+        value: autoMessageStyleItems[0]
+    });
+
+    sortInTitle = new formattingSettings.ToggleSwitch({
+        name: "sortInTitle",
+        displayName: "Sort order in title",
+        displayNameKey: "Title_SortInTitle",
+        description: "Hängt „sortiert (↓)“ an den Titel, wenn die Kategorien absteigend sortiert sind (Sortierung nach Wirkung, Wert oder Kopfsortierung der Tabelle). Standard aus.",
+        descriptionKey: "Desc_Title_SortInTitle",
+        value: false
+    });
+
+    benchmarkInTitle = new formattingSettings.ToggleSwitch({
+        name: "benchmarkInTitle",
+        displayName: "Benchmark in title",
+        displayNameKey: "Title_BenchmarkInTitle",
+        description: "Nennt den gebundenen Benchmark (Rolle „Benchmark“) mit seinem Namen im Titel, z. B. „AC vs. PY, BM Markt“. Standard aus.",
+        descriptionKey: "Desc_Title_BenchmarkInTitle",
+        value: false
+    });
+
+    periodAuto = new formattingSettings.ItemDropdown({
+        name: "periodAuto",
+        displayName: "Automatic period",
+        displayNameKey: "Title_PeriodAuto",
+        description: "Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste bis letzte Kategorie“. Wie bisher (Standard): bei allen Säulen. Nur Zeitachsen: nur wenn die Kategorien Zeiträume sind (Monate, Quartale, Jahre, Datum); Strukturdiagramme bekommen keinen Zeitraum.",
+        descriptionKey: "Desc_Title_PeriodAuto",
+        items: periodAutoItems,
+        value: periodAutoItems[0]
+    });
+
     filterFooter = new formattingSettings.ToggleSwitch({
         name: "filterFooter",
         displayName: "Show filter footer",
@@ -531,7 +651,9 @@ export class IbcsTitleCardSettings extends FormattingSettingsCard {
     name: string = "ibcsTitle";
     displayName: string = "ChartKitchen title";
     displayNameKey: string = "Card_IbcsTitle";
-    slices: Array<FormattingSettingsSlice> = [this.show, this.unitLine, this.kpi, this.period, this.message, this.autoMessage, this.footer, this.filterFooter];
+    slices: Array<FormattingSettingsSlice> = [this.show, this.unitLine, this.kpi, this.period, this.message, this.autoMessage,
+        this.messagePosition, this.autoMessageStyle, this.sortInTitle, this.benchmarkInTitle, this.periodAuto,
+        this.footer, this.source, this.asOf, this.adjustedNote, this.filterFooter];
 }
 
 export class ChartCardSettings extends formattingSettings.CompositeCard {
@@ -602,6 +724,17 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         description: "Kommagetrennte Kategorien, deren Wertung umgekehrt wird (z. B. Kosten-Zeilen neben Umsatz-Zeilen in KPI-Karten oder der GuV-Tabelle). Wirkt zusätzlich zum globalen Invert-Schalter. Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „invert“ — Feld und Liste ergänzen sich.",
         descriptionKey: "Desc_Chart_InvertList",
         placeholder: "z. B. Opex, Materialaufwand",
+        value: ""
+    });
+
+    /** 1.61 (Punkt 3): variances without a rating, drawn in colors.neutralColor */
+    neutralList = new formattingSettings.TextInput({
+        name: "neutralList",
+        displayName: "Neutral per category",
+        displayNameKey: "Chart_NeutralList",
+        description: "Kommagetrennte Kategorien, deren Abweichung nicht gewertet wird (weder gut noch schlecht, z. B. Umbuchungen oder Bestände). Sie erscheinen in der Farbe „Neutrale Abweichung“ (Standard Blau). Oder datengetrieben per Feld „Waterfall-Typ“ (Zeilentyp): Token „neutral“.",
+        descriptionKey: "Desc_Chart_NeutralList",
+        placeholder: "z. B. Umbuchung, Bestand",
         value: ""
     });
 
@@ -1856,7 +1989,7 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         displayName: "Comparison & variance",
         displayNameKey: "Group_Variance",
         slices: [this.comparisonMode, this.showAbsoluteVariance, this.showRelativeVariance,
-            this.dualVariance, this.pyTriangle, this.invert, this.invertList,
+            this.dualVariance, this.pyTriangle, this.invert, this.invertList, this.neutralList,
             this.materialityAbs, this.materialityPct, this.exceptionOnly]
     });
 
@@ -2057,11 +2190,41 @@ export class ChartCardSettings extends formattingSettings.CompositeCard {
         value: false
     });
 
+    // 1.61 (Welle 5, Punkt 6 und 9): narrow ratio elements, CAGR arrow, mean marker
+    ratioNarrow = new formattingSettings.ItemDropdown({
+        name: "ratioNarrow",
+        displayName: "Narrow ratio elements",
+        displayNameKey: "Chart_RatioNarrow",
+        description: "Verhältniszahlen (Quoten, Margen, Anteile) zeichnet die IBCS-angelehnte Notation halb so breit wie absolute Werte: Säulen und Balken nehmen dann 1/3 statt 2/3 der Kategorie. Aus (Standard), Automatisch (Formatstring der Measure mit % oder ‰) oder Immer.",
+        descriptionKey: "Desc_Chart_RatioNarrow",
+        items: ratioNarrowItems,
+        value: ratioNarrowItems[0]
+    });
+
+    cagrArrow = new formattingSettings.ToggleSwitch({
+        name: "cagrArrow",
+        displayName: "CAGR trend arrow",
+        displayNameKey: "Chart_CagrArrow",
+        description: "Säulen und Linie über die Zeit: Pfeil vom ersten zum letzten positiven Wert mit der durchschnittlichen Wachstumsrate je Periode („CAGR +4,3 %“). Für Jahresreihen gedacht; bei Monaten ist es die Rate je Monat. Standard aus.",
+        descriptionKey: "Desc_Chart_CagrArrow",
+        value: false
+    });
+
+    avgMarker = new formattingSettings.ToggleSwitch({
+        name: "avgMarker",
+        displayName: "Average marker (⌀)",
+        displayNameKey: "Chart_AvgMarker",
+        description: "Zeichnet den Durchschnitt der Werte als Referenzlinie mit „⌀ Wert“ (Rest-Zeilen zählen nicht mit), solange keine eigene Referenzlinie gesetzt ist. Standard aus.",
+        descriptionKey: "Desc_Chart_AvgMarker",
+        value: false
+    });
+
     displayGroup = new formattingSettings.Group({
         name: "chartDisplay",
         displayName: "Display",
         displayNameKey: "Group_Display",
-        slices: [this.pinStyle, this.pinHeadColor, this.deltaIcons, this.driverNote, this.stackShape, this.areaTotalLine, this.areaValueLabels,
+        slices: [this.ratioNarrow, this.cagrArrow, this.avgMarker,
+            this.pinStyle, this.pinHeadColor, this.deltaIcons, this.driverNote, this.stackShape, this.areaTotalLine, this.areaValueLabels,
             this.stackLegendDirect, this.stackLegendPos,
             this.stackNormalize, this.stackThickness, this.stackShareColumn, this.stackTotalRow, this.stackTotalLabel, this.stackShareBracket,
             this.stackBlocks, this.stackBlockShare, this.stackHighlightMarks, this.restRowSort, this.scenarioLabels, this.panelTypeTitles, this.varianceTagAt,
@@ -2294,9 +2457,13 @@ const appearanceItems: LocEnumMember[] = [
     { value: "dark", displayName: "Dunkel", key: "Enum_Appearance_Dark" }
 ];
 
-const variancePresetItems: powerbi.IEnumMember[] = [
-    { value: "custom", displayName: "Farbwähler unten (Teal/Rot)" },
-    { value: "blueOrange", displayName: "Blau/Orange (ColorBrewer)" }
+/** 1.61 (Welle 5, Punkt 3): Grün/Rot (klassisch) and S/W-Druck join the two presets
+ *  of 1.42; the order of the first two stays, so saved values keep their meaning */
+const variancePresetItems: LocEnumMember[] = [
+    { value: "custom", displayName: "Farbwähler unten (Teal/Rot)", key: "Enum_VarPreset_Custom" },
+    { value: "blueOrange", displayName: "Blau/Orange (ColorBrewer)", key: "Enum_VarPreset_BlueOrange" },
+    { value: "greenRed", displayName: "Grün/Rot (klassisch)", key: "Enum_VarPreset_GreenRed" },
+    { value: "mono", displayName: "S/W-Druck (Graustufen, Schraffur)", key: "Enum_VarPreset_Mono" }
 ];
 
 export class ColorsCardSettings extends FormattingSettingsCard {
@@ -2314,7 +2481,7 @@ export class ColorsCardSettings extends FormattingSettingsCard {
         name: "variancePreset",
         displayName: "Variance color preset",
         displayNameKey: "Colors_VariancePreset",
-        description: "„Blau/Orange\" setzt Good/Bad auf das ColorBrewer-Paar #2C7BB6/#E66101 — auch bei vollständiger Farbenblindheit (Achromatopsie) und im Schwarzweiß-Druck über die Helligkeit unterscheidbar. Übersteuert die beiden Farbwähler unten; Theme-Farben haben weiter Vorrang.",
+        description: "„Blau/Orange\" setzt Gut/Schlecht auf das ColorBrewer-Paar #2C7BB6/#E66101, über die Helligkeit auch bei Farbenblindheit unterscheidbar; weil Blau in der IBCS-angelehnten Notation „neutral\" bedeutet, zeigt dieses Preset neutrale Abweichungen violett. „Grün/Rot (klassisch)\" nimmt #8CB400/#FF2600. „S/W-Druck\" zeichnet Gut dunkelgrau, Schlecht mittelgrau und waagrecht gestreift, Neutral hellgrau. Übersteuert die Farbwähler unten; Theme-Farben haben weiter Vorrang.",
         descriptionKey: "Desc_Colors_VariancePreset",
         items: variancePresetItems,
         value: variancePresetItems[0]
@@ -2366,6 +2533,26 @@ export class ColorsCardSettings extends FormattingSettingsCard {
         value: { value: "#D64541" }
     });
 
+    /** 1.61 (Punkt 3): neutral variance (chart.neutralList, rowType token „neutral“) */
+    neutralColor = new formattingSettings.ColorPicker({
+        name: "neutralColor",
+        displayName: "Neutral variance",
+        displayNameKey: "Colors_Neutral",
+        description: "Farbe für Abweichungen ohne Wertung (Kategorien in „Neutral je Kategorie“ oder mit Zeilentyp „neutral“). Standard Blau #2F75B5 wie in der IBCS-angelehnten Notation.",
+        descriptionKey: "Desc_Colors_Neutral",
+        value: { value: "#2F75B5" }
+    });
+
+    /** 1.61 (Punkt 3): second channel for "bad" — horizontal stripes over the bad fill */
+    badHatch = new formattingSettings.ToggleSwitch({
+        name: "badHatch",
+        displayName: "Stripes for bad variance",
+        displayNameKey: "Colors_BadHatch",
+        description: "Zeichnet schlechte Abweichungen zusätzlich waagrecht gestreift, damit sie auch ohne Farbe (Graustufendruck, Farbsehschwäche) erkennbar sind. Die diagonale Schraffur bleibt der Prognose (FC) vorbehalten. Im Preset „S/W-Druck\" immer an.",
+        descriptionKey: "Desc_Colors_BadHatch",
+        value: false
+    });
+
     name: string = "colors";
     displayName: string = "Colors";
     displayNameKey: string = "Card_Colors";
@@ -2377,7 +2564,9 @@ export class ColorsCardSettings extends FormattingSettingsCard {
         this.previousYearColor,
         this.planColor,
         this.goodColor,
-        this.badColor
+        this.badColor,
+        this.neutralColor,
+        this.badHatch
     ];
 }
 
@@ -2506,6 +2695,37 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         value: roundedZeroItems[0]
     });
 
+    // 1.61 (Punkt 4): number style, unit style, time style
+    numberStyle = new formattingSettings.ItemDropdown({
+        name: "numberStyle",
+        displayName: "Number style",
+        displayNameKey: "Labels_NumberStyle",
+        description: "Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen. Notation: schmales Leerzeichen (U+202F) als Tausendertrenner und echtes Minus (−) in Beschriftungen, Abweichungen, Δ % und Summen (Scatter-Achsen und Zeilenformate der Tabelle noch nicht), angelehnt an die IBCS-Notation.",
+        descriptionKey: "Desc_Labels_NumberStyle",
+        items: numberStyleItems,
+        value: numberStyleItems[0]
+    });
+
+    unitStyle = new formattingSettings.ItemDropdown({
+        name: "unitStyle",
+        displayName: "Unit style",
+        displayNameKey: "Labels_UnitStyle",
+        description: "Nach Sprache (Standard): deutsch „Mio. EUR“, „Tsd. EUR“, sonst „mEUR“, „kEUR“. Immer kurz: „kEUR“, „mEUR“, „bnEUR“ auch auf Deutsch (Titel, Achsentitel, Legenden).",
+        descriptionKey: "Desc_Labels_UnitStyle",
+        items: unitStyleItems,
+        value: unitStyleItems[0]
+    });
+
+    timeStyle = new formattingSettings.ItemDropdown({
+        name: "timeStyle",
+        displayName: "Time style",
+        displayNameKey: "Labels_TimeStyle",
+        description: "Klassisch (Standard): Datumsachsen „Mär 26“, „YTD“, „R12“, Zeiträume „Jan – Mär“. Notation: ISO-Datum („2026-03“, mit Tagen „2026-03-05“), kumuliert bis zum letzten Monat „_Jun“, gleitend „~Jun“, Zeiträume „Jan..Mär“.",
+        descriptionKey: "Desc_Labels_TimeStyle",
+        items: timeStyleItems,
+        value: timeStyleItems[0]
+    });
+
     // 1.60 (2d, notation correction): the numbers of rest rows italic like their name
     restItalic = new formattingSettings.ItemDropdown({
         name: "restItalic",
@@ -2571,6 +2791,9 @@ export class LabelsCardSettings extends FormattingSettingsCard {
         this.displayUnits,
         this.financeFormat,
         this.roundedZero,
+        this.numberStyle,
+        this.unitStyle,
+        this.timeStyle,
         this.restItalic,
         this.sumSafeRounding,
         this.unitSuffix,
@@ -2829,6 +3052,30 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         value: false
     });
 
+    // 1.61 (Welle 5, Punkt 7): automatic outlier cap of the Δ panels (Tukey like the P&L visual)
+    capOutliers = new formattingSettings.ItemDropdown({
+        name: "capOutliers",
+        displayName: "Cap variance outliers",
+        displayNameKey: "Scale_CapOutliers",
+        description: "Kappt einzelne Abweichungen, die weit über den übrigen liegen (Tukey: über Q3 + Faktor × Interquartilsabstand, ab 8 Werten). Der gekappte Pin bzw. Balken endet an der größten regulären Abweichung, trägt den Doppelstrich und ein Dreieck in Wachstumsrichtung; die Beschriftung zeigt den echten Wert. Säulen, Balken und Linie. Aus (Standard), nur Δ-%-Pins oder Pins und Δ-Balken. Eine feste Δ-Skala (Skalen-Sync) hat Vorrang vor der Kappung der Δ-Balken.",
+        descriptionKey: "Desc_Scale_CapOutliers",
+        items: capOutliersItems,
+        value: capOutliersItems[0]
+    });
+
+    capFactor = new formattingSettings.NumUpDown({
+        name: "capFactor",
+        displayName: "Outlier threshold (× IQR)",
+        displayNameKey: "Scale_CapFactor",
+        description: "Ab welchem Abstand eine Abweichung als Ausreißer gilt: Q3 + dieser Faktor × Interquartilsabstand der Beträge. Kleiner = mehr Kappungen. Standard 4 wie im P&L Statement byDatenWG.",
+        descriptionKey: "Desc_Scale_CapFactor",
+        value: 4,
+        options: {
+            minValue: { type: 0 /* ValidatorType.Min */, value: 1 },
+            maxValue: { type: 1 /* ValidatorType.Max */, value: 20 }
+        }
+    });
+
     wfAxisBreak = new formattingSettings.ItemDropdown({
         name: "wfAxisBreak",
         displayName: "Axis break (waterfall)",
@@ -2855,7 +3102,7 @@ export class ScaleCardSettings extends formattingSettings.CompositeCard {
         name: "scaleSync",
         displayName: "Scale sync",
         displayNameKey: "Group_ScaleSync",
-        slices: [this.fixedMax, this.fixedMin, this.fixedVarMax, this.capOverflow]
+        slices: [this.fixedMax, this.fixedMin, this.fixedVarMax, this.capOverflow, this.capOutliers, this.capFactor]
     });
 
     // Scatter v3: eigene Gruppe „Scatter-Achsen" (Min/Max-Fixierung + Log), nur im

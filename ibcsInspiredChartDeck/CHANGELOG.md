@@ -1,5 +1,63 @@
 # Changelog · ChartKitchen byDatenWG
 
+## 1.61.0.0 (2026-11-29, Welle 5: Farben, Zahlen- und Zeitstil, Ausreißer, Titel-Paket)
+
+Alle Punkte sind neue Schalter oder Vorlagen-Werte. Bestehende Berichte zeichnen unverändert, bis ein Schalter
+gesetzt oder eine Vorlage neu angewandt wird.
+
+- **Neutrale Abweichung.** „Neutral je Kategorie“ (`chart.neutralList`) oder der Zeilentyp-Token `neutral`
+  (Aliase `unbewertet`, `unrated`; die Zeile bleibt strukturell wie bis 1.60, der Hinweis auf ein unbekanntes Token
+  entfällt) zeichnet Abweichungen ohne Wertung in der neuen Farbe „Neutrale Abweichung“
+  (`colors.neutralColor`, Standard #2F75B5, dunkel #6FA8DC), FC-Abweichungen in blauer Schraffur. Wirkt überall, wo
+  das Visual eine Kategorie gut/schlecht färbt (Δ-Balken, Pins, Brücken, Tabelle, KPI-Karten); Summen und der Σ-Kopf
+  werten weiter gut/schlecht. Hochkontrast bleibt bei
+  Vordergrund/Hintergrund.
+- **Farbpresets „Grün/Rot (klassisch)“ und „S/W-Druck“** (`colors.variancePreset` = `greenRed` | `mono`). Grün/Rot
+  nimmt #8CB400/#FF2600 wie das P&L Statement. S/W-Druck: Gut #262626, Schlecht #6E6E6E mit waagrechten Streifen,
+  Neutral #949494. Blau/Orange zeigt Neutral jetzt violett (#7B3294), weil Blau dort „gut“ bedeutet; die Beschreibung
+  des Presets sagt das.
+- **Streifen für schlechte Abweichung** (`colors.badHatch`). Waagrechte Streifen in Papierfarbe über jeder
+  schlechten Fläche (Δ-Balken, Brückenstufen, Pinköpfe, Legenden-Felder) als zweiter Kanal ohne Farbe; die diagonale
+  Schraffur bleibt der Prognose vorbehalten. Im Preset S/W-Druck immer an, im Hochkontrast aus.
+- **Zahlenstil** (`labels.numberStyle` = `notation`): Tausendertrenner als schmales Leerzeichen (U+202F) und echtes
+  Minus in Beschriftungen, Abweichungen, Δ % und Summen (Scatter-Achsen und Zeilenformate der Tabelle noch nicht). **Einheitenstil** (`labels.unitStyle` = `short`): kEUR, mEUR, bnEUR auch auf
+  Deutsch. **Zeitstil** (`labels.timeStyle` = `notation`): Datumskategorien als ISO-Datum (2026-03, mit Tagen
+  2026-03-05), kumulierte Sicht „_Dez“, gleitende „~Dez“ (bis zur letzten gezeichneten Periode, QTD bleibt), Zeiträume
+  „Jan..Mär“ in Titel und KPI-Karten. Achtung: der Zeitstil ändert die Kategorienamen von Datumsspalten; Listen wie
+  „Kategorien hervorheben“ oder „Neutral je Kategorie“ mit „Mär 26“ müssen dann „2026-03“ nennen.
+- **Ausreißer kappen** (`scale.capOutliers` = `pins` | `all`, `scale.capFactor` Standard 4). Säulen, Balken und
+  Linie kappen eine Abweichung, die weit über den übrigen liegt (Tukey wie im P&L: Q3 + Faktor × IQR der Beträge, ab
+  8 Werten, über die gezeichneten Kacheln) an der größten regulären Abweichung; Doppelstrich, Dreieck in
+  Wachstumsrichtung, Beschriftung mit echtem Wert. Eine feste Δ-Skala hat Vorrang vor der Kappung der Δ-Balken.
+  Nicht gekappt wird mit Jahressäule, großer Kachel, Nur-Abweichungs-Kacheln und Σ-, Ø- oder Rest-Kacheln (dort
+  zeichnet ein Panel auf eigener Domäne bzw. summiert die anderen). Skalenmarken melden `data-cap="1"` und die echte
+  Steigung.
+- **Vorlagen:** C03 und C04 setzen `scale.capOutliers` = `pins` (C19 nicht: Blatt 03B zeichnet jeden Pin voll, Prüfstand 1.61); C05, C06, C12 und C17 setzen
+  `chart.multiplesSameScale` (Brücken-Multiples auf gleicher Skala). Berichte, die die Vorlage vorher angewandt haben,
+  bekommen dafür keinen „↺ Zum Template zurück“-Chip; die Werte wirken nach dem erneuten Anwenden.
+- **Titel-Paket** (Karte ChartKitchen-Titel): „Position der Botschaft“ (`messagePosition` = `above`), „Stil der
+  Auto-Botschaft“ (`autoMessageStyle` = `sentence`, ganzer Satz in Deutsch, Englisch, Spanisch, Japanisch),
+  „Sortierung im Titel“ (`sortInTitle`, „sortiert (↓)“), „Benchmark im Titel“ (`benchmarkInTitle`, „BM“ mit
+  Measure-Namen), „Automatischer Zeitraum“ (`periodAuto` = `time`, kein Zeitraum in Strukturdiagrammen); `{filter}`
+  in der Zeile Berichtseinheit setzt den Text der Filter-Info-Rolle ein.
+- **Verhältniszahlen schmal** (`chart.ratioNarrow` = `auto` | `on`): Säulen und Balken nehmen 1/3 statt 2/3 der
+  Kategorie, automatisch bei %- oder ‰-Format. **Trendpfeil mit CAGR** (`chart.cagrArrow`): Pfeil vom ersten zum
+  letzten positiven Wert mit der Rate je Periode. **Durchschnitt markieren** (`chart.avgMarker`): Mittelwert als
+  Referenzlinie „⌀ Wert“, solange keine eigene Referenzlinie gesetzt ist (Säulen, Balken, Linie ohne Stapel,
+  Serienlinien und Small Multiples; Rest- und Summenzeilen zählen nicht).
+- **Quelle, Datenstand, Bereinigung** (`ibcsTitle.source`, `asOf`, `adjustedNote`): Fußzeile „Quelle: …“, „Stand:
+  …“; ein Bereinigungshinweis setzt „*“ hinter den KPI-Namen und erklärt ihn in der Fußzeile.
+- **Fehlerkorrektur (Desktop-Termin 1.60): Chips über der letzten Datenzeile.** Lag Text unter der Chip-Leiste
+  („☰ Start“, „↺ Zum Template zurück“), hob das Visual sie eine Stufe an und deckte damit die vorletzte Zeile ab; im
+  Desktop-PDF aus der Bearbeitungsansicht lag sie über der letzten. Liegt auch dort Text, ruhen die Chips jetzt
+  unsichtbar (ohne Klickfläche) und erscheinen bei Hover oder Tastaturfokus; beim Drucken (`@media print`) sind sie immer ausgeblendet.
+- **Fehlerkorrektur (Prüfstand 1.61, B1):** Nennt der Zeitraumtext die Szenarien und ist „Sortierung im Titel“ an,
+  hing „sortiert (↓)“ mit Doppelpunkt an („Jan..Aug 2026 (YTD) AC: sortiert (↓)“); jetzt „… AC · sortiert (↓)“ (C02, C25).
+- **Doku:** Lesezeichen schalten keine Format-Eigenschaften um (Ellipse um, Hervorheben, Vorlage); umschaltbare
+  Sichten über Daten steuern.
+- **Tests:** Blöcke `CK161-*` (c1300 bis c1367, `CK161-FIX` nach dem Fable-Review, `CK161-B1`). Bestandstests c195, c222, c223 und c1030 erwarten jetzt, dass C03
+  und C04 auch das Objekt `scale` schreiben.
+
 ## 1.60.0.0 (2026-11-28, Welle 3 aus dem Template-Prüfstand: Skalen, Formate, Small Multiples, Stapel, Deckel 5.000)
 
 - **Skalenwerte am DOM (K3).** Jede gezeichnete Wertachse trägt ein unsichtbares, leeres Element

@@ -10,8 +10,47 @@ Setting-Beschreibungen stehen in [src/settings.ts](src/settings.ts).
 **Property-Referenz wird generiert: `npm run guide`** (Prüfung: `npm run guide:check`) — die Tabellen
 im Abschnitt „Settings-Referenz“ nie von Hand ändern, sondern `settings.ts`/`capabilities.json` anpassen.
 
-Stand: **1.60.0.0** (28.11.2026): Welle 3 aus dem Template-Prüfstand, Skalen-Marken, gemeinsamer Maßstab, Formatstring-Dezimalen, Small Multiples, Stapel, Deckel 5.000 Kategorien, Namen ohne „IBCS“ (siehe „Neu in 1.60“); davor **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
+Stand: **1.61.0.0** (29.11.2026): Welle 5 aus dem Best-in-Class-Abgleich, neutrale Abweichung und Farbpresets, Zahlen- und Zeitstil, Ausreißer-Kappung, Titel-Paket (siehe „Neu in 1.61“); davor **1.60.0.0** (28.11.2026): Welle 3 aus dem Template-Prüfstand, Skalen-Marken, gemeinsamer Maßstab, Formatstring-Dezimalen, Small Multiples, Stapel, Deckel 5.000 Kategorien, Namen ohne „IBCS“ (siehe „Neu in 1.60“); davor **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
 Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
+
+**Neu in 1.61 (Welle 5, 29.11.2026):** nur neue Schalter und Vorlagen-Werte; alle Standards zeichnen wie 1.60.
+
+| Property | Werte (Standard zuerst) | Wirkung |
+|---|---|---|
+| `chart.neutralList` | Text | Kategorien ohne Wertung; Token `neutral` (`unbewertet`, `unrated`) in `rowType` wirkt gleich. Farbe `colors.neutralColor` |
+| `colors.neutralColor` | `#2F75B5` | dunkel `#6FA8DC`; Preset `blueOrange` nimmt `#7B3294`, `mono` `#949494` |
+| `colors.variancePreset` | `custom` · `blueOrange` · `greenRed` · `mono` | `greenRed` = #8CB400/#FF2600 (wie P&L), `mono` = #262626/#6E6E6E plus Streifen |
+| `colors.badHatch` | `false` | waagrechte Streifen (`data-stripe="bad"`, Muster `icd-stripe-bad-<id>`) über schlechten Flächen; in `mono` immer an, in Hochkontrast aus |
+| `labels.numberStyle` | `locale` · `notation` | U+202F als Tausendertrenner, U+2212 als Minus (`notateNum` in `buildFormatter` und `fmtPercent`; Scatter-Achsen, Tabellen-Zeilenformate und Anteile noch nicht) |
+| `labels.unitStyle` | `auto` · `short` | `short`: kEUR/mEUR/bnEUR auch deutsch |
+| `labels.timeStyle` | `classic` · `notation` | ISO-Datum (Date-Kategorien der Rolle category; ändert `p.cat`, Listen müssen „2026-03“ nennen), `_<letzte Periode>` (YTD), `~<letzte Periode>` (R12), Spannen `a..b` |
+| `scale.capOutliers` | `off` · `pins` · `all` | Tukey-Kappung (Säulen, Balken, Linie; nicht gestapelt, keine Serienlinien, nicht mit Jahressäule, `multiplesHeroTile`, `varianceOnly` oder Σ/Ø/Rest-Kacheln), Dreieck `data-icd="outlier"`; geclampte Skala über `capScale` (`CAP_BASE`, Steigung über `slopeOf`), K3-Marke `data-cap="1"` |
+| `scale.capFactor` | `4` (1 bis 20) | Faktor k in Q3 + k × IQR, ab 8 Beträgen > 0 |
+| `ibcsTitle.messagePosition` | `below` · `above` | Botschaft (`data-icd="title-message"`) vor dem Titel |
+| `ibcsTitle.autoMessageStyle` | `excerpt` · `sentence` | Satz aus resjson `Msg_Above`/`Msg_Below`/`Msg_Equal`/`Msg_Drivers` |
+| `ibcsTitle.sortInTitle` | `false` | „sortiert (↓)“ bei `sortMode` ≠ off/series, `stackSort` ac oder Tabellen-Kopfsortierung `_desc` |
+| `ibcsTitle.benchmarkInTitle` | `false` | „, BM <Name der Benchmark-Measure>“ an den Szenarien |
+| `ibcsTitle.periodAuto` | `columns` · `time` | `time`: automatischer Zeitraum nur, wenn die Kategorien Perioden sind |
+| `ibcsTitle.unitLine` | Text | 1.61: `{filter}` = Text der Filter-Info-Rolle |
+| `ibcsTitle.source`, `asOf`, `adjustedNote` | Text | Fußzeile „Quelle: …“, „Stand: …“, „* …“; `adjustedNote` setzt „*“ hinter den KPI-Namen |
+| `chart.ratioNarrow` | `off` · `auto` · `on` | Säulen/Balken 1/3 der Kategorie; `auto` bei `%`/`‰` im Measure-Format |
+| `chart.cagrArrow` | `false` | Pfeil `data-icd="cagr"` mit `data-rate` (Prozent je Periode) |
+| `chart.avgMarker` | `false` | Mittelwert als Referenzlinie „⌀ Wert“, wenn `scale.refLine` leer ist; nur Säulen, Balken, Linie ohne Stapel, Serienlinien und Small Multiples; ohne Rest- und `sum`-Zeilen |
+
+*Vorlagen.* C03 und C04 tragen `"scale.capOutliers": "pins"` (C19 bewusst nicht, Blatt 03B); C05, C06, C12, C17 tragen `multiplesSameScale: true`.
+`TPL_LATER_KEYS` (global) bzw. `TPL_LATER_BY` (je Vorlage) halten Berichte, die die Vorlage vorher angewandt haben, ohne
+„↺“-Chip, solange der Wert noch auf dem Standard steht. Per PBIR: wer das alte Bild der Vorlage will, setzt
+`scale.capOutliers = "off"` bzw. `chart.multiplesSameScale = false` ausdrücklich. Der Merge einer Vorlagen-Anwendung
+von C03/C04 enthält jetzt drei Objekte (`chart`, `labels`, `scale`).
+
+*Chips.* `placeChipBar` setzt `data-covers="1"`, wenn Text unter der Chip-Leiste und eine Stufe darüber liegt; die Knöpfe
+ruhen dann mit Opacity 0 (Hover/Fokus = 1). Ein `<style>` in der Leiste blendet sie mit `@media print` aus.
+
+*Lesezeichen.* Power-BI-Lesezeichen speichern keine Format-Eigenschaften: `chart.highlight`, `highlightTarget`,
+`template` und P&L-`reportMonthFixed` wechseln nicht mit dem Lesezeichen (Desktop-Termin 29.11.2026). Für umschaltbare
+Sichten Rollen/Slicer/Measures oder zwei Visuals mit Sichtbarkeits-Lesezeichen nehmen.
+
+Tests: Blöcke `CK161-P3`, `-P4`, `-P7`, `-P2`, `-P69`, `-CHIP`, `-P14` (c1300 bis c1355).
 
 **Neu in 1.60 (Welle 3 aus dem Template-Prüfstand, 28.11.2026):** K3, skalierende Kommas,
 K2, K1, Linien (3a bis 3c), KPI (4a, 4b), K4, Small Multiples (1a bis 1e), Stapel (2a bis 2d), Teil 3 (Zertifizierung,
@@ -1389,7 +1428,7 @@ PBIR: `visual.json → objects.<objekt>.properties.<property>`. Enums als String
 
 <!-- gen:properties:start -->
 Generiert von `test/gen-agent-guide.js` (`npm run guide`) aus `capabilities.json` und
-`src/settings.ts`, Paketstand **1.60.0.0**. Nicht von Hand ändern — Korrekturen gehören in
+`src/settings.ts`, Paketstand **1.61.0.0**. Nicht von Hand ändern — Korrekturen gehören in
 `settings.ts`/`capabilities.json` (bzw. in die handgeschriebenen Abschnitte außerhalb dieses Blocks).
 Beschreibungen sind die deutschen Pane-Tooltips, in Tabellen auf ganze Sätze bis ca. 220 Zeichen
 gekürzt (`…` = gekürzt, Volltext in `src/settings.ts`). Enum-Labels stammen aus der
@@ -1446,6 +1485,7 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 | `pyTriangle` | bool | `true` | Notation bei drei Szenarien (angelehnt an IBCS): Sind AC, PY und PL gebunden, wird das Vorjahr als graues Dreieck (▶) am Säulen-/Balkenrand auf PY-Höhe gezeigt statt als dritte Säule, das ist weniger überladen … |
 | `invert` | bool | `false` | Für Kosten-KPIs: Mehrwert ist schlecht (rot), Minderwert ist gut (grün). |
 | `invertList` | text | leer | Kommagetrennte Kategorien, deren Wertung umgekehrt wird (z. B. Kosten-Zeilen neben Umsatz-Zeilen in KPI-Karten oder der GuV-Tabelle). Wirkt zusätzlich zum globalen Invert-Schalter … |
+| `neutralList` | text | leer | Kommagetrennte Kategorien, deren Abweichung nicht gewertet wird (weder gut noch schlecht, z. B. Umbuchungen oder Bestände). Sie erscheinen in der Farbe „Neutrale Abweichung“ (Standard Blau) … |
 | `materialityAbs` | numeric | `0` | Minimum 0 — Wesentlichkeits-Schwelle: Abweichungen unter diesem absoluten Betrag werden grau statt rot/grün dargestellt (Panels, Wasserfall-Stufen, Tabelle). 0 = aus. |
 | `materialityPct` | numeric | `0` | Bereich 0–100 — Wesentlichkeits-Schwelle in Prozent: Abweichungen unter diesem Δ % werden grau dargestellt. Sind beide Schwellen gesetzt, muss eine Abweichung beide überschreiten, um farbig zu sein. 0 = aus. |
 | `exceptionOnly` | bool | `false` | Exception-Reporting: Zeigt nur Kategorien, deren Abweichung die Wesentlichkeits-Schwelle überschreitet; alle übrigen werden zu EINER Sammelzeile „Unauffällig (n)" verdichtet — deren Werte werden aufsummiert, die Σ-Kopfzeile bleibt also unverändert … |
@@ -1485,6 +1525,9 @@ deutschen Oberfläche. „Standard“ ist der Wert, der ohne Eintrag in `visual.
 
 | Property | Typ | Standard | Werte / Beschreibung |
 | --- | --- | --- | --- |
+| `ratioNarrow` | enum | `off` | `off` · `auto` · `on` — Verhältniszahlen (Quoten, Margen, Anteile) zeichnet die IBCS-angelehnte Notation halb so breit wie absolute Werte: Säulen und Balken nehmen dann 1/3 statt 2/3 der Kategorie … |
+| `cagrArrow` | bool | `false` | Säulen und Linie über die Zeit: Pfeil vom ersten zum letzten positiven Wert mit der durchschnittlichen Wachstumsrate je Periode („CAGR +4,3 %“). Für Jahresreihen gedacht; bei Monaten ist es die Rate je Monat … |
+| `avgMarker` | bool | `false` | Zeichnet den Durchschnitt der Werte als Referenzlinie mit „⌀ Wert“ (Rest-Zeilen zählen nicht mit), solange keine eigene Referenzlinie gesetzt ist. Standard aus. |
 | `pinStyle` | enum | `auto` | `auto` · `round` · `square` — Form des Lollipop-Kopfes der Δ%-Pins. „Automatisch" behält den bisherigen Stil je Modus (Säulen/Balken/Wasserfall rund, Brücken und Tabelle quadratisch); „Rund" oder „Quadratisch" vereinheitlichen alle Modi. |
 | `pinHeadColor` | enum | `scenario` | `scenario` · `variance` — Füllung des Kopfes der Δ%-Pins … |
 | `deltaIcons` | bool | `false` | Stellt den Δ-Werten in Tabelle und KPI-Karten Richtungspfeile voran: ▲ Anstieg, ▼ Rückgang, ● unwesentlich (unter der Materialitätsschwelle) … |
@@ -1685,6 +1728,7 @@ Enum-Labels:
 - `highlightStyle`: `band` = Band hinter der Kategorie; `ellipse` = Ellipse um die Werte
 - `highlightTarget`: `all` = Alle Zahlen der Kategorie; `value` = Wert; `delta` = Abweichung Δ;
   `deltaPct` = Abweichung Δ %
+- `ratioNarrow`: `off` = Aus; `auto` = Automatisch (Format mit %); `on` = Immer
 - `pinStyle`: `auto` = Automatisch (je Modus); `round` = Rund; `square` = Quadratisch
 - `pinHeadColor`: `scenario` = Szenario (AC massiv, FC schraffiert, PL hohl);
   `variance` = Abweichungsfarbe (alle Modi, auch Tabelle und Brücken)
@@ -1753,8 +1797,22 @@ Enum-Labels:
 | `period` | text | leer | – |
 | `message` | text | leer | – |
 | `autoMessage` | bool | `false` | Erzeugt die Botschafts-Zeile (Treiber-Text) automatisch aus Gesamtabweichung und größten Treibern, wenn keine eigene Botschaft eingegeben ist. Standard aus. |
+| `messagePosition` | enum | `below` | `below` · `above` — Unter dem Titel (Standard, wie bisher) oder darüber: die Botschaft zuerst, angelehnt an die IBCS-Regel „Botschaft vor dem Titel“. |
+| `autoMessageStyle` | enum | `excerpt` | `excerpt` · `sentence` — Datenauszug (Standard, wie bisher: „ΔPL +171 (+1,4 %) · stärkster Treiber: …“) oder ganzer Satz in der Sprache des Berichts (Deutsch, Englisch, Spanisch, Japanisch): „Umsatz liegt 171 (1,4 %) über PL; stärkster Treiber Jul … |
+| `sortInTitle` | bool | `false` | Hängt „sortiert (↓)“ an den Titel, wenn die Kategorien absteigend sortiert sind (Sortierung nach Wirkung, Wert oder Kopfsortierung der Tabelle). Standard aus. |
+| `benchmarkInTitle` | bool | `false` | Nennt den gebundenen Benchmark (Rolle „Benchmark“) mit seinem Namen im Titel, z. B. „AC vs. PY, BM Markt“. Standard aus. |
+| `periodAuto` | enum | `columns` | `columns` · `time` — Ohne eigenen Zeitraum schreibt der Titel bei Säulen „erste bis letzte Kategorie“. Wie bisher (Standard): bei allen Säulen … |
 | `footer` | text | leer | Fußzeile unten links — z. B. Datenstand und Quelle: „Ist per Jun 2026 · Stand 05.07. · Quelle: SAP FI". |
+| `source` | text | leer | Quelle der Daten für die Fußzeile („Quelle: SAP FI“). Leer = keine Angabe. |
+| `asOf` | text | leer | Datenstand für die Fußzeile („Stand: 05.07.2026“). Leer = keine Angabe. |
+| `adjustedNote` | text | leer | Kennzeichnet eine bereinigte Kennzahl: der KPI-Name im Titel bekommt ein „*“, die Fußzeile erklärt es („* bereinigt um Währungseffekte“). Leer = keine Kennung. |
 | `filterFooter` | bool | `false` | Zweite Fußzeile mit dem Filterkontext: zeigt die gebundene „Filter-Info“-Text-Measure (Report-Filter sind für Custom Visuals nicht per API sichtbar) plus den Anzeige-Zustand des Visuals selbst — YTD, Top-N, In-Chart-Sortierung, Σ-Ausschlüsse, Vergleich. |
+
+Enum-Labels:
+
+- `messagePosition`: `below` = Unter dem Titel; `above` = Über dem Titel
+- `autoMessageStyle`: `excerpt` = Datenauszug; `sentence` = Ganzer Satz
+- `periodAuto`: `columns` = Bei allen Säulen; `time` = Nur Zeitachsen
 
 ### Objekt `labels` (Karte „Datenbeschriftungen“)
 
@@ -1769,6 +1827,9 @@ Enum-Labels:
 | `displayUnits` | enum | `auto` | `auto` · `none` · `k` · `m` · `b` |
 | `financeFormat` | bool | `false` | Finanzkonvention für Zahlen: negative Werte in Klammern statt Minuszeichen — (1.234) — und Null als „–". Gilt für Wert- und Δ-Beschriftungen inkl. Δ %. |
 | `roundedZero` | enum | `signed` | `signed` · `plain` — Eine Abweichung, die nicht null ist, aber auf null rundet: Vorzeichen behalten („+0,0“, die Richtung bleibt neben Pin oder Balken lesbar) oder ohne Vorzeichen wie in den Referenzblättern („0,0“). Gilt für Δ, Δ % und Pp … |
+| `numberStyle` | enum | `locale` | `locale` · `notation` — Gebietsschema (Standard): Tausendertrenner und Minus wie in den Ländereinstellungen … |
+| `unitStyle` | enum | `auto` | `auto` · `short` — Nach Sprache (Standard): deutsch „Mio. EUR“, „Tsd. EUR“, sonst „mEUR“, „kEUR“. Immer kurz: „kEUR“, „mEUR“, „bnEUR“ auch auf Deutsch (Titel, Achsentitel, Legenden). |
+| `timeStyle` | enum | `classic` | `classic` · `notation` — Klassisch (Standard): Datumsachsen „Mär 26“, „YTD“, „R12“, Zeiträume „Jan – Mär“. Notation: ISO-Datum („2026-03“, mit Tagen „2026-03-05“), kumuliert bis zum letzten Monat „_Jun“, gleitend „~Jun“, Zeiträume „Jan..Mär“. |
 | `restItalic` | enum | `all` | `all` · `name` — Gestapelte Säulen und Balken: Rest-Zeilen („Sonstige“, Top-N-Rest) kursiv. Alles (Standard ab 1.60): Name und Zahlen der Zeile (Segmentwerte, Summe, Anteil, Summen-Panel); nur Name: wie bis 1.59. |
 | `sumSafeRounding` | bool | `false` | Rundet die Wertbeschriftungen nach dem Restwertverfahren so, dass sie exakt auf die Σ-Kopfzeile aufaddieren — keine Rundungsdifferenz-Nachfragen mehr … |
 | `unitSuffix` | bool | `true` | An = jede Beschriftung trägt Größenordnung und Einheit („18,5M“). Aus = nur die Zahl („18,5“), die Einheit steht einmal im Titel („Nettoumsatz in Mio. EUR“), angelehnt an IBCS. |
@@ -1785,6 +1846,11 @@ Enum-Labels:
   `presentation` = UHD (4K / Beamer)
 - `displayUnits`: `auto` = Auto; `none` = Keine; `k` = Tausend (k); `m` = Millionen (M); `b` = Milliarden (B)
 - `roundedZero`: `signed` = Vorzeichen behalten (+0,0); `plain` = Ohne Vorzeichen (0,0)
+- `numberStyle`: `locale` = Wie Gebietsschema (1.234 · -5);
+  `notation` = Schmales Leerzeichen, echtes Minus (1 234 · −5)
+- `unitStyle`: `auto` = Nach Sprache (Mio. EUR · mEUR); `short` = Immer kurz (kEUR · mEUR)
+- `timeStyle`: `classic` = Klassisch (Mär 26 · YTD · Jan – Mär);
+  `notation` = Notation (2026-03 · _Jun · ~Jun · Jan..Mär)
 - `restItalic`: `all` = Name und Zahlen; `name` = Nur Name
 
 ### Objekt `categoryAxis` (Karte „Kategorienachse“)
@@ -1798,18 +1864,21 @@ Enum-Labels:
 | Property | Typ | Standard | Werte / Beschreibung |
 | --- | --- | --- | --- |
 | `appearance` | enum | `auto` | `auto` · `light` · `dark` — „Auto" erkennt dunkle Berichts-Themes an der Hintergrundfarbe und stellt Schrift, Achsen und Flächen auf helle Töne um. Bei manuell dunkel eingefärbten Seiten (ohne dunkles Theme) „Dunkel" wählen. |
-| `variancePreset` | enum | `custom` | `custom` · `blueOrange` — „Blau/Orange" setzt Good/Bad auf das ColorBrewer-Paar #2C7BB6/#E66101 — auch bei vollständiger Farbenblindheit (Achromatopsie) und im Schwarzweiß-Druck über die Helligkeit unterscheidbar … |
+| `variancePreset` | enum | `custom` | `custom` · `blueOrange` · `greenRed` · `mono` — „Blau/Orange" setzt Gut/Schlecht auf das ColorBrewer-Paar #2C7BB6/#E66101, über die Helligkeit auch bei Farbenblindheit unterscheidbar; weil Blau in der IBCS-angelehnten Notation „neutral" bedeutet … |
 | `useTheme` | bool | `false` | Übernimmt Good/Bad und Neutralfarben aus dem Berichtsdesign (Theme) statt der Farbwähler unten. |
 | `actualColor` | color | `#404040` | – |
 | `previousYearColor` | color | `#B3B3B3` | – |
 | `planColor` | color | `#404040` | – |
 | `goodColor` | color | `#1E8F9E` | Standard ist das DatenWG-Teal (#1E8F9E) statt klassischem Grün — durch den Blauanteil bleibt „gut“ auch bei Rot-Grün-Schwäche klar vom Rot unterscheidbar. Hier übersteuerbar. |
 | `badColor` | color | `#D64541` | – |
+| `neutralColor` | color | `#2F75B5` | Farbe für Abweichungen ohne Wertung (Kategorien in „Neutral je Kategorie“ oder mit Zeilentyp „neutral“). Standard Blau #2F75B5 wie in der IBCS-angelehnten Notation. |
+| `badHatch` | bool | `false` | Zeichnet schlechte Abweichungen zusätzlich waagrecht gestreift, damit sie auch ohne Farbe (Graustufendruck, Farbsehschwäche) erkennbar sind. Die diagonale Schraffur bleibt der Prognose (FC) vorbehalten … |
 
 Enum-Labels:
 
 - `appearance`: `auto` = Auto (Theme erkennen); `light` = Hell; `dark` = Dunkel
-- `variancePreset`: `custom` = Farbwähler unten (Teal/Rot); `blueOrange` = Blau/Orange (ColorBrewer)
+- `variancePreset`: `custom` = Farbwähler unten (Teal/Rot); `blueOrange` = Blau/Orange (ColorBrewer);
+  `greenRed` = Grün/Rot (klassisch); `mono` = S/W-Druck (Graustufen, Schraffur)
 
 ### Objekt `scale` (Karte „Skala & Referenzlinie“)
 
@@ -1821,6 +1890,8 @@ Enum-Labels:
 | `fixedMin` | numeric | `0` | Maximum 0 — Skaliert das Basis-Chart nach unten mindestens bis zu diesem negativen Wert, als Gegenstück zum Mindest-Maximum für gleiche Skalen mit negativen Werten. 0 = automatisch. Kleinere Datenwerte erweitern die Skala weiterhin. |
 | `fixedVarMax` | numeric | `0` | Minimum 0 — Wie oben, für das absolute Abweichungs-Panel (symmetrisch ±). 0 = automatisch. |
 | `capOverflow` | bool | `false` | Macht das Skalen-Maximum hart: größere Werte werden gekappt und mit Doppelstrich markiert (Label zeigt den echten Wert). Nicht bei der gestapelten Fläche. |
+| `capOutliers` | enum | `off` | `off` · `pins` · `all` — Kappt einzelne Abweichungen, die weit über den übrigen liegen (Tukey: über Q3 + Faktor × Interquartilsabstand, ab 8 Werten) … |
+| `capFactor` | numeric | `4` | Bereich 1–20 — Ab welchem Abstand eine Abweichung als Ausreißer gilt: Q3 + dieser Faktor × Interquartilsabstand der Beträge. Kleiner = mehr Kappungen. Standard 4 wie im P&L Statement byDatenWG. |
 
 **Scatter-Achsen**
 
@@ -1852,6 +1923,7 @@ Enum-Labels:
 
 Enum-Labels:
 
+- `capOutliers`: `off` = Aus; `pins` = Δ-%-Pins; `all` = Pins und Δ-Balken
 - `wfAxisBreak`: `off` = Aus (nullbasiert); `auto` = Auto (Leser entscheidet per Chip);
   `on` = An (Achse geschnitten)
 
