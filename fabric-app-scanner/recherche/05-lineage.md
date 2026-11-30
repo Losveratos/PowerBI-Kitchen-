@@ -1,7 +1,7 @@
 # 05 · Lineage in fabscan: Datenweg je App-Modell und ganzer Tenant (Plan)
 
 Stand: 30.11.2026. Grundlage: fabscan 0.7.0 (Branch `claude/fabscan-070-bericht`, mit 0.6.3 darunter), 04-bewertung.md,
-UEBERGABE-0.4.md und das Lineage-Material eines Kollegen (Notebook mit Stufen collect und build, Tabellenschemata,
+UEBERGABE-0.4.md und das Lineage-Material von Artur König (Notebook mit Stufen collect und build, Tabellenschemata,
 Spezifikation und Entwurf einer interaktiven „Lineage-Galaxie“). Das Material liegt außerhalb des Repos und wird hier
 nur beschrieben, nicht übernommen. Dazu ein Lesetest gegen sechs echte Workspaces (Abschnitt 5).
 
@@ -14,7 +14,7 @@ Noch kein Einbau. Dieses Dokument ist die Entscheidungsvorlage.
 
 ## 0. Kurzurteil
 
-1. **Der Parser des Kollegen ist das Wertvolle und passt fast ohne Umbau.** Er ist reine Python-Standardbibliothek
+1. **Der Parser aus der Vorlage ist das Wertvolle und passt fast ohne Umbau.** Er ist reine Python-Standardbibliothek
    (`re`, `collections`), liest M aus Dataflows und Import-Partitionen sowie TMDL aus Direct-Lake-Modellen und hat
    im Lesetest 106 von 138 Modelltabellen mit Quell-Partition bis zur Lakehouse-Tabelle oder Quelle verfolgt
    (Lauf 1). Er hat sechs Lücken, davon drei wesentliche, die vor einem Einbau zu schließen sind (Abschnitt 5.4).
@@ -22,7 +22,8 @@ Noch kein Einbau. Dieses Dokument ist die Entscheidungsvorlage.
    (Repo oder getDefinition), wirft Partitionen und Expressions aber heute weg. Für die Herkunft bis zum Lakehouse
    reicht es, sie zu behalten. Erst ab dem Lakehouse (Dataflows, Shortcuts) braucht es weitere, kurze GET-Aufrufe.
 3. **Das Thema Datenweg bekommt eine zweite Frage**: nicht nur „kommt alles aus dem Modell“, sondern auch „woher
-   kommt das Modell“. Neue Befunde sind höchstens gelb, nie rot. Lokale Dateien, persönliches OneDrive und im Modell
+   kommt das Modell“. Neue Befunde sind gelb, nur persönliches OneDrive ist in der Vorgabe rot
+   (einstellbar über `severity`). Lokale Dateien, persönliches OneDrive und im Modell
    eingebettete Daten sind die wertvollsten; im Lesetest kamen alle drei vor.
 4. **Stufe B „ganzer Tenant“ ist ein anderes Werkzeug.** Ein Herkunftsgraph über rund 1000 Workspaces ist ein
    Katalog, und 04-bewertung schließt Tenant-Inventar ausdrücklich aus. Empfehlung: fabscan liest in Stufe B die
@@ -45,12 +46,13 @@ fabscan-Grundsätze „nur lesend“, „ohne Admin“, „nur Standardbibliothe
 | **TMDL-Teil** (`parse_tmdl`) | Partitionen `m`, `entity`, `calculated`, Expressions, `expressionSource` | Ergänzt `tmdl.py`, das Partitionen heute verwirft | Eigene zweite TMDL-Lesung neben `tmdl.py` | **Zusammenführen**: `tmdl.py` liest Partitionen und Expressions mit, der Herkunftsparser bekommt sie fertig |
 | **Graphmodell** (`build_graph`, IDs, Typen) | Knoten je Artefakt mit `parent`, Kanten Quelle → Ziel, stabile IDs (`<Modell-ID>.table.<Name>`) | Klare, kleine Struktur; Schema dokumentiert | Lakehouses und Modelle stehen nicht in der Lineage, nur als Parent (für fabscan ist das richtig) | **Übernehmen**, IDs unverändert lassen, damit Stufe B die Notebook-Tabellen lesen kann |
 | **Breitensuche** (`build_lineage`) | Alle Paare upstream/downstream mit kürzester Entfernung | Einfach | Die vollständige Tabelle wächst quadratisch; für fabscan unnötig | **Nur bei Bedarf** je Modell rechnen, nicht materialisieren |
-| **Collect** (Rohdaten, Stapel, Fortsetzung, Drosselung, `CHANGE_QUERY`, `MAX_DEFINITIONS_PER_WORKSPACE`) | Holt Items, Definitionen, Shortcuts je Workspace, speichert je Stapel, setzt nach Abbruch fort | Robust, transparent (Herzschlag, Wartezeiten je Workspace) | Spark, sempy, `notebookutils`, `requests`; das ist Tenant-Betrieb | **Nicht übernehmen.** Für Stufe A reicht `fetch.Fetcher`; für Stufe B bleibt es im Notebook des Kollegen |
+| **Collect** (Rohdaten, Stapel, Fortsetzung, Drosselung, `CHANGE_QUERY`, `MAX_DEFINITIONS_PER_WORKSPACE`) | Holt Items, Definitionen, Shortcuts je Workspace, speichert je Stapel, setzt nach Abbruch fort | Robust, transparent (Herzschlag, Wartezeiten je Workspace) | Spark, sempy, `notebookutils`, `requests`; das ist Tenant-Betrieb | **Nicht übernehmen.** Für Stufe A reicht `fetch.Fetcher`; für Stufe B bleibt es im Notebook der Vorlage |
 | **`lineage_model_dataflows`** | Gen1-Dataflows upstream je Modell | Nützlich für Migration Gen1 → Gen2 | Kein Governance-Befund im Sinn von fabscan | Höchstens als ℹ-Hinweis im Datenweg |
 | **Galaxie** | Canvas-Kräftesimulation, Upstream/Downstream je Knoten, Klickpfad, Tabellenansicht | Vanilla JS, eine Datei, Daten getrennt von Logik, Tabellen als Alternative zum Canvas | Google Fonts, Serifenschrift, für 30 Knoten überdimensioniert, nicht druckbar | **Nicht im Bericht.** Optional in Stufe B als eigene Datei (Abschnitt 4) |
 
-Herkunft und Rechte: Michael hat die Nutzung erlaubt. Vor dem Einbau sollte geklärt sein, unter welcher Lizenz der
-Parser ins öffentliche Repo darf und ob der Kollege als Quelle genannt werden möchte (offene Frage 1).
+Herkunft und Rechte (entschieden 30.11.2026): Der Parser kommt unter MIT ins Repo, wie fabscan selbst. Artur König
+wird als Contributor genannt: im Kopf von `fabscan/herkunft.py`, im README von fabric-app-scanner und im
+Commit (`Co-Authored-By`, sofern er eine Adresse dafür nennt).
 
 ---
 
@@ -84,14 +86,21 @@ Ablauf:
 ### 2.2 Neue Befunde im Thema Datenweg
 
 Alle gelten für die Herkunft eines Modells, das eine App oder ein Client tatsächlich abfragt. Sie färben das Thema
-Datenweg höchstens gelb. Rot bleibt dem Weg am Modell vorbei mit App-Identität vorbehalten (04-bewertung 5.3).
+Datenweg höchstens gelb, mit einer Ausnahme: persönliches OneDrive hinter einer App ist in der Vorgabe rot
+(entschieden 30.11.2026), weil die Zahlen einer geteilten App dann am Konto einer Person hängen.
+
+**Schwere einstellbar** (neu, gilt für alle Regeln, nicht nur Lineage): `fabscan.json` bekommt den Schlüssel
+`severity`, z. B. `{"severity": {"LIN-SRC-PERSONAL": "warn"}}`; im Notebook der Parameter `SEVERITY = {}`. Erlaubt
+sind `fail`, `warn`, `info`, `off`. Der Bericht nennt jede geänderte Vorgabe im Kopf („Regel X auf ⚠ gesetzt“), damit
+zwei Berichte vergleichbar bleiben, und `befunde.json` führt sie unter `settings`. Damit lässt sich auch der
+Fehlalarm-Punkt aus 04-bewertung 5.1 (Nr. 1) je Organisation lösen.
 
 | Regel | Schwere | Ampel | Auslöser | Warum es zählt | Im Lesetest |
 |---|---|---|---|---|---|
 | `LIN-SRC-LOCAL` | ⚠ | gelb | `File.Contents`, `Folder.Files`, `Excel.Workbook` auf Laufwerkspfad (`C:\`, `\\server`) | Aktualisierung hängt an Gateway und Rechner, Zahl nicht reproduzierbar | 3 von 7 Modellen im App-Workspace (32 Tabellenwege), dazu 1 Dataflow |
-| `LIN-SRC-PERSONAL` | ⚠ | gelb | SharePoint oder OneDrive unter `-my.sharepoint.com/personal/` (auch über `Web.Contents`) | Quelle gehört einer Person, verschwindet mit ihrem Konto | 2 Dataflows |
+| `LIN-SRC-PERSONAL` | ✗ (einstellbar) | rot | SharePoint oder OneDrive unter `-my.sharepoint.com/personal/` (auch über `Web.Contents`) | Quelle gehört einer Person, verschwindet mit ihrem Konto | 2 Dataflows |
 | `LIN-SRC-EMBEDDED` | ⚠ | gelb | Tabelle aus `Binary.FromText`/`Json.Document`/`Table.FromRows` mit Daten im Code (Daten eingeben) | Zahlen ohne Herkunft, Änderung nur durch neues Veröffentlichen | 1 Modell, 15 von 15 Tabellen |
-| `LIN-SRC-UNKNOWN` | ℹ | grau, wenn keine Tabelle eine Herkunft hat | Konnektor nicht erkannt (eigene Konnektoren, Erweiterungen), Fabric-Item in Workspace ohne Zugriff | Ehrlich: hier endet die Prüfung | 1 Modell mit eigenem Konnektor (8 Tabellen), 2 Fabric-SQL-Endpunkte ohne Zugriff, 2 Gen1-Dataflows ohne Besitzrecht |
+| `LIN-SRC-UNKNOWN` | ℹ | grau, wenn keine Tabelle eine Herkunft hat | Konnektor nicht erkannt (eigene Konnektoren, Erweiterungen), Fabric-Item in Workspace ohne Zugriff (über den Hostnamen als Fabric erkannt, siehe 5.4 Punkt 3) | Ehrlich: hier endet die Prüfung | 1 Modell mit eigenem Konnektor (8 Tabellen), 2 Fabric-SQL-Endpunkte ohne Zugriff, 2 Gen1-Dataflows ohne Besitzrecht |
 | `LIN-SRC-EXTERNAL` | ℹ | keine | Datenbank, Web, OData, ADX außerhalb von Fabric | Kontext für „eine Zahl“: wer pflegt die Quelle | Azure Data Explorer, Azure SQL, OData, Web (Rohdateien auf GitHub) |
 | `LIN-SRC-GEN1` | ℹ | keine | Dataflow Gen1 im Pfad | Migrationshinweis (aus `lineage_model_dataflows`) | 0 in App-Pfaden, 19 Gen1 im Bestand |
 
@@ -162,7 +171,8 @@ dann mit Stufe-A-Code und harten Grenzen.
   Datenquellen je Modell, in Stapeln zu 100 Workspaces **[nicht geprüft, Admin-Aufruf im Lesetest 401]**. Für
   Import-Modelle kommen die M-Ausdrücke damit ohne getDefinition je Modell. Offen ist, ob Direct-Lake-Entity-Partitionen
   und Gen2-Dataflows (CI/CD) darin vollständig sind; Shortcuts und Gen2-Definitionen brauchen weiterhin
-  Workspace-Rollen, die ein Admin nicht automatisch hat. Vor jedem Bau im echten Admin-Kontext messen.
+  Workspace-Rollen, die ein Admin nicht automatisch hat. Vor jedem Bau im echten Admin-Kontext messen. **Zurückgestellt
+  (30.11.2026):** derzeit kein Tenant mit Admin-Recht für die Messung; der Admin-Weg bleibt bis dahin aus dem Plan.
 * **Notebook-Modus** (`fabscan_tenant.ipynb`): neuer Parameter `LINEAGE_TABLES = ""` (leer = aus; sonst Präfix oder
   Lakehouse-Pfad der Notebook-Tabellen). Gelesen wird per Spark; der Rest läuft wie Stufe A.
 * **Fortsetzung nach Abbruch**: nur für B2 nötig. Dann das Muster des Notebooks: Status je Workspace zuletzt
@@ -208,7 +218,7 @@ Folgerung: für einen Tenant-Lauf ist getDefinition je Modell der Engpass, nicht
 
 ### 5.1 Aufbau
 
-* Collect schlank nachgebaut (urllib, Token aus `az`), Parser und Graph des Kollegen **unverändert** eingelesen
+* Collect schlank nachgebaut (urllib, Token aus `az`), Parser und Graph der Vorlage **unverändert** eingelesen
   (Abschnitte 2 und 3 seiner Datei). Skript und Ausgaben nur im Scratchpad der Session, nicht im Repo.
 * Nur GET plus getDefinition (POST, liest nur); im Skript erzwungen.
 * Lauf 1: drei Workspaces mit den Modellen zweier Fabric Apps und einem gemischten Workspace (Lakehouses,
@@ -277,7 +287,10 @@ Der Log des Parsers blieb leer, obwohl 32 Tabellen ohne Herkunft blieben. Das is
    davon einer im eigenen, geladenen Workspace (ein Warehouse, das über seine Item-ID statt über die Endpoint-ID
    angesprochen wird). Beobachtung: die zwei Teile des Hostnamens sind Base32 der Tenant-ID und der Workspace-ID
    (GUID in Byte-Reihenfolge little endian), bei allen drei Hosts bestätigt. **Undokumentiert**, aber damit lässt sich
-   der Workspace gezielt nachladen oder als „Fabric, ohne Zugriff“ ausweisen statt als externe Quelle.
+   der Workspace gezielt nachladen oder als „Fabric, ohne Zugriff“ ausweisen statt als externe Quelle. **Entschieden
+   (30.11.2026): nutzen**, mit Hinweis in der Technikersicht („Workspace aus dem SQL-Hostnamen abgeleitet“) und mit
+   Rückfall auf „Fabric-SQL-Endpunkt, Workspace unbekannt“, falls das Format sich ändert (Prüfung: Tenant-Teil muss
+   die eigene Tenant-ID ergeben).
 4. **Nachladen fremder Workspaces bricht ganz ab**, wenn ein Teilaufruf scheitert (400 auf `warehouses` in einem
    Workspace ohne Kapazität): dann fehlen auch die Lakehouses, und das Item erscheint nur als ID. Abhilfe: je Aufruf
    abfangen.
@@ -298,22 +311,23 @@ Roadmap-Punkten 4 bis 6 kommen, die auf echte Logs warten.
 
 | Version | Inhalt | Aufwand |
 |---|---|---|
-| **0.8.0** | `tmdl.py` liest Partitionen und Expressions; `herkunft.py` mit dem Parser (Lücken 1, 2, 5, 6 geschlossen); Stufe A **offline** (Repo- und Fetch-Modus ohne zusätzliche Aufrufe, Herkunft bis Lakehouse); Regeln `LIN-SRC-LOCAL`, `-PERSONAL`, `-EMBEDDED`, `-UNKNOWN`, `-EXTERNAL`; Block `herkunft` im Datenvertrag (Schema 4); Spaltenansicht in der Technikersicht; Pseudonyme für Pfade; Tests mit anonymisierten Ausschnitten aus dem Lesetest | mittel |
-| **0.8.1** | Stufe A **online**: hinter der Lakehouse-Tabelle Dataflows (Gen1, Gen2 beide Formate) und Shortcuts, Fabric-Host-Auflösung (Lücke 3), robustes Nachladen (Lücke 4), Abdeckung „bis Lakehouse / bis Quelle / ohne Zugriff“ | klein bis mittel |
+| **0.8.0** | `tmdl.py` liest Partitionen und Expressions; `herkunft.py` mit dem Parser (MIT, Contributor Artur König; Lücken 1, 2, 5, 6 geschlossen); Schlüssel `severity` in `fabscan.json` und Notebook; Stufe A **offline** (Repo- und Fetch-Modus ohne zusätzliche Aufrufe, Herkunft bis Lakehouse); Regeln `LIN-SRC-LOCAL`, `-PERSONAL`, `-EMBEDDED`, `-UNKNOWN`, `-EXTERNAL`; Block `herkunft` im Datenvertrag (Schema 4); Spaltenansicht in der Technikersicht; Pseudonyme für Pfade; Tests mit anonymisierten Ausschnitten aus dem Lesetest | mittel |
+| **0.8.1** | Stufe A **online**: hinter der Lakehouse-Tabelle Dataflows (Gen1, Gen2 beide Formate) und Shortcuts, Fabric-Host-Auflösung über den Hostnamen (Lücke 3), robustes Nachladen (Lücke 4), Abdeckung „bis Lakehouse / bis Quelle / ohne Zugriff“ | klein bis mittel |
 | **0.9.0** | Stufe B1: Notebook-Parameter `LINEAGE_TABLES`, fabscan liest `lineage_artifacts`/`lineage` für die beobachteten Modelle; Abgleich der IDs mit dem Notebook | klein |
-| später | Galaxie als eigene Datei `herkunft.html` für B1 (Kitchen-Schriften, neutrale Farben, Daten aus den Notebook-Tabellen); Scanner-API mit `lineage=True` erst nach Messung mit Admin-Recht | mittel |
+| später | Galaxie als eigene Datei `herkunft.html` für B1 (Kitchen-Schriften, neutrale Farben, Daten aus den Notebook-Tabellen) | mittel |
+| zurückgestellt | Scanner-API mit `lineage=True`, erst wenn ein Tenant mit Admin-Recht zum Messen da ist | offen |
 
-### Offene Fragen an Michael
+### Entschieden (30.11.2026)
 
-1. **Lizenz und Nennung**: Darf der Parser des Kollegen in das öffentliche Repo, unter welcher Lizenz, und soll er
-   als Quelle genannt werden (ohne Namen, z. B. „nach einer Vorlage aus der Community“)?
-2. **Stufe B**: Einverstanden mit B1 (fabscan liest die Notebook-Tabellen, holt nicht selbst)? Dann bleibt das
-   Notebook ein eigenes Werkzeug, und es braucht eine Absprache mit dem Kollegen über die Stabilität des Schemas.
-3. **Schwere**: Sollen `LIN-SRC-LOCAL` und `LIN-SRC-PERSONAL` bei einer App, die an viele Nutzer geteilt ist, gelb
-   bleiben, oder ist „persönliches OneDrive hinter einer geteilten App“ für dich rot?
-4. **Ausgabe 0.8.0 offline zuerst?** Der Offline-Teil bringt den größten Nutzen für die Apps (alle App-Modelle im
-   Test sind Direct Lake, Weg endet am Lakehouse) und braucht keinen neuen API-Aufruf. Online-Teil getrennt in 0.8.1.
-5. **Admin-Messung**: Gibt es einen Tenant mit Fabric-Admin-Recht oder einen freigegebenen Service Principal, um
-   Scanner-API mit `lineage=True` gegen getDefinition zu messen?
-6. **Hostname-Auflösung**: Die Workspace-ID im Fabric-SQL-Hostnamen ist undokumentiert. Nutzen, mit Hinweis im
-   Bericht, oder nur über geladene Workspaces auflösen?
+1. **Lizenz und Nennung**: MIT, Artur König als Contributor nennen.
+2. **Schwere**: `LIN-SRC-PERSONAL` in der Vorgabe rot; jede Regel über `severity` in `fabscan.json` bzw. `SEVERITY`
+   im Notebook einstellbar, Abweichungen stehen im Berichtskopf.
+3. **Admin-Messung**: derzeit nicht, Admin-Weg zurückgestellt.
+4. **Hostname-Auflösung**: nutzen, mit Hinweis und Rückfall.
+
+### Noch offen
+
+1. **Stufe B**: Einverstanden mit B1 (fabscan liest die Notebook-Tabellen, holt nicht selbst)? Dann bleibt das
+   Notebook ein eigenes Werkzeug, und es braucht eine Absprache über die Stabilität seines Schemas.
+2. **0.8.0 offline zuerst?** Der Offline-Teil bringt den größten Nutzen für die Apps (alle App-Modelle im Test sind
+   Direct Lake, Weg endet am Lakehouse) und braucht keinen neuen API-Aufruf. Online-Teil getrennt in 0.8.1.
