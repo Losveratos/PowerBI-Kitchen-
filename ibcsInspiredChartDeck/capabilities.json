@@ -209,6 +209,35 @@
                 "period": { "type": { "text": true } },
                 "message": { "type": { "text": true } },
                 "autoMessage": { "type": { "bool": true } },
+                "messagePosition": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "below", "displayName": "Below the title" },
+                            { "value": "above", "displayName": "Above the title" }
+                        ]
+                    }
+                },
+                "autoMessageStyle": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "excerpt", "displayName": "Data excerpt" },
+                            { "value": "sentence", "displayName": "Full sentence" }
+                        ]
+                    }
+                },
+                "sortInTitle": { "type": { "bool": true } },
+                "source": { "type": { "text": true } },
+                "asOf": { "type": { "text": true } },
+                "adjustedNote": { "type": { "text": true } },
+                "benchmarkInTitle": { "type": { "bool": true } },
+                "periodAuto": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "columns", "displayName": "All column charts" },
+                            { "value": "time", "displayName": "Time axes only" }
+                        ]
+                    }
+                },
                 "footer": { "type": { "text": true } },
                 "filterFooter": { "type": { "bool": true } }
             }
@@ -819,7 +848,19 @@
                 "driverNote": { "type": { "bool": true } },
                 "compareClick": { "type": { "bool": true } },
                 "invert": { "type": { "bool": true } },
-                "invertList": { "type": { "text": true } }
+                "invertList": { "type": { "text": true } },
+                "neutralList": { "type": { "text": true } },
+                "ratioNarrow": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "off", "displayName": "Off" },
+                            { "value": "auto", "displayName": "Automatic (% format)" },
+                            { "value": "on", "displayName": "Always" }
+                        ]
+                    }
+                },
+                "cagrArrow": { "type": { "bool": true } },
+                "avgMarker": { "type": { "bool": true } }
             }
         },
         "colors": {
@@ -837,7 +878,9 @@
                     "type": {
                         "enumeration": [
                             { "value": "custom", "displayName": "Farbwähler unten (Teal/Rot)" },
-                            { "value": "blueOrange", "displayName": "Blau/Orange (ColorBrewer)" }
+                            { "value": "blueOrange", "displayName": "Blau/Orange (ColorBrewer)" },
+                            { "value": "greenRed", "displayName": "Grün/Rot (klassisch)" },
+                            { "value": "mono", "displayName": "S/W-Druck (Graustufen, Schraffur)" }
                         ]
                     }
                 },
@@ -846,7 +889,9 @@
                 "previousYearColor": { "type": { "fill": { "solid": { "color": true } } } },
                 "planColor": { "type": { "fill": { "solid": { "color": true } } } },
                 "goodColor": { "type": { "fill": { "solid": { "color": true } } } },
-                "badColor": { "type": { "fill": { "solid": { "color": true } } } }
+                "badColor": { "type": { "fill": { "solid": { "color": true } } } },
+                "neutralColor": { "type": { "fill": { "solid": { "color": true } } } },
+                "badHatch": { "type": { "bool": true } }
             }
         },
         "labels": {
@@ -860,6 +905,30 @@
                         "enumeration": [
                             { "value": "signed", "displayName": "Keep the sign (+0.0)" },
                             { "value": "plain", "displayName": "Without sign (0.0)" }
+                        ]
+                    }
+                },
+                "numberStyle": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "locale", "displayName": "Like the locale (1.234 · -5)" },
+                            { "value": "notation", "displayName": "Narrow space, true minus (1 234 · −5)" }
+                        ]
+                    }
+                },
+                "unitStyle": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "auto", "displayName": "By language (Mio. EUR · mEUR)" },
+                            { "value": "short", "displayName": "Always short (kEUR · mEUR)" }
+                        ]
+                    }
+                },
+                "timeStyle": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "classic", "displayName": "Classic (Mär 26 · YTD · Jan – Mär)" },
+                            { "value": "notation", "displayName": "Notation (2026-03 · _Jun · ~Jun · Jan..Mär)" }
                         ]
                     }
                 },
@@ -938,6 +1007,16 @@
                 "fixedVarMax": { "type": { "numeric": true } },
                 "fixedMin": { "type": { "numeric": true } },
                 "capOverflow": { "type": { "bool": true } },
+                "capOutliers": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "off", "displayName": "Off" },
+                            { "value": "pins", "displayName": "Δ % pins" },
+                            { "value": "all", "displayName": "Pins and Δ bars" }
+                        ]
+                    }
+                },
+                "capFactor": { "type": { "numeric": true } },
                 "refLine": { "type": { "text": true } },
                 "refLineLabel": { "type": { "text": true } },
                 "xRefLine": { "type": { "text": true } },

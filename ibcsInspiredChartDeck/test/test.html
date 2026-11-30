@@ -1956,12 +1956,14 @@ for (const [id, tpl, title, w, h, mk] of tplCases) {
   const echoed = Object.assign({ template: "C03" }, window.__persist.c195[0].merge[0].properties);
   // 1.58: the host echoes every merged object, labels.roundedZero (template default) included
   const lab195 = window.__persist.c195[0].merge[1].properties;
-  r.upd(base({ chart: echoed, labels: lab195 }));
+  // 1.61 (Punkt 7): C03 also writes scale.capOutliers — the echo carries that object too
+  const sc195 = (window.__persist.c195[0].merge.find(o => o.objectName === "scale") || {}).properties;
+  r.upd(base({ chart: echoed, labels: lab195, scale: sc195 }));
   check(r.v.templatePending === null, "echo-guard (3): Host-Echo beendet den Guard");
-  r.upd(base({ chart: Object.assign({}, echoed, { orientation: "bars" }), labels: lab195 }));
+  r.upd(base({ chart: Object.assign({}, echoed, { orientation: "bars" }), labels: lab195, scale: sc195 }));
   check(String(cc().orientation.value.value) === "bars" && window.__persist.c195.length === 1,
     "echo-guard (4): Einstellungen danach frei änderbar, kein Re-Apply");
-  r.upd(base({ chart: Object.assign({}, echoed, { orientation: "bars", template: "off" }), labels: lab195 }));
+  r.upd(base({ chart: Object.assign({}, echoed, { orientation: "bars", template: "off" }), labels: lab195, scale: sc195 }));
   const last = window.__persist.c195[window.__persist.c195.length - 1].merge[0].properties;
   check(window.__persist.c195.length === 2 && JSON.stringify(last) === '{"templateApplied":"off"}'
     && String(cc().orientation.value.value) === "bars", "echo-guard (5): „Aus“ schreibt nur templateApplied=off");
@@ -2316,9 +2318,10 @@ addStage("c222", "Vorlagen-Galerie ohne Felder · Klick C03 → EIN Merge · Ech
     "c222: Kachel ✓ + Hinweis „gespeichert … aktiv, sobald Felder gebunden sind“");
   // 1.58: the echo carries the labels object of the same merge
   const lab222 = pp[0].merge[1].properties;
-  r.upd(emptyDv({ chart: Object.assign({}, m.properties), labels: lab222 }));
+  const sc222 = (pp[0].merge.find(o => o.objectName === "scale") || {}).properties;
+  r.upd(emptyDv({ chart: Object.assign({}, m.properties), labels: lab222, scale: sc222 }));
   check(pp.length === 1 && hubQ("c222", "hub-tpl-C03").getAttribute("aria-pressed") === "true", "c222: Host-Echo → kein zweiter Merge, Galerie bleibt");
-  r.upd(bound({ chart: Object.assign({}, m.properties, { orientation: "bars" }), labels: lab222 }));
+  r.upd(bound({ chart: Object.assign({}, m.properties, { orientation: "bars" }), labels: lab222, scale: sc222 }));
   // Felder gebunden: die gespeicherte Wahl ist schon angewandt — bars aus dem Pane bleibt frei änderbar
   check(pp.length === 1 && String(r.v.formattingSettings.chartCard.orientation.value.value) === "bars" && !!r.v.lastRender,
     "c222: Binden wendet nicht erneut an (frei änderbar), kein Merge");
@@ -2360,7 +2363,7 @@ addStage("c223", "↺-Chip · C03 gesetzt, Chart-Typ auf Balken umgestellt → K
   check(String(r.v.formattingSettings.chartCard.orientation.value.value) === "columns" && pp.length === 1,
     "c223: stale Update kippt nicht zurück (Echo-Guard)");
   // 1.58: the echo carries labels.roundedZero = plain like the merge
-  r.upd(bound({ chart: Object.assign({}, c03), labels: { roundedZero: "plain" } }));
+  r.upd(bound({ chart: Object.assign({}, c03), labels: { roundedZero: "plain" }, scale: { capOutliers: "pins" } }));
   check(r.v.templatePending === null && !hubQ("c223", "tpl-reset") && pp.length === 1, "c223: Echo beendet den Guard");
 }
 addStage("c223b", "↺-Chip-Gegenproben · keine Abweichung (links) · Leser mit Abweichung (rechts)", 960, 300);
@@ -10606,7 +10609,7 @@ addStage("c422c", "Review m7 · Blasengröße VJ ohne Vorjahr in der Leseansicht
       `c1030: gerundete Null ohne Vorzeichen (${t30.filter(zeroTxt).join(" ")})`);
     check(t31.some(s => /^\+0,00/.test(s)) && t31.includes("+0,0%"), `c1031: Standard behält „+0,00“ (${t31.filter(zeroTxt).join(" ")})`);
     const pp = window.__persist.c1030[0].merge;
-    check(pp.length === 2 && pp[1].objectName === "labels" && pp[1].properties.roundedZero === "plain", "c1030: C04 schreibt labels.roundedZero = plain im selben Merge");
+    check(pp.length === 3 && pp[1].objectName === "labels" && pp[1].properties.roundedZero === "plain" && pp[2].objectName === "scale", "c1030: C04 schreibt labels.roundedZero = plain im selben Merge");
   }
   addStage("c1032", "Welle 1 · C14 Tabelle mit Δ +0,3: „0“ und „0,0%“ ohne Vorzeichen, exakte Null ohne", 1280, 360);
   runCap("c1032", dataView(tiny.cats, [col("actual", tiny.ac, "#,0"), col("plan", tiny.pl, "#,0")], { chart: { template: "C14" } }), 1280, 360);
@@ -13633,6 +13636,333 @@ setTimeout(() => {
   }
 }
 // ---- CK160-FIN-END
+</script>
+<script>
+// ---- CK161-P3 · Welle 5 Punkt 3: neutral variance (neutralList, token), presets Grün/Rot and S/W, stripes for "bad"
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const fills = id => ["rect", "path", "circle"].flatMap(t => q(id, "svg " + t)).map(e => (e.getAttribute("fill") || "").toUpperCase());
+  const m6 = months.slice(0, 6);
+  const a6 = [100, 120, 90, 130, 80, 110], p6 = [110, 100, 100, 100, 100, 100];
+  const dv3 = (objs, rt, fcv) => dataView(m6, [col("actual", fcv ? a6.map((v, i) => i < 4 ? v : null) : a6), col("previousYear", p6)]
+    .concat(fcv ? [col("forecast", a6.map((v, i) => i < 4 ? null : v))] : []), objs, null, rt);
+  addStage("c1300", "CK161 · P3 · neutralList „Mär“: Δ von März blau, übrige Teal/Rot", 700, 340);
+  addStage("c1300t", "CK161 · P3 · dasselbe per Zeilentyp-Token „neutral“", 700, 340);
+  addStage("c1301", "CK161 · P3 · Preset Grün/Rot (klassisch)", 700, 340);
+  addStage("c1302", "CK161 · P3 · Preset S/W-Druck: Gut dunkelgrau, Schlecht gestreift", 700, 340);
+  addStage("c1303", "CK161 · P3 · Streifen für Schlecht mit Teal/Rot", 700, 340);
+  addStage("c1304", "CK161 · P3 · Blau/Orange mit neutralList: neutral violett", 700, 340);
+  addStage("c1305", "CK161 · P3 · Hochkontrast mit S/W und neutralList: nur Vordergrund, keine Streifen", 700, 340);
+  addStage("c1306", "CK161 · P3 · FC-Monate neutral: Schraffur in Blau", 700, 340);
+  addStage("c1307", "CK161 · P3 · dunkles Theme: neutral #6FA8DC", 700, 340, "#1E1E1E");
+  addStage("c1308", "CK161 · P3 · Tabelle mit neutralList und Streifen", 700, 300);
+  {
+    runCap("c1300", dv3({ chart: { neutralList: "Mär" } }), 700, 340);
+    runCap("c1300t", dv3({}, [null, null, "neutral", null, null, null]), 700, 340);
+    const f0 = fills("c1300"), ft = fills("c1300t");
+    // Mär: AC 90 vs PY 100 → would be red; now blue (bar + pin head)
+    check(f0.includes("#2F75B5") && f0.includes("#1E8F9E") && f0.includes("#D64541") && ft.filter(c => c === "#2F75B5").length === f0.filter(c => c === "#2F75B5").length,
+      `c1300: blau ${f0.filter(c => c === "#2F75B5").length} · Token ${ft.filter(c => c === "#2F75B5").length}`);
+    runCap("c1301", dv3({ colors: { variancePreset: "greenRed" } }), 700, 340);
+    const f1 = fills("c1301");
+    check(f1.includes("#8CB400") && f1.includes("#FF2600") && !f1.includes("#1E8F9E"), `c1301: ${[...new Set(f1)].join(" ")}`);
+    runCap("c1302", dv3({ colors: { variancePreset: "mono" } }), 700, 340);
+    const st2 = q("c1302", '[data-stripe="bad"]');
+    check(fills("c1302").includes("#262626") && st2.length >= 2 && st2.every(e => /^url\(#icd-stripe-bad-/.test(e.getAttribute("fill")))
+      && q("c1302", "pattern[id^=icd-stripe-bad-]").length === 1, `c1302: Streifen ${st2.length}`);
+    runCap("c1303", dv3({ colors: { badHatch: true } }), 700, 340);
+    check(q("c1303", '[data-stripe="bad"]').length >= 2 && q("c1300", "[data-stripe]").length === 0 && q("c1300", "pattern[id^=icd-stripe]").length === 0
+      && q("c1300", "pattern[id^=icd-hatch-neutral]").length === 1 && q("c1301", "pattern[id^=icd-hatch-neutral]").length === 0,
+      `c1303: Streifen ${q("c1303", '[data-stripe="bad"]').length}, ohne Schalter keine`);
+    runCap("c1304", dv3({ chart: { neutralList: "Mär" }, colors: { variancePreset: "blueOrange" } }), 700, 340);
+    check(fills("c1304").includes("#7B3294") && fills("c1304").includes("#2C7BB6"), `c1304: ${[...new Set(fills("c1304"))].join(" ")}`);
+    runCap("c1305", dv3({ chart: { neutralList: "Mär" }, colors: { variancePreset: "mono" } }), 700, 340, { hc: true });
+    check(q("c1305", "[data-stripe]").length === 0 && !fills("c1305").includes("#2F75B5") && !fills("c1305").includes("#949494"), "c1305: Hochkontrast ohne Streifen und ohne Neutralfarbe");
+    runCap("c1306", dv3({ chart: { neutralList: "Mai,Jun" } }, null, true), 700, 340);
+    const hn = q("c1306", "svg rect").filter(e => /icd-hatch-neutral-/.test(e.getAttribute("fill") || ""));
+    check(hn.length >= 2 && hn.every(e => (e.getAttribute("stroke") || "").toUpperCase() === "#2F75B5"), `c1306: FC neutral ${hn.length}`);
+    runCap("c1307", dv3({ chart: { neutralList: "Mär" }, colors: { appearance: "dark" } }), 700, 340);
+    check(fills("c1307").includes("#6FA8DC") && !fills("c1307").includes("#2F75B5"), "c1307: dunkel #6FA8DC");
+    runCap("c1308", dataView(["Umsatz", "Umbuchung", "Kosten"], [col("actual", [120, 30, 50]), col("previousYear", [100, 40, 60])],
+      { chart: { orientation: "table", neutralList: "Umbuchung" }, colors: { badHatch: true } }), 700, 300);
+    check(fills("c1308").includes("#2F75B5") && q("c1308", '[data-stripe="bad"]').length >= 1, `c1308: Tabelle blau und Streifen ${q("c1308", '[data-stripe="bad"]').length}`);
+  }
+}
+// ---- CK161-P3-END
+</script>
+<script>
+// ---- CK161-P4 · Welle 5 Punkt 4: number style (U+202F, true minus), unit style (kEUR/mEUR), time style (ISO, _Jun, ~Jun, Jan..Mär)
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const txts = id => q(id, "svg text").map(t => t.textContent);
+  const all = id => txts(id).join(" | ");
+  const NN = " ";
+  addStage("c1310", "CK161 · P4 · Zahlenstil Notation in der Tabelle: 12 345 und −6 789", 700, 220);
+  addStage("c1310d", "CK161 · P4 · dieselbe Tabelle im Standard: 12.345 und -6.789", 700, 220);
+  addStage("c1311", "CK161 · P4 · Einheitenstil kurz (deutsch): „in mEUR“", 700, 300);
+  addStage("c1311d", "CK161 · P4 · Einheitenstil Standard: „in Mio. EUR“", 700, 300);
+  addStage("c1312", "CK161 · P4 · Zeitstil Notation mit Datumskategorien: 2026-01 … und Zeitraum 2026-01..2026-06", 700, 300);
+  addStage("c1312t", "CK161 · P4 · Zeitstil Notation mit Tagesdaten: 2026-03-05", 700, 300);
+  addStage("c1313", "CK161 · P4 · YTD mit Zeitstil Notation: „_Dez“ (letzte gezeichnete Periode)", 960, 420);
+  addStage("c1313r", "CK161 · P4 · R12 mit Zeitstil Notation: „~Dez“", 960, 420);
+  addStage("c1314", "CK161 · P4 · Säulen mit Notation: negative Werte mit echtem Minus, Zeitraum Jan..Jun", 700, 300);
+  {
+    const tdv = ns => dataView(["Nord", "Süd"], [col("actual", [12345, -6789], "#,0"), col("previousYear", [10000, -5000], "#,0")],
+      { chart: { orientation: "table" }, labels: Object.assign({ displayUnits: "none" }, ns ? { numberStyle: ns } : {}) });
+    runCap("c1310", tdv("notation"), 700, 220);
+    runCap("c1310d", tdv(null), 700, 220);
+    check(txts("c1310").includes("12" + NN + "345") && txts("c1310").includes("−6" + NN + "789") && !/12\.345/.test(all("c1310"))
+      && txts("c1310d").includes("12.345") && /-6\.789/.test(all("c1310d")),
+      `c1310: ${txts("c1310").filter(t => /\d/.test(t)).slice(0, 6).join(" ; ")} · Standard ${txts("c1310d").filter(t => /\d/.test(t)).slice(0, 4).join(" ; ")}`);
+    const udv = us => dataView(months.slice(0, 6), [col("actual", [3.1e6, 3.4e6, 2.9e6, 3.6e6, 3.2e6, 3.5e6], "#,0"), col("previousYear", [3e6, 3e6, 3e6, 3e6, 3e6, 3e6], "#,0")],
+      { ibcsTitle: { kpi: "Umsatz in EUR" }, labels: us ? { unitStyle: us } : {} });
+    runCap("c1311", udv("short"), 700, 300);
+    runCap("c1311d", udv(null), 700, 300);
+    check(/in mEUR/.test(all("c1311")) && !/Mio\./.test(all("c1311")) && /in Mio\. EUR/.test(all("c1311d")), `c1311: ${txts("c1311")[0]} · ${txts("c1311d")[0]}`);
+    const D = [0, 1, 2, 3, 4, 5].map(i => new Date(2026, i, 1));
+    runCap("c1312", dataView(D, [col("actual", [10, 12, 9, 13, 8, 11]), col("previousYear", [11, 10, 10, 10, 10, 10])], { labels: { timeStyle: "notation" } }), 700, 300);
+    check(txts("c1312").includes("2026-01") && txts("c1312").includes("2026-06") && /2026-01\.\.2026-06/.test(all("c1312")), `c1312: ${txts("c1312").slice(0, 3).join(" | ")}`);
+    const D2 = [3, 4, 5, 6].map(d => new Date(2026, 2, d));
+    runCap("c1312t", dataView(D2, [col("actual", [10, 12, 9, 13])], { labels: { timeStyle: "notation" } }), 700, 300);
+    check(txts("c1312t").includes("2026-03-05"), `c1312t: ${txts("c1312t").filter(t => /2026/.test(t)).slice(0, 3).join(" | ")}`);
+    runCap("c1313", dataView(months, [col("actual", ac), col("previousYear", py), col("forecast", fc)], { chart: { cumulative: true }, labels: { timeStyle: "notation" } }), 960, 420);
+    runCap("c1313r", dataView(months, [col("actual", ac), col("previousYear", py), col("forecast", fc)], { chart: { cumulative: true, cumulativeKind: "r12" }, labels: { timeStyle: "notation" } }), 960, 420);
+    check(/_Dez/.test(all("c1313")) && !/YTD ·/.test(all("c1313")) && /~Dez/.test(all("c1313r")), `c1313: ${txts("c1313").filter(t => /_|~|YTD/.test(t)).slice(0, 3).join(" | ")} · ${txts("c1313r").filter(t => /~|R12/.test(t)).slice(0, 2).join(" | ")}`);
+    runCap("c1314", dataView(months.slice(0, 6), [col("actual", [-1200, 300, -450, 800, -90, 60], "#,0")],
+      { labels: { numberStyle: "notation", timeStyle: "notation" } }), 700, 300);
+    const neg = txts("c1314").filter(t => /^[-−]\d/.test(t));
+    check(neg.length >= 2 && neg.every(t => t.startsWith("−")) && /Jan\.\.Jun/.test(all("c1314")), `c1314: ${neg.join(" ")} · ${txts("c1314")[0]}`);
+  }
+}
+// ---- CK161-P4-END
+</script>
+<script>
+// ---- CK161-P7 · Welle 5 Punkt 7: Tukey outlier cap of the Δ panels, same scale for bridge multiples via templates
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const txts = id => q(id, "svg text").map(t => t.textContent);
+  const m12 = months.slice();
+  const acO = [100, 104, 98, 102, 105, 99, 101, 103, 97, 100, 106, 260];
+  const pyO = m12.map(() => 100);
+  const dvO = (scaleObj, chartObj) => dataView(m12, [col("actual", acO), col("previousYear", pyO)],
+    { scale: scaleObj || {}, chart: Object.assign({ comparisonMode: "py" }, chartObj || {}) });
+  addStage("c1320", "CK161 · P7 · Säulen, Dez +160 %: Pins gekappt (Dreieck, Beschriftung echter Wert)", 900, 400);
+  addStage("c1320o", "CK161 · P7 · dieselben Daten ohne Kappung (Standard)", 900, 400);
+  addStage("c1321", "CK161 · P7 · Pins und Δ-Balken gekappt", 900, 400);
+  addStage("c1322", "CK161 · P7 · Balken (bars) mit gekapptem Pin", 600, 520);
+  addStage("c1323", "CK161 · P7 · feste Δ-Skala hat Vorrang: Δ-Balken ungekappt, Pins gekappt", 900, 400);
+  addStage("c1324", "CK161 · P7 · weniger als 8 Werte: nichts gekappt", 600, 360);
+  addStage("c1325", "CK161 · P7 · Vorlage C03 setzt capOutliers = pins (ein Merge), Bestand ohne Vorlage bleibt aus", 900, 400);
+  {
+    runCap("c1320", dvO({ capOutliers: "pins" }), 900, 400);
+    runCap("c1320o", dvO({}), 900, 400);
+    const tri = id => q(id, '[data-icd="outlier"]').length;
+    check(tri("c1320") === 1 && tri("c1320o") === 0 && txts("c1320").includes("+160%"), `c1320: Dreiecke ${tri("c1320")} · ohne ${tri("c1320o")} · Text ${txts("c1320").filter(t => /160/.test(t)).join(",")}`);
+    // the regular pins get longer: the +6 % pin of Nov
+    const pinLen = id => { const L = q(id, "svg line").filter(l => (l.getAttribute("stroke") || "").toUpperCase() === "#1E8F9E" && l.getAttribute("x1") === l.getAttribute("x2"));
+      return Math.max(...L.map(l => Math.abs(+l.getAttribute("y2") - +l.getAttribute("y1"))).filter(v => v < 200).sort((a, b) => b - a).slice(1, 2)); };
+    check(pinLen("c1320") > pinLen("c1320o") * 1.5, `c1320: zweitlängster Pin ${pinLen("c1320").toFixed(1)} gegen ${pinLen("c1320o").toFixed(1)} px`);
+    runCap("c1321", dvO({ capOutliers: "all" }), 900, 400);
+    check(tri("c1321") === 2 && txts("c1321").includes("+160"), `c1321: Dreiecke ${tri("c1321")}`);
+    runCap("c1322", dvO({ capOutliers: "pins" }, { orientation: "bars" }), 600, 520);
+    check(tri("c1322") === 1, `c1322: Balken Dreiecke ${tri("c1322")}`);
+    runCap("c1323", dvO({ capOutliers: "all", fixedVarMax: 200 }), 900, 400);
+    check(tri("c1323") === 1, `c1323: nur Pin gekappt ${tri("c1323")}`);
+    runCap("c1324", dataView(m12.slice(0, 6), [col("actual", [100, 101, 99, 102, 100, 300]), col("previousYear", [100, 100, 100, 100, 100, 100])], { scale: { capOutliers: "all" } }), 600, 360);
+    check(tri("c1324") === 0, `c1324: ${tri("c1324")}`);
+    const r = runCap("c1325", dvO({}, { template: "C03" }), 900, 400, { viewMode: 1 });
+    const merged = (window.__persist.c1325 || []).flatMap(ch => ch.merge || []);
+    const sc = merged.find(o => o.objectName === "scale");
+    check(sc && sc.properties.capOutliers === "pins" && tri("c1325") === 1, `c1325: Merge scale ${sc ? JSON.stringify(sc.properties) : "–"} · Dreiecke ${tri("c1325")}`);
+  }
+  // a report that applied C03 before 1.61 (template = templateApplied, capOutliers unset) shows no reset chip
+  addStage("c1325b", "CK161 · P7 · C03 vor 1.61 angewandt (capOutliers nicht gesetzt): kein „↺ Zum Template zurück“", 900, 400);
+  {
+    runCap("c1325b", dataView(m12, [col("actual", acO), col("previousYear", pyO)], { labels: { roundedZero: "plain" }, chart: { template: "C03", templateApplied: "C03",
+      orientation: "columns", comparisonMode: "py", showAbsoluteVariance: true, showRelativeVariance: true, dualVariance: false, waterfallStyle: false } }), 900, 400, { viewMode: 1 });
+    check(q("c1325b", '[data-icd="tpl-reset"]').length === 0 && q("c1325b", '[data-icd="outlier"]').length === 0
+      && (window.__persist.c1325b || []).length === 0, `c1325b: Chip ${q("c1325b", '[data-icd="tpl-reset"]').length}, Merges ${(window.__persist.c1325b || []).length}`);
+  }
+  // bridge multiples: C12 brings multiplesSameScale, older C12 reports stay without the chip
+  addStage("c1326", "CK161 · P7 · Vorlage C12 setzt multiplesSameScale (gleiche Skala der Brücken-Multiples)", 900, 400);
+  {
+    const W = ["Umsatz", "Kosten", "Ergebnis"];
+    runCap("c1326", dataView(W, [col("actual", [100, -60, 40]), col("previousYear", [90, -55, 35])], { chart: { template: "C12" } }), 900, 400, { viewMode: 1 });
+    const merged = (window.__persist.c1326 || []).flatMap(ch => ch.merge || []);
+    const ch = merged.find(o => o.objectName === "chart");
+    check(ch && ch.properties.multiplesSameScale === true && ch.properties.templateApplied === "C12", `c1326: ${ch ? Object.keys(ch.properties).join(",") : "–"}`);
+  }
+  check(ChartKitchen.outlierCap([1, 2, 3, 4, 5, 6, 7, 100]) === 7 && ChartKitchen.outlierCap([1, 2, 3, 4, 5, 6, 7, 8]) === Infinity
+    && ChartKitchen.outlierCap([1, 2, 100]) === Infinity, "outlierCap: Tukey wie P&L");
+}
+// ---- CK161-P7-END
+</script>
+<script>
+// ---- CK161-P2 · Welle 5 Punkt 2: title package (message above, auto sentence, sorted (↓), benchmark, period on time axes, {filter} in the unit line)
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const title = id => { const t = q(id, "svg > text").find(x => x.querySelector("tspan")); return t ? t.textContent : ""; };
+  const m6 = months.slice(0, 6);
+  const a6 = [100, 120, 90, 130, 80, 110], p6 = [110, 100, 100, 100, 100, 100];
+  addStage("c1330", "CK161 · P2 · Botschaft über dem Titel", 700, 320);
+  addStage("c1331", "CK161 · P2 · Auto-Botschaft als Satz (Harness: englischer Rückfalltext)", 700, 320);
+  addStage("c1332", "CK161 · P2 · sortiert (↓) im Titel bei Sortierung nach Wirkung", 700, 320);
+  addStage("c1333", "CK161 · P2 · Benchmark mit Namen im Titel", 700, 320);
+  addStage("c1334", "CK161 · P2 · Säulen über Länder mit periodAuto = time: kein Zeitraum", 700, 300);
+  addStage("c1334d", "CK161 · P2 · dieselben Säulen im Standard: Zeitraum „Deutschland – Polen“ wie bisher", 700, 300);
+  addStage("c1334m", "CK161 · P2 · Monate mit periodAuto = time: Zeitraum bleibt", 700, 300);
+  addStage("c1335", "CK161 · P2 · Zeile Berichtseinheit aus der Filter-Info: „{filter}“", 700, 320);
+  {
+    runCap("c1330", dataView(m6, [col("actual", a6), col("previousYear", p6)], { ibcsTitle: { message: "Umsatz über Vorjahr", messagePosition: "above" } }), 700, 320);
+    const msg = q("c1330", '[data-icd="title-message"]')[0];
+    const tt = q("c1330", "svg > text").find(x => x.querySelector("tspan"));
+    check(!!msg && !!tt && +msg.getAttribute("y") < +tt.getAttribute("y"), `c1330: Botschaft y ${msg && msg.getAttribute("y")} vor Titel y ${tt && tt.getAttribute("y")}`);
+    runCap("c1331", dataView(m6, [col("actual", a6), col("previousYear", p6)], { ibcsTitle: { autoMessage: true, autoMessageStyle: "sentence" } }), 700, 320);
+    const auto = q("c1331", "svg text").map(t => t.textContent).find(t => /strongest driver/.test(t)) || "";
+    check(/^Umsatz is 20 \(3,3%\) above PY; strongest driver Apr \(\+30\), weakest Mai \(−20\)\.$/.test(auto), `c1331: ${auto}`);
+    runCap("c1332", dataView(["A", "B", "C", "D"], [col("actual", [10, 50, 30, 20]), col("previousYear", [12, 30, 31, 10])],
+      { chart: { orientation: "bars", sortMode: "abs" }, ibcsTitle: { sortInTitle: true } }), 700, 320);
+    check(/sorted \(↓\)/.test(title("c1332")), `c1332: ${title("c1332")}`);
+    runCap("c1333", dataView(m6, [col("actual", a6), col("previousYear", p6), col("benchmark", p6.map(v => v * 1.1), undefined, undefined, "Markt")],
+      { ibcsTitle: { benchmarkInTitle: true } }), 700, 320);
+    check(/BM Markt/.test(title("c1333")), `c1333: ${title("c1333")}`);
+    const C = ["Deutschland", "Österreich", "Schweiz", "Polen"];
+    runCap("c1334", dataView(C, [col("actual", [5, 3, 4, 2])], { ibcsTitle: { periodAuto: "time" } }), 700, 300);
+    runCap("c1334d", dataView(C, [col("actual", [5, 3, 4, 2])]), 700, 300);
+    runCap("c1334m", dataView(m6, [col("actual", a6)], { ibcsTitle: { periodAuto: "time" } }), 700, 300);
+    check(!/Deutschland – Polen/.test(title("c1334")) && /Deutschland – Polen/.test(title("c1334d")) && /Jan – Jun/.test(title("c1334m")),
+      `c1334: ${title("c1334")} · ${title("c1334d")} · ${title("c1334m")}`);
+    runCap("c1335", dataView(m6, [col("actual", a6), col("filterInfo", m6.map(() => "Region DACH"))], { ibcsTitle: { unitLine: "Holding · {filter}" } }), 700, 320);
+    const ul = q("c1335", '[data-icd="title-unit-line"]')[0];
+    check(!!ul && ul.textContent === "Holding · Region DACH", `c1335: ${ul && ul.textContent}`);
+  }
+}
+// ---- CK161-P2-END
+</script>
+<script>
+// ---- CK161-P69 · Welle 5 Punkt 6 (narrow ratio elements) and Punkt 9 (CAGR arrow, ⌀ marker)
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const acRects = id => q(id, "svg rect").filter(r => (r.getAttribute("fill") || "").toUpperCase() === "#404040");
+  const w0 = id => Math.max(...acRects(id).map(r => +r.getAttribute("width")));
+  const yrs = ["2021", "2022", "2023", "2024", "2025", "2026"];
+  addStage("c1340", "CK161 · P6 · Quote mit Format 0,0 % und ratioNarrow = auto: halbe Säulenbreite", 700, 300);
+  addStage("c1340d", "CK161 · P6 · dieselbe Quote im Standard (aus): volle Breite", 700, 300);
+  addStage("c1340a", "CK161 · P6 · absolute Werte mit ratioNarrow = auto: volle Breite", 700, 300);
+  addStage("c1341", "CK161 · P9 · Jahresreihe mit CAGR-Pfeil: 100 → 146,9 in 5 Jahren ≈ +8,0 %", 700, 320);
+  addStage("c1342", "CK161 · P9 · Balken mit ⌀-Linie", 600, 320);
+  addStage("c1342r", "CK161 · P9 · eigene Referenzlinie gewinnt gegen ⌀", 600, 320);
+  {
+    const quote = [0.12, 0.15, 0.11, 0.14, 0.13, 0.16];
+    runCap("c1340", dataView(months.slice(0, 6), [col("actual", quote, "0.0%")], { chart: { ratioNarrow: "auto" } }), 700, 300);
+    runCap("c1340d", dataView(months.slice(0, 6), [col("actual", quote, "0.0%")]), 700, 300);
+    runCap("c1340a", dataView(months.slice(0, 6), [col("actual", [12, 15, 11, 14, 13, 16], "#,0")], { chart: { ratioNarrow: "auto" } }), 700, 300);
+    check(Math.abs(w0("c1340") * 2 - w0("c1340d")) < 1 && Math.abs(w0("c1340a") - w0("c1340d")) < 1,
+      `c1340: schmal ${w0("c1340").toFixed(1)} · Standard ${w0("c1340d").toFixed(1)} · absolut ${w0("c1340a").toFixed(1)}`);
+    const v = [100, 108, 116.6, 126, 136.05, 146.93];
+    runCap("c1341", dataView(yrs, [col("actual", v, "#,0.0")], { chart: { cagrArrow: true } }), 700, 320);
+    const cg = q("c1341", '[data-icd="cagr"]')[0];
+    check(!!cg && Math.abs(+cg.getAttribute("data-rate") - 8.0) < 0.05 && /^CAGR \+8,0%$/.test(cg.querySelector("text").textContent),
+      `c1341: ${cg ? cg.getAttribute("data-rate") + " " + cg.querySelector("text").textContent : "fehlt"}`);
+    runCap("c1342", dataView(["A", "B", "C", "D"], [col("actual", [10, 20, 30, 60], "#,0")], { chart: { orientation: "bars", avgMarker: true } }), 600, 320);
+    runCap("c1342r", dataView(["A", "B", "C", "D"], [col("actual", [10, 20, 30, 60], "#,0")], { chart: { orientation: "bars", avgMarker: true }, scale: { refLine: "50", refLineLabel: "Ziel" } }), 600, 320);
+    const tx = id => q(id, "svg text").map(t => t.textContent);
+    check(tx("c1342").includes("⌀ 30") && !tx("c1342r").some(t => /⌀/.test(t)) && tx("c1342r").some(t => /Ziel/.test(t)),
+      `c1342: ${tx("c1342").filter(t => /⌀/.test(t)).join(",")} · ${tx("c1342r").filter(t => /Ziel|⌀/.test(t)).join(",")}`);
+  }
+}
+// ---- CK161-P69-END
+</script>
+<script>
+// ---- CK161-CHIP · Desktop-Termin 1.60: the edit chips never rest over the last data rows (PDF export of the edit view)
+{
+  addStage("c1350", "CK161 · Chips · Tabelle mit 14 Zeilen im Bearbeitungsmodus: Chips ruhen unsichtbar (nur Hover/Fokus)", 600, 320);
+  const R = Array.from({ length: 14 }, (_, i) => "Sorte " + String(i + 1).padStart(2, "0"));
+  const r = runCap("c1350", dataView(R, [col("actual", R.map((_, i) => 100 + i * 7)), col("previousYear", R.map((_, i) => 95 + i * 6))],
+    { chart: { orientation: "table" } }), 600, 320, { viewMode: 1 });
+  const bar = document.querySelector('#c1350 [data-icd="chip-bar"]');
+  const btns = bar ? [...bar.querySelectorAll("button")] : [];
+  const style = bar && bar.querySelector("style");
+  check(!!bar && bar.getAttribute("data-covers") === "1" && btns.length > 0 && btns.every(b => b.style.opacity === "0")
+    && !!style && /@media print/.test(style.textContent),
+    `c1350: covers ${bar && bar.getAttribute("data-covers")} · Opacity ${btns.map(b => b.style.opacity).join(",")}`);
+  void r;
+}
+// ---- CK161-CHIP-END
+</script>
+<script>
+// ---- CK161-P14 · Welle 5 Punkt 14: source line, as of, adjusted KPI (*)
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  addStage("c1355", "CK161 · P14 · Quelle, Stand und „*“ für eine bereinigte Kennzahl", 700, 320);
+  runCap("c1355", dataView(months.slice(0, 6), [col("actual", [10, 12, 9, 13, 8, 11]), col("previousYear", [11, 10, 10, 10, 10, 10])],
+    { ibcsTitle: { kpi: "Umsatz in EUR", source: "SAP FI", asOf: "05.07.2026", adjustedNote: "bereinigt um Währungseffekte" } }), 700, 320);
+  const tx = q("c1355", "svg text").map(t => t.textContent);
+  const head = q("c1355", "svg > text").find(x => x.querySelector("tspan"));
+  check(tx.some(t => t === "Source: SAP FI · As of: 05.07.2026 · * bereinigt um Währungseffekte") && !!head && /^Umsatz\* in EUR/.test(head.textContent),
+    `c1355: ${head && head.textContent} · ${tx.filter(t => /Source/.test(t)).join(" | ")}`);
+}
+// ---- CK161-P14-END
+</script>
+<script>
+// ---- CK161-FIX · Fable review: no cap with year column, large tile or Σ tile; slope through a cap < 1;
+// older C12 reports without chip; sentence below and n.a.; ISO months count as a time axis
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const tri = id => q(id, '[data-icd="outlier"]').length;
+  const acO = [100, 104, 98, 102, 105, 99, 101, 103, 97, 100, 106, 260], pyO = months.map(() => 100);
+  addStage("c1360", "CK161 · Fix · Jahressäule mit capOutliers: keine Kappung (eigene Domäne)", 960, 420);
+  runCap("c1360", dataView(months, [col("actual", acO), col("previousYear", pyO)], { chart: { yearColumn: true }, scale: { capOutliers: "all" } }), 960, 420);
+  check(tri("c1360") === 0, `c1360: Dreiecke ${tri("c1360")}`);
+  // multiples: 4 regions × 12 months, region Ost with one outlier month
+  const R = ["Nord", "Süd", "West", "Ost"], mc = [], mm = [], ma = [], mp = [];
+  R.forEach((r, ri) => months.forEach((m, mi) => { mc.push(m); mm.push(r); mp.push(100); ma.push(ri === 3 && mi === 5 ? 300 : 100 + ((mi * 7 + ri * 3) % 9) - 4); }));
+  addStage("c1361", "CK161 · Fix · große Kachel gesetzt: keine Kappung", 960, 520);
+  runCap("c1361", dataView(mc, [col("actual", ma), col("previousYear", mp)], { chart: { multiplesHeroTile: "Ost" }, scale: { capOutliers: "pins" } }, mm), 960, 520);
+  addStage("c1362", "CK161 · Fix · Σ-Kachel: keine Kappung", 960, 520);
+  runCap("c1362", dataView(mc, [col("actual", ma), col("previousYear", mp)], { chart: { multiplesTotal: true }, scale: { capOutliers: "all" } }, mm), 960, 520);
+  addStage("c1362m", "CK161 · Fix · dieselben Kacheln ohne Σ: Kappung über alle Kacheln", 960, 520);
+  runCap("c1362m", dataView(mc, [col("actual", ma), col("previousYear", mp)], { scale: { capOutliers: "pins" } }, mm), 960, 520);
+  check(tri("c1361") === 0 && tri("c1362") === 0 && tri("c1362m") === 1, `c1361/2: ${tri("c1361")} ${tri("c1362")} · ohne Σ ${tri("c1362m")}`);
+  // cap below 1: Δ in decimals (0,1 … 0,4) and one outlier 3,0 → K3 mark keeps the true px per unit
+  addStage("c1363", "CK161 · Fix · Kappe unter 1: Skalenmarke mit echter Steigung, data-cap=1", 960, 400);
+  const dA = [1.2, 1.3, 1.25, 1.4, 1.1, 4.2, 1.3, 1.35, 1.2, 1.15, 1.3, 1.4], dP = months.map(() => 1.0);
+  runCap("c1363", dataView(months, [col("actual", dA, "#,0.00"), col("previousYear", dP, "#,0.00")], { scale: { capOutliers: "all" }, chart: { showRelativeVariance: false } }), 960, 400);
+  const vm = q("c1363", '[data-icd="scale"][data-axis="var"]')[0];
+  const ok63 = !!vm && vm.getAttribute("data-cap") === "1"
+    && Math.abs(+vm.getAttribute("data-len") - (+vm.getAttribute("data-max") - +vm.getAttribute("data-min")) * +vm.getAttribute("data-px")) < 1;
+  check(tri("c1363") === 1 && ok63, `c1363: ${vm ? ["min", "max", "len", "px", "cap"].map(k => k + "=" + vm.getAttribute("data-" + k)).join(" ") : "keine Marke"}`);
+  // C12 applied before 1.61 (multiplesSameScale unset): no reset chip
+  addStage("c1364", "CK161 · Fix · C12 vor 1.61 angewandt: kein „↺“-Chip", 900, 360);
+  runCap("c1364", dataView(["A", "B", "C"], [col("actual", [100, 60, 40]), col("previousYear", [90, 55, 35])], { labels: { roundedZero: "plain" },
+    chart: { template: "C12", templateApplied: "C12", orientation: "waterfall", comparisonMode: "auto", showAbsoluteVariance: true, showRelativeVariance: true, dualVariance: false } }), 900, 360, { viewMode: 1 });
+  check(q("c1364", '[data-icd="tpl-reset"]').length === 0, `c1364: Chip ${q("c1364", '[data-icd="tpl-reset"]').length}`);
+  // sentence: below, and n.a. without the bracket
+  addStage("c1365", "CK161 · Fix · Auto-Satz „below“", 700, 300);
+  addStage("c1365n", "CK161 · Fix · Auto-Satz bei Basis 0: ohne Klammer", 700, 300);
+  runCap("c1365", dataView(months.slice(0, 4), [col("actual", [90, 95, 80, 85]), col("previousYear", [100, 100, 100, 100])], { ibcsTitle: { autoMessage: true, autoMessageStyle: "sentence" } }), 700, 300);
+  runCap("c1365n", dataView(months.slice(0, 2), [col("actual", [5, 5]), col("previousYear", [0, 0])], { ibcsTitle: { autoMessage: true, autoMessageStyle: "sentence" } }), 700, 300);
+  const sent = id => q(id, "svg text").map(t => t.textContent).find(t => / is .* (above|below)|on par/.test(t)) || "";
+  check(/^Umsatz is 50 \(12,5%\) below PY; strongest driver/.test(sent("c1365")) && /^Umsatz is 10 above PY\.$/.test(sent("c1365n")),
+    `c1365: ${sent("c1365")} · ${sent("c1365n")}`);
+  // ISO months with periodAuto = time keep the period
+  addStage("c1366", "CK161 · Fix · Datumsspalte, Zeitstil Notation, periodAuto = time: Zeitraum bleibt", 700, 300);
+  runCap("c1366", dataView([0, 1, 2].map(i => new Date(2026, i, 1)), [col("actual", [1, 2, 3])], { labels: { timeStyle: "notation" }, ibcsTitle: { periodAuto: "time" } }), 700, 300);
+  const t66 = (q("c1366", "svg > text").find(x => x.querySelector("tspan")) || {}).textContent || "";
+  check(/2026-01\.\.2026-03/.test(t66), `c1366: ${t66}`);
+}
+// ---- CK161-FIX-END
+</script>
+<script>
+// ---- CK161-B1 · Prüfstand 1.61 B1: period text naming the scenarios + sortInTitle → „… AC · sorted (↓)“, never „AC: sorted“
+{
+  addStage("c1367", "CK161 · B1 · Zeitraum nennt Szenario, Sortierung im Titel: „… AC · sortiert (↓)“", 700, 320);
+  runCap("c1367", dataView(["A", "B", "C", "D"], [col("actual", [10, 50, 30, 20]), col("previousYear", [12, 30, 31, 10])],
+    { chart: { orientation: "bars", sortMode: "abs" }, ibcsTitle: { period: "Jan..Aug 2026 (YTD) AC", sortInTitle: true } }), 700, 320);
+  const t = ([...document.querySelectorAll("#c1367 svg > text")].find(x => x.querySelector("tspan")) || {}).textContent || "";
+  check(/Jan\.\.Aug 2026 \(YTD\) AC · sorted \(↓\)/.test(t) && !/AC: sorted/.test(t), `c1367: ${t}`);
+}
+// ---- CK161-B1-END
 </script>
 </body>
 </html>

@@ -32,6 +32,33 @@ prüfen: Braucht ChartKitchen wirklich eine Light-Version für Ad-hoc-Fälle —
 gehört der Punkt ins P&L und kann hier entfallen? Sonst droht Parallelentwicklung
 derselben Anforderung auf zwei Architektur-Ebenen.
 
+## Welle 5 (Best-in-Class-Abgleich 27.11.2026) · Stand 1.61
+
+Erledigt in 1.61: Punkt 3 (neutrale Abweichung, Grün/Rot, S/W-Druck, Streifen), Punkt 4 (Zahlen-, Einheiten-,
+Zeitstil), Punkt 7 (Tukey-Kappung, Brücken-Multiples per Vorlage), Punkt 2 (Titel-Paket), Punkt 6 (schmale
+Verhältniszahlen), Punkt 9 (CAGR-Pfeil, ⌀-Linie), Punkt 12 für CK (alle Formatbereich-Texte und die Auto-Botschaft
+in vier Sprachen), Punkt 14 (Quelle, Stand, Bereinigung), Chips im Desktop-PDF.
+
+Offen (S bis M, je mit Test):
+- **Punkt 1 Hinweis bei abweichender Skala:** Rollen `scaleMax`/`scaleVarMax` gibt es seit 1.60; ein sichtbarer
+  Hinweis, wenn zwei Visuals einer Seite verschiedene px je Einheit zeichnen, fehlt (braucht dwg oder ein Measure).
+- **Punkt 5 Barrierefreiheit:** `role=option` ohne `listbox`, Fokus nach Neuaufbau, Pointer-Events für Touch,
+  Kontextmenü der Tabellenzeilen in Desktop prüfen; danach WCAG-Selbstprüfung veröffentlichen.
+- **Punkt 6 Rest:** dünne Linien für Verhältniszahlen im Linienmodus; Erkennung über eine Rolle statt nur Format.
+- **Punkt 7 Rest:** Kappung in Wasserfall, Brücken, Tabelle und KPI-Karten (heute Säulen, Balken, Linie).
+- **Punkt 8 Kommentar-Paket:** Marker in allen Modi, Metadaten (Autor, Datum, Status), Zellkommentare in der Matrix.
+- **Punkt 9 Rest:** ⌀ je Kachel in Small Multiples (heute ein Wert für das Deck), CAGR auch in Balken über Jahre.
+- **Punkt 13 Notations-Selbsttest im Prüfstand** über `data-icd`-Marken.
+- **neutralList:** Σ-Kopf und Summenzeilen werten weiter gut/schlecht (eine Summe aus neutralen und gewerteten
+  Kategorien hat keine eindeutige Wertung); prüfen, ob ein „nur neutrale Kategorien“-Fall grau/blau sein soll.
+- **Aus dem Fable-Review 1.61 (mittel/niedrig, nicht behoben):** Zahlenstil Notation auch in Scatter-Achsen,
+  Tabellen-Zeilenformaten, Anteilen und Pp-Texten; indische Gruppierung (12,34,567) nur am letzten Trenner;
+  `fmtPercent` nimmt Intl, der Trenner kommt aus valueFormatter (en-DE ab 1.000 %). Formatbereich: `capOutliers`,
+  `ratioNarrow` und `avgMarker` auch bei gestapelten Säulen und Serienlinien sichtbar, wirken dort nicht. Auto-Satz
+  einzeilig, unter etwa 480 px gekürzt. Tests für Zahlenstil mit Finanzformat, Dezimalen, Währung, en-US/fr-FR/de-CH.
+- **Σ über Verhältniszahlen:** bei Prozent-Measures zeigt der Σ-Kopf die Summe der Quoten (fachlich sinnlos);
+  bei `ratioNarrow` aktiv besser Ø oder ausblenden.
+
 ## Beta-Feedback (extern) — Kandidaten für die nächste Version
 
 ### Alexander Korn (Juli 2026)
