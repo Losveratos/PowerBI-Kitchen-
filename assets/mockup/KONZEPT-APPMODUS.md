@@ -111,7 +111,8 @@ Ideen, die daran anschließen (nicht gebaut):
 2. ~~Visual-Wechsel je Kachel~~ gebaut in 0.8.1 (`v.alts`, Schalter in der Kachel). Für dwg: `visuals[].alternatives`
    sind weitere Fassungen derselben Kachel am selben Platz.
 3. **Startseite statt leerem Editor:** drei große Einstiege (Vorlage, Tour, eigenes Modell laden) und zuletzt
-   bearbeitete Projekte.
+   bearbeitete Projekte. Erster Schritt gebaut in 0.12.0: Start-Assistent beim ersten Öffnen und über „Neu“ (Ziel, Auflösung,
+   Daten, Use Case, Seiten mit Rolle, Filter, Vorschau). Offen: zuletzt bearbeitete Projekte.
 4. **Befehlspalette (Strg+K):** alles per Suche erreichbar, entlastet die Kopfleiste.
 5. **Geführter Workshop-Modus:** Schritt für Schritt durch Zielgruppe, Frage der Seite, Kacheln, Abnahme, mit
    Fortschritt; die heutigen Workshop-Angaben wandern dorthin.

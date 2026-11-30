@@ -3,6 +3,44 @@
 Positionierung (aus dem Review): kein Report-Generator, sondern ein **Anforderungswerkzeug mit deterministischem
 Ausgang**. Der Workshop legt Struktur, Felder und Entscheidungen fest; der Bau ist eine Ableitung.
 
+## Neu in v0.12.0 (30.11.2026, lokal auf `claude/mockup-setup-wizard`)
+
+Der Einstieg wird leichter: ein Start-Assistent fragt die Grundentscheidungen ab und baut daraus das Grundgerüst.
+
+- **Start-Assistent** (`setup-wizard.js`): ganzseitiger Dialog beim ersten Öffnen und über „Neu“, sechs Fragen mit
+  Fortschritt, Zurück und Vorgabe je Frage, danach eine Vorschau der Seiten mit Rahmen und Skizzen. „Überspringen“
+  springt mit den Vorgaben zur Vorschau, ein Klick in der Schrittleiste oder in der Zusammenfassung zur Frage.
+  Sprache im Dialog umschaltbar. Die Tour wird erst danach angeboten.
+  1. **Ziel:** Power BI, Fabric App oder Wireframe (dazu das Farbschema Kitchen oder Klar).
+  2. **Auflösung:** Full HD, HD, 4:3 oder Handy im Hochformat (1080 × 1920, Basisbreite 400 wie die Handy-Vorlage).
+  3. **Daten:** eines der acht Demo-Modelle (neu markiert: GuV-Dashboard, Lager und Bestände, Liquidität und Cashflow),
+     eigenes TMDL (Ordner oder Dateien, wird gelesen und erst beim Anlegen übernommen) oder das geladene Modell behalten.
+  4. **Use Case:** neun Fachthemen, je eines passend zu einem Demo-Modell (Management-Übersicht, Vertrieb, Kosten,
+     GuV und Ergebnis, Lager und Bestände, Liquidität und Cashflow, Personal, Online-Marketing) plus „Freies Raster“.
+     Passende Themen stehen vorn; mit eigenem Modell kommen Layout und Visuals, die Felder bleiben offen.
+  5. **Seiten:** 1 oder 3, je Seite die Art Übersicht, Filter, Details oder Drill. Die Art legt die Rolle fest
+     (Übersicht und Filter `nav`, Details `detail`, Drill `drill`); die Filterseite ist keine neue Rolle, Spec und
+     Export bleiben unverändert. Die erste Grafik der Übersicht springt zur Detailseite.
+  6. **Filter:** rechts, links, Burger-Menü, oben oder ohne. Vorgabe: rechts, bei App und Handy das Burger-Menü. Die
+     Felder des Themas kommen in den Filterbereich.
+- **Gebaut aus vorhandenen Bausteinen:** Zielmodus (`applyTarget`), Canvas-Presets, Rahmen der Handy-Vorlage (Tab-Leiste
+  unten), Seitenvorlagen aus `catalog.js`, IBCS-inspired Templates (`vt-12A`, `vt-C20`, `vt-T05A` usw.), Seitenrollen,
+  Demo-Modelle. Eigene Seitenbäume nur für Themen ohne Vorlage (Lager, Liquidität, Personal, Marketing, GuV mit dem
+  Modell GuV (P&L)); im Handy-Format werden alle Seiten gestapelt, Karten paarweise.
+- **Nicht baubar** wird wie bisher gekennzeichnet: die Vorschau markiert Kacheln, die das Ziel nicht kann (z. B. Slicer
+  und Textfelder in der Fabric App), und nennt die Zahl; Pflichtrollen ohne passendes Feld nennt sie ebenfalls.
+- **Nichts geht verloren:** Bei geändertem Projekt sagt der Assistent, was ersetzt wird, und fragt vor dem Anlegen nach;
+  Schließen ändert nichts. Alles ist ein Rückgängig-Schritt (Toast mit „Rückgängig“, Strg+Z holt den vorigen Stand).
+- **„Start ohne Voreinstellung“:** eine leere Seite mit 2 × 2 Kacheln, Power BI, Full HD; das geladene Modell bleibt.
+- **Schmale Haken:** `app.js` (`MK.reset(build)` richtet den frischen Stand vor dem Speichern ein, `MK.layoutOf(tree)`,
+  `ingestTmdlFiles(files, { parse: true })` liest nur), `tour.js` (`MK_TOUR.offer()`, kein Angebot über dem Assistenten).
+  Der Dialog „Neu“ mit den drei Zielkarten in `appmode.js` bleibt für „Ziel wechseln“ an der Pille.
+- **Geprüft:** `setup-wizard-test.js` (7 846 Prüfungen: jedes Thema baut jede Seitenart quer und hochkant, alle Felder
+  binden im passenden Demo-Modell in DE und EN, Pflichtrollen belegt, Handy höchstens zwei Kacheln nebeneinander,
+  Rollen, Namen, Vorgaben, Texte DE und EN). Im Browser (Chromium, Playwright) alle Wege: App und Power BI, Handy,
+  1 und 3 Seiten, Filter rechts, links, Burger, oben, ohne, Demo und eigenes TMDL, ohne Voreinstellung, DE und EN,
+  Rückgängig, Erststart mit Tour danach; keine Konsolenfehler.
+
 ## Neu in v0.11.0 (29.11.2026, lokal auf `claude/mockup-visual-templates`)
 
 Die Vorschauen und Vorlagen zeigen jetzt, was ChartKitchen und P&L Statement byDatenWG können. Einfach bleibt es,
@@ -385,6 +423,7 @@ Datei (file://) funktioniert ebenfalls.
 | `catalog.js` | Visual-Katalog: 47 Typen (ChartKitchen, native PBI, Custom Visuals Gantt/P&L), Datenrollen, Engines, Mapping auf pbir- und Custom-Visual-Buckets, fünf Demo-Modelle, Seitenvorlagen mit Feldbindungen |
 | `sketches.js` | SVG-Skizzen je Typ, `MK_SKETCH(kind, w, h, {scenario, seed, variance, dense, label, scale, polarity, lang, unit, palette, ink, dark, paper})`, Farben je Aufruf aus `theme(o)` |
 | `app.js` | Zustand v2 (Seiten, Design, Chrome), Container-Split-Layout → Canvas-Pixel, Skalierung (`ui = canvas.w / 1280`), Drag-and-drop, TMDL-Parser (BOM-fest), Inspector, Undo |
+| `setup-wizard.js` | Start-Assistent (ab 0.12.0): Ziel, Auflösung, Daten, Use Case, Seiten mit Rolle, Filter, Vorschau; baut über `MK.reset(build)` (Test `setup-wizard-test.js`) |
 | `studio.js` | Arbeitsbereich „Visual einrichten“ (ab 0.9.0): ganzseitiger Dialog je Kachel mit Feldern, Vorschau, Rollen, Darstellung und „Das kann dieses Visual“ |
 | `pixelgrid.js` | Pixelraster: Zonen, Ränder, Linien, Kacheln aus Brüchen; gemeinsam mit der dwg cli (Test `pixelgrid-test.js`) |
 | `gridcheck.js` | Raster prüfen und ausrichten, `checkLattice()` für den Rastermodus (Test `gridcheck-test.js`) |

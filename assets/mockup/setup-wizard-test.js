@@ -1,0 +1,111 @@
+/* MockupKitchen · Selbsttest Start-Assistent (Node): node assets/mockup/setup-wizard-test.js
+   Prüft die Planung ohne DOM: jedes Thema baut jede Seitenart (Übersicht, Filter, Details, Drill) im Quer- und Hochformat,
+   alle Feldbezüge binden im passenden Demo-Modell in DE und EN, Handy-Seiten haben höchstens zwei Kacheln nebeneinander,
+   Rollen und Seitennamen stimmen, Texte gibt es in beiden Sprachen. */
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const vm = require('vm');
+
+const HERE = __dirname;
+const store = {};
+const ctx = {
+  console,
+  localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
+  document: { documentElement: { setAttribute() {} }, querySelector: () => null, createElement: () => ({ style: {} }), head: { appendChild() {} } },
+};
+ctx.window = ctx;
+vm.createContext(ctx);
+['i18n.js', 'i18n-app.js', 'catalog.js', 'demo-models-extra.js', 'templates-visuals-data.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(HERE, f), 'utf8'), ctx, { filename: f }));
+ctx.MK = { state: { model: { tables: [] }, pages: [] }, findNode: () => null, TARGETS: ['pbi', 'app', 'wire'] };
+vm.runInContext(fs.readFileSync(path.join(HERE, 'templates-visuals.js'), 'utf8'), ctx, { filename: 'templates-visuals.js' });
+vm.runInContext(fs.readFileSync(path.join(HERE, 'setup-wizard.js'), 'utf8'), ctx, { filename: 'setup-wizard.js' });
+
+let passed = 0, failures = 0;
+function ok(cond, msg) { if (cond) passed++; else { failures++; console.error('FAIL: ' + msg); } }
+
+const CAT = ctx.MK_CATALOG, WZ = ctx.MK_WIZARD, I = ctx.MK_I18N;
+ok(!!WZ && typeof WZ.plan === 'function', 'MK_WIZARD geladen');
+ok(WZ.STEPS.join() === 'target,res,data,usecase,pages,filter,preview', 'Reihenfolge der Schritte');
+
+// Texte: jeder mkw.*-Schlüssel in DE und EN
+const deKeys = Object.keys(I.dict.de).filter(k => k.indexOf('mkw.') === 0 || k.indexOf('tpl.t.wz') === 0);
+ok(deKeys.length > 100, 'Texte des Assistenten vorhanden (' + deKeys.length + ')');
+deKeys.forEach(k => ok(I.dict.en[k] != null, 'EN-Text für ' + k));
+// Texte ohne Gedankenstrich
+deKeys.forEach(k => ['de', 'en'].forEach(l => ok(!/ [–—] /.test(I.dict[l][k] || ''), l + ': kein Gedankenstrich in ' + k)));
+
+const walk = (n, out) => { if (!n) return out; if (n.type === 'leaf') out.push(n); else (n.children || []).forEach(c => walk(c.node, out)); return out; };
+function hasField(model, ref) {
+  const i = ref.indexOf('.'); if (i < 0) return false; const tb = model.tables.find(x => x.name === ref.slice(0, i)); if (!tb) return false;
+  const names = [ref.slice(i + 1)].concat(CAT.fieldAliases(ref.slice(i + 1)));
+  return names.some(nm => tb.measures.some(x => x.name === nm) || tb.columns.some(x => x.name === nm));
+}
+const demoIds = CAT.demoModels.map(m => m.id);
+WZ.THEMES.forEach(th => ok(th.id === 'free' || demoIds.includes(th.demo), th.id + ': Demo-Modell vorhanden'));
+// Jedes Demo-Modell hat ein passendes Thema
+demoIds.forEach(id => ok(WZ.THEMES.some(th => th.demo === id || (th.alt && th.alt[id])), 'Demo ' + id + ' hat ein Thema'));
+
+['de', 'en'].forEach(lang => {
+  I.set(lang);
+  WZ.THEMES.forEach(th => {
+    const demos = th.demo ? [th.demo].concat(Object.keys(th.alt || {})) : ['controlling'];
+    demos.forEach(demo => {
+      const model = CAT.demoModels.find(m => m.id === demo).build(lang);
+      ['fhd', 'phone'].forEach(res => ['pbi', 'app'].forEach(target => {
+        const w = Object.assign(WZ.defaults(), { target, res, data: { mode: 'demo', demo }, usecase: th.id, count: 3 });
+        WZ.KINDS.forEach(kind => {
+          w.kinds = [kind].concat(WZ.KINDS.filter(k => k !== kind)).slice(0, 3);
+          const p = WZ.plan(w); const pg = p.pages[0]; const tag = `${lang}/${th.id}/${demo}/${res}/${target}/${kind}`;
+          ok(pg.kind === kind && pg.role === (kind === 'detail' ? 'detail' : kind === 'drill' ? 'drill' : 'nav'), tag + ': Rolle');
+          ok(pg.name === I.t('mkw.pn.' + kind), tag + ': Seitenname');
+          const ls = walk(pg.tree, []);
+          ok(ls.length > 0, tag + ': Seite hat Kacheln');
+          if (th.id === 'free' && kind !== 'filter') return;
+          const vis = ls.filter(l => l.visual);
+          ok(vis.length > 0, tag + ': Seite hat Visuals');
+          vis.forEach(l => {
+            const v = l.visual; const def = CAT.byId[v.kind]; ok(!!def, tag + ': Typ ' + v.kind + ' bekannt');
+            if (!def || th.id === 'free') return;
+            Object.keys(v.roleRefs || {}).forEach(r => (v.roleRefs[r] || []).forEach(ref => ok(hasField(model, ref), tag + ': Feld ' + ref + ' (' + v.kind + '.' + r + ') im Modell')));
+            def.roles.filter(r => r.req).forEach(r => ok(((v.roleRefs || {})[r.key] || []).length > 0, tag + ': Pflichtrolle ' + v.kind + '.' + r.key + ' belegt'));
+          });
+          const c = WZ.check(w, { theme: p.theme, pages: [pg] });
+          ok(th.id === 'free' || c.open === 0, tag + ': keine offenen Pflichtfelder (' + c.open + ')');
+          if (res === 'phone') {
+            const rows = []; (function scan(n) { if (!n || n.type === 'leaf') return; if (n.dir === 'row') rows.push(n.children.length); n.children.forEach(ch => scan(ch.node)); })(pg.tree);
+            ok(rows.every(n => n <= 2), tag + ': Handy höchstens zwei nebeneinander');
+          }
+        });
+      }));
+    });
+  });
+});
+I.set('de');
+
+// 1 Seite und doppelte Seitenarten
+{
+  const w = Object.assign(WZ.defaults(), { data: { mode: 'demo', demo: 'controlling' }, usecase: 'mgmt', count: 1, kinds: ['filter', 'detail', 'drill'] });
+  const p = WZ.plan(w); ok(p.pages.length === 1 && p.pages[0].kind === 'filter' && p.pages[0].role === 'nav', '1 Seite: Filterseite mit Rolle nav');
+  w.count = 3; w.kinds = ['overview', 'overview', 'drill'];
+  const q = WZ.plan(w); ok(q.pages[0].name === I.t('mkw.pn.overview') + ' 1' && q.pages[1].name === I.t('mkw.pn.overview') + ' 2', 'doppelte Seitenart bekommt Nummern');
+}
+// Nicht baubar: Textkacheln und Slicer im Ziel App
+{
+  const w = Object.assign(WZ.defaults(), { target: 'app', data: { mode: 'demo', demo: 'controlling' }, usecase: 'mgmt', count: 3, kinds: ['filter', 'detail', 'drill'] });
+  const c = WZ.check(w); ok(c.na > 0 && c.naKinds.length > 0, 'App: Slicer und Text als nicht baubar gezählt (' + c.na + ')');
+  w.target = 'pbi'; ok(WZ.check(w).na === 0, 'Power BI: alles baubar');
+}
+// Vorgaben hängen an Ziel und Daten, bis die Frage beantwortet ist
+{
+  const w = WZ.defaults(); ok(w.filter === 'right' && w.res === 'fhd' && w.count === 3, 'Vorgaben: rechts, Full HD, 3 Seiten');
+  w.target = 'app'; WZ.settle(w); ok(w.filter === 'burger', 'App: Filter im Burger-Menü');
+  w.target = 'pbi'; w.res = 'phone'; WZ.settle(w); ok(w.filter === 'burger', 'Handy: Filter im Burger-Menü');
+  w.filter = 'left'; w.touched.filter = true; w.res = 'fhd'; WZ.settle(w); ok(w.filter === 'left', 'beantwortete Frage bleibt');
+  w.data = { mode: 'demo', demo: 'stock' }; WZ.settle(w); ok(w.usecase === 'stock', 'Demo Lager → Thema Lager');
+  w.data = { mode: 'demo', demo: 'pnl' }; WZ.settle(w); ok(w.usecase === 'guv', 'Demo GuV (P&L) → Thema GuV');
+  w.data = { mode: 'tmdl', model: null }; WZ.settle(w); ok(w.usecase === 'mgmt', 'eigenes Modell → Management-Übersicht');
+}
+
+console.log(`setup-wizard-test: ${passed} Prüfungen bestanden, ${failures} Fehler`);
+process.exit(failures ? 1 : 0);

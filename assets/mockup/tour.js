@@ -487,6 +487,7 @@ body.present .mkt-offer{display:none}
     if (offerEl || cur) return;
     if (lsGet()) return;
     if (isPresent()) return;
+    if (document.body.classList.contains('mkw-open')) return;   // Start-Assistent liegt vorn (0.12.0): er bietet die Tour danach an
     if (isVisible($('#mobileNote'))) return;   // Hinweis für kleine Bildschirme liegt vorn: nicht zusätzlich anbieten
     injectStyle();
     offerEl = document.createElement('div');
@@ -523,6 +524,7 @@ body.present .mkt-offer{display:none}
   window.MK_TOUR = {
     start(id) { return start(id || 'essentials'); },
     stop() { stop(); },
+    offer() { showOffer(); },
     tours,
     get active() { return cur ? { id: cur.id, step: cur.i, total: tours[cur.id].steps.length } : null; },
   };
