@@ -162,5 +162,77 @@ const byId = list => { const m = {}; list.forEach(r => { m[r.id] = r; }); return
   eq(GC.snapUnits(ay, 193, 3).j, 5, 'y: Linie 5/24 mit halbem Pixel');
 }
 
+// ---- v0.12.1: Löschen im Grid, Baum → Grid exakt, Zonenwechsel ohne 1-px-Versatz ----
+const norm = (tree, z) => GC.toLattice(tree, byId(rectList(tree, z)), { content: z.content, g: z.g }, z, { tol: 0 }).layout;
+const unitGrid = (tree, z) => { const ax = GC.axisOf(z, 'x'), ay = GC.axisOf(z, 'y'); return GC.boxesToGrid(GC.layoutBoxes(norm(tree, z), 0, ax.P * ax.s, 0, ay.P * ay.s), 'g'); };
+const area = list => list.reduce((s, r) => s + (r.w + lat.g) * (r.h + lat.g), 0);
+const overlaps = list => list.some((a, i) => list.some((b, j) => j > i && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h));
+{
+  // Baum → Grid in Rastereinheiten: jede Kachel bleibt auf ihren Pixeln
+  const tree = std(), grid = unitGrid(tree, lat);
+  eq(grid.type, 'grid', 'Baum → Grid: Grid entsteht');
+  eq(byId(rectList(grid, lat)), byId(rectList(tree, lat)), 'Baum → Grid: alle Kacheln auf denselben Pixeln');
+  eq(grid.cols.concat(grid.rows).every(Number.isInteger), true, 'Baum → Grid: Spuren in ganzen Rastereinheiten');
+  const full = area(rectList(tree, lat));
+
+  // KPI aus der Mitte löschen: die übrigen drei teilen sich die Zeile gleich (wie im Baum), der Rest bleibt stehen
+  const i1 = grid.children.findIndex(c => c.node.id === 'k1');
+  const r1 = GC.removeCell(grid, i1);
+  eq(r1.how, 'row', 'Grid löschen: Kette waagerecht');
+  const after = byId(rectList(r1.layout, lat)), before = byId(rectList(grid, lat));
+  eq(Object.keys(after).sort(), ['detail', 'k0', 'k2', 'k3', 'main'], 'Grid löschen: Kachel weg, alle anderen da');
+  eq(['k0', 'k2', 'k3'].map(id => after[id].w), [510, 510, 510], 'Grid löschen: drei gleiche KPIs (4 Spalten)');
+  eq([after.main, after.detail], [before.main, before.detail], 'Grid löschen: andere Zeile unverändert');
+  eq(GC.checkLattice(Object.values(after), lat).findings, [], 'Grid löschen: auf dem Raster, bündig');
+  eq([area(Object.values(after)), overlaps(Object.values(after))], [full, false], 'Grid löschen: lückenlos, ohne Überlappung');
+
+  // Hauptkachel löschen: Detail übernimmt die ganze Zeile; zweimal löschen bis eine Kachel bleibt
+  const r2 = GC.removeCell(grid, grid.children.findIndex(c => c.node.id === 'main'));
+  const m0 = before.main, d0 = before.detail;
+  eq(byId(rectList(r2.layout, lat)).detail, { id: 'detail', x: m0.x, y: m0.y, w: d0.x + d0.w - m0.x, h: m0.h }, 'Grid löschen: Nachbar füllt die Zeile');
+  let g = grid; ['k0', 'k1', 'k2', 'main'].forEach(id => { g = GC.removeCell(g, g.children.findIndex(c => c.node.id === id)).layout; });
+  eq(g.type === 'grid' ? g.children.length : 1, 2, 'Grid löschen: bis zu zwei Kacheln');
+  eq(byId(rectList(g, lat)).k3, { id: 'k3', x: before.k0.x, y: before.k0.y, w: before.k3.x + before.k3.w - before.k0.x, h: before.k0.h }, 'Grid löschen: letzte KPI über die ganze Breite');
+  const one = GC.removeCell(g, g.children.findIndex(c => c.node.id === 'k3')).layout;
+  eq([one.type, one.id], ['leaf', 'detail'], 'Grid löschen: eine Zelle bleibt, Grid wird zur Kachel');
+
+  // Seite statt Kette: links zwei gestapelte Kacheln, rechts eine hohe; die hohe löschen → beide wachsen nach rechts
+  const side = { id: 'g2', type: 'grid', cols: [1, 1], rows: [1, 1], children: [{ r: 0, c: 0, rs: 1, cs: 1, node: L('a') }, { r: 1, c: 0, rs: 1, cs: 1, node: L('b') }, { r: 0, c: 1, rs: 2, cs: 1, node: L('c') }] };
+  const rs = GC.removeCell(side, 2);
+  eq([rs.how, rs.layout.cols.length, rs.layout.children.map(c => c.cs)], ['left', 1, [1, 1]], 'Grid löschen: Nachbarn einer Seite wachsen hinüber');
+  // Windrad: keine Kette, keine passende Seite → null (die Oberfläche leert dann nur)
+  const pin = { id: 'p', type: 'grid', cols: [1, 1, 1], rows: [1, 1, 1], children: [
+    { r: 0, c: 0, rs: 1, cs: 2, node: L('n') }, { r: 0, c: 2, rs: 2, cs: 1, node: L('e') }, { r: 2, c: 1, rs: 1, cs: 2, node: L('s') },
+    { r: 1, c: 0, rs: 2, cs: 1, node: L('w') }, { r: 1, c: 1, rs: 1, cs: 1, node: L('m') }] };
+  eq(GC.removeCell(pin, 4), null, 'Grid löschen: Windrad-Mitte lässt sich nicht lückenlos füllen');
+  eq(GC.removeCell(pin, 0).how, 'bottom', 'Grid löschen: Windrad-Arm wird von den Zellen darunter gefüllt');
+}
+{
+  // Zonenwechsel: Handy-Vorlage 7 : 7 : 12 : 11 mit zwei KPI-Zeilen. Ohne Kopfband runden die freien Linien neu (eine Zeile 1 px
+  // höher); toLattice mit even und tol 0 macht sie wieder gleich, ohne eine Linie einzurasten.
+  const phone = () => split('col', [[7, split('row', [[1, L('a')], [1, L('b')]])], [7, split('row', [[1, L('c')], [1, L('d')]])], [12, L('m')], [11, L('n')]]);
+  const ph = { header: { on: false, h: 56 }, nav: { on: false }, footer: { on: true, h: 24 }, filter: { on: true, side: 'right', w: 200 } };
+  const z = PG.zones({ w: 1080, h: 1920 }, Object.assign({}, ph, { header: { on: true, h: 56 } }), { margin: 18 * 3, gutter: 12 * 3 });
+  const z2 = PG.zones({ w: 1080, h: 1920 }, ph, { margin: 18 * 3, gutter: 12 * 3 });
+  const t0 = norm(phone(), z), raw = byId(rectList(t0, z2));
+  eq(raw.a.h !== raw.c.h, true, 'Zonenwechsel: ohne Nachziehen ungleich (Ausgangslage)');
+  const fixed = GC.toLattice(t0, raw, { content: z2.content, g: z2.g }, z2, { tol: 0, even: true }).layout, fr = byId(rectList(fixed, z2));
+  eq(fr.a.h, fr.c.h, 'Zonenwechsel: beide KPI-Zeilen gleich hoch');
+  eq(Math.max(...['a', 'c', 'm', 'n'].map(id => Math.abs(fr[id].y - raw[id].y))) <= 1, true, 'Zonenwechsel: höchstens 1 px bewegt');
+  eq(GC.toLattice(t0, raw, { content: z2.content, g: z2.g }, z2, { tol: 0 }).layout, GC.toLattice(t0, raw, { content: z2.content, g: z2.g }, z2, { tol: 0 }).layout, 'tol 0 ohne even: wie bisher');
+}
+
+{
+  // Raster je Kachel: eine freie Kachel (opts.free) rastet nicht ein, die anderen schon
+  const tree = std(), cur = byId(rectList(tree, lat));
+  const off = JSON.parse(JSON.stringify(cur)); off.k1.w -= 2; off.k2.x -= 2; off.k2.w += 2;   // Linie k1|k2 2 px neben dem Raster
+  const old = { content: lat.content, g: lat.g };
+  const snapped = byId(rectList(GC.toLattice(tree, off, old, lat, { tol: GC.TOL }).layout, lat));
+  eq(snapped.k2.x, cur.k2.x, 'Raster je Kachel: ohne free rastet die Linie ein');
+  const kept = byId(rectList(GC.toLattice(tree, off, old, lat, { tol: GC.TOL, free: ['k1'] }).layout, lat));
+  eq([kept.k2.x, kept.k1.w], [off.k2.x, off.k1.w], 'Raster je Kachel: Linie an der freien Kachel bleibt stehen');
+  eq(kept.main, cur.main, 'Raster je Kachel: übrige Kacheln unverändert');
+}
+
 console.log((failures ? 'FEHLER ' : 'OK ') + passed + ' bestanden, ' + failures + ' fehlgeschlagen');
 process.exit(failures ? 1 : 0);

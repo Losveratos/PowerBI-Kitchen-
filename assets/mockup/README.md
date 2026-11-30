@@ -3,6 +3,44 @@
 Positionierung (aus dem Review): kein Report-Generator, sondern ein **Anforderungswerkzeug mit deterministischem
 Ausgang**. Der Workshop legt Struktur, Felder und Entscheidungen fest; der Bau ist eine Ableitung.
 
+## Neu in v0.12.1 (30.11.2026, lokal auf `claude/mockup-raster-flex`)
+
+Das Pixelraster ist nachgiebiger. Pixelgenauigkeit bleibt das Ziel, Bedienen geht vor. Spec-Format und
+`pixelgrid.js` sind unverändert.
+
+- **Löschen geht immer**, in Teilungsbaum, Grid, Vorlagen und Handy, mit und ohne Raster. Bis 0.11.0 leerte ✕ in
+  einem Grid nur die Kachel; ein Grid entsteht aber schon beim ersten „Verbinden“. Jetzt füllen die Nachbarn den Platz
+  (`gridcheck.removeCell`): Kacheln gleicher Höhe in derselben Reihe teilen sich die Reihe im alten Verhältnis (aus
+  vier gleichen KPIs werden drei gleiche, wie im Baum), sonst wachsen die Nachbarn einer Seite hinüber. Alle anderen
+  Linien bleiben stehen, ein Rückgängig-Schritt. Lässt sich der Platz nicht lückenlos füllen (Windrad), wird die
+  Kachel geleert und der Hinweis sagt das; die letzte Kachel einer Seite bleibt. Die Meldung nennt, was wirklich
+  passiert ist (bisher „entfernt“, auch wenn nichts entfernt wurde).
+- **Zonen frei schalten:** Kopfband, Filter (auch Seite oben, links, Burger), Navigation, Fußleiste, Chip-Zeile und
+  Canvas-Wechsel halten das Raster. Die Kacheln nutzen den Platz im alten Verhältnis, gleich große bleiben auf das
+  Pixel gleich (vorher Handy 314 | 313 px nach „Kopfband aus“), und Aus und wieder An landet auf denselben Pixeln.
+  Nachgezogen wird immer vom letzten selbst bearbeiteten Stand (`settleZones`, `toLattice` mit `even`), ohne Drift.
+- **Verbinden im Raster exakt:** Der Baum wird in Rastereinheiten ins Grid übertragen (`layoutBoxes`, `boxesToGrid`),
+  keine Kachel bewegt sich. Bricht man die Rückfrage ab, bleibt die Seite unverändert (vorher blieb sie still als Grid).
+- **„+“ am Seitenrand:** Die neue Kachel bekommt einen gleichen Anteil, die übrigen behalten ihr Verhältnis. Bisher
+  wurden alle Spuren gleich gesetzt (im Grid zerfiel die Aufteilung) und quer zur Hauptrichtung wurde die neue Kachel
+  eine halbe Seite. Im Grid ist es eine Kachel über die ganze Kante statt einer je Spur.
+- **Teilen, Löschen, Hinzufügen, Vorlagen, neue Seiten** rasten im Rastermodus danach Linien bis 3 px neben dem Raster
+  ein (`settlePage`), gleich große Nachbarn bleiben gleich. Shift zieht weiter frei.
+- **Rand im Raster einstellbar** (Design › Abstände, bisher gesperrt): Basisrand bei 1280 px, Vorgabe 18
+  (`S.pixel.margin`, gab es schon im Zustand), das Raster rechnet neu. Canvas-Breite und -Höhe werden auf ganze Pixel
+  gerundet.
+- **Chip-Zeile ein- und ausblenden** (Zonen › Gespeicherte Filter, Schalter „Chip-Zeile anzeigen“, Vorgabe an):
+  Die gespeicherten Filter bleiben erhalten (Präsentation, App-Shell), nur die Zeile fällt weg
+  (`S.chrome.chips.on === false`; die Spec hat dann wie ohne Filter keine Zone `chips`).
+- **Raster je Seite und je Kachel:** Seite › Raster „Pixelraster auf dieser Seite“ (`page.pixelFree`) und im
+  Kachel-Panel „Am Pixelraster ausrichten“ (`leaf.pixelFree`), Vorgabe an. Aus heißt: Kanten rasten nicht ein (Ziehen
+  wie mit Shift), werden nicht geprüft und bei Teilen oder Löschen nicht eingerastet; Zonen, Ränder und exakte
+  Zwischenräume bleiben, andere Seiten und Kacheln bleiben im Raster, nichts wird umgestellt. Wieder an rastet nahe
+  Kanten ein; „Pixelgenau machen“ auf einer freien Seite schaltet sie wieder ein. Im Einfach-Modus ausgeblendet
+  (Klasse `px-adv`). Spec und Export unverändert.
+- Tests: gridcheck 88 (vorher 65): Löschen im Grid, Baum → Grid ohne Pixelversatz, Windrad, Zonenwechsel Handy,
+  freie Kachel.
+
 ## Neu in v0.12.0 (30.11.2026, lokal auf `claude/mockup-setup-wizard`)
 
 Der Einstieg wird leichter: ein Start-Assistent fragt die Grundentscheidungen ab und baut daraus das Grundgerüst.

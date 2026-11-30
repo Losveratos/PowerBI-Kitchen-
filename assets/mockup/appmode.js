@@ -143,7 +143,7 @@
   .tg-scheme .sw i{flex:1}
   body.present .simple-sw{display:none}
   @media (max-width:1640px){.topbar input.name{flex:0 1 130px;width:130px;min-width:100px}.topbar{gap:6px}.topbar .btn{padding-left:9px;padding-right:9px}#btnTour .mkt-lbl{display:none}}
-  body.simple #btnImportTmdl,body.simple #dsTypo,body.simple #dsA11y,body.simple #secNav,body.simple #btnDiff,body.simple #btnGridCheck,body.simple #btnGridCheck2,body.simple #btnSplitRoot,body.simple .tab[data-tab="report"],
+  body.simple .px-adv,body.simple #btnImportTmdl,body.simple #dsTypo,body.simple #dsA11y,body.simple #secNav,body.simple #btnDiff,body.simple #btnGridCheck,body.simple #btnGridCheck2,body.simple #btnSplitRoot,body.simple .tab[data-tab="report"],
   body.simple #dsFormat .field:has(#spPixel),body.simple #dsFormat .field:has(#spMargin),body.simple #dsFormat .grid3:has(#spMargin),body.simple #dsFormat .field:has(#defScenario),body.simple #uiScaleInfo,
   body.simple #secHeader .field:has(#hdNav),body.simple #secHeader .toggle:has(#hdNavAuto),body.simple #secHeader .grid2:has(#hdH),
   body.simple #secFilter .field:has(#ftHeadShow),body.simple #secFilter .field:has(#ftText),body.simple #secFilter .grid2:has(#ftHeadShow),body.simple #ftCollapsibleRow,
@@ -285,6 +285,7 @@
   // ------------------------------------------------------------------ Gespeicherte Filter (Reiter Zonen)
   const sec = el(`<details class="sub" id="secViews" open><summary><span data-i18n="views.sec"></span><span class="cnt" id="vwCnt" hidden></span></summary>
     <p class="hint" style="margin:0 0 6px" data-i18n="views.hint"></p>
+    <label class="toggle" id="vwShowRow" hidden><input type="checkbox" id="vwShow"> <span data-i18n="views.show"></span></label>
     <div id="vwList"></div>
     <button type="button" class="btn sm" id="vwAdd" data-i18n="views.add"></button>
     <div id="vwWarn"></div>
@@ -297,6 +298,7 @@
       list.innerHTML = s.views.map((v, i) => `<div class="vw-row"><input class="ctl" data-vwname="${i}" value="${esc(v.name)}" placeholder="${esc(t('views.name'))}"><input class="ctl" data-vwf="${i}" value="${esc(v.filters)}" placeholder="${esc(t('views.filters'))}"><button type="button" data-vwrm="${i}" title="${esc(t('views.remove'))}" aria-label="${esc(t('views.remove'))}">×</button></div>`).join('') || `<p class="hint" style="margin:0 0 6px">${esc(t('views.none'))}</p>`;
     }
     const cnt = $('#vwCnt'); cnt.hidden = !s.views.length; cnt.textContent = s.views.length;
+    $('#vwShowRow').hidden = !s.views.length; $('#vwShow').checked = !(s.chrome.chips && s.chrome.chips.on === false);
     const w = []; const burger = MK.burgerOn();
     if (s.target === 'pbi') { if (s.views.length) w.push(`<p class="bm-warn">⚠ ${esc(t('views.bmWarn'))}</p>`); if (burger) w.push(`<p class="bm-warn">⚠ ${esc(t('views.bmWarnBurger'))}</p>`); }
     else if (s.target === 'app' && (s.views.length || burger)) w.push(`<p class="bm-warn info">${esc(t('views.appNote'))}</p>`);
@@ -308,7 +310,10 @@
     if (b && s.views[+b.dataset.vwf]) s.views[+b.dataset.vwf].filters = b.value;
     if (a || b) { MK.persist(); MK.render({ inspector: false }); }
   });
-  sec.addEventListener('change', e => { if (e.target.closest('[data-vwname],[data-vwf]')) MK.commit({ keep: true }); });
+  sec.addEventListener('change', e => {
+    if (e.target.id === 'vwShow') { const s = S(); s.chrome.chips = Object.assign({}, s.chrome.chips, { on: e.target.checked }); MK.commit(); MK.toast(t(e.target.checked ? 'views.shown' : 'views.hidden')); return; }
+    if (e.target.closest('[data-vwname],[data-vwf]')) MK.commit({ keep: true });
+  });
   sec.addEventListener('click', e => {
     const s = S(); const rm = e.target.closest('[data-vwrm]');
     if (rm) { s.views.splice(+rm.dataset.vwrm, 1); MK.commit(); renderViews(true); return; }

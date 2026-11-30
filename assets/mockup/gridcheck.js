@@ -245,6 +245,8 @@
    */
   function toLattice(layout, rects, old, lat, opts) {
     var o = opts || {}, tol = o.tol != null ? o.tol : Math.max(3, Math.round(lat.g / 2));
+    // even: gleich breite Nachbarn angleichen, auch bei tol 0 (v0.12.1: nach Zonen- oder Canvas-Wechsel, ohne Linien einzurasten)
+    var even = tol > 0 || !!o.even;
     var AX = { x: axisOf(lat, 'x'), y: axisOf(lat, 'y') };
     var tree = JSON.parse(JSON.stringify(layout));
     var dim = { x: 'w', y: 'h' };
@@ -258,13 +260,21 @@
       var r = rects[l.id];
       edge[l.id] = { x0: raw('x', r.x), x1: raw('x', r.x + r.w + old.g), y0: raw('y', r.y), y1: raw('y', r.y + r.h + old.g) };
     });
+    // opts.free: ids von Kacheln, die nicht am Raster ausgerichtet werden (v0.12.1). Ihre Kanten rasten nicht ein und ziehen
+    // keine anderen Kanten an, sie bleiben auf ihrem Pixel.
+    var freeSet = {}; (o.free || []).forEach(function (id) { freeSet[id] = true; });
     var groups = { x: [], y: [] };
     ['x', 'y'].forEach(function (axis) {
-      var vals = []; leafList.forEach(function (l) { vals.push(edge[l.id][axis + '0'], edge[l.id][axis + '1']); });
-      vals.sort(function (a, b) { return a - b; });
+      // freie Kanten zuerst: je Wert eine eigene Gruppe; eine Linie, die eine freie Kachel berührt, ist frei (auch für den Nachbarn)
+      var fixed = [], same = function (a, b) { return Math.abs(a - b) <= 1e-9; };
+      leafList.forEach(function (l) { [edge[l.id][axis + '0'], edge[l.id][axis + '1']].forEach(function (v) {
+        if (!freeSet[l.id]) { fixed.push(v); return; }
+        if (!groups[axis].some(function (g) { return same(g.min, v); })) groups[axis].push({ min: v, max: v, vals: [v], free: true });
+      }); });
+      fixed = fixed.filter(function (v) { return !groups[axis].some(function (g) { return same(g.min, v); }); }).sort(function (a, b) { return a - b; });
       var cur = null;
-      vals.forEach(function (v) { if (cur && v - cur.max <= tol) { cur.max = v; cur.vals.push(v); } else { cur = { min: v, max: v, vals: [v] }; groups[axis].push(cur); } });
-      groups[axis].forEach(function (g) { var m = sum(g.vals) / g.vals.length; g.snap = snapUnits(AX[axis], Math.min(AX[axis].P, Math.max(0, m)), tol); });
+      fixed.forEach(function (v) { if (cur && v - cur.max <= tol) { cur.max = v; cur.vals.push(v); } else { cur = { min: v, max: v, vals: [v] }; groups[axis].push(cur); } });
+      groups[axis].forEach(function (g) { var m = sum(g.vals) / g.vals.length; g.snap = snapUnits(AX[axis], Math.min(AX[axis].P, Math.max(0, m)), g.free ? 0 : tol); });
     });
     function unitsOf(axis, v) { var gs = groups[axis]; for (var i = 0; i < gs.length; i++) if (v >= gs[i].min - 1e-9 && v <= gs[i].max + 1e-9) return gs[i].snap.u; return snapUnits(AX[axis], v, 0).u; }
     function ext(node) {
@@ -320,7 +330,7 @@
         });
         fill(BX, node.cols); fill(BY, node.rows);
         var dw = function (R) { var w = []; for (var i = 0; i < R.length - 1; i++) w.push(R[i + 1] - R[i]); return w; };
-        if (tol > 0) { evenRuns(BX, dw(RX), AX.x); evenRuns(BY, dw(RY), AX.y); }
+        if (even) { evenRuns(BX, dw(RX), AX.x); evenRuns(BY, dw(RY), AX.y); }
         node.cols = weightsOf(BX, AX.x); node.rows = weightsOf(BY, AX.y);
         node.children.forEach(function (cl) { rebuild(cl.node, BX[Math.min(nc, cl.c)], BX[Math.min(nc, cl.c + cl.cs)], BY[Math.min(nr, cl.r)], BY[Math.min(nr, cl.r + cl.rs)]); });
         return;
@@ -328,7 +338,7 @@
       var row = node.dir === 'row', axis = row ? 'x' : 'y', B = [row ? X0 : Y0];
       for (var i = 1; i < node.children.length; i++) B.push(unitsOf(axis, ext(node.children[i].node)[axis + '0']));
       B.push(row ? X1 : Y1);
-      if (tol > 0) evenRuns(B, node.children.map(function (ch) { var e = ext(ch.node); return e[axis + '1'] - e[axis + '0']; }), AX[axis]);
+      if (even) evenRuns(B, node.children.map(function (ch) { var e = ext(ch.node); return e[axis + '1'] - e[axis + '0']; }), AX[axis]);
       var w = weightsOf(B, AX[axis]);
       node.children.forEach(function (ch, i2) { ch.size = w[i2]; if (row) rebuild(ch.node, B[i2], B[i2 + 1], Y0, Y1); else rebuild(ch.node, X0, X1, B[i2], B[i2 + 1]); });
     }
@@ -356,8 +366,94 @@
     return { u: cand.u, px: cand.px, kind: cand.kind, j: cand.j };
   }
 
+  // ---- Grid als Rechtecke, Löschen mit Auffüllen (v0.12.1) ------------------------------
+  // Ein Layout lässt sich als lückenlose Liste von Rechtecken im Gewichtsraum lesen (Grenzen = Teilsummen der Gewichte).
+  // Aus solchen Rechtecken entsteht wieder ein Grid: Spuren sind die Abstände aller vorkommenden Kanten, ungenutzte Grenzen
+  // fallen weg. Rechnet das Layout in Rastereinheiten (toLattice), sind alle Kanten ganze Zahlen und das Grid legt jede Kachel
+  // auf dieselben Pixel wie vorher.
+  function cumOf(arr) { var out = [0]; arr.forEach(function (v, i) { out.push(out[i] + v); }); return out; }
+  function epsOf(boxes) { var m = 1; boxes.forEach(function (b) { m = Math.max(m, Math.abs(b.x1), Math.abs(b.y1)); }); return m * 1e-9; }
+  /** Rechtecke {x0, x1, y0, y1, node} aller Kacheln eines Layouts über [x0; x1] × [y0; y1] (Blätter; Grids und Splits werden aufgelöst) */
+  function layoutBoxes(node, x0, x1, y0, y1, out) {
+    out = out || [];
+    if (!node) return out;
+    if (node.type === 'leaf' || !node.children) { out.push({ x0: x0, x1: x1, y0: y0, y1: y1, node: node }); return out; }
+    var part = function (w, a, b) { var S = sum(w) || 1, C = cumOf(w); return C.map(function (c) { return a + (b - a) * c / S; }); };
+    if (node.type === 'grid') {
+      var X = part(node.cols, x0, x1), Y = part(node.rows, y0, y1), nc = node.cols.length, nr = node.rows.length;
+      node.children.forEach(function (cl) { layoutBoxes(cl.node, X[Math.min(nc, cl.c)], X[Math.min(nc, cl.c + cl.cs)], Y[Math.min(nr, cl.r)], Y[Math.min(nr, cl.r + cl.rs)], out); });
+      return out;
+    }
+    var row = node.dir === 'row', B = part(node.children.map(function (c) { return c.size; }), row ? x0 : y0, row ? x1 : y1);
+    node.children.forEach(function (ch, i) { if (row) layoutBoxes(ch.node, B[i], B[i + 1], y0, y1, out); else layoutBoxes(ch.node, x0, x1, B[i], B[i + 1], out); });
+    return out;
+  }
+  /** Direkte Zellen eines Grids als Rechtecke (Knoten bleiben, wie sie sind) */
+  function gridBoxes(grid) {
+    var X = cumOf(grid.cols), Y = cumOf(grid.rows), nc = grid.cols.length, nr = grid.rows.length;
+    return grid.children.map(function (cl) { return { x0: X[Math.min(nc, cl.c)], x1: X[Math.min(nc, cl.c + cl.cs)], y0: Y[Math.min(nr, cl.r)], y1: Y[Math.min(nr, cl.r + cl.rs)], node: cl.node }; });
+  }
+  /** Lückenlose Rechtecke → Grid { id, type: 'grid', cols, rows, children }; ein einziges Rechteck → sein Knoten */
+  function boxesToGrid(boxes, id) {
+    if (boxes.length === 1) return boxes[0].node;
+    var e = epsOf(boxes);
+    var edges = function (key0, key1) { var v = []; boxes.forEach(function (b) { v.push(b[key0], b[key1]); }); v.sort(function (a, b) { return a - b; }); var out = []; v.forEach(function (x) { if (!out.length || x - out[out.length - 1] > e) out.push(x); }); return out; };
+    var xs = edges('x0', 'x1'), ys = edges('y0', 'y1');
+    var at = function (list, v) { for (var i = 0; i < list.length; i++) if (Math.abs(list[i] - v) <= e) return i; return -1; };
+    var diffs = function (list) { var d = []; for (var i = 0; i < list.length - 1; i++) d.push(list[i + 1] - list[i]); return d; };
+    var children = boxes.map(function (b) { var c = at(xs, b.x0), r = at(ys, b.y0); return { r: r, c: c, rs: at(ys, b.y1) - r, cs: at(xs, b.x1) - c, node: b.node }; });
+    return { id: id, type: 'grid', cols: diffs(xs), rows: diffs(ys), children: children };
+  }
+  /**
+   * Zelle idx eines Grids entfernen, die Nachbarn füllen den Platz (ein Grid mit Löchern gibt es nicht).
+   * 1. Kette: Zellen mit genau derselben Höhe (bzw. Breite), die lückenlos an die Zelle anschließen, teilen sich die ganze Kette
+   *    im alten Verhältnis (aus 4 gleichen KPIs werden 3 gleiche, wie im Teilungsbaum). Waagerecht zuerst.
+   * 2. Seite: Zellen, die an einer Seite bündig anliegen und diese Seite genau abdecken, wachsen hinüber.
+   * Andere Zellen und Linien bleiben stehen. Ganzzahlige Gewichte (Rastereinheiten) bleiben ganzzahlig.
+   * Liefert { layout, how: 'row' | 'col' | 'left' | 'right' | 'top' | 'bottom' } oder null (Zelle lässt sich nicht lückenlos füllen).
+   */
+  function removeCell(grid, idx, id) {
+    var boxes = gridBoxes(grid), D = boxes[idx]; if (!D || boxes.length < 2) return null;
+    var e = epsOf(boxes), eq = function (a, b) { return Math.abs(a - b) <= e; };
+    var ints = grid.cols.concat(grid.rows).every(function (v) { return Number.isInteger(v); });
+    var rest = boxes.filter(function (b) { return b !== D; });
+    function chain(horiz) {
+      var a0 = horiz ? 'x0' : 'y0', a1 = horiz ? 'x1' : 'y1', b0 = horiz ? 'y0' : 'x0', b1 = horiz ? 'y1' : 'x1';
+      var band = boxes.filter(function (b) { return eq(b[b0], D[b0]) && eq(b[b1], D[b1]); });
+      var run = [D], cur;
+      cur = D; for (;;) { var l = band.filter(function (b) { return run.indexOf(b) < 0 && eq(b[a1], cur[a0]); })[0]; if (!l) break; run.unshift(l); cur = l; }
+      cur = D; for (;;) { var r = band.filter(function (b) { return run.indexOf(b) < 0 && eq(b[a0], cur[a1]); })[0]; if (!r) break; run.push(r); cur = r; }
+      var keep = run.filter(function (b) { return b !== D; }); if (!keep.length) return false;
+      var start = run[0][a0], end = run[run.length - 1][a1], had = sum(keep.map(function (b) { return b[a1] - b[a0]; }));
+      var acc = 0, pos = start;
+      keep.forEach(function (b, i) {
+        acc += b[a1] - b[a0];
+        var to = i === keep.length - 1 ? end : start + (end - start) * acc / had;
+        if (ints) to = Math.round(to);
+        b[a0] = pos; b[a1] = to; pos = to;
+      });
+      return true;
+    }
+    function side(name) {
+      var horiz = name === 'left' || name === 'right', a0 = horiz ? 'x0' : 'y0', a1 = horiz ? 'x1' : 'y1', b0 = horiz ? 'y0' : 'x0', b1 = horiz ? 'y1' : 'x1';
+      var before = name === 'left' || name === 'top';
+      var grp = rest.filter(function (b) { return (before ? eq(b[a1], D[a0]) : eq(b[a0], D[a1])) && b[b0] >= D[b0] - e && b[b1] <= D[b1] + e; });
+      if (!grp.length) return false;
+      grp.sort(function (p, q) { return p[b0] - q[b0]; });
+      var at = D[b0]; for (var i = 0; i < grp.length; i++) { if (!eq(grp[i][b0], at)) return false; at = grp[i][b1]; }
+      if (!eq(at, D[b1])) return false;
+      grp.forEach(function (b) { if (before) b[a1] = D[a1]; else b[a0] = D[a0]; });
+      return true;
+    }
+    var how = chain(true) ? 'row' : chain(false) ? 'col' : null;
+    if (!how) { var sides = ['left', 'right', 'top', 'bottom']; for (var s = 0; s < sides.length && !how; s++) if (side(sides[s])) how = sides[s]; }
+    if (!how) return null;
+    return { layout: boxesToGrid(rest, id || grid.id), how: how };
+  }
+
   var api = { check: check, snap: snap, marginFix: marginFix, regressions: regressions, treeToGrid: treeToGrid, treeShape: treeShape, equalizeNearGroups: equalizeNearGroups, tracksNear: tracksNear, checkLattice: checkLattice, TOL: TOL,
-    axisOf: axisOf, unitPx: unitPx, snapUnits: snapUnits, toLattice: toLattice, dragTarget: dragTarget };
+    axisOf: axisOf, unitPx: unitPx, snapUnits: snapUnits, toLattice: toLattice, dragTarget: dragTarget,
+    layoutBoxes: layoutBoxes, gridBoxes: gridBoxes, boxesToGrid: boxesToGrid, removeCell: removeCell };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.MK_GRIDCHECK = api;
 })(typeof window !== 'undefined' ? window : globalThis);
