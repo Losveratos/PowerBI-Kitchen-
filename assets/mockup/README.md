@@ -10,7 +10,7 @@ weil alles hinter einem Schalter liegt, der standardmäßig aus ist.
 
 - **Schalter „IBCS-inspired Templates“** im Dialog „Vorlagen“ (`templates-visuals.js`, gemerkt unter
   `mockupkitchen.vtpl.v1`, Vorgabe aus). Aus: die gewohnten Seitenvorlagen. An: alle **47 Templates** der Visuals
-  (24 ChartKitchen 1.60, 23 P&L 1.10), gruppiert nach Zweck wie in den Galerien der Visuals, Filter ChartKitchen / P&L.
+  (24 ChartKitchen 1.61, 23 P&L 1.11), gruppiert nach Zweck wie in den Galerien der Visuals, Filter ChartKitchen / P&L.
   Jede Karte zeigt die echte Skizze des Templates (P&L-Tabellen mit ihrem Template, Brücken mit Ausrichtung,
   Bestand und Fluss usw.), Zweck, Pflichtrollen, Ziele (Power BI, Fabric App) und das passende Demo-Modell.
   IBCS nur als Bezug: „An IBCS angelehnt, ohne Zertifizierung“.
