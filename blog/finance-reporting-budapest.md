@@ -1,16 +1,16 @@
 # Eine GuV-Seite, sechs Sprossen
 
-> Post · Konferenzvortrag · Budapest BI Forum 2026 · Von Michael Tenner · Stand November 2026 (work in progress bis zum Vortrag)
+> Post · Konferenzvortrag · Budapest BI Forum 2026 · Von Michael Tenner · Stand November 2026 (nach dem Vortrag)
 > HTML-Fassung: https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html
 > Material: https://github.com/Losveratos/BI-Forum-Budapest-2026
 
-Am 17. November 2026 spreche ich in Budapest über Finance Reporting in Power BI: ein Modell, dieselbe GuV-Seite in sechs Varianten gebaut, und eine ehrliche Antwort auf die Frage, was jede davon kostet. Hier die inhaltliche Vorschau.
+Am 17. November 2026 habe ich in Budapest über Finance Reporting in Power BI gesprochen: ein Modell, dieselbe GuV-Seite in sechs Varianten gebaut, und eine ehrliche Antwort auf die Frage, was jede davon kostet. Hier der Inhalt zum Nachlesen. Folien: https://datenwgknowledgekitchen.com/talks/budapest-bi26/
 
 ## Worum es im Vortrag geht
 
 Titel: „Finance Reporting in Power BI: One Model, Three Visual Stacks Compared", 17. November 2026, Danubius Hotel Helia, auf Englisch. Programmseite: https://budapestbi.hu/bi26/sessions/finance-reporting-in-power-bi-one-model-three-visual-stacks-compared/
 
-Finance-Reporting stellt immer dieselben Fragen: Ist gegen Vorjahr, Plan und Forecast, Monat, YTD und Gesamtjahr, Lokal- gegen Konzernwährung. Ich zeige ein schlankes Modell, das all das beantwortet, und darauf dieselbe GuV-Seite in mehreren Bauweisen. Die drei Stacks aus dem Titel sind Core-Visuals mit SVG, Deneb und ein Custom Visual. Im Vortrag teile ich sie in sechs Sprossen auf. Das Deck wird bis zum Vortrag noch überarbeitet.
+Finance-Reporting stellt immer dieselben Fragen: Ist gegen Vorjahr, Plan und Forecast, Monat, YTD und Gesamtjahr, Lokal- gegen Konzernwährung. Ich zeige ein schlankes Modell, das all das beantwortet, und darauf dieselbe GuV-Seite in mehreren Bauweisen. Die drei Stacks aus dem Titel sind Core-Visuals mit SVG, Deneb und ein Custom Visual. Im Vortrag teile ich sie in sechs Sprossen auf.
 
 ## Was wir sehen wollen: Ist, und dann ein Vergleich
 
@@ -77,7 +77,7 @@ https://github.com/Losveratos/BI-Forum-Budapest-2026
 
 ## Ehrlich eingeordnet
 
-Die Demo-Daten sind synthetisch (fiktiver Konzern DWG Industries, aus einem Generator mit festem Startwert). ChartKitchen byDatenWG und P&L Statement byDatenWG sind mein eigenes Projekt; meine Bewertung der Sprosse 5 ist mit Abschlag zu lesen. Die Kostenzahlen sind eine Indikation, kein Angebot. Das Material ist ein Arbeitsstand bis zum Vortrag.
+Die Demo-Daten sind synthetisch (fiktiver Konzern DWG Industries, aus einem Generator mit festem Startwert). ChartKitchen byDatenWG und P&L Statement byDatenWG sind mein eigenes Projekt; meine Bewertung der Sprosse 5 ist mit Abschlag zu lesen. Die Kostenzahlen sind eine Indikation, kein Angebot. Das Material ist der Stand vom Vortrag.
 
 IBCS® ist eine eingetragene Marke des IBCS Institute. Die Inhalte sind nicht von IBCS produziert oder zertifiziert, die Darstellung ist von IBCS inspiriert.
 
