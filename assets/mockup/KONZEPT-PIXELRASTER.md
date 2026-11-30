@@ -1,4 +1,5 @@
-> Ergebnis eines Designpanels vom 25.09.2026: vier unabhängige Entwürfe (Löser, Workshop-Bedienung, Power-BI-Treue, minimale Änderung), drei Jurys (Pixelgenauigkeit, Bedienbarkeit, Umsetzungsrisiko), ein Angreifer mit Gegenbeispielen. Sieger: Linienraster im Pitch-Raum. Umgesetzt (20.10.2026): Stufe 1 als `pixelgrid.js` (gemeinsam mit der dwg cli), Schalter „Pixelraster“, `checkLattice()`; Stufe 0 und 2 offen, siehe README.
+> Ergebnis eines Designpanels vom 25.09.2026: vier unabhängige Entwürfe (Löser, Workshop-Bedienung, Power-BI-Treue, minimale Änderung), drei Jurys (Pixelgenauigkeit, Bedienbarkeit, Umsetzungsrisiko), ein Angreifer mit Gegenbeispielen. Sieger: Linienraster im Pitch-Raum. Umgesetzt (20.10.2026): Stufe 1 als `pixelgrid.js` (gemeinsam mit der dwg cli), Schalter „Pixelraster“, `checkLattice()`. Stufe 2 (29.11.2026, MockupKitchen 0.10.0): Einrasten beim Ziehen, „Pixelgenau machen“, Skill mit
+`--resnap`, Toleranz 0 und NONINT (damit auch der Skill-Teil von Stufe 0); offen sind Split-Dialog, Mindestgröße 48k, Raster 10/8, parentGroupName und aus Stufe 0 das Runden der Canvas-Eingabe und die Burger-Breite aus der Zone, siehe README.
 
 # Empfehlung: pixelgenaue Verteilung in MockupKitchen
 

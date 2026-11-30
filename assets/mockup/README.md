@@ -3,6 +3,40 @@
 Positionierung (aus dem Review): kein Report-Generator, sondern ein **Anforderungswerkzeug mit deterministischem
 Ausgang**. Der Workshop legt Struktur, Felder und Entscheidungen fest; der Bau ist eine Ableitung.
 
+## Neu in v0.10.0 (29.11.2026, Branch `claude/mockup-pixelgrid-stufe2`, lokal)
+
+Pixelraster Stufe 2 aus `KONZEPT-PIXELRASTER.md`: pixelgenau bearbeiten, nicht nur anzeigen.
+
+- **Einrasten beim Ziehen** (Rastermodus): Ein gezogener Zwischenraum rastet auf die Rasterlinien j/12 ein und
+  magnetisch auf Linien anderer Kacheln (Radius g/2). Mit Shift wird frei auf ganze Pixel gezogen. Kanten bleiben
+  bündig, jeder Zwischenraum bleibt genau g. Beim Ziehen zeigt die Seite die Spalten bzw. Zeilen und an der Kante
+  die Maße, z. B. „8 | 4 Spalten · 1038 | 510 px“; Taste G blendet das Raster dauerhaft ein. Gilt für Teilungsbäume
+  und Raster (grid), Querformat und Handy (canvas.base 400).
+- **„Pixelgenau machen“** (Design > Abstände unter „Pixelraster“ und im Dialog „Pixelgenau prüfen“; im Einfach-Modus
+  ausgeblendet): bringt die Seite in einem Rückgängig-Schritt aufs Raster. Die Gewichte entstehen aus den sichtbaren
+  Pixeln („Kachel plus Zwischenraum“), die alten Zahlen werden nie umgedeutet. Nahe Linien werden eine Linie, Linien
+  nahe am Raster rasten ein, gleich breite Nachbarn bleiben gleich breit (bei 5 Spalten ±1 px). Fangradius beim Umstieg
+  aus der freien Verteilung g/2 (deckt den Bedeutungswechsel der Gewichte ab), bei Seiten im Raster 3 px (nur
+  `OFF_LATTICE`), freie Linien wie 7/37 bleiben stehen. Ist das Raster aus, schaltet der Knopf es ein und stellt alle
+  Seiten um. Standardprojekt FHD: KPIs 27/423/819/1215 × 378, Hauptzeile 1038 + 510, höchstens 5 px Versatz.
+- **Raster einschalten** über die Auswahl „Pixelraster“ macht dasselbe für alle Seiten (bis 0.9 deuteten sich die
+  Gewichte um, bis zu 6 px Versatz). Verbinden über „+“ im Rastermodus baut die Spurgewichte ebenfalls aus Pixeln.
+- **Rasterstand** in der Fußleiste der Bühne („Raster 12 ✓“ oder Zahl der Abweichungen). Der Prüfdialog nutzt im
+  Rastermodus `checkLattice` (Kanten neben dem Raster, Bündigkeit); „Ausrichten“ und „Rand anpassen“ bleiben der
+  freien Verteilung vorbehalten.
+- **Rechenkern** in `gridcheck.js`: `toLattice()` (Seite aufs Raster), `dragTarget()` (Einrasten), `axisOf()`,
+  `snapUnits()`. Eine Achse rechnet in Einheiten von 1/s px mit s = 2n / ggT(2n, P), damit jede Linie j/24 ganzzahlig
+  ist; bei P mod 24 = 0 sind die Gewichte Pixel. `pixelgrid.js` ist unverändert.
+- **Skill `mockup-to-powerbi`:** `--resnap` rechnet Positionen aus `visuals[].cell` und `canvas.pixel`; mit
+  `canvas.pixel.exact` verlangt die Abnahme Toleranz 0, `near()` vergleicht Rohwerte, Befund `NONINT` für Kommazahlen
+  samt `pbir visuals position`-Aufruf. Spec-Format unverändert (specVersion 3).
+- **Tests:** `gridcheck-test` 65 (vorher 8), `pixelgrid-test` 49, `a11y-test` 30, `diff-test` 48, `fmtinfo-test` 37,
+  Skill `run_tests.py` 632 von 632 (vorher 613).
+- **Offen:** Split-Dialog mit „±1 px“-Badge, harte Mindestgröße 48k beim Teilen, gelbe Markierung frei gezogener
+  Splits mit Chip „ins Raster“, Raster 10 und 8 (Konzept Abschnitt 4 und 6). Ausschalten des Rasters deutet die
+  Gewichte zurück (wenige Pixel Versatz). Das Ziel Fabric App setzt das Raster beim Anlegen ohne Umstellung
+  (`appmode.js applyTarget`), bei Vorlagen ist das gewollt.
+
 ## Neu in v0.9.0 (25.11.2026, `feat/mockup-kitchen`, PR #78)
 
 - **Arbeitsbereich „Visual einrichten“** (`studio.js`, `MK_STUDIO.open(leafId)`): „Einrichten“ in der Kachel-Leiste
@@ -190,9 +224,8 @@ Skill `run_tests.py` 620 von 620. Nächster Schritt laut `KONZEPT-PIXELRASTER.md
   `NOT_FLUSH` (Außenkante knapp nicht am Inhaltsrand), `OUTSIDE_CONTENT`. Freie Linien wie 1/5 bleiben erlaubt.
 - **Tests:** `node assets/mockup/pixelgrid-test.js` (alle Tabellenwerte aus Abschnitt 3, Sweep 320 bis 4000 px),
   `node assets/mockup/gridcheck-test.js`. `a11y.js` exportiert für Node zusätzlich per `module.exports`.
-- **Offen (Stufe 2):** Einrasten beim Ziehen, Split-Dialog mit „±1 px“-Badge, Mindestgröße 48k, „Pixelgenau machen“
-  mit Gewichten aus den sichtbaren Pixeln (ohne das verschiebt das Einschalten Kacheln um bis zu 6 px), Skill-Seite
-  (Toleranz 0, NONINT, `--resnap`).
+- **Stufe 2** (Einrasten beim Ziehen, „Pixelgenau machen“, Skill-Seite mit Toleranz 0, NONINT, `--resnap`) ist seit
+  v0.10.0 drin, siehe oben. Offen bleiben Split-Dialog mit „±1 px“-Badge und Mindestgröße 48k.
 
 ## Neu in v0.6.2 (stabiler Stand)
 

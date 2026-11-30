@@ -271,6 +271,12 @@ details.sub{border:1px solid var(--line);border-radius:var(--r);padding:6px 10px
 .gutter.v::after{width:3px}
 .gutter.h::after{height:3px}
 .gutter:hover::after,.gutter.active::after{background:var(--sel)}
+/* Pixelraster Stufe 2: Spalten bzw. Zeilen j/n beim Ziehen (Taste G dauerhaft) und Maßanzeige an der gezogenen Kante */
+.pxgrid{position:absolute;inset:0;pointer-events:none;z-index:2}
+.pxgrid i{position:absolute;background:rgba(194,90,45,.07);box-shadow:inset 0 0 0 calc(1px / var(--zoom)) rgba(194,90,45,.38)}
+.pxhud{position:absolute;z-index:6;pointer-events:none;transform:translate(-50%,-50%);background:#0F1E2E;color:#fff;font-family:"Geist",system-ui,sans-serif;font-weight:600;font-size:calc(12px / var(--zoom));padding:calc(4px / var(--zoom)) calc(9px / var(--zoom));border-radius:calc(6px / var(--zoom));white-space:nowrap;font-variant-numeric:tabular-nums}
+.pxhud.line{background:#1E8F9E}
+.pxhud.free{background:#8A5A00}
 .gutter .gmerge{position:absolute;left:50%;top:50%;width:calc(22px / var(--zoom));height:calc(22px / var(--zoom));margin:calc(-11px / var(--zoom)) 0 0 calc(-11px / var(--zoom));border-radius:50%;border:1px solid var(--line-strong);background:var(--bg-card);color:var(--ink-soft);font-size:calc(15px / var(--zoom));line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .12s;z-index:4;padding:0}
 .gutter:hover .gmerge,.page:hover .gutter .gmerge{opacity:.55}
 .gutter .gmerge:hover{opacity:1;background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -1014,6 +1020,7 @@ dialog.narrow.lv-wide{width:min(96vw,1120px);max-width:min(96vw,1120px)}
       <div class="field"><label for="spPixel" data-i18n="hint.pixel">Pixelraster</label>
         <select class="ctl" id="spPixel" data-i18n-title="hint.pixelTip"><option value="off" data-i18n="hint.pixelOff">aus (freie Verteilung)</option><option value="12" data-i18n="hint.pixel12">12er-Raster (pixelgenau)</option></select>
         <p class="hint" id="spPixelInfo" hidden></p>
+        <button type="button" class="btn" id="spExact" style="margin-top:6px;width:100%" data-i18n="px.exact.btnOn" data-i18n-title="px.exact.tip">Pixelraster an und pixelgenau machen</button>
       </div>
       <div class="field"><label data-i18n="lbl.defScenario">Standard-Szenario neuer Charts</label>
         <select class="ctl" id="defScenario" data-i18n-title="tip.defScenario">
@@ -1184,7 +1191,7 @@ dialog.narrow.lv-wide{width:min(96vw,1120px);max-width:min(96vw,1120px)}
 <dialog id="dlgGrid" class="narrow" aria-labelledby="dlgGridH" aria-describedby="dlgGridP">
   <div class="dlg-head"><div><h2 id="dlgGridH" data-i18n="gc.h">Pixelgenau prüfen</h2><p id="dlgGridP"></p></div><span class="spacer"></span><button class="btn ghost" data-close data-i18n-title="btn.close" data-i18n-aria="btn.close">✕</button></div>
   <div class="dlg-body" id="dlgGridBody"></div>
-  <div class="dlg-foot"><button class="btn" id="gcMargin" data-i18n="gc.margin" data-i18n-title="gc.marginTip" title="Rand und Zwischenraum gelten für alle Seiten. Nach dem Anpassen werden alle Seiten neu geprüft." hidden>Rand anpassen</button><button class="btn primary" id="gcSnap" data-i18n="gc.snap">Ausrichten</button><button class="btn" data-close data-i18n="btn.close">Schließen</button></div>
+  <div class="dlg-foot"><button class="btn" id="gcMargin" data-i18n="gc.margin" data-i18n-title="gc.marginTip" title="Rand und Zwischenraum gelten für alle Seiten. Nach dem Anpassen werden alle Seiten neu geprüft." hidden>Rand anpassen</button><button class="btn primary" id="gcExact" data-i18n="px.exact.btn" data-i18n-title="px.exact.tip" hidden>Pixelgenau machen</button><button class="btn primary" id="gcSnap" data-i18n="gc.snap">Ausrichten</button><button class="btn" data-close data-i18n="btn.close">Schließen</button></div>
 </dialog>
 <dialog id="dlgDiff" aria-labelledby="dlgDiffH" aria-describedby="dlgDiffP">
   <div class="dlg-head"><div><h2 id="dlgDiffH" data-i18n="diffui.h">Was hat sich geändert?</h2><p id="dlgDiffP"></p></div><span class="spacer"></span><button class="btn" id="btnDiffCopy" data-i18n="diffui.copy">Als Markdown kopieren</button><button class="btn ghost" data-close data-i18n-title="btn.close" data-i18n-aria="btn.close">✕</button></div>
@@ -1235,23 +1242,23 @@ dialog.narrow.lv-wide{width:min(96vw,1120px);max-width:min(96vw,1120px)}
 <input type="file" id="fileDiff" accept=".json" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/mockup/i18n.js?v=20261125c"></script>
-<script src="assets/mockup/i18n-app.js?v=20261125c"></script>
-<script src="assets/mockup/sketches.js?v=20261125c"></script>
-<script src="assets/mockup/catalog.js?v=20261125c"></script>
-<script src="assets/mockup/a11y.js?v=20261125c"></script>
-<script src="assets/mockup/diff.js?v=20261125c"></script>
-<script src="assets/mockup/pixelgrid.js?v=20261125c"></script>
-<script src="assets/mockup/gridcheck.js?v=20261125c"></script>
-<script src="assets/mockup/fmtinfo.js?v=20261125c"></script>
-<script src="assets/mockup/app.js?v=20261125c"></script>
-<script src="assets/mockup/render-png.js?v=20261125c"></script>
-<script src="assets/mockup/export.js?v=20261125c"></script>
-<script src="assets/mockup/pbir-import.js?v=20261125c"></script>
-<script src="assets/mockup/live.js?v=20261125c"></script>
-<script src="assets/mockup/appmode.js?v=20261125c"></script>
-<script src="assets/mockup/stage.js?v=20261125c"></script>
-<script src="assets/mockup/studio.js?v=20261125c"></script>
-<script src="assets/mockup/tour.js?v=20261125c"></script>
+<script src="assets/mockup/i18n.js?v=20261129a"></script>
+<script src="assets/mockup/i18n-app.js?v=20261129a"></script>
+<script src="assets/mockup/sketches.js?v=20261129a"></script>
+<script src="assets/mockup/catalog.js?v=20261129a"></script>
+<script src="assets/mockup/a11y.js?v=20261129a"></script>
+<script src="assets/mockup/diff.js?v=20261129a"></script>
+<script src="assets/mockup/pixelgrid.js?v=20261129a"></script>
+<script src="assets/mockup/gridcheck.js?v=20261129a"></script>
+<script src="assets/mockup/fmtinfo.js?v=20261129a"></script>
+<script src="assets/mockup/app.js?v=20261129a"></script>
+<script src="assets/mockup/render-png.js?v=20261129a"></script>
+<script src="assets/mockup/export.js?v=20261129a"></script>
+<script src="assets/mockup/pbir-import.js?v=20261129a"></script>
+<script src="assets/mockup/live.js?v=20261129a"></script>
+<script src="assets/mockup/appmode.js?v=20261129a"></script>
+<script src="assets/mockup/stage.js?v=20261129a"></script>
+<script src="assets/mockup/studio.js?v=20261129a"></script>
+<script src="assets/mockup/tour.js?v=20261129a"></script>
 </body>
 </html>

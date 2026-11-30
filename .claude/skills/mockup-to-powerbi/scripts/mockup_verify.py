@@ -17,6 +17,12 @@ das Rechteck innerhalb der Toleranz (Default +/-1 px), sind die Buckets mit den
 erwarteten Feldern belegt. Dazu Lesezeichen, Drill-through-Felder und der
 Spec-Hash als Report-Annotation.
 
+Pixelraster (`acceptance.pixel.exact`, aus `canvas.pixel.exact` der Spec): Toleranz 0,
+verglichen werden die Rohwerte (27,6 ist nicht 27). Befund NONINT: eine Position
+ist keine ganze Zahl (Desktop speichert nach dem Anfassen oft Kommazahlen); im
+Pixelraster ist das eine Abweichung, sonst ein Hinweis. Die Zeile nennt den
+`pbir visuals position`-Aufruf, der das Visual zurueck auf das Sollbild setzt.
+
 Was im Bericht steht, aber nicht im Sollbild: wird **nur gemeldet**, nie
 geloescht ("nur im Bericht"). Exit-Code 0 = abgenommen, 1 = Abweichungen,
 2 = Aufruf- oder CLI-Fehler.
@@ -88,9 +94,31 @@ def visual_facts(report, page, name, cwd):
 
 
 def near(a, b, tol):
+    """Rohwerte vergleichen. Frueher castete int(): 27.6 bestand dann gegen 27
+    sogar bei Toleranz 0."""
     if a is None or b is None:
         return False
-    return abs(int(a) - int(b)) <= tol
+    try:
+        return abs(float(a) - float(b)) <= tol
+    except (TypeError, ValueError):
+        return False
+
+
+def nonint(value) -> bool:
+    """NONINT: Position ist eine Kommazahl (27.6), keine ganze Zahl."""
+    if isinstance(value, bool) or value is None:
+        return False
+    if isinstance(value, int):
+        return False
+    try:
+        return not float(value).is_integer()
+    except (TypeError, ValueError):
+        return False
+
+
+def fix_command(report, page, name, want) -> str:
+    return ('pbir visuals position "%s/%s.Page/%s.Visual" --x %s --y %s --width %s --height %s'
+            % (report, page, name, want.get("x"), want.get("y"), want.get("w"), want.get("h")))
 
 
 def type_ok(expected, actual):
@@ -104,8 +132,10 @@ def type_ok(expected, actual):
 # Pruefen
 # --------------------------------------------------------------------------- #
 def check(report, acceptance, cwd, tol):
+    exact = bool((acceptance.get("pixel") or {}).get("exact"))
     result = {"report": report, "specHash": acceptance.get("specHash"),
-              "tolerance": tol, "pages": [], "bookmarks": [], "drillthrough": [],
+              "tolerance": tol, "pixelExact": exact,
+              "pages": [], "bookmarks": [], "drillthrough": [],
               "annotation": None, "counts": {OK: 0, WARN: 0, BAD: 0}}
 
     top, err = run_json(["ls", report, "--json"], cwd)
@@ -158,23 +188,37 @@ def check(report, acceptance, cwd, tol):
                 row["detail"] = "pbir cat: %s" % cat_err
                 tally(BAD)
                 continue
-            problems = []
+            problems, notes, codes = [], [], []
             want = exp.get("rect") or {}
+            frac = [k for k in ("x", "y", "w", "h") if nonint(rect[k])]
             if not all(near(rect[k], want.get(k), tol) for k in ("x", "y", "w", "h")):
+                codes.append("RECT")
                 problems.append("Rechteck %s/%s/%s/%s statt %s/%s/%s/%s"
                                 % (rect["x"], rect["y"], rect["w"], rect["h"],
                                    want.get("x"), want.get("y"),
                                    want.get("w"), want.get("h")))
+            if frac:
+                codes.append("NONINT")
+                text = ("NONINT: %s nicht ganzzahlig (%s)"
+                        % (", ".join(frac), ", ".join("%s=%s" % (k, rect[k]) for k in frac)))
+                (problems if exact else notes).append(text)
+            if ("RECT" in codes or "NONINT" in codes) and all(
+                    isinstance(want.get(k), int) for k in ("x", "y", "w", "h")):
+                row["fix"] = fix_command(report, pname, name, want)
             if not type_ok(exp.get("type"), vtype):
+                codes.append("TYPE")
                 problems.append("Typ `%s` statt `%s`" % (vtype, exp.get("type")))
             for bucket, refs in (exp.get("fields") or {}).items():
                 have = buckets.get(bucket) or []
                 if sorted(have) != sorted(refs):
+                    codes.append("BUCKET")
                     problems.append("Bucket %s: %s statt %s"
                                     % (bucket, ", ".join(have) or "leer", ", ".join(refs)))
             if problems:
                 row["status"] = BAD
-                row["detail"] = "; ".join(problems)
+            row["detail"] = "; ".join(problems + ["Hinweis " + n for n in notes])
+            if codes:
+                row["codes"] = codes
             tally(row["status"])
 
         for name in present:
@@ -239,8 +283,9 @@ def check(report, acceptance, cwd, tol):
 # --------------------------------------------------------------------------- #
 def render(result, quiet=False) -> str:
     L = ["# Abnahme · %s" % result["report"], "",
-         "Sollbild: Spec-Hash `%s` · Toleranz ±%d px"
-         % (result.get("specHash") or "–", result["tolerance"]), ""]
+         "Sollbild: Spec-Hash `%s` · Toleranz ±%d px%s"
+         % (result.get("specHash") or "–", result["tolerance"],
+            " (Pixelraster exakt)" if result.get("pixelExact") else ""), ""]
     for page in result["pages"]:
         bad = [r for r in page["rows"] if r["status"] == BAD]
         warn = [r for r in page["rows"] if r["status"] == WARN]
@@ -255,6 +300,10 @@ def render(result, quiet=False) -> str:
                          % (r["visual"], r.get("role") or "–", r["status"],
                             r.get("detail") or ""))
             L.append("")
+            fixes = [r["fix"] for r in rows if r.get("fix")]
+            if fixes:
+                L += ["Zurück auf das Sollbild (danach `pbir validate --fields`):", "", "```"]
+                L += fixes + ["```", ""]
         if page["extra"]:
             L += ["Nur im Bericht, nicht im Mockup (wird **nicht** geloescht):", ""]
             L += ["- `%s` (%s)" % (e["visual"], e["type"]) for e in page["extra"]]
@@ -284,7 +333,8 @@ def main() -> int:
     p.add_argument("--cwd", default=None,
                    help="Arbeitsverzeichnis, in dem der Report liegt")
     p.add_argument("--tolerance", type=int, default=None,
-                   help="erlaubte Abweichung je Kante in px (Default: aus acceptance.json)")
+                   help="erlaubte Abweichung je Kante in px (Default: aus acceptance.json; "
+                        "Pixelraster exakt: 0)")
     p.add_argument("--json", dest="as_json", action="store_true",
                    help="Ergebnis als JSON statt als Tabelle")
     p.add_argument("--quiet", action="store_true",
@@ -307,7 +357,14 @@ def main() -> int:
         print("acceptance.json ist kein gueltiges JSON: %s" % e, file=sys.stderr)
         return 2
 
-    tol = opt.tolerance if opt.tolerance is not None else int(acceptance.get("tolerance", 1))
+    exact = bool((acceptance.get("pixel") or {}).get("exact"))
+    if opt.tolerance is not None:
+        tol = opt.tolerance
+        if exact and tol:
+            print("Hinweis: das Sollbild ist pixelgenau (canvas.pixel.exact), die Abnahme "
+                  "verlangt Toleranz 0; --tolerance %d weicht davon ab." % tol, file=sys.stderr)
+    else:
+        tol = 0 if exact else int(acceptance.get("tolerance", 1))
     result = check(opt.report, acceptance, opt.cwd, tol)
     if opt.as_json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
