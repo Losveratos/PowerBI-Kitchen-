@@ -574,7 +574,7 @@ window.MK_VERSION = '0.12.1';
     // Achsen halten (Tester-Feedback 01.10.2026): im verschachtelten Baum verschiebt Verbinden die Nachbarlinien, und über Gruppen
     // hinweg ging es gar nicht. Deshalb die Seite erst pixelgenau ins Raster überführen und dort die beiden Zellen am „+" verbinden.
     const pg = page();
-    // Rastermodus (v0.11.1): Baum exakt in Rastereinheiten ins Grid (gridcheck.layoutBoxes/boxesToGrid), jede Kachel bleibt auf ihren
+    // Rastermodus (v0.12.1): Baum exakt in Rastereinheiten ins Grid (gridcheck.layoutBoxes/boxesToGrid), jede Kachel bleibt auf ihren
     // Pixeln. Bis 0.11.0 lief das über die freie Verteilung mit bis zu 2 px Spiel und scheiterte bei unregelmäßigen Bäumen.
     // Wird das Verbinden abgebrochen (Rückfrage), bleibt die Seite, wie sie war.
     const exact = latticeOn() && pg.layout.type !== 'grid' ? latticeTreeToGrid(pg) : null;
@@ -649,7 +649,7 @@ window.MK_VERSION = '0.12.1';
     if (shrunk.length) return toast(t(dir === 'row' ? 'toast.edgeTooNarrow' : 'toast.edgeTooLow', { v: Math.min(...shrunk), min: Math.round(min) }));
     pg.layout = next; sel = fresh.id; settlePage(pg, window.MK_GRIDCHECK.TOL); commit(); toast(t('toast.inserted'));
   }
-  // Kachel entfernen (v0.11.1): geht in jeder Layoutform. Teilungsbaum: die Geschwister teilen sich den Platz im alten Verhältnis.
+  // Kachel entfernen (v0.12.1): geht in jeder Layoutform. Teilungsbaum: die Geschwister teilen sich den Platz im alten Verhältnis.
   // Grid (nach Verbinden, „Inhalt neu aufteilen"): die Nachbarn füllen den Platz (gridcheck.removeCell), bis 0.11.0 wurde dort nur
   // geleert. Im Rastermodus rasten danach Linien bis 3 px neben dem Raster ein, gleich große Kacheln bleiben gleich (settlePage).
   // Ein Rückgängig-Schritt. Liefert 'removed', 'cleared' (letzte Kachel geleert), 'last' (letzte, schon leer) oder 'stuck'
@@ -683,7 +683,7 @@ window.MK_VERSION = '0.12.1';
   // Rastermodus: Seite in Rastereinheiten umschreiben und dabei Linien bis tol px neben dem Raster einrasten, gleich große
   // Nachbarn angleichen (gridcheck.toLattice mit even). tol 0: keine Linie rastet ein, nur gleich große bleiben auf das Pixel gleich.
   // Ohne Raster: nichts. Liefert true, wenn sich das Layout geändert hat.
-  // Raster je Seite und je Kachel (v0.11.1): p.pixelFree bzw. leaf.pixelFree heißt „nicht am Raster ausrichten". Die Seite
+  // Raster je Seite und je Kachel (v0.12.1): p.pixelFree bzw. leaf.pixelFree heißt „nicht am Raster ausrichten". Die Seite
   // behält Zonen, Ränder und exakte Zwischenräume, nur Linien rasten nicht ein (Ziehen wie mit Shift, kein Einrasten beim
   // Teilen oder Löschen, keine Befunde). Spec und Export bleiben gleich.
   const pageFree = p => !!(p && p.pixelFree);
@@ -873,7 +873,7 @@ window.MK_VERSION = '0.12.1';
   // Chip-Zeile (gespeicherte Filter): eigener Streifen unter dem Kopfband. pixelgrid.js bleibt unberührt, die Zeile wird dem
   // Kopfband zugeschlagen und danach wieder abgetrennt (z.chips). Ohne gespeicherte Filter ist alles wie bisher.
   const CHIP_H = 30;                                             // Basis-px bei 1280
-  // Schalter (v0.11.1): S.chrome.chips.on === false blendet die Zeile aus, die gespeicherten Filter bleiben (Export, Präsentation)
+  // Schalter (v0.12.1): S.chrome.chips.on === false blendet die Zeile aus, die gespeicherten Filter bleiben (Export, Präsentation)
   const chipsOn = () => !!(S.views && S.views.length) && !(S.chrome.chips && S.chrome.chips.on === false);
   function chromeEff() {
     const f = uiComp(); if (!chipsOn() && f === 1) return S.chrome;
@@ -1662,7 +1662,7 @@ window.MK_VERSION = '0.12.1';
     if (latticeOn()) { S.pixel = Object.assign({}, S.pixel, { mode: 'lattice', n: +v }); return; }
     const r = toLatticePages(true); if (r) setTimeout(() => toastUndo(pxExactMsg(r)), 0); else S.pixel = { mode: 'lattice', n: +v };
   });
-  // Rastermodus (v0.11.1): der Rand ist der Basisrand des Rasters (S.pixel.margin, Vorgabe 18 bei 1280 px), bis 0.11.0 gesperrt
+  // Rastermodus (v0.12.1): der Rand ist der Basisrand des Rasters (S.pixel.margin, Vorgabe 18 bei 1280 px), bis 0.11.0 gesperrt
   bind('spMargin', v => { if (latticeOn()) S.pixel = Object.assign({}, S.pixel, { margin: clamp(+v, 0, 64) }); else S.spacing.margin = clamp(+v, 0, 64); }, 'input'); bind('spGutter', v => S.spacing.gutter = clamp(+v, 0, 48), 'input'); bind('spPad', v => S.spacing.pad = clamp(+v, 0, 32), 'input');
   bind('defScenario', v => S.defScenario = v);
   bind('hdOn', v => S.chrome.header.on = v); bind('hdH', v => S.chrome.header.h = clamp(+v, 32, 120), 'input'); bind('hdLogoPos', v => S.chrome.header.logoPos = v);

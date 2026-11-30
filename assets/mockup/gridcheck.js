@@ -245,7 +245,7 @@
    */
   function toLattice(layout, rects, old, lat, opts) {
     var o = opts || {}, tol = o.tol != null ? o.tol : Math.max(3, Math.round(lat.g / 2));
-    // even: gleich breite Nachbarn angleichen, auch bei tol 0 (v0.11.1: nach Zonen- oder Canvas-Wechsel, ohne Linien einzurasten)
+    // even: gleich breite Nachbarn angleichen, auch bei tol 0 (v0.12.1: nach Zonen- oder Canvas-Wechsel, ohne Linien einzurasten)
     var even = tol > 0 || !!o.even;
     var AX = { x: axisOf(lat, 'x'), y: axisOf(lat, 'y') };
     var tree = JSON.parse(JSON.stringify(layout));
@@ -260,7 +260,7 @@
       var r = rects[l.id];
       edge[l.id] = { x0: raw('x', r.x), x1: raw('x', r.x + r.w + old.g), y0: raw('y', r.y), y1: raw('y', r.y + r.h + old.g) };
     });
-    // opts.free: ids von Kacheln, die nicht am Raster ausgerichtet werden (v0.11.1). Ihre Kanten rasten nicht ein und ziehen
+    // opts.free: ids von Kacheln, die nicht am Raster ausgerichtet werden (v0.12.1). Ihre Kanten rasten nicht ein und ziehen
     // keine anderen Kanten an, sie bleiben auf ihrem Pixel.
     var freeSet = {}; (o.free || []).forEach(function (id) { freeSet[id] = true; });
     var groups = { x: [], y: [] };
@@ -366,7 +366,7 @@
     return { u: cand.u, px: cand.px, kind: cand.kind, j: cand.j };
   }
 
-  // ---- Grid als Rechtecke, Löschen mit Auffüllen (v0.11.1) ------------------------------
+  // ---- Grid als Rechtecke, Löschen mit Auffüllen (v0.12.1) ------------------------------
   // Ein Layout lässt sich als lückenlose Liste von Rechtecken im Gewichtsraum lesen (Grenzen = Teilsummen der Gewichte).
   // Aus solchen Rechtecken entsteht wieder ein Grid: Spuren sind die Abstände aller vorkommenden Kanten, ungenutzte Grenzen
   // fallen weg. Rechnet das Layout in Rastereinheiten (toLattice), sind alle Kanten ganze Zahlen und das Grid legt jede Kachel

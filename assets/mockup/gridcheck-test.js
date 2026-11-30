@@ -162,7 +162,7 @@ const byId = list => { const m = {}; list.forEach(r => { m[r.id] = r; }); return
   eq(GC.snapUnits(ay, 193, 3).j, 5, 'y: Linie 5/24 mit halbem Pixel');
 }
 
-// ---- v0.11.1: Löschen im Grid, Baum → Grid exakt, Zonenwechsel ohne 1-px-Versatz ----
+// ---- v0.12.1: Löschen im Grid, Baum → Grid exakt, Zonenwechsel ohne 1-px-Versatz ----
 const norm = (tree, z) => GC.toLattice(tree, byId(rectList(tree, z)), { content: z.content, g: z.g }, z, { tol: 0 }).layout;
 const unitGrid = (tree, z) => { const ax = GC.axisOf(z, 'x'), ay = GC.axisOf(z, 'y'); return GC.boxesToGrid(GC.layoutBoxes(norm(tree, z), 0, ax.P * ax.s, 0, ay.P * ay.s), 'g'); };
 const area = list => list.reduce((s, r) => s + (r.w + lat.g) * (r.h + lat.g), 0);
