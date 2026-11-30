@@ -64,18 +64,21 @@ export interface PixelBlock {
   exact: boolean;
 }
 
+/** Vorgabe der Basisbreite (1280); Handy-Format über opts.base = 400 */
+export declare const BASE: number;
 export declare const SPACING: { margin: number; gutter: number };
 export declare const MOCKUP_CHROME: Chrome;
 export declare const DWG_CHROME: Chrome;
 export declare function clamp(v: number, lo: number, hi: number): number;
 export declare function R(x: number): number;
-export declare function kOf(width: number): number;
+export declare function kOf(width: number, base?: number): number;
 export declare function frac(n: number | bigint, d?: number | bigint): { n: bigint; d: bigint };
 export declare function line(num: number, den: number, P: number): number;
 export declare function solveMargins(span: number, m0: number, g: number, n?: number): { mL: number; mR: number; P: number };
 export declare function lattice(area: Box, k: number, opts?: { margin?: number; gutter?: number; n?: number }): Omit<Zones, 'header' | 'nav' | 'filter' | 'footer'>;
-export declare function zones(canvas: { w: number; h: number }, chrome?: Chrome, opts?: { margin?: number; gutter?: number; n?: number }): Zones;
-export declare function zones(canvas: { w: number; h: number }, chrome: Chrome, opts: { legacy: true; margin?: number }): LegacyZones;
+/** opts.base: logische Breite der Basismaße (Vorgabe 1280; Handy 400, dann k = Breite / 400) */
+export declare function zones(canvas: { w: number; h: number }, chrome?: Chrome, opts?: { margin?: number; gutter?: number; n?: number; base?: number }): Zones;
+export declare function zones(canvas: { w: number; h: number }, chrome: Chrome, opts: { legacy: true; margin?: number; base?: number }): LegacyZones;
 export declare function place(z: Zones, a: number, b: number, c: number, d: number, den?: number): Rect;
 export declare function placeFrac(z: Zones, x0: Frac, x1: Frac, y0: Frac, y1: Frac): Box;
 export declare function spans(weights: number[], from?: number, to?: number): Array<[number, number]>;

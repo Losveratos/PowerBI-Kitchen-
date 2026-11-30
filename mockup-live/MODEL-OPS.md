@@ -81,5 +81,15 @@ Alle fünf Ops gespeichert, keine neuen Fehler.
 - **Bericht:** Nach dem Umbenennen ruft der Runner `pbir fields replace <Bericht> --from alt --to neu` mit dem
   echten Berichtspfad auf (Platzhalter nur im statischen Plan).
 
-Noch offen: derselbe Durchlauf mit offenem Desktop (Reload des Modells über die Bridge) und mit einem Bericht, der
-die umbenannte Kennzahl bindet.
+## Durchlauf mit offenem Desktop und gebundenem Visual (29.11.2026, te 0.8.1.1, Runner 0.3.3)
+
+Kopie von `sample/MockupLive-Sample`, Store-Desktop offen, KPI-Kachel (ChartKitchen `cards`) bindet `PY` als `previousYear`.
+
+- **Umbenennen `PY` → `Vorjahr`** nach Freigabe mit Hash: `te mv` speichert, DAX-Verweise in `ΔPY` und `ΔPY%` ziehen mit,
+  `pbir fields replace` setzt im Bericht `Property` und `queryRef` (`_Measures.Vorjahr`), `pbir validate --fields` ohne
+  Befund, `te validate --errors-only` ohne Fehler, Reload mit Modell (`pbir desktop reload --model`, 21 s). Die Karte
+  zeigt danach unverändert Wert, Δ und Verlaufslinie.
+- **Rücknahme:** Umbenennen `Kosten` → `Aufwand` mit erzwungenem Schreibfehler (`MK_RUNNER_FAULT=write`): Bericht und
+  Modell laut `git status` byte-gleich zum Stand davor, `te validate` sauber. Befund: Desktop zeigte danach das Banner
+  „Dateien wurden extern geändert“ und „ungespeichert“; ab Runner 0.3.3 lädt der Runner nach der Rücknahme neu.
+- **Nebenwirkung:** `te … --save` schreibt alle TMDL-Dateien neu (Einrückung, Annotation `__TEdtr`), der Diff wird groß.

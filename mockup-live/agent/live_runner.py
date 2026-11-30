@@ -115,7 +115,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-RUNNER_VERSION = "0.3.2"
+RUNNER_VERSION = "0.3.3"
 CONTRACT_VERSION = 1
 
 HERE = Path(__file__).resolve().parent
@@ -126,12 +126,11 @@ sys.path.insert(0, str(HERE))
 import model_ops as MO  # noqa: E402
 import tile_compare as TC  # noqa: E402
 import visuals_install as VI  # noqa: E402
-# KPI-Kacheln (Engine ChartKitchen): der Konverter baut sie seit Tool 0.7.0 als ChartKitchen
-# `cards` mit Trend. Der Runner bleibt vorerst beim Custom Visual ibcsKpiCard, weil Karten-
-# geometrie und Bildvergleich am Desktop damit abgestimmt wurden (Lauf 02.10.2026). Der
-# Schalter gilt auch fuer den Konverter, den der Runner als Unterprozess startet. Wer den
-# Runner mit ChartKitchen-Karten pruefen will, setzt MK_KPI_CARD=ck vor dem Start.
-os.environ.setdefault("MK_KPI_CARD", "ibcs")
+# KPI-Kacheln (Engine ChartKitchen): ab Runner 0.3.3 wie im Konverter (Tool 0.7.0) als
+# ChartKitchen `cards` mit Rolle `trend` (Desktop-Lauf 29.11.2026, ChartKitchen 1.60). Das
+# Custom Visual ibcsKpiCard bleibt als Schalter: MK_KPI_CARD=ibcs vor dem Start setzen. Der
+# Wert gilt auch fuer den Konverter, den der Runner als Unterprozess startet.
+os.environ.setdefault("MK_KPI_CARD", "ck")
 sys.path.pop(0)
 
 # Dateien, die bei offenem Desktop extern nicht geändert werden duerfen
@@ -157,12 +156,24 @@ TERMINAL = ("applied", "blocked", "failed", "cancelled", "planned")
 EXIT_CODE = {"applied": 0, "idle": 0, "planned": 0, "blocked": 2, "failed": 1,
              "cancelled": 3}
 POLL_S, HEARTBEAT_S = 0.5, 5.0
+
+
+def prepare_visuals(env=None) -> tuple:
+    """Kitchen-Visuals für „Sitzung vorbereiten“: ChartKitchen, mit MK_KPI_CARD=ibcs
+    zusätzlich ibcsKpiCard (früherer Weg für kpi-Kacheln)."""
+    env = os.environ if env is None else env
+    ibcs = (env.get("MK_KPI_CARD") or "ck").strip().lower() == "ibcs"
+    return PREPARE_VISUALS + (("kpicard",) if ibcs else ())
 SCOPES = ("all", "layout", "theme", "model")
 CONFIRM_ACTIONS = ("restart", "saveFirst", "discard", "skipRestart", "cancel")
 HISTORY_MAX = 20
 # „Sitzung vorbereiten" installiert immer diese Kitchen-Visuals (visuals_install-Namen),
-# dazu alles, was die aktuelle Spec braucht (Gantt, GuV …)
-PREPARE_VISUALS = ("chartkitchen", "kpicard")
+# dazu alles, was die aktuelle Spec braucht (Gantt, GuV …). ibcsKpiCard nur mit
+# MK_KPI_CARD=ibcs (prepare_visuals).
+PREPARE_VISUALS = ("chartkitchen",)
+# Hinweis des Konverters „… gibt es erst ab ChartKitchen **1.47** …": entfällt, wenn im
+# Bericht mindestens diese Version installiert ist (ck_report)
+CK_MIN_VERSION_RX = re.compile(r"erst ab ChartKitchen\W*(\d+(?:\.\d+)+)")
 PROBE_S = 3.0                     # Desktop-Status während einer Rückfrage alle 3 s lesen
 # Desktop bzw. Bridge-Pipe gerade belegt: wiederholen statt auf die Bridge-CLI wechseln
 BUSY_RX = re.compile(r"\bbusy\b|ERROR_PIPE_BUSY|pipe instances|EBUSY", re.I)
@@ -216,7 +227,9 @@ CK_GUID = "chartKitchenByDatenWGD9DE0F7AD44D41058672C6FBF6F5A18D"
 # xPrevious/bubbleSizePrevious, ab 1.57 bubbleShare.
 CK_MEASURE_ROLES = ("actual", "previousYear", "plan", "forecast", "prevForecast",
                     "benchmark", "lineMeasure", "xValue", "xPrevious", "bubbleSize",
-                    "bubbleSizePrevious", "bubbleShare", "comments", "filterInfo")
+                    "bubbleSizePrevious", "bubbleShare", "comments", "filterInfo",
+                    # ab ChartKitchen 1.60: feste Skalenobergrenze für Werte bzw. Abweichungen
+                    "scaleMax", "scaleVarMax")
 CK_GROUPING_ROLES = ("category", "multiples", "series", "rowType", "trend", "fcFlag", "colgroup")
 # Höchstzahl Felder je Rolle (dataViewMappings.conditions: max 1, colgroup max 2).
 # category nimmt in Desktop mehrere Spalten als Drill-Hierarchie an (Beschreibung der Rolle).
@@ -2600,7 +2613,7 @@ class Deploy:
         self.check_model()
         names = self.req.get("visuals")
         self.extra_visuals = [str(n) for n in names] if isinstance(names, list) and names \
-            else list(PREPARE_VISUALS)
+            else list(prepare_visuals())
         nspec = None
         raw = None
         if self.p.spec.is_file():
@@ -3098,7 +3111,7 @@ class Deploy:
 
     def needed_visuals(self, nspec: dict) -> dict:
         """GUID -> {"ids": [Kacheln]} für ChartKitchen-Kacheln (gültiger Modus) und Custom
-        Visuals aus custom-visuals.json (dazu ibcsKpiCard für kpi-Kacheln)."""
+        Visuals aus custom-visuals.json (mit MK_KPI_CARD=ibcs auch ibcsKpiCard für kpi)."""
         need = {}
         for page in nspec["pages"]:
             slots = {s["id"]: s for s in self.load_out(page["name"],
@@ -4097,7 +4110,8 @@ class Deploy:
                                                        existing, CK_GUID)
                         if ck_subs:
                             changes = {"rect", "title", "bind", "format"}
-                # Custom Visual (auch kpi -> ibcsKpiCard): eigenes Visual anderen Typs
+                # Custom Visual (auch kpi -> ibcsKpiCard mit MK_KPI_CARD=ibcs): eigenes Visual
+                # anderen Typs
                 # (ChartKitchen cards, natives Ersatzvisual, Platzhalter) ersetzen
                 cv_subs = []
                 if v.get("engine") == "custom" and v["id"] in custom and action == "update" \
@@ -4749,6 +4763,24 @@ class Deploy:
                           "o. Ä.). Bei offenem Desktop ändert der Runner diese Datei nicht: in "
                           "Desktop anpassen." % f.name)
 
+    def resync_desktop_model(self) -> None:
+        """Nach dem Zurücksetzen des Modells: Desktop hat die kurzzeitige Änderung durch te
+        bemerkt (Banner „Dateien wurden extern geändert“, Markierung „ungespeichert“), die
+        Dateien sind aber wieder auf dem alten Stand. Desktop mit Modell neu laden und den
+        Reload als eigenen markieren, sonst hält der nächste Deploy das für Arbeit des
+        Menschen und fragt nach (Desktop-Lauf 29.11.2026)."""
+        pid = getattr(self.r, "pid", None)
+        if not pid or self.opt.no_bridge or self.no_reload:
+            return
+        try:
+            ok, how, _ = self.desk.reload(pid, model=True)
+        except Exception as e:                   # noqa: BLE001
+            ok, how = False, str(e)
+        if ok:
+            self.set_reload_marker(pid)
+        self.r.log("Desktop nach Modell-Rücknahme %s (%s)"
+                   % ("neu geladen" if ok else "nicht neu geladen", how))
+
     def rollback_model(self, why: str) -> bool:
         """Modell auf den Stand vor den Ops dieses Deploys, Freigaben gelten als „zurückgenommen“
         (das Kitchen bietet „Erneut freigeben“ an). True, wenn zurückgesetzt wurde."""
@@ -4773,6 +4805,7 @@ class Deploy:
                   "Modell und Bericht zusammenpassen (%s). Nach der Korrektur erneut freigeben."
                   % short(why, 160))
         self.r.log("Modell zurückgesetzt aus %s" % bk)
+        self.resync_desktop_model()
         return True
 
     def touched_prefixes(self, plan) -> set:
@@ -5217,8 +5250,20 @@ class Deploy:
             self.todo("manual", ref, "ChartKitchen: nicht gebunden: %s. In Desktop passend "
                       "binden oder die Kachel als natives Visual bauen." % ", ".join(unmapped))
         for w in (it["build"].get("warnings") or []) if warnings else []:
+            if self.ck_version_covers(w):
+                continue
             self.todo("manual", ref, "ChartKitchen: %s" % w)
         self.vres(it["key"], "applied", what)
+
+    def ck_version_covers(self, warning: str) -> bool:
+        """Versionshinweis des Konverters („… erst ab ChartKitchen **1.47** …“) ist erledigt,
+        wenn im Bericht mindestens diese Version installiert ist (Desktop-Lauf 29.11.2026:
+        sonst stand bei jeder kpi-Kachel mit Trend ein falsches To-do)."""
+        m = CK_MIN_VERSION_RX.search(warning or "")
+        if not m:
+            return False
+        have = [i.get("version") for i in self.safe_installed() if i.get("guid") == CK_GUID]
+        return bool(have) and version_tuple(have[0]) >= version_tuple(m.group(1))
 
     def ck_visual_json(self, it: dict):
         """ChartKitchen-visual.json. Ist das Visual installiert: frisch aus dem Slot
