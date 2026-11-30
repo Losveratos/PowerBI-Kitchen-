@@ -263,8 +263,21 @@ Nur wenn im Tool Design > Abstände > „Pixelraster“ an ist (`assets/mockup/p
 `canvas.pixel` = `{mode: "lattice", n: 12, pitchX, pitchY, gutter, margins: {l, r, t, b}, exact}`: Spalten- und
 Zeilenschritt in px (Spalte j beginnt bei `contentRect.x + j·pitchX`), Zwischenraum, gelöste Ränder. `visuals[].cell` =
 `{x: [[a, b], [c, d]], y: [...]}`: Anfang und Ende der Kachel als Brüche des Inhalts (Pitch-Raum). Die Rechtecke
-(`rect`) sind schon ganzzahlig und exakt; beide Felder zählen nicht zum `specHash`. Der Skill wertet sie noch nicht aus
-(Toleranz 0, NONINT, `--resnap` sind Stufe 2 des Konzepts); die dwg cli überträgt Seiten damit exakt in ihr Raster.
+(`rect`) sind schon ganzzahlig und exakt; beide Felder zählen nicht zum `specHash`. Die dwg cli überträgt Seiten damit
+exakt in ihr Raster.
+
+So wertet der Skill sie aus (ab Tool 0.10.0, Stufe 2 des Konzepts):
+
+- **Rechnung** (`mockup_spec.cell_rect`, wie `placeFrac()` in `pixelgrid.js`): Schritt `P = pitchX · n` (ganzzahlig),
+  Linie `L(a/b) = floor((2·a·P + b) / (2·b))`, nur Ganzzahlen, kein Python-`round()`.
+  `x = contentRect.x + L(x0)`, `w = L(x1) - L(x0) - gutter` (mindestens 8); `y` und `h` ebenso mit `pitchY`.
+  Beispiel Full HD (`pitchY` 77, also P 924): Linie 5/24 liegt bei 193, die KPI-Zeile ist 193 - 18 = 175 px hoch.
+- **`--resnap`** (`mockup_to_pbir.py`): Positionen aus `cell` und `canvas.pixel` neu rechnen statt `rect` zu
+  übernehmen. Ohne `canvas.pixel` wirkungslos (Meldung), Kacheln ohne `cell` behalten `rect`. Weicht `rect` ab, nennt
+  der Lauf die Kachel; der Bericht trägt dann einen anderen `specHash` als die Spec.
+- **Abnahme** (`acceptance.json`): `tolerance` 0 und `pixel: {exact, n}`, wenn `canvas.pixel.exact` gesetzt ist, sonst 1.
+  `mockup_verify.py` vergleicht Rohwerte (27,6 besteht nicht als 27) und meldet **NONINT** (Position mit Nachkommastellen;
+  im Pixelraster Abweichung, sonst Hinweis) samt `pbir visuals position`-Aufruf zum Zurücksetzen.
 
 ## `report` (Berichtskopf, ab v3)
 

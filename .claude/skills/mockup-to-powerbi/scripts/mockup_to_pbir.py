@@ -103,6 +103,7 @@ from mockup_spec import (                                     # noqa: E402
     a11y_issues, basis_of_name, build_hash, ck_mode_for, custom_visual_info, design_from_report,
     display_name, drawn, keeps_report_style, tile_numbers, tile_type_sizes,
     footer_nav_entries, half_pt, hash_mismatch, is_a11y_issue, is_light, load, mix, nav_position,
+    pixel_block, pixel_exact, resnap,
     slug, split_ref, structural_errors, title_shown, type_sizes, upgrade, validate,
     visible_title,
 )
@@ -4180,7 +4181,10 @@ def build_acceptance(nspec: dict, report: str, per_page, st: Style) -> dict:
         "report": report,
         "specHash": build_hash(nspec),        # nachgerechnet, nicht abgeschrieben
         "specName": nspec["meta"].get("name"),
-        "tolerance": 1,
+        # Pixelraster exakt (canvas.pixel.exact): jede Kante sitzt auf dem Pixel, Toleranz 0
+        "tolerance": 0 if pixel_exact(nspec) else 1,
+        **({"pixel": {"exact": pixel_exact(nspec), "n": pixel_block(nspec).get("n")}}
+           if pixel_block(nspec) else {}),
         "pages": pages,
         "bookmarks": sorted(set(bookmarks)),
         "drillthrough": [{"page": d["toPage"], "table": d["table"], "field": d["field"]}
@@ -4284,6 +4288,10 @@ def main() -> int:
     p.add_argument("--kpi-card", dest="kpi_card", choices=("ck", "ibcs"), default=None,
                    help="KPI-Kachel mit Engine ChartKitchen: ck = ChartKitchen `cards` mit Trend "
                         "(Vorgabe, ab ChartKitchen 1.47), ibcs = Custom Visual ibcsKpiCard")
+    p.add_argument("--resnap", action="store_true",
+                   help="Positionen aus visuals[].cell und canvas.pixel neu rechnen, statt "
+                        "rect zu übernehmen (Pixelraster, ab Tool 0.6.2). Ohne canvas.pixel "
+                        "wirkungslos")
     p.add_argument("--ck-fallback", action="store_true",
                    help="ChartKitchen-Slots zusätzlich als natives Ersatzvisual in "
                         "pbir-visuals.json aufnehmen (nur wenn die Spec ein natives "
@@ -4337,6 +4345,24 @@ def main() -> int:
                   "Tool-Zustand, er ist aus der Spec nicht nachrechenbar. Annotation und "
                   "Sollbild nutzen den gerechneten."
                   % OLD_HASH_TOOL, file=sys.stderr)
+    if getattr(opt, "resnap", False):
+        rs = resnap(nspec)
+        if not rs["pixel"]:
+            print("--resnap: die Spec hat kein canvas.pixel (Pixelraster im Tool aus), "
+                  "Positionen bleiben wie in rect.", file=sys.stderr)
+        else:
+            print("--resnap: %d Kachel(n) aus cell und canvas.pixel gerechnet, %d verschoben%s."
+                  % (rs["cells"], len(rs["moved"]),
+                     (", ohne cell: " + ", ".join(rs["without"])) if rs["without"] else ""),
+                  file=sys.stderr)
+            for m in rs["moved"]:
+                a, b = m["from"], m["to"]
+                print("  - %s/%s: %s/%s/%s/%s -> %d/%d/%d/%d"
+                      % (m["page"], m["id"], a.get("x"), a.get("y"), a.get("w"), a.get("h"),
+                         b["x"], b["y"], b["w"], b["h"]), file=sys.stderr)
+            if rs["moved"]:
+                print("  Hinweis: rect weicht von cell ab (Spec von Hand geändert?). Der Bericht "
+                      "trägt damit einen anderen specHash als die Spec.", file=sys.stderr)
     if opt.validate:
         print("Spec in Ordnung: specVersion %d (gelesen als v%d) · %d Seite(n) · "
               "%d Kachel(n) · Hash %s"

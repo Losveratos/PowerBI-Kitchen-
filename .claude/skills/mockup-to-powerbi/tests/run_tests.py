@@ -1784,6 +1784,160 @@ def ck157_tests(res: Results):
 
 
 # --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# Pixelraster Stufe 2 (Tool 0.10.0): canvas.pixel, cell, --resnap, Toleranz 0, NONINT
+# --------------------------------------------------------------------------- #
+# Aus MockupKitchen 0.10.0 exportiert (Browser, MK_EXPORT.buildSpec nach „Pixelgenau
+# machen“): Standardvorlage Full HD und Handy-Vorlage (canvas.base 400). Je Kachel
+# [x, y, w, h, cell]. Der Skill muss aus cell und canvas.pixel dieselben Pixel rechnen.
+PIXEL_FHD = {
+    "pixel": {"mode": "lattice", "n": 12, "pitchX": 132, "pitchY": 77, "gutter": 18,
+              "margins": {"l": 27, "r": 27, "t": 27, "b": 27}, "exact": True},
+    "content": {"x": 27, "y": 111, "w": 1566, "h": 906},
+    "v": [[27, 111, 378, 175, {"x": [[0, 1], [1, 4]], "y": [[0, 1], [5, 24]]}],
+          [423, 111, 378, 175, {"x": [[1, 4], [1, 2]], "y": [[0, 1], [5, 24]]}],
+          [819, 111, 378, 175, {"x": [[1, 2], [3, 4]], "y": [[0, 1], [5, 24]]}],
+          [1215, 111, 378, 175, {"x": [[3, 4], [1, 1]], "y": [[0, 1], [5, 24]]}],
+          [27, 304, 1038, 713, {"x": [[0, 1], [2, 3]], "y": [[5, 24], [1, 1]]}],
+          [1083, 304, 510, 713, {"x": [[2, 3], [1, 1]], "y": [[5, 24], [1, 1]]}]],
+}
+PIXEL_PHONE = {
+    "pixel": {"mode": "lattice", "n": 12, "pitchX": 84, "pitchY": 129, "gutter": 32,
+              "margins": {"l": 52, "r": 52, "t": 51, "b": 51}, "exact": True},
+    "content": {"x": 52, "y": 202, "w": 976, "h": 1516},
+    "v": [[52, 202, 472, 261, {"x": [[0, 1], [1, 2]], "y": [[0, 1], [7, 37]]}],
+          [556, 202, 472, 261, {"x": [[1, 2], [1, 1]], "y": [[0, 1], [7, 37]]}],
+          [52, 495, 472, 261, {"x": [[0, 1], [1, 2]], "y": [[7, 37], [14, 37]]}],
+          [556, 495, 472, 261, {"x": [[1, 2], [1, 1]], "y": [[7, 37], [14, 37]]}],
+          [52, 788, 976, 470, {"x": [[0, 1], [1, 1]], "y": [[14, 37], [26, 37]]}],
+          [52, 1290, 976, 428, {"x": [[0, 1], [1, 1]], "y": [[26, 37], [1, 1]]}]],
+}
+
+
+def _pixel_spec(off_by_one=False):
+    """hash-vektor.json (Tool-Export Full HD, zwei Kacheln) mit Pixelraster wie 0.10.0."""
+    spec = json.loads((FIXTURES / "hash-vektor.json").read_text(encoding="utf-8"))
+    spec["canvas"]["pixel"] = dict(PIXEL_FHD["pixel"])
+    spec["zones"]["content"] = dict(PIXEL_FHD["content"])
+    page = spec["pages"][0]
+    page["contentRect"] = dict(PIXEL_FHD["content"])
+    for v, src in zip(page["visuals"], (PIXEL_FHD["v"][0], PIXEL_FHD["v"][5])):
+        v["rect"] = {"x": src[0], "y": src[1], "w": src[2], "h": src[3]}
+        v["cell"] = src[4]
+    if off_by_one:
+        page["visuals"][1]["rect"]["x"] += 1
+        page["visuals"][1]["rect"]["w"] -= 1
+    return spec
+
+
+def pixel_tests(res: Results, tmp: Path):
+    import mockup_spec as M
+    import mockup_verify as V
+
+    for label, data in (("Full HD", PIXEL_FHD), ("Handy", PIXEL_PHONE)):
+        got = [M.cell_rect(v[4], data["pixel"], data["content"]) for v in data["v"]]
+        want = [{"x": v[0], "y": v[1], "w": v[2], "h": v[3]} for v in data["v"]]
+        res.check("cell_rect() rechnet wie pixelgrid.js · %s" % label, got == want,
+                  "%s statt %s" % (got, want))
+    res.check("lattice_line() rundet halbe Pixel auf (5/24 von 924 = 193)",
+              M.lattice_line(5, 24, 924) == 193 and M.lattice_line(1, 2, 1) == 1
+              and M.lattice_line(-1, 2, 1) == 0)
+
+    spec = M.upgrade(_pixel_spec())
+    res.check("pixel_exact() liest canvas.pixel.exact", M.pixel_exact(spec)
+              and not M.pixel_exact(M.upgrade(M.load(FIXTURES / "hash-vektor.json"))))
+    res.check("Spec mit cell und canvas.pixel ist schemakonform",
+              M.validate(M.as_document(spec)) == [], str(M.validate(M.as_document(spec))[:3]))
+    rs = M.resnap(spec)
+    res.check("resnap() ohne Abweichung verschiebt nichts", rs["cells"] == 2 and not rs["moved"])
+    bent = M.upgrade(_pixel_spec(off_by_one=True))
+    rs = M.resnap(bent)
+    moved = rs["moved"][0] if rs["moved"] else {}
+    res.check("resnap() setzt eine von Hand verschobene Kachel zurück",
+              len(rs["moved"]) == 1 and moved.get("to") == {"x": 1083, "y": 304, "w": 510, "h": 713}
+              and bent["pages"][0]["visuals"][1]["rect"]["x"] == 1083, str(rs["moved"]))
+    plain = M.upgrade(M.load(FIXTURES / "hash-vektor.json"))
+    before = json.dumps(plain["pages"][0]["visuals"])
+    rs = M.resnap(plain)
+    res.check("resnap() ohne canvas.pixel lässt rect stehen",
+              not rs["pixel"] and json.dumps(plain["pages"][0]["visuals"]) == before)
+
+    # Konverter: --resnap und Sollbild mit Toleranz 0
+    src = tmp / "pixel-spec.json"
+    src.write_text(json.dumps(_pixel_spec(off_by_one=True), ensure_ascii=False), encoding="utf-8")
+    out = tmp / "pixel-out"
+    code, _, err = run([str(SCRIPTS / "mockup_to_pbir.py"), str(src), "--out", str(out),
+                        "--report", REPORT, "--plan", "--resnap"])
+    acc = json.loads((out / "acceptance.json").read_text(encoding="utf-8")) if code == 0 else {}
+    vis = {v["name"]: v for p in acc.get("pages") or [] for v in p["visuals"]}
+    vid = _pixel_spec()["pages"][0]["visuals"][1]["id"]
+    res.check("--resnap: Exit 0 und Meldung", code == 0 and "1 verschoben" in err, err[-300:])
+    res.check("--resnap: Sollbild aus cell (1083/304/510/713)",
+              (vis.get(vid) or {}).get("rect") == {"x": 1083, "y": 304, "w": 510, "h": 713},
+              str((vis.get(vid) or {}).get("rect")))
+    res.check("Sollbild: Pixelraster exakt -> Toleranz 0",
+              acc.get("tolerance") == 0 and (acc.get("pixel") or {}).get("exact") is True)
+    out2 = tmp / "pixel-out-plain"
+    code, _, err = run([str(SCRIPTS / "mockup_to_pbir.py"), str(FIXTURES / "hash-vektor.json"),
+                        "--out", str(out2), "--report", REPORT, "--plan", "--resnap"])
+    acc2 = json.loads((out2 / "acceptance.json").read_text(encoding="utf-8")) if code == 0 else {}
+    res.check("ohne Pixelraster: Toleranz 1, --resnap meldet sich wirkungslos",
+              code == 0 and acc2.get("tolerance") == 1 and "pixel" not in acc2
+              and "kein canvas.pixel" in err, err[-200:])
+
+    # verify: Rohwerte statt int(), NONINT
+    res.check("near() vergleicht Rohwerte (27,6 ist nicht 27)",
+              not V.near(27.6, 27, 0) and V.near(27, 27, 0) and V.near(27.6, 27, 1)
+              and V.near(27.0, 27, 0))
+    res.check("nonint() erkennt Kommazahlen",
+              V.nonint(27.6) and not V.nonint(27) and not V.nonint(27.0) and not V.nonint(None))
+
+    def fake_pbir(rect):
+        def run_json(args, cwd=None):
+            if args[0] == "ls" and args[1] == REPORT:
+                return {"pages": [{"displayName": "S1"}], "bookmarks": []}, None
+            if args[0] == "ls":
+                return {"visuals": [{"id": "v1", "type": "card"}], "filters": []}, None
+            if args[0] == "cat":
+                return {"position": {"x": rect[0], "y": rect[1], "width": rect[2],
+                                     "height": rect[3]},
+                        "visual": {"visualType": "card", "query": {}}}, None
+            return {"annotations": []}, None
+        return run_json
+
+    def acceptance(exact):
+        a = {"specHash": "abc", "tolerance": 0 if exact else 1,
+             "pages": [{"name": "S1", "visuals": [{"name": "v1", "type": "card", "role": "content",
+                                                    "rect": {"x": 27, "y": 111, "w": 378, "h": 175},
+                                                    "fields": {}}]}]}
+        if exact:
+            a["pixel"] = {"exact": True, "n": 12}
+        return a
+
+    orig = V.run_json
+    try:
+        V.run_json = fake_pbir([27.6, 111, 378, 175])
+        r = V.check(REPORT, acceptance(True), None, 0)
+        row = r["pages"][0]["rows"][0]
+        res.check("verify Pixelraster: 27,6 statt 27 ist eine Abweichung (RECT, NONINT)",
+                  row["status"] == V.BAD and row.get("codes") == ["RECT", "NONINT"], str(row))
+        res.check("verify nennt den pbir-Aufruf zum Zurücksetzen",
+                  "pbir visuals position" in (row.get("fix") or "") and "--x 27 " in row["fix"])
+        text = V.render(r)
+        res.check("verify-Bericht: Toleranz 0 und Fix-Block",
+                  "±0 px (Pixelraster exakt)" in text and "```" in text)
+        r = V.check(REPORT, acceptance(False), None, 1)
+        row = r["pages"][0]["rows"][0]
+        res.check("verify ohne Pixelraster: NONINT nur als Hinweis",
+                  row["status"] == V.OK and "Hinweis NONINT" in row["detail"], str(row))
+        V.run_json = fake_pbir([27, 111, 378, 175])
+        row = V.check(REPORT, acceptance(True), None, 0)["pages"][0]["rows"][0]
+        res.check("verify Pixelraster: exakt getroffen ist ok",
+                  row["status"] == V.OK and not row.get("codes"), str(row))
+    finally:
+        V.run_json = orig
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Evals fuer mockup-to-powerbi")
     ap.add_argument("--update", action="store_true",
@@ -1825,6 +1979,8 @@ def main() -> int:
             ck147_tests(res)
             print("ChartKitchen 1.57 / P&L 1.8.3 (Tool 0.7)")
             ck157_tests(res)
+            print("Pixelraster Stufe 2 (Tool 0.10.0)")
+            pixel_tests(res, tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

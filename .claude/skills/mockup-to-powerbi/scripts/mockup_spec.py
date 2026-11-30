@@ -1491,6 +1491,78 @@ def validate(document: dict, schema_path=None) -> list:
     return msgs
 
 
+# --------------------------------------------------------------------------- #
+# Pixelraster (canvas.pixel, visuals[].cell), KONZEPT-PIXELRASTER.md Stufe 2
+# --------------------------------------------------------------------------- #
+def pixel_block(nspec: dict):
+    """`canvas.pixel` im Rastermodus, sonst None."""
+    px = (nspec.get("canvas") or {}).get("pixel")
+    return px if isinstance(px, dict) and px.get("mode") == "lattice" else None
+
+
+def pixel_exact(nspec: dict) -> bool:
+    """Raster exakt geloest (`canvas.pixel.exact`): dann gilt Toleranz 0."""
+    px = pixel_block(nspec)
+    return bool(px and px.get("exact"))
+
+
+def lattice_line(num: int, den: int, pitch: int) -> int:
+    """Linie L(num/den) = floor((2·num·P + den) / (2·den)), reine Ganzzahl-Arithmetik
+    wie `line()` in assets/mockup/pixelgrid.js. Python-round() waere falsch
+    (Bankers Rounding)."""
+    a, b = 2 * int(num) * int(pitch) + int(den), 2 * int(den)
+    if b < 0:
+        a, b = -a, -b
+    return a // b
+
+
+def cell_rect(cell: dict, pixel: dict, content: dict):
+    """Rechteck einer Kachel aus ihren Bruechen (`visuals[].cell`) und dem Raster,
+    wie `placeFrac()`/`layout()` in pixelgrid.js: x = content.x + L(a),
+    w = L(b) - L(a) - g (mindestens 8). None, wenn Angaben fehlen."""
+    try:
+        n = int(pixel["n"])
+        P = {"x": int(round(float(pixel["pitchX"]) * n)),
+             "y": int(round(float(pixel["pitchY"]) * n))}
+        g = int(pixel["gutter"])
+        out = {}
+        for axis, pos, size in (("x", "x", "w"), ("y", "y", "h")):
+            (a0, d0), (a1, d1) = cell[axis]
+            l0 = lattice_line(a0, d0, P[axis])
+            l1 = lattice_line(a1, d1, P[axis])
+            out[pos] = int(content[pos]) + l0
+            out[size] = max(8, l1 - l0 - g)
+        return out
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return None
+
+
+def resnap(nspec: dict) -> dict:
+    """`--resnap`: Rechtecke aller Kacheln mit `cell` aus `canvas.pixel` und dem
+    Inhaltsbereich der Seite neu rechnen, statt `rect` zu uebernehmen.
+    Aendert nspec. Liefert {"pixel": bool, "cells": n, "moved": [...], "without": [...]}."""
+    px = pixel_block(nspec)
+    out = {"pixel": bool(px), "cells": 0, "moved": [], "without": []}
+    if not px:
+        return out
+    for p in nspec.get("pages") or []:
+        content = p.get("contentRect") or (nspec.get("zones") or {}).get("content") or {}
+        for v in p.get("visuals") or []:
+            cell = v.get("cell")
+            new = cell_rect(cell, px, content) if isinstance(cell, dict) else None
+            if new is None:
+                out["without"].append("%s/%s" % (p.get("name"), v.get("id")))
+                continue
+            out["cells"] += 1
+            old = v.get("rect") or {}
+            if any(old.get(k) != new[k] for k in ("x", "y", "w", "h")):
+                out["moved"].append({"page": p.get("name"), "id": v.get("id"),
+                                     "from": {k: old.get(k) for k in ("x", "y", "w", "h")},
+                                     "to": dict(new)})
+            v["rect"] = new
+    return out
+
+
 def structural_errors(nspec: dict) -> list:
     """Regeln, die ein JSON-Schema nicht ausdruecken kann."""
     out = []

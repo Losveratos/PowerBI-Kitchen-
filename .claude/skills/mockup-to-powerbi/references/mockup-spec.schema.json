@@ -149,8 +149,9 @@
           "description": "Ab Tool 0.7.1: gesetzt beim Handy-Format (Hochformat mit base 400)."
         },
         "pixel": {
-          "description": "Rastermodus (assets/mockup/pixelgrid.js, KONZEPT-PIXELRASTER.md): Spaltenschritt, Zeilenschritt, Zwischenraum und Ränder in px. Fehlt der Block, gilt die bisherige Verteilung.",
+          "description": "Rastermodus (assets/mockup/pixelgrid.js, KONZEPT-PIXELRASTER.md): Spaltenschritt, Zeilenschritt, Zwischenraum und Ränder in px. Fehlt der Block, gilt die bisherige Verteilung. exact = true: Abnahme mit Toleranz 0; mockup_to_pbir.py --resnap rechnet Positionen aus visuals[].cell und diesem Block.",
           "type": "object",
+          "required": ["mode", "n", "pitchX", "pitchY", "gutter"],
           "properties": {
             "mode": { "const": "lattice" },
             "n": { "type": "integer", "minimum": 1 },
@@ -1183,11 +1184,12 @@
           "$ref": "#/$defs/rect"
         },
         "cell": {
-          "description": "Nur im Rastermodus: Lage der Kachel als Brüche [Zähler, Nenner] im Pitch-Raum, x = [Anfang, Ende], y = [Anfang, Ende].",
+          "description": "Nur im Rastermodus: Lage der Kachel als Brüche [Zähler, Nenner] im Pitch-Raum, x = [Anfang, Ende], y = [Anfang, Ende]. Pixel: x = contentRect.x + L(Anfang), w = L(Ende) - L(Anfang) - gutter mit L(a/b) = floor((2·a·P + b) / (2·b)), P = pitchX · n (y mit pitchY). Grundlage von mockup_to_pbir.py --resnap.",
           "type": "object",
+          "required": ["x", "y"],
           "properties": {
-            "x": { "type": "array", "items": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 } },
-            "y": { "type": "array", "items": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 } }
+            "x": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 } },
+            "y": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 } }
           }
         },
         "roles": {

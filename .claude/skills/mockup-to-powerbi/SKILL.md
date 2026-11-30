@@ -195,6 +195,12 @@ python .claude/skills/mockup-to-powerbi/scripts/mockup_to_pbir.py \
   --report "<Name>.Report" --plan
 ```
 
+**Pixelraster** (Spec mit `canvas.pixel`, MockupKitchen ab 0.6.2, „Pixelgenau machen“ ab 0.10.0): die
+Rechtecke sind schon ganzzahlig und exakt. Mit **`--resnap`** rechnet der Konverter jede Position aus
+`visuals[].cell` und `canvas.pixel` neu (dieselbe Ganzzahl-Formel wie `pixelgrid.js`), statt `rect` zu
+übernehmen; nützlich, wenn die Spec von Hand bearbeitet wurde. Abweichungen nennt der Lauf je Kachel.
+Ist `canvas.pixel.exact` gesetzt, schreibt `acceptance.json` Toleranz 0.
+
 Ergebnis — **je Seite ein Unterordner**, dazu acht Dateien für den ganzen Bericht:
 
 ```
@@ -691,11 +697,18 @@ python .claude/skills/powerbi-design-framework/scripts/render_wireframe.py "<Nam
 
 `mockup_verify.py` liest den gebauten Bericht über `pbir ls --json` und
 `pbir cat` (keine Regex auf Rohdateien) und liefert eine Abnahme-Tabelle: je
-Seite jedes erwartete Visual mit Name, Typ, Rechteck (±1 px) und Bucket-Bindung,
+Seite jedes erwartete Visual mit Name, Typ, Rechteck (±1 px, im Pixelraster 0 px) und Bucket-Bindung,
 dazu Lesezeichen, Drill-through-Felder und den Spec-Hash. Exit-Code 0 =
 abgenommen, 1 = Abweichungen. ChartKitchen- und Deneb-Slots gelten als „offen",
 nicht als Fehler. Visuals, die im Bericht stehen, aber nicht im Mockup, werden
 unter „nur im Bericht" **gemeldet, nie gelöscht**.
+
+Pixelraster (`acceptance.pixel.exact`): Toleranz 0, verglichen werden Rohwerte. Befund **NONINT**, wenn
+eine Position eine Kommazahl ist (Power BI Desktop speichert nach dem Anfassen oft welche, z. B. 27,6);
+im Pixelraster eine Abweichung, sonst ein Hinweis. Die Abnahme listet dann je Visual den Aufruf
+`pbir visuals position "<Report>/<Seite>.Page/<Visual>.Visual" --x … --y … --width … --height …`, der es
+zurück aufs Sollbild setzt (danach `pbir validate --fields`). In Desktop „Objekte am Raster ausrichten“
+ausschalten und Pixel nur in „Tatsächliche Größe“ prüfen.
 
 Den Spec-Hash nach dem Bau am Report ablegen, damit der nächste Lauf weiß, was
 gebaut wurde:
