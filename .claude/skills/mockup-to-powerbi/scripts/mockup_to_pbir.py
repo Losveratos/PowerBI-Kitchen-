@@ -2511,6 +2511,27 @@ def ck_chart_props(v: dict) -> dict:
     return out
 
 
+def ck_template_settings(v: dict) -> dict:
+    """`visuals[].visualTemplate` (Tool 0.11.0) -> {"objekt.eigenschaft": Wert}.
+
+    Template von ChartKitchen (C01 ff.) mit allen Objekten, die das Visual beim
+    Anwenden schreibt (`chart.template`, `chart.templateApplied`, Preset-Schalter,
+    auch fremde Objekte wie `scale.refLine`), so wie der dwg-Template-Katalog sie
+    fuehrt. Nur bei ChartKitchen-Templates; P&L-Templates kommen flach ueber
+    `customVisualProps`. Nur einfache Werte kommen durch."""
+    vt = v.get("visualTemplate") or {}
+    if vt.get("visual") != "chartkitchen":
+        return {}
+    out = {}
+    for obj, props in (vt.get("objects") or {}).items():
+        if not isinstance(props, dict):
+            continue
+        for key, val in props.items():
+            if isinstance(val, (str, int, float, bool)) and "." not in key:
+                out["%s.%s" % (obj, key)] = val
+    return out
+
+
 # Kitchen `analysis.displayUnits` -> ChartKitchen `labels.displayUnits`
 # (capabilities.json: auto | none | k | m | b)
 CK_DISPLAY_UNITS = {"none": "none", "K": "k", "M": "m", "B": "b",
@@ -2697,6 +2718,9 @@ def build_slots(page: dict, nspec=None, st=None):
             chart_props = {"orientation": orientation}
             if a.get("polarity") == "lower":
                 chart_props["invert"] = True
+            # Tool 0.11.0: Template der Visuals (Preset-Schalter des Objekts chart)
+            chart_props.update({k.split(".", 1)[1]: val for k, val in ck_template_settings(v).items()
+                                if k.startswith("chart.")})
             # Tool 0.6.0: ChartKitchen-Optionen (Trend-Karte, Bruecken-Ausrichtung, Quadranten)
             chart_props.update(ck_chart_props(v))
             slot = dict(base)
@@ -2715,6 +2739,9 @@ def build_slots(page: dict, nspec=None, st=None):
             if nspec is not None and orientation:
                 settings, ow = ck_objects(v, orientation, roles, nspec)
                 w += ow
+                # Tool 0.11.0: Template-Objekte (template = templateApplied + Preset) vor den Workshop-Optionen,
+                # damit das Visual beim ersten Oeffnen nichts nachschreibt
+                settings.update(ck_template_settings(v))
                 # Tool 0.6.0: gewaehlte ChartKitchen-Optionen auch als fertige Einstellung
                 # Die im Workshop gewaehlte Option geht vor (z. B. cumline mit
                 # cumulativeKind r12 gegen das ytd aus analysis.cumulative).

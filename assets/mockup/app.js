@@ -1,6 +1,6 @@
 /* MockupKitchen · App-Kern v0.2: Zustand (mehrere Seiten), Container-Layout, Rendering, Interaktion, Datenmodell (TMDL/Demo) */
 // Einzige Quelle der Tool-Version: Kopfzeile, meta.version der Spec, AGENT-BRIEF und WORKSHOP-DOKU lesen diesen Wert.
-window.MK_VERSION = '0.10.0';
+window.MK_VERSION = '0.11.0';
 (function () {
   'use strict';
   const CAT = window.MK_CATALOG;
@@ -2139,6 +2139,8 @@ window.MK_VERSION = '0.10.0';
     focusTile, unfocusTile, get focusId() { return focusId; }, get sel() { return sel; }, openCatalog, selectTile, viewFamily, addView, dropView,
     setLang, get lang() { return I18N.lang; }, copyText, tileInk,
     ingestTmdlFiles, setPages, setKind,
+    // Template-Modus der Visuals (templates-visuals.js, ab 0.11.0): Kachel-Visual aus Vorlagenangaben bauen (roleRefs gegen das Modell)
+    normVisual,
     markClean() { cleanPrint = fingerprint(S); }, isUnchanged() { return (cleanPrint !== null && cleanPrint === fingerprint(S)) || isPristine(); },
     // ensureIds wie in load(): erst mit gesetztem S werden die Vorlagenfelder gebunden (sonst fehlt visual.roles)
     // Der Verlauf beginnt neu; commit() legt danach den Stand vor „Neu" als einen Schritt ab, Strg+Z holt ihn also zurück.

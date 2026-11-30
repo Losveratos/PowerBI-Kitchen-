@@ -108,6 +108,22 @@ Wieder abwärtskompatibel: fehlt ein Schlüssel, baut der Skill genau wie vorher
 | `design.sourceReport` | 0.6 | nur ohne Live-Helfer: Gestaltung stammt aus dem eingelesenen Bericht, kein Seitenhintergrund und kein Kachelstil für Seiten und Kacheln aus dem Bericht, siehe [`design.sourceReport`](#designsourcereport-gestaltung-aus-dem-bericht) |
 | Issue-Codes `A11Y_*` | 0.4.4 | Befunde der Barrierefreiheits-Prüfung |
 
+### Tool 0.11.0: Templates der Visuals (specVersion bleibt 3)
+
+Abwärtskompatibel: ohne Template fehlt der Schlüssel, der specHash bleibt gleich. Quelle der Werte ist der
+Template-Katalog der dwg cli (`dwg-cli/visuals/templates.mjs`, in MockupKitchen `assets/mockup/templates-visuals-data.js`,
+erzeugt mit `scripts/build_mockup_templates.mjs`). MockupKitchen setzt ein Template über den Schalter
+„IBCS-inspired Templates“ der Vorlagenauswahl.
+
+| Neu | Wo |
+|---|---|
+| `visuals[].visualTemplate` | `{id, visual, version, objects}`: Template von ChartKitchen (`C01` bis `C25`) oder P&L Statement (`T01A` bis `12H`, `T05A`, `T05B`, Ansichtsvorlage `11A`). `objects` = alle Format-Objekte, die das Visual beim Anwenden schreibt, als `{objekt: {eigenschaft: Wert}}`, inklusive `template` und `templateApplied` (gleich, sonst wendet das Visual das Template beim ersten Öffnen erneut an). Zählt zum specHash |
+| ChartKitchen-Template | Der Konverter schreibt `objects` nach `visual.objects` (`ck_template_settings`): nach den abgeleiteten Einstellungen (Modus, Vergleich, Schriften), vor den Workshop-Optionen aus `chartKitchenProps`. Der Kachel-Typ passt zum Template (z. B. `C14` als `table`, `C20` als `stockflow`) |
+| P&L-Template | Dieselben Werte stehen zusätzlich flach in `customVisualProps` (`columns.*`, `numbers.*`, `titleBlock.*`, `statement.*`, bei `11A` `state.uiState`), der bestehende Weg `custom_visual_props` schreibt sie. Ab 0.11 schreibt MockupKitchen bei `pnlmega` und `pnlbs` immer alle Schalter des gewählten Templates, nicht nur `template` |
+| `pnlmega` ohne Periode | Die Rolle Periode ist ab 0.11 freiwillig: ohne sie zeigt das Visual einen Block (GuV-Templates T03 bis 12H und Forecast-Templates wie im Showcase) |
+| Nicht in MockupKitchen bindbar | 12G braucht `fcFy` (FC Gesamtjahr), empfohlen `plFy`; die Konto-Rollen des P&L Statement (Konto, Formel, Vorzeichen, Sortierung; beim ROI-Baum 11A ist die Formel Pflicht) stehen nicht in der Spec: im Bericht binden, `dwg tile add --template` schlägt sie aus dem Modell vor |
+| dwg cli | `dwg tile add --template <ID>` nutzt denselben Katalog. `dwg mockup import` liest `visualTemplate` noch nicht; bis dahin trägt die Kachel Typ, Rollen und `chartKitchenProps` bzw. `customVisualProps` |
+
 ### Tool 0.7.0: Zielmodus, gespeicherte Filter (specVersion bleibt 3)
 
 Abwärtskompatibel: fehlt `meta.target`, gilt `pbi`. Der Skill baut weiter nur Power BI; die neuen Angaben sind

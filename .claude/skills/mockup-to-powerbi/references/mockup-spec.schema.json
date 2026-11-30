@@ -987,7 +987,7 @@
           "type": "string"
         },
         "kind": {
-          "description": "Katalog-Typ aus assets/mockup/catalog.js. Die Gruppe `native` (ncolumn, nbar, nline, ndonut) kam mit Tool 0.4.1 dazu.",
+          "description": "Katalog-Typ aus assets/mockup/catalog.js. Die Gruppe `native` (ncolumn, nbar, nline, ndonut) kam mit Tool 0.4.1 dazu, die Typen aus ChartKitchen 1.55 bis 1.57 und P&L 1.8 (stockflow bis pnlsankey) mit Tool 0.7.0; im Schema nachgezogen mit 0.11.0.",
           "enum": [
             "columns",
             "kombi",
@@ -1039,7 +1039,19 @@
             "slicer",
             "text",
             "image",
-            "button"
+            "button",
+            "stockflow",
+            "areastack",
+            "cumline",
+            "lineidx",
+            "scatpath",
+            "bubshare",
+            "ckpnl",
+            "ckmatrix",
+            "pnlmega",
+            "pnlbs",
+            "pnltree",
+            "pnlsankey"
           ]
         },
         "label": {
@@ -1086,6 +1098,17 @@
           "description": "Ab Tool 0.7.0: Format-Einstellungen eines Custom Visuals byDatenWG als {\"objekt.eigenschaft\": Wert}, heute fuer die P&L-Varianten (pnlmega/pnlbs: columns.template und columns.templateApplied, pnltree: columns.treeCard, pnltree/pnlsankey: state.uiState als JSON-Text). Der Konverter schreibt sie nach visual.objects. Fehlt der Schluessel, gelten die Vorgaben des Visuals. Zaehlt zum specHash.",
           "type": "object",
           "additionalProperties": { "type": ["string", "number", "boolean"] }
+        },
+        "visualTemplate": {
+          "description": "Ab Tool 0.11.0: Template der Visuals (ChartKitchen C01 ff., P&L Statement T01A ff., 11A) aus dem Template-Katalog der dwg cli. objects = alle Format-Objekte, die das Visual beim Anwenden schreibt ({objekt: {eigenschaft: Wert}}), inklusive template und templateApplied. Bei P&L stehen dieselben Werte zusaetzlich flach in customVisualProps. Fehlt ohne Template. Zaehlt zum specHash.",
+          "type": "object",
+          "required": ["id", "visual", "objects"],
+          "properties": {
+            "id": { "type": "string" },
+            "visual": { "enum": ["chartkitchen", "pnl"] },
+            "version": { "type": "string" },
+            "objects": { "type": "object", "additionalProperties": { "type": "object" } }
+          }
         },
         "native": {
           "$ref": "#/$defs/native"
