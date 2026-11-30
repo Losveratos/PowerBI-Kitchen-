@@ -161,7 +161,7 @@ Daraus zwei Wege:
 | **B1: fabscan liest die Notebook-Tabellen** | Wenn im Lakehouse `lineage_artifacts` und `lineage` liegen, nimmt fabscan daraus die Herkunft der beobachteten Modelle | Kein zweites Abholen; Fortsetzung, Drosselung, Änderungsabfrage bleiben, wo sie gut gelöst sind; klare Trennung Katalog ↔ Prüfung | Abhängig vom Schema des Notebooks (dokumentiert); Stand so alt wie der letzte Notebook-Lauf |
 | **B2: fabscan holt selbst** | Stufe A im Tenant-Notebook über alle beobachteten Modelle | Ein Werkzeug | Doppelt gebaut; Fortsetzungslogik müsste nachgebaut werden |
 
-**Empfehlung B1** **[Einschätzung]**. B2 nur für beobachtete Modelle und nur, wenn die Notebook-Tabellen fehlen,
+**Entschieden: B1** (30.11.2026). B2 nur für beobachtete Modelle und nur, wenn die Notebook-Tabellen fehlen,
 dann mit Stufe-A-Code und harten Grenzen.
 
 ### 3.2 Anschluss an Admin- und Notebook-Modus
@@ -324,10 +324,9 @@ Roadmap-Punkten 4 bis 6 kommen, die auf echte Logs warten.
    im Notebook einstellbar, Abweichungen stehen im Berichtskopf.
 3. **Admin-Messung**: derzeit nicht, Admin-Weg zurückgestellt.
 4. **Hostname-Auflösung**: nutzen, mit Hinweis und Rückfall.
+5. **Stufe B**: B1. fabscan liest die Tabellen `lineage_artifacts` und `lineage` des Notebooks und holt den Tenant
+   nicht selbst. Das Notebook bleibt ein eigenes Werkzeug; mit Artur König ist abzusprechen, dass Typen, IDs und
+   Spalten stabil bleiben (oder versioniert werden).
+6. **Reihenfolge**: 0.8.0 offline zuerst (Herkunft bis Lakehouse ohne neue API-Aufrufe), Online-Teil getrennt in 0.8.1.
 
-### Noch offen
-
-1. **Stufe B**: Einverstanden mit B1 (fabscan liest die Notebook-Tabellen, holt nicht selbst)? Dann bleibt das
-   Notebook ein eigenes Werkzeug, und es braucht eine Absprache über die Stabilität seines Schemas.
-2. **0.8.0 offline zuerst?** Der Offline-Teil bringt den größten Nutzen für die Apps (alle App-Modelle im Test sind
-   Direct Lake, Weg endet am Lakehouse) und braucht keinen neuen API-Aufruf. Online-Teil getrennt in 0.8.1.
+Keine offenen Fragen mehr. Nächster Schritt: 0.8.0 bauen, sobald 0.6.3 (PR #76) und 0.7.0 (PR #79) gemergt sind.
