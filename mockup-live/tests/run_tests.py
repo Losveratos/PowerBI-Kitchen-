@@ -2812,7 +2812,8 @@ class BetaTests(unittest.TestCase):
         self.assertTrue(plan["dryRun"])
         self.assertEqual(plan["blockers"], [])
         self.assertTrue(plan["restart"])
-        self.assertIn("fehlen im Bericht", plan["restartReason"])
+        # Vorgabe ck: nur ChartKitchen fehlt (Einzahl); mit ibcs fehlen zwei Visuals
+        self.assertRegex(plan["restartReason"], r"fehl(t|en) im Bericht")
         self.assertEqual(plan["pages"]["Übersicht"]["new"], 5)
         self.assertEqual(plan["pages"]["Übersicht"]["page"], "new")
         self.assertFalse(plan["nothing"])
@@ -4316,13 +4317,15 @@ class FixTests(unittest.TestCase):
         self.assertIsNone(self.report_json().get("themeCollection", {}).get("customTheme"))
         self.assertFalse(st["plan"].get("themeRegister"), st["plan"])
         self.assertNotIn("Theme", st["plan"].get("restartReason") or "")
-        # Sitzung vorbereiten im eingelesenen Bericht: Theme des Berichts bleibt
+        # Sitzung vorbereiten im eingelesenen Bericht: Theme des Berichts bleibt.
+        # Vorgabe ck: ChartKitchen ist schon da, also kein Neustart und kein Theme.
         self.p.request(3, prepare=True)
         proc = self.p.start_once()
-        st = self.p.wait_awaiting(proc, kind="restart", seq=3)
+        rc, out, st = self.p.finish(proc)
+        self.assertEqual((rc, st["state"]), (0, "applied"), out[-2000:])
         self.assertFalse(st["plan"]["themeRegister"], st["plan"])
-        self.p.confirm(3, "cancel")
-        self.p.finish(proc)
+        self.assertIn("Theme des Berichts bleibt", st["message"])
+        self.assertIsNone(self.report_json().get("themeCollection", {}).get("customTheme"))
         # bewusste Designänderung: jetzt Registrierung, ausdrücklich angekündigt
         spec4 = json.loads(json.dumps(spec))
         spec4["meta"].update({"specHash": "h4", "exportedAt": "2026-09-28T15:10:00.000+02:00"})
