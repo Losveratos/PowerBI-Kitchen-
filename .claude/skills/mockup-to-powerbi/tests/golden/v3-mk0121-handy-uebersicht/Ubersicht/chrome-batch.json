@@ -1,0 +1,303 @@
+{
+  "version": 2,
+  "name": "mockup · Übersicht",
+  "root": "Test.Report",
+  "stop_on_error": false,
+  "steps": [
+    {
+      "id": "format",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_burger.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": true,
+        "outline.lineColor": "#0F1E2E",
+        "outline.transparency": 70,
+        "outline.weight": 1,
+        "shape.default.tileShape": "rectangleRounded",
+        "shape.default.rectangleRoundedCurve": 11,
+        "text.show": true,
+        "text.default.text": "☰",
+        "text.default.fontSize": 32.5,
+        "text.default.fontColor": "#0F1E2E",
+        "text.default.horizontalAlignment": "center",
+        "text.default.verticalAlignment": "middle",
+        "position.z": 5,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-2",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_chip_1.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": true,
+        "outline.lineColor": "#0F1E2E",
+        "outline.transparency": 65,
+        "outline.weight": 1,
+        "text.default.fontColor": "#6B7280",
+        "shape.default.tileShape": "rectangleRounded",
+        "shape.default.rectangleRoundedCurve": 27,
+        "text.show": true,
+        "text.default.text": "Nord 2026",
+        "text.default.fontSize": 21.5,
+        "text.default.horizontalAlignment": "center",
+        "text.default.verticalAlignment": "middle",
+        "position.z": 5,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-3",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_chip_2.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": true,
+        "outline.lineColor": "#0F1E2E",
+        "outline.transparency": 65,
+        "outline.weight": 1,
+        "text.default.fontColor": "#6B7280",
+        "shape.default.tileShape": "rectangleRounded",
+        "shape.default.rectangleRoundedCurve": 27,
+        "text.show": true,
+        "text.default.text": "Getränke",
+        "text.default.fontSize": 21.5,
+        "text.default.horizontalAlignment": "center",
+        "text.default.verticalAlignment": "middle",
+        "position.z": 5,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-4",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_filter_bg.Visual",
+      "set": {
+        "shape.tileShape": "rectangleRounded",
+        "shape.rectangleRoundedCurve": 22,
+        "fill.show": true,
+        "fill.fillColor": "#ECEBE5",
+        "outline.show": false,
+        "position.z": 20,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-5",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_filter_close.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "✕",
+        "text.default.fontSize": 28.5,
+        "text.default.fontColor": "#6B7280",
+        "text.default.horizontalAlignment": "center",
+        "text.default.verticalAlignment": "middle",
+        "position.z": 24,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-6",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_filter_title.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "FILTER",
+        "text.default.fontSize": 22.5,
+        "text.default.fontColor": "#6B7280",
+        "text.default.horizontalAlignment": "left",
+        "text.default.verticalAlignment": "middle",
+        "text.default.leftMargin": 0,
+        "text.default.rightMargin": 0,
+        "text.default.topMargin": 0,
+        "text.default.bottomMargin": 0,
+        "text.default.bold": true,
+        "position.z": 22,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-7",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_footer_bg.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#FFFFFF",
+        "outline.show": false,
+        "position.z": 0,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-8",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_footer_rule.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#E3E1D8",
+        "outline.show": false,
+        "position.z": 1,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-9",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_header_bg.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#FFFFFF",
+        "outline.show": false,
+        "position.z": 0,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-10",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_header_rule.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#E3E1D8",
+        "outline.show": false,
+        "position.z": 1,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-11",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_header_subtitle.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "in T€ · YTD 2026",
+        "text.default.fontSize": 22.5,
+        "text.default.fontColor": "#57626D",
+        "text.default.horizontalAlignment": "left",
+        "text.default.verticalAlignment": "middle",
+        "text.default.leftMargin": 0,
+        "text.default.rightMargin": 0,
+        "text.default.topMargin": 0,
+        "text.default.bottomMargin": 0,
+        "position.z": 4,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-12",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_header_title.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "Management Report",
+        "text.default.fontSize": 34.5,
+        "text.default.fontColor": "#0F1E2E",
+        "text.default.horizontalAlignment": "left",
+        "text.default.verticalAlignment": "middle",
+        "text.default.leftMargin": 0,
+        "text.default.rightMargin": 0,
+        "text.default.topMargin": 0,
+        "text.default.bottomMargin": 0,
+        "text.default.bold": true,
+        "position.z": 4,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-13",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_nav_1.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "Übersicht",
+        "text.default.fontSize": 21.5,
+        "text.default.fontColor": "#C25A2D",
+        "text.default.horizontalAlignment": "center",
+        "text.default.verticalAlignment": "middle",
+        "text.default.bold": true,
+        "position.z": 5,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-14",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_nav_2.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "Verlauf",
+        "text.default.fontSize": 21.5,
+        "text.default.fontColor": "#6B7280",
+        "text.default.horizontalAlignment": "center",
+        "text.default.verticalAlignment": "middle",
+        "position.z": 5,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-15",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_nav_3.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "Produkte",
+        "text.default.fontSize": 21.5,
+        "text.default.fontColor": "#6B7280",
+        "text.default.horizontalAlignment": "center",
+        "text.default.verticalAlignment": "middle",
+        "position.z": 5,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-16",
+      "op": "set",
+      "select": "Übersicht.Page/chrome_tab_mark.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#C25A2D",
+        "outline.show": false,
+        "position.z": 4,
+        "title.show": false
+      },
+      "continue_on_error": true
+    }
+  ]
+}

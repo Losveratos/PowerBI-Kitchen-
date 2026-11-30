@@ -41,9 +41,9 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mockup_spec import (SpecError, a11y_issues, footer_nav_entries,  # noqa: E402
-                         is_a11y_issue, load, nav_position, slug, type_sizes,
-                         upgrade)
+from mockup_spec import (SpecError, a11y_issues, burger_nav_entries,  # noqa: E402
+                         footer_nav_entries, is_a11y_issue, load, nav_position,
+                         slug, tab_nav_entries, type_sizes, upgrade)
 
 # --------------------------------------------------------------------------- #
 # Beschriftungen (Quelle: assets/mockup/catalog.js), zweisprachig
@@ -175,7 +175,8 @@ TXT = {
         "filter_text": "Hinweis",
         "nav_pos": "Seitennavigation",
         "nav_pos_val": {"header": "im Kopfband", "footer": "in der Fußleiste (rechts)",
-                        "off": "aus"},
+                        "off": "aus", "tabs": "als Tab-Leiste unten",
+                        "burger": "im Burger-Menü"},
         "nav_footer": "Nav-Buttons in der Fußleiste",
         "a11y": "Barrierefreiheit",
         "a11y_intro": "Befunde der Barrierefreiheits-Prüfung aus dem Mockup-Tool.",
@@ -254,7 +255,9 @@ TXT = {
         "filter_text": "note",
         "nav_pos": "Page navigation",
         "nav_pos_val": {"header": "in the header band",
-                        "footer": "in the footer (right-aligned)", "off": "off"},
+                        "footer": "in the footer (right-aligned)", "off": "off",
+                        "tabs": "as a tab bar at the bottom",
+                        "burger": "in the burger menu"},
         "nav_footer": "Navigation buttons in the footer",
         "a11y": "Accessibility",
         "a11y_intro": "Findings of the accessibility check in the mockup tool.",
@@ -490,8 +493,12 @@ def build_docs_md(nspec: dict, lang: str) -> str:
     if has_nav_position(nspec):
         pos = nav_position(z)
         L.append("- %s %s%s." % (t["nav_pos"], t["nav_pos_val"][pos],
-                                 (": " + " · ".join(footer_nav_entries(z)))
-                                 if pos == "footer" and footer_nav_entries(z) else ""))
+                                 (": " + " · ".join(footer_nav_entries(z)
+                                                    or tab_nav_entries(z)
+                                                    or burger_nav_entries(z, nspec["pages"])))
+                                 if pos in ("footer", "tabs", "burger")
+                                 and (footer_nav_entries(z) or tab_nav_entries(z)
+                                      or burger_nav_entries(z, nspec["pages"])) else ""))
     L.append("")
 
     for p in nspec["pages"]:
@@ -935,6 +942,11 @@ def build_pptx(nspec: dict, target: Path, lang: str, images: Path):
         items.append("%s: %s" % (t["nav_header"], " · ".join(header["nav"])))
     if footer_nav_entries(z) and z.get("footer"):
         items.append("%s: %s" % (t["nav_footer"], " · ".join(footer_nav_entries(z))))
+    for pos_, entries_ in (("tabs", tab_nav_entries(z) if z.get("footer") else []),
+                           ("burger", burger_nav_entries(z, nspec["pages"]))):
+        if entries_:
+            items.append("%s %s: %s" % (t["nav_pos"], t["nav_pos_val"][pos_],
+                                        " · ".join(entries_)))
     if z.get("nav"):
         items.append(t["nav_left"])
     for l in nspec["links"]:

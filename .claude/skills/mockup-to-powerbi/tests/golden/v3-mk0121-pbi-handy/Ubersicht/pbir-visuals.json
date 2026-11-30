@@ -1,0 +1,38 @@
+[
+  {
+    "visual_type": "slicer",
+    "name": "mk_slicer_Year_p1",
+    "title": "Year",
+    "x": 567,
+    "y": 183,
+    "width": 486,
+    "height": 140,
+    "fields": {
+      "Values": "DimDate.Year"
+    }
+  },
+  {
+    "visual_type": "slicer",
+    "name": "mk_slicer_Warehouse_p1",
+    "title": "Warehouse",
+    "x": 567,
+    "y": 342,
+    "width": 486,
+    "height": 140,
+    "fields": {
+      "Values": "DimWarehouse.Warehouse"
+    }
+  },
+  {
+    "visual_type": "slicer",
+    "name": "mk_slicer_ArticleGroup_p1",
+    "title": "ArticleGroup",
+    "x": 567,
+    "y": 501,
+    "width": 486,
+    "height": 140,
+    "fields": {
+      "Values": "DimArticle.ArticleGroup"
+    }
+  }
+]

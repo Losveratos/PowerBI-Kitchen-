@@ -1,0 +1,113 @@
+{
+  "name": "Lager und Bestände · Mockup-Fragment",
+  "$comment": "Kachel-Optik und Farben aus `design` als Theme-Fragment. In ein bestehendes Theme mergen (Skill reports:modifying-theme-json bzw. powerbi-design-framework), danach die background/border/dropShadow-Schritte aus chrome-batch.json weglassen. Seitenhintergrund #F4F4F1 setzt `pbir pages background`, Akzentfarbe #C25A2D steckt in Nav-Buttons und Burger. good/bad kommen aus der Varianz-Palette `teal`. Typografie aus design.typography (Basis 1280 px, ×1.0, k 2.7): Titel 32.4 px = 24.5 pt, Untertitel 25.65 px = 19 pt, Diagrammbeschriftung 24.3 px = 18 pt; Kacheln mit eigener Skalierung stehen als title/subTitle.fontSize in chrome-batch.json.",
+  "background": "#F4F4F1",
+  "foreground": "#0F1E2E",
+  "tableAccent": "#C25A2D",
+  "good": "#1E8F9E",
+  "bad": "#D64541",
+  "neutral": "#6B7280",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E1DFD6"
+              }
+            },
+            "radius": 22
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false,
+            "preset": "BottomRight",
+            "color": {
+              "solid": {
+                "color": "#0F1E2E"
+              }
+            },
+            "transparency": 85
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontSize": 24.5,
+            "fontColor": {
+              "solid": {
+                "color": "#0F1E2E"
+              }
+            }
+          }
+        ],
+        "subTitle": [
+          {
+            "fontSize": 19
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EAE8E1"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F4F4F1"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  },
+  "textClasses": {
+    "largeTitle": {
+      "fontSize": 24.5,
+      "color": "#0F1E2E"
+    },
+    "title": {
+      "fontSize": 18,
+      "color": "#0F1E2E"
+    },
+    "label": {
+      "fontSize": 18
+    }
+  },
+  "dataColors": [
+    "#2F6F85",
+    "#8C8C8C",
+    "#3D3D3D",
+    "#6B6B6B",
+    "#7FA3B3",
+    "#A6A6A6",
+    "#262626",
+    "#595959"
+  ]
+}

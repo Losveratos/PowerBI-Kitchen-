@@ -1,0 +1,164 @@
+[
+  {
+    "visual_type": "shape",
+    "name": "chrome_header_bg",
+    "title": "Kopfband",
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 96
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_header_rule",
+    "title": "Kopfband-Unterkante",
+    "x": 0,
+    "y": 95,
+    "width": 1920,
+    "height": 1
+  },
+  {
+    "visual_type": "actionButton",
+    "name": "chrome_burger",
+    "title": "Men\u00fc",
+    "x": 24,
+    "y": 24,
+    "width": 48,
+    "height": 48
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_logo",
+    "title": "Logo",
+    "x": 93,
+    "y": 25,
+    "width": 132,
+    "height": 45
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_header_title",
+    "title": "Kopfband-Titel",
+    "x": 246,
+    "y": 17,
+    "width": 1650,
+    "height": 37
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_header_subtitle",
+    "title": "Kopfband-Untertitel",
+    "x": 246,
+    "y": 54,
+    "width": 1650,
+    "height": 24
+  },
+  {
+    "visual_type": "actionButton",
+    "name": "chrome_chip_1",
+    "title": "Aktuelles Jahr",
+    "x": 24,
+    "y": 103,
+    "width": 161,
+    "height": 30
+  },
+  {
+    "visual_type": "actionButton",
+    "name": "chrome_chip_2",
+    "title": "Top-Regionen",
+    "x": 194,
+    "y": 103,
+    "width": 143,
+    "height": 30
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_menu_bg",
+    "title": "Men\u00fc-Panel",
+    "x": 0,
+    "y": 96,
+    "width": 300,
+    "height": 948
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_menu_title",
+    "title": "Men\u00fc-\u00dcberschrift",
+    "x": 24,
+    "y": 114,
+    "width": 210,
+    "height": 24
+  },
+  {
+    "visual_type": "actionButton",
+    "name": "chrome_menu_close",
+    "title": "Men\u00fc schlie\u00dfen",
+    "x": 246,
+    "y": 108,
+    "width": 42,
+    "height": 36
+  },
+  {
+    "visual_type": "actionButton",
+    "name": "chrome_nav_1",
+    "title": "\u00dcbersicht",
+    "x": 15,
+    "y": 162,
+    "width": 270,
+    "height": 48
+  },
+  {
+    "visual_type": "actionButton",
+    "name": "chrome_nav_2",
+    "title": "Filter",
+    "x": 15,
+    "y": 222,
+    "width": 270,
+    "height": 48
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_filter_bg",
+    "title": "Filter-Panel",
+    "x": 1620,
+    "y": 96,
+    "width": 300,
+    "height": 948
+  },
+  {
+    "visual_type": "actionButton",
+    "name": "chrome_filter_close",
+    "title": "Filter schlie\u00dfen",
+    "x": 1866,
+    "y": 108,
+    "width": 42,
+    "height": 36
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_footer_bg",
+    "title": "Fu\u00dfleiste",
+    "x": 0,
+    "y": 1044,
+    "width": 1920,
+    "height": 36
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_footer_rule",
+    "title": "Fu\u00dfleiste Oberkante",
+    "x": 0,
+    "y": 1044,
+    "width": 1920,
+    "height": 1
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_footer_text",
+    "title": "Fu\u00dfleisten-Text",
+    "x": 24,
+    "y": 1045,
+    "width": 1872,
+    "height": 35
+  }
+]

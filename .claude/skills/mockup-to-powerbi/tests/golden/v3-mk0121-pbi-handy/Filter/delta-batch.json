@@ -1,0 +1,438 @@
+{
+  "version": 2,
+  "name": "mockup delta · Filter",
+  "root": "Test.Report",
+  "stop_on_error": false,
+  "steps": [
+    {
+      "id": "move-mk_tr9lrxv",
+      "op": "move",
+      "select": "Filter.Page/mk_tr9lrxv.Visual",
+      "x": 43,
+      "y": 194,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-mk_tr9lrxv",
+      "op": "resize",
+      "select": "Filter.Page/mk_tr9lrxv.Visual",
+      "width": 994,
+      "height": 187,
+      "continue_on_error": true
+    },
+    {
+      "id": "clear-mk_tr9lrxv",
+      "op": "bind",
+      "select": "Filter.Page/mk_tr9lrxv.Visual",
+      "continue_on_error": true,
+      "clear": [
+        "Values"
+      ]
+    },
+    {
+      "id": "bind-mk_tr9lrxv",
+      "op": "bind",
+      "select": "Filter.Page/mk_tr9lrxv.Visual",
+      "continue_on_error": true,
+      "add": [
+        "Values:DimDate.Year"
+      ]
+    },
+    {
+      "id": "move-mk_pr6rcoy",
+      "op": "move",
+      "select": "Filter.Page/mk_pr6rcoy.Visual",
+      "x": 43,
+      "y": 413,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-mk_pr6rcoy",
+      "op": "resize",
+      "select": "Filter.Page/mk_pr6rcoy.Visual",
+      "width": 994,
+      "height": 187,
+      "continue_on_error": true
+    },
+    {
+      "id": "clear-mk_pr6rcoy",
+      "op": "bind",
+      "select": "Filter.Page/mk_pr6rcoy.Visual",
+      "continue_on_error": true,
+      "clear": [
+        "Values"
+      ]
+    },
+    {
+      "id": "bind-mk_pr6rcoy",
+      "op": "bind",
+      "select": "Filter.Page/mk_pr6rcoy.Visual",
+      "continue_on_error": true,
+      "add": [
+        "Values:DimWarehouse.Warehouse"
+      ]
+    },
+    {
+      "id": "move-mk_9gjv1eh",
+      "op": "move",
+      "select": "Filter.Page/mk_9gjv1eh.Visual",
+      "x": 43,
+      "y": 632,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-mk_9gjv1eh",
+      "op": "resize",
+      "select": "Filter.Page/mk_9gjv1eh.Visual",
+      "width": 994,
+      "height": 187,
+      "continue_on_error": true
+    },
+    {
+      "id": "clear-mk_9gjv1eh",
+      "op": "bind",
+      "select": "Filter.Page/mk_9gjv1eh.Visual",
+      "continue_on_error": true,
+      "clear": [
+        "Values"
+      ]
+    },
+    {
+      "id": "bind-mk_9gjv1eh",
+      "op": "bind",
+      "select": "Filter.Page/mk_9gjv1eh.Visual",
+      "continue_on_error": true,
+      "add": [
+        "Values:DimArticle.ArticleGroup"
+      ]
+    },
+    {
+      "id": "move-mk_rkju28s",
+      "op": "move",
+      "select": "Filter.Page/mk_rkju28s.Visual",
+      "x": 43,
+      "y": 851,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-mk_rkju28s",
+      "op": "resize",
+      "select": "Filter.Page/mk_rkju28s.Visual",
+      "width": 994,
+      "height": 187,
+      "continue_on_error": true
+    },
+    {
+      "id": "clear-mk_rkju28s",
+      "op": "bind",
+      "select": "Filter.Page/mk_rkju28s.Visual",
+      "continue_on_error": true,
+      "clear": [
+        "Values"
+      ]
+    },
+    {
+      "id": "bind-mk_rkju28s",
+      "op": "bind",
+      "select": "Filter.Page/mk_rkju28s.Visual",
+      "continue_on_error": true,
+      "add": [
+        "Values:DimArticle.ABCClass"
+      ]
+    },
+    {
+      "id": "move-mk_slicer_Year_p2",
+      "op": "move",
+      "select": "Filter.Page/mk_slicer_Year_p2.Visual",
+      "x": 567,
+      "y": 183,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-mk_slicer_Year_p2",
+      "op": "resize",
+      "select": "Filter.Page/mk_slicer_Year_p2.Visual",
+      "width": 486,
+      "height": 140,
+      "continue_on_error": true
+    },
+    {
+      "id": "clear-mk_slicer_Year_p2",
+      "op": "bind",
+      "select": "Filter.Page/mk_slicer_Year_p2.Visual",
+      "continue_on_error": true,
+      "clear": [
+        "Values"
+      ]
+    },
+    {
+      "id": "bind-mk_slicer_Year_p2",
+      "op": "bind",
+      "select": "Filter.Page/mk_slicer_Year_p2.Visual",
+      "continue_on_error": true,
+      "add": [
+        "Values:DimDate.Year"
+      ]
+    },
+    {
+      "id": "move-mk_slicer_Warehouse_p2",
+      "op": "move",
+      "select": "Filter.Page/mk_slicer_Warehouse_p2.Visual",
+      "x": 567,
+      "y": 342,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-mk_slicer_Warehouse_p2",
+      "op": "resize",
+      "select": "Filter.Page/mk_slicer_Warehouse_p2.Visual",
+      "width": 486,
+      "height": 140,
+      "continue_on_error": true
+    },
+    {
+      "id": "clear-mk_slicer_Warehouse_p2",
+      "op": "bind",
+      "select": "Filter.Page/mk_slicer_Warehouse_p2.Visual",
+      "continue_on_error": true,
+      "clear": [
+        "Values"
+      ]
+    },
+    {
+      "id": "bind-mk_slicer_Warehouse_p2",
+      "op": "bind",
+      "select": "Filter.Page/mk_slicer_Warehouse_p2.Visual",
+      "continue_on_error": true,
+      "add": [
+        "Values:DimWarehouse.Warehouse"
+      ]
+    },
+    {
+      "id": "move-mk_slicer_ArticleGroup_p2",
+      "op": "move",
+      "select": "Filter.Page/mk_slicer_ArticleGroup_p2.Visual",
+      "x": 567,
+      "y": 501,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-mk_slicer_ArticleGroup_p2",
+      "op": "resize",
+      "select": "Filter.Page/mk_slicer_ArticleGroup_p2.Visual",
+      "width": 486,
+      "height": 140,
+      "continue_on_error": true
+    },
+    {
+      "id": "clear-mk_slicer_ArticleGroup_p2",
+      "op": "bind",
+      "select": "Filter.Page/mk_slicer_ArticleGroup_p2.Visual",
+      "continue_on_error": true,
+      "clear": [
+        "Values"
+      ]
+    },
+    {
+      "id": "bind-mk_slicer_ArticleGroup_p2",
+      "op": "bind",
+      "select": "Filter.Page/mk_slicer_ArticleGroup_p2.Visual",
+      "continue_on_error": true,
+      "add": [
+        "Values:DimArticle.ArticleGroup"
+      ]
+    },
+    {
+      "id": "move-chrome_header_bg",
+      "op": "move",
+      "select": "Filter.Page/chrome_header_bg.Visual",
+      "x": 0,
+      "y": 0,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_bg",
+      "op": "resize",
+      "select": "Filter.Page/chrome_header_bg.Visual",
+      "width": 1080,
+      "height": 151,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_header_rule",
+      "op": "move",
+      "select": "Filter.Page/chrome_header_rule.Visual",
+      "x": 0,
+      "y": 150,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_rule",
+      "op": "resize",
+      "select": "Filter.Page/chrome_header_rule.Visual",
+      "width": 1080,
+      "height": 1,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_burger",
+      "op": "move",
+      "select": "Filter.Page/chrome_burger.Visual",
+      "x": 43,
+      "y": 32,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_burger",
+      "op": "resize",
+      "select": "Filter.Page/chrome_burger.Visual",
+      "width": 86,
+      "height": 86,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_header_title",
+      "op": "move",
+      "select": "Filter.Page/chrome_header_title.Visual",
+      "x": 167,
+      "y": 20,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_title",
+      "op": "resize",
+      "select": "Filter.Page/chrome_header_title.Visual",
+      "width": 870,
+      "height": 67,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_header_subtitle",
+      "op": "move",
+      "select": "Filter.Page/chrome_header_subtitle.Visual",
+      "x": 167,
+      "y": 87,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_subtitle",
+      "op": "resize",
+      "select": "Filter.Page/chrome_header_subtitle.Visual",
+      "width": 870,
+      "height": 43,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_filter_bg",
+      "op": "move",
+      "select": "Filter.Page/chrome_filter_bg.Visual",
+      "x": 540,
+      "y": 151,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_filter_bg",
+      "op": "resize",
+      "select": "Filter.Page/chrome_filter_bg.Visual",
+      "width": 540,
+      "height": 1618,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_filter_close",
+      "op": "move",
+      "select": "Filter.Page/chrome_filter_close.Visual",
+      "x": 982,
+      "y": 173,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_filter_close",
+      "op": "resize",
+      "select": "Filter.Page/chrome_filter_close.Visual",
+      "width": 76,
+      "height": 65,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_footer_bg",
+      "op": "move",
+      "select": "Filter.Page/chrome_footer_bg.Visual",
+      "x": 0,
+      "y": 1769,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_footer_bg",
+      "op": "resize",
+      "select": "Filter.Page/chrome_footer_bg.Visual",
+      "width": 1080,
+      "height": 151,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_footer_rule",
+      "op": "move",
+      "select": "Filter.Page/chrome_footer_rule.Visual",
+      "x": 0,
+      "y": 1769,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_footer_rule",
+      "op": "resize",
+      "select": "Filter.Page/chrome_footer_rule.Visual",
+      "width": 1080,
+      "height": 1,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_nav_1",
+      "op": "move",
+      "select": "Filter.Page/chrome_nav_1.Visual",
+      "x": 0,
+      "y": 1770,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_nav_1",
+      "op": "resize",
+      "select": "Filter.Page/chrome_nav_1.Visual",
+      "width": 540,
+      "height": 150,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_nav_2",
+      "op": "move",
+      "select": "Filter.Page/chrome_nav_2.Visual",
+      "x": 540,
+      "y": 1770,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_nav_2",
+      "op": "resize",
+      "select": "Filter.Page/chrome_nav_2.Visual",
+      "width": 540,
+      "height": 150,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_tab_mark",
+      "op": "move",
+      "select": "Filter.Page/chrome_tab_mark.Visual",
+      "x": 659,
+      "y": 1769,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_tab_mark",
+      "op": "resize",
+      "select": "Filter.Page/chrome_tab_mark.Visual",
+      "width": 302,
+      "height": 7,
+      "continue_on_error": true
+    }
+  ]
+}

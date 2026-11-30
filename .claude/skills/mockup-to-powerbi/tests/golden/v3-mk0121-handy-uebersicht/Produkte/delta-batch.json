@@ -1,0 +1,264 @@
+{
+  "version": 2,
+  "name": "mockup delta · Produkte",
+  "root": "Test.Report",
+  "stop_on_error": false,
+  "steps": [
+    {
+      "id": "move-chrome_header_bg",
+      "op": "move",
+      "select": "Produkte.Page/chrome_header_bg.Visual",
+      "x": 0,
+      "y": 0,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_bg",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_header_bg.Visual",
+      "width": 1080,
+      "height": 151,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_header_rule",
+      "op": "move",
+      "select": "Produkte.Page/chrome_header_rule.Visual",
+      "x": 0,
+      "y": 150,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_rule",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_header_rule.Visual",
+      "width": 1080,
+      "height": 1,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_burger",
+      "op": "move",
+      "select": "Produkte.Page/chrome_burger.Visual",
+      "x": 43,
+      "y": 32,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_burger",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_burger.Visual",
+      "width": 86,
+      "height": 86,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_header_title",
+      "op": "move",
+      "select": "Produkte.Page/chrome_header_title.Visual",
+      "x": 167,
+      "y": 20,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_title",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_header_title.Visual",
+      "width": 870,
+      "height": 67,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_header_subtitle",
+      "op": "move",
+      "select": "Produkte.Page/chrome_header_subtitle.Visual",
+      "x": 167,
+      "y": 87,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_subtitle",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_header_subtitle.Visual",
+      "width": 870,
+      "height": 43,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_chip_1",
+      "op": "move",
+      "select": "Produkte.Page/chrome_chip_1.Visual",
+      "x": 43,
+      "y": 164,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_chip_1",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_chip_1.Visual",
+      "width": 207,
+      "height": 54,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_chip_2",
+      "op": "move",
+      "select": "Produkte.Page/chrome_chip_2.Visual",
+      "x": 266,
+      "y": 164,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_chip_2",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_chip_2.Visual",
+      "width": 191,
+      "height": 54,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_filter_bg",
+      "op": "move",
+      "select": "Produkte.Page/chrome_filter_bg.Visual",
+      "x": 540,
+      "y": 151,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_filter_bg",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_filter_bg.Visual",
+      "width": 540,
+      "height": 1618,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_filter_title",
+      "op": "move",
+      "select": "Produkte.Page/chrome_filter_title.Visual",
+      "x": 567,
+      "y": 183,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_filter_title",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_filter_title.Visual",
+      "width": 399,
+      "height": 43,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_filter_close",
+      "op": "move",
+      "select": "Produkte.Page/chrome_filter_close.Visual",
+      "x": 982,
+      "y": 173,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_filter_close",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_filter_close.Visual",
+      "width": 76,
+      "height": 65,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_footer_bg",
+      "op": "move",
+      "select": "Produkte.Page/chrome_footer_bg.Visual",
+      "x": 0,
+      "y": 1769,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_footer_bg",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_footer_bg.Visual",
+      "width": 1080,
+      "height": 151,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_footer_rule",
+      "op": "move",
+      "select": "Produkte.Page/chrome_footer_rule.Visual",
+      "x": 0,
+      "y": 1769,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_footer_rule",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_footer_rule.Visual",
+      "width": 1080,
+      "height": 1,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_nav_1",
+      "op": "move",
+      "select": "Produkte.Page/chrome_nav_1.Visual",
+      "x": 0,
+      "y": 1770,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_nav_1",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_nav_1.Visual",
+      "width": 360,
+      "height": 150,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_nav_2",
+      "op": "move",
+      "select": "Produkte.Page/chrome_nav_2.Visual",
+      "x": 360,
+      "y": 1770,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_nav_2",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_nav_2.Visual",
+      "width": 360,
+      "height": 150,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_nav_3",
+      "op": "move",
+      "select": "Produkte.Page/chrome_nav_3.Visual",
+      "x": 720,
+      "y": 1770,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_nav_3",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_nav_3.Visual",
+      "width": 360,
+      "height": 150,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_tab_mark",
+      "op": "move",
+      "select": "Produkte.Page/chrome_tab_mark.Visual",
+      "x": 799,
+      "y": 1769,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_tab_mark",
+      "op": "resize",
+      "select": "Produkte.Page/chrome_tab_mark.Visual",
+      "width": 202,
+      "height": 7,
+      "continue_on_error": true
+    }
+  ]
+}

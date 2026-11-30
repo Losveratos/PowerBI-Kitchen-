@@ -299,6 +299,16 @@
             "footerBackground": {
               "$ref": "#/$defs/hex",
               "description": "optional: Fussleisten-Band (sonst Seitenhintergrund)"
+            },
+            "brand": {
+              "type": "object",
+              "description": "Ab Tool 0.7.2: Firmenfarben (Reiter Design, Farbschema). palette = bis zu acht Farben, active = true, wenn das Farbschema Firmenfarben gewaehlt ist.",
+              "properties": {
+                "name": { "type": "string" },
+                "palette": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/hex" } },
+                "source": { "type": "string" },
+                "active": { "type": "boolean" }
+              }
             }
           }
         },
@@ -306,11 +316,12 @@
           "$ref": "#/$defs/typography"
         },
         "nativePalette": {
-          "description": "Ab Tool 0.4.7. Farbschema der Skizzen fuer native Visuals: neutral | pbi | kitchen (nur Skizze; im Bericht regelt das Theme die Datenfarben).",
+          "description": "Ab Tool 0.4.7. Farbschema der Skizzen fuer native Visuals: neutral | pbi | kitchen, ab Tool 0.7.2 brand (Firmenfarben aus design.colors.brand.palette). Nur Skizze; im Bericht regelt das Theme die Datenfarben.",
           "enum": [
             "neutral",
             "pbi",
-            "kitchen"
+            "kitchen",
+            "brand"
           ]
         },
         "sourceReport": {
@@ -342,7 +353,7 @@
         },
         "chips": {
           "type": "object",
-          "description": "Chip-Zeile unter dem Kopfband (ab Tool 0.7.0): gespeicherte Filter als Chips. Nur vorhanden, wenn es gespeicherte Filter gibt. In Power BI je Filter ein Lesezeichen plus Schaltfläche (Issue BOOKMARKS_SAVED_FILTERS).",
+          "description": "Chip-Zeile unter dem Kopfband (ab Tool 0.7.0): gespeicherte Filter als Chips. Nur vorhanden, wenn es gespeicherte Filter gibt und (ab Tool 0.12.1) die Chip-Zeile eingeschaltet ist; ausgeschaltet fehlt die Zone, die Kacheln nutzen den Platz. In Power BI je Filter ein Lesezeichen plus Schaltfläche (Issue BOOKMARKS_SAVED_FILTERS).",
           "properties": {
             "x": {
               "type": "number"
@@ -422,7 +433,8 @@
                 "header",
                 "footer",
                 "off",
-                "burger"
+                "burger",
+                "tabs"
               ]
             },
             "filterPanel": {
@@ -471,8 +483,10 @@
               "enum": [
                 "fullhd",
                 "hd",
-                "custom"
-              ]
+                "custom",
+                "phone"
+              ],
+              "description": "phone ab Tool 0.7.1 (Handy-Format, canvas.form = phone)."
             }
           }
         },
@@ -651,7 +665,19 @@
           "type": "boolean"
         },
         "burger": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "true, wenn das Filter-Panel im Burger liegt (zones.filter.mode = burger)."
+        },
+        "burgerNav": {
+          "type": "boolean",
+          "description": "Ab Tool 0.8: die Seitennavigation liegt im Burger-Menue (navPosition = burger)."
+        },
+        "burgerPages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ab Tool 0.8: Seiten im Burger-Menue (Seiten mit Rolle nav), nur bei navPosition = burger."
         }
       }
     },
@@ -738,7 +764,7 @@
           ]
         },
         "nav": {
-          "description": "Ab Tool 0.4.3. Seitennamen der Navigation, wenn navPosition \"footer\" ist; sonst leer.",
+          "description": "Ab Tool 0.4.3. Seitennamen der Navigation, wenn navPosition \"footer\" oder (ab 0.7.1) \"tabs\" ist (Tabs: hoechstens fuenf); sonst leer.",
           "type": "array",
           "items": {
             "type": "string"
@@ -746,15 +772,21 @@
         },
         "navPosition": {
           "$ref": "#/$defs/navPosition"
+        },
+        "tabBar": {
+          "type": "boolean",
+          "description": "Ab Tool 0.7.1: true bei navPosition = tabs (die Fusszone ist die Tab-Leiste, ohne Fusstext)."
         }
       }
     },
     "navPosition": {
-      "description": "Ab Tool 0.4.3. Wo die Seitennavigation sitzt. `zones.header.navOn` ist die Kurzform fuer navPosition == \"header\".",
+      "description": "Ab Tool 0.4.3. Wo die Seitennavigation sitzt. `zones.header.navOn` ist die Kurzform fuer navPosition == \"header\". Ab Tool 0.7.1 tabs (Tab-Leiste in der Fusszone, hoechstens fuenf Seiten, Handy-Format) und ab 0.8 burger (Seiten im Burger-Menue, Namen in zones.header.burgerPages). Power BI kennt beides nicht: der Konverter baut Tabs als gleich breite Seiten-Schaltflaechen in der Fusszone und das Burger-Menue als ausgeblendetes Panel mit Lesezeichen.",
       "enum": [
         "header",
         "footer",
-        "off"
+        "off",
+        "tabs",
+        "burger"
       ]
     },
     "typography": {
@@ -931,6 +963,26 @@
         },
         "contentRect": {
           "$ref": "#/$defs/zone"
+        },
+        "viewGroup": {
+          "type": "string",
+          "description": "Ab Tool 0.8.0: Ansichten einer Seite (Schalter im Kopfband). ID der Hauptseite der Familie; nur vorhanden, wenn die Familie mehr als eine Seite hat. In Power BI sind das eigene Seiten (Issue VIEW_SWITCH)."
+        },
+        "viewLabel": {
+          "type": "string",
+          "description": "Ab Tool 0.8.0: Beschriftung dieser Ansicht im Schalter."
+        },
+        "views": {
+          "type": "array",
+          "description": "Ab Tool 0.8.0: alle Ansichten der Familie in Reihenfolge.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "label": { "type": "string" }
+            }
+          }
         },
         "visuals": {
           "type": "array",
@@ -1194,6 +1246,30 @@
         },
         "roles": {
           "type": "object"
+        },
+        "switchLabel": {
+          "type": "string",
+          "description": "Ab Tool 0.8.1: Visual-Wechsel an der Kachel. Beschriftung der gezeigten Fassung im Schalter."
+        },
+        "switchIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Ab Tool 0.8.1: Position der gezeigten Fassung im Schalter."
+        },
+        "alternatives": {
+          "type": "array",
+          "description": "Ab Tool 0.8.1: weitere Fassungen der Kachel (Visual-Wechsel). In Power BI je Fassung ein Visual plus Lesezeichen (Issue BOOKMARKS_TILE_SWITCH); der Konverter baut nur die gezeigte Fassung.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "kind": { "type": "string" },
+              "engine": { "enum": ["native", "ck", "deneb", "custom"] },
+              "chartKitchenMode": { "type": ["string", "null"] },
+              "title": { "type": "string" },
+              "roles": { "type": "object" }
+            }
+          }
         },
         "notes": {
           "type": [
