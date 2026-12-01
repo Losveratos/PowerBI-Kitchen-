@@ -124,8 +124,42 @@ def weights(r, rho, r_ge):
 
 
 def partial_r(r, rho, r_ge):
-    """Korrelation von g und y bei festgehaltenem e."""
+    """Korrelation von g und y bei festgehaltener latenter Bildungsneigung e (nicht: bei gleicher Abschlussgruppe)."""
     return (r - r_ge * rho) / math.sqrt((1 - r_ge ** 2) * (1 - rho ** 2))
+
+
+def pearson(xs, ys):
+    n = len(xs)
+    mx, my = sum(xs) / n, sum(ys) / n
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sxx = sum((x - mx) ** 2 for x in xs)
+    syy = sum((y - my) ** 2 for y in ys)
+    return sxy / math.sqrt(sxx * syy)
+
+
+def within_r(gs, ys, groups):
+    """Korrelation von g und y innerhalb der beobachteten Abschlussgruppen (gepoolt).
+
+    Anders als partial_r hält das nicht die stetige Bildungsneigung fest, sondern nur die
+    Gruppe. Innerhalb jeder Gruppe streut die Bildungsneigung weiter, deshalb ist dieser
+    Wert größer als die Partialkorrelation."""
+    k = max(groups) + 1
+    n = [0] * k
+    sg = [0.0] * k
+    sy = [0.0] * k
+    for g, y, c in zip(gs, ys, groups):
+        n[c] += 1
+        sg[c] += g
+        sy[c] += y
+    mg = [sg[i] / n[i] for i in range(k)]
+    my = [sy[i] / n[i] for i in range(k)]
+    sxy = sxx = syy = 0.0
+    for g, y, c in zip(gs, ys, groups):
+        dg, dy = g - mg[c], y - my[c]
+        sxy += dg * dy
+        sxx += dg * dg
+        syy += dy * dy
+    return sxy / math.sqrt(sxx * syy)
 
 
 def draw(n, seed, r_ge):

@@ -1,6 +1,7 @@
 {
  "stand": "24.11.2026",
- "hinweis": "Veröffentlichte Werte, auf die sich die Story stützt. Jede Zahl wurde am 24.11.2026 an der genannten Quelle abgerufen. Stufe A = amtliche Statistik, B = Metaanalyse oder Studie mit deutschen Daten, C = Studie aus einem anderen Land, kleine oder nicht zufällige Stichprobe, Arbeitspapier. Modellwerte (Stufe M) stehen nicht hier, sondern entstehen in scripts/build_story.py.",
+ "aktualisiert": "01.12.2026",
+ "hinweis": "Veröffentlichte Werte, auf die sich die Story stützt. Jede Zahl wurde am 24.11.2026 an der genannten Quelle oder der dort vermerkten Fassung geprüft, Ergänzungen am 01.12.2026. Stufe A = amtliche Statistik, B = Metaanalyse oder Studie mit deutschen Daten, C = Studie aus einem anderen Land, kleine oder nicht zufällige Stichprobe, Arbeitspapier oder Branchenbericht. Modellwerte (Stufe M) stehen nicht hier, sondern entstehen in scripts/build_story.py.",
  "werte": {
   "treppe": {
    "stand": "April 2025",
@@ -143,7 +144,8 @@
    "n_einkommen": 58758,
    "k_bildung": 59,
    "n_bildung": 84828,
-   "r_einkommen_label": "0,2 bis 0,3"
+   "r_einkommen_label": "0,2 bis 0,3",
+   "r_herkunft_bildung": 0.55
   },
   "roth": {
    "rho": 0.54,
@@ -166,7 +168,9 @@
    "n_de": 1296,
    "laender": 23,
    "mincer_de": 9.5,
-   "mincer_alle": 7.5
+   "mincer_alle": 7.5,
+   "mincer_de_kompetenz": 6.4,
+   "skill_de_schule": 14.8
   },
   "heineck": {
    "maenner": 4,
@@ -203,13 +207,13 @@
    "master_nicht": 11,
    "master_akad": 43,
    "promotion_nicht": 2,
-   "promotion_akad": 6
+   "promotion_akad": 6,
+   "zweiter_weg_nicht": 22
   },
   "iglu": {
    "obere": 510,
    "facharbeiter": 559,
-   "ungelernt": 575,
-   "faktor": 2.5
+   "ungelernt": 575
   },
   "chancen": {
    "kein_abi": 25.3,
@@ -288,7 +292,9 @@
   "kfw": {
    "akademisch": 34,
    "ohne_abschluss": 28,
-   "bev_akademisch": 23
+   "bev_akademisch": 23,
+   "unter30": 40,
+   "aus_studium_jung": 22
   },
   "dax": {
    "uni": 93,
@@ -431,7 +437,7 @@
    "zitat": "Statistische Ämter des Bundes und der Länder (2026): Gefährdung durch Armut, Tabelle AR3.0, Endergebnisse EU-SILC 2025.",
    "url": "https://www.statistikportal.de/de/sbe/ergebnisse/einkommen-armutsgefaehrdung-und-soziale-lebensbedingungen/gefaehrdung-durch-armut",
    "linktext": "statistikportal.de",
-   "hinweis": "Personen ab 16 Jahren, Bildungsstand nach ISCED."
+   "hinweis": "Personen ab 16 Jahren, Bildungsstand nach ISCED. Erhebungsjahr 2025, Einkommen des Jahres 2024."
   },
   {
    "id": "schulabgang",
@@ -455,7 +461,7 @@
    "zitat": "Strenze, T. (2007): Intelligence and socioeconomic success: A meta-analytic review of longitudinal research. Intelligence 35(5), 401–426.",
    "url": "https://doi.org/10.1016/j.intell.2006.09.004",
    "linktext": "doi.org",
-   "hinweis": "Überwiegend Studien aus den USA. Die Werte 0,56, 0,43 und 0,20 sind um Messfehler korrigiert; unkorrigiert und nach Stichprobengröße gewichtet sind es 0,48, 0,36 und 0,16."
+   "hinweis": "Überwiegend Studien aus den USA. Die Werte 0,56, 0,43 und 0,20 sind um Messfehler korrigiert; unkorrigiert und nach Stichprobengröße gewichtet sind es 0,48, 0,36 und 0,16. Herkunftsindex (SES) und Bildung: 0,55, ebenfalls korrigiert."
   },
   {
    "id": "deutschmann",
@@ -471,7 +477,7 @@
    "zitat": "Hanushek, Schwerdt, Wiederhold & Woessmann (2015): Returns to skills around the world: Evidence from PIAAC. European Economic Review 73, 103–130.",
    "url": "https://doi.org/10.1016/j.euroecorev.2014.10.006",
    "linktext": "doi.org",
-   "hinweis": "Geprüft an der Arbeitspapier-Fassung des ifo Instituts (2014). Vollzeitbeschäftigte von 35 bis 54 Jahren, Bruttostundenlohn, Erhebung 2011/12."
+   "hinweis": "Geprüft an der Arbeitspapier-Fassung des ifo Instituts (2014). Vollzeitbeschäftigte von 35 bis 54 Jahren, Bruttostundenlohn, Erhebung 2011/12. Koeffizienten in Log-Punkten (0,235 für Rechenkompetenz, 0,095 je Bildungsjahr); mit beiden Größen zugleich 0,148 und 0,064 (Tabelle 4). Querschnitt, keine Ursachenschätzung."
   },
   {
    "id": "heineck",
@@ -479,7 +485,7 @@
    "zitat": "Heineck, G. & Anger, S. (2010): The returns to cognitive abilities and personality traits in Germany. Labour Economics 17(3), 535–546.",
    "url": "https://doi.org/10.1016/j.labeco.2009.06.001",
    "linktext": "doi.org",
-   "hinweis": "Sozio-oekonomisches Panel 1991 bis 2006. Zahlen aus der Arbeitspapier-Fassung (SOEPpapers 124)."
+   "hinweis": "Sozio-oekonomisches Panel 1991 bis 2006, Testleistung aus einem 90-Sekunden-Symboltest (2006). Regression mit Kontrolle der Bildungsjahre. Für Frauen kein Zusammenhang mit dem Lohn. Zahlen aus der Arbeitspapier-Fassung (SOEPpapers 124)."
   },
   {
    "id": "roth",
@@ -503,7 +509,7 @@
    "zitat": "Stifterverband & McKinsey (2021/2022): Vom Arbeiterkind zum Doktor; Hochschul-Bildungs-Report 2020, Abschlussbericht.",
    "url": "https://stifterverband.org/download/file/fid/10426",
    "linktext": "stifterverband.org",
-   "hinweis": "Bis zum Studienanfang Geburtsjahrgänge 1992 bis 1998 (Daten des DZHW), danach Datenstand 2019, keine echte Kohorte."
+   "hinweis": "Bis zum Studienanfang Geburtsjahrgänge 1992 bis 1998 (Daten des DZHW), danach Datenstand 2019, keine echte Kohorte. 22 % der Studienanfängerinnen und -anfänger aus Nichtakademikerfamilien kommen über eine nicht-gymnasiale Hochschulberechtigung."
   },
   {
    "id": "iglu",
@@ -511,7 +517,7 @@
    "zitat": "McElvany u. a. (Hrsg.) (2023): IGLU 2021. Lesekompetenz von Grundschulkindern im internationalen Vergleich und im Trend über 20 Jahre. Waxmann, Kapitel 11.",
    "url": "https://ifs.ep.tu-dortmund.de/storages/ifs-ep/r/Downloads_allgemein/Handreichung_Presse_IGLU.pdf",
    "linktext": "tu-dortmund.de",
-   "hinweis": "Geprüft an der Presse-Handreichung der Herausgeber (Tabelle 11.1), nicht am Berichtsband."
+   "hinweis": "Geprüft an der Presse-Handreichung der Herausgeber (Tabelle 11.1), nicht am Berichtsband. Gemessen ist die Gymnasialpräferenz der Lehrkräfte, erfragt als erwarteter Schulabschluss, nicht die formale Empfehlung."
   },
   {
    "id": "chancen",
@@ -559,7 +565,7 @@
    "zitat": "KfW Research (2026): KfW-Gründungsmonitor 2026, mit Tabellenband.",
    "url": "https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Gründungsmonitor/KfW-Gründungsmonitor-2026.pdf",
    "linktext": "kfw.de",
-   "hinweis": "Bevölkerungsbefragung, alle Existenzgründungen des Jahres 2025."
+   "hinweis": "Bevölkerungsbefragung, alle Existenzgründungen des Jahres 2025. Neben- und Vollerwerb zusammen; 40 % der Gründenden sind unter 30 Jahre alt, ein Fünftel von ihnen gründete aus dem Studium heraus."
   },
   {
    "id": "dsm",
@@ -599,7 +605,7 @@
    "zitat": "Wai, J. & Rindermann, H. (2017): What goes into high educational and occupational achievement? Education, brains, hard work, networks, and other factors. High Ability Studies 28(1), 127–145.",
    "url": "https://doi.org/10.1080/13598139.2017.1302874",
    "linktext": "doi.org",
-   "hinweis": "USA. Die Restgruppe mischt „kein College“ und „keine Angabe“; der Anteil ohne College liegt also höchstens bei knapp 9 Prozent."
+   "hinweis": "USA. Die Restgruppe mischt „kein College“ und „keine Angabe“; der Anteil ohne College liegt also höchstens bei knapp 9 Prozent. Die 11.745 Personen umfassen Firmenchefs, Bundesrichter, Politiker, Milliardäre, Journalisten und weitere Eliten."
   },
   {
    "id": "iab-leben",
@@ -607,7 +613,23 @@
    "zitat": "Schmillen, A. & Stüber, H. (2014): Bildung lohnt sich ein Leben lang. IAB-Kurzbericht 1/2014.",
    "url": "https://doku.iab.de/kurzber/2014/kb0114.pdf",
    "linktext": "iab.de",
-   "hinweis": "Entgelte 2008 bis 2010, nicht an die Preise von heute angepasst, Löhne nur bis zur Beitragsbemessungsgrenze."
+   "hinweis": "Entgelte 2008 bis 2010 in Preisen von 2010, durchgehende Vollzeit unterstellt. „Ohne Ausbildung“ heißt ohne Berufsausbildung und ohne Abitur, „mit Hochschulabschluss“ Universität (Fachhochschule 2,0 Millionen Euro). Entgelte über der Beitragsbemessungsgrenze sind geschätzt. Die Autoren weisen darauf hin, dass die Bildungsentscheidung nicht zufällig ist."
+  },
+  {
+   "id": "pischke",
+   "stufe": "B",
+   "zitat": "Pischke, J.-S. & von Wachter, T. (2008): Zero Returns to Compulsory Schooling in Germany: Evidence and Interpretation. Review of Economics and Statistics 90(3), 592–598.",
+   "url": "https://doi.org/10.1162/rest.90.3.592",
+   "linktext": "doi.org",
+   "hinweis": "Verlängerung der Pflichtschulzeit in westdeutschen Ländern als natürliches Experiment. Abgerufen am 01.12.2026."
+  },
+  {
+   "id": "dustmann",
+   "stufe": "B",
+   "zitat": "Dustmann, C., Puhani, P. A. & Schönberg, U. (2017): The Long-Term Effects of Early Track Choice. The Economic Journal 127(603), 1348–1380.",
+   "url": "https://doi.org/10.1111/ecoj.12419",
+   "linktext": "doi.org",
+   "hinweis": "Kinder, die wegen ihres Geburtsdatums knapp auf den höheren Schulzweig kamen; kein langfristiger Vorteil bei Bildung und Lohn. Geprüft an der Zusammenfassung der Arbeitspapier-Fassung (2014). Abgerufen am 01.12.2026."
   }
  ]
 }

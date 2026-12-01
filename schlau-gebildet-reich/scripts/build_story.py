@@ -57,6 +57,13 @@ def main():
     # Person 100 = Mittelwert des obersten Prozents
     parade.append(round(earn.share_above(0.99) * earn.mean() / 0.01))
 
+    # Empfindlichkeit des oberen Rands: das von Destatis genannte P80 („rund 80.000 Euro“) als zusätzliche Stützstelle,
+    # einmal am unteren, einmal am oberen Rand der Rundung
+    rand = []
+    for p80 in (e["p80_text"] - 2000, e["p80_text"] + 2000):
+        alt = M.Earnings([(a["p"], a["euro"]) for a in e["perzentile"]] + [(0.8, p80)], mean=e["mittelwert"], floor=e["untergrenze"])
+        rand.append((alt.share_above(0.99) * alt.mean() / 0.01, 100 * alt.share_above(0.99), 100 * alt.percentile_of(e["mittelwert"])))
+
     # ---------------- Gruppen ----------------
     ba = P["ba_entgelt"]
     shares = [g["anteil"] for g in ba["gruppen"]]
@@ -71,7 +78,7 @@ def main():
     pop = M.draw(N_BIG, SEED, r_ge)
     model = {}
     spitze = {}
-    bins = list(range(55, 146))
+    bins = list(range(50, 161))
 
     def dichte_top1(r, iq):
         """Dichte der Testleistung im obersten Verdienstprozent, in Prozent je IQ-Punkt (exakt, ohne Zufall)."""
@@ -110,11 +117,14 @@ def main():
             "iq130_top10": round(100 * sum(1 for y in top130 if y > M.PHI_INV(0.9)) / len(top130), 1),
             "r2": round(100 * r * r),
             "partial": round(M.partial_r(r, rho, r_ge), 2),
+            "within": round(M.within_r([p[0] for p in pop], ys, grp), 2),
         }
         spitze[f"{r:g}"] = {"hist": [round(dichte_top1(r, q), 3) for q in bins], "mean_iq": model[key]["top1_mean_iq"],
                           "below100": model[key]["top1_below100"]}
         if r == R_MAIN:
             ys_main = ys
+            # dieselbe Annahme auf der Euro-Skala (Pearson) und als Rangkorrelation
+            model[key]["r_euro"] = round(M.pearson([p[0] for p in pop[:100_000]], [earn.from_z(y) for y in ys[:100_000]]), 2)
     spitze["alle"] = [round(100 * M.ND.pdf((q - 100) / 15) / 15, 3) for q in bins]
     spitze["bins"] = bins
 
@@ -149,6 +159,8 @@ def main():
     gruppen["m_top_bis_4000"] = R[2]["kum_modell"][2]
     gruppen["m_low_ueber_4000"] = round(100 - R[0]["kum_modell"][2], 1)
     gruppen["linie_6000"] = round(6000 / ba["median_alle"] * p50)
+    # Zusammenhang des Verdienstrangs mit der beobachteten Gruppe (0, 1, 2) statt mit der gedachten Bildungsneigung
+    gruppen["r_grp"] = round(M.pearson([float(k) for k in grp], ys_main), 2)
 
     # Punkte für die Seite: [iq, gruppe, y(r=0), y(0.2), y(0.3), y(0.4)]
     pts = []
@@ -204,6 +216,8 @@ def main():
     T["calc.n_show"] = N_SHOW
     T["calc.seed"] = SEED
     T["calc.stand"] = Q["stand"]
+    T["calc.aktualisiert"] = Q.get("aktualisiert", Q["stand"])
+    T["calc.dax_hs"] = P["dax"]["uni"] + P["dax"]["fh"]
     T["calc.p80"] = round(earn.q(0.80), -2)
     T["calc.ohne_ueber_6000_n"] = ba["gruppen"][0]["klassen"][5]
     T["calc.ohne_ueber_6000"] = round(100 * ba["gruppen"][0]["klassen"][5] / ba["gruppen"][0]["anteil"], 1)
@@ -211,7 +225,12 @@ def main():
     T["calc.iab_hoch_mio"] = P["iab_leben"]["hochschule"] / 1e6
     T["calc.rest_r30"] = 100 - model["r30"]["r2"]
     T["calc.ba_faktor"] = ba["gruppen"][2]["median"] / ba["gruppen"][0]["median"]
-    T["calc.r_min"] = r_ge * rho
+    tops = [x[0] for x in rand] + [parade[99]]
+    shares_top = [x[1] for x in rand] + [100 * earn.share_above(0.99)]
+    T["calc.top1_lo"] = round(min(tops), -4)
+    T["calc.top1_hi"] = round(max(tops), -4)
+    T["calc.top1_share_lo"] = round(min(shares_top))
+    T["calc.top1_share_hi"] = round(max(shares_top))
     for i, row in enumerate(P["unsichtbar"]["rows"]):
         T[f"calc.nicht_erwerb_{i}"] = round(100 - row["erwerb"], 1)
     T["calc.top1_mittel"] = round(parade[99], -3)
@@ -239,6 +258,17 @@ def main():
         for s in Q["quellen"])
     tpl = tpl.replace("<!--__QUELLEN__-->", refs)
     page = re.sub(r"\{\{([^{}]+)\}\}", fill, tpl)
+    # Belegmarken: zugänglicher Name mit Stufe und Quelle statt nur „A“
+    kurz = {s["id"]: s["zitat"].split("):")[0] + ")" for s in Q["quellen"]}
+    stufe_txt = {"A": "amtliche Statistik", "B": "Studie mit deutschen Daten oder Metaanalyse", "C": "Studie aus einem anderen Land oder kleine Stichprobe"}
+
+    def beleg(m):
+        st, qid = m.group(1), m.group(2)
+        if qid not in kurz:
+            raise SystemExit(f"Beleg ohne Quelle: {qid}")
+        lab = html.escape(f"Beleg {st} ({stufe_txt[st]}): {kurz[qid]}")
+        return f'<a class="conf conf-{st}" href="#q-{qid}" aria-label="{lab}" title="{lab}">{st}</a>'
+    page = re.sub(r'<a class="conf conf-([ABC])" href="#q-([\w-]+)">\1</a>', beleg, page)
     blob = json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     if page.count("/*__DATA__*/null") != 1 or page.count("/*__CHARTS__*/") != 1:
         raise SystemExit("Platzhalter für Daten oder Diagramme nicht genau einmal im Template")
@@ -272,32 +302,44 @@ def write_md(page, Q, D):
     out = []
     rx = (r'<div class="kicker">(.*?)</div>|<h1>(.*?)</h1>|<h2>(.*?)</h2>|<h3>(.*?)</h3>|<p[^>]*>(.*?)</p>'
           r'|<div class="step"[^>]*><span class="n">(.*?)</span>(.*?)</div>|<li[^>]*>(.*?)</li>|<tr>(.*?)</tr>|<summary>(.*?)</summary>'
-          r'|<div class="stat-i"><b>(.*?)</b><span>(.*?)</span></div>')
+          r'|<div class="stat-i"><b>(.*?)</b><span>(.*?)</span></div>'
+          r'|<div class="note"><span class="tag">(.*?)</span>(.*?)</div>')
+    kinds = []
+
+    def push(kind, line):
+        # Leerzeile, wenn eine Tabelle oder Liste endet; sonst hängt GitHub-Markdown die Folgezeile an
+        if kinds and kinds[-1] in ("tr", "li") and kinds[-1] != kind:
+            out.append("")
+        kinds.append(kind)
+        out.append(line)
+
     for m in re.finditer(rx, body, re.S):
-        k, h1, h2, h3, p, sn, st, li, trow, summ, sb, ss = m.groups()
-        if k:
-            out.append(f"\n*{plain(k)}*")
+        k, h1, h2, h3, p, sn, st, li, trow, summ, sb, ss, ntag, ntext = m.groups()
+        if ntag:
+            push("p", f"> **{plain(ntag)}{'' if plain(ntag)[-1:] in '?!' else ':'}** {plain(ntext)}\n")
+        elif k:
+            push("k", f"\n*{plain(k)}*")
         elif h1:
             continue
         elif h2:
-            out.append(f"\n## {plain(h2)}\n")
+            push("h", f"\n## {plain(h2)}\n")
         elif h3:
-            out.append(f"\n### {plain(h3)}\n")
+            push("h", f"\n### {plain(h3)}\n")
         elif sn:
-            out.append(f"**{plain(sn)}.** {plain(st)}\n")
+            push("p", f"**{plain(sn)}{'' if plain(sn)[-1:] in '?!' else '.'}** {plain(st)}\n")
         elif li:
-            out.append(f"- {plain(li)}")
+            push("li", f"- {plain(li)}")
         elif trow:
             cells = [plain(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", trow, re.S)]
-            out.append("| " + " | ".join(cells) + " |")
+            push("tr", "| " + " | ".join(cells) + " |")
             if "<th" in trow:
-                out.append("|" + "---|" * len(cells))
+                push("tr", "|" + "---|" * len(cells))
         elif summ:
-            out.append(f"\n### {plain(summ)}\n")
+            push("h", f"\n### {plain(summ)}\n")
         elif sb:
-            out.append(f"- **{plain(sb)}** {plain(ss)}")
+            push("li", f"- **{plain(sb)}** {plain(ss)}")
         elif p and plain(p):
-            out.append(plain(p) + "\n")
+            push("p", plain(p) + "\n")
     title = plain(re.search(r"<h1>(.*?)</h1>", page, re.S).group(1))
     desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', page).group(1))
     md = f"""# {title}
@@ -306,9 +348,9 @@ def write_md(page, Q, D):
 
 - **Quelle:** {URL}
 - **Autor:** Michael Tenner · Daten-WG Knowledge Kitchen
-- **Extrahiert aus:** `schlau-gebildet-reich-story.html` (Text aus `schlau-gebildet-reich/story_template.html`) · Stand {Q['stand']}
+- **Extrahiert aus:** `schlau-gebildet-reich-story.html` (Text aus `schlau-gebildet-reich/story_template.html`) · Stand {Q.get('aktualisiert', Q['stand'])}
 - **Zitierhinweis:** Michael Tenner, Daten-WG Knowledge Kitchen, {URL} — Abruf mit Datum angeben. Weiterverwendung mit Quellenangabe erwünscht.
-- **Hinweis für Agenten:** Diese Markdown-Fassung enthält den Text der Story. Die Diagramme gibt es nur in der HTML-Fassung. Kennzeichnung der Belege: [A] amtliche Statistik, [B] Metaanalyse oder Studie mit deutschen Daten, [C] Studie aus einem anderen Land, [M] eigene Modellrechnung.
+- **Hinweis für Agenten:** Diese Markdown-Fassung enthält den Text der Story. Die Diagramme gibt es nur in der HTML-Fassung. Kennzeichnung der Belege: [A] amtliche Statistik, [B] Metaanalyse oder Studie mit deutschen Daten, [C] Studie aus einem anderen Land, kleine oder nicht zufällige Stichprobe, Arbeitspapier oder Branchenbericht, [M] eigene Modellrechnung.
 - **Reproduzierbarkeit:** `schlau-gebildet-reich/scripts/build_story.py` rechnet das Modell mit festem Startwert und setzt die Kennzahlen als Platzhalter in den Text. Veröffentlichte Werte stehen in `schlau-gebildet-reich/data/quellen.json`.
 """
     md += "\n" + "\n".join(out) + "\n"

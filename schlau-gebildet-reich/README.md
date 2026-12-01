@@ -1,4 +1,4 @@
-# Die Treppe und die Wolke · Schulbildung, Intelligenz und Einkommen in Deutschland
+# Die Treppe und die Wolke · Bildungsabschluss, Intelligenz und Einkommen in Deutschland
 
 Scrollytelling-Datenstory in sieben Akten: Verdienst nach Abschluss (die Treppe), Testleistung und Verdienst
 einzelner Personen (die Wolke), das Dreieck aus Intelligenz, Bildung und Einkommen mit der Herkunft als vierter
@@ -55,9 +55,19 @@ schlau-gebildet-reich/
 - **Probe:** Die Entgeltklassen je Abschlussgruppe (Bundesagentur, Tabelle 3.1) gehen nicht in das Modell ein;
   die Seite stellt gemessene und modellierte Anteile nebeneinander.
 - **Bewusst nicht gezeigt:** Testleistung je Abschlussgruppe. Sie wäre eine reine Folge der Schnitte im Modell.
+- **„Bei gleichem Abschluss“:** `model.within_r` rechnet die Korrelation von Testleistung und Verdienstrang
+  innerhalb der drei beobachteten Gruppen (gepoolt). `model.partial_r` hält dagegen die gedachte, stetige
+  Bildungsneigung fest und fällt kleiner aus; die Seite zeigt beide und benennt den Unterschied.
+- **Oberer Rand:** Der Verdienst des obersten Prozents hängt an der Interpolation zwischen P50 und P90. Das Skript
+  rechnet zusätzlich mit P80 = 78.000 bzw. 82.000 Euro als Stützstelle und gibt die Spanne aus.
 
 ## Aktualisieren
 
 Neue Jahreswerte in `data/quellen.json` eintragen (Stand und Quelle anpassen), `build_story.py` laufen lassen und
 die Ausgabe lesen: Modell-Mediane gegen Zielwerte, `rho`, Pareto-Exponent. Danach die Seite in Desktop- und
 Handybreite durchscrollen, weil sich Beschriftungen mit den Werten verschieben.
+
+## Review
+
+`REVIEW-2026-12-01.md` enthält das Review aus fünf Perspektiven (Statistik, Bildungsforschung, Faktencheck,
+Data-Viz/UX, Sensitivity-Reading) und am Ende, was davon am 01.12.2026 umgesetzt ist und was offen bleibt.
