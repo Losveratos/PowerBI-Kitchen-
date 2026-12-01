@@ -43,7 +43,10 @@ die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.202
 - **Releases auf `main`**: ChartKitchen 1.58 bis 1.61 (PR #77, #93, #95), P&L 1.8.4 bis 1.11 (PR #77, #80, #94, #96).
   1.60 und 1.10 haben den Desktop-Test vom 29.11. bestanden, 1.61 und 1.11 sind ohne eigenen Termin freigegeben
   (bestätigt 01.12.). Für alle offen: Browser-Lauf ohne Netzwerk, Schwester-Repo, Showcase (dwg-cli, Fabric-Deploy).
-- **Story „Die Treppe und die Wolke“**: fertig auf `claude/confident-archimedes-1v3y8r`, noch nicht gemergt.
+- **Story „Die Treppe und die Wolke“** (`schlau-gebildet-reich-story.html`, live seit 01.12.2026): Schulbildung,
+  Intelligenz und Einkommen in Deutschland in sieben Akten, mit Belegstufen A/B/C/M und offenem Modell.
+  Seite und `md/schlau-gebildet-reich-story.md` sind **generiert** (`python3 -I schlau-gebildet-reich/scripts/build_story.py`);
+  veröffentlichte Werte in `schlau-gebildet-reich/data/quellen.json`. Offen: Begleit-Post, englische Fassung.
 - **Talk-Repo „one-model-three-stacks“**: Staging auf dem Arbeitsbranch, wartet auf das GitHub-Repo.
 - **Wohlstandsatlas** (`wohlstandsatlas.html`, Spielwiese): `wohlstandsatlas.html`, `wohlstandsatlas/atlas-data.js`
   (~5 MB) und `wohlstandsatlas/wohlstandsatlas-einheiten.csv` sind **generiert**, nicht von Hand ändern; die

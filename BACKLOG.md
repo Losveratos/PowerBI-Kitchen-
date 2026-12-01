@@ -25,9 +25,6 @@ _Stand: 2026-12-01 · Was als Nächstes kommt. Was **ist**, steht in [`STATUS.md
 
 ## P1 · jetzt
 
-- 👤 **Story „Die Treppe und die Wolke“ live bringen**: fertig auf Zweig `claude/confident-archimedes-1v3y8r`
-  (`schlau-gebildet-reich-story.html`, Daten, md-Fassung, Vorschaubild), nie gemergt. Prüfen, auf `main` mergen,
-  dann Feed, SEO und llms.txt nachziehen (`build_start_feed.js`, `build_seo.js`).
 - **Release-Nacharbeiten ChartKitchen 1.58–1.61 und P&L 1.8.4–1.11**: Browser-Lauf ohne Netzwerk steht für alle
   noch aus (Desktop-Freigabe ist erteilt, auch für 1.61 und 1.11).
 - **Schwester-Repo** `Losveratos/power-bi-custom-visuals-bydatenwg` auf ChartKitchen 1.61 und P&L 1.11 prüfen und nachziehen.
@@ -50,6 +47,7 @@ _Stand: 2026-12-01 · Was als Nächstes kommt. Was **ist**, steht in [`STATUS.md
   v0.23 live, die eigene EN-Seite ist vermutlich überholt; den Freeze-Fix prüfen, dann Zweig schließen.
 - **Folgenzahl in `llms.txt`** hängt nicht am Build und ist schon einmal veraltet (156 statt 167): in
   `build_learn_md.py` oder den kitchen-update-Ablauf aufnehmen.
+- **Story „Die Treppe und die Wolke“** (live seit 01.12.2026): Begleit-Post und englische Fassung entscheiden.
 
 ## P3 · später / Ideen
 
