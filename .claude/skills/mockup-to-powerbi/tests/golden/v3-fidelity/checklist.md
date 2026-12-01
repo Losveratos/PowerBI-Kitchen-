@@ -1,6 +1,6 @@
 # Checkliste vor dem Schreiben
 
-Mockup: **Treue-Testfall B1** · specVersion 3 (gelesen als v3) · Hash `fidelityb1` · 1 Seite(n) · Canvas 1920×1080 (uiScale ×1.5)
+Mockup: **Treue-Testfall B1** · specVersion 3 (gelesen als v4) · Hash `fidelityb1` · 1 Seite(n) · Canvas 1920×1080 (uiScale ×1.5)
 
 ## Berichtskopf
 

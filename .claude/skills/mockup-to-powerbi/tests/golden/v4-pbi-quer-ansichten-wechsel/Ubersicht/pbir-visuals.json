@@ -1,0 +1,41 @@
+[
+  {
+    "visual_type": "tableEx",
+    "name": "mk_07s584h_v2",
+    "title": "Tabelle",
+    "x": 24,
+    "y": 340,
+    "width": 1036,
+    "height": 679,
+    "fields": {
+      "Values": [
+        "DimDate.Month",
+        "_Measures.AC"
+      ]
+    }
+  },
+  {
+    "visual_type": "slicer",
+    "name": "mk_slicer_Region_p1",
+    "title": "Region",
+    "x": 1635,
+    "y": 147,
+    "width": 270,
+    "height": 78,
+    "fields": {
+      "Values": "DimRegion.Region"
+    }
+  },
+  {
+    "visual_type": "slicer",
+    "name": "mk_slicer_Year_p1",
+    "title": "Year",
+    "x": 1635,
+    "y": 235,
+    "width": 270,
+    "height": 141,
+    "fields": {
+      "Values": "DimDate.Year"
+    }
+  }
+]

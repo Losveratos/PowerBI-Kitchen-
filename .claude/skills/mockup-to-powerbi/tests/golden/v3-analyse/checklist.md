@@ -1,6 +1,6 @@
 # Checkliste vor dem Schreiben
 
-Mockup: **Analyse-Testfall** · specVersion 3 (gelesen als v3) · Hash `testhash` · 2 Seite(n) · Canvas 1280×720 (uiScale ×1.0)
+Mockup: **Analyse-Testfall** · specVersion 3 (gelesen als v4) · Hash `testhash` · 2 Seite(n) · Canvas 1280×720 (uiScale ×1.0)
 
 ## Berichtskopf
 

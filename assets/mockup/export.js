@@ -55,7 +55,7 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const MK = window.MK, CAT = window.MK_CATALOG, I18N = window.MK_I18N;
   // Version kommt aus der einen Konstante in app.js (window.MK_VERSION), nicht mehr als eigenes Literal
-  const TOOL = 'MockupKitchen byDatenWG', VER = window.MK_VERSION || '?', SPEC_VERSION = 3;
+  const TOOL = 'MockupKitchen byDatenWG', VER = window.MK_VERSION || '?', SPEC_VERSION = 4;
   // Wer baut aus der Spec? (meta.skill): Power BI und Wireframe über den Skill, die Fabric App über die dwg cli (M3)
   const SKILL_OF = { pbi: 'mockup-to-powerbi', wire: 'mockup-to-powerbi', app: 'dwg mockup import' };
   // Lage eines Rechtecks im Inhalt in Dritteln: tl, tc, tr, ml, mc, mr, bl, bc, br (Schlüssel exp.pos.*)
@@ -307,7 +307,8 @@
     // Die JSON-Rundreise sorgt dafür, dass genau das zählt, was die Datei schreibt (undefined fällt weg, NaN wird null);
     // so lässt sich der Hash aus der Spec allein nachrechnen.
     const core = JSON.parse(JSON.stringify({ canvas: { width: spec.canvas.width, height: spec.canvas.height }, design: spec.design, zones: spec.zones,
-      pages: spec.pages.map(p => Object.assign(p.role && p.role !== 'nav' ? { role: p.role } : {}, { name: p.name, question: p.question, visuals: p.visuals.map(v => ({ id: v.id, kind: v.kind, engine: v.engine, title: v.title, content: v.content, rect: v.rect, roles: v.roles, analysis: v.analysis, link: v.link, chartKitchenProps: v.chartKitchenProps, customVisualProps: v.customVisualProps, visualTemplate: v.visualTemplate })) })),
+      // specVersion 4: Ansichten (viewGroup, viewLabel, views) und Visual-Wechsel (switchLabel, switchIndex, alternatives) zählen mit
+      pages: spec.pages.map(p => Object.assign(p.role && p.role !== 'nav' ? { role: p.role } : {}, { name: p.name, question: p.question, viewGroup: p.viewGroup, viewLabel: p.viewLabel, views: p.views, visuals: p.visuals.map(v => ({ id: v.id, kind: v.kind, engine: v.engine, title: v.title, content: v.content, rect: v.rect, roles: v.roles, analysis: v.analysis, link: v.link, chartKitchenProps: v.chartKitchenProps, customVisualProps: v.customVisualProps, visualTemplate: v.visualTemplate, switchLabel: v.switchLabel, switchIndex: v.switchIndex, alternatives: v.alternatives })) })),
       fields: spec.fields.map(noDoc), newFields: spec.newFields.map(noDoc), links: spec.links }));
     spec.meta.specHash = fnv(canon(core));
     return spec;

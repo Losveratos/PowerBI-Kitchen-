@@ -1,0 +1,216 @@
+{
+  "version": 2,
+  "name": "mockup delta · Overview",
+  "root": "Test.Report",
+  "stop_on_error": false,
+  "steps": [
+    {
+      "id": "move-chrome_header_bg",
+      "op": "move",
+      "select": "Overview.Page/chrome_header_bg.Visual",
+      "x": 0,
+      "y": 0,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_bg",
+      "op": "resize",
+      "select": "Overview.Page/chrome_header_bg.Visual",
+      "width": 1920,
+      "height": 84,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_header_rule",
+      "op": "move",
+      "select": "Overview.Page/chrome_header_rule.Visual",
+      "x": 0,
+      "y": 83,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_rule",
+      "op": "resize",
+      "select": "Overview.Page/chrome_header_rule.Visual",
+      "width": 1920,
+      "height": 1,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_logo",
+      "op": "move",
+      "select": "Overview.Page/chrome_logo.Visual",
+      "x": 24,
+      "y": 19,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_logo",
+      "op": "resize",
+      "select": "Overview.Page/chrome_logo.Visual",
+      "width": 132,
+      "height": 45,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_nav_1",
+      "op": "move",
+      "select": "Overview.Page/chrome_nav_1.Visual",
+      "x": 1669,
+      "y": 20,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_nav_1",
+      "op": "resize",
+      "select": "Overview.Page/chrome_nav_1.Visual",
+      "width": 119,
+      "height": 43,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_nav_2",
+      "op": "move",
+      "select": "Overview.Page/chrome_nav_2.Visual",
+      "x": 1797,
+      "y": 20,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_nav_2",
+      "op": "resize",
+      "select": "Overview.Page/chrome_nav_2.Visual",
+      "width": 99,
+      "height": 43,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_header_title",
+      "op": "move",
+      "select": "Overview.Page/chrome_header_title.Visual",
+      "x": 177,
+      "y": 11,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_title",
+      "op": "resize",
+      "select": "Overview.Page/chrome_header_title.Visual",
+      "width": 1471,
+      "height": 37,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_header_subtitle",
+      "op": "move",
+      "select": "Overview.Page/chrome_header_subtitle.Visual",
+      "x": 177,
+      "y": 48,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_header_subtitle",
+      "op": "resize",
+      "select": "Overview.Page/chrome_header_subtitle.Visual",
+      "width": 1471,
+      "height": 24,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_filter_bg",
+      "op": "move",
+      "select": "Overview.Page/chrome_filter_bg.Visual",
+      "x": 1620,
+      "y": 84,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_filter_bg",
+      "op": "resize",
+      "select": "Overview.Page/chrome_filter_bg.Visual",
+      "width": 300,
+      "height": 960,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_filter_rule",
+      "op": "move",
+      "select": "Overview.Page/chrome_filter_rule.Visual",
+      "x": 1620,
+      "y": 84,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_filter_rule",
+      "op": "resize",
+      "select": "Overview.Page/chrome_filter_rule.Visual",
+      "width": 1,
+      "height": 960,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_filter_title",
+      "op": "move",
+      "select": "Overview.Page/chrome_filter_title.Visual",
+      "x": 1635,
+      "y": 102,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_filter_title",
+      "op": "resize",
+      "select": "Overview.Page/chrome_filter_title.Visual",
+      "width": 270,
+      "height": 24,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_footer_bg",
+      "op": "move",
+      "select": "Overview.Page/chrome_footer_bg.Visual",
+      "x": 0,
+      "y": 1044,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_footer_bg",
+      "op": "resize",
+      "select": "Overview.Page/chrome_footer_bg.Visual",
+      "width": 1920,
+      "height": 36,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_footer_rule",
+      "op": "move",
+      "select": "Overview.Page/chrome_footer_rule.Visual",
+      "x": 0,
+      "y": 1044,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_footer_rule",
+      "op": "resize",
+      "select": "Overview.Page/chrome_footer_rule.Visual",
+      "width": 1920,
+      "height": 1,
+      "continue_on_error": true
+    },
+    {
+      "id": "move-chrome_footer_text",
+      "op": "move",
+      "select": "Overview.Page/chrome_footer_text.Visual",
+      "x": 24,
+      "y": 1045,
+      "continue_on_error": true
+    },
+    {
+      "id": "resize-chrome_footer_text",
+      "op": "resize",
+      "select": "Overview.Page/chrome_footer_text.Visual",
+      "width": 1872,
+      "height": 35,
+      "continue_on_error": true
+    }
+  ]
+}

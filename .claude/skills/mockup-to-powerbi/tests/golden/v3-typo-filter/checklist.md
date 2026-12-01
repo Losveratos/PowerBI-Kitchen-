@@ -1,6 +1,6 @@
 # Checkliste vor dem Schreiben
 
-Mockup: **Typografie- und Filter-Testfall** · specVersion 3 (gelesen als v3) · Hash `typofilter1` · 2 Seite(n) · Canvas 1920×1080 (uiScale ×1.5)
+Mockup: **Typografie- und Filter-Testfall** · specVersion 3 (gelesen als v4) · Hash `typofilter1` · 2 Seite(n) · Canvas 1920×1080 (uiScale ×1.5)
 
 ## Berichtskopf
 
