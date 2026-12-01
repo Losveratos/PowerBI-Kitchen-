@@ -1,6 +1,6 @@
 /* MockupKitchen · App-Kern v0.2: Zustand (mehrere Seiten), Container-Layout, Rendering, Interaktion, Datenmodell (TMDL/Demo) */
 // Einzige Quelle der Tool-Version: Kopfzeile, meta.version der Spec, AGENT-BRIEF und WORKSHOP-DOKU lesen diesen Wert.
-window.MK_VERSION = '0.13.1';
+window.MK_VERSION = '0.13.2';
 (function () {
   'use strict';
   const CAT = window.MK_CATALOG;
@@ -2327,6 +2327,8 @@ window.MK_VERSION = '0.13.1';
     normVisual,
     // Start-Assistent (ab 0.12.0): Seitenbaum wie eine Vorlage anlegen (IDs, Felder gegen das Modell, Standardtexte markiert)
     layoutOf: tree => markTemplate(ensureIds(tree)),
+    // Einstieg (0.13.2): „Weiterarbeiten" nur, wenn der Stand mehr ist als ein frisches Projekt (markClean zählt hier nicht)
+    isPristine: () => isPristine(),
     markClean() { cleanPrint = fingerprint(S); }, isUnchanged() { return (cleanPrint !== null && cleanPrint === fingerprint(S)) || isPristine(); },
     // ensureIds wie in load(): erst mit gesetztem S werden die Vorlagenfelder gebunden (sonst fehlt visual.roles)
     // Der Verlauf beginnt neu; commit() legt danach den Stand vor „Neu" als einen Schritt ab, Strg+Z holt ihn also zurück.

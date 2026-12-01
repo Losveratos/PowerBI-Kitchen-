@@ -536,7 +536,7 @@
   <input type="file" class="mkw-file" id="mkwDir" webkitdirectory multiple><input type="file" class="mkw-file" id="mkwFiles" accept=".tmdl" multiple>`;
   document.body.appendChild(dlg);
 
-  let W = null, step = 0, firstRun = false, dataMsg = '', opener = null, built = false;
+  let W = null, step = 0, firstRun = false, dataMsg = '', opener = null, built = false, onCancel = null;
   const opt = (k, val, title, sub, extra, attrs) => `<button type="button" class="mkw-card${attrs && attrs.sm ? ' sm' : ''}" role="radio" data-k="${k}" data-v="${esc(val)}" aria-checked="${attrs && attrs.on ? 'true' : 'false'}"${attrs && attrs.disabled ? ' aria-disabled="true"' : ''}><span class="tick">✓</span>${extra || ''}<b>${esc(title)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}${attrs && attrs.foot ? attrs.foot : ''}</button>`;
   const TG_COLOR = { pbi: '#B8860B', app: '#1F7A6D', wire: '#5B6472' };
   function targetArt(tg) {
@@ -765,14 +765,19 @@
   if (I.onChange) I.onChange(() => { if (dlg.open) render(); });
   dlg.addEventListener('close', () => {
     document.body.classList.remove('mkw-open'); W = null;
+    // Aus dem Einstieg (start-page.js, 0.13.2) geöffnet und ohne Anlegen geschlossen: zurück auf den Einstieg
+    const cancel = !built && onCancel; onCancel = null;
+    if (cancel) { built = false; opener = null; setTimeout(cancel, 0); return; }
     // Fokus zurück auf den Auslöser (S5), nach dem Anlegen auf die Seite; sonst läge er auf body
     const back = built ? document.getElementById('page') : opener; built = false; opener = null;
     if (back && back.isConnected && back !== document.body && back.focus) setTimeout(() => { try { back.focus({ preventScroll: true }); } catch (e) { /* weg */ } }, 0);
     if (firstRun) { firstRun = false; lsSet(LS, 'seen'); setTimeout(() => { try { if (window.MK_TOUR && window.MK_TOUR.offer) window.MK_TOUR.offer(); } catch (e) { /* Tour optional */ } }, 700); }
   });
 
-  function open(mode) {
+  // o.onCancel: Schließen ohne Anlegen ruft das statt Fokus-Rückgabe und Tour-Angebot (Einstieg, 0.13.2)
+  function open(mode, o) {
     if (dlg.open) return;
+    onCancel = (o && typeof o.onCancel === 'function') ? o.onCancel : null;
     W = defaults(); const s = curState();
     if (s && mode !== 'first') { W.target = s.target || 'pbi'; settle(W); }
     step = 0; dataMsg = ''; firstRun = mode === 'first'; built = false;
@@ -780,12 +785,13 @@
     document.body.classList.add('mkw-open');
     render(); dlg.showModal(); go(0);
   }
-  API.open = open;
-  // „Neu" öffnet den Assistenten (bisher: Dialog mit drei Zielkarten in appmode.js; der bleibt für „Ziel wechseln")
+  API.open = open; API.isOpen = () => dlg.open;
+  // „Neu" öffnet den Assistenten (bisher: Dialog mit drei Zielkarten in appmode.js; der bleibt für „Ziel wechseln").
+  // Ab 0.13.2 hängt start-page.js „Neu" auf den Einstieg um und öffnet beim Start selbst; der Erststart hier entfällt dann.
   { const bn = $('#btnNew'); if (bn) { bn.onclick = () => open('new'); if (I.apply) I.apply(bn.parentElement); } }
   // Erstes Öffnen: kein gespeicherter Stand, Assistent noch nie gesehen, kleiner Bildschirm ohne Hinweis
   const hadState = !!lsGet('mockupkitchen.state.v1');
   // Hinweis für schmale Bildschirme liegt vorn (wie in tour.js): dann nicht von selbst öffnen, „Neu" geht trotzdem
   const small = () => { const m = $('#mobileNote'); if (!m) return false; const r = m.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-  if (!lsGet(LS) && !hadState) setTimeout(() => { try { if (!dlg.open && !small() && MK.isUnchanged()) open('first'); } catch (e) { console.warn('MockupKitchen: Start-Assistent', e); } }, 300);
+  if (!lsGet(LS) && !hadState) setTimeout(() => { try { if (!window.MK_START && !dlg.open && !small() && MK.isUnchanged()) open('first'); } catch (e) { console.warn('MockupKitchen: Start-Assistent', e); } }, 300);
 })();

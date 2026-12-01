@@ -3,6 +3,27 @@
 Positionierung (aus dem Review): kein Report-Generator, sondern ein **Anforderungswerkzeug mit deterministischem
 Ausgang**. Der Workshop legt Struktur, Felder und Entscheidungen fest; der Bau ist eine Ableitung.
 
+## Neu in v0.13.2 (01.12.2026, lokal)
+
+Wunsch nach dem Test von 0.13.1: vor dem Assistenten ein Einstieg, der vorhandene Arbeit und den direkten Weg ins volle
+Tool gleichwertig anbietet.
+
+- **Einstieg mit drei Wegen** (`start-page.js`), ganzseitig beim Öffnen und über „Neu“:
+  1. **Weiterarbeiten** am zuletzt bearbeiteten Stand (Name, Seiten, Kacheln, Ziel, Modell auf der Karte). Dazu
+     „Andere Projektdatei öffnen“ und „Power-BI-Bericht einlesen“: PBIP-Ordner wählen, Seiten und Kacheln kommen aus dem
+     PBIR (`pbir-import.js`), das Modell aus `*.SemanticModel`, falls der Ordner es enthält. Mit Live-Oberfläche
+     (`?live=1`) läuft das über „PBIP verbinden“. Ohne gespeicherten Stand heißt die Karte „Vorhandenes öffnen“.
+  2. **Neu mit dem Assistenten** wie bisher; Abbrechen im Assistenten führt zurück auf den Einstieg.
+  3. **Direkt ins ganze Kitchen:** leere Seite (2 × 2) oder Beispielseite, Einfach-Modus aus, keine Fragen.
+- Reihenfolge der Karten bleibt fest. Vorgewählt ist „Weiterarbeiten“, wenn ein Stand da ist, sonst der Assistent;
+  über „Neu“ der Assistent. Ein geänderter Entwurf wird erst nach Rückfrage ersetzt, Strg+Z holt ihn zurück.
+- „Beim Start nicht mehr zeigen“ (localStorage `mockupkitchen.start.v1`); „Neu“ öffnet den Einstieg trotzdem.
+- Tastatur wie im Assistenten: ein Tabstopp je Gruppe, Pfeiltasten wählen, Enter wählt und startet, Esc schließt,
+  Fokus zurück auf den Auslöser bzw. die Seite. DE und EN, Sprachschalter oben.
+- Spec und Export unverändert. Geprüft: `setup-wizard-test.js` 9 978 Prüfungen (neu: Einstieg, Texte DE und EN,
+  Vorwahl, Beschriftung), Browserlauf 54 Prüfungen (Erststart, mit Stand, alle drei Wege, Datei, Bericht, „Neu“,
+  „nicht mehr zeigen“, DE und EN, keine Konsolenfehler).
+
 ## Neu in v0.13.1 (01.12.2026, lokal auf `claude/mockup-wizard-pages`)
 
 Wunsch aus dem Test von 0.13.0: im Start-Assistenten mehr als 1 oder 3 Seiten.
