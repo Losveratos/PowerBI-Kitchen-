@@ -157,5 +157,45 @@ I.set('de');
 // Platzhaltertexte gibt es in beiden Sprachen und ohne Gedankenstrich
 Object.keys(I.dict.de).filter(k => k.indexOf('tpl.t.wzPh') === 0).forEach(k => ok(I.dict.en[k] && I.dict.en[k] !== I.dict.de[k], 'EN-Platzhalter ' + k));
 
+// ------------------------------------------------------------------ Einstieg (start-page.js, ab 0.13.2)
+vm.runInContext(fs.readFileSync(path.join(HERE, 'start-page.js'), 'utf8'), ctx, { filename: 'start-page.js' });
+const ST = ctx.MK_START;
+ok(!!ST && typeof ST.choices === 'function', 'MK_START geladen');
+ok(ST.WAYS.join() === 'resume,wizard,kitchen', 'Einstieg: drei Wege in fester Reihenfolge');
+{ const src = fs.readFileSync(path.join(HERE, 'setup-wizard.js'), 'utf8'); ok(src.indexOf('function open(mode, o)') >= 0 && /onCancel/.test(src), 'Assistent nimmt open(mode, { onCancel })'); ok(/!window.MK_START && !dlg.open/.test(src), 'Assistent öffnet nicht selbst, wenn der Einstieg da ist'); }
+{
+  // Texte: jeder mks.*-Schlüssel in DE und EN, verschieden, ohne Gedankenstrich; „Neu" hat einen neuen Tooltip
+  const keys = Object.keys(I.dict.de).filter(k => k.indexOf('mks.') === 0);
+  ok(keys.length >= 40, 'Texte des Einstiegs vorhanden (' + keys.length + ')');
+  keys.forEach(k => ok(I.dict.en[k] != null, 'EN-Text für ' + k));
+  keys.filter(k => k !== 'mks.brand').forEach(k => ok(I.dict.en[k] !== I.dict.de[k], 'EN übersetzt: ' + k));
+  keys.concat(['tip.new']).forEach(k => ['de', 'en'].forEach(l => ok(!/[–—]/.test(I.dict[l][k] || ''), l + ': kein Gedankenstrich in ' + k)));
+  ['de', 'en'].forEach(l => ok(/Assist/i.test(I.dict[l]['tip.new']) && /kitchen/i.test(I.dict[l]['tip.new']), l + ': Tooltip „Neu" nennt den Einstieg'));
+  const work = { name: 'Vertrieb', p: 3, n: 12, t: 'Power BI', m: '' };
+  ['de', 'en'].forEach(l => {
+    I.set(l);
+    // Erststart ohne Stand: Assistent vorgewählt, Karte 1 heißt „Vorhandenes öffnen", Hauptaktion öffnet eine Datei
+    let c = ST.choices({ work: null, mode: 'start' });
+    ok(c.pick === 'wizard', l + ': ohne Stand ist der Assistent vorgewählt');
+    ok(c.cards.map(x => x.id).join() === 'resume,wizard,kitchen', l + ': Reihenfolge bleibt ohne Stand');
+    ok(c.cards[0].title === I.t('mks.c.open') && !c.cards[0].work, l + ': Karte 1 ohne Stand = Vorhandenes öffnen');
+    ok(!!c.cards[1].badge, l + ': Assistent ohne Stand mit Hinweis');
+    ok(ST.goLabel('resume', { work: null }) === I.t('mks.go.open'), l + ': Hauptaktion ohne Stand öffnet eine Datei');
+    // Mit gespeichertem Stand: Weiterarbeiten vorn und vorgewählt, Name in der Hauptaktion
+    c = ST.choices({ work, mode: 'start' });
+    ok(c.pick === 'resume' && c.cards[0].id === 'resume', l + ': mit Stand steht Weiterarbeiten vorn und ist vorgewählt');
+    ok(c.cards[0].title === I.t('mks.c.resume') && c.cards[0].work, l + ': Karte 1 mit Stand = Weiterarbeiten');
+    ok(ST.goLabel('resume', { work }).indexOf('Vertrieb') >= 0, l + ': Hauptaktion nennt das Projekt');
+    ok(!c.cards[1].badge, l + ': mit Stand kein Anfänger-Hinweis');
+    // Über „Neu": Assistent vorgewählt, Weiterarbeiten bleibt als erste Karte
+    c = ST.choices({ work, mode: 'new' });
+    ok(c.pick === 'wizard' && c.cards[0].id === 'resume' && c.cards[0].sub === I.t('mks.c.resumeNew'), l + ': über Neu Assistent vorgewählt, Weiterarbeiten bleibt');
+    ok(ST.goLabel('wizard', {}) === I.t('mks.go.wizard'), l + ': Hauptaktion Assistent');
+    ok(ST.goLabel('kitchen', { dirty: false }) === I.t('mks.go.kitchen') && ST.goLabel('kitchen', { dirty: true }) === I.t('mks.go.kitchenReplace'), l + ': Kitchen sagt, wenn ein Entwurf ersetzt wird');
+    ok(I.t('mks.meta', work).indexOf('12') >= 0 && I.t('mks.meta', work).indexOf('3') >= 0, l + ': Kurzinfo nennt Seiten und Kacheln');
+  });
+  I.set('de');
+}
+
 console.log(`setup-wizard-test: ${passed} Prüfungen bestanden, ${failures} Fehler`);
 process.exit(failures ? 1 : 0);

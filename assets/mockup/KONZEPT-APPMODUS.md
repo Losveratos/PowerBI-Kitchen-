@@ -112,7 +112,7 @@ Ideen, die daran anschließen (nicht gebaut):
    sind weitere Fassungen derselben Kachel am selben Platz.
 3. **Startseite statt leerem Editor:** drei große Einstiege (Vorlage, Tour, eigenes Modell laden) und zuletzt
    bearbeitete Projekte. Erster Schritt gebaut in 0.12.0: Start-Assistent beim ersten Öffnen und über „Neu“ (Ziel, Auflösung,
-   Daten, Use Case, Seiten mit Rolle, Filter, Vorschau). Offen: zuletzt bearbeitete Projekte.
+   Daten, Use Case, Seiten mit Rolle, Filter, Vorschau). Ab 0.13.2 davor der Einstieg (weiterarbeiten oder öffnen, Assistent, direkt ins Kitchen). Offen: Liste mehrerer zuletzt bearbeiteter Projekte.
 4. **Befehlspalette (Strg+K):** alles per Suche erreichbar, entlastet die Kopfleiste.
 5. **Geführter Workshop-Modus:** Schritt für Schritt durch Zielgruppe, Frage der Seite, Kacheln, Abnahme, mit
    Fortschritt; die heutigen Workshop-Angaben wandern dorthin.
