@@ -1,13 +1,69 @@
 /* MockupKitchen · Export v0.3 (Spec v3): stabile IDs, Analyse-Block, Berichtskopf, Steckbriefe, Issues, Hash ·
    Ausgaben: mockup-spec.json, AGENT-BRIEF.md, WORKSHOP-DOKU.md, pbir-visuals je Seite, PNG je Seite, Prompt · Speichern/Öffnen
-   Zweisprachig: die Prosa richtet sich nach spec.meta.lang (nicht nach der UI-Sprache), die Spec-Schlüssel bleiben unverändert. */
+   Zweisprachig: die Prosa richtet sich nach spec.meta.lang (nicht nach der UI-Sprache), die Spec-Schlüssel bleiben unverändert.
+   Ab 1.0 (Welle 1a): Export nach Ziel (Power BI: Skill mockup-to-powerbi, Fabric App: dwg mockup import), alles als ein ZIP. */
+
+// ------------------------------------------------------------------ ZIP ohne Bibliothek (nur „stored", CRC32 selbst)
+// Reicht für Text und PNG (PNG ist schon komprimiert). Namen in UTF-8 (Bit 11), Zeitstempel im DOS-Format.
+// window.MK_ZIP.zip([{ name, data: string | Uint8Array }], date?) → Uint8Array; in Node per require() testbar (export-zip-test.js).
+(function (root) {
+  'use strict';
+  let TABLE = null;
+  function crc32(bytes) {
+    if (!TABLE) { TABLE = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; TABLE[n] = c >>> 0; } }
+    let c = 0xFFFFFFFF; for (let i = 0; i < bytes.length; i++) c = TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function dos(d) { return { time: (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date: (Math.max(0, d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate() }; }
+  // Gleiche Namen bekommen _2, _3 … vor der Endung (zwei Seiten mit gleichem Slug sollen sich nicht überschreiben)
+  function uniqueNames(files) {
+    const seen = new Set();
+    return files.map(f => { let n = f.name, i = 2; const dot = n.lastIndexOf('.'); const base = dot > 0 ? n.slice(0, dot) : n, ext = dot > 0 ? n.slice(dot) : ''; while (seen.has(n.toLowerCase())) n = base + '_' + (i++) + ext; seen.add(n.toLowerCase()); return Object.assign({}, f, { name: n }); });
+  }
+  function zip(files, when) {
+    const enc = new TextEncoder(); const t = dos(when || new Date()); const parts = [], central = []; let off = 0;
+    uniqueNames(files).forEach(f => {
+      const name = enc.encode(f.name); const data = typeof f.data === 'string' ? enc.encode(f.data) : f.data; const crc = crc32(data);
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+      lh.setUint16(10, t.time, true); lh.setUint16(12, t.date, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+      lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), name, data);
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, t.time, true); ch.setUint16(14, t.date, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+      ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+      central.push(new Uint8Array(ch.buffer), name);
+      off += 30 + name.length + data.length;
+    });
+    const cdSize = central.reduce((a, b) => a + b.length, 0); const n = central.length / 2;
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, n, true); end.setUint16(10, n, true); end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+    const all = parts.concat(central, [new Uint8Array(end.buffer)]); const out = new Uint8Array(all.reduce((a, b) => a + b.length, 0)); let p = 0;
+    all.forEach(b => { out.set(b, p); p += b.length; });
+    return out;
+  }
+  const api = { zip, crc32, uniqueNames };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.MK_ZIP = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
 (function () {
   'use strict';
+  if (typeof document === 'undefined' || !window.MK) return;   // Node-Test lädt nur den ZIP-Teil
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const MK = window.MK, CAT = window.MK_CATALOG, I18N = window.MK_I18N;
   // Version kommt aus der einen Konstante in app.js (window.MK_VERSION), nicht mehr als eigenes Literal
   const TOOL = 'MockupKitchen byDatenWG', VER = window.MK_VERSION || '?', SPEC_VERSION = 3;
+  // Wer baut aus der Spec? (meta.skill): Power BI und Wireframe über den Skill, die Fabric App über die dwg cli (M3)
+  const SKILL_OF = { pbi: 'mockup-to-powerbi', wire: 'mockup-to-powerbi', app: 'dwg mockup import' };
+  // Lage eines Rechtecks im Inhalt in Dritteln: tl, tc, tr, ml, mc, mr, bl, bc, br (Schlüssel exp.pos.*)
+  function posOf(r, c) {
+    c = c || { x: 0, y: 0, w: 1, h: 1 };
+    const fx = (r.x + r.w / 2 - c.x) / Math.max(1, c.w), fy = (r.y + r.h / 2 - c.y) / Math.max(1, c.h);
+    return (fy < 1 / 3 ? 't' : fy > 2 / 3 ? 'b' : 'm') + (fx < 1 / 3 ? 'l' : fx > 2 / 3 ? 'r' : 'c');
+  }
   const fieldRef = f => `${f.table}.${f.name}`;
   // Status einer Bindung live gegen das geladene Modell (Review B3): isNew nur für vorgemerkte neue Felder, missing für Felder, die das Modell nicht kennt
   const statusOf = f => (MK.fieldStatus ? MK.fieldStatus(f) : (f.isNew ? 'new' : 'model'));
@@ -77,7 +133,11 @@
     const S = MK.state; const c = S.chrome; const d = S.design; const k = MK.ui();
     const L = S.lang || I18N.lang; const T = (key, vars) => TL(L, key, vars);
     const z = MK.zones(); const issues = []; const links = []; const target0 = (MK.TARGETS || []).includes(S.target) ? S.target : 'pbi';
-    const issue = (level, code, text, page, visual) => issues.push({ level, code, text, page: page || null, visual: visual || null });
+    // node: Sprungziel für leere Kacheln (ohne Visual-ID); nicht aufzählbar, steht also nicht in mockup-spec.json
+    const issue = (level, code, text, page, visual, node) => { const it = { level, code, text, page: page || null, visual: visual || null }; if (node) Object.defineProperty(it, 'node', { value: node, enumerable: false }); issues.push(it); };
+    // Pixelraster je Seite und Kachel (ab 0.12.1 im Tool, ab 1.0 im Export): pixelFree = nicht am Raster ausgerichtet,
+    // pixelExact je Seite = Raster exakt gelöst und Seite nicht frei. canvas.pixel.exact bleibt die Aussage über das Raster selbst.
+    const lat = MK.lattice ? MK.lattice() : null;
     const fieldOut = f => Object.assign({ table: f.table, name: f.name, kind: f.kind, ref: fieldRef(f) }, liveFlags(f));
     // Visual-Wechsel an einer Kachel (ab 0.8.1): die gezeigte Fassung steht wie immer in der Kachel, die anderen in alternatives[]
     const altOut = (v, pageName, id, title) => {
@@ -142,18 +202,20 @@
           typography: v.typo && v.typo.scale ? { scale: v.typo.scale } : null,
           samples: MK.samplesOf ? MK.samplesOf(v) : null,
           interaction: { drillDown: !!(v.interaction || {}).drillDown, crossFilter: (v.interaction || {}).crossFilter !== false, drillThrough: target && v.kind !== 'button' ? { pageId: target.id, pageName: target.name, field: cat ? fieldRef(cat) : null } : null },
-          rect: l.rect, ...(l.cell ? { cell: l.cell } : {}), roles, ...altOut(v, p.name, id, title), notes: v.notes || '', link: target ? { pageId: target.id, pageName: target.name } : null, warnings: vw,
+          rect: l.rect, ...(l.cell ? { cell: l.cell } : {}), ...(lat && l.node.pixelFree ? { pixelFree: true } : {}), roles, ...altOut(v, p.name, id, title), notes: v.notes || '', link: target ? { pageId: target.id, pageName: target.name } : null, warnings: vw,
           // Herkunft aus dem Projekt (MK_PBIR): der Runner aktualisiert dieses PBIR-Visual per Delta statt ein neues anzulegen (CONTRACT.md)
           pbir: pbirOf(v.pbir, true),
         };
       });
-      all.leaves.filter(l => !l.node.visual).forEach(l => issue('warn', 'EMPTY_TILE', T('exp.issue.emptyTile', { x: l.rect.x, y: l.rect.y, w: l.rect.w, h: l.rect.h }), p.name));
+      // Leere Kachel per Lage im Inhalt (oben links …) statt Koordinaten; Klick im Dialog springt hin (S1)
+      all.leaves.filter(l => !l.node.visual).forEach(l => issue('warn', 'EMPTY_TILE', T('exp.issue.emptyTileAt', { pos: T('exp.pos.' + posOf(l.rect, all.zones.content)), w: l.rect.w, h: l.rect.h }), p.name, null, l.node.id));
       if (!(p.question || '').trim()) issue('info', 'PAGE_NO_QUESTION', T('exp.issue.pageNoQuestion'), p.name);
       const role = MK.roleOf(p);
       // Ansichten einer Seite (ab 0.8.0): Schalter im Kopfband; viewGroup = ID der Hauptseite
       const vf = MK.viewFamily ? MK.viewFamily(p) : null; const vOut = vf && vf.members.length > 1 ? { viewGroup: vf.root.id, viewLabel: p.viewLabel || p.name, views: vf.members.map(m => ({ id: m.id, name: m.name, label: m.viewLabel || m.name })) } : {};
       if (vf && vf.members.length > 1 && vf.root === p) issue('info', target0 === 'app' ? 'APP_VIEW_SWITCH' : 'VIEW_SWITCH', T(target0 === 'app' ? 'exp.issue.appViewSwitch' : 'exp.issue.viewSwitch', { n: vf.members.length }), p.name);
-      return Object.assign(vOut, { id: p.id, index: pi + 1, name: p.name, role, hidden: role !== 'nav', pbir: pbirOf(p.pbir, false), question: p.question || '', notes: p.notes || '', contentRect: all.zones.content, visuals, layoutTree: stripTree(p.layout) });
+      const pxOut = lat ? Object.assign(p.pixelFree ? { pixelFree: true } : {}, { pixelExact: !!lat.exact && !p.pixelFree }) : {};
+      return Object.assign(vOut, { id: p.id, index: pi + 1, name: p.name, role, hidden: role !== 'nav', ...pxOut, pbir: pbirOf(p.pbir, false), question: p.question || '', notes: p.notes || '', contentRect: all.zones.content, visuals, layoutTree: stripTree(p.layout) });
     });
     const zonesOut = {};
     Object.keys(z).forEach(key => { zonesOut[key] = Object.assign({}, z[key]); });
@@ -175,7 +237,18 @@
     // Gespeicherte Filter (Chip-Zeile unter dem Kopfband): Name plus „Feld = Wert, Wert" je Filter, soweit lesbar zerlegt
     const target = (MK.TARGETS || []).includes(S.target) ? S.target : 'pbi';
     const views = (S.views || []).map(v => ({ id: v.id, name: v.name || '', filters: v.filters || '', parsed: String(v.filters || '').split(/;|\n/).map(x => x.trim()).filter(Boolean).map(x => { const i = x.indexOf('='); return i < 0 ? { field: x, values: [] } : { field: x.slice(0, i).trim(), values: x.slice(i + 1).split(',').map(y => y.trim()).filter(Boolean) }; }) }));
+    // Chip-Zeile ausgeschaltet (S.chrome.chips.on === false): die Filter gelten weiter, also Zone chips ohne Fläche mit on: false (M1).
+    // dwg mockup import liest zones.chips.views ohne Änderung; der Skill kennt chips nur als Hinweis.
+    const chipsHidden = views.length > 0 && !zonesOut.chips;
+    if (chipsHidden) zonesOut.chips = { on: false };
     if (zonesOut.chips) { zonesOut.chips.views = views; if (target === 'pbi') zonesOut.chips.bookmarks = views.map(v => ({ name: v.name, filters: v.filters })); }
+    // Leere gespeicherte Filter (S4): ohne Name und ohne Filter nutzlos, ohne Filter ein Chip ohne Wirkung, ohne Name ein Chip „Ohne Namen“
+    views.forEach((v, i) => {
+      const nm = v.name.trim(), f = !!String(v.filters).trim(), n = i + 1;
+      if (!nm && !f) issue('warn', 'SAVED_FILTER_EMPTY', T('exp.issue.viewEmpty', { n }));
+      else if (!f) issue('warn', 'SAVED_FILTER_NO_FILTER', T('exp.issue.viewNoFilter', { t: nm }));
+      else if (!nm) issue('warn', 'SAVED_FILTER_NO_NAME', T('exp.issue.viewNoName', { n, f: v.filters }));
+    });
     if (target === 'pbi') {
       if (views.length) issue('warn', 'BOOKMARKS_SAVED_FILTERS', T('exp.issue.bookmarksViews', { n: views.length }));
       if (navPos === 'burger') issue('warn', 'BOOKMARKS_BURGER_NAV', T('exp.issue.bookmarksBurger'));
@@ -185,10 +258,10 @@
     if (target === 'app') {
       const fits = def => def && (def.targets ? def.targets.includes('app') : (!!def.ckMode || !!(def.customVisual && def.customVisual.name === 'pnlByDatenWG')));
       const notBuildable = [];
-      pages.forEach(p => p.visuals.forEach(v => { if (!fits(CAT.byId[v.kind])) { notBuildable.push({ page: p.name, id: v.id, kind: v.kind }); issue('warn', 'APP_NOT_BUILDABLE', T('exp.issue.appNotBuildable', { t: v.displayName || v.title || v.label, k: v.kind }), p.name, v.id); } }));
+      pages.forEach(p => p.visuals.forEach(v => { if (!fits(CAT.byId[v.kind])) { notBuildable.push({ page: p.name, id: v.id, kind: v.kind }); issue('warn', 'APP_NOT_BUILDABLE', T('exp.issue.appNotBuildable', { t: v.displayName || v.title || v.label, k: v.label || v.kind }), p.name, v.id); } }));
       if (views.length) issue('info', 'APP_SHELL_SAVED_FILTERS', T('exp.issue.appShellViews', { n: views.length }));
       if (MK.burgerOn && MK.burgerOn(c)) issue('info', 'APP_SHELL_BURGER', T('exp.issue.appShellBurger'));
-      appOut = { shell: { navigation: navPos, filterPanel: c.filter.on ? c.filter.side : 'off', savedFilters: views, crossFilter: true, resolution: S.canvas.base && S.canvas.base < 1280 ? 'phone' : S.canvas.w === 1920 && S.canvas.h === 1080 ? 'fullhd' : S.canvas.w === 1280 && S.canvas.h === 720 ? 'hd' : 'custom' }, notBuildable };
+      appOut = { shell: { navigation: navPos, filterPanel: c.filter.on ? c.filter.side : 'off', savedFilters: views, ...(chipsHidden ? { chipRow: false } : {}), crossFilter: true, resolution: S.canvas.base && S.canvas.base < 1280 ? 'phone' : S.canvas.w === 1920 && S.canvas.h === 1080 ? 'fullhd' : S.canvas.w === 1280 && S.canvas.h === 720 ? 'hd' : 'custom' }, notBuildable };
     }
     // Felder: alle gebundenen Felder mit Modell-Definition und Steckbrief
     const used = new Map();
@@ -218,7 +291,7 @@
     pages.filter(p => p.role === 'drill' && !pages.some(q => q.visuals.some(v => v.link && v.link.pageId === p.id))).forEach(p => issue('info', 'DRILL_NO_SOURCE', T('exp.issue.drillNoSource', { p: p.name }), p.name));
     // specHash wird unten aus der fertigen Spec gerechnet; der Platzhalter hält die Schlüsselreihenfolge in meta
     const spec = {
-      meta: { tool: TOOL, version: VER, specVersion: SPEC_VERSION, specHash: '', name: S.name, lang: L, exportedAt: new Date().toISOString(), skill: 'mockup-to-powerbi', target },
+      meta: { tool: TOOL, version: VER, specVersion: SPEC_VERSION, specHash: '', name: S.name, lang: L, exportedAt: new Date().toISOString(), skill: SKILL_OF[target] || SKILL_OF.pbi, target },
       report: Object.assign({ name: S.name }, S.report),
       // Rastermodus (pixelgrid.js): Schritt, Zwischenraum und Ränder; cell je Kachel = Brüche im Pitch-Raum. Zählt nicht zum specHash.
       canvas: Object.assign({ width: S.canvas.w, height: S.canvas.h, preset: S.canvas.preset, uiScale: +k.toFixed(3) }, S.canvas.base && S.canvas.base !== 1280 ? { base: S.canvas.base, form: 'phone' } : {}, MK.lattice && MK.lattice() ? { pixel: window.MK_PIXELGRID.pixelBlock(MK.lattice()) } : {}),
@@ -353,12 +426,12 @@
     const B = (k, v) => TL(L, 'exp.brief.' + k, v);
     const out = []; const z = spec.zones; const d = spec.design; const rp = spec.report;
     const OPEN = T('exp.open');
-    out.push(`# AGENT-BRIEF · ${spec.meta.name}`, '', B('head', { tool: spec.meta.tool, ver: spec.meta.version, date: spec.meta.exportedAt.slice(0, 10), sv: spec.meta.specVersion, hash: spec.meta.specHash, lang: spec.meta.lang }), '');
+    out.push(`# AGENT-BRIEF · ${spec.meta.name}`, '', B(spec.meta.target === 'app' ? 'headApp' : 'head', { tool: spec.meta.tool, ver: spec.meta.version, date: spec.meta.exportedAt.slice(0, 10), sv: spec.meta.specVersion, hash: spec.meta.specHash, lang: spec.meta.lang }), '');
     out.push(B('hReport'), '', `- **${B('audience')}:** ${rp.audience || OPEN}`, `- **${B('purpose')}:** ${rp.purpose || OPEN}`, `- **${B('decision')}:** ${rp.decision || OPEN}`, `- **${B('version')}:** ${rp.version || '0.1'} · **${B('dataDate')}:** ${rp.dataDate || OPEN}`, '');
     // Ziel des Entwurfs und gespeicherte Filter (ab 0.7.0)
     { const tg = spec.meta.target || 'pbi'; out.push(T('exp.brief.target', { t: T('target.' + tg) }) + ' ' + T('exp.brief.target_' + tg), '');
       const vws = (z.chips && z.chips.views) || [];
-      if (vws.length) { out.push(T('exp.brief.hViews'), '', ...vws.map(v => `- **${v.name || T('app.viewUnnamed')}**${v.filters ? ': `' + v.filters + '`' : ''}`), '', T('exp.brief.views_' + tg), ''); }
+      if (vws.length) { out.push(T('exp.brief.hViews'), '', ...vws.map(v => `- **${v.name || T('app.viewUnnamed')}**${v.filters ? ': `' + v.filters + '`' : ''}`), '', T('exp.brief.views_' + tg), ''); if (z.chips.on === false) out.push(B('chipsHidden_' + (tg === 'app' ? 'app' : 'pbi')), ''); }
       if (z.header && z.header.burgerNav) out.push(T('exp.brief.burgerNav_' + tg), ''); }
     out.push(B('hCanvas'), '',
       B('cPages', { n: spec.pages.length, w: spec.canvas.width, h: spec.canvas.height, s: spec.canvas.uiScale }),
@@ -427,7 +500,7 @@
       spec.newFields.forEach(f => out.push(row(`| \`${f.name}\` | ${f.kind === 'measure' ? T('exp.measure') : T('exp.column')} | ${f.table} | ${f.description || '–'} | ${f.unit || '–'} | ${f.target || '–'} | ${f.owner || '–'} | ${f.source || '–'} | ${f.openQuestion || '–'} | ${f.used ? T('exp.yes') : T('exp.no')} |`)));
       out.push('');
     }
-    out.push(B('hRules'), '', B('r1'), B('r2'), B('r3'), B('r4'), B('r5'), B('r6'), B('r7'), B('r8'), B('r9'), B('r10'));
+    out.push(B('hRules'), '', ...(spec.meta.target === 'app' ? ['rApp1', 'rApp2', 'rApp3', 'r6', 'rApp4', 'rApp5'] : ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10']).map(k => B(k)));
     const open = spec.issues.filter(i => i.level !== 'info');
     if (open.length) { out.push('', B('hOpen'), ''); open.forEach(i => out.push(`- [${i.level}] ${i.page ? `${B('openPage', { p: i.page })}${i.visual ? ` · \`${i.visual}\`` : ''}: ` : ''}${i.text}`)); }
     return out.join('\n');
@@ -483,7 +556,7 @@
     // Hinweise mit Seitenname (sonst stünde bei zwei Seiten zweimal dieselbe Zeile da)
     const hints = spec.issues.filter(i => i.level === 'info');
     if (hints.length) out.push(D('hHints'), '', ...hints.map(i => `- ${withPage(i, L)}`), '');
-    out.push(D('hNext'), '', D('n1'), D('n2'), D('n3'), '');
+    out.push(D('hNext'), '', D('n1'), D(spec.meta.target === 'app' ? 'n2App' : 'n2'), D('n3'), '');
     return out.join('\n');
   }
 
@@ -540,6 +613,21 @@
     const L = spec.meta.lang === 'en' ? 'en' : 'de'; const P = (k, v) => TL(L, 'exp.prompt.' + k, v);
     const all = spec.pages.flatMap(p => p.visuals);
     const ck = all.filter(v => v.engine === 'ck').length, nat = all.filter(v => v.engine === 'native').length, dn = all.filter(v => v.engine === 'deneb').length;
+    const nNew = spec.newFields.length; const newFields = nNew ? P(nNew === 1 ? 'pNewField1' : 'pNewFields', { n: nNew }) : '';
+    // Ziel Fabric App: Bau über dwg mockup import statt PBIP und pbir validate (M3)
+    if (spec.meta.target === 'app') {
+      const sh = (spec.app && spec.app.shell) || {}; const nb = ((spec.app && spec.app.notBuildable) || []).length;
+      const pnl = all.filter(v => v.customVisual && v.customVisual.name === 'pnlByDatenWG').length; const file = 'specs/' + slug(spec.meta.name).toLowerCase() + '.json';
+      return [
+        P('a1', { sv: spec.meta.specVersion, hash: spec.meta.specHash, name: spec.meta.name, pages: spec.pages.length, pageList: spec.pages.map(p => p.name).join(', '), w: spec.canvas.width, h: spec.canvas.height, phone: sh.resolution === 'phone' ? P('aPhone') : '' }),
+        '',
+        P('a2', { all: all.length, ck, pnl, nb: nb ? P('aNotBuildable', { n: nb }) : '', lang: spec.meta.lang,
+          slicers: spec.zones.filter ? P('pSlicers', { n: spec.zones.filter.slicers.length, mode: spec.zones.filter.mode }) : '',
+          views: (sh.savedFilters || []).length ? P('aViews', { n: sh.savedFilters.length }) : '', newFields }),
+        '',
+        P('a3', { file }),
+      ].join('\n');
+    }
     return [
       P('p1', { sv: spec.meta.specVersion, hash: spec.meta.specHash, name: spec.meta.name, pages: spec.pages.length, pageList: spec.pages.map(p => p.name).join(', '), w: spec.canvas.width, h: spec.canvas.height }),
       '',
@@ -547,7 +635,7 @@
         all: all.length, ck, nat, dn, lang: spec.meta.lang,
         slicers: spec.zones.filter ? P('pSlicers', { n: spec.zones.filter.slicers.length, mode: spec.zones.filter.mode }) : '',
         links: spec.links.length ? P('pLinks', { n: spec.links.length }) : '',
-        newFields: spec.newFields.length ? P('pNewFields', { n: spec.newFields.length }) : '',
+        newFields,
       }),
       '',
       P('p3'),
@@ -556,9 +644,13 @@
 
   // ------------------------------------------------------------------ Dialog
   // Der Dialog öffnet mit dem Prompt: das ist der Einstieg, rohes JSON ist für Menschen keiner (Review 09.10., UX und Vertrieb)
+  // Ab 1.0 nach Ziel (M3): beim Ziel Fabric App fehlt der Reiter pbir-visuals, Kopf, Prompt und Hinweise nennen dwg mockup import.
   let cur = 'prompt', spec = null;
-  const texts = () => ({ json: JSON.stringify(spec, null, 2), brief: buildBrief(spec), docs: buildDocs(spec), pbir: JSON.stringify(buildPbir(spec, MK.page().id), null, 2), prompt: buildPrompt(spec) });
+  const isApp = () => !!spec && spec.meta.target === 'app';
+  const tabKeys = () => isApp() ? ['json', 'brief', 'docs', 'prompt'] : ['json', 'brief', 'docs', 'pbir', 'prompt'];
+  const texts = () => ({ json: JSON.stringify(spec, null, 2), brief: buildBrief(spec), docs: buildDocs(spec), pbir: isApp() ? '' : JSON.stringify(buildPbir(spec, MK.page().id), null, 2), prompt: buildPrompt(spec) });
   const fileNames = () => ({ json: 'mockup-spec.json', brief: 'AGENT-BRIEF.md', docs: 'WORKSHOP-DOKU.md', pbir: pbirName(MK.page()), prompt: 'claude-prompt.txt' });
+  const zipName = () => slug(spec.meta.name) + (isApp() ? '-fabric-app' : '-power-bi') + '-export.zip';
   // Was steht je Seite in pbir-visuals.<Seite>.json und was nicht (und warum)?
   // Gezählt wird, was buildPbir tatsächlich schreibt, und jede übrige Kachel genau einmal mit ihrem Grund (B1)
   function pbirStats(sp, p) {
@@ -583,48 +675,104 @@
     if (stats.some(s => s.empty && s.all)) lines.push(UI('exp.check.pbirEmpty'));
     return lines;
   }
+  // Wohin führt ein Befund? (S1) Kachel über die Visual-ID bzw. den Knoten (leere Kachel), sonst Seite per Name;
+  // gespeicherte Filter in den Reiter Rahmen (Abschnitt gespeicherte Filter), Berichtskopf in den Reiter Bericht.
+  function jumpOf(i) {
+    const S = MK.state; const node = i.node || (i.visual ? String(i.visual).replace(/^mk_/, '') : null);
+    const pg = node ? S.pages.find(p => MK.leaves(p.layout).some(l => l.id === node)) : null;
+    if (pg) return { page: pg, node };
+    if (/^SAVED_FILTER_|^BOOKMARKS_SAVED|^APP_SHELL_SAVED/.test(i.code)) return { section: 'secViews' };
+    if (/^REPORT_NO_/.test(i.code)) return { tab: 'report' };
+    if (i.code === 'FIELD_NOT_IN_MODEL' && !i.page) return { section: 'secFilter' };
+    const p = i.page ? S.pages.find(x => x.name === i.page) : null;
+    return p ? { page: p } : null;
+  }
+  // Ort eines Befunds in Worten: Seite und Kachel per Titel (displayName), leere Kachel als solche
+  function whereOf(i, j) {
+    const parts = [];
+    if (j && j.page) parts.push(j.page.name); else if (i.page) parts.push(i.page);
+    if (j && j.node) { const v = spec.pages.flatMap(p => p.visuals).find(x => x.stableId === j.node); parts.push(v ? UI('exp.quote', { t: v.displayName || v.label }) : UI('exp.where.emptyTile')); }
+    if (j && j.section) parts.push(UI('exp.where.views'));
+    if (j && j.tab) parts.push(UI('exp.where.report'));
+    return parts.join(' · ');
+  }
+  function issueList(list) {
+    return '<ul class="exp-issues">' + list.map(i => {
+      const ix = spec.issues.indexOf(i); const j = jumpOf(i); const w = whereOf(i, j);
+      const loc = w ? (j ? `<button type="button" class="lnk" data-jump="${ix}" title="${esc(UI('exp.where.tip'))}">${esc(w)}</button>: ` : `<b>${esc(w)}</b>: `) : '';
+      return `<li>${loc}${esc(i.text)}</li>`;
+    }).join('') + '</ul>';
+  }
+  function jumpTo(ix) {
+    const i = spec.issues[ix]; const j = i && jumpOf(i); if (!j) return;
+    $('#dlgExport').close();
+    if (j.page) {
+      MK.gotoPage(j.page.id);
+      if (j.node) { MK.selectTile(j.node); const el = $(`.tile[data-leaf="${j.node}"]`); if (el) { el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); el.focus({ preventScroll: true }); } }
+      else MK.showTab('page');
+      return;
+    }
+    if (j.tab) { MK.showTab(j.tab); return; }
+    if (j.section) { MK.showTab('chrome'); const sec = $('#' + j.section); if (sec) { if (sec.tagName === 'DETAILS') sec.open = true; sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash'); } }
+  }
   function openExport() {
-    spec = buildSpec(); const checks = []; const all = spec.pages.flatMap(p => p.visuals);
+    spec = buildSpec(); const all = spec.pages.flatMap(p => p.visuals); const boxes = [];
     const errs = spec.issues.filter(i => i.level === 'error'), warns = spec.issues.filter(i => i.level === 'warn'), infos = spec.issues.filter(i => i.level === 'info');
-    if (!all.length) checks.push(['warn', UI('exp.check.noVisual')]);
-    if (errs.length) checks.push(['warn', UI('exp.check.errors', { n: errs.length, list: errs.slice(0, 3).map(i => i.text).join(' · '), more: errs.length > 3 ? ' …' : '' })]);
-    if (warns.length) checks.push(['warn', UI('exp.check.warns', { n: warns.length, list: warns.slice(0, 3).map(i => i.text).join(' · '), more: warns.length > 3 ? ' …' : '' })]);
-    if (infos.length) checks.push(['ok', UI('exp.check.infos', { n: infos.length, first: infos[0].text })]);
-    if (!checks.length) checks.push(['ok', UI('exp.check.ready', { p: spec.pages.length, v: all.length, hash: spec.meta.specHash })]);
-    const pc = pbirCheck(spec); if (pc) checks.push(['ok', pc]);
-    // Texte enthalten Titel und Seitennamen aus Nutzereingaben: escapen, Zeilen einer Box mit <br>
-    $('#expChecks').innerHTML = checks.map(([k, txt]) => `<div class="${k}">${[].concat(txt).map(esc).join('<br>')}</div>`).join('');
+    // Texte enthalten Titel und Seitennamen aus Nutzereingaben: alles läuft durch esc()
+    if (!all.length) boxes.push(`<div class="warn">${esc(UI('exp.check.noVisual'))}</div>`);
+    if (errs.length) boxes.push(`<div class="warn"><b>${esc(UI('exp.check.errorsH', { n: errs.length }))}</b>${issueList(errs)}</div>`);
+    if (warns.length) boxes.push(`<div class="warn"><b>${esc(UI(warns.length === 1 ? 'exp.check.warnsH1' : 'exp.check.warnsH', { n: warns.length }))}</b>${issueList(warns)}</div>`);
+    if (!errs.length && !warns.length && all.length) boxes.push(`<div class="ok">${esc(UI('exp.check.ready', { p: spec.pages.length, v: all.length, hash: spec.meta.specHash }))}</div>`);
+    if (infos.length) boxes.push(`<details class="ok exp-infos"><summary>${esc(UI(infos.length === 1 ? 'exp.check.infosH1' : 'exp.check.infosH', { n: infos.length }))}</summary>${issueList(infos)}</details>`);
+    const pc = isApp() ? null : pbirCheck(spec); if (pc) boxes.push(`<div class="ok">${pc.map(esc).join('<br>')}</div>`);
+    $('#expChecks').innerHTML = boxes.join('');
+    // Kopf, Reiter und Knöpfe nach Ziel
+    const tg = isApp() ? 'app' : 'pbi';
+    $('#dlgExportH').textContent = UI('exp.dlg.h_' + tg); $('#expLead').innerHTML = UI('exp.dlg.p_' + tg);
+    $$('#expTabs button').forEach(b => { b.hidden = !tabKeys().includes(b.dataset.exp); });
+    const tp = $('#expTabs [data-exp="prompt"]'); if (tp) tp.textContent = UI('exp.dlg.tabPrompt_' + tg);
+    $('#btnExpAll').textContent = UI('exp.dlg.zip');
+    if (!tabKeys().includes(cur)) cur = 'prompt';
     showExp(cur); $('#dlgExport').showModal();
   }
   function showExp(k) {
-    cur = k; $$('#expTabs button').forEach(b => b.classList.toggle('on', b.dataset.exp === k));
+    cur = k; $$('#expTabs button').forEach(b => { const on = b.dataset.exp === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     $('#expOut').textContent = texts()[k];
-    const ps = k === 'pbir' ? pbirStats(spec, spec.pages.find(x => x.id === MK.page().id) || spec.pages[0]) : null;
+    $('#btnExpDownload').textContent = UI('exp.dlg.download', { f: fileNames()[k] });
+    const ps = k === 'pbir' ? pbirStats(spec, spec.pages.find(x => x.id === MK.page().id) || spec.pages[0]) : null; const app = isApp();
     $('#expHint').textContent = {
-      json: () => UI('exp.hint.json', { sv: SPEC_VERSION }),
+      json: () => UI(app ? 'exp.hint.jsonApp' : 'exp.hint.json', { sv: SPEC_VERSION }),
       brief: () => UI('exp.hint.brief'),
-      docs: () => UI('exp.hint.docs'),
+      docs: () => UI(app ? 'exp.hint.docsApp' : 'exp.hint.docs'),
       pbir: () => UI('exp.hint.pbir', { p: MK.page().name, file: pbirName(MK.page()), nat: ps.nat, all: ps.all, s: ps.slicers, empty: ps.empty ? UI('exp.hint.pbirEmpty') : '' }),
-      prompt: () => UI('exp.hint.prompt'),
+      prompt: () => UI(app ? 'exp.hint.promptApp' : 'exp.hint.prompt'),
     }[k]();
   }
   $('#btnExport').onclick = openExport;
   $('#expTabs').addEventListener('click', e => { const b = e.target.closest('[data-exp]'); if (b) showExp(b.dataset.exp); });
+  $('#expChecks').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b) jumpTo(+b.dataset.jump); });
   // Zwischenablage kann verweigert werden (Rechte, unfokussiert, iframe): dann Hinweis statt stiller Fehler
   $('#btnExpCopy').onclick = () => MK.copyText(texts()[cur]).then(() => MK.toast(UI('toast.copied', { n: fileNames()[cur] })), () => MK.toast(UI('toast.copyFailed')));
   $('#btnExpDownload').onclick = () => download(fileNames()[cur], texts()[cur]);
+  // Alles in einem ZIP (S2): Spec, Brief, Doku, Prompt, beim Ziel Power BI pbir-visuals je Seite, dazu PNG je Seite
   $('#btnExpAll').onclick = async () => {
-    const txt = texts(); const files = [['mockup-spec.json', txt.json], ['AGENT-BRIEF.md', txt.brief], ['WORKSHOP-DOKU.md', txt.docs]];
-    spec.pages.forEach(p => files.push([pbirName(p), JSON.stringify(buildPbir(spec, p.id), null, 2)]));
-    files.forEach(([n, body], i) => setTimeout(() => download(n, body), i * 350));
-    if (window.MK_PNG && window.MK_PNG.allPagesPng) {
-      try { const pngs = await window.MK_PNG.allPagesPng({ scale: 2, chips: !!($('#expPngChips') || {}).checked, notes: !!($('#expPngNotes') || {}).checked }); pngs.forEach((x, i) => setTimeout(() => window.MK_PNG.download(x.blob, x.fileName), (files.length + i) * 350)); MK.toast(UI('toast.filesPng', { f: files.length, p: pngs.length })); }
-      catch (err) { MK.toast(UI('toast.pngFailed', { msg: err.message })); }
-    }
+    const btn = $('#btnExpAll'); btn.disabled = true;
+    try {
+      const txt = texts(); const files = [['mockup-spec.json', txt.json], ['AGENT-BRIEF.md', txt.brief], ['WORKSHOP-DOKU.md', txt.docs], ['claude-prompt.txt', txt.prompt]];
+      if (!isApp()) spec.pages.forEach(p => files.push([pbirName(p), JSON.stringify(buildPbir(spec, p.id), null, 2)]));
+      const entries = files.map(([name, data]) => ({ name, data })); let png = 0, pngErr = null;
+      if (window.MK_PNG && window.MK_PNG.allPagesPng) {
+        try { const pngs = await window.MK_PNG.allPagesPng({ scale: 2, chips: !!($('#expPngChips') || {}).checked, notes: !!($('#expPngNotes') || {}).checked }); for (const x of pngs) { entries.push({ name: x.fileName, data: new Uint8Array(await x.blob.arrayBuffer()) }); png++; } }
+        catch (err) { pngErr = err; }
+      }
+      saveBlob(zipName(), new Blob([window.MK_ZIP.zip(entries)], { type: 'application/zip' }));
+      MK.toast(pngErr ? UI('toast.zipNoPng', { z: zipName(), msg: pngErr.message }) : UI('toast.zip', { z: zipName(), f: files.length, p: png }));
+    } finally { btn.disabled = false; }
   };
-  function download(name, text) {
-    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  function saveBlob(name, blob) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
+  function download(name, text) { saveBlob(name, new Blob([text], { type: 'text/plain;charset=utf-8' })); }
 
   // ------------------------------------------------------------------ Speichern / Öffnen
   function saveFile() { const S = MK.state; download(slug(S.name) + '.mockup.json', JSON.stringify(S, null, 2)); if (MK.markClean) MK.markClean(); MK.toast(UI('toast.saved')); }
@@ -643,8 +791,33 @@
   $('#opDiscard').onclick = () => { $('#dlgOpen').close(); $('#fileOpen').click(); };
   $('#fileOpen').addEventListener('change', e => {
     const f = e.target.files[0]; if (!f) return;
-    f.text().then(txt => { try { const s = JSON.parse(txt); if (!(s.pages || s.layout) || !s.canvas) throw new Error('kein Mockup'); MK.state = s; if (s.lang && s.lang !== MK.lang) MK.setLang(s.lang); if (MK.markClean) MK.markClean(); MK.toast(UI('toast.loaded', { n: MK.state.name || f.name })); } catch (err) { MK.toast(UI('toast.notAMockup')); } e.target.value = ''; });
+    f.text().then(txt => { try { const s = JSON.parse(txt); if (isExportSpec(s)) { e.target.value = ''; explainSpec(f, s); return; } if (!(s.pages || s.layout) || !s.canvas) throw new Error('kein Mockup'); MK.state = s; if (s.lang && s.lang !== MK.lang) MK.setLang(s.lang); if (MK.markClean) MK.markClean(); MK.toast(UI('toast.loaded', { n: MK.state.name || f.name })); } catch (err) { MK.toast(UI('toast.notAMockup')); } e.target.value = ''; });
   });
+
+  // Export-Spec statt Arbeitsdatei geöffnet (S1): erklären statt „kein Mockup". Zurückrechnen in einen Entwurf geht nicht sauber
+  // (Teilungsbaum nur als layoutTree ohne Visuals, Skizzenwerte, Modell, Verlauf), deshalb drei Wege: Arbeitsdatei, Vergleich, Bau.
+  const isExportSpec = s => !!(s && s.meta && (s.meta.specVersion != null || s.meta.specHash) && Array.isArray(s.pages) && !s.chrome);
+  function explainSpec(f, s) {
+    const file = f.name;
+    let dlg = $('#dlgSpecOpen');
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.id = 'dlgSpecOpen'; dlg.className = 'narrow'; dlg.setAttribute('aria-labelledby', 'dlgSpecOpenH');
+      dlg.innerHTML = '<div class="dlg-head"><div><h2 id="dlgSpecOpenH"></h2><p id="dlgSpecOpenP"></p></div><span class="spacer"></span><button class="btn ghost" data-specclose></button></div>'
+        + '<div class="dlg-body"><ul id="dlgSpecOpenL" class="exp-issues"></ul></div>'
+        + '<div class="dlg-foot"><button class="btn" id="dlgSpecOpenDiff"></button><button class="btn primary" data-specclose></button></div>';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', ev => { if (ev.target.closest('[data-specclose]')) dlg.close(); });
+      // Vergleich direkt mit dieser Datei (wie Bericht › „Stände vergleichen“, das im Einfach-Modus ausgeblendet ist)
+      $('#dlgSpecOpenDiff', dlg).onclick = () => { dlg.close(); const inp = $('#fileDiff'); if (!inp || !dlg._file || typeof DataTransfer === 'undefined') return; const dt = new DataTransfer(); dt.items.add(dlg._file); inp.files = dt.files; inp.dispatchEvent(new Event('change')); };
+    }
+    const tg = s.meta.target === 'app' ? 'app' : 'pbi'; dlg._file = f;
+    $('#dlgSpecOpenH', dlg).textContent = UI('exp.specOpen.h');
+    $('#dlgSpecOpenP', dlg).textContent = UI('exp.specOpen.p', { f: file, n: s.meta.name || (s.report || {}).name || '', v: s.meta.version || '?' });
+    $('#dlgSpecOpenL', dlg).innerHTML = ['work', 'diff', 'build_' + tg].map(k => `<li>${UI('exp.specOpen.' + k)}</li>`).join('');
+    $('#dlgSpecOpenDiff', dlg).textContent = UI('exp.specOpen.diffBtn'); $('#dlgSpecOpenDiff', dlg).hidden = !$('#fileDiff');
+    $$('[data-specclose]', dlg).forEach((b, i) => { b.textContent = i ? UI('btn.close') : '✕'; b.setAttribute('aria-label', UI('btn.close')); });
+    dlg.showModal();
+  }
 
   window.MK_EXPORT = { buildSpec, buildBrief, buildDocs, buildPbir, buildPrompt, pbirName, specVersion: SPEC_VERSION, lang };
 })();
