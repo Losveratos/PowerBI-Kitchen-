@@ -35,6 +35,7 @@ class Finding:
     id: str = ""                  # stabile Befund-ID (ausnahmen.finding_id)
     status: str = "offen"         # offen | akzeptiert | abgelaufen
     exception: dict | None = None
+    default: str = ""             # Vorgabe-Schwere, wenn severity in fabscan.json sie geändert hat
 
 
 @dataclass
@@ -476,6 +477,30 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
             app.add("query", "info", "QRY-RUNTIME", "DAX wird zur Laufzeit aus Bausteinen zusammengesetzt",
                     "Statisch nur teilweise prüfbar. Werte aus Nutzereingaben müssen escaped werden (DAX-Injection).",
                     h.file.rel, h.line, h.evidence)
+
+
+def apply_severity(app: AppResult, mapping: dict) -> None:
+    """Schwere je Regel aus fabscan.json (severity) bzw. SEVERITY im Notebook. off entfernt die Befunde der Regel.
+    Die Vorgabe bleibt in Finding.default, damit Bericht und Ampel die Änderung kennen."""
+    if not mapping:
+        return
+    keep = []
+    for f in app.findings:
+        want = mapping.get(f.rule)
+        if want == "off":
+            continue
+        if want and want != f.severity and f.severity != "ok":
+            f.default, f.severity = f.default or f.severity, want
+        keep.append(f)
+    merged: dict[tuple, Finding] = {}
+    for f in keep:                     # gleiche Befunde, die jetzt dieselbe Stufe haben, zusammenführen
+        k = (f.category, f.severity, f.rule, f.title)
+        if k in merged:
+            merged[k].occurrences += [o for o in f.occurrences if o not in merged[k].occurrences]
+        else:
+            merged[k] = f
+    app.findings = sorted(merged.values(),
+                          key=lambda x: (SEV_ORDER[x.severity], [c for c, _ in CATEGORIES].index(x.category), x.title))
 
 
 def _one_line(s: str) -> str:

@@ -1,6 +1,7 @@
 """Klartext je Prüfregel: für Leser ohne Code-Kenntnis.
 
-head    – was gefunden wurde (ein Satz, {n} = Zahl der Fundstellen, {names} = Namen)
+head    – was gefunden wurde (ein Satz, {n} = Zahl der Fundstellen, {names} = Namen, {x} = Quelle bei LIN-SRC-*)
+group   – Überschrift in der Maßnahmenliste, wenn die Befunde je Modell gebündelt werden (LIN-SRC-*)
 why     – warum das wichtig ist
 todo    – was zu tun ist
 overall – Satz fürs Gesamtbild über alle Apps ({n} = Apps mit Befund, {N} = alle Apps)
@@ -63,6 +64,46 @@ RULES = {
         why="Diese Zahlen tauchen in keiner Lineage auf und veralten unbemerkt.",
         todo="Daten über Fabric anbinden oder als Beispieldaten kennzeichnen.",
         overall="{n} von {N} Apps zeigen Daten aus Dateien."),
+    "LIN-SRC-PERSONAL": dict(
+        head="Das Modell, das die App abfragt, liest aus dem persönlichen OneDrive einer Person: {x}.",
+        group="Modelle hinter den Apps lesen aus dem persönlichen OneDrive einer Person.",
+        why="Die Zahlen einer geteilten App hängen am Konto dieser Person. Wechselt sie die Stelle oder wird das Konto "
+            "gelöscht, bricht die Aktualisierung oder die Datei ist weg.",
+        todo="Datei in eine Teamseite (SharePoint) oder in ein Lakehouse verschieben und die Quelle im Modell umstellen.",
+        overall="{n} von {N} Apps hängen an Modellen mit Daten aus persönlichem OneDrive."),
+    "LIN-SRC-LOCAL": dict(
+        head="Das Modell, das die App abfragt, liest eine lokale Datei: {x}.",
+        group="Modelle hinter den Apps lesen lokale Dateien (Laufwerk oder Netzlaufwerk).",
+        why="Die Aktualisierung hängt an einem Gateway und an einem Rechner oder Netzlaufwerk. Welche Fassung der Datei "
+            "gilt und wer sie ändert, ist nicht nachvollziehbar.",
+        todo="Datei nach SharePoint oder in ein Lakehouse verschieben und die Quelle im Modell umstellen.",
+        overall="{n} von {N} Apps hängen an Modellen mit lokalen Dateien."),
+    "LIN-SRC-EMBEDDED": dict(
+        head="Das Modell „{x}“ enthält eingegebene Daten ohne Quelle.",
+        group="Modelle hinter den Apps enthalten eingegebene Daten ohne Quelle.",
+        why="Die Zahlen stehen im Modell selbst (Daten eingeben). Sie haben keine Herkunft und ändern sich nur, wenn "
+            "jemand das Modell neu veröffentlicht.",
+        todo="Wenn es echte Zahlen sind: in eine gepflegte Quelle auslagern (Lakehouse, SharePoint-Liste). Hilfstabellen "
+             "für die Anzeige dürfen bleiben.",
+        overall="{n} von {N} Apps hängen an Modellen mit eingegebenen Daten."),
+    "LIN-SRC-UNKNOWN": dict(
+        head="Für einen Teil des Modells ist die Herkunft nicht erkennbar: {x}.",
+        group="Die Herkunft eines Teils der Modelle ist nicht erkennbar.",
+        why="Hier endet die Prüfung: eigener Konnektor, unbekanntes Muster oder ein Fabric-Item ohne Lesezugriff.",
+        todo="Quelle von Hand prüfen und dokumentieren; bei Fabric-Items dem prüfenden Konto Lesezugriff geben.",
+        overall=""),
+    "LIN-SRC-EXTERNAL": dict(
+        head="Das Modell, das die App abfragt, liest aus einer Quelle außerhalb von Fabric: {x}.",
+        group="Modelle hinter den Apps lesen aus Quellen außerhalb von Fabric.",
+        why="Kein Fehler. Für „eine Zahl“ zählt aber, wer diese Quelle pflegt und wann sie sich ändert.",
+        todo="",
+        overall=""),
+    "LIN-SRC-GEN1": dict(
+        head="Im Datenweg des Modells liegt ein Dataflow Gen1: {x}.",
+        group="Im Datenweg liegen Dataflows Gen1.",
+        why="Gen1 wird nicht weiterentwickelt; für eine spätere Umstellung gut zu wissen.",
+        todo="Bei Gelegenheit auf Dataflow Gen2 oder ein Notebook umstellen.",
+        overall=""),
     "LIN-CALCGROUP": dict(
         head="Die App nutzt eine Berechnungsgruppe des Modells.",
         why="Welche Zahl herauskommt, hängt vom gewählten Berechnungselement ab.",
@@ -178,7 +219,8 @@ RULES = {
 
 # Reihenfolge fürs Gesamtbild (wichtigstes zuerst)
 OVERALL_ORDER = ["SEC-SECRET", "SEC-TRACKED", "QRY-SHADOW", "LIN-MISSING-TABLE", "LIN-MISSING-FIELD", "SEC-AUTH",
-                 "SEC-ANON", "CALC-RAW", "DEV-NAME", "CALC-PROJ", "CALC-DEFINE", "QRY-HARDCODED", "DEV-TRANSFORM", "LIN-OTHER-SOURCE",
+                 "SEC-ANON", "LIN-SRC-PERSONAL", "CALC-RAW", "DEV-NAME", "CALC-PROJ", "CALC-DEFINE", "QRY-HARDCODED", "DEV-TRANSFORM", "LIN-OTHER-SOURCE", "LIN-SRC-LOCAL",
+                 "LIN-SRC-EMBEDDED",
                  "LIN-NO-MODEL", "SEC-CDN", "SEC-NO-RLS", "SEC-EXTERNAL", "SEC-CLIENT-RLS", "QRY-OVERRIDE", "QRY-REPLACE",
                  "SEC-HIDDEN", "CALC-TS"]
 
@@ -196,6 +238,9 @@ OVERALL_LABEL = {
     "LIN-OTHER-SOURCE": "direkter Zugriff auf Lakehouse oder Warehouse, am Modell vorbei",
     "LIN-FULL-TABLE": "ganze Tabellen ungefiltert im Browser",
     "LIN-LOCAL-DATA": "Daten aus mitgelieferten Dateien",
+    "LIN-SRC-PERSONAL": "Modell liest aus persönlichem OneDrive",
+    "LIN-SRC-LOCAL": "Modell liest lokale Dateien (Laufwerk, Netzlaufwerk)",
+    "LIN-SRC-EMBEDDED": "Modell enthält eingegebene Daten ohne Quelle",
     "SEC-AUTH": "Zugriff mit App-Identität statt als angemeldeter Nutzer",
     "SEC-ANON": "Daten ohne Anmeldung abrufbar (anonyme Rolle)",
     "SEC-NO-RLS": "Modell ohne Zeilensicherheit (RLS)",

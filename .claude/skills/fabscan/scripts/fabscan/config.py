@@ -6,6 +6,9 @@ Felder:
   visibleFilters  feste Filter, die die App den Nutzern sichtbar anzeigt (z. B. als Chip). Je Eintrag
                   {"column": "'Tabelle'[Spalte]", "values": [2026], "file": "*.dax"} (values und file optional)
                   oder ein DAX-Ausdruck als Text: "'Kalender'[Ist] = TRUE", "TREATAS({2026}, 'Calender'[Year])".
+  severity        Schwere je Regel anders als die Vorgabe: {"LIN-SRC-PERSONAL": "warn", "SEC-NO-RLS": "off"}.
+                  Erlaubt sind fail, warn, info, off (off = Regel nicht melden). Der Bericht nennt jede Abweichung im
+                  Kopf, befunde.json unter settings.
 
 Die Werte einer App-Datei gelten nur für diese App und gehen den Werten der Wurzel vor.
 """
@@ -49,6 +52,7 @@ class Config:
     models: list[str] = field(default_factory=list)          # absolute Pfade
     connectors: dict = field(default_factory=dict)
     visible_filters: list[VisibleFilter] = field(default_factory=list)
+    severity: dict = field(default_factory=dict)              # Regel → fail | warn | info | off
     warnings: list[str] = field(default_factory=list)
 
 
@@ -84,7 +88,28 @@ def load(path: str, base: str) -> Config:
             cfg.visible_filters += got
         else:
             cfg.warnings.append(f"{path}: Eintrag in visibleFilters nicht lesbar, wird ignoriert: {json.dumps(entry, ensure_ascii=False)}")
+    cfg.severity, warns = parse_severity(raw.get("severity"), path)
+    cfg.warnings += warns
     return cfg
+
+
+SEVERITIES = ("fail", "warn", "info", "off")
+
+
+def parse_severity(raw, where: str = "severity") -> tuple[dict, list[str]]:
+    """{"REGEL": "warn", …} prüfen: Regeln groß, Stufen aus SEVERITIES. Unlesbares wird zum Hinweis."""
+    if not raw:
+        return {}, []
+    if not isinstance(raw, dict):
+        return {}, [f"{where}: severity muss ein Objekt sein, z. B. {{\"LIN-SRC-PERSONAL\": \"warn\"}}"]
+    out, warns = {}, []
+    for k, v in raw.items():
+        rule, sev = str(k).strip().upper(), str(v).strip().lower()
+        if sev not in SEVERITIES:
+            warns.append(f"{where}: Schwere „{v}“ für {rule} unbekannt (erlaubt: {', '.join(SEVERITIES)}), ignoriert")
+            continue
+        out[rule] = sev
+    return out, warns
 
 
 def parse_visible(entry) -> list[VisibleFilter]:
@@ -128,7 +153,8 @@ def merge(root: Config, app: Config) -> Config:
     """App-Werte gehen vor: connectors überschreiben, models und visibleFilters der App zuerst."""
     return Config(path=app.path, models=app.models + [m for m in root.models if m not in app.models],
                   connectors={**root.connectors, **app.connectors},
-                  visible_filters=app.visible_filters + root.visible_filters, warnings=[])
+                  visible_filters=app.visible_filters + root.visible_filters,
+                  severity={**root.severity, **app.severity}, warnings=[])
 
 
 def visible_match(evidence: str, rel_file: str, filters: list[VisibleFilter]) -> list[VisibleFilter]:

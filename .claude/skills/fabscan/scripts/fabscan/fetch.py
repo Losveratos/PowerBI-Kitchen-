@@ -26,7 +26,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from . import querylog, tmdl
+from . import herkunft, querylog, tmdl
 
 POWERBI = "https://api.powerbi.com/v1.0/myorg"
 FABRIC = "https://api.fabric.microsoft.com/v1"
@@ -157,6 +157,17 @@ class Fetcher:
         self._kql_cache: dict[str, list[dict]] = {}
         self._all_ws_loaded = False
 
+    def tenant_id(self) -> str:
+        """Eigene Tenant-ID (für die Prüfung der Fabric-SQL-Hostnamen): --tenant/AZURE_TENANT_ID, sonst aus dem Token."""
+        if getattr(self.auth, "tenant", None):
+            return self.auth.tenant
+        try:
+            tok = self.auth.token(RES_FABRIC)
+            body = tok.split(".")[1]
+            return json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))).get("tid", "")
+        except Exception:  # noqa: BLE001 – ohne Tenant-ID bleibt der Hinweis „Tenant nicht geprüft“
+            return ""
+
     @property
     def source(self) -> str:
         return "Admin-Scanner-API" if self.mode == "admin" else "Workspace-Modus, getDefinition"
@@ -272,6 +283,8 @@ class Fetcher:
             ws = {"id": wid, "name": self._ws_name(wid) or wid, "datasets": []}
             data = self._call("GET", f"{FABRIC}/workspaces/{wid}/semanticModels", RES_FABRIC)
             for sm in data.get("value", []):
+                if herkunft.SYSTEM_ITEMS.match(sm.get("displayName") or ""):
+                    continue            # Standardmodelle der Dataflow-Staging-Items: kein App-Modell
                 ds = {"id": sm.get("id", ""), "name": sm.get("displayName", "?")}
                 try:
                     ds.update(_dataset_from_parts(ds["name"], self._definition(wid, ds["id"], timeout_s)))
@@ -661,7 +674,9 @@ def _dataset_from_parts(name: str, parts: list[dict]) -> dict:
         "name": name,
         "tables": [{"name": t.name, "isHidden": t.hidden,
                     "columns": [member(c) for c in t.columns.values()],
-                    "measures": [member(m) for m in t.measures.values()]} for t in model.tables.values()],
+                    "measures": [member(m) for m in t.measures.values()],
+                    "partitions": model.partitions.get(t.name, [])} for t in model.tables.values()],
+        "expressions": [{"name": k, "expression": v} for k, v in model.expressions.items()],
         "roles": [{"name": r, "tablePermissions": [{"name": tb, "filterExpression": f} for tb, f in perms]}
                   for r, perms in model.roles.items()],
         "helperColumns": sorted([t, c] for t, c in model.helper_columns),

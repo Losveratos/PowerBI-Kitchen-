@@ -11,6 +11,10 @@ Version 2 (fabscan 0.6): finding_id ist über Läufe stabil, status ist offen, a
 Akzeptierte Befunde stehen mit drin, damit ein Trend „behoben“ und „akzeptiert“ unterscheiden kann.
 Version 3 (fabscan 0.7): Spalte first_seen (erster Lauf mit diesem Befund, aus dem Vorlauf übernommen; gleich
 run_date heißt neu), Spalte theme (Thema der Ampel: zahl, rls, weg, abfluss, zuordnung).
+Version 4 (fabscan 0.8): keine neue Spalte. Neue Regeln LIN-SRC-* (Thema weg). befunde.json bekommt, wenn geprüft,
+den Block herkunft (abdeckung, knoten, kanten; Typen und IDs wie lineage_artifacts des Lineage-Notebooks, ohne
+Definitionen, Nutzerkennungen in Pfaden als Pseudonym) und settings (Schwere je Regel, wenn von der Vorgabe
+abweichend).
 """
 from __future__ import annotations
 
@@ -24,7 +28,7 @@ import uuid
 from . import __version__, report, themen, verlauf
 from .checks import CATEGORIES, AppResult
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 COLUMNS = ["run_id", "run_date", "source", "scope", "client", "client_path", "workspace", "model", "category",
            "category_label", "severity", "rule", "title", "headline", "why", "todo", "occurrences", "runs", "users",
            "scanner_version", "finding_id", "status", "exception_reason", "exception_owner", "exception_until",
@@ -68,6 +72,9 @@ def summary_md(apps: list[AppResult], title: str, html_name: str = "bericht.html
     if cov:
         L += ["## Abdeckung", ""] + [f"- {x}" for x in cov] + [""]
     tr = verlauf.trend_line((extra or {}).get("trend"))
+    sev = report.severity_lines((extra or {}).get("settings"))
+    if sev:
+        L += ["## Eingestellte Schwere", ""] + [f"- {x}" for x in sev] + [""]
     L += ["## Auf einen Blick", ""] + ([tr, ""] if tr else [])
     L += [f"| {single} | " + " | ".join(lbl for _, lbl, _ in themen.THEMES) + " |",
           "|---" * (len(themen.THEMES) + 1) + "|"]
@@ -75,6 +82,9 @@ def summary_md(apps: list[AppResult], title: str, html_name: str = "bericht.html
         ts = themen.theme_status(a)
         L.append(f"| {a.name} | " + " | ".join(themen.STATE_SYM[ts[k][0]] for k, _, _ in themen.THEMES) + " |")
     L += ["", "✗ kritisch · ⚠ prüfen · ✓ geprüft, unauffällig · ? nicht prüfbar", ""]
+    reach = [f"{a.name}: {themen.reach(a)}" for a in apps if themen.reach(a)]
+    if reach:
+        L += ["Datenweg: " + "; ".join(reach) + ".", ""]
     acts = themen.actions(apps, (extra or {}).get("trend"))
     if acts:
         L += ["**Die wichtigsten Maßnahmen**", ""]
@@ -134,7 +144,9 @@ def write_run(apps: list[AppResult], out_dir: str, root: str = "", title: str = 
                    "themes": {a.name: {k: v[0] for k, v in themen.theme_status(a).items()} for a in apps},
                    "created": detail.get("created"), "scanner": detail.get("scanner"), "findings": data,
                    "apps": detail.get("apps", []), "models": (tenant or {}).get("models", []),
-                   "coverage": (extra or {}).get("coverage"), "ausnahmen": (extra or {}).get("ausnahmen")},
+                   "coverage": (extra or {}).get("coverage"), "ausnahmen": (extra or {}).get("ausnahmen"),
+                   **({"herkunft": extra["herkunft"]} if (extra or {}).get("herkunft") else {}),
+                   **({"settings": extra["settings"]} if (extra or {}).get("settings") else {})},
                   fh, ensure_ascii=False, indent=2, default=list)
     with open(paths["csv"], "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=COLUMNS)
