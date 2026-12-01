@@ -3,6 +3,21 @@
 Positionierung (aus dem Review): kein Report-Generator, sondern ein **Anforderungswerkzeug mit deterministischem
 Ausgang**. Der Workshop legt Struktur, Felder und Entscheidungen fest; der Bau ist eine Ableitung.
 
+## Neu in v0.13.1 (01.12.2026, lokal auf `claude/mockup-wizard-pages`)
+
+Wunsch aus dem Test von 0.13.0: im Start-Assistenten mehr als 1 oder 3 Seiten.
+
+- **Seitenzahl 1 bis 6** im Schritt „Seiten“ (Zahl-Chips statt zwei Karten). Je Seite wie bisher Übersicht, Filter,
+  Details oder Drill. Vorgabe je Anzahl: 1 Übersicht · 2 Übersicht, Details · 3 Übersicht, Details, Drill ·
+  4 Übersicht, Filter, Details, Drill · 5 Übersicht, Filter, Details, Details, Drill · 6 Übersicht, Übersicht, Filter,
+  Details, Details, Drill. Eine einmal gewählte Art bleibt beim Ändern der Anzahl stehen.
+- **Wiederholte Seitenart:** Nummer im Namen (Details 1, Details 2), gleiches Layout wie die erste Seite dieser Art;
+  im Workshop dann z. B. eine Detailseite je Region und eine je Produkt daraus machen.
+- **Handy:** Die Tab-Leiste zeigt höchstens fünf Seiten. Bei mehr als fünf Navigationsseiten liegen die übrigen im
+  Burger-Menü; der Assistent setzt den Filter dann ins Burger-Menü und sagt es im Schritt Seiten und Filter.
+- Spec und Export unverändert. Geprüft: `setup-wizard-test.js` 9 768 Prüfungen (jede Anzahl je Thema quer und hochkant,
+  DE und EN, alle Felder binden, Namen eindeutig, Tab-Überlauf), Browserlauf DE und EN.
+
 ## Neu in v0.13.0 (01.12.2026, Release-Branch `claude/mk-0130-release`)
 
 Erste Welle auf dem Weg zur 1.0 (Fahrplan `PLAN-1.0.md`). specVersion bleibt 3, alle neuen Felder sind optional.
