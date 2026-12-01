@@ -29,14 +29,16 @@ _Stand: 2026-12-01 · Was als Nächstes kommt. Was **ist**, steht in [`STATUS.md
   (`schlau-gebildet-reich-story.html`, Daten, md-Fassung, Vorschaubild), nie gemergt. Prüfen, auf `main` mergen,
   dann Feed, SEO und llms.txt nachziehen (`build_start_feed.js`, `build_seo.js`).
 - **Release-Nacharbeiten ChartKitchen 1.58–1.61 und P&L 1.8.4–1.11**: Browser-Lauf ohne Netzwerk steht für alle
-  noch aus; 1.61 und 1.11 wurden ohne eigenen Desktop-Termin freigegeben (👤 Desktop-Test nachholen).
+  noch aus (Desktop-Freigabe ist erteilt, auch für 1.61 und 1.11).
 - **Schwester-Repo** `Losveratos/power-bi-custom-visuals-bydatenwg` auf ChartKitchen 1.61 und P&L 1.11 prüfen und nachziehen.
 - **Showcase (dwg-cli)** auf ChartKitchen 1.61 und P&L 1.11: dwg-cli PR #7/#8 sind da, der Fabric-Deploy fehlt.
   Dazu die Doku von dwg-cli (Visual-Versionen, Template-Katalog).
   Für P&L 1.10 in dwg: FC-Templates schreiben `reportMonth: 'minuend'` mit `templateApplied`, 11A `treeFill: true`
   und `highlight: 'ROI@2026'`.
 - 👤 **Zweige aufräumen**: 58 Zweige sind vollständig in `main` gemergt und können weg
-  (`git branch -r --merged origin/main`; `kitchen-refresh-data` bleibt). Das Löschen braucht deine Freigabe.
+  (`git branch -r --merged origin/main`; `kitchen-refresh-data` bleibt). Freigegeben am 01.12.; Cloud-Sessions
+  dürfen fremde Zweige nicht löschen, also lokal oder in der GitHub-Oberfläche. Danach in den Repo-Einstellungen
+  „Automatically delete head branches“ einschalten, damit sich nach Merges nichts mehr ansammelt.
   Dazu 35 nicht gemergte Zweige, meist alte Squash-Stände von Juni bis November; je Zweig entscheiden
   (bewusst behalten: `claude/mock-upkitche-rayfin-chartkitchen-roqocc`, Archiv dwg-Host-Adapter).
 

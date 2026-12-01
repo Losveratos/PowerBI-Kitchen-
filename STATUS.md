@@ -41,8 +41,8 @@ Alle offenen Punkte stehen priorisiert in [`BACKLOG.md`](BACKLOG.md) (P1 jetzt, 
 die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.2026:
 
 - **Releases auf `main`**: ChartKitchen 1.58 bis 1.61 (PR #77, #93, #95), P&L 1.8.4 bis 1.11 (PR #77, #80, #94, #96).
-  1.60 und 1.10 haben den Desktop-Test vom 29.11. bestanden, 1.61 und 1.11 wurden ohne eigenen Desktop-Termin
-  freigegeben. Für alle offen: Browser-Lauf ohne Netzwerk, Schwester-Repo, Showcase (dwg-cli, Fabric-Deploy).
+  1.60 und 1.10 haben den Desktop-Test vom 29.11. bestanden, 1.61 und 1.11 sind ohne eigenen Termin freigegeben
+  (bestätigt 01.12.). Für alle offen: Browser-Lauf ohne Netzwerk, Schwester-Repo, Showcase (dwg-cli, Fabric-Deploy).
 - **Story „Die Treppe und die Wolke“**: fertig auf `claude/confident-archimedes-1v3y8r`, noch nicht gemergt.
 - **Talk-Repo „one-model-three-stacks“**: Staging auf dem Arbeitsbranch, wartet auf das GitHub-Repo.
 - **Wohlstandsatlas** (`wohlstandsatlas.html`, Spielwiese): `wohlstandsatlas.html`, `wohlstandsatlas/atlas-data.js`
@@ -50,7 +50,7 @@ die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.202
   Datenpipeline liegt noch außerhalb des Repos. Bibliotheken lokal: `assets/js/vendor/d3-7.9.0.min.js`,
   `topojson-client-3.1.0.min.js`.
 - **AppSource:** Einreichung liegt bei Artur (organisatorisch).
-- **Branch-Hygiene (01.12.2026):** 58 Zweige sind vollständig gemergt und zur Löschung vorgemerkt, 35 nicht
+- **Branch-Hygiene (01.12.2026):** 58 Zweige sind vollständig gemergt und zur Löschung freigegeben (lokal löschen, Cloud-Sessions dürfen es nicht), 35 nicht
   gemergte warten auf eine Entscheidung je Zweig (siehe BACKLOG). `kitchen-refresh-data` gehört dem
   Refresh-Workflow und bleibt; bewusst ungemergt als Archiv: `claude/mock-upkitche-rayfin-chartkitchen-roqocc`.
 
