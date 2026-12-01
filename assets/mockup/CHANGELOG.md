@@ -3,7 +3,7 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
-## Unveröffentlicht (Welle 2a und 3b, Fahrplan 1.0)
+## v0.14.0 (01.12.2026)
 
 Ausgeliefert zusammen mit dwg Welle 3a. Die Admin-Session setzt Version und Datum mit `scripts/mockup-release.js`;
 dabei wird diese Überschrift zu `## v<Version> (<Datum>)`.
