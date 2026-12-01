@@ -35,13 +35,6 @@ _Stand: 2026-12-01 · Was als Nächstes kommt. Was **ist**, steht in [`STATUS.md
   Dazu die Doku von dwg-cli (Visual-Versionen, Template-Katalog).
   Für P&L 1.10 in dwg: FC-Templates schreiben `reportMonth: 'minuend'` mit `templateApplied`, 11A `treeFill: true`
   und `highlight: 'ROI@2026'`.
-- 👤 **Zweige aufräumen**: 58 Zweige sind vollständig in `main` gemergt und können weg
-  (`git branch -r --merged origin/main`; `kitchen-refresh-data` bleibt). Freigegeben am 01.12.; Cloud-Sessions
-  dürfen fremde Zweige nicht löschen, also lokal oder in der GitHub-Oberfläche. Danach in den Repo-Einstellungen
-  „Automatically delete head branches“ einschalten, damit sich nach Merges nichts mehr ansammelt.
-  Dazu 35 nicht gemergte Zweige, meist alte Squash-Stände von Juni bis November; je Zweig entscheiden
-  (bewusst behalten: `claude/mock-upkitche-rayfin-chartkitchen-roqocc`, Archiv dwg-Host-Adapter).
-
 ## P2 · als Nächstes
 
 - **MockupKitchen 1.0** nach [`PLAN-1.0.md`](assets/mockup/PLAN-1.0.md); offen: 👤 welches `te` gilt
@@ -65,6 +58,9 @@ _Stand: 2026-12-01 · Was als Nächstes kommt. Was **ist**, steht in [`STATUS.md
 - **Strommix-Story**: P2/P3 aus [`strommix/BACKLOG.md`](strommix/BACKLOG.md).
 - **MockupKitchen Agent-Modus v2**: [`mockup-live/PLAN-V2.md`](mockup-live/PLAN-V2.md).
 - **Chartkitchen-Video im Marvel-Stil**: 👤 braucht den Higgsfield-Connector in claude.ai, dann neue Session.
+- **Zweige aufräumen (optional)**: 58 gemergte und 35 alte, nicht gemergte Zweige liegen herum. Stört nicht, solange
+  `main` aktuell ist (Entscheidung 01.12.2026). Bei Gelegenheit in den Repo-Einstellungen „Automatically delete
+  head branches“ einschalten.
 
 ## Läuft automatisch
 
