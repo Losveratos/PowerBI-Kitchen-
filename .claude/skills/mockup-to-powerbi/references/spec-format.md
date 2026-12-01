@@ -132,9 +132,9 @@ Hinweise für den Bau bzw. für `dwg mockup import`.
 | Neu | Wo |
 |---|---|
 | `meta.target` | `pbi` (Vorgabe) · `app` (Fabric App, Rayfin, dwg cli) · `wire` (Wireframe ohne Zielsystem). Zählt nicht zum specHash. Bei `app` und `wire` vor einem Power-BI-Bau nachfragen, ob das gewollt ist |
-| `zones.chips` | Chip-Zeile unter dem Kopfband, nur wenn es gespeicherte Filter gibt: `{x, y, w, h, views[], bookmarks[]}`. `views[]` = `{id, name, filters, parsed[{field, values[]}]}`; `filters` ist Freitext aus dem Workshop (`Region = Nord, West; Year = 2026`), `parsed` die mechanische Zerlegung. Feldnamen sind **nicht** gegen das Modell geprüft. Zählt über `zones` zum specHash |
-| `zones.chips.bookmarks` | nur bei `target: pbi`: je gespeichertem Filter ein Lesezeichen (nur Daten, alle Visuals) plus Schaltfläche in der Chip-Zeile. Der Konverter legt sie **nicht** an; Issue `BOOKMARKS_SAVED_FILTERS` weist darauf hin. Vor dem Bau klären, ob Lesezeichen wirklich gewollt sind (Pflegeaufwand nach jeder Berichtsänderung) |
-| `zones.header.navPosition: "burger"`, `burgerNav`, `burgerPages` | Seitennavigation im Burger-Menü. `nav_position()` liest das als `off` (keine Navigation im Kopfband). Für Power BI: Panel mit Seitennavigator und zwei Lesezeichen, Issue `BOOKMARKS_BURGER_NAV`. `zones.header.burger` bleibt wie bisher das Filter-Panel per Burger |
+| `zones.chips` | Chip-Zeile unter dem Kopfband, nur wenn es gespeicherte Filter gibt (ab Tool 0.12.1 auch nur, wenn die Chip-Zeile eingeschaltet ist): `{x, y, w, h, views[], bookmarks[]}`. `views[]` = `{id, name, filters, parsed[{field, values[]}]}`; `filters` ist Freitext aus dem Workshop (`Region = Nord, West; Year = 2026`), `parsed` die mechanische Zerlegung. Feldnamen sind **nicht** gegen das Modell geprüft. Zählt über `zones` zum specHash |
+| `zones.chips.bookmarks` | nur bei `target: pbi`: je gespeichertem Filter ein Lesezeichen (nur Daten, alle Visuals) plus Schaltfläche in der Chip-Zeile. Seit dem Skill-Stand vom 30.11.2026 baut der Konverter die Chips als `chrome_chip_<i>` und schreibt die Lesezeichen in `navigation.md` (siehe [Handy und App im Power-BI-Weg](#handy-und-app-im-power-bi-weg-tool-07-bis-0121)); Issue `BOOKMARKS_SAVED_FILTERS` bleibt der Hinweis. Vor dem Bau klären, ob Lesezeichen wirklich gewollt sind (Pflegeaufwand nach jeder Berichtsänderung) |
+| `zones.header.navPosition: "burger"`, `burgerNav`, `burgerPages` | Seitennavigation im Burger-Menü (ab Tool 0.8). `nav_position()` liest `burger`, `burger_nav_entries()` die Seiten. Für Power BI: Panel links mit Seiten-Schaltflächen und zwei Lesezeichen, Issue `BOOKMARKS_BURGER_NAV`. `zones.header.burger` bleibt wie bisher das Filter-Panel per Burger |
 | `app` | nur bei `target: app`: `shell{navigation, filterPanel, savedFilters[], crossFilter, resolution}` als Vorgabe an die App-Shell und `notBuildable[{page, id, kind}]` (Kacheln ohne ChartKitchen-Modus und ohne P&L-Visual). Zählt nicht zum specHash |
 | Neue Kachel-Typen (ChartKitchen 1.55 bis 1.57, P&L 1.8.3) | `stockflow` (Modus `stockflow`), `areastack` (`columns` + `stackShape: area`), `cumline` (`line` + `cumulative`, wählbar `cumulativeKind`), `lineidx` (`line` + `lineSeries`, `lineIndex: base100`), `scatpath` und `bubshare` (`scatter`), `ckpnl` (`pnl`), `ckmatrix` (`table` + Rolle `colgroup`), `marimekko` (`bars` + `stackNormalize`, `stackThickness`); P&L-Varianten `pnlmega`, `pnlbs`, `pnltree`, `pnlsankey` als Custom Visual `pnlByDatenWG`. Feste Werte des Typs stehen aufgelöst in `chartKitchenProps`; eine dort gewählte Option geht im Slot vor (z. B. `cumulativeKind: r12` gegen das `ytd` aus `analysis.cumulative`). Ältere `.pbiviz` im Bericht vorher aktualisieren |
 | `visuals[].customVisualProps` | Format-Einstellungen eines Custom Visuals byDatenWG als `{"objekt.eigenschaft": Wert}`: `columns.template` und `columns.templateApplied` (beide gleich, sonst wendet das Visual das Template beim ersten Rendern erneut an), `columns.treeCard`, `state.uiState` (JSON-Text mit der Ansicht `tree` bzw. `sankey`), bei der Bilanz ohne Zeilentyp `statement.stockMode: allStock`. Der Konverter schreibt sie nach `visual.objects` (`custom_visual_props`). Zählt zum specHash, fehlt der Schlüssel, bleibt der Hash wie bisher |
@@ -152,8 +152,32 @@ Hinweise für den Bau bzw. für `dwg mockup import`.
 | Neu | Wo |
 |---|---|
 | `canvas.base`, `canvas.form` | logische Breite der Basismaße (`uiScale = width / base`, Vorgabe 1280). Das Handy-Format ist 1080 × 1920 mit `base: 400` und `form: "phone"`, also `uiScale` 2,7: Kopfleiste 151 px, Zwischenraum 32 px, Titel rund 32 px. Rechtecke und Schriftgrößen stehen wie immer fertig in der Spec, der Konverter rechnet mit `uiScale` weiter. Zählt nicht zum specHash |
-| `zones.footer.navPosition: "tabs"`, `tabBar`, `nav[]` | Tab-Leiste unten mit bis zu fünf Seiten. `nav_position()` liest das als `off`. In Power BI entspricht das einem Seitennavigator in der Fußleiste; für die App ist es eine Vorgabe an die Shell |
+| `zones.footer.navPosition: "tabs"`, `tabBar`, `nav[]` | Tab-Leiste unten mit bis zu fünf Seiten. `nav_position()` liest `tabs`, `tab_nav_entries()` die Seiten. In Power BI gleich breite Seiten-Schaltflächen in der Fußzone; für die App eine Vorgabe an die Shell |
 | `app.shell.resolution: "phone"` | Hinweis für `dwg mockup import`, dass die Seite für das Hochformat entworfen ist |
+
+### Handy und App im Power-BI-Weg (Tool 0.7 bis 0.12.1)
+
+Bis zum Skill-Stand vom 30.11.2026 brach `--validate` bei `navPosition: "tabs"` und `"burger"` mit „Spec-Prüfung:
+2 Befunde" ab. Seitdem kennt das Schema alles, was MockupKitchen 0.12.1 exportiert (geprüft an echten Exporten,
+`tests/fixtures/v3-mk0121-*.json`), und der Konverter baut die Teile, die Power BI nicht hat, nach. Der Plan bekommt
+dafür den Freigabe-Schritt `shell` (`op: confirm`) mit je einem Code; `plan.json` → `shell.differences` hält dieselbe
+Liste maschinenlesbar.
+
+| Mockup | Power BI (Nachbau) | Code im Plan |
+|---|---|---|
+| Handy-Format 1080 × 1920 (`canvas.form: "phone"`, `base: 400`) | Hochformat-Seite in dieser Größe (`pbir add page -w 1080 -h 1920`), Rechtecke 1:1 aus der Spec, Schriften × 2,7 (höchstens 45 pt). Kein Mobiles Layout; das lässt sich in Desktop zusätzlich anlegen | `PHONE` |
+| Tab-Leiste (`navPosition: "tabs"`) | Fußzone als Leiste aus bis zu fünf gleich breiten `actionButton` `chrome_nav_<i>` über die ganze Breite, Name 10,5 px × k, aktive Seite in Akzentschrift ohne Aktion plus Strich `chrome_tab_mark` (56 % der Tabbreite, 2,5 px × k), andere `PageNavigation`. Symbole und Fußtext entfallen (wie im Mockup) | `TABS` |
+| Burger-Menü (`navPosition: "burger"`) | Panel `chrome_menu_bg` links (200 px × k breit, so breit wie das Filter-Overlay), Überschrift `chrome_menu_title`, Schließen `chrome_menu_close`, Seiten als `chrome_nav_<i>` untereinander. Ausgeblendet angelegt; der Burger öffnet es per Lesezeichen „Menü öffnen · Seite". Liegt der Filter auch im Burger, zeigt dasselbe Lesezeichen Menü (links) und Filter (rechts), wie im Mockup ein Burger für alles | `BURGER_NAV` |
+| Gespeicherte Filter (`zones.chips.views`, sonst `app.shell.savedFilters`) | Je Filter ein Lesezeichen mit Datenzustand ohne Seitenwechsel; mit Chip-Zeile zusätzlich `chrome_chip_<i>` mit Bookmark-Aktion. Den Filterzustand setzt man in Desktop und aktualisiert das Lesezeichen. Chip-Zeile aus (0.12.1) bei `target: pbi`: der Export trägt die Filter dann nicht mehr, es entsteht nichts | `SAVED_FILTERS` |
+| Ansichten-Schalter (`pages[].viewGroup`, `viewLabel`, `views[]`, ab 0.8.0) | jede Ansicht eine eigene Seite, kein Schalter | `VIEW_SWITCH` |
+| Visual-Wechsel (`visuals[].switchLabel`, `switchIndex`, `alternatives[]`, ab 0.8.1) | nur die gezeigte Fassung wird gebaut | `TILE_SWITCH` |
+| `meta.target: "app"` | dieselben Seiten als Bericht; App-Shell und Kreuzfilter entfallen | `TARGET_APP` |
+| `pixelFree` auf Seite oder Kachel (0.12.1) | steht nicht in der Spec; die Kachel trägt ihre Lage wie immer in `rect` und `cell`, `--resnap` verschiebt nichts | – |
+
+Das Schema prüft seitdem auch den Block `app` (`as_document()` nimmt ihn mit). Neu im Schema: `navPosition`
+`tabs`/`burger`, `zones.header.burgerNav`/`burgerPages`, `zones.footer.tabBar`, `app.shell.navigation: "tabs"`,
+`app.shell.resolution: "phone"`, `design.nativePalette: "brand"` und `design.colors.brand`, `pages[].viewGroup`/
+`viewLabel`/`views`, `visuals[].switchLabel`/`switchIndex`/`alternatives`.
 
 ### Tool 0.6.0: ChartKitchen 1.47 (specVersion bleibt 3)
 
@@ -415,9 +439,9 @@ eingeschaltet hat — `content` immer. Die Zonen gelten für **jede** Seite.
 | Zone | Zusätzliche Felder |
 |---|---|
 | `nav` | `pages` (Namen aller Seiten — ein Button je Seite in der linken Leiste) |
-| `header` | `style` (= `design.headerStyle`), `logoPos` (`left`/`right`/`none`), `title`, `subtitle`, `nav` (Seitennamen für die Buttons), **`navOn`** (ab 0.4.1, Vorgabe `true`), **`navPosition`** (ab 0.4.3: `header`/`footer`/`off`), `navAuto` (Nav folgt automatisch den Seiten), `burger` (Burger-Button fürs Filter-Overlay) |
+| `header` | `style` (= `design.headerStyle`), `logoPos` (`left`/`right`/`none`), `title`, `subtitle`, `nav` (Seitennamen für die Buttons), **`navOn`** (ab 0.4.1, Vorgabe `true`), **`navPosition`** (ab 0.4.3: `header`/`footer`/`off`, ab 0.7.1 `tabs`, ab 0.8 `burger`), `navAuto` (Nav folgt automatisch den Seiten), `burger` (Burger-Button fürs Filter-Overlay), `burgerNav`/`burgerPages` (Seiten im Burger-Menü) |
 | `filter` | `mode`, `side`, `collapsible`, `slicers[]` (ab 0.4.4 mit `type`), **`heading`** und **`text`** (ab 0.4.4), bei Overlay zusätzlich `overlay: true`, `note`, `bookmarks[]` |
-| `footer` | `text`, **`nav`** und **`navPosition`** (ab 0.4.3) |
+| `footer` | `text`, **`nav`** und **`navPosition`** (ab 0.4.3), `tabBar` (ab 0.7.1, Tab-Leiste) |
 | `content` | – (hier und nur hier liegen die Visuals) |
 
 Geometrie-Logik des Tools (`app.js` → `zones()`): Nav-Leiste nimmt links Platz
@@ -1095,6 +1119,7 @@ Fußleiste gehören die Nav-Buttons rechts in die Fußzone, kleiner als im Kopfb
   `PageNavigation`. Der Fußzeilentext `chrome_footer_text` endet links vor den Buttons.
 - `footer`, aber Fußleiste aus: keine Buttons, Hinweis in `checklist.md`.
 - `off`: keine Buttons, Hinweis in `checklist.md` und `navigation.md` (wie `navOn: false`).
+- `tabs` und `burger` (Tool 0.7.1 und 0.8): siehe [Handy und App im Power-BI-Weg](#handy-und-app-im-power-bi-weg-tool-07-bis-0121).
 
 ## `visuals[].interaction` (Tool 0.4.2)
 

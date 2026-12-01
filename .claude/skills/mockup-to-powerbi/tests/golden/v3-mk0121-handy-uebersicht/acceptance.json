@@ -1,0 +1,763 @@
+{
+  "generated": "<zeitstempel>",
+  "report": "Test.Report",
+  "specHash": "6ded3f8d",
+  "specName": "Neuer Bericht",
+  "tolerance": 0,
+  "pixel": {
+    "exact": true,
+    "n": 12
+  },
+  "pages": [
+    {
+      "name": "Übersicht",
+      "background": "#F4F4F1",
+      "canvas": {
+        "width": 1080,
+        "height": 1920
+      },
+      "visuals": [
+        {
+          "name": "chrome_header_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 151
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 150,
+            "w": 1080,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_burger",
+          "type": "actionButton",
+          "rect": {
+            "x": 43,
+            "y": 32,
+            "w": 86,
+            "h": 86
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_title",
+          "type": "shape",
+          "rect": {
+            "x": 167,
+            "y": 20,
+            "w": 870,
+            "h": 67
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_subtitle",
+          "type": "shape",
+          "rect": {
+            "x": 167,
+            "y": 87,
+            "w": 870,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_chip_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 43,
+            "y": 164,
+            "w": 207,
+            "h": 54
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_chip_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 266,
+            "y": 164,
+            "w": 191,
+            "h": 54
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_bg",
+          "type": "shape",
+          "rect": {
+            "x": 540,
+            "y": 151,
+            "w": 540,
+            "h": 1618
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_title",
+          "type": "shape",
+          "rect": {
+            "x": 567,
+            "y": 183,
+            "w": 399,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_close",
+          "type": "actionButton",
+          "rect": {
+            "x": 982,
+            "y": 173,
+            "w": 76,
+            "h": 65
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1769,
+            "w": 1080,
+            "h": 151
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1769,
+            "w": 1080,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 0,
+            "y": 1770,
+            "w": 360,
+            "h": 150
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_tab_mark",
+          "type": "shape",
+          "rect": {
+            "x": 79,
+            "y": 1769,
+            "w": 202,
+            "h": 7
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 360,
+            "y": 1770,
+            "w": 360,
+            "h": 150
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_3",
+          "type": "actionButton",
+          "rect": {
+            "x": 720,
+            "y": 1770,
+            "w": 360,
+            "h": 150
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_9kwan4q",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 52,
+            "y": 284,
+            "w": 472,
+            "h": 245
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_qc687k4",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 556,
+            "y": 284,
+            "w": 472,
+            "h": 245
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_wwurq36",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 52,
+            "y": 561,
+            "w": 472,
+            "h": 245
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_22towmn",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 556,
+            "y": 561,
+            "w": 472,
+            "h": 245
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_1wiiyh8",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 52,
+            "y": 838,
+            "w": 976,
+            "h": 443
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_kchad6c",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 52,
+            "y": 1313,
+            "w": 976,
+            "h": 403
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "name": "Verlauf",
+      "background": "#F4F4F1",
+      "canvas": {
+        "width": 1080,
+        "height": 1920
+      },
+      "visuals": [
+        {
+          "name": "chrome_header_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 151
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 150,
+            "w": 1080,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_burger",
+          "type": "actionButton",
+          "rect": {
+            "x": 43,
+            "y": 32,
+            "w": 86,
+            "h": 86
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_title",
+          "type": "shape",
+          "rect": {
+            "x": 167,
+            "y": 20,
+            "w": 870,
+            "h": 67
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_subtitle",
+          "type": "shape",
+          "rect": {
+            "x": 167,
+            "y": 87,
+            "w": 870,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_chip_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 43,
+            "y": 164,
+            "w": 207,
+            "h": 54
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_chip_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 266,
+            "y": 164,
+            "w": 191,
+            "h": 54
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_bg",
+          "type": "shape",
+          "rect": {
+            "x": 540,
+            "y": 151,
+            "w": 540,
+            "h": 1618
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_title",
+          "type": "shape",
+          "rect": {
+            "x": 567,
+            "y": 183,
+            "w": 399,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_close",
+          "type": "actionButton",
+          "rect": {
+            "x": 982,
+            "y": 173,
+            "w": 76,
+            "h": 65
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1769,
+            "w": 1080,
+            "h": 151
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1769,
+            "w": 1080,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 0,
+            "y": 1770,
+            "w": 360,
+            "h": 150
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 360,
+            "y": 1770,
+            "w": 360,
+            "h": 150
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_tab_mark",
+          "type": "shape",
+          "rect": {
+            "x": 439,
+            "y": 1769,
+            "w": 202,
+            "h": 7
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_3",
+          "type": "actionButton",
+          "rect": {
+            "x": 720,
+            "y": 1770,
+            "w": 360,
+            "h": 150
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_l7sl02f",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 52,
+            "y": 284,
+            "w": 976,
+            "h": 700
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_fs7yu7h",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 52,
+            "y": 1016,
+            "w": 976,
+            "h": 700
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "name": "Produkte",
+      "background": "#F4F4F1",
+      "canvas": {
+        "width": 1080,
+        "height": 1920
+      },
+      "visuals": [
+        {
+          "name": "chrome_header_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1080,
+            "h": 151
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 150,
+            "w": 1080,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_burger",
+          "type": "actionButton",
+          "rect": {
+            "x": 43,
+            "y": 32,
+            "w": 86,
+            "h": 86
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_title",
+          "type": "shape",
+          "rect": {
+            "x": 167,
+            "y": 20,
+            "w": 870,
+            "h": 67
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_subtitle",
+          "type": "shape",
+          "rect": {
+            "x": 167,
+            "y": 87,
+            "w": 870,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_chip_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 43,
+            "y": 164,
+            "w": 207,
+            "h": 54
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_chip_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 266,
+            "y": 164,
+            "w": 191,
+            "h": 54
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_bg",
+          "type": "shape",
+          "rect": {
+            "x": 540,
+            "y": 151,
+            "w": 540,
+            "h": 1618
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_title",
+          "type": "shape",
+          "rect": {
+            "x": 567,
+            "y": 183,
+            "w": 399,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_close",
+          "type": "actionButton",
+          "rect": {
+            "x": 982,
+            "y": 173,
+            "w": 76,
+            "h": 65
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1769,
+            "w": 1080,
+            "h": 151
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1769,
+            "w": 1080,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 0,
+            "y": 1770,
+            "w": 360,
+            "h": 150
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 360,
+            "y": 1770,
+            "w": 360,
+            "h": 150
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_3",
+          "type": "actionButton",
+          "rect": {
+            "x": 720,
+            "y": 1770,
+            "w": 360,
+            "h": 150
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_tab_mark",
+          "type": "shape",
+          "rect": {
+            "x": 799,
+            "y": 1769,
+            "w": 202,
+            "h": 7
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_uky66lp",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 52,
+            "y": 284,
+            "w": 976,
+            "h": 847
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_53qej89",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 52,
+            "y": 1163,
+            "w": 976,
+            "h": 553
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        }
+      ]
+    }
+  ],
+  "bookmarks": [
+    "Filter schließen · Produkte",
+    "Filter schließen · Verlauf",
+    "Filter schließen · Übersicht",
+    "Filter öffnen · Produkte",
+    "Filter öffnen · Verlauf",
+    "Filter öffnen · Übersicht",
+    "Getränke",
+    "Nord 2026"
+  ],
+  "drillthrough": [],
+  "annotations": {
+    "mockup-spec-hash": "6ded3f8d"
+  }
+}

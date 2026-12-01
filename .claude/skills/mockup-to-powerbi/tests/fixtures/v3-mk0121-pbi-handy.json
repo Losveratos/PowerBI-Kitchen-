@@ -1,0 +1,2908 @@
+{
+  "meta": {
+    "tool": "MockupKitchen byDatenWG",
+    "version": "0.12.1",
+    "specVersion": 3,
+    "specHash": "97101a22",
+    "name": "Lager und Bestände",
+    "lang": "de",
+    "exportedAt": "2026-11-30T18:56:11.386Z",
+    "skill": "mockup-to-powerbi",
+    "target": "pbi"
+  },
+  "report": {
+    "name": "Lager und Bestände",
+    "audience": "",
+    "purpose": "",
+    "decision": "",
+    "participants": "",
+    "version": "0.1",
+    "dataDate": ""
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "preset": "1080x1920@400",
+    "uiScale": 2.7,
+    "base": 400,
+    "form": "phone"
+  },
+  "spacing": {
+    "margin": 43,
+    "gutter": 32,
+    "tilePadding": 22,
+    "base": {
+      "margin": 16,
+      "gutter": 12,
+      "tilePadding": 8
+    }
+  },
+  "design": {
+    "nativePalette": "neutral",
+    "cornerRadius": 22,
+    "tileStyle": "border",
+    "pageBackground": "#F4F4F1",
+    "tileBackground": "#FFFFFF",
+    "headerStyle": "light",
+    "accent": "#C25A2D",
+    "variancePalette": "teal",
+    "varianceColors": {
+      "good": "#1E8F9E",
+      "bad": "#D64541"
+    },
+    "colors": {
+      "pageBackground": "#F4F4F1",
+      "tileBackground": "#FFFFFF",
+      "ink": "#0F1E2E",
+      "headerBackground": "#FFFFFF",
+      "headerInk": "#0F1E2E"
+    },
+    "darkMode": false,
+    "fontScale": 2.7,
+    "typography": {
+      "basis": "1280px",
+      "scale": 1,
+      "title": 12,
+      "sub": 9.5,
+      "chart": 9
+    }
+  },
+  "zones": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 151,
+      "style": "light",
+      "logoPos": "none",
+      "title": "Lager und Bestände",
+      "subtitle": "in T€ · YTD 2026",
+      "nav": [],
+      "navOn": false,
+      "navPosition": "tabs",
+      "navAuto": true,
+      "burger": true
+    },
+    "footer": {
+      "x": 0,
+      "y": 1769,
+      "w": 1080,
+      "h": 151,
+      "text": "Stand: 18.09.2026 · Quelle: DWH · Kontakt: Controlling",
+      "nav": [
+        "Übersicht",
+        "Filter"
+      ],
+      "navPosition": "tabs",
+      "tabBar": true
+    },
+    "content": {
+      "x": 43,
+      "y": 194,
+      "w": 994,
+      "h": 1532
+    },
+    "filter": {
+      "mode": "burger",
+      "side": "burger",
+      "collapsible": true,
+      "heading": null,
+      "text": null,
+      "slicers": [
+        {
+          "table": "DimDate",
+          "name": "Year",
+          "kind": "column",
+          "ref": "DimDate.Year",
+          "isNew": false,
+          "default": null,
+          "type": "dropdown"
+        },
+        {
+          "table": "DimWarehouse",
+          "name": "Warehouse",
+          "kind": "column",
+          "ref": "DimWarehouse.Warehouse",
+          "isNew": false,
+          "default": null,
+          "type": "dropdown"
+        },
+        {
+          "table": "DimArticle",
+          "name": "ArticleGroup",
+          "kind": "column",
+          "ref": "DimArticle.ArticleGroup",
+          "isNew": false,
+          "default": null,
+          "type": "dropdown"
+        }
+      ],
+      "x": 540,
+      "y": 151,
+      "w": 540,
+      "h": 1618,
+      "overlay": true,
+      "note": "Panel liegt über dem Inhalt; sichtbar nur im Bookmark „Filter öffnen\".",
+      "bookmarks": [
+        {
+          "name": "Filter öffnen",
+          "showsPanel": true
+        },
+        {
+          "name": "Filter schließen",
+          "showsPanel": false
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "cccy7w1",
+      "index": 1,
+      "name": "Übersicht",
+      "role": "nav",
+      "hidden": false,
+      "question": "",
+      "notes": "",
+      "contentRect": {
+        "x": 43,
+        "y": 194,
+        "w": 994,
+        "h": 1532
+      },
+      "visuals": [
+        {
+          "id": "mk_4oz61ko",
+          "stableId": "4oz61ko",
+          "slug": "Lagerwert",
+          "page": "Übersicht",
+          "kind": "kpi",
+          "label": "KPI-Kachel (ChartKitchen)",
+          "engine": "ck",
+          "chartKitchenType": "kpi",
+          "chartKitchenMode": "cards",
+          "chartKitchenProps": {
+            "cardTrendChart": "sparkline",
+            "cardTrendValue": "last"
+          },
+          "native": {
+            "type": "card",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "_Measures.Lagerwert AC",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Lagerwert",
+          "titleShown": true,
+          "displayName": "Lagerwert",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [
+                "abs",
+                "rel"
+              ],
+              "deltaBasis": "PL",
+              "labels": true,
+              "total": false,
+              "forecast": false,
+              "unit": "M",
+              "reduced": false,
+              "sparkline": true
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 21.6
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 16.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 43,
+            "y": 194,
+            "w": 481,
+            "h": 395
+          },
+          "roles": {
+            "indicator": [
+              {
+                "table": "_Measures",
+                "name": "Lagerwert AC",
+                "kind": "measure",
+                "ref": "_Measures.Lagerwert AC",
+                "isNew": false
+              }
+            ],
+            "goal": [
+              {
+                "table": "_Measures",
+                "name": "Lagerwert PL",
+                "kind": "measure",
+                "ref": "_Measures.Lagerwert PL",
+                "isNew": false
+              }
+            ],
+            "category": [
+              {
+                "table": "DimDate",
+                "name": "Month",
+                "kind": "column",
+                "ref": "DimDate.Month",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_m1e3qj4",
+          "stableId": "m1e3qj4",
+          "slug": "Reichweite_Tage",
+          "page": "Übersicht",
+          "kind": "kpi",
+          "label": "KPI-Kachel (ChartKitchen)",
+          "engine": "ck",
+          "chartKitchenType": "kpi",
+          "chartKitchenMode": "cards",
+          "chartKitchenProps": {
+            "cardTrendChart": "sparkline",
+            "cardTrendValue": "last"
+          },
+          "native": {
+            "type": "card",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "_Measures.Reichweite Tage AC",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Reichweite Tage",
+          "titleShown": true,
+          "displayName": "Reichweite Tage",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": "Tage",
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [
+                "abs",
+                "rel"
+              ],
+              "deltaBasis": "PL",
+              "labels": true,
+              "total": false,
+              "forecast": false,
+              "unit": "Tage",
+              "reduced": false,
+              "sparkline": true
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": "Tage"
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 21.6
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 16.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 556,
+            "y": 194,
+            "w": 481,
+            "h": 395
+          },
+          "roles": {
+            "indicator": [
+              {
+                "table": "_Measures",
+                "name": "Reichweite Tage AC",
+                "kind": "measure",
+                "ref": "_Measures.Reichweite Tage AC",
+                "isNew": false
+              }
+            ],
+            "goal": [
+              {
+                "table": "_Measures",
+                "name": "Reichweite Tage PL",
+                "kind": "measure",
+                "ref": "_Measures.Reichweite Tage PL",
+                "isNew": false
+              }
+            ],
+            "category": [
+              {
+                "table": "DimDate",
+                "name": "Month",
+                "kind": "column",
+                "ref": "DimDate.Month",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_rdplwb1",
+          "stableId": "rdplwb1",
+          "slug": "Lieferbereitschaft",
+          "page": "Übersicht",
+          "kind": "kpi",
+          "label": "KPI-Kachel (ChartKitchen)",
+          "engine": "ck",
+          "chartKitchenType": "kpi",
+          "chartKitchenMode": "cards",
+          "chartKitchenProps": {
+            "cardTrendChart": "sparkline",
+            "cardTrendValue": "last"
+          },
+          "native": {
+            "type": "card",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "_Measures.Lieferbereitschaft % AC",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Lieferbereitschaft %",
+          "titleShown": true,
+          "displayName": "Lieferbereitschaft %",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": "%",
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [
+                "abs",
+                "rel"
+              ],
+              "deltaBasis": "PL",
+              "labels": true,
+              "total": false,
+              "forecast": false,
+              "unit": "%",
+              "reduced": false,
+              "sparkline": true
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": "%"
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 24.3
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 18.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 43,
+            "y": 621,
+            "w": 994,
+            "h": 395
+          },
+          "roles": {
+            "indicator": [
+              {
+                "table": "_Measures",
+                "name": "Lieferbereitschaft % AC",
+                "kind": "measure",
+                "ref": "_Measures.Lieferbereitschaft % AC",
+                "isNew": false
+              }
+            ],
+            "goal": [
+              {
+                "table": "_Measures",
+                "name": "Lieferbereitschaft % PL",
+                "kind": "measure",
+                "ref": "_Measures.Lieferbereitschaft % PL",
+                "isNew": false
+              }
+            ],
+            "category": [
+              {
+                "table": "DimDate",
+                "name": "Month",
+                "kind": "column",
+                "ref": "DimDate.Month",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_3czynmv",
+          "stableId": "3czynmv",
+          "slug": "Bestand_und_Fluss",
+          "page": "Übersicht",
+          "kind": "stockflow",
+          "label": "Bestand und Fluss",
+          "engine": "ck",
+          "chartKitchenType": "stockflow",
+          "chartKitchenMode": "stockflow",
+          "chartKitchenProps": {
+            "sfNet": true
+          },
+          "visualTemplate": {
+            "id": "C20",
+            "visual": "chartkitchen",
+            "version": "1.61.0.0",
+            "objects": {
+              "chart": {
+                "template": "C20",
+                "templateApplied": "C20",
+                "orientation": "stockflow",
+                "sfNet": true,
+                "sfArea": true,
+                "scenarioLabels": true,
+                "showTotal": false,
+                "highlightStyle": "ellipse"
+              },
+              "labels": {
+                "roundedZero": "plain"
+              }
+            }
+          },
+          "native": null,
+          "customVisual": null,
+          "title": "Bestand und Fluss",
+          "titleShown": true,
+          "displayName": "Bestand und Fluss",
+          "subtitle": "Kasse, Personal oder Lager im Verlauf",
+          "content": "",
+          "scenario": "AC/PL",
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [],
+              "deltaBasis": null,
+              "labels": true,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": false,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 24.3
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 18.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": {
+              "pageId": "dhzjc6j",
+              "pageName": "Details",
+              "field": "DimDate.Month"
+            }
+          },
+          "rect": {
+            "x": 43,
+            "y": 1048,
+            "w": 994,
+            "h": 677
+          },
+          "roles": {
+            "category": [
+              {
+                "table": "DimDate",
+                "name": "Month",
+                "kind": "column",
+                "ref": "DimDate.Month",
+                "isNew": false
+              }
+            ],
+            "series": [
+              {
+                "table": "DimMovement",
+                "name": "MovementType",
+                "kind": "column",
+                "ref": "DimMovement.MovementType",
+                "isNew": false
+              }
+            ],
+            "ac": [
+              {
+                "table": "_Measures",
+                "name": "Lagerbewegung AC",
+                "kind": "measure",
+                "ref": "_Measures.Lagerbewegung AC",
+                "isNew": false
+              }
+            ],
+            "ref": [
+              {
+                "table": "_Measures",
+                "name": "Lagerbewegung PL",
+                "kind": "measure",
+                "ref": "_Measures.Lagerbewegung PL",
+                "isNew": false
+              }
+            ],
+            "rowType": [
+              {
+                "table": "DimMovement",
+                "name": "RowType",
+                "kind": "column",
+                "ref": "DimMovement.RowType",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": {
+            "pageId": "dhzjc6j",
+            "pageName": "Details"
+          },
+          "warnings": []
+        }
+      ],
+      "layoutTree": {
+        "split": "col",
+        "children": [
+          {
+            "size": 7,
+            "node": {
+              "split": "row",
+              "children": [
+                {
+                  "size": 1,
+                  "node": {
+                    "leaf": "Lagerwert",
+                    "stableId": "4oz61ko"
+                  }
+                },
+                {
+                  "size": 1,
+                  "node": {
+                    "leaf": "Reichweite Tage",
+                    "stableId": "m1e3qj4"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "size": 7,
+            "node": {
+              "leaf": "Lieferbereitschaft %",
+              "stableId": "rdplwb1"
+            }
+          },
+          {
+            "size": 12,
+            "node": {
+              "leaf": "Bestand und Fluss",
+              "stableId": "3czynmv"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "46u94p0",
+      "index": 2,
+      "name": "Filter",
+      "role": "nav",
+      "hidden": false,
+      "question": "",
+      "notes": "",
+      "contentRect": {
+        "x": 43,
+        "y": 194,
+        "w": 994,
+        "h": 1532
+      },
+      "visuals": [
+        {
+          "id": "mk_tr9lrxv",
+          "stableId": "tr9lrxv",
+          "slug": "Year",
+          "page": "Filter",
+          "kind": "slicer",
+          "label": "Slicer",
+          "engine": "native",
+          "chartKitchenType": null,
+          "chartKitchenMode": null,
+          "native": {
+            "type": "slicer",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "DimDate.Year",
+                  "kind": "column",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Year",
+          "titleShown": true,
+          "displayName": "Year",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": null,
+            "polarityAuto": false,
+            "deltaBasis": null,
+            "deltaBasisAuto": false,
+            "deltaBasisSource": null,
+            "deltaBasisRequested": null,
+            "deltaKind": [],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC"
+            ],
+            "refSource": null,
+            "placeholders": [],
+            "deltaBasis": null,
+            "deltaBasisSource": null,
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [],
+              "deltaBasis": null,
+              "labels": false,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": true,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 24.3
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 18.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 43,
+            "y": 194,
+            "w": 994,
+            "h": 187
+          },
+          "roles": {
+            "field": [
+              {
+                "table": "DimDate",
+                "name": "Year",
+                "kind": "column",
+                "ref": "DimDate.Year",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_pr6rcoy",
+          "stableId": "pr6rcoy",
+          "slug": "Warehouse",
+          "page": "Filter",
+          "kind": "slicer",
+          "label": "Slicer",
+          "engine": "native",
+          "chartKitchenType": null,
+          "chartKitchenMode": null,
+          "native": {
+            "type": "slicer",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "DimWarehouse.Warehouse",
+                  "kind": "column",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Warehouse",
+          "titleShown": true,
+          "displayName": "Warehouse",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": null,
+            "polarityAuto": false,
+            "deltaBasis": null,
+            "deltaBasisAuto": false,
+            "deltaBasisSource": null,
+            "deltaBasisRequested": null,
+            "deltaKind": [],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC"
+            ],
+            "refSource": null,
+            "placeholders": [],
+            "deltaBasis": null,
+            "deltaBasisSource": null,
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [],
+              "deltaBasis": null,
+              "labels": false,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": true,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 24.3
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 18.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 43,
+            "y": 413,
+            "w": 994,
+            "h": 187
+          },
+          "roles": {
+            "field": [
+              {
+                "table": "DimWarehouse",
+                "name": "Warehouse",
+                "kind": "column",
+                "ref": "DimWarehouse.Warehouse",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_9gjv1eh",
+          "stableId": "9gjv1eh",
+          "slug": "ArticleGroup",
+          "page": "Filter",
+          "kind": "slicer",
+          "label": "Slicer",
+          "engine": "native",
+          "chartKitchenType": null,
+          "chartKitchenMode": null,
+          "native": {
+            "type": "slicer",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "DimArticle.ArticleGroup",
+                  "kind": "column",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "ArticleGroup",
+          "titleShown": true,
+          "displayName": "ArticleGroup",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": null,
+            "polarityAuto": false,
+            "deltaBasis": null,
+            "deltaBasisAuto": false,
+            "deltaBasisSource": null,
+            "deltaBasisRequested": null,
+            "deltaKind": [],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC"
+            ],
+            "refSource": null,
+            "placeholders": [],
+            "deltaBasis": null,
+            "deltaBasisSource": null,
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [],
+              "deltaBasis": null,
+              "labels": false,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": true,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 24.3
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 18.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 43,
+            "y": 632,
+            "w": 994,
+            "h": 187
+          },
+          "roles": {
+            "field": [
+              {
+                "table": "DimArticle",
+                "name": "ArticleGroup",
+                "kind": "column",
+                "ref": "DimArticle.ArticleGroup",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_rkju28s",
+          "stableId": "rkju28s",
+          "slug": "ABCClass",
+          "page": "Filter",
+          "kind": "slicer",
+          "label": "Slicer",
+          "engine": "native",
+          "chartKitchenType": null,
+          "chartKitchenMode": null,
+          "native": {
+            "type": "slicer",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "DimArticle.ABCClass",
+                  "kind": "column",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "ABCClass",
+          "titleShown": true,
+          "displayName": "ABCClass",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": null,
+            "polarityAuto": false,
+            "deltaBasis": null,
+            "deltaBasisAuto": false,
+            "deltaBasisSource": null,
+            "deltaBasisRequested": null,
+            "deltaKind": [],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC"
+            ],
+            "refSource": null,
+            "placeholders": [],
+            "deltaBasis": null,
+            "deltaBasisSource": null,
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [],
+              "deltaBasis": null,
+              "labels": false,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": true,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 24.3
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 18.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 43,
+            "y": 851,
+            "w": 994,
+            "h": 187
+          },
+          "roles": {
+            "field": [
+              {
+                "table": "DimArticle",
+                "name": "ABCClass",
+                "kind": "column",
+                "ref": "DimArticle.ABCClass",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_qwyr5r0",
+          "stableId": "qwyr5r0",
+          "slug": "Ergebnis",
+          "page": "Filter",
+          "kind": "table",
+          "label": "Berichtstabelle (ChartKitchen)",
+          "engine": "ck",
+          "chartKitchenType": "table",
+          "chartKitchenMode": "table",
+          "native": {
+            "type": "tableEx",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "DimWarehouse.Warehouse",
+                  "kind": "column",
+                  "isNew": false
+                },
+                {
+                  "ref": "_Measures.Lagerwert AC",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Ergebnis",
+          "titleShown": true,
+          "displayName": "Ergebnis",
+          "subtitle": "",
+          "content": "",
+          "scenario": "AC",
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": null,
+            "deltaBasisAuto": true,
+            "deltaBasisSource": null,
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC"
+            ],
+            "refSource": "none",
+            "placeholders": [],
+            "deltaBasis": null,
+            "deltaBasisSource": null,
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [],
+              "deltaBasis": null,
+              "labels": true,
+              "total": true,
+              "forecast": false,
+              "unit": null,
+              "reduced": false,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 24.3
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 18.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 43,
+            "y": 1070,
+            "w": 994,
+            "h": 655
+          },
+          "roles": {
+            "rows": [
+              {
+                "table": "DimWarehouse",
+                "name": "Warehouse",
+                "kind": "column",
+                "ref": "DimWarehouse.Warehouse",
+                "isNew": false
+              }
+            ],
+            "ac": [
+              {
+                "table": "_Measures",
+                "name": "Lagerwert AC",
+                "kind": "measure",
+                "ref": "_Measures.Lagerwert AC",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        }
+      ],
+      "layoutTree": {
+        "split": "col",
+        "children": [
+          {
+            "size": 2,
+            "node": {
+              "leaf": "Year",
+              "stableId": "tr9lrxv"
+            }
+          },
+          {
+            "size": 2,
+            "node": {
+              "leaf": "Warehouse",
+              "stableId": "pr6rcoy"
+            }
+          },
+          {
+            "size": 2,
+            "node": {
+              "leaf": "ArticleGroup",
+              "stableId": "9gjv1eh"
+            }
+          },
+          {
+            "size": 2,
+            "node": {
+              "leaf": "ABCClass",
+              "stableId": "rkju28s"
+            }
+          },
+          {
+            "size": 7,
+            "node": {
+              "leaf": "Ergebnis",
+              "stableId": "qwyr5r0"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dhzjc6j",
+      "index": 3,
+      "name": "Details",
+      "role": "detail",
+      "hidden": true,
+      "question": "",
+      "notes": "",
+      "contentRect": {
+        "x": 43,
+        "y": 194,
+        "w": 994,
+        "h": 1532
+      },
+      "visuals": [
+        {
+          "id": "mk_frzrvoo",
+          "stableId": "frzrvoo",
+          "slug": "Lagerwert_je_Lager",
+          "page": "Details",
+          "kind": "bars",
+          "label": "Balken (Kategorien, sortiert)",
+          "engine": "ck",
+          "chartKitchenType": "bars",
+          "chartKitchenMode": "bars",
+          "native": {
+            "type": "clusteredBarChart",
+            "buckets": {
+              "Category": [
+                {
+                  "ref": "DimWarehouse.Warehouse",
+                  "kind": "column",
+                  "isNew": false
+                }
+              ],
+              "Y": [
+                {
+                  "ref": "_Measures.Lagerwert AC",
+                  "kind": "measure",
+                  "isNew": false
+                },
+                {
+                  "ref": "_Measures.Lagerwert PL",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Lagerwert je Lager",
+          "titleShown": true,
+          "displayName": "Lagerwert je Lager",
+          "subtitle": "",
+          "content": "",
+          "scenario": "AC/PL",
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [
+                "PL"
+              ],
+              "marker": [],
+              "delta": [
+                "rel"
+              ],
+              "deltaBasis": "PL",
+              "labels": true,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": false,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 24.3
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 18.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 43,
+            "y": 194,
+            "w": 994,
+            "h": 750
+          },
+          "roles": {
+            "category": [
+              {
+                "table": "DimWarehouse",
+                "name": "Warehouse",
+                "kind": "column",
+                "ref": "DimWarehouse.Warehouse",
+                "isNew": false
+              }
+            ],
+            "ac": [
+              {
+                "table": "_Measures",
+                "name": "Lagerwert AC",
+                "kind": "measure",
+                "ref": "_Measures.Lagerwert AC",
+                "isNew": false
+              }
+            ],
+            "ref": [
+              {
+                "table": "_Measures",
+                "name": "Lagerwert PL",
+                "kind": "measure",
+                "ref": "_Measures.Lagerwert PL",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_ao03bpd",
+          "stableId": "ao03bpd",
+          "slug": "Lagerwert_je_Artikel",
+          "page": "Details",
+          "kind": "table",
+          "label": "Berichtstabelle (ChartKitchen)",
+          "engine": "ck",
+          "chartKitchenType": "table",
+          "chartKitchenMode": "table",
+          "native": {
+            "type": "tableEx",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "DimArticle.ArticleGroup",
+                  "kind": "column",
+                  "isNew": false
+                },
+                {
+                  "ref": "DimArticle.Article",
+                  "kind": "column",
+                  "isNew": false
+                },
+                {
+                  "ref": "_Measures.Lagerwert AC",
+                  "kind": "measure",
+                  "isNew": false
+                },
+                {
+                  "ref": "_Measures.Lagerwert PY",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Lagerwert je Artikel",
+          "titleShown": true,
+          "displayName": "Lagerwert je Artikel",
+          "subtitle": "",
+          "content": "",
+          "scenario": "AC/PY",
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PY",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PY"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PY",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [
+                "PY"
+              ],
+              "marker": [],
+              "delta": [
+                "abs",
+                "rel"
+              ],
+              "deltaBasis": "PY",
+              "labels": true,
+              "total": true,
+              "forecast": false,
+              "unit": null,
+              "reduced": false,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 32.4,
+              "subtitle": 25.7,
+              "label": 24.3,
+              "axis": 24.3
+            },
+            "fontPt": {
+              "title": 24.3,
+              "subtitle": 19.3,
+              "label": 18.2,
+              "axis": 18.2
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": null,
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 43,
+            "y": 976,
+            "w": 994,
+            "h": 750
+          },
+          "roles": {
+            "rows": [
+              {
+                "table": "DimArticle",
+                "name": "ArticleGroup",
+                "kind": "column",
+                "ref": "DimArticle.ArticleGroup",
+                "isNew": false
+              },
+              {
+                "table": "DimArticle",
+                "name": "Article",
+                "kind": "column",
+                "ref": "DimArticle.Article",
+                "isNew": false
+              }
+            ],
+            "ac": [
+              {
+                "table": "_Measures",
+                "name": "Lagerwert AC",
+                "kind": "measure",
+                "ref": "_Measures.Lagerwert AC",
+                "isNew": false
+              }
+            ],
+            "ref": [
+              {
+                "table": "_Measures",
+                "name": "Lagerwert PY",
+                "kind": "measure",
+                "ref": "_Measures.Lagerwert PY",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        }
+      ],
+      "layoutTree": {
+        "split": "col",
+        "children": [
+          {
+            "size": 12,
+            "node": {
+              "leaf": "Lagerwert je Lager",
+              "stableId": "frzrvoo"
+            }
+          },
+          {
+            "size": 12,
+            "node": {
+              "leaf": "Lagerwert je Artikel",
+              "stableId": "ao03bpd"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "links": [
+    {
+      "fromVisual": "mk_3czynmv",
+      "fromPage": "Übersicht",
+      "toPage": "Details",
+      "toPageId": "dhzjc6j",
+      "kind": "drillthrough",
+      "drillField": "DimDate.Month"
+    }
+  ],
+  "model": {
+    "source": "Demo · Lager und Bestände",
+    "tables": [
+      "DimDate",
+      "DimArticle",
+      "DimWarehouse",
+      "DimMovement",
+      "FactStock",
+      "_Measures"
+    ],
+    "usedFields": [
+      {
+        "table": "_Measures",
+        "name": "Lagerwert AC",
+        "kind": "measure",
+        "ref": "_Measures.Lagerwert AC",
+        "isNew": false,
+        "description": "",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "CALCULATE(SUM(FactStock[Value]), FactStock[Scenario] = \"AC\", DimMovement[RowType] = \"stock\", LASTDATE(DimDate[Date]))",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Lagerwert PL",
+        "kind": "measure",
+        "ref": "_Measures.Lagerwert PL",
+        "isNew": false,
+        "description": "",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "CALCULATE(SUM(FactStock[Value]), FactStock[Scenario] = \"PL\", DimMovement[RowType] = \"stock\", LASTDATE(DimDate[Date]))",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimDate",
+        "name": "Month",
+        "kind": "column",
+        "ref": "DimDate.Month",
+        "isNew": false,
+        "description": "Monatsname, sortiert nach MonthKey",
+        "formatString": "",
+        "dataType": "string",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Reichweite Tage AC",
+        "kind": "measure",
+        "ref": "_Measures.Reichweite Tage AC",
+        "isNew": false,
+        "description": "",
+        "formatString": "#,##0.0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "DIVIDE([Lagerwert AC], [Warenausgang AC]) * 30",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Zahl, 1 Nachkommastelle, mit Tausendertrennzeichen",
+        "formatSample": "1.234.567,9",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Reichweite Tage PL",
+        "kind": "measure",
+        "ref": "_Measures.Reichweite Tage PL",
+        "isNew": false,
+        "description": "",
+        "formatString": "#,##0.0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "DIVIDE([Lagerwert PL], -CALCULATE([Lagerbewegung PL], DimMovement[RowType] = \"outflow\")) * 30",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Zahl, 1 Nachkommastelle, mit Tausendertrennzeichen",
+        "formatSample": "1.234.567,9",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Lieferbereitschaft % AC",
+        "kind": "measure",
+        "ref": "_Measures.Lieferbereitschaft % AC",
+        "isNew": false,
+        "description": "",
+        "formatString": "0.0%",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "1 - DIVIDE([Fehlmengen AC], CALCULATE(SUM(FactStock[Quantity]), FactStock[Scenario] = \"AC\", DimMovement[RowType] = \"outflow\") * -1)",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Prozent, 1 Nachkommastelle",
+        "formatSample": "12,3 %",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Lieferbereitschaft % PL",
+        "kind": "measure",
+        "ref": "_Measures.Lieferbereitschaft % PL",
+        "isNew": false,
+        "description": "",
+        "formatString": "0.0%",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "0.97",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Prozent, 1 Nachkommastelle",
+        "formatSample": "12,3 %",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimMovement",
+        "name": "MovementType",
+        "kind": "column",
+        "ref": "DimMovement.MovementType",
+        "isNew": false,
+        "description": "",
+        "formatString": "",
+        "dataType": "string",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Lagerbewegung AC",
+        "kind": "measure",
+        "ref": "_Measures.Lagerbewegung AC",
+        "isNew": false,
+        "description": "",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "CALCULATE(SUM(FactStock[Value]), FactStock[Scenario] = \"AC\")",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Lagerbewegung PL",
+        "kind": "measure",
+        "ref": "_Measures.Lagerbewegung PL",
+        "isNew": false,
+        "description": "",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "CALCULATE(SUM(FactStock[Value]), FactStock[Scenario] = \"PL\")",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimMovement",
+        "name": "RowType",
+        "kind": "column",
+        "ref": "DimMovement.RowType",
+        "isNew": false,
+        "description": "Token für ChartKitchen Bestand und Fluss: stock, inflow, outflow",
+        "formatString": "",
+        "dataType": "string",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimDate",
+        "name": "Year",
+        "kind": "column",
+        "ref": "DimDate.Year",
+        "isNew": false,
+        "default": null,
+        "type": "dropdown",
+        "description": "",
+        "formatString": "",
+        "dataType": "int64",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimWarehouse",
+        "name": "Warehouse",
+        "kind": "column",
+        "ref": "DimWarehouse.Warehouse",
+        "isNew": false,
+        "default": null,
+        "type": "dropdown",
+        "description": "",
+        "formatString": "",
+        "dataType": "string",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimArticle",
+        "name": "ArticleGroup",
+        "kind": "column",
+        "ref": "DimArticle.ArticleGroup",
+        "isNew": false,
+        "default": null,
+        "type": "dropdown",
+        "description": "",
+        "formatString": "",
+        "dataType": "string",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimArticle",
+        "name": "ABCClass",
+        "kind": "column",
+        "ref": "DimArticle.ABCClass",
+        "isNew": false,
+        "description": "A, B oder C nach Wertanteil",
+        "formatString": "",
+        "dataType": "string",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimArticle",
+        "name": "Article",
+        "kind": "column",
+        "ref": "DimArticle.Article",
+        "isNew": false,
+        "description": "",
+        "formatString": "",
+        "dataType": "string",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Lagerwert PY",
+        "kind": "measure",
+        "ref": "_Measures.Lagerwert PY",
+        "isNew": false,
+        "description": "",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "CALCULATE([Lagerwert AC], SAMEPERIODLASTYEAR(DimDate[Date]))",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      }
+    ]
+  },
+  "fields": [
+    {
+      "table": "_Measures",
+      "name": "Lagerwert AC",
+      "kind": "measure",
+      "ref": "_Measures.Lagerwert AC",
+      "isNew": false,
+      "description": "",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "CALCULATE(SUM(FactStock[Value]), FactStock[Scenario] = \"AC\", DimMovement[RowType] = \"stock\", LASTDATE(DimDate[Date]))",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Lagerwert PL",
+      "kind": "measure",
+      "ref": "_Measures.Lagerwert PL",
+      "isNew": false,
+      "description": "",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "CALCULATE(SUM(FactStock[Value]), FactStock[Scenario] = \"PL\", DimMovement[RowType] = \"stock\", LASTDATE(DimDate[Date]))",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimDate",
+      "name": "Month",
+      "kind": "column",
+      "ref": "DimDate.Month",
+      "isNew": false,
+      "description": "Monatsname, sortiert nach MonthKey",
+      "formatString": "",
+      "dataType": "string",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Reichweite Tage AC",
+      "kind": "measure",
+      "ref": "_Measures.Reichweite Tage AC",
+      "isNew": false,
+      "description": "",
+      "formatString": "#,##0.0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "DIVIDE([Lagerwert AC], [Warenausgang AC]) * 30",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Zahl, 1 Nachkommastelle, mit Tausendertrennzeichen",
+      "formatSample": "1.234.567,9",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Reichweite Tage PL",
+      "kind": "measure",
+      "ref": "_Measures.Reichweite Tage PL",
+      "isNew": false,
+      "description": "",
+      "formatString": "#,##0.0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "DIVIDE([Lagerwert PL], -CALCULATE([Lagerbewegung PL], DimMovement[RowType] = \"outflow\")) * 30",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Zahl, 1 Nachkommastelle, mit Tausendertrennzeichen",
+      "formatSample": "1.234.567,9",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Lieferbereitschaft % AC",
+      "kind": "measure",
+      "ref": "_Measures.Lieferbereitschaft % AC",
+      "isNew": false,
+      "description": "",
+      "formatString": "0.0%",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "1 - DIVIDE([Fehlmengen AC], CALCULATE(SUM(FactStock[Quantity]), FactStock[Scenario] = \"AC\", DimMovement[RowType] = \"outflow\") * -1)",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Prozent, 1 Nachkommastelle",
+      "formatSample": "12,3 %",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Lieferbereitschaft % PL",
+      "kind": "measure",
+      "ref": "_Measures.Lieferbereitschaft % PL",
+      "isNew": false,
+      "description": "",
+      "formatString": "0.0%",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "0.97",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Prozent, 1 Nachkommastelle",
+      "formatSample": "12,3 %",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimMovement",
+      "name": "MovementType",
+      "kind": "column",
+      "ref": "DimMovement.MovementType",
+      "isNew": false,
+      "description": "",
+      "formatString": "",
+      "dataType": "string",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Lagerbewegung AC",
+      "kind": "measure",
+      "ref": "_Measures.Lagerbewegung AC",
+      "isNew": false,
+      "description": "",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "CALCULATE(SUM(FactStock[Value]), FactStock[Scenario] = \"AC\")",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Lagerbewegung PL",
+      "kind": "measure",
+      "ref": "_Measures.Lagerbewegung PL",
+      "isNew": false,
+      "description": "",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "CALCULATE(SUM(FactStock[Value]), FactStock[Scenario] = \"PL\")",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimMovement",
+      "name": "RowType",
+      "kind": "column",
+      "ref": "DimMovement.RowType",
+      "isNew": false,
+      "description": "Token für ChartKitchen Bestand und Fluss: stock, inflow, outflow",
+      "formatString": "",
+      "dataType": "string",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimDate",
+      "name": "Year",
+      "kind": "column",
+      "ref": "DimDate.Year",
+      "isNew": false,
+      "default": null,
+      "type": "dropdown",
+      "description": "",
+      "formatString": "",
+      "dataType": "int64",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimWarehouse",
+      "name": "Warehouse",
+      "kind": "column",
+      "ref": "DimWarehouse.Warehouse",
+      "isNew": false,
+      "default": null,
+      "type": "dropdown",
+      "description": "",
+      "formatString": "",
+      "dataType": "string",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimArticle",
+      "name": "ArticleGroup",
+      "kind": "column",
+      "ref": "DimArticle.ArticleGroup",
+      "isNew": false,
+      "default": null,
+      "type": "dropdown",
+      "description": "",
+      "formatString": "",
+      "dataType": "string",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimArticle",
+      "name": "ABCClass",
+      "kind": "column",
+      "ref": "DimArticle.ABCClass",
+      "isNew": false,
+      "description": "A, B oder C nach Wertanteil",
+      "formatString": "",
+      "dataType": "string",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimArticle",
+      "name": "Article",
+      "kind": "column",
+      "ref": "DimArticle.Article",
+      "isNew": false,
+      "description": "",
+      "formatString": "",
+      "dataType": "string",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Lagerwert PY",
+      "kind": "measure",
+      "ref": "_Measures.Lagerwert PY",
+      "isNew": false,
+      "description": "",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "CALCULATE([Lagerwert AC], SAMEPERIODLASTYEAR(DimDate[Date]))",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    }
+  ],
+  "newFields": [],
+  "issues": [
+    {
+      "level": "info",
+      "code": "PAGE_NO_QUESTION",
+      "text": "Seite ohne Fragestellung / Kernbotschaft",
+      "page": "Übersicht",
+      "visual": null
+    },
+    {
+      "level": "info",
+      "code": "PAGE_NO_QUESTION",
+      "text": "Seite ohne Fragestellung / Kernbotschaft",
+      "page": "Filter",
+      "visual": null
+    },
+    {
+      "level": "info",
+      "code": "PAGE_NO_QUESTION",
+      "text": "Seite ohne Fragestellung / Kernbotschaft",
+      "page": "Details",
+      "visual": null
+    },
+    {
+      "level": "warn",
+      "code": "A11Y_TILE_SMALL",
+      "text": "Kachel „Year\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+      "page": "Filter",
+      "visual": "mk_tr9lrxv"
+    },
+    {
+      "level": "warn",
+      "code": "A11Y_TILE_SMALL",
+      "text": "Kachel „Warehouse\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+      "page": "Filter",
+      "visual": "mk_pr6rcoy"
+    },
+    {
+      "level": "warn",
+      "code": "A11Y_TILE_SMALL",
+      "text": "Kachel „ArticleGroup\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+      "page": "Filter",
+      "visual": "mk_9gjv1eh"
+    },
+    {
+      "level": "warn",
+      "code": "A11Y_TILE_SMALL",
+      "text": "Kachel „ABCClass\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+      "page": "Filter",
+      "visual": "mk_rkju28s"
+    },
+    {
+      "level": "info",
+      "code": "REPORT_NO_AUDIENCE",
+      "text": "Berichtskopf: Zielgruppe fehlt",
+      "page": null,
+      "visual": null
+    },
+    {
+      "level": "info",
+      "code": "REPORT_NO_DECISION",
+      "text": "Berichtskopf: Entscheidung fehlt",
+      "page": null,
+      "visual": null
+    }
+  ],
+  "warnings": [
+    "Seite „Filter\": Kachel „Year\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+    "Seite „Filter\": Kachel „Warehouse\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+    "Seite „Filter\": Kachel „ArticleGroup\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+    "Seite „Filter\": Kachel „ABCClass\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)"
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "generated": "<zeitstempel>",
+  "tool": "mockup_to_pbir.py",
+  "spec": {
+    "name": "Lager und Bestände",
+    "specVersion": 3,
+    "specHash": "97101a22",
+    "lang": "de"
+  },
+  "report": "Test.Report",
+  "model": "<Modell>.SemanticModel",
+  "modelNote": "Der Modellname in der Spec („Demo · Lager und Bestände\") ist kein Name für `te -m` (das Mockup wurde auf einem Demo-Modell gezeichnet). `<Modell>.SemanticModel` durch den Ordnernamen des Semantikmodells im PBIP ersetzen, z. B. `Vertrieb.SemanticModel`.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "pages": [
+    {
+      "name": "Übersicht",
+      "dir": "Ubersicht",
+      "slug": "Ubersicht",
+      "visuals": 3,
+      "chrome": 12,
+      "ck": 4,
+      "deneb": 0
+    },
+    {
+      "name": "Filter",
+      "dir": "Filter",
+      "slug": "Filter",
+      "visuals": 7,
+      "chrome": 12,
+      "ck": 1,
+      "deneb": 0
+    },
+    {
+      "name": "Details",
+      "dir": "Details",
+      "slug": "Details",
+      "visuals": 3,
+      "chrome": 11,
+      "ck": 2,
+      "deneb": 0
+    }
+  ],
+  "rules": [
+    "Visualname = `id` aus der Spec (stabil über Läufe).",
+    "Vorhandene Visuals werden aktualisiert (delta-batch.json), nie neu angelegt.",
+    "Was im Bericht steht, aber nicht mehr im Mockup: nur melden, nie löschen.",
+    "Kein Schritt schreibt, bevor der Mensch den Plan freigegeben hat."
+  ],
+  "steps": [
+    {
+      "id": "accessibility",
+      "op": "confirm",
+      "page": null,
+      "idempotent": "reine Freigabe, schreibt nichts",
+      "delta": "Fehler (`error`) müssen vor dem Bau im Mockup behoben oder vom Menschen ausdrücklich akzeptiert sein; Warnungen vorlegen.",
+      "commands": [
+        "# Barrierefreiheit: 4 Befund(e), davon 0 Fehler — siehe checklist.md, Abschnitt „Barrierefreiheit\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "shell",
+      "op": "confirm",
+      "page": null,
+      "idempotent": "reine Freigabe, schreibt nichts",
+      "delta": "Dem Menschen vorlegen: so sieht der Nachbau in Power BI aus. Wer es anders will, ändert das Mockup (z. B. Navigation ins Kopfband) und exportiert neu.",
+      "commands": [
+        "# Handy- und App-Teile, die Power BI nicht kennt (Nachbau, siehe navigation.md):",
+        "# PHONE: Handy-Format 1080 × 1920: in Power BI eine Hochformat-Seite in dieser Größe (benutzerdefinierte Seitengröße), kein Mobiles Layout. Die Power-BI-App zeigt sie skaliert; ein Mobiles Layout lässt sich in Desktop zusätzlich anlegen. Schriften mit Faktor 2,7, höchstens 45 pt.",
+        "# TABS: Tab-Leiste (2 Seiten): gleich breite Schaltflächen mit Seitennavigation in der Fußzone, aktive Seite in Akzentfarbe, ohne Symbole."
+      ],
+      "batch": null
+    },
+    {
+      "id": "backup",
+      "op": "backup",
+      "page": null,
+      "idempotent": "Legt eine weitere Sicherung an; mehrfach ausführen schadet nicht.",
+      "delta": "immer vor dem ersten schreibenden Schritt",
+      "commands": [
+        "pbir backup \"Test.Report\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "page:Ubersicht",
+      "op": "add_page",
+      "page": "Übersicht",
+      "idempotent": "Seite existiert bereits → diesen Schritt überspringen und stattdessen `pbir pages resize \"Test.Report/Übersicht.Page\" -w 1080 -h 1920`.",
+      "delta": "vorhandene Seite wird nie gelöscht",
+      "commands": [
+        "pbir add page \"Test.Report/Ubersicht.Page\" -n \"Übersicht\" -w 1080 -h 1920",
+        "pbir rm \"Test.Report/Übersicht.Page/Title.Visual\" -f"
+      ],
+      "batch": null
+    },
+    {
+      "id": "chrome:Ubersicht",
+      "op": "add_visuals",
+      "page": "Übersicht",
+      "idempotent": "Schlägt fehl, wenn die Chrome-Visuals schon existieren → dann delta-batch.json statt dieses Schritts.",
+      "delta": "delta-batch.json aktualisiert Position/Größe",
+      "commands": [
+        "pbir add visual \"Test.Report/Übersicht.Page\" --from-json \"<out>/Ubersicht/chrome-visuals.json\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "visuals:Ubersicht",
+      "op": "add_visuals",
+      "page": "Übersicht",
+      "idempotent": "Namen sind stabil; ein zweiter Lauf legt nichts doppelt an, sondern scheitert → delta-batch.json.",
+      "delta": "delta-batch.json aktualisiert Position, Größe und Bindung",
+      "commands": [
+        "pbir add visual \"Test.Report/Übersicht.Page\" --from-json \"<out>/Ubersicht/pbir-visuals.json\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "background:Ubersicht",
+      "op": "page_background",
+      "page": "Übersicht",
+      "idempotent": "Setzt eine feste Farbe — beliebig oft ausfuehrbar.",
+      "delta": "unveraendert im zweiten Lauf",
+      "commands": [
+        "pbir pages background \"Test.Report/Übersicht.Page\" --color \"#F4F4F1\" --transparency 0"
+      ],
+      "batch": null
+    },
+    {
+      "id": "format:Ubersicht",
+      "op": "batch",
+      "page": "Übersicht",
+      "idempotent": "Setzt Eigenschaften auf feste Werte — beliebig oft ausführbar.",
+      "delta": "unverändert im zweiten Lauf",
+      "commands": [
+        "pbir batch validate \"<out>/Ubersicht/chrome-batch.json\"",
+        "pbir batch plan \"<out>/Ubersicht/chrome-batch.json\" --root \"Test.Report\"",
+        "pbir batch run \"<out>/Ubersicht/chrome-batch.json\" --root \"Test.Report\""
+      ],
+      "batch": "Ubersicht/chrome-batch.json"
+    },
+    {
+      "id": "analysis:Ubersicht",
+      "op": "commands",
+      "page": "Übersicht",
+      "idempotent": "Sortierung und Untertitel ja; `pbir add filter` legt bei erneutem Lauf ggf. einen zweiten Filter an — vorher `pbir filters list` prüfen.",
+      "delta": "Top-N/Vorauswahl vor dem zweiten Lauf prüfen",
+      "commands": [
+        "bash \"<out>/Ubersicht/analysis-commands.sh\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "page:Filter",
+      "op": "add_page",
+      "page": "Filter",
+      "idempotent": "Seite existiert bereits → diesen Schritt überspringen und stattdessen `pbir pages resize \"Test.Report/Filter.Page\" -w 1080 -h 1920`.",
+      "delta": "vorhandene Seite wird nie gelöscht",
+      "commands": [
+        "pbir add page \"Test.Report/Filter.Page\" -n \"Filter\" -w 1080 -h 1920",
+        "pbir rm \"Test.Report/Filter.Page/Title.Visual\" -f"
+      ],
+      "batch": null
+    },
+    {
+      "id": "chrome:Filter",
+      "op": "add_visuals",
+      "page": "Filter",
+      "idempotent": "Schlägt fehl, wenn die Chrome-Visuals schon existieren → dann delta-batch.json statt dieses Schritts.",
+      "delta": "delta-batch.json aktualisiert Position/Größe",
+      "commands": [
+        "pbir add visual \"Test.Report/Filter.Page\" --from-json \"<out>/Filter/chrome-visuals.json\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "visuals:Filter",
+      "op": "add_visuals",
+      "page": "Filter",
+      "idempotent": "Namen sind stabil; ein zweiter Lauf legt nichts doppelt an, sondern scheitert → delta-batch.json.",
+      "delta": "delta-batch.json aktualisiert Position, Größe und Bindung",
+      "commands": [
+        "pbir add visual \"Test.Report/Filter.Page\" --from-json \"<out>/Filter/pbir-visuals.json\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "background:Filter",
+      "op": "page_background",
+      "page": "Filter",
+      "idempotent": "Setzt eine feste Farbe — beliebig oft ausfuehrbar.",
+      "delta": "unveraendert im zweiten Lauf",
+      "commands": [
+        "pbir pages background \"Test.Report/Filter.Page\" --color \"#F4F4F1\" --transparency 0"
+      ],
+      "batch": null
+    },
+    {
+      "id": "format:Filter",
+      "op": "batch",
+      "page": "Filter",
+      "idempotent": "Setzt Eigenschaften auf feste Werte — beliebig oft ausführbar.",
+      "delta": "unverändert im zweiten Lauf",
+      "commands": [
+        "pbir batch validate \"<out>/Filter/chrome-batch.json\"",
+        "pbir batch plan \"<out>/Filter/chrome-batch.json\" --root \"Test.Report\"",
+        "pbir batch run \"<out>/Filter/chrome-batch.json\" --root \"Test.Report\""
+      ],
+      "batch": "Filter/chrome-batch.json"
+    },
+    {
+      "id": "analysis:Filter",
+      "op": "commands",
+      "page": "Filter",
+      "idempotent": "Sortierung und Untertitel ja; `pbir add filter` legt bei erneutem Lauf ggf. einen zweiten Filter an — vorher `pbir filters list` prüfen.",
+      "delta": "Top-N/Vorauswahl vor dem zweiten Lauf prüfen",
+      "commands": [
+        "bash \"<out>/Filter/analysis-commands.sh\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "page:Details",
+      "op": "add_page",
+      "page": "Details",
+      "idempotent": "Seite existiert bereits → diesen Schritt überspringen und stattdessen `pbir pages resize \"Test.Report/Details.Page\" -w 1080 -h 1920`.",
+      "delta": "vorhandene Seite wird nie gelöscht",
+      "commands": [
+        "pbir add page \"Test.Report/Details.Page\" -n \"Details\" -w 1080 -h 1920",
+        "pbir rm \"Test.Report/Details.Page/Title.Visual\" -f"
+      ],
+      "batch": null
+    },
+    {
+      "id": "chrome:Details",
+      "op": "add_visuals",
+      "page": "Details",
+      "idempotent": "Schlägt fehl, wenn die Chrome-Visuals schon existieren → dann delta-batch.json statt dieses Schritts.",
+      "delta": "delta-batch.json aktualisiert Position/Größe",
+      "commands": [
+        "pbir add visual \"Test.Report/Details.Page\" --from-json \"<out>/Details/chrome-visuals.json\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "visuals:Details",
+      "op": "add_visuals",
+      "page": "Details",
+      "idempotent": "Namen sind stabil; ein zweiter Lauf legt nichts doppelt an, sondern scheitert → delta-batch.json.",
+      "delta": "delta-batch.json aktualisiert Position, Größe und Bindung",
+      "commands": [
+        "pbir add visual \"Test.Report/Details.Page\" --from-json \"<out>/Details/pbir-visuals.json\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "background:Details",
+      "op": "page_background",
+      "page": "Details",
+      "idempotent": "Setzt eine feste Farbe — beliebig oft ausfuehrbar.",
+      "delta": "unveraendert im zweiten Lauf",
+      "commands": [
+        "pbir pages background \"Test.Report/Details.Page\" --color \"#F4F4F1\" --transparency 0"
+      ],
+      "batch": null
+    },
+    {
+      "id": "format:Details",
+      "op": "batch",
+      "page": "Details",
+      "idempotent": "Setzt Eigenschaften auf feste Werte — beliebig oft ausführbar.",
+      "delta": "unverändert im zweiten Lauf",
+      "commands": [
+        "pbir batch validate \"<out>/Details/chrome-batch.json\"",
+        "pbir batch plan \"<out>/Details/chrome-batch.json\" --root \"Test.Report\"",
+        "pbir batch run \"<out>/Details/chrome-batch.json\" --root \"Test.Report\""
+      ],
+      "batch": "Details/chrome-batch.json"
+    },
+    {
+      "id": "analysis:Details",
+      "op": "commands",
+      "page": "Details",
+      "idempotent": "Sortierung und Untertitel ja; `pbir add filter` legt bei erneutem Lauf ggf. einen zweiten Filter an — vorher `pbir filters list` prüfen.",
+      "delta": "Top-N/Vorauswahl vor dem zweiten Lauf prüfen",
+      "commands": [
+        "bash \"<out>/Details/analysis-commands.sh\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "navigation",
+      "op": "commands",
+      "page": null,
+      "idempotent": "`pbir add bookmark` legt bei gleichem Namen keinen zweiten an (prüfen mit `pbir bookmarks list`).",
+      "delta": "Lesezeichen nur ergänzen, nie löschen",
+      "commands": [
+        "# Befehle in navigation.md — erst wenn alle Seiten stehen"
+      ],
+      "batch": null
+    },
+    {
+      "id": "annotate",
+      "op": "annotation",
+      "page": null,
+      "idempotent": "Gleicher Name überschreibt den Wert.",
+      "delta": "Beim nächsten Lauf mit `pbir annotations list \"Test.Report\" --json` vergleichen: gleicher Hash = nichts zu tun.",
+      "commands": [
+        "pbir add annotation \"Test.Report\" --name mockup-spec-hash --value \"97101a22\"",
+        "pbir add annotation \"Test.Report\" --name mockup-spec-name --value \"Lager und Bestände\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "verify",
+      "op": "verify",
+      "page": null,
+      "idempotent": "reine Prüfung",
+      "delta": "immer",
+      "commands": [
+        "pbir validate \"Test.Report\" --fields",
+        "te validate -m \"<Modell>.SemanticModel\" --errors-only",
+        "python .claude/skills/mockup-to-powerbi/scripts/mockup_verify.py \"Test.Report\" \"<out>/acceptance.json\""
+      ],
+      "batch": null
+    }
+  ],
+  "todos": [],
+  "issues": [],
+  "fieldParams": [],
+  "smallMultiples": [],
+  "customVisuals": [],
+  "accessibility": {
+    "acceptBeforeBuild": false,
+    "blockers": 0,
+    "findings": [
+      {
+        "level": "warn",
+        "code": "A11Y_TILE_SMALL",
+        "page": "Filter",
+        "visual": "mk_tr9lrxv",
+        "text": "Kachel „Year\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+        "blocker": false
+      },
+      {
+        "level": "warn",
+        "code": "A11Y_TILE_SMALL",
+        "page": "Filter",
+        "visual": "mk_pr6rcoy",
+        "text": "Kachel „Warehouse\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+        "blocker": false
+      },
+      {
+        "level": "warn",
+        "code": "A11Y_TILE_SMALL",
+        "page": "Filter",
+        "visual": "mk_9gjv1eh",
+        "text": "Kachel „ArticleGroup\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+        "blocker": false
+      },
+      {
+        "level": "warn",
+        "code": "A11Y_TILE_SMALL",
+        "page": "Filter",
+        "visual": "mk_rkju28s",
+        "text": "Kachel „ABCClass\" ist knapp bemessen (994×187px) (Unter ca. 432×243px wird ein Diagramm schwer lesbar. Mehr Platz geben oder Inhalt vereinfachen.)",
+        "blocker": false
+      }
+    ]
+  },
+  "typography": {
+    "basis": "1280px",
+    "scale": 1.0,
+    "k": 2.7,
+    "titlePt": 24.5,
+    "subtitlePt": 19,
+    "labelPt": 18,
+    "tileOverrides": []
+  },
+  "filter": {
+    "heading": null,
+    "text": null,
+    "slicers": [
+      {
+        "name": "Year",
+        "ref": "DimDate.Year",
+        "type": "dropdown",
+        "format": {
+          "data.mode": "Dropdown"
+        }
+      },
+      {
+        "name": "Warehouse",
+        "ref": "DimWarehouse.Warehouse",
+        "type": "dropdown",
+        "format": {
+          "data.mode": "Dropdown"
+        }
+      },
+      {
+        "name": "ArticleGroup",
+        "ref": "DimArticle.ArticleGroup",
+        "type": "dropdown",
+        "format": {
+          "data.mode": "Dropdown"
+        }
+      }
+    ]
+  },
+  "navigation": {
+    "position": "tabs",
+    "footer": [],
+    "tabs": [
+      "Übersicht",
+      "Filter"
+    ]
+  },
+  "shell": {
+    "phone": true,
+    "savedFilters": [],
+    "differences": [
+      {
+        "code": "PHONE",
+        "text": "Handy-Format 1080 × 1920: in Power BI eine Hochformat-Seite in dieser Größe (benutzerdefinierte Seitengröße), kein Mobiles Layout. Die Power-BI-App zeigt sie skaliert; ein Mobiles Layout lässt sich in Desktop zusätzlich anlegen. Schriften mit Faktor 2,7, höchstens 45 pt."
+      },
+      {
+        "code": "TABS",
+        "text": "Tab-Leiste (2 Seiten): gleich breite Schaltflächen mit Seitennavigation in der Fußzone, aktive Seite in Akzentfarbe, ohne Symbole."
+      }
+    ]
+  }
+}

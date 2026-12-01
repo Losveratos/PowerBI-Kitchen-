@@ -23,7 +23,8 @@ description: >
   Mockup. Auslösen, wenn der Nutzer sinngemäß sagt „setz mein Mockup in Power BI
   um", „mockup-spec.json in mein PBIP übertragen", „die Workshop-Skizze bauen",
   „MockupKitchen-Export umsetzen", „aus dem AGENT-BRIEF eine Report-Seite
-  machen", „mach mir aus dem Mockup eine Workshop-Doku / PowerPoint /
+  machen", „Handy-Mockup als Power-BI-Bericht", „Tab-Leiste / Burger-Menü in
+  Power BI nachbauen", „mach mir aus dem Mockup eine Workshop-Doku / PowerPoint /
   Präsentation", „build my mockup", „mockup to Power BI", „turn my report sketch
   into a PBIP", „apply mockup-spec.json" — auch ohne das Wort „Mockup", wenn die
   Exportdateien im Projektordner liegen. Ist das Kitchen live mit dem PBIP
@@ -472,6 +473,19 @@ und Gitter. Details: [`chrome-build.md`](references/chrome-build.md).
 - **Seitennavigation in der Fußleiste** (`navPosition: "footer"`): die
   `chrome_nav_*`-Buttons sitzen rechtsbündig in der Fußzone, Schrift 9,5 × k,
   das Kopfband bleibt ohne Nav.
+- **Handy und App (MockupKitchen 0.7 bis 0.12.1)**: Power BI hat weder Tab-Leiste
+  noch Burger-Menü. **Tabs** (`navPosition: "tabs"`) werden bis zu fünf gleich
+  breite `chrome_nav_*` über die ganze Fußzone, aktive Seite in Akzentschrift mit
+  Strich `chrome_tab_mark`. **Burger-Navigation** (`navPosition: "burger"`) wird
+  ein ausgeblendetes Panel links (`chrome_menu_bg`, Seiten als `chrome_nav_*`),
+  der Burger öffnet es per Lesezeichen „Menü öffnen · Seite"; liegt der Filter
+  auch im Burger, zeigt dasselbe Lesezeichen beides. **Gespeicherte Filter**
+  werden `chrome_chip_*` plus je ein Lesezeichen mit Datenzustand. **Handy-Format**
+  bleibt eine Hochformat-Seite 1080 × 1920 mit den Rechtecken aus der Spec (kein
+  Mobiles Layout). Der Plan zeigt das als Freigabe-Schritt `shell` mit den Codes
+  `PHONE`, `TABS`, `BURGER_NAV`, `SAVED_FILTERS`, `VIEW_SWITCH`, `TILE_SWITCH`,
+  `TARGET_APP`: dem Menschen vor dem Bau vorlegen. Einzelheiten in
+  [`spec-format.md`](references/spec-format.md#handy-und-app-im-power-bi-weg-tool-07-bis-0121).
 - **Filterbereich**: `heading` (oder keine Überschrift) und `text` als Shapes
   `chrome_filter_title`/`chrome_filter_text`, die Slicer rücken darunter.
   **Slicer-Art** → `data.mode` (`Dropdown`, `Basic`, `Between`),
@@ -548,6 +562,17 @@ pbir bookmarks list "<Name>.Report"
 `pbir add bookmark` legt nur die Hülle an — den **Zustand** füllt Power BI erst,
 wenn das Lesezeichen in Desktop einmal aktualisiert wird (Ansicht → Lesezeichen
 → … → Aktualisieren). Das im Abschlussbericht als Desktop-Schritt nennen.
+
+**Burger-Menü** (`navPosition: "burger"`): gleiches Rezept mit „Menü öffnen ·
+<Seite>" und „Menü schließen · <Seite>"; die Liste der Visuals beginnt mit
+`chrome_menu_bg`, `chrome_menu_title`, `chrome_menu_close` und den
+`chrome_nav_*` des Menüs, bei Filter im Burger folgt das Filter-Panel.
+`chrome_menu_close` und `chrome_filter_close` schließen beide.
+
+**Gespeicherte Filter** (Chip-Zeile): je Filter `pbir add bookmark "<Name>.Report"
+"<Filtername>" --no-current-page` (**mit** Datenzustand), dann die Chips
+`chrome_chip_<i>` per `--type Bookmark` darauf. Den Filterzustand in Desktop
+setzen und das Lesezeichen aktualisieren. Alles steht fertig in `navigation.md`.
 
 **Slicer-Vorauswahl** (`zones.filter.slicers[].default`) setzt
 `analysis-commands.sh` als kategorialen Visual-Filter
@@ -802,11 +827,15 @@ an den Skill `anthropic-skills:pptx` geben.
 python .claude/skills/mockup-to-powerbi/tests/run_tests.py
 ```
 
-Stand 01.10.2026: **542 Prüfungen**. Golden-Vergleich über neun Fixtures
+Stand 30.11.2026: **817 Prüfungen** (auch mit `MOCKUP_NO_JSONSCHEMA=1`).
+Golden-Vergleich über zwölf Fixtures
 (`v1-einseitig`, `v2-zweiseitig`, `v3-analyse`, `v3-burger-filter`,
 `v3-ck-ohne-instanz`, `v3-custom-visuals`, `v3-variants` aus 0.4.1,
-`v3-typo-filter` aus 0.4.4 und `v3-fidelity` mit den Treue-Fixes aus
-`mockup-live/FIDELITY.md` und den 0.5.5-Feldern `title`/`display.*`),
+`v3-typo-filter` aus 0.4.4, `v3-fidelity` mit den Treue-Fixes aus
+`mockup-live/FIDELITY.md` und den 0.5.5-Feldern `title`/`display.*`, dazu drei
+echte Exporte aus MockupKitchen 0.12.1: `v3-mk0121-handy-uebersicht`,
+`v3-mk0121-app-quer-burger`, `v3-mk0121-pbi-handy`; zwei weitere, `chips-aus`
+und `pixelfree`, prüft die Gruppe „Handy und App“),
 Negativtests der Validierung (`kaputt.json`, `v4-zukunft.json` für eine
 unbekannte Hauptversion, doppelte Seitennamen — je einmal mit dem Paket
 `jsonschema` und einmal mit dem eingebauten Validator) sowie Einzelprüfungen
