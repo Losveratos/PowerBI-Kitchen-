@@ -490,6 +490,9 @@ class Graph:
                 iid = self.cat.sql.get(db) or self.cat.sql.get((server, db))
                 if iid:
                     return self.node_item(iid), True
+            if self.cat.loader and fh["workspace"] and fh["workspace"] in self.cat.loaded:
+                self.hint("Nicht auflösbar", f"SQL-Endpunkt {db} im Workspace „{self.cat.ws.get(fh['workspace']) or fh['workspace']}“ "
+                          "nicht gefunden (Item gelöscht oder Workspace ohne Fabric-Kapazität)")
             if re.fullmatch(GUID, db or ""):
                 nid = self.node_item(db, fh["workspace"] or None, "SQLEndpoint")
             else:
