@@ -406,10 +406,12 @@
   /* --------------------------------------------------------- Filter-Panel */
   function filterZone(ctx, z) {
     var k = ctx.k, f = ctx.c.filter, side = f.side;
-    var out = rc(z.x, z.y, z.w, z.h, { fill: '#ECEBE5' });
-    if (side === 'right') out += ln(z.x + 0.5, z.y, z.x + 0.5, z.y + z.h, '#E3E1D8', 1);
-    else if (side === 'left') out += ln(z.x + z.w - 0.5, z.y, z.x + z.w - 0.5, z.y + z.h, '#E3E1D8', 1);
-    else if (side === 'top') out += ln(z.x, z.y + z.h - 0.5, z.x + z.w, z.y + z.h - 0.5, '#E3E1D8', 1);
+    // Farben wie auf der Bühne (MK.filterFill, R14): auf dunkler Seite getönt mit heller Überschrift
+    var MKo = mk(), ff = (MKo && MKo.filterFill && MKo.filterFill(ctx.d)) || { bg: '#ECEBE5', line: '#E3E1D8', head: '#6B7280' };
+    var out = rc(z.x, z.y, z.w, z.h, { fill: ff.bg });
+    if (side === 'right') out += ln(z.x + 0.5, z.y, z.x + 0.5, z.y + z.h, ff.line, 1);
+    else if (side === 'left') out += ln(z.x + z.w - 0.5, z.y, z.x + z.w - 0.5, z.y + z.h, ff.line, 1);
+    else if (side === 'top') out += ln(z.x, z.y + z.h - 0.5, z.x + z.w, z.y + z.h - 0.5, ff.line, 1);
 
     var hfs = 11 * k, sfs = 10.5 * k;
     var slH = Math.round(sfs * LH + 10 * k + 2);
@@ -424,12 +426,12 @@
     if (side === 'top') {
       var x = z.x + 16 * k, cy = z.y + z.h / 2;
       if (head) {
-        out += tx(x, cy + hfs * MID, head, { size: hfs, fill: '#6B7280', ls: 0.66 * k });
+        out += tx(x, cy + hfs * MID, head, { size: hfs, fill: ff.head, ls: 0.66 * k });
         x += textW(head, hfs, null, false, 0.66 * k) + 8 * k;
       }
       if (note) {
         var one = fit(note.replace(/\s+/g, ' '), 220 * k, nfs);
-        out += tx(x, cy + nfs * MID, one, { size: nfs, fill: '#6B7280' });
+        out += tx(x, cy + nfs * MID, one, { size: nfs, fill: ff.head });
         x += textW(one, nfs) + 8 * k;
       }
       var bw = 160 * k;
@@ -442,14 +444,14 @@
     }
     var px = z.x + 10 * k, pw = Math.max(20, z.w - 20 * k), y = z.y + 12 * k;
     if (head) {
-      out += tx(px, y + hfs * ASC, fit(head, pw, hfs, null, false, 0.66 * k), { size: hfs, fill: '#6B7280', ls: 0.66 * k });
+      out += tx(px, y + hfs * ASC, fit(head, pw, hfs, null, false, 0.66 * k), { size: hfs, fill: ff.head, ls: 0.66 * k });
       y += hfs * LH + 8 * k;
     }
     if (note) {
       var nl = nfs * 1.35;
       wrapLines(note, pw, nfs).forEach(function (line) {
         if (y + nl > z.y + z.h - 6 * k) return;
-        out += tx(px, y + nfs * (ASC - 0.05), line, { size: nfs, fill: '#6B7280' });
+        out += tx(px, y + nfs * (ASC - 0.05), line, { size: nfs, fill: ff.head });
         y += nl;
       });
       y += 8 * k;

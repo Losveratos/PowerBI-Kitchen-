@@ -131,7 +131,7 @@ def type_ok(expected, actual):
 # --------------------------------------------------------------------------- #
 # Pruefen
 # --------------------------------------------------------------------------- #
-def check(report, acceptance, cwd, tol):
+def check(report, acceptance, cwd, tol, forced=False):
     exact = bool((acceptance.get("pixel") or {}).get("exact"))
     result = {"report": report, "specHash": acceptance.get("specHash"),
               "tolerance": tol, "pixelExact": exact,
@@ -150,7 +150,10 @@ def check(report, acceptance, cwd, tol):
 
     for page in acceptance.get("pages") or []:
         pname = page.get("name")
-        entry = {"name": pname, "status": OK, "rows": [], "extra": []}
+        # Toleranz je Seite aus dem Sollbild (pages[].tolerance, ab specVersion 4), ausser
+        # --tolerance ist gesetzt
+        ptol = tol if forced or page.get("tolerance") is None else int(page["tolerance"])
+        entry = {"name": pname, "status": OK, "rows": [], "extra": [], "tolerance": ptol}
         result["pages"].append(entry)
         if pname not in page_names:
             entry["status"] = BAD
@@ -191,7 +194,7 @@ def check(report, acceptance, cwd, tol):
             problems, notes, codes = [], [], []
             want = exp.get("rect") or {}
             frac = [k for k in ("x", "y", "w", "h") if nonint(rect[k])]
-            if not all(near(rect[k], want.get(k), tol) for k in ("x", "y", "w", "h")):
+            if not all(near(rect[k], want.get(k), ptol) for k in ("x", "y", "w", "h")):
                 codes.append("RECT")
                 problems.append("Rechteck %s/%s/%s/%s statt %s/%s/%s/%s"
                                 % (rect["x"], rect["y"], rect["w"], rect["h"],
@@ -365,7 +368,7 @@ def main() -> int:
                   "verlangt Toleranz 0; --tolerance %d weicht davon ab." % tol, file=sys.stderr)
     else:
         tol = 0 if exact else int(acceptance.get("tolerance", 1))
-    result = check(opt.report, acceptance, opt.cwd, tol)
+    result = check(opt.report, acceptance, opt.cwd, tol, forced=opt.tolerance is not None)
     if opt.as_json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:

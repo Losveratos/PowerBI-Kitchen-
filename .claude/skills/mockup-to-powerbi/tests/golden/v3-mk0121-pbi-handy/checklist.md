@@ -1,6 +1,6 @@
 # Checkliste vor dem Schreiben
 
-Mockup: **Lager und Bestände** · specVersion 3 (gelesen als v3) · Hash `97101a22` · 3 Seite(n) · Canvas 1080×1920 (uiScale ×2.7)
+Mockup: **Lager und Bestände** · specVersion 3 (gelesen als v4) · Hash `97101a22` · 3 Seite(n) · Canvas 1080×1920 (uiScale ×2.7)
 
 ## Berichtskopf
 

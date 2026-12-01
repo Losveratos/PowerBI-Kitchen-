@@ -2,7 +2,7 @@
 """mockup_to_docs.py — Workshop-Doku und PowerPoint aus der MockupKitchen-Spec.
 
 Zweiter Ausgang des Skills `mockup-to-powerbi`: nicht der Bericht, sondern das
-Protokoll. Aus `mockup-spec.json` (specVersion 1, 2 oder 3) entstehen
+Protokoll. Aus `mockup-spec.json` (specVersion 1 bis 4) entstehen
 
   WORKSHOP-DOKU.md    gleiche Struktur wie `buildDocs` in assets/mockup/export.js
                       (wird uebersprungen, wenn die Datei schon neben der Spec

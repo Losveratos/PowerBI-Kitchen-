@@ -1,6 +1,6 @@
 /* MockupKitchen · App-Kern v0.2: Zustand (mehrere Seiten), Container-Layout, Rendering, Interaktion, Datenmodell (TMDL/Demo) */
 // Einzige Quelle der Tool-Version: Kopfzeile, meta.version der Spec, AGENT-BRIEF und WORKSHOP-DOKU lesen diesen Wert.
-window.MK_VERSION = '0.13.2';
+window.MK_VERSION = '0.14.0';
 (function () {
   'use strict';
   const CAT = window.MK_CATALOG;
@@ -34,12 +34,19 @@ window.MK_VERSION = '0.13.2';
     const light = r < 4.5 && rl > r; const col = light ? LIGHT_INK : ink;
     return { ink: col, chosen: !light, ratio: r, rendered: light ? rl : r, dark: relLum(col) > relLum(bg) };
   }
+  // Filterzone folgt dem Seitengrund (R14): auf dunkler Seite leicht aufgehellt mit heller Überschrift, sonst das gewohnte Beige.
+  // Gilt für Bühne und PNG (render-png.js), damit Mockup und Seitenbild gleich aussehen.
+  const mixHex = (a, b, w) => { const p = h => { const n = parseInt(String(h).replace('#', ''), 16) || 0; return [n >> 16, (n >> 8) & 255, n & 255]; }; const x = p(a), y = p(b); return '#' + x.map((c, i) => Math.round(c + (y[i] - c) * w).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+  function filterFill(d) {
+    const bg = pageBgOf(d || {});
+    return isDark(bg) ? { bg: mixHex(bg, '#FFFFFF', 0.1), line: mixHex(bg, '#FFFFFF', 0.22), head: '#C9CED6' } : { bg: '#ECEBE5', line: '#E3E1D8', head: '#6B7280' };
+  }
 
   // ------------------------------------------------------------------ Zustand
   const TARGETS = ['pbi', 'app', 'wire'];
   // Pixelraster als Vorgabe je Ziel: die einzige Stelle dafür (neues Projekt, Start-Assistent, Ziel wechseln mit Vorgaben).
-  // Offene Entscheidung (Fahrplan 1.0, M7): Raster auch für Power BI als Vorgabe. Dann hier pbi: true setzen, sonst nichts.
-  const PIXEL_DEFAULT = { pbi: false, app: true, wire: false };
+  // Entschieden am 01.12.2026 (Fahrplan 1.0, M7): Raster auch für Power BI als Vorgabe.
+  const PIXEL_DEFAULT = { pbi: true, app: true, wire: false };
   const pixelDefault = target => (PIXEL_DEFAULT[target] ? { mode: 'lattice', n: 12 } : null);
   function defaultState() {
     // Achtung: S ist hier noch null; die Feldreferenzen der Vorlage löst load() nach dem Zuweisen auf.
@@ -962,7 +969,7 @@ window.MK_VERSION = '0.13.2';
     const fa = document.activeElement, faIn = !!fa && fa !== pageEl && pageEl.contains(fa), faTile = faIn && fa.closest('[data-leaf]');
     pageEl.style.width = w + 'px'; pageEl.style.height = h + 'px'; pageEl.style.transform = 'scale(' + zoom + ')';
     // Kacheltitel und Eyebrow folgen derselben Kontrast-Regel wie die Skizze (tileInk: tileHtml, render-png), sonst 1:1 auf dunklem Kachelgrund (B5)
-    pageEl.style.setProperty('--ui', k); pageEl.style.setProperty('--zoom', zoom); pageEl.style.setProperty('--tile-r', Math.round(d.radius * k) + 'px'); pageEl.style.setProperty('--page-bg', pageBgOf(d)); pageEl.style.setProperty('--accent', d.accent || '#C25A2D'); pageEl.style.setProperty('--tile-bg', d.tileBg || '#FFFFFF'); pageEl.style.setProperty('--ink-page', tileInk(d).ink); pageEl.style.setProperty('--hdr-bg', d.headerBg || '#0F1E2E'); pageEl.style.setProperty('--hdr-ink', d.headerInk || '#FFFFFF'); const ty = typo(); pageEl.style.setProperty('--fs-title', (ty.title * ty.scale) + 'px'); pageEl.style.setProperty('--fs-sub', (ty.sub * ty.scale) + 'px');
+    pageEl.style.setProperty('--ui', k); pageEl.style.setProperty('--zoom', zoom); pageEl.style.setProperty('--tile-r', Math.round(d.radius * k) + 'px'); pageEl.style.setProperty('--page-bg', pageBgOf(d)); pageEl.style.setProperty('--accent', d.accent || '#C25A2D'); pageEl.style.setProperty('--tile-bg', d.tileBg || '#FFFFFF'); pageEl.style.setProperty('--ink-page', tileInk(d).ink); { const ff = filterFill(d); pageEl.style.setProperty('--flt-bg', ff.bg); pageEl.style.setProperty('--flt-line', ff.line); pageEl.style.setProperty('--flt-head', ff.head); } pageEl.style.setProperty('--hdr-bg', d.headerBg || '#0F1E2E'); pageEl.style.setProperty('--hdr-ink', d.headerInk || '#FFFFFF'); const ty = typo(); pageEl.style.setProperty('--fs-title', (ty.title * ty.scale) + 'px'); pageEl.style.setProperty('--fs-sub', (ty.sub * ty.scale) + 'px');
     pageEl.className = 'page tile-' + (d.tile || 'border') + ' target-' + (S.target || 'pbi') + (focusId ? ' focus' : ''); document.body.dataset.target = S.target || 'pbi'; document.body.classList.toggle('tile-focus', !!focusId);
     $('#stageInner').style.minWidth = `max(100%, ${Math.round(w * zoom + 56)}px)`; $('#stageInner').style.minHeight = `max(100%, ${Math.round(h * zoom + 56)}px)`;
     pageEl.style.marginRight = (w * zoom - w) + 'px'; pageEl.style.marginBottom = (h * zoom - h) + 'px';
@@ -1189,10 +1196,11 @@ window.MK_VERSION = '0.13.2';
   });
   // Auswahl ohne Neu-Rendern der Seite, sonst geht das Zielelement zwischen zwei Klicks verloren (Doppelklick)
   // Eine gewählte Kachel bringt den Reiter „Kachel" nach vorn: sonst gibt es auf „Seite" oder „Design" keine Ablageziele für Felder (Review 09.10., R8)
-  function showTab(key) { const tb = $('.tab[data-tab="' + key + '"]'); if (tb && !tb.classList.contains('active')) tb.click(); }
+  const INS_TABS = '.panel.right .tabs .tab';   // Reiter der rechten Leiste (die Tab-Leiste auf der Seite nutzt ebenfalls .tab)
+  function showTab(key) { const tb = $(INS_TABS + '[data-tab="' + key + '"]'); if (tb && !tb.classList.contains('active')) tb.click(); }
   function selectTile(id) { sel = id; $$('.tile', pageEl).forEach(t => t.classList.toggle('sel', t.dataset.leaf === id)); if (id) showTab('el'); renderInspector(); }
   function openFrameSection(key) {
-    const tab = $('.tab[data-tab="chrome"]'); if (tab) tab.click();
+    const tab = $(INS_TABS + '[data-tab="chrome"]'); if (tab) tab.click();
     const sec = $('#sec' + key.charAt(0).toUpperCase() + key.slice(1)); if (!sec) return;
     if (sec.tagName === 'DETAILS') sec.open = true;
     sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash');
@@ -1598,7 +1606,13 @@ window.MK_VERSION = '0.13.2';
   $$('.panel.right details.sub[id]').forEach(d => { if (d.id in panelOpen) d.open = !!panelOpen[d.id]; });
   $('.panel.right').addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details.sub')) { const key = d.dataset.grp || d.id; if (key) grpRemember(key, d.open); } }, true);
   // Tab „Live" (live.js, nur mit ?live=1 sichtbar): den Inhalt zeichnet live.js, hier nur das Umschalten wie bei den anderen Tabs
-  $$('.tab').forEach(tb => tb.onclick = () => { $$('.tab').forEach(x => x.classList.toggle('active', x === tb)); ['el', 'page', 'report', 'chrome', 'design', 'live'].forEach(k => { const el = $('#ins' + k[0].toUpperCase() + k.slice(1)); if (el) el.hidden = tb.dataset.tab !== k; }); try { window.dispatchEvent(new CustomEvent('mk:tab', { detail: tb.dataset.tab })); } catch (e) { /* kein Listener */ } });
+  // Reiter als ARIA-Tabs (S5): ein Tabstopp, Pfeiltasten, Pos1/Ende. Nur die Reiter der rechten Leiste, die Tab-Leiste auf der Seite heißt auch .tab
+  $$(INS_TABS).forEach(tb => tb.onclick = () => { $$(INS_TABS).forEach(x => { const on = x === tb; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; }); ['el', 'page', 'report', 'chrome', 'design', 'live'].forEach(k => { const el = $('#ins' + k[0].toUpperCase() + k.slice(1)); if (el) el.hidden = tb.dataset.tab !== k; }); try { window.dispatchEvent(new CustomEvent('mk:tab', { detail: tb.dataset.tab })); } catch (e) { /* kein Listener */ } });
+  $('.panel.right .tabs').addEventListener('keydown', e => {
+    const tabs = $$(INS_TABS).filter(x => getComputedStyle(x).display !== 'none'); const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    const k = e.key, n = (k === 'ArrowRight' || k === 'ArrowDown') ? (i + 1) % tabs.length : (k === 'ArrowLeft' || k === 'ArrowUp') ? (i - 1 + tabs.length) % tabs.length : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : -1;
+    if (n < 0) return; e.preventDefault(); e.stopPropagation(); tabs[n].click(); tabs[n].focus();
+  });
 
   // ------------------------------------------------------------------ Inspector · Seite / Rahmen / Design
   const bind = (id, set, ev) => {
@@ -1617,11 +1631,8 @@ window.MK_VERSION = '0.13.2';
     const sum = $('#dsA11y > summary'); if (sum) sum.textContent = t('sec.a11y') + ' · ' + window.MK_A11Y.summary(f, S.lang);
     if (a11yGuideLang !== S.lang) { $('#a11yGuide').innerHTML = window.MK_A11Y.renderGuide(S.lang); a11yGuideLang = S.lang; }
   }
-  // Kurze Namen für Felder ohne sichtbares Label (S5): Projektname, Feldsuche, Demo-Auswahl, Sprachknopf
-  const A11Y_LBL = [['projName', 'a11y.projName'], ['modelSearch', 'a11y.fieldSearch'], ['demoModelSel', 'a11y.demoModel'], ['btnLang', 'a11y.lang']];
-  function syncA11yLabels() { A11Y_LBL.forEach(([id, k]) => { const e = document.getElementById(id); if (e && e.getAttribute('aria-label') !== t(k)) e.setAttribute('aria-label', t(k)); }); }
   function syncPageInputs() {
-    renderA11y(); syncA11yLabels();
+    renderA11y();
     const c = S.chrome, d = S.design, p = page();
     $('#projName').value = S.name; $('#rpName').value = S.name; $('#pageName').value = p.name; $('#pageNotes').value = p.notes || ''; { const r = $('#pagePxRow'); if (r) { r.hidden = !latticeOn(); $('#pagePx').checked = !pageFree(p); } } $('#pageQuestion').value = p.question || ''; renderPageList();
     const rp = S.report; $('#rpAudience').value = rp.audience; $('#rpPurpose').value = rp.purpose; $('#rpDecision').value = rp.decision; $('#rpVersion').value = rp.version; $('#rpDataDate').value = rp.dataDate; $('#rpParticipants').value = rp.participants; $('#rpLang').value = S.lang || 'de';
@@ -1639,7 +1650,7 @@ window.MK_VERSION = '0.13.2';
     $('#dsPalette').value = d.palette || 'teal'; $('#dsNative').value = d.nativePalette || 'neutral'; $('#dsPageBgRow').hidden = d.pageBg !== 'custom'; $('#dsPageBgHex').value = d.pageBgHex || '#F4F4F1'; $('#dsPageBgHexTxt').textContent = d.pageBgHex || '#F4F4F1';
     $('#dsTileBg').value = d.tileBg || '#FFFFFF'; $('#dsTileBgTxt').textContent = d.tileBg || '#FFFFFF'; $('#dsInk').value = d.ink || '#0F1E2E'; $('#dsInkTxt').textContent = d.ink || '#0F1E2E';
     // Kontrast direkt am Farbwähler zeigen (B5), nicht nur im eingeklappten Kontrast-Check weiter unten
-    // Die Zahl ist der Kontrast der gewählten Farbe (die übernimmt der Export). Zeichnet die Skizze stattdessen hell (tileInk), sagt der Zusatz das.
+    // Die Zahl ist der Kontrast der gewählten Farbe. Zeichnet das Tool stattdessen hell (tileInk), sagt der Zusatz das; der Export übernimmt dann die helle Schrift (R14).
     { const ti = tileInk(d); const warn = $('#dsInkWarn'); const low = ti.ratio < 4.5; warn.hidden = !low;
       if (low) warn.textContent = t('hint.inkContrast', { r: (Math.round(ti.ratio * 10) / 10).toLocaleString(I18N.lang === 'en' ? 'en' : 'de') }) + (ti.chosen ? '' : ' ' + t('hint.inkAuto')); }
     $('#dsHeaderRow').hidden = d.header !== 'custom'; $('#dsHeaderBg').value = d.headerBg || '#0F1E2E'; $('#dsHeaderBgTxt').textContent = d.headerBg || '#0F1E2E'; $('#dsHeaderInk').value = d.headerInk || '#FFFFFF'; $('#dsHeaderInkTxt').textContent = d.headerInk || '#FFFFFF';
@@ -1963,13 +1974,13 @@ window.MK_VERSION = '0.13.2';
   }
   const openTables = new Set();
   function renderModel() {
-    const list = $('#modelList'); const q = ($('#modelSearch').value || '').toLowerCase(); const onlyUsed = $('#onlyUsed').checked; const used = usedFieldKeys(); const m = S.model;
+    const list = $('#modelList'); const q = ($('#modelSearch').value || '').toLowerCase(); const onlyUsed = $('#onlyUsed').checked; const showHid = !!($('#showHidden') && $('#showHidden').checked); const used = usedFieldKeys(); const m = S.model;
     const mm = $('#modelMeta'); mm.textContent = m.tables.length ? t('model.meta', { src: m.source || t('model.fallbackSrc'), tables: m.tables.length, measures: m.tables.reduce((a, tb) => a + tb.measures.length, 0) }) : t('model.none');
     if (m.tables.length) { mm.setAttribute('role', 'button'); mm.tabIndex = 0; mm.title = t('tip.modelName'); } else { mm.removeAttribute('role'); mm.removeAttribute('tabindex'); mm.removeAttribute('title'); }
     $('#nmTables').innerHTML = Array.from(new Set(m.tables.map(tb => tb.name).concat(S.newFields.map(f => f.table)))).map(n => `<option value="${esc(n)}">`).join('');
     const chip = (f, table, extra) => {
       const key = table + '|' + f.name; if (onlyUsed && !used.has(key)) return ''; if (q && !(f.name + ' ' + table).toLowerCase().includes(q)) return '';
-      return `<span class="fchip ${f.kind === 'measure' ? 'm' : 'c'}${f.isNew ? ' new' : ''}${f.missing ? ' missing' : ''}${used.has(key) ? ' used' : ''}" draggable="${f.missing ? 'false' : 'true'}"${f.missing ? ' data-missing="1"' : ''} data-field='${esc(JSON.stringify({ table, name: f.name, kind: f.kind, type: f.type || '', isNew: !!f.isNew }))}' title="${esc((f.desc || '') + (f.type ? ' · ' + f.type : '') + (f.open ? ' · offen: ' + f.open : ''))}"><span class="ico">${f.kind === 'measure' ? 'Σ' : '≡'}</span><span class="nm">${esc(f.name)}</span>${extra || ''}</span>`;
+      return `<span class="fchip ${f.kind === 'measure' ? 'm' : 'c'}${f.isNew ? ' new' : ''}${f.missing ? ' missing' : ''}${f.hidden ? ' hid' : ''}${used.has(key) ? ' used' : ''}" draggable="${f.missing ? 'false' : 'true'}"${f.missing ? ' data-missing="1"' : ''} data-field='${esc(JSON.stringify({ table, name: f.name, kind: f.kind, type: f.type || '', isNew: !!f.isNew }))}' title="${esc((f.hidden ? t('model.hiddenTip') + (f.desc ? ' · ' : '') : '') + (f.desc || '') + (f.type ? ' · ' + f.type : '') + (f.open ? ' · offen: ' + f.open : ''))}"><span class="ico">${f.kind === 'measure' ? 'Σ' : '≡'}</span><span class="nm">${esc(f.name)}</span>${f.hidden ? `<span class="hid-ico" aria-hidden="true">⊘</span><span class="sr-only">${esc(t('model.hiddenTip'))}</span>` : ''}${extra || ''}</span>`;
     };
     let html = '';
     // Gebundene Felder, die das geladene Modell nicht kennt (Review B3): sichtbar oben, damit die Suche sie findet
@@ -1979,9 +1990,12 @@ window.MK_VERSION = '0.13.2';
     if (S.newFields.length) html += `<div class="table-block open"><div class="table-head"><span class="car">▸</span>${esc(t('model.newGroup'))}<span class="cnt">${S.newFields.length}</span></div><div class="table-body">${S.newFields.map((f, i) => chip(f, f.table, `<button class="x" data-rmnew="${i}" title="${esc(t('tip.rmNewField'))}" aria-label="${esc(t('tip.removeNamed', { name: f.name }))}">×</button>`)).join('')}</div></div>`;
     if (!m.tables.length && !S.newFields.length) html += `<div class="empty-model"><strong>${esc(t('model.emptyTitle'))}</strong>${esc(t('model.emptyText'))}</div>`;
     m.tables.forEach(tb => {
-      const inner = tb.measures.map(f => chip(f, tb.name)).join('') + tb.columns.filter(c => !c.hidden || used.has(tb.name + '|' + c.name)).map(f => chip(f, tb.name)).join('');
+      // Ausgeblendete Felder (isHidden, R11): mit Schalter oder bei der Suche sichtbar und markiert, gebundene immer; der Zähler zählt, was die Liste zeigt
+      const vis = f => !f.hidden || showHid || !!q || used.has(tb.name + '|' + f.name);
+      const ms = tb.measures.filter(vis), cs = tb.columns.filter(vis), nHid = tb.measures.length + tb.columns.length - ms.length - cs.length;
+      const inner = ms.map(f => chip(f, tb.name)).join('') + cs.map(f => chip(f, tb.name)).join('');
       if (!inner) return; const open = openTables.has(tb.name) || !!q || onlyUsed;
-      html += `<div class="table-block${open ? ' open' : ''}" data-table="${esc(tb.name)}"><div class="table-head"><span class="car">▸</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(tb.name)}</span><span class="cnt">${tb.measures.length}Σ ${tb.columns.length}≡</span></div><div class="table-body">${inner}</div></div>`;
+      html += `<div class="table-block${open ? ' open' : ''}" data-table="${esc(tb.name)}"><div class="table-head"><span class="car">▸</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(tb.name)}</span><span class="cnt">${ms.length}Σ ${cs.length}≡${nHid ? `<span class="hidn" title="${esc(t('model.hiddenCnt', { n: nHid }))}"> +${nHid}⊘</span>` : ''}</span></div><div class="table-body">${inner}</div></div>`;
     });
     list.innerHTML = html;
   }
@@ -2006,9 +2020,10 @@ window.MK_VERSION = '0.13.2';
     blk.classList.toggle('open'); if (blk.classList.contains('open')) openTables.add(nm); else openTables.delete(nm);
   });
   $('#modelList').addEventListener('dragstart', e => { const c = e.target.closest('[data-field]'); if (!c) return; e.dataTransfer.setData('application/mk-field', c.dataset.field); e.dataTransfer.effectAllowed = 'copy'; });
-  $('#modelSearch').addEventListener('input', renderModel); $('#onlyUsed').addEventListener('change', renderModel);
-  // Standardtabelle: Measures in die Measure-Tabelle (erste mit Measures, sonst „_Measures"), Dimensionen in die erste Dimensionstabelle
-  const defaultTableFor = kind => { const tb = kind === 'measure' ? S.model.tables.find(x => x.measures.length) : S.model.tables.find(x => x.columns.length && !x.measures.length); return tb ? tb.name : (kind === 'measure' ? '_Measures' : 'DimNeu'); };
+  $('#modelSearch').addEventListener('input', renderModel); $('#onlyUsed').addEventListener('change', renderModel); $('#showHidden').addEventListener('change', renderModel);
+  // Standardtabelle: Measures in die Measure-Tabelle (erste mit Measures, sonst „_Measures"). Dimensionen bekommen keine Vorgabe,
+  // die Tabelle wird gefragt (R12): sonst landete z. B. „Phase" aus der Rolle Zeit still in der Datumstabelle
+  const defaultTableFor = kind => { if (kind !== 'measure') return ''; const tb = S.model.tables.find(x => x.measures.length); return tb ? tb.name : '_Measures'; };
   // Neues Feld direkt aus einer Datenrolle heraus anlegen (erster Workshop: Kennzahlen fehlen oft noch) und sofort binden
   let pendingNewField = null;
   function openNewFieldFor(tileId, roleKey, roleKind) {
@@ -2020,15 +2035,16 @@ window.MK_VERSION = '0.13.2';
   $('#btnNewMeasure').onclick = () => { pendingNewField = null; $('#nmName').value = ''; $('#nmDesc').value = ''; $('#nmOpen').value = ''; $('#nmTable').value = defaultTableFor($('#nmKind').value); nmTableReset(); $('#dlgNewMeasure').showModal(); $('#nmName').focus(); };
   $('#nmKind').addEventListener('change', () => { $('#nmTable').value = defaultTableFor($('#nmKind').value); nmTableReset(); });
   // Tabellenname gegen das Modell prüfen (Review B26): vorhandene Tabelle, schon vorgemerkte neue Tabelle, unbekannt (nur mit Häkchen) oder unzulässig (Punkt)
-  const nmTableOf = kind => $('#nmTable').value.trim() || (kind === 'measure' ? '_Measures' : 'DimNeu');
+  const nmTableOf = kind => $('#nmTable').value.trim() || (kind === 'measure' ? '_Measures' : '');
   function nmTableCheck(strict) {
     const tb = nmTableOf($('#nmKind').value); const names = S.model.tables.map(x => x.name);
-    const state = tb.includes('.') ? 'dot' : (!names.length || names.includes(tb)) ? 'ok' : S.newFields.some(x => x.table === tb) ? 'staged' : 'unknown';
+    const state = !tb ? 'ask' : tb.includes('.') ? 'dot' : (!names.length || names.includes(tb)) ? 'ok' : S.newFields.some(x => x.table === tb) ? 'staged' : 'unknown';
     const box = $('#nmTableCheck'), msg = $('#nmTableMsg'), near = $('#nmTableNear');
     box.hidden = state === 'ok'; $('#nmNewTableRow').hidden = state !== 'unknown'; near.hidden = true;
-    const blocked = state === 'dot' || (strict && state === 'unknown' && !$('#nmNewTable').checked);
+    const blocked = state === 'dot' || (strict && state === 'ask') || (strict && state === 'unknown' && !$('#nmNewTable').checked);
     box.classList.toggle('bad', blocked); $('#nmTable').setAttribute('aria-invalid', blocked ? 'true' : 'false');
-    if (state === 'dot') msg.textContent = t('nm.tableDot');
+    if (state === 'ask') msg.textContent = t('nm.tableAsk');
+    else if (state === 'dot') msg.textContent = t('nm.tableDot');
     else if (state === 'staged') msg.textContent = t('nm.tableStaged', { tb });
     else if (state === 'unknown') {
       msg.textContent = t('nm.tableUnknown', { tb }) + (blocked ? ' ' + t('nm.tableConfirm') : '');
@@ -2038,7 +2054,7 @@ window.MK_VERSION = '0.13.2';
     }
     return { state, tb, blocked };
   }
-  function nmTableReset() { $('#nmNewTable').checked = false; nmTableCheck(false); }
+  function nmTableReset() { $('#nmNewTable').checked = false; $('#nmTable').placeholder = $('#nmKind').value === 'measure' ? t('ph.nmTable') : t('nm.tablePh'); nmTableCheck(false); }
   $('#nmTable').addEventListener('input', nmTableReset);
   $('#nmNewTable').addEventListener('change', () => nmTableCheck(false));
   $('#nmTableNear').addEventListener('click', e => { $('#nmTable').value = e.currentTarget.dataset.tb || ''; nmTableReset(); $('#nmTable').focus(); });
@@ -2062,6 +2078,11 @@ window.MK_VERSION = '0.13.2';
   $('#btnZoomOut').onclick = () => { zoom = clamp(zoom / 1.15, 0.1, 3); render(); };
   window.addEventListener('resize', () => { if (focusId) { const id = focusId; zoom = zoomBefore != null ? zoomBefore : zoom; fitZoom(); zoomBefore = zoom; focusTile(id); } else { fitZoom(); render(); } });
   $('#btnHelp').onclick = () => $('#dlgHelp').showModal();
+  // Panel „Über“ (M14): Version, Lizenz, Speicherort, Grenzen; aus der Hilfe und über den Link unter der Seite
+  function openAbout() { const v = $('#aboutVer'); if (v) v.textContent = window.MK_VERSION; const h = $('#dlgHelp'); if (h.open) h.close(); $('#dlgAbout').showModal(); }
+  $('#helpAbout').onclick = openAbout;
+  $('#lnkAbout').addEventListener('click', e => { e.preventDefault(); openAbout(); });
+  $('#helpTour').onclick = () => { $('#dlgHelp').close(); if (window.MK_TOUR) window.MK_TOUR.openMenu(); };
   // Pixelgenau pruefen (v0.5.0): Befunde je Seite, Ausrichten, Rand/Zwischenraum anpassen
   // „Pixelgenau machen" (Pixelraster Stufe 2, v0.10.0): Seiten in einem Schritt aufs 12er-Raster bringen. Die Gewichte entstehen aus
   // den sichtbaren Pixeln (gridcheck.toLattice: Kachel plus Zwischenraum), die alten Zahlen werden nie umgedeutet. Nahe Linien werden
@@ -2321,7 +2342,7 @@ window.MK_VERSION = '0.13.2';
     TARGETS, pixelDefault, ask, applyTemplate, commit, render, gotoPage, burgerOn, chipsOn, togglePresent, fitZoom, showTab, uid,
     // Einrichten-Modus, Typauswahl und Ansichten einer Seite (ab 0.8.0)
     focusTile, unfocusTile, get focusId() { return focusId; }, get sel() { return sel; }, openCatalog, selectTile, viewFamily, addView, dropView,
-    setLang, get lang() { return I18N.lang; }, copyText, tileInk,
+    setLang, get lang() { return I18N.lang; }, copyText, tileInk, filterFill,
     ingestTmdlFiles, setPages, setKind,
     // Template-Modus der Visuals (templates-visuals.js, ab 0.11.0): Kachel-Visual aus Vorlagenangaben bauen (roleRefs gegen das Modell)
     normVisual,

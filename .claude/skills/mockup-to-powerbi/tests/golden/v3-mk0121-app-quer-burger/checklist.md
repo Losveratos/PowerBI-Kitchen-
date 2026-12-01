@@ -1,6 +1,6 @@
 # Checkliste vor dem Schreiben
 
-Mockup: **Management-Übersicht** · specVersion 3 (gelesen als v3) · Hash `8384d453` · 3 Seite(n) · Canvas 1920×1080 (uiScale ×1.5)
+Mockup: **Management-Übersicht** · specVersion 3 (gelesen als v4) · Hash `8384d453` · 3 Seite(n) · Canvas 1920×1080 (uiScale ×1.5)
 
 ## Berichtskopf
 

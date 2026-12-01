@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
-/* MockupKitchen · Release-Helfer für die Admin-Session (S10): Version, Stempel und README-Kopf in einem Schritt,
-   danach der Sammel-Runner.
+/* MockupKitchen · Release-Helfer für die Admin-Session (S10): Version, Stempel, README-Kopf und Changelog in einem
+   Schritt, danach der Sammel-Runner.
 
    node scripts/mockup-release.js 0.14.0                  setzt alles, dann node scripts/mockup-check.js
    node scripts/mockup-release.js 0.14.0 --dry-run        zeigt nur, was sich ändern würde
@@ -13,10 +13,14 @@
    Was gesetzt wird
      assets/mockup/app.js       window.MK_VERSION = '<Version>'  (die eine Quelle; Export, Kopfzeile, Einstieg lesen sie)
      mockup-kitchen.html        jeder ?v=-Stempel unter assets/mockup/ auf denselben neuen Wert; fehlende werden ergänzt
-     assets/mockup/README.md    Versionsangabe in der Hauptüberschrift; Abschnitt „## Neu in v<Version> (<Datum>)“:
-                                vorhanden → Zusatz wie „, lokal …“ im Datum fällt weg; fehlt er (auch in CHANGELOG.md),
-                                wird ein Gerüst eingefügt und der Lauf meldet, dass der Text noch fehlt.
-   Exit-Code: der des Runners; 2 bei falscher Eingabe; 3 wenn der README-Abschnitt nur als Gerüst angelegt wurde. */
+     assets/mockup/README.md    Versionsangabe in der Hauptüberschrift „# MockupKitchen (v<Version>)“
+     assets/mockup/CHANGELOG.md Abschnitt „## v<Version> (<Datum>)“ (seit Welle 3b; ohne CHANGELOG.md wie früher im
+                                README als „## Neu in v<Version> (<Datum>)“):
+                                vorhanden → Zusatz wie „, lokal …“ im Datum fällt weg;
+                                fehlt er, wird „## Unveröffentlicht …“ zu diesem Abschnitt (die Wellen tragen ihre
+                                Änderungen dort ein); gibt es auch den nicht, wird ein Gerüst eingefügt und der Lauf
+                                meldet, dass der Text noch fehlt.
+   Exit-Code: der des Runners; 2 bei falscher Eingabe; 3 wenn der Abschnitt nur als Gerüst angelegt wurde. */
 
 const fs = require('fs');
 const path = require('path');
@@ -74,43 +78,52 @@ if (!/^\d{8}[a-z]*$/.test(STAMP)) die('--stamp im Format JJJJMMTT plus Buchstabe
 let nTags = 0, nAdded = 0;
 const htmlNew = html.replace(TAG_RX, (m, a, v) => { nTags++; if (!v) nAdded++; return a + '?v=' + STAMP + '"'; });
 
-/* ---------------------------------------------------------------- README */
+/* ---------------------------------------------------------------- README und CHANGELOG */
 const readme = read(F.readme);
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const verWord = new RegExp('\\bv' + esc(VERSION) + '\\b');
-const notes = [];
+const notes = [], logNotes = [];
 let readmeNew = readme;
 // Hauptüberschrift: „(v0.4)“ o. ä. → aktuelle Version
 readmeNew = readmeNew.replace(/^(# [^\n]*\(v)(\d+(?:\.\d+){1,2})(\))/m, (m, a, v, b) => { if (v !== VERSION) notes.push('README-Kopf v' + v + ' → v' + VERSION); return a + VERSION + b; });
-// Abschnitt zur Version
+// Abschnitt zur Version: im CHANGELOG, solange es ihn gibt (Welle 3b), sonst wie früher im README
+const useLog = exists(F.changelog);
+const logOld = useLog ? read(F.changelog) : null;
+let doc = useLog ? logOld : readmeNew; const docNotes = useLog ? logNotes : notes;
 const secRx = new RegExp('^(#{2,3} [^\\n]*\\bv' + esc(VERSION) + '\\b[^\\n]*)$', 'm');
-const sec = readmeNew.match(secRx);
-const inChangelog = exists(F.changelog) && verWord.test(read(F.changelog).split('\n').filter(l => /^#{1,3} /.test(l)).join('\n'));
+const sec = doc.match(secRx);
+const openRx = /^(## Unveröffentlicht[^\n]*)$/m;
 let scaffold = false;
 if (sec) {
   // „(01.12.2026, lokal)“ oder „(01.12.2026, lokal auf `branch`)“ → „(<Datum>)“
   const fixed = sec[1].replace(/\((\d{2}\.\d{2}\.\d{4})(?:,[^)]*)?\)/, '(' + dateDe + ')');
-  if (fixed !== sec[1]) { notes.push('Abschnitt: „' + sec[1].trim() + '“ → „' + fixed.trim() + '“'); readmeNew = readmeNew.replace(sec[1], fixed); }
-} else if (!inChangelog) {
-  const block = '## Neu in v' + VERSION + ' (' + dateDe + ')\n\n- (Änderungen eintragen)\n\n';
-  const i = readmeNew.search(/^## /m);
-  readmeNew = i >= 0 ? readmeNew.slice(0, i) + block + readmeNew.slice(i) : readmeNew.trimEnd() + '\n\n' + block;
+  if (fixed !== sec[1]) { docNotes.push('Abschnitt: „' + sec[1].trim() + '“ → „' + fixed.trim() + '“'); doc = doc.replace(sec[1], fixed); }
+} else if (useLog && openRx.test(doc)) {
+  const head = '## v' + VERSION + ' (' + dateDe + ')';
+  docNotes.push('„' + doc.match(openRx)[1].trim() + '“ → „' + head + '“'); doc = doc.replace(openRx, head);
+} else {
+  const block = (useLog ? '## v' : '## Neu in v') + VERSION + ' (' + dateDe + ')\n\n- (Änderungen eintragen)\n\n';
+  const i = doc.search(/^## /m);
+  doc = i >= 0 ? doc.slice(0, i) + block + doc.slice(i) : doc.trimEnd() + '\n\n' + block;
   scaffold = true;
-  notes.push('Abschnitt „## Neu in v' + VERSION + '“ fehlte: Gerüst eingefügt, Text ergänzen');
+  docNotes.push('Abschnitt zu v' + VERSION + ' fehlte: Gerüst eingefügt, Text ergänzen');
 }
+if (!useLog) readmeNew = doc;
+const logNew = useLog ? doc : null;
 
 /* ---------------------------------------------------------------- Schreiben */
 const appNew = appSrc.replace(VER_RX, '$1' + VERSION + '$3');
 console.log('MockupKitchen-Release ' + old + ' → ' + VERSION + (DRY ? '  (Probelauf, nichts geschrieben)' : ''));
 console.log('  ' + F.app.padEnd(26) + 'MK_VERSION ' + old + ' → ' + VERSION);
 console.log('  ' + F.html.padEnd(26) + nTags + ' Stempel ' + (oldStamps.join('/') || 'keine') + ' → ' + STAMP + (nAdded ? ' (' + nAdded + ' ergänzt)' : ''));
-console.log('  ' + F.readme.padEnd(26) + (notes.length ? notes.join('; ') : 'unverändert (Abschnitt vorhanden' + (inChangelog ? ' in CHANGELOG.md' : '') + ')'));
+console.log('  ' + F.readme.padEnd(26) + (notes.length ? notes.join('; ') : 'unverändert'));
+if (useLog) console.log('  ' + F.changelog.padEnd(26) + (logNotes.length ? logNotes.join('; ') : 'unverändert (Abschnitt vorhanden)'));
 if (!DRY) {
   fs.writeFileSync(path.join(ROOT, F.app), appNew);
   fs.writeFileSync(path.join(ROOT, F.html), htmlNew);
   if (readmeNew !== readme) fs.writeFileSync(path.join(ROOT, F.readme), readmeNew);
+  if (useLog && logNew !== logOld) fs.writeFileSync(path.join(ROOT, F.changelog), logNew);
 }
-if (scaffold) console.log('\nHinweis: README-Abschnitt ist nur ein Gerüst. Text eintragen, dann den Runner erneut starten.');
+if (scaffold) console.log('\nHinweis: Abschnitt in ' + (useLog ? 'CHANGELOG.md' : 'README.md') + ' ist nur ein Gerüst. Text eintragen, dann den Runner erneut starten.');
 if (DRY || has('--no-check')) process.exit(scaffold && !DRY ? 3 : 0);
 
 /* ---------------------------------------------------------------- Runner */

@@ -25,6 +25,13 @@ Drei Arten von Tests:
    (`MOCKUP_NO_JSONSCHEMA=1`).
 3. **Einheiten** — kleine Funktionen aus `mockup_spec.py` und `mockup_verify.py`,
    die ohne CLI pruefbar sind.
+5. **Vertrag specVersion 4** — Golden-Specs aus dem echten Tool
+   (`tests/mockup/contract.fixtures/` im Kitchen-Repo, erzeugt mit
+   `node tests/mockup/contract.generate.js`): Schema (beide Validatoren),
+   specHash JS = Python, `--validate`/`--plan`, Upgrade 3 nach 4, Abbruch bei 5,
+   jedes Schemafeld in spec-format.md, Lesezeichen fuer Ansichten und
+   Visual-Wechsel, Toleranz je Seite, Paritaet der Slicer-Geometrie. Fehlt der
+   Ordner (Skill ohne Kitchen-Repo), laufen nur die Teile ohne Fixtures.
 4. **specHash** — Testvektor `fixtures/hash-vektor.json` (Tool-Export, Hash im
    Browser gerechnet), Kanonisierung an Sonderfaellen, Warnung von `--validate`
    bei manipuliertem Hash. Mit `--exports <Ordner>` werden zusaetzlich alle
@@ -51,6 +58,10 @@ SKILL = HERE.parent
 SCRIPTS = SKILL / "scripts"
 FIXTURES = HERE / "fixtures"
 GOLDEN = HERE / "golden"
+# Golden-Specs des Vertrags (specVersion 4): liegen im Kitchen-Repo neben dem Skill,
+# damit die dwg cli dieselben Dateien als Fixtures uebernehmen kann
+CONTRACT = SKILL.parent.parent.parent / "tests" / "mockup" / "contract.fixtures"
+CATALOG_JS = SKILL.parent.parent.parent / "assets" / "mockup" / "catalog.js"
 sys.path.insert(0, str(SCRIPTS))
 
 REPORT = "Test.Report"
@@ -85,6 +96,11 @@ CASES = [
     {"name": "v3-mk0121-app-quer-burger", "spec": "v3-mk0121-app-quer-burger.json",
      "docs": True, "docs_lang": "en"},
     {"name": "v3-mk0121-pbi-handy", "spec": "v3-mk0121-pbi-handy.json", "docs": False},
+    # specVersion 4 (MockupKitchen 1.0): Golden-Specs aus tests/mockup/contract.fixtures,
+    # Ansichten und Visual-Wechsel als Lesezeichen, Raster mit freier Seite (EN)
+    {"name": "v4-pbi-quer-ansichten-wechsel", "contract": "pbi-quer-ansichten-wechsel",
+     "docs": True},
+    {"name": "v4-pbi-raster-frei-en", "contract": "pbi-raster-frei-en", "docs": False},
 ]
 
 DATE_RX = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
@@ -158,7 +174,13 @@ def collect(folder: Path, out_dir=None):
 
 
 def golden_case(case, tmp: Path, res: Results, update: bool):
-    spec = FIXTURES / case["spec"]
+    if case.get("contract"):
+        spec = CONTRACT / ("%s.mockup-spec.json" % case["contract"])
+        if not spec.is_file():
+            print("  [skip] %s · %s fehlt (Skill ohne Kitchen-Repo)" % (case["name"], spec))
+            return
+    else:
+        spec = FIXTURES / case["spec"]
     out = tmp / case["name"]
     args = [str(SCRIPTS / "mockup_to_pbir.py"), str(spec), "--out", str(out),
             "--report", REPORT, "--plan"] + case.get("extra", [])
@@ -225,11 +247,11 @@ def validation_tests(tmp: Path, res: Results):
                   not (tmp / "kaputt").exists())
 
     code, stdout, stderr = run(
-        [str(SCRIPTS / "mockup_to_pbir.py"), str(FIXTURES / "v4-zukunft.json"),
-         "--out", str(tmp / "v4")])
-    res.check("Spec-Version 4 · Abbruch", code == 2, "Exit %d" % code)
-    res.check("Spec-Version 4 · nennt die Version",
-              "Spec-Version 4" in stderr and "Skill aktualisieren" in stderr,
+        [str(SCRIPTS / "mockup_to_pbir.py"), str(FIXTURES / "v5-zukunft.json"),
+         "--out", str(tmp / "v5")])
+    res.check("Spec-Version 5 · Abbruch", code == 2, "Exit %d" % code)
+    res.check("Spec-Version 5 · nennt die Version",
+              "Spec-Version 5" in stderr and "Skill aktualisieren" in stderr,
               stderr.strip()[:200])
 
     code, stdout, stderr = run(
@@ -275,13 +297,13 @@ def unit_tests(res: Results):
 
     spec = M.load(FIXTURES / "v3-analyse.json")
     n = M.upgrade(spec)
-    res.check("upgrade() laesst v3 in Ruhe", n["sourceVersion"] == 3 and n["version"] == 3)
+    res.check("upgrade() hebt v3 auf v4", n["sourceVersion"] == 3 and n["version"] == 4)
     res.check("upgrade() findet Steckbriefe", any(f.get("alias") for f in n["fields"]))
     res.check("Schema sauber", M.validate(M.as_document(n)) == [])
     res.check("Struktur sauber", M.structural_errors(n) == [])
 
     v1 = M.upgrade(M.load(FIXTURES / "v1-einseitig.json"))
-    res.check("v1 wird auf v3 gehoben", v1["sourceVersion"] == 1 and v1["version"] == 3)
+    res.check("v1 wird auf v4 gehoben", v1["sourceVersion"] == 1 and v1["version"] == 4)
     res.check("v1 bekommt einen Analyse-Block",
               all("analysis" in v for p in v1["pages"] for v in p["visuals"]))
     res.check("v1 bekommt einen Spec-Hash", bool(v1["meta"].get("specHash")))
@@ -322,10 +344,10 @@ def unit_tests(res: Results):
                   if l.get("kind") == "drillthrough") or not v2["links"])
 
     try:
-        M.upgrade(M.load(FIXTURES / "v4-zukunft.json"))
-        res.check("upgrade() bricht bei v4 ab", False, "keine SpecError")
+        M.upgrade(M.load(FIXTURES / "v5-zukunft.json"))
+        res.check("upgrade() bricht bei v5 ab", False, "keine SpecError")
     except M.SpecError as e:
-        res.check("upgrade() bricht bei v4 ab", "Spec-Version 4" in str(e))
+        res.check("upgrade() bricht bei v5 ab", "Spec-Version 5" in str(e))
 
     dup = M.upgrade(M.load(FIXTURES / "kaputt.json"))
     res.check("doppelte Seitennamen fallen auf",
@@ -2199,6 +2221,276 @@ def mk0130_tests(res: Results, tmp: Path):
                   and "chrome_chip_" not in nav, nav[-200:])
 
 
+# --------------------------------------------------------------------------- #
+# Vertrag specVersion 4 (Welle 2a, MockupKitchen 1.0)
+# --------------------------------------------------------------------------- #
+# Slicer-Geometrie: export.js buildPbir rechnet seit Welle 3b wie filter_layout und
+# slicer_rects (B24 erledigt), der Paritaetstest verlangt Gleichheit fuer alle Golden-Specs.
+
+
+def _schema_names(schema: dict) -> set:
+    """Alle Feldnamen (properties) des Schemas, ohne freie Karten."""
+    names = set()
+
+    def walk(n):
+        if isinstance(n, dict):
+            for k, v in (n.get("properties") or {}).items():
+                names.add(k)
+                walk(v)
+            for k, v in n.items():
+                if k != "properties":
+                    walk(v)
+        elif isinstance(n, list):
+            for v in n:
+                walk(v)
+    walk(schema)
+    return names
+
+
+def _contract_specs():
+    return sorted(CONTRACT.glob("*.mockup-spec.json")) if CONTRACT.is_dir() else []
+
+
+def contract_tests(res: Results, tmp: Path):
+    import mockup_spec as M
+    import mockup_to_pbir as P
+    schema = json.loads(M.SCHEMA_PATH.read_text(encoding="utf-8"))
+    script = str(SCRIPTS / "mockup_to_pbir.py")
+
+    # ---- Schema als einzige Quelle ---------------------------------------- #
+    res.check("v4 · Schema-Kopf specVersion 4",
+              schema["$id"].endswith("/v4.json")
+              and schema["properties"]["meta"]["properties"]["specVersion"].get("const") == 4)
+    open_objs = []
+
+    def closed(n, path):
+        if isinstance(n, dict):
+            if "properties" in n and n.get("additionalProperties") is not False:
+                open_objs.append(path)
+            for k, v in n.items():
+                if k in ("properties", "$defs"):
+                    for kk, vv in v.items():
+                        closed(vv, path + "." + kk)
+                elif k != "patternProperties":
+                    closed(v, path)
+        elif isinstance(n, list):
+            for v in n:
+                closed(v, path)
+    closed(schema, "")
+    res.check("v4 · Schema geschlossen (jedes Objekt mit Feldern: additionalProperties false)",
+              not open_objs, ", ".join(open_objs[:5]))
+    doc = (SKILL / "references" / "spec-format.md").read_text(encoding="utf-8")
+    missing = sorted(n for n in _schema_names(schema) if "`%s`" % n not in doc
+                     and ".%s`" % n not in doc)
+    res.check("v4 · spec-format.md nennt jedes Schemafeld", not missing,
+              "fehlt: " + ", ".join(missing[:12]))
+    ck = set(schema["$defs"]["visual"]["properties"]["chartKitchenProps"]["properties"])
+    res.check("v4 · chartKitchenProps im Schema = CK_PROPS", ck == set(M.CK_PROPS),
+              "%s" % sorted(ck ^ set(M.CK_PROPS)))
+
+    # ---- Versionen --------------------------------------------------------- #
+    for label, fn in (("upgrade()", M.upgrade), ("upgrade_file()", M.upgrade_file)):
+        try:
+            fn(M.load(FIXTURES / "v5-zukunft.json"))
+            res.check("v4 · %s lehnt specVersion 5 ab" % label, False, "keine SpecError")
+        except M.SpecError as e:
+            res.check("v4 · %s lehnt specVersion 5 ab" % label, "Spec-Version 5" in str(e))
+    v3_files = sorted(FIXTURES.glob("v3-*.json"))
+    bad = []
+    for f in v3_files:
+        raw = M.load(f)
+        up = M.upgrade_file(raw)
+        if up["meta"]["specVersion"] != 4 or M.validate(up) or raw["meta"]["specVersion"] != 3:
+            bad.append(f.name)
+    res.check("v4 · Upgrade 3 nach 4: alle %d v3-Fixtures gültig, Original unverändert"
+              % len(v3_files), not bad, ", ".join(bad))
+    for name in ("v3-mk0121-app-quer-burger.json", "v3-mk0130-pbi-chips-aus-frei.json"):
+        raw = M.load(FIXTURES / name)
+        n = M.upgrade(raw)
+        res.check("v4 · %s behält den v3-Hash" % name,
+                  M.build_hash(n) == raw["meta"]["specHash"] and M.hash_mismatch(n) is None,
+                  "%s / %s" % (M.build_hash(n), raw["meta"]["specHash"]))
+
+    # ---- geschlossen, aber erweiterbar mit x- ------------------------------- #
+    base = M.load(FIXTURES / "v3-mk0130-pbi-chips-aus-frei.json")
+    for label, env in (("jsonschema", None), ("eigener Validator", "1")):
+        if env:
+            os.environ["MOCKUP_NO_JSONSCHEMA"] = "1"
+        try:
+            ext = M.upgrade_file(base)
+            ext["x-tool"] = {"note": "frei"}
+            ext["pages"][0]["visuals"][0]["x-review"] = "ok"
+            res.check("v4 · x-Erweiterungen erlaubt (%s)" % label, M.validate(ext) == [],
+                      "; ".join(M.validate(ext))[:200])
+            typo = M.upgrade_file(base)
+            typo["pages"][0]["visuals"][0]["analysis"]["smallMultiple"] = {"field": None}
+            msgs = M.validate(typo)
+            res.check("v4 · Tippfehler-Schlüssel wird gemeldet (%s)" % label,
+                      any("smallMultiple" in m for m in msgs), "; ".join(msgs)[:200])
+        finally:
+            os.environ.pop("MOCKUP_NO_JSONSCHEMA", None)
+
+    # ---- Hash ab v4 mit Ansichten und Visual-Wechsel ----------------------- #
+    v4 = M.upgrade_file(base)
+    h4 = M.spec_hash(v4)
+    page0 = v4["pages"][0]
+    with_views = json.loads(json.dumps(v4))
+    with_views["pages"][0].update(viewGroup=page0["id"], viewLabel="A",
+                                  views=[{"id": page0["id"], "name": page0["name"], "label": "A"}])
+    tile = with_views["pages"][0]["visuals"][0]
+    tile.update(switchLabel="Säulen", switchIndex=0,
+                alternatives=[{"label": "Tabelle", "kind": "table", "engine": "native",
+                               "chartKitchenMode": None, "title": "", "roles": {}}])
+    h_views = M.spec_hash(with_views)
+    alt_changed = json.loads(json.dumps(with_views))
+    alt_changed["pages"][0]["visuals"][0]["alternatives"][0]["label"] = "Liste"
+    as_v3 = json.loads(json.dumps(with_views))
+    as_v3["meta"]["specVersion"] = 3
+    res.check("v4 · Ansichten und Visual-Wechsel zählen zum Hash",
+              h_views != h4 and M.spec_hash(alt_changed) != h_views)
+    res.check("v4 · v3-Datei rechnet ohne Ansichten und Visual-Wechsel",
+              M.spec_hash(as_v3) == M.spec_hash(dict(base)))
+
+    # ---- Golden-Specs aus dem Tool ------------------------------------------ #
+    specs = _contract_specs()
+    if not specs:
+        print("  [skip] Golden-Specs fehlen (%s), Vertragstest nur ohne Fixtures" % CONTRACT)
+        return
+    res.check("v4 · fünf Golden-Specs vorhanden", len(specs) >= 5, str(len(specs)))
+    targets, phones, chips_off, views, alts, free_page, free_tile = set(), 0, 0, 0, 0, 0, 0
+    for f in specs:
+        raw = M.load(f)
+        name = f.name.replace(".mockup-spec.json", "")
+        meta = raw["meta"]
+        targets.add(meta.get("target"))
+        phones += raw["canvas"].get("form") == "phone"
+        chips_off += ((raw["zones"].get("chips") or {}).get("on") is False)
+        views += any(p.get("viewGroup") for p in raw["pages"])
+        alts += any(v.get("alternatives") for p in raw["pages"] for v in p["visuals"])
+        free_page += any(p.get("pixelFree") for p in raw["pages"])
+        free_tile += any(v.get("pixelFree") for p in raw["pages"] for v in p["visuals"])
+        res.check("v4 · %s: specVersion 4, specHash JS = Python" % name,
+                  meta.get("specVersion") == 4 and M.spec_hash(raw) == meta.get("specHash"),
+                  "%s / %s" % (M.spec_hash(raw), meta.get("specHash")))
+        for label, env in (("jsonschema", None), ("eigener Validator", {"MOCKUP_NO_JSONSCHEMA": "1"})):
+            code, out, err = run([script, str(f), "--validate"], env)
+            res.check("v4 · %s: --validate (%s)" % (name, label),
+                      code == 0 and "Spec in Ordnung: specVersion 4" in out
+                      and "specHash passt nicht" not in err, (out + err).strip()[-200:])
+        out_dir = tmp / ("contract-" + name)
+        code, out, err = run([script, str(f), "--out", str(out_dir), "--report", REPORT, "--plan"])
+        res.check("v4 · %s: --plan" % name, code == 0 and (out_dir / "acceptance.json").is_file(),
+                  err.strip()[-200:])
+        if code != 0:
+            continue
+        acc = json.loads((out_dir / "acceptance.json").read_text(encoding="utf-8"))
+        res.check("v4 · %s: Sollbild trägt den Hash der Spec" % name,
+                  acc.get("specHash") == meta.get("specHash"))
+        nspec = M.upgrade(raw)
+        built = {v["id"]: v["rect"] for p in nspec["pages"] for v in p["visuals"]}
+        have = {}
+        for page in acc["pages"]:
+            for v in page["visuals"]:
+                have[v["name"]] = v["rect"]
+        res.check("v4 · %s: Rechtecke im Sollbild wie in der Spec" % name,
+                  all(have.get(k) == r for k, r in built.items() if k in have)
+                  and sum(1 for k in built if k in have) >= len(built) - 2,
+                  str([k for k, r in built.items() if k in have and have[k] != r][:3]))
+        pv_file = CONTRACT / ("%s.pbir-visuals.json" % name)
+        if pv_file.is_file():
+            tool = json.loads(pv_file.read_text(encoding="utf-8"))
+            same_native, same_slicer = True, True
+            for page, tp in zip(nspec["pages"], tool):
+                pv, _ = P.build_pbir_visuals(nspec, page)
+                sl = set(P.slicer_names(nspec, page))
+                geo = lambda v: (v["visual_type"], v["x"], v["y"], v["width"], v["height"])
+                py_s = {v["name"]: geo(v) for v in pv if v["name"] in sl}
+                js_s = {v["name"]: geo(v) for v in tp["visuals"] if v["name"] in sl}
+                py_n = {v["name"]: geo(v) for v in pv if v["name"] not in sl}
+                js_n = {v["name"]: geo(v) for v in tp["visuals"] if v["name"] not in sl}
+                same_native &= py_n == js_n
+                same_slicer &= py_s == js_s and set(py_s) == set(js_s)
+            res.check("v4 · %s: native Visuals JS = Python" % name, same_native)
+            res.check("v4 · %s: Slicer-Geometrie JS = Python" % name, same_slicer)
+    res.check("v4 · Golden-Specs decken ab: PBI und App, quer und Handy, Chip-Zeile aus, "
+              "Seite und Kachel frei, Ansichten, Visual-Wechsel",
+              targets >= {"pbi", "app"} and phones >= 2 and chips_off >= 1 and views >= 1
+              and alts >= 1 and free_page >= 1 and free_tile >= 1,
+              "Ziele %s, Handy %d, Chips aus %d, Ansichten %d, Wechsel %d, frei %d/%d"
+              % (sorted(t for t in targets if t), phones, chips_off, views, alts, free_page,
+                 free_tile))
+
+    # ---- S7: Lesezeichen und Schaltflächen --------------------------------- #
+    out_dir = tmp / "contract-pbi-quer-ansichten-wechsel"
+    if (out_dir / "navigation.md").is_file():
+        nav = (out_dir / "navigation.md").read_text(encoding="utf-8")
+        acc = json.loads((out_dir / "acceptance.json").read_text(encoding="utf-8"))
+        first = sorted(p for p in out_dir.iterdir() if p.is_dir())[0]
+        chrome = json.loads((first / "chrome-visuals.json").read_text(encoding="utf-8"))
+        native = json.loads((first / "pbir-visuals.json").read_text(encoding="utf-8"))
+        slots = json.loads((first / "chartkitchen-slots.json").read_text(encoding="utf-8"))
+        cnames = [c["name"] for c in chrome]
+        res.check("S7 · Ansichten: Schalter chrome_view_* im Kopfband",
+                  "chrome_view_1" in cnames and "chrome_view_2" in cnames)
+        res.check("S7 · Ansichten: Lesezeichen nur mit Seite, Aktion per Lesezeichen",
+                  '--no-data --no-display' in nav and "pbir bookmarks page" in nav
+                  and "chrome_view_2.Visual\" --type Bookmark" in nav)
+        res.check("S7 · Visual-Wechsel: weitere Fassungen gebaut (nativ und ChartKitchen)",
+                  any(v["name"].endswith("_v2") and v["visual_type"] == "tableEx" for v in native)
+                  and any(s["id"].endswith("_v3") for s in slots))
+        res.check("S7 · Visual-Wechsel: je Fassung ein Schaltersatz",
+                  sum(1 for c in cnames if "_sw" in c) == 9)
+        res.check("S7 · Visual-Wechsel: Lesezeichen, Grundzustand, Aktionen",
+                  "--no-data --no-current-page" in nav and "_v2.Visual\"" in nav
+                  and "pbir visuals hide" in nav and "_sw1_2.Visual\" --type Bookmark" in nav)
+        res.check("S7 · Sollbild enthält Ansichten- und Fassungs-Lesezeichen",
+                  any(b.startswith("Ansicht · ") for b in acc["bookmarks"])
+                  and sum(1 for b in acc["bookmarks"] if b.startswith("Fassung · ")) == 6)
+        plan = json.loads((out_dir / "plan.json").read_text(encoding="utf-8"))
+        codes = [d["code"] for d in (plan.get("shell") or {}).get("differences") or []]
+        res.check("S7 · Plan nennt VIEW_SWITCH und TILE_SWITCH",
+                  "VIEW_SWITCH" in codes and "TILE_SWITCH" in codes, str(codes))
+    acc_file = tmp / "contract-pbi-raster-frei-en" / "acceptance.json"
+    if acc_file.is_file():
+        acc = json.loads(acc_file.read_text(encoding="utf-8"))
+        res.check("v4 · Toleranz je Seite (Raster exakt 0, freie Seite 1)",
+                  [p.get("tolerance") for p in acc["pages"]] == [0, 1],
+                  str([p.get("tolerance") for p in acc["pages"]]))
+
+    # ---- S8 ------------------------------------------------------------------ #
+    todo = P.build_model_todos(M.upgrade(M.load(FIXTURES / "v3-analyse.json")), "Test.SemanticModel")
+    res.check("S8 · model-todos.md mit te-Syntax -p (ohne -q … -i)",
+              ("-p Expression=" in todo or "Keine neuen Felder" in todo) and " -q " not in todo
+              and "te rename" not in todo, todo[:200])
+    fw = M.upgrade(M.load(FIXTURES / "v3-analyse.json"))
+    fw["fields"][0].update(formatWish="pct1", formatWishString="0.0 %", daxComment="Basis klären")
+    md = "\n".join(P.format_wish_md(fw, "Test.SemanticModel"))
+    res.check("S8 · Formatwunsch und DAX-Kommentar in model-todos.md",
+              'te set "' in md and '-p formatString="0.0 %"' in md and "Basis klären" in md, md[:200])
+    broken = M.upgrade(M.load(FIXTURES / "kaputt.json"))
+    errs = M.structural_errors(broken)
+    res.check("S8 · Validator prüft toPageId", any("toPageId" in e for e in errs), str(errs)[:200])
+    out_of = M.upgrade(M.load(FIXTURES / "v3-analyse.json"))
+    out_of["pages"][0]["visuals"][0]["rect"]["x"] = out_of["canvas"]["width"]
+    res.check("S8 · Validator prüft Rechtecke im Canvas",
+              any("ausserhalb des Canvas" in e for e in M.structural_errors(out_of)))
+    res.check("S8 · Überlappung wird gewarnt",
+              any("ueberlappen" in w for w in M.structural_warnings(
+                  M.upgrade(M.load(FIXTURES / "v3-analyse.json")))))
+    if CATALOG_JS.is_file() and shutil.which("node"):
+        js = ("const vm=require('vm'),fs=require('fs');const w={};const c={window:w,console};"
+              "vm.createContext(c);vm.runInContext(fs.readFileSync(process.argv[1],'utf8'),c);"
+              "const o={};w.MK_CATALOG.list.forEach(d=>{if(d.native)o[d.id]=[d.native.type,d.native.map]});"
+              "console.log(JSON.stringify(o))")
+        proc = subprocess.run(["node", "-e", js, str(CATALOG_JS)], capture_output=True)
+        cat = json.loads(proc.stdout.decode("utf-8") or "{}")
+        cat = {k: (v[0], v[1]) for k, v in cat.items()
+               if v[0] not in ("textbox", "image", "actionButton", "slicer")}
+        mine = {k: (v[0], v[1]) for k, v in M.NATIVE_OF_KIND.items()}
+        res.check("S7 · NATIVE_OF_KIND = catalog.js (native je Typ)", cat == mine,
+                  str(sorted(k for k in set(cat) | set(mine) if cat.get(k) != mine.get(k))[:5]))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Evals fuer mockup-to-powerbi")
     ap.add_argument("--update", action="store_true",
@@ -2244,6 +2536,8 @@ def main() -> int:
             pixel_tests(res, tmp)
             print("Handy und App (Tool 0.7 bis 0.12.1)")
             shell_tests(res, tmp)
+            print("Vertrag specVersion 4 (MockupKitchen 1.0)")
+            contract_tests(res, tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

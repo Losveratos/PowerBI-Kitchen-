@@ -27,17 +27,21 @@
       'tour.offer.later': 'Später',
 
       'tour.ess.welcome.h': 'Willkommen in der MockupKitchen',
-      'tour.ess.welcome.b': 'Hier skizzierst du Berichtsseiten für Power BI und Fabric Apps, bevor gebaut wird. Die Tour dauert zwei Minuten.',
+      'tour.ess.welcome.b': 'Hier skizzierst du Berichtsseiten für Power BI und Fabric Apps, bevor gebaut wird. Die Tour dauert zwei Minuten und ändert nichts an deinem Projekt.',
+      'tour.ess.start.h': 'Neu und Einstieg',
+      'tour.ess.start.b': '„Neu“ öffnet den Einstieg mit drei Wegen: am letzten Stand weiterarbeiten (oder eine Datei bzw. einen Power-BI-Bericht öffnen), mit dem Assistenten neu anfangen oder direkt ins ganze Kitchen mit einer leeren Seite.',
       'tour.ess.target.h': 'Ziel wählen',
       'tour.ess.target.b': 'Hier legst du fest, wofür du skizzierst: Power BI, Fabric App oder Wireframe. Das Ziel bestimmt den Rahmen der Seite und was der Export enthält.',
+      'tour.ess.simple.h': 'Einfach oder alle Optionen',
+      'tour.ess.simple.b': 'Einfach zeigt nur das Wesentliche. „Alle Optionen“ blendet den Rest ein, etwa TMDL laden, den Reiter Bericht, Typografie, Raster je Seite, Drill und Small Multiples. Umschalten ändert nichts am Projekt.',
       'tour.ess.templates.h': 'Mit einer Vorlage starten',
-      'tour.ess.templates.b': 'Vorlagen sind fertige Seiten mit Beispielbindungen. Sie sind ein guter Startpunkt, auch für das Handy-Format.',
+      'tour.ess.templates.b': 'Vorlagen sind fertige Seiten mit Beispielbindungen, auch im Handy-Format und als IBCS-inspired Templates der Visuals. Ersetzt eine Vorlage Kacheln oder braucht sie ein anderes Demo-Modell, fragt das Tool vorher nach.',
       'tour.ess.page.h': 'Seite und Kacheln',
-      'tour.ess.page.b': 'Jede Kachel ist ein Visual. Zieh an den Trennlinien, um Größen zu ändern. Mit „+“ teilst du eine Kachel oder verbindest zwei.',
+      'tour.ess.page.b': 'Jede Kachel ist ein Visual. Zieh an den Trennlinien, um Größen zu ändern. ⇔ und ⇕ an der Kachel teilen sie, das „+“ im Zwischenraum verbindet zwei Kacheln, das „+“ am Seitenrand fügt eine neue an.',
       'tour.ess.tile.h': 'Kachel einrichten',
       'tour.ess.tile.b': 'Wähle eine Kachel aus. Mit „Visual wählen“ legst du fest, was sie zeigt. „Einrichten“ öffnet den Arbeitsbereich: Felder links, Vorschau in der Mitte, Rollen und Darstellung rechts.',
       'tour.ess.fields.h': 'Felder aus dem Datenmodell',
-      'tour.ess.fields.b': 'Zieh ein Feld auf eine Kachel oder in eine Rolle im Reiter Kachel. Dein eigenes Modell holst du über „TMDL laden“.',
+      'tour.ess.fields.b': 'Zieh ein Feld auf eine Kachel oder in eine Rolle im Reiter Kachel. Dein eigenes Modell ziehst du als TMDL-Ordner auf die Ablagefläche hier; der Knopf „TMDL laden“ steht unter „Alle Optionen“.',
       'tour.ess.design.h': 'Rahmen und Gestaltung',
       'tour.ess.design.b': 'Im Reiter Zonen stellst du Kopfband, Filter, gespeicherte Filter und Fußleiste ein. Im Reiter Design wählst du das Farbschema: Kitchen Basis oder deine Firmenfarben.',
       'tour.ess.present.h': 'Präsentieren',
@@ -45,7 +49,7 @@
       'tour.ess.export.h': 'Export für den Bau',
       'tour.ess.export.b': 'Der Export liefert eine Spec, mit der Claude Code den Bericht oder die App baut.',
       'tour.ess.done.h': 'Das war das Wichtigste',
-      'tour.ess.done.b': 'Die Tour startest du jederzeit wieder über den Knopf „Tour“ oben. Für das Ziel Fabric App gibt es eine kurze Zusatztour.',
+      'tour.ess.done.b': 'Beide Touren startest du jederzeit über den Knopf „◎ Tour“ oben. Für das Ziel Fabric App gibt es eine kurze Zusatztour, alles Weitere steht in der Hilfe (?).',
 
       'tour.app.intro.h': 'Fabric App: was anders ist',
       'tour.app.intro.b': 'Diese kurze Tour zeigt die Teile, die im Ziel Fabric App dazukommen.',
@@ -59,7 +63,7 @@
       'tour.app.present.h': 'Interaktiv präsentieren',
       'tour.app.present.b': 'Im Präsentieren bedienst du die App wie später in Fabric: Menü öffnen, Seiten wechseln, Filter und Chips ausprobieren.',
       'tour.app.done.h': 'Fertig',
-      'tour.app.done.b': 'Die Essentials-Tour startest du jederzeit über den Knopf „Tour“ oben.',
+      'tour.app.done.b': 'Beide Touren startest du jederzeit über den Knopf „◎ Tour“ oben.',
     });
     Object.assign(I.dict.en, {
       'tour.btn': 'Tour',
@@ -78,17 +82,21 @@
       'tour.offer.later': 'Later',
 
       'tour.ess.welcome.h': 'Welcome to MockupKitchen',
-      'tour.ess.welcome.b': 'Here you sketch report pages for Power BI and Fabric apps before anyone builds them. The tour takes two minutes.',
+      'tour.ess.welcome.b': 'Here you sketch report pages for Power BI and Fabric apps before anyone builds them. The tour takes two minutes and does not change your project.',
+      'tour.ess.start.h': 'New and start screen',
+      'tour.ess.start.b': '“New” opens the start screen with three ways: continue with the last state (or open a file or a Power BI report), start over with the assistant, or go straight into the full Kitchen with an empty page.',
       'tour.ess.target.h': 'Choose a target',
       'tour.ess.target.b': 'Set what you are sketching for: Power BI, Fabric app or wireframe. The target defines the page frame and what the export contains.',
+      'tour.ess.simple.h': 'Simple or all options',
+      'tour.ess.simple.b': 'Simple shows only the essentials. “All options” adds the rest, such as load TMDL, the Report tab, typography, grid per page, drill and small multiples. Switching does not change the project.',
       'tour.ess.templates.h': 'Start from a template',
-      'tour.ess.templates.b': 'Templates are ready pages with sample bindings. They are a good starting point, also for the phone format.',
+      'tour.ess.templates.b': 'Templates are ready pages with sample bindings, also in phone format and as IBCS-inspired templates of the visuals. If a template replaces tiles or needs another demo model, the tool asks first.',
       'tour.ess.page.h': 'Page and tiles',
-      'tour.ess.page.b': 'Each tile is a visual. Drag the dividers to resize. Use “+” to split a tile or merge two.',
+      'tour.ess.page.b': 'Each tile is a visual. Drag the dividers to resize. ⇔ and ⇕ on a tile split it, the “+” in a gap merges two tiles, the “+” at the page edge adds a new one.',
       'tour.ess.tile.h': 'Set up a tile',
       'tour.ess.tile.b': 'Select a tile. “Choose a visual” sets what it shows. “Set up” opens the workspace: fields on the left, preview in the middle, roles and display on the right.',
       'tour.ess.fields.h': 'Fields from the data model',
-      'tour.ess.fields.b': 'Drag a field onto a tile or into a role on the Tile tab. Load your own model with “Load TMDL”.',
+      'tour.ess.fields.b': 'Drag a field onto a tile or into a role on the Tile tab. Drop your own model as a TMDL folder on the drop area here; the “Load TMDL” button is under “All options”.',
       'tour.ess.design.h': 'Frame and design',
       'tour.ess.design.b': 'The Zones tab sets header, filters, saved filters and footer. The Design tab sets the color scheme: Kitchen base or your company colors.',
       'tour.ess.present.h': 'Present',
@@ -96,7 +104,7 @@
       'tour.ess.export.h': 'Export for the build',
       'tour.ess.export.b': 'The export creates a spec that Claude Code uses to build the report or the app.',
       'tour.ess.done.h': 'That covers the essentials',
-      'tour.ess.done.b': 'You can restart the tour any time with the “Tour” button at the top. There is a short extra tour for the Fabric app target.',
+      'tour.ess.done.b': 'Start either tour any time with the “◎ Tour” button at the top. There is a short extra tour for the Fabric app target, everything else is in the help (?).',
 
       'tour.app.intro.h': 'Fabric app: what is different',
       'tour.app.intro.b': 'This short tour shows the parts that come with the Fabric app target.',
@@ -110,7 +118,7 @@
       'tour.app.present.h': 'Present interactively',
       'tour.app.present.b': 'In present mode you use the app as later in Fabric: open the menu, switch pages, try filters and chips.',
       'tour.app.done.h': 'Done',
-      'tour.app.done.b': 'You can start the essentials tour any time with the “Tour” button at the top.',
+      'tour.app.done.b': 'Start either tour any time with the “◎ Tour” button at the top.',
     });
   }
   function t(key, vars) {
@@ -209,7 +217,9 @@ body.present .mkt-menu{display:none}
       prefix: 'tour.ess.',
       steps: [
         { k: 'welcome' },
+        { k: 'start', target: () => $('#btnNew') },
         { k: 'target', target: () => $('#btnTarget') },
+        { k: 'simple', target: () => $('#btnSimple') },
         { k: 'templates', target: () => $('#btnTemplates') },
         { k: 'page', target: () => $('#page') },
         {
@@ -219,7 +229,7 @@ body.present .mkt-menu{display:none}
         },
         {
           k: 'fields',
-          target: () => { const l = $('#modelList'); if (isVisible(l) && l.getBoundingClientRect().height > 40) return l; return $('.panel.left'); },
+          target: () => { const d = $('#modelDrop'); if (isVisible(d)) return d.closest('.panel-body') || d; const l = $('#modelList'); if (isVisible(l) && l.getBoundingClientRect().height > 40) return l; return $('.panel.left'); },
         },
         {
           k: 'design',

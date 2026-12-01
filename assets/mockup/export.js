@@ -55,7 +55,7 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const MK = window.MK, CAT = window.MK_CATALOG, I18N = window.MK_I18N;
   // Version kommt aus der einen Konstante in app.js (window.MK_VERSION), nicht mehr als eigenes Literal
-  const TOOL = 'MockupKitchen byDatenWG', VER = window.MK_VERSION || '?', SPEC_VERSION = 3;
+  const TOOL = 'MockupKitchen byDatenWG', VER = window.MK_VERSION || '?', SPEC_VERSION = 4;
   // Wer baut aus der Spec? (meta.skill): Power BI und Wireframe über den Skill, die Fabric App über die dwg cli (M3)
   const SKILL_OF = { pbi: 'mockup-to-powerbi', wire: 'mockup-to-powerbi', app: 'dwg mockup import' };
   // Lage eines Rechtecks im Inhalt in Dritteln: tl, tc, tr, ml, mc, mr, bl, bc, br (Schlüssel exp.pos.*)
@@ -296,7 +296,7 @@
       // Rastermodus (pixelgrid.js): Schritt, Zwischenraum und Ränder; cell je Kachel = Brüche im Pitch-Raum. Zählt nicht zum specHash.
       canvas: Object.assign({ width: S.canvas.w, height: S.canvas.h, preset: S.canvas.preset, uiScale: +k.toFixed(3) }, S.canvas.base && S.canvas.base !== 1280 ? { base: S.canvas.base, form: 'phone' } : {}, MK.lattice && MK.lattice() ? { pixel: window.MK_PIXELGRID.pixelBlock(MK.lattice()) } : {}),
       spacing: { margin: Math.round(S.spacing.margin * k), gutter: Math.round(S.spacing.gutter * k), tilePadding: Math.round(S.spacing.pad * k), base: { margin: S.spacing.margin, gutter: S.spacing.gutter, tilePadding: S.spacing.pad } },
-      design: { nativePalette: d.nativePalette || 'neutral', cornerRadius: Math.round(d.radius * k), tileStyle: d.tile, pageBackground: MK.pageBgOf(d), tileBackground: d.tileBg || '#FFFFFF', headerStyle: d.header, accent: d.accent, variancePalette: d.palette || 'teal', varianceColors: (d.palette || 'teal') === 'ibcs' ? { good: '#3A9A5B', bad: '#C8412F' } : { good: '#1E8F9E', bad: '#D64541' }, colors: { pageBackground: MK.pageBgOf(d), tileBackground: d.tileBg || '#FFFFFF', ink: d.ink || '#0F1E2E', headerBackground: d.header === 'custom' ? d.headerBg : (d.header === 'dark' ? '#0F1E2E' : d.header === 'accent' ? d.accent : '#FFFFFF'), headerInk: d.header === 'custom' ? d.headerInk : (d.header === 'light' ? '#0F1E2E' : '#FFFFFF'), ...(d.brand && d.brand.colors && d.brand.colors.length ? { brand: { name: d.brand.name || '', palette: d.brand.colors.slice(0, 8), source: d.brand.source || 'list', active: d.scheme === 'brand' } } : {}) }, darkMode: MK.isDark(d.tileBg), fontScale: +k.toFixed(3), typography: Object.assign({ basis: '1280px' }, MK.typo()) },
+      design: { nativePalette: d.nativePalette || 'neutral', cornerRadius: Math.round(d.radius * k), tileStyle: d.tile, pageBackground: MK.pageBgOf(d), tileBackground: d.tileBg || '#FFFFFF', headerStyle: d.header, accent: d.accent, variancePalette: d.palette || 'teal', varianceColors: (d.palette || 'teal') === 'ibcs' ? { good: '#3A9A5B', bad: '#C8412F' } : { good: '#1E8F9E', bad: '#D64541' }, colors: { pageBackground: MK.pageBgOf(d), tileBackground: d.tileBg || '#FFFFFF', ink: (MK.tileInk ? MK.tileInk(d).ink : (d.ink || '#0F1E2E')), headerBackground: d.header === 'custom' ? d.headerBg : (d.header === 'dark' ? '#0F1E2E' : d.header === 'accent' ? d.accent : '#FFFFFF'), headerInk: d.header === 'custom' ? d.headerInk : (d.header === 'light' ? '#0F1E2E' : '#FFFFFF'), ...(d.brand && d.brand.colors && d.brand.colors.length ? { brand: { name: d.brand.name || '', palette: d.brand.colors.slice(0, 8), source: d.brand.source || 'list', active: d.scheme === 'brand' } } : {}) }, darkMode: MK.isDark(d.tileBg), fontScale: +k.toFixed(3), typography: Object.assign({ basis: '1280px' }, MK.typo()) },
       zones: zonesOut, pages, links,
       ...(appOut ? { app: appOut } : {}),
       model: { source: S.model.source || null, tables: S.model.tables.map(t => t.name), usedFields: fields },
@@ -307,7 +307,8 @@
     // Die JSON-Rundreise sorgt dafür, dass genau das zählt, was die Datei schreibt (undefined fällt weg, NaN wird null);
     // so lässt sich der Hash aus der Spec allein nachrechnen.
     const core = JSON.parse(JSON.stringify({ canvas: { width: spec.canvas.width, height: spec.canvas.height }, design: spec.design, zones: spec.zones,
-      pages: spec.pages.map(p => Object.assign(p.role && p.role !== 'nav' ? { role: p.role } : {}, { name: p.name, question: p.question, visuals: p.visuals.map(v => ({ id: v.id, kind: v.kind, engine: v.engine, title: v.title, content: v.content, rect: v.rect, roles: v.roles, analysis: v.analysis, link: v.link, chartKitchenProps: v.chartKitchenProps, customVisualProps: v.customVisualProps, visualTemplate: v.visualTemplate })) })),
+      // specVersion 4: Ansichten (viewGroup, viewLabel, views) und Visual-Wechsel (switchLabel, switchIndex, alternatives) zählen mit
+      pages: spec.pages.map(p => Object.assign(p.role && p.role !== 'nav' ? { role: p.role } : {}, { name: p.name, question: p.question, viewGroup: p.viewGroup, viewLabel: p.viewLabel, views: p.views, visuals: p.visuals.map(v => ({ id: v.id, kind: v.kind, engine: v.engine, title: v.title, content: v.content, rect: v.rect, roles: v.roles, analysis: v.analysis, link: v.link, chartKitchenProps: v.chartKitchenProps, customVisualProps: v.customVisualProps, visualTemplate: v.visualTemplate, switchLabel: v.switchLabel, switchIndex: v.switchIndex, alternatives: v.alternatives })) })),
       fields: spec.fields.map(noDoc), newFields: spec.newFields.map(noDoc), links: spec.links }));
     spec.meta.specHash = fnv(canon(core));
     return spec;
@@ -575,36 +576,51 @@
       if (Object.keys(fields).length) item.fields = fields;
       out.push(item);
     });
-    // Slicer ab derselben Stelle wie im Skill (filter_layout in mockup_to_pbir.py): unter bzw. neben Überschrift und Hinweistext,
-    // ohne Überschrift also direkt oben. Slicer, deren Feld im Modell fehlt, fallen weg und lassen keine Lücke (wie im Skill).
-    const z = spec.zones.filter;
-    if (z) {
-      const k = spec.canvas.uiScale; const pad = Math.round(8 * k); const o = slicerOrigin(z, k); let j = 0;
-      z.slicers.forEach(s => {
-        if (s.missing) return;
-        const item = { visual_type: 'slicer', name: 'mk_slicer_' + slug(s.name) + '_p' + p.index, title: s.name, fields: { Values: s.ref } };
-        if (z.mode === 'top') Object.assign(item, { x: o.x + j * Math.round(168 * k), y: z.y + pad, width: Math.round(160 * k), height: z.h - 2 * pad });
-        else Object.assign(item, { x: z.x + pad, y: o.y + j * Math.round(64 * k), width: z.w - 2 * pad, height: Math.round(56 * k) });
-        out.push(item); j++;
-      });
-    }
+    // Slicer wie im Skill (filter_layout und slicer_rects in mockup_to_pbir.py, B24): Ursprung unter bzw. neben Überschrift und
+    // Hinweistext, Höhe je Slicer-Art, Button-Slicer als advancedSlicerVisual. Slicer, deren Feld im Modell fehlt, fallen weg
+    // und lassen keine Lücke. Der Paritätstest im Skill (run_tests.py, Golden-Specs) vergleicht die Rechtecke.
+    if (spec.zones.filter) slicerRects(spec.zones.filter, spec.canvas.uiScale).forEach(({ s, r }) => {
+      out.push({ visual_type: SLICER_VISUAL_TYPE[s.type] || 'slicer', name: 'mk_slicer_' + slug(s.name) + '_p' + p.index, title: s.name, x: r.x, y: r.y, width: r.w, height: r.h, fields: { Values: s.ref } });
+    });
     return out;
   }
+  // Maße aus dem Skill (mockup_to_pbir.py): Slicer-Kasten 27 px, Kopfzeile mit Feldnamen 25 px, Abstand 7 px, mindestens 76 px
+  // (darunter meldet pbir validate --qa SLICER_HEIGHT_BELOW_FLOOR); Listen, Suche, Kacheln und Button-Slicer höher.
+  const SLICER_ROW = 27, SLICER_HEAD = 25, SLICER_GAP = 7, SLICER_MIN_PX = 76, LINE = 1.45;
+  const SLICER_HEIGHT = { list: 94, search: 94, tile: 64, button: 64 };
+  const SLICER_VISUAL_TYPE = { button: 'advancedSlicerVisual' };
+  // Python rundet genau halbe Werte zur geraden Zahl (round half to even), Math.round nach oben: hier wie in Python
+  const pyRound = v => { const f = Math.floor(v), d = v - f; if (Math.abs(d - 0.5) < 1e-9) return f % 2 === 0 ? f : f + 1; return Math.round(v); };
   // Ursprung der Slicer im Filterbereich, gerechnet wie filter_layout() im Skill (Tool ab 0.4.4: heading/text stehen in der Spec).
-  // Einziger möglicher Unterschied: Python rundet genau halbe Werte zur geraden Zahl, Math.round nach oben (dann 1 px).
-  function slicerOrigin(z, k) {
-    const px = b => Math.round(b * k); const len = s => Array.from(s).length;
+  function filterLayout(z, k) {
+    const px = b => pyRound(b * k); const len = s => Array.from(s).length;
     const heading = z.heading != null ? (String(z.heading).trim() || null) : null; const text = String(z.text || '').trim() || null;
-    if (z.mode === 'top') {
-      let x = z.x + px(8);
-      if (heading) x += Math.max(px(56), px(len(heading) * 11 * 0.62 + 8)) + px(8);
+    const mode = z.mode || z.side || 'right';
+    if (mode === 'top') {
+      let x = z.x + px(16);
+      if (heading) x += Math.max(px(40), px(len(heading) * 11 * 0.68 + 4)) + px(8);
       if (text) x += Math.min(px(220), Math.max(px(80), px(len(text) * 9.5 * 0.55))) + px(8);
-      return { x, y: z.y + px(8) };
+      return { mode, x, y: z.y };
     }
-    let y = z.y + px(8);
-    if (heading) y += px(32);
-    if (text) { const inner = Math.max(1, z.w - px(16)); const perLine = Math.max(1, Math.floor(inner / Math.max(1, 9.5 * 0.55 * k))); const lines = Math.min(6, Math.max(1, Math.ceil(len(text) / perLine))); y += lines * px(13) + px(2) + px(8); }
-    return { x: z.x + px(8), y };
+    let y = z.y + px(12); const innerX = z.x + px(10), innerW = z.w - px(20);
+    if (heading) y += px(11 * LINE) + px(8);
+    if (text) { const perLine = Math.max(1, Math.floor(innerW / Math.max(1, 9.5 * 0.55 * k))); const lines = Math.min(6, Math.max(1, Math.ceil(len(text) / perLine))); y += px(lines * 9.5 * 1.35) + 1 + px(8); }
+    return { mode, x: innerX, y };
+  }
+  // Rechtecke der Slicer in Spec-Reihenfolge (ohne fehlende Felder), wie slicer_rects() im Skill
+  function slicerRects(z, k) {
+    const px = b => pyRound(b * k); const o = filterLayout(z, k); let ox = o.x, oy = o.y; const out = [];
+    (z.slicers || []).forEach(s => {
+      if (s.missing) return;
+      if (o.mode === 'top') {
+        const h = Math.max(px(SLICER_ROW), Math.min(z.h - px(8), px(SLICER_ROW + SLICER_HEAD)));
+        out.push({ s, r: { x: ox, y: z.y + Math.floor((z.h - h) / 2), w: px(160), h } }); ox += px(160) + px(8);
+      } else {
+        const h = Math.max(SLICER_MIN_PX, px(SLICER_HEIGHT[s.type] || (SLICER_ROW + SLICER_HEAD)));
+        out.push({ s, r: { x: z.x + px(10), y: oy, w: z.w - px(20), h } }); oy += h + px(SLICER_GAP);
+      }
+    });
+    return out;
   }
   const pbirName = p => `pbir-visuals.${slug(p.name)}.json`;
 

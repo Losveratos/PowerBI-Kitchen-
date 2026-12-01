@@ -18,8 +18,8 @@ steht zusätzlich in `tests/mockup/.artifacts/check-summary.json`.
 
 | Gruppe | Stufe | Inhalt | Dauer lokal |
 |---|---|---|---|
-| node | `version` | `MK_VERSION`, alle `?v=`-Stempel gleich, README-Abschnitt zur Version mit Text, DE/EN-Schlüssel und Platzhalter gleich, jeder `data-i18n`-Schlüssel vorhanden | unter 1 s |
-| node | `release` | `scripts/mockup-release.js` an einer Kopie (Probelauf, Stempel, README-Gerüst, Fehler) | 1 s |
+| node | `version` | `MK_VERSION`, alle `?v=`-Stempel gleich, Abschnitt zur Version mit Text (CHANGELOG.md oder README), DE/EN-Schlüssel und Platzhalter gleich, jeder `data-i18n`-Schlüssel vorhanden | unter 1 s |
+| node | `release` | `scripts/mockup-release.js` an einer Kopie (Probelauf, Stempel, README-Kopf, „Unveröffentlicht“ und Gerüst im CHANGELOG, Fehler) | 1 s |
 | node | je `assets/mockup/*-test.js` | Einheiten der Module | je unter 1 s |
 | python | `skill` | `.claude/skills/mockup-to-powerbi/tests/run_tests.py` | 1 bis 3 min |
 | python | `live --fast`, `live page_order` | `mockup-live/tests/` ohne pbir und Testbed | 1 bis 2 min |

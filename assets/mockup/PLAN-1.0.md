@@ -135,8 +135,16 @@ Sollte-Punkte ohne Welle (S3, S9, S14) laufen nach 1.0 als 1.0.x oder in Welle 3
 
 ## Offene Entscheidungen für Michael
 
-1. Pixelraster als Vorgabe auch für Power BI (empfohlen) oder freien Modus weiter pixelgenau machen.
-2. Gespeicherte Filter, Ansichten, Visual-Wechsel im Power-BI-Ausgang als Lesezeichen bauen oder nur dokumentieren.
-3. Live-Teil in 1.0 als Beta oder aus dem 1.0-Umfang heraus.
+Entschieden am 01.12.2026 (Auswahldialog, jeweils die Empfehlung):
+
+1. **Entschieden:** Pixelraster als Vorgabe auch für Power BI („Ja, auch für Power BI“). Umsetzung
+   `PIXEL_DEFAULT.pbi = true` in `app.js` gehört zu M7 (Welle 1b), nicht zu 2a. Umgesetzt in Welle 3b.
+2. **Entschieden:** Gespeicherte Filter, Ansichten und Visual-Wechsel im Power-BI-Ausgang „Als Lesezeichen bauen“.
+   Der Skill baut Lesezeichen und Schaltflächen auch für Ansichten (`viewGroup`) und Visual-Wechsel (`alternatives`),
+   nicht nur Hinweise (S7, Welle 2a).
+3. **Entschieden:** Live-Modus „In 1.0 als Beta“ (S11).
+
+Noch offen:
+
 4. `te` läuft am 31.12.2026 ab; der Live-Doctor findet zusätzlich ein te 0.9.3 mit Ablauf 31.10. im Pfad. Vor der
    Abnahme klären, welches te gilt.

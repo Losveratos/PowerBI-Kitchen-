@@ -1,0 +1,470 @@
+{
+  "generated": "<zeitstempel>",
+  "report": "Test.Report",
+  "specHash": "347ea5f7",
+  "specName": "Contract · Power BI grid",
+  "tolerance": 0,
+  "pixel": {
+    "exact": true,
+    "n": 12
+  },
+  "pages": [
+    {
+      "name": "Overview",
+      "background": "#F4F4F1",
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "visuals": [
+        {
+          "name": "chrome_header_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 84
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 83,
+            "w": 1920,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_logo",
+          "type": "shape",
+          "rect": {
+            "x": 24,
+            "y": 19,
+            "w": 132,
+            "h": 45
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 1669,
+            "y": 20,
+            "w": 119,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 1797,
+            "y": 20,
+            "w": 99,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_title",
+          "type": "shape",
+          "rect": {
+            "x": 177,
+            "y": 11,
+            "w": 1471,
+            "h": 37
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_subtitle",
+          "type": "shape",
+          "rect": {
+            "x": 177,
+            "y": 48,
+            "w": 1471,
+            "h": 24
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_bg",
+          "type": "shape",
+          "rect": {
+            "x": 1620,
+            "y": 84,
+            "w": 300,
+            "h": 960
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_rule",
+          "type": "shape",
+          "rect": {
+            "x": 1620,
+            "y": 84,
+            "w": 1,
+            "h": 960
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_title",
+          "type": "shape",
+          "rect": {
+            "x": 1635,
+            "y": 102,
+            "w": 270,
+            "h": 24
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1044,
+            "w": 1920,
+            "h": 36
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1044,
+            "w": 1920,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_text",
+          "type": "shape",
+          "rect": {
+            "x": 24,
+            "y": 1045,
+            "w": 1872,
+            "h": 35
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_r5ps67t",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 27,
+            "y": 111,
+            "w": 378,
+            "h": 167
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_hpt3oqw",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 423,
+            "y": 111,
+            "w": 378,
+            "h": 167
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_5augdjo",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 819,
+            "y": 111,
+            "w": 378,
+            "h": 167
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_xzyeqi7",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 1215,
+            "y": 111,
+            "w": 378,
+            "h": 167
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 27,
+            "y": 296,
+            "w": 1038,
+            "h": 721
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_362ldc4",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 1083,
+            "y": 296,
+            "w": 510,
+            "h": 721
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        }
+      ],
+      "tolerance": 0
+    },
+    {
+      "name": "Detail",
+      "background": "#F4F4F1",
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "visuals": [
+        {
+          "name": "chrome_header_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 84
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 83,
+            "w": 1920,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_logo",
+          "type": "shape",
+          "rect": {
+            "x": 24,
+            "y": 19,
+            "w": 132,
+            "h": 45
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 1669,
+            "y": 20,
+            "w": 119,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 1797,
+            "y": 20,
+            "w": 99,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_title",
+          "type": "shape",
+          "rect": {
+            "x": 177,
+            "y": 11,
+            "w": 1471,
+            "h": 37
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_subtitle",
+          "type": "shape",
+          "rect": {
+            "x": 177,
+            "y": 48,
+            "w": 1471,
+            "h": 24
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_bg",
+          "type": "shape",
+          "rect": {
+            "x": 1620,
+            "y": 84,
+            "w": 300,
+            "h": 960
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_rule",
+          "type": "shape",
+          "rect": {
+            "x": 1620,
+            "y": 84,
+            "w": 1,
+            "h": 960
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_title",
+          "type": "shape",
+          "rect": {
+            "x": 1635,
+            "y": 102,
+            "w": 270,
+            "h": 24
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1044,
+            "w": 1920,
+            "h": 36
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1044,
+            "w": 1920,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_text",
+          "type": "shape",
+          "rect": {
+            "x": 24,
+            "y": 1045,
+            "w": 1872,
+            "h": 35
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_3lns1gl",
+          "type": "shape",
+          "rect": {
+            "x": 661,
+            "y": 804,
+            "w": 932,
+            "h": 213
+          },
+          "role": "text",
+          "fields": {}
+        },
+        {
+          "name": "mk_s044g8h",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 27,
+            "y": 111,
+            "w": 616,
+            "h": 906
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_ea133z2",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 661,
+            "y": 111,
+            "w": 932,
+            "h": 675
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        }
+      ],
+      "tolerance": 1
+    }
+  ],
+  "bookmarks": [
+    "North"
+  ],
+  "drillthrough": [],
+  "annotations": {
+    "mockup-spec-hash": "347ea5f7"
+  }
+}
