@@ -103,7 +103,7 @@ from mockup_spec import (                                     # noqa: E402
     a11y_issues, basis_of_name, build_hash, ck_mode_for, custom_visual_info, design_from_report,
     display_name, drawn, keeps_report_style, tile_numbers, tile_type_sizes,
     footer_nav_entries, half_pt, hash_mismatch, is_a11y_issue, is_light, load, mix, nav_position,
-    burger_nav_entries, is_phone, saved_filters, tab_nav_entries,
+    burger_nav_entries, chip_row, is_phone, saved_filters, tab_nav_entries,
     pixel_block, pixel_exact, resnap,
     slug, split_ref, structural_errors, title_shown, type_sizes, upgrade, validate,
     visible_title,
@@ -1718,7 +1718,7 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
     # (Power BI: durchgezogen, 65 % transparent), Rand 16 px, Abstand 6 px. Je Chip
     # ein Lesezeichen mit Datenzustand; die Aktion steht in navigation.md, weil das
     # Lesezeichen erst dort entsteht.
-    chips = zones.get("chips")
+    chips = chip_row(nspec)            # None bei `on: false` (Tool 0.13.0): keine Schaltflächen
     views = saved_filters(nspec) if chips else []
     if chips and views:
         cx, cy, cw, ch = rect(chips)
@@ -3268,14 +3268,14 @@ def build_navigation_md(nspec: dict, report: str) -> str:
     # ---- Gespeicherte Filter (Chip-Zeile, Tool 0.7.0) ----------------------- #
     views = saved_filters(nspec)
     if views:
-        chips_on = bool(zones.get("chips"))
+        chips_on = chip_row(nspec) is not None
         L += ["## Gespeicherte Filter", "",
               "Im Mockup %s. Power BI kennt keine gespeicherten Filter als Chips: je "
               "Filter ein Lesezeichen **mit** Datenzustand, aber ohne Seitenwechsel "
               "(`--no-current-page`)%s. Den Filterzustand setzt man in Desktop (Slicer "
               "oder Filterbereich) und aktualisiert danach das Lesezeichen."
               % ("als Chip-Zeile unter dem Kopfband" if chips_on
-                 else "ohne Chip-Zeile (Ziel Fabric App)",
+                 else "ohne Chip-Zeile (ausgeblendet oder Ziel Fabric App)",
                  "; die Chips `chrome_chip_*` springen per Aktion dorthin" if chips_on
                  else "; ohne Chip-Zeile gibt es keine Schaltflächen, die Lesezeichen "
                       "stehen im Lesezeichenbereich"), "",
@@ -4214,7 +4214,7 @@ def shell_differences(nspec: dict) -> list:
     if views:
         add("SAVED_FILTERS", "Gespeicherte Filter (%d): je Filter ein Lesezeichen mit "
                              "Datenzustand%s. Den Filterzustand setzt man in Desktop."
-            % (len(views), " und eine Chip-Schaltfläche" if z.get("chips") else
+            % (len(views), " und eine Chip-Schaltfläche" if chip_row(nspec) else
                ", ohne Chip-Zeile keine Schaltflächen"))
     groups = {p.get("viewGroup") for p in nspec["pages"] if p.get("viewGroup")}
     if groups:

@@ -135,7 +135,7 @@
     const z = MK.zones(); const issues = []; const links = []; const target0 = (MK.TARGETS || []).includes(S.target) ? S.target : 'pbi';
     // node: Sprungziel für leere Kacheln (ohne Visual-ID); nicht aufzählbar, steht also nicht in mockup-spec.json
     const issue = (level, code, text, page, visual, node) => { const it = { level, code, text, page: page || null, visual: visual || null }; if (node) Object.defineProperty(it, 'node', { value: node, enumerable: false }); issues.push(it); };
-    // Pixelraster je Seite und Kachel (ab 0.12.1 im Tool, ab 1.0 im Export): pixelFree = nicht am Raster ausgerichtet,
+    // Pixelraster je Seite und Kachel (ab 0.12.1 im Tool, ab 0.13.0 im Export): pixelFree = nicht am Raster ausgerichtet,
     // pixelExact je Seite = Raster exakt gelöst und Seite nicht frei. canvas.pixel.exact bleibt die Aussage über das Raster selbst.
     const lat = MK.lattice ? MK.lattice() : null;
     const fieldOut = f => Object.assign({ table: f.table, name: f.name, kind: f.kind, ref: fieldRef(f) }, liveFlags(f));

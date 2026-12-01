@@ -3,6 +3,29 @@
 Positionierung (aus dem Review): kein Report-Generator, sondern ein **Anforderungswerkzeug mit deterministischem
 Ausgang**. Der Workshop legt Struktur, Felder und Entscheidungen fest; der Bau ist eine Ableitung.
 
+## Neu in v0.13.0 (01.12.2026, Release-Branch `claude/mk-0130-release`)
+
+Erste Welle auf dem Weg zur 1.0 (Fahrplan `PLAN-1.0.md`). specVersion bleibt 3, alle neuen Felder sind optional.
+
+- **Skill Handy und App:** `mockup-to-powerbi` baut Exporte mit Tab-Leiste, Burger-Menü, Handy-Format (1080 × 1920)
+  und gespeicherten Filtern; das Schema prüft den Block `app` mit.
+- **Export nach Ziel (1a):** beim Ziel Fabric App führen Dialog, Prompt und `meta.skill` auf `dwg mockup import`.
+  „Alles als ZIP herunterladen“ statt Einzeldateien. Warnungen sind anklickbar und nennen die Kachel per Titel.
+  Gespeicherte Filter bleiben auch bei ausgeblendeter Chip-Zeile in der Spec (`zones.chips.on: false`,
+  `app.shell.chipRow: false`); neue Warnungen zu leeren Filtern. Raster je Seite und Kachel steht in der Spec
+  (`pages[].pixelExact`, `pages[].pixelFree`, `visuals[].pixelFree`).
+- **Bedienung (1b):** Pixelraster aus und wieder an führt pixelgleich zurück und meldet Verschiebungen. Vorlage mit
+  Modellwechsel fragt im eigenen Dialog und nennt die Folgen; die zwei GuV-Demo-Modelle heißen eindeutig. Der
+  Start-Assistent legt keine leeren Textkacheln mehr an. Kopfzeile bei 1440 px einzeilig. Schalter „Einfach | Alle
+  Optionen“ mit gekürztem Kachelfenster, Pfeiltasten im Assistenten, Tour-Auswahl, IBCS-inspired Templates als Vorgabe an.
+- **Governance (1c):** keine Google Fonts mehr im Live-Prototyp, `mockup-live/` nicht mehr auf Pages,
+  `datenschutz.html` nennt alle Speicherorte. Standalone-Datei mit eingebetteten Schriften, offline ohne Anfrage
+  nach außen. Live-Doctor meldet abgelaufenes te rot, Live-Tests mit schneller Stufe.
+- **Kreuzprüfung Release:** Konverter liest `zones.chips.on: false` ohne Fläche (`mockup_spec.chip_row()`),
+  `upgrade()` behält `viewGroup`, `pixelFree`, `pixelExact`; Schema und `spec-format.md` kennen die neuen Felder.
+- Offen: dwg liest `app.shell.chipRow` noch nicht (Handy mit Chip-Zeile aus: Kacheln dort 82 px tiefer).
+  Pixelraster als Vorgabe für Power BI bleibt offen (`PIXEL_DEFAULT` in app.js).
+
 ## Neu in v0.12.1 (30.11.2026, lokal auf `claude/mockup-raster-flex`)
 
 Das Pixelraster ist nachgiebiger. Pixelgenauigkeit bleibt das Ziel, Bedienen geht vor. Spec-Format und

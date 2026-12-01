@@ -2122,6 +2122,82 @@ def shell_tests(res: Results, tmp: Path):
                   not any(k.startswith("chrome_chip") for k in ch)
                   and not any(s_["id"] == "shell" for s_ in plan["steps"]))
 
+    mk0130_tests(res, tmp)
+
+
+# --------------------------------------------------------------------------- #
+# MockupKitchen 0.13.0: Chip-Zeile aus mit Filtern, pixelFree in der Spec, meta.skill
+# --------------------------------------------------------------------------- #
+MK0130 = ("pbi-chips-aus-frei", "app-handy-chips-aus")
+
+
+def mk0130_tests(res: Results, tmp: Path):
+    import mockup_spec as M
+
+    for n in MK0130:
+        spec = FIXTURES / ("v3-mk0130-%s.json" % n)
+        for label, env in (("jsonschema", None), ("eigener Validator", {"MOCKUP_NO_JSONSCHEMA": "1"})):
+            code, out, err = run([str(SCRIPTS / "mockup_to_pbir.py"), str(spec), "--validate"], env)
+            res.check("0.13.0 · %s gültig (%s)" % (n, label),
+                      code == 0 and "Spec in Ordnung" in out, (out + err).strip()[-200:])
+
+    pbi = M.upgrade(M.load(FIXTURES / "v3-mk0130-pbi-chips-aus-frei.json"))
+    app = M.upgrade(M.load(FIXTURES / "v3-mk0130-app-handy-chips-aus.json"))
+    res.check("0.13.0 · chip_row(): None bei on false, Filter bleiben lesbar",
+              M.chip_row(pbi) is None and M.chip_row(app) is None
+              and [v["name"] for v in M.saved_filters(pbi)] == ["Sicht A"]
+              and [v["name"] for v in M.saved_filters(app)] == ["Sicht A", "Sicht B"])
+    vis = M.load(FIXTURES / "v3-mk0121-handy-uebersicht.json")
+    res.check("0.13.0 · chip_row(): sichtbare Zeile aus 0.12.1 bleibt",
+              M.chip_row(M.upgrade(vis)) is not None)
+    res.check("0.13.0 · meta.skill je Ziel",
+              pbi["meta"].get("skill") == "mockup-to-powerbi"
+              and app["meta"].get("skill") == "dwg mockup import")
+    res.check("0.13.0 · pixelFree je Seite und Kachel, app.shell.chipRow",
+              any(p.get("pixelFree") for p in pbi["pages"])
+              and any(p.get("pixelExact") is False for p in pbi["pages"])
+              and any(v.get("pixelFree") for p in pbi["pages"] for v in p["visuals"])
+              and app["app"]["shell"].get("chipRow") is False)
+    raw = M.load(FIXTURES / "v3-mk0130-pbi-chips-aus-frei.json")
+    vg = json.loads(json.dumps(raw))
+    for p in vg["pages"]:
+        p["viewGroup"], p["viewLabel"] = vg["pages"][0]["id"], p["name"]
+    up = M.upgrade(vg)
+    res.check("upgrade() behält viewGroup/viewLabel und pixelFree/pixelExact, Hash unverändert",
+              all(p.get("viewGroup") for p in up["pages"])
+              and up["pages"][1].get("pixelFree") is True
+              and up["pages"][0].get("pixelExact") is True
+              and M.build_hash(raw) == raw["meta"]["specHash"])
+    bad = json.loads(json.dumps(raw))
+    bad["zones"]["chips"]["on"] = True
+    msgs = M.validate(M.as_document(M.upgrade(bad)))
+    res.check("0.13.0 · Schema: zones.chips.on nur false", any("on" in m for m in msgs),
+              str(msgs[:2]))
+
+    for n in MK0130:
+        spec = FIXTURES / ("v3-mk0130-%s.json" % n)
+        out = tmp / ("mk0130-" + n)
+        code, _, err = run([str(SCRIPTS / "mockup_to_pbir.py"), str(spec), "--out", str(out),
+                            "--report", REPORT, "--plan"])
+        res.check("0.13.0 · %s: Konverter läuft (Chip-Zeile ohne Fläche)" % n, code == 0,
+                  err.strip()[-200:])
+        if code:
+            continue
+        s = json.loads(spec.read_text(encoding="utf-8"))
+        acc = json.loads((out / "acceptance.json").read_text(encoding="utf-8"))
+        diffs = []
+        for p in s["pages"]:
+            ap = next(x for x in acc["pages"] if x["name"] == p["name"])
+            want = {v["name"]: v["rect"] for v in ap["visuals"]}
+            diffs += [v["id"] for v in p["visuals"] if want.get(v["id"]) != v["rect"]]
+        res.check("0.13.0 · %s: Rechtecke wie im Mockup" % n, not diffs, str(diffs[:4]))
+        ch = _chrome(out, "Ubersicht")
+        nav = (out / "navigation.md").read_text(encoding="utf-8")
+        res.check("0.13.0 · %s: Lesezeichen ja, Chip-Schaltflächen nein" % n,
+                  not any(k.startswith("chrome_chip") for k in ch)
+                  and "## Gespeicherte Filter" in nav and 'add bookmark' in nav
+                  and "chrome_chip_" not in nav, nav[-200:])
+
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Evals fuer mockup-to-powerbi")

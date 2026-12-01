@@ -108,6 +108,18 @@ Wieder abwärtskompatibel: fehlt ein Schlüssel, baut der Skill genau wie vorher
 | `design.sourceReport` | 0.6 | nur ohne Live-Helfer: Gestaltung stammt aus dem eingelesenen Bericht, kein Seitenhintergrund und kein Kachelstil für Seiten und Kacheln aus dem Bericht, siehe [`design.sourceReport`](#designsourcereport-gestaltung-aus-dem-bericht) |
 | Issue-Codes `A11Y_*` | 0.4.4 | Befunde der Barrierefreiheits-Prüfung |
 
+### Tool 0.13.0: Export nach Ziel, Chip-Zeile aus, Raster je Seite (specVersion bleibt 3)
+
+Alle neuen Felder sind optional; ältere Exporte bleiben gültig.
+
+| Feld | Bedeutung |
+|---|---|
+| `meta.skill` | `mockup-to-powerbi` (Ziel Power BI, Wireframe) oder `dwg mockup import` (Ziel Fabric App); nur Hinweis |
+| `zones.chips.on: false` | Chip-Zeile ausgeblendet, Zone ohne x/y/w/h, `views` bleiben; zählt über `zones` zum specHash |
+| `app.shell.chipRow: false` | Ziel App: gespeicherte Filter nur im Menü |
+| `pages[].pixelExact`, `pages[].pixelFree: true`, `visuals[].pixelFree: true` | nur bei aktivem Pixelraster; nicht im specHash |
+| Issues `SAVED_FILTER_EMPTY`, `SAVED_FILTER_NO_FILTER`, `SAVED_FILTER_NO_NAME` | Warnungen zu gespeicherten Filtern |
+
 ### Tool 0.11.0: Templates der Visuals (specVersion bleibt 3)
 
 Abwärtskompatibel: ohne Template fehlt der Schlüssel, der specHash bleibt gleich. Quelle der Werte ist der
@@ -132,7 +144,7 @@ Hinweise für den Bau bzw. für `dwg mockup import`.
 | Neu | Wo |
 |---|---|
 | `meta.target` | `pbi` (Vorgabe) · `app` (Fabric App, Rayfin, dwg cli) · `wire` (Wireframe ohne Zielsystem). Zählt nicht zum specHash. Bei `app` und `wire` vor einem Power-BI-Bau nachfragen, ob das gewollt ist |
-| `zones.chips` | Chip-Zeile unter dem Kopfband, nur wenn es gespeicherte Filter gibt (ab Tool 0.12.1 auch nur, wenn die Chip-Zeile eingeschaltet ist): `{x, y, w, h, views[], bookmarks[]}`. `views[]` = `{id, name, filters, parsed[{field, values[]}]}`; `filters` ist Freitext aus dem Workshop (`Region = Nord, West; Year = 2026`), `parsed` die mechanische Zerlegung. Feldnamen sind **nicht** gegen das Modell geprüft. Zählt über `zones` zum specHash |
+| `zones.chips` | Chip-Zeile unter dem Kopfband, nur wenn es gespeicherte Filter gibt: `{x, y, w, h, views[], bookmarks[]}`. Ab Tool 0.13.0 auch bei ausgeblendeter Zeile, dann `{on: false, views[], bookmarks[]}` ohne Fläche (`mockup_spec.chip_row()` liefert nur die sichtbare Zeile). `views[]` = `{id, name, filters, parsed[{field, values[]}]}`; `filters` ist Freitext aus dem Workshop (`Region = Nord, West; Year = 2026`), `parsed` die mechanische Zerlegung. Feldnamen sind **nicht** gegen das Modell geprüft. Zählt über `zones` zum specHash |
 | `zones.chips.bookmarks` | nur bei `target: pbi`: je gespeichertem Filter ein Lesezeichen (nur Daten, alle Visuals) plus Schaltfläche in der Chip-Zeile. Seit dem Skill-Stand vom 30.11.2026 baut der Konverter die Chips als `chrome_chip_<i>` und schreibt die Lesezeichen in `navigation.md` (siehe [Handy und App im Power-BI-Weg](#handy-und-app-im-power-bi-weg-tool-07-bis-0121)); Issue `BOOKMARKS_SAVED_FILTERS` bleibt der Hinweis. Vor dem Bau klären, ob Lesezeichen wirklich gewollt sind (Pflegeaufwand nach jeder Berichtsänderung) |
 | `zones.header.navPosition: "burger"`, `burgerNav`, `burgerPages` | Seitennavigation im Burger-Menü (ab Tool 0.8). `nav_position()` liest `burger`, `burger_nav_entries()` die Seiten. Für Power BI: Panel links mit Seiten-Schaltflächen und zwei Lesezeichen, Issue `BOOKMARKS_BURGER_NAV`. `zones.header.burger` bleibt wie bisher das Filter-Panel per Burger |
 | `app` | nur bei `target: app`: `shell{navigation, filterPanel, savedFilters[], crossFilter, resolution}` als Vorgabe an die App-Shell und `notBuildable[{page, id, kind}]` (Kacheln ohne ChartKitchen-Modus und ohne P&L-Visual). Zählt nicht zum specHash |
@@ -168,11 +180,11 @@ Liste maschinenlesbar.
 | Handy-Format 1080 × 1920 (`canvas.form: "phone"`, `base: 400`) | Hochformat-Seite in dieser Größe (`pbir add page -w 1080 -h 1920`), Rechtecke 1:1 aus der Spec, Schriften × 2,7 (höchstens 45 pt). Kein Mobiles Layout; das lässt sich in Desktop zusätzlich anlegen | `PHONE` |
 | Tab-Leiste (`navPosition: "tabs"`) | Fußzone als Leiste aus bis zu fünf gleich breiten `actionButton` `chrome_nav_<i>` über die ganze Breite, Name 10,5 px × k, aktive Seite in Akzentschrift ohne Aktion plus Strich `chrome_tab_mark` (56 % der Tabbreite, 2,5 px × k), andere `PageNavigation`. Symbole und Fußtext entfallen (wie im Mockup) | `TABS` |
 | Burger-Menü (`navPosition: "burger"`) | Panel `chrome_menu_bg` links (200 px × k breit, so breit wie das Filter-Overlay), Überschrift `chrome_menu_title`, Schließen `chrome_menu_close`, Seiten als `chrome_nav_<i>` untereinander. Ausgeblendet angelegt; der Burger öffnet es per Lesezeichen „Menü öffnen · Seite". Liegt der Filter auch im Burger, zeigt dasselbe Lesezeichen Menü (links) und Filter (rechts), wie im Mockup ein Burger für alles | `BURGER_NAV` |
-| Gespeicherte Filter (`zones.chips.views`, sonst `app.shell.savedFilters`) | Je Filter ein Lesezeichen mit Datenzustand ohne Seitenwechsel; mit Chip-Zeile zusätzlich `chrome_chip_<i>` mit Bookmark-Aktion. Den Filterzustand setzt man in Desktop und aktualisiert das Lesezeichen. Chip-Zeile aus (0.12.1) bei `target: pbi`: der Export trägt die Filter dann nicht mehr, es entsteht nichts | `SAVED_FILTERS` |
+| Gespeicherte Filter (`zones.chips.views`, sonst `app.shell.savedFilters`) | Je Filter ein Lesezeichen mit Datenzustand ohne Seitenwechsel; mit Chip-Zeile zusätzlich `chrome_chip_<i>` mit Bookmark-Aktion. Den Filterzustand setzt man in Desktop und aktualisiert das Lesezeichen. Chip-Zeile aus (`zones.chips.on: false`, ab 0.13.0): nur die Lesezeichen, keine Schaltflächen (0.12.1 hatte die Filter dann gar nicht exportiert) | `SAVED_FILTERS` |
 | Ansichten-Schalter (`pages[].viewGroup`, `viewLabel`, `views[]`, ab 0.8.0) | jede Ansicht eine eigene Seite, kein Schalter | `VIEW_SWITCH` |
 | Visual-Wechsel (`visuals[].switchLabel`, `switchIndex`, `alternatives[]`, ab 0.8.1) | nur die gezeigte Fassung wird gebaut | `TILE_SWITCH` |
 | `meta.target: "app"` | dieselben Seiten als Bericht; App-Shell und Kreuzfilter entfallen | `TARGET_APP` |
-| `pixelFree` auf Seite oder Kachel (0.12.1) | steht nicht in der Spec; die Kachel trägt ihre Lage wie immer in `rect` und `cell`, `--resnap` verschiebt nichts | – |
+| `pixelFree` auf Seite oder Kachel (0.12.1, in der Spec ab 0.13.0: `pages[].pixelFree`, `pages[].pixelExact`, `visuals[].pixelFree`) | Hinweis; die Kachel trägt ihre Lage wie immer in `rect` und `cell`, `--resnap` verschiebt nichts. `acceptance.json` nutzt weiter `canvas.pixel.exact` für alle Seiten | – |
 
 Das Schema prüft seitdem auch den Block `app` (`as_document()` nimmt ihn mit). Neu im Schema: `navPosition`
 `tabs`/`burger`, `zones.header.burgerNav`/`burgerPages`, `zones.footer.tabBar`, `app.shell.navigation: "tabs"`,

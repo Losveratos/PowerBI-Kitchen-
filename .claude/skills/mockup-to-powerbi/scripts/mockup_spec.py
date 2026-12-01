@@ -658,6 +658,18 @@ def burger_nav_entries(zones: dict, pages=None) -> list:
     return [str(n) for n in names if n is not None and str(n).strip()]
 
 
+def chip_row(nspec: dict):
+    """Sichtbare Chip-Zeile oder None. Ab Tool 0.13.0 steht `zones.chips` auch bei
+    ausgeblendeter Zeile in der Spec, dann mit `on: false` und ohne x/y/w/h; die
+    gespeicherten Filter (`views`) bleiben, es gibt nur keine Schaltflächen."""
+    chips = ((nspec or {}).get("zones") or {}).get("chips")
+    if not isinstance(chips, dict) or chips.get("on") is False:
+        return None
+    if not all(isinstance(chips.get(k), (int, float)) for k in ("x", "y", "w", "h")):
+        return None
+    return chips
+
+
 def saved_filters(nspec: dict) -> list:
     """Gespeicherte Filter (Chip-Zeile, ab Tool 0.7.0): `zones.chips.views`, sonst
     `app.shell.savedFilters`. Jeder Eintrag mit `name` und `filters` (Freitext)."""
@@ -1220,6 +1232,15 @@ def upgrade(raw: dict, page_name_override=None) -> dict:
             # gesetzt; zaehlt nicht im Spec-Hash (der kennt je Seite nur Name, Frage, Kacheln).
             if isinstance(p.get("pbir"), dict) and p["pbir"].get("page"):
                 page["pbir"] = p["pbir"]
+            # Pixelraster je Seite (Tool 0.13.0): nur Hinweis, nicht im Spec-Hash
+            if p.get("pixelFree") is True:
+                page["pixelFree"] = True
+            if isinstance(p.get("pixelExact"), bool):
+                page["pixelExact"] = p["pixelExact"]
+            # Ansichten einer Seite (Tool 0.8.0): der Konverter meldet daraus VIEW_SWITCH
+            for key in ("viewGroup", "viewLabel", "views"):
+                if p.get(key):
+                    page[key] = p[key]
             pages.append(page)
         links = spec.get("links") or []
     else:
