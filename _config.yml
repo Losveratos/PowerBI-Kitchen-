@@ -92,6 +92,16 @@ exclude:
   # schlechte Beispiele (u. a. Google Fonts) und sollen nicht ausgeliefert werden.
   - fabric-app-scanner/tests/
 
+  # MockupKitchen live: lokaler Helfer (Python), Tests mit Attrappen, Doku,
+  # Beispielprojekt und ein UX-Prototyp. Alles laeuft auf dem Rechner der
+  # Nutzer aus dem Repo, nichts davon wird im Web gebraucht: keine Seite der
+  # Site verlinkt oder laedt etwas unter mockup-live/ (nur Code-Kommentare und
+  # Texte nennen die Dateien). Die Weiterleitungsseite fuer ?live=1 schreibt
+  # mk_live.py zur Laufzeit ins Temp-Verzeichnis, sie liegt nicht hier.
+  # Der Prototyp prototype/live-ux.html hat frueher Google Fonts geladen und
+  # war so ueber Pages erreichbar (Befund 1.0, M11).
+  - mockup-live/
+
   # Die Jekyll-/Pages-Standardausschluesse. `exclude` ersetzt die Vorgabeliste,
   # statt sie zu ergaenzen -- deshalb stehen sie hier noch einmal.
   - CNAME
