@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>fabscan · Governance checks for Fabric Apps · Daten-WG</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/fabscan_en.html">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/fabscan.html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/fabscan_en.html">
+<link rel="alternate" hreflang="x-default" href="https://datenwgknowledgekitchen.com/fabscan.html">
+<link rel="alternate" type="text/markdown" title="Markdown" href="md/fabscan_en.md">
+<meta name="description" content="fabscan checks Fabric Apps and the queries against semantic models: does the app calculate on its own, does it read past row-level security, is the data path complete. Read-only, also without admin rights, with a traffic light per topic, actions and trend. As a CLI, Claude skill and Fabric notebook.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="fabscan · Governance checks for Fabric Apps">
+<meta property="og:description" content="Does the app calculate on its own, does it read past row-level security, is the data path complete? fabscan checks read-only and writes a report with a traffic light per topic, actions and trend.">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/fabscan_en.html">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<style>
+/* fabscan page (EN): Kitchen design, light, dark via prefers-color-scheme. Tool page, so Geist and JetBrains Mono only. */
+:root {
+  --bg: #FAFAF7; --surface: #FFFFFF; --soft: #F1F0EA; --line: #E4E2DA; --line-strong: #B5B2A6;
+  --ink: #0F1E2E; --ink-2: #364353; --muted: #5C6675;
+  --accent: #C25A2D; --accent-ink: #A94C25; --own-tint: rgba(194,90,45,.08); --flow: #1F5FBF;
+  --ok: #2E7D5B; --warn: #A87700; --bad: #B8392F; --grey: #7C828B;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0d0d; --surface: #161616; --soft: #1e1e1c; --line: rgba(255,255,255,.13); --line-strong: rgba(255,255,255,.3);
+    --ink: #ffffff; --ink-2: #c9c7bd; --muted: #9b998f;
+    --accent: #E08A52; --accent-ink: #EFA374; --own-tint: rgba(224,138,82,.12); --flow: #6FA8EE;
+    --ok: #74C29B; --warn: #E3B341; --bad: #EE7B70; --grey: #9EA3AA;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink-2); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+main {
+  max-width: 1240px; margin: 0 auto;
+  padding-block: 72px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 56px;
+}
+section, figure { scroll-margin-top: 24px; }
+.eyebrow-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lang-switch { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .16em; color: var(--muted); text-decoration: none; border: 1px solid var(--line); padding: 5px 12px; }
+.lang-switch:hover { color: var(--flow); border-color: var(--flow); }
+.intro { display: grid; gap: 16px; max-width: 78ch; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-ink); }
+h1 { font-size: clamp(34px, 5.6vw, 62px); line-height: 1.04; margin: 0; font-weight: 700; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+h1 small { display: block; font-size: .42em; font-weight: 500; letter-spacing: -.005em; color: var(--ink-2); margin-top: 10px; }
+h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0; font-weight: 700; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+h3 { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+p { margin: 0; }
+.lead { font-size: clamp(16px, 2vw, 19px); color: var(--ink-2); }
+code { font-family: var(--mono); font-size: .86em; color: var(--ink); background: var(--soft); padding: 1px 5px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--soft); border: 1px solid var(--line); padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: 1em; overflow-wrap: normal; }
+pre .c { color: var(--muted); }
+a { color: var(--flow); text-underline-offset: 3px; }
+a:focus-visible, .diagram:focus-visible, .btn:focus-visible { outline: 2px solid var(--flow); outline-offset: 3px; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+.btn:hover { border-color: var(--flow); color: var(--flow); }
+.btn.primary { background: #BD572B; border-color: #BD572B; color: #fff; }
+.btn.primary:hover { background: #A94C25; border-color: #A94C25; color: #fff; }
+.btn small { font-family: var(--mono); font-size: 11px; font-weight: 500; opacity: .85; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.facts span::before { content: "· "; color: var(--accent); }
+.facts span:first-child::before { content: ""; }
+
+/* Schaubild */
+figure { margin: 0; display: grid; gap: 14px; }
+.diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); padding: 18px 12px; }
+.diagram svg { display: block; width: 100%; min-width: 980px; height: auto; color: var(--muted); }
+figcaption { color: var(--muted); font-size: 14.5px; max-width: 86ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--muted); font-family: var(--mono); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 16px; height: 12px; border: 1.5px solid; display: inline-block; }
+.sw.own { background: var(--own-tint); border-color: var(--accent); }
+.sw.ext { background: var(--surface); border-color: var(--muted); }
+.sw.next { background: transparent; border: 1.5px dashed var(--muted); }
+.sw.fb { width: 22px; height: 0; border: 0; border-top: 2px dashed var(--accent); }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); } .dot.grey { background: var(--grey); }
+
+svg .n-own { fill: var(--own-tint); stroke: var(--accent); stroke-width: 1.4; }
+svg .n-hub { fill: var(--own-tint); stroke: var(--accent); stroke-width: 2.4; }
+svg .n-ext { fill: var(--surface); stroke: var(--muted); stroke-width: 1.1; }
+svg .n-next { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+svg .t-name { fill: var(--ink); font: 600 14px var(--sans); }
+svg .t-theme { fill: var(--ink); font: 600 13px var(--sans); }
+svg .t-big { fill: var(--accent-ink); font: 700 21px var(--sans); }
+svg .t-sub { fill: var(--ink-2); font: 400 12px var(--sans); }
+svg .t-cmd { fill: var(--ink); font: 400 11.5px var(--mono); }
+svg .t-rule { fill: var(--accent-ink); font: 600 11.5px var(--mono); }
+svg .t-sec { fill: var(--muted); font: 500 10.5px var(--mono); letter-spacing: .12em; }
+svg .t-phase { fill: var(--flow); font: 500 11px var(--mono); letter-spacing: .1em; }
+svg .t-next { fill: var(--accent-ink); font: 600 11px var(--mono); }
+svg .lbl { fill: var(--muted); font: 400 11px var(--mono); }
+svg .lbl-acc { fill: var(--accent-ink); font: 500 11.5px var(--mono); }
+svg .edge { fill: none; stroke: currentColor; stroke-width: 1.4; }
+svg .edge-fb { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 6 5; }
+svg .edge-next { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 2 4; }
+svg .sep { stroke: var(--line); stroke-width: 1; }
+svg .mk { fill: currentColor; }
+svg .mk-acc { fill: var(--accent); }
+svg .ring { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+svg .d-ok { fill: var(--ok); } svg .d-warn { fill: var(--warn); } svg .d-bad { fill: var(--bad); } svg .d-grey { fill: var(--grey); }
+svg a { cursor: pointer; }
+svg a:hover rect, svg a:focus-visible rect { stroke: var(--flow); stroke-width: 2.2; }
+svg a:hover .t-name, svg a:focus-visible .t-name { text-decoration: underline; text-decoration-color: var(--flow); }
+svg a:focus { outline: none; }
+
+/* Abschnitte */
+.sec { display: grid; gap: 18px; }
+.sec-head { display: grid; gap: 6px; max-width: 80ch; }
+.sec-head .num { font-family: var(--mono); color: var(--flow); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.sec-head p { color: var(--ink-2); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.tile { border-top: 2px solid var(--accent); padding-top: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.tile p { font-size: 15px; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 18px 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.own { border-left: 3px solid var(--accent); }
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.chip { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; padding: 2px 8px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.card.own .chip { color: var(--accent-ink); border-color: var(--accent); background: var(--own-tint); }
+.card ul, .card ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+.card p { font-size: 15px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--soft); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+td code { white-space: nowrap; }
+.themes { display: grid; gap: 10px; }
+.theme { display: grid; grid-template-columns: 170px 1fr; gap: 6px 18px; background: var(--surface); border: 1px solid var(--line); padding: 14px 18px; }
+.theme b { color: var(--ink); font-weight: 600; }
+.theme em { font-style: normal; color: var(--ink); }
+.states { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; }
+.states span { display: inline-flex; align-items: center; gap: 8px; }
+.not { display: grid; gap: 12px; counter-reset: n; }
+.not li { list-style: none; display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+.not li::before { counter-increment: n; content: counter(n); font-family: var(--mono); color: var(--accent-ink); border: 1px solid var(--accent); width: 28px; height: 28px; display: grid; place-items: center; font-size: 13px; }
+.not { padding: 0; margin: 0; }
+.quote { border-left: 3px solid var(--flow); padding: 6px 0 6px 16px; color: var(--ink); font-size: 16.5px; max-width: 80ch; }
+.dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.dl .card { gap: 14px; }
+.meta { font-size: 14px; color: var(--muted); }
+.card pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.soon { border: 1.5px dashed var(--line-strong); background: transparent; }
+.soon .chip { color: var(--accent-ink); border-color: var(--accent); }
+.note { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 560px) {
+  .theme { grid-template-columns: 1fr; }
+  td:first-child { white-space: normal; }
+}
+</style>
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","url":"https://datenwgknowledgekitchen.com/fabscan_en.html","name":"fabscan","inLanguage":"en","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"fabscan checks Fabric Apps and the queries against semantic models: does the app calculate on its own, does it read past row-level security, is the data path complete. Read-only, also without admin rights, with a traffic light per topic, actions and trend. As a CLI, Claude skill and Fabric notebook.","image":"https://datenwgknowledgekitchen.com/assets/start/covers/p-fabscan.webp","alternateName":"fabscan · Governance checks for Fabric Apps","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux (Python 3.10+), Microsoft Fabric","softwareVersion":"0.7.0","downloadUrl":["https://datenwgknowledgekitchen.com/downloads/fabscan-skill.zip","https://datenwgknowledgekitchen.com/downloads/fabscan_tenant.ipynb"],"codeRepository":"https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"author":{"@id":"https://datenwgknowledgekitchen.com/#org"}}</script><!--seo-ld:end-->
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="mini"></script>
+<main>
+  <header class="intro">
+    <div class="eyebrow-row"><div class="eyebrow">Tool · Version 0.7.0 · As of 1 Dec 2026</div><a class="lang-switch" href="fabscan.html" hreflang="de" lang="de">DE</a></div>
+    <h1>fabscan<small>Governance checks for Fabric Apps</small></h1>
+    <p class="lead">Does the Fabric App use the measures of the semantic model or its own logic? Does everyone see only what they are allowed to see? Does everything come from the model? fabscan reads app code, models and the queries that were actually executed, and writes the result as a plain-language report: a traffic light per topic, actions with owners, and the trend since the last run.</p>
+    <div class="cta">
+      <a class="btn primary" href="#download">Download and start</a>
+      <a class="btn" href="#ways">Three ways to use it</a>
+      <a class="btn" href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner">Source on GitHub</a>
+    </div>
+    <div class="facts"><span>read-only</span><span>Python 3.10+, no dependencies</span><span>works without admin rights</span><span>CLI, Claude skill, Fabric notebook</span><span>MIT licence</span></div>
+  </header>
+
+  <figure id="diagram">
+    <div class="diagram" tabindex="0" role="region" aria-label="Diagram, scrolls sideways on narrow screens">
+      <svg viewBox="0 0 1220 612" role="group" aria-labelledby="dg-title dg-desc">
+        <title id="dg-title">How fabscan works</title>
+        <desc id="dg-desc">Four inputs: the app repository with code, queries, rayfin.yml and the model as TMDL; workspaces and models through the Fabric API; the executed DAX queries from Workspace Monitoring; the Fabric notebook that runs the same process in the tenant. fabscan checks them read-only with five rule groups: does the app calculate on its own, is the data path complete, identity, row-level security and third-party servers, altered filters or measures, recalculated values. Exceptions with a reason, fabscan.json per app, the previous run for the trend and pseudonyms for people are taken into account. The output is a report with a traffic light per topic, in tenant mode preceded by coverage (one number, row security, data path, data egress, attribution; states clean, review, critical, not checkable), a list of actions with trend, and data as JSON, CSV and a Delta table. Decision makers, the governance team and the app team act on it; the app team fixes and checks again. Dashed and marked as coming with 0.8: the origin of the app models from dataflows, shortcuts and lakehouse, as a second question in the data path topic.</desc>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="mk"/>
+          </marker>
+          <marker id="aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="mk-acc"/>
+          </marker>
+        </defs>
+
+        <text x="135" y="34" text-anchor="middle" class="t-phase">1 INPUTS</text>
+        <text x="470" y="34" text-anchor="middle" class="t-phase">2 CHECK</text>
+        <text x="820" y="34" text-anchor="middle" class="t-phase">3 RESULT</text>
+        <text x="1115" y="34" text-anchor="middle" class="t-phase">4 ACT</text>
+
+        <a href="#ways" aria-label="App repository, command line">
+        <rect x="20" y="56" width="230" height="84" class="n-ext"/>
+        <text x="36" y="82" class="t-name">App repository</text>
+        <text x="36" y="102" class="t-sub">code, queries, model as TMDL</text>
+        <text x="36" y="124" class="t-cmd">fabscan [folder]</text>
+        </a>
+
+        <a href="#permissions" aria-label="Workspaces and models through the Fabric API, permissions">
+        <rect x="20" y="156" width="230" height="84" class="n-ext"/>
+        <text x="36" y="182" class="t-name">Workspaces and models</text>
+        <text x="36" y="202" class="t-sub">Scanner API or getDefinition</text>
+        <text x="36" y="224" class="t-cmd">fabscan fetch</text>
+        </a>
+
+        <a href="#permissions" aria-label="Workspace Monitoring, permissions">
+        <rect x="20" y="256" width="230" height="84" class="n-ext"/>
+        <text x="36" y="282" class="t-name">Workspace Monitoring</text>
+        <text x="36" y="302" class="t-sub">executed DAX queries via KQL</text>
+        <text x="36" y="324" class="t-cmd">SemanticModelLogs</text>
+        </a>
+
+        <a href="#download" aria-label="Fabric notebook in the tenant, download">
+        <rect x="20" y="356" width="230" height="84" class="n-ext"/>
+        <text x="36" y="382" class="t-name">Fabric notebook in the tenant</text>
+        <text x="36" y="402" class="t-sub">same process, nothing to install</text>
+        <text x="36" y="424" class="t-cmd">fabscan_tenant.ipynb</text>
+        </a>
+
+        <a href="#next" aria-label="Origin of the app models, coming with version 0.8">
+        <rect x="20" y="470" width="230" height="84" class="n-next"/>
+        <text x="36" y="496" class="t-name">Origin of the app models</text>
+        <text x="36" y="516" class="t-sub">dataflows, shortcuts, lakehouse</text>
+        <text x="36" y="538" class="t-next">coming with 0.8</text>
+        </a>
+
+        <a href="#rules" aria-label="fabscan checks, rules">
+        <rect x="330" y="56" width="280" height="384" class="n-hub"/>
+        <text x="350" y="90" class="t-big">fabscan 0.7.0</text>
+        <text x="350" y="112" class="t-sub">read-only · Python 3.10+</text>
+        <line x1="350" y1="128" x2="590" y2="128" class="sep"/>
+        <text x="350" y="150" class="t-sec">RULES</text>
+        <text x="350" y="176" class="t-rule">CALC</text><text x="400" y="176" class="t-sub">does the app calculate itself?</text>
+        <text x="350" y="200" class="t-rule">LIN</text><text x="400" y="200" class="t-sub">is the data path complete?</text>
+        <text x="350" y="224" class="t-rule">SEC</text><text x="400" y="224" class="t-sub">identity, RLS, external hosts</text>
+        <text x="350" y="248" class="t-rule">QRY</text><text x="400" y="248" class="t-sub">filters, measures altered?</text>
+        <text x="350" y="272" class="t-rule">DEV</text><text x="400" y="272" class="t-sub">values recalculated?</text>
+        <line x1="350" y1="292" x2="590" y2="292" class="sep"/>
+        <text x="350" y="314" class="t-sec">TAKES INTO ACCOUNT</text>
+        <text x="350" y="338" class="t-sub">exceptions with a reason</text>
+        <text x="350" y="362" class="t-sub">fabscan.json per app</text>
+        <text x="350" y="386" class="t-sub">previous run for the trend</text>
+        <text x="350" y="410" class="t-sub">pseudonyms instead of user IDs</text>
+        </a>
+
+        <a href="#traffic-light" aria-label="Report with a traffic light per topic">
+        <rect x="680" y="56" width="280" height="286" class="n-own"/>
+        <text x="698" y="82" class="t-name">Plain-language report</text>
+        <text x="698" y="102" class="t-cmd">bericht.html · coverage in tenant</text>
+        <text x="698" y="130" class="t-sec">TRAFFIC LIGHT PER TOPIC</text>
+        <circle cx="704" cy="150" r="5" class="ring"/><text x="714" y="154" class="t-theme">One number</text><text x="824" y="154" class="t-sub">own calculations?</text>
+        <circle cx="704" cy="174" r="5" class="ring"/><text x="714" y="178" class="t-theme">Row security</text><text x="824" y="178" class="t-sub">reading past RLS?</text>
+        <circle cx="704" cy="198" r="5" class="ring"/><text x="714" y="202" class="t-theme">Data path</text><text x="824" y="202" class="t-sub">all from the model?</text>
+        <circle cx="704" cy="222" r="5" class="ring"/><text x="714" y="226" class="t-theme">Data egress</text><text x="824" y="226" class="t-sub">data leaving?</text>
+        <circle cx="704" cy="246" r="5" class="ring"/><text x="714" y="250" class="t-theme">Attribution</text><text x="824" y="250" class="t-sub">who is the client?</text>
+        <line x1="698" y1="268" x2="942" y2="268" class="sep"/>
+        <circle cx="704" cy="290" r="5" class="d-ok"/><text x="716" y="294" class="lbl">clean</text>
+        <circle cx="842" cy="290" r="5" class="d-warn"/><text x="854" y="294" class="lbl">review</text>
+        <circle cx="704" cy="316" r="5" class="d-bad"/><text x="716" y="320" class="lbl">critical</text>
+        <circle cx="842" cy="316" r="5" class="d-grey"/><text x="854" y="320" class="lbl">not checkable</text>
+        </a>
+
+        <a href="#outputs" aria-label="Actions and trend">
+        <rect x="680" y="358" width="280" height="82" class="n-own"/>
+        <text x="698" y="384" class="t-name">Actions and trend</text>
+        <text x="698" y="404" class="t-sub">what, who, effort, status</text>
+        <text x="698" y="426" class="t-cmd">new · fixed · accepted</text>
+        </a>
+
+        <a href="#outputs" aria-label="Data for your own reports">
+        <rect x="680" y="470" width="280" height="84" class="n-ext"/>
+        <text x="698" y="496" class="t-name">Data for your own reports</text>
+        <text x="698" y="516" class="t-cmd">befunde.json · .csv · verlauf.json</text>
+        <text x="698" y="538" class="t-sub">as a Delta table from the notebook</text>
+        </a>
+
+        <a href="#audience" aria-label="Decision makers">
+        <rect x="1030" y="56" width="170" height="100" class="n-ext"/>
+        <text x="1046" y="84" class="t-name">Decision makers</text>
+        <text x="1046" y="106" class="t-sub">traffic light, top 3 actions</text>
+        <text x="1046" y="126" class="t-sub">trend since last run</text>
+        </a>
+
+        <a href="#audience" aria-label="Governance team">
+        <rect x="1030" y="172" width="170" height="100" class="n-ext"/>
+        <text x="1046" y="200" class="t-name">Governance team</text>
+        <text x="1046" y="222" class="t-sub">coverage, exceptions</text>
+        <text x="1046" y="242" class="t-sub">actions per model</text>
+        </a>
+
+        <a href="#audience" aria-label="App team">
+        <rect x="1030" y="288" width="170" height="152" class="n-ext"/>
+        <text x="1046" y="316" class="t-name">App team</text>
+        <text x="1046" y="338" class="t-sub">occurrences, finding ID</text>
+        <text x="1046" y="358" class="t-sub">skill fixes the code</text>
+        <text x="1046" y="378" class="t-sub">and checks again</text>
+        <text x="1046" y="410" class="t-cmd">--fail-on fail</text>
+        <text x="1046" y="428" class="t-sub">in CI</text>
+        </a>
+
+        <path d="M250,98 H326" class="edge" marker-end="url(#ah)"/>
+        <path d="M250,198 H326" class="edge" marker-end="url(#ah)"/>
+        <path d="M250,298 H326" class="edge" marker-end="url(#ah)"/>
+        <path d="M250,398 H326" class="edge" marker-end="url(#ah)"/>
+
+        <path d="M250,512 H470 V444" class="edge-next" marker-end="url(#ah)"/>
+        <text x="266" y="532" class="lbl-acc">second data path question:</text>
+        <text x="266" y="548" class="lbl-acc">where does the model come from?</text>
+
+        <path d="M610,200 H676" class="edge" marker-end="url(#ah)"/>
+        <text x="643" y="192" text-anchor="middle" class="lbl">findings</text>
+        <path d="M610,399 H676" class="edge" marker-end="url(#ah)"/>
+        <path d="M610,424 H640 V512 H676" class="edge" marker-end="url(#ah)"/>
+
+        <path d="M960,106 H1026" class="edge" marker-end="url(#ah)"/>
+        <path d="M960,222 H1026" class="edge" marker-end="url(#ah)"/>
+        <path d="M960,399 H1026" class="edge" marker-end="url(#ah)"/>
+
+        <path d="M1115,440 V590 H8 V98 H16" class="edge-fb" marker-end="url(#aha)"/>
+        <text x="690" y="582" text-anchor="middle" class="lbl-acc">fix, check again, the trend shows progress</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i class="sw own" aria-hidden="true"></i>fabscan and its report</span>
+      <span><i class="sw ext" aria-hidden="true"></i>source or output</span>
+      <span><i class="sw next" aria-hidden="true"></i>coming with 0.8</span>
+      <span><i class="sw fb" aria-hidden="true"></i>back to the app</span>
+      <span><i class="dot ok" aria-hidden="true"></i>clean</span><span><i class="dot warn" aria-hidden="true"></i>review</span><span><i class="dot bad" aria-hidden="true"></i>critical</span><span><i class="dot grey" aria-hidden="true"></i>not checkable</span>
+    </div>
+    <figcaption>fabscan takes what it gets: an app repository with the model as TMDL, the workspace through the Fabric API, or both together with the queries from Workspace Monitoring. Code and reality go through the same rule set. Instead of an overall score, the report answers five questions per app or client, and in tenant mode it says up front what the run saw and what it did not. Each box leads to the matching part of the documentation.</figcaption>
+  </figure>
+
+  <section class="sec" id="purpose" aria-labelledby="purpose-h">
+    <div class="sec-head"><span class="num">Why</span><h2 id="purpose-h">When apps calculate outside the reports</h2>
+      <p>Fabric Apps, notebooks, scripts and agents query semantic models with DAX without going through a Power BI report. What they do there is invisible to a report review and to a best-practice check on the model. AI builds such apps in hours. Someone has to check what they load, how they calculate and what they access.</p></div>
+    <div class="grid">
+      <div class="tile"><h3>One number stays one number</h3><p>Does the app override a measure, recalculate a figure in the browser, remove filters? Then it shows different values than the report.</p></div>
+      <div class="tile"><h3>Code and reality</h3><p>In the repository fabscan checks what the app is meant to do. In the tenant it checks which queries actually arrived. Both with the same rules.</p></div>
+      <div class="tile"><h3>Without admin rights</h3><p>If you are only a member of your own workspaces, fabscan checks those. With Fabric admin rights it covers the whole tenant. In both cases it only reads.</p></div>
+      <div class="tile"><h3>Honest about gaps</h3><p>Green only means “checked and clean”. Whatever could not be checked is grey. In tenant mode coverage comes before the findings.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="audience" aria-labelledby="audience-h">
+    <div class="sec-head"><span class="num">Who it is for</span><h2 id="audience-h">Three readers, one report</h2>
+      <p>The report has two views built from the same data: on top for decision makers, below for the technical side. Common ground: finding, reason, action, owner. The report itself is written in German.</p></div>
+    <div class="grid">
+      <article class="card own">
+        <div class="card-top"><h3>Governance team</h3><span class="chip">tenant · monitoring</span></div>
+        <ul>
+          <li>Which clients query which models outside the reports, and how?</li>
+          <li>Coverage: workspaces with and without monitoring, readable models, unchecked queries</li>
+          <li>Exceptions with a reason, an owner and an expiry date</li>
+          <li>Actions per model, with workspace and model owners</li>
+        </ul>
+      </article>
+      <article class="card own">
+        <div class="card-top"><h3>App developers</h3><span class="chip">repository · CI</span></div>
+        <ul>
+          <li>For each app: a profile, a data-path diagram and “the essentials”</li>
+          <li>Occurrences with file, rule and a stable finding ID</li>
+          <li>On request the skill fixes the code, for example switching queries to measures or serving fonts locally, and checks again afterwards</li>
+          <li><code>--fail-on fail</code> stops the pipeline on critical findings</li>
+        </ul>
+      </article>
+      <article class="card own">
+        <div class="card-top"><h3>Decision makers</h3><span class="chip">first page</span></div>
+        <ul>
+          <li>Is there still one number? Can someone see what they should not see?</li>
+          <li>A traffic light per topic instead of an overall score</li>
+          <li>The three most important actions: what, who, rough effort</li>
+          <li>Trend: new, fixed, unchanged, deliberately accepted</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="ways" aria-labelledby="ways-h">
+    <div class="sec-head"><span class="num">Three ways</span><h2 id="ways-h">In chat, on the command line or in the tenant</h2>
+      <p>The same fabscan runs everywhere. The skill and the notebook bring it along, so there is nothing to install.</p></div>
+    <div class="grid">
+      <article class="card own">
+        <div class="card-top"><h3>1 · In Claude</h3><span class="chip">easiest</span></div>
+        <ol>
+          <li>Upload <a href="downloads/fabscan-skill.zip" download>fabscan-skill.zip</a> in claude.ai under <em>Settings → Skills</em>, code execution must be on.</li>
+          <li>Drop the app repository into the chat as a ZIP.</li>
+          <li>Ask: <em>“Check my Fabric Apps”</em>.</li>
+        </ol>
+        <p>In Claude Code: after the <code>pip install</code> from way 2, run <code>fabscan skill</code> once or copy the folder <code>.claude/skills/fabscan/</code> into your repository, then <code>/fabscan</code>. Other agents get <code>SKILL.md</code> as instructions.</p>
+      </article>
+      <article class="card own">
+        <div class="card-top"><h3>2 · Command line</h3><span class="chip">repository and CI</span></div>
+<pre><code>pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory=fabric-app-scanner"
+cd my-app-repo
+fabscan</code></pre>
+        <p>Checks all apps (folders with <code>rayfin/rayfin.yml</code>) against the semantic models as TMDL in the same repository. Report goes to <code>fabscan-bericht/</code>.</p>
+      </article>
+      <article class="card own">
+        <div class="card-top"><h3>3 · In the tenant</h3><span class="chip">fetch or notebook</span></div>
+<pre><code>az login
+fabscan fetch -w "My workspace" --days 14</code></pre>
+        <p>Reads models through the Fabric API and the executed queries from Workspace Monitoring. Without admin rights <code>fetch</code> switches to workspace mode by itself. No local access? Use the <a href="#download">notebook</a> in Fabric.</p>
+      </article>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>fabscan [folder] -o output</code></td><td>check apps, report to <code>output/</code> (default <code>fabscan-bericht/</code>)</td></tr>
+          <tr><td><code>fabscan --app NAME</code></td><td>one app only</td></tr>
+          <tr><td><code>fabscan --models ../models</code></td><td>models from another folder or directly <code>X.SemanticModel</code></td></tr>
+          <tr><td><code>fabscan --fail-on fail</code></td><td>exit code 1 on critical findings, for CI</td></tr>
+          <tr><td><code>fabscan --vorlauf old/befunde.json</code></td><td>trend against an earlier run (default: <code>befunde.json</code> in the output folder)</td></tr>
+          <tr><td><code>fabscan --kein-vorlauf</code></td><td>no trend and no <code>verlauf.json</code></td></tr>
+          <tr><td><code>fabscan --klarnamen</code></td><td>user IDs in clear text instead of pseudonyms</td></tr>
+          <tr><td><code>fabscan --ausnahmen FILE</code></td><td>exceptions with a reason (default: <code>fabscan-ausnahmen.json</code> in the repository or current folder)</td></tr>
+          <tr><td><code>fabscan --config FILE</code></td><td><code>fabscan.json</code> (default in the checked folder, plus one per app in the app folder)</td></tr>
+          <tr><td><code>fabscan fetch -w WORKSPACE</code></td><td>check a workspace directly, without <code>-w</code> all active ones</td></tr>
+          <tr><td><code>fabscan fetch --ohne-admin</code></td><td>go straight to workspace mode, own workspaces only</td></tr>
+          <tr><td><code>fabscan fetch --monitoring URI=DATABASE</code></td><td>name the monitoring database instead of letting fabscan search for it</td></tr>
+          <tr><td><code>fabscan fetch --include-reports</code></td><td>also check queries from Power BI reports (default: excluded)</td></tr>
+          <tr><td><code>fabscan --scan-result scan.json --query-log logs.csv</code></td><td>with exported files, no connection at all</td></tr>
+          <tr><td><code>fabscan notebook</code></td><td>write the Fabric notebook for the tenant scan</td></tr>
+          <tr><td><code>fabscan skill</code></td><td>install the skill to <code>~/.claude/skills/fabscan</code>, with <code>--zip file.zip</code> for claude.ai</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="permissions" aria-labelledby="permissions-h">
+    <div class="sec-head"><span class="num">Permissions</span><h2 id="permissions-h">What you need and what fabscan then sees</h2>
+      <p>fabscan only reads. Sign in with <code>az login</code> or a service principal (<code>AZURE_TENANT_ID</code>, <code>AZURE_CLIENT_ID</code>, <code>AZURE_CLIENT_SECRET</code>); in the notebook it uses the account that runs it.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mode</th><th>Requirement</th><th>What fabscan sees</th></tr></thead>
+        <tbody>
+          <tr><td>Repository</td><td>Read access to the app repository, Python 3.10 or later. No connection to Fabric.</td><td>App code, queries, <code>rayfin.yml</code> and the models as TMDL in the repository or via <code>--models</code> and <code>fabscan.json</code>.</td></tr>
+          <tr><td>Without admin</td><td>Member of the workspace. At least the Contributor role for <code>getDefinition</code>. With read access only you need Build permission; fabscan then reads tables, columns and measures via <code>INFO.VIEW</code>. For the queries, Workspace Monitoring and read access to its KQL database; without monitoring the report shows the model overview only.</td><td>Your own workspaces only, no tenant settings required. With read-only access, DAX expressions and roles are missing: row security shows “?”. The report is marked as a partial scan.</td></tr>
+          <tr><td>With admin</td><td>Fabric administrator or a service principal allowed to use admin APIs. Tenant settings <em>Enhance admin APIs responses with detailed metadata</em> and <em>… with DAX and mashup expressions</em>. Workspace Monitoring in every workspace with models, ideally routed to one central eventhouse.</td><td>All active workspaces, models with measures and roles through the Scanner API, queries from monitoring, coverage across the tenant.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="quote">Fabric admin rights do not grant data access. To read the query logs the checking account needs at least the Contributor role in the central monitoring workspace, otherwise the databases stay unreadable. An unreadable database does not stop the run, it is listed in the coverage.</p>
+  </section>
+
+  <section class="sec" id="traffic-light" aria-labelledby="traffic-light-h">
+    <div class="sec-head"><span class="num">Traffic light per topic</span><h2 id="traffic-light-h">Five questions instead of one score</h2>
+      <p>Per app or client each topic gets one of four states. A finding takes precedence over “not checkable”. Notes and deliberately accepted findings do not affect the colours. The German label used in the report is shown in brackets.</p></div>
+    <div class="themes">
+      <div class="theme"><b>One number <span lang="de">(Eine Zahl)</span></b><p><em>Does the app calculate on its own or change figures?</em> Critical when it overrides a measure or recalculates a model figure differently.</p></div>
+      <div class="theme"><b>Row security <span lang="de">(Zeilensicherheit)</span></b><p><em>Does everyone see only what they are allowed to see?</em> Critical with an app identity on the model or a service principal on a model with RLS, because RLS does not filter service principals.</p></div>
+      <div class="theme"><b>Data path <span lang="de">(Datenweg)</span></b><p><em>Does everything come from the model?</em> Critical when fields or tables are missing or the app reads past the model with its own identity.</p></div>
+      <div class="theme"><b>Data egress <span lang="de">(Abfluss)</span></b><p><em>Does data go out without sign-in, to third-party servers or into the browser?</em> Critical with secrets in the code or an anonymous data role.</p></div>
+      <div class="theme"><b>Attribution <span lang="de">(Zuordnung)</span></b><p><em>How sure is it who the client is?</em> Never critical, but in the tenant always at least yellow, because the client reports its own name.</p></div>
+    </div>
+    <div class="states" aria-label="States">
+      <span><i class="dot ok" aria-hidden="true"></i>✓ checked and clean</span>
+      <span><i class="dot warn" aria-hidden="true"></i>⚠ review</span>
+      <span><i class="dot bad" aria-hidden="true"></i>✗ critical</span>
+      <span><i class="dot grey" aria-hidden="true"></i>? not checkable, for example model not found or MDX only</span>
+    </div>
+  </section>
+
+  <section class="sec" id="rules" aria-labelledby="rules-h">
+    <div class="sec-head"><span class="num">Rules</span><h2 id="rules-h">What fabscan checks in detail</h2>
+      <p>Every rule has an ID. The full list with severities is in the <a href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner#prüfregeln">README</a> (German).</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Group</th><th>Question</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>CALC · calculation</td><td>Does the app calculate instead of querying measures?</td><td>raw rows instead of measures, own figures via <code>DEFINE</code>, maths in TypeScript</td></tr>
+          <tr><td>LIN · data path</td><td>Is the path app, query, model complete?</td><td>field or table missing in the model, model not in the repository, lakehouse bypassing the model</td></tr>
+          <tr><td>SEC · security</td><td>Who accesses data, and where does it go?</td><td>app identity instead of user, anonymous data role, secrets, hidden fields, third-party servers and fonts, browser storage</td></tr>
+          <tr><td>QRY · altered query</td><td>Are filters or measures tampered with?</td><td>measure overridden, <code>ALL</code> and <code>REMOVEFILTERS</code>, hard-coded filter values, text replacement</td></tr>
+          <tr><td>DEV · deviation</td><td>Does the app deviate from the model?</td><td>rounding or cleaning in the query, model figure recalculated in code</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Fixed filters that the app shows to its users are declared in <code>fabscan.json</code> under <code>visibleFilters</code>. They then become notes and do not count for the traffic light.</p>
+<pre><code>{
+  "models": ["../../Finance.SemanticModel"],
+  "visibleFilters": [{"column": "'Calendar'[Year]", "values": [2026]}]
+}</code></pre>
+    <p>Findings that were reviewed and are intended go into <code>fabscan-ausnahmen.json</code> with a reason, by finding ID or by rule with wildcards. An exception without a reason does not apply, and after the date in <code>bis</code> the finding counts again.</p>
+<pre><code>{"ausnahmen": [
+  {"id": "3f2a9c1b7d4e", "begruendung": "Demo data, everyone may see everything",
+   "verantwortlich": "Team Finance", "bis": "2027-03-31"}
+]}</code></pre>
+  </section>
+
+  <section class="sec" id="outputs" aria-labelledby="outputs-h">
+    <div class="sec-head"><span class="num">Output</span><h2 id="outputs-h">One folder per run</h2>
+      <p>Always write to the same folder, and fabscan compares with the previous run on its own.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>File</th><th>For whom and what for</th></tr></thead>
+        <tbody>
+          <tr><td><code>bericht.html</code></td><td>People. On top coverage (tenant mode), trend, traffic light per topic and the three most important actions; below the overview, the action list, the history and the occurrences per app. One file without external resources.</td></tr>
+          <tr><td><code>zusammenfassung.md</code></td><td>chat, pull request, ticket</td></tr>
+          <tr><td><code>befunde.json</code>, <code>befunde.csv</code></td><td>Further processing in Power BI or a Fabric App. One row per finding with a stable <code>finding_id</code>, status open, accepted or expired, first seen and topic (data contract version 3)</td></tr>
+          <tr><td><code>verlauf.json</code></td><td>The last 52 runs: red, yellow and grey apps per topic, plus coverage</td></tr>
+          <tr><td><code>fabscan_findings</code></td><td>Delta table from the notebook with the same columns, for a report across all runs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid">
+      <div class="tile"><h3>Action list</h3><p>Groups critical and review findings per rule across all apps into one row: what is wrong, next step, who acts, rough effort, affected apps, status.</p></div>
+      <div class="tile"><h3>Trend</h3><p>“3 new, 5 fixed, 12 unchanged, 2 deliberately accepted”, plus new and vanished apps or clients. Fixed only counts if the app was checked again.</p></div>
+      <div class="tile"><h3>Pseudonyms</h3><p>Where user IDs appear, they show as “Kennung-” plus eight characters, stable across runs. Today findings only name technical identities, which stay readable. Clear text only with <code>--klarnamen</code>.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="not" aria-labelledby="not-h">
+    <div class="sec-head"><span class="num">Deliberately not</span><h2 id="not-h">What fabscan does not do</h2>
+      <p>fabscan checks governance in cooperative environments. It leaves three things to other tools on purpose.</p></div>
+    <ol class="not">
+      <li><div><h3>No tenant inventory, no activity log archive</h3><p>Permissions across everything, sharing, labels, gateways, unused content and capacity are covered by FUAM and the Govern report, with admin rights that fabscan deliberately does not require.</p></div></li>
+      <li><div><h3>No best-practice check of models, no overall score</h3><p>Model quality is the job of Tabular Editor and Semantic Link Labs. A single number or a maturity level would claim a completeness that fabscan does not have.</p></div></li>
+      <li><div><h3>No attack detection</h3><p>No anomaly alerts, no search for prompt injection, no verdict on whether a client pretends to be a report. The log fields come from the client itself; for real time there are Defender and Purview.</p></div></li>
+    </ol>
+    <p class="quote">FUAM shows what exists and what happens. fabscan shows whether calculations outside the reports differ or whether data is read past row-level security.</p>
+  </section>
+
+  <section class="sec" id="limits" aria-labelledby="limits-h">
+    <div class="sec-head"><span class="num">Limits and coverage</span><h2 id="limits-h">Findings are pointers, not verdicts</h2></div>
+    <div class="grid">
+      <article class="card">
+        <h3>Limits</h3>
+        <ul>
+          <li>fabscan recognises patterns and does not fully understand DAX and TypeScript.</li>
+          <li>Queries that are built at run time are only partly visible.</li>
+          <li>Which application is behind a log entry depends on what the client reports.</li>
+          <li>Excel and other MDX clients are counted, not checked.</li>
+          <li>Fabric Apps are in preview, rules about them age quickly. The reader path uses <code>INFO.VIEW</code> through <code>executeQueries</code> against the wording of the REST reference and may change.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Coverage in the report</h3>
+        <ul>
+          <li>Workspaces checked, with and without Workspace Monitoring</li>
+          <li>Models readable, name only or unreadable</li>
+          <li>Queries, distinct texts and clients in the period</li>
+          <li>Not checked: MDX, truncated queries (more than 400 distinct per client), excluded report queries</li>
+          <li>Workspace Monitoring has to be switched on per workspace, exists only on Fabric or Premium capacity and uses capacity.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="next" aria-labelledby="next-h">
+    <div class="sec-head"><span class="num">Next</span><h2 id="next-h">What is coming</h2></div>
+    <div class="grid">
+      <article class="card soon">
+        <div class="card-top"><h3>0.8 · Origin of the app models</h3><span class="chip">in progress</span></div>
+        <p>The data path topic gets a second question: not only “does everything come from the model”, but also “where does the model come from”. fabscan follows the partitions of the app models through lakehouse, dataflows and shortcuts back to the source. Local files, personal storage or data embedded in the model become visible that way. Not released yet, the downloads on this page are 0.7.0.</p>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>After that, with real logs</h3><span class="chip">roadmap</span></div>
+        <ul>
+          <li>Classify clients by their traces in the log, with a confidence level</li>
+          <li>Extend the queries with user, identity, status and result rows</li>
+          <li>Effectiveness of row-level security for observed models: who with write access is not filtered</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="download" aria-labelledby="download-h">
+    <div class="sec-head"><span class="num">Download</span><h2 id="download-h">Get version 0.7.0</h2>
+      <p>Both files contain fabscan 0.7.0 from 25 Nov 2026. No telemetry, nothing is loaded from elsewhere. Network access happens only in tenant mode, read-only, to the Fabric APIs of your own tenant.</p></div>
+    <div class="dl">
+      <article class="card own">
+        <div class="card-top"><h3>Skill for Claude</h3><span class="chip">0.7.0 · ZIP · 98 KB</span></div>
+        <ol>
+          <li>In claude.ai open <em>Settings → Skills</em> and switch on code execution.</li>
+          <li>Upload <code>fabscan-skill.zip</code>.</li>
+          <li>Drop the app repository into the chat as a ZIP and write <em>“Check my Fabric Apps”</em>.</li>
+        </ol>
+        <p class="meta">For Claude Code: copy the folder <code>fabscan/</code> from the ZIP to <code>.claude/skills/</code>.</p>
+        <a class="btn primary" href="downloads/fabscan-skill.zip" download>fabscan-skill.zip <small>98 KB</small></a>
+      </article>
+      <article class="card own">
+        <div class="card-top"><h3>Notebook for the tenant</h3><span class="chip">0.7.0 · ipynb · 134 KB</span></div>
+        <ol>
+          <li>Import it into a Fabric workspace and attach a lakehouse as default.</li>
+          <li>Fill in the parameters: <code>WORKSPACES</code> (empty means all), <code>DAYS</code>, if needed <code>MONITORING</code> and <code>AUSNAHMEN</code>.</li>
+          <li><em>Run all</em>. Report and raw data land in <code>Files/fabscan</code>, the findings in the table <code>fabscan_findings</code>.</li>
+        </ol>
+        <p class="meta">With admin rights the whole tenant, without them your own workspaces. Can be scheduled weekly.</p>
+        <a class="btn primary" href="downloads/fabscan_tenant.ipynb" download>fabscan_tenant.ipynb <small>134 KB</small></a>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>Command line</h3><span class="chip">Python 3.10+</span></div>
+<pre><code>pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory=fabric-app-scanner"
+fabscan --version</code></pre>
+        <p>No further dependencies. The repository also has a GitHub Actions example and 128 tests.</p>
+        <a class="btn" href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner">fabric-app-scanner on GitHub</a>
+      </article>
+    </div>
+  </section>
+
+  <p class="note">fabscan is a Daten-WG tool under the MIT licence and not a Microsoft product. Microsoft Fabric and Power BI are trademarks of Microsoft. Fabric Apps are in preview. How fabscan fits into the chain of MockupKitchen, dwg cli and the visuals: <a href="fabric-app-werkzeugkette_en.html#fabscan">Fabric App toolchain</a>.</p>
+</main>
+</body>
+</html>

@@ -43,7 +43,7 @@ Above it all: Claude Code orchestrates. The agent plans, the CLI executes, the c
 | pbir CLI | used | checks and changes PBIR reports, `rebind`, tests every visual query in the service (showcase 282 of 282, as of 25 Nov 2026) | the CLI finds errors, not the audience |
 | Git and GitHub | used | spec, PBIP and visual code in Git, tests via GitHub Actions | releases with pull request and green tests |
 | Template test bench | ours | checks each template against the reference, app and Power BI side by side, measurements | wave plan from findings |
-| fabscan | ours, CLI and skill | governance check for Fabric apps: calculations in the app, lineage, security, modified queries | findings with stable IDs, exceptions with reasons |
+| fabscan 0.7.0 | ours, CLI, skill and notebook | governance check for Fabric Apps, read-only, also without admin: traffic light per topic (one number, row security, data path, data egress, attribution), actions, trend | coverage first in the tenant, findings with stable IDs, exceptions with reasons |
 | Playwright | Microsoft | browser tests and screenshots | actual rendering proven |
 | Claude Code and Fable | Anthropic | parallel sessions, skills for dwg, fabscan and mockups, independent review | a person approves push, merge and deployment |
 
@@ -56,4 +56,5 @@ ChartKitchen and P&L Statement are inspired by IBCS. They are not certified, and
 - HTML (authoritative): https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html
 - German version: [fabric-app-werkzeugkette.html](../fabric-app-werkzeugkette.html) · [fabric-app-werkzeugkette.md](fabric-app-werkzeugkette.md)
 - dwg cli: https://github.com/Losveratos/dwg-cli
+- fabscan (governance checks, 0.7.0): [fabscan_en.md](fabscan_en.md) · https://datenwgknowledgekitchen.com/fabscan_en.html
 - ChartKitchen docs: [chartkitchen-doku_en.md](chartkitchen-doku_en.md) · P&L docs: [pnl-doku_en.md](pnl-doku_en.md)

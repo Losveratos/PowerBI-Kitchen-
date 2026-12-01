@@ -1322,6 +1322,46 @@ SICHERHEIT_COMMON = {
     },
 }
 
+# --- fabscan (fabscan[_en]) ---------------------------------------------------
+# Werkzeugseite: header.intro + figure mit Inline-SVG (Text aus <title>/<desc>)
+# + section.sec mit Kacheln, Karten, Tabellen und Code.
+
+def h_svg_figure(conv: Converter, node: Node) -> str:
+    """<figure> mit Inline-SVG: Titel und Beschreibung des SVG als Text, dann die Unterschrift."""
+    de = conv.cfg.get("lang") == "de"
+    out: list[str] = []
+    title, desc = node.find("title"), node.find("desc")
+    if title is not None or desc is not None:
+        # <title> zaehlt zu ALWAYS_DROP_TAGS, plain_text() liefert dort nichts: Textknoten direkt lesen
+        t = squash("".join(c.text for c in title.children if c.tag == "#text")).strip() if title is not None else ""
+        d = squash(desc.plain_text()).strip() if desc is not None else ""
+        out.append(f"**{'Schaubild' if de else 'Diagram'}{': ' + t if t else ''}.** {d}".strip())
+    cap = node.find("figcaption")
+    if cap is not None:
+        out.append(f"*{conv.inline_children(cap).strip()}*")
+    return "\n\n".join(out)
+
+
+FABSCAN_COMMON = {
+    "root": "main",
+    "drop": [
+        "h1",            # H1 liefert der Kopfblock
+        ".lang-switch",  # Sprachumschalter (die Fassungen stehen am Ende)
+        ".cta",          # Sprungknoepfe
+        ".num",          # Abschnitts-Eyebrows, die h2 sagt dasselbe
+        ".legend",       # Legende des Schaubilds (Farben)
+    ],
+    "inline_join": {
+        "facts": " · ",
+        "states": " · ",
+    },
+    "blockquote": [".quote"],
+    "custom": {
+        "figure": h_svg_figure,
+        "pre": h_code,
+    },
+}
+
 PAGES: list[dict] = [
     {
         **DOKU_COMMON,
@@ -1657,6 +1697,35 @@ PAGES: list[dict] = [
             "- German version: [sankey-wasserfall-post.html](../sankey-wasserfall-post.html) · "
             "[sankey-wasserfall-post.md](sankey-wasserfall-post.md)\n"
             "- Visual documentation: [pnl-doku_en.md](pnl-doku_en.md) · Quick start: [pnl-schnellstart_en.html](../pnl-schnellstart_en.html)\n"
+        ),
+    },
+    # --- fabscan · Governance-Pruefung fuer Fabric Apps ---------------------
+    {
+        **FABSCAN_COMMON,
+        "basename": "fabscan",
+        "lang": "de",
+        "title": "fabscan · Governance-Prüfung für Fabric Apps",
+        "append_md": (
+            "---\n\n"
+            "## Weitere Fassungen dieser Seite\n\n"
+            "- HTML (maßgeblich): https://datenwgknowledgekitchen.com/fabscan.html\n"
+            "- Englisch: [fabscan_en.html](../fabscan_en.html) · [fabscan_en.md](fabscan_en.md)\n"
+            "- README mit allen Prüfregeln: [fabric-app-scanner/README.md](../fabric-app-scanner/README.md)\n"
+            "- Werkzeugkette: [fabric-app-werkzeugkette.md](fabric-app-werkzeugkette.md)\n"
+        ),
+    },
+    {
+        **FABSCAN_COMMON,
+        "basename": "fabscan_en",
+        "lang": "en",
+        "title": "fabscan · Governance checks for Fabric Apps",
+        "append_md": (
+            "---\n\n"
+            "## Other versions of this page\n\n"
+            "- HTML (authoritative): https://datenwgknowledgekitchen.com/fabscan_en.html\n"
+            "- German: [fabscan.html](../fabscan.html) · [fabscan.md](fabscan.md)\n"
+            "- README with all rules (German): [fabric-app-scanner/README.md](../fabric-app-scanner/README.md)\n"
+            "- Toolchain: [fabric-app-werkzeugkette_en.md](fabric-app-werkzeugkette_en.md)\n"
         ),
     },
 ]
