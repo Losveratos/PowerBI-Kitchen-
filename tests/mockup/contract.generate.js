@@ -42,10 +42,12 @@ function serve() {
 /* Szenarien: laufen im Browser, bauen den Stand über die öffentlichen Funktionen des Tools (MK, MK_APPMODE).
    Jede Funktion bekommt einen frischen Stand (MK.reset) in der Projektsprache de. */
 const SCENARIOS = {
-  // Power BI quer: Ansichten einer Seite, Visual-Wechsel (Tabelle nativ, Balken ChartKitchen), Slicer, zwei gespeicherte Filter mit Chip-Zeile
+  // Power BI quer: Ansichten einer Seite, Visual-Wechsel (Tabelle nativ, Balken ChartKitchen), Slicer, zwei gespeicherte Filter mit Chip-Zeile.
+  // Bewusst ohne Pixelraster (freie Verteilung), seit 3b ist das Raster auch für Power BI die Vorgabe (PIXEL_DEFAULT in app.js)
   'pbi-quer-ansichten-wechsel': () => {
     const S = MK.state;
     S.name = 'Vertrag · Power BI quer';
+    S.pixel = null;
     S.chrome.filter.fields = [{ table: 'DimRegion', name: 'Region', kind: 'column', type: 'dropdown' }, { table: 'DimDate', name: 'Year', kind: 'column', type: 'list' }];
     S.views = [{ id: 'sf1', name: 'Nord 2026', filters: 'DimRegion.Region = Nord; DimDate.Year = 2026' }, { id: 'sf2', name: 'Alle Regionen', filters: 'DimDate.Year = 2026' }];
     const leaf = MK.leaves(MK.page().layout).find(l => l.visual && l.visual.kind !== 'kpi' && (l.visual.roles.category || []).length && (l.visual.roles.ac || []).length);

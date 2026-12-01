@@ -155,7 +155,7 @@ pbir visuals position "Test.Report/Overview.Page/chrome_footer_rule.Visual" --z 
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.fill.show" --value false
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.outline.show" --value false
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.show" --value true
-pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.text" --value "As of: <datum> · Source: DWH · Contact: Controlling"
+pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.text" --value "As of: YYYY-MM-DD · Source: DWH · Contact: Controlling"
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.fontSize" --value 11.5
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.fontColor" --value "#6B7280"
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.horizontalAlignment" --value left

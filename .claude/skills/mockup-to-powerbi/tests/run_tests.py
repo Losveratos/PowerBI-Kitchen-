@@ -2224,11 +2224,8 @@ def mk0130_tests(res: Results, tmp: Path):
 # --------------------------------------------------------------------------- #
 # Vertrag specVersion 4 (Welle 2a, MockupKitchen 1.0)
 # --------------------------------------------------------------------------- #
-# Bekannte Abweichung der Slicer-Geometrie: export.js buildPbir reserviert Platz fuer
-# eine Ueberschrift und kennt keine Slicer-Arten (Review 25.09., B24); der Skill folgt
-# filter_layout (= acceptance.json). Wird export.js angeglichen, meldet der Test das,
-# dann den Eintrag hier streichen.
-SLICER_KNOWN_DRIFT = {"pbi-quer-ansichten-wechsel"}
+# Slicer-Geometrie: export.js buildPbir rechnet seit Welle 3b wie filter_layout und
+# slicer_rects (B24 erledigt), der Paritaetstest verlangt Gleichheit fuer alle Golden-Specs.
 
 
 def _schema_names(schema: dict) -> set:
@@ -2414,11 +2411,7 @@ def contract_tests(res: Results, tmp: Path):
                 same_native &= py_n == js_n
                 same_slicer &= py_s == js_s and set(py_s) == set(js_s)
             res.check("v4 · %s: native Visuals JS = Python" % name, same_native)
-            if name in SLICER_KNOWN_DRIFT:
-                res.check("v4 · %s: Slicer-Geometrie weicht bekannt ab (B24, export.js)" % name,
-                          not same_slicer, "export.js ist angeglichen: SLICER_KNOWN_DRIFT kürzen")
-            else:
-                res.check("v4 · %s: Slicer-Geometrie JS = Python" % name, same_slicer)
+            res.check("v4 · %s: Slicer-Geometrie JS = Python" % name, same_slicer)
     res.check("v4 · Golden-Specs decken ab: PBI und App, quer und Handy, Chip-Zeile aus, "
               "Seite und Kachel frei, Ansichten, Visual-Wechsel",
               targets >= {"pbi", "app"} and phones >= 2 and chips_off >= 1 and views >= 1

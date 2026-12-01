@@ -6,25 +6,25 @@
         "visual_type": "slicer",
         "name": "mk_slicer_Region_p1",
         "title": "Region",
+        "x": 1635,
+        "y": 147,
+        "width": 270,
+        "height": 78,
         "fields": {
           "Values": "DimRegion.Region"
-        },
-        "x": 1632,
-        "y": 141,
-        "width": 276,
-        "height": 84
+        }
       },
       {
         "visual_type": "slicer",
         "name": "mk_slicer_Year_p1",
         "title": "Year",
+        "x": 1635,
+        "y": 235,
+        "width": 270,
+        "height": 141,
         "fields": {
           "Values": "DimDate.Year"
-        },
-        "x": 1632,
-        "y": 237,
-        "width": 276,
-        "height": 84
+        }
       }
     ]
   },
@@ -35,25 +35,25 @@
         "visual_type": "slicer",
         "name": "mk_slicer_Region_p2",
         "title": "Region",
+        "x": 1635,
+        "y": 147,
+        "width": 270,
+        "height": 78,
         "fields": {
           "Values": "DimRegion.Region"
-        },
-        "x": 1632,
-        "y": 141,
-        "width": 276,
-        "height": 84
+        }
       },
       {
         "visual_type": "slicer",
         "name": "mk_slicer_Year_p2",
         "title": "Year",
+        "x": 1635,
+        "y": 235,
+        "width": 270,
+        "height": 141,
         "fields": {
           "Values": "DimDate.Year"
-        },
-        "x": 1632,
-        "y": 237,
-        "width": 276,
-        "height": 84
+        }
       }
     ]
   }

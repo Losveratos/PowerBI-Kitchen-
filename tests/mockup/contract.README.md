@@ -17,7 +17,7 @@ Schema und Feldverzeichnis: `.claude/skills/mockup-to-powerbi/references/mockup-
 
 | Szenario | Ziel | Format | deckt ab |
 |---|---|---|---|
-| `pbi-quer-ansichten-wechsel` | Power BI | 1920 × 1080 | Ansichten (`viewGroup`), Visual-Wechsel (Tabelle nativ, Balken ChartKitchen), zwei Slicer, zwei gespeicherte Filter mit Chip-Zeile |
+| `pbi-quer-ansichten-wechsel` | Power BI | 1920 × 1080 | ohne Pixelraster (freie Verteilung), Ansichten (`viewGroup`), Visual-Wechsel (Tabelle nativ, Balken ChartKitchen), zwei Slicer, zwei gespeicherte Filter mit Chip-Zeile |
 | `pbi-handy` | Power BI | 1080 × 1920 | Handy-Vorlage, Tab-Leiste, Raster |
 | `app-quer-burger` | Fabric App | 1920 × 1080 | Seiten und Filter im Burger, Raster, gespeicherter Filter mit Chip-Zeile |
 | `app-handy-chips-aus` | Fabric App | 1080 × 1920 | Tabs, Burger-Filter, zwei gespeicherte Filter, Chip-Zeile aus (`zones.chips.on: false`, `app.shell.chipRow: false`) |

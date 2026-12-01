@@ -91,7 +91,7 @@
         "fill.show": false,
         "outline.show": false,
         "text.show": true,
-        "text.default.text": "As of: <datum> · Source: DWH · Contact: Controlling",
+        "text.default.text": "As of: YYYY-MM-DD · Source: DWH · Contact: Controlling",
         "text.default.fontSize": 11.5,
         "text.default.fontColor": "#6B7280",
         "text.default.horizontalAlignment": "left",

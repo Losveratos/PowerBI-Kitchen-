@@ -1,6 +1,6 @@
 # Workshop-Dokumentation · Vertrag · Power BI quer
 
-Stand: <datum> · Version 0.1 · Spec-Hash `1d343ba1` · erstellt mit MockupKitchen byDatenWG 1.0-contract
+Stand: <datum> · Version 0.1 · Spec-Hash `f4f6fed5` · erstellt mit MockupKitchen byDatenWG 1.0-contract
 
 | | |
 |---|---|
@@ -17,7 +17,7 @@ Stand: <datum> · Version 0.1 · Spec-Hash `1d343ba1` · erstellt mit MockupKitc
 - Format 1920 × 1080 px (Full HD).
 - Kopfband „Management Report" · in T€ · YTD 2026, Stil light, Logo links.
 - Filter als Panel rechts: Region (Dropdown), Year (Liste); ohne Überschrift.
-- Fußleiste „Stand: <datum> · Quelle: DWH · Kontakt: Controlling".
+- Fußleiste „Stand: TT.MM.JJJJ · Quelle: DWH · Kontakt: Controlling".
 - Kacheln gerundet (12 px), mit feinem Rahmen, Seitenhintergrund #F4F4F1, Akzent #C25A2D.
 - Varianz-Palette Teal (Petrol / Rot): gut #1E8F9E, schlecht #D64541. Schriftfarbe #0F1E2E.
 - Typografie: Basis 1280px, Skalierung ×1.0: Kacheltitel 18.0 px (13.5 pt), Untertitel 14.25 px (10.5 pt), Diagrammbeschriftung 13.5 px (10 pt) bei 1920 px Seitenbreite.

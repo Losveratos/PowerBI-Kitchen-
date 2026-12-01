@@ -3,7 +3,7 @@
     "tool": "MockupKitchen byDatenWG",
     "version": "1.0-contract",
     "specVersion": 4,
-    "specHash": "b075d453",
+    "specHash": "347ea5f7",
     "name": "Contract · Power BI grid",
     "lang": "en",
     "exportedAt": "2026-12-01T00:00:00.000Z",
@@ -103,7 +103,7 @@
       "y": 1044,
       "w": 1920,
       "h": 36,
-      "text": "As of: 2026-09-18 · Source: DWH · Contact: Controlling",
+      "text": "As of: YYYY-MM-DD · Source: DWH · Contact: Controlling",
       "nav": [],
       "navPosition": "header"
     },

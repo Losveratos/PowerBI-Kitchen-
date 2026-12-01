@@ -138,7 +138,7 @@ Sollte-Punkte ohne Welle (S3, S9, S14) laufen nach 1.0 als 1.0.x oder in Welle 3
 Entschieden am 01.12.2026 (Auswahldialog, jeweils die Empfehlung):
 
 1. **Entschieden:** Pixelraster als Vorgabe auch für Power BI („Ja, auch für Power BI“). Umsetzung
-   `PIXEL_DEFAULT.pbi = true` in `app.js` gehört zu M7 (Welle 1b), nicht zu 2a.
+   `PIXEL_DEFAULT.pbi = true` in `app.js` gehört zu M7 (Welle 1b), nicht zu 2a. Umgesetzt in Welle 3b.
 2. **Entschieden:** Gespeicherte Filter, Ansichten und Visual-Wechsel im Power-BI-Ausgang „Als Lesezeichen bauen“.
    Der Skill baut Lesezeichen und Schaltflächen auch für Ansichten (`viewGroup`) und Visual-Wechsel (`alternatives`),
    nicht nur Hinweise (S7, Welle 2a).

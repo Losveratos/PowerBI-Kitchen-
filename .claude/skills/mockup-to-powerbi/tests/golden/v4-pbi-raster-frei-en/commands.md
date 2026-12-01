@@ -1,6 +1,6 @@
 # Befehlsfolge · Contract · Power BI grid
 
-2 Seite(n), Canvas 1920×1080, Spec-Hash `b075d453`. Reihenfolge einhalten. Vor dem ersten schreibenden Befehl: Power BI Desktop schließen, `pbir backup` oder Git-Commit.
+2 Seite(n), Canvas 1920×1080, Spec-Hash `347ea5f7`. Reihenfolge einhalten. Vor dem ersten schreibenden Befehl: Power BI Desktop schließen, `pbir backup` oder Git-Commit.
 
 > **Hinweis:** Der Modellname in der Spec („Demo · Controlling") ist kein Name für `te -m` (das Mockup wurde auf einem Demo-Modell gezeichnet). `<Modell>.SemanticModel` durch den Ordnernamen des Semantikmodells im PBIP ersetzen, z. B. `Vertrieb.SemanticModel`.
 

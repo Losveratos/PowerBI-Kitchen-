@@ -336,7 +336,7 @@ pbir visuals position "Test.Report/Übersicht.Page/chrome_footer_rule.Visual" --
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.fill.show" --value false
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.outline.show" --value false
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.show" --value true
-pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.text" --value "Stand: <datum> · Quelle: DWH · Kontakt: Controlling"
+pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.text" --value "Stand: TT.MM.JJJJ · Quelle: DWH · Kontakt: Controlling"
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.fontSize" --value 11.5
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.fontColor" --value "#6B7280"
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.horizontalAlignment" --value left

@@ -1,6 +1,6 @@
 # Checkliste vor dem Schreiben
 
-Mockup: **Vertrag · Power BI quer** · specVersion 4 (gelesen als v4) · Hash `1d343ba1` · 2 Seite(n) · Canvas 1920×1080 (uiScale ×1.5)
+Mockup: **Vertrag · Power BI quer** · specVersion 4 (gelesen als v4) · Hash `f4f6fed5` · 2 Seite(n) · Canvas 1920×1080 (uiScale ×1.5)
 
 ## Berichtskopf
 

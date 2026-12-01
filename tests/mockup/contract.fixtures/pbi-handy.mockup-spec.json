@@ -3,7 +3,7 @@
     "tool": "MockupKitchen byDatenWG",
     "version": "1.0-contract",
     "specVersion": 4,
-    "specHash": "552d2df4",
+    "specHash": "ffed029c",
     "name": "Vertrag · Power BI Handy",
     "lang": "de",
     "exportedAt": "2026-12-01T00:00:00.000Z",
@@ -102,7 +102,7 @@
       "y": 1769,
       "w": 1080,
       "h": 151,
-      "text": "Stand: 18.09.2026 · Quelle: DWH · Kontakt: Controlling",
+      "text": "Stand: TT.MM.JJJJ · Quelle: DWH · Kontakt: Controlling",
       "nav": [
         "Übersicht",
         "Verlauf",

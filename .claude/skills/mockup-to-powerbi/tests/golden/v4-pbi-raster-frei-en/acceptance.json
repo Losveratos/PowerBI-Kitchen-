@@ -1,7 +1,7 @@
 {
   "generated": "<zeitstempel>",
   "report": "Test.Report",
-  "specHash": "b075d453",
+  "specHash": "347ea5f7",
   "specName": "Contract · Power BI grid",
   "tolerance": 0,
   "pixel": {
@@ -465,6 +465,6 @@
   ],
   "drillthrough": [],
   "annotations": {
-    "mockup-spec-hash": "b075d453"
+    "mockup-spec-hash": "347ea5f7"
   }
 }

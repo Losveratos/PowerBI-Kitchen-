@@ -3,7 +3,7 @@
     "tool": "MockupKitchen byDatenWG",
     "version": "1.0-contract",
     "specVersion": 4,
-    "specHash": "fb902857",
+    "specHash": "37fe6e5f",
     "name": "Vertrag · App quer",
     "lang": "de",
     "exportedAt": "2026-12-01T00:00:00.000Z",
@@ -126,7 +126,7 @@
       "y": 1044,
       "w": 1920,
       "h": 36,
-      "text": "Stand: 18.09.2026 · Quelle: DWH · Kontakt: Controlling",
+      "text": "Stand: TT.MM.JJJJ · Quelle: DWH · Kontakt: Controlling",
       "nav": [],
       "navPosition": "burger"
     },
@@ -321,8 +321,8 @@
                 1
               ],
               [
-                1,
-                5
+                173,
+                864
               ]
             ]
           },
@@ -492,8 +492,8 @@
                 1
               ],
               [
-                1,
-                5
+                173,
+                864
               ]
             ]
           },
@@ -663,8 +663,8 @@
                 1
               ],
               [
-                1,
-                5
+                173,
+                864
               ]
             ]
           },
@@ -834,8 +834,8 @@
                 1
               ],
               [
-                1,
-                5
+                173,
+                864
               ]
             ]
           },
@@ -986,8 +986,8 @@
             ],
             "y": [
               [
-                1,
-                5
+                173,
+                864
               ],
               [
                 1,
@@ -1178,8 +1178,8 @@
             ],
             "y": [
               [
-                1,
-                5
+                173,
+                864
               ],
               [
                 1,
@@ -1225,33 +1225,33 @@
         "split": "col",
         "children": [
           {
-            "size": 1,
+            "size": 173,
             "node": {
               "split": "row",
               "children": [
                 {
-                  "size": 1,
+                  "size": 942,
                   "node": {
                     "leaf": "Umsatz",
                     "stableId": "r5ps67t"
                   }
                 },
                 {
-                  "size": 1,
+                  "size": 942,
                   "node": {
                     "leaf": "Marge",
                     "stableId": "hpt3oqw"
                   }
                 },
                 {
-                  "size": 1,
+                  "size": 942,
                   "node": {
                     "leaf": "Kosten",
                     "stableId": "5augdjo"
                   }
                 },
                 {
-                  "size": 1,
+                  "size": 942,
                   "node": {
                     "leaf": "Aufträge",
                     "stableId": "xzyeqi7"
@@ -1261,19 +1261,19 @@
             }
           },
           {
-            "size": 4,
+            "size": 691,
             "node": {
               "split": "row",
               "children": [
                 {
-                  "size": 2,
+                  "size": 2512,
                   "node": {
                     "leaf": "Umsatz AC/FC vs PL je Monat",
                     "stableId": "07s584h"
                   }
                 },
                 {
-                  "size": 1,
+                  "size": 1256,
                   "node": {
                     "leaf": "Δ PL je Produktlinie",
                     "stableId": "362ldc4"
@@ -1436,8 +1436,8 @@
                 1
               ],
               [
-                2,
-                5
+                377,
+                942
               ]
             ],
             "y": [
@@ -1611,8 +1611,8 @@
           "cell": {
             "x": [
               [
-                2,
-                5
+                377,
+                942
               ],
               [
                 1,
@@ -1763,8 +1763,8 @@
           "cell": {
             "x": [
               [
-                2,
-                5
+                377,
+                942
               ],
               [
                 1,
@@ -1792,26 +1792,26 @@
         "split": "row",
         "children": [
           {
-            "size": 2,
+            "size": 1508,
             "node": {
               "leaf": "Umsatz je Kunde (Top 10)",
               "stableId": "s044g8h"
             }
           },
           {
-            "size": 3,
+            "size": 2260,
             "node": {
               "split": "col",
               "children": [
                 {
-                  "size": 3,
+                  "size": 648,
                   "node": {
                     "leaf": "Details zur Auswahl",
                     "stableId": "ea133z2"
                   }
                 },
                 {
-                  "size": 1,
+                  "size": 216,
                   "node": {
                     "leaf": "Kommentar zur Auswahl",
                     "stableId": "3lns1gl"
