@@ -8,7 +8,7 @@ import re
 import subprocess
 from urllib.parse import quote
 
-from . import __version__, themen, verlauf
+from . import __version__, herkunft, themen, verlauf
 from .checks import CATEGORIES, SEV_ORDER, AppResult
 from .texts import OVERALL_LABEL, OVERALL_ORDER, RULES
 
@@ -137,6 +137,13 @@ a,.loc,.chip,.meta,summary .t,td{overflow-wrap:anywhere}
 .lin .ln{stroke:var(--soft);stroke-width:1.4;fill:none}.lin .ln.bad{stroke:var(--fail);stroke-dasharray:5 4}.lin .ln.warn{stroke:var(--warn);stroke-dasharray:5 4}
 .lin text{font-size:12.5px;fill:var(--text);font-family:inherit}.lin text.t{font-weight:650;fill:var(--ink)}.lin text.m{fill:var(--mute);font-size:11.5px}
 .lin text.bad{fill:var(--fail)}
+.her{margin:6px 0 4px;overflow-x:auto}.her svg{display:block;min-width:720px;width:100%;height:auto}
+.her .bx{fill:var(--card);stroke:var(--line);stroke-width:1.5}.her .bx.ok{stroke:var(--teal)}.her .bx.app{fill:var(--sand);stroke:var(--ink)}
+.her .bx.warn{stroke:var(--warn);stroke-dasharray:5 4}.her .bx.bad{stroke:var(--fail);stroke-dasharray:5 4}.her .bx.grey{stroke:var(--mute);stroke-dasharray:2 3}
+.her .ln{stroke:var(--soft);stroke-width:1.2;fill:none;opacity:.8}.her text{font-size:12px;fill:var(--text);font-family:inherit}
+.her text.h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;fill:var(--mute)}.her text.t{font-weight:650;fill:var(--ink)}
+.her text.m{fill:var(--mute);font-size:11px}
+.hertbl td,.hertbl th{font-size:13px}.hertbl td.mono{font-size:12px}
 details.dev{margin-top:12px;border:1px dashed var(--line);border-radius:10px;padding:0 12px}
 details.dev>summary{font-size:13.5px;color:var(--soft)}
 footer{margin-top:40px;font-size:12.5px;color:var(--mute)}
@@ -180,12 +187,22 @@ def plain(f, origin: str = "repo") -> dict:
     return d
 
 
+def _source_of(f) -> str:
+    """Quelle aus dem Titel eines LIN-SRC-Befunds: Text nach dem Doppelpunkt bzw. in „…“."""
+    if ": " in f.title:
+        x = f.title.split(": ", 1)[1]
+        func, _, addr = x.partition(": ")
+        return f"{addr} ({func})" if addr and re.fullmatch(r"[A-Z][\w]*(?:\.[A-Z]\w*)+", func) else x
+    m = re.search(r"„(.+?)“", f.title)
+    return m.group(1) if m else ""
+
+
 def _plain(f) -> dict:
     t = RULES.get(f.rule)
     n = len(f.occurrences)
     if not t:
         return {"head": f.title, "why": f.detail, "todo": f.advice}
-    head = t["head"].format(n=n, names=_names(f))
+    head = t["head"].format(n=n, names=_names(f), x=_source_of(f))
     if f.rule == "CALC-TS" and f.severity == "info":
         head = f"An {n} Stellen rechnet der Darstellungscode mit Werten aus den Abfragen (Skalierung, Formatierung)."
     if f.rule == "SEC-ANON" and f.severity == "fail":
@@ -208,6 +225,19 @@ def _plain(f) -> dict:
     if f.rule in ("LIN-MISSING-FIELD", "LIN-MISSING-TABLE"):
         head += " " + f.title
     return {"head": head, "why": t["why"], "todo": t["todo"]}
+
+
+SEV_SYM = {"fail": "✗", "warn": "⚠", "info": "ℹ", "off": "aus"}
+
+
+def severity_lines(settings: dict | None) -> list[str]:
+    """Berichtskopf: jede Regel, deren Schwere fabscan.json bzw. SEVERITY von der Vorgabe abweicht."""
+    s = settings or {}
+    out = [f"Regel {r} auf {SEV_SYM.get(v, v)} gesetzt" + (" (nicht gemeldet)" if v == "off" else "")
+           for r, v in (s.get("severity") or {}).items()]
+    for app, m in (s.get("severity_apps") or {}).items():
+        out += [f"{app}: Regel {r} auf {SEV_SYM.get(v, v)} gesetzt" for r, v in m.items()]
+    return out
 
 
 def overall(apps: list[AppResult], noun: str = "Apps") -> list[tuple[str, str]]:
@@ -290,6 +320,11 @@ def _cut(s: str, n: int) -> str:
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def _cut_mid(s: str, n: int) -> str:
+    """Lange Pfade und Adressen in der Mitte kürzen, damit der Dateiname sichtbar bleibt."""
+    return s if len(s) <= n else s[: n // 3] + "…" + s[-(n - n // 3 - 1):]
+
+
 def lineage_svg(a: AppResult) -> str:
     """App → Konnektor → Modell/Quelle → Tabellen; Brüche gestrichelt rot/gelb."""
     W, BW, BH, GAP = 960, 210, 40, 10
@@ -344,6 +379,178 @@ def lineage_svg(a: AppResult) -> str:
     return "".join(out)
 
 
+HER_COLS = ["Quelle", "Dataflow", "Lakehouse / Warehouse", "Modelltabelle", "App"]
+HER_STATUS = {"quelle": "bis zur Quelle", "lakehouse": "bis Lakehouse", "ohne_zugriff": "Fabric, ohne Zugriff",
+              "eingebettet": "eingegebene Daten", "unbekannt": "nicht erkennbar", "erzeugt": "im Modell erzeugt"}
+
+
+def _her_col(n: dict) -> int | None:
+    t = n["type"]
+    if t == "DataSource":
+        return 0
+    if t in herkunft.DATAFLOW_TYPES:
+        return 1
+    if t in herkunft.FABRIC_TYPES:
+        return 2
+    if t == "SemanticModelTable":
+        return 3
+    return None
+
+
+def _her_label(n: dict, klarnamen: bool) -> tuple[str, str]:
+    """(Titel, Unterzeile) für einen Knoten der Spaltenansicht."""
+    name = herkunft.pseudo(n["name"], klarnamen)
+    if n["type"] == "DataSource":
+        func, addr = herkunft.source_parts(name)
+        return addr or name, func
+    if n["type"] == "Table":
+        parent = n.get("parent_name") or ""
+        return name[len(parent) + 1:] if parent and name.startswith(parent + ".") else name, parent
+    if n["type"] == "SemanticModelTable":
+        parent = n.get("parent_name") or ""
+        return (name[len(parent) + 1:] if parent and name.startswith(parent + ".") else name), ""
+    return name, n["type"]
+
+
+def _her_cls(n: dict, origin) -> str:
+    rule = herkunft.source_rule(n) if n["type"] == "DataSource" else ""
+    if rule == "LIN-SRC-PERSONAL":
+        return "bad"
+    if rule in ("LIN-SRC-LOCAL",):
+        return "warn"
+    if rule == "LIN-SRC-UNKNOWN":
+        return "grey"
+    if origin is not None:
+        return {"eingebettet": "warn", "unbekannt": "grey", "ohne_zugriff": "grey"}.get(origin.status, "ok")
+    return "ok"
+
+
+def herkunft_view(res, app_name: str, used: set, klarnamen: bool = False, limit: int = 24) -> str:
+    """Spaltenansicht nach Grad (Quelle | Dataflow | Lakehouse | Modelltabelle | App) als SVG, dazu die Wege als
+    Tabelle (barrierearm, druckbar). Expressions und Parameter des Modells werden übersprungen."""
+    e = html.escape
+    g = res.graph
+    tabs = [t for t in res.tables.values() if t.status != "erzeugt"]
+    tabs.sort(key=lambda t: (t.name not in used, t.name.lower()))
+    hidden = len(tabs) - limit if len(tabs) > limit else 0
+    tabs = tabs[:limit]
+    tid = {t.name: f"{res.model_id}.table.{t.name}".lower() for t in tabs}
+    cols: list[list[str]] = [[] for _ in HER_COLS]
+    for t in tabs:
+        for nid in sorted(g.upstream(tid[t.name]), key=lambda x: g.nodes[x]["name"].lower()):
+            c = _her_col(g.nodes[nid])
+            if c is not None and c < 3 and nid not in cols[c]:
+                cols[c].append(nid)
+        cols[3].append(tid[t.name])
+    cols[4] = ["app"]
+    shown = {n for c in cols for n in c}
+    up: dict[str, set] = {}
+    for s, t in g.edges:
+        up.setdefault(t, set()).add(s)
+
+    def direct(v):           # nächste gezeigte Vorgänger (über Expressions hinweg)
+        out, seen, todo = set(), {v}, list(up.get(v, ()))
+        while todo:
+            u = todo.pop()
+            if u in seen:
+                continue
+            seen.add(u)
+            if u in shown:
+                out.add(u)
+            else:
+                todo += list(up.get(u, ()))
+        return out
+
+    BW, BH, GAP, TOP = 176, 34, 8, 26
+    X = [8 + i * (BW + 26) for i in range(5)]
+    H = TOP + max(len(c) for c in cols) * (BH + GAP) + 6
+    pos, P = {}, [f"<svg viewBox='0 0 {X[4] + BW + 8} {H}' role='img' aria-label='Herkunft der Tabellen von {e(res.name)}'>"]
+    for i, lbl in enumerate(HER_COLS):
+        P.append(_txt(X[i], 14, lbl, "h"))
+    by_table = {tid[t.name]: t for t in tabs}
+    for i, col in enumerate(cols):
+        offset = TOP + (max(len(c) for c in cols) - len(col)) * (BH + GAP) / 2
+        for j, nid in enumerate(col):
+            y = offset + j * (BH + GAP)
+            pos[nid] = (X[i], y)
+            if nid == "app":
+                title, sub, cls = app_name, "App" , "app"
+            else:
+                n = g.nodes[nid]
+                title, sub = _her_label(n, klarnamen)
+                t = by_table.get(nid)
+                cls = _her_cls(n, t)
+                if t is not None:
+                    sub = HER_STATUS.get(t.status, t.status) + (" · " + t.detail if t.detail and t.status != "quelle" else "")
+            P.append(f"<rect class='bx {cls}' x='{X[i]}' y='{y}' width='{BW}' height='{BH}' rx='7'/>")
+            short = _cut_mid(title, 27) if i == 0 else _cut(title, 27)
+            P.append(f"<g><title>{e(title)}</title>" + _txt(X[i] + 9, y + 14, short, "t")
+                     + _txt(X[i] + 9, y + 27, _cut(sub, 30), "m") + "</g>")
+    lines = []
+    for v in cols[3]:
+        for u in direct(v):
+            lines.append((u, v))
+        if not used or _her_label(g.nodes[v], True)[0] in used:
+            lines.append((v, "app"))
+    for c in (0, 1, 2):
+        for v in cols[c]:
+            for u in direct(v):
+                lines.append((u, v))
+    for u, v in lines:
+        if u not in pos or v not in pos:
+            continue
+        (x1, y1), (x2, y2) = pos[u], pos[v]
+        x1 += BW
+        y1 += BH / 2
+        y2 += BH / 2
+        P.insert(1 + len(HER_COLS), f"<path class='ln' d='M{x1},{y1} C{x1 + 14},{y1} {x2 - 14},{y2} {x2},{y2}'/>")
+    P.append("</svg>")
+    rows = []
+    for t in tabs:
+        parts = []
+        for c in (2, 1, 0):
+            names = [_her_label(g.nodes[n], klarnamen)[0] for n in g.upstream(tid[t.name]) if _her_col(g.nodes[n]) == c]
+            if names:
+                parts.append(", ".join(sorted(set(names))[:4]) + (" …" if len(set(names)) > 4 else ""))
+        rows.append(f"<tr><td>{e(t.name)}</td><td>{e(HER_STATUS.get(t.status, t.status))}</td>"
+                    f"<td class='mono'>{e(' ← '.join(parts) or t.detail or '–')}</td></tr>")
+    gen = [t.name for t in res.tables.values() if t.status == "erzeugt"]
+    notes = sorted(set(res.graph.fabric_notes.values()))
+    notes += [f"{scope}: {herkunft.pseudo(msg, klarnamen)}" for scope, _, msg in res.graph.hints[:5]]
+    out = [f"<div class='her'>{''.join(P)}</div>",
+           "<details><summary><span class='t'>Wege als Tabelle</span><span class='n'>" + str(len(tabs)) + "</span></summary>"
+           "<div class='scroll'><table class='tbl hertbl'><thead><tr><th>Modelltabelle</th><th>Herkunft</th>"
+           "<th>Weg (Lakehouse ← Dataflow ← Quelle)</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table></div></details>"]
+    meta = []
+    if hidden:
+        meta.append(f"{hidden} weitere Tabellen nicht gezeichnet")
+    if gen:
+        meta.append("im Modell erzeugt, ohne Quelle: " + ", ".join(gen[:8]) + (" …" if len(gen) > 8 else ""))
+    meta += notes
+    if meta:
+        out.append("<p class='meta'>" + e(" · ".join(meta)) + "</p>")
+    return "".join(out)
+
+
+def herkunft_section(a: AppResult, klarnamen: bool = False) -> str:
+    """Technikersicht je App: Herkunft der Modelle, die sie abfragt."""
+    e = html.escape
+    parts = []
+    for b in a.bindings:
+        res = getattr(b.model, "herkunft", None) if b.model is not None else None
+        if res is None or not res.checked:
+            continue
+        c = res.coverage()
+        reach = res.reach() or "keine Quelle erkennbar"
+        lead = (f"Modell „{res.name}“: {c['tabellen']} Tabellen mit Partition, {c['mit_herkunft']} mit Herkunft, geprüft "
+                f"{reach}" + (" (mit Dataflows und Shortcuts)" if res.online else " (ohne Abruf von Dataflows und Shortcuts)") + ".")
+        parts.append(f"<p class='meta'>{e(lead)}</p>"
+                     + herkunft_view(res, a.name, set(b.tables), klarnamen))
+    if not parts:
+        return ""
+    return "<h3>Herkunft der Modelltabellen</h3>" + "".join(parts)
+
+
 def _dev_details(a: AppResult, meta: dict) -> str:
     e = html.escape
     parts = []
@@ -380,17 +587,21 @@ def _tenant_section(t: dict) -> str:
     P = ["<h2>Modelle im Tenant</h2>",
          f"<p class='meta'>{len(rows)} Semantikmodelle im Scan, {len(used_rows)} davon im Zeitraum von Clients außerhalb "
          "von Power-BI-Berichten abgefragt.</p><div class='scroll'><table class='tbl'><thead><tr><th>Modell</th><th>Workspace</th>"
-         "<th>Measures</th><th>von Clients genutzt</th><th>RLS-Rollen</th><th>Clients</th></tr></thead><tbody>"]
+         "<th>Measures</th><th>von Clients genutzt</th><th>RLS-Rollen</th><th>Herkunft</th><th>Clients</th></tr></thead><tbody>"]
     for r in rows[:60]:
         rls = ("<span class='s info' title='Nur Leserecht: Rollen nicht lesbar'>?</span>" if r["rls"] is None
                else f"<span class='s ok'>{r['rls']}</span>" if r["rls"] else "<span class='s info'>keine</span>")
         cl = ", ".join(e(x) for x in r["clients"][:4]) + (f" +{len(r['clients']) - 4}" if len(r["clients"]) > 4 else "")
         err = f" <span class='meta'>(Schema nicht lesbar)</span>" if r.get("error") else ""
         P.append(f"<tr><td>{e(r['model'])}{err}</td><td class='meta'>{e(r['workspace'])}</td><td class='c'>{r['measures']}</td>"
-                 f"<td class='c'>{r['used'] if r['clients'] else '–'}</td><td class='c'>{rls}</td><td>{cl or '<span class=meta>–</span>'}</td></tr>")
+                 f"<td class='c'>{r['used'] if r['clients'] else '–'}</td><td class='c'>{rls}</td>"
+                 f"<td class='meta'>{e(r.get('herkunft') or '–')}</td><td>{cl or '<span class=meta>–</span>'}</td></tr>")
     P.append("</tbody></table></div>")
     if len(rows) > 60:
         P.append(f"<p class='meta'>… und {len(rows) - 60} weitere Modelle ohne Client-Abfragen.</p>")
+    if any(r.get("herkunft") for r in rows):
+        P.append("<p class='meta'>Herkunft: Kurzform aus den Partitionen der Modelle, ohne weitere Abrufe. Befunde dazu "
+                 "(Thema Datenweg) gibt es nur für Modelle, die Clients abfragen.</p>")
     return "".join(P)
 
 
@@ -467,8 +678,10 @@ def _themes_table(apps: list[AppResult], who: str) -> str:
             st, why = ts[k]
             tip = themen.STATE_LABEL[st] + (": " + "; ".join(why) if why else "")
             short = why[0] if why and st in ("rot", "grau") else ""
+            reach = themen.reach(a) if k == "weg" else ""
             P.append(f"<td class='c'><span class='s {themen.STATE_CSS[st]}' title='{e(tip)}'>{themen.STATE_SYM[st]}</span>"
-                     + (f"<span class='why'>{e(_cut(short, 70))}</span>" if short else "") + "</td>")
+                     + (f"<span class='why'>{e(_cut(short, 70))}</span>" if short else "")
+                     + (f"<span class='why'>{e(reach)}</span>" if reach else "") + "</td>")
         P.append("</tr>")
     P.append("</tbody></table></div><p class='meta'>✗ kritisch · ⚠ prüfen · ✓ geprüft und unauffällig · ? nicht "
              "prüfbar. Keine Gesamtnote: Jedes Thema steht für sich. Hinweise (ℹ) und bewusst akzeptierte Befunde färben "
@@ -550,6 +763,10 @@ def to_html(apps: list[AppResult], root: str, title: str = "", tenant: dict | No
          f"<div class='kpi'><b class='s warn'>{cnt['warn']}</b><span>zu prüfen</span></div>",
          f"<div class='kpi'><b class='s info'>{cnt['info']}</b><span>Hinweise</span></div>",
          "</div>"]
+    sev = severity_lines((extra or {}).get("settings"))
+    if sev:
+        P.append("<p class='note'><b>Eingestellte Schwere</b> (fabscan.json, severity): " + e("; ".join(sev))
+                 + ". Mit Berichten in der Vorgabe nur bedingt vergleichbar.</p>")
     cov = coverage_lines((extra or {}).get("coverage"))
     if cov:
         P.append("<h2>Abdeckung</h2><ul class='cov'>" + "".join(f"<li>{e(x)}</li>" for x in cov) + "</ul>")
@@ -606,6 +823,7 @@ def to_html(apps: list[AppResult], root: str, title: str = "", tenant: dict | No
             P.append(f"<div class='stat {cls}'><b>{e(v)}</b><span>{e(lbl)}</span></div>")
         P.append("</div><h3>Datenweg</h3>")
         P.append(f"<div class='lin'>{lineage_svg(a)}</div>")
+        P.append(herkunft_section(a, klarnamen=bool((extra or {}).get("klarnamen"))))
         main = [f for f in a.findings if f.severity in ("fail", "warn")]
         rest = [f for f in a.findings if f.severity == "info"]
         P.append("<h3>Das Wichtigste</h3>")
@@ -634,7 +852,8 @@ def to_html(apps: list[AppResult], root: str, title: str = "", tenant: dict | No
     P.append(_accepted_section(apps, (extra or {}).get("ausnahmen")))
     P.append("<h2>Grenzen dieser Prüfung</h2><div class='note'><p>Geprüft wurden Code und Modell-Definition, nicht die laufende App und nicht "
              "die Daten. Der Scanner erkennt Muster; Befunde sind Hinweise zum Prüfen, kein Urteil. Abfragen, die erst zur Laufzeit "
-             "entstehen, sind nur teilweise sichtbar. Noch nicht enthalten: der Live-Abgleich jeder Zahl der App gegen das Modell "
-             "und die Rechte im Workspace.</p></div>")
+             "entstehen, sind nur teilweise sichtbar. Die Herkunft der Modelle reicht ohne Abruf bis zur Lakehouse-Tabelle; "
+             "was Lakehouses über Notebooks, Pipelines oder Uploads befüllt, wertet fabscan nicht aus. Noch nicht enthalten: "
+             "der Live-Abgleich jeder Zahl der App gegen das Modell und die Rechte im Workspace.</p></div>")
     P.append(f"<footer>dwg fabric app scanner {e(__version__)} · Daten-WG Knowledge Kitchen</footer></div></body></html>")
     return "".join(P)

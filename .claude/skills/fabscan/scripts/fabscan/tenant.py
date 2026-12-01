@@ -1,7 +1,7 @@
 """Tenant-Modus: Clients aus den Abfrage-Logs gegen die Modelle aus der Scanner-API prüfen."""
 from __future__ import annotations
 
-from . import dax, rayfin
+from . import dax, herkunft, rayfin
 from .checks import AppResult, Binding, group, check_app, usage, SEV_ORDER, CATEGORIES
 from .querylog import Client, is_service_principal, kennung
 from .tmdl import Model
@@ -75,7 +75,7 @@ def model_rows(models: list[Model], apps: list[AppResult]) -> list[dict]:
         rows.append({"model": m.name, "workspace": getattr(m, "workspace", ""), "tables": len(m.tables),
                      "measures": m.measure_count, "rls": None if getattr(m, "roles_unknown", False) else len(m.roles),
                      "clients": [a.name for a in users],
-                     "used": len(used), "error": getattr(m, "schema_error", "")})
+                     "used": len(used), "error": getattr(m, "schema_error", ""), "herkunft": herkunft.short(m)})
     rows.sort(key=lambda r: (-len(r["clients"]), r["workspace"], r["model"]))
     return rows
 

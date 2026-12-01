@@ -135,7 +135,7 @@ class Trend(unittest.TestCase):
 
     def test_first_run_has_no_trend(self):
         d = self.run_scan()
-        self.assertEqual(d["schema_version"], 3)
+        self.assertEqual(d["schema_version"], 4)
         self.assertIsNone(d["trend"]["previous"])
         self.assertEqual({r["first_seen"] for r in d["findings"]}, {d["run_date"]})
         with open(os.path.join(self.out, "befunde.csv"), encoding="utf-8") as fh:

@@ -50,6 +50,9 @@ und die Modell-Metadaten aus der Admin-Scanner-API. Am Ende steht ein Bericht in
 4. Verändert er Filter (ALL, REMOVEFILTERS, feste Werte) oder überschreibt er Measures?
 5. Rundet oder bereinigt er Werte schon in der Abfrage?
 
+Dazu die **Herkunft** der abgefragten Modelle (Thema Datenweg): lokale Dateien, persönliches OneDrive, eingegebene
+Daten, unbekannte Konnektoren, externe Quellen. Ohne Abruf bis zur Lakehouse-Tabelle.
+
 **Voraussetzungen**
 - Für den ganzen Tenant: Fabric-Administrator oder Service Principal mit Zugriff auf die Admin-APIs, dazu die
   Tenant-Einstellungen *Enhance admin APIs responses with detailed metadata* und
@@ -92,6 +95,9 @@ WRITE_DELTA = True                 # Befunde zusätzlich als Tabelle fabscan_fin
 AUSNAHMEN = "/lakehouse/default/Files/fabscan/fabscan-ausnahmen.json"   # begründet akzeptierte Befunde (optional)
 KLARNAMEN = False                  # True = Nutzerkennungen im Klartext statt als Pseudonym
 TREND = True                       # Vergleich mit dem letzten Lauf unter OUTPUT_DIR und verlauf.json
+HERKUNFT_ONLINE = True             # Herkunft hinter der Lakehouse-Tabelle: Dataflows und Shortcuts nachladen (nur lesend)
+SEVERITY = {}                      # Schwere je Regel anders als die Vorgabe, z. B. {"LIN-SRC-PERSONAL": "warn"}
+                                   # (fail, warn, info, off); der Bericht nennt jede Abweichung im Kopf
 """
 
 INSTALL = """
@@ -244,10 +250,27 @@ if not MONITORING and not QUERY_LOG_FILES:
 
 RUN = """
 # 3 · Prüfen und Bericht schreiben: bericht.html, zusammenfassung.md, befunde.json, befunde.csv
-from fabscan import ausnahmen, export, report, tenant, verlauf
+from fabscan import ausnahmen, checks, config, export, herkunft, report, tenant, verlauf
 
 clients = querylog.clients(entries, include_reports=INCLUDE_REPORT_QUERIES)
 apps = tenant.scan_tenant(models, clients, KLARNAMEN)
+try:      # eigene Tenant-ID aus dem Token, nur zur Prüfung der Fabric-SQL-Hostnamen
+    _tok = notebookutils.credentials.getToken("pbi").split(".")[1]
+    _tid = json.loads(base64.urlsafe_b64decode(_tok + "=" * (-len(_tok) % 4))).get("tid", "")
+except Exception:  # noqa: BLE001
+    _tid = ""
+_cat = herkunft.Catalog(tenant=_tid or "")
+if HERKUNFT_ONLINE:
+    _cat.loader = fsfetch.herkunft_loader(fsfetch.Fetcher(_NotebookAuth(), request=globals().get("FABSCAN_HTTP") or fsfetch.http,
+                                                          admin=False))
+herkunft_block = herkunft.pruefen(apps, _cat, KLARNAMEN)
+for n in _cat.notes:
+    print("Hinweis:", n)
+_sev, _sev_warns = config.parse_severity(SEVERITY, "SEVERITY")
+for w in _sev_warns:
+    print("Hinweis:", w)
+for _a in apps:
+    checks.apply_severity(_a, _sev)
 info = {"models": tenant.model_rows(models, apps), "scope": SCOPE}
 _rules, _warns = ausnahmen.load(AUSNAHMEN)
 for w in _warns:
@@ -260,7 +283,9 @@ coverage = tenant.coverage(models, apps, workspaces=len(ids),
                            days=DAYS, include_reports=INCLUDE_REPORT_QUERIES)
 _prev = verlauf.load_previous(verlauf.latest_run(OUTPUT_DIR, exclude=f"{OUTPUT_DIR}/{stamp}")) if TREND else None
 paths = export.write_run(apps, f"{OUTPUT_DIR}/{stamp}", "", REPORT_TITLE, info, scope=SCOPE,
-                         extra={"coverage": coverage, "ausnahmen": aus_info}, previous=_prev,
+                         extra={"coverage": coverage, "ausnahmen": aus_info, "herkunft": herkunft_block,
+                                "settings": {"severity": _sev} if _sev else {}, "klarnamen": KLARNAMEN},
+                         previous=_prev,
                          history_path=f"{OUTPUT_DIR}/{verlauf.HISTORY_FILE}" if TREND else None)
 with open(paths["html"], encoding="utf-8") as fh:
     html = fh.read()

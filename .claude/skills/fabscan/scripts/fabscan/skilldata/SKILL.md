@@ -29,7 +29,11 @@ python3 <SKILL_DIR>/run.py <repo-ordner> -o fabscan-bericht
 - Gefunden wird jede App mit `rayfin/rayfin.yml`, dazu die Semantikmodelle als TMDL (`*.SemanticModel`) im selben Repo.
   Liegt ein Modell woanders: `--models <ordner>` (Ordner mit Modellen oder direkt ein `X.SemanticModel`-Ordner).
 - `fabscan.json` im Scan-Ordner und je App im App-Ordner (Pfade relativ zur Datei, App-Werte gehen vor): `models`,
-  `connectors` und `visibleFilters` (feste Filter, die die App den Nutzern sichtbar anzeigt; sie werden zu ℹ).
+  `connectors`, `visibleFilters` (feste Filter, die die App den Nutzern sichtbar anzeigt; sie werden zu ℹ) und
+  `severity` (Schwere je Regel ändern, z. B. `{"LIN-SRC-PERSONAL": "warn"}`; der Bericht nennt das im Kopf).
+- Herkunft: fabscan liest die Partitionen der Modelle und verfolgt jede Tabelle bis zur Lakehouse-Tabelle oder zur
+  Quelle (Regeln `LIN-SRC-*` im Thema Datenweg). Pfade mit Nutzernamen erscheinen als Pseudonym. Mit `--herkunft`
+  (Anmeldung wie bei `fetch`) lädt fabscan dahinter Dataflows und Shortcuts nach, nur lesend.
 - Ergebnis im Ausgabeordner: `bericht.html` (Klartext, Datenweg, Fundstellen), `zusammenfassung.md`,
   `befunde.json`, `befunde.csv`.
 - Gibt es einen Ordner für Ausgabedateien (z. B. `/mnt/user-data/outputs` in claude.ai), dorthin schreiben, damit der
@@ -68,6 +72,9 @@ Je Befund im App-Code. Danach immer erneut prüfen und sagen, was sich geändert
 | `SEC-STORAGE` | Nur UI-Zustand speichern, keine Abfrageergebnisse. |
 | `SEC-SECRET`, `SEC-TRACKED` | Sofort melden. Nicht im Chat zitieren; Schlüssel austauschen lassen. |
 | `LIN-NO-MODEL` | Erklären, dass das Modell per Fabric-Git ins Repo gehört, oder `--models` nutzen. |
+| `LIN-SRC-PERSONAL`, `LIN-SRC-LOCAL` | Nur berichten: die Quelle des Modells gehört in eine Teamseite oder ein Lakehouse; das ändert der Modell-Owner. Pfade nicht im Klartext zitieren. |
+| `LIN-SRC-EMBEDDED` | Nur berichten: eingegebene Daten im Modell; echte Zahlen in eine gepflegte Quelle auslagern. |
+| `LIN-SRC-UNKNOWN`, `LIN-SRC-EXTERNAL` | Hinweise: Herkunft nicht erkennbar bzw. Quelle außerhalb von Fabric. |
 | `SEC-NO-RLS`, `SEC-HIDDEN` | Nur berichten: Änderungen am Modell (RLS, OLS) gehören zum Modell-Owner. |
 
 Nie deployen (`rayfin up`), nie Fabric-Items oder Modelle ändern, keine Geheimnisse ins Repo schreiben.

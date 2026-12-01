@@ -144,7 +144,8 @@ Datei schreiben, und `fabscan apps/` über mehrere Apps sieht sie alle.
     {"column": "'Calender'[Year]", "values": [2026]},
     {"column": "'Calender'[Month]", "values": [1, 2, 3, 4, 5, 6, 7, 8], "file": "*/pages/guv-*.dax"},
     "'Kalender'[Ist] = TRUE"
-  ]
+  ],
+  "severity": {"LIN-SRC-PERSONAL": "warn", "SEC-NO-RLS": "off"}
 }
 ```
 
@@ -152,6 +153,7 @@ Datei schreiben, und `fabscan apps/` über mehrere Apps sieht sie alle.
 | --- | --- |
 | `models` | Ordner mit `*.SemanticModel`-Ordnern oder direkt ein `X.SemanticModel`-Ordner |
 | `connectors` | Zuordnung `"<App-Ordner>:<Konnektor>"` oder `"<itemId>"` → Modellname (`displayName` aus `.platform`) |
+| `severity` | Schwere je Regel anders als die Vorgabe: `fail`, `warn`, `info` oder `off` (nicht melden). Gilt für alle Regeln. Der Bericht nennt jede Abweichung im Kopf („Regel X auf ⚠ gesetzt“), `befunde.json` unter `settings`, damit zwei Berichte vergleichbar bleiben. Im Notebook der Parameter `SEVERITY`, bei `fetch` die `fabscan.json` im aktuellen Ordner oder `--config` |
 | `visibleFilters` | Feste Filter, die die App den Nutzern sichtbar anzeigt (z. B. als Chip). Je Eintrag `column` als `'Tabelle'[Spalte]` (oder `table` und `column`), `values` (optional, ohne: jeder feste Wert dieser Spalte), `file` (optional, Dateimuster relativ zur App, Text oder Liste), oder ein DAX-Ausdruck als Text (`"'T'[S] = 1"`, `"'T'[S] IN {1, 2}"`, `"TREATAS({2026}, 'T'[Jahr])"`) |
 
 Ein fester Filter in einer Abfrage (`QRY-HARDCODED`), der zu `visibleFilters` passt, wird zum Hinweis ℹ „Fester
@@ -171,7 +173,7 @@ Jeder Lauf schreibt einen Ordner:
 | `befunde.json`, `befunde.csv` | Weiterverarbeitung: Power BI, Fabric App, Verlauf über die Zeit. `befunde.json` enthält zusätzlich `trend` und `themes` (Ampel je App) |
 | `verlauf.json` | Zeitreihe der letzten 52 Läufe: je Thema, wie viele Apps oder Clients rot, gelb oder grau waren, dazu Abdeckung |
 
-**Datenvertrag** (`schema_version` 3): eine Zeile je Befund mit den Spalten `run_id, run_date, source, scope,
+**Datenvertrag** (`schema_version` 4): eine Zeile je Befund mit den Spalten `run_id, run_date, source, scope,
 client, client_path, workspace, model, category, category_label, severity, rule, title, headline, why, todo,
 occurrences, runs, users, scanner_version, finding_id, status, exception_reason, exception_owner, exception_until,
 first_seen, theme`. `first_seen` ist der erste Lauf mit diesem Befund (aus dem Vorlauf übernommen, gleich `run_date`
@@ -179,11 +181,58 @@ heißt neu), `theme` das Thema der Ampel.
 `finding_id` bleibt über Läufe gleich, `status` ist `offen`, `akzeptiert` oder `abgelaufen`. Das Notebook schreibt
 dieselben Spalten in die Tabelle `fabscan_findings` (neue Spalten per `mergeSchema`). So kann ein Bericht oder eine
 Fabric App alle Läufe zeigen und „behoben“ von „akzeptiert“ unterscheiden.
+Seit Version 4 (fabscan 0.8) enthält `befunde.json`, wenn die Herkunft geprüft wurde, den Block `herkunft`
+(`abdeckung`, `knoten`, `kanten`) und bei geänderter Schwere `settings`; die Spalten bleiben gleich.
 
 **Abdeckung:** Im Tenant-Modus steht vor den Befunden, was der Lauf gesehen hat und was nicht: Workspaces mit und
 ohne Workspace Monitoring, Modelle (lesbar, nur mit Namen, nicht lesbar), Abfragen und Clients im Zeitraum, dazu
 ungeprüfte MDX-Abfragen, abgeschnittene Abfragen (mehr als 400 verschiedene je Client) und die ausgenommenen
 Berichtsabfragen.
+
+## Herkunft der Modelle (Lineage)
+
+Woher kommen die Zahlen des Modells, das eine App oder ein Client abfragt? fabscan liest dafür die Partitionen und
+Expressions des Modells (TMDL im Repo, getDefinition im Workspace-Modus, M-Ausdrücke der Scanner-API) und verfolgt
+jede Modelltabelle zurück:
+
+```
+App → Konnektor → Semantikmodell → Modelltabelle → Lakehouse- oder Warehouse-Tabelle → Quelle
+```
+
+Ohne weitere Abrufe reicht der Weg bis zur Lakehouse-Tabelle (Direct Lake) oder bis zur Quelle, die das Modell
+selbst nennt (Import). **Dahinter** (seit 0.8.1) lädt fabscan nach, wer die Lakehouse-Tabelle füllt: Dataflows Gen2
+(mit und ohne CI/CD, beide Zielformate), Dataflows Gen1 und Shortcuts, rekursiv bis Tiefe 4 und nur entlang gefundener
+Kanten. Das passiert bei `fabscan fetch` von selbst (abschalten mit `--herkunft-offline`), im Repo-Lauf mit
+`--herkunft` (Anmeldung wie bei `fetch`), im Notebook mit `HERKUNFT_ONLINE = True`. Nur GET und getDefinition; ein
+Fehler bei einem Objekt (z. B. 400 auf `warehouses` ohne Kapazität, 401 auf einen Gen1-Export) wird zum Hinweis und
+hält den Rest nicht auf; 429 wird wie bei `fetch` mit Retry-After wiederholt. Workspaces ohne Zugriff erscheinen als
+„Fabric, ohne Zugriff“ (`LIN-SRC-UNKNOWN`), ein Dataflow Gen1 im Weg als `LIN-SRC-GEN1` ℹ. Fabric-SQL-Endpunkte erkennt fabscan am Hostnamen und leitet den Workspace daraus ab (nicht
+dokumentiert; geprüft gegen die eigene Tenant-ID, sonst Rückfall „Workspace unbekannt“). Was Lakehouses über
+Notebooks, Pipelines oder Uploads befüllt, wertet fabscan nicht aus; der Bericht sagt dann „Herkunft geprüft bis
+Lakehouse“.
+
+| Regel | Vorgabe | Auslöser |
+| --- | --- | --- |
+| `LIN-SRC-PERSONAL` | ✗ | Quelle im persönlichen OneDrive (`…-my.sharepoint.com/personal/…`, auch über `Web.Contents`): die Zahlen einer geteilten App hängen am Konto einer Person |
+| `LIN-SRC-LOCAL` | ⚠ | `File.Contents`, `Folder.Files` oder ein Laufwerkspfad (`C:\`, `\\server`): Gateway und Rechner im Datenweg |
+| `LIN-SRC-EMBEDDED` | ⚠ | Daten im Modell selbst („Daten eingeben“, `Binary.FromText`, `#table` mit Zeilen) |
+| `LIN-SRC-UNKNOWN` | ℹ | Konnektor nicht erkannt (eigene Konnektoren), Quelle nicht lesbar; grau, wenn keine Tabelle eine Herkunft hat |
+| `LIN-SRC-GEN1` | ℹ | Dataflow Gen1 im Datenweg (nur mit Nachladen): Hinweis für eine spätere Umstellung |
+| `LIN-SRC-EXTERNAL` | ℹ | Datenbank, Web, OData, ADX außerhalb von Fabric (Eventhouse, OneLake und SQL-Endpunkte in Fabric zählen nicht) |
+
+Kein Befund: im Modell erzeugte Tabellen (Kalender aus `List.Dates`, leere Tabellen, berechnete Tabellen,
+Kennzahlen-Tabellen). Die Befunde hängen am Modell, nicht am Tabellennamen (stabile Befund-ID), und die
+Maßnahmenliste bündelt sie je Modell für die Modell-Verantwortlichen. Die Schwere lässt sich je Regel über
+`severity` ändern.
+
+Im Bericht steht je App eine **Spaltenansicht** Quelle | Dataflow | Lakehouse | Modelltabelle | App, dazu die Wege als
+Tabelle. Pfade unter `C:\Users\<name>\` und OneDrive-Adressen unter `/personal/<konto>/` erscheinen als Pseudonym wie
+Nutzerkennungen aus den Logs (Klartext nur mit `--klarnamen`). M-Code selbst steht nie im Bericht. Im Tenant-Bericht
+zeigt die Modell-Übersicht zusätzlich eine Kurzform der Herkunft je Modell; Befunde gibt es nur für Modelle, die
+Clients abfragen.
+
+Der Parser für M und TMDL stammt aus dem Lineage-Notebook „Lineage: Dataflows (Gen1/Gen2), Semantikmodelle und
+Shortcuts“ von **Artur König** (Contributor, MIT-Lizenz) und ist für fabscan angepasst (`fabscan/herkunft.py`).
 
 ## Ampel je Thema, Maßnahmen und Trend
 
@@ -193,7 +242,7 @@ Statt einer Gesamtnote beantwortet der Bericht fünf Fragen je App oder Client:
 | --- | --- | --- | --- |
 | Eine Zahl | Rechnet die App selbst oder verändert sie Kennzahlen? | Measure überschrieben, Modell-Kennzahl anders nachgerechnet | Modell nicht gefunden, nur MDX |
 | Zeilensicherheit | Sieht jeder nur, was er sehen darf? | App-Identität am Modell, Service Principal auf RLS-Modell | Modell nicht gefunden, Rollen nicht lesbar |
-| Datenweg | Kommt alles aus dem Modell? | Feld oder Tabelle fehlt, Quelle am Modell vorbei mit App-Identität | kein Modell zugeordnet |
+| Datenweg | Kommt alles aus dem Modell, und woher kommt das Modell? | Feld oder Tabelle fehlt, Quelle am Modell vorbei mit App-Identität, Modell liest aus persönlichem OneDrive | kein Modell zugeordnet, Herkunft des Modells nicht erkennbar |
 | Abfluss | Gehen Daten ohne Anmeldung, an fremde Server, in den Browser? | Geheimnis im Code, anonyme Datenrolle | Tenant: das Log kennt keine Ergebnismengen |
 | Zuordnung | Wie sicher ist, wer der Client ist? | entfällt | Client ohne Anwendungsnamen; im Tenant immer mindestens ⚠ (Name kommt vom Client) |
 
@@ -252,6 +301,9 @@ nennt der Bericht, damit veraltete auffallen.
 | `CALC-TS` | ⚠/ℹ | TypeScript rechnet mit Abfragefeldern |
 | `LIN-MISSING-TABLE`, `LIN-MISSING-FIELD` | ✗ | Verweis existiert im Modell nicht |
 | `LIN-NO-MODEL`, `LIN-OTHER-SOURCE` | ⚠ | Modell nicht im Repo, Datenweg am Modell vorbei |
+| `LIN-SRC-PERSONAL` | ✗ | Modell liest aus persönlichem OneDrive (einstellbar über `severity`) |
+| `LIN-SRC-LOCAL`, `LIN-SRC-EMBEDDED` | ⚠ | Modell liest lokale Dateien bzw. enthält eingegebene Daten |
+| `LIN-SRC-UNKNOWN`, `LIN-SRC-EXTERNAL`, `LIN-SRC-GEN1` | ℹ | Herkunft nicht erkennbar (auch: Workspace ohne Zugriff), Quelle außerhalb von Fabric, Dataflow Gen1 im Weg |
 | `SEC-AUTH` | ✗/⚠/ℹ | Repo: App-Identität statt angemeldeter Nutzer; bei `application` ist das der Besitzer des App-Items. Tenant: Service Principal, ⚠ nur auf einem Modell mit RLS (RLS filtert Service Principals nicht), sonst ℹ |
 | `SEC-ANON` | ✗/⚠ | `@role('anonymous', …)` an einer Entität: Daten ohne Anmeldung erreichbar. ✗ an einer Konnektor-Entität (Daten aus Fabric), sonst ⚠ (eigener Titel bei update, delete, `*`). Wirkt nur mit dem Tenant-Schalter für anonymen Zugriff, den fabscan im Repo nicht sieht |
 | `SEC-BUILD` | ℹ | Delegierter Semantikmodell-Connector: jeder App-Nutzer braucht Build, und Build gilt auch für Excel, XMLA und REST |
@@ -273,7 +325,7 @@ Eintrag in den Tenant-Logs steckt, hängt davon ab, was der Client meldet.
 
 ```bash
 cd fabric-app-scanner
-python3 -m unittest discover -s tests          # 128 Tests
+python3 -m unittest discover -s tests          # 154 Tests
 python3 -m fabscan skill --ziel ../.claude/skills/fabscan   # Skill im Repo aktualisieren
 python3 -m fabscan skill --zip ../downloads/fabscan-skill.zip
 python3 -m fabscan notebook -o ../downloads/fabscan_tenant.ipynb
@@ -282,4 +334,4 @@ python3 -m fabscan notebook -o ../downloads/fabscan_tenant.ipynb
 Die Testdaten unter `tests/fixtures/` haben absichtlich kein `.platform`, damit eine Fabric-Git-Integration sie nicht
 als Item übernimmt; die Tests legen eine Kopie mit den richtigen Namen an.
 
-Lizenz: MIT · Daten-WG Knowledge Kitchen
+Lizenz: MIT · Daten-WG Knowledge Kitchen. Contributor: Artur König (Parser für die Herkunft, `fabscan/herkunft.py`).

@@ -31,7 +31,10 @@ THEME_OF_RULE = {
                           "SEC-NOAUTH", "SEC-REDIRECT")},
     # Datenweg
     **{r: "weg" for r in ("LIN-MISSING-TABLE", "LIN-MISSING-FIELD", "LIN-UNKNOWN-REF", "LIN-NO-MODEL", "LIN-OTHER-SOURCE",
-                          "LIN-LOCAL-DATA", "LIN-NO-RAYFIN", "LIN-NO-QUERY", "LIN-CALCGROUP", "LIN-MDX")},
+                          "LIN-LOCAL-DATA", "LIN-NO-RAYFIN", "LIN-NO-QUERY", "LIN-CALCGROUP", "LIN-MDX",
+                          # Herkunft des Modells (0.8)
+                          "LIN-SRC-LOCAL", "LIN-SRC-PERSONAL", "LIN-SRC-EMBEDDED", "LIN-SRC-UNKNOWN", "LIN-SRC-EXTERNAL",
+                          "LIN-SRC-GEN1")},
     # Abfluss
     **{r: "abfluss" for r in ("SEC-SECRET", "SEC-TRACKED", "SEC-ANON", "SEC-EXTERNAL", "SEC-CDN", "SEC-STORAGE",
                               "SEC-HTML", "SEC-ASSETS", "SEC-DATAFILE", "SEC-FETCH", "LIN-FULL-TABLE")},
@@ -40,6 +43,8 @@ _CATEGORY_FALLBACK = {"calc": "zahl", "deviation": "zahl", "query": "zahl", "lin
 
 # Wer handelt, und wie groß ist der Schritt ungefähr (Maßnahmenliste)
 OWNER = {"SEC-NO-RLS": "Modell", "SEC-HIDDEN": "Modell", "SEC-BUILD": "Modell", "LIN-MISSING-TABLE": "App und Modell",
+         **{r: "Modell" for r in ("LIN-SRC-LOCAL", "LIN-SRC-PERSONAL", "LIN-SRC-EMBEDDED", "LIN-SRC-UNKNOWN",
+                                  "LIN-SRC-EXTERNAL", "LIN-SRC-GEN1")},
          "LIN-MISSING-FIELD": "App und Modell", "QRY-SHADOW": "App und Modell", "DEV-NAME": "App und Modell",
          "CALC-DEFINE": "App und Modell", "CALC-PROJ": "App und Modell"}
 EFFORT = {"SEC-SECRET": "klein", "SEC-TRACKED": "klein", "SEC-CDN": "klein", "SEC-ASSETS": "klein", "SEC-PASSWORD": "klein",
@@ -47,7 +52,16 @@ EFFORT = {"SEC-SECRET": "klein", "SEC-TRACKED": "klein", "SEC-CDN": "klein", "SE
           "CALC-RAW": "groß", "CALC-TS": "mittel", "CALC-DEFINE": "mittel", "CALC-PROJ": "mittel", "DEV-NAME": "mittel",
           "DEV-TRANSFORM": "klein", "LIN-NO-MODEL": "klein", "LIN-MISSING-TABLE": "klein", "LIN-MISSING-FIELD": "klein",
           "LIN-OTHER-SOURCE": "groß", "LIN-LOCAL-DATA": "mittel", "SEC-NO-RLS": "mittel", "SEC-CLIENT-RLS": "groß",
-          "SEC-HIDDEN": "mittel", "SEC-EXTERNAL": "mittel", "SEC-STORAGE": "klein", "SEC-HTML": "mittel"}
+          "SEC-HIDDEN": "mittel", "SEC-EXTERNAL": "mittel", "SEC-STORAGE": "klein", "SEC-HTML": "mittel",
+          "LIN-SRC-LOCAL": "mittel", "LIN-SRC-PERSONAL": "mittel", "LIN-SRC-EMBEDDED": "mittel", "LIN-SRC-GEN1": "groß"}
+
+
+def _group_head(f: Finding) -> str:
+    """Herkunft (LIN-SRC-*): eine Überschrift je Regel statt je Quelle, für Ampel-Gründe und Maßnahmenliste."""
+    if not f.rule.startswith("LIN-SRC-"):
+        return ""
+    from .texts import RULES
+    return (RULES.get(f.rule) or {}).get("group", "")
 
 
 def theme_of(f: Finding) -> str:
@@ -60,6 +74,8 @@ def _color(a: AppResult, f: Finding) -> str | None:
         return "rot"
     if f.severity != "warn":
         return None
+    if f.default:                                        # Schwere in fabscan.json gesetzt: ⚠ heißt gelb
+        return "gelb"
     if f.rule == "DEV-NAME":                              # Kennzahl mit Modellnamen anders gerechnet
         return "rot"
     if f.rule == "SEC-AUTH" and a.origin == "log":       # Service Principal auf einem Modell mit RLS
@@ -93,10 +109,21 @@ def _grey(a: AppResult) -> dict[str, str]:
             out["zuordnung"] = "Client meldet keinen Anwendungsnamen"
     elif a.rayfin is None:
         out["zuordnung"] = "keine rayfin/rayfin.yml"
+    her = a.meta.get("herkunft") or []
+    if her and not any(h.get("mit_herkunft") for h in her) and any(h.get("tabellen") for h in her):
+        out.setdefault("weg", "Herkunft des Modells nicht erkennbar")
     if not a.bindings and a.origin == "repo":
         out.setdefault("weg", "keine Datenquelle gefunden")
         out.setdefault("zahl", "keine Datenquelle gefunden")
     return out
+
+
+def reach(a: AppResult) -> str:
+    """Zusatz zur Ampel Datenweg: wie weit die Herkunft geprüft ist („Herkunft geprüft bis Lakehouse“)."""
+    her = [h for h in a.meta.get("herkunft") or [] if h.get("reach")]
+    if not her:
+        return ""
+    return "Herkunft geprüft " + ("bis Lakehouse" if any(h["reach"] == "bis Lakehouse" for h in her) else "bis zur Quelle")
 
 
 def theme_status(a: AppResult) -> dict[str, tuple[str, list[str]]]:
@@ -106,7 +133,7 @@ def theme_status(a: AppResult) -> dict[str, tuple[str, list[str]]]:
     for f in a.findings:
         c = _color(a, f)
         if c:
-            head = plain(f, a.origin)["head"]
+            head = _group_head(f) or plain(f, a.origin)["head"]
             if head not in hits[theme_of(f)][c]:
                 hits[theme_of(f)][c].append(head)
     if a.origin == "log":
@@ -138,10 +165,12 @@ def actions(apps: list[AppResult], trend: dict | None = None) -> list[dict]:
             if f.severity not in ("fail", "warn"):
                 continue
             model_scoped = OWNER.get(f.rule) == "Modell"
-            key = (f.rule, f.severity, models[0] if model_scoped else "", plain(f, a.origin)["head"])
+            # Herkunft: je Regel und Modell eine Maßnahme, Quellen als Fundstellen (nicht je Quelle eine Zeile)
+            head = _group_head(f) or plain(f, a.origin)["head"]
+            key = (f.rule, f.severity, models[0] if model_scoped else "", head)
             g = groups.get(key)
             if g is None:
-                t = plain(f, a.origin)
+                t = dict(plain(f, a.origin), head=head)
                 who = OWNER.get(f.rule, "App")
                 if a.origin == "log":
                     who = f"Modell-Verantwortliche ({a.meta.get('workspace')})" if who != "App" else \

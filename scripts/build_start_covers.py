@@ -9,7 +9,8 @@ Ablage: assets/start/covers/<feed-id>.webp; build_start_feed.js nimmt sie vorran
 Neue Beitraege: URL in TEXTY eintragen (optional Grafik in ART), vorher den
 Seiten-Screenshot mit render_start_shots.py erzeugen.
 
-Aufruf im Repo-Root:  python scripts/build_start_covers.py
+Aufruf im Repo-Root:  python scripts/build_start_covers.py [url ...]
+(mit URLs nur diese Titelbilder, sonst alle aus TEXTY)
 Braucht Playwright und eine aktuelle assets/start/feed-data.js.
 """
 import base64
@@ -49,7 +50,7 @@ TEXTY = [
     "pdoom-ki-risiko.html", "power_bi_einsteiger_guide_v4.html", "powerbi_praxis_pfad.html",
     "blog/ibcs-reporting-power-bi.md", "visuals-sicherheit.html", "daten-wg-agenda.html",
     "business-chart-builder-anleitung.html", "mockupkitchen-post.html", "pnl-schnellstart.html",
-    "chartkitchen-schnellstart.html",
+    "chartkitchen-schnellstart.html", "fabscan.html",
 ]
 # Ressort-Farben (dunkel, hell) passend zu den Ressorts der Startseite
 RCOL = {
@@ -78,7 +79,7 @@ def slug(u: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", u.lower().replace(".html", "")).strip("-")
 
 
-def main() -> int:
+def main(only: list[str]) -> int:
     src = (START / "feed-data.js").read_text(encoding="utf-8")
     feed = json.loads(src[src.index("["): src.rindex("]") + 1])
     hat = data_uri(START / "hat.svg")
@@ -87,7 +88,7 @@ def main() -> int:
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         page = b.new_page(viewport={"width": 960, "height": 600})
-        for u in TEXTY:
+        for u in [u for u in TEXTY if not only or u in only]:
             item = next((i for i in feed if i["url"] == u), None)
             art = ROOT / ART.get(u, f"assets/start/shots/p-{slug(u)}.webp")
             if not item or not art.exists():
@@ -108,4 +109,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

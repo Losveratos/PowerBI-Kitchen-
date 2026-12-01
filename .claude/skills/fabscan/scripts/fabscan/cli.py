@@ -17,7 +17,8 @@ import json
 import os
 import sys
 
-from . import __version__, ausnahmen, checks, config, export, fetch, querylog, report, scanapi, tenant, tmdl, verlauf
+from . import (__version__, ausnahmen, checks, config, export, fetch, herkunft, querylog, report, scanapi, tenant, tmdl,
+               verlauf)
 
 
 def _scan_parser(prog: str) -> argparse.ArgumentParser:
@@ -45,6 +46,10 @@ def _scan_parser(prog: str) -> argparse.ArgumentParser:
                     help="ohne Trend und ohne verlauf.json")
     ap.add_argument("--klarnamen", action="store_true",
                     help="Nutzerkennungen im Klartext (Standard: Pseudonym, App-IDs bleiben)")
+    ap.add_argument("--herkunft", action="store_true",
+                    help="Herkunft hinter der Lakehouse-Tabelle nachladen: Dataflows und Shortcuts per Fabric-API "
+                         "(nur lesend, Anmeldung wie bei fetch). Ohne den Schalter keine API-Aufrufe")
+    ap.add_argument("--tenant", help="Tenant-ID für --herkunft (sonst AZURE_TENANT_ID bzw. aus dem Token)")
     ap.add_argument("--html", help=argparse.SUPPRESS)   # Altaufrufe: einzelne Dateien
     ap.add_argument("--json", help=argparse.SUPPRESS)
     ap.add_argument("-q", "--quiet", action="store_true", help="nur Pfade ausgeben")
@@ -76,7 +81,7 @@ def cmd_scan(argv) -> int:
     for sr in a.scan_result:
         models += scanapi.load_scan(sr)
 
-    apps, tenant_info = [], None
+    apps, tenant_info, app_sev = [], None, {}
     if root:
         app_dirs = checks.find_apps(root)
         if a.app:
@@ -93,6 +98,7 @@ def cmd_scan(argv) -> int:
                 print(f"Konfiguration: {err}", file=sys.stderr)
                 return 2
             apps.append(checks.scan_app(d, root, app_models, app_cfg.connectors, app_cfg.visible_filters))
+            app_sev[apps[-1].name] = app_cfg.severity
     for w in cfg.warnings:
         print(f"Hinweis {w}", file=sys.stderr)
     if a.query_log or (a.scan_result and not apps):
@@ -101,10 +107,21 @@ def cmd_scan(argv) -> int:
             entries += querylog.load_log(ql)
         log_apps = tenant.scan_tenant(models, querylog.clients(entries, include_reports=a.include_reports), a.klarnamen)
         apps += log_apps
-        tenant_info = {"models": tenant.model_rows(models, log_apps), "scope": "Tenant"}
 
     try:
-        extra = {"ausnahmen": _apply_ausnahmen(apps, a.ausnahmen, root, os.getcwd())}
+        cat = _catalog(a, online=fetch.Fetcher(fetch.Auth(a.tenant), admin=False) if a.herkunft else None)
+    except fetch.FetchError as err:
+        print(f"Herkunft: {err}", file=sys.stderr)
+        return 2
+    her = herkunft.pruefen(apps, cat, a.klarnamen)
+    for n in cat.notes:
+        print(f"Hinweis {n}", file=sys.stderr)
+    settings = _severity(apps, cfg.severity, app_sev)
+    if a.query_log or (a.scan_result and not [x for x in apps if x.origin == "repo"]):
+        tenant_info = {"models": tenant.model_rows(models, [x for x in apps if x.origin == "log"]), "scope": "Tenant"}
+    try:
+        extra = {"ausnahmen": _apply_ausnahmen(apps, a.ausnahmen, root, os.getcwd()), "herkunft": her,
+                 "settings": settings, "klarnamen": a.klarnamen}
     except ValueError as err:
         print(err, file=sys.stderr)
         return 2
@@ -135,6 +152,29 @@ def cmd_scan(argv) -> int:
     else:
         print(paths["html"])
     return _fail_code(apps, a.fail_on)
+
+
+def _catalog(a, tenant_id: str = "", online=None) -> herkunft.Catalog:
+    """Katalog für die Herkunft. Ohne online (Vorgabe) keine API-Aufrufe; mit einem Fetcher lädt er Workspaces entlang
+    der gefundenen Kanten nach (Dataflows, Shortcuts). Die Tenant-ID dient der Prüfung der Fabric-SQL-Hostnamen."""
+    cat = herkunft.Catalog(tenant=tenant_id or getattr(a, "tenant", "") or os.environ.get("AZURE_TENANT_ID", ""))
+    if online is not None:
+        cat.tenant = cat.tenant or online.tenant_id()
+        cat.loader = fetch.herkunft_loader(online)
+    return cat
+
+
+def _severity(apps, root: dict, per_app: dict | None = None) -> dict:
+    """Schwere aus fabscan.json anwenden (je App die zusammengeführte Einstellung). Rückgabe: settings für Bericht
+    und befunde.json, nur die Abweichungen von der Vorgabe."""
+    per_app = per_app or {}
+    for x in apps:
+        checks.apply_severity(x, per_app.get(x.name, root) if x.origin == "repo" else root)
+    out = {"severity": dict(sorted((root or {}).items()))}
+    extra = {n: m for n, m in per_app.items() if m and m != root}
+    if extra:
+        out["severity_apps"] = extra
+    return out if out["severity"] or extra else {}
 
 
 def _previous(path: str, out_dir: str, off: bool) -> dict | None:
@@ -230,10 +270,21 @@ def cmd_fetch(argv, fetcher=None) -> int:
                     help="ohne Trend und ohne verlauf.json")
     ap.add_argument("--klarnamen", action="store_true",
                     help="Nutzerkennungen im Klartext (Standard: Pseudonym, App-IDs bleiben)")
+    ap.add_argument("--config", help=f"{config.FILE_NAME} mit severity (Standard: {config.FILE_NAME} im aktuellen Ordner)")
+    ap.add_argument("--herkunft-offline", dest="herkunft_offline", action="store_true",
+                    help="Herkunft nur aus den Modellen, ohne Dataflows und Shortcuts nachzuladen")
     ap.add_argument("--ohne-admin", "--no-admin", dest="no_admin", action="store_true",
                     help="Admin-API überspringen: nur Workspaces mit eigenem Zugriff, Modelle per getDefinition. "
                          "Ohne den Schalter wechselt fetch bei 401/403 der Admin-API von selbst in diesen Modus.")
     a = ap.parse_args(argv)
+    cfg_path = a.config or (config.FILE_NAME if os.path.exists(config.FILE_NAME) else "")
+    try:
+        cfg = config.load(cfg_path, os.path.dirname(os.path.abspath(cfg_path))) if cfg_path else config.Config()
+    except ValueError as err:
+        print(f"Konfiguration: {err}", file=sys.stderr)
+        return 2
+    for w in cfg.warnings:
+        print(f"Hinweis {w}", file=sys.stderr)
     f = fetcher or fetch.Fetcher(fetch.Auth(a.tenant), admin=False if a.no_admin else None)
     if fetcher is not None and a.no_admin:
         f.admin, f.mode = False, "workspace"
@@ -263,12 +314,17 @@ def cmd_fetch(argv, fetcher=None) -> int:
         return 2
     entries = querylog.load_log(rows)
     log_apps = tenant.scan_tenant(models, querylog.clients(entries, include_reports=a.include_reports), a.klarnamen)
+    cat = _catalog(a, f.tenant_id(), online=None if a.herkunft_offline else f)
+    her = herkunft.pruefen(log_apps, cat, a.klarnamen)
+    f.notes += [n for n in cat.notes if n not in f.notes]
+    settings = _severity(log_apps, cfg.severity)
     scope = "Tenant" if f.mode == "admin" else "Workspaces"
     title = a.title or ("Tenant-Prüfbericht Fabric Apps" if f.mode == "admin"
                         else "Prüfbericht Fabric Apps (Workspaces mit eigenem Zugriff)")
     info = {"models": tenant.model_rows(models, log_apps), "scope": scope}
     try:
-        extra = {"ausnahmen": _apply_ausnahmen(log_apps, a.ausnahmen, os.getcwd())}
+        extra = {"ausnahmen": _apply_ausnahmen(log_apps, a.ausnahmen, os.getcwd()), "herkunft": her,
+                 "settings": settings, "klarnamen": a.klarnamen}
     except ValueError as err:
         print(err, file=sys.stderr)
         return 2

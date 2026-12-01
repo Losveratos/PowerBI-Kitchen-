@@ -1,7 +1,9 @@
 """Semantikmodell aus TMDL (Fabric-Git-/PBIP-Ordner) oder model.bim lesen.
 
 Gelesen wird nur, was der Scanner braucht: Tabellen, Spalten, Measures,
-Ausblendungen, Berechnungsgruppen und RLS-Rollen.
+Ausblendungen, Berechnungsgruppen und RLS-Rollen, dazu für die Herkunft (herkunft.py)
+die Partitionen und Expressions. Das Lesen der Partitionen folgt dem Lineage-Notebook von
+Artur König (MIT), siehe herkunft.py.
 """
 from __future__ import annotations
 
@@ -47,6 +49,12 @@ class Model:
     # Power BI fragt sie mit ab, ausgeblendet sind sie fast immer: kein Befund SEC-HIDDEN.
     helper_columns: set = field(default_factory=set)
     folder: str = ""        # absoluter Pfad des *.SemanticModel-Ordners (leer bei Scan-Ergebnis/Abruf)
+    # Herkunft: je Tabelle die Partitionen ({"name", "kind", "body", "entityName", "schemaName", "expressionSource"}),
+    # dazu die Expressions (Name → M-Code). Leer, wenn die Quelle keine liefert (INFO.VIEW, alte Scans).
+    partitions: dict = field(default_factory=dict)
+    expressions: dict = field(default_factory=dict)
+    item_id: str = ""        # Fabric-Item-ID, wenn bekannt (Scan, getDefinition)
+    workspace_id: str = ""
 
     def add_helper(self, table: str, column: str) -> None:
         if table and column:
@@ -90,9 +98,52 @@ def _depth(line: str) -> int:
     return d
 
 
+RE_TMDL_EXPR = re.compile(r"(?m)^expression\s+('(?:[^']|'')+'|\"[^\"]+\"|[^\s=]+)\s*=")
+RE_TMDL_PART = re.compile(r"(?m)^\s*partition\s+('(?:[^']|'')+'|\"[^\"]+\"|[^\s=]+)\s*=\s*(\w+)")
+RE_TMDL_POLICY = re.compile(r"(?ms)^\trefreshPolicy\b(.*?)(?=^\t\S|\Z)")
+
+
+def _unq(name: str) -> str:
+    name = name.strip()
+    if len(name) > 1 and name[0] == name[-1] and name[0] in "'\"":
+        return name[1:-1].replace("''", "'")
+    return name
+
+
+def read_partitions(text: str) -> list[dict]:
+    """Partitionen einer Tabellendatei (TMDL). body ist der Text bis zur nächsten Partition (M-Code bei „m“).
+    Eine inkrementelle Aktualisierung (refreshPolicy mit sourceExpression) zählt als M-Partition."""
+    out = []
+    ms = list(RE_TMDL_PART.finditer(text))
+    for i, m in enumerate(ms):
+        body = text[m.end(): ms[i + 1].start() if i + 1 < len(ms) else len(text)]
+        part = {"name": _unq(m.group(1)), "kind": m.group(2), "body": body}
+        if part["kind"] == "entity":
+            for key in ("entityName", "schemaName", "expressionSource"):
+                v = re.search(r"(?m)^\s*" + key + r":\s*(.+?)\s*$", body)
+                part[key] = _unq(v.group(1)) if v else None
+        out.append(part)
+    pol = RE_TMDL_POLICY.search(text)
+    if pol and "sourceExpression" in pol.group(1):
+        out.append({"name": "refreshPolicy", "kind": "m", "body": pol.group(1)})
+    return out
+
+
+def read_expressions(text: str) -> dict[str, str]:
+    """expressions.tmdl → {Name: M-Code}."""
+    ms = list(RE_TMDL_EXPR.finditer(text))
+    return {_unq(m.group(1)): text[m.end(): ms[i + 1].start() if i + 1 < len(ms) else len(text)]
+            for i, m in enumerate(ms)}
+
+
 def _parse_tmdl_table(path: str, rel: str, model: Model) -> None:
     with open(path, encoding="utf-8-sig") as fh:
-        lines = fh.read().split("\n")
+        text = fh.read()
+    lines = text.split("\n")
+    head = re.search(r"(?m)^table\s+(.+?)\s*$", text)
+    parts = read_partitions(text)
+    if head and parts:
+        model.partitions[unquote_table(head.group(1))] = parts
     table: Table | None = None
     cur: Member | None = None
     cur_depth = 0
@@ -210,6 +261,17 @@ def _parse_bim(path: str, model: Model) -> None:
                                                      _join(ms.get("expression", "")), ms.get("formatString", ""),
                                                      ms.get("displayFolder", ""), file="model.bim")
         model.tables[tb.name.lower()] = tb
+        parts = []
+        for p in t.get("partitions", []) or []:
+            src = p.get("source") or {}
+            kind = src.get("type") or "m"
+            parts.append({"name": p.get("name", ""), "kind": kind, "body": _join(src.get("expression", "")),
+                          "entityName": src.get("entityName"), "schemaName": src.get("schemaName"),
+                          "expressionSource": src.get("expressionSource")})
+        if parts:
+            model.partitions[tb.name] = parts
+    for ex in mdl.get("expressions", []) or []:
+        model.expressions[ex.get("name", "")] = _join(ex.get("expression", ""))
     for r in mdl.get("roles", []):
         model.roles[r["name"]] = [(tp["name"], _join(tp.get("filterExpression", ""))) for tp in r.get("tablePermissions", [])]
     for rel in mdl.get("relationships", []):
@@ -250,6 +312,10 @@ def load_model(folder: str, root: str) -> Model:
         rel = os.path.join(definition, "relationships.tmdl")
         if os.path.exists(rel):
             _parse_relationships(rel, model)
+        exp = os.path.join(definition, "expressions.tmdl")
+        if os.path.exists(exp):
+            with open(exp, encoding="utf-8-sig") as fh:
+                model.expressions = read_expressions(fh.read())
     elif os.path.exists(os.path.join(folder, "model.bim")):
         _parse_bim(os.path.join(folder, "model.bim"), model)
     return model

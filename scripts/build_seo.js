@@ -30,6 +30,14 @@ const VISUALS = {
   'pnl-doku.html': 'P&L Statement byDatenWG', 'pnl-doku_en.html': 'P&L Statement byDatenWG',
 };
 
+// Werkzeuge, die keine Web-App sind (CLI, Skill, Notebook): Version aus der Quelle, nicht von Hand
+const fabscanVersion = (() => { try { return (fs.readFileSync('fabric-app-scanner/pyproject.toml', 'utf8').match(/^version\s*=\s*"([^"]+)"/m) || [])[1]; } catch { return undefined; } })();
+const SOFTWARE = {
+  'fabscan.html': { name: 'fabscan', version: fabscanVersion, os: 'Windows, macOS, Linux (Python 3.10+), Microsoft Fabric',
+    download: ['downloads/fabscan-skill.zip', 'downloads/fabscan_tenant.ipynb'], code: 'https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner' },
+};
+SOFTWARE['fabscan_en.html'] = SOFTWARE['fabscan.html'];
+
 const urlOf = f => SITE + f.replace(/(^|\/)index\.html$/, '$1');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = s => String(s || '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -83,6 +91,14 @@ function ldFor(f, h) {
       applicationCategory: 'BusinessApplication', applicationSubCategory: 'Power BI Custom Visual',
       operatingSystem: 'Microsoft Power BI', ...(img ? { image: img } : {}), publisher: ORG, author: { '@id': SITE + '#org' } };
 
+  if (SOFTWARE[f]) {
+    const s = SOFTWARE[f];
+    return { ...base, '@type': 'SoftwareApplication', ...page, name: s.name, alternateName: title,
+      applicationCategory: 'DeveloperApplication', operatingSystem: s.os,
+      ...(s.version ? { softwareVersion: s.version } : {}), downloadUrl: s.download.map(d => SITE + d),
+      codeRepository: s.code, license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true,
+      publisher: ORG, author: { '@id': SITE + '#org' } };
+  }
   const p = posts[f];
   if (p && p.type === 'werkzeug')
     return { ...base, '@type': 'WebApplication', ...page, applicationCategory: 'BusinessApplication',
