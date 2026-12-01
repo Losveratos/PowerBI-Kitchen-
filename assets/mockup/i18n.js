@@ -84,7 +84,7 @@
       slicerRemove: 'Slicer entfernen', filterMenu: 'Filter-Menü (Bookmark)', linkTo: 'Springt zu Seite', remove: 'entfernen',
       rmNewField: 'Entfernen', removeNamed: '{name} entfernen',
       // Erklärungen für Fachvokabular und Bedienelemente (Review 2.4): ein Satz je Element
-      export: 'Erzeugt die Übergabe für den Skill mockup-to-powerbi: Spec, Agent-Brief, Workshop-Doku und Seitenbilder (Strg+E)',
+      export: 'Erzeugt die Übergabe für den Bau (Power BI: Skill mockup-to-powerbi, Fabric App: dwg mockup import): Spec, Agent-Brief, Workshop-Doku und Seitenbilder, auch als ZIP (Strg+E)',
       addPage: 'Neue Seite anlegen (2×2 Kacheln)',
       pageGo: 'Zur Seite „{n}" wechseln',
       newMeasure: 'Kennzahl oder Dimension anlegen, die im Modell noch fehlt; sie wird im Export als „zu erstellen" geführt',
@@ -1095,7 +1095,7 @@
       slicerRemove: 'Remove slicer', filterMenu: 'Filter menu (bookmark)', linkTo: 'Jumps to page', remove: 'remove',
       rmNewField: 'Remove', removeNamed: 'Remove {name}',
       // Explanations for technical terms and controls (review 2.4): one sentence each
-      export: 'Creates the hand-over for the mockup-to-powerbi skill: spec, agent brief, workshop doc and page images (Ctrl+E)',
+      export: 'Creates the hand-over for the build (Power BI: mockup-to-powerbi skill, Fabric App: dwg mockup import): spec, agent brief, workshop doc and page images, also as a ZIP (Ctrl+E)',
       addPage: 'Add a new page (2×2 tiles)',
       pageGo: 'Go to page “{n}”',
       newMeasure: 'Create a measure or dimension that is still missing in the model; the export lists it as “to be created”',
