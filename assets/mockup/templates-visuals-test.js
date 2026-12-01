@@ -116,7 +116,12 @@ VT.list.forEach(x => {
 }
 // Seitenvorlagen registriert und versteckt
 ok(CAT.templates.filter(t => t.vtpl).length === VT.list.length && CAT.templates.filter(t => t.vtpl).every(t => t.hidden), 'Templates als versteckte Seitenvorlagen registriert');
-ok(VT.on === false, 'Template-Modus standardmäßig aus');
+// S13 (ab 1.0): IBCS-inspired Templates sind Vorgabe; nur ein bewusstes Aus wird gemerkt
+ok(VT.on === true, 'Template-Modus standardmäßig an');
+VT.setOn(false); ok(store['mockupkitchen.vtpl.v1'] === '0' && VT.on === false, 'Aus wird gemerkt');
+VT.setOn(true); ok(store['mockupkitchen.vtpl.v1'] === '1', 'An wird gemerkt');
+// M8: keine Browser-Rückfrage mehr im Template-Modus
+ok(!/\bconfirm\(/.test(fs.readFileSync(path.join(HERE, 'templates-visuals.js'), 'utf8')), 'templates-visuals.js ohne confirm()');
 
 console.log((failures ? 'FEHLER: ' : 'OK: ') + passed + ' bestanden, ' + failures + ' fehlgeschlagen');
 process.exit(failures ? 1 : 0);

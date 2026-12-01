@@ -127,13 +127,15 @@
   .zone.header.accent .vsw span.act{background:#0F1E2E}
   body.present .page .zone.header .vsw span{cursor:pointer}
   /* Einfach-Modus: nur das Wesentliche sichtbar */
-  .simple-sw{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg-card);padding:4px 11px 4px 6px;font-size:12px;font-weight:500;color:var(--ink-soft)}
-  .simple-sw:hover{background:var(--bg-soft)}
-  .simple-sw i{width:26px;height:15px;border-radius:999px;background:#C9C6BB;position:relative;transition:background .15s;flex:none}
-  .simple-sw i::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .15s}
-  .simple-sw[aria-checked="true"]{color:var(--ink)}
-  .simple-sw[aria-checked="true"] i{background:var(--ink)}
-  .simple-sw[aria-checked="true"] i::after{transform:translateX(11px)}
+  /* Schalter „Einfach / Alle Optionen“ (S6): beide Stufen sichtbar, die aktive dunkel hinterlegt */
+  .simple-sw{display:inline-flex;align-items:stretch;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg-card);padding:2px;font-size:12px;font-weight:500;color:var(--ink-soft);flex:none;white-space:nowrap}
+  .simple-sw .seg{padding:3px 9px;border-radius:999px;transition:background .15s,color .15s}
+  .simple-sw:hover .seg{color:var(--ink)}
+  .simple-sw[aria-checked="true"] .seg.a,.simple-sw[aria-checked="false"] .seg.b{background:var(--ink);color:#fff}
+  /* Kachelfenster: im Einfach-Modus nur Titel, Notiz, Workshop, Querfilter, Sprungziel und Beispielwerte */
+  body.simple .mk-adv{display:none!important}
+  body:not(.simple) .mk-simple-hint{display:none}
+  .mk-simple-hint{margin:10px 0 0}
   /* Farbschema im Dialog Neu */
   .tg-scheme{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
   .tg-scheme>span{font-size:11px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
@@ -142,9 +144,12 @@
   .tg-scheme .sw{display:inline-flex;width:38px;height:14px;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
   .tg-scheme .sw i{flex:1}
   body.present .simple-sw{display:none}
-  @media (max-width:1640px){.topbar input.name{flex:0 1 130px;width:130px;min-width:100px}.topbar{gap:6px}.topbar .btn{padding-left:9px;padding-right:9px}#btnTour .mkt-lbl{display:none}}
+  .topbar .btn,#btnExport{white-space:nowrap}
+  #btnExport{flex:none}
+  /* Bis 1640 px (M10): Version nur im Tooltip der Marke, engere Abstände; so bleibt die Kopfzeile bei 1440 px auch mit „Alle Optionen“ einzeilig */
+  @media (max-width:1640px){.topbar input.name{flex:0 1 130px;width:130px;min-width:90px}.topbar{gap:4px;padding-left:10px;padding-right:10px}.topbar .btn{padding-left:7px;padding-right:7px}#btnTour .mkt-lbl{display:none}.brand small{display:none}.brand{margin-right:2px}.simple-sw .seg{padding:3px 7px}}
   body.simple .px-adv,body.simple #btnImportTmdl,body.simple #dsTypo,body.simple #dsA11y,body.simple #secNav,body.simple #btnDiff,body.simple #btnGridCheck,body.simple #btnGridCheck2,body.simple #btnSplitRoot,body.simple .tab[data-tab="report"],
-  body.simple #dsFormat .field:has(#spPixel),body.simple #dsFormat .field:has(#spMargin),body.simple #dsFormat .grid3:has(#spMargin),body.simple #dsFormat .field:has(#defScenario),body.simple #uiScaleInfo,
+  body.simple:not([data-target="app"]) #dsFormat .field:has(#spPixel),body.simple #dsFormat .field:has(#spMargin),body.simple #dsFormat .grid3:has(#spMargin),body.simple #dsFormat .field:has(#defScenario),body.simple #uiScaleInfo,
   body.simple #secHeader .field:has(#hdNav),body.simple #secHeader .toggle:has(#hdNavAuto),body.simple #secHeader .grid2:has(#hdH),
   body.simple #secFilter .field:has(#ftHeadShow),body.simple #secFilter .field:has(#ftText),body.simple #secFilter .grid2:has(#ftHeadShow),body.simple #ftCollapsibleRow,
   body.simple #secFooter .grid2:has(#ffH),body.simple #dsColors .field:has(#dsNative),body.simple #dsSurface .field:has(#dsRadius),
@@ -205,11 +210,13 @@
       if (target === 'app') {
         c.navPos = 'burger'; c.header.navOn = false; c.filter.on = true; c.filter.side = 'burger';
         c.header.h = Math.max(+c.header.h || 56, 64);                 // App-Leiste: 96 px bei Full HD wie die dwg-Shell
-        s.pixel = { mode: 'lattice', n: 12 };                          // 12er-Pixelraster: Rechtecke gehen ohne Rundung in die App-Spec
       } else {
         if (c.navPos === 'burger') { c.navPos = 'header'; c.header.navOn = true; }
         if (c.filter.side === 'burger') c.filter.side = 'right';
       }
+      // Pixelraster nach der Vorgabe des Ziels (eine Stelle: PIXEL_DEFAULT in app.js). Bei App: Rechtecke ohne Rundung in der App-Spec
+      const px = MK.pixelDefault ? MK.pixelDefault(target) : (target === 'app' ? { mode: 'lattice', n: 12 } : null);
+      if (px && !(s.pixel && s.pixel.mode === 'lattice')) s.pixel = px;
     }
     if (o.demo && target === 'app') {
       if (!s.views.length) s.views = [{ id: MK.uid(), name: t('views.demo1'), filters: t('views.demo1f') }, { id: MK.uid(), name: t('views.demo2'), filters: t('views.demo2f') }];
@@ -246,11 +253,13 @@
     <div class="dlg-foot" style="flex-direction:column;align-items:stretch"><button class="btn accent full" id="tgGo"></button></div>
   </dialog>`);
   document.body.appendChild(dlg);
-  let dlgMode = 'new', dlgPick = 'pbi', dlgScheme = 'kitchen';
+  let dlgMode = 'new', dlgPick = 'pbi', dlgScheme = 'kitchen', dlgOpener = null;
+  // Fokus nach Schließen (✕, Esc, Wechseln) zurück auf den Auslöser (S5)
+  dlg.addEventListener('close', () => { const o = dlgOpener; dlgOpener = null; if (o && o.isConnected && o !== document.body) setTimeout(() => { try { o.focus({ preventScroll: true }); } catch (e) { /* weg */ } }, 0); });
   function pickScheme(k) { dlgScheme = k; $$('[data-tgscheme]', dlg).forEach(b => b.setAttribute('aria-pressed', b.dataset.tgscheme === k ? 'true' : 'false')); }
   function pickCard(k) { dlgPick = k; $$('.tg-card', dlg).forEach(b => { const on = b.dataset.tg === k; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; }); $('#tgOpt').closest('label').style.display = (dlgMode === 'new' && k !== 'app') ? 'none' : ''; }
   function openTargetDialog(mode) {
-    dlgMode = mode; const s = S();
+    dlgMode = mode; const s = S(); dlgOpener = document.activeElement;
     $('#dlgTargetH').textContent = t(mode === 'new' ? 'target.dlg.h' : 'target.dlg.switchH');
     $('#dlgTargetP').textContent = t(mode === 'new' ? 'target.dlg.p' : 'target.dlg.switchP');
     $('#tgGo').textContent = t(mode === 'new' ? 'target.dlg.create' : 'target.dlg.switch');
@@ -670,7 +679,7 @@
   // (Typografie, Pixelraster, Abstände, Barrierefreiheit, Vergleich, Workshop-Angaben, Engine-Wahl). Nichts geht verloren,
   // die Werte bleiben im Projekt; „Alle Optionen" zeigt alles wieder. Gemerkt je Browser.
   const SIMPLE_LS = 'mockupkitchen.simple.v1';
-  const ssw = el(`<button type="button" class="simple-sw hide-present" id="btnSimple" role="switch"><i></i><span></span></button>`);
+  const ssw = el(`<button type="button" class="simple-sw hide-present" id="btnSimple" role="switch"><span class="seg a"></span><span class="seg b"></span></button>`);
   { const help = $('#btnHelp'); if (help) help.insertAdjacentElement('beforebegin', ssw); else { const tb = $('.topbar'); if (tb) tb.appendChild(ssw); } }
   function setSimple(on, quiet) {
     document.body.classList.toggle('simple', !!on);
@@ -681,7 +690,9 @@
     if (!quiet) MK.toast(t(on ? 'simple.onToast' : 'simple.offToast'));
   }
   ssw.addEventListener('click', () => setSimple(!document.body.classList.contains('simple')));
-  function labelSimple() { ssw.querySelector('span').textContent = t('simple.on'); ssw.title = t('simple.tip'); ssw.setAttribute('aria-label', t('simple.on')); }
+  function labelSimple() { ssw.querySelector('.seg.a').textContent = t('simple.on'); ssw.querySelector('.seg.b').textContent = t('simple.off'); ssw.title = t('simple.tip'); ssw.setAttribute('aria-label', t('simple.aria')); }
+  // Version steht bei schmaler Kopfzeile nur im Tooltip der Marke (M10)
+  { const br = $('.topbar .brand'); if (br) br.title = 'MockupKitchen byDatenWG · v' + (window.MK_VERSION || ''); }
   { let st = null; try { st = localStorage.getItem(SIMPLE_LS); } catch (e) { st = null; } labelSimple(); setSimple(st !== '0', true); }
 
   // ------------------------------------------------------------------ Abgleich nach jedem Zeichnen

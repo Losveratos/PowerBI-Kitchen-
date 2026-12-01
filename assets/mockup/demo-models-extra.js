@@ -14,7 +14,8 @@
   // ------------------------------------------------------------------ Texte (flache Schlüssel wie i18n-app.js)
   // demo.mn.* sind Measure-Namen: catalog.js leitet daraus die Entsprechungen DE ↔ EN ab (fieldAliases), Vorlagen binden in beiden Sprachen
   const DE = {
-    'demo.models.guv': 'GuV-Dashboard', 'demo.models.stock': 'Lager und Bestände', 'demo.models.cash': 'Liquidität und Cashflow',
+    // Zwei GuV-Modelle eindeutig benannt (M8, ab 1.0); der Schlüssel für pnl überschreibt den Namen aus i18n.js
+    'demo.models.pnl': 'GuV kompakt (AC, PY, PL)', 'demo.models.guv': 'GuV mit Kontenplan (P&L Statement)', 'demo.models.stock': 'Lager und Bestände', 'demo.models.cash': 'Liquidität und Cashflow',
     'demo.x.accountsGuv': 'GuV-Konten mit Hierarchie L1 bis L3, Zeilentyp, Formel und Vorzeichen (Rollen des P&L Statement)',
     'demo.x.formula': 'Formel der Summen- und Kennzahlzeilen, z. B. [Umsatzerlöse] - [Materialaufwand]',
     'demo.x.parent': 'Elternkonto (alternativ zu den Ebenen)', 'demo.x.dispInv': 'Anzeige umkehren: Aufwand positiv zeigen',
@@ -48,7 +49,7 @@
     'demo.mn.dsoAc': 'DSO Tage AC', 'demo.mn.dpoAc': 'DPO Tage AC', 'demo.mn.netDebtAc': 'Nettoverschuldung AC',
   };
   const EN = {
-    'demo.models.guv': 'P&L dashboard', 'demo.models.stock': 'Inventory and stock', 'demo.models.cash': 'Liquidity and cash flow',
+    'demo.models.pnl': 'P&L compact (AC, PY, PL)', 'demo.models.guv': 'P&L with chart of accounts (P&L Statement)', 'demo.models.stock': 'Inventory and stock', 'demo.models.cash': 'Liquidity and cash flow',
     'demo.x.accountsGuv': 'P&L accounts with hierarchy L1 to L3, row type, formula and sign (roles of P&L Statement)',
     'demo.x.formula': 'Formula of subtotal and KPI rows, e.g. [Net sales] - [Material]',
     'demo.x.parent': 'Parent account (instead of the levels)', 'demo.x.dispInv': 'Display invert: show expenses as positive',

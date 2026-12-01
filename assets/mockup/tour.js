@@ -12,7 +12,9 @@
   if (I && I.dict) {
     Object.assign(I.dict.de, {
       'tour.btn': 'Tour',
-      'tour.btnTip': 'Essentials-Tour: das Wichtigste in zwei Minuten',
+      'tour.btnTip': 'Touren: Essentials (das Wichtigste in zwei Minuten) oder App-Tour (Fabric App)',
+      'tour.menu.ess': 'Essentials-Tour', 'tour.menu.essSub': 'Das Wichtigste in zwei Minuten',
+      'tour.menu.app': 'App-Tour', 'tour.menu.appSub': 'Fabric App: Burger-Menü, gespeicherte Filter, Handy',
       'tour.dialog': 'Geführte Tour',
       'tour.next': 'Weiter',
       'tour.back': 'Zurück',
@@ -61,7 +63,9 @@
     });
     Object.assign(I.dict.en, {
       'tour.btn': 'Tour',
-      'tour.btnTip': 'Essentials tour: the key parts in two minutes',
+      'tour.btnTip': 'Tours: essentials (the key parts in two minutes) or app tour (Fabric App)',
+      'tour.menu.ess': 'Essentials tour', 'tour.menu.essSub': 'The key parts in two minutes',
+      'tour.menu.app': 'App tour', 'tour.menu.appSub': 'Fabric App: burger menu, saved filters, phone',
       'tour.dialog': 'Guided tour',
       'tour.next': 'Next',
       'tour.back': 'Back',
@@ -151,6 +155,13 @@
 .mkt-offer .mkt-row{display:flex;gap:6px;justify-content:flex-end}
 body.present .mkt-offer{display:none}
 #btnTour .mkt-ic{display:inline-block;margin-right:4px}
+.mkt-menu{position:fixed;z-index:2147482950;min-width:240px;background:var(--bg-card,#fff);color:var(--ink,#0F1E2E);border:1px solid var(--line,#E4E2DA);
+  border-radius:10px;box-shadow:0 10px 28px rgba(15,30,46,.22);padding:4px;font-family:var(--ff-sans,system-ui,sans-serif);font-size:13px}
+.mkt-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:7px;padding:7px 10px;font:inherit;color:inherit;cursor:pointer}
+.mkt-menu button:hover,.mkt-menu button:focus-visible{background:var(--bg-soft,#F1F0EA);outline:none}
+.mkt-menu button b{display:block;font-weight:600}
+.mkt-menu button small{display:block;color:var(--ink-mute,#66707F);font-size:11.5px}
+body.present .mkt-menu{display:none}
 @media (prefers-reduced-motion: reduce){
   .mkt-spot,.mkt-card,.mkt-offer{transition:none}
 }`;
@@ -467,11 +478,37 @@ body.present .mkt-offer{display:none}
       b.type = 'button'; b.className = 'btn hide-present'; b.id = 'btnTour';
       b.innerHTML = '<span class="mkt-ic" aria-hidden="true">◎</span><span class="mkt-lbl"></span>';
       anchor.parentNode.insertBefore(b, anchor.nextSibling);
-      b.addEventListener('click', () => { lsSet('started'); start('essentials'); });
+      b.addEventListener('click', () => { if (menuEl) closeMenu(); else openMenu(b); });
     }
     const l = b.querySelector('.mkt-lbl'); if (l) l.textContent = t('tour.btn');
-    b.setAttribute('title', t('tour.btnTip'));
+    b.setAttribute('title', t('tour.btnTip')); b.setAttribute('aria-label', t('tour.btn')); b.setAttribute('aria-haspopup', 'menu');
     return b;
+  }
+  // Auswahl der Tour am Knopf (S13): Essentials oder App-Tour direkt, die zum Ziel passende steht oben
+  let menuEl = null;
+  function closeMenu(refocus) {
+    const m = menuEl; if (!m) return; menuEl = null; m.remove();
+    const b = $('#btnTour'); if (b) { b.setAttribute('aria-expanded', 'false'); if (refocus) b.focus({ preventScroll: true }); }
+    document.removeEventListener('mousedown', outside, true);
+  }
+  function outside(e) { if (menuEl && !menuEl.contains(e.target) && !(e.target.closest && e.target.closest('#btnTour'))) closeMenu(); }
+  function openMenu(b) {
+    injectStyle();
+    let app = false; try { const M = MKx(); app = !!(M && M.state && M.state.target === 'app'); } catch (e) { app = false; }
+    const ids = app ? ['app', 'essentials'] : ['essentials', 'app'];
+    const m = document.createElement('div'); m.className = 'mkt-menu'; m.setAttribute('role', 'menu'); m.setAttribute('aria-label', t('tour.btn'));
+    m.innerHTML = ids.map(id => { const k = id === 'app' ? 'app' : 'ess'; return '<button type="button" role="menuitem" data-tour="' + id + '"><b>' + esc(t('tour.menu.' + k)) + '</b><small>' + esc(t('tour.menu.' + k + 'Sub')) + '</small></button>'; }).join('');
+    m.addEventListener('click', e => { const x = e.target.closest('[data-tour]'); if (!x) return; const id = x.getAttribute('data-tour'); closeMenu(); lsSet('started'); start(id); });
+    m.addEventListener('keydown', e => {
+      const items = Array.from(m.querySelectorAll('[role="menuitem"]')); const i = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); }
+      else if (e.key === 'Tab') closeMenu();
+    });
+    document.body.appendChild(m); menuEl = m;
+    const r = b.getBoundingClientRect(); m.style.top = Math.round(r.bottom + 6) + 'px'; m.style.left = Math.round(Math.max(8, Math.min(r.left, window.innerWidth - m.offsetWidth - 8))) + 'px';
+    b.setAttribute('aria-expanded', 'true'); m.querySelector('button').focus();
+    document.addEventListener('mousedown', outside, true);
   }
 
   // ------------------------------------------------------------------ Angebot beim ersten Besuch
@@ -523,6 +560,7 @@ body.present .mkt-offer{display:none}
 
   window.MK_TOUR = {
     start(id) { return start(id || 'essentials'); },
+    openMenu() { const b = $('#btnTour'); if (b) openMenu(b); },
     stop() { stop(); },
     offer() { showOffer(); },
     tours,
