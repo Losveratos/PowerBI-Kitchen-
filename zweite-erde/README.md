@@ -6,14 +6,16 @@ Exoplanet Archive, Tabelle **Planetary Systems Composite Parameters (`pscomppars
 nachgebaut. Spaltennamen der Originalwerte sind die NASA-Namen, damit ein späterer Tausch gegen die Veranstalterdatei
 über `pl_name` einfach bleibt.
 
-Dieser Ordner enthält **nur die Datenaufbereitung**: Herkunftskennzeichen, abgeleitete Größen und Unsicherheiten.
-Bewertung, Ausschlusskriterien und Unsicherheitsmodell kommen in einem späteren Schritt.
+Der Ordner enthält zwei Stufen: die **Datenaufbereitung** (Herkunftskennzeichen, abgeleitete Größen,
+Unsicherheiten) und darauf die **Bewertung** mit Ausschlusskriterien und Unsicherheitsmodell. Eine Seite oder ein
+Bericht ist noch nicht gebaut.
 
 ## Pipeline
 
 ```bash
 python3 -I zweite-erde/scripts/fetch_nasa.py   # Rohdaten aus der TAP-Schnittstelle holen (Netz nötig)
 python3 -I zweite-erde/scripts/prepare.py      # planeten.csv und datenprofil.json schreiben (ohne Netz, deterministisch)
+python3 -I zweite-erde/scripts/model.py        # bewertung.csv und ergebnis.json schreiben (rund 50 Sekunden, fester Startwert)
 ```
 
 `fetch_nasa.py` fragt zuerst das Spaltenverzeichnis (`TAP_SCHEMA.columns`) ab und nimmt nur Spalten, die es dort gibt.
@@ -31,6 +33,12 @@ zweite-erde/
 ├── data/raw/abruf.json                    ← Zeitpunkt (UTC), Abfragen, Zeilenzahlen, URL
 ├── data/planeten.csv                      ← aufbereitet: Originalspalten + abgeleitete Spalten
 └── data/datenprofil.json                  ← Lücken, Herkunftsverteilungen, Plausibilitätsprüfungen
+├── scripts/model.py                       ← Ausschluss, Bewertung, Unsicherheitsmodell
+├── data/kriterien_quellen.json            ← Grenzwerte und Formeln aus der Literatur, je Eintrag Quelle und Belegstufe
+├── data/annahmen.json                     ← alle Stellschrauben des Modells (Gewichte, Kurven, Schwellen)
+├── data/referenz_sonnensystem.csv         ← 16 Körper des Sonnensystems als Probe (NASA-Faktenblätter)
+├── data/bewertung.csv                     ← Ergebnis je Planet (generiert)
+└── data/ergebnis.json                     ← Kennzahlen für Text und Diagramme (generiert)
 ```
 
 ## Quelle, Lizenz, Danksagung
@@ -113,4 +121,126 @@ Grenze. Fehler werden nirgends erfunden.
 
 ## Bewertung und Modell
 
-folgt
+Die Frage der Runde ist „Finde uns eine zweite Erde“. Wir beantworten sie in drei Stufen und sagen bei jedem Planeten
+dazu, wie sicher das Urteil ist. `bewertung.csv` und `ergebnis.json` sind **generiert** und werden nicht von Hand
+geändert; Zahlen in Texten kommen aus `ergebnis.json`.
+
+### Stufe 1 · Ausschluss: wo wir sicher nicht leben können
+
+Ein Planet gilt als **sicher ausgeschlossen**, wenn er in mindestens 95 % der Ziehungen (siehe Stufe 3) an
+mindestens einer harten Grenze scheitert. Hart ist nur, was eine Quelle als Grenze trägt.
+
+| Kriterium | Grenze | Warum | Quelle (`kriterien_quellen.json`) | Stufe |
+|---|---|---|---|---|
+| `zu_heiss` | mittlere Einstrahlung über der Grenze „Recent Venus“ | Wasser verdampft, Treibhaus läuft davon | `hz_kopparapu2014` | B |
+| `zu_kalt` | mittlere Einstrahlung unter der Grenze „Early Mars“ | auch ein dichtes CO₂-Treibhaus hält kein Wasser flüssig | `hz_kopparapu2014` | B |
+| `kein_fester_boden` | Radius über 3 Erdradien, Masse über 25 Erdmassen oder (beides gemessen) Dichte unter 2,8 g/cm³ bei über 1,8 Erdradien | außerhalb der beobachteten Gesteinsplaneten: Gas- oder Eishülle | `gestein_otegi2020` | B |
+| `schwerkraft` | über 4 g | Kreislauf und Gehen auf Dauer nicht möglich; für untrainierte Menschen liegt die Grenze tiefer | `schwerkraft_poljak2019` | C |
+| `luftlos` | Einstrahlung mehr als das Zehnfache der „Cosmic Shoreline“ | Fluchtgeschwindigkeit reicht nicht, um eine Atmosphäre zu halten | `atmosphaere_shoreline_zc17` | C |
+| `stern` | Pulsar, Weißer Zwerg, Riese oder Unterriese; Sterntemperatur über 7200 K oder unter 2300 K | **methodisch**: für diese Sterne gilt keine unserer Formeln | `hz_gueltigkeit_teff`, `stern_entwickelt_kompakt` | M |
+
+Die Einstrahlung ist über die Bahn gemittelt, S/√(1−e²). Die Grenzen der habitablen Zone gelten für 2600 bis 7200 K;
+zwischen 2300 und 2600 K (TRAPPIST-1 liegt bei 2566 K) rechnen wir mit den Werten für 2600 K weiter.
+
+Zwei weitere Klassen: **nicht bewertbar** (Einstrahlung, Sterntemperatur oder Radius und Masse fehlen, fast nur
+Microlensing-Planeten) und **eher nicht** (keine harte Grenze sicher verletzt, aber Chance unter 50 %, meist weil
+der Planet zwischen 1,6 und 3 Erdradien wahrscheinlich kein Gestein ist).
+
+### Stufe 2 · Bewertung: wie gut ist, was übrig bleibt
+
+Fünf Teilnoten zwischen 0 und 1, verbunden als **gewichtetes geometrisches Mittel** (eine schlechte Teilnote lässt
+sich nicht durch gute ausgleichen). Die Erde ergibt 100.
+
+| Teilnote | Gewicht | Verlauf | Quelle |
+|---|---|---|---|
+| Klima | 0,30 | 1 in der konservativen habitablen Zone, fällt bis zum Rand der optimistischen auf 0,25 | `hz_kopparapu2014` |
+| Atmosphäre | 0,25 | Wahrscheinlichkeit, eine Atmosphäre zu halten, aus Fluchtgeschwindigkeit, Einstrahlung und Sternleuchtkraft | `atmosphaere_shoreline_berta_thompson2026` (Preprint) |
+| Schwerkraft | 0,20 | 1 bei 0,8 bis 1,2 g; 0,3 bei 0,4 g; 0,5 bei 2 g; 0,05 bei 4 g | `schwerkraft_empfehlung` |
+| Bahn | 0,15 | 1 bis Exzentrizität 0,2, fällt auf 0,3 bei 0,7; Faktor 0,7 bei wahrscheinlicher Gezeitenbindung (Stern unter 0,42 Sonnenmassen) | `exzentrizitaet_bolmont2016`, `gezeitenbindung_kasting_barnes` |
+| Stern | 0,10 | 1 ab 4 Milliarden Jahren Lebensdauer auf der Hauptreihe, 0,3 bei 1 Milliarde | `stern_lebensdauer` |
+
+Gewichte und Kurven sind unsere Festlegung (Belegstufe M) und stehen in `data/annahmen.json`. Der Earth Similarity
+Index (Fassung des PHL aus Einstrahlung und Radius) läuft als Vergleichszahl `esi_phl` mit, geht aber nicht ein.
+
+### Stufe 3 · Unsicherheit: das statistische Modell
+
+Außer der Erde kennen wir keinen Planeten, auf dem Menschen leben können. Ein Modell, das Bewohnbarkeit aus Daten
+lernt, ist deshalb nicht möglich. Das Modell rechnet stattdessen aus, wie sicher die Grenzen bei heutiger
+Messgenauigkeit über- oder unterschritten sind. Je Planet werden 4.000 Fassungen gezogen:
+
+- **Messwerte** aus ihren Fehlerbalken (zweiteilige Normalverteilung für ungleiche Plus- und Minusfehler). Wo das
+  Archiv keinen Fehler nennt, gelten die Standardfehler aus `annahmen.json`.
+- **Radius und Masse**, vier Fälle (`datenlage`): beide gemessen; nur Radius gemessen (Masse aus dem Radius); nur
+  Masse bekannt (Radius aus der Masse, bei Mindestmassen mit zufälliger Bahnneigung); keines von beiden. Die vom
+  Archiv eingesetzten Schätzwerte verwenden wir nicht, sondern ziehen neu, getrennt für Gestein und Gashülle
+  (Otegi et al. 2020, Streuung nach Chen & Kipping 2017).
+- **Gestein oder nicht**: bei gemessener Dichte aus Dichte und Abstand zur Gesteinslinie; sonst eine
+  Wahrscheinlichkeit aus Radius (Mitte 1,6 Erdradien) oder Masse (Mitte 5 Erdmassen).
+
+Daraus je Planet:
+
+- **Chance** = Anteil der Ziehungen ohne Ausschluss (harte Grenzen und „kein Gestein“).
+- **Qualität** = Note der Ziehungen ohne Ausschluss (Median, 5. und 95. Perzentil).
+- **Erwartungswert** = Mittel über alle Ziehungen, ausgeschlossene zählen 0. Danach wird die Rangliste sortiert.
+- **Robustheit der Rangliste**: 2.000 andere Gewichtungen (Dirichlet um die Hauptgewichte); Spalte
+  `anteil_top10_bei_anderen_gewichten`. Dazu ein Szenario ohne Atmosphärennote (`rang_ohne_atmosphaerennote`),
+  weil die Frage, ob Planeten roter Zwerge ihre Atmosphäre behalten, offen ist.
+
+Rechengenauigkeit: zwei Hälften der Ziehungen weichen im Mittel um 0.04 Prozentpunkte voneinander ab;
+14 Planeten liegen so nah an der 95-%-Schwelle, dass sie je nach Hälfte die Klasse wechseln.
+
+### Probe am Sonnensystem
+
+`model.py` schickt 16 Körper des Sonnensystems durch dieselbe Rechnung und bricht ab, wenn die Erde nicht 100
+ergibt, die Venus nicht als zu heiß ausscheidet oder ein Gasplanet festen Boden bekommt. Ergebnis: Erde 100; Venus
+zu heiß; Merkur zu heiß und luftlos; Mond luftlos; alles ab Jupiter zu kalt. **Der Mars erreicht rund 77** und zeigt
+die Grenze des Verfahrens: Er liegt in der habitablen Zone, ist Gestein und hat eine Atmosphäre. Dass sie zu dünn zum
+Atmen und Wärmen ist, lässt sich aus Masse, Radius und Einstrahlung nicht ablesen. Die Note misst Voraussetzungen,
+nicht den Zustand eines Planeten.
+
+### Ergebnis (Abruf 2026-12-01, 6.470 Planeten bis zum Freeze)
+
+| Klasse | Planeten |
+|---|---|
+| sicher ausgeschlossen | 6.150 |
+| eher nicht | 139 |
+| Kandidat | 32 |
+| nicht bewertbar | 149 |
+
+| Kriterium | sicher verletzt | einziger Grund |
+|---|---|---|
+| zu heiß | 5.343 | 2.582 |
+| kein fester Boden | 2.514 | 145 |
+| Schwerkraft über 4 g | 530 | 0 |
+| Stern (methodisch) | 420 | 7 |
+| zu kalt | 358 | 20 |
+| luftlos | 271 | 0 |
+
+Ein Planet kann mehrere Grenzen verletzen. „Einziger Grund“ heißt: dieses Kriterium ist sicher verletzt, jedes
+andere zu weniger als 50 %.
+
+Zur Schwerkraft: Alle 530 Planeten mit sicher mehr als 4 g sind Gasriesen oder Braune Zwerge. Kein
+einziger Gesteinsplanet scheitert sicher an der Schwerkraft, weil Gestein bei wachsender Masse auch größer wird;
+die schwersten gemessenen Gesteinsplaneten liegen bei knapp 4 g. Von 1.302 wahrscheinlichen
+Gesteinsplaneten haben 77 wahrscheinlich mehr als 2 g.
+
+Rangliste, Robustheit und der Vergleich mit dem Earth Similarity Index stehen in `data/ergebnis.json`
+(`rangliste_top25`, `rangliste_ohne_atmosphaerennote_top15`, `esi_vergleich`).
+
+### Grenzen des Modells
+
+- **Auswahl, kein Abbild der Galaxis.** Transit- und Radialgeschwindigkeitsmessungen finden bevorzugt große, heiße,
+  sternnahe Planeten. Der hohe Anteil „zu heiß“ beschreibt den Katalog, nicht die Milchstraße.
+- **Fast alle Kandidaten kreisen um rote Zwerge**, weil dort kleine Planeten in der habitablen Zone am leichtesten zu
+  finden sind. Ob sie ihre Atmosphäre behalten, ist offen; die Atmosphärennote stützt sich auf einen Preprint
+  (Belegstufe C). Deshalb das Szenario ohne diese Note.
+- **Nur 5 von 32 Kandidaten haben gemessenen Radius und gemessene Masse.** Bei allen anderen ist die
+  Schwerkraft eine Schätzung mit breiter Spanne (`schwerkraft_g_p05`, `schwerkraft_g_p95`).
+- **Die 95-%-Schwelle, Gewichte und Kurven sind Festlegungen.** Sie stehen in `annahmen.json`; ein anderer Wert
+  ändert einzelne Einstufungen an der Grenze.
+- **Gezeitengebundene Planeten** könnten laut Yang et al. 2013 mehr Einstrahlung vertragen als unsere innere Grenze;
+  das Modell berücksichtigt das nicht.
+- **Unplausible Katalogwerte** (Dichte über 20 g/cm³ bei unter 100 Erdmassen) tragen das Kennzeichen
+  `dichte_unplausibel` und bleiben aus den Schwerkraft-Auswertungen heraus.
+- **Die Veranstalterdatei fehlt.** Sobald sie vorliegt, über `pl_name` abgleichen und den dort mitgelieferten
+  Earth-Similarity-Score neben `esi_phl` stellen.
