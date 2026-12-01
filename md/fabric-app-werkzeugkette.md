@@ -43,7 +43,7 @@ So entstehen die Fabric Apps und Power-BI-Berichte der Daten-WG: Aus einer Skizz
 | pbir CLI | genutzt | prüft und ändert PBIR-Berichte, `rebind`, testet jede Visual-Abfrage im Service (Showcase 282 von 282, Stand 25.11.2026) | Fehler findet die CLI, nicht das Publikum |
 | Git und GitHub | genutzt | Spec, PBIP und Visual-Code im Git, Tests per GitHub Actions | Releases mit Pull Request und grünem Test |
 | Template-Prüfstand | eigen | prüft je Template gegen die Referenz, App und Power BI nebeneinander, Messwerte | Wellenplan aus Befunden |
-| fabscan | eigen, CLI und Skill | Governance-Prüfung für Fabric Apps: Berechnungen in der App, Lineage, Sicherheit, veränderte Abfragen | Befunde mit stabiler ID, Ausnahmen mit Begründung |
+| fabscan 0.7.0 | eigen, CLI, Skill und Notebook | Governance-Prüfung für Fabric Apps, nur lesend, auch ohne Admin: Ampel je Thema (Eine Zahl, Zeilensicherheit, Datenweg, Abfluss, Zuordnung), Maßnahmen, Trend | im Tenant Abdeckung zuerst, Befunde mit stabiler ID, Ausnahmen mit Begründung |
 | Playwright | Microsoft | Browser-Tests und Screenshots | echtes Rendering belegt |
 | Claude Code und Fable | Anthropic | parallele Sessions, Skills für dwg, fabscan und Mockups, unabhängiges Review | der Mensch gibt Push, Merge und Deploy frei |
 
@@ -55,4 +55,5 @@ ChartKitchen und P&L Statement sind von IBCS inspiriert. Sie sind nicht zertifiz
 
 - HTML (maßgeblich): https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html
 - dwg cli: https://github.com/Losveratos/dwg-cli
+- fabscan (Governance-Prüfung, 0.7.0): [fabscan.md](fabscan.md) · https://datenwgknowledgekitchen.com/fabscan.html
 - ChartKitchen-Doku: [chartkitchen-doku.md](chartkitchen-doku.md) · P&L-Doku: [pnl-doku.md](pnl-doku.md)
