@@ -129,6 +129,24 @@ def main():
         "gemessen": r["datenlage"] == DATENLAGE[0],
     } for _, r in oben.iterrows()]
 
+    # ---------- Shortlist: alle Planeten ohne sicheren Ausschluss, mit allem, was die Filter und Karten brauchen
+    kurz = b[b["klasse"].isin(["kandidat", "eher_nicht"])].sort_values(
+        ["erwartungswert", "chance"], ascending=False, na_position="last")
+    kurzliste = [{
+        "name": r["pl_name"], "kl": KLASSEN.index(r["klasse"]),
+        "chance": round(100 * r["chance"]), "qual": n(r["qualitaet"], lambda v: round(v, 1)),
+        "q05": n(r["qualitaet_p05"], lambda v: round(v)), "q95": n(r["qualitaet_p95"], lambda v: round(v)),
+        "erw": round(r["erwartungswert"], 1), "erw_ohne": n(r["erwartungswert_ohne_atmosphaerennote"], lambda v: round(v, 1)),
+        "lj": n(r["sy_dist"], lambda v: sig(v * LJ_JE_PARSEC, 3)), "stern": r["sternklasse"],
+        "g": sig(r["schwerkraft_g_median"], 3), "g05": sig(r["schwerkraft_g_p05"], 2), "g95": sig(r["schwerkraft_g_p95"], 2),
+        "r": sig(r["radius_re_median"], 3), "m": sig(r["masse_me_median"], 3), "s": sig(r["einstrahlung_mittel_median"], 3),
+        "noten": [n(r["note_" + k], lambda v: round(v, 2)) for k in model.TEILNOTEN],
+        "dl": DATENLAGE.index(r["datenlage"]), "felsig": round(100 * r["p_felsig"]),
+        "risiko": r["groesstes_risiko"] if isinstance(r["groesstes_risiko"], str) else "",
+        "gebunden": bool(r["gezeitenbindung_wahrscheinlich"]), "jahr": n(r["disc_year"], int),
+        "umstritten": bool(r["pl_controv_flag"] == 1),
+    } for _, r in kurz.iterrows()]
+
     # ---------- Grenzen der habitablen Zone für die Sonne (Bezugslinien in den Punktwolken)
     hz = quellen["hz_kopparapu2014"]["werte"]
     io_, ik, ak, ao = model.hz_grenzen(hz, np.array([[5772.0]]), np.array([[1.0]]))
@@ -247,6 +265,7 @@ def main():
     z["mars_note"] = de(probe["Mars"]["erwartungswert"])
     z["mars_g"] = de(probe["Mars"]["schwerkraft_g_median"], 2)
     z["n_probe"] = de(len(probe))
+    z["n_kurz_nah"] = de(sum(1 for r in kurzliste if r["kl"] == 2 and r["lj"] is not None and r["lj"] <= 20))
     z["top10_stabil"] = de(sum(1 for r in rangliste if r["top10"] >= 99))
 
     daten = {
@@ -254,6 +273,8 @@ def main():
                  "stufen_anzahl": {str(k): int(v) for k, v in sorted(n_stufe.items())}},
         "p": planeten,
         "rangliste": rangliste,
+        "kurzliste": kurzliste,
+        "teilnoten": model.TEILNOTEN,
         "probe": [{"name": r["pl_name"], "klasse": r["klasse"], "gruende": r["sichere_gruende"],
                    "note": r["erwartungswert"], "g": r["schwerkraft_g_median"], "s": r["einstrahlung_mittel_median"],
                    "atm": r["atmosphaere_tatsaechlich"], "temp": r["oberflaechentemp_k"]} for r in erg["probe_sonnensystem"]],

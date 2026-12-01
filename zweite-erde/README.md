@@ -127,7 +127,13 @@ Grenze. Fehler werden nirgends erfunden.
 ## Die Story
 
 Hero mit Himmelskarte aller Planeten, fünf Akte (Katalog, Sieb, Schwerkraft, Chance mal Qualität, Rangliste), Probe
-am Sonnensystem, durchsuchbarer Planeten-Atlas, Grenzen und Quellen mit Belegstufe.
+am Sonnensystem, Shortlist mit Filtern, durchsuchbarer Planeten-Atlas, Grenzen und Quellen mit Belegstufe.
+
+Die **Shortlist** zeigt die Planeten ohne sicheren Ausschluss als Karten (Chance, Qualität mit Spanne, fünf
+Teilnoten, Schwerkraft mit Spanne, Datenlage, größtes Risiko). Filter: Mindest-Chance, Entfernung, Schwerkraft,
+Sternklasse, nur gemessene Masse und Radius, Atmosphärennote ab 0,5, ohne Gezeitenbindung; sortierbar, auch nach dem
+Erwartungswert ohne Atmosphärennote. Die Auswahl lässt sich als CSV speichern (Semikolon, Dezimalkomma). Die Daten
+stehen in `story_data.json` unter `kurzliste`.
 
 - `zweite-erde-story.html` und `data/story_data.json` sind **generiert** und werden nicht von Hand geändert.
 - **Keine Kennzahl steht als Ziffer im Text.** Zahlen sind Platzhalter `{{name}}` und kommen aus `zahlen` in

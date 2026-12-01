@@ -198,6 +198,52 @@ table.probe .num{text-align:right}
 table.probe .balken{display:inline-block;height:9px;background:var(--amber-soft);vertical-align:middle;margin-right:8px}
 .probe-wrap{overflow-x:auto}
 
+/* ---------- Shortlist ---------- */
+.kurz{max-width:1100px;margin:0 auto;padding:0 24px 50px}
+.kurz-filter{background:var(--surface);border:1px solid var(--ring);padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 28px}
+.kurz-f>label:not(.kurz-check),.kurz-f>.lab{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-chart);margin-bottom:8px}
+.kurz-f output{color:var(--amber-soft);font-weight:600;letter-spacing:0;text-transform:none;font-size:12.5px;margin-left:6px}
+.kurz-f input[type=range]{width:100%;accent-color:var(--amber-soft);height:22px}
+.kurz-f .seg{flex-wrap:nowrap}
+.kurz-f .seg button{padding:8px 10px;flex:1 1 auto;white-space:nowrap}
+.kurz-f select{width:100%;background:var(--bg);border:1px solid var(--ring);color:var(--ink);font-family:var(--mono);font-size:12.5px;padding:9px 10px;border-radius:0}
+.kurz-f select:focus,.kurz-f input:focus-visible,.kurz .seg button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+.kurz-check{display:flex;gap:9px;align-items:center;font-size:13.5px;color:var(--ink-2);cursor:pointer;margin-top:2px}
+.kurz-check+.kurz-check{margin-top:8px}
+.kurz-check input{width:17px;height:17px;accent-color:var(--amber-soft);flex:none}
+.kurz-kopf{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:16px 0 14px;font-family:var(--mono);font-size:12.5px;color:var(--muted-chart)}
+.kurz-kopf b{color:var(--ink);font-weight:600}
+.kurz-kopf .knopf{background:transparent;border:1px solid var(--ring);color:var(--ink-2);font-family:var(--mono);font-size:12px;padding:8px 13px;cursor:pointer;margin-left:8px}
+.kurz-kopf .knopf:hover{color:var(--ink);border-color:rgba(255,255,255,.32)}
+.kurz-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.kc{background:var(--surface);border:1px solid var(--ring);border-top:2px solid var(--amber);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.kc.k2{border-top-color:var(--amber-soft)}
+.kc-kopf{display:flex;gap:12px;align-items:flex-start}
+.kc-rang{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:4px;min-width:22px}
+.kc-name{flex:1;min-width:0}
+.kc-name h4{font-family:var(--sans);font-weight:700;font-size:18px;letter-spacing:-.015em;color:var(--ink);line-height:1.2}
+.kc-name small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted-chart);margin-top:4px;line-height:1.45}
+.kc-wert{text-align:right;font-family:var(--mono);line-height:1}
+.kc-wert b{display:block;font-size:30px;font-weight:600;color:var(--amber-soft);font-variant-numeric:tabular-nums}
+.kc.k1 .kc-wert b{color:var(--ink-2)}
+.kc-wert span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kc-zeile{display:grid;grid-template-columns:78px 1fr 92px;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted-chart)}
+.kc-zeile b{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.kc-zeile b small{font-weight:400;color:var(--muted);font-size:10.5px}
+.kc-bahn{height:8px;background:var(--grid);position:relative}
+.kc-bahn i{position:absolute;left:0;top:0;bottom:0;background:var(--amber-soft)}
+.kc-bahn u{position:absolute;top:-3px;bottom:-3px;border-left:1px solid var(--ink-2);border-right:1px solid var(--ink-2);background:rgba(255,255,255,.12)}
+.kc-noten{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border-top:1px solid var(--grid);padding-top:12px}
+.kc-note{font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;line-height:1.3}
+.kc-note .saeule{height:34px;background:var(--grid);position:relative;margin-bottom:5px}
+.kc-note .saeule i{position:absolute;left:0;right:0;bottom:0;background:var(--ink-2)}
+.kc-note.schwach .saeule i{background:var(--red)}
+.kc-note b{display:block;color:var(--ink-2);font-weight:400;font-variant-numeric:tabular-nums}
+.kc-fakten{font-family:var(--mono);font-size:11.5px;color:var(--muted-chart);line-height:1.6}
+.kc-fakten b{color:var(--ink-2);font-weight:400}
+.kc-tags{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:auto}
+.kurz-leer{grid-column:1/-1;background:var(--surface);border:1px solid var(--ring);padding:30px 24px;text-align:center;font-size:14.5px}
+
 /* ---------- Kästen, Grenzen, Tabellen, Glossar ---------- */
 .kasten{width:min(660px,calc(100vw - 32px));margin:32px auto;padding:20px 24px;background:var(--surface);border:1px solid var(--ring);border-left:3px solid var(--amber);border-radius:0}
 .kasten-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-soft);margin-bottom:10px}
@@ -252,7 +298,9 @@ footer a{color:var(--ink-2)}
   .fig .fig-title{position:static;left:auto;right:auto;top:auto;order:-1;padding:14px 10px 10px}
   .hero .home-pill{top:14px;left:12px;font-size:11px;padding:6px 12px;letter-spacing:.02em}
   .home-pill-wrap .home-pill{font-size:11px;padding:7px 14px}
-  .wide,.atlas{padding-left:10px;padding-right:10px}
+  .wide,.atlas,.kurz{padding-left:10px;padding-right:10px}
+  .kurz-liste{grid-template-columns:1fr}
+  .kurz-kopf .knopf{margin-left:0;margin-right:8px}
   #tip{white-space:normal;max-width:calc(100vw - 16px)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -542,6 +590,68 @@ footer a{color:var(--ink-2)}
       <tbody></tbody>
     </table>
   </div>
+</div>
+
+<!-- ================= SHORTLIST ================= -->
+<section class="prose" id="shortlist" style="padding-bottom:30px">
+  <div class="kicker">Zum Auswählen</div>
+  <h2>Die Shortlist: Ihre Bedingungen</h2>
+  <p class="lede">Die Rangliste in Akt 5 folgt unseren Gewichten. Hier stellen Sie Ihre eigenen Bedingungen.</p>
+  <p>Zur Auswahl stehen die {{n_rest}} Planeten ohne sicheren Ausschluss. Voreingestellt ist eine Chance von
+  mindestens 50 %, das ergibt die {{n_kandidat}} Kandidaten. Wer nur in der Nachbarschaft sucht, bis 20 Lichtjahre,
+  behält davon {{n_kurz_nah}}. Jede Karte zeigt Chance, Qualität mit Spanne und die fünf Teilnoten; eine rote Säule
+  markiert die schwächste Stelle unter 0,5.</p>
+</section>
+<div class="kurz" id="kurz">
+  <div class="kurz-filter" role="group" aria-label="Filter der Shortlist">
+    <div class="kurz-f">
+      <label for="kf-chance">Chance mindestens <output id="kf-chance-out" for="kf-chance"></output></label>
+      <input id="kf-chance" type="range" min="0" max="95" step="5" value="50">
+    </div>
+    <div class="kurz-f">
+      <div class="lab" id="kl-ent">Entfernung</div>
+      <div class="seg" role="group" aria-labelledby="kl-ent" data-f="ent">
+        <button data-v="0" aria-pressed="true">alle</button><button data-v="100" aria-pressed="false">bis 100 Lj</button>
+        <button data-v="50" aria-pressed="false">bis 50</button><button data-v="20" aria-pressed="false">bis 20</button>
+      </div>
+    </div>
+    <div class="kurz-f">
+      <div class="lab" id="kl-g">Schwerkraft</div>
+      <div class="seg" role="group" aria-labelledby="kl-g" data-f="g">
+        <button data-v="alle" aria-pressed="true">alle</button><button data-v="komfort" aria-pressed="false">0,8 bis 1,2 g</button>
+        <button data-v="bis15" aria-pressed="false">bis 1,5 g</button>
+      </div>
+    </div>
+    <div class="kurz-f">
+      <div class="lab" id="kl-stern">Stern</div>
+      <div class="seg" role="group" aria-labelledby="kl-stern" data-f="stern">
+        <button data-v="alle" aria-pressed="true">alle</button><button data-v="M" aria-pressed="false">rote Zwerge</button>
+        <button data-v="heller" aria-pressed="false">heller als M</button>
+      </div>
+    </div>
+    <div class="kurz-f">
+      <div class="lab">Nur Planeten mit</div>
+      <label class="kurz-check"><input type="checkbox" id="kf-gem"> gemessener Masse und Radius</label>
+      <label class="kurz-check"><input type="checkbox" id="kf-atm"> Atmosphärennote ab 0,5</label>
+      <label class="kurz-check"><input type="checkbox" id="kf-frei"> wahrscheinlich ohne Gezeitenbindung</label>
+    </div>
+    <div class="kurz-f">
+      <label for="kf-sort">Sortieren nach</label>
+      <select id="kf-sort">
+        <option value="erw">Erwartungswert</option>
+        <option value="erw_ohne">Erwartungswert ohne Atmosphärennote</option>
+        <option value="lj">Entfernung, nächste zuerst</option>
+        <option value="chance">Chance</option>
+        <option value="qual">Qualität</option>
+        <option value="g1">Schwerkraft, nächste an 1 g zuerst</option>
+      </select>
+    </div>
+  </div>
+  <div class="kurz-kopf">
+    <span id="kurz-zahl" role="status" aria-live="polite"></span>
+    <span><button class="knopf" id="kurz-reset" type="button">Filter zurücksetzen</button><button class="knopf" id="kurz-csv" type="button">Auswahl als CSV speichern</button></span>
+  </div>
+  <div class="kurz-liste" id="kurz-liste"></div>
 </div>
 
 <!-- ================= ATLAS ================= -->
@@ -1101,6 +1211,96 @@ const act5 = (function(){
 })();
 
 /* ================================================================
+   Shortlist mit Filtern
+================================================================ */
+(function kurzliste(){
+  const K = DATA.kurzliste, liste = $("#kurz-liste"), zahl = $("#kurz-zahl");
+  const chance = $("#kf-chance"), chanceOut = $("#kf-chance-out"), sort = $("#kf-sort");
+  const gem = $("#kf-gem"), atm = $("#kf-atm"), frei = $("#kf-frei");
+  const START = {chance:50, ent:"0", g:"alle", stern:"alle", sort:"erw"};
+  const seg = {ent:START.ent, g:START.g, stern:START.stern};
+  const NOTE_NAME = {klima:"Klima", atmosphaere:"Atmo­sphäre", schwerkraft:"Schwer­kraft", bahn:"Bahn", stern:"Stern"};
+  const STERN_TEXT = {M:"roter Zwerg", K:"oranger Zwerg", G:"sonnenähnlicher Stern", F:"heller Stern", "A/B":"sehr heißer Stern"};
+  const RISIKO = {wahrscheinlich_kein_gestein: p=>`größtes Risiko: kein Gestein (${100-p.felsig} %)`, zu_heiss:()=>"größtes Risiko: zu heiß",
+                  zu_kalt:()=>"größtes Risiko: zu kalt", stern:()=>"größtes Risiko: Stern", schwerkraft:()=>"größtes Risiko: Schwerkraft",
+                  kein_fester_boden:()=>"größtes Risiko: kein fester Boden", luftlos:()=>"größtes Risiko: luftlos"};
+  const iAtm = DATA.teilnoten.indexOf("atmosphaere");
+  const wert = p => sort.value === "erw_ohne" ? p.erw_ohne : p.erw;
+  function auswahl(){
+    const c = +chance.value, ent = +seg.ent;
+    const rows = K.filter(p=>
+      p.chance >= c
+      && (!ent || (p.lj != null && p.lj <= ent))
+      && (seg.g === "alle" || (seg.g === "komfort" ? p.g >= 0.8 && p.g <= 1.2 : p.g <= 1.5))
+      && (seg.stern === "alle" || (seg.stern === "M" ? p.stern === "M" : p.stern !== "M"))
+      && (!gem.checked || p.dl === 0)
+      && (!atm.checked || (p.noten[iAtm] != null && p.noten[iAtm] >= 0.5))
+      && (!frei.checked || !p.gebunden));
+    const nz = v => v == null ? -1 : v;
+    const s = sort.value;
+    rows.sort((a,b)=>
+      s === "lj" ? (a.lj == null) - (b.lj == null) || a.lj - b.lj :
+      s === "g1" ? Math.abs(a.g-1) - Math.abs(b.g-1) :
+      s === "chance" ? b.chance - a.chance || nz(b.erw) - nz(a.erw) :
+      s === "qual" ? nz(b.qual) - nz(a.qual) :
+      nz(wert(b)) - nz(wert(a)));
+    return rows;
+  }
+  function karte(p, i){
+    const noten = DATA.teilnoten.map((k,j)=>{ const v = p.noten[j];
+      return `<div class="kc-note${v != null && v < .5 ? " schwach" : ""}"><div class="saeule"><i style="height:${v == null ? 0 : Math.round(v*100)}%"></i></div>${NOTE_NAME[k]}<b>${v == null ? "–" : fmtN(v,2)}</b></div>`; }).join("");
+    const spanne = p.q05 != null ? `<u style="left:${p.q05}%;width:${Math.max(1, p.q95-p.q05)}%"></u>` : "";
+    const tags = [`<span class="tag k${p.kl}">${KL_TEXT[p.kl]}</span>`, `<span class="tag">${DL_TEXT[p.dl]}</span>`];
+    if (p.risiko && RISIKO[p.risiko]) tags.push(`<span class="tag">${RISIKO[p.risiko](p)}</span>`);
+    if (p.gebunden) tags.push(`<span class="tag">wahrscheinlich gezeitengebunden</span>`);
+    if (p.umstritten) tags.push(`<span class="tag k0">Existenz umstritten</span>`);
+    const w = wert(p);
+    return `<article class="kc k${p.kl}">
+      <div class="kc-kopf"><span class="kc-rang">${i+1}.</span>
+        <div class="kc-name"><h4>${p.name}</h4><small>${STERN_TEXT[p.stern] || "Stern unbekannt"} · ${p.lj == null ? "Entfernung unbekannt" : fmtG(p.lj)+" Lichtjahre"}${p.jahr ? " · entdeckt "+p.jahr : ""}</small></div>
+        <div class="kc-wert"><b>${w == null ? "–" : fmtN(w,0)}</b><span>${sort.value === "erw_ohne" ? "ohne Atm." : "Erwartung"}</span></div></div>
+      <div class="kc-zeile"><span>Chance</span><div class="kc-bahn"><i style="width:${p.chance}%"></i></div><b>${p.chance} %</b></div>
+      <div class="kc-zeile"><span>Qualität</span><div class="kc-bahn"><i style="width:${p.qual == null ? 0 : p.qual}%"></i>${spanne}</div><b>${p.qual == null ? "–" : fmtN(p.qual,0)} <small>${p.q05 != null ? p.q05+" bis "+p.q95 : ""}</small></b></div>
+      <div class="kc-noten">${noten}</div>
+      <div class="kc-fakten">Schwerkraft <b>${fmtG(p.g)} g</b> (${fmtG(p.g05)} bis ${fmtG(p.g95)}) · Radius <b>${fmtG(p.r)}</b> · Masse <b>${fmtG(p.m)}</b> · Licht <b>${fmtG(p.s)}×</b></div>
+      <div class="kc-tags">${tags.join("")}</div></article>`;
+  }
+  let aktuell = [];
+  function render(){
+    chanceOut.textContent = chance.value + " %";
+    aktuell = auswahl();
+    const nk = aktuell.filter(p=>p.kl===2).length;
+    zahl.innerHTML = `<b>${aktuell.length}</b> von ${K.length} Planeten erfüllen die Bedingungen · davon <b>${nk}</b> Kandidaten`;
+    liste.innerHTML = aktuell.length ? aktuell.map(karte).join("")
+      : `<div class="kurz-leer">Kein Planet erfüllt alle Bedingungen zugleich. Lockern Sie einen Filter, zum Beispiel die Entfernung oder die Schwerkraft.</div>`;
+  }
+  document.querySelectorAll("#kurz .seg").forEach(grp=>grp.addEventListener("click", ev=>{
+    const b = ev.target.closest("button"); if (!b) return;
+    seg[grp.dataset.f] = b.dataset.v;
+    grp.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); render();
+  }));
+  [chance, sort, gem, atm, frei].forEach(e=>e.addEventListener("input", render));
+  $("#kurz-reset").addEventListener("click", ()=>{
+    chance.value = START.chance; sort.value = START.sort; gem.checked = atm.checked = frei.checked = false;
+    Object.assign(seg, {ent:START.ent, g:START.g, stern:START.stern});
+    document.querySelectorAll("#kurz .seg").forEach(grp=>grp.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.v === START[grp.dataset.f])));
+    render();
+  });
+  $("#kurz-csv").addEventListener("click", ()=>{
+    const kopf = ["Platz","Planet","Urteil","Erwartungswert","Erwartungswert ohne Atmosphaerennote","Chance %","Qualitaet","Qualitaet von","Qualitaet bis",
+      "Entfernung Lichtjahre","Sternklasse","Schwerkraft g","Schwerkraft von","Schwerkraft bis","Radius Erdradien","Masse Erdmassen","Einstrahlung Erde=1",
+      ...DATA.teilnoten.map(k=>"Note "+k),"Datenlage","Gezeitenbindung wahrscheinlich"];
+    const de = v => v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : `"${String(v).replace(/"/g,'""')}"`;
+    const zeilen = aktuell.map((p,i)=>[i+1, p.name, KL_TEXT[p.kl], p.erw, p.erw_ohne, p.chance, p.qual, p.q05, p.q95, p.lj, p.stern, p.g, p.g05, p.g95, p.r, p.m, p.s,
+      ...p.noten, DL_TEXT[p.dl], p.gebunden ? "ja" : "nein"].map(de).join(";"));
+    const blob = new Blob(["\ufeff" + kopf.join(";") + "\r\n" + zeilen.join("\r\n")], {type:"text/csv;charset=utf-8"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "zweite-erde-shortlist.csv";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  });
+  render();
+})();
+
+/* ================================================================
    Atlas
 ================================================================ */
 (function atlas(){
@@ -1136,8 +1336,8 @@ const act5 = (function(){
     document.querySelectorAll("#atlas th").forEach(t=>t.removeAttribute("aria-sort"));
     th.setAttribute("aria-sort", dir<0 ? "descending" : "ascending"); render();
   }));
-  document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click", ()=>{
-    filt = b.dataset.f; document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed", x===b)); limit = 25; render(); }));
+  document.querySelectorAll("#atlas .seg button").forEach(b=>b.addEventListener("click", ()=>{
+    filt = b.dataset.f; document.querySelectorAll("#atlas .seg button").forEach(x=>x.setAttribute("aria-pressed", x===b)); limit = 25; render(); }));
   q.addEventListener("input", ()=>{ limit = 25; render(); });
   more.addEventListener("click", ()=>{ limit += 50; render(); });
   render();
