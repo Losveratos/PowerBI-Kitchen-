@@ -1,7 +1,7 @@
 /* MockupKitchen · IBCS-inspired Templates (ab 0.11.0)
  * Template-Modus der Vorlagenauswahl: zeigt die Templates von ChartKitchen byDatenWG und P&L Statement byDatenWG
  * (Daten: templates-visuals-data.js, erzeugt mit scripts/build_mockup_templates.mjs aus dem dwg-Template-Katalog)
- * und legt sie als Kachel an. Standard aus; der Schalter sitzt im Dialog „Vorlagen“ (gemerkt unter mockupkitchen.vtpl.v1).
+ * und legt sie als Kachel an. Standard an (ab 1.0, S13); der Schalter sitzt im Dialog „Vorlagen“ (gemerkt unter mockupkitchen.vtpl.v1).
  *
  * Je Template steht unten in MAP, welcher Kachel-Typ es trägt und welche Felder des Demo-Modells es bindet. Typ, Szenario
  * und Rollen folgen den Pflicht- und Empfehlungsrollen des Templates, die Schalter (Modus, Vergleich, Presets) kommen
@@ -32,7 +32,12 @@
     'vt.all': 'Alle', 'vt.ck': 'ChartKitchen', 'vt.pnl': 'P&L Statement',
     'vt.scopePage': 'Neue Seite', 'vt.scopeTile': 'Nur gewählte Kachel', 'vt.scopeTip': 'Wohin das Template kommt: ganze Seite (mit Kontextkarten) oder nur die gewählte Kachel.',
     'vt.demo': 'Beispieldaten: {m}', 'vt.needs': 'Braucht: {r}', 'vt.later': 'Im Bericht ergänzen: {r}',
-    'vt.askDemo': 'Das Template ist auf das Demo-Modell „{m}“ zugeschnitten. Jetzt laden? Felder anderer Seiten, die es dort nicht gibt, werden als fehlend markiert.',
+    'vt.ask.model': 'Das Template ist für das Demo-Modell „{m}“ gebaut, geladen ist „{c}“.',
+    'vt.ask.loss': 'Beim Wechsel verlieren diese Stellen Felder (im Export als fehlend gemeldet):',
+    'vt.ask.noLoss': 'Andere Seiten verlieren beim Wechsel keine Felder.',
+    'vt.ask.lossPage': 'Seite „{p}“: {n} Feld(er)', 'vt.ask.lossFilter': 'Filterbereich: {n} Feld(er)',
+    'vt.ask.switch': 'Modell „{m}“ laden und Template setzen',
+    'vt.ask.keep': 'Template setzen, „{c}“ behalten', 'vt.ask.keepSub': 'Rollen ohne passendes Feld bleiben offen',
     'vt.demoLoaded': 'Demo-Modell „{m}“ geladen',
     'vt.tileSet': 'Template {id} auf die Kachel gesetzt', 'vt.open': '{n} Rolle(n) noch offen: im Einrichten „Felder vorschlagen“',
     'vt.label': '{v} · {id} {t}', 'vt.badge.pbi': 'Power BI', 'vt.badge.app': 'Fabric App',
@@ -53,7 +58,12 @@
     'vt.all': 'All', 'vt.ck': 'ChartKitchen', 'vt.pnl': 'P&L Statement',
     'vt.scopePage': 'New page', 'vt.scopeTile': 'Selected tile only', 'vt.scopeTip': 'Where the template goes: the whole page (with context cards) or only the selected tile.',
     'vt.demo': 'Sample data: {m}', 'vt.needs': 'Needs: {r}', 'vt.later': 'Add in the report: {r}',
-    'vt.askDemo': 'This template is tailored to the demo model “{m}”. Load it now? Fields of other pages that it lacks are flagged as missing.',
+    'vt.ask.model': 'The template is built for the demo model “{m}”; “{c}” is loaded.',
+    'vt.ask.loss': 'Switching removes fields here (the export reports them as missing):',
+    'vt.ask.noLoss': 'Other pages keep all their fields when you switch.',
+    'vt.ask.lossPage': 'Page “{p}”: {n} field(s)', 'vt.ask.lossFilter': 'Filter area: {n} field(s)',
+    'vt.ask.switch': 'Load model “{m}” and set the template',
+    'vt.ask.keep': 'Set the template, keep “{c}”', 'vt.ask.keepSub': 'Roles without a matching field stay open',
     'vt.demoLoaded': 'Demo model “{m}” loaded',
     'vt.tileSet': 'Template {id} set on the tile', 'vt.open': '{n} role(s) still open: use “Suggest fields” in set-up',
     'vt.label': '{v} · {id} {t}', 'vt.badge.pbi': 'Power BI', 'vt.badge.app': 'Fabric App',
@@ -200,7 +210,7 @@
   }
 
   // ------------------------------------------------------------------ Modus und Dialog
-  let on = false; try { on = localStorage.getItem(LS) === '1'; } catch (e) { on = false; }
+  let on = true; try { on = localStorage.getItem(LS) !== '0'; } catch (e) { on = true; }   // Vorgabe an (S13): nur ein bewusstes Aus wird gemerkt
   let filter = 'all', scope = 'page';
   function setOn(b) { on = !!b; try { localStorage.setItem(LS, on ? '1' : '0'); } catch (e) { /* privat */ } render(); }
   const selLeaf = () => { const id = MK.sel; const f = id ? MK.findNode(id) : null; return f && f.node && f.node.type === 'leaf' ? f.node : null; };
@@ -265,23 +275,45 @@
     grid.innerHTML = groups.map(g => `<h3 class="vt-h">${esc(g.title)}</h3>` + g.items.map(card).join('')).join('');
     grid.classList.add('vt-grid');
   }
-  // Modell bereitstellen: leer → Demo des Templates laden; anderes, unverändertes Demo-Modell → nachfragen
+  // Modell bereitstellen: leer → Demo des Templates laden; anderes, unverändertes Demo-Modell → im Dialog wählen lassen (M8).
+  // Verglichen ohne source: darin steht der Anzeigename, und der hat sich mit 1.0 geändert.
+  const modelSig = m => JSON.stringify(Object.assign({}, m, { source: '' }));
   function pristineDemo() {
     const S = MK.state; if (!S.model || !(S.model.tables || []).length) return null;
-    const cur = JSON.stringify(S.model);
-    return CAT.demoModels.find(d => ['de', 'en'].some(l => JSON.stringify(d.build(l)) === cur)) || null;
+    const cur = modelSig(S.model);
+    return CAT.demoModels.find(d => ['de', 'en'].some(l => modelSig(d.build(l)) === cur)) || null;
   }
-  function ensureModel(id) {
-    const S = MK.state, m = MAP[id]; const want = CAT.demoModels.find(d => d.id === m.demo); if (!want) return true;
-    const empty = !S.model || !(S.model.tables || []).length;
-    if (!empty) {
-      const cur = pristineDemo();
-      if (!cur || cur.id === want.id) return true;                     // eigenes Modell: binden, was es gibt
-      if (!confirm(t('vt.askDemo', { m: want.label }))) return true;   // abgelehnt: mit dem geladenen Modell weiter
-    }
-    S.model = want.build(); S.demoId = want.id; MK.syncFieldFlags(); MK.toast(t('vt.demoLoaded', { m: want.label }));
+  // Was ein Template mit dem Modell vorhat: 'load' (kein Modell da), 'ask' (anderes Demo-Modell, unverändert), null (passt oder eigenes Modell)
+  function modelPlan(id) {
+    const S = MK.state, m = MAP[id]; const want = CAT.demoModels.find(d => d.id === m.demo); if (!want) return { want: null, mode: null };
+    if (!S.model || !(S.model.tables || []).length) return { want, mode: 'load' };
+    const cur = pristineDemo();
+    return { want, cur, mode: cur && cur.id !== want.id ? 'ask' : null };
+  }
+  function loadModel(want) {
+    const S = MK.state; S.model = want.build(); S.demoId = want.id; MK.syncFieldFlags(); MK.toast(t('vt.demoLoaded', { m: want.label }));
     const dsel = $('#demoModelSel'); if (dsel && [].some.call(dsel.options, o => o.value === want.id)) dsel.value = want.id;
-    return true;
+  }
+  // Felder, die beim Wechsel auf model verloren gingen, je Seite (die Seite bzw. Kachel, die das Template ersetzt, zählt nicht mit).
+  // Gezählt wird nur, was heute im Modell steht und dort fehlen würde; neu angelegte Felder bleiben.
+  function lossIn(model, skipPage, skipLeaf) {
+    const S = MK.state;
+    const has = f => {
+      if ((S.newFields || []).some(x => x.table === f.table && x.name === f.name)) return true;
+      const tb = (model.tables || []).find(x => x.name === f.table); if (!tb) return false;
+      const names = [f.name].concat(CAT.fieldAliases ? CAT.fieldAliases(f.name) : []);
+      return names.some(nm => tb.measures.some(x => x.name === nm) || tb.columns.some(x => x.name === nm));
+    };
+    const lost = f => (MK.fieldStatus ? MK.fieldStatus(f) !== 'missing' : true) && !has(f);
+    const out = [];
+    S.pages.forEach(p => {
+      if (p.id === skipPage) return; let n = 0;
+      MK.leaves(p.layout).forEach(l => { if (!l.visual || l.id === skipLeaf) return; Object.values(l.visual.roles || {}).forEach(list => (list || []).forEach(f => { if (lost(f)) n++; })); });
+      if (n) out.push(t('vt.ask.lossPage', { p: p.name, n }));
+    });
+    const fl = ((S.chrome.filter || {}).fields || []).filter(lost).length;
+    if (fl) out.push(t('vt.ask.lossFilter', { n: fl }));
+    return out;
   }
   function openRoles(v) {
     const def = CAT.byId[v.kind]; if (!def) return 0;
@@ -293,11 +325,32 @@
     const n = openRoles(v); MK.toast(t('vt.tileSet', { id }) + (n ? ' · ' + t('vt.open', { n }) : ''));
     return true;
   }
-  // Klick auf eine Template-Karte: zuerst hier (Capture), dann die Vorlagenlogik von app.js (data-tpl = vt-<id>)
+  // Klick auf eine Template-Karte (Capture, vor app.js): eine Rückfrage für alles, was das Template auslöst (M8). Sie nennt, ob
+  // Kacheln ersetzt werden, welches Demo-Modell das Template erwartet und welche Seiten beim Wechsel Felder verlieren, und bietet:
+  // Modell wechseln, Template ohne Modellwechsel (offene Felder) oder Abbrechen. Ohne Folgen keine Rückfrage.
   function onPick(e) {
     const el = e.target.closest && e.target.closest('[data-vtpl]'); if (!el) return;
-    const id = el.dataset.vtpl; ensureModel(id);
-    if (scope === 'tile' && selLeaf()) { e.stopPropagation(); e.preventDefault(); if (applyTile(id)) $('#dlgTemplates').close(); }
+    e.stopPropagation(); e.preventDefault();
+    const id = el.dataset.vtpl, x = BY[id]; const toTile = scope === 'tile' && !!selLeaf();
+    const leafId = toTile ? MK.sel : null, pageId = toTile ? null : MK.page().id;
+    const n = toTile ? 0 : MK.leaves(MK.page().layout).filter(l => l.visual).length;
+    const mp = modelPlan(id);
+    const run = useModel => {
+      if (useModel && mp.want && mp.mode) loadModel(mp.want);
+      if (toTile) applyTile(id); else if (MK.applyTemplate) MK.applyTemplate('vt-' + id, { confirmed: true });
+    };
+    $('#dlgTemplates').close();
+    if (mp.mode !== 'ask' && !n) { run(true); return; }
+    const text = [], list = [], actions = [];
+    if (n) text.push(t('ask.tplReplaceN', { n }));
+    if (mp.mode === 'ask') {
+      const loss = lossIn(mp.want.build(), pageId, leafId);
+      text.push(t('vt.ask.model', { m: mp.want.label, c: mp.cur.label }));
+      text.push(loss.length ? t('vt.ask.loss') : t('vt.ask.noLoss'));
+      list.push(...loss);
+      actions.push({ id: 'switch', label: t('vt.ask.switch', { m: mp.want.label }) }, { id: 'keep', label: t('vt.ask.keep', { c: mp.cur.label }), sub: t('vt.ask.keepSub') });
+    } else actions.push({ id: 'switch', label: t('ask.tplSet') });
+    MK.ask({ title: t('ask.tplTitle', { t: tplLabel(x) }), text, list, actions }).then(r => { if (r) run(r === 'switch'); });
   }
 
   function wire() {

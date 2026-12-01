@@ -86,6 +86,20 @@
     'tpl.t.wzCostDiv': 'Personalkosten je Bereich', 'tpl.t.wzCostDept': 'Personalkosten je Abteilung', 'tpl.t.wzEmployees': 'Mitarbeitende', 'tpl.t.wzHcAge': 'Headcount je Altersgruppe',
     'tpl.t.wzSessions': 'Sessions im Verlauf', 'tpl.t.wzConvChannel': 'Conversions je Kanal', 'tpl.t.wzCampaigns': 'Kampagnen: Budget gegen Plan', 'tpl.t.wzSpendConv': 'Budget gegen Conversions',
     'tpl.t.wzLanding': 'Landingpages', 'tpl.t.wzBounceDevice': 'Bounce-Rate je Gerät', 'tpl.t.wzPnlTable': 'GuV nach Konten', 'tpl.t.wzCostCenters': 'Kostenstellen gegen Plan', 'tpl.t.wzResult': 'Ergebnis',
+    // Platzhalter für Textkacheln (M9, ab 1.0): eine Kachel ohne Text käme leer im Bericht an und der Export warnte. Als tpl.t.*
+    // markiert (Standardtext): ein Sprachwechsel übersetzt sie, eigener Text löscht den Merker.
+    'tpl.t.wzPhMsg': 'Beispiel: Umsatz 4 % über Plan, getragen von Region Nord. Im Workshop durch die eigene Kernbotschaft ersetzen.',
+    'tpl.t.wzPhComment': 'Beispiel: Die Abweichung kommt vor allem aus einer Region. Im Workshop durch den eigenen Kommentar ersetzen.',
+    'tpl.t.wzPhDetail': 'Beispiel: Die Auswahl liegt 2 % unter Vorjahr. Im Workshop durch die eigene Aussage ersetzen.',
+    'tpl.t.wzPhMsgMgmt': 'Beispiel: Umsatz 4 % über Plan, Marge stabil. Region Nord trägt das Plus.',
+    'tpl.t.wzPhCommentMgmt': 'Beispiel: Die gewählte Region liegt 3 % unter Vorjahr, vor allem durch Zubehör.',
+    'tpl.t.wzPhDetailMgmt': 'Beispiel: Produktlinie Outdoor mit 1,2 Mio. Umsatz, 5 % über Plan.',
+    'tpl.t.wzPhMsgSales': 'Beispiel: Umsatz 6 % über Vorjahr, Neukunden im Mittelstand tragen das Wachstum.',
+    'tpl.t.wzPhCommentSales': 'Beispiel: Top-Kunden wachsen, Rabatte drücken die Marge um einen Punkt.',
+    'tpl.t.wzPhDetailSales': 'Beispiel: Produktlinie Outdoor mit Auftragseingang 8 % über Vorjahr.',
+    'tpl.t.wzPhMsgCost': 'Beispiel: Kosten 2 % über Plan, getrieben von Fremdleistungen in der IT.',
+    'tpl.t.wzPhCommentCost': 'Beispiel: Die Mehrkosten liegen fast ganz in zwei Kostenstellen.',
+    'tpl.t.wzPhDetailCost': 'Beispiel: Kontengruppe Material 3 % unter Plan.',
   });
   if (I.dict.en) Object.assign(I.dict.en, {
     'tip.new': 'New project with the start assistant: choose target, resolution, data, use case, pages and filters, or start without presets. A changed draft is only replaced after you confirm.',
@@ -147,6 +161,18 @@
     'tpl.t.wzCostDiv': 'Personnel cost by division', 'tpl.t.wzCostDept': 'Personnel cost by department', 'tpl.t.wzEmployees': 'Employees', 'tpl.t.wzHcAge': 'Headcount by age group',
     'tpl.t.wzSessions': 'Sessions trend', 'tpl.t.wzConvChannel': 'Conversions by channel', 'tpl.t.wzCampaigns': 'Campaigns: budget against plan', 'tpl.t.wzSpendConv': 'Budget against conversions',
     'tpl.t.wzLanding': 'Landing pages', 'tpl.t.wzBounceDevice': 'Bounce rate by device', 'tpl.t.wzPnlTable': 'P&L by account', 'tpl.t.wzCostCenters': 'Cost centres against plan', 'tpl.t.wzResult': 'Result',
+    'tpl.t.wzPhMsg': 'Example: revenue 4 % above plan, driven by region North. Replace it with your own key message in the workshop.',
+    'tpl.t.wzPhComment': 'Example: the variance comes mainly from one region. Replace it with your own comment in the workshop.',
+    'tpl.t.wzPhDetail': 'Example: the selection is 2 % below prior year. Replace it with your own statement in the workshop.',
+    'tpl.t.wzPhMsgMgmt': 'Example: revenue 4 % above plan, margin stable. Region North carries the gain.',
+    'tpl.t.wzPhCommentMgmt': 'Example: the selected region is 3 % below prior year, mainly due to accessories.',
+    'tpl.t.wzPhDetailMgmt': 'Example: product line Outdoor with 1.2 m revenue, 5 % above plan.',
+    'tpl.t.wzPhMsgSales': 'Example: revenue 6 % above prior year, new mid-market customers carry the growth.',
+    'tpl.t.wzPhCommentSales': 'Example: top customers grow, discounts cut the margin by one point.',
+    'tpl.t.wzPhDetailSales': 'Example: product line Outdoor with order intake 8 % above prior year.',
+    'tpl.t.wzPhMsgCost': 'Example: cost 2 % above plan, driven by external services in IT.',
+    'tpl.t.wzPhCommentCost': 'Example: the extra cost sits almost entirely in two cost centres.',
+    'tpl.t.wzPhDetailCost': 'Example: account group Material 3 % below plan.',
   });
 
   // ------------------------------------------------------------------ Bausteine
@@ -252,7 +278,19 @@
     if (kind === 'filter' && !src) return filterTree(th, phone, v);
     const tree = typeof src === 'string' ? tpl(src)() : typeof src === 'function' ? src() : null;
     if (!tree) return leaf();
-    return phone && !phoneSrc ? phonify(tree) : tree;
+    return fillTexts(phone && !phoneSrc ? phonify(tree) : tree, th);
+  }
+  // Textkacheln ohne Text bekommen einen Platzhalter je Thema (M9): Kernbotschaft, Kommentar oder Detailzeile, erkannt am Titel
+  // der Vorlage. Ohne eigenen Text des Themas gilt der allgemeine. So meldet ein frischer Export keine leere Textkachel.
+  const PH_THEME = { mgmt: 'Mgmt', sales: 'Sales', cost: 'Cost' };
+  function phKey(th, title) {
+    const slot = title === TT('keyMessage') ? 'Msg' : title === TT('detailLine') ? 'Detail' : 'Comment';
+    const own = PH_THEME[th.id] ? 'tpl.t.wzPh' + slot + PH_THEME[th.id] : null;
+    return own && I.has && I.has(own) ? own : 'tpl.t.wzPh' + slot;
+  }
+  function fillTexts(tree, th) {
+    walk(tree, []).forEach(l => { const v = l.visual; if (v && (v.kind === 'text' || v.kind === 'button') && !String(v.content || '').trim()) v.content = t(phKey(th, v.title)); });
+    return tree;
   }
 
   // ------------------------------------------------------------------ Planung
@@ -487,7 +525,7 @@
   <input type="file" class="mkw-file" id="mkwDir" webkitdirectory multiple><input type="file" class="mkw-file" id="mkwFiles" accept=".tmdl" multiple>`;
   document.body.appendChild(dlg);
 
-  let W = null, step = 0, firstRun = false, dataMsg = '';
+  let W = null, step = 0, firstRun = false, dataMsg = '', opener = null, built = false;
   const opt = (k, val, title, sub, extra, attrs) => `<button type="button" class="mkw-card${attrs && attrs.sm ? ' sm' : ''}" role="radio" data-k="${k}" data-v="${esc(val)}" aria-checked="${attrs && attrs.on ? 'true' : 'false'}"${attrs && attrs.disabled ? ' aria-disabled="true"' : ''}><span class="tick">✓</span>${extra || ''}<b>${esc(title)}</b>${sub ? `<p>${esc(sub)}</p>` : ''}${attrs && attrs.foot ? attrs.foot : ''}</button>`;
   const TG_COLOR = { pbi: '#B8860B', app: '#1F7A6D', wire: '#5B6472' };
   function targetArt(tg) {
@@ -566,18 +604,18 @@
   function body() {
     const w = W, k = STEPS[step]; let h = `<h2>${esc(t('mkw.q.' + k))}</h2><p class="lead">${esc(t('mkw.h.' + k))}</p>`;
     if (k === 'target') {
-      h += `<div class="mkw-grid g3" role="radiogroup">${TARGETS.map(tg => opt('target', tg, t('target.' + tg), t('target.' + tg + '.sub'), `<span class="art">${targetArt(tg)}</span>`, { on: w.target === tg, foot: `<small>${esc(t('target.feat.' + tg))}</small>` })).join('')}</div>`;
-      h += `<div class="mkw-sec">${esc(t('scheme.sec'))}</div><div class="mkw-row" role="radiogroup">${['kitchen', 'clean'].map(x => `<button type="button" class="mkw-chip" role="radio" data-k="scheme" data-v="${x}" aria-checked="${w.scheme === x}">${esc(t('scheme.' + x))}</button>`).join('')}</div>`;
+      h += `<div class="mkw-grid g3" role="radiogroup" aria-label="${esc(t('mkw.q.target'))}">${TARGETS.map(tg => opt('target', tg, t('target.' + tg), t('target.' + tg + '.sub'), `<span class="art">${targetArt(tg)}</span>`, { on: w.target === tg, foot: `<small>${esc(t('target.feat.' + tg))}</small>` })).join('')}</div>`;
+      h += `<div class="mkw-sec">${esc(t('scheme.sec'))}</div><div class="mkw-row" role="radiogroup" aria-label="${esc(t('scheme.sec'))}">${['kitchen', 'clean'].map(x => `<button type="button" class="mkw-chip" role="radio" data-k="scheme" data-v="${x}" aria-checked="${w.scheme === x}">${esc(t('scheme.' + x))}</button>`).join('')}</div>`;
       const d = dirtyInfo(); if (d) h += `<p class="mkw-note warn">${esc(t('mkw.replace', d))}</p>`;
     } else if (k === 'res') {
-      h += `<div class="mkw-grid" role="radiogroup">${Object.keys(RES).map(r => opt('res', r, t('mkw.res.' + r), t('mkw.res.' + r + '.sub'), `<span class="art">${resArt(r)}</span>`, { on: w.res === r })).join('')}</div>`;
+      h += `<div class="mkw-grid" role="radiogroup" aria-label="${esc(t('mkw.q.res'))}">${Object.keys(RES).map(r => opt('res', r, t('mkw.res.' + r), t('mkw.res.' + r + '.sub'), `<span class="art">${resArt(r)}</span>`, { on: w.res === r })).join('')}</div>`;
       if (w.res === 'phone' && w.target !== 'app') h += `<p class="mkw-note info">${esc(t('mkw.res.phonePbi'))}</p>`;
     } else if (k === 'data') {
       const s = curState();
-      if (ownModel(s)) h += `<div class="mkw-grid g2" role="radiogroup">${opt('data', 'keep', t('mkw.data.keep'), t('mkw.data.keepSub', { s: s.model.source || 'TMDL', n: s.model.tables.length }), '', { on: w.data.mode === 'keep' })}</div>`;
+      if (ownModel(s)) h += `<div class="mkw-grid g2" role="radiogroup" aria-label="${esc(t('mkw.data.keep'))}">${opt('data', 'keep', t('mkw.data.keep'), t('mkw.data.keepSub', { s: s.model.source || 'TMDL', n: s.model.tables.length }), '', { on: w.data.mode === 'keep' })}</div>`;
       h += `<div class="mkw-sec">${esc(t('mkw.data.demo'))}</div>`;
       const NEW = ['guv', 'stock', 'cash'];
-      h += `<div class="mkw-grid" role="radiogroup">${CAT.demoModels.map(m => opt('demo', m.id, m.label, t('mkw.demo.' + m.id), '', { sm: true, on: w.data.mode === 'demo' && w.data.demo === m.id, foot: NEW.includes(m.id) ? `<span class="badge new">${esc(t('mkw.data.newBadge'))}</span>` : '' })).join('')}</div>`;
+      h += `<div class="mkw-grid" role="radiogroup" aria-label="${esc(t('mkw.data.demo'))}">${CAT.demoModels.map(m => opt('demo', m.id, m.label, t('mkw.demo.' + m.id), '', { sm: true, on: w.data.mode === 'demo' && w.data.demo === m.id, foot: NEW.includes(m.id) ? `<span class="badge new">${esc(t('mkw.data.newBadge'))}</span>` : '' })).join('')}</div>`;
       const dm = w.data.mode === 'tmdl' && w.data.model;
       h += `<div class="mkw-sec">${esc(t('mkw.data.tmdl'))}</div><div class="mkw-grid g2">${opt('data', 'tmdl', t('mkw.data.tmdl'), t('mkw.data.tmdlSub'), '', { on: w.data.mode === 'tmdl', foot: `<span class="mkw-row"><span class="mkw-chip" data-pick="dir">${esc(t('mkw.data.pickDir'))}</span><span class="mkw-chip" data-pick="files">${esc(t('mkw.data.pickFiles'))}</span></span>${dm ? `<span class="badge fit">${esc(t('mkw.data.loaded', { s: dm.source, n: dm.tables.length, m: dm.tables.reduce((a, x) => a + x.measures.length, 0) }))}</span>` : ''}` })}</div>`;
       if (dataMsg) h += `<p class="mkw-note warn">${esc(dataMsg)}</p>`;
@@ -585,7 +623,7 @@
       const demo = w.data.mode === 'demo' ? w.data.demo : null;
       const fits = th => demo && (th.demo === demo || (th.alt && th.alt[demo]));
       const order = THEMES.slice().sort((a, b) => (fits(b) ? 1 : 0) - (fits(a) ? 1 : 0));
-      h += `<div class="mkw-grid g3" role="radiogroup">${order.map(th => {
+      h += `<div class="mkw-grid g3" role="radiogroup" aria-label="${esc(t('mkw.q.usecase'))}">${order.map(th => {
         let badge = '';
         if (th.id !== 'free') {
           if (!demo) badge = `<span class="badge">${esc(t('mkw.uc.own'))}</span>`;
@@ -597,13 +635,13 @@
         return opt('usecase', th.id, t('mkw.uc.' + th.id), t('mkw.uc.' + th.id + '.sub'), `<span class="art" style="height:${w.res === 'phone' ? 116 : 122}px">${pv}</span>`, { on: w.usecase === th.id, foot: badge });
       }).join('')}</div>`;
     } else if (k === 'pages') {
-      h += `<div class="mkw-grid g2" role="radiogroup">${opt('count', '1', t('mkw.pg.one'), t('mkw.pg.one.sub'), '', { on: w.count === 1 })}${opt('count', '3', t('mkw.pg.three'), t('mkw.pg.three.sub'), '', { on: w.count === 3 })}</div>`;
+      h += `<div class="mkw-grid g2" role="radiogroup" aria-label="${esc(t('mkw.step.pages'))}">${opt('count', '1', t('mkw.pg.one'), t('mkw.pg.one.sub'), '', { on: w.count === 1 })}${opt('count', '3', t('mkw.pg.three'), t('mkw.pg.three.sub'), '', { on: w.count === 3 })}</div>`;
       const p = plan(w); const box = w.res === 'phone' ? 120 : (w.count === 1 ? 380 : 280);
       h += `<div class="mkw-slots${w.count === 1 ? ' one' : ''}">${p.pages.map((pg, i) => `<div class="mkw-slot"><h4>${esc(t('mkw.pg.slot', { n: i + 1 }))}</h4><div class="mkw-kinds" role="radiogroup" aria-label="${esc(t('mkw.pg.slot', { n: i + 1 }))}">${KINDS.map(kd => `<button type="button" role="radio" data-slot="${i}" data-kind="${kd}" aria-checked="${pg.kind === kd}">${esc(t('mkw.pk.' + kd))}<small>${esc(t('mkw.pk.' + kd + '.sub'))}</small></button>`).join('')}</div>${pageHtml(w, p, pg, i, box)}<span class="mkw-role">${esc(t('mkw.pg.inSpec', { r: t('pgl.' + pg.role) }))}</span></div>`).join('')}</div>`;
     } else if (k === 'filter') {
       const main = ['right', 'left', 'burger'], more = ['top', 'none'];
-      h += `<div class="mkw-grid g3" role="radiogroup">${main.map(f => opt('filter', f, t('mkw.f.' + f), t('mkw.f.' + f + '.sub'), `<span class="art">${filterArt(f)}</span>`, { on: w.filter === f })).join('')}</div>`;
-      h += `<div class="mkw-sec">${esc(t('mkw.f.more'))}</div><div class="mkw-row" role="radiogroup">${more.map(f => `<button type="button" class="mkw-chip" role="radio" data-k="filter" data-v="${f}" aria-checked="${w.filter === f}" title="${esc(t('mkw.f.' + f + '.sub'))}">${esc(t('mkw.f.' + f))}</button>`).join('')}</div>`;
+      h += `<div class="mkw-grid g3" role="radiogroup" aria-label="${esc(t('mkw.q.filter'))}">${main.map(f => opt('filter', f, t('mkw.f.' + f), t('mkw.f.' + f + '.sub'), `<span class="art">${filterArt(f)}</span>`, { on: w.filter === f })).join('')}</div>`;
+      h += `<div class="mkw-sec">${esc(t('mkw.f.more'))}</div><div class="mkw-row" role="radiogroup" aria-label="${esc(t('mkw.f.more'))}">${more.map(f => `<button type="button" class="mkw-chip" role="radio" data-k="filter" data-v="${f}" aria-checked="${w.filter === f}" title="${esc(t('mkw.f.' + f + '.sub'))}">${esc(t('mkw.f.' + f))}</button>`).join('')}</div>`;
       if (w.res === 'phone' && ['left', 'right', 'top'].includes(w.filter)) h += `<p class="mkw-note warn">${esc(t('mkw.f.phoneWarn'))}</p>`;
     } else {
       const p = plan(w); const c = check(w, p); const box = w.res === 'phone' ? 150 : (p.pages.length === 1 ? 560 : 330);
@@ -615,6 +653,23 @@
       const d = dirtyInfo(); if (d) h += `<p class="mkw-note warn">${esc(t('mkw.replace', d))}</p>`;
     }
     $('#mkwBody', dlg).innerHTML = `<div class="mkw-inner">${h}</div>`;
+    rove();
+  }
+  // Radiogruppen (S5): ein Tabstopp je Gruppe (die gewählte Karte), Pfeiltasten wandern und wählen
+  const radiosOf = g => Array.from(g.querySelectorAll('[role="radio"]')).filter(r => r.closest('[role="radiogroup"]') === g);
+  function rove() {
+    dlg.querySelectorAll('[role="radiogroup"]').forEach(g => { const rs = radiosOf(g); const cur = rs.find(r => r.getAttribute('aria-checked') === 'true') || rs[0]; rs.forEach(r => { r.tabIndex = r === cur ? 0 : -1; }); });
+  }
+  function arrow(e) {
+    const r = e.target.closest && e.target.closest('[role="radio"]'); if (!r) return false;
+    const g = r.closest('[role="radiogroup"]'); if (!g) return false;
+    const d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0; if (!d) return false;
+    e.preventDefault(); const rs = radiosOf(g); const nx = rs[(rs.indexOf(r) + d + rs.length) % rs.length]; if (!nx) return true;
+    // Eigenes Modell öffnet beim Wählen die Dateiauswahl: dort nur den Fokus setzen
+    if (nx.dataset.k === 'data' && nx.dataset.v === 'tmdl') { rs.forEach(x => { x.tabIndex = x === nx ? 0 : -1; }); nx.focus(); return true; }
+    const slot = nx.dataset.slot, kind = nx.dataset.kind; nx.click();
+    const again = slot != null ? dlg.querySelector(`[data-slot="${slot}"][data-kind="${kind}"]`) : null; if (again) again.focus({ preventScroll: true });
+    return true;
   }
   function render() {
     if (!W) return;
@@ -650,6 +705,7 @@
   });
   dlg.addEventListener('dblclick', e => { const c = e.target.closest('.mkw-card'); if (c && !e.target.closest('[data-pick]')) $('#mkwGo', dlg).click(); });
   dlg.addEventListener('keydown', e => {
+    if (arrow(e)) return;
     if (e.key === 'Enter' && e.target.closest('.mkw-card,.mkw-chip,[data-slot]') && !e.target.closest('[data-pick]')) {
       // Enter auf einer Karte: wählen und weiter (wie im Dialog „Neu")
       e.preventDefault(); e.target.click(); $('#mkwGo', dlg).click();
@@ -667,7 +723,7 @@
   $('#mkwFiles', dlg).addEventListener('change', e => onFiles(e.target));
 
   function finish(fn) {
-    dlg.close();
+    built = true; dlg.close();
     try { fn(); } catch (err) { MK.toast(String(err && err.message || err)); }
   }
   function undoToast(msg) {
@@ -694,6 +750,9 @@
   if (I.onChange) I.onChange(() => { if (dlg.open) render(); });
   dlg.addEventListener('close', () => {
     document.body.classList.remove('mkw-open'); W = null;
+    // Fokus zurück auf den Auslöser (S5), nach dem Anlegen auf die Seite; sonst läge er auf body
+    const back = built ? document.getElementById('page') : opener; built = false; opener = null;
+    if (back && back.isConnected && back !== document.body && back.focus) setTimeout(() => { try { back.focus({ preventScroll: true }); } catch (e) { /* weg */ } }, 0);
     if (firstRun) { firstRun = false; lsSet(LS, 'seen'); setTimeout(() => { try { if (window.MK_TOUR && window.MK_TOUR.offer) window.MK_TOUR.offer(); } catch (e) { /* Tour optional */ } }, 700); }
   });
 
@@ -701,7 +760,8 @@
     if (dlg.open) return;
     W = defaults(); const s = curState();
     if (s && mode !== 'first') { W.target = s.target || 'pbi'; settle(W); }
-    step = 0; dataMsg = ''; firstRun = mode === 'first';
+    step = 0; dataMsg = ''; firstRun = mode === 'first'; built = false;
+    opener = document.activeElement && document.activeElement !== document.body ? document.activeElement : (mode === 'first' ? null : document.getElementById('btnNew'));
     document.body.classList.add('mkw-open');
     render(); dlg.showModal(); go(0);
   }
