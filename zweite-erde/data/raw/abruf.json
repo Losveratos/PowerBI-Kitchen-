@@ -1,0 +1,18 @@
+{
+  "abruf_utc": "2026-12-01T16:19:03Z",
+  "archiv_url": "https://exoplanetarchive.ipac.caltech.edu",
+  "tap_endpunkt": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+  "abfragen": [
+    "select column_name,description,unit from TAP_SCHEMA.columns where table_name='pscomppars'",
+    "select column_name,description,unit from TAP_SCHEMA.columns where table_name='ps'",
+    "select pl_name,hostname,pl_letter,sy_snum,sy_pnum,cb_flag,discoverymethod,disc_year,disc_facility,pl_controv_flag,ttv_flag,pl_bmassprov,st_spectype,ra,dec,glat,glon,pl_orbper,pl_orbpererr1,pl_orbpererr2,pl_orbperlim,pl_orbper_reflink,pl_orbsmax,pl_orbsmaxerr1,pl_orbsmaxerr2,pl_orbsmaxlim,pl_orbsmax_reflink,pl_orbeccen,pl_orbeccenerr1,pl_orbeccenerr2,pl_orbeccenlim,pl_orbeccen_reflink,pl_orbincl,pl_orbinclerr1,pl_orbinclerr2,pl_orbincllim,pl_orbincl_reflink,pl_rade,pl_radeerr1,pl_radeerr2,pl_radelim,pl_rade_reflink,pl_bmasse,pl_bmasseerr1,pl_bmasseerr2,pl_bmasselim,pl_bmasse_reflink,pl_dens,pl_denserr1,pl_denserr2,pl_denslim,pl_dens_reflink,pl_insol,pl_insolerr1,pl_insolerr2,pl_insollim,pl_insol_reflink,pl_eqt,pl_eqterr1,pl_eqterr2,pl_eqtlim,pl_eqt_reflink,pl_trandep,pl_trandeperr1,pl_trandeperr2,pl_trandeplim,pl_trandep_reflink,st_teff,st_tefferr1,st_tefferr2,st_tefflim,st_teff_reflink,st_rad,st_raderr1,st_raderr2,st_radlim,st_rad_reflink,st_mass,st_masserr1,st_masserr2,st_masslim,st_mass_reflink,st_met,st_meterr1,st_meterr2,st_metlim,st_met_reflink,st_lum,st_lumerr1,st_lumerr2,st_lumlim,st_lum_reflink,st_logg,st_loggerr1,st_loggerr2,st_logglim,st_logg_reflink,st_age,st_ageerr1,st_ageerr2,st_agelim,st_age_reflink,st_rotp,st_rotperr1,st_rotperr2,st_rotplim,st_rotp_reflink,sy_dist,sy_disterr1,sy_disterr2,sy_dist_reflink,sy_plx,sy_plxerr1,sy_plxerr2,sy_plx_reflink,sy_vmag,sy_vmagerr1,sy_vmagerr2,sy_vmag_reflink,sy_kmag,sy_kmagerr1,sy_kmagerr2,sy_kmag_reflink,sy_gaiamag,sy_gaiamagerr1,sy_gaiamagerr2,sy_gaiamag_reflink,ast_flag,dkin_flag,etv_flag,ima_flag,micro_flag,obm_flag,ptv_flag,pul_flag,rv_flag,tran_flag from pscomppars order by pl_name",
+    "select pl_name,min(releasedate) as erstveroeffentlichung from ps group by pl_name order by pl_name",
+    "select count(*) as n from pscomppars"
+  ],
+  "zeilen": {
+    "pscomppars": 6473,
+    "ps_erstveroeffentlichung": 6473,
+    "archiv_zaehlung_pscomppars": 6473
+  },
+  "spalten_gewuenscht_aber_nicht_vorhanden": []
+}
