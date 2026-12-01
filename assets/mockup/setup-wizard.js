@@ -65,7 +65,8 @@
     'mkw.uc.mkt': 'Online-Marketing', 'mkw.uc.mkt.sub': 'Sessions, Conversions, Kampagnen, Landingpages',
     'mkw.uc.free': 'Freies Raster', 'mkw.uc.free.sub': 'Leere Kacheln, du entscheidest selbst',
     'mkw.uc.fit': 'passt zu deinen Daten', 'mkw.uc.other': 'Felder aus „{m}": bleiben offen', 'mkw.uc.own': 'Layout und Visuals, Felder offen',
-    'mkw.pg.one': '1 Seite', 'mkw.pg.one.sub': 'Ein Dashboard, alles auf einen Blick', 'mkw.pg.three': '3 Seiten', 'mkw.pg.three.sub': 'Übersicht, Details, Drill oder eigene Auswahl',
+    'mkw.pg.count': 'Anzahl Seiten', 'mkw.pg.n1': '1 Seite', 'mkw.pg.n': '{n} Seiten', 'mkw.pg.dflt': 'Vorgabe: {k}. Je Seite die Art unten ändern.',
+    'mkw.pg.tabs': 'Die Tab-Leiste unten zeigt fünf Seiten, die übrigen Navigationsseiten liegen im Burger-Menü. Der Filter sitzt deshalb dort.',
     'mkw.pg.slot': 'Seite {n}', 'mkw.pg.inSpec': 'In der Spec: {r}',
     'mkw.pk.overview': 'Übersicht', 'mkw.pk.overview.sub': 'Kennzahlen und Hauptgrafik, in der Navigation',
     'mkw.pk.filter': 'Filter', 'mkw.pk.filter.sub': 'Slicer-Seite, z. B. fürs Handy, in der Navigation',
@@ -140,7 +141,8 @@
     'mkw.uc.mkt': 'Online marketing', 'mkw.uc.mkt.sub': 'Sessions, conversions, campaigns, landing pages',
     'mkw.uc.free': 'Free grid', 'mkw.uc.free.sub': 'Empty tiles, you decide',
     'mkw.uc.fit': 'fits your data', 'mkw.uc.other': 'Fields from “{m}”: stay open', 'mkw.uc.own': 'Layout and visuals, fields open',
-    'mkw.pg.one': '1 page', 'mkw.pg.one.sub': 'One dashboard, everything at a glance', 'mkw.pg.three': '3 pages', 'mkw.pg.three.sub': 'Overview, details, drill or your own choice',
+    'mkw.pg.count': 'Number of pages', 'mkw.pg.n1': '1 page', 'mkw.pg.n': '{n} pages', 'mkw.pg.dflt': 'Default: {k}. Change the type of each page below.',
+    'mkw.pg.tabs': 'The tab bar at the bottom shows five pages, the other navigation pages sit in the burger menu. That is why the filters go there too.',
     'mkw.pg.slot': 'Page {n}', 'mkw.pg.inSpec': 'In the spec: {r}',
     'mkw.pk.overview': 'Overview', 'mkw.pk.overview.sub': 'KPIs and main chart, in the navigation',
     'mkw.pk.filter': 'Filters', 'mkw.pk.filter.sub': 'Slicer page, e.g. for phones, in the navigation',
@@ -305,16 +307,25 @@
   function defaults() {
     const s = curState();
     const data = ownModel(s) ? { mode: 'keep' } : { mode: 'demo', demo: (s && s.demoId && CAT.demoModels.some(m => m.id === s.demoId)) ? s.demoId : 'controlling' };
-    const w = { target: 'pbi', res: 'fhd', data, usecase: themeForData(data), count: 3, kinds: ['overview', 'detail', 'drill'], filter: 'right', scheme: 'kitchen', touched: {} };
+    const w = { target: 'pbi', res: 'fhd', data, usecase: themeForData(data), count: 3, kinds: [], filter: 'right', scheme: 'kitchen', touched: {} };
     w.filter = defaultFilter(w); return w;
   }
   // Abhängige Vorgaben nachziehen, solange die Frage nicht selbst beantwortet wurde
   function settle(w) {
     if (!w.touched.usecase) w.usecase = themeForData(w.data);
     if (!w.touched.filter) w.filter = defaultFilter(w);
+    // Handy: die Tab-Leiste trägt fünf Seiten, weitere Navigationsseiten gehen ins Burger-Menü (wie die dwg-Handy-Shell)
+    if (tabOverflow(w)) w.filter = 'burger';
     return w;
   }
-  function slots(w) { return w.count === 1 ? [w.kinds[0] || 'overview'] : [0, 1, 2].map(i => w.kinds[i] || ['overview', 'detail', 'drill'][i]); }
+  // Seitenzahl 1 bis 6 (ab 0.13.1). Vorgabe der Seitenarten je Anzahl: erst Übersicht, dann Filter, Details, Drill;
+  // ab fünf Seiten wiederholt sich eine Art (Nummer im Namen, gleiches Layout wie die erste Seite dieser Art).
+  const MAX_PAGES = 6, TAB_MAX = 5;
+  const DEF_KINDS = { 1: ['overview'], 2: ['overview', 'detail'], 3: ['overview', 'detail', 'drill'], 4: ['overview', 'filter', 'detail', 'drill'],
+    5: ['overview', 'filter', 'detail', 'detail', 'drill'], 6: ['overview', 'overview', 'filter', 'detail', 'detail', 'drill'] };
+  const countOf = w => Math.max(1, Math.min(MAX_PAGES, Math.round(+w.count) || 1));
+  function slots(w) { const n = countOf(w); const k = w.kinds || []; return DEF_KINDS[n].map((d, i) => (KINDS.includes(k[i]) ? k[i] : d)); }
+  function tabOverflow(w) { return w.res === 'phone' && slots(w).filter(k => ROLE[k] === 'nav').length > TAB_MAX; }
   function plan(w) {
     const th = THEME[w.usecase] || THEME.mgmt; const ks = slots(w); const seen = {};
     const pages = ks.map(k => {
@@ -401,7 +412,7 @@
     });
   }
 
-  const API = { STEPS, THEMES, RES, KINDS, FILTERS, defaults, settle, plan, check, treeFor, phonify, build, blank, open: () => {} };
+  const API = { MAX_PAGES, DEF_KINDS, slots, STEPS, THEMES, RES, KINDS, FILTERS, defaults, settle, plan, check, treeFor, phonify, build, blank, open: () => {} };
   window.MK_WIZARD = API;
 
   // ------------------------------------------------------------------ Oberfläche
@@ -566,7 +577,7 @@
     const f = w.filter; const pad = Math.max(3, Math.round(boxW * 0.015)); let cx = pad, cy = hdH + pad, cw = boxW - 2 * pad, ch = H - hdH - 2 * pad; let z = '';
     const navInHeader = !phone && w.target !== 'app'; const burger = w.target === 'app' || f === 'burger';
     z += `<div class="z hd" style="left:0;top:0;width:${boxW}px;height:${hdH}px">${burger ? '<span class="bg"><span></span><span></span><span></span></span>' : ''}<span class="t"></span>${navInHeader && navPages.length > 1 ? '<span style="flex:1;background:none"></span>' + navPages.map(x => `<span style="width:${Math.max(8, boxW * 0.07)}px" class="${x === pg ? 'act' : ''}"></span>`).join('') : ''}</div>`;
-    if (phone && navPages.length > 1) { const fh = Math.round(H * 0.05); ch -= fh; z += `<div class="z fo" style="left:0;top:${H - fh}px;width:${boxW}px;height:${fh}px">${navPages.map(x => `<span class="${x === pg ? 'act' : ''}"></span>`).join('')}</div>`; }
+    if (phone && navPages.length > 1) { const fh = Math.round(H * 0.05); ch -= fh; z += `<div class="z fo" style="left:0;top:${H - fh}px;width:${boxW}px;height:${fh}px">${navPages.slice(0, TAB_MAX).map(x => `<span class="${x === pg ? 'act' : ''}"></span>`).join('')}</div>`; }
     if (f === 'right' || f === 'left') { const fw = Math.round(cw * (phone ? 0.3 : 0.13)); z += `<div class="z ft" style="left:${f === 'left' ? cx : cx + cw - fw}px;top:${cy}px;width:${fw}px;height:${ch}px"></div>`; if (f === 'left') cx += fw + pad; cw -= fw + pad; }
     else if (f === 'top') { const fh = Math.round(H * 0.06); z += `<div class="z ft" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${fh}px"></div>`; cy += fh + pad; ch -= fh + pad; }
     const out = rects(pg.tree, { x: cx, y: cy, w: cw, h: ch }, Math.max(2, Math.round(boxW * 0.008)), []);
@@ -635,14 +646,18 @@
         return opt('usecase', th.id, t('mkw.uc.' + th.id), t('mkw.uc.' + th.id + '.sub'), `<span class="art" style="height:${w.res === 'phone' ? 116 : 122}px">${pv}</span>`, { on: w.usecase === th.id, foot: badge });
       }).join('')}</div>`;
     } else if (k === 'pages') {
-      h += `<div class="mkw-grid g2" role="radiogroup" aria-label="${esc(t('mkw.step.pages'))}">${opt('count', '1', t('mkw.pg.one'), t('mkw.pg.one.sub'), '', { on: w.count === 1 })}${opt('count', '3', t('mkw.pg.three'), t('mkw.pg.three.sub'), '', { on: w.count === 3 })}</div>`;
-      const p = plan(w); const box = w.res === 'phone' ? 120 : (w.count === 1 ? 380 : 280);
-      h += `<div class="mkw-slots${w.count === 1 ? ' one' : ''}">${p.pages.map((pg, i) => `<div class="mkw-slot"><h4>${esc(t('mkw.pg.slot', { n: i + 1 }))}</h4><div class="mkw-kinds" role="radiogroup" aria-label="${esc(t('mkw.pg.slot', { n: i + 1 }))}">${KINDS.map(kd => `<button type="button" role="radio" data-slot="${i}" data-kind="${kd}" aria-checked="${pg.kind === kd}">${esc(t('mkw.pk.' + kd))}<small>${esc(t('mkw.pk.' + kd + '.sub'))}</small></button>`).join('')}</div>${pageHtml(w, p, pg, i, box)}<span class="mkw-role">${esc(t('mkw.pg.inSpec', { r: t('pgl.' + pg.role) }))}</span></div>`).join('')}</div>`;
+      const n = countOf(w);
+      h += `<div class="mkw-sec">${esc(t('mkw.pg.count'))}</div><div class="mkw-row" role="radiogroup" aria-label="${esc(t('mkw.pg.count'))}">${Array.from({ length: MAX_PAGES }, (_, i) => i + 1).map(c => `<button type="button" class="mkw-chip" role="radio" data-k="count" data-v="${c}" aria-checked="${n === c}">${esc(c === 1 ? t('mkw.pg.n1') : t('mkw.pg.n', { n: c }))}</button>`).join('')}</div>`;
+      h += `<p class="lead" style="margin:8px 0 0">${esc(t('mkw.pg.dflt', { k: DEF_KINDS[n].map(x => t('mkw.pk.' + x)).join(' · ') }))}</p>`;
+      if (tabOverflow(w)) h += `<p class="mkw-note info">${esc(t('mkw.pg.tabs'))}</p>`;
+      const p = plan(w); const box = w.res === 'phone' ? 120 : (n === 1 ? 380 : 280);
+      h += `<div class="mkw-slots${n === 1 ? ' one' : ''}">${p.pages.map((pg, i) => `<div class="mkw-slot"><h4>${esc(t('mkw.pg.slot', { n: i + 1 }))}</h4><div class="mkw-kinds" role="radiogroup" aria-label="${esc(t('mkw.pg.slot', { n: i + 1 }))}">${KINDS.map(kd => `<button type="button" role="radio" data-slot="${i}" data-kind="${kd}" aria-checked="${pg.kind === kd}">${esc(t('mkw.pk.' + kd))}<small>${esc(t('mkw.pk.' + kd + '.sub'))}</small></button>`).join('')}</div>${pageHtml(w, p, pg, i, box)}<span class="mkw-role">${esc(t('mkw.pg.inSpec', { r: t('pgl.' + pg.role) }))}</span></div>`).join('')}</div>`;
     } else if (k === 'filter') {
       const main = ['right', 'left', 'burger'], more = ['top', 'none'];
       h += `<div class="mkw-grid g3" role="radiogroup" aria-label="${esc(t('mkw.q.filter'))}">${main.map(f => opt('filter', f, t('mkw.f.' + f), t('mkw.f.' + f + '.sub'), `<span class="art">${filterArt(f)}</span>`, { on: w.filter === f })).join('')}</div>`;
       h += `<div class="mkw-sec">${esc(t('mkw.f.more'))}</div><div class="mkw-row" role="radiogroup" aria-label="${esc(t('mkw.f.more'))}">${more.map(f => `<button type="button" class="mkw-chip" role="radio" data-k="filter" data-v="${f}" aria-checked="${w.filter === f}" title="${esc(t('mkw.f.' + f + '.sub'))}">${esc(t('mkw.f.' + f))}</button>`).join('')}</div>`;
-      if (w.res === 'phone' && ['left', 'right', 'top'].includes(w.filter)) h += `<p class="mkw-note warn">${esc(t('mkw.f.phoneWarn'))}</p>`;
+      if (tabOverflow(w)) h += `<p class="mkw-note info">${esc(t('mkw.pg.tabs'))}</p>`;
+      else if (w.res === 'phone' && ['left', 'right', 'top'].includes(w.filter)) h += `<p class="mkw-note warn">${esc(t('mkw.f.phoneWarn'))}</p>`;
     } else {
       const p = plan(w); const c = check(w, p); const box = w.res === 'phone' ? 150 : (p.pages.length === 1 ? 560 : 330);
       h += `<div class="mkw-sum">${STEPS.slice(0, -1).map((s, i) => `<button type="button" data-step="${i}"><small>${esc(t('mkw.pv.' + s))}</small><b>${esc(stepVal(s))}</b></button>`).join('')}</div>`;
@@ -689,7 +704,7 @@
     const pick = e.target.closest('[data-pick]');
     if (pick) { e.stopPropagation(); $(pick.dataset.pick === 'dir' ? '#mkwDir' : '#mkwFiles', dlg).click(); return; }
     const st = e.target.closest('[data-step]'); if (st) { go(+st.dataset.step); return; }
-    const sl = e.target.closest('[data-slot]'); if (sl) { W.kinds[+sl.dataset.slot] = sl.dataset.kind; render(); return; }
+    const sl = e.target.closest('[data-slot]'); if (sl) { W.kinds[+sl.dataset.slot] = sl.dataset.kind; settle(W); render(); return; }
     const c = e.target.closest('[data-k]'); if (!c) return;
     const k = c.dataset.k, v = c.dataset.v;
     if (k === 'target') { W.target = v; }
@@ -698,8 +713,8 @@
     else if (k === 'demo') { W.data = { mode: 'demo', demo: v }; dataMsg = ''; }
     else if (k === 'data') { if (v === 'keep') W.data = { mode: 'keep' }; else if (v === 'tmdl') { if (W.data.mode !== 'tmdl') W.data = { mode: 'tmdl', model: null }; if (!W.data.model) $('#mkwDir', dlg).click(); } }
     else if (k === 'usecase') { W.usecase = v; W.touched.usecase = true; }
-    else if (k === 'count') { W.count = +v; }
-    else if (k === 'filter') { W.filter = v; W.touched.filter = true; }
+    else if (k === 'count') { W.count = countOf({ count: v }); }
+    else if (k === 'filter') { W.filter = v; W.touched.filter = true; }   // bei Tab-Überlauf setzt settle() wieder das Burger-Menü
     settle(W); render();
     const again = $(`[data-k="${k}"][data-v="${CSS.escape(v)}"]`, dlg); if (again) again.focus({ preventScroll: true });
   });

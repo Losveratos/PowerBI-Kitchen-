@@ -97,6 +97,43 @@ I.set('de');
   w.count = 3; w.kinds = ['overview', 'overview', 'drill'];
   const q = WZ.plan(w); ok(q.pages[0].name === I.t('mkw.pn.overview') + ' 1' && q.pages[1].name === I.t('mkw.pn.overview') + ' 2', 'doppelte Seitenart bekommt Nummern');
 }
+// Seitenzahl 1 bis 6 (ab 0.13.1): Vorgabe der Arten je Anzahl, Namen eindeutig, Wiederholung mit anderem Layout, alle Felder binden
+{
+  const ROLE = { overview: 'nav', filter: 'nav', detail: 'detail', drill: 'drill' };
+  ok(WZ.MAX_PAGES === 6, 'höchstens sechs Seiten');
+  ok(WZ.slots(Object.assign(WZ.defaults(), { count: 9 })).length === 6 && WZ.slots(Object.assign(WZ.defaults(), { count: 0 })).length === 1, 'Anzahl wird auf 1 bis 6 begrenzt');
+  ['de', 'en'].forEach(lang => {
+    I.set(lang);
+    WZ.THEMES.forEach(th => {
+      const demo = th.demo || 'controlling'; const model = CAT.demoModels.find(m => m.id === demo).build(lang);
+      ['fhd', 'phone'].forEach(res => {
+        for (let n = 1; n <= 6; n++) {
+          const w = Object.assign(WZ.defaults(), { res, data: { mode: 'demo', demo }, usecase: th.id, count: n }); WZ.settle(w);
+          const p = WZ.plan(w); const tag = `${lang}/${th.id}/${res}/${n}`;
+          ok(p.pages.length === n, tag + ': ' + n + ' Seite(n)');
+          ok(p.pages.map(x => x.kind).join() === WZ.DEF_KINDS[n].join(), tag + ': Vorgabe der Seitenarten');
+          ok(p.pages[0].kind === 'overview' && p.pages[0].role === 'nav', tag + ': erste Seite ist die Übersicht');
+          ok(p.pages.every(x => x.role === ROLE[x.kind]), tag + ': Rollen passen zur Art');
+          const names = p.pages.map(x => x.name); ok(new Set(names).size === names.length, tag + ': Seitennamen eindeutig ' + names);
+          if (th.id !== 'free') {
+            const refs = []; p.pages.forEach(pg => walk(pg.tree, []).forEach(l => { const v = l.visual; if (v) Object.keys(v.roleRefs || {}).forEach(r => (v.roleRefs[r] || []).forEach(x => refs.push(x))); }));
+            ok(refs.every(x => hasField(model, x)), tag + ': alle Felder binden ' + refs.filter(x => !hasField(model, x)).join(','));
+            ok(WZ.check(w, p).open === 0, tag + ': keine offenen Pflichtfelder');
+            // Wiederholte Art: gleiches Layout wie die erste Seite dieser Art
+            const dup = p.pages.find(x => x.n === 2);
+            if (dup) { const first = p.pages.find(x => x.kind === dup.kind && x.n === 1); ok(JSON.stringify(first.tree) === JSON.stringify(dup.tree), tag + ': ' + dup.name + ' wie ' + first.name); }
+          }
+        }
+      });
+    });
+  });
+  I.set('de');
+  // Handy: mehr als fünf Navigationsseiten → Filter im Burger-Menü, auch wenn vorher anders gewählt
+  const w = Object.assign(WZ.defaults(), { res: 'phone', count: 6, kinds: ['overview', 'overview', 'filter', 'overview', 'filter', 'overview'], filter: 'left', touched: { filter: true } });
+  WZ.settle(w); ok(w.filter === 'burger', 'Handy mit 6 Navigationsseiten: Filter im Burger-Menü');
+  w.res = 'fhd'; w.filter = 'left'; WZ.settle(w); ok(w.filter === 'left', 'Querformat: Wahl bleibt');
+  const v = Object.assign(WZ.defaults(), { res: 'phone', count: 6 }); v.filter = 'right'; v.touched.filter = true; WZ.settle(v); ok(v.filter === 'right', 'Handy mit 6 Seiten, davon 3 in der Navigation: Wahl bleibt');
+}
 // Nicht baubar: Textkacheln und Slicer im Ziel App
 {
   const w = Object.assign(WZ.defaults(), { target: 'app', data: { mode: 'demo', demo: 'controlling' }, usecase: 'mgmt', count: 3, kinds: ['filter', 'detail', 'drill'] });
