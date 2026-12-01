@@ -1,0 +1,38 @@
+[
+  {
+    "visual_type": "slicer",
+    "name": "mk_slicer_Year_p1",
+    "title": "Year",
+    "x": 1635,
+    "y": 114,
+    "width": 270,
+    "height": 78,
+    "fields": {
+      "Values": "DimDate.Year"
+    }
+  },
+  {
+    "visual_type": "slicer",
+    "name": "mk_slicer_Region_p1",
+    "title": "Region",
+    "x": 1635,
+    "y": 202,
+    "width": 270,
+    "height": 78,
+    "fields": {
+      "Values": "DimRegion.Region"
+    }
+  },
+  {
+    "visual_type": "slicer",
+    "name": "mk_slicer_Category_p1",
+    "title": "Category",
+    "x": 1635,
+    "y": 290,
+    "width": 270,
+    "height": 78,
+    "fields": {
+      "Values": "DimProduct.Category"
+    }
+  }
+]

@@ -486,8 +486,12 @@ PX_TO_PT = 0.75
 # `zones.filter.slicers[].type` (export.js: `f.type || 'dropdown'`)
 SLICER_TYPES = ("dropdown", "list", "tile", "between", "date", "search",
                 "relative", "button")  # relative/button ab Tool 0.4.6
-# `zones.header.navPosition` / `zones.footer.navPosition` (app.js -> navPosOf)
-NAV_POSITIONS = ("header", "footer", "off")
+# `zones.header.navPosition` / `zones.footer.navPosition` (app.js -> navPosOf).
+# tabs (Tab-Leiste unten, ab Tool 0.7.1) und burger (Seiten im Burger-Menue, ab 0.8)
+# gibt es in Power BI nicht: der Konverter baut sie als Schaltflaechen nach.
+NAV_POSITIONS = ("header", "footer", "off", "tabs", "burger")
+# Tab-Leiste: hoechstens fuenf Seiten (export.js: navList.slice(0, 5))
+TAB_BAR_MAX = 5
 # Codes der Barrierefreiheits-Pruefung beginnen alle mit diesem Praefix (a11y.js)
 A11Y_PREFIX = "A11Y_"
 
@@ -606,10 +610,12 @@ def tile_type_sizes(nspec: dict, visual: dict):
 
 
 def nav_position(zones: dict) -> str:
-    """Wo die Seitennavigation sitzt: `header`, `footer` oder `off`.
+    """Wo die Seitennavigation sitzt: `header`, `footer`, `off`, `tabs` oder `burger`.
 
     Ab Tool 0.4.3 steht `navPosition` im Kopfband und in der Fussleiste. Aeltere
-    Specs kennen nur `zones.header.navOn` (ab 0.4.1, Vorgabe true).
+    Specs kennen nur `zones.header.navOn` (ab 0.4.1, Vorgabe true). `tabs` (Tab-Leiste
+    in der Fusszone) und `burger` (Seiten im Burger-Menue) kommen aus dem Handy- und
+    App-Modus des Tools.
     """
     zones = zones or {}
     for key in ("header", "footer"):
@@ -626,6 +632,68 @@ def footer_nav_entries(zones: dict) -> list:
         return []
     footer = (zones or {}).get("footer") or {}
     return [str(n) for n in (footer.get("nav") or []) if str(n).strip()]
+
+
+def tab_nav_entries(zones: dict) -> list:
+    """Seitennamen der Tab-Leiste (nur bei navPosition `tabs`, hoechstens fuenf)."""
+    if nav_position(zones) != "tabs":
+        return []
+    footer = (zones or {}).get("footer") or {}
+    return [str(n) for n in (footer.get("nav") or []) if str(n).strip()][:TAB_BAR_MAX]
+
+
+def burger_nav_entries(zones: dict, pages=None) -> list:
+    """Seitennamen im Burger-Menue (nur bei navPosition `burger`).
+
+    export.js schreibt sie nach `zones.header.burgerPages`; fehlt die Liste, gelten
+    die Seiten mit Rolle `nav` (wie MK.navNames).
+    """
+    if nav_position(zones) != "burger":
+        return []
+    header = (zones or {}).get("header") or {}
+    names = header.get("burgerPages")
+    if not isinstance(names, list):
+        names = [p.get("name") for p in (pages or [])
+                 if (p.get("role") or "nav") == "nav"]
+    return [str(n) for n in names if n is not None and str(n).strip()]
+
+
+def chip_row(nspec: dict):
+    """Sichtbare Chip-Zeile oder None. Ab Tool 0.13.0 steht `zones.chips` auch bei
+    ausgeblendeter Zeile in der Spec, dann mit `on: false` und ohne x/y/w/h; die
+    gespeicherten Filter (`views`) bleiben, es gibt nur keine Schaltflächen."""
+    chips = ((nspec or {}).get("zones") or {}).get("chips")
+    if not isinstance(chips, dict) or chips.get("on") is False:
+        return None
+    if not all(isinstance(chips.get(k), (int, float)) for k in ("x", "y", "w", "h")):
+        return None
+    return chips
+
+
+def saved_filters(nspec: dict) -> list:
+    """Gespeicherte Filter (Chip-Zeile, ab Tool 0.7.0): `zones.chips.views`, sonst
+    `app.shell.savedFilters`. Jeder Eintrag mit `name` und `filters` (Freitext)."""
+    chips = ((nspec or {}).get("zones") or {}).get("chips") or {}
+    views = chips.get("views")
+    if not isinstance(views, list) or not views:
+        views = (((nspec or {}).get("app") or {}).get("shell") or {}).get("savedFilters")
+    out = []
+    for v in views or []:
+        if isinstance(v, dict) and str(v.get("name") or "").strip():
+            out.append({"name": str(v["name"]).strip(), "filters": str(v.get("filters") or ""),
+                        "parsed": v.get("parsed") if isinstance(v.get("parsed"), list) else []})
+    return out
+
+
+def is_phone(nspec: dict) -> bool:
+    """Handy-Format (Tool 0.7.1): `canvas.form == "phone"` oder Basisbreite unter 1280."""
+    canvas = (nspec or {}).get("canvas") or {}
+    if canvas.get("form") == "phone":
+        return True
+    try:
+        return 0 < float(canvas.get("base") or 0) < 1280
+    except (TypeError, ValueError):
+        return False
 
 
 def is_a11y_issue(issue: dict) -> bool:
@@ -1164,6 +1232,15 @@ def upgrade(raw: dict, page_name_override=None) -> dict:
             # gesetzt; zaehlt nicht im Spec-Hash (der kennt je Seite nur Name, Frage, Kacheln).
             if isinstance(p.get("pbir"), dict) and p["pbir"].get("page"):
                 page["pbir"] = p["pbir"]
+            # Pixelraster je Seite (Tool 0.13.0): nur Hinweis, nicht im Spec-Hash
+            if p.get("pixelFree") is True:
+                page["pixelFree"] = True
+            if isinstance(p.get("pixelExact"), bool):
+                page["pixelExact"] = p["pixelExact"]
+            # Ansichten einer Seite (Tool 0.8.0): der Konverter meldet daraus VIEW_SWITCH
+            for key in ("viewGroup", "viewLabel", "views"):
+                if p.get(key):
+                    page[key] = p[key]
             pages.append(page)
         links = spec.get("links") or []
     else:
@@ -1332,6 +1409,10 @@ def upgrade(raw: dict, page_name_override=None) -> dict:
         "issues": issues,
         "warnings": warnings,
     }
+    # Tool 0.7.0: App-Vorgaben (meta.target = app). Der Konverter liest daraus die
+    # gespeicherten Filter, wenn die Chip-Zeile fehlt; das Schema prueft den Block mit.
+    if isinstance(spec.get("app"), dict):
+        out["app"] = spec["app"]
     meta["sourceSpecVersion"] = version
     meta["specVersion"] = SUPPORTED_SPEC_VERSION
     meta.setdefault("name", "Mockup")
@@ -1384,6 +1465,7 @@ def as_document(nspec: dict) -> dict:
         "pages": nspec["pages"], "links": nspec["links"], "model": nspec["model"],
         "fields": nspec["fields"], "newFields": nspec["newFields"],
         "issues": nspec["issues"], "warnings": nspec["warnings"],
+        **({"app": nspec["app"]} if isinstance(nspec.get("app"), dict) else {}),
     }
 
 

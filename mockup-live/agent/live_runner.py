@@ -4464,9 +4464,11 @@ class Deploy:
 
     @staticmethod
     def zones_have_frame(nspec: dict) -> bool:
-        """Hat das Kitchen einen Rahmen (Kopfband, Fußleiste, Filter, Navigation)?"""
+        """Hat das Kitchen einen Rahmen (Kopfband, Fußleiste, Filter, Navigation)?
+        Eine ausgeblendete Zone (`on: false`, ab Tool 0.13.0 bei der Chip-Zeile) zählt nicht."""
         zones = nspec.get("zones") or {}
-        return any(isinstance(z, dict) and z for k, z in zones.items() if k != "content")
+        return any(isinstance(z, dict) and z and z.get("on") is not False
+                   for k, z in zones.items() if k != "content")
 
     @staticmethod
     def page_color(nspec: dict):

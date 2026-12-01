@@ -77,6 +77,14 @@ CASES = [
     # sichtbar, Burger ausgeblendet, Kitchen 0.5.5
     {"name": "v3-fidelity", "spec": "v3-fidelity.json",
      "extra": ["--ck-fallback", "--kpi-card", "ibcs"], "docs": False},
+    # Echte Exporte aus MockupKitchen 0.12.1 (Playwright, 30.11.2026): Handy-Vorlage
+    # mit Tab-Leiste, Burger-Filter und gespeicherten Filtern; Fabric App im
+    # Querformat mit Seiten im Burger; Power BI im Handy-Format (Assistent)
+    {"name": "v3-mk0121-handy-uebersicht", "spec": "v3-mk0121-handy-uebersicht.json",
+     "docs": True},
+    {"name": "v3-mk0121-app-quer-burger", "spec": "v3-mk0121-app-quer-burger.json",
+     "docs": True, "docs_lang": "en"},
+    {"name": "v3-mk0121-pbi-handy", "spec": "v3-mk0121-pbi-handy.json", "docs": False},
 ]
 
 DATE_RX = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
@@ -1938,6 +1946,259 @@ def pixel_tests(res: Results, tmp: Path):
         V.run_json = orig
 
 
+# --------------------------------------------------------------------------- #
+# Handy und App (MockupKitchen 0.7 bis 0.12.1, echte Exporte aus 0.12.1)
+# --------------------------------------------------------------------------- #
+MK0121 = ("handy-uebersicht", "app-quer-burger", "pbi-handy", "chips-aus", "pixelfree")
+
+
+def _chrome(out: Path, page_dir: str) -> dict:
+    items = json.loads((out / page_dir / "chrome-visuals.json").read_text(encoding="utf-8"))
+    return {i["name"]: i for i in items}
+
+
+def shell_tests(res: Results, tmp: Path):
+    import mockup_spec as M
+
+    # Schema: alle echten Exporte gueltig, mit und ohne Paket jsonschema
+    for n in MK0121:
+        spec = FIXTURES / ("v3-mk0121-%s.json" % n)
+        for label, env in (("jsonschema", None), ("eigener Validator", {"MOCKUP_NO_JSONSCHEMA": "1"})):
+            code, out, err = run([str(SCRIPTS / "mockup_to_pbir.py"), str(spec), "--validate"], env)
+            res.check("0.12.1 · %s gültig (%s)" % (n, label),
+                      code == 0 and "Spec in Ordnung" in out, (out + err).strip()[-200:])
+
+    # navPosition: tabs/burger erlaubt, Unbekanntes weiter abgelehnt
+    raw = M.load(FIXTURES / "v3-mk0121-handy-uebersicht.json")
+    bad = json.loads(json.dumps(raw))
+    bad["zones"]["footer"]["navPosition"] = "sidebar"
+    msgs = M.validate(M.as_document(M.upgrade(bad)))
+    res.check("Schema: navPosition 'sidebar' bleibt ein Befund",
+              any("navPosition" in m for m in msgs), str(msgs[:2]))
+    brand = json.loads(json.dumps(raw))
+    brand["design"]["nativePalette"] = "brand"
+    brand["design"]["colors"]["brand"] = {"name": "Firma", "palette": ["#004B87", "#E87722"],
+                                         "source": "list", "active": True}
+    brand["app"]["shell"]["navigation"] = "tabs"
+    msgs = M.validate(M.as_document(M.upgrade(brand)))
+    res.check("Schema: nativePalette brand, colors.brand, app.shell tabs/phone gültig",
+              msgs == [], str(msgs[:2]))
+    bad_app = json.loads(json.dumps(raw))
+    bad_app["app"]["shell"]["resolution"] = "watch"
+    msgs = M.validate(M.as_document(M.upgrade(bad_app)))
+    res.check("Schema: app-Block wird mitgeprüft (resolution 'watch' ist ein Befund)",
+              any("resolution" in m for m in msgs), str(msgs[:2]))
+
+    # Hilfsfunktionen
+    hz = M.upgrade(raw)
+    res.check("nav_position() liest tabs, tab_nav_entries() höchstens fünf",
+              M.nav_position(hz["zones"]) == "tabs"
+              and M.tab_nav_entries(hz["zones"]) == ["Übersicht", "Verlauf", "Produkte"]
+              and M.footer_nav_entries(hz["zones"]) == [])
+    six = json.loads(json.dumps(raw))
+    six["zones"]["footer"]["nav"] = ["A", "B", "C", "D", "E", "F"]
+    res.check("tab_nav_entries() schneidet nach fünf ab",
+              len(M.tab_nav_entries(M.upgrade(six)["zones"])) == 5)
+    az = M.upgrade(M.load(FIXTURES / "v3-mk0121-app-quer-burger.json"))
+    res.check("burger_nav_entries() liest burgerPages",
+              M.nav_position(az["zones"]) == "burger"
+              and M.burger_nav_entries(az["zones"], az["pages"]) == ["Übersicht", "Filter"])
+    nobp = json.loads(json.dumps(M.load(FIXTURES / "v3-mk0121-app-quer-burger.json")))
+    del nobp["zones"]["header"]["burgerPages"]
+    nz = M.upgrade(nobp)
+    res.check("burger_nav_entries() ohne burgerPages: Seiten mit Rolle nav",
+              M.burger_nav_entries(nz["zones"], nz["pages"]) == ["Übersicht", "Filter"])
+    res.check("saved_filters(): Chip-Zeile, sonst app.shell.savedFilters",
+              [v["name"] for v in M.saved_filters(hz)] == ["Nord 2026", "Getränke"]
+              and M.saved_filters(M.upgrade(M.load(FIXTURES / "v3-mk0121-chips-aus.json"))) == [])
+    res.check("is_phone(): Handy ja, Querformat nein",
+              M.is_phone(hz) and not M.is_phone(az))
+
+    # Konverter auf allen fuenf: Exit 0, Rechtecke 1:1 wie im Mockup
+    outs = {}
+    for n in MK0121:
+        spec = FIXTURES / ("v3-mk0121-%s.json" % n)
+        out = tmp / ("mk0121-" + n)
+        code, _, err = run([str(SCRIPTS / "mockup_to_pbir.py"), str(spec), "--out", str(out),
+                            "--report", REPORT, "--plan"])
+        res.check("0.12.1 · %s: Konverter läuft" % n, code == 0, err.strip()[-200:])
+        if code:
+            continue
+        outs[n] = out
+        s = json.loads(spec.read_text(encoding="utf-8"))
+        acc = json.loads((out / "acceptance.json").read_text(encoding="utf-8"))
+        diffs = []
+        for p in s["pages"]:
+            ap = next(x for x in acc["pages"] if x["name"] == p["name"])
+            want = {v["name"]: v["rect"] for v in ap["visuals"]}
+            diffs += [v["id"] for v in p["visuals"] if want.get(v["id"]) != v["rect"]]
+            if ap["canvas"] != {"width": s["canvas"]["width"], "height": s["canvas"]["height"]}:
+                diffs.append("canvas " + p["name"])
+        res.check("0.12.1 · %s: Rechtecke und Seitengröße wie im Mockup" % n, not diffs,
+                  str(diffs[:4]))
+    # pixelFree (Seite und Kachel neben dem Raster): --resnap verschiebt nichts
+    code, stdout, stderr = run([str(SCRIPTS / "mockup_to_pbir.py"),
+                                str(FIXTURES / "v3-mk0121-pixelfree.json"), "--out",
+                                str(tmp / "mk0121-pixelfree-r"), "--report", REPORT, "--plan",
+                                "--resnap"])
+    res.check("0.12.1 · pixelFree: --resnap rechnet aus cell, 0 verschoben",
+              code == 0 and "14 Kachel(n) aus cell und canvas.pixel gerechnet, 0 verschoben"
+              in stdout + stderr, (stdout + stderr).strip()[-160:])
+
+    if "handy-uebersicht" in outs:
+        out = outs["handy-uebersicht"]
+        ch = _chrome(out, "Ubersicht")
+        tabs = [ch.get("chrome_nav_%d" % i) for i in (1, 2, 3)]
+        res.check("Handy: drei Tabs über die ganze Breite der Fußzone (1080 × 151)",
+                  all(tabs) and [t["x"] for t in tabs] == [0, 360, 720]
+                  and all(t["width"] == 360 and t["y"] == 1770 and t["height"] == 150
+                          for t in tabs), str(tabs))
+        mark = ch.get("chrome_tab_mark")
+        res.check("Handy: Markierung über dem aktiven Tab (Übersicht)",
+                  bool(mark) and 0 < mark["x"] < 360 and mark["y"] == 1769, str(mark))
+        res.check("Handy: Burger, Chips, Filter-Overlay, kein Fußtext",
+                  {"chrome_burger", "chrome_chip_1", "chrome_chip_2", "chrome_filter_bg"}
+                  <= set(ch) and "chrome_footer_text" not in ch)
+        batch = (out / "Ubersicht" / "chrome-batch.json").read_text(encoding="utf-8")
+        res.check("Handy: aktiver Tab ohne Aktion, andere mit PageNavigation",
+                  "chrome_nav_1.Visual" not in (out / "Ubersicht" / "analysis-commands.sh")
+                  .read_text(encoding="utf-8")
+                  and "chrome_nav_2.Visual\" --type PageNavigation --target Verlauf"
+                  in (out / "Ubersicht" / "analysis-commands.sh").read_text(encoding="utf-8"))
+        res.check("Handy: Akzentfarbe am aktiven Tab", "#C25A2D" in batch)
+        plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
+        shell = next((s_ for s_ in plan["steps"] if s_["id"] == "shell"), None)
+        codes = [d["code"] for d in plan.get("shell", {}).get("differences", [])]
+        res.check("Handy: Plan-Schritt shell mit PHONE, TABS, SAVED_FILTERS, TARGET_APP",
+                  shell is not None and shell["op"] == "confirm"
+                  and {"PHONE", "TABS", "SAVED_FILTERS", "TARGET_APP"} <= set(codes),
+                  str(codes))
+        res.check("Handy: plan.navigation.tabs", plan.get("navigation", {}).get("tabs")
+                  == ["Übersicht", "Verlauf", "Produkte"])
+        nav = (out / "navigation.md").read_text(encoding="utf-8")
+        res.check("Handy: navigation.md mit Tab-Leiste und gespeicherten Filtern",
+                  "**Tab-Leiste**" in nav and "## Gespeicherte Filter" in nav
+                  and 'chrome_chip_2.Visual" --type Bookmark --target "Getränke"' in nav)
+        acc = json.loads((out / "acceptance.json").read_text(encoding="utf-8"))
+        res.check("Handy: Sollbild nennt die Lesezeichen der gespeicherten Filter",
+                  {"Nord 2026", "Getränke"} <= set(acc["bookmarks"]))
+
+    if "app-quer-burger" in outs:
+        out = outs["app-quer-burger"]
+        ch = _chrome(out, "Ubersicht")
+        res.check("Burger-Nav: Menü-Panel links, so breit wie das Filter-Overlay",
+                  ch.get("chrome_menu_bg", {}).get("x") == 0
+                  and ch["chrome_menu_bg"]["width"] == ch["chrome_filter_bg"]["width"] == 300
+                  and ch["chrome_menu_bg"]["y"] == 96)
+        res.check("Burger-Nav: Seiten-Schaltflächen im Menü",
+                  ch.get("chrome_nav_1", {}).get("x") == 15 and "chrome_nav_2" in ch
+                  and "chrome_nav_3" not in ch)
+        sh = (out / "Ubersicht" / "analysis-commands.sh").read_text(encoding="utf-8")
+        res.check("Burger-Nav: Menü und Filter gemeinsam ausgeblendet (einmal)",
+                  sh.count("chrome_menu_bg.Visual") == 1
+                  and "visuals hide" in sh and "chrome_filter_bg.Visual" in sh)
+        nav = (out / "navigation.md").read_text(encoding="utf-8")
+        res.check("Burger-Nav: Lesezeichen „Menü öffnen\", Burger und Schließen verdrahtet",
+                  "## Burger-Menü und Lesezeichen" in nav
+                  and '--type Bookmark --target "Menü öffnen · Übersicht"' in nav
+                  and 'chrome_filter_close.Visual" --type Bookmark --target "Menü schließen · Übersicht"' in nav
+                  and "## Filter-Panel und Lesezeichen" not in nav)
+        chk = (out / "checklist.md").read_text(encoding="utf-8")
+        res.check("Burger-Nav: Checkliste nennt den Nachbau", "im Burger-Menü" in chk)
+
+    if "pbi-handy" in outs:
+        plan = json.loads((outs["pbi-handy"] / "plan.json").read_text(encoding="utf-8"))
+        cmds = " ".join(c for s_ in plan["steps"] for c in s_["commands"])
+        res.check("Power BI Handy: Seiten 1080 × 1920", "-w 1080 -h 1920" in cmds)
+        codes = [d["code"] for d in plan.get("shell", {}).get("differences", [])]
+        res.check("Power BI Handy: shell ohne TARGET_APP", "PHONE" in codes
+                  and "TARGET_APP" not in codes, str(codes))
+
+    if "chips-aus" in outs:
+        out = outs["chips-aus"]
+        ch = _chrome(out, "Ubersicht")
+        plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
+        res.check("Chip-Zeile aus: keine Chips, kein shell-Schritt",
+                  not any(k.startswith("chrome_chip") for k in ch)
+                  and not any(s_["id"] == "shell" for s_ in plan["steps"]))
+
+    mk0130_tests(res, tmp)
+
+
+# --------------------------------------------------------------------------- #
+# MockupKitchen 0.13.0: Chip-Zeile aus mit Filtern, pixelFree in der Spec, meta.skill
+# --------------------------------------------------------------------------- #
+MK0130 = ("pbi-chips-aus-frei", "app-handy-chips-aus")
+
+
+def mk0130_tests(res: Results, tmp: Path):
+    import mockup_spec as M
+
+    for n in MK0130:
+        spec = FIXTURES / ("v3-mk0130-%s.json" % n)
+        for label, env in (("jsonschema", None), ("eigener Validator", {"MOCKUP_NO_JSONSCHEMA": "1"})):
+            code, out, err = run([str(SCRIPTS / "mockup_to_pbir.py"), str(spec), "--validate"], env)
+            res.check("0.13.0 · %s gültig (%s)" % (n, label),
+                      code == 0 and "Spec in Ordnung" in out, (out + err).strip()[-200:])
+
+    pbi = M.upgrade(M.load(FIXTURES / "v3-mk0130-pbi-chips-aus-frei.json"))
+    app = M.upgrade(M.load(FIXTURES / "v3-mk0130-app-handy-chips-aus.json"))
+    res.check("0.13.0 · chip_row(): None bei on false, Filter bleiben lesbar",
+              M.chip_row(pbi) is None and M.chip_row(app) is None
+              and [v["name"] for v in M.saved_filters(pbi)] == ["Sicht A"]
+              and [v["name"] for v in M.saved_filters(app)] == ["Sicht A", "Sicht B"])
+    vis = M.load(FIXTURES / "v3-mk0121-handy-uebersicht.json")
+    res.check("0.13.0 · chip_row(): sichtbare Zeile aus 0.12.1 bleibt",
+              M.chip_row(M.upgrade(vis)) is not None)
+    res.check("0.13.0 · meta.skill je Ziel",
+              pbi["meta"].get("skill") == "mockup-to-powerbi"
+              and app["meta"].get("skill") == "dwg mockup import")
+    res.check("0.13.0 · pixelFree je Seite und Kachel, app.shell.chipRow",
+              any(p.get("pixelFree") for p in pbi["pages"])
+              and any(p.get("pixelExact") is False for p in pbi["pages"])
+              and any(v.get("pixelFree") for p in pbi["pages"] for v in p["visuals"])
+              and app["app"]["shell"].get("chipRow") is False)
+    raw = M.load(FIXTURES / "v3-mk0130-pbi-chips-aus-frei.json")
+    vg = json.loads(json.dumps(raw))
+    for p in vg["pages"]:
+        p["viewGroup"], p["viewLabel"] = vg["pages"][0]["id"], p["name"]
+    up = M.upgrade(vg)
+    res.check("upgrade() behält viewGroup/viewLabel und pixelFree/pixelExact, Hash unverändert",
+              all(p.get("viewGroup") for p in up["pages"])
+              and up["pages"][1].get("pixelFree") is True
+              and up["pages"][0].get("pixelExact") is True
+              and M.build_hash(raw) == raw["meta"]["specHash"])
+    bad = json.loads(json.dumps(raw))
+    bad["zones"]["chips"]["on"] = True
+    msgs = M.validate(M.as_document(M.upgrade(bad)))
+    res.check("0.13.0 · Schema: zones.chips.on nur false", any("on" in m for m in msgs),
+              str(msgs[:2]))
+
+    for n in MK0130:
+        spec = FIXTURES / ("v3-mk0130-%s.json" % n)
+        out = tmp / ("mk0130-" + n)
+        code, _, err = run([str(SCRIPTS / "mockup_to_pbir.py"), str(spec), "--out", str(out),
+                            "--report", REPORT, "--plan"])
+        res.check("0.13.0 · %s: Konverter läuft (Chip-Zeile ohne Fläche)" % n, code == 0,
+                  err.strip()[-200:])
+        if code:
+            continue
+        s = json.loads(spec.read_text(encoding="utf-8"))
+        acc = json.loads((out / "acceptance.json").read_text(encoding="utf-8"))
+        diffs = []
+        for p in s["pages"]:
+            ap = next(x for x in acc["pages"] if x["name"] == p["name"])
+            want = {v["name"]: v["rect"] for v in ap["visuals"]}
+            diffs += [v["id"] for v in p["visuals"] if want.get(v["id"]) != v["rect"]]
+        res.check("0.13.0 · %s: Rechtecke wie im Mockup" % n, not diffs, str(diffs[:4]))
+        ch = _chrome(out, "Ubersicht")
+        nav = (out / "navigation.md").read_text(encoding="utf-8")
+        res.check("0.13.0 · %s: Lesezeichen ja, Chip-Schaltflächen nein" % n,
+                  not any(k.startswith("chrome_chip") for k in ch)
+                  and "## Gespeicherte Filter" in nav and 'add bookmark' in nav
+                  and "chrome_chip_" not in nav, nav[-200:])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Evals fuer mockup-to-powerbi")
     ap.add_argument("--update", action="store_true",
@@ -1981,6 +2242,8 @@ def main() -> int:
             ck157_tests(res)
             print("Pixelraster Stufe 2 (Tool 0.10.0)")
             pixel_tests(res, tmp)
+            print("Handy und App (Tool 0.7 bis 0.12.1)")
+            shell_tests(res, tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

@@ -405,6 +405,7 @@ dialog.narrow{width:520px}
 .exp-tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
 .exp-tabs button{border:1px solid var(--line-strong);background:var(--bg-card);border-radius:6px;padding:5px 10px;font-size:12px}
 .exp-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#expChecks .exp-issues,#dlgSpecOpen .exp-issues{margin:4px 0 0;padding-left:18px;max-height:180px;overflow:auto}#expChecks .exp-issues li,#dlgSpecOpen .exp-issues li{margin:2px 0}#expChecks .lnk{border:0;background:none;padding:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-decoration:underline dotted}#expChecks .lnk:hover,#expChecks .lnk:focus-visible{text-decoration:underline}#expChecks details summary{cursor:pointer}
 pre.code{background:#0F1E2E;color:#E8ECF1;font-family:var(--ff-mono);font-size:11px;line-height:1.5;padding:12px 14px;border-radius:8px;overflow:auto;max-height:52vh;margin:0;white-space:pre-wrap;word-break:break-word}
 .tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .tpl{border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;background:var(--bg-card)}
@@ -1096,10 +1097,10 @@ dialog.narrow.lv-wide{width:min(96vw,1120px);max-width:min(96vw,1120px)}
 </dialog>
 
 <dialog id="dlgExport" aria-labelledby="dlgExportH">
-  <div class="dlg-head"><div><h2 id="dlgExportH" data-i18n="dlg.exp.h">Export für Claude Code</h2><p data-i18n-html="dlg.exp.p">Dateien in den PBIP-Projektordner legen, dann den Skill <span class="mono">mockup-to-powerbi</span> aufrufen.</p></div><span class="spacer"></span><button class="btn ghost" data-close data-i18n-title="btn.close" data-i18n-aria="btn.close">✕</button></div>
+  <div class="dlg-head"><div><h2 id="dlgExportH" data-i18n="dlg.exp.h">Export für Claude Code</h2><p id="expLead" data-i18n-html="dlg.exp.p">Dateien in den PBIP-Projektordner legen, dann den Skill <span class="mono">mockup-to-powerbi</span> aufrufen.</p></div><span class="spacer"></span><button class="btn ghost" data-close data-i18n-title="btn.close" data-i18n-aria="btn.close">✕</button></div>
   <div class="dlg-body">
     <div id="expChecks"></div>
-    <div class="exp-tabs" id="expTabs">
+    <div class="exp-tabs" id="expTabs" role="group" data-i18n-aria="dlg.exp.tabsAria" aria-label="Datei wählen">
       <button data-exp="json">mockup-spec.json</button>
       <button data-exp="brief">AGENT-BRIEF.md</button>
       <button data-exp="docs">WORKSHOP-DOKU.md</button>
@@ -1107,9 +1108,9 @@ dialog.narrow.lv-wide{width:min(96vw,1120px);max-width:min(96vw,1120px)}
       <button data-exp="prompt" class="on" data-i18n="tabexp.prompt">Prompt für Claude Code</button>
     </div>
     <pre class="code" id="expOut"></pre>
-    <div class="exp-png" style="display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:8px;font-size:12px"><span data-i18n="dlg.exp.pngH">Seitenbilder (PNG) bei „Alle Dateien":</span><label class="toggle" style="padding:0"><input type="checkbox" id="expPngChips"> <span data-i18n="dlg.exp.pngChips">Feldnamen zeigen</span></label><label class="toggle" style="padding:0"><input type="checkbox" id="expPngNotes"> <span data-i18n="dlg.exp.pngNotes">Notizsymbole zeigen</span></label></div>
+    <div class="exp-png" style="display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:8px;font-size:12px"><span data-i18n="dlg.exp.pngH">Seitenbilder (PNG) im ZIP:</span><label class="toggle" style="padding:0"><input type="checkbox" id="expPngChips"> <span data-i18n="dlg.exp.pngChips">Feldnamen zeigen</span></label><label class="toggle" style="padding:0"><input type="checkbox" id="expPngNotes"> <span data-i18n="dlg.exp.pngNotes">Notizsymbole zeigen</span></label></div>
   </div>
-  <div class="dlg-foot"><span class="hint" id="expHint" style="margin-right:auto"></span><button class="btn" id="btnExpCopy" data-i18n="btn.copy">Kopieren</button><button class="btn" id="btnExpDownload" data-i18n="btn.download">Datei herunterladen</button><button class="btn primary" id="btnExpAll" data-i18n="btn.downloadAll">Alle Dateien herunterladen</button></div>
+  <div class="dlg-foot"><span class="hint" id="expHint" style="margin-right:auto"></span><button class="btn" id="btnExpCopy" data-i18n="btn.copy">Kopieren</button><button class="btn" id="btnExpDownload" data-i18n="btn.download">Datei herunterladen</button><button class="btn primary" id="btnExpAll" data-i18n="btn.downloadAll">Alles als ZIP herunterladen</button></div>
 </dialog>
 
 <dialog id="dlgNewMeasure" class="narrow" aria-labelledby="dlgNewMeasureH">
@@ -1243,27 +1244,27 @@ dialog.narrow.lv-wide{width:min(96vw,1120px);max-width:min(96vw,1120px)}
 <input type="file" id="fileDiff" accept=".json" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/mockup/i18n.js?v=20261130x"></script>
-<script src="assets/mockup/i18n-app.js?v=20261130x"></script>
-<script src="assets/mockup/sketches.js?v=20261130x"></script>
-<script src="assets/mockup/catalog.js?v=20261130x"></script>
-<script src="assets/mockup/demo-models-extra.js?v=20261130x"></script>
-<script src="assets/mockup/a11y.js?v=20261130x"></script>
-<script src="assets/mockup/diff.js?v=20261130x"></script>
-<script src="assets/mockup/pixelgrid.js?v=20261130x"></script>
-<script src="assets/mockup/gridcheck.js?v=20261130x"></script>
-<script src="assets/mockup/fmtinfo.js?v=20261130x"></script>
-<script src="assets/mockup/app.js?v=20261130x"></script>
-<script src="assets/mockup/render-png.js?v=20261130x"></script>
-<script src="assets/mockup/export.js?v=20261130x"></script>
-<script src="assets/mockup/pbir-import.js?v=20261130x"></script>
-<script src="assets/mockup/live.js?v=20261130x"></script>
-<script src="assets/mockup/appmode.js?v=20261130x"></script>
-<script src="assets/mockup/stage.js?v=20261130x"></script>
-<script src="assets/mockup/studio.js?v=20261130x"></script>
-<script src="assets/mockup/tour.js?v=20261130x"></script>
-<script src="assets/mockup/templates-visuals-data.js?v=20261130x"></script>
-<script src="assets/mockup/templates-visuals.js?v=20261130x"></script>
-<script src="assets/mockup/setup-wizard.js?v=20261130x"></script>
+<script src="assets/mockup/i18n.js?v=20261201a"></script>
+<script src="assets/mockup/i18n-app.js?v=20261201a"></script>
+<script src="assets/mockup/sketches.js?v=20261201a"></script>
+<script src="assets/mockup/catalog.js?v=20261201a"></script>
+<script src="assets/mockup/demo-models-extra.js?v=20261201a"></script>
+<script src="assets/mockup/a11y.js?v=20261201a"></script>
+<script src="assets/mockup/diff.js?v=20261201a"></script>
+<script src="assets/mockup/pixelgrid.js?v=20261201a"></script>
+<script src="assets/mockup/gridcheck.js?v=20261201a"></script>
+<script src="assets/mockup/fmtinfo.js?v=20261201a"></script>
+<script src="assets/mockup/app.js?v=20261201a"></script>
+<script src="assets/mockup/render-png.js?v=20261201a"></script>
+<script src="assets/mockup/export.js?v=20261201a"></script>
+<script src="assets/mockup/pbir-import.js?v=20261201a"></script>
+<script src="assets/mockup/live.js?v=20261201a"></script>
+<script src="assets/mockup/appmode.js?v=20261201a"></script>
+<script src="assets/mockup/stage.js?v=20261201a"></script>
+<script src="assets/mockup/studio.js?v=20261201a"></script>
+<script src="assets/mockup/tour.js?v=20261201a"></script>
+<script src="assets/mockup/templates-visuals-data.js?v=20261201a"></script>
+<script src="assets/mockup/templates-visuals.js?v=20261201a"></script>
+<script src="assets/mockup/setup-wizard.js?v=20261201a"></script>
 </body>
 </html>

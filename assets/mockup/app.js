@@ -1,6 +1,6 @@
 /* MockupKitchen · App-Kern v0.2: Zustand (mehrere Seiten), Container-Layout, Rendering, Interaktion, Datenmodell (TMDL/Demo) */
 // Einzige Quelle der Tool-Version: Kopfzeile, meta.version der Spec, AGENT-BRIEF und WORKSHOP-DOKU lesen diesen Wert.
-window.MK_VERSION = '0.12.1';
+window.MK_VERSION = '0.13.0';
 (function () {
   'use strict';
   const CAT = window.MK_CATALOG;
@@ -37,12 +37,16 @@ window.MK_VERSION = '0.12.1';
 
   // ------------------------------------------------------------------ Zustand
   const TARGETS = ['pbi', 'app', 'wire'];
+  // Pixelraster als Vorgabe je Ziel: die einzige Stelle dafür (neues Projekt, Start-Assistent, Ziel wechseln mit Vorgaben).
+  // Offene Entscheidung (Fahrplan 1.0, M7): Raster auch für Power BI als Vorgabe. Dann hier pbi: true setzen, sonst nichts.
+  const PIXEL_DEFAULT = { pbi: false, app: true, wire: false };
+  const pixelDefault = target => (PIXEL_DEFAULT[target] ? { mode: 'lattice', n: 12 } : null);
   function defaultState() {
     // Achtung: S ist hier noch null; die Feldreferenzen der Vorlage löst load() nach dem Zuweisen auf.
     const tpl = CAT.templates.find(t => t.id === 'kpi4-main-detail');
     // dflt: Merker für unveränderte Standardtexte (B27, siehe relabelTexts); die Vorlagen-Visuals markiert markTemplate()
     const p1 = { id: uid(), name: t('state.firstPage'), notes: '', layout: tpl.tree(), dflt: { name: 'state.firstPage' } };
-    return {
+    return Object.assign({
       version: 2, dfltV: DFLT_V, name: t('state.newReport'), dflt: { name: 'state.newReport' },
       canvas: { w: 1920, h: 1080, preset: '1920x1080' },   // Full HD als Vorgabe; HD/UHD/… über die Auswahl
       spacing: { margin: 16, gutter: 12, pad: 8 },
@@ -62,7 +66,7 @@ window.MK_VERSION = '0.12.1';
       pages: [p1], cur: p1.id,
       model: CAT.demoModel,
       newFields: [],
-    };
+    }, pixelDefault('pbi') ? { pixel: pixelDefault('pbi') } : {});
   }
   function migrate(s) {
     s.report = Object.assign({ audience: '', purpose: '', decision: '', participants: '', version: '0.1', dataDate: '' }, s.report || {});
@@ -434,10 +438,10 @@ window.MK_VERSION = '0.12.1';
   function setDefault(obj, prop, key, vars) { if (obj) (obj.dflt = obj.dflt || {})[prop] = vars ? [key, vars] : key; }
   function dropDefault(obj, prop) { if (obj && obj.dflt && prop in obj.dflt) { delete obj.dflt[prop]; if (!Object.keys(obj.dflt).length) delete obj.dflt; } }
   const tplKeys = () => Object.keys(I18N.dict.de).filter(k => k.indexOf('tpl.t.') === 0);
-  // Vorlagen-Visuals: Titel, Untertitel und Notiz kommen aus tpl.t.* in der UI-Sprache (catalog.js); gleich nach dem Anlegen markieren
+  // Vorlagen-Visuals: Titel, Untertitel, Notiz und Text (Platzhalter des Start-Assistenten, ab 1.0) kommen aus tpl.t.* in der UI-Sprache; gleich nach dem Anlegen markieren
   function markTemplate(node) {
     const keys = tplKeys();
-    leaves(node).forEach(l => { const v = l.visual; if (!v) return; ['title', 'sub', 'notes'].forEach(prop => { const k = v[prop] ? keys.find(x => I18N.t(x) === v[prop]) : null; if (k) setDefault(v, prop, k); }); });
+    leaves(node).forEach(l => { const v = l.visual; if (!v) return; ['title', 'sub', 'notes', 'content'].forEach(prop => { const k = v[prop] ? keys.find(x => I18N.t(x) === v[prop]) : null; if (k) setDefault(v, prop, k); }); });
     return node;
   }
   const boundNames = v => { const s = new Set(); Object.values(v.roles || {}).forEach(list => (list || []).forEach(f => s.add(f.name))); return s; };
@@ -456,14 +460,16 @@ window.MK_VERSION = '0.12.1';
     const ch = st.chrome || {}; if (ch.header) { swap(ch.header, 'title'); swap(ch.header, 'sub'); } if (ch.footer) swap(ch.footer, 'text');
     // Ein Titel, der genau einem gebundenen Feld entspricht (Umsatz auf Umsatz), folgt dem Feld und nicht dem Wörterbuch:
     // bei einem eigenen Modell bleibt er stehen, beim Demo-Modell benennt ihn relabelDemo zusammen mit dem Feld um.
-    allVisuals(st).forEach(v => { if (!boundNames(v).has(v.title)) swap(v, 'title'); swap(v, 'sub'); swap(v, 'notes'); });
+    allVisuals(st).forEach(v => { if (!boundNames(v).has(v.title)) swap(v, 'title'); swap(v, 'sub'); swap(v, 'notes'); swap(v, 'content'); });
     return n;
   }
   // Demo-Modell: nur wenn es exakt dem Demo-Modell einer anderen Sprache entspricht (nichts geladen, nichts ergänzt)
   function relabelDemo(to, st) {
     st = st || S; const others = I18N.langs.filter(l => l !== to);
-    const cur = JSON.stringify(st.model); let demo = null;
-    if (st.model && (st.model.tables || []).length) CAT.demoModels.some(m => others.some(l => { if (JSON.stringify(m.build(l)) === cur) { demo = m; return true; } return false; }));
+    // Ohne source verglichen: der Anzeigename des Demo-Modells steckt darin und hat sich mit 1.0 geändert (GuV kompakt / mit Kontenplan)
+    const sig = m => JSON.stringify(Object.assign({}, m, { source: '' }));
+    const cur = sig(st.model); let demo = null;
+    if (st.model && (st.model.tables || []).length) CAT.demoModels.some(m => others.some(l => { if (sig(m.build(l)) === cur) { demo = m; return true; } return false; }));
     if (!demo) return 0;
     const fresh = demo.build(to); const ren = {}; const ch = st.chrome || {};
     st.model.tables.forEach((tb, ti) => { const nt = fresh.tables[ti]; ['measures', 'columns'].forEach(kind => tb[kind].forEach((f, i) => { const nf = nt && nt[kind][i]; if (nf && nf.name !== f.name) ren[tb.name + '|' + f.name] = nf.name; })); });
@@ -490,7 +496,7 @@ window.MK_VERSION = '0.12.1';
     if (ch.header) { mark(ch.header, 'title', 'state.headerTitle'); mark(ch.header, 'sub', 'state.headerSub'); }
     if (ch.footer) mark(ch.footer, 'text', 'state.footerText');
     const keys = tplKeys();
-    allVisuals(st).forEach(v => ['title', 'sub', 'notes'].forEach(prop => keys.some(k => mark(v, prop, k))));
+    allVisuals(st).forEach(v => ['title', 'sub', 'notes', 'content'].forEach(prop => keys.some(k => mark(v, prop, k))));
     return heal;
   }
 
@@ -725,9 +731,14 @@ window.MK_VERSION = '0.12.1';
     page().layout = { id: uid(), type: 'grid', cols: Array.from({ length: cols }, () => 1), rows: Array.from({ length: rows }, () => 1), children: cells };
     sel = null; settlePage(page(), window.MK_GRIDCHECK.TOL); commit();
   }
-  function applyTemplate(tplId) {
+  // o.confirmed: Rückfrage schon gestellt (templates-visuals.js fragt Ersetzen und Modellwechsel in einem Dialog)
+  function applyTemplate(tplId, o) {
     const tpl = CAT.templates.find(t => t.id === tplId); if (!tpl) return;
-    if (visuals().length && !confirm(t('ask.tplReplace', { t: tpl.label, n: visuals().length }))) return;
+    if (visuals().length && !(o && o.confirmed)) {
+      ask({ title: t('ask.tplTitle', { t: tpl.label }), text: [t('ask.tplReplaceN', { n: visuals().length })], actions: [{ id: 'ok', label: t('ask.tplSet') }] })
+        .then(r => { if (r === 'ok') applyTemplate(tplId, { confirmed: true }); });
+      return;
+    }
     if (!S.model.tables.length) { S.model = JSON.parse(JSON.stringify(CAT.demoModel)); syncFieldFlags(); openMeasureTable(); toast(t('toast.demoLoadedTpl')); }
     const note = tpl.setup ? applyTplSetup(tpl.setup) : (S.canvas.base && S.canvas.base < 1280 && tpl.form !== 'phone' ? t('tplb.landscapeHint') : '');
     page().layout = markTemplate(ensureIds(tpl.tree())); sel = null;
@@ -985,8 +996,8 @@ window.MK_VERSION = '0.12.1';
     }
     all.leaves.forEach(({ node, rect }) => { html += tileHtml(node, rect); });
     html += pxGridHtml(z);
-    all.gutters.forEach((g, i) => { html += `<div class="gutter ${g.dir === 'row' ? 'v' : 'h'}" data-gutter="${i}" style="${css(g.rect)}"><button type="button" class="gmerge" data-merge="${i}" title="${esc(t('tip.merge'))}" aria-label="${esc(t('tip.merge'))}">+</button></div>`; });
-    { const c0 = z.content, eb = (side, st) => `<button type="button" class="gedge ${side}" data-edge="${side}" style="${st}" title="${esc(t('tip.edge'))}" aria-label="${esc(t('tip.edge'))}">+</button>`;
+    all.gutters.forEach((g, i) => { html += `<div class="gutter ${g.dir === 'row' ? 'v' : 'h'}" data-gutter="${i}" style="${css(g.rect)}"><button type="button" class="gmerge" data-merge="${i}" title="${esc(t('tip.merge'))}" aria-label="${esc(t(g.dir === 'row' ? 'a11y.mergeRow' : 'a11y.mergeCol'))}">+</button></div>`; });
+    { const c0 = z.content, eb = (side, st) => `<button type="button" class="gedge ${side}" data-edge="${side}" style="${st}" title="${esc(t('tip.edge'))}" aria-label="${esc(t('a11y.edge.' + side))}">+</button>`;
       html += eb('left', `left:${c0.x}px;top:${c0.y + c0.h / 2}px`) + eb('right', `left:${c0.x + c0.w}px;top:${c0.y + c0.h / 2}px`) + eb('top', `left:${c0.x + c0.w / 2}px;top:${c0.y}px`) + eb('bottom', `left:${c0.x + c0.w / 2}px;top:${c0.y + c0.h}px`); }
     pageEl.innerHTML = html;
     if (focusId) { const fe = pageEl.querySelector(`[data-leaf="${CSS.escape(focusId)}"]`); if (fe) fe.classList.add('foc'); }
@@ -1495,16 +1506,16 @@ window.MK_VERSION = '0.12.1';
       </div>
       <label class="toggle"><input type="checkbox" data-tkb="openQuestion" ${v.openQuestion ? 'checked' : ''}> ${esc(t('lbl.openQuestion'))}</label></div>
       ${isText ? '' : `<div class="box"><h3>${esc(t('sec.behaviour'))}</h3>
-      ${hasCat ? `<label class="toggle"><input type="checkbox" data-ti="drillDown" ${it.drillDown ? 'checked' : ''}> ${esc(t('lbl.drillDown'))}</label>` : ''}
+      ${hasCat ? `<label class="toggle mk-adv"><input type="checkbox" data-ti="drillDown" ${it.drillDown ? 'checked' : ''}> ${esc(t('lbl.drillDown'))}</label>` : ''}
       <label class="toggle"><input type="checkbox" data-ti="crossFilter" ${it.crossFilter === false ? '' : 'checked'}> ${esc(t('lbl.crossFilter'))}</label>
       <div class="field"><label>${esc(t('lbl.drillThrough'))}</label><select class="ctl" data-tk="link">${links}</select></div></div>`}
-      ${canVar ? `<div class="box"><h3>${esc(t('sec.variants'))}</h3>
+      ${canVar ? `<div class="box mk-adv"><h3>${esc(t('sec.variants'))}</h3>
       <label class="toggle"><input type="checkbox" data-ta="smallMultiples" ${an.smallMultiples ? 'checked' : ''}> ${esc(t('lbl.smallMultiples'))}</label>
       <label class="toggle"><input type="checkbox" data-ta="fieldParam" ${an.fieldParam ? 'checked' : ''}> ${esc(t('lbl.fieldParam'))}</label>
       <div class="field" ${an.fieldParam ? '' : 'hidden'} data-fpname><label>${esc(t('lbl.fieldParamName'))}</label><input class="ctl" data-ta="fieldParamName" value="${esc(an.fieldParamName)}" placeholder="${esc(t('lbl.fieldParamPh'))}"></div></div>` : ''}${isText ? '' : `<div class="box"><h3>${esc(t('smp.sec'))}</h3><p class="hint" style="margin:0 0 6px">${esc(t('smp.hint'))}</p>
       <div class="field"><label>${esc(t('smp.cats'))}</label><input class="ctl" data-ts="cats" value="${esc((v.samples || {}).cats || '')}" placeholder="${esc(t('smp.catsPh'))}"></div>
       <div class="grid2"><div class="field"><label>${esc(t('smp.values'))}</label><input class="ctl" data-ts="values" value="${esc((v.samples || {}).values || '')}" placeholder="${esc(t('smp.valuesPh'))}"></div>
-      <div class="field"><label>${esc(t('smp.ref'))}</label><input class="ctl" data-ts="ref" value="${esc((v.samples || {}).ref || '')}" placeholder="${esc(t('smp.refPh'))}"></div></div></div>`}<div class="box"><h3>${esc(t('sec.typo'))}</h3><div class="field"><label>${esc(t('lbl.tileFont'))}</label><select class="ctl" data-ty="scale">${[['', t('opt.tileFont.auto')], ['0.85', '85 %'], ['1', '100 %'], ['1.15', '115 %'], ['1.3', '130 %'], ['1.5', '150 %']].map(([k, l]) => `<option value="${k}" ${String(tileScale(v)) === k || (k === '' && !(v.typo && v.typo.scale)) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div></div></div></div>`;
+      <div class="field"><label>${esc(t('smp.ref'))}</label><input class="ctl" data-ts="ref" value="${esc((v.samples || {}).ref || '')}" placeholder="${esc(t('smp.refPh'))}"></div></div></div>`}<p class="hint mk-simple-hint">${esc(t(isText ? 'simple.tileHintText' : 'simple.tileHint'))}</p><div class="box mk-adv"><h3>${esc(t('sec.typo'))}</h3><div class="field"><label>${esc(t('lbl.tileFont'))}</label><select class="ctl" data-ty="scale">${[['', t('opt.tileFont.auto')], ['0.85', '85 %'], ['1', '100 %'], ['1.15', '115 %'], ['1.3', '130 %'], ['1.5', '150 %']].map(([k, l]) => `<option value="${k}" ${String(tileScale(v)) === k || (k === '' && !(v.typo && v.typo.scale)) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div></div></div></div>`;
     const body = $('#dlgTileBody');
     const setAn = (key, val) => { const a = v.analysis = v.analysis || {}; if (val === '' || val === null || val === undefined || val === false) delete a[key]; else a[key] = val; };
     $$('[data-tk]', body).forEach(x => { const f = () => { v[x.dataset.tk] = x.value; dropDefault(v, x.dataset.tk); persist(); }; x.addEventListener('input', f); x.addEventListener('change', f); });
@@ -1606,8 +1617,11 @@ window.MK_VERSION = '0.12.1';
     const sum = $('#dsA11y > summary'); if (sum) sum.textContent = t('sec.a11y') + ' · ' + window.MK_A11Y.summary(f, S.lang);
     if (a11yGuideLang !== S.lang) { $('#a11yGuide').innerHTML = window.MK_A11Y.renderGuide(S.lang); a11yGuideLang = S.lang; }
   }
+  // Kurze Namen für Felder ohne sichtbares Label (S5): Projektname, Feldsuche, Demo-Auswahl, Sprachknopf
+  const A11Y_LBL = [['projName', 'a11y.projName'], ['modelSearch', 'a11y.fieldSearch'], ['demoModelSel', 'a11y.demoModel'], ['btnLang', 'a11y.lang']];
+  function syncA11yLabels() { A11Y_LBL.forEach(([id, k]) => { const e = document.getElementById(id); if (e && e.getAttribute('aria-label') !== t(k)) e.setAttribute('aria-label', t(k)); }); }
   function syncPageInputs() {
-    renderA11y();
+    renderA11y(); syncA11yLabels();
     const c = S.chrome, d = S.design, p = page();
     $('#projName').value = S.name; $('#rpName').value = S.name; $('#pageName').value = p.name; $('#pageNotes').value = p.notes || ''; { const r = $('#pagePxRow'); if (r) { r.hidden = !latticeOn(); $('#pagePx').checked = !pageFree(p); } } $('#pageQuestion').value = p.question || ''; renderPageList();
     const rp = S.report; $('#rpAudience').value = rp.audience; $('#rpPurpose').value = rp.purpose; $('#rpDecision').value = rp.decision; $('#rpVersion').value = rp.version; $('#rpDataDate').value = rp.dataDate; $('#rpParticipants').value = rp.participants; $('#rpLang').value = S.lang || 'de';
@@ -1657,10 +1671,39 @@ window.MK_VERSION = '0.12.1';
   // Canvas in ganzen Pixeln (Konzept Stufe 0): 1280,5 ließe sonst jede Rasterlinie auf halbe Pixel fallen
   bind('canvasW', v => { S.canvas.w = clamp(Math.round(+v) || 1280, 320, 4000); fitZoom(); }); bind('canvasH', v => { S.canvas.h = clamp(Math.round(+v) || 720, 200, 4000); fitZoom(); });
   // Einschalten = „Pixelgenau machen" für alle Seiten (ein Rückgängig-Schritt), sonst deuteten die Gewichte um (bis zu 6 px Versatz)
+  // Aus und wieder an ist umkehrbar (M7, Fahrplan 1.0): Aus merkt je Seite den Rasterstand und den Stand danach (pxBack, nicht
+  // gespeichert). Wieder an holt jede Seite zurück, die seitdem niemand angefasst hat; nur bearbeitete Seiten werden aus den
+  // sichtbaren Pixeln neu umgestellt. Aus meldet, wie weit Kacheln in der freien Verteilung wandern.
+  let pxBack = null;
+  const rectsById = () => { const m = {}; S.pages.forEach(p => computeAll(p).leaves.forEach(l => { m[l.node.id] = l.rect; })); return m; };
+  function rectMoves(a, b) {
+    let n = 0, d = 0;
+    Object.keys(a).forEach(id => { const x = a[id], y = b[id]; if (!y) return; const m = Math.max(Math.abs(x.x - y.x), Math.abs(x.y - y.y), Math.abs(x.x + x.w - y.x - y.w), Math.abs(x.y + x.h - y.y - y.h)); if (m) n++; d = Math.max(d, m); });
+    return { n, d };
+  }
+  function pixelOff() {
+    const before = rectsById(), key = latKeyNow(), lat = new Map(S.pages.map(p => [p.id, JSON.stringify(p.layout)]));
+    const old = Object.assign({}, S.pixel); delete S.pixel; pxGridShow = false; computeAll();
+    pxBack = { pixel: old, key, pages: new Map(S.pages.map(p => [p.id, { lat: lat.get(p.id), off: JSON.stringify(p.layout) }])) };
+    const mv = rectMoves(before, rectsById());
+    setTimeout(() => toastUndo(mv.n ? t('px.off.moved', { m: mv.n, d: mv.d }) : t('px.off.none')), 0);
+  }
+  function pixelOn(n) {
+    const back = pxBack; pxBack = null;
+    const keep = back ? S.pages.filter(p => { const e = back.pages.get(p.id); return e && e.off === JSON.stringify(p.layout); }) : [];
+    const rest = S.pages.filter(p => keep.indexOf(p) < 0);
+    const px = Object.assign({}, back ? back.pixel : {}, { mode: 'lattice', n });
+    const r = rest.length ? toLatticePages(true, rest, px) : null;
+    if (!r) S.pixel = px;
+    keep.forEach(p => { p.layout = JSON.parse(back.pages.get(p.id).lat); if (latKeyNow() !== back.key) settlePage(p, 0); });
+    computeAll();
+    const msg = !keep.length ? (r ? pxExactMsg(r) : '') : !rest.length ? t('px.on.restored') : pxExactMsg(r) + ' ' + t('px.on.partly', { r: keep.length });
+    if (msg) setTimeout(() => toastUndo(msg), 0);
+  }
   bind('spPixel', v => {
-    if (v === 'off') { delete S.pixel; pxGridShow = false; return; }
+    if (v === 'off') { if (latticeOn()) pixelOff(); return; }
     if (latticeOn()) { S.pixel = Object.assign({}, S.pixel, { mode: 'lattice', n: +v }); return; }
-    const r = toLatticePages(true); if (r) setTimeout(() => toastUndo(pxExactMsg(r)), 0); else S.pixel = { mode: 'lattice', n: +v };
+    pixelOn(+v);
   });
   // Rastermodus (v0.12.1): der Rand ist der Basisrand des Rasters (S.pixel.margin, Vorgabe 18 bei 1280 px), bis 0.11.0 gesperrt
   bind('spMargin', v => { if (latticeOn()) S.pixel = Object.assign({}, S.pixel, { margin: clamp(+v, 0, 64) }); else S.spacing.margin = clamp(+v, 0, 64); }, 'input'); bind('spGutter', v => S.spacing.gutter = clamp(+v, 0, 48), 'input'); bind('spPad', v => S.spacing.pad = clamp(+v, 0, 32), 'input');
@@ -2025,12 +2068,13 @@ window.MK_VERSION = '0.12.1';
   // eine Linie, Linien nahe am Raster rasten ein, gleich breite Nachbarn bleiben gleich breit. Das Raster gilt für den ganzen Bericht:
   // Ist es noch aus, schaltet es sich ein und alle Seiten werden umgestellt, sonst nur die aktuelle (all = true: alle Seiten).
   // Ändert S, zeichnet nicht. Liefert { pages, moved, max, failed, on } oder null.
-  function toLatticePages(all) {
+  // only: nur diese Seiten umstellen (Wieder-an nach Aus, M7); px: Rastereinstellung beim Einschalten (Rand bleibt erhalten)
+  function toLatticePages(all, only, px) {
     const GC = window.MK_GRIDCHECK; if (!GC || !GC.toLattice) return null;
-    const wasOn = latticeOn(), list = (!wasOn || all) ? S.pages : [page()];
+    const wasOn = latticeOn(), list = only || ((!wasOn || all) ? S.pages : [page()]);
     const oldG = wasOn ? lattice().g : Math.round(S.spacing.gutter * ui());
     const before = list.map(p => { const geo = computeAll(p), rects = {}; geo.leaves.forEach(l => { rects[l.node.id] = l.rect; }); return { p, rects, content: geo.zones.content }; });
-    if (!wasOn) S.pixel = { mode: 'lattice', n: 12 };
+    if (!wasOn) S.pixel = px || { mode: 'lattice', n: 12 };
     const lat = lattice(), out = { pages: 0, moved: 0, max: 0, failed: [], on: !wasOn };
     before.forEach(b => {
       // Umstieg aus der freien Verteilung: Fangradius g/2 (deckt den Bedeutungswechsel der Gewichte ab). Schon im Raster: nur Kanten
@@ -2056,6 +2100,8 @@ window.MK_VERSION = '0.12.1';
   function makePixelExact() {
     // „Pixelgenau machen" auf einer freien Seite holt sie zurück ins Raster
     if (latticeOn() && pageFree(page())) { delete page().pixelFree; }
+    // Raster war vorher an und wurde ausgeschaltet: wie „wieder an" (unveränderte Seiten kommen pixelgleich zurück)
+    if (!latticeOn() && pxBack) { pixelOn(12); commit(); if ($('#dlgGrid').open) openGridCheck(); return; }
     const was = JSON.stringify(S.pages.map(p => p.layout)) + latticeOn();
     const r = toLatticePages(false); if (!r) return;
     if (JSON.stringify(S.pages.map(p => p.layout)) + latticeOn() === was) { render(); return toast(pxExactMsg(r)); }   // nichts geändert: kein Rückgängig-Schritt
@@ -2230,6 +2276,34 @@ window.MK_VERSION = '0.12.1';
     const b = document.createElement('button'); b.type = 'button'; b.textContent = t('toast.undoBtn'); b.onclick = () => { el.classList.remove('show'); undo(); };
     el.appendChild(b); el.classList.add('show', 'act'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 5000);
   }
+  // Rückfrage im Stil des Tools statt Browser-confirm (M8, ab 1.0): Titel, Text, optionale Liste der Folgen und Wahlknöpfe.
+  // Die erste Wahl ist die Hauptaktion (Akzent, volle Breite), Abbrechen steht immer darunter. Liefert ein Promise mit der id
+  // der gewählten Aktion oder null (Abbrechen, Esc, Klick daneben). Der Fokus geht danach an den Auslöser zurück.
+  function ask(o) {
+    let dlg = $('#dlgAsk');
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.id = 'dlgAsk'; dlg.className = 'narrow mk-ask'; dlg.setAttribute('aria-labelledby', 'dlgAskH');
+      dlg.innerHTML = '<div class="dlg-head"><div><h2 id="dlgAskH"></h2></div></div><div class="dlg-body" id="dlgAskBody"></div><div class="dlg-foot" id="dlgAskFoot"></div>';
+      document.body.appendChild(dlg);
+      const st = document.createElement('style');
+      st.textContent = 'dialog.mk-ask{width:min(94vw,560px)}#dlgAskBody p{margin:0 0 8px;line-height:1.45}#dlgAskBody ul{margin:4px 0 10px;padding-left:18px}#dlgAskBody li{margin:2px 0}'
+        + '#dlgAskFoot{flex-direction:column;align-items:stretch;gap:6px}#dlgAskFoot .btn{justify-content:center;flex-direction:column;align-items:center;gap:1px}#dlgAskFoot .btn small{display:block;font-weight:400;font-size:11.5px;color:inherit;opacity:.8}';
+      document.head.appendChild(st);
+    }
+    const opener = document.activeElement;
+    $('#dlgAskH', dlg).textContent = o.title || '';
+    $('#dlgAskBody', dlg).innerHTML = (o.text || []).map(x => `<p>${esc(x)}</p>`).join('') + (o.list && o.list.length ? `<ul>${o.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+    const acts = (o.actions || []).concat([{ id: null, label: o.cancel || t('ask.cancel') }]);
+    $('#dlgAskFoot', dlg).innerHTML = acts.map((a, i) => `<button type="button" class="btn${i === 0 ? ' accent full' : a.id === null ? ' ghost' : ''}" data-ask="${i}">${esc(a.label)}${a.sub ? `<small>${esc(a.sub)}</small>` : ''}</button>`).join('');
+    return new Promise(resolve => {
+      let done = false;
+      const end = id => { if (done) return; done = true; if (dlg.open) dlg.close(); if (opener && opener.isConnected && opener.focus) { try { opener.focus({ preventScroll: true }); } catch (e) { /* weg */ } } resolve(id); };
+      $('#dlgAskFoot', dlg).onclick = e => { const b = e.target.closest('[data-ask]'); if (b) end(acts[+b.dataset.ask].id); };
+      dlg.oncancel = e => { e.preventDefault(); end(null); };
+      dlg.onclick = e => { if (e.target === dlg) end(null); };
+      dlg.showModal(); const first = $('[data-ask="0"]', dlg); if (first) first.focus();
+    });
+  }
 
   // Öffnen fragt nur, wenn etwas verloren ginge (B8): nicht bei einem frischen Projekt und nicht, wenn der Stand dem zuletzt
   // gespeicherten oder geöffneten entspricht. Verglichen wird ohne IDs (die sind je Anlage zufällig).
@@ -2244,7 +2318,7 @@ window.MK_VERSION = '0.12.1';
     fieldStatus, refMismatch, sketchScenario, basisOfName, syncFieldFlags,
     effScen, sketchOpts, sketchInfo, tileGeom, placeholderChips, hasChips: hasChipsOf,
     // Zielmodus, gespeicherte Filter und Bühne (appmode.js, stage.js)
-    TARGETS, commit, render, gotoPage, burgerOn, chipsOn, togglePresent, fitZoom, showTab, uid,
+    TARGETS, pixelDefault, ask, applyTemplate, commit, render, gotoPage, burgerOn, chipsOn, togglePresent, fitZoom, showTab, uid,
     // Einrichten-Modus, Typauswahl und Ansichten einer Seite (ab 0.8.0)
     focusTile, unfocusTile, get focusId() { return focusId; }, get sel() { return sel; }, openCatalog, selectTile, viewFamily, addView, dropView,
     setLang, get lang() { return I18N.lang; }, copyText, tileInk,

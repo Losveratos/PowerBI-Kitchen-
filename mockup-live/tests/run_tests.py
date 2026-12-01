@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Tests fuer mockup-live/agent/live_runner.py.
 
-    python mockup-live/tests/run_tests.py            # alles
+    python mockup-live/tests/run_tests.py            # lange Stufe: alles (rund 90 min)
+    python mockup-live/tests/run_tests.py --fast     # schnelle Stufe: Einheitentests (unter 2 min)
     python mockup-live/tests/run_tests.py -k delta   # nur Tests mit "delta" im Namen
-    python mockup-live/tests/run_tests.py --fast     # nur Einheitentests (ohne pbir)
+
+Zwei Stufen: --fast braucht weder pbir noch Desktop noch das Testbed und ist die Stufe für
+CI und jede Änderung (Ziel unter 2 min, Stand 1.0 rund 80 bis 90 s). Die lange Stufe schreibt
+mit echtem pbir in Kopien des Testbeds und gehört vor Releases oder in einen nächtlichen Lauf.
+Kein Test hängt vom Kalender ab: doctor bekommt das Datum über MK_TODAY.
 
 Echtes `pbir` schreibt in eine Kopie von PBI-IBCS-Testbed (je Test ein
 Temp-Ordner); nur die Desktop-Bridge ist eine Attrappe (fake_bridge.py, ueber
@@ -55,6 +60,12 @@ PBIR = shutil.which("pbir")
 CK_FIXTURE = HERE / "fixtures" / "ck-reference"
 CK_PBIVIZ = sorted((REPO / "ibcsInspiredChartDeck" / "dist").glob("%s.*.pbiviz" % LR.CK_GUID))
 CK_REF_PAGE, CK_REF_VISUAL = "c84aaf283cd327268e4e", "e1b0858b01a0175d62dd"
+
+
+def long_only(fn):
+    """Einheitentest, der nur in der langen Stufe läuft (zu langsam für --fast)."""
+    fn.long_only = True
+    return fn
 
 
 def sha(path: Path) -> str:
@@ -445,6 +456,8 @@ class UnitTests(unittest.TestCase):
         self.assertEqual(set(real_json), set(fake_json))
 
     def test_fake_bridge_connected_shapes(self):
+        if not TESTBED.is_dir():
+            self.skipTest("Testbed fehlt (MK_TESTBED)")
         p = Project()
         try:
             env = dict(os.environ, FAKE_BRIDGE_CONFIG=str(p.bridge_cfg))
@@ -1434,9 +1447,11 @@ class CompareTests(unittest.TestCase):
         write_page_png(d, 1920, 1080, tiles)
         tj = {"t%d" % i: {"page": "S", "rect": t["rect"], "headH": 36, "title": "x"}
               for i, t in enumerate(tiles)}
-        t0 = time.time()
+        # Prozess-CPU-Zeit statt Wanduhr: parallele Prozesse auf dem Rechner sollen den Test
+        # nicht kippen (unter Last 3 s Wanduhr bei gleicher Rechenzeit gesehen)
+        t0 = time.process_time()
         out = TC.compare_page(k, d, 1920, 1080, tj)
-        dt = time.time() - t0
+        dt = time.process_time() - t0
         if TC.have_pillow():
             self.assertLess(dt, 2.0, "Vergleich dauerte %.2f s" % dt)
         self.assertTrue(all(r["score"] >= 0.95 for r in out["tiles"].values()), out)
@@ -1556,6 +1571,7 @@ class CanvasTests(unittest.TestCase):
         self.assertLess(kpi["score"], 0.5, kpi)
         self.assertIn("Titel fehlt in Desktop", kpi["notes"])
 
+    @long_only  # rund 14 s; den Decoder ohne Pillow prüft --fast mit test_stdlib_decoder_matches_pillow
     def test_real_page_compare_stdlib(self):
         tj = json.loads((DESKTOP_FIX / "tiles.json").read_text(encoding="utf-8"))
         pg = tj["pages"][0]
@@ -2564,6 +2580,34 @@ class BetaUnitTests(unittest.TestCase):
             self.assertTrue(LR.DesktopCli.is_busy(text), text)
         self.assertFalse(LR.DesktopCli.is_busy("Report not found"))
 
+    def test_te_state_by_date(self):
+        """doctor-Ampel für te ohne Subprozess: Datum fest, nicht der Kalender."""
+        sys.path.insert(0, str(AGENT))
+        import mk_live as MK
+        sys.path.pop(0)
+        import datetime as dt
+        d = dt.date.fromisoformat
+        cases = [((False, None, False, None, d("2026-10-01")), "yellow", False),
+                 ((True, "0.9.3", False, "2026-10-31", d("2026-10-01")), "green", False),
+                 ((True, "0.9.3", False, "2026-10-31", d("2026-10-24")), "yellow", False),
+                 ((True, "0.9.3", False, "2026-10-31", d("2026-10-31")), "yellow", False),
+                 ((True, "0.9.3", False, "2026-10-31", d("2026-11-01")), "red", True),
+                 ((True, None, True, "2026-09-30", d("2026-09-01")), "red", True),
+                 ((True, None, True, None, d("2026-09-01")), "red", True),
+                 ((True, "0.9.3", False, None, d("2026-09-01")), "green", False)]
+        for args, state, expired in cases:
+            st, detail, fix, extra = MK.te_state(*args)
+            self.assertEqual((args, st, bool(extra.get("expired"))), (args, state, expired), detail)
+            if st != "green":
+                self.assertTrue(fix, args)
+        self.assertIn("abgelaufen am 2026-10-31",
+                      MK.te_state(True, "0.9.3", False, "2026-10-31", d("2026-12-01"))[1])
+        os.environ["MK_TODAY"] = "2026-10-05"
+        try:
+            self.assertEqual(MK.today(), d("2026-10-05"))
+        finally:
+            os.environ.pop("MK_TODAY", None)
+
     def test_kitchen_url_and_tool_json(self):
         sys.path.insert(0, str(AGENT))
         import mk_live as MK
@@ -3114,6 +3158,25 @@ class MkLiveTests(unittest.TestCase):
                               text), encoding="utf-8")
 
     # --- doctor -------------------------------------------------------------- #
+    def test_doctor_te_expiry_by_date(self):
+        """te-Ampel nach Datum aus `te --version`: grün, gelb (bis 7 Tage), rot (Datum vorbei)."""
+        te_cfg = self.p.tmp / "fake_te.json"
+        te_cfg.write_text(json.dumps({"banner": True, "version": "0.9.3-preview"}),
+                          encoding="utf-8")
+        sysf = self.system([], [])
+        env = self.env(MK_TE=FAKE_TE, FAKE_TE_CONFIG=te_cfg, FAKE_TE_PYTHON=sys.executable,
+                       MK_DOCTOR_SYSTEM=sysf, PBI_DESKTOP_PATH=SHIM)
+        for today, state in (("2026-10-01", "green"), ("2026-10-28", "yellow"),
+                             ("2026-10-31", "yellow"), ("2026-11-01", "red")):
+            env["MK_TODAY"] = today
+            rc, out = self.mk("doctor", self.p.root, "--json", env=env)
+            te = self.checks(json.loads(out[out.index("{"):]))["te"][0]
+            self.assertEqual((today, te["state"], te["expires"]), (today, state, "2026-10-31"), te)
+            self.assertEqual(bool(te.get("expired")), state == "red", te)
+            if state == "red":
+                self.assertIn("abgelaufen am 2026-10-31", te["detail"])
+                self.assertEqual(rc, 1, out)
+
     def test_doctor_json_and_text(self):
         te_cfg = self.p.tmp / "fake_te.json"
         te_cfg.write_text(json.dumps({"banner": True, "version": "0.9.3-preview"}),
@@ -3122,8 +3185,10 @@ class MkLiveTests(unittest.TestCase):
                              "cmdline": '"C:\\PBI\\PBIDesktop.exe" "%s"' % self.p.pbip},
                             {"pid": 5672, "name": "PBIDesktop.exe", "cmdline": "PBIDesktop.exe"}],
                            ["pbi-desktop-bridge-4242"])
+        # MK_TODAY: Ablaufprüfung gegen ein festes Datum, sonst kippt der Test mit dem Kalender
+        # (fake_te meldet „expires on 2026-10-31“)
         env = self.env(MK_TE=FAKE_TE, FAKE_TE_CONFIG=te_cfg, FAKE_TE_PYTHON=sys.executable,
-                       MK_DOCTOR_SYSTEM=sysf, PBI_DESKTOP_PATH=SHIM)
+                       MK_DOCTOR_SYSTEM=sysf, PBI_DESKTOP_PATH=SHIM, MK_TODAY="2026-10-01")
         self.set_compat(1600)
         rc, out = self.mk("doctor", self.p.root, "--json", env=env)
         doc = json.loads(out[out.index("{"):])
@@ -3154,7 +3219,7 @@ class MkLiveTests(unittest.TestCase):
         self.assertEqual(written["overall"], "yellow")
         self.assertTrue(LR.gitignore_complete(self.p.mk / ".gitignore"))
         self.assertEqual(rc, 0)
-        # rot: compatibilityLevel, unappliedChanges, zweites Fenster, te abgelaufen (gelb)
+        # rot: compatibilityLevel, unappliedChanges, zweites Fenster, te abgelaufen
         self.set_compat(1567)
         (self.p.model / "unappliedChanges.json").write_text("{}", encoding="utf-8")
         te_cfg.write_text(json.dumps({"expired": True}), encoding="utf-8")
@@ -3172,7 +3237,9 @@ class MkLiveTests(unittest.TestCase):
         self.assertEqual(c["unapplied"][0]["state"], "red")
         self.assertEqual(c["desktop"][0]["state"], "red")
         self.assertIn("4343", c["desktop"][0]["detail"])
-        self.assertEqual((c["te"][0]["state"], c["te"][0]["expires"]), ("yellow", "2026-09-30"))
+        self.assertEqual((c["te"][0]["state"], c["te"][0]["expires"]), ("red", "2026-09-30"))
+        self.assertTrue(c["te"][0].get("expired"))
+        self.assertFalse(c["te"][0].get("blocking"))
         for word in ("ROT ", "GELB", "→", "Ergebnis: rot"):
             self.assertIn(word, out)
         self.assertNotIn("—", out)
@@ -4383,14 +4450,23 @@ class FixTests(unittest.TestCase):
                          "0.0.1.0")
 
 
+def _flat(suite):
+    for t in suite:
+        if isinstance(t, unittest.TestSuite):
+            yield from _flat(t)
+        else:
+            yield t
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("-k", dest="pattern", default=None, help="nur Tests mit diesem Namensteil")
-    ap.add_argument("--fast", action="store_true", help="nur Einheitentests")
+    ap.add_argument("--fast", action="store_true",
+                    help="schnelle Stufe: nur Einheitentests, ohne pbir und Testbed (unter 2 min)")
     ap.add_argument("-v", action="store_true")
     opt = ap.parse_args()
-    if not TESTBED.is_dir():
-        print("Testbed fehlt: %s (MK_TESTBED setzen)" % TESTBED)
+    if not TESTBED.is_dir() and not opt.fast:
+        print("Testbed fehlt: %s (MK_TESTBED setzen, oder --fast)" % TESTBED)
         return 2
     loader = unittest.TestLoader()
     if opt.pattern:
@@ -4409,6 +4485,9 @@ def main() -> int:
         suite.addTests(loader.loadTestsFromTestCase(BetaTests))
         suite.addTests(loader.loadTestsFromTestCase(FixTests))
         suite.addTests(loader.loadTestsFromTestCase(MkLiveTests))
+    if opt.fast:
+        suite = unittest.TestSuite(t for t in _flat(suite)
+                                   if not getattr(getattr(t, t._testMethodName, None), "long_only", False))
     t0 = time.time()
     res = unittest.TextTestRunner(verbosity=2 if opt.v else 1).run(suite)
     total = res.testsRun
@@ -4416,6 +4495,9 @@ def main() -> int:
     skipped = len(res.skipped)
     print("\nErgebnis: %d Tests, %d bestanden, %d fehlgeschlagen, %d uebersprungen (%.0f s)"
           % (total, total - failed - skipped, failed, skipped, time.time() - t0))
+    if opt.fast and not opt.pattern and time.time() - t0 > 120:
+        print("Hinweis: schnelle Stufe über 2 min. Langsame Tests in die lange Stufe verschieben "
+              "oder den Rechner entlasten.")
     return 0 if res.wasSuccessful() else 1
 
 

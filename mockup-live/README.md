@@ -2,7 +2,7 @@
 
 Das Kitchen als gemeinsame Tafel, das Power-BI-Projekt (PBIP) als Wahrheit, ein Live-Helfer dazwischen. Ein Klick auf „Deploy" im Kitchen überträgt die Änderungen ins Projekt, Power BI Desktop lädt neu, und das Kitchen zeigt je Kachel, was angekommen ist, mit Bildvergleich Kitchen gegen Desktop.
 
-**Stand 02.10.2026: Beta.** Einstieg für Testerinnen und Tester: [BETA.md](BETA.md) mit Beispielprojekt [`sample/MockupLive-Sample`](sample/MockupLive-Sample/README.md). Sitzung fahren: [PLAYBOOK.md](PLAYBOOK.md). Agenten: Skill `mockup-live` (`.claude/skills/mockup-live/SKILL.md`). Fehler melden: Issue-Vorlage „MockupKitchen live · Beta" mit `mk-live diag`.
+**Beta** (seit 02.10.2026, bleibt Beta auch in MockupKitchen 1.0; nur Chromium-Browser wie Chrome oder Edge). Einstieg für Testerinnen und Tester: [BETA.md](BETA.md) mit Beispielprojekt [`sample/MockupLive-Sample`](sample/MockupLive-Sample/README.md). Sitzung fahren: [PLAYBOOK.md](PLAYBOOK.md). Agenten: Skill `mockup-live` (`.claude/skills/mockup-live/SKILL.md`). Fehler melden: Issue-Vorlage „MockupKitchen live · Beta" mit `mk-live diag`.
 
 ```powershell
 mockup-live\bin\mk-live.cmd setup              # einmal im Repo-Ordner, danach heißt der Befehl mk-live
@@ -38,8 +38,8 @@ Ohne eingerichteten Befehl gilt `mockup-live\bin\mk-live.cmd <Befehl>` oder `pyt
 | `agent/visuals_install.py` | ChartKitchen, KPI-Karte, Gantt, GuV nach `CustomVisuals/` installieren und in `report.json` registrieren |
 | `agent/model_ops.py` | Modellwünsche als `te`-Ops planen, freigegebene ausführen, prüfen, bei Fehlern zurücksetzen |
 | `agent/tile_compare.py` | Bildvergleich je Kachel (Aufbau-Score und Befunde) |
-| `tests/` | Tests mit Attrappen für Bridge, `pbir desktop` und `te` (`python mockup-live/tests/run_tests.py`) |
+| `tests/` | Tests mit Attrappen für Bridge, `pbir desktop` und `te`: schnelle Stufe `python mockup-live/tests/run_tests.py --fast` (Einheitentests, ohne pbir und Testbed, unter 2 min), lange Stufe ohne Schalter (echtes pbir gegen Kopien des Testbeds, rund 90 min, vor Releases) |
 
 Die Kitchen-Seite steckt in `assets/mockup/live.js` (Projekt verbinden, Spec schreiben, Deploy, Vergleichsbild, Status) und `assets/mockup/pbir-import.js` (Layout aus dem PBIR lesen); der Live-Modus erscheint nur mit `?live=1`. Den Konverter Spec → `pbir`-Bausteine teilt sich der Runner mit dem Skill `mockup-to-powerbi`. Die Standalone-Fassung `dist/MockupKitchen.html` ist ein Build-Ergebnis (`scripts/build_mockup_standalone.py`) und wird nicht eingecheckt.
 
-**Lizenzen und Previews:** `pbir` ist nur für nicht-kommerzielle Nutzung lizenziert. Desktop Bridge und `te` sind Preview, `te` mit Ablaufdatum.
+**Lizenzen und Previews:** `pbir` ist nur für nicht-kommerzielle Nutzung lizenziert. Desktop Bridge und `te` sind Preview, `te` mit Ablaufdatum: `mk-live doctor` meldet es gelb ab 7 Tagen vorher und rot, sobald es abgelaufen ist (Layout-Deploys laufen weiter, Modelländerungen bleiben Aufgaben).

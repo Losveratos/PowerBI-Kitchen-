@@ -103,6 +103,7 @@ from mockup_spec import (                                     # noqa: E402
     a11y_issues, basis_of_name, build_hash, ck_mode_for, custom_visual_info, design_from_report,
     display_name, drawn, keeps_report_style, tile_numbers, tile_type_sizes,
     footer_nav_entries, half_pt, hash_mismatch, is_a11y_issue, is_light, load, mix, nav_position,
+    burger_nav_entries, chip_row, is_phone, saved_filters, tab_nav_entries,
     pixel_block, pixel_exact, resnap,
     slug, split_ref, structural_errors, title_shown, type_sizes, upgrade, validate,
     visible_title,
@@ -1483,7 +1484,7 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
 
     def nav_button(name: str, text: str, x, y, w, h, target: str, *,
                    active: bool, fg: str, size, outline=None, outline_tr=70,
-                   radius=0, active_fill=None) -> None:
+                   radius=0, active_fill=None, tab=False, z=None) -> None:
         visuals.append(vis("actionButton", name, text, x, y, w, h))
         if not hinted:
             hinted.append("x")
@@ -1493,7 +1494,17 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
             cmds.note("")
         cmds.note("Nav-Button '%s'%s" % (text, " — aktive Seite, ohne Aktion"
                                          if active else " -> Seite '%s'" % target))
-        if outline is None:
+        if tab:
+            # Tab der Tab-Leiste (Kitchen .zone.footer.tabs .tab): ohne Fuellung und
+            # Rahmen, Name mittig; aktive Seite in Akzentfarbe, sonst grau
+            props = [("fill.show", False), ("outline.show", False), ("text.show", True),
+                     ("text.text", text), ("text.fontSize", size),
+                     ("text.fontColor", st.accent if active else fg),
+                     ("text.horizontalAlignment", "center"),
+                     ("text.verticalAlignment", "middle")]
+            if active:
+                props.append(("text.bold", True))
+        elif outline is None:
             props = ([("fill.show", True), ("fill.fillColor", active_fill or st.accent),
                       ("text.fontColor", st.on_ink)] if active
                      else [("fill.show", False), ("text.fontColor", fg)])
@@ -1512,8 +1523,9 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
             acts.add("pbir", "visuals", "action", "{page}/%s.Visual" % name,
                      "--type", "PageNavigation", "--target", target)
             acts.note("")
-        cmds.position(name, "--z", str(Z["button"]))
-        bset(name, "__z", Z["button"])
+        zz = Z["button"] if z is None else z
+        cmds.position(name, "--z", str(zz))
+        bset(name, "__z", zz)
         cmds.note("")
 
     def pill_width(text: str, font_px: float, pad_px: float) -> int:
@@ -1542,6 +1554,12 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
                      % ('`navPosition: "off"`' if has_nav_pos
                         else "`zones.header.navOn: false`")
                      + (" bzw. die linke Nav-Leiste." if nav_zone else "."))
+    # Tool 0.7.1/0.8: Tab-Leiste und Burger-Menue gibt es in Power BI nicht. Tabs
+    # werden gleich breite Seiten-Schaltflaechen in der Fusszone, das Burger-Menue
+    # ein ausgeblendetes Panel links mit Seiten-Schaltflaechen und Lesezeichen.
+    tab_entries = tab_nav_entries(zones)
+    burger_entries = burger_nav_entries(zones, nspec["pages"])
+    lang_en = (nspec["meta"].get("lang") or "de") == "en"
 
     # ---- Nav-Leiste (links) --------------------------------------------- #
     if nav_zone:
@@ -1593,13 +1611,18 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
 
         # Burger-Button fuer das Overlay-Filterpanel (Kitchen: 32 x 32, drei Striche)
         filt = zones.get("filter") or {}
-        burger = bool(header.get("burger")) or filt.get("mode") == "burger"
+        burger = (bool(header.get("burger")) or filt.get("mode") == "burger"
+                  or bool(burger_entries))
         if burger:
             bw = bh = min(px(32), max(16, hh - px(8)))
             by = hy + (hh - bh) // 2
-            visuals.append(vis("actionButton", "chrome_burger", "Filter-Menü",
+            visuals.append(vis("actionButton", "chrome_burger",
+                               "Menü" if burger_entries else "Filter-Menü",
                                text_left, by, bw, bh))
-            cmds.note("Burger-Button — oeffnet das Filter-Overlay ueber ein Lesezeichen")
+            cmds.note("Burger-Button — oeffnet das Menue (Seiten%s) ueber ein Lesezeichen"
+                      % (" und Filter" if filt.get("mode") == "burger" else "")
+                      if burger_entries else
+                      "Burger-Button — oeffnet das Filter-Overlay ueber ein Lesezeichen")
             apply("chrome_burger", [("fill.show", False), ("outline.show", True),
                                     ("outline.lineColor", st.header_fg),
                                     ("outline.transparency", st.burger_outline_tr),
@@ -1689,6 +1712,101 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
             if subtitle:
                 notes.append("Kopfband ist zu niedrig fuer einen Untertitel — "
                              "'%s' nicht platziert." % subtitle)
+
+    # ---- Chip-Zeile (gespeicherte Filter, Tool 0.7.0) --------------------- #
+    # Kitchen (.zone.chips): Pillen 20 px hoch, Schrift 10,5 px, Rahmen gestrichelt
+    # (Power BI: durchgezogen, 65 % transparent), Rand 16 px, Abstand 6 px. Je Chip
+    # ein Lesezeichen mit Datenzustand; die Aktion steht in navigation.md, weil das
+    # Lesezeichen erst dort entsteht.
+    chips = chip_row(nspec)            # None bei `on: false` (Tool 0.13.0): keine Schaltflächen
+    views = saved_filters(nspec) if chips else []
+    if chips and views:
+        cx, cy, cw, ch = rect(chips)
+        bh = max(12, min(ch - 2, px(20)))
+        by = cy + (ch - bh) // 2
+        x, gap_c = cx + px(16), px(6)
+        for i, view in enumerate(views):
+            bw = pill_width(view["name"], 10.5, 10)
+            if x + bw > cx + cw - px(16):
+                notes.append("Chip-Zeile: %d von %d gespeicherten Filtern passen nicht "
+                             "in die Zeile und fehlen als Schaltfläche (Lesezeichen "
+                             "entstehen trotzdem, siehe navigation.md)."
+                             % (len(views) - i, len(views)))
+                break
+            name = "chrome_chip_%d" % (i + 1)
+            visuals.append(vis("actionButton", name, view["name"], x, by, bw, bh))
+            cmds.note("Gespeicherter Filter '%s' (%s) -> Lesezeichen, Aktion in "
+                      "navigation.md" % (view["name"], view["filters"] or "ohne Angabe"))
+            apply(name, pill_props(text=view["name"], size=st.pt(10.5), fg=st.muted,
+                                   active=False, outline=st.ink, outline_tr=65,
+                                   radius=bh // 2))
+            cmds.position(name, "--z", str(Z["button"]))
+            bset(name, "__z", Z["button"])
+            cmds.note("")
+            x += bw + gap_c
+        notes.append("Gespeicherte Filter als Chip-Zeile: %d Schaltfläche(n) "
+                     "`chrome_chip_*` mit je einem Lesezeichen (Datenzustand). Den "
+                     "Filterzustand setzt man in Desktop und aktualisiert das "
+                     "Lesezeichen; Rezept in navigation.md." % len(views))
+
+    # ---- Burger-Menue mit Seiten (navPosition burger, Tool 0.8) ----------- #
+    # Kitchen (Praesentation, stage.js .st-drawer): Panel links, 300 px x Skalierung
+    # breit, Seitenliste. Hier so breit wie das Filter-Overlay (200 px x k), damit
+    # Menue (links) und Filter (rechts) im Handy-Format nebeneinander passen.
+    # Grundzustand ausgeblendet, Lesezeichen „Menü öffnen/schließen".
+    if burger_entries:
+        cw_ = int(nspec["canvas"].get("width") or 1280)
+        chh = int(nspec["canvas"].get("height") or 720)
+        top = (int(header.get("y", 0)) + int(header.get("h", 0))) if header else 0
+        foot = zones.get("footer")
+        bottom = int(foot.get("y", chh)) if foot else chh
+        mw = min(px(200), int(cw_ * 0.86))
+        mx = 0
+        band("chrome_menu_bg", "Menü-Panel", mx, top, mw, bottom - top, st.tile_bg,
+             z=Z["overlay"], rounded=True)
+        label("chrome_menu_title", "Menü-Überschrift", mx + px(16), top + px(12),
+              mw - px(60), px(11 * LINE), "PAGES" if lang_en else "SEITEN",
+              size=st.pt(11), color=st.muted, bold=True, z=Z["overlayText"])
+        cwb = px(28)
+        visuals.append(vis("actionButton", "chrome_menu_close",
+                           "Close menu" if lang_en else "Menü schließen",
+                           mx + mw - cwb - px(8), top + px(8), cwb, px(24)))
+        cmds.note("Schliessen-Button des Menues — Ziel ist das Lesezeichen "
+                  "'Menü schließen' (siehe navigation.md)")
+        apply("chrome_menu_close", [("fill.show", False), ("outline.show", False),
+                                    ("text.show", True), ("text.text", "✕"),
+                                    ("text.fontSize", st.pt(14)),
+                                    ("text.fontColor", st.muted),
+                                    ("text.horizontalAlignment", "center"),
+                                    ("text.verticalAlignment", "middle")])
+        cmds.position("chrome_menu_close", "--z", str(Z["overlayButton"]))
+        bset("chrome_menu_close", "__z", Z["overlayButton"])
+        cmds.note("")
+        step_m, bh_m = px(40), px(32)
+        y0 = top + px(44)
+        for i, entry in enumerate(burger_entries):
+            nav_button("chrome_nav_%d" % (i + 1), entry, mx + px(10), y0 + i * step_m,
+                       mw - px(20), bh_m, entry, active=(entry == page["name"]),
+                       fg=st.ink, size=st.pt(12.5), z=Z["overlayButton"])
+        if y0 + len(burger_entries) * step_m > bottom:
+            notes.append("Burger-Menü: %d Seiten passen rechnerisch nicht in das "
+                         "%d px hohe Panel." % (len(burger_entries), bottom - top))
+        filter_in_burger = (zones.get("filter") or {}).get("mode") == "burger"
+        if not filter_in_burger:
+            # Liegt der Filter auch im Burger, blendet der Filter-Block unten alles
+            # gemeinsam aus (panel_visual_names kennt die Menue-Visuals).
+            for c in (cmds, acts):
+                c.note("Burger-Menü: Grundzustand ausgeblendet")
+                for n in menu_visual_names(nspec, page):
+                    c.add("pbir", "visuals", "hide", "{page}/%s.Visual" % n)
+                c.note("")
+        notes.append("Burger-Menü (`navPosition: \"burger\"`): Power BI hat kein "
+                     "Burger-Menü. Nachbau als Panel links (%d px breit) mit %d "
+                     "Seiten-Schaltflächen, ausgeblendet angelegt; der Burger-Button "
+                     "öffnet es über das Lesezeichen „Menü öffnen\"%s. Rezept in "
+                     "navigation.md." % (mw, len(burger_entries),
+                                         ", das auch das Filter-Panel zeigt"
+                                         if filter_in_burger else ""))
 
     # ---- Filter-Panel ---------------------------------------------------- #
     # Kitchen (.zone.filter): Flaeche #ECEBE5, Linie #E3E1D8 zur Inhaltsseite,
@@ -1785,7 +1903,35 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
     # Kitchen (.zone.footer): Band ohne eigene Fuellung, Linie oben #E3E1D8,
     # Text 10 px grau, Rand 16 px; Nav-Pillen 9,5 px, Polster 3/9, Radius 3.
     footer = zones.get("footer")
-    if footer:
+    if footer and tab_entries:
+        # Tab-Leiste (navPosition tabs, Tool 0.7.1; Kitchen .zone.footer.tabs und
+        # render-png.js footerZone): Kachelflaeche, Linie oben, bis zu fuenf gleich
+        # breite Tabs ueber die ganze Breite, Name 10,5 px, aktive Seite in
+        # Akzentfarbe mit Strich oben (56 % der Tabbreite, 2,5 px). Die Symbole des
+        # Mockups (Platzhalter) entfallen, der Fusstext auch (wie im Mockup).
+        gx, gy, gw, gh = rect(footer)
+        band("chrome_footer_bg", "Tab-Leiste", gx, gy, gw, gh, st.tile_bg)
+        rule_line("chrome_footer_rule", "Tab-Leiste Oberkante", gx, gy, gw, 1)
+        n_tabs = len(tab_entries)
+        edges = [gx + int(round(gw * i / n_tabs)) for i in range(n_tabs + 1)]
+        for i, entry in enumerate(tab_entries):
+            x0, x1 = edges[i], edges[i + 1]
+            active = entry == page["name"]
+            nav_button("chrome_nav_%d" % (i + 1), entry, x0, gy + 1, x1 - x0, gh - 1,
+                       entry, active=active, fg=st.muted, size=st.pt(10.5), tab=True)
+            if active:
+                mark_w = int(round((x1 - x0) * 0.56))
+                band("chrome_tab_mark", "Tab-Markierung", x0 + (x1 - x0 - mark_w) // 2,
+                     gy, mark_w, max(2, px(2.5)), st.accent, z=Z["text"])
+        notes.append("Tab-Leiste (`navPosition: \"tabs\"`): Power BI hat keine "
+                     "Tab-Leiste. Nachbau als %d gleich breite Seiten-Schaltflächen "
+                     "`chrome_nav_*` in der Fußzone (%d px hoch), aktive Seite in "
+                     "Akzentfarbe ohne Aktion; die Symbole des Mockups entfallen%s."
+                     % (n_tabs, gh, ", ebenso der Fußtext" if footer.get("text") else ""))
+        if page["name"] not in tab_entries:
+            notes.append("Seite „%s\" steht nicht in der Tab-Leiste: kein Tab ist "
+                         "aktiv (wie im Mockup)." % page["name"])
+    elif footer:
         gx, gy, gw, gh = rect(footer)
         band("chrome_footer_bg", "Fußleiste", gx, gy, gw, gh, st.footer_bg)
         rule_line("chrome_footer_rule", "Fußleiste Oberkante", gx, gy, gw, 1)
@@ -1813,6 +1959,10 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
             label("chrome_footer_text", "Fußleisten-Text", gx + px(16), gy + 1,
                   max(px(40), gw - px(32) - nav_w), gh - 1, text,
                   size=st.pt(10), color=st.muted)
+    if nav_pos == "tabs" and not footer:
+        notes.append('Seitennavigation steht auf `navPosition: "tabs"`, die Fußzone '
+                     "fehlt aber — es entsteht keine Tab-Leiste. Fußleiste im Mockup "
+                     "einschalten oder die Navigation ins Kopfband legen.")
     if nav_pos == "footer" and not footer:
         notes.append('Seitennavigation steht auf `navPosition: "footer"`, die '
                      "Fußleiste ist aber aus — es entstehen keine Nav-Buttons. "
@@ -2782,7 +2932,53 @@ def drill_field(visual: dict):
     return None
 
 
+def has_menu(nspec: dict) -> bool:
+    """Seitennavigation im Burger-Menue (navPosition burger, Tool 0.8)."""
+    return bool(burger_nav_entries(nspec["zones"] or {}, nspec["pages"]))
+
+
+def menu_visual_names(nspec: dict, page: dict):
+    """Visuals des Burger-Menues (Panel, Ueberschrift, Schliessen, Seiten)."""
+    entries = burger_nav_entries(nspec["zones"] or {}, nspec["pages"])
+    if not entries:
+        return []
+    return (["chrome_menu_bg", "chrome_menu_title", "chrome_menu_close"]
+            + ["chrome_nav_%d" % (i + 1) for i in range(len(entries))])
+
+
 def bookmark_names(nspec: dict, page: dict):
+    """Lesezeichen-Paar (oeffnen, schliessen) des Burgers bzw. Filter-Panels einer Seite."""
+    if has_menu(nspec):
+        # Ein Burger fuer alles (wie im Mockup): „Menü öffnen" zeigt Seiten und,
+        # wenn der Filter auch im Burger liegt, das Filter-Panel.
+        en = (nspec["meta"].get("lang") or "de") == "en"
+        names = ["Open menu", "Close menu"] if en else ["Menü öffnen", "Menü schließen"]
+        if len(nspec["pages"]) > 1:
+            return "%s · %s" % (names[0], page["name"]), "%s · %s" % (names[1], page["name"])
+        return names[0], names[1]
+    return filter_bookmark_names(nspec, page)
+
+
+def separate_filter_bookmarks(nspec: dict) -> bool:
+    """Burger-Menue plus festes, ausklappbares Filter-Panel: das Panel behaelt sein
+    eigenes Lesezeichen-Paar."""
+    filt = (nspec["zones"] or {}).get("filter") or {}
+    mode = filt.get("mode") or filt.get("side")
+    return has_menu(nspec) and bool(filt) and mode != "burger" and bool(filt.get("collapsible"))
+
+
+def all_bookmark_names(nspec: dict) -> list:
+    """Alle Lesezeichen, die navigation.md anlegt (Sollbild acceptance.json)."""
+    out = []
+    for p in nspec["pages"]:
+        out.extend(bookmark_names(nspec, p) or ())
+        if separate_filter_bookmarks(nspec):
+            out.extend(filter_bookmark_names(nspec, p) or ())
+    out.extend(v["name"] for v in saved_filters(nspec))
+    return out
+
+
+def filter_bookmark_names(nspec: dict, page: dict):
     filt = (nspec["zones"] or {}).get("filter") or {}
     marks = filt.get("bookmarks")
     if not marks and not (filt.get("collapsible") or filt.get("mode") == "burger"):
@@ -2796,9 +2992,11 @@ def bookmark_names(nspec: dict, page: dict):
 
 
 def panel_visual_names(nspec: dict, page: dict):
+    """Visuals, die das Lesezeichen-Paar ein- und ausblendet: das Filter-Panel und,
+    bei Seiten im Burger-Menue mit Filter im Burger, zuerst das Menue."""
     filt = (nspec["zones"] or {}).get("filter") or {}
     if not filt:
-        return []
+        return menu_visual_names(nspec, page)
     fl = filter_layout(nspec)
     names = ["chrome_filter_bg"]
     mode = filt.get("mode") or filt.get("side")
@@ -2809,7 +3007,8 @@ def panel_visual_names(nspec: dict, page: dict):
     if fl["text"]:
         names.append("chrome_filter_text")
     names.append("chrome_filter_close")
-    return names + slicer_names(nspec, page)
+    menu = menu_visual_names(nspec, page) if mode == "burger" else []
+    return menu + names + slicer_names(nspec, page)
 
 
 def drill_targets(nspec: dict):
@@ -2841,9 +3040,13 @@ def build_navigation_md(nspec: dict, report: str) -> str:
     nav_pos = nav_position(zones)
     header_nav_on = nav_pos == "header"
     footer_entries = footer_nav_entries(zones) if zones.get("footer") else []
+    tab_entries = tab_nav_entries(zones) if zones.get("footer") else []
+    burger_entries = burger_nav_entries(zones, pages)
     nav_entries = [str(n) for n in ((nav_zone or {}).get("pages")
                                     or (header.get("nav") if header_nav_on else [])
                                     or footer_entries
+                                    or tab_entries
+                                    or burger_entries
                                     or []) if str(n).strip()]
 
     L = ["# Navigation, Drill-through und Lesezeichen", "",
@@ -2864,6 +3067,21 @@ def build_navigation_md(nspec: dict, report: str) -> str:
               "Tool 0.4.3): die Buttons stehen rechtsbündig in der Fußzone, kleiner "
               "als im Kopfband (Schrift ca. 9,5 px × Skalierung); das Kopfband "
               "bleibt ohne Nav.", ""]
+    if tab_entries and not nav_zone:
+        L += ['Seitennavigation als **Tab-Leiste** (`navPosition: "tabs"`, Tool 0.7.1). '
+              "Power BI kennt keine Tab-Leiste: die Fußzone wird zur Leiste aus "
+              "%d gleich breiten Schaltflächen über die ganze Breite, die aktive Seite "
+              "in Akzentfarbe mit Strich oben (`chrome_tab_mark`). Die Symbole des "
+              "Mockups entfallen. In der Power-BI-App auf dem Handy erscheint die Seite "
+              "als Hochformat-Seite; die native Seitenleiste von Power BI bleibt "
+              "zusätzlich verfügbar." % len(tab_entries), ""]
+    if burger_entries and not nav_zone:
+        L += ['Seitennavigation im **Burger-Menü** (`navPosition: "burger"`, Tool 0.8). '
+              "Power BI kennt kein Burger-Menü: die Seiten-Schaltflächen stehen in einem "
+              "Panel links (`chrome_menu_bg`), das ausgeblendet angelegt wird und über "
+              "den Burger-Button per Lesezeichen erscheint (Rezept unten). Wer das nicht "
+              "will: Seitennavigation im Mockup ins Kopfband legen oder in Power BI die "
+              "Seitenregisterkarten zeigen.", ""]
     if not nav_entries and header and nav_pos == "off":
         L += ["`zones.header.navOn: false` — das Kopfband bekommt **keine** "
               "Seitennavigation. Es entstehen keine `chrome_nav_*`-Buttons; "
@@ -2873,16 +3091,18 @@ def build_navigation_md(nspec: dict, report: str) -> str:
         L += ["Keine Nav-Leiste im Mockup — Seitenwechsel läuft über die Registerkarten.", ""]
     else:
         unknown = [n for n in nav_entries if n not in by_name]
+        # Tab-Leiste: aktive Seite mit Akzentschrift und Strich statt Akzentfuellung
+        act_txt = "Akzentschrift" if (tab_entries and not nav_zone) else "Akzentfüllung"
         L += ["Ziel-Reihenfolge: %s. Die Buttons heißen auf jeder Seite "
               "`chrome_nav_1 … chrome_nav_n`; der Button der eigenen Seite bekommt "
-              "Akzentfüllung und **keine** Aktion (das erledigt `chrome-commands.sh` "
-              "bzw. `chrome-batch.json` bereits)." % " · ".join(nav_entries), "",
+              "%s und **keine** Aktion (das erledigt `chrome-commands.sh` "
+              "bzw. `chrome-batch.json` bereits)." % (" · ".join(nav_entries), act_txt), "",
               "| Seite | Button | Ziel | Aktion |", "|---|---|---|---|"]
         for p in pages:
             for i, entry in enumerate(nav_entries):
                 if entry == p["name"]:
-                    L.append("| %s | `chrome_nav_%d` | – | aktiv, Akzentfüllung, "
-                             "keine Aktion |" % (p["name"], i + 1))
+                    L.append("| %s | `chrome_nav_%d` | – | aktiv, %s, "
+                             "keine Aktion |" % (p["name"], i + 1, act_txt))
                 else:
                     L.append("| %s | `chrome_nav_%d` | %s | `PageNavigation` |"
                              % (p["name"], i + 1, entry))
@@ -2960,48 +3180,120 @@ def build_navigation_md(nspec: dict, report: str) -> str:
 
     # ---- Lesezeichen ----------------------------------------------------- #
     filt = zones.get("filter") or {}
-    L += ["## Filter-Panel und Lesezeichen", ""]
     mode = filt.get("mode") or filt.get("side")
-    if not filt:
-        L += ["Kein Filter-Panel im Mockup.", ""]
-    elif not (filt.get("collapsible") or mode == "burger"):
-        L += ["Filter-Modus `%s` — festes Panel, keine Lesezeichen nötig." % mode, ""]
-    else:
-        kind = ("Overlay per Burger-Button" if mode == "burger"
-                else "festes Panel, ein-/ausklappbar")
-        L += ["Filter-Modus `%s` (%s). Lesezeichen erfassen **nur die Sichtbarkeit**, "
-              "nicht den Datenzustand — sonst friert das Lesezeichen die "
-              "Slicer-Auswahl ein." % (mode, kind), "", "```bash"]
+    list_cmd = ["```", "", "```bash", 'pbir bookmarks list "%s"' % rep, "```", ""]
+
+    # Burger-Menue (navPosition burger, Tool 0.8): ein Burger fuer alles wie im
+    # Mockup. Liegt der Filter auch im Burger, zeigt „Menü öffnen" beides.
+    in_burger = bool(filt) and mode == "burger"
+    if burger_entries:
+        L += ["## Burger-Menü und Lesezeichen", "",
+              "Ein Burger-Button für alles, wie im Mockup: das Lesezeichen „Menü "
+              "öffnen\" zeigt das Panel mit den Seiten%s, „Menü schließen\" blendet "
+              "alles wieder aus. Lesezeichen erfassen **nur die Sichtbarkeit**, nicht "
+              "den Datenzustand." % (" und das Filter-Panel" if in_burger else ""),
+              "", "```bash"]
         for p in pages:
-            names = bookmark_names(nspec, p)
-            if not names:
-                continue
-            open_bm, close_bm = names
-            panel = panel_visual_names(nspec, p)
+            open_bm, close_bm = bookmark_names(nspec, p)
+            panel = panel_visual_names(nspec, p) if in_burger else menu_visual_names(nspec, p)
             L.append("# Seite %s" % p["name"])
             for bm in (open_bm, close_bm):
                 L.append('pbir add bookmark "%s" "%s" --no-data --no-current-page'
                          % (rep, bm))
                 L.append('pbir bookmarks visuals "%s" "%s" ' % (rep, bm)
                          + " ".join('"%s"' % n for n in panel))
-            if mode == "burger":
-                L.append("#   Grundzustand: Panel ausgeblendet")
-                for n in panel:
-                    L.append('pbir visuals hide "%s/%s.Page/%s.Visual"'
-                             % (rep, p["name"], n))
+            L.append("#   Grundzustand: Panel ausgeblendet")
+            for n in panel:
+                L.append('pbir visuals hide "%s/%s.Page/%s.Visual"' % (rep, p["name"], n))
             L.append('pbir visuals action "%s/%s.Page/chrome_burger.Visual" '
                      '--type Bookmark --target "%s"' % (rep, p["name"], open_bm))
-            L.append('pbir visuals action "%s/%s.Page/chrome_filter_close.Visual" '
-                     '--type Bookmark --target "%s"' % (rep, p["name"], close_bm))
+            for c in ["chrome_menu_close"] + (["chrome_filter_close"] if in_burger else []):
+                L.append('pbir visuals action "%s/%s.Page/%s.Visual" '
+                         '--type Bookmark --target "%s"' % (rep, p["name"], c, close_bm))
             L.append("")
+        L += list_cmd + [
+            "> `pbir add bookmark` legt das Lesezeichen an; den **Zustand** füllt "
+            "Power BI erst, wenn das Lesezeichen in Desktop einmal aktualisiert wird "
+            "(Ansicht → Lesezeichen → … → Aktualisieren). Also: Report in Desktop "
+            "öffnen, Menü%s sichtbar schalten, „Menü öffnen\" aktualisieren; alles "
+            "ausblenden, „Menü schließen\" aktualisieren."
+            % (" und Filter-Panel" if in_burger else ""), ""]
+
+    if not (burger_entries and in_burger):
+        L += ["## Filter-Panel und Lesezeichen", ""]
+        if not filt:
+            L += ["Kein Filter-Panel im Mockup.", ""]
+        elif not (filt.get("collapsible") or mode == "burger"):
+            L += ["Filter-Modus `%s` — festes Panel, keine Lesezeichen nötig." % mode, ""]
+        else:
+            kind = ("Overlay per Burger-Button" if mode == "burger"
+                    else "festes Panel, ein-/ausklappbar")
+            L += ["Filter-Modus `%s` (%s). Lesezeichen erfassen **nur die Sichtbarkeit**, "
+                  "nicht den Datenzustand — sonst friert das Lesezeichen die "
+                  "Slicer-Auswahl ein." % (mode, kind), "", "```bash"]
+            for p in pages:
+                names = filter_bookmark_names(nspec, p)
+                if not names:
+                    continue
+                open_bm, close_bm = names
+                panel = panel_visual_names(nspec, p)
+                L.append("# Seite %s" % p["name"])
+                for bm in (open_bm, close_bm):
+                    L.append('pbir add bookmark "%s" "%s" --no-data --no-current-page'
+                             % (rep, bm))
+                    L.append('pbir bookmarks visuals "%s" "%s" ' % (rep, bm)
+                             + " ".join('"%s"' % n for n in panel))
+                if mode == "burger":
+                    L.append("#   Grundzustand: Panel ausgeblendet")
+                    for n in panel:
+                        L.append('pbir visuals hide "%s/%s.Page/%s.Visual"'
+                                 % (rep, p["name"], n))
+                if burger_entries:
+                    L.append("# chrome_burger öffnet das Menü; zum Aufklappen des "
+                             "Filter-Panels einen eigenen Bookmark-Button anlegen")
+                else:
+                    L.append('pbir visuals action "%s/%s.Page/chrome_burger.Visual" '
+                             '--type Bookmark --target "%s"' % (rep, p["name"], open_bm))
+                L.append('pbir visuals action "%s/%s.Page/chrome_filter_close.Visual" '
+                         '--type Bookmark --target "%s"' % (rep, p["name"], close_bm))
+                L.append("")
+            L += list_cmd + [
+                "> `pbir add bookmark` legt das Lesezeichen an; den **Zustand** füllt "
+                "Power BI erst, wenn das Lesezeichen in Desktop einmal aktualisiert "
+                "wird (Ansicht → Lesezeichen → … → Aktualisieren). Also: Report in "
+                "Desktop öffnen, Panel sichtbar schalten, „Filter öffnen\" "
+                "aktualisieren; Panel ausblenden, „Filter schließen\" aktualisieren. "
+                "Das ist der einzige Schritt dieses Skills, der Desktop braucht.", ""]
+
+    # ---- Gespeicherte Filter (Chip-Zeile, Tool 0.7.0) ----------------------- #
+    views = saved_filters(nspec)
+    if views:
+        chips_on = chip_row(nspec) is not None
+        L += ["## Gespeicherte Filter", "",
+              "Im Mockup %s. Power BI kennt keine gespeicherten Filter als Chips: je "
+              "Filter ein Lesezeichen **mit** Datenzustand, aber ohne Seitenwechsel "
+              "(`--no-current-page`)%s. Den Filterzustand setzt man in Desktop (Slicer "
+              "oder Filterbereich) und aktualisiert danach das Lesezeichen."
+              % ("als Chip-Zeile unter dem Kopfband" if chips_on
+                 else "ohne Chip-Zeile (ausgeblendet oder Ziel Fabric App)",
+                 "; die Chips `chrome_chip_*` springen per Aktion dorthin" if chips_on
+                 else "; ohne Chip-Zeile gibt es keine Schaltflächen, die Lesezeichen "
+                      "stehen im Lesezeichenbereich"), "",
+              "| Lesezeichen | Filter laut Mockup |", "|---|---|"]
+        for v in views:
+            L.append("| %s | %s |" % (v["name"], v["filters"] or "–"))
+        L += ["", "```bash"]
+        for v in views:
+            L.append('pbir add bookmark "%s" "%s" --no-current-page' % (rep, v["name"]))
+        if chips_on:
+            for p in pages:
+                for i, v in enumerate(views):
+                    L.append('pbir visuals action "%s/%s.Page/chrome_chip_%d.Visual" '
+                             '--type Bookmark --target "%s"'
+                             % (rep, p["name"], i + 1, v["name"]))
         L += ["```", "",
-              "```bash", 'pbir bookmarks list "%s"' % rep, "```", "",
-              "> `pbir add bookmark` legt das Lesezeichen an; den **Zustand** füllt "
-              "Power BI erst, wenn das Lesezeichen in Desktop einmal aktualisiert "
-              "wird (Ansicht → Lesezeichen → … → Aktualisieren). Also: Report in "
-              "Desktop öffnen, Panel sichtbar schalten, „Filter öffnen\" "
-              "aktualisieren; Panel ausblenden, „Filter schließen\" aktualisieren. "
-              "Das ist der einzige Schritt dieses Skills, der Desktop braucht.", ""]
+              "> Ist ein Filterfeld nur als Kurzname notiert (z. B. `Year` statt "
+              "`DimDate.Year`), das Feld in Desktop zuordnen.", ""]
 
     slicer_defaults = [s for s in (filt.get("slicers") or []) if s.get("default")]
     if slicer_defaults:
@@ -3380,7 +3672,11 @@ def build_checklist(nspec: dict, per_page, chrome_notes, slot_warn, todos,
         L.append("- Seitennavigation: %s"
                  % {"header": "im Kopfband",
                     "footer": "in der Fußleiste (rechtsbündig, Schrift ca. 9,5 px × k)",
-                    "off": "aus"}[pos])
+                    "off": "aus",
+                    "tabs": "Tab-Leiste in der Fußzone (Nachbau: gleich breite "
+                            "Schaltflächen, Power BI hat keine Tab-Leiste)",
+                    "burger": "im Burger-Menü (Nachbau: ausgeblendetes Panel links "
+                              "mit Lesezeichen, Power BI hat kein Burger-Menü)"}[pos])
     L += [
           "- Verknüpfungen: %d (%d Drill-through, %d Seitenwechsel)"
           % (len(nspec["links"]),
@@ -3879,6 +4175,59 @@ def build_theme_fragment(nspec: dict, st: Style) -> dict:
 KITCHEN_STAGE = "#EAE8E1"
 
 
+def shell_differences(nspec: dict) -> list:
+    """Teile aus dem Handy- und App-Modus des Tools (0.7 bis 0.12), die Power BI
+    nicht kennt, mit dem Nachbau des Skills. Leer bei klassischen Berichts-Mockups."""
+    z = nspec["zones"] or {}
+    out = []
+
+    def add(code, text):
+        out.append({"code": code, "text": text})
+
+    if (nspec["meta"].get("target") or "pbi") == "app":
+        add("TARGET_APP", "Der Entwurf zielt auf eine Fabric App (dwg cli). Der Power-BI-"
+                          "Weg baut dieselben Seiten als Bericht; App-Shell und "
+                          "Kreuzfilter der App entfallen.")
+    if is_phone(nspec):
+        c = nspec["canvas"]
+        add("PHONE", "Handy-Format %s × %s: in Power BI eine Hochformat-Seite in dieser "
+                     "Größe (benutzerdefinierte Seitengröße), kein Mobiles Layout. Die "
+                     "Power-BI-App zeigt sie skaliert; ein Mobiles Layout lässt sich in "
+                     "Desktop zusätzlich anlegen. Schriften mit Faktor %s, höchstens 45 pt."
+                     % (c.get("width"), c.get("height"),
+                        str(nspec["uiScale"]).replace(".", ",")))
+    tabs = tab_nav_entries(z) if z.get("footer") else []
+    if tabs:
+        add("TABS", "Tab-Leiste (%d Seiten): gleich breite Schaltflächen mit "
+                    "Seitennavigation in der Fußzone, aktive Seite in Akzentfarbe, "
+                    "ohne Symbole." % len(tabs))
+    elif nav_position(z) == "tabs":
+        add("TABS", "Tab-Leiste ohne Fußzone im Export: keine Schaltflächen, "
+                    "Seitenwechsel über die Seitenregisterkarten.")
+    burger = burger_nav_entries(z, nspec["pages"])
+    if burger:
+        add("BURGER_NAV", "Burger-Menü (%d Seiten): Panel links mit Seiten-"
+                          "Schaltflächen, ausgeblendet angelegt; der Burger-Button "
+                          "öffnet es per Lesezeichen. Lesezeichen in Desktop einmal "
+                          "aktualisieren." % len(burger))
+    views = saved_filters(nspec)
+    if views:
+        add("SAVED_FILTERS", "Gespeicherte Filter (%d): je Filter ein Lesezeichen mit "
+                             "Datenzustand%s. Den Filterzustand setzt man in Desktop."
+            % (len(views), " und eine Chip-Schaltfläche" if chip_row(nspec) else
+               ", ohne Chip-Zeile keine Schaltflächen"))
+    groups = {p.get("viewGroup") for p in nspec["pages"] if p.get("viewGroup")}
+    if groups:
+        add("VIEW_SWITCH", "Ansichten-Schalter (%d Gruppe(n)): jede Ansicht wird eine "
+                           "eigene Seite, den Schalter im Kopfband baut der Skill nicht."
+            % len(groups))
+    alts = sum(1 for p in nspec["pages"] for v in p["visuals"] if v.get("alternatives"))
+    if alts:
+        add("TILE_SWITCH", "Visual-Wechsel an %d Kachel(n): gebaut wird die gezeigte "
+                           "Fassung; weitere Fassungen per Lesezeichen von Hand." % alts)
+    return out
+
+
 def stage_color(nspec: dict, st) -> str:
     d = nspec.get("design") or {}
     c = d.get("stageBackground") or (d.get("colors") or {}).get("stage")
@@ -3919,6 +4268,15 @@ def build_plan(nspec: dict, report: str, out_dir: Path, per_page, model_name: st
                        "page": i.get("page"), "visual": i.get("visual"),
                        "text": i.get("text"),
                        "blocker": i.get("level") == "error"} for i in a11y]
+    shell = shell_differences(nspec)
+    if shell:
+        step("shell", "confirm",
+             ["# Handy- und App-Teile, die Power BI nicht kennt (Nachbau, siehe "
+              "navigation.md):"] + ["# %s: %s" % (d["code"], d["text"]) for d in shell],
+             idempotent="reine Freigabe, schreibt nichts",
+             delta="Dem Menschen vorlegen: so sieht der Nachbau in Power BI aus. Wer "
+                   "es anders will, ändert das Mockup (z. B. Navigation ins Kopfband) "
+                   "und exportiert neu.")
     step("backup", "backup", ['pbir backup "%s"' % report],
          idempotent="Legt eine weitere Sicherung an; mehrfach ausführen schadet nicht.",
          delta="immer vor dem ersten schreibenden Schritt")
@@ -4059,6 +4417,16 @@ def build_plan(nspec: dict, report: str, out_dir: Path, per_page, model_name: st
            for z_ in ("header", "footer")):
         extra["navigation"] = {"position": nav_position(nspec["zones"] or {}),
                                "footer": footer_nav_entries(nspec["zones"] or {})}
+        tabs_ = tab_nav_entries(nspec["zones"] or {})
+        burger_ = burger_nav_entries(nspec["zones"] or {}, nspec["pages"])
+        if tabs_:
+            extra["navigation"]["tabs"] = tabs_
+        if burger_:
+            extra["navigation"]["burger"] = burger_
+    if shell:
+        extra["shell"] = {"phone": is_phone(nspec),
+                          "savedFilters": [v["name"] for v in saved_filters(nspec)],
+                          "differences": shell}
     if design_from_report(nspec):
         # Befund B2 (Demo-Test 02.10.2026): Gestaltung stammt aus dem Bericht. Fuer diese
         # Seiten und Kacheln gibt es keinen Hintergrund- und keinen Kachelstil-Schritt.
@@ -4171,11 +4539,7 @@ def build_acceptance(nspec: dict, report: str, per_page, st: Style) -> dict:
                                  "height": nspec["canvas"].get("height")},
                       "visuals": expected})
 
-    bookmarks = []
-    for p in nspec["pages"]:
-        names = bookmark_names(nspec, p)
-        if names:
-            bookmarks.extend(names)
+    bookmarks = all_bookmark_names(nspec)
     return {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "report": report,

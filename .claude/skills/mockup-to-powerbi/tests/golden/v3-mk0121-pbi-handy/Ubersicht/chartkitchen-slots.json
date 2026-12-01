@@ -1,0 +1,1954 @@
+[
+  {
+    "id": "mk_4oz61ko",
+    "stableId": "4oz61ko",
+    "page": "Übersicht",
+    "title": "Lagerwert",
+    "titleText": "Lagerwert",
+    "titleShown": true,
+    "subtitle": "",
+    "kind": "kpi",
+    "label": "KPI-Kachel (ChartKitchen)",
+    "rect": {
+      "x": 43,
+      "y": 194,
+      "w": 481,
+      "h": 395
+    },
+    "scenario": null,
+    "notes": "",
+    "analysis": {
+      "polarity": "higher",
+      "polarityAuto": true,
+      "deltaBasis": "PL",
+      "deltaBasisAuto": true,
+      "deltaKind": [
+        "abs",
+        "rel"
+      ],
+      "unit": null,
+      "displayUnits": null,
+      "decimals": null,
+      "sort": null,
+      "topN": null,
+      "timeGrain": null,
+      "cumulative": false,
+      "scaleGroup": null,
+      "message": null,
+      "smallMultiples": null,
+      "fieldParam": null,
+      "deltaBasisSource": "auto",
+      "deltaBasisRequested": null
+    },
+    "workshop": {
+      "priority": null,
+      "status": "open",
+      "openQuestion": false
+    },
+    "mockupRoles": {
+      "indicator": [
+        "_Measures.Lagerwert AC"
+      ],
+      "goal": [
+        "_Measures.Lagerwert PL"
+      ],
+      "category": [
+        "DimDate.Month"
+      ]
+    },
+    "typography": {
+      "titlePt": 24.5,
+      "subtitlePt": 19.5,
+      "labelPt": 18,
+      "labelPx": 24.3,
+      "tileScale": 1.0
+    },
+    "chartKitchenType": "kpi",
+    "orientation": "cards",
+    "chartProps": {
+      "orientation": "cards",
+      "cardTrendChart": "sparkline",
+      "cardTrendValue": "last"
+    },
+    "chartKitchenRoles": {
+      "actual": [
+        "_Measures.Lagerwert AC"
+      ],
+      "trend": [
+        "DimDate.Month"
+      ],
+      "plan": [
+        "_Measures.Lagerwert PL"
+      ]
+    },
+    "nativeFallback": {
+      "type": "card",
+      "buckets": {
+        "Values": [
+          {
+            "ref": "_Measures.Lagerwert AC",
+            "kind": "measure",
+            "isNew": false
+          }
+        ]
+      }
+    },
+    "warnings": [
+      "Rollen `trend`, `xValue`, `bubbleSize` und Modus `scatter` gibt es erst ab ChartKitchen **1.47** — aeltere .pbiviz im Bericht vorher aktualisieren."
+    ],
+    "ckSettings": {
+      "chart.orientation": "cards",
+      "chart.comparisonMode": "plan",
+      "chart.showAbsoluteVariance": true,
+      "chart.showRelativeVariance": true,
+      "chart.invert": false,
+      "chart.chartButtons": false,
+      "chart.smartStart": false,
+      "chart.showTotal": false,
+      "labels.displayUnits": "auto",
+      "labels.decimals": 0,
+      "labels.show": true,
+      "labels.fontPreset": "compact",
+      "labels.fontScale": 270,
+      "labels.fontSize": 9,
+      "categoryAxis.fontSize": 8,
+      "colors.appearance": "light",
+      "colors.goodColor": "#1E8F9E",
+      "colors.badColor": "#D64541",
+      "ibcsTitle.kpi": "Lagerwert",
+      "ibcsTitle.show": false,
+      "chart.cardTrendChart": "sparkline",
+      "chart.cardTrendValue": "last"
+    },
+    "objects": {
+      "chart": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "'cards'"
+                }
+              }
+            },
+            "comparisonMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'plan'"
+                }
+              }
+            },
+            "showAbsoluteVariance": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showRelativeVariance": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "invert": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "chartButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "smartStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "cardTrendChart": {
+              "expr": {
+                "Literal": {
+                  "Value": "'sparkline'"
+                }
+              }
+            },
+            "cardTrendValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'last'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "displayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "'auto'"
+                }
+              }
+            },
+            "decimals": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontPreset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'compact'"
+                }
+              }
+            },
+            "fontScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "270D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "colors": [
+        {
+          "properties": {
+            "appearance": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            },
+            "goodColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E8F9E'"
+                    }
+                  }
+                }
+              }
+            },
+            "badColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D64541'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ibcsTitle": [
+        {
+          "properties": {
+            "kpi": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lagerwert'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "container": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lagerwert'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F1E2E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#57626D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1DFD6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "z": 10
+  },
+  {
+    "id": "mk_m1e3qj4",
+    "stableId": "m1e3qj4",
+    "page": "Übersicht",
+    "title": "Reichweite Tage",
+    "titleText": "Reichweite Tage",
+    "titleShown": true,
+    "subtitle": "",
+    "kind": "kpi",
+    "label": "KPI-Kachel (ChartKitchen)",
+    "rect": {
+      "x": 556,
+      "y": 194,
+      "w": 481,
+      "h": 395
+    },
+    "scenario": null,
+    "notes": "",
+    "analysis": {
+      "polarity": "higher",
+      "polarityAuto": true,
+      "deltaBasis": "PL",
+      "deltaBasisAuto": true,
+      "deltaKind": [
+        "abs",
+        "rel"
+      ],
+      "unit": "Tage",
+      "displayUnits": null,
+      "decimals": null,
+      "sort": null,
+      "topN": null,
+      "timeGrain": null,
+      "cumulative": false,
+      "scaleGroup": null,
+      "message": null,
+      "smallMultiples": null,
+      "fieldParam": null,
+      "deltaBasisSource": "auto",
+      "deltaBasisRequested": null
+    },
+    "workshop": {
+      "priority": null,
+      "status": "open",
+      "openQuestion": false
+    },
+    "mockupRoles": {
+      "indicator": [
+        "_Measures.Reichweite Tage AC"
+      ],
+      "goal": [
+        "_Measures.Reichweite Tage PL"
+      ],
+      "category": [
+        "DimDate.Month"
+      ]
+    },
+    "typography": {
+      "titlePt": 24.5,
+      "subtitlePt": 19.5,
+      "labelPt": 18,
+      "labelPx": 24.3,
+      "tileScale": 1.0
+    },
+    "chartKitchenType": "kpi",
+    "orientation": "cards",
+    "chartProps": {
+      "orientation": "cards",
+      "cardTrendChart": "sparkline",
+      "cardTrendValue": "last"
+    },
+    "chartKitchenRoles": {
+      "actual": [
+        "_Measures.Reichweite Tage AC"
+      ],
+      "trend": [
+        "DimDate.Month"
+      ],
+      "plan": [
+        "_Measures.Reichweite Tage PL"
+      ]
+    },
+    "nativeFallback": {
+      "type": "card",
+      "buckets": {
+        "Values": [
+          {
+            "ref": "_Measures.Reichweite Tage AC",
+            "kind": "measure",
+            "isNew": false
+          }
+        ]
+      }
+    },
+    "warnings": [
+      "Rollen `trend`, `xValue`, `bubbleSize` und Modus `scatter` gibt es erst ab ChartKitchen **1.47** — aeltere .pbiviz im Bericht vorher aktualisieren."
+    ],
+    "ckSettings": {
+      "chart.orientation": "cards",
+      "chart.comparisonMode": "plan",
+      "chart.showAbsoluteVariance": true,
+      "chart.showRelativeVariance": true,
+      "chart.invert": false,
+      "chart.chartButtons": false,
+      "chart.smartStart": false,
+      "chart.showTotal": false,
+      "labels.displayUnits": "auto",
+      "labels.decimals": 0,
+      "labels.show": true,
+      "labels.fontPreset": "compact",
+      "labels.fontScale": 270,
+      "labels.fontSize": 9,
+      "categoryAxis.fontSize": 8,
+      "colors.appearance": "light",
+      "colors.goodColor": "#1E8F9E",
+      "colors.badColor": "#D64541",
+      "ibcsTitle.kpi": "Reichweite Tage",
+      "ibcsTitle.show": false,
+      "chart.cardTrendChart": "sparkline",
+      "chart.cardTrendValue": "last"
+    },
+    "objects": {
+      "chart": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "'cards'"
+                }
+              }
+            },
+            "comparisonMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'plan'"
+                }
+              }
+            },
+            "showAbsoluteVariance": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showRelativeVariance": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "invert": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "chartButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "smartStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "cardTrendChart": {
+              "expr": {
+                "Literal": {
+                  "Value": "'sparkline'"
+                }
+              }
+            },
+            "cardTrendValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'last'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "displayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "'auto'"
+                }
+              }
+            },
+            "decimals": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontPreset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'compact'"
+                }
+              }
+            },
+            "fontScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "270D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "colors": [
+        {
+          "properties": {
+            "appearance": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            },
+            "goodColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E8F9E'"
+                    }
+                  }
+                }
+              }
+            },
+            "badColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D64541'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ibcsTitle": [
+        {
+          "properties": {
+            "kpi": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reichweite Tage'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "container": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reichweite Tage'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F1E2E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#57626D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1DFD6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "z": 10
+  },
+  {
+    "id": "mk_rdplwb1",
+    "stableId": "rdplwb1",
+    "page": "Übersicht",
+    "title": "Lieferbereitschaft %",
+    "titleText": "Lieferbereitschaft %",
+    "titleShown": true,
+    "subtitle": "",
+    "kind": "kpi",
+    "label": "KPI-Kachel (ChartKitchen)",
+    "rect": {
+      "x": 43,
+      "y": 621,
+      "w": 994,
+      "h": 395
+    },
+    "scenario": null,
+    "notes": "",
+    "analysis": {
+      "polarity": "higher",
+      "polarityAuto": true,
+      "deltaBasis": "PL",
+      "deltaBasisAuto": true,
+      "deltaKind": [
+        "abs",
+        "rel"
+      ],
+      "unit": "%",
+      "displayUnits": null,
+      "decimals": null,
+      "sort": null,
+      "topN": null,
+      "timeGrain": null,
+      "cumulative": false,
+      "scaleGroup": null,
+      "message": null,
+      "smallMultiples": null,
+      "fieldParam": null,
+      "deltaBasisSource": "auto",
+      "deltaBasisRequested": null
+    },
+    "workshop": {
+      "priority": null,
+      "status": "open",
+      "openQuestion": false
+    },
+    "mockupRoles": {
+      "indicator": [
+        "_Measures.Lieferbereitschaft % AC"
+      ],
+      "goal": [
+        "_Measures.Lieferbereitschaft % PL"
+      ],
+      "category": [
+        "DimDate.Month"
+      ]
+    },
+    "typography": {
+      "titlePt": 24.5,
+      "subtitlePt": 19.5,
+      "labelPt": 18,
+      "labelPx": 24.3,
+      "tileScale": 1.0
+    },
+    "chartKitchenType": "kpi",
+    "orientation": "cards",
+    "chartProps": {
+      "orientation": "cards",
+      "cardTrendChart": "sparkline",
+      "cardTrendValue": "last"
+    },
+    "chartKitchenRoles": {
+      "actual": [
+        "_Measures.Lieferbereitschaft % AC"
+      ],
+      "trend": [
+        "DimDate.Month"
+      ],
+      "plan": [
+        "_Measures.Lieferbereitschaft % PL"
+      ]
+    },
+    "nativeFallback": {
+      "type": "card",
+      "buckets": {
+        "Values": [
+          {
+            "ref": "_Measures.Lieferbereitschaft % AC",
+            "kind": "measure",
+            "isNew": false
+          }
+        ]
+      }
+    },
+    "warnings": [
+      "Rollen `trend`, `xValue`, `bubbleSize` und Modus `scatter` gibt es erst ab ChartKitchen **1.47** — aeltere .pbiviz im Bericht vorher aktualisieren."
+    ],
+    "ckSettings": {
+      "chart.orientation": "cards",
+      "chart.comparisonMode": "plan",
+      "chart.showAbsoluteVariance": true,
+      "chart.showRelativeVariance": true,
+      "chart.invert": false,
+      "chart.chartButtons": false,
+      "chart.smartStart": false,
+      "chart.showTotal": false,
+      "labels.displayUnits": "auto",
+      "labels.decimals": 0,
+      "labels.show": true,
+      "labels.fontPreset": "compact",
+      "labels.fontScale": 270,
+      "labels.fontSize": 9,
+      "categoryAxis.fontSize": 9,
+      "colors.appearance": "light",
+      "colors.goodColor": "#1E8F9E",
+      "colors.badColor": "#D64541",
+      "ibcsTitle.kpi": "Lieferbereitschaft %",
+      "ibcsTitle.show": false,
+      "chart.cardTrendChart": "sparkline",
+      "chart.cardTrendValue": "last"
+    },
+    "objects": {
+      "chart": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "'cards'"
+                }
+              }
+            },
+            "comparisonMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'plan'"
+                }
+              }
+            },
+            "showAbsoluteVariance": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showRelativeVariance": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "invert": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "chartButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "smartStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "cardTrendChart": {
+              "expr": {
+                "Literal": {
+                  "Value": "'sparkline'"
+                }
+              }
+            },
+            "cardTrendValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'last'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "displayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "'auto'"
+                }
+              }
+            },
+            "decimals": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontPreset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'compact'"
+                }
+              }
+            },
+            "fontScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "270D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "colors": [
+        {
+          "properties": {
+            "appearance": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            },
+            "goodColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E8F9E'"
+                    }
+                  }
+                }
+              }
+            },
+            "badColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D64541'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ibcsTitle": [
+        {
+          "properties": {
+            "kpi": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lieferbereitschaft %'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "container": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Lieferbereitschaft %'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F1E2E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#57626D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1DFD6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "z": 10
+  },
+  {
+    "id": "mk_3czynmv",
+    "stableId": "3czynmv",
+    "page": "Übersicht",
+    "title": "Bestand und Fluss",
+    "titleText": "Bestand und Fluss",
+    "titleShown": true,
+    "subtitle": "Kasse, Personal oder Lager im Verlauf",
+    "kind": "stockflow",
+    "label": "Bestand und Fluss",
+    "rect": {
+      "x": 43,
+      "y": 1048,
+      "w": 994,
+      "h": 677
+    },
+    "scenario": "AC/PL",
+    "notes": "",
+    "analysis": {
+      "polarity": "higher",
+      "polarityAuto": true,
+      "deltaBasis": "PL",
+      "deltaBasisAuto": true,
+      "deltaKind": [
+        "abs",
+        "rel"
+      ],
+      "unit": null,
+      "displayUnits": null,
+      "decimals": null,
+      "sort": null,
+      "topN": null,
+      "timeGrain": null,
+      "cumulative": false,
+      "scaleGroup": null,
+      "message": null,
+      "smallMultiples": null,
+      "fieldParam": null,
+      "deltaBasisSource": "auto",
+      "deltaBasisRequested": null
+    },
+    "workshop": {
+      "priority": null,
+      "status": "open",
+      "openQuestion": false
+    },
+    "mockupRoles": {
+      "category": [
+        "DimDate.Month"
+      ],
+      "series": [
+        "DimMovement.MovementType"
+      ],
+      "ac": [
+        "_Measures.Lagerbewegung AC"
+      ],
+      "ref": [
+        "_Measures.Lagerbewegung PL"
+      ],
+      "rowType": [
+        "DimMovement.RowType"
+      ]
+    },
+    "typography": {
+      "titlePt": 24.5,
+      "subtitlePt": 19.5,
+      "labelPt": 18,
+      "labelPx": 24.3,
+      "tileScale": 1.0
+    },
+    "chartKitchenType": "stockflow",
+    "orientation": "stockflow",
+    "chartProps": {
+      "orientation": "stockflow",
+      "template": "C20",
+      "templateApplied": "C20",
+      "sfNet": true,
+      "sfArea": true,
+      "scenarioLabels": true,
+      "showTotal": false,
+      "highlightStyle": "ellipse"
+    },
+    "chartKitchenRoles": {
+      "category": [
+        "DimDate.Month"
+      ],
+      "series": [
+        "DimMovement.MovementType"
+      ],
+      "actual": [
+        "_Measures.Lagerbewegung AC"
+      ],
+      "rowType": [
+        "DimMovement.RowType"
+      ],
+      "plan": [
+        "_Measures.Lagerbewegung PL"
+      ]
+    },
+    "nativeFallback": null,
+    "warnings": [],
+    "ckSettings": {
+      "chart.orientation": "stockflow",
+      "chart.comparisonMode": "plan",
+      "chart.showAbsoluteVariance": false,
+      "chart.showRelativeVariance": false,
+      "chart.invert": false,
+      "chart.chartButtons": false,
+      "chart.smartStart": false,
+      "chart.showTotal": false,
+      "labels.displayUnits": "auto",
+      "labels.decimals": 0,
+      "labels.show": true,
+      "labels.fontPreset": "compact",
+      "labels.fontScale": 270,
+      "labels.fontSize": 9,
+      "categoryAxis.fontSize": 9,
+      "colors.appearance": "light",
+      "colors.goodColor": "#1E8F9E",
+      "colors.badColor": "#D64541",
+      "ibcsTitle.kpi": "Bestand und Fluss",
+      "ibcsTitle.show": false,
+      "chart.template": "C20",
+      "chart.templateApplied": "C20",
+      "chart.sfNet": true,
+      "chart.sfArea": true,
+      "chart.scenarioLabels": true,
+      "chart.highlightStyle": "ellipse",
+      "labels.roundedZero": "plain"
+    },
+    "objects": {
+      "chart": [
+        {
+          "properties": {
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "'stockflow'"
+                }
+              }
+            },
+            "comparisonMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'plan'"
+                }
+              }
+            },
+            "showAbsoluteVariance": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showRelativeVariance": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "invert": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "chartButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "smartStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "template": {
+              "expr": {
+                "Literal": {
+                  "Value": "'C20'"
+                }
+              }
+            },
+            "templateApplied": {
+              "expr": {
+                "Literal": {
+                  "Value": "'C20'"
+                }
+              }
+            },
+            "sfNet": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "sfArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "scenarioLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "highlightStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ellipse'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "displayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "'auto'"
+                }
+              }
+            },
+            "decimals": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontPreset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'compact'"
+                }
+              }
+            },
+            "fontScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "270D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "roundedZero": {
+              "expr": {
+                "Literal": {
+                  "Value": "'plain'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "colors": [
+        {
+          "properties": {
+            "appearance": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            },
+            "goodColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E8F9E'"
+                    }
+                  }
+                }
+              }
+            },
+            "badColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D64541'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ibcsTitle": [
+        {
+          "properties": {
+            "kpi": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bestand und Fluss'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "container": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bestand und Fluss'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F1E2E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kasse, Personal oder Lager im Verlauf'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "19.5D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#57626D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E1DFD6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "z": 10
+  }
+]

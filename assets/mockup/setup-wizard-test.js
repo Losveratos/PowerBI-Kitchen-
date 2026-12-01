@@ -70,6 +70,13 @@ demoIds.forEach(id => ok(WZ.THEMES.some(th => th.demo === id || (th.alt && th.al
             Object.keys(v.roleRefs || {}).forEach(r => (v.roleRefs[r] || []).forEach(ref => ok(hasField(model, ref), tag + ': Feld ' + ref + ' (' + v.kind + '.' + r + ') im Modell')));
             def.roles.filter(r => r.req).forEach(r => ok(((v.roleRefs || {})[r.key] || []).length > 0, tag + ': Pflichtrolle ' + v.kind + '.' + r.key + ' belegt'));
           });
+          // M9: keine leere Textkachel; der Text ist ein Platzhalter (tpl.t.wzPh*) und damit Standardtext mit Merker
+          vis.filter(l => l.visual.kind === 'text' || l.visual.kind === 'button').forEach(l => {
+            const txt = String(l.visual.content || '').trim();
+            ok(txt.length > 0, tag + ': Textkachel „' + l.visual.title + '“ hat Text');
+            ok(Object.keys(I.dict[lang]).some(k => k.indexOf('tpl.t.wzPh') === 0 && I.dict[lang][k] === txt), tag + ': Text ist ein Platzhalter mit Schlüssel');
+          });
+          if (th.id !== 'free') ok(ls.every(l => l.visual), tag + ': keine leere Kachel');
           const c = WZ.check(w, { theme: p.theme, pages: [pg] });
           ok(th.id === 'free' || c.open === 0, tag + ': keine offenen Pflichtfelder (' + c.open + ')');
           if (res === 'phone') {
@@ -103,9 +110,15 @@ I.set('de');
   w.target = 'pbi'; w.res = 'phone'; WZ.settle(w); ok(w.filter === 'burger', 'Handy: Filter im Burger-Menü');
   w.filter = 'left'; w.touched.filter = true; w.res = 'fhd'; WZ.settle(w); ok(w.filter === 'left', 'beantwortete Frage bleibt');
   w.data = { mode: 'demo', demo: 'stock' }; WZ.settle(w); ok(w.usecase === 'stock', 'Demo Lager → Thema Lager');
-  w.data = { mode: 'demo', demo: 'pnl' }; WZ.settle(w); ok(w.usecase === 'guv', 'Demo GuV (P&L) → Thema GuV');
+  w.data = { mode: 'demo', demo: 'pnl' }; WZ.settle(w); ok(w.usecase === 'guv', 'Demo GuV kompakt → Thema GuV');
   w.data = { mode: 'tmdl', model: null }; WZ.settle(w); ok(w.usecase === 'mgmt', 'eigenes Modell → Management-Übersicht');
 }
+
+// M8: die zwei GuV-Demo-Modelle tragen unterscheidbare Namen in DE und EN
+['de', 'en'].forEach(l => { I.set(l); const a = CAT.demoModels.find(m => m.id === 'pnl').label, b = CAT.demoModels.find(m => m.id === 'guv').label; ok(a && b && a !== b && ![a, b].some(x => /^(GuV \(P&L\)|P&L|GuV-Dashboard|P&L dashboard)$/i.test(x)), l + ': GuV-Modelle eindeutig benannt (' + a + ' / ' + b + ')'); });
+I.set('de');
+// Platzhaltertexte gibt es in beiden Sprachen und ohne Gedankenstrich
+Object.keys(I.dict.de).filter(k => k.indexOf('tpl.t.wzPh') === 0).forEach(k => ok(I.dict.en[k] && I.dict.en[k] !== I.dict.de[k], 'EN-Platzhalter ' + k));
 
 console.log(`setup-wizard-test: ${passed} Prüfungen bestanden, ${failures} Fehler`);
 process.exit(failures ? 1 : 0);

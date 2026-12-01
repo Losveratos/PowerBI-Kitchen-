@@ -3,7 +3,20 @@
 
 Aufruf (im Repo-Root):  python scripts/build_mockup_standalone.py [Zielpfad]
 Standardziel: dist/MockupKitchen.html
+
+Die Datei ist eigenständig: sie lädt beim Öffnen nichts nach, weder von dieser Website noch aus
+relativen Pfaden neben der Datei. Dafür
+- werden alle Skripte unter assets/mockup/ eingebettet,
+- die verlinkten Schriften (assets/fonts/<familie>/<familie>.css, nur Familien, die das Tool
+  tatsächlich nutzt) samt woff2 als data-URI eingebettet, mit OFL-Lizenztext als Kommentar,
+- die Favicons durch ein eingebettetes PNG ersetzt,
+- site-chrome.js (Website-Footer) weggelassen; die sichtbaren Links Impressum und Datenschutz
+  zeigen absolut auf die Website,
+- der Titel mit „(Standalone)“ gekennzeichnet; i18n.js setzt document.title zur Laufzeit neu,
+  deshalb hängt ein kleiner Setter das Kennzeichen jedes Mal wieder an (i18n.js bleibt unverändert).
+Bleibt danach ein relativer Verweis übrig, bricht der Bau ab.
 """
+import base64
 import re
 import sys
 from pathlib import Path
@@ -11,10 +24,94 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "mockup-kitchen.html"
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / "MockupKitchen.html"
+SITE = "https://datenwgknowledgekitchen.com/"
+MARK = " (Standalone)"
+FAVICON = "assets/favicon-32.png"
+
+# Hält das Kennzeichen im Titel, auch wenn i18n.js oder live.js document.title neu setzen.
+TITLE_GUARD = (
+    "(function () { var M = %r; var d = Object.getOwnPropertyDescriptor(Document.prototype, 'title');"
+    " if (!d || !d.get || !d.set) return;"
+    " Object.defineProperty(document, 'title', { configurable: true,"
+    " get: function () { return d.get.call(document); },"
+    " set: function (v) { v = String(v); d.set.call(document, v.indexOf(M) < 0 ? v + M : v); } }); })();"
+) % MARK
+
+
+def b64(path: Path) -> str:
+    return base64.b64encode(path.read_bytes()).decode("ascii")
+
+
+def embed_fonts(html: str) -> tuple[str, list[str]]:
+    """Ersetzt <link rel="stylesheet" href="assets/fonts/..css"> durch <style> mit data-URIs."""
+    used = []
+
+    def font_css(match: re.Match) -> str:
+        rel = match.group(1)
+        css_path = ROOT / rel
+        css = css_path.read_text(encoding="utf-8")
+        families = sorted(set(re.findall(r"font-family:\s*'([^']+)'", css)))
+        # Nur Familien einbetten, die das Tool außerhalb der @font-face-Regeln auch anspricht
+        if not any(re.search(r"'%s'" % re.escape(f), html.replace(match.group(0), "")) for f in families):
+            return "<!-- %s: im Tool nicht genutzt, nicht eingebettet -->" % rel
+
+        def data_uri(m: re.Match) -> str:
+            woff = css_path.parent / m.group(1)
+            if not woff.exists():
+                raise SystemExit(f"Schrift fehlt: {woff}")
+            return "url(data:font/woff2;base64,%s)" % b64(woff)
+
+        css, n = re.subn(r"url\(['\"]?([^)'\"]+\.woff2)['\"]?\)", data_uri, css)
+        if n == 0:
+            raise SystemExit(f"{rel}: keine woff2-Verweise gefunden")
+        ofl = (css_path.parent / "OFL.txt").read_text(encoding="utf-8").strip()
+        if "*/" in ofl or "</style" in css.lower():
+            raise SystemExit(f"{rel}: Lizenztext oder CSS kann nicht eingebettet werden")
+        used.append("%s (%d Dateien)" % (", ".join(families), n))
+        return ("<style>/* %s · eingebettet aus %s · Lizenz der Schrift:\n\n%s\n*/\n%s</style>"
+                % (", ".join(families), rel, ofl, css.strip()))
+
+    html, _ = re.subn(r'<link rel="stylesheet" href="(assets/fonts/[^"]+\.css)">', font_css, html)
+    return html, used
+
+
+def standalone_head(html: str) -> str:
+    # Favicons: alle Verweise raus, eines eingebettet zurück
+    html, n = re.subn(r'[ \t]*<link rel="(?:icon|apple-touch-icon)"[^>]*>\n?', "", html)
+    if n == 0:
+        raise SystemExit("Keine Favicon-Verweise gefunden, Vorlage geändert?")
+    icon = '<link rel="icon" type="image/png" href="data:image/png;base64,%s">\n' % b64(ROOT / FAVICON)
+    html = re.sub(r"(<title>)", icon.replace("\\", "\\\\") + r"\1", html, count=1)
+    # Titel kennzeichnen
+    html, n = re.subn(r"<title>(.*?)</title>", lambda m: "<title>%s%s</title>" % (m.group(1), MARK), html, count=1)
+    if n == 0:
+        raise SystemExit("Kein <title> gefunden")
+    # Website-Footer (site-chrome.js) entfällt
+    html, n = re.subn(r'<script src="assets/js/site-chrome\.js"[^>]*></script>',
+                      "<!-- site-chrome.js (Website-Footer) entfällt in der Standalone-Datei -->", html)
+    return html
+
+
+def absolute_links(html: str) -> str:
+    """Relative Links in <a href> zeigen auf die Website; jeder andere relative Verweis bricht den Bau ab."""
+    rel_rx = r'(?!https?:|#|data:|mailto:|javascript:|assets/mockup/[^"?]+\.js)'
+
+    def to_site(m: re.Match) -> str:
+        return m.group(1) + SITE + m.group(2) + '"'
+
+    html = re.sub(r'(<a\b[^>]*?\bhref=")' + rel_rx + r'([^"]+)"', to_site, html)
+    left = re.findall(r'\b(?:src|href|srcset|poster)="' + rel_rx + r'([^"]*)"', html)
+    left += re.findall(r"url\((?!['\"]?(?:data:|https?:|#))['\"]?([^)'\"]+)", html)
+    if left:
+        raise SystemExit("Relative Verweise übrig, die Datei wäre nicht eigenständig: %s" % ", ".join(sorted(set(left))))
+    return html
 
 
 def main() -> None:
     html = SRC.read_text(encoding="utf-8")
+    html, fonts = embed_fonts(html)
+    html = standalone_head(html)
+    html = absolute_links(html)
 
     missing = []
 
@@ -33,8 +130,8 @@ def main() -> None:
     out, n = re.subn(r'<script src="(assets/mockup/[^"?]+\.js)(?:\?v=[^"]*)?"></script>', inline, html)
     if n == 0:
         raise SystemExit("Keine Script-Tags gefunden, Vorlage geändert?")
-    out = out.replace("<title>MockupKitchen · Power-BI-Seiten skizzieren</title>",
-                      "<title>MockupKitchen · Power-BI-Seiten skizzieren (Standalone)</title>")
+    if re.search(r'<script src="', out):
+        raise SystemExit("Externes Skript übrig: %s" % re.search(r'<script src="[^"]*"', out).group(0))
     # Standalone: Live-Oberfläche ohne ?live=1 an (live.js liest window.MK_STANDALONE). Fehlt der Anker, bricht der Bau ab:
     # sonst entstünde still eine Datei ohne Live-Oberfläche (Safety-Review 7).
     anchor = "<script>/* assets/mockup/i18n.js */"
@@ -42,10 +139,12 @@ def main() -> None:
         raise SystemExit("Anker für den Standalone-Schalter fehlt (%s): Vorlage geändert, Bau abgebrochen" % anchor)
     if "/* assets/mockup/live.js */" not in out:
         raise SystemExit("assets/mockup/live.js wurde nicht eingebettet, Bau abgebrochen")
-    out = out.replace(anchor, "<script>window.MK_STANDALONE = true; /* Standalone: Live-Oberfläche an */</script>\n" + anchor, 1)
+    out = out.replace(anchor, "<script>window.MK_STANDALONE = true; /* Standalone: Live-Oberfläche an */\n"
+                      + TITLE_GUARD + " /* Titel behält „(Standalone)“ */</script>\n" + anchor, 1)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(out, encoding="utf-8")
     print(f"{n - len(missing)} Skripte eingebettet -> {OUT} ({OUT.stat().st_size // 1024} KB)")
+    print("Schriften eingebettet: " + ("; ".join(fonts) if fonts else "keine"))
     for rel in missing:
         print(f"Hinweis: {rel} fehlt und wurde übersprungen")
 

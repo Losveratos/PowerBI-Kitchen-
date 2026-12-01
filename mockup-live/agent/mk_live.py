@@ -17,7 +17,8 @@ Datei), python mockup-live/agent/mk_live.py <Befehl> bzw. mockup-live\\bin\\mk-l
 Umgebung (vor allem für Tests): MK_HOME (statt %LOCALAPPDATA%\\MockupKitchen), MK_PBIR,
 MK_BRIDGE_CMD, MK_TE, MK_KITCHEN_URL, MK_NO_BROWSER=1, MK_TOOL_DIR, MK_SHIM_DIR,
 MK_DOCTOR_SYSTEM (JSON mit {"processes": [{pid, name, cmdline}], "pipes": [...]} statt der
-echten Prozess- und Pipe-Liste).
+echten Prozess- und Pipe-Liste), MK_TODAY (JJJJ-MM-TT statt des heutigen Datums, für die
+Ablaufprüfung von te in doctor).
 
 Grundsätze: Der Helfer beendet Desktop nie (das macht der Runner nur nach Bestätigung im
 Kitchen), schreibt nur in mockup/ des Projekts und in seinen eigenen Ordner, startet je
@@ -349,6 +350,17 @@ class Report:
         return "red" if "red" in states else "yellow" if "yellow" in states else "green"
 
 
+def today() -> _dt.date:
+    """Heutiges Datum; MK_TODAY (JJJJ-MM-TT) ersetzt es in Tests, damit doctor nicht vom Kalender abhängt."""
+    fixed = os.environ.get("MK_TODAY")
+    if fixed:
+        try:
+            return _dt.date.fromisoformat(fixed)
+        except ValueError:
+            pass
+    return _dt.date.today()
+
+
 def te_info():
     """(argv, Version, abgelaufen?, Ablaufdatum, Rohtext) aus `te --version`; das Datum
     kommt immer aus der Ausgabe (model_ops.expiry_from_text), nie aus dem Code."""
@@ -422,30 +434,35 @@ def check_tools(rep: Report, versions: dict) -> None:
     argv, ver, expired, date, text = te_info()
     versions["te"] = ver
     versions["teExpires"] = date
-    if not argv:
-        rep.add("te", "Tabular Editor CLI (te)", "yellow", "te nicht gefunden",
+    state, detail, fix, extra = te_state(bool(argv), ver, expired, date, today())
+    rep.add("te", "Tabular Editor CLI (te)", state, detail, fix, **extra)
+
+
+def te_state(found: bool, ver, expired: bool, date, day: _dt.date) -> tuple:
+    """Ampel für te: (Zustand, Text, Abhilfe, Zusatzfelder). Rot, sobald te abgelaufen ist
+    (Meldung „expired“ oder Ablaufdatum vor `day`), gelb bis 7 Tage vorher und ohne te."""
+    if not found:
+        return ("yellow", "te nicht gefunden",
                 "Nur für Modelländerungen nötig: te von %s ablegen (PATH oder MK_TE), dann "
-                "den Helfer neu starten." % TE_URL, expires=None)
-    elif expired:
-        rep.add("te", "Tabular Editor CLI (te)", "yellow",
-                "te abgelaufen%s: Modelländerungen bleiben Aufgaben, Layout-Deploys laufen"
+                "den Helfer neu starten." % TE_URL, {"expires": None})
+    days = None
+    if date and not expired:
+        try:
+            days = (_dt.date.fromisoformat(date) - day).days
+        except ValueError:
+            days = None
+    if expired or (days is not None and days < 0):
+        # Abgelaufen ist rot, aber nicht blockierend: te ist eingerichtet, tut aber nichts mehr.
+        # Layout-Deploys laufen weiter, Modelländerungen bleiben Aufgaben.
+        return ("red", "te abgelaufen%s: Modelländerungen bleiben Aufgaben, Layout-Deploys laufen"
                 % (" am %s" % date if date else ""),
                 "Neue Preview von %s ablegen (oder MK_TE setzen) und den Helfer neu starten."
-                % TE_URL, expires=date, expired=True)
-    else:
-        days = None
-        if date:
-            try:
-                days = (_dt.date.fromisoformat(date) - _dt.date.today()).days
-            except ValueError:
-                days = None
-        if days is not None and days <= 7:
-            rep.add("te", "Tabular Editor CLI (te)", "yellow",
-                    "te %s läuft am %s ab (in %d Tag(en))" % (ver or "?", date, days),
-                    "Rechtzeitig die nächste Preview von %s holen." % TE_URL, expires=date)
-        else:
-            rep.add("te", "Tabular Editor CLI (te)", "green", "te %s bereit%s" % (
-                ver or "?", ", Preview bis %s" % date if date else ""), expires=date)
+                % TE_URL, {"expires": date, "expired": True})
+    if days is not None and days <= 7:
+        return ("yellow", "te %s läuft am %s ab (in %d Tag(en))" % (ver or "?", date, days),
+                "Rechtzeitig die nächste Preview von %s holen." % TE_URL, {"expires": date})
+    return ("green", "te %s bereit%s" % (ver or "?", ", Preview bis %s" % date if date else ""),
+            None, {"expires": date})
 
 
 def check_project(rep: Report, root: Path):
