@@ -27,6 +27,7 @@ EXCLUDE_FILES = {
     "library/index.html",              # reine Weiterleitung auf wissensgraph/
     "koeln-raser/story_template.html", # Vorlage, keine Seite
     "wohlstand-story/story_template.html",  # Vorlage, keine Seite
+    "zweite-erde/story_template.html", # Vorlage, keine Seite
     "pnl-treiberbaum-standalone.html", # Bundle, ersetzt beim Laden das ganze Dokument; läuft im iframe von pnl-treiberbaum-demo.html
 }
 EXCLUDE_DIRS = (
@@ -45,6 +46,7 @@ FOOTER = {
 MINI = {
     "zugfahrten-europa-2024.html", "zugfahrten-europa-2024-animiert.html", "waermestreifen-3d.html",
     "rhein-story.html", "strommix-story.html", "koelner-raser-story.html", "zwei-heimaten.html",
+    "zweite-erde-story.html",
     "koelner-raser-story-v1.html", "koelner-raser-story-v2.html", "eauto-klimabilanz.html",
     "pdoom-ki-risiko.html", "pdoom-rollen.html", "pdoom-verteilung.html", "pdoom-zeitverlauf.html",
     "fermi_paradox_en.html", "pnl-treiberbaum-demo.html",

@@ -168,6 +168,12 @@
   "schwerkraft": {
     "planeten_mit_schwerkraft": 6392,
     "sicher_ueber_4g": 530,
+    "sicher_ueber_4g_median_jupitermassen": 8.4,
+    "sicher_ueber_4g_anteil_ab_2_jupitermassen": 0.981,
+    "sicher_ueber_4g_unter_100_erdmassen": [
+      "TOI-1853 b",
+      "TOI-332 b"
+    ],
     "sicher_ueber_4g_und_sicher_gestein": 0,
     "wahrscheinlich_gestein_und_ueber_2g": 77,
     "wahrscheinlich_gestein": 1302,

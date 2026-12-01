@@ -1,4 +1,4 @@
-# Zweite Erde · Datenbasis für „Find Us a Second Earth!“
+# Zweite Erde · Daten, Modell und Story zu „Find Us a Second Earth!“
 
 Aufbereitung der Daten für die zweite Runde der Power BI Dataviz World Champs 2027. Grundlage ist das NASA
 Exoplanet Archive, Tabelle **Planetary Systems Composite Parameters (`pscomppars`)**, Stand des Abrufs siehe
@@ -6,9 +6,10 @@ Exoplanet Archive, Tabelle **Planetary Systems Composite Parameters (`pscomppars
 nachgebaut. Spaltennamen der Originalwerte sind die NASA-Namen, damit ein späterer Tausch gegen die Veranstalterdatei
 über `pl_name` einfach bleibt.
 
-Der Ordner enthält zwei Stufen: die **Datenaufbereitung** (Herkunftskennzeichen, abgeleitete Größen,
-Unsicherheiten) und darauf die **Bewertung** mit Ausschlusskriterien und Unsicherheitsmodell. Eine Seite oder ein
-Bericht ist noch nicht gebaut.
+Der Ordner enthält drei Stufen: die **Datenaufbereitung** (Herkunftskennzeichen, abgeleitete Größen,
+Unsicherheiten), darauf die **Bewertung** mit Ausschlusskriterien und Unsicherheitsmodell und die **Datenstory**
+[`/zweite-erde-story.html`](../zweite-erde-story.html), ein Geschwister-Stück zu `rhein-story.html` und
+`koelner-raser-story.html` (gleiches Designsystem, gleiche Scrolly-Mechanik).
 
 ## Pipeline
 
@@ -16,6 +17,7 @@ Bericht ist noch nicht gebaut.
 python3 -I zweite-erde/scripts/fetch_nasa.py   # Rohdaten aus der TAP-Schnittstelle holen (Netz nötig)
 python3 -I zweite-erde/scripts/prepare.py      # planeten.csv und datenprofil.json schreiben (ohne Netz, deterministisch)
 python3 -I zweite-erde/scripts/model.py        # bewertung.csv und ergebnis.json schreiben (rund 50 Sekunden, fester Startwert)
+python3 -I zweite-erde/scripts/build_story.py  # story_data.json und ../zweite-erde-story.html schreiben
 ```
 
 `fetch_nasa.py` fragt zuerst das Spaltenverzeichnis (`TAP_SCHEMA.columns`) ab und nimmt nur Spalten, die es dort gibt.
@@ -34,6 +36,9 @@ zweite-erde/
 ├── data/planeten.csv                      ← aufbereitet: Originalspalten + abgeleitete Spalten
 └── data/datenprofil.json                  ← Lücken, Herkunftsverteilungen, Plausibilitätsprüfungen
 ├── scripts/model.py                       ← Ausschluss, Bewertung, Unsicherheitsmodell
+├── scripts/build_story.py                 ← Daten und Zahlen der Story, setzt die Vorlage zusammen
+├── story_template.html                    ← Seite (HTML/CSS/JS, Platzhalter für Zahlen, Daten und Quellenliste)
+├── data/story_data.json                   ← alles, was die Seite zeichnet (generiert)
 ├── data/kriterien_quellen.json            ← Grenzwerte und Formeln aus der Literatur, je Eintrag Quelle und Belegstufe
 ├── data/annahmen.json                     ← alle Stellschrauben des Modells (Gewichte, Kurven, Schwellen)
 ├── data/referenz_sonnensystem.csv         ← 16 Körper des Sonnensystems als Probe (NASA-Faktenblätter)
@@ -118,6 +123,26 @@ Grenze. Fehler werden nirgends erfunden.
   Näherung für den Datenstand vom 15.11.2026. Einige Planeten haben dort kein Datum und gelten als nicht nach dem Freeze.
 - Das Archiv wächst weiter; ein neuer Abruf kann Zeilen und Werte gegenüber dem Stand vom 15.11.2026 ändern.
 - Kepler-Halbachse vernachlässigt die Planetenmasse; bei Mehrfach- und Doppelsternen ist `st_mass` nur ein Stern.
+
+## Die Story
+
+Hero mit Himmelskarte aller Planeten, fünf Akte (Katalog, Sieb, Schwerkraft, Chance mal Qualität, Rangliste), Probe
+am Sonnensystem, durchsuchbarer Planeten-Atlas, Grenzen und Quellen mit Belegstufe.
+
+- `zweite-erde-story.html` und `data/story_data.json` sind **generiert** und werden nicht von Hand geändert.
+- **Keine Kennzahl steht als Ziffer im Text.** Zahlen sind Platzhalter `{{name}}` und kommen aus `zahlen` in
+  `story_data.json`; ein Platzhalter ohne Wert bricht den Lauf ab. Ausnahmen: feste Grenzwerte aus der Literatur
+  (4 g, 3 Erdradien, 95 %), Gewichte und Jahreszahlen.
+- **Ausgeschriebene Aussagen sind abgesichert.** Sätze wie „kein einziger Gesteinsplanet scheitert an der
+  Schwerkraft“ prüft `build_story.py` gegen die Daten und bricht ab, wenn sie nicht mehr stimmen.
+- Die Seite lädt nichts von fremden Servern; Schrift aus `assets/fonts/`, Diagramme sind handgebautes SVG.
+- Nach Textänderungen in Desktop- und Handybreite durchscrollen, weil sich Beschriftungen mit den Werten
+  verschieben.
+
+**Noch nicht erledigt (Veröffentlichung):** Eintrag in `beitraege.html` mit Vorschaubild, Startseiten-Feed
+(`scripts/build_start_feed.js`), Markdown-Fassung unter `md/`, `llms.txt`, Sitemap und JSON-LD
+(`node scripts/build_seo.js`). In `scripts/add_site_chrome.py` und `scripts/build_seo.js` ist die Seite schon
+eingetragen.
 
 ## Bewertung und Modell
 
@@ -219,8 +244,9 @@ nicht den Zustand eines Planeten.
 Ein Planet kann mehrere Grenzen verletzen. „Einziger Grund“ heißt: dieses Kriterium ist sicher verletzt, jedes
 andere zu weniger als 50 %.
 
-Zur Schwerkraft: Alle 530 Planeten mit sicher mehr als 4 g sind Gasriesen oder Braune Zwerge. Kein
-einziger Gesteinsplanet scheitert sicher an der Schwerkraft, weil Gestein bei wachsender Masse auch größer wird;
+Zur Schwerkraft: Fast alle 530 Planeten mit sicher mehr als 4 g sind Gasriesen oder Braune Zwerge (98 % haben
+mindestens die doppelte Jupitermasse; Ausnahmen sind die extrem dichten TOI-332 b und TOI-1853 b sowie Einträge mit
+unplausiblen Katalogwerten). Kein einziger Gesteinsplanet scheitert sicher an der Schwerkraft, weil Gestein bei wachsender Masse auch größer wird;
 die schwersten gemessenen Gesteinsplaneten liegen bei knapp 4 g. Von 1.302 wahrscheinlichen
 Gesteinsplaneten haben 77 wahrscheinlich mehr als 2 g.
 

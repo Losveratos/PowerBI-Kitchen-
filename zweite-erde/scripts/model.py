@@ -548,6 +548,10 @@ def main():
         "schwerkraft": {
             "planeten_mit_schwerkraft": int(len(grav)),
             "sicher_ueber_4g": int((w["p_schwerkraft"] >= sicher).sum()),
+            "sicher_ueber_4g_median_jupitermassen": runde(w.loc[w["p_schwerkraft"] >= sicher, "masse_me_median"].median() / 317.83, 1),
+            "sicher_ueber_4g_anteil_ab_2_jupitermassen": runde((w.loc[w["p_schwerkraft"] >= sicher, "masse_me_median"] >= 2 * 317.83).mean(), 3),
+            "sicher_ueber_4g_unter_100_erdmassen": w.loc[(w["p_schwerkraft"] >= sicher) & (w["masse_me_median"] < 100)
+                                                         & ~w["dichte_unplausibel"], "pl_name"].tolist(),
             "sicher_ueber_4g_und_sicher_gestein": int(((w["p_schwerkraft"] >= sicher) & (w["p_felsig"] >= sicher)
                                                        & ~w["dichte_unplausibel"]).sum()),
             "wahrscheinlich_gestein_und_ueber_2g": int(((w["p_felsig"] >= 0.5) & (w["p_schwerkraft_ueber_2g"] >= 0.5)

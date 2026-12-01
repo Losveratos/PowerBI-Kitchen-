@@ -22,6 +22,7 @@ const ALIAS = {
   'koelner-raser-story-v1.html': 'koelner-raser-story.html',
   'koelner-raser-story-v2.html': 'koelner-raser-story.html',
   'koeln-raser/story_template.html': 'koelner-raser-story.html',
+  'zweite-erde/story_template.html': 'zweite-erde-story.html',
   'blog/assets/raser-infografik.html': 'koelner-raser-post.html',
   'pnl-treiberbaum-standalone.html': 'pnl-treiberbaum-demo.html',
 };
