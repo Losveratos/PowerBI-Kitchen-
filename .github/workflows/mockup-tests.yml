@@ -1,0 +1,122 @@
+name: MockupKitchen · Prüfungen
+
+# Ein Befehl prüft alles: scripts/mockup-check.js (Sammel-Runner, M13 aus assets/mockup/PLAN-1.0.md).
+# Zwei Jobs laufen parallel, damit der Lauf unter 10 Minuten bleibt:
+#   schnell  Node-Suiten, Versions- und DE/EN-Abgleich, Release-Skript, Skill mockup-to-powerbi, mockup-live --fast
+#   browser  Playwright-Rauchtest, Ende zu Ende Export -> mockup_to_pbir.py, Standalone offline
+# Lokal dasselbe:  node scripts/mockup-check.js --ci   (ohne --ci: Skill voll; mit --full zusätzlich mockup-live lang)
+# Bekannte CI-Fallen im Repo: Schriftmetrik unter Linux anders als unter Windows (die Suiten hier messen keine
+# Textbreiten), zeitabhängige Tests mit festem Datum (MK_TODAY setzen die Suiten selbst).
+
+on:
+  push:
+    paths:
+      - "assets/mockup/**"
+      - "mockup-kitchen.html"
+      - ".claude/skills/mockup-to-powerbi/**"
+      - "mockup-live/**"
+      - "tests/mockup/**"
+      - "scripts/mockup-check.js"
+      - "scripts/mockup-release.js"
+      - "scripts/build_mockup_standalone.py"
+      - "assets/fonts/**"
+      - ".github/workflows/mockup-tests.yml"
+  pull_request:
+    paths:
+      - "assets/mockup/**"
+      - "mockup-kitchen.html"
+      - ".claude/skills/mockup-to-powerbi/**"
+      - "mockup-live/**"
+      - "tests/mockup/**"
+      - "scripts/mockup-check.js"
+      - "scripts/mockup-release.js"
+      - "scripts/build_mockup_standalone.py"
+      - "assets/fonts/**"
+      - ".github/workflows/mockup-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mockup-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: Europe/Berlin
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  schnell:
+    name: Node und Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python-Pakete
+        # jsonschema: Skill-Validierung läuft einmal mit dem Paket, einmal mit dem eigenen Validator.
+        # Pillow: Bildvergleich in mockup-live (ohne Pillow würden Tests übersprungen).
+        run: pip install jsonschema pillow
+
+      - name: Attrappen ausführbar machen
+        # fake_te und fake_bridge liegen im Repo ohne Ausführungsrecht (Modus 644); unter Windows egal, unter Linux nicht.
+        run: chmod +x mockup-live/tests/fake_te mockup-live/tests/fake_bridge
+
+      - name: Prüfungen (node, python)
+        run: node scripts/mockup-check.js --ci --group node,python
+
+      - name: Zusammenfassung sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mockup-check-schnell
+          path: tests/mockup/.artifacts/check-summary.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  browser:
+    name: Browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python-Pakete
+        run: pip install jsonschema
+
+      - name: Playwright und Chromium installieren
+        # Kein package.json im Repo-Wurzelverzeichnis: Playwright direkt installieren, wie in rechner-tests.yml.
+        run: |
+          npm install --no-save playwright@latest
+          npx playwright install --with-deps chromium
+
+      - name: Prüfungen (browser)
+        # --ci setzt --no-pbir: pbir ist nur lokal installiert (Lizenz nicht-kommerziell), die Batch-Prüfung entfällt hier.
+        run: node scripts/mockup-check.js --ci --group browser
+
+      - name: Exporte, Bilder und Zusammenfassung sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mockup-check-browser
+          path: tests/mockup/.artifacts/
+          retention-days: 7
+          if-no-files-found: ignore
