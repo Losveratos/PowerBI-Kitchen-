@@ -200,7 +200,13 @@ App → Konnektor → Semantikmodell → Modelltabelle → Lakehouse- oder Wareh
 ```
 
 Ohne weitere Abrufe reicht der Weg bis zur Lakehouse-Tabelle (Direct Lake) oder bis zur Quelle, die das Modell
-selbst nennt (Import). Fabric-SQL-Endpunkte erkennt fabscan am Hostnamen und leitet den Workspace daraus ab (nicht
+selbst nennt (Import). **Dahinter** (seit 0.8.1) lädt fabscan nach, wer die Lakehouse-Tabelle füllt: Dataflows Gen2
+(mit und ohne CI/CD, beide Zielformate), Dataflows Gen1 und Shortcuts, rekursiv bis Tiefe 4 und nur entlang gefundener
+Kanten. Das passiert bei `fabscan fetch` von selbst (abschalten mit `--herkunft-offline`), im Repo-Lauf mit
+`--herkunft` (Anmeldung wie bei `fetch`), im Notebook mit `HERKUNFT_ONLINE = True`. Nur GET und getDefinition; ein
+Fehler bei einem Objekt (z. B. 400 auf `warehouses` ohne Kapazität, 401 auf einen Gen1-Export) wird zum Hinweis und
+hält den Rest nicht auf; 429 wird wie bei `fetch` mit Retry-After wiederholt. Workspaces ohne Zugriff erscheinen als
+„Fabric, ohne Zugriff“ (`LIN-SRC-UNKNOWN`), ein Dataflow Gen1 im Weg als `LIN-SRC-GEN1` ℹ. Fabric-SQL-Endpunkte erkennt fabscan am Hostnamen und leitet den Workspace daraus ab (nicht
 dokumentiert; geprüft gegen die eigene Tenant-ID, sonst Rückfall „Workspace unbekannt“). Was Lakehouses über
 Notebooks, Pipelines oder Uploads befüllt, wertet fabscan nicht aus; der Bericht sagt dann „Herkunft geprüft bis
 Lakehouse“.
@@ -211,6 +217,7 @@ Lakehouse“.
 | `LIN-SRC-LOCAL` | ⚠ | `File.Contents`, `Folder.Files` oder ein Laufwerkspfad (`C:\`, `\\server`): Gateway und Rechner im Datenweg |
 | `LIN-SRC-EMBEDDED` | ⚠ | Daten im Modell selbst („Daten eingeben“, `Binary.FromText`, `#table` mit Zeilen) |
 | `LIN-SRC-UNKNOWN` | ℹ | Konnektor nicht erkannt (eigene Konnektoren), Quelle nicht lesbar; grau, wenn keine Tabelle eine Herkunft hat |
+| `LIN-SRC-GEN1` | ℹ | Dataflow Gen1 im Datenweg (nur mit Nachladen): Hinweis für eine spätere Umstellung |
 | `LIN-SRC-EXTERNAL` | ℹ | Datenbank, Web, OData, ADX außerhalb von Fabric (Eventhouse, OneLake und SQL-Endpunkte in Fabric zählen nicht) |
 
 Kein Befund: im Modell erzeugte Tabellen (Kalender aus `List.Dates`, leere Tabellen, berechnete Tabellen,
@@ -296,7 +303,7 @@ nennt der Bericht, damit veraltete auffallen.
 | `LIN-NO-MODEL`, `LIN-OTHER-SOURCE` | ⚠ | Modell nicht im Repo, Datenweg am Modell vorbei |
 | `LIN-SRC-PERSONAL` | ✗ | Modell liest aus persönlichem OneDrive (einstellbar über `severity`) |
 | `LIN-SRC-LOCAL`, `LIN-SRC-EMBEDDED` | ⚠ | Modell liest lokale Dateien bzw. enthält eingegebene Daten |
-| `LIN-SRC-UNKNOWN`, `LIN-SRC-EXTERNAL` | ℹ | Herkunft nicht erkennbar bzw. Quelle außerhalb von Fabric |
+| `LIN-SRC-UNKNOWN`, `LIN-SRC-EXTERNAL`, `LIN-SRC-GEN1` | ℹ | Herkunft nicht erkennbar (auch: Workspace ohne Zugriff), Quelle außerhalb von Fabric, Dataflow Gen1 im Weg |
 | `SEC-AUTH` | ✗/⚠/ℹ | Repo: App-Identität statt angemeldeter Nutzer; bei `application` ist das der Besitzer des App-Items. Tenant: Service Principal, ⚠ nur auf einem Modell mit RLS (RLS filtert Service Principals nicht), sonst ℹ |
 | `SEC-ANON` | ✗/⚠ | `@role('anonymous', …)` an einer Entität: Daten ohne Anmeldung erreichbar. ✗ an einer Konnektor-Entität (Daten aus Fabric), sonst ⚠ (eigener Titel bei update, delete, `*`). Wirkt nur mit dem Tenant-Schalter für anonymen Zugriff, den fabscan im Repo nicht sieht |
 | `SEC-BUILD` | ℹ | Delegierter Semantikmodell-Connector: jeder App-Nutzer braucht Build, und Build gilt auch für Excel, XMLA und REST |
@@ -318,7 +325,7 @@ Eintrag in den Tenant-Logs steckt, hängt davon ab, was der Client meldet.
 
 ```bash
 cd fabric-app-scanner
-python3 -m unittest discover -s tests          # 147 Tests
+python3 -m unittest discover -s tests          # 154 Tests
 python3 -m fabscan skill --ziel ../.claude/skills/fabscan   # Skill im Repo aktualisieren
 python3 -m fabscan skill --zip ../downloads/fabscan-skill.zip
 python3 -m fabscan notebook -o ../downloads/fabscan_tenant.ipynb

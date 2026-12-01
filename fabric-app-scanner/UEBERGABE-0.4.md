@@ -3,6 +3,49 @@
 Für den Agenten, der fabscan weiterbaut. Stand 19.11.2026, Branch `feat/fabscan-nonadmin-fallback`, PR #56.
 Neueste Version zuerst: 0.8.x, 0.7.0, 0.6.x, dann 0.5.x, darunter unverändert die Übergabe zu 0.4.0.
 
+## 0.8.1 · Herkunft online: Dataflows und Shortcuts
+
+Stand 01.12.2026, Branch `claude/fabscan-081-online` auf `claude/fabscan-080-lineage-a985a1` (0.8.0) gestapelt.
+
+**Lader** (`fetch.herkunft_loader`, für `herkunft.Catalog.loader`)
+- Je Workspace, den ein gefundener Weg berührt: `GET workspaces/{ws}`, `…/items`, `…/lakehouses` und `…/warehouses`
+  (SQL-Endpunkt → Item), Dataflows Gen2 mit CI/CD (`GET …/dataflows`, `POST …/dataflows/{id}/getDefinition`,
+  `mashup.pq`), Gen1 und Gen2 ohne CI/CD (`GET v1.0/myorg/groups/{ws}/dataflows`, Export `…/dataflows/{id}`,
+  `pbi:mashup.document`), Shortcuts je Lakehouse (`GET …/items/{lh}/shortcuts`). Höchstens 50 Definitionen je
+  Workspace. `herkunft.analyse` baut den Graphen in Runden neu und lädt dabei nur Workspaces nach, die vor einer
+  Modelltabelle liegen, höchstens `max_depth` = 4 Runden.
+- Lücke 4 geschlossen: jeder Teilaufruf einzeln abgefangen. 403 auf den Workspace → `Catalog.denied`, Tabellen
+  dahinter „ohne Zugriff“ und `LIN-SRC-UNKNOWN` („… ohne Zugriff“); 400 auf `warehouses`, 401 auf einen Gen1-Export und
+  nicht lesbare Shortcuts werden Hinweise (Konsole, `fetch`-Hinweise), der Rest des Workspace wird trotzdem geladen.
+  Drosselung über `fetch.http` (429/503 mit Retry-After).
+- `fetch` lädt von selbst nach (nur für Modelle, die Clients abfragen), `--herkunft-offline` schaltet ab. Repo-Lauf
+  mit `--herkunft` (und optional `--tenant`), sonst weiterhin ohne einen einzigen API-Aufruf. Notebook
+  `HERKUNFT_ONLINE = True` (Fetcher mit Notebook-Token). `LIN-SRC-GEN1` ℹ greift jetzt.
+- Hinweis, wenn ein Workspace geladen ist, der SQL-Endpunkt aus dem Modell dort aber fehlt (Item gelöscht oder
+  Workspace ohne Kapazität).
+
+**Gegenprobe** lesend (Ausgaben nur im Scratchpad)
+- Alle Modelle aus den sechs Lesetest-Workspaces (Scan aus der 0.8.0-Gegenprobe) mit dem echten Lader: 33 Aufrufe
+  (31 GET, 2 getDefinition), 52 s, 0 × 429. 5 Workspaces nachgeladen, 2 mit 403 (Workspaces ohne Mitgliedschaft, auf
+  die Modelle zeigen): 14 Tabellen jetzt „ohne Zugriff“ statt still „bis Lakehouse“. 4 Dataflows Gen2 gelesen (2 mit
+  leerer Definition wie im Lesetest); beim OData-Dataflow im älteren Format wird `odata_people` richtig als Ziel
+  erkannt. Wie im Lesetest liegt vor keiner Tabelle eines App-Modells ein Dataflow oder Shortcut: die Lakehouses
+  werden per Notebook und Upload befüllt, Ergebnis „Herkunft geprüft bis Lakehouse“.
+- Repo-Lauf der Demo-Apps mit `--herkunft`: Das lokale Showcase-Modell zeigt auf einen Workspace ohne Kapazität; der
+  Workspace wird geladen, der SQL-Endpunkt fehlt dort, der Bericht sagt das jetzt als Hinweis.
+- Spaltenansicht mit Dataflow, Shortcut aus einem anderen Workspace und Tabelle ohne Zugriff aus den Testdaten im
+  Browser angesehen.
+
+Tests: 154 (neu `tests/test_herkunft_online.py`, 7 Tests mit nachgebauter API: Dataflow hinter dem Lakehouse,
+Shortcut und Gen1 im zweiten Workspace, 403 und 400 ohne Abbruch, nur GET und getDefinition, Nachladen nur entlang
+der Kanten, Befunde, CLI mit und ohne `--herkunft`).
+
+**Offen**
+- Kein echter Tenant mit Shortcuts auf ADLS/S3, Schema-Shortcuts mit Tabellen darunter und Gen1 mit verknüpften
+  Tabellen über Workspaces (im Lesetest nicht vorhanden); getestet nur mit Attrappen.
+- 0.9.0 (Stufe B1): Notebook-Tabellen `lineage_artifacts`/`lineage` lesen; Schema-Stabilität mit Artur König absprechen.
+- Admin-Weg (Scanner-API mit `lineage=True`) bleibt zurückgestellt, bis ein Tenant mit Admin-Recht zum Messen da ist.
+
 ## 0.8.0 · Herkunft der App-Modelle, offline (Lineage Stufe A)
 
 Grundlage: `recherche/05-lineage.md` (Plan mit Lesetest, Entscheidungen vom 30.11.2026). Stand 01.12.2026, Branch

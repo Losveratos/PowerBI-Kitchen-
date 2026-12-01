@@ -95,6 +95,7 @@ WRITE_DELTA = True                 # Befunde zusätzlich als Tabelle fabscan_fin
 AUSNAHMEN = "/lakehouse/default/Files/fabscan/fabscan-ausnahmen.json"   # begründet akzeptierte Befunde (optional)
 KLARNAMEN = False                  # True = Nutzerkennungen im Klartext statt als Pseudonym
 TREND = True                       # Vergleich mit dem letzten Lauf unter OUTPUT_DIR und verlauf.json
+HERKUNFT_ONLINE = True             # Herkunft hinter der Lakehouse-Tabelle: Dataflows und Shortcuts nachladen (nur lesend)
 SEVERITY = {}                      # Schwere je Regel anders als die Vorgabe, z. B. {"LIN-SRC-PERSONAL": "warn"}
                                    # (fail, warn, info, off); der Bericht nennt jede Abweichung im Kopf
 """
@@ -258,7 +259,13 @@ try:      # eigene Tenant-ID aus dem Token, nur zur Prüfung der Fabric-SQL-Host
     _tid = json.loads(base64.urlsafe_b64decode(_tok + "=" * (-len(_tok) % 4))).get("tid", "")
 except Exception:  # noqa: BLE001
     _tid = ""
-herkunft_block = herkunft.pruefen(apps, herkunft.Catalog(tenant=_tid or ""), KLARNAMEN)
+_cat = herkunft.Catalog(tenant=_tid or "")
+if HERKUNFT_ONLINE:
+    _cat.loader = fsfetch.herkunft_loader(fsfetch.Fetcher(_NotebookAuth(), request=globals().get("FABSCAN_HTTP") or fsfetch.http,
+                                                          admin=False))
+herkunft_block = herkunft.pruefen(apps, _cat, KLARNAMEN)
+for n in _cat.notes:
+    print("Hinweis:", n)
 _sev, _sev_warns = config.parse_severity(SEVERITY, "SEVERITY")
 for w in _sev_warns:
     print("Hinweis:", w)

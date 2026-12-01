@@ -46,6 +46,10 @@ def _scan_parser(prog: str) -> argparse.ArgumentParser:
                     help="ohne Trend und ohne verlauf.json")
     ap.add_argument("--klarnamen", action="store_true",
                     help="Nutzerkennungen im Klartext (Standard: Pseudonym, App-IDs bleiben)")
+    ap.add_argument("--herkunft", action="store_true",
+                    help="Herkunft hinter der Lakehouse-Tabelle nachladen: Dataflows und Shortcuts per Fabric-API "
+                         "(nur lesend, Anmeldung wie bei fetch). Ohne den Schalter keine API-Aufrufe")
+    ap.add_argument("--tenant", help="Tenant-ID für --herkunft (sonst AZURE_TENANT_ID bzw. aus dem Token)")
     ap.add_argument("--html", help=argparse.SUPPRESS)   # Altaufrufe: einzelne Dateien
     ap.add_argument("--json", help=argparse.SUPPRESS)
     ap.add_argument("-q", "--quiet", action="store_true", help="nur Pfade ausgeben")
@@ -104,7 +108,14 @@ def cmd_scan(argv) -> int:
         log_apps = tenant.scan_tenant(models, querylog.clients(entries, include_reports=a.include_reports), a.klarnamen)
         apps += log_apps
 
-    her = herkunft.pruefen(apps, _catalog(a), a.klarnamen)
+    try:
+        cat = _catalog(a, online=fetch.Fetcher(fetch.Auth(a.tenant), admin=False) if a.herkunft else None)
+    except fetch.FetchError as err:
+        print(f"Herkunft: {err}", file=sys.stderr)
+        return 2
+    her = herkunft.pruefen(apps, cat, a.klarnamen)
+    for n in cat.notes:
+        print(f"Hinweis {n}", file=sys.stderr)
     settings = _severity(apps, cfg.severity, app_sev)
     if a.query_log or (a.scan_result and not [x for x in apps if x.origin == "repo"]):
         tenant_info = {"models": tenant.model_rows(models, [x for x in apps if x.origin == "log"]), "scope": "Tenant"}
@@ -143,10 +154,14 @@ def cmd_scan(argv) -> int:
     return _fail_code(apps, a.fail_on)
 
 
-def _catalog(a, tenant_id: str = "") -> herkunft.Catalog:
-    """Katalog für die Herkunft. Offline (Vorgabe) ohne API-Aufrufe; die Tenant-ID dient nur der Prüfung der
-    Fabric-SQL-Hostnamen (AZURE_TENANT_ID bzw. --tenant)."""
-    return herkunft.Catalog(tenant=tenant_id or getattr(a, "tenant", "") or os.environ.get("AZURE_TENANT_ID", ""))
+def _catalog(a, tenant_id: str = "", online=None) -> herkunft.Catalog:
+    """Katalog für die Herkunft. Ohne online (Vorgabe) keine API-Aufrufe; mit einem Fetcher lädt er Workspaces entlang
+    der gefundenen Kanten nach (Dataflows, Shortcuts). Die Tenant-ID dient der Prüfung der Fabric-SQL-Hostnamen."""
+    cat = herkunft.Catalog(tenant=tenant_id or getattr(a, "tenant", "") or os.environ.get("AZURE_TENANT_ID", ""))
+    if online is not None:
+        cat.tenant = cat.tenant or online.tenant_id()
+        cat.loader = fetch.herkunft_loader(online)
+    return cat
 
 
 def _severity(apps, root: dict, per_app: dict | None = None) -> dict:
@@ -256,6 +271,8 @@ def cmd_fetch(argv, fetcher=None) -> int:
     ap.add_argument("--klarnamen", action="store_true",
                     help="Nutzerkennungen im Klartext (Standard: Pseudonym, App-IDs bleiben)")
     ap.add_argument("--config", help=f"{config.FILE_NAME} mit severity (Standard: {config.FILE_NAME} im aktuellen Ordner)")
+    ap.add_argument("--herkunft-offline", dest="herkunft_offline", action="store_true",
+                    help="Herkunft nur aus den Modellen, ohne Dataflows und Shortcuts nachzuladen")
     ap.add_argument("--ohne-admin", "--no-admin", dest="no_admin", action="store_true",
                     help="Admin-API überspringen: nur Workspaces mit eigenem Zugriff, Modelle per getDefinition. "
                          "Ohne den Schalter wechselt fetch bei 401/403 der Admin-API von selbst in diesen Modus.")
@@ -297,7 +314,9 @@ def cmd_fetch(argv, fetcher=None) -> int:
         return 2
     entries = querylog.load_log(rows)
     log_apps = tenant.scan_tenant(models, querylog.clients(entries, include_reports=a.include_reports), a.klarnamen)
-    her = herkunft.pruefen(log_apps, _catalog(a, f.tenant_id()), a.klarnamen)
+    cat = _catalog(a, f.tenant_id(), online=None if a.herkunft_offline else f)
+    her = herkunft.pruefen(log_apps, cat, a.klarnamen)
+    f.notes += [n for n in cat.notes if n not in f.notes]
     settings = _severity(log_apps, cfg.severity)
     scope = "Tenant" if f.mode == "admin" else "Workspaces"
     title = a.title or ("Tenant-Prüfbericht Fabric Apps" if f.mode == "admin"

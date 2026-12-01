@@ -32,7 +32,8 @@ python3 <SKILL_DIR>/run.py <repo-ordner> -o fabscan-bericht
   `connectors`, `visibleFilters` (feste Filter, die die App den Nutzern sichtbar anzeigt; sie werden zu ℹ) und
   `severity` (Schwere je Regel ändern, z. B. `{"LIN-SRC-PERSONAL": "warn"}`; der Bericht nennt das im Kopf).
 - Herkunft: fabscan liest die Partitionen der Modelle und verfolgt jede Tabelle bis zur Lakehouse-Tabelle oder zur
-  Quelle (Regeln `LIN-SRC-*` im Thema Datenweg). Pfade mit Nutzernamen erscheinen als Pseudonym.
+  Quelle (Regeln `LIN-SRC-*` im Thema Datenweg). Pfade mit Nutzernamen erscheinen als Pseudonym. Mit `--herkunft`
+  (Anmeldung wie bei `fetch`) lädt fabscan dahinter Dataflows und Shortcuts nach, nur lesend.
 - Ergebnis im Ausgabeordner: `bericht.html` (Klartext, Datenweg, Fundstellen), `zusammenfassung.md`,
   `befunde.json`, `befunde.csv`.
 - Gibt es einen Ordner für Ausgabedateien (z. B. `/mnt/user-data/outputs` in claude.ai), dorthin schreiben, damit der

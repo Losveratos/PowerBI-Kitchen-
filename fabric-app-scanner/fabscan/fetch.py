@@ -361,8 +361,11 @@ class Fetcher:
 
     def _definition(self, wid: str, mid: str, timeout_s: int) -> list[dict]:
         """getDefinition als TMDL; wartet bei 202 auf die lang laufende Operation."""
-        status, data = self.request("POST", f"{FABRIC}/workspaces/{wid}/semanticModels/{mid}/getDefinition?format=TMDL",
-                                    self.auth.token(RES_FABRIC), None)
+        return self._get_definition(f"{FABRIC}/workspaces/{wid}/semanticModels/{mid}/getDefinition?format=TMDL", timeout_s)
+
+    def _get_definition(self, url: str, timeout_s: int = 300) -> list[dict]:
+        """getDefinition eines Items (POST, liest nur); wartet bei 202 auf die lang laufende Operation."""
+        status, data = self.request("POST", url, self.auth.token(RES_FABRIC), None)
         if status == 200:
             return (data.get("definition") or {}).get("parts", [])
         if status != 202:
@@ -652,6 +655,124 @@ class Fetcher:
         return next((n for n in names if n.lower() == table.lower()), "") or \
             next((n for n in names if re.fullmatch(r"semantic_?models?_?logs?", n, re.I)), "") or \
             next((n for n in names if "semanticmodel" in n.lower().replace("_", "") and "log" in n.lower()), "")
+
+
+# ---------------------------------------------------------------- Herkunft (0.8.1): Dataflows und Shortcuts
+
+def _mashup(parts: list[dict]) -> str:
+    """mashup.pq aus den Teilen einer Dataflow-Definition."""
+    for p in parts or []:
+        if (p.get("path") or "").lower().endswith("mashup.pq"):
+            return base64.b64decode(p.get("payload") or "").decode("utf-8-sig", errors="replace")
+    return ""
+
+
+def herkunft_loader(f: "Fetcher", max_definitions: int = 50):
+    """Lader für herkunft.Catalog: holt je Workspace Items, SQL-Endpunkte der Lakehouses und Warehouses, Dataflows
+    (Gen2 mit CI/CD über die Fabric-API, Gen1 und Gen2 ohne CI/CD über die Power-BI-API) und Shortcuts der Lakehouses.
+    Nur GET und getDefinition. Ein Fehler bei einem Teilaufruf (z. B. 400 SkuNotSupported auf warehouses, 401 auf
+    einen Gen1-Export) wird zum Hinweis und hält den Rest nicht auf (Lücke 4). Drosselung wie fetch.http (429/503 mit
+    Retry-After)."""
+
+    def note(cat, msg):
+        if msg not in cat.notes:
+            cat.notes.append(msg)
+
+    def get(url, resource=RES_FABRIC):
+        try:
+            return f.request("GET", url, f.auth.token(resource))
+        except FetchError as e:
+            return 0, {"error": str(e)}
+
+    def load(cat, ws: str) -> None:
+        status, data = get(f"{FABRIC}/workspaces/{ws}")
+        if status != 200 or not isinstance(data, dict):
+            cat.denied[ws] = f"HTTP {status}"
+            return
+        cat.ws[ws] = data.get("displayName", "")
+        label = cat.ws[ws] or ws
+        f.log(f"  Herkunft: Workspace „{label}“ nachgeladen")
+        try:
+            items = f._list(f"{FABRIC}/workspaces/{ws}/items")
+        except FetchError:
+            items = None
+        if items is None:
+            cat.denied[ws] = "Items nicht lesbar"
+            return
+        sql = {}
+        for kind in ("lakehouses", "warehouses"):
+            if not any((it.get("type") or "") == kind[:-1].capitalize() for it in items):
+                continue
+            try:
+                got = f._list(f"{FABRIC}/workspaces/{ws}/{kind}")
+            except FetchError:
+                got = None
+            if got is None:
+                note(cat, f"Herkunft: {kind} in „{label}“ nicht lesbar (z. B. ohne Fabric-Kapazität); SQL-Endpunkte dort "
+                          "ohne Namen.")
+                continue
+            for it in got:
+                p = it.get("properties") or {}
+                ep = p.get("sqlEndpointProperties") or {}
+                host = (ep.get("connectionString") or p.get("connectionString") or "").lower() or None
+                sql[it["id"].lower()] = ((ep.get("id") or "").lower() or None, host, bool(p.get("defaultSchema")))
+        for it in items:
+            cat.add_item(ws, it["id"], it.get("displayName"), it.get("type"), *sql.get(it["id"].lower(), (None, None, False)))
+
+        n_def = 0
+        gen2 = set()
+        try:
+            flows = f._list(f"{FABRIC}/workspaces/{ws}/dataflows")
+        except FetchError:
+            flows = None
+        for d in flows or []:
+            did = d["id"].lower()
+            gen2.add(did)
+            text = ""
+            if n_def < max_definitions:
+                try:
+                    text = _mashup(f._get_definition(f"{FABRIC}/workspaces/{ws}/dataflows/{d['id']}/getDefinition"))
+                    n_def += 1
+                except FetchError as e:
+                    note(cat, f"Herkunft: Dataflow „{d.get('displayName')}“ in „{label}“ nicht lesbar ({str(e)[:80]}).")
+            cat.docs[did] = {"id": did, "name": d.get("displayName") or did, "type": "DataflowGen2", "ws_id": ws,
+                             "text": text}
+        status, data = get(f"{POWERBI}/groups/{ws}/dataflows", RES_PBI)
+        if status == 200 and isinstance(data, dict):
+            for d in data.get("value", []):
+                did = (d.get("objectId") or "").lower()
+                if not did or did in gen2:
+                    continue
+                typ = "DataflowGen1" if d.get("generation") in (None, 1) else "DataflowGen2"
+                text = ""
+                if n_def < max_definitions:
+                    st, exp = get(f"{POWERBI}/groups/{ws}/dataflows/{did}", RES_PBI)
+                    if st == 200 and isinstance(exp, dict):
+                        text = (exp.get("pbi:mashup") or {}).get("document", "") or ""
+                        n_def += 1
+                    else:
+                        note(cat, f"Herkunft: Dataflow „{d.get('name')}“ in „{label}“ nicht lesbar (HTTP {st}; für den "
+                                  "Export braucht es Rechte zum Verwalten des Dataflows).")
+                cat.docs[did] = {"id": did, "name": d.get("name") or did, "type": typ, "ws_id": ws, "text": text}
+        elif status not in (200, 404):
+            note(cat, f"Herkunft: Dataflow-Liste in „{label}“ nicht lesbar (HTTP {status}).")
+        if n_def >= max_definitions:
+            note(cat, f"Herkunft: in „{label}“ nur {max_definitions} Dataflow-Definitionen gelesen.")
+
+        for it in items:
+            if (it.get("type") or "") != "Lakehouse":
+                continue
+            try:
+                got = f._list(f"{FABRIC}/workspaces/{ws}/items/{it['id']}/shortcuts")
+            except FetchError:
+                got = None
+            if got is None:
+                note(cat, f"Herkunft: Shortcuts von „{it.get('displayName')}“ in „{label}“ nicht lesbar.")
+                continue
+            for s in got:
+                cat.shortcuts.append({"ws_id": ws, "lh_id": it["id"].lower(), "name": s.get("name"),
+                                      "path": s.get("path"), "target": s.get("target") or {}})
+    return load
 
 
 def _dataset_from_parts(name: str, parts: list[dict]) -> dict:
