@@ -300,6 +300,11 @@ def main():
     z["mars_g"] = de(probe["Mars"]["schwerkraft_g_median"], 2)
     z["n_probe"] = de(len(probe))
     z["n_kurz_nah"] = de(sum(1 for r in kurzliste if r["kl"] == 2 and r["lj"] is not None and r["lj"] <= 20))
+    # Vorschlag für die Shortlist aus dem Analyse-Dataset: Stufe A und Erwartungswert mindestens 50 im schlechtesten Szenario
+    ana = pd.read_csv(DATA / "analyse" / "planeten_analyse.csv", usecols=["planet", "shortlist_stufe", "erwartungswert_min"])
+    z["n_stufe_a"] = de(int((ana["shortlist_stufe"] == "A_kern").sum()))
+    z["n_shortlist"] = de(int(((ana["shortlist_stufe"] == "A_kern") & (ana["erwartungswert_min"] >= 50)).sum()))
+    z["fels_ueber4_namen_en"] = z["fels_ueber4_namen"].replace(" und ", " and ")
     z["top10_stabil"] = de(sum(1 for r in rangliste if r["top10"] >= 99))
 
     daten = {
