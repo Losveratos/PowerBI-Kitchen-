@@ -822,7 +822,7 @@ Before trusting this order, the method has to pass a test on planets we know.
 --- de
 Die Probe
 --- en
-The test
+The Solar System test
 
 === story.probe-kapitel.2
 --- de

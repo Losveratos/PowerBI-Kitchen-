@@ -681,7 +681,7 @@ footer a{color:var(--ink-2)}
 
 <!-- ================= PROBE ================= -->
 <section class="prose" id="probe-kapitel" style="padding-top:0;padding-bottom:30px">
-  <div class="kicker">The test</div>
+  <div class="kicker">The Solar System test</div>
   <h2>What the method says about the Solar System</h2>
   <p class="lede">A verdict on distant planets is only worth something if it is right for the ones we know. We sent
   16 bodies of the Solar System through the same calculation.</p>
@@ -1616,7 +1616,7 @@ const kurzliste = (function(){
 (function kapitelNav(){
   const KAP = [["start","Start"],["prolog","Prologue"],["akt-1","Act 1 · The catalog"],["akt-2","Act 2 · The sieve"],
     ["akt-3","Act 3 · Gravity"],["akt-4","Act 4 · Chance times quality"],["akt-5","Act 5 · The ranking"],
-    ["probe-kapitel","The test"],["selbst-sieben","Sieve it yourself"],["shortlist","The shortlist"],["atlas-kapitel","The atlas"],
+    ["probe-kapitel","The Solar System test"],["selbst-sieben","Sieve it yourself"],["shortlist","The shortlist"],["atlas-kapitel","The atlas"],
     ["fazit","Conclusion"],["grenzen","Limitations"],["appendix","Methods & data"]].filter(([id])=>document.getElementById(id));
   const nav = $(".kapitel"), balken = $(".fortschritt i");
   nav.querySelector("ol").innerHTML = KAP.map(([id,t])=>`<li><a href="#${id}"><span>${t}</span><i></i></a></li>`).join("");
