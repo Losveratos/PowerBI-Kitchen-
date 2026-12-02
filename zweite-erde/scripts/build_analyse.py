@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Baut die interaktive Analyse „Planeten-Sieb“.
+
+    python3 -I zweite-erde/scripts/build_analyse.py
+
+Liest   data/analyse/planeten_analyse.csv
+Schreibt data/analyse_data.json und ../zweite-erde-analyse.html
+
+Jeder Planet ist ein Punkt. Die Seite kann die Punkte nach einem Merkmal in Fächer sortieren, nach einem zweiten
+einfärben und per Klick eingrenzen, bis eine Liste übrig bleibt. Alle Einteilungen (welcher Planet in welches Fach
+gehört) entstehen hier, nicht im Browser; die Seite zeichnet nur.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+VORLAGE = ROOT / "analyse_template.html"
+AUSGABE = ROOT.parent / "zweite-erde-analyse.html"
+MARKE = "/*__DATA__*/null"
+
+SIEB = ["zu_heiss", "kein_fester_boden", "zu_kalt", "stern", "schwerkraft", "luftlos"]
+HINWEISE = ["umstritten", "einstrahlung_widerspruch", "exzentrizitaet_unbekannt", "nur_mindestmasse",
+            "standardfehler_genutzt", "dichte_unplausibel", "grenzfall_kandidat", "qualitaet_nicht_belastbar"]
+GRAU, AMBER, AMBER_HELL, ROT, BLAU, BLAU_HELL, TUERKIS, VIOLETT = (
+    "#6f6d68", "#c2831a", "#f0b54a", "#e66767", "#3987e5", "#86b6ef", "#56b6a6", "#9b8fd6")
+
+
+def stufen(x, grenzen):
+    """Klasse je Wert: Index des ersten Grenzwerts, der überschritten wird; NaN bekommt die letzte Klasse."""
+    c = np.full(len(x), len(grenzen) + 1)
+    v = x.to_numpy(float)
+    for i in range(len(grenzen), -1, -1):
+        oben = grenzen[i] if i < len(grenzen) else np.inf
+        c = np.where(v <= oben, i, c)
+    return np.where(np.isfinite(v), c, len(grenzen) + 1).astype(int)
+
+
+def main():
+    a = pd.read_csv(DATA / "analyse" / "planeten_analyse.csv", low_memory=False)
+    N = len(a)
+    im_rennen = a["klasse"].isin(["kandidat", "eher_nicht"]).to_numpy()
+    dims = {}
+
+    def dim(key, name, kategorien, farben, codes, hilfe=""):
+        codes = np.asarray(codes, int)
+        if codes.min() < 0 or codes.max() >= len(kategorien):
+            sys.exit(f"Merkmal {key}: Code außerhalb der Kategorien")
+        dims[key] = {"name": name, "kat": kategorien, "farben": farben, "hilfe": hilfe, "_codes": codes}
+
+    # ---------- Urteil
+    kl = ["sicher_ausgeschlossen", "nicht_bewertbar", "eher_nicht", "kandidat"]
+    dim("urteil", "Urteil", ["sicher ausgeschlossen", "nicht bewertbar", "eher nicht", "Kandidat"],
+        ["#8c4a4a", GRAU, AMBER, AMBER_HELL], a["klasse"].map(kl.index),
+        "sicher: in mindestens 95 % der Ziehungen eine harte Grenze verletzt · Kandidat: Chance ab 50 %")
+
+    # ---------- Ausschlussgrund: erste sicher verletzte Grenze in fester Reihenfolge
+    def grund(r):
+        if r["klasse"] == "nicht_bewertbar":
+            return 7
+        if r["klasse"] != "sicher_ausgeschlossen":
+            return 8
+        g = r["sichere_gruende"].split(";") if isinstance(r["sichere_gruende"], str) else []
+        return next((i for i, k in enumerate(SIEB) if k in g), 6)
+    dim("ausschluss", "Ausschlussgrund",
+        ["zu heiß", "kein fester Boden", "zu kalt", "Stern ungeeignet", "Schwerkraft über 4 g", "luftlos",
+         "mehrere Grenzen zusammen", "nicht bewertbar", "nicht ausgeschlossen"],
+        [ROT, TUERKIS, BLAU, VIOLETT, "#d98ad0", "#b9b7ae", "#8f8d86", GRAU, AMBER_HELL], a.apply(grund, axis=1),
+        "jeder Planet zählt bei der ersten Grenze in der Reihenfolge zu heiß, kein fester Boden, zu kalt, Stern, Schwerkraft, luftlos")
+
+    # ---------- Entfernung
+    dim("entfernung", "Entfernung",
+        ["bis 20 Lichtjahre", "20 bis 50", "50 bis 100", "100 bis 500", "über 500", "unbekannt"],
+        ["#fde725", "#7ad151", "#22a884", "#2a8fa8", "#6a70c8", GRAU], stufen(a["entfernung_lj"], [20, 50, 100, 500]),
+        "Entfernung des Systems von der Sonne in Lichtjahren")
+
+    # ---------- Stern
+    st = ["M", "K", "G", "F", "A/B", "unbekannt"]
+    dim("stern", "Sternklasse", ["roter Zwerg (M)", "oranger Zwerg (K)", "sonnenähnlich (G)", "heller (F)", "sehr heiß (A/B)", "unbekannt"],
+        ["#e8704a", "#f0a04a", "#f5d76e", "#f3f0e0", "#9cc4f2", GRAU], a["sternklasse"].fillna("unbekannt").map(st.index),
+        "grobe Klasse aus der Temperatur des Sterns")
+
+    # ---------- Datenlage
+    dl = ["radius_und_masse_gemessen", "nur_radius_gemessen", "nur_masse_bekannt", "weder_radius_noch_masse"]
+    dim("datenlage", "Datenlage", ["Radius und Masse gemessen", "nur Radius gemessen", "nur Masse bekannt", "weder Radius noch Masse"],
+        [AMBER_HELL, BLAU_HELL, TUERKIS, GRAU], a["datenlage"].map(dl.index),
+        "nur wenn beides gemessen ist, ist die Schwerkraft ein Messwert")
+
+    # ---------- Entdeckung
+    me = {"Transit": 0, "Radial Velocity": 1, "Microlensing": 2, "Imaging": 3}
+    dim("methode", "Entdeckung", ["Transit", "Radialgeschwindigkeit", "Mikrolinse", "Direktaufnahme", "andere"],
+        [BLAU, AMBER_HELL, VIOLETT, TUERKIS, GRAU], a["entdeckung_methode"].map(lambda m: me.get(m, 4)),
+        "das Verfahren bestimmt, was man über den Planeten weiß")
+
+    # ---------- Größe, Schwerkraft, Licht
+    dim("groesse", "Größe", ["bis 1,6 Erdradien", "1,6 bis 3", "3 bis 8", "über 8", "unbekannt"],
+        [AMBER_HELL, AMBER, TUERKIS, "#3f8f83", GRAU], stufen(a["radius_re_median"], [1.6, 3, 8]),
+        "Radius (Median der Ziehungen): bis 1,6 wahrscheinlich Gestein, bis 3 Grauzone, darüber Gas- oder Eishülle")
+    dim("schwerkraft", "Schwerkraft", ["unter 0,8 g", "0,8 bis 1,2 g", "1,2 bis 2 g", "2 bis 4 g", "über 4 g", "unbekannt"],
+        [BLAU_HELL, AMBER_HELL, AMBER, "#d9825a", ROT, GRAU], stufen(a["schwerkraft_g_median"], [0.8, 1.2, 2, 4]),
+        "Schwerkraft an der Oberfläche (Median der Ziehungen); meist geschätzt, nicht gemessen")
+    licht = stufen(a["einstrahlung_mittel_median"], [0.25, 2, 10, 100])
+    dim("licht", "Sternenlicht", ["unter 0,25× Erde", "0,25 bis 2× (wie Erde)", "2 bis 10×", "10 bis 100×", "über 100×", "unbekannt"],
+        [BLAU, AMBER_HELL, "#e0a05a", "#e07a5a", ROT, GRAU], licht,
+        "über die Bahn gemittelte Einstrahlung im Vergleich zur Erde")
+
+    # ---------- Chance, Szenarien, Güte, Stufe (nur für Planeten im Rennen sinnvoll)
+    ch = np.where(a["klasse"] == "sicher_ausgeschlossen", 0, np.where(a["klasse"] == "nicht_bewertbar", 1,
+                  2 + stufen(a["chance"], [0.05, 0.25, 0.5, 0.75])))
+    ch = np.where(im_rennen, np.minimum(ch, 6), ch)
+    dim("chance", "Chance", ["sicher ausgeschlossen", "nicht bewertbar", "unter 5 %", "5 bis 25 %", "25 bis 50 %", "50 bis 75 %", "ab 75 %"],
+        ["#8c4a4a", GRAU, "#7a6a55", "#9a7a45", AMBER, "#e0a035", "#fff3c4"], ch,
+        "Anteil der Ziehungen ohne harte Grenze und mit Gestein; keine Wahrscheinlichkeit für Bewohnbarkeit")
+    sz = np.where(im_rennen, 3 - a["kandidat_in_szenarien"].fillna(0), 4)
+    dim("szenarien", "Gesteinsannahmen", ["Kandidat in allen drei", "in zwei", "nur in der großzügigen", "in keiner", "nicht im Rennen"],
+        ["#fff3c4", AMBER_HELL, AMBER, "#7a6a55", GRAU], sz,
+        "ab welcher Größe ein Planet kein Gestein mehr ist, rechnen wir streng, mittel und großzügig")
+    em = a["erwartungswert_min"]
+    gu = np.where(~im_rennen, 3, np.where(em >= 50, 0, np.where(em >= 25, 1, 2)))
+    dim("guete", "Mindestgüte", ["ab 50 im schlechtesten Fall", "25 bis 50", "unter 25", "nicht im Rennen"],
+        ["#fff3c4", AMBER_HELL, AMBER, GRAU], gu,
+        "kleinster Erwartungswert über sechs Rechnungen (drei Gesteinsannahmen, mit und ohne Atmosphärennote)")
+    sf = {"A_kern": 0, "B_erweitert": 1, "C_beobachten": 2}
+    dim("stufe", "Shortlist-Stufe", ["A · Kern", "B · erweitert", "C · beobachten", "keine Stufe"],
+        ["#fff3c4", AMBER_HELL, BLAU_HELL, GRAU], a["shortlist_stufe"].map(lambda s: sf.get(s, 3)),
+        "A: Kandidat in allen drei Gesteinsannahmen und ohne Datenwarnung · B: Kandidat in der mittleren Annahme · C: nur in der großzügigen")
+
+    schluessel = list(dims)
+    for k in schluessel:
+        c = dims[k].pop("_codes")
+        dims[k]["anzahl"] = np.bincount(c, minlength=len(dims[k]["kat"])).tolist()
+        dims[k]["_c"] = c
+
+    # ---------- Planeten kompakt: Name, Codes je Merkmal, dann Werte für Tooltip
+    def z(v, n=3):
+        return None if not np.isfinite(v) else float(f"{v:.{n}g}")
+    planeten = []
+    for i, r in enumerate(a.itertuples(index=False)):
+        planeten.append([r.planet] + [int(dims[k]["_c"][i]) for k in schluessel]
+                        + [z(r.entfernung_lj), z(r.radius_re_median), z(r.schwerkraft_g_median), z(r.einstrahlung_mittel_median)])
+    for k in schluessel:
+        dims[k].pop("_c")
+
+    # ---------- Zusatzwerte für die Liste: nur Planeten im Rennen
+    def bits(s):
+        t = s.split(";") if isinstance(s, str) else []
+        return sum(1 << j for j, h in enumerate(HINWEISE) if h in t)
+    liste = {}
+    for i in np.flatnonzero(im_rennen):
+        r = a.iloc[i]
+        liste[str(i)] = [round(100 * r["chance"]), round(100 * r["chance_streng"]), round(100 * r["chance_grosszuegig"]),
+                         z(r["erwartungswert"]), z(r["erwartungswert_min"]), z(r["erwartungswert_max"]),
+                         int(r["rang"]), int(r["rang_bester"]), int(r["rang_schlechtester"]),
+                         z(r["schwerkraft_g_p05"], 2), z(r["schwerkraft_g_p95"], 2), 1 if r["schwerkraft_gemessen"] else 0,
+                         bits(r["datenhinweise"]), z(r["entfernung_lj_min"], 4), z(r["entfernung_lj_max"], 4),
+                         z(r["erwartungswert_ohne_atmosphaere"])]
+
+    # ---------- Der geführte Weg: jede Stufe setzt Fächer, Farbe und Filter
+    def code(key, *namen):
+        return [dims[key]["kat"].index(n) for n in namen]
+    weg = [
+        {"titel": "Alle Planeten", "faecher": "alle", "farbe": "neutral", "filter": [],
+         "text": "Jeder Punkt ist ein bestätigter Planet aus dem NASA Exoplanet Archive. Noch ist nichts sortiert."},
+        {"titel": "Harte Ausschlüsse einfärben", "faecher": "alle", "farbe": "ausschluss", "filter": [],
+         "text": "Jetzt trägt jeder Punkt die Farbe der ersten Grenze, die er sicher verletzt. Gelb bleibt, was keine verletzt."},
+        {"titel": "Nach Ausschlussgrund sortieren", "faecher": "ausschluss", "farbe": "ausschluss", "filter": [],
+         "text": "Dieselben Punkte, in Fächer sortiert. Die Fläche eines Stapels entspricht der Zahl der Planeten."},
+        {"titel": "Ausgeschlossene heraus", "faecher": "urteil", "farbe": "urteil",
+         "filter": [["urteil", code("urteil", "nicht bewertbar", "eher nicht", "Kandidat")]],
+         "text": "Wer sicher eine harte Grenze verletzt, fällt weg. Übrig bleiben Planeten ohne sicheren Ausschluss."},
+        {"titel": "Nur bewertbare", "faecher": "chance", "farbe": "urteil",
+         "filter": [["urteil", code("urteil", "eher nicht", "Kandidat")]],
+         "text": "Ohne Einstrahlung, Sterntemperatur oder Größe ist kein Urteil möglich. Der Rest, sortiert nach Chance."},
+        {"titel": "Kandidaten", "faecher": "szenarien", "farbe": "stufe",
+         "filter": [["urteil", code("urteil", "Kandidat")]],
+         "text": "Chance ab 50 %. Die Fächer zeigen, ob ein Planet auch bei strengerer Annahme über Gestein Kandidat bleibt."},
+        {"titel": "Belastbar: Stufe A", "faecher": "entfernung", "farbe": "entfernung",
+         "filter": [["stufe", code("stufe", "A · Kern")]],
+         "text": "Kandidat in allen drei Gesteinsannahmen, nicht umstritten, keine widersprüchlichen Katalogwerte. Sortiert nach Entfernung."},
+        {"titel": "Mindestgüte", "faecher": "entfernung", "farbe": "entfernung",
+         "filter": [["stufe", code("stufe", "A · Kern")], ["guete", code("guete", "ab 50 im schlechtesten Fall")]],
+         "text": "Dazu ein Erwartungswert von mindestens 50, auch in der ungünstigsten der sechs Rechnungen. Das ist der Vorschlag für die Shortlist."},
+    ]
+    # Zahl der Planeten je Stufe gleich mitrechnen (zur Kontrolle und für die Beschriftung)
+    codes = {k: np.array([p[1 + j] for p in planeten]) for j, k in enumerate(schluessel)}
+    for s in weg:
+        m = np.ones(N, bool)
+        for key, keep in s["filter"]:
+            m &= np.isin(codes[key], keep)
+        s["n"] = int(m.sum())
+    if weg[-1]["n"] == 0 or weg[-1]["n"] > 60:
+        sys.exit(f"Letzte Stufe des Wegs ergibt {weg[-1]['n']} Planeten; erwartet wird eine kurze Liste")
+
+    daten = {"n": N, "merkmale": schluessel, "dims": dims, "p": planeten, "liste": liste, "hinweise": HINWEISE, "weg": weg,
+             "felder": {"lj": 1 + len(schluessel), "r": 2 + len(schluessel), "g": 3 + len(schluessel), "s": 4 + len(schluessel)}}
+    (DATA / "analyse_data.json").write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    tpl = VORLAGE.read_text(encoding="utf-8")
+    if tpl.count(MARKE) != 1:
+        sys.exit(f"Marke {MARKE!r} nicht genau einmal in der Vorlage")
+    blob = json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    seite = tpl.replace(MARKE, blob).replace("{{n_gesamt}}", f"{N:,}".replace(",", ".")).replace("{{n_liste}}", str(weg[-1]["n"]))
+    AUSGABE.write_text(seite, encoding="utf-8")
+    print(f"✓ {AUSGABE.name} · {AUSGABE.stat().st_size / 1024:.0f} KB · {N} Planeten · {len(dims)} Merkmale")
+    print("Weg:", " → ".join(f"{s['n']}" for s in weg))
+    for k in schluessel:
+        print(f"  {dims[k]['name']}: " + ", ".join(f"{n} {c}" for c, n in zip(dims[k]["kat"], dims[k]["anzahl"]) if n))
+
+
+if __name__ == "__main__":
+    main()

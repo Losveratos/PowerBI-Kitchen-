@@ -19,6 +19,7 @@ python3 -I zweite-erde/scripts/prepare.py      # planeten.csv und datenprofil.js
 python3 -I zweite-erde/scripts/model.py        # bewertung.csv und ergebnis.json schreiben (rund 2 Minuten, fester Startwert)
 python3 -I zweite-erde/scripts/build_dataset.py # data/analyse/: Analyse-Dataset, Shortlist-Grundlage, Szenarien, Datenwörterbuch
 python3 -I zweite-erde/scripts/build_story.py  # story_data.json und ../zweite-erde-story.html schreiben
+python3 -I zweite-erde/scripts/build_analyse.py # analyse_data.json und ../zweite-erde-analyse.html schreiben (Planeten-Sieb)
 ```
 
 `fetch_nasa.py` fragt zuerst das Spaltenverzeichnis (`TAP_SCHEMA.columns`) ab und nimmt nur Spalten, die es dort gibt.
@@ -171,6 +172,21 @@ Ziehung mit derselben Formel gerechnet. Es gilt genau: `chance × qualitaet_mitt
 Die Stufe sagt, wie belastbar die Einstufung als Kandidat ist. Sie sagt nichts über die Güte: dafür stehen
 Erwartungswert, Rangspanne (`rang_bester`, `rang_schlechtester`) und Entfernung daneben. Kandidaten je Annahme: 23
 streng, 33 Basis, 51 großzügig.
+
+## Das Planeten-Sieb
+
+[`/zweite-erde-analyse.html`](../zweite-erde-analyse.html) ist die interaktive Analyse auf dem Dataset: Jeder der
+6.470 Planeten ist ein Punkt. Die Punkte lassen sich nach einem von 13 Merkmalen in Fächer sortieren, nach einem
+zweiten einfärben und per Klick eingrenzen („nur diese“ oder „ohne“). Sobald höchstens 60 Planeten übrig sind,
+erscheint die Liste mit Entfernung, Erwartungswert, Chance, Rang und Schwerkraft samt Spannen, sortierbar und als CSV
+speicherbar.
+
+- **Der Weg zur Liste** führt in acht Stufen von allen Planeten zum Vorschlag für die Shortlist:
+  6.470 → 318 → 171 → 33 → 20 → 13. Jede Stufe ist nur eine Voreinstellung von Fächern, Farbe und Eingrenzung.
+- **Fläche = Anzahl.** Alle Punkte sind gleich groß, die Breite eines Fachs wächst mit der Wurzel der Anzahl.
+- **Einteilungen entstehen im Skript**, nicht im Browser (`build_analyse.py`); die Seite zeichnet nur. Neue Merkmale
+  dort mit `dim(...)` ergänzen.
+- Seite und `data/analyse_data.json` sind **generiert**. Vorlage: `analyse_template.html`. Keine fremden Server.
 
 ## Die Story
 

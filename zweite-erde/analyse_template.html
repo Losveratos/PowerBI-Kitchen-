@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Planeten-Sieb · {{n_gesamt}} Planeten, jeder ein Punkt</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse.html">
+<meta name="description" content="Interaktive Analyse zu {{n_gesamt}} Exoplaneten: jeder Planet ein Punkt, sortierbar nach Ausschlussgrund, Entfernung, Stern oder Schwerkraft, einfärbbar und per Klick eingrenzbar, bis eine Shortlist mit {{n_liste}} Planeten übrig bleibt.">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<style>
+/* Designsystem der Storys (rhein-story.html, koelner-raser-story.html, zweite-erde-story.html) */
+:root{
+  --bg:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --muted-chart:#a3a19a;
+  --grid:#2c2c2a; --axis:#5a5955; --amber:#c2831a; --amber-soft:#f0b54a; --red:#e66767;
+  --ring:rgba(255,255,255,.14);
+  --sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--amber);color:#fff}
+a{color:var(--ink-2)}
+main{max-width:1160px;margin:0 auto;padding:0 20px 60px}
+.kopf{padding:84px 0 26px;max-width:760px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber-soft);margin-bottom:14px}
+h1{font-weight:750;font-size:clamp(32px,5.4vw,58px);line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+h1 em{font-style:normal;color:var(--amber-soft)}
+.kopf p{margin-top:18px;font-size:clamp(16px,1.9vw,18.5px)}
+h2{font-weight:700;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.015em;color:var(--ink);margin:0 0 6px}
+.lab{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-chart);margin-bottom:8px}
+
+/* Der geführte Weg */
+.weg{background:var(--surface);border:1px solid var(--ring);border-top:2px solid var(--amber-soft);padding:18px 20px 16px;margin-bottom:14px}
+.weg-zeile{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.weg-zeile button{flex:1 1 118px;text-align:left;background:var(--bg);border:1px solid var(--ring);color:var(--ink-2);font-family:var(--sans);font-size:13px;line-height:1.3;padding:9px 11px;cursor:pointer;min-height:58px}
+.weg-zeile button b{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);margin-bottom:3px;letter-spacing:.06em}
+.weg-zeile button:hover{border-color:rgba(255,255,255,.34);color:var(--ink)}
+.weg-zeile button[aria-current="step"]{border-color:var(--amber-soft);color:var(--ink);background:#22211d}
+.weg-zeile button[aria-current="step"] b{color:var(--amber-soft)}
+.weg-text{display:flex;gap:14px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.weg-text p{flex:1 1 420px;font-size:15px;color:var(--ink-2);min-height:3.2em}
+.weg-text p b{color:var(--ink);font-family:var(--mono);font-weight:600}
+.knopf{background:transparent;border:1px solid var(--ring);color:var(--ink-2);font-family:var(--mono);font-size:12.5px;padding:10px 15px;cursor:pointer;white-space:nowrap}
+.knopf:hover{color:var(--ink);border-color:rgba(255,255,255,.34)}
+.knopf.haupt{background:var(--amber-soft);border-color:var(--amber-soft);color:#16140f;font-weight:600}
+.knopf.haupt:hover{background:#ffd27a;color:#16140f}
+.knopf:disabled{opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--amber-soft);outline-offset:2px}
+
+/* Stellschrauben */
+.regler{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:flex-end;margin:0 0 10px}
+.regler label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-chart);display:flex;flex-direction:column;gap:6px}
+.regler select{background:var(--surface);border:1px solid var(--ring);color:var(--ink);font-family:var(--mono);font-size:13px;letter-spacing:0;text-transform:none;padding:9px 10px;min-width:210px;border-radius:0}
+.hilfe{font-size:12.5px;color:var(--muted);margin:10px 2px 0;min-height:1.5em}
+
+/* Spur der Eingrenzung und Stand */
+.stand{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.zahl{font-family:var(--mono);font-size:13.5px;color:var(--muted-chart)}
+.zahl b{color:var(--ink);font-size:22px;font-weight:600;margin-right:4px;font-variant-numeric:tabular-nums}
+.spur{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:12px}
+.spur .teil{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--amber);color:var(--amber-soft);padding:5px 6px 5px 10px}
+.spur .teil button{background:none;border:0;color:var(--amber-soft);font:inherit;cursor:pointer;padding:0 5px;font-size:14px;line-height:1}
+.spur .teil button:hover{color:var(--ink)}
+.spur .leer{color:var(--muted)}
+
+/* Bühne */
+.buehne{position:relative;background:var(--surface);border:1px solid var(--ring)}
+.buehne canvas{display:block;width:100%;height:500px;cursor:crosshair}
+.faecher{position:relative;height:96px;border-top:1px solid var(--axis)}
+.fach{position:absolute;top:0;padding:8px 3px 0;text-align:center;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}
+.fach .nur{display:block;width:100%;background:none;border:0;color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.25;cursor:pointer;padding:2px 0 3px;min-height:38px}
+.fach .nur small{display:block;font-family:var(--mono);font-size:12px;color:var(--amber-soft);font-variant-numeric:tabular-nums}
+.fach .nur:hover{color:var(--amber-soft)}
+.fach .ohne{background:none;border:1px solid var(--ring);color:var(--muted-chart);font-family:var(--mono);font-size:10.5px;padding:3px 7px;cursor:pointer;margin-top:4px}
+.fach .ohne:hover{color:var(--ink);border-color:rgba(255,255,255,.34)}
+.fach.einzeln .nur{cursor:default}
+.fach.einzeln .nur:hover{color:var(--ink)}
+.legende{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 16px;border-top:1px solid var(--grid);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.legende span{display:inline-flex;align-items:center;gap:6px}
+.legende i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.legende b{font-weight:400;color:var(--muted)}
+.tipp{font-size:13px;color:var(--muted);margin:10px 2px 0}
+#tip{position:fixed;pointer-events:none;background:#222320;border:1px solid var(--ring);padding:8px 11px;font-family:var(--mono);font-size:12px;color:var(--ink);opacity:0;transition:opacity .12s ease;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.5);line-height:1.55;max-width:min(340px,calc(100vw - 16px))}
+#tip .l{color:var(--muted)}
+
+/* Liste */
+.liste{margin-top:34px}
+.liste-kopf{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.liste-kopf p{font-size:14px;color:var(--muted-chart);max-width:640px}
+.liste-wrap{overflow-x:auto;border:1px solid var(--ring);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;min-width:900px}
+caption{text-align:left;padding:10px 12px;color:var(--muted);font-size:12px;caption-side:bottom}
+th{background:#222320;text-align:right;color:var(--muted-chart);font-weight:400;padding:0;border-bottom:1px solid var(--axis);white-space:nowrap}
+th button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:10px 10px;width:100%;text-align:inherit}
+th button:hover{color:var(--ink)}
+th:first-child,td:first-child{text-align:left}
+th[aria-sort="descending"] button::after{content:" ▾";color:var(--amber-soft)}
+th[aria-sort="ascending"] button::after{content:" ▴";color:var(--amber-soft)}
+td{padding:9px 10px;border-bottom:1px solid var(--grid);text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums;vertical-align:top}
+td small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+td.nm{color:var(--ink);font-family:var(--sans);font-size:14.5px;font-weight:600}
+td.nm small{font-family:var(--mono);font-weight:400}
+td.hw{text-align:left;font-size:11.5px;color:var(--muted-chart);max-width:220px;white-space:normal}
+td .gross{color:var(--ink);font-size:14px;font-weight:600}
+.marke{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:400;padding:1px 6px;border:1px solid var(--ring);color:var(--ink-2);margin-right:6px;vertical-align:2px}
+.marke.A{border-color:#fff3c4;color:#fff3c4}.marke.B{border-color:var(--amber-soft);color:var(--amber-soft)}.marke.C{border-color:#86b6ef;color:#86b6ef}
+.wartet{background:var(--surface);border:1px solid var(--ring);padding:26px 22px;font-size:15px}
+.wartet b{color:var(--ink)}
+.fuss{margin-top:44px;padding-top:22px;border-top:1px solid var(--grid);font-size:13.5px;color:var(--muted-chart);max-width:820px}
+.fuss p+p{margin-top:10px}
+.zur-story{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--muted);margin-bottom:22px}
+.zur-story:hover{color:var(--ink)}
+.sprung{position:absolute;left:-999px;top:0;background:var(--amber-soft);color:#16140f;padding:8px 12px;font-family:var(--mono);font-size:12px;z-index:100}
+.sprung:focus{left:8px;top:8px}
+@media (max-width:760px){
+  main{padding:0 10px 50px}
+  .kopf{padding-top:70px}
+  .regler label{flex:1 1 150px}
+  .regler select{min-width:0;width:100%}
+  .buehne canvas{height:400px}
+  .faecher{height:128px}
+  .fach{padding-left:1px;padding-right:1px}
+  .fach .nur{font-size:10.5px;line-height:1.2;min-height:44px}
+  .fach .nur small{font-size:11px}
+  .fach .ohne{font-size:10px;padding:4px 5px}
+  .weg-zeile{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+  .weg-zeile button{flex:0 0 138px;min-height:62px;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="mini"></script>
+<a class="sprung" href="#liste">Zur Liste springen</a>
+<main>
+  <header class="kopf">
+    <a class="zur-story" href="zweite-erde-story.html">← zur Story „Zweite Erde gesucht“</a>
+    <div class="kicker">Zweite Erde gesucht · Analyse</div>
+    <h1>Das Planeten-Sieb.<br><em>{{n_gesamt}}</em> Punkte, eine Liste.</h1>
+    <p>Jeder Punkt ist ein Planet. Sortieren Sie die Punkte in Fächer, färben Sie sie ein und grenzen Sie ein, bis nur
+    noch die übrig sind, die auf die Liste gehören. Der Weg unten führt in acht Schritten dorthin; jeder Schritt lässt
+    sich auch frei verändern.</p>
+  </header>
+
+  <section class="weg" aria-label="Der Weg zur Liste">
+    <div class="lab">Der Weg zur Liste</div>
+    <div class="weg-zeile" id="weg"></div>
+    <div class="weg-text">
+      <p id="weg-text" aria-live="polite"></p>
+      <span><button class="knopf" id="zurueck" type="button">← zurück</button> <button class="knopf haupt" id="weiter" type="button">weiter →</button></span>
+    </div>
+  </section>
+
+  <section class="regler" aria-label="Darstellung">
+    <label for="sel-f">In Fächer sortieren nach <select id="sel-f"></select></label>
+    <label for="sel-c">Einfärben nach <select id="sel-c"></select></label>
+  </section>
+
+  <div class="stand">
+    <div class="zahl" role="status" aria-live="polite"><b id="zahl">0</b><span id="zahl-text"></span></div>
+    <div class="spur" id="spur" aria-label="Aktive Eingrenzung"></div>
+  </div>
+
+  <div class="buehne">
+    <canvas id="cv" role="img" aria-label=""></canvas>
+    <div class="faecher" id="faecher"></div>
+    <div class="legende" id="legende" aria-label="Farblegende"></div>
+  </div>
+  <p class="tipp">Auf den Namen eines Fachs klicken: nur diese Planeten behalten. „ohne“: dieses Fach entfernen. Maus oder
+  Tippen auf einen Punkt zeigt den Planeten. Die Fläche eines Stapels entspricht der Zahl der Planeten.</p>
+  <p class="hilfe" id="hilfe"></p>
+
+  <section class="liste" id="liste" aria-label="Liste der verbleibenden Planeten">
+    <div class="liste-kopf">
+      <div><h2 id="liste-titel">Die Liste</h2><p id="liste-text"></p></div>
+      <button class="knopf" id="csv" type="button">Liste als CSV speichern</button>
+    </div>
+    <div id="liste-inhalt"></div>
+  </section>
+
+  <div class="fuss">
+    <p><b style="color:var(--ink)">Wie die Punkte zustande kommen.</b> Grundlage ist das NASA Exoplanet Archive
+    (Stichtag 15.11.2026). Für jeden Planeten werden 4.000 mögliche Fassungen aus seinen Messwerten gezogen, für die
+    Planeten im Rennen 20.000. „Sicher ausgeschlossen“ heißt: In mindestens 95 % der Fassungen ist eine veröffentlichte
+    Grenze verletzt. Die Chance ist der Anteil der Fassungen ohne Ausschluss und mit Gestein; sie ist keine
+    Wahrscheinlichkeit für Bewohnbarkeit. Radius, Masse und Schwerkraft sind bei den meisten Planeten Schätzungen mit
+    breiter Spanne.</p>
+    <p>Methode, Grenzen und Quellen stehen in der <a href="zweite-erde-story.html#appendix">Story</a>. Die Tabelle hinter
+    dieser Seite liegt im Repository unter <code>zweite-erde/data/analyse/</code>.</p>
+    <p>This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of
+    Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration
+    Program.</p>
+  </div>
+</main>
+<div id="tip" aria-hidden="true"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+</script>
+<script>
+/* ================================================================
+   Planeten-Sieb: Punkte in Fächern, einfärben, eingrenzen, Liste
+================================================================ */
+const $ = s => document.querySelector(s);
+const fmt = n => Math.round(n).toLocaleString("de-DE");
+const fmtN = (n,d=1) => n.toLocaleString("de-DE", {minimumFractionDigits:d, maximumFractionDigits:d});
+const fmtG = n => n == null ? "–" : (n >= 100 ? fmt(n) : n >= 10 ? fmtN(n,0) : n >= 1 ? fmtN(n,1) : n >= 0.1 ? fmtN(n,2)
+  : n.toLocaleString("de-DE", {maximumSignificantDigits:2}));
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const DIMS = DATA.dims, MERK = DATA.merkmale, F = DATA.felder;
+const CODE = Object.fromEntries(MERK.map((k,j)=>[k, j+1]));          // Spalte des Merkmals in einer Planetenzeile
+const NEUTRAL = "#c3c2b7";
+const P = DATA.p.map((z,i)=>({i, z, x:0, y:0, s:0, a:0, x0:0, y0:0, s0:0, a0:0, x1:0, y1:0, s1:0, a1:0, farbe:NEUTRAL}));
+const HINWEIS_TEXT = {umstritten:"Existenz umstritten", einstrahlung_widerspruch:"Einstrahlung widersprüchlich",
+  exzentrizitaet_unbekannt:"Bahnform unbekannt", nur_mindestmasse:"nur Mindestmasse", standardfehler_genutzt:"Fehler angenommen",
+  dichte_unplausibel:"Dichte unplausibel", grenzfall_kandidat:"Grenzfall bei 50 %", qualitaet_nicht_belastbar:"Qualität nicht belastbar"};
+
+/* Zustand: Fächer-Merkmal, Farb-Merkmal, Stapel von Eingrenzungen [{dim, keep:Set}] und die Stufe des Wegs */
+const Z = {faecher:"alle", farbe:"neutral", filter:[], stufe:0};
+
+const cv = $("#cv"), ctx = cv.getContext("2d");
+let Wc = 0, Hc = 0, dpr = 1, t0 = 0, laeuft = false, faecherAktuell = [], dotS = 6;
+
+function auswahl(){
+  return P.filter(p => Z.filter.every(f => f.keep.has(p.z[CODE[f.dim]])));
+}
+function farbeVon(p){
+  return Z.farbe === "neutral" ? NEUTRAL : DIMS[Z.farbe].farben[p.z[CODE[Z.farbe]]];
+}
+
+/* ---------- Anordnung: Fächer nebeneinander, Punkte von unten gestapelt.
+   Breite eines Fachs wächst mit der Wurzel der Anzahl (mit Mindestbreite für die Beschriftung), alle Punkte sind
+   gleich groß: die Fläche eines Stapels entspricht der Zahl der Planeten. ---------- */
+const MOB = matchMedia("(max-width: 760px)").matches;
+const H_VOLL = MOB ? 400 : 500, H_MIN = 150;
+function anordnen(sofort){
+  const breite = cv.getBoundingClientRect().width;
+  const sel = auswahl(), drin = new Set(sel.map(p=>p.i));
+  let gruppen;
+  if (Z.faecher === "alle") gruppen = [{code:-1, name: Z.filter.length ? "Auswahl" : "Alle Planeten", m: sel}];
+  else {
+    const d = DIMS[Z.faecher], col = CODE[Z.faecher], g = d.kat.map((name,code)=>({code, name, m:[]}));
+    sel.forEach(p => g[p.z[col]].m.push(p));
+    gruppen = g.filter(x => x.m.length);
+  }
+  const k = Math.max(1, gruppen.length), rand = 14, luecke = k > 1 ? Math.max(6, Math.min(20, breite*0.016)) : 0;
+  const frei = breite - 2*rand - luecke*(k-1), minW = Math.min(frei/k, MOB ? 46 : 92);
+  const wurzel = gruppen.map(g=>Math.sqrt(g.m.length)), summe = wurzel.reduce((a,b)=>a+b, 0) || 1;
+  gruppen.forEach((g,i)=>{ g.w = minW + (frei - k*minW) * wurzel[i]/summe; });
+  const oben = 16, unten = 10, hoeheVoll = H_VOLL - oben - unten;
+  // größte Punktgröße, bei der jedes Fach in die volle Höhe passt
+  let s = Math.min(MOB ? 30 : 40, ...gruppen.map(g=>g.w/Math.min(g.m.length || 1, 2)));
+  const passt = q => gruppen.every(g => Math.ceil(g.m.length / Math.max(1, Math.floor(g.w/q))) * q <= hoeheVoll);
+  while (s > 1.2 && !passt(s)) s *= 0.97;
+  dotS = s;
+  // Bühne nur so hoch wie nötig: bei wenigen Planeten rückt die Liste nach oben
+  const zeilenMax = Math.max(1, ...gruppen.map(g => Math.ceil(g.m.length / Math.max(1, Math.floor(g.w/s)))));
+  const hNeu = Math.round(Math.max(H_MIN, Math.min(H_VOLL, zeilenMax*s + oben + unten + 8)));
+  const hAlt = Hc || hNeu;
+  if (hNeu !== hAlt) P.forEach(p=>{ p.y += hNeu - hAlt; });            // Stapel hängen am Boden: mit dem Boden verschieben
+  cv.style.height = hNeu + "px";
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (cv.width !== Math.round(breite*dpr) || cv.height !== Math.round(hNeu*dpr)){ cv.width = Math.round(breite*dpr); cv.height = Math.round(hNeu*dpr); }
+  Wc = breite; Hc = hNeu;
+  const hoehe = Hc - oben - unten, colF = Z.farbe === "neutral" ? null : CODE[Z.farbe];
+  let x0 = rand;
+  gruppen.forEach(g=>{
+    const proZeile = Math.max(1, Math.floor(g.w/s)), links = x0 + (g.w - Math.min(g.m.length, proZeile)*s)/2;
+    // innerhalb des Fachs nach Farbe ordnen: so bilden die Farben Bänder
+    g.m.sort((a,b)=> (colF ? a.z[colF]-b.z[colF] : 0) || a.i - b.i);
+    g.m.forEach((p, j)=>{
+      p.x1 = links + (j % proZeile)*s + s/2; p.y1 = oben + hoehe - Math.floor(j / proZeile)*s - s/2; p.s1 = s; p.a1 = 1;
+    });
+    g.x = x0; x0 += g.w + luecke;
+  });
+  P.forEach(p=>{
+    if (!drin.has(p.i)){ p.x1 = p.x; p.y1 = p.y + 26; p.s1 = p.s; p.a1 = 0; }
+    else if (p.a === 0 && !sofort){ p.x = p.x1; p.y = p.y1 + 18; p.s = p.s1; }   // neu dazu: von unten einblenden
+    p.farbe = farbeVon(p);
+    p.x0 = p.x; p.y0 = p.y; p.s0 = p.s; p.a0 = p.a;
+  });
+  faecherAktuell = gruppen;
+  if (sofort || REDUCED){ P.forEach(p=>{ p.x = p.x1; p.y = p.y1; p.s = p.s1; p.a = p.a1; }); zeichnen(); }
+  else { t0 = performance.now(); if (!laeuft){ laeuft = true; requestAnimationFrame(bild); } }
+  return sel;
+}
+function bild(now){
+  const u = Math.min(1, (now - t0)/750), e = u < .5 ? 4*u*u*u : 1 - Math.pow(-2*u+2, 3)/2;
+  P.forEach(p=>{ p.x = p.x0 + (p.x1-p.x0)*e; p.y = p.y0 + (p.y1-p.y0)*e; p.s = p.s0 + (p.s1-p.s0)*e; p.a = p.a0 + (p.a1-p.a0)*e; });
+  zeichnen();
+  if (u < 1) requestAnimationFrame(bild); else laeuft = false;
+}
+function zeichnen(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,Wc,Hc);
+  let farbe = null;
+  for (const p of P){
+    if (p.a <= 0.01) continue;
+    if (p.farbe !== farbe){ farbe = p.farbe; ctx.fillStyle = farbe; }
+    ctx.globalAlpha = p.a;
+    const r = Math.max(.55, p.s*0.4);
+    if (p.s < 4.5) ctx.fillRect(p.x - r, p.y - r, 2*r, 2*r);
+    else { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill(); }
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- Oberfläche ---------- */
+const selF = $("#sel-f"), selC = $("#sel-c");
+selF.innerHTML = `<option value="alle">ein Haufen</option>` + MERK.map(k=>`<option value="${k}">${esc(DIMS[k].name)}</option>`).join("");
+selC.innerHTML = `<option value="neutral">ohne Farbe</option>` + MERK.map(k=>`<option value="${k}">${esc(DIMS[k].name)}</option>`).join("");
+selF.addEventListener("change", ()=>{ Z.faecher = selF.value; Z.stufe = -1; rendern(); });
+selC.addEventListener("change", ()=>{ Z.farbe = selC.value; Z.stufe = -1; rendern(); });
+function text_filter(f){
+  const d = DIMS[f.dim], namen = d.kat.filter((_,c)=>f.keep.has(c) && d.anzahl[c] > 0);
+  const alle = d.kat.filter((_,c)=>d.anzahl[c] > 0).length;
+  if (namen.length > alle/2 && alle - namen.length <= 2 && alle - namen.length > 0)
+    return `${d.name}: ohne ${d.kat.filter((_,c)=>!f.keep.has(c) && d.anzahl[c] > 0).join(", ")}`;
+  return `${d.name}: ${namen.join(", ")}`;
+}
+function eingrenzen(dim, keep){
+  // eine frühere Eingrenzung auf demselben Merkmal wird verfeinert, nicht doppelt geführt
+  const alt = Z.filter.find(f=>f.dim===dim);
+  if (alt) alt.keep = new Set([...alt.keep].filter(c=>keep.has(c)));
+  else Z.filter.push({dim, keep});
+  Z.stufe = -1; rendern();
+}
+function rendern(sofort){
+  const sel = anordnen(sofort), n = sel.length;
+  // Weg
+  $("#weg").innerHTML = DATA.weg.map((s,i)=>`<button type="button" data-i="${i}" ${i===Z.stufe?'aria-current="step"':""}><b>${i+1} · ${fmt(s.n)}</b>${esc(s.titel)}</button>`).join("");
+  const akt = $("#weg [aria-current]"); if (akt && MOB) $("#weg").scrollLeft = akt.offsetLeft - 20;
+  const st = DATA.weg[Z.stufe];
+  $("#weg-text").innerHTML = st ? `<b>${fmt(st.n)} Planeten.</b> ${esc(st.text)}` : `<b>Eigene Auswahl.</b> Sie haben den Weg verlassen. Ein Klick auf eine Stufe führt zurück.`;
+  $("#zurueck").disabled = Z.stufe <= 0; $("#weiter").disabled = Z.stufe === DATA.weg.length - 1;
+  $("#weiter").textContent = Z.stufe < 0 ? "zum Anfang" : "weiter →";
+  // Stellschrauben
+  selF.value = Z.faecher; selC.value = Z.farbe;
+  const hf = Z.faecher === "alle" ? "" : `${DIMS[Z.faecher].name}: ${DIMS[Z.faecher].hilfe}.`;
+  const hc = Z.farbe === "neutral" || Z.farbe === Z.faecher ? "" : `${DIMS[Z.farbe].name}: ${DIMS[Z.farbe].hilfe}.`;
+  $("#hilfe").textContent = [hf, hc].filter(Boolean).join(" ");
+  // Stand und Spur
+  $("#zahl").textContent = fmt(n);
+  $("#zahl-text").textContent = ` von ${fmt(DATA.n)} Planeten`;
+  $("#spur").innerHTML = Z.filter.length
+    ? Z.filter.map((f,i)=>`<span class="teil">${esc(text_filter(f))}<button type="button" data-i="${i}" aria-label="Eingrenzung entfernen: ${esc(text_filter(f))}">×</button></span>`).join("")
+      + `<button class="knopf" type="button" id="alles">alles zurücksetzen</button>`
+    : `<span class="leer">keine Eingrenzung</span>`;
+  // Fächer-Beschriftung
+  const einzeln = faecherAktuell.length === 1;
+  $("#faecher").innerHTML = faecherAktuell.map(g=>{
+    const titel = `${esc(g.name)}<small>${fmt(g.m.length)}</small>`;
+    if (g.code < 0 || einzeln) return `<div class="fach einzeln" style="left:${g.x}px;width:${g.w}px"><span class="nur" style="display:block">${titel}</span></div>`;
+    return `<div class="fach" style="left:${g.x}px;width:${g.w}px"><button class="nur" type="button" data-c="${g.code}" aria-label="Nur ${esc(g.name)} behalten, ${g.m.length} Planeten">${titel}</button>`
+      + `<button class="ohne" type="button" data-c="${g.code}" aria-label="${esc(g.name)} entfernen">ohne</button></div>`;
+  }).join("");
+  // Legende mit Anzahl in der aktuellen Auswahl
+  if (Z.farbe === "neutral") $("#legende").innerHTML = `<span><i style="background:${NEUTRAL}"></i>ein Punkt = ein Planet</span>`;
+  else { const d = DIMS[Z.farbe], col = CODE[Z.farbe], cnt = d.kat.map(()=>0); sel.forEach(p=>cnt[p.z[col]]++);
+    $("#legende").innerHTML = d.kat.map((name,c)=>cnt[c] ? `<span><i style="background:${d.farben[c]}"></i>${esc(name)} <b>${fmt(cnt[c])}</b></span>` : "").join(""); }
+  cv.setAttribute("aria-label", `${fmt(n)} von ${fmt(DATA.n)} Planeten als Punkte` + (Z.faecher === "alle" ? "" :
+    `, sortiert nach ${DIMS[Z.faecher].name}: ` + faecherAktuell.map(g=>`${g.name} ${g.m.length}`).join(", ")));
+  liste(sel);
+}
+$("#weg").addEventListener("click", ev=>{ const b = ev.target.closest("button"); if (b) stufe(+b.dataset.i); });
+$("#weiter").addEventListener("click", ()=>stufe(Z.stufe < 0 ? 0 : Z.stufe + 1));
+$("#zurueck").addEventListener("click", ()=>stufe(Z.stufe - 1));
+function stufe(i){
+  const s = DATA.weg[i]; if (!s) return;
+  Z.stufe = i; Z.faecher = s.faecher; Z.farbe = s.farbe; Z.filter = s.filter.map(([dim,keep])=>({dim, keep:new Set(keep)}));
+  rendern();
+}
+$("#spur").addEventListener("click", ev=>{
+  if (ev.target.id === "alles"){ Z.filter = []; Z.stufe = -1; rendern(); return; }
+  const b = ev.target.closest("button[data-i]"); if (b){ Z.filter.splice(+b.dataset.i, 1); Z.stufe = -1; rendern(); }
+});
+$("#faecher").addEventListener("click", ev=>{
+  const b = ev.target.closest("button[data-c]"); if (!b) return;
+  const c = +b.dataset.c, d = DIMS[Z.faecher];
+  eingrenzen(Z.faecher, b.classList.contains("ohne") ? new Set(d.kat.map((_,i)=>i).filter(i=>i!==c)) : new Set([c]));
+});
+
+/* ---------- Tooltip: nächster sichtbarer Punkt ---------- */
+const tip = $("#tip");
+function zeige(ev){
+  const r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+  let best = null, bd = Math.max(9, dotS)*Math.max(9, dotS);
+  for (const p of P){ if (p.a < .5) continue; const dx = p.x-mx, dy = p.y-my, q = dx*dx+dy*dy; if (q < bd){ bd = q; best = p; } }
+  if (!best){ tip.style.opacity = 0; return; }
+  const z = best.z, u = DIMS.urteil.kat[z[CODE.urteil]], g = DIMS.ausschluss.kat[z[CODE.ausschluss]];
+  const L = DATA.liste[best.i];
+  tip.innerHTML = `<b>${esc(z[0])}</b><br><span class="l">${esc(u)}${u === "sicher ausgeschlossen" ? " · "+esc(g) : ""}</span><br>`
+    + `<span class="l">Entfernung</span> ${z[F.lj] == null ? "unbekannt" : fmtG(z[F.lj])+" Lichtjahre"}<br>`
+    + `<span class="l">Radius</span> ${fmtG(z[F.r])} <span class="l">· Schwerkraft</span> ${z[F.g] == null ? "–" : fmtG(z[F.g])+" g"} <span class="l">· Licht</span> ${z[F.s] == null ? "–" : fmtG(z[F.s])+"×"}`
+    + (L ? `<br><span class="l">Chance</span> ${L[0]} % <span class="l">· Erwartungswert</span> ${fmtN(L[3],0)}` : "");
+  tip.style.opacity = 1;
+  const w = tip.offsetWidth;
+  tip.style.left = Math.max(8, Math.min(ev.clientX+14, innerWidth-w-10)) + "px";
+  tip.style.top = Math.max(8, ev.clientY - tip.offsetHeight - 12) + "px";
+}
+/* Maus: folgt dem Zeiger. Touch: Tippen zeigt; das nachgereichte mouseleave des Browsers darf nicht gleich wieder ausblenden. */
+let touchZeit = 0;
+cv.addEventListener("touchstart", ()=>{ touchZeit = Date.now(); }, {passive:true});
+cv.addEventListener("mousemove", zeige); cv.addEventListener("click", zeige);
+cv.addEventListener("mouseleave", ()=>{ if (Date.now() - touchZeit > 900) tip.style.opacity = 0; });
+document.addEventListener("click", ev=>{ if (ev.target !== cv) tip.style.opacity = 0; });
+addEventListener("scroll", ()=>{ tip.style.opacity = 0; }, {passive:true});
+
+/* ---------- Liste: erscheint, sobald höchstens 60 Planeten übrig sind ---------- */
+const GRENZE = 60;
+let sortKey = "erw", sortDir = -1, listeAktuell = [];
+const SPALTEN = [["name","Planet"],["lj","Entfernung"],["erw","Erwartungswert"],["chance","Chance"],["rang","Rang"],["g","Schwerkraft"]];
+function wert(p, k){
+  const L = DATA.liste[p.i];
+  return k === "name" ? p.z[0] : k === "lj" ? p.z[F.lj] : k === "g" ? p.z[F.g] : !L ? null : k === "erw" ? L[3] : k === "chance" ? L[0] : L[6];
+}
+function liste(sel){
+  const box = $("#liste-inhalt"), n = sel.length;
+  $("#csv").style.display = n <= GRENZE ? "" : "none";
+  if (n > GRENZE){
+    listeAktuell = [];
+    $("#liste-titel").textContent = "Die Liste";
+    $("#liste-text").textContent = "";
+    const lj = sel.map(p=>p.z[F.lj]).filter(v=>v!=null).sort((a,b)=>a-b);
+    box.innerHTML = `<div class="wartet"><b>Noch ${fmt(n)} Planeten.</b> Die Liste erscheint, sobald höchstens ${GRENZE} übrig sind. `
+      + (lj.length ? `Der nächste der Auswahl ist ${fmtG(lj[0])} Lichtjahre entfernt, die Hälfte liegt näher als ${fmtG(lj[Math.floor(lj.length/2)])} Lichtjahre.` : "") + `</div>`;
+    return;
+  }
+  const rows = sel.slice().sort((a,b)=>{
+    const va = wert(a, sortKey), vb = wert(b, sortKey);
+    if (sortKey === "name") return sortDir * va.localeCompare(vb, "de", {numeric:true});
+    if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1;
+    return sortDir * (va - vb) || a.z[0].localeCompare(b.z[0], "de", {numeric:true});
+  });
+  listeAktuell = rows;
+  $("#liste-titel").textContent = `Die Liste: ${fmt(n)} ${n === 1 ? "Planet" : "Planeten"}`;
+  $("#liste-text").textContent = "Kleine Zahlen darunter zeigen die Spanne: bei Chance und Erwartungswert über die Gesteinsannahmen, bei der Schwerkraft über die Ziehungen.";
+  const kopf = SPALTEN.map(([k,name])=>`<th scope="col" ${k===sortKey?`aria-sort="${sortDir<0?"descending":"ascending"}"`:""}><button type="button" data-k="${k}">${name}</button></th>`).join("")
+    + `<th scope="col" style="text-align:left;padding:10px">Stern</th><th scope="col" style="text-align:left;padding:10px">Hinweise</th>`;
+  const zeilen = rows.map(p=>{
+    const z = p.z, L = DATA.liste[p.i], stufe = DIMS.stufe.kat[z[CODE.stufe]][0];
+    const marke = "ABC".includes(stufe) ? `<span class="marke ${stufe}">${stufe}</span>` : "";
+    const stern = DIMS.stern.kat[z[CODE.stern]];
+    if (!L) return `<tr><td class="nm">${esc(z[0])}<small>${esc(DIMS.urteil.kat[z[CODE.urteil]])} · ${esc(DIMS.ausschluss.kat[z[CODE.ausschluss]])}</small></td>`
+      + `<td>${z[F.lj]==null?"–":`<span class="gross">${fmtG(z[F.lj])}</span> Lj`}</td><td>–</td><td>–</td><td>–</td><td>${z[F.g]==null?"–":fmtG(z[F.g])+" g"}</td><td style="text-align:left">${esc(stern)}</td><td class="hw"></td></tr>`;
+    const hw = DATA.hinweise.filter((_,j)=>L[12] & (1<<j)).map(h=>HINWEIS_TEXT[h]).join(" · ");
+    return `<tr><td class="nm">${marke}${esc(z[0])}<small>${esc(DIMS.datenlage.kat[z[CODE.datenlage]])}</small></td>`
+      + `<td><span class="gross">${fmtG(z[F.lj])}</span> Lj<small>${L[13]!=null ? "± "+((L[14]-L[13])/2).toLocaleString("de-DE",{maximumSignificantDigits:2})+" Lj" : "ohne Fehlerangabe"}</small></td>`
+      + `<td><span class="gross">${fmtN(L[3],0)}</span><small>${fmtN(L[4],0)} bis ${fmtN(L[5],0)}</small></td>`
+      + `<td>${L[0]} %<small>${L[1]} bis ${L[2]} %</small></td>`
+      + `<td>${L[6]}.<small>${L[7]}. bis ${L[8]}.</small></td>`
+      + `<td>${fmtG(z[F.g])} g<small>${fmtG(L[9])} bis ${fmtG(L[10])} · ${L[11] ? "gemessen" : "geschätzt"}</small></td>`
+      + `<td style="text-align:left">${esc(stern)}</td><td class="hw">${esc(hw) || "keine"}</td></tr>`;
+  }).join("");
+  box.innerHTML = `<div class="liste-wrap"><table><caption>Erwartungswert: 0 bis 100, Erde = 100. Rang unter den 171 bewertbaren Planeten. A, B, C: Shortlist-Stufe.</caption><thead><tr>${kopf}</tr></thead><tbody>${zeilen}</tbody></table></div>`;
+}
+$("#liste-inhalt").addEventListener("click", ev=>{
+  const b = ev.target.closest("th button"); if (!b) return;
+  const k = b.dataset.k; sortDir = (k === sortKey) ? -sortDir : (k === "name" || k === "lj" || k === "rang" ? 1 : -1); sortKey = k;
+  liste(auswahl());
+});
+$("#csv").addEventListener("click", ()=>{
+  const de = v => v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : `"${String(v).replace(/"/g,'""')}"`;
+  const kopf = ["Planet","Stufe","Entfernung Lichtjahre","Entfernung von","Entfernung bis","Erwartungswert","Erwartungswert min","Erwartungswert max","Erwartungswert ohne Atmosphaerennote",
+    "Chance %","Chance streng %","Chance grosszuegig %","Rang","Rang bester","Rang schlechtester","Schwerkraft g","Schwerkraft von","Schwerkraft bis","Schwerkraft gemessen","Stern","Datenlage","Hinweise"];
+  const zeilen = listeAktuell.map(p=>{ const z = p.z, L = DATA.liste[p.i] || [];
+    return [z[0], DIMS.stufe.kat[z[CODE.stufe]], z[F.lj], L[13], L[14], L[3], L[4], L[5], L[15], L[0], L[1], L[2], L[6], L[7], L[8], z[F.g], L[9], L[10],
+      L.length ? (L[11] ? "ja" : "nein") : "", DIMS.stern.kat[z[CODE.stern]], DIMS.datenlage.kat[z[CODE.datenlage]],
+      L.length ? DATA.hinweise.filter((_,j)=>L[12] & (1<<j)).map(h=>HINWEIS_TEXT[h]).join(", ") : ""].map(de).join(";"); });
+  const blob = new Blob(["﻿" + kopf.join(";") + "\r\n" + zeilen.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "planeten-sieb-liste.csv";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+});
+
+let rt = 0;
+addEventListener("resize", ()=>{ clearTimeout(rt); rt = setTimeout(()=>rendern(true), 120); });
+stufe(0);
+</script>
+</body>
+</html>
