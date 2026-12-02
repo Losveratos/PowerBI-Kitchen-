@@ -47,7 +47,8 @@ zweite-erde/
 ├── data/annahmen.json                     ← alle Stellschrauben des Modells (Gewichte, Kurven, Schwellen)
 ├── data/referenz_sonnensystem.csv         ← 16 Körper des Sonnensystems als Probe (NASA-Faktenblätter)
 ├── data/bewertung.csv                     ← Ergebnis je Planet (generiert)
-└── data/ergebnis.json                     ← Kennzahlen für Text und Diagramme (generiert)
+├── data/ergebnis.json                     ← Kennzahlen für Text und Diagramme (generiert)
+└── powerbi/                               ← Power-BI-Projekt (PBIP) für den Wettbewerb, siehe unten
 ```
 
 ## Quelle, Lizenz, Danksagung
@@ -217,6 +218,38 @@ Einbauplan. Welle 0 (Sach- und Rechenfehler im Text) ist umgesetzt, die Wellen 1
 (`scripts/build_start_feed.js`), Markdown-Fassung unter `md/`, `llms.txt`, Sitemap und JSON-LD
 (`node scripts/build_seo.js`). In `scripts/add_site_chrome.py` und `scripts/build_seo.js` ist die Seite schon
 eingetragen.
+
+## Der Power-BI-Bericht
+
+Die Story als Power-BI-Projekt (PBIP mit PBIR-Bericht und TMDL-Modell), komplett aus Skripten erzeugt, in zwei
+Sprachen: `powerbi/SecondEarth/SecondEarth.pbip` (Englisch, für die Einreichung) und `powerbi/ZweiteErde/ZweiteErde.pbip`
+(Deutsch). Fünf Seiten, nur eingebaute Visuals, die Schritte je Seite laufen über Lesezeichen:
+
+| Seite | Inhalt |
+|---|---|
+| Katalog | Punktwolke Einstrahlung gegen Radius: alle einzeichenbaren Planeten, Entdeckungsmethode, Sonnensystem |
+| Sieb | dieselbe Punktwolke nach erstem sicheren Ausschlussgrund, Schritt für Schritt geleert |
+| Schwerkraft | Masse gegen Schwerkraft, nur Messwerte, 4-g-Grenze |
+| Rangliste | Chance gegen Qualität, Rangliste mit und ohne Atmosphärennote |
+| Shortlist | Entfernung gegen Erwartungswert, eine Karte je Planet, Filter |
+
+```bash
+python3 -I zweite-erde/powerbi/model_build.py --out zweite-erde/powerbi/SecondEarth --name SecondEarth   # Modell + .pbip
+python3 -I zweite-erde/powerbi/build_report.py --lang en --out zweite-erde/powerbi/SecondEarth --name SecondEarth
+python3 -I zweite-erde/powerbi/validate_pbir.py zweite-erde/powerbi/SecondEarth/SecondEarth.Report
+python3 -I zweite-erde/powerbi/wireframe.py --help                                                       # Seitenzustände als HTML/PNG
+```
+
+Das Modell enthält die Daten selbst (eine Tabelle `Planets`, eine Zeile je Planet, dazu die Körper des Sonnensystems),
+es braucht keine Datenquelle. Alle Texte stehen in `powerbi/texte.json`, die Zahlen darin kommen als Platzhalter aus
+`data/story_data.json`: Bericht und Web-Story nennen deshalb dieselben Werte. Einzelheiten, Prüfregeln und die Liste
+der Punkte, die nur in Power BI Desktop geprüft werden können, stehen in
+[`powerbi/README-REPORT.md`](powerbi/README-REPORT.md).
+
+**Stand:** Die Dateien sind gegen die JSON-Schemas von Microsoft geprüft, der Bericht wurde aber noch nie in Power BI
+Desktop geöffnet. Vor der Einreichung: in Desktop öffnen, die Prüfliste abarbeiten, als `.pbix` speichern. Offen ist
+außerdem, ob der Wettbewerb die Startdatei der Veranstalter vorschreibt und ob die Vorberechnung außerhalb von
+Power BI zulässig ist.
 
 ## Bewertung und Modell
 
