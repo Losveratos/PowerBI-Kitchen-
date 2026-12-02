@@ -72,27 +72,9 @@ GRAVITY_RANGE = (0.04, 1000)
 
 FAMOUS = ["Kepler-452 b", "Kepler-22 b", "K2-18 b"]
 
-# Labels the storyboard needs that texte.json (final) does not define. Each is
-# derived from existing labels where possible; the rest uses the strings below
-# (marked in the build output so they can move into texte.json).
-DERIVED_LABELS = {
-    "col_radius": lambda t: t.short("axis_radius"),
-    "col_quality": lambda t: t.short("axis_quality"),
-    "col_score_min": lambda t: t.label("col_score") + " min",
-    "col_score_max": lambda t: t.label("col_score") + " max",
-    "col_gravity_low": lambda t: t.label("col_gravity") + " min",
-    "col_gravity_high": lambda t: t.label("col_gravity") + " max",
-    "kpi_share_excluded": lambda t: "% " + t.label("kpi_excluded"),
-    "kpi_avg_score": lambda t: "\u00d8 " + t.label("col_score"),
-}
-OPTIONAL_LABELS = {
-    "kpi_in_chart": {"en": "Planets in the chart", "de": "Planeten im Bild"},
-    "kpi_cand_strict": {"en": "Candidates, strict", "de": "Kandidaten, streng"},
-    "kpi_cand_generous": {"en": "Candidates, generous", "de": "Kandidaten, gro\u00dfz\u00fcgig"},
-    "col_chance_strict": {"en": "Chance, strict", "de": "Chance, streng"},
-    "col_chance_generous": {"en": "Chance, generous", "de": "Chance, gro\u00dfz\u00fcgig"},
-    "col_verdict": {"en": "Verdict", "de": "Urteil"},
-}
+# Tooltip / header label per numeric column bound on a scatter axis
+AXIS_FIELD_LABEL = {"Insolation": "col_insolation", "Radius": "col_radius", "Mass": "col_mass",
+                    "Gravity": "col_gravity", "Chance": "col_chance", "Quality": "col_quality"}
 
 
 # --------------------------------------------------------------------------- #
@@ -136,7 +118,6 @@ class Texts:
         self.lang = lang
         self.t = json.loads((HERE / "texte.json").read_text(encoding="utf-8"))
         self.z = json.loads((DATA / "story_data.json").read_text(encoding="utf-8"))["zahlen"]
-        self.missing = []
 
     def num(self, key: str) -> str:
         if key not in self.z:
@@ -157,18 +138,8 @@ class Texts:
     def label(self, key: str) -> str:
         node = self.t["labels"].get(key)
         if node is None:
-            if key in DERIVED_LABELS:
-                return DERIVED_LABELS[key](self)
-            if key in OPTIONAL_LABELS:
-                self.missing.append(key)
-                return OPTIONAL_LABELS[key][self.lang]
             raise KeyError("labels.%s missing in texte.json" % key)
         return self.pick(node)
-
-    def short(self, key: str) -> str:
-        """Axis label without the ', log scale' tail - for tooltips/headers."""
-        return self.label(key).split(", ")[0]
-
 
 # --------------------------------------------------------------------------- #
 # Builder
@@ -188,6 +159,11 @@ class Builder:
 
     def lc(self, name):           # label column in the report language
         return self.m.col("Planets", DE_COLUMN[name] if self.lang == "de" else name)
+
+    def planet(self):
+        """Planet name column of the report language ('Planet DE' has the German
+        Solar System names; exoplanet names are the same in both columns)."""
+        return self.m.col("Planets", "Planet DE" if self.lang == "de" else "Planet")
 
     def k(self, name):
         return self.m.measure("Key figures", name)
@@ -304,10 +280,10 @@ class Builder:
                 hidden=False, ref_lines=None, overlay_of=None, x_log=True, y_log=True,
                 color_keys=None, palette=None):
         tx = self.tx
-        planet = self.c("Planet")
+        planet = self.planet()
         roles = {"Category": [L.projection(planet, active=True)],
-                 "X": [L.projection(L.Agg(self.c(x), 0), tx.short(x_label))],
-                 "Y": [L.projection(L.Agg(self.c(y), 0), tx.short(y_label))],
+                 "X": [L.projection(L.Agg(self.c(x), 0), tx.label(AXIS_FIELD_LABEL[x]))],
+                 "Y": [L.projection(L.Agg(self.c(y), 0), tx.label(AXIS_FIELD_LABEL[y]))],
                  "Tooltips": self.tooltips()}
         objects = {
             "categoryAxis": self.axis(title=tx.label(x_label), rng=x_rng, log=x_log),
@@ -378,9 +354,9 @@ class Builder:
     def light_labels(self, page, pid, x_left, x_right_end):
         tx = self.tx
         page.add(L.textbox("%s_lesslight" % pid, x_left, 586, 160, 20, [
-            [L.run("← " + tx.label("less_light"), size=8, color_hex=MUTED)]], z=1000))
+            [L.run(tx.label("hint_less_light"), size=8, color_hex=MUTED)]], z=1000))
         page.add(L.textbox("%s_morelight" % pid, x_right_end - 130, 586, 130, 20, [
-            [L.run(tx.label("more_light") + " →", size=8, color_hex=MUTED)]], z=1000))
+            [L.run(tx.label("hint_more_light"), size=8, color_hex=MUTED)]], z=1000))
 
     # ---- step mechanics ------------------------------------------------- #
     def finish_page(self, page, pid, per_step):
@@ -489,7 +465,7 @@ class Builder:
               lineColor=C("#e66767"), transparency=0, style="dashed", position="front",
               dataLabelShow=True, dataLabelColor=C("#e66767"), dataLabelText="Name",
               dataLabelHorizontalPosition="left", dataLabelVerticalPosition="above"),
-            P({"id": "2"}, show=True, displayName="1 g", value=1.0, lineColor=C(MUTED),
+            P({"id": "2"}, show=True, displayName=tx.label("line_1g"), value=1.0, lineColor=C(MUTED),
               transparency=60, style="dotted", position="behind", dataLabelShow=False),
         ]
         common = dict(x="Mass", y="Gravity", x_label="axis_mass", y_label="axis_gravity",
@@ -531,7 +507,7 @@ class Builder:
                                      filters=base("p4w")))
         narrow = page.add(self.scatter("p4_scatter_narrow", (372, 108, 520, 596), **common,
                                        filters=base("p4n")))
-        planet = self.c("Planet")
+        planet = self.planet()
         famous = page.add(self.table(
             "p4_table_famous", (904, 108, 360, 150),
             [(planet, tx.label("col_planet")),
@@ -542,16 +518,19 @@ class Builder:
             filters=[L.filter_in("p4famous", planet, FAMOUS)],
             sort=L.sort_by(self.c("Score"))))
 
-        def top(name, col, title):
+        def top(name, col, rank_col, title):
+            """Top 12 = categorical filter on the precomputed rank column (D pattern:
+            Categorical In with int64 literals), sorted by the value descending."""
             v = L.Agg(self.c(col), 0)
+            ranks = L.filter_in(name, self.c(rank_col), [Long(r) for r in range(1, 13)])
             return self.bar(name, (904, 108, 360, 596), category=planet, value=v,
                             value_label=tx.label("col_score"), single=ACCENT, title=title,
-                            filters=[self.exo(name), L.filter_topn(name, planet, self.c(col), 12)],
+                            filters=[self.exo(name), ranks],
                             sort={"sort": [{"field": v.expr(), "direction": "Descending"}],
                                   "isDefaultSort": False})
 
-        b3 = page.add(top("p4_bar_score", "Score", tx.label("with_atmosphere")))
-        b4 = page.add(top("p4_bar_score_wo", "Score without atmosphere",
+        b3 = page.add(top("p4_bar_score", "Score", "Rank", tx.label("with_atmosphere")))
+        b4 = page.add(top("p4_bar_score_wo", "Score without atmosphere", "Rank without atmosphere",
                           tx.label("without_atmosphere")))
         per["p4s1"].append(wide.name)
         per["p4s2"] += [narrow.name, famous.name]
@@ -591,7 +570,7 @@ class Builder:
                                                                            active=True)]}),
                               objects=objects, vco=L.container(background=PANEL, radius=6),
                               role="slicer"))
-        planet, score = self.c("Planet"), self.c("Score")
+        planet, score = self.planet(), self.c("Score")
         page.add(self.table("p5_cards", (372, 184, 892, 176), [
             (planet, tx.label("col_planet")), (self.c("Distance ly"), tx.label("col_distance")),
             (score, tx.label("col_score")), (self.c("Chance"), tx.label("col_chance")),
@@ -690,9 +669,6 @@ def main(argv=None) -> int:
           % (rep, len(b.pages), n_vis, len(b.bookmarks), len(b.groups)))
     if not (Path(a.out) / ("%s.SemanticModel" % a.name)).is_dir():
         print("WARNING: %s.SemanticModel not found next to the report" % a.name)
-    if b.tx.missing:
-        print("NOTE: labels not in texte.json, built-in fallback used: "
-              + ", ".join(sorted(set(b.tx.missing))))
     return 0
 
 

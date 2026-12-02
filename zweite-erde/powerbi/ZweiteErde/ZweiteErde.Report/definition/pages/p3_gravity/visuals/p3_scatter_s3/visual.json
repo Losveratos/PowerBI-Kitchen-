@@ -23,11 +23,11 @@
                       "Entity": "Planets"
                     }
                   },
-                  "Property": "Planet"
+                  "Property": "Planet DE"
                 }
               },
-              "queryRef": "Planets.Planet",
-              "nativeQueryRef": "Planet",
+              "queryRef": "Planets.Planet DE",
+              "nativeQueryRef": "Planet DE",
               "active": true
             }
           ]
@@ -76,7 +76,7 @@
               },
               "queryRef": "Sum(Planets.Gravity)",
               "nativeQueryRef": "Sum of Gravity",
-              "displayName": "Schwerkraft an der Oberfläche in g"
+              "displayName": "Schwerkraft (g)"
             }
           ]
         },
@@ -657,7 +657,7 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'1 g'"
+                  "Value": "'1 g (Erde)'"
                 }
               }
             },

@@ -242,23 +242,6 @@ def filter_in(owner: str, f: Field, values, *, exclude: bool = False, hidden: bo
     return _filter_entry(owner, f, "Categorical", filt, hidden)
 
 
-def filter_topn(owner: str, f: Field, by: Field, n: int, *, hidden: bool = True) -> dict:
-    """Top N of `f` by Sum(`by`). M: Desktop TopN shape (subquery), not in the
-    Desktop corpus available here - verify in Desktop."""
-    a = _alias(f.entity)
-    order = {"Aggregation": {"Expression": by.expr(a), "Function": 0}} \
-        if by.kind == "Column" else by.expr(a)
-    sub = {"Version": 2, "From": [{"Name": a, "Entity": f.entity, "Type": 0}],
-           "Select": [dict(f.expr(a), Name="field")],
-           "OrderBy": [{"Direction": 2, "Expression": order}], "Top": n}
-    filt = {"Version": 2,
-            "From": [{"Name": "subquery", "Expression": {"Subquery": {"Query": sub}}, "Type": 2},
-                     {"Name": a, "Entity": f.entity, "Type": 0}],
-            "Where": [{"Condition": {"In": {"Expressions": [f.expr(a)],
-                                            "Table": {"SourceRef": {"Source": "subquery"}}}}}]}
-    return _filter_entry(owner, f, "TopN", filt, hidden)
-
-
 def slicer_selection(f: Field, values) -> dict:
     """objects.general.filter of a slicer = its saved selection (D)."""
     a = _alias(f.entity)

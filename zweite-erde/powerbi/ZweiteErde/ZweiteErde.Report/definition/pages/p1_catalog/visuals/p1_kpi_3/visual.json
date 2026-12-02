@@ -28,7 +28,7 @@
               },
               "queryRef": "Key figures.Share excluded",
               "nativeQueryRef": "Share excluded",
-              "displayName": "% Sicher ausgeschlossen"
+              "displayName": "Anteil sicher ausgeschlossen"
             }
           ]
         }

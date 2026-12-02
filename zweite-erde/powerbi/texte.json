@@ -502,6 +502,82 @@
     "footer": {
       "de": "Daten: NASA Exoplanet Archive. Alle Werte sind Modellschätzungen mit Unsicherheit.",
       "en": "Data: NASA Exoplanet Archive. Values are model estimates with uncertainty."
+    },
+    "col_insolation": {
+      "de": "Einstrahlung (Erde = 1)",
+      "en": "Insolation (Earth = 1)"
+    },
+    "col_radius": {
+      "de": "Radius in Erdradien",
+      "en": "Radius in Earth radii"
+    },
+    "col_mass": {
+      "de": "Masse in Erdmassen",
+      "en": "Mass in Earth masses"
+    },
+    "col_quality": {
+      "de": "Qualität (Erde = 100)",
+      "en": "Quality (Earth = 100)"
+    },
+    "col_score_min": {
+      "de": "Erwartungswert min",
+      "en": "Expected score min"
+    },
+    "col_score_max": {
+      "de": "Erwartungswert max",
+      "en": "Expected score max"
+    },
+    "col_gravity_low": {
+      "de": "Schwerkraft (g) min",
+      "en": "Gravity (g) min"
+    },
+    "col_gravity_high": {
+      "de": "Schwerkraft (g) max",
+      "en": "Gravity (g) max"
+    },
+    "col_chance_strict": {
+      "de": "Chance, streng",
+      "en": "Chance, strict"
+    },
+    "col_chance_generous": {
+      "de": "Chance, großzügig",
+      "en": "Chance, generous"
+    },
+    "col_verdict": {
+      "de": "Urteil",
+      "en": "Verdict"
+    },
+    "kpi_in_chart": {
+      "de": "Planeten im Bild",
+      "en": "Planets in the chart"
+    },
+    "kpi_share_excluded": {
+      "de": "Anteil sicher ausgeschlossen",
+      "en": "Share certainly excluded"
+    },
+    "kpi_cand_strict": {
+      "de": "Kandidaten, streng",
+      "en": "Candidates, strict"
+    },
+    "kpi_cand_generous": {
+      "de": "Kandidaten, großzügig",
+      "en": "Candidates, generous"
+    },
+    "kpi_avg_score": {
+      "de": "Ø Erwartungswert",
+      "en": "Ø Expected score"
+    },
+    "line_1g": {
+      "de": "1 g (Erde)",
+      "en": "1 g (Earth)"
+    },
+    "hint_less_light": {
+      "de": "← weniger Licht",
+      "en": "← less light"
+    },
+    "hint_more_light": {
+      "de": "mehr Licht →",
+      "en": "more light →"
     }
   }
 }

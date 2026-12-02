@@ -76,7 +76,7 @@
               },
               "queryRef": "Sum(Planets.Gravity)",
               "nativeQueryRef": "Sum of Gravity",
-              "displayName": "Surface gravity in g"
+              "displayName": "Gravity (g)"
             }
           ]
         },
@@ -698,7 +698,7 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'1 g'"
+                  "Value": "'1 g (Earth)'"
                 }
               }
             },

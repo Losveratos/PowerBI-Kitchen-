@@ -23,11 +23,11 @@
                       "Entity": "Planets"
                     }
                   },
-                  "Property": "Planet"
+                  "Property": "Planet DE"
                 }
               },
-              "queryRef": "Planets.Planet",
-              "nativeQueryRef": "Planet",
+              "queryRef": "Planets.Planet DE",
+              "nativeQueryRef": "Planet DE",
               "active": true
             }
           ]
@@ -52,7 +52,7 @@
               },
               "queryRef": "Sum(Planets.Chance)",
               "nativeQueryRef": "Sum of Chance",
-              "displayName": "Chance: Anteil der Ziehungen ohne Ausschluss"
+              "displayName": "Chance"
             }
           ]
         },

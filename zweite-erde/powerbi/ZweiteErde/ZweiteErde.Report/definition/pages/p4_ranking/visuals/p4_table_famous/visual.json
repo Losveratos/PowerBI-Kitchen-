@@ -23,11 +23,11 @@
                       "Entity": "Planets"
                     }
                   },
-                  "Property": "Planet"
+                  "Property": "Planet DE"
                 }
               },
-              "queryRef": "Planets.Planet",
-              "nativeQueryRef": "Planet",
+              "queryRef": "Planets.Planet DE",
+              "nativeQueryRef": "Planet DE",
               "displayName": "Planet"
             },
             {
@@ -321,7 +321,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "fe757172a15e31f36ec2",
+        "name": "f1f259aaa4bce93f6c30",
         "field": {
           "Column": {
             "Expression": {
@@ -329,7 +329,7 @@
                 "Entity": "Planets"
               }
             },
-            "Property": "Planet"
+            "Property": "Planet DE"
           }
         },
         "type": "Categorical",
@@ -354,7 +354,7 @@
                             "Source": "p"
                           }
                         },
-                        "Property": "Planet"
+                        "Property": "Planet DE"
                       }
                     }
                   ],

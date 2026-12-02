@@ -52,7 +52,7 @@
               },
               "queryRef": "Sum(Planets.Chance)",
               "nativeQueryRef": "Sum of Chance",
-              "displayName": "Chance: share of draws without exclusion"
+              "displayName": "Chance"
             }
           ]
         },
