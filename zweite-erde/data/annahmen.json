@@ -1,0 +1,288 @@
+{
+  "_hinweis": "Alle Stellschrauben des Modells. Literaturwerte verweisen per 'quelle' auf einen Eintrag in kriterien_quellen.json; alles mit Belegstufe M ist unsere eigene Festlegung und im README begründet.",
+  "lauf": {
+    "ziehungen": 4000,
+    "startwert": 20261115,
+    "schwelle_sicher": 0.95,
+    "schwelle_kandidat": 0.5,
+    "ziehungen_fein": 20000,
+    "fein_bis_p_ausschluss": 0.995,
+    "_hinweis": "Alle Planeten laufen mit 'ziehungen'. Wer danach nicht praktisch sicher ausgeschlossen ist (p_ausschluss unter 'fein_bis_p_ausschluss'), läuft noch einmal mit 'ziehungen_fein'; diese Werte ersetzen den ersten Lauf."
+  },
+  "ausschluss": {
+    "stern": {
+      "teff_min_k": 2300,
+      "teff_max_k": 7200,
+      "besondere_sterne": [
+        "pulsar",
+        "weisser_zwerg",
+        "riese_unterriese"
+      ],
+      "quelle": [
+        "hz_gueltigkeit_teff",
+        "stern_heiss",
+        "stern_entwickelt_kompakt"
+      ],
+      "belegstufe": "M",
+      "art": "methodisch",
+      "_hinweis": "Unter 2300 K beginnt der Bereich der Braunen Zwerge. Zwischen 2300 und 2600 K (etwa TRAPPIST-1 mit 2566 K) rechnen wir mit den Grenzen für 2600 K weiter, statt den Stern wegen weniger Kelvin auszuschließen."
+    },
+    "kein_fester_boden": {
+      "radius_max_re": 3.0,
+      "masse_max_me": 25.0,
+      "quelle": [
+        "gestein_otegi2020",
+        "gestein_empfehlung"
+      ],
+      "belegstufe": "B",
+      "art": "physikalisch",
+      "dichte_unter_g_cm3": 2.8,
+      "und_radius_ueber_re": 1.8,
+      "_hinweis": "Hart ist nur, was außerhalb der beobachteten Gesteinsplaneten liegt (Otegi et al. 2020). Die Grauzone darunter senkt die Chance, führt aber nie zu 'sicher ausgeschlossen'."
+    },
+    "zu_heiss": {
+      "grenze": "recent_venus",
+      "quelle": [
+        "hz_kopparapu2014",
+        "exzentrizitaet_mittlerer_fluss"
+      ],
+      "belegstufe": "B",
+      "art": "physikalisch"
+    },
+    "zu_kalt": {
+      "grenze": "early_mars",
+      "quelle": [
+        "hz_kopparapu2014",
+        "exzentrizitaet_mittlerer_fluss"
+      ],
+      "belegstufe": "B",
+      "art": "physikalisch"
+    },
+    "schwerkraft": {
+      "g_max": 4.0,
+      "quelle": [
+        "schwerkraft_poljak2019"
+      ],
+      "belegstufe": "C",
+      "art": "physikalisch"
+    },
+    "luftlos": {
+      "normierung_erdeinheiten": 10.5,
+      "sicherheitsfaktor": 10.0,
+      "quelle": [
+        "atmosphaere_shoreline_zc17"
+      ],
+      "belegstufe": "C",
+      "art": "physikalisch"
+    }
+  },
+  "gestein": {
+    "p_felsig_radius": {
+      "mitte_re": 1.6,
+      "breite_re": 0.15,
+      "quelle": [
+        "gestein_rogers2015",
+        "gestein_fulton2017",
+        "gestein_otegi2020",
+        "phl_hwc_stichproben"
+      ],
+      "belegstufe": "M"
+    },
+    "p_felsig_masse": {
+      "mitte_me": 5.0,
+      "breite_dex": 0.15,
+      "quelle": [
+        "gestein_rogers2015",
+        "gestein_otegi2020",
+        "phl_hwc_stichproben"
+      ],
+      "belegstufe": "M"
+    },
+    "otegi_felsig": {
+      "R_von_M": [
+        1.03,
+        0.29
+      ],
+      "M_von_R": [
+        0.9,
+        3.45
+      ],
+      "quelle": [
+        "gestein_otegi2020"
+      ]
+    },
+    "otegi_volatil": {
+      "R_von_M": [
+        0.7,
+        0.63
+      ],
+      "M_von_R": [
+        1.74,
+        1.58
+      ],
+      "gueltig_bis_me": 120,
+      "quelle": [
+        "gestein_otegi2020"
+      ]
+    },
+    "streuung_log10_radius": {
+      "felsig": 0.0403,
+      "volatil": 0.146,
+      "riese": 0.0737,
+      "quelle": [
+        "gestein_chen_kipping2017"
+      ]
+    },
+    "riese_radius_von_masse_log10": {
+      "achsenabschnitt": 1.24892,
+      "steigung": -0.044,
+      "quelle": [
+        "gestein_chen_kipping2017"
+      ]
+    },
+    "radius_plateau_ab_re": 11.0,
+    "masse_messung_ab_signal_rausch": 3.0,
+    "dichte_erde_g_cm3": 5.513,
+    "p_felsig_gemessen": {
+      "dichte_rampe_g_cm3": [
+        2.8,
+        3.3
+      ],
+      "radius_ueberschuss_mitte_sigma": 2.0,
+      "radius_ueberschuss_breite_sigma": 0.3,
+      "_hinweis": "Radius und Masse gemessen: felsig, wenn die Dichte über der Otegi-Grenze liegt und der Radius höchstens rund zwei Streubreiten über der Gesteinslinie R = 1,03·M^0,29. Der zweite Teil fängt schwere Wasser- und Gasplaneten wie K2-18 b ab, deren mittlere Dichte durch die Kompression hoch aussieht.",
+      "quelle": [
+        "gestein_otegi2020",
+        "gestein_chen_kipping2017"
+      ],
+      "belegstufe": "M"
+    },
+    "dichte_unplausibel_ab_g_cm3": 20.0,
+    "dichte_unplausibel_bis_masse_me": 100.0
+  },
+  "standardfehler": {
+    "_hinweis": "Nur wo das Archiv keinen Fehler nennt. Relative Standardabweichung, bei Exzentrizität und Temperatur absolut.",
+    "radius_rel": 0.1,
+    "masse_rel": 0.25,
+    "einstrahlung_rel": 0.2,
+    "einstrahlung_rel_mindestens": 0.1,
+    "teff_k": 100.0,
+    "exzentrizitaet_abs": 0.05,
+    "belegstufe": "M"
+  },
+  "teilnoten": {
+    "gewichte": {
+      "klima": 0.3,
+      "atmosphaere": 0.25,
+      "schwerkraft": 0.2,
+      "bahn": 0.15,
+      "stern": 0.1
+    },
+    "klima": {
+      "note_am_rand_der_optimistischen_zone": 0.25,
+      "quelle": [
+        "hz_kopparapu2014"
+      ]
+    },
+    "schwerkraft_stuetzstellen": {
+      "g": [
+        0.0,
+        0.4,
+        0.8,
+        1.2,
+        2.0,
+        4.0
+      ],
+      "note": [
+        0.05,
+        0.3,
+        1.0,
+        1.0,
+        0.5,
+        0.05
+      ],
+      "quelle": [
+        "schwerkraft_empfehlung",
+        "schwerkraft_untergrenze_richter2017",
+        "schwerkraft_hypergravitation_ames",
+        "schwerkraft_poljak2019"
+      ]
+    },
+    "atmosphaere": {
+      "log10_f0": 2.62,
+      "steigung_v": 5.9,
+      "steigung_l": 1.17,
+      "breite_dex": 0.247,
+      "untergrenze": 0.01,
+      "quelle": [
+        "atmosphaere_shoreline_berta_thompson2026"
+      ]
+    },
+    "bahn": {
+      "exzentrizitaet_stuetzstellen": {
+        "e": [
+          0.0,
+          0.2,
+          0.7,
+          1.0
+        ],
+        "note": [
+          1.0,
+          1.0,
+          0.3,
+          0.3
+        ]
+      },
+      "gezeitenbindung_sternmasse_unter": 0.42,
+      "gezeitenbindung_teff_unter_k": 3600,
+      "gezeitenbindung_faktor": 0.7,
+      "quelle": [
+        "exzentrizitaet_bolmont2016",
+        "gezeitenbindung_kasting_barnes",
+        "gezeitenbindung_bewohnbarkeit"
+      ]
+    },
+    "stern": {
+      "lebensdauer_stuetzstellen_gyr": {
+        "t": [
+          0.0,
+          1.0,
+          4.0
+        ],
+        "note": [
+          0.3,
+          0.3,
+          1.0
+        ]
+      },
+      "quelle": [
+        "stern_lebensdauer"
+      ]
+    },
+    "belegstufe": "M"
+  },
+  "robustheit": {
+    "gewichte_ziehungen": 200,
+    "dirichlet_schaerfe": 10,
+    "top_n": 10,
+    "_hinweis": "Andere Gewichte der fünf Teilnoten: Dirichlet-Verteilung um die Hauptgewichte. Schärfe 10 lässt das Gewicht der Atmosphärennote in neun von zehn Fällen zwischen rund 0,06 und 0,5 liegen. Gerechnet wird je Ziehung, mit derselben Formel wie der Erwartungswert."
+  },
+  "szenarien": {
+    "_hinweis": "Die Gesteinskurven sind unsere Festlegung. Statt einer einzigen Annahme rechnen wir drei: streng, Basis (Werte unter 'gestein') und großzügig, mit denselben Zufallszahlen. Die Spanne deckt, was Rogers 2015, Fulton 2017, Otegi 2020 und die Stichproben des PHL tragen.",
+    "streng": {
+      "radius_mitte_re": 1.5,
+      "masse_mitte_me": 3.0
+    },
+    "grosszuegig": {
+      "radius_mitte_re": 1.8,
+      "masse_mitte_me": 8.0
+    },
+    "quelle": [
+      "gestein_rogers2015",
+      "gestein_fulton2017",
+      "gestein_otegi2020",
+      "phl_hwc_stichproben"
+    ],
+    "belegstufe": "M"
+  }
+}

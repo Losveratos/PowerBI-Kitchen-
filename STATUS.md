@@ -47,6 +47,10 @@ die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.202
   Intelligenz und Einkommen in Deutschland in sieben Akten, mit Belegstufen A/B/C/M und offenem Modell.
   Seite und `md/schlau-gebildet-reich-story.md` sind **generiert** (`python3 -I schlau-gebildet-reich/scripts/build_story.py`);
   veröffentlichte Werte in `schlau-gebildet-reich/data/quellen.json`. Offen: Begleit-Post, englische Fassung.
+- **Story „Zweite Erde gesucht“** (`zweite-erde-story.html`, Eintrag in `beitraege.html`, Startseite und `llms.txt` seit 02.12.2026
+  vorbereitet): 6.470 Exoplaneten, sechs Ausschlussgrenzen, Planeten-Sieb als Kapitel, Shortlist als Karten; Standalone-Sieb
+  `zweite-erde-analyse.html`. Seite und Quellen liegen in `zweite-erde/` (siehe dortige `README.md`), `md/zweite-erde-story.md`
+  ist von Hand geschrieben. Nach jedem Neubau der Seite: `node scripts/build_seo.js` (Canonical, JSON-LD, Sitemap).
 - **Talk-Repo „one-model-three-stacks“**: Staging auf dem Arbeitsbranch, wartet auf das GitHub-Repo.
 - **Wohlstandsatlas** (`wohlstandsatlas.html`, Spielwiese): `wohlstandsatlas.html`, `wohlstandsatlas/atlas-data.js`
   (~5 MB) und `wohlstandsatlas/wohlstandsatlas-einheiten.csv` sind **generiert**, nicht von Hand ändern; die

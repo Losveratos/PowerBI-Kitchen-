@@ -1,0 +1,113 @@
+spalte,gruppe,bedeutung,einheit,art,hinweis
+planet,Identität,Name des Planeten im NASA Exoplanet Archive,,Katalog,"Schlüssel, eindeutig"
+stern,Identität,Name des Wirtssterns,,Katalog,
+planeten_im_system,Identität,Zahl der bekannten Planeten im System,Anzahl,Katalog,
+sterne_im_system,Identität,Zahl der Sterne im System,Anzahl,Katalog,
+entdeckung_methode,Identität,Entdeckungsverfahren laut Archiv (englische Bezeichnung),,Katalog,
+entdeckung_jahr,Identität,Jahr der Entdeckung,Jahr,Katalog,
+umstritten,Identität,Das Archiv führt die Existenz des Planeten als umstritten,wahr/falsch,Kennzeichen,Archivfeld pl_controv_flag
+entfernung_lj,Entfernung,Entfernung des Systems von der Sonne,Lichtjahre,abgeleitet,"Parsec des Archivs × 3,26156"
+entfernung_lj_min,Entfernung,Untere Grenze der Entfernung (Wert minus Messfehler),Lichtjahre,abgeleitet,"leer, wenn das Archiv keinen Fehler nennt"
+entfernung_lj_max,Entfernung,Obere Grenze der Entfernung (Wert plus Messfehler),Lichtjahre,abgeleitet,
+entfernung_herkunft,Entfernung,gemessen · aus_parallaxe (1000 / Parallaxe) · fehlt,,Kennzeichen,
+entfernung_klasse,Entfernung,"Entfernung in fünf Klassen, sonst „unbekannt“",,abgeleitet,
+rektaszension_grad,Entfernung,"Position am Himmel, Rektaszension",Grad,Katalog,
+deklination_grad,Entfernung,"Position am Himmel, Deklination",Grad,Katalog,
+stern_temperatur_k,Stern,Effektivtemperatur des Sterns,Kelvin,Katalog,
+sternklasse,Stern,"Grobe Klasse aus der Temperatur: M unter 3900 K, K bis 5300, G bis 6000, F bis 7300, A/B darüber",,abgeleitet,
+stern_masse_sonne,Stern,Masse des Sterns,Sonne = 1,Katalog,
+stern_leuchtkraft_sonne,Stern,Leuchtkraft des Sterns,Sonne = 1,abgeleitet,"Archivwert, sonst aus Radius und Temperatur"
+stern_besonders,Stern,pulsar · weisser_zwerg · riese_unterriese · leer,,abgeleitet,führt zum methodischen Ausschluss
+stern_lebensdauer_mrd_jahre,Stern,Lebensdauer auf der Hauptreihe aus der Sternmasse,Mrd. Jahre,abgeleitet,Loeb et al. 2016
+gezeitenbindung_wahrscheinlich,Stern,"Stern unter 0,42 Sonnenmassen: Planet zeigt ihm wahrscheinlich immer dieselbe Seite",wahr/falsch,abgeleitet,
+radius_katalog_re,Katalog,Radius laut Archiv,Erdradien,Katalog,siehe radius_herkunft
+radius_fehler_plus,Katalog,Messfehler des Radius nach oben,Erdradien,Katalog,
+radius_fehler_minus,Katalog,Messfehler des Radius nach unten (positiv geschrieben),Erdradien,Katalog,
+radius_herkunft,Katalog,gemessen · archiv_geschaetzt (aus der Masse berechnet) · fehlt,,Kennzeichen,archiv_geschaetzt ist keine Messung; das Modell zieht solche Werte neu
+masse_katalog_me,Katalog,Masse laut Archiv,Erdmassen,Katalog,siehe masse_herkunft
+masse_fehler_plus,Katalog,Messfehler der Masse nach oben,Erdmassen,Katalog,
+masse_fehler_minus,Katalog,Messfehler der Masse nach unten (positiv geschrieben),Erdmassen,Katalog,
+masse_herkunft,Katalog,gemessen · mindestmasse (wahre Masse ist größer) · archiv_geschaetzt (aus dem Radius) · fehlt,,Kennzeichen,
+masse_ist_grenzwert,Katalog,"Der Archivwert ist eine Ober- oder Untergrenze, kein Messwert",wahr/falsch,Kennzeichen,
+einstrahlung_katalog,Katalog,Einstrahlung laut Archiv,Erde = 1,Katalog,
+einstrahlung_fehler_plus,Katalog,Fehler der Einstrahlung nach oben,Erde = 1,Katalog,
+einstrahlung_fehler_minus,Katalog,Fehler der Einstrahlung nach unten (positiv geschrieben),Erde = 1,Katalog,
+einstrahlung_aus_leuchtkraft,Katalog,Einstrahlung aus Leuchtkraft und Bahnhalbachse nachgerechnet,Erde = 1,abgeleitet,Gegenprobe zum Archivwert
+einstrahlung_herkunft,Katalog,katalog · aus_leuchtkraft · fehlt: welcher Wert ins Modell geht,,Kennzeichen,
+einstrahlung_widerspruch,Katalog,Archivwert und Nachrechnung weichen um mehr als den doppelten Fehler ab,wahr/falsch,Kennzeichen,Fehler mindestens 10 % des Werts; die Sammeltabelle mischt Veröffentlichungen
+exzentrizitaet,Katalog,Bahnexzentrizität laut Archiv,0 bis 1,Katalog,
+exzentrizitaet_herkunft,Katalog,gemessen · obergrenze · untergrenze · null_ohne_fehler · fehlt,,Kennzeichen,null_ohne_fehler ist oft eine Annahme der Veröffentlichung; „fehlt“ rechnet das Modell als Kreisbahn
+umlaufzeit_tage,Katalog,Umlaufzeit,Tage,Katalog,
+halbachse_au,Katalog,Große Halbachse der Bahn,Astronomische Einheiten,abgeleitet,"Archivwert, sonst aus Keplers Gesetz"
+datenlage,Modellwerte,radius_und_masse_gemessen · nur_radius_gemessen · nur_masse_bekannt · weder_radius_noch_masse,,Kennzeichen,als gemessen gilt eine Masse nur ab dem Dreifachen ihres Fehlers
+schwerkraft_gemessen,Modellwerte,Schwerkraft folgt aus gemessener Masse und gemessenem Radius,wahr/falsch,Kennzeichen,sonst stammt eine der beiden Größen aus der Masse-Radius-Beziehung
+radius_re_median,Modellwerte,Radius: Median der Ziehungen,Erdradien,Modell,
+radius_re_p05,Modellwerte,Radius: 5. Perzentil der Ziehungen,Erdradien,Modell,untere Grenze der 90-%-Spanne
+radius_re_p95,Modellwerte,Radius: 95. Perzentil der Ziehungen,Erdradien,Modell,obere Grenze der 90-%-Spanne
+masse_me_median,Modellwerte,Masse: Median der Ziehungen,Erdmassen,Modell,
+masse_me_p05,Modellwerte,Masse: 5. Perzentil der Ziehungen,Erdmassen,Modell,untere Grenze der 90-%-Spanne
+masse_me_p95,Modellwerte,Masse: 95. Perzentil der Ziehungen,Erdmassen,Modell,obere Grenze der 90-%-Spanne
+schwerkraft_g_median,Modellwerte,Schwerkraft an der Oberfläche: Median der Ziehungen,Erde = 1,Modell,
+schwerkraft_g_p05,Modellwerte,Schwerkraft an der Oberfläche: 5. Perzentil der Ziehungen,Erde = 1,Modell,untere Grenze der 90-%-Spanne
+schwerkraft_g_p95,Modellwerte,Schwerkraft an der Oberfläche: 95. Perzentil der Ziehungen,Erde = 1,Modell,obere Grenze der 90-%-Spanne
+einstrahlung_mittel_median,Modellwerte,Über die Bahn gemittelte Einstrahlung: Median der Ziehungen,Erde = 1,Modell,
+einstrahlung_mittel_p05,Modellwerte,Über die Bahn gemittelte Einstrahlung: 5. Perzentil der Ziehungen,Erde = 1,Modell,untere Grenze der 90-%-Spanne
+einstrahlung_mittel_p95,Modellwerte,Über die Bahn gemittelte Einstrahlung: 95. Perzentil der Ziehungen,Erde = 1,Modell,obere Grenze der 90-%-Spanne
+dichte_g_cm3_median,Modellwerte,Mittlere Dichte: Median der Ziehungen,g/cm³,Modell,
+dichte_unplausibel,Modellwerte,Dichte über 20 g/cm³ bei unter 100 Erdmassen: Katalogwerte passen nicht zusammen,wahr/falsch,Kennzeichen,
+hz_innen_optimistisch,Modellwerte,"Habitable Zone dieses Sterns, innere Grenze „Recent Venus“",Erde = 1,Modell,Kopparapu et al. 2014
+hz_innen_konservativ,Modellwerte,"Habitable Zone dieses Sterns, innere Grenze „Runaway Greenhouse“",Erde = 1,Modell,Kopparapu et al. 2014
+hz_aussen_konservativ,Modellwerte,"Habitable Zone dieses Sterns, äußere Grenze „Maximum Greenhouse“",Erde = 1,Modell,Kopparapu et al. 2014
+hz_aussen_optimistisch,Modellwerte,"Habitable Zone dieses Sterns, äußere Grenze „Early Mars“",Erde = 1,Modell,Kopparapu et al. 2014
+klasse,Ausschluss,sicher_ausgeschlossen · eher_nicht · kandidat · nicht_bewertbar,,Festlegung,"sicher: p_ausschluss ab 0,95 · kandidat: chance ab 0,5 · nicht_bewertbar: Kernangaben fehlen"
+p_ausschluss,Ausschluss,"Anteil der Ziehungen, in denen mindestens eine harte Grenze verletzt ist",0 bis 1,Modell,bezieht sich auf Messfehler; die Grenzen selbst gelten als exakt
+p_zu_heiss,Ausschluss,Anteil der Ziehungen über der inneren Grenze „Recent Venus“,0 bis 1,Modell,
+p_zu_kalt,Ausschluss,Anteil der Ziehungen unter der äußeren Grenze „Early Mars“,0 bis 1,Modell,
+p_kein_fester_boden,Ausschluss,"Anteil der Ziehungen über 3 Erdradien, über 25 Erdmassen oder mit zu geringer gemessener Dichte",0 bis 1,Modell,
+p_schwerkraft_ueber_4g,Ausschluss,Anteil der Ziehungen mit mehr als 4 g,0 bis 1,Modell,"Grenze: Poljak et al. 2019, Belegstufe C"
+p_luftlos,Ausschluss,Anteil der Ziehungen weit auf der luftlosen Seite der „Cosmic Shoreline“,0 bis 1,Modell,
+p_stern_ungeeignet,Ausschluss,Anteil der Ziehungen mit Stern außerhalb des Modells,0 bis 1,Modell,methodischer Ausschluss
+sichere_gruende,Ausschluss,"Kriterien mit Anteil ab 0,95, durch Semikolon getrennt",,Modell,
+groesstes_risiko,Ausschluss,"Kriterium mit dem höchsten Anteil, auch „wahrscheinlich_kein_gestein“; leer unter 5 %",,Modell,
+nur_methodisch_ausgeschlossen,Ausschluss,Sicher ausgeschlossen allein wegen des Sterns,wahr/falsch,Kennzeichen,
+ziehungen,Ausschluss,Zahl der Ziehungen für diesen Planeten,Anzahl,Modell,"4.000, für Planeten im Rennen 20.000"
+grenzfall_ausschluss,Ausschluss,"p_ausschluss liegt innerhalb des doppelten Zufallsfehlers um 0,95",wahr/falsch,Kennzeichen,
+ziehungen_ohne_ausschluss,Bewertung,Ziehungen ohne Ausschluss und mit Gestein: Grundlage der Qualität,Anzahl,Modell,
+p_felsig,Bewertung,"Anteil der Ziehungen, in denen der Planet als Gestein gilt (Basisannahme)",0 bis 1,Modell,bei nur einer gemessenen Größe ist das im Kern unsere Gesteinskurve
+chance,Bewertung,Anteil der Ziehungen ohne harte Grenze und mit Gestein,0 bis 1,Modell,keine Wahrscheinlichkeit für Bewohnbarkeit
+chance_standardfehler,Bewertung,Zufallsfehler der Chance aus der Zahl der Ziehungen,0 bis 1,Modell,
+qualitaet_median,Bewertung,"Note der bestandenen Ziehungen, Median",0 bis 100,Modell,Erde = 100
+qualitaet_mittel,Bewertung,"Note der bestandenen Ziehungen, Mittelwert",0 bis 100,Modell,chance × qualitaet_mittel = erwartungswert
+qualitaet_p05,Bewertung,"Note der bestandenen Ziehungen, 5. Perzentil",0 bis 100,Modell,
+qualitaet_p95,Bewertung,"Note der bestandenen Ziehungen, 95. Perzentil",0 bis 100,Modell,
+qualitaet_belastbar,Bewertung,Mindestens 200 bestandene Ziehungen,wahr/falsch,Kennzeichen,darunter beschreibt die Qualität einen seltenen Fall des Planeten
+erwartungswert,Bewertung,Mittel über alle Ziehungen; ausgeschlossene zählen 0,0 bis 100,Modell,
+note_klima,Bewertung,Teilnote Lage in der habitablen Zone: Median der bestandenen Ziehungen,0 bis 1,Modell,
+note_atmosphaere,Bewertung,"Teilnote Wahrscheinlichkeit, eine Atmosphäre zu halten (Preprint, Belegstufe C): Median der bestandenen Ziehungen",0 bis 1,Modell,
+note_schwerkraft,Bewertung,"Teilnote Nähe zu 0,8 bis 1,2 g: Median der bestandenen Ziehungen",0 bis 1,Modell,
+note_bahn,Bewertung,Teilnote Exzentrizität und Gezeitenbindung: Median der bestandenen Ziehungen,0 bis 1,Modell,
+note_stern,Bewertung,Teilnote Lebensdauer des Sterns: Median der bestandenen Ziehungen,0 bis 1,Modell,
+p_felsig_streng,Szenarien,"Anteil Gestein, strenge Gesteinsannahme (Mitte 1,5 Erdradien, 3 Erdmassen)",0 bis 1,Modell,
+chance_streng,Szenarien,"Chance, strenge Gesteinsannahme (Mitte 1,5 Erdradien, 3 Erdmassen)",0 bis 1,Modell,gleiche Zufallszahlen wie die Basis
+erwartungswert_streng,Szenarien,"Erwartungswert, strenge Gesteinsannahme (Mitte 1,5 Erdradien, 3 Erdmassen)",0 bis 100,Modell,
+p_felsig_grosszuegig,Szenarien,"Anteil Gestein, großzügige Gesteinsannahme (Mitte 1,8 Erdradien, 8 Erdmassen)",0 bis 1,Modell,
+chance_grosszuegig,Szenarien,"Chance, großzügige Gesteinsannahme (Mitte 1,8 Erdradien, 8 Erdmassen)",0 bis 1,Modell,gleiche Zufallszahlen wie die Basis
+erwartungswert_grosszuegig,Szenarien,"Erwartungswert, großzügige Gesteinsannahme (Mitte 1,8 Erdradien, 8 Erdmassen)",0 bis 100,Modell,
+erwartungswert_ohne_atmosphaere,Szenarien,"Erwartungswert ohne Atmosphärennote, Basisannahme",0 bis 100,Modell,"übrige Gewichte auf 1 hochgerechnet, je Ziehung"
+erwartungswert_ohne_atmosphaere_streng,Szenarien,"Erwartungswert ohne Atmosphärennote, strenge Gesteinsannahme (Mitte 1,5 Erdradien, 3 Erdmassen)",0 bis 100,Modell,
+erwartungswert_ohne_atmosphaere_grosszuegig,Szenarien,"Erwartungswert ohne Atmosphärennote, großzügige Gesteinsannahme (Mitte 1,8 Erdradien, 8 Erdmassen)",0 bis 100,Modell,
+erwartungswert_min,Szenarien,Kleinster Erwartungswert über die sechs Szenarien,0 bis 100,Modell,
+erwartungswert_max,Szenarien,Größter Erwartungswert über die sechs Szenarien,0 bis 100,Modell,
+kandidat_in_szenarien,Szenarien,"In wie vielen der drei Gesteinsannahmen die Chance mindestens 0,5 ist",0 bis 3,Modell,3 = Kandidat unabhängig von der Gesteinsannahme
+rang,Rang,"Platz nach Erwartungswert (Basis) unter den bewertbaren, nicht sicher ausgeschlossenen Planeten",Platz,Modell,
+rang_ohne_atmosphaere,Rang,Platz nach Erwartungswert ohne Atmosphärennote,Platz,Modell,
+rang_bester,Rang,Bester Platz über die sechs Szenarien,Platz,Modell,
+rang_schlechtester,Rang,Schlechtester Platz über die sechs Szenarien,Platz,Modell,
+anteil_top10_andere_gewichte,Rang,"Anteil von 200 anderen Gewichtungen der Teilnoten, in denen der Planet unter den ersten zehn bleibt",0 bis 1,Modell,"Dirichlet-Verteilung um die Hauptgewichte, Schärfe 10"
+rang_p05_andere_gewichte,Rang,"Platz bei anderen Gewichtungen, 5. Perzentil",Platz,Modell,
+rang_p95_andere_gewichte,Rang,"Platz bei anderen Gewichtungen, 95. Perzentil",Platz,Modell,
+esi_phl,Rang,"Earth Similarity Index des PHL aus Einstrahlung und Radius, nur zum Vergleich",0 bis 1,abgeleitet,aus Katalogwerten; geht nicht in die Bewertung ein
+grenzfall_kandidat,Shortlist,"Chance liegt innerhalb des doppelten Zufallsfehlers um 0,5",wahr/falsch,Kennzeichen,
+datenhinweise,Shortlist,"Alle Warnungen zu diesem Planeten, durch Semikolon getrennt",,Kennzeichen,umstritten · einstrahlung_widerspruch · exzentrizitaet_unbekannt · nur_mindestmasse · standardfehler_genutzt · dichte_unplausibel · grenzfall_kandidat · qualitaet_nicht_belastbar
+shortlist_stufe,Shortlist,A_kern · B_erweitert · C_beobachten · leer,,Festlegung,"Vorschlag. A: Kandidat in allen drei Gesteinsannahmen, nicht umstritten, Einstrahlung ohne Widerspruch, Entfernung bekannt, kein Grenzfall. B: Kandidat in der Basis, aber nicht A. C: Kandidat nur in der großzügigen Annahme."
+shortlist_begruendung,Shortlist,Warum der Planet in dieser Stufe steht,,Festlegung,

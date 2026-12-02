@@ -1,0 +1,51 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "p1",
+      "displayName": "Catalog",
+      "children": [
+        "p1s1",
+        "p1s2",
+        "p1s3"
+      ]
+    },
+    {
+      "name": "p2",
+      "displayName": "Sieve",
+      "children": [
+        "p2s1",
+        "p2s2",
+        "p2s3",
+        "p2s4"
+      ]
+    },
+    {
+      "name": "p3",
+      "displayName": "Gravity",
+      "children": [
+        "p3s1",
+        "p3s2",
+        "p3s3"
+      ]
+    },
+    {
+      "name": "p4",
+      "displayName": "Ranking",
+      "children": [
+        "p4s1",
+        "p4s2",
+        "p4s3",
+        "p4s4"
+      ]
+    },
+    {
+      "name": "p5",
+      "displayName": "Shortlist",
+      "children": [
+        "p5s1",
+        "p5s2"
+      ]
+    }
+  ]
+}
