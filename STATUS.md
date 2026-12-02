@@ -51,6 +51,10 @@ die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.202
   vorbereitet): 6.470 Exoplaneten, sechs Ausschlussgrenzen, Planeten-Sieb als Kapitel, Shortlist als Karten; Standalone-Sieb
   `zweite-erde-analyse.html`. Seite und Quellen liegen in `zweite-erde/` (siehe dortige `README.md`), `md/zweite-erde-story.md`
   ist von Hand geschrieben. Nach jedem Neubau der Seite: `node scripts/build_seo.js` (Canonical, JSON-LD, Sitemap).
+  **Englische Fassung** (`zweite-erde-story_en.html`, `zweite-erde-analyse_en.html`, Texte in `zweite-erde/i18n/`, Ablauf in der
+  `README.md` dort): in `beitraege.html` als `enUrl`, auf `index_en.html` als eigener Block „Data story“ ganz oben, Vorschaubild
+  `assets/start/shots/story-zweite-erde-en.webp`, `md/zweite-erde-story_en.md` (von Hand, auch in `llms.txt` und `llms-full.txt`).
+  Zweitprüfung des Englischen am 02.12.2026.
 - **Talk-Repo „one-model-three-stacks“**: Staging auf dem Arbeitsbranch, wartet auf das GitHub-Repo.
 - **Wohlstandsatlas** (`wohlstandsatlas.html`, Spielwiese): `wohlstandsatlas.html`, `wohlstandsatlas/atlas-data.js`
   (~5 MB) und `wohlstandsatlas/wohlstandsatlas-einheiten.csv` sind **generiert**, nicht von Hand ändern; die

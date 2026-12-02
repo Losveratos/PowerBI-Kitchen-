@@ -19,7 +19,10 @@ python3 -I zweite-erde/scripts/prepare.py      # planeten.csv und datenprofil.js
 python3 -I zweite-erde/scripts/model.py        # bewertung.csv und ergebnis.json schreiben (rund 2 Minuten, fester Startwert)
 python3 -I zweite-erde/scripts/build_dataset.py # data/analyse/: Analyse-Dataset, Shortlist-Grundlage, Szenarien, Datenwörterbuch
 python3 -I zweite-erde/scripts/build_analyse.py # Planeten-Sieb: analyse_data.json, ../assets/zweite-erde/sieb-daten.js, ../zweite-erde-analyse.html
+                                               # dazu englisch: ../zweite-erde-analyse_en.html, sieb.en.js, sieb-labels.en.js
 python3 -I zweite-erde/scripts/build_story.py  # story_data.json und ../zweite-erde-story.html schreiben (braucht sieb-daten.js)
+                                               # dazu englisch: ../zweite-erde-story_en.html
+node scripts/build_seo.js                      # danach: Canonical, JSON-LD und Sitemap wieder ergänzen (im Repo-Root)
 ```
 
 `fetch_nasa.py` fragt zuerst das Spaltenverzeichnis (`TAP_SCHEMA.columns`) ab und nimmt nur Spalten, die es dort gibt.
@@ -45,6 +48,8 @@ zweite-erde/
 ├── scripts/build_analyse.py               ← Planeten-Sieb: Einteilungen, Weg, sieb-daten.js, Analyse-Seite
 ├── analyse_template.html                  ← Analyse-Seite (Code und Gestaltung des Siebs: ../assets/zweite-erde/sieb.js, sieb.css)
 ├── data/story_data.json                   ← alles, was die Seite zeichnet (generiert)
+├── scripts/i18n.py                        ← Übersetzung: Textstücke finden, ersetzen, prüfen (siehe „Englische Fassung“)
+├── i18n/*.en.txt                          ← englische Texte je Quelle, mit dem deutschen Text daneben
 ├── data/kriterien_quellen.json            ← Grenzwerte und Formeln aus der Literatur, je Eintrag Quelle und Belegstufe
 ├── data/annahmen.json                     ← alle Stellschrauben des Modells (Gewichte, Kurven, Schwellen)
 ├── data/referenz_sonnensystem.csv         ← 16 Körper des Sonnensystems als Probe (NASA-Faktenblätter)
@@ -205,9 +210,9 @@ Story und als eigene Seite [`/zweite-erde-analyse.html`](../zweite-erde-analyse.
   Keine fremden Server.
 - Zum Weitergeben: `export_standalone.py` bettet Schrift, Code und Daten des Siebs in beide Seiten ein,
   `export_artifact.py` schreibt die Analyse-Seite als Artifact (Planeten als `planeten.json`, Liste kopieren statt
-  speichern).
+  speichern). Beide mit `--sprache en` für die englischen Seiten (`export_standalone.py` auch `--sprache beide`).
 
-Gewicht (Stand 02.12.2026, roh / gzip): Story 736 / 185 KB beim Aufruf, dazu beim Kapitel „Selbst sieben“
+Gewicht (Stand 02.12.2026, roh / gzip; die englischen Seiten gleich, siehe „Englische Fassung“): Story 736 / 185 KB beim Aufruf, dazu beim Kapitel „Selbst sieben“
 `sieb-daten.js` 91 / 15 KB, `sieb.js` 25 / 9 KB, `sieb.css` 10 / 3 KB (sofort). Analyse-Seite 267 / 83 KB plus dieselben
 drei Dateien. Vorher: Story 717 / 177 KB ohne Sieb, Analyse-Seite 469 / 113 KB.
 
@@ -252,10 +257,81 @@ Rand zu den Kapiteln (auf dem Handy nur der Balken).
 (Exoplanetenforschung, Statistik, Faktencheck, Didaktik, Dataviz und Barrierefreiheit) zusammen, mit Entscheidungen und
 Einbauplan. Welle 0 (Sach- und Rechenfehler im Text) ist umgesetzt, die Wellen 1 bis 3 sind offen.
 
-**Noch nicht erledigt (Veröffentlichung):** Eintrag in `beitraege.html` mit Vorschaubild, Startseiten-Feed
-(`scripts/build_start_feed.js`), Markdown-Fassung unter `md/`, `llms.txt`, Sitemap und JSON-LD
-(`node scripts/build_seo.js`). In `scripts/add_site_chrome.py` und `scripts/build_seo.js` ist die Seite schon
-eingetragen.
+**Veröffentlichung:** Eintrag in `beitraege.html` (englische Seite als `enUrl`), Startseiten-Feed (`scripts/build_start_feed.js`),
+englischer Start-Block in `index_en.html`, Markdown-Fassungen unter `md/` (`zweite-erde-story.md`, `zweite-erde-story_en.md`) und
+`llms.txt` sind eingetragen. Sitemap und JSON-LD schreibt `node scripts/build_seo.js` (auch für die `_en`-Seiten). In
+`scripts/add_site_chrome.py` sind alle vier Seiten eingetragen, in `assets/js/site-chrome.js` als Sprachpaar.
+
+## Englische Fassung
+
+`zweite-erde-story_en.html` und `zweite-erde-analyse_en.html` sind dieselben Seiten auf Englisch. Es gibt **eine
+Struktur in zwei Sprachen**: Markup, Diagramme und Logik stehen nur in den deutschen Quellen (`story_template.html`,
+`analyse_template.html`, `../assets/zweite-erde/sieb.js`, die Beschriftungen in `build_analyse.py`). Die Build-Skripte
+schreiben bei jedem Lauf beide Sprachen; die englische Seite entsteht aus derselben Vorlage, indem jedes Textstück durch
+seine Übersetzung ersetzt wird. Von Hand gepflegt werden nur die Texte unter `i18n/`:
+
+| Datei | Quelle | Ergebnis |
+|---|---|---|
+| `i18n/story.en.txt` | `story_template.html` (Text, Attribute, Strings im Skript) | `../zweite-erde-story_en.html` |
+| `i18n/story-daten.en.txt` | Körper des Sonnensystems, Entfernungsklassen, Quellenliste (`data/kriterien_quellen.json`) | Daten und Appendix der englischen Story |
+| `i18n/analyse.en.txt` | `analyse_template.html` | `../zweite-erde-analyse_en.html` |
+| `i18n/sieb.en.txt` | `../assets/zweite-erde/sieb.js` | `../assets/zweite-erde/sieb.en.js` (generiert) |
+| `i18n/sieb-daten.en.txt` | Merkmale, Kategorien, Hilfetexte und Weg in `sieb-daten.js` | `../assets/zweite-erde/sieb-labels.en.js` (generiert) |
+
+Ein Eintrag sieht so aus (Kennung, deutscher Text genau wie in der Quelle, englischer Text):
+
+```
+=== story.svg1.5
+--- de
+Zwei Angaben genügen für ein erstes Bild
+--- en
+Two values are enough for a first picture
+```
+
+- **Gesucht wird nach dem deutschen Text.** Ein Textstück ist in HTML ein zusammenhängender Text zwischen Block-Tags
+  (mit `<b>`, `<span>`, `<a>`, `<br>` und `{{platzhaltern}}`) oder ein Attribut (`aria-label`, `title`, `placeholder`,
+  `content` der Beschreibung), im Skript ein String oder ein Textlauf in einem Template-Literal; `${…}` bleiben stehen
+  und dürfen im Englischen umgestellt, aber nicht weggelassen werden.
+- **Der Lauf bricht ab**, wenn ein deutsches Textstück keinen Eintrag hat (neu oder geändert), ein Eintrag zu keinem
+  Textstück mehr passt, ein englischer Text leer ist, andere `{{platzhalter}}` oder `${…}` hat, oder wenn in der
+  englischen Seite noch Deutsch steht (Umlaute, häufige Wörter, Dezimalkomma). Bei einem geänderten Text nennt die
+  Meldung den alten Eintrag mit seiner Kennung.
+- **Daten werden nicht doppelt ausgeliefert.** Die englischen Seiten laden dasselbe `sieb-daten.js` und `sieb.css`;
+  `sieb-labels.en.js` (4 KB) ersetzt nach dem Laden nur Namen, Kategorien, Hilfetexte und die Texte des Wegs. Statt
+  `sieb.js` laden sie `sieb.en.js`, eine aus `sieb.js` erzeugte Datei (nie von Hand ändern). Die Story trägt ihre
+  Daten wie bisher eingebettet; in der englischen sind nur `zahlen` (englisch geschrieben), die Namen der Körper des
+  Sonnensystems und die Entfernungsklassen übersetzt.
+- **Zahlen:** `build_story.py` rechnet die `zahlen` einmal und schreibt sie zweimal, deutsch (`6.470`, `4,2`) und
+  englisch (`6,470`, `4.2`, Datum „1 December 2026“); Sätze, deren Wortlaut vom Ergebnis abhängt (`satz_fels_4g` …),
+  gibt es in beiden Sprachen. `story_data.json` (und damit der Power-BI-Bericht) bekommt weiter nur die deutschen
+  Zahlen, kein Schlüssel ist weggefallen. Zahlen, die das Skript im Browser formatiert, laufen englisch über
+  `toLocaleString("en-US")`; solche Code-Stellen (Zahlenformat, CSV-Trennzeichen Komma statt Semikolon, Dateinamen,
+  Verweise auf die englischen Seiten) stehen in den `.en.txt` als `[code]`-Einträge.
+- **Begriffe** wie im englischen Power-BI-Bericht (`powerbi/texte.json`, `powerbi/model_build.py`): certainly
+  excluded, not assessable, unlikely, candidate; too hot, no solid ground, too cold, unsuitable star, gravity above
+  4 g, airless, several limits combined; chance, quality, expected score, atmosphere score, sub-score; strict, base
+  and generous rocky assumption; tier A · Core, B · Extended, C · Watch; Earth radii, Earth masses, light-years (ly).
+  Amerikanische Schreibung (color, catalog, gray).
+- **Sprachwechsel:** oben auf allen vier Seiten (EN ↔ DE), `hreflang` de/en/x-default (= deutsch) im Kopf, Canonical
+  je Sprache. Interne Verweise der englischen Seiten zeigen auf die englischen Gegenstücke.
+
+**Einen deutschen Text ändern und die Übersetzung nachziehen:**
+
+1. Deutschen Text in der Vorlage ändern (oder in `sieb.js`, `build_analyse.py`, `kriterien_quellen.json`).
+2. `python3 -I zweite-erde/scripts/i18n.py pruefen` zeigt jedes geänderte Textstück mit dem alten Eintrag daneben
+   (für Vorlagen und `sieb.js`; Beschriftungen aus den Daten meldet der Build).
+3. Im Eintrag unter `--- de` den neuen deutschen Text einsetzen und `--- en` anpassen. Ganz neue Textstücke hängt
+   `python3 -I zweite-erde/scripts/i18n.py nachtragen` mit leerem `--- en` an.
+4. Build wie oben (`build_analyse.py`, `build_story.py`, `node scripts/build_seo.js`). Er bricht ab, bis alles stimmt.
+5. Englische Seite in Desktop- und Handybreite durchsehen: englische Texte sind oft länger.
+
+Heißt dasselbe deutsche Wort an zwei Stellen im Englischen verschieden (etwa „Stern“ als Kriterium klein, als Teilnote
+groß), bekommt ein zweiter Eintrag `--- kontext` mit einem regulären Ausdruck auf den Ort (Einzelheiten im Kopf von
+`scripts/i18n.py`). Texte, die gleich bleiben (Planetennamen), stehen unter `=== gleich`.
+
+Gewicht (roh / gzip, ohne Schrift): englische Story 718 / 180 KB beim Aufruf (deutsch 719 / 181 KB), beim Kapitel
+„Sieve it yourself“ `sieb-daten.js` 89 / 15 KB, `sieb-labels.en.js` 4 / 2 KB, `sieb.en.js` 24 / 9 KB, `sieb.css`
+9 / 3 KB. Englische Analyse-Seite 262 / 81 KB plus dieselben Dateien.
 
 ## Der Power-BI-Bericht
 

@@ -1,0 +1,243 @@
+# Englische Beschriftungen aus den Daten der Story (build_story.py): Körper des Sonnensystems, Entfernungsklassen der
+# Shortlist und die Quellenliste (Thema und Quelle aus data/kriterien_quellen.json). Gesucht wird nach dem deutschen Text;
+# build_story.py bricht ab, wenn ein deutscher Text fehlt oder ein Eintrag nicht mehr gebraucht wird.
+
+=== daten.koerper.mercury
+--- de
+Merkur
+--- en
+Mercury
+
+=== daten.koerper.earth
+--- de
+Erde
+--- en
+Earth
+
+=== daten.koerper.moon
+--- de
+Mond
+--- en
+Moon
+
+=== daten.koerper.ganymede
+--- de
+Ganymed
+--- en
+Ganymede
+
+=== daten.koerper.callisto
+--- de
+Kallisto
+--- en
+Callisto
+
+=== daten.koerper.neptune
+--- de
+Neptun
+--- en
+Neptune
+
+=== daten.quelle.thema.1
+--- de
+Atmosphäre halten (Cosmic Shoreline)
+--- en
+Holding an atmosphere (Cosmic Shoreline)
+
+=== daten.quelle.thema.2
+--- de
+Bahnexzentrizität
+--- en
+Orbital eccentricity
+
+=== daten.quelle.thema.3
+--- de
+Erdähnlichkeit (ESI)
+--- en
+Earth similarity (ESI)
+
+=== daten.quelle.thema.4
+--- de
+Gestein oder Gas
+--- en
+Rock or gas
+
+=== daten.quelle.thema.5
+--- de
+Gestein oder Gas / Masse-Radius-Beziehung
+--- en
+Rock or gas / mass-radius relation
+
+=== daten.quelle.thema.6
+--- de
+Gestein oder Gas / Referenzkatalog
+--- en
+Rock or gas / reference catalog
+
+=== daten.quelle.thema.7
+--- de
+Gezeitenbindung
+--- en
+Tidal locking
+
+=== daten.quelle.thema.8
+--- de
+Habitable Zone / Wirtsstern
+--- en
+Habitable zone / host star
+
+=== daten.quelle.thema.9
+--- de
+Schwerkraft / Mensch
+--- en
+Gravity / humans
+
+=== daten.quelle.thema.10
+--- de
+Validierung
+--- en
+Validation
+
+=== daten.quelle.thema.11
+--- de
+Wirtsstern
+--- en
+Host star
+
+=== daten.quelle.text.1
+--- de
+Kopparapu et al. 2013 (ApJ 765, 131), Abschnitte 1 und 4.1; Kopparapu et al. 2014 (ApJL 787, L29), Abschnitt 3.1
+--- en
+Kopparapu et al. 2013 (ApJ 765, 131), sections 1 and 4.1; Kopparapu et al. 2014 (ApJL 787, L29), section 3.1
+
+=== daten.quelle.text.2
+--- de
+Kopparapu et al. 2013/2014 (Gültigkeitsbereich); Loeb et al. 2016 (Lebensdauer)
+--- en
+Kopparapu et al. 2013/2014 (range of validity); Loeb et al. 2016 (lifetime)
+
+=== daten.quelle.text.3
+--- de
+Modellentscheidung; Kopparapu et al. 2013/2014 gelten nur für Hauptreihensterne ('Main-Sequence Stars' im Titel)
+--- en
+Model decision; Kopparapu et al. 2013/2014 apply only to main-sequence stars ('Main-Sequence Stars' in the title)
+
+=== daten.quelle.text.4
+--- de
+Eigene Synthese aus Rogers 2015, Fulton et al. 2017, Otegi et al. 2020, Chen & Kipping 2017 und PHL HWC
+--- en
+Our own synthesis of Rogers 2015, Fulton et al. 2017, Otegi et al. 2020, Chen & Kipping 2017 and PHL HWC
+
+=== daten.quelle.text.5
+--- de
+Bolmont, E., Libert, A.-S., Leconte, J., Selsis, F. (2016): Habitability of planets on eccentric orbits: the limits of the mean flux approximation. A&A 591, A106, DOI 10.1051/0004-6361/201628073, arXiv:1604.06091 (Gl. 1); ursprünglich Williams, D. M., Pollard, D. (2002): Earth-like worlds on eccentric orbits: excursions beyond the habitable zone. Int. J. Astrobiology 1(1), 61–69, DOI 10.1017/S1473550402001064
+--- en
+Bolmont, E., Libert, A.-S., Leconte, J., Selsis, F. (2016): Habitability of planets on eccentric orbits: the limits of the mean flux approximation. A&A 591, A106, DOI 10.1051/0004-6361/201628073, arXiv:1604.06091 (eq. 1); originally Williams, D. M., Pollard, D. (2002): Earth-like worlds on eccentric orbits: excursions beyond the habitable zone. Int. J. Astrobiology 1(1), 61–69, DOI 10.1017/S1473550402001064
+
+=== daten.quelle.text.6
+--- de
+Planetary Habitability Laboratory, UPR Arecibo: Habitable Worlds Catalog, Webseite, letzte Aktualisierung 21.03.2024 (abgerufen 01.12.2026)
+--- en
+Planetary Habitability Laboratory, UPR Arecibo: Habitable Worlds Catalog, website, last updated 21 March 2024 (retrieved 1 December 2026)
+
+=== daten.quelle.text.7
+--- de
+Eigene Synthese aus Poljak et al. 2019, Cohen et al. 2000 (NASA Ames), Richter et al. 2017
+--- en
+Our own synthesis of Poljak et al. 2019, Cohen et al. 2000 (NASA Ames), Richter et al. 2017
+
+=== daten.quelle.text.8
+--- de
+Cohen, M. M., Hargens, A. R., Yates, B. J., Bowley, S. M. (2000): Effects of Prolonged Centrifugation on Orthostasis. NASA Technical Reports Server, Dokument 20010106394
+--- en
+Cohen, M. M., Hargens, A. R., Yates, B. J., Bowley, S. M. (2000): Effects of Prolonged Centrifugation on Orthostasis. NASA Technical Reports Server, document 20010106394
+
+=== daten.quelle.text.9
+--- de
+Berta-Thompson, Z. K., Wachiraphan, P., Murray, C. (2026, Preprint): The 3D Cosmic Shoreline for Nurturing Planetary Atmospheres. arXiv:2507.02136v2 (eingereicht bei AAS Journals)
+--- en
+Berta-Thompson, Z. K., Wachiraphan, P., Murray, C. (2026, preprint): The 3D Cosmic Shoreline for Nurturing Planetary Atmospheres. arXiv:2507.02136v2 (submitted to AAS Journals)
+
+=== daten.quelle.text.10
+--- de
+Bolmont et al. 2016, A&A 591, A106 (Abstract, Einleitung, Schlussfolgerung)
+--- en
+Bolmont et al. 2016, A&A 591, A106 (abstract, introduction, conclusion)
+
+=== daten.quelle.text.11
+--- de
+Barnes, R. (2017): Tidal locking of habitable exoplanets. Celestial Mechanics and Dynamical Astronomy 129, 509–536, DOI 10.1007/s10569-017-9783-7, arXiv:1708.02981; darin referiert: Kasting, J. F., Whitmire, D. P., Reynolds, R. T. (1993): Habitable Zones around Main Sequence Stars. Icarus 101, 108–128
+--- en
+Barnes, R. (2017): Tidal locking of habitable exoplanets. Celestial Mechanics and Dynamical Astronomy 129, 509–536, DOI 10.1007/s10569-017-9783-7, arXiv:1708.02981; citing Kasting, J. F., Whitmire, D. P., Reynolds, R. T. (1993): Habitable Zones around Main Sequence Stars. Icarus 101, 108–128
+
+=== daten.quelle.text.12
+--- de
+Loeb, A., Batista, R. A., Sloan, D. (2016): Relative likelihood for life as a function of cosmic time. JCAP 08, 040, DOI 10.1088/1475-7516/2016/08/040, arXiv:1606.08448, Gl. (2.3) (stützt sich für -2.5 auf Salaris & Cassisi 2006, Evolution of Stars and Stellar Populations); Shields et al. 2016, Physics Reports 663, Abschnitt 2.2
+--- en
+Loeb, A., Batista, R. A., Sloan, D. (2016): Relative likelihood for life as a function of cosmic time. JCAP 08, 040, DOI 10.1088/1475-7516/2016/08/040, arXiv:1606.08448, eq. (2.3) (relies on Salaris & Cassisi 2006, Evolution of Stars and Stellar Populations, for -2.5); Shields et al. 2016, Physics Reports 663, section 2.2
+
+=== daten.quelle.text.13
+--- de
+Planetary Habitability Laboratory, UPR Arecibo: Earth Similarity Index (ESI), Webseite (abgerufen 01.12.2026)
+--- en
+Planetary Habitability Laboratory, UPR Arecibo: Earth Similarity Index (ESI), website (retrieved 1 December 2026)
+
+=== daten.entfernung.1
+--- de
+bis 20 Lichtjahre
+--- en
+Up to 20 light-years
+
+=== daten.entfernung.2
+--- de
+20 bis 50
+--- en
+20 to 50
+
+=== daten.entfernung.3
+--- de
+50 bis 100
+--- en
+50 to 100
+
+=== daten.entfernung.4
+--- de
+100 bis 500
+--- en
+100 to 500
+
+=== daten.entfernung.5
+--- de
+über 500
+--- en
+Over 500
+
+=== daten.entfernung.6
+--- de
+unbekannt
+--- en
+Unknown
+
+=== gleich
+--- liste
+Venus
+Mars
+Ceres
+Jupiter
+Io
+Europa
+Saturn
+Titan
+Uranus
+Pluto
+Habitable Zone
+Otegi, J. F., Bouchy, F., Helled, R. (2020): Revisited mass-radius relations for exoplanets below 120 M⊕. A&A 634, A43. DOI 10.1051/0004-6361/201936482; arXiv:1911.04745
+Kopparapu, R. K., Ramirez, R. M., SchottelKotte, J., Kasting, J. F., Domagal-Goldman, S., Eymet, V. (2014): Habitable Zones around Main-sequence Stars: Dependence on Planetary Mass. ApJL 787, L29. DOI 10.1088/2041-8205/787/2/L29; arXiv:1404.5292
+Poljak, N., Klindzic, D., Kruljac, M. (2019): Effects of Exoplanetary Gravity on Human Locomotion Ability. The Physics Teacher 57(6), 378–381. DOI 10.1119/1.5124276; arXiv:1808.07417
+Zahnle, K. J., Catling, D. C. (2017): The Cosmic Shoreline: The Evidence that Escape Determines which Planets Have Atmospheres, and what this May Mean for Proxima Centauri b. ApJ 843, 122. DOI 10.3847/1538-4357/aa7846; arXiv:1702.03386
+Rogers, L. A. (2015): Most 1.6 Earth-radius Planets Are Not Rocky. ApJ 801, 41. DOI 10.1088/0004-637X/801/1/41; arXiv:1407.4457
+Fulton, B. J. et al. (2017): The California-Kepler Survey. III. A Gap in the Radius Distribution of Small Planets. AJ 154, 109. DOI 10.3847/1538-3881/aa80eb; arXiv:1703.10375
+Chen, J., Kipping, D. (2017): Probabilistic Forecasting of the Masses and Radii of Other Worlds. ApJ 834, 17. DOI 10.3847/1538-4357/834/1/17; arXiv:1603.08614
+Richter, C., Braunstein, B., Winnard, A., Nasser, M., Weber, T. (2017): Human Biomechanical and Cardiopulmonary Responses to Partial Gravity – A Systematic Review. Frontiers in Physiology 8, 583. DOI 10.3389/fphys.2017.00583
+Yang, J., Cowan, N. B., Abbot, D. S. (2013): Stabilizing Cloud Feedback Dramatically Expands the Habitable Zone of Tidally Locked Planets. ApJL 771, L45, DOI 10.1088/2041-8205/771/2/L45, arXiv:1307.0515; Shields, A. L., Ballard, S., Johnson, J. A. (2016): The habitability of planets orbiting M-dwarf stars. Physics Reports 663, 1–38, DOI 10.1016/j.physrep.2016.10.003, arXiv:1610.05765
+NASA NSSDCA Planetary Fact Sheets (Williams, D. R.); Jovian/Saturnian Satellite Fact Sheet; Asteroid Fact Sheet; NASA Science Titan Facts

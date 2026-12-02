@@ -1,0 +1,117 @@
+# Englische Texte der Analyse-Seite (Vorlage zweite-erde/analyse_template.html → zweite-erde-analyse_en.html, gebaut von build_analyse.py).
+# Je Eintrag: Kennung, deutscher Text (genau wie in der Quelle), englischer Text. Gesucht wird nach dem deutschen Text.
+# Ablauf bei Textänderungen: zweite-erde/README.md, Abschnitt „Englische Fassung“. Format: zweite-erde/scripts/i18n.py.
+
+=== analyse.text.1
+--- de
+Das Planeten-Sieb · {{n_gesamt}} Planeten, jeder ein Punkt
+--- en
+The Planet Sieve · {{n_gesamt}} planets, each one a dot
+
+=== analyse.text.2
+--- de
+Interaktive Analyse zu {{n_gesamt}} Exoplaneten: jeder Planet ein Punkt, sortierbar nach Ausschlussgrund, Entfernung, Stern oder Schwerkraft, einfärbbar und per Klick eingrenzbar, bis eine Shortlist mit {{n_liste}} Planeten übrig bleibt.
+--- en
+Interactive analysis of {{n_gesamt}} exoplanets: each planet is a dot that you can sort by exclusion reason, distance, star or gravity, color and narrow down with a click until a shortlist of {{n_liste}} planets remains.
+
+=== analyse.text.3
+--- de
+<a class="sprung" href="#sieb-liste">Zur Liste springen</a>
+--- en
+<a class="sprung" href="#sieb-liste">Skip to the list</a>
+
+=== analyse.text.4
+--- de
+<a class="lang-switch" href="zweite-erde-analyse_en.html" hreflang="en" lang="en">EN</a>
+    <a class="zur-story" href="zweite-erde-story.html">← zur Story „Zweite Erde gesucht“</a>
+--- en
+<a class="lang-switch" href="zweite-erde-analyse.html" hreflang="de" lang="de">DE</a>
+    <a class="zur-story" href="zweite-erde-story_en.html">← to the story “Searching for a Second Earth”</a>
+
+=== analyse.text.5
+--- de
+Zweite Erde gesucht · Analyse
+--- en
+Searching for a Second Earth · Analysis
+
+=== analyse.text.6
+--- de
+Das Planeten-Sieb.<br><em>{{n_gesamt}}</em> Punkte, eine Liste.
+--- en
+The Planet Sieve.<br><em>{{n_gesamt}}</em> dots, one list.
+
+=== analyse.text.7
+--- de
+Jeder Punkt ist ein Planet. Sortieren Sie die Punkte in Fächer, färben Sie sie ein und grenzen Sie ein, bis nur
+    noch die übrig sind, die auf die Liste gehören. Der Weg unten führt in acht Schritten dorthin; jeder Schritt lässt
+    sich auch frei verändern.
+--- en
+Each dot is a planet. Sort the dots into bins, color them and narrow them down until only
+    the ones that belong on the list remain. The path below gets you there in eight steps; you can also change any step
+    freely.
+
+=== analyse.sieb.1
+--- de
+<b style="color:var(--ink)">Wie die Punkte zustande kommen.</b> Grundlage ist das NASA Exoplanet Archive
+    (Stichtag 15.11.2026). Für jeden Planeten werden 4.000 mögliche Fassungen aus seinen Messwerten gezogen, für die
+    Planeten im Rennen 20.000. „Sicher ausgeschlossen“ heißt: In mindestens 95 % der Fassungen ist eine veröffentlichte
+    Grenze verletzt. Die Chance ist der Anteil der Fassungen ohne Ausschluss und mit Gestein; sie ist keine
+    Wahrscheinlichkeit für Bewohnbarkeit. Radius, Masse und Schwerkraft sind bei den meisten Planeten Schätzungen mit
+    breiter Spanne.
+--- en
+<b style="color:var(--ink)">Where the dots come from.</b> The basis is the NASA Exoplanet Archive
+    (cut-off 15 November 2026). For each planet, 4,000 possible versions are drawn from its measured values, for the
+    planets still in the race 20,000. “Certainly excluded” means: a published limit is violated in at least 95% of the
+    versions. The chance is the share of versions without exclusion and with a rocky planet; it is not a
+    probability of habitability. For most planets, radius, mass and gravity are estimates with a
+    wide range.
+
+=== analyse.sieb.2
+--- de
+Methode, Grenzen und Quellen stehen in der <a href="zweite-erde-story.html#appendix">Story</a>. Die Tabelle hinter
+    dieser Seite liegt im Repository unter <code>zweite-erde/data/analyse/</code>.
+--- en
+Method, limitations and sources are in the <a href="zweite-erde-story_en.html#appendix">story</a>. The table behind
+    this page is in the repository under <code>zweite-erde/data/analyse/</code>.
+
+=== analyse.sieb.3
+--- de
+This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of
+    Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration
+    Program.
+--- en
+This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of
+    Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration
+    Program.
+
+=== analyse.js.start.1
+--- de
+zur Shortlist in der Story →
+--- en
+to the shortlist in the story →
+
+# ---------------------------------------------------------------- Code (nach der Übersetzung ersetzt, ohne Text)
+=== analyse.code.sprache [code]
+--- de
+<html lang="de">
+--- en
+<html lang="en">
+
+=== analyse.code.canonical [code]
+--- de
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse.html">
+--- en
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse_en.html">
+
+=== analyse.code.story [code]
+--- de
+href: "zweite-erde-story.html#shortlist"
+--- en
+href: "zweite-erde-story_en.html#shortlist"
+
+=== analyse.code.sieb [code]
+--- de
+<script src="assets/zweite-erde/sieb.js?v=__SIEB_V__"></script>
+--- en
+<script src="assets/zweite-erde/sieb-labels.en.js?v=__SIEB_V__"></script>
+<script src="assets/zweite-erde/sieb.en.js?v=__SIEB_V__"></script>
