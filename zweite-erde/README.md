@@ -18,8 +18,8 @@ python3 -I zweite-erde/scripts/fetch_nasa.py   # Rohdaten aus der TAP-Schnittste
 python3 -I zweite-erde/scripts/prepare.py      # planeten.csv und datenprofil.json schreiben (ohne Netz, deterministisch)
 python3 -I zweite-erde/scripts/model.py        # bewertung.csv und ergebnis.json schreiben (rund 2 Minuten, fester Startwert)
 python3 -I zweite-erde/scripts/build_dataset.py # data/analyse/: Analyse-Dataset, Shortlist-Grundlage, Szenarien, Datenwörterbuch
-python3 -I zweite-erde/scripts/build_story.py  # story_data.json und ../zweite-erde-story.html schreiben
-python3 -I zweite-erde/scripts/build_analyse.py # analyse_data.json und ../zweite-erde-analyse.html schreiben (Planeten-Sieb)
+python3 -I zweite-erde/scripts/build_analyse.py # Planeten-Sieb: analyse_data.json, ../assets/zweite-erde/sieb-daten.js, ../zweite-erde-analyse.html
+python3 -I zweite-erde/scripts/build_story.py  # story_data.json und ../zweite-erde-story.html schreiben (braucht sieb-daten.js)
 ```
 
 `fetch_nasa.py` fragt zuerst das Spaltenverzeichnis (`TAP_SCHEMA.columns`) ab und nimmt nur Spalten, die es dort gibt.
@@ -42,6 +42,8 @@ zweite-erde/
 ├── data/analyse/                          ← planeten_analyse.csv, shortlist_grundlage.csv, szenarien_lang.csv, datenwoerterbuch.csv (generiert)
 ├── scripts/build_story.py                 ← Daten und Zahlen der Story, setzt die Vorlage zusammen
 ├── story_template.html                    ← Seite (HTML/CSS/JS, Platzhalter für Zahlen, Daten und Quellenliste)
+├── scripts/build_analyse.py               ← Planeten-Sieb: Einteilungen, Weg, sieb-daten.js, Analyse-Seite
+├── analyse_template.html                  ← Analyse-Seite (Code und Gestaltung des Siebs: ../assets/zweite-erde/sieb.js, sieb.css)
 ├── data/story_data.json                   ← alles, was die Seite zeichnet (generiert)
 ├── data/kriterien_quellen.json            ← Grenzwerte und Formeln aus der Literatur, je Eintrag Quelle und Belegstufe
 ├── data/annahmen.json                     ← alle Stellschrauben des Modells (Gewichte, Kurven, Schwellen)
@@ -176,37 +178,73 @@ streng, 33 Basis, 51 großzügig.
 
 ## Das Planeten-Sieb
 
-[`/zweite-erde-analyse.html`](../zweite-erde-analyse.html) ist die interaktive Analyse auf dem Dataset: Jeder der
-6.470 Planeten ist ein Punkt. Die Punkte lassen sich nach einem von 13 Merkmalen in Fächer sortieren, nach einem
-zweiten einfärben und per Klick eingrenzen („nur diese“ oder „ohne“). Sobald höchstens 60 Planeten übrig sind,
+Das Sieb ist die interaktive Analyse auf dem Dataset: Jeder der 6.470 Planeten ist ein Punkt. Die Punkte lassen sich
+nach einem von 13 Merkmalen in Fächer sortieren, nach einem zweiten einfärben und per Klick eingrenzen („nur diese“
+oder „ohne“, jede Eingrenzung steht als Chip mit × zum Entfernen darüber). Sobald höchstens 60 Planeten übrig sind,
 erscheint die Liste mit Entfernung, Erwartungswert, Chance, Rang und Schwerkraft samt Spannen, sortierbar und als CSV
-speicherbar.
+speicherbar. Es läuft an zwei Stellen mit **demselben Code und denselben Daten**: als Kapitel „Selbst sieben“ in der
+Story und als eigene Seite [`/zweite-erde-analyse.html`](../zweite-erde-analyse.html).
 
 - **Der Weg zur Liste** führt in acht Stufen von allen Planeten zum Vorschlag für die Shortlist:
-  6.470 → 318 → 171 → 33 → 20 → 13. Jede Stufe ist nur eine Voreinstellung von Fächern, Farbe und Eingrenzung.
+  6.470 → 6.470 → 6.470 → 318 → 171 → 33 → 20 → 13. Jede Stufe ist nur eine Voreinstellung von Fächern, Farbe und
+  Eingrenzung; auf der letzten Stufe führt ein Knopf zur Shortlist der Story.
 - **Fläche = Anzahl.** Alle Punkte sind gleich groß, die Breite eines Fachs wächst mit der Wurzel der Anzahl.
+- **Gemeinsame Dateien** unter `../assets/zweite-erde/`: `sieb.js` (Code, `PlanetenSieb.mount(wurzel, optionen)`),
+  `sieb.css` (Gestaltung, nur Klassen mit Vorsilbe `sb-`) und `sieb-daten.js` (generiert: Merkmale mit Kategorien und
+  Farben, je Planet eine Ziffer je Merkmal, der Weg). Namen und Messwerte (Entfernung, Radius, Schwerkraft, Licht) und
+  die Zusatzwerte der Liste bringt jede Seite selbst mit: die Analyse-Seite eingebettet als `BASIS`, die Story aus ihren
+  eigenen Daten (`p` in der Reihenfolge des Analyse-Datasets, `kurzliste[].L`). So lädt die Story nichts doppelt.
+- **Die Story lädt das Sieb erst, wenn das Kapitel näher kommt** (`<script src>`, funktioniert auf GitHub Pages und
+  aus `file://`). Die Verweise tragen `?v=` mit einem Fingerabdruck der drei Dateien, damit Browser keine alte
+  Fassung aus dem Cache nehmen.
 - **Einteilungen entstehen im Skript**, nicht im Browser (`build_analyse.py`); die Seite zeichnet nur. Neue Merkmale
-  dort mit `dim(...)` ergänzen.
-- Seite und `data/analyse_data.json` sind **generiert**. Vorlage: `analyse_template.html`. Keine fremden Server.
+  dort mit `dim(...)` ergänzen (höchstens zehn Kategorien je Merkmal, eine Ziffer).
+- `build_analyse.py` muss **vor** `build_story.py` laufen: Die Story liest den Weg aus `sieb-daten.js`, prüft seine
+  Zahlen gegen ihre eigenen und bricht ab, wenn Namen oder Messwerte zwischen den beiden Quellen abweichen.
+- Seite, `sieb-daten.js` und `data/analyse_data.json` sind **generiert**. Vorlage: `analyse_template.html`.
+  Keine fremden Server.
+- Zum Weitergeben: `export_standalone.py` bettet Schrift, Code und Daten des Siebs in beide Seiten ein,
+  `export_artifact.py` schreibt die Analyse-Seite als Artifact (Planeten als `planeten.json`, Liste kopieren statt
+  speichern).
+
+Gewicht (Stand 02.12.2026, roh / gzip): Story 736 / 185 KB beim Aufruf, dazu beim Kapitel „Selbst sieben“
+`sieb-daten.js` 91 / 15 KB, `sieb.js` 25 / 9 KB, `sieb.css` 10 / 3 KB (sofort). Analyse-Seite 267 / 83 KB plus dieselben
+drei Dateien. Vorher: Story 717 / 177 KB ohne Sieb, Analyse-Seite 469 / 113 KB.
 
 ## Die Story
 
-Hero mit Himmelskarte aller Planeten, fünf Akte (Katalog, Sieb, Schwerkraft, Chance mal Qualität, Rangliste), Probe
-am Sonnensystem, Shortlist mit Filtern, durchsuchbarer Planeten-Atlas, Grenzen und Quellen mit Belegstufe.
+Eine Seite, von oben nach unten zu lesen und bis zum Ende bedienbar. Jedes Kapitel übergibt mit einem Satz an das
+nächste (`<p class="bruecke">`). Ein Balken oben zeigt den Fortschritt, auf breiten Fenstern führen Punkte am rechten
+Rand zu den Kapiteln (auf dem Handy nur der Balken).
 
-Die **Shortlist** zeigt die Planeten ohne sicheren Ausschluss als Karten (Chance, Qualität mit Spanne, fünf
-Teilnoten, Schwerkraft mit Spanne, Datenlage, größtes Risiko). Filter: Mindest-Chance, Entfernung, Schwerkraft,
-Sternklasse, nur gemessene Masse und Radius, Atmosphärennote ab 0,5, ohne Gezeitenbindung; sortierbar, auch nach dem
-Erwartungswert ohne Atmosphärennote. Die Auswahl lässt sich als CSV speichern (Semikolon, Dezimalkomma). Die Daten
-stehen in `story_data.json` unter `kurzliste`.
+1. **Hero** mit Himmelskarte aller Planeten, **Prolog**.
+2. **Fünf Akte** als Scrollytelling (Katalog, Sieb, Schwerkraft, Chance mal Qualität, Rangliste). In Akt 1, 2 und 4
+   sind Planeten mit geschätztem Radius Ringe statt Punkte, mit Legende und Anzahl (Peer-Review, Welle 1). Die Grenzen
+   sind im Bild beschriftet: zu heiß ab, zu kalt unter (Werte für einen Stern wie die Sonne), über 3 Erdradien kein
+   fester Boden, 1,6 bis 3 Erdradien Grauzone, 4 g, Gestein bis etwa 25 Erdmassen beobachtet, Kandidat ab 50 %.
+3. **Probe** am Sonnensystem.
+4. **Selbst sieben:** das Planeten-Sieb (siehe oben), endet bei den 13 Planeten des Vorschlags.
+5. **Shortlist als Karten** (Aufbau aus der Fabric App, Farben der Story). Je Planet Name, Sternklasse, Rang, Stufe
+   A/B/C; Entfernung mit Spanne; Erwartungswert mit Balken über die sechs Rechnungen (Strich: mittlere Annahme) und dem
+   Wert ohne Atmosphärennote; Chance mit Spanne über die drei Gesteinsannahmen; Schwerkraft mit Spanne und
+   „gemessen“/„geschätzt“; Datenhinweise als Chips; Urteil, Datenlage, größtes Risiko, Gezeitenbindung; Qualität mit
+   Spanne, fünf Teilnoten und Radius, Masse, Licht zum Aufklappen. Voreingestellt ist der Vorschlag (Stufe A und
+   Erwartungswert mindestens 50 im schlechtesten Fall), ein Klick erweitert auf Stufe A, Stufen A bis C oder alle
+   bewertbaren Planeten ohne sicheren Ausschluss. Filter: Stufe, Entfernungsklasse und Sternklasse als Chips mit Anzahl,
+   Mindest-Chance, Schwerkraft, nur gemessene Masse und Radius, Atmosphärennote ab 0,5, ohne Gezeitenbindung. Aktive
+   Filter stehen als Chips mit × darüber. Sortieren nach Erwartungswert, Erwartungswert ohne Atmosphärennote,
+   Entfernung, Chance, Qualität, Schwerkraft nah an 1 g, Name. Die Auswahl lässt sich als CSV speichern (Semikolon,
+   Dezimalkomma). Daten: `story_data.json` unter `kurzliste` (Index `i` in `p`, Zusatzwerte `L` wie im Sieb).
+6. **Planeten-Atlas** (alle Planeten, durchsuchbar), **Fazit**, **Grenzen**, **Appendix** mit Quellen und Belegstufen.
 
 - `zweite-erde-story.html` und `data/story_data.json` sind **generiert** und werden nicht von Hand geändert.
 - **Keine Kennzahl steht als Ziffer im Text.** Zahlen sind Platzhalter `{{name}}` und kommen aus `zahlen` in
   `story_data.json`; ein Platzhalter ohne Wert bricht den Lauf ab. Ausnahmen: feste Grenzwerte aus der Literatur
-  (4 g, 3 Erdradien, 95 %), Gewichte und Jahreszahlen.
+  (4 g, 3 Erdradien, 95 %), Gewichte und Jahreszahlen. Der Power-BI-Bericht liest dieselben `zahlen`; Schlüssel
+  dürfen dazukommen, aber keiner wegfallen.
 - **Ausgeschriebene Aussagen sind abgesichert.** Sätze wie „kein einziger Gesteinsplanet scheitert an der
   Schwerkraft“ prüft `build_story.py` gegen die Daten und bricht ab, wenn sie nicht mehr stimmen.
-- Die Seite lädt nichts von fremden Servern; Schrift aus `assets/fonts/`, Diagramme sind handgebautes SVG.
+- Die Seite lädt nichts von fremden Servern; Schrift aus `assets/fonts/`, Diagramme sind handgebautes SVG und Canvas.
 - Nach Textänderungen in Desktop- und Handybreite durchscrollen, weil sich Beschriftungen mit den Werten
   verschieben.
 
