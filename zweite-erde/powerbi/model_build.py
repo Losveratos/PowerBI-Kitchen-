@@ -38,7 +38,7 @@ def lab(en, de, order, sort):
 
 
 COLUMNS = (
-    [("Planet", TEXT, None, None, False), ("Star", TEXT, None, None, False),
+    [("Planet", TEXT, None, None, False), ("Planet DE", TEXT, None, None, False), ("Star", TEXT, None, None, False),
      ("Group", TEXT, None, None, False), ("Gruppe", TEXT, None, None, False)]
     + lab("Verdict", "Urteil", "Verdict order", None)
     + lab("Exclusion reason", "Ausschlussgrund", "Exclusion order", None)
@@ -203,6 +203,7 @@ def build_frame():
     for _, r in a.iterrows():
         o = {}
         o["Planet"] = r["planet"]
+        o["Planet DE"] = r["planet"]
         o["Star"] = nn(r["stern"])
         o["Group"], o["Gruppe"] = "Exoplanet", "Exoplanet"
 
@@ -287,6 +288,7 @@ def build_frame():
         en = SOLAR_EN[r["koerper"]]
         o = {c[0]: None for c in COLUMNS}
         o["Planet"], o["Star"] = en, "Sun"
+        o["Planet DE"] = r["koerper"]        # deutsche Namen nur für die acht Planeten des Sonnensystems
         o["Group"], o["Gruppe"] = "Solar system", "Sonnensystem"
         o["Verdict order"] = 9
         o["Exclusion order"] = 10
@@ -452,7 +454,6 @@ def main():
     write(sm / "definition" / "tables" / "Key figures.tmdl", measures_tmdl())
 
     contract = {
-        "model": name,
         "tables": [
             {"name": "Planets",
              "columns": [dict({"name": n, "dataType": dt, "formatString": fmt},

@@ -1,0 +1,57 @@
+table 'Key figures'
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	measure Planets = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet" )
+		formatString: #,##0
+
+	measure 'Certainly excluded' = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[Verdict] = "Certainly excluded" )
+		formatString: #,##0
+
+	measure 'Not assessable' = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[Verdict] = "Not assessable" )
+		formatString: #,##0
+
+	measure Unlikely = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[Verdict] = "Unlikely" )
+		formatString: #,##0
+
+	measure Candidates = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[Verdict] = "Candidate" )
+		formatString: #,##0
+
+	measure 'Still in the race' = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[Exclusion reason] = "Not excluded" )
+		formatString: #,##0
+
+	measure Shortlisted = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[On shortlist] = TRUE () )
+		formatString: #,##0
+
+	measure 'Share excluded' = DIVIDE ( [Certainly excluded], [Planets] )
+		formatString: 0 %
+
+	measure 'Candidates strict' = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[Verdict] IN { "Candidate", "Unlikely" }, Planets[Chance strict] >= 0.5 )
+		formatString: #,##0
+
+	measure 'Candidates generous' = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[Verdict] IN { "Candidate", "Unlikely" }, Planets[Chance generous] >= 0.5 )
+		formatString: #,##0
+
+	measure 'Nearest distance ly' = CALCULATE ( MIN ( Planets[Distance ly] ), Planets[Group] = "Exoplanet" )
+		formatString: #,##0.0
+
+	measure 'Measured gravity' = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[Gravity measured] = TRUE () )
+		formatString: #,##0
+
+	measure 'Average score' = CALCULATE ( AVERAGE ( Planets[Score] ), Planets[Group] = "Exoplanet" )
+		formatString: 0.0
+
+	measure 'Planets in chart' = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[In catalog chart] = TRUE () )
+		formatString: #,##0
+
+	partition 'Key figures' = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [Placeholder = text], {})
+			in
+			    Source

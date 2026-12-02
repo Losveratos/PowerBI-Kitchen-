@@ -194,6 +194,8 @@ def main():
         "median_einstrahlung": de(b.loc[im_bild, "einstrahlung_mittel_median"].median()),
         "median_radius": de(b.loc[im_bild, "radius_re_median"].median(), 1),
         "anteil_mehr_licht_als_erde": de(100 * (b.loc[im_bild, "einstrahlung_mittel_median"] > 1).mean()),
+        # Power BI: eine logarithmische Achse zeigt keine Null, deshalb zählen dort nur Planeten mit Einstrahlung über 0
+        "n_im_bild_log": de(int((im_bild & (b["einstrahlung_mittel_median"] > 0)).sum())),
         "n_radius_geschaetzt": de(int((im_bild & (b["datenlage"] == DATENLAGE[2])).sum())),
         "sieb_zu_heiss": de(n_stufe.get(0, 0)), "sieb_boden": de(n_stufe.get(1, 0)), "sieb_kalt": de(n_stufe.get(2, 0)),
         "sieb_stern": de(n_stufe.get(3, 0)), "sieb_schwerkraft": de(n_stufe.get(4, 0)), "sieb_luftlos": de(n_stufe.get(5, 0)),

@@ -46,8 +46,8 @@
             "en": "Two values are enough for a first picture"
           },
           "body": {
-            "de": "Waagerecht: wie viel Licht der Planet von seinem Stern bekommt, im Vergleich zur Erde (Einstrahlung). Senkrecht: der Radius in Erdradien. {{n_im_bild}} der {{n_gesamt}} Planeten lassen sich so einzeichnen. Der mittlere Planet bekommt {{median_einstrahlung}}-mal so viel Licht wie die Erde und ist {{median_radius}}-mal so groß.",
-            "en": "Horizontal: how much light the planet gets from its star compared with Earth (insolation). Vertical: the radius in Earth radii. {{n_im_bild}} of the {{n_gesamt}} planets can be drawn this way. The median planet gets {{median_einstrahlung}} times as much light as Earth and is {{median_radius}} times as large."
+            "de": "Waagerecht: wie viel Licht der Planet von seinem Stern bekommt, im Vergleich zur Erde (Einstrahlung). Senkrecht: der Radius in Erdradien. {{n_im_bild_log}} der {{n_gesamt}} Planeten lassen sich so einzeichnen. Der mittlere Planet bekommt {{median_einstrahlung}}-mal so viel Licht wie die Erde und ist {{median_radius}}-mal so groß.",
+            "en": "Horizontal: how much light the planet gets from its star compared with Earth (insolation). Vertical: the radius in Earth radii. {{n_im_bild_log}} of the {{n_gesamt}} planets can be drawn this way. The median planet gets {{median_einstrahlung}} times as much light as Earth and is {{median_radius}} times as large."
           }
         },
         {
