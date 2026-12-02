@@ -393,8 +393,8 @@ What remains
 <span class="sw" style="background:var(--amber)"></span><span class="big">{{n_eher_nicht}}</span> verletzen
       keine Grenze sicher, haben aber weniger als 50 % Chance, meist weil sie wahrscheinlich kein Gestein sind.
 --- en
-<span class="sw" style="background:var(--amber)"></span><span class="big">{{n_eher_nicht}}</span> certainly
-      violate no limit, but have less than 50% chance, mostly because they are probably not rocky.
+<span class="sw" style="background:var(--amber)"></span><span class="big">{{n_eher_nicht}}</span> do not certainly
+      violate any limit, but have less than 50% chance, mostly because they are probably not rocky.
 
 === story.sub2.19
 --- de
@@ -446,7 +446,7 @@ Only what a published study supports as a limit counts as hard. The gray zone be
 --- de
 Eine Grenze hat im Sieb niemanden zuerst aussortiert, obwohl viele genau sie erwarten: die Schwerkraft.
 --- en
-One limit removed nobody first in the sieve, although many people expect exactly this one: gravity.
+In the sieve, one limit was never the first to remove a planet, although many people expect exactly this one: gravity.
 
 === story.svg3.1
 --- de
@@ -515,7 +515,7 @@ Die schrägen Linien verbinden Planeten mit gleicher Schwerkraft an der Oberflä
       halten das auf Dauer nicht aus, auch nicht mit Training.
 --- en
 The diagonal lines connect planets with the same surface gravity. According to an estimate from the
-      physics of movement, <span class="big rd">4 g</span> is the limit: walking and circulation cannot cope with it
+      physics of movement, <span class="big rd">4 g</span> is the limit: walking and the cardiovascular system cannot cope with it
       in the long run, not even with training.
 
 === story.svg3.11
@@ -526,7 +526,7 @@ Im ganzen Katalog liegen <span class="big">{{krit_schwerkraft}}</span> Planeten 
 --- en
 In the whole catalog <span class="big">{{krit_schwerkraft}}</span> planets are certainly above it. Almost all
       are gas giants and brown dwarfs: {{g4_anteil_2mj}}% have at least twice the mass of Jupiter, half of them
-      more than {{g4_median_mj}} times.
+      more than {{g4_median_mj}} times that.
 
 === story.svg3.12
 --- de
@@ -558,7 +558,7 @@ Knapp wird es trotzdem: {{fels_max_name}} kommt auf rund <span class="big">{{fel
       aus unserer Schätzung. <span class="big">{{n_fels_2g}}</span> haben wahrscheinlich mehr als 2 g.
 --- en
 It still gets close: {{fels_max_name}} reaches about <span class="big">{{fels_max_g}} g</span>, and
-      {{fels_ueber4_namen}} even lie above 4 g on average, just not with certainty. Gravity is actually measured for
+      {{fels_ueber4_namen}} even have a median above 4 g, just not with certainty. Gravity is actually measured for
       {{n_fels_gemessen}} of the {{n_fels}} probably rocky planets; for the rest it follows from our
       estimate. <span class="big">{{n_fels_2g}}</span> probably have more than 2 g.
 
@@ -572,7 +572,7 @@ So gravity is almost never the reason for exclusion. It is a question of how str
 --- de
 Wer keine Grenze sicher verletzt, ist damit noch keine zweite Erde. Die übrigen Planeten bewerten wir in zwei Fragen.
 --- en
-A planet that certainly violates no limit is not yet a second Earth. We assess the remaining planets with two questions.
+A planet that does not certainly violate any limit is not yet a second Earth. We assess the remaining planets with two questions.
 
 === story.svg4.1
 --- de
@@ -646,7 +646,7 @@ Kepler-452 b wurde als „Cousin der Erde“ bekannt. Seine Bedingungen wären g
 --- en
 Kepler-452 b became known as “Earth’s cousin”. Its conditions would be good, but at
       {{k452_radius}} Earth radii its chance is <span class="big">{{k452_chance}}%</span>: at this size, by our
-      assumption, about every second planet is rocky.
+      assumption, about every other planet is rocky.
 
 === story.svg4.12
 --- de
@@ -746,7 +746,7 @@ Der nächste Kandidat überhaupt ist <span class="big">{{naechster_name}}</span>
       Lichtjahren, auf Platz {{prox_rang}}.
 --- en
 The nearest candidate of all is <span class="big">{{naechster_name}}</span> at {{naechster_lj}}
-      light-years, in place {{prox_rang}}.
+      light-years, ranked {{prox_rang}}.
 
 === story.sub5.6
 --- de
@@ -777,7 +777,7 @@ Unsere Atmosphärennote stützt sich auf eine noch nicht begutachtete Arbeit. L�
       Atmosphärennote.
 --- en
 Our atmosphere score rests on a study that has not yet been peer reviewed. Leave it out, and
-      {{naechster_name}} moves from place {{prox_rang}} to <span class="big bl">place {{prox_rang_ohne}}</span>, while
+      {{naechster_name}} moves from rank {{prox_rang}} to <span class="big bl">rank {{prox_rang_ohne}}</span>, while
       {{ohne1}} and {{ohne2}} are virtually tied for the lead ({{ohne1_erw}} and {{ohne2_erw}}); with the
       atmosphere score they rank only {{ohne1_rang}} and {{ohne2_rang}}. The tick marks the value with the
       atmosphere score.
@@ -855,7 +855,7 @@ Earth scores {{erde_note}}. Venus drops out as too hot, Mercury as too hot and a
   Gestein und hat eine Atmosphäre. Dass sie zum Atmen und Wärmen viel zu dünn ist, lässt sich aus Masse, Radius und
   Einstrahlung nicht ablesen. <b>Die Note misst Voraussetzungen, nicht den Zustand eines Planeten.</b>
 --- en
-<b>Mars reaches {{mars_note}}</b>, which would be place {{mars_rang}} in our ranking, and shows the limit of the
+<b>Mars reaches {{mars_note}}</b>, which would be rank {{mars_rang}} in our ranking, and shows the limit of the
   method. It lies in the habitable zone, is
   rocky and has an atmosphere. That this atmosphere is far too thin to breathe or to keep the planet warm cannot be read
   from mass, radius and insolation. <b>The score measures requirements, not the condition of a planet.</b>
@@ -957,7 +957,7 @@ The Planet Sieve loads as soon as you get here.
 Am Ende des Wegs stehen {{n_shortlist}} Planeten. Die Shortlist zeigt sie als Karten, mit den Spannen
 hinter jeder Zahl.
 --- en
-At the end of the path stand {{n_shortlist}} planets. The shortlist shows them as cards, with the ranges
+At the end of the path there are {{n_shortlist}} planets. The shortlist shows them as cards, with the ranges
 behind every number.
 
 === story.shortlist.1
@@ -1129,10 +1129,10 @@ The Planet Atlas: your planet
 === story.atlas-kapitel.3
 --- de
 Alle {{n_gesamt}} Planeten mit Urteil, Gründen und den Werten, auf denen es beruht. Radius, Masse und
-  Schwerkraft sind die Mittelwerte unserer Ziehungen; wo das Archiv nur schätzt, schätzen wir neu.
+  Schwerkraft sind die Mediane unserer Ziehungen; wo das Archiv nur schätzt, schätzen wir neu.
 --- en
 All {{n_gesamt}} planets with verdict, reasons and the values it rests on. Radius, mass and
-  gravity are the means of our draws; where the archive only estimates, we estimate afresh.
+  gravity are the medians of our draws; where the archive only estimates, we estimate afresh.
 
 === story.atlas-q.1
 --- de
@@ -1262,7 +1262,7 @@ The search for a second Earth is above all a process of elimination. <b>{{anteil
 <b>Gravity is almost never the reason.</b> A planet that is certainly above 4 g is almost always a gas giant and
   in any case already fails on another limit. No planet that is certainly rocky lies certainly above 4 g.
   This follows partly from rocky planets being observed only up to about 25 Earth masses. For the candidates this
-  means: somewhat heavier than we are used to, {{kand_g_median}} g on average, mostly estimated.
+  means: somewhat heavier than we are used to, a median of {{kand_g_median}} g, mostly estimated.
 
 === story.fazit.5
 --- de
@@ -1338,7 +1338,7 @@ Red dwarfs
 --- de
 Ob Planeten roter Zwerge ihre Atmosphäre behalten, ist offen. Die Atmosphärennote beruht auf einer noch nicht begutachteten Arbeit; Akt 5 zeigt die Liste auch ohne sie.
 --- en
-Whether planets of red dwarfs keep their atmosphere is an open question. The atmosphere score rests on a study that has not yet been peer reviewed; act 5 also shows the list without it.
+Whether planets around red dwarfs keep their atmosphere is an open question. The atmosphere score rests on a study that has not yet been peer reviewed; act 5 also shows the list without it.
 
 === story.grenzen.9
 --- de

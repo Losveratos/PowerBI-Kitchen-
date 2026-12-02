@@ -257,9 +257,9 @@ Rand zu den Kapiteln (auf dem Handy nur der Balken).
 (Exoplanetenforschung, Statistik, Faktencheck, Didaktik, Dataviz und Barrierefreiheit) zusammen, mit Entscheidungen und
 Einbauplan. Welle 0 (Sach- und Rechenfehler im Text) ist umgesetzt, die Wellen 1 bis 3 sind offen.
 
-**Noch nicht erledigt (Veröffentlichung, beide Sprachen):** Eintrag in `beitraege.html` mit Vorschaubild (für die
-englischen Seiten als `enUrl`), Startseiten-Feed (`scripts/build_start_feed.js`), Markdown-Fassung unter `md/`,
-`llms.txt`. Sitemap und JSON-LD schreibt `node scripts/build_seo.js` (auch für die `_en`-Seiten). In
+**Veröffentlichung:** Eintrag in `beitraege.html` (englische Seite als `enUrl`), Startseiten-Feed (`scripts/build_start_feed.js`),
+englischer Start-Block in `index_en.html`, Markdown-Fassungen unter `md/` (`zweite-erde-story.md`, `zweite-erde-story_en.md`) und
+`llms.txt` sind eingetragen. Sitemap und JSON-LD schreibt `node scripts/build_seo.js` (auch für die `_en`-Seiten). In
 `scripts/add_site_chrome.py` sind alle vier Seiten eingetragen, in `assets/js/site-chrome.js` als Sprachpaar.
 
 ## Englische Fassung

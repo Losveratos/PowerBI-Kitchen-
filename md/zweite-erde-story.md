@@ -45,7 +45,7 @@ Ein Planet kann mehrere Grenzen verletzen. „Einziger Grund“ heißt: dieses K
 - **Was der Katalog sieht.** Transit- und Radialgeschwindigkeitsmessungen finden bevorzugt große, heiße, sternnahe Planeten. Der hohe Anteil „zu heiß“ beschreibt den Katalog, nicht die Milchstraße.
 - **33 Kandidaten.** Fast alle kreisen um rote Zwerge. Nur 5 haben gemessenen Radius und gemessene Masse, bei den übrigen ist die Schwerkraft eine Schätzung mit breiter Spanne.
 - **Rangliste.** Eine Bewertung aus fünf Teilnoten (Klima, Atmosphäre, Schwerkraft, Bahn, Stern) als gewichtetes geometrisches Mittel. Vorn liegen TOI-700 d, LHS 1140 b, Wolf 1069 b, GJ 1061 d und GJ 1002 c. Eine offene Frage, die Atmosphärennote, stützt sich auf einen Preprint (Belegstufe C); deshalb gibt es die Rangliste auch ohne sie.
-- **Shortlist.** Die Karten zeigen Chance, Qualität mit Spanne und die fünf Teilnoten. Voreingestellt ist eine Chance von mindestens 50 %.
+- **Shortlist.** Die Karten zeigen Chance, Qualität mit Spanne und die fünf Teilnoten. Voreingestellt ist der Vorschlag, bei dem das Sieb endet: Stufe A und ein Erwartungswert von mindestens 50 auch in der ungünstigsten der sechs Rechnungen, das sind 13 Planeten.
 
 ## Grenzen der Analyse
 
