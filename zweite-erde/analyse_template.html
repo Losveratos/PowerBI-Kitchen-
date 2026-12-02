@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Das Planeten-Sieb · {{n_gesamt}} Planeten, jeder ein Punkt</title>
 <link rel="canonical" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse.html">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse.html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse_en.html">
+<link rel="alternate" hreflang="x-default" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse.html">
 <meta name="description" content="Interaktive Analyse zu {{n_gesamt}} Exoplaneten: jeder Planet ein Punkt, sortierbar nach Ausschlussgrund, Entfernung, Stern oder Schwerkraft, einfärbbar und per Klick eingrenzbar, bis eine Shortlist mit {{n_liste}} Planeten übrig bleibt.">
 <link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
 <link rel="stylesheet" href="assets/zweite-erde/sieb.css?v=__SIEB_V__">
@@ -34,6 +37,8 @@ h2{font-weight:700;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.015em;color
 .fuss p+p{margin-top:10px}
 .zur-story{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--muted);margin-bottom:22px}
 .zur-story:hover{color:var(--ink)}
+.lang-switch{float:right;margin:0 0 12px 14px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--muted-chart);text-decoration:none;border:1px solid var(--ring);padding:4px 11px}
+.lang-switch:hover{color:var(--ink);border-color:var(--muted)}
 .sprung{position:absolute;left:-999px;top:0;background:var(--amber-soft);color:#16140f;padding:8px 12px;font-family:var(--mono);font-size:12px;z-index:100}
 .sprung:focus{left:8px;top:8px}
 @media (max-width:760px){
@@ -48,6 +53,7 @@ h2{font-weight:700;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.015em;color
 <a class="sprung" href="#sieb-liste">Zur Liste springen</a>
 <main>
   <header class="kopf">
+    <a class="lang-switch" href="zweite-erde-analyse_en.html" hreflang="en" lang="en">EN</a>
     <a class="zur-story" href="zweite-erde-story.html">← zur Story „Zweite Erde gesucht“</a>
     <div class="kicker">Zweite Erde gesucht · Analyse</div>
     <h1>Das Planeten-Sieb.<br><em>{{n_gesamt}}</em> Punkte, eine Liste.</h1>

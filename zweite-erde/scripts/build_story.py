@@ -32,6 +32,8 @@ import build_analyse  # noqa: E402
 
 VORLAGE = ROOT / "story_template.html"
 AUSGABE = ROOT.parent / "zweite-erde-story.html"
+AUSGABE_EN = ROOT.parent / "zweite-erde-story_en.html"
+I18N = ROOT / "i18n"
 MARKE_DATEN = "/*__DATA__*/null"
 MARKE_QUELLEN = "<!--__QUELLEN__-->"
 MARKE_V = "__SIEB_V__"      # Fingerabdruck von assets/zweite-erde/sieb*.{js,css}, siehe build_analyse.sieb_version()
@@ -47,6 +49,17 @@ def de(x, stellen=0):
     """Zahl in deutscher Schreibweise."""
     s = f"{x:,.{stellen}f}"
     return s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def en_zahl(x, stellen=0):
+    """Zahl in englischer Schreibweise (6,470 · 4.2)."""
+    return f"{x:,.{stellen}f}"
+
+
+def datum_en(t):
+    """Datum wie „1 December 2026“."""
+    t = pd.Timestamp(t)
+    return f"{t.day} {t.month_name()} {t.year}"
 
 
 def sig(x, n=3):
@@ -211,161 +224,172 @@ def main():
             sys.exit(f"Planet für den Text nicht gefunden: {name}")
         return r.iloc[0]
 
-    z = {
-        "stand_abruf": pd.Timestamp(erg["stand"]["abruf_utc"]).strftime("%d.%m.%Y"),
-        "n_archiv": de(erg["stand"]["planeten_im_archiv"]), "n_nach_freeze": de(erg["stand"]["nach_freeze_ausgenommen"]),
-        "n_gesamt": de(N), "ziehungen": de(erg["stand"]["ziehungen"]),
-        "n_sicher": de(kl["sicher_ausgeschlossen"]), "n_eher_nicht": de(kl["eher_nicht"]),
-        "n_kandidat": de(kl["kandidat"]), "n_nicht_bewertbar": de(kl["nicht_bewertbar"]),
-        "anteil_sicher": de(100 * kl["sicher_ausgeschlossen"] / N), "n_rest": de(kl["eher_nicht"] + kl["kandidat"]),
-        "n_im_bild": de(int(im_bild.sum())), "n_ohne_bild": de(int((~im_bild).sum())),
-        "n_transit": de(int(meth.get("Transit", 0))), "n_rv": de(int(meth.get("Radial Velocity", 0))),
-        "n_andere_methode": de(int(N - meth.get("Transit", 0) - meth.get("Radial Velocity", 0))),
-        "anteil_transit": de(100 * meth.get("Transit", 0) / N),
-        # alle drei Angaben über dieselben, eingezeichneten Planeten
-        "median_einstrahlung": de(b.loc[im_bild, "einstrahlung_mittel_median"].median()),
-        "median_radius": de(b.loc[im_bild, "radius_re_median"].median(), 1),
-        "anteil_mehr_licht_als_erde": de(100 * (b.loc[im_bild, "einstrahlung_mittel_median"] > 1).mean()),
-        # Power BI: eine logarithmische Achse zeigt keine Null, deshalb zählen dort nur Planeten mit Einstrahlung über 0
-        "n_im_bild_log": de(int((im_bild & (b["einstrahlung_mittel_median"] > 0)).sum())),
-        "n_radius_geschaetzt": de(int((im_bild & (b["datenlage"] == DATENLAGE[2])).sum())),
-        "median_einstrahlung_log": de(b.loc[im_log, "einstrahlung_mittel_median"].median()),
-        "median_radius_log": de(b.loc[im_log, "radius_re_median"].median(), 1),
-        "anteil_mehr_licht_log": de(100 * (b.loc[im_log, "einstrahlung_mittel_median"] > 1).mean()),
-        "n_transit_log": de(int((im_log & (b["discoverymethod"] == "Transit")).sum())),
-        "n_rv_log": de(int((im_log & (b["discoverymethod"] == "Radial Velocity")).sum())),
-        "anteil_transit_log": de(100 * (im_log & (b["discoverymethod"] == "Transit")).sum() / im_log.sum()),
-        "n_radius_geschaetzt_log": de(int((im_log & (b["datenlage"] == DATENLAGE[2])).sum())),
-        "rest_nach_heiss_log": de(int((im_log & (b["stufe"] != 0)).sum())),
-        "rest_nach_boden_log": de(int((im_log & ~b["stufe"].isin([0, 1])).sum())),
-        "rest_nach_sieb_log": de(int((im_log & (b["klasse"] != "sicher_ausgeschlossen")).sum())),
-        "sieb_zu_heiss": de(n_stufe.get(0, 0)), "sieb_boden": de(n_stufe.get(1, 0)), "sieb_kalt": de(n_stufe.get(2, 0)),
-        "sieb_stern": de(n_stufe.get(3, 0)), "sieb_schwerkraft": de(n_stufe.get(4, 0)), "sieb_luftlos": de(n_stufe.get(5, 0)),
-        "sieb_zusammen": de(n_stufe.get(6, 0)),
-        "sieb_kalt_stern_rest": de(sum(n_stufe.get(i, 0) for i in (2, 3, 4, 5, 6))),
-        "rest_nach_heiss": de(N - n_stufe.get(0, 0)), "rest_nach_boden": de(N - n_stufe.get(0, 0) - n_stufe.get(1, 0)),
-        "rest_nach_sieb": de(N - kl["sicher_ausgeschlossen"]),
-        "krit_zu_heiss": de(jk["zu_heiss"]["sicher_verletzt"]), "krit_boden": de(jk["kein_fester_boden"]["sicher_verletzt"]),
-        "krit_kalt": de(jk["zu_kalt"]["sicher_verletzt"]), "krit_stern": de(jk["stern"]["sicher_verletzt"]),
-        "krit_schwerkraft": de(jk["schwerkraft"]["sicher_verletzt"]), "krit_luftlos": de(jk["luftlos"]["sicher_verletzt"]),
-        "allein_zu_heiss": de(jk["zu_heiss"]["einziger_grund"]), "allein_boden": de(jk["kein_fester_boden"]["einziger_grund"]),
-        "allein_kalt": de(jk["zu_kalt"]["einziger_grund"]), "allein_stern": de(jk["stern"]["einziger_grund"]),
-        "allein_schwerkraft": de(jk["schwerkraft"]["einziger_grund"]), "allein_luftlos": de(jk["luftlos"]["einziger_grund"]),
-        "n_mr": de(len(mr)), "n_mr_ueber_4g": de(int((mr["schwerkraft_g_median"] > 4).sum())),
-        "n_mr_sicher_4g": de(int((mr["p_schwerkraft"] >= lauf_sicher).sum())),
-        "n_mr_fels": de(int((mr["p_felsig"] >= 0.5).sum())),
-        "g4_median_mj": de(sk["sicher_ueber_4g_median_jupitermassen"]),
-        "g4_anteil_2mj": de(100 * sk["sicher_ueber_4g_anteil_ab_2_jupitermassen"]),
-        "n_fels": de(sk["wahrscheinlich_gestein"]), "n_fels_2g": de(sk["wahrscheinlich_gestein_und_ueber_2g"]),
-        "anteil_fels_2g": de(100 * sk["wahrscheinlich_gestein_und_ueber_2g"] / sk["wahrscheinlich_gestein"]),
-        "fels_max_name": fels_max["pl_name"], "fels_max_g": de(fels_max["schwerkraft_g_median"], 1),
-        "n_fels_sicher_4g": de(sk["sicher_ueber_4g_und_sicher_gestein"]),
-        "kand_g_median": de(sk["kandidaten_median_g"], 1),
-        "kand_g_von": de(sk["kandidaten_g_p05_p95"][0], 1), "kand_g_bis": de(sk["kandidaten_g_p05_p95"][1], 1),
-        "kand_m": de(kd["nach_sternklasse"].get("M", 0)), "kand_k": de(kd["nach_sternklasse"].get("K", 0)),
-        "kand_g_sterne": de(kd["nach_sternklasse"].get("G", 0)),
-        "kand_gemessen": de(kd["nach_datenlage"].get(DATENLAGE[0], 0)),
-        "kand_lj_median": de(kd["entfernung_lj_median"]),
-        "naechster_name": nah["pl_name"], "naechster_lj": de(nah["sy_dist"] * LJ_JE_PARSEC, 1),
-        "esi_n": de(erg["esi_vergleich"]["planeten_mit_esi_ab_0_8"]),
-        "esi_kandidat": de(erg["esi_vergleich"]["klassen_je_esi_schwelle"]["0.8"].get("kandidat", 0)),
-        "esi_eher_nicht": de(erg["esi_vergleich"]["klassen_je_esi_schwelle"]["0.8"].get("eher_nicht", 0)),
-        "esi_07_sicher": de(erg["esi_vergleich"]["klassen_je_esi_schwelle"]["0.7"].get("sicher_ausgeschlossen", 0)),
-        "esi_spearman": de(erg["esi_vergleich"]["rangkorrelation_spearman_bewertete"], 2),
-        "genau_mittel": de(100 * erg["rechengenauigkeit"]["mittlere_abweichung_strittige"], 1),
-        "n_strittig": de(erg["rechengenauigkeit"]["strittige_planeten"]),
-        "ziehungen_fein": de(erg["stand"]["ziehungen_fein"]), "n_fein": de(erg["rechengenauigkeit"]["planeten_fein"]),
-        "n_kand_streng": de(erg["szenarien"]["kandidaten_streng"]), "n_kand_grosszuegig": de(erg["szenarien"]["kandidaten_grosszuegig"]),
-        "n_kand_alle_drei": de(erg["szenarien"]["kandidaten_in_allen_drei"]),
-        "genau_wechsel": de(erg["rechengenauigkeit"]["klassenwechsel_sicher_ausgeschlossen_zwischen_haelften"]),
-        "gewichte_ziehungen": de(ann["robustheit"]["gewichte_ziehungen"]),
-        "hz_innen": de(hz_sonne["innen_opt"], 2), "hz_aussen": de(hz_sonne["aussen_opt"], 2),
-    }
-    for i, r in enumerate(rangliste[:5], 1):
-        z[f"top{i}"] = r["name"]
-        z[f"top{i}_erw"] = de(r["erw"])
-    ohne = sorted(rangliste, key=lambda r: r["rang_ohne"])
-    for i, r in enumerate(ohne[:3], 1):
-        z[f"ohne{i}"] = r["name"]
-        z[f"ohne{i}_rang"] = de(r["rang"])
-        z[f"ohne{i}_erw"] = de(r["erw_ohne"], 1)
-    ohne_abstand = abs(ohne[0]["erw_ohne"] - ohne[1]["erw_ohne"])
-    # Sätze, deren Wortlaut vom Ergebnis abhängt
-    n4 = sk["sicher_ueber_4g_und_sicher_gestein"]
-    z["satz_fels_4g"] = ("Kein Planet, der sicher Gestein ist, liegt sicher über 4 g." if n4 == 0 else
-                         f"{de(n4)} Planeten, die sicher Gestein sind, liegen sicher über 4 g.")
-    # Gegenprobe zur Schwerkraft: wahrscheinliche Gesteinsplaneten, die im Mittel über 4 g liegen
-    fels = b[(b["p_felsig"] >= 0.5) & ~b["dichte_unplausibel"]]
-    ueber4 = fels[fels["schwerkraft_g_median"] > 4].sort_values("schwerkraft_g_median", ascending=False)
-    z["n_fels_ueber4_mittel"] = de(len(ueber4))
-    z["fels_ueber4_namen"] = " und ".join(ueber4["pl_name"].head(2)) if len(ueber4) else "keiner"
-    z["n_fels_gemessen"] = de(int((fels["datenlage"] == DATENLAGE[0]).sum()))
-    ga, gb = ann["gestein"]["otegi_felsig"]["R_von_M"]
-    m_max = ann["ausschluss"]["kein_fester_boden"]["masse_max_me"]
-    z["g_gesteinslinie_max"] = de(m_max / (ga * m_max ** gb) ** 2, 1)
-    z["kand_g_min"] = de(kand["schwerkraft_g_median"].min(), 1)
-    z["kand_g_max"] = de(kand["schwerkraft_g_median"].max(), 1)
-    # „nur zu heiß“: wie viele davon wahrscheinlich Gestein sind, und wie viele bei roten Zwergen knapp über der Grenze
-    andere = [k for k in SIEB if k != "zu_heiss"]
-    nur_heiss = b[(b["p_zu_heiss"] >= lauf_sicher) & (b[["p_" + k for k in andere]] < 0.5).all(axis=1)]
-    z["allein_zu_heiss_fels"] = de(int((nur_heiss["p_felsig"] >= 0.5).sum()))
-    knapp = b[(b["klasse"] == "sicher_ausgeschlossen") & (b["sichere_gruende"] == "zu_heiss") & (b["sternklasse"] == "M")
-              & (b["einstrahlung_mittel_median"] / b["hz_innen_optimistisch"] < 2)]
-    z["n_heiss_knapp_m"] = de(len(knapp))
-    z["heiss_knapp_beispiele"] = " und ".join(knapp[knapp["p_felsig"] >= 0.5].sort_values("sy_dist")["pl_name"].head(2))
-    z["mars_rang"] = de(int((rest["erwartungswert"] > probe_note("Mars", erg)).sum()) + 1)
-    ng = kd["nach_sternklasse"].get("G", 0)
-    z["satz_sonnenaehnlich"] = ("keiner um einen Stern wie die Sonne" if ng == 0 else
-                                f"{de(ng)} um einen Stern wie die Sonne")
-    # Aussagen, die in der Vorlage ausgeschrieben sind: Lauf abbrechen, wenn die Daten sie nicht mehr tragen
-    feste = [(n4 == 0, "Hero und Fazit: kein Gesteinsplanet sicher über 4 g"),
-             (n_stufe.get(4, 0) == 0 and n_stufe.get(5, 0) == 0, "Akt 2: Schwerkraft und luftlos sieben niemanden neu aus"),
-             (kl["sicher_ausgeschlossen"] / N > 0.9, "Hero: fast alle sicher ausgeschlossen"),
-             (len(ueber4) >= 2, "Akt 3: mindestens zwei wahrscheinliche Gesteinsplaneten im Mittel über 4 g (Satzbau)"),
-             (len(knapp[knapp["p_felsig"] >= 0.5]) >= 2, "Grenzen-Karte: zwei Beispiele knapp zu heißer Planeten"),
-             (sk["sicher_ueber_4g_anteil_ab_2_jupitermassen"] > 0.9 and jk["schwerkraft"]["einziger_grund"] == 0,
-              "Akt 3 und Fazit: über 4 g fast nur Riesen, Schwerkraft nie einziger Grund"),
-             (ohne_abstand < 1, "Akt 5, Fazit, Power BI: ohne Atmosphärennote liegen die ersten beiden praktisch gleichauf"),
-             (probe_ok(erg), "Probe: Erde besteht, Venus zu heiß, Merkur zu heiß und luftlos, Mond luftlos, jenseits des Mars zu kalt")]
-    for ok, was in feste:
-        if not ok:
-            sys.exit("Ausgeschriebene Aussage stimmt nicht mehr: " + was)
-    for kurz, name in [("k452", "Kepler-452 b"), ("k2_18", "K2-18 b"), ("k22", "Kepler-22 b"), ("tr_e", "TRAPPIST-1 e"),
-                       ("prox", "Proxima Cen b"), ("toi700", "TOI-700 d"), ("lhs1140", "LHS 1140 b")]:
-        r = planet(name)
-        z[f"{kurz}_chance"] = de(100 * r["chance"])
-        z[f"{kurz}_qual"] = de(r["qualitaet"])
-        z[f"{kurz}_erw"] = de(r["erwartungswert"])
-        z[f"{kurz}_g"] = de(r["schwerkraft_g_median"], 1)
-        z[f"{kurz}_lj"] = de(r["sy_dist"] * LJ_JE_PARSEC, 1 if r["sy_dist"] * LJ_JE_PARSEC < 20 else 0)
-        z[f"{kurz}_rang"] = de(r["rang"]) if np.isfinite(r["rang"]) else "–"
-        z[f"{kurz}_rang_ohne"] = de(r["rang_ohne_atmosphaerennote"]) if np.isfinite(r["rang_ohne_atmosphaerennote"]) else "–"
-        z[f"{kurz}_radius"] = de(r["radius_re_median"], 1)
-        z[f"{kurz}_felsig"] = de(100 * r["p_felsig"])
-        z[f"{kurz}_atm"] = de(100 * r["note_atmosphaere"])
-    probe = {r["pl_name"]: r for r in erg["probe_sonnensystem"]}
-    z["erde_note"] = de(probe["Erde"]["erwartungswert"])
-    z["mars_note"] = de(probe["Mars"]["erwartungswert"])
-    z["mars_g"] = de(probe["Mars"]["schwerkraft_g_median"], 2)
-    z["n_probe"] = de(len(probe))
-    z["n_kurz_nah"] = de(int(((b["klasse"] == "kandidat") & (b["sy_dist"] * LJ_JE_PARSEC <= 20)).sum()))
-    # Vorschlag für die Shortlist aus dem Analyse-Dataset: Stufe A und Erwartungswert mindestens 50 im schlechtesten Szenario
-    z["n_stufe_a"] = de(int((ana["shortlist_stufe"] == "A_kern").sum()))
-    z["n_shortlist"] = de(int(((ana["shortlist_stufe"] == "A_kern") & (ana["erwartungswert_min"] >= 50)).sum()))
-    z["n_stufe_abc"] = de(int(ana["shortlist_stufe"].isin(["A_kern", "B_erweitert", "C_beobachten"]).sum()))
-    # Der Weg im Planeten-Sieb (assets/zweite-erde/sieb-daten.js): Stufen und Zahlen müssen zum Text passen
-    sieb_js = build_analyse.SIEB_DATEN.read_text(encoding="utf-8")
-    weg = json.loads(sieb_js[sieb_js.index("=") + 1:].strip().rstrip(";"))["weg"]
-    z["sieb_stufen"] = de(len(weg))
-    z["sieb_weg_ohne_ausschluss"] = de(weg[3]["n"])
-    if [w["n"] for w in weg[3:]] != [N - kl["sicher_ausgeschlossen"], kl["eher_nicht"] + kl["kandidat"], kl["kandidat"],
-                                     int((ana["shortlist_stufe"] == "A_kern").sum()),
-                                     int(((ana["shortlist_stufe"] == "A_kern") & (ana["erwartungswert_min"] >= 50)).sum())]:
-        sys.exit("Der Weg im Planeten-Sieb passt nicht zu den Zahlen der Story; zuerst build_analyse.py laufen lassen")
-    t_abruf = pd.Timestamp(erg["stand"]["abruf_utc"])
-    z["stand_abruf_en"] = f"{t_abruf.day} {t_abruf.month_name()} {t_abruf.year}"
-    z["fels_ueber4_namen_en"] = z["fels_ueber4_namen"].replace(" und ", " and ")
-    z["top10_stabil"] = de(sum(1 for r in rangliste if r["top10"] >= 99))
+    def zahlen(de, sprache="de"):
+        """Zahlen und Sätze für den Text, deutsch (de) oder englisch (en) geschrieben, mit denselben Schlüsseln."""
+        en = sprache == "en"
+        z = {
+            "stand_abruf": datum_en(erg["stand"]["abruf_utc"]) if en else pd.Timestamp(erg["stand"]["abruf_utc"]).strftime("%d.%m.%Y"),
+            "n_archiv": de(erg["stand"]["planeten_im_archiv"]), "n_nach_freeze": de(erg["stand"]["nach_freeze_ausgenommen"]),
+            "n_gesamt": de(N), "ziehungen": de(erg["stand"]["ziehungen"]),
+            "n_sicher": de(kl["sicher_ausgeschlossen"]), "n_eher_nicht": de(kl["eher_nicht"]),
+            "n_kandidat": de(kl["kandidat"]), "n_nicht_bewertbar": de(kl["nicht_bewertbar"]),
+            "anteil_sicher": de(100 * kl["sicher_ausgeschlossen"] / N), "n_rest": de(kl["eher_nicht"] + kl["kandidat"]),
+            "n_im_bild": de(int(im_bild.sum())), "n_ohne_bild": de(int((~im_bild).sum())),
+            "n_transit": de(int(meth.get("Transit", 0))), "n_rv": de(int(meth.get("Radial Velocity", 0))),
+            "n_andere_methode": de(int(N - meth.get("Transit", 0) - meth.get("Radial Velocity", 0))),
+            "anteil_transit": de(100 * meth.get("Transit", 0) / N),
+            # alle drei Angaben über dieselben, eingezeichneten Planeten
+            "median_einstrahlung": de(b.loc[im_bild, "einstrahlung_mittel_median"].median()),
+            "median_radius": de(b.loc[im_bild, "radius_re_median"].median(), 1),
+            "anteil_mehr_licht_als_erde": de(100 * (b.loc[im_bild, "einstrahlung_mittel_median"] > 1).mean()),
+            # Power BI: eine logarithmische Achse zeigt keine Null, deshalb zählen dort nur Planeten mit Einstrahlung über 0
+            "n_im_bild_log": de(int((im_bild & (b["einstrahlung_mittel_median"] > 0)).sum())),
+            "n_radius_geschaetzt": de(int((im_bild & (b["datenlage"] == DATENLAGE[2])).sum())),
+            "median_einstrahlung_log": de(b.loc[im_log, "einstrahlung_mittel_median"].median()),
+            "median_radius_log": de(b.loc[im_log, "radius_re_median"].median(), 1),
+            "anteil_mehr_licht_log": de(100 * (b.loc[im_log, "einstrahlung_mittel_median"] > 1).mean()),
+            "n_transit_log": de(int((im_log & (b["discoverymethod"] == "Transit")).sum())),
+            "n_rv_log": de(int((im_log & (b["discoverymethod"] == "Radial Velocity")).sum())),
+            "anteil_transit_log": de(100 * (im_log & (b["discoverymethod"] == "Transit")).sum() / im_log.sum()),
+            "n_radius_geschaetzt_log": de(int((im_log & (b["datenlage"] == DATENLAGE[2])).sum())),
+            "rest_nach_heiss_log": de(int((im_log & (b["stufe"] != 0)).sum())),
+            "rest_nach_boden_log": de(int((im_log & ~b["stufe"].isin([0, 1])).sum())),
+            "rest_nach_sieb_log": de(int((im_log & (b["klasse"] != "sicher_ausgeschlossen")).sum())),
+            "sieb_zu_heiss": de(n_stufe.get(0, 0)), "sieb_boden": de(n_stufe.get(1, 0)), "sieb_kalt": de(n_stufe.get(2, 0)),
+            "sieb_stern": de(n_stufe.get(3, 0)), "sieb_schwerkraft": de(n_stufe.get(4, 0)), "sieb_luftlos": de(n_stufe.get(5, 0)),
+            "sieb_zusammen": de(n_stufe.get(6, 0)),
+            "sieb_kalt_stern_rest": de(sum(n_stufe.get(i, 0) for i in (2, 3, 4, 5, 6))),
+            "rest_nach_heiss": de(N - n_stufe.get(0, 0)), "rest_nach_boden": de(N - n_stufe.get(0, 0) - n_stufe.get(1, 0)),
+            "rest_nach_sieb": de(N - kl["sicher_ausgeschlossen"]),
+            "krit_zu_heiss": de(jk["zu_heiss"]["sicher_verletzt"]), "krit_boden": de(jk["kein_fester_boden"]["sicher_verletzt"]),
+            "krit_kalt": de(jk["zu_kalt"]["sicher_verletzt"]), "krit_stern": de(jk["stern"]["sicher_verletzt"]),
+            "krit_schwerkraft": de(jk["schwerkraft"]["sicher_verletzt"]), "krit_luftlos": de(jk["luftlos"]["sicher_verletzt"]),
+            "allein_zu_heiss": de(jk["zu_heiss"]["einziger_grund"]), "allein_boden": de(jk["kein_fester_boden"]["einziger_grund"]),
+            "allein_kalt": de(jk["zu_kalt"]["einziger_grund"]), "allein_stern": de(jk["stern"]["einziger_grund"]),
+            "allein_schwerkraft": de(jk["schwerkraft"]["einziger_grund"]), "allein_luftlos": de(jk["luftlos"]["einziger_grund"]),
+            "n_mr": de(len(mr)), "n_mr_ueber_4g": de(int((mr["schwerkraft_g_median"] > 4).sum())),
+            "n_mr_sicher_4g": de(int((mr["p_schwerkraft"] >= lauf_sicher).sum())),
+            "n_mr_fels": de(int((mr["p_felsig"] >= 0.5).sum())),
+            "g4_median_mj": de(sk["sicher_ueber_4g_median_jupitermassen"]),
+            "g4_anteil_2mj": de(100 * sk["sicher_ueber_4g_anteil_ab_2_jupitermassen"]),
+            "n_fels": de(sk["wahrscheinlich_gestein"]), "n_fels_2g": de(sk["wahrscheinlich_gestein_und_ueber_2g"]),
+            "anteil_fels_2g": de(100 * sk["wahrscheinlich_gestein_und_ueber_2g"] / sk["wahrscheinlich_gestein"]),
+            "fels_max_name": fels_max["pl_name"], "fels_max_g": de(fels_max["schwerkraft_g_median"], 1),
+            "n_fels_sicher_4g": de(sk["sicher_ueber_4g_und_sicher_gestein"]),
+            "kand_g_median": de(sk["kandidaten_median_g"], 1),
+            "kand_g_von": de(sk["kandidaten_g_p05_p95"][0], 1), "kand_g_bis": de(sk["kandidaten_g_p05_p95"][1], 1),
+            "kand_m": de(kd["nach_sternklasse"].get("M", 0)), "kand_k": de(kd["nach_sternklasse"].get("K", 0)),
+            "kand_g_sterne": de(kd["nach_sternklasse"].get("G", 0)),
+            "kand_gemessen": de(kd["nach_datenlage"].get(DATENLAGE[0], 0)),
+            "kand_lj_median": de(kd["entfernung_lj_median"]),
+            "naechster_name": nah["pl_name"], "naechster_lj": de(nah["sy_dist"] * LJ_JE_PARSEC, 1),
+            "esi_n": de(erg["esi_vergleich"]["planeten_mit_esi_ab_0_8"]),
+            "esi_kandidat": de(erg["esi_vergleich"]["klassen_je_esi_schwelle"]["0.8"].get("kandidat", 0)),
+            "esi_eher_nicht": de(erg["esi_vergleich"]["klassen_je_esi_schwelle"]["0.8"].get("eher_nicht", 0)),
+            "esi_07_sicher": de(erg["esi_vergleich"]["klassen_je_esi_schwelle"]["0.7"].get("sicher_ausgeschlossen", 0)),
+            "esi_spearman": de(erg["esi_vergleich"]["rangkorrelation_spearman_bewertete"], 2),
+            "genau_mittel": de(100 * erg["rechengenauigkeit"]["mittlere_abweichung_strittige"], 1),
+            "n_strittig": de(erg["rechengenauigkeit"]["strittige_planeten"]),
+            "ziehungen_fein": de(erg["stand"]["ziehungen_fein"]), "n_fein": de(erg["rechengenauigkeit"]["planeten_fein"]),
+            "n_kand_streng": de(erg["szenarien"]["kandidaten_streng"]), "n_kand_grosszuegig": de(erg["szenarien"]["kandidaten_grosszuegig"]),
+            "n_kand_alle_drei": de(erg["szenarien"]["kandidaten_in_allen_drei"]),
+            "genau_wechsel": de(erg["rechengenauigkeit"]["klassenwechsel_sicher_ausgeschlossen_zwischen_haelften"]),
+            "gewichte_ziehungen": de(ann["robustheit"]["gewichte_ziehungen"]),
+            "hz_innen": de(hz_sonne["innen_opt"], 2), "hz_aussen": de(hz_sonne["aussen_opt"], 2),
+        }
+        for i, r in enumerate(rangliste[:5], 1):
+            z[f"top{i}"] = r["name"]
+            z[f"top{i}_erw"] = de(r["erw"])
+        ohne = sorted(rangliste, key=lambda r: r["rang_ohne"])
+        for i, r in enumerate(ohne[:3], 1):
+            z[f"ohne{i}"] = r["name"]
+            z[f"ohne{i}_rang"] = de(r["rang"])
+            z[f"ohne{i}_erw"] = de(r["erw_ohne"], 1)
+        ohne_abstand = abs(ohne[0]["erw_ohne"] - ohne[1]["erw_ohne"])
+        # Sätze, deren Wortlaut vom Ergebnis abhängt
+        n4 = sk["sicher_ueber_4g_und_sicher_gestein"]
+        z["satz_fels_4g"] = ("No planet that is certainly rocky lies certainly above 4 g." if en and n4 == 0 else
+                             f"{de(n4)} planets that are certainly rocky lie certainly above 4 g." if en else
+                             "Kein Planet, der sicher Gestein ist, liegt sicher über 4 g." if n4 == 0 else
+                             f"{de(n4)} Planeten, die sicher Gestein sind, liegen sicher über 4 g.")
+        # Gegenprobe zur Schwerkraft: wahrscheinliche Gesteinsplaneten, die im Mittel über 4 g liegen
+        fels = b[(b["p_felsig"] >= 0.5) & ~b["dichte_unplausibel"]]
+        ueber4 = fels[fels["schwerkraft_g_median"] > 4].sort_values("schwerkraft_g_median", ascending=False)
+        z["n_fels_ueber4_mittel"] = de(len(ueber4))
+        z["fels_ueber4_namen"] = (" and " if en else " und ").join(ueber4["pl_name"].head(2)) if len(ueber4) else ("none" if en else "keiner")
+        z["n_fels_gemessen"] = de(int((fels["datenlage"] == DATENLAGE[0]).sum()))
+        ga, gb = ann["gestein"]["otegi_felsig"]["R_von_M"]
+        m_max = ann["ausschluss"]["kein_fester_boden"]["masse_max_me"]
+        z["g_gesteinslinie_max"] = de(m_max / (ga * m_max ** gb) ** 2, 1)
+        z["kand_g_min"] = de(kand["schwerkraft_g_median"].min(), 1)
+        z["kand_g_max"] = de(kand["schwerkraft_g_median"].max(), 1)
+        # „nur zu heiß“: wie viele davon wahrscheinlich Gestein sind, und wie viele bei roten Zwergen knapp über der Grenze
+        andere = [k for k in SIEB if k != "zu_heiss"]
+        nur_heiss = b[(b["p_zu_heiss"] >= lauf_sicher) & (b[["p_" + k for k in andere]] < 0.5).all(axis=1)]
+        z["allein_zu_heiss_fels"] = de(int((nur_heiss["p_felsig"] >= 0.5).sum()))
+        knapp = b[(b["klasse"] == "sicher_ausgeschlossen") & (b["sichere_gruende"] == "zu_heiss") & (b["sternklasse"] == "M")
+                  & (b["einstrahlung_mittel_median"] / b["hz_innen_optimistisch"] < 2)]
+        z["n_heiss_knapp_m"] = de(len(knapp))
+        z["heiss_knapp_beispiele"] = (" and " if en else " und ").join(knapp[knapp["p_felsig"] >= 0.5].sort_values("sy_dist")["pl_name"].head(2))
+        z["mars_rang"] = de(int((rest["erwartungswert"] > probe_note("Mars", erg)).sum()) + 1)
+        ng = kd["nach_sternklasse"].get("G", 0)
+        z["satz_sonnenaehnlich"] = ("none around a star like the Sun" if en and ng == 0 else
+                                    f"{de(ng)} around a star like the Sun" if en else
+                                    "keiner um einen Stern wie die Sonne" if ng == 0 else
+                                    f"{de(ng)} um einen Stern wie die Sonne")
+        # Aussagen, die in der Vorlage ausgeschrieben sind: Lauf abbrechen, wenn die Daten sie nicht mehr tragen
+        feste = [(n4 == 0, "Hero und Fazit: kein Gesteinsplanet sicher über 4 g"),
+                 (n_stufe.get(4, 0) == 0 and n_stufe.get(5, 0) == 0, "Akt 2: Schwerkraft und luftlos sieben niemanden neu aus"),
+                 (kl["sicher_ausgeschlossen"] / N > 0.9, "Hero: fast alle sicher ausgeschlossen"),
+                 (len(ueber4) >= 2, "Akt 3: mindestens zwei wahrscheinliche Gesteinsplaneten im Mittel über 4 g (Satzbau)"),
+                 (len(knapp[knapp["p_felsig"] >= 0.5]) >= 2, "Grenzen-Karte: zwei Beispiele knapp zu heißer Planeten"),
+                 (sk["sicher_ueber_4g_anteil_ab_2_jupitermassen"] > 0.9 and jk["schwerkraft"]["einziger_grund"] == 0,
+                  "Akt 3 und Fazit: über 4 g fast nur Riesen, Schwerkraft nie einziger Grund"),
+                 (ohne_abstand < 1, "Akt 5, Fazit, Power BI: ohne Atmosphärennote liegen die ersten beiden praktisch gleichauf"),
+                 (probe_ok(erg), "Probe: Erde besteht, Venus zu heiß, Merkur zu heiß und luftlos, Mond luftlos, jenseits des Mars zu kalt")]
+        for ok, was in feste:
+            if not ok:
+                sys.exit("Ausgeschriebene Aussage stimmt nicht mehr: " + was)
+        for kurz, name in [("k452", "Kepler-452 b"), ("k2_18", "K2-18 b"), ("k22", "Kepler-22 b"), ("tr_e", "TRAPPIST-1 e"),
+                           ("prox", "Proxima Cen b"), ("toi700", "TOI-700 d"), ("lhs1140", "LHS 1140 b")]:
+            r = planet(name)
+            z[f"{kurz}_chance"] = de(100 * r["chance"])
+            z[f"{kurz}_qual"] = de(r["qualitaet"])
+            z[f"{kurz}_erw"] = de(r["erwartungswert"])
+            z[f"{kurz}_g"] = de(r["schwerkraft_g_median"], 1)
+            z[f"{kurz}_lj"] = de(r["sy_dist"] * LJ_JE_PARSEC, 1 if r["sy_dist"] * LJ_JE_PARSEC < 20 else 0)
+            z[f"{kurz}_rang"] = de(r["rang"]) if np.isfinite(r["rang"]) else "–"
+            z[f"{kurz}_rang_ohne"] = de(r["rang_ohne_atmosphaerennote"]) if np.isfinite(r["rang_ohne_atmosphaerennote"]) else "–"
+            z[f"{kurz}_radius"] = de(r["radius_re_median"], 1)
+            z[f"{kurz}_felsig"] = de(100 * r["p_felsig"])
+            z[f"{kurz}_atm"] = de(100 * r["note_atmosphaere"])
+        probe = {r["pl_name"]: r for r in erg["probe_sonnensystem"]}
+        z["erde_note"] = de(probe["Erde"]["erwartungswert"])
+        z["mars_note"] = de(probe["Mars"]["erwartungswert"])
+        z["mars_g"] = de(probe["Mars"]["schwerkraft_g_median"], 2)
+        z["n_probe"] = de(len(probe))
+        z["n_kurz_nah"] = de(int(((b["klasse"] == "kandidat") & (b["sy_dist"] * LJ_JE_PARSEC <= 20)).sum()))
+        # Vorschlag für die Shortlist aus dem Analyse-Dataset: Stufe A und Erwartungswert mindestens 50 im schlechtesten Szenario
+        z["n_stufe_a"] = de(int((ana["shortlist_stufe"] == "A_kern").sum()))
+        z["n_shortlist"] = de(int(((ana["shortlist_stufe"] == "A_kern") & (ana["erwartungswert_min"] >= 50)).sum()))
+        z["n_stufe_abc"] = de(int(ana["shortlist_stufe"].isin(["A_kern", "B_erweitert", "C_beobachten"]).sum()))
+        # Der Weg im Planeten-Sieb (assets/zweite-erde/sieb-daten.js): Stufen und Zahlen müssen zum Text passen
+        sieb_js = build_analyse.SIEB_DATEN.read_text(encoding="utf-8")
+        weg = json.loads(sieb_js[sieb_js.index("=") + 1:].strip().rstrip(";"))["weg"]
+        z["sieb_stufen"] = de(len(weg))
+        z["sieb_weg_ohne_ausschluss"] = de(weg[3]["n"])
+        if [w["n"] for w in weg[3:]] != [N - kl["sicher_ausgeschlossen"], kl["eher_nicht"] + kl["kandidat"], kl["kandidat"],
+                                         int((ana["shortlist_stufe"] == "A_kern").sum()),
+                                         int(((ana["shortlist_stufe"] == "A_kern") & (ana["erwartungswert_min"] >= 50)).sum())]:
+            sys.exit("Der Weg im Planeten-Sieb passt nicht zu den Zahlen der Story; zuerst build_analyse.py laufen lassen")
+        t_abruf = pd.Timestamp(erg["stand"]["abruf_utc"])
+        z["stand_abruf_en"] = f"{t_abruf.day} {t_abruf.month_name()} {t_abruf.year}"
+        z["fels_ueber4_namen_en"] = z["fels_ueber4_namen"].replace(" und ", " and ")
+        z["top10_stabil"] = de(sum(1 for r in rangliste if r["top10"] >= 99))
+        return z
+
+    z = zahlen(de)
+    z_en = zahlen(en_zahl, "en")
 
     daten = {
         "meta": {"stand": z["stand_abruf"], "n": N, "klassen": KLASSEN, "sieb": SIEB, "datenlage": DATENLAGE,
@@ -401,15 +425,17 @@ def main():
                 sammle(v)
     sammle(ann)
     genutzt = list(dict.fromkeys(genutzt + ["esi_phl_zwei_parameter", "referenz_sonnensystem"]))
-    zeilen = []
-    for qid in genutzt:
-        if qid not in quellen:
-            sys.exit(f"annahmen.json verweist auf unbekannte Quelle: {qid}")
-        q = quellen[qid]
-        link = f' <a href="{html.escape(q["url"])}" rel="noopener">Link</a>' if q.get("url") else ""
-        zeilen.append(f'<tr><td>{html.escape(q["thema"])}</td><td>{html.escape(q["quelle"])}{link}</td>'
-                      f'<td class="num">{html.escape(q["belegstufe"])}</td></tr>')
-    quellen_html = "\n".join(zeilen)
+    def quellen_tabelle(t=lambda x, ort: x):
+        zeilen = []
+        for qid in genutzt:
+            if qid not in quellen:
+                sys.exit(f"annahmen.json verweist auf unbekannte Quelle: {qid}")
+            q = quellen[qid]
+            link = f' <a href="{html.escape(q["url"])}" rel="noopener">Link</a>' if q.get("url") else ""
+            zeilen.append(f'<tr><td>{html.escape(t(q["thema"], "quelle.thema"))}</td><td>{html.escape(t(q["quelle"], "quelle"))}{link}</td>'
+                          f'<td class="num">{html.escape(q["belegstufe"])}</td></tr>')
+        return "\n".join(zeilen)
+    quellen_html = quellen_tabelle()
 
     # ---------- Seite schreiben
     tpl = VORLAGE.read_text(encoding="utf-8")
@@ -426,6 +452,34 @@ def main():
     AUSGABE.write_text(seite, encoding="utf-8")
     print(f"✓ {AUSGABE.name} · {AUSGABE.stat().st_size / 1024:.0f} KB · {len(planeten)} Planeten · "
           f"{len(set(re.findall(r'{{([a-z0-9_]+)}}', tpl)))} Platzhalter")
+
+    # ---------- Englische Fassung: dieselbe Vorlage, Texte aus zweite-erde/i18n/, Zahlen englisch geschrieben.
+    # Die Daten sind dieselben; nur Beschriftungen in den Daten (Körper des Sonnensystems, Entfernungsklassen) und die
+    # Quellenliste werden übersetzt. Das Sieb lädt sieb.en.js und sieb-labels.en.js (beide von build_analyse.py).
+    import i18n
+    probleme = []
+    wb, wb_daten = i18n.lade(I18N / "story.en.txt"), i18n.lade(I18N / "story-daten.en.txt")
+    t = lambda x, ort: i18n.wert(wb_daten, x, ort, probleme)
+    daten_en = dict(daten, meta=dict(daten["meta"], stand=z_en["stand_abruf"]), zahlen=z_en,
+                    kurz_entfernung=[t(x, "kurz_entfernung") for x in daten["kurz_entfernung"]],
+                    probe=[dict(r, name=t(r["name"], "probe")) for r in daten["probe"]],
+                    referenz=[dict(r, name=t(r["name"], "referenz")) for r in daten["referenz"]])
+    tpl_en = i18n.uebersetze(tpl, "html", wb, VORLAGE.name, probleme)
+    fehlend = sorted({m for m in re.findall(r"\{\{([a-z0-9_]+)\}\}", tpl_en) if m not in z_en})
+    if fehlend:
+        sys.exit("Platzhalter ohne Wert (englisch): " + ", ".join(fehlend))
+    seite_en = re.sub(r"\{\{([a-z0-9_]+)\}\}", lambda m: html.escape(str(z_en[m.group(1)])), tpl_en)
+    seite_en = seite_en.replace(MARKE_V, build_analyse.sieb_version("en"))
+    blob_en = json.dumps(daten_en, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    seite_en = seite_en.replace(MARKE_QUELLEN, quellen_tabelle(t))
+    probleme += i18n.deutsch_rest(seite_en, "html", [wb, wb_daten], AUSGABE_EN.name)   # ohne Datenblock (Schlüssel)
+    seite_en = seite_en.replace(MARKE_DATEN, blob_en)
+    i18n.melde(probleme, [wb, wb_daten])
+    for alt in ('href="zweite-erde-analyse.html', 'href="index.html"'):
+        if alt in seite_en:
+            sys.exit(f"Englische Story verweist noch auf die deutsche Seite: {alt}")
+    AUSGABE_EN.write_text(seite_en, encoding="utf-8")
+    print(f"✓ {AUSGABE_EN.name} · {AUSGABE_EN.stat().st_size / 1024:.0f} KB")
 
 
 if __name__ == "__main__":
