@@ -51,13 +51,17 @@ def sig(x, n=3):
     return float(f"{x:.{n}g}")
 
 
+def probe_note(name, erg):
+    return next(r["erwartungswert"] for r in erg["probe_sonnensystem"] if r["pl_name"] == name)
+
+
 def probe_ok(erg):
     """Stimmen die im Text ausgeschriebenen Urteile über das Sonnensystem?"""
     p = {r["pl_name"]: r for r in erg["probe_sonnensystem"]}
     g = lambda n: set((p[n]["sichere_gruende"] or "").split(";"))
     return (p["Erde"]["klasse"] == "kandidat" and "zu_heiss" in g("Venus") and {"zu_heiss", "luftlos"} <= g("Merkur")
             and "luftlos" in g("Mond") and p["Mars"]["klasse"] == "kandidat"
-            and all("zu_kalt" in g(n) for n in ["Jupiter", "Saturn", "Uranus", "Neptun", "Titan", "Europa", "Pluto"]))
+            and all("zu_kalt" in g(n) for n in ["Ceres", "Jupiter", "Saturn", "Uranus", "Neptun", "Titan", "Europa", "Pluto"]))
 
 
 def main():
@@ -67,6 +71,7 @@ def main():
     b = b.merge(pl, on="pl_name", how="left", validate="one_to_one")
     erg = json.loads((DATA / "ergebnis.json").read_text(encoding="utf-8"))
     quellen, ann = model.lade_parameter()
+    lauf_sicher = ann["lauf"]["schwelle_sicher"]
 
     # ---------- Siebstufe je Planet: erste sicher verletzte Grenze in fester Reihenfolge
     def stufe(r):
@@ -185,8 +190,11 @@ def main():
         "n_transit": de(int(meth.get("Transit", 0))), "n_rv": de(int(meth.get("Radial Velocity", 0))),
         "n_andere_methode": de(int(N - meth.get("Transit", 0) - meth.get("Radial Velocity", 0))),
         "anteil_transit": de(100 * meth.get("Transit", 0) / N),
-        "median_einstrahlung": de(s_med), "median_radius": de(b["radius_re_median"].median(), 1),
-        "anteil_mehr_licht_als_erde": de(100 * (b["einstrahlung_mittel_median"] > 1).sum() / im_bild.sum()),
+        # alle drei Angaben über dieselben, eingezeichneten Planeten
+        "median_einstrahlung": de(b.loc[im_bild, "einstrahlung_mittel_median"].median()),
+        "median_radius": de(b.loc[im_bild, "radius_re_median"].median(), 1),
+        "anteil_mehr_licht_als_erde": de(100 * (b.loc[im_bild, "einstrahlung_mittel_median"] > 1).mean()),
+        "n_radius_geschaetzt": de(int((im_bild & (b["datenlage"] == DATENLAGE[2])).sum())),
         "sieb_zu_heiss": de(n_stufe.get(0, 0)), "sieb_boden": de(n_stufe.get(1, 0)), "sieb_kalt": de(n_stufe.get(2, 0)),
         "sieb_stern": de(n_stufe.get(3, 0)), "sieb_schwerkraft": de(n_stufe.get(4, 0)), "sieb_luftlos": de(n_stufe.get(5, 0)),
         "sieb_zusammen": de(n_stufe.get(6, 0)),
@@ -232,8 +240,28 @@ def main():
         z[f"ohne{i}_rang"] = de(r["rang"])
     # Sätze, deren Wortlaut vom Ergebnis abhängt
     n4 = sk["sicher_ueber_4g_und_sicher_gestein"]
-    z["satz_fels_4g"] = ("Kein einziger Gesteinsplanet liegt sicher über 4 g." if n4 == 0 else
-                         f"{de(n4)} Gesteinsplaneten liegen sicher über 4 g.")
+    z["satz_fels_4g"] = ("Kein Planet, der sicher Gestein ist, liegt sicher über 4 g." if n4 == 0 else
+                         f"{de(n4)} Planeten, die sicher Gestein sind, liegen sicher über 4 g.")
+    # Gegenprobe zur Schwerkraft: wahrscheinliche Gesteinsplaneten, die im Mittel über 4 g liegen
+    fels = b[(b["p_felsig"] >= 0.5) & ~b["dichte_unplausibel"]]
+    ueber4 = fels[fels["schwerkraft_g_median"] > 4].sort_values("schwerkraft_g_median", ascending=False)
+    z["n_fels_ueber4_mittel"] = de(len(ueber4))
+    z["fels_ueber4_namen"] = " und ".join(ueber4["pl_name"].head(2)) if len(ueber4) else "keiner"
+    z["n_fels_gemessen"] = de(int((fels["datenlage"] == DATENLAGE[0]).sum()))
+    ga, gb = ann["gestein"]["otegi_felsig"]["R_von_M"]
+    m_max = ann["ausschluss"]["kein_fester_boden"]["masse_max_me"]
+    z["g_gesteinslinie_max"] = de(m_max / (ga * m_max ** gb) ** 2, 1)
+    z["kand_g_min"] = de(kand["schwerkraft_g_median"].min(), 1)
+    z["kand_g_max"] = de(kand["schwerkraft_g_median"].max(), 1)
+    # „nur zu heiß“: wie viele davon wahrscheinlich Gestein sind, und wie viele bei roten Zwergen knapp über der Grenze
+    andere = [k for k in SIEB if k != "zu_heiss"]
+    nur_heiss = b[(b["p_zu_heiss"] >= lauf_sicher) & (b[["p_" + k for k in andere]] < 0.5).all(axis=1)]
+    z["allein_zu_heiss_fels"] = de(int((nur_heiss["p_felsig"] >= 0.5).sum()))
+    knapp = b[(b["klasse"] == "sicher_ausgeschlossen") & (b["sichere_gruende"] == "zu_heiss") & (b["sternklasse"] == "M")
+              & (b["einstrahlung_mittel_median"] / b["hz_innen_optimistisch"] < 2)]
+    z["n_heiss_knapp_m"] = de(len(knapp))
+    z["heiss_knapp_beispiele"] = " und ".join(knapp[knapp["p_felsig"] >= 0.5].sort_values("sy_dist")["pl_name"].head(2))
+    z["mars_rang"] = de(int((rest["erwartungswert"] > probe_note("Mars", erg)).sum()) + 1)
     ng = kd["nach_sternklasse"].get("G", 0)
     z["satz_sonnenaehnlich"] = ("keiner um einen Stern wie die Sonne" if ng == 0 else
                                 f"{de(ng)} um einen Stern wie die Sonne")
@@ -241,9 +269,11 @@ def main():
     feste = [(n4 == 0, "Hero und Fazit: kein Gesteinsplanet sicher über 4 g"),
              (n_stufe.get(4, 0) == 0 and n_stufe.get(5, 0) == 0, "Akt 2: Schwerkraft und luftlos sieben niemanden neu aus"),
              (kl["sicher_ausgeschlossen"] / N > 0.9, "Hero: fast alle sicher ausgeschlossen"),
+             (len(ueber4) >= 2, "Akt 3: mindestens zwei wahrscheinliche Gesteinsplaneten im Mittel über 4 g (Satzbau)"),
+             (len(knapp[knapp["p_felsig"] >= 0.5]) >= 2, "Grenzen-Karte: zwei Beispiele knapp zu heißer Planeten"),
              (sk["sicher_ueber_4g_anteil_ab_2_jupitermassen"] > 0.9 and jk["schwerkraft"]["einziger_grund"] == 0,
               "Akt 3 und Fazit: über 4 g fast nur Riesen, Schwerkraft nie einziger Grund"),
-             (probe_ok(erg), "Probe: Erde besteht, Venus zu heiß, Merkur zu heiß und luftlos, Mond luftlos, ab Jupiter zu kalt")]
+             (probe_ok(erg), "Probe: Erde besteht, Venus zu heiß, Merkur zu heiß und luftlos, Mond luftlos, jenseits des Mars zu kalt")]
     for ok, was in feste:
         if not ok:
             sys.exit("Ausgeschriebene Aussage stimmt nicht mehr: " + was)

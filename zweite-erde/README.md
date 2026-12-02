@@ -145,6 +145,10 @@ stehen in `story_data.json` unter `kurzliste`.
 - Nach Textänderungen in Desktop- und Handybreite durchscrollen, weil sich Beschriftungen mit den Werten
   verschieben.
 
+**Peer-Review:** [`research/peer-review-v1.md`](research/peer-review-v1.md) fasst fünf unabhängige Gutachten
+(Exoplanetenforschung, Statistik, Faktencheck, Didaktik, Dataviz und Barrierefreiheit) zusammen, mit Entscheidungen und
+Einbauplan. Welle 0 (Sach- und Rechenfehler im Text) ist umgesetzt, die Wellen 1 bis 3 sind offen.
+
 **Noch nicht erledigt (Veröffentlichung):** Eintrag in `beitraege.html` mit Vorschaubild, Startseiten-Feed
 (`scripts/build_start_feed.js`), Markdown-Fassung unter `md/`, `llms.txt`, Sitemap und JSON-LD
 (`node scripts/build_seo.js`). In `scripts/add_site_chrome.py` und `scripts/build_seo.js` ist die Seite schon

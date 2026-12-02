@@ -320,9 +320,10 @@ footer a{color:var(--ink-2)}
   <div class="hero-inner">
     <div class="hero-eyebrow">Zweite Erde gesucht · NASA Exoplanet Archive</div>
     <h1>{{n_gesamt}} Welten.<br><em>{{n_kandidat}}</em> Kandidaten.</h1>
-    <p class="hero-sub">Wir kennen tausende Planeten bei fremden Sternen. Auf fast allen können Menschen sicher nicht leben.
-    Die Daten zeigen, woran es scheitert, was übrig bleibt und warum der bekannteste Verdacht nicht stimmt:
-    An zu hoher Schwerkraft scheitert <b style="color:var(--ink)">kein einziger Gesteinsplanet</b>.</p>
+    <p class="hero-sub">Wir kennen tausende Planeten bei fremden Sternen. Auf fast allen können Menschen nach heutigem
+    Wissen nicht leben. Die Daten zeigen, woran es scheitert, was übrig bleibt und wie sicher das Urteil ist. Ein
+    naheliegender Verdacht bestätigt sich dabei nicht: Zu hohe Schwerkraft ist
+    <b style="color:var(--ink)">fast nie der Grund</b>.</p>
     <div class="hero-meta">
       <span><b>{{n_sicher}}</b> sicher ausgeschlossen</span>
       <span><b>{{n_eher_nicht}}</b> eher nicht</span>
@@ -341,7 +342,7 @@ footer a{color:var(--ink-2)}
   <p class="lede">Wir kennen genau einen Planeten, auf dem Menschen leben können. Alles, was wir über eine zweite Erde
   sagen, ist ein Vergleich mit der ersten.</p>
   <p>Das NASA Exoplanet Archive führt <b>{{n_gesamt}} bestätigte Planeten</b> außerhalb des Sonnensystems
-  (Stand 15. November 2026). Zu jedem stehen dort ein paar Messwerte: wie groß er ist, wie schwer, wie viel Licht er
+  (Stichtag 15. November 2026, abgerufen am {{stand_abruf}}). Zu jedem stehen dort ein paar Messwerte: wie groß er ist, wie schwer, wie viel Licht er
   von seinem Stern bekommt. Mehr nicht. Kein Foto, keine Wetterkarte, keine Luftprobe.</p>
   <p>Diese Seite stellt deshalb zuerst die bescheidenere Frage: <b>Wo können wir sicher nicht leben, und warum?</b>
   Dafür gibt es veröffentlichte Grenzen. Erst danach bewerten wir, was übrig bleibt.</p>
@@ -374,8 +375,10 @@ footer a{color:var(--ink-2)}
       besten bei großen Planeten auf engen Bahnen.</p>
       <p><span class="sw" style="background:var(--amber-soft)"></span><span class="big">{{n_rv}}</span> zerren messbar
       an ihrem Stern. Das klappt am besten bei schweren Planeten.</p>
-      <p>Der Katalog ist also eine Auswahl, kein Abbild der Milchstraße. Kleine, kühle Planeten sind selten, weil sie
-      schwer zu entdecken sind.</p>
+      <p>Der Katalog ist also ein Abbild unserer Suche, nicht der Milchstraße. Kleine, kühle Planeten sind im
+      Katalog selten, weil sie schwer zu entdecken sind. Wie häufig sie wirklich sind, zeigt er nicht.</p>
+      <p>Bei <span class="big">{{n_radius_geschaetzt}}</span> Punkten ist der Radius nicht gemessen, sondern aus der
+      Masse geschätzt. Das waagerechte Band oben rechts ist deshalb zum großen Teil ein Abdruck dieser Schätzformel.</p>
     </div></div>
     <div class="step" data-idx="2"><div class="step-card">
       <span class="n">Akt 1 / Schritt 3</span>
@@ -400,12 +403,13 @@ footer a{color:var(--ink-2)}
     <div class="step" data-idx="0"><div class="step-card" style="border-top-color:var(--red)">
       <span class="n">Akt 2 / Schritt 1</span>
       <h3>Zu heiß: {{sieb_zu_heiss}} Planeten</h3>
-      <p><span class="sw" style="background:var(--red)"></span>Bekommt ein Planet deutlich mehr Licht als die Venus
-      in ihrer Frühzeit, verdampft sein Wasser und das Treibhaus läuft davon. Bei einem Stern wie der Sonne liegt die
+      <p><span class="sw" style="background:var(--red)"></span>Bekommt ein Planet mehr Licht als die Venus vor rund
+      einer Milliarde Jahren, verdampft sein Wasser und das Treibhaus läuft davon. Bei einem Stern wie der Sonne liegt die
       Grenze beim <span class="big">{{hz_innen}}-Fachen</span> der Einstrahlung auf der Erde.</p>
       <p>Das trifft <span class="big rd">{{sieb_zu_heiss}}</span> Planeten. Für
-      <span class="big">{{allein_zu_heiss}}</span> davon ist es der einzige sichere Grund: Gestein, passende Größe,
-      aber zu nah am Stern. Übrig: {{rest_nach_heiss}}.</p>
+      <span class="big">{{allein_zu_heiss}}</span> davon ist es der einzige Grund, den wir als sicher einstufen.
+      {{allein_zu_heiss_fels}} von ihnen sind wahrscheinlich Gestein: die richtige Sorte Planet, aber zu nah am
+      Stern. Übrig: {{rest_nach_heiss}}.</p>
     </div></div>
     <div class="step" data-idx="1"><div class="step-card" style="border-top-color:var(--gas)">
       <span class="n">Akt 2 / Schritt 2</span>
@@ -427,7 +431,8 @@ footer a{color:var(--ink-2)}
       Formeln. Fast alle sind schon vorher herausgefallen, neu sind es <span class="big">{{sieb_stern}}</span>.
       Das ist ein Ausschluss aus Vorsicht, kein Beweis.</p>
       <p>Schwerkraft über 4 g und fehlende Atmosphäre sieben danach <span class="big">niemanden</span> mehr aus.
-      Wer daran scheitert, ist vorher schon an etwas anderem gescheitert.</p>
+      Wer daran scheitert, ist vorher schon an etwas anderem gescheitert. {{sieb_zusammen}} weitere Planeten scheitern
+      erst an mehreren Grenzen zusammen.</p>
     </div></div>
     <div class="step" data-idx="3"><div class="step-card">
       <span class="n">Akt 2 / Schritt 4</span>
@@ -435,9 +440,10 @@ footer a{color:var(--ink-2)}
       <p><span class="big">{{n_sicher}}</span> von {{n_gesamt}} Planeten sind sicher ausgeschlossen, das sind
       {{anteil_sicher}} %. Bei <span class="big">{{n_nicht_bewertbar}}</span> fehlen Angaben für ein Urteil.</p>
       <p><span class="sw" style="background:var(--amber)"></span><span class="big">{{n_eher_nicht}}</span> verletzen
-      keine Grenze sicher, sind aber wahrscheinlich kein Gestein.</p>
+      keine Grenze sicher, haben aber weniger als 50 % Chance, meist weil sie wahrscheinlich kein Gestein sind.</p>
       <p><span class="sw" style="background:var(--amber-soft)"></span><span class="big am">{{n_kandidat}}</span>
-      bleiben als Kandidaten. Sie liegen alle im schmalen Streifen rund um die Erde.</p>
+      bleiben als Kandidaten. Sie liegen in einem schmalen Streifen rund um die Erde. Kandidat heißt: nicht
+      ausgeschlossen. Es heißt nicht: bewohnbar.</p>
     </div></div>
   </div>
 </section>
@@ -482,12 +488,14 @@ footer a{color:var(--ink-2)}
     <div class="step" data-idx="2"><div class="step-card">
       <span class="n">Akt 3 / Schritt 3</span>
       <h3>Gestein wächst mit</h3>
-      <p><span class="big am">{{satz_fels_4g}}</span> Der Grund: Ein
-      schwererer Gesteinsplanet ist auch größer, und die Schwerkraft sinkt mit dem Quadrat des Radius. Der schwerste
-      sicher gemessene, {{fels_max_name}}, kommt auf rund <span class="big">{{fels_max_g}} g</span>.</p>
-      <p>Von {{n_fels}} wahrscheinlichen Gesteinsplaneten haben <span class="big">{{n_fels_2g}}</span>
-      ({{anteil_fels_2g}} %) wahrscheinlich mehr als 2 g. Schwerkraft ist damit kein Ausschlussgrund. Sie ist eine
-      Frage, wie anstrengend das Leben wäre, und geht so in die Bewertung ein.</p>
+      <p><span class="big am">{{satz_fels_4g}}</span> Ein schwererer Gesteinsplanet wird auch größer. Seine
+      Schwerkraft steigt deshalb mit der Masse, aber viel langsamer als die Masse selbst. Gesteinsplaneten sind bis
+      etwa 25 Erdmassen beobachtet, das ergibt auf der Gesteinslinie rund {{g_gesteinslinie_max}} g.</p>
+      <p>Knapp wird es trotzdem: {{fels_max_name}} kommt auf rund <span class="big">{{fels_max_g}} g</span>, und
+      {{fels_ueber4_namen}} liegen im Mittel sogar über 4 g, nur eben nicht sicher. Wirklich gemessen ist die
+      Schwerkraft bei {{n_fels_gemessen}} der {{n_fels}} wahrscheinlichen Gesteinsplaneten; bei den übrigen folgt sie
+      aus unserer Schätzung. <span class="big">{{n_fels_2g}}</span> haben wahrscheinlich mehr als 2 g.</p>
+      <p>Schwerkraft ist damit fast nie der Ausschlussgrund. Sie ist eine Frage, wie anstrengend das Leben wäre.</p>
     </div></div>
   </div>
 </section>
@@ -497,7 +505,7 @@ footer a{color:var(--ink-2)}
   <div class="graphic">
     <div class="fig" id="g4" data-step="-1">
       <svg id="svg4" viewBox="0 0 1060 600" role="img" aria-label="Chance und Qualität der nicht ausgeschlossenen Planeten"></svg>
-      <div class="fig-title"><div class="t">Akt 4 · Chance mal Qualität</div><div class="s">{{n_rest}} Planeten ohne sicheren Ausschluss · Details: Maus/Tippen</div></div>
+      <div class="fig-title"><div class="t">Akt 4 · Chance mal Qualität</div><div class="s">{{n_rest}} bewertbare Planeten ohne sicheren Ausschluss · Details: Maus/Tippen</div></div>
     </div>
   </div>
   <div class="steps">
@@ -512,11 +520,13 @@ footer a{color:var(--ink-2)}
     </div></div>
     <div class="step" data-idx="1"><div class="step-card">
       <span class="n">Akt 4 / Schritt 2</span>
-      <h3>Die berühmten Fälle stehen links</h3>
+      <h3>Die berühmten Fälle stehen links der Mitte</h3>
       <p>Kepler-452 b wurde als „Cousin der Erde“ bekannt. Seine Bedingungen wären gut, aber mit
-      {{k452_radius}} Erdradien ist er nur zu <span class="big">{{k452_chance}} %</span> ein Gesteinsplanet.</p>
-      <p>Kepler-22 b: <span class="big">{{k22_chance}} %</span>. K2-18 b, in dessen Atmosphäre Wasserdampf gefunden
-      wurde: <span class="big">{{k2_18_chance}} %</span>, denn für Gestein ist er bei seiner Masse zu groß.</p>
+      {{k452_radius}} Erdradien liegt seine Chance bei <span class="big">{{k452_chance}} %</span>: Bei dieser Größe
+      ist nach unserer Annahme etwa jeder zweite Planet Gestein.</p>
+      <p>Kepler-22 b: <span class="big">{{k22_chance}} %</span>. K2-18 b, über dessen Atmosphäre viel berichtet
+      wurde: <span class="big">{{k2_18_chance}} %</span>, und das ist eher zu hoch gegriffen, denn für Gestein ist er
+      bei seiner Masse zu groß.</p>
       <p>Hohe Qualität nützt wenig, wenn der Planet wahrscheinlich keinen Boden hat.</p>
     </div></div>
     <div class="step" data-idx="2"><div class="step-card">
@@ -526,8 +536,8 @@ footer a{color:var(--ink-2)}
       mindestens 50 % Chance. <span class="big">{{kand_m}}</span> von ihnen kreisen um rote Zwergsterne,
       {{kand_k}} um etwas hellere, {{satz_sonnenaehnlich}}.</p>
       <p>Nur bei <span class="big am">{{kand_gemessen}}</span> (weiß umrandet) sind Masse und Radius beide gemessen.
-      Bei den anderen ist die Schwerkraft eine Schätzung: im Mittel {{kand_g_median}} g, mit einer Spanne von
-      {{kand_g_von}} bis {{kand_g_bis}} g zwischen den Kandidaten.</p>
+      Bei den anderen ist die Schwerkraft eine Schätzung. Über alle Kandidaten liegt der mittlere Wert bei
+      {{kand_g_median}} g, der kleinste bei {{kand_g_min}} g, der größte bei {{kand_g_max}} g.</p>
     </div></div>
   </div>
 </section>
@@ -544,7 +554,7 @@ footer a{color:var(--ink-2)}
     <div class="step" data-idx="0"><div class="step-card">
       <span class="n">Akt 5 / Schritt 1</span>
       <h3>{{top1}} liegt vorn</h3>
-      <p>Mit einem Erwartungswert von <span class="big am">{{top1_erw}}</span>: so groß wie die Erde, mitten in der
+      <p>Mit einem Erwartungswert von <span class="big am">{{top1_erw}}</span>: kaum größer als die Erde, in der
       habitablen Zone, {{toi700_lj}} Lichtjahre entfernt. Dahinter {{top2}} ({{top2_erw}}) und {{top3}} ({{top3_erw}}).</p>
       <p>Der nächste Kandidat überhaupt ist <span class="big">{{naechster_name}}</span> in {{naechster_lj}}
       Lichtjahren, auf Platz {{prox_rang}}.</p>
@@ -565,8 +575,8 @@ footer a{color:var(--ink-2)}
       <p>Die Gewichte der fünf Teilnoten sind unsere Festlegung. Wir haben deshalb
       <span class="big">{{gewichte_ziehungen}}</span> andere Gewichtungen durchgerechnet. Rechts steht, in wie vielen
       davon ein Planet unter den ersten zehn bleibt.</p>
-      <p><span class="big am">{{top10_stabil}}</span> Planeten schaffen das praktisch immer. Wer oben steht, steht
-      dort also nicht wegen einer bestimmten Gewichtung.</p>
+      <p><span class="big am">{{top10_stabil}}</span> Planeten schaffen das praktisch immer. Das gilt für Gewichte
+      in der Nähe unserer Wahl. Lässt man eine Teilnote ganz weg, wie in Schritt 2, kippt die Spitze.</p>
     </div></div>
   </div>
 </section>
@@ -578,8 +588,10 @@ footer a{color:var(--ink-2)}
   <p class="lede">Ein Urteil über fremde Planeten taugt nur, wenn es bei bekannten stimmt. Wir haben
   {{n_probe}} Körper des Sonnensystems durch dieselbe Rechnung geschickt.</p>
   <p>Die Erde ergibt {{erde_note}}. Die Venus scheidet als zu heiß aus, Merkur als zu heiß und luftlos, der Mond als
-  luftlos, alles ab Jupiter als zu kalt. Das passt.</p>
-  <p><b>Der Mars erreicht {{mars_note}}</b> und zeigt die Grenze des Verfahrens. Er liegt in der habitablen Zone, ist
+  luftlos, alles jenseits des Mars als zu kalt. Ein unabhängiger Test ist das nicht: Die Grenzen sind an Venus und
+  Mars geeicht, die Noten an der Erde. Die Probe zeigt, dass die Rechnung tut, was sie soll.</p>
+  <p><b>Der Mars erreicht {{mars_note}}</b>, das wäre Platz {{mars_rang}} unserer Rangliste, und zeigt die Grenze des
+  Verfahrens. Er liegt in der habitablen Zone, ist
   Gestein und hat eine Atmosphäre. Dass sie zum Atmen und Wärmen viel zu dünn ist, lässt sich aus Masse, Radius und
   Einstrahlung nicht ablesen. <b>Die Note misst Voraussetzungen, nicht den Zustand eines Planeten.</b></p>
 </section>
@@ -597,7 +609,7 @@ footer a{color:var(--ink-2)}
   <div class="kicker">Zum Auswählen</div>
   <h2>Die Shortlist: Ihre Bedingungen</h2>
   <p class="lede">Die Rangliste in Akt 5 folgt unseren Gewichten. Hier stellen Sie Ihre eigenen Bedingungen.</p>
-  <p>Zur Auswahl stehen die {{n_rest}} Planeten ohne sicheren Ausschluss. Voreingestellt ist eine Chance von
+  <p>Zur Auswahl stehen die {{n_rest}} bewertbaren Planeten ohne sicheren Ausschluss. Voreingestellt ist eine Chance von
   mindestens 50 %, das ergibt die {{n_kandidat}} Kandidaten. Wer nur in der Nachbarschaft sucht, bis 20 Lichtjahre,
   behält davon {{n_kurz_nah}}. Jede Karte zeigt Chance, Qualität mit Spanne und die fünf Teilnoten; eine rote Säule
   markiert die schwächste Stelle unter 0,5.</p>
@@ -693,15 +705,17 @@ footer a{color:var(--ink-2)}
   <p>Die Suche nach einer zweiten Erde ist vor allem ein Aussieben. <b>{{anteil_sicher}} % der bekannten Planeten
   scheiden sicher aus</b>, die meisten, weil sie zu heiß sind oder keinen festen Boden haben. Das sagt mehr über
   unsere Messmethoden als über die Milchstraße: Wir finden große, heiße Planeten leichter als kleine, kühle.</p>
-  <p><b>Die Schwerkraft ist kein Ausschlussgrund.</b> Was sicher über 4 g liegt, ist fast immer ein Gasriese und
-  scheitert in jedem Fall schon an einer anderen Grenze. Gesteinsplaneten bleiben darunter. Für die Kandidaten heißt das: etwas schwerer als gewohnt,
-  im Mittel {{kand_g_median}} g.</p>
-  <p><b>{{n_kandidat}} Kandidaten bleiben</b>, {{top1}} vorn, der nächste {{naechster_lj}} Lichtjahre entfernt. Fast
+  <p><b>Die Schwerkraft ist fast nie der Grund.</b> Was sicher über 4 g liegt, ist fast immer ein Gasriese und
+  scheitert in jedem Fall schon an einer anderen Grenze. Kein Planet, der sicher Gestein ist, liegt sicher darüber.
+  Das folgt zum Teil daraus, dass Gesteinsplaneten nur bis etwa 25 Erdmassen beobachtet sind. Für die Kandidaten heißt
+  das: etwas schwerer als gewohnt, im Mittel {{kand_g_median}} g, meist geschätzt.</p>
+  <p><b>{{n_kandidat}} Kandidaten bleiben</b>, der nächste {{naechster_lj}} Lichtjahre entfernt. {{top1}} führt,
+  solange man unserer Atmosphärennote folgt; ohne sie führt {{ohne1}}. Fast
   alle kreisen um rote Zwerge, und nur bei {{kand_gemessen}} sind Masse und Radius gemessen. Ob einer von ihnen
   bewohnbar ist, kann diese Rechnung nicht zeigen. Sie zeigt, wo sich das Nachsehen lohnt.</p>
   <p>Und sie zeigt, warum ein einzelner Ähnlichkeitswert zu wenig ist: Der verbreitete Earth Similarity Index stuft
   {{esi_n}} Planeten als sehr erdähnlich ein. {{esi_kandidat}} davon sind bei uns Kandidaten,
-  {{esi_eher_nicht}} wahrscheinlich kein Gestein.</p>
+  {{esi_eher_nicht}} haben weniger als 50 % Chance.</p>
 </section>
 
 <!-- ================= GRENZEN ================= -->
@@ -713,6 +727,7 @@ footer a{color:var(--ink-2)}
   <div class="limit-card"><h4>Eine Erde, kein Lernen</h4><p>Es gibt keinen zweiten Planeten, von dem wir wissen, dass er bewohnbar ist. Ein Modell, das Bewohnbarkeit aus Daten lernt, ist deshalb nicht möglich. Wir prüfen Grenzen, wir sagen nichts voraus.</p></div>
   <div class="limit-card"><h4>Auswahl statt Abbild</h4><p>Der Katalog enthält, was sich finden ließ. Der hohe Anteil heißer Planeten beschreibt die Suchmethoden, nicht die Milchstraße.</p></div>
   <div class="limit-card"><h4>Rote Zwerge</h4><p>Ob Planeten roter Zwerge ihre Atmosphäre behalten, ist offen. Die Atmosphärennote beruht auf einer noch nicht begutachteten Arbeit; Akt 5 zeigt die Liste auch ohne sie.</p></div>
+  <div class="limit-card"><h4>Grenzen sind nicht exakt</h4><p>„Sicher“ bezieht sich auf die Messfehler, nicht auf die Grenzen selbst. Planeten, die ihrem Stern immer dieselbe Seite zeigen, vertragen nach manchen Rechnungen mehr Licht. {{n_heiss_knapp_m}} nur wegen Hitze ausgeschlossene Planeten roter Zwerge liegen weniger als das Doppelte über der Grenze, darunter {{heiss_knapp_beispiele}}.</p></div>
   <div class="limit-card"><h4>Geschätzte Schwerkraft</h4><p>Bei den meisten Kandidaten ist nur Radius oder nur Masse gemessen. Die fehlende Größe ziehen wir aus einer Beziehung zwischen Masse und Radius, getrennt für Gestein und Gashülle.</p></div>
   <div class="limit-card"><h4>4 g ist grob</h4><p>Die Grenze stammt aus einer einzelnen Abschätzung mit stark vereinfachtem Körpermodell. Für untrainierte Menschen dürfte sie tiefer liegen. Eine Untergrenze ist nicht belegt.</p></div>
   <div class="limit-card"><h4>Festlegungen</h4><p>Die Schwelle von 95 %, die Gewichte und die Kurven der Teilnoten sind unsere Wahl. Ein anderer Wert ändert einzelne Einstufungen an der Grenze; {{genau_wechsel}} Planeten liegen so knapp, dass schon der Zufall der Ziehung entscheidet.</p></div>
@@ -1179,16 +1194,16 @@ const act5 = (function(){
     fig.dataset.step = i; sub.textContent = SUBS[Math.max(0,i)];
     const ohne = i === 1;
     rows.forEach(o=>{
-      const rang = ohne ? o.r.rang_ohne : o.r.rang, v = ohne ? o.r.erw_ohne : o.r.erw;
+      const rang = ohne ? o.r.rang_ohne : o.r.rang, v = ohne ? o.r.erw_ohne : (i === 2 ? o.r.top10 : o.r.erw);
       const pos = [...R].sort((a,b)=>(ohne ? a.rang_ohne-b.rang_ohne : a.rang-b.rang)).indexOf(o.r);
       o.rg.classList.toggle("out", pos >= NZ);
       o.rg.setAttribute("transform", `translate(0,${top + Math.min(pos, NZ)*rh})`);
       o.rg.style.transform = `translate(0px,${top + Math.min(pos, NZ)*rh}px)`;
       o.bar.style.transform = `scaleX(${Math.max(.004, v/100)})`;
-      o.bar.style.fill = ohne ? "var(--blue)" : (i===2 && o.r.top10 < 99 ? "var(--amber)" : "var(--amber-soft)");
+      o.bar.style.fill = ohne ? "var(--blue)" : (i === 2 ? "var(--ink-2)" : "var(--amber-soft)");
       o.nr.textContent = rang + ".";
       o.wert.textContent = fmtN(v, 0); o.wert.setAttribute("x", x0 + bw*v/100 + 8);
-      o.stab.textContent = o.r.top10 + " %"; o.stab.setAttribute("x", x0 + bw*o.r.erw/100 + 8);
+      o.stab.textContent = o.r.top10 + " %"; o.stab.setAttribute("x", x0 + bw*Math.max(.004, o.r.top10/100) + 8);
     });
   }
   step(-1); fig.dataset.step = -1;
