@@ -25,6 +25,7 @@ Modell, das Bewohnbarkeit aus Daten „lernt“, ist deshalb nicht möglich. Die
 aus, wie sicher die veröffentlichten Grenzwerte bei der heutigen Messgenauigkeit über- oder unterschritten
 sind. Fester Startwert, gleiche Eingabe ergibt gleiche Ausgabe.
 """
+import copy
 import json
 import sys
 import warnings
@@ -119,8 +120,11 @@ def zweiteilig_normal(rng, v, e_plus, e_minus, n):
     return v[:, None] + np.where(z > 0, z * e_plus[:, None], z * e_minus[:, None])
 
 
-def simuliere(d, quellen, ann, rng, n, ohne_fehler=False):
-    """Zieht n Fassungen jedes Planeten und wertet Ausschluss und Teilnoten aus. Liefert ein DataFrame."""
+def simuliere(d, quellen, ann, rng, n, ohne_fehler=False, gewichte=None, erw_gewichte=None):
+    """Zieht n Fassungen jedes Planeten und wertet Ausschluss und Teilnoten aus. Liefert ein DataFrame.
+
+    gewichte (K×5) und erw_gewichte (Liste): wenn gesetzt, wird je Gewichtsvektor der Erwartungswert je Planet
+    gerechnet (mit derselben Formel, je Ziehung) und als Feld Planet×K an die Liste gehängt."""
     P = len(d)
     g_ann, sf, tn, aus = ann["gestein"], ann["standardfehler"], ann["teilnoten"], ann["ausschluss"]
     hz = quellen["hz_kopparapu2014"]["werte"]
@@ -301,8 +305,11 @@ def simuliere(d, quellen, ann, rng, n, ohne_fehler=False):
 
         N = {"klima": n_klima, "atmosphaere": n_atm, "schwerkraft": n_grav, "bahn": n_bahn, "stern": n_stern}
         w = tn["gewichte"]
-        log_q = sum(w[k] * np.log(np.maximum(N[k], 1e-9)) for k in TEILNOTEN)
-        qual = 100.0 * np.exp(log_q)
+        log_n = {k: np.log(np.maximum(N[k], 1e-9)) for k in TEILNOTEN}
+        qual = 100.0 * np.exp(sum(w[k] * log_n[k] for k in TEILNOTEN))
+        # dieselbe Note ohne Atmosphäre: Gewicht 0, die übrigen Gewichte auf 1 hochgerechnet
+        w_oa = {k: (0.0 if k == "atmosphaere" else w[k]) for k in TEILNOTEN}
+        qual_oa = 100.0 * np.exp(sum(w_oa[k] / sum(w_oa.values()) * log_n[k] for k in TEILNOTEN))
 
     # ---------- Zusammenfassen je Planet
     ok = ~ko
@@ -330,9 +337,22 @@ def simuliere(d, quellen, ann, rng, n, ohne_fehler=False):
     erg["qualitaet"] = med(qual, ok)
     erg["qualitaet_p05"] = perz(qual, 5, ok)
     erg["qualitaet_p95"] = perz(qual, 95, ok)
+    def erwartung(q):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return np.nanmean(np.where(ko, 0.0, q), axis=1)
+
+    erg["erwartungswert"] = erwartung(qual)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        erg["erwartungswert"] = np.nanmean(np.where(ko, 0.0, qual), axis=1)
+        erg["qualitaet_mittel"] = np.nanmean(np.where(ok, qual, np.nan), axis=1)   # Chance × dies = Erwartungswert
+    erg["ziehungen"] = n
+    erg["ziehungen_ohne_ausschluss"] = ok.sum(axis=1)
+    erg["erwartungswert_ohne_atmosphaerennote"] = erwartung(qual_oa)
+    erg["qualitaet_ohne_atmosphaerennote"] = med(qual_oa, ok)
+    if gewichte is not None:
+        erw_gewichte.append(np.stack([erwartung(100.0 * np.exp(sum(wj[i] * log_n[k] for i, k in enumerate(TEILNOTEN))))
+                                      for wj in gewichte], axis=1))
     for k in TEILNOTEN:
         erg["note_" + k] = med(N[k], ok)
     erg["p_felsig"] = np.where(fD, np.nan, felsig.mean(axis=1))
@@ -341,8 +361,10 @@ def simuliere(d, quellen, ann, rng, n, ohne_fehler=False):
     for name, arr in [("radius_re", R), ("masse_me", M), ("schwerkraft_g", grav), ("dichte_g_cm3", dichte),
                       ("fluchtgeschw_erde", v_esc), ("einstrahlung_mittel", S_mittel)]:
         erg[name + "_median"] = med(arr)
-    erg["schwerkraft_g_p05"] = perz(grav, 5, np.ones_like(ko))
-    erg["schwerkraft_g_p95"] = perz(grav, 95, np.ones_like(ko))
+    alle = np.ones_like(ko)
+    for name, arr in [("radius_re", R), ("masse_me", M), ("schwerkraft_g", grav), ("einstrahlung_mittel", S_mittel)]:
+        erg[name + "_p05"] = perz(arr, 5, alle)
+        erg[name + "_p95"] = perz(arr, 95, alle)
     erg["p_schwerkraft_ueber_2g"] = np.where(fD, np.nan, (np.nan_to_num(grav) > 2.0).mean(axis=1))
     erg["hz_innen_optimistisch"] = med(innen_opt)
     erg["hz_innen_konservativ"] = med(innen_kons)
@@ -403,47 +425,56 @@ def einordnen(erg, ann):
     erg["groesstes_risiko"] = haupt
     erg["nur_methodisch_ausgeschlossen"] = nur_meth
     unbewertbar = erg["klasse"] == "nicht_bewertbar"
-    for c in ["chance", "qualitaet", "qualitaet_p05", "qualitaet_p95", "erwartungswert"]:
+    for c in ["chance", "qualitaet", "qualitaet_p05", "qualitaet_p95", "erwartungswert", "qualitaet_mittel",
+              "erwartungswert_ohne_atmosphaerennote", "qualitaet_ohne_atmosphaerennote"]:
         erg.loc[unbewertbar, c] = np.nan
     return erg
 
 
-def gewichte_robustheit(erg, ann, rng):
-    """Wie stabil ist die Rangliste, wenn man die Gewichte der Teilnoten anders setzt?"""
-    rb, w0 = ann["robustheit"], ann["teilnoten"]["gewichte"]
-    im = erg["klasse"].isin(["kandidat", "eher_nicht"]) & erg["qualitaet"].notna() & erg["im_wettbewerb"]
-    sub = erg[im]
-    noten = np.log(np.maximum(sub[["note_" + k for k in TEILNOTEN]].to_numpy(float), 1e-9))
-    chance = sub["chance"].to_numpy(float)
-    alpha = np.array([w0[k] for k in TEILNOTEN]) * rb["dirichlet_schaerfe"]
-    W = rng.dirichlet(alpha, rb["gewichte_ziehungen"])
-    punkte = chance[None, :] * np.exp(W @ noten.T)                      # Gewichtsziehung × Planet
-    rang = (-punkte).argsort(axis=1).argsort(axis=1) + 1
-    erg["anteil_top10_bei_anderen_gewichten"] = np.nan
-    erg["rang_p05_bei_anderen_gewichten"] = np.nan
-    erg["rang_p95_bei_anderen_gewichten"] = np.nan
-    erg.loc[im, "anteil_top10_bei_anderen_gewichten"] = (rang <= rb["top_n"]).mean(axis=0)
-    erg.loc[im, "rang_p05_bei_anderen_gewichten"] = np.percentile(rang, 5, axis=0)
-    erg.loc[im, "rang_p95_bei_anderen_gewichten"] = np.percentile(rang, 95, axis=0)
-    # Szenario: Atmosphären-Abwertung weglassen (offene Forschungsfrage bei roten Zwergen)
-    w1 = {k: (0.0 if k == "atmosphaere" else w0[k]) for k in TEILNOTEN}
-    s1 = sum(w1.values())
-    ohne = chance * np.exp(noten @ np.array([w1[k] / s1 for k in TEILNOTEN])) * 100.0
-    erg["erwartungswert_ohne_atmosphaerennote"] = np.nan
-    erg.loc[im, "erwartungswert_ohne_atmosphaerennote"] = ohne
-    return erg
+def in_teilen(d, quellen, ann, startwert, n, **kw):
+    """Simuliert in Stücken, damit der Speicher reicht. Gleicher Startwert = gleiche Zufallszahlen."""
+    rng = np.random.default_rng(startwert)
+    schritt = max(1, 800_000 // n)
+    return pd.concat([simuliere(d.iloc[i:i + schritt].reset_index(drop=True), quellen, ann, rng, n, **kw)
+                      for i in range(0, len(d), schritt)], ignore_index=True)
+
+
+def mit_gesteinskurve(ann, sz):
+    """Kopie der Annahmen mit anderer Mitte der Gesteinskurven (Szenario streng oder großzügig)."""
+    b = copy.deepcopy(ann)
+    b["gestein"]["p_felsig_radius"]["mitte_re"] = sz["radius_mitte_re"]
+    b["gestein"]["p_felsig_masse"]["mitte_me"] = sz["masse_mitte_me"]
+    return b
 
 
 # ------------------------------------------------------------------ Lauf
 def main():
     quellen, ann = lade_parameter()
     lauf = ann["lauf"]
-    rng = np.random.default_rng(lauf["startwert"])
     d = pd.read_csv(DATA / "planeten.csv", low_memory=False)
 
-    teile = [simuliere(d.iloc[i:i + 200].reset_index(drop=True), quellen, ann, rng, lauf["ziehungen"])
-             for i in range(0, len(d), 200)]
-    erg = einordnen(pd.concat(teile, ignore_index=True), ann)
+    # ---------- Stufe 1: alle Planeten
+    grob = in_teilen(d, quellen, ann, lauf["startwert"], lauf["ziehungen"])
+
+    # ---------- Stufe 2: wer nicht praktisch sicher ausgeschlossen ist, mit mehr Ziehungen und in drei Szenarien
+    offen = (grob["p_ausschluss"] < lauf["fein_bis_p_ausschluss"]).to_numpy()
+    d_fein = d[offen].reset_index(drop=True)
+    rb, w0 = ann["robustheit"], ann["teilnoten"]["gewichte"]
+    W = np.random.default_rng(lauf["startwert"] + 1).dirichlet(
+        np.array([w0[k] for k in TEILNOTEN]) * rb["dirichlet_schaerfe"], rb["gewichte_ziehungen"])
+    erw_w = []
+    fein = in_teilen(d_fein, quellen, ann, lauf["startwert"] + 3, lauf["ziehungen_fein"], gewichte=W, erw_gewichte=erw_w)
+    erw_w = pd.DataFrame(np.vstack(erw_w), index=fein["pl_name"])
+    for name in ("streng", "grosszuegig"):
+        sz = in_teilen(d_fein, quellen, mit_gesteinskurve(ann, ann["szenarien"][name]), lauf["startwert"] + 3,
+                       lauf["ziehungen_fein"])
+        for c in ("p_felsig", "chance", "erwartungswert", "erwartungswert_ohne_atmosphaerennote"):
+            fein[f"{c}_{name}"] = sz[c].to_numpy()
+    erg = pd.concat([grob[~offen], fein], ignore_index=True)
+    erg = einordnen(erg, ann)
+    unbewertbar = erg["klasse"] == "nicht_bewertbar"
+    sz_spalten = [c for c in erg.columns if c.endswith(("_streng", "_grosszuegig"))]
+    erg.loc[unbewertbar, [c for c in sz_spalten if not c.startswith("p_felsig")]] = np.nan
 
     # Stammdaten und Vergleichszahl dazu
     stamm = d[["pl_name", "hostname", "discoverymethod", "disc_year", "sy_dist", "st_teff", "sternklasse",
@@ -457,8 +488,30 @@ def main():
                                  ["radius_und_masse_gemessen", "nur_radius_gemessen", "nur_masse_bekannt"],
                                  default="weder_radius_noch_masse")
 
-    erg = gewichte_robustheit(erg, ann, np.random.default_rng(lauf["startwert"] + 1))
     rangfaehig = erg["klasse"].isin(["kandidat", "eher_nicht"]) & erg["im_wettbewerb"]
+
+    # ---------- Robustheit gegen andere Gewichte: Rang je Gewichtsvektor unter den ranglistenfähigen Planeten
+    ew = erw_w.loc[erg.loc[rangfaehig, "pl_name"]].to_numpy()            # Planet × Gewichtsvektor
+    rang_w = (-ew).argsort(axis=0).argsort(axis=0) + 1
+    for c in ("anteil_top10_bei_anderen_gewichten", "rang_p05_bei_anderen_gewichten", "rang_p95_bei_anderen_gewichten"):
+        erg[c] = np.nan
+    erg.loc[rangfaehig, "anteil_top10_bei_anderen_gewichten"] = (rang_w <= rb["top_n"]).mean(axis=1)
+    erg.loc[rangfaehig, "rang_p05_bei_anderen_gewichten"] = np.percentile(rang_w, 5, axis=1)
+    erg.loc[rangfaehig, "rang_p95_bei_anderen_gewichten"] = np.percentile(rang_w, 95, axis=1)
+
+    # ---------- Szenarien: Kandidat in wie vielen der drei Gesteinsannahmen, Rang in allen sechs Fassungen
+    schwelle_k = lauf["schwelle_kandidat"]
+    erg["kandidat_in_szenarien"] = np.where(
+        rangfaehig, (erg[["chance_streng", "chance", "chance_grosszuegig"]] >= schwelle_k).sum(axis=1), np.nan)
+    sechs = ["erwartungswert", "erwartungswert_ohne_atmosphaerennote", "erwartungswert_streng",
+             "erwartungswert_ohne_atmosphaerennote_streng", "erwartungswert_grosszuegig",
+             "erwartungswert_ohne_atmosphaerennote_grosszuegig"]
+    raenge = erg.loc[rangfaehig, sechs].rank(ascending=False, method="min")
+    erg["rang_bester"], erg["rang_schlechtester"] = np.nan, np.nan
+    erg.loc[rangfaehig, "rang_bester"] = raenge.min(axis=1)
+    erg.loc[rangfaehig, "rang_schlechtester"] = raenge.max(axis=1)
+    erg["erwartungswert_min"] = erg[sechs].min(axis=1)
+    erg["erwartungswert_max"] = erg[sechs].max(axis=1)
     erg["rang"] = np.nan
     erg.loc[rangfaehig, "rang"] = erg.loc[rangfaehig, "erwartungswert"].rank(ascending=False, method="first")
     erg["rang_ohne_atmosphaerennote"] = np.nan
@@ -519,6 +572,9 @@ def main():
 
     grav = w[w["schwerkraft_g_median"].notna()]
     halb = (w["p_ausschluss_haelfte_1"] - w["p_ausschluss_haelfte_2"]).abs()
+    strittig = (w["p_ausschluss"] > 0) & (w["p_ausschluss"] < 1)
+    se_chance = np.sqrt(w["chance"] * (1 - w["chance"]) / w["ziehungen"])
+    nah_50 = w["klasse"].isin(["kandidat", "eher_nicht"]) & ((w["chance"] - schwelle_k).abs() < 2 * se_chance)
     wechsel = int((((w["p_ausschluss_haelfte_1"] >= sicher) != (w["p_ausschluss_haelfte_2"] >= sicher))).sum())
 
     felder_ref = ["pl_name", "klasse", "sichere_gruende", "chance", "qualitaet", "erwartungswert", "p_felsig",
@@ -528,7 +584,13 @@ def main():
     ergebnis = {
         "stand": {"abruf_utc": json.loads((DATA / "raw" / "abruf.json").read_text(encoding="utf-8"))["abruf_utc"],
                   "planeten_im_archiv": int(len(erg)), "nach_freeze_ausgenommen": int((~erg["im_wettbewerb"]).sum()),
-                  "planeten_im_wettbewerb": int(len(w)), "ziehungen": lauf["ziehungen"], "startwert": lauf["startwert"]},
+                  "planeten_im_wettbewerb": int(len(w)), "ziehungen": lauf["ziehungen"],
+                  "ziehungen_fein": lauf["ziehungen_fein"], "startwert": lauf["startwert"]},
+        "szenarien": {"kandidaten_streng": int((bewertet["chance_streng"] >= schwelle_k).sum()),
+                      "kandidaten_basis": int((w["klasse"] == "kandidat").sum()),
+                      "kandidaten_grosszuegig": int((bewertet["chance_grosszuegig"] >= schwelle_k).sum()),
+                      "kandidaten_in_allen_drei": int((w["kandidat_in_szenarien"] == 3).sum()),
+                      "annahmen": {k: v for k, v in ann["szenarien"].items() if k in ("streng", "grosszuegig")}},
         "klassen": {k: int(v) for k, v in w["klasse"].value_counts().items()},
         "datenlage": {k: int(v) for k, v in w["datenlage"].value_counts().items()},
         "klassen_nach_datenlage": {f"{a}|{b}": int(v) for (a, b), v in w.groupby(["datenlage", "klasse"]).size().items()},
@@ -585,7 +647,12 @@ def main():
                                                                                 "einstrahlung_mittel_median", "p_felsig"])
                                                                      for _, r in esi_falle.head(10).iterrows()],
                           "rangkorrelation_spearman_bewertete": runde(spearman)},
-        "rechengenauigkeit": {"groesste_abweichung_zwischen_haelften": runde(halb.max(), 4),
+        "rechengenauigkeit": {"ziehungen": lauf["ziehungen"], "ziehungen_fein": lauf["ziehungen_fein"],
+                              "planeten_fein": int(offen.sum()),
+                              "mittlere_abweichung_strittige": runde(halb[strittig].mean(), 5),
+                              "strittige_planeten": int(strittig.sum()),
+                              "grenzfaelle_kandidatenschwelle": w.loc[nah_50, "pl_name"].tolist(),
+                              "groesste_abweichung_zwischen_haelften": runde(halb.max(), 4),
                               "mittlere_abweichung_zwischen_haelften": runde(halb.mean(), 5),
                               "klassenwechsel_sicher_ausgeschlossen_zwischen_haelften": wechsel},
         "probe_sonnensystem": [zeile(r, felder_ref) for _, r in ref.iterrows()],

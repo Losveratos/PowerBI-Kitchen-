@@ -50,15 +50,15 @@ Status: **korrigiert** = am 02.12.2026 im Text oder Skript behoben (Welle 0) · 
 | Akt 1 und 2 zeigen geschätzte Radien wie Messungen (2 + eigene Rechnung) | Satz in Akt 1 Schritt 2 mit der Zahl 1.225 | korrigiert (Hinweis) · offen: geschätzte Punkte als Ring zeichnen, Legende |
 | Mobil verdeckt die Karte die Achse und die erklärten Elemente (2) | Karte unter die Grafik, Grafik auf rund 55 % der Höhe | offen |
 | Shortlist filtert Schwerkraft auf Mittelwerte; nur 2 von 32 Kandidaten liegen mit der ganzen Spanne in 0,8 bis 1,2 g (2 + eigene Rechnung) | Filter „ganze Spanne im Bereich“, Zahl der gesicherten Treffer neben dem Filter | offen |
-| Rangliste ohne Spanne und ohne Gleichstände; Ränge schwanken mit dem Startwert (2) | Spannen-Strich je Zeile, Ränge als Bereich, mehr Ziehungen | offen |
+| Rangliste ohne Spanne und ohne Gleichstände; Ränge schwanken mit dem Startwert (2) | 20.000 Ziehungen für Planeten im Rennen; `rang_bester`, `rang_schlechtester`, Grenzfall-Kennzeichen | umgesetzt (Dataset) · offen: Story |
 | „Eher nicht“ reicht von 49 % bis unter 1 %; 84 von 171 unter 5 % (eigene Rechnung) | dritte Stufe „praktisch ausgeschlossen“ oder Regler-Voreinstellung erklären | offen |
-| Drei Kandidaten führt das Archiv als umstritten (Kepler-186 f, GJ 667 C e und f); 17 nur mit Mindestmasse (1 + eigene Rechnung) | Kennzeichen in Rangliste und Text; Filter „ohne umstrittene“ | offen |
-| „Chance“ ist bei den meisten die angenommene Gesteinskurve; Kandidaten 23 bis 52 (1) | Kurvenmitte je Ziehung aus einer Spanne ziehen; Kandidatenzahl als Bereich nennen | offen |
+| Drei Kandidaten führt das Archiv als umstritten (Kepler-186 f, GJ 667 C e und f); 17 nur mit Mindestmasse (1 + eigene Rechnung) | `umstritten` und `datenhinweise`; umstrittene nie in Stufe A | umgesetzt (Dataset) · offen: Story |
+| „Chance“ ist bei den meisten die angenommene Gesteinskurve; Kandidaten 23 bis 52 (1) | drei Gesteinsannahmen mit denselben Zufallszahlen; Kandidaten 23, 33, 51; Story nennt die Spanne | umgesetzt (Dataset, 02.12.) |
 | Gesteins-Einstufung bei gemessener Dichte zu großzügig (K2-18 b, LHS 1140 b) (2) | erdähnliche Linie, engere Toleranz; „fester Untergrund wahrscheinlich“ statt „Gestein“ | offen |
 | Atmosphärennote aus Preprint mit Gewicht 0,25 und Untergrenze 0,01 (3) | Untergrenze 0,2 oder Gewicht 0,1; beide Ranglisten gleichrangig | offen |
-| Katalogwert und L/a² widersprechen sich bei 7 % der Planeten über die Fehler hinaus (1) | beide Werte als Mischung ziehen; betrifft Kepler-1649 c, Kepler-1229 b, Kepler-62 f | offen |
-| Robustheit: enge Streuung, andere Formel als der Erwartungswert (1) | je Ziehung mit derselben Formel rechnen, breitere Streuung, Annahmen mit variieren | offen |
-| Kennzahlen uneinheitlich: Qualität ist Median, „Chance × Qualität“ gilt nur ungefähr; Qualität aus unter 40 Ziehungen bei 53 Planeten (1) | Erwartungswert = Chance × mittlere Qualität; Qualität erst ab 200 Ziehungen zeigen | offen |
+| Katalogwert und L/a² widersprechen sich bei 7 % der Planeten über die Fehler hinaus (1) | Kennzeichen `einstrahlung_widerspruch`, betroffene nie in Stufe A (Kepler-1649 c, Kepler-1229 b) | umgesetzt (Kennzeichen) · offen: Mischung im Modell |
+| Robustheit: enge Streuung, andere Formel als der Erwartungswert (1) | je Ziehung mit derselben Formel, Schärfe 10 statt 30; Gesteinsannahme als Szenario | umgesetzt (Dataset, 02.12.) |
+| Kennzahlen uneinheitlich: Qualität ist Median, „Chance × Qualität“ gilt nur ungefähr; Qualität aus unter 40 Ziehungen bei 53 Planeten (1) | `qualitaet_mittel` ergänzt (Chance × Mittel = Erwartungswert, geprüft); Kennzeichen `qualitaet_belastbar` | umgesetzt (Dataset) · offen: Story |
 | „Unbekannt“ wird zu „bestanden“: fehlende Exzentrizität gilt als 0 (2) | Verteilung ziehen; betrifft 6 Kandidaten | offen |
 | Begriffe vor der Erklärung; „Chance“, „Erwartungswert“ missverständlich; Karten überladen; log-Achsen unerklärt (1) | siehe Welle 2 | offen |
 | Atlas: Suche, leeres Ergebnis, Tastatur, klebender Kopf, unplausible Werte oben (1) | siehe Welle 1 | offen |
@@ -100,6 +100,14 @@ Zahl der Bewertung ändert sich. Neue Platzhalter und Absicherungen in `build_st
 7. **Neue Probe als Bild:** Venus, Erde und Mars mit den Messfehlern eines typischen Exoplaneten. Erste Rechnung des
    Statistik-Gutachtens: Eine Venus wäre nur zu 63 bis 75 % ausgeschlossen, also nicht „sicher“; ein Mars-Zwilling
    stünde auf Platz 3 bis 8. Das wäre der ehrlichste Akt der Story („Akt 6 · Wie sicher ist das?“).
+
+## Nachtrag 02.12.2026 · Analyse-Dataset
+
+`data/analyse/` (siehe README) setzt die Statistik-Befunde um, die sich ohne neue Fachannahmen lösen ließen: höhere
+Rechengenauigkeit, Szenarien statt einer Gesteinsannahme, einheitliche Formeln, Herkunft und Spanne je Wert,
+Datenwarnungen, Entfernung in Lichtjahren mit Fehler. Mit 20.000 Ziehungen sind es 33 statt 32 Kandidaten. Offen aus
+Welle 3 bleiben die Fachfragen: Grenze für gebundene Planeten, strengere Einstufung bei gemessener Dichte,
+Atmosphärennote, fehlende Exzentrizität, neue Probe mit Messfehlern.
 
 ## Offene Entscheidungen
 

@@ -1,0 +1,1027 @@
+planet,entfernung_lj,gesteinsannahme,atmosphaerennote,chance,erwartungswert,kandidat,rang
+55 Cnc B c,40.694,basis,mit,0.33055,27.962,False,45
+55 Cnc B c,40.694,basis,ohne,0.33055,26.498,False,47
+55 Cnc B c,40.694,grosszuegig,mit,0.57655,48.256,True,34
+55 Cnc B c,40.694,grosszuegig,ohne,0.57655,45.555,True,38
+55 Cnc B c,40.694,streng,mit,0.12925,11.033,False,55
+55 Cnc B c,40.694,streng,ohne,0.12925,10.497,False,55
+BD-11 4672 c,88.604,basis,mit,0.0028,0.16104,False,137
+BD-11 4672 c,88.604,basis,ohne,0.0028,0.13445,False,138
+BD-11 4672 c,88.604,grosszuegig,mit,0.0084,0.48228,False,137
+BD-11 4672 c,88.604,grosszuegig,ohne,0.0084,0.40258,False,138
+BD-11 4672 c,88.604,streng,mit,0.0006,0.034377,False,144
+BD-11 4672 c,88.604,streng,ohne,0.0006,0.028683,False,146
+EPIC 201238110 b,519.44,basis,mit,0.08405,5.8587,False,80
+EPIC 201238110 b,519.44,basis,ohne,0.08405,5.3606,False,81
+EPIC 201238110 b,519.44,grosszuegig,mit,0.1284,8.8677,False,89
+EPIC 201238110 b,519.44,grosszuegig,ohne,0.1284,8.0213,False,89
+EPIC 201238110 b,519.44,streng,mit,0.06505,4.544,False,74
+EPIC 201238110 b,519.44,streng,ohne,0.06505,4.1916,False,74
+EPIC 212737443 c,1096.7,basis,mit,5e-05,0.0027674,False,167
+EPIC 212737443 c,1096.7,basis,ohne,5e-05,0.0022722,False,167
+EPIC 212737443 c,1096.7,grosszuegig,mit,0.00015,0.0097103,False,168
+EPIC 212737443 c,1096.7,grosszuegig,ohne,0.00015,0.0085069,False,168
+EPIC 212737443 c,1096.7,streng,mit,5e-05,0.0027674,False,161
+EPIC 212737443 c,1096.7,streng,ohne,5e-05,0.0022722,False,161
+GJ 1002 b,15.814,basis,mit,0.94205,60.303,True,15
+GJ 1002 b,15.814,basis,ohne,0.94205,86.281,True,7
+GJ 1002 b,15.814,grosszuegig,mit,0.97635,62.961,True,24
+GJ 1002 b,15.814,grosszuegig,ohne,0.97635,89.247,True,7
+GJ 1002 b,15.814,streng,mit,0.84755,53.322,True,15
+GJ 1002 b,15.814,streng,ohne,0.84755,77.821,True,9
+GJ 1002 c,15.814,basis,mit,0.8803,73.936,True,5
+GJ 1002 c,15.814,basis,ohne,0.8803,78.348,True,12
+GJ 1002 c,15.814,grosszuegig,mit,0.9304,78.202,True,7
+GJ 1002 c,15.814,grosszuegig,ohne,0.9304,82.586,True,13
+GJ 1002 c,15.814,streng,mit,0.74555,62.424,True,6
+GJ 1002 c,15.814,streng,ohne,0.74555,66.629,True,14
+GJ 1061 c,11.979,basis,mit,0.61575,34.094,True,39
+GJ 1061 c,11.979,basis,ohne,0.61575,42.61,True,29
+GJ 1061 c,11.979,grosszuegig,mit,0.6395,35.422,True,56
+GJ 1061 c,11.979,grosszuegig,ohne,0.6395,44.251,True,41
+GJ 1061 c,11.979,streng,mit,0.5247,29,True,33
+GJ 1061 c,11.979,streng,ohne,0.5247,36.303,True,25
+GJ 1061 d,11.979,basis,mit,0.9584,75.263,True,4
+GJ 1061 d,11.979,basis,ohne,0.9584,87.832,True,4
+GJ 1061 d,11.979,grosszuegig,mit,0.99015,77.797,True,8
+GJ 1061 d,11.979,grosszuegig,ohne,0.99015,90.742,True,3
+GJ 1061 d,11.979,streng,mit,0.84595,66.332,True,4
+GJ 1061 d,11.979,streng,ohne,0.84595,77.545,True,10
+GJ 163 c,49.344,basis,mit,0.18845,13.171,False,67
+GJ 163 c,49.344,basis,ohne,0.18845,11.721,False,67
+GJ 163 c,49.344,grosszuegig,mit,0.4324,30.035,False,61
+GJ 163 c,49.344,grosszuegig,ohne,0.4324,26.674,False,63
+GJ 163 c,49.344,streng,mit,0.0557,3.8907,False,75
+GJ 163 c,49.344,streng,ohne,0.0557,3.4622,False,75
+GJ 180 b,38.946,basis,mit,0.0914,6.5352,False,79
+GJ 180 b,38.946,basis,ohne,0.0914,5.8682,False,79
+GJ 180 b,38.946,grosszuegig,mit,0.20325,14.528,False,74
+GJ 180 b,38.946,grosszuegig,ohne,0.20325,13.044,False,75
+GJ 180 b,38.946,streng,mit,0.02795,2.004,False,88
+GJ 180 b,38.946,streng,ohne,0.02795,1.8009,False,88
+GJ 180 c,38.946,basis,mit,0.3471,29.039,False,43
+GJ 180 c,38.946,basis,ohne,0.3471,30.342,False,43
+GJ 180 c,38.946,grosszuegig,mit,0.5247,44.057,True,41
+GJ 180 c,38.946,grosszuegig,ohne,0.5247,44.574,True,40
+GJ 180 c,38.946,streng,mit,0.2138,17.396,False,46
+GJ 180 c,38.946,streng,ohne,0.2138,19.183,False,44
+GJ 229 A c,18.774,basis,mit,0.03435,2.4774,False,97
+GJ 229 A c,18.774,basis,ohne,0.03435,2.2309,False,97
+GJ 229 A c,18.774,grosszuegig,mit,0.0971,7.0038,False,94
+GJ 229 A c,18.774,grosszuegig,ohne,0.0971,6.307,False,95
+GJ 229 A c,18.774,streng,mit,0.0096,0.68775,False,107
+GJ 229 A c,18.774,streng,ohne,0.0096,0.6179,False,104
+GJ 251 c,18.201,basis,mit,0.5018,43.561,True,26
+GJ 251 c,18.201,basis,ohne,0.5018,41.592,True,31
+GJ 251 c,18.201,grosszuegig,mit,0.7396,63.761,True,22
+GJ 251 c,18.201,grosszuegig,ohne,0.7396,60.744,True,30
+GJ 251 c,18.201,streng,mit,0.23015,20.158,False,42
+GJ 251 c,18.201,streng,ohne,0.23015,19.303,False,43
+GJ 273 b,19.313,basis,mit,0.65085,53.875,True,21
+GJ 273 b,19.313,basis,ohne,0.65085,50.846,True,26
+GJ 273 b,19.313,grosszuegig,mit,0.82875,68.265,True,16
+GJ 273 b,19.313,grosszuegig,ohne,0.82875,64.316,True,25
+GJ 273 b,19.313,streng,mit,0.35355,29.402,False,32
+GJ 273 b,19.313,streng,ohne,0.35355,27.799,False,34
+GJ 328 c,66.95,basis,mit,0.00105,0.067384,False,146
+GJ 328 c,66.95,basis,ohne,0.00105,0.058559,False,146
+GJ 328 c,66.95,grosszuegig,mit,0.0041,0.27446,False,144
+GJ 328 c,66.95,grosszuegig,ohne,0.0041,0.24164,False,144
+GJ 328 c,66.95,streng,mit,0.0002,0.014536,False,151
+GJ 328 c,66.95,streng,ohne,0.0002,0.013139,False,151
+GJ 3293 b,65.851,basis,mit,0.0024,0.15868,False,138
+GJ 3293 b,65.851,basis,ohne,0.0024,0.13881,False,137
+GJ 3293 b,65.851,grosszuegig,mit,0.0087,0.57313,False,136
+GJ 3293 b,65.851,grosszuegig,ohne,0.0087,0.50055,False,136
+GJ 3293 b,65.851,streng,mit,0.0005,0.032943,False,146
+GJ 3293 b,65.851,streng,ohne,0.0005,0.028858,False,145
+GJ 3293 d,65.851,basis,mit,0.1563,13.196,False,66
+GJ 3293 d,65.851,basis,ohne,0.1563,12.485,False,66
+GJ 3293 d,65.851,grosszuegig,mit,0.384,32.239,False,59
+GJ 3293 d,65.851,grosszuegig,ohne,0.384,30.447,False,61
+GJ 3293 d,65.851,streng,mit,0.0426,3.6002,False,76
+GJ 3293 d,65.851,streng,ohne,0.0426,3.4076,False,76
+GJ 3323 c,17.53,basis,mit,0.1229,9.4798,False,71
+GJ 3323 c,17.53,basis,ohne,0.1229,8.7996,False,71
+GJ 3323 c,17.53,grosszuegig,mit,0.14545,11.161,False,81
+GJ 3323 c,17.53,grosszuegig,ohne,0.14545,10.336,False,81
+GJ 3323 c,17.53,streng,mit,0.0813,6.304,False,67
+GJ 3323 c,17.53,streng,ohne,0.0813,5.8715,False,68
+GJ 3378 b,25.188,basis,mit,0.7598,68.17,True,9
+GJ 3378 b,25.188,basis,ohne,0.7598,66.244,True,18
+GJ 3378 b,25.188,grosszuegig,mit,0.89595,80.062,True,6
+GJ 3378 b,25.188,grosszuegig,ohne,0.89595,77.659,True,17
+GJ 3378 b,25.188,streng,mit,0.50685,45.656,True,18
+GJ 3378 b,25.188,streng,ohne,0.50685,44.469,True,22
+GJ 357 d,30.795,basis,mit,0.2521,20.828,False,55
+GJ 357 d,30.795,basis,ohne,0.2521,19.563,False,55
+GJ 357 d,30.795,grosszuegig,mit,0.51015,41.883,True,47
+GJ 357 d,30.795,grosszuegig,ohne,0.51015,39.259,True,52
+GJ 357 d,30.795,streng,mit,0.078,6.4732,False,66
+GJ 357 d,30.795,streng,ohne,0.078,6.0888,False,66
+GJ 367 d,30.7,basis,mit,0.22705,17.891,False,60
+GJ 367 d,30.7,basis,ohne,0.22705,16.578,False,59
+GJ 367 d,30.7,grosszuegig,mit,0.48275,37.863,False,52
+GJ 367 d,30.7,grosszuegig,ohne,0.48275,35.033,False,56
+GJ 367 d,30.7,streng,mit,0.06815,5.3831,False,72
+GJ 367 d,30.7,streng,ohne,0.06815,4.9922,False,72
+GJ 3929 c,51.562,basis,mit,0.03825,2.3653,False,98
+GJ 3929 c,51.562,basis,ohne,0.03825,2.0209,False,98
+GJ 3929 c,51.562,grosszuegig,mit,0.07125,4.377,False,103
+GJ 3929 c,51.562,grosszuegig,ohne,0.07125,3.7313,False,104
+GJ 3929 c,51.562,streng,mit,0.01175,0.72361,False,104
+GJ 3929 c,51.562,streng,ohne,0.01175,0.61746,False,105
+GJ 3998 d,59.184,basis,mit,0.2177,17.084,False,62
+GJ 3998 d,59.184,basis,ohne,0.2177,15.811,False,62
+GJ 3998 d,59.184,grosszuegig,mit,0.4355,34.016,False,58
+GJ 3998 d,59.184,grosszuegig,ohne,0.4355,31.433,False,60
+GJ 3998 d,59.184,streng,mit,0.07045,5.5382,False,70
+GJ 3998 d,59.184,streng,ohne,0.07045,5.1284,False,71
+GJ 422 b,41.301,basis,mit,0.0577,4.3184,False,83
+GJ 422 b,41.301,basis,ohne,0.0577,3.9275,False,84
+GJ 422 b,41.301,grosszuegig,mit,0.1796,13.387,False,77
+GJ 422 b,41.301,grosszuegig,ohne,0.1796,12.159,False,77
+GJ 422 b,41.301,streng,mit,0.01355,1.0083,False,96
+GJ 422 b,41.301,streng,ohne,0.01355,0.91543,False,96
+GJ 433 d,29.565,basis,mit,0.3269,29.017,False,44
+GJ 433 d,29.565,basis,ohne,0.3269,27.915,False,45
+GJ 433 d,29.565,grosszuegig,mit,0.5974,52.698,True,32
+GJ 433 d,29.565,grosszuegig,ohne,0.5974,50.591,True,36
+GJ 433 d,29.565,streng,mit,0.1131,10.109,False,56
+GJ 433 d,29.565,streng,ohne,0.1131,9.7478,False,56
+GJ 514 b,24.846,basis,mit,0.2994,24.381,False,51
+GJ 514 b,24.846,basis,ohne,0.2994,22.811,False,51
+GJ 514 b,24.846,grosszuegig,mit,0.5412,43.736,True,42
+GJ 514 b,24.846,grosszuegig,ohne,0.5412,40.82,True,50
+GJ 514 b,24.846,streng,mit,0.10785,8.8395,False,57
+GJ 514 b,24.846,streng,ohne,0.10785,8.2877,False,57
+GJ 536 c,33.95,basis,mit,0.03325,2.1385,False,99
+GJ 536 c,33.95,basis,ohne,0.03325,1.8501,False,101
+GJ 536 c,33.95,grosszuegig,mit,0.0701,4.5149,False,101
+GJ 536 c,33.95,grosszuegig,ohne,0.0701,3.9089,False,102
+GJ 536 c,33.95,streng,mit,0.01075,0.69443,False,105
+GJ 536 c,33.95,streng,ohne,0.01075,0.60174,False,107
+GJ 625 b,21.11,basis,mit,0.14715,11.703,False,68
+GJ 625 b,21.11,basis,ohne,0.14715,10.908,False,68
+GJ 625 b,21.11,grosszuegig,mit,0.1816,14.386,False,75
+GJ 625 b,21.11,grosszuegig,ohne,0.1816,13.389,False,74
+GJ 625 b,21.11,streng,mit,0.0862,6.8863,False,62
+GJ 625 b,21.11,streng,ohne,0.0862,6.4304,False,64
+GJ 667 C c,23.627,basis,mit,0.5117,43.79,True,25
+GJ 667 C c,23.627,basis,ohne,0.5117,41.843,True,30
+GJ 667 C c,23.627,grosszuegig,mit,0.73275,62.137,True,26
+GJ 667 C c,23.627,grosszuegig,ohne,0.73275,59.115,True,32
+GJ 667 C c,23.627,streng,mit,0.2615,22.58,False,39
+GJ 667 C c,23.627,streng,ohne,0.2615,21.73,False,39
+GJ 667 C e,23.627,basis,mit,0.61635,52.677,True,22
+GJ 667 C e,23.627,basis,ohne,0.61635,51.926,True,25
+GJ 667 C e,23.627,grosszuegig,mit,0.76935,65.56,True,17
+GJ 667 C e,23.627,grosszuegig,ohne,0.76935,64.112,True,26
+GJ 667 C e,23.627,streng,mit,0.41855,35.566,False,23
+GJ 667 C e,23.627,streng,ohne,0.41855,35.593,False,26
+GJ 667 C f,23.627,basis,mit,0.6763,59.26,True,16
+GJ 667 C f,23.627,basis,ohne,0.6763,58.3,True,22
+GJ 667 C f,23.627,grosszuegig,mit,0.84135,73.387,True,11
+GJ 667 C f,23.627,grosszuegig,ohne,0.84135,71.733,True,20
+GJ 667 C f,23.627,streng,mit,0.4413,38.631,False,20
+GJ 667 C f,23.627,streng,ohne,0.4413,38.514,False,23
+GJ 682 b,16.33,basis,mit,0.4264,33.328,False,40
+GJ 682 b,16.33,basis,ohne,0.4264,35.082,False,38
+GJ 682 b,16.33,grosszuegig,mit,0.61125,48.4,True,33
+GJ 682 b,16.33,grosszuegig,ohne,0.61125,49.223,True,37
+GJ 682 b,16.33,streng,mit,0.25505,18.941,False,43
+GJ 682 b,16.33,streng,ohne,0.25505,21.379,False,40
+GJ 687 b,14.838,basis,mit,0.01465,1.0347,False,112
+GJ 687 b,14.838,basis,ohne,0.01465,0.9233,False,112
+GJ 687 b,14.838,grosszuegig,mit,0.0499,3.5301,False,109
+GJ 687 b,14.838,grosszuegig,ohne,0.0499,3.1519,False,109
+GJ 687 b,14.838,streng,mit,0.0031,0.21924,False,119
+GJ 687 b,14.838,streng,ohne,0.0031,0.19574,False,119
+GJ 887 d,10.72,basis,mit,0.26595,23.327,False,52
+GJ 887 d,10.72,basis,ohne,0.26595,22.354,False,52
+GJ 887 d,10.72,grosszuegig,mit,0.51745,44.965,True,38
+GJ 887 d,10.72,grosszuegig,ohne,0.51745,42.957,True,43
+GJ 887 d,10.72,streng,mit,0.0888,7.8649,False,60
+GJ 887 d,10.72,streng,ohne,0.0888,7.5618,False,60
+GJ 9404 b,77.899,basis,mit,0.00845,0.61458,False,121
+GJ 9404 b,77.899,basis,ohne,0.00845,0.55378,False,121
+GJ 9404 b,77.899,grosszuegig,mit,0.02735,1.9784,False,118
+GJ 9404 b,77.899,grosszuegig,ohne,0.02735,1.78,False,120
+GJ 9404 b,77.899,streng,mit,0.0019,0.13929,False,125
+GJ 9404 b,77.899,streng,ohne,0.0019,0.12582,False,125
+GJ 96 b,38.914,basis,mit,0.0085,0.54585,False,122
+GJ 96 b,38.914,basis,ohne,0.0085,0.47321,False,122
+GJ 96 b,38.914,grosszuegig,mit,0.03085,1.9658,False,120
+GJ 96 b,38.914,grosszuegig,ohne,0.03085,1.6997,False,121
+GJ 96 b,38.914,streng,mit,0.0021,0.13389,False,127
+GJ 96 b,38.914,streng,ohne,0.0021,0.11582,False,127
+Gl 725 B c,22.317,basis,mit,0.57675,50.697,True,23
+Gl 725 B c,22.317,basis,ohne,0.57675,48.633,True,27
+Gl 725 B c,22.317,grosszuegig,mit,0.7894,68.917,True,15
+Gl 725 B c,22.317,grosszuegig,ohne,0.7894,65.96,True,23
+Gl 725 B c,22.317,streng,mit,0.2906,25.727,False,35
+Gl 725 B c,22.317,streng,ohne,0.2906,24.743,False,36
+Gliese 12 b,39.824,basis,mit,0.1268,6.8828,False,77
+Gliese 12 b,39.824,basis,ohne,0.1268,7.5005,False,74
+Gliese 12 b,39.824,grosszuegig,mit,0.1268,6.8828,False,95
+Gliese 12 b,39.824,grosszuegig,ohne,0.1268,7.5005,False,92
+Gliese 12 b,39.824,streng,mit,0.1268,6.8828,False,63
+Gliese 12 b,39.824,streng,ohne,0.1268,7.5005,False,61
+HD 103949 b,86.431,basis,mit,0.0577,3.804,False,88
+HD 103949 b,86.431,basis,ohne,0.0577,3.3234,False,89
+HD 103949 b,86.431,grosszuegig,mit,0.1666,10.974,False,82
+HD 103949 b,86.431,grosszuegig,ohne,0.1666,9.5842,False,84
+HD 103949 b,86.431,streng,mit,0.0133,0.87479,False,100
+HD 103949 b,86.431,streng,ohne,0.0133,0.76372,False,101
+HD 147379 b,35.107,basis,mit,0.00475,0.3431,False,126
+HD 147379 b,35.107,basis,ohne,0.00475,0.30866,False,126
+HD 147379 b,35.107,grosszuegig,mit,0.01945,1.4043,False,123
+HD 147379 b,35.107,grosszuegig,ohne,0.01945,1.2629,False,123
+HD 147379 b,35.107,streng,mit,0.0012,0.084531,False,133
+HD 147379 b,35.107,streng,ohne,0.0012,0.075392,False,133
+HD 180617 b,19.278,basis,mit,0.0407,3.1633,False,93
+HD 180617 b,19.278,basis,ohne,0.0407,2.9145,False,92
+HD 180617 b,19.278,grosszuegig,mit,0.13565,10.531,False,84
+HD 180617 b,19.278,grosszuegig,ohne,0.13565,9.6996,False,83
+HD 180617 b,19.278,streng,mit,0.01035,0.80961,False,102
+HD 180617 b,19.278,streng,ohne,0.01035,0.74727,False,102
+HD 191939 g,174.85,basis,mit,0.0342,2.6576,False,96
+HD 191939 g,174.85,basis,ohne,0.0342,2.4477,False,96
+HD 191939 g,174.85,grosszuegig,mit,0.11575,9.0261,False,88
+HD 191939 g,174.85,grosszuegig,ohne,0.11575,8.3226,False,88
+HD 191939 g,174.85,streng,mit,0.00795,0.61881,False,109
+HD 191939 g,174.85,streng,ohne,0.00795,0.57007,False,108
+HD 192310 c,28.692,basis,mit,0.0059,0.389,False,123
+HD 192310 c,28.692,basis,ohne,0.0059,0.34059,False,124
+HD 192310 c,28.692,grosszuegig,mit,0.0199,1.2842,False,125
+HD 192310 c,28.692,grosszuegig,ohne,0.0199,1.1166,False,125
+HD 192310 c,28.692,streng,mit,0.00145,0.096308,False,130
+HD 192310 c,28.692,streng,ohne,0.00145,0.084478,False,130
+HD 20794 f,19.578,basis,mit,0.2625,21.39,False,54
+HD 20794 f,19.578,basis,ohne,0.2625,20.003,False,54
+HD 20794 f,19.578,grosszuegig,mit,0.53235,43.113,True,44
+HD 20794 f,19.578,grosszuegig,ohne,0.53235,40.237,True,51
+HD 20794 f,19.578,streng,mit,0.08095,6.6127,False,64
+HD 20794 f,19.578,streng,ohne,0.08095,6.1888,False,65
+HD 216520 c,63.77,basis,mit,0.09605,7.2512,False,75
+HD 216520 c,63.77,basis,ohne,0.09605,6.6182,False,76
+HD 216520 c,63.77,grosszuegig,mit,0.2628,19.705,False,68
+HD 216520 c,63.77,grosszuegig,ohne,0.2628,17.945,False,71
+HD 216520 c,63.77,streng,mit,0.02415,1.8148,False,89
+HD 216520 c,63.77,streng,ohne,0.02415,1.6538,False,89
+HD 219134 g,21.302,basis,mit,0.00425,0.27978,False,129
+HD 219134 g,21.302,basis,ohne,0.00425,0.24419,False,129
+HD 219134 g,21.302,grosszuegig,mit,0.01665,1.0884,False,127
+HD 219134 g,21.302,grosszuegig,ohne,0.01665,0.94829,False,127
+HD 219134 g,21.302,streng,mit,0.00105,0.07212,False,138
+HD 219134 g,21.302,streng,ohne,0.00105,0.063826,False,138
+HD 31527 d,125.4,basis,mit,0.0161,0.96335,False,114
+HD 31527 d,125.4,basis,ohne,0.0161,0.81454,False,116
+HD 31527 d,125.4,grosszuegig,mit,0.04765,2.8375,False,113
+HD 31527 d,125.4,grosszuegig,ohne,0.04765,2.3958,False,115
+HD 31527 d,125.4,streng,mit,0.003,0.18292,False,123
+HD 31527 d,125.4,streng,ohne,0.003,0.15559,False,123
+HD 40307 g,42.192,basis,mit,0.231,19.59,False,57
+HD 40307 g,42.192,basis,ohne,0.231,18.591,False,57
+HD 40307 g,42.192,grosszuegig,mit,0.4339,36.076,False,55
+HD 40307 g,42.192,grosszuegig,ohne,0.4339,34.01,False,57
+HD 40307 g,42.192,streng,mit,0.09365,8.1382,False,59
+HD 40307 g,42.192,streng,ohne,0.09365,7.7868,False,59
+HD 48948 d,55.133,basis,mit,0.0876,7.2485,False,76
+HD 48948 d,55.133,basis,ohne,0.0876,6.8152,False,75
+HD 48948 d,55.133,grosszuegig,mit,0.2398,19.652,False,69
+HD 48948 d,55.133,grosszuegig,ohne,0.2398,18.419,False,68
+HD 48948 d,55.133,streng,mit,0.02405,2.0147,False,87
+HD 48948 d,55.133,streng,ohne,0.02405,1.9017,False,87
+HD 69830 d,40.962,basis,mit,0.01385,0.93142,False,115
+HD 69830 d,40.962,basis,ohne,0.01385,0.82052,False,115
+HD 69830 d,40.962,grosszuegig,mit,0.04325,2.8952,False,112
+HD 69830 d,40.962,grosszuegig,ohne,0.04325,2.5461,False,113
+HD 69830 d,40.962,streng,mit,0.0035,0.24325,False,117
+HD 69830 d,40.962,streng,ohne,0.0035,0.21663,False,117
+HD 99492 c,59.373,basis,mit,0.00075,0.04588,False,150
+HD 99492 c,59.373,basis,ohne,0.00075,0.039138,False,151
+HD 99492 c,59.373,grosszuegig,mit,0.0027,0.1636,False,151
+HD 99492 c,59.373,grosszuegig,ohne,0.0027,0.13906,False,152
+HD 99492 c,59.373,streng,mit,0.00015,0.0085689,False,158
+HD 99492 c,59.373,streng,ohne,0.00015,0.0071163,False,158
+HIP 107772 b,77.113,basis,mit,0.05015,3.6341,False,90
+HIP 107772 b,77.113,basis,ohne,0.05015,3.2743,False,90
+HIP 107772 b,77.113,grosszuegig,mit,0.1473,10.63,False,83
+HIP 107772 b,77.113,grosszuegig,ohne,0.1473,9.5639,False,85
+HIP 107772 b,77.113,streng,mit,0.0134,0.98137,False,98
+HIP 107772 b,77.113,streng,ohne,0.0134,0.88727,False,98
+HIP 38594 b,58.02,basis,mit,0.13155,9.2108,False,72
+HIP 38594 b,58.02,basis,ohne,0.13155,8.2065,False,72
+HIP 38594 b,58.02,grosszuegig,mit,0.31565,21.891,False,65
+HIP 38594 b,58.02,grosszuegig,ohne,0.31565,19.441,False,66
+HIP 38594 b,58.02,streng,mit,0.03795,2.6675,False,79
+HIP 38594 b,58.02,streng,ohne,0.03795,2.3798,False,79
+HIP 71135 b,105.45,basis,mit,0.0139,0.98656,False,113
+HIP 71135 b,105.45,basis,ohne,0.0139,0.88294,False,113
+HIP 71135 b,105.45,grosszuegig,mit,0.05095,3.608,False,108
+HIP 71135 b,105.45,grosszuegig,ohne,0.05095,3.2265,False,108
+HIP 71135 b,105.45,streng,mit,0.00265,0.19157,False,122
+HIP 71135 b,105.45,streng,ohne,0.00265,0.17253,False,122
+HN Lib b,20.366,basis,mit,0.3002,25.035,False,49
+HN Lib b,20.366,basis,ohne,0.3002,23.588,False,50
+HN Lib b,20.366,grosszuegig,mit,0.57255,47.469,True,35
+HN Lib b,20.366,grosszuegig,ohne,0.57255,44.64,True,39
+HN Lib b,20.366,streng,mit,0.1026,8.5943,False,58
+HN Lib b,20.366,streng,ohne,0.1026,8.1092,False,58
+K2-133 e,245.17,basis,mit,0.0313,2.1285,False,100
+K2-133 e,245.17,basis,ohne,0.0313,1.8792,False,100
+K2-133 e,245.17,grosszuegig,mit,0.05815,3.9272,False,107
+K2-133 e,245.17,grosszuegig,ohne,0.05815,3.4594,False,107
+K2-133 e,245.17,streng,mit,0.02035,1.3972,False,91
+K2-133 e,245.17,streng,ohne,0.02035,1.2371,False,92
+K2-155 d,237.44,basis,mit,0.05585,4.173,False,85
+K2-155 d,237.44,basis,ohne,0.05585,3.8063,False,86
+K2-155 d,237.44,grosszuegig,mit,0.11655,8.6639,False,90
+K2-155 d,237.44,grosszuegig,ohne,0.11655,7.8905,False,90
+K2-155 d,237.44,streng,mit,0.03455,2.5951,False,80
+K2-155 d,237.44,streng,ohne,0.03455,2.3713,False,80
+K2-18 b,124.03,basis,mit,0.44635,36.175,False,36
+K2-18 b,124.03,basis,ohne,0.44635,33.764,False,41
+K2-18 b,124.03,grosszuegig,mit,0.44635,36.175,False,54
+K2-18 b,124.03,grosszuegig,ohne,0.44635,33.764,False,58
+K2-18 b,124.03,streng,mit,0.44635,36.175,False,22
+K2-18 b,124.03,streng,ohne,0.44635,33.764,False,29
+K2-286 b,248.36,basis,mit,0.0088,0.70078,False,120
+K2-286 b,248.36,basis,ohne,0.0088,0.65219,False,120
+K2-286 b,248.36,grosszuegig,mit,0.02425,1.9183,False,121
+K2-286 b,248.36,grosszuegig,ohne,0.02425,1.7824,False,118
+K2-286 b,248.36,streng,mit,0.0046,0.37266,False,116
+K2-286 b,248.36,streng,ohne,0.0046,0.34855,False,116
+K2-288 B b,214,basis,mit,0.203,17.275,False,61
+K2-288 B b,214,basis,ohne,0.203,16.446,False,60
+K2-288 B b,214,grosszuegig,mit,0.35995,30.192,False,60
+K2-288 B b,214,grosszuegig,ohne,0.35995,28.584,False,62
+K2-288 B b,214,streng,mit,0.14055,12.041,False,51
+K2-288 B b,214,streng,ohne,0.14055,11.497,False,50
+K2-3 d,143.75,basis,mit,0.45755,35.472,False,37
+K2-3 d,143.75,basis,ohne,0.45755,32.672,False,42
+K2-3 d,143.75,grosszuegig,mit,0.57955,44.911,True,39
+K2-3 d,143.75,grosszuegig,ohne,0.57955,41.36,True,48
+K2-3 d,143.75,streng,mit,0.3653,28.317,False,34
+K2-3 d,143.75,streng,ohne,0.3653,26.08,False,35
+K2-322 b,402.54,basis,mit,0.0123,0.91971,False,116
+K2-322 b,402.54,basis,ohne,0.0123,0.83639,False,114
+K2-322 b,402.54,grosszuegig,mit,0.0266,1.9668,False,119
+K2-322 b,402.54,grosszuegig,ohne,0.0266,1.7822,False,119
+K2-322 b,402.54,streng,mit,0.00765,0.57621,False,111
+K2-322 b,402.54,streng,ohne,0.00765,0.52533,False,110
+K2-332 b,401.82,basis,mit,0.0251,1.7681,False,105
+K2-332 b,401.82,basis,ohne,0.0251,1.5811,False,105
+K2-332 b,401.82,grosszuegig,mit,0.07475,5.2846,False,99
+K2-332 b,401.82,grosszuegig,ohne,0.07475,4.7316,False,99
+K2-332 b,401.82,streng,mit,0.01435,1.0076,False,97
+K2-332 b,401.82,streng,ohne,0.01435,0.90032,False,97
+K2-72 e,216.67,basis,mit,0.7591,58.664,True,18
+K2-72 e,216.67,basis,ohne,0.7591,55.432,True,23
+K2-72 e,216.67,grosszuegig,mit,0.84735,65.458,True,18
+K2-72 e,216.67,grosszuegig,ohne,0.84735,61.763,True,29
+K2-72 e,216.67,streng,mit,0.6818,52.669,True,16
+K2-72 e,216.67,streng,ohne,0.6818,49.828,True,21
+K2-9 b,270.59,basis,mit,0.1064,7.6934,False,73
+K2-9 b,270.59,basis,ohne,0.1064,8.1644,False,73
+K2-9 b,270.59,grosszuegig,mit,0.13475,9.9085,False,86
+K2-9 b,270.59,grosszuegig,ohne,0.13475,10.227,False,82
+K2-9 b,270.59,streng,mit,0.09185,6.5408,False,65
+K2-9 b,270.59,streng,ohne,0.09185,7.0856,False,62
+Kapteyn c,12.828,basis,mit,0.027,1.9447,False,104
+Kapteyn c,12.828,basis,ohne,0.027,1.7503,False,104
+Kapteyn c,12.828,grosszuegig,mit,0.06275,4.498,False,102
+Kapteyn c,12.828,grosszuegig,ohne,0.06275,4.0418,False,101
+Kapteyn c,12.828,streng,mit,0.00765,0.5594,False,112
+Kapteyn c,12.828,streng,ohne,0.00765,0.50581,False,112
+Kepler-1038 b,1905.2,basis,mit,0,0,False,168
+Kepler-1038 b,1905.2,basis,ohne,0,0,False,168
+Kepler-1038 b,1905.2,grosszuegig,mit,0.0002,0.011504,False,166
+Kepler-1038 b,1905.2,grosszuegig,ohne,0.0002,0.0096125,False,166
+Kepler-1038 b,1905.2,streng,mit,0,0,False,162
+Kepler-1038 b,1905.2,streng,ohne,0,0,False,162
+Kepler-1052 c,3077.1,basis,mit,0.00555,0.38622,False,124
+Kepler-1052 c,3077.1,basis,ohne,0.00555,0.3449,False,123
+Kepler-1052 c,3077.1,grosszuegig,mit,0.01825,1.2906,False,124
+Kepler-1052 c,3077.1,grosszuegig,ohne,0.01825,1.1575,False,124
+Kepler-1052 c,3077.1,streng,mit,0.00305,0.21247,False,120
+Kepler-1052 c,3077.1,streng,ohne,0.00305,0.19011,False,121
+Kepler-1058 b,1604.7,basis,mit,0.0043,0.35274,False,125
+Kepler-1058 b,1604.7,basis,ohne,0.0043,0.33126,False,125
+Kepler-1058 b,1604.7,grosszuegig,mit,0.01395,1.1221,False,126
+Kepler-1058 b,1604.7,grosszuegig,ohne,0.01395,1.0468,False,126
+Kepler-1058 b,1604.7,streng,mit,0.00245,0.20476,False,121
+Kepler-1058 b,1604.7,streng,ohne,0.00245,0.19349,False,120
+Kepler-1086 c,1520.1,basis,mit,0.0001,0.0062689,False,163
+Kepler-1086 c,1520.1,basis,ohne,0.0001,0.005368,False,163
+Kepler-1086 c,1520.1,grosszuegig,mit,0.00025,0.018088,False,163
+Kepler-1086 c,1520.1,grosszuegig,ohne,0.00025,0.01632,False,163
+Kepler-1086 c,1520.1,streng,mit,0,0,False,162
+Kepler-1086 c,1520.1,streng,ohne,0,0,False,162
+Kepler-1090 b,2800.9,basis,mit,0.0046,0.27606,False,130
+Kepler-1090 b,2800.9,basis,ohne,0.0046,0.23406,False,130
+Kepler-1090 b,2800.9,grosszuegig,mit,0.01345,0.82329,False,132
+Kepler-1090 b,2800.9,grosszuegig,ohne,0.01345,0.70264,False,132
+Kepler-1090 b,2800.9,streng,mit,0.00215,0.13212,False,128
+Kepler-1090 b,2800.9,streng,ohne,0.00215,0.11302,False,128
+Kepler-1097 b,2347.7,basis,mit,0,0,False,168
+Kepler-1097 b,2347.7,basis,ohne,0,0,False,168
+Kepler-1097 b,2347.7,grosszuegig,mit,0.00015,0.010004,False,167
+Kepler-1097 b,2347.7,grosszuegig,ohne,0.00015,0.0087604,False,167
+Kepler-1097 b,2347.7,streng,mit,0,0,False,162
+Kepler-1097 b,2347.7,streng,ohne,0,0,False,162
+Kepler-1126 c,2073.5,basis,mit,0.20065,16.283,False,63
+Kepler-1126 c,2073.5,basis,ohne,0.20065,15.257,False,63
+Kepler-1126 c,2073.5,grosszuegig,mit,0.25385,20.462,False,67
+Kepler-1126 c,2073.5,grosszuegig,ohne,0.25385,19.131,False,67
+Kepler-1126 c,2073.5,streng,mit,0.165,13.423,False,49
+Kepler-1126 c,2073.5,streng,ohne,0.165,12.585,False,49
+Kepler-1229 b,865.88,basis,mit,0.77095,72.83,True,6
+Kepler-1229 b,865.88,basis,ohne,0.77095,71.598,True,15
+Kepler-1229 b,865.88,grosszuegig,mit,0.921,86.857,True,2
+Kepler-1229 b,865.88,grosszuegig,ohne,0.921,85.335,True,10
+Kepler-1229 b,865.88,streng,mit,0.6494,61.458,True,8
+Kepler-1229 b,865.88,streng,ohne,0.6494,60.457,True,16
+Kepler-1318 b,1550.1,basis,mit,0,0,False,168
+Kepler-1318 b,1550.1,basis,ohne,0,0,False,168
+Kepler-1318 b,1550.1,grosszuegig,mit,0.00025,0.018082,False,164
+Kepler-1318 b,1550.1,grosszuegig,ohne,0.00025,0.016283,False,164
+Kepler-1318 b,1550.1,streng,mit,0,0,False,162
+Kepler-1318 b,1550.1,streng,ohne,0,0,False,162
+Kepler-1341 b,1555.6,basis,mit,0.00115,0.088057,False,143
+Kepler-1341 b,1555.6,basis,ohne,0.00115,0.080967,False,143
+Kepler-1341 b,1555.6,grosszuegig,mit,0.0033,0.25314,False,145
+Kepler-1341 b,1555.6,grosszuegig,ohne,0.0033,0.23283,False,145
+Kepler-1341 b,1555.6,streng,mit,0.001,0.077477,False,136
+Kepler-1341 b,1555.6,streng,ohne,0.001,0.071532,False,135
+Kepler-1362 b,2385.2,basis,mit,0.0016,0.1225,False,139
+Kepler-1362 b,2385.2,basis,ohne,0.0016,0.11241,False,139
+Kepler-1362 b,2385.2,grosszuegig,mit,0.0075,0.57432,False,135
+Kepler-1362 b,2385.2,grosszuegig,ohne,0.0075,0.52736,False,135
+Kepler-1362 b,2385.2,streng,mit,0.00095,0.072311,False,137
+Kepler-1362 b,2385.2,streng,ohne,0.00095,0.066209,False,137
+Kepler-138 e,218.07,basis,mit,0.0894,5.4982,False,81
+Kepler-138 e,218.07,basis,ohne,0.0894,5.4057,False,80
+Kepler-138 e,218.07,grosszuegig,mit,0.0896,5.5117,False,98
+Kepler-138 e,218.07,grosszuegig,ohne,0.0896,5.4182,False,98
+Kepler-138 e,218.07,streng,mit,0.0888,5.4575,False,71
+Kepler-138 e,218.07,streng,ohne,0.0888,5.3679,False,70
+Kepler-1389 b,1621.3,basis,mit,0.03205,2.099,False,102
+Kepler-1389 b,1621.3,basis,ohne,0.03205,1.8286,False,103
+Kepler-1389 b,1621.3,grosszuegig,mit,0.06215,4.0502,False,105
+Kepler-1389 b,1621.3,grosszuegig,ohne,0.06215,3.5225,False,106
+Kepler-1389 b,1621.3,streng,mit,0.0201,1.3254,False,93
+Kepler-1389 b,1621.3,streng,ohne,0.0201,1.1573,False,93
+Kepler-139 f,1275.4,basis,mit,0.0038,0.30094,False,128
+Kepler-139 f,1275.4,basis,ohne,0.0038,0.27961,False,127
+Kepler-139 f,1275.4,grosszuegig,mit,0.0126,0.96917,False,129
+Kepler-139 f,1275.4,grosszuegig,ohne,0.0126,0.89104,False,128
+Kepler-139 f,1275.4,streng,mit,0.0012,0.09962,False,129
+Kepler-139 f,1275.4,streng,ohne,0.0012,0.094004,False,129
+Kepler-1410 b,1197,basis,mit,0.26645,22.818,False,53
+Kepler-1410 b,1197,basis,ohne,0.26645,21.718,False,53
+Kepler-1410 b,1197,grosszuegig,mit,0.52915,45.053,True,37
+Kepler-1410 b,1197,grosszuegig,ohne,0.52915,42.802,True,44
+Kepler-1410 b,1197,streng,mit,0.1688,14.462,False,48
+Kepler-1410 b,1197,streng,ohne,0.1688,13.767,False,48
+Kepler-1455 b,1166.4,basis,mit,0.0174,1.0971,False,111
+Kepler-1455 b,1166.4,basis,ohne,0.0174,0.9455,False,111
+Kepler-1455 b,1166.4,grosszuegig,mit,0.0525,3.3182,False,110
+Kepler-1455 b,1166.4,grosszuegig,ohne,0.0525,2.8609,False,111
+Kepler-1455 b,1166.4,streng,mit,0.00945,0.60382,False,110
+Kepler-1455 b,1166.4,streng,ohne,0.00945,0.5223,False,111
+Kepler-1512 b,528.37,basis,mit,0.424,35.224,False,38
+Kepler-1512 b,528.37,basis,ohne,0.424,34.321,False,39
+Kepler-1512 b,528.37,grosszuegig,mit,0.4435,36.85,False,53
+Kepler-1512 b,528.37,grosszuegig,ohne,0.4435,35.888,False,55
+Kepler-1512 b,528.37,streng,mit,0.40235,33.407,False,25
+Kepler-1512 b,528.37,streng,ohne,0.40235,32.566,False,30
+Kepler-1538 b,3670.2,basis,mit,0.0002,0.012139,False,158
+Kepler-1538 b,3670.2,basis,ohne,0.0002,0.01028,False,158
+Kepler-1538 b,3670.2,grosszuegig,mit,0.0008,0.049281,False,161
+Kepler-1538 b,3670.2,grosszuegig,ohne,0.0008,0.04209,False,161
+Kepler-1538 b,3670.2,streng,mit,0.00015,0.009006,False,157
+Kepler-1538 b,3670.2,streng,ohne,0.00015,0.0075991,False,157
+Kepler-1539 b,2440.7,basis,mit,0.0004,0.023185,False,157
+Kepler-1539 b,2440.7,basis,ohne,0.0004,0.019358,False,157
+Kepler-1539 b,2440.7,grosszuegig,mit,0.0016,0.093315,False,157
+Kepler-1539 b,2440.7,grosszuegig,ohne,0.0016,0.078241,False,157
+Kepler-1539 b,2440.7,streng,mit,0.00025,0.014385,False,152
+Kepler-1539 b,2440.7,streng,ohne,0.00025,0.011971,False,152
+Kepler-1540 b,798.95,basis,mit,0.0029,0.22762,False,133
+Kepler-1540 b,798.95,basis,ohne,0.0029,0.21057,False,134
+Kepler-1540 b,798.95,grosszuegig,mit,0.0111,0.86244,False,131
+Kepler-1540 b,798.95,grosszuegig,ohne,0.0111,0.79516,False,131
+Kepler-1540 b,798.95,streng,mit,0.0012,0.091164,False,132
+Kepler-1540 b,798.95,streng,ohne,0.0012,0.083491,False,132
+Kepler-1544 b,1092.9,basis,mit,0.229,20.064,False,56
+Kepler-1544 b,1092.9,basis,ohne,0.229,19.235,False,56
+Kepler-1544 b,1092.9,grosszuegig,mit,0.5061,44.187,True,40
+Kepler-1544 b,1092.9,grosszuegig,ohne,0.5061,42.316,True,45
+Kepler-1544 b,1092.9,streng,mit,0.136,11.923,False,52
+Kepler-1544 b,1092.9,streng,ohne,0.136,11.433,False,51
+Kepler-1545 b,2380.8,basis,mit,0.001,0.063928,False,148
+Kepler-1545 b,2380.8,basis,ohne,0.001,0.055351,False,148
+Kepler-1545 b,2380.8,grosszuegig,mit,0.00345,0.22124,False,148
+Kepler-1545 b,2380.8,grosszuegig,ohne,0.00345,0.19193,False,147
+Kepler-1545 b,2380.8,streng,mit,0.0004,0.024943,False,148
+Kepler-1545 b,2380.8,streng,ohne,0.0004,0.02144,False,149
+Kepler-1548 b,2845,basis,mit,0.00045,0.028033,False,156
+Kepler-1548 b,2845,basis,ohne,0.00045,0.024076,False,156
+Kepler-1548 b,2845,grosszuegig,mit,0.0017,0.09934,False,156
+Kepler-1548 b,2845,grosszuegig,ohne,0.0017,0.083535,False,156
+Kepler-1548 b,2845,streng,mit,0.0002,0.012159,False,155
+Kepler-1548 b,2845,streng,ohne,0.0002,0.010366,False,155
+Kepler-1549 b,2619.2,basis,mit,0.00265,0.19984,False,135
+Kepler-1549 b,2619.2,basis,ohne,0.00265,0.1823,False,135
+Kepler-1549 b,2619.2,grosszuegig,mit,0.00945,0.72149,False,134
+Kepler-1549 b,2619.2,grosszuegig,ohne,0.00945,0.66148,False,134
+Kepler-1549 b,2619.2,streng,mit,0.0012,0.091509,False,131
+Kepler-1549 b,2619.2,streng,ohne,0.0012,0.083809,False,131
+Kepler-155 c,957.27,basis,mit,0.01615,1.174,False,110
+Kepler-155 c,957.27,basis,ohne,0.01615,1.0615,False,110
+Kepler-155 c,957.27,grosszuegig,mit,0.0544,3.96,False,106
+Kepler-155 c,957.27,grosszuegig,ohne,0.0544,3.5805,False,105
+Kepler-155 c,957.27,streng,mit,0.0086,0.62307,False,108
+Kepler-155 c,957.27,streng,ohne,0.0086,0.56248,False,109
+Kepler-1552 b,2508.5,basis,mit,0.0002,0.011563,False,159
+Kepler-1552 b,2508.5,basis,ohne,0.0002,0.0096757,False,159
+Kepler-1552 b,2508.5,grosszuegig,mit,0.00125,0.074337,False,158
+Kepler-1552 b,2508.5,grosszuegig,ohne,0.00125,0.062824,False,158
+Kepler-1552 b,2508.5,streng,mit,0.0001,0.0053797,False,159
+Kepler-1552 b,2508.5,streng,ohne,0.0001,0.0043995,False,159
+Kepler-1554 b,3088.2,basis,mit,0.00055,0.043624,False,153
+Kepler-1554 b,3088.2,basis,ohne,0.00055,0.040504,False,150
+Kepler-1554 b,3088.2,grosszuegig,mit,0.00205,0.15979,False,152
+Kepler-1554 b,3088.2,grosszuegig,ohne,0.00205,0.14743,False,149
+Kepler-1554 b,3088.2,streng,mit,0.0003,0.024338,False,149
+Kepler-1554 b,3088.2,streng,ohne,0.0003,0.022716,False,148
+Kepler-1593 b,2081.7,basis,mit,5e-05,0.0040725,False,164
+Kepler-1593 b,2081.7,basis,ohne,5e-05,0.0038033,False,164
+Kepler-1593 b,2081.7,grosszuegig,mit,0.0003,0.022931,False,162
+Kepler-1593 b,2081.7,grosszuegig,ohne,0.0003,0.020995,False,162
+Kepler-1593 b,2081.7,streng,mit,0,0,False,162
+Kepler-1593 b,2081.7,streng,ohne,0,0,False,162
+Kepler-1600 b,3362,basis,mit,5e-05,0.0037664,False,165
+Kepler-1600 b,3362,basis,ohne,5e-05,0.003427,False,165
+Kepler-1600 b,3362,grosszuegig,mit,5e-05,0.0037664,False,170
+Kepler-1600 b,3362,grosszuegig,ohne,5e-05,0.003427,False,170
+Kepler-1600 b,3362,streng,mit,0,0,False,162
+Kepler-1600 b,3362,streng,ohne,0,0,False,162
+Kepler-1606 b,2711.3,basis,mit,0.0529,4.1344,False,86
+Kepler-1606 b,2711.3,basis,ohne,0.0529,3.8215,False,85
+Kepler-1606 b,2711.3,grosszuegig,mit,0.1582,12.354,False,78
+Kepler-1606 b,2711.3,grosszuegig,ohne,0.1582,11.416,False,78
+Kepler-1606 b,2711.3,streng,mit,0.0297,2.3327,False,83
+Kepler-1606 b,2711.3,streng,ohne,0.0297,2.1594,False,83
+Kepler-1630 b,1080.3,basis,mit,0.0101,0.8103,False,117
+Kepler-1630 b,1080.3,basis,ohne,0.0101,0.75592,False,117
+Kepler-1630 b,1080.3,grosszuegig,mit,0.03255,2.5961,False,115
+Kepler-1630 b,1080.3,grosszuegig,ohne,0.03255,2.4162,False,114
+Kepler-1630 b,1080.3,streng,mit,0.00565,0.45533,False,114
+Kepler-1630 b,1080.3,streng,ohne,0.00565,0.4256,False,114
+Kepler-1634 b,2013.5,basis,mit,0.00845,0.75115,False,119
+Kepler-1634 b,2013.5,basis,ohne,0.00845,0.72383,False,118
+Kepler-1634 b,2013.5,grosszuegig,mit,0.0178,1.5485,False,122
+Kepler-1634 b,2013.5,grosszuegig,ohne,0.0178,1.4819,False,122
+Kepler-1634 b,2013.5,streng,mit,0.0054,0.48557,False,113
+Kepler-1634 b,2013.5,streng,ohne,0.0054,0.46954,False,113
+Kepler-1635 b,3488.2,basis,mit,0.0024,0.21791,False,134
+Kepler-1635 b,3488.2,basis,ohne,0.0024,0.21145,False,133
+Kepler-1635 b,3488.2,grosszuegig,mit,0.0052,0.44932,False,138
+Kepler-1635 b,3488.2,grosszuegig,ohne,0.0052,0.42954,False,137
+Kepler-1635 b,3488.2,streng,mit,0.0017,0.15348,False,124
+Kepler-1635 b,3488.2,streng,ohne,0.0017,0.14869,False,124
+Kepler-1636 b,6351.9,basis,mit,0.0001,0.0065568,False,162
+Kepler-1636 b,6351.9,basis,ohne,0.0001,0.0057019,False,162
+Kepler-1636 b,6351.9,grosszuegig,mit,0.00085,0.064857,False,159
+Kepler-1636 b,6351.9,grosszuegig,ohne,0.00085,0.059515,False,159
+Kepler-1636 b,6351.9,streng,mit,5e-05,0.0034984,False,160
+Kepler-1636 b,6351.9,streng,ohne,5e-05,0.0031058,False,160
+Kepler-1649 c,300.69,basis,mit,0.92245,71.584,True,7
+Kepler-1649 c,300.69,basis,ohne,0.92245,82.172,True,10
+Kepler-1649 c,300.69,grosszuegig,mit,0.9523,74.084,True,10
+Kepler-1649 c,300.69,grosszuegig,ohne,0.9523,84.819,True,11
+Kepler-1649 c,300.69,streng,mit,0.88935,68.831,True,3
+Kepler-1649 c,300.69,streng,ohne,0.88935,79.234,True,6
+Kepler-1652 b,821.91,basis,mit,0.48515,42.016,False,29
+Kepler-1652 b,821.91,basis,ohne,0.48515,40.172,False,33
+Kepler-1652 b,821.91,grosszuegig,mit,0.7302,62.738,True,25
+Kepler-1652 b,821.91,grosszuegig,ohne,0.7302,59.812,True,31
+Kepler-1652 b,821.91,streng,mit,0.3608,31.365,False,29
+Kepler-1652 b,821.91,streng,ohne,0.3608,30.034,False,32
+Kepler-1653 b,2462.5,basis,mit,0.0512,4.2687,False,84
+Kepler-1653 b,2462.5,basis,ohne,0.0512,4.0295,False,83
+Kepler-1653 b,2462.5,grosszuegig,mit,0.13995,11.601,False,79
+Kepler-1653 b,2462.5,grosszuegig,ohne,0.13995,10.928,False,79
+Kepler-1653 b,2462.5,streng,mit,0.02995,2.495,False,81
+Kepler-1653 b,2462.5,streng,ohne,0.02995,2.3549,False,81
+Kepler-1690 b,2295.5,basis,mit,0.00145,0.11492,False,141
+Kepler-1690 b,2295.5,basis,ohne,0.00145,0.10676,False,140
+Kepler-1690 b,2295.5,grosszuegig,mit,0.00515,0.39097,False,141
+Kepler-1690 b,2295.5,grosszuegig,ohne,0.00515,0.35819,False,140
+Kepler-1690 b,2295.5,streng,mit,0.001,0.078594,False,135
+Kepler-1690 b,2295.5,streng,ohne,0.001,0.07285,False,134
+Kepler-1701 b,1905.2,basis,mit,0.0354,2.7098,False,94
+Kepler-1701 b,1905.2,basis,ohne,0.0354,2.4884,False,95
+Kepler-1701 b,1905.2,grosszuegig,mit,0.09855,7.4447,False,92
+Kepler-1701 b,1905.2,grosszuegig,ohne,0.09855,6.8072,False,93
+Kepler-1701 b,1905.2,streng,mit,0.0195,1.5078,False,90
+Kepler-1701 b,1905.2,streng,ohne,0.0195,1.3891,False,90
+Kepler-174 d,1254.9,basis,mit,0.0242,1.9739,False,103
+Kepler-174 d,1254.9,basis,ohne,0.0242,1.8494,False,102
+Kepler-174 d,1254.9,grosszuegig,mit,0.0797,6.5082,False,97
+Kepler-174 d,1254.9,grosszuegig,ohne,0.0797,6.0999,False,96
+Kepler-174 d,1254.9,streng,mit,0.0128,1.0436,False,95
+Kepler-174 d,1254.9,streng,ohne,0.0128,0.97753,False,95
+Kepler-1840 b,1673.5,basis,mit,0.00175,0.1197,False,140
+Kepler-1840 b,1673.5,basis,ohne,0.00175,0.10613,False,141
+Kepler-1840 b,1673.5,grosszuegig,mit,0.0049,0.34271,False,142
+Kepler-1840 b,1673.5,grosszuegig,ohne,0.0049,0.30575,False,142
+Kepler-1840 b,1673.5,streng,mit,0.0009,0.062073,False,139
+Kepler-1840 b,1673.5,streng,ohne,0.0009,0.055247,False,139
+Kepler-186 f,579.22,basis,mit,0.64575,61.805,True,14
+Kepler-186 f,579.22,basis,ohne,0.64575,61.018,True,21
+Kepler-186 f,579.22,grosszuegig,mit,0.6759,64.681,True,20
+Kepler-186 f,579.22,grosszuegig,ohne,0.6759,63.854,True,27
+Kepler-186 f,579.22,streng,mit,0.61025,58.421,True,12
+Kepler-186 f,579.22,streng,ohne,0.61025,57.682,True,20
+Kepler-1868 b,894.25,basis,mit,0.0001,0.0084113,False,160
+Kepler-1868 b,894.25,basis,ohne,0.0001,0.0079501,False,160
+Kepler-1868 b,894.25,grosszuegig,mit,0.00085,0.06458,False,160
+Kepler-1868 b,894.25,grosszuegig,ohne,0.00085,0.059036,False,160
+Kepler-1868 b,894.25,streng,mit,0,0,False,162
+Kepler-1868 b,894.25,streng,ohne,0,0,False,162
+Kepler-1881 b,3448.1,basis,mit,0.0005,0.033772,False,155
+Kepler-1881 b,3448.1,basis,ohne,0.0005,0.029791,False,155
+Kepler-1881 b,3448.1,grosszuegig,mit,0.0016,0.10394,False,155
+Kepler-1881 b,3448.1,grosszuegig,ohne,0.0016,0.090441,False,155
+Kepler-1881 b,3448.1,streng,mit,0.0002,0.013457,False,154
+Kepler-1881 b,3448.1,streng,ohne,0.0002,0.011885,False,153
+Kepler-196 d,1472,basis,mit,0.00075,0.044642,False,152
+Kepler-196 d,1472,basis,ohne,0.00075,0.037684,False,153
+Kepler-196 d,1472,grosszuegig,mit,0.00215,0.12764,False,154
+Kepler-196 d,1472,grosszuegig,ohne,0.00215,0.10761,False,154
+Kepler-196 d,1472,streng,mit,0.0003,0.017009,False,150
+Kepler-196 d,1472,streng,ohne,0.0003,0.014118,False,150
+Kepler-1996 c,1436.9,basis,mit,0.0001,0.0071094,False,161
+Kepler-1996 c,1436.9,basis,ohne,0.0001,0.0063583,False,161
+Kepler-1996 c,1436.9,grosszuegig,mit,0.00025,0.016315,False,165
+Kepler-1996 c,1436.9,grosszuegig,ohne,0.00025,0.014202,False,165
+Kepler-1996 c,1436.9,streng,mit,0,0,False,162
+Kepler-1996 c,1436.9,streng,ohne,0,0,False,162
+Kepler-22 b,634.83,basis,mit,0.04675,3.7708,False,89
+Kepler-22 b,634.83,basis,ohne,0.04675,3.5187,False,88
+Kepler-22 b,634.83,grosszuegig,mit,0.14045,11.435,False,80
+Kepler-22 b,634.83,grosszuegig,ohne,0.14045,10.703,False,80
+Kepler-22 b,634.83,streng,mit,0.02545,2.0538,False,86
+Kepler-22 b,634.83,streng,ohne,0.02545,1.9165,False,86
+Kepler-235 e,1396,basis,mit,0.0477,3.5096,False,91
+Kepler-235 e,1396,basis,ohne,0.0477,3.1824,False,91
+Kepler-235 e,1396,grosszuegig,mit,0.11555,8.357,False,91
+Kepler-235 e,1396,grosszuegig,ohne,0.11555,7.5379,False,91
+Kepler-235 e,1396,streng,mit,0.0294,2.1727,False,85
+Kepler-235 e,1396,streng,ohne,0.0294,1.9734,False,85
+Kepler-26 e,1093.6,basis,mit,0.0007,0.041511,False,154
+Kepler-26 e,1093.6,basis,ohne,0.0007,0.035109,False,154
+Kepler-26 e,1093.6,grosszuegig,mit,0.0029,0.17082,False,149
+Kepler-26 e,1093.6,grosszuegig,ohne,0.0029,0.14409,False,151
+Kepler-26 e,1093.6,streng,mit,0.00025,0.013825,False,153
+Kepler-26 e,1093.6,streng,ohne,0.00025,0.011453,False,154
+Kepler-283 c,1526.7,basis,mit,0.21495,18.757,False,58
+Kepler-283 c,1526.7,basis,ohne,0.21495,17.959,False,58
+Kepler-283 c,1526.7,grosszuegig,mit,0.46495,40.299,False,51
+Kepler-283 c,1526.7,grosszuegig,ohne,0.46495,38.503,False,53
+Kepler-283 c,1526.7,streng,mit,0.1294,11.332,False,53
+Kepler-283 c,1526.7,streng,ohne,0.1294,10.863,False,52
+Kepler-289 e,2297.6,basis,mit,0.243,17.936,False,59
+Kepler-289 e,2297.6,basis,ohne,0.243,16.268,False,61
+Kepler-289 e,2297.6,grosszuegig,mit,0.243,17.936,False,73
+Kepler-289 e,2297.6,grosszuegig,ohne,0.243,16.268,False,72
+Kepler-289 e,2297.6,streng,mit,0.243,17.936,False,44
+Kepler-289 e,2297.6,streng,ohne,0.243,16.268,False,46
+Kepler-296 e,544.68,basis,mit,0.34765,26.28,False,48
+Kepler-296 e,544.68,basis,ohne,0.34765,24.253,False,49
+Kepler-296 e,544.68,grosszuegig,mit,0.4611,34.653,False,57
+Kepler-296 e,544.68,grosszuegig,ohne,0.4611,31.859,False,59
+Kepler-296 e,544.68,streng,mit,0.2804,21.248,False,40
+Kepler-296 e,544.68,streng,ohne,0.2804,19.659,False,42
+Kepler-296 f,544.68,basis,mit,0.303,27.506,False,47
+Kepler-296 f,544.68,basis,ohne,0.303,26.722,False,46
+Kepler-296 f,544.68,grosszuegig,mit,0.48665,43.555,False,43
+Kepler-296 f,544.68,grosszuegig,ohne,0.48665,42.101,False,46
+Kepler-296 f,544.68,streng,mit,0.22335,20.414,False,41
+Kepler-296 f,544.68,streng,ohne,0.22335,19.883,False,41
+Kepler-298 d,1690.1,basis,mit,0.0007,0.044957,False,151
+Kepler-298 d,1690.1,basis,ohne,0.0007,0.038947,False,152
+Kepler-298 d,1690.1,grosszuegig,mit,0.00255,0.15662,False,153
+Kepler-298 d,1690.1,grosszuegig,ohne,0.00255,0.13385,False,153
+Kepler-298 d,1690.1,streng,mit,0.0006,0.038031,False,143
+Kepler-298 d,1690.1,streng,ohne,0.0006,0.032806,False,143
+Kepler-311 d,2539.6,basis,mit,0.0178,1.3795,False,107
+Kepler-311 d,2539.6,basis,ohne,0.0178,1.274,False,106
+Kepler-311 d,2539.6,grosszuegig,mit,0.03715,2.8329,False,114
+Kepler-311 d,2539.6,grosszuegig,ohne,0.03715,2.603,False,112
+Kepler-311 d,2539.6,streng,mit,0.01215,0.94634,False,99
+Kepler-311 d,2539.6,streng,ohne,0.01215,0.87574,False,99
+Kepler-315 c,3785.4,basis,mit,0.0037,0.25886,False,132
+Kepler-315 c,3785.4,basis,ohne,0.0037,0.23072,False,131
+Kepler-315 c,3785.4,grosszuegig,mit,0.00635,0.42997,False,139
+Kepler-315 c,3785.4,grosszuegig,ohne,0.00635,0.37935,False,139
+Kepler-315 c,3785.4,streng,mit,0.00315,0.22095,False,118
+Kepler-315 c,3785.4,streng,ohne,0.00315,0.19713,False,118
+Kepler-436 b,1920.6,basis,mit,0.0009,0.06464,False,147
+Kepler-436 b,1920.6,basis,ohne,0.0009,0.058222,False,147
+Kepler-436 b,1920.6,grosszuegig,mit,0.0024,0.16523,False,150
+Kepler-436 b,1920.6,grosszuegig,ohne,0.0024,0.14681,False,150
+Kepler-436 b,1920.6,streng,mit,0.0005,0.033819,False,145
+Kepler-436 b,1920.6,streng,ohne,0.0005,0.029875,False,144
+Kepler-437 b,991.51,basis,mit,0.0103,0.76934,False,118
+Kepler-437 b,991.51,basis,ohne,0.0103,0.70269,False,119
+Kepler-437 b,991.51,grosszuegig,mit,0.0299,2.2329,False,117
+Kepler-437 b,991.51,grosszuegig,ohne,0.0299,2.0377,False,117
+Kepler-437 b,991.51,streng,mit,0.0056,0.41607,False,115
+Kepler-437 b,991.51,streng,ohne,0.0056,0.37964,False,115
+Kepler-438 b,639.07,basis,mit,0.46445,40.134,False,31
+Kepler-438 b,639.07,basis,ohne,0.46445,39.274,False,36
+Kepler-438 b,639.07,grosszuegig,mit,0.4842,41.858,False,48
+Kepler-438 b,639.07,grosszuegig,ohne,0.4842,40.935,False,49
+Kepler-438 b,639.07,streng,mit,0.4423,38.204,False,21
+Kepler-438 b,639.07,streng,ohne,0.4423,37.413,False,24
+Kepler-439 b,2469.2,basis,mit,0.0491,3.9069,False,87
+Kepler-439 b,2469.2,basis,ohne,0.0491,3.6429,False,87
+Kepler-439 b,2469.2,grosszuegig,mit,0.08405,6.5505,False,96
+Kepler-439 b,2469.2,grosszuegig,ohne,0.08405,6.0656,False,97
+Kepler-439 b,2469.2,streng,mit,0.0351,2.8174,False,78
+Kepler-439 b,2469.2,streng,ohne,0.0351,2.6358,False,78
+Kepler-440 b,981.83,basis,mit,0.1233,9.6959,False,70
+Kepler-440 b,981.83,basis,ohne,0.1233,8.9964,False,70
+Kepler-440 b,981.83,grosszuegig,mit,0.25035,19.513,False,71
+Kepler-440 b,981.83,grosszuegig,ohne,0.25035,18.05,False,70
+Kepler-440 b,981.83,streng,mit,0.07885,6.2449,False,68
+Kepler-440 b,981.83,streng,ohne,0.07885,5.8073,False,69
+Kepler-441 b,874.1,basis,mit,0.1673,14.82,False,64
+Kepler-441 b,874.1,basis,ohne,0.1673,14.277,False,64
+Kepler-441 b,874.1,grosszuegig,mit,0.24855,21.769,False,66
+Kepler-441 b,874.1,grosszuegig,ohne,0.24855,20.898,False,65
+Kepler-441 b,874.1,streng,mit,0.1263,11.253,False,54
+Kepler-441 b,874.1,streng,ohne,0.1263,10.861,False,53
+Kepler-442 b,1193.6,basis,mit,0.7038,66.647,True,10
+Kepler-442 b,1193.6,basis,ohne,0.7038,65.54,True,19
+Kepler-442 b,1193.6,grosszuegig,mit,0.7984,75.49,True,9
+Kepler-442 b,1193.6,grosszuegig,ohne,0.7984,74.197,True,18
+Kepler-442 b,1193.6,streng,mit,0.6212,58.919,True,10
+Kepler-442 b,1193.6,streng,ohne,0.6212,57.971,True,19
+Kepler-443 b,2616.7,basis,mit,0.0169,1.3364,False,109
+Kepler-443 b,2616.7,basis,ohne,0.0169,1.2408,False,108
+Kepler-443 b,2616.7,grosszuegig,mit,0.05265,4.163,False,104
+Kepler-443 b,2616.7,grosszuegig,ohne,0.05265,3.8639,False,103
+Kepler-443 b,2616.7,streng,mit,0.0093,0.73712,False,103
+Kepler-443 b,2616.7,streng,ohne,0.0093,0.68516,False,103
+Kepler-452 b,1799.5,basis,mit,0.4438,39.383,False,32
+Kepler-452 b,1799.5,basis,ohne,0.4438,37.937,False,37
+Kepler-452 b,1799.5,grosszuegig,mit,0.66725,58.689,True,29
+Kepler-452 b,1799.5,grosszuegig,ohne,0.66725,56.377,True,33
+Kepler-452 b,1799.5,streng,mit,0.33015,29.41,False,31
+Kepler-452 b,1799.5,streng,ohne,0.33015,28.365,False,33
+Kepler-51 e,2556.5,basis,mit,0.47115,41.256,False,30
+Kepler-51 e,2556.5,basis,ohne,0.47115,39.535,False,35
+Kepler-51 e,2556.5,grosszuegig,mit,0.74375,64.658,True,21
+Kepler-51 e,2556.5,grosszuegig,ohne,0.74375,61.813,True,28
+Kepler-51 e,2556.5,streng,mit,0.20235,17.917,False,45
+Kepler-51 e,2556.5,streng,ohne,0.20235,17.234,False,45
+Kepler-61 b,1092.9,basis,mit,0.0044,0.26772,False,131
+Kepler-61 b,1092.9,basis,ohne,0.0044,0.22758,False,132
+Kepler-61 b,1092.9,grosszuegig,mit,0.01315,0.80115,False,133
+Kepler-61 b,1092.9,grosszuegig,ohne,0.01315,0.68198,False,133
+Kepler-61 b,1092.9,streng,mit,0.00225,0.13726,False,126
+Kepler-61 b,1092.9,streng,ohne,0.00225,0.11675,False,126
+Kepler-62 e,981.31,basis,mit,0.47285,36.86,False,35
+Kepler-62 e,981.31,basis,ohne,0.47285,34.028,False,40
+Kepler-62 e,981.31,grosszuegig,mit,0.7525,58.641,True,30
+Kepler-62 e,981.31,grosszuegig,ohne,0.7525,54.129,True,34
+Kepler-62 e,981.31,streng,mit,0.3219,25.137,False,36
+Kepler-62 e,981.31,streng,ohne,0.3219,23.218,False,37
+Kepler-62 f,981.31,basis,mit,0.7569,71.179,True,8
+Kepler-62 f,981.31,basis,ohne,0.7569,69.811,True,16
+Kepler-62 f,981.31,grosszuegig,mit,0.91395,85.87,True,3
+Kepler-62 f,981.31,grosszuegig,ohne,0.91395,84.195,True,12
+Kepler-62 f,981.31,streng,mit,0.6298,59.249,True,9
+Kepler-62 f,981.31,streng,ohne,0.6298,58.117,True,18
+Kepler-705 b,903.06,basis,mit,0.033,2.6932,False,95
+Kepler-705 b,903.06,basis,ohne,0.033,2.5236,False,94
+Kepler-705 b,903.06,grosszuegig,mit,0.1125,9.1978,False,87
+Kepler-705 b,903.06,grosszuegig,ohne,0.1125,8.623,False,87
+Kepler-705 b,903.06,streng,mit,0.0167,1.3696,False,92
+Kepler-705 b,903.06,streng,ohne,0.0167,1.2852,False,91
+Kepler-725 c,2473.8,basis,mit,0.11255,7.5127,False,74
+Kepler-725 c,2473.8,basis,ohne,0.11255,6.5917,False,77
+Kepler-725 c,2473.8,grosszuegig,mit,0.275,18.21,False,72
+Kepler-725 c,2473.8,grosszuegig,ohne,0.275,15.935,False,73
+Kepler-725 c,2473.8,streng,mit,0.034,2.2973,False,84
+Kepler-725 c,2473.8,streng,ohne,0.034,2.0239,False,84
+Kepler-896 b,7615.4,basis,mit,0.00105,0.071059,False,145
+Kepler-896 b,7615.4,basis,ohne,0.00105,0.062749,False,145
+Kepler-896 b,7615.4,grosszuegig,mit,0.00355,0.24289,False,146
+Kepler-896 b,7615.4,grosszuegig,ohne,0.00355,0.21545,False,146
+Kepler-896 b,7615.4,streng,mit,0.0007,0.048246,False,142
+Kepler-896 b,7615.4,streng,ohne,0.0007,0.042819,False,141
+Kepler-991 b,1270.6,basis,mit,0.00125,0.07809,False,144
+Kepler-991 b,1270.6,basis,ohne,0.00125,0.067147,False,144
+Kepler-991 b,1270.6,grosszuegig,mit,0.0053,0.33387,False,143
+Kepler-991 b,1270.6,grosszuegig,ohne,0.0053,0.28756,False,143
+Kepler-991 b,1270.6,streng,mit,0.0008,0.049717,False,141
+Kepler-991 b,1270.6,streng,ohne,0.0008,0.042663,False,142
+L 98-59 f,34.635,basis,mit,0.68205,56.914,True,20
+L 98-59 f,34.635,basis,ohne,0.68205,53.748,True,24
+L 98-59 f,34.635,grosszuegig,mit,0.85535,71.076,True,13
+L 98-59 f,34.635,grosszuegig,ohne,0.85535,67.025,True,22
+L 98-59 f,34.635,streng,mit,0.39125,32.786,False,26
+L 98-59 f,34.635,streng,ohne,0.39125,31.01,False,31
+LHS 1140 b,48.878,basis,mit,0.99735,84.726,True,2
+LHS 1140 b,48.878,basis,ohne,0.99735,80.282,True,11
+LHS 1140 b,48.878,grosszuegig,mit,0.99735,84.726,True,4
+LHS 1140 b,48.878,grosszuegig,ohne,0.99735,80.282,True,16
+LHS 1140 b,48.878,streng,mit,0.99735,84.726,True,1
+LHS 1140 b,48.878,streng,ohne,0.99735,80.282,True,5
+LP 890-9 c,105.77,basis,mit,0.8118,62.203,True,13
+LP 890-9 c,105.77,basis,ohne,0.8118,69.785,True,17
+LP 890-9 c,105.77,grosszuegig,mit,0.9388,71.999,True,12
+LP 890-9 c,105.77,grosszuegig,ohne,0.9388,80.671,True,15
+LP 890-9 c,105.77,streng,mit,0.69655,53.326,True,14
+LP 890-9 c,105.77,streng,ohne,0.69655,59.911,True,17
+Proxima Cen b,4.2439,basis,mit,0.94485,62.34,True,12
+Proxima Cen b,4.2439,basis,ohne,0.94485,86.597,True,5
+Proxima Cen b,4.2439,grosszuegig,mit,0.97865,65.002,True,19
+Proxima Cen b,4.2439,grosszuegig,ohne,0.97865,89.533,True,5
+Proxima Cen b,4.2439,streng,mit,0.85105,55.321,True,13
+Proxima Cen b,4.2439,streng,ohne,0.85105,78.188,True,8
+Ross 128 b,11.006,basis,mit,0.5636,38.306,True,33
+Ross 128 b,11.006,basis,ohne,0.5636,40.819,True,32
+Ross 128 b,11.006,grosszuegig,mit,0.59665,40.655,True,49
+Ross 128 b,11.006,grosszuegig,ohne,0.59665,43.099,True,42
+Ross 128 b,11.006,streng,mit,0.4723,31.807,False,28
+Ross 128 b,11.006,streng,ohne,0.4723,34.285,False,27
+Ross 508 b,36.562,basis,mit,0.40705,27.887,False,46
+Ross 508 b,36.562,basis,ohne,0.40705,24.906,False,48
+Ross 508 b,36.562,grosszuegig,mit,0.62215,42.425,True,46
+Ross 508 b,36.562,grosszuegig,ohne,0.62215,37.794,True,54
+Ross 508 b,36.562,streng,mit,0.1755,12.071,False,50
+Ross 508 b,36.562,streng,ohne,0.1755,10.807,False,54
+TCP J05074264+2447555 b,1647.1,basis,mit,0.00185,0.1123,False,142
+TCP J05074264+2447555 b,1647.1,basis,ohne,0.00185,0.095527,False,142
+TCP J05074264+2447555 b,1647.1,grosszuegig,mit,0.00685,0.41386,False,140
+TCP J05074264+2447555 b,1647.1,grosszuegig,ohne,0.00685,0.35146,False,141
+TCP J05074264+2447555 b,1647.1,streng,mit,0.0002,0.011379,False,156
+TCP J05074264+2447555 b,1647.1,streng,ohne,0.0002,0.0094727,False,156
+TOI-1224 c,121.76,basis,mit,0,0,False,168
+TOI-1224 c,121.76,basis,ohne,0,0,False,168
+TOI-1224 c,121.76,grosszuegig,mit,5e-05,0.0028955,False,171
+TOI-1224 c,121.76,grosszuegig,ohne,5e-05,0.0024134,False,171
+TOI-1224 c,121.76,streng,mit,0,0,False,162
+TOI-1224 c,121.76,streng,ohne,0,0,False,162
+TOI-1266 d,117.46,basis,mit,0.5283,42.809,True,28
+TOI-1266 d,117.46,basis,ohne,0.5283,40.143,True,34
+TOI-1266 d,117.46,grosszuegig,mit,0.66905,54.044,True,31
+TOI-1266 d,117.46,grosszuegig,ohne,0.66905,50.601,True,35
+TOI-1266 d,117.46,streng,mit,0.2961,24.095,False,38
+TOI-1266 d,117.46,streng,ohne,0.2961,22.665,False,38
+TOI-1452 b,99.546,basis,mit,0.05195,3.3127,False,92
+TOI-1452 b,99.546,basis,ohne,0.05195,2.8681,False,93
+TOI-1452 b,99.546,grosszuegig,mit,0.05195,3.3127,False,111
+TOI-1452 b,99.546,grosszuegig,ohne,0.05195,2.8681,False,110
+TOI-1452 b,99.546,streng,mit,0.05195,3.3127,False,77
+TOI-1452 b,99.546,streng,ohne,0.05195,2.8681,False,77
+TOI-1752 c,336.01,basis,mit,0.0027,0.17345,False,136
+TOI-1752 c,336.01,basis,ohne,0.0027,0.15042,False,136
+TOI-1752 c,336.01,grosszuegig,mit,0.01415,0.9256,False,130
+TOI-1752 c,336.01,grosszuegig,ohne,0.01415,0.80791,False,130
+TOI-1752 c,336.01,streng,mit,0.0013,0.081839,False,134
+TOI-1752 c,336.01,streng,ohne,0.0013,0.07048,False,136
+TOI-2094 b,163.16,basis,mit,0.1314,10.935,False,69
+TOI-2094 b,163.16,basis,ohne,0.1314,10.317,False,69
+TOI-2094 b,163.16,grosszuegig,mit,0.33675,27.877,False,63
+TOI-2094 b,163.16,grosszuegig,ohne,0.33675,26.256,False,64
+TOI-2094 b,163.16,streng,mit,0.0744,6.2194,False,69
+TOI-2094 b,163.16,streng,ohne,0.0744,5.876,False,67
+TOI-2257 b,188.49,basis,mit,0.02015,1.3981,False,106
+TOI-2257 b,188.49,basis,ohne,0.02015,1.2426,False,107
+TOI-2257 b,188.49,grosszuegig,mit,0.06985,4.8377,False,100
+TOI-2257 b,188.49,grosszuegig,ohne,0.06985,4.2977,False,100
+TOI-2257 b,188.49,streng,mit,0.00985,0.68824,False,106
+TOI-2257 b,188.49,streng,ohne,0.00985,0.61317,False,106
+TOI-4633 c,310.51,basis,mit,5e-05,0.0034902,False,166
+TOI-4633 c,310.51,basis,ohne,5e-05,0.003096,False,166
+TOI-4633 c,310.51,grosszuegig,mit,0.00015,0.009399,False,169
+TOI-4633 c,310.51,grosszuegig,ohne,0.00015,0.0080838,False,169
+TOI-4633 c,310.51,streng,mit,0,0,False,162
+TOI-4633 c,310.51,streng,ohne,0,0,False,162
+TOI-5713 b,133.29,basis,mit,0.01915,1.3453,False,108
+TOI-5713 b,133.29,basis,ohne,0.01915,1.2071,False,109
+TOI-5713 b,133.29,grosszuegig,mit,0.03575,2.4898,False,116
+TOI-5713 b,133.29,grosszuegig,ohne,0.03575,2.2266,False,116
+TOI-5713 b,133.29,streng,mit,0.01215,0.85117,False,101
+TOI-5713 b,133.29,streng,ohne,0.01215,0.76411,False,100
+TOI-6002 b,104.46,basis,mit,0.09375,6.5414,False,78
+TOI-6002 b,104.46,basis,ohne,0.09375,5.9666,False,78
+TOI-6002 b,104.46,grosszuegig,mit,0.14915,10.359,False,85
+TOI-6002 b,104.46,grosszuegig,ohne,0.14915,9.3913,False,86
+TOI-6002 b,104.46,streng,mit,0.0684,4.7749,False,73
+TOI-6002 b,104.46,streng,ohne,0.0684,4.366,False,73
+TOI-700 d,101.52,basis,mit,0.95235,86.696,True,1
+TOI-700 d,101.52,basis,ohne,0.95235,85.257,True,8
+TOI-700 d,101.52,grosszuegig,mit,0.9868,89.841,True,1
+TOI-700 d,101.52,grosszuegig,ohne,0.9868,88.345,True,8
+TOI-700 d,101.52,streng,mit,0.9095,82.796,True,2
+TOI-700 d,101.52,streng,ohne,0.9095,81.428,True,4
+TOI-700 e,101.52,basis,mit,0.93995,62.657,True,11
+TOI-700 e,101.52,basis,ohne,0.93995,65.109,True,20
+TOI-700 e,101.52,grosszuegig,mit,0.94775,63.176,True,23
+TOI-700 e,101.52,grosszuegig,ohne,0.94775,65.644,True,24
+TOI-700 e,101.52,streng,mit,0.93065,62.022,True,7
+TOI-700 e,101.52,streng,ohne,0.93065,64.454,True,15
+TOI-712 d,191.2,basis,mit,0.00105,0.061091,False,149
+TOI-712 d,191.2,basis,ohne,0.00105,0.05132,False,149
+TOI-712 d,191.2,grosszuegig,mit,0.00385,0.22754,False,147
+TOI-712 d,191.2,grosszuegig,ohne,0.00385,0.19188,False,148
+TOI-712 d,191.2,streng,mit,0.0005,0.029939,False,147
+TOI-712 d,191.2,streng,ohne,0.0005,0.025461,False,147
+TOI-715 b,138.31,basis,mit,0.5693,49.197,True,24
+TOI-715 b,138.31,basis,ohne,0.5693,47.259,True,28
+TOI-715 b,138.31,grosszuegig,mit,0.8181,70.578,True,14
+TOI-715 b,138.31,grosszuegig,ohne,0.8181,67.738,True,21
+TOI-715 b,138.31,streng,mit,0.4098,35.429,False,24
+TOI-715 b,138.31,streng,ohne,0.4098,34.047,False,28
+TOI-7166 b,115.51,basis,mit,0.05875,4.4244,False,82
+TOI-7166 b,115.51,basis,ohne,0.05875,4.0417,False,82
+TOI-7166 b,115.51,grosszuegig,mit,0.1875,14.104,False,76
+TOI-7166 b,115.51,grosszuegig,ohne,0.1875,12.88,False,76
+TOI-7166 b,115.51,streng,mit,0.03265,2.45,False,82
+TOI-7166 b,115.51,streng,ohne,0.03265,2.2358,False,82
+TOI-904 c,150.32,basis,mit,0.0262,2.1122,False,101
+TOI-904 c,150.32,basis,ohne,0.0262,1.9719,False,99
+TOI-904 c,150.32,grosszuegig,mit,0.08725,7.08,False,93
+TOI-904 c,150.32,grosszuegig,ohne,0.08725,6.6224,False,94
+TOI-904 c,150.32,streng,mit,0.013,1.0505,False,94
+TOI-904 c,150.32,streng,ohne,0.013,0.9816,False,94
+TRAPPIST-1 d,40.541,basis,mit,0.9969,24.745,True,50
+TRAPPIST-1 d,40.541,basis,ohne,0.9969,72.251,True,14
+TRAPPIST-1 d,40.541,grosszuegig,mit,0.9969,24.745,True,64
+TRAPPIST-1 d,40.541,grosszuegig,ohne,0.9969,72.251,True,19
+TRAPPIST-1 d,40.541,streng,mit,0.9969,24.745,True,37
+TRAPPIST-1 d,40.541,streng,ohne,0.9969,72.251,True,12
+TRAPPIST-1 e,40.541,basis,mit,0.9989,29.871,True,42
+TRAPPIST-1 e,40.541,basis,ohne,0.9989,92.718,True,2
+TRAPPIST-1 e,40.541,grosszuegig,mit,0.9989,29.871,True,62
+TRAPPIST-1 e,40.541,grosszuegig,ohne,0.9989,92.718,True,2
+TRAPPIST-1 e,40.541,streng,mit,0.9989,29.871,True,30
+TRAPPIST-1 e,40.541,streng,ohne,0.9989,92.718,True,2
+TRAPPIST-1 f,40.541,basis,mit,0.998,43.015,True,27
+TRAPPIST-1 f,40.541,basis,ohne,0.998,92.929,True,1
+TRAPPIST-1 f,40.541,grosszuegig,mit,0.998,43.015,True,45
+TRAPPIST-1 f,40.541,grosszuegig,ohne,0.998,92.929,True,1
+TRAPPIST-1 f,40.541,streng,mit,0.998,43.015,True,19
+TRAPPIST-1 f,40.541,streng,ohne,0.998,92.929,True,1
+TRAPPIST-1 g,40.541,basis,mit,0.9791,58.839,True,17
+TRAPPIST-1 g,40.541,basis,ohne,0.9791,89.838,True,3
+TRAPPIST-1 g,40.541,grosszuegig,mit,0.9791,58.839,True,28
+TRAPPIST-1 g,40.541,grosszuegig,ohne,0.9791,89.838,True,4
+TRAPPIST-1 g,40.541,streng,mit,0.9791,58.839,True,11
+TRAPPIST-1 g,40.541,streng,ohne,0.9791,89.838,True,3
+Teegarden's Star b,12.494,basis,mit,0.9289,37.767,True,34
+Teegarden's Star b,12.494,basis,ohne,0.9289,77.259,True,13
+Teegarden's Star b,12.494,grosszuegig,mit,0.9723,40.343,True,50
+Teegarden's Star b,12.494,grosszuegig,ohne,0.9723,80.709,True,14
+Teegarden's Star b,12.494,streng,mit,0.82115,32.278,True,27
+Teegarden's Star b,12.494,streng,ohne,0.82115,68.427,True,13
+Teegarden's Star c,12.494,basis,mit,0.9424,57.054,True,19
+Teegarden's Star c,12.494,basis,ohne,0.9424,86.3,True,6
+Teegarden's Star c,12.494,grosszuegig,mit,0.97745,59.709,True,27
+Teegarden's Star c,12.494,grosszuegig,ohne,0.97745,89.333,True,6
+Teegarden's Star c,12.494,streng,mit,0.852,50.622,True,17
+Teegarden's Star c,12.494,streng,ohne,0.852,78.217,True,7
+Wolf 1061 c,14.044,basis,mit,0.4377,33.085,False,41
+Wolf 1061 c,14.044,basis,ohne,0.4377,30.297,False,44
+Wolf 1061 c,14.044,grosszuegig,mit,0.6042,45.45,True,36
+Wolf 1061 c,14.044,grosszuegig,ohne,0.6042,41.552,True,47
+Wolf 1061 c,14.044,streng,mit,0.21145,16.035,False,47
+Wolf 1061 c,14.044,streng,ohne,0.21145,14.701,False,47
+Wolf 1069 b,31.257,basis,mit,0.9204,76.232,True,3
+Wolf 1069 b,31.257,basis,ohne,0.9204,83.942,True,9
+Wolf 1069 b,31.257,grosszuegig,mit,0.96985,80.464,True,5
+Wolf 1069 b,31.257,grosszuegig,ohne,0.96985,88.191,True,9
+Wolf 1069 b,31.257,streng,mit,0.798,65.695,True,5
+Wolf 1069 b,31.257,streng,ohne,0.798,73.023,True,11
+pi Men d,59.589,basis,mit,0.0049,0.31155,False,127
+pi Men d,59.589,basis,ohne,0.0049,0.26942,False,128
+pi Men d,59.589,grosszuegig,mit,0.0155,0.97616,False,128
+pi Men d,59.589,grosszuegig,ohne,0.0155,0.84157,False,129
+pi Men d,59.589,streng,mit,0.0009,0.054676,False,140
+pi Men d,59.589,streng,ohne,0.0009,0.046552,False,140
+tau Cet f,11.751,basis,mit,0.1792,14.093,False,65
+tau Cet f,11.751,basis,ohne,0.1792,13.065,False,65
+tau Cet f,11.751,grosszuegig,mit,0.2509,19.577,False,70
+tau Cet f,11.751,grosszuegig,ohne,0.2509,18.103,False,69
+tau Cet f,11.751,streng,mit,0.09105,7.27,False,61
+tau Cet f,11.751,streng,ohne,0.09105,6.7733,False,63

@@ -16,7 +16,8 @@ Unsicherheiten), darauf die **Bewertung** mit Ausschlusskriterien und Unsicherhe
 ```bash
 python3 -I zweite-erde/scripts/fetch_nasa.py   # Rohdaten aus der TAP-Schnittstelle holen (Netz nötig)
 python3 -I zweite-erde/scripts/prepare.py      # planeten.csv und datenprofil.json schreiben (ohne Netz, deterministisch)
-python3 -I zweite-erde/scripts/model.py        # bewertung.csv und ergebnis.json schreiben (rund 50 Sekunden, fester Startwert)
+python3 -I zweite-erde/scripts/model.py        # bewertung.csv und ergebnis.json schreiben (rund 2 Minuten, fester Startwert)
+python3 -I zweite-erde/scripts/build_dataset.py # data/analyse/: Analyse-Dataset, Shortlist-Grundlage, Szenarien, Datenwörterbuch
 python3 -I zweite-erde/scripts/build_story.py  # story_data.json und ../zweite-erde-story.html schreiben
 ```
 
@@ -36,6 +37,8 @@ zweite-erde/
 ├── data/planeten.csv                      ← aufbereitet: Originalspalten + abgeleitete Spalten
 └── data/datenprofil.json                  ← Lücken, Herkunftsverteilungen, Plausibilitätsprüfungen
 ├── scripts/model.py                       ← Ausschluss, Bewertung, Unsicherheitsmodell
+├── scripts/build_dataset.py               ← Analyse-Dataset mit Datenwörterbuch
+├── data/analyse/                          ← planeten_analyse.csv, shortlist_grundlage.csv, szenarien_lang.csv, datenwoerterbuch.csv (generiert)
 ├── scripts/build_story.py                 ← Daten und Zahlen der Story, setzt die Vorlage zusammen
 ├── story_template.html                    ← Seite (HTML/CSS/JS, Platzhalter für Zahlen, Daten und Quellenliste)
 ├── data/story_data.json                   ← alles, was die Seite zeichnet (generiert)
@@ -123,6 +126,51 @@ Grenze. Fehler werden nirgends erfunden.
   Näherung für den Datenstand vom 15.11.2026. Einige Planeten haben dort kein Datum und gelten als nicht nach dem Freeze.
 - Das Archiv wächst weiter; ein neuer Abruf kann Zeilen und Werte gegenüber dem Stand vom 15.11.2026 ändern.
 - Kepler-Halbachse vernachlässigt die Planetenmasse; bei Mehrfach- und Doppelsternen ist `st_mass` nur ein Stern.
+
+## Analyse-Dataset
+
+`data/analyse/` ist die Grundlage für statistische Auswertungen und für die Festlegung einer Shortlist. Alle Dateien
+sind **generiert** (`build_dataset.py`), UTF-8, Komma als Trennzeichen, Punkt als Dezimalzeichen.
+
+| Datei | Inhalt |
+|---|---|
+| `planeten_analyse.csv` | eine Zeile je Planet im Wettbewerb (6.470), 112 Spalten in zehn Gruppen |
+| `shortlist_grundlage.csv` | die 51 Planeten mit Shortlist-Stufe, 44 Kernspalten, Entfernung vorn |
+| `shortlist_grundlage_de.csv` | dasselbe mit Semikolon und Dezimalkomma, für Excel |
+| `szenarien_lang.csv` | 171 bewertbare Planeten × 6 Szenarien (drei Gesteinsannahmen, mit und ohne Atmosphärennote) |
+| `datenwoerterbuch.csv` | jede Spalte: Gruppe, Bedeutung, Einheit, Art, Hinweis |
+
+Grundsätze:
+
+- **Eine Spalte, eine Bedeutung.** Katalogwert (`radius_katalog_re`), Modellwert (`radius_re_median`) und Kennzeichen
+  (`radius_herkunft`) stehen getrennt. Das Datenwörterbuch nennt je Spalte die Art: Katalog, abgeleitet, Modell,
+  Festlegung oder Kennzeichen. Fehlt ein Eintrag, bricht der Lauf ab.
+- **Jeder geschätzte Wert hat eine Spanne** (5. und 95. Perzentil) und ein Herkunftsfeld. `schwerkraft_gemessen` sagt,
+  ob Masse und Radius beide gemessen sind.
+- **Entfernung in Lichtjahren** mit unterer und oberer Grenze aus dem Messfehler (`entfernung_lj`, `_min`, `_max`),
+  Herkunft und Klasse. In der Shortlist-Grundlage fehlt sie bei keinem Planeten.
+- **Nichts wird aufgefüllt.** Fehlende Angaben bleiben leer.
+- **Datenwarnungen** in `datenhinweise`: umstritten, Einstrahlung widersprüchlich (Archivwert gegen Nachrechnung aus der
+  Leuchtkraft), Exzentrizität unbekannt, nur Mindestmasse, Standardfehler genutzt, Dichte unplausibel, Grenzfall,
+  Qualität nicht belastbar.
+
+Rechnung dahinter (`model.py`): Alle Planeten laufen mit 4.000 Ziehungen. Wer danach nicht praktisch sicher
+ausgeschlossen ist (rund 416 Planeten), läuft mit 20.000 Ziehungen und in drei Gesteinsannahmen mit denselben
+Zufallszahlen: streng (Mitte 1,5 Erdradien, 3 Erdmassen), Basis (1,6 und 5), großzügig (1,8 und 8). Der Erwartungswert
+ohne Atmosphärennote und die Robustheit gegen andere Gewichte (200 Gewichtungen, Dirichlet-Schärfe 10) werden je
+Ziehung mit derselben Formel gerechnet. Es gilt genau: `chance × qualitaet_mittel = erwartungswert`.
+
+**Shortlist-Stufen (Vorschlag, Spalte `shortlist_stufe`):**
+
+| Stufe | Regel | Planeten |
+|---|---|---|
+| `A_kern` | Kandidat in allen drei Gesteinsannahmen, nicht umstritten, Einstrahlung ohne Widerspruch, Entfernung bekannt, kein Grenzfall an der 50-%-Schwelle | 20 |
+| `B_erweitert` | Kandidat in der Basis, aber nicht A | 13 |
+| `C_beobachten` | Kandidat nur in der großzügigen Annahme | 18 |
+
+Die Stufe sagt, wie belastbar die Einstufung als Kandidat ist. Sie sagt nichts über die Güte: dafür stehen
+Erwartungswert, Rangspanne (`rang_bester`, `rang_schlechtester`) und Entfernung daneben. Kandidaten je Annahme: 23
+streng, 33 Basis, 51 großzügig.
 
 ## Die Story
 

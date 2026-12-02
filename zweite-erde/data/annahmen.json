@@ -4,7 +4,10 @@
     "ziehungen": 4000,
     "startwert": 20261115,
     "schwelle_sicher": 0.95,
-    "schwelle_kandidat": 0.5
+    "schwelle_kandidat": 0.5,
+    "ziehungen_fein": 20000,
+    "fein_bis_p_ausschluss": 0.995,
+    "_hinweis": "Alle Planeten laufen mit 'ziehungen'. Wer danach nicht praktisch sicher ausgeschlossen ist (p_ausschluss unter 'fein_bis_p_ausschluss'), läuft noch einmal mit 'ziehungen_fein'; diese Werte ersetzen den ersten Lauf."
   },
   "ausschluss": {
     "stern": {
@@ -259,8 +262,27 @@
     "belegstufe": "M"
   },
   "robustheit": {
-    "gewichte_ziehungen": 2000,
-    "dirichlet_schaerfe": 30,
-    "top_n": 10
+    "gewichte_ziehungen": 200,
+    "dirichlet_schaerfe": 10,
+    "top_n": 10,
+    "_hinweis": "Andere Gewichte der fünf Teilnoten: Dirichlet-Verteilung um die Hauptgewichte. Schärfe 10 lässt das Gewicht der Atmosphärennote in neun von zehn Fällen zwischen rund 0,06 und 0,5 liegen. Gerechnet wird je Ziehung, mit derselben Formel wie der Erwartungswert."
+  },
+  "szenarien": {
+    "_hinweis": "Die Gesteinskurven sind unsere Festlegung. Statt einer einzigen Annahme rechnen wir drei: streng, Basis (Werte unter 'gestein') und großzügig, mit denselben Zufallszahlen. Die Spanne deckt, was Rogers 2015, Fulton 2017, Otegi 2020 und die Stichproben des PHL tragen.",
+    "streng": {
+      "radius_mitte_re": 1.5,
+      "masse_mitte_me": 3.0
+    },
+    "grosszuegig": {
+      "radius_mitte_re": 1.8,
+      "masse_mitte_me": 8.0
+    },
+    "quelle": [
+      "gestein_rogers2015",
+      "gestein_fulton2017",
+      "gestein_otegi2020",
+      "phl_hwc_stichproben"
+    ],
+    "belegstufe": "M"
   }
 }

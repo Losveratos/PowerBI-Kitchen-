@@ -444,6 +444,9 @@ footer a{color:var(--ink-2)}
       <p><span class="sw" style="background:var(--amber-soft)"></span><span class="big am">{{n_kandidat}}</span>
       bleiben als Kandidaten. Sie liegen in einem schmalen Streifen rund um die Erde. Kandidat heißt: nicht
       ausgeschlossen. Es heißt nicht: bewohnbar.</p>
+      <p>Die Zahl hängt an einer Annahme: ab welcher Größe ein Planet kein Gestein mehr ist. Streng gerechnet sind es
+      <span class="big">{{n_kand_streng}}</span>, großzügig <span class="big">{{n_kand_grosszuegig}}</span>.
+      {{n_kand_alle_drei}} sind in jeder der drei Rechnungen dabei.</p>
     </div></div>
   </div>
 </section>
@@ -451,7 +454,8 @@ footer a{color:var(--ink-2)}
 <div class="kasten">
   <div class="kasten-kicker">Was „sicher“ hier heißt</div>
   <p>Jede Angabe im Katalog hat einen Fehlerbalken. Wir ziehen deshalb für jeden Planeten
-  <b>{{ziehungen}} mögliche Fassungen</b> aus seinen Messwerten und prüfen jede einzeln. <b>Sicher ausgeschlossen</b>
+  <b>{{ziehungen}} mögliche Fassungen</b> aus seinen Messwerten und prüfen jede einzeln; für die {{n_fein}} Planeten,
+  die danach noch im Rennen sind, {{ziehungen_fein}}. <b>Sicher ausgeschlossen</b>
   ist ein Planet, wenn er in mindestens 95 % dieser Fassungen eine der Grenzen verletzt.</p>
   <p>Hart ist dabei nur, was eine veröffentlichte Arbeit als Grenze trägt. Die Grauzone zwischen 1,6 und 3 Erdradien,
   in der ein Planet Gestein sein kann oder nicht, senkt nur seine Chance.</p>
@@ -791,7 +795,10 @@ footer a{color:var(--ink-2)}
       der Masse. Bei Mindestmassen kommt eine zufällige Neigung der Bahn dazu.</li>
       <li>Ob ein Planet Gestein ist, entscheidet bei gemessener Dichte die Dichte und der Abstand zur Gesteinslinie,
       sonst eine Wahrscheinlichkeit aus Radius (Mitte 1,6 Erdradien) oder Masse (Mitte 5 Erdmassen).</li>
-      <li>Zwei Hälften der Ziehungen weichen im Mittel um {{genau_mittel}} Prozentpunkte voneinander ab.</li>
+      <li>Zwei Hälften der Ziehungen weichen bei den {{n_strittig}} strittigen Planeten im Mittel um {{genau_mittel}}
+      Prozentpunkte voneinander ab; bei allen übrigen ist das Urteil in jeder Ziehung gleich.</li>
+      <li>Die Gesteinsannahme rechnen wir in drei Fassungen (streng, Basis, großzügig) mit denselben Zufallszahlen.
+      Die Tabelle zum Nachrechnen liegt im Repository unter <code>zweite-erde/data/analyse/</code>.</li>
     </ul>
     <p>Alle Stellschrauben stehen in <code>zweite-erde/data/annahmen.json</code>, die Rechnung in
     <code>zweite-erde/scripts/model.py</code> im Repository der Seite.</p>
