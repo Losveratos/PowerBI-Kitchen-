@@ -12,12 +12,12 @@
       "en": "{{n_gesamt}} confirmed planets around other stars, {{n_kandidat}} candidates"
     },
     "source": {
-      "de": "Quelle: NASA Exoplanet Archive, Planetary Systems Composite Parameters, Stichtag 15. November 2026, eigener Abruf am {{stand_abruf}}",
-      "en": "Source: NASA Exoplanet Archive, Planetary Systems Composite Parameters, cut-off 15 November 2026, own retrieval on {{stand_abruf}}"
+      "de": "Quelle: NASA Exoplanet Archive, Planetary Systems Composite Parameters, Stichtag 15. November 2026, abgerufen am {{stand_abruf}}",
+      "en": "Source: NASA Exoplanet Archive, Planetary Systems Composite Parameters, cut-off 15 November 2026, retrieved {{stand_abruf_en}}"
     },
     "method_note": {
-      "de": "Für jeden Planeten ziehen wir viele mögliche Werte aus seinen Messfehlern. „Sicher“ heißt: in mindestens 95 % der Ziehungen wird eine Grenze verletzt. Die Grenzen selbst gelten dabei als exakt.",
-      "en": "For each planet we draw many possible values from its measurement errors. “Certainly” means: in at least 95 % of the draws a limit is violated. The limits themselves are treated as exact."
+      "de": "Für jeden Planeten ziehen wir viele mögliche Werte aus seinen Messfehlern. „Sicher“ heißt: in mindestens 95 % der Ziehungen wird eine Grenze verletzt. Die Grenzen selbst gelten dabei als exakt.",
+      "en": "For each planet we draw many possible values from its measurement errors. “Certainly” means: in at least 95 % of the draws a limit is violated. The limits themselves are treated as exact."
     }
   },
   "pages": {
@@ -46,8 +46,8 @@
             "en": "Two values are enough for a first picture"
           },
           "body": {
-            "de": "Waagerecht: wie viel Licht der Planet von seinem Stern bekommt, im Vergleich zur Erde (Einstrahlung). Senkrecht: der Radius in Erdradien. {{n_im_bild_log}} der {{n_gesamt}} Planeten lassen sich so einzeichnen. Der mittlere Planet bekommt {{median_einstrahlung}}-mal so viel Licht wie die Erde und ist {{median_radius}}-mal so groß.",
-            "en": "Horizontal: how much light the planet gets from its star compared with Earth (insolation). Vertical: the radius in Earth radii. {{n_im_bild_log}} of the {{n_gesamt}} planets can be drawn this way. The median planet gets {{median_einstrahlung}} times as much light as Earth and is {{median_radius}} times as large."
+            "de": "Waagerecht: wie viel Licht der Planet von seinem Stern bekommt, im Vergleich zur Erde (Einstrahlung). Senkrecht: der Radius in Erdradien. {{n_im_bild_log}} der {{n_gesamt}} Planeten lassen sich so einzeichnen. Der mittlere davon bekommt {{median_einstrahlung_log}}-mal so viel Licht wie die Erde und ist {{median_radius_log}}-mal so groß.",
+            "en": "Horizontal: how much light the planet gets from its star compared with Earth (insolation). Vertical: the radius in Earth radii. {{n_im_bild_log}} of the {{n_gesamt}} planets can be drawn this way. The median one gets {{median_einstrahlung_log}} times as much light as Earth and is {{median_radius_log}} times as large."
           }
         },
         {
@@ -61,8 +61,8 @@
             "en": "We find what is easy to find"
           },
           "body": {
-            "de": "{{n_transit}} Planeten ({{anteil_transit}} %) verraten sich beim Vorbeiziehen vor ihrem Stern, {{n_rv}} durch ihren Zug am Stern. Beides klappt bei großen Planeten besser. Der Katalog zeigt unsere Suche, nicht die Milchstraße. Bei {{n_radius_geschaetzt}} Punkten ist der Radius aus der Masse geschätzt, nicht gemessen.",
-            "en": "{{n_transit}} planets ({{anteil_transit}} %) give themselves away by passing in front of their star, {{n_rv}} by tugging on it. Both work better for large planets. The catalog shows our search, not the galaxy. For {{n_radius_geschaetzt}} dots the radius is estimated from the mass, not measured."
+            "de": "Von den eingezeichneten Planeten verraten sich {{n_transit_log}} ({{anteil_transit_log}} %) beim Vorbeiziehen vor ihrem Stern, {{n_rv_log}} durch ihren Zug am Stern. Beides klappt bei großen Planeten besser. Der Katalog zeigt unsere Suche, nicht die Milchstraße. Bei {{n_radius_geschaetzt_log}} Punkten ist der Radius aus der Masse geschätzt, nicht gemessen.",
+            "en": "Of the planets drawn, {{n_transit_log}} ({{anteil_transit_log}} %) give themselves away by passing in front of their star, {{n_rv_log}} by tugging on it. Both work better for large planets. The catalog shows our search, not the galaxy. For {{n_radius_geschaetzt_log}} dots the radius is estimated from the mass, not measured."
           }
         },
         {
@@ -76,8 +76,8 @@
             "en": "Earth sits at the edge"
           },
           "body": {
-            "de": "Zum Vergleich die acht Planeten des Sonnensystems. Die Erde liegt dort, wo der Katalog dünn wird: {{anteil_mehr_licht_als_erde}} % der eingezeichneten Planeten bekommen mehr Licht als sie. Venus und Mars liegen gleich daneben.",
-            "en": "For comparison, the eight planets of the Solar System. Earth lies where the catalog gets thin: {{anteil_mehr_licht_als_erde}} % of the drawn planets get more light than it does. Venus and Mars sit right next to it."
+            "de": "Zum Vergleich die acht Planeten des Sonnensystems. Die Erde liegt dort, wo der Katalog dünn wird: {{anteil_mehr_licht_log}} % der eingezeichneten Planeten bekommen mehr Licht als sie. Venus und Mars liegen gleich daneben.",
+            "en": "For comparison, the eight planets of the Solar System. Earth lies where the catalog gets thin: {{anteil_mehr_licht_log}} % of the drawn planets get more light than it does. Venus and Mars sit right next to it."
           }
         }
       ]
@@ -107,8 +107,8 @@
             "en": "Six limits, one sieve"
           },
           "body": {
-            "de": "Für jeden Planeten ziehen wir {{ziehungen}} mögliche Fassungen aus seinen Messwerten. Sicher ausgeschlossen heißt: In mindestens 95 % davon verletzt er eine Grenze. Das gilt für die Messfehler, nicht für die Grenzen selbst. Die Farbe zeigt den ersten Grund.",
-            "en": "For each planet we draw {{ziehungen}} possible versions from its measured values. Certainly excluded means: in at least 95 % of them it violates a limit. This refers to measurement error, not to the limits themselves. The colour shows the first reason."
+            "de": "Für jeden Planeten ziehen wir mindestens {{ziehungen}} mögliche Fassungen aus seinen Messwerten. Sicher ausgeschlossen heißt: In mindestens 95 % davon verletzt er eine Grenze. Das gilt für die Messfehler, nicht für die Grenzen selbst. Die Farbe zeigt den ersten Grund. Die Balken zählen alle {{n_gesamt}} Planeten, das Bild zeigt die {{n_im_bild_log}} mit bekannter Einstrahlung und bekanntem Radius.",
+            "en": "For each planet we draw at least {{ziehungen}} possible versions from its measured values. Certainly excluded means: in at least 95 % of them it violates a limit. This refers to measurement error, not to the limits themselves. The colour shows the first reason. The bars count all {{n_gesamt}} planets, the chart shows the {{n_im_bild_log}} with known insolation and radius."
           }
         },
         {
@@ -122,8 +122,8 @@
             "en": "Too hot: {{sieb_zu_heiss}} planets"
           },
           "body": {
-            "de": "Bekommt ein Planet mehr Licht als die Venus vor rund einer Milliarde Jahren, verdampft sein Wasser. Bei einem Stern wie der Sonne liegt die Grenze beim {{hz_innen}}-Fachen der Einstrahlung auf der Erde. Das trifft {{sieb_zu_heiss}} Planeten. Übrig: {{rest_nach_heiss}}.",
-            "en": "If a planet gets more light than Venus did about a billion years ago, its water evaporates. For a Sun-like star the limit is {{hz_innen}} times the insolation on Earth. This hits {{sieb_zu_heiss}} planets. Remaining: {{rest_nach_heiss}}."
+            "de": "Bekommt ein Planet mehr Licht als die Venus vor rund einer Milliarde Jahren, verdampft sein Wasser. Bei einem Stern wie der Sonne liegt die Grenze beim {{hz_innen}}-Fachen der Einstrahlung auf der Erde. Das trifft {{sieb_zu_heiss}} Planeten. Übrig: {{rest_nach_heiss}}, davon {{rest_nach_heiss_log}} im Bild.",
+            "en": "If a planet gets more light than Venus did about a billion years ago, its water evaporates. For a Sun-like star the limit is {{hz_innen}} times the insolation on Earth. This hits {{sieb_zu_heiss}} planets. Remaining: {{rest_nach_heiss}}, of which {{rest_nach_heiss_log}} in the chart."
           }
         },
         {
@@ -133,12 +133,12 @@
             "en": "Ground, cold"
           },
           "head": {
-            "de": "Kein fester Boden, zu kalt, falscher Stern",
-            "en": "No solid ground, too cold, wrong star"
+            "de": "Kein fester Boden, zu kalt, ungeeigneter Stern",
+            "en": "No solid ground, too cold, unsuitable star"
           },
           "body": {
-            "de": "Über 3 Erdradien oder 25 Erdmassen gibt es keinen bekannten Gesteinsplaneten: weitere {{sieb_boden}} fallen heraus. Dann zu kalt ({{sieb_kalt}}) und ungeeigneter Stern ({{sieb_stern}}). Schwerkraft über 4 g und fehlende Atmosphäre sieben niemanden mehr aus: Wer daran scheitert, ist vorher schon gescheitert.",
-            "en": "Above 3 Earth radii or 25 Earth masses no rocky planet is known: another {{sieb_boden}} drop out. Then too cold ({{sieb_kalt}}) and unsuitable star ({{sieb_stern}}). Gravity above 4 g and a missing atmosphere remove nobody new: those planets had already failed on something else."
+            "de": "Über 3 Erdradien oder 25 Erdmassen gibt es keinen bekannten Gesteinsplaneten: weitere {{sieb_boden}} fallen heraus. Dann zu kalt ({{sieb_kalt}}), ungeeigneter Stern ({{sieb_stern}}) und {{sieb_zusammen}}, die erst mehrere Grenzen zusammen sicher ausschließen. Schwerkraft über 4 g und fehlende Atmosphäre sieben niemanden mehr aus: Wer daran scheitert, ist vorher schon gescheitert. Übrig: {{rest_nach_sieb}}.",
+            "en": "Above 3 Earth radii or 25 Earth masses no rocky planet is known: another {{sieb_boden}} drop out. Then too cold ({{sieb_kalt}}), unsuitable star ({{sieb_stern}}) and {{sieb_zusammen}} that only several limits combined exclude with certainty. Gravity above 4 g and a missing atmosphere remove nobody new: those planets had already failed on something else. Remaining: {{rest_nach_sieb}}."
           }
         },
         {
@@ -152,8 +152,8 @@
             "en": "What remains"
           },
           "body": {
-            "de": "{{n_eher_nicht}} Planeten sind eher nicht geeignet: keine Grenze sicher verletzt, aber unter 50 % Chance. {{n_kandidat}} bleiben als Kandidaten. Die Zahl hängt an der Annahme, wann ein Planet kein Gestein mehr ist: streng {{n_kand_streng}}, großzügig {{n_kand_grosszuegig}}. Kandidat heißt nicht ausgeschlossen, nicht bewohnbar.",
-            "en": "{{n_eher_nicht}} planets are unlikely: no limit certainly violated, but under 50 % chance. {{n_kandidat}} remain as candidates. The count depends on an assumption about when a planet stops being rocky: {{n_kand_streng}} if strict, {{n_kand_grosszuegig}} if generous. Candidate means not excluded, not habitable."
+            "de": "Von den {{rest_nach_sieb}} lassen sich {{n_nicht_bewertbar}} nicht bewerten, weil Angaben fehlen. {{n_eher_nicht}} sind eher nicht geeignet: keine Grenze sicher verletzt, aber unter 50 % Chance. {{n_kandidat}} bleiben als Kandidaten. Die Zahl hängt an der Annahme, wann ein Planet kein Gestein mehr ist: streng {{n_kand_streng}}, großzügig {{n_kand_grosszuegig}}. Kandidat heißt nicht ausgeschlossen, nicht bewohnbar.",
+            "en": "Of the {{rest_nach_sieb}}, {{n_nicht_bewertbar}} cannot be assessed because values are missing. {{n_eher_nicht}} are unlikely: no limit certainly violated, but under 50 % chance. {{n_kandidat}} remain as candidates. The count depends on an assumption about when a planet stops being rocky: {{n_kand_streng}} if strict, {{n_kand_grosszuegig}} if generous. Candidate means not excluded, not habitable."
           }
         }
       ]
@@ -179,27 +179,27 @@
             "en": "Two kinds"
           },
           "head": {
-            "de": "Gestein und Gashülle",
-            "en": "Rock and gas envelope"
+            "de": "Gestein oben, Gashülle darunter",
+            "en": "Rock on top, gas envelopes below"
           },
           "body": {
-            "de": "Der naheliegende Verdacht bei einer Super-Erde: zu schwer. Um das zu prüfen, braucht man Masse und Radius, beides gemessen bei {{n_mr}} Planeten. Gesteinsplaneten folgen einer flachen Linie: Mehr Masse macht sie nur wenig größer. Darüber liegen Planeten mit Gas- oder Eishülle.",
-            "en": "The obvious suspicion for a super-Earth: too heavy. To test it you need mass and radius, both measured for {{n_mr}} planets. Rocky planets follow a flat line: more mass makes them only a little larger. Above it lie planets with a gas or ice envelope."
+            "de": "Der naheliegende Verdacht bei einer Super-Erde: zu schwer. Prüfen lässt sich das, wo Masse und Radius gemessen sind: bei {{n_mr}} Planeten. Bei gleicher Masse ist ein Gesteinsplanet kleiner als einer mit Gas- oder Eishülle, seine Schwerkraft ist also höher. Gestein bildet deshalb links den oberen Rand der Wolke.",
+            "en": "The obvious suspicion for a super-Earth: too heavy. This can be tested where mass and radius are both measured: for {{n_mr}} planets. At the same mass a rocky planet is smaller than one with a gas or ice envelope, so its gravity is higher. Rock therefore forms the upper edge of the cloud on the left."
           }
         },
         {
           "id": "p3s2",
           "label": {
-            "de": "Über 4 g",
-            "en": "Above 4 g"
+            "de": "Über 4 g",
+            "en": "Above 4 g"
           },
           "head": {
-            "de": "Jenseits von 4 g liegen fast nur Riesen",
-            "en": "Beyond 4 g lie almost only giants"
+            "de": "Jenseits von 4 g liegen fast nur Riesen",
+            "en": "Beyond 4 g lie almost only giants"
           },
           "body": {
-            "de": "Bei 4 g ist nach einer groben Abschätzung aus der Bewegungsphysik Schluss: Gehen und Kreislauf halten das auf Dauer nicht aus. Die Grenze stammt aus einer einzelnen Arbeit mit stark vereinfachtem Körpermodell. {{krit_schwerkraft}} Planeten liegen sicher darüber, fast alle Gasriesen und Braune Zwerge.",
-            "en": "According to a rough estimate from movement physics, 4 g is the end: walking and circulation cannot sustain it in the long run. The limit comes from a single study with a much simplified body model. {{krit_schwerkraft}} planets lie certainly above it, almost all gas giants and brown dwarfs."
+            "de": "Bei 4 g ist nach einer groben Abschätzung aus der Bewegungsphysik Schluss: Gehen und Kreislauf halten das auf Dauer nicht aus. Die Grenze stammt aus einer einzelnen Arbeit mit stark vereinfachtem Körpermodell. Im ganzen Katalog liegen {{krit_schwerkraft}} Planeten sicher darüber, {{n_mr_sicher_4g}} davon mit gemessener Schwerkraft hier im Bild. Fast alle sind Gasriesen oder Braune Zwerge.",
+            "en": "According to a rough estimate from the physics of movement, 4 g is the limit: walking and circulation cannot cope with it in the long run. The limit comes from a single study with a much simplified body model. In the whole catalog {{krit_schwerkraft}} planets are certainly above it, {{n_mr_sicher_4g}} of them with measured gravity in this chart. Almost all are gas giants or brown dwarfs."
           }
         },
         {
@@ -213,8 +213,8 @@
             "en": "Rock grows too, but slowly"
           },
           "body": {
-            "de": "Ein schwererer Gesteinsplanet wird auch größer, seine Schwerkraft steigt langsamer als die Masse. Kein Planet, der sicher Gestein ist, liegt sicher über 4 g. Das folgt zum Teil daraus, dass Gestein nur bis etwa 25 Erdmassen beobachtet ist. Zwei Gegenbeispiele liegen im Mittel darüber: {{fels_ueber4_namen}}.",
-            "en": "A heavier rocky planet also grows larger, and its gravity rises more slowly than its mass. No planet that is certainly rocky lies certainly above 4 g. This follows partly from rocky planets being observed only up to about 25 Earth masses. Two counter-examples lie above it on average: {{fels_ueber4_namen_en}}."
+            "de": "Ein schwererer Gesteinsplanet wird auch größer, seine Schwerkraft steigt langsamer als die Masse. Merkur, Venus, Erde und Mars zeigen die Richtung. Kein Planet, der sicher Gestein ist, liegt sicher über 4 g. Das folgt zum Teil daraus, dass Gestein nur bis etwa 25 Erdmassen beobachtet ist. Zwei wahrscheinliche Gesteinsplaneten liegen mit ihrem mittleren Wert darüber: {{fels_ueber4_namen}}.",
+            "en": "A heavier rocky planet also grows larger, so its gravity rises more slowly than its mass. Mercury, Venus, Earth and Mars show the trend. No planet that is certainly rocky lies certainly above 4 g. This follows partly from rocky planets being observed only up to about 25 Earth masses. Two probably rocky planets have a median value above it: {{fels_ueber4_namen_en}}."
           }
         }
       ]
@@ -229,8 +229,8 @@
         "en": "Chance times quality: the ranking"
       },
       "chart_title": {
-        "de": "Ein Punkt ist ein Planet ohne sicheren Ausschluss. Waagerecht: Chance, senkrecht: Qualität. Die Balken ordnen nach Erwartungswert.",
-        "en": "One dot is a planet without certain exclusion. Horizontal: chance, vertical: quality. The bars rank by expected score."
+        "de": "Ein Punkt ist ein bewertbarer Planet ohne sicheren Ausschluss. Waagerecht: Chance, senkrecht: Qualität. Die Balken ordnen nach Erwartungswert.",
+        "en": "One dot is an assessable planet without certain exclusion. Horizontal: chance, vertical: quality. The bars rank by expected score."
       },
       "steps": [
         {
@@ -259,15 +259,15 @@
             "en": "The famous cases sit left of the middle"
           },
           "body": {
-            "de": "Kepler-452 b hat bei {{k452_radius}} Erdradien nur {{k452_chance}} % Chance: Bei dieser Größe ist nach unserer Annahme etwa jeder zweite Planet Gestein. Kepler-22 b: {{k22_chance}} %. K2-18 b: {{k2_18_chance}} %, eher zu hoch gegriffen, denn für Gestein ist er bei seiner Masse zu groß.",
-            "en": "At {{k452_radius}} Earth radii Kepler-452 b has only {{k452_chance}} % chance: at this size, by our assumption, about every second planet is rocky. Kepler-22 b: {{k22_chance}} %. K2-18 b: {{k2_18_chance}} %, probably too generous, because for its mass it is too large to be rocky."
+            "de": "Kepler-452 b hat bei {{k452_radius}} Erdradien nur {{k452_chance}} % Chance: Bei dieser Größe ist nach unserer Annahme etwa jeder zweite Planet Gestein. Kepler-22 b: {{k22_chance}} %. K2-18 b: {{k2_18_chance}} %, eher zu hoch gegriffen, denn für Gestein ist er bei seiner Masse zu groß.",
+            "en": "At {{k452_radius}} Earth radii Kepler-452 b has only {{k452_chance}} % chance: at this size, by our assumption, about every second planet is rocky. Kepler-22 b: {{k22_chance}} %. K2-18 b: {{k2_18_chance}} %, probably too generous, because for its mass it is too large to be rocky."
           }
         },
         {
           "id": "p4s3",
           "label": {
-            "de": "Mit Atmosphäre",
-            "en": "With atmosphere"
+            "de": "Top 12",
+            "en": "Top 12"
           },
           "head": {
             "de": "Rangliste mit Atmosphärennote",
@@ -281,16 +281,16 @@
         {
           "id": "p4s4",
           "label": {
-            "de": "Ohne Atmosphäre",
-            "en": "Without atmosphere"
+            "de": "Vorbehalt",
+            "en": "Caveat"
           },
           "head": {
             "de": "Eine offene Frage dreht die Liste",
             "en": "An open question turns the list"
           },
           "body": {
-            "de": "Fast alle Kandidaten kreisen um rote Zwerge. Ob ihre Planeten dort die Atmosphäre behalten, ist offen. Lässt man die Atmosphärennote weg, führt {{ohne1}}, mit der Note nur auf Platz {{ohne1_rang}}. {{top1}} führt, solange man der Note folgt.",
-            "en": "Almost all candidates orbit red dwarfs. Whether their planets keep an atmosphere there is open. Without the atmosphere score, {{ohne1}} leads, but with it only ranks {{ohne1_rang}}. {{top1}} leads as long as one follows the score."
+            "de": "Fast alle Kandidaten kreisen um rote Zwerge. Ob ihre Planeten dort die Atmosphäre behalten, ist offen. Lässt man die Atmosphärennote weg, liegen {{ohne1}} und {{ohne2}} praktisch gleichauf vorn ({{ohne1_erw}} und {{ohne2_erw}}); mit der Note stehen sie nur auf Platz {{ohne1_rang}} und {{ohne2_rang}}. {{top1}} führt, solange man der Note folgt.",
+            "en": "Almost all candidates orbit red dwarfs. Whether their planets keep an atmosphere there is an open question. Without the atmosphere score, {{ohne1}} and {{ohne2}} are virtually tied for the lead ({{ohne1_erw}} and {{ohne2_erw}}); with it they rank only {{ohne1_rang}} and {{ohne2_rang}}. {{top1}} leads as long as one trusts the score."
           }
         }
       ]
@@ -305,8 +305,8 @@
         "en": "The shortlist: where a closer look pays off"
       },
       "chart_title": {
-        "de": "Eine Karte ist ein Planet der Shortlist: Entfernung, Erwartungswert, Chance, Schwerkraft.",
-        "en": "One card is a planet on the shortlist: distance, expected score, chance, gravity."
+        "de": "Ein Punkt und eine Karte je Planet. Waagerecht: Entfernung in Lichtjahren (logarithmisch), senkrecht: Erwartungswert.",
+        "en": "One dot and one card per planet. Horizontal: distance in light-years (log scale), vertical: expected score."
       },
       "steps": [
         {
@@ -320,8 +320,8 @@
             "en": "Who makes the shortlist"
           },
           "body": {
-            "de": "Auf der Shortlist steht, wer in allen drei Gesteinsannahmen Kandidat ist, nicht als umstritten gilt, keine widersprüchlichen Werte hat und in der schlechtesten von sechs Rechnungen mindestens 50 erreicht. Das sind {{n_shortlist}} von {{n_stufe_a}} Planeten der Stufe A. Der nächste ist {{naechster_name}}, {{naechster_lj}} Lichtjahre entfernt.",
-            "en": "A planet is shortlisted if it is a candidate in all three rocky assumptions, is not listed as disputed, has no conflicting values, and scores at least 50 in the worst of six calculations. That leaves {{n_shortlist}} of the {{n_stufe_a}} planets in tier A. The nearest is {{naechster_name}}, {{naechster_lj}} light-years away."
+            "de": "Auf der Shortlist steht, wer in allen drei Gesteinsannahmen Kandidat ist, nicht als umstritten gilt, keine widersprüchlichen Werte hat und in der schlechtesten von sechs Rechnungen mindestens 50 erreicht. Das sind {{n_shortlist}} Planeten. Der nächste ist {{naechster_name}}, {{naechster_lj}} Lichtjahre entfernt. Der Filter „Gruppe“ blendet ein, wer knapp scheitert.",
+            "en": "A planet is shortlisted if it is a candidate in all three rocky assumptions, is not listed as disputed, has no conflicting values, and scores at least 50 in the worst of six calculations. That leaves {{n_shortlist}} planets. The nearest is {{naechster_name}}, {{naechster_lj}} light-years away. The “Group” filter brings in those that narrowly miss."
           }
         },
         {
@@ -381,7 +381,7 @@
     },
     "line_4g": {
       "de": "4-g-Grenze",
-      "en": "4 g limit"
+      "en": "4 g limit"
     },
     "kpi_planets": {
       "de": "Planeten",
@@ -568,8 +568,8 @@
       "en": "Ø Expected score"
     },
     "line_1g": {
-      "de": "1 g (Erde)",
-      "en": "1 g (Earth)"
+      "de": "1 g (Erde)",
+      "en": "1 g (Earth)"
     },
     "hint_less_light": {
       "de": "← weniger Licht",
@@ -578,6 +578,22 @@
     "hint_more_light": {
       "de": "mehr Licht →",
       "en": "more light →"
+    },
+    "slicer_group": {
+      "de": "Gruppe",
+      "en": "Group"
+    },
+    "slicer_data_basis": {
+      "de": "Datenlage",
+      "en": "Data basis"
+    },
+    "axis_distance": {
+      "de": "Entfernung in Lichtjahren, logarithmische Skala",
+      "en": "Distance in light-years, log scale"
+    },
+    "sieve_steps_title": {
+      "de": "Übrig nach jedem Schritt",
+      "en": "Remaining after each step"
     }
   }
 }

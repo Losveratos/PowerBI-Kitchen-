@@ -165,6 +165,8 @@ def main():
     kd = erg["kandidaten"]
     N = len(b)
     im_bild = b["einstrahlung_mittel_median"].notna() & b["radius_re_median"].notna()
+    # Power BI: eine logarithmische Achse zeigt keine Null
+    im_log = im_bild & (b["einstrahlung_mittel_median"] > 0) & (b["radius_re_median"] > 0)
     mr = b[(b["datenlage"] == DATENLAGE[0]) & ~b["dichte_unplausibel"]]
     kand = b[b["klasse"] == "kandidat"]
     rest = b[b["klasse"].isin(["kandidat", "eher_nicht"])]
@@ -197,6 +199,16 @@ def main():
         # Power BI: eine logarithmische Achse zeigt keine Null, deshalb zählen dort nur Planeten mit Einstrahlung über 0
         "n_im_bild_log": de(int((im_bild & (b["einstrahlung_mittel_median"] > 0)).sum())),
         "n_radius_geschaetzt": de(int((im_bild & (b["datenlage"] == DATENLAGE[2])).sum())),
+        "median_einstrahlung_log": de(b.loc[im_log, "einstrahlung_mittel_median"].median()),
+        "median_radius_log": de(b.loc[im_log, "radius_re_median"].median(), 1),
+        "anteil_mehr_licht_log": de(100 * (b.loc[im_log, "einstrahlung_mittel_median"] > 1).mean()),
+        "n_transit_log": de(int((im_log & (b["discoverymethod"] == "Transit")).sum())),
+        "n_rv_log": de(int((im_log & (b["discoverymethod"] == "Radial Velocity")).sum())),
+        "anteil_transit_log": de(100 * (im_log & (b["discoverymethod"] == "Transit")).sum() / im_log.sum()),
+        "n_radius_geschaetzt_log": de(int((im_log & (b["datenlage"] == DATENLAGE[2])).sum())),
+        "rest_nach_heiss_log": de(int((im_log & (b["stufe"] != 0)).sum())),
+        "rest_nach_boden_log": de(int((im_log & ~b["stufe"].isin([0, 1])).sum())),
+        "rest_nach_sieb_log": de(int((im_log & (b["klasse"] != "sicher_ausgeschlossen")).sum())),
         "sieb_zu_heiss": de(n_stufe.get(0, 0)), "sieb_boden": de(n_stufe.get(1, 0)), "sieb_kalt": de(n_stufe.get(2, 0)),
         "sieb_stern": de(n_stufe.get(3, 0)), "sieb_schwerkraft": de(n_stufe.get(4, 0)), "sieb_luftlos": de(n_stufe.get(5, 0)),
         "sieb_zusammen": de(n_stufe.get(6, 0)),
@@ -210,6 +222,8 @@ def main():
         "allein_kalt": de(jk["zu_kalt"]["einziger_grund"]), "allein_stern": de(jk["stern"]["einziger_grund"]),
         "allein_schwerkraft": de(jk["schwerkraft"]["einziger_grund"]), "allein_luftlos": de(jk["luftlos"]["einziger_grund"]),
         "n_mr": de(len(mr)), "n_mr_ueber_4g": de(int((mr["schwerkraft_g_median"] > 4).sum())),
+        "n_mr_sicher_4g": de(int((mr["p_schwerkraft"] >= lauf_sicher).sum())),
+        "n_mr_fels": de(int((mr["p_felsig"] >= 0.5).sum())),
         "g4_median_mj": de(sk["sicher_ueber_4g_median_jupitermassen"]),
         "g4_anteil_2mj": de(100 * sk["sicher_ueber_4g_anteil_ab_2_jupitermassen"]),
         "n_fels": de(sk["wahrscheinlich_gestein"]), "n_fels_2g": de(sk["wahrscheinlich_gestein_und_ueber_2g"]),
@@ -244,6 +258,8 @@ def main():
     for i, r in enumerate(ohne[:3], 1):
         z[f"ohne{i}"] = r["name"]
         z[f"ohne{i}_rang"] = de(r["rang"])
+        z[f"ohne{i}_erw"] = de(r["erw_ohne"], 1)
+    ohne_abstand = abs(ohne[0]["erw_ohne"] - ohne[1]["erw_ohne"])
     # Sätze, deren Wortlaut vom Ergebnis abhängt
     n4 = sk["sicher_ueber_4g_und_sicher_gestein"]
     z["satz_fels_4g"] = ("Kein Planet, der sicher Gestein ist, liegt sicher über 4 g." if n4 == 0 else
@@ -279,6 +295,7 @@ def main():
              (len(knapp[knapp["p_felsig"] >= 0.5]) >= 2, "Grenzen-Karte: zwei Beispiele knapp zu heißer Planeten"),
              (sk["sicher_ueber_4g_anteil_ab_2_jupitermassen"] > 0.9 and jk["schwerkraft"]["einziger_grund"] == 0,
               "Akt 3 und Fazit: über 4 g fast nur Riesen, Schwerkraft nie einziger Grund"),
+             (ohne_abstand < 1, "Akt 5, Fazit, Power BI: ohne Atmosphärennote liegen die ersten beiden praktisch gleichauf"),
              (probe_ok(erg), "Probe: Erde besteht, Venus zu heiß, Merkur zu heiß und luftlos, Mond luftlos, jenseits des Mars zu kalt")]
     for ok, was in feste:
         if not ok:
@@ -306,6 +323,8 @@ def main():
     ana = pd.read_csv(DATA / "analyse" / "planeten_analyse.csv", usecols=["planet", "shortlist_stufe", "erwartungswert_min"])
     z["n_stufe_a"] = de(int((ana["shortlist_stufe"] == "A_kern").sum()))
     z["n_shortlist"] = de(int(((ana["shortlist_stufe"] == "A_kern") & (ana["erwartungswert_min"] >= 50)).sum()))
+    t_abruf = pd.Timestamp(erg["stand"]["abruf_utc"])
+    z["stand_abruf_en"] = f"{t_abruf.day} {t_abruf.month_name()} {t_abruf.year}"
     z["fels_ueber4_namen_en"] = z["fels_ueber4_namen"].replace(" und ", " and ")
     z["top10_stabil"] = de(sum(1 for r in rangliste if r["top10"] >= 99))
 
