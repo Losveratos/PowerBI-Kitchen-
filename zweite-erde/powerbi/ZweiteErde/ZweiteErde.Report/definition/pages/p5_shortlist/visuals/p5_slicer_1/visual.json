@@ -5,7 +5,7 @@
     "x": 372.0,
     "y": 108,
     "z": 1500,
-    "height": 64,
+    "height": 56,
     "width": 214.0,
     "tabOrder": 1900
   },
@@ -23,12 +23,12 @@
                       "Entity": "Planets"
                     }
                   },
-                  "Property": "Shortlist-Stufe"
+                  "Property": "Shortlist-Gruppe"
                 }
               },
-              "queryRef": "Planets.Shortlist-Stufe",
-              "nativeQueryRef": "Shortlist-Stufe",
-              "displayName": "Stufe",
+              "queryRef": "Planets.Shortlist-Gruppe",
+              "nativeQueryRef": "Shortlist-Gruppe",
+              "displayName": "Gruppe",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Stufe'"
+                  "Value": "'Gruppe'"
                 }
               }
             },
@@ -174,7 +174,7 @@
                                   "Source": "p"
                                 }
                               },
-                              "Property": "Shortlist-Stufe"
+                              "Property": "Shortlist-Gruppe"
                             }
                           }
                         ],
@@ -182,7 +182,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'A · Kern'"
+                                "Value": "'Shortlist'"
                               }
                             }
                           ]

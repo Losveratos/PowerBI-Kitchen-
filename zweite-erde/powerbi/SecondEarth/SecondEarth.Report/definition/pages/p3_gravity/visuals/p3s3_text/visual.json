@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "A heavier rocky planet also grows larger, and its gravity rises more slowly than its mass. No planet that is certainly rocky lies certainly above 4 g. This follows partly from rocky planets being observed only up to about 25 Earth masses. Two counter-examples lie above it on average: TOI-2322 c and Kepler-350 b.",
+                    "value": "A heavier rocky planet also grows larger, so its gravity rises more slowly than its mass. Mercury, Venus, Earth and Mars show the trend. No planet that is certainly rocky lies certainly above 4 g. This follows partly from rocky planets being observed only up to about 25 Earth masses. Two probably rocky planets have a median value above it: TOI-2322 c and Kepler-350 b.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p4_table_famous",
   "position": {
-    "x": 904,
-    "y": 108,
+    "x": 372,
+    "y": 552,
     "z": 1300,
-    "height": 150,
-    "width": 360,
-    "tabOrder": 2700
+    "height": 152,
+    "width": 892,
+    "tabOrder": 2900
   },
   "visual": {
     "visualType": "tableEx",

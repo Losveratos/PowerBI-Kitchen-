@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Rock and gas envelope",
+                    "value": "Rock on top, gas envelopes below",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "The obvious suspicion for a super-Earth: too heavy. To test it you need mass and radius, both measured for 1,374 planets. Rocky planets follow a flat line: more mass makes them only a little larger. Above it lie planets with a gas or ice envelope.",
+                    "value": "The obvious suspicion for a super-Earth: too heavy. This can be tested where mass and radius are both measured: for 1,374 planets. At the same mass a rocky planet is smaller than one with a gas or ice envelope, so its gravity is higher. Rock therefore forms the upper edge of the cloud on the left.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

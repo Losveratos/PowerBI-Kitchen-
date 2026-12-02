@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p1_source",
   "position": {
-    "x": 928,
-    "y": 6,
+    "x": 920,
+    "y": 3,
     "z": 1000,
-    "height": 46,
-    "width": 336,
+    "height": 52,
+    "width": 344,
     "tabOrder": 900
   },
   "visual": {
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: NASA Exoplanet Archive, Planetary Systems Composite Parameters, cut-off 15 November 2026, own retrieval on 01.12.2026",
+                    "value": "Source: NASA Exoplanet Archive, Planetary Systems Composite Parameters, cut-off 15 November 2026, retrieved 1 December 2026",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7.5pt",
+                      "fontSize": "8pt",
                       "color": "#a3a19a"
                     }
                   }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
-  "displayName": "Schwerkraft · Über 4 g",
+  "displayName": "Schwerkraft · Über 4 g",
   "name": "p3s2",
   "options": {
     "applyOnlyToTargetVisuals": true,
@@ -8,6 +8,7 @@
       "p3_scatter_s1",
       "p3_scatter_s2",
       "p3_scatter_s3",
+      "p3_scatter_s3_solar",
       "p3s1_mark",
       "p3s1_text",
       "p3s2_mark",
@@ -185,10 +186,13 @@
               }
             }
           },
-          "p3_kpi_1": {
+          "p3_scatter_s3_solar": {
             "singleVisual": {
-              "visualType": "card",
-              "objects": {}
+              "visualType": "scatterChart",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
             }
           }
         }

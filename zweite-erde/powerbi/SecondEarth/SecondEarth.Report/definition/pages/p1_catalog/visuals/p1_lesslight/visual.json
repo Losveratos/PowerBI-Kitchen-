@@ -3,10 +3,10 @@
   "name": "p1_lesslight",
   "position": {
     "x": 372,
-    "y": 586,
+    "y": 584,
     "z": 1000,
-    "height": 20,
-    "width": 160,
+    "height": 30,
+    "width": 180,
     "tabOrder": 2600
   },
   "visual": {

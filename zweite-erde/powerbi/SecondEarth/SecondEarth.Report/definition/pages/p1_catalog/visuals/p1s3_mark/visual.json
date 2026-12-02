@@ -6,14 +6,11 @@
     "y": 192,
     "z": 1210,
     "height": 3,
-    "width": 101.33,
+    "width": 105.33,
     "tabOrder": 2000
   },
   "visual": {
     "visualType": "shape",
-    "query": {
-      "queryState": {}
-    },
     "objects": {
       "shape": [
         {

@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "For comparison, the eight planets of the Solar System. Earth lies where the catalog gets thin: 90 % of the drawn planets get more light than it does. Venus and Mars sit right next to it.",
+                    "value": "For comparison, the eight planets of the Solar System. Earth lies where the catalog gets thin: 91 % of the drawn planets get more light than it does. Venus and Mars sit right next to it.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

@@ -8,6 +8,8 @@
       "p4_bar_score",
       "p4_bar_score_wo",
       "p4_scatter_narrow",
+      "p4_scatter_s2",
+      "p4_scatter_s2_famous",
       "p4_scatter_wide",
       "p4_table_famous",
       "p4s1_mark",
@@ -199,6 +201,21 @@
             }
           },
           "p4_scatter_narrow": {
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p4_scatter_s2": {
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "objects": {}
+            }
+          },
+          "p4_scatter_s2_famous": {
             "singleVisual": {
               "visualType": "scatterChart",
               "objects": {}

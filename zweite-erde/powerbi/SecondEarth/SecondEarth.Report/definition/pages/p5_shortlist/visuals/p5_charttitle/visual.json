@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "One card is a planet on the shortlist: distance, expected score, chance, gravity.",
+                    "value": "One dot and one card per planet. Horizontal: distance in light-years (log scale), vertical: expected score.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

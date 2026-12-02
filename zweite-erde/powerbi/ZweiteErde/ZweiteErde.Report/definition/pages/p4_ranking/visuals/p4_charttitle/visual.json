@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ein Punkt ist ein Planet ohne sicheren Ausschluss. Waagerecht: Chance, senkrecht: Qualität. Die Balken ordnen nach Erwartungswert.",
+                    "value": "Ein Punkt ist ein bewertbarer Planet ohne sicheren Ausschluss. Waagerecht: Chance, senkrecht: Qualität. Die Balken ordnen nach Erwartungswert.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

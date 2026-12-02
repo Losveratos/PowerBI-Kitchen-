@@ -64,7 +64,7 @@
         "isLockedInViewMode": true
       },
       {
-        "name": "f4fe3540e0c02228ecff",
+        "name": "f6b33b395ebf2bc2f571",
         "field": {
           "Column": {
             "Expression": {
@@ -72,7 +72,7 @@
                 "Entity": "Planets"
               }
             },
-            "Property": "Tier order"
+            "Property": "Shortlist group order"
           }
         },
         "type": "Categorical",
@@ -97,7 +97,7 @@
                             "Source": "p"
                           }
                         },
-                        "Property": "Tier order"
+                        "Property": "Shortlist group order"
                       }
                     }
                   ],
@@ -120,6 +120,13 @@
                       {
                         "Literal": {
                           "Value": "3L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "4L"
                         }
                       }
                     ]

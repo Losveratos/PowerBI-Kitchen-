@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "4,800 planets (74 %) give themselves away by passing in front of their star, 1,204 by tugging on it. Both work better for large planets. The catalog shows our search, not the galaxy. For 1,225 dots the radius is estimated from the mass, not measured.",
+                    "value": "Of the planets drawn, 4,797 (79 %) give themselves away by passing in front of their star, 1,164 by tugging on it. Both work better for large planets. The catalog shows our search, not the galaxy. For 1,198 dots the radius is estimated from the mass, not measured.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

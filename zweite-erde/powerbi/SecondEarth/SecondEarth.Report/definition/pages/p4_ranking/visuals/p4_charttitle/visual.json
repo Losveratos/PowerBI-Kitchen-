@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "One dot is a planet without certain exclusion. Horizontal: chance, vertical: quality. The bars rank by expected score.",
+                    "value": "One dot is an assessable planet without certain exclusion. Horizontal: chance, vertical: quality. The bars rank by expected score.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

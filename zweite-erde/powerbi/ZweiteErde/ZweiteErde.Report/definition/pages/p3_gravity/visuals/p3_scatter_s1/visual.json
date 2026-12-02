@@ -5,7 +5,7 @@
     "x": 372,
     "y": 108,
     "z": 1300,
-    "height": 496,
+    "height": 596,
     "width": 892,
     "tabOrder": 2200
   },
@@ -246,10 +246,10 @@
                 }
               }
             },
-            "axisScale": {
+            "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "'log'"
+                  "Value": "true"
                 }
               }
             },
@@ -348,10 +348,10 @@
                 }
               }
             },
-            "axisScale": {
+            "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "'log'"
+                  "Value": "true"
                 }
               }
             },
@@ -469,7 +469,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#c3c2b7'"
+                      "Value": "'#f0b54a'"
                     }
                   }
                 }
@@ -510,7 +510,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6f6d68'"
+                      "Value": "'#56b6a6'"
                     }
                   }
                 }
@@ -698,7 +698,7 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'1 g (Erde)'"
+                  "Value": "'1 g (Erde)'"
                 }
               }
             },
@@ -737,7 +737,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'behind'"
+                  "Value": "'back'"
                 }
               }
             },
@@ -814,7 +814,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f66fb96900e41cda257f",
+        "name": "f33684284f2a4fb10831",
         "field": {
           "Column": {
             "Expression": {
@@ -822,7 +822,7 @@
                 "Entity": "Planets"
               }
             },
-            "Property": "Gravity measured"
+            "Property": "Gravity plausible"
           }
         },
         "type": "Categorical",
@@ -847,7 +847,7 @@
                             "Source": "p"
                           }
                         },
-                        "Property": "Gravity measured"
+                        "Property": "Gravity plausible"
                       }
                     }
                   ],

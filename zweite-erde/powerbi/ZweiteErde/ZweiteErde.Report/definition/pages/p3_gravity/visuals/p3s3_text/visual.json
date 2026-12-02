@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ein schwererer Gesteinsplanet wird auch größer, seine Schwerkraft steigt langsamer als die Masse. Kein Planet, der sicher Gestein ist, liegt sicher über 4 g. Das folgt zum Teil daraus, dass Gestein nur bis etwa 25 Erdmassen beobachtet ist. Zwei Gegenbeispiele liegen im Mittel darüber: TOI-2322 c und Kepler-350 b.",
+                    "value": "Ein schwererer Gesteinsplanet wird auch größer, seine Schwerkraft steigt langsamer als die Masse. Merkur, Venus, Erde und Mars zeigen die Richtung. Kein Planet, der sicher Gestein ist, liegt sicher über 4 g. Das folgt zum Teil daraus, dass Gestein nur bis etwa 25 Erdmassen beobachtet ist. Zwei wahrscheinliche Gesteinsplaneten liegen mit ihrem mittleren Wert darüber: TOI-2322 c und Kepler-350 b.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

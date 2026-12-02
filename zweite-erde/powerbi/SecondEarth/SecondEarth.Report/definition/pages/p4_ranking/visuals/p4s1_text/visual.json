@@ -47,7 +47,7 @@
                     "value": "Chance: in how many of the 4,000 versions does the planet pass all limits and count as rocky? This is not a probability of habitability. Quality: how good are the conditions if it passes? Earth scores 100. Together they give the expected score.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

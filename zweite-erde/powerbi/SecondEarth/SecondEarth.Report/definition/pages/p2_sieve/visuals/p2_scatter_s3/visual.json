@@ -7,7 +7,7 @@
     "z": 1300,
     "height": 476,
     "width": 612,
-    "tabOrder": 2800
+    "tabOrder": 2700
   },
   "visual": {
     "visualType": "scatterChart",
@@ -246,10 +246,10 @@
                 }
               }
             },
-            "axisScale": {
+            "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "'log'"
+                  "Value": "true"
                 }
               }
             },
@@ -348,10 +348,10 @@
                 }
               }
             },
-            "axisScale": {
+            "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "'log'"
+                  "Value": "true"
                 }
               }
             },

@@ -5,7 +5,7 @@
     "x": 372,
     "y": 108,
     "z": 1300,
-    "height": 496,
+    "height": 596,
     "width": 892,
     "tabOrder": 2400
   },
@@ -143,24 +143,6 @@
               "displayName": "Verdict"
             }
           ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Planets"
-                    }
-                  },
-                  "Property": "Group"
-                }
-              },
-              "queryRef": "Planets.Group",
-              "nativeQueryRef": "Group"
-            }
-          ]
         }
       },
       "options": {
@@ -246,10 +228,10 @@
                 }
               }
             },
-            "axisScale": {
+            "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "'log'"
+                  "Value": "true"
                 }
               }
             },
@@ -348,10 +330,10 @@
                 }
               }
             },
-            "axisScale": {
+            "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "'log'"
+                  "Value": "true"
                 }
               }
             },
@@ -378,7 +360,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -469,79 +451,12 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#c3c2b7'"
+                      "Value": "'#f0b54a'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Planets"
-                          }
-                        },
-                        "Property": "Group"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Exoplanet'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#ffffff'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "Planets"
-                          }
-                        },
-                        "Property": "Group"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Solar system'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
           }
         }
       ],
@@ -558,7 +473,7 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'4 g limit'"
+                  "Value": "'4 g limit'"
                 }
               }
             },
@@ -657,7 +572,7 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'1 g (Earth)'"
+                  "Value": "'1 g (Earth)'"
                 }
               }
             },
@@ -696,7 +611,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'behind'"
+                  "Value": "'back'"
                 }
               }
             },
@@ -773,7 +688,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f70d612536c0908df3ac",
+        "name": "f9091e4ff270cd38857a",
         "field": {
           "Column": {
             "Expression": {
@@ -781,7 +696,7 @@
                 "Entity": "Planets"
               }
             },
-            "Property": "Gravity measured"
+            "Property": "Gravity plausible"
           }
         },
         "type": "Categorical",
@@ -806,7 +721,7 @@
                             "Source": "p"
                           }
                         },
-                        "Property": "Gravity measured"
+                        "Property": "Gravity plausible"
                       }
                     }
                   ],
@@ -815,6 +730,62 @@
                       {
                         "Literal": {
                           "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true,
+        "isLockedInViewMode": true
+      },
+      {
+        "name": "fc4cf37e4377cc2f53ff",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Planets"
+              }
+            },
+            "Property": "Group"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "Planets",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "p"
+                          }
+                        },
+                        "Property": "Group"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Exoplanet'"
                         }
                       }
                     ]

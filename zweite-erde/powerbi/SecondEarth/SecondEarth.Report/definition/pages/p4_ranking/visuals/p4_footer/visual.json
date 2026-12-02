@@ -22,7 +22,7 @@
                     "value": "Data: NASA Exoplanet Archive. Values are model estimates with uncertainty.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "7.5pt",
+                      "fontSize": "8pt",
                       "color": "#a3a19a"
                     }
                   }

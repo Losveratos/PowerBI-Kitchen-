@@ -5,7 +5,7 @@
     "x": 1050.0,
     "y": 108,
     "z": 1500,
-    "height": 64,
+    "height": 56,
     "width": 214.0,
     "tabOrder": 2200
   },
@@ -23,12 +23,12 @@
                       "Entity": "Planets"
                     }
                   },
-                  "Property": "Gravity measured"
+                  "Property": "Data basis"
                 }
               },
-              "queryRef": "Planets.Gravity measured",
-              "nativeQueryRef": "Gravity measured",
-              "displayName": "Gravity measured",
+              "queryRef": "Planets.Data basis",
+              "nativeQueryRef": "Data basis",
+              "displayName": "Data basis",
               "active": true
             }
           ]
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gravity measured'"
+                  "Value": "'Data basis'"
                 }
               }
             },

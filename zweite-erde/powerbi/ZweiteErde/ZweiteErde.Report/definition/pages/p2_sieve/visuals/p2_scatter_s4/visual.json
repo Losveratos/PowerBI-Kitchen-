@@ -7,7 +7,7 @@
     "z": 1300,
     "height": 476,
     "width": 612,
-    "tabOrder": 2900
+    "tabOrder": 2800
   },
   "visual": {
     "visualType": "scatterChart",
@@ -246,10 +246,10 @@
                 }
               }
             },
-            "axisScale": {
+            "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "'log'"
+                  "Value": "true"
                 }
               }
             },
@@ -348,10 +348,10 @@
                 }
               }
             },
-            "axisScale": {
+            "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "'log'"
+                  "Value": "true"
                 }
               }
             },
@@ -462,6 +462,47 @@
         }
       ],
       "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6f6d68'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Planets"
+                          }
+                        },
+                        "Property": "Urteil"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'nicht bewertbar'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
         {
           "properties": {
             "fill": {
@@ -717,7 +758,7 @@
         "isLockedInViewMode": true
       },
       {
-        "name": "fb005ca587ff8b742e2f",
+        "name": "f21976af68a798bbebef",
         "field": {
           "Column": {
             "Expression": {
@@ -759,6 +800,13 @@
                       {
                         "Literal": {
                           "Value": "'Not excluded'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Not assessable'"
                         }
                       }
                     ]

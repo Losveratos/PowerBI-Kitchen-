@@ -437,6 +437,54 @@ def r_card(v: Vis):
     return "".join(out), []
 
 
+def r_multirow(v: Vis):
+    """multiRowCard: one card per row of the data; the first field is the card
+    title, the others are value + label lines. Draws as many cards as fit and
+    reports how many rows are visible without scrolling."""
+    issues = []
+    out = [container_bg(v), frame(v, "#4a4946", "2 3", .7)]
+    fields = [dn or f for dn, f in v.roles().get("Values", [])]
+    tpx = (prop(v.objects, "cardTitle", "fontSize", default=13) or 13) * PT
+    dpx = (prop(v.objects, "dataLabels", "fontSize", default=12) or 12) * PT
+    lpx = (prop(v.objects, "categoryLabels", "fontSize", default=9) or 9) * PT
+    bg = colour(prop(v.objects, "card", "cardBackground", raw=True), "#262624")
+    bar = colour(prop(v.objects, "card", "barColor", raw=True), "#f0b54a")
+    tcol = colour(prop(v.objects, "cardTitle", "color", raw=True), "#ffffff")
+    lcol = colour(prop(v.objects, "categoryLabels", "color", raw=True), "#a3a19a")
+    pad = prop(v.objects, "card", "cardPadding", default=8) or 8
+    vals = fields[1:]
+    # values sit side by side when they fit, else one per line
+    col_w = max([text_width(f, lpx) for f in vals] + [40]) + 12
+    per_line = max(1, int((v.w - 2 * pad - 6) // col_w))
+    lines = math.ceil(len(vals) / per_line) if vals else 0
+    card_h = 2 * pad + tpx * LINE_HEIGHT + lines * (dpx + lpx) * LINE_HEIGHT
+    y = v.y + 4
+    n = 0
+    while y + card_h <= v.y + v.h - 2:
+        out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>'
+                   % (v.x + 4, y, v.w - 8, card_h, bg))
+        out.append('<rect x="%.1f" y="%.1f" width="3" height="%.1f" fill="%s"/>'
+                   % (v.x + 4, y, card_h, bar))
+        out.append(svg_text(v.x + 4 + pad + 4, y + pad + tpx, fields[0] if fields else "?",
+                            tpx, tcol, bold=True))
+        for i, f in enumerate(vals):
+            cx = v.x + 4 + pad + 4 + (i % per_line) * col_w
+            cy = y + pad + tpx * LINE_HEIGHT + (i // per_line) * (dpx + lpx) * LINE_HEIGHT
+            out.append(svg_text(cx, cy + dpx, "#", dpx, tcol, fit=False))
+            out.append(svg_text(cx, cy + dpx + lpx * 1.2, f, lpx, lcol))
+        y += card_h + 6
+        n += 1
+    srt = v.sort.get("sort") or []
+    info = "multiRowCard · %s · about %d cards visible" % (v.name, n)
+    if srt:
+        info += " · sort: %s %s" % (field_label(srt[0]["field"]), srt[0].get("direction", ""))
+    out.append(svg_text(v.x + v.w / 2, v.y + v.h - 6, info, 9, "#a3a19a", anchor="middle",
+                        fit=False))
+    if n == 0:
+        issues.append("multiRowCard %s: not even one card fits" % v.name)
+    return "".join(out), issues
+
+
 def legend_entries(v: Vis):
     out = []
     for e in v.objects.get("dataPoint", []):
@@ -673,7 +721,9 @@ def render_visual(v: Vis):
         return r_textbox(v)
     if v.type == "actionButton":
         return r_button(v)
-    if v.type in ("card", "cardVisual", "multiRowCard", "kpi"):
+    if v.type == "multiRowCard":
+        return r_multirow(v)
+    if v.type in ("card", "cardVisual", "kpi"):
         return r_card(v)
     if v.type in DATA_TYPES_FRAME:
         return r_chart(v)

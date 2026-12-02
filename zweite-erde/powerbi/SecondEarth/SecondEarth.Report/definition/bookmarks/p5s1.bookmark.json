@@ -156,9 +156,15 @@
               "objects": {}
             }
           },
+          "p5_scatter": {
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "objects": {}
+            }
+          },
           "p5_cards": {
             "singleVisual": {
-              "visualType": "tableEx",
+              "visualType": "multiRowCard",
               "objects": {}
             }
           },

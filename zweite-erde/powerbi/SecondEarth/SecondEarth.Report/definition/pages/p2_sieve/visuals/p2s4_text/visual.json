@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "138 planets are unlikely: no limit certainly violated, but under 50 % chance. 33 remain as candidates. The count depends on an assumption about when a planet stops being rocky: 23 if strict, 51 if generous. Candidate means not excluded, not habitable.",
+                    "value": "Of the 318, 147 cannot be assessed because values are missing. 138 are unlikely: no limit certainly violated, but under 50 % chance. 33 remain as candidates. The count depends on an assumption about when a planet stops being rocky: 23 if strict, 51 if generous. Candidate means not excluded, not habitable.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

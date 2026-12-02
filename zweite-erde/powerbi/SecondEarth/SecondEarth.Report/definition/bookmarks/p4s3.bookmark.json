@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
-  "displayName": "Ranking · With atmosphere",
+  "displayName": "Ranking · Top 12",
   "name": "p4s3",
   "options": {
     "applyOnlyToTargetVisuals": true,
@@ -8,6 +8,8 @@
       "p4_bar_score",
       "p4_bar_score_wo",
       "p4_scatter_narrow",
+      "p4_scatter_s2",
+      "p4_scatter_s2_famous",
       "p4_scatter_wide",
       "p4_table_famous",
       "p4s1_mark",
@@ -202,6 +204,24 @@
             "singleVisual": {
               "visualType": "scatterChart",
               "objects": {}
+            }
+          },
+          "p4_scatter_s2": {
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "p4_scatter_s2_famous": {
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
             }
           },
           "p4_table_famous": {

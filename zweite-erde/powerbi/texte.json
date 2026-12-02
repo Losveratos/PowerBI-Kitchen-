@@ -594,6 +594,14 @@
     "sieve_steps_title": {
       "de": "Übrig nach jedem Schritt",
       "en": "Remaining after each step"
+    },
+    "reasons_title": {
+      "de": "Erster sicherer Ausschlussgrund",
+      "en": "First certain exclusion reason"
+    },
+    "col_remaining": {
+      "de": "Übrig",
+      "en": "Remaining"
     }
   }
 }

@@ -6,117 +6,159 @@ The report folder is **generated**. Do not edit files in `<name>.Report/` by han
 ## Build and check
 
 ```bash
-# model + .pbip (other agent's script; deterministic)
+BT="/home/user/fabric-apps-demo/ChartKitchen byDatenWG Demo.Report/StaticResources/SharedResources/BaseThemes/Fluent2-CY26SU05.json"
+# models + .pbip (deterministic)
+python3 -I zweite-erde/powerbi/model_build.py --out zweite-erde/powerbi/SecondEarth --name SecondEarth
 python3 -I zweite-erde/powerbi/model_build.py --out zweite-erde/powerbi/ZweiteErde --name ZweiteErde
-# report (replaces <out>/<name>.Report completely)
-python3 -I zweite-erde/powerbi/build_report.py --lang en --out zweite-erde/powerbi/SecondEarth --name SecondEarth
-python3 -I zweite-erde/powerbi/build_report.py --lang de --out zweite-erde/powerbi/ZweiteErde --name ZweiteErde
-# offline validation (needs: pip install jsonschema); exit code 1 on any finding
+# reports (each run replaces <out>/<name>.Report completely)
+python3 -I zweite-erde/powerbi/build_report.py --lang en --out zweite-erde/powerbi/SecondEarth --name SecondEarth --base-theme "$BT"
+python3 -I zweite-erde/powerbi/build_report.py --lang de --out zweite-erde/powerbi/ZweiteErde --name ZweiteErde --base-theme "$BT"
+# offline validation (pip install jsonschema); exit code 1 on any finding
 python3 -I zweite-erde/powerbi/validate_pbir.py zweite-erde/powerbi/SecondEarth/SecondEarth.Report \
                                                 zweite-erde/powerbi/ZweiteErde/ZweiteErde.Report
-python3 -I zweite-erde/powerbi/validate_pbir.py --fetch     # refresh schemas/ from Microsoft
+# wireframe of every page state (HTML + PNG)
+python3 -I zweite-erde/powerbi/wireframe.py zweite-erde/powerbi/SecondEarth/SecondEarth.Report --out /tmp/wf.html --png /tmp/wf-png
 ```
 
-Optional: `--base-theme <path>/Fluent2-CY26SU05.json` copies a base theme file into `StaticResources/SharedResources/BaseThemes/`. Take the file from any PBIP that Desktop saved. See Desktop check 1.
+`--base-theme` is **required**: `report.json` references the base theme Fluent2-CY26SU05, and the builder copies that file to `StaticResources/SharedResources/BaseThemes/`, the place where Desktop keeps it. Any copy from a PBIP that Desktop saved works. The builder stops if the file is missing, and the validator reports a missing base theme as a finding.
 
 | File | Role |
 |---|---|
+| `model_build.py` | Semantic model (TMDL, data embedded) and `modell_felder.json`. Asserts the Shortlist groups (13 / 7 / 13 / 18) and every sieve step against `story_data.json`. |
 | `pbir_lib.py` | Writes visuals, pages, bookmarks, filters, `report.json` and the theme registration. No dependencies. |
-| `build_report.py` | The storyboard as code. Inputs: `modell_felder.json` (the build fails on unknown fields), `texte.json` (every on-screen string comes from it; the build fails on a missing key), `../data/story_data.json` → `zahlen` (the build fails on unknown placeholders; `en` converts `6.470`→`6,470` and `4,2`→`4.2`), and the category values per language from `model_build.py` (read with `ast`, not imported). |
-| `validate_pbir.py` | Runs the schema validation and the structural checks below. |
+| `build_report.py` | The storyboard as code. Fails on an unknown field (`modell_felder.json`), a missing label in `texte.json`, an unknown `{{placeholder}}` or a missing base theme. `en` converts `6.470`→`6,470` and `4,2`→`4.2`. |
+| `validate_pbir.py` | Schema validation, structure checks and the formatting-property check (see below). |
+| `wireframe.py` | Wireframe per page state, with overflow, overlap and empty-area checks. It now also draws `multiRowCard`. |
 | `schemas/` | Microsoft JSON schemas (with all `$ref`s) and `reportThemeSchema-2.150.json`. |
+
+Every on-screen string comes from `texte.json` (`report`, `pages`, `labels`). The builder supplies no text of its own.
+
+## Model additions (this round)
+
+- `Gravity plausible` (boolean): gravity measured **and** density plausible (`dichte_unplausibel` = false). It drives the p3 filters and the measure `Measured gravity`, which is now 1,374. The six implausible planets (HD 224018 b, Kepler-1972 b, Kepler-287 b, Kepler-37 e, Kepler-55 c, Kepler-84 b) no longer appear on p3.
+- `Shortlist group` / `Shortlist-Gruppe` with a hidden `Shortlist group order`:
+  - 1 Shortlist (13; equal to `On shortlist`)
+  - 2 Tier A, below minimum score / Stufe A, unter Mindestnote (7)
+  - 3 Tier B / Stufe B (13)
+  - 4 Tier C / Stufe C (18)
+  - blank for everything else
+- `Score range` (e.g. `52–71`) and `Gravity range` / `Schwerkraftspanne` (`0.8–1.4` / `0,8–1,4`) are text columns for the slim p5 table.
+- Table `Sieve steps` (`Step order`, `Step`, `Schritt`, `Remaining`) is computed from the Planets rows and asserted against `n_gesamt, rest_nach_heiss, rest_nach_boden, rest_nach_sieb, n_rest, n_kandidat, n_shortlist`: 6,470 → 1,127 → 364 → 318 → 171 → 33 → 13.
 
 ## What is built (both languages, same layout, canvas 1280×720)
 
 Every page has the same chrome:
 - a top band with the title and subtitle, five page buttons (the current page is amber and has no action) and the source line;
-- a 340 px text panel with the page title, the step buttons, an amber marker under the active step, the step headline and body, and the footer note;
-- the chart title and the chart area on the right;
-- KPI cards at the bottom.
+- a 340 px text panel with the page title, the step buttons, an amber marker under the active step, the step headline and body (11.5 pt), and the footer note;
+- the chart title and the chart area on the right.
 
 | Page | Visuals by step (bookmark = step id, group = page id) |
 |---|---|
-| p1_catalog | s1: scatter Insolation × Radius (log/log), one colour · s2: legend Discovery method · s3: legend Group, Solar System included, plus an overlaid scatter of the 8 Solar System planets (white, larger, data labels). "← less light / more light →" labels under the X axis. KPIs: Planets, Planets in chart, Share excluded |
-| p2_sieve | four scatters (legend Exclusion reason; without "Too hot"; without "Too hot" and "No solid ground"; only "Not excluded" with legend Verdict). A bar chart of Planets by Exclusion reason is shown in every step. Method note. 5 KPIs |
-| p3_gravity | scatter Mass × Gravity (log/log), filtered to Gravity measured, with constant lines at 4 g (red, labelled) and 1 g (faint). s1: Composition · s2: only "Certainly above 4 g" · s3: only "Probably rocky" with legend Group (includes Mercury, Venus, Earth and Mars). KPI: Measured gravity |
-| p4_ranking | s1: scatter Chance × Quality, full width · s2: narrower scatter + table of Kepler-452 b, Kepler-22 b and K2-18 b · s3: narrower scatter + bar chart of the top 12 by Score · s4: same by Score without atmosphere. Top 12 = visual filter `Rank` (or `Rank without atmosphere`) in 1…12, sorted by the value descending |
-| p5_shortlist | page filters Group = Exoplanet and Tier order ∈ {1,2,3} (hidden). Four tile slicers (Tier with default "A · Core", Distance class, Star class, Gravity measured), a list table, a detail table (15 columns, sorted by Score), 3 KPIs. s1/s2 change only the text |
+| p1_catalog | Scatter Insolation × Radius, log/log, 6,047 exoplanets drawn. s1: one colour · s2: legend Discovery method · s3: Solar System overlay (white, labelled, German names in the German build). "less / more light" hints. KPIs: Planets, Planets in chart, Share excluded |
+| p2_sieve | Scatter per state: s1 all reasons (6,047) · s2 without Too hot (735) · s3 without Too hot and No solid ground (200) · s4 not certainly excluded, legend Verdict (172 = 171 assessable + 1 not assessable). Right column: bars by "First certain exclusion reason" (all 6,470) and "Remaining after each step" (`Sieve steps`, sorted by step). 5 KPIs |
+| p3_gravity | Scatter Mass × Gravity, log/log, filtered to `Gravity plausible` (1,374 exoplanets), with lines at 4 g (red, labelled) and 1 g. s1: Composition · s2: only "Certainly above 4 g" (149) · s3: Probably rocky (192, amber) plus a labelled overlay of Mercury, Venus, Earth and Mars. No KPI card; the chart uses the full height |
+| p4_ranking | s1: scatter Chance × Quality of the 171 assessable planets, full size · s2: shorter scatter plus a labelled overlay of Kepler-452 b, Kepler-22 b and K2-18 b, with their table below at full width · s3 / s4: narrow scatter plus Top 12 bars by Score / Score without atmosphere |
+| p5_shortlist | Page filters: Exoplanet and Shortlist group 1–4 (hidden). Tile slicers: Group (default "Shortlist", so the page opens with the 13), Distance class, Star class, Data basis. Scatter Distance (log) × Expected score by Shortlist group, labelled. Multi-row card: one card per planet (planet, distance, expected score, chance, gravity), sorted by score. Slim detail table (planet, star, distance, score range, gravity range, notes). KPIs: Planets, Nearest distance, Ø Expected score |
 
 Step mechanics:
-- Each step is a bookmark with the options **suppressData** + **applyOnlyToTargetVisuals**. The targets are only the visuals that change between steps (charts, step text, step marker).
-- The bookmarks are grouped p1…p5 in `bookmarks.json`.
+- Each step is a bookmark with the options **suppressData** + **applyOnlyToTargetVisuals**. The targets are only the visuals that change between steps. The bookmarks are grouped p1…p5.
 - The first step is also the saved page state: the other steps' visuals have `isHidden: true`.
+- Overlays (p1s3, p3s3, p4s2) share fixed axis ranges with the scatter below them, and neither shows a legend, so the plot areas line up.
 
-Colours are set per category value on every chart, in the label column of the report language. They match the web story. The theme `<name>Theme.json` is registered as a custom theme. It holds the page background `#0d0d0d`, the panels, Segoe UI and the data colours.
+Colours are the same on every page:
 
-German build:
-- It binds the German label columns (`Ausschlussgrund`, `Urteil`, …).
-- Colour selectors and the slicer default use the German values.
-- Value fields get German display names from `texte.json` labels through `projection.displayName`.
-- Planet names come from `Planet DE` (German Solar System names: Merkur, Erde, Neptun …). The English build binds `Planet`.
-- Visual-level filters always use the English identity columns. They are hidden and locked in view mode.
+| Category | Colours |
+|---|---|
+| Sieve reasons | Too hot `#e66767`, No solid ground `#56b6a6`, Too cold `#3987e5`, star / several limits `#9b8fd6`, Not assessable `#6f6d68`, Not excluded `#f0b54a` |
+| Verdict | Certainly excluded `#8c4a4a`, Unlikely `#c2831a`, Candidate `#f0b54a` |
+| Composition | Gas or ice envelope `#56b6a6`, Probably rocky `#f0b54a`, Certainly above 4 g `#e66767` |
+| Discovery method | Transit `#b9b7ae`, Radial velocity `#d98ad0`, Other `#6f6d68` |
+| Solar System | white |
 
-## Validation (latest run, both folders, 0 findings each)
+## Validation (latest run: 0 findings for SecondEarth and for ZweiteErde)
 
-148 visual.json, 5 page.json, 16 bookmark files, bookmarks.json, pages.json, version.json, report.json, definition.pbir and .platform are validated against the cached schemas. The registered theme is validated against reportThemeSchema-2.150. Structural checks:
-- 275 bound field references resolved against `modell_felder.json`;
+Each language has 178 files validated against the cached Microsoft schemas: 151 visual.json, 5 page.json, 16 bookmarks, bookmarks.json, pages.json, version.json, report.json, definition.pbir and .platform. The theme is validated against reportThemeSchema-2.150.
+
+Structural checks:
+- 316 bound field references checked against `modell_felder.json`;
 - bookmark targets, visualContainers and groups;
 - button targets;
-- unique names, with folder name = object name;
+- unique names;
 - canvas bounds;
-- overlap of visible visuals in 21 visibility states (each page's saved state plus 16 bookmarks).
+- overlaps in 21 visibility states;
+- the base theme file is present.
 
-A negative test passed: deliberately broken copies produced the expected findings (schema, unknown field, missing bookmark, overlap, off-canvas).
+**New this round: the formatting catalogue check.** Every object and property in `objects` and `visualContainerObjects` (2,472 per report) is looked up for its visual type in Microsoft's reportThemeSchema, which lists the formatting objects of each visual type. Enum values are checked too. Only slicer `general.filter` and textbox `general.paragraphs` are exempt (state, not formatting). This check found the two errors from the review: `axisScale` does not exist, and `position: 'behind'` is not in `['back','front']`. A negative test with those errors, an unknown object and a missing base theme produced 4 findings.
+
+`wireframe.py` (both languages, all 21 states):
+- no overflowing text, no overlap, no button text too wide, no font below 8 pt;
+- the only remaining note is "edges differ" on p2. The two stacked bar charts beside the scatter share the outer top and bottom edges by design.
+
+Two consecutive full builds (models and reports, both languages) are byte-identical.
 
 ## Evidence per feature
 
-D = seen in PBIR written by Power BI Desktop (fabric-apps-demo reports: Vertriebscontrolling, ChartKitchen Demo).
-R = this repo's writer (`mockup_to_pbir.py`, VERIFIZIERT notes).
-X = public example files (data-goblin `pbir-format/examples`, the origin of this repo's snippets).
-S = Microsoft schema only.
-M = from memory of Desktop output; schema-valid, not seen on disk.
+D = seen in PBIR written by Power BI Desktop (fabric-apps-demo reports).
+T = Microsoft's reportThemeSchema-2.150 (the formatting objects and properties per visual type).
+S = Microsoft PBIR schema.
+X = public example files (data-goblin).
+M = from memory; schema-valid but not seen on disk.
 
 | Feature | Evidence | Not confirmed |
 |---|---|---|
-| Report skeleton, `.platform`, `definition.pbir`, versions | D | — |
-| Theme registration (`customTheme` type RegisteredResources + package item `CustomTheme`, file in `StaticResources/RegisteredResources`) | D | — |
-| Base theme file `SharedResources/BaseThemes/Fluent2-CY26SU05.json` | D: Desktop writes it | Not shipped here (see check 1) |
-| Bookmarks: visibility (`display.mode: hidden`), options, `version 1.11`, groups | D | — |
-| Saved default state via `isHidden` | D + S | — |
-| Action buttons: text in `text.default`, fill default/hover, `visualLink` Bookmark / PageNavigation | D + R | — |
-| Bookmark navigator | — | Not used (no Desktop sample); action buttons + marker instead |
-| Page navigator | D (`pageNavigator` exists) | Not used: its selected-state formatting is not confirmed; action buttons instead |
-| Textbox paragraphs / textRuns (color, fontSize pt, fontWeight, fontFamily) | D | — |
-| Shapes (rectangle, fill default) | D | — |
-| Visual-level filters: Categorical In / Not In, page filters | D | Boolean literal `true` filter (S) |
-| `isHiddenInViewMode` / `isLockedInViewMode` | X + S | not in the Desktop corpus |
-| Top 12 on p4 bars: Categorical In on the precomputed `Rank` / `Rank without atmosphere` columns (int64 literals `1L`…`12L`), sort by value descending | D (Categorical In, int64 literals, sortDefinition) | — (no TopN filter used) |
+| Report skeleton, theme registration, base theme in `SharedResources/BaseThemes` | D | — |
+| Bookmarks (visibility, options, groups), `isHidden` default state | D | — |
+| Action buttons (bookmark and page navigation, text and fill states) | D | — |
+| Textboxes, shapes (no `query`) | D | — |
+| Visual-level and page filters: Categorical In / Not In, int64 literals | D | Boolean literal `true` (S) |
+| Top 12 = Categorical In on `Rank` / `Rank without atmosphere` 1…12, sorted by value descending | D | — |
+| Log axes `categoryAxis/valueAxis.logAxisScale = true` | T | not seen in a Desktop file |
+| Reference lines `y1AxisReferenceLine` (value, style, `position` back/front, data label) | T | rendering in Desktop |
 | Scatter roles Category / X / Y / Series / Tooltips | X | no Desktop scatter on disk |
-| Scatter axis titles, start/end, legend position, bubbleSize, categoryLabels | X | — |
-| Log axes (`axisScale: 'log'`) | M | **yes** |
-| Axis reversal | — | not built; labels "less / more light" instead |
-| Data-point limit | S: `query.options.allowOverlappingPointsSample` | whether this is the High-density setting; no explicit point-limit property |
+| Scatter formatting (bubbles, categoryLabels, legend, axis start/end/titles) | T + X | — |
 | Per-category colours (`dataPoint` selector `scopeId` Comparison) | M + S | **yes** |
-| Constant lines (`y1AxisReferenceLine`, selector id) | X for `xAxisReferenceLine` on a scatter; M for Y | **yes** (object name for Y on scatter) |
-| Bar chart (`barChart`, Category/Y, sort, labels, dataPoint) | D | — |
-| Table (`tableEx` Values, columnHeaders, values secondary colours, grid) | D | `fontColorPrimary`/`backColorPrimary`, `gridVertical` (M) |
-| Card (`card` Values) | D | `labels` / `categoryLabels` formatting (X) |
-| New card visual / multi-row card | — | not used; list table instead |
-| Slicer tiles (`data.mode Basic` + `general.orientation 1D`), header text, items, default selection (`general.filter`) | D | — |
+| Data volume | `query.options.allowOverlappingPointsSample` (S; also a T `general` property) | whether Desktop shows all ~6,000 points; T also lists `general.dataVolume` (integer, meaning not documented, not set) |
+| Bar chart, table, card, slicer (tiles, header text, default selection) | D + T | — |
+| `multiRowCard` with role `Values` | T (objects `card`, `cardTitle`, `dataLabels`, `categoryLabels`) | **role name** (no Desktop file, not in any schema) |
 | Display-name overrides (`projection.displayName`) | X + S | — |
 
-## Checklist in Power BI Desktop (highest risk first)
+## In Power BI Desktop
 
-1. **Open the .pbip.** Check whether Desktop accepts a reference to the base theme Fluent2-CY26SU05 when the file is missing. If it complains, build with `--base-theme <Fluent2-CY26SU05.json>`.
-2. **Log axes on all scatters (p1–p3).** If the axes are linear, set Format → X/Y axis → Scale type = Log once, save, and copy the property name Desktop writes into `Builder.axis`.
-3. **Category colours.** Check them on p1s2, p2 (scatter and bar), p3 and p4. If a series has the default colour, the selector form is off: set one colour by hand, save, and copy the selector into `pbir_lib.category_selector`.
-4. **p4 bars.** Each should show 12 planets, sorted from the highest value down. (The filter is a rank filter; checked offline: ranks 1–12 are exactly the top 12 of each score.)
-5. **p3 constant lines at 4 g and 1 g, with the "4 g limit" label.**
-6. **p1s3 overlay.** The 8 white Solar System points must sit on the same axes as the grey catalog points. Both use fixed axis ranges and have no legend.
-7. **Step buttons.** Click every step and check that the visuals and the amber marker switch, and that data and slicer selections are untouched. Also check that the page looks like step 1 when it opens.
-8. **Scatters with about 6,000 points.** Format → General → Data volume or High-density sampling: confirm all points are shown, or raise the limit.
-9. **KPI cards and table colours** on the dark background (value colour, category label, header and row colours).
-10. **p5 slicers.** Tier should open with A pre-selected. The tile layout should fit 214 px. The boolean slicer shows True/False.
+1. **Open the .pbip, then press Start → Aktualisieren (Refresh) once.** The data is embedded in the M queries and there is no cache.
+2. **Log axes** on p1–p3 and the p5 distance axis. If they are linear, set Format → X/Y axis → Scale type = Log once, save, and compare the property Desktop writes with `logAxisScale` in `Builder.axis`.
+3. **Reference lines on p3** at 4 g (red, labelled "4 g limit" / "4-g-Grenze") and 1 g (faint, behind the points).
+4. **p5 multi-row card.** It should show one card per planet, sorted by expected score. If it stays empty, the role name is wrong. Remove it and drag Planet, Distance ly, Score, Chance and Gravity into a new multi-row card. Everything else on the page works without it.
+5. **Category colours** on all charts. If a series keeps the default colour, set one by hand, save, and copy the selector into `pbir_lib.category_selector`.
+6. **Bookmarks.** Click every step: the visuals and the amber marker should switch, data and slicer selections should stay, and each page should open in step 1.
+7. **Scatter data volume on p1/p2** (about 6,000 points). The JSON sets `allowOverlappingPointsSample` = true (high-density sampling). If Desktop still thins out the points, raise the data-point limit to 10,000 under Format → General → Data volume (or High-density sampling), on all p1/p2 scatters.
+8. **Overlays** (p1s3, p3s3, p4s2): the white labelled points must sit exactly on the points below. Note that the upper visual takes the mouse, so there are no tooltips on the lower one in those steps.
+9. **p5** opens with the slicer on "Shortlist" and 13 planets; the KPI "Planets" shows 13.
+
+**Expected measure values** (no filter, check against the cards or a quick table):
+
+| Measure | Value |
+|---|---|
+| Planets | 6,470 |
+| Certainly excluded | 6,152 |
+| Not assessable | 147 |
+| Unlikely | 138 |
+| Candidates | 33 |
+| Still in the race | 171 |
+| Shortlisted | 13 |
+| Share excluded | 95 % |
+| Candidates strict | 23 |
+| Candidates generous | 51 |
+| Nearest distance ly | 4.2 |
+| Measured gravity | 1,374 |
+| Planets in chart | 6,047 |
+
+**Can only be checked in Desktop:**
+- log axes;
+- reference lines;
+- the multiRowCard role;
+- per-category colour selectors;
+- bookmark behaviour;
+- the scatter data volume.
 
 ## Contest-rule assumptions
 
@@ -126,9 +168,4 @@ The rules page could not be fetched, so these assumptions are conservative:
 - bookmarks allowed (confirmed by the user);
 - 1280×720 desktop canvas.
 
-The report uses only native visual types: scatterChart, barChart, tableEx, card, slicer, textbox, shape, actionButton.
-
-## Known gaps
-
-- Every on-screen string now comes from `texte.json`. The label keys added for the report are: `col_insolation`, `col_radius`, `col_mass`, `col_quality`, `col_score_min`/`max`, `col_gravity_low`/`high`, `col_chance_strict`/`generous`, `col_verdict`, `kpi_in_chart`, `kpi_share_excluded`, `kpi_cand_strict`/`generous`, `kpi_avg_score`, `line_1g`, `hint_less_light`, `hint_more_light`. Existing texts were not changed.
-- The catalog count in the texts (`n_im_bild_log`, 6,047) matches the model's measure "Planets in chart".
+The report uses only native visual types: scatterChart, barChart, tableEx, card, multiRowCard, slicer, textbox, shape, actionButton.

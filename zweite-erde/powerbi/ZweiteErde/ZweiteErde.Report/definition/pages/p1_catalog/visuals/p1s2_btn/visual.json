@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p1s2_btn",
   "position": {
-    "x": 135.33,
+    "x": 133.33,
     "y": 154,
     "z": 1200,
     "height": 36,
-    "width": 101.33,
+    "width": 105.33,
     "tabOrder": 1600
   },
   "visual": {

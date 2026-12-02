@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Gestein und Gashülle",
+                    "value": "Gestein oben, Gashülle darunter",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Der naheliegende Verdacht bei einer Super-Erde: zu schwer. Um das zu prüfen, braucht man Masse und Radius, beides gemessen bei 1.374 Planeten. Gesteinsplaneten folgen einer flachen Linie: Mehr Masse macht sie nur wenig größer. Darüber liegen Planeten mit Gas- oder Eishülle.",
+                    "value": "Der naheliegende Verdacht bei einer Super-Erde: zu schwer. Prüfen lässt sich das, wo Masse und Radius gemessen sind: bei 1.374 Planeten. Bei gleicher Masse ist ein Gesteinsplanet kleiner als einer mit Gas- oder Eishülle, seine Schwerkraft ist also höher. Gestein bildet deshalb links den oberen Rand der Wolke.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

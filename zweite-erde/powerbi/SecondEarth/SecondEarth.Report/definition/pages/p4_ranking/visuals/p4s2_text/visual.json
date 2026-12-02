@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "At 1.6 Earth radii Kepler-452 b has only 44 % chance: at this size, by our assumption, about every second planet is rocky. Kepler-22 b: 5 %. K2-18 b: 45 %, probably too generous, because for its mass it is too large to be rocky.",
+                    "value": "At 1.6 Earth radii Kepler-452 b has only 44 % chance: at this size, by our assumption, about every second planet is rocky. Kepler-22 b: 5 %. K2-18 b: 45 %, probably too generous, because for its mass it is too large to be rocky.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

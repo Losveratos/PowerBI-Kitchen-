@@ -188,12 +188,6 @@
               }
             }
           },
-          "p2_method": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
           "p2_scatter_s1": {
             "singleVisual": {
               "visualType": "scatterChart",
@@ -240,6 +234,12 @@
             }
           },
           "p2_bar_reasons": {
+            "singleVisual": {
+              "visualType": "barChart",
+              "objects": {}
+            }
+          },
+          "p2_bar_steps": {
             "singleVisual": {
               "visualType": "barChart",
               "objects": {}

@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Zum Vergleich die acht Planeten des Sonnensystems. Die Erde liegt dort, wo der Katalog dünn wird: 90 % der eingezeichneten Planeten bekommen mehr Licht als sie. Venus und Mars liegen gleich daneben.",
+                    "value": "Zum Vergleich die acht Planeten des Sonnensystems. Die Erde liegt dort, wo der Katalog dünn wird: 91 % der eingezeichneten Planeten bekommen mehr Licht als sie. Venus und Mars liegen gleich daneben.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

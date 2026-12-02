@@ -17,7 +17,10 @@ Checks, exit code 1 on any finding:
   6. no visual leaves the canvas; no two visible visuals overlap in the saved
      page state or in any bookmark state (except layer=background shapes and
      declared overlays, annotation overlayOf)
-  7. theme and base theme registered in report.json exist or are declared
+  7. theme and base theme registered in report.json exist
+  8. formatting objects and properties of each visual exist for its visual type
+     in Microsoft's reportThemeSchema (the per-visual formatting catalogue),
+     and literal values of enum properties are allowed values
 Needs the `jsonschema` package (>= 4.18, with `referencing`).
 """
 
@@ -310,14 +313,96 @@ class Checker:
                 elif pkg["type"] == "SharedResources":
                     f = self.rep / "StaticResources" / "SharedResources" / it["path"]
                     if not f.is_file():
-                        self.notes.append("base theme file %s is referenced but not in the "
-                                          "folder (see README-REPORT.md, Desktop check 1)" % it["path"])
+                        self.bad("report.json", "base theme %s referenced but missing in "
+                                 "StaticResources/SharedResources" % it["path"])
+
+    # 8 formatting catalogue --------------------------------------------------
+    STATE_PROPS = {("*", "general", "filter"), ("textbox", "general", "paragraphs")}
+
+    def formatting(self):
+        cat = ThemeCatalogue()
+        n = 0
+        for pname, (pj, vis) in self.pages.items():
+            for vn, vj in vis.items():
+                v = vj.get("visual", {})
+                vt = v.get("visualType")
+                known = cat.objects(vt)
+                if known is None:
+                    self.bad("%s/%s" % (pname, vn), "visual type %s not in reportThemeSchema" % vt)
+                    continue
+                for group in ("objects", "visualContainerObjects"):
+                    for obj, entries in (v.get(group) or {}).items():
+                        if obj not in known:
+                            self.bad("%s/%s" % (pname, vn), "%s.%s unknown for %s" % (group, obj, vt))
+                            continue
+                        for e in entries:
+                            for prop, val in e.get("properties", {}).items():
+                                n += 1
+                                if (vt, obj, prop) in self.STATE_PROPS or \
+                                        ("*", obj, prop) in self.STATE_PROPS:
+                                    continue
+                                if prop not in known[obj]:
+                                    self.bad("%s/%s" % (pname, vn), "%s.%s.%s unknown for %s"
+                                             % (group, obj, prop, vt))
+                                    continue
+                                enum = known[obj][prop]
+                                lv = _lit(val)
+                                if isinstance(enum, list) and lv is not None and \
+                                        isinstance(enum[0], str) and lv not in enum:
+                                    self.bad("%s/%s" % (pname, vn), "%s.%s = %r not in %s"
+                                             % (obj, prop, lv, enum))
+        self.counts["formatting properties checked"] = n
 
     def run(self):
         self.notes = []
         self.schemas()
         self.structure()
+        self.formatting()
         return self
+
+
+class ThemeCatalogue:
+    """Per-visual formatting objects/properties from reportThemeSchema."""
+
+    def __init__(self):
+        d = json.loads(THEME_SCHEMA_FILE.read_text(encoding="utf-8"))
+        self.defs = d["definitions"]
+        self.cache = {}
+
+    def _res(self, n):
+        while isinstance(n, dict) and "$ref" in n:
+            n = self.defs[n["$ref"].split("/")[-1]]
+        return n
+
+    def objects(self, vtype):
+        if vtype in self.cache:
+            return self.cache[vtype]
+        key = "visual-%s" % vtype
+        if key not in self.defs:
+            return None
+        out = {}
+
+        def props(m, acc):
+            m = self._res(m)
+            for a in m.get("allOf", []):
+                props(a, acc)
+            for k, pv in (m.get("properties") or {}).items():
+                pv = self._res(pv)
+                consts = [c.get("const") for c in pv.get("oneOf", []) if "const" in c]
+                acc[k] = consts or True
+
+        def walk(n):
+            n = self._res(n)
+            for a in n.get("allOf", []):
+                walk(a)
+            for obj, ov in (n.get("properties") or {}).items():
+                if obj == "*":
+                    continue
+                props(self._res(ov).get("items", {}), out.setdefault(obj, {}))
+
+        walk(self.defs[key])
+        self.cache[vtype] = out
+        return out
 
 
 def _lit(v):

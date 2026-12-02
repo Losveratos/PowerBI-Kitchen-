@@ -5,9 +5,9 @@
     "x": 996,
     "y": 108,
     "z": 1300,
-    "height": 476,
+    "height": 236,
     "width": 268,
-    "tabOrder": 3200
+    "tabOrder": 3100
   },
   "visual": {
     "visualType": "barChart",
@@ -560,7 +560,39 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Erster sicherer Ausschlussgrund'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ffffff'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

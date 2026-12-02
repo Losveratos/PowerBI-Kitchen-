@@ -3,11 +3,11 @@
   "name": "p5_table",
   "position": {
     "x": 372,
-    "y": 368,
+    "y": 480,
     "z": 1300,
-    "height": 240,
-    "width": 892,
-    "tabOrder": 2400
+    "height": 128,
+    "width": 520,
+    "tabOrder": 2500
   },
   "visual": {
     "visualType": "tableEx",
@@ -68,12 +68,12 @@
                       "Entity": "Planets"
                     }
                   },
-                  "Property": "Score"
+                  "Property": "Score range"
                 }
               },
-              "queryRef": "Planets.Score",
-              "nativeQueryRef": "Score",
-              "displayName": "Expected score"
+              "queryRef": "Planets.Score range",
+              "nativeQueryRef": "Score range",
+              "displayName": "Expected score range"
             },
             {
               "field": {
@@ -83,147 +83,12 @@
                       "Entity": "Planets"
                     }
                   },
-                  "Property": "Score min"
+                  "Property": "Gravity range"
                 }
               },
-              "queryRef": "Planets.Score min",
-              "nativeQueryRef": "Score min",
-              "displayName": "Expected score min"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Planets"
-                    }
-                  },
-                  "Property": "Score max"
-                }
-              },
-              "queryRef": "Planets.Score max",
-              "nativeQueryRef": "Score max",
-              "displayName": "Expected score max"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Planets"
-                    }
-                  },
-                  "Property": "Chance"
-                }
-              },
-              "queryRef": "Planets.Chance",
-              "nativeQueryRef": "Chance",
-              "displayName": "Chance"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Planets"
-                    }
-                  },
-                  "Property": "Chance strict"
-                }
-              },
-              "queryRef": "Planets.Chance strict",
-              "nativeQueryRef": "Chance strict",
-              "displayName": "Chance, strict"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Planets"
-                    }
-                  },
-                  "Property": "Chance generous"
-                }
-              },
-              "queryRef": "Planets.Chance generous",
-              "nativeQueryRef": "Chance generous",
-              "displayName": "Chance, generous"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Planets"
-                    }
-                  },
-                  "Property": "Gravity"
-                }
-              },
-              "queryRef": "Planets.Gravity",
-              "nativeQueryRef": "Gravity",
-              "displayName": "Gravity (g)"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Planets"
-                    }
-                  },
-                  "Property": "Gravity low"
-                }
-              },
-              "queryRef": "Planets.Gravity low",
-              "nativeQueryRef": "Gravity low",
-              "displayName": "Gravity (g) min"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Planets"
-                    }
-                  },
-                  "Property": "Gravity high"
-                }
-              },
-              "queryRef": "Planets.Gravity high",
-              "nativeQueryRef": "Gravity high",
-              "displayName": "Gravity (g) max"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Planets"
-                    }
-                  },
-                  "Property": "Star class"
-                }
-              },
-              "queryRef": "Planets.Star class",
-              "nativeQueryRef": "Star class",
-              "displayName": "Star class"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Planets"
-                    }
-                  },
-                  "Property": "Shortlist tier"
-                }
-              },
-              "queryRef": "Planets.Shortlist tier",
-              "nativeQueryRef": "Shortlist tier",
-              "displayName": "Tier"
+              "queryRef": "Planets.Gravity range",
+              "nativeQueryRef": "Gravity range",
+              "displayName": "Gravity range (g)"
             },
             {
               "field": {
@@ -253,10 +118,10 @@
                     "Entity": "Planets"
                   }
                 },
-                "Property": "Score"
+                "Property": "Distance ly"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false

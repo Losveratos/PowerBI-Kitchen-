@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "For each planet we draw 4,000 possible versions from its measured values. Certainly excluded means: in at least 95 % of them it violates a limit. This refers to measurement error, not to the limits themselves. The colour shows the first reason.",
+                    "value": "For each planet we draw at least 4,000 possible versions from its measured values. Certainly excluded means: in at least 95 % of them it violates a limit. This refers to measurement error, not to the limits themselves. The colour shows the first reason. The bars count all 6,470 planets, the chart shows the 6,047 with known insolation and radius.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

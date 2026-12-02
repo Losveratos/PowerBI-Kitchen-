@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "No solid ground, too cold, wrong star",
+                    "value": "No solid ground, too cold, unsuitable star",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Above 3 Earth radii or 25 Earth masses no rocky planet is known: another 763 drop out. Then too cold (28) and unsuitable star (8). Gravity above 4 g and a missing atmosphere remove nobody new: those planets had already failed on something else.",
+                    "value": "Above 3 Earth radii or 25 Earth masses no rocky planet is known: another 763 drop out. Then too cold (28), unsuitable star (8) and 10 that only several limits combined exclude with certainty. Gravity above 4 g and a missing atmosphere remove nobody new: those planets had already failed on something else. Remaining: 318.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

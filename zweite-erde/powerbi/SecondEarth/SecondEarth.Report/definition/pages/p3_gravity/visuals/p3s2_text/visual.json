@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Beyond 4 g lie almost only giants",
+                    "value": "Beyond 4 g lie almost only giants",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "According to a rough estimate from movement physics, 4 g is the end: walking and circulation cannot sustain it in the long run. The limit comes from a single study with a much simplified body model. 530 planets lie certainly above it, almost all gas giants and brown dwarfs.",
+                    "value": "According to a rough estimate from the physics of movement, 4 g is the limit: walking and circulation cannot cope with it in the long run. The limit comes from a single study with a much simplified body model. In the whole catalog 530 planets are certainly above it, 149 of them with measured gravity in this chart. Almost all are gas giants or brown dwarfs.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

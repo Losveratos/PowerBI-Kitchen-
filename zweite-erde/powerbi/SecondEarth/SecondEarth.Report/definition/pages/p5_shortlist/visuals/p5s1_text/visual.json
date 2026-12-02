@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "A planet is shortlisted if it is a candidate in all three rocky assumptions, is not listed as disputed, has no conflicting values, and scores at least 50 in the worst of six calculations. That leaves 13 of the 20 planets in tier A. The nearest is Proxima Cen b, 4.2 light-years away.",
+                    "value": "A planet is shortlisted if it is a candidate in all three rocky assumptions, is not listed as disputed, has no conflicting values, and scores at least 50 in the worst of six calculations. That leaves 13 planets. The nearest is Proxima Cen b, 4.2 light-years away. The “Group” filter brings in those that narrowly miss.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

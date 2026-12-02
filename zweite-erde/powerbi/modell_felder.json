@@ -173,12 +173,45 @@
           "isHidden": true
         },
         {
+          "name": "Shortlist group",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Shortlist group order"
+        },
+        {
+          "name": "Shortlist-Gruppe",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Shortlist group order"
+        },
+        {
+          "name": "Shortlist group order",
+          "dataType": "int64",
+          "formatString": null,
+          "isHidden": true
+        },
+        {
           "name": "Notes",
           "dataType": "string",
           "formatString": null
         },
         {
           "name": "Hinweise",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Score range",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Gravity range",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Schwerkraftspanne",
           "dataType": "string",
           "formatString": null
         },
@@ -323,6 +356,11 @@
           "formatString": null
         },
         {
+          "name": "Gravity plausible",
+          "dataType": "boolean",
+          "formatString": null
+        },
+        {
           "name": "In catalog chart",
           "dataType": "boolean",
           "formatString": null
@@ -408,7 +446,7 @@
         },
         {
           "name": "Measured gravity",
-          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[Gravity measured] = TRUE () )",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[Gravity plausible] = TRUE () )",
           "formatString": "#,##0"
         },
         {
@@ -420,6 +458,79 @@
           "name": "Planets in chart",
           "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[In catalog chart] = TRUE () )",
           "formatString": "#,##0"
+        }
+      ]
+    },
+    {
+      "name": "Sieve steps",
+      "columns": [
+        {
+          "name": "Step order",
+          "dataType": "int64",
+          "formatString": "0",
+          "isHidden": true
+        },
+        {
+          "name": "Step",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Step order"
+        },
+        {
+          "name": "Schritt",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Step order"
+        },
+        {
+          "name": "Remaining",
+          "dataType": "int64",
+          "formatString": "#,##0"
+        }
+      ],
+      "measures": [],
+      "rows": [
+        {
+          "Step order": 1,
+          "Step": "All planets",
+          "Schritt": "Alle Planeten",
+          "Remaining": 6470
+        },
+        {
+          "Step order": 2,
+          "Step": "Not too hot",
+          "Schritt": "Nicht zu heiß",
+          "Remaining": 1127
+        },
+        {
+          "Step order": 3,
+          "Step": "Solid ground possible",
+          "Schritt": "Fester Boden möglich",
+          "Remaining": 364
+        },
+        {
+          "Step order": 4,
+          "Step": "Not certainly excluded",
+          "Schritt": "Nicht sicher ausgeschlossen",
+          "Remaining": 318
+        },
+        {
+          "Step order": 5,
+          "Step": "Assessable",
+          "Schritt": "Bewertbar",
+          "Remaining": 171
+        },
+        {
+          "Step order": 6,
+          "Step": "Candidates",
+          "Schritt": "Kandidaten",
+          "Remaining": 33
+        },
+        {
+          "Step order": 7,
+          "Step": "Shortlist",
+          "Schritt": "Shortlist",
+          "Remaining": 13
         }
       ]
     }

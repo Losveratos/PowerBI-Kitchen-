@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Eine Karte ist ein Planet der Shortlist: Entfernung, Erwartungswert, Chance, Schwerkraft.",
+                    "value": "Ein Punkt und eine Karte je Planet. Waagerecht: Entfernung in Lichtjahren (logarithmisch), senkrecht: Erwartungswert.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",

@@ -11,9 +11,6 @@
   },
   "visual": {
     "visualType": "shape",
-    "query": {
-      "queryState": {}
-    },
     "objects": {
       "shape": [
         {

@@ -354,7 +354,7 @@ def shape(name, x, y, w, h, fill_hex, *, z=0, hidden=False, role="background", r
         "fill": [P(show=True), P(DEFAULT, fillColor=C(fill_hex), transparency=0)],
         "outline": [P(show=False)],
     }
-    return Visual(name, "shape", x, y, w, h, z=z, objects=objects, query={},
+    return Visual(name, "shape", x, y, w, h, z=z, objects=objects,
                   vco={"title": [P(show=False)], "background": [P(show=False)],
                        "border": [P(show=False)], "dropShadow": [P(show=False)]},
                   hidden=hidden, role=role)

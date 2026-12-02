@@ -8,6 +8,7 @@
       "p3_scatter_s1",
       "p3_scatter_s2",
       "p3_scatter_s3",
+      "p3_scatter_s3_solar",
       "p3s1_mark",
       "p3s1_text",
       "p3s2_mark",
@@ -185,9 +186,9 @@
               "objects": {}
             }
           },
-          "p3_kpi_1": {
+          "p3_scatter_s3_solar": {
             "singleVisual": {
-              "visualType": "card",
+              "visualType": "scatterChart",
               "objects": {}
             }
           }

@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "138 Planeten sind eher nicht geeignet: keine Grenze sicher verletzt, aber unter 50 % Chance. 33 bleiben als Kandidaten. Die Zahl hängt an der Annahme, wann ein Planet kein Gestein mehr ist: streng 23, großzügig 51. Kandidat heißt nicht ausgeschlossen, nicht bewohnbar.",
+                    "value": "Von den 318 lassen sich 147 nicht bewerten, weil Angaben fehlen. 138 sind eher nicht geeignet: keine Grenze sicher verletzt, aber unter 50 % Chance. 33 bleiben als Kandidaten. Die Zahl hängt an der Annahme, wann ein Planet kein Gestein mehr ist: streng 23, großzügig 51. Kandidat heißt nicht ausgeschlossen, nicht bewohnbar.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

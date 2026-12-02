@@ -2,18 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p2s3_mark",
   "position": {
-    "x": 189.0,
+    "x": 188.0,
     "y": 192,
     "z": 1210,
     "height": 3,
-    "width": 74.5,
+    "width": 78.0,
     "tabOrder": 2000
   },
   "visual": {
     "visualType": "shape",
-    "query": {
-      "queryState": {}
-    },
     "objects": {
       "shape": [
         {

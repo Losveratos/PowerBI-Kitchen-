@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Für jeden Planeten ziehen wir 4.000 mögliche Fassungen aus seinen Messwerten. Sicher ausgeschlossen heißt: In mindestens 95 % davon verletzt er eine Grenze. Das gilt für die Messfehler, nicht für die Grenzen selbst. Die Farbe zeigt den ersten Grund.",
+                    "value": "Für jeden Planeten ziehen wir mindestens 4.000 mögliche Fassungen aus seinen Messwerten. Sicher ausgeschlossen heißt: In mindestens 95 % davon verletzt er eine Grenze. Das gilt für die Messfehler, nicht für die Grenzen selbst. Die Farbe zeigt den ersten Grund. Die Balken zählen alle 6.470 Planeten, das Bild zeigt die 6.047 mit bekannter Einstrahlung und bekanntem Radius.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

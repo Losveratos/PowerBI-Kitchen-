@@ -39,7 +39,7 @@ table 'Key figures'
 	measure 'Nearest distance ly' = CALCULATE ( MIN ( Planets[Distance ly] ), Planets[Group] = "Exoplanet" )
 		formatString: #,##0.0
 
-	measure 'Measured gravity' = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[Gravity measured] = TRUE () )
+	measure 'Measured gravity' = CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = "Exoplanet", Planets[Gravity plausible] = TRUE () )
 		formatString: #,##0
 
 	measure 'Average score' = CALCULATE ( AVERAGE ( Planets[Score] ), Planets[Group] = "Exoplanet" )

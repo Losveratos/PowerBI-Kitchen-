@@ -3,10 +3,10 @@
   "name": "p3_title",
   "position": {
     "x": 16,
-    "y": 6,
+    "y": 3,
     "z": 1000,
-    "height": 46,
-    "width": 330,
+    "height": 52,
+    "width": 334,
     "tabOrder": 300
   },
   "visual": {

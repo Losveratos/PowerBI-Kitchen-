@@ -1,0 +1,34 @@
+table 'Sieve steps'
+
+	column 'Step order'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: Step order
+
+	column Step
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Step
+		sortByColumn: 'Step order'
+
+	column Schritt
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Schritt
+		sortByColumn: 'Step order'
+
+	column Remaining
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: sum
+		sourceColumn: Remaining
+
+	partition 'Sieve steps' = m
+		mode: import
+		source =
+			let
+			    Source = #table(type table [#"Step order" = Int64.Type, Step = text, Schritt = text, Remaining = Int64.Type], {{1, "All planets", "Alle Planeten", 6470}, {2, "Not too hot", "Nicht zu heiß", 1127}, {3, "Solid ground possible", "Fester Boden möglich", 364}, {4, "Not certainly excluded", "Nicht sicher ausgeschlossen", 318}, {5, "Assessable", "Bewertbar", 171}, {6, "Candidates", "Kandidaten", 33}, {7, "Shortlist", "Shortlist", 13}})
+			in
+			    Source

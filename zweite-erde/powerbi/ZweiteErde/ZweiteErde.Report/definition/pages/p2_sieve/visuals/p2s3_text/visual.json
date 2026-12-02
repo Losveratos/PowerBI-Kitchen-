@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Kein fester Boden, zu kalt, falscher Stern",
+                    "value": "Kein fester Boden, zu kalt, ungeeigneter Stern",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Über 3 Erdradien oder 25 Erdmassen gibt es keinen bekannten Gesteinsplaneten: weitere 763 fallen heraus. Dann zu kalt (28) und ungeeigneter Stern (8). Schwerkraft über 4 g und fehlende Atmosphäre sieben niemanden mehr aus: Wer daran scheitert, ist vorher schon gescheitert.",
+                    "value": "Über 3 Erdradien oder 25 Erdmassen gibt es keinen bekannten Gesteinsplaneten: weitere 763 fallen heraus. Dann zu kalt (28), ungeeigneter Stern (8) und 10, die erst mehrere Grenzen zusammen sicher ausschließen. Schwerkraft über 4 g und fehlende Atmosphäre sieben niemanden mehr aus: Wer daran scheitert, ist vorher schon gescheitert. Übrig: 318.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

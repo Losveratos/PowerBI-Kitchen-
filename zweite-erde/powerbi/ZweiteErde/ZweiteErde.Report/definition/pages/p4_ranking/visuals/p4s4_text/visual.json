@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fast alle Kandidaten kreisen um rote Zwerge. Ob ihre Planeten dort die Atmosphäre behalten, ist offen. Lässt man die Atmosphärennote weg, führt TRAPPIST-1 f, mit der Note nur auf Platz 27. TOI-700 d führt, solange man der Note folgt.",
+                    "value": "Fast alle Kandidaten kreisen um rote Zwerge. Ob ihre Planeten dort die Atmosphäre behalten, ist offen. Lässt man die Atmosphärennote weg, liegen TRAPPIST-1 f und TRAPPIST-1 e praktisch gleichauf vorn (92,9 und 92,7); mit der Note stehen sie nur auf Platz 27 und 42. TOI-700 d führt, solange man der Note folgt.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

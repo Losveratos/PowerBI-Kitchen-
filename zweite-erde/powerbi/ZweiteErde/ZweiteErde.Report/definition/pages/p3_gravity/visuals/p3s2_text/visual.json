@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Jenseits von 4 g liegen fast nur Riesen",
+                    "value": "Jenseits von 4 g liegen fast nur Riesen",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Bei 4 g ist nach einer groben Abschätzung aus der Bewegungsphysik Schluss: Gehen und Kreislauf halten das auf Dauer nicht aus. Die Grenze stammt aus einer einzelnen Arbeit mit stark vereinfachtem Körpermodell. 530 Planeten liegen sicher darüber, fast alle Gasriesen und Braune Zwerge.",
+                    "value": "Bei 4 g ist nach einer groben Abschätzung aus der Bewegungsphysik Schluss: Gehen und Kreislauf halten das auf Dauer nicht aus. Die Grenze stammt aus einer einzelnen Arbeit mit stark vereinfachtem Körpermodell. Im ganzen Katalog liegen 530 Planeten sicher darüber, 149 davon mit gemessener Schwerkraft hier im Bild. Fast alle sind Gasriesen oder Braune Zwerge.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

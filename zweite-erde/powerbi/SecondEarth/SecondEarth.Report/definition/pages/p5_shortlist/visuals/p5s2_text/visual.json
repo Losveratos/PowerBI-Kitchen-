@@ -47,7 +47,7 @@
                     "value": "The score measures requirements, not condition. Mars scores 77, although its atmosphere is far too thin to breathe. Almost all candidates orbit red dwarfs. For only 5 candidates are mass and radius both measured, so gravity is mostly estimated.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

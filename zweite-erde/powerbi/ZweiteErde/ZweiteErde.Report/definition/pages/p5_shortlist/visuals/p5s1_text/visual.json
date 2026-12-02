@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Auf der Shortlist steht, wer in allen drei Gesteinsannahmen Kandidat ist, nicht als umstritten gilt, keine widersprüchlichen Werte hat und in der schlechtesten von sechs Rechnungen mindestens 50 erreicht. Das sind 13 von 20 Planeten der Stufe A. Der nächste ist Proxima Cen b, 4,2 Lichtjahre entfernt.",
+                    "value": "Auf der Shortlist steht, wer in allen drei Gesteinsannahmen Kandidat ist, nicht als umstritten gilt, keine widersprüchlichen Werte hat und in der schlechtesten von sechs Rechnungen mindestens 50 erreicht. Das sind 13 Planeten. Der nächste ist Proxima Cen b, 4,2 Lichtjahre entfernt. Der Filter „Gruppe“ blendet ein, wer knapp scheitert.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

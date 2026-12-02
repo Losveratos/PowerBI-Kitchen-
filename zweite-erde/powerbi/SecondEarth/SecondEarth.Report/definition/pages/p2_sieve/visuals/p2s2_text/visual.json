@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "If a planet gets more light than Venus did about a billion years ago, its water evaporates. For a Sun-like star the limit is 1.77 times the insolation on Earth. This hits 5,343 planets. Remaining: 1,127.",
+                    "value": "If a planet gets more light than Venus did about a billion years ago, its water evaporates. For a Sun-like star the limit is 1.77 times the insolation on Earth. This hits 5,343 planets. Remaining: 1,127, of which 735 in the chart.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

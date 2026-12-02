@@ -246,10 +246,10 @@
                 }
               }
             },
-            "axisScale": {
+            "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "'log'"
+                  "Value": "true"
                 }
               }
             },
@@ -348,10 +348,10 @@
                 }
               }
             },
-            "axisScale": {
+            "logAxisScale": {
               "expr": {
                 "Literal": {
-                  "Value": "'log'"
+                  "Value": "true"
                 }
               }
             },
@@ -469,7 +469,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#3987e5'"
+                      "Value": "'#b9b7ae'"
                     }
                   }
                 }
@@ -510,7 +510,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#f0b54a'"
+                      "Value": "'#d98ad0'"
                     }
                   }
                 }

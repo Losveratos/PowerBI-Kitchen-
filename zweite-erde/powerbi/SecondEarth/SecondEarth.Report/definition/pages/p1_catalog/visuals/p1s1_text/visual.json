@@ -44,10 +44,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Horizontal: how much light the planet gets from its star compared with Earth (insolation). Vertical: the radius in Earth radii. 6,047 of the 6,470 planets can be drawn this way. The median planet gets 69 times as much light as Earth and is 2.8 times as large.",
+                    "value": "Horizontal: how much light the planet gets from its star compared with Earth (insolation). Vertical: the radius in Earth radii. 6,047 of the 6,470 planets can be drawn this way. The median one gets 70 times as much light as Earth and is 2.8 times as large.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
+                      "fontSize": "11.5pt",
                       "color": "#c3c2b7"
                     }
                   }

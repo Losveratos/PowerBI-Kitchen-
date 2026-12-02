@@ -48,7 +48,10 @@ COLUMNS = (
     + lab("Data basis", "Datenlage", "Data order", None)
     + lab("Composition", "Zusammensetzung", "Composition order", None)
     + lab("Shortlist tier", "Shortlist-Stufe", "Tier order", None)
-    + [("Notes", TEXT, None, None, False), ("Hinweise", TEXT, None, None, False)]
+    + lab("Shortlist group", "Shortlist-Gruppe", "Shortlist group order", None)
+    + [("Notes", TEXT, None, None, False), ("Hinweise", TEXT, None, None, False),
+       ("Score range", TEXT, None, None, False),
+       ("Gravity range", TEXT, None, None, False), ("Schwerkraftspanne", TEXT, None, None, False)]
     + [
         ("Distance ly", DBL, "#,##0.0", None, False),
         ("Distance ly min", DBL, "#,##0.0", None, False),
@@ -78,6 +81,7 @@ COLUMNS = (
         ("Discovery year", INT, "0", None, False),
         ("Radius measured", BOOL, None, None, False),
         ("Gravity measured", BOOL, None, None, False),
+        ("Gravity plausible", BOOL, None, None, False),
         ("In catalog chart", BOOL, None, None, False),
         ("On shortlist", BOOL, None, None, False),
         ("Disputed", BOOL, None, None, False),
@@ -98,7 +102,7 @@ MEASURES = [
     ("Candidates strict", f'CALCULATE ( COUNTROWS ( Planets ), {EXO}, Planets[Verdict] IN {{ "Candidate", "Unlikely" }}, Planets[Chance strict] >= 0.5 )', "#,##0"),
     ("Candidates generous", f'CALCULATE ( COUNTROWS ( Planets ), {EXO}, Planets[Verdict] IN {{ "Candidate", "Unlikely" }}, Planets[Chance generous] >= 0.5 )', "#,##0"),
     ("Nearest distance ly", f"CALCULATE ( MIN ( Planets[Distance ly] ), {EXO} )", "#,##0.0"),
-    ("Measured gravity", f"CALCULATE ( COUNTROWS ( Planets ), {EXO}, Planets[Gravity measured] = TRUE () )", "#,##0"),
+    ("Measured gravity", f"CALCULATE ( COUNTROWS ( Planets ), {EXO}, Planets[Gravity plausible] = TRUE () )", "#,##0"),
     ("Average score", f"CALCULATE ( AVERAGE ( Planets[Score] ), {EXO} )", "0.0"),
     ("Planets in chart", f"CALCULATE ( COUNTROWS ( Planets ), {EXO}, Planets[In catalog chart] = TRUE () )", "#,##0"),
 ]
@@ -149,6 +153,25 @@ TIER = {
     "B_erweitert": ("B · Extended", "B · erweitert", 2),
     "C_beobachten": ("C · Watch", "C · beobachten", 3),
 }
+# Shortlist-Gruppe fuer Seite 5: Shortlist (Stufe A und Erwartungswert im
+# schlechtesten Fall >= 50) und die, die knapp scheitern
+SHORTLIST_GROUP = {
+    "shortlist": ("Shortlist", "Shortlist", 1),
+    "A_unter": ("Tier A, below minimum score", "Stufe A, unter Mindestnote", 2),
+    "B_erweitert": ("Tier B", "Stufe B", 3),
+    "C_beobachten": ("Tier C", "Stufe C", 4),
+}
+SIEVE_STEPS = [  # (Ordnung, EN, DE, Zahl aus story_data.json -> zahlen)
+    (1, "All planets", "Alle Planeten", "n_gesamt"),
+    (2, "Not too hot", "Nicht zu heiß", "rest_nach_heiss"),
+    (3, "Solid ground possible", "Fester Boden möglich", "rest_nach_boden"),
+    (4, "Not certainly excluded", "Nicht sicher ausgeschlossen", "rest_nach_sieb"),
+    (5, "Assessable", "Bewertbar", "n_rest"),
+    (6, "Candidates", "Kandidaten", "n_kandidat"),
+    (7, "Shortlist", "Shortlist", "n_shortlist"),
+]
+STORY = DATA / "story_data.json"
+
 NOTE = {
     "umstritten": ("existence disputed", "Existenz umstritten"),
     "einstrahlung_widerspruch": ("insolation values conflict", "Einstrahlung widersprüchlich"),
@@ -246,6 +269,19 @@ def build_frame():
         else:
             o["Shortlist tier"], o["Shortlist-Stufe"], o["Tier order"] = None, None, 9
 
+        smin = nn(r["erwartungswert_min"])
+        on_list = bool(r["shortlist_stufe"] == "A_kern" and smin is not None and smin >= 50)
+        if on_list:
+            g = SHORTLIST_GROUP["shortlist"]
+        elif r["shortlist_stufe"] == "A_kern":
+            g = SHORTLIST_GROUP["A_unter"]
+        else:
+            g = SHORTLIST_GROUP.get(nn(r["shortlist_stufe"]))
+        if g:
+            o["Shortlist group"], o["Shortlist-Gruppe"], o["Shortlist group order"] = g
+        else:
+            o["Shortlist group"], o["Shortlist-Gruppe"], o["Shortlist group order"] = None, None, 9
+
         codes = [] if nn(r["datenhinweise"]) is None else str(r["datenhinweise"]).split(";")
         o["Notes"] = ", ".join(NOTE[c][0] for c in codes) or None
         o["Hinweise"] = ", ".join(NOTE[c][1] for c in codes) or None
@@ -275,9 +311,17 @@ def build_frame():
         o["Insolation"] = ins
         o["Radius measured"] = bool(r["radius_herkunft"] == "gemessen")
         o["Gravity measured"] = bool(r["schwerkraft_gemessen"])
+        o["Gravity plausible"] = bool(r["schwerkraft_gemessen"]) and not bool(r["dichte_unplausibel"])
+        lo, hi = nn(r["erwartungswert_min"]), nn(r["erwartungswert_max"])
+        o["Score range"] = None if lo is None or hi is None else "%d\u2013%d" % (round(lo), round(hi))
+        glo, ghi = nn(r["schwerkraft_g_p05"]), nn(r["schwerkraft_g_p95"])
+        if glo is None or ghi is None:
+            o["Gravity range"] = o["Schwerkraftspanne"] = None
+        else:
+            o["Gravity range"] = "%.1f\u2013%.1f" % (glo, ghi)
+            o["Schwerkraftspanne"] = o["Gravity range"].replace(".", ",")
         o["In catalog chart"] = bool(rad is not None and ins is not None and ins > 0)
-        smin = nn(r["erwartungswert_min"])
-        o["On shortlist"] = bool(r["shortlist_stufe"] == "A_kern" and smin is not None and smin >= 50)
+        o["On shortlist"] = on_list
         o["Disputed"] = bool(r["umstritten"])
         rows.append(o)
 
@@ -297,6 +341,7 @@ def build_frame():
         o["Discovery order"] = 9
         o["Data order"] = 9
         o["Tier order"] = 9
+        o["Shortlist group order"] = 9
         if en in SOLAR_ROCKY:
             c = COMP_ROCKY
         else:
@@ -308,13 +353,71 @@ def build_frame():
         o["Insolation"] = 1.0 / float(r["halbachse_au"]) ** 2
         o["Radius measured"] = True
         o["Gravity measured"] = True
+        o["Gravity plausible"] = True
         o["In catalog chart"] = True
         o["On shortlist"] = False
         o["Disputed"] = False
         rows.append(o)
 
     df = pd.DataFrame(rows, columns=[c[0] for c in COLUMNS])
+    groups = df["Shortlist group"].value_counts().to_dict()
+    assert groups == {"Shortlist": 13, "Tier A, below minimum score": 7, "Tier B": 13,
+                      "Tier C": 18}, groups
+    assert (df["Shortlist group"] == "Shortlist").sum() == df["On shortlist"].sum()
     return df
+
+
+def story_number(key):
+    """German-formatted number from story_data.json -> zahlen ("6.470" -> 6470)."""
+    z = json.loads(STORY.read_text(encoding="utf-8"))["zahlen"]
+    return int(str(z[key]).replace(".", ""))
+
+
+def sieve_steps(df):
+    """Remaining planets after each step of the sieve, from the Planets rows
+    (not hard-coded); each value is asserted against the story number."""
+    e = df[df["Group"] == "Exoplanet"]
+    reason, verdict = e["Exclusion reason"], e["Verdict"]
+    counts = [
+        len(e),
+        int((reason != "Too hot").sum()),
+        int((~reason.isin(["Too hot", "No solid ground"])).sum()),
+        int((verdict != "Certainly excluded").sum()),
+        int(verdict.isin(["Unlikely", "Candidate"]).sum()),
+        int((verdict == "Candidate").sum()),
+        int(e["On shortlist"].sum()),
+    ]
+    out = []
+    for (order, en, de, key), n in zip(SIEVE_STEPS, counts):
+        assert n == story_number(key), (en, n, key, story_number(key))
+        out.append((order, en, de, n))
+    return out
+
+
+def sieve_tmdl(steps):
+    T = "\t"
+    out = ["table 'Sieve steps'", ""]
+    cols = [("Step order", INT, "0", None, True), ("Step", TEXT, None, "Step order", False),
+            ("Schritt", TEXT, None, "Step order", False), ("Remaining", INT, "#,##0", None, False)]
+    for name, dt, fmt, sort, hidden in cols:
+        out.append(f"{T}column {q(name)}")
+        out.append(f"{T}{T}dataType: {dt}")
+        if fmt:
+            out.append(f"{T}{T}formatString: {fmt}")
+        if hidden:
+            out.append(f"{T}{T}isHidden")
+        out.append(f"{T}{T}summarizeBy: {'sum' if name == 'Remaining' else 'none'}")
+        out.append(f"{T}{T}sourceColumn: {name}")
+        if sort:
+            out.append(f"{T}{T}sortByColumn: {q(sort)}")
+        out.append("")
+    rows = ", ".join('{%d, "%s", "%s", %d}' % s for s in steps)
+    out += [f"{T}partition 'Sieve steps' = m", f"{T}{T}mode: import", f"{T}{T}source =",
+            f"{T}{T}{T}let",
+            f'{T}{T}{T}    Source = #table(type table [#"Step order" = Int64.Type, Step = text, '
+            f'Schritt = text, Remaining = Int64.Type], {{{rows}}})',
+            f"{T}{T}{T}in", f"{T}{T}{T}    Source"]
+    return "\n".join(out) + "\n", cols
 
 
 # ---------------------------------------------------------------- Serialisierung
@@ -424,6 +527,8 @@ def main():
     name = args.name
 
     df = build_frame()
+    steps = sieve_steps(df)
+    sieve_text, sieve_cols = sieve_tmdl(steps)
     rows = frame_to_rows(df)
     b64 = pack(rows)
     assert unpack(b64) == rows, "Rundreise Deflate/Base64 fehlgeschlagen"
@@ -449,9 +554,10 @@ def main():
     write(sm / "definition" / "model.tmdl",
           "model Model\n\tculture: en-US\n\tdefaultPowerBIDataSourceVersion: powerBI_V3\n"
           "\tsourceQueryCulture: en-US\n\n\tannotation __PBI_TimeIntelligenceEnabled = 0\n\n"
-          "ref table Planets\nref table 'Key figures'\n")
+          "ref table Planets\nref table 'Key figures'\nref table 'Sieve steps'\n")
     write(sm / "definition" / "tables" / "Planets.tmdl", planets_tmdl(b64))
     write(sm / "definition" / "tables" / "Key figures.tmdl", measures_tmdl())
+    write(sm / "definition" / "tables" / "Sieve steps.tmdl", sieve_text)
 
     contract = {
         "tables": [
@@ -464,6 +570,13 @@ def main():
             {"name": "Key figures",
              "columns": [{"name": "Placeholder", "dataType": "string", "formatString": None, "isHidden": True}],
              "measures": [{"name": n, "dax": d, "formatString": f} for n, d, f in MEASURES]},
+            {"name": "Sieve steps",
+             "columns": [dict({"name": n, "dataType": dt, "formatString": fmt},
+                              **({"sortByColumn": s} if s else {}),
+                              **({"isHidden": True} if h else {}))
+                         for n, dt, fmt, s, h in sieve_cols],
+             "measures": [],
+             "rows": [dict(zip(["Step order", "Step", "Schritt", "Remaining"], st)) for st in steps]},
         ],
     }
     write(FELDER_JSON, json.dumps(contract, indent=2, ensure_ascii=False) + "\n")

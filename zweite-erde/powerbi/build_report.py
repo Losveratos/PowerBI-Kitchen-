@@ -39,6 +39,7 @@ BG, PANEL, PANEL2 = "#0d0d0d", "#1a1a19", "#262624"
 INK, INK2, MUTED, ACCENT = "#ffffff", "#c3c2b7", "#a3a19a", "#f0b54a"
 GRID, LINE = "#2b2b29", "#3a3936"
 W, H = 1280, 720
+BODY_PT = 11.5         # step body text
 
 COLORS = {
     "Exclusion reason": {"Too hot": "#e66767", "No solid ground": "#56b6a6",
@@ -48,11 +49,15 @@ COLORS = {
                          "Not excluded": "#f0b54a"},
     "Verdict": {"Certainly excluded": "#8c4a4a", "Not assessable": "#6f6d68",
                 "Unlikely": "#c2831a", "Candidate": "#f0b54a"},
-    "Discovery method": {"Transit": "#3987e5", "Radial velocity": "#f0b54a",
+    # discovery method uses colours that appear nowhere in the sieve
+    "Discovery method": {"Transit": "#b9b7ae", "Radial velocity": "#d98ad0",
                          "Other methods": "#6f6d68"},
     "Group": {"Exoplanet": "#6f6d68", "Solar system": "#ffffff"},
-    "Composition": {"Probably rocky": "#c3c2b7", "Gas or ice envelope": "#6f6d68",
+    # gas envelope = same teal as "No solid ground", rock = amber, > 4 g = red
+    "Composition": {"Probably rocky": "#f0b54a", "Gas or ice envelope": "#56b6a6",
                     "Certainly above 4 g": "#e66767"},
+    "Shortlist group": {"Shortlist": "#f0b54a", "Tier A, below minimum score": "#c2831a",
+                        "Tier B": "#b9b7ae", "Tier C": "#6f6d68"},
 }
 SINGLE = "#c3c2b7"     # p1s1: one colour for all exoplanets
 
@@ -61,7 +66,8 @@ DE_COLUMN = {"Group": "Gruppe", "Verdict": "Urteil", "Exclusion reason": "Aussch
              "Distance class": "Entfernungsklasse", "Star class": "Sternklasse",
              "Discovery method": "Entdeckung", "Data basis": "Datenlage",
              "Composition": "Zusammensetzung", "Shortlist tier": "Shortlist-Stufe",
-             "Notes": "Hinweise"}
+             "Notes": "Hinweise", "Shortlist group": "Shortlist-Gruppe",
+             "Gravity range": "Schwerkraftspanne"}
 
 # Axis ranges (from the model data, 01.12.2026): fixed so the p1 overlay
 # lines up with the main scatter and p1/p2 share one frame.
@@ -70,11 +76,13 @@ RADIUS_RANGE = (0.3, 100)
 MASS_RANGE = (0.05, 10000)
 GRAVITY_RANGE = (0.04, 1000)
 
+DISTANCE_RANGE = (2, 5000)
 FAMOUS = ["Kepler-452 b", "Kepler-22 b", "K2-18 b"]
 
 # Tooltip / header label per numeric column bound on a scatter axis
 AXIS_FIELD_LABEL = {"Insolation": "col_insolation", "Radius": "col_radius", "Mass": "col_mass",
-                    "Gravity": "col_gravity", "Chance": "col_chance", "Quality": "col_quality"}
+                    "Gravity": "col_gravity", "Chance": "col_chance", "Quality": "col_quality",
+                    "Distance ly": "col_distance", "Score": "col_score"}
 
 
 # --------------------------------------------------------------------------- #
@@ -107,6 +115,7 @@ def model_values() -> dict:
         "Discovery method": pairs(consts["METHOD"], consts["METHOD_OTHER"]),
         "Composition": pairs(consts["COMP_ROCKY"], consts["COMP_GAS"], consts["COMP_HEAVY"]),
         "Shortlist tier": pairs(consts["TIER"]),
+        "Shortlist group": pairs(consts["SHORTLIST_GROUP"]),
     }
 
 
@@ -182,7 +191,7 @@ class Builder:
         tx = self.tx
         page.add(L.shape("%s_band" % pid, 0, 0, W, 56, PANEL, z=0))
         page.add(L.shape("%s_panel" % pid, 16, 72, 340, 632, PANEL, z=0))
-        page.add(L.textbox("%s_title" % pid, 16, 6, 330, 46, [
+        page.add(L.textbox("%s_title" % pid, 16, 3, 334, 52, [
             [L.run(tx.pick(tx.t["report"]["title"]), size=13, color_hex=INK, bold=True)],
             [L.run(tx.pick(tx.t["report"]["subtitle"]), size=8, color_hex=MUTED)]], z=1000))
         x = 360
@@ -194,13 +203,13 @@ class Builder:
                 size=10, bold=active, hover_hex=None if active else LINE,
                 link=None if active else ("PageNavigation", PAGE_NAMES[key]),
                 z=1100))
-        page.add(L.textbox("%s_source" % pid, 928, 6, 336, 46, [
-            [L.run(tx.pick(tx.t["report"]["source"]), size=7.5, color_hex=MUTED)]], z=1000))
+        page.add(L.textbox("%s_source" % pid, 920, 3, 344, 52, [
+            [L.run(tx.pick(tx.t["report"]["source"]), size=8, color_hex=MUTED)]], z=1000))
         pg = tx.t["pages"][pid]
         page.add(L.textbox("%s_pagetitle" % pid, 28, 82, 316, 64, [
             [L.run(tx.pick(pg["title"]), size=14, color_hex=INK, bold=True)]], z=1000))
         page.add(L.textbox("%s_footer" % pid, 28, 652, 316, 44, [
-            [L.run(tx.label("footer"), size=7.5, color_hex=MUTED)]], z=1000))
+            [L.run(tx.label("footer"), size=8, color_hex=MUTED)]], z=1000))
 
     def chart_title(self, page, pid, x=372, w=892):
         tx = self.tx
@@ -214,7 +223,7 @@ class Builder:
         tx = self.tx
         steps = tx.t["pages"][pid]["steps"]
         n = len(steps)
-        gap, x0, wtot = 6, 28, 316
+        gap, x0, wtot = 4, 24, 324
         bw = (wtot - gap * (n - 1)) / n
         per = {}
         for i, s in enumerate(steps):
@@ -229,7 +238,7 @@ class Builder:
             body = page.add(L.textbox("%s_text" % sid, 28, 206, 316, 356, [
                 [L.run(tx.pick(s["head"]), size=13, color_hex=ACCENT, bold=True)],
                 [L.run(" ", size=6, color_hex=INK2)],
-                [L.run(tx.pick(s["body"]), size=10.5, color_hex=INK2)]], z=1000))
+                [L.run(tx.pick(s["body"]), size=BODY_PT, color_hex=INK2)]], z=1000))
             per[sid] = [ind.name, body.name]
         return per
 
@@ -255,7 +264,7 @@ class Builder:
                      titleFontSize=9, labelColor=C(MUTED), fontSize=8,
                      gridlineShow=show_grid, gridlineColor=C(GRID))
         if log:
-            props["axisScale"] = "log"
+            props["logAxisScale"] = True       # reportThemeSchema: categoryAxis/valueAxis.logAxisScale
         if rng:
             props["start"], props["end"] = float(rng[0]), float(rng[1])
         return [P(**props)]
@@ -353,9 +362,9 @@ class Builder:
 
     def light_labels(self, page, pid, x_left, x_right_end):
         tx = self.tx
-        page.add(L.textbox("%s_lesslight" % pid, x_left, 586, 160, 20, [
+        page.add(L.textbox("%s_lesslight" % pid, x_left, 584, 180, 30, [
             [L.run(tx.label("hint_less_light"), size=8, color_hex=MUTED)]], z=1000))
-        page.add(L.textbox("%s_morelight" % pid, x_right_end - 130, 586, 130, 20, [
+        page.add(L.textbox("%s_morelight" % pid, x_right_end - 150, 584, 150, 30, [
             [L.run(tx.label("hint_more_light"), size=8, color_hex=MUTED)]], z=1000))
 
     # ---- step mechanics ------------------------------------------------- #
@@ -414,8 +423,6 @@ class Builder:
         self.chrome(page, pid)
         self.chart_title(page, pid)
         per = self.steps(page, pid)
-        page.add(L.textbox("p2_method", 28, 572, 316, 76, [
-            [L.run(tx.pick(tx.t["report"]["method_note"]), size=8, color_hex=MUTED)]], z=1000))
         rect = (372, 108, 612, 476)
         common = dict(x="Insolation", y="Radius", x_label="axis_insolation",
                       y_label="axis_radius", x_rng=INSOLATION_RANGE, y_rng=RADIUS_RANGE)
@@ -432,16 +439,26 @@ class Builder:
                                    filters=base("p2s3") + [self.f_in(
                                        "p2s3", "Exclusion reason", ["Too hot", "No solid ground"],
                                        exclude=True)]))
+        # final state: everything not certainly excluded (in the chart: 172 = 171 + 1)
         s4 = page.add(self.scatter("p2_scatter_s4", rect, **common, legend="Verdict",
-                                   color_keys={"Unlikely", "Candidate"},
+                                   color_keys={"Not assessable", "Unlikely", "Candidate"},
                                    filters=base("p2s4") + [self.f_in(
-                                       "p2s4", "Exclusion reason", ["Not excluded"])]))
+                                       "p2s4", "Exclusion reason",
+                                       ["Not excluded", "Not assessable"])]))
         self.light_labels(page, pid, 372, 984)
         reason = self.lc("Exclusion reason")
-        page.add(self.bar("p2_bar_reasons", (996, 108, 268, 476), category=reason,
+        page.add(self.bar("p2_bar_reasons", (996, 108, 268, 236), category=reason,
                           value=self.k("Planets"), value_label=tx.label("kpi_planets"),
                           colors_from="Exclusion reason", filters=[self.exo("p2bar")],
+                          title=tx.label("reasons_title"),
                           sort={"sort": [{"field": reason.expr(), "direction": "Ascending"}],
+                                "isDefaultSort": False}))
+        step = self.m.col("Sieve steps", "Schritt" if self.lang == "de" else "Step")
+        remaining = L.Agg(self.m.col("Sieve steps", "Remaining"), 0)
+        page.add(self.bar("p2_bar_steps", (996, 352, 268, 232), category=step, value=remaining,
+                          value_label=tx.label("col_remaining"), single="#b9b7ae",
+                          title=tx.label("sieve_steps_title"),
+                          sort={"sort": [{"field": step.expr(), "direction": "Ascending"}],
                                 "isDefaultSort": False}))
         for sid, v in zip(["p2s1", "p2s2", "p2s3", "p2s4"], [s1, s2, s3, s4]):
             per[sid].append(v.name)
@@ -459,34 +476,40 @@ class Builder:
         self.chrome(page, pid)
         self.chart_title(page, pid)
         per = self.steps(page, pid)
-        rect = (372, 108, 892, 496)
+        rect = (372, 108, 892, 596)
         lines = [
             P({"id": "1"}, show=True, displayName=tx.label("line_4g"), value=4.0,
               lineColor=C("#e66767"), transparency=0, style="dashed", position="front",
               dataLabelShow=True, dataLabelColor=C("#e66767"), dataLabelText="Name",
               dataLabelHorizontalPosition="left", dataLabelVerticalPosition="above"),
             P({"id": "2"}, show=True, displayName=tx.label("line_1g"), value=1.0, lineColor=C(MUTED),
-              transparency=60, style="dotted", position="behind", dataLabelShow=False),
+              transparency=60, style="dotted", position="back", dataLabelShow=False),
         ]
         common = dict(x="Mass", y="Gravity", x_label="axis_mass", y_label="axis_gravity",
                       x_rng=MASS_RANGE, y_rng=GRAVITY_RANGE, ref_lines=lines)
 
         def base(o):
-            return [L.filter_in(o, self.c("Gravity measured"), [True])]
+            return [L.filter_in(o, self.c("Gravity plausible"), [True])]
 
         s1 = page.add(self.scatter("p3_scatter_s1", rect, **common, legend="Composition",
                                    filters=base("p3s1") + [self.exo("p3s1")]))
         s2 = page.add(self.scatter("p3_scatter_s2", rect, **common, legend="Composition",
                                    filters=base("p3s2") + [self.exo("p3s2"), self.f_in(
                                        "p3s2", "Composition", ["Certainly above 4 g"])]))
-        s3 = page.add(self.scatter("p3_scatter_s3", rect, **common, legend="Group", labels=False,
-                                   palette={"Exoplanet": COLORS["Composition"]["Probably rocky"]},
-                                   filters=base("p3s3") + [self.f_in(
+        # s3: rocky exoplanets in amber, the four rocky Solar System planets as a
+        # labelled white overlay on the same fixed axes (no legend on either)
+        s3 = page.add(self.scatter("p3_scatter_s3", rect, **common,
+                                   single=COLORS["Composition"]["Probably rocky"],
+                                   filters=base("p3s3") + [self.exo("p3s3"), self.f_in(
                                        "p3s3", "Composition", ["Probably rocky"])]))
-        for sid, v in zip(["p3s1", "p3s2", "p3s3"], [s1, s2, s3]):
-            per[sid].append(v.name)
-        self.kpis(page, pid, [("Measured gravity", "kpi_measured_gravity")],
-                  x0=372, wtot=280)
+        s3b = page.add(self.scatter("p3_scatter_s3_solar", rect, **common, single=INK,
+                                    labels=True, bubble=10, overlay_of=s3.name,
+                                    filters=base("p3s3b") + [
+                                        L.filter_in("p3s3b", self.c("Group"), ["Solar system"]),
+                                        self.f_in("p3s3b", "Composition", ["Probably rocky"])]))
+        per["p3s1"].append(s1.name)
+        per["p3s2"].append(s2.name)
+        per["p3s3"] += [s3.name, s3b.name]
         self.finish_page(page, pid, per)
 
     def p4(self):
@@ -508,8 +531,17 @@ class Builder:
         narrow = page.add(self.scatter("p4_scatter_narrow", (372, 108, 520, 596), **common,
                                        filters=base("p4n")))
         planet = self.planet()
+        # s2: the three famous cases as a labelled overlay on a shorter scatter,
+        # table below; legends off on both so the plot areas line up
+        mid_rect = (372, 108, 892, 432)
+        mid = page.add(self.scatter("p4_scatter_s2", mid_rect, **common, legend_show=False,
+                                    filters=base("p4m")))
+        fam_common = dict(common, legend=None, bubble=10)
+        fam = page.add(self.scatter("p4_scatter_s2_famous", mid_rect, **fam_common, single=INK,
+                                    labels=True, overlay_of=mid.name,
+                                    filters=base("p4f") + [L.filter_in("p4f", planet, FAMOUS)]))
         famous = page.add(self.table(
-            "p4_table_famous", (904, 108, 360, 150),
+            "p4_table_famous", (372, 552, 892, 152),
             [(planet, tx.label("col_planet")),
              (self.c("Radius"), tx.label("col_radius")),
              (self.c("Chance"), tx.label("col_chance")),
@@ -533,7 +565,7 @@ class Builder:
         b4 = page.add(top("p4_bar_score_wo", "Score without atmosphere", "Rank without atmosphere",
                           tx.label("without_atmosphere")))
         per["p4s1"].append(wide.name)
-        per["p4s2"] += [narrow.name, famous.name]
+        per["p4s2"] += [mid.name, fam.name, famous.name]
         per["p4s3"] += [narrow.name, b3.name]
         per["p4s4"] += [narrow.name, b4.name]
         self.finish_page(page, pid, per)
@@ -543,54 +575,66 @@ class Builder:
         tx = self.tx
         page = L.Page(PAGE_NAMES[pid], tx.pick(tx.t["pages"][pid]["nav"]),
                       filters=[L.filter_in("p5page", self.c("Group"), ["Exoplanet"]),
-                               L.filter_in("p5page", self.c("Tier order"), [Long(1), Long(2), Long(3)])])
+                               L.filter_in("p5page", self.c("Shortlist group order"),
+                                           [Long(n) for n in (1, 2, 3, 4)])])
         self.chrome(page, pid)
         self.chart_title(page, pid)
         per = self.steps(page, pid)
-        slicers = [("Shortlist tier", "slicer_tier", True), ("Distance class", "slicer_distance", True),
-                   ("Star class", "slicer_star", True), ("Gravity measured", "slicer_measured", False)]
+        slicers = [("Shortlist group", "slicer_group"), ("Distance class", "slicer_distance"),
+                   ("Star class", "slicer_star"), ("Data basis", "slicer_data_basis")]
         sw = (892 - 3 * 12) / 4
-        for i, (col, key, is_label) in enumerate(slicers):
-            f = self.lc(col) if is_label else self.c(col)
-            general = {"orientation": 1.0}
+        for i, (col, key) in enumerate(slicers):
+            f = self.lc(col)
             objects = {
                 "data": [P(mode="Basic")],
                 "header": [P(show=True, text=tx.label(key), fontColor=C(MUTED), textSize=9)],
                 "items": [P(fontColor=C(INK2), background=C(PANEL2), textSize=9)],
                 "selection": [P(singleSelect=False, selectAllCheckboxEnabled=False)],
             }
-            gp = P(**general)
-            if col == "Shortlist tier":
+            gp = P(orientation=1.0)
+            if col == "Shortlist group":      # page opens with exactly the 13 shortlisted
                 gp["properties"]["filter"] = L.slicer_selection(
-                    f, [self.val("Shortlist tier", "A · Core")])
+                    f, [self.val("Shortlist group", "Shortlist")])
             objects["general"] = [gp]
             page.add(L.Visual("p5_slicer_%d" % (i + 1), "slicer", round(372 + i * (sw + 12), 2),
-                              108, round(sw, 2), 64, z=1500,
+                              108, round(sw, 2), 56, z=1500,
                               query=L.query_state({"Values": [L.projection(f, tx.label(key),
                                                                            active=True)]}),
                               objects=objects, vco=L.container(background=PANEL, radius=6),
                               role="slicer"))
         planet, score = self.planet(), self.c("Score")
-        page.add(self.table("p5_cards", (372, 184, 892, 176), [
-            (planet, tx.label("col_planet")), (self.c("Distance ly"), tx.label("col_distance")),
-            (score, tx.label("col_score")), (self.c("Chance"), tx.label("col_chance")),
-            (self.c("Gravity"), tx.label("col_gravity"))], sort=L.sort_by(score), size=11))
-        page.add(self.table("p5_table", (372, 368, 892, 240), [
+        # (a) distance x expected score, one dot per planet, labelled
+        page.add(self.scatter("p5_scatter", (372, 172, 520, 300), x="Distance ly", y="Score",
+                              x_label="axis_distance", y_label="axis_score",
+                              x_rng=DISTANCE_RANGE, y_rng=(0, 100), y_log=False,
+                              legend="Shortlist group", labels=True, bubble=0))
+        # (b) one card per planet (native multi-row card)
+        cards = L.Visual(
+            "p5_cards", "multiRowCard", 904, 172, 360, 532, z=1300,
+            query=L.query_state({"Values": [
+                L.projection(planet, tx.label("col_planet")),
+                L.projection(self.c("Distance ly"), tx.label("col_distance")),
+                L.projection(score, tx.label("col_score")),
+                L.projection(self.c("Chance"), tx.label("col_chance")),
+                L.projection(self.c("Gravity"), tx.label("col_gravity"))]}),
+            sort=L.sort_by(score),
+            objects={"card": [P(cardBackground=C(PANEL2), barShow=True, barColor=C(ACCENT),
+                                barWeight=3, cardPadding=8, outlineColor=C(LINE))],
+                     "cardTitle": [P(color=C(INK), fontSize=12, bold=True)],
+                     "dataLabels": [P(color=C(INK), fontSize=11)],
+                     "categoryLabels": [P(show=True, color=C(MUTED), fontSize=8)]},
+            vco=L.container(), role="chart")
+        page.add(cards)
+        # (c) slim detail table
+        page.add(self.table("p5_table", (372, 480, 520, 128), [
             (planet, tx.label("col_planet")), (self.c("Star"), tx.label("col_star")),
             (self.c("Distance ly"), tx.label("col_distance")),
-            (score, tx.label("col_score")), (self.c("Score min"), tx.label("col_score_min")),
-            (self.c("Score max"), tx.label("col_score_max")),
-            (self.c("Chance"), tx.label("col_chance")),
-            (self.c("Chance strict"), tx.label("col_chance_strict")),
-            (self.c("Chance generous"), tx.label("col_chance_generous")),
-            (self.c("Gravity"), tx.label("col_gravity")),
-            (self.c("Gravity low"), tx.label("col_gravity_low")),
-            (self.c("Gravity high"), tx.label("col_gravity_high")),
-            (self.lc("Star class"), tx.label("col_star_class")),
-            (self.lc("Shortlist tier"), tx.label("col_tier")),
-            (self.lc("Notes"), tx.label("col_notes"))], sort=L.sort_by(score), size=8))
+            (self.c("Score range"), tx.label("col_score_range")),
+            (self.lc("Gravity range"), tx.label("col_gravity_range")),
+            (self.lc("Notes"), tx.label("col_notes"))],
+            sort=L.sort_by(self.c("Distance ly"), "Ascending"), size=8))
         self.kpis(page, pid, [("Planets", "kpi_planets"), ("Nearest distance ly", "kpi_nearest"),
-                              ("Average score", "kpi_avg_score")])
+                              ("Average score", "kpi_avg_score")], wtot=520)
         self.finish_page(page, pid, per)
 
     def build(self):
@@ -657,13 +701,17 @@ def main(argv=None) -> int:
     ap.add_argument("--lang", choices=["en", "de"], required=True)
     ap.add_argument("--out", required=True, help="folder that holds <name>.SemanticModel")
     ap.add_argument("--name", required=True)
-    ap.add_argument("--base-theme", help="optional path to a Desktop-saved "
-                    "Fluent2-CY26SU05.json to place under StaticResources/SharedResources")
+    ap.add_argument("--base-theme", required=True,
+                    help="path to a Desktop-saved Fluent2-CY26SU05.json; it is copied to "
+                         "StaticResources/SharedResources/BaseThemes (report.json references it)")
     a = ap.parse_args(argv)
+    base = Path(a.base_theme)
+    if not base.is_file() or base.name != "%s.json" % L.BASE_THEME:
+        sys.exit("ERROR: --base-theme must be an existing %s.json (got %s)" % (L.BASE_THEME, base))
     b = Builder(a.lang).build()
     theme_file = "%sTheme.json" % a.name
     rep = L.write_report(Path(a.out), a.name, b.pages, b.bookmarks, b.groups, theme(a.name),
-                         theme_file, Path(a.base_theme) if a.base_theme else None)
+                         theme_file, base)
     n_vis = sum(len(p.visuals) for p in b.pages)
     print("%s: %d pages, %d visuals, %d bookmarks in %d groups"
           % (rep, len(b.pages), n_vis, len(b.bookmarks), len(b.groups)))

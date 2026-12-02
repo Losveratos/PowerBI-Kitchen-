@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "p4s3_btn",
   "position": {
-    "x": 189.0,
+    "x": 188.0,
     "y": 154,
     "z": 1200,
     "height": 36,
-    "width": 74.5,
+    "width": 78.0,
     "tabOrder": 1900
   },
   "visual": {
@@ -56,7 +56,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'With atmosphere'"
+                  "Value": "'Top 12'"
                 }
               }
             },
