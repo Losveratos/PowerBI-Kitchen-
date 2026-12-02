@@ -4,12 +4,19 @@
     python3 -I zweite-erde/scripts/build_analyse.py
 
 Liest   data/analyse/planeten_analyse.csv
-Schreibt data/analyse_data.json und ../zweite-erde-analyse.html
+Schreibt data/analyse_data.json, ../assets/zweite-erde/sieb-daten.js und ../zweite-erde-analyse.html
+
+Der Code des Siebs liegt in ../assets/zweite-erde/sieb.js und sieb.css und wird von dieser Seite und vom Kapitel
+„Selbst sieben“ der Story (build_story.py) gleich benutzt. sieb-daten.js enthält, was nur das Sieb braucht: die
+Merkmale mit Kategorien und Farben, je Planet eine Ziffer je Merkmal und den geführten Weg. Namen und Messwerte
+(Entfernung, Radius, Schwerkraft, Licht) und die Zusatzwerte der Liste bringt die jeweilige Seite selbst mit, damit
+die Story nichts doppelt lädt. Diese Seite trägt sie eingebettet (`BASIS`), die Story nimmt sie aus ihren eigenen Daten.
 
 Jeder Planet ist ein Punkt. Die Seite kann die Punkte nach einem Merkmal in Fächer sortieren, nach einem zweiten
 einfärben und per Klick eingrenzen, bis eine Liste übrig bleibt. Alle Einteilungen (welcher Planet in welches Fach
 gehört) entstehen hier, nicht im Browser; die Seite zeichnet nur.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -21,7 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 VORLAGE = ROOT / "analyse_template.html"
 AUSGABE = ROOT.parent / "zweite-erde-analyse.html"
-MARKE = "/*__DATA__*/null"
+ASSETS = ROOT.parent / "assets" / "zweite-erde"
+SIEB_DATEN = ASSETS / "sieb-daten.js"
+MARKE = "/*__BASIS__*/null"
+MARKE_V = "__SIEB_V__"
 
 SIEB = ["zu_heiss", "kein_fester_boden", "zu_kalt", "stern", "schwerkraft", "luftlos"]
 HINWEISE = ["umstritten", "einstrahlung_widerspruch", "exzentrizitaet_unbekannt", "nur_mindestmasse",
@@ -40,8 +50,45 @@ def stufen(x, grenzen):
     return np.where(np.isfinite(v), c, len(grenzen) + 1).astype(int)
 
 
+def zahl(v, n=3):
+    return None if not np.isfinite(v) else float(f"{v:.{n}g}")
+
+
+def hinweis_bits(s):
+    t = s.split(";") if isinstance(s, str) else []
+    return sum(1 << j for j, h in enumerate(HINWEISE) if h in t)
+
+
+def liste_zeile(r):
+    """Zusatzwerte eines Planeten im Rennen, in der Reihenfolge, die sieb.js liest (L[0] bis L[15])."""
+    return [round(100 * r["chance"]), round(100 * r["chance_streng"]), round(100 * r["chance_grosszuegig"]),
+            zahl(r["erwartungswert"]), zahl(r["erwartungswert_min"]), zahl(r["erwartungswert_max"]),
+            int(r["rang"]), int(r["rang_bester"]), int(r["rang_schlechtester"]),
+            zahl(r["schwerkraft_g_p05"], 2), zahl(r["schwerkraft_g_p95"], 2), 1 if r["schwerkraft_gemessen"] else 0,
+            hinweis_bits(r["datenhinweise"]), zahl(r["entfernung_lj_min"], 4), zahl(r["entfernung_lj_max"], 4),
+            zahl(r["erwartungswert_ohne_atmosphaere"])]
+
+
+def basis_zeile(r):
+    """Name und Messwerte je Planet, wie sieb.js sie liest: Name, Lichtjahre, Radius, Schwerkraft, Licht."""
+    return [r["planet"], zahl(r["entfernung_lj"]), zahl(r["radius_re_median"]), zahl(r["schwerkraft_g_median"]),
+            zahl(r["einstrahlung_mittel_median"])]
+
+
+def lade_analyse():
+    return pd.read_csv(DATA / "analyse" / "planeten_analyse.csv", low_memory=False)
+
+
+def sieb_version():
+    """Kurzer Fingerabdruck von Code und Daten des Siebs; hängt als ?v= an den Verweisen und erneuert den Browser-Cache."""
+    h = hashlib.sha256()
+    for n in ("sieb.js", "sieb.css", "sieb-daten.js"):
+        h.update((ASSETS / n).read_bytes())
+    return h.hexdigest()[:10]
+
+
 def main():
-    a = pd.read_csv(DATA / "analyse" / "planeten_analyse.csv", low_memory=False)
+    a = lade_analyse()
     N = len(a)
     im_rennen = a["klasse"].isin(["kandidat", "eher_nicht"]).to_numpy()
     dims = {}
@@ -135,29 +182,16 @@ def main():
         dims[k]["anzahl"] = np.bincount(c, minlength=len(dims[k]["kat"])).tolist()
         dims[k]["_c"] = c
 
-    # ---------- Planeten kompakt: Name, Codes je Merkmal, dann Werte für Tooltip
-    def z(v, n=3):
-        return None if not np.isfinite(v) else float(f"{v:.{n}g}")
-    planeten = []
-    for i, r in enumerate(a.itertuples(index=False)):
-        planeten.append([r.planet] + [int(dims[k]["_c"][i]) for k in schluessel]
-                        + [z(r.entfernung_lj), z(r.radius_re_median), z(r.schwerkraft_g_median), z(r.einstrahlung_mittel_median)])
+    # ---------- je Planet eine Ziffer je Merkmal, Planeten aneinandergereiht
+    for k in schluessel:
+        if len(dims[k]["kat"]) > 10:
+            sys.exit(f"Merkmal {k}: mehr als zehn Kategorien passen nicht in eine Ziffer")
+    codes = "".join("".join(str(int(dims[k]["_c"][i])) for k in schluessel) for i in range(N))
+    code_spalten = {k: np.asarray(dims[k]["_c"]) for k in schluessel}
     for k in schluessel:
         dims[k].pop("_c")
-
-    # ---------- Zusatzwerte für die Liste: nur Planeten im Rennen
-    def bits(s):
-        t = s.split(";") if isinstance(s, str) else []
-        return sum(1 << j for j, h in enumerate(HINWEISE) if h in t)
-    liste = {}
-    for i in np.flatnonzero(im_rennen):
-        r = a.iloc[i]
-        liste[str(i)] = [round(100 * r["chance"]), round(100 * r["chance_streng"]), round(100 * r["chance_grosszuegig"]),
-                         z(r["erwartungswert"]), z(r["erwartungswert_min"]), z(r["erwartungswert_max"]),
-                         int(r["rang"]), int(r["rang_bester"]), int(r["rang_schlechtester"]),
-                         z(r["schwerkraft_g_p05"], 2), z(r["schwerkraft_g_p95"], 2), 1 if r["schwerkraft_gemessen"] else 0,
-                         bits(r["datenhinweise"]), z(r["entfernung_lj_min"], 4), z(r["entfernung_lj_max"], 4),
-                         z(r["erwartungswert_ohne_atmosphaere"])]
+    basis = [basis_zeile(r) for _, r in a.iterrows()]
+    liste = {str(i): liste_zeile(a.iloc[i]) for i in np.flatnonzero(im_rennen)}
 
     # ---------- Der geführte Weg: jede Stufe setzt Fächer, Farbe und Filter
     def code(key, *namen):
@@ -186,26 +220,33 @@ def main():
          "text": "Dazu ein Erwartungswert von mindestens 50, auch in der ungünstigsten der sechs Rechnungen. Das ist der Vorschlag für die Shortlist."},
     ]
     # Zahl der Planeten je Stufe gleich mitrechnen (zur Kontrolle und für die Beschriftung)
-    codes = {k: np.array([p[1 + j] for p in planeten]) for j, k in enumerate(schluessel)}
     for s in weg:
         m = np.ones(N, bool)
         for key, keep in s["filter"]:
-            m &= np.isin(codes[key], keep)
+            m &= np.isin(code_spalten[key], keep)
         s["n"] = int(m.sum())
     if weg[-1]["n"] == 0 or weg[-1]["n"] > 60:
         sys.exit(f"Letzte Stufe des Wegs ergibt {weg[-1]['n']} Planeten; erwartet wird eine kurze Liste")
 
-    daten = {"n": N, "merkmale": schluessel, "dims": dims, "p": planeten, "liste": liste, "hinweise": HINWEISE, "weg": weg,
-             "felder": {"lj": 1 + len(schluessel), "r": 2 + len(schluessel), "g": 3 + len(schluessel), "s": 4 + len(schluessel)}}
-    (DATA / "analyse_data.json").write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    sieb = {"n": N, "merkmale": schluessel, "dims": dims, "codes": codes, "hinweise": HINWEISE, "weg": weg}
+    seite_daten = {"p": basis, "liste": liste}
+    (DATA / "analyse_data.json").write_text(json.dumps({**sieb, **seite_daten}, ensure_ascii=False, separators=(",", ":")),
+                                           encoding="utf-8")
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    SIEB_DATEN.write_text("/* Planeten-Sieb · Daten, erzeugt von zweite-erde/scripts/build_analyse.py aus "
+                          "data/analyse/planeten_analyse.csv. Nicht von Hand ändern. */\n"
+                          "window.SIEB_DATEN = " + json.dumps(sieb, ensure_ascii=False, separators=(",", ":")) + ";\n",
+                          encoding="utf-8")
 
     tpl = VORLAGE.read_text(encoding="utf-8")
     if tpl.count(MARKE) != 1:
         sys.exit(f"Marke {MARKE!r} nicht genau einmal in der Vorlage")
-    blob = json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    seite = tpl.replace(MARKE, blob).replace("{{n_gesamt}}", f"{N:,}".replace(",", ".")).replace("{{n_liste}}", str(weg[-1]["n"]))
+    blob = json.dumps(seite_daten, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    seite = (tpl.replace(MARKE, blob).replace(MARKE_V, sieb_version())
+             .replace("{{n_gesamt}}", f"{N:,}".replace(",", ".")).replace("{{n_liste}}", str(weg[-1]["n"])))
     AUSGABE.write_text(seite, encoding="utf-8")
     print(f"✓ {AUSGABE.name} · {AUSGABE.stat().st_size / 1024:.0f} KB · {N} Planeten · {len(dims)} Merkmale")
+    print(f"✓ {SIEB_DATEN.relative_to(ROOT.parent)} · {SIEB_DATEN.stat().st_size / 1024:.0f} KB")
     print("Weg:", " → ".join(f"{s['n']}" for s in weg))
     for k in schluessel:
         print(f"  {dims[k]['name']}: " + ", ".join(f"{n} {c}" for c, n in zip(dims[k]["kat"], dims[k]["anzahl"]) if n))

@@ -7,6 +7,7 @@
 <link rel="canonical" href="https://datenwgknowledgekitchen.com/zweite-erde-story.html">
 <meta name="description" content="{{n_gesamt}} bestätigte Exoplaneten aus dem NASA Exoplanet Archive, geprüft an sechs Ausschlusskriterien: eine Scrollytelling-Datenstory darüber, wo Menschen sicher nicht leben können, welche {{n_kandidat}} Planeten übrig bleiben und wie sicher das Urteil ist.">
 <link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="assets/zweite-erde/sieb.css?v=__SIEB_V__">
 <style>
 /* Designsystem: Geschwister der rhein-story.html und koelner-raser-story.html (gleiche Flächen, Typo, Scrolly-Mechanik).
    Farben nach Aufgabe: Rot = zu heiß, Blau = zu kalt, Türkis = kein fester Boden, Amber = im Rennen. */
@@ -77,7 +78,7 @@ body{background:var(--bg);color:var(--ink-2);font-family:var(--sans);font-size:1
 .step-card{width:min(440px,92vw);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ring);border-top:2px solid var(--amber);border-radius:0;padding:22px 24px;opacity:.5;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 @media (min-width:1020px){
   .scrolly{display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);column-gap:6px}
-  .graphic{grid-area:1/2;height:100vh;align-items:center;padding:0 20px 0 0}
+  .graphic{grid-area:1/2;height:100vh;align-items:center;padding:0 40px 0 0}
   .fig{width:100%;max-width:1400px}
   .steps{grid-area:1/1;padding:0 0 6vh clamp(12px,2.5vw,36px)}
   .step{min-height:80vh;align-items:center;justify-content:flex-start;padding-bottom:0}
@@ -99,6 +100,7 @@ svg text{font-family:var(--mono);fill:var(--muted-chart);font-size:13px}
 .lab-strong{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}
 .dots{fill:none;stroke-linecap:round;transition:stroke .7s ease,opacity .7s ease,stroke-width .7s ease}
 .ly{transition:opacity .7s ease}
+.ringleg circle{fill:none;stroke:var(--ink-2);stroke-width:1.5}
 .refline{stroke-dasharray:5 5;stroke-width:1.2;fill:none}
 
 /* Akt 1 · Der Katalog */
@@ -129,6 +131,8 @@ svg text{font-family:var(--mono);fill:var(--muted-chart);font-size:13px}
 #g2[data-step="3"] .rest8,#g2[data-step="3"] .rest9,#g2[data-step="3"] .z3,#g2[data-step="3"] .zl3{opacity:1}
 #g2 .rest8 circle{fill:var(--amber);fill-opacity:.75}
 #g2 .rest9 circle{fill:var(--amber-soft);stroke:#fff3c4;stroke-width:1}
+#g2 .rest8 circle.ring{fill:var(--surface);fill-opacity:1;stroke:var(--amber);stroke-width:1.5}
+#g2 .rest9 circle.ring{fill:var(--surface);stroke:var(--amber-soft);stroke-width:1.8}
 /* Akt 3 · Schwerkraft */
 #g3 .fels{stroke:var(--amber-soft);opacity:.85}
 #g3 .gasp{stroke:var(--gas);opacity:.6}
@@ -146,6 +150,11 @@ svg text{font-family:var(--mono);fill:var(--muted-chart);font-size:13px}
 #g4 .pt{transition:opacity .6s ease,fill .6s ease,r .6s ease}
 #g4 .pt{fill:var(--ink-2);fill-opacity:.55}
 #g4 .lab4a,#g4 .lab4b,#g4 .half{opacity:0}
+#g4 .pt.ring{fill-opacity:0!important;stroke:var(--ink-2);stroke-opacity:.6;stroke-width:1.4;transition:opacity .6s ease,stroke .6s ease,stroke-opacity .6s ease}
+#g4[data-step="1"] .pt.ring{stroke-opacity:.22}
+#g4[data-step="1"] .pt.ring.fam{stroke:var(--amber);stroke-opacity:1}
+#g4[data-step="2"] .pt.ring.k1{stroke-opacity:.2}
+#g4[data-step="2"] .pt.ring.k2{stroke:var(--amber-soft);stroke-opacity:1;stroke-width:1.8}
 #g4[data-step="1"] .pt{fill-opacity:.2}
 #g4[data-step="1"] .pt.fam{fill:var(--amber);fill-opacity:1}
 #g4[data-step="1"] .lab4a{opacity:1}
@@ -198,51 +207,113 @@ table.probe .num{text-align:right}
 table.probe .balken{display:inline-block;height:9px;background:var(--amber-soft);vertical-align:middle;margin-right:8px}
 .probe-wrap{overflow-x:auto}
 
-/* ---------- Shortlist ---------- */
+/* ---------- Shortlist als Karten (Aufbau wie in der Fabric App, Farben der Story) ---------- */
 .kurz{max-width:1100px;margin:0 auto;padding:0 24px 50px}
-.kurz-filter{background:var(--surface);border:1px solid var(--ring);padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 28px}
+.kurz-filter{background:var(--surface);border:1px solid var(--ring);padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px 28px}
+.kurz-breit{grid-column:1/-1}
+.kurz-f{min-width:0}
 .kurz-f>label:not(.kurz-check),.kurz-f>.lab{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-chart);margin-bottom:8px}
 .kurz-f output{color:var(--amber-soft);font-weight:600;letter-spacing:0;text-transform:none;font-size:12.5px;margin-left:6px}
 .kurz-f input[type=range]{width:100%;accent-color:var(--amber-soft);height:22px}
-.kurz-f .seg{flex-wrap:nowrap}
-.kurz-f .seg button{padding:8px 10px;flex:1 1 auto;white-space:nowrap}
-.kurz-f select{width:100%;background:var(--bg);border:1px solid var(--ring);color:var(--ink);font-family:var(--mono);font-size:12.5px;padding:9px 10px;border-radius:0}
-.kurz-f select:focus,.kurz-f input:focus-visible,.kurz .seg button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+.kurz-f input:focus-visible,.kurz button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
 .kurz-check{display:flex;gap:9px;align-items:center;font-size:13.5px;color:var(--ink-2);cursor:pointer;margin-top:2px}
 .kurz-check+.kurz-check{margin-top:8px}
 .kurz-check input{width:17px;height:17px;accent-color:var(--amber-soft);flex:none}
-.kurz-kopf{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:16px 0 14px;font-family:var(--mono);font-size:12.5px;color:var(--muted-chart)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--bg);border:1px solid var(--ring);color:var(--ink-2);font-family:var(--mono);font-size:12px;line-height:1.3;padding:7px 11px;cursor:pointer;text-align:left}
+.chip span{color:var(--muted);margin-left:5px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:rgba(255,255,255,.34);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--amber-soft);border-color:var(--amber-soft);color:#16140f;font-weight:600}
+.chip[aria-pressed="true"] span{color:#4a3a14}
+.chip.leer{opacity:.45}
+.umfang .chip{font-size:13px;padding:9px 13px}
+.umfang .chip b{display:block;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.kurz-kopf{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin:16px 0 14px;font-family:var(--mono);font-size:12.5px;color:var(--muted-chart)}
 .kurz-kopf b{color:var(--ink);font-weight:600}
+.kurz-aktiv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 300px}
+.kurz-aktiv .teil{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--amber);color:var(--amber-soft);padding:4px 4px 4px 9px;font-size:11.5px}
+.kurz-aktiv .teil button{background:none;border:0;color:var(--amber-soft);font:inherit;font-size:14px;line-height:1;cursor:pointer;padding:0 5px}
+.kurz-aktiv .teil button:hover{color:var(--ink)}
+.kurz-aktiv .los{background:none;border:0;color:var(--muted-chart);font:inherit;font-size:11.5px;text-decoration:underline;cursor:pointer;padding:4px}
 .kurz-kopf .knopf{background:transparent;border:1px solid var(--ring);color:var(--ink-2);font-family:var(--mono);font-size:12px;padding:8px 13px;cursor:pointer;margin-left:8px}
 .kurz-kopf .knopf:hover{color:var(--ink);border-color:rgba(255,255,255,.32)}
+.kurz-stufen{font-size:13px;color:var(--muted);margin:0 0 4px;line-height:1.55}
 .kurz-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-.kc{background:var(--surface);border:1px solid var(--ring);border-top:2px solid var(--amber);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.kc{background:var(--surface);border:1px solid var(--ring);border-top:2px solid var(--amber);padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .kc.k2{border-top-color:var(--amber-soft)}
-.kc-kopf{display:flex;gap:12px;align-items:flex-start}
-.kc-rang{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:4px;min-width:22px}
-.kc-name{flex:1;min-width:0}
-.kc-name h4{font-family:var(--sans);font-weight:700;font-size:18px;letter-spacing:-.015em;color:var(--ink);line-height:1.2}
+.kc-kopf{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.kc-name{min-width:0}
+.kc-name h4{font-family:var(--sans);font-weight:700;font-size:19px;letter-spacing:-.015em;color:var(--ink);line-height:1.2}
 .kc-name small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted-chart);margin-top:4px;line-height:1.45}
-.kc-wert{text-align:right;font-family:var(--mono);line-height:1}
-.kc-wert b{display:block;font-size:30px;font-weight:600;color:var(--amber-soft);font-variant-numeric:tabular-nums}
-.kc.k1 .kc-wert b{color:var(--ink-2)}
-.kc-wert span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.kc-zeile{display:grid;grid-template-columns:78px 1fr 92px;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted-chart)}
+.kc-stufe{font-family:var(--mono);font-size:12px;font-weight:600;padding:4px 8px;border:1px solid var(--ring);color:var(--muted-chart);white-space:nowrap;flex:none}
+.kc-stufe.A{background:#fff3c4;border-color:#fff3c4;color:#16140f}
+.kc-stufe.B{border-color:var(--amber-soft);color:var(--amber-soft)}
+.kc-stufe.C{border-color:var(--blue-soft);color:var(--blue-soft)}
+.kc-lab{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-chart);margin-bottom:2px}
+.kc-ent{background:#222320;padding:10px 12px}
+.kc-ent .gross{font-family:var(--mono);font-size:30px;font-weight:600;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.kc-ent .gross span{font-size:13px;font-weight:400;color:var(--muted-chart);margin-left:6px}
+.kc-sp{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.5}
+.kc-w .wert{font-family:var(--mono);font-size:21px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}
+.kc-w .wert span{font-size:12px;font-weight:400;color:var(--muted-chart);margin-left:5px}
+.kc-skala{display:block;position:relative;height:8px;background:var(--grid);margin:6px 0 5px}
+.kc-band{position:absolute;top:0;bottom:0;background:rgba(240,181,74,.4)}
+.kc-strich{position:absolute;top:-3px;width:3px;height:14px;margin-left:-1.5px;background:var(--amber-soft)}
+.kc-art{font-family:var(--mono);font-size:10.5px;letter-spacing:0;text-transform:none;padding:1px 7px;border:1px solid var(--ring);color:var(--muted-chart)}
+.kc-art.gemessen{background:rgba(240,181,74,.16);border-color:rgba(240,181,74,.5);color:var(--amber-soft)}
+.kc-hw{border-top:1px solid var(--grid);padding-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--muted-chart);line-height:1.7}
+.kc-hw .h{display:inline-block;background:rgba(230,103,103,.14);color:#f2a3a3;padding:0 7px;margin:0 4px 3px 0}
+.kc-hw b{color:var(--ink-2);font-weight:400}
+.kc-tags{display:flex;flex-wrap:wrap;gap:6px 0}
+details.kc-mehr{border-top:1px solid var(--grid);padding-top:10px;margin-top:auto}
+details.kc-mehr>summary{cursor:pointer;list-style:none;font-family:var(--mono);font-size:11.5px;color:var(--muted-chart)}
+details.kc-mehr>summary::-webkit-details-marker{display:none}
+details.kc-mehr>summary::before{content:"▸ ";color:var(--amber-soft)}
+details.kc-mehr[open]>summary::before{content:"▾ "}
+details.kc-mehr>summary:hover{color:var(--ink)}
+.kc-mehr-inhalt{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.kc-zeile{display:grid;grid-template-columns:70px 1fr 88px;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted-chart)}
 .kc-zeile b{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .kc-zeile b small{font-weight:400;color:var(--muted);font-size:10.5px}
 .kc-bahn{height:8px;background:var(--grid);position:relative}
 .kc-bahn i{position:absolute;left:0;top:0;bottom:0;background:var(--amber-soft)}
 .kc-bahn u{position:absolute;top:-3px;bottom:-3px;border-left:1px solid var(--ink-2);border-right:1px solid var(--ink-2);background:rgba(255,255,255,.12)}
-.kc-noten{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border-top:1px solid var(--grid);padding-top:12px}
-.kc-note{font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;line-height:1.3}
+.kc-noten{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.kc-note{font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;line-height:1.3;min-width:0;overflow-wrap:anywhere}
 .kc-note .saeule{height:34px;background:var(--grid);position:relative;margin-bottom:5px}
 .kc-note .saeule i{position:absolute;left:0;right:0;bottom:0;background:var(--ink-2)}
 .kc-note.schwach .saeule i{background:var(--red)}
 .kc-note b{display:block;color:var(--ink-2);font-weight:400;font-variant-numeric:tabular-nums}
 .kc-fakten{font-family:var(--mono);font-size:11.5px;color:var(--muted-chart);line-height:1.6}
 .kc-fakten b{color:var(--ink-2);font-weight:400}
-.kc-tags{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:auto}
 .kurz-leer{grid-column:1/-1;background:var(--surface);border:1px solid var(--ring);padding:30px 24px;text-align:center;font-size:14.5px}
+
+/* ---------- Kapitel „Selbst sieben“ ---------- */
+.sieb-kapitel{max-width:1160px;margin:0 auto;padding:0 24px 30px;min-height:1150px}
+.sieb-kapitel.sieb{min-height:0}
+.sieb-laedt{background:var(--surface);border:1px solid var(--ring);border-top:2px solid var(--amber-soft);padding:26px 22px;font-family:var(--mono);font-size:13px;color:var(--muted-chart)}
+
+/* ---------- Übergänge zwischen den Kapiteln ---------- */
+.bruecke{max-width:660px;margin:0 auto;padding:56px 24px;font-size:17px;line-height:1.6;color:var(--ink);text-align:center}
+.bruecke::before{content:"";display:block;width:1px;height:38px;background:linear-gradient(var(--amber-soft),rgba(240,181,74,0));margin:0 auto 18px}
+.prose+.bruecke,.limits+.bruecke{padding-top:0}
+
+/* ---------- Kapitel-Navigation ---------- */
+.fortschritt{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;pointer-events:none;background:rgba(255,255,255,.06);opacity:0;transition:opacity .3s ease}
+.fortschritt i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:left;transform:scaleX(0);background:var(--amber-soft)}
+.kapitel{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.zeigen .fortschritt{opacity:1}
+.zeigen .kapitel{opacity:1;pointer-events:auto}
+.kapitel ol{list-style:none;display:flex;flex-direction:column;gap:2px}
+.kapitel a{display:flex;align-items:center;justify-content:flex-end;gap:8px;height:20px;text-decoration:none;font-family:var(--mono);font-size:11px;color:var(--muted-chart)}
+.kapitel a span{opacity:0;transform:translateX(4px);transition:opacity .2s ease,transform .2s ease;background:rgba(13,13,13,.86);padding:2px 7px;white-space:nowrap}
+.kapitel a i{width:7px;height:7px;border-radius:50%;background:#4a4945;flex:none;transition:background .2s ease,transform .2s ease}
+.kapitel a:hover span,.kapitel a:focus-visible span,.kapitel a[aria-current="true"] span{opacity:1;transform:none}
+.kapitel a[aria-current="true"]{color:var(--ink)}
+.kapitel a[aria-current="true"] i{background:var(--amber-soft);transform:scale(1.35)}
+.kapitel a:hover i{background:var(--ink-2)}
+.kapitel:not(:hover):not(:focus-within) a[aria-current="true"] span{opacity:.0}
+@media (max-width:1019px){.kapitel{display:none}}
 
 /* ---------- Kästen, Grenzen, Tabellen, Glossar ---------- */
 .kasten{width:min(660px,calc(100vw - 32px));margin:32px auto;padding:20px 24px;background:var(--surface);border:1px solid var(--ring);border-left:3px solid var(--amber);border-radius:0}
@@ -298,8 +369,11 @@ footer a{color:var(--ink-2)}
   .fig .fig-title{position:static;left:auto;right:auto;top:auto;order:-1;padding:14px 10px 10px}
   .hero .home-pill{top:14px;left:12px;font-size:11px;padding:6px 12px;letter-spacing:.02em}
   .home-pill-wrap .home-pill{font-size:11px;padding:7px 14px}
-  .wide,.atlas,.kurz{padding-left:10px;padding-right:10px}
+  .wide,.atlas,.kurz,.sieb-kapitel{padding-left:10px;padding-right:10px}
+  .sieb-kapitel{min-height:1350px}
+  .kurz-filter{padding:14px 12px}
   .kurz-liste{grid-template-columns:1fr}
+  .bruecke{padding:44px 20px;font-size:16px}
   .kurz-kopf .knopf{margin-left:0;margin-right:8px}
   #tip{white-space:normal;max-width:calc(100vw - 16px)}
 }
@@ -313,7 +387,7 @@ footer a{color:var(--ink-2)}
 <script src="assets/js/site-chrome.js" data-chrome="mini"></script>
 
 <!-- ================= HERO ================= -->
-<header class="hero">
+<header class="hero" id="start">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <div class="hero-vignette" aria-hidden="true"></div>
   <a class="home-pill" href="index.html" rel="noopener">← Daten-WG Knowledge Kitchen</a>
@@ -336,7 +410,7 @@ footer a{color:var(--ink-2)}
 </header>
 
 <!-- ================= PROLOG ================= -->
-<section class="prose">
+<section class="prose" id="prolog">
   <div class="kicker">Prolog</div>
   <h2>Ein einziges Beispiel</h2>
   <p class="lede">Wir kennen genau einen Planeten, auf dem Menschen leben können. Alles, was wir über eine zweite Erde
@@ -349,6 +423,8 @@ footer a{color:var(--ink-2)}
   <p>Die wichtigste Regel für alles, was folgt: <b>Ein Messwert hat einen Fehlerbalken, und viele Werte im Katalog
   sind gar keine Messung.</b> Wir sagen deshalb bei jedem Urteil dazu, wie sicher es ist.</p>
 </section>
+
+<p class="bruecke">Zuerst der ganze Katalog in einem Bild: was er zeigt und was er nicht zeigen kann.</p>
 
 <!-- ================= AKT 1 ================= -->
 <section class="scrolly" data-act="1" id="akt-1">
@@ -390,6 +466,8 @@ footer a{color:var(--ink-2)}
     </div></div>
   </div>
 </section>
+
+<p class="bruecke">Über dieses Bild legen wir jetzt die veröffentlichten Grenzen, eine nach der anderen.</p>
 
 <!-- ================= AKT 2 ================= -->
 <section class="scrolly" data-act="2" id="akt-2">
@@ -461,6 +539,8 @@ footer a{color:var(--ink-2)}
   in der ein Planet Gestein sein kann oder nicht, senkt nur seine Chance.</p>
 </div>
 
+<p class="bruecke">Eine Grenze hat im Sieb niemanden zuerst aussortiert, obwohl viele genau sie erwarten: die Schwerkraft.</p>
+
 <!-- ================= AKT 3 ================= -->
 <section class="scrolly" data-act="3" id="akt-3">
   <div class="graphic">
@@ -504,6 +584,8 @@ footer a{color:var(--ink-2)}
   </div>
 </section>
 
+<p class="bruecke">Wer keine Grenze sicher verletzt, ist damit noch keine zweite Erde. Die übrigen Planeten bewerten wir in zwei Fragen.</p>
+
 <!-- ================= AKT 4 ================= -->
 <section class="scrolly" data-act="4" id="akt-4">
   <div class="graphic">
@@ -546,6 +628,8 @@ footer a{color:var(--ink-2)}
   </div>
 </section>
 
+<p class="bruecke">Chance und Qualität zusammen ergeben eine Reihenfolge.</p>
+
 <!-- ================= AKT 5 ================= -->
 <section class="scrolly" data-act="5" id="akt-5">
   <div class="graphic">
@@ -586,8 +670,10 @@ footer a{color:var(--ink-2)}
   </div>
 </section>
 
+<p class="bruecke">Bevor man dieser Reihenfolge traut, muss das Verfahren an Planeten bestehen, die wir kennen.</p>
+
 <!-- ================= PROBE ================= -->
-<section class="prose" style="padding-bottom:30px">
+<section class="prose" id="probe-kapitel" style="padding-top:0;padding-bottom:30px">
   <div class="kicker">Die Probe</div>
   <h2>Was das Verfahren zum Sonnensystem sagt</h2>
   <p class="lede">Ein Urteil über fremde Planeten taugt nur, wenn es bei bekannten stimmt. Wir haben
@@ -609,43 +695,71 @@ footer a{color:var(--ink-2)}
   </div>
 </div>
 
+<p class="bruecke">Das Verfahren tut, was es soll. Im nächsten Kapitel gehen Sie den Weg vom ganzen Katalog bis zur Liste selbst.</p>
+
+<!-- ================= SELBST SIEBEN ================= -->
+<section class="prose" id="selbst-sieben" style="padding-top:0;padding-bottom:30px">
+  <div class="kicker">Selbst sieben</div>
+  <h2>Das Planeten-Sieb: {{n_gesamt}} Punkte, eine Liste</h2>
+  <p class="lede">Jeder Punkt unten ist einer der {{n_gesamt}} Planeten. Diesmal sieben Sie.</p>
+  <p>Der Weg führt in {{sieb_stufen}} Stufen vom ganzen Katalog zum Vorschlag für die Shortlist: erst einfärben, dann
+  die sicher Ausgeschlossenen heraus ({{sieb_weg_ohne_ausschluss}} bleiben), dann nur die bewertbaren
+  ({{n_rest}}), die Kandidaten ({{n_kandidat}}), die belastbaren der Stufe A ({{n_stufe_a}}) und zuletzt die mit
+  ausreichender Mindestgüte ({{n_shortlist}}). Jede Stufe lässt sich frei verändern: Punkte nach einem Merkmal in
+  Fächer sortieren, nach einem zweiten einfärben, ein Fach behalten oder entfernen. Sobald nur noch wenige Planeten
+  übrig sind, erscheint unter den Punkten die Liste.</p>
+  <p>Auch hier gilt: Kandidat heißt nicht ausgeschlossen, und die Chance ist keine Wahrscheinlichkeit für
+  Bewohnbarkeit. Wer das Sieb lieber auf einer eigenen Seite benutzt: <a href="zweite-erde-analyse.html">Das
+  Planeten-Sieb</a>.</p>
+</section>
+<div class="sieb-kapitel" id="sieb" data-laden="assets/zweite-erde/sieb-daten.js?v=__SIEB_V__ assets/zweite-erde/sieb.js?v=__SIEB_V__">
+  <div class="sieb-laedt">Das Planeten-Sieb lädt, sobald Sie hier ankommen.</div>
+</div>
+
+<p class="bruecke">Am Ende des Wegs stehen {{n_shortlist}} Planeten. Die Shortlist zeigt sie als Karten, mit den Spannen
+hinter jeder Zahl.</p>
+
 <!-- ================= SHORTLIST ================= -->
-<section class="prose" id="shortlist" style="padding-bottom:30px">
+<section class="prose" id="shortlist" style="padding-top:0;padding-bottom:30px">
   <div class="kicker">Zum Auswählen</div>
   <h2>Die Shortlist: Ihre Bedingungen</h2>
   <p class="lede">Die Rangliste in Akt 5 folgt unseren Gewichten. Hier stellen Sie Ihre eigenen Bedingungen.</p>
-  <p>Wer lieber bei allen {{n_gesamt}} Planeten anfängt und Schritt für Schritt aussiebt: Das
-  <a href="zweite-erde-analyse.html">Planeten-Sieb</a> zeigt jeden Planeten als Punkt und führt bis zur Liste.</p>
-  <p>Zur Auswahl stehen die {{n_rest}} bewertbaren Planeten ohne sicheren Ausschluss. Voreingestellt ist eine Chance von
-  mindestens 50 %, das ergibt die {{n_kandidat}} Kandidaten. Wer nur in der Nachbarschaft sucht, bis 20 Lichtjahre,
-  behält davon {{n_kurz_nah}}. Jede Karte zeigt Chance, Qualität mit Spanne und die fünf Teilnoten; eine rote Säule
-  markiert die schwächste Stelle unter 0,5.</p>
+  <p>Voreingestellt ist der Vorschlag, bei dem das Sieb endet: Stufe A und ein Erwartungswert von mindestens 50 auch in
+  der ungünstigsten der sechs Rechnungen, das sind {{n_shortlist}} Planeten. Ein Klick erweitert auf alle
+  {{n_stufe_a}} der Stufe A, auf die {{n_stufe_abc}} der Stufen A bis C oder auf alle {{n_rest}} bewertbaren Planeten
+  ohne sicheren Ausschluss. Wer dort eine Chance von mindestens 50 % verlangt, erhält die {{n_kandidat}} Kandidaten;
+  wer nur in der Nachbarschaft sucht, bis 20 Lichtjahre, behält davon {{n_kurz_nah}}.</p>
+  <p>Jede Karte zeigt die Entfernung mit Messfehler, den Erwartungswert mit seiner Spanne über sechs Rechnungen (der
+  Strich ist der Wert der mittleren Gesteinsannahme), die Chance je nach Gesteinsannahme und die Schwerkraft mit
+  Spanne. „Gemessen“ steht nur dort, wo Masse und Radius beide gemessen sind. Qualität und die fünf Teilnoten lassen
+  sich aufklappen; eine rote Säule markiert die schwächste Stelle unter 0,5.</p>
 </section>
 <div class="kurz" id="kurz">
   <div class="kurz-filter" role="group" aria-label="Filter der Shortlist">
-    <div class="kurz-f">
-      <label for="kf-chance">Chance mindestens <output id="kf-chance-out" for="kf-chance"></output></label>
-      <input id="kf-chance" type="range" min="0" max="95" step="5" value="50">
+    <div class="kurz-f kurz-breit">
+      <div class="lab" id="kl-umfang">Auswahl</div>
+      <div class="chips umfang" role="group" aria-labelledby="kl-umfang" id="kf-umfang"></div>
     </div>
     <div class="kurz-f">
-      <div class="lab" id="kl-ent">Entfernung</div>
-      <div class="seg" role="group" aria-labelledby="kl-ent" data-f="ent">
-        <button data-v="0" aria-pressed="true">alle</button><button data-v="100" aria-pressed="false">bis 100 Lj</button>
-        <button data-v="50" aria-pressed="false">bis 50</button><button data-v="20" aria-pressed="false">bis 20</button>
-      </div>
+      <div class="lab" id="kl-stufe">Shortlist-Stufe</div>
+      <div class="chips" role="group" aria-labelledby="kl-stufe" data-g="stufe"></div>
+    </div>
+    <div class="kurz-f">
+      <div class="lab" id="kl-ek">Entfernung</div>
+      <div class="chips" role="group" aria-labelledby="kl-ek" data-g="ek"></div>
+    </div>
+    <div class="kurz-f">
+      <div class="lab" id="kl-stern">Sternklasse</div>
+      <div class="chips" role="group" aria-labelledby="kl-stern" data-g="stern"></div>
+    </div>
+    <div class="kurz-f">
+      <label for="kf-chance">Chance mindestens <output id="kf-chance-out" for="kf-chance"></output></label>
+      <input id="kf-chance" type="range" min="0" max="95" step="5" value="0">
     </div>
     <div class="kurz-f">
       <div class="lab" id="kl-g">Schwerkraft</div>
-      <div class="seg" role="group" aria-labelledby="kl-g" data-f="g">
-        <button data-v="alle" aria-pressed="true">alle</button><button data-v="komfort" aria-pressed="false">0,8 bis 1,2 g</button>
-        <button data-v="bis15" aria-pressed="false">bis 1,5 g</button>
-      </div>
-    </div>
-    <div class="kurz-f">
-      <div class="lab" id="kl-stern">Stern</div>
-      <div class="seg" role="group" aria-labelledby="kl-stern" data-f="stern">
-        <button data-v="alle" aria-pressed="true">alle</button><button data-v="M" aria-pressed="false">rote Zwerge</button>
-        <button data-v="heller" aria-pressed="false">heller als M</button>
+      <div class="chips" role="group" aria-labelledby="kl-g" id="kf-g">
+        <button class="chip" type="button" data-v="alle" aria-pressed="true">alle</button><button class="chip" type="button" data-v="komfort" aria-pressed="false">0,8 bis 1,2 g</button><button class="chip" type="button" data-v="bis15" aria-pressed="false">bis 1,5 g</button>
       </div>
     </div>
     <div class="kurz-f">
@@ -654,27 +768,25 @@ footer a{color:var(--ink-2)}
       <label class="kurz-check"><input type="checkbox" id="kf-atm"> Atmosphärennote ab 0,5</label>
       <label class="kurz-check"><input type="checkbox" id="kf-frei"> wahrscheinlich ohne Gezeitenbindung</label>
     </div>
-    <div class="kurz-f">
-      <label for="kf-sort">Sortieren nach</label>
-      <select id="kf-sort">
-        <option value="erw">Erwartungswert</option>
-        <option value="erw_ohne">Erwartungswert ohne Atmosphärennote</option>
-        <option value="lj">Entfernung, nächste zuerst</option>
-        <option value="chance">Chance</option>
-        <option value="qual">Qualität</option>
-        <option value="g1">Schwerkraft, nächste an 1 g zuerst</option>
-      </select>
+    <div class="kurz-f kurz-breit">
+      <div class="lab" id="kl-sort">Sortieren nach</div>
+      <div class="chips" role="group" aria-labelledby="kl-sort" id="kf-sort"></div>
     </div>
+    <p class="kurz-stufen kurz-breit">A: Kandidat in allen drei Gesteinsannahmen und ohne Datenwarnung. B: Kandidat in der
+    mittleren Annahme. C: nur in der großzügigen Annahme, zum Beobachten.</p>
   </div>
   <div class="kurz-kopf">
     <span id="kurz-zahl" role="status" aria-live="polite"></span>
-    <span><button class="knopf" id="kurz-reset" type="button">Filter zurücksetzen</button><button class="knopf" id="kurz-csv" type="button">Auswahl als CSV speichern</button></span>
+    <span class="kurz-aktiv" id="kurz-aktiv" aria-label="Aktive Filter"></span>
+    <span><button class="knopf" id="kurz-reset" type="button">alles zurücksetzen</button><button class="knopf" id="kurz-csv" type="button">Auswahl als CSV speichern</button></span>
   </div>
   <div class="kurz-liste" id="kurz-liste"></div>
 </div>
 
+<p class="bruecke">Ihr Planet ist nicht dabei? Der Atlas führt alle {{n_gesamt}}, auch die ausgeschlossenen.</p>
+
 <!-- ================= ATLAS ================= -->
-<section class="prose" style="padding-bottom:30px">
+<section class="prose" id="atlas-kapitel" style="padding-top:0;padding-bottom:30px">
   <div class="kicker">Zum Nachschlagen</div>
   <h2>Der Planeten-Atlas: Ihr Planet</h2>
   <p>Alle {{n_gesamt}} Planeten mit Urteil, Gründen und den Werten, auf denen es beruht. Radius, Masse und
@@ -705,8 +817,10 @@ footer a{color:var(--ink-2)}
   <button class="atlas-more" id="atlas-more" type="button">mehr anzeigen</button>
 </div>
 
+<p class="bruecke">Und was heißt das alles zusammen?</p>
+
 <!-- ================= FAZIT ================= -->
-<section class="prose">
+<section class="prose" id="fazit" style="padding-top:0">
   <div class="kicker">Fazit</div>
   <h2>Was die {{n_gesamt}} Planeten sagen, und was nicht</h2>
   <p>Die Suche nach einer zweiten Erde ist vor allem ein Aussieben. <b>{{anteil_sicher}} % der bekannten Planeten
@@ -726,7 +840,9 @@ footer a{color:var(--ink-2)}
 </section>
 
 <!-- ================= GRENZEN ================= -->
-<section class="prose" style="padding-bottom:30px">
+<p class="bruecke">Was diese Rechnung nicht leisten kann, gehört dazu.</p>
+
+<section class="prose" id="grenzen" style="padding-top:0;padding-bottom:30px">
   <div class="kicker">Ehrlichkeit</div>
   <h2>Grenzen dieser Analyse</h2>
 </section>
@@ -740,6 +856,8 @@ footer a{color:var(--ink-2)}
   <div class="limit-card"><h4>Festlegungen</h4><p>Die Schwelle von 95 %, die Gewichte und die Kurven der Teilnoten sind unsere Wahl. Ein anderer Wert ändert einzelne Einstufungen an der Grenze; {{genau_wechsel}} Planeten liegen so knapp, dass schon der Zufall der Ziehung entscheidet.</p></div>
   <div class="limit-card"><h4>Voraussetzung, nicht Zustand</h4><p>Der Mars erreicht {{mars_note}}. Luftdruck, Zusammensetzung der Atmosphäre, Wasser und Magnetfeld sind für fremde Planeten nicht bekannt und fehlen deshalb.</p></div>
 </div>
+
+<p class="bruecke">Wie wir gerechnet haben und woher jede Grenze stammt, steht im Appendix.</p>
 
 <!-- ================= APPENDIX ================= -->
 <section class="prose" id="appendix" style="padding-top:0">
@@ -831,6 +949,8 @@ footer a{color:var(--ink-2)}
 </footer>
 
 <div id="tip" role="status" aria-hidden="true"></div>
+<div class="fortschritt" aria-hidden="true"><i></i></div>
+<nav class="kapitel" aria-label="Kapitel"><ol></ol></nav>
 
 <script>
 const DATA = /*__DATA__*/null;
@@ -877,6 +997,20 @@ function stage(id){ const svg = $(id); svg.setAttribute("viewBox", `0 0 ${W} ${H
 function dots(parent, pts, cls, w=DOT){
   return el("path", {class:"dots "+cls, d: pts.map(p=>`M${p[0].toFixed(1)} ${p[1].toFixed(1)}h0`).join(""), "stroke-width":w}, parent);
 }
+/* Geschätzte Werte als Ring statt Punkt (Zeichensprache der Seite: voll = gemessen, Ring = geschätzt) */
+function ringe(parent, pts, cls, r=(MOB?2.6:1.9), w=(MOB?1.4:1.05)){
+  return el("path", {class:"dots ringe "+cls, "stroke-width":w,
+    d: pts.map(p=>`M${(p[0]-r).toFixed(1)} ${p[1].toFixed(1)}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`).join("")}, parent);
+}
+/* Legende für die Ringe: oben links im Zeichenfeld (mobil eine Zeile tiefer) oder unten rechts */
+function ringLegende(parent, n, unten=false){
+  const lg = el("g", {class:"ringleg"}, parent), s = MOB ? `Ring = geschätzt · ${fmt(n)}` : `Ring: Radius geschätzt, nicht gemessen · ${fmt(n)}`;
+  if (unten){ const x = W - M.r - 14, y = H - M.b - (MOB ? 16 : 12);
+    el("circle", {cx:x, cy:y-4, r:MOB?6:4.5}, lg); txt(lg, x - 12, y, s, {"text-anchor":"end", "font-size":12, class:"lab-strong", fill:"var(--ink-2)"}); }
+  else { const x = M.l + 16, y = M.t + (MOB ? 52 : 18);
+    el("circle", {cx:x, cy:y-4, r:MOB?6:4.5}, lg); txt(lg, x + 12, y, s, {"font-size":12, class:"lab-strong", fill:"var(--ink-2)"}); }
+  return lg;
+}
 const tip = document.getElementById("tip");
 function showTip(html, x, y){
   tip.innerHTML = html; tip.style.opacity = 1;
@@ -922,6 +1056,13 @@ function achsenSR(g){
   yTitel(g, "Radius in Erdradien");
 }
 const imBild = P.filter(p=>p[F.s]!=null && p[F.r]!=null);
+const geschaetzt = p => p[F.dl] >= 2;                       // nur Masse bekannt oder nichts: Radius aus der Masse geschätzt
+/* Punkte und Ringe einer Gruppe in einem Zug */
+function punkteUndRinge(parent, liste, cls, xy, w){
+  dots(parent, liste.filter(p=>!geschaetzt(p)).map(xy), cls, w);
+  ringe(parent, liste.filter(geschaetzt).map(xy), cls);
+}
+const xySR = p => [xS(p[F.s]), yR(p[F.r])];
 
 /* ================================================================
    Hero: Himmelskarte aller Planeten (Hammer-Projektion)
@@ -989,7 +1130,8 @@ const imBild = P.filter(p=>p[F.s]!=null && p[F.r]!=null);
 const act1 = (function(){
   const svg = stage("#svg1"), fig = $("#g1"), g = el("g", {}, svg);
   achsenSR(g);
-  [0,1,2].forEach(m => dots(g, imBild.filter(p=>p[F.me]===m).map(p=>[xS(p[F.s]), yR(p[F.r])]), "m"+m));
+  [0,1,2].forEach(m => punkteUndRinge(g, imBild.filter(p=>p[F.me]===m), "m"+m, xySR));
+  ringLegende(g, imBild.filter(geschaetzt).length);
   // Legenden
   const lx = W - M.r - (MOB ? 250 : 300), ly = M.t + (MOB ? 8 : 4);
   const lg0 = el("g", {class:"ly lg0"}, g);
@@ -1024,26 +1166,31 @@ const act2 = (function(){
   el("rect", {class:"ly zone z2", x:xa, y:M.t, width:W-M.r-xa, height:H-M.b-M.t, fill:"var(--blue)", "fill-opacity":.08}, g);
   el("rect", {class:"ly zone z3", x:xi, y:y3, width:xa-xi, height:H-M.b-y3, fill:"var(--amber-soft)", "fill-opacity":.06}, g);
   achsenSR(g);
-  const pts = st => imBild.filter(p=>p[F.st]===st).map(p=>[xS(p[F.s]), yR(p[F.r])]);
-  dots(g, pts(0), "s0"); dots(g, pts(1), "s1"); dots(g, pts(2), "s2");
-  dots(g, [3,4,5,6].flatMap(pts), "s3");
-  dots(g, pts(7), "s7"); dots(g, pts(8), "s8"); dots(g, pts(9), "s9");
+  const pts = st => imBild.filter(p=>p[F.st]===st);
+  punkteUndRinge(g, pts(0), "s0", xySR); punkteUndRinge(g, pts(1), "s1", xySR); punkteUndRinge(g, pts(2), "s2", xySR);
+  punkteUndRinge(g, [3,4,5,6].flatMap(pts), "s3", xySR);
+  punkteUndRinge(g, pts(7), "s7", xySR); punkteUndRinge(g, pts(8), "s8", xySR); punkteUndRinge(g, pts(9), "s9", xySR);
+  ringLegende(g, imBild.filter(geschaetzt).length);
   // Grenzlinien mit Beschriftung
   const linie = (x1,y1,x2,y2,cls,col) => el("line", {x1,y1,x2,y2, class:"ly refline zl "+cls, stroke:col}, g);
   linie(xi, M.t, xi, H-M.b, "zl0", "var(--red)");
   linie(M.l, y3, W-M.r, y3, "zl1", "var(--gas)");
   linie(xa, M.t, xa, H-M.b, "zl2", "var(--blue)");
   linie(xi, y3, xi, H-M.b, "zl3", "var(--amber-soft)"); linie(xa, y3, xa, H-M.b, "zl3", "var(--amber-soft)"); linie(xi, y3, xa, y3, "zl3", "var(--amber-soft)");
-  txt(g, xi-8, M.t+18, "zu heiß", {class:"ly zl zl0 lab-strong", "text-anchor":"end", "font-size":14, fill:"var(--red)"});
+  const y16 = yR(1.6);
+  linie(M.l, y16, W-M.r, y16, "zl1", "var(--muted-chart)");
+  // Grenzen im Bild beschriftet, mit ihrem Wert (für einen Stern wie die Sonne)
+  txt(g, xi-8, M.t+(MOB?92:40), `zu heiß ab ${Z.hz_innen}×`, {class:"ly zl zl0 lab-strong", "text-anchor":"end", "font-size":14, fill:"var(--red)"});
   txt(g, M.l+10, y3-10, "über 3 Erdradien: kein fester Boden", {class:"ly zl zl1 lab-strong", "font-size":14, fill:"var(--gas)"});
-  txt(g, xa+8, M.t+18, "zu kalt", {class:"ly zl zl2 lab-strong", "font-size":14, fill:"var(--blue-soft)"});
+  txt(g, W-M.r-8, y16-8, MOB ? "1,6 bis 3: Grauzone" : "1,6 bis 3 Erdradien: Grauzone, senkt nur die Chance", {class:"ly zl zl1 lab-strong", "text-anchor":"end", "font-size":13, fill:"var(--muted-chart)"});
+  txt(g, xa+8, M.t+(MOB?92:40), `zu kalt unter ${Z.hz_aussen}×`, {class:"ly zl zl2 lab-strong", "font-size":14, fill:"var(--blue-soft)"});
   txt(g, (xi+xa)/2, H-M.b-10, MOB ? "im Rennen" : "noch im Rennen", {class:"ly zl zl3 lab-strong", "text-anchor":"middle", "font-size":13, fill:"var(--amber-soft)"});
   // Die Übriggebliebenen als einzelne Punkte
   [[8,"rest8", MOB?4.2:3.2],[9,"rest9", MOB?7:5.5]].forEach(([st,cls,r])=>{
     const gg = el("g", {class:"ly "+cls}, g);
     imBild.filter(p=>p[F.st]===st).forEach(p=>{
-      const c = el("circle", {cx:xS(p[F.s]), cy:yR(p[F.r]), r}, gg);
-      hover(c, `<b>${p[F.name]}</b><br><span class="l">${KL_TEXT[p[F.kl]]} · Chance</span> ${p[F.ch]} %<br><span class="l">Radius</span> ${fmtG(p[F.r])} <span class="l">· Licht</span> ${fmtG(p[F.s])}×`);
+      const c = el("circle", {cx:xS(p[F.s]), cy:yR(p[F.r]), r, class: geschaetzt(p) ? "ring" : ""}, gg);
+      hover(c, `<b>${p[F.name]}</b><br><span class="l">${KL_TEXT[p[F.kl]]} · Chance</span> ${p[F.ch]} %<br><span class="l">Radius</span> ${fmtG(p[F.r])}${geschaetzt(p) ? ' <span class="l">(geschätzt)</span>' : ""} <span class="l">· Licht</span> ${fmtG(p[F.s])}×`);
     });
   });
   // Erde als Bezugspunkt
@@ -1089,6 +1236,8 @@ const act3 = (function(){
     txt(iso, xM(ml)-6, yR(rl)-8, k+" g", {"text-anchor":"end","font-size":14, class:"lab-strong", fill: k===4 ? "var(--red)" : "var(--ink-2)"});
   });
   txt(iso, xM(MX[1])-8, yR(RY[0])-12, "über 4 g", {"text-anchor":"end","font-size":14, class:"lab-strong", fill:"var(--red)"});
+  el("line", {x1:xM(25), x2:xM(25), y1:M.t, y2:H-M.b, class:"refline", stroke:"var(--muted-chart)"}, iso);
+  txt(iso, xM(25)+8, M.t+18, MOB ? "Gestein bis 25 Erdmassen" : "Gestein bis etwa 25 Erdmassen beobachtet", {"font-size":13, class:"lab-strong", fill:"var(--muted-chart)"});
   // Punkte: gemessene Masse und gemessener Radius
   const mr = P.filter(p=>p[F.dl]===0 && !p[F.bad] && p[F.m]!=null && p[F.r]!=null);
   const xy = p => [xM(p[F.m]), yR(p[F.r])];
@@ -1146,17 +1295,18 @@ const act4 = (function(){
     txt(g, x(E/.94)+7, y(94)+4, (E===25 && !MOB) ? "Erwartungswert 25" : String(E), {"font-size":11});
   });
   el("line", {class:"ly half refline", x1:x(50), x2:x(50), y1:M.t, y2:H-M.b, stroke:"var(--amber-soft)"}, g);
-  txt(g, x(50)+8, M.t+16, "Kandidaten →", {class:"ly half", "font-size":13, fill:"var(--amber-soft)"});
+  txt(g, x(50)+8, M.t+16, "Kandidat ab 50 %", {class:"ly half lab-strong", "font-size":13, fill:"var(--amber-soft)"});
   const BEKANNT = ["Kepler-452 b","Kepler-22 b","K2-18 b"];
   const rest = P.filter(p=>(p[F.kl]===1 || p[F.kl]===2) && p[F.q]!=null);
   const labA = el("g", {class:"ly lab4a"}, g), labB = el("g", {class:"ly lab4b"}, g);
   rest.forEach(p=>{
     const fam = BEKANNT.includes(p[F.name]);
     const c = el("circle", {cx:x(p[F.ch]), cy:y(p[F.q]), r: MOB ? 6 : 5,
-      class:`pt k${p[F.kl]}${p[F.dl]===0?" gem":""}${fam?" fam":""}`}, g);
+      class:`pt k${p[F.kl]}${p[F.dl]===0?" gem":""}${fam?" fam":""}${geschaetzt(p)?" ring":""}`}, g);
     hover(c, `<b>${p[F.name]}</b><br><span class="l">Chance</span> ${p[F.ch]} % <span class="l">· Qualität</span> ${fmtN(p[F.q],0)}<br><span class="l">Erwartungswert</span> ${fmtN(p[F.e],0)} <span class="l">· ${DL_TEXT[p[F.dl]]}</span>`);
     if (fam) txt(labA, x(p[F.ch])+10, y(p[F.q])+(p[F.name]==="K2-18 b"?18:-8), p[F.name], {"font-size":13, class:"lab-strong"});
   });
+  ringLegende(g, rest.filter(geschaetzt).length, true);
   // Beschriftung der ersten Plätze (Schritt 3), auseinandergeschoben
   const erste = DATA.rangliste.slice(0, MOB ? 3 : 4).map(r=>({r, y:y(r.qual)})).sort((a,b)=>a.y-b.y);
   for (let i=1;i<erste.length;i++) if (erste[i].y - erste[i-1].y < (MOB?26:19)) erste[i].y = erste[i-1].y + (MOB?26:19);
@@ -1236,93 +1386,225 @@ const act5 = (function(){
 })();
 
 /* ================================================================
-   Shortlist mit Filtern
+   Shortlist als Karten. Voreinstellung: der Vorschlag am Ende des Planeten-Siebs (Stufe A und Erwartungswert
+   mindestens 50 in der ungünstigsten Rechnung). Werte je Planet: Name und Messwerte aus P (Index i), Chance,
+   Erwartungswert mit Spanne, Rang, Schwerkraft-Spanne, Hinweise und Entfernungsspanne aus L (wie die Liste im Sieb).
 ================================================================ */
-(function kurzliste(){
-  const K = DATA.kurzliste, liste = $("#kurz-liste"), zahl = $("#kurz-zahl");
-  const chance = $("#kf-chance"), chanceOut = $("#kf-chance-out"), sort = $("#kf-sort");
-  const gem = $("#kf-gem"), atm = $("#kf-atm"), frei = $("#kf-frei");
-  const START = {chance:50, ent:"0", g:"alle", stern:"alle", sort:"erw"};
-  const seg = {ent:START.ent, g:START.g, stern:START.stern};
+const kurzliste = (function(){
+  const K = DATA.kurzliste, liste = $("#kurz-liste"), zahl = $("#kurz-zahl"), aktiv = $("#kurz-aktiv");
+  const chance = $("#kf-chance"), chanceOut = $("#kf-chance-out"), gem = $("#kf-gem"), atm = $("#kf-atm"), frei = $("#kf-frei");
+  const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const NOTE_NAME = {klima:"Klima", atmosphaere:"Atmo­sphäre", schwerkraft:"Schwer­kraft", bahn:"Bahn", stern:"Stern"};
-  const STERN_TEXT = {M:"roter Zwerg", K:"oranger Zwerg", G:"sonnenähnlicher Stern", F:"heller Stern", "A/B":"sehr heißer Stern"};
-  const RISIKO = {wahrscheinlich_kein_gestein: p=>`größtes Risiko: kein Gestein (${100-p.felsig} %)`, zu_heiss:()=>"größtes Risiko: zu heiß",
+  const STUFE_NAME = {A:"A · Kern", B:"B · erweitert", C:"C · beobachten", "":"ohne Stufe"};
+  const STERN_NAME = {M:"roter Zwerg (M)", K:"oranger Zwerg (K)", G:"sonnenähnlich (G)", F:"heller (F)", "A/B":"sehr heiß (A/B)", "":"Stern unbekannt"};
+  const HINWEISE = ["umstritten", "einstrahlung_widerspruch", "exzentrizitaet_unbekannt", "nur_mindestmasse",
+    "standardfehler_genutzt", "dichte_unplausibel", "grenzfall_kandidat", "qualitaet_nicht_belastbar"];
+  const HINWEIS_TEXT = ["Existenz umstritten", "Einstrahlung widersprüchlich", "Bahnform unbekannt", "nur Mindestmasse",
+    "Fehler angenommen", "Dichte unplausibel", "Grenzfall bei 50 %", "Qualität nicht belastbar"];
+  const RISIKO = {wahrscheinlich_kein_gestein: k=>`größtes Risiko: kein Gestein (${100-k.felsig} %)`, zu_heiss:()=>"größtes Risiko: zu heiß",
                   zu_kalt:()=>"größtes Risiko: zu kalt", stern:()=>"größtes Risiko: Stern", schwerkraft:()=>"größtes Risiko: Schwerkraft",
                   kein_fester_boden:()=>"größtes Risiko: kein fester Boden", luftlos:()=>"größtes Risiko: luftlos"};
   const iAtm = DATA.teilnoten.indexOf("atmosphaere");
-  const wert = p => sort.value === "erw_ohne" ? p.erw_ohne : p.erw;
-  function auswahl(){
-    const c = +chance.value, ent = +seg.ent;
-    const rows = K.filter(p=>
-      p.chance >= c
-      && (!ent || (p.lj != null && p.lj <= ent))
-      && (seg.g === "alle" || (seg.g === "komfort" ? p.g >= 0.8 && p.g <= 1.2 : p.g <= 1.5))
-      && (seg.stern === "alle" || (seg.stern === "M" ? p.stern === "M" : p.stern !== "M"))
-      && (!gem.checked || p.dl === 0)
-      && (!atm.checked || (p.noten[iAtm] != null && p.noten[iAtm] >= 0.5))
-      && (!frei.checked || !p.gebunden));
-    const nz = v => v == null ? -1 : v;
-    const s = sort.value;
-    rows.sort((a,b)=>
-      s === "lj" ? (a.lj == null) - (b.lj == null) || a.lj - b.lj :
-      s === "g1" ? Math.abs(a.g-1) - Math.abs(b.g-1) :
-      s === "chance" ? b.chance - a.chance || nz(b.erw) - nz(a.erw) :
-      s === "qual" ? nz(b.qual) - nz(a.qual) :
-      nz(wert(b)) - nz(wert(a)));
-    return rows;
+  const name = k => P[k.i][F.name], lj = k => P[k.i][F.lj], gv = k => P[k.i][F.g];
+  const hinweise = k => HINWEIS_TEXT.filter((_,j)=>k.L[12] & (1<<j));
+  const UMFANG = [
+    ["vorschlag", "Vorschlag: Stufe A, Mindestgüte 50", k=>k.stufe === "A" && k.L[4] >= 50],
+    ["a", "alle der Stufe A", k=>k.stufe === "A"],
+    ["abc", "Stufen A bis C", k=>k.stufe !== ""],
+    ["alle", "alle bewertbaren", ()=>true]];
+  const GRUPPEN = [
+    ["stufe", "Stufe", k=>k.stufe, v=>STUFE_NAME[v], ["A","B","C",""]],
+    ["ek", "Entfernung", k=>k.ek, v=>DATA.kurz_entfernung[v], [0,1,2,3,4,5]],
+    ["stern", "Stern", k=>k.stern || "", v=>STERN_NAME[v] || v, ["M","K","G","F","A/B",""]]];
+  const SORT = [["erw","Erwartungswert"],["erw_ohne","ohne Atmosphärennote"],["lj","Entfernung"],["chance","Chance"],
+                ["qual","Qualität"],["g1","Schwerkraft nah an 1 g"],["name","Name"]];
+  const G_TEXT = {komfort:"0,8 bis 1,2 g", bis15:"bis 1,5 g"};
+  const START = {umfang:"vorschlag", g:"alle", sort:"erw"};
+  const S = {umfang:START.umfang, g:START.g, sort:START.sort, stufe:new Set(), ek:new Set(), stern:new Set()};
+
+  const imUmfang = k => UMFANG.find(u=>u[0]===S.umfang)[2](k);
+  function passt(k, ohne){
+    if (!imUmfang(k)) return false;
+    for (const [key,,get] of GRUPPEN) if (key !== ohne && S[key].size && !S[key].has(get(k))) return false;
+    if (k.L[0] < +chance.value) return false;
+    const g = gv(k);
+    if (S.g !== "alle" && (g == null || (S.g === "komfort" ? !(g >= 0.8 && g <= 1.2) : !(g <= 1.5)))) return false;
+    if (gem.checked && k.dl !== 0) return false;
+    if (atm.checked && !(k.noten[iAtm] != null && k.noten[iAtm] >= 0.5)) return false;
+    if (frei.checked && k.gebunden) return false;
+    return true;
   }
-  function karte(p, i){
-    const noten = DATA.teilnoten.map((k,j)=>{ const v = p.noten[j];
-      return `<div class="kc-note${v != null && v < .5 ? " schwach" : ""}"><div class="saeule"><i style="height:${v == null ? 0 : Math.round(v*100)}%"></i></div>${NOTE_NAME[k]}<b>${v == null ? "–" : fmtN(v,2)}</b></div>`; }).join("");
-    const spanne = p.q05 != null ? `<u style="left:${p.q05}%;width:${Math.max(1, p.q95-p.q05)}%"></u>` : "";
-    const tags = [`<span class="tag k${p.kl}">${KL_TEXT[p.kl]}</span>`, `<span class="tag">${DL_TEXT[p.dl]}</span>`];
-    if (p.risiko && RISIKO[p.risiko]) tags.push(`<span class="tag">${RISIKO[p.risiko](p)}</span>`);
-    if (p.gebunden) tags.push(`<span class="tag">wahrscheinlich gezeitengebunden</span>`);
-    if (p.umstritten) tags.push(`<span class="tag k0">Existenz umstritten</span>`);
-    const w = wert(p);
-    return `<article class="kc k${p.kl}">
-      <div class="kc-kopf"><span class="kc-rang">${i+1}.</span>
-        <div class="kc-name"><h4>${p.name}</h4><small>${STERN_TEXT[p.stern] || "Stern unbekannt"} · ${p.lj == null ? "Entfernung unbekannt" : fmtG(p.lj)+" Lichtjahre"}${p.jahr ? " · entdeckt "+p.jahr : ""}</small></div>
-        <div class="kc-wert"><b>${w == null ? "–" : fmtN(w,0)}</b><span>${sort.value === "erw_ohne" ? "ohne Atm." : "Erwartung"}</span></div></div>
-      <div class="kc-zeile"><span>Chance</span><div class="kc-bahn"><i style="width:${p.chance}%"></i></div><b>${p.chance} %</b></div>
-      <div class="kc-zeile"><span>Qualität</span><div class="kc-bahn"><i style="width:${p.qual == null ? 0 : p.qual}%"></i>${spanne}</div><b>${p.qual == null ? "–" : fmtN(p.qual,0)} <small>${p.q05 != null ? p.q05+" bis "+p.q95 : ""}</small></b></div>
-      <div class="kc-noten">${noten}</div>
-      <div class="kc-fakten">Schwerkraft <b>${fmtG(p.g)} g</b> (${fmtG(p.g05)} bis ${fmtG(p.g95)}) · Radius <b>${fmtG(p.r)}</b> · Masse <b>${fmtG(p.m)}</b> · Licht <b>${fmtG(p.s)}×</b></div>
-      <div class="kc-tags">${tags.join("")}</div></article>`;
+  const nz = v => v == null ? -1 : v;
+  const nachName = (a,b) => name(a).localeCompare(name(b), "de", {numeric:true});
+  function sortieren(rows){
+    const s = S.sort;
+    return rows.sort((a,b)=>
+      s === "name" ? nachName(a,b) :
+      s === "lj" ? ((lj(a) == null) - (lj(b) == null) || lj(a) - lj(b) || nachName(a,b)) :
+      s === "g1" ? ((gv(a) == null) - (gv(b) == null) || Math.abs(gv(a)-1) - Math.abs(gv(b)-1) || nachName(a,b)) :
+      s === "chance" ? (b.L[0] - a.L[0] || b.L[3] - a.L[3]) :
+      s === "qual" ? nz(b.qual) - nz(a.qual) :
+      s === "erw_ohne" ? nz(b.L[15]) - nz(a.L[15]) :
+      b.L[3] - a.L[3] || nachName(a,b));
+  }
+  const pct = v => Math.max(0, Math.min(100, v)) + "%";
+  const skala = (wert, von, bis) => `<span class="kc-skala" aria-hidden="true"><span class="kc-band" style="left:${pct(von)};width:${Math.max(1, bis-von)}%"></span><span class="kc-strich" style="left:${pct(wert)}"></span></span>`;
+  const dez = v => v == null ? "–" : v.toLocaleString("de-DE", {maximumSignificantDigits:4});
+  function karte(k){
+    const L = k.L, g = gv(k), e = lj(k);
+    const noten = DATA.teilnoten.map((n,j)=>{ const v = k.noten[j];
+      return `<div class="kc-note${v != null && v < .5 ? " schwach" : ""}"><div class="saeule"><i style="height:${v == null ? 0 : Math.round(v*100)}%"></i></div>${NOTE_NAME[n]}<b>${v == null ? "–" : fmtN(v,2)}</b></div>`; }).join("");
+    const qspanne = k.q05 != null ? `<u style="left:${k.q05}%;width:${Math.max(1, k.q95-k.q05)}%"></u>` : "";
+    const hw = hinweise(k);
+    const tags = [`<span class="tag k${k.kl}">${KL_TEXT[k.kl]}</span>`, `<span class="tag">${DL_TEXT[k.dl]}</span>`];
+    if (k.risiko && RISIKO[k.risiko]) tags.push(`<span class="tag">${RISIKO[k.risiko](k)}</span>`);
+    if (k.gebunden) tags.push(`<span class="tag">wahrscheinlich gezeitengebunden</span>`);
+    return `<article class="kc k${k.kl}" aria-label="${esc(name(k))}">
+      <div class="kc-kopf"><div class="kc-name"><h4>${esc(name(k))}</h4><small>${STERN_NAME[k.stern || ""]} · Rang ${L[6]} von ${fmt(K.length)}${k.jahr ? " · entdeckt "+k.jahr : ""}</small></div>
+        ${k.stufe ? `<span class="kc-stufe ${k.stufe}">${STUFE_NAME[k.stufe]}</span>` : `<span class="kc-stufe">keine Stufe</span>`}</div>
+      <div class="kc-ent"><span class="kc-lab">Entfernung</span><div class="gross">${e == null ? "unbekannt" : fmtG(e)}${e == null ? "" : "<span>Lichtjahre</span>"}</div>
+        <span class="kc-sp">${L[13] != null ? `Spanne ${dez(L[13])} bis ${dez(L[14])} Lj` : "ohne Fehlerangabe"}</span></div>
+      <div class="kc-w"><span class="kc-lab">Erwartungswert</span><div class="wert">${fmtN(L[3],0)}<span>von 100</span></div>${skala(L[3], L[4], L[5])}
+        <span class="kc-sp">${fmtN(L[4],0)} bis ${fmtN(L[5],0)} über die sechs Rechnungen · ohne Atmosphärennote ${L[15] == null ? "–" : fmtN(L[15],0)}</span></div>
+      <div class="kc-w"><span class="kc-lab">Chance</span><div class="wert">${L[0]} %</div>${skala(L[0], L[1], L[2])}
+        <span class="kc-sp">${L[1]} bis ${L[2]} % je nach Gesteinsannahme</span></div>
+      <div class="kc-w"><span class="kc-lab">Schwerkraft <span class="kc-art${L[11] ? " gemessen" : ""}">${L[11] ? "gemessen" : "geschätzt"}</span></span>
+        <div class="wert">${g == null ? "–" : fmtG(g)+" g"}</div><span class="kc-sp">${L[9] != null ? `${fmtG(L[9])} bis ${fmtG(L[10])} g` : "ohne Spanne"}</span></div>
+      <div class="kc-hw">Datenhinweise: ${hw.length ? hw.map(h=>`<span class="h">${h}</span>`).join("") : "<b>keine</b>"}</div>
+      <div class="kc-tags">${tags.join("")}</div>
+      <details class="kc-mehr"><summary>Qualität und Teilnoten</summary><div class="kc-mehr-inhalt">
+        <div class="kc-zeile"><span>Qualität</span><div class="kc-bahn"><i style="width:${k.qual == null ? 0 : k.qual}%"></i>${qspanne}</div><b>${k.qual == null ? "–" : fmtN(k.qual,0)} <small>${k.q05 != null ? k.q05+" bis "+k.q95 : ""}</small></b></div>
+        <div class="kc-noten">${noten}</div>
+        <div class="kc-fakten">Radius <b>${fmtG(P[k.i][F.r])}</b> · Masse <b>${fmtG(k.m)}</b> · Licht <b>${fmtG(P[k.i][F.s])}×</b></div>
+      </div></details></article>`;
   }
   let aktuell = [];
   function render(){
     chanceOut.textContent = chance.value + " %";
-    aktuell = auswahl();
-    const nk = aktuell.filter(p=>p.kl===2).length;
-    zahl.innerHTML = `<b>${aktuell.length}</b> von ${K.length} Planeten erfüllen die Bedingungen · davon <b>${nk}</b> Kandidaten`;
+    // Auswahl-Umfang mit Anzahl
+    $("#kf-umfang").innerHTML = UMFANG.map(([v, text, f])=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${S.umfang===v}"><b>${fmt(K.filter(f).length)}</b>${text}</button>`).join("");
+    // Gruppen: nur Kategorien, die im Umfang vorkommen; Zahl unter den übrigen Filtern
+    GRUPPEN.forEach(([key,, get, text, reihe])=>{
+      const box = document.querySelector(`#kurz [data-g="${key}"]`), da = new Set(K.filter(imUmfang).map(get));
+      box.innerHTML = reihe.filter(v=>da.has(v) || S[key].has(v)).map(v=>{
+        const n = K.filter(k=>passt(k, key) && get(k) === v).length;
+        return `<button class="chip${n ? "" : " leer"}" type="button" data-v="${v}" aria-pressed="${S[key].has(v)}">${esc(text(v))}<span>${n}</span></button>`; }).join("");
+    });
+    $("#kf-g").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v === S.g));
+    $("#kf-sort").innerHTML = SORT.map(([v,t])=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${S.sort===v}">${t}</button>`).join("");
+    // aktive Filter als Chips zum Entfernen
+    const teile = [];
+    GRUPPEN.forEach(([key, titel,, text])=>S[key].forEach(v=>teile.push([`${titel}: ${text(v)}`, ()=>S[key].delete(v)])));
+    if (+chance.value > 0) teile.push([`Chance ab ${chance.value} %`, ()=>{ chance.value = 0; }]);
+    if (S.g !== "alle") teile.push([`Schwerkraft ${G_TEXT[S.g]}`, ()=>{ S.g = "alle"; }]);
+    if (gem.checked) teile.push(["Masse und Radius gemessen", ()=>{ gem.checked = false; }]);
+    if (atm.checked) teile.push(["Atmosphärennote ab 0,5", ()=>{ atm.checked = false; }]);
+    if (frei.checked) teile.push(["ohne Gezeitenbindung", ()=>{ frei.checked = false; }]);
+    entfernen = teile.map(t=>t[1]);
+    aktiv.innerHTML = teile.length ? teile.map(([t],i)=>`<span class="teil">${esc(t)}<button type="button" data-i="${i}" aria-label="Filter entfernen: ${esc(t)}">×</button></span>`).join("")
+      + `<button class="los" type="button" data-alle="1">alle aufheben</button>` : "";
+    aktuell = sortieren(K.filter(k=>passt(k)));
+    const nk = aktuell.filter(k=>k.kl===2).length, basis = K.filter(imUmfang).length;
+    zahl.innerHTML = `<b>${fmt(aktuell.length)}</b> von ${fmt(basis)} Planeten der Auswahl · davon <b>${fmt(nk)}</b> Kandidaten`;
     liste.innerHTML = aktuell.length ? aktuell.map(karte).join("")
-      : `<div class="kurz-leer">Kein Planet erfüllt alle Bedingungen zugleich. Lockern Sie einen Filter, zum Beispiel die Entfernung oder die Schwerkraft.</div>`;
+      : `<div class="kurz-leer">Kein Planet erfüllt alle Bedingungen zugleich. Lockern Sie einen Filter oder erweitern Sie die Auswahl.</div>`;
   }
-  document.querySelectorAll("#kurz .seg").forEach(grp=>grp.addEventListener("click", ev=>{
+  let entfernen = [];
+  $("#kurz").addEventListener("click", ev=>{
     const b = ev.target.closest("button"); if (!b) return;
-    seg[grp.dataset.f] = b.dataset.v;
-    grp.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); render();
-  }));
-  [chance, sort, gem, atm, frei].forEach(e=>e.addEventListener("input", render));
-  $("#kurz-reset").addEventListener("click", ()=>{
-    chance.value = START.chance; sort.value = START.sort; gem.checked = atm.checked = frei.checked = false;
-    Object.assign(seg, {ent:START.ent, g:START.g, stern:START.stern});
-    document.querySelectorAll("#kurz .seg").forEach(grp=>grp.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.v === START[grp.dataset.f])));
+    const box = b.parentElement;
+    if (box.id === "kf-umfang") S.umfang = b.dataset.v;
+    else if (box.id === "kf-sort") S.sort = b.dataset.v;
+    else if (box.id === "kf-g") S.g = b.dataset.v;
+    else if (box.dataset.g){ const key = box.dataset.g, v = key === "ek" ? +b.dataset.v : b.dataset.v;
+      S[key].has(v) ? S[key].delete(v) : S[key].add(v); }
+    else if (b.dataset.i != null && box.classList.contains("teil")) entfernen[+b.dataset.i]();
+    else if (b.dataset.alle) entfernen.forEach(f=>f());
+    else return;
     render();
   });
+  [chance, gem, atm, frei].forEach(e=>e.addEventListener("input", render));
+  function zuruecksetzen(umfang){
+    chance.value = 0; gem.checked = atm.checked = frei.checked = false;
+    Object.assign(S, {umfang: umfang || START.umfang, g:START.g, sort:START.sort});
+    GRUPPEN.forEach(([key])=>S[key].clear());
+    render();
+  }
+  $("#kurz-reset").addEventListener("click", ()=>zuruecksetzen());
   $("#kurz-csv").addEventListener("click", ()=>{
-    const kopf = ["Platz","Planet","Urteil","Erwartungswert","Erwartungswert ohne Atmosphaerennote","Chance %","Qualitaet","Qualitaet von","Qualitaet bis",
-      "Entfernung Lichtjahre","Sternklasse","Schwerkraft g","Schwerkraft von","Schwerkraft bis","Radius Erdradien","Masse Erdmassen","Einstrahlung Erde=1",
-      ...DATA.teilnoten.map(k=>"Note "+k),"Datenlage","Gezeitenbindung wahrscheinlich"];
+    const kopf = ["Platz","Planet","Urteil","Shortlist-Stufe","Erwartungswert","Erwartungswert min","Erwartungswert max","Erwartungswert ohne Atmosphaerennote",
+      "Chance %","Chance streng %","Chance grosszuegig %","Rang","Rang bester","Rang schlechtester","Qualitaet","Qualitaet von","Qualitaet bis",
+      "Entfernung Lichtjahre","Entfernung von","Entfernung bis","Sternklasse","Schwerkraft g","Schwerkraft von","Schwerkraft bis","Schwerkraft gemessen",
+      "Radius Erdradien","Masse Erdmassen","Einstrahlung Erde=1",...DATA.teilnoten.map(k=>"Note "+k),"Datenlage","Gezeitenbindung wahrscheinlich","Datenhinweise"];
     const de = v => v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : `"${String(v).replace(/"/g,'""')}"`;
-    const zeilen = aktuell.map((p,i)=>[i+1, p.name, KL_TEXT[p.kl], p.erw, p.erw_ohne, p.chance, p.qual, p.q05, p.q95, p.lj, p.stern, p.g, p.g05, p.g95, p.r, p.m, p.s,
-      ...p.noten, DL_TEXT[p.dl], p.gebunden ? "ja" : "nein"].map(de).join(";"));
-    const blob = new Blob(["\ufeff" + kopf.join(";") + "\r\n" + zeilen.join("\r\n")], {type:"text/csv;charset=utf-8"});
+    const zeilen = aktuell.map((k,i)=>{ const L = k.L;
+      return [i+1, name(k), KL_TEXT[k.kl], k.stufe, L[3], L[4], L[5], L[15], L[0], L[1], L[2], L[6], L[7], L[8], k.qual, k.q05, k.q95,
+        lj(k), L[13], L[14], k.stern, gv(k), L[9], L[10], L[11] ? "ja" : "nein", P[k.i][F.r], k.m, P[k.i][F.s],
+        ...k.noten, DL_TEXT[k.dl], k.gebunden ? "ja" : "nein", hinweise(k).join(", ")].map(de).join(";"); });
+    const blob = new Blob(["﻿" + kopf.join(";") + "\r\n" + zeilen.join("\r\n")], {type:"text/csv;charset=utf-8"});
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "zweite-erde-shortlist.csv";
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
   });
   render();
+  return {zuruecksetzen};
+})();
+
+/* ================================================================
+   Kapitel „Selbst sieben“: Code und Daten des Planeten-Siebs (assets/zweite-erde/) laden, sobald das Kapitel
+   in die Nähe kommt. Namen und Messwerte kommen aus P, die Zusatzwerte der Liste aus der Shortlist.
+================================================================ */
+(function siebKapitel(){
+  const box = $("#sieb"); let gestartet = false;
+  function start(){
+    if (gestartet) return; gestartet = true;
+    const weg = window.SIEB_DATEN.weg, n = weg[weg.length-1].n;
+    PlanetenSieb.mount(box, {
+      daten: window.SIEB_DATEN, id: "sieb",
+      basis: P.map(p=>[p[F.name], p[F.lj], p[F.r], p[F.g], p[F.s]]),
+      liste: Object.fromEntries(DATA.kurzliste.map(k=>[k.i, k.L])),
+      ende: {href: "#shortlist", text: `zu den ${fmt(n)} Karten der Shortlist ↓`, klick: ()=>kurzliste.zuruecksetzen()}});
+  }
+  function fehler(){ box.querySelector(".sieb-laedt").textContent = "Das Planeten-Sieb ließ sich nicht laden. Bitte die Seite neu laden."; }
+  function laden(){
+    if (window.SIEB_DATEN && window.PlanetenSieb) return start();
+    const quellen = (box.dataset.laden || "").split(/\s+/).filter(Boolean);
+    let offen = quellen.length;
+    if (!offen) return fehler();
+    box.querySelector(".sieb-laedt").textContent = "Das Planeten-Sieb lädt …";
+    quellen.forEach(src=>{
+      const sc = document.createElement("script"); sc.src = src; sc.async = false;
+      sc.onload = ()=>{ if (--offen === 0) start(); }; sc.onerror = fehler;
+      document.head.appendChild(sc);
+    });
+  }
+  if (!("IntersectionObserver" in window)) laden();
+  else new IntersectionObserver((es, obs)=>{ if (es.some(e=>e.isIntersecting)){ obs.disconnect(); laden(); } }, {rootMargin:"1600px 0px"}).observe(box);
+})();
+
+/* ================================================================
+   Kapitel-Navigation: Fortschrittsbalken oben, Punkte am rechten Rand (nur breite Fenster)
+================================================================ */
+(function kapitelNav(){
+  const KAP = [["start","Start"],["prolog","Prolog"],["akt-1","Akt 1 · Der Katalog"],["akt-2","Akt 2 · Das Sieb"],
+    ["akt-3","Akt 3 · Die Schwerkraft"],["akt-4","Akt 4 · Chance mal Qualität"],["akt-5","Akt 5 · Die Rangliste"],
+    ["probe-kapitel","Die Probe"],["selbst-sieben","Selbst sieben"],["shortlist","Die Shortlist"],["atlas-kapitel","Der Atlas"],
+    ["fazit","Fazit"],["grenzen","Grenzen"],["appendix","Methoden & Daten"]].filter(([id])=>document.getElementById(id));
+  const nav = $(".kapitel"), balken = $(".fortschritt i");
+  nav.querySelector("ol").innerHTML = KAP.map(([id,t])=>`<li><a href="#${id}"><span>${t}</span><i></i></a></li>`).join("");
+  const links = [...nav.querySelectorAll("a")];
+  let geplant = false, aktiv = -1;
+  function lauf(){
+    geplant = false;
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    balken.style.transform = `scaleX(${h > 0 ? Math.min(1, y/h) : 0})`;
+    document.body.classList.toggle("zeigen", y > innerHeight*0.6);
+    let i = 0;
+    KAP.forEach(([id],j)=>{ if (document.getElementById(id).getBoundingClientRect().top < innerHeight*0.4) i = j; });
+    if (i !== aktiv){ aktiv = i; links.forEach((a,j)=>a.setAttribute("aria-current", j === i ? "true" : "false")); }
+  }
+  addEventListener("scroll", ()=>{ if (!geplant){ geplant = true; requestAnimationFrame(lauf); } }, {passive:true});
+  addEventListener("resize", lauf);
+  lauf();
 })();
 
 /* ================================================================

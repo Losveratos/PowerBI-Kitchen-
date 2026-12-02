@@ -1,0 +1,106 @@
+/* Planeten-Sieb · gemeinsame Gestaltung für zweite-erde-analyse.html und das Kapitel „Selbst sieben“ der Story.
+   Nutzt die Farbvariablen der Seite (--bg, --surface, --ink, --ink-2, --muted, --muted-chart, --grid, --amber,
+   --amber-soft, --ring, --sans, --mono) und setzt nur eigene Klassen mit Vorsilbe sb-. */
+.sieb{--sb-axis:#5a5955;--sb-dunkel:#22211d;min-width:0}
+.sieb .sb-lab{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-chart);margin-bottom:8px}
+
+/* Der geführte Weg */
+.sieb .sb-weg{background:var(--surface);border:1px solid var(--ring);border-top:2px solid var(--amber-soft);padding:18px 20px 16px;margin-bottom:14px;min-width:0}
+.sieb .sb-weg-zeile{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;position:relative}
+.sieb .sb-weg-zeile button{flex:1 1 118px;text-align:left;background:var(--bg);border:1px solid var(--ring);color:var(--ink-2);font-family:var(--sans);font-size:13px;line-height:1.3;padding:9px 11px;cursor:pointer;min-height:58px}
+.sieb .sb-weg-zeile button b{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);margin-bottom:3px;letter-spacing:.06em}
+.sieb .sb-weg-zeile button:hover{border-color:rgba(255,255,255,.34);color:var(--ink)}
+.sieb .sb-weg-zeile button[aria-current="step"]{border-color:var(--amber-soft);color:var(--ink);background:var(--sb-dunkel)}
+.sieb .sb-weg-zeile button[aria-current="step"] b{color:var(--amber-soft)}
+.sieb .sb-weg-text{display:flex;gap:14px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.sieb .sb-weg-text p{flex:1 1 420px;font-size:15px;line-height:1.6;color:var(--ink-2);min-height:3.2em;margin:0}
+.sieb .sb-weg-text p b{color:var(--ink);font-family:var(--mono);font-weight:600}
+.sieb .sb-knoepfe{display:flex;gap:8px;flex-wrap:wrap}
+.sieb .sb-knopf{display:inline-block;background:transparent;border:1px solid var(--ring);color:var(--ink-2);font-family:var(--mono);font-size:12.5px;line-height:1.3;padding:10px 15px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.sieb .sb-knopf:hover{color:var(--ink);border-color:rgba(255,255,255,.34)}
+.sieb .sb-knopf.haupt{background:var(--amber-soft);border-color:var(--amber-soft);color:#16140f;font-weight:600}
+.sieb .sb-knopf.haupt:hover{background:#ffd27a;color:#16140f}
+.sieb .sb-knopf:disabled{opacity:.35;cursor:default}
+.sieb .sb-knopf[hidden]{display:none}
+.sieb button:focus-visible,.sieb select:focus-visible,.sieb a:focus-visible{outline:2px solid var(--amber-soft);outline-offset:2px}
+
+/* Stellschrauben */
+.sieb .sb-regler{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:flex-end;margin:0 0 10px}
+.sieb .sb-regler label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-chart);display:flex;flex-direction:column;gap:6px}
+.sieb .sb-regler select{background:var(--surface);border:1px solid var(--ring);color:var(--ink);font-family:var(--mono);font-size:13px;letter-spacing:0;text-transform:none;padding:9px 10px;min-width:210px;border-radius:0}
+.sieb .sb-hilfe{font-size:12.5px;line-height:1.55;color:var(--muted);margin:10px 2px 0;min-height:1.5em}
+
+/* Stand und Spur der Eingrenzung */
+.sieb .sb-stand{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.sieb .sb-zahl{font-family:var(--mono);font-size:13.5px;color:var(--muted-chart)}
+.sieb .sb-zahl b{color:var(--ink);font-size:22px;font-weight:600;margin-right:4px;font-variant-numeric:tabular-nums}
+.sieb .sb-spur{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:12px;min-width:0}
+.sieb .sb-teil{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--amber);color:var(--amber-soft);padding:5px 6px 5px 10px;max-width:100%}
+.sieb .sb-teil button{background:none;border:0;color:var(--amber-soft);font:inherit;cursor:pointer;padding:0 5px;font-size:14px;line-height:1}
+.sieb .sb-teil button:hover{color:var(--ink)}
+.sieb .sb-leer{color:var(--muted)}
+
+/* Bühne */
+.sieb .sb-buehne{position:relative;background:var(--surface);border:1px solid var(--ring)}
+.sieb .sb-buehne canvas{display:block;width:100%;height:500px;cursor:crosshair}
+.sieb .sb-faecher{position:relative;height:96px;border-top:1px solid var(--sb-axis)}
+.sieb .sb-fach{position:absolute;top:0;padding:8px 3px 0;text-align:center;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}
+.sieb .sb-nur{display:block;width:100%;background:none;border:0;color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.25;cursor:pointer;padding:2px 0 3px;min-height:38px}
+.sieb .sb-nur small{display:block;font-family:var(--mono);font-size:12px;color:var(--amber-soft);font-variant-numeric:tabular-nums}
+.sieb .sb-nur:hover{color:var(--amber-soft)}
+.sieb .sb-ohne{background:none;border:1px solid var(--ring);color:var(--muted-chart);font-family:var(--mono);font-size:10.5px;padding:3px 7px;cursor:pointer;margin-top:4px}
+.sieb .sb-ohne:hover{color:var(--ink);border-color:rgba(255,255,255,.34)}
+.sieb .sb-fach.einzeln .sb-nur{cursor:default}
+.sieb .sb-fach.einzeln .sb-nur:hover{color:var(--ink)}
+.sieb .sb-legende{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 16px;border-top:1px solid var(--grid);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.sieb .sb-legende span{display:inline-flex;align-items:center;gap:6px}
+.sieb .sb-legende i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.sieb .sb-legende b{font-weight:400;color:var(--muted)}
+.sieb .sb-tipp{font-size:13px;line-height:1.55;color:var(--muted);margin:10px 2px 0}
+.sb-tip{position:fixed;left:0;top:0;pointer-events:none;background:#222320;border:1px solid rgba(255,255,255,.14);padding:8px 11px;font-family:var(--mono);font-size:12px;color:#fff;opacity:0;transition:opacity .12s ease;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.5);line-height:1.55;max-width:min(340px,calc(100vw - 16px))}
+.sb-tip .l{color:#898781}
+
+/* Liste */
+.sieb .sb-liste{margin-top:34px}
+.sieb .sb-liste-kopf{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
+.sieb .sb-liste-kopf h2,.sieb .sb-liste-kopf h3{font-family:var(--sans);font-weight:700;font-size:clamp(20px,2.6vw,26px);line-height:1.25;letter-spacing:-.015em;color:var(--ink);margin:0 0 6px}
+.sieb .sb-liste-kopf p{font-size:14px;line-height:1.55;color:var(--muted-chart);max-width:640px;margin:0}
+.sieb .sb-liste-wrap{overflow-x:auto;border:1px solid var(--ring);background:var(--surface)}
+.sieb table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px;min-width:900px}
+.sieb caption{text-align:left;padding:10px 12px;color:var(--muted);font-size:12px;caption-side:bottom}
+.sieb th{background:#222320;text-align:right;color:var(--muted-chart);font-weight:400;padding:0;border-bottom:1px solid var(--sb-axis);white-space:nowrap}
+.sieb th button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:10px;width:100%;text-align:inherit}
+.sieb th button:hover{color:var(--ink)}
+.sieb th.links{text-align:left;padding:10px}
+.sieb th:first-child,.sieb td:first-child{text-align:left}
+.sieb th[aria-sort="descending"] button::after{content:" ▾";color:var(--amber-soft)}
+.sieb th[aria-sort="ascending"] button::after{content:" ▴";color:var(--amber-soft)}
+.sieb td{padding:9px 10px;border-bottom:1px solid var(--grid);text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums;vertical-align:top;line-height:1.45}
+.sieb td small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.sieb td.nm{color:var(--ink);font-family:var(--sans);font-size:14.5px;font-weight:600}
+.sieb td.nm small{font-family:var(--mono);font-weight:400}
+.sieb td.hw{text-align:left;font-size:11.5px;color:var(--muted-chart);max-width:220px;white-space:normal}
+.sieb td.links{text-align:left}
+.sieb td .gross{color:var(--ink);font-size:14px;font-weight:600}
+.sieb .sb-marke{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:400;padding:1px 6px;border:1px solid var(--ring);color:var(--ink-2);margin-right:6px;vertical-align:2px}
+.sieb .sb-marke.A{border-color:#fff3c4;color:#fff3c4}.sieb .sb-marke.B{border-color:var(--amber-soft);color:var(--amber-soft)}.sieb .sb-marke.C{border-color:#86b6ef;color:#86b6ef}
+.sieb .sb-wartet{background:var(--surface);border:1px solid var(--ring);padding:26px 22px;font-size:15px;line-height:1.6}
+.sieb .sb-wartet b{color:var(--ink)}
+.sieb .sb-kopie{width:100%;height:160px;margin-bottom:12px;background:var(--surface);color:var(--ink);border:1px solid var(--ring);font-family:var(--mono);font-size:12px;padding:10px}
+.sieb .sb-gemeldet{font-family:var(--mono);font-size:12px;color:var(--amber-soft);margin-left:8px}
+
+@media (max-width:760px){
+  .sieb .sb-weg{padding:14px 12px 12px}
+  .sieb .sb-regler label{flex:1 1 150px}
+  .sieb .sb-regler select{min-width:0;width:100%}
+  .sieb .sb-buehne canvas{height:400px}
+  .sieb .sb-faecher{height:128px}
+  .sieb .sb-fach{padding-left:1px;padding-right:1px}
+  .sieb .sb-nur{font-size:10.5px;line-height:1.2;min-height:44px}
+  .sieb .sb-nur small{font-size:11px}
+  .sieb .sb-ohne{font-size:10px;padding:4px 5px}
+  .sieb .sb-weg-zeile{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  .sieb .sb-weg-zeile button{flex:0 0 138px;min-height:62px;scroll-snap-align:start}
+  .sieb .sb-weg-text p{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){.sieb *,.sb-tip{transition:none!important}}

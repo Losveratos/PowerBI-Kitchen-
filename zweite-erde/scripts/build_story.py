@@ -6,6 +6,11 @@
 Liest   data/bewertung.csv, data/ergebnis.json, data/planeten.csv, data/kriterien_quellen.json, data/annahmen.json
 Schreibt data/story_data.json (alles, was die Seite zeichnet) und ../zweite-erde-story.html
 
+Das Kapitel „Selbst sieben“ lädt Code und Daten des Planeten-Siebs aus assets/zweite-erde/ (von build_analyse.py,
+das deshalb vorher laufen muss). Namen und Messwerte bringt die Story selbst mit: Die Planetenliste `p` steht dafür
+in derselben Reihenfolge wie data/analyse/planeten_analyse.csv, und die Shortlist trägt je Planet die Zusatzwerte
+der Liste (`L`). So steht nichts doppelt auf der Seite.
+
 Regel: Keine Kennzahl steht als Ziffer im Text der Vorlage. Zahlen sind Platzhalter `{{name}}` und kommen aus
 `zahlen` in story_data.json; ein Platzhalter ohne Wert bricht den Lauf ab. Ausnahmen sind feste Grenzwerte aus
 der Literatur (4 g, 3 Erdradien, 95 %) und Jahreszahlen.
@@ -23,11 +28,13 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import model  # noqa: E402
+import build_analyse  # noqa: E402
 
 VORLAGE = ROOT / "story_template.html"
 AUSGABE = ROOT.parent / "zweite-erde-story.html"
 MARKE_DATEN = "/*__DATA__*/null"
 MARKE_QUELLEN = "<!--__QUELLEN__-->"
+MARKE_V = "__SIEB_V__"      # Fingerabdruck von assets/zweite-erde/sieb*.{js,css}, siehe build_analyse.sieb_version()
 
 KLASSEN = ["sicher_ausgeschlossen", "eher_nicht", "kandidat", "nicht_bewertbar"]
 SIEB = ["zu_heiss", "kein_fester_boden", "zu_kalt", "stern", "schwerkraft", "luftlos"]      # Reihenfolge des Siebs
@@ -69,6 +76,13 @@ def main():
     b = b[b["im_wettbewerb"]].reset_index(drop=True)
     pl = pd.read_csv(DATA / "planeten.csv", usecols=["pl_name", "ra", "dec"])
     b = b.merge(pl, on="pl_name", how="left", validate="one_to_one")
+    # Reihenfolge des Analyse-Datasets: Index i ist derselbe Planet wie im Planeten-Sieb
+    ana = build_analyse.lade_analyse()
+    if set(ana["planet"]) != set(b["pl_name"]) or len(ana) != len(b):
+        sys.exit("Planeten der Bewertung und des Analyse-Datasets stimmen nicht überein")
+    pos = {n: i for i, n in enumerate(ana["planet"])}
+    b = b.assign(_i=b["pl_name"].map(pos)).sort_values("_i").reset_index(drop=True)
+    b["lj_analyse"] = ana["entfernung_lj"].to_numpy()
     erg = json.loads((DATA / "ergebnis.json").read_text(encoding="utf-8"))
     quellen, ann = model.lade_parameter()
     lauf_sicher = ann["lauf"]["schwelle_sicher"]
@@ -110,7 +124,7 @@ def main():
             n(r["masse_me_median"], lambda v: sig(v, 3)),
             n(r["schwerkraft_g_median"], lambda v: sig(v, 3)),
             n(r["einstrahlung_mittel_median"], lambda v: sig(v, 3)),
-            n(r["sy_dist"], lambda v: sig(v * LJ_JE_PARSEC, 3)),
+            n(r["lj_analyse"], lambda v: sig(v, 3)),          # wie im Planeten-Sieb (build_analyse.basis_zeile)
             DATENLAGE.index(r["datenlage"]),
             r["sternklasse"] if isinstance(r["sternklasse"], str) else "",
             METHODEN.index(r["discoverymethod"]) if r["discoverymethod"] in METHODEN else 2,
@@ -134,23 +148,39 @@ def main():
         "gemessen": r["datenlage"] == DATENLAGE[0],
     } for _, r in oben.iterrows()]
 
-    # ---------- Shortlist: alle Planeten ohne sicheren Ausschluss, mit allem, was die Filter und Karten brauchen
+    # ---------- Shortlist: alle Planeten ohne sicheren Ausschluss, mit allem, was die Filter und Karten brauchen.
+    # Name, Entfernung, Radius, Schwerkraft und Licht stehen in `p` (Index i), Chance, Erwartungswert mit Spanne,
+    # Rang, Schwerkraft-Spanne, Datenhinweise und Entfernungsspanne in L (dieselben Werte wie die Liste im Sieb).
+    ENT_GRENZEN = [20, 50, 100, 500]
+    ek = build_analyse.stufen(ana["entfernung_lj"], ENT_GRENZEN)
+    STUFE = {"A_kern": "A", "B_erweitert": "B", "C_beobachten": "C"}
     kurz = b[b["klasse"].isin(["kandidat", "eher_nicht"])].sort_values(
         ["erwartungswert", "chance"], ascending=False, na_position="last")
-    kurzliste = [{
-        "name": r["pl_name"], "kl": KLASSEN.index(r["klasse"]),
-        "chance": round(100 * r["chance"]), "qual": n(r["qualitaet"], lambda v: round(v, 1)),
-        "q05": n(r["qualitaet_p05"], lambda v: round(v)), "q95": n(r["qualitaet_p95"], lambda v: round(v)),
-        "erw": round(r["erwartungswert"], 1), "erw_ohne": n(r["erwartungswert_ohne_atmosphaerennote"], lambda v: round(v, 1)),
-        "lj": n(r["sy_dist"], lambda v: sig(v * LJ_JE_PARSEC, 3)), "stern": r["sternklasse"],
-        "g": sig(r["schwerkraft_g_median"], 3), "g05": sig(r["schwerkraft_g_p05"], 2), "g95": sig(r["schwerkraft_g_p95"], 2),
-        "r": sig(r["radius_re_median"], 3), "m": sig(r["masse_me_median"], 3), "s": sig(r["einstrahlung_mittel_median"], 3),
-        "noten": [n(r["note_" + k], lambda v: round(v, 2)) for k in model.TEILNOTEN],
-        "dl": DATENLAGE.index(r["datenlage"]), "felsig": round(100 * r["p_felsig"]),
-        "risiko": r["groesstes_risiko"] if isinstance(r["groesstes_risiko"], str) else "",
-        "gebunden": bool(r["gezeitenbindung_wahrscheinlich"]), "jahr": n(r["disc_year"], int),
-        "umstritten": bool(r["pl_controv_flag"] == 1),
-    } for _, r in kurz.iterrows()]
+    kurzliste = []
+    for _, r in kurz.iterrows():
+        i = int(r["_i"])
+        ra = ana.iloc[i]
+        L = build_analyse.liste_zeile(ra)
+        if L[0] != round(100 * r["chance"]) or abs(L[3] - r["erwartungswert"]) > 0.051:
+            sys.exit(f"Chance oder Erwartungswert weichen zwischen Bewertung und Analyse-Dataset ab: {r['pl_name']}")
+        kurzliste.append({
+            "i": i, "L": L, "kl": KLASSEN.index(r["klasse"]), "stufe": STUFE.get(ra["shortlist_stufe"], ""), "ek": int(ek[i]),
+            "qual": n(r["qualitaet"], lambda v: round(v, 1)),
+            "q05": n(r["qualitaet_p05"], lambda v: round(v)), "q95": n(r["qualitaet_p95"], lambda v: round(v)),
+            "stern": r["sternklasse"], "m": sig(r["masse_me_median"], 3),
+            "noten": [n(r["note_" + k], lambda v: round(v, 2)) for k in model.TEILNOTEN],
+            "dl": DATENLAGE.index(r["datenlage"]), "felsig": round(100 * r["p_felsig"]),
+            "risiko": r["groesstes_risiko"] if isinstance(r["groesstes_risiko"], str) else "",
+            "gebunden": bool(r["gezeitenbindung_wahrscheinlich"]), "jahr": n(r["disc_year"], int),
+            "umstritten": bool(r["pl_controv_flag"] == 1),
+        })
+    if any(ra["shortlist_stufe"] in STUFE and ra["klasse"] not in ("kandidat", "eher_nicht") for _, ra in ana.iterrows()):
+        sys.exit("Ein Planet mit Shortlist-Stufe fehlt in der Shortlist der Story")
+    # Basis des Siebs aus p: Namen und Werte müssen denen des Analyse-Datasets gleichen
+    for (_, r), q in zip(b.iterrows(), planeten):
+        bz = build_analyse.basis_zeile(ana.iloc[int(r["_i"])])
+        if [q[0], q[11], q[7], q[9], q[10]] != bz:
+            sys.exit(f"Basiswerte des Siebs weichen ab: {q[0]} {bz}")
 
     # ---------- Grenzen der habitablen Zone für die Sonne (Bezugslinien in den Punktwolken)
     hz = quellen["hz_kopparapu2014"]["werte"]
@@ -318,11 +348,20 @@ def main():
     z["mars_note"] = de(probe["Mars"]["erwartungswert"])
     z["mars_g"] = de(probe["Mars"]["schwerkraft_g_median"], 2)
     z["n_probe"] = de(len(probe))
-    z["n_kurz_nah"] = de(sum(1 for r in kurzliste if r["kl"] == 2 and r["lj"] is not None and r["lj"] <= 20))
+    z["n_kurz_nah"] = de(int(((b["klasse"] == "kandidat") & (b["sy_dist"] * LJ_JE_PARSEC <= 20)).sum()))
     # Vorschlag für die Shortlist aus dem Analyse-Dataset: Stufe A und Erwartungswert mindestens 50 im schlechtesten Szenario
-    ana = pd.read_csv(DATA / "analyse" / "planeten_analyse.csv", usecols=["planet", "shortlist_stufe", "erwartungswert_min"])
     z["n_stufe_a"] = de(int((ana["shortlist_stufe"] == "A_kern").sum()))
     z["n_shortlist"] = de(int(((ana["shortlist_stufe"] == "A_kern") & (ana["erwartungswert_min"] >= 50)).sum()))
+    z["n_stufe_abc"] = de(int(ana["shortlist_stufe"].isin(["A_kern", "B_erweitert", "C_beobachten"]).sum()))
+    # Der Weg im Planeten-Sieb (assets/zweite-erde/sieb-daten.js): Stufen und Zahlen müssen zum Text passen
+    sieb_js = build_analyse.SIEB_DATEN.read_text(encoding="utf-8")
+    weg = json.loads(sieb_js[sieb_js.index("=") + 1:].strip().rstrip(";"))["weg"]
+    z["sieb_stufen"] = de(len(weg))
+    z["sieb_weg_ohne_ausschluss"] = de(weg[3]["n"])
+    if [w["n"] for w in weg[3:]] != [N - kl["sicher_ausgeschlossen"], kl["eher_nicht"] + kl["kandidat"], kl["kandidat"],
+                                     int((ana["shortlist_stufe"] == "A_kern").sum()),
+                                     int(((ana["shortlist_stufe"] == "A_kern") & (ana["erwartungswert_min"] >= 50)).sum())]:
+        sys.exit("Der Weg im Planeten-Sieb passt nicht zu den Zahlen der Story; zuerst build_analyse.py laufen lassen")
     t_abruf = pd.Timestamp(erg["stand"]["abruf_utc"])
     z["stand_abruf_en"] = f"{t_abruf.day} {t_abruf.month_name()} {t_abruf.year}"
     z["fels_ueber4_namen_en"] = z["fels_ueber4_namen"].replace(" und ", " and ")
@@ -334,6 +373,7 @@ def main():
         "p": planeten,
         "rangliste": rangliste,
         "kurzliste": kurzliste,
+        "kurz_entfernung": ["bis 20 Lichtjahre", "20 bis 50", "50 bis 100", "100 bis 500", "über 500", "unbekannt"],
         "teilnoten": model.TEILNOTEN,
         "probe": [{"name": r["pl_name"], "klasse": r["klasse"], "gruende": r["sichere_gruende"],
                    "note": r["erwartungswert"], "g": r["schwerkraft_g_median"], "s": r["einstrahlung_mittel_median"],
@@ -380,6 +420,7 @@ def main():
     if fehlend:
         sys.exit("Platzhalter ohne Wert: " + ", ".join(fehlend))
     seite = re.sub(r"\{\{([a-z0-9_]+)\}\}", lambda m: html.escape(str(z[m.group(1)])), tpl)
+    seite = seite.replace(MARKE_V, build_analyse.sieb_version())
     blob = json.dumps(daten, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     seite = seite.replace(MARKE_QUELLEN, quellen_html).replace(MARKE_DATEN, blob)
     AUSGABE.write_text(seite, encoding="utf-8")
