@@ -469,7 +469,7 @@ $("#csv").addEventListener("click", ()=>{
     return [z[0], DIMS.stufe.kat[z[CODE.stufe]], z[F.lj], L[13], L[14], L[3], L[4], L[5], L[15], L[0], L[1], L[2], L[6], L[7], L[8], z[F.g], L[9], L[10],
       L.length ? (L[11] ? "ja" : "nein") : "", DIMS.stern.kat[z[CODE.stern]], DIMS.datenlage.kat[z[CODE.datenlage]],
       L.length ? DATA.hinweise.filter((_,j)=>L[12] & (1<<j)).map(h=>HINWEIS_TEXT[h]).join(", ") : ""].map(de).join(";"); });
-  const blob = new Blob(["﻿" + kopf.join(";") + "\r\n" + zeilen.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const blob = new Blob(["\ufeff" + kopf.join(";") + "\r\n" + zeilen.join("\r\n")], {type:"text/csv;charset=utf-8"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "planeten-sieb-liste.csv";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
 });
