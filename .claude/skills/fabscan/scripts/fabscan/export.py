@@ -25,7 +25,7 @@ import json
 import os
 import uuid
 
-from . import __version__, report, themen, verlauf
+from . import __version__, ausnahmen, report, themen, verlauf
 from .checks import CATEGORIES, AppResult
 
 SCHEMA_VERSION = 4
@@ -63,11 +63,14 @@ def summary_md(apps: list[AppResult], title: str, html_name: str = "bericht.html
     """Kurzfassung in Klartext, für Chat, Pull Request oder Ticket."""
     noun = "Clients" if any(a.origin == "log" for a in apps) else "Apps"
     single = noun[:-1]
-    cnt = {s: sum(1 for a in apps for f in a.findings if f.severity == s) for s in ("fail", "warn", "info")}
+    n_info = sum(1 for a in apps for f in a.findings if f.severity == "info")
     n_acc = sum(len(a.accepted) for a in apps)
-    L = [f"# {title}", "",
-         f"{len(apps)} {noun} geprüft · {cnt['fail']} kritisch · {cnt['warn']} zu prüfen · {cnt['info']} Hinweise"
-         + (f" · {n_acc} bewusst akzeptiert" if n_acc else ""), ""]
+    aus = (extra or {}).get("ausnahmen")
+    # Zählt wie die Ampel (je App die schlechteste Themenfarbe), nicht Befunde nach Schwere (UX-Review FB-1)
+    L = [f"# {title}", "", themen.count_sentence(apps, noun), "",
+         themen.exception_sentence(aus) + (f" Dazu {n_info} {'Hinweis' if n_info == 1 else 'Hinweise'} (ℹ, färben nicht)."
+                                            if n_info else ""), ""]
+    L += exception_paragraph(aus)
     cov = report.coverage_lines((extra or {}).get("coverage"))
     if cov:
         L += ["## Abdeckung", ""] + [f"- {x}" for x in cov] + [""]
@@ -113,6 +116,21 @@ def summary_md(apps: list[AppResult], title: str, html_name: str = "bericht.html
                             if ex.get("verantwortlich") else "") + f" `{f.id}`")
     L += ["", f"Ausführlich mit Datenweg und Fundstellen: `{html_name}`", ""]
     return "\n".join(L)
+
+
+def exception_paragraph(aus: dict | None) -> list[str]:
+    """Absatz zu abgelaufenen und wirkungslosen Ausnahmen (UX-Review FC-2); leer, wenn alle gelten und treffen."""
+    old, unused = ausnahmen.problems(aus)
+    warns = (aus or {}).get("warnungen") or []
+    if not (old or unused or warns):
+        return []
+    L = ["## Ausnahmen", ""]
+    if old:
+        L.append(f"- Abgelaufen ({len(old)}), die Befunde zählen wieder: " + "; ".join(f"`{x}`" for x in old))
+    if unused:
+        L.append(f"- Ohne Treffer in diesem Lauf ({len(unused)}), behoben oder veraltet: " + "; ".join(f"`{x}`" for x in unused))
+    L += [f"- Ausnahmen-Datei: {w}" for w in warns]
+    return L + [""]
 
 
 def write_run(apps: list[AppResult], out_dir: str, root: str = "", title: str = "", tenant: dict | None = None,

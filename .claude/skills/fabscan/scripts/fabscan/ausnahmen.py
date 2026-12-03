@@ -22,7 +22,14 @@ import json
 import os
 import re
 
+from . import config
+
 FILE_NAME = "fabscan-ausnahmen.json"
+TOP_KEYS = ("ausnahmen",)
+TOP_ALIAS = {"exceptions": "ausnahmen", "ausnahme": "ausnahmen"}
+ENTRY_KEYS = ("id", "regel", "client", "modell", "workspace", "begruendung", "verantwortlich", "bis")
+ENTRY_ALIAS = {"rule": "regel", "model": "modell", "reason": "begruendung", "begründung": "begruendung",
+               "owner": "verantwortlich", "until": "bis", "expires": "bis", "app": "client"}
 
 
 def finding_id(app, f) -> str:
@@ -42,10 +49,15 @@ def load(path: str) -> tuple[list[dict], list[str]]:
         data = json.load(fh)
     items = data.get("ausnahmen", []) if isinstance(data, dict) else data
     ok, warn = [], []
+    if isinstance(data, dict):
+        warn += [f"Schlüssel „{k}“ unbekannt, wird ignoriert" + config.suggestion(k, TOP_KEYS, TOP_ALIAS) + "."
+                 for k in data if not config.is_comment(k) and k not in TOP_KEYS]
     for i, x in enumerate(items or [], 1):
         if not isinstance(x, dict):
             warn.append(f"Ausnahme {i}: kein Objekt, übersprungen.")
             continue
+        warn += [f"Ausnahme {i}: Schlüssel „{k}“ unbekannt, wird ignoriert" + config.suggestion(k, ENTRY_KEYS, ENTRY_ALIAS) + "."
+                 for k in x if not config.is_comment(k) and k not in ENTRY_KEYS]
         if not (x.get("id") or x.get("regel")):
             warn.append(f"Ausnahme {i}: weder id noch regel, übersprungen.")
             continue
@@ -76,6 +88,7 @@ def apply(apps, rules: list[dict], today: str | None = None) -> dict:
     Exit-Code und Gesamtbild. Abgelaufene bleiben Befunde mit Vermerk."""
     today = today or _dt.date.today().isoformat()
     used: set[int] = set()
+    expired: set[int] = set()
     n_ok = n_old = 0
     for a in apps:
         keep = []
@@ -90,15 +103,41 @@ def apply(apps, rules: list[dict], today: str | None = None) -> dict:
             if hit.get("bis") and str(hit["bis"]) < today:
                 f.status = "abgelaufen"
                 keep.append(f)
+                expired.add(hit["_nr"])
                 n_old += 1
             else:
                 f.status = "akzeptiert"
                 a.accepted.append(f)
                 n_ok += 1
         a.findings = keep
-    unused = [x for x in rules if x["_nr"] not in used]
+    def public(x):
+        return {k: v for k, v in x.items() if not k.startswith("_")}
     return {"akzeptiert": n_ok, "abgelaufen": n_old,
-            "unbenutzt": [{k: v for k, v in x.items() if not k.startswith("_")} for x in unused]}
+            "unbenutzt": [public(x) for x in rules if x["_nr"] not in used],
+            "abgelaufene": [public(x) for x in rules if x["_nr"] in expired]}
+
+
+def label(x: dict) -> str:
+    """Kurzname einer Ausnahme für Meldungen: Befund-ID oder Regel."""
+    return str(x.get("id") or x.get("regel") or "?")
+
+
+def problems(info: dict | None) -> tuple[list[str], list[str]]:
+    """(abgelaufene, ohne Treffer) als Kurznamen, abgelaufene mit Datum."""
+    info = info or {}
+    old = [f"{label(x)} bis {x.get('bis')}" for x in info.get("abgelaufene") or []]
+    return old, [label(x) for x in info.get("unbenutzt") or []]
+
+
+def summary_line(info: dict | None) -> str:
+    """Eine Zeile für stderr nach dem Lauf, leer, wenn alle Ausnahmen gelten und treffen."""
+    old, unused = problems(info)
+    parts = []
+    if old:
+        parts.append(f"{len(old)} abgelaufen ({'; '.join(old)}), die Befunde zählen wieder")
+    if unused:
+        parts.append(f"{len(unused)} ohne Treffer ({'; '.join(unused)}), behoben oder veraltet")
+    return ("Ausnahmen: " + ", ".join(parts) + f". Datei: {(info or {}).get('datei') or FILE_NAME}") if parts else ""
 
 
 def default_path(*folders: str) -> str:

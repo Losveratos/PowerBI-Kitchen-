@@ -217,6 +217,13 @@ RULES = {
         overall="{n} von {N} Apps rechnen Kennzahlen nach, die es im Modell schon gibt."),
 }
 
+# Regeln ohne eigenen Klartext (Hinweise, die als Titel für sich sprechen)
+PLAIN_RULES = ("CALC-DEFINE-COLUMN", "CALC-DEFINE-TABLE", "LIN-MDX", "LIN-NO-QUERY", "LIN-NO-RAYFIN", "SEC-DATAFILE",
+               "SEC-NOAUTH")
+
+# Alle Regel-IDs, die fabscan melden kann: Prüfliste für severity in fabscan.json und SEVERITY im Notebook
+RULE_IDS = tuple(sorted(set(RULES) | set(PLAIN_RULES)))
+
 # Reihenfolge fürs Gesamtbild (wichtigstes zuerst)
 OVERALL_ORDER = ["SEC-SECRET", "SEC-TRACKED", "QRY-SHADOW", "LIN-MISSING-TABLE", "LIN-MISSING-FIELD", "SEC-AUTH",
                  "SEC-ANON", "LIN-SRC-PERSONAL", "CALC-RAW", "DEV-NAME", "CALC-PROJ", "CALC-DEFINE", "QRY-HARDCODED", "DEV-TRANSFORM", "LIN-OTHER-SOURCE", "LIN-SRC-LOCAL",
