@@ -1960,6 +1960,13 @@ Enum-Labels:
 
 Das Wichtigste, was die gekürzten Tabellenbeschreibungen oben nicht tragen:
 
+- **`emptyState` bei Auswahl ohne Zeilen (unveröffentlicht, UX-Review 12/2026):** Ist Actual oder Forecast
+  gebunden (laut `metadata.columns` oder Wertspalten) und kommen null Zeilen, zeichnet `renderNoRows` nur den Satz
+  „Keine Daten für die aktuelle Auswahl“ (`Es_NoRows`, `data-icd="no-rows"`), in Lese- und Bearbeitungsmodus, ohne
+  Hub und Galerie; `emptyState.mode` wirkt dann nicht. `title`/`body` gewinnen (Leser-Karte ohne Vorschauen). Ohne
+  Wert-Measure bleibt der Start-Hub bzw. die Leser-Karte. Tooltips und aria-labels nennen Werte über `cfg.fmtTip` im
+  Format der Measure ohne Anzeigeeinheit; Tests im Harness dürfen dort keine gerundeten Texte („0,8M“) erwarten.
+
 - **`chart.template`:** Mapping Vorlage → Properties und die PBIR-Regeln (`template` ± `templateApplied`)
   stehen unter „Neu in 1.49“ und in Falle 9. Re-Apply per Hub-Galerie (ab 1.50) oder ↺-Chip.
 - **`chart.acFcSplit`:** `full` = Säule max(AC, FC), `rest` = AC + FC. Die falsche Wahl zählt den
