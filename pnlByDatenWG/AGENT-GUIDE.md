@@ -41,7 +41,7 @@ Interne Rollennamen für PBIR (`projections`) — je Rolle max. 1 Feld, `levels`
 | `colCategory` | Grouping | **1.2** Spalten-Kategorie (max. 1), nur klassische Tabelle: der Spaltensatz des YTD-Blocks (sonst des ersten) wiederholt sich je Kategoriewert (Segment, Quartal …) mit Gruppen-Kopf, danach der Block als „Gesamt". Jede Kategorie rechnet ein eigenes Modell (Formeln, Margen), Monate auf den Kalender des Gesamtmodells gelegt; einheitlicher Δ-Maßstab; max. 24 Werte (Rest → Fußnote). Mega-Table/Balken/Waterfall ignorieren die Rolle (Hinweis im Bearbeitungsmodus). **1.11:** mit `columns.megaCategory` wiederholt auch die Mega-Tabelle ihren YTD-Block (sonst den letzten) je Kategoriewert (Falle 38). Measures müssen additiv sein (Gesamt = Σ Kategorien, wie bei der Periode) |
 | `rowType` | Grouping | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (Groß/klein egal). KPI = Margenzeile (%-Anzeige mit `pctDecimals`, Δ in pp, kein Δ%). **1.7:** dazu in derselben Zelle das Token `stock` (Aliasse `bestand`, `balance`, `stichtag`, `point`; Stand am Periodenende), `opening` (`anfangsbestand`, `eröffnung`, `open`, `begin`; Stand am Periodenanfang) oder `flow` (`fluss`, `bewegung`, `movement`), getrennt durch Leerzeichen, Komma, Semikolon oder `\|` — z. B. `Account stock`, `Formula; stock`, `Account opening`. Zellen ohne Token liest das Visual wie vor 1.7 (Falle 20). **1.8:** Zahlformat einer KPI-Zeile per Token `factor` (`faktor`, `times`, `multiple`, `×`; z. B. Kapitalumschlag 1,3, Δ als Zahl mit Vorzeichen), `amount` (`betrag`, `absolute`, `currency`; skaliert wie ein Betrag, mit Einheit) oder `pct` (Standard), z. B. `KPI factor`. Auf anderen Zeilen wird das Token ignoriert (Falle 28). **1.11:** `davon` (Aliasse `thereof`, `ofwhich`, `of-which`, `darunter`, `うち`) macht eine Konto- oder Summenzeile zur davon-Zeile (Teil der Elternzeile, nie summiert, Falle 36); `neutral` (`neutr`, `wertneutral`) bewertet ihre Abweichung weder gut noch schlecht (Falle 39). Beide auch allein in der Zelle (`davon` = `Account davon`) |
 | `formulaDef` | Grouping | für Formula/KPI: `[EBITDA]/[Umsatz]`, `+ - * /`, Klammern; Verweis per eindeutigem Zeilennamen, Formel-auf-Formel erlaubt, Zirkel → Fehler an der Zeile |
-| `signConvention` | Grouping | Rechenvorzeichen: Erlös `1`, Kosten `-1` (Subtotal = Vorzeichen × Σ Kinder) |
+| `signConvention` | Grouping | Rechenvorzeichen: Erlös `1`, Kosten `-1` (Subtotal = Vorzeichen × Σ Kinder). Ungebunden zählt jede Zeile als Ertrag; der Bearbeitungsmodus zeigt dann einen Hinweisstreifen (Falle 42) |
 | `displayInvert` | Grouping | Kosten positiv anzeigen (Anzeige ≠ Rechnung) |
 | `varianceInvert` | Grouping | Gut/schlecht drehen. **Nicht** auf Kostenzeilen mit `SignConvention = -1` setzen: deren Δ ist über das Rechenvorzeichen schon richtig bewertet, ein zusätzliches Drehen färbt eine Kostenüberschreitung fälschlich günstig. Nur für Zeilen mit +1, bei denen „mehr“ schlecht ist |
 | `sortOrder` | Grouping | Reihenfolge innerhalb des Elternknotens |
@@ -1384,6 +1384,22 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
     - **Fokus:** `render()` merkt sich vor dem Neuaufbau das fokussierte Bedienelement (Klapp-Steuerung über
       `data-pnl-kb` + `aria-label`, Knöpfe über Text, Titel und Position) und setzt den Fokus danach wieder,
       sofern der Render ihn nicht selbst gesetzt hat.
+42. **Hinweis ohne Rechenvorzeichen und Leerzustand (nach 1.11, unveröffentlicht):**
+    - **Hinweisstreifen** (`data-pnl="sign-hint"`, erstes Element im Kopf): erscheint, solange die Rolle
+      `signConvention` nicht gebunden ist (`roleBound` liest `metadata.columns` und die Kategorien), nur mit
+      `editMode()` (`viewMode` ≥ 1, Interaktionen erlaubt), nie im Export, in der Demo oder in den Minis des
+      Hubs. Ohne gemeldeten View-Mode (Test-Harness) fehlt er, die Renderstufen bleiben also byte-gleich.
+      „🚀 Loslegen öffnen“ (`sign-hint-go`) ruft `openHub("start")`, ✕ (`sign-hint-close`) setzt
+      `signHintClosed` für die Lebensdauer des Visuals; gespeichert wird nichts. Die Färbung ändert sich
+      nicht: ohne Feld zählt jede Zeile weiter als Ertrag (Strukturvergleiche T01, T02 brauchen kein Feld).
+      Ein PBIR-Agent, der eine GuV mit positiv gelieferten Kosten baut, bindet `signConvention`; dann
+      verschwindet der Streifen von selbst.
+    - **Leerzustand:** Gibt `missingRoles` eine leere Liste zurück (AC und Ebenen oder Konto-ID gebunden) und
+      liefert `parseRows` keine Zeilen oder `null` (Host schickt die Spalten nicht mit), zeigt `renderEmpty`
+      „Keine Daten für die aktuelle Auswahl.“ (`data-pnl="no-data"`) in Lese- und Bearbeitungsmodus, ohne
+      Hub und ohne Landing-Karte; eine offene Start-Ebene schließt sich. Nichts gebunden oder nur ein Teil
+      gebunden: Hub bzw. Landing-Karte wie bisher. `emptyState.title` / `body` gewinnen weiter. Test:
+      `npm run test:signhint`.
 
 ## Verwandte Dateien
 

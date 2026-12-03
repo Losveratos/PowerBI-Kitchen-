@@ -847,6 +847,10 @@ export class Visual implements IVisual {
     private demoLocale = "";
     /** roles the author still has to bind (null = nothing bound yet) */
     private demoMissing: string[] | null = null;
+    /** UX review 12/2026 (PL-2): whether the data view binds signConvention (no field: every row counts as revenue) */
+    private signBound = true;
+    /** the author closed the sign hint of this visual (local state, never persisted) */
+    private signHintClosed = false;
     /** dark palette active (style.appearance, resolved every update) */
     private dark = false;
     /** high contrast of the mega table: the host's foreground / background / selection colour (null = off) */
@@ -1125,6 +1129,7 @@ export class Visual implements IVisual {
                 this.showStart(undefined, null); this.events.renderingFinished(options); return;
             }
             this.trackSegments(dataView, options.operationKind);
+            this.signBound = this.roleBound(dataView, "signConvention");
             this.filterInfo = this.readFilterInfo(dataView);
             this.rmRole = this.readReportMonthRole(dataView);
             this.roleScale = { max: this.readScaleRole(dataView, "scaleMax"), varMax: this.readScaleRole(dataView, "scaleVarMax") };
@@ -1134,14 +1139,19 @@ export class Visual implements IVisual {
             const fp = this.fingerprint(dataView);
             if (this.model == null || this.demo || fp !== this.lastFingerprint) {
                 const parsed = this.parseRows(dataView);
-                if (!parsed) {
-                    this.showStart(dataView, this.missingRoles(dataView));
+                const missing = parsed ? null : this.missingRoles(dataView);
+                // UX review 12/2026: the required roles are bound, but the host sends no rows (a
+                // filter without hits) — some hosts then leave out the columns as well. That is
+                // the reader's empty selection, not an unfinished visual: no hub, no landing card
+                if (!parsed && !(missing != null && missing.length === 0)) {
+                    this.showStart(dataView, missing);
                     this.events.renderingFinished(options); return;
                 }
                 if (this.demo) { this.leaveDemo(); }
                 // fields are bound: the hub starts at its home page the next time
                 this.hubPage = "hub"; this.hubSaved = null;
-                if (parsed.rows.length === 0) {
+                if (!parsed || parsed.rows.length === 0) {
+                    if (this.hubOverlay) { this.closeHub(false); }
                     this.model = null; this.hlFull = null; this.vs = null; this.lastFingerprint = null; this.catModels = null;
                     this.renderEmpty(); this.events.renderingFinished(options); return;
                 }
@@ -3077,6 +3087,13 @@ export class Visual implements IVisual {
         this.resetSelection();
     }
 
+    /** whether a role is bound: the metadata columns or a category column of the data view carry it */
+    private roleBound(dataView: DataView, role: string): boolean {
+        const has = (c: { roles?: { [r: string]: boolean } } | undefined): boolean => !!(c && c.roles && c.roles[role]);
+        if ((dataView.metadata?.columns ?? []).some(has)) { return true; }
+        return (dataView.categorical?.categories ?? []).some(c => has(c.source));
+    }
+
     /** the roles that keep the statement from rendering, in the words of the field wells */
     private missingRoles(dataView: DataView | undefined): string[] | null {
         const cols = dataView?.metadata?.columns ?? [];
@@ -3087,6 +3104,60 @@ export class Visual implements IVisual {
         if (!bound("levels") && !bound("account")) { out.push(this.tr("UI_DemoMissHier")); }
         else if (bound("parent") && !bound("account")) { out.push(this.tr("UI_DemoMissAccount")); }
         return out;
+    }
+
+    /**
+     * UX review 12/2026 (PL-2): without a bound signConvention field every row counts as
+     * revenue, so positively delivered costs above plan colour as favourable. The edit mode
+     * says so in a slim strip above the title; readers, exports, the harness without a view
+     * mode, the demo and the hub's minis never see it. The colouring stays as it is (pure
+     * structure comparisons, T01 / T02, need no sign).
+     */
+    private signHintOn(): boolean {
+        return !this.signBound && !this.signHintClosed && !this.demo && !this.miniSpec
+            && this.editMode() && !this.exporting();
+    }
+
+    /** the sign hint strip: the text, a jump to the hub's 🚀 Get started page, ✕ closes it for this visual */
+    private buildSignHint(): HTMLElement {
+        // padding on a wrapper, as the demo banner: a top margin would collapse through the head
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "padding:8px 14px 0 14px;";
+        const box = document.createElement("div");
+        box.setAttribute("data-pnl", "sign-hint");
+        box.setAttribute("role", "note");
+        box.style.cssText = `display:flex;align-items:center;gap:${this.kpx(8)};flex-wrap:wrap;` +
+            `padding:${this.kpx(4)} ${this.kpx(6)} ${this.kpx(4)} ${this.kpx(10)};` +
+            `border:1px solid ${C.ctlEdge};border-left:3px solid ${C.loading};border-radius:4px;background:${C.wash};` +
+            `font-family:${FONT};font-size:${this.kpx(10.5)};line-height:1.45;color:${C.text};`;
+        wrap.appendChild(box);
+        const txt = document.createElement("span");
+        txt.setAttribute("data-pnl", "sign-hint-text");
+        txt.style.cssText = "flex:1 1 auto;min-width:0;";
+        txt.textContent = this.tr("UI_SignHint");
+        box.appendChild(txt);
+        const btn = (label: string, key: string, onClick: () => void, title: string): HTMLButtonElement => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = label;
+            b.title = title;
+            b.setAttribute("data-pnl", key);
+            b.style.cssText = `font-family:${FONT};font-size:${this.kpx(10)};line-height:1.35;cursor:pointer;` +
+                `padding:${this.kpx(2)} ${this.kpx(8)};border-radius:4px;border:1px solid ${C.ctlEdge};` +
+                `background:${C.paper};color:${C.text};flex:0 0 auto;`;
+            this.kbRing(b);
+            b.onclick = (e: Event): void => { e.stopPropagation(); onClick(); };
+            return b;
+        };
+        box.appendChild(btn(this.tr("UI_SignHintGo"), "sign-hint-go", () => this.openHub("start"), this.tr("UI_SignHintGoTip")));
+        const x = btn("✕", "sign-hint-close", () => {
+            this.signHintClosed = true;
+            this.render();
+        }, this.tr("UI_SignHintClose"));
+        x.setAttribute("aria-label", this.tr("UI_SignHintClose"));
+        x.style.border = "none"; x.style.background = "transparent"; x.style.color = C.soft;
+        box.appendChild(x);
+        return wrap;
     }
 
     /** the quiet "this is a demo" line above the title — edit-mode only, never exported */
@@ -4388,12 +4459,15 @@ export class Visual implements IVisual {
         return b;
     }
 
-    /** open the hub as a layer above the statement (edit mode); the statement underneath stays untouched */
-    private openHub(): void {
+    /**
+     * open the hub as a layer above the statement (edit mode); the statement underneath stays
+     * untouched. `page` opens it on a sub page (the sign hint jumps to 🚀 Get started)
+     */
+    private openHub(page: HubPage = "hub"): void {
         if (this.hubOverlay || !this.editMode()) { return; }
         const parent = this.root.parentElement;
         if (!parent) { return; }
-        this.hubPage = "hub"; this.hubSaved = null;
+        this.hubPage = page; this.hubSaved = null;
         if (getComputedStyle(parent).position === "static") { parent.style.position = "relative"; this.hubParentFixed = true; }
         const ov = document.createElement("div");
         ov.setAttribute("data-pnl", "hub-overlay");
@@ -4533,6 +4607,7 @@ export class Visual implements IVisual {
         this.root.style.background = this.pageBg();
         if (this.customEmpty()) { this.renderEmptyMessage(); return; }
         const box = document.createElement("div");
+        box.setAttribute("data-pnl", "no-data");
         box.style.cssText = `padding:18px 22px;font-size:${this.kpx(12)};color:${C.soft};`;
         box.textContent = this.tr("UI_NoData");
         this.root.replaceChildren(box);
@@ -4760,6 +4835,7 @@ export class Visual implements IVisual {
             "border-bottom:1px solid transparent;transition:box-shadow .12s ease,border-color .12s ease;" +
             (this.sticky() ? "position:sticky;top:0;z-index:30;" : "");
         if (this.demo && !this.miniQuiet()) { head.appendChild(this.buildDemoBanner()); }
+        if (this.signHintOn()) { head.appendChild(this.buildSignHint()); }
         if (this.settings.titleCard.show.value) { head.appendChild(this.buildTitle(fmt)); }
         // 1.5: collapsible control bars — folded, one slim row with ☰ remains
         const folded = this.tbFolded();

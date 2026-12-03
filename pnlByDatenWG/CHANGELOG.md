@@ -1,5 +1,25 @@
 # Changelog — P&L Statement byDatenWG
 
+## Unveröffentlicht (nach 1.11.0.0): Hinweis ohne Rechenvorzeichen, Leerzustand für Leser
+
+UX-Review vom 03.12.2026, Auftrag F (PL-2). Kein Versionssprung, kommt mit dem nächsten Release.
+
+- **Hinweisstreifen ohne Rechenvorzeichen:** Ist die Rolle `signConvention` nicht gebunden, zeigt der
+  Bearbeitungsmodus (`viewMode` ≥ 1, Interaktionen erlaubt) über dem Titel einen schmalen Streifen: „Kein
+  Rechenvorzeichen gebunden: alle Zeilen zählen als Ertrag. Kostenzeilen brauchen das Feld Rechenvorzeichen
+  (±1).“ Der Knopf „🚀 Loslegen öffnen“ öffnet den Start als Ebene auf der Seite 🚀 Loslegen, ✕ schließt den
+  Streifen für dieses Visual (lokaler Zustand, nichts wird gespeichert). Leser, Export, Abos, die Demo, die
+  Minis des Hubs und Hosts ohne gemeldeten View-Mode (Test-Harness) sehen ihn nie. Die Färbung bleibt
+  unverändert. Texte in de, en, es, ja (`UI_SignHint`, `UI_SignHintGo`, `UI_SignHintGoTip`, `UI_SignHintClose`).
+- **Leerzustand für Leser:** Sind AC und Ebenen oder Konto-ID gebunden und kommen null Zeilen, zeigt das
+  Visual in Lese- und Bearbeitungsmodus „Keine Daten für die aktuelle Auswahl.“ (`data-pnl="no-data"`), ohne
+  Hub, ohne Landing-Karte. Bis 1.11 galt das nur, wenn der Host die Spalten leer mitschickte; fehlten die
+  Measure-Spalten oder die Kategorien ganz, erschien im Bearbeitungsmodus der Start-Hub und für Leser die
+  Karte „noch keine Daten“. Eine offene Start-Ebene schließt sich dabei. Ohne gebundene Rollen bleibt alles
+  wie bisher, `emptyState.title` und `body` haben weiter Vorrang.
+- Test: `npm run test:signhint` (41 Prüfungen, vorher 25 rot). DOM-Vergleich aller Harness-Stufen gegen
+  das Bundle von origin/main: keine Abweichung.
+
 ## 1.11.0.0 (2026-11-29): Tabellentypen, neutrale Abweichung, Schwarzweiß-Druck, Kommentare im Bericht
 
 Welle 5 aus dem Best-in-Class-Abgleich (Punkte 10, 3 und der P&L-Anteil an 5, 8 und 14). IBCS dient nur als
