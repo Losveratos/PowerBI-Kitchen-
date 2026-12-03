@@ -54,7 +54,8 @@ Weitere Befehle:
 | --- | --- |
 | `fabscan [ordner] -o ausgabe` | Apps prüfen, Bericht nach `ausgabe/` (Standard: `fabscan-bericht/`) |
 | `fabscan --app NAME` | nur eine App |
-| `fabscan --models ../modelle` | Modelle aus einem anderen Ordner (oder direkt `../modelle/X.SemanticModel`) |
+| `fabscan --models ../modelle` | Modelle aus einem anderen Ordner (oder direkt `../modelle/X.SemanticModel`). Fehlt der Pfad, bricht der Lauf mit Exit-Code 2 ab |
+| `fabscan --config DATEI` | andere `fabscan.json`. Fehlt die Datei, bricht der Lauf mit Exit-Code 2 ab (auch bei `fetch`) |
 | `fabscan --fail-on fail` | Exit-Code 1 bei kritischen Befunden (für CI) |
 | `fabscan --vorlauf alt/befunde.json` | Trend gegen einen früheren Lauf (Standard: `befunde.json` im Ausgabeordner) |
 | `fabscan --kein-vorlauf` | ohne Trend und ohne `verlauf.json` |
@@ -162,14 +163,20 @@ und die Menge der Werte, ohne Rücksicht auf Leerzeichen, Anführungszeichen und
 `"2026"` = `2026`). Bei mehreren Bedingungen (`&&`) braucht jede einen Eintrag. Nicht gelistete feste Filter bleiben
 ⚠. Nicht lesbare Einträge nennt fabscan als Hinweis, eine kaputte Datei bricht den Lauf mit Exit-Code 2 ab.
 
+Unbekannte Schlüssel (etwa `modells`), unbekannte Regel-IDs unter `severity` (etwa `SEC-NORLS`) und Pfade unter
+`models`, die es nicht gibt, meldet fabscan als Hinweis auf stderr, mit Vorschlag („gemeint ist wohl „models““).
+Unbekannte Regeln wirken nicht und stehen deshalb auch nicht unter `settings`. Schlüssel, die mit `$`, `_`, `//`
+oder `#` beginnen, gelten als Kommentar. Ausdrücklich angegebene Pfade (`--config`, `--models`) müssen existieren,
+sonst endet der Lauf mit einer Zeile auf stderr und Exit-Code 2.
+
 ## Was herauskommt
 
 Jeder Lauf schreibt einen Ordner:
 
 | Datei | Für wen |
 | --- | --- |
-| `bericht.html` | Menschen. Oben für Entscheider: Abdeckung, Trend seit dem letzten Lauf, Ampel je Thema, die drei wichtigsten Maßnahmen. Darunter Gesamtbild, Maßnahmenliste, Verlauf und für Entwickler je App Steckbrief, Datenweg als Bild, „Das Wichtigste“ und die eingeklappten Fundstellen. Eine Datei, ohne externe Ressourcen. |
-| `zusammenfassung.md` | Chat, Pull Request, Ticket |
+| `bericht.html` | Menschen. Unter dem Titel ein Zählsatz je Themenfarbe („2 von 7 Apps haben mindestens ein rotes Thema, 4 weitere haben ein gelbes …“) und die Zahl akzeptierter und abgelaufener Ausnahmen; die Kacheln zählen genauso, je App die schlechteste Themenfarbe, nicht Befunde nach Schwere. Darunter für Entscheider: Abdeckung, Trend seit dem letzten Lauf, Ampel je Thema, die drei wichtigsten Maßnahmen. Darunter Gesamtbild, Maßnahmenliste, Verlauf und für Entwickler je App Steckbrief, Datenweg als Bild, „Das Wichtigste“ und die eingeklappten Fundstellen. Eine Datei, ohne externe Ressourcen. |
+| `zusammenfassung.md` | Chat, Pull Request, Ticket. Beginnt mit demselben Zählsatz; abgelaufene Ausnahmen und Ausnahmen ohne Treffer stehen im Abschnitt „Ausnahmen“ |
 | `befunde.json`, `befunde.csv` | Weiterverarbeitung: Power BI, Fabric App, Verlauf über die Zeit. `befunde.json` enthält zusätzlich `trend` und `themes` (Ampel je App) |
 | `verlauf.json` | Zeitreihe der letzten 52 Läufe: je Thema, wie viele Apps oder Clients rot, gelb oder grau waren, dazu Abdeckung |
 
@@ -279,8 +286,11 @@ aktuellen Ordner, oder `--ausnahmen DATEI`, im Notebook Parameter `AUSNAHMEN`):
 Die ID steht im Bericht bei jedem Befund (Abschnitt für Entwickler) und in `befunde.csv`. Statt einer ID geht auch
 eine Regel, eingeschränkt auf `client`, `modell` und `workspace` (Platzhalter `*`). Ohne Begründung gilt eine
 Ausnahme nicht. Akzeptierte Befunde zählen nicht für Ampel, Gesamtbild und `--fail-on`, stehen aber im Abschnitt
-„Bewusst akzeptiert“ und in den Daten. Nach dem Datum `bis` zählen sie wieder, mit Vermerk. Ausnahmen ohne Treffer
-nennt der Bericht, damit veraltete auffallen.
+„Bewusst akzeptiert“ und in den Daten. Nach dem Datum `bis` zählen sie wieder, mit Vermerk. Abgelaufene Ausnahmen
+und Ausnahmen ohne Treffer nennt fabscan nach dem Lauf in einer Zeile auf stderr (auch mit `-q`), in
+`zusammenfassung.md` und im Bericht, damit veraltete auffallen; `befunde.json` führt sie unter `ausnahmen.abgelaufene`
+und `ausnahmen.unbenutzt`. Unbekannte Schlüssel in der Datei, etwa `exceptions` statt `ausnahmen` oder `reason`
+statt `begruendung`, meldet fabscan als Hinweis mit Vorschlag; sie wirken nicht.
 
 ## In CI
 
@@ -325,7 +335,7 @@ Eintrag in den Tenant-Logs steckt, hängt davon ab, was der Client meldet.
 
 ```bash
 cd fabric-app-scanner
-python3 -m unittest discover -s tests          # 154 Tests
+python3 -m unittest discover -s tests          # 168 Tests
 python3 -m fabscan skill --ziel ../.claude/skills/fabscan   # Skill im Repo aktualisieren
 python3 -m fabscan skill --zip ../downloads/fabscan-skill.zip
 python3 -m fabscan notebook -o ../downloads/fabscan_tenant.ipynb

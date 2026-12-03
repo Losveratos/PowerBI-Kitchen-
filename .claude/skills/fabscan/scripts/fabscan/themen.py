@@ -153,6 +153,44 @@ def theme_status(a: AppResult) -> dict[str, tuple[str, list[str]]]:
     return out
 
 
+def worst_counts(apps: list[AppResult]) -> dict[str, int]:
+    """Je App oder Client die schlechteste Themenfarbe (rot vor gelb vor grau vor grün), gezählt. Grundlage für den
+    Zählsatz und die Kacheln im Kopf, damit beide dasselbe zählen wie die Ampel."""
+    out = {s: 0 for s in STATES}
+    for a in apps:
+        out[min((v[0] for v in theme_status(a).values()), key=STATE_ORDER.get)] += 1
+    return out
+
+
+def count_sentence(apps: list[AppResult], noun: str = "Apps") -> str:
+    """Zählsatz je Themenfarbe für den Kopf, ohne Gesamtnote: jede App zählt einmal, bei ihrer schlechtesten Farbe."""
+    c = worst_counts(apps)
+    n = len(apps)
+    if not n:
+        return f"Keine {noun} geprüft."
+
+    def verb(k, one, many):
+        return one if k == 1 else many
+    parts = [f"{c['rot']} von {n} {noun} {verb(c['rot'], 'hat', 'haben')} mindestens ein rotes Thema (✗)"]
+    more = "weitere " if c["rot"] else ""
+    if c["gelb"]:
+        parts.append(f"{c['gelb']} {more}{verb(c['gelb'], 'hat', 'haben')} ein gelbes (⚠)")
+        more = "weitere "
+    if c["grau"]:
+        parts.append(f"{c['grau']} {more}{verb(c['grau'], 'ist', 'sind')} in mindestens einem Thema nicht prüfbar (?)")
+    parts.append(f"{c['gruen']} {verb(c['gruen'], 'ist', 'sind')} in allen Themen unauffällig (✓)")
+    return ", ".join(parts) + "."
+
+
+def exception_sentence(aus: dict | None) -> str:
+    """Ausnahmen für den Kopf: akzeptierte Befunde, abgelaufene Ausnahmen, Ausnahmen ohne Treffer."""
+    aus = aus or {}
+    ok, old, unused = aus.get("akzeptiert", 0), aus.get("abgelaufen", 0), len(aus.get("unbenutzt") or [])
+    s = (f"Befunde mit Ausnahme: {ok} bewusst akzeptiert, {old} wieder offen (Ausnahme abgelaufen)"
+         + (f"; {unused} {'Ausnahme' if unused == 1 else 'Ausnahmen'} ohne Treffer" if unused else ""))
+    return s + "."
+
+
 def actions(apps: list[AppResult], trend: dict | None = None) -> list[dict]:
     """Maßnahmenliste: je Regel und Modell eine Zeile über alle Apps oder Clients. Nur ✗ und ⚠ (offen oder
     abgelaufen). Status aus dem Trend: neu, offen seit <Datum>; akzeptierte stehen eigens im Bericht."""

@@ -14,6 +14,7 @@ Die Werte einer App-Datei gelten nur für diese App und gehen den Werten der Wur
 """
 from __future__ import annotations
 
+import difflib
 import fnmatch
 import json
 import os
@@ -66,12 +67,16 @@ def load(path: str, base: str) -> Config:
     if not isinstance(raw, dict):
         raise ValueError(f"{path}: erwartet ein JSON-Objekt")
     cfg = Config(path=path)
+    cfg.warnings += [f"{path}: Schlüssel „{k}“ unbekannt, wird ignoriert" + suggestion(k, KEYS, KEY_ALIAS)
+                     for k in raw if not is_comment(k) and k not in KEYS]
     models = raw.get("models") or []
     if isinstance(models, str):
         models = [models]
     for m in models:
         if isinstance(m, str) and m.strip():
             cfg.models.append(m if os.path.isabs(m) else os.path.normpath(os.path.join(base, m)))
+            if not os.path.exists(cfg.models[-1]):
+                cfg.warnings.append(f"{path}: Eintrag in models nicht gefunden: {cfg.models[-1]}")
         else:
             cfg.warnings.append(f"{path}: Eintrag in models ist kein Pfad: {m!r}")
     con = raw.get("connectors") or {}
@@ -102,14 +107,40 @@ def parse_severity(raw, where: str = "severity") -> tuple[dict, list[str]]:
         return {}, []
     if not isinstance(raw, dict):
         return {}, [f"{where}: severity muss ein Objekt sein, z. B. {{\"LIN-SRC-PERSONAL\": \"warn\"}}"]
+    from .texts import RULE_IDS
     out, warns = {}, []
     for k, v in raw.items():
         rule, sev = str(k).strip().upper(), str(v).strip().lower()
+        if rule not in RULE_IDS:
+            warns.append(f"{where}: Regel „{k}“ unbekannt, ignoriert" + suggestion(rule, RULE_IDS))
+            continue
         if sev not in SEVERITIES:
             warns.append(f"{where}: Schwere „{v}“ für {rule} unbekannt (erlaubt: {', '.join(SEVERITIES)}), ignoriert")
             continue
         out[rule] = sev
     return out, warns
+
+
+KEYS = ("models", "connectors", "visibleFilters", "severity")
+KEY_ALIAS = {"model": "models", "connector": "connectors", "visiblefilters": "visibleFilters",
+             "visible_filters": "visibleFilters", "filter": "visibleFilters", "severities": "severity",
+             "schwere": "severity", "modelle": "models"}
+
+
+def is_comment(key) -> bool:
+    """Schlüssel wie $schema, _kommentar oder // gelten als Kommentar, nicht als Tippfehler."""
+    return str(key).startswith(("$", "_", "//", "#"))
+
+
+def suggestion(word, known, alias: dict | None = None) -> str:
+    """Vorschlag für einen unbekannten Schlüssel oder eine unbekannte Regel: „, gemeint ist wohl „x““ oder leer."""
+    w = str(word)
+    hit = (alias or {}).get(w) or (alias or {}).get(w.lower())
+    if not hit:
+        by_lower = {str(k).lower(): k for k in known}
+        close = difflib.get_close_matches(w.lower(), list(by_lower), n=1, cutoff=0.75)
+        hit = by_lower[close[0]] if close else ""
+    return f", gemeint ist wohl „{hit}“" if hit else f" (bekannt: {', '.join(known)})" if len(known) <= 8 else ""
 
 
 def parse_visible(entry) -> list[VisibleFilter]:

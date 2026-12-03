@@ -28,10 +28,15 @@ def repo_meta(root: str) -> dict:
             "branch": git("rev-parse", "--abbrev-ref", "HEAD"), "slug": m.group(1) if m else ""}
 
 
+def _slash(path: str) -> str:
+    """Pfad mit Schrägstrichen, wie GitHub und Leser ihn erwarten (os.path.relpath liefert unter Windows Rückstriche)."""
+    return (path or "").replace("\\", "/")
+
+
 def _link(meta: dict, path: str, line: int) -> str:
     if not meta.get("remote") or not meta.get("sha") or not path:
         return ""
-    return f"{meta['remote']}/blob/{meta['sha']}/{quote(path)}" + (f"#L{line}" if line else "")
+    return f"{meta['remote']}/blob/{meta['sha']}/{quote(_slash(path))}" + (f"#L{line}" if line else "")
 
 
 def to_json(apps: list[AppResult], root: str) -> str:
@@ -82,6 +87,7 @@ h3{font-size:16px;color:var(--ink);margin:18px 0 8px;font-weight:650}
 .eyebrow,.mono,code,pre{font-family:"Cascadia Mono",Consolas,"JetBrains Mono",ui-monospace,monospace}
 .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .lead{color:var(--soft);max-width:80ch;margin:0 0 6px}
+.count{font-size:17px;color:var(--ink);max-width:80ch;margin:4px 0 12px;font-weight:600}.count span{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-top:2px}
 .meta{font-size:12.5px;color:var(--mute)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -570,7 +576,8 @@ def _dev_details(a: AppResult, meta: dict) -> str:
             parts.append("<ul class='occ'>")
             for file, line, ev in f.occurrences[:40]:
                 href = _link(meta, file, line) if a.origin == "repo" else ""
-                loc = e(f"{file}:{line}" if line else file)
+                shown = _slash(file) if a.origin == "repo" else file
+                loc = e(f"{shown}:{line}" if line else shown)
                 loc = f"<a href='{e(href)}'>{loc}</a>" if href else loc
                 parts.append(f"<li><div class='loc mono'>{loc}</div>" + (f"<pre>{e(ev)}</pre>" if ev else "") + "</li>")
             if n > 40:
@@ -751,17 +758,24 @@ def to_html(apps: list[AppResult], root: str, title: str = "", tenant: dict | No
     kpis = ([(len(apps), "Apps geprüft"), (nq, "Abfragen gelesen")] if not tenant else
             [(len(tenant.get("models", [])), "Modelle im Scan"), (len(apps), "Clients"),
              (sum(a.meta.get("runs", 0) for a in apps), "Abfragen ausgeführt")])
+    noun = "Clients" if tenant else "Apps"
+    worst = themen.worst_counts(apps)
+    # Kacheln zählen wie die Ampel (je App die schlechteste Themenfarbe), nicht Befunde nach Schwere: ein ⚠-Befund
+    # kann ein Thema rot färben, sonst stünde „0 kritisch“ über einem roten Kreuz.
     P = [f"<!doctype html><html lang='de'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
          f"<title>Fabric App Scan</title><style>{CSS}</style></head><body><div class='wrap'>",
          f"<div class='eyebrow'>Governance-Prüfung · Fabric Apps</div>",
          f"<h1>{e(title or 'Prüfbericht Fabric Apps')}</h1>",
+         f"<p class='count'>{e(themen.count_sentence(apps, noun))} "
+         f"<span>{e(themen.exception_sentence((extra or {}).get('ausnahmen')))}</span></p>",
          f"<p class='lead'>{e(lead)}</p>",
          f"<div class='meta mono'>{e(slug)} · {e(period if tenant else (meta.get('sha') or '')[:10])} · erstellt {now}</div>",
          "<div class='kpis'>",
          "".join(f"<div class='kpi'><b>{v}</b><span>{e(l)}</span></div>" for v, l in kpis),
-         f"<div class='kpi'><b class='s fail'>{cnt['fail']}</b><span>kritisch</span></div>",
-         f"<div class='kpi'><b class='s warn'>{cnt['warn']}</b><span>zu prüfen</span></div>",
-         f"<div class='kpi'><b class='s info'>{cnt['info']}</b><span>Hinweise</span></div>",
+         f"<div class='kpi'><b class='s fail'>{worst['rot']}</b><span>{noun} mit mindestens einem roten Thema ✗</span></div>",
+         f"<div class='kpi'><b class='s warn'>{worst['gelb']}</b><span>weitere mit gelbem Thema ⚠</span></div>",
+         f"<div class='kpi'><b class='s grey'>{worst['grau']}</b><span>weitere in einem Thema nicht prüfbar ?</span></div>",
+         f"<div class='kpi'><b class='s info'>{cnt['info']}</b><span>Hinweise ℹ (färben nicht)</span></div>",
          "</div>"]
     sev = severity_lines((extra or {}).get("settings"))
     if sev:
@@ -771,7 +785,6 @@ def to_html(apps: list[AppResult], root: str, title: str = "", tenant: dict | No
     if cov:
         P.append("<h2>Abdeckung</h2><ul class='cov'>" + "".join(f"<li>{e(x)}</li>" for x in cov) + "</ul>")
     who = "Client" if tenant else "App"
-    noun = "Clients" if tenant else "Apps"
     trend = (extra or {}).get("trend")
     acts = themen.actions(apps, trend)
     P.append("<h2>Auf einen Blick</h2>")
