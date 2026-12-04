@@ -1,8 +1,9 @@
 # Changelog · ChartKitchen byDatenWG
 
-## Unveröffentlicht (für das nächste Release, UX-Review 03.12.2026, Auftrag E)
+## 1.62.0.0 (2026-12-04, UX-Review: genaue Zahl im Tooltip, Leerzustand ohne Zeilen)
 
-Keine neue Property, kein Versionssprung. Die Beschriftung im Diagramm zeichnet wie 1.61.
+Keine neue Property. Die Beschriftung im Diagramm zeichnet wie 1.61. Abnahme in Power BI Desktop am 04.12.2026
+bestanden.
 
 - **Genaue Zahl im Tooltip (CK-1).** Tooltip und aria-label nennen die Werte im Format der Measure, ohne die
   Anzeigeeinheit der Beschriftung: 820.000 € und 771.000 € statt zweimal „0,8M€“, Δ ebenso („+60.000 €“). Ohne
