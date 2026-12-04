@@ -1,0 +1,112 @@
+createOrReplace
+
+	database 'Kitchen Demo'
+		compatibilityLevel: 1601
+
+		model Model
+			culture: de-DE
+			defaultPowerBIDataSourceVersion: powerBI_V3
+
+		/// Kalender 2025 bis 2027, ein Tag je Zeile.
+		table Datum
+			lineageTag: 00000000-0000-0000-0000-000000000001
+			dataCategory: Time
+
+			column Datum
+				dataType: dateTime
+				isKey
+				formatString: yyyy-MM-dd
+				summarizeBy: none
+				sourceColumn: Datum
+
+				annotation SummarizationSetBy = User
+
+			/// Kalenderjahr als Zahl.
+			column Jahr
+				dataType: int64
+				formatString: 0
+				summarizeBy: none
+				sourceColumn: Jahr
+
+			column 'Monat Nr'
+				dataType: int64
+				isHidden
+				formatString: 0
+				summarizeBy: none
+				sourceColumn: MonatNr
+
+			partition Datum = m
+				mode: import
+				source =
+						let
+						    Quelle = Sql.Database("server", "db"),
+						    table = Quelle{[Schema = "dbo", Item = "Datum"]}[Data]
+						in
+						    table
+
+		/// Fakten aus der Fakturierung,
+		/// eine Zeile je Rechnungsposition.
+		table Umsatz
+			lineageTag: 00000000-0000-0000-0000-000000000002
+
+			/// Nettoumsatz im Ist.
+			measure 'Umsatz AC' = SUM ( Umsatz[Betrag] )
+				formatString: #,0
+				displayFolder: Umsatz
+
+			measure 'Umsatz PY' =
+					CALCULATE (
+					    [Umsatz AC],
+					    SAMEPERIODLASTYEAR ( Datum[Datum] )
+					)
+				formatString: #,0
+				displayFolder: Umsatz
+
+			measure 'Δ PY %' = ```
+					DIVIDE (
+					    [Umsatz AC] - [Umsatz PY],
+					    [Umsatz PY]
+					)
+					```
+				displayFolder: Abweichung
+
+				formatStringDefinition =
+						IF (
+						    ABS ( SELECTEDVALUE ( Umsatz[Betrag] ) ) < 1,
+						    "0.0 %",
+						    "0 %"
+						)
+
+			column Betrag
+				dataType: decimal
+				formatString: #,0.00
+				summarizeBy: sum
+				sourceColumn: Betrag
+
+			column Kanal
+				dataType: string
+				description: "Vertriebsweg, z. B. ""Online"""
+				summarizeBy: none
+				sourceColumn: Kanal
+
+			column 'Betrag brutto' = Umsatz[Betrag] * 1.19
+				dataType: decimal
+				isHidden
+				summarizeBy: sum
+
+			partition Umsatz = m
+				mode: import
+				source =
+						let
+						    Quelle = Sql.Database("server", "db")
+						in
+						    Quelle
+
+		relationship 1a2b3c
+			fromColumn: Umsatz.Datum
+			toColumn: Datum.Datum
+
+		expression Parameter = "x" meta [IsParameterQuery=true, Type="Text"]
+			lineageTag: 00000000-0000-0000-0000-000000000009
+
+		annotation PBI_ProTooling = ["DevMode"]
