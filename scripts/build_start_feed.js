@@ -128,6 +128,7 @@ posts.forEach(p => {
     tags: (p.eyebrow || '').split(/\s*·\s*/).filter(t => t && t.length < 28),
     url: url.replace(/^\.\//, ''),
     img: shot && hasShot(shot) ? `${OUT}/shots/${shot}.webp` : null,
+    boost: +p.boost || 0, // optional in beitraege.html: Aufmacher-Bonus fuer den Score (neue Hauptthemen)
   });
 });
 
@@ -150,7 +151,7 @@ const WEIGHT = { Story: 34, Talk: 30, Visual: 24, Werkzeug: 22, Post: 20, Folge:
 const newest = items.reduce((m, i) => (i.date > m ? i.date : m), '0');
 const days = d => (Date.parse(newest) - Date.parse(d)) / 864e5;
 for (const i of items) {
-  i.score = Math.round(100 - days(i.date) * 0.9 + (WEIGHT[i.kind] || 0) + (i.img ? 18 : 0) + (i.guest ? 10 : 0));
+  i.score = Math.round(100 - days(i.date) * 0.9 + (WEIGHT[i.kind] || 0) + (i.img ? 18 : 0) + (i.guest ? 10 : 0) + (i.boost || 0));
 }
 
 fs.writeFileSync(path.join(OUT, 'feed-data.js'),
