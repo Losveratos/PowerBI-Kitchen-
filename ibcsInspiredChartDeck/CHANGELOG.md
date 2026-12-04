@@ -1,5 +1,24 @@
 # Changelog · ChartKitchen byDatenWG
 
+## 1.62.0.0 (2026-12-04, UX-Review: genaue Zahl im Tooltip, Leerzustand ohne Zeilen)
+
+Keine neue Property. Die Beschriftung im Diagramm zeichnet wie 1.61. Abnahme in Power BI Desktop am 04.12.2026
+bestanden.
+
+- **Genaue Zahl im Tooltip (CK-1).** Tooltip und aria-label nennen die Werte im Format der Measure, ohne die
+  Anzeigeeinheit der Beschriftung: 820.000 € und 771.000 € statt zweimal „0,8M€“, Δ ebenso („+60.000 €“). Ohne
+  Formatstring mit Tausendertrennzeichen und bis zu drei Nachkommastellen; skalierende Kommas („#,##0.0,“) teilen wie
+  in der Beschriftung. Gilt für die Tooltips über `attachInteraction` (alle Modi, auch Tabelle, Matrix und
+  KPI-Karten) sowie die Zusatzzeilen und aria-labels von Stapel, Fläche, Serienlinien, Bestand & Fluss und den Ø-Wert
+  im Scatter. Eigene Tooltips der Tabellenköpfe und der KPI-Kacheltexte bleiben unverändert. `cfg.fmtTip`
+  (`makeTipFormatter`).
+- **Leerzustand ohne Zeilen (CK-2).** Ist eine Wert-Measure (Actual oder Forecast) gebunden und liefert die Auswahl
+  keine Zeilen, zeigt das Visual einen ruhigen Satz „Keine Daten für die aktuelle Auswahl“ (EN „No data for the
+  current selection“, Key `Es_NoRows`, Marker `data-icd="no-rows"`), im Lese- und im Bearbeitungsmodus, ohne
+  Start-Hub, Galerie und Beispielbilder. `emptyState.title` und `body` haben Vorrang (Karte ohne Vorschauen). Sind
+  keine Rollen gebunden oder fehlt die Wert-Measure, bleibt alles wie bisher. Gleicher Wortlaut wie dwg App und P&L.
+- Tests c1368 bis c1378 (Block `CKUX-E`); alle 1350 bestehenden Stufen SVG-gleich, abgesehen von den aria-labels.
+
 ## 1.61.0.0 (2026-11-29, Welle 5: Farben, Zahlen- und Zeitstil, Ausreißer, Titel-Paket)
 
 Alle Punkte sind neue Schalter oder Vorlagen-Werte. Bestehende Berichte zeichnen unverändert, bis ein Schalter

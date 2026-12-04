@@ -12,7 +12,7 @@ This is how Daten-WG builds its Fabric apps and Power BI reports: a sketch becom
 ## Flow
 
 1. **Prepare:** MockupKitchen (sketch the pages) and the data source (existing or demo).
-2. **Building blocks:** app spec (JSON), the visuals ChartKitchen 1.61 and P&L Statement 1.12, the semantic model (existing or new, with fab and te).
+2. **Building blocks:** app spec (JSON), the visuals ChartKitchen 1.62 and P&L Statement 1.12, the semantic model (existing or new, with fab and te).
 3. **Generate:** the dwg cli reads spec, model and visuals and generates DAX queries, pages and tiles, and PBIR visuals. It tests without Fabric (mini-DAX) and checks with `dwg check`, `dwg lint` and the parity test.
 4. **Deliver:** Fabric app via `rayfin up`, Power BI report via `fab import` and pbir. App, report or both.
 5. **Check:** `pbir visuals test` (every query in the service), template test bench (reference, app, Power BI), fabscan (governance), Playwright (browser tests). Findings flow into the next releases of the visuals.
@@ -33,7 +33,7 @@ Above it all: Claude Code orchestrates. The agent plans, the CLI executes, the c
 | MockupKitchen | ours | mockups for Power BI pages and Fabric apps in the browser | business team sees the result early; `dwg mockup import` turns it into a spec |
 | Data source | existing or generated | existing lakehouse, warehouse or semantic model; synthetic Parquet data with Python for demos | same path for real data and demos |
 | App spec (JSON) | ours, part of the dwg cli | pages, tiles, roles, filters, formats, navigation, template per tile | versioned in Git, `dwg check` validates against the model |
-| ChartKitchen byDatenWG 1.61.0.0 | ours | custom visual, 14 chart modes, 24 templates (C01 to C25), scenario notation and scaling; new in 1.61: neutral variance, colour presets including black-and-white print, number and time style, capping of outliers | one visual for Power BI and Fabric app |
+| ChartKitchen byDatenWG 1.62.0.0 | ours | custom visual, 14 chart modes, 24 templates (C01 to C25), scenario notation and scaling; new in 1.62: the exact number in the tooltip and a calm empty state when the selection has no rows; since 1.61: neutral variance, colour presets including black-and-white print, number and time style, capping of outliers | one visual for Power BI and Fabric app |
 | P&L Statement byDatenWG 1.12.0.0 | ours | income statements and financial tables, 23 templates, ROI tree, Sankey, balance sheet, cash flow; new in 1.12: hint without sign convention, “No data for the current selection” for readers; from 1.11: “of which” rows, top N with remainder, neutral variance, black-and-white print, comments in the report | pick a template instead of formatting |
 | fab (Fabric CLI) | Microsoft | workspaces, lakehouse upload, `table load`, import, refresh, rebind | scriptable instead of portal clicks |
 | te (Tabular Editor CLI) | Tabular Editor, preview | load semantic models as TMDL, validate, change by script | model changes as text, validated before deployment |
