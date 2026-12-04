@@ -10,8 +10,13 @@ Setting-Beschreibungen stehen in [src/settings.ts](src/settings.ts).
 **Property-Referenz wird generiert: `npm run guide`** (Prüfung: `npm run guide:check`) — die Tabellen
 im Abschnitt „Settings-Referenz“ nie von Hand ändern, sondern `settings.ts`/`capabilities.json` anpassen.
 
-Stand: **1.61.0.0** (29.11.2026): Welle 5 aus dem Best-in-Class-Abgleich, neutrale Abweichung und Farbpresets, Zahlen- und Zeitstil, Ausreißer-Kappung, Titel-Paket (siehe „Neu in 1.61“); davor **1.60.0.0** (28.11.2026): Welle 3 aus dem Template-Prüfstand, Skalen-Marken, gemeinsamer Maßstab, Formatstring-Dezimalen, Small Multiples, Stapel, Deckel 5.000 Kategorien, Namen ohne „IBCS“ (siehe „Neu in 1.60“); davor **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
+Stand: **1.62.0.0** (04.12.2026): UX-Review 12/2026, genaue Zahl in Tooltip und aria-label, Leerzustand „Keine Daten für die aktuelle Auswahl“ bei gebundenen Feldern ohne Zeilen (siehe „Neu in 1.62“); davor **1.61.0.0** (29.11.2026): Welle 5 aus dem Best-in-Class-Abgleich, neutrale Abweichung und Farbpresets, Zahlen- und Zeitstil, Ausreißer-Kappung, Titel-Paket (siehe „Neu in 1.61“); davor **1.60.0.0** (28.11.2026): Welle 3 aus dem Template-Prüfstand, Skalen-Marken, gemeinsamer Maßstab, Formatstring-Dezimalen, Small Multiples, Stapel, Deckel 5.000 Kategorien, Namen ohne „IBCS“ (siehe „Neu in 1.60“); davor **1.59.0.0** (27.11.2026): Ellipse an Einzelelementen, `chart.highlightTarget` und Adressen in `chart.highlight` (siehe „Neu in 1.59“); davor **1.58.0.0** (25.11.2026): Welle 1 aus dem Template-Prüfstand, Notation und KPI-Karten (siehe „Neu in 1.58“); davor **1.57.0.0** (22.11.2026): Backlog IBCS-Templates B13 Teil 1b, B18, B19, B20, B24, B25 (siehe „Neu in 1.57“); davor 1.56 mit B10 Teil 2, B11 Teil 2, B13 Teil 2, B15, B16, B17; davor 1.55 mit B09, B10, B11 (Teil 1), B12, B13; davor 1.54 mit B01, B04, B05, B06, B14.
 Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
+
+**Neu in 1.62 (UX-Review 12/2026, 04.12.2026):** keine neue Property. Tooltips und aria-labels nennen Werte über
+`cfg.fmtTip` (`makeTipFormatter`) im Format der Measure ohne Anzeigeeinheit; die Beschriftung bleibt. Ist Actual oder
+Forecast gebunden und kommen null Zeilen, zeichnet `renderNoRows` den Satz „Keine Daten für die aktuelle Auswahl“
+(`Es_NoRows`, `data-icd="no-rows"`), Details unter „Hinweise zu einzelnen Properties“. Tests: Block `CKUX-E` (c1368 bis c1378).
 
 **Neu in 1.61 (Welle 5, 29.11.2026):** nur neue Schalter und Vorlagen-Werte; alle Standards zeichnen wie 1.60.
 
@@ -1428,7 +1433,7 @@ PBIR: `visual.json → objects.<objekt>.properties.<property>`. Enums als String
 
 <!-- gen:properties:start -->
 Generiert von `test/gen-agent-guide.js` (`npm run guide`) aus `capabilities.json` und
-`src/settings.ts`, Paketstand **1.61.0.0**. Nicht von Hand ändern — Korrekturen gehören in
+`src/settings.ts`, Paketstand **1.62.0.0**. Nicht von Hand ändern — Korrekturen gehören in
 `settings.ts`/`capabilities.json` (bzw. in die handgeschriebenen Abschnitte außerhalb dieses Blocks).
 Beschreibungen sind die deutschen Pane-Tooltips, in Tabellen auf ganze Sätze bis ca. 220 Zeichen
 gekürzt (`…` = gekürzt, Volltext in `src/settings.ts`). Enum-Labels stammen aus der
@@ -1959,6 +1964,13 @@ Enum-Labels:
 ### Hinweise zu einzelnen Properties (handgeschrieben)
 
 Das Wichtigste, was die gekürzten Tabellenbeschreibungen oben nicht tragen:
+
+- **`emptyState` bei Auswahl ohne Zeilen (ab 1.62):** Ist Actual oder Forecast
+  gebunden (laut `metadata.columns` oder Wertspalten) und kommen null Zeilen, zeichnet `renderNoRows` nur den Satz
+  „Keine Daten für die aktuelle Auswahl“ (`Es_NoRows`, `data-icd="no-rows"`), in Lese- und Bearbeitungsmodus, ohne
+  Hub und Galerie; `emptyState.mode` wirkt dann nicht. `title`/`body` gewinnen (Leser-Karte ohne Vorschauen). Ohne
+  Wert-Measure bleibt der Start-Hub bzw. die Leser-Karte. Tooltips und aria-labels nennen Werte über `cfg.fmtTip` im
+  Format der Measure ohne Anzeigeeinheit; Tests im Harness dürfen dort keine gerundeten Texte („0,8M“) erwarten.
 
 - **`chart.template`:** Mapping Vorlage → Properties und die PBIR-Regeln (`template` ± `templateApplied`)
   stehen unter „Neu in 1.49“ und in Falle 9. Re-Apply per Hub-Galerie (ab 1.50) oder ↺-Chip.

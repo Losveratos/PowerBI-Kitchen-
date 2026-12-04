@@ -1002,6 +1002,9 @@ interface ChartConfig {
     /** 1.55 (B09 review): difference markers — the values' precision, more digits
      *  only when the Δ would round to zero ("−0,04M", not "−0,0M") */
     fmtDiff: IValueFormatter;
+    /** UX review 12/2026 (CK-1): tooltip and aria-label values in the measure format,
+     *  without the display unit of the labels (771.000 and 820.000 both read „0,8M“) */
+    fmtTip: IValueFormatter;
     hasPy: boolean;
     hasPl: boolean;
     hasFc: boolean;
@@ -1789,6 +1792,17 @@ export function autoExpandWanted(orient: string, stackBlocks: string, stackShape
     return false;
 }
 
+/**
+ * UX review 12/2026 (CK-2): is a value measure (Actual or Forecast, the roles parseData
+ * needs) bound? Read from the metadata columns, which Power BI lists even when the query
+ * returns no rows, and from the value columns (test harness).
+ */
+export function valueRoleBound(dv: DataView | undefined): boolean {
+    const hit = (roles: { [role: string]: boolean } | undefined): boolean => !!roles && (!!roles["actual"] || !!roles["forecast"]);
+    return (dv?.metadata?.columns ?? []).some(c => hit(c.roles))
+        || (dv?.categorical?.values ?? []).some(c => hit(c.source?.roles));
+}
+
 export function unsignedFormat(fmt: string | undefined): string | undefined {
     if (!fmt) { return fmt; }
     const sections: string[] = [];
@@ -2477,6 +2491,7 @@ export class Visual implements IVisual {
                 && !(points ?? []).some(p => p.cat === this.structCat)) {
                 this.closeStructureMenu();
             }
+            this.noRowsBound = (!points || points.length === 0) && valueRoleBound(dataView);
             if (!points || points.length === 0) {
                 // the data went away under an open overlay: the empty state IS the hub now
                 if (this.hubOpen) { this.hideHubOverlay(); }
@@ -3211,6 +3226,9 @@ export class Visual implements IVisual {
     }
 
     private missingHint: string | null = null;
+    /** UX review 12/2026 (CK-2): a value measure is bound, but the query returns no rows
+     *  (filter or slicer without a match); set per update, read by renderDemo */
+    private noRowsBound = false;
 
     private parseData(dataView: DataView | undefined): DataPoint[] | null {
         this.missingHint = null;
@@ -3873,6 +3891,27 @@ export class Visual implements IVisual {
      * and every label in the chart shared it. `commonPrec` lets several charts
      * (KPI cards) share one precision.
      */
+    /**
+     * UX review 12/2026 (CK-1): the formatter of tooltips and aria-labels. The labels
+     * round to a display unit (771.000 and 820.000 both read „0,8M“); readers get the
+     * exact number here, in the format of the measure like the standard visuals: no
+     * display unit, no 3-digit rule, no label conventions (finance, notation, unit
+     * suffix). Scaling commas ("#,##0.0,") divide like in buildFormatter. Without a
+     * format string up to three decimals with thousands separators.
+     */
+    private makeTipFormatter(): IValueFormatter {
+        const fmtStr = this.measureFormat || undefined;
+        const sc = formatScaling(fmtStr);
+        const base = sc ? sc.stripped : (fmtStr ?? "#,0.###");
+        const f = valueFormatter.create({ format: base, cultureSelector: this.host.locale });
+        const div = (v: number): number => !sc ? 1
+            : sc.divs[v < 0 && sc.divs.length > 1 ? 1 : v === 0 && sc.divs.length > 2 ? 2 : 0];
+        const t: CkFormatter = {
+            format: (v: unknown) => typeof v === "number" && isFinite(v) ? f.format(v / div(v)) : f.format(v)
+        };
+        return t as IValueFormatter;
+    }
+
     private makeVarFormatter(maxAbs: number, maxVarAbs: number, allIntegers: boolean,
         formatOverride?: string, commonPrec?: number, fixedPrec = false): IValueFormatter {
         const { unit, prec } = this.formatterParams(Math.max(maxAbs, maxVarAbs), allIntegers, formatOverride);
@@ -4389,6 +4428,14 @@ export class Visual implements IVisual {
         const cTitle = (esc.title.value || "").trim();
         const cBody = (esc.body.value || "").trim();
         const custom = cTitle !== "" || cBody !== "";
+        // UX review 12/2026 (CK-2): fields bound, but the selection has no rows. Not the
+        // landing: no hub, no gallery, no sample pictures, in reading AND edit mode. The
+        // author's empty-state text still wins (card without previews)
+        if (this.noRowsBound) {
+            if (custom) { this.renderReaderCard(width, height, cTitle, cBody); }
+            else { this.renderNoRows(width, height); }
+            return;
+        }
         // null = no host context (harness) → treat as edit, like Smart-Start does
         const isEdit = this.viewMode == null || this.viewMode >= 1;
         // 1.51.1 family rule (identical in P&L): readers — reading view, and hosts
@@ -5338,6 +5385,29 @@ export class Visual implements IVisual {
                     { ink: c.ink, grey: c.grey, teal: c.teal, red: c.red, paper: c.paper });
             });
         }
+    }
+
+    /**
+     * UX review 12/2026 (CK-2): the calm state of a selection without rows, one
+     * centred sentence in the soft tone, wrapped to the width, no card, no controls.
+     * Same wording as the dwg app and the P&L visual.
+     */
+    private renderNoRows(width: number, height: number): void {
+        const c = this.hubColors();
+        const f = Math.round(12 * this.landingTf()), lh = Math.round(f * 1.4);
+        const text = this.locStr("Es_NoRows", "No data for the current selection");
+        const maxLines = Math.max(1, Math.floor((height - 8) / lh));
+        const lines = this.hubWrap(text, Math.max(20, width - 24), f, maxLines);
+        const g = this.el("g", { "data-icd": "no-rows", role: "status", "aria-label": text }, this.svg) as SVGGElement;
+        g.style.pointerEvents = "none";
+        const y0 = height / 2 - ((lines.length - 1) * lh) / 2 + f * 0.35;
+        lines.forEach((ln, i) => {
+            const t = this.el("text", {
+                x: width / 2, y: y0 + i * lh, "text-anchor": "middle",
+                "font-size": f, fill: c.soft, "font-family": FONT
+            }, g);
+            t.textContent = ln;
+        });
     }
 
     // --------------------------------------------------------------- start hub (1.50)
@@ -8134,6 +8204,7 @@ export class Visual implements IVisual {
             fmtVar: this.makeVarFormatter(maxAbs, maxVarAbs, allVarInt),
             fmtDiff: this.makeVarFormatter(maxAbs, maxVarAbs, allInt, undefined,
                 this.formatterParams(Math.max(maxAbs, maxVarAbs), allInt).prec),
+            fmtTip: this.makeTipFormatter(),
             hasPy: points.some(p => p.py != null),
             hasPl: points.some(p => p.pl != null),
             hasFc: points.some(p => p.isFc),
@@ -18438,7 +18509,7 @@ export class Visual implements IVisual {
                 out.push({ displayName: this.locStr("Tip_Share", "Share"), value: this.scatterPctText(t.part / t.s) });
             }
             out.push({ displayName: `Ø ${sc.xName}`, value: sc.fmtX.format(t.x) });
-            out.push({ displayName: `Ø ${sc.yName || cfg.scenL.ac}`, value: cfg.fmt.format(t.y) });
+            out.push({ displayName: `Ø ${sc.yName || cfg.scenL.ac}`, value: cfg.fmtTip.format(t.y) });
             return out;
         };
         this.attachPlainTip(g, items);
@@ -19725,7 +19796,7 @@ export class Visual implements IVisual {
                 }
                 if (kind !== "ac" || norm) {
                     const sc = kind === "pl" ? cfg.scenL.pl : kind === "fc" ? cfg.scenL.fc : cfg.scenL.ac;
-                    g.setAttribute("aria-label", `${p.cat}, ${s}, ${sc} ${cfg.fmt.format(rawSv(i, s))}`
+                    g.setAttribute("aria-label", `${p.cat}, ${s}, ${sc} ${cfg.fmtTip.format(rawSv(i, s))}`
                         + (norm ? ` (${shareNf.format(v)} %)` : ""));
                 }
                 this.catGroups.push({ g, sel: p.sel, dim: p.dim });
@@ -20757,10 +20828,10 @@ export class Visual implements IVisual {
                 const share = posAbs > 0 && raw > 0 ? raw * 100 / posAbs : null;
                 this.attachInteraction(g, p, cfg, { extra: () => [
                     ...(share != null ? [{ displayName: this.locStr("Tooltip_Share", "Share"), value: `${shareNf.format(share)} %` }] : []),
-                    { displayName: this.locStr("Label_Total", "Σ Total"), value: cfg.fmt.format(norm ? posAbs : totals[i]) }
+                    { displayName: this.locStr("Label_Total", "Σ Total"), value: cfg.fmtTip.format(norm ? posAbs : totals[i]) }
                 ] });
                 const scName = scen[i] === "pl" ? cfg.scenL.pl : scen[i] === "fc" ? cfg.scenL.fc : cfg.scenL.ac;
-                g.setAttribute("aria-label", `${p.cat}, ${s}, ${scName} ${cfg.fmt.format(raw)}`
+                g.setAttribute("aria-label", `${p.cat}, ${s}, ${scName} ${cfg.fmtTip.format(raw)}`
                     + (share != null ? ` (${shareNf.format(share)} %)` : ""));
                 this.catGroups.push({ g, sel: p.sel, dim: p.dim, veil });
             });
@@ -21248,8 +21319,8 @@ export class Visual implements IVisual {
             const extra = () => at.map(si => {
                 const rv = L.raw[si][i];
                 return { displayName: series[si] || "–", value: so.index
-                    ? `${valText(vals[si][i] as number)}${rv != null ? ` (${cfg.fmt.format(rv)})` : ""}`
-                    : cfg.fmt.format(vals[si][i] as number) };
+                    ? `${valText(vals[si][i] as number)}${rv != null ? ` (${cfg.fmtTip.format(rv)})` : ""}`
+                    : cfg.fmtTip.format(vals[si][i] as number) };
             });
             at.forEach((si, j) => {
                 const p = L.cell.get(`${cats[i]}¦${series[si]}`) as DataPoint;
@@ -22061,11 +22132,11 @@ export class Visual implements IVisual {
                 { displayName: this.locStr("Tooltip_Scenario", "Scenario"), value: scenTxt }
             ];
             for (const f of per.flows) {
-                out.push({ displayName: f.side === "in" ? inName(f.series) : outName(f.series), value: cfg.fmt.format(Math.abs(f.v)) });
+                out.push({ displayName: f.side === "in" ? inName(f.series) : outName(f.series), value: cfg.fmtTip.format(Math.abs(f.v)) });
             }
             if (per.hasFlow) { out.push({ displayName: netName, value: this.fmtSigned(cfg.fmt, per.net) }); }
-            if (opening != null) { out.push({ displayName: this.locStr("Sf_Opening", "Opening stock"), value: cfg.fmt.format(opening) }); }
-            if (per.stock != null) { out.push({ displayName: stockName, value: cfg.fmt.format(per.stock) }); }
+            if (opening != null) { out.push({ displayName: this.locStr("Sf_Opening", "Opening stock"), value: cfg.fmtTip.format(opening) }); }
+            if (per.stock != null) { out.push({ displayName: stockName, value: cfg.fmtTip.format(per.stock) }); }
             for (const p of per.pts) {
                 if (p.comment != null && p.commentNo != null) {
                     out.push({ displayName: `${this.circledNo(p.commentNo)} ${this.locStr("Tooltip_Comment", "Comment")}`, value: p.comment });
@@ -27182,13 +27253,13 @@ export class Visual implements IVisual {
             aria.push(cfg.scenL.py);
             const xp = scp.hasXPrev && p.xPrev != null ? p.xPrev : p.xVal;
             if (xp != null) { aria.push(`${scp.hasXPrev && p.xPrev != null ? scp.xPrevName : scp.xName} ${scp.fmtX.format(xp)}`); }
-            if (p.py != null) { aria.push(cfg.fmt.format(p.py)); }
+            if (p.py != null) { aria.push(cfg.fmtTip.format(p.py)); }
             if (p.sizePrev != null) { aria.push(`${scp.sizePrevName} ${scp.fmtSize.format(p.sizePrev)}`); }
         }
         if (cfg.scatter && p.xVal != null && !isPy) {
             aria.push(`${cfg.scatter.xName} ${cfg.scatter.fmtX.format(p.xVal)}`);
         }
-        if (p.value != null && !isPy) { aria.push(cfg.fmt.format(p.value)); }
+        if (p.value != null && !isPy) { aria.push(cfg.fmtTip.format(p.value)); }
         // B19 review (nit): with share sectors the label also names size and share
         if (scp && scp.share && !isPy && p.sizeVal != null) {
             aria.push(`${scp.sizeName} ${scp.fmtSize.format(p.sizeVal)}`);
@@ -27198,7 +27269,7 @@ export class Visual implements IVisual {
         if (p.trendSeries && p.trendRef != null && p.trendRef >= 0 && cfg.trendLabels[p.trendRef]) {
             aria.push(`${this.locStr("Tooltip_LastPeriod", "Last period")} ${cfg.trendLabels[p.trendRef]}`);
         }
-        if (p.varAbs != null && !isPy) { aria.push(`Δ${cfg.basisLabel} ${this.fmtSigned(cfg.fmtVar, p.varAbs)}`); }
+        if (p.varAbs != null && !isPy) { aria.push(`Δ${cfg.basisLabel} ${this.fmtSigned(cfg.fmtTip, p.varAbs)}`); }
         if (p.comment && !isPy) { aria.push(p.comment); }
         g.setAttribute("aria-label", aria.join(", "));
         g.addEventListener("keydown", (e: KeyboardEvent) => {
@@ -27251,7 +27322,7 @@ export class Visual implements IVisual {
                 if (v == null) { return; }
                 out.push({
                     displayName: name,
-                    value: pct ? this.fmtPercent(v) : (signed ? this.fmtSigned(cfg.fmt, v) : cfg.fmt.format(v))
+                    value: pct ? this.fmtPercent(v) : (signed ? this.fmtSigned(cfg.fmtTip, v) : cfg.fmtTip.format(v))
                 });
             };
             out.push({ displayName: this.locStr("Role_Category", "Category"), value: p.cat });
@@ -27270,7 +27341,7 @@ export class Visual implements IVisual {
                 out.push({
                     displayName: this.locStr("Tooltip_LastPeriod", "Last period"),
                     value: cfg.cardTrendSum && lastPt?.value != null
-                        ? `${lastLbl} · ${cfg.fmt.format(lastPt.value)}` : lastLbl
+                        ? `${lastLbl} · ${cfg.fmtTip.format(lastPt.value)}` : lastLbl
                 });
             }
             // scatter: multiples group (tile name), X before Y = AC, bubble size after it
@@ -27307,7 +27378,7 @@ export class Visual implements IVisual {
             if (p.fcPart != null && p.fcPart > 0 && p.value != null) {
                 out.push({
                     displayName: `${cfg.scenL.ac}+${cfg.scenL.fc}`,
-                    value: `${cfg.fmt.format(p.value)} (${cfg.scenL.fc}-Anteil ${cfg.fmt.format(p.fcPart)})`
+                    value: `${cfg.fmtTip.format(p.value)} (${cfg.scenL.fc}-Anteil ${cfg.fmtTip.format(p.fcPart)})`
                 });
             }
             add(this.locStr("Role_PreviousYear", "Previous Year (PY)"), p.py);
@@ -27319,16 +27390,16 @@ export class Visual implements IVisual {
             }
             // 1.56 (B15): line + YTD: the period's own value and the rolling year
             if (cfg.lineOpts?.periodCols && p.perVal != null) {
-                out.push({ displayName: this.locStr("Tooltip_Period", "Period"), value: cfg.fmt.format(p.perVal) });
+                out.push({ displayName: this.locStr("Tooltip_Period", "Period"), value: cfg.fmtTip.format(p.perVal) });
             }
             if (cfg.lineOpts?.r12 && p.r12 != null && p.lineVal == null) {
-                out.push({ displayName: cfg.lineOpts.r12.label, value: cfg.fmt.format(p.r12) });
+                out.push({ displayName: cfg.lineOpts.r12.label, value: cfg.fmtTip.format(p.r12) });
             }
             if (p.stackSeries != null) {
                 out.push({ displayName: this.locStr("Tooltip_Series", "Series"), value: p.stackSeries });
             }
             if (p.varAbs != null) {
-                out.push({ displayName: `Δ${cfg.basisLabel}`, value: this.fmtSigned(cfg.fmtVar, p.varAbs) });
+                out.push({ displayName: `Δ${cfg.basisLabel}`, value: this.fmtSigned(cfg.fmtTip, p.varAbs) });
             }
             add(`Δ${cfg.basisLabel} %`, p.varRel, true, true);
             // basis ≤ 0: the Δ% line stays, but as "n.a." (UN 4.1)
@@ -27336,7 +27407,7 @@ export class Visual implements IVisual {
                 out.push({ displayName: `Δ${cfg.basisLabel} %`, value: REL_NA });
             }
             if (p.var2Abs != null) {
-                out.push({ displayName: `Δ${cfg.basis2Label}`, value: this.fmtSigned(cfg.fmtVar, p.var2Abs) });
+                out.push({ displayName: `Δ${cfg.basis2Label}`, value: this.fmtSigned(cfg.fmtTip, p.var2Abs) });
             }
             add(`Δ${cfg.basis2Label} %`, p.var2Rel, true, true);
             if (p.var2Rel == null && this.relNa(p, true)) {
