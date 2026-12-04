@@ -45,7 +45,7 @@
   var PAIRS = ['chartkitchen-doku', 'chartkitchen-schnellstart', 'fabric-apps-controlling-post', 'finance-reporting-budapest-post',
     'ki-entwicklung-zehn-tage', 'morally_aligned_ai', 'pnl-beta-post', 'pnl-doku', 'pnl-schnellstart', 'prototyping-pnl-treiberbaum',
     'sankey-wasserfall-post', 'visuals-sicherheit', 'fabscan', 'whitepaper-ki-entwicklung-roi', 'index',
-    'zweite-erde-story', 'zweite-erde-analyse'];
+    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach'];
   var base = rel.replace(/_en\.html$/, '').replace(/\.html$/, '');
   var hasPair = PAIRS.indexOf(base) !== -1;
   var HOME = EN ? 'index_en.html' : 'index.html';
@@ -57,6 +57,7 @@
     ['Dein erstes Dashboard', 'powerbi_praxis_pfad.html', 'Praxis-Pfad, in gut zwei Stunden'],
     ['Power BI von A bis Z', 'power_bi_einsteiger_guide_v4.html', 'Einsteiger-Guide End-to-End'],
     ['Microsoft Fabric End-to-End', 'fabric_einsteiger_guide_v1.html', 'Einsteiger-Guide'],
+    ['KitchenCoach', 'kitchencoach.html', 'KI-Coach · Power BI mit deinen eigenen Daten'],
     ['IBCS-Trainer', 'ibcs-trainer.html', 'Quiz und „Finde den Verstoß“'],
     ['Fabric Alchemie', 'fabric-alchemie-post.html', 'Lernspiel nach Little-Alchemy-Prinzip'],
     ['Daten-Imperium', 'daten-imperium.html', 'Retro-Lernspiel mit DAX, Fabric & Co.']

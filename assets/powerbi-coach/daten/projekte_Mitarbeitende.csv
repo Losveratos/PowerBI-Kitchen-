@@ -1,0 +1,13 @@
+﻿MitarbeiterID,Rolle,Stundensatz,Wochenstunden
+MA-01,Beratung,130,40
+MA-02,Beratung,130,40
+MA-03,Beratung,120,32
+MA-04,Beratung,110,40
+MA-05,Entwicklung,115,40
+MA-06,Entwicklung,115,40
+MA-07,Entwicklung,105,30
+MA-08,Entwicklung,100,40
+MA-09,Design,95,40
+MA-10,Design,95,24
+MA-11,Projektleitung,140,40
+MA-12,Projektleitung,140,40
