@@ -1,0 +1,426 @@
+﻿Auftragsnr;Kunde ;Bestelldatum;Artikel;Menge;Preis;Bemerkung;Umsatz
+4045;müller gmbh;04.07.2026;Milchaufschäumer;4;7,50;Rückfrage offen;30,00
+4108;Nordwind AG;07.04.2026;Reinigungstabs;11;12,99;;142,89
+4071;Müller GmbH;11.03.2026;Reinigungstabs;8;89,50;;716,00
+4085;Nordwind AG;27.04.2026;Reinigungstabs;10;89,50;Rückfrage offen;895,00
+4261;Nordwind AG ;09.03.2026;Reinigungstabs;7;249,90;;1749,30
+4271;Bäckerei Kranz;04.09.2026;Filter 100er;-3;7,50;;90,00
+4295;Schmidt & Söhne;11.05.2026;Filter 100er;3;89,50;;268,50
+4058;Schmidt & Söhne;12.03.2026;Mühle;10;89,50;;895,00
+4007;Nordwind AG ;31.03.2026;Filter 100er;2;12,99;;25,98
+4117;Müller GmbH;24.04.2026;Reinigungstabs;13;12,99;dringend;168,87
+4218;Bäckerei Kranz;13.09.2026;Kaffeemaschine;9;59,00;;531,00
+4076;Müller GmbH;14.02.2026;Kaffeemaschine;10;7,50;dringend;75,00
+4139;Schmidt u. Söhne;20.07.2026;Mühle;15;7,50;n/a;112,50
+4054;Nordwind AG;06.02.2026;Reinigungstabs;15;89,50;;1342,50
+4045;Nordwind AG ;08.02.2026;Filter 100er;10;12,99;Rückfrage offen;129,90
+4035;Bäckerei Kranz;06.07.2026;Mühle;5;249,90;;1249,50
+4179;Nordwind AG;25.05.2026;Milchaufschäumer;15;89,50;;1342,50
+4152;müller gmbh;06.06.2026;Filter 100er;7;89,50;n/a;626,50
+4024;Bäckerei Kranz;20.04.2026;Milchaufschäumer;7;59,00;n/a;413,00
+4230;Bäckerei Kranz;01.10.2026;Mühle;3;12,99;;38,97
+4176;Nordwind AG;04.01.2026;Filter 100er;9;89,50;;805,50
+4029;Nordwind AG;11.09.2026;Filter 100er;3;59,00;;177,00
+4087;Bäckerei Kranz;09.08.2026;Reinigungstabs;3;249,90;Rückfrage offen;749,70
+4046;Schmidt u. Söhne;23.03.2026;Kaffeemaschine;8;249,90;;1999,20
+4078;Nordwind AG ;27.01.2026;Mühle;17;89,50;;1521,50
+4282;Müller GmbH;18.06.2026;Kaffeemaschine;11;12,99;n/a;142,89
+4167;Nordwind AG ;31.03.2026;Reinigungstabs;9;12,99;;116,91
+4124;Bäckerei Kranz;26.01.2026;Milchaufschäumer;6;12,99;;77,94
+4276;Schmidt u. Söhne;23.06.2026;Kaffeemaschine;5;7,50;;37,50
+4239;müller gmbh;13.01.2026;Filter 100er;3;249,90;n/a;749,70
+4194;Nordwind AG;08.10.2026;Milchaufschäumer;7;59,00;;413,00
+4193;Nordwind AG;29.07.2026;Kaffeemaschine;11;89,50;dringend;984,50
+4243;Nordwind AG ;24.05.2026;Milchaufschäumer;9;12,99;;116,91
+4103;Nordwind AG ;24.08.2026;Milchaufschäumer;4;89,50;n/a;358,00
+4287;müller gmbh;12.10.2026;Milchaufschäumer;16;12,99;dringend;207,84
+4170;Schmidt & Söhne;25.04.2026;Milchaufschäumer;10;89,50;Rückfrage offen;895,00
+4276;Schmidt & Söhne;12.07.2026;Filter 100er;7;89,50;;626,50
+4159;Nordwind AG ;26.08.2026;Reinigungstabs;5;59,00;;295,00
+4107;Nordwind AG;02.06.2026;Mühle;16;7,50;Rückfrage offen;120,00
+4144;müller gmbh;05.10.2026;Filter 100er;3;249,90;n/a;749,70
+4027;Nordwind AG ;23.10.2026;Mühle;10;k.A.;Rückfrage offen;590,00
+4054;Müller GmbH;31.02.2026;Mühle;6;12,99;;77,94
+4034;Schmidt u. Söhne;19.08.2026;Filter 100er;1;7,50;;7,50
+4179;Müller GmbH;20.04.2026;Kaffeemaschine;11;7,50;dringend;82,50
+4181;Schmidt u. Söhne;02.09.2026;Kaffeemaschine;18;89,50;n/a;1611,00
+4250;Nordwind AG ;29.04.2026;Reinigungstabs;13;89,50;;1163,50
+4118;Schmidt u. Söhne;19.02.2026;Reinigungstabs;14;89,50;;1253,00
+4119;Schmidt u. Söhne;01.09.2026;Filter 100er;10;89,50;;895,00
+4059;Schmidt u. Söhne;26.06.2026;Milchaufschäumer;3;89,50;dringend;268,50
+4048;müller gmbh;02.02.2026;Milchaufschäumer;5;7,50;;37,50
+4260;Nordwind AG ;19.10.2026;Kaffeemaschine;18;89,50;;1611,00
+4139;Nordwind AG;20.06.2026;Mühle;3;89,50;;268,50
+4289;müller gmbh;05.07.2026;Reinigungstabs;3;59,00;;177,00
+4048;Schmidt u. Söhne;08.10.2026;Milchaufschäumer;10;7,50;;75,00
+4204;Schmidt u. Söhne;06.03.2026;Kaffeemaschine;7;249,90;Rückfrage offen;1749,30
+4137;Schmidt & Söhne;28.05.2026;Kaffeemaschine;13;89,50;n/a;1163,50
+4134;Nordwind AG;30.06.2026;Filter 100er;12;12,99;;155,88
+4187;Nordwind AG;04.09.2026;Kaffeemaschine;15;12,99;;194,85
+4179;müller gmbh;29.04.2026;Reinigungstabs;8;7,50;;60,00
+4218;Müller GmbH;18.09.2026;Mühle;6;12,99;n/a;77,94
+4210;Bäckerei Kranz;18.08.2026;Mühle;15;59,00;;885,00
+4021;Nordwind AG;03.04.2026;Milchaufschäumer;9;249,90;;2249,10
+4120;Nordwind AG;01.01.2026;Filter 100er;7;249,90;n/a;1749,30
+4221;Bäckerei Kranz;02.07.2026;Mühle;9;7,50;;67,50
+4141;Schmidt u. Söhne;18.02.2026;Kaffeemaschine;18;7,50;;135,00
+4284;Nordwind AG;10.01.2026;Milchaufschäumer;4;249,90;;999,60
+4291;Nordwind AG;24.09.2026;Kaffeemaschine;2;249,90;Rückfrage offen;499,80
+4114;Schmidt u. Söhne;03.07.2026;Kaffeemaschine;17;89,50;;1521,50
+4081;Bäckerei Kranz;04.02.2026;Mühle;9;12,99;n/a;116,91
+4061;Bäckerei Kranz;19.08.2026;Mühle;4;59,00;n/a;236,00
+4173;Müller GmbH;24.10.2026;Kaffeemaschine;1;89,50;Rückfrage offen;89,50
+4116;Bäckerei Kranz;22.02.2026;Reinigungstabs;12;89,50;n/a;1074,00
+4296;müller gmbh;21.10.2026;Filter 100er;7;89,50;n/a;626,50
+4049;Bäckerei Kranz;10.08.2026;Kaffeemaschine;17;249,90;n/a;4248,30
+4114;müller gmbh;09.08.2026;Mühle;10;59,00;n/a;590,00
+4096;Schmidt u. Söhne;19.08.2026;Filter 100er;6;89,50;dringend;537,00
+4021;Müller GmbH;30.01.2026;Filter 100er;2;89,50;;179,00
+4296;Schmidt u. Söhne;16.04.2026;Reinigungstabs;9;12,99;dringend;116,91
+4136;Nordwind AG ;17.03.2026;Filter 100er;15;59,00;;885,00
+4093;Müller GmbH;14.08.2026;Mühle;9;7,50;n/a;67,50
+4129;müller gmbh;20.09.2026;Mühle;3;12,99;;38,97
+4064;müller gmbh;18.08.2026;Filter 100er;19;12,99;dringend;246,81
+4154;Schmidt & Söhne;09.05.2026;Reinigungstabs;3;59,00;Rückfrage offen;177,00
+4242;Bäckerei Kranz;30.01.2026;Reinigungstabs;16;249,90;n/a;3998,40
+4277;Schmidt u. Söhne;03.03.2026;Filter 100er;2;249,90;Rückfrage offen;499,80
+4288;müller gmbh;09.09.2026;Kaffeemaschine;7;59,00;n/a;413,00
+4254;Müller GmbH;12.09.2026;Reinigungstabs;16;249,90;dringend;3998,40
+4279;Nordwind AG ;18.05.2026;Mühle;4;12,99;n/a;51,96
+4083;müller gmbh;10.03.2026;Kaffeemaschine;1;12,99;;12,99
+4292;Müller GmbH;09.03.2026;Reinigungstabs;5;249,90;;1249,50
+4243;Nordwind AG ;30.08.2026;Filter 100er;18;12,99;;233,82
+4297;Müller GmbH;05.02.2026;Kaffeemaschine;12;7,50;dringend;90,00
+4256;Nordwind AG;27.01.2026;Kaffeemaschine;15;7,50;dringend;112,50
+4186;Bäckerei Kranz;23.06.2026;Filter 100er;5;249,90;Rückfrage offen;1249,50
+4145;Schmidt & Söhne;14.04.2026;Kaffeemaschine;9;12,99;;116,91
+4079;müller gmbh;03.01.2026;Reinigungstabs;3;7,50;dringend;22,50
+4196;müller gmbh;26.05.2026;Kaffeemaschine;8;89,50;;716,00
+4096;Nordwind AG;16.02.2026;Filter 100er;12;249,90;n/a;2998,80
+4090;Bäckerei Kranz;12.10.2026;Kaffeemaschine;18;249,90;;4498,20
+4241;Schmidt u. Söhne;09.02.2026;Reinigungstabs;19;59,00;dringend;1121,00
+4255;Bäckerei Kranz;18.10.2026;Mühle;1;7,50;Rückfrage offen;7,50
+4111;Müller GmbH;06.09.2026;Filter 100er;5;12,99;;64,95
+4185;Schmidt & Söhne;05.01.2026;Kaffeemaschine;15;89,50;;1342,50
+4134;Schmidt u. Söhne;14.08.2026;Kaffeemaschine;17;89,50;dringend;1521,50
+4286;Müller GmbH;17.08.2026;Reinigungstabs;17;12,99;n/a;220,83
+4253;Schmidt u. Söhne;03.06.2026;Mühle;13;249,90;;3248,70
+4080;Schmidt u. Söhne;24.09.2026;Reinigungstabs;19;249,90;n/a;4748,10
+4168;Müller GmbH;02.05.2026;Mühle;3;7,50;n/a;22,50
+4281;Nordwind AG ;17.10.2026;Mühle;19;249,90;n/a;4748,10
+4096;Schmidt & Söhne;06.07.2026;Milchaufschäumer;16;7,50;dringend;120,00
+4253;Nordwind AG ;06.06.2026;Reinigungstabs;4;89,50;n/a;358,00
+4025;Bäckerei Kranz;10.06.2026;Reinigungstabs;7;7,50;n/a;52,50
+4063;müller gmbh;17.05.2026;Mühle;1;59,00;;59,00
+4177;Nordwind AG;02.03.2026;Kaffeemaschine;14;7,50;n/a;105,00
+4142;Müller GmbH;24.08.2026;Filter 100er;7;7,50;;52,50
+4204;müller gmbh;18.04.2026;Mühle;16;12,99;;207,84
+4117;Müller GmbH;15.07.2026;Milchaufschäumer;6;7,50;;45,00
+4163;Schmidt & Söhne;30.04.2026;Kaffeemaschine;19;89,50;n/a;1700,50
+4196;Müller GmbH;01.02.2026;Filter 100er;5;249,90;dringend;1249,50
+4298;müller gmbh;18.08.2026;Filter 100er;3;7,50;Rückfrage offen;22,50
+4168;Müller GmbH;02.05.2026;Mühle;3;7,50;n/a;22,50
+4201;Bäckerei Kranz;06.02.2026;Mühle;6;59,00;n/a;354,00
+4054;Nordwind AG;06.02.2026;Reinigungstabs;15;89,50;;1342,50
+4213;Bäckerei Kranz;17.09.2026;Filter 100er;4;12,99;dringend;51,96
+4275;Bäckerei Kranz;17.08.2026;Reinigungstabs;4;249,90;Rückfrage offen;999,60
+4026;Bäckerei Kranz;06.04.2026;Filter 100er;16;59,00;;944,00
+4205;Müller GmbH;01.10.2026;Milchaufschäumer;6;12,99;dringend;77,94
+4021;müller gmbh;25.02.2026;Kaffeemaschine;9;249,90;;2249,10
+4232;Schmidt u. Söhne;28.01.2026;Milchaufschäumer;18;249,90;Rückfrage offen;4498,20
+4058;Schmidt & Söhne;04.04.2026;Milchaufschäumer;1;7,50;Rückfrage offen;7,50
+4180;Nordwind AG ;08.02.2026;Filter 100er;14;249,90;;3498,60
+4262;müller gmbh;10.04.2026;Kaffeemaschine;5;89,50;;447,50
+4227;Schmidt & Söhne;17.06.2026;Milchaufschäumer;19;89,50;Rückfrage offen;1700,50
+4211;Schmidt & Söhne;17.07.2026;Filter 100er;5;7,50;;37,50
+4204;müller gmbh;18.04.2026;Mühle;16;12,99;;207,84
+4026;Bäckerei Kranz;06.04.2026;Filter 100er;16;59,00;;944,00
+4055;Schmidt & Söhne;19.08.2026;Mühle;5;249,90;;1249,50
+4090;Nordwind AG;28.09.2026;Mühle;2;59,00;;118,00
+4222;Müller GmbH;30.06.2026;Milchaufschäumer;13;7,50;;97,50
+4031;Schmidt & Söhne;21.04.2026;Filter 100er;7;89,50;Rückfrage offen;626,50
+4297;Schmidt u. Söhne;20.02.2026;Kaffeemaschine;13;12,99;dringend;168,87
+4242;Schmidt u. Söhne;26.02.2026;Milchaufschäumer;4;59,00;n/a;236,00
+4196;müller gmbh;28.02.2026;Kaffeemaschine;18;12,99;;233,82
+4228;Bäckerei Kranz;04.05.2026;Kaffeemaschine;19;12,99;n/a;246,81
+4256;Nordwind AG;27.01.2026;Kaffeemaschine;15;7,50;dringend;112,50
+4029;Schmidt u. Söhne;05.02.2026;Mühle;19;59,00;Rückfrage offen;1121,00
+4016;Schmidt u. Söhne;10.10.2026;Milchaufschäumer;12;7,50;;90,00
+4093;Schmidt & Söhne;15.09.2026;Mühle;12;7,50;;90,00
+4059;Schmidt u. Söhne;29.08.2026;Milchaufschäumer;7;59,00;;413,00
+4150;Schmidt u. Söhne;11.05.2026;Kaffeemaschine;11;59,00;;649,00
+4181;Schmidt & Söhne;21.10.2026;Mühle;1;59,00;;59,00
+4171;Schmidt u. Söhne;17.02.2026;Reinigungstabs;17;12,99;;220,83
+4194;Müller GmbH;11.06.2026;Kaffeemaschine;17;89,50;;1521,50
+4047;Nordwind AG ;26.02.2026;Kaffeemaschine;18;7,50;dringend;135,00
+4071;Schmidt & Söhne;28.08.2026;Kaffeemaschine;5;59,00;Rückfrage offen;295,00
+4125;Schmidt u. Söhne;21.01.2026;Filter 100er;17;89,50;dringend;1521,50
+4037;Bäckerei Kranz;27.02.2026;Milchaufschäumer;19;59,00;;1121,00
+4107;Nordwind AG ;27.01.2026;Milchaufschäumer;6;89,50;;537,00
+4108;Nordwind AG;12.02.2026;Filter 100er;1;249,90;Rückfrage offen;249,90
+4131;Nordwind AG;12.06.2026;Mühle;2;59,00;Rückfrage offen;118,00
+4020;Nordwind AG;30.04.2026;Mühle;12;59,00;;708,00
+4009;Schmidt & Söhne;25.08.2026;Kaffeemaschine;3;7,50;dringend;22,50
+4020;Müller GmbH;24.04.2026;Filter 100er;10;59,00;n/a;590,00
+4051;Schmidt & Söhne;24.10.2026;Filter 100er;9;249,90;n/a;2249,10
+4075;Nordwind AG;24.08.2026;Kaffeemaschine;15;249,90;;3748,50
+4171;Bäckerei Kranz;10.02.2026;Mühle;10;249,90;;2499,00
+4295;Schmidt & Söhne;11.05.2026;Filter 100er;3;89,50;;268,50
+4022;Bäckerei Kranz;24.03.2026;Milchaufschäumer;8;12,99;n/a;103,92
+4217;müller gmbh;06.08.2026;Milchaufschäumer;1;59,00;n/a;59,00
+4060;Schmidt & Söhne;04.10.2026;Milchaufschäumer;1;59,00;;59,00
+4143;Nordwind AG ;13.01.2026;Milchaufschäumer;2;7,50;dringend;15,00
+4204;Bäckerei Kranz;21.02.2026;Kaffeemaschine;15;249,90;dringend;3748,50
+4237;Bäckerei Kranz;14.02.2026;Kaffeemaschine;16;249,90;n/a;3998,40
+4133;Nordwind AG ;29.09.2026;Reinigungstabs;12;249,90;;2998,80
+4046;Schmidt & Söhne;10.03.2026;Mühle;16;89,50;n/a;1432,00
+4199;müller gmbh;09.05.2026;Milchaufschäumer;4;7,50;;30,00
+4263;Müller GmbH;19.03.2026;Kaffeemaschine;8;12,99;dringend;103,92
+4247;Bäckerei Kranz;29.06.2026;Reinigungstabs;9;249,90;n/a;2249,10
+4289;Nordwind AG ;24.09.2026;Reinigungstabs;5;7,50;n/a;37,50
+4063;müller gmbh;17.05.2026;Mühle;1;59,00;;59,00
+4247;müller gmbh;11.03.2026;Milchaufschäumer;1;12,99;;12,99
+4164;Nordwind AG ;27.01.2026;Filter 100er;6;249,90;;1499,40
+4258;Nordwind AG;05.02.2026;Mühle;15;249,90;Rückfrage offen;3748,50
+4048;Nordwind AG;22.06.2026;Mühle;17;249,90;;4248,30
+4039;Bäckerei Kranz;22.06.2026;Filter 100er;4;249,90;dringend;999,60
+4130;Bäckerei Kranz;14.06.2026;Milchaufschäumer;9;12,99;dringend;116,91
+4246;Schmidt & Söhne;07.07.2026;Kaffeemaschine;9;7,50;n/a;67,50
+4099;Müller GmbH;26.05.2026;Filter 100er;1;7,50;n/a;7,50
+4269;Schmidt & Söhne;04.09.2026;Milchaufschäumer;10;249,90;n/a;2499,00
+4111;Nordwind AG;17.05.2026;Filter 100er;19;89,50;Rückfrage offen;1700,50
+4218;Nordwind AG ;21.04.2026;Mühle;18;249,90;n/a;4498,20
+4275;Nordwind AG ;06.10.2026;Mühle;11;89,50;;984,50
+4064;Nordwind AG ;05.09.2026;Mühle;15;59,00;dringend;885,00
+4208;Schmidt u. Söhne;05.05.2026;Reinigungstabs;10;89,50;dringend;895,00
+4117;Schmidt & Söhne;23.03.2026;Filter 100er;5;249,90;dringend;1249,50
+4189;Schmidt u. Söhne;11.06.2026;Filter 100er;5;59,00;;295,00
+4196;Bäckerei Kranz;10.06.2026;Reinigungstabs;19;7,50;;142,50
+4299;Müller GmbH;02.08.2026;Kaffeemaschine;6;59,00;;354,00
+4040;Nordwind AG;01.03.2026;Milchaufschäumer;4;7,50;;30,00
+4033;Schmidt u. Söhne;05.04.2026;Milchaufschäumer;4;59,00;;236,00
+4078;Nordwind AG ;11.07.2026;Kaffeemaschine;13;12,99;;168,87
+4118;Müller GmbH;01.07.2026;Mühle;3;12,99;;38,97
+4131;Schmidt & Söhne;26.06.2026;Reinigungstabs;19;7,50;;142,50
+4143;Nordwind AG;11.04.2026;Mühle;13;89,50;Rückfrage offen;1163,50
+4083;Müller GmbH;08.08.2026;Kaffeemaschine;6;12,99;n/a;77,94
+4155;Nordwind AG ;31.08.2026;Reinigungstabs;15;249,90;n/a;3748,50
+4069;müller gmbh;12.01.2026;Kaffeemaschine;10;249,90;Rückfrage offen;2499,00
+4049;Bäckerei Kranz;10.08.2026;Kaffeemaschine;17;249,90;n/a;4248,30
+4257;Nordwind AG ;19.03.2026;Kaffeemaschine;1;12,99;;12,99
+4200;Schmidt u. Söhne;14.09.2026;Filter 100er;11;249,90;;2748,90
+4163;Müller GmbH;22.10.2026;Filter 100er;4;249,90;dringend;999,60
+4283;müller gmbh;16.03.2026;Kaffeemaschine;3;89,50;Rückfrage offen;268,50
+4221;Nordwind AG ;07.09.2026;Milchaufschäumer;7;12,99;;90,93
+4005;Bäckerei Kranz;13.10.2026;Mühle;2;12,99;;25,98
+4062;müller gmbh;14.04.2026;Reinigungstabs;2;59,00;n/a;118,00
+4132;Nordwind AG;23.08.2026;Reinigungstabs;6;59,00;;354,00
+4230;müller gmbh;23.09.2026;Reinigungstabs;14;249,90;;3498,60
+4154;Nordwind AG;09.04.2026;Milchaufschäumer;17;249,90;;4248,30
+4071;Nordwind AG;11.07.2026;Kaffeemaschine;7;59,00;;413,00
+4117;Müller GmbH;15.07.2026;Milchaufschäumer;6;7,50;;45,00
+4147;Nordwind AG;04.09.2026;Reinigungstabs;15;59,00;;885,00
+4016;Nordwind AG ;30.01.2026;Mühle;14;89,50;Rückfrage offen;1253,00
+4136;Schmidt u. Söhne;17.03.2026;Reinigungstabs;13;59,00;dringend;767,00
+4073;Bäckerei Kranz;10.10.2026;Mühle;4;59,00;;236,00
+4100;müller gmbh;05.02.2026;Kaffeemaschine;7;12,99;Rückfrage offen;90,93
+4246;Müller GmbH;15.05.2026;Mühle;9;12,99;dringend;116,91
+4297;Müller GmbH;30.05.2026;Kaffeemaschine;1;59,00;;59,00
+4196;Bäckerei Kranz;10.06.2026;Reinigungstabs;19;7,50;;142,50
+4216;Nordwind AG ;05.02.2026;Mühle;11;12,99;;142,89
+4200;Schmidt & Söhne;04.03.2026;Filter 100er;11;89,50;;984,50
+4266;Nordwind AG;25.01.2026;Filter 100er;7;89,50;;626,50
+4279;Nordwind AG ;10.02.2026;Reinigungstabs;2;89,50;dringend;179,00
+4144;Schmidt & Söhne;05.10.2026;Filter 100er;1;12,99;;12,99
+4191;Schmidt u. Söhne;12.07.2026;Kaffeemaschine;12;7,50;;90,00
+4026;Nordwind AG;12.10.2026;Milchaufschäumer;14;249,90;dringend;3498,60
+4017;Bäckerei Kranz;18.09.2026;Mühle;10;12,99;Rückfrage offen;129,90
+4276;Schmidt & Söhne;25.06.2026;Mühle;11;249,90;Rückfrage offen;2748,90
+4114;müller gmbh;17.05.2026;Kaffeemaschine;1;12,99;n/a;12,99
+4049;Müller GmbH;07.05.2026;Milchaufschäumer;4;12,99;;51,96
+4133;Bäckerei Kranz;29.01.2026;Reinigungstabs;11;89,50;;984,50
+4249;Bäckerei Kranz;09.10.2026;Filter 100er;15;89,50;;1342,50
+4050;Schmidt u. Söhne;21.02.2026;Kaffeemaschine;15;12,99;Rückfrage offen;194,85
+4099;Schmidt u. Söhne;31.03.2026;Reinigungstabs;13;12,99;dringend;168,87
+4090;Bäckerei Kranz;12.10.2026;Kaffeemaschine;18;249,90;;4498,20
+4273;Schmidt & Söhne;05.03.2026;Mühle;5;7,50;Rückfrage offen;37,50
+4177;Nordwind AG;02.03.2026;Kaffeemaschine;14;7,50;n/a;105,00
+4134;Nordwind AG ;14.05.2026;Mühle;11;249,90;;2748,90
+4004;Schmidt & Söhne;21.07.2026;Kaffeemaschine;17;12,99;;220,83
+4294;Schmidt & Söhne;10.10.2026;Reinigungstabs;6;89,50;Rückfrage offen;537,00
+4022;Müller GmbH;08.10.2026;Kaffeemaschine;19;249,90;;4748,10
+4082;Schmidt u. Söhne;19.02.2026;Filter 100er;17;7,50;n/a;127,50
+4114;müller gmbh;30.09.2026;Milchaufschäumer;14;249,90;;3498,60
+4056;Müller GmbH;01.01.2026;Reinigungstabs;15;59,00;n/a;885,00
+4014;Nordwind AG;17.05.2026;Reinigungstabs;2;59,00;;118,00
+4164;Nordwind AG ;07.03.2026;Milchaufschäumer;8;7,50;;60,00
+4112;Bäckerei Kranz;20.04.2026;Reinigungstabs;13;59,00;Rückfrage offen;767,00
+4167;Schmidt & Söhne;08.03.2026;Reinigungstabs;12;12,99;Rückfrage offen;155,88
+4186;Nordwind AG ;16.01.2026;Reinigungstabs;13;59,00;Rückfrage offen;767,00
+4068;Schmidt u. Söhne;01.06.2026;Filter 100er;14;12,99;;181,86
+4023;Nordwind AG ;08.10.2026;Filter 100er;18;7,50;;135,00
+4117;Nordwind AG;14.10.2026;Milchaufschäumer;15;59,00;;885,00
+4138;Nordwind AG ;05.01.2026;Kaffeemaschine;14;12,99;n/a;181,86
+4088;Nordwind AG;06.10.2026;Mühle;3;249,90;Rückfrage offen;749,70
+4226;Schmidt & Söhne;26.10.2026;Filter 100er;2;7,50;n/a;15,00
+4118;Nordwind AG;02.09.2026;Mühle;13;89,50;;1163,50
+4213;müller gmbh;01.01.2026;Filter 100er;18;249,90;dringend;4498,20
+4048;Nordwind AG ;02.06.2026;Filter 100er;19;12,99;;246,81
+4162;Nordwind AG ;31.03.2026;Kaffeemaschine;15;59,00;dringend;885,00
+4183;müller gmbh;24.08.2026;Reinigungstabs;7;89,50;;626,50
+4222;Schmidt u. Söhne;17.02.2026;Milchaufschäumer;17;59,00;;1003,00
+4243;Schmidt u. Söhne;15.08.2026;Mühle;4;89,50;n/a;358,00
+4157;müller gmbh;16.07.2026;Milchaufschäumer;16;7,50;;120,00
+4017;Müller GmbH;17.04.2026;Filter 100er;2;89,50;dringend;179,00
+4113;Nordwind AG;08.02.2026;Mühle;14;89,50;;1253,00
+4262;Bäckerei Kranz;07.01.2026;Filter 100er;4;249,90;n/a;999,60
+4224;müller gmbh;22.01.2026;Reinigungstabs;9;7,50;dringend;67,50
+4106;Schmidt & Söhne;20.03.2026;Mühle;3;89,50;;268,50
+4252;Bäckerei Kranz;28.08.2026;Milchaufschäumer;18;12,99;n/a;233,82
+4044;Nordwind AG;30.06.2026;Kaffeemaschine;4;7,50;;30,00
+4227;müller gmbh;12.05.2026;Mühle;10;12,99;;129,90
+4066;Nordwind AG ;26.10.2026;Mühle;10;59,00;Rückfrage offen;590,00
+4027;Nordwind AG;22.07.2026;Milchaufschäumer;10;7,50;dringend;75,00
+4045;Schmidt & Söhne;02.04.2026;Reinigungstabs;15;89,50;n/a;1342,50
+4191;Schmidt & Söhne;19.08.2026;Mühle;18;7,50;Rückfrage offen;135,00
+4117;Nordwind AG;14.10.2026;Milchaufschäumer;15;59,00;;885,00
+4226;müller gmbh;14.04.2026;Reinigungstabs;6;249,90;;1499,40
+4126;Müller GmbH;26.08.2026;Mühle;16;7,50;Rückfrage offen;120,00
+4205;Nordwind AG ;28.09.2026;Kaffeemaschine;7;59,00;;413,00
+4228;müller gmbh;18.10.2026;Kaffeemaschine;5;12,99;;64,95
+4024;Bäckerei Kranz;12.09.2026;Milchaufschäumer;6;7,50;;45,00
+4126;Schmidt u. Söhne;06.02.2026;Kaffeemaschine;7;249,90;dringend;1749,30
+4296;müller gmbh;31.05.2026;Mühle;10;59,00;Rückfrage offen;590,00
+4103;Bäckerei Kranz;19.09.2026;Kaffeemaschine;9;7,50;Rückfrage offen;67,50
+4126;Müller GmbH;26.08.2026;Mühle;16;7,50;Rückfrage offen;120,00
+4168;Bäckerei Kranz;18.06.2026;Filter 100er;1;59,00;;59,00
+4099;Schmidt u. Söhne;14.09.2026;Kaffeemaschine;8;59,00;dringend;472,00
+4019;Schmidt u. Söhne;20.08.2026;Reinigungstabs;13;7,50;Rückfrage offen;97,50
+4127;Schmidt & Söhne;20.10.2026;Filter 100er;3;12,99;;38,97
+4167;müller gmbh;20.09.2026;Kaffeemaschine;16;12,99;n/a;207,84
+4253;Schmidt & Söhne;22.02.2026;Kaffeemaschine;4;249,90;dringend;999,60
+4150;Nordwind AG ;20.06.2026;Kaffeemaschine;3;12,99;dringend;38,97
+4262;Bäckerei Kranz;26.05.2026;Filter 100er;11;59,00;dringend;649,00
+4203;Bäckerei Kranz;09.03.2026;Filter 100er;6;12,99;dringend;77,94
+4293;müller gmbh;03.05.2026;Kaffeemaschine;16;89,50;;1432,00
+4048;müller gmbh;25.10.2026;Kaffeemaschine;2;89,50;;179,00
+4054;Bäckerei Kranz;15.02.2026;Kaffeemaschine;17;59,00;dringend;1003,00
+4230;Schmidt & Söhne;18.03.2026;Kaffeemaschine;10;7,50;dringend;75,00
+4230;Bäckerei Kranz;01.07.2026;Milchaufschäumer;3;7,50;;22,50
+4171;Schmidt u. Söhne;17.02.2026;Reinigungstabs;17;12,99;;220,83
+4197;Nordwind AG ;03.07.2026;Milchaufschäumer;14;7,50;;105,00
+4198;Bäckerei Kranz;16.05.2026;Kaffeemaschine;5;59,00;;295,00
+4206;Nordwind AG ;28.02.2026;Mühle;3;59,00;;177,00
+4070;Nordwind AG;19.05.2026;Filter 100er;17;89,50;dringend;1521,50
+4272;müller gmbh;02.05.2026;Kaffeemaschine;9;59,00;;531,00
+4291;Schmidt & Söhne;05.09.2026;Kaffeemaschine;10;89,50;;895,00
+4230;Nordwind AG;10.08.2026;Filter 100er;6;249,90;;1499,40
+4001;müller gmbh;28.09.2026;Mühle;18;7,50;dringend;135,00
+4059;Schmidt u. Söhne;29.08.2026;Milchaufschäumer;7;59,00;;413,00
+4224;Bäckerei Kranz;18.05.2026;Kaffeemaschine;4;89,50;dringend;358,00
+4134;Nordwind AG ;14.05.2026;Mühle;11;249,90;;2748,90
+4063;Schmidt u. Söhne;25.02.2026;Filter 100er;5;89,50;Rückfrage offen;447,50
+4057;Nordwind AG;28.09.2026;Kaffeemaschine;16;249,90;dringend;3998,40
+4009;Nordwind AG;15.07.2026;Kaffeemaschine;11;249,90;dringend;2748,90
+4185;Nordwind AG;30.09.2026;Milchaufschäumer;7;89,50;;626,50
+4086;Nordwind AG ;16.01.2026;Kaffeemaschine;14;249,90;n/a;3498,60
+4139;Nordwind AG;02.04.2026;Milchaufschäumer;6;89,50;n/a;537,00
+4205;Schmidt u. Söhne;20.01.2026;Filter 100er;4;12,99;;51,96
+4001;müller gmbh;24.06.2026;Filter 100er;14;12,99;n/a;181,86
+4262;Nordwind AG ;17.04.2026;Reinigungstabs;13;12,99;Rückfrage offen;168,87
+4050;Schmidt u. Söhne;12.03.2026;Mühle;18;89,50;;1611,00
+4179;Nordwind AG ;07.08.2026;Mühle;13;89,50;Rückfrage offen;1163,50
+4013;Müller GmbH;26.05.2026;Reinigungstabs;7;7,50;;52,50
+4074;Schmidt u. Söhne;07.07.2026;Filter 100er;12;59,00;;708,00
+4158;Nordwind AG ;20.02.2026;Reinigungstabs;16;89,50;;1432,00
+4066;Müller GmbH;04.09.2026;Milchaufschäumer;3;249,90;dringend;749,70
+4203;Bäckerei Kranz;29.07.2026;Kaffeemaschine;7;7,50;Rückfrage offen;52,50
+4238;Nordwind AG;23.10.2026;Milchaufschäumer;9;12,99;;116,91
+4149;Nordwind AG ;07.10.2026;Mühle;14;89,50;;1253,00
+4191;Schmidt & Söhne;16.05.2026;Reinigungstabs;12;249,90;n/a;2998,80
+4299;Nordwind AG;05.05.2026;Milchaufschäumer;18;249,90;Rückfrage offen;4498,20
+4206;Schmidt & Söhne;25.08.2026;Mühle;10;59,00;n/a;590,00
+4269;Schmidt & Söhne;04.09.2026;Milchaufschäumer;10;249,90;n/a;2499,00
+4199;Nordwind AG ;25.09.2026;Reinigungstabs;9;7,50;dringend;67,50
+4178;Nordwind AG;25.01.2026;Reinigungstabs;11;12,99;;142,89
+4295;müller gmbh;17.03.2026;Mühle;3;89,50;n/a;268,50
+4099;müller gmbh;08.01.2026;Filter 100er;2;12,99;;25,98
+4048;müller gmbh;25.10.2026;Kaffeemaschine;2;89,50;;179,00
+4187;Nordwind AG;12.02.2026;Mühle;12;59,00;;708,00
+4054;Schmidt u. Söhne;21.08.2026;Filter 100er;2;59,00;Rückfrage offen;118,00
+4299;Nordwind AG;05.05.2026;Milchaufschäumer;18;249,90;Rückfrage offen;4498,20
+4030;Nordwind AG;15.04.2026;Kaffeemaschine;7;59,00;Rückfrage offen;413,00
+4080;Müller GmbH;12.04.2026;Kaffeemaschine;6;12,99;dringend;77,94
+4141;Schmidt u. Söhne;18.02.2026;Kaffeemaschine;18;7,50;;135,00
+4047;Schmidt u. Söhne;27.07.2026;Mühle;18;249,90;;4498,20
+4165;Nordwind AG ;08.01.2026;Reinigungstabs;18;59,00;n/a;1062,00
+4095;Bäckerei Kranz;30.08.2026;Kaffeemaschine;16;89,50;;1432,00
+4171;Bäckerei Kranz;12.08.2026;Kaffeemaschine;13;7,50;;97,50
+4107;Nordwind AG;02.06.2026;Mühle;16;7,50;Rückfrage offen;120,00
+4108;Müller GmbH;27.04.2026;Filter 100er;9;7,50;Rückfrage offen;67,50
+4202;Nordwind AG;15.03.2026;Filter 100er;13;59,00;;767,00
+4005;Nordwind AG;22.05.2026;Milchaufschäumer;18;7,50;n/a;135,00
+4255;Bäckerei Kranz;25.03.2026;Filter 100er;18;89,50;;1611,00
+4109;Nordwind AG ;18.03.2026;Kaffeemaschine;5;7,50;;37,50
+4119;Nordwind AG;18.09.2026;Filter 100er;4;249,90;;999,60
+4280;Nordwind AG;11.09.2026;Reinigungstabs;18;59,00;;1062,00
+4274;Schmidt & Söhne;01.02.2026;Milchaufschäumer;8;59,00;n/a;472,00
+4249;Schmidt u. Söhne;05.01.2026;Filter 100er;16;7,50;;120,00
+4219;müller gmbh;18.06.2026;Milchaufschäumer;6;12,99;Rückfrage offen;77,94
+4063;Müller GmbH;04.08.2026;Reinigungstabs;2;12,99;;25,98
+4108;Bäckerei Kranz;09.05.2026;Mühle;13;12,99;;168,87
+4021;Nordwind AG ;02.09.2026;Kaffeemaschine;5;12,99;dringend;64,95
+4064;Schmidt & Söhne;27.08.2026;Reinigungstabs;15;7,50;n/a;112,50
+4282;Schmidt u. Söhne;27.02.2026;Filter 100er;15;59,00;;885,00
+4242;Nordwind AG ;23.02.2026;Filter 100er;16;12,99;Rückfrage offen;207,84
+4129;müller gmbh;18.06.2026;Milchaufschäumer;17;89,50;dringend;1521,50
+4180;Bäckerei Kranz;03.06.2026;Mühle;15;7,50;;112,50
+4147;Schmidt u. Söhne;24.05.2026;Mühle;10;89,50;dringend;895,00
+4267;Nordwind AG ;01.05.2026;Milchaufschäumer;14;89,50;dringend;1253,00
+4083;Müller GmbH;25.03.2026;Reinigungstabs;12;7,50;;90,00
+4149;Nordwind AG ;23.03.2026;Kaffeemaschine;6;89,50;;537,00
+4132;Nordwind AG;15.07.2026;Milchaufschäumer;2;59,00;dringend;118,00
+4056;müller gmbh;12.10.2026;Mühle;4;59,00;n/a;236,00
+4089;müller gmbh;28.01.2026;Kaffeemaschine;14;89,50;n/a;1253,00
+4219;Nordwind AG;02.06.2026;Milchaufschäumer;7;7,50;;52,50
+4099;Schmidt u. Söhne;09.01.2026;Kaffeemaschine;10;249,90;n/a;2499,00
+4253;Bäckerei Kranz;11.03.2026;Milchaufschäumer;15;12,99;;194,85
+4027;Nordwind AG ;05.05.2026;Kaffeemaschine;5;89,50;dringend;447,50
+4170;Bäckerei Kranz;11.06.2026;Reinigungstabs;14;7,50;;105,00
+4196;Nordwind AG;03.08.2026;Milchaufschäumer;17;59,00;;1003,00
+4214;Schmidt & Söhne;23.06.2026;Kaffeemaschine;14;59,00;Rückfrage offen;826,00
+4085;Nordwind AG;02.08.2026;Kaffeemaschine;1;249,90;;249,90
+4015;müller gmbh;05.05.2026;Reinigungstabs;17;89,50;dringend;1521,50
+4001;Müller GmbH;11.06.2026;Milchaufschäumer;17;249,90;;4248,30
+4140;Müller GmbH;06.07.2026;Mühle;8;249,90;n/a;1999,20
+4267;Nordwind AG;28.02.2026;Mühle;2;7,50;;15,00
+4111;Müller GmbH;12.01.2026;Filter 100er;16;59,00;Rückfrage offen;944,00
+4286;Nordwind AG ;05.05.2026;Milchaufschäumer;5;89,50;dringend;447,50
+4150;Müller GmbH;11.06.2026;Milchaufschäumer;3;249,90;n/a;749,70
+4054;müller gmbh;26.01.2026;Kaffeemaschine;3;12,99;;38,97
+4270;Nordwind AG;09.01.2026;Reinigungstabs;12;7,50;;90,00
+4023;Bäckerei Kranz;12.03.2026;Milchaufschäumer;2;7,50;;15,00
+4299;Müller GmbH;02.08.2026;Kaffeemaschine;6;59,00;;354,00
+4056;Nordwind AG;15.08.2026;Reinigungstabs;4;89,50;n/a;358,00
+4001;müller gmbh;03.10.2026;Kaffeemaschine;14;7,50;dringend;105,00
+4064;Nordwind AG;18.01.2026;Reinigungstabs;15;59,00;n/a;885,00
+4035;Nordwind AG;29.08.2026;Filter 100er;5;89,50;;447,50
+4184;Bäckerei Kranz;21.02.2026;Reinigungstabs;9;249,90;n/a;2249,10
+4137;müller gmbh;06.06.2026;Reinigungstabs;7;7,50;;52,50
+4008;Schmidt u. Söhne;30.09.2026;Kaffeemaschine;3;89,50;dringend;268,50
+4111;Müller GmbH;12.01.2026;Filter 100er;16;59,00;Rückfrage offen;944,00
+4166;Müller GmbH;07.09.2026;Reinigungstabs;12;59,00;;708,00
+4250;Nordwind AG;23.05.2026;Reinigungstabs;5;7,50;Rückfrage offen;37,50
+4222;Schmidt & Söhne;03.04.2026;Kaffeemaschine;13;89,50;;1163,50
+4196;müller gmbh;28.02.2026;Kaffeemaschine;18;12,99;;233,82
+4118;Schmidt u. Söhne;02.09.2026;Mühle;13;12,99;;168,87
+4220;Schmidt & Söhne;24.02.2026;Mühle;4;249,90;dringend;999,60
+4236;müller gmbh;06.10.2026;Kaffeemaschine;5;7,50;dringend;37,50
+4195;Nordwind AG ;19.04.2026;Milchaufschäumer;8;59,00;n/a;472,00
+4003;Nordwind AG;16.09.2026;Mühle;16;249,90;Rückfrage offen;3998,40
+4269;Nordwind AG;24.02.2026;Kaffeemaschine;8;59,00;n/a;472,00
+4038;Nordwind AG;29.06.2026;Milchaufschäumer;8;89,50;n/a;716,00
+4181;Bäckerei Kranz;18.04.2026;Milchaufschäumer;12;249,90;Rückfrage offen;2998,80
+4168;Nordwind AG ;15.05.2026;Mühle;16;89,50;Rückfrage offen;1432,00
+4047;müller gmbh;30.07.2026;Kaffeemaschine;2;59,00;n/a;118,00
+4118;Schmidt u. Söhne;14.04.2026;Kaffeemaschine;19;7,50;n/a;142,50
