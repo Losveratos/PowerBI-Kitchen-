@@ -340,7 +340,7 @@
   "UI_DrillTip": "Selektion dieser Karte setzen und Drillthrough-Ziele öffnen",
   "UI_Landing": "AC-Measure zuweisen plus Ebenen-Spalten (L1..Ln, Sternschema) oder Konto-ID + Parent-ID. Optional: PY / PL / FC, FY-Outlook-Measures (FC/PL Gesamtjahr), Periode (Monat) für Sparklines, Zeilentyp, Formel, Vorzeichen, Kommentar.",
   "UI_ReadEmpty": "Dieses Visual hat noch keine Daten — Felder werden im Bearbeitungsmodus gebunden.",
-  "UI_NoData": "Keine Daten für die aktuelle Auswahl.",
+  "UI_NoData": "Keine Daten für die aktuelle Auswahl",
   "UI_SignHint": "Kein Rechenvorzeichen gebunden: alle Zeilen zählen als Ertrag. Kostenzeilen brauchen das Feld Rechenvorzeichen (±1).",
   "UI_SignHintGo": "🚀 Loslegen öffnen",
   "UI_SignHintGoTip": "Öffnet die Schnellstart-Liste im Start. Dort steht, welche Felder Kostenzeilen brauchen.",

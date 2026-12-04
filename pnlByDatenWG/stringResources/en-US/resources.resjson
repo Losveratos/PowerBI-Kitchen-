@@ -340,7 +340,7 @@
   "UI_DrillTip": "Set the selection of this card and open the drillthrough targets",
   "UI_Landing": "Add the AC measure plus level columns (L1..Ln, star schema) or Account ID + Parent ID. Optional: PY / PL / FC, FY outlook measures (FC/PL full year), period (month) for sparklines, row type, formula, sign, comment.",
   "UI_ReadEmpty": "This visual has no data yet — fields are bound in edit mode.",
-  "UI_NoData": "No data for the current selection.",
+  "UI_NoData": "No data for the current selection",
   "UI_SignHint": "No sign convention bound: every row counts as revenue. Cost rows need the field Sign convention (±1).",
   "UI_SignHintGo": "Open 🚀 Get started",
   "UI_SignHintGoTip": "Opens the quick start list of the start page. It names the fields cost rows need.",

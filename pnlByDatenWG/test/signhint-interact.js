@@ -197,6 +197,9 @@ function check(label, cond, detail) {
         // German wording
         T.mk("e-de", T.zeroCols, {}, { viewMode: 0, locale: "de-DE" });
         out.de = T.noData("e-de");
+        // the confirmed wording (03.12.2026) carries no full stop, in every language (as ChartKitchen and the dwg app)
+        out.lang = {};
+        for (const loc of ["es-ES", "ja-JP"]) { T.mk("e-" + loc, T.zeroCols, {}, { viewMode: 0, locale: loc }); out.lang[loc] = T.noData("e-" + loc); }
         T.mk("e-de-edit", T.zeroNoCats, {}, { viewMode: 1, locale: "de-DE" });
         out.deEdit = T.noData("e-de-edit");
         // nothing bound: hub in edit mode, landing card for readers (unchanged)
@@ -224,15 +227,16 @@ function check(label, cond, detail) {
     });
     for (const [id, r] of Object.entries(E.shapes)) {
         check(`E ${id}: roles bound, zero rows → "No data for the current selection", no hub, no landing, no buttons`,
-            r.text === "No data for the current selection." && !r.other && r.buttons === 0, JSON.stringify(r));
+            r.text === "No data for the current selection" && !r.other && r.buttons === 0, JSON.stringify(r));
     }
     check("E de-DE: Keine Daten für die aktuelle Auswahl (read and edit)",
-        E.de === "Keine Daten für die aktuelle Auswahl." && E.deEdit === E.de, `${E.de} | ${E.deEdit}`);
+        E.de === "Keine Daten für die aktuelle Auswahl" && E.deEdit === E.de, `${E.de} | ${E.deEdit}`);
+    check("E es-ES and ja-JP without a closing full stop", E.lang["es-ES"] === "No hay datos para la selección actual" && E.lang["ja-JP"] === "現在の選択にはデータがありません", JSON.stringify(E.lang));
     check("E nothing bound: the hub in edit mode as before", E.noneEdit);
     check("E nothing bound: the landing card for readers as before", E.noneRead);
     check("E half bound: the hub with the missing role as before", E.half);
     check("E the author's emptyState title and text win", /Keine Buchungen/.test(E.own) && /Filter prüfen/.test(E.own), E.own);
-    check("E zero rows close an open hub overlay and show the note", E.ovOpen && E.ovGone && E.ovText === "No data for the current selection.", JSON.stringify([E.ovOpen, E.ovGone, E.ovText]));
+    check("E zero rows close an open hub overlay and show the note", E.ovOpen && E.ovGone && E.ovText === "No data for the current selection", JSON.stringify([E.ovOpen, E.ovGone, E.ovText]));
     check("E data again: the statement replaces the note", E.back);
 
     check("no page errors", errors === 0, String(errors));

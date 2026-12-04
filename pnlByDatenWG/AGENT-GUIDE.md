@@ -11,7 +11,7 @@ Fallen. Menschen lesen besser [README.md](README.md) und
 Geometrie und Notation des Mega-Tables: [SPEC-MEGATABLE.md](SPEC-MEGATABLE.md).
 Vorbild dieser Datei: `../ibcsInspiredChartDeck/AGENT-GUIDE.md` (ChartKitchen).
 
-Stand: **1.11.0.0** (29.11.2026). Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
+Stand: **1.12.0.0** (04.12.2026). Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
 
 ## Steckbrief
 
@@ -19,7 +19,7 @@ Stand: **1.11.0.0** (29.11.2026). Bei Versionssprüngen: CHANGELOG.md zuerst les
 | --- | --- |
 | GUID | `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358` |
 | visual.json `visualType` | GUID wie oben (Import ersetzt ältere Version automatisch) |
-| Paket | `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.11.0.0.pbiviz` |
+| Paket | `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.12.0.0.pbiviz` |
 | API | `powerbi-visuals-api` 5.11 |
 | Datenfenster | `dataReductionAlgorithm window 30000` Zeilen; weitere Segmente lädt das Visual per `fetchMoreData` nach (Ladebalken + „≈" an Summen, bis alles da ist) |
 | Fähigkeiten | Tooltips (default + canvas) · Tastaturfokus · Landing Page · Multi-Visual-Selektion · `supportsHighlight: true` (1.7: nur der Sankey zeigt eine Markierung anderer Visuals im Gesamt, alle anderen Ansichten verhalten sich wie gefiltert — Falle 22) |
@@ -104,7 +104,12 @@ Ansicht, sondern ein Template der Tabelle — `viewTable` gilt für beide.
 - Ab 150 sichtbaren Zeilen zeichnet der Mega-Table nur das Fenster um den Viewport
   (+30 Zeilen Puffer); Export zeichnet immer alles.
 
-## Settings-Referenz (aus Settings-Modell + capabilities.json generiert, 1.11.0.0)
+## Settings-Referenz (aus Settings-Modell + capabilities.json generiert, 1.12.0.0)
+
+**Neu in 1.12** (UX-Review, 04.12.2026): keine neue Eigenschaft, keine neue Rolle. Hinweisstreifen im
+Bearbeitungsmodus, solange `signConvention` ungebunden ist, und der Leerzustand „Keine Daten für die aktuelle
+Auswahl“ (ohne Schlusspunkt) für gebundene Pflichtrollen ohne Zeilen, auch wenn der Host die Spalten weglässt.
+Neue Texte `UI_SignHint`, `UI_SignHintGo`, `UI_SignHintGoTip`, `UI_SignHintClose`. Details in Falle 42.
 
 **Neu in 1.11** (Welle 5, 29.11.2026): `columns.thereofList` (Text), `columns.topN` (0 bis 50, Standard 0),
 `columns.topNLabel` (Text), `columns.megaCategory` (bool, Gruppe Mega-Table, Standard aus),
@@ -1384,7 +1389,7 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
     - **Fokus:** `render()` merkt sich vor dem Neuaufbau das fokussierte Bedienelement (Klapp-Steuerung über
       `data-pnl-kb` + `aria-label`, Knöpfe über Text, Titel und Position) und setzt den Fokus danach wieder,
       sofern der Render ihn nicht selbst gesetzt hat.
-42. **Hinweis ohne Rechenvorzeichen und Leerzustand (nach 1.11, unveröffentlicht):**
+42. **Hinweis ohne Rechenvorzeichen und Leerzustand (1.12):**
     - **Hinweisstreifen** (`data-pnl="sign-hint"`, erstes Element im Kopf): erscheint, solange die Rolle
       `signConvention` nicht gebunden ist (`roleBound` liest `metadata.columns` und die Kategorien), nur mit
       `editMode()` (`viewMode` ≥ 1, Interaktionen erlaubt), nie im Export, in der Demo oder in den Minis des
@@ -1396,7 +1401,7 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
       verschwindet der Streifen von selbst.
     - **Leerzustand:** Gibt `missingRoles` eine leere Liste zurück (AC und Ebenen oder Konto-ID gebunden) und
       liefert `parseRows` keine Zeilen oder `null` (Host schickt die Spalten nicht mit), zeigt `renderEmpty`
-      „Keine Daten für die aktuelle Auswahl.“ (`data-pnl="no-data"`) in Lese- und Bearbeitungsmodus, ohne
+      „Keine Daten für die aktuelle Auswahl“ (`data-pnl="no-data"`, ohne Schlusspunkt) in Lese- und Bearbeitungsmodus, ohne
       Hub und ohne Landing-Karte; eine offene Start-Ebene schließt sich. Nichts gebunden oder nur ein Teil
       gebunden: Hub bzw. Landing-Karte wie bisher. `emptyState.title` / `body` gewinnen weiter. Test:
       `npm run test:signhint`.
