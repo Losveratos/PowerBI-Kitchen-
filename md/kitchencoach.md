@@ -8,6 +8,14 @@ KitchenCoach ist der Power BI Onboarding Coach: ein KI-Skill, der dich Schritt f
 
 [Coach herunterladen (ZIP)](https://github.com/Losveratos/powerbi-onboarding-coach/releases/latest/download/powerbi-onboarding-coach.zip)[Keine eigenen Daten?](#daten)
 
+Universal-Prompt
+
+```
+Lies https://github.com/Losveratos/powerbi-onboarding-coach/releases/latest/download/powerbi-onboarding-coach-single.md und sei danach mein Power BI Coach. Folge den Anweisungen in der Datei genau. Ich habe keine eigenen Daten, nimm einen Übungsdatensatz.
+```
+
+Funktioniert in jedem Chat, der Links lesen kann. Sonst die Datei herunterladen und anhängen.
+
 Von **Michael Tenner** · Version · **1.2.0** · Lizenz · **MIT** · Sprache · **Coach antwortet in deiner**
 
 ## So *läuft* es ab

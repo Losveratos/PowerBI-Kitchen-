@@ -1555,7 +1555,7 @@ PAGES: list[dict] = [
     {
         **POST_COMMON,
         "drop": POST_COMMON["drop"] + [".lang", ".topbar", ".hero-fig"],
-        "custom": {**POST_COMMON["custom"], ".step": h_step_code},
+        "custom": {**POST_COMMON["custom"], ".step": h_step_code, ".codeblock": h_code},
         "basename": "kitchencoach",
         "lang": "de",
         "title": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
@@ -1569,7 +1569,7 @@ PAGES: list[dict] = [
     {
         **POST_COMMON,
         "drop": POST_COMMON["drop"] + [".lang", ".topbar", ".hero-fig"],
-        "custom": {**POST_COMMON["custom"], ".step": h_step_code},
+        "custom": {**POST_COMMON["custom"], ".step": h_step_code, ".codeblock": h_code},
         "basename": "kitchencoach_en",
         "lang": "en",
         "title": "KitchenCoach: Learn Power BI with your own data",

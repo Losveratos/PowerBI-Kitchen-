@@ -119,6 +119,13 @@ a { color:inherit; }
 .lang{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:100px}
 .lang:hover{color:var(--accent);border-color:var(--accent)}
 .topbar{display:flex;align-items:center;gap:12px;margin-bottom:40px}.topbar .back-link{margin-bottom:0}
+.codeblock{position:relative;padding-right:96px}
+.copybtn{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E8E4DA;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:100px;padding:6px 12px;cursor:pointer}
+.copybtn:hover{background:rgba(255,255,255,.2)}
+.copybtn.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.uprompt{margin:18px 0 6px}
+.uprompt .lbl{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.uprompt .hint{font-size:13px;color:var(--ink-mute);margin-top:-12px}
 </style>
 <!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"https://datenwgknowledgekitchen.com/kitchencoach_en.html","name":"KitchenCoach · Learn Power BI with your own data","inLanguage":"en","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"KitchenCoach, the Power BI onboarding coach: an AI skill that teaches you Power BI with your own data. No data of your own? Practice datasets to download.","image":"https://datenwgknowledgekitchen.com/assets/powerbi-coach/kitchencoach-og.png","applicationCategory":"BusinessApplication","operatingSystem":"Webbrowser","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
 </head>
@@ -131,6 +138,7 @@ a { color:inherit; }
     <h1 class="post-title">Learn Power BI with <em>your own data</em></h1>
     <p class="post-dek">KitchenCoach is the Power BI onboarding coach: an AI skill that walks you through Power BI step by step. Level check, personal learning path, tasks in Power BI Desktop, quizzes, XP and kitchen badges. You bring a file you really work with. And if you have none, practice data is waiting below.</p>
     <div class="hero-cta"><a class="btn" href="https://github.com/Losveratos/powerbi-onboarding-coach/releases/latest/download/powerbi-onboarding-coach.zip">Download the coach (ZIP)</a><a class="btn ghost" href="#daten">No data of your own?</a></div>
+    <div class="uprompt"><div class="lbl">Universal prompt</div><div class="codeblock">Read https://github.com/Losveratos/powerbi-onboarding-coach/releases/latest/download/powerbi-onboarding-coach-single.md and then be my Power BI coach. Follow the instructions in the file exactly. I have no data of my own, use a practice dataset.</div><p class="hint">Works in any chat that can read links. Otherwise download the file and attach it.</p></div>
     <figure class="hero-fig"><img src="assets/powerbi-coach/kitchencoach-hero.svg" width="1200" height="630" alt="KitchenCoach: a file turns into a dashboard, a chef's hat on top, progress and badges beside it"></figure>
     <div class="post-meta"><span>By <strong>Michael Tenner</strong></span><span>Version · <strong>1.2.0</strong></span><span>License · <strong>MIT</strong></span><span>Language · <strong>The coach answers in yours</strong></span></div>
   </header>
@@ -178,5 +186,17 @@ a { color:inherit; }
     <div class="post-foot">Questions, feedback, ideas: <strong>Michael Tenner</strong> · <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a><br>The practice data is synthetic and free to use. The coach download links lead to GitHub.</div>
   </div>
 </div>
+<script>
+document.querySelectorAll('.codeblock').forEach(function(b){
+  var btn=document.createElement('button');btn.type='button';btn.className='copybtn';btn.textContent='Copy';
+  btn.addEventListener('click',function(){
+    var t=b.cloneNode(true);var x=t.querySelector('.copybtn');if(x)x.remove();var text=t.textContent.trim();
+    function done(){btn.textContent='Copied ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('ok');},1800);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);}
+    else{var a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
+  });
+  b.appendChild(btn);
+});
+</script>
 </body>
 </html>
