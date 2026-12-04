@@ -1,0 +1,13 @@
+﻿ProduktID,Produkt,Kategorie,Preis,Einkaufspreis
+1,Espresso,Heißgetränk,2.4,0.6
+2,Cappuccino,Heißgetränk,3.2,0.9
+3,Latte Macchiato,Heißgetränk,3.8,1.1
+4,Filterkaffee,Heißgetränk,2.6,0.5
+5,Chai Latte,Heißgetränk,3.9,1.2
+6,Croissant,Gebäck,2.5,1.0
+7,Butterbrezel,Gebäck,1.9,0.6
+8,Käsekuchen,Süßes,4.2,1.7
+9,Brownie,Süßes,3.5,1.4
+10,Bagel Lachs,Herzhaft,6.9,3.4
+11,Obstsalat,Frisch,4.5,2.0
+12,Granola-Bowl,Frisch,5.9,2.3

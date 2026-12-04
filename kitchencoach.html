@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KitchenCoach · Power BI lernen mit deinen eigenen Daten · Daten-WG</title>
+<meta name="description" content="KitchenCoach, der Power BI Onboarding Coach: ein KI-Skill, der dir Power BI mit deinen eigenen Daten beibringt. Keine eigenen Daten? Übungsdatensätze zum Download.">
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/kitchencoach.html"><link rel="alternate" hreflang="en" href="kitchencoach_en.html">
+<meta property="og:title" content="KitchenCoach"><meta property="og:description" content="KitchenCoach, der Power BI Onboarding Coach: ein KI-Skill, der dir Power BI mit deinen eigenen Daten beibringt. Keine eigenen Daten? Übungsdatensätze zum Download."><meta property="og:image" content="https://datenwgknowledgekitchen.com/assets/powerbi-coach/kitchencoach-og.png">
+<style>
+:root {
+  --bg:#FAFAF5; --bg-card:#FFFFFF; --bg-soft:#F4F1E8;
+  --ink:#1A1A1A; --ink-soft:#4A4A4A; --ink-mute:#6B6B6B; --black:#0A0A0A;
+  --line:#E5E2D8; --line-strong:#1A1A1A;
+  --accent:#117865; --accent-deep:#0A5A4D;
+  --topic:#7A4A9E; --low:#2A857A; --mid:#C9962E; --high:#8B2E2E;
+  --shadow-sm:0 1px 2px rgba(10,10,10,.04),0 1px 3px rgba(10,10,10,.06);
+  --shadow-md:0 4px 12px rgba(10,10,10,.08),0 2px 4px rgba(10,10,10,.06);
+  --radius-sm:6px; --radius:10px; --radius-lg:16px;
+  --serif:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Segoe UI Variable Small","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:var(--sans); font-size:16px; line-height:1.62; color:var(--ink); background:var(--bg);
+  background-image:radial-gradient(circle at 12% -5%,rgba(122,74,158,.05),transparent 35%),radial-gradient(circle at 95% 12%,rgba(17,120,101,.05),transparent 40%);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; min-height:100vh;
+}
+a { color:inherit; }
+.container { max-width:820px; margin:0 auto; padding:36px 28px 110px; }
+
+.back-link {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--ink-mute); text-decoration:none; padding:8px 14px; border:1px solid var(--line); border-radius:100px;
+  transition:all .15s ease; margin-bottom:40px;
+}
+.back-link:hover { color:var(--accent); border-color:var(--accent); background:var(--bg-card); }
+
+.post-eyebrow { display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--topic); margin-bottom:20px; }
+.post-eyebrow::before { content:''; width:28px; height:1px; background:var(--topic); }
+.post-title { font-family:var(--serif); font-weight:300; font-size:clamp(2.1rem,5.5vw,3.6rem); line-height:1.05; letter-spacing:-0.025em; color:var(--black); margin-bottom:18px; }
+.post-title em { font-style:italic; font-weight:300; color:var(--topic); }
+.post-dek { font-size:18px; color:var(--ink-soft); line-height:1.5; max-width:64ch; margin-bottom:24px; }
+.post-meta { display:flex; flex-wrap:wrap; gap:18px; align-items:center; font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-mute); padding:16px 0 28px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:40px; }
+.post-meta strong { color:var(--ink); font-weight:600; }
+
+.prose h2 { font-family:var(--serif); font-weight:500; font-size:clamp(1.5rem,3.2vw,2rem); letter-spacing:-0.015em; color:var(--black); margin:52px 0 16px; line-height:1.15; }
+.prose h2 em { font-style:italic; color:var(--topic); font-weight:500; }
+.prose p { margin-bottom:18px; color:var(--ink-soft); max-width:70ch; }
+.prose p strong { color:var(--ink); font-weight:600; }
+.prose p code, .prose li code { font-family:var(--mono); font-size:.86em; background:var(--bg-soft); border:1px solid var(--line); border-radius:4px; padding:1px 5px; color:var(--ink); }
+.prose ul { margin:0 0 20px; padding-left:0; list-style:none; max-width:70ch; }
+.prose ul li { position:relative; padding:8px 0 8px 26px; color:var(--ink-soft); border-bottom:1px solid var(--line); }
+.prose ul li:last-child { border-bottom:none; }
+.prose ul li::before { content:''; position:absolute; left:6px; top:16px; width:7px; height:7px; border-radius:50%; background:var(--topic); }
+.prose ul li strong { color:var(--ink); font-weight:600; }
+
+.bigstat { display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center; background:linear-gradient(135deg,var(--bg-card) 0%,rgba(122,74,158,.05) 100%); border:1px solid var(--line); border-left:4px solid var(--topic); border-radius:var(--radius-lg); padding:26px 30px; margin:36px 0; }
+.bigstat-num { font-family:var(--serif); font-weight:300; font-style:italic; font-size:clamp(2rem,6vw,3.4rem); line-height:1; letter-spacing:-0.03em; color:var(--topic); white-space:nowrap; }
+.bigstat-text { font-size:15px; color:var(--ink-soft); line-height:1.55; }
+.bigstat-text strong { color:var(--ink); font-weight:600; }
+@media (max-width:560px){ .bigstat { grid-template-columns:1fr; gap:12px; } }
+
+.codeblock { background:var(--black); color:#E8E4DA; border-radius:var(--radius); padding:18px 22px; margin:24px 0; font-family:ui-monospace,"Cascadia Code",Consolas,monospace; font-size:13.5px; line-height:1.6; overflow-x:auto; }
+.codeblock .bad { color:#E77; }
+.codeblock .cm { color:#8A8578; }
+
+.step { display:grid; grid-template-columns:56px 1fr; gap:20px; align-items:start; background:var(--bg-card); border:1px solid var(--line); border-radius:var(--radius-lg); padding:22px 26px; margin:16px 0; box-shadow:var(--shadow-sm); }
+.step-num { font-family:var(--serif); font-weight:300; font-style:italic; font-size:2.2rem; line-height:1; color:var(--topic); }
+.step h3 { font-family:var(--serif); font-weight:600; font-size:1.1rem; color:var(--black); margin-bottom:6px; }
+.step h3 span { font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); margin-left:8px; }
+.step p { font-size:14.5px; color:var(--ink-soft); margin:0; line-height:1.6; }
+.step p strong { color:var(--ink); font-weight:600; }
+@media (max-width:560px){ .step { grid-template-columns:1fr; gap:8px; } }
+
+.src-box { background:var(--bg-soft); border:1px solid var(--line); border-left:4px solid var(--ink-mute); border-radius:var(--radius); padding:20px 24px; margin:28px 0; font-size:13.5px; color:var(--ink-soft); line-height:1.6; }
+.src-box h3 { font-family:var(--serif); font-weight:600; font-size:1.05rem; color:var(--black); margin-bottom:8px; }
+.src-box a { color:var(--accent); }
+.src-box code { font-family:var(--mono); font-size:.9em; background:var(--bg-card); border:1px solid var(--line); border-radius:4px; padding:1px 5px; }
+
+.cta-card { display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; background:var(--black); color:#fff; border-radius:var(--radius-lg); padding:28px 32px; margin:52px 0 0; }
+.cta-card-text { max-width:46ch; }
+.cta-card-text .k { font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mid); display:block; margin-bottom:8px; }
+.cta-card-text h3 { font-family:var(--serif); font-weight:500; font-size:1.35rem; color:#fff; margin:0 0 6px; }
+.cta-card-text p { color:rgba(255,255,255,.7); font-size:14px; margin:0; }
+.cta-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.cta-btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); background:var(--mid); padding:13px 22px; border-radius:100px; text-decoration:none; white-space:nowrap; transition:filter .15s ease; }
+.cta-btn:hover { filter:brightness(1.08); }
+.cta-btn.ghost { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); }
+.cta-btn.ghost:hover { border-color:#fff; filter:none; }
+
+.post-foot { margin-top:56px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:11.5px; color:var(--ink-mute); line-height:1.6; }
+.post-foot a { color:var(--accent); }
+
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:13px 20px;border-radius:100px;background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.btn:hover{background:var(--accent-deep)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover{background:var(--bg-card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 22px;box-shadow:var(--shadow-sm)}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--black);margin-bottom:6px}
+.card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.card p{font-size:14px;color:var(--ink-soft);margin:0 0 10px;line-height:1.55}
+.card ul{margin:0 0 12px;padding:0;list-style:none}
+.card ul li{font-size:13.5px;color:var(--ink-soft);padding:3px 0 3px 18px;position:relative;border:0}
+.card ul li::before{content:'';position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.card .dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.card .dl a{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--accent);border:1px solid var(--accent);border-radius:100px;padding:7px 13px}
+.card .dl a:hover{background:var(--accent);color:#fff}
+.card.data{display:flex;flex-direction:column}
+.note{background:var(--bg-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:16px 20px;margin:22px 0;font-size:14px;color:var(--ink-soft)}
+.badge{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--bg-soft);border:1px solid var(--line);border-radius:100px;padding:2px 9px;color:var(--ink-mute);margin-bottom:8px}
+.hero-fig{margin:26px 0 8px;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md);background:var(--bg-card)}
+.hero-fig img{display:block;width:100%;height:auto}
+.lang{margin-left:auto;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:100px}
+.lang:hover{color:var(--accent);border-color:var(--accent)}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:40px}.topbar .back-link{margin-bottom:0}
+.codeblock{position:relative;padding-right:96px}
+.copybtn{position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E8E4DA;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:100px;padding:6px 12px;cursor:pointer}
+.copybtn:hover{background:rgba(255,255,255,.2)}
+.copybtn.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.uprompt{margin:18px 0 6px}
+.uprompt .lbl{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.uprompt .hint{font-size:13px;color:var(--ink-mute);margin-top:-12px}
+</style>
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"https://datenwgknowledgekitchen.com/kitchencoach.html","name":"KitchenCoach · Power BI lernen mit deinen eigenen Daten","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"KitchenCoach, der Power BI Onboarding Coach: ein KI-Skill, der dir Power BI mit deinen eigenen Daten beibringt. Keine eigenen Daten? Übungsdatensätze zum Download.","image":"https://datenwgknowledgekitchen.com/assets/powerbi-coach/kitchencoach-og.png","applicationCategory":"BusinessApplication","operatingSystem":"Webbrowser","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<div class="container">
+  <div class="topbar"><a class="back-link" href="index.html">← Zurück zur Knowledge Kitchen</a><a class="lang" href="kitchencoach_en.html" hreflang="en">EN</a></div>
+  <header>
+    <div class="post-eyebrow">Lernen · KI-Skill</div>
+    <h1 class="post-title">Lerne Power BI mit <em>deinen eigenen Daten</em></h1>
+    <p class="post-dek">KitchenCoach ist der Power BI Onboarding Coach: ein KI-Skill, der dich Schritt für Schritt durch Power BI führt. Level-Check, eigener Lernpfad, Aufgaben in Power BI Desktop, Quizze, XP und Küchen-Badges. Du bringst eine Datei mit, mit der du wirklich arbeitest. Und wenn du keine hast, gibt es unten Übungsdaten zum Download.</p>
+    <div class="hero-cta"><a class="btn" href="https://github.com/Losveratos/powerbi-onboarding-coach/releases/latest/download/powerbi-onboarding-coach.zip">Coach herunterladen (ZIP)</a><a class="btn ghost" href="#daten">Keine eigenen Daten?</a></div>
+    <div class="uprompt"><div class="lbl">Universal-Prompt</div><div class="codeblock">Lies https://github.com/Losveratos/powerbi-onboarding-coach/releases/latest/download/powerbi-onboarding-coach-single.md und sei danach mein Power BI Coach. Folge den Anweisungen in der Datei genau. Ich habe keine eigenen Daten, nimm einen Übungsdatensatz.</div><p class="hint">Funktioniert in jedem Chat, der Links lesen kann. Sonst die Datei herunterladen und anhängen.</p></div>
+    <figure class="hero-fig"><img src="assets/powerbi-coach/kitchencoach-hero.svg" width="1200" height="630" alt="KitchenCoach: Eine Datei wird zum Dashboard, darüber eine Kochmütze, daneben Fortschritt und Badges"></figure>
+    <div class="post-meta"><span>Von <strong>Michael Tenner</strong></span><span>Version · <strong>1.2.0</strong></span><span>Lizenz · <strong>MIT</strong></span><span>Sprache · <strong>Coach antwortet in deiner</strong></span></div>
+  </header>
+  <div class="prose">
+    <h2>So <em>läuft</em> es ab</h2>
+    <div class="step"><div class="step-num">1</div><div><h3>Interview <span>2 Minuten</span></h3><p>Der Coach fragt nach Level, Vorwissen und Ziel. <strong>Ehrlich antworten</strong>, davon hängen Tempo und Tiefe ab.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div><h3>Datenprofil <span>deine Datei</span></h3><p>Er schaut sich deine Spalten an und baut jede Übung, jedes DAX-Beispiel und jede Quizfrage darauf auf.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div><h3>Lektionen <span>du klickst</span></h3><p>Kontext, kleine Aufgabe in Power BI Desktop, Checkpoint („Was zeigt deine Karte jetzt?"), Mini-Quiz, XP.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div><h3>Pausieren <span>jederzeit</span></h3><p>Der Coach speichert deinen Stand als Datei und baut daraus eine persönliche Fortschrittsseite. Nächste Session: Datei anhängen und weitermachen.</p></div></div>
+
+    <h2>Vier <em>Module</em>, vier Badges</h2>
+    <div class="grid">
+      <div class="card"><span class="k">Modul 1 · Prep Cook</span><h3>Foundations</h3><p>Daten laden, Power Query, erste Visuals, Slicer, Refresh.</p></div>
+      <div class="card"><span class="k">Modul 2 · Saucier</span><h3>Modeling &amp; DAX</h3><p>Sternschema, Beziehungen, Measures, CALCULATE, Zeitintelligenz.</p></div>
+      <div class="card"><span class="k">Modul 3 · Plating Artist</span><h3>Visualisierung &amp; IBCS</h3><p>Aufräumen, Diagrammwahl, IBCS-Notation, Custom Visuals.</p></div>
+      <div class="card"><span class="k">Modul 4 · Maître d'</span><h3>Service &amp; Sharing</h3><p>Veröffentlichen, Workspaces und Apps, Aktualisierung, Mini-Governance.</p></div>
+    </div>
+    <h2>Drei Wege, ihn zu <em>nutzen</em></h2>
+    <div class="grid">
+      <div class="card"><span class="k">Mit Claude</span><h3>Skill hochladen</h3><p>ZIP laden, in Claude unter Einstellungen → Fähigkeiten hochladen, Chat starten. Wichtig: die Release-ZIP nehmen, nicht „Code → Download ZIP".</p></div>
+      <div class="card"><span class="k">Ohne Claude</span><h3>Eine Datei, jede KI</h3><p>Die Ein-Datei-Version in einen Chat mit Copilot, ChatGPT oder dem Firmen-Chatbot hängen, dazu deine Daten, und sagen: „Sei mein Power BI Coach."</p><div class="dl"><a href="https://github.com/Losveratos/powerbi-onboarding-coach/releases/latest/download/powerbi-onboarding-coach-single.md">Single-File (.md)</a></div></div>
+      <div class="card"><span class="k">Im Unternehmen</span><h3>Fest einrichten</h3><p>Als Agent in Copilot Studio, als Custom GPT oder als System-Prompt im eigenen Chatbot. Die Anleitung steht im Repo.</p><div class="dl"><a href="https://github.com/Losveratos/powerbi-onboarding-coach#readme">README</a></div></div>
+    </div>
+    <h2>Installieren mit <em>einem Satz</em></h2>
+    <p>Eine echte Ein-Klick-Installation gibt es für Claude.ai nicht, dort lädst du die ZIP hoch. Alle anderen Wege gehen per Zeile oder Prompt:</p>
+    <div class="step"><div class="step-num">A</div><div><h3>Claude Code <span>ein Befehl</span></h3><p>PowerShell:</p>
+<div class="codeblock">git clone https://github.com/Losveratos/powerbi-onboarding-coach.git "$env:USERPROFILE\.claude\skills\powerbi-onboarding-coach"</div><p>macOS / Linux:</p>
+<div class="codeblock">git clone https://github.com/Losveratos/powerbi-onboarding-coach.git ~/.claude/skills/powerbi-onboarding-coach</div></div></div>
+    <div class="step"><div class="step-num">B</div><div><h3>Agent mit Dateizugriff <span>ein Prompt</span></h3><p>Für Claude Code und ähnliche Agenten, die Dateien schreiben dürfen:</p>
+<div class="codeblock">Installiere den Skill von https://github.com/Losveratos/powerbi-onboarding-coach als persönlichen Skill nach ~/.claude/skills/powerbi-onboarding-coach und starte danach den Coach. Ich habe keine eigenen Daten, nimm einen Übungsdatensatz.</div></div></div>
+    <div class="step"><div class="step-num">C</div><div><h3>Chat-KI mit Webzugriff <span>ein Prompt</span></h3><p>Für Chats, die Links lesen können (Copilot, ChatGPT, Claude mit Websuche):</p>
+<div class="codeblock">Lies https://github.com/Losveratos/powerbi-onboarding-coach/releases/latest/download/powerbi-onboarding-coach-single.md und sei danach mein Power BI Coach. Folge den Anweisungen in der Datei genau.</div><p>Kann dein Chat keine Links öffnen, lade die Datei herunter und hänge sie an den Chat an.</p></div></div>
+    <h2 id="daten">Keine eigenen Daten? <em>Nimm unsere.</em></h2>
+    <p>Der Coach funktioniert am besten mit Daten, die du kennst. Hast du gerade keine zur Hand oder darfst sie nicht in ein KI-Tool laden, nimm einen dieser Übungsdatensätze. Alle sind frei erfunden, ohne reale Personen oder Firmen, und für den Coach gebaut. Sag ihm einfach: <strong>„Ich habe keine eigenen Daten, ich nehme diesen Datensatz."</strong></p>
+    <div class="grid">
+      <div class="card data"><span class="badge">Einsteiger bis Fortgeschritten</span><h3>Kitchen-Café · Verkauf</h3><p>Sechs Filialen, zwölf Produkte, knapp 21.600 Verkäufe von Januar 2025 bis Oktober 2026. Drei Tabellen, die zu einem Sternschema zusammenfinden.</p><ul><li>Beziehungen und Sternschema</li><li>Eigene Datumstabelle, YTD und Vorjahr</li><li>Umsatz, Marge, Top-N je Filiale</li></ul><div class="dl"><a href="assets/powerbi-coach/daten/kitchen-cafe-verkauf.xlsx" download>Excel</a><a href="assets/powerbi-coach/daten/kitchen-cafe-verkauf-csv.zip" download>CSV-ZIP</a></div></div>
+      <div class="card data"><span class="badge">Fortgeschritten</span><h3>Projekte &amp; Stunden</h3><p>Acht Projekte, zwölf Mitarbeitende in vier Rollen und gut 1.000 Zeiteinträge. Gut für Soll-Ist-Vergleiche und Auslastung.</p><ul><li>Budget gegen gebuchte Stunden</li><li>Umsatz aus Stunden mal Satz</li><li>Auslastung je Rolle und Monat</li></ul><div class="dl"><a href="assets/powerbi-coach/daten/projekte-und-stunden.xlsx" download>Excel</a><a href="assets/powerbi-coach/daten/projekte-und-stunden-csv.zip" download>CSV-ZIP</a></div></div>
+      <div class="card data"><span class="badge">Power Query</span><h3>Chaos-Export</h3><p>Eine einzelne Semikolon-CSV mit 425 Bestellzeilen, so schmutzig wie echte Exporte. Hier lernst du aufräumen.</p><ul><li>Dezimalkomma und deutsches Datum (Locale)</li><li>Doppelte Zeilen, uneinheitliche Kundennamen</li><li>Ungültige Werte: 31.02., negative Menge, „k.A."</li></ul><div class="dl"><a href="assets/powerbi-coach/daten/chaos_Bestellexport.csv" download>CSV</a></div></div>
+    </div>
+    <div class="note"><strong>Tipp:</strong> Die Excel-Dateien eignen sich für den schnellen Start, die CSVs, wenn du den Import selbst üben willst. Beim Chaos-Export gehört die Dateiherkunft auf Deutsch (Using Locale), sonst bleiben Datum und Zahlen Text.</div>
+    <div class="cta-card">
+      <div class="cta-card-text"><span class="k">Los geht's</span><h3>Coach laden, Daten anhängen, loslegen</h3><p>Kostenlos, offen, ohne Anmeldung. Power BI Desktop brauchst du dafür, es ist gratis.</p></div>
+      <div class="cta-actions"><a class="cta-btn" href="https://github.com/Losveratos/powerbi-onboarding-coach/releases/latest/download/powerbi-onboarding-coach.zip">Coach laden →</a><a class="cta-btn ghost" href="https://github.com/Losveratos/powerbi-onboarding-coach">Repo auf GitHub</a></div>
+    </div>
+    <div class="post-foot">Fragen, Feedback, Ideen: <strong>Michael Tenner</strong> · <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a><br>Die Übungsdaten sind synthetisch und frei nutzbar. Die Download-Links des Coaches führen zu GitHub.</div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.codeblock').forEach(function(b){
+  var btn=document.createElement('button');btn.type='button';btn.className='copybtn';btn.textContent='Kopieren';
+  btn.addEventListener('click',function(){
+    var t=b.cloneNode(true);var x=t.querySelector('.copybtn');if(x)x.remove();var text=t.textContent.trim();
+    function done(){btn.textContent='Kopiert ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent='Kopieren';btn.classList.remove('ok');},1800);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);}
+    else{var a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
+  });
+  b.appendChild(btn);
+});
+</script>
+</body>
+</html>
