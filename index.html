@@ -566,7 +566,7 @@ footer a:hover{color:var(--accent)}
     for (const i of list) { if (out.length >= n) break; if (!used.has(i.id) && (!needImg || (i.img && !used.has(i.img))) && (!pred || pred(i))) { out.push(i); used.add(i.id); if (i.img) used.add(i.img); } }
     return out;
   }
-  const leadFirst = a => { const k = a.findIndex(i => !i.img.includes('/covers/')); return k > 0 ? [a[k], ...a.slice(0, k), ...a.slice(k + 1)] : a; };
+  const leadFirst = a => { let k = a.findIndex(i => i.boost > 0); if (k < 0) k = a.findIndex(i => !i.img.includes('/covers/')); return k > 0 ? [a[k], ...a.slice(0, k), ...a.slice(k + 1)] : a; };
   const sortSel = () => `<label class="sortsel"><select id="sort" aria-label="Sortieren">${[['top', 'Wichtigste zuerst'], ['new', 'Neueste zuerst'], ['old', 'Älteste zuerst'], ['az', 'Titel A–Z'], ['short', 'Kürzeste zuerst']].map(([v, l]) => `<option value="${v}"${state.sort === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
 
   function frontPage(list) {
