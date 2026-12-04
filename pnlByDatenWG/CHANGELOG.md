@@ -26,7 +26,7 @@ Stufen von `test/test.html` gegen das Bundle von main: keine Abweichung).
   Checkliste und Feld-Intro jetzt über „☰ Start“ auf echten Zeilen, weil gebundene Pflichtrollen ohne Zeilen
   den Leerzustand zeigen.
 
-PAKETZEILE
+Paket `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.12.0.0.pbiviz`, 259 526 Byte, SHA-256 `d1a72b22142f94d574412619db9a1c67c214538ddb036e4bed10a9f9f0df3243` (gebaut aus einer LF-Arbeitskopie dieses Stands). Paketprüfung: 0 Treffer der Sicherheitsmuster in Quelle und Bundle, `privileges` und `externalJS` leer, `npm audit --omit=dev` ohne Befund.
 
 ## 1.11.0.0 (2026-11-29): Tabellentypen, neutrale Abweichung, Schwarzweiß-Druck, Kommentare im Bericht
 

@@ -12,7 +12,7 @@ So entstehen die Fabric Apps und Power-BI-Berichte der Daten-WG: Aus einer Skizz
 ## Ablauf
 
 1. **Vorbereiten:** MockupKitchen (Seiten skizzieren) und die Datenquelle (vorhanden oder Demo).
-2. **Bausteine:** App-Spec (JSON), die Visuals ChartKitchen 1.61 und P&L Statement 1.11, das Semantikmodell (vorhanden oder neu, mit fab und te).
+2. **Bausteine:** App-Spec (JSON), die Visuals ChartKitchen 1.61 und P&L Statement 1.12, das Semantikmodell (vorhanden oder neu, mit fab und te).
 3. **Erzeugen:** Die dwg cli liest Spec, Modell und Visuals und erzeugt DAX-Abfragen, Seiten und Kacheln sowie PBIR-Visuals. Sie testet ohne Fabric (Mini-DAX) und prüft mit `dwg check`, `dwg lint` und dem Paritätstest.
 4. **Ausliefern:** Fabric App per `rayfin up`, Power-BI-Bericht per `fab import` und pbir. App, Bericht oder beides.
 5. **Prüfen:** `pbir visuals test` (jede Abfrage im Service), Template-Prüfstand (Referenz, App, Power BI), fabscan (Governance), Playwright (Browser-Tests). Die Befunde gehen in die nächsten Releases der Visuals.
@@ -34,7 +34,7 @@ So entstehen die Fabric Apps und Power-BI-Berichte der Daten-WG: Aus einer Skizz
 | Datenquelle | vorhanden oder generiert | vorhandenes Lakehouse, Warehouse oder Semantikmodell; für Demos synthetische Parquet-Daten mit Python | gleicher Weg für echte Daten und Demos |
 | App-Spec (JSON) | eigen, Teil der dwg cli | Seiten, Kacheln, Rollen, Filter, Formate, Navigation, Template je Kachel | versioniert in Git, `dwg check` prüft gegen das Modell |
 | ChartKitchen byDatenWG 1.61.0.0 | eigen | Custom Visual, 14 Chart-Modi, 24 Vorlagen (C01 bis C25), Szenario-Notation und Skalierung; neu in 1.61: neutrale Abweichung, Farbpresets inklusive Schwarzweiß-Druck, Zahlen- und Zeitstil, Kappung von Ausreißern | ein Visual für Power BI und Fabric App |
-| P&L Statement byDatenWG 1.11.0.0 | eigen | GuV und Finanztabellen, 23 Templates, ROI-Baum, Sankey, Bilanz, Cashflow; neu in 1.11: „davon“-Zeilen, Top N mit Rest, neutrale Abweichung, Schwarzweiß-Druck, Kommentare im Bericht | Template wählen statt formatieren |
+| P&L Statement byDatenWG 1.12.0.0 | eigen | GuV und Finanztabellen, 23 Templates, ROI-Baum, Sankey, Bilanz, Cashflow; neu in 1.12: Hinweis ohne Rechenvorzeichen, „Keine Daten für die aktuelle Auswahl“ für Leser; aus 1.11: „davon“-Zeilen, Top N mit Rest, neutrale Abweichung, Schwarzweiß-Druck, Kommentare im Bericht | Template wählen statt formatieren |
 | fab (Fabric CLI) | Microsoft | Workspaces, Lakehouse-Upload, `table load`, Import, Refresh, Rebind | skriptbar statt Klicks im Portal |
 | te (Tabular Editor CLI) | Tabular Editor, Preview | Semantikmodelle als TMDL laden, prüfen, per Skript ändern | Modelländerungen als Text, geprüft vor dem Deploy |
 | dwg cli | eigen, öffentlich, frühe Vorschau | baut aus Spec und Modell die Fabric App, den PBIP-Bericht oder beides | gleiche Spec, gleiches Ergebnis |
