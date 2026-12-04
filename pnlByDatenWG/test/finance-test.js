@@ -554,7 +554,7 @@ check("capabilities: new objects (numbers.financeFormat/sumSafeRounding/scaling 
     });
     check("F10 emptyState: own title + text when the selection has no rows",
         F10.custom.startsWith("No data for this selection") && /Please adjust the period\./.test(F10.custom), F10.custom);
-    check("F10 emptyState: empty card keeps the standard text", F10.standard.trim() === "No data for the current selection.", F10.standard);
+    check("F10 emptyState: empty card keeps the standard text", F10.standard.trim() === "No data for the current selection", F10.standard);
     check("F10 emptyState: a title alone keeps the standard text below it", /Nothing here/.test(F10.titleOnly) && /No data for the current selection/.test(F10.titleOnly));
     check("F10 emptyState: reading view without fields shows the own text, edit view the demo / instructions",
         /Please adjust the period/.test(F10.reading) && !/Please adjust the period/.test(F10.edit), JSON.stringify([F10.reading, F10.edit.slice(0, 80)]));

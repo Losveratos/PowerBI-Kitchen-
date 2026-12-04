@@ -105,3 +105,13 @@ Produktverantwortlichen (29.10.2026): Farbsemantik des Sankey bleibt vorerst, wi
 - **Abgleich Punkte 1, 12, 13:** sichtbarer Hinweis bei abweichender Skala über die Seite (Punkt 1),
   FR/IT-Übersetzung (Punkt 12; der Formatbereich des P&L ist schon vollständig in vier Sprachen),
   Notations-Selbsttest im Prüfstand (Punkt 13) offen.
+
+## Nach 1.12 (UX-Review 03.12.2026)
+- **PL-1 Mindestschrift bei „Ganze Kachel nutzen“:** GuV-Templates in schmalen App-Kacheln mit 10 px Zahlen und
+  8,5 px Margenzeilen; Grundschrift 12 px anheben, darunter scrollen, freie Breite nutzen (Paket 2).
+- **PL-3 Eine Vorzeichenregel:** Kostenabweichung hat in der klassischen Tabelle und der Mega-Tabelle
+  verschiedene Vorzeichen; Entscheidung offen (Ergebniswirkung oder Ist minus Vergleich), Regel in der Legende nennen.
+- **PL-4 Werkzeugleiste:** unter einer Höhenschwelle eingeklappt starten? Ändert bestehende Berichte, Entscheidung offen.
+- **PL-5 bis PL-8 (niedrig):** Höchstbreite der Namensspalte, Hochkontrast auch in Tabelle, Balken und Baum,
+  Wasserfall-Beschriftungen auf der Planachse, gut/schlecht-Töne mit ChartKitchen angleichen.
+- **Hinweisstreifen (1.12):** Der Streifen merkt sich ✕ nur bis zum Neuladen (nichts gespeichert), bei Bedarf als `uiState` nachziehen.

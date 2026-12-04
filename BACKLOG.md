@@ -15,7 +15,7 @@ _Stand: 2026-12-01 · Was als Nächstes kommt. Was **ist**, steht in [`STATUS.md
 | Produkt | Backlog | Offen | Stand |
 | --- | --- | --- | --- |
 | ChartKitchen 1.61.0.0 | [`ibcsInspiredChartDeck/BACKLOG.md`](ibcsInspiredChartDeck/BACKLOG.md) | 88 Punkte (Checkboxen) | 29.11.2026 |
-| P&L Statement 1.11.0.0 | [`pnlByDatenWG/BACKLOG.md`](pnlByDatenWG/BACKLOG.md) | Abschnitte „Nach 1.10“, „Nach 1.11“ | 29.11.2026 |
+| P&L Statement 1.12.0.0 | [`pnlByDatenWG/BACKLOG.md`](pnlByDatenWG/BACKLOG.md) | Abschnitte „Nach 1.10“, „Nach 1.11“, „Nach 1.12“ | 04.12.2026 |
 | MockupKitchen 0.14.0 | [`assets/mockup/PLAN-1.0.md`](assets/mockup/PLAN-1.0.md) | Weg zu 1.0, eine offene Entscheidung | 01.12.2026 |
 | MockupKitchen Live-Modus | [`mockup-live/PLAN-V2.md`](mockup-live/PLAN-V2.md) | Agent-Modus v2 | 03.10.2026 |
 | fabscan 0.8.1 | Roadmap in `fabric-app-scanner/recherche/` | — | 01.12.2026 |
