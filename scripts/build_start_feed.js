@@ -44,6 +44,7 @@ const SHOT_FOR = {
   'zweite-erde-story.html': 'story-zweite-erde', 'zweite-erde-analyse.html': 'story-zweite-erde',
   'waermestreifen-3d.html': 'story-waermestreifen', 'strommix-story.html': 'story-strommix',
   'whitepaper-strommix.html': 'story-strommix', 'talks/budapest-bi26/': 'talk-budapest', 'talks/databash-2026/': 'talk-databash', 'talks/databash-2026/?lang=de': 'talk-databash',
+  'talks/crm-fabric-apps/': 'talk-crm', 'talks/crm-fabric-apps/?lang=de': 'talk-crm',
   'finance-reporting-budapest-post.html': 'talk-budapest', 'morally_aligned_ai.html': 'talk-morally-aligned',
   'power-bi-on-claude.html': 'talk-pbi-on-claude', 'sessions/how-i-started-to-build-custom-visuals.html': 'talk-custom-visuals',
   'wohlstandsatlas.html': 'tool-wohlstandsatlas', 'laender-indikatoren-explorer.html': 'tool-laender',
