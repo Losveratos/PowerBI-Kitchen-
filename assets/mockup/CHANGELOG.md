@@ -5,6 +5,13 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
 
 ## Unveröffentlicht
 
+- **TMDL-Skript als Einzeldatei:** Eine `.tmdl`-Datei mit `createOrReplace` (Skript aus Desktop, SSMS oder te) lädt
+  jetzt wie der Ordner. `parseTmdl` merkt sich die Einrückung der `table`-Zeilen und rechnet Spalten, Measures und
+  Eigenschaften relativ dazu; vorher galt nur Einrückung 0 und es kam „keine Spalten/Measures erkannt“. Der
+  Modellname kommt aus `database`/`model` im Skript, bei `model Model` schlägt die Nachfrage den Dateinamen vor.
+  Ordner-Import unverändert. Neue Stufe `tmdl-import` (Browser) mit synthetischen Fixtures unter
+  `tests/mockup/tmdl.fixtures/`: Ordner und Skript liefern dasselbe Modell.
+
 **Oberflächen, UHD, Schrift automatisch (specVersion bleibt 4)**
 
 - Oberflächen-Stile: Kitchen, Hell und fein, Ruhig grau, Kontrast-Kopf, Sanft gerahmt, Dunkler Kopf und Eigene. Ein

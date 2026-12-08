@@ -1,0 +1,6 @@
+model Model
+	culture: de-DE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+
+ref table Datum
+ref table Umsatz

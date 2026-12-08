@@ -2006,7 +2006,9 @@ window.MK_VERSION = '0.14.0';
   // ------------------------------------------------------------------ Datenmodell (TMDL / Demo)
   function parseTmdl(text) {
     const lines = text.replace(/^﻿/, '').replace(/\r/g, '').split('\n');
-    let table = null, cur = null, pendingDesc = []; const out = [];
+    // base: Einrückung der table-Zeilen. Im Ordner (tables/*.tmdl) 0, im TMDL-Skript (createOrReplace, model, table) tiefer.
+    // Alle Stufen darunter rechnen relativ dazu (Dez. 2026). Bis zur ersten Tabelle ist jede Einrückung erlaubt.
+    let table = null, base = Infinity, cur = null, pendingDesc = []; const out = [];
     const unq = s => { s = s.trim(); return (s.startsWith("'") && s.endsWith("'")) ? s.slice(1, -1).replace(/''/g, "'") : s; };
     // DAX-Formeln (v0.5.3): einzeilig hinter „=", mehrzeilig tiefer eingerückt als die Eigenschaften, oder in ```-Blöcken
     let expr = null;          // { target, lines, fence, indent }
@@ -2027,15 +2029,17 @@ window.MK_VERSION = '0.14.0';
         endExpr();
       }
       if (!t) continue;
-      if (indent === 0) {
-        if (t.startsWith('table ')) { table = { name: unq(t.slice(6).replace(/\s*\/\/.*$/, '')), columns: [], measures: [], hidden: false, desc: pendingDesc.join(' ') }; out.push(table); cur = null; pendingDesc = []; }
+      if (indent <= base) {
+        const tm = t.match(/^table\s+([^\s=].*)$/);
+        if (tm) { table = { name: unq(tm[1].replace(/\s*\/\/.*$/, '')), columns: [], measures: [], hidden: false, desc: pendingDesc.join(' ') }; out.push(table); base = indent; cur = null; pendingDesc = []; }
         else if (t.startsWith('///')) pendingDesc.push(t.slice(3).trim());
-        else { cur = null; pendingDesc = []; }
+        else { if (base !== Infinity) table = null; cur = null; pendingDesc = []; }   // Beziehung, Ausdruck, Rolle o. Ä. im Skript beendet die Tabelle
         continue;
       }
       if (!table) continue;
-      if (indent <= 4 && t.startsWith('///')) { pendingDesc.push(t.slice(3).trim()); continue; }
-      if (indent <= 4) {
+      const rel = indent - base;
+      if (rel <= 4 && t.startsWith('///')) { pendingDesc.push(t.slice(3).trim()); continue; }
+      if (rel <= 4) {
         const m = t.match(/^(measure|column|calculatedColumn|hierarchy)\s+('(?:[^']|'')+'|[^\s=]+)(\s*=.*)?$/);
         if (m) {
           const kind = m[1] === 'measure' ? 'measure' : (m[1] === 'hierarchy' ? 'hierarchy' : 'column');
@@ -2051,7 +2055,7 @@ window.MK_VERSION = '0.14.0';
         else { cur = null; pendingDesc = []; }
         continue;
       }
-      if (cur && indent <= 8) {
+      if (cur && rel <= 8) {
         if (t.startsWith('dataType:')) cur.type = t.slice(9).trim();
         else if (t === 'isHidden' || t.startsWith('isHidden:')) cur.hidden = true;
         else if (t.startsWith('formatString:')) cur.format = tmdlValue(t.slice(13));
@@ -2071,12 +2075,20 @@ window.MK_VERSION = '0.14.0';
   const relPath = f => f.webkitRelativePath || f.__mkPath || '';          // __mkPath: beim Ziehen gesetzt (entry.fullPath)
   const GENERIC_MODEL = /^(tables|definition|model|database|cultures|expressions)$/i;
   const stripSm = n => String(n || '').trim().replace(/\.SemanticModel$/i, '');
-  function modelNameFromTmdl(text, kind) {   // „database 'Mein Modell'" bzw. „model Name"; PBIP schreibt oft nur „database" oder „model Model"
-    const m = text.replace(/^﻿/, '').match(new RegExp('^' + kind + "[ \\t]+('(?:[^']|'')+'|\\S+)", 'm'));
-    if (!m) return '';
-    const v = m[1], name = (v.startsWith("'") && v.endsWith("'")) ? v.slice(1, -1).replace(/''/g, "'") : v;
-    return GENERIC_MODEL.test(name) ? '' : stripSm(name);
+  // „database 'Mein Modell'" bzw. „model Name"; PBIP schreibt oft nur „database" oder „model Model".
+  // Im TMDL-Skript (eine Datei mit createOrReplace) stehen die Zeilen eingerückt: gesucht wird nur vor der ersten Tabelle,
+  // damit „database = Sql.Database(…)" in einer Partition nicht zählt (Dez. 2026).
+  function modelNameFromTmdl(text, kind) {
+    for (const line of text.replace(/^﻿/, '').replace(/\r/g, '').split('\n')) {
+      if (/^\s*table\s/.test(line)) break;
+      const m = line.match(new RegExp('^[ \\t]*' + kind + "[ \\t]+('(?:[^']|'')+'|[^\\s=']+)[ \\t]*(?:$|//)"));
+      if (!m) continue;
+      const v = m[1], name = (v.startsWith("'") && v.endsWith("'")) ? v.slice(1, -1).replace(/''/g, "'") : v;
+      return GENERIC_MODEL.test(name) ? '' : stripSm(name);
+    }
+    return '';
   }
+  const isTmdlScript = text => /^\s*createOrReplace\s*$/m.test(text) || /^[ \t]+(?:model|database)[ \t]+\S/m.test(text.split(/^\s*table\s/m)[0]);
   function modelNameFromPath(files) {
     for (const f of files) { const hit = relPath(f).split('/').filter(Boolean).slice(0, -1).find(p => /\.SemanticModel$/i.test(p)); if (hit) return stripSm(hit); }
     return '';
@@ -2101,9 +2113,13 @@ window.MK_VERSION = '0.14.0';
       const tables = []; texts.forEach(txt => parseTmdl(txt).forEach(tb => tables.push(tb)));
       const good = tables.filter(tb => tb.columns.length || tb.measures.length);
       if (!good.length) { toast(t('toast.tmdlEmpty')); return false; }
-      // Modellname: database.tmdl / model.tmdl, dann Projektname (live), dann Ordner „*.SemanticModel", sonst nachfragen
-      let name = metaNames.find(Boolean) || stripSm(opts && opts.source) || modelNameFromPath(files);
-      if (!name) { const ans = prompt(t('ask.modelName'), modelFolderGuess(tmdl)); if (ans && stripSm(ans)) name = stripSm(ans); }   // Abbrechen: bisheriges Label
+      // Modellname: database.tmdl / model.tmdl bzw. database/model im TMDL-Skript, dann Projektname (live), dann Ordner „*.SemanticModel", sonst nachfragen
+      const scripts = tmdl.map((f, i) => ({ f, txt: texts[i] })).filter(x => isTmdlScript(x.txt));
+      const scriptName = scripts.map(x => modelNameFromTmdl(x.txt, 'database') || modelNameFromTmdl(x.txt, 'model')).find(Boolean);
+      let name = metaNames.find(Boolean) || scriptName || stripSm(opts && opts.source) || modelNameFromPath(files);
+      // Vorschlag beim Nachfragen: Ordner über den Dateien, beim Skript sonst der Dateiname („ControllingModel.tmdl" → ControllingModel)
+      const guess = () => modelFolderGuess(tmdl) || (scripts.length === 1 ? stripSm(scripts[0].f.name.replace(/\.tmdl$/i, '')) : '');
+      if (!name) { const ans = prompt(t('ask.modelName'), guess()); if (ans && stripSm(ans)) name = stripSm(ans); }   // Abbrechen: bisheriges Label
       const rel = relPath(tmdl[0]); const src = name || (rel.includes('/') ? rel.split('/')[0] : t('model.tmdlSrc', { n: tmdl.length }));
       const mdl = { tables: good, source: src, loadedAt: new Date().toISOString(), parser: 2 };   // parser 2 = mit DAX-Formeln (v0.5.3)
       if (opts && opts.parse) return mdl;   // Start-Assistent (0.12.0): nur lesen, das Modell setzt erst „Anlegen“
