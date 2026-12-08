@@ -313,5 +313,6 @@
   { const bn = $('#btnNew'); if (bn) { bn.onclick = () => open('new'); if (I.apply) I.apply(bn.parentElement); } }
   // Beim Öffnen: immer, außer „nicht mehr zeigen", Präsentation oder schmaler Bildschirm (Hinweis liegt vorn, wie in tour.js)
   const small = () => { const m = $('#mobileNote'); if (!m) return false; const r = m.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-  if (lsGet(LS) !== 'off') setTimeout(() => { try { if (!dlg.open && !small() && !document.body.classList.contains('present')) open('start'); } catch (e) { console.warn('MockupKitchen: Einstieg', e); } }, 300);
+  // Rundlauf mit dwg (dwg-bridge.js): der Stand kommt von dwg, der Einstieg bliebe nur im Weg
+  if (lsGet(LS) !== 'off' && !(window.MK_DWG && window.MK_DWG.active)) setTimeout(() => { try { if (!dlg.open && !small() && !document.body.classList.contains('present')) open('start'); } catch (e) { console.warn('MockupKitchen: Einstieg', e); } }, 300);
 })();

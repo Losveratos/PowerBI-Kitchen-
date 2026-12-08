@@ -3,6 +3,20 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
+## Unveröffentlicht
+
+- **Rundlauf mit der dwg cli** (`dwg-bridge.js`): `dwg mockup open` startet einen Server nur auf 127.0.0.1 und öffnet
+  `mockup-kitchen.html?dwg=<url>&token=…`. MockupKitchen lädt dann den Stand von dort, zeigt keinen Einstieg und keine
+  Tour, nimmt `dwg` und `token` aus der Adresszeile und zeigt in der Kopfleiste „Zurück an dwg“ / „Back to dwg“ als
+  Hauptknopf (Export ohne Akzent). Der Knopf schickt die Export-Spec (`MK_EXPORT.buildSpec`) und die Arbeitsdatei an
+  dwg; dwg führt `mockup import --base` aus und meldet Datei, Seiten und Kacheln zurück.
+  - Nur http(s) auf `127.0.0.1`, `localhost` oder `[::1]`, ohne Nutzer im Host; Token 16 bis 128 Zeichen, als
+    Kopfzeile `X-DWG-Token`. Sonst nichts geladen, kein Knopf, Hinweis.
+  - Neuladen im selben Tab: Verbindung aus dem Session Storage (`mockupkitchen.dwg`), Stand aus dem Autosave, kein
+    zweiter Abruf. Läuft dwg nicht mehr, sagt der Knopf das.
+  - Ohne `?dwg=` ändert sich nichts. Neue Stufe `dwg-bridge` (Browser). `datenschutz.html` nennt den Eintrag und
+    den Rundlauf.
+
 ## v0.15.0 (08.12.2026)
 
 - **TMDL-Skript als Einzeldatei:** Eine `.tmdl`-Datei mit `createOrReplace` (Skript aus Desktop, SSMS oder te) lädt

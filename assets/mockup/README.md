@@ -108,6 +108,11 @@ als ZIP herunter:
 `.mockup.json`, „Öffnen“ lädt sie wieder; die Export-Dateien sind für den Bau gedacht, nicht zum Zurückladen.
 „Stände vergleichen“ (Reiter Bericht) zeigt, was sich gegenüber einer gespeicherten Datei geändert hat.
 
+**Rundlauf mit der dwg cli.** `dwg mockup open --spec <app-spec.json>` öffnet MockupKitchen mit dem Stand einer
+App-Spec (Adresse mit `?dwg=` und Token, nur von 127.0.0.1 oder localhost). Nach dem Ändern schickt „Zurück an dwg“
+den Export an dwg, das daraus die App-Spec schreibt (`mockup import --base`). Ohne diese Adresse bleibt alles wie
+gewohnt.
+
 ## Speicherort und Datenschutz
 
 Alles bleibt im Browser. Entwurf und Einstellungen liegen im Local Storage der Seite (`mockupkitchen.state.v1` und
