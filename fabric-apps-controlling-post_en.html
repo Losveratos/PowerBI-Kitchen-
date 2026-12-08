@@ -259,7 +259,7 @@ a { color:inherit; }
       <li><strong>No secrets in the repo:</strong> environment files, deployment state and data exports stay out. After cloning, they are created again locally.</li>
       <li><strong>Rebuild instead of copy:</strong> from the repository, every app can be deployed with <code>rayfin up</code> to another workspace, for example a separate demo or test workspace.</li>
     </ul>
-    <p>As soon as Microsoft adds the app item to the Git integration, the folder can move into the regular sync. Until then, this is the pragmatic way.</p>
+    <p><strong>Update December 2026:</strong> Microsoft now lists the app item among the items supported by <a href="https://learn.microsoft.com/fabric/apps/source-control">Git integration and deployment pipelines</a>. What syncs is the item definition: <code>rayfin.yml</code>, the connector configuration and the <em>built</em> frontend as <code>static-app.zip</code>, not the source code. Secret values and app data do not travel with it. So the separate folder for the app code still makes sense, and the Fabric sync now covers the item on top.</p>
 
     <div class="src-box">
       <h3>Git and environments at Microsoft Learn</h3>
@@ -273,9 +273,9 @@ a { color:inherit; }
     <p>It is not all sunshine. These points belong to an honest assessment:</p>
     <ul>
       <li><strong>Calculation logic moves into the app code.</strong> If the app calculates KPIs in the browser, that logic no longer lives in the semantic model. It has to be tested and documented, otherwise you get two versions of the truth.</li>
-      <li><strong>Governance.</strong> The Fabric Git integration does not support the app item yet. The workaround with its own folder in the repository needs to be maintained deliberately, see above.</li>
+      <li><strong>Governance.</strong> The Fabric Git integration now versions the app item, but only as a built package. The source code in its own folder still needs to be maintained deliberately, see above.</li>
       <li><strong>Preview and regions.</strong> Fabric Apps are in preview, the tenant admin has to enable them, and not every region supports them.</li>
-      <li><strong>Capacity and limits.</strong> Apps consume Capacity Units, and small capacities throttle quickly. The Execute Queries API has limits on rows and queries per minute.</li>
+      <li><strong>Capacity and limits.</strong> Apps consume Capacity Units, and small capacities throttle quickly. The Execute Queries API has limits: 100,000 rows per query and 120 queries per minute per user.</li>
       <li><strong>No replacement for Power BI.</strong> For many reports, a Power BI report stays the easier way. Fabric Apps pay off where interaction makes the difference.</li>
     </ul>
 

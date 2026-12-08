@@ -165,7 +165,7 @@ Darauf wollten wir nicht warten. Den Quellcode der Apps haben wir deshalb **extr
 - **Keine Geheimnisse im Repo:** Umgebungsdateien, Deployment-Zustände und Datenexporte bleiben draußen. Nach dem Klonen werden sie lokal neu erzeugt.
 - **Neu aufbauen statt kopieren:** Aus dem Repository lässt sich jede App mit `rayfin up` in einen anderen Workspace deployen, etwa in einen eigenen Demo- oder Test-Workspace.
 
-Sobald Microsoft das App-Item in die Git-Integration aufnimmt, kann der Ordner in den normalen Sync wandern. Bis dahin ist das der pragmatische Weg.
+**Update Dezember 2026:** Inzwischen führt Microsoft das App-Item in der Liste der Items, die [Git-Integration und Deployment Pipelines](https://learn.microsoft.com/fabric/apps/source-control) unterstützen. Synchronisiert wird aber die Item-Definition: `rayfin.yml`, die Konfiguration der Konnektoren und das *gebaute* Frontend als `static-app.zip`, nicht der Quellcode. Werte von Geheimnissen und die Daten der App wandern nicht mit. Der eigene Ordner für den App-Code bleibt deshalb sinnvoll, der Fabric-Sync kommt für das Item dazu.
 
 > ### Git und Umgebungen bei Microsoft Learn
 >
@@ -177,9 +177,9 @@ Sobald Microsoft das App-Item in die Git-Integration aufnimmt, kann der Ordner i
 Es ist nicht alles Sonnenschein. Diese Punkte gehören zur ehrlichen Bewertung dazu:
 
 - **Rechenlogik wandert in den App-Code.** Wenn die App Kennzahlen im Browser rechnet, liegt diese Logik nicht mehr im Semantikmodell. Sie muss getestet und dokumentiert werden, sonst gibt es zwei Wahrheiten.
-- **Governance.** Die Fabric-Git-Integration unterstützt das App-Item noch nicht. Den Workaround mit eigenem Ordner im Repository muss man bewusst pflegen, siehe oben.
+- **Governance.** Die Fabric-Git-Integration versioniert das App-Item inzwischen, aber nur als gebautes Paket. Den Quellcode im eigenen Ordner muss man weiter bewusst pflegen, siehe oben.
 - **Preview und Regionen.** Fabric Apps sind Preview, der Tenant-Admin muss sie freischalten, und nicht jede Region unterstützt sie.
-- **Kapazität und Grenzen.** Apps verbrauchen Capacity Units, und kleine Kapazitäten drosseln schnell. Die Execute-Queries-API hat Grenzen bei Zeilen und Abfragen pro Minute.
+- **Kapazität und Grenzen.** Apps verbrauchen Capacity Units, und kleine Kapazitäten drosseln schnell. Die Execute-Queries-API hat Grenzen: 100.000 Zeilen je Abfrage und 120 Abfragen pro Minute je Nutzer.
 - **Kein Ersatz für Power BI.** Für viele Berichte bleibt ein Power-BI-Bericht der einfachere Weg. Fabric Apps lohnen sich dort, wo Interaktion den Unterschied macht.
 
 ## Warum das *sinnvoll ist*
