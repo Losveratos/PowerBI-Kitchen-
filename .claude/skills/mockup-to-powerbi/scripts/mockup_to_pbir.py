@@ -1379,6 +1379,13 @@ class Style:
         self.tile_bg = c["tileBackground"]
         self.page_bg = c["pageBackground"]
         self.footer_bg = c.get("footerBackground") or self.page_bg
+        # Tool 0.15 (Oberflaechen-Stile): eigene Textfarben je Zone, Nav-Leiste mit
+        # eigener Grundfarbe. Ohne die Schluessel bleibt alles wie bisher.
+        self.panel_ink = c.get("panelInk") or self.muted
+        self.footer_ink = c.get("footerInk") or self.muted
+        self.nav_bg = c.get("navBackground") or self.ink
+        self.nav_ink = c.get("navInk") or self.on_ink
+        self.surface = d.get("surface")
         self.radius = int(d["cornerRadius"] or 0)
         self.tile_style = d["tileStyle"] or "border"
         self.palette = d["variancePalette"]
@@ -1400,7 +1407,16 @@ class Style:
         light = style == "light" or (style == "custom" and is_light(self.header_bg))
         # Untertitel: Kitchen `.zone.header .sub{opacity:.7}` -> als Mischfarbe
         self.header_muted = mix(self.header_fg, self.header_bg, 0.3)
-        self.header_rule = self.rule if light else None
+        # Tool 0.15: design.headerRule (line | shadow | none) schlaegt die Herleitung
+        # aus dem Kopfband-Stil (Linie nur unter hellem Kopfband).
+        rule_mode = d.get("headerRule")
+        if rule_mode == "line":
+            self.header_rule = self.rule
+        elif rule_mode in ("shadow", "none"):
+            self.header_rule = None
+        else:
+            self.header_rule = self.rule if light else None
+        self.header_shadow = rule_mode == "shadow"
         # Umrisse der Pillen, des Burgers und des Logo-Kastens: Kitchen nutzt
         # rgba(Ink, .3/.4) bzw. rgba(weiss, .35/.4/.55) -> Farbe + Transparenz in %
         self.header_light = light
@@ -1639,7 +1655,10 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
     # ---- Nav-Leiste (links) --------------------------------------------- #
     if nav_zone:
         nx, ny, nw, nh = rect(nav_zone)
-        band("chrome_nav_bg", "Nav-Leiste", nx, ny, nw, nh, st.ink)
+        band("chrome_nav_bg", "Nav-Leiste", nx, ny, nw, nh, st.nav_bg)
+        if is_light(st.nav_bg) and st.nav_bg.upper() != st.page_bg.upper():
+            # helle Nav-Leiste (Stile Hell und fein, Ruhig grau): Kante zur Seite
+            rule_line("chrome_nav_rule", "Nav-Leiste Kante", nx + nw - 1, ny, 1, nh)
         entries = [str(n) for n in (nav_zone.get("pages") or nav_entries)]
         top = ny + px(16)
         if header.get("logo") or (header.get("logoPos") or "none") != "none":
@@ -1652,11 +1671,11 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
                       '-x %d -y %d -w %d -h %d --image "<Pfad zum Logo>"'
                       % (nx + px(12), ny + px(12), size, size))
             apply("chrome_logo", [("fill.show", False), ("outline.show", True),
-                                  ("outline.lineColor", st.on_ink),
+                                  ("outline.lineColor", st.nav_ink),
                                   ("outline.transparency", 65),
                                   ("text.show", True), ("text.text", "LOGO"),
                                   ("text.fontSize", st.pt(10)),
-                                  ("text.fontColor", st.on_ink),
+                                  ("text.fontColor", st.nav_ink),
                                   ("text.horizontalAlignment", "center"),
                                   ("text.verticalAlignment", "middle")])
             cmds.position("chrome_logo", "--z", str(Z["text"]))
@@ -1667,8 +1686,8 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
         for i, entry in enumerate(entries):
             nav_button("chrome_nav_%d" % (i + 1), entry, nx + px(8), top + i * step,
                        max(32, nw - px(16)), bh, entry,
-                       active=(entry == page["name"]), fg=st.on_ink, size=st.pt(11.5),
-                       outline=st.on_ink, outline_tr=65, radius=px(6))
+                       active=(entry == page["name"]), fg=st.nav_ink, size=st.pt(11.5),
+                       outline=st.nav_ink, outline_tr=65, radius=px(6))
         nav_entries = []  # im Kopfband nicht noch einmal
 
     # ---- Kopfband -------------------------------------------------------- #
@@ -1680,6 +1699,12 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
         band("chrome_header_bg", "Kopfband", hx, hy, hw, hh, st.header_bg)
         if st.header_rule:
             rule_line("chrome_header_rule", "Kopfband-Unterkante", hx, hy + hh - 1, hw, 1)
+        elif st.header_shadow:
+            # Tool 0.15 headerRule "shadow": dezenter Schatten statt Linie
+            apply("chrome_header_bg", [("dropShadow.show", True),
+                                       ("dropShadow.preset", "BottomRight"),
+                                       ("dropShadow.color", st.ink),
+                                       ("dropShadow.transparency", 90)])
 
         pad, gap = px(16), px(14)
         text_left = hx + pad
@@ -1976,14 +2001,14 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
         fl = filter_layout(nspec)
         if fl["heading"]:
             label("chrome_filter_title", "Filter-Überschrift", *fl["title"],
-                  fl["heading"].upper(), size=st.pt(11), color=st.muted, bold=True,
+                  fl["heading"].upper(), size=st.pt(11), color=st.panel_ink, bold=True,
                   z=z_tx)
         elif fl["new"]:
             notes.append("Filterbereich ohne Überschrift (`zones.filter.heading: "
                          "null`) — es entsteht kein `chrome_filter_title`.")
         if fl["text"]:
             label("chrome_filter_text", "Filter-Hinweistext", *fl["textRect"],
-                  fl["text"], size=st.pt(9.5), color=st.muted,
+                  fl["text"], size=st.pt(9.5), color=st.panel_ink,
                   valign="middle" if mode == "top" else "top", z=z_tx)
             if mode != "top" and len(fl["text"]) > 240:
                 notes.append("Der Hinweistext im Filterbereich ist lang (%d Zeichen) "
@@ -2003,7 +2028,7 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
             apply("chrome_filter_close", [("fill.show", False), ("outline.show", False),
                                           ("text.show", True), ("text.text", "✕"),
                                           ("text.fontSize", st.pt(14)),
-                                          ("text.fontColor", st.muted),
+                                          ("text.fontColor", st.panel_ink),
                                           ("text.horizontalAlignment", "center"),
                                           ("text.verticalAlignment", "middle")])
             cmds.position("chrome_filter_close", "--z", str(z_bt))
@@ -2100,7 +2125,7 @@ def build_chrome(nspec: dict, page: dict, st: Style, opt):
         if text:
             label("chrome_footer_text", "Fußleisten-Text", gx + px(16), gy + 1,
                   max(px(40), gw - px(32) - nav_w), gh - 1, text,
-                  size=st.pt(10), color=st.muted)
+                  size=st.pt(10), color=st.footer_ink)
     if nav_pos == "tabs" and not footer:
         notes.append('Seitennavigation steht auf `navPosition: "tabs"`, die Fußzone '
                      "fehlt aber — es entsteht keine Tab-Leiste. Fußleiste im Mockup "
@@ -3896,6 +3921,11 @@ def build_checklist(nspec: dict, per_page, chrome_notes, slot_warn, todos,
                                                   type_sizes(nspec, v)["titlePt"])
                      for p in nspec["pages"] for v in p["visuals"]
                      if type_sizes(nspec, v)["tile"] != 1]
+        if ty.get("mode") == "auto":
+            L += ["- Schrift steht im Mockup auf **Automatisch**: Größen sind aus Seiten- "
+                  "und Kachelgröße abgeleitet (Mindestgrößen am Bildschirm Titel 14 px, "
+                  "Untertitel 12 px, Diagramm 10,7 px). Die Werte unten sind schon "
+                  "fertig gerechnet, nichts nachrechnen."]
         L += ["- Typografie (`design.typography`, Basis %s, Skalierung ×%s, k = %s): "
               "Titel %s px → **%s pt**, Untertitel %s px → **%s pt**, "
               "Diagrammbeschriftung %s px → **%s pt** (pt = px × 0,75). Geht als "

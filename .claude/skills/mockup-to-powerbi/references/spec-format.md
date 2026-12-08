@@ -137,6 +137,28 @@ Wieder abwärtskompatibel: fehlt ein Schlüssel, baut der Skill genau wie vorher
 | `design.sourceReport` | 0.6 | nur ohne Live-Helfer: Gestaltung stammt aus dem eingelesenen Bericht, kein Seitenhintergrund und kein Kachelstil für Seiten und Kacheln aus dem Bericht, siehe [`design.sourceReport`](#designsourcereport-gestaltung-aus-dem-bericht) |
 | Issue-Codes `A11Y_*` | 0.4.4 | Befunde der Barrierefreiheits-Prüfung |
 
+### Tool 0.15.0: Oberflächen-Stile, UHD, Schrift automatisch (specVersion bleibt 4)
+
+Alles optional; fehlt ein Schlüssel, baut der Skill wie bisher, und der
+`specHash` älterer Mockups bleibt gleich.
+
+| Neu | Wo | Wirkung im Bericht |
+|---|---|---|
+| `design.surface` | `kitchen` · `fine` · `calm` · `contrast` · `framed` · `dark` · `custom` | nur Information (Plan, Workshop-Doku); die wirksamen Farben stehen in `design.colors` |
+| `design.headerRule` | `line` · `shadow` · `none` | Kante unter dem Kopfband: Linie `chrome_header_rule` in `colors.rule`, Schatten am `chrome_header_bg` (`dropShadow`, 90 % Transparenz) oder nichts. Fehlt: Linie nur unter hellem Kopfband |
+| `design.colors.panelInk` | Hex | Text im Filterbereich (Überschrift, Hinweis, Schließen-Kreuz); sonst `muted` |
+| `design.colors.footerInk` | Hex | Fußleisten-Text; sonst `muted` |
+| `design.colors.navBackground`, `navInk` | Hex | linke Nav-Leiste: Fläche und Schrift/Umriss der Buttons; sonst Ink und Weiß. Helle Leiste bekommt eine Kante `chrome_nav_rule` |
+| `design.typography.mode` | `auto` · `manual` | `auto`: die Größen sind aus Seiten- und Kachelgröße abgeleitet und stehen schon fertig in der Spec (Mindestgrößen am Bildschirm Titel 14 px, Untertitel 12 px, Diagramm 10,7 px). Gerechnet wird wie immer |
+| `visuals[].typography.auto` | bool | `true`: der Kachel-Faktor `scale` kommt automatisch aus der Kachelgröße (0,9 bis 1,2) |
+| Leinwand UHD | `canvas` 3840 × 2160 | keine neue Form, `fontScale` = 3 |
+
+Ein Oberflächen-Stil schreibt im Tool die bekannten Felder (`pageBackground`,
+`tileBackground`, `tileStyle`, `cornerRadius`, `headerStyle`, Kopfbandfarben)
+und dazu die Zonenfarben (`panel`, `panelInk`, `rule`, `tileBorder`,
+`slicer*`, `footerBackground`, `footerInk`, `footerNavInk`, `navBackground`,
+`navInk`). Alle Paare Text auf Fläche halten im Tool WCAG AA (4,5 : 1).
+
 ### Tool 0.13.0: Export nach Ziel, Chip-Zeile aus, Raster je Seite (specVersion bleibt 3)
 
 Alle neuen Felder sind optional; ältere Exporte bleiben gültig.
@@ -434,9 +456,10 @@ ein Theme (Theme macht der Skill `powerbi-design-framework`).
 | `headerStyle: "custom"` | ab 0.4 | Kopfbandfarben kommen aus `colors.headerBackground` / `colors.headerInk`; Trennlinie nur, wenn die Fläche hell ist |
 | `variancePalette` | `teal` · `ibcs` | wählt die Abweichungsfarben: `teal` = `#1E8F9E`/`#D64541`, `ibcs` = `#3A9A5B`/`#C8412F` |
 | `varianceColors` | `{good, bad}` | die konkreten Farben (das Tool schreibt sie passend zur Palette mit); gehen ins Theme-Fragment als `good` / `bad` |
-| `colors` | `{pageBackground, tileBackground, ink, headerBackground, headerInk}`, optional `panel`, `rule`, `tileBorder`, `muted`, `slicerBorder`, `slicerBackground`, `slicerInk`, `footerNavInk`, `footerBackground` | vollständiger Farbsatz. `ink` ist die Vordergrundfarbe (Theme `foreground`, Titel), die Kopfbandfarben ersetzen die Herleitung aus `headerStyle`. Die optionalen Chrome-Farben fehlen → Kitchen-Vorgaben (`#ECEBE5`, `#E3E1D8`, `#E1DFD6`, `#6B7280`, `#D9D6CC`, `#FFFFFF`, `#374151`, `#475569`, Seitenhintergrund) |
+| `colors` | `{pageBackground, tileBackground, ink, headerBackground, headerInk}`, optional `panel`, `rule`, `tileBorder`, `muted`, `slicerBorder`, `slicerBackground`, `slicerInk`, `footerNavInk`, `footerBackground`, ab 0.15 `panelInk`, `footerInk`, `navBackground`, `navInk` | vollständiger Farbsatz. `ink` ist die Vordergrundfarbe (Theme `foreground`, Titel), die Kopfbandfarben ersetzen die Herleitung aus `headerStyle`. Die optionalen Chrome-Farben fehlen → Kitchen-Vorgaben (`#ECEBE5`, `#E3E1D8`, `#E1DFD6`, `#6B7280`, `#D9D6CC`, `#FFFFFF`, `#374151`, `#475569`, Seitenhintergrund) |
 | `nativePalette` | `neutral` · `pbi` · `kitchen` | Datenfarben der nativen Klassiker: `dataColors` im Theme-Fragment und `dataPoint.field(…).fill` je Kennzahl; `pbi` = Power-BI-Standard, dann nichts |
-| `typography` | ab 0.4.3: `{basis, scale, title, sub, chart}` | Schriftgrößen in px bei 1280 px Breite; wirksam `× scale × fontScale`, im Bericht `× 0,75` in pt. Siehe [Tool 0.4.4](#typografie-designtypography-visualstypography) |
+| `typography` | ab 0.4.3: `{basis, scale, title, sub, chart}`, ab 0.15 `mode` | Schriftgrößen in px bei 1280 px Breite; wirksam `× scale × fontScale`, im Bericht `× 0,75` in pt. Siehe [Tool 0.4.4](#typografie-designtypography-visualstypography) |
+| `surface`, `headerRule` | ab 0.15, optional | Oberflächen-Stil und Kante unter dem Kopfband, siehe [Tool 0.15.0](#tool-0150-oberflächen-stile-uhd-schrift-automatisch-specversion-bleibt-4) |
 | `darkMode` | bool | `true`, wenn die Kachelfarbe dunkel ist; steht in `checklist.md` und im Theme-Kommentar. Farben kommen trotzdem aus `colors` — es wird nichts umgerechnet |
 | `sourceReport` | bool, optional (Konverter 0.6, nur ohne Live-Helfer) | `true`: Gestaltung aus dem Bericht übernommen. Seiten mit `pbir.page` bekommen keinen `pbir pages background`, Kacheln mit `pbir.visual` keine Fläche, keinen Rahmen und keinen Schatten. Details unten |
 
@@ -1437,6 +1460,10 @@ Präfix `x-`. Bei einem neuen Feld in 4.x: zuerst Schema, dann diese Tabelle neu
 | `design.colors.slicerInk` | string |  | ja |
 | `design.colors.footerNavInk` | string |  | ja |
 | `design.colors.footerBackground` | string |  | ja |
+| `design.colors.panelInk` | string |  | ja |
+| `design.colors.footerInk` | string |  | ja |
+| `design.colors.navBackground` | string |  | ja |
+| `design.colors.navInk` | string |  | ja |
 | `design.colors.brand` | object |  | ja |
 | `design.colors.brand.name` | string |  | ja |
 | `design.colors.brand.palette` | array |  | ja |
@@ -1448,7 +1475,10 @@ Präfix `x-`. Bei einem neuen Feld in 4.x: zuerst Schema, dann diese Tabelle neu
 | `design.typography.title` | number |  | ja |
 | `design.typography.sub` | number |  | ja |
 | `design.typography.chart` | number |  | ja |
+| `design.typography.mode` | "auto" \| "manual" |  | ja |
 | `design.nativePalette` | "neutral" \| "pbi" \| "kitchen" \| "brand" |  | ja |
+| `design.surface` | "kitchen" \| "fine" \| "calm" \| "contrast" \| "framed" \| "dark" \| "custom" |  | ja |
+| `design.headerRule` | "line" \| "shadow" \| "none" |  | ja |
 | `design.sourceReport` | boolean |  | ja |
 | `zones` | object | ja | ja |
 | `zones.content` | object | ja | ja |
@@ -1647,6 +1677,7 @@ Präfix `x-`. Bei einem neuen Feld in 4.x: zuerst Schema, dann diese Tabelle neu
 | `pages[].visuals[].workshop.openQuestion` | boolean |  |  |
 | `pages[].visuals[].typography` | object/null |  |  |
 | `pages[].visuals[].typography.scale` | number |  |  |
+| `pages[].visuals[].typography.auto` | boolean |  |  |
 | `pages[].visuals[].interaction` | object/null |  |  |
 | `pages[].visuals[].interaction.drillDown` | boolean |  |  |
 | `pages[].visuals[].interaction.crossFilter` | boolean |  |  |

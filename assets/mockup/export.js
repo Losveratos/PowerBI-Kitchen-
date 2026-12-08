@@ -128,6 +128,23 @@
     return named ? i.text : `${i.page}: ${i.text}`;
   }
 
+  // ------------------------------------------------------------------ Oberfläche (ab 0.15.0)
+  // Zonenfarben für den Skill und dwg: dieselben Schlüssel, die mockup_to_pbir.py in design.colors schon liest (panel, rule, tileBorder,
+  // muted, slicer*, footerBackground, footerNavInk), dazu neu panelInk, footerInk, navBackground, navInk. Ohne Zonen (Stände vor 0.15.0)
+  // nur auf dunkler Seite, wo das Tool den Filterbereich tönt; sonst fehlen die Schlüssel und es gelten die Kitchen-Vorgaben.
+  function zoneColorsOut(d) {
+    const sf = MK.surface ? MK.surface.of(d) : null; if (!sf) return {};
+    if (!d.zones && !MK.isDark(MK.pageBgOf(d))) return {};
+    const out = { panel: sf.filter.bg, panelInk: sf.filter.ink, rule: sf.line, slicerBackground: sf.filter.slicerBg, slicerBorder: sf.filter.slicerLine, slicerInk: sf.filter.slicerInk };
+    if (!d.zones) return Object.assign(out, { muted: sf.filter.ink });
+    return Object.assign(out, { tileBorder: sf.tile.line, muted: sf.footer.ink, footerBackground: sf.footer.bg, footerInk: sf.footer.ink, footerNavInk: sf.footer.navInk, navBackground: sf.nav.bg, navInk: sf.nav.ink });
+  }
+  // design.surface (Stil-ID oder custom) und design.headerRule (Kante unter dem Kopfband) nur mit Zonen
+  function surfaceOut(d) {
+    if (!d.zones || !MK.surface) return {};
+    const sf = MK.surface.of(d); return { surface: sf.style, headerRule: sf.header.rule };
+  }
+
   // ------------------------------------------------------------------ Spec
   function buildSpec() {
     const S = MK.state; const c = S.chrome; const d = S.design; const k = MK.ui();
@@ -199,7 +216,8 @@
             fieldParam: an.fieldParam ? { name: an.fieldParamName || 'Achse', role: 'category', fields: (v.roles.category || []).map(fieldRef) } : null },
           display: displayOf(l, v, an),
           workshop: { priority: v.priority || null, status: v.status || 'open', openQuestion: !!v.openQuestion },
-          typography: v.typo && v.typo.scale ? { scale: v.typo.scale } : null,
+          // Kachel-Schrift: eigener Faktor aus dem Kachel-Fenster oder (Schrift automatisch, 0.15.0) der Faktor aus der Kachelgröße (auto: true)
+          typography: v.typo && v.typo.scale ? { scale: v.typo.scale } : (MK.tileScale(v) !== 1 ? { scale: MK.tileScale(v), auto: true } : null),
           samples: MK.samplesOf ? MK.samplesOf(v) : null,
           interaction: { drillDown: !!(v.interaction || {}).drillDown, crossFilter: (v.interaction || {}).crossFilter !== false, drillThrough: target && v.kind !== 'button' ? { pageId: target.id, pageName: target.name, field: cat ? fieldRef(cat) : null } : null },
           rect: l.rect, ...(l.cell ? { cell: l.cell } : {}), ...(lat && l.node.pixelFree ? { pixelFree: true } : {}), roles, ...altOut(v, p.name, id, title), notes: v.notes || '', link: target ? { pageId: target.id, pageName: target.name } : null, warnings: vw,
@@ -296,7 +314,7 @@
       // Rastermodus (pixelgrid.js): Schritt, Zwischenraum und Ränder; cell je Kachel = Brüche im Pitch-Raum. Zählt nicht zum specHash.
       canvas: Object.assign({ width: S.canvas.w, height: S.canvas.h, preset: S.canvas.preset, uiScale: +k.toFixed(3) }, S.canvas.base && S.canvas.base !== 1280 ? { base: S.canvas.base, form: 'phone' } : {}, MK.lattice && MK.lattice() ? { pixel: window.MK_PIXELGRID.pixelBlock(MK.lattice()) } : {}),
       spacing: { margin: Math.round(S.spacing.margin * k), gutter: Math.round(S.spacing.gutter * k), tilePadding: Math.round(S.spacing.pad * k), base: { margin: S.spacing.margin, gutter: S.spacing.gutter, tilePadding: S.spacing.pad } },
-      design: { nativePalette: d.nativePalette || 'neutral', cornerRadius: Math.round(d.radius * k), tileStyle: d.tile, pageBackground: MK.pageBgOf(d), tileBackground: d.tileBg || '#FFFFFF', headerStyle: d.header, accent: d.accent, variancePalette: d.palette || 'teal', varianceColors: (d.palette || 'teal') === 'ibcs' ? { good: '#3A9A5B', bad: '#C8412F' } : { good: '#1E8F9E', bad: '#D64541' }, colors: { pageBackground: MK.pageBgOf(d), tileBackground: d.tileBg || '#FFFFFF', ink: (MK.tileInk ? MK.tileInk(d).ink : (d.ink || '#0F1E2E')), headerBackground: d.header === 'custom' ? d.headerBg : (d.header === 'dark' ? '#0F1E2E' : d.header === 'accent' ? d.accent : '#FFFFFF'), headerInk: d.header === 'custom' ? d.headerInk : (d.header === 'light' ? '#0F1E2E' : '#FFFFFF'), ...(d.brand && d.brand.colors && d.brand.colors.length ? { brand: { name: d.brand.name || '', palette: d.brand.colors.slice(0, 8), source: d.brand.source || 'list', active: d.scheme === 'brand' } } : {}) }, darkMode: MK.isDark(d.tileBg), fontScale: +k.toFixed(3), typography: Object.assign({ basis: '1280px' }, MK.typo()) },
+      design: { nativePalette: d.nativePalette || 'neutral', cornerRadius: Math.round(d.radius * k), tileStyle: d.tile, pageBackground: MK.pageBgOf(d), tileBackground: d.tileBg || '#FFFFFF', headerStyle: d.header, accent: d.accent, variancePalette: d.palette || 'teal', varianceColors: (d.palette || 'teal') === 'ibcs' ? { good: '#3A9A5B', bad: '#C8412F' } : { good: '#1E8F9E', bad: '#D64541' }, colors: { pageBackground: MK.pageBgOf(d), tileBackground: d.tileBg || '#FFFFFF', ink: (MK.tileInk ? MK.tileInk(d).ink : (d.ink || '#0F1E2E')), headerBackground: d.header === 'custom' ? d.headerBg : (d.header === 'dark' ? '#0F1E2E' : d.header === 'accent' ? d.accent : '#FFFFFF'), headerInk: d.header === 'custom' ? d.headerInk : (d.header === 'light' ? '#0F1E2E' : '#FFFFFF'), ...zoneColorsOut(d), ...(d.brand && d.brand.colors && d.brand.colors.length ? { brand: { name: d.brand.name || '', palette: d.brand.colors.slice(0, 8), source: d.brand.source || 'list', active: d.scheme === 'brand' } } : {}) }, ...surfaceOut(d), darkMode: MK.isDark(d.tileBg), fontScale: +k.toFixed(3), typography: Object.assign({ basis: '1280px' }, MK.typo()) },
       zones: zonesOut, pages, links,
       ...(appOut ? { app: appOut } : {}),
       model: { source: S.model.source || null, tables: S.model.tables.map(t => t.name), usedFields: fields },
@@ -439,6 +457,8 @@
       B('cSpacing', { m: spec.spacing.margin, g: spec.spacing.gutter, p: spec.spacing.tilePadding }),
       B('cTiles', { r: d.cornerRadius, style: tr(L, 'exp.tileStyle.' + d.tileStyle, d.tileStyle), tb: d.tileBackground, pb: d.pageBackground }),
       B('cHeader', { s: d.headerStyle, a: d.accent, pt: Math.round(12 * spec.canvas.uiScale) }),
+      ...(d.surface && d.colors && d.colors.panel ? [B('cSurface', { s: tr(L, 'look.s.' + d.surface, d.surface), hb: d.colors.headerBackground, r: tr(L, 'look.rule' + ({ line: 'Line', shadow: 'Shadow', none: 'None' }[d.headerRule] || 'Line'), d.headerRule || ''), fb: d.colors.panel, fi: d.colors.panelInk, nb: d.colors.navBackground, ftb: d.colors.footerBackground, l: d.colors.rule })] : []),
+      ...(d.typography && d.typography.mode === 'auto' ? [B('cTypoAuto', { t: d.typography.title, s: d.typography.sub, c: d.typography.chart })] : []),
       B('cTheme'));
     out.push('', B('hZones'), '', B('zoneTable'), B('zoneSep'));
     if (z.nav) out.push(row(`| ${B('zNav')} | ${z.nav.x} | ${z.nav.y} | ${z.nav.w} | ${z.nav.h} | ${B('zNavTxt', { pages: z.nav.pages.join(' · ') })} |`));

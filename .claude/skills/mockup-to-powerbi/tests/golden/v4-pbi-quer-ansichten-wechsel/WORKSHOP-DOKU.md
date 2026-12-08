@@ -1,6 +1,6 @@
 # Workshop-Dokumentation · Vertrag · Power BI quer
 
-Stand: <datum> · Version 0.1 · Spec-Hash `f4f6fed5` · erstellt mit MockupKitchen byDatenWG 1.0-contract
+Stand: <datum> · Version 0.1 · Spec-Hash `95942c58` · erstellt mit MockupKitchen byDatenWG 1.0-contract
 
 | | |
 |---|---|
@@ -20,7 +20,7 @@ Stand: <datum> · Version 0.1 · Spec-Hash `f4f6fed5` · erstellt mit MockupKitc
 - Fußleiste „Stand: TT.MM.JJJJ · Quelle: DWH · Kontakt: Controlling".
 - Kacheln gerundet (12 px), mit feinem Rahmen, Seitenhintergrund #F4F4F1, Akzent #C25A2D.
 - Varianz-Palette Teal (Petrol / Rot): gut #1E8F9E, schlecht #D64541. Schriftfarbe #0F1E2E.
-- Typografie: Basis 1280px, Skalierung ×1.0: Kacheltitel 18.0 px (13.5 pt), Untertitel 14.25 px (10.5 pt), Diagrammbeschriftung 13.5 px (10 pt) bei 1920 px Seitenbreite.
+- Typografie: Basis 1280px, Skalierung ×1.0: Kacheltitel 18.0 px (13.5 pt), Untertitel 14.25 px (10.5 pt), Diagrammbeschriftung 13.5 px (10 pt) bei 1920 px Seitenbreite; eigene Skalierung: Umsatz ×0.9, Marge ×0.9, Kosten ×0.9, Aufträge ×0.9, Umsatz AC/FC vs PL je Monat ×1.2, Δ PL je Produktlinie ×1.15, Umsatz ×0.9, Marge ×0.9, Kosten ×0.9, Aufträge ×0.9, Umsatz AC/FC vs PL je Monat ×1.2, Δ PL je Produktlinie ×1.15.
 - Seitennavigation im Kopfband.
 
 ## Seite 1 · Übersicht

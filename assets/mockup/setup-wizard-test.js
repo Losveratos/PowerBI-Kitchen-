@@ -26,7 +26,10 @@ function ok(cond, msg) { if (cond) passed++; else { failures++; console.error('F
 
 const CAT = ctx.MK_CATALOG, WZ = ctx.MK_WIZARD, I = ctx.MK_I18N;
 ok(!!WZ && typeof WZ.plan === 'function', 'MK_WIZARD geladen');
-ok(WZ.STEPS.join() === 'target,res,data,usecase,pages,filter,preview', 'Reihenfolge der Schritte');
+ok(WZ.STEPS.join() === 'target,res,data,usecase,pages,filter,look,preview', 'Reihenfolge der Schritte');
+ok(WZ.RES.uhd && WZ.RES.uhd.w === 3840 && WZ.RES.uhd.h === 2160 && !WZ.RES.uhd.base, 'UHD 3840 × 2160 ohne eigene Basis');
+ok(WZ.LOOK_IDS.join() === 'kitchen,fine,calm,contrast,framed,dark,custom', 'Oberflächen im Assistenten');
+{ const w0 = WZ.defaults(); ok(w0.look === 'kitchen', 'Oberfläche Vorgabe Kitchen'); w0.scheme = 'clean'; WZ.settle(w0); ok(w0.look === 'fine', 'Klar: Oberfläche Hell und fein'); w0.look = 'calm'; w0.touched.look = true; w0.scheme = 'kitchen'; WZ.settle(w0); ok(w0.look === 'calm', 'gewählte Oberfläche bleibt'); }
 
 // Texte: jeder mkw.*-Schlüssel in DE und EN
 const deKeys = Object.keys(I.dict.de).filter(k => k.indexOf('mkw.') === 0 || k.indexOf('tpl.t.wz') === 0);

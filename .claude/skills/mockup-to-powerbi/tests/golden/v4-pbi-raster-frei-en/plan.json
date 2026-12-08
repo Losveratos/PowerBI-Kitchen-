@@ -4,7 +4,7 @@
   "spec": {
     "name": "Contract · Power BI grid",
     "specVersion": 4,
-    "specHash": "347ea5f7",
+    "specHash": "5fd168da",
     "lang": "en"
   },
   "report": "Test.Report",
@@ -231,7 +231,7 @@
       "idempotent": "Gleicher Name überschreibt den Wert.",
       "delta": "Beim nächsten Lauf mit `pbir annotations list \"Test.Report\" --json` vergleichen: gleicher Hash = nichts zu tun.",
       "commands": [
-        "pbir add annotation \"Test.Report\" --name mockup-spec-hash --value \"347ea5f7\"",
+        "pbir add annotation \"Test.Report\" --name mockup-spec-hash --value \"5fd168da\"",
         "pbir add annotation \"Test.Report\" --name mockup-spec-name --value \"Contract · Power BI grid\""
       ],
       "batch": null
@@ -277,7 +277,56 @@
     "titlePt": 13.5,
     "subtitlePt": 10.5,
     "labelPt": 10,
-    "tileOverrides": []
+    "tileOverrides": [
+      {
+        "page": "Overview",
+        "visual": "mk_r5ps67t",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Overview",
+        "visual": "mk_hpt3oqw",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Overview",
+        "visual": "mk_5augdjo",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Overview",
+        "visual": "mk_xzyeqi7",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Overview",
+        "visual": "mk_07s584h",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Overview",
+        "visual": "mk_362ldc4",
+        "scale": 1.15,
+        "titlePt": 15.5
+      },
+      {
+        "page": "Detail",
+        "visual": "mk_s044g8h",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Detail",
+        "visual": "mk_ea133z2",
+        "scale": 1.2,
+        "titlePt": 16
+      }
+    ]
   },
   "filter": {
     "heading": "Filters",

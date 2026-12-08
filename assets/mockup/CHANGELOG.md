@@ -12,6 +12,19 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
   Ordner-Import unverändert. Neue Stufe `tmdl-import` (Browser) mit synthetischen Fixtures unter
   `tests/mockup/tmdl.fixtures/`: Ordner und Skript liefern dasselbe Modell.
 
+**Oberflächen, UHD, Schrift automatisch (specVersion bleibt 4)**
+
+- Oberflächen-Stile: Kitchen, Hell und fein, Ruhig grau, Kontrast-Kopf, Sanft gerahmt, Dunkler Kopf und Eigene. Ein
+  Stil setzt Seite, Kachel, Kopfband, Filterbereich, Navigation und Fuß samt Trennlinie, Radius und Schatten. Wahl im
+  Assistenten (neuer Schritt mit Live-Vorschau) und im Design-Bereich, bei Eigene mit Farbfeld je Zone. Kontrast
+  Text auf Fläche je Zone wird geprüft (WCAG AA), alle Vorlagen bestehen.
+- Assistent bietet Ultra HD (3840 × 2160) an; Raster, Chrome-Zonen und Seitenbild laufen exakt.
+- Schrift Automatisch (neue Vorgabe): Titel, Untertitel und Diagrammschrift folgen Seiten- und Kachelgröße, mit
+  Mindestgrößen (14, 12 und 10,7 px am Bildschirm). Eigene Werte schalten auf Manuell.
+- Spec: optional `design.surface`, `design.headerRule`, `colors.panelInk`, `footerInk`, `navBackground`, `navInk`,
+  `typography.mode`, `visuals[].typography.auto`. Skill setzt Filter-, Nav- und Fußfarben und den Kopfband-Schatten
+  um. Golden-Specs neu erzeugt.
+
 ## v0.14.0 (01.12.2026)
 
 Ausgeliefert zusammen mit dwg Welle 3a. Die Admin-Session setzt Version und Datum mit `scripts/mockup-release.js`;

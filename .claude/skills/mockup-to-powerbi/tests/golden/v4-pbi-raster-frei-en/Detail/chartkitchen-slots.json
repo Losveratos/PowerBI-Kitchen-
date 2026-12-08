@@ -60,11 +60,11 @@
       ]
     },
     "typography": {
-      "titlePt": 13.5,
-      "subtitlePt": 10.5,
-      "labelPt": 10,
-      "labelPx": 13.5,
-      "tileScale": 1.0
+      "titlePt": 16,
+      "subtitlePt": 13,
+      "labelPt": 12,
+      "labelPx": 16.2,
+      "tileScale": 1.2
     },
     "chartKitchenType": "bars",
     "orientation": "bars",
@@ -121,7 +121,7 @@
       "labels.decimals": 0,
       "labels.show": true,
       "labels.fontPreset": "compact",
-      "labels.fontScale": 150,
+      "labels.fontScale": 180,
       "labels.fontSize": 9,
       "categoryAxis.fontSize": 9,
       "colors.appearance": "light",
@@ -234,7 +234,7 @@
             "fontScale": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "180D"
                 }
               }
             },
@@ -338,7 +338,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13.5D"
+                  "Value": "16D"
                 }
               }
             },
@@ -383,7 +383,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "13D"
                 }
               }
             },
@@ -537,11 +537,11 @@
       ]
     },
     "typography": {
-      "titlePt": 13.5,
-      "subtitlePt": 10.5,
-      "labelPt": 10,
-      "labelPx": 13.5,
-      "tileScale": 1.0
+      "titlePt": 16,
+      "subtitlePt": 13,
+      "labelPt": 12,
+      "labelPx": 16.2,
+      "tileScale": 1.2
     },
     "chartKitchenType": "table",
     "orientation": "table",
@@ -595,7 +595,7 @@
       "labels.decimals": 0,
       "labels.show": true,
       "labels.fontPreset": "compact",
-      "labels.fontScale": 150,
+      "labels.fontScale": 180,
       "labels.fontSize": 9,
       "categoryAxis.fontSize": 9,
       "colors.appearance": "light",
@@ -701,7 +701,7 @@
             "fontScale": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "180D"
                 }
               }
             },
@@ -805,7 +805,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13.5D"
+                  "Value": "16D"
                 }
               }
             },
@@ -850,7 +850,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "13D"
                 }
               }
             },

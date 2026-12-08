@@ -4,7 +4,7 @@
   "spec": {
     "name": "Vertrag · Power BI quer",
     "specVersion": 4,
-    "specHash": "f4f6fed5",
+    "specHash": "95942c58",
     "lang": "de"
   },
   "report": "Test.Report",
@@ -222,7 +222,7 @@
       "idempotent": "Gleicher Name überschreibt den Wert.",
       "delta": "Beim nächsten Lauf mit `pbir annotations list \"Test.Report\" --json` vergleichen: gleicher Hash = nichts zu tun.",
       "commands": [
-        "pbir add annotation \"Test.Report\" --name mockup-spec-hash --value \"f4f6fed5\"",
+        "pbir add annotation \"Test.Report\" --name mockup-spec-hash --value \"95942c58\"",
         "pbir add annotation \"Test.Report\" --name mockup-spec-name --value \"Vertrag · Power BI quer\""
       ],
       "batch": null
@@ -268,7 +268,104 @@
     "titlePt": 13.5,
     "subtitlePt": 10.5,
     "labelPt": 10,
-    "tileOverrides": []
+    "tileOverrides": [
+      {
+        "page": "Übersicht",
+        "visual": "mk_r5ps67t",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_hpt3oqw",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_5augdjo",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_xzyeqi7",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_07s584h",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_07s584h_v2",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_07s584h_v3",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_362ldc4",
+        "scale": 1.15,
+        "titlePt": 15.5
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_jo15zgm",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_ea133z2",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_3lns1gl",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_szkc6vz",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_umgpbsz",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_umgpbsz_v2",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_umgpbsz_v3",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_nwws2z3",
+        "scale": 1.15,
+        "titlePt": 15.5
+      }
+    ]
   },
   "filter": {
     "heading": null,
