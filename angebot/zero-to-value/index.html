@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero to Value · Fabric Apps on Claude</title>
+<meta name="description" content="Angebot der Daten-WG by platformimpulse: Enablement und PoC für Fabric Apps mit Coding-Agent. Von den Rohdaten zur geprüften Fabric App, Code first für Self-Service.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../../assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="../../assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="../../assets/fonts/fraunces/fraunces.css">
+<style>
+:root {
+  /* Flächen wie im Unternehmensprofil (hell) */
+  --bg:        #FFFFFF;
+  --bg-soft:   #F2F2EE;
+  --bg-tint:   #FAFAF5;
+  --ink:       #0D0D0D;
+  --ink-soft:  #3D3D3A;
+  --ink-mute:  #6B6A64;
+  --line:      #D6D6D0;
+  --line-soft: #E4E4DF;
+  /* Gelb aus dem Profil als Markierung, Teal aus der Kitchen für "gut" */
+  --yellow:    #F5C400;
+  --yellow-wash:#FFF6CC;
+  --teal:      #117865;
+  --teal-wash: #EAF3F0;
+  --red:       #C0185A;
+  --term:      #0F1A1F;
+  --radius: 10px;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --serif: "Fraunces", Georgia, serif;
+  --max: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); margin: 0 0 14px; }
+h1, h2, h3 { letter-spacing: -.02em; line-height: 1.12; margin: 0; }
+h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 750; max-width: 22ch; }
+h3 { font-size: 20px; font-weight: 700; }
+.lead { font-size: 19px; color: var(--ink-soft); max-width: 62ch; }
+.mark { background: linear-gradient(transparent 12%, var(--yellow) 12%, var(--yellow) 92%, transparent 92%); padding: 0 .12em; }
+.serif-i { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.01em; }
+section { padding: 88px 0; border-top: 1px solid var(--line-soft); }
+section.soft { background: var(--bg-soft); }
+
+/* Kopfleiste */
+.top { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line-soft); }
+.top .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
+.top img { height: 34px; width: auto; }
+.top nav { display: flex; gap: 18px; margin-left: auto; font-size: 14px; }
+.top nav a { text-decoration: none; color: var(--ink-soft); }
+.top nav a:hover { color: var(--ink); }
+.mode { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px; font-family: var(--mono); font-size: 12px; }
+.mode button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; color: var(--ink); }
+.mode button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (max-width: 860px) { .top nav { display: none; } .mode { margin-left: auto; } }
+
+/* Hero */
+.hero { position: relative; padding: 76px 0 0; overflow: hidden; border-top: 0; }
+.hero .eyebrow { color: var(--ink-soft); }
+.hero h1 { font-size: clamp(44px, 7.2vw, 96px); font-weight: 800; letter-spacing: -.035em; max-width: 12ch; }
+.hero h1 .serif-i { font-weight: 400; }
+.hero .lead { margin-top: 26px; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; font-family: var(--sans); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.yellow { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 54px; border-top: 1.5px solid var(--ink); }
+.stat { padding: 18px 18px 22px 0; }
+.stat b { display: block; font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -.03em; }
+.stat span { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+@media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.bars { height: 120px; display: flex; align-items: flex-end; gap: 3px; margin-top: 36px; opacity: .9; }
+.bars i { flex: 1; background: var(--yellow); border-radius: 2px 2px 0 0; transform-origin: bottom; animation: grow 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.bars i.d { background: var(--ink); }
+@keyframes grow { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .bars i { animation: none; } html { scroll-behavior: auto; } }
+
+/* Grids und Karten */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 980px) { .grid4 { grid-template-columns: 1fr 1fr; } .grid3 { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .grid2, .grid4 { grid-template-columns: 1fr; } }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.card .num { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+.card h3 { margin: 8px 0 8px; }
+.card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.head .lead { margin: 14px 0 0; }
+
+/* These: ohne / mit Standard */
+.vs { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; margin-top: 36px; }
+.vs > div { padding: 26px; }
+.vs .without { background: var(--bg-tint); }
+.vs .with { background: var(--ink); color: #fff; }
+.vs ul { margin: 12px 0 0; padding-left: 18px; }
+.vs li { margin: 6px 0; }
+.vs .with .eyebrow { color: var(--yellow); }
+@media (max-width: 760px) { .vs { grid-template-columns: 1fr; } }
+
+/* Lauf-Zeitleiste */
+.run { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; }
+@media (max-width: 980px) { .run { grid-template-columns: 1fr; } }
+.gantt { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 10px; }
+.gantt .axis { display: grid; grid-template-columns: 150px 1fr; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+.gantt .axis .ticks { position: relative; height: 18px; }
+.gantt .axis .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.gantt .axis .ticks span:last-child { transform: translateX(-100%); }
+@media (max-width: 620px) { .gantt .axis, .grow { grid-template-columns: 104px 1fr !important; } .grow .lbl { font-size: 12px; } .gantt .axis .ticks span.odd { display: none; } .msw { left: 104px !important; } }
+.grow { display: grid; grid-template-columns: 150px 1fr; align-items: center; min-height: 26px; cursor: pointer; border-radius: 6px; }
+.grow:hover, .grow.on { background: var(--yellow-wash); }
+.grow:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.grow .lbl { font-size: 13px; padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grow .lane { position: relative; height: 26px; }
+.grow .b { position: absolute; top: 6px; height: 14px; border-radius: 3px; min-width: 3px; }
+.b.w { background: var(--ink); }
+.b.q { background: repeating-linear-gradient(135deg, var(--yellow) 0 4px, #E0B300 4px 6px); }
+.gantt .ms { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--red); }
+.gantt .lanewrap { position: relative; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); margin-top: 10px; }
+.legend i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+.panel { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; position: sticky; top: 84px; }
+@media (max-width: 980px) { .panel { position: static; } }
+.panel .shot { aspect-ratio: 16/10; background: var(--bg-soft); display: grid; place-items: center; overflow: hidden; cursor: zoom-in; }
+.panel .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.panel .shot .ph { font-family: var(--mono); font-size: 13px; color: var(--ink-mute); padding: 20px; text-align: center; }
+.panel .txt { padding: 18px 20px 20px; }
+.panel .meta { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+.panel h3 { margin: 6px 0 8px; }
+.panel p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+.runbar { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--ink-mute); margin-top: 12px; max-width: 80ch; }
+
+/* Werkzeugkette */
+.chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; counter-reset: st; }
+@media (max-width: 980px) { .chain { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .chain { grid-template-columns: 1fr; } }
+.stage { border-top: 3px solid var(--ink); padding-top: 12px; }
+.stage .eyebrow { margin-bottom: 8px; }
+.tool { display: block; width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; font: inherit; color: inherit; }
+.tool b { display: block; font-size: 15px; }
+.tool small { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+.tool.own { border-color: var(--ink); }
+.tool.own small::before { content: "● "; color: var(--yellow); }
+.tool[aria-expanded="true"] { background: var(--yellow-wash); border-color: var(--ink); }
+.tooldetail { margin-top: 18px; background: var(--bg); border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 20px 22px; display: none; }
+.tooldetail.on { display: block; }
+.tooldetail dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 16px; margin: 10px 0 0; font-size: 15px; }
+.tooldetail dt { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); padding-top: 3px; }
+.tooldetail dd { margin: 0; color: var(--ink-soft); }
+
+/* Galerie */
+.gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.gallery figure { margin: 0; grid-column: span 2; }
+.gallery figure.wide { grid-column: span 4; }
+.gallery figure.half { grid-column: span 3; }
+@media (max-width: 860px) { .gallery { grid-template-columns: 1fr 1fr; } .gallery figure, .gallery figure.wide, .gallery figure.half { grid-column: span 2; } }
+.gallery button { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg-soft); cursor: zoom-in; aspect-ratio: 16/10; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .4s; }
+.gallery button:hover img { transform: scale(1.03); }
+.gallery figcaption { font-size: 13px; color: var(--ink-mute); margin-top: 8px; }
+.gallery figcaption b { color: var(--ink); font-weight: 600; }
+
+/* Stufen */
+.tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+@media (max-width: 1060px) { .tiers { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .tiers { grid-template-columns: 1fr; } }
+.tier { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--bg); display: flex; flex-direction: column; transition: box-shadow .25s, transform .25s; }
+.tier.rec { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--yellow); transform: translate(-3px, -3px); }
+.tier .tname { font-size: 28px; white-space: nowrap; font-weight: 800; letter-spacing: -.03em; margin: 4px 0 2px; }
+.tier .who { font-size: 14px; color: var(--ink-mute); min-height: 42px; }
+.tier .fmt { font-family: var(--mono); font-size: 12.5px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 14px 0; }
+.tier ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--ink-soft); }
+.tier li { margin: 5px 0; }
+.tier .out { margin-top: auto; padding-top: 16px; font-size: 14px; }
+.tier .out b { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--ink-mute); font-weight: 500; text-transform: uppercase; margin-bottom: 4px; }
+.tier.pre { background: var(--bg-soft); }
+.badge { display: inline-block; font-family: var(--mono); font-size: 11px; background: var(--yellow); padding: 2px 8px; border-radius: 999px; }
+
+/* Wegweiser, Check, Entscheidung */
+.quiz { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 24px; }
+.q { margin-bottom: 16px; }
+.q p { margin: 0 0 8px; font-weight: 600; font-size: 15.5px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts button { border: 1.5px solid var(--line); background: var(--bg); border-radius: 999px; padding: 7px 14px; cursor: pointer; font: inherit; font-size: 14px; color: var(--ink); }
+.opts button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.verdict { border-left: 0; background: var(--yellow-wash); border-radius: 8px; padding: 14px 16px; font-size: 15.5px; margin-top: 6px; }
+.verdict:empty { display: none; }
+
+.check { display: grid; grid-template-columns: 260px 1fr; gap: 28px; }
+@media (max-width: 860px) { .check { grid-template-columns: 1fr; } }
+.ring { align-self: start; position: sticky; top: 90px; text-align: center; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.ring svg { width: 160px; height: 160px; }
+.ring .pct { font-size: 34px; font-weight: 800; }
+.ring p { font-size: 14px; color: var(--ink-soft); margin: 10px 0 14px; }
+.cgroup { margin-bottom: 22px; }
+.cgroup h3 { font-size: 16px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+.cgroup h3 small { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--ink-mute); }
+.citem { display: flex; gap: 12px; align-items: flex-start; padding: 9px 12px; border: 1px solid var(--line-soft); border-radius: 8px; margin-bottom: 6px; background: var(--bg); cursor: pointer; font-size: 15px; }
+.citem input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ink); flex: none; }
+.citem:has(input:checked) { background: var(--teal-wash); border-color: #BFDCD3; }
+.citem em { font-style: normal; color: var(--ink-mute); font-size: 13px; display: block; }
+
+.decide { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 860px) { .decide { grid-template-columns: 1fr; } }
+.need { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; cursor: pointer; background: var(--bg); font-size: 15px; }
+.need input { accent-color: var(--ink); width: 18px; height: 18px; flex: none; }
+.need .side { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); white-space: nowrap; }
+.scale { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.track { position: relative; height: 14px; background: linear-gradient(90deg, var(--teal) 0 50%, var(--ink) 50% 100%); border-radius: 999px; margin: 26px 0 8px; opacity: .9; }
+.knob { position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); border: 2.5px solid var(--ink); transform: translate(-50%, -50%); transition: left .35s cubic-bezier(.2,.8,.2,1); }
+.track-l { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+
+/* Phasen */
+.phases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
+@media (max-width: 980px) { .phases { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .phases { grid-template-columns: 1fr; } }
+.phase { padding: 18px; border-right: 1px solid var(--line-soft); position: relative; }
+.phase:last-child { border-right: 0; }
+.phase .d { font-family: var(--mono); font-size: 12px; background: var(--yellow); display: inline-block; padding: 1px 8px; border-radius: 999px; }
+.phase h3 { font-size: 17px; margin: 10px 0 6px; }
+.phase p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.phase .r { margin-top: 10px; font-size: 13px; font-family: var(--mono); color: var(--ink); }
+
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--bg); }
+table.t th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-mute); border-bottom: 1.5px solid var(--ink); padding: 10px 12px 8px; }
+table.t td { border-bottom: 1px solid var(--line-soft); padding: 11px 12px; vertical-align: top; color: var(--ink-soft); }
+table.t td:first-child { color: var(--ink); font-weight: 600; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+
+.vals { counter-reset: v; }
+.val { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line); }
+.val::before { counter-increment: v; content: counter(v, decimal-leading-zero); font-family: var(--mono); font-size: 13px; color: var(--ink-mute); padding-top: 3px; }
+.val h3 { font-size: 19px; margin-bottom: 4px; }
+.val p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+
+/* Kontakt */
+.contact { background: var(--ink); color: #fff; border-top: 0; position: relative; overflow: hidden; }
+.contact .eyebrow { color: var(--yellow); }
+.contact h2 { color: #fff; max-width: 18ch; }
+.contact .lead { color: #D6D6D0; }
+.person { display: flex; gap: 18px; align-items: center; margin-top: 30px; }
+.person img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--yellow); }
+.person small { display: block; font-family: var(--mono); font-size: 12px; color: #B8B8B0; }
+.dl { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.dl .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.dl .btn.yellow { background: var(--yellow); border-color: var(--yellow); }
+.dl .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+footer { padding: 26px 0 40px; font-size: 13px; color: var(--ink-mute); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Kurz / Lang */
+body.short [data-long] { display: none !important; }
+.longhint { display: none; text-align: center; margin-top: 28px; }
+body.short .longhint { display: block; }
+
+/* Lightbox */
+.lb { position: fixed; inset: 0; background: rgba(13,13,13,.86); display: none; z-index: 80; padding: 4vh 4vw; cursor: zoom-out; }
+.lb.on { display: grid; place-items: center; }
+.lb img { max-height: 86vh; width: auto; max-width: 92vw; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; }
+.lb p { color: #fff; font-size: 14px; text-align: center; margin: 12px 0 0; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; padding: 8px; }
+@media print { .top, .lb, .mode, .runbar, .longhint { display: none !important; } body.short [data-long] { display: block !important; } section { padding: 30px 0; break-inside: avoid; } }
+</style>
+</head>
+<body class="short">
+<a class="skip" href="#lauf">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" aria-label="Nach oben"><img src="img/logo-daten-wg-platformimpulse.png" alt="Daten-WG platformimpulse" width="85" height="34"></a>
+    <nav aria-label="Abschnitte">
+      <a href="#lauf">Der Lauf</a>
+      <a href="#kette">Werkzeugkette</a>
+      <a href="#mehrwert">Mehrwert</a>
+      <a href="#stufen">Stufen</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="mode" role="group" aria-label="Umfang der Seite">
+      <button type="button" data-mode="short" aria-pressed="true">Kurz</button>
+      <button type="button" data-mode="long" aria-pressed="false">Lang</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Angebot · Fabric Apps · Agentic Development · Enablement und PoC</p>
+    <h1>Zero to <span class="mark">Value</span><span class="serif-i">.</span></h1>
+    <p class="lead"><b>Code first für Self-Service.</b> Ein Coding-Agent baut aus eurer Skizze und eurem Semantikmodell eine Fabric App, in Stunden statt Wochen. Mit Standards, die jede App gleich lesbar machen, und Prüfungen, bevor jemand sie sieht. Wir zeigen euch, wie es geht, und bauen den ersten Fall mit euch.</p>
+    <div class="cta">
+      <a class="btn yellow" href="#lauf">49 Minuten ansehen</a>
+      <a class="btn ghost" href="#stufen">Stufen und Ablauf</a>
+    </div>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>49:15</b><span>min von Rohdaten bis zur deployten App</span></div>
+      <div class="stat" role="listitem"><b>17</b><span>min von Rückmeldung bis Deploy</span></div>
+      <div class="stat" role="listitem"><b>131</b><span>Measures im Modell, 0 in der App gerechnet</span></div>
+      <div class="stat" role="listitem"><b>0</b><span>kritische Befunde im fabscan</span></div>
+    </div>
+    <div class="bars" aria-hidden="true" id="bars"></div>
+  </div>
+</section>
+
+<!-- ============ THESE ============ -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">01 / Die These</p>
+    <h2>Fabric Apps können alles. Genau <span class="mark">das</span> ist das Risiko.</h2>
+    <p class="lead" style="margin-top:18px">Eine Fabric App ist eine Web-App in React, gehostet in Fabric, mit Entra-Anmeldung und Live-DAX gegen das Semantikmodell. Ein Agent baut so etwas schnell. Ohne Leitplanken erfindet er dabei jedes Mal eine neue Diagrammsprache und rechnet Kennzahlen im Browser nach.</p>
+    <div class="vs">
+      <div class="without">
+        <p class="eyebrow">Ohne Playbook</p>
+        <h3>Jeder Prompt, eine neue App-Sprache</h3>
+        <ul>
+          <li>Plan blau auf Seite 1, grün auf Seite 2</li>
+          <li>Kennzahlen im Code statt im Modell: zwei Wahrheiten</li>
+          <li>Keine Versionierung, keine Prüfung, kein Wiederholen</li>
+          <li>Review heißt: Pixel mit dem Auge prüfen</li>
+        </ul>
+      </div>
+      <div class="with">
+        <p class="eyebrow">Zero to Value</p>
+        <h3>Ein Modell, ein Standard, eine Kette</h3>
+        <ul>
+          <li>Das Semantikmodell bleibt die einzige Quelle</li>
+          <li>IBCS-inspirierte Notation über ChartKitchen und P&amp;L Statement</li>
+          <li>Jeder Schritt ist ein Befehl, alles liegt im Git</li>
+          <li>DAX-Stichproben, Browser-Tests und fabscan vor dem Deploy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DER LAUF ============ -->
+<section class="soft" id="lauf">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">02 / Beleg aus der Werkstatt</p>
+        <h2>Von den Rohdaten zur deployten App in 49 Minuten</h2>
+        <p class="lead">Ein protokollierter Durchlauf vom 1. Dezember 2026: leerer Ordner, erfundene Brauerei, vier Agenten. Klickt auf einen Schritt, um zu sehen, was dabei entstand.</p>
+      </div>
+    </div>
+    <div class="run">
+      <div>
+        <div class="gantt" id="gantt" aria-label="Zeitleiste des Durchlaufs"></div>
+        <div class="legend">
+          <span><i style="background:var(--ink)"></i>Arbeit: ein Agent entwirft, schreibt oder prüft</span>
+          <span><i style="background:repeating-linear-gradient(135deg,var(--yellow) 0 4px,#E0B300 4px 6px)"></i>Warten: ein Befehl läuft</span>
+          <span><i style="background:none;border-left:1.5px dashed var(--red);width:6px;border-radius:0"></i>erster Deploy · Endstand</span>
+        </div>
+        <div class="runbar">
+          <button class="btn" type="button" id="play">▶ Lauf abspielen</button>
+          <span class="note" style="margin:0">Endstand nach unabhängiger Prüfung und zwei Nachbesserungen: <b>60:07 min</b>. Rund 25 Minuten davon sind Warten auf Werkzeuge.</span>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="shot" id="pshot"><img id="pimg" alt=""></div>
+        <div class="txt">
+          <div class="meta" id="pmeta"></div>
+          <h3 id="ptitle"></h3>
+          <p id="ptext"></p>
+        </div>
+      </div>
+    </div>
+    <p class="note">Zeiten aus den Zeitstempeln der Skripte, vieles lief nebeneinander. Alle Namen erfunden, alle Daten synthetisch. Ergebnis: Fabric App „ZLATY LEV Sales“, drei Seiten, 15 ChartKitchen-Kacheln und eine P&amp;L-Kachel auf einem Direct-Lake-Modell. Vorgestellt auf der Data Bash 2026.</p>
+  </div>
+</section>
+
+<!-- ============ WERKZEUGKETTE ============ -->
+<section id="kette">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">03 / Die Werkzeugkette</p>
+        <h2>Aus der Skizze wird eine <span class="mark">geprüfte</span> App</h2>
+        <p class="lead">Eigene Werkzeuge der Daten-WG und erprobte von Microsoft und Tabular Editor. Der Agent plant, die CLI führt aus, der Check prüft, der Mensch gibt frei. Werkzeug anklicken für Details.</p>
+      </div>
+    </div>
+    <div class="chain" id="chain"></div>
+    <div class="tooldetail" id="tooldetail" aria-live="polite"></div>
+    <p class="note">● eigene Entwicklung der Daten-WG. Ausführliche Fassung: <a href="../../fabric-app-werkzeugkette.html">Fabric-App-Werkzeugkette</a>.</p>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="soft">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">04 / Was dabei herauskommt</p>
+        <h2>Arbeitspferde statt Feuerwerk</h2>
+        <p class="lead">Fabric Apps aus der eigenen Werkstatt, alle auf synthetischen Daten: Controlling, Finance, ein CRM. Klick vergrößert.</p>
+      </div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ MEHRWERT ============ -->
+<section id="mehrwert">
+  <div class="wrap">
+    <div class="grid2" style="gap:56px">
+      <div>
+        <p class="eyebrow">05 / Der Mehrwert</p>
+        <h2>Schneller zum Wert, <span class="mark">ohne</span> zweite Wahrheit</h2>
+        <p class="lead" style="margin-top:18px">Fabric Apps sind eine Ergänzung zu Power BI, kein Ersatz. Spannend werden sie dort, wo Interaktion den Unterschied macht. Unser Beitrag ist, dass ihr dort nicht bei null anfangt.</p>
+        <div class="grid2" style="margin-top:30px;gap:14px">
+          <div class="card"><div class="num">Fachbereich</div><h3>Skizze am Tag 1</h3><p>Und eine laufende App mit den eigenen Zahlen in der ersten Woche.</p></div>
+          <div class="card"><div class="num">BI-Team</div><h3>Modell bleibt Quelle</h3><p>Die App ist eine weitere Oberfläche auf dem Modell, keine Parallelwelt.</p></div>
+          <div class="card"><div class="num">IT und Governance</div><h3>Geprüft und im Git</h3><p>Jede App mit fabscan-Bericht, Befunden, Verantwortlichen und Ausnahmen.</p></div>
+          <div class="card"><div class="num">Management</div><h3>Nutzen nach 2 Wochen</h3><p>Ein PoC mit Abnahmekriterien, nicht ein Projekt über zwei Quartale.</p></div>
+        </div>
+      </div>
+      <div class="vals">
+        <div class="val"><div><h3>Tempo, das sich messen lässt</h3><p>49 Minuten von Rohdaten bis Deploy, 17 Minuten für eine Änderung nach Feedback. Protokolliert, nicht geschätzt.</p></div></div>
+        <div class="val"><div><h3>Eine Zahl, eine Wahrheit</h3><p>Die App fragt Measures im Semantikmodell ab. DAX-Stichproben gegen Kontrollwerte zeigen, dass App und Modell dasselbe sagen.</p></div></div>
+        <div class="val"><div><h3>Standard als Leitplanke</h3><p>Szenarien, Abweichungen und Skalierung folgen einer IBCS-inspirierten Notation. Die dritte App liest sich wie die erste.</p></div></div>
+        <div class="val"><div><h3>Governance eingebaut</h3><p>fabscan prüft Rechenlogik, Datenweg, Zeilensicherheit, fremde Server und Geheimnisse. Freigaben bleiben beim Menschen.</p></div></div>
+        <div class="val"><div><h3>Selbst weiterführen</h3><p>Skills, Vorlagen und Werkzeuge bleiben bei euch, die Visuals sind Open Source. Kein Lock-in auf uns.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ODER BERICHT (lang) ============ -->
+<section class="soft" data-long>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">06 / Entscheidungshilfe</p>
+        <h2>App, Bericht oder beides?</h2>
+        <p class="lead">Nicht jeder Bericht wird eine App. Hakt an, was ihr braucht, und seht, wohin es kippt. Aus einer Spec lassen sich mit der dwg cli auch beide Ziele erzeugen.</p>
+      </div>
+    </div>
+    <div class="decide">
+      <div id="needs"></div>
+      <div class="scale">
+        <p class="eyebrow">Tendenz</p>
+        <div class="track" aria-hidden="true"><div class="knob" id="knob" style="left:50%"></div></div>
+        <div class="track-l"><span>Fabric App</span><span>beides</span><span>Power-BI-Bericht</span></div>
+        <div class="verdict" id="dverdict" style="margin-top:20px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUFEN ============ -->
+<section id="stufen">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">07 / Das Angebot</p>
+        <h2>Zero, Value, <span class="mark">Hero</span></h2>
+        <p class="lead">Einsteiger brauchen erst ein Enablement, auch zu Setup und Werkzeugen. Teams mit PBIP, Git und Kommandozeile schaffen es mit dem richtigen Setup kompakt in zwei bis drei Tagen. Zugänge sind immer ein Thema, deshalb gehört die Vorbereitung fest dazu. Alles inhouse, mit euren Daten.</p>
+      </div>
+    </div>
+
+    <div class="quiz" id="quiz">
+      <p class="eyebrow" style="margin-bottom:12px">Euer Weg in drei Fragen</p>
+      <div class="q"><p>Arbeitet ihr schon mit PBIP/TMDL, Git und der Kommandozeile?</p><div class="opts" data-q="skill"><button type="button" data-v="yes" aria-pressed="false">Ja, im Alltag</button><button type="button" data-v="some" aria-pressed="false">Teilweise</button><button type="button" data-v="no" aria-pressed="false">Nein</button></div></div>
+      <div class="q"><p>Gibt es einen konkreten Use Case mit Semantikmodell?</p><div class="opts" data-q="case"><button type="button" data-v="yes" aria-pressed="false">Ja</button><button type="button" data-v="no" aria-pressed="false">Noch nicht</button></div></div>
+      <div class="q"><p>Ist Fabric Apps im Tenant freigeschaltet?</p><div class="opts" data-q="tenant"><button type="button" data-v="yes" aria-pressed="false">Ja</button><button type="button" data-v="no" aria-pressed="false">Nein</button><button type="button" data-v="unk" aria-pressed="false">Weiß nicht</button></div></div>
+      <div class="verdict" id="qverdict"></div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier pre" data-tier="pre">
+        <p class="eyebrow" style="margin:0">Stufe 0 · immer dabei</p>
+        <div class="tname">Mise en place</div>
+        <div class="who">Vorbereitung, bevor der erste Tag beginnt</div>
+        <div class="fmt">Checkliste · Setup-Call ca. 2 h</div>
+        <ul>
+          <li>Tenant-Einstellungen und Region</li>
+          <li>Kapazität oder Pro-Weg</li>
+          <li>Workspaces, Rechte, Build auf dem Modell</li>
+          <li>Node, Rayfin CLI, Claude Code, Git</li>
+        </ul>
+        <div class="out"><b>Ergebnis</b>Tag 1 startet mit Bauen, nicht mit Installieren.</div>
+      </div>
+      <div class="tier" data-tier="zero">
+        <p class="eyebrow" style="margin:0">Stufe 1 · Enablement</p>
+        <div class="tname">Zero</div>
+        <div class="who">Für Einsteiger in Fabric Apps, Git und Agenten</div>
+        <div class="fmt">2 Tage · inhouse · bis 10 Personen</div>
+        <ul>
+          <li>Was Fabric Apps sind und was nicht</li>
+          <li>Setup und Werkzeuge, Dev und Prod</li>
+          <li>Modell als Quelle, DAX statt Browser-Logik</li>
+          <li>Das Playbook: Skizze, Spec, Visuals</li>
+          <li>Sicherheit, Prüfen, Freigeben</li>
+        </ul>
+        <div class="out"><b>Ergebnis</b>Die erste eigene App auf dem eigenen Modell.</div>
+      </div>
+      <div class="tier" data-tier="value">
+        <p class="eyebrow" style="margin:0">Stufe 2 · Proof of Concept</p>
+        <div class="tname">Value</div>
+        <div class="who">Im Anschluss an Zero oder direkt, auch kombinierbar</div>
+        <div class="fmt">5–10 Tage · Festpreis nach Vorgespräch</div>
+        <ul>
+          <li>Klären, skizzieren, Modell prüfen</li>
+          <li>Bauen mit Reviews im Fachbereich</li>
+          <li>DAX-Stichproben, Browser-Tests, fabscan</li>
+          <li>Deploy in zweiten Workspace, Übergabe</li>
+        </ul>
+        <div class="out"><b>Ergebnis</b>Eine abgenommene Fach-App und die Entscheidung: weiter, Pilot oder Stopp.</div>
+      </div>
+      <div class="tier" data-tier="hero">
+        <p class="eyebrow" style="margin:0">Kompakt · für Fortgeschrittene</p>
+        <div class="tname">Hero</div>
+        <div class="who">Für Teams, die PBIP, Git und CLI schon nutzen</div>
+        <div class="fmt">2–3 Tage · Enablement + PoC in einem</div>
+        <ul>
+          <li>Erprobtes Setup statt Grundlagen</li>
+          <li>Euer Use Case von Tag 1</li>
+          <li>Skills und Regeln für euer Haus</li>
+          <li>Abnahme mit fabscan und Kontrollwerten</li>
+        </ul>
+        <div class="out"><b>Ergebnis</b>Eine geprüfte App und ein Team, das die nächste allein baut.</div>
+      </div>
+    </div>
+    <p class="note">Preise nennen wir im Vorgespräch, abhängig von Gruppengröße und Use Case. Die Stufen bauen aufeinander auf und lassen sich kombinieren.</p>
+
+    <!-- Phasen (lang) -->
+    <div data-long style="margin-top:56px">
+      <p class="eyebrow">PoC-Ablauf · Value</p>
+      <div class="phases">
+        <div class="phase"><span class="d">½ Tag</span><h3>1 · Klären</h3><p>Use Case, Leser, Entscheidungen, Kennzahlen. App, Bericht oder beides.</p><div class="r">→ Steckbrief, Kontrollwerte</div></div>
+        <div class="phase"><span class="d">½–1 Tag</span><h3>2 · Skizzieren</h3><p>MockupKitchen mit dem Fachbereich, Kachel für Kachel.</p><div class="r">→ mockup-spec.json</div></div>
+        <div class="phase"><span class="d">½–1 Tag</span><h3>3 · Modell</h3><p>Fehlende Measures mit te, Formate und RLS prüfen.</p><div class="r">→ TMDL im Git</div></div>
+        <div class="phase"><span class="d">2–4 Tage</span><h3>4 · Bauen</h3><p>dwg cli und Rayfin, iterativ, Reviews mit dem Fachbereich.</p><div class="r">→ App im Dev-Workspace</div></div>
+        <div class="phase"><span class="d">1 Tag</span><h3>5 · Prüfen</h3><p>DAX-Stichproben, Playwright, fabscan, Leser-Konto, CU messen.</p><div class="r">→ Prüfprotokoll</div></div>
+        <div class="phase"><span class="d">½ Tag</span><h3>6 · Übergeben</h3><p>Repo, Betriebsnotiz, Deploy in zweiten Workspace.</p><div class="r">→ weiter · Pilot · Stopp</div></div>
+      </div>
+
+      <div class="grid2" style="margin-top:36px">
+        <div>
+          <p class="eyebrow">Rollen</p>
+          <div class="tablewrap"><table class="t">
+            <thead><tr><th>Rolle</th><th>Wer</th><th>Aufgabe</th></tr></thead>
+            <tbody>
+              <tr><td>Lead und Bau</td><td>Daten-WG</td><td>Plan, Agent-Steuerung, Code, Prüfung</td></tr>
+              <tr><td>Fachbereich</td><td>Kunde</td><td>Skizze, Reviews, Abnahme</td></tr>
+              <tr><td>Modell</td><td>Kunde (BI)</td><td>Measures, RLS, Freigabe von Änderungen</td></tr>
+              <tr><td>Fabric-Admin</td><td>Kunde (IT)</td><td>Tenant, Kapazität, Workspaces, Git</td></tr>
+              <tr><td>Security</td><td>Kunde</td><td>Identitäten, Datenfluss zum KI-Dienst</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <p class="eyebrow">Abnahmekriterien</p>
+          <div class="tablewrap"><table class="t">
+            <thead><tr><th>#</th><th>Kriterium</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Alle Kennzahlen gleich DAX auf dem Modell (Kontrollwerte)</td></tr>
+              <tr><td>2</td><td>Keine Rechenlogik im App-Code ohne Test und Doku</td></tr>
+              <tr><td>3</td><td>fabscan ohne kritischen Befund, Hinweise begründet</td></tr>
+              <tr><td>4</td><td>Ladezeit und CU-Verbrauch gemessen</td></tr>
+              <tr><td>5</td><td>Aus dem Repo in zweiten Workspace deploybar</td></tr>
+              <tr><td>6</td><td>Test mit Leser-Konto ohne Entwicklerrechte</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ READINESS-CHECK (lang) ============ -->
+<section class="soft" id="check" data-long>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">08 / Mise en place</p>
+        <h2>Seid ihr startklar?</h2>
+        <p class="lead">Die Checkliste für Stufe 0. Hakt ab, was schon steht. Der Stand bleibt in diesem Browser gespeichert, die offenen Punkte lassen sich als Text kopieren und an IT oder Admin schicken.</p>
+      </div>
+    </div>
+    <div class="check">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#E4E4DF" stroke-width="12"/><circle id="ringc" cx="60" cy="60" r="50" fill="none" stroke="#0D0D0D" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset .5s"/></svg>
+        <div class="pct" id="pct">0 %</div>
+        <p id="ringtxt">Noch nichts abgehakt.</p>
+        <button class="btn" type="button" id="copyopen">Offene Punkte kopieren</button>
+        <button class="btn ghost" type="button" id="resetcheck" style="margin-top:8px">Zurücksetzen</button>
+      </div>
+      <div id="checklist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RISIKEN ============ -->
+<section id="risiken">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">09 / Ehrlich gesagt</p>
+        <h2>Was man <span class="mark">wissen</span> muss</h2>
+        <p class="lead">Fabric Apps und das Rayfin SDK sind Preview. Wir benennen die Grenzen vorab, damit der PoC an den richtigen Stellen misst.</p>
+      </div>
+    </div>
+    <div class="grid4">
+      <div class="card"><div class="num">Preview</div><h3>Kein SLA</h3><p>APIs und CLI ändern sich. Deshalb PoC statt Produktivzusage, CLI-Version gepinnt.</p></div>
+      <div class="card"><div class="num">Rechte</div><h3>Build für Leser</h3><p>Der Modell-Konnektor arbeitet nur delegiert: jeder Leser braucht Read und Build auf dem Modell.</p></div>
+      <div class="card"><div class="num">Logik</div><h3>Zwei Wahrheiten</h3><p>Rechnet die App selbst, entsteht eine zweite Wahrheit. fabscan findet solche Stellen.</p></div>
+      <div class="card"><div class="num">Last</div><h3>Grenzen der API</h3><p>120 Abfragen pro Minute je Nutzer, 100.000 Zeilen je Abfrage, Kapazität misst mit.</p></div>
+    </div>
+    <div data-long style="margin-top:36px">
+      <div class="tablewrap"><table class="t">
+        <thead><tr><th>Risiko</th><th>Wirkung</th><th>Umgang</th></tr></thead>
+        <tbody>
+          <tr><td>Region</td><td>Nicht jede Region unterstützt Fabric Apps</td><td>Vor dem Vorgespräch prüfen</td></tr>
+          <tr><td>Kapazität</td><td>Kleine SKUs drosseln, Apps verbrauchen CUs</td><td>CU-Verbrauch im PoC messen (Capacity Metrics)</td></tr>
+          <tr><td>App-Identität</td><td>SQL-Konnektoren nutzen standardmäßig die Identität des App-Besitzers</td><td>Delegiert wählen oder Rechte minimal halten, fabscan meldet es</td></tr>
+          <tr><td>Git</td><td>Der Item-Sync enthält nur das gebaute Paket, nicht den Quellcode</td><td>Quellcode im eigenen Repo-Ordner, Geheimnisse nie im Repo</td></tr>
+          <tr><td>Pro-Weg</td><td>App-Datenbank bis 1 GB, keine Functions, kein Dateispeicher</td><td>Für Reporting-Apps meist ausreichend, sonst Kapazität</td></tr>
+          <tr><td>Admin-Sperre</td><td>Fabric-Admins können Apps sperren</td><td>Governance-Absprache vorab</td></tr>
+          <tr><td>Datenfluss</td><td>Metadaten und Abfrageergebnisse gehen an den Agenten</td><td>Freigegebene oder synthetische Daten, Vorgaben im Vorgespräch</td></tr>
+          <tr><td>Export</td><td>PDF, PowerPoint und Abos sind Power-BI-Funktionen</td><td>Wo das zählt: Bericht oder beides aus einer Spec</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="longhint"><button class="btn ghost" type="button" data-mode="long">Lange Fassung: Entscheidungshilfe, PoC-Ablauf, Readiness-Check, Faktencheck ↓</button></div>
+  </div>
+</section>
+
+<!-- ============ FAKTEN (lang) ============ -->
+<section class="soft" data-long>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">10 / Faktencheck · Microsoft Learn, 8. Dezember 2026</p>
+        <h2>Lizenz, Kapazität, Tenant</h2>
+      </div>
+    </div>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>Thema</th><th>Stand</th><th>Quelle</th></tr></thead>
+      <tbody>
+        <tr><td>Status</td><td>Preview: „Fabric Apps backend with the Rayfin SDK“ sowie „functions and connectors“</td><td><a href="https://learn.microsoft.com/fabric/fundamentals/whats-new">What's new in Fabric</a></td></tr>
+        <tr><td>Erstellen</td><td>Mit Power BI Pro (Microsoft-verwaltete Kapazität, Grenzen) oder mit F-, Trial- bzw. P-Kapazität. Fabric Free allein reicht nur zum Nutzen.</td><td><a href="https://learn.microsoft.com/fabric/apps/licensing">Licensing</a></td></tr>
+        <tr><td>Kosten</td><td>Kapazität: CUs für SQL-Datenbank, GraphQL, Functions und OneLake. Pro: je Nutzer.</td><td><a href="https://learn.microsoft.com/fabric/apps/pricing">Pricing</a></td></tr>
+        <tr><td>Tenant</td><td>Einstellung „Fabric Apps“ und „Semantic Model Execute Queries REST API“</td><td><a href="https://learn.microsoft.com/fabric/apps/overview">Overview</a>, <a href="https://learn.microsoft.com/fabric/apps/data-apps-template">Data app template</a></td></tr>
+        <tr><td>Modell-Konnektor</td><td>Nur delegiert, Leser brauchen Read und Build</td><td><a href="https://learn.microsoft.com/fabric/apps/connectors">Connectors</a></td></tr>
+        <tr><td>Git und Pipelines</td><td>App-Item unterstützt, Definition mit gebautem Frontend, Geheimnisse nur als Namen</td><td><a href="https://learn.microsoft.com/fabric/apps/source-control">Source control</a></td></tr>
+        <tr><td>API-Grenzen</td><td>Execute Queries: 100.000 Zeilen bzw. 1 Mio. Werte je Abfrage, 120 Abfragen pro Minute je Nutzer</td><td><a href="https://learn.microsoft.com/power-bi/developer/execute-dax-queries-arrow/overview">Execute DAX Queries</a></td></tr>
+        <tr><td>Alternativen</td><td>Power BI Desktop for Apps (Preview) und die Data-App-Vorlage mit GitHub Copilot</td><td><a href="https://learn.microsoft.com/power-bi/create-reports/desktop-for-apps/overview">Desktop for Apps</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Was uns von Desktop for Apps und der Copilot-Vorlage unterscheidet: eine gemeinsame Notation für App und Bericht, eine Spec für beide Ziele, Governance-Prüfung mit fabscan und ein Ablauf, der im Git und mit Freigaben läuft. Die Microsoft-Werkzeuge nutzen wir, wo sie passen.</p>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <p class="eyebrow">11 / Nächster Schritt</p>
+    <h2>Vom leeren Ordner zur ersten App, mit <span class="mark" style="color:var(--ink)">euren</span> Daten</h2>
+    <p class="lead" style="margin-top:18px">Ein Vorgespräch von 30 Minuten: Use Case, Tenant-Stand und welcher Weg passt. Danach bekommt ihr die Checkliste für Mise en place und ein Festpreisangebot.</p>
+    <div class="person">
+      <img src="../../talks/databash-2026/assets/michael-tenner.webp" alt="Michael Tenner" width="84" height="84">
+      <div><b>Michael Tenner</b><small>Full Stack Power BI Engineer · Daten-WG by platformimpulse · Köln</small><small>baut ChartKitchen, P&amp;L Statement, MockupKitchen, dwg cli und fabscan</small></div>
+    </div>
+    <div class="dl">
+      <a class="btn yellow" href="https://www.daten-wg.com/kontakt">Vorgespräch anfragen</a>
+      <a class="btn" href="dl/Zero-to-Value-kurz.pptx">Deck kurz (.pptx)</a>
+      <a class="btn" href="dl/Zero-to-Value-lang.pptx">Deck lang (.pptx)</a>
+      <a class="btn ghost" href="POC-LEITFADEN.md">PoC-Leitfaden (.md)</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Daten-WG by platformimpulse · Stand 8. Dezember 2026 · Fabric Apps ist Preview</span>
+    <span>Alle gezeigten Daten synthetisch. ChartKitchen und P&amp;L Statement sind von IBCS® inspiriert, nicht zertifiziert, ohne Verbindung zur IBCS Association. · <a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bild vergrößert"><div><img id="lbimg" alt=""><p id="lbcap"></p></div></div>
+
+<script>
+(function () {
+  'use strict';
+  var T = '../../talks/databash-2026/assets/', B = '../../blog/assets/fabric-apps/', C = '../../talks/crm-fabric-apps/assets/';
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- Kurz / Lang ---------- */
+  function setMode(m) {
+    document.body.classList.toggle('short', m !== 'long');
+    document.querySelectorAll('.mode button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
+    store('z2v-mode', m);
+    var k = 0;
+    document.querySelectorAll('main section .eyebrow').forEach(function (e) {
+      if (!/^\d\d \/ /.test(e.textContent) || e.closest('[data-long]') && m !== 'long') return;
+      k++; e.textContent = e.textContent.replace(/^\d\d/, (k < 10 ? '0' : '') + k);
+    });
+    try { var u = new URL(location.href); u.searchParams.set('v', m === 'long' ? 'lang' : 'kurz'); history.replaceState(null, '', u); } catch (e) {}
+  }
+  var qp = /[?&]v=(lang|kurz)/.exec(location.search);
+  setMode(qp ? (qp[1] === 'lang' ? 'long' : 'short') : (store('z2v-mode') || 'short'));
+  document.querySelectorAll('[data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.dataset.mode); if (b.closest('.longhint')) document.getElementById('stufen').scrollIntoView(); });
+  });
+
+  /* ---------- Hero-Balken (wie im Profil) ---------- */
+  var bars = document.getElementById('bars'), n = window.innerWidth < 700 ? 40 : 90, h = '';
+  for (var i = 0; i < n; i++) {
+    var x = i / n, v = 18 + 70 * Math.pow(x, 1.6) + 14 * Math.sin(i * 1.7) * Math.cos(i * .31);
+    h += '<i class="' + (i === n - 1 ? 'd' : '') + '" style="height:' + Math.max(6, Math.min(100, v)).toFixed(0) + '%;animation-delay:' + (i * 9) + 'ms"></i>';
+  }
+  bars.innerHTML = h;
+
+  /* ---------- Lauf ---------- */
+  var RUN = [
+    ['Einlesen', 'Notizen · Skills', 'lokal', 0.0, 1.3, 'w', null, 'Die Hauptsitzung liest Projektnotizen und Skills ein: was gebaut wird, mit welchen Regeln.'],
+    ['App-Gerüst', 'create-rayfin · npm', 'lokal', 1.3, 5.5, 'q', null, 'Das Rayfin-Gerüst und die Pakete laufen im Hintergrund, während die Agenten weiterarbeiten.'],
+    ['Lakehouse', 'fab mkdir', 'Fabric', 3.4, 0.3, 'q', T + 'zl-lakehouse-tables.webp', 'Ein Befehl legt das Lakehouse im Workspace an.'],
+    ['Datenvertrag', 'SCHEMA.md', 'lokal', 3.7, 3.5, 'w', null, 'Tabellen, Spalten und Kontrollwerte werden festgelegt, bevor Daten entstehen.'],
+    ['Demodaten', 'Python · Agent', 'lokal', 7.2, 13.9, 'w', null, 'Ein Agent erzeugt synthetische Daten mit eingebauter Geschichte: +4,5 % zum Vorjahr, −2,7 % zum Plan.'],
+    ['Semantikmodell', 'TMDL · te · Agent', 'lokal', 7.2, 7.8, 'w', null, 'Ein zweiter Agent schreibt das Direct-Lake-Modell als TMDL: 131 Measures, geprüft mit te.'],
+    ['Mockup', 'MockupKitchen 0.14', 'Browser', 7.2, 17.4, 'w', T + 'zl-mk-overview.webp', 'Drei Seiten skizziert: Overview, Details, Drill. Export als mockup-spec.json.'],
+    ['Tabellen laden', 'fab cp · table load', 'Fabric', 22.2, 10.6, 'q', T + 'zl-lakehouse-tables.webp', 'Zehn Delta-Tabellen ins Lakehouse, 151.851 Umsatzzeilen.'],
+    ['Spec', 'dwg import · check', 'lokal', 24.7, 5.8, 'w', T + 'zl-spec.webp', 'Aus der Skizze wird die App-Spec: Rahmen, Slicer, gespeicherte Filter. dwg check gegen das Modell: 0 Fehler.'],
+    ['Modell nach Fabric', 'fab import · Konnektor', 'Fabric', 30.6, 5.0, 'w', null, 'Das Modell geht nach Fabric, der Konnektor der App wird angelegt.'],
+    ['Seiten und Build', 'dwg app page · build', 'lokal', 34.5, 1.2, 'q', T + 'zl-dwg-output.webp', 'Die dwg cli erzeugt Seiten und Kacheln in unter vier Sekunden: 3 Seiten, 16 Kacheln, 3 Slicer.'],
+    ['Vorschau, 3 Runden', 'Abfragen an Fabric', 'lokal', 36.4, 10.2, 'w', T + 'zl-details.webp', 'Lokale Vorschau, die Abfragen beantwortet schon das Modell in Fabric. Drei Runden Feinschliff.'],
+    ['Unabhängige Prüfung', 'zweiter Agent', 'lokal', 46.4, 3.6, 'w', T + 'zl-dax-checks.webp', 'Ein zweiter Agent prüft gegen: DAX-Stichproben auf dem Modell, alle gleich den Kontrollwerten.'],
+    ['Deploy 1', 'rayfin up · Konnektor', 'Fabric', 46.8, 2.5, 'q', T + 'zl-deploy-times.webp', 'Erster Deploy bei 49:15. Das Item entsteht, Anmeldung über Fabric SSO.'],
+    ['Befunde umsetzen', 'Mockup · Feinschliff', 'lokal', 50.2, 9.0, 'w', T + 'zl-bridge-after.webp', 'Die Befunde der Prüfung fließen zurück, etwa die Brücke Plan → Ist je Kanal.'],
+    ['Deploy 2 und 3', 'rayfin up', 'Fabric', 55.6, 0.9, 'q', T + 'zl-overview.webp', 'Jeder weitere Deploy unter einer Minute. Endstand bei 60:07.', 59.2],
+    ['fabscan', 'fabscan 0.8.1', 'lokal', 61.2, 0.3, 'q', T + 'zl-fabscan.webp', 'Governance-Prüfung: 0 kritisch, 0 zu prüfen, Herkunft bis zum Lakehouse verfolgt.']
+  ];
+  var MAX = 63, g = document.getElementById('gantt');
+  var ax = '<div class="axis"><div></div><div class="ticks">';
+  [0, 10, 20, 30, 40, 50, 60].forEach(function (t, k) { ax += '<span class="' + (k % 2 ? 'odd' : '') + '" style="left:' + (t / MAX * 100) + '%">' + t + (t === 60 ? ' min' : '') + '</span>'; });
+  g.innerHTML = ax + '</div></div>';
+  var lw = document.createElement('div'); lw.className = 'lanewrap'; g.appendChild(lw);
+  RUN.forEach(function (r, idx) {
+    var row = document.createElement('div');
+    row.className = 'grow'; row.tabIndex = 0; row.setAttribute('role', 'button');
+    row.setAttribute('aria-label', r[0] + ', ' + r[4].toFixed(1).replace('.', ',') + ' Minuten');
+    var bh = '<span class="b ' + r[5] + '" style="left:' + (r[3] / MAX * 100) + '%;width:' + (r[4] / MAX * 100) + '%"></span>';
+    if (r[8]) bh += '<span class="b ' + r[5] + '" style="left:' + (r[8] / MAX * 100) + '%;width:' + (r[4] / MAX * 100) + '%"></span>';
+    row.innerHTML = '<div class="lbl">' + r[0] + '</div><div class="lane">' + bh + '</div>';
+    row.addEventListener('click', function () { show(idx); stop(); });
+    row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(idx); stop(); } });
+    lw.appendChild(row);
+  });
+  // Meilensteine
+  var msw = document.createElement('div'); msw.className = 'msw'; msw.style.cssText = 'position:absolute;left:150px;right:0;top:0;bottom:0;pointer-events:none';
+  [49.25, 60.1].forEach(function (t) { var m = document.createElement('div'); m.className = 'ms'; m.style.left = (t / MAX * 100) + '%'; msw.appendChild(m); });
+  lw.appendChild(msw);
+
+  var cur = -1, pimg = document.getElementById('pimg'), pshot = document.getElementById('pshot');
+  function fmt(m) { var s = Math.round(m * 60); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function show(i) {
+    cur = i; var r = RUN[i];
+    lw.querySelectorAll('.grow').forEach(function (el, j) { el.classList.toggle('on', j === i); });
+    document.getElementById('pmeta').textContent = (r[5] === 'w' ? 'Arbeit' : 'Warten') + ' · ' + r[1] + ' · ' + r[2] + ' · ab ' + fmt(r[3]) + ' · ' + fmt(r[4]) + ' min';
+    document.getElementById('ptitle').textContent = (i + 1) + ' · ' + r[0];
+    document.getElementById('ptext').textContent = r[7];
+    var ph = pshot.querySelector('.ph'); if (ph) ph.remove();
+    if (r[6]) { pimg.style.display = ''; pimg.src = r[6]; pimg.alt = r[0]; pshot.dataset.src = r[6]; pshot.dataset.cap = r[0] + ' · ' + r[7]; }
+    else { pimg.style.display = 'none'; pshot.dataset.src = ''; var d = document.createElement('div'); d.className = 'ph'; d.textContent = r[5] === 'q' ? '⏳ Befehl läuft im Hintergrund' : '⌨ Agent arbeitet · ' + r[1]; pshot.appendChild(d); }
+  }
+  show(6);
+  var timer = null, playBtn = document.getElementById('play');
+  function stop() { if (timer) { clearInterval(timer); timer = null; playBtn.textContent = '▶ Lauf abspielen'; } }
+  playBtn.addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    var i = 0; show(i); playBtn.textContent = '❚❚ Anhalten';
+    timer = setInterval(function () { i++; if (i >= RUN.length) { stop(); return; } show(i); }, 2200);
+  });
+  pshot.addEventListener('click', function () { if (pshot.dataset.src) openLb(pshot.dataset.src, pshot.dataset.cap); });
+
+  /* ---------- Werkzeugkette ---------- */
+  var CHAIN = [
+    ['1 · Vorbereiten', [
+      ['MockupKitchen', 'eigen · Browser', 1, 'Seiten im Browser skizzieren: über 60 Visualtypen, App-Vorlagen, Handy-Format.', 'Am Anfang, im Gespräch mit dem Fachbereich.', 'Umbauen im Mockup kostet Minuten, im Code Stunden. Export als Spec.'],
+      ['Datenquelle', 'vorhanden oder Demo', 0, 'Lakehouse, Warehouse oder Semantikmodell des Kunden; für Demos synthetische Daten mit Kontrollwerten.', 'Im Projekt die Quelle des Kunden.', 'Gleicher Weg für echte Daten und Demos.']]],
+    ['2 · Bausteine', [
+      ['App-Spec', 'eigen · JSON', 1, 'Seiten, Kacheln, Rollen, Filter, Formate und Template je Kachel in einer Datei.', 'Im Git, geprüft mit dwg check gegen das Modell.', 'Eine Datei, die Mensch und Agent lesen können.'],
+      ['ChartKitchen', 'eigen · Open Source', 1, 'Custom Visual mit 14 Chart-Modi und 24 Vorlagen, Szenario-Notation und Skalierung.', 'In Power BI und unverändert in der Fabric App.', 'Ein Visual für beide Welten, gleiche Darstellung.'],
+      ['P&L Statement', 'eigen · Open Source', 1, 'GuV und Finanztabellen mit Konten-Hierarchie, Formelzeilen, Δ-Spalten.', 'Auf GuV- und Tabellenseiten in App und Bericht.', 'Template wählen statt formatieren.'],
+      ['fab · te', 'Microsoft · Tabular Editor', 0, 'Fabric CLI für Workspaces, Lakehouse, Import. Tabular Editor CLI für das Modell als TMDL.', 'Beim Aufbau jeder Umgebung.', 'Alles per Befehl statt Klicks, nachvollziehbar.']]],
+    ['3 · Erzeugen', [
+      ['dwg cli', 'eigen · frühe Vorschau', 1, 'Baut aus Spec und Modell die Seiten der Fabric App, den Bericht als PBIP oder beides.', 'Im Showcase mit 47 Templates und in der Live-Demo.', 'Fabric Apps haben keine Berichtsoberfläche. Die CLI spart die Handarbeit in React.'],
+      ['Paritätstest', 'eigen · in der dwg cli', 1, 'Rendert jede Kachel wie Power BI und wie die App und schlägt fehl, wenn beide abweichen.', 'Wenn App und Bericht aus einer Spec entstehen.', 'Abweichungen fallen beim Bauen auf, nicht beim Kunden.']]],
+    ['4 · Ausliefern', [
+      ['Rayfin CLI', 'Microsoft · Preview', 0, 'Legt das App-Item an und deployt mit rayfin up, bindet Konnektoren, bringt Hosting und Entra-Anmeldung.', 'Bei jeder Fabric App.', 'Der skriptbare Weg zur Fabric App.'],
+      ['Git · Pipelines', 'GitHub · Fabric', 0, 'Quellcode, Spec und Modell im Repo; das App-Item zusätzlich über Fabric-Git und Deployment Pipelines.', 'Dev- und Prod-Workspace.', 'Jede Änderung sichtbar, prüfbar, rückholbar.']]],
+    ['5 · Prüfen', [
+      ['fabscan', 'eigen · 0.8.1', 1, 'Governance-Prüfung, nur lesend: Rechenlogik, Datenweg, Zeilensicherheit, Abfluss, Geheimnisse. Ampel je Thema, Maßnahmen, Trend.', 'Über jede App und auf Wunsch den Tenant.', 'KI baut Apps schnell. Jemand muss prüfen, was sie laden und rechnen.'],
+      ['Playwright', 'Microsoft', 0, 'Browser-Tests und Screenshots für Visuals, Apps und Doku.', 'Vor jedem Deploy.', 'Kompiliert heißt nicht richtig gezeichnet.'],
+      ['DAX-Stichproben', 'Kontrollwerte', 1, 'Abfragen direkt auf dem Modell, verglichen mit dem, was die App zeigt.', 'In der Prüfphase des PoC.', 'Beweis statt Behauptung: App und Modell sagen dasselbe.']]]
+  ];
+  var chain = document.getElementById('chain'), det = document.getElementById('tooldetail'), open = null;
+  CHAIN.forEach(function (st) {
+    var d = document.createElement('div'); d.className = 'stage';
+    d.innerHTML = '<p class="eyebrow">' + st[0] + '</p>';
+    st[1].forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tool' + (t[2] ? ' own' : '');
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'tooldetail');
+      b.innerHTML = '<b>' + t[0].replace('&', '&amp;') + '</b><small>' + t[1] + '</small>';
+      b.addEventListener('click', function () {
+        if (open === b) { b.setAttribute('aria-expanded', 'false'); det.classList.remove('on'); open = null; return; }
+        if (open) open.setAttribute('aria-expanded', 'false');
+        open = b; b.setAttribute('aria-expanded', 'true');
+        det.innerHTML = '<p class="eyebrow" style="margin:0">' + st[0] + ' · ' + t[1] + '</p><h3 style="margin-top:6px">' + t[0].replace('&', '&amp;') + '</h3><dl><dt>Macht</dt><dd>' + t[3] + '</dd><dt>Wo</dt><dd>' + t[4] + '</dd><dt>Vorteil</dt><dd>' + t[5] + '</dd></dl>';
+        det.classList.add('on');
+      });
+      d.appendChild(b);
+    });
+    chain.appendChild(d);
+  });
+
+  /* ---------- Galerie ---------- */
+  var GAL = [
+    [B + 'cockpit-uebersicht.jpg', 'Finance KPI Cockpit', 'AC gegen PY, Plan und Forecast auf jeder Karte', 'wide'],
+    [B + 'vertrieb-zoom-small-multiples.jpg', 'Vertriebscontrolling', 'Zoom aus einer Grafik in Small Multiples', ''],
+    [B + 'vertrieb-darkmode.jpg', 'Dunkelmodus', 'Ein Klick, dieselbe Notation', ''],
+    [T + 'en-app-pnl.webp', 'P&L in der App', 'GuV mit Δ-Spalten und Pins', ''],
+    [C + 'crm-pipeline.webp', 'CRM mit Fabric Apps', 'Pipeline, Schreiben in Fabric SQL, MCP für Claude', ''],
+    [T + 'zl-overview.webp', 'ZLATY LEV Sales', 'das Ergebnis der 49 Minuten', 'half'],
+    [T + 'app-alle-47.webp', 'Showcase', '47 Templates in einer App', 'half']
+  ];
+  var gal = document.getElementById('gallery');
+  GAL.forEach(function (x) {
+    var f = document.createElement('figure'); if (x[3]) f.className = x[3];
+    f.innerHTML = '<button type="button" aria-label="' + x[1] + ' vergrößern"><img loading="lazy" src="' + x[0] + '" alt="' + x[1] + ': ' + x[2] + '"></button><figcaption><b>' + x[1].replace('&', '&amp;') + '</b> · ' + x[2] + '</figcaption>';
+    f.querySelector('button').addEventListener('click', function () { openLb(x[0], x[1] + ' · ' + x[2]); });
+    gal.appendChild(f);
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lb = document.getElementById('lb'), lastFocus = null;
+  function openLb(src, cap) { lastFocus = document.activeElement; document.getElementById('lbimg').src = src; document.getElementById('lbimg').alt = cap; document.getElementById('lbcap').textContent = cap; lb.classList.add('on'); lb.tabIndex = -1; lb.focus(); }
+  function closeLb() { lb.classList.remove('on'); if (lastFocus) lastFocus.focus(); }
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
+
+  /* ---------- Wegweiser ---------- */
+  var ans = {};
+  document.querySelectorAll('#quiz .opts').forEach(function (grp) {
+    grp.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        grp.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        ans[grp.dataset.q] = b.dataset.v; route();
+      });
+    });
+  });
+  function route() {
+    var rec = [], txt = '';
+    if (ans.case === 'no') { rec = ['zero']; txt = '<b>Zero.</b> Erst das Enablement, dabei findet ihr gemeinsam einen Use Case, der sich für eine App lohnt. Value schließt sich an, sobald er steht.'; }
+    else if (ans.skill === 'yes') { rec = ['hero']; txt = '<b>Hero.</b> Ihr habt die Grundlagen, mit dem richtigen Setup reichen zwei bis drei Tage für Enablement und PoC zusammen.'; }
+    else if (ans.skill === 'some') { rec = ['zero', 'value']; txt = '<b>Zero + Value, kombiniert.</b> Das Enablement läuft gleich am Use Case des PoC, so geht kein Tag an Beispieldaten verloren.'; }
+    else if (ans.skill === 'no') { rec = ['zero', 'value']; txt = '<b>Zero, dann Value.</b> Zwei Tage Enablement inklusive Setup und Werkzeugen, danach der PoC auf eurem Modell.'; }
+    if (ans.tenant && ans.tenant !== 'yes' && txt) txt += ' <b>Wichtig:</b> Fabric Apps ist noch nicht (sicher) freigeschaltet. Mise en place klärt Tenant-Einstellung, Region und Rechte vorab.';
+    else if (txt) txt += ' Mise en place ist immer dabei.';
+    document.getElementById('qverdict').innerHTML = txt;
+    document.querySelectorAll('.tier').forEach(function (t) { t.classList.toggle('rec', rec.indexOf(t.dataset.tier) >= 0 || (ans.tenant && ans.tenant !== 'yes' && t.dataset.tier === 'pre' && rec.length)); });
+  }
+
+  /* ---------- App oder Bericht ---------- */
+  var NEEDS = [
+    ['Leser sollen frei erkunden: Zoom, Details auf Abruf, eigene Navigation', -2, 'App'],
+    ['Abläufe in der Oberfläche: Kommentare, Freigaben, Rückschreiben', -3, 'App'],
+    ['Eigener Rahmen, Handy-Layout, Dunkelmodus, Ansicht per URL teilen', -1, 'App'],
+    ['Daten auch schreiben, nicht nur lesen (App-Datenbank, SQL)', -2, 'App'],
+    ['PDF- oder PowerPoint-Export und Abos sind Pflicht', 3, 'Bericht'],
+    ['Fachbereich ändert den Bericht selbst ohne Code', 2, 'Bericht'],
+    ['Viele Leser sollen ohne Build-Recht aufs Modell auskommen', 2, 'Bericht'],
+    ['Produktiv mit SLA, Preview ist keine Option', 3, 'Bericht'],
+    ['Dieselben Zahlen in App und Bericht, gleiche Visuals', 0, 'beides']
+  ];
+  var nd = document.getElementById('needs'), knob = document.getElementById('knob');
+  NEEDS.forEach(function (x, i) {
+    var l = document.createElement('label'); l.className = 'need';
+    l.innerHTML = '<input type="checkbox" data-i="' + i + '"><span>' + x[0] + '</span><span class="side">' + x[2] + '</span>';
+    l.querySelector('input').addEventListener('change', decide);
+    nd.appendChild(l);
+  });
+  function decide() {
+    var s = 0, app = 0, rep = 0, both = false;
+    nd.querySelectorAll('input').forEach(function (c) { if (!c.checked) return; var w = NEEDS[+c.dataset.i][1]; s += w; if (w < 0) app++; if (w > 0) rep++; if (w === 0) both = true; });
+    var pos = Math.max(6, Math.min(94, 50 + s * 6)); knob.style.left = pos + '%';
+    var t;
+    if (!app && !rep && !both) t = 'Noch nichts angehakt.';
+    else if (both || (app && rep)) t = '<b>Beides aus einer Spec.</b> Die App für die Interaktion, der Bericht für Export, Abos und breite Leserschaft. Die dwg cli erzeugt beide mit denselben Visuals, der Paritätstest hält sie gleich.';
+    else if (s < 0) t = '<b>Fabric App.</b> Hier macht die Interaktion den Unterschied. Ein PoC zeigt, ob Rechte, Kapazität und Preview-Status mitspielen.';
+    else t = '<b>Power-BI-Bericht.</b> Für eure Anforderungen ist der Bericht der einfachere Weg. Das Playbook mit ChartKitchen und P&amp;L hilft dort genauso.';
+    document.getElementById('dverdict').innerHTML = t;
+  }
+  decide();
+
+  /* ---------- Readiness-Check ---------- */
+  var CHECK = [
+    ['Tenant', 'Fabric-Admin', [
+      ['Tenant-Einstellung „Fabric Apps“ aktiviert', 'für die Organisation oder eine Sicherheitsgruppe'],
+      ['„Semantic Model Execute Queries REST API“ aktiviert', 'Developer settings'],
+      ['Region der Kapazität unterstützt Fabric Apps', 'Fabric region availability'],
+      ['Git-Integration für Workspaces erlaubt', 'optional, für das App-Item']]],
+    ['Kapazität und Lizenz', 'Fabric-Admin · Einkauf', [
+      ['Entwicklungs-Workspace auf F-, Trial- oder P-Kapazität', 'oder bewusst der Pro-Weg mit seinen Grenzen'],
+      ['Zweiter Workspace für Test oder Produktion', 'Nachweis: aus dem Repo reproduzierbar'],
+      ['Capacity Metrics App zugänglich', 'CU-Verbrauch messen']]],
+    ['Rechte', 'BI-Team', [
+      ['Teilnehmende sind Contributor, Member oder Admin im Workspace', ''],
+      ['Read und Build auf dem Semantikmodell', 'auch für spätere Leser'],
+      ['Workspace-ID und Item-ID des Modells liegen vor', '']]],
+    ['Arbeitsplatz', 'IT', [
+      ['Node.js LTS, Git, VS Code oder Terminal installiert', ''],
+      ['Claude Code mit Zugang (Firmen-Account oder API)', 'Datenschutzvorgaben geklärt'],
+      ['npm-Registry und GitHub durch den Proxy erreichbar', ''],
+      ['Browser-Anmeldung an Fabric vom Arbeitsplatz möglich', 'die Rayfin CLI fragt interaktiv']]],
+    ['Fachlich', 'Fachbereich', [
+      ['Use Case, Leser und auszulösende Entscheidung beschrieben', ''],
+      ['Kennzahlen mit Kontrollwerten', 'z. B. Umsatz Vorjahr gesamt'],
+      ['Ansprechpartner für Skizze und Abnahme benannt', '']]]
+  ];
+  var cl = document.getElementById('checklist'), saved = {};
+  try { saved = JSON.parse(store('z2v-check') || '{}') || {}; } catch (e) { saved = {}; }
+  var total = 0;
+  CHECK.forEach(function (gp, gi) {
+    var d = document.createElement('div'); d.className = 'cgroup';
+    d.innerHTML = '<h3>' + gp[0] + ' <small>' + gp[1] + '</small></h3>';
+    gp[2].forEach(function (it, ii) {
+      var id = gi + '-' + ii; total++;
+      var l = document.createElement('label'); l.className = 'citem';
+      l.innerHTML = '<input type="checkbox" data-id="' + id + '"' + (saved[id] ? ' checked' : '') + '><span>' + it[0] + (it[1] ? '<em>' + it[1] + '</em>' : '') + '</span>';
+      l.querySelector('input').addEventListener('change', function (e) { saved[id] = e.target.checked; store('z2v-check', JSON.stringify(saved)); ring(); });
+      d.appendChild(l);
+    });
+    cl.appendChild(d);
+  });
+  function ring() {
+    var done = cl.querySelectorAll('input:checked').length, p = Math.round(done / total * 100);
+    document.getElementById('ringc').setAttribute('stroke-dashoffset', (314.16 * (1 - done / total)).toFixed(1));
+    document.getElementById('ringc').setAttribute('stroke', p === 100 ? '#117865' : '#0D0D0D');
+    document.getElementById('pct').textContent = p + ' %';
+    document.getElementById('ringtxt').textContent = done === 0 ? 'Noch nichts abgehakt.' : p === 100 ? 'Startklar. Tag 1 kann mit Bauen beginnen.' : (total - done) + ' von ' + total + ' Punkten offen.';
+  }
+  ring();
+  document.getElementById('copyopen').addEventListener('click', function (e) {
+    var out = ['Zero to Value · offene Punkte für Mise en place', ''];
+    CHECK.forEach(function (gp, gi) {
+      var o = gp[2].filter(function (it, ii) { return !saved[gi + '-' + ii]; });
+      if (o.length) { out.push(gp[0] + ' (' + gp[1] + ')'); o.forEach(function (it) { out.push('- [ ] ' + it[0] + (it[1] ? ' (' + it[1] + ')' : '')); }); out.push(''); }
+    });
+    var txt = out.join('\n'), btn = e.target;
+    function ok() { btn.textContent = 'Kopiert ✓'; setTimeout(function () { btn.textContent = 'Offene Punkte kopieren'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { window.prompt('Text kopieren:', txt); });
+    else window.prompt('Text kopieren:', txt);
+  });
+  document.getElementById('resetcheck').addEventListener('click', function () { saved = {}; store('z2v-check', '{}'); cl.querySelectorAll('input').forEach(function (c) { c.checked = false; }); ring(); });
+})();
+</script>
+</body>
+</html>
