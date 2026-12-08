@@ -6,6 +6,7 @@
 <title>Zero to Value · Fabric Apps on Claude</title>
 <meta name="description" content="Angebot der Daten-WG by platformimpulse: Enablement und PoC für Fabric Apps mit Coding-Agent. Von den Rohdaten zur geprüften Fabric App, Code first für Self-Service.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="alternate" hreflang="en" href="index_en.html">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
 <link rel="stylesheet" href="../../assets/fonts/geist/geist.css">
 <link rel="stylesheet" href="../../assets/fonts/jetbrains-mono/jetbrains-mono.css">
@@ -57,10 +58,12 @@ section.soft { background: var(--bg-soft); }
 .top nav { display: flex; gap: 18px; margin-left: auto; font-size: 14px; }
 .top nav a { text-decoration: none; color: var(--ink-soft); }
 .top nav a:hover { color: var(--ink); }
+.lang { font-family: var(--mono); font-size: 12px; text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 11px; color: var(--ink); }
+.lang:hover { border-color: var(--ink); }
 .mode { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px; font-family: var(--mono); font-size: 12px; }
 .mode button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; color: var(--ink); }
 .mode button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-@media (max-width: 860px) { .top nav { display: none; } .mode { margin-left: auto; } }
+@media (max-width: 860px) { .top nav { display: none; } .lang { margin-left: auto; } }
 
 /* Hero */
 .hero { position: relative; padding: 76px 0 0; overflow: hidden; border-top: 0; }
@@ -284,6 +287,7 @@ body.short .longhint { display: block; }
       <a href="#stufen">Stufen</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
+    <a class="lang" href="index_en.html" hreflang="en" lang="en" title="English version">EN</a>
     <div class="mode" role="group" aria-label="Umfang der Seite">
       <button type="button" data-mode="short" aria-pressed="true">Kurz</button>
       <button type="button" data-mode="long" aria-pressed="false">Lang</button>

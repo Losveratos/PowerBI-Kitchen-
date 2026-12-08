@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero to Value · Fabric Apps on Claude</title>
+<meta name="description" content="Offer by Daten-WG by platformimpulse: enablement and proof of concept for Fabric Apps built with a coding agent. From raw data to a verified Fabric app, code first for self-service.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="alternate" hreflang="de" href="index.html">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../../assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="../../assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="../../assets/fonts/fraunces/fraunces.css">
+<style>
+:root {
+  /* Flächen wie im Unternehmensprofil (hell) */
+  --bg:        #FFFFFF;
+  --bg-soft:   #F2F2EE;
+  --bg-tint:   #FAFAF5;
+  --ink:       #0D0D0D;
+  --ink-soft:  #3D3D3A;
+  --ink-mute:  #6B6A64;
+  --line:      #D6D6D0;
+  --line-soft: #E4E4DF;
+  /* Gelb aus dem Profil als Markierung, Teal aus der Kitchen für "gut" */
+  --yellow:    #F5C400;
+  --yellow-wash:#FFF6CC;
+  --teal:      #117865;
+  --teal-wash: #EAF3F0;
+  --red:       #C0185A;
+  --term:      #0F1A1F;
+  --radius: 10px;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --serif: "Fraunces", Georgia, serif;
+  --max: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); margin: 0 0 14px; }
+h1, h2, h3 { letter-spacing: -.02em; line-height: 1.12; margin: 0; }
+h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 750; max-width: 22ch; }
+h3 { font-size: 20px; font-weight: 700; }
+.lead { font-size: 19px; color: var(--ink-soft); max-width: 62ch; }
+.mark { background: linear-gradient(transparent 12%, var(--yellow) 12%, var(--yellow) 92%, transparent 92%); padding: 0 .12em; }
+.serif-i { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.01em; }
+section { padding: 88px 0; border-top: 1px solid var(--line-soft); }
+section.soft { background: var(--bg-soft); }
+
+/* Kopfleiste */
+.top { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line-soft); }
+.top .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
+.top img { height: 34px; width: auto; }
+.top nav { display: flex; gap: 18px; margin-left: auto; font-size: 14px; }
+.top nav a { text-decoration: none; color: var(--ink-soft); }
+.top nav a:hover { color: var(--ink); }
+.lang { font-family: var(--mono); font-size: 12px; text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 11px; color: var(--ink); }
+.lang:hover { border-color: var(--ink); }
+.mode { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px; font-family: var(--mono); font-size: 12px; }
+.mode button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; color: var(--ink); }
+.mode button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (max-width: 860px) { .top nav { display: none; } .lang { margin-left: auto; } }
+
+/* Hero */
+.hero { position: relative; padding: 76px 0 0; overflow: hidden; border-top: 0; }
+.hero .eyebrow { color: var(--ink-soft); }
+.hero h1 { font-size: clamp(44px, 7.2vw, 96px); font-weight: 800; letter-spacing: -.035em; max-width: 12ch; }
+.hero h1 .serif-i { font-weight: 400; }
+.hero .lead { margin-top: 26px; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; font-family: var(--sans); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.yellow { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 54px; border-top: 1.5px solid var(--ink); }
+.stat { padding: 18px 18px 22px 0; }
+.stat b { display: block; font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -.03em; }
+.stat span { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+@media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.bars { height: 120px; display: flex; align-items: flex-end; gap: 3px; margin-top: 36px; opacity: .9; }
+.bars i { flex: 1; background: var(--yellow); border-radius: 2px 2px 0 0; transform-origin: bottom; animation: grow 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.bars i.d { background: var(--ink); }
+@keyframes grow { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .bars i { animation: none; } html { scroll-behavior: auto; } }
+
+/* Grids und Karten */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 980px) { .grid4 { grid-template-columns: 1fr 1fr; } .grid3 { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .grid2, .grid4 { grid-template-columns: 1fr; } }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.card .num { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+.card h3 { margin: 8px 0 8px; }
+.card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.head .lead { margin: 14px 0 0; }
+
+/* These: ohne / mit Standard */
+.vs { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; margin-top: 36px; }
+.vs > div { padding: 26px; }
+.vs .without { background: var(--bg-tint); }
+.vs .with { background: var(--ink); color: #fff; }
+.vs ul { margin: 12px 0 0; padding-left: 18px; }
+.vs li { margin: 6px 0; }
+.vs .with .eyebrow { color: var(--yellow); }
+@media (max-width: 760px) { .vs { grid-template-columns: 1fr; } }
+
+/* Lauf-Zeitleiste */
+.run { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; }
+@media (max-width: 980px) { .run { grid-template-columns: 1fr; } }
+.gantt { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 10px; }
+.gantt .axis { display: grid; grid-template-columns: 150px 1fr; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+.gantt .axis .ticks { position: relative; height: 18px; }
+.gantt .axis .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.gantt .axis .ticks span:last-child { transform: translateX(-100%); }
+@media (max-width: 620px) { .gantt .axis, .grow { grid-template-columns: 104px 1fr !important; } .grow .lbl { font-size: 12px; } .gantt .axis .ticks span.odd { display: none; } .msw { left: 104px !important; } }
+.grow { display: grid; grid-template-columns: 150px 1fr; align-items: center; min-height: 26px; cursor: pointer; border-radius: 6px; }
+.grow:hover, .grow.on { background: var(--yellow-wash); }
+.grow:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.grow .lbl { font-size: 13px; padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grow .lane { position: relative; height: 26px; }
+.grow .b { position: absolute; top: 6px; height: 14px; border-radius: 3px; min-width: 3px; }
+.b.w { background: var(--ink); }
+.b.q { background: repeating-linear-gradient(135deg, var(--yellow) 0 4px, #E0B300 4px 6px); }
+.gantt .ms { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--red); }
+.gantt .lanewrap { position: relative; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); margin-top: 10px; }
+.legend i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
+.panel { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; position: sticky; top: 84px; }
+@media (max-width: 980px) { .panel { position: static; } }
+.panel .shot { aspect-ratio: 16/10; background: var(--bg-soft); display: grid; place-items: center; overflow: hidden; cursor: zoom-in; }
+.panel .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.panel .shot .ph { font-family: var(--mono); font-size: 13px; color: var(--ink-mute); padding: 20px; text-align: center; }
+.panel .txt { padding: 18px 20px 20px; }
+.panel .meta { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+.panel h3 { margin: 6px 0 8px; }
+.panel p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+.runbar { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--ink-mute); margin-top: 12px; max-width: 80ch; }
+
+/* Werkzeugkette */
+.chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; counter-reset: st; }
+@media (max-width: 980px) { .chain { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .chain { grid-template-columns: 1fr; } }
+.stage { border-top: 3px solid var(--ink); padding-top: 12px; }
+.stage .eyebrow { margin-bottom: 8px; }
+.tool { display: block; width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; font: inherit; color: inherit; }
+.tool b { display: block; font-size: 15px; }
+.tool small { font-family: var(--mono); font-size: 11px; color: var(--ink-mute); }
+.tool.own { border-color: var(--ink); }
+.tool.own small::before { content: "● "; color: var(--yellow); }
+.tool[aria-expanded="true"] { background: var(--yellow-wash); border-color: var(--ink); }
+.tooldetail { margin-top: 18px; background: var(--bg); border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 20px 22px; display: none; }
+.tooldetail.on { display: block; }
+.tooldetail dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 16px; margin: 10px 0 0; font-size: 15px; }
+.tooldetail dt { font-family: var(--mono); font-size: 12px; color: var(--ink-mute); padding-top: 3px; }
+.tooldetail dd { margin: 0; color: var(--ink-soft); }
+
+/* Galerie */
+.gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.gallery figure { margin: 0; grid-column: span 2; }
+.gallery figure.wide { grid-column: span 4; }
+.gallery figure.half { grid-column: span 3; }
+@media (max-width: 860px) { .gallery { grid-template-columns: 1fr 1fr; } .gallery figure, .gallery figure.wide, .gallery figure.half { grid-column: span 2; } }
+.gallery button { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg-soft); cursor: zoom-in; aspect-ratio: 16/10; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .4s; }
+.gallery button:hover img { transform: scale(1.03); }
+.gallery figcaption { font-size: 13px; color: var(--ink-mute); margin-top: 8px; }
+.gallery figcaption b { color: var(--ink); font-weight: 600; }
+
+/* Stufen */
+.tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
+@media (max-width: 1060px) { .tiers { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .tiers { grid-template-columns: 1fr; } }
+.tier { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--bg); display: flex; flex-direction: column; transition: box-shadow .25s, transform .25s; }
+.tier.rec { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--yellow); transform: translate(-3px, -3px); }
+.tier .tname { font-size: 28px; white-space: nowrap; font-weight: 800; letter-spacing: -.03em; margin: 4px 0 2px; }
+.tier .who { font-size: 14px; color: var(--ink-mute); min-height: 42px; }
+.tier .fmt { font-family: var(--mono); font-size: 12.5px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; margin: 14px 0; }
+.tier ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--ink-soft); }
+.tier li { margin: 5px 0; }
+.tier .out { margin-top: auto; padding-top: 16px; font-size: 14px; }
+.tier .out b { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--ink-mute); font-weight: 500; text-transform: uppercase; margin-bottom: 4px; }
+.tier.pre { background: var(--bg-soft); }
+.badge { display: inline-block; font-family: var(--mono); font-size: 11px; background: var(--yellow); padding: 2px 8px; border-radius: 999px; }
+
+/* Wegweiser, Check, Entscheidung */
+.quiz { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 24px; }
+.q { margin-bottom: 16px; }
+.q p { margin: 0 0 8px; font-weight: 600; font-size: 15.5px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts button { border: 1.5px solid var(--line); background: var(--bg); border-radius: 999px; padding: 7px 14px; cursor: pointer; font: inherit; font-size: 14px; color: var(--ink); }
+.opts button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.verdict { border-left: 0; background: var(--yellow-wash); border-radius: 8px; padding: 14px 16px; font-size: 15.5px; margin-top: 6px; }
+.verdict:empty { display: none; }
+
+.check { display: grid; grid-template-columns: 260px 1fr; gap: 28px; }
+@media (max-width: 860px) { .check { grid-template-columns: 1fr; } }
+.ring { align-self: start; position: sticky; top: 90px; text-align: center; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.ring svg { width: 160px; height: 160px; }
+.ring .pct { font-size: 34px; font-weight: 800; }
+.ring p { font-size: 14px; color: var(--ink-soft); margin: 10px 0 14px; }
+.cgroup { margin-bottom: 22px; }
+.cgroup h3 { font-size: 16px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+.cgroup h3 small { font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--ink-mute); }
+.citem { display: flex; gap: 12px; align-items: flex-start; padding: 9px 12px; border: 1px solid var(--line-soft); border-radius: 8px; margin-bottom: 6px; background: var(--bg); cursor: pointer; font-size: 15px; }
+.citem input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ink); flex: none; }
+.citem:has(input:checked) { background: var(--teal-wash); border-color: #BFDCD3; }
+.citem em { font-style: normal; color: var(--ink-mute); font-size: 13px; display: block; }
+
+.decide { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 860px) { .decide { grid-template-columns: 1fr; } }
+.need { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; cursor: pointer; background: var(--bg); font-size: 15px; }
+.need input { accent-color: var(--ink); width: 18px; height: 18px; flex: none; }
+.need .side { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--ink-mute); white-space: nowrap; }
+.scale { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.track { position: relative; height: 14px; background: linear-gradient(90deg, var(--teal) 0 50%, var(--ink) 50% 100%); border-radius: 999px; margin: 26px 0 8px; opacity: .9; }
+.knob { position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); border: 2.5px solid var(--ink); transform: translate(-50%, -50%); transition: left .35s cubic-bezier(.2,.8,.2,1); }
+.track-l { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+
+/* Phasen */
+.phases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
+@media (max-width: 980px) { .phases { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .phases { grid-template-columns: 1fr; } }
+.phase { padding: 18px; border-right: 1px solid var(--line-soft); position: relative; }
+.phase:last-child { border-right: 0; }
+.phase .d { font-family: var(--mono); font-size: 12px; background: var(--yellow); display: inline-block; padding: 1px 8px; border-radius: 999px; }
+.phase h3 { font-size: 17px; margin: 10px 0 6px; }
+.phase p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.phase .r { margin-top: 10px; font-size: 13px; font-family: var(--mono); color: var(--ink); }
+
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--bg); }
+table.t th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-mute); border-bottom: 1.5px solid var(--ink); padding: 10px 12px 8px; }
+table.t td { border-bottom: 1px solid var(--line-soft); padding: 11px 12px; vertical-align: top; color: var(--ink-soft); }
+table.t td:first-child { color: var(--ink); font-weight: 600; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+
+.vals { counter-reset: v; }
+.val { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line); }
+.val::before { counter-increment: v; content: counter(v, decimal-leading-zero); font-family: var(--mono); font-size: 13px; color: var(--ink-mute); padding-top: 3px; }
+.val h3 { font-size: 19px; margin-bottom: 4px; }
+.val p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
+
+/* Kontakt */
+.contact { background: var(--ink); color: #fff; border-top: 0; position: relative; overflow: hidden; }
+.contact .eyebrow { color: var(--yellow); }
+.contact h2 { color: #fff; max-width: 18ch; }
+.contact .lead { color: #D6D6D0; }
+.person { display: flex; gap: 18px; align-items: center; margin-top: 30px; }
+.person img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--yellow); }
+.person small { display: block; font-family: var(--mono); font-size: 12px; color: #B8B8B0; }
+.dl { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.dl .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.dl .btn.yellow { background: var(--yellow); border-color: var(--yellow); }
+.dl .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+footer { padding: 26px 0 40px; font-size: 13px; color: var(--ink-mute); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Kurz / Lang */
+body.short [data-long] { display: none !important; }
+.longhint { display: none; text-align: center; margin-top: 28px; }
+body.short .longhint { display: block; }
+
+/* Lightbox */
+.lb { position: fixed; inset: 0; background: rgba(13,13,13,.86); display: none; z-index: 80; padding: 4vh 4vw; cursor: zoom-out; }
+.lb.on { display: grid; place-items: center; }
+.lb img { max-height: 86vh; width: auto; max-width: 92vw; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; }
+.lb p { color: #fff; font-size: 14px; text-align: center; margin: 12px 0 0; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; padding: 8px; }
+@media print { .top, .lb, .mode, .runbar, .longhint { display: none !important; } body.short [data-long] { display: block !important; } section { padding: 30px 0; break-inside: avoid; } }
+</style>
+</head>
+<body class="short">
+<a class="skip" href="#lauf">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" aria-label="Back to top"><img src="img/logo-daten-wg-platformimpulse.png" alt="Daten-WG platformimpulse" width="85" height="34"></a>
+    <nav aria-label="Sections">
+      <a href="#lauf">The run</a>
+      <a href="#kette">Toolchain</a>
+      <a href="#mehrwert">Value</a>
+      <a href="#stufen">Offer</a>
+      <a href="#kontakt">Contact</a>
+    </nav>
+    <a class="lang" href="index.html" hreflang="de" lang="de" title="Deutsche Fassung">DE</a>
+    <div class="mode" role="group" aria-label="Page length">
+      <button type="button" data-mode="short" aria-pressed="true">Short</button>
+      <button type="button" data-mode="long" aria-pressed="false">Long</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Offer · Fabric Apps · Agentic Development · Enablement and PoC</p>
+    <h1>Zero to <span class="mark">Value</span><span class="serif-i">.</span></h1>
+    <p class="lead"><b>Code first for self-service.</b> A coding agent turns your sketch and your semantic model into a Fabric app, in hours instead of weeks. With standards that make every app read the same, and checks before anyone sees it. We show you how it works and build the first case with you.</p>
+    <div class="cta">
+      <a class="btn yellow" href="#lauf">See the 49 minutes</a>
+      <a class="btn ghost" href="#stufen">Offer and process</a>
+    </div>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>49:15</b><span>min from raw data to deployed app</span></div>
+      <div class="stat" role="listitem"><b>17</b><span>min from feedback to deploy</span></div>
+      <div class="stat" role="listitem"><b>131</b><span>measures in the model, 0 calculated in the app</span></div>
+      <div class="stat" role="listitem"><b>0</b><span>critical findings in fabscan</span></div>
+    </div>
+    <div class="bars" aria-hidden="true" id="bars"></div>
+  </div>
+</section>
+
+<!-- ============ THESE ============ -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">01 / The thesis</p>
+    <h2>Fabric Apps can do anything. <span class="mark">That</span> is the risk.</h2>
+    <p class="lead" style="margin-top:18px">A Fabric app is a React web app hosted in Fabric, with Entra sign-in and live DAX against the semantic model. An agent builds one quickly. Without guardrails it invents a new chart language every time and recalculates measures in the browser.</p>
+    <div class="vs">
+      <div class="without">
+        <p class="eyebrow">Without a playbook</p>
+        <h3>Every prompt, a new app language</h3>
+        <ul>
+          <li>Plan blue on page 1, green on page 2</li>
+          <li>Measures in code instead of the model: two truths</li>
+          <li>No versioning, no checks, no repeatability</li>
+          <li>Review means checking pixels by eye</li>
+        </ul>
+      </div>
+      <div class="with">
+        <p class="eyebrow">Zero to Value</p>
+        <h3>One model, one standard, one chain</h3>
+        <ul>
+          <li>The semantic model stays the single source</li>
+          <li>IBCS-inspired notation via ChartKitchen and P&amp;L Statement</li>
+          <li>Every step is a command, everything lives in Git</li>
+          <li>DAX spot checks, browser tests and fabscan before deploy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DER LAUF ============ -->
+<section class="soft" id="lauf">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">02 / Proof from the workshop</p>
+        <h2>From raw data to a deployed app in 49 minutes</h2>
+        <p class="lead">A logged run from 1 December 2026: empty folder, fictional brewery, four agents. Click a step to see what it produced.</p>
+      </div>
+    </div>
+    <div class="run">
+      <div>
+        <div class="gantt" id="gantt" aria-label="Timeline of the run"></div>
+        <div class="legend">
+          <span><i style="background:var(--ink)"></i>Work: an agent designs, writes or checks</span>
+          <span><i style="background:repeating-linear-gradient(135deg,var(--yellow) 0 4px,#E0B300 4px 6px)"></i>Waiting: a command runs</span>
+          <span><i style="background:none;border-left:1.5px dashed var(--red);width:6px;border-radius:0"></i>first deploy · final state</span>
+        </div>
+        <div class="runbar">
+          <button class="btn" type="button" id="play">▶ Play the run</button>
+          <span class="note" style="margin:0">Final state after independent review and two fixes: <b>60:07 min</b>. About 25 minutes of that is waiting for tools.</span>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="shot" id="pshot"><img id="pimg" alt=""></div>
+        <div class="txt">
+          <div class="meta" id="pmeta"></div>
+          <h3 id="ptitle"></h3>
+          <p id="ptext"></p>
+        </div>
+      </div>
+    </div>
+    <p class="note">Times from the script timestamps, much of it ran in parallel. All names invented, all data synthetic. Result: Fabric app “ZLATY LEV Sales”, three pages, 15 ChartKitchen tiles and one P&amp;L tile on a Direct Lake model. Presented at Data Bash 2026.</p>
+  </div>
+</section>
+
+<!-- ============ WERKZEUGKETTE ============ -->
+<section id="kette">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">03 / The toolchain</p>
+        <h2>From sketch to a <span class="mark">verified</span> app</h2>
+        <p class="lead">Daten-WG’s own tools plus proven ones from Microsoft and Tabular Editor. The agent plans, the CLI executes, the check verifies, a human approves. Click a tool for details.</p>
+      </div>
+    </div>
+    <div class="chain" id="chain"></div>
+    <div class="tooldetail" id="tooldetail" aria-live="polite"></div>
+    <p class="note">● developed by Daten-WG. Full version: <a href="../../fabric-app-werkzeugkette_en.html">Fabric app toolchain</a>.</p>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="soft">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">04 / What comes out</p>
+        <h2>Workhorses, not fireworks</h2>
+        <p class="lead">Fabric apps from our own workshop, all on synthetic data: controlling, finance, a CRM. Click to enlarge.</p>
+      </div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ MEHRWERT ============ -->
+<section id="mehrwert">
+  <div class="wrap">
+    <div class="grid2" style="gap:56px">
+      <div>
+        <p class="eyebrow">05 / The value</p>
+        <h2>Faster to value, <span class="mark">without</span> a second truth</h2>
+        <p class="lead" style="margin-top:18px">Fabric Apps complement Power BI, they don’t replace it. They get interesting where interaction makes the difference. Our part: you don’t start from zero there.</p>
+        <div class="grid2" style="margin-top:30px;gap:14px">
+          <div class="card"><div class="num">Business</div><h3>Sketch on day 1</h3><p>And a running app with your own numbers in the first week.</p></div>
+          <div class="card"><div class="num">BI team</div><h3>Model stays the source</h3><p>The app is another surface on the model, not a parallel world.</p></div>
+          <div class="card"><div class="num">IT and governance</div><h3>Checked and in Git</h3><p>Every app with a fabscan report, findings, owners and exceptions.</p></div>
+          <div class="card"><div class="num">Management</div><h3>Value after 2 weeks</h3><p>A PoC with acceptance criteria, not a project over two quarters.</p></div>
+        </div>
+      </div>
+      <div class="vals">
+        <div class="val"><div><h3>Speed you can measure</h3><p>49 minutes from raw data to deploy, 17 minutes for a change after feedback. Logged, not estimated.</p></div></div>
+        <div class="val"><div><h3>One number, one truth</h3><p>The app queries measures in the semantic model. DAX spot checks against control values show that app and model agree.</p></div></div>
+        <div class="val"><div><h3>A standard as guardrail</h3><p>Scenarios, variances and scaling follow an IBCS-inspired notation. The third app reads like the first.</p></div></div>
+        <div class="val"><div><h3>Governance built in</h3><p>fabscan checks calculation logic, lineage, row-level security, external servers and secrets. Approvals stay with humans.</p></div></div>
+        <div class="val"><div><h3>Carry on yourselves</h3><p>Skills, templates and tools stay with you, the visuals are open source. No lock-in to us.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APP ODER BERICHT (lang) ============ -->
+<section class="soft" data-long>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">06 / Decision aid</p>
+        <h2>App, report or both?</h2>
+        <p class="lead">Not every report should become an app. Tick what you need and see where it tips. With the dwg cli, one spec can also produce both targets.</p>
+      </div>
+    </div>
+    <div class="decide">
+      <div id="needs"></div>
+      <div class="scale">
+        <p class="eyebrow">Leaning</p>
+        <div class="track" aria-hidden="true"><div class="knob" id="knob" style="left:50%"></div></div>
+        <div class="track-l"><span>Fabric App</span><span>both</span><span>Power BI report</span></div>
+        <div class="verdict" id="dverdict" style="margin-top:20px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STUFEN ============ -->
+<section id="stufen">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">07 / The offer</p>
+        <h2>Zero, Value, <span class="mark">Hero</span></h2>
+        <p class="lead">Newcomers need enablement first, including setup and tools. Teams that already use PBIP, Git and the command line can do it in two to three days with the right setup. Access is always an issue, so preparation is always part of it. Everything in-house, with your data.</p>
+      </div>
+    </div>
+
+    <div class="quiz" id="quiz">
+      <p class="eyebrow" style="margin-bottom:12px">Your path in three questions</p>
+      <div class="q"><p>Do you already work with PBIP/TMDL, Git and the command line?</p><div class="opts" data-q="skill"><button type="button" data-v="yes" aria-pressed="false">Yes, every day</button><button type="button" data-v="some" aria-pressed="false">Partly</button><button type="button" data-v="no" aria-pressed="false">Nein</button></div></div>
+      <div class="q"><p>Is there a concrete use case with a semantic model?</p><div class="opts" data-q="case"><button type="button" data-v="yes" aria-pressed="false">Ja</button><button type="button" data-v="no" aria-pressed="false">Not yet</button></div></div>
+      <div class="q"><p>Is Fabric Apps enabled in your tenant?</p><div class="opts" data-q="tenant"><button type="button" data-v="yes" aria-pressed="false">Ja</button><button type="button" data-v="no" aria-pressed="false">Nein</button><button type="button" data-v="unk" aria-pressed="false">Don’t know</button></div></div>
+      <div class="verdict" id="qverdict"></div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier pre" data-tier="pre">
+        <p class="eyebrow" style="margin:0">Stage 0 · always included</p>
+        <div class="tname">Mise en place</div>
+        <div class="who">Preparation before day one starts</div>
+        <div class="fmt">Checklist · setup call approx. 2 h</div>
+        <ul>
+          <li>Tenant settings and region</li>
+          <li>Capacity or the Pro route</li>
+          <li>Workspaces, permissions, Build on the model</li>
+          <li>Node, Rayfin CLI, Claude Code, Git</li>
+        </ul>
+        <div class="out"><b>Outcome</b>Day 1 starts with building, not installing.</div>
+      </div>
+      <div class="tier" data-tier="zero">
+        <p class="eyebrow" style="margin:0">Stage 1 · Enablement</p>
+        <div class="tname">Zero</div>
+        <div class="who">For newcomers to Fabric Apps, Git and agents</div>
+        <div class="fmt">2 days · in-house · up to 10 people</div>
+        <ul>
+          <li>What Fabric Apps are and aren’t</li>
+          <li>Setup and tools, dev and prod</li>
+          <li>Model as source, DAX instead of browser logic</li>
+          <li>The playbook: sketch, spec, visuals</li>
+          <li>Security, checks, approvals</li>
+        </ul>
+        <div class="out"><b>Outcome</b>Your first own app on your own model.</div>
+      </div>
+      <div class="tier" data-tier="value">
+        <p class="eyebrow" style="margin:0">Stage 2 · Proof of concept</p>
+        <div class="tname">Value</div>
+        <div class="who">After Zero or directly, can be combined</div>
+        <div class="fmt">5–10 days · fixed price after intro call</div>
+        <ul>
+          <li>Clarify, sketch, check the model</li>
+          <li>Build with business reviews</li>
+          <li>DAX spot checks, browser tests, fabscan</li>
+          <li>Deploy to a second workspace, handover</li>
+        </ul>
+        <div class="out"><b>Outcome</b>An accepted business app and the decision: continue, pilot or stop.</div>
+      </div>
+      <div class="tier" data-tier="hero">
+        <p class="eyebrow" style="margin:0">Compact · for experienced teams</p>
+        <div class="tname">Hero</div>
+        <div class="who">For teams already using PBIP, Git and CLI</div>
+        <div class="fmt">2–3 days · enablement + PoC in one</div>
+        <ul>
+          <li>Proven setup instead of basics</li>
+          <li>Your use case from day 1</li>
+          <li>Skills and rules for your organisation</li>
+          <li>Acceptance with fabscan and control values</li>
+        </ul>
+        <div class="out"><b>Outcome</b>A verified app and a team that builds the next one on its own.</div>
+      </div>
+    </div>
+    <p class="note">We quote prices in the intro call, depending on group size and use case. The stages build on each other and can be combined.</p>
+
+    <!-- Phasen (lang) -->
+    <div data-long style="margin-top:56px">
+      <p class="eyebrow">PoC process · Value</p>
+      <div class="phases">
+        <div class="phase"><span class="d">½ day</span><h3>1 · Clarify</h3><p>Use case, readers, decisions, measures. App, report or both.</p><div class="r">→ brief, control values</div></div>
+        <div class="phase"><span class="d">½–1 day</span><h3>2 · Sketch</h3><p>MockupKitchen with the business, tile by tile.</p><div class="r">→ mockup-spec.json</div></div>
+        <div class="phase"><span class="d">½–1 day</span><h3>3 · Model</h3><p>Missing measures with te, check formats and RLS.</p><div class="r">→ TMDL in Git</div></div>
+        <div class="phase"><span class="d">2–4 days</span><h3>4 · Build</h3><p>dwg cli and Rayfin, iterative, reviews with the business.</p><div class="r">→ app in dev workspace</div></div>
+        <div class="phase"><span class="d">1 day</span><h3>5 · Verify</h3><p>DAX spot checks, Playwright, fabscan, reader account, measure CU.</p><div class="r">→ test report</div></div>
+        <div class="phase"><span class="d">½ day</span><h3>6 · Hand over</h3><p>Repo, operations note, deploy to a second workspace.</p><div class="r">→ continue · pilot · stop</div></div>
+      </div>
+
+      <div class="grid2" style="margin-top:36px">
+        <div>
+          <p class="eyebrow">Roles</p>
+          <div class="tablewrap"><table class="t">
+            <thead><tr><th>Role</th><th>Who</th><th>Task</th></tr></thead>
+            <tbody>
+              <tr><td>Lead and build</td><td>Daten-WG</td><td>Plan, agent steering, code, verification</td></tr>
+              <tr><td>Business</td><td>Client</td><td>Sketch, reviews, acceptance</td></tr>
+              <tr><td>Model</td><td>Client (BI)</td><td>Measures, RLS, approving changes</td></tr>
+              <tr><td>Fabric admin</td><td>Client (IT)</td><td>Tenant, capacity, workspaces, Git</td></tr>
+              <tr><td>Security</td><td>Client</td><td>Identities, data flow to the AI service</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <p class="eyebrow">Acceptance criteria</p>
+          <div class="tablewrap"><table class="t">
+            <thead><tr><th>#</th><th>Criterion</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>All measures equal DAX on the model (control values)</td></tr>
+              <tr><td>2</td><td>No calculation logic in app code without tests and docs</td></tr>
+              <tr><td>3</td><td>fabscan without critical findings, notes justified</td></tr>
+              <tr><td>4</td><td>Load time and CU consumption measured</td></tr>
+              <tr><td>5</td><td>Deployable from the repo to a second workspace</td></tr>
+              <tr><td>6</td><td>Tested with a reader account without developer rights</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ READINESS-CHECK (lang) ============ -->
+<section class="soft" id="check" data-long>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">08 / Mise en place</p>
+        <h2>Are you ready to start?</h2>
+        <p class="lead">The checklist for stage 0. Tick what is already in place. Progress is saved in this browser, and open items can be copied as text and sent to IT or your admin.</p>
+      </div>
+    </div>
+    <div class="check">
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#E4E4DF" stroke-width="12"/><circle id="ringc" cx="60" cy="60" r="50" fill="none" stroke="#0D0D0D" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset .5s"/></svg>
+        <div class="pct" id="pct">0 %</div>
+        <p id="ringtxt">Nothing ticked yet.</p>
+        <button class="btn" type="button" id="copyopen">Copy open items</button>
+        <button class="btn ghost" type="button" id="resetcheck" style="margin-top:8px">Reset</button>
+      </div>
+      <div id="checklist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RISIKEN ============ -->
+<section id="risiken">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">09 / Honestly</p>
+        <h2>What you need to <span class="mark">know</span></h2>
+        <p class="lead">Fabric Apps and the Rayfin SDK are in preview. We name the limits up front so the PoC measures in the right places.</p>
+      </div>
+    </div>
+    <div class="grid4">
+      <div class="card"><div class="num">Preview</div><h3>No SLA</h3><p>APIs and CLI change. Hence a PoC rather than a production commitment, with a pinned CLI version.</p></div>
+      <div class="card"><div class="num">Permissions</div><h3>Build for readers</h3><p>The model connector is delegated only: every reader needs Read and Build on the model.</p></div>
+      <div class="card"><div class="num">Logic</div><h3>Two truths</h3><p>If the app calculates on its own, a second truth emerges. fabscan finds those places.</p></div>
+      <div class="card"><div class="num">Load</div><h3>API limits</h3><p>120 queries per minute per user, 100,000 rows per query, and capacity keeps count.</p></div>
+    </div>
+    <div data-long style="margin-top:36px">
+      <div class="tablewrap"><table class="t">
+        <thead><tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Region</td><td>Not every region supports Fabric Apps</td><td>Check before the intro call</td></tr>
+          <tr><td>Capacity</td><td>Small SKUs throttle, apps consume CUs</td><td>Measure CU usage in the PoC (Capacity Metrics)</td></tr>
+          <tr><td>App identity</td><td>SQL connectors use the app owner’s identity by default</td><td>Choose delegated or keep permissions minimal, fabscan flags it</td></tr>
+          <tr><td>Git</td><td>The item sync only contains the built package, not the source</td><td>Source in its own repo folder, never secrets in the repo</td></tr>
+          <tr><td>Pro route</td><td>App database up to 1 GB, no functions, no file storage</td><td>Usually enough for reporting apps, otherwise capacity</td></tr>
+          <tr><td>Admin block</td><td>Fabric admins can block apps</td><td>Agree on governance up front</td></tr>
+          <tr><td>Data flow</td><td>Metadata and query results go to the agent</td><td>Approved or synthetic data, rules agreed in the intro call</td></tr>
+          <tr><td>Export</td><td>PDF, PowerPoint and subscriptions are Power BI features</td><td>Where that matters: report, or both from one spec</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="longhint"><button class="btn ghost" type="button" data-mode="long">Long version: decision aid, PoC process, readiness check, fact check ↓</button></div>
+  </div>
+</section>
+
+<!-- ============ FAKTEN (lang) ============ -->
+<section class="soft" data-long>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">10 / Fact check · Microsoft Learn, 8 December 2026</p>
+        <h2>Licence, capacity, tenant</h2>
+      </div>
+    </div>
+    <div class="tablewrap"><table class="t">
+      <thead><tr><th>Topic</th><th>Status</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Status</td><td>Preview: “Fabric Apps backend with the Rayfin SDK” and “functions and connectors”</td><td><a href="https://learn.microsoft.com/fabric/fundamentals/whats-new">What's new in Fabric</a></td></tr>
+        <tr><td>Create</td><td>With Power BI Pro (Microsoft-managed capacity, with limits) or with F, trial or P capacity. Fabric Free alone only allows using apps.</td><td><a href="https://learn.microsoft.com/fabric/apps/licensing">Licensing</a></td></tr>
+        <tr><td>Cost</td><td>Capacity: CUs for SQL database, GraphQL, functions and OneLake. Pro: per user.</td><td><a href="https://learn.microsoft.com/fabric/apps/pricing">Pricing</a></td></tr>
+        <tr><td>Tenant</td><td>Settings “Fabric Apps” and “Semantic Model Execute Queries REST API”</td><td><a href="https://learn.microsoft.com/fabric/apps/overview">Overview</a>, <a href="https://learn.microsoft.com/fabric/apps/data-apps-template">Data app template</a></td></tr>
+        <tr><td>Model connector</td><td>Delegated only, readers need Read and Build</td><td><a href="https://learn.microsoft.com/fabric/apps/connectors">Connectors</a></td></tr>
+        <tr><td>Git and pipelines</td><td>App item supported, definition with built frontend, secrets as names only</td><td><a href="https://learn.microsoft.com/fabric/apps/source-control">Source control</a></td></tr>
+        <tr><td>API limits</td><td>Execute Queries: 100,000 rows or 1M values per query, 120 queries per minute per user</td><td><a href="https://learn.microsoft.com/power-bi/developer/execute-dax-queries-arrow/overview">Execute DAX Queries</a></td></tr>
+        <tr><td>Alternatives</td><td>Power BI Desktop for Apps (preview) and the data app template with GitHub Copilot</td><td><a href="https://learn.microsoft.com/power-bi/create-reports/desktop-for-apps/overview">Desktop for Apps</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">What sets us apart from Desktop for Apps and the Copilot template: one notation for app and report, one spec for both targets, governance checks with fabscan and a process that runs in Git with approvals. We use the Microsoft tools where they fit.</p>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <p class="eyebrow">11 / Next step</p>
+    <h2>From an empty folder to your first app, with <span class="mark" style="color:var(--ink)">your</span> data</h2>
+    <p class="lead" style="margin-top:18px">A 30-minute intro call: use case, tenant status and which path fits. Afterwards you get the mise en place checklist and a fixed-price offer.</p>
+    <div class="person">
+      <img src="../../talks/databash-2026/assets/michael-tenner.webp" alt="Michael Tenner" width="84" height="84">
+      <div><b>Michael Tenner</b><small>Full Stack Power BI Engineer · Daten-WG by platformimpulse · Cologne</small><small>builds ChartKitchen, P&amp;L Statement, MockupKitchen, dwg cli and fabscan</small></div>
+    </div>
+    <div class="dl">
+      <a class="btn yellow" href="https://www.daten-wg.com/kontakt">Request an intro call</a>
+      <a class="btn" href="dl/Zero-to-Value-kurz.pptx">Deck short, DE (.pptx)</a>
+      <a class="btn" href="dl/Zero-to-Value-lang.pptx">Deck long, DE (.pptx)</a>
+      <a class="btn ghost" href="POC-LEITFADEN.md">PoC guide, DE (.md)</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Daten-WG by platformimpulse · As of 8 December 2026 · Fabric Apps is in preview</span>
+    <span>All data shown is synthetic. ChartKitchen and P&amp;L Statement are IBCS®-inspired, not certified, and not affiliated with the IBCS Association. · <a href="../../impressum.html">Imprint</a> · <a href="../../datenschutz.html">Privacy</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><div><img id="lbimg" alt=""><p id="lbcap"></p></div></div>
+
+<script>
+(function () {
+  'use strict';
+  var T = '../../talks/databash-2026/assets/', B = '../../blog/assets/fabric-apps/', C = '../../talks/crm-fabric-apps/assets/';
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  /* ---------- Kurz / Lang ---------- */
+  function setMode(m) {
+    document.body.classList.toggle('short', m !== 'long');
+    document.querySelectorAll('.mode button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
+    store('z2v-mode', m);
+    var k = 0;
+    document.querySelectorAll('main section .eyebrow').forEach(function (e) {
+      if (!/^\d\d \/ /.test(e.textContent) || e.closest('[data-long]') && m !== 'long') return;
+      k++; e.textContent = e.textContent.replace(/^\d\d/, (k < 10 ? '0' : '') + k);
+    });
+    try { var u = new URL(location.href); u.searchParams.set('v', m === 'long' ? 'long' : 'short'); history.replaceState(null, '', u); } catch (e) {}
+  }
+  var qp = /[?&]v=(lang|kurz|long|short)/.exec(location.search);
+  setMode(qp ? (/^l/.test(qp[1]) ? 'long' : 'short') : (store('z2v-mode') || 'short'));
+  document.querySelectorAll('[data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.dataset.mode); if (b.closest('.longhint')) document.getElementById('stufen').scrollIntoView(); });
+  });
+
+  /* ---------- Hero-Balken (wie im Profil) ---------- */
+  var bars = document.getElementById('bars'), n = window.innerWidth < 700 ? 40 : 90, h = '';
+  for (var i = 0; i < n; i++) {
+    var x = i / n, v = 18 + 70 * Math.pow(x, 1.6) + 14 * Math.sin(i * 1.7) * Math.cos(i * .31);
+    h += '<i class="' + (i === n - 1 ? 'd' : '') + '" style="height:' + Math.max(6, Math.min(100, v)).toFixed(0) + '%;animation-delay:' + (i * 9) + 'ms"></i>';
+  }
+  bars.innerHTML = h;
+
+  /* ---------- Lauf ---------- */
+  var RUN = [
+    ['Read in', 'notes · skills', 'local', 0.0, 1.3, 'w', null, 'The main session reads project notes and skills: what gets built and under which rules.'],
+    ['App scaffold', 'create-rayfin · npm', 'local', 1.3, 5.5, 'q', null, 'The Rayfin scaffold and packages install in the background while the agents keep working.'],
+    ['Lakehouse', 'fab mkdir', 'Fabric', 3.4, 0.3, 'q', T + 'zl-lakehouse-tables.webp', 'One command creates the lakehouse in the workspace.'],
+    ['Data contract', 'SCHEMA.md', 'local', 3.7, 3.5, 'w', null, 'Tables, columns and control values are fixed before any data exists.'],
+    ['Demo data', 'Python · agent', 'local', 7.2, 13.9, 'w', null, 'An agent generates synthetic data with a built-in story: +4.5% vs prior year, −2.7% vs plan.'],
+    ['Semantic model', 'TMDL · te · agent', 'local', 7.2, 7.8, 'w', null, 'A second agent writes the Direct Lake model as TMDL: 131 measures, validated with te.'],
+    ['Mockup', 'MockupKitchen 0.14', 'browser', 7.2, 17.4, 'w', T + 'zl-mk-overview.webp', 'Three pages sketched: Overview, Details, Drill. Exported as mockup-spec.json.'],
+    ['Load tables', 'fab cp · table load', 'Fabric', 22.2, 10.6, 'q', T + 'zl-lakehouse-tables.webp', 'Ten Delta tables into the lakehouse, 151,851 sales rows.'],
+    ['Spec', 'dwg import · check', 'local', 24.7, 5.8, 'w', T + 'zl-spec.webp', 'The sketch becomes the app spec: frame, slicers, saved filters. dwg check against the model: 0 errors.'],
+    ['Model to Fabric', 'fab import · connector', 'Fabric', 30.6, 5.0, 'w', null, 'The model goes to Fabric and the app’s connector is created.'],
+    ['Pages and build', 'dwg app page · build', 'local', 34.5, 1.2, 'q', T + 'zl-dwg-output.webp', 'The dwg cli generates pages and tiles in under four seconds: 3 pages, 16 tiles, 3 slicers.'],
+    ['Preview, 3 rounds', 'queries to Fabric', 'local', 36.4, 10.2, 'w', T + 'zl-details.webp', 'Local preview, with queries already answered by the model in Fabric. Three rounds of polish.'],
+    ['Independent review', 'second agent', 'local', 46.4, 3.6, 'w', T + 'zl-dax-checks.webp', 'A second agent cross-checks: DAX spot checks on the model, all equal to the control values.'],
+    ['Deploy 1', 'rayfin up · connector', 'Fabric', 46.8, 2.5, 'q', T + 'zl-deploy-times.webp', 'First deploy at 49:15. The item is created, sign-in via Fabric SSO.'],
+    ['Fix findings', 'mockup · polish', 'local', 50.2, 9.0, 'w', T + 'zl-bridge-after.webp', 'Review findings flow back, such as the plan → actual bridge per channel.'],
+    ['Deploy 2 and 3', 'rayfin up', 'Fabric', 55.6, 0.9, 'q', T + 'zl-overview.webp', 'Every further deploy under a minute. Final state at 60:07.', 59.2],
+    ['fabscan', 'fabscan 0.8.1', 'local', 61.2, 0.3, 'q', T + 'zl-fabscan.webp', 'Governance check: 0 critical, 0 to review, lineage traced to the lakehouse.']
+  ];
+  var MAX = 63, g = document.getElementById('gantt');
+  var ax = '<div class="axis"><div></div><div class="ticks">';
+  [0, 10, 20, 30, 40, 50, 60].forEach(function (t, k) { ax += '<span class="' + (k % 2 ? 'odd' : '') + '" style="left:' + (t / MAX * 100) + '%">' + t + (t === 60 ? ' min' : '') + '</span>'; });
+  g.innerHTML = ax + '</div></div>';
+  var lw = document.createElement('div'); lw.className = 'lanewrap'; g.appendChild(lw);
+  RUN.forEach(function (r, idx) {
+    var row = document.createElement('div');
+    row.className = 'grow'; row.tabIndex = 0; row.setAttribute('role', 'button');
+    row.setAttribute('aria-label', r[0] + ', ' + r[4].toFixed(1).replace('.', ',') + ' minutes');
+    var bh = '<span class="b ' + r[5] + '" style="left:' + (r[3] / MAX * 100) + '%;width:' + (r[4] / MAX * 100) + '%"></span>';
+    if (r[8]) bh += '<span class="b ' + r[5] + '" style="left:' + (r[8] / MAX * 100) + '%;width:' + (r[4] / MAX * 100) + '%"></span>';
+    row.innerHTML = '<div class="lbl">' + r[0] + '</div><div class="lane">' + bh + '</div>';
+    row.addEventListener('click', function () { show(idx); stop(); });
+    row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(idx); stop(); } });
+    lw.appendChild(row);
+  });
+  // Meilensteine
+  var msw = document.createElement('div'); msw.className = 'msw'; msw.style.cssText = 'position:absolute;left:150px;right:0;top:0;bottom:0;pointer-events:none';
+  [49.25, 60.1].forEach(function (t) { var m = document.createElement('div'); m.className = 'ms'; m.style.left = (t / MAX * 100) + '%'; msw.appendChild(m); });
+  lw.appendChild(msw);
+
+  var cur = -1, pimg = document.getElementById('pimg'), pshot = document.getElementById('pshot');
+  function fmt(m) { var s = Math.round(m * 60); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function show(i) {
+    cur = i; var r = RUN[i];
+    lw.querySelectorAll('.grow').forEach(function (el, j) { el.classList.toggle('on', j === i); });
+    document.getElementById('pmeta').textContent = (r[5] === 'w' ? 'Work' : 'Waiting') + ' · ' + r[1] + ' · ' + r[2] + ' · from ' + fmt(r[3]) + ' · ' + fmt(r[4]) + ' min';
+    document.getElementById('ptitle').textContent = (i + 1) + ' · ' + r[0];
+    document.getElementById('ptext').textContent = r[7];
+    var ph = pshot.querySelector('.ph'); if (ph) ph.remove();
+    if (r[6]) { pimg.style.display = ''; pimg.src = r[6]; pimg.alt = r[0]; pshot.dataset.src = r[6]; pshot.dataset.cap = r[0] + ' · ' + r[7]; }
+    else { pimg.style.display = 'none'; pshot.dataset.src = ''; var d = document.createElement('div'); d.className = 'ph'; d.textContent = r[5] === 'q' ? '⏳ Command running in the background' : '⌨ Agent working · ' + r[1]; pshot.appendChild(d); }
+  }
+  show(6);
+  var timer = null, playBtn = document.getElementById('play');
+  function stop() { if (timer) { clearInterval(timer); timer = null; playBtn.textContent = '▶ Play the run'; } }
+  playBtn.addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    var i = 0; show(i); playBtn.textContent = '❚❚ Pause';
+    timer = setInterval(function () { i++; if (i >= RUN.length) { stop(); return; } show(i); }, 2200);
+  });
+  pshot.addEventListener('click', function () { if (pshot.dataset.src) openLb(pshot.dataset.src, pshot.dataset.cap); });
+
+  /* ---------- Werkzeugkette ---------- */
+  var CHAIN = [
+    ['1 · Prepare', [
+      ['MockupKitchen', 'own · browser', 1, 'Sketch pages in the browser: 60+ visual types, app templates, phone format.', 'At the start, in conversation with the business.', 'Reworking a mockup takes minutes, in code hours. Exports a spec.'],
+      ['Data source', 'existing or demo', 0, 'The client’s lakehouse, warehouse or semantic model; for demos, synthetic data with control values.', 'In a project, the client’s source.', 'Same path for real data and demos.']]],
+    ['2 · Building blocks', [
+      ['App spec', 'own · JSON', 1, 'Pages, tiles, roles, filters, formats and a template per tile in one file.', 'In Git, validated with dwg check against the model.', 'One file both humans and agents can read.'],
+      ['ChartKitchen', 'own · open source', 1, 'Custom visual with 14 chart modes and 24 templates, scenario notation and scaling.', 'In Power BI and unchanged in the Fabric app.', 'One visual for both worlds, same rendering.'],
+      ['P&L Statement', 'own · open source', 1, 'P&L and financial tables with account hierarchy, formula rows, Δ columns.', 'On P&L and table pages in app and report.', 'Pick a template instead of formatting.'],
+      ['fab · te', 'Microsoft · Tabular Editor', 0, 'Fabric CLI for workspaces, lakehouse, import. Tabular Editor CLI for the model as TMDL.', 'When setting up every environment.', 'Everything by command instead of clicks, traceable.']]],
+    ['3 · Generate', [
+      ['dwg cli', 'own · early preview', 1, 'Builds the Fabric app pages, the report as PBIP, or both from spec and model.', 'In the showcase with 47 templates and in the live demo.', 'Fabric Apps have no report canvas. The CLI saves the handwork in React.'],
+      ['Parity test', 'own · in the dwg cli', 1, 'Renders every tile the way Power BI does and the way the app does, and fails if they differ.', 'When app and report come from one spec.', 'Differences show up while building, not at the client.']]],
+    ['4 · Deliver', [
+      ['Rayfin CLI', 'Microsoft · preview', 0, 'Creates the app item and deploys with rayfin up, binds connectors, brings hosting and Entra sign-in.', 'For every Fabric app.', 'The scriptable route to a Fabric app.'],
+      ['Git · pipelines', 'GitHub · Fabric', 0, 'Source, spec and model in the repo; the app item additionally via Fabric Git and deployment pipelines.', 'Dev and prod workspace.', 'Every change visible, reviewable, reversible.']]],
+    ['5 · Verify', [
+      ['fabscan', 'own · 0.8.1', 1, 'Read-only governance check: calculation logic, lineage, row-level security, egress, secrets. Traffic light per topic, actions, trend.', 'Across every app and, on request, the tenant.', 'AI builds apps fast. Someone has to check what they load and calculate.'],
+      ['Playwright', 'Microsoft', 0, 'Browser tests and screenshots for visuals, apps and docs.', 'Before every deploy.', 'Compiled doesn’t mean drawn correctly.'],
+      ['DAX spot checks', 'control values', 1, 'Queries directly on the model, compared with what the app shows.', 'In the PoC’s verification phase.', 'Proof instead of claims: app and model agree.']]]
+  ];
+  var chain = document.getElementById('chain'), det = document.getElementById('tooldetail'), open = null;
+  CHAIN.forEach(function (st) {
+    var d = document.createElement('div'); d.className = 'stage';
+    d.innerHTML = '<p class="eyebrow">' + st[0] + '</p>';
+    st[1].forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tool' + (t[2] ? ' own' : '');
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'tooldetail');
+      b.innerHTML = '<b>' + t[0].replace('&', '&amp;') + '</b><small>' + t[1] + '</small>';
+      b.addEventListener('click', function () {
+        if (open === b) { b.setAttribute('aria-expanded', 'false'); det.classList.remove('on'); open = null; return; }
+        if (open) open.setAttribute('aria-expanded', 'false');
+        open = b; b.setAttribute('aria-expanded', 'true');
+        det.innerHTML = '<p class="eyebrow" style="margin:0">' + st[0] + ' · ' + t[1] + '</p><h3 style="margin-top:6px">' + t[0].replace('&', '&amp;') + '</h3><dl><dt>Does</dt><dd>' + t[3] + '</dd><dt>Where</dt><dd>' + t[4] + '</dd><dt>Benefit</dt><dd>' + t[5] + '</dd></dl>';
+        det.classList.add('on');
+      });
+      d.appendChild(b);
+    });
+    chain.appendChild(d);
+  });
+
+  /* ---------- Galerie ---------- */
+  var GAL = [
+    [B + 'cockpit-uebersicht.jpg', 'Finance KPI cockpit', 'AC vs PY, plan and forecast on every card', 'wide'],
+    [B + 'vertrieb-zoom-small-multiples.jpg', 'Sales controlling', 'Zoom from one chart into small multiples', ''],
+    [B + 'vertrieb-darkmode.jpg', 'Dark mode', 'One click, same notation', ''],
+    [T + 'en-app-pnl.webp', 'P&L in the app', 'P&L with Δ columns and pins', ''],
+    [C + 'crm-pipeline.webp', 'CRM with Fabric Apps', 'Pipeline, writing to Fabric SQL, MCP for Claude', ''],
+    [T + 'zl-overview.webp', 'ZLATY LEV Sales', 'the result of the 49 minutes', 'half'],
+    [T + 'app-alle-47.webp', 'Showcase', '47 templates in one app', 'half']
+  ];
+  var gal = document.getElementById('gallery');
+  GAL.forEach(function (x) {
+    var f = document.createElement('figure'); if (x[3]) f.className = x[3];
+    f.innerHTML = '<button type="button" aria-label="' + x[1] + ' enlarge"><img loading="lazy" src="' + x[0] + '" alt="' + x[1] + ': ' + x[2] + '"></button><figcaption><b>' + x[1].replace('&', '&amp;') + '</b> · ' + x[2] + '</figcaption>';
+    f.querySelector('button').addEventListener('click', function () { openLb(x[0], x[1] + ' · ' + x[2]); });
+    gal.appendChild(f);
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lb = document.getElementById('lb'), lastFocus = null;
+  function openLb(src, cap) { lastFocus = document.activeElement; document.getElementById('lbimg').src = src; document.getElementById('lbimg').alt = cap; document.getElementById('lbcap').textContent = cap; lb.classList.add('on'); lb.tabIndex = -1; lb.focus(); }
+  function closeLb() { lb.classList.remove('on'); if (lastFocus) lastFocus.focus(); }
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('on')) closeLb(); });
+
+  /* ---------- Wegweiser ---------- */
+  var ans = {};
+  document.querySelectorAll('#quiz .opts').forEach(function (grp) {
+    grp.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        grp.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        ans[grp.dataset.q] = b.dataset.v; route();
+      });
+    });
+  });
+  function route() {
+    var rec = [], txt = '';
+    if (ans.case === 'no') { rec = ['zero']; txt = '<b>Zero.</b> Enablement first; along the way we find a use case worth an app together. Value follows once it is clear.'; }
+    else if (ans.skill === 'yes') { rec = ['hero']; txt = '<b>Hero.</b> You have the basics; with the right setup, two to three days cover enablement and PoC together.'; }
+    else if (ans.skill === 'some') { rec = ['zero', 'value']; txt = '<b>Zero + Value, combined.</b> Enablement runs on the PoC use case right away, so no day is lost on sample data.'; }
+    else if (ans.skill === 'no') { rec = ['zero', 'value']; txt = '<b>Zero, then Value.</b> Two days of enablement including setup and tools, then the PoC on your model.'; }
+    if (ans.tenant && ans.tenant !== 'yes' && txt) txt += ' <b>Important:</b> Fabric Apps is not (confirmed as) enabled yet. Mise en place sorts out tenant setting, region and permissions first.';
+    else if (txt) txt += ' Mise en place is always included.';
+    document.getElementById('qverdict').innerHTML = txt;
+    document.querySelectorAll('.tier').forEach(function (t) { t.classList.toggle('rec', rec.indexOf(t.dataset.tier) >= 0 || (ans.tenant && ans.tenant !== 'yes' && t.dataset.tier === 'pre' && rec.length)); });
+  }
+
+  /* ---------- App oder Bericht ---------- */
+  var NEEDS = [
+    ['Readers should explore freely: zoom, details on demand, own navigation', -2, 'App'],
+    ['Workflows in the UI: comments, approvals, write-back', -3, 'App'],
+    ['Own frame, phone layout, dark mode, share a view by URL', -1, 'App'],
+    ['Write data, not just read it (app database, SQL)', -2, 'App'],
+    ['PDF or PowerPoint export and subscriptions are a must', 3, 'Report'],
+    ['The business edits the report itself without code', 2, 'Report'],
+    ['Many readers should manage without Build permission on the model', 2, 'Report'],
+    ['Production with SLA, preview is not an option', 3, 'Report'],
+    ['Same numbers in app and report, same visuals', 0, 'both']
+  ];
+  var nd = document.getElementById('needs'), knob = document.getElementById('knob');
+  NEEDS.forEach(function (x, i) {
+    var l = document.createElement('label'); l.className = 'need';
+    l.innerHTML = '<input type="checkbox" data-i="' + i + '"><span>' + x[0] + '</span><span class="side">' + x[2] + '</span>';
+    l.querySelector('input').addEventListener('change', decide);
+    nd.appendChild(l);
+  });
+  function decide() {
+    var s = 0, app = 0, rep = 0, both = false;
+    nd.querySelectorAll('input').forEach(function (c) { if (!c.checked) return; var w = NEEDS[+c.dataset.i][1]; s += w; if (w < 0) app++; if (w > 0) rep++; if (w === 0) both = true; });
+    var pos = Math.max(6, Math.min(94, 50 + s * 6)); knob.style.left = pos + '%';
+    var t;
+    if (!app && !rep && !both) t = 'Nothing ticked yet.';
+    else if (both || (app && rep)) t = '<b>Both from one spec.</b> The app for interaction, the report for export, subscriptions and a broad audience. The dwg cli generates both with the same visuals, the parity test keeps them equal.';
+    else if (s < 0) t = '<b>Fabric app.</b> Here interaction makes the difference. A PoC shows whether permissions, capacity and preview status play along.';
+    else t = '<b>Power BI report.</b> For your requirements the report is the simpler route. The playbook with ChartKitchen and P&amp;L helps there just as well.';
+    document.getElementById('dverdict').innerHTML = t;
+  }
+  decide();
+
+  /* ---------- Readiness-Check ---------- */
+  var CHECK = [
+    ['Tenant', 'Fabric admin', [
+      ['Tenant setting “Fabric Apps” enabled', 'for the organisation or a security group'],
+      ['“Semantic Model Execute Queries REST API” enabled', 'Developer settings'],
+      ['Capacity region supports Fabric Apps', 'Fabric region availability'],
+      ['Git integration allowed for workspaces', 'optional, for the app item']]],
+    ['Capacity and licence', 'Fabric admin · procurement', [
+      ['Dev workspace on F, trial or P capacity', 'or deliberately the Pro route with its limits'],
+      ['Second workspace for test or production', 'proof: reproducible from the repo'],
+      ['Capacity Metrics app accessible', 'measure CU usage']]],
+    ['Permissions', 'BI team', [
+      ['Participants are Contributor, Member or Admin in the workspace', ''],
+      ['Read and Build on the semantic model', 'also for later readers'],
+      ['Workspace ID and item ID of the model are available', '']]],
+    ['Workstation', 'IT', [
+      ['Node.js LTS, Git, VS Code or terminal installed', ''],
+      ['Claude Code with access (company account or API)', 'data protection rules clarified'],
+      ['npm registry and GitHub reachable through the proxy', ''],
+      ['Browser sign-in to Fabric possible from the workstation', 'the Rayfin CLI prompts interactively']]],
+    ['Business', 'business owner', [
+      ['Use case, readers and the decision to trigger described', ''],
+      ['Measures with control values', 'e.g. total prior-year sales'],
+      ['Contact for sketch and acceptance named', '']]]
+  ];
+  var cl = document.getElementById('checklist'), saved = {};
+  try { saved = JSON.parse(store('z2v-check') || '{}') || {}; } catch (e) { saved = {}; }
+  var total = 0;
+  CHECK.forEach(function (gp, gi) {
+    var d = document.createElement('div'); d.className = 'cgroup';
+    d.innerHTML = '<h3>' + gp[0] + ' <small>' + gp[1] + '</small></h3>';
+    gp[2].forEach(function (it, ii) {
+      var id = gi + '-' + ii; total++;
+      var l = document.createElement('label'); l.className = 'citem';
+      l.innerHTML = '<input type="checkbox" data-id="' + id + '"' + (saved[id] ? ' checked' : '') + '><span>' + it[0] + (it[1] ? '<em>' + it[1] + '</em>' : '') + '</span>';
+      l.querySelector('input').addEventListener('change', function (e) { saved[id] = e.target.checked; store('z2v-check', JSON.stringify(saved)); ring(); });
+      d.appendChild(l);
+    });
+    cl.appendChild(d);
+  });
+  function ring() {
+    var done = cl.querySelectorAll('input:checked').length, p = Math.round(done / total * 100);
+    document.getElementById('ringc').setAttribute('stroke-dashoffset', (314.16 * (1 - done / total)).toFixed(1));
+    document.getElementById('ringc').setAttribute('stroke', p === 100 ? '#117865' : '#0D0D0D');
+    document.getElementById('pct').textContent = p + ' %';
+    document.getElementById('ringtxt').textContent = done === 0 ? 'Nothing ticked yet.' : p === 100 ? 'Ready. Day 1 can start with building.' : (total - done) + ' of ' + total + ' items open.';
+  }
+  ring();
+  document.getElementById('copyopen').addEventListener('click', function (e) {
+    var out = ['Zero to Value · open items for mise en place', ''];
+    CHECK.forEach(function (gp, gi) {
+      var o = gp[2].filter(function (it, ii) { return !saved[gi + '-' + ii]; });
+      if (o.length) { out.push(gp[0] + ' (' + gp[1] + ')'); o.forEach(function (it) { out.push('- [ ] ' + it[0] + (it[1] ? ' (' + it[1] + ')' : '')); }); out.push(''); }
+    });
+    var txt = out.join('\n'), btn = e.target;
+    function ok() { btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = 'Copy open items'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { window.prompt('Copy text:', txt); });
+    else window.prompt('Copy text:', txt);
+  });
+  document.getElementById('resetcheck').addEventListener('click', function () { saved = {}; store('z2v-check', '{}'); cl.querySelectorAll('input').forEach(function (c) { c.checked = false; }); ring(); });
+})();
+</script>
+</body>
+</html>
