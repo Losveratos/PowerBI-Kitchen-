@@ -3,7 +3,7 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
-## Unveröffentlicht
+## v0.15.1 (08.12.2026)
 
 - **Rundlauf mit der dwg cli** (`dwg-bridge.js`): `dwg mockup open` startet einen Server nur auf 127.0.0.1 und öffnet
   `mockup-kitchen.html?dwg=<url>&token=…`. MockupKitchen lädt dann den Stand von dort, zeigt keinen Einstieg und keine
