@@ -281,7 +281,12 @@ KITCHEN_CHROME = {
     "slicerInk": "#374151",      # .zone.filter .sl color
     "footerNavInk": "#475569",   # .zone.footer .nav span color
 }
-CHROME_COLOR_KEYS = tuple(KITCHEN_CHROME) + ("footerBackground",)
+# Tool 0.15: Oberflaechen-Stile bringen je Zone eigene Text- und Grundfarben mit.
+# Fehlen sie, gilt die bisherige Herleitung (Filtertext und Fusstext = muted,
+# Nav-Leiste = ink mit weisser Schrift).
+ZONE_COLOR_KEYS = ("panelInk", "footerInk", "navBackground", "navInk")
+CHROME_COLOR_KEYS = tuple(KITCHEN_CHROME) + ("footerBackground",) + ZONE_COLOR_KEYS
+HEADER_RULES = ("line", "shadow", "none")
 
 # Szenario-Farben der IBCS-Skizzen (assets/mockup/sketches.js -> theme(): ac, py,
 # plf/pls = PL-Fuellung/-Umriss, fcc = FC). Hell und dunkel.
@@ -537,6 +542,10 @@ def normalise_typography(value):
             out[key] = num
     if isinstance(value.get("basis"), str) and value["basis"].strip():
         out["basis"] = value["basis"].strip()
+    # Tool 0.15: "auto" = Groessen aus Seiten- und Kachelgroesse abgeleitet (die
+    # Werte stehen schon fertig in der Spec), "manual" = von Hand gesetzt.
+    if value.get("mode") in ("auto", "manual"):
+        out["mode"] = value["mode"]
     return out
 
 
@@ -813,6 +822,10 @@ def normalise_design(design: dict) -> dict:
     for key in CHROME_COLOR_KEYS:
         if isinstance(given.get(key), str) and HEX_RX.match(given[key]):
             design["colors"][key] = given[key]
+    # Tool 0.15: Kante unter dem Kopfband (line | shadow | none). Nur normalisieren,
+    # wenn gesetzt (Hash, siehe sourceReport); unbekannte Werte fallen weg.
+    if "headerRule" in design and design["headerRule"] not in HEADER_RULES:
+        design.pop("headerRule")
     design["accent"] = accent
     design["pageBackground"] = page_bg
     design["tileBackground"] = tile_bg

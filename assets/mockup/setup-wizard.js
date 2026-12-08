@@ -28,13 +28,17 @@
   // Kacheltitel liegen unter tpl.t.wz*: markTemplate() erkennt sie dann als Standardtext, ein Sprachwechsel übersetzt sie mit
   Object.assign(I.dict.de, {
     'tip.new': 'Neues Projekt mit dem Start-Assistenten: Ziel, Auflösung, Daten, Use Case, Seiten und Filter wählen oder ohne Voreinstellung starten. Ein geänderter Entwurf wird erst nach Rückfrage ersetzt.',
-    'mkw.title': 'Neues Projekt', 'mkw.sub': 'Sechs kurze Fragen, dann steht das Grundgerüst. Jede Frage hat eine Vorgabe, du kannst jederzeit überspringen.',
+    'mkw.title': 'Neues Projekt', 'mkw.sub': 'Sieben kurze Fragen, dann steht das Grundgerüst. Jede Frage hat eine Vorgabe, du kannst jederzeit überspringen.',
     'mkw.blank': 'Start ohne Voreinstellung', 'mkw.blankSub': 'Eine leere Seite (2 × 2), Power BI, Full HD',
     'mkw.back': 'Zurück', 'mkw.next': 'Weiter', 'mkw.skip': 'Überspringen', 'mkw.skipTip': 'Restliche Fragen mit der Vorgabe beantworten und zur Vorschau springen',
     'mkw.create': 'Projekt anlegen', 'mkw.createReplace': 'Entwurf ersetzen und anlegen', 'mkw.close': 'Schließen, nichts ändern',
     'mkw.progress': 'Schritt {i} von {n}', 'mkw.lang': 'English',
     'mkw.replace': 'Der aktuelle Entwurf ({n} Kacheln auf {p} Seiten) wird ersetzt. Strg+Z holt ihn zurück, das geladene Modell bleibt.',
-    'mkw.step.target': 'Ziel', 'mkw.step.res': 'Auflösung', 'mkw.step.data': 'Daten', 'mkw.step.usecase': 'Use Case', 'mkw.step.pages': 'Seiten', 'mkw.step.filter': 'Filter', 'mkw.step.preview': 'Vorschau',
+    'mkw.step.target': 'Ziel', 'mkw.step.res': 'Auflösung', 'mkw.step.data': 'Daten', 'mkw.step.usecase': 'Use Case', 'mkw.step.pages': 'Seiten', 'mkw.step.filter': 'Filter', 'mkw.step.look': 'Oberfläche', 'mkw.step.preview': 'Vorschau',
+    'mkw.q.look': 'Wie sollen die Zonen zueinander aussehen?', 'mkw.h.look': 'Töne für Seite, Kacheln, Kopfband, Filterbereich, Navigation und Fußleiste, dazu Linien, Ecken und Schatten. Ändern geht später im Reiter Design.',
+    'mkw.look.live': 'So sieht Seite 1 aus', 'mkw.look.custom': 'Eigene Farben je Zone', 'mkw.look.customHint': 'Die Schrift jeder Zone wählt das Tool passend zur Fläche. Feiner einstellen geht im Reiter Design.',
+    'mkw.pv.look': 'Oberfläche',
+    'mkw.res.uhd': 'Ultra HD', 'mkw.res.uhd.sub': '3840 × 2160 · große Bildschirme und Wände',
     'mkw.q.target': 'Wofür entsteht der Entwurf?', 'mkw.h.target': 'Das Ziel legt Navigation, Rahmen und Kennzeichen fest. Wechseln geht später über die Pille oben.',
     'mkw.q.res': 'Welche Auflösung hat die Seite?', 'mkw.h.res': 'Schriften und Abstände skalieren mit. Ändern geht später im Reiter Design.',
     'mkw.q.data': 'Mit welchen Daten?', 'mkw.h.data': 'Demo-Modelle bringen Felder mit DAX in DE und EN. Ein eigenes Modell bleibt im Browser.',
@@ -104,13 +108,17 @@
   });
   if (I.dict.en) Object.assign(I.dict.en, {
     'tip.new': 'New project with the start assistant: choose target, resolution, data, use case, pages and filters, or start without presets. A changed draft is only replaced after you confirm.',
-    'mkw.title': 'New project', 'mkw.sub': 'Six short questions, then the frame is ready. Every question has a default, and you can skip at any time.',
+    'mkw.title': 'New project', 'mkw.sub': 'Seven short questions, then the frame is ready. Every question has a default, and you can skip at any time.',
     'mkw.blank': 'Start without presets', 'mkw.blankSub': 'One empty page (2 × 2), Power BI, Full HD',
     'mkw.back': 'Back', 'mkw.next': 'Next', 'mkw.skip': 'Skip', 'mkw.skipTip': 'Answer the remaining questions with the defaults and go to the preview',
     'mkw.create': 'Create project', 'mkw.createReplace': 'Replace draft and create', 'mkw.close': 'Close without changes',
     'mkw.progress': 'Step {i} of {n}', 'mkw.lang': 'Deutsch',
     'mkw.replace': 'The current draft ({n} tiles on {p} pages) will be replaced. Ctrl+Z brings it back, the loaded model stays.',
-    'mkw.step.target': 'Target', 'mkw.step.res': 'Resolution', 'mkw.step.data': 'Data', 'mkw.step.usecase': 'Use case', 'mkw.step.pages': 'Pages', 'mkw.step.filter': 'Filters', 'mkw.step.preview': 'Preview',
+    'mkw.step.target': 'Target', 'mkw.step.res': 'Resolution', 'mkw.step.data': 'Data', 'mkw.step.usecase': 'Use case', 'mkw.step.pages': 'Pages', 'mkw.step.filter': 'Filters', 'mkw.step.look': 'Surface', 'mkw.step.preview': 'Preview',
+    'mkw.q.look': 'How should the zones look next to each other?', 'mkw.h.look': 'Tones for page, tiles, header, filter area, navigation and footer, plus lines, corners and shadow. Change it later on the Design tab.',
+    'mkw.look.live': 'This is page 1', 'mkw.look.custom': 'Custom colours per zone', 'mkw.look.customHint': 'The tool picks the text colour of each zone to match its surface. Fine-tune it on the Design tab.',
+    'mkw.pv.look': 'Surface',
+    'mkw.res.uhd': 'Ultra HD', 'mkw.res.uhd.sub': '3840 × 2160 · large screens and video walls',
     'mkw.q.target': 'What is the draft for?', 'mkw.h.target': 'The target sets navigation, frame and markers. You can switch later with the pill at the top.',
     'mkw.q.res': 'Which resolution does the page have?', 'mkw.h.res': 'Fonts and spacing scale along. Change it later on the Design tab.',
     'mkw.q.data': 'Which data?', 'mkw.h.data': 'Demo models come with fields and DAX in German and English. Your own model stays in the browser.',
@@ -178,10 +186,11 @@
   });
 
   // ------------------------------------------------------------------ Bausteine
-  const STEPS = ['target', 'res', 'data', 'usecase', 'pages', 'filter', 'preview'];
+  const STEPS = ['target', 'res', 'data', 'usecase', 'pages', 'filter', 'look', 'preview'];
   const TARGETS = (MK.TARGETS || ['pbi', 'app', 'wire']);
   const RES = {
     fhd: { w: 1920, h: 1080, preset: '1920x1080' },
+    uhd: { w: 3840, h: 2160, preset: '3840x2160' },     // ab 0.15.0; Schriften, Abstände und Raster skalieren mit Faktor 3
     hd: { w: 1280, h: 720, preset: '1280x720' },
     r43: { w: 1280, h: 960, preset: '1280x960' },
     phone: { w: 1080, h: 1920, preset: '1080x1920@400', base: 400 },   // wie die Handy-Vorlage (Faktor 2,7)
@@ -307,13 +316,15 @@
   function defaults() {
     const s = curState();
     const data = ownModel(s) ? { mode: 'keep' } : { mode: 'demo', demo: (s && s.demoId && CAT.demoModels.some(m => m.id === s.demoId)) ? s.demoId : 'controlling' };
-    const w = { target: 'pbi', res: 'fhd', data, usecase: themeForData(data), count: 3, kinds: [], filter: 'right', scheme: 'kitchen', touched: {} };
+    const w = { target: 'pbi', res: 'fhd', data, usecase: themeForData(data), count: 3, kinds: [], filter: 'right', scheme: 'kitchen', look: 'kitchen', lookCustom: null, touched: {} };
     w.filter = defaultFilter(w); return w;
   }
   // Abhängige Vorgaben nachziehen, solange die Frage nicht selbst beantwortet wurde
   function settle(w) {
     if (!w.touched.usecase) w.usecase = themeForData(w.data);
     if (!w.touched.filter) w.filter = defaultFilter(w);
+    // Oberfläche (0.15.0): zum Farbschema „Klar" passt „Hell und fein", sonst Kitchen
+    if (!w.touched.look) w.look = w.scheme === 'clean' ? 'fine' : 'kitchen';
     // Handy: die Tab-Leiste trägt fünf Seiten, weitere Navigationsseiten gehen ins Burger-Menü (wie die dwg-Handy-Shell)
     if (tabOverflow(w)) w.filter = 'burger';
     return w;
@@ -375,6 +386,15 @@
       p.theme.dims.forEach(d => { if (c.filter.fields.length >= 3) return; const fld = resolve(s, d); if (fld && !c.filter.fields.some(x => x.table === fld.table && x.name === fld.name)) c.filter.fields.push(fld); });
     }
   }
+  // Oberfläche im Assistenten: Design wie nach dem Anlegen (Akzent je Farbschema), daraus die Zonentöne
+  const LOOK_IDS = ['kitchen', 'fine', 'calm', 'contrast', 'framed', 'dark', 'custom'];
+  function lookCustomOf(w) { return Object.assign({ pageBg: '#F2F3F5', tileBg: '#FFFFFF', headerBg: '#FFFFFF', filterBg: '#E6E8EC', navBg: '#E6E8EC', footerBg: '#F2F3F5', line: '#DADDE2', headerRule: 'shadow' }, w.lookCustom || {}); }
+  function lookDesign(w, id) {
+    const d = { accent: w.scheme === 'clean' ? '#404040' : '#C25A2D', radius: 8, tile: 'border', pageBg: 'light', header: 'light', tileBg: '#FFFFFF', ink: '#0F1E2E' };
+    if (MK.surface) MK.surface.apply(d, (id || w.look) === 'custom' ? 'custom' : (id || w.look), (id || w.look) === 'custom' ? lookCustomOf(w) : null);
+    return d;
+  }
+  function lookOf(w, id) { return MK.surface ? MK.surface.of(lookDesign(w, id)) : null; }
   function build(w) {
     const p = plan(w); let pages = 0;
     MK.reset(s => {
@@ -400,6 +420,8 @@
         s.chrome.header.title = t(key); s.chrome.header.dflt = Object.assign({}, s.chrome.header.dflt, { title: key });
       }
       if (w.scheme === 'clean' && window.MK_APPMODE) window.MK_APPMODE.applyScheme('clean');
+      // Oberfläche zuletzt: sie legt Töne, Linien, Ecken und Schatten aller Zonen fest
+      if (MK.surface) MK.surface.apply(s.design, w.look === 'custom' ? 'custom' : w.look, w.look === 'custom' ? lookCustomOf(w) : null);
       try { MK.fitZoom(); } catch (e) { /* Ansicht folgt beim Rendern */ }
     });
     return { pages, target: w.target };
@@ -412,7 +434,7 @@
     });
   }
 
-  const API = { MAX_PAGES, DEF_KINDS, slots, STEPS, THEMES, RES, KINDS, FILTERS, defaults, settle, plan, check, treeFor, phonify, build, blank, open: () => {} };
+  const API = { MAX_PAGES, DEF_KINDS, slots, STEPS, THEMES, RES, KINDS, FILTERS, LOOK_IDS, defaults, settle, plan, check, treeFor, phonify, build, blank, lookOf, open: () => {} };
   window.MK_WIZARD = API;
 
   // ------------------------------------------------------------------ Oberfläche
@@ -496,6 +518,23 @@
   .mkw-page .z.hd span{height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
   .mkw-page .z.hd span.t{background:#fff;width:28%}
   .mkw-page .z.hd span.act{background:var(--accent)}
+  .mkw-page .z.hd.lk span{background:currentColor;opacity:.35}
+  .mkw-page .z.hd.lk span.t{opacity:1}
+  .mkw-page .z.hd.lk span.act{opacity:1}
+  .mkw-page .z.hd.lk .bg span{background:currentColor;opacity:1}
+  .mkw-look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+  @media (max-width:1100px){.mkw-look{grid-template-columns:1fr}}
+  .mkw-look .mkw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mkw-look .mkw-card .art{height:auto;padding:0;background:none;border:0}
+  .mkw-look .mkw-card .art svg{width:100%;height:auto}
+  .mkw-live{position:sticky;top:0;display:flex;flex-direction:column;gap:10px}
+  .mkw-live h4{margin:0;font-size:12px;font-weight:600;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.05em}
+  .mkw-cr{display:flex;flex-wrap:wrap;gap:5px;font-size:11.5px}
+  .mkw-cr span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--bg-card)}
+  .mkw-cr span.bad{border-color:#E6C86E;background:#FFF8DC;color:#5A4500}
+  .mkw-cz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:4px}
+  .mkw-cz label{display:flex;align-items:center;gap:8px;font-size:12.5px}
+  .mkw-cz input{width:38px;height:26px;padding:1px;border:1px solid var(--line-strong);border-radius:6px;background:#fff}
   .mkw-page .z.hd .bg{width:12px;height:9px;display:flex;flex-direction:column;justify-content:space-between}
   .mkw-page .z.hd .bg span{height:1.5px;background:#fff;border-radius:1px;width:100%}
   .mkw-page .z.ft{background:#ECEBE5;border:1px dashed #C9C6BA}
@@ -576,22 +615,37 @@
     const hdH = Math.max(9, Math.round(H * (phone ? 0.055 : 0.08))); const navPages = p.pages.filter(x => x.role === 'nav');
     const f = w.filter; const pad = Math.max(3, Math.round(boxW * 0.015)); let cx = pad, cy = hdH + pad, cw = boxW - 2 * pad, ch = H - hdH - 2 * pad; let z = '';
     const navInHeader = !phone && w.target !== 'app'; const burger = w.target === 'app' || f === 'burger';
-    z += `<div class="z hd" style="left:0;top:0;width:${boxW}px;height:${hdH}px">${burger ? '<span class="bg"><span></span><span></span><span></span></span>' : ''}<span class="t"></span>${navInHeader && navPages.length > 1 ? '<span style="flex:1;background:none"></span>' + navPages.map(x => `<span style="width:${Math.max(8, boxW * 0.07)}px" class="${x === pg ? 'act' : ''}"></span>`).join('') : ''}</div>`;
-    if (phone && navPages.length > 1) { const fh = Math.round(H * 0.05); ch -= fh; z += `<div class="z fo" style="left:0;top:${H - fh}px;width:${boxW}px;height:${fh}px">${navPages.slice(0, TAB_MAX).map(x => `<span class="${x === pg ? 'act' : ''}"></span>`).join('')}</div>`; }
-    if (f === 'right' || f === 'left') { const fw = Math.round(cw * (phone ? 0.3 : 0.13)); z += `<div class="z ft" style="left:${f === 'left' ? cx : cx + cw - fw}px;top:${cy}px;width:${fw}px;height:${ch}px"></div>`; if (f === 'left') cx += fw + pad; cw -= fw + pad; }
+    // Zonentöne der gewählten Oberfläche (0.15.0), als Inline-Stil über den Grundfarben der Vorschau
+    const sf = lookOf(w); const hs = sf ? `;background:${sf.header.bg};color:${sf.header.ink}${sf.header.rule === 'line' ? `;border-bottom:1px solid ${sf.line}` : sf.header.rule === 'shadow' ? ';box-shadow:0 1px 3px rgba(15,30,46,.14);z-index:1' : ''}` : '';
+    const fs = sf ? `;background:${sf.filter.bg};border:0;${f === 'left' ? 'border-right' : f === 'top' ? 'border-bottom' : 'border-left'}:1px solid ${sf.filter.line}` : '';
+    const ts = sf ? `;background:${sf.tile.bg};border-radius:${Math.min(5, Math.round((sf.tile.radius || 0) / 2.5))}px;${sf.tile.style === 'border' ? `border-color:${sf.tile.line}` : sf.tile.style === 'shadow' ? 'border-color:transparent;box-shadow:0 1px 3px rgba(15,30,46,.12)' : 'border-color:transparent'}` : '';
+    z += `<div class="z hd${sf ? ' lk' : ''}" style="left:0;top:0;width:${boxW}px;height:${hdH}px${hs}">${burger ? '<span class="bg"><span></span><span></span><span></span></span>' : ''}<span class="t"></span>${navInHeader && navPages.length > 1 ? '<span style="flex:1;background:none"></span>' + navPages.map(x => `<span style="width:${Math.max(8, boxW * 0.07)}px" class="${x === pg ? 'act' : ''}"></span>`).join('') : ''}</div>`;
+    let footH = 0;
+    if (phone && navPages.length > 1) { const fh = Math.round(H * 0.05); ch -= fh; footH = fh; z += `<div class="z fo" style="left:0;top:${H - fh}px;width:${boxW}px;height:${fh}px">${navPages.slice(0, TAB_MAX).map(x => `<span class="${x === pg ? 'act' : ''}"></span>`).join('')}</div>`; }
+    // Mit Oberfläche: Fußleiste als Band unten, Filterbereich bündig am Rand (wie auf der Seite), sonst die bisherige Skizze
+    if (sf && !(phone && navPages.length > 1)) { const fh = Math.max(3, Math.round(H * 0.028)); ch -= fh; footH = fh; z += `<div class="z" style="left:0;top:${H - fh}px;width:${boxW}px;height:${fh}px;background:${sf.footer.bg};border-top:1px solid ${sf.footer.line}"></div>`; }
+    if (sf && (f === 'right' || f === 'left')) { const fw = Math.round(boxW * (phone ? 0.3 : 0.13)); z += `<div class="z ft" style="left:${f === 'left' ? 0 : boxW - fw}px;top:${hdH}px;width:${fw}px;height:${H - hdH - footH}px${fs}"></div>`; if (f === 'left') cx += fw; cw -= fw; }
+    else if (sf && f === 'top') { const fh = Math.round(H * 0.06); z += `<div class="z ft" style="left:0;top:${hdH}px;width:${boxW}px;height:${fh}px${fs}"></div>`; cy += fh; ch -= fh; }
+    else if (f === 'right' || f === 'left') { const fw = Math.round(cw * (phone ? 0.3 : 0.13)); z += `<div class="z ft" style="left:${f === 'left' ? cx : cx + cw - fw}px;top:${cy}px;width:${fw}px;height:${ch}px"></div>`; if (f === 'left') cx += fw + pad; cw -= fw + pad; }
     else if (f === 'top') { const fh = Math.round(H * 0.06); z += `<div class="z ft" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${fh}px"></div>`; cy += fh + pad; ch -= fh + pad; }
     const out = rects(pg.tree, { x: cx, y: cy, w: cw, h: ch }, Math.max(2, Math.round(boxW * 0.008)), []);
     const tiles = out.map((o, i) => {
       const v = o.node.visual; const r = o.r; const st = `left:${r.x.toFixed(1)}px;top:${r.y.toFixed(1)}px;width:${r.w.toFixed(1)}px;height:${r.h.toFixed(1)}px`;
-      if (!v) return `<div class="tl empty" style="${st}"></div>`;
+      if (!v) return `<div class="tl empty" style="${st}${sf ? `;border-radius:${Math.min(5, Math.round((sf.tile.radius || 0) / 2.5))}px` : ''}"></div>`;
       const def = CAT.byId[v.kind] || {}; const na = def.targets && !def.targets.includes(w.target);
       let sk = '';
       if (window.MK_SKETCH && r.w > 34 && r.h > 22) { try { sk = window.MK_SKETCH(def.sketch || v.kind, Math.round(r.w), Math.round(r.h), { scenario: v.scenario || 'AC/PL', seed: idx * 7 + i, lang: I.lang, fontScale: 0.6 }); } catch (e) { sk = ''; } }
-      return `<div class="tl${na ? ' na' : ''}" style="${st}" title="${esc((v.title || def.label || '') + (na ? ' · ' + t('mkw.pv.na', { n: 1, t: t('target.' + w.target), k: def.label || v.kind }) : ''))}">${sk}</div>`;
+      return `<div class="tl${na ? ' na' : ''}" style="${st}${na ? '' : ts}" title="${esc((v.title || def.label || '') + (na ? ' · ' + t('mkw.pv.na', { n: 1, t: t('target.' + w.target), k: def.label || v.kind }) : ''))}">${sk}</div>`;
     }).join('');
-    return `<div class="mkw-page" style="width:${boxW}px;height:${H}px">${z}${tiles}</div>`;
+    return `<div class="mkw-page" style="width:${boxW}px;height:${H}px${sf ? ';background:' + sf.page : ''}">${z}${tiles}</div>`;
   }
 
+  function lookLive(w) {
+    const p = plan(w); const box = w.res === 'phone' ? 190 : 470;
+    const cr = MK.surface ? MK.surface.contrast(lookDesign(w), { filter: { on: w.filter !== 'none' }, nav: { on: false }, footer: { on: true } }) : [];
+    const loc = I.lang === 'en' ? 'en' : 'de';
+    return `<h4>${esc(t('mkw.look.live'))}</h4>${pageHtml(w, p, p.pages[0], 0, box)}<p class="lead" style="margin:0">${esc(t('look.check'))}</p><div class="mkw-cr">${cr.map(x => `<span class="${x.ok ? '' : 'bad'}">${esc(t('look.z.' + x.zone))} ${x.ratio.toLocaleString(loc)}:1 ${x.ok ? '✓' : '⚠'}</span>`).join('')}</div>`;
+  }
   function stepVal(k) {
     const w = W; if (!w) return '';
     if (k === 'target') return t('target.' + w.target);
@@ -600,6 +654,7 @@
     if (k === 'usecase') return t('mkw.uc.' + w.usecase);
     if (k === 'pages') return slots(w).map(x => t('mkw.pk.' + x)).join(' · ');
     if (k === 'filter') return t('mkw.f.' + w.filter);
+    if (k === 'look') return t('look.s.' + w.look);
     return '';
   }
   function renderRail() {
@@ -658,6 +713,18 @@
       h += `<div class="mkw-sec">${esc(t('mkw.f.more'))}</div><div class="mkw-row" role="radiogroup" aria-label="${esc(t('mkw.f.more'))}">${more.map(f => `<button type="button" class="mkw-chip" role="radio" data-k="filter" data-v="${f}" aria-checked="${w.filter === f}" title="${esc(t('mkw.f.' + f + '.sub'))}">${esc(t('mkw.f.' + f))}</button>`).join('')}</div>`;
       if (tabOverflow(w)) h += `<p class="mkw-note info">${esc(t('mkw.pg.tabs'))}</p>`;
       else if (w.res === 'phone' && ['left', 'right', 'top'].includes(w.filter)) h += `<p class="mkw-note warn">${esc(t('mkw.f.phoneWarn'))}</p>`;
+    } else if (k === 'look') {
+      // Stilkarten links (kleine Skizze je Stil), rechts Seite 1 in der gewählten Oberfläche und der Kontrast je Zone
+      const fl = w.filter === 'burger' ? 'none' : w.filter;
+      h += `<div class="mkw-look"><div><div class="mkw-grid" role="radiogroup" aria-label="${esc(t('mkw.q.look'))}">${LOOK_IDS.map(id => { const sf = lookOf(w, id);
+        return opt('look', id, t('look.s.' + id), t('look.d.' + id), sf && MK.surface.art ? `<span class="art">${MK.surface.art(sf, { w: 160, h: 90, filter: fl })}</span>` : '', { on: w.look === id, sm: true }); }).join('')}</div>`;
+      if (w.look === 'custom') {
+        const c = lookCustomOf(w); const F = (key, lab) => `<label><input type="color" data-lc="${key}" value="${String(c[key]).toLowerCase()}">${esc(lab)}</label>`;
+        h += `<div class="mkw-sec">${esc(t('mkw.look.custom'))}</div><div class="mkw-cz">${F('pageBg', t('look.z.page'))}${F('tileBg', t('look.z.tile'))}${F('headerBg', t('look.z.header'))}${F('filterBg', t('look.z.filter'))}${F('navBg', t('look.z.nav'))}${F('footerBg', t('look.z.footer'))}${F('line', t('look.z.line'))}</div>`;
+        h += `<div class="mkw-sec">${esc(t('look.rule'))}</div><div class="mkw-row" role="radiogroup" aria-label="${esc(t('look.rule'))}">${['line', 'shadow', 'none'].map(r => `<button type="button" class="mkw-chip" role="radio" data-k="lookRule" data-v="${r}" aria-checked="${c.headerRule === r}">${esc(t('look.rule' + r[0].toUpperCase() + r.slice(1)))}</button>`).join('')}</div>`;
+        h += `<p class="lead" style="margin:8px 0 0">${esc(t('mkw.look.customHint'))}</p>`;
+      }
+      h += `</div><div class="mkw-live" id="mkwLive">${lookLive(w)}</div></div>`;
     } else {
       const p = plan(w); const c = check(w, p); const box = w.res === 'phone' ? 150 : (p.pages.length === 1 ? 560 : 330);
       h += `<div class="mkw-sum">${STEPS.slice(0, -1).map((s, i) => `<button type="button" data-step="${i}"><small>${esc(t('mkw.pv.' + s))}</small><b>${esc(stepVal(s))}</b></button>`).join('')}</div>`;
@@ -715,9 +782,16 @@
     else if (k === 'usecase') { W.usecase = v; W.touched.usecase = true; }
     else if (k === 'count') { W.count = countOf({ count: v }); }
     else if (k === 'filter') { W.filter = v; W.touched.filter = true; }   // bei Tab-Überlauf setzt settle() wieder das Burger-Menü
+    else if (k === 'look') { W.look = v; W.touched.look = true; }
+    else if (k === 'lookRule') { W.lookCustom = Object.assign({}, lookCustomOf(W), { headerRule: v }); }
     settle(W); render();
     const again = $(`[data-k="${k}"][data-v="${CSS.escape(v)}"]`, dlg); if (again) again.focus({ preventScroll: true });
   });
+  // Eigene Farben je Zone (Schritt Oberfläche): Vorschau sofort nachziehen, Fokus bleibt im Farbfeld
+  // input: nur die Vorschau rechts (der Farbwähler bleibt offen), change: alles neu (Karte „Eigene" zeigt die neuen Töne)
+  dlg.addEventListener('input', e => { const el = e.target.closest && e.target.closest('[data-lc]'); if (!el || !W) return; W.lookCustom = Object.assign({}, lookCustomOf(W)); W.lookCustom[el.dataset.lc] = el.value.toUpperCase();
+    const lv = $('#mkwLive', dlg); if (lv) lv.innerHTML = lookLive(W); });
+  dlg.addEventListener('change', e => { const el = e.target.closest && e.target.closest('[data-lc]'); if (!el || !W) return; const key = el.dataset.lc; render(); const again = dlg.querySelector(`[data-lc="${key}"]`); if (again) again.focus({ preventScroll: true }); });
   dlg.addEventListener('dblclick', e => { const c = e.target.closest('.mkw-card'); if (c && !e.target.closest('[data-pick]')) $('#mkwGo', dlg).click(); });
   dlg.addEventListener('keydown', e => {
     if (arrow(e)) return;

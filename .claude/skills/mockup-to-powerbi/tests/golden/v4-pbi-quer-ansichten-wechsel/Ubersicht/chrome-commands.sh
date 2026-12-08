@@ -128,7 +128,7 @@ pbir set "Test.Report/Übersicht.Page/chrome_chip_1.Visual.outline.show" --value
 pbir set "Test.Report/Übersicht.Page/chrome_chip_1.Visual.outline.lineColor" --value "#0F1E2E"
 pbir set "Test.Report/Übersicht.Page/chrome_chip_1.Visual.outline.transparency" --value 65
 pbir set "Test.Report/Übersicht.Page/chrome_chip_1.Visual.outline.weight" --value 1
-pbir set "Test.Report/Übersicht.Page/chrome_chip_1.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Übersicht.Page/chrome_chip_1.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Übersicht.Page/chrome_chip_1.Visual.shape.default.tileShape" --value rectangleRounded
 pbir set "Test.Report/Übersicht.Page/chrome_chip_1.Visual.shape.default.rectangleRoundedCurve" --value 15
 pbir set "Test.Report/Übersicht.Page/chrome_chip_1.Visual.text.show" --value true
@@ -144,7 +144,7 @@ pbir set "Test.Report/Übersicht.Page/chrome_chip_2.Visual.outline.show" --value
 pbir set "Test.Report/Übersicht.Page/chrome_chip_2.Visual.outline.lineColor" --value "#0F1E2E"
 pbir set "Test.Report/Übersicht.Page/chrome_chip_2.Visual.outline.transparency" --value 65
 pbir set "Test.Report/Übersicht.Page/chrome_chip_2.Visual.outline.weight" --value 1
-pbir set "Test.Report/Übersicht.Page/chrome_chip_2.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Übersicht.Page/chrome_chip_2.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Übersicht.Page/chrome_chip_2.Visual.shape.default.tileShape" --value rectangleRounded
 pbir set "Test.Report/Übersicht.Page/chrome_chip_2.Visual.shape.default.rectangleRoundedCurve" --value 15
 pbir set "Test.Report/Übersicht.Page/chrome_chip_2.Visual.text.show" --value true
@@ -177,7 +177,7 @@ pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual.outline.show" --va
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual.outline.lineColor" --value "#0F1E2E"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual.outline.transparency" --value 75
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual.outline.weight" --value 1
-pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual.shape.default.tileShape" --value rectangleRounded
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual.shape.default.rectangleRoundedCurve" --value 9
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual.text.show" --value true
@@ -194,7 +194,7 @@ pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual.outline.show" --va
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual.outline.lineColor" --value "#0F1E2E"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual.outline.transparency" --value 75
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual.outline.weight" --value 1
-pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual.shape.default.tileShape" --value rectangleRounded
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual.shape.default.rectangleRoundedCurve" --value 9
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual.text.show" --value true
@@ -211,7 +211,7 @@ pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual.outline.show" --va
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual.outline.lineColor" --value "#0F1E2E"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual.outline.transparency" --value 75
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual.outline.weight" --value 1
-pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual.shape.default.tileShape" --value rectangleRounded
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual.shape.default.rectangleRoundedCurve" --value 9
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual.text.show" --value true
@@ -244,7 +244,7 @@ pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual.outline.show" --va
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual.outline.lineColor" --value "#0F1E2E"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual.outline.transparency" --value 75
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual.outline.weight" --value 1
-pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual.shape.default.tileShape" --value rectangleRounded
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual.shape.default.rectangleRoundedCurve" --value 9
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual.text.show" --value true
@@ -261,7 +261,7 @@ pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual.outline.show" --va
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual.outline.lineColor" --value "#0F1E2E"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual.outline.transparency" --value 75
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual.outline.weight" --value 1
-pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual.shape.default.tileShape" --value rectangleRounded
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual.shape.default.rectangleRoundedCurve" --value 9
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual.text.show" --value true
@@ -278,7 +278,7 @@ pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual.outline.show" --va
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual.outline.lineColor" --value "#0F1E2E"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual.outline.transparency" --value 75
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual.outline.weight" --value 1
-pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual.shape.default.tileShape" --value rectangleRounded
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual.shape.default.rectangleRoundedCurve" --value 9
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual.text.show" --value true
@@ -338,7 +338,7 @@ pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.outline.show" --
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.show" --value true
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.text" --value "Stand: TT.MM.JJJJ · Quelle: DWH · Kontakt: Controlling"
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.fontSize" --value 11.5
-pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.horizontalAlignment" --value left
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.verticalAlignment" --value middle
 pbir set "Test.Report/Übersicht.Page/chrome_footer_text.Visual.text.default.leftMargin" --value 0
@@ -358,19 +358,19 @@ pbir set "Test.Report/Übersicht.Page/mk_07s584h_v2.Visual.dropShadow.show" --va
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_v2.Visual.border.radius" --value 12
 
 # Typografie aus design.typography: Titel 13.5 pt, Untertitel 10.5 pt (Kacheln mit eigener Skalierung weichen ab)
-pbir set "Test.Report/Übersicht.Page/mk_07s584h_v2.Visual.title.fontSize" --value 13.5
-pbir set "Test.Report/Übersicht.Page/mk_07s584h_v2.Visual.subTitle.fontSize" --value 10.5
+pbir set "Test.Report/Übersicht.Page/mk_07s584h_v2.Visual.title.fontSize" --value 16
+pbir set "Test.Report/Übersicht.Page/mk_07s584h_v2.Visual.subTitle.fontSize" --value 13
 
 # Optik aus dem Kitchen: IBCS-Skizzen ohne Legende, Wertachse und Gitter, mit Werten und Szenariofarben (AC #404040, PY #B3B3B3, PL Umriss); Power-BI-Klassiker mit gepunktetem Gitter
 pbir set "Test.Report/Übersicht.Page/mk_07s584h_v2.Visual.title.show" --value false
 
-# Slicer im Kitchen-Kasten: Rahmen #D9D6CC, Kopf an, Container-Titel aus
+# Slicer im Kitchen-Kasten: Rahmen #CCCDCC, Kopf an, Container-Titel aus
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Region_p1.Visual.title.show" --value false
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Region_p1.Visual.background.show" --value true
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Region_p1.Visual.background.color" --value "#FFFFFF"
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Region_p1.Visual.background.transparency" --value 0
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Region_p1.Visual.border.show" --value true
-pbir set "Test.Report/Übersicht.Page/mk_slicer_Region_p1.Visual.border.color" --value "#D9D6CC"
+pbir set "Test.Report/Übersicht.Page/mk_slicer_Region_p1.Visual.border.color" --value "#CCCDCC"
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Region_p1.Visual.border.width" --value 1
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Region_p1.Visual.border.radius" --value 6
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Region_p1.Visual.dropShadow.show" --value false
@@ -385,7 +385,7 @@ pbir set "Test.Report/Übersicht.Page/mk_slicer_Year_p1.Visual.background.show" 
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Year_p1.Visual.background.color" --value "#FFFFFF"
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Year_p1.Visual.background.transparency" --value 0
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Year_p1.Visual.border.show" --value true
-pbir set "Test.Report/Übersicht.Page/mk_slicer_Year_p1.Visual.border.color" --value "#D9D6CC"
+pbir set "Test.Report/Übersicht.Page/mk_slicer_Year_p1.Visual.border.color" --value "#CCCDCC"
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Year_p1.Visual.border.width" --value 1
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Year_p1.Visual.border.radius" --value 6
 pbir set "Test.Report/Übersicht.Page/mk_slicer_Year_p1.Visual.dropShadow.show" --value false

@@ -127,7 +127,7 @@ pbir set "Test.Report/Overview.Page/chrome_filter_title.Visual.outline.show" --v
 pbir set "Test.Report/Overview.Page/chrome_filter_title.Visual.text.show" --value true
 pbir set "Test.Report/Overview.Page/chrome_filter_title.Visual.text.default.text" --value FILTERS
 pbir set "Test.Report/Overview.Page/chrome_filter_title.Visual.text.default.fontSize" --value 12.5
-pbir set "Test.Report/Overview.Page/chrome_filter_title.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Overview.Page/chrome_filter_title.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Overview.Page/chrome_filter_title.Visual.text.default.horizontalAlignment" --value left
 pbir set "Test.Report/Overview.Page/chrome_filter_title.Visual.text.default.verticalAlignment" --value middle
 pbir set "Test.Report/Overview.Page/chrome_filter_title.Visual.text.default.leftMargin" --value 0
@@ -157,7 +157,7 @@ pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.outline.show" --va
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.show" --value true
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.text" --value "As of: YYYY-MM-DD · Source: DWH · Contact: Controlling"
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.fontSize" --value 11.5
-pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.fontColor" --value "#6B7280"
+pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.fontColor" --value "#555C66"
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.horizontalAlignment" --value left
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.verticalAlignment" --value middle
 pbir set "Test.Report/Overview.Page/chrome_footer_text.Visual.text.default.leftMargin" --value 0

@@ -383,6 +383,22 @@
               "$ref": "#/$defs/hex",
               "description": "optional: Fussleisten-Band (sonst Seitenhintergrund)"
             },
+            "panelInk": {
+              "$ref": "#/$defs/hex",
+              "description": "Ab Tool 0.15 (Oberflaechen-Stil): Text im Filterbereich (Ueberschrift, Hinweis, Schliessen-Kreuz); sonst muted"
+            },
+            "footerInk": {
+              "$ref": "#/$defs/hex",
+              "description": "Ab Tool 0.15: Fussleisten-Text; sonst muted"
+            },
+            "navBackground": {
+              "$ref": "#/$defs/hex",
+              "description": "Ab Tool 0.15: Grund der linken Nav-Leiste; sonst ink"
+            },
+            "navInk": {
+              "$ref": "#/$defs/hex",
+              "description": "Ab Tool 0.15: Schrift und Umrisse in der linken Nav-Leiste; sonst Weiss"
+            },
             "brand": {
               "type": "object",
               "description": "Ab Tool 0.7.2: Firmenfarben (Reiter Design, Farbschema). palette = bis zu acht Farben, active = true, wenn das Farbschema Firmenfarben gewaehlt ist.",
@@ -425,6 +441,26 @@
             "pbi",
             "kitchen",
             "brand"
+          ]
+        },
+        "surface": {
+          "description": "Ab Tool 0.15: gewaehlter Oberflaechen-Stil (Vorlage fuer Seite, Kachel, Kopfband, Filterbereich, Navigation, Fuss). Nur zur Information; die wirksamen Farben stehen in design.colors, die Kante in headerRule.",
+          "enum": [
+            "kitchen",
+            "fine",
+            "calm",
+            "contrast",
+            "framed",
+            "dark",
+            "custom"
+          ]
+        },
+        "headerRule": {
+          "description": "Ab Tool 0.15: Kante unter dem Kopfband. line = 1-px-Linie in colors.rule, shadow = dezenter Schatten, none = ohne. Fehlt der Schluessel: Linie nur unter hellem Kopfband (wie bisher).",
+          "enum": [
+            "line",
+            "shadow",
+            "none"
           ]
         },
         "sourceReport": {
@@ -1067,6 +1103,13 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "maximum": 96
+        },
+        "mode": {
+          "description": "Ab Tool 0.15: auto = Groessen aus Seiten- und Kachelgroesse abgeleitet (Mindestgroessen am Bildschirm Titel 14 px, Untertitel 12 px, Diagramm 10,7 px), die Werte oben sind schon fertig gerechnet; manual = von Hand gesetzt. Fehlt: manual.",
+          "enum": [
+            "auto",
+            "manual"
+          ]
         }
       },
       "additionalProperties": false,
@@ -1085,6 +1128,10 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "maximum": 8
+        },
+        "auto": {
+          "description": "Ab Tool 0.15: true, wenn der Faktor automatisch aus der Kachelgroesse kommt (Schrift Automatisch), nicht von Hand gesetzt.",
+          "type": "boolean"
         }
       },
       "additionalProperties": false,

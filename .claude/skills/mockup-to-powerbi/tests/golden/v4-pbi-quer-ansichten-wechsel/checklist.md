@@ -1,6 +1,6 @@
 # Checkliste vor dem Schreiben
 
-Mockup: **Vertrag · Power BI quer** · specVersion 4 (gelesen als v4) · Hash `f4f6fed5` · 2 Seite(n) · Canvas 1920×1080 (uiScale ×1.5)
+Mockup: **Vertrag · Power BI quer** · specVersion 4 (gelesen als v4) · Hash `95942c58` · 2 Seite(n) · Canvas 1920×1080 (uiScale ×1.5)
 
 ## Berichtskopf
 
@@ -18,7 +18,9 @@ Mockup: **Vertrag · Power BI quer** · specVersion 4 (gelesen als v4) · Hash `
 - Seitenhintergrund #F4F4F1 · Akzent #C25A2D
 - Kopfband-Stil `light` (Fläche #FFFFFF, Text #0F1E2E) · Schriftfaktor ×1.5 (Visual-Titel siehe Typografie)
 - Varianz-Palette `teal`: gut #1E8F9E · schlecht #D64541 · Ink #0F1E2E · dunkler Modus nein
+- Schrift steht im Mockup auf **Automatisch**: Größen sind aus Seiten- und Kachelgröße abgeleitet (Mindestgrößen am Bildschirm Titel 14 px, Untertitel 12 px, Diagramm 10,7 px). Die Werte unten sind schon fertig gerechnet, nichts nachrechnen.
 - Typografie (`design.typography`, Basis 1280px, Skalierung ×1.0, k = 1.5): Titel 18.0 px → **13.5 pt**, Untertitel 14.25 px → **10.5 pt**, Diagrammbeschriftung 13.5 px → **10 pt** (pt = px × 0,75). Geht als `title`/`subTitle.fontSize` in `chrome-batch.json` und als `textClasses` in `theme-fragment.json`.
+- Kacheln mit eigener Schrift-Skalierung: `mk_r5ps67t` ×0.9 (Titel 12 pt), `mk_hpt3oqw` ×0.9 (Titel 12 pt), `mk_5augdjo` ×0.9 (Titel 12 pt), `mk_xzyeqi7` ×0.9 (Titel 12 pt), `mk_07s584h` ×1.2 (Titel 16 pt), `mk_07s584h_v2` ×1.2 (Titel 16 pt), `mk_07s584h_v3` ×1.2 (Titel 16 pt), `mk_362ldc4` ×1.15 (Titel 15.5 pt), `mk_jo15zgm` ×0.9 (Titel 12 pt), `mk_ea133z2` ×0.9 (Titel 12 pt), `mk_3lns1gl` ×0.9 (Titel 12 pt), `mk_szkc6vz` ×0.9 (Titel 12 pt), `mk_umgpbsz` ×1.2 (Titel 16 pt), `mk_umgpbsz_v2` ×1.2 (Titel 16 pt), `mk_umgpbsz_v3` ×1.2 (Titel 16 pt), `mk_nwws2z3` ×1.15 (Titel 15.5 pt)
 
 ## Umfang
 

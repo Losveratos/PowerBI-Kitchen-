@@ -1,7 +1,7 @@
 {
   "generated": "<zeitstempel>",
   "report": "Test.Report",
-  "specHash": "f4f6fed5",
+  "specHash": "95942c58",
   "specName": "Vertrag · Power BI quer",
   "tolerance": 1,
   "pages": [
@@ -896,6 +896,6 @@
   ],
   "drillthrough": [],
   "annotations": {
-    "mockup-spec-hash": "f4f6fed5"
+    "mockup-spec-hash": "95942c58"
   }
 }

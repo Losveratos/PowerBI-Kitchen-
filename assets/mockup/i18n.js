@@ -43,6 +43,22 @@
       }
     },
     grp: { surfaces: 'Kacheln & Flächen', colors: 'Farben', set: '{n} gesetzt', on: '{n} aktiv' },
+    // Oberflächen-Stile (ab 0.15.0): Töne aller Zonen als Vorlage oder je Zone
+    look: {
+      sec: 'Oberfläche', hint: 'Töne für Seite, Kacheln, Kopfband, Filterbereich, Navigation und Fußleiste, dazu Linien, Ecken und Schatten. Eine Vorlage wählen oder bei „Eigene" je Zone einstellen.',
+      s: { kitchen: 'Kitchen', fine: 'Hell und fein', calm: 'Ruhig grau', contrast: 'Kontrast-Kopf', framed: 'Sanft gerahmt', dark: 'Dunkler Kopf', custom: 'Eigene' },
+      d: { kitchen: 'Beiger Filterbereich, heller Kopf mit Linie', fine: 'Alles weiß, feine Haarlinien, kleine Ecken', calm: 'Graue Seite, Filter einen Ton dunkler, Kopf mit Schatten', contrast: 'Kopf und Navigation in der Akzentfarbe, Filter weiß', framed: 'Kühle Seite, runde Kacheln mit Schatten, Kopf abgesetzt', dark: 'Dunkler Kopf und Navigation, Filter kühles Grau', custom: 'Farben je Zone selbst wählen' },
+      z: { page: 'Seite', tile: 'Kachel', header: 'Kopfband', filter: 'Filterbereich', slicer: 'Slicer', nav: 'Navigation', footer: 'Fußleiste', line: 'Trennlinie' },
+      inkOf: { header: 'Kopf-Schrift', filter: 'Filter-Schrift', nav: 'Nav-Symbole', footer: 'Fuß-Schrift' },
+      rule: 'Kante unter dem Kopfband', ruleLine: 'Linie', ruleShadow: 'weicher Schatten', ruleNone: 'keine',
+      customHint: 'Schriftfarben wählt das Tool passend zur Fläche; hier lassen sie sich übersteuern.',
+      check: 'Schrift je Zone (WCAG AA ab 4,5:1)', ok: '✓', applied: 'Oberfläche: {s}',
+    },
+    typo: {
+      mode: 'Schriftgrößen', auto: 'Automatisch (empfohlen)', manual: 'Von Hand',
+      autoHint: 'Automatisch: Grundgrößen 12, 9,5 und 9 px bei 1280 px Breite wachsen mit der Seite. Auf kleinen Seiten gilt eine Mindestgröße, im Bericht 10,5 pt für Titel, 9 pt für Untertitel, 8 pt im Diagramm. Je Kachel kommt ein Faktor aus ihrer Größe dazu (90 bis 120 %). Ein Wert von Hand schaltet auf „Von Hand".',
+      now: 'Auf dieser Seite: Titel {t} px, Untertitel {s} px, Diagramm {c} px (Kachelfaktor {f})',
+    },
     smp: {
       sec: 'Beispielwerte', hint: 'Nur Eingaben: Namen und Zahlen erscheinen so in der Skizze (auch aus Excel einfügen: eine je Zeile).',
       cats: 'Kategorien', catsPh: 'Nord, Süd, Ost, West', values: 'Werte', valuesPh: '1250000; 980000; 640000', ref: 'Vergleich (PY/PL)', refPh: 'optional',
@@ -672,6 +688,8 @@
         cSpacing: '- Rand {m} px · Zwischenraum {g} px · Kachel-Innenabstand {p} px.',
         cTiles: '- Kacheln: Ecken {r} px, Stil „{style}", Kachelhintergrund {tb}, Seitenhintergrund {pb}.',
         cHeader: '- Kopfband-Stil „{s}", Akzentfarbe {a}. Schriften proportional zur Skalierung (Visual-Titel ≈ {pt} pt).',
+        cSurface: '- Oberfläche „{s}": Kopfband {hb} (Kante: {r}), Filterbereich {fb} mit Schrift {fi}, Navigation {nb}, Fußleiste {ftb}, Linien {l}. Alle Werte in design.colors (panel, panelInk, rule, navBackground, footerBackground …).',
+        cTypoAuto: '- Schrift automatisch: Basis Titel {t}, Untertitel {s}, Diagramm {c} px bei 1280 px Breite, je Kachel ein Faktor in visuals[].typography.scale (auto: true).',
         cTheme: '- Gestaltung bevorzugt als Theme-Fragment umsetzen (visualStyles), Overrides je Visual nur für Ausnahmen.',
         hZones: '## Zonen (Chrome, auf jeder Seite identisch)',
         zoneTable: '| Zone | x | y | w | h | Inhalt |',
@@ -1061,6 +1079,21 @@
       }
     },
     grp: { surfaces: 'Tiles & surfaces', colors: 'Colours', set: '{n} set', on: '{n} on' },
+    look: {
+      sec: 'Surface', hint: 'Tones for page, tiles, header, filter area, navigation and footer, plus lines, corners and shadow. Pick a template or set each zone under “Custom”.',
+      s: { kitchen: 'Kitchen', fine: 'Light and fine', calm: 'Calm grey', contrast: 'Contrast header', framed: 'Softly framed', dark: 'Dark header', custom: 'Custom' },
+      d: { kitchen: 'Beige filter area, light header with a line', fine: 'All white, fine hairlines, small corners', calm: 'Grey page, filters one tone darker, header with shadow', contrast: 'Header and navigation in the accent colour, white filters', framed: 'Cool page, rounded tiles with shadow, header set apart', dark: 'Dark header and navigation, cool grey filters', custom: 'Choose colours for each zone' },
+      z: { page: 'Page', tile: 'Tile', header: 'Header', filter: 'Filter area', slicer: 'Slicer', nav: 'Navigation', footer: 'Footer', line: 'Divider' },
+      inkOf: { header: 'Header text', filter: 'Filter text', nav: 'Nav icons', footer: 'Footer text' },
+      rule: 'Edge below the header', ruleLine: 'line', ruleShadow: 'soft shadow', ruleNone: 'none',
+      customHint: 'The tool picks text colours to match each surface; you can override them here.',
+      check: 'Text per zone (WCAG AA from 4.5:1)', ok: '✓', applied: 'Surface: {s}',
+    },
+    typo: {
+      mode: 'Font sizes', auto: 'Automatic (recommended)', manual: 'Manual',
+      autoHint: 'Automatic: base sizes 12, 9.5 and 9 px at 1280 px width grow with the page. Small pages get a minimum size, in the report 10.5 pt for titles, 9 pt for subtitles, 8 pt in charts. Each tile adds a factor from its size (90 to 120 %). A manual value switches to “Manual”.',
+      now: 'On this page: title {t} px, subtitle {s} px, chart {c} px (tile factor {f})',
+    },
     smp: {
       sec: 'Sample values', hint: 'Plain inputs: names and numbers show up like this in the sketch (paste from Excel, one per line).',
       cats: 'Categories', catsPh: 'North, South, East, West', values: 'Values', valuesPh: '1250000; 980000; 640000', ref: 'Reference (PY/PL)', refPh: 'optional',
@@ -1687,6 +1720,8 @@
         cSpacing: '- Margin {m} px · gutter {g} px · tile padding {p} px.',
         cTiles: '- Tiles: corners {r} px, style “{style}”, tile background {tb}, page background {pb}.',
         cHeader: '- Header style “{s}”, accent colour {a}. Fonts proportional to the scale (visual title ≈ {pt} pt).',
+        cSurface: '- Surface “{s}”: header {hb} (edge: {r}), filter area {fb} with text {fi}, navigation {nb}, footer {ftb}, lines {l}. All values in design.colors (panel, panelInk, rule, navBackground, footerBackground …).',
+        cTypoAuto: '- Fonts automatic: base title {t}, subtitle {s}, chart {c} px at 1280 px width, one factor per tile in visuals[].typography.scale (auto: true).',
         cTheme: '- Implement the design as a theme fragment where possible (visualStyles); per-visual overrides only for exceptions.',
         hZones: '## Zones (chrome, identical on every page)',
         zoneTable: '| Zone | x | y | w | h | Content |',

@@ -57,11 +57,11 @@
       ]
     },
     "typography": {
-      "titlePt": 13.5,
-      "subtitlePt": 10.5,
-      "labelPt": 10,
-      "labelPx": 13.5,
-      "tileScale": 1.0
+      "titlePt": 12,
+      "subtitlePt": 9.5,
+      "labelPt": 9,
+      "labelPx": 12.2,
+      "tileScale": 0.9
     },
     "chartKitchenType": "kpi",
     "orientation": "cards",
@@ -109,7 +109,7 @@
       "labels.decimals": 0,
       "labels.show": true,
       "labels.fontPreset": "compact",
-      "labels.fontScale": 150,
+      "labels.fontScale": 135,
       "labels.fontSize": 9,
       "categoryAxis.fontSize": 8,
       "colors.appearance": "light",
@@ -231,7 +231,7 @@
             "fontScale": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "135D"
                 }
               }
             },
@@ -335,7 +335,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13.5D"
+                  "Value": "12D"
                 }
               }
             },
@@ -380,7 +380,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -534,11 +534,11 @@
       ]
     },
     "typography": {
-      "titlePt": 13.5,
-      "subtitlePt": 10.5,
-      "labelPt": 10,
-      "labelPx": 13.5,
-      "tileScale": 1.0
+      "titlePt": 12,
+      "subtitlePt": 9.5,
+      "labelPt": 9,
+      "labelPx": 12.2,
+      "tileScale": 0.9
     },
     "chartKitchenType": "kpi",
     "orientation": "cards",
@@ -586,7 +586,7 @@
       "labels.decimals": 0,
       "labels.show": true,
       "labels.fontPreset": "compact",
-      "labels.fontScale": 150,
+      "labels.fontScale": 135,
       "labels.fontSize": 9,
       "categoryAxis.fontSize": 8,
       "colors.appearance": "light",
@@ -708,7 +708,7 @@
             "fontScale": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "135D"
                 }
               }
             },
@@ -812,7 +812,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13.5D"
+                  "Value": "12D"
                 }
               }
             },
@@ -857,7 +857,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -1011,11 +1011,11 @@
       ]
     },
     "typography": {
-      "titlePt": 13.5,
-      "subtitlePt": 10.5,
-      "labelPt": 10,
-      "labelPx": 13.5,
-      "tileScale": 1.0
+      "titlePt": 12,
+      "subtitlePt": 9.5,
+      "labelPt": 9,
+      "labelPx": 12.2,
+      "tileScale": 0.9
     },
     "chartKitchenType": "kpi",
     "orientation": "cards",
@@ -1064,7 +1064,7 @@
       "labels.decimals": 0,
       "labels.show": true,
       "labels.fontPreset": "compact",
-      "labels.fontScale": 150,
+      "labels.fontScale": 135,
       "labels.fontSize": 9,
       "categoryAxis.fontSize": 8,
       "colors.appearance": "light",
@@ -1186,7 +1186,7 @@
             "fontScale": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "135D"
                 }
               }
             },
@@ -1290,7 +1290,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13.5D"
+                  "Value": "12D"
                 }
               }
             },
@@ -1335,7 +1335,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -1489,11 +1489,11 @@
       ]
     },
     "typography": {
-      "titlePt": 13.5,
-      "subtitlePt": 10.5,
-      "labelPt": 10,
-      "labelPx": 13.5,
-      "tileScale": 1.0
+      "titlePt": 12,
+      "subtitlePt": 9.5,
+      "labelPt": 9,
+      "labelPx": 12.2,
+      "tileScale": 0.9
     },
     "chartKitchenType": "kpi",
     "orientation": "cards",
@@ -1541,7 +1541,7 @@
       "labels.decimals": 0,
       "labels.show": true,
       "labels.fontPreset": "compact",
-      "labels.fontScale": 150,
+      "labels.fontScale": 135,
       "labels.fontSize": 9,
       "categoryAxis.fontSize": 8,
       "colors.appearance": "light",
@@ -1663,7 +1663,7 @@
             "fontScale": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "135D"
                 }
               }
             },
@@ -1767,7 +1767,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13.5D"
+                  "Value": "12D"
                 }
               }
             },
@@ -1812,7 +1812,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -1969,11 +1969,11 @@
       ]
     },
     "typography": {
-      "titlePt": 13.5,
-      "subtitlePt": 10.5,
-      "labelPt": 10,
-      "labelPx": 13.5,
-      "tileScale": 1.0
+      "titlePt": 16,
+      "subtitlePt": 13,
+      "labelPt": 12,
+      "labelPx": 16.2,
+      "tileScale": 1.2
     },
     "chartKitchenType": "varint",
     "orientation": "intwaterfall",
@@ -2011,7 +2011,7 @@
       "labels.decimals": 0,
       "labels.show": true,
       "labels.fontPreset": "compact",
-      "labels.fontScale": 150,
+      "labels.fontScale": 180,
       "labels.fontSize": 9,
       "categoryAxis.fontSize": 9,
       "colors.appearance": "light",
@@ -2117,7 +2117,7 @@
             "fontScale": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "180D"
                 }
               }
             },
@@ -2221,7 +2221,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13.5D"
+                  "Value": "16D"
                 }
               }
             },
@@ -2266,7 +2266,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "13D"
                 }
               }
             },
@@ -2420,11 +2420,11 @@
       ]
     },
     "typography": {
-      "titlePt": 13.5,
-      "subtitlePt": 10.5,
-      "labelPt": 10,
-      "labelPx": 13.5,
-      "tileScale": 1.0
+      "titlePt": 16,
+      "subtitlePt": 13,
+      "labelPt": 12,
+      "labelPx": 16.2,
+      "tileScale": 1.2
     },
     "chartKitchenType": null,
     "orientation": "bars",
@@ -2480,7 +2480,7 @@
       "labels.displayUnits": "auto",
       "labels.decimals": 0,
       "labels.fontPreset": "compact",
-      "labels.fontScale": 150,
+      "labels.fontScale": 180,
       "labels.fontSize": 9,
       "categoryAxis.fontSize": 9,
       "colors.appearance": "light",
@@ -2571,7 +2571,7 @@
             "fontScale": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "180D"
                 }
               }
             },
@@ -2668,7 +2668,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13.5D"
+                  "Value": "16D"
                 }
               }
             },
@@ -2713,7 +2713,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "13D"
                 }
               }
             },
@@ -2870,11 +2870,11 @@
       ]
     },
     "typography": {
-      "titlePt": 13.5,
-      "subtitlePt": 10.5,
-      "labelPt": 10,
-      "labelPx": 13.5,
-      "tileScale": 1.0
+      "titlePt": 15.5,
+      "subtitlePt": 12.5,
+      "labelPt": 11.5,
+      "labelPx": 15.5,
+      "tileScale": 1.15
     },
     "chartKitchenType": "bars",
     "orientation": "bars",
@@ -2930,7 +2930,7 @@
       "labels.decimals": 0,
       "labels.show": true,
       "labels.fontPreset": "compact",
-      "labels.fontScale": 150,
+      "labels.fontScale": 172,
       "labels.fontSize": 9,
       "categoryAxis.fontSize": 9,
       "colors.appearance": "light",
@@ -3036,7 +3036,7 @@
             "fontScale": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "172D"
                 }
               }
             },
@@ -3140,7 +3140,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13.5D"
+                  "Value": "15.5D"
                 }
               }
             },
@@ -3185,7 +3185,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.5D"
+                  "Value": "12.5D"
                 }
               }
             },

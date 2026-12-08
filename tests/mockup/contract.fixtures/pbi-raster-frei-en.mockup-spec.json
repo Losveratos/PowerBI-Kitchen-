@@ -3,7 +3,7 @@
     "tool": "MockupKitchen byDatenWG",
     "version": "1.0-contract",
     "specVersion": 4,
-    "specHash": "347ea5f7",
+    "specHash": "5fd168da",
     "name": "Contract · Power BI grid",
     "lang": "en",
     "exportedAt": "2026-12-01T00:00:00.000Z",
@@ -67,8 +67,23 @@
       "tileBackground": "#FFFFFF",
       "ink": "#0F1E2E",
       "headerBackground": "#FFFFFF",
-      "headerInk": "#0F1E2E"
+      "headerInk": "#0F1E2E",
+      "panel": "#ECEBE5",
+      "panelInk": "#555C66",
+      "rule": "#E3E1D8",
+      "slicerBackground": "#FFFFFF",
+      "slicerBorder": "#CCCDCC",
+      "slicerInk": "#374151",
+      "tileBorder": "#E1DFD6",
+      "muted": "#555C66",
+      "footerBackground": "#F4F4F1",
+      "footerInk": "#555C66",
+      "footerNavInk": "#475569",
+      "navBackground": "#0F1E2E",
+      "navInk": "#FFFFFF"
     },
+    "surface": "kitchen",
+    "headerRule": "line",
     "darkMode": false,
     "fontScale": 1.5,
     "typography": {
@@ -76,7 +91,8 @@
       "scale": 1,
       "title": 12,
       "sub": 9.5,
-      "chart": 9
+      "chart": 9,
+      "mode": "auto"
     }
   },
   "zones": {
@@ -253,16 +269,16 @@
               "unitText": null
             },
             "fontPx": {
-              "title": 18,
-              "subtitle": 14.3,
-              "label": 13.5,
-              "axis": 12
+              "title": 16.2,
+              "subtitle": 12.8,
+              "label": 12.2,
+              "axis": 10.8
             },
             "fontPt": {
-              "title": 13.5,
-              "subtitle": 10.7,
-              "label": 10.1,
-              "axis": 9
+              "title": 12.1,
+              "subtitle": 9.6,
+              "label": 9.1,
+              "axis": 8.1
             }
           },
           "workshop": {
@@ -270,7 +286,10 @@
             "status": "open",
             "openQuestion": false
           },
-          "typography": null,
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
           "samples": null,
           "interaction": {
             "drillDown": false,
@@ -425,16 +444,16 @@
               "unitText": null
             },
             "fontPx": {
-              "title": 18,
-              "subtitle": 14.3,
-              "label": 13.5,
-              "axis": 12
+              "title": 16.2,
+              "subtitle": 12.8,
+              "label": 12.2,
+              "axis": 10.8
             },
             "fontPt": {
-              "title": 13.5,
-              "subtitle": 10.7,
-              "label": 10.1,
-              "axis": 9
+              "title": 12.1,
+              "subtitle": 9.6,
+              "label": 9.1,
+              "axis": 8.1
             }
           },
           "workshop": {
@@ -442,7 +461,10 @@
             "status": "open",
             "openQuestion": false
           },
-          "typography": null,
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
           "samples": null,
           "interaction": {
             "drillDown": false,
@@ -596,16 +618,16 @@
               "unitText": null
             },
             "fontPx": {
-              "title": 18,
-              "subtitle": 14.3,
-              "label": 13.5,
-              "axis": 12
+              "title": 16.2,
+              "subtitle": 12.8,
+              "label": 12.2,
+              "axis": 10.8
             },
             "fontPt": {
-              "title": 13.5,
-              "subtitle": 10.7,
-              "label": 10.1,
-              "axis": 9
+              "title": 12.1,
+              "subtitle": 9.6,
+              "label": 9.1,
+              "axis": 8.1
             }
           },
           "workshop": {
@@ -613,7 +635,10 @@
             "status": "open",
             "openQuestion": false
           },
-          "typography": null,
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
           "samples": null,
           "interaction": {
             "drillDown": false,
@@ -767,16 +792,16 @@
               "unitText": null
             },
             "fontPx": {
-              "title": 18,
-              "subtitle": 14.3,
-              "label": 13.5,
-              "axis": 12
+              "title": 16.2,
+              "subtitle": 12.8,
+              "label": 12.2,
+              "axis": 10.8
             },
             "fontPt": {
-              "title": 13.5,
-              "subtitle": 10.7,
-              "label": 10.1,
-              "axis": 9
+              "title": 12.1,
+              "subtitle": 9.6,
+              "label": 9.1,
+              "axis": 8.1
             }
           },
           "workshop": {
@@ -784,7 +809,10 @@
             "status": "open",
             "openQuestion": false
           },
-          "typography": null,
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
           "samples": null,
           "interaction": {
             "drillDown": false,
@@ -923,16 +951,16 @@
               "unitText": null
             },
             "fontPx": {
-              "title": 18,
-              "subtitle": 14.3,
-              "label": 13.5,
-              "axis": 13.5
+              "title": 21.6,
+              "subtitle": 17.1,
+              "label": 16.2,
+              "axis": 16.2
             },
             "fontPt": {
-              "title": 13.5,
-              "subtitle": 10.7,
-              "label": 10.1,
-              "axis": 10.1
+              "title": 16.2,
+              "subtitle": 12.8,
+              "label": 12.1,
+              "axis": 12.1
             }
           },
           "workshop": {
@@ -940,7 +968,10 @@
             "status": "open",
             "openQuestion": false
           },
-          "typography": null,
+          "typography": {
+            "scale": 1.2,
+            "auto": true
+          },
           "samples": null,
           "interaction": {
             "drillDown": false,
@@ -1115,16 +1146,16 @@
               "unitText": null
             },
             "fontPx": {
-              "title": 18,
-              "subtitle": 14.3,
-              "label": 13.5,
-              "axis": 13.5
+              "title": 20.7,
+              "subtitle": 16.4,
+              "label": 15.5,
+              "axis": 15.5
             },
             "fontPt": {
-              "title": 13.5,
-              "subtitle": 10.7,
-              "label": 10.1,
-              "axis": 10.1
+              "title": 15.5,
+              "subtitle": 12.3,
+              "label": 11.6,
+              "axis": 11.6
             }
           },
           "workshop": {
@@ -1132,7 +1163,10 @@
             "status": "open",
             "openQuestion": false
           },
-          "typography": null,
+          "typography": {
+            "scale": 1.15,
+            "auto": true
+          },
           "samples": null,
           "interaction": {
             "drillDown": false,
@@ -1380,16 +1414,16 @@
               "unitText": null
             },
             "fontPx": {
-              "title": 18,
-              "subtitle": 14.3,
-              "label": 13.5,
-              "axis": 13.5
+              "title": 21.6,
+              "subtitle": 17.1,
+              "label": 16.2,
+              "axis": 16.2
             },
             "fontPt": {
-              "title": 13.5,
-              "subtitle": 10.7,
-              "label": 10.1,
-              "axis": 10.1
+              "title": 16.2,
+              "subtitle": 12.8,
+              "label": 12.1,
+              "axis": 12.1
             }
           },
           "workshop": {
@@ -1397,7 +1431,10 @@
             "status": "open",
             "openQuestion": false
           },
-          "typography": null,
+          "typography": {
+            "scale": 1.2,
+            "auto": true
+          },
           "samples": null,
           "interaction": {
             "drillDown": false,
@@ -1559,16 +1596,16 @@
               "unitText": null
             },
             "fontPx": {
-              "title": 18,
-              "subtitle": 14.3,
-              "label": 13.5,
-              "axis": 13.5
+              "title": 21.6,
+              "subtitle": 17.1,
+              "label": 16.2,
+              "axis": 16.2
             },
             "fontPt": {
-              "title": 13.5,
-              "subtitle": 10.7,
-              "label": 10.1,
-              "axis": 10.1
+              "title": 16.2,
+              "subtitle": 12.8,
+              "label": 12.1,
+              "axis": 12.1
             }
           },
           "workshop": {
@@ -1576,7 +1613,10 @@
             "status": "open",
             "openQuestion": false
           },
-          "typography": null,
+          "typography": {
+            "scale": 1.2,
+            "auto": true
+          },
           "samples": null,
           "interaction": {
             "drillDown": false,
