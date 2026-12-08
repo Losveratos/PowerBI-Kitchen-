@@ -9,6 +9,8 @@
       Toast mit Datei, Seiten, Kacheln; Neuladen holt den Stand nicht noch einmal, Knopf bleibt
    C  fremde Adressen (https://evil.example, 127.0.0.1.evil.example, Nutzer im Host) und zu kurzes Token: nichts geladen,
       kein Knopf, keine Anfrage, Hinweis
+   E  live: Änderung der Nutzerin geht gedrosselt als Entwurf (spec, state, rev) an dwg; ein neuer Stand des Agenten
+      (rev höher, origin agent) wird binnen 2 s übernommen, Toast, Rückgängig holt den alten Stand
    D  dwg beendet: Klick meldet „dwg läuft nicht mehr“
    Überall: keine Konsolen- oder Seitenfehler, nichts von fremden Servern.
 
@@ -50,8 +52,8 @@ const TOKEN = 'Tk_' + 'a1B2c3D4e5F6g7H8i9J0kLmN';
     S.section('B · mit ?dwg=<localhost>&token=…');
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'de-DE' });
     const page = await ctx.newPage();
-    const errors = [], foreign = [], gets = [], posts = [];
-    let alive = true;
+    const errors = [], foreign = [], gets = [], posts = [], drafts = [];
+    let alive = true, rev = 1, pushed = null;
     page.on('console', m => { if (m.type() === 'error' && !/__dwg\/return/.test(m.text()) && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
     page.on('request', r => { const u = r.url(); if (!/^(data|blob|about):/.test(u) && !u.startsWith(origin)) foreign.push(u); });
@@ -60,7 +62,14 @@ const TOKEN = 'Tk_' + 'a1B2c3D4e5F6g7H8i9J0kLmN';
       if (!alive) { await route.abort('connectionrefused'); return; }
       const tok = rq.headers()['x-dwg-token'];
       if (tok !== TOKEN) { await route.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"Token"}' }); return; }
-      if (rq.url().endsWith('/__dwg/state') && rq.method() === 'GET') { gets.push(rq.url()); await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ file: 'showcase.json', state: fixture }) }); return; }
+      const u = new URL(rq.url());
+      if (u.pathname === '/__dwg/state' && rq.method() === 'GET') {
+        const since = u.searchParams.get('since');
+        if (since == null) { gets.push(rq.url()); await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ rev, origin: 'dwg', file: 'showcase.json', state: fixture, spec: null }) }); return; }
+        if (!pushed || rev <= +since) { await route.fulfill({ status: 204, body: '' }); return; }
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ rev, origin: 'agent', file: 'showcase.json', state: pushed, spec: null }) }); return;
+      }
+      if (u.pathname === '/__dwg/draft' && rq.method() === 'POST') { const b = rq.postDataJSON(); drafts.push(b); if (b.rev < rev && pushed) { await route.fulfill({ status: 409, contentType: 'application/json', body: '{"error":"neuerer Stand von dwg liegt vor"}' }); return; } rev++; await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ rev }) }); return; }
       if (rq.url().endsWith('/__dwg/return') && rq.method() === 'POST') {
         posts.push({ type: rq.headers()['content-type'], body: rq.postDataJSON() });
         await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, file: 'showcase.json', pages: 3, tiles: 7, unchanged: false }) });
@@ -91,13 +100,31 @@ const TOKEN = 'Tk_' + 'a1B2c3D4e5F6g7H8i9J0kLmN';
     await page.waitForFunction(() => window.MK_DWG && window.MK_DWG.active && document.getElementById('btnDwgBack'), null, { timeout: 10000 }).catch(() => {});
     S.ok(gets.length === 1 && await page.evaluate(() => !!document.getElementById('btnDwgBack') && MK.state.name === 'Stand aus dwg'), 'B: Neuladen behält Stand und Knopf, ohne neuen Abruf', String(gets.length));
 
+    // ------------------------------------------------------------ E · live
+    S.section('E · live: Entwurf an dwg, Stand vom Agenten');
+    await page.fill('#projName', 'Von Hand geändert'); await page.press('#projName', 'Enter'); await page.locator('#projName').blur();
+    await page.waitForFunction(n => window.MK.state.name === n, 'Von Hand geändert', { timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(1500);
+    const d = drafts[drafts.length - 1] || {};
+    S.ok(drafts.length >= 1 && d.state && d.state.name === 'Von Hand geändert' && d.spec && d.spec.meta && typeof d.rev === 'number', 'E: Änderung geht als Entwurf mit Spec, Stand und rev an dwg', JSON.stringify({ n: drafts.length, name: d.state && d.state.name, rev: d.rev }));
+    pushed = JSON.parse(JSON.stringify(fixture)); pushed.name = 'Vom Agenten'; pushed.pages[0].name = 'Agent-Seite'; rev++;
+    const took = await page.waitForFunction(() => window.MK.state.name === 'Vom Agenten', null, { timeout: 4000 }).then(() => true, () => false);
+    const e = await page.evaluate(() => ({ name: MK.state.name, page: MK.state.pages[0].name, toast: document.getElementById('toast').textContent, info: window.MK_DWG.info() }));
+    S.ok(took && e.page === 'Agent-Seite' && e.info.rev === rev && e.info.pulled === 1, 'E: Stand des Agenten binnen 4 s übernommen', JSON.stringify(e));
+    S.ok(/Neuer Stand von dwg übernommen \(rev \d+, \d+ Seite\(n\)\)/.test(e.toast), 'E: Toast sagt es', e.toast);
+    const nDrafts = drafts.length; await page.waitForTimeout(1200);
+    S.ok(drafts.length === nDrafts, 'E: übernommener Stand geht nicht als Entwurf zurück', String(drafts.length - nDrafts));
+    await page.click('#btnUndo');
+    S.ok(await page.evaluate(() => MK.state.name) === 'Von Hand geändert', 'E: Rückgängig holt den Stand vor dem Agenten', await page.evaluate(() => MK.state.name));
+    await page.click('#btnRedo');
+
     await page.click('#btnDwgBack');
     await page.waitForFunction(() => /An dwg übergeben/.test(document.getElementById('toast').textContent), null, { timeout: 5000 }).catch(() => {});
     const sent = posts[0] || {};
     const spec = (sent.body || {}).spec || {}, state = (sent.body || {}).state || {};
     S.ok(posts.length === 1 && /application\/json/.test(sent.type || ''), 'B: ein POST als JSON mit Token', JSON.stringify(posts.map(p => p.type)));
     S.ok(spec.meta && spec.meta.specVersion >= 4 && Array.isArray(spec.pages) && spec.pages.length === fixture.pages.length, 'B: Export-Spec wie „Export für Claude Code“', JSON.stringify(spec.meta));
-    S.ok(state.name === 'Stand aus dwg' && Array.isArray(state.pages), 'B: Arbeitsdatei dabei');
+    S.ok(state.name === 'Vom Agenten' && Array.isArray(state.pages) && typeof (sent.body || {}).rev === 'number', 'B: Arbeitsdatei und rev dabei', state.name);
     const t2 = await page.evaluate(() => document.getElementById('toast').textContent);
     S.ok(/An dwg übergeben: showcase\.json mit 3 Seite\(n\) und 7 Kachel\(n\) geschrieben/.test(t2), 'B: Toast nennt Datei, Seiten und Kacheln', t2);
 

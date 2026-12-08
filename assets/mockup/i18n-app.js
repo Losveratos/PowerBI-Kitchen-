@@ -236,6 +236,7 @@
     'dwg.sent': 'An dwg übergeben: {f} mit {p} Seite(n) und {k} Kachel(n) geschrieben',
     'dwg.sentSame': 'An dwg übergeben: {f} ist unverändert',
     'dwg.sendFail': 'Übergabe an dwg gescheitert: {msg}',
+    'dwg.pushed': 'Neuer Stand von dwg übernommen (rev {r}, {p} Seite(n)); Rückgängig holt den alten zurück',
     'dwg.gone': 'dwg läuft nicht mehr. Neu starten mit dwg mockup open, oder Export und Speichern nutzen.',
   };
 
@@ -459,6 +460,7 @@
     'dwg.sent': 'Handed over to dwg: wrote {f} with {p} page(s) and {k} tile(s)',
     'dwg.sentSame': 'Handed over to dwg: {f} is unchanged',
     'dwg.sendFail': 'Hand-over to dwg failed: {msg}',
+    'dwg.pushed': 'New state from dwg applied (rev {r}, {p} page(s)); Undo brings the old one back',
     'dwg.gone': 'dwg is no longer running. Start again with dwg mockup open, or use Export and Save.',
   };
 

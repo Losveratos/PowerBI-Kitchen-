@@ -5,6 +5,11 @@
  * Die Seite holt den Stand von <dwg>state, zeigt den Knopf „Zurück an dwg“ und schickt beim Klick die Export-Spec
  * (MK_EXPORT.buildSpec) samt Arbeitsdatei an <dwg>return. dwg führt daraus `mockup import --base` aus.
  *
+ * Live in beide Richtungen (Mensch und Agent an derselben Seite): Änderungen gehen gedrosselt als Entwurf an <dwg>draft
+ * (dwg liefert sie über GET state und `dwg mockup pull` an den Agenten); ein neuer Stand des Agenten (POST state,
+ * `dwg mockup push`) kommt über GET state?since=<rev> alle 1,5 s, solange der Tab sichtbar ist, und wird sofort
+ * übernommen (über MK.state, also mit Rückgängig).
+ *
  * Sicherheit: nur http(s) auf 127.0.0.1, localhost oder [::1]; das Token geht als Kopfzeile X-DWG-Token mit, nie an
  * einen anderen Server. Ohne ?dwg= tut dieses Modul nichts. Nach dem Laden verschwinden dwg und token aus der
  * Adresszeile; Neuladen im selben Tab holt die Verbindung aus dem sessionStorage und überschreibt den Stand nicht.
@@ -12,7 +17,8 @@
  *   window.MK_DWG.active      true, sobald ?dwg= (oder die gemerkte Verbindung) gültig ist; Einstieg und Tour bleiben zu
  *   window.MK_DWG.ready       Promise: true, wenn der Stand geladen (oder nach Neuladen übernommen) ist
  *   window.MK_DWG.send()      Export an dwg schicken (wie der Knopf), Promise mit der Antwort von dwg
- *   window.MK_DWG.info()      { active, url, file, sent, error }
+ *   window.MK_DWG.info()      { active, url, file, sent, error, rev, drafts, pulled }
+ *   window.MK_DWG.sync()      Entwurf sofort schicken (Promise), window.MK_DWG.poll() sofort nachsehen (Promise)
  */
 (function () {
   'use strict';
@@ -92,7 +98,7 @@
       const spec = EX.buildSpec();
       toast(t('dwg.sending'));
       let r;
-      try { r = await call('return', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ spec, state: MK.state }) }); }
+      try { r = await call('return', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ spec, state: MK.state, rev: conn.rev || 0 }) }); }
       catch (e) {
         const gone = e instanceof TypeError;   // fetch selbst gescheitert: dwg läuft nicht mehr
         API.error = gone ? 'gone' : e.message;
@@ -100,18 +106,62 @@
         throw e;
       }
       API.sent++; API.error = null;
+      if (r.rev) { conn.rev = r.rev; lastJson = JSON.stringify(MK.state); ss.set(conn); }
+      if (r.stay === false) { ended = true; clearTimeout(draftT); }   // dwg endet nach der Übergabe: nicht mehr abfragen
       if (MK.markClean) MK.markClean();
       toast(r.unchanged ? t('dwg.sentSame', { f: r.file || API.file }) : t('dwg.sent', { f: r.file || API.file, p: r.pages || 0, k: r.tiles || 0 }));
       return r;
     } finally { if (btn) btn.disabled = false; }
   }
   API.send = send;
-  API.info = () => ({ active: API.active, url: API.url, file: API.file, sent: API.sent, error: API.error });
+  API.info = () => ({ active: API.active, url: API.url, file: API.file, sent: API.sent, error: API.error, rev: conn ? conn.rev || 0 : 0, drafts: API.drafts, pulled: API.pulled });
+  API.drafts = 0; API.pulled = 0;
+
+  // ------------------------------------------------------------------ live: Entwurf hin, Stand des Agenten her
+  let lastJson = null, draftT = null, polling = false, fails = 0, applying = false, ended = false;
+  async function sync() {
+    clearTimeout(draftT); draftT = null;
+    const MK = window.MK, EX = window.MK_EXPORT; if (!conn || !MK || !EX || ended || API.error === 'gone') return null;
+    const json = JSON.stringify(MK.state); if (json === lastJson) return null;
+    let r;
+    try { r = await call('draft', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ spec: EX.buildSpec(), state: MK.state, rev: conn.rev || 0 }) }); }
+    catch (e) { if (/neuerer Stand/.test(e.message)) return poll(); if (e instanceof TypeError) gone(); return null; }
+    lastJson = json; conn.rev = r.rev; ss.set(conn); API.drafts++;
+    return r;
+  }
+  API.sync = sync;
+  function gone() { if (API.error !== 'gone') { API.error = 'gone'; toast(t('dwg.gone')); } }
+  async function poll() {
+    if (!conn || polling || ended || API.error === 'gone') return null; polling = true;
+    try {
+      const res = await fetch(conn.url + 'state?since=' + (conn.rev || 0), { cache: 'no-store', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer', headers: { 'X-DWG-Token': conn.token } });
+      fails = 0;
+      if (res.status === 204 || !res.ok) return null;
+      const r = await res.json();
+      if (!r || !r.rev || r.rev <= (conn.rev || 0)) return null;
+      if (r.origin === 'page') { conn.rev = r.rev; ss.set(conn); return null; }   // eigener Entwurf
+      const MK = window.MK, s = r.state;
+      if (!MK || !s || !(s.pages || s.layout) || !s.canvas) return null;
+      applying = true;
+      try { MK.state = s; if (s.lang && s.lang !== MK.lang && MK.setLang) MK.setLang(s.lang); if (MK.markClean) MK.markClean(); } finally { applying = false; }
+      lastJson = JSON.stringify(MK.state); conn.rev = r.rev; ss.set(conn); API.pulled++;
+      toast(t('dwg.pushed', { r: r.rev, p: (s.pages || []).length }));
+      return r;
+    } catch (e) { if (++fails >= 3) gone(); return null; }
+    finally { polling = false; }
+  }
+  API.poll = poll;
+  function startLive(reloaded) {
+    lastJson = reloaded ? null : JSON.stringify(window.MK.state);
+    window.addEventListener('mk:changed', () => { if (applying) return; clearTimeout(draftT); draftT = setTimeout(sync, 800); });
+    setInterval(() => { if (document.visibilityState === 'visible') poll(); }, 1500);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') poll(); });
+  }
 
   // ------------------------------------------------------------------ Stand laden (nur beim ersten Aufruf im Tab)
   async function load() {
     const MK = window.MK; if (!MK) throw new Error('MockupKitchen');
-    if (!fresh && conn.loaded) { mountButton(); return true; }
+    if (!fresh && conn.loaded) { mountButton(); startLive(true); sync(); return true; }   // neu geladen: Stand der Seite melden (bei neuerem Agenten-Stand holt sync ihn)
     let r;
     try { r = await call('state', { method: 'GET' }); }
     catch (e) { API.error = e.message; toast(t('dwg.loadFail', { msg: e instanceof TypeError ? t('dwg.goneShort') : e.message })); return false; }
@@ -120,8 +170,8 @@
     MK.state = s;
     if (s.lang && s.lang !== MK.lang && MK.setLang) MK.setLang(s.lang);
     if (MK.markClean) MK.markClean();
-    conn.loaded = true; conn.file = String(r.file || ''); API.file = conn.file; ss.set(conn);
-    mountButton();
+    conn.loaded = true; conn.file = String(r.file || ''); conn.rev = +r.rev || 0; API.file = conn.file; ss.set(conn);
+    mountButton(); startLive();
     toast(t('dwg.loaded', { f: API.file, p: (s.pages || []).length }));
     return true;
   }

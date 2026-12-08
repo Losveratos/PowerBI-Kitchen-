@@ -13,7 +13,11 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
   - Nur http(s) auf `127.0.0.1`, `localhost` oder `[::1]`, ohne Nutzer im Host; Token 16 bis 128 Zeichen, als
     Kopfzeile `X-DWG-Token`. Sonst nichts geladen, kein Knopf, Hinweis.
   - Neuladen im selben Tab: Verbindung aus dem Session Storage (`mockupkitchen.dwg`), Stand aus dem Autosave, kein
-    zweiter Abruf. Läuft dwg nicht mehr, sagt der Knopf das.
+    zweiter Abruf, der Stand geht als Entwurf an dwg. Läuft dwg nicht mehr, sagt der Knopf das.
+  - Live mit einem Agenten: jede Änderung geht nach 0,8 s als Entwurf an dwg (`POST draft`), so liest `dwg mockup
+    pull` jederzeit den aktuellen Stand. Solange der Tab sichtbar ist, fragt die Seite alle 1,5 s nach einem neuen
+    Stand (`GET state?since=<rev>`) und übernimmt ihn mit Toast, Rückgängig geht (`dwg mockup push`). Nach der
+    Übergabe ohne `--stay` hört die Seite auf zu fragen.
   - Ohne `?dwg=` ändert sich nichts. Neue Stufe `dwg-bridge` (Browser). `datenschutz.html` nennt den Eintrag und
     den Rundlauf.
 
