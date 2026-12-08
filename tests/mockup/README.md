@@ -26,6 +26,7 @@ steht zusätzlich in `tests/mockup/.artifacts/check-summary.json`.
 | browser | `smoke` | Einstieg, Assistent bis Anlegen, Export Power BI (DE) und App (EN, Handy), ZIP, Einstieg direkt, Weiterarbeiten, Sprachwechsel; keine Konsolenfehler, keine 404, nichts von fremden Servern, keine rohen i18n-Schlüssel | rund 1 min |
 | browser | `e2e-pbir` | Export aus dem Browser, dann `mockup_to_pbir.py --validate` und `--plan`: Dateien vollständig, Hash gleich, jede Kachel im Sollbild mit identischem Rechteck; mit pbir im PATH zusätzlich `pbir batch validate` | rund 2 min |
 | browser | `tmdl-import` | TMDL-Ordner und TMDL-Skript als Einzeldatei (Dateiauswahl und Ablagefläche) aus `tmdl.fixtures/`: dasselbe Modell, Beschreibungen, mehrzeilige DAX, DAX in Dreifach-Backticks, `formatStringDefinition`, Modellname und Nachfrage | 5 s |
+| browser | `dwg-bridge` | Rundlauf mit der dwg cli (`dwg-bridge.js`, dwg-Server per `page.route`): ohne `?dwg=` unverändert; mit Parameter Stand laden, kein Einstieg, Token aus der Adresszeile, Knopf DE/EN, Neuladen ohne zweiten Abruf, POST mit Spec und Arbeitsdatei, Toast; live: Entwurf an dwg, Stand des Agenten übernommen und rückgängig; fremde Adressen und kurzes Token abgelehnt; dwg beendet | rund 15 s |
 | browser | `standalone` | `build_mockup_standalone.py`, dann offline über `file://`: keine Anfrage, Schriften, Titel, Version | 15 s |
 
 Jede Suite läuft auch allein, z. B. `node tests/mockup/smoke.test.js` (`--headed` zeigt den Browser).

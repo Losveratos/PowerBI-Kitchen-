@@ -1,4 +1,4 @@
-# MockupKitchen (v0.15.0)
+# MockupKitchen (v0.15.1)
 
 MockupKitchen skizziert Berichtsseiten für **Power BI** und **Fabric Apps**, bevor jemand baut: im Workshop, am
 eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude
@@ -107,6 +107,12 @@ als ZIP herunter:
 **Speichern und Weiterarbeiten.** Der Stand wird automatisch im Browser gemerkt. „Speichern“ schreibt eine
 `.mockup.json`, „Öffnen“ lädt sie wieder; die Export-Dateien sind für den Bau gedacht, nicht zum Zurückladen.
 „Stände vergleichen“ (Reiter Bericht) zeigt, was sich gegenüber einer gespeicherten Datei geändert hat.
+
+**Rundlauf mit der dwg cli.** `dwg mockup open --spec <app-spec.json>` öffnet MockupKitchen mit dem Stand einer
+App-Spec (Adresse mit `?dwg=` und Token, nur von 127.0.0.1 oder localhost). Nach dem Ändern schickt „Zurück an dwg“
+den Export an dwg, das daraus die App-Spec schreibt (`mockup import --base`). Solange dwg läuft, sieht ein Agent
+jede Änderung (`dwg mockup pull`) und kann selbst einen Stand in die offene Seite schieben (`dwg mockup push`); die
+Seite übernimmt ihn binnen 1,5 s, Rückgängig geht. Ohne diese Adresse bleibt alles wie gewohnt.
 
 ## Speicherort und Datenschutz
 

@@ -564,7 +564,7 @@ body.present .mkt-menu{display:none}
   function init() {
     injectStyle();
     tourButton();
-    if (!lsGet()) setTimeout(showOffer, 1200);
+    if (!lsGet() && !(window.MK_DWG && window.MK_DWG.active)) setTimeout(showOffer, 1200);   // nicht im Rundlauf mit dwg
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
