@@ -1,4 +1,4 @@
-# MockupKitchen (v0.14.0)
+# MockupKitchen (v0.15.0)
 
 MockupKitchen skizziert Berichtsseiten für **Power BI** und **Fabric Apps**, bevor jemand baut: im Workshop, am
 eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude

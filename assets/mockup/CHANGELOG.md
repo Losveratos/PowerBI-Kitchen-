@@ -3,7 +3,7 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
-## Unveröffentlicht
+## v0.15.0 (08.12.2026)
 
 - **TMDL-Skript als Einzeldatei:** Eine `.tmdl`-Datei mit `createOrReplace` (Skript aus Desktop, SSMS oder te) lädt
   jetzt wie der Ordner. `parseTmdl` merkt sich die Einrückung der `table`-Zeilen und rechnet Spalten, Measures und

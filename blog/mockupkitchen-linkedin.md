@@ -1,4 +1,4 @@
-# LinkedIn-Posts · MockupKitchen (v0.4, Testphase)
+# LinkedIn-Posts · MockupKitchen (v0.15.0, Testphase)
 
 > **Fassungen zum Kopieren**, deutsch und englisch, jeweils als eigener Post gedacht.
 >
