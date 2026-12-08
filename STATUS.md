@@ -43,6 +43,10 @@ die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.202
 - **Releases auf `main`**: ChartKitchen 1.58 bis 1.61 (PR #77, #93, #95), P&L 1.8.4 bis 1.11 (PR #77, #80, #94, #96).
   1.60 und 1.10 haben den Desktop-Test vom 29.11. bestanden, 1.61 und 1.11 sind ohne eigenen Termin freigegeben
   (bestätigt 01.12.). Für alle offen: Browser-Lauf ohne Netzwerk, Schwester-Repo, Showcase (dwg-cli, Fabric-Deploy).
+- **Angebot „Zero to Value · Fabric Apps on Claude“** (08.12.2026, Branch `claude/fabric-apps-zero-to-value-*`, noch nicht auf `main`):
+  `angebot/zero-to-value/` mit interaktiver Seite (`noindex`, Kurz/Lang), `POC-LEITFADEN.md`, Decks kurz/lang in `dl/`
+  (Generator `deck/build_deck.js`, Stil Unternehmensprofil hell). Stufen Mise en place, Zero (2 Tage), Value (PoC 5–10 Tage),
+  Hero (kompakt 2–3 Tage). Fakten zu Fabric Apps gegen Microsoft Learn vom 08.12. geprüft. Preise offen.
 - **P&L 1.12.0.0** (04.12.2026, UX-Review Auftrag F, PL-2): Hinweis ohne Rechenvorzeichen und Leerzustand für Leser,
   in Desktop abgenommen, Release lokal vorbereitet (Branch `claude/pnl-auftrag-f`), noch nicht auf `main`.
 - **Story „Die Treppe und die Wolke“** (`schlau-gebildet-reich-story.html`, live seit 01.12.2026): Schulbildung,
