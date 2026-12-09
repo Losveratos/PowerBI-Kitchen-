@@ -203,6 +203,7 @@ Kette
 
 - [Fabric-App-Werkzeugkette](../fabric-app-werkzeugkette.html#dwg)
 - [fabscan: Governance-Prüfung für Fabric Apps](../fabscan.html)
+- [dwg cli in fünf Folien, Kurzvorstellung](../talks/dwg-cli/?lang=de)
 - [Vortrag Data Bash 2026, Folien](../talks/databash-2026/?lang=de)
 
 dwg cli ist ein Werkzeug der Daten-WG unter MIT-Lizenz und kein Produkt von Microsoft oder Anthropic. Microsoft Fabric und Power BI sind Marken von Microsoft, Claude ist eine Marke von Anthropic, IBCS® ist eine Marke der IBCS Association. Fabric Apps sind in Preview.
