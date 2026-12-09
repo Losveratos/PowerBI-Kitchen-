@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dwg cli in five slides: sketch once, get the report and the app · Daten-WG</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/talks/dwg-cli/">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/talks/dwg-cli/">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/talks/dwg-cli/?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://datenwgknowledgekitchen.com/talks/dwg-cli/">
+<meta name="description" content="Five slides for finance and business teams: dwg cli turns one description of your report pages into a Power BI report and a Microsoft Fabric App with the same measures, the same layout and the same visuals. Sketch in the browser together with Claude, check before building, build both. English and German, light and dark.">
+<script>try{document.documentElement.dataset.theme=(new URLSearchParams(location.search).get('theme')||localStorage.getItem('dwg26-theme')||'light').toLowerCase()==='dark'?'dark':'light';}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="../../assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<style>
+:root{
+  --bg:#FAFAF7; --card:#fff; --ink:#0F1E2E; --soft:#475569; --accent:#C25A2D; --accent-l:#E8915F; --line:#dfe3e8; --tint:#F3EFE8;
+  --good:#2E8B7A; --bad:#C0392B; --night:#0F1E2E;
+  --acc-tint:#FBE9DF; --warn:#FBF1EA; --code:#0F1E2E; --on-acc:#fff; --shade:rgba(15,30,46,.05);
+  --sans:'Geist','Segoe UI',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+/* dark Kitchen style (as on the toolchain page): key T, ?theme=dark or the switch in the overview */
+html[data-theme=dark]{
+  --bg:#0D0D0D; --card:#161616; --ink:#F4F1EA; --soft:#B9B6AC; --accent:#E8915F; --line:rgba(255,255,255,.16); --tint:#1D1A16;
+  --good:#6FC2AB; --bad:#E5705F; --acc-tint:#2B1D14; --warn:#2B1D14; --code:#050505; --on-acc:#0D0D0D; --shade:rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+html[data-theme=dark] pre.json{border:1px solid var(--line)}
+html[data-theme=dark] .fig img,html[data-theme=dark] .thumbs img{border-radius:6px}
+html[data-theme=dark] .legend{background:#F4F1EA;color:#0F1E2E;--ink:#0F1E2E;--good:#2E8B7A;--bad:#C0392B;padding:14px 24px;border-radius:12px;align-self:flex-start}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:var(--sans);color:var(--ink)}
+html[lang=de] .en, html[lang=en] .de{display:none!important}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg)}
+.slide{position:absolute;inset:0;padding:72px 96px 96px;display:none;flex-direction:column;background:var(--bg);transform-origin:0 0}
+.slide.on{display:flex}
+
+/* bash slides: dark, terminal look (nod to the Data Bash hero) */
+.slide.bash{color:#F4F1EA;background:
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
+  radial-gradient(1200px 600px at 85% 15%,rgba(194,90,45,.22),transparent 60%),
+  var(--night)}
+.slide.bash>*{position:relative}
+.topline{display:flex;justify-content:space-between;font-family:var(--mono);font-weight:600;letter-spacing:.08em;font-size:20px;opacity:.92}
+.topline .dot{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--accent-l);margin-right:12px;vertical-align:middle}
+.bash h1{font-weight:800;font-size:88px;line-height:1.04;margin:0 0 26px;max-width:24ch;letter-spacing:-.015em}
+.bash h1 em{font-style:normal;color:var(--accent-l)}
+.bash .sub{font-weight:400;font-size:32px;max-width:44ch;opacity:.9;margin:0 0 36px;line-height:1.35}
+.bash .who{font-weight:700;font-size:28px} .bash .who span{font-weight:400;opacity:.8}
+.bash .bottom{display:flex;justify-content:space-between;align-items:flex-end;font-size:22px;opacity:.95;font-family:var(--mono)}
+.bash .pill{border:2px solid var(--accent-l);border-radius:6px;padding:8px 20px;font-weight:600;font-size:20px;letter-spacing:.04em}
+.grow{flex:1;display:flex;flex-direction:column;justify-content:center}
+.term{font-family:var(--mono);font-size:25px;line-height:1.5;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:22px 30px;margin:0 0 36px;max-width:1180px;white-space:pre}
+.term .c{color:#7F8EA3} .term .v{color:var(--accent-l)} .term .s{color:#A8D8BD} .term .k{color:#C9D4E3} .term .p{color:#7F8EA3}
+.cover{display:grid;grid-template-columns:1fr;align-content:center}
+
+/* speaker */
+.spk{display:grid;grid-template-columns:1fr 600px;gap:72px;align-items:center}
+.spk img.photo{width:600px;height:600px;object-fit:cover;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.spk h2{font-weight:800;font-size:84px;margin:0 0 8px;line-height:1}
+.spk .role{font-size:30px;font-weight:600;color:var(--accent-l);margin:0 0 24px}
+.spk p{font-size:26px;line-height:1.45;max-width:50ch;margin:0 0 28px;opacity:.95}
+.slide a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.slide.bash a{text-decoration-color:var(--accent-l)}
+.qrs{display:flex;gap:56px}
+.qr{display:flex;gap:18px;align-items:center;font-size:22px}
+.qr img{width:170px;height:170px;background:#fff;padding:8px;border-radius:10px;image-rendering:pixelated}
+.qr b{display:block;font-size:26px} .qr span{opacity:.85;font-family:var(--mono);font-size:19px}
+
+/* content slides */
+.kicker{font-family:var(--mono);font-size:21px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+h2.t{font-weight:800;font-size:62px;line-height:1.08;margin:0 0 14px;max-width:28ch;letter-spacing:-.01em}
+.lead{font-size:29px;color:var(--soft);margin:0 0 30px;max-width:62ch;line-height:1.35}
+.cols{display:grid;gap:36px;flex:1;min-height:0}
+.c2{grid-template-columns:1fr 1fr} .c3{grid-template-columns:1fr 1fr 1fr} .c21{grid-template-columns:1.3fr 1fr} .c12{grid-template-columns:1fr 1.3fr}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px 14px;box-shadow:0 2px 6px var(--shade);display:flex;flex-direction:column;min-height:0}
+.fig-title{font-size:23px;color:var(--soft);margin:0 0 10px} .fig-title b{color:var(--ink)}
+.fig img{width:100%;height:100%;object-fit:contain;object-position:center top;flex:1;min-height:0;display:block}
+.fig svg{width:100%;flex:1;min-height:0}
+.cap{font-size:21px;color:var(--soft);margin:10px 0 0;line-height:1.35}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px}
+.card.acc{border-left:8px solid var(--accent)}
+.card .n{font-family:var(--mono);font-size:18px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.card h3{margin:6px 0 10px;font-size:31px;line-height:1.15}
+.card p,.card li{font-size:24px;line-height:1.4;margin:0}
+.card ul{margin:0;padding-left:1.1em} .card li{margin-bottom:9px}
+.stack{display:flex;flex-direction:column;gap:16px;min-height:0}
+.big{font-size:40px;line-height:1.3;max-width:34ch}
+code,.mono{font-family:var(--mono);font-size:.88em}
+.foot{position:absolute;left:96px;right:96px;bottom:28px;display:flex;justify-content:space-between;gap:48px;font-size:19px;color:var(--soft);line-height:1.3}
+.foot>span:last-child{text-align:right;flex:0 0 auto;max-width:45%}
+svg text{font-family:var(--sans)}
+svg text:not([fill]){fill:var(--ink)}
+
+/* mid: content block centred in the free height of the slide */
+.mid{flex:0 0 auto!important;margin-top:auto!important;margin-bottom:auto!important}
+.mid .cols,.mid .vs,.mid .waves{flex:0 0 auto}
+.nw{white-space:nowrap}
+/* zoom: click an image, it grows from its place to full size (Prezi/Miro feel) */
+.fig img,.thumbs img{cursor:zoom-in}
+#zoom{position:fixed;inset:0;z-index:50;display:none;background:rgba(15,30,46,.9);cursor:zoom-out}
+#zoom.on{display:block}
+#zoom img{position:absolute;max-width:none;border-radius:6px;box-shadow:0 30px 90px rgba(0,0,0,.5);background:#fff}
+#zoom .zcap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#E6EBF2;font:500 17px var(--sans);opacity:.85}
+/* hug: figures take the height of their image */
+.hug{align-items:start;flex:0 0 auto}
+.hug .fig img{height:auto;flex:0 0 auto}
+/* notation legend */
+.legend{display:flex;gap:34px;align-items:center;font-size:26px;flex-wrap:wrap}
+.legend i{display:inline-block;width:44px;height:26px;vertical-align:middle;margin-right:12px;border:2px solid var(--ink)}
+.legend .ac{background:#404040;border-color:#404040} .legend .py{background:#B3B3B3;border-color:#B3B3B3} .legend .pl{background:#fff} .legend .fc{background:repeating-linear-gradient(45deg,#fff 0 4px,var(--ink) 4px 6px)}
+.legend .g{background:var(--good);border-color:var(--good)} .legend .b{background:var(--bad);border-color:var(--bad)}
+
+/* SUCCESS */
+.success{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
+.success .r{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 26px;min-height:400px}
+.success .r>b{display:block;font-size:52px;line-height:1;font-weight:800;color:var(--accent)}
+.success .r span{font-size:27px;line-height:1.3;color:var(--soft);display:block;margin-top:6px}
+.success .r span b{display:block;font-size:32px;color:var(--ink);margin:10px 0 4px}
+.brackets{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin:4px 0 10px}
+.brackets div{border-top:4px solid var(--accent);padding-top:8px;font-size:21px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-family:var(--mono)}
+.brackets div span{color:var(--soft);font-weight:500;letter-spacing:.02em;text-transform:none}
+
+/* contrast slide */
+.vs{display:grid;grid-template-columns:1fr 90px 1fr;gap:0;align-items:stretch;flex:1;min-height:0}
+.vs .card{min-height:420px}
+.vs .arrow{display:flex;align-items:center;justify-content:center;font-size:64px;color:var(--accent);font-weight:800}
+.vs .card h3{font-size:42px;margin-bottom:22px}
+.vs .card li{font-size:31px;margin-bottom:20px}
+.vs .card{padding:30px 36px}
+.vs .card.off{background:transparent;border-style:dashed}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px}
+.num b{display:block;font-size:56px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.num span{display:block;font-size:20px;color:var(--soft);margin-top:6px;line-height:1.3}
+.num.acc b{color:var(--accent)}
+
+/* roles table */
+table.mx{width:100%;border-collapse:collapse;font-size:30px}
+table.mx th{text-align:left;color:var(--soft);font-weight:600;font-size:20px;padding:10px 14px;border-bottom:2px solid var(--ink)}
+table.mx td{padding:24px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3}
+table.mx td:first-child{font-weight:700;white-space:nowrap}
+table.mx td.chk{font-family:var(--mono);font-size:25px;color:var(--accent)}
+table.mx tr.warn td{background:var(--warn)}
+
+/* waves (roadmap) */
+.waves{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1;min-height:0}
+.waves .wave{min-height:440px}
+.wave{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column}
+.wave.done{border-left:8px solid var(--good)}
+.wave.next{border:2px dashed #9AA5B1;background:transparent}
+.wave .no{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--accent);letter-spacing:.06em}
+.wave h3{font-size:34px;margin:8px 0 10px;line-height:1.15}
+.wave li{font-size:27px;line-height:1.32;margin-bottom:14px;color:var(--ink)}
+.wave ul{margin:0;padding-left:1.05em}
+.wave .tag{margin-top:auto;align-self:flex-start;font-size:19px;background:var(--tint);border-radius:6px;padding:6px 10px;font-family:var(--mono)}
+
+/* code slide */
+pre.json{font-family:var(--mono);font-size:21px;line-height:1.42;margin:0;padding:18px 22px;background:var(--code);color:#E6EBF2;border-radius:12px;overflow:hidden;flex:1;min-height:0}
+pre.json .k{color:#9CC6FF} pre.json .s{color:#A8D8BD} pre.json .n{color:var(--accent-l)} pre.json .c{color:#7F8EA3}
+.cmds{display:flex;flex-direction:column;gap:12px}
+.cmd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.cmd>code{display:block;font-size:21px;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.cmd p code{font-weight:600;color:var(--ink)}
+.cmd p{font-size:21px;color:var(--soft);margin:4px 0 0;line-height:1.3}
+
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;flex:0 0 auto}
+.demo .card h3{font-size:30px}
+.demo .card li{font-size:23px}
+.demo-word{font-weight:800;font-size:150px;line-height:.9;color:var(--accent);letter-spacing:-.03em;margin:0 0 18px}
+.strip{display:flex;gap:14px;margin-top:22px} .strip figure{margin:0;flex:1;min-width:0} .strip img{width:100%;display:block;border:1px solid var(--line);border-radius:8px;background:#fff;aspect-ratio:16/10;object-fit:cover;object-position:left top} .strip figcaption{font-size:19px;color:var(--soft);margin-top:6px}
+
+/* demo v2 */
+.demo2{display:grid;grid-template-columns:720px 1fr;gap:40px;flex:1;min-height:0}
+.demo2 .card{padding:16px 22px} .demo2 .card h3{font-size:28px;margin:4px 0 6px} .demo2 .card p{font-size:22px;line-height:1.35}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px 18px;min-height:0}
+.thumbs figure{margin:0;display:flex;flex-direction:column;min-height:0}
+.thumbs img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:left top;border:1px solid var(--line);border-radius:8px;background:#fff}
+.thumbs figcaption{font-size:19px;color:var(--soft);margin-top:6px}
+/* diagrams: theme-aware classes instead of fixed colours */
+svg .bx{fill:var(--card);stroke:var(--ink);stroke-width:2}
+svg .bx.hl{stroke:var(--accent);stroke-width:3.5}
+svg .bx.dash{stroke:var(--soft);stroke-dasharray:3 4}
+svg .band{fill:var(--tint);stroke:var(--ink);stroke-width:2}
+svg .tb{fill:var(--acc-tint);stroke:var(--accent);stroke-width:2}
+svg .tf{fill:var(--acc-tint)}
+svg .ln{stroke:var(--ink);stroke-width:2.5;fill:none}
+svg .ln.thin{stroke-width:2}
+svg .ln.dsh{stroke-width:2;stroke-dasharray:6 6}
+svg .lna{stroke:var(--accent);stroke-width:2.5;fill:none}
+svg .lna.dsh{stroke-dasharray:7 6}
+svg .mk{fill:var(--ink)} svg .mka{fill:var(--accent)}
+svg text.sf,svg tspan.sf{fill:var(--soft)} svg text.af{fill:var(--accent);font-weight:700;letter-spacing:2px}
+svg text.mn{font-family:var(--mono)}
+svg .pb{fill:var(--ink)} svg text.pt{fill:var(--bg);font-family:var(--mono);font-weight:700}
+svg .nb{fill:var(--accent)} svg text.nt{fill:var(--on-acc);font-family:var(--mono);font-weight:700}
+
+/* component slides: where am I in the chain, what it does, what goes in and out, one picture */
+.chain{display:flex;gap:8px;margin:0 0 20px;font-family:var(--mono);font-size:17px}
+.chain span{flex:1;text-align:center;padding:7px 4px;border:1.5px solid var(--line);border-radius:999px;color:var(--soft);white-space:nowrap;background:var(--card)}
+.chain span.was{color:var(--ink);border-color:var(--soft)}
+.chain span.cur{background:var(--accent);border-color:var(--accent);color:var(--on-acc);font-weight:700}
+.comp{display:grid;grid-template-columns:720px 1fr;gap:32px;flex:1;min-height:0}
+.io{display:flex;flex-direction:column;gap:14px;min-height:0}
+.io .card{padding:16px 24px 18px}
+.io .card p,.io .card li{font-size:23px;line-height:1.36}
+.io .card li{margin-bottom:6px}
+.io .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+.io .card.in{border-top:6px solid var(--soft)} .io .card.out{border-top:6px solid var(--accent)}
+.io .card.dm{background:var(--tint);padding:12px 24px}
+.io .card.dm p{font-size:21px} .io .card.dm b{font-family:var(--mono);color:var(--accent);font-weight:700;margin-right:12px}
+.slide[data-comp]>h2.t{font-size:54px}
+.comp .fig{min-height:0}
+.comp .twofig{display:grid;grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+.termfig{font-family:var(--mono);font-size:19px;line-height:1.48;margin:0;padding:18px 22px;background:var(--code);color:#E6EBF2;border-radius:12px;overflow:hidden;flex:1;min-height:0;white-space:pre}
+html[data-theme=dark] .termfig{border:1px solid var(--line)}
+.termfig .p{color:#7F8EA3} .termfig .c{color:#E8915F;font-weight:600} .termfig .ok{color:#A8D8BD} .termfig .d{color:#9FB0C6}
+
+/* demo run sheet */
+.run{display:flex;flex-direction:column;gap:16px;flex:1;min-height:0}
+.tl{display:flex;height:58px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.tl div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:19px;border-right:1px solid var(--line);white-space:nowrap}
+.tl div:last-child{border-right:0}
+.tl div.a{background:var(--accent);color:var(--on-acc)} .tl div.b{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;flex:1;min-height:0}
+.steps .card{padding:16px 18px;display:flex;flex-direction:column}
+.steps .card .n{font-size:17px}
+.steps .card h3{font-size:30px;margin:6px 0 10px}
+.steps .card p{font-size:23px;line-height:1.36}
+.steps .card code{display:block;margin-top:auto;padding-top:10px;font-size:18px;line-height:1.4;color:var(--soft);overflow-wrap:anywhere}
+.prep{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.prep .card{padding:14px 22px} .prep .card p{font-size:21px;line-height:1.36}
+
+/* run log: timeline bars and compact tables */
+svg text.gd{paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round} svg .gw{fill:var(--accent)} svg .gq{fill:var(--card);stroke:var(--soft);stroke-width:1.6}
+table.mx.tm{font-size:22px} table.mx.tm th{font-size:17px;padding:6px 12px} table.mx.tm td{padding:9px 12px;line-height:1.25}
+table.mx.tm td:first-child{font-weight:600;white-space:normal} table.mx.tm td.chk{font-size:20px;white-space:nowrap}
+
+/* takeaways */
+.take{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.take .card{padding:30px 34px}
+.take .card h3{font-size:38px;margin:0 0 12px}
+.take .card p{font-size:28px;line-height:1.4;color:var(--soft)}
+.take .card .k{font-weight:800;font-size:64px;line-height:1;color:var(--accent);margin-bottom:10px}
+/* close */
+.close{display:grid;grid-template-columns:1fr 360px;gap:80px;align-items:center}
+.close .thesis{font-weight:800;font-size:62px;line-height:1.12;margin:0 0 36px;letter-spacing:-.01em}
+.close .thanks{font-weight:800;font-size:44px;color:var(--accent-l);margin:0 0 12px}
+.close .qr{flex-direction:column;align-items:center;text-align:center}
+.close .qr img{width:300px;height:300px;padding:12px}
+
+/* statement-first reveal (as in Budapest) */
+.slide.on{z-index:2} .slide.leaving{display:flex;z-index:1}
+.slide>.kicker,.slide>h2.t{transform-origin:0 0;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.slide:not(.bash)>:not(.kicker):not(h2.t):not(.crumb){transition:opacity .4s ease-out .2s,transform .4s ease-out .2s}
+.slide.stmt>:not(.kicker):not(h2.t):not(.crumb){opacity:0;transform:translateY(24px);transition-duration:.25s;transition-delay:0s}
+.slide.inst,.slide.inst *{transition:none!important}
+.crumb{position:absolute;right:96px;top:28px;font-size:19px;color:var(--soft);font-family:var(--mono)}
+.slide.stmt>.kicker,.slide.measuring>.kicker{max-width:1120px;text-wrap:balance}
+.slide.stmt>h2.t,.slide.measuring>h2.t{text-wrap:balance;max-width:1120px!important}
+
+/* overview */
+#ov{position:absolute;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;align-items:center;padding:30px 18px 26px}
+#stage.ovopen #ov{display:flex}
+.ov-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;width:100%}
+.ov-top{font-weight:800;font-size:40px;line-height:1.1;text-align:center;max-width:1300px;text-wrap:balance}
+.ov-top em{font-style:normal;color:var(--accent)}
+.ov-pill{justify-self:start;display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 20px;font:600 18px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.ov-pill:hover{border-color:var(--accent);color:var(--accent)}
+.ov-pill .dot{width:10px;height:10px;border-radius:2px;background:var(--accent)}
+.ov-lang{display:inline-flex;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:4px}
+.ov-lang button{font:600 17px var(--mono);letter-spacing:.06em;border:0;background:transparent;color:var(--soft);padding:7px 16px;border-radius:999px;cursor:pointer}
+.ov-lang button.on{background:var(--ink);color:var(--bg)}
+.ov-sw{justify-self:end;display:flex;gap:10px}
+.ov-row.wide{display:grid;grid-template-columns:repeat(3,auto);gap:10px}
+.ov-lang button:not(.on):hover{color:var(--accent)}
+.ov-hint{font-size:19px;color:var(--soft);margin:6px 0 0}
+.ov-groups{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;width:100%}
+.ov-main{display:flex;align-items:flex-start;justify-content:center;gap:0;flex-wrap:nowrap}
+.ov-arrow{align-self:flex-start;margin-top:168px;font-size:26px;color:#b9c2cc;line-height:1;padding:0 3px}
+.ov-g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 12px}
+.ov-g.here{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ov-gt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0 0 8px;cursor:pointer;font-weight:800;font-size:23px;line-height:1.1;min-height:62px}
+.ov-gt .no{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-family:var(--mono);font-weight:600}
+.ov-gt small{font-weight:400;font-size:16px;color:var(--soft);white-space:nowrap}
+.ov-row{display:flex;flex-direction:column;gap:10px}
+.ov-appx .ov-gt{flex-direction:row;align-items:baseline;gap:14px;min-height:0;margin-bottom:10px}
+.ov-appx .ov-row{flex-direction:row;flex-wrap:wrap;gap:12px;max-width:1300px}
+.th{width:224px;height:126px;flex:0 0 auto;position:relative;overflow:hidden;border-radius:7px;background:var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.ov-appx .th{width:176px;height:99px}
+.th:hover{box-shadow:0 0 0 2px var(--soft)}
+.th.cur{box-shadow:0 0 0 3px var(--accent)}
+.th>.slide{display:flex;inset:auto;left:0;top:0;width:1920px;height:1080px;transform:scale(.11667);pointer-events:none}
+.ov-appx .th>.slide{transform:scale(.0917)}
+#chaps{position:fixed;left:0;right:0;bottom:0;height:4px;display:flex;gap:6px;z-index:6}
+#chaps i{display:block;position:relative;overflow:hidden;background:rgba(127,127,127,.3)}
+#chaps b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .2s}
+@media (prefers-reduced-motion:reduce){.slide,.slide *,#chaps b{transition:none!important}}
+#hud{position:fixed;right:18px;bottom:12px;font-size:16px;color:#777;z-index:5;display:none;font-family:var(--mono)}
+body.hud #hud{display:block}
+.slide.appx .fig img{object-position:center center}
+@page{size:1920px 1080px;margin:0}
+@media print{#zoom{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{overflow:visible;background:#fff;height:auto}#stage{position:static;transform:none!important}.slide{position:relative;display:flex!important;width:1920px;height:1080px;page-break-after:always;break-after:page}#hud,#chaps,#ov{display:none!important}.slide>*{opacity:1!important;transform:none!important}}
+
+/* CRM talk additions */
+.chat{background:var(--tint);border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:14px}
+.chat .me{align-self:flex-end;max-width:80%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px;font-size:25px;line-height:1.35}
+.chat .tool{font-family:var(--mono);font-size:20px;color:var(--soft)}
+.chat .ans{font-size:24px;line-height:1.4}
+.chat table{border-collapse:collapse;font-size:22px;width:100%}
+.chat td{padding:8px 0;border-top:1px solid var(--line)} .chat td:first-child{color:var(--soft);width:220px} .chat td:last-child{font-weight:700}
+.steps4{display:flex;gap:10px;margin:6px 0 22px} .steps4 span{flex:1;text-align:center;padding:10px 6px;border-radius:8px;background:var(--tint);font:700 20px var(--mono)}
+.steps4 span.cur{background:var(--accent);color:var(--on-acc)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;border-top:1px solid var(--line);padding-top:16px;margin-top:18px;flex:0 0 auto}
+.facts b{display:block;font:700 20px var(--mono);margin-bottom:4px} .facts span{display:block;font-size:21px;color:var(--soft);line-height:1.3}
+.facts .hl b{background:var(--accent);color:var(--on-acc);display:inline-block;padding:0 6px;border-radius:3px}
+.tools4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;flex:1;min-height:0}
+.tools4 h3{font:600 18px var(--mono);letter-spacing:.1em;color:var(--accent);margin:0 0 12px;border-top:2px solid var(--ink);padding-top:10px}
+.tools4 li{font:500 21px var(--mono);list-style:none;margin:0 0 7px} .tools4 ul{margin:0;padding:0}
+table.ex{width:100%;border-collapse:collapse;font-size:23px} table.ex td{padding:11px 10px;border-top:1px solid var(--line);vertical-align:top} table.ex td.chk{font:500 18px var(--mono);color:var(--soft);white-space:nowrap}
+.shot{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0}
+.shot .fig img{object-fit:cover;object-position:left top}
+.side{display:flex;flex-direction:column;gap:14px}
+.nums4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.next3 .card{padding:16px 22px} .next3 h3{font-size:28px;margin:4px 0 6px;color:#F4F1EA} .next3 p{font-size:21px;line-height:1.35;color:#C9D4E3;margin:0}
+.next3{display:flex;flex-direction:column;gap:12px} .next3 .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+.next3 .n{color:var(--accent-l)}
+
+/* dwg cli Kurzvorstellung */
+.flow{display:flex;align-items:center;gap:16px;margin:0 0 40px;font:600 24px var(--mono);letter-spacing:.04em}
+.flow span{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);border-radius:8px;padding:12px 22px}
+.flow span.hl{border-color:var(--accent-l);color:var(--accent-l)}
+.flow i{font-style:normal;color:#7F8EA3;font-size:28px}
+.vs .card ul{list-style:none;padding:0} .vs .card li{padding-left:44px;position:relative}
+.vs .card li::before{content:"";position:absolute;left:0;top:.5em;width:22px;height:4px;border-radius:2px;background:var(--soft)}
+.vs .card.acc li::before{background:var(--accent);height:14px;width:14px;border-radius:3px;top:.38em;left:4px}
+.pair{display:grid;grid-template-columns:788fr 1015fr;gap:28px;align-items:start}
+.pair .fig img{height:auto;flex:0 0 auto;object-fit:contain}
+html[data-theme=dark] .pair .fig img,html[data-theme=dark] .c21 .fig img{background:#fff}
+.next3 pre.two{font:500 22px var(--mono);color:#A8D8BD;margin:12px 0 0;white-space:pre;line-height:1.5}
+.close .next3 .card{padding:22px 28px} .close .next3 h3{font-size:34px} .close .next3 p{font-size:25px;line-height:1.4}
+.close .next3{gap:16px}
+</style>
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://datenwgknowledgekitchen.com/talks/dwg-cli/","name":"dwg cli in five slides: sketch once, get the report and the app","inLanguage":"en","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Five slides for finance and business teams: dwg cli turns one description of your report pages into a Power BI report and a Microsoft Fabric App with the same measures, the same layout and the same visuals. Sketch in the browser together with Claude, check before building, build both. English and German, light and dark.","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+</head>
+<body>
+<div id="stage">
+
+<section class="slide bash on" data-chapter="Start" data-chapter-en="Start">
+  <div class="topline"><span><span class="dot"></span><span data-en="DWG CLI · A SHORT INTRODUCTION">DWG CLI · KURZVORSTELLUNG</span></span><span>Power BI · Microsoft Fabric · Claude</span></div>
+  <div class="grow cover">
+    <div class="flow"><span data-en="Sketch">Skizze</span><i>→</i><span data-en="Check">Prüfung</span><i>→</i><span class="hl" data-en="Power BI report">Power-BI-Bericht</span><i>+</i><span class="hl">Fabric App</span></div>
+    <h1 class="de">Einmal skizzieren. <em>Bericht und App</em> bekommen.</h1>
+    <h1 class="en">Sketch once. Get <em>the report and the app</em>.</h1>
+    <p class="sub" data-en="dwg cli turns one description of your pages into a Power BI report and a Fabric App: with the same measures, the same layout and the same visuals.">dwg cli baut aus einer Beschreibung deiner Seiten einen Power-BI-Bericht und eine Fabric App: mit denselben Kennzahlen, demselben Layout und denselben Visuals.</p>
+    <p class="who">Daten-WG <span data-en="· Cologne">· Köln</span></p>
+  </div>
+  <div class="bottom"><span>datenwgknowledgekitchen.com/dwg-cli.html</span><span class="pill" data-en="5 slides · early preview 0.1.1">5 Folien · frühe Vorschau 0.1.1</span></div>
+</section>
+
+<section class="slide" data-chapter="Warum" data-chapter-en="Why">
+  <div class="kicker" data-en="Where teams stand">Ausgangslage</div>
+  <h2 class="t" style="max-width:none" data-en="Today every page is built twice: in the report and again in the app">Heute entsteht jede Seite zweimal: im Bericht und noch einmal in der App</h2>
+  <div class="vs mid">
+    <div class="card off"><h3 data-en="Without dwg">Ohne dwg</h3><ul>
+      <li data-en="Build the page in the report, then rebuild it in the app">Die Seite im Bericht bauen, dann in der App nachbauen</li>
+      <li data-en="Measures and layout drift apart over time">Kennzahlen und Layout laufen mit der Zeit auseinander</li>
+      <li data-en="Alignment through screenshots and emails">Abstimmung über Screenshots und Mails</li>
+      <li data-en="Every change costs twice">Jede Änderung kostet doppelt</li>
+    </ul></div>
+    <div class="arrow">→</div>
+    <div class="card acc"><h3 data-en="With dwg">Mit dwg</h3><ul>
+      <li data-en="One description of the page, two results">Eine Beschreibung der Seite, zwei Ergebnisse</li>
+      <li data-en="All numbers come from the measures of the semantic model">Alle Zahlen kommen aus den Measures des Semantikmodells</li>
+      <li data-en="Alignment on the sketch, before anything is built">Abstimmung an der Skizze, bevor gebaut wird</li>
+      <li data-en="Change once, report and app follow">Einmal ändern, Bericht und App ziehen nach</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span data-en="Fabric Apps have no report canvas. Without a tool every page is hand-written React.">Fabric Apps haben keine Berichtsoberfläche. Ohne Werkzeug ist jede Seite Handarbeit in React.</span><span data-en="Fabric Apps are in preview">Fabric Apps sind in Preview</span></div>
+</section>
+
+<section class="slide" data-chapter="Wie" data-chapter-en="How">
+  <div class="kicker" data-en="How it works">So geht es</div>
+  <h2 class="t" style="max-width:none" data-en="Three steps from the idea to the finished page">Drei Schritte von der Idee zur fertigen Seite</h2>
+  <div class="cols c21 mid" style="gap:30px;align-items:start">
+    <div class="fig"><p class="fig-title" data-en="&lt;b&gt;MockupKitchen&lt;/b&gt; · sketch in the browser, demo data"><b>MockupKitchen</b> · Skizze im Browser, Oberfläche hier englisch, Demodaten</p><img src="assets/mk-sketch-en.webp" alt="MockupKitchen: Skizze einer Berichtsseite mit zwei Kacheln"></div>
+    <div class="side">
+      <div class="card"><div class="n" data-en="01 · Sketch">01 · Skizzieren</div><h3 data-en="In the browser, together with Claude">Im Browser, zusammen mit Claude</h3><p data-en="You move tiles and pick templates, Claude edits along. The fields come from your data model.">Du schiebst Kacheln und wählst Vorlagen, Claude ändert mit. Die Felder kommen aus deinem Datenmodell.</p></div>
+      <div class="card"><div class="n" data-en="02 · Check">02 · Prüfen</div><h3 data-en="Before the build, not after">Vor dem Bau, nicht danach</h3><p data-en="dwg checks structure and fields against the semantic model. Whatever does not fit is reported in plain language.">dwg prüft Aufbau und Felder gegen das Semantikmodell. Was nicht passt, steht in Klartext da.</p></div>
+      <div class="card acc"><div class="n" data-en="03 · Build">03 · Bauen</div><h3 data-en="Report and app from the same file">Bericht und App aus derselben Datei</h3><p data-en="One command writes the pages into the Power BI project, a second one into the Fabric App.">Ein Befehl schreibt die Seiten in das Power-BI-Projekt, ein zweiter in die Fabric App.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span data-en="The sketch is not a separate copy. It is the same description, just with a user interface.">Die Skizze ist kein eigener Datenbestand. Sie ist dieselbe Beschreibung, nur mit Oberfläche.</span><span data-en="Click the image to zoom">Klick aufs Bild vergrößert</span></div>
+</section>
+
+<section class="slide" data-chapter="Ergebnis" data-chapter-en="Result">
+  <div class="kicker" data-en="Result">Ergebnis</div>
+  <h2 class="t" style="max-width:none" data-en="Same numbers, same picture: the Fabric App on the left, Power BI on the right">Gleiche Zahlen, gleiches Bild: links die Fabric App, rechts Power BI</h2>
+  <div class="pair mid">
+    <div class="fig"><p class="fig-title" data-en="&lt;b&gt;Fabric App&lt;/b&gt; · P&amp;amp;L with variances, demo data (German labels)"><b>Fabric App</b> · GuV mit Abweichungen, Demodaten</p><img src="assets/app-t04b-crop.webp" alt="GuV mit Abweichungen in der Fabric App"></div>
+    <div class="fig"><p class="fig-title" data-en="&lt;b&gt;Power BI&lt;/b&gt; · the same page as a report"><b>Power BI</b> · dieselbe Seite als Bericht</p><img src="assets/pbi-t04b-crop.webp" alt="Dieselbe GuV als Power-BI-Bericht"></div>
+  </div>
+  <div class="facts">
+    <div class="hl"><b>Visuals</b><span data-en="ChartKitchen and P&amp;amp;L Statement, the same code in the app as in Power BI">ChartKitchen und P&amp;L Statement, in der App derselbe Code wie in Power BI</span></div>
+    <div><b data-en="Measures">Kennzahlen</b><span data-en="from the semantic model, the app does no math of its own">aus dem Semantikmodell, die App rechnet nicht selbst</span></div>
+    <div><b data-en="Templates">Vorlagen</b><span data-en="47 pages to start from, from time series to P&amp;amp;L and cash flow">47 Seiten als Startpunkt, von Zeitreihe bis GuV und Cashflow</span></div>
+    <div><b>Notation</b><span data-en="actual, prior year, plan and variance in one notation, inspired by IBCS">Ist, Vorjahr, Plan und Abweichung einheitlich, von IBCS inspiriert</span></div>
+  </div>
+  <div class="foot"><span data-en="The visuals are inspired by IBCS, not certified. IBCS® is a trademark of the IBCS Association.">Die Visuals sind von IBCS inspiriert, nicht zertifiziert. IBCS® ist eine Marke der IBCS Association.</span><span data-en="Click an image to zoom">Klick aufs Bild vergrößert</span></div>
+</section>
+
+<section class="slide bash" data-chapter="Loslegen" data-chapter-en="Get started">
+  <div class="topline"><span><span class="dot"></span><span>dwg cli</span></span><span>Daten-WG</span></div>
+  <div class="grow close" style="grid-template-columns:1fr 800px;gap:64px">
+    <div>
+      <p class="thesis" data-en="Describe once.&lt;br&gt;Deliver twice.">Einmal beschreiben.<br>Zweimal liefern.</p>
+      <p class="thanks" data-en="How to get started">So fängst du an</p>
+      <p class="who">Daten-WG <span data-en="· Cologne · daten-wg.com">· Köln · daten-wg.com</span></p>
+    </div>
+    <div class="next3">
+      <div class="n" style="font:600 18px var(--mono);letter-spacing:.1em" data-en="THREE WAYS">DREI WEGE</div>
+      <div class="card"><h3 data-en="Take a look">Ansehen</h3><p data-en="Diagram, outputs and first use on the &lt;a href=&quot;../../dwg-cli_en.html&quot;&gt;dwg cli tool page&lt;/a&gt;.">Schaubild, Ausgaben und erster Einsatz auf der <a href="../../dwg-cli.html">Werkzeugseite dwg cli</a>.</p></div>
+      <div class="card"><h3 data-en="Try it">Ausprobieren</h3><p data-en="Two lines in Claude Code, no clone needed:">Zwei Zeilen in Claude Code, ein Klon ist nicht nötig:</p><pre class="two">/plugin marketplace add Losveratos/dwg-cli
+/plugin install dwg@dwg-cli</pre></div>
+      <div class="card"><h3 data-en="See the whole chain">Einordnen</h3><p data-en="How sketch, check, build and governance fit together: &lt;a href=&quot;../../fabric-app-werkzeugkette_en.html&quot;&gt;Fabric App toolchain&lt;/a&gt;.">Wie Skizze, Prüfung, Bau und Governance zusammenspielen: <a href="../../fabric-app-werkzeugkette.html">Fabric-App-Werkzeugkette</a>.</p></div>
+    </div>
+  </div>
+  <div class="bottom"><span data-en="Open source, MIT license · not a product of Microsoft or Anthropic">Open Source, MIT-Lizenz · kein Produkt von Microsoft oder Anthropic</span><span class="pill" data-en="Early preview 0.1.1">Frühe Vorschau 0.1.1</span></div>
+</section>
+
+</div>
+<div id="hud"></div>
+<div id="zoom" aria-hidden="true"><img alt=""><div class="zcap"></div></div>
+
+<script>
+// ---- language: English first, ?lang=de or key L switches. DE text inline, EN in data-en (and .de/.en pairs)
+// ---- theme: light first, ?theme=dark or key T switches (Kitchen light and dark)
+const TITLES={de:'dwg cli in fünf Folien: einmal skizzieren, Bericht und App bekommen · Daten-WG',en:'dwg cli in five slides: sketch once, get the report and the app · Daten-WG'};
+const stored=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},store=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+let LANG=(new URLSearchParams(location.search).get('lang')||stored('dwg26-lang')||'en').toLowerCase()==='de'?'de':'en';
+let THEME=document.documentElement.dataset.theme==='dark'?'dark':'light';
+function applyLang(){
+  document.documentElement.lang=LANG;document.title=TITLES[LANG];
+  document.querySelectorAll('#stage>.slide [data-en]').forEach(e=>{if(e.dataset.de===undefined)e.dataset.de=e.innerHTML;e.innerHTML=LANG==='en'?e.dataset.en:e.dataset.de;});
+  document.querySelectorAll('#stage>.slide>.crumb').forEach(c=>c.textContent=chapName(c.parentElement));
+  groups.forEach((g,i)=>{if(chaps.children[i])chaps.children[i].title=chapName(slides[g.idx[0]]);});
+  if(ov){ov.remove();ov=null;}
+}
+const chapName=s=>LANG==='en'?(s.dataset.chapterEn||s.dataset.chapter||''):(s.dataset.chapter||'');
+
+// ---- deck: scale, navigate, statement-first reveal, overview (mechanics from the Budapest deck)
+const slides=[...document.querySelectorAll('#stage>.slide')]; let cur=0, revealed=true, ovOpen=false, sel=0, leaveT=0, ov=null;
+const stage=document.getElementById('stage');
+const RM=matchMedia('(prefers-reduced-motion: reduce)'), still=()=>RM.matches;
+const isContent=s=>!s.classList.contains('bash');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;stage.style.transformOrigin='center';}
+
+const groups=[];
+slides.forEach((s,i)=>{const name=s.dataset.chapter||'';let g=groups[groups.length-1];if(!g||g.name!==name){g={name,idx:[]};groups.push(g);}g.idx.push(i);s._g=g;});
+slides.forEach(s=>{if(!isContent(s))return;const c=document.createElement('div');c.className='crumb';s.appendChild(c);});
+const chaps=document.createElement('div');chaps.id='chaps';
+groups.forEach(g=>{const seg=document.createElement('i');seg.style.flex=g.idx.length;g.fill=document.createElement('b');seg.appendChild(g.fill);chaps.appendChild(seg);});
+document.body.appendChild(chaps);
+const CHAIN=[];
+slides.forEach(s=>{const n=+s.dataset.comp;if(!n)return;const c=document.createElement('div');c.className='chain';
+  c.innerHTML=CHAIN.map((x,i)=>`<span class="${i+1===n?'cur':i+1<n?'was':''}" data-en="${i+1} ${x[1]}">${i+1} ${x[0]}</span>`).join('');
+  s.querySelector(':scope>h2.t').after(c);});
+applyLang();
+
+const parts=s=>[s.querySelector(':scope>.kicker'),s.querySelector(':scope>h2.t')].filter(Boolean);
+function measure(s,els){
+  s.classList.add('measuring');els.forEach(e=>e.style.transform='none');
+  const sr=s.getBoundingClientRect(),k=sr.width/1920;let L=1e9,R=-1e9;
+  els.forEach(e=>{const r=document.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();L=Math.min(L,(b.left-sr.left)/k);R=Math.max(R,(b.right-sr.left)/k);});
+  const last=els[els.length-1],T=els[0].offsetTop,B=last.offsetTop+last.offsetHeight;
+  const sc=s.querySelector(':scope>h2.t')?1.5:2.4,cx=(1920-sc*(R-L))/2,cy=(1080-sc*(B-T))/2-20;
+  s.classList.remove('measuring');
+  return els.map(e=>`translate(${(cx+sc*(e.offsetLeft-L)-e.offsetLeft).toFixed(1)}px,${(cy+sc*(e.offsetTop-T)-e.offsetTop).toFixed(1)}px) scale(${sc})`);
+}
+function setStmt(s,on,anim){
+  if(!isContent(s)||!parts(s).length)return;anim=anim&&!still();const els=parts(s);
+  s.classList.add('inst');let tr=[];
+  if(on){const keep=els.map(e=>e.style.transform);tr=measure(s,els);els.forEach((e,i)=>e.style.transform=keep[i]);}
+  void s.offsetWidth;if(anim)s.classList.remove('inst');
+  els.forEach((e,i)=>e.style.transform=on?tr[i]:'');
+  s.classList.toggle('stmt',on);void s.offsetWidth;s.classList.remove('inst');
+}
+function render(){document.getElementById('hud').textContent=`${cur+1} / ${slides.length}`;
+  groups.forEach(g=>g.fill.style.width=(g.idx.filter(i=>i<=cur).length/g.idx.length*100)+'%');
+  const h='#'+(cur+1);if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h);}
+function enter(n,{stmt=false,anim=true}={}){
+  n=Math.max(0,Math.min(slides.length-1,n));const old=slides[cur],nw=slides[n];anim=anim&&!still()&&old!==nw;
+  clearTimeout(leaveT);
+  slides.forEach(s=>{s.classList.remove('leaving');if(s!==nw){s.classList.remove('on');if(s!==old||!anim)setStmt(s,false,false);}});
+  cur=n;revealed=!(stmt&&isContent(nw)&&parts(nw).length);
+  nw.classList.add('on');
+  setStmt(nw,!revealed,false);
+  if(anim){old.classList.add('leaving');nw.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});
+    leaveT=setTimeout(()=>{old.classList.remove('leaving');if(old!==slides[cur])setStmt(old,false,false);},200);}
+  render();
+}
+function show(n){closeOv();enter(n,{anim:false});}
+function next(){const s=slides[cur];
+  if(!revealed){revealed=true;setStmt(s,false,true);return;}
+  if(cur<slides.length-1)enter(cur+1,{stmt:true});}
+function prev(){const s=slides[cur];
+  if(cur>0)enter(cur-1);}
+// zoom: image grows from its place to full size, click or Esc returns
+const zoom=document.getElementById('zoom'),zimg=zoom.querySelector('img'),zcap=zoom.querySelector('.zcap');let zfrom=null;
+function zoomIn(img){
+  const r=img.getBoundingClientRect(),nw=img.naturalWidth,nh=img.naturalHeight;
+  const k=Math.min(innerWidth*.96/nw,innerHeight*.9/nh,1.6),w=nw*k,h=nh*k,l=(innerWidth-w)/2,t=(innerHeight-h)/2-10;
+  // start rect: the visible box of the image (object-fit contain/cover keeps aspect)
+  const s=Math.max(r.width/w,r.height/h);
+  zimg.src=img.currentSrc||img.src;Object.assign(zimg.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'});
+  zcap.textContent=LANG==='en'?'click or Esc to return':'Klick oder Esc zurück';
+  zoom.classList.add('on');zfrom={l,t,w,h,r};
+  if(!still()){zimg.animate([{transform:`translate(${r.left+r.width/2-(l+w/2)}px,${r.top+r.height/2-(t+h/2)}px) scale(${Math.min(r.width/w,r.height/h)})`,opacity:.6},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
+    zoom.animate([{background:'rgba(15,30,46,0)'},{background:'rgba(15,30,46,.9)'}],{duration:300});}
+}
+function zoomOut(){if(!zoom.classList.contains('on'))return;const f=zfrom;
+  if(still()||!f){zoom.classList.remove('on');return;}
+  const r=f.r,an=zimg.animate([{transform:'none',opacity:1},{transform:`translate(${r.left+r.width/2-(f.l+f.w/2)}px,${r.top+r.height/2-(f.t+f.h/2)}px) scale(${Math.min(r.width/f.w,r.height/f.h)})`,opacity:.4}],{duration:320,easing:'cubic-bezier(.4,0,.6,1)'});
+  zoom.animate([{background:'rgba(15,30,46,.9)'},{background:'rgba(15,30,46,0)'}],{duration:320});
+  an.onfinish=()=>zoom.classList.remove('on');}
+addEventListener('click',e=>{
+  if(zoom.classList.contains('on')){e.stopImmediatePropagation();zoomOut();return;}
+  const img=e.target.closest('#stage>.slide.on .fig img,#stage>.slide.on .thumbs img');
+  if(img&&!ovOpen){e.stopImmediatePropagation();zoomIn(img);}
+},true);
+addEventListener('keydown',e=>{if(zoom.classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();zoomOut();}},true);
+window.deckState=()=>({slide:cur,revealed,overview:ovOpen,lang:LANG,theme:THEME,count:slides.length});
+window.deckShow=show;
+
+function sanitize(c){
+  c.classList.remove('stmt','leaving','inst');c.classList.add('on');
+  c.querySelectorAll('[id]').forEach(e=>{if(!e.closest('defs'))e.removeAttribute('id');});
+  c.querySelectorAll('.kicker,h2.t').forEach(e=>e.style.transform='');
+  c.setAttribute('aria-hidden','true');c.inert=true;return c;
+}
+function buildOv(){
+  ov=document.createElement('div');ov.id='ov';
+  const head=document.createElement('div');head.className='ov-head';ov.appendChild(head);
+  const pill=document.createElement('a');pill.className='ov-pill';pill.href='https://datenwgknowledgekitchen.com/';
+  pill.innerHTML='<span class="dot"></span><span></span>';pill.lastChild.textContent=LANG==='en'?'Back to the Knowledge Kitchen':'Zurück zur Knowledge Kitchen';head.appendChild(pill);
+  const h1=slides[0].querySelector(LANG==='en'?'h1.en':'h1.de'),top=document.createElement('div');top.className='ov-top';
+  if(h1)top.innerHTML=h1.innerHTML;else top.textContent=document.title;head.appendChild(top);
+  const lg=document.createElement('div');lg.className='ov-lang';lg.setAttribute('role','group');lg.setAttribute('aria-label',LANG==='en'?'Language':'Sprache');
+  ['de','en'].forEach(l=>{const b=document.createElement('button');b.type='button';b.textContent=l.toUpperCase();b.dataset.lang=l;b.className=l===LANG?'on':'';b.setAttribute('aria-pressed',l===LANG);lg.appendChild(b);});
+  const tg=document.createElement('div');tg.className='ov-lang ov-theme';tg.setAttribute('role','group');tg.setAttribute('aria-label',LANG==='en'?'Theme':'Farbschema');
+  [['light',LANG==='en'?'Light':'Hell'],['dark',LANG==='en'?'Dark':'Dunkel']].forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.theme=v;b.className=v===THEME?'on':'';b.setAttribute('aria-pressed',v===THEME);tg.appendChild(b);});
+  const sw=document.createElement('div');sw.className='ov-sw';sw.appendChild(tg);sw.appendChild(lg);head.appendChild(sw);
+  const hint=document.createElement('div');hint.className='ov-hint';hint.textContent=LANG==='en'?'Click a slide to open it · o or Esc to return':'Folie anklicken zum Öffnen · o oder Esc zurück';ov.appendChild(hint);
+  const wrap=document.createElement('div');wrap.className='ov-groups';ov.appendChild(wrap);
+  const main=document.createElement('div');main.className='ov-main';wrap.appendChild(main);let step=0;
+  groups.forEach((g,gi)=>{
+    const isApp=/anhang|appendix/i.test(g.name);
+    const b=document.createElement('div');b.className='ov-g'+(isApp?' ov-appx':'');
+    const t=document.createElement('div');t.className='ov-gt';t.dataset.g=gi;
+    const a=g.idx[0]+1,z=g.idx[g.idx.length-1]+1,w=LANG==='en'?['Act','slide','slides']:['Akt','Folie','Folien'];
+    t.innerHTML=(isApp?'':`<span class="no">${w[0]} ${++step}</span>`)+`<span></span><small>${a===z?w[1]+' '+a:w[2]+' '+a+(LANG==='en'?' to ':' bis ')+z}</small>`;t.querySelector('span:not(.no)').textContent=chapName(slides[g.idx[0]]);b.appendChild(t);
+    const row=document.createElement('div');row.className='ov-row'+(!isApp&&g.idx.length>6?' wide':'');
+    g.idx.forEach(i=>{const th=document.createElement('div');th.className='th';th.dataset.i=i;th.title=`${i+1}`;th.appendChild(sanitize(slides[i].cloneNode(true)));row.appendChild(th);});
+    b.appendChild(row);
+    if(isApp){wrap.appendChild(b);}else{if(main.children.length){const ar=document.createElement('div');ar.className='ov-arrow';ar.textContent='→';main.appendChild(ar);}main.appendChild(b);}});
+  stage.appendChild(ov);
+  ov.addEventListener('click',e=>{const lb=e.target.closest('.ov-lang button');if(lb){e.stopPropagation();if(lb.dataset.theme){if(lb.dataset.theme!==THEME)toggleTheme();}else if(lb.dataset.lang!==LANG)toggleLang();return;}
+    const th=e.target.closest('.th');if(th){zoomTo(+th.dataset.i);return;}
+    const gt=e.target.closest('.ov-gt');if(gt)zoomTo(groups[+gt.dataset.g].idx[0]);});
+}
+function mark(){ov.querySelectorAll('.th').forEach(t=>t.classList.toggle('cur',+t.dataset.i===sel));
+  ov.querySelectorAll('.ov-g').forEach((b,gi)=>b.classList.toggle('here',groups[gi].idx.includes(sel)));}
+function fitOv(){const m=ov.querySelector('.ov-main');let z=1;m.style.zoom=1;const w=m.scrollWidth,avail=1920-36;if(w>avail)z=avail/w;m.style.zoom=z.toFixed(3);
+  for(let i=0;i<8&&ov.scrollHeight>1082;i++){z*=.95;m.style.zoom=z.toFixed(3);}}
+function openOv(){if(ovOpen)return;if(!ov)buildOv();ovOpen=true;sel=cur;mark();stage.classList.add('ovopen');fitOv();
+  if(!still())ov.animate([{opacity:0,transform:'scale(1.04)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});}
+function closeOv(){if(!ovOpen)return;ovOpen=false;stage.classList.remove('ovopen');}
+function zoomTo(i){
+  const th=ov&&ov.querySelector(`.th[data-i="${i}"]`);ovOpen=false;sel=i;
+  enter(i,{anim:false});
+  if(still()||!th){stage.classList.remove('ovopen');return;}
+  const r=th.getBoundingClientRect(),sr=stage.getBoundingClientRect(),k=sr.width/1920,s=slides[i];
+  s.style.zIndex=30;
+  const an=s.animate([{transform:`translate(${(r.left-sr.left)/k}px,${(r.top-sr.top)/k}px) scale(${r.width/k/1920})`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
+  an.onfinish=an.oncancel=()=>{s.style.zIndex='';if(!ovOpen)stage.classList.remove('ovopen');};
+}
+function toggleTheme(){THEME=THEME==='dark'?'light':'dark';store('dwg26-theme',THEME);document.documentElement.dataset.theme=THEME;
+  const u=new URL(location.href);u.searchParams.set('theme',THEME);history.replaceState(null,'',u);
+  if(ov)ov.querySelectorAll('.ov-theme button').forEach(b=>{const on=b.dataset.theme===THEME;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+function toggleLang(){LANG=LANG==='en'?'de':'en';store('dwg26-lang',LANG);
+  const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u);
+  const wasOv=ovOpen;closeOv();applyLang();if(!revealed)setStmt(slides[cur],true,false);if(wasOv)openOv();}
+
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+  if(k==='l'||k==='L'){e.preventDefault();toggleLang();return;}
+  if(k==='t'||k==='T'){e.preventDefault();toggleTheme();return;}
+  if(ovOpen){
+    if(k==='Escape'||k==='o'||k==='O'){e.preventDefault();closeOv();}
+    else if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();sel=Math.min(slides.length-1,sel+1);mark();}
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();sel=Math.max(0,sel-1);mark();}
+    else if(k==='Home'){sel=0;mark();}else if(k==='End'){sel=slides.length-1;mark();}
+    else if(k==='Enter'){e.preventDefault();zoomTo(sel);}
+    return;}
+  if(k==='h'||k==='H'){document.body.classList.toggle('hud');return;}
+  if(k==='o'||k==='O'||k==='Escape'){e.preventDefault();openOv();return;}
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();next();}
+  if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();prev();}
+  if(k==='Home')show(0);if(k==='End')show(slides.length-1);});
+addEventListener('click',e=>{if(e.target.closest('a,#ov')||ovOpen)return;(e.clientX>innerWidth/2?next:prev)();});
+addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1;if(n!==cur)show(n);});
+if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{if(!revealed)setStmt(slides[cur],true,false);});
+addEventListener('resize',fit);fit();
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

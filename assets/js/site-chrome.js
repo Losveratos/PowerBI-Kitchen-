@@ -45,7 +45,7 @@
   var PAIRS = ['chartkitchen-doku', 'chartkitchen-schnellstart', 'fabric-apps-controlling-post', 'finance-reporting-budapest-post',
     'ki-entwicklung-zehn-tage', 'morally_aligned_ai', 'pnl-beta-post', 'pnl-doku', 'pnl-schnellstart', 'prototyping-pnl-treiberbaum',
     'sankey-wasserfall-post', 'visuals-sicherheit', 'fabscan', 'whitepaper-ki-entwicklung-roi', 'index',
-    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli'];
+    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg'];
   var base = rel.replace(/_en\.html$/, '').replace(/\.html$/, '');
   var hasPair = PAIRS.indexOf(base) !== -1;
   var HOME = EN ? 'index_en.html' : 'index.html';

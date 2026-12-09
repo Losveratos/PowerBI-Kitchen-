@@ -1802,6 +1802,34 @@ PAGES: list[dict] = [
             "- Toolchain: [fabric-app-werkzeugkette_en.md](fabric-app-werkzeugkette_en.md)\n"
         ),
     },
+    {
+        **FABSCAN_COMMON,
+        "basename": "dwg-cli-einstieg",
+        "lang": "de",
+        "title": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
+        "append_md": (
+            "---\n\n"
+            "## Weitere Fassungen dieser Seite\n\n"
+            "- HTML (maßgeblich): https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html\n"
+            "- Englisch: [dwg-cli-einstieg_en.html](../dwg-cli-einstieg_en.html) · [dwg-cli-einstieg_en.md](dwg-cli-einstieg_en.md)\n"
+            "- Als Folien: https://datenwgknowledgekitchen.com/talks/dwg-cli/?lang=de\n"
+            "- Werkzeugseite: [dwg-cli.md](dwg-cli.md)\n"
+        ),
+    },
+    {
+        **FABSCAN_COMMON,
+        "basename": "dwg-cli-einstieg_en",
+        "lang": "en",
+        "title": "dwg cli in short: sketch once, get the report and the app",
+        "append_md": (
+            "---\n\n"
+            "## Other versions of this page\n\n"
+            "- HTML (authoritative): https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html\n"
+            "- German: [dwg-cli-einstieg.html](../dwg-cli-einstieg.html) · [dwg-cli-einstieg.md](dwg-cli-einstieg.md)\n"
+            "- As slides: https://datenwgknowledgekitchen.com/talks/dwg-cli/\n"
+            "- Tool page: [dwg-cli_en.md](dwg-cli_en.md)\n"
+        ),
+    },
 ]
 
 
