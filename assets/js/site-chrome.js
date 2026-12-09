@@ -45,7 +45,7 @@
   var PAIRS = ['chartkitchen-doku', 'chartkitchen-schnellstart', 'fabric-apps-controlling-post', 'finance-reporting-budapest-post',
     'ki-entwicklung-zehn-tage', 'morally_aligned_ai', 'pnl-beta-post', 'pnl-doku', 'pnl-schnellstart', 'prototyping-pnl-treiberbaum',
     'sankey-wasserfall-post', 'visuals-sicherheit', 'fabscan', 'whitepaper-ki-entwicklung-roi', 'index',
-    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach'];
+    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli'];
   var base = rel.replace(/_en\.html$/, '').replace(/\.html$/, '');
   var hasPair = PAIRS.indexOf(base) !== -1;
   var HOME = EN ? 'index_en.html' : 'index.html';
@@ -69,7 +69,8 @@
       ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'],
       ['P&L-Visual', 'pnl-schnellstart.html'],
       ['P&L-Treiberbaum', 'pnl-treiberbaum-demo.html'],
-      ['fabscan', 'fabscan.html']
+      ['fabscan', 'fabscan.html'],
+      ['dwg cli', 'dwg-cli.html']
     ]],
     ['Entscheiden & lernen', [
       ['Visual-Standards-Rechner', 'visual-standards-rechner.html'],
@@ -104,6 +105,7 @@
     ['Business Chart Builder', 'business-chart-builder.html', 'Business charts with Deneb export'],
     ['Visual Standards Calculator', 'visual-standards-rechner.html?lang=en', 'What do IBCS standards cost?'],
     ['fabscan', 'fabscan_en.html', 'Governance checks for Fabric Apps'],
+    ['dwg cli', 'dwg-cli_en.html', 'One app spec for a Fabric App and a Power BI report'],
     ['Fermi Paradox', 'fermi_paradox_en.html', 'Interactive simulation']
   ];
   var FOOTER_EN = [

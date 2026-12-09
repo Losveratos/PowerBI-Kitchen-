@@ -55,6 +55,6 @@ ChartKitchen and P&L Statement are inspired by IBCS. They are not certified, and
 
 - HTML (authoritative): https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html
 - German version: [fabric-app-werkzeugkette.html](../fabric-app-werkzeugkette.html) · [fabric-app-werkzeugkette.md](fabric-app-werkzeugkette.md)
-- dwg cli: https://github.com/Losveratos/dwg-cli
+- dwg cli: https://github.com/Losveratos/dwg-cli · tool page with installation: [dwg-cli_en.md](dwg-cli_en.md)
 - fabscan (governance checks, 0.8.1): [fabscan_en.md](fabscan_en.md) · https://datenwgknowledgekitchen.com/fabscan_en.html
 - ChartKitchen docs: [chartkitchen-doku_en.md](chartkitchen-doku_en.md) · P&L docs: [pnl-doku_en.md](pnl-doku_en.md)
