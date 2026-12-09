@@ -1772,6 +1772,36 @@ PAGES: list[dict] = [
             "- Toolchain: [fabric-app-werkzeugkette_en.md](fabric-app-werkzeugkette_en.md)\n"
         ),
     },
+    # --- dwg cli · Fabric App und Power-BI-Bericht aus einer App-Spec --------
+    # gleicher Aufbau wie die fabscan-Seite (header.intro, figure mit Inline-SVG, section.sec)
+    {
+        **FABSCAN_COMMON,
+        "basename": "dwg-cli",
+        "lang": "de",
+        "title": "dwg cli · Fabric App und Power-BI-Bericht aus einer App-Spec",
+        "append_md": (
+            "---\n\n"
+            "## Weitere Fassungen dieser Seite\n\n"
+            "- HTML (maßgeblich): https://datenwgknowledgekitchen.com/dwg-cli.html\n"
+            "- Englisch: [dwg-cli_en.html](../dwg-cli_en.html) · [dwg-cli_en.md](dwg-cli_en.md)\n"
+            "- Quellcode und README: https://github.com/Losveratos/dwg-cli\n"
+            "- Werkzeugkette: [fabric-app-werkzeugkette.md](fabric-app-werkzeugkette.md)\n"
+        ),
+    },
+    {
+        **FABSCAN_COMMON,
+        "basename": "dwg-cli_en",
+        "lang": "en",
+        "title": "dwg cli · A Fabric App and a Power BI report from one app spec",
+        "append_md": (
+            "---\n\n"
+            "## Other versions of this page\n\n"
+            "- HTML (authoritative): https://datenwgknowledgekitchen.com/dwg-cli_en.html\n"
+            "- German: [dwg-cli.html](../dwg-cli.html) · [dwg-cli.md](dwg-cli.md)\n"
+            "- Source and README: https://github.com/Losveratos/dwg-cli\n"
+            "- Toolchain: [fabric-app-werkzeugkette_en.md](fabric-app-werkzeugkette_en.md)\n"
+        ),
+    },
 ]
 
 
