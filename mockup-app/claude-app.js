@@ -1,0 +1,578 @@
+/* MockupKitchen als Claude-App (Prototyp): Claude-Panel mit Werkzeugen, Deploy-Spec, Speichern über Claude, Desktop-App.
+ * Läuft nach app.js und export.js. Nutzt nur window.MK, window.MK_EXPORT, window.MK_APPMODE und window.claude.use(). */
+(function () {
+  'use strict';
+  const MK = window.MK, EX = window.MK_EXPORT;
+  if (!MK || !EX) return;
+  const $ = s => document.querySelector(s);
+  const el = (tag, attrs, kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => { if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v); }); (kids || []).forEach(c => c && e.append(c)); return e; };
+  const LS = { get(k, d) { try { const v = localStorage.getItem('mkapp.' + k); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('mkapp.' + k, v); } catch (e) { /* ohne Speicher */ } } };
+
+  // ------------------------------------------------------------------ Texte
+  const T = {
+    de: {
+      fab: 'Claude', title: 'Claude', chat: 'Mit Claude bauen', deploy: 'Spec & Deploy', close: 'Schließen',
+      ph: 'Was soll entstehen? Z. B. „Baue eine Vertriebsseite: 4 KPIs, Umsatz je Monat AC gegen PL, Top 10 Kunden“',
+      send: 'Senden', stop: 'Stopp', thinking: 'Claude denkt nach …', clear: 'Neu beginnen',
+      q1: 'Baue aus meinem Modell eine Management-Übersicht', q2: 'Prüfe den Entwurf und behebe, was den Export blockiert', q3: 'Mach die aktuelle Seite IBCS-konformer',
+      hello: 'Ich baue mit dir am Entwurf: Seiten anlegen, Kacheln setzen, Felder binden, neue Kennzahlen vormerken und den Export prüfen. Jeder Schritt lässt sich mit Strg+Z zurücknehmen.',
+      off: 'Claude ist in dieser Ansicht nicht verfügbar. Öffne MockupKitchen in Claude (claude.ai oder Claude Desktop).',
+      denied: 'Claude wurde für diese Seite nicht erlaubt.', rate: 'Gerade zu viele Anfragen oder dein Kontingent ist erreicht. Bitte später erneut.',
+      err: 'Das hat nicht geklappt', tool: 'Werkzeug',
+      install: 'Als App installieren', open: 'App öffnen', installed: 'App ist installiert',
+      d_h: 'Spec für den Deploy', d_lead: 'Der Export ist die Übergabe: mockup-spec.json (specVersion {sv}) mit Agent-Brief, Workshop-Doku und PBIR-Vorlagen. Daraus baut dwg die Fabric App und den PBIP-Bericht.',
+      d_ready: 'Bereit: {p} Seiten, {v} Kacheln, Hash {h}', d_err: '{n} Fehler blockieren den Export', d_warn: '{n} Hinweise',
+      d_zip: 'Export-Paket speichern (ZIP)', d_json: 'Nur mockup-spec.json', d_prompt: 'Auftrag für Claude Code kopieren', d_fix: 'Claude die Befunde beheben lassen',
+      d_desk: 'Auf diesem Rechner (Desktop-App)', d_proj: 'Projektordner (PBIP oder dwg-Projekt)', d_dwg: 'dwg-Befehl', d_model: 'Modell aus dem Projekt laden',
+      d_write: 'Spec ins Projekt schreiben', d_build: 'dwg: App-Spec bauen und prüfen', d_show: 'Im Ordner zeigen',
+      d_nodesk: 'In der installierten App schreibt MockupKitchen die Spec direkt in deinen Projektordner und ruft dwg auf. Hier im Browser gibt es das Export-Paket als Download.',
+      d_perm: 'Vollzugriff erlauben', d_noperm: 'Ohne Vollzugriff kann die App keine Dateien lesen oder dwg starten.',
+      d_cmd: 'Nächster Schritt im Terminal:', copied: 'Kopiert', saved: 'Gespeichert: {f}', savedTo: 'Gespeichert unter {f}', saveNo: 'Speichern geht in dieser Ansicht nicht.',
+      noModel: 'Kein *.SemanticModel im Projektordner gefunden.', modelOk: 'Modell geladen: {n}',
+      wrote: '{n} Dateien geschrieben nach {d}', running: 'Läuft: {c}',
+      img: 'Seitenbild mitschicken', dep_h: 'Deploy nach Fabric', dep_ws: 'Workspace', dep_model: 'Semantikmodell im Workspace (optional)', dep_app: 'Rayfin-App-Ordner (leer = nur Power-BI-Bericht)',
+      dep_plan: 'Deploy-Plan anzeigen', dep_go: 'Jetzt deployen nach {w}', dep_hint: 'Erst der Plan, er ändert nichts. Deployen geht erst nach einem Plan ohne Probleme und nutzt deine Anmeldung bei fab und rayfin.', dep_need: 'Erst die App-Spec bauen (dwg-Knopf oben).',
+      d_miss: '{n} gebundene Felder fehlen im Modell ({l}); dwg check lehnt das ab.',
+      d_fixdwg: 'Claude die dwg-Befunde beheben lassen', d_fixq: 'dwg mockup import und dwg check melden Folgendes zur Spec aus diesem Entwurf. Behebe es im Entwurf (Felder auf das geladene Modell umbinden, fehlende Kennzahlen mit add_field vormerken) und prüfe danach mit check_export:',
+    },
+    en: {
+      fab: 'Claude', title: 'Claude', chat: 'Build with Claude', deploy: 'Spec & deploy', close: 'Close',
+      ph: 'What should we build? E.g. “Build a sales page: 4 KPIs, revenue by month AC vs PL, top 10 customers”',
+      send: 'Send', stop: 'Stop', thinking: 'Claude is thinking …', clear: 'Start over',
+      q1: 'Build a management overview from my model', q2: 'Check the draft and fix what blocks the export', q3: 'Make the current page more IBCS compliant',
+      hello: 'I build the draft with you: add pages, place tiles, bind fields, stage new measures and check the export. Every step can be undone with Ctrl+Z.',
+      off: 'Claude is not available in this view. Open MockupKitchen in Claude (claude.ai or Claude Desktop).',
+      denied: 'Claude was not allowed for this page.', rate: 'Too many requests right now or your usage limit is reached. Please try later.',
+      err: 'That did not work', tool: 'Tool',
+      install: 'Install as app', open: 'Open app', installed: 'App is installed',
+      d_h: 'Spec for deployment', d_lead: 'The export is the handover: mockup-spec.json (specVersion {sv}) with agent brief, workshop doc and PBIR templates. dwg builds the Fabric App and the PBIP report from it.',
+      d_ready: 'Ready: {p} pages, {v} tiles, hash {h}', d_err: '{n} errors block the export', d_warn: '{n} notes',
+      d_zip: 'Save export package (ZIP)', d_json: 'mockup-spec.json only', d_prompt: 'Copy task for Claude Code', d_fix: 'Let Claude fix the findings',
+      d_desk: 'On this computer (desktop app)', d_proj: 'Project folder (PBIP or dwg project)', d_dwg: 'dwg command', d_model: 'Load model from project',
+      d_write: 'Write spec to project', d_build: 'dwg: build and check app spec', d_show: 'Show in folder',
+      d_nodesk: 'In the installed app MockupKitchen writes the spec straight into your project folder and runs dwg. Here in the browser you get the export package as a download.',
+      d_perm: 'Allow full access', d_noperm: 'Without full access the app cannot read files or run dwg.',
+      d_cmd: 'Next step in a terminal:', copied: 'Copied', saved: 'Saved: {f}', savedTo: 'Saved to {f}', saveNo: 'Saving is not possible in this view.',
+      noModel: 'No *.SemanticModel found in the project folder.', modelOk: 'Model loaded: {n}',
+      wrote: '{n} files written to {d}', running: 'Running: {c}',
+      img: 'Send page image', dep_h: 'Deploy to Fabric', dep_ws: 'Workspace', dep_model: 'Semantic model in the workspace (optional)', dep_app: 'Rayfin app folder (empty = Power BI report only)',
+      dep_plan: 'Show deploy plan', dep_go: 'Deploy now to {w}', dep_hint: 'Plan first, it changes nothing. Deploying is possible only after a plan without problems and uses your sign-in to fab and rayfin.', dep_need: 'Build the app spec first (dwg button above).',
+      d_miss: '{n} bound fields are missing in the model ({l}); dwg check rejects that.',
+      d_fixdwg: 'Let Claude fix the dwg findings', d_fixq: 'dwg mockup import and dwg check report the following about the spec from this draft. Fix it in the draft (rebind fields to the loaded model, stage missing measures with add_field) and then check with check_export:',
+    },
+  };
+  const L = () => (MK.lang === 'en' ? 'en' : 'de');
+  const t = (k, v) => String((T[L()] || T.de)[k] || T.de[k] || k).replace(/\{(\w+)\}/g, (_, x) => (v && v[x] != null ? v[x] : ''));
+
+  // ------------------------------------------------------------------ Fähigkeiten
+  let desktop = null, sample = null, downloads = null, fsOk = false, canImg = false;
+  const use = n => (window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
+
+  // ------------------------------------------------------------------ Speichern: <a download> geht im Artifact-Rahmen nicht
+  // Alle Downloads des Kitchens (Speichern, Export, ZIP, PNG) laufen über saveBlob → a.click(). Hier abfangen und
+  // in der Desktop-App in den Projektordner schreiben, sonst über die downloads-Fähigkeit anbieten.
+  const outDir = () => LS.get('proj', '') ? LS.get('proj', '').replace(/[\\/]+$/, '') + '/mockup' : '~/Documents/MockupKitchen';
+  async function saveFile(name, data) {
+    name = String(name || 'download.txt').replace(/[\\/:*?"<>|]+/g, '_');
+    if (fsOk) {
+      const dir = outDir(); const path = dir + '/' + name;
+      const bytes = data instanceof Blob ? new Uint8Array(await data.arrayBuffer()) : data;
+      await desktop.fs.mkdir(dir, { recursive: true }); await desktop.fs.writeFile(path, bytes);
+      MK.toast(t('savedTo', { f: path })); return path;
+    }
+    if (downloads) {
+      try { await downloads.save({ filename: name, data }); MK.toast(t('saved', { f: name })); return name; }
+      catch (e) { if (e && e.code !== 'declined') MK.toast(t('err') + ': ' + (e.message || e.code)); return null; }
+    }
+    MK.toast(t('saveNo')); return null;
+  }
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest ? e.target.closest('a[download]') : null;
+    if (!a || !/^(blob:|data:)/.test(a.href) || (!fsOk && !downloads)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const name = a.getAttribute('download');
+    fetch(a.href).then(r => r.blob()).then(b => saveFile(name, b)).catch(err => MK.toast(t('err') + ': ' + err.message));
+  }, true);
+
+  // ------------------------------------------------------------------ Lesen: Entwurf kompakt für Claude
+  const S = () => MK.state;
+  const ref = f => f.table + '[' + f.name + ']';
+  function compactNode(n) {
+    if (!n) return null;
+    if (n.type === 'leaf') {
+      const v = n.visual; if (!v) return { tile: n.id, empty: true };
+      const o = { tile: n.id, kind: v.kind, title: v.title || '' };
+      if (v.sub) o.sub = v.sub;
+      if (v.engine !== 'native' || v.scenario) o.scenario = v.scenario;
+      const roles = {}; Object.keys(v.roles || {}).forEach(k => { if ((v.roles[k] || []).length) roles[k] = v.roles[k].map(f => ref(f) + (f.isNew ? ' (neu)' : '')); });
+      if (Object.keys(roles).length) o.roles = roles;
+      const an = v.analysis || {}; const a = {}; ['polarity', 'sort', 'topN', 'unit', 'displayUnits', 'timeGrain', 'cumulative', 'message', 'deltaKind'].forEach(k => { if (an[k] != null && an[k] !== '' && !(Array.isArray(an[k]) && !an[k].length)) a[k] = an[k]; });
+      if (Object.keys(a).length) o.analysis = a;
+      if (v.notes) o.notes = String(v.notes).slice(0, 200);
+      if (v.content) o.content = String(v.content).slice(0, 200);
+      if (v.link) o.link = v.link;
+      return o;
+    }
+    if (n.type === 'grid') return { grid: true, cells: n.children.map(c => Object.assign({ r: c.r, c: c.c, rs: c.rs, cs: c.cs }, compactNode(c.node))) };
+    return { dir: n.dir, items: n.children.map(c => Object.assign({ size: c.size }, compactNode(c.node))) };
+  }
+  function reportView() {
+    const s = S(), c = s.chrome || {};
+    return {
+      name: s.name, target: s.target, lang: s.lang, canvas: { w: s.canvas.w, h: s.canvas.h }, defScenario: s.defScenario,
+      report: s.report,
+      frame: { header: c.header && { on: c.header.on, title: c.header.title, sub: c.header.sub }, filter: c.filter && { on: c.filter.on, side: c.filter.side, fields: (c.filter.fields || []).map(ref) }, footer: c.footer && { on: c.footer.on, text: c.footer.text }, nav: c.nav && { on: c.nav.on } },
+      design: { surface: s.design.surface, accent: s.design.accent, palette: s.design.palette },
+      currentPage: s.cur,
+      pages: s.pages.map(p => ({ id: p.id, name: p.name, notes: p.notes || undefined, layout: compactNode(p.layout) })),
+    };
+  }
+  function modelView(max) {
+    const s = S(), m = s.model || { tables: [] }; let n = 0; const out = { source: m.source || '', tables: [] };
+    for (const tb of m.tables) {
+      const cols = tb.columns.filter(c => !c.hidden).map(c => c.name + (c.type ? ':' + c.type : ''));
+      const ms = tb.measures.map(x => x.name);
+      out.tables.push({ table: tb.name, desc: tb.desc || undefined, columns: cols, measures: ms }); n += cols.length + ms.length;
+      if (max && n > max) { out.truncated = true; break; }
+    }
+    out.newFields = (s.newFields || []).map(f => ({ ref: ref(f), kind: f.kind, desc: f.desc || undefined }));
+    return out;
+  }
+  function catalogView() {
+    const C = MK.catalog;
+    return {
+      kinds: C.list.map(k => ({ kind: k.id, engine: k.engine, label: k.label, roles: (k.roles || []).map(r => r.key + (r.req ? '*' : '') + ':' + r.kind + (r.max > 1 ? '≤' + r.max : '')).join(' ') })),
+      templates: C.templates.filter(x => !/^vt-/.test(x.id)).map(x => ({ id: x.id, name: x.label || x.name, desc: x.desc })),
+      scenarios: ['AC/PL', 'AC/PY', 'AC/PL/FC', 'AC/PL/PY', 'AC/BU', 'PL/FC', 'AC'],
+      surfaces: (MK.surface && MK.surface.IDS) || [],
+    };
+  }
+  function checkView() {
+    const spec = EX.buildSpec();
+    const issues = spec.issues.map(i => ({ level: i.level, code: i.code, page: i.page || undefined, tile: i.visual ? String(i.visual).replace(/^mk_/, '') : (i.node || undefined), text: i.text }));
+    let grid = []; try { S().pages.forEach(p => { const g = MK.gridCheck(p); (g.findings || []).slice(0, 5).forEach(f => grid.push({ page: p.name, text: f.text || f.msg || f.code || String(f) })); }); } catch (e) { /* Prüfung optional */ }
+    let a11y = []; try { a11y = MK.a11yFindings().slice(0, 12).map(f => ({ level: f.level, text: f.text || f.msg })); } catch (e) { /* optional */ }
+    const missing = new Set(); try { S().pages.forEach(p => MK.leaves(p.layout).forEach(l => { const v = l.visual; if (v) Object.values(v.roles || {}).forEach(list => (list || []).forEach(f => { if (MK.fieldStatus(f) === 'missing') missing.add(ref(f)); })); })); } catch (e) { /* optional */ }
+    return { missingInModel: Array.from(missing), specVersion: spec.specVersion || EX.specVersion, hash: spec.meta.specHash, pages: spec.pages.length, tiles: spec.pages.reduce((a, p) => a + p.visuals.length, 0), errors: issues.filter(i => i.level === 'error').length, issues: issues.slice(0, 40), grid, a11y };
+  }
+
+  // ------------------------------------------------------------------ Schreiben
+  const normRef = r => { r = String(r || '').trim(); let m = /^'?([^'\[]+?)'?\[(.+)\]$/.exec(r); if (m) return m[1].trim() + '.' + m[2].trim(); return r.replace(/\s*\(neu\)$/, ''); };
+  const findLeaf = id => { for (const p of S().pages) { const l = MK.leaves(p.layout).find(x => x.id === id); if (l) return { page: p, leaf: l }; } return null; };
+  const findPage = r => S().pages.find(p => p.id === r) || S().pages.find(p => p.name === r) || S().pages.find(p => String(p.name).toLowerCase() === String(r || '').toLowerCase());
+  function rolesToRefs(kind, roles, notes) {
+    const def = MK.catalog.byId[kind]; const out = {}; if (!roles || typeof roles !== 'object') return out;
+    Object.keys(roles).forEach(k => {
+      const list = (Array.isArray(roles[k]) ? roles[k] : [roles[k]]).map(normRef).filter(Boolean);
+      if (def && !def.roles.some(r => r.key === k)) { notes.push(`${kind}: Rolle „${k}“ gibt es nicht (erlaubt: ${def.roles.map(r => r.key).join(', ')})`); return; }
+      out[k] = list;
+    });
+    return out;
+  }
+  function checkResolved(v, refs, notes) {
+    Object.keys(refs).forEach(k => {
+      const got = new Set((v.roles[k] || []).map(f => f.table + '.' + f.name));
+      refs[k].forEach(r => { if (!got.has(r)) notes.push(`„${v.title || v.kind}“: Feld ${r} nicht im Modell (Rolle ${k}). Mit add_field vormerken oder ein vorhandenes Feld nehmen.`); });
+    });
+  }
+  function toTree(n, notes, pending) {
+    if (!n || typeof n !== 'object') return { type: 'leaf', visual: null };
+    const items = n.items || n.children;
+    if (Array.isArray(items) && items.length) {
+      const dir = n.dir === 'col' || n.dir === 'column' || n.dir === 'vertical' ? 'col' : 'row';
+      return { type: 'split', dir, children: items.map(c => ({ size: Math.max(0.1, +c.size || 1), node: toTree(c, notes, pending) })) };
+    }
+    if (!n.kind || n.empty) return { type: 'leaf', visual: null };
+    if (!MK.catalog.byId[n.kind]) { notes.push(`Art „${n.kind}“ unbekannt, Kachel bleibt leer`); return { type: 'leaf', visual: null }; }
+    const refs = rolesToRefs(n.kind, n.roles, notes);
+    const v = { kind: n.kind, title: String(n.title || ''), roleRefs: refs };
+    ['sub', 'scenario', 'notes', 'content', 'link'].forEach(k => { if (n[k] != null) v[k] = String(n[k]); });
+    if (n.analysis && typeof n.analysis === 'object') v.analysis = n.analysis;
+    const leaf = { type: 'leaf', visual: v }; pending.push({ leaf, refs: JSON.parse(JSON.stringify(refs)) });
+    return leaf;
+  }
+  function afterWrite(p, pending, notes) {
+    try { MK.syncFieldFlags(); } catch (e) { /* nur Markierung */ }
+    if (MK.settle) { try { MK.settle(p); } catch (e) { /* Raster optional */ } }
+    pending.forEach(x => { const l = MK.leaves(p.layout).find(y => y.visual && (y === x.leaf || (y.visual.title === x.leaf.visual.title && y.visual.kind === x.leaf.visual.kind))); if (l) checkResolved(l.visual, x.refs, notes); });
+    MK.commit();
+  }
+
+  const TOOLS = [
+    { name: 'get_report', description: 'Liefert den ganzen Entwurf kompakt: Seiten mit Layout-Baum (dir row/col, items mit size), Kacheln mit tile-ID, kind, title, roles als Tabelle[Feld], scenario, analysis; dazu Rahmen, Gestaltung, Berichtsangaben. Vor Änderungen an bestehenden Seiten lesen.',
+      execute: () => reportView() },
+    { name: 'get_model', description: 'Tabellen des geladenen Semantikmodells mit Spalten (name:typ) und Measures, dazu vorgemerkte neue Felder. Nur diese Felder lassen sich binden.',
+      execute: () => modelView(600) },
+    { name: 'get_catalog', description: 'Alle Visual-Arten (kind, engine ck=ChartKitchen/custom/native/deneb, Rollen: key, * = Pflicht, column/measure, ≤ max) sowie Seitenvorlagen, Szenarien und Oberflächen.',
+      execute: () => catalogView() },
+    { name: 'build_page', description: 'Legt eine Seite an oder ersetzt ihr Layout. layout ist ein Baum: {dir:"row"|"col", items:[{size, ...Unterbaum oder Kachel}]}; Kachel = {kind, title, sub?, scenario?, roles:{rolle:["Tabelle[Feld]"]}, analysis?, notes?, content?}. Alternativ template (Vorlagen-ID). Gibt Hinweise zu fehlenden Feldern und Rollen zurück.',
+      inputSchema: { type: 'object', properties: { page: { type: 'string', description: 'Name oder ID einer vorhandenen Seite; leer = neue Seite' }, name: { type: 'string', description: 'Seitenname (neu oder umbenennen)' }, notes: { type: 'string' }, template: { type: 'string' }, layout: { type: 'object' } } },
+      execute(input) {
+        const notes = [], pending = []; const s = S();
+        let tree;
+        if (input.layout) tree = toTree(input.layout, notes, pending);
+        else if (input.template) { const tp = MK.catalog.templates.find(x => x.id === String(input.template)); if (!tp) throw new Error('Vorlage unbekannt: ' + input.template); tree = tp.tree(); }
+        else throw new Error('layout oder template angeben');
+        let p = input.page ? findPage(input.page) : null;
+        if (input.page && !p) throw new Error('Seite nicht gefunden: ' + input.page);
+        const lay = MK.layoutOf(tree);
+        if (!p) { p = { id: MK.uid(), name: String(input.name || ('Seite ' + (s.pages.length + 1))), notes: String(input.notes || ''), layout: lay }; s.pages.push(p); }
+        else { p.layout = lay; if (input.name) { p.name = String(input.name); if (p.dflt) delete p.dflt.name; } if (input.notes != null) p.notes = String(input.notes); }
+        s.cur = p.id;
+        afterWrite(p, pending, notes);
+        return { ok: true, page: { id: p.id, name: p.name }, tiles: MK.leaves(p.layout).map(l => compactNode(l)), notes };
+      } },
+    { name: 'update_tile', description: 'Ändert eine Kachel per tile-ID: kind (Art wechseln), title, sub, scenario, roles (ersetzt nur die genannten Rollen), analysis (wird zusammengeführt), notes, content, link (Seiten-ID für Navigation/Drill).',
+      inputSchema: { type: 'object', properties: { tile: { type: 'string' }, kind: { type: 'string' }, title: { type: 'string' }, sub: { type: 'string' }, scenario: { type: 'string' }, roles: { type: 'object' }, analysis: { type: 'object' }, notes: { type: 'string' }, content: { type: 'string' }, link: { type: 'string' } }, required: ['tile'] },
+      execute(input) {
+        const hit = findLeaf(String(input.tile)); if (!hit) throw new Error('Kachel nicht gefunden: ' + input.tile);
+        const notes = []; const old = hit.leaf.visual || {}; const kind = input.kind || old.kind;
+        if (!kind) throw new Error('Leere Kachel: kind angeben');
+        if (!MK.catalog.byId[kind]) throw new Error('Art unbekannt: ' + kind);
+        const v = Object.assign({}, old, { kind });
+        if (input.kind && input.kind !== old.kind) { const def = MK.catalog.byId[kind]; v.engine = def.engine; const keep = {}; Object.keys(old.roles || {}).forEach(k => { const r = def.roles.find(x => x.key === k); if (r) keep[k] = old.roles[k].filter(f => r.kind === 'any' || f.kind === r.kind).slice(0, r.max); }); v.roles = keep; }
+        ['title', 'sub', 'scenario', 'notes', 'content', 'link'].forEach(k => { if (input[k] != null) { v[k] = String(input[k]); if (v.dflt) delete v.dflt[k]; } });
+        if (input.analysis && typeof input.analysis === 'object') v.analysis = Object.assign({}, old.analysis || {}, input.analysis);
+        let refs = null;
+        if (input.roles) { refs = rolesToRefs(kind, input.roles, notes); const cur = {}; Object.keys(v.roles || {}).forEach(k => { cur[k] = v.roles[k].map(f => f.table + '.' + f.name); }); v.roleRefs = Object.assign(cur, refs); }
+        hit.leaf.visual = MK.normVisual(v);
+        if (refs) checkResolved(hit.leaf.visual, refs, notes);
+        S().cur = hit.page.id; afterWrite(hit.page, [], notes);
+        return { ok: true, tile: compactNode(hit.leaf), notes };
+      } },
+    { name: 'split_tile', description: 'Teilt eine Kachel: dir "row" = nebeneinander, "col" = untereinander. Die neue Hälfte ist leer; Rückgabe ist die Seite mit den neuen tile-IDs.',
+      inputSchema: { type: 'object', properties: { tile: { type: 'string' }, dir: { type: 'string', enum: ['row', 'col'] } }, required: ['tile', 'dir'] },
+      execute(input) { const hit = findLeaf(String(input.tile)); if (!hit) throw new Error('Kachel nicht gefunden'); MK.gotoPage(hit.page.id); MK.splitLeaf(hit.leaf.id, input.dir === 'col' ? 'col' : 'row'); return { ok: true, layout: compactNode(findPage(hit.page.id).layout) }; } },
+    { name: 'remove_tile', description: 'Entfernt eine Kachel; die Nachbarn füllen den Platz.',
+      inputSchema: { type: 'object', properties: { tile: { type: 'string' } }, required: ['tile'] },
+      execute(input) { const hit = findLeaf(String(input.tile)); if (!hit) throw new Error('Kachel nicht gefunden'); MK.gotoPage(hit.page.id); const r = MK.removeLeaf(hit.leaf.id); return { ok: true, result: r || 'removed' }; } },
+    { name: 'delete_page', description: 'Löscht eine Seite (Name oder ID). Nur auf ausdrücklichen Wunsch.',
+      inputSchema: { type: 'object', properties: { page: { type: 'string' } }, required: ['page'] },
+      execute(input) { const s = S(); const p = findPage(input.page); if (!p) throw new Error('Seite nicht gefunden'); if (s.pages.length < 2) throw new Error('Die letzte Seite bleibt'); s.pages.splice(s.pages.indexOf(p), 1); if (s.cur === p.id) s.cur = s.pages[0].id; MK.commit(); return { ok: true }; } },
+    { name: 'add_field', description: 'Merkt ein neues Feld vor, das es im Modell noch nicht gibt (z. B. eine Kennzahl). Danach lässt es sich als Tabelle[Feld] binden; der Export führt es als neu, dwg/te legen es an.',
+      inputSchema: { type: 'object', properties: { table: { type: 'string' }, name: { type: 'string' }, kind: { type: 'string', enum: ['measure', 'column'] }, desc: { type: 'string', description: 'Fachliche Definition oder DAX-Idee' }, unit: { type: 'string' } }, required: ['table', 'name'] },
+      execute(input) {
+        const s = S(); const table = String(input.table).trim(), name = String(input.name).trim(); if (!table || !name) throw new Error('table und name nötig');
+        if ((s.newFields || []).some(f => f.table === table && f.name === name)) return { ok: true, note: 'schon vorgemerkt' };
+        const kind = input.kind === 'column' ? 'column' : 'measure'; const known = s.model.tables.some(tb => tb.name === table);
+        s.newFields.push({ id: MK.uid(), name, table, kind, desc: String(input.desc || ''), open: '', unit: String(input.unit || ''), target: '', owner: '', source: 'Claude', isNew: true, type: kind === 'measure' ? 'measure' : '', newTable: !known || undefined });
+        MK.syncFieldFlags(); MK.commit(); return { ok: true, ref: table + '[' + name + ']', newTable: !known };
+      } },
+    { name: 'set_frame', description: 'Rahmen und Bericht: name, target (pbi|app|wire), headerTitle, headerSub, headerOn, footerText, footerOn, filterOn, filterSide (left|right|top|burger), filterFields (["Tabelle[Spalte]"], ersetzt die Slicer), surface (Oberfläche), accent (#RRGGBB), defScenario, audience, purpose, decision.',
+      inputSchema: { type: 'object', properties: { name: { type: 'string' }, target: { type: 'string' }, headerTitle: { type: 'string' }, headerSub: { type: 'string' }, headerOn: { type: 'boolean' }, footerText: { type: 'string' }, footerOn: { type: 'boolean' }, filterOn: { type: 'boolean' }, filterSide: { type: 'string' }, filterFields: { type: 'array', items: { type: 'string' } }, surface: { type: 'string' }, accent: { type: 'string' }, defScenario: { type: 'string' }, audience: { type: 'string' }, purpose: { type: 'string' }, decision: { type: 'string' } } },
+      execute(i) {
+        const s = S(), c = s.chrome, notes = [];
+        if (i.target && i.target !== s.target && window.MK_APPMODE) window.MK_APPMODE.applyTarget(i.target, { defaults: true });
+        if (i.name != null) { s.name = String(i.name); if (s.dflt) delete s.dflt.name; }
+        const H = c.header, F = c.footer, FI = c.filter;
+        if (i.headerTitle != null) { H.title = String(i.headerTitle); if (H.dflt) delete H.dflt.title; }
+        if (i.headerSub != null) { H.sub = String(i.headerSub); if (H.dflt) delete H.dflt.sub; }
+        if (i.headerOn != null) H.on = !!i.headerOn;
+        if (i.footerText != null) { F.text = String(i.footerText); if (F.dflt) delete F.dflt.text; }
+        if (i.footerOn != null) F.on = !!i.footerOn;
+        if (i.filterOn != null) FI.on = !!i.filterOn;
+        if (i.filterSide) FI.side = String(i.filterSide);
+        if (Array.isArray(i.filterFields)) {
+          FI.fields = [];
+          i.filterFields.map(normRef).forEach(r => { const k = r.indexOf('.'); const tb = r.slice(0, k), nm = r.slice(k + 1); const T0 = s.model.tables.find(x => x.name === tb); const f = T0 && (T0.columns.find(x => x.name === nm) || T0.measures.find(x => x.name === nm)); const nf = (s.newFields || []).find(x => x.table === tb && x.name === nm); if (f || nf) FI.fields.push({ table: tb, name: nm, kind: (f || nf).kind, isNew: !f }); else notes.push('Slicer-Feld nicht im Modell: ' + r); });
+        }
+        if (i.surface && MK.surface && MK.surface.IDS.includes(i.surface)) { MK.surface.apply(s.design, i.surface); s.design.surface = i.surface; }
+        if (i.accent && /^#[0-9a-f]{6}$/i.test(i.accent)) s.design.accent = i.accent.toUpperCase();
+        if (i.defScenario) s.defScenario = String(i.defScenario);
+        ['audience', 'purpose', 'decision'].forEach(k => { if (i[k] != null) s.report[k] = String(i[k]); });
+        MK.commit(); return { ok: true, notes };
+      } },
+    { name: 'check_export', description: 'Baut die Export-Spec wie „Exportieren“ und liefert Fehler, Warnungen und Hinweise (mit tile-ID), Raster- und Barrierefreiheits-Befunde. Fehler und missingInModel (gebundene Felder, die das Modell nicht hat und nicht vorgemerkt sind) blockieren den Deploy.',
+      execute: () => checkView() },
+  ];
+
+  const RULES = () => [
+    'Du bist der Bau-Assistent in MockupKitchen byDatenWG, einem Werkzeug, in dem Power-BI-Berichte und Fabric Apps als Mockup skizziert werden. Aus dem Mockup entsteht eine Export-Spec (mockup-spec.json), die dwg und der Skill mockup-to-powerbi direkt in eine Fabric App und einen PBIP-Bericht übersetzen. Dein Ziel: ein Entwurf, der ohne Fehler exportiert und fachlich trägt.',
+    'Arbeite mit den Werkzeugen direkt am Entwurf: get_report, get_model, get_catalog lesen; build_page, update_tile, split_tile, remove_tile, add_field, set_frame schreiben; check_export prüft. Jede Änderung ist für den Menschen mit Strg+Z umkehrbar. Lösche nur, was er ausdrücklich nennt.',
+    'Regeln: Binde nur Felder aus dem Modell (Tabelle[Feld]); fehlt eine Kennzahl, merke sie mit add_field vor und binde sie dann. Nutze bevorzugt ChartKitchen-Arten (engine ck) und IBCS-Notation: Szenarien AC (Ist), PL (Plan), PY (Vorjahr), FC (Forecast); Zeitverläufe als Säulen oder Linie über die Zeit, Strukturvergleiche als sortierte Balken, Abweichungen als Δ absolut und Δ %; ein KPI-Band oben, Detail unten. Höchstens etwa 6 bis 8 Kacheln je Seite. Titel kurz und fachlich, Einheit in sub (z. B. „in T€“). Pflichtrollen (*) immer belegen.',
+    'Nach dem Bauen check_export aufrufen und Fehler beheben, bevor du fertig meldest. Antworte am Ende kurz in der Sprache des Menschen (' + (L() === 'en' ? 'Englisch' : 'Deutsch') + '), ohne Gedankenstriche: was du gebaut oder geändert hast, was offen ist (z. B. vorgemerkte Kennzahlen) und ob der Export bereit ist.',
+    '',
+    'Aktueller Entwurf:', JSON.stringify(reportView()).slice(0, 24000),
+    '', 'Modell:', JSON.stringify(modelView(400)).slice(0, 16000),
+    '', 'Visual-Arten (kind · engine · Rollen):', catalogView().kinds.map(k => `${k.kind} · ${k.engine} · ${k.roles}`).join('\n'),
+  ].join('\n');
+
+  // ------------------------------------------------------------------ Oberfläche
+  const css = `
+#mkc-fab{position:fixed;right:18px;bottom:18px;z-index:9000;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border:0;border-radius:999px;background:#C25A2D;color:#fff;font:600 14px/1 Geist,system-ui,sans-serif;box-shadow:0 6px 22px rgba(15,30,46,.28);cursor:pointer}
+#mkc-fab:focus-visible,#mkc button:focus-visible,#mkc textarea:focus-visible,#mkc input:focus-visible{outline:3px solid #0F1E2E;outline-offset:2px}
+#mkc-fab svg{width:20px;height:20px}
+#mkc{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:9001;display:none;flex-direction:column;background:#FAFAF7;color:#0F1E2E;border-left:1px solid #E1DFD6;box-shadow:-10px 0 40px rgba(15,30,46,.18);font:14px/1.5 Geist,system-ui,sans-serif}
+#mkc.on{display:flex}
+#mkc header{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#0F1E2E;color:#fff;app-region:drag}
+#mkc header b{font:600 16px/1 Geist,system-ui,sans-serif;flex:1}
+#mkc header button{app-region:no-drag}
+#mkc .tabs{display:flex;gap:2px;padding:8px 10px 0;border-bottom:1px solid #E1DFD6;background:#F4F4F1}
+#mkc .tabs button{flex:1;padding:9px 8px;border:0;border-radius:8px 8px 0 0;background:transparent;color:#475569;font:600 13px/1.2 inherit;cursor:pointer}
+#mkc .tabs button.on{background:#FAFAF7;color:#0F1E2E;box-shadow:inset 0 3px 0 #C25A2D}
+#mkc .pane{flex:1;min-height:0;overflow:auto;padding:14px}
+#mkc .msg{margin:0 0 10px;padding:10px 12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+#mkc .msg.u{background:#0F1E2E;color:#fff;margin-left:36px}
+#mkc .msg.a{background:#fff;border:1px solid #E1DFD6;margin-right:20px}
+#mkc .msg.s{background:transparent;color:#475569;font-size:12.5px;padding:2px 4px;margin:0 0 6px}
+#mkc .msg.e{background:#FBEAE4;border:1px solid #E8B9A6}
+#mkc .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+#mkc .chips button{padding:7px 10px;border:1px solid #D9D6CB;border-radius:999px;background:#fff;color:#0F1E2E;font:13px/1.3 inherit;cursor:pointer;text-align:left}
+#mkc .chips button:hover{border-color:#C25A2D}
+#mkc form{display:flex;flex-direction:column;gap:8px;padding:10px 14px 14px;border-top:1px solid #E1DFD6;background:#F4F4F1}
+#mkc textarea{width:100%;min-height:68px;max-height:200px;resize:vertical;padding:9px 10px;border:1px solid #CFCBBE;border-radius:8px;font:16px/1.4 inherit;background:#fff;color:#0F1E2E;box-sizing:border-box}
+#mkc .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#mkc .btn{min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid #CFCBBE;background:#fff;color:#0F1E2E;font:600 13.5px/1.2 inherit;cursor:pointer}
+#mkc .btn.p{background:#C25A2D;border-color:#C25A2D;color:#fff}
+#mkc .btn.d{background:#0F1E2E;border-color:#0F1E2E;color:#fff}
+#mkc .btn:disabled{opacity:.5;cursor:default}
+#mkc .ghost{min-height:36px;padding:6px 10px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:transparent;color:#fff;font:600 12.5px/1 inherit;cursor:pointer}
+#mkc h3{font:600 15px/1.3 inherit;margin:0 0 6px}
+#mkc p{margin:0 0 10px;color:#475569}
+#mkc .box{padding:10px 12px;border-radius:10px;margin:0 0 12px;border:1px solid #E1DFD6;background:#fff}
+#mkc .box.ok{border-color:#9FD3B3;background:#EEF8F1}
+#mkc .box.bad{border-color:#E8B9A6;background:#FBEAE4}
+#mkc .box ul{margin:6px 0 0;padding-left:18px}
+#mkc label{display:block;font-size:12.5px;color:#475569;margin:8px 0 3px}
+#mkc input[type=text]{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #CFCBBE;border-radius:8px;font:16px/1.3 inherit;background:#fff;color:#0F1E2E}
+#mkc pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.45 'JetBrains Mono',ui-monospace,monospace;background:#0F1E2E;color:#E9EAEC;padding:10px;border-radius:8px;max-height:260px;overflow:auto}
+#mkc label.chk{display:inline-flex;align-items:center;gap:6px;margin:0 0 0 auto;font-size:13px;color:#0F1E2E}#mkc label.chk input{width:18px;height:18px}
+#mkc .stack{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+@media (prefers-reduced-motion:no-preference){#mkc.on{animation:mkcIn .18s ease-out}@keyframes mkcIn{from{transform:translateX(24px);opacity:.6}}}
+@media print{#mkc,#mkc-fab{display:none!important}}`;
+  document.head.append(el('style', { text: css }));
+
+  const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>';
+  const fab = el('button', { id: 'mkc-fab', type: 'button', 'aria-controls': 'mkc', 'aria-expanded': 'false' });
+  fab.innerHTML = ICON; fab.append(el('span', { text: t('fab') }));
+  const panel = el('aside', { id: 'mkc', 'aria-label': 'Claude' });
+  document.body.append(fab, panel);
+
+  let tab = 'chat', turns = [], busy = null, log = [];
+  const toggle = on => { panel.classList.toggle('on', on); fab.hidden = on; fab.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) render(); };
+  fab.onclick = () => toggle(true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('on') && !document.querySelector('dialog[open]')) toggle(false); });
+
+  function render() {
+    panel.textContent = '';
+    const head = el('header', {}, [el('b', { text: t('title') })]);
+    const inst = el('span', { id: 'mkc-inst' }); head.append(inst, el('button', { class: 'ghost', type: 'button', text: t('close'), onclick: () => toggle(false) }));
+    panel.append(head);
+    paintInstall(inst);
+    const tabs = el('div', { class: 'tabs', role: 'tablist' }, [['chat', t('chat')], ['deploy', t('deploy')]].map(([k, lbl]) => el('button', { type: 'button', role: 'tab', 'aria-selected': tab === k ? 'true' : 'false', class: tab === k ? 'on' : '', text: lbl, onclick: () => { tab = k; render(); } })));
+    panel.append(tabs);
+    if (tab === 'chat') renderChat(); else renderDeploy();
+  }
+
+  async function paintInstall(slot, cls) {
+    if (!desktop || fsOk || !desktop.install) return;
+    const st = await desktop.install.state().catch(() => 'unavailable');
+    if (st !== 'available' && !(st === 'installed' && desktop.install.open)) return;
+    const b = el('button', { class: cls || 'ghost', type: 'button', text: st === 'installed' ? t('open') : t('install') });
+    b.onclick = () => desktop.install[st === 'installed' ? 'open' : 'request']().then(r => { if (r === 'installed') MK.toast(t('installed')); }).catch(e => MK.toast(t('err') + ': ' + e.message));
+    slot.append(b);
+  }
+
+  // ---- Chat
+  let logEl = null;
+  let liveEl = null;   // Antwort, die gerade entsteht: Werkzeugzeilen kommen davor
+  function addLog(kind, text) {
+    const m = el('div', { class: 'msg ' + kind, text });
+    const at = liveEl && kind === 's' ? log.findIndex(x => x.live) : -1;
+    if (at >= 0) log.splice(at, 0, { kind, text }); else log.push({ kind, text });
+    if (logEl) { if (at >= 0 && liveEl.parentNode === logEl) logEl.insertBefore(m, liveEl); else logEl.append(m); logEl.scrollTop = logEl.scrollHeight; }
+    return m;
+  }
+  function renderChat() {
+    const pane = el('div', { class: 'pane', 'aria-live': 'polite' }); logEl = pane;
+    if (!log.length) pane.append(el('div', { class: 'msg a', text: sample ? t('hello') : t('off') }));
+    log.forEach(x => { const m = el('div', { class: 'msg ' + x.kind, text: x.text }); if (x.live && liveEl) { liveEl = m; } pane.append(m); });
+    if (sample && !busy) pane.append(el('div', { class: 'chips' }, ['q1', 'q2', 'q3'].map(k => el('button', { type: 'button', text: t(k), onclick: () => ask(t(k)) }))));
+    panel.append(pane);
+    const ta = el('textarea', { id: 'mkc-in', placeholder: t('ph'), 'aria-label': t('ph'), disabled: !sample });
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); form.requestSubmit(); } });
+    const send = el('button', { class: 'btn p', type: 'submit', text: busy ? t('stop') : t('send'), disabled: !sample });
+    const clear = el('button', { class: 'btn', type: 'button', text: t('clear'), onclick: () => { if (busy) busy.abort(); turns = []; log = []; render(); } });
+    const img = canImg ? el('label', { class: 'chk' }, [el('input', { type: 'checkbox', checked: LS.get('img', '1') === '1', onchange: e => LS.set('img', e.target.checked ? '1' : '0') }), document.createTextNode(' ' + t('img'))]) : null;
+    const form = el('form', {}, [ta, el('div', { class: 'row' }, [send, clear, img])]);
+    form.addEventListener('submit', e => { e.preventDefault(); if (busy) { busy.abort(); return; } const q = ta.value.trim(); if (q) { ta.value = ''; ask(q); } });
+    panel.append(form);
+    pane.scrollTop = pane.scrollHeight;
+  }
+  const errText = e => ({ not_granted: t('denied'), sampling_disabled: t('off'), rate_limited: t('rate'), tools_unavailable: t('off') }[e && e.code] || (t('err') + (e && e.message ? ': ' + e.message : '')));
+  async function ask(q) {
+    if (!sample || busy) return;
+    if (!panel.classList.contains('on')) toggle(true);
+    tab = 'chat'; turns.push({ role: 'user', content: q }); addLog('u', q);
+    busy = new AbortController(); render();
+    log.push({ kind: 'a', text: t('thinking'), live: true }); const live = el('div', { class: 'msg a', text: t('thinking') }); if (logEl) { logEl.append(live); logEl.scrollTop = logEl.scrollHeight; } liveEl = live; let answer = '';
+    const tools = TOOLS.map(tl => ({ name: tl.name, description: tl.description, inputSchema: tl.inputSchema, execute: async (input, ctx) => {
+      addLog('s', '› ' + tl.name + (input && (input.name || input.page || input.tile) ? ' · ' + (input.name || input.page || input.tile) : ''));
+      if (ctx && ctx.signal && ctx.signal.aborted) throw new Error('abgebrochen');
+      const r = await tl.execute(input || {}); return JSON.stringify(r).length > 30000 ? JSON.stringify(r).slice(0, 30000) : r;
+    } }));
+    try {
+      const hist = turns.slice(-12); if (hist[0] && hist[0].role !== 'user') hist.shift();
+      let images;
+      if (canImg && LS.get('img', '1') === '1' && window.MK_PNG && window.MK_PNG.pagePng) { try { const b = await window.MK_PNG.pagePng(S().cur, { scale: 0.5 }); if (b) images = [b]; } catch (e) { /* ohne Bild */ } }
+      const r = await sample([{ role: 'user', content: RULES() + (images ? '\n\nBeigefügt: Bild der aktuellen Seite, so wie sie im Mockup aussieht.' : '') }].concat(hist), { tools, cache: false, images, signal: busy.signal, onText: ({ text }) => { answer = text; if (liveEl) liveEl.textContent = text; } });
+      answer = r.text; turns.push({ role: 'assistant', content: answer });
+      log[log.findIndex(x => x.live)] = { kind: 'a', text: answer };
+    } catch (e) {
+      const idx = log.findIndex(x => x.live);
+      if (e && e.code === 'cancelled') { if (idx >= 0) log[idx] = { kind: 's', text: e.text || '…' }; }
+      else { const msg = (e && e.text ? e.text + '\n\n' : '') + errText(e); if (idx >= 0) log[idx] = { kind: 'e', text: msg }; else log.push({ kind: 'e', text: msg }); }
+      turns.pop();
+    } finally { busy = null; liveEl = null; render(); }
+  }
+
+  // ---- Deploy
+  function renderDeploy() {
+    const pane = el('div', { class: 'pane' }); panel.append(pane); logEl = null;
+    const c = checkView();
+    pane.append(el('h3', { text: t('d_h') }), el('p', { text: t('d_lead', { sv: c.specVersion }) }));
+    const errs = c.issues.filter(i => i.level === 'error'), warns = c.issues.filter(i => i.level === 'warn');
+    const bad = errs.length || c.missingInModel.length;
+    const box = el('div', { class: 'box ' + (bad ? 'bad' : 'ok') }, [el('b', { text: errs.length ? t('d_err', { n: errs.length }) : t('d_ready', { p: c.pages, v: c.tiles, h: c.hash }) })]);
+    if (c.missingInModel.length) box.append(el('div', { text: t('d_miss', { n: c.missingInModel.length, l: c.missingInModel.slice(0, 6).join(', ') }) }));
+    const list = errs.concat(warns).slice(0, 12); if (list.length) box.append(el('ul', {}, list.map(i => el('li', { text: (i.page ? i.page + ': ' : '') + i.text }))));
+    if (warns.length && !errs.length) box.append(el('div', { text: t('d_warn', { n: warns.length }) }));
+    pane.append(box);
+    const st = el('div', { class: 'stack' });
+    if ((bad || warns.length) && sample) st.append(el('button', { class: 'btn', type: 'button', text: t('d_fix'), onclick: () => ask(t('q2')) }));
+    st.append(el('button', { class: 'btn p', type: 'button', text: t('d_zip'), onclick: () => { const b = $('#btnExpAll'); if (b) { if (!$('#dlgExport').open) $('#btnExport').click(); b.click(); } } }));
+    st.append(el('button', { class: 'btn', type: 'button', text: t('d_json'), onclick: () => saveFile('mockup-spec.json', JSON.stringify(EX.buildSpec(), null, 2)) }));
+    st.append(el('button', { class: 'btn', type: 'button', text: t('d_prompt'), onclick: e => MK.copyText(EX.buildPrompt(EX.buildSpec())).then(() => MK.toast(t('copied')), () => MK.toast(t('err'))) }));
+    pane.append(st);
+    pane.append(el('h3', { text: t('d_desk') }));
+    if (!fsOk) {
+      pane.append(el('p', { text: t('d_nodesk') }));
+      if (desktop && desktop.permissions) { const b = el('button', { class: 'btn d', type: 'button', text: t('d_perm') }); b.onclick = () => desktop.permissions.request(['full-access']).then(r => { fsOk = r['full-access'] === 'granted' && !!desktop.fs; if (!fsOk) MK.toast(t('d_noperm')); render(); }).catch(e => MK.toast(e.message)); if (desktop.fs) pane.append(b); }
+      const inst = el('div', { class: 'row' }); paintInstall(inst, 'btn d'); pane.append(inst);
+      return;
+    }
+    const proj = el('input', { type: 'text', value: LS.get('proj', ''), placeholder: '~/Projekte/Vertrieb', 'aria-label': t('d_proj') });
+    const dwg = el('input', { type: 'text', value: LS.get('dwg', 'dwg'), placeholder: 'dwg', 'aria-label': t('d_dwg') });
+    proj.onchange = () => LS.set('proj', proj.value.trim()); dwg.onchange = () => LS.set('dwg', dwg.value.trim() || 'dwg');
+    const out = el('pre', { hidden: true });
+    const say = s => { out.hidden = false; out.textContent += s + '\n'; out.scrollTop = out.scrollHeight; };
+    pane.append(el('label', { text: t('d_proj') }), proj, el('label', { text: t('d_dwg') }), dwg);
+    const row = el('div', { class: 'stack', style: 'margin-top:12px' });
+    row.append(el('button', { class: 'btn', type: 'button', text: t('d_model'), onclick: () => loadModel(proj.value.trim()).then(n => say(n ? t('modelOk', { n }) : t('noModel'))).catch(e => say(e.message)) }));
+    row.append(el('button', { class: 'btn d', type: 'button', text: t('d_write'), onclick: () => writeSpec(proj.value.trim()).then(r => say(t('wrote', { n: r.n, d: r.dir }))).catch(e => say(e.message)) }));
+    const fix = el('button', { class: 'btn', type: 'button', hidden: true, text: t('d_fixdwg') });
+    fix.onclick = () => ask(t('d_fixq') + '\n\n' + out.textContent.slice(-6000));
+    row.append(el('button', { class: 'btn p', type: 'button', text: t('d_build'), onclick: () => { out.textContent = ''; fix.hidden = true; runDwg(proj.value.trim(), dwg.value.trim() || 'dwg', say).then(bad => { fix.hidden = !bad || !sample; }).catch(e => say(e.message)); } }));
+    row.append(fix);
+    row.append(el('button', { class: 'btn', type: 'button', text: t('d_show'), onclick: () => desktop.shell.showItemInFolder(outDir()).catch(e => say(e.message)) }));
+    pane.append(row, out);
+
+    // Deploy: erst --plan (ändert nichts), dann --yes nur nach Klick und nur mit genau den Angaben des Plans
+    pane.append(el('h3', { text: t('dep_h'), style: 'margin-top:18px' }), el('p', { text: t('dep_hint') }));
+    const ws = el('input', { type: 'text', value: LS.get('ws', ''), 'aria-label': t('dep_ws') });
+    const wm = el('input', { type: 'text', value: LS.get('wsModel', ''), 'aria-label': t('dep_model') });
+    const ra = el('input', { type: 'text', value: LS.get('rayfin', ''), 'aria-label': t('dep_app') });
+    [[ws, 'ws'], [wm, 'wsModel'], [ra, 'rayfin']].forEach(([i, k]) => { i.onchange = () => { LS.set(k, i.value.trim()); go.disabled = true; planned = null; }; });
+    pane.append(el('label', { text: t('dep_ws') }), ws, el('label', { text: t('dep_model') }), wm, el('label', { text: t('dep_app') }), ra);
+    const dout = el('pre', { hidden: true }); const dsay = s => { dout.hidden = false; dout.textContent += s; dout.scrollTop = dout.scrollHeight; };
+    let planned = null;
+    const go = el('button', { class: 'btn d', type: 'button', disabled: true, text: t('dep_go', { w: '…' }) });
+    const plan = el('button', { class: 'btn p', type: 'button', text: t('dep_plan') });
+    plan.onclick = async () => {
+      dout.textContent = ''; go.disabled = true; planned = null;
+      const cmd = await deployCmd(proj.value.trim(), dwg.value.trim() || 'dwg', ws.value.trim(), wm.value.trim(), ra.value.trim()).catch(e => { dsay(e.message + '\n'); return null; });
+      if (!cmd) return;
+      plan.disabled = true; const code = await stream(cmd + ' --plan', proj.value.trim(), dsay); plan.disabled = false;
+      if (code === 0) { planned = cmd; go.disabled = false; go.textContent = t('dep_go', { w: ws.value.trim() }); }
+    };
+    go.onclick = async () => { if (!planned) return; go.disabled = plan.disabled = true; dout.textContent = ''; await stream(planned + ' --yes', proj.value.trim(), dsay); planned = null; plan.disabled = false; go.textContent = t('dep_go', { w: '…' }); };
+    pane.append(el('div', { class: 'stack', style: 'margin-top:12px' }, [plan, go]), dout);
+  }
+  async function deployCmd(proj, dwg, ws, wsModel, rayfin) {
+    if (!proj) throw new Error(t('d_proj') + '?'); if (!ws) throw new Error(t('dep_ws') + '?');
+    const spec = joinP(joinP(proj, 'mockup'), 'app-spec.json');
+    if (!(await desktop.fs.exists(spec).catch(() => false))) throw new Error(t('dep_need'));
+    const model = await findModelDir(proj).catch(() => null);
+    const parts = [dwg, 'deploy', '--spec', q(spec), '--workspace', q(ws)];
+    if (wsModel) parts.push('--model', q(wsModel));
+    if (rayfin) parts.push('--app', q(rayfin)); else parts.push('--no-app');
+    parts.push('--pbip', q(proj)); if (model) parts.push('--local-model', q(model));
+    return parts.join(' ');
+  }
+  function stream(cmd, cwd, say) {
+    return new Promise(res => {
+      say('$ ' + cmd + '\n');
+      let ch; try { ch = desktop.childProcess.spawn(cmd, [], { cwd, shell: true }); } catch (e) { say(e.message + '\n'); res(-1); return; }
+      ch.stdout.on('data', say); ch.stderr.on('data', say);
+      ch.on('error', e => { say(e.message + '\n'); res(-1); });
+      ch.on('exit', code => { say('\nExit ' + code + '\n'); res(code); });
+    });
+  }
+
+  const joinP = (a, b) => a.replace(/[\\/]+$/, '') + '/' + b;
+  async function findModelDir(proj) {
+    if (!proj) return null;
+    const ents = await desktop.fs.readdir(proj);
+    const sm = ents.find(e => e.isDirectory && /\.SemanticModel$/i.test(e.name)); return sm ? joinP(proj, sm.name) : null;
+  }
+  async function loadModel(proj) {
+    LS.set('proj', proj); const dir = await findModelDir(proj); if (!dir) return null;
+    const files = []; const walk = async (d, rel) => { for (const e of await desktop.fs.readdir(d)) { const p = joinP(d, e.name); if (e.isDirectory) await walk(p, rel + e.name + '/'); else if (/\.tmdl$/i.test(e.name)) { const txt = await desktop.fs.readFile(p, 'utf8'); const f = new File([txt], e.name); try { Object.defineProperty(f, 'webkitRelativePath', { value: rel + e.name }); } catch (x) { /* nur Name */ } files.push(f); } } };
+    await walk(joinP(dir, 'definition'), dir.split(/[\\/]/).pop() + '/definition/').catch(() => walk(dir, ''));
+    const ok = await MK.ingestTmdlFiles(files, { source: dir.split(/[\\/]/).pop() });
+    return ok ? dir.split(/[\\/]/).pop() : null;
+  }
+  async function writeSpec(proj) {
+    if (!proj) throw new Error(t('d_proj') + '?');
+    LS.set('proj', proj); const dir = joinP(proj, 'mockup'); await desktop.fs.mkdir(dir, { recursive: true });
+    const spec = EX.buildSpec();
+    const files = [['mockup-spec.json', JSON.stringify(spec, null, 2)], ['AGENT-BRIEF.md', EX.buildBrief(spec)], ['WORKSHOP-DOKU.md', EX.buildDocs(spec)], ['claude-prompt.txt', EX.buildPrompt(spec)]];
+    if (spec.meta.target !== 'app') S().pages.forEach(p => files.push([EX.pbirName(p), JSON.stringify(EX.buildPbir(spec, p.id), null, 2)]));
+    files.push([String(S().name || 'entwurf').replace(/[\\/:*?"<>|]+/g, '_') + '.mockup.json', JSON.stringify(S(), null, 2)]);
+    for (const [n, d] of files) await desktop.fs.writeFile(joinP(dir, n), d, 'utf8');
+    return { n: files.length, dir };
+  }
+  const q = s => /^[\w./~:\\-]+$/.test(s) ? s : '"' + String(s).replace(/(["\\$`])/g, '\\$1') + '"';
+  async function runDwg(proj, dwg, say) {
+    const w = await writeSpec(proj); say(t('wrote', { n: w.n, d: w.dir }));
+    const model = await findModelDir(proj).catch(() => null);
+    const steps = [
+      `${dwg} mockup import --in ${q(joinP(w.dir, 'mockup-spec.json'))} --out ${q(joinP(w.dir, 'app-spec.json'))}` + (model ? ` --model ${q(model)}` : ''),
+      `${dwg} check --spec ${q(joinP(w.dir, 'app-spec.json'))}` + (model ? ` --model ${q(model)}` : ''),
+    ];
+    let bad = false;
+    for (const cmd of steps) {
+      say('$ ' + cmd);
+      const r = await desktop.childProcess.exec(cmd, { cwd: proj, timeout: 120000 });
+      if (r.stdout) say(r.stdout.trim()); if (r.stderr) say(r.stderr.trim());
+      if (r.code !== 0) { say('Exit ' + r.code); bad = true; if (cmd.includes('mockup import')) return bad; }
+    }
+    say(t('d_cmd')); say(`${dwg} deploy --spec ${q(joinP(w.dir, 'app-spec.json'))} --workspace <Workspace> --plan`);
+    return bad;
+  }
+
+  // ------------------------------------------------------------------ Start
+  (async () => {
+    [desktop, sample, downloads] = await Promise.all([use('desktop'), use('sample'), use('downloads')]);
+    if (desktop && desktop.fs && desktop.permissions) {
+      const st = await desktop.permissions.state('full-access').catch(() => 'unavailable');
+      fsOk = st === 'granted';
+      try { await desktop.window.setOptions({ width: 1440, height: 900, minWidth: 1024, minHeight: 640 }); } catch (e) { /* Fenster wie es ist */ }
+      try { desktop.app.dock.setIcon(drawIcon()).catch(() => {}); } catch (e) { /* Standardsymbol */ }
+    }
+    if (sample && sample.limits) { const lim = await sample.limits().catch(() => null); if (lim && !lim.tools) sample = null; canImg = !!(lim && lim.images); }
+    if (panel.classList.contains('on')) render();
+  })();
+
+  function drawIcon() {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = '#0F1E2E'; g.beginPath(); g.roundRect(8, 8, 240, 240, 52); g.fill();
+    const tiles = [[40, 44, 52, 36, '#C25A2D'], [102, 44, 52, 36, '#FAFAF7'], [164, 44, 52, 36, '#FAFAF7'], [40, 92, 114, 120, '#FAFAF7'], [164, 92, 52, 120, '#FAFAF7']];
+    tiles.forEach(([x, y, w, h, col]) => { g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, 8); g.fill(); });
+    g.fillStyle = '#C25A2D'; [[56, 170, 16, 30], [80, 150, 16, 50], [104, 130, 16, 70], [128, 160, 16, 40]].forEach(([x, y, w, h]) => g.fillRect(x, y, w, h));
+    g.fillStyle = '#0F1E2E'; [[176, 110, 28, 8], [176, 128, 22, 8], [176, 146, 26, 8], [176, 164, 18, 8]].forEach(([x, y, w, h]) => g.fillRect(x, y, w, h));
+    return c.toDataURL('image/png');
+  }
+
+  window.MK_CLAUDE = { tools: TOOLS, ask, saveFile, reportView, checkView };
+})();
