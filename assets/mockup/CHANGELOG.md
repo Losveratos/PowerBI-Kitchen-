@@ -9,6 +9,12 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
   P&L- und ChartKitchen-Templates (gruppiert) und ◀ ▶ zum Durchblättern. Beim Wechsel bleiben gebundene Felder je
   Rolle, ein eigener Titel, Notizen, Priorität und Status. „Kein Template (frei)“ nimmt es weg. Sichtbar, solange der
   Template-Modus an ist.
+- **Small Multiples als Option an jeder Kachel** (`tile-options.js`): Schalter „▦ Small Multiples“ direkt unter der
+  Visual-Wahl, auch im einfachen Modus, für alle Diagramme mit Kategorieachse. Template- und Art-Wechsel behalten die
+  Option samt Feld, wenn das Ziel sie kann; aus dem festen Visual „Small Multiples (Säulen, fest)“ wird die Facette zur
+  Rolle `multiples`. Ein Knopf stellt das feste Visual auf Säulen mit Option um. `resolveRoleRefs` kennt jetzt die
+  Varianten-Rollen (vorher fiel `multiples` aus Vorlagen und Claude-Bauten heraus). Claude in der App: `get_report`
+  zeigt `smallMultiples`/`fieldParam`, Rolle `multiples` schaltet die Option ein, die Regeln erklären sie.
 - **Bedingte Formatierung je Spalte** für Tabellenkacheln (table, matrix, ckmatrix, sparktable, pnl, pnlmega, pnlbs,
   ckpnl, multirow): je gebundener Spalte, bei Referenz auch Δ abs und Δ %, eine Regel (Datenbalken, Farbskala,
   Symbole, Schrift nach Vorzeichen, Schwellwert, Hintergrund, Fett) mit Detail. Neu in der Spec:

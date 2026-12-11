@@ -86,6 +86,7 @@ Die Pille oben links wählt *Power BI*, *Fabric App* oder *Wireframe*. Das Ziel 
 - **Visual wählen** legt den Typ der Kachel fest: ChartKitchen, native Power-BI-Visuals, Deneb und die Custom Visuals von DatenWG. **Einrichten** öffnet den Arbeitsbereich mit großer Vorschau, Rollen und Darstellung.
 - **Felder** ziehst du aus dem Modell auf die Kachel oder in eine Rolle. Ein Klick legt ein Feld auf die gewählte Kachel.
 - **Kennzahlen-Steckbrief:** Doppelklick auf ein Feld. Dort stehen Typ, Format, DAX aus dem TMDL, Verantwortliche, Quelle, Ziel und eine *DAX-Notiz*. Die Notiz geht als `daxComment` in die Spec.
+- **Small Multiples** sind eine Option, kein eigenes Visual: Kachel wählen, Schalter „▦ Small Multiples“ unter der Visual-Wahl, dann ein Feld in die Rolle „Small Multiples nach“ ziehen. Geht bei allen Diagrammen mit Kategorieachse (Säulen, Balken, Linie, Wasserfall, ChartKitchen-Templates), nicht bei Kreis, Karte, Treemap, Tacho und P&L. Beim Wechsel von Art oder Template bleibt die Option, wenn das Ziel sie kann. Das ältere feste Visual „Small Multiples (Säulen, fest)“ stellt ein Klick auf Säulen mit dieser Option um. In der Spec steht `analysis.smallMultiples`; Power BI bekommt die Rolle *Small multiples* (native Diagramme) bzw. *multiples* (ChartKitchen).
 - **Fehlt etwas**, legst du es mit „+ Kennzahl / Dimension“ an; es geht als To-do in den Export.
 - **Modell:** eines der acht Demo-Modelle laden oder einen TMDL-Ordner (`*.SemanticModel/definition`) links ablegen. Gelesen werden Namen, Typen, Beschreibungen, Formate, Anzeigeordner und DAX.
 
@@ -137,7 +138,7 @@ Bei Tabellen legst du fest, welche bedingte Formatierung jede Spalte braucht. Da
 | Ziel | Umsetzung |
 | --- | --- |
 | Fabric App (dwg) | Die native Tabelle (Umsetzung nativ) zeichnet jede Regel je Zelle, Farben aus Akzent und Abweichungsfarben. Die Schwelle kommt aus dem Detail, z. B. „unter -5 %“. `dwg check` prüft Feld und Regel. Δ-Spalten und ChartKitchen- oder P&L-Tabellen bekommen einen Hinweis mit den Regeln. |
-| Power-BI-Bericht | Der Skill `mockup-to-powerbi` schreibt das To-do `COLUMN_FORMATS` mit allen Regeln der Kachel; gesetzt wird im Format-Bereich unter Zellelemente der Spalte. Die dwg cli meldet dasselbe als Hinweis. |
+| Power-BI-Bericht | Der Skill `mockup-to-powerbi` schreibt das To-do `COLUMN_FORMATS` mit allen Regeln der Kachel; gesetzt wird im Format-Bereich unter Zellelemente der Spalte. Die dwg cli (`dwg pbip pages`) setzt in der nativen Tabelle Datenbalken, Farbskala, Schrift nach Vorzeichen, Schwellwert (mit Zahl im Detail) und Hintergrund direkt; Symbole, Fett und Δ-Spalten meldet sie als Hinweis. |
 | Rundweg | `dwg mockup export` bringt die Regeln als `analysis.columnFormats` zurück ins Mockup. |
 
 ## 08 · Export und Bau

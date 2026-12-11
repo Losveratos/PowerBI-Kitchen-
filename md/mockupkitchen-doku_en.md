@@ -86,6 +86,7 @@ The pill at the top left selects *Power BI*, *Fabric App* or *Wireframe*. The ta
 - **Choose visual** sets the tile type: ChartKitchen, native Power BI visuals, Deneb and the DatenWG custom visuals. **Set up** opens the workspace with a large preview, roles and formatting.
 - Drag **fields** from the model onto the tile or into a role. A click puts a field on the selected tile.
 - **Measure profile:** double-click a field. It shows type, format, DAX from the TMDL, owner, source, target and a *DAX note*. The note goes into the spec as `daxComment`.
+- **Small multiples** are an option, not a visual of their own: select the tile, switch “▦ Small multiples” below the visual choice, then drag a field into the role “Small multiples by”. Works for every chart with a category axis (columns, bars, line, waterfall, ChartKitchen templates), not for pie, map, treemap, gauge and P&L. When you change the type or template the option stays if the target supports it. One click turns the older fixed visual “Small multiples (columns, fixed)” into columns with this option. The spec holds `analysis.smallMultiples`; Power BI gets the role *Small multiples* (native charts) or *multiples* (ChartKitchen).
 - **Something missing?** Add it with “+ Measure / dimension”; it goes into the export as a to-do.
 - **Model:** load one of eight demo models or drop a TMDL folder (`*.SemanticModel/definition`) on the left. Names, types, descriptions, formats, display folders and DAX are read.
 
@@ -137,7 +138,7 @@ For tables you decide which conditional formatting each column needs. This appli
 | Target | Implementation |
 | --- | --- |
 | Fabric App (dwg) | The native table (engine native) draws every rule per cell, colours from accent and variance colours. The threshold comes from the detail, e.g. “below -5 %”. `dwg check` validates field and rule. Δ columns and ChartKitchen or P&L tables get a hint listing the rules. |
-| Power BI report | The `mockup-to-powerbi` skill writes the to-do `COLUMN_FORMATS` with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli reports the same as a hint. |
+| Power BI report | The `mockup-to-powerbi` skill writes the to-do `COLUMN_FORMATS` with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli (`dwg pbip pages`) sets data bars, color scale, font color by sign, threshold (with a number in the detail) and background directly in the native table; icons, bold and Δ columns come as a hint. |
 | Round trip | `dwg mockup export` brings the rules back into the mockup as `analysis.columnFormats`. |
 
 ## 08 · Export and build

@@ -218,6 +218,7 @@ figure.fig.narrow{max-width:380px;}
 <li><strong>Choose visual</strong> sets the tile type: ChartKitchen, native Power BI visuals, Deneb and the DatenWG custom visuals. <strong>Set up</strong> opens the workspace with a large preview, roles and formatting.</li>
 <li>Drag <strong>fields</strong> from the model onto the tile or into a role. A click puts a field on the selected tile.</li>
 <li><strong>Measure profile:</strong> double-click a field. It shows type, format, DAX from the TMDL, owner, source, target and a <em>DAX note</em>. The note goes into the spec as <code>daxComment</code>.</li>
+<li><strong>Small multiples</strong> are an option, not a visual of their own: select the tile, switch “▦ Small multiples” below the visual choice, then drag a field into the role “Small multiples by”. Works for every chart with a category axis (columns, bars, line, waterfall, ChartKitchen templates), not for pie, map, treemap, gauge and P&amp;L. When you change the type or template the option stays if the target supports it. One click turns the older fixed visual “Small multiples (columns, fixed)” into columns with this option. The spec holds <code>analysis.smallMultiples</code>; Power BI gets the role <em>Small multiples</em> (native charts) or <em>multiples</em> (ChartKitchen).</li>
 <li><strong>Something missing?</strong> Add it with “+ Measure / dimension”; it goes into the export as a to-do.</li>
 <li><strong>Model:</strong> load one of eight demo models or drop a TMDL folder (<code>*.SemanticModel/definition</code>) on the left. Names, types, descriptions, formats, display folders and DAX are read.</li>
 </ul>
@@ -256,7 +257,7 @@ figure.fig.narrow{max-width:380px;}
 <div class="notebox">The rules are written to the spec under <code>analysis.columnFormats</code> (field, rule, detail) and to the agent brief and workshop doc as a “Column formats” line. What happens to them:</div>
 <div class="tbl-wrap"><table class="ref"><thead><tr><th>Target</th><th>Implementation</th></tr></thead><tbody>
 <tr><td class="sname">Fabric App (dwg)</td><td>The native table (engine native) draws every rule per cell, colours from accent and variance colours. The threshold comes from the detail, e.g. “below -5 %”. <code>dwg check</code> validates field and rule. Δ columns and ChartKitchen or P&amp;L tables get a hint listing the rules.</td></tr>
-<tr><td class="sname">Power BI report</td><td>The <code>mockup-to-powerbi</code> skill writes the to-do <code>COLUMN_FORMATS</code> with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli reports the same as a hint.</td></tr>
+<tr><td class="sname">Power BI report</td><td>The <code>mockup-to-powerbi</code> skill writes the to-do <code>COLUMN_FORMATS</code> with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli (<code>dwg pbip pages</code>) sets data bars, color scale, font color by sign, threshold (with a number in the detail) and background directly in the native table; icons, bold and Δ columns come as a hint.</td></tr>
 <tr><td class="sname">Round trip</td><td><code>dwg mockup export</code> brings the rules back into the mockup as <code>analysis.columnFormats</code>.</td></tr>
 </tbody></table></div>
 </section>

@@ -2,14 +2,15 @@
  * Template-Modus als Schalter direkt in der Kachel: alle P&L- und ChartKitchen-Templates (MK_VTPL). Beim Wechsel bleiben gebundene
  * Felder, soweit die Rolle im Ziel-Template existiert, dazu eigener Titel und Workshop-Angaben. Tabellen bekommen je Spalte eine
  * Regel für bedingte Formatierung (analysis.columnFormats, exportiert in mockup-spec.json).
- * API: window.MK_TILEOPT = { TABLE_KINDS, CF_RULES, switchTemplate(node, id), tableColumns(v), setColumnFormats(v, list), templates() } */
+ * Small Multiples als Schalter an jeder Kachel mit Kategorieachse (analysis.smallMultiples + Rolle multiples).
+ * API: window.MK_TILEOPT = { TABLE_KINDS, CF_RULES, switchTemplate(node, id), setSmallMultiples(v, on), multiplesToOption(node), tableColumns(v), setColumnFormats(v, list), templates() } */
 (function () {
   'use strict';
   const MK = window.MK; if (!MK) return;
   const el = (tag, attrs, kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => { if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v); }); (kids || []).forEach(c => c && e.append(c)); return e; };
   const L = () => ((window.MK_I18N && window.MK_I18N.lang) === 'en' ? 'en' : 'de');
   const ref = f => f.table + '[' + f.name + ']';
-  const st = document.createElement('style'); st.textContent = ".mkx-row{display:flex;gap:4px;align-items:center}.mkx-row select{flex:1;min-width:0}.mkx-vt{margin-top:10px}.mkx-vt .hint{margin:4px 0 0}.mkx-cfrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 6px;align-items:center;margin:0 0 6px}.mkx-cfrow input{grid-column:1/-1}.mkx-cfn{font:12px/1.3 'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
+  const st = document.createElement('style'); st.textContent = ".mkx-row{display:flex;gap:4px;align-items:center}.mkx-row select{flex:1;min-width:0}.mkx-vt{margin-top:10px}.mkx-sm{margin-top:8px}.mkx-sm .hint{margin:4px 0 0}.mkx-sm .btn{margin-top:4px}.mkx-vt .hint{margin:4px 0 0}.mkx-cfrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 6px;align-items:center;margin:0 0 6px}.mkx-cfrow input{grid-column:1/-1}.mkx-cfn{font:12px/1.3 'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
   document.head.append(st);
   // Template-Modus als Schalter direkt in der Kachel: alle P&L- und ChartKitchen-Templates (MK_VTPL), gebundene Felder bleiben,
   // soweit die Rolle im Ziel-Template existiert. Tabellen bekommen je Spalte eine Regel für bedingte Formatierung (analysis.columnFormats).
@@ -20,11 +21,13 @@
     de: { vt: 'Template', vt_none: 'Kein Template (frei)', vt_prev: 'Vorheriges Template', vt_next: 'Nächstes Template', vt_set: 'Template {id}: {t}', vt_off: 'Template gilt erst mit Umsetzung {e}', vt_kept: ', {n} Felder übernommen',
       cf: 'Bedingte Formatierung je Spalte', cf_hint: 'Wird als Teil der Spec exportiert; dwg und der Skill mockup-to-powerbi setzen die Regeln im Visual um.', cf_none: 'keine', cf_note: 'Detail, z. B. rot unter 0, Ziel 95 %', cf_empty: 'Erst Felder binden, dann je Spalte eine Regel wählen.',
       dAbs: 'Δ absolut', dRel: 'Δ %',
-      r_dataBars: 'Datenbalken', r_colorScale: 'Farbskala', r_icons: 'Symbole (Ampel)', r_signColor: 'Schrift nach Vorzeichen', r_threshold: 'Schwellwert hervorheben', r_background: 'Hintergrund nach Regel', r_bold: 'Fett (Summen)' },
+      r_dataBars: 'Datenbalken', r_colorScale: 'Farbskala', r_icons: 'Symbole (Ampel)', r_signColor: 'Schrift nach Vorzeichen', r_threshold: 'Schwellwert hervorheben', r_background: 'Hintergrund nach Regel', r_bold: 'Fett (Summen)',
+      sm: 'Small Multiples', sm_tip: 'Ein kleines Diagramm je Wert eines Feldes, alle mit gleicher Skala. Option für jedes Diagramm mit Kategorieachse.', sm_field: 'Feld in die Rolle „Small Multiples nach“ ziehen.', sm_conv: 'Als Option an Säulen umstellen', sm_convHint: 'Dieses Visual ist fest auf Small Multiples. Dieselbe Darstellung geht als Option an Säulen, Balken, Linie und den meisten anderen Diagrammen.', sm_done: 'Small Multiples sind jetzt eine Option der Säulen' },
     en: { vt: 'Template', vt_none: 'No template (free)', vt_prev: 'Previous template', vt_next: 'Next template', vt_set: 'Template {id}: {t}', vt_off: 'Template applies only with engine {e}', vt_kept: ', kept {n} fields',
       cf: 'Conditional formatting per column', cf_hint: 'Exported as part of the spec; dwg and the mockup-to-powerbi skill apply the rules in the visual.', cf_none: 'none', cf_note: 'Detail, e.g. red below 0, target 95 %', cf_empty: 'Bind fields first, then pick a rule per column.',
       dAbs: 'Δ absolute', dRel: 'Δ %',
-      r_dataBars: 'Data bars', r_colorScale: 'Color scale', r_icons: 'Icons (traffic light)', r_signColor: 'Font color by sign', r_threshold: 'Highlight threshold', r_background: 'Background by rule', r_bold: 'Bold (totals)' },
+      r_dataBars: 'Data bars', r_colorScale: 'Color scale', r_icons: 'Icons (traffic light)', r_signColor: 'Font color by sign', r_threshold: 'Highlight threshold', r_background: 'Background by rule', r_bold: 'Bold (totals)',
+      sm: 'Small multiples', sm_tip: 'One small chart per value of a field, all on the same scale. Option for every chart with a category axis.', sm_field: 'Drag a field into the role “Small multiples by”.', sm_conv: 'Turn into an option on columns', sm_convHint: 'This visual is fixed to small multiples. The same view works as an option on columns, bars, line and most other charts.', sm_done: 'Small multiples are now an option on the columns' },
   };
   const ct = (k, v) => String((CFT[L()] || CFT.de)[k] || k).replace(/\{(\w+)\}/g, (_, x) => (v && v[x] != null ? v[x] : ''));
   const vtName = x => (x.visual === 'pnl' ? 'P&L' : 'ChartKitchen');
@@ -45,10 +48,35 @@
       const oldTpl = old.vtpl && VT.byId[old.vtpl.id] ? vtTitle(VT.byId[old.vtpl.id]) : null;
       if (old.title && old.title !== oldTpl) base.title = old.title;
       ['notes', 'priority', 'status', 'link'].forEach(k => { if (old[k]) base[k] = old[k]; });
+      // Small Multiples und Feldparameter sind Optionen jeder Kachel mit Kategorieachse: bleiben beim Wechsel, wenn das Ziel sie kann.
+      // Aus dem festen Visual „Small Multiples“ wird die Facette (series) zur Rolle multiples.
+      const oa = old.analysis || {}; const fromFixed = old.kind === 'multiples';
+      if (MK.catalog.variantsFor(def) && (oa.smallMultiples || oa.fieldParam || fromFixed)) {
+        const an = base.analysis = Object.assign({}, base.analysis || {});
+        const mult = ((old.roles || {})[fromFixed ? 'series' : 'multiples'] || []).filter(f => f.kind === 'column').slice(0, 1);
+        if (oa.smallMultiples || fromFixed) { an.smallMultiples = true; if (mult.length) { refs.multiples = mult.map(f => f.table + '.' + f.name); kept += 1; } }
+        if (oa.fieldParam) { an.fieldParam = true; if (oa.fieldParamName) an.fieldParamName = oa.fieldParamName; }
+      }
       const cf = old.analysis && old.analysis.columnFormats; if (cf && cf.length && TABLE_KINDS.includes(base.kind)) base.analysis = Object.assign(base.analysis || {}, { columnFormats: cf });
     }
     node.visual = MK.normVisual(base);
     return { visual: node.visual, kept };
+  }
+
+  // Festes Visual „Small Multiples“ (kind multiples) in Säulen mit der Option Small Multiples umbauen
+  function multiplesToOption(node) {
+    const v = node.visual; if (!v || v.kind !== 'multiples') return null;
+    const r = v.roles || {}; const roles = {};
+    ['category', 'ac', 'ref'].forEach(k => { if ((r[k] || []).length) roles[k] = r[k].slice(); });
+    if ((r.series || []).length) roles.multiples = r.series.slice(0, 1);
+    const nv = Object.assign({}, v, { kind: 'columns', roles, analysis: Object.assign({}, v.analysis || {}, { smallMultiples: true }) });
+    delete nv.vtpl; node.visual = MK.normVisual(nv);
+    return node.visual;
+  }
+  function setSmallMultiples(v, on) {
+    const a = Object.assign({}, v.analysis || {}); if (on) a.smallMultiples = true; else delete a.smallMultiples; v.analysis = a;
+    if (!on && v.roles && v.roles.multiples) delete v.roles.multiples;
+    return !!on;
   }
 
   // Spalten einer Tabellenkachel: gebundene Felder in Rollen-Reihenfolge, bei Referenz zusätzlich die Abweichungsspalten
@@ -94,6 +122,21 @@
       else if (act) box.append(el('p', { class: 'hint', text: (act.use && (act.use[L()] || act.use.de)) || '' }));
       pick.after(box);
     }
+    // Small Multiples als Option direkt unter der Visual-Wahl, auch im einfachen Modus
+    const def = MK.catalog.byId[v.kind];
+    if (def && MK.catalog.variantsFor(def)) {
+      const on = !!(v.analysis && v.analysis.smallMultiples);
+      const box = el('div', { class: 'mkx mkx-sm' });
+      const lab = el('label', { class: 'toggle', title: ct('sm_tip') }); const cb = el('input', { type: 'checkbox' }); cb.checked = on;
+      lab.append(cb, document.createTextNode(' ▦ ' + ct('sm'))); box.append(lab);
+      if (on && !((v.roles || {}).multiples || []).length) box.append(el('p', { class: 'hint', text: ct('sm_field') }));
+      cb.addEventListener('change', () => { setSmallMultiples(v, cb.checked); MK.commit(); });
+      (ins.querySelector('.mkx-vt') || pick).after(box);
+    } else if (v.kind === 'multiples') {
+      const box = el('div', { class: 'mkx mkx-sm' });
+      box.append(el('p', { class: 'hint', text: ct('sm_convHint') }), el('button', { type: 'button', class: 'btn sm', text: ct('sm_conv'), onclick: () => { multiplesToOption(node); MK.commit(); MK.toast(ct('sm_done')); } }));
+      (ins.querySelector('.mkx-vt') || pick).after(box);
+    }
     // Spaltenformate
     if (TABLE_KINDS.includes(v.kind)) {
       const cols = tableColumns(v); const cur = (v.analysis && v.analysis.columnFormats) || [];
@@ -122,5 +165,5 @@
   if (insWatch) { new MutationObserver(() => decorateInspector()).observe(insWatch, { childList: true }); decorateInspector(); }
 
 
-  window.MK_TILEOPT = { TABLE_KINDS, CF_RULES, switchTemplate, tableColumns, setColumnFormats, templates, decorate: decorateInspector };
+  window.MK_TILEOPT = { TABLE_KINDS, CF_RULES, switchTemplate, setSmallMultiples, multiplesToOption, tableColumns, setColumnFormats, templates, decorate: decorateInspector };
 })();
