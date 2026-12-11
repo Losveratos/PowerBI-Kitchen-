@@ -132,7 +132,13 @@ Bei Tabellen legst du fest, welche bedingte Formatierung jede Spalte braucht. Da
 
 *Datenbalken für AC, Ampel-Symbole für Δ % mit Detail.*
 
-> Die Regeln stehen in der Spec unter `analysis.columnFormats` (Feld, Regel, Detail) und in Agent-Brief und Workshop-Doku als Zeile „Spaltenformate“. Der Skill `mockup-to-powerbi` und dwg nehmen sie als Bauauftrag; wie die Regel im jeweiligen Visual umgesetzt wird, entscheidet der Bau.
+> Die Regeln stehen in der Spec unter `analysis.columnFormats` (Feld, Regel, Detail) und in Agent-Brief und Workshop-Doku als Zeile „Spaltenformate“. Was daraus wird:
+
+| Ziel | Umsetzung |
+| --- | --- |
+| Fabric App (dwg) | Die native Tabelle (Umsetzung nativ) zeichnet jede Regel je Zelle, Farben aus Akzent und Abweichungsfarben. Die Schwelle kommt aus dem Detail, z. B. „unter -5 %“. `dwg check` prüft Feld und Regel. Δ-Spalten und ChartKitchen- oder P&L-Tabellen bekommen einen Hinweis mit den Regeln. |
+| Power-BI-Bericht | Der Skill `mockup-to-powerbi` schreibt das To-do `COLUMN_FORMATS` mit allen Regeln der Kachel; gesetzt wird im Format-Bereich unter Zellelemente der Spalte. Die dwg cli meldet dasselbe als Hinweis. |
+| Rundweg | `dwg mockup export` bringt die Regeln als `analysis.columnFormats` zurück ins Mockup. |
 
 ## 08 · Export und Bau
 

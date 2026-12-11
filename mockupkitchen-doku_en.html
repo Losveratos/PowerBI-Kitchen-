@@ -253,7 +253,12 @@ figure.fig.narrow{max-width:380px;}
 <tr><td class="sname">Bold (totals)</td><td>total and subtotal rows</td></tr>
 </tbody></table></div>
 </div><figure class="fig narrow"><img src="doku-assets/mockupkitchen-colfmt-en.webp" alt="Section conditional formatting per column with rule and detail" loading="lazy"><figcaption>Data bars for AC, traffic-light icons for Δ % with a detail.</figcaption></figure></div>
-<div class="notebox">The rules are written to the spec under <code>analysis.columnFormats</code> (field, rule, detail) and to the agent brief and workshop doc as a “Column formats” line. The <code>mockup-to-powerbi</code> skill and dwg take them as a build instruction; how a rule is implemented in the specific visual is decided by the build.</div>
+<div class="notebox">The rules are written to the spec under <code>analysis.columnFormats</code> (field, rule, detail) and to the agent brief and workshop doc as a “Column formats” line. What happens to them:</div>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Target</th><th>Implementation</th></tr></thead><tbody>
+<tr><td class="sname">Fabric App (dwg)</td><td>The native table (engine native) draws every rule per cell, colours from accent and variance colours. The threshold comes from the detail, e.g. “below -5 %”. <code>dwg check</code> validates field and rule. Δ columns and ChartKitchen or P&amp;L tables get a hint listing the rules.</td></tr>
+<tr><td class="sname">Power BI report</td><td>The <code>mockup-to-powerbi</code> skill writes the to-do <code>COLUMN_FORMATS</code> with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli reports the same as a hint.</td></tr>
+<tr><td class="sname">Round trip</td><td><code>dwg mockup export</code> brings the rules back into the mockup as <code>analysis.columnFormats</code>.</td></tr>
+</tbody></table></div>
 </section>
 <section class='doc-sec' id='export'><h2><span class='snum'>08</span>Export and build</h2><p>“Export for Claude Code” checks the draft (clickable notes jump to the tile) and downloads everything as a ZIP:</p>
 <div class="tbl-wrap"><table class="ref"><thead><tr><th>File</th><th>Content</th></tr></thead><tbody>

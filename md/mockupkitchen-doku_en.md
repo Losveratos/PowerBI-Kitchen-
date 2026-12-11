@@ -132,7 +132,13 @@ For tables you decide which conditional formatting each column needs. This appli
 
 *Data bars for AC, traffic-light icons for Δ % with a detail.*
 
-> The rules are written to the spec under `analysis.columnFormats` (field, rule, detail) and to the agent brief and workshop doc as a “Column formats” line. The `mockup-to-powerbi` skill and dwg take them as a build instruction; how a rule is implemented in the specific visual is decided by the build.
+> The rules are written to the spec under `analysis.columnFormats` (field, rule, detail) and to the agent brief and workshop doc as a “Column formats” line. What happens to them:
+
+| Target | Implementation |
+| --- | --- |
+| Fabric App (dwg) | The native table (engine native) draws every rule per cell, colours from accent and variance colours. The threshold comes from the detail, e.g. “below -5 %”. `dwg check` validates field and rule. Δ columns and ChartKitchen or P&L tables get a hint listing the rules. |
+| Power BI report | The `mockup-to-powerbi` skill writes the to-do `COLUMN_FORMATS` with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli reports the same as a hint. |
+| Round trip | `dwg mockup export` brings the rules back into the mockup as `analysis.columnFormats`. |
 
 ## 08 · Export and build
 

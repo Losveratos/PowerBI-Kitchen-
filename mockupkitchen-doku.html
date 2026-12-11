@@ -253,7 +253,12 @@ figure.fig.narrow{max-width:380px;}
 <tr><td class="sname">Fett (Summen)</td><td>Summen- und Zwischensummenzeilen</td></tr>
 </tbody></table></div>
 </div><figure class="fig narrow"><img src="doku-assets/mockupkitchen-colfmt-de.webp" alt="Abschnitt bedingte Formatierung je Spalte mit Regel und Detail" loading="lazy"><figcaption>Datenbalken für AC, Ampel-Symbole für Δ % mit Detail.</figcaption></figure></div>
-<div class="notebox">Die Regeln stehen in der Spec unter <code>analysis.columnFormats</code> (Feld, Regel, Detail) und in Agent-Brief und Workshop-Doku als Zeile „Spaltenformate“. Der Skill <code>mockup-to-powerbi</code> und dwg nehmen sie als Bauauftrag; wie die Regel im jeweiligen Visual umgesetzt wird, entscheidet der Bau.</div>
+<div class="notebox">Die Regeln stehen in der Spec unter <code>analysis.columnFormats</code> (Feld, Regel, Detail) und in Agent-Brief und Workshop-Doku als Zeile „Spaltenformate“. Was daraus wird:</div>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Ziel</th><th>Umsetzung</th></tr></thead><tbody>
+<tr><td class="sname">Fabric App (dwg)</td><td>Die native Tabelle (Umsetzung nativ) zeichnet jede Regel je Zelle, Farben aus Akzent und Abweichungsfarben. Die Schwelle kommt aus dem Detail, z. B. „unter -5 %“. <code>dwg check</code> prüft Feld und Regel. Δ-Spalten und ChartKitchen- oder P&amp;L-Tabellen bekommen einen Hinweis mit den Regeln.</td></tr>
+<tr><td class="sname">Power-BI-Bericht</td><td>Der Skill <code>mockup-to-powerbi</code> schreibt das To-do <code>COLUMN_FORMATS</code> mit allen Regeln der Kachel; gesetzt wird im Format-Bereich unter Zellelemente der Spalte. Die dwg cli meldet dasselbe als Hinweis.</td></tr>
+<tr><td class="sname">Rundweg</td><td><code>dwg mockup export</code> bringt die Regeln als <code>analysis.columnFormats</code> zurück ins Mockup.</td></tr>
+</tbody></table></div>
 </section>
 <section class='doc-sec' id='export'><h2><span class='snum'>08</span>Export und Bau</h2><p>„Export für Claude Code“ prüft den Entwurf (anklickbare Hinweise springen zur Kachel) und lädt alles als ZIP:</p>
 <div class="tbl-wrap"><table class="ref"><thead><tr><th>Datei</th><th>Inhalt</th></tr></thead><tbody>
