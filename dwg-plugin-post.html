@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dwg als Plugin für Claude Code · Bericht und App aus einer Skizze · Daten-WG</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/dwg-plugin-post.html">
+<meta name="description" content="dwg cli gibt es jetzt als Plugin für Claude Code: zwei Zeilen, und Claude skizziert in MockupKitchen mit, prüft die App-Spec gegen das Semantikmodell und baut daraus Fabric App und Power-BI-Bericht. Was drin ist, wie die Werkzeugkette läuft und wie der Einstieg geht.">
+<style>
+:root {
+  --bg:#FAFAF5; --bg-card:#FFFFFF; --bg-soft:#F4F1E8;
+  --ink:#1A1A1A; --ink-soft:#4A4A4A; --ink-mute:#6B6B6B; --black:#0A0A0A;
+  --line:#E5E2D8; --line-strong:#1A1A1A;
+  --accent:#117865; --accent-deep:#0A5A4D;
+  --topic:#C25A2D; --low:#2A857A; --mid:#C9962E; --high:#8B2E2E; --beta:#C0392B;
+  --shadow-sm:0 1px 2px rgba(10,10,10,.04),0 1px 3px rgba(10,10,10,.06);
+  --shadow-md:0 4px 12px rgba(10,10,10,.08),0 2px 4px rgba(10,10,10,.06);
+  --radius-sm:6px; --radius:10px; --radius-lg:16px;
+  --serif:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Segoe UI Variable Small","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:var(--sans); font-size:16px; line-height:1.62; color:var(--ink); background:var(--bg);
+  background-image:radial-gradient(circle at 12% -5%,rgba(194,90,45,.05),transparent 35%),radial-gradient(circle at 95% 12%,rgba(17,120,101,.05),transparent 40%);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; min-height:100vh;
+}
+a { color:inherit; }
+.container { max-width:820px; margin:0 auto; padding:36px 28px 110px; }
+
+.back-link {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--ink-mute); text-decoration:none; padding:8px 14px; border:1px solid var(--line); border-radius:100px;
+  transition:all .15s ease; margin-bottom:40px;
+}
+.back-link:hover { color:var(--accent); border-color:var(--accent); background:var(--bg-card); }
+.lang-switch { display:inline-flex; align-items:center; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-mute); text-decoration:none; margin-left:8px; padding:8px 14px; border:1px solid var(--line); border-radius:100px; transition:all .15s ease; }
+.lang-switch:hover { color:var(--accent); border-color:var(--accent); background:var(--bg-card); }
+
+.post-eyebrow { display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--topic); margin-bottom:20px; }
+.post-eyebrow::before { content:''; width:28px; height:1px; background:var(--topic); }
+.post-title { font-family:var(--serif); font-weight:300; font-size:clamp(2.1rem,5.5vw,3.6rem); line-height:1.05; letter-spacing:-0.025em; color:var(--black); margin-bottom:18px; }
+.post-title em { font-style:italic; font-weight:300; color:var(--topic); }
+.beta-badge { display:inline-block; margin-left:12px; padding:4px 11px 5px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#fff; background:var(--beta); border-radius:100px; vertical-align:middle; line-height:1; }
+.post-dek { font-size:18px; color:var(--ink-soft); line-height:1.5; max-width:64ch; margin-bottom:24px; }
+.post-meta { display:flex; flex-wrap:wrap; gap:18px; align-items:center; font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-mute); padding:16px 0 28px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:40px; }
+.post-meta strong { color:var(--ink); font-weight:600; }
+
+.prose h2 { font-family:var(--serif); font-weight:500; font-size:clamp(1.5rem,3.2vw,2rem); letter-spacing:-0.015em; color:var(--black); margin:52px 0 16px; line-height:1.15; }
+.prose h2 em { font-style:italic; color:var(--topic); font-weight:500; }
+.prose p { margin-bottom:18px; color:var(--ink-soft); max-width:70ch; }
+.prose p strong { color:var(--ink); font-weight:600; }
+.prose ul { margin:0 0 20px; padding-left:0; list-style:none; max-width:70ch; }
+.prose ul li { position:relative; padding:8px 0 8px 26px; color:var(--ink-soft); border-bottom:1px solid var(--line); }
+.prose ul li:last-child { border-bottom:none; }
+.prose ul li::before { content:''; position:absolute; left:6px; top:16px; width:7px; height:7px; border-radius:50%; background:var(--topic); }
+.prose ul li strong { color:var(--ink); font-weight:600; }
+.prose code { font-family:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,monospace; font-size:.86em; background:var(--bg-soft); padding:1px 5px; border-radius:4px; color:var(--accent-deep); }
+
+.bigstat { display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center; background:linear-gradient(135deg,var(--bg-card) 0%,rgba(194,90,45,.05) 100%); border:1px solid var(--line); border-left:4px solid var(--topic); border-radius:var(--radius-lg); padding:26px 30px; margin:36px 0; }
+.bigstat-num { font-family:var(--serif); font-weight:300; font-style:italic; font-size:clamp(2rem,6vw,3.4rem); line-height:1; letter-spacing:-0.03em; color:var(--topic); white-space:nowrap; }
+.bigstat-text { font-size:15px; color:var(--ink-soft); line-height:1.55; }
+.bigstat-text strong { color:var(--ink); font-weight:600; }
+@media (max-width:560px){ .bigstat { grid-template-columns:1fr; gap:12px; } }
+
+.src-box { background:var(--bg-soft); border:1px solid var(--line); border-left:4px solid var(--ink-mute); border-radius:var(--radius); padding:20px 24px; margin:28px 0; font-size:13.5px; color:var(--ink-soft); line-height:1.6; }
+.src-box h3 { font-family:var(--serif); font-weight:600; font-size:1.05rem; color:var(--black); margin-bottom:8px; }
+.src-box a { color:var(--accent); }
+.src-box.beta { border-left-color:var(--beta); }
+
+.cta-card { display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; background:var(--black); color:#fff; border-radius:var(--radius-lg); padding:28px 32px; margin:52px 0 0; }
+.cta-card-text { max-width:46ch; }
+.cta-card-text .k { font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mid); display:block; margin-bottom:8px; }
+.cta-card-text h3 { font-family:var(--serif); font-weight:500; font-size:1.35rem; color:#fff; margin:0 0 6px; }
+.cta-card-text p { color:rgba(255,255,255,.7); font-size:14px; margin:0; }
+.cta-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.cta-btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); background:var(--mid); padding:13px 22px; border-radius:100px; text-decoration:none; white-space:nowrap; transition:filter .15s ease; }
+.cta-btn:hover { filter:brightness(1.08); }
+.cta-btn.ghost { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); }
+.cta-btn.ghost:hover { border-color:#fff; filter:none; }
+
+.post-foot { margin-top:56px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:11.5px; color:var(--ink-mute); line-height:1.6; }
+.post-foot a { color:var(--accent); }
+.post-foot .ibcs { margin-top:12px; font-size:11px; line-height:1.6; }
+.post-fig { margin:32px 0; }
+.post-fig img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--bg-card); box-shadow:var(--shadow-sm); }
+.post-fig figcaption { font-family:var(--mono); font-size:11.5px; color:var(--ink-mute); margin-top:10px; line-height:1.5; }
+.fig-pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:640px){ .fig-pair { grid-template-columns:1fr; } }
+.prose pre { font-family:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,monospace; font-size:13px; line-height:1.55; background:var(--black); color:#EDEBE4; border-radius:var(--radius); padding:16px 20px; margin:0 0 20px; overflow-x:auto; white-space:pre; }
+.prose pre .c { color:#9C9A92; }
+.prose ol.steps { list-style:none; counter-reset:st; margin:0 0 20px; padding:0; max-width:70ch; }
+.prose ol.steps > li { counter-increment:st; position:relative; padding:14px 0 14px 48px; color:var(--ink-soft); border-bottom:1px solid var(--line); }
+.prose ol.steps > li:last-child { border-bottom:none; }
+.prose ol.steps > li::before { content:counter(st); position:absolute; left:0; top:12px; width:30px; height:30px; border-radius:50%; background:var(--topic); color:#fff; font-family:var(--mono); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.prose ol.steps > li strong { color:var(--ink); font-weight:600; }
+.prose ol.steps pre { margin:10px 0 0; }
+.chain { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:28px 0 32px; }
+.chain div { background:var(--bg-card); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:var(--radius-sm); padding:12px 12px 14px; font-size:13px; color:var(--ink-soft); line-height:1.45; }
+.chain div b { display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-deep); margin-bottom:6px; }
+@media (max-width:720px){ .chain { grid-template-columns:1fr 1fr; } }
+</style>
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://datenwgknowledgekitchen.com/dwg-plugin-post.html#article","headline":"dwg als Plugin für Claude Code · Bericht und App aus einer Skizze","url":"https://datenwgknowledgekitchen.com/dwg-plugin-post.html","name":"dwg als Plugin für Claude Code · Bericht und App aus einer Skizze","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"dwg cli gibt es jetzt als Plugin für Claude Code: zwei Zeilen, und Claude skizziert in MockupKitchen mit, prüft die App-Spec gegen das Semantikmodell und baut daraus Fabric App und Power-BI-Bericht. Was drin ist, wie die Werkzeugkette läuft und wie der Einstieg geht.","image":"https://datenwgknowledgekitchen.com/assets/start/covers/p-dwg-plugin-post.webp","mainEntityOfPage":"https://datenwgknowledgekitchen.com/dwg-plugin-post.html","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<div class="container">
+
+<a class="back-link" href="index.html">← Zurück zur Knowledge Kitchen</a>
+<a class="lang-switch" href="dwg-plugin-post_en.html">EN</a>
+
+<header>
+<div class="post-eyebrow">Post · Tool &amp; KI</div>
+<h1 class="post-title">Zwei Zeilen, und Claude baut <em>Bericht und App</em><span class="beta-badge">v0.1.1 · Vorschau</span></h1>
+<p class="post-dek">Wer eine Seite im Power-BI-Bericht und in einer Fabric App anbietet, baut sie heute zweimal, und die beiden Fassungen laufen auseinander. Die <strong>dwg cli</strong> macht aus einer Beschreibung beides. Seit dieser Woche gibt es sie als <strong>Plugin für Claude Code</strong>: zwei Zeilen installieren, und Claude skizziert in MockupKitchen mit, prüft gegen das Semantikmodell und baut Bericht und App mit denselben Visuals.</p>
+<div class="post-meta">
+<span>Von <strong>Michael Tenner</strong></span>
+<span>Stand · <strong>Dezember 2026</strong></span>
+<span>Version · <strong>0.1.1 (frühe Vorschau)</strong></span>
+<span>Lesezeit · <strong>~5 min</strong></span>
+</div>
+</header>
+
+<div class="prose">
+
+<h2>Was wir <em>gebaut</em> haben</h2>
+<p>Die dwg cli liest eine <strong>App-Spec</strong>: eine JSON-Datei, die Seiten, Kacheln, Vorlagen und die Bindung an Measures und Spalten beschreibt. Daraus schreibt sie die Seiten einer Fabric App (Rayfin, React) und denselben Bericht als Power-BI-Projekt (PBIP/PBIR). In beiden laufen die Original-Visuals <a href="chartkitchen-doku.html">ChartKitchen</a> und <a href="pnl-doku.html">P&amp;L Statement byDatenWG</a>, mit demselben Code und denselben DAX-Abfragen. Ein Paritätstest rendert jede Kachel einmal so, wie Power BI dem Visual die Daten gibt, und einmal so, wie die App es tut, und schlägt fehl, wenn die Bilder abweichen.</p>
+<p>Das Plugin packt das in zwei Teile, die Claude Code kennt:</p>
+<ul>
+<li><strong>Den Skill <code>dwg</code>:</strong> das Handbuch, wie Claude es liest. Welche Vorlage für welche Frage, wie ein Modell vorbereitet wird, in welcher Reihenfolge geprüft und gebaut wird, wann der Mensch gefragt werden muss.</li>
+<li><strong>Den MCP-Server <code>dwg</code>:</strong> elf Werkzeuge, mit denen Claude die Skizze öffnet, live ändert, zurückschreibt, prüft, baut und ausliefert. Dieselben Schritte gehen auch von Hand auf der Kommandozeile.</li>
+</ul>
+<p>MockupKitchen kommt dabei direkt von dieser Website, ein Klon ist nicht nötig. Das Plugin braucht Node ab Version 20 und git, aber kein <code>npm install</code>. Spec und Modell bleiben auf dem eigenen Rechner, es gibt keine Telemetrie.</p>
+
+<div class="bigstat">
+<div class="bigstat-num">2 Zeilen</div>
+<div class="bigstat-text"><strong>ein Skill, ein MCP-Server, elf Werkzeuge, 47 Vorlagen.</strong> 24 ChartKitchen-Vorlagen von Zeitreihe bis Small Multiples, 23 P&amp;L-Vorlagen von der GuV mit Abweichungswasserfall bis Bilanz, Cashflow und ROI-Baum. Das Plugin folgt dem Stand von <code>main</code>, ein Update ist ein Befehl.</div>
+</div>
+
+<h2>Die <em>Werkzeugkette</em></h2>
+<p>Das Plugin ist kein eigenes Werkzeug, sondern der Zugang zu einer Kette, die es schon gab. Claude bedient sie mit denselben Befehlen, die ein Mensch eintippen würde:</p>
+
+<div class="chain">
+<div><b>1 · Skizzieren</b>MockupKitchen im Browser, Claude ändert live mit</div>
+<div><b>2 · Spec</b>„Zurück an dwg“ schreibt die App-Spec als JSON</div>
+<div><b>3 · Prüfen</b><code>dwg check</code> gegen das Semantikmodell</div>
+<div><b>4 · Bauen</b>Fabric App, Power-BI-Bericht oder beides</div>
+<div><b>5 · Ausliefern</b><code>dwg deploy</code>: erst der Plan, dann nach Freigabe</div>
+</div>
+
+<figure class="post-fig">
+<img src="talks/dwg-cli/assets/mk-sketch-en.webp" alt="MockupKitchen: Skizze einer Berichtsseite mit zwei Kacheln" loading="lazy">
+<figcaption>Schritt 1: die Skizze in MockupKitchen. Sie ist kein eigener Datenbestand, sondern dieselbe App-Spec mit Oberfläche. Demodaten.</figcaption>
+</figure>
+
+<p><strong>Skizzieren.</strong> Claude öffnet die Spec in MockupKitchen und nennt die Adresse. Du schiebst Kacheln und wählst Vorlagen, Claude ändert über die Werkzeuge mit, beide sehen denselben Stand. Ein Klick auf „Zurück an dwg“ schreibt die Spec, ohne Dateien von Hand zu kopieren.</p>
+<p><strong>Prüfen.</strong> Bevor gebaut wird, prüft <code>dwg check</code> Aufbau, Rollen und Felder gegen das Semantikmodell (TMDL). Fehlt eine Kennzahl, steht das in Klartext da, mit Vorschlag. Wer ein neues Modell hat, lässt vorher <code>dwg model check</code> laufen: eine Ampel für Datumstabelle, Szenario-Measures (Ist, Vorjahr, Plan, Forecast) und Kontendimension.</p>
+<p><strong>Bauen.</strong> <code>dwg_build_app</code> schreibt die Seiten in eine Rayfin-App, <code>dwg_build_pbip</code> in ein Power-BI-Projekt. Welches Ziel entsteht, entscheidet der Befehl, nicht die Spec.</p>
+<p><strong>Ausliefern.</strong> <code>dwg_deploy</code> ersetzt die letzten Handgriffe: App-Seiten schreiben, <code>rayfin up</code>, Bericht schreiben, prüfen mit <code>pbir</code> und <code>te</code>, <code>fab import</code>, an das Modell im Workspace binden, auf Wunsch aktualisieren. Es zeigt immer zuerst den Plan und ändert dabei nichts, nicht einmal lokal. Ausgeführt wird nur mit genau den Argumenten eines sauberen Plans, und nur nachdem du zugestimmt hast.</p>
+
+<div class="fig-pair post-fig">
+<figure><img src="talks/dwg-cli/assets/app-t04b-crop.webp" alt="GuV mit Abweichungen in der Fabric App" loading="lazy"><figcaption>Fabric App · GuV mit Plan-Abweichung als Wasserfall, Demodaten</figcaption></figure>
+<figure><img src="talks/dwg-cli/assets/pbi-t04b-crop.webp" alt="Dieselbe GuV als Power-BI-Bericht" loading="lazy"><figcaption>Power BI · dieselbe Seite aus derselben Spec</figcaption></figure>
+</div>
+
+<p>Wie die Kette mit Datenquelle, Governance-Prüfung (<a href="fabscan.html">fabscan</a>) und Browser-Tests zusammenhängt, zeigt das Schaubild der <a href="fabric-app-werkzeugkette.html">Fabric-App-Werkzeugkette</a>.</p>
+
+<h2>Der <em>Einstieg</em></h2>
+<ol class="steps">
+<li><strong>Installieren.</strong> In einer Sitzung von Claude Code, egal ob Terminal, Desktop-App oder IDE:
+<pre>/plugin marketplace add Losveratos/dwg-cli
+/plugin install dwg@dwg-cli</pre>
+Danach eine neue Sitzung starten oder <code>/reload-plugins</code>. Mit <code>--scope project</code> landet das Plugin in den Einstellungen des Projekts, dann hat es das ganze Team.</li>
+<li><strong>Nachsehen, ob es läuft.</strong> <code>/mcp</code> zeigt den Server <code>dwg</code>, die Werkzeuge heißen <code>mcp__plugin_dwg_dwg__kitchen_open</code> und so weiter. Aus einer Shell:
+<pre>&gt; claude mcp list
+plugin:dwg:dwg: node …/dwg.mjs mcp --live - ✓ Connected</pre></li>
+<li><strong>Die Beispiel-Spec öffnen.</strong> Zu Claude sagen: „Öffne specs/showcase.json in MockupKitchen.“
+<pre>showcase.json offen in MockupKitchen (live): 47 Seiten, 94 Kacheln.
+Ansicht: http://127.0.0.1:55838/mockup-kitchen.html?dwg=…</pre>
+Die Showcase-Spec hat für jede Vorlage eine Seite, auf einem synthetischen Brauerei-Modell. Seiten ändern, dann „Zurück an dwg“.</li>
+<li><strong>Prüfen lassen.</strong> „Prüf die Spec gegen mein Modell.“
+<pre>47 Seiten, 94 Kacheln, 0 Fehler, 0 Warnungen, 0 Hinweise</pre></li>
+<li><strong>Bauen lassen.</strong> „Bau daraus den Power-BI-Bericht“ oder „die Fabric App“. Für den Weg nach Fabric braucht es die Rayfin-CLI, die Fabric CLI <code>fab</code> und zum Prüfen <code>te</code> und <code>pbir</code>. Ohne Fabric lässt sich alles lokal testen: Eine kleine DAX-Engine beantwortet die erzeugten Abfragen auf Demodaten.</li>
+</ol>
+<p>Mit einer eigenen Spec und dem eigenen Semantikmodell geht es genauso, Pfade gelten ab dem Projektordner. Unter Windows kann Git an langen Pfaden scheitern, wenn der Benutzername sehr lang ist. Dann hilft einmal <code>git config --global core.longpaths true</code>. Alle Ausgaben und Abhilfen stehen auf der <a href="dwg-cli.html">Werkzeugseite</a>.</p>
+
+<h2>Warum ein <em>Plugin</em></h2>
+<p>Man könnte Claude auch einfach bitten, eine Fabric-App-Seite in React zu schreiben. Das klappt, aber jede Seite sieht anders aus, und niemand kann sagen, ob sie dieselben Zahlen zeigt wie der Bericht. Mit dem Plugin schreibt Claude keine Visuals und keine DAX-Abfragen, sondern eine Spec, und die dwg cli erzeugt daraus deterministisch beides. Der Agent plant, die CLI führt aus, die Prüfung entscheidet. Morgen kommt aus derselben Spec dasselbe heraus.</p>
+<p>Dazu kommt die Notation. ChartKitchen und P&amp;L bringen Szenarien (Ist, Vorjahr, Plan, Forecast), gemeinsame Skalierung und Abweichungsfarben mit, von IBCS inspiriert. Eine schnell gebaute App folgt damit denselben Regeln wie der Monatsbericht. Je mehr Seiten Agenten bauen, desto wichtiger sind solche Leitplanken, das war schon die These im Beitrag <a href="fabric-apps-controlling-post.html">Fabric Apps im Heimrevier von Power BI</a>.</p>
+<p>Und die Freigaben bleiben beim Menschen. Skizze, Prüfung und lokaler Bau laufen ohne Rückfrage, weil sie nichts verändern, was andere sehen. Alles, was in einen Workspace geht, zeigt erst den Plan.</p>
+
+<div class="src-box beta">
+<h3>Was es (noch) nicht ist</h3>
+Eine frühe Vorschau, Version 0.1.1, öffentlich entwickelt: Befehle und Spec-Format können sich noch ändern. Fabric Apps selbst sind bei Microsoft in Preview. Die PBIR-Berichte werden in den Tests gegen die offiziellen Schemas geprüft, Screenshots aus Power BI Desktop und dem Service folgen. Einzelne neue Kacheltypen (native Tabelle neben eigenem Theme, Alternativtext am Bild) sind noch nicht in Desktop abgenommen. Die Meldungen der CLI sind vorerst deutsch. Im Plugin-Verzeichnis von Anthropic ist dwg noch nicht, die schlanke Fassung dafür ist vorbereitet.
+</div>
+
+<div class="cta-card">
+<div class="cta-card-text">
+<span class="k">dwg cli · Plugin für Claude Code</span>
+<h3>Installieren und widersprechen</h3>
+<p>Zwei Zeilen in Claude Code, dann „Öffne specs/showcase.json in MockupKitchen“. Was hakt oder fehlt, bitte als Issue.</p>
+</div>
+<div class="cta-actions">
+<a class="cta-btn" href="dwg-cli.html">Zur Werkzeugseite →</a>
+<a class="cta-btn ghost" href="https://github.com/Losveratos/dwg-cli">Quellcode auf GitHub</a>
+</div>
+</div>
+
+<div class="post-foot">
+Rückfragen, Fehlerberichte und Gegenbeispiele: <strong>Michael Tenner</strong> · <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a> · Issues: <a href="https://github.com/Losveratos/dwg-cli/issues">github.com/Losveratos/dwg-cli/issues</a><br>
+Kurz erklärt für Controlling und Fachbereich: <a href="dwg-cli-einstieg.html">dwg cli kurz erklärt</a>. Handbuch und Skill: <a href="https://github.com/Losveratos/dwg-cli/tree/main/docs">docs im Repository</a>.
+<div class="ibcs">dwg cli ist ein Werkzeug der Daten-WG unter MIT-Lizenz und kein Produkt von Microsoft oder Anthropic. Microsoft Fabric und Power BI sind Marken von Microsoft, Claude ist eine Marke von Anthropic. Die Visuals sind an die IBCS®-Standards der IBCS Association angelehnt (CC BY-SA 4.0, ibcs.com), aber nicht zertifiziert. IBCS® ist eine eingetragene Marke der HICHERT+FAISST GmbH.</div>
+</div>
+
+</div>
+</div>
+</body>
+</html>

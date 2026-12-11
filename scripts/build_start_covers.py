@@ -37,6 +37,7 @@ ART = {
     "fabric_einsteiger_guide_v1.html": "assets/learn/fabric-architecture.png",
     "business-chart-builder-anleitung.html": "assets/start/shots/tool-chart-builder.webp",
     "mockupkitchen-post.html": "assets/start/shots/tool-mockup-kitchen.webp",
+    "dwg-plugin-post.html": "talks/dwg-cli/assets/app-t04b-crop.webp",
     "pnl-schnellstart.html": "assets/start/shots/vis-pnl-tabelle.webp",
     "chartkitchen-schnellstart.html": "assets/start/shots/vis-chartkitchen.webp",
     "blog/ibcs-reporting-power-bi.md": "assets/start/shots/p-blog.webp",
@@ -50,7 +51,7 @@ TEXTY = [
     "pdoom-ki-risiko.html", "power_bi_einsteiger_guide_v4.html", "powerbi_praxis_pfad.html",
     "blog/ibcs-reporting-power-bi.md", "visuals-sicherheit.html", "daten-wg-agenda.html",
     "business-chart-builder-anleitung.html", "mockupkitchen-post.html", "pnl-schnellstart.html",
-    "chartkitchen-schnellstart.html", "fabscan.html", "dwg-cli.html",
+    "chartkitchen-schnellstart.html", "fabscan.html", "dwg-cli.html", "dwg-plugin-post.html",
 ]
 # Ressort-Farben (dunkel, hell) passend zu den Ressorts der Startseite
 RCOL = {
