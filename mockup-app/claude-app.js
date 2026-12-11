@@ -11,7 +11,13 @@
   // ------------------------------------------------------------------ Texte
   const T = {
     de: {
-      fab: 'Claude', title: 'Claude', chat: 'Mit Claude bauen', deploy: 'Spec & Deploy', close: 'Schließen',
+      fab: 'Claude', title: 'Claude', chat: 'Chat', project: 'Projekt', deploy: 'Spec & Deploy', close: 'Ausblenden',
+      start_t: 'Mit Claude bauen', start_s: 'Beschreibe, was entstehen soll. Claude baut die Seiten aus deinem Modell, du korrigierst im Editor.', start_b: 'Claude',
+      p_h: 'Projekt öffnen', p_lead: 'Wähle den Ordner deines Power-BI-Projekts (PBIP). MockupKitchen liest das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar.',
+      p_open: 'Projekt öffnen (Modell und Seiten)', p_model: 'Nur das Modell laden', p_browse: 'Ordner durchsuchen', p_up: 'Eine Ebene höher', p_pick: 'Diesen Ordner nehmen',
+      p_done: '„{n}“ geöffnet: {p} Seiten{m}', p_doneM: ', Modell mit {t} Tabellen', p_noRep: 'Kein *.Report im Ordner, nur das Modell geladen.', p_nothing: 'Weder *.Report noch *.SemanticModel in diesem Ordner.',
+      p_cur: 'Projektordner: {p}', p_none: 'Noch kein Projektordner gewählt.', p_change: 'Ändern', p_browser: 'Im Browser geht das nicht: Installiere die App, dann liest sie deinen Projektordner direkt. Hier kannst du TMDL-Dateien links in das Datenmodell ziehen.',
+      tb_open: 'Projekt öffnen',
       ph: 'Was soll entstehen? Z. B. „Baue eine Vertriebsseite: 4 KPIs, Umsatz je Monat AC gegen PL, Top 10 Kunden“',
       send: 'Senden', stop: 'Stopp', thinking: 'Claude denkt nach …', clear: 'Neu beginnen',
       q1: 'Baue aus meinem Modell eine Management-Übersicht', q2: 'Prüfe den Entwurf und behebe, was den Export blockiert', q3: 'Mach die aktuelle Seite IBCS-konformer',
@@ -36,7 +42,13 @@
       d_fixdwg: 'Claude die dwg-Befunde beheben lassen', d_fixq: 'dwg mockup import und dwg check melden Folgendes zur Spec aus diesem Entwurf. Behebe es im Entwurf (Felder auf das geladene Modell umbinden, fehlende Kennzahlen mit add_field vormerken) und prüfe danach mit check_export:',
     },
     en: {
-      fab: 'Claude', title: 'Claude', chat: 'Build with Claude', deploy: 'Spec & deploy', close: 'Close',
+      fab: 'Claude', title: 'Claude', chat: 'Chat', project: 'Project', deploy: 'Spec & deploy', close: 'Hide',
+      start_t: 'Build with Claude', start_s: 'Describe what you need. Claude builds the pages from your model, you refine them in the editor.', start_b: 'Claude',
+      p_h: 'Open project', p_lead: 'Choose the folder of your Power BI project (PBIP). MockupKitchen reads the semantic model and the existing report pages. Your previous state stays reachable with Ctrl+Z.',
+      p_open: 'Open project (model and pages)', p_model: 'Load the model only', p_browse: 'Browse folders', p_up: 'One level up', p_pick: 'Use this folder',
+      p_done: 'Opened “{n}”: {p} pages{m}', p_doneM: ', model with {t} tables', p_noRep: 'No *.Report in the folder, loaded the model only.', p_nothing: 'Neither *.Report nor *.SemanticModel in this folder.',
+      p_cur: 'Project folder: {p}', p_none: 'No project folder chosen yet.', p_change: 'Change', p_browser: 'Not possible in the browser: install the app, then it reads your project folder directly. Here you can drag TMDL files into the data model on the left.',
+      tb_open: 'Open project',
       ph: 'What should we build? E.g. “Build a sales page: 4 KPIs, revenue by month AC vs PL, top 10 customers”',
       send: 'Send', stop: 'Stop', thinking: 'Claude is thinking …', clear: 'Start over',
       q1: 'Build a management overview from my model', q2: 'Check the draft and fix what blocks the export', q3: 'Make the current page more IBCS compliant',
@@ -302,7 +314,18 @@
 #mkc-fab{position:fixed;right:18px;bottom:18px;z-index:9000;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border:0;border-radius:999px;background:#C25A2D;color:#fff;font:600 14px/1 Geist,system-ui,sans-serif;box-shadow:0 6px 22px rgba(15,30,46,.28);cursor:pointer}
 #mkc-fab:focus-visible,#mkc button:focus-visible,#mkc textarea:focus-visible,#mkc input:focus-visible{outline:3px solid #0F1E2E;outline-offset:2px}
 #mkc-fab svg{width:20px;height:20px}
-#mkc{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:9001;display:none;flex-direction:column;background:#FAFAF7;color:#0F1E2E;border-left:1px solid #E1DFD6;box-shadow:-10px 0 40px rgba(15,30,46,.18);font:14px/1.5 Geist,system-ui,sans-serif}
+#mkc{position:fixed;top:0;right:0;bottom:0;width:var(--mkc-w);z-index:900;display:none;flex-direction:column;background:#FAFAF7;color:#0F1E2E;border-left:1px solid #E1DFD6;font:14px/1.5 Geist,system-ui,sans-serif}
+:root{--mkc-w:min(400px,100vw)}
+html.mkc-dock .app{margin-right:var(--mkc-w)}
+@media (max-width:900px){html.mkc-dock .app{margin-right:0}#mkc{z-index:9001;box-shadow:-10px 0 40px rgba(15,30,46,.18)}}
+#btnClaude{display:inline-flex;align-items:center;gap:6px;background:#0F1E2E;color:#fff;border-color:#0F1E2E}#btnClaude svg{width:15px;height:15px}#btnClaude[aria-pressed=true]{background:#C25A2D;border-color:#C25A2D}
+.mks-cards.mkc4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1100px){.mks-cards.mkc4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mkw-card.mkc-card .art svg{width:120px;height:120px}
+#mkc .dirs{display:flex;flex-direction:column;gap:2px;margin:8px 0;max-height:260px;overflow:auto;border:1px solid #E1DFD6;border-radius:8px;background:#fff;padding:4px}
+#mkc .dirs button{text-align:left;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:#0F1E2E;font:14px/1.3 inherit;cursor:pointer;min-height:36px}
+#mkc .dirs button:hover{background:#F4F4F1}#mkc .dirs button.pb{font-weight:600}#mkc .dirs button.pb::after{content:' · PBIP';color:#C25A2D;font-weight:500}
+#mkc .cur{font-size:13px;color:#475569;overflow-wrap:anywhere;margin:0 0 10px}
+#mkc .cur button{margin-left:6px;border:0;background:none;color:#C25A2D;font:600 13px inherit;cursor:pointer;text-decoration:underline}
 #mkc.on{display:flex}
 #mkc header{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#0F1E2E;color:#fff;app-region:drag}
 #mkc header b{font:600 16px/1 Geist,system-ui,sans-serif;flex:1}
@@ -343,15 +366,23 @@
   document.head.append(el('style', { text: css }));
 
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>';
-  const fab = el('button', { id: 'mkc-fab', type: 'button', 'aria-controls': 'mkc', 'aria-expanded': 'false' });
+  // Knopf in der Kopfleiste (vor „Export für Claude Code“); die Ecke bleibt nur als Rückfall ohne Kopfleiste
+  const fab = el('button', { id: 'btnClaude', class: 'btn', type: 'button', 'aria-controls': 'mkc', 'aria-pressed': 'false', title: 'Claude' });
   fab.innerHTML = ICON; fab.append(el('span', { text: t('fab') }));
+  const exp = $('#btnExport');
+  if (exp && exp.parentNode) exp.parentNode.insertBefore(fab, exp); else { fab.id = 'mkc-fab'; document.body.append(fab); }
   const panel = el('aside', { id: 'mkc', 'aria-label': 'Claude' });
-  document.body.append(fab, panel);
+  document.body.append(panel);
 
   let tab = 'chat', turns = [], busy = null, log = [];
-  const toggle = on => { panel.classList.toggle('on', on); fab.hidden = on; fab.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) render(); };
-  fab.onclick = () => toggle(true);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('on') && !document.querySelector('dialog[open]')) toggle(false); });
+  const toggle = (on, keep) => {
+    panel.classList.toggle('on', on); document.documentElement.classList.toggle('mkc-dock', on);
+    fab.setAttribute('aria-pressed', on ? 'true' : 'false'); if (!keep) LS.set('dock', on ? '1' : '0');
+    if (on) render();
+    // Bühne an die neue Breite anpassen
+    setTimeout(() => { try { window.dispatchEvent(new Event('resize')); if (MK.fitZoom) MK.fitZoom(); } catch (e) { /* nur Zoom */ } }, 30);
+  };
+  fab.onclick = () => toggle(!panel.classList.contains('on'));
 
   function render() {
     panel.textContent = '';
@@ -359,9 +390,9 @@
     const inst = el('span', { id: 'mkc-inst' }); head.append(inst, el('button', { class: 'ghost', type: 'button', text: t('close'), onclick: () => toggle(false) }));
     panel.append(head);
     paintInstall(inst);
-    const tabs = el('div', { class: 'tabs', role: 'tablist' }, [['chat', t('chat')], ['deploy', t('deploy')]].map(([k, lbl]) => el('button', { type: 'button', role: 'tab', 'aria-selected': tab === k ? 'true' : 'false', class: tab === k ? 'on' : '', text: lbl, onclick: () => { tab = k; render(); } })));
+    const tabs = el('div', { class: 'tabs', role: 'tablist' }, [['chat', t('chat')], ['project', t('project')], ['deploy', t('deploy')]].map(([k, lbl]) => el('button', { type: 'button', role: 'tab', 'aria-selected': tab === k ? 'true' : 'false', class: tab === k ? 'on' : '', text: lbl, onclick: () => { tab = k; render(); } })));
     panel.append(tabs);
-    if (tab === 'chat') renderChat(); else renderDeploy();
+    if (tab === 'chat') renderChat(); else if (tab === 'project') renderProject(); else renderDeploy();
   }
 
   async function paintInstall(slot, cls) {
@@ -451,14 +482,14 @@
       const inst = el('div', { class: 'row' }); paintInstall(inst, 'btn d'); pane.append(inst);
       return;
     }
-    const proj = el('input', { type: 'text', value: LS.get('proj', ''), placeholder: '~/Projekte/Vertrieb', 'aria-label': t('d_proj') });
+    const proj = { get value() { return LS.get('proj', ''); } };
+    pane.append(el('p', { class: 'cur' }, [document.createTextNode(LS.get('proj', '') ? t('p_cur', { p: LS.get('proj', '') }) : t('p_none')), el('button', { type: 'button', text: t('p_change'), onclick: () => { tab = 'project'; render(); } })]));
     const dwg = el('input', { type: 'text', value: LS.get('dwg', 'dwg'), placeholder: 'dwg', 'aria-label': t('d_dwg') });
-    proj.onchange = () => LS.set('proj', proj.value.trim()); dwg.onchange = () => LS.set('dwg', dwg.value.trim() || 'dwg');
+    dwg.onchange = () => LS.set('dwg', dwg.value.trim() || 'dwg');
     const out = el('pre', { hidden: true });
     const say = s => { out.hidden = false; out.textContent += s + '\n'; out.scrollTop = out.scrollHeight; };
-    pane.append(el('label', { text: t('d_proj') }), proj, el('label', { text: t('d_dwg') }), dwg);
+    pane.append(el('label', { text: t('d_dwg') }), dwg);
     const row = el('div', { class: 'stack', style: 'margin-top:12px' });
-    row.append(el('button', { class: 'btn', type: 'button', text: t('d_model'), onclick: () => loadModel(proj.value.trim()).then(n => say(n ? t('modelOk', { n }) : t('noModel'))).catch(e => say(e.message)) }));
     row.append(el('button', { class: 'btn d', type: 'button', text: t('d_write'), onclick: () => writeSpec(proj.value.trim()).then(r => say(t('wrote', { n: r.n, d: r.dir }))).catch(e => say(e.message)) }));
     const fix = el('button', { class: 'btn', type: 'button', hidden: true, text: t('d_fixdwg') });
     fix.onclick = () => ask(t('d_fixq') + '\n\n' + out.textContent.slice(-6000));
@@ -510,6 +541,86 @@
   }
 
   const joinP = (a, b) => a.replace(/[\\/]+$/, '') + '/' + b;
+  const parentP = a => { const x = a.replace(/[\\/]+$/, ''); const i = Math.max(x.lastIndexOf('/'), x.lastIndexOf('\\')); return i > 0 ? x.slice(0, i) : (i === 0 ? '/' : x); };
+  const baseP = a => a.replace(/[\\/]+$/, '').split(/[\\/]/).pop();
+
+  // ---- Projekt
+  let browse = null;   // { path, entries }
+  function renderProject() {
+    const pane = el('div', { class: 'pane' }); panel.append(pane); logEl = null;
+    pane.append(el('h3', { text: t('p_h') }));
+    if (!desktop || !desktop.fs) { pane.append(el('p', { text: t('p_browser') })); const inst = el('div', { class: 'row' }); paintInstall(inst, 'btn d'); pane.append(inst); return; }
+    pane.append(el('p', { text: t('p_lead') }));
+    const proj = el('input', { type: 'text', value: LS.get('proj', ''), placeholder: '~/Projekte/Vertrieb', 'aria-label': t('d_proj') });
+    proj.onchange = () => LS.set('proj', proj.value.trim());
+    const out = el('p', { class: 'cur', role: 'status' });
+    const st = el('div', { class: 'stack', style: 'margin-top:12px' });
+    const busyDo = (b, fn) => async () => { b.disabled = true; out.textContent = ''; try { LS.set('proj', proj.value.trim()); out.textContent = await fn(proj.value.trim()); } catch (e) { out.textContent = t('err') + ': ' + (e.message || e); } finally { b.disabled = false; } };
+    const bo = el('button', { class: 'btn p', type: 'button', text: t('p_open') }); bo.onclick = busyDo(bo, openProject);
+    const bm = el('button', { class: 'btn', type: 'button', text: t('p_model') }); bm.onclick = busyDo(bm, async pth => { const n = await loadModel(pth); return n ? t('modelOk', { n }) : t('noModel'); });
+    const bb = el('button', { class: 'btn', type: 'button', text: t('p_browse') });
+    const box = el('div');
+    const showDir = async pth => {
+      box.textContent = '';
+      let ents; try { ents = await desktop.fs.readdir(pth || '~'); } catch (e) { box.append(el('p', { class: 'cur', text: t('err') + ': ' + (e.message || e) })); return; }
+      const dirs = ents.filter(e => e.isDirectory && !/^\./.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
+      const isPb = dirs.some(e => /\.(Report|SemanticModel)$/i.test(e.name));
+      const list = el('div', { class: 'dirs' }, [el('button', { type: 'button', text: '↑ ' + t('p_up'), onclick: () => showDir(parentP(pth || '~')) })].concat(dirs.filter(e => !/\.(Report|SemanticModel)$/i.test(e.name)).map(e => el('button', { type: 'button', text: '▸ ' + e.name, onclick: () => showDir(joinP(pth || '~', e.name)) }))));
+      box.append(el('p', { class: 'cur', text: pth || '~' }), list);
+      const pick = el('button', { class: 'btn ' + (isPb ? 'p' : ''), type: 'button', text: t('p_pick') + (isPb ? ' · PBIP' : ''), onclick: () => { proj.value = pth || '~'; LS.set('proj', proj.value); box.textContent = ''; } });
+      box.append(pick);
+    };
+    bb.onclick = () => showDir(proj.value.trim() || '~');
+    pane.append(el('label', { text: t('d_proj') }), proj, el('div', { class: 'row', style: 'margin-top:8px' }, [bb]), box);
+    st.append(bo, bm); pane.append(st, out);
+  }
+  // Ordner als FileSystemDirectoryHandle-Ersatz über desktop.fs, damit MK_PBIR.readDir ihn lesen kann
+  function fsDir(path, name) {
+    return {
+      kind: 'directory', name: name || baseP(path),
+      async getDirectoryHandle(n) { const p = joinP(path, n); const s = await desktop.fs.stat(p); if (!s.isDirectory) throw new Error('ENOTDIR: ' + n); return fsDir(p, n); },
+      async getFileHandle(n) { const p = joinP(path, n); const s = await desktop.fs.stat(p); if (!s.isFile) throw new Error('EISDIR: ' + n); return { kind: 'file', name: n, getFile: async () => new File([await desktop.fs.readFile(p, 'utf8')], n) }; },
+      async *entries() { for (const e of await desktop.fs.readdir(path)) yield [e.name, e.isDirectory ? fsDir(joinP(path, e.name), e.name) : { kind: 'file', name: e.name }]; },
+    };
+  }
+  async function openProject(pth) {
+    if (!pth) throw new Error(t('d_proj') + '?');
+    const ents = await desktop.fs.readdir(pth);
+    const hasRep = ents.some(e => e.isDirectory && /\.Report$/i.test(e.name)) || ents.some(e => e.isDirectory && e.name === 'definition');
+    const hasSm = ents.some(e => e.isDirectory && /\.SemanticModel$/i.test(e.name));
+    if (!hasRep && !hasSm) return t('p_nothing');
+    if (!hasRep) { const n = await loadModel(pth); return n ? t('p_noRep') : t('noModel'); }
+    const res = await window.MK_PBIR.readDir(fsDir(pth));
+    if (!res || !res.pages || !res.pages.length) throw new Error('0 Seiten');
+    MK.reset();
+    const mn = hasSm ? await loadModel(pth) : null;
+    window.MK_PBIR.applyTo(MK, res);
+    const S0 = MK.state; const nm = res.name || baseP(pth);
+    if (nm) { S0.name = nm; if (S0.dflt) delete S0.dflt.name; }
+    MK.commit(); if (MK.markClean) MK.markClean();
+    const pn = $('#projName'); if (pn) pn.value = S0.name;
+    const msg = t('p_done', { n: nm, p: res.pages.length, m: mn ? t('p_doneM', { t: (S0.model.tables || []).length }) : '' });
+    MK.toast(msg); return msg;
+  }
+
+  // ---- Startdialog: vierter Weg „Mit Claude bauen“
+  const START_ART = '<svg viewBox="0 0 220 120" width="220" height="120"><rect x="30" y="12" width="120" height="96" rx="6" fill="#fff" stroke="#8A8F98"/><g fill="#EEF4F2"><rect x="38" y="22" width="32" height="18" rx="2"/><rect x="74" y="22" width="32" height="18" rx="2"/><rect x="110" y="22" width="32" height="18" rx="2"/><rect x="38" y="46" width="104" height="54" rx="2"/></g><rect x="120" y="30" width="76" height="80" rx="6" fill="#0F1E2E"/><rect x="128" y="40" width="54" height="8" rx="4" fill="#C25A2D"/><rect x="134" y="54" width="54" height="8" rx="4" fill="#FAFAF7"/><rect x="128" y="68" width="44" height="8" rx="4" fill="#C25A2D"/><rect x="128" y="94" width="60" height="9" rx="4" fill="#FAFAF7" opacity=".6"/></svg>';
+  function addStartCard() {
+    const cards = document.querySelector('dialog .mks-cards');
+    if (!cards || !sample || cards.querySelector('.mkc-card')) return;
+    const c = el('button', { type: 'button', class: 'mkw-card mkc-card', 'data-mkc': '1' });
+    c.innerHTML = '<span class="tick">✓</span><span class="art">' + START_ART + '</span>';
+    c.append(el('b', { text: t('start_t') }), el('p', { text: t('start_s') }), el('span', { class: 'badge fit', text: t('start_b') }));
+    cards.classList.add('mkc4'); cards.append(c);
+    const lead = cards.parentNode && cards.parentNode.querySelector('.lead'); if (lead) lead.textContent = lead.textContent.replace(/^Drei Wege/, 'Vier Wege').replace(/^Three ways/, 'Four ways');
+  }
+  new MutationObserver(() => addStartCard()).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('click', e => {
+    const c = e.target && e.target.closest ? e.target.closest('[data-mkc]') : null; if (!c) return;
+    e.preventDefault(); e.stopPropagation();
+    const dlg = c.closest('dialog'); const x = dlg && dlg.querySelector('#mksClose'); if (x) x.click(); else if (dlg) dlg.close();
+    tab = 'chat'; toggle(true); setTimeout(() => { const ta = $('#mkc-in'); if (ta) ta.focus(); }, 60);
+  }, true);
   async function findModelDir(proj) {
     if (!proj) return null;
     const ents = await desktop.fs.readdir(proj);
@@ -556,12 +667,18 @@
     [desktop, sample, downloads] = await Promise.all([use('desktop'), use('sample'), use('downloads')]);
     if (desktop && desktop.fs && desktop.permissions) {
       const st = await desktop.permissions.state('full-access').catch(() => 'unavailable');
-      fsOk = st === 'granted';
+      fsOk = st === 'granted' || st === 'prompt';
       try { await desktop.window.setOptions({ width: 1440, height: 900, minWidth: 1024, minHeight: 640 }); } catch (e) { /* Fenster wie es ist */ }
       try { desktop.app.dock.setIcon(drawIcon()).catch(() => {}); } catch (e) { /* Standardsymbol */ }
     }
     if (sample && sample.limits) { const lim = await sample.limits().catch(() => null); if (lim && !lim.tools) sample = null; canImg = !!(lim && lim.images); }
-    if (panel.classList.contains('on')) render();
+    if (desktop && desktop.fs) {
+      const ob = el('button', { class: 'btn hide-present', type: 'button', id: 'btnOpenProject', text: '⇄ ' + t('tb_open'), onclick: () => { tab = 'project'; toggle(true); } });
+      const anchor = $('#btnOpen'); if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(ob, anchor);
+    }
+    addStartCard();
+    if (sample && LS.get('dock', '1') === '1') toggle(true, true);
+    else if (panel.classList.contains('on')) render();
   })();
 
   function drawIcon() {
