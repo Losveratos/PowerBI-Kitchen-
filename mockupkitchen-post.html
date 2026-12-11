@@ -173,12 +173,12 @@ a { color:inherit; }
     </div>
 
     <h2>Einstieg und <em>Start-Assistent</em></h2>
-    <p>Ein leeres Blatt ist im Workshop der schlechteste Anfang. Wer schon einen Stand hat, arbeitet weiter, öffnet eine Projektdatei oder liest einen vorhandenen Power-BI-Bericht (PBIP) ein, Seiten und Kacheln kommen dann aus dem Bericht. Wer neu anfängt, nimmt den Assistenten: <strong>sechs kurze Fragen</strong> zu Ziel, Auflösung, Daten, Use Case, Seiten und Filter. Danach steht das Grundgerüst, mit passenden Visuals und gebundenen Feldern aus einem der acht Demo-Modelle oder aus dem eigenen TMDL. Und wer lieber selbst baut, geht direkt ins ganze Kitchen.</p>
+    <p>Ein leeres Blatt ist im Workshop der schlechteste Anfang. Wer schon einen Stand hat, arbeitet weiter, öffnet eine Projektdatei oder liest einen vorhandenen Power-BI-Bericht (PBIP) ein, Seiten und Kacheln kommen dann aus dem Bericht. Wer neu anfängt, nimmt den Assistenten: <strong>sieben kurze Fragen</strong> zu Ziel, Auflösung, Daten, Use Case, Seiten, Filter und Aussehen. Danach steht das Grundgerüst, mit passenden Visuals und gebundenen Feldern aus einem der acht Demo-Modelle oder aus dem eigenen TMDL. Und wer lieber selbst baut, geht direkt ins ganze Kitchen.</p>
     <p>Der Assistent baut nur, was das Ziel auch kann. Kacheln, die eine Fabric App nicht darstellt, markiert die Vorschau, statt sie still anzulegen. Alles ist ein Rückgängig-Schritt, und ein geänderter Entwurf wird erst nach Rückfrage ersetzt.</p>
 
     <div class="gallery">
       <figure><a href="blog/assets/mockupkitchen/einstieg-de.webp"><img src="blog/assets/mockupkitchen/einstieg-de.webp" width="1600" height="1000" alt="Einstieg mit drei Wegen: Vorhandenes öffnen, Neu mit dem Assistenten, Direkt ins ganze Kitchen" loading="lazy"></a><figcaption><strong>Einstieg:</strong> drei Wege, alle führen in denselben Editor.</figcaption></figure>
-      <figure><a href="blog/assets/mockupkitchen/assistent-de.webp"><img src="blog/assets/mockupkitchen/assistent-de.webp" width="1600" height="1000" alt="Start-Assistent beim Schritt Use Case mit Vorschauen je Thema" loading="lazy"></a><figcaption><strong>Assistent:</strong> sechs Fragen, jede mit Vorgabe, jederzeit überspringbar.</figcaption></figure>
+      <figure><a href="blog/assets/mockupkitchen/assistent-de.webp"><img src="blog/assets/mockupkitchen/assistent-de.webp" width="1600" height="1000" alt="Start-Assistent beim Schritt Use Case mit Vorschauen je Thema" loading="lazy"></a><figcaption><strong>Assistent:</strong> sieben Fragen, jede mit Vorgabe, jederzeit überspringbar.</figcaption></figure>
     </div>
 
     <figure class="figure">
@@ -207,9 +207,16 @@ a { color:inherit; }
       <figcaption><strong>Templates:</strong> ChartKitchen · Zeitverlauf, jede Karte mit Skizze, Zielen, Pflichtrollen und Beispieldaten.</figcaption>
     </figure>
 
+    <h2>Eigenes Modell, <em>eigener Stil</em></h2>
+    <p>Das eigene Datenmodell kommt als TMDL-Ordner oder als <strong>einzelnes TMDL-Skript</strong>, so wie Power BI Desktop, SSMS oder Tabular Editor es erzeugen. Beides liefert dasselbe Modell mit Tabellen, Spalten und Kennzahlen.</p>
+    <p>Für das Aussehen gibt es <strong>sieben Oberflächen-Stile</strong>: sechs fertige von Kitchen über Hell und fein bis Dunkler Kopf und einen eigenen mit Farben je Zone. Ein Stil setzt Seite, Kacheln, Kopfband, Filterbereich, Navigation und Fußleiste in einem Schritt, und der Kontrast von Text auf Fläche wird je Zone nach WCAG AA geprüft. Neben Full HD bietet der Assistent auch Ultra HD (3840 × 2160) an. Die Schrift folgt auf Wunsch automatisch der Seiten- und Kachelgröße, mit festen Mindestgrößen.</p>
+
     <h2>Eine Datei, <em>alles lokal</em></h2>
     <p>MockupKitchen läuft komplett im Browser. Das Datenmodell wird lokal gelesen, die Skizze liegt im Speicher des Browsers, zum Austausch gibt es Speichern und Öffnen als Datei. Es gibt kein Backend, kein Konto und kein Tracking, und das Tool lädt nichts von fremden Servern, auch keine Schriften. Welche Speicherorte es nutzt, steht vollständig in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
     <p>Für Workshops beim Kunden, in denen keine fremde Website geöffnet werden darf, gibt es MockupKitchen als <strong>Standalone-Datei</strong>: eine einzige HTML-Datei mit eingebetteten Schriften, offline nutzbar, ohne eine einzige Anfrage nach außen.</p>
+
+    <h2>Rundlauf mit der <em>dwg cli</em></h2>
+    <p>Mensch und Agent können auch an derselben Seite arbeiten. <code>dwg mockup open</code> öffnet MockupKitchen mit dem Stand aus der dwg cli, nur auf dem eigenen Rechner (127.0.0.1) und mit Token. Jede Änderung im Browser geht als Entwurf an dwg, und was der Agent mit <code>dwg mockup push</code> schickt, erscheint in der offenen Seite, mit Rückgängig. Der Knopf „Zurück an dwg“ übergibt am Ende die fertige Spec.</p>
 
     <h2>Live-Modus <em>(Beta)</em></h2>
     <p>Wer mehr will, verbindet MockupKitchen mit einem Power-BI-Projekt auf dem eigenen Rechner. Ein kleiner Live-Helfer schreibt die Seite in den Bericht, Power BI Desktop lädt neu, und das Desktop-Bild liegt neben der Skizze. Im Workshop stehen so nach Sekunden echte Zahlen statt Skizzenwerten auf der Seite. Das ist ausdrücklich eine <strong>Beta</strong>: nur Windows, nur Chrome oder Edge, nur mit Testkopien, und die pbir-CLI darunter ist nur für nicht-kommerzielle Nutzung lizenziert.</p>

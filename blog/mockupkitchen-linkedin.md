@@ -26,11 +26,13 @@ Neu ist, was daraus wird. Aus derselben Spec entstehen zwei Dinge:
 ▪ eine Fabric App, gebaut von der dwg cli, auf Wunsch fürs Handy
 
 Was in 1.0 drin ist:
-▪ Einstieg mit drei Wegen und ein Start-Assistent mit sechs Fragen, danach steht das Grundgerüst
+▪ Einstieg mit drei Wegen und ein Start-Assistent mit sieben Fragen, danach steht das Grundgerüst
+▪ eigenes Modell als TMDL-Ordner oder einzelnes TMDL-Skript, sieben Oberflächen-Stile mit Kontrastprüfung, bis Ultra HD
 ▪ Pixelraster: Kacheln landen auf das Pixel dort, wo sie im Workshop standen
 ▪ 47 Templates aus unseren Visuals ChartKitchen und P&L Statement, mit einem Klick als Seite
 ▪ Handy-Format mit Tab-Leiste, Burger-Menü und gespeicherten Filtern
 ▪ eine Standalone-Datei für Workshops ohne Internet
+▪ Rundlauf mit der dwg cli: Mensch und Agent arbeiten an derselben Seite
 ▪ Live-Modus mit Power BI Desktop, ehrlich als Beta
 
 Und alles bleibt lokal. Kein Backend, kein Konto, keine Anfrage an fremde Server. Das Datenmodell wird im Browser gelesen und verlässt ihn nicht.
@@ -78,11 +80,13 @@ What is new is what comes out of it. The same spec becomes two things:
 ▪ a Fabric app, built by the dwg cli, for the phone if you like
 
 What is in 1.0:
-▪ a start page with three ways in and a setup wizard with six questions, then the frame is ready
+▪ a start page with three ways in and a setup wizard with seven questions, then the frame is ready
+▪ your own model as a TMDL folder or a single TMDL script, seven surface styles with a contrast check, up to Ultra HD
 ▪ pixel grid: tiles land exactly where they stood in the workshop
 ▪ 47 templates from our visuals ChartKitchen and P&L Statement, one click per page
 ▪ phone layout with tab bar, burger menu and saved filters
 ▪ a standalone file for workshops without internet
+▪ round trip with the dwg cli: people and agents work on the same page
 ▪ live mode with Power BI Desktop, honestly labelled beta
 
 And everything stays local. No backend, no account, no request to third-party servers. The semantic model is read in the browser and never leaves it.

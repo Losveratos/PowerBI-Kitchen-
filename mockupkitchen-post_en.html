@@ -173,12 +173,12 @@ a { color:inherit; }
     </div>
 
     <h2>Start page and <em>setup wizard</em></h2>
-    <p>A blank page is the worst way to start a workshop. If you already have a draft, you continue, open a project file or read an existing Power BI report (PBIP), and pages and tiles come from that report. If you start fresh, the wizard asks <strong>six short questions</strong>: target, resolution, data, use case, pages and filters. Then the frame is ready, with matching visuals and bound fields from one of eight demo models or from your own TMDL. And if you would rather build it yourself, you go straight into the full kitchen.</p>
+    <p>A blank page is the worst way to start a workshop. If you already have a draft, you continue, open a project file or read an existing Power BI report (PBIP), and pages and tiles come from that report. If you start fresh, the wizard asks <strong>seven short questions</strong>: target, resolution, data, use case, pages, filters and look. Then the frame is ready, with matching visuals and bound fields from one of eight demo models or from your own TMDL. And if you would rather build it yourself, you go straight into the full kitchen.</p>
     <p>The wizard only builds what the target can do. Tiles a Fabric app cannot show are marked in the preview instead of being added silently. Everything is one undo step, and a changed draft is only replaced after you confirm.</p>
 
     <div class="gallery">
       <figure><a href="blog/assets/mockupkitchen/einstieg-en.webp"><img src="blog/assets/mockupkitchen/einstieg-en.webp" width="1600" height="1000" alt="Start page with three ways: open existing, new with the wizard, straight into the full kitchen" loading="lazy"></a><figcaption><strong>Start page:</strong> three ways, all lead to the same editor.</figcaption></figure>
-      <figure><a href="blog/assets/mockupkitchen/assistent-en.webp"><img src="blog/assets/mockupkitchen/assistent-en.webp" width="1600" height="1000" alt="Setup wizard at the use case step with a preview per topic" loading="lazy"></a><figcaption><strong>Wizard:</strong> six questions, each with a default, skip at any time.</figcaption></figure>
+      <figure><a href="blog/assets/mockupkitchen/assistent-en.webp"><img src="blog/assets/mockupkitchen/assistent-en.webp" width="1600" height="1000" alt="Setup wizard at the use case step with a preview per topic" loading="lazy"></a><figcaption><strong>Wizard:</strong> seven questions, each with a default, skip at any time.</figcaption></figure>
     </div>
 
     <figure class="figure">
@@ -207,9 +207,16 @@ a { color:inherit; }
       <figcaption><strong>Templates:</strong> ChartKitchen · time series, every card with sketch, targets, required roles and sample data.</figcaption>
     </figure>
 
+    <h2>Your own model, <em>your own style</em></h2>
+    <p>Your own data model comes in as a TMDL folder or as a <strong>single TMDL script</strong>, the way Power BI Desktop, SSMS or Tabular Editor write it. Both give you the same model with tables, columns and measures.</p>
+    <p>For the look there are <strong>seven surface styles</strong>: six ready-made ones from Kitchen and Light and fine to Dark header, and a custom one with colours for each zone. A style sets page, tiles, header band, filter area, navigation and footer in one step, and the contrast of text on each zone is checked against WCAG AA. Besides Full HD, the wizard also offers Ultra HD (3840 × 2160). If you like, the font follows page and tile size automatically, with fixed minimum sizes.</p>
+
     <h2>One file, <em>all local</em></h2>
     <p>MockupKitchen runs entirely in the browser. The semantic model is read locally, the sketch lives in the browser’s storage, and you exchange work by saving and opening a file. There is no backend, no account and no tracking, and the tool loads nothing from third-party servers, not even fonts. Every storage location it uses is listed in the <a href="datenschutz.html">privacy notice</a> (German).</p>
     <p>For workshops at a customer site where no outside website may be opened, MockupKitchen also comes as a <strong>standalone file</strong>: one single HTML file with embedded fonts, usable offline, without a single request to the outside.</p>
+
+    <h2>Round trip with the <em>dwg cli</em></h2>
+    <p>People and agents can also work on the same page. <code>dwg mockup open</code> opens MockupKitchen with the state from the dwg cli, only on your own machine (127.0.0.1) and with a token. Every change in the browser goes to dwg as a draft, and whatever the agent sends with <code>dwg mockup push</code> shows up in the open page, with undo. At the end, the “Back to dwg” button hands over the finished spec.</p>
 
     <h2>Live mode <em>(beta)</em></h2>
     <p>If you want more, connect MockupKitchen to a Power BI project on your own machine. A small live helper writes the page into the report, Power BI Desktop reloads, and the Desktop image sits next to the sketch. In the workshop you see real numbers instead of sketch values within seconds. This is explicitly a <strong>beta</strong>: Windows only, Chrome or Edge only, test copies only, and the pbir CLI underneath is licensed for non-commercial use only.</p>
