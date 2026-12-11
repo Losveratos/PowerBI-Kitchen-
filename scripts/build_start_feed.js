@@ -41,8 +41,11 @@ const hasYt = id => fs.existsSync(path.join(ytDir, id + '.webp'));
 const SHOT_FOR = {
   'zwei-heimaten.html': 'story-zwei-heimaten', 'koelner-raser-story.html': 'story-koeln-blitzt',
   'koelner-raser-post.html': 'story-koeln-blitzt', 'rhein-story.html': 'story-rhein',
+  'zweite-erde-story.html': 'story-zweite-erde', 'zweite-erde-analyse.html': 'story-zweite-erde',
   'waermestreifen-3d.html': 'story-waermestreifen', 'strommix-story.html': 'story-strommix',
-  'whitepaper-strommix.html': 'story-strommix', 'talks/budapest-bi26/': 'talk-budapest', 'talks/databash-2026/': 'talk-databash',
+  'whitepaper-strommix.html': 'story-strommix', 'talks/budapest-bi26/': 'talk-budapest', 'talks/databash-2026/': 'talk-databash', 'talks/databash-2026/?lang=de': 'talk-databash',
+  'talks/crm-fabric-apps/': 'talk-crm', 'talks/crm-fabric-apps/?lang=de': 'talk-crm',
+  'talks/dwg-cli/': 'talk-dwg-cli', 'talks/dwg-cli/?lang=de': 'talk-dwg-cli', 'dwg-cli-einstieg.html': 'talk-dwg-cli',
   'finance-reporting-budapest-post.html': 'talk-budapest', 'morally_aligned_ai.html': 'talk-morally-aligned',
   'power-bi-on-claude.html': 'talk-pbi-on-claude', 'sessions/how-i-started-to-build-custom-visuals.html': 'talk-custom-visuals',
   'wohlstandsatlas.html': 'tool-wohlstandsatlas', 'laender-indikatoren-explorer.html': 'tool-laender',
@@ -127,6 +130,7 @@ posts.forEach(p => {
     tags: (p.eyebrow || '').split(/\s*·\s*/).filter(t => t && t.length < 28),
     url: url.replace(/^\.\//, ''),
     img: shot && hasShot(shot) ? `${OUT}/shots/${shot}.webp` : null,
+    boost: +p.boost || 0, // optional in beitraege.html: Aufmacher-Bonus fuer den Score (neue Hauptthemen)
   });
 });
 
@@ -149,7 +153,7 @@ const WEIGHT = { Story: 34, Talk: 30, Visual: 24, Werkzeug: 22, Post: 20, Folge:
 const newest = items.reduce((m, i) => (i.date > m ? i.date : m), '0');
 const days = d => (Date.parse(newest) - Date.parse(d)) / 864e5;
 for (const i of items) {
-  i.score = Math.round(100 - days(i.date) * 0.9 + (WEIGHT[i.kind] || 0) + (i.img ? 18 : 0) + (i.guest ? 10 : 0));
+  i.score = Math.round(100 - days(i.date) * 0.9 + (WEIGHT[i.kind] || 0) + (i.img ? 18 : 0) + (i.guest ? 10 : 0) + (i.boost || 0));
 }
 
 fs.writeFileSync(path.join(OUT, 'feed-data.js'),

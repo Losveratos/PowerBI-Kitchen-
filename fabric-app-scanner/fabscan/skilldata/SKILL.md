@@ -31,6 +31,10 @@ python3 <SKILL_DIR>/run.py <repo-ordner> -o fabscan-bericht
 - `fabscan.json` im Scan-Ordner und je App im App-Ordner (Pfade relativ zur Datei, App-Werte gehen vor): `models`,
   `connectors`, `visibleFilters` (feste Filter, die die App den Nutzern sichtbar anzeigt; sie werden zu ℹ) und
   `severity` (Schwere je Regel ändern, z. B. `{"LIN-SRC-PERSONAL": "warn"}`; der Bericht nennt das im Kopf).
+- Hinweise auf stderr lesen und dem Nutzer weitergeben: unbekannte Schlüssel in `fabscan.json` (etwa `modells`),
+  unbekannte Regel-IDs unter `severity` und Pfade unter `models`, die es nicht gibt, kommen mit Vorschlag („gemeint
+  ist wohl …“) und wirken nicht. Fehlt eine ausdrücklich angegebene Datei oder ein Ordner (`--config`, `--models`),
+  endet der Lauf mit Exit-Code 2 und einer Zeile auf stderr: Pfad mit dem Nutzer klären, nicht einfach weglassen.
 - Herkunft: fabscan liest die Partitionen der Modelle und verfolgt jede Tabelle bis zur Lakehouse-Tabelle oder zur
   Quelle (Regeln `LIN-SRC-*` im Thema Datenweg). Pfade mit Nutzernamen erscheinen als Pseudonym. Mit `--herkunft`
   (Anmeldung wie bei `fetch`) lädt fabscan dahinter Dataflows und Shortcuts nach, nur lesend.
@@ -39,12 +43,16 @@ python3 <SKILL_DIR>/run.py <repo-ordner> -o fabscan-bericht
 - Gibt es einen Ordner für Ausgabedateien (z. B. `/mnt/user-data/outputs` in claude.ai), dorthin schreiben, damit der
   Nutzer den Bericht öffnen kann.
 
-**Danach antworten:** `zusammenfassung.md` lesen (Abschnitt „Auf einen Blick“ zuerst) und dem Nutzer in Klartext sagen:
+**Danach antworten:** `zusammenfassung.md` lesen (der Zählsatz ganz oben, dann der Abschnitt „Auf einen Blick“) und dem
+Nutzer in Klartext sagen:
 1. die Ampel je Thema (Eine Zahl, Zeilensicherheit, Datenweg, Abfluss, Zuordnung) in zwei, drei Sätzen; „nicht
    prüfbar“ (?) ausdrücklich nennen, es ist nicht dasselbe wie unauffällig,
 2. die drei wichtigsten Maßnahmen mit App-Namen, wer handelt und grobem Aufwand,
 3. falls vorhanden die Veränderung seit dem letzten Lauf (neu, behoben, neue oder verschwundene Apps),
-4. wo der Bericht liegt.
+4. falls vorhanden abgelaufene Ausnahmen und Ausnahmen ohne Treffer (Abschnitt „Ausnahmen“, auch auf stderr),
+5. wo der Bericht liegt.
+
+Der Zählsatz zählt je App die schlechteste Themenfarbe. Keine Gesamtnote und kein Freigabe-Urteil daraus machen.
 
 Für den Trend denselben Ausgabeordner wiederverwenden (fabscan vergleicht mit der `befunde.json` darin und führt
 `verlauf.json` fort) oder `--vorlauf <alte befunde.json>`. Nutzerkennungen bleiben Pseudonyme; `--klarnamen` nur,
@@ -117,7 +125,9 @@ Ist ein Befund geprüft und gewollt, nicht den Code ändern, sondern mit dem Nut
 `fabscan-ausnahmen.json` im Repo (bzw. `--ausnahmen DATEI`) mit `id` (aus dem Bericht oder `befunde.csv`) oder
 `regel` plus `client`/`modell`, immer mit `begruendung`, möglichst mit `verantwortlich` und `bis`. Die Begründung
 kommt vom Nutzer, nie selbst ausdenken. Akzeptierte Befunde stehen im Bericht unter „Bewusst akzeptiert“ und zählen
-nicht für `--fail-on`.
+nicht für `--fail-on`. Der Schlüssel heißt `ausnahmen`, nicht `exceptions`; unbekannte Schlüssel meldet fabscan als
+Hinweis. Abgelaufene Ausnahmen und solche ohne Treffer stehen nach dem Lauf in einer Zeile auf stderr und in
+`zusammenfassung.md`: dem Nutzer vorschlagen, sie zu verlängern (mit neuer Begründung) oder zu löschen.
 
 ## 4 · Ausgaben für später
 

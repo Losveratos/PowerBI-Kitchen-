@@ -1,0 +1,730 @@
+[
+  {
+    "id": "hz_kopparapu2014",
+    "thema": "Habitable Zone",
+    "beschreibung": "Polynom für den effektiven Strahlungsfluss S_eff an den Grenzen der habitablen Zone in Abhängigkeit von der Sterntemperatur; Version mit Planetenmasse-Abhängigkeit der inneren Grenze (Runaway Greenhouse für 0,1, 1 und 5 Erdmassen).",
+    "werte": {
+      "formel": "S_eff = S_eff_sonne + a*T + b*T^2 + c*T^3 + d*T^4, mit T = T_eff - 5780 K",
+      "abstand_au": "d = sqrt((L/L_sonne) / S_eff)",
+      "gueltig_teff_k": [
+        2600,
+        7200
+      ],
+      "recent_venus": {
+        "S_eff_sonne": 1.776,
+        "a": 0.0002136,
+        "b": 2.533e-08,
+        "c": -1.332e-11,
+        "d": -3.097e-15
+      },
+      "runaway_greenhouse_1_me": {
+        "S_eff_sonne": 1.107,
+        "a": 0.0001332,
+        "b": 1.58e-08,
+        "c": -8.308e-12,
+        "d": -1.931e-15
+      },
+      "runaway_greenhouse_5_me": {
+        "S_eff_sonne": 1.188,
+        "a": 0.0001433,
+        "b": 1.707e-08,
+        "c": -8.968e-12,
+        "d": -2.084e-15
+      },
+      "runaway_greenhouse_0_1_me": {
+        "S_eff_sonne": 0.99,
+        "a": 0.0001209,
+        "b": 1.404e-08,
+        "c": -7.418e-12,
+        "d": -1.713e-15
+      },
+      "maximum_greenhouse": {
+        "S_eff_sonne": 0.356,
+        "a": 6.171e-05,
+        "b": 1.698e-09,
+        "c": -3.198e-12,
+        "d": -5.575e-16
+      },
+      "early_mars": {
+        "S_eff_sonne": 0.32,
+        "a": 5.547e-05,
+        "b": 1.526e-09,
+        "c": -2.874e-12,
+        "d": -5.011e-16
+      }
+    },
+    "einheit": "S_eff in Einheiten der heutigen Sonneneinstrahlung auf der Erde (Erde = 1); T in K; d in AU",
+    "quelle": "Kopparapu, R. K., Ramirez, R. M., SchottelKotte, J., Kasting, J. F., Domagal-Goldman, S., Eymet, V. (2014): Habitable Zones around Main-sequence Stars: Dependence on Planetary Mass. ApJL 787, L29. DOI 10.1088/2041-8205/787/2/L29; arXiv:1404.5292",
+    "url": "https://arxiv.org/abs/1404.5292",
+    "geprueft": true,
+    "anmerkung": "Alle Koeffizienten aus Table 1 (arXiv v2) gelesen; sie stimmen exakt mit deiner Erinnerung überein (b für Runaway 1 M⊕ steht dort als 1.58e-8 statt 1.580e-8). Recent Venus, Maximum Greenhouse und Early Mars sind laut Tabelle für alle Planetenmassen gleich. Die Autoren nennen die Formel für 2600 K ≤ T_eff ≤ 7200 K; zur Anwendung außerhalb dieses Bereichs sagen sie nichts. Die Polynome sind nur Fits über diesen Bereich, man sollte nicht extrapolieren. Die Autoren schreiben selbst, dass die Erde mit den korrigierten Wasser-Koeffizienten genau auf der Runaway-Grenze liegt; ihr 1D-Modell kann Wolken und Luftfeuchte nicht abbilden. Als konservative Innengrenze schlagen sie deshalb die mit Leconte et al. (2013) skalierte Grenze vor. Für T_eff ≤ 4500 K hängt die innere Grenze außerdem vom Gezeitenbindungsradius ab.",
+    "empfehlung": "hart: Die konservative HZ (Runaway Greenhouse bis Maximum Greenhouse) eignet sich als Kern, die optimistische HZ (Recent Venus bis Early Mars) als äußerste harte Grenze; außerhalb der optimistischen HZ ist kein flüssiges Oberflächenwasser zu erwarten.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "hz_kopparapu2013_erratum",
+    "thema": "Habitable Zone",
+    "beschreibung": "Ältere Fassung derselben Polynome (nur 1 Erdmasse, zusätzlich Moist Greenhouse) aus Kopparapu et al. 2013 in der per Erratum korrigierten Form.",
+    "werte": {
+      "formel": "wie hz_kopparapu2014",
+      "gueltig_teff_k": [
+        2600,
+        7200
+      ],
+      "recent_venus": {
+        "S_eff_sonne": 1.7763,
+        "a": 0.00014335,
+        "b": 3.3954e-09,
+        "c": -7.6364e-12,
+        "d": -1.195e-15
+      },
+      "runaway_greenhouse": {
+        "S_eff_sonne": 1.0385,
+        "a": 0.00012456,
+        "b": 1.4612e-08,
+        "c": -7.6345e-12,
+        "d": -1.7511e-15
+      },
+      "moist_greenhouse": {
+        "S_eff_sonne": 1.0146,
+        "a": 8.1884e-05,
+        "b": 1.9394e-09,
+        "c": -4.3618e-12,
+        "d": -6.826e-16
+      },
+      "maximum_greenhouse": {
+        "S_eff_sonne": 0.3507,
+        "a": 5.9578e-05,
+        "b": 1.6707e-09,
+        "c": -3.0058e-12,
+        "d": -5.1925e-16
+      },
+      "early_mars": {
+        "S_eff_sonne": 0.3207,
+        "a": 5.4471e-05,
+        "b": 1.5275e-09,
+        "c": -2.1709e-12,
+        "d": -3.8282e-16
+      },
+      "sonne_abstaende_au": {
+        "moist_greenhouse": 0.99,
+        "runaway_greenhouse": 0.97,
+        "recent_venus": 0.75,
+        "maximum_greenhouse": 1.67,
+        "early_mars": 1.77
+      }
+    },
+    "einheit": "S_eff relativ zur Erde; Abstände in AU",
+    "quelle": "Kopparapu, R. K. et al. (2013): Habitable Zones around Main-sequence Stars: New Estimates. ApJ 765, 131, DOI 10.1088/0004-637X/765/2/131, arXiv:1301.6674; Erratum: ApJ 770, 82 (2013), DOI 10.1088/0004-637X/770/1/82",
+    "url": "https://iopscience.iop.org/article/10.1088/0004-637X/770/1/82",
+    "geprueft": true,
+    "anmerkung": "Die Werte stammen aus Table 3 der Erratum-Seite bei IOP. arXiv:1301.6674v2 enthält noch die unkorrigierten Werte, z. B. Recent Venus 1.7753 / 1.4316e-4 / 2.9875e-9 / -7.5702e-12 / -1.1635e-15 und Runaway 1.0512 / 1.3242e-4 / 1.5418e-8 / -7.9895e-12 / -1.8328e-15. Diese nicht verwenden. Laut Erratum ändern sich die Grenzen gegenüber der Erstfassung um etwa 0,5 % innen und 3 % außen. Die Version von 2014 löst diese Fassung ab, weil dort ein Fehler in den H2O-Koeffizienten korrigiert ist.",
+    "empfehlung": "weich: Nur zum Vergleich oder wenn ausdrücklich die Moist-Greenhouse-Grenze gebraucht wird; für die Story Kopparapu 2014 verwenden.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "hz_gueltigkeit_teff",
+    "thema": "Habitable Zone / Wirtsstern",
+    "beschreibung": "Die HZ-Formeln gelten nur für Sterne zwischen 2600 K und 7200 K; das entspricht ungefähr den Spektraltypen F0 bis spätes M.",
+    "werte": {
+      "teff_min_k": 2600,
+      "teff_max_k": 7200,
+      "kasting1993_bereich_k": [
+        3700,
+        7200
+      ],
+      "kasting1993_spektral": "F0 bis M0"
+    },
+    "einheit": "K",
+    "quelle": "Kopparapu et al. 2013 (ApJ 765, 131), Abschnitte 1 und 4.1; Kopparapu et al. 2014 (ApJL 787, L29), Abschnitt 3.1",
+    "url": "https://arxiv.org/abs/1301.6674",
+    "geprueft": true,
+    "anmerkung": "Kopparapu 2013 nennt den Bereich ausdrücklich und ordnet die Obergrenze 7200 K dem Typ F0 zu (Bereich von Kasting et al. 1993: 7200 bis 3700 K, also F0 bis M0). Was außerhalb gelten soll, sagen die Autoren nicht.",
+    "empfehlung": "hart: Einen Planeten bei einem Stern außerhalb von 2600 bis 7200 K kann die Methode nicht bewerten. Das ist ein methodischer Ausschluss, kein physikalischer Beweis, und sollte im Text auch so heißen.",
+    "belegstufe": "M"
+  },
+  {
+    "id": "gestein_rogers2015",
+    "thema": "Gestein oder Gas",
+    "beschreibung": "Statistische Auswertung von Kepler-Planeten mit Massenmessung: Ab etwa 1,5 bis 1,6 Erdradien sind die meisten Planeten zu leicht, um nur aus Gestein und Eisen zu bestehen.",
+    "werte": {
+      "r_schwelle_median_re": 1.48,
+      "r_schwelle_95proz_obergrenze_re": 1.59,
+      "masse_bei_schwelle_silikat_me": {
+        "median": 3.5,
+        "95proz": 5.0
+      },
+      "masse_bei_schwelle_erdaehnlich_me": {
+        "median": 4.5,
+        "95proz": 6.0
+      }
+    },
+    "einheit": "Erdradien bzw. Erdmassen",
+    "quelle": "Rogers, L. A. (2015): Most 1.6 Earth-radius Planets Are Not Rocky. ApJ 801, 41. DOI 10.1088/0004-637X/801/1/41; arXiv:1407.4457",
+    "url": "https://arxiv.org/abs/1407.4457",
+    "geprueft": true,
+    "anmerkung": "Deine Erinnerung (~1,6 R⊕) stimmt. Genau: Stufenmodell, Median 1,48 R⊕, 95-%-Obergrenze 1,59 R⊕. Die Stichprobe umfasst nur nahe Planeten mit Umlaufzeiten unter etwa 50 Tagen; für Planeten in der HZ ist das eine Übertragung.",
+    "empfehlung": "weich: Eignet sich als Grenze für 'wahrscheinlich Gestein' (≤ 1,6 R⊕), nicht als harter Ausschluss, weil es eine Populationsaussage ist.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "gestein_fulton2017",
+    "thema": "Gestein oder Gas",
+    "beschreibung": "In der Größenverteilung kleiner Planeten gibt es eine Lücke zwischen 1,5 und 2,0 Erdradien (Radius Valley). Sie trennt Gesteinskerne bis etwa 1,5 R⊕ von Planeten mit Gashülle (2,0 bis 3,0 R⊕).",
+    "werte": {
+      "luecke_re": [
+        1.5,
+        2.0
+      ],
+      "gesteinsregime_re": "< 1.5",
+      "subneptun_regime_re": [
+        2.0,
+        3.0
+      ],
+      "defizit_faktor": ">= 2",
+      "stichprobe": "2025 Kepler-Planeten, P < 100 d"
+    },
+    "einheit": "Erdradien",
+    "quelle": "Fulton, B. J. et al. (2017): The California-Kepler Survey. III. A Gap in the Radius Distribution of Small Planets. AJ 154, 109. DOI 10.3847/1538-3881/aa80eb; arXiv:1703.10375",
+    "url": "https://arxiv.org/abs/1703.10375",
+    "geprueft": true,
+    "anmerkung": "Aus dem Abstract gelesen. Gilt für nahe Planeten (P < 100 d). Spätere Arbeiten (CKS VII/X) zeigen, dass die Lücke von Sternmasse und Alter abhängt; diese habe ich nicht im Detail gelesen.",
+    "empfehlung": "weich: Bestätigt die Grenze bei 1,5 bis 1,6 R⊕ für 'wahrscheinlich Gestein'; eignet sich nicht als harte Grenze.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "gestein_chen_kipping2017",
+    "thema": "Gestein oder Gas / Masse-Radius-Beziehung",
+    "beschreibung": "Probabilistische, stückweise Potenzgesetz-Beziehung zwischen Masse und Radius (Forecaster) mit vier Klassen: Terran, Neptunian, Jovian, Stellar. Damit lässt sich ein fehlender Radius aus der Masse ziehen und umgekehrt.",
+    "werte": {
+      "modell": "log10(R/R_erde) ~ Normal(mu = C_j + S_j * log10(M/M_erde), sigma = sigma_j); Segment j nach Masse",
+      "C1_log10": 0.00346,
+      "C1_linear_re": 1.008,
+      "S": {
+        "terran": 0.279,
+        "neptunian": 0.589,
+        "jovian": -0.044,
+        "stellar": 0.881
+      },
+      "sigma_R": {
+        "terran": 0.0403,
+        "neptunian": 0.146,
+        "jovian": 0.0737,
+        "stellar": 0.0443
+      },
+      "uebergaenge": {
+        "terran_neptunian_me": 2.04,
+        "neptunian_jovian_mj": 0.414,
+        "neptunian_jovian_me": 131.6,
+        "jovian_stellar_msonne": 0.08,
+        "jovian_stellar_me": 26636
+      },
+      "uebergaenge_log10_me": [
+        0.3096,
+        2.1192,
+        4.4255
+      ],
+      "abgeleitete_offsets_log10": {
+        "C1": 0.00346,
+        "C2": -0.09252,
+        "C3": 1.24892,
+        "C4": -2.84463
+      },
+      "radius_an_uebergaengen_re": {
+        "terran_neptunian": 1.23,
+        "neptunian_jovian": 14.3
+      },
+      "stetigkeit": "C_(j+1) = C_j + (S_j - S_(j+1)) * T_j"
+    },
+    "einheit": "log10 von Erdmassen und Erdradien; sigma als Standardabweichung in log10(R)",
+    "quelle": "Chen, J., Kipping, D. (2017): Probabilistic Forecasting of the Masses and Radii of Other Worlds. ApJ 834, 17. DOI 10.3847/1538-4357/834/1/17; arXiv:1603.08614",
+    "url": "https://arxiv.org/abs/1603.08614",
+    "geprueft": true,
+    "anmerkung": "S, sigma, C und die Übergänge stammen aus Table 1; Modellgleichung (3) und die Stetigkeitsbedingung (5)/(6) habe ich ebenfalls gelesen. Die Offsets C2 bis C4, die Übergänge in Erdmassen (mit 1 MJ = 317,83 M⊕ und 1 M☉ = 332946 M⊕) und die Radien an den Übergängen habe ich selbst daraus berechnet. Wichtiger Vorbehalt: Table 1 nennt sigma als 'fractional dispersion' in Prozent (4,03 %, 14,6 %, 7,37 %, 4,43 %). Laut Gleichung (3) ist sigma die Standardabweichung von log10(R), und laut Text entspricht eine fraktionale Streuung im Linearen einer absoluten in log. Deshalb steht oben sigma = 0,0403 usw. als log10-Streuung. So setzt es nach meinem Verständnis auch der Forecaster-Code um; den Code selbst habe ich nicht geöffnet. Unsicherheiten: S1 0,2790 +0,0092/-0,0094; T1 2,04 +0,66/-0,59 M⊕; T2 0,414 +0,057/-0,065 MJ; T3 0,0800 +0,0081/-0,0072 M☉. Für eine Monte-Carlo-Ziehung kann man vereinfachend die Medianwerte nehmen oder zusätzlich die Hyperparameter innerhalb dieser Intervalle variieren. Der Übergang Terran/Neptunian liegt bei 2,0 M⊕ bzw. etwa 1,23 R⊕, also deutlich unter Rogers' 1,6 R⊕. Die Autoren schreiben: 'the Earth is the Super-Earth we have been looking for'.",
+    "empfehlung": "weich: Als Werkzeug zum Ergänzen fehlender Masse oder Radien (mit Streuung); die Terran-Grenze von 2 M⊕ ist zu streng für einen harten Ausschluss.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "gestein_otegi2020",
+    "thema": "Gestein oder Gas / Masse-Radius-Beziehung",
+    "beschreibung": "Neu ausgewertete Masse-Radius-Daten (bis 120 Erdmassen) zeigen zwei Populationen, felsig und volatilreich. Getrennt werden sie über die Zusammensetzungslinie von reinem Wasser bzw. eine Dichtegrenze von etwa 3,3 g/cm³.",
+    "werte": {
+      "felsig_R_von_M": "R = 1.03 * M^0.29 (±0.02, ±0.01), wenn rho > 3.3 g/cm3",
+      "volatil_R_von_M": "R = 0.70 * M^0.63 (±0.11, ±0.04), wenn rho < 3.3 g/cm3",
+      "felsig_M_von_R": "M = 0.90 * R^3.45 (±0.06, ±0.12)",
+      "volatil_M_von_R": "M = 1.74 * R^1.58 (±0.38, ±0.10)",
+      "dichte_grenze_g_cm3": [
+        2.8,
+        3.3
+      ],
+      "felsige_population_endet_bei_me": 25,
+      "ueberlapp_masse_me": [
+        5,
+        25
+      ],
+      "ueberlapp_radius_re": [
+        2,
+        3
+      ],
+      "klar_felsig_unter_re": 1.8
+    },
+    "einheit": "Erdmassen, Erdradien, g/cm³",
+    "quelle": "Otegi, J. F., Bouchy, F., Helled, R. (2020): Revisited mass-radius relations for exoplanets below 120 M⊕. A&A 634, A43. DOI 10.1051/0004-6361/201936482; arXiv:1911.04745",
+    "url": "https://arxiv.org/abs/1911.04745",
+    "geprueft": true,
+    "anmerkung": "Relationen und Grenzen aus Abstract, Gl. 1/2 und Abschnitt 3 gelesen. Die Dichtegrenze ist in der Arbeit ein Band: 3,3 g/cm³ (TRAPPIST-Planeten als dünnste felsige) und 2,8 g/cm³ (K2-55b als dichtester volatilreicher). Primär trennen die Autoren über die Linie für reines Wasser (300 K, 1 bar) und schreiben, beide Verfahren lieferten fast dieselben Ergebnisse. Die Grenze von ~25 M⊕ ist das beobachtete Ende der felsigen Population ('possibly indicating the maximum core mass'). Planeten unter 1,8 R⊕ sind klar felsig; darüber lassen sich die Populationen nicht allein über Masse oder Radius trennen.",
+    "empfehlung": "hart (mit Vorbehalt): R > 3 R⊕ oder M > 25 M⊕ liegt außerhalb der beobachteten felsigen Population und eignet sich für 'sicher nicht felsig'. Ist die Dichte bekannt, ist rho < 2,8 g/cm³ ein zusätzliches starkes Indiz.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "gestein_empfehlung",
+    "thema": "Gestein oder Gas",
+    "beschreibung": "Unsere Grenzwerte für 'sicher nicht felsig' (harter Ausschluss) und 'wahrscheinlich felsig' (keine Abwertung), dazwischen eine Grauzone mit gestufter Abwertung.",
+    "werte": {
+      "sicher_nicht_felsig": "R > 3.0 R_erde ODER M > 25 M_erde ODER (M und R bekannt UND rho < 2.8 g/cm3 UND R > 1.8 R_erde)",
+      "wahrscheinlich_felsig": "R <= 1.6 R_erde ODER (nur Masse bekannt) M <= 3 M_erde",
+      "grauzone": "1.6 < R <= 3.0 R_erde bzw. 3 < M <= 25 M_erde: gestufte Abwertung, z. B. Wahrscheinlichkeit 'felsig' aus Chen & Kipping bzw. Otegi",
+      "phl_vergleich": "PHL konservativ R <= 1.6 / M <= 3; optimistisch R <= 2.5 / M <= 10"
+    },
+    "einheit": "Erdradien, Erdmassen, g/cm³",
+    "quelle": "Eigene Synthese aus Rogers 2015, Fulton et al. 2017, Otegi et al. 2020, Chen & Kipping 2017 und PHL HWC",
+    "url": null,
+    "geprueft": false,
+    "anmerkung": "Modellentscheidung, nicht aus einer einzelnen Quelle. Begründung: Rogers (95 % ≤ 1,59 R⊕) und die PHL-Kategorie 'konservativ' stützen 1,6 R⊕ als 'wahrscheinlich felsig'. Otegi findet oberhalb von 3 R⊕ und 25 M⊕ keine felsigen Planeten mehr, deshalb liegt die harte Grenze dort und nicht bei 1,6. Ein Planet mit 2 bis 3 R⊕ kann felsig sein, ist es aber meist nicht. In der Praxis greift ohnehin die Schwerkraftgrenze: Ein felsiger Planet mit 2,5 R⊕ hätte nach Otegi M ≈ 21,6 M⊕ und damit g ≈ 3,5 g. Achtung: Bei Radialgeschwindigkeits-Planeten ist nur M·sin i bekannt, also eine Untergrenze der Masse.",
+    "empfehlung": "hart: R > 3 R⊕ bzw. M > 25 M⊕ (Otegi); weich: Abwertung zwischen 1,6 und 3 R⊕.",
+    "belegstufe": "M"
+  },
+  {
+    "id": "schwerkraft_poljak2019",
+    "thema": "Schwerkraft / Mensch",
+    "beschreibung": "Abschätzung, bis zu welcher Oberflächenschwerkraft Menschen noch gehen und aufstehen können. Knochen würden statisch erst bei über 90 g brechen; die Muskelkraft begrenzt schon bei etwa 4 bis 5 g.",
+    "werte": {
+      "knochen_statisch_g": "≈ 94 (918 m/s²)",
+      "knochen_dynamisch_laufen_g": "≈ 10",
+      "aufstehen_trainiert_elite_g": "≈ 5",
+      "gehen_pendelmodell_g": "≈ 4.6 (Weltrekord-Strongman 179 kg)",
+      "kreislauf_langfristig_g": 4,
+      "durchschnittsmensch_g": "> 3.5 'reasonable'",
+      "fazit_abstract": "with rigorous training, humans could perform normal locomotion at gravity no higher than 4 g"
+    },
+    "einheit": "Vielfache der Erdschwerebeschleunigung (g)",
+    "quelle": "Poljak, N., Klindzic, D., Kruljac, M. (2019): Effects of Exoplanetary Gravity on Human Locomotion Ability. The Physics Teacher 57(6), 378–381. DOI 10.1119/1.5124276; arXiv:1808.07417",
+    "url": "https://arxiv.org/abs/1808.07417",
+    "geprueft": true,
+    "anmerkung": "Das Abstract nennt 4 g für normale Fortbewegung nach hartem Training. Die Diskussion nennt rund 5 g als Obergrenze über alle Systeme, erreichbar nur für 'a handful of astronauts', und 4 g als langfristig vom Kreislauf tragbares Maximum. Für einen Durchschnittsmenschen sei 'a number above 3.5 g' vernünftig; die Formulierung ist unscharf. Nicht 'kann nicht über 3,5 g', sondern: die Grenze für Durchschnittsmenschen liegt vermutlich irgendwo über 3,5 g. Die Annahmen sind sehr grob: 50-kg-Mensch als ein einzelner Knochen, Kniebeugen-Standards, Inverses-Pendel-Modell, kein Langzeit-Gesundheitsmodell. Das Journal-Heft ist von 2019; im Titel steht 'Locomotion', auf arXiv 'Locomotor'.",
+    "empfehlung": "hart: g > 4 g als Ausschluss (langfristige Kreislaufgrenze laut Poljak); die Zahl ist eine Abschätzung, keine Messung.",
+    "belegstufe": "C"
+  },
+  {
+    "id": "schwerkraft_hypergravitation_ames",
+    "thema": "Schwerkraft / Mensch",
+    "beschreibung": "Machbarkeitsstudie in der NASA-Ames-Humanzentrifuge: Probanden lebten 22 Stunden lang bei 1,25 g bzw. 1,5 g. Ihre Toleranz gegen Beschleunigung blieb gleich oder stieg sogar, solange der Flüssigkeitshaushalt stimmte.",
+    "werte": {
+      "stufen_g": [
+        1.0,
+        1.25,
+        1.5
+      ],
+      "dauer_h": 22,
+      "probanden": "3 (1,25 g) bzw. 2 (1,5 g)",
+      "aenderung_g_toleranz_gz": {
+        "1.00": -0.33,
+        "1.25": -0.02,
+        "1.50": 0.41
+      }
+    },
+    "einheit": "g bzw. Gz",
+    "quelle": "Cohen, M. M., Hargens, A. R., Yates, B. J., Bowley, S. M. (2000): Effects of Prolonged Centrifugation on Orthostasis. NASA Technical Reports Server, Dokument 20010106394",
+    "url": "https://ntrs.nasa.gov/citations/20010106394",
+    "geprueft": true,
+    "anmerkung": "Abstract über die NTRS-API gelesen. Nur 22 Stunden und 2 bis 3 Probanden; Reisekrankheit und Flüssigkeitsverlust senkten die Toleranz. Wie Menschen dauerhaft (Monate, Jahre, Schwangerschaft, Kindheit) bei mehr als 1 g leben, ist nicht untersucht. Eine NASA-Quelle mit einer festen langfristigen Obergrenze habe ich nicht gefunden.",
+    "empfehlung": "weich: Belegt nur, dass 1,25 bis 1,5 g kurzfristig gut toleriert werden; über das Leben auf einem Planeten sagt es nichts.",
+    "belegstufe": "C"
+  },
+  {
+    "id": "schwerkraft_untergrenze_richter2017",
+    "thema": "Schwerkraft / Mensch",
+    "beschreibung": "Systematische Übersicht über menschliche Reaktionen auf Teilschwerkraft: Unter etwa 0,4 g scheint die Belastung nicht auszureichen, um Muskeln, Knochen und Herz-Kreislauf langfristig zu erhalten. Langzeitstudien gibt es aber keine.",
+    "werte": {
+      "schwelle_g": 0.4,
+      "anzahl_studien": 43,
+      "langzeitstudien": 0,
+      "zitat": "Partial gravity exposure below 0.4 g seems to be insufficient"
+    },
+    "einheit": "g",
+    "quelle": "Richter, C., Braunstein, B., Winnard, A., Nasser, M., Weber, T. (2017): Human Biomechanical and Cardiopulmonary Responses to Partial Gravity – A Systematic Review. Frontiers in Physiology 8, 583. DOI 10.3389/fphys.2017.00583",
+    "url": "https://www.frontiersin.org/articles/10.3389/fphys.2017.00583/full",
+    "geprueft": true,
+    "anmerkung": "Abstract gelesen. Eine etablierte Untergrenze für dauerhaftes Leben gibt es nicht: Keine der 43 Studien hat Langzeiteffekte untersucht, die 0,4 g sind eine indirekte Schätzung. Ergänzend sagt Diaz-Artiles et al. 2018 (Frontiers in Physiology 9:1492, ebenfalls gelesen), die Dosis-Wirkungs-Beziehung zwischen Schwerkraft und Körperreaktion sei 'unknown'. Ob Mond- (0,17 g) oder Marsschwerkraft (0,38 g) gesund hält, ist offen.",
+    "empfehlung": "weich: Unter 0,4 g abwerten, aber nicht ausschließen; ein harter Ausschluss nach unten ist nicht belegt. Kleine Körper fallen ohnehin über das Atmosphärenkriterium heraus.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "schwerkraft_empfehlung",
+    "thema": "Schwerkraft / Mensch",
+    "beschreibung": "Unsere Schwerkraftbänder: komfortabel, tolerierbar und harter Ausschluss.",
+    "werte": {
+      "komfortabel_g": [
+        0.8,
+        1.2
+      ],
+      "tolerierbar_g": [
+        0.4,
+        2.0
+      ],
+      "abwertung_stark_g": [
+        2.0,
+        4.0
+      ],
+      "harter_ausschluss_ueber_g": 4.0,
+      "harter_ausschluss_unter_g": null,
+      "formel_g": "g/g_erde = (M/M_erde) / (R/R_erde)^2"
+    },
+    "einheit": "g",
+    "quelle": "Eigene Synthese aus Poljak et al. 2019, Cohen et al. 2000 (NASA Ames), Richter et al. 2017",
+    "url": null,
+    "geprueft": false,
+    "anmerkung": "Modellentscheidung. 0,4 g als untere Grenze von 'tolerierbar' nach Richter 2017; 4 g als harte Obergrenze nach Poljak. Die Grenzen 0,8–1,2 g und 2,0 g hat keine Quelle so festgelegt, sie sind gesetzt. Kurzzeitdaten reichen bis 1,5 g über 22 h. Achtung: Ohne Radius- oder Massenmessung ist g aus einer M-R-Relation geschätzt und hat eine große Streuung.",
+    "empfehlung": "hart: g > 4; weich: alles andere als gestufte Abwertung außerhalb von 0,8–1,2 g.",
+    "belegstufe": "M"
+  },
+  {
+    "id": "atmosphaere_shoreline_zc17",
+    "thema": "Atmosphäre halten (Cosmic Shoreline)",
+    "beschreibung": "Empirische Trennlinie zwischen Körpern mit und ohne Atmosphäre: Die kritische Einstrahlung wächst mit der vierten Potenz der Fluchtgeschwindigkeit. Wer links bzw. oberhalb der Linie liegt (wenig Schwerkraft, viel Licht), hat vermutlich keine Atmosphäre.",
+    "werte": {
+      "relation": "I_grenz ∝ v_esc^4",
+      "normierung_mars": "I_grenz(v) = I_Mars * (v / v_Mars)^4, mit I_Mars = 1/1.5237^2 = 0.4307 und v_Mars = 5.03 km/s",
+      "formel_km_s": "I_grenz = (v_esc / 6.21 km/s)^4",
+      "formel_erdeinheiten": "I_grenz = 10.5 * (v_esc/v_erde)^4",
+      "test": "luftlos wahrscheinlich, wenn I_planet > I_grenz",
+      "energielimitiert_theorie": "I_xuv ∝ v_esc^3 * sqrt(rho)",
+      "impakt_erosion": "v_imp ≈ 4–5 v_esc"
+    },
+    "einheit": "I relativ zur Erde (Erde = 1); v_esc in km/s (Erde = 11,19 km/s)",
+    "quelle": "Zahnle, K. J., Catling, D. C. (2017): The Cosmic Shoreline: The Evidence that Escape Determines which Planets Have Atmospheres, and what this May Mean for Proxima Centauri b. ApJ 843, 122. DOI 10.3847/1538-4357/aa7846; arXiv:1702.03386",
+    "url": "https://arxiv.org/abs/1702.03386",
+    "geprueft": true,
+    "anmerkung": "Gelesen: I ∝ v_esc^4 (Abstract, Abschnitt 2) sowie I = (L*/L☉)(a⊕/a)^2 als Einstrahlung relativ zur Erde. Wichtig: ZC17 geben keine Zahl für die Normierung an, die Linie ist 'drawn by eye' (Bildunterschrift Fig. 1 und 2). Die Normierung an Mars übernehme ich aus Meni-Gallardo & Pallé (2026): ZC17 'used Mars to set the zero point', Mars liegt also gerade noch auf der Atmosphärenseite. Mars-Werte aus dem NASA-Faktenblatt; die Formel ist daher unsere Ableitung. Gegenprobe mit NASA-Werten: Merkur (v 4,3, I 6,7 > 0,23), Mond (2,38; 1 > 0,02), Kallisto, Io und Ceres liegen auf der luftlosen Seite; Erde (Grenze 10,5 > 1), Venus (Grenze 7,7 > 1,9), Titan (Grenze 0,033 > 0,011) und Pluto auf der Atmosphärenseite; Ganymed liegt fast auf der Linie. Die Erde hat also gut eine Größenordnung Abstand.",
+    "empfehlung": "hart (nur mit Sicherheitsabstand): Ausschluss erst, wenn I_planet > 10 × I_grenz, also mehr als eine Dekade auf der luftlosen Seite; näher an der Linie nur abwerten. Die Linie ist von Hand gezogen und hat eine endliche Breite.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "atmosphaere_shoreline_zc17_xuv",
+    "thema": "Atmosphäre halten (Cosmic Shoreline)",
+    "beschreibung": "Variante mit der über die Lebenszeit aufsummierten Röntgen- und UV-Strahlung (XUV). Lichtschwache Sterne sind früh im Leben relativ aktiver, das berücksichtigt die Variante näherungsweise über die Sternleuchtkraft.",
+    "werte": {
+      "relation": "I_xuv ∝ v_esc^4",
+      "xuv_skalierung": "L_xuv ∝ L*^0.4",
+      "formel": "I_xuv = I * (L*/L_sonne)^(-0.6)",
+      "test": "luftlos wahrscheinlich, wenn I_xuv > 10.5 * (v_esc/v_erde)^4 (gleiche Mars-Normierung)"
+    },
+    "einheit": "relativ zur Erde",
+    "quelle": "Zahnle & Catling 2017 (ApJ 843, 122), Gl. (26) und (27)",
+    "url": "https://arxiv.org/abs/1702.03386",
+    "geprueft": true,
+    "anmerkung": "Gl. 26/27 gelesen. Die Skalierung beruht auf Lammer et al. 2009 und gilt nach Aussage der Autoren mit großen Unsicherheiten ('Uncertainties are much larger here'). Für Sonnensystemkörper sind die XUV-Variante und die bolometrische Variante identisch.",
+    "empfehlung": "weich: Als Hauptkriterium für M-Zwerg-Planeten geeigneter als die bolometrische Linie, aber nur zum Abwerten.",
+    "belegstufe": "C"
+  },
+  {
+    "id": "atmosphaere_shoreline_berta_thompson2026",
+    "thema": "Atmosphäre halten (Cosmic Shoreline)",
+    "beschreibung": "Statistisch angepasste 3D-Shoreline aus Fluchtgeschwindigkeit, Einstrahlung und Sternleuchtkraft. Sie liefert für jeden Planeten eine Wahrscheinlichkeit, eine Atmosphäre zu haben.",
+    "werte": {
+      "formel": "log10(f_grenz/f_erde) = 2.62 + 5.9*log10(v_esc/v_erde) + 1.17*log10(L*/L_sonne)",
+      "abstand": "Delta = log10(f/f_erde) - log10(f_grenz/f_erde)",
+      "wahrscheinlichkeit_atmosphaere": "p = 1 / (1 + exp(Delta / w)), w = exp(-1.40) = 0.247 dex",
+      "parameter": {
+        "log10_f0": "2.62 +0.45/-0.31",
+        "p": "5.9 +0.61/-0.43",
+        "q": "1.17 +0.28/-0.20",
+        "ln_w": "-1.40 +0.32/-0.30"
+      },
+      "v_erde_km_s": 11.18,
+      "f_erde_w_m2": 1361,
+      "aussage": "Erdgroßer Planet in der HZ (f = 1) behält im Mittel nur Atmosphäre, wenn log10(L*/L_sonne) > -2.23 (≈ M4V, 0.25 M_sonne)"
+    },
+    "einheit": "Flüsse relativ zur Erde, v_esc relativ zur Erde, Leuchtkraft relativ zur Sonne",
+    "quelle": "Berta-Thompson, Z. K., Wachiraphan, P., Murray, C. (2026, Preprint): The 3D Cosmic Shoreline for Nurturing Planetary Atmospheres. arXiv:2507.02136v2 (eingereicht bei AAS Journals)",
+    "url": "https://arxiv.org/abs/2507.02136",
+    "geprueft": true,
+    "anmerkung": "Gl. 1–4 und die Parameter (Abschnitt 3 und Zusammenfassung) gelesen; nicht von mir: Kalibrierung mit Sonnensystem und JWST-Exoplaneten. Noch nicht begutachtet (Stand arXiv v2, März 2026). Die Steigung p = 5,9 ist steiler als bei ZC17 (4). Meni-Gallardo & Pallé (MNRAS 2026, arXiv:2508.12865, begutachtet) finden unabhängig 5,77 für die XUV-Variante: log10 I_xuv ≈ 5,77·log10 v_esc − 4,35. Die Einheiten dieser Gleichung habe ich nicht vollständig nachvollzogen, sie ist deshalb hier nicht als Formel übernommen.",
+    "empfehlung": "weich: Empfohlen als gestufte Abwertung (Wahrscheinlichkeit p); als harte Grenze nicht, weil es ein Preprint ist und die Linie eine Breite hat.",
+    "belegstufe": "C"
+  },
+  {
+    "id": "esi_schulze_makuch2011",
+    "thema": "Erdähnlichkeit (ESI)",
+    "beschreibung": "Der Earth Similarity Index vergleicht vier Eigenschaften eines Körpers mit der Erde und gewichtet sie; 1 heißt identisch mit der Erde, 0 heißt keine Ähnlichkeit. Er misst Ähnlichkeit, nicht Bewohnbarkeit.",
+    "werte": {
+      "formel": "ESI = Produkt_i (1 - |(x_i - x_i0)/(x_i + x_i0)|)^(w_i/n)",
+      "gewichte": {
+        "radius": 0.57,
+        "dichte": 1.07,
+        "fluchtgeschwindigkeit": 0.7,
+        "oberflaechentemperatur": 5.58
+      },
+      "referenz": {
+        "radius": "1 Erdeinheit",
+        "dichte": "1 Erdeinheit (5.51 g/cm3)",
+        "fluchtgeschwindigkeit": "1 Erdeinheit (11.19 km/s)",
+        "oberflaechentemperatur_k": 288
+      },
+      "innen_esi": "geometrisches Mittel aus Radius- und Dichte-Term",
+      "oberflaechen_esi": "geometrisches Mittel aus Fluchtgeschwindigkeits- und Temperatur-Term",
+      "erdaehnlich_ab": 0.8
+    },
+    "einheit": "dimensionslos 0–1",
+    "quelle": "Schulze-Makuch, D., Méndez, A., Fairén, A. G., von Paris, P., Turse, C., Boyer, G., Davila, A. F., Resendes de Sousa António, M., Irwin, L. N., Catling, D. (2011): A Two-Tiered Approach to Assessing the Habitability of Exoplanets. Astrobiology 11(10), 1041–1052. DOI 10.1089/ast.2010.0592",
+    "url": "https://phl.upr.edu/projects/earth-similarity-index-esi",
+    "geprueft": true,
+    "anmerkung": "Die Formel habe ich auf der PHL-Seite gelesen (Formelbild). Die Gewichte stehen dort als Tabellenbild, das ich nicht auslesen konnte. Bestätigt habe ich sie in einer Sekundärquelle (Dissertation, arXiv:1801.07101, Tabelle mit Verweis auf Schulze-Makuch et al. 2011): Radius 0,57, Dichte 1,07, Fluchtgeschwindigkeit 0,70, Temperatur 5,58, Referenz 1 EU bzw. 288 K. Deine Erinnerung stimmt also. Den Originalartikel (Liebert, Bezahlschranke) habe ich nicht geöffnet. PHL: Werte über 0,8 gelten als 'Earth-like', heißt aber nur 'likely rocky and supports a temperate atmosphere, not necessarily habitable'.",
+    "empfehlung": "weich: Als Vergleichs- und Erzählgröße geeignet, nicht als Ausschlusskriterium. Für Exoplaneten fehlt die Oberflächentemperatur, die den Index dominiert.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "esi_phl_zwei_parameter",
+    "thema": "Erdähnlichkeit (ESI)",
+    "beschreibung": "Vereinfachter ESI des Habitable Worlds Catalog aus nur zwei Größen, Einstrahlung und Radius; ist nur die Masse bekannt, wird der Radius als R = M^(1/3) geschätzt.",
+    "werte": {
+      "formel": "ESI(S,R) = 1 - sqrt( 0.5 * [ ((S - S_erde)/(S + S_erde))^2 + ((R - R_erde)/(R + R_erde))^2 ] )",
+      "radius_aus_masse": "R = M^(1/3) (Erdeinheiten), alternativ M-R-Relation"
+    },
+    "einheit": "dimensionslos 0–1; S und R in Erdeinheiten",
+    "quelle": "Planetary Habitability Laboratory, UPR Arecibo: Earth Similarity Index (ESI), Webseite (abgerufen 01.12.2026)",
+    "url": "https://phl.upr.edu/projects/earth-similarity-index-esi",
+    "geprueft": true,
+    "anmerkung": "Formel als Bild auf der PHL-Seite gelesen. Anders als die Version von 2011 nutzt sie das quadratische Mittel und keine Gewichte. Zum Vergleich der Größenordnung: Die Grafik der HWC (Jan 2024) zeigt Mars mit 0,64 und Teegarden's Star b mit 0,95.",
+    "empfehlung": "weich: Gut als bekannter Vergleichswert in der Story; nicht als Kriterium.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "phl_hwc_stichproben",
+    "thema": "Gestein oder Gas / Referenzkatalog",
+    "beschreibung": "Der Habitable Worlds Catalog des PHL nimmt Planeten bis 2,5 Erdradien bzw. 10 Erdmassen in der optimistischen HZ auf und teilt sie in eine konservative und eine optimistische Stichprobe.",
+    "werte": {
+      "konservativ": "0.5 < R <= 1.6 R_erde oder 0.1 < M sin i <= 3 M_erde",
+      "optimistisch": "1.6 < R <= 2.5 R_erde oder 3 < M sin i <= 10 M_erde",
+      "hz": "optimistische HZ nach Kopparapu et al. 2014",
+      "anzahl_stand_2024": {
+        "gesamt": 70,
+        "konservativ": 29,
+        "optimistisch": 41
+      },
+      "fehlende_groessen": "Masse bzw. Radius per Chen & Kipping geschätzt; Oberflächentemperatur nach Méndez & Rivera-Valentín 2017 mit Erd-Albedo und -Treibhaus"
+    },
+    "einheit": "Erdradien, Erdmassen",
+    "quelle": "Planetary Habitability Laboratory, UPR Arecibo: Habitable Worlds Catalog, Webseite, letzte Aktualisierung 21.03.2024 (abgerufen 01.12.2026)",
+    "url": "https://phl.upr.edu/hwc",
+    "geprueft": true,
+    "anmerkung": "Gelesen auf phl.upr.edu/hwc (Abschnitte 'Conservative Sample', 'Optimistic Sample', 'Methods'). Datenbasis: NASA Exoplanet Archive, Planetary Systems Composite Parameters. Der Katalog ist seit März 2024 nicht aktualisiert.",
+    "empfehlung": "weich: Bekannter Vergleichsrahmen; unsere 'wahrscheinlich felsig'-Grenze entspricht der konservativen Stichprobe.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "exzentrizitaet_mittlerer_fluss",
+    "thema": "Bahnexzentrizität",
+    "beschreibung": "Auf einer elliptischen Bahn erhält ein Planet im Jahresmittel mehr Licht als auf einer Kreisbahn mit gleicher großer Halbachse. Für die HZ-Prüfung zählt dieser Mittelwert.",
+    "werte": {
+      "formel": "<S> = S(a) / sqrt(1 - e^2) = L* / (4*pi*a^2*sqrt(1 - e^2))",
+      "aequivalenter_kreisradius": "r = a * (1 - e^2)^(1/4)",
+      "periastron_fluss": "S_max = S(a) / (1 - e)^2",
+      "apoastron_fluss": "S_min = S(a) / (1 + e)^2"
+    },
+    "einheit": "relativ zur Erde",
+    "quelle": "Bolmont, E., Libert, A.-S., Leconte, J., Selsis, F. (2016): Habitability of planets on eccentric orbits: the limits of the mean flux approximation. A&A 591, A106, DOI 10.1051/0004-6361/201628073, arXiv:1604.06091 (Gl. 1); ursprünglich Williams, D. M., Pollard, D. (2002): Earth-like worlds on eccentric orbits: excursions beyond the habitable zone. Int. J. Astrobiology 1(1), 61–69, DOI 10.1017/S1473550402001064",
+    "url": "https://arxiv.org/abs/1604.06091",
+    "geprueft": true,
+    "anmerkung": "Die Mittelwertformel habe ich bei Bolmont et al. 2016 gelesen (Gl. 1 und Abschnitt 1, 'r = a(1 − e²)^1/4', dort Williams & Pollard 2002 zugeschrieben). Von Williams & Pollard habe ich nur die Zusammenfassung auf pure.psu.edu gelesen: Die Klimastabilität hängt vor allem vom über die Bahn gemittelten Fluss ab, nicht von der Zeit innerhalb der HZ. Die Formeln für Periastron- und Apoastronfluss sind Standardgeometrie (S ∝ 1/r²); dafür habe ich keine Quelle geöffnet.",
+    "empfehlung": "hart: Für die HZ-Prüfung immer <S> verwenden statt S(a); das ist eine Rechenregel, kein eigenes Kriterium.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "exzentrizitaet_bolmont2016",
+    "thema": "Bahnexzentrizität",
+    "beschreibung": "Klimamodelle zeigen: Je größer die Exzentrizität und je heller der Stern (also je länger das Jahr), desto unzuverlässiger ist die Mittelwert-Näherung. Solche Planeten frieren im Apoastron zu und tauen im Periastron auf.",
+    "werte": {
+      "untersuchte_e": [
+        0,
+        0.9
+      ],
+      "sternleuchtkraft_lsonne": [
+        1,
+        0.01,
+        0.0001
+      ],
+      "linsenmeier2015_e_grenze": 0.2
+    },
+    "einheit": "dimensionslos",
+    "quelle": "Bolmont et al. 2016, A&A 591, A106 (Abstract, Einleitung, Schlussfolgerung)",
+    "url": "https://arxiv.org/abs/1604.06091",
+    "geprueft": true,
+    "anmerkung": "Gelesen: 'the higher the eccentricity and the higher the luminosity of the star, the less reliable the mean flux approximation'; das widerspricht Williams & Pollard 2002, die die Näherung für alle Exzentrizitäten für gültig hielten. Linsenmeier et al. 2015 (bei Bolmont zitiert, nicht selbst gelesen): Ab e > 0,2 gibt es bei einem sonnenähnlichen Stern nur einen Teil des Jahres flüssiges Wasser. Die Modelle beschreiben gezeitengebundene Ozeanplaneten ohne Achsneigung. Eine feste e-Grenze für 'unbewohnbar' gibt die Literatur nicht her.",
+    "empfehlung": "weich: Abwertung, die mit e steigt (z. B. ab e > 0,2 deutlich); kein harter Ausschluss.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "gezeitenbindung_kasting_barnes",
+    "thema": "Gezeitenbindung",
+    "beschreibung": "Planeten in der HZ kleiner Sterne werden durch Gezeitenkräfte gebremst, bis sie dem Stern immer dieselbe Seite zuwenden. Nach Kasting et al. 1993 gilt das für Sterne unter etwa 0,42 Sonnenmassen innerhalb von 4,5 Mrd. Jahren; neuere Rechnungen halten es für noch viel mehr Sterne für möglich.",
+    "werte": {
+      "kasting1993_sternmasse_msonne": "< 0.42 (Bindung in der HZ innerhalb 4.5 Gyr)",
+      "kasting1993_annahmen": "1 M_erde, 1 R_erde, e = 0, Startrotation 13.5 h, Q = 100",
+      "kopparapu2014_teff_k": "<= 4500 K: innere HZ-Grenze hängt vom Gezeitenbindungsradius ab",
+      "barnes2017_spaete_m_zwerge_msonne": "< ~0.1: Bahn innerhalb 1 Gyr zirkularisiert, synchron",
+      "barnes2017_kepler": "etwa die Hälfte der isolierten potenziell habitablen Kepler-Kandidaten gebunden",
+      "barnes2017_tess": "überwiegende Mehrheit innerhalb 1 Gyr gebunden"
+    },
+    "einheit": "Sonnenmassen, K, Gyr",
+    "quelle": "Barnes, R. (2017): Tidal locking of habitable exoplanets. Celestial Mechanics and Dynamical Astronomy 129, 509–536, DOI 10.1007/s10569-017-9783-7, arXiv:1708.02981; darin referiert: Kasting, J. F., Whitmire, D. P., Reynolds, R. T. (1993): Habitable Zones around Main Sequence Stars. Icarus 101, 108–128",
+    "url": "https://arxiv.org/abs/1708.02981",
+    "geprueft": true,
+    "anmerkung": "Kasting 1993 selbst habe ich nicht geöffnet; die Grenze von 0,42 M☉ und die Annahmen stammen aus der Darstellung bei Barnes 2017 (Abschnitt 1). Eine Formel für den Gezeitenbindungsradius (Peale 1977) habe ich nicht gelesen und deshalb nicht übernommen. Barnes betont, eine scharfe Grenze sei 'misleading': Anfangsrotation und Dissipation sind um Größenordnungen unsicher. Mit dem heutigen Q der Erde (~12) statt 100 wird Bindung wahrscheinlicher. Bei e > ~0,1 sind statt synchroner auch superschnelle Rotationszustände möglich.",
+    "empfehlung": "weich: Als Kennzeichen 'wahrscheinlich gebunden' für M* < 0,42 M☉ bzw. T_eff ≤ 4500 K; nur Abwertung, siehe gezeitenbindung_bewohnbarkeit.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "gezeitenbindung_bewohnbarkeit",
+    "thema": "Gezeitenbindung",
+    "beschreibung": "Nach heutigem Stand schließt Gezeitenbindung Bewohnbarkeit nicht aus: Eine Atmosphäre mit mindestens 0,1 bar CO2 verteilt genug Wärme auf die Nachtseite. Wolken über dem Punkt unter dem Stern können die innere HZ-Grenze sogar nach innen verschieben.",
+    "werte": {
+      "yang2013": "gebundene Planeten können bei bis zu doppeltem Sternfluss habitabel bleiben (stabilisierende Wolkenrückkopplung)",
+      "mindestdruck_treibhausgas_bar": 0.1
+    },
+    "einheit": "relativ / bar",
+    "quelle": "Yang, J., Cowan, N. B., Abbot, D. S. (2013): Stabilizing Cloud Feedback Dramatically Expands the Habitable Zone of Tidally Locked Planets. ApJL 771, L45, DOI 10.1088/2041-8205/771/2/L45, arXiv:1307.0515; Shields, A. L., Ballard, S., Johnson, J. A. (2016): The habitability of planets orbiting M-dwarf stars. Physics Reports 663, 1–38, DOI 10.1016/j.physrep.2016.10.003, arXiv:1610.05765",
+    "url": "https://arxiv.org/abs/1307.0515",
+    "geprueft": true,
+    "anmerkung": "Gelesen: Abstract von Yang 2013 ('tidally locked planets can be habitable at twice the stellar flux'). Bei Shields 2016 (Abschnitt 4.2) heißt es, die Bedenken wegen Ausfrierens 'have been largely ameliorated'; mindestens 0,1 bar CO2 reiche für die Wärmeverteilung (Haberle 1996, Joshi 1997, Wordsworth 2015, dort zitiert). Thermische Atmosphärengezeiten können die Synchronisierung sogar verhindern (Leconte 2015). Die Literatur stützt deine Absicht, Gezeitenbindung nur abzuwerten. Für Menschen bleiben echte Nachteile: ewiger Tag bzw. ewige Nacht, nur ein schmaler Streifen am Terminator ist angenehm, starke Winde.",
+    "empfehlung": "weich: Abwerten, nicht ausschließen; Begründung: menschliche Lebensqualität, nicht Bewohnbarkeit an sich.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "stern_lebensdauer",
+    "thema": "Wirtsstern",
+    "beschreibung": "Wie lange ein Stern ruhig Wasserstoff brennt, hängt stark von seiner Masse ab. Massereiche Sterne leben nur kurz, kleine Sterne sehr lange.",
+    "werte": {
+      "formel_0_75_bis_3_msonne": "t = 1.0e10 yr * (M/M_sonne)^-2.5",
+      "formel_0_25_bis_0_75_msonne": "t = 7.6e9 yr * (M/M_sonne)^-3.5",
+      "formel_0_08_bis_0_25_msonne": "t = 5.3e10 yr * (M/M_sonne)^-2.1",
+      "beispiele_gyr": {
+        "1.0": 10.0,
+        "1.3": 5.2,
+        "1.5": 3.6,
+        "2.0": 1.8,
+        "3.0": 0.64
+      },
+      "m_zwerg_0_1_msonne": "≈ 12 Billionen Jahre (Shields 2016 nach Laughlin et al. 1997)"
+    },
+    "einheit": "Jahre; Sternmasse in Sonnenmassen",
+    "quelle": "Loeb, A., Batista, R. A., Sloan, D. (2016): Relative likelihood for life as a function of cosmic time. JCAP 08, 040, DOI 10.1088/1475-7516/2016/08/040, arXiv:1606.08448, Gl. (2.3) (stützt sich für -2.5 auf Salaris & Cassisi 2006, Evolution of Stars and Stellar Populations); Shields et al. 2016, Physics Reports 663, Abschnitt 2.2",
+    "url": "https://arxiv.org/abs/1606.08448",
+    "geprueft": true,
+    "anmerkung": "Die Exponent-Form -2,5 mit 10 Gyr Normierung gilt laut Loeb et al. für 0,75 bis 3 M☉, darunter nutzen sie andere Stücke; gelesen in Gl. 2.3. Das Lehrbuch Salaris & Cassisi habe ich nicht geöffnet. Die Beispielwerte habe ich selbst gerechnet. Die Näherung überschätzt die Lebensdauer heißer A-Sterne eher, die tatsächlichen Werte für ~2 M☉ liegen eher bei ~1 Gyr; das habe ich nicht an einer Quelle geprüft.",
+    "empfehlung": "weich: Lebensdauer allein ist für menschliche Besiedlung kein harter Ausschluss. Wir bringen das Leben mit, brauchen aber eine sauerstoffhaltige Atmosphäre, und die braucht Zeit. Abwertung, wenn t_MS < ~2 Gyr.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "stern_heiss",
+    "thema": "Wirtsstern",
+    "beschreibung": "Sterne heißer als etwa 7200 K (früher als F0, also A-, B- und O-Sterne) leben kurz, strahlen viel UV ab, und für sie gibt es keine geprüfte HZ-Formel.",
+    "werte": {
+      "teff_grenze_k": 7200,
+      "spektraltyp": "≈ F0",
+      "lebensdauer_bei_1_5_msonne_gyr": 3.6
+    },
+    "einheit": "K",
+    "quelle": "Kopparapu et al. 2013/2014 (Gültigkeitsbereich); Loeb et al. 2016 (Lebensdauer)",
+    "url": "https://arxiv.org/abs/1301.6674",
+    "geprueft": true,
+    "anmerkung": "Belegt sind nur der Gültigkeitsbereich der HZ-Formel und die Lebensdauer-Skalierung. Eine eigene Studie zur UV-Belastung bei A-Sternen habe ich nicht gelesen; die UV-Aussage ist hier ungeprüft.",
+    "empfehlung": "hart: T_eff > 7200 K ausschließen. Hauptgrund ist methodisch (keine HZ-Formel), dazu die kurze Lebensdauer; im Text so benennen.",
+    "belegstufe": "M"
+  },
+  {
+    "id": "stern_entwickelt_kompakt",
+    "thema": "Wirtsstern",
+    "beschreibung": "Riesen, Weiße Zwerge und Pulsare sind keine Hauptreihensterne. Ihre Leuchtkraft ändert sich stark oder ihre Strahlung ist extrem; die Planeten haben die Spätphase des Sterns oder eine Supernova miterlebt.",
+    "werte": {
+      "ausschluss": "Wirtsstern ist Riese/Unterriese (log g deutlich < 4), Weißer Zwerg, Neutronenstern/Pulsar oder Brauner Zwerg"
+    },
+    "einheit": null,
+    "quelle": "Modellentscheidung; Kopparapu et al. 2013/2014 gelten nur für Hauptreihensterne ('Main-Sequence Stars' im Titel)",
+    "url": "https://arxiv.org/abs/1404.5292",
+    "geprueft": false,
+    "anmerkung": "Dazu habe ich keine Primärstudie gelesen. In der Literatur werden Habitabilitätsszenarien für Weiße Zwerge und sogar Pulsarplaneten diskutiert; 'sicher unbewohnbar' wäre deshalb zu stark. Belegbar ist nur, dass die HZ-Methode hier nicht gilt. Die Grenze log g < 4 ist eine übliche Faustregel, nicht geprüft.",
+    "empfehlung": "hart (methodisch): Ausschließen, weil keine unserer Formeln anwendbar ist; im Text als 'außerhalb unseres Modells' formulieren, nicht als 'physikalisch unmöglich'.",
+    "belegstufe": "M"
+  },
+  {
+    "id": "stern_m_zwerg_vorhauptreihe",
+    "thema": "Wirtsstern / M-Zwerge",
+    "beschreibung": "M-Zwerge sind nach ihrer Entstehung lange sehr hell. Planeten in der heutigen HZ können deshalb Hunderte Millionen Jahre im Runaway-Treibhaus gesteckt und mehrere Ozeane Wasser verloren haben.",
+    "werte": {
+      "runaway_dauer": "mehrere hundert Myr bei Sternen > ~1 Gyr",
+      "wasserverlust": "bis zu mehreren bzw. ~10 Erdozeanen",
+      "o2_aufbau_bar_pro_myr": {
+        "erdmasse": 5,
+        "super_erde": 25
+      },
+      "sattigungsphase_xuv_gyr": "0.5–1, länger bei späten M (Shields 2016)"
+    },
+    "einheit": "Myr, Erdozeane, bar",
+    "quelle": "Luger, R., Barnes, R. (2015): Extreme Water Loss and Abiotic O2 Buildup on Planets Throughout the Habitable Zones of M Dwarfs. Astrobiology 15(2), 119–143, DOI 10.1089/ast.2014.1231, arXiv:1411.7412",
+    "url": "https://arxiv.org/abs/1411.7412",
+    "geprueft": true,
+    "anmerkung": "Abstract gelesen; die Angabe zur Sättigungsphase stammt aus Shields et al. 2016, Abschnitt 4.2. Das Ergebnis hängt stark von der anfänglichen Wassermenge, vom XUV-Fluss und von Sauerstoffsenken ab. Für TRAPPIST-1 halten Bolmont et al. 2016b (bei Shields zitiert) Restwasser für möglich.",
+    "empfehlung": "weich: Abwertung für M-Zwerge, stärker für späte M (< ~0,3 M☉); kein harter Ausschluss.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "stern_m_zwerg_aktivitaet",
+    "thema": "Wirtsstern / M-Zwerge",
+    "beschreibung": "M-Zwerge sind oft magnetisch aktiv und flackern stark (Flares). Das kann die Ozonschicht abbauen und Atmosphären erodieren; die Übersichtsarbeit hält das aber nicht für einen automatischen Ausschluss.",
+    "werte": {
+      "ozonabbau_max": "bis 94 % (Segura et al. 2010, bei Shields zitiert)",
+      "aktive_sterne": "Anteil steigt zu späten Spektraltypen"
+    },
+    "einheit": null,
+    "quelle": "Shields, A. L., Ballard, S., Johnson, J. A. (2016): The habitability of planets orbiting M-dwarf stars. Physics Reports 663, 1–38. DOI 10.1016/j.physrep.2016.10.003; arXiv:1610.05765",
+    "url": "https://arxiv.org/abs/1610.05765",
+    "geprueft": true,
+    "anmerkung": "Gelesen in Abschnitt 4.2. Fazit der Review: offen und diskutiert. Die angepasste Grenzlinie im Preprint von Berta-Thompson et al. 2026 legt nahe, dass erdgroße HZ-Planeten um Sterne unter ~M4V im Mittel keine Atmosphäre halten; das ist eine Modellaussage des Preprints, kein direkt gelesenes Messergebnis.",
+    "empfehlung": "weich: Abwertung; zusammen mit dem Atmosphärenkriterium (XUV-/3D-Shoreline) bewerten statt doppelt zu bestrafen.",
+    "belegstufe": "B"
+  },
+  {
+    "id": "referenz_sonnensystem",
+    "thema": "Validierung",
+    "beschreibung": "Physikalische Kennwerte von 16 Körpern des Sonnensystems, mit denen wir prüfen, ob das Bewertungsschema sinnvolle Ergebnisse liefert (Erde vorne, Venus und Mars ausgeschlossen bzw. abgewertet).",
+    "werte": {
+      "datei": "referenz_sonnensystem.csv",
+      "koerper": [
+        "Merkur",
+        "Venus",
+        "Erde",
+        "Mond",
+        "Mars",
+        "Ceres",
+        "Jupiter",
+        "Io",
+        "Europa",
+        "Ganymed",
+        "Kallisto",
+        "Saturn",
+        "Titan",
+        "Uranus",
+        "Neptun",
+        "Pluto"
+      ]
+    },
+    "einheit": "siehe Spaltennamen der CSV",
+    "quelle": "NASA NSSDCA Planetary Fact Sheets (Williams, D. R.); Jovian/Saturnian Satellite Fact Sheet; Asteroid Fact Sheet; NASA Science Titan Facts",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+    "geprueft": true,
+    "anmerkung": "Für Monde und Ceres geben die NSSDCA-Tabellen nur Masse, Radius, Dichte und geometrische Albedo an; Schwerkraft und Fluchtgeschwindigkeit habe ich daraus berechnet (in der CSV markiert). Für diese Körper gibt NSSDCA keine Bond-Albedo an, die Felder bleiben leer.",
+    "empfehlung": null,
+    "belegstufe": "A"
+  }
+]

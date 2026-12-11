@@ -1,0 +1,613 @@
+# Englische Texte im Code des Planeten-Siebs (assets/zweite-erde/sieb.js → assets/zweite-erde/sieb.en.js, gebaut von build_analyse.py).
+# Je Eintrag: Kennung, deutscher Text (genau wie in der Quelle), englischer Text. Gesucht wird nach dem deutschen Text.
+# Ablauf bei Textänderungen: zweite-erde/README.md, Abschnitt „Englische Fassung“. Format: zweite-erde/scripts/i18n.py.
+
+=== sieb.js.planeten-sieb-gemeinsame.1
+--- de
+Existenz umstritten
+--- en
+existence disputed
+
+=== sieb.js.planeten-sieb-gemeinsame.2
+--- de
+Einstrahlung widersprüchlich
+--- en
+insolation values conflict
+
+=== sieb.js.planeten-sieb-gemeinsame.3
+--- de
+Bahnform unbekannt
+--- en
+orbit shape unknown
+
+=== sieb.js.planeten-sieb-gemeinsame.4
+--- de
+nur Mindestmasse
+--- en
+minimum mass only
+
+=== sieb.js.planeten-sieb-gemeinsame.5
+--- de
+Fehler angenommen
+--- en
+error assumed
+
+=== sieb.js.planeten-sieb-gemeinsame.6
+--- de
+Dichte unplausibel
+--- en
+implausible density
+
+=== sieb.js.planeten-sieb-gemeinsame.7
+--- de
+Grenzfall bei 50 %
+--- en
+borderline at 50%
+
+=== sieb.js.planeten-sieb-gemeinsame.8
+--- de
+Qualität nicht belastbar
+--- en
+quality not reliable
+
+=== sieb.js.planeten-sieb-gemeinsame.9
+--- de
+Planeten-Sieb: Codes und Basis passen nicht zusammen
+--- en
+Planet Sieve: codes and base data do not match
+
+=== sieb.js.1
+--- de
+Der Weg zur Liste
+--- en
+The path to the list
+
+=== sieb.js.planeten-sieb-gemeinsame.10
+--- de
+← zurück
+--- en
+← back
+
+=== sieb.js.planeten-sieb-gemeinsame.11
+--- de
+weiter →
+--- en
+next →
+
+=== sieb.js.2
+--- de
+Darstellung
+--- en
+Display
+
+=== sieb.js.planeten-sieb-gemeinsame.12
+--- de
+In Fächer sortieren nach
+--- en
+Sort into bins by
+
+=== sieb.js.planeten-sieb-gemeinsame.13
+--- de
+Einfärben nach
+--- en
+Color by
+
+=== sieb.c.1
+--- de
+Aktive Eingrenzung
+--- en
+Active filters
+
+=== sieb.c.2
+--- de
+Farblegende
+--- en
+Color legend
+
+=== sieb.js.planeten-sieb-gemeinsame.14
+--- de
+Auf den Namen eines Fachs klicken: nur diese Planeten behalten. „ohne“: dieses Fach entfernen. Maus oder
+  Tippen auf einen Punkt zeigt den Planeten. Die Fläche eines Stapels entspricht der Zahl der Planeten.
+--- en
+Click the name of a bin to keep only these planets. “Drop” removes this bin. Hover over or
+  tap a dot to see the planet. The area of a stack corresponds to the number of planets.
+
+=== sieb.liste.1
+--- de
+Liste der verbleibenden Planeten
+--- en
+List of the remaining planets
+
+=== sieb.js.planeten-sieb-gemeinsame.15
+--- de
+Die Liste
+--- en
+The list
+
+=== sieb.js.planeten-sieb-gemeinsame.16
+--- de
+Liste kopieren
+--- en
+Copy list
+
+=== sieb.js.planeten-sieb-gemeinsame.17
+--- de
+Liste als CSV speichern
+--- en
+Save list as CSV
+
+=== sieb.js.3
+--- de
+Liste als Text zum Kopieren
+--- en
+List as text to copy
+
+=== sieb.js.planeten-sieb-gemeinsame.18
+--- de
+Auswahl
+--- en
+Selection
+
+=== sieb.js.planeten-sieb-gemeinsame.19
+--- de
+Alle Planeten
+--- en
+All planets
+
+=== sieb.js.planeten-sieb-gemeinsame.20
+--- de
+ein Haufen
+--- en
+one pile
+
+=== sieb.js.planeten-sieb-gemeinsame.21
+--- de
+ohne Farbe
+--- en
+no color
+
+=== sieb.js.planeten-sieb-gemeinsame.22
+--- de
+${d.name}: ohne ${d.kat.filter((_,c)=>!f.keep.has(c) && d.anzahl[c] > 0).join(", ")}
+--- en
+${d.name}: without ${d.kat.filter((_,c)=>!f.keep.has(c) && d.anzahl[c] > 0).join(", ")}
+
+=== sieb.js.planeten-sieb-gemeinsame.23
+--- de
+<b>${fmt(st.n)} Planeten.</b> ${esc(st.text)}
+--- en
+<b>${fmt(st.n)} planets.</b> ${esc(st.text)}
+
+=== sieb.js.planeten-sieb-gemeinsame.24
+--- de
+<b>Eigene Auswahl.</b> Sie haben den Weg verlassen. Ein Klick auf eine Stufe führt zurück.
+--- en
+<b>Your own selection.</b> You have left the path. Click a step to return to it.
+
+=== sieb.js.planeten-sieb-gemeinsame.25
+--- de
+zum Anfang
+--- en
+back to start
+
+=== sieb.js.planeten-sieb-gemeinsame.26
+--- de
+von ${fmt(D.n)} Planeten
+--- en
+of ${fmt(D.n)} planets
+
+=== sieb.js.4
+--- de
+Eingrenzung entfernen: ${esc(textFilter(f))}
+--- en
+Remove filter: ${esc(textFilter(f))}
+
+=== sieb.js.planeten-sieb-gemeinsame.27
+--- de
+alles zurücksetzen
+--- en
+reset all
+
+=== sieb.js.planeten-sieb-gemeinsame.28
+--- de
+<span class="sb-leer">keine Eingrenzung</span>
+--- en
+<span class="sb-leer">no filter</span>
+
+=== sieb.js.5
+--- de
+Nur ${esc(g.name)} behalten, ${g.m.length} Planeten
+--- en
+Keep only ${esc(g.name)}, ${g.m.length} planets
+
+=== sieb.js.6
+--- de
+${esc(g.name)} entfernen
+--- en
+Remove ${esc(g.name)}
+
+=== sieb.js.planeten-sieb-gemeinsame.29
+--- de
+ohne
+--- en
+drop
+
+=== sieb.js.planeten-sieb-gemeinsame.30
+--- de
+<span><i style="background:${NEUTRAL}"></i>ein Punkt = ein Planet</span>
+--- en
+<span><i style="background:${NEUTRAL}"></i>one dot = one planet</span>
+
+=== sieb.js.planeten-sieb-gemeinsame.31
+--- de
+${fmt(n)} von ${fmt(D.n)} Planeten als Punkte
+--- en
+${fmt(n)} of ${fmt(D.n)} planets as dots
+
+=== sieb.js.planeten-sieb-gemeinsame.32
+--- de
+, sortiert nach ${DIMS[Z.faecher].name}:
+--- en
+, sorted by ${DIMS[Z.faecher].name}:
+
+=== sieb.js.planeten-sieb-gemeinsame.33
+--- de
+sicher ausgeschlossen
+--- en
+sicher ausgeschlossen
+
+=== sieb.js.planeten-sieb-gemeinsame.34
+--- de
+<span class="l">Entfernung</span> ${z[F.lj] == null ? "unbekannt" : fmtG(z[F.lj])+" Lichtjahre"}<br>
+--- en
+<span class="l">Distance</span> ${z[F.lj] == null ? "unbekannt" : fmtG(z[F.lj])+" Lichtjahre"}<br>
+
+=== sieb.js.planeten-sieb-gemeinsame.35
+--- de
+unbekannt
+--- en
+unknown
+
+=== sieb.js.planeten-sieb-gemeinsame.36
+--- de
+ Lichtjahre
+--- en
+ light-years
+
+=== sieb.js.planeten-sieb-gemeinsame.37
+--- de
+<span class="l">Radius</span> ${fmtG(z[F.r])} <span class="l">· Schwerkraft</span> ${z[F.g] == null ? "–" : fmtG(z[F.g])+" g"} <span class="l">· Licht</span> ${z[F.s] == null ? "–" : fmtG(z[F.s])+"×"}
+--- en
+<span class="l">Radius</span> ${fmtG(z[F.r])} <span class="l">· gravity</span> ${z[F.g] == null ? "–" : fmtG(z[F.g])+" g"} <span class="l">· light</span> ${z[F.s] == null ? "–" : fmtG(z[F.s])+"×"}
+
+=== sieb.js.planeten-sieb-gemeinsame.38
+--- de
+<br><span class="l">Chance</span> ${L[0]} % <span class="l">· Erwartungswert</span> ${fmtN(L[3],0)}
+--- en
+<br><span class="l">Chance</span> ${L[0]}% <span class="l">· expected score</span> ${fmtN(L[3],0)}
+
+=== sieb.js.planeten-sieb-gemeinsame.39
+--- de
+Planet
+--- en
+Planet
+
+=== sieb.js.planeten-sieb-gemeinsame.40
+--- de
+Entfernung
+--- en
+Distance
+
+=== sieb.js.planeten-sieb-gemeinsame.41
+--- de
+Erwartungswert
+--- en
+Expected score
+
+=== sieb.js.planeten-sieb-gemeinsame.42
+--- de
+Chance
+--- en
+Chance
+
+=== sieb.js.planeten-sieb-gemeinsame.43
+--- de
+Rang
+--- en
+Rank
+
+=== sieb.js.planeten-sieb-gemeinsame.44
+--- de
+Schwerkraft
+--- en
+Gravity
+
+=== sieb.js.planeten-sieb-gemeinsame.45
+--- de
+<b>Noch ${fmt(n)} Planeten.</b> Die Liste erscheint, sobald höchstens ${GRENZE} übrig sind.
+--- en
+<b>Still ${fmt(n)} planets.</b> The list appears as soon as ${GRENZE} or fewer remain.
+
+=== sieb.js.planeten-sieb-gemeinsame.46
+--- de
+Der nächste der Auswahl ist ${fmtG(lj[0])} Lichtjahre entfernt, die Hälfte liegt näher als ${fmtG(lj[Math.floor(lj.length/2)])} Lichtjahre.
+--- en
+The nearest in the selection is ${fmtG(lj[0])} light-years away; half of them are closer than ${fmtG(lj[Math.floor(lj.length/2)])} light-years.
+
+=== sieb.js.planeten-sieb-gemeinsame.47
+--- de
+Die Liste: ${fmt(n)} ${n === 1 ? "Planet" : "Planeten"}
+--- en
+The list: ${fmt(n)} ${n === 1 ? "Planet" : "Planeten"}
+
+=== sieb.js.planeten-sieb-gemeinsame.48
+--- de
+Planeten
+--- en
+planets
+
+=== sieb.js.planeten-sieb-gemeinsame.49
+--- de
+Kleine Zahlen darunter zeigen die Spanne: bei Chance und Erwartungswert über die Gesteinsannahmen, bei der Schwerkraft über die Ziehungen.
+--- en
+Small numbers below show the range: for chance and expected score across the rocky assumptions, for gravity across the draws.
+
+=== sieb.js.planeten-sieb-gemeinsame.50
+--- de
+Stern
+--- en
+Star
+
+=== sieb.js.planeten-sieb-gemeinsame.51
+--- de
+Hinweise
+--- en
+Notes
+
+=== sieb.js.planeten-sieb-gemeinsame.52
+--- de
+<span class="gross">${fmtG(z[F.lj])}</span> Lj
+--- en
+<span class="gross">${fmtG(z[F.lj])}</span> ly
+
+=== sieb.js.planeten-sieb-gemeinsame.53
+--- de
+<span class="gross">${fmtG(z[F.lj])}</span> Lj<small>${L[13]!=null ? "± "+((L[14]-L[13])/2).toLocaleString("de-DE",{maximumSignificantDigits:2})+" Lj" : "ohne Fehlerangabe"}</small>
+--- en
+<span class="gross">${fmtG(z[F.lj])}</span> ly<small>${L[13]!=null ? "± "+((L[14]-L[13])/2).toLocaleString("de-DE",{maximumSignificantDigits:2})+" Lj" : "ohne Fehlerangabe"}</small>
+
+=== sieb.js.planeten-sieb-gemeinsame.54
+--- de
+ Lj
+--- en
+ ly
+
+=== sieb.js.planeten-sieb-gemeinsame.55
+--- de
+ohne Fehlerangabe
+--- en
+no error given
+
+=== sieb.js.planeten-sieb-gemeinsame.56
+--- de
+<span class="gross">${fmtN(L[3],0)}</span><small>${fmtN(L[4],0)} bis ${fmtN(L[5],0)}</small>
+--- en
+<span class="gross">${fmtN(L[3],0)}</span><small>${fmtN(L[4],0)} to ${fmtN(L[5],0)}</small>
+
+=== sieb.js.planeten-sieb-gemeinsame.57
+--- de
+${L[0]} %<small>${L[1]} bis ${L[2]} %</small>
+--- en
+${L[0]}%<small>${L[1]} to ${L[2]}%</small>
+
+=== sieb.js.planeten-sieb-gemeinsame.58
+--- de
+${L[6]}.<small>${L[7]}. bis ${L[8]}.</small>
+--- en
+${L[6]}.<small>${L[7]}. to ${L[8]}.</small>
+
+=== sieb.js.planeten-sieb-gemeinsame.59
+--- de
+${fmtG(z[F.g])} g<small>${fmtG(L[9])} bis ${fmtG(L[10])} · ${L[11] ? "gemessen" : "geschätzt"}</small>
+--- en
+${fmtG(z[F.g])} g<small>${fmtG(L[9])} to ${fmtG(L[10])} · ${L[11] ? "gemessen" : "geschätzt"}</small>
+
+=== sieb.js.planeten-sieb-gemeinsame.60
+--- de
+gemessen
+--- en
+measured
+
+=== sieb.js.planeten-sieb-gemeinsame.61
+--- de
+geschätzt
+--- en
+estimated
+
+=== sieb.js.planeten-sieb-gemeinsame.62
+--- de
+keine
+--- en
+none
+
+=== sieb.js.planeten-sieb-gemeinsame.63
+--- de
+Erwartungswert: 0 bis 100, Erde = 100. Rang unter den ${fmt(N_BEWERTBAR)} bewertbaren Planeten. A, B, C: Shortlist-Stufe.
+--- en
+Expected score: 0 to 100, Earth = 100. Rank among the ${fmt(N_BEWERTBAR)} assessable planets. A, B, C: shortlist tier.
+
+=== sieb.js.planeten-sieb-gemeinsame.64
+--- de
+Stufe
+--- en
+Tier
+
+=== sieb.js.planeten-sieb-gemeinsame.65
+--- de
+Entfernung Lichtjahre
+--- en
+Distance ly
+
+=== sieb.js.planeten-sieb-gemeinsame.66
+--- de
+Entfernung von
+--- en
+Distance ly min
+
+=== sieb.js.planeten-sieb-gemeinsame.67
+--- de
+Entfernung bis
+--- en
+Distance ly max
+
+=== sieb.js.planeten-sieb-gemeinsame.68
+--- de
+Erwartungswert min
+--- en
+Expected score min
+
+=== sieb.js.planeten-sieb-gemeinsame.69
+--- de
+Erwartungswert max
+--- en
+Expected score max
+
+=== sieb.js.planeten-sieb-gemeinsame.70
+--- de
+Erwartungswert ohne Atmosphaerennote
+--- en
+Expected score without atmosphere score
+
+=== sieb.js.planeten-sieb-gemeinsame.71
+--- de
+Chance %
+--- en
+Chance %
+
+=== sieb.js.planeten-sieb-gemeinsame.72
+--- de
+Chance streng %
+--- en
+Chance strict %
+
+=== sieb.js.planeten-sieb-gemeinsame.73
+--- de
+Chance grosszuegig %
+--- en
+Chance generous %
+
+=== sieb.js.planeten-sieb-gemeinsame.74
+--- de
+Rang bester
+--- en
+Rank best
+
+=== sieb.js.planeten-sieb-gemeinsame.75
+--- de
+Rang schlechtester
+--- en
+Rank worst
+
+=== sieb.js.planeten-sieb-gemeinsame.76
+--- de
+Schwerkraft g
+--- en
+Gravity g
+
+=== sieb.js.planeten-sieb-gemeinsame.77
+--- de
+Schwerkraft von
+--- en
+Gravity g low
+
+=== sieb.js.planeten-sieb-gemeinsame.78
+--- de
+Schwerkraft bis
+--- en
+Gravity g high
+
+=== sieb.js.planeten-sieb-gemeinsame.79
+--- de
+Schwerkraft gemessen
+--- en
+Gravity measured
+
+=== sieb.js.planeten-sieb-gemeinsame.80
+--- de
+Datenlage
+--- en
+Data basis
+
+=== sieb.js.planeten-sieb-gemeinsame.81
+--- de
+ja
+--- en
+yes
+
+=== sieb.js.planeten-sieb-gemeinsame.82
+--- de
+nein
+--- en
+no
+
+=== sieb.js.planeten-sieb-gemeinsame.83
+--- de
+Text markiert: mit Strg+C kopieren.
+--- en
+Text selected: copy it with Ctrl+C.
+
+=== sieb.js.planeten-sieb-gemeinsame.84
+--- de
+${listeAktuell.length} Zeilen kopiert. In Excel einfügen.
+--- en
+${listeAktuell.length} rows copied. Paste them into Excel.
+
+=== sieb.planet.einzahl
+--- de
+Planet
+--- kontext
+in:Die Liste:
+--- en
+planet
+
+=== sieb.code.zahlenformat [code]
+--- de
+toLocaleString("de-DE"
+--- en
+toLocaleString("en-US"
+
+=== sieb.code.sortierung [code]
+--- de
+"de", {numeric:true}
+--- en
+"en", {numeric:true}
+
+=== sieb.code.urteil [code]
+--- de
+u === "sicher ausgeschlossen"
+--- en
+z[CODE.urteil] === 0
+
+=== sieb.code.csv-trenner [code]
+--- de
+const trenn = kopieren ? "\t" : ";";
+--- en
+const trenn = kopieren ? "\t" : ",";
+
+=== sieb.code.csv-zahl [code]
+--- de
+typeof v === "number" ? String(v).replace(".", ",") :
+--- en
+typeof v === "number" ? String(v) :
+
+=== sieb.code.csv-kopf [code]
+--- de
+new Blob(["﻿" + kopf.join(";")
+--- en
+new Blob(["﻿" + kopf.join(",")
+
+=== sieb.code.csv-datei [code]
+--- de
+a.download = "planeten-sieb-liste.csv"
+--- en
+a.download = "planet-sieve-list.csv"

@@ -1,0 +1,119 @@
+[
+  {
+    "visual_type": "shape",
+    "name": "chrome_header_bg",
+    "title": "Kopfband",
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 84
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_header_rule",
+    "title": "Kopfband-Unterkante",
+    "x": 0,
+    "y": 83,
+    "width": 1920,
+    "height": 1
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_logo",
+    "title": "Logo",
+    "x": 24,
+    "y": 19,
+    "width": 132,
+    "height": 45
+  },
+  {
+    "visual_type": "actionButton",
+    "name": "chrome_nav_1",
+    "title": "Overview",
+    "x": 1669,
+    "y": 20,
+    "width": 119,
+    "height": 43
+  },
+  {
+    "visual_type": "actionButton",
+    "name": "chrome_nav_2",
+    "title": "Detail",
+    "x": 1797,
+    "y": 20,
+    "width": 99,
+    "height": 43
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_header_title",
+    "title": "Kopfband-Titel",
+    "x": 177,
+    "y": 11,
+    "width": 1471,
+    "height": 37
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_header_subtitle",
+    "title": "Kopfband-Untertitel",
+    "x": 177,
+    "y": 48,
+    "width": 1471,
+    "height": 24
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_filter_bg",
+    "title": "Filter-Panel",
+    "x": 1620,
+    "y": 84,
+    "width": 300,
+    "height": 960
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_filter_rule",
+    "title": "Filter-Panel Kante",
+    "x": 1620,
+    "y": 84,
+    "width": 1,
+    "height": 960
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_filter_title",
+    "title": "Filter-\u00dcberschrift",
+    "x": 1635,
+    "y": 102,
+    "width": 270,
+    "height": 24
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_footer_bg",
+    "title": "Fu\u00dfleiste",
+    "x": 0,
+    "y": 1044,
+    "width": 1920,
+    "height": 36
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_footer_rule",
+    "title": "Fu\u00dfleiste Oberkante",
+    "x": 0,
+    "y": 1044,
+    "width": 1920,
+    "height": 1
+  },
+  {
+    "visual_type": "shape",
+    "name": "chrome_footer_text",
+    "title": "Fu\u00dfleisten-Text",
+    "x": 24,
+    "y": 1045,
+    "width": 1872,
+    "height": 35
+  }
+]

@@ -11,7 +11,7 @@ Fallen. Menschen lesen besser [README.md](README.md) und
 Geometrie und Notation des Mega-Tables: [SPEC-MEGATABLE.md](SPEC-MEGATABLE.md).
 Vorbild dieser Datei: `../ibcsInspiredChartDeck/AGENT-GUIDE.md` (ChartKitchen).
 
-Stand: **1.11.0.0** (29.11.2026). Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
+Stand: **1.12.0.0** (04.12.2026). Bei Versionssprüngen: CHANGELOG.md zuerst lesen.
 
 ## Steckbrief
 
@@ -19,7 +19,7 @@ Stand: **1.11.0.0** (29.11.2026). Bei Versionssprüngen: CHANGELOG.md zuerst les
 | --- | --- |
 | GUID | `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358` |
 | visual.json `visualType` | GUID wie oben (Import ersetzt ältere Version automatisch) |
-| Paket | `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.11.0.0.pbiviz` |
+| Paket | `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.12.0.0.pbiviz` |
 | API | `powerbi-visuals-api` 5.11 |
 | Datenfenster | `dataReductionAlgorithm window 30000` Zeilen; weitere Segmente lädt das Visual per `fetchMoreData` nach (Ladebalken + „≈" an Summen, bis alles da ist) |
 | Fähigkeiten | Tooltips (default + canvas) · Tastaturfokus · Landing Page · Multi-Visual-Selektion · `supportsHighlight: true` (1.7: nur der Sankey zeigt eine Markierung anderer Visuals im Gesamt, alle anderen Ansichten verhalten sich wie gefiltert — Falle 22) |
@@ -41,7 +41,7 @@ Interne Rollennamen für PBIR (`projections`) — je Rolle max. 1 Feld, `levels`
 | `colCategory` | Grouping | **1.2** Spalten-Kategorie (max. 1), nur klassische Tabelle: der Spaltensatz des YTD-Blocks (sonst des ersten) wiederholt sich je Kategoriewert (Segment, Quartal …) mit Gruppen-Kopf, danach der Block als „Gesamt". Jede Kategorie rechnet ein eigenes Modell (Formeln, Margen), Monate auf den Kalender des Gesamtmodells gelegt; einheitlicher Δ-Maßstab; max. 24 Werte (Rest → Fußnote). Mega-Table/Balken/Waterfall ignorieren die Rolle (Hinweis im Bearbeitungsmodus). **1.11:** mit `columns.megaCategory` wiederholt auch die Mega-Tabelle ihren YTD-Block (sonst den letzten) je Kategoriewert (Falle 38). Measures müssen additiv sein (Gesamt = Σ Kategorien, wie bei der Periode) |
 | `rowType` | Grouping | `Account` · `Subtotal` · `Formula` · `KPI` · `Separator` (Groß/klein egal). KPI = Margenzeile (%-Anzeige mit `pctDecimals`, Δ in pp, kein Δ%). **1.7:** dazu in derselben Zelle das Token `stock` (Aliasse `bestand`, `balance`, `stichtag`, `point`; Stand am Periodenende), `opening` (`anfangsbestand`, `eröffnung`, `open`, `begin`; Stand am Periodenanfang) oder `flow` (`fluss`, `bewegung`, `movement`), getrennt durch Leerzeichen, Komma, Semikolon oder `\|` — z. B. `Account stock`, `Formula; stock`, `Account opening`. Zellen ohne Token liest das Visual wie vor 1.7 (Falle 20). **1.8:** Zahlformat einer KPI-Zeile per Token `factor` (`faktor`, `times`, `multiple`, `×`; z. B. Kapitalumschlag 1,3, Δ als Zahl mit Vorzeichen), `amount` (`betrag`, `absolute`, `currency`; skaliert wie ein Betrag, mit Einheit) oder `pct` (Standard), z. B. `KPI factor`. Auf anderen Zeilen wird das Token ignoriert (Falle 28). **1.11:** `davon` (Aliasse `thereof`, `ofwhich`, `of-which`, `darunter`, `うち`) macht eine Konto- oder Summenzeile zur davon-Zeile (Teil der Elternzeile, nie summiert, Falle 36); `neutral` (`neutr`, `wertneutral`) bewertet ihre Abweichung weder gut noch schlecht (Falle 39). Beide auch allein in der Zelle (`davon` = `Account davon`) |
 | `formulaDef` | Grouping | für Formula/KPI: `[EBITDA]/[Umsatz]`, `+ - * /`, Klammern; Verweis per eindeutigem Zeilennamen, Formel-auf-Formel erlaubt, Zirkel → Fehler an der Zeile |
-| `signConvention` | Grouping | Rechenvorzeichen: Erlös `1`, Kosten `-1` (Subtotal = Vorzeichen × Σ Kinder) |
+| `signConvention` | Grouping | Rechenvorzeichen: Erlös `1`, Kosten `-1` (Subtotal = Vorzeichen × Σ Kinder). Ungebunden zählt jede Zeile als Ertrag; der Bearbeitungsmodus zeigt dann einen Hinweisstreifen (Falle 42) |
 | `displayInvert` | Grouping | Kosten positiv anzeigen (Anzeige ≠ Rechnung) |
 | `varianceInvert` | Grouping | Gut/schlecht drehen. **Nicht** auf Kostenzeilen mit `SignConvention = -1` setzen: deren Δ ist über das Rechenvorzeichen schon richtig bewertet, ein zusätzliches Drehen färbt eine Kostenüberschreitung fälschlich günstig. Nur für Zeilen mit +1, bei denen „mehr“ schlecht ist |
 | `sortOrder` | Grouping | Reihenfolge innerhalb des Elternknotens |
@@ -104,7 +104,12 @@ Ansicht, sondern ein Template der Tabelle — `viewTable` gilt für beide.
 - Ab 150 sichtbaren Zeilen zeichnet der Mega-Table nur das Fenster um den Viewport
   (+30 Zeilen Puffer); Export zeichnet immer alles.
 
-## Settings-Referenz (aus Settings-Modell + capabilities.json generiert, 1.11.0.0)
+## Settings-Referenz (aus Settings-Modell + capabilities.json generiert, 1.12.0.0)
+
+**Neu in 1.12** (UX-Review, 04.12.2026): keine neue Eigenschaft, keine neue Rolle. Hinweisstreifen im
+Bearbeitungsmodus, solange `signConvention` ungebunden ist, und der Leerzustand „Keine Daten für die aktuelle
+Auswahl“ (ohne Schlusspunkt) für gebundene Pflichtrollen ohne Zeilen, auch wenn der Host die Spalten weglässt.
+Neue Texte `UI_SignHint`, `UI_SignHintGo`, `UI_SignHintGoTip`, `UI_SignHintClose`. Details in Falle 42.
 
 **Neu in 1.11** (Welle 5, 29.11.2026): `columns.thereofList` (Text), `columns.topN` (0 bis 50, Standard 0),
 `columns.topNLabel` (Text), `columns.megaCategory` (bool, Gruppe Mega-Table, Standard aus),
@@ -1384,6 +1389,22 @@ Anfangsbestand und `stock` am Endbestand (Formel `[Anfangsbestand]+[Operativ]+�
     - **Fokus:** `render()` merkt sich vor dem Neuaufbau das fokussierte Bedienelement (Klapp-Steuerung über
       `data-pnl-kb` + `aria-label`, Knöpfe über Text, Titel und Position) und setzt den Fokus danach wieder,
       sofern der Render ihn nicht selbst gesetzt hat.
+42. **Hinweis ohne Rechenvorzeichen und Leerzustand (1.12):**
+    - **Hinweisstreifen** (`data-pnl="sign-hint"`, erstes Element im Kopf): erscheint, solange die Rolle
+      `signConvention` nicht gebunden ist (`roleBound` liest `metadata.columns` und die Kategorien), nur mit
+      `editMode()` (`viewMode` ≥ 1, Interaktionen erlaubt), nie im Export, in der Demo oder in den Minis des
+      Hubs. Ohne gemeldeten View-Mode (Test-Harness) fehlt er, die Renderstufen bleiben also byte-gleich.
+      „🚀 Loslegen öffnen“ (`sign-hint-go`) ruft `openHub("start")`, ✕ (`sign-hint-close`) setzt
+      `signHintClosed` für die Lebensdauer des Visuals; gespeichert wird nichts. Die Färbung ändert sich
+      nicht: ohne Feld zählt jede Zeile weiter als Ertrag (Strukturvergleiche T01, T02 brauchen kein Feld).
+      Ein PBIR-Agent, der eine GuV mit positiv gelieferten Kosten baut, bindet `signConvention`; dann
+      verschwindet der Streifen von selbst.
+    - **Leerzustand:** Gibt `missingRoles` eine leere Liste zurück (AC und Ebenen oder Konto-ID gebunden) und
+      liefert `parseRows` keine Zeilen oder `null` (Host schickt die Spalten nicht mit), zeigt `renderEmpty`
+      „Keine Daten für die aktuelle Auswahl“ (`data-pnl="no-data"`, ohne Schlusspunkt) in Lese- und Bearbeitungsmodus, ohne
+      Hub und ohne Landing-Karte; eine offene Start-Ebene schließt sich. Nichts gebunden oder nur ein Teil
+      gebunden: Hub bzw. Landing-Karte wie bisher. `emptyState.title` / `body` gewinnen weiter. Test:
+      `npm run test:signhint`.
 
 ## Verwandte Dateien
 

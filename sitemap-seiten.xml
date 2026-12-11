@@ -4,11 +4,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://datenwgknowledgekitchen.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/beitraege.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/blog/</loc>
@@ -24,19 +24,19 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/chartkitchen-doku.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/daten-imperium.html</loc>
@@ -52,11 +52,27 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/datenschutz.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html</loc>
     <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/dwg-cli_en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/dwg-cli.html</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/eauto-klimabilanz.html</loc>
@@ -72,11 +88,11 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html</loc>
@@ -108,7 +124,7 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/folgen.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/ibcs-trainer.html</loc>
@@ -120,7 +136,7 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/index_en.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/ki-co2-simulator.html</loc>
@@ -137,6 +153,14 @@
   <url>
     <loc>https://datenwgknowledgekitchen.com/kitchen-fuer-ki-agenten.html</loc>
     <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/kitchencoach_en.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/kitchencoach.html</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/koelner-raser-post.html</loc>
@@ -156,7 +180,7 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/mockup-kitchen.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/mockupkitchen-post_en.html</loc>
@@ -164,7 +188,7 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/mockupkitchen-post.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/morally_aligned_ai_en.html</loc>
@@ -200,27 +224,27 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/pnl-beta-post_en.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/pnl-beta-post.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/pnl-doku_en.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/pnl-doku.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/pnl-schnellstart_en.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/pnl-schnellstart.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/pnl-treiberbaum-demo.html</loc>
@@ -252,11 +276,15 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/schlau-gebildet-reich-story.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/sessions/</loc>
@@ -279,8 +307,16 @@
     <lastmod>2026-11-22</lastmod>
   </url>
   <url>
+    <loc>https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
     <loc>https://datenwgknowledgekitchen.com/talks/databash-2026/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/talks/dwg-cli/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/visual-standards-rechner.html</loc>
@@ -288,11 +324,11 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/visuals-sicherheit.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/waermestreifen-3d.html</loc>
@@ -333,5 +369,21 @@
   <url>
     <loc>https://datenwgknowledgekitchen.com/zwei-heimaten.html</loc>
     <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/zweite-erde-analyse_en.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/zweite-erde-analyse.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/zweite-erde-story_en.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/zweite-erde-story.html</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>

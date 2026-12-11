@@ -1,0 +1,2755 @@
+{
+  "meta": {
+    "tool": "MockupKitchen byDatenWG",
+    "version": "1.0-contract",
+    "specVersion": 4,
+    "specHash": "69a97e87",
+    "name": "Vertrag · Power BI Handy",
+    "lang": "de",
+    "exportedAt": "2026-12-01T00:00:00.000Z",
+    "skill": "mockup-to-powerbi",
+    "target": "pbi"
+  },
+  "report": {
+    "name": "Vertrag · Power BI Handy",
+    "audience": "",
+    "purpose": "",
+    "decision": "",
+    "participants": "",
+    "version": "0.1",
+    "dataDate": ""
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "preset": "1080x1920@400",
+    "uiScale": 2.7,
+    "base": 400,
+    "form": "phone",
+    "pixel": {
+      "mode": "lattice",
+      "n": 12,
+      "pitchX": 40,
+      "pitchY": 129,
+      "gutter": 32,
+      "margins": {
+        "l": 46,
+        "r": 46,
+        "t": 51,
+        "b": 51
+      },
+      "exact": true
+    }
+  },
+  "spacing": {
+    "margin": 43,
+    "gutter": 32,
+    "tilePadding": 22,
+    "base": {
+      "margin": 16,
+      "gutter": 12,
+      "tilePadding": 8
+    }
+  },
+  "design": {
+    "nativePalette": "neutral",
+    "cornerRadius": 22,
+    "tileStyle": "border",
+    "pageBackground": "#F4F4F1",
+    "tileBackground": "#FFFFFF",
+    "headerStyle": "light",
+    "accent": "#C25A2D",
+    "variancePalette": "teal",
+    "varianceColors": {
+      "good": "#1E8F9E",
+      "bad": "#D64541"
+    },
+    "colors": {
+      "pageBackground": "#F4F4F1",
+      "tileBackground": "#FFFFFF",
+      "ink": "#0F1E2E",
+      "headerBackground": "#FFFFFF",
+      "headerInk": "#0F1E2E",
+      "panel": "#ECEBE5",
+      "panelInk": "#555C66",
+      "rule": "#E3E1D8",
+      "slicerBackground": "#FFFFFF",
+      "slicerBorder": "#CCCDCC",
+      "slicerInk": "#374151",
+      "tileBorder": "#E1DFD6",
+      "muted": "#555C66",
+      "footerBackground": "#F4F4F1",
+      "footerInk": "#555C66",
+      "footerNavInk": "#475569",
+      "navBackground": "#0F1E2E",
+      "navInk": "#FFFFFF"
+    },
+    "surface": "kitchen",
+    "headerRule": "line",
+    "darkMode": false,
+    "fontScale": 2.7,
+    "typography": {
+      "basis": "1280px",
+      "scale": 1,
+      "title": 12,
+      "sub": 9.5,
+      "chart": 9,
+      "mode": "auto"
+    }
+  },
+  "zones": {
+    "header": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 151,
+      "style": "light",
+      "logoPos": "none",
+      "title": "Management Report",
+      "subtitle": "in T€ · YTD 2026",
+      "nav": [],
+      "navOn": false,
+      "navPosition": "tabs",
+      "navAuto": true,
+      "burger": false
+    },
+    "footer": {
+      "x": 0,
+      "y": 1769,
+      "w": 1080,
+      "h": 151,
+      "text": "Stand: TT.MM.JJJJ · Quelle: DWH · Kontakt: Controlling",
+      "nav": [
+        "Übersicht",
+        "Verlauf",
+        "Produkte"
+      ],
+      "navPosition": "tabs",
+      "tabBar": true
+    },
+    "filter": {
+      "x": 540,
+      "y": 151,
+      "w": 540,
+      "h": 1618,
+      "mode": "right",
+      "side": "right",
+      "collapsible": false,
+      "heading": "Filter",
+      "text": null,
+      "slicers": []
+    },
+    "content": {
+      "x": 46,
+      "y": 202,
+      "w": 448,
+      "h": 1516
+    }
+  },
+  "pages": [
+    {
+      "id": "a6dndwl",
+      "index": 1,
+      "name": "Übersicht",
+      "role": "nav",
+      "hidden": false,
+      "pixelExact": true,
+      "question": "",
+      "notes": "",
+      "contentRect": {
+        "x": 46,
+        "y": 202,
+        "w": 448,
+        "h": 1516
+      },
+      "visuals": [
+        {
+          "id": "mk_s044g8h",
+          "stableId": "s044g8h",
+          "slug": "Umsatz",
+          "page": "Übersicht",
+          "kind": "kpi",
+          "label": "KPI-Kachel (ChartKitchen)",
+          "engine": "ck",
+          "chartKitchenType": "kpi",
+          "chartKitchenMode": "cards",
+          "chartKitchenProps": {
+            "cardTrendChart": "sparkline",
+            "cardTrendValue": "last"
+          },
+          "native": {
+            "type": "card",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "_Measures.Umsatz",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Umsatz",
+          "titleShown": true,
+          "displayName": "Umsatz",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [
+                "rel"
+              ],
+              "deltaBasis": "PL",
+              "labels": true,
+              "total": false,
+              "forecast": false,
+              "unit": "M",
+              "reduced": true,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 29.2,
+              "subtitle": 23.1,
+              "label": 21.9,
+              "axis": 19.4
+            },
+            "fontPt": {
+              "title": 21.9,
+              "subtitle": 17.3,
+              "label": 16.4,
+              "axis": 14.6
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 46,
+            "y": 202,
+            "w": 208,
+            "h": 261
+          },
+          "cell": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "y": [
+              [
+                0,
+                1
+              ],
+              [
+                293,
+                1548
+              ]
+            ]
+          },
+          "roles": {
+            "indicator": [
+              {
+                "table": "_Measures",
+                "name": "Umsatz",
+                "kind": "measure",
+                "ref": "_Measures.Umsatz",
+                "isNew": false
+              }
+            ],
+            "goal": [
+              {
+                "table": "_Measures",
+                "name": "PL",
+                "kind": "measure",
+                "ref": "_Measures.PL",
+                "isNew": false
+              }
+            ],
+            "category": [
+              {
+                "table": "DimDate",
+                "name": "Month",
+                "kind": "column",
+                "ref": "DimDate.Month",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_jo15zgm",
+          "stableId": "jo15zgm",
+          "slug": "Marge",
+          "page": "Übersicht",
+          "kind": "kpi",
+          "label": "KPI-Kachel (ChartKitchen)",
+          "engine": "ck",
+          "chartKitchenType": "kpi",
+          "chartKitchenMode": "cards",
+          "chartKitchenProps": {
+            "cardTrendChart": "sparkline",
+            "cardTrendValue": "last"
+          },
+          "native": {
+            "type": "card",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "_Measures.Marge",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Marge",
+          "titleShown": true,
+          "displayName": "Marge",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [
+                "rel"
+              ],
+              "deltaBasis": "PL",
+              "labels": true,
+              "total": false,
+              "forecast": false,
+              "unit": "M",
+              "reduced": true,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 29.2,
+              "subtitle": 23.1,
+              "label": 21.9,
+              "axis": 19.4
+            },
+            "fontPt": {
+              "title": 21.9,
+              "subtitle": 17.3,
+              "label": 16.4,
+              "axis": 14.6
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 286,
+            "y": 202,
+            "w": 208,
+            "h": 261
+          },
+          "cell": {
+            "x": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                1
+              ],
+              [
+                293,
+                1548
+              ]
+            ]
+          },
+          "roles": {
+            "indicator": [
+              {
+                "table": "_Measures",
+                "name": "Marge",
+                "kind": "measure",
+                "ref": "_Measures.Marge",
+                "isNew": false
+              }
+            ],
+            "goal": [
+              {
+                "table": "_Measures",
+                "name": "PL",
+                "kind": "measure",
+                "ref": "_Measures.PL",
+                "isNew": false
+              }
+            ],
+            "category": [
+              {
+                "table": "DimDate",
+                "name": "Month",
+                "kind": "column",
+                "ref": "DimDate.Month",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_3lns1gl",
+          "stableId": "3lns1gl",
+          "slug": "Kosten",
+          "page": "Übersicht",
+          "kind": "kpi",
+          "label": "KPI-Kachel (ChartKitchen)",
+          "engine": "ck",
+          "chartKitchenType": "kpi",
+          "chartKitchenMode": "cards",
+          "chartKitchenProps": {
+            "cardTrendChart": "sparkline",
+            "cardTrendValue": "last"
+          },
+          "native": {
+            "type": "card",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "_Measures.Kosten",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Kosten",
+          "titleShown": true,
+          "displayName": "Kosten",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": "lower",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [
+                "rel"
+              ],
+              "deltaBasis": "PL",
+              "labels": true,
+              "total": false,
+              "forecast": false,
+              "unit": "M",
+              "reduced": true,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 29.2,
+              "subtitle": 23.1,
+              "label": 21.9,
+              "axis": 19.4
+            },
+            "fontPt": {
+              "title": 21.9,
+              "subtitle": 17.3,
+              "label": 16.4,
+              "axis": 14.6
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 46,
+            "y": 495,
+            "w": 208,
+            "h": 261
+          },
+          "cell": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "y": [
+              [
+                293,
+                1548
+              ],
+              [
+                293,
+                774
+              ]
+            ]
+          },
+          "roles": {
+            "indicator": [
+              {
+                "table": "_Measures",
+                "name": "Kosten",
+                "kind": "measure",
+                "ref": "_Measures.Kosten",
+                "isNew": false
+              }
+            ],
+            "goal": [
+              {
+                "table": "_Measures",
+                "name": "PL",
+                "kind": "measure",
+                "ref": "_Measures.PL",
+                "isNew": false
+              }
+            ],
+            "category": [
+              {
+                "table": "DimDate",
+                "name": "Month",
+                "kind": "column",
+                "ref": "DimDate.Month",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_szkc6vz",
+          "stableId": "szkc6vz",
+          "slug": "Auftrage",
+          "page": "Übersicht",
+          "kind": "kpi",
+          "label": "KPI-Kachel (ChartKitchen)",
+          "engine": "ck",
+          "chartKitchenType": "kpi",
+          "chartKitchenMode": "cards",
+          "chartKitchenProps": {
+            "cardTrendChart": "sparkline",
+            "cardTrendValue": "last"
+          },
+          "native": {
+            "type": "card",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "_Measures.Aufträge",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Aufträge",
+          "titleShown": true,
+          "displayName": "Aufträge",
+          "subtitle": "",
+          "content": "",
+          "scenario": null,
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PY",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PY"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PY",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [
+                "rel"
+              ],
+              "deltaBasis": "PY",
+              "labels": true,
+              "total": false,
+              "forecast": false,
+              "unit": "M",
+              "reduced": true,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 29.2,
+              "subtitle": 23.1,
+              "label": 21.9,
+              "axis": 19.4
+            },
+            "fontPt": {
+              "title": 21.9,
+              "subtitle": 17.3,
+              "label": 16.4,
+              "axis": 14.6
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 286,
+            "y": 495,
+            "w": 208,
+            "h": 261
+          },
+          "cell": {
+            "x": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "y": [
+              [
+                293,
+                1548
+              ],
+              [
+                293,
+                774
+              ]
+            ]
+          },
+          "roles": {
+            "indicator": [
+              {
+                "table": "_Measures",
+                "name": "Aufträge",
+                "kind": "measure",
+                "ref": "_Measures.Aufträge",
+                "isNew": false
+              }
+            ],
+            "goal": [
+              {
+                "table": "_Measures",
+                "name": "PY",
+                "kind": "measure",
+                "ref": "_Measures.PY",
+                "isNew": false
+              }
+            ],
+            "category": [
+              {
+                "table": "DimDate",
+                "name": "Month",
+                "kind": "column",
+                "ref": "DimDate.Month",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_1v0v0mw",
+          "stableId": "1v0v0mw",
+          "slug": "Umsatz_AC_FC_vs_PL_je_Monat",
+          "page": "Übersicht",
+          "kind": "varint",
+          "label": "Integrierte Varianzanalyse",
+          "engine": "ck",
+          "chartKitchenType": "varint",
+          "chartKitchenMode": "intwaterfall",
+          "native": null,
+          "customVisual": null,
+          "title": "Umsatz AC/FC vs PL je Monat",
+          "titleShown": true,
+          "displayName": "Umsatz AC/FC vs PL je Monat",
+          "subtitle": "in T€",
+          "content": "",
+          "scenario": "AC/PL/FC",
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL",
+              "FC"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [
+                "PL"
+              ],
+              "marker": [],
+              "delta": [],
+              "deltaBasis": null,
+              "labels": false,
+              "total": false,
+              "forecast": true,
+              "unit": null,
+              "reduced": false,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 29.2,
+              "subtitle": 23.1,
+              "label": 21.9,
+              "axis": 19.4
+            },
+            "fontPt": {
+              "title": 21.9,
+              "subtitle": 17.3,
+              "label": 16.4,
+              "axis": 14.6
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 46,
+            "y": 788,
+            "w": 448,
+            "h": 470
+          },
+          "cell": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "y": [
+              [
+                293,
+                774
+              ],
+              [
+                272,
+                387
+              ]
+            ]
+          },
+          "roles": {
+            "category": [
+              {
+                "table": "DimDate",
+                "name": "Month",
+                "kind": "column",
+                "ref": "DimDate.Month",
+                "isNew": false
+              }
+            ],
+            "ac": [
+              {
+                "table": "_Measures",
+                "name": "AC",
+                "kind": "measure",
+                "ref": "_Measures.AC",
+                "isNew": false
+              }
+            ],
+            "ref": [
+              {
+                "table": "_Measures",
+                "name": "PL",
+                "kind": "measure",
+                "ref": "_Measures.PL",
+                "isNew": false
+              }
+            ],
+            "fc": [
+              {
+                "table": "DimDate",
+                "name": "IsForecast",
+                "kind": "column",
+                "ref": "DimDate.IsForecast",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_umgpbsz",
+          "stableId": "umgpbsz",
+          "slug": "Top_5_Abweichungen_zum_Plan",
+          "page": "Übersicht",
+          "kind": "bars",
+          "label": "Balken (Kategorien, sortiert)",
+          "engine": "ck",
+          "chartKitchenType": "bars",
+          "chartKitchenMode": "bars",
+          "native": {
+            "type": "clusteredBarChart",
+            "buckets": {
+              "Category": [
+                {
+                  "ref": "DimProduct.Product",
+                  "kind": "column",
+                  "isNew": false
+                }
+              ],
+              "Y": [
+                {
+                  "ref": "_Measures.AC",
+                  "kind": "measure",
+                  "isNew": false
+                },
+                {
+                  "ref": "_Measures.PL",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Top 5 Abweichungen zum Plan",
+          "titleShown": true,
+          "displayName": "Top 5 Abweichungen zum Plan",
+          "subtitle": "",
+          "content": "",
+          "scenario": "AC/PL",
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": {
+              "by": "delta",
+              "dir": "desc"
+            },
+            "topN": 5,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [
+                "PL"
+              ],
+              "marker": [],
+              "delta": [],
+              "deltaBasis": null,
+              "labels": false,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": false,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 29.2,
+              "subtitle": 23.1,
+              "label": 21.9,
+              "axis": 19.4
+            },
+            "fontPt": {
+              "title": 21.9,
+              "subtitle": 17.3,
+              "label": 16.4,
+              "axis": 14.6
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 46,
+            "y": 1290,
+            "w": 448,
+            "h": 428
+          },
+          "cell": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "y": [
+              [
+                272,
+                387
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          "roles": {
+            "category": [
+              {
+                "table": "DimProduct",
+                "name": "Product",
+                "kind": "column",
+                "ref": "DimProduct.Product",
+                "isNew": false
+              }
+            ],
+            "ac": [
+              {
+                "table": "_Measures",
+                "name": "AC",
+                "kind": "measure",
+                "ref": "_Measures.AC",
+                "isNew": false
+              }
+            ],
+            "ref": [
+              {
+                "table": "_Measures",
+                "name": "PL",
+                "kind": "measure",
+                "ref": "_Measures.PL",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        }
+      ],
+      "layoutTree": {
+        "split": "col",
+        "children": [
+          {
+            "size": 586,
+            "node": {
+              "split": "row",
+              "children": [
+                {
+                  "size": 240,
+                  "node": {
+                    "leaf": "Umsatz",
+                    "stableId": "s044g8h"
+                  }
+                },
+                {
+                  "size": 240,
+                  "node": {
+                    "leaf": "Marge",
+                    "stableId": "jo15zgm"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "size": 586,
+            "node": {
+              "split": "row",
+              "children": [
+                {
+                  "size": 240,
+                  "node": {
+                    "leaf": "Kosten",
+                    "stableId": "3lns1gl"
+                  }
+                },
+                {
+                  "size": 240,
+                  "node": {
+                    "leaf": "Aufträge",
+                    "stableId": "szkc6vz"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "size": 1004,
+            "node": {
+              "leaf": "Umsatz AC/FC vs PL je Monat",
+              "stableId": "1v0v0mw"
+            }
+          },
+          {
+            "size": 920,
+            "node": {
+              "leaf": "Top 5 Abweichungen zum Plan",
+              "stableId": "umgpbsz"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nwws2z3",
+      "index": 2,
+      "name": "Verlauf",
+      "role": "nav",
+      "hidden": false,
+      "pixelExact": true,
+      "question": "",
+      "notes": "",
+      "contentRect": {
+        "x": 46,
+        "y": 202,
+        "w": 448,
+        "h": 1516
+      },
+      "visuals": [
+        {
+          "id": "mk_sraqkjz",
+          "stableId": "sraqkjz",
+          "slug": "Trend_12_Monate",
+          "page": "Verlauf",
+          "kind": "line",
+          "label": "Linie (AC vs Referenz)",
+          "engine": "ck",
+          "chartKitchenType": "line",
+          "chartKitchenMode": "line",
+          "native": {
+            "type": "lineChart",
+            "buckets": {
+              "Category": [
+                {
+                  "ref": "DimDate.Month",
+                  "kind": "column",
+                  "isNew": false
+                }
+              ],
+              "Y": [
+                {
+                  "ref": "_Measures.AC",
+                  "kind": "measure",
+                  "isNew": false
+                },
+                {
+                  "ref": "_Measures.PY",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Trend 12 Monate",
+          "titleShown": true,
+          "displayName": "Trend 12 Monate",
+          "subtitle": "",
+          "content": "",
+          "scenario": "AC/PY",
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PY",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PY"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PY",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [
+                "PY"
+              ],
+              "marker": [],
+              "delta": [
+                "abs"
+              ],
+              "deltaBasis": "PY",
+              "labels": false,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": false,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 29.2,
+              "subtitle": 23.1,
+              "label": 21.9,
+              "axis": 19.4
+            },
+            "fontPt": {
+              "title": 21.9,
+              "subtitle": 17.3,
+              "label": 16.4,
+              "axis": 14.6
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 46,
+            "y": 202,
+            "w": 448,
+            "h": 742
+          },
+          "cell": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "roles": {
+            "category": [
+              {
+                "table": "DimDate",
+                "name": "Month",
+                "kind": "column",
+                "ref": "DimDate.Month",
+                "isNew": false
+              }
+            ],
+            "ac": [
+              {
+                "table": "_Measures",
+                "name": "AC",
+                "kind": "measure",
+                "ref": "_Measures.AC",
+                "isNew": false
+              }
+            ],
+            "ref": [
+              {
+                "table": "_Measures",
+                "name": "PY",
+                "kind": "measure",
+                "ref": "_Measures.PY",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_iyh4rl3",
+          "stableId": "iyh4rl3",
+          "slug": "Umsatz_Brucke_PY_AC_je_Region",
+          "page": "Verlauf",
+          "kind": "bridge",
+          "label": "Brücke (Σ Ref → Δ → Σ AC)",
+          "engine": "ck",
+          "chartKitchenType": "bridge",
+          "chartKitchenMode": "catbridge",
+          "chartKitchenProps": {
+            "bridgeOrientation": "auto"
+          },
+          "native": {
+            "type": "waterfallChart",
+            "buckets": {
+              "Category": [
+                {
+                  "ref": "DimRegion.Region",
+                  "kind": "column",
+                  "isNew": false
+                }
+              ],
+              "Y": [
+                {
+                  "ref": "_Measures.AC",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Umsatz-Brücke PY → AC je Region",
+          "titleShown": true,
+          "displayName": "Umsatz-Brücke PY → AC je Region",
+          "subtitle": "",
+          "content": "",
+          "scenario": "AC/PY",
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PY",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PY"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PY",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [
+                "PY"
+              ],
+              "marker": [],
+              "delta": [],
+              "deltaBasis": null,
+              "labels": false,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": false,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 29.2,
+              "subtitle": 23.1,
+              "label": 21.9,
+              "axis": 19.4
+            },
+            "fontPt": {
+              "title": 21.9,
+              "subtitle": 17.3,
+              "label": 16.4,
+              "axis": 14.6
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 46,
+            "y": 976,
+            "w": 448,
+            "h": 742
+          },
+          "cell": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "y": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          "roles": {
+            "category": [
+              {
+                "table": "DimRegion",
+                "name": "Region",
+                "kind": "column",
+                "ref": "DimRegion.Region",
+                "isNew": false
+              }
+            ],
+            "ac": [
+              {
+                "table": "_Measures",
+                "name": "AC",
+                "kind": "measure",
+                "ref": "_Measures.AC",
+                "isNew": false
+              }
+            ],
+            "ref": [
+              {
+                "table": "_Measures",
+                "name": "PY",
+                "kind": "measure",
+                "ref": "_Measures.PY",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        }
+      ],
+      "layoutTree": {
+        "split": "col",
+        "children": [
+          {
+            "size": 1548,
+            "node": {
+              "leaf": "Trend 12 Monate",
+              "stableId": "sraqkjz"
+            }
+          },
+          {
+            "size": 1548,
+            "node": {
+              "leaf": "Umsatz-Brücke PY → AC je Region",
+              "stableId": "iyh4rl3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "3rzjkf1",
+      "index": 3,
+      "name": "Produkte",
+      "role": "nav",
+      "hidden": false,
+      "pixelExact": true,
+      "question": "",
+      "notes": "",
+      "contentRect": {
+        "x": 46,
+        "y": 202,
+        "w": 448,
+        "h": 1516
+      },
+      "visuals": [
+        {
+          "id": "mk_2yqicdk",
+          "stableId": "2yqicdk",
+          "slug": "Top_Produkte",
+          "page": "Produkte",
+          "kind": "table",
+          "label": "Berichtstabelle (ChartKitchen)",
+          "engine": "ck",
+          "chartKitchenType": "table",
+          "chartKitchenMode": "table",
+          "native": {
+            "type": "tableEx",
+            "buckets": {
+              "Values": [
+                {
+                  "ref": "DimProduct.Product",
+                  "kind": "column",
+                  "isNew": false
+                },
+                {
+                  "ref": "_Measures.AC",
+                  "kind": "measure",
+                  "isNew": false
+                },
+                {
+                  "ref": "_Measures.PL",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Top-Produkte",
+          "titleShown": true,
+          "displayName": "Top-Produkte",
+          "subtitle": "",
+          "content": "",
+          "scenario": "AC/PL",
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [],
+              "marker": [],
+              "delta": [
+                "abs",
+                "rel"
+              ],
+              "deltaBasis": "PL",
+              "labels": false,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": false,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 29.2,
+              "subtitle": 23.1,
+              "label": 21.9,
+              "axis": 19.4
+            },
+            "fontPt": {
+              "title": 21.9,
+              "subtitle": 17.3,
+              "label": 16.4,
+              "axis": 14.6
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 46,
+            "y": 202,
+            "w": 448,
+            "h": 897
+          },
+          "cell": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "y": [
+              [
+                0,
+                1
+              ],
+              [
+                929,
+                1548
+              ]
+            ]
+          },
+          "roles": {
+            "rows": [
+              {
+                "table": "DimProduct",
+                "name": "Product",
+                "kind": "column",
+                "ref": "DimProduct.Product",
+                "isNew": false
+              }
+            ],
+            "ac": [
+              {
+                "table": "_Measures",
+                "name": "AC",
+                "kind": "measure",
+                "ref": "_Measures.AC",
+                "isNew": false
+              }
+            ],
+            "ref": [
+              {
+                "table": "_Measures",
+                "name": "PL",
+                "kind": "measure",
+                "ref": "_Measures.PL",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        },
+        {
+          "id": "mk_87559uh",
+          "stableId": "87559uh",
+          "slug": "Umsatz_je_Region",
+          "page": "Produkte",
+          "kind": "bars",
+          "label": "Balken (Kategorien, sortiert)",
+          "engine": "ck",
+          "chartKitchenType": "bars",
+          "chartKitchenMode": "bars",
+          "native": {
+            "type": "clusteredBarChart",
+            "buckets": {
+              "Category": [
+                {
+                  "ref": "DimRegion.Region",
+                  "kind": "column",
+                  "isNew": false
+                }
+              ],
+              "Y": [
+                {
+                  "ref": "_Measures.AC",
+                  "kind": "measure",
+                  "isNew": false
+                },
+                {
+                  "ref": "_Measures.PL",
+                  "kind": "measure",
+                  "isNew": false
+                }
+              ]
+            }
+          },
+          "customVisual": null,
+          "title": "Umsatz je Region",
+          "titleShown": true,
+          "displayName": "Umsatz je Region",
+          "subtitle": "",
+          "content": "",
+          "scenario": "AC/PL",
+          "analysis": {
+            "polarity": "higher",
+            "polarityAuto": true,
+            "deltaBasis": "PL",
+            "deltaBasisAuto": true,
+            "deltaBasisSource": "auto",
+            "deltaBasisRequested": null,
+            "deltaKind": [
+              "abs",
+              "rel"
+            ],
+            "unit": null,
+            "displayUnits": null,
+            "decimals": null,
+            "sort": null,
+            "topN": null,
+            "timeGrain": null,
+            "cumulative": false,
+            "scaleGroup": null,
+            "message": null,
+            "smallMultiples": null,
+            "fieldParam": null
+          },
+          "display": {
+            "scenarios": [
+              "AC",
+              "PL"
+            ],
+            "refSource": "bound",
+            "placeholders": [],
+            "deltaBasis": "PL",
+            "deltaBasisSource": "auto",
+            "drawn": {
+              "refs": [
+                "PL"
+              ],
+              "marker": [],
+              "delta": [],
+              "deltaBasis": null,
+              "labels": false,
+              "total": false,
+              "forecast": false,
+              "unit": null,
+              "reduced": false,
+              "sparkline": false
+            },
+            "numbers": {
+              "displayUnits": "auto",
+              "decimals": null,
+              "unitText": null
+            },
+            "fontPx": {
+              "title": 29.2,
+              "subtitle": 23.1,
+              "label": 21.9,
+              "axis": 19.4
+            },
+            "fontPt": {
+              "title": 21.9,
+              "subtitle": 17.3,
+              "label": 16.4,
+              "axis": 14.6
+            }
+          },
+          "workshop": {
+            "priority": null,
+            "status": "open",
+            "openQuestion": false
+          },
+          "typography": {
+            "scale": 0.9,
+            "auto": true
+          },
+          "samples": null,
+          "interaction": {
+            "drillDown": false,
+            "crossFilter": true,
+            "drillThrough": null
+          },
+          "rect": {
+            "x": 46,
+            "y": 1131,
+            "w": 448,
+            "h": 587
+          },
+          "cell": {
+            "x": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "y": [
+              [
+                929,
+                1548
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          "roles": {
+            "category": [
+              {
+                "table": "DimRegion",
+                "name": "Region",
+                "kind": "column",
+                "ref": "DimRegion.Region",
+                "isNew": false
+              }
+            ],
+            "ac": [
+              {
+                "table": "_Measures",
+                "name": "AC",
+                "kind": "measure",
+                "ref": "_Measures.AC",
+                "isNew": false
+              }
+            ],
+            "ref": [
+              {
+                "table": "_Measures",
+                "name": "PL",
+                "kind": "measure",
+                "ref": "_Measures.PL",
+                "isNew": false
+              }
+            ]
+          },
+          "notes": "",
+          "link": null,
+          "warnings": []
+        }
+      ],
+      "layoutTree": {
+        "split": "col",
+        "children": [
+          {
+            "size": 1858,
+            "node": {
+              "leaf": "Top-Produkte",
+              "stableId": "2yqicdk"
+            }
+          },
+          {
+            "size": 1238,
+            "node": {
+              "leaf": "Umsatz je Region",
+              "stableId": "87559uh"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "links": [],
+  "model": {
+    "source": "Demo · Controlling",
+    "tables": [
+      "DimDate",
+      "DimProduct",
+      "DimRegion",
+      "DimCustomer",
+      "DimAccount",
+      "_Measures"
+    ],
+    "usedFields": [
+      {
+        "table": "_Measures",
+        "name": "Umsatz",
+        "kind": "measure",
+        "ref": "_Measures.Umsatz",
+        "isNew": false,
+        "description": "",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "PL",
+        "kind": "measure",
+        "ref": "_Measures.PL",
+        "isNew": false,
+        "description": "Plan",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimDate",
+        "name": "Month",
+        "kind": "column",
+        "ref": "DimDate.Month",
+        "isNew": false,
+        "description": "Monatsname, sortiert nach MonthKey",
+        "formatString": "",
+        "dataType": "string",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Marge",
+        "kind": "measure",
+        "ref": "_Measures.Marge",
+        "isNew": false,
+        "description": "Umsatz − Kosten",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Kosten",
+        "kind": "measure",
+        "ref": "_Measures.Kosten",
+        "isNew": false,
+        "description": "",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "Aufträge",
+        "kind": "measure",
+        "ref": "_Measures.Aufträge",
+        "isNew": false,
+        "description": "",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "PY",
+        "kind": "measure",
+        "ref": "_Measures.PY",
+        "isNew": false,
+        "description": "Vorjahr",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "_Measures",
+        "name": "AC",
+        "kind": "measure",
+        "ref": "_Measures.AC",
+        "isNew": false,
+        "description": "Ist",
+        "formatString": "#,##0",
+        "dataType": "measure",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+        "formatSample": "1.234.568",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimDate",
+        "name": "IsForecast",
+        "kind": "column",
+        "ref": "DimDate.IsForecast",
+        "isNew": false,
+        "description": "1 = Forecast-Monat, 0 = Ist",
+        "formatString": "",
+        "dataType": "int64",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimProduct",
+        "name": "Product",
+        "kind": "column",
+        "ref": "DimProduct.Product",
+        "isNew": false,
+        "description": "",
+        "formatString": "",
+        "dataType": "string",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      },
+      {
+        "table": "DimRegion",
+        "name": "Region",
+        "kind": "column",
+        "ref": "DimRegion.Region",
+        "isNew": false,
+        "description": "",
+        "formatString": "",
+        "dataType": "string",
+        "alias": "",
+        "renameInModel": false,
+        "confirmed": false,
+        "owner": "",
+        "source": "",
+        "target": "",
+        "unit": "",
+        "note": "",
+        "expression": "",
+        "formatExpression": "",
+        "formatDynamic": false,
+        "displayFolder": "",
+        "formatDescription": "",
+        "formatSample": "",
+        "formatWish": "",
+        "formatWishString": "",
+        "daxComment": ""
+      }
+    ]
+  },
+  "fields": [
+    {
+      "table": "_Measures",
+      "name": "Umsatz",
+      "kind": "measure",
+      "ref": "_Measures.Umsatz",
+      "isNew": false,
+      "description": "",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "PL",
+      "kind": "measure",
+      "ref": "_Measures.PL",
+      "isNew": false,
+      "description": "Plan",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimDate",
+      "name": "Month",
+      "kind": "column",
+      "ref": "DimDate.Month",
+      "isNew": false,
+      "description": "Monatsname, sortiert nach MonthKey",
+      "formatString": "",
+      "dataType": "string",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Marge",
+      "kind": "measure",
+      "ref": "_Measures.Marge",
+      "isNew": false,
+      "description": "Umsatz − Kosten",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Kosten",
+      "kind": "measure",
+      "ref": "_Measures.Kosten",
+      "isNew": false,
+      "description": "",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "Aufträge",
+      "kind": "measure",
+      "ref": "_Measures.Aufträge",
+      "isNew": false,
+      "description": "",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "PY",
+      "kind": "measure",
+      "ref": "_Measures.PY",
+      "isNew": false,
+      "description": "Vorjahr",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "_Measures",
+      "name": "AC",
+      "kind": "measure",
+      "ref": "_Measures.AC",
+      "isNew": false,
+      "description": "Ist",
+      "formatString": "#,##0",
+      "dataType": "measure",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "Ganzzahl, mit Tausendertrennzeichen",
+      "formatSample": "1.234.568",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimDate",
+      "name": "IsForecast",
+      "kind": "column",
+      "ref": "DimDate.IsForecast",
+      "isNew": false,
+      "description": "1 = Forecast-Monat, 0 = Ist",
+      "formatString": "",
+      "dataType": "int64",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimProduct",
+      "name": "Product",
+      "kind": "column",
+      "ref": "DimProduct.Product",
+      "isNew": false,
+      "description": "",
+      "formatString": "",
+      "dataType": "string",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    },
+    {
+      "table": "DimRegion",
+      "name": "Region",
+      "kind": "column",
+      "ref": "DimRegion.Region",
+      "isNew": false,
+      "description": "",
+      "formatString": "",
+      "dataType": "string",
+      "alias": "",
+      "renameInModel": false,
+      "confirmed": false,
+      "owner": "",
+      "source": "",
+      "target": "",
+      "unit": "",
+      "note": "",
+      "expression": "",
+      "formatExpression": "",
+      "formatDynamic": false,
+      "displayFolder": "",
+      "formatDescription": "",
+      "formatSample": "",
+      "formatWish": "",
+      "formatWishString": "",
+      "daxComment": ""
+    }
+  ],
+  "newFields": [],
+  "issues": [
+    {
+      "level": "info",
+      "code": "PAGE_NO_QUESTION",
+      "text": "Seite ohne Fragestellung / Kernbotschaft",
+      "page": "Übersicht",
+      "visual": null
+    },
+    {
+      "level": "info",
+      "code": "PAGE_NO_QUESTION",
+      "text": "Seite ohne Fragestellung / Kernbotschaft",
+      "page": "Verlauf",
+      "visual": null
+    },
+    {
+      "level": "info",
+      "code": "PAGE_NO_QUESTION",
+      "text": "Seite ohne Fragestellung / Kernbotschaft",
+      "page": "Produkte",
+      "visual": null
+    },
+    {
+      "level": "error",
+      "code": "A11Y_TILE_SMALL",
+      "text": "Kachel „Umsatz\" ist zu klein (208×261px) (Unter ca. 270×162px ist ein Diagramm praktisch nicht mehr nutzbar. Kachel vergrößern.)",
+      "page": "Übersicht",
+      "visual": "mk_s044g8h"
+    },
+    {
+      "level": "error",
+      "code": "A11Y_TILE_SMALL",
+      "text": "Kachel „Marge\" ist zu klein (208×261px) (Unter ca. 270×162px ist ein Diagramm praktisch nicht mehr nutzbar. Kachel vergrößern.)",
+      "page": "Übersicht",
+      "visual": "mk_jo15zgm"
+    },
+    {
+      "level": "error",
+      "code": "A11Y_TILE_SMALL",
+      "text": "Kachel „Kosten\" ist zu klein (208×261px) (Unter ca. 270×162px ist ein Diagramm praktisch nicht mehr nutzbar. Kachel vergrößern.)",
+      "page": "Übersicht",
+      "visual": "mk_3lns1gl"
+    },
+    {
+      "level": "error",
+      "code": "A11Y_TILE_SMALL",
+      "text": "Kachel „Aufträge\" ist zu klein (208×261px) (Unter ca. 270×162px ist ein Diagramm praktisch nicht mehr nutzbar. Kachel vergrößern.)",
+      "page": "Übersicht",
+      "visual": "mk_szkc6vz"
+    },
+    {
+      "level": "info",
+      "code": "REPORT_NO_AUDIENCE",
+      "text": "Berichtskopf: Zielgruppe fehlt",
+      "page": null,
+      "visual": null
+    },
+    {
+      "level": "info",
+      "code": "REPORT_NO_DECISION",
+      "text": "Berichtskopf: Entscheidung fehlt",
+      "page": null,
+      "visual": null
+    }
+  ],
+  "warnings": [
+    "Seite „Übersicht\": Kachel „Umsatz\" ist zu klein (208×261px) (Unter ca. 270×162px ist ein Diagramm praktisch nicht mehr nutzbar. Kachel vergrößern.)",
+    "Seite „Übersicht\": Kachel „Marge\" ist zu klein (208×261px) (Unter ca. 270×162px ist ein Diagramm praktisch nicht mehr nutzbar. Kachel vergrößern.)",
+    "Seite „Übersicht\": Kachel „Kosten\" ist zu klein (208×261px) (Unter ca. 270×162px ist ein Diagramm praktisch nicht mehr nutzbar. Kachel vergrößern.)",
+    "Seite „Übersicht\": Kachel „Aufträge\" ist zu klein (208×261px) (Unter ca. 270×162px ist ein Diagramm praktisch nicht mehr nutzbar. Kachel vergrößern.)"
+  ]
+}

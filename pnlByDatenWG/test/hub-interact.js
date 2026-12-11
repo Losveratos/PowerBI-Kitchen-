@@ -100,6 +100,10 @@ function check(label, cond, detail) {
         T.page = (id) => { const h = T.q(id, '[data-pnl="hub"]'); return h ? h.getAttribute("data-hub-page") : null; };
         T.raw = (id) => /UI_[A-Za-z0-9]+|Enum_|Role_/.test(T.box(id).textContent);
         T.statement = (o) => dv(o);
+        // UX review 12/2026 (task F): the demo rows with only these roles bound (bound required roles
+        // without rows now show "no data", so pages that read bound roles are reached over real rows)
+        T.only = (roles) => (o) => { const d = dv(o); const keep = (c) => roles.some(r => c.source.roles[r]);
+            return { ...d, categorical: { categories: d.categorical.categories.filter(keep), values: d.categorical.values.filter(keep) } }; };
     });
 
     // ================================================================== H · the hub
@@ -884,22 +888,26 @@ function check(label, cond, detail) {
         T.key("s1", "hub", "Escape");
         out.escHome = T.page("s1");
         out.escFocus = document.activeElement && document.activeElement.getAttribute("data-pnl");
-        // live ticks: half bound (levels + AC + PL) — the host sends the bound columns, no rows yet
-        const st2 = T.mk("s2", cols(["levels", "ac", "pl"]), {}, { viewMode: 1, locale: "de-DE" });
-        T.click("s2", "hub-start");
+        // live ticks: levels + AC + PL bound. Since task F (UX review 12/2026) bound required roles
+        // without rows show "no data", so the checklist is read through ☰ Start over rows with these roles
+        T.mk("s2", T.only(["levels", "ac", "pl"]), {}, { viewMode: 1, locale: "de-DE" });
+        T.click("s2", "hub-open"); T.click("s2", "hub-start");
         out.ticks1 = ticks("s2");
         out.step1Done = T.q("s2", '[data-pnl="go-step-1"]').getAttribute("data-done");
-        // ② jump into the gallery, pick: the step is done (the pick is saved), nothing else persisted
-        T.click("s2", "go-templates"); await T.ready("s2");
-        out.toGallery = T.page("s2");
-        T.click("s2", "tpl-T03A");
-        T.click("s2", "hub-back"); T.click("s2", "hub-start");
-        out.step2 = T.q("s2", '[data-pnl="go-step-2"]').getAttribute("data-done");
-        out.tplState = T.q("s2", '[data-pnl="go-tpl-state"]').textContent;
+        // ② jump into the gallery, pick: the step is done (the pick is saved), nothing else persisted;
+        // half bound (levels + PL, AC still missing): the start page as before
+        const st2 = T.mk("s2b", cols(["levels", "pl"]), {}, { viewMode: 1, locale: "de-DE" });
+        T.click("s2b", "hub-start");
+        T.click("s2b", "go-templates"); await T.ready("s2b");
+        out.toGallery = T.page("s2b");
+        T.click("s2b", "tpl-T03A");
+        T.click("s2b", "hub-back"); T.click("s2b", "hub-start");
+        out.step2 = T.q("s2b", '[data-pnl="go-step-2"]').getAttribute("data-done");
+        out.tplState = T.q("s2b", '[data-pnl="go-tpl-state"]').textContent;
         out.persists2 = st2.persists.length;
         // "all fields explained" opens the field guide
-        T.click("s2", "go-fields");
-        out.toFields = T.page("s2");
+        T.click("s2b", "go-fields");
+        out.toFields = T.page("s2b");
         // ③ fine tuning ticks from the pane: house terms, thresholds, decimals
         T.mk("s3", T.empty, { labels: { labelAc: "Ist" }, columns: { thresholds: true }, numbers: { decimals: 0 } }, { viewMode: 1 });
         T.click("s3", "hub-start");
@@ -933,8 +941,9 @@ function check(label, cond, detail) {
     const F = await ev(async () => {
         const T = window.__T; const out = {};
         const cols = (roles) => (o) => ({ metadata: { objects: o, columns: roles.map(r => ({ roles: { [r]: true }, displayName: r })) }, categorical: { categories: [], values: [] } });
-        T.mk("f1", cols(["levels", "ac", "py", "comment"]), {}, { viewMode: 1, locale: "de-DE" });
-        T.click("f1", "hub-tile-fields");
+        // task F: bound required roles without rows show "no data": the field guide over rows with these roles
+        T.mk("f1", T.only(["levels", "ac", "py", "comment"]), {}, { viewMode: 1, locale: "de-DE" });
+        T.click("f1", "hub-open"); T.click("f1", "hub-tile-fields");
         out.v14 = T.q("f1", '[data-pnl="field-guide"]').getAttribute("data-fg");
         out.roles = T.qa("f1", '[data-pnl^="fr-"]').map(m => m.getAttribute("data-pnl").slice(3));
         out.on = T.qa("f1", '[data-pnl^="fr-"][data-on="1"]').map(m => m.getAttribute("data-pnl").slice(3)).sort();

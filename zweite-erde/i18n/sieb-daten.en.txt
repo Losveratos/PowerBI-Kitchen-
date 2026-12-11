@@ -1,0 +1,626 @@
+# Englische Beschriftungen des Planeten-Siebs aus build_analyse.py (sieb-daten.js): Merkmale, Kategorien, Hilfetexte und
+# die Stufen des Wegs. Gesucht wird nach dem deutschen Text. build_analyse.py schreibt daraus
+# assets/zweite-erde/sieb-labels.en.js und bricht ab, wenn ein deutscher Text fehlt oder ein Eintrag nicht mehr gebraucht wird.
+
+=== daten.merkmal.urteil
+--- de
+Urteil
+--- en
+Verdict
+
+=== daten.merkmal.ausschluss
+--- de
+Ausschlussgrund
+--- en
+Exclusion reason
+
+=== daten.merkmal.entfernung
+--- de
+Entfernung
+--- en
+Distance
+
+=== daten.merkmal.stern
+--- de
+Sternklasse
+--- en
+Star class
+
+=== daten.merkmal.datenlage
+--- de
+Datenlage
+--- en
+Data basis
+
+=== daten.merkmal.methode
+--- de
+Entdeckung
+--- en
+Discovery method
+
+=== daten.merkmal.groesse
+--- de
+Größe
+--- en
+Size
+
+=== daten.merkmal.schwerkraft
+--- de
+Schwerkraft
+--- en
+Gravity
+
+=== daten.merkmal.licht
+--- de
+Sternenlicht
+--- en
+Starlight
+
+=== daten.merkmal.chance
+--- de
+Chance
+--- en
+Chance
+
+=== daten.merkmal.szenarien
+--- de
+Gesteinsannahmen
+--- en
+Rocky assumptions
+
+=== daten.merkmal.guete
+--- de
+Mindestgüte
+--- en
+Minimum score
+
+=== daten.merkmal.stufe
+--- de
+Shortlist-Stufe
+--- en
+Shortlist tier
+
+=== daten.kategorie.1
+--- de
+sicher ausgeschlossen
+--- en
+Certainly excluded
+
+=== daten.kategorie.2
+--- de
+nicht bewertbar
+--- en
+Not assessable
+
+=== daten.kategorie.3
+--- de
+eher nicht
+--- en
+Unlikely
+
+=== daten.kategorie.4
+--- de
+Kandidat
+--- en
+Candidate
+
+=== daten.kategorie.5
+--- de
+zu heiß
+--- en
+Too hot
+
+=== daten.kategorie.6
+--- de
+kein fester Boden
+--- en
+No solid ground
+
+=== daten.kategorie.7
+--- de
+zu kalt
+--- en
+Too cold
+
+# „Un­suit­able“ enthält weiche Trennstriche (U+00AD): in den schmalen Fächern auf dem Handy trennt der Browser sonst mitten im Wort.
+=== daten.kategorie.8
+--- de
+Stern ungeeignet
+--- en
+Un­suit­able star
+
+=== daten.kategorie.9
+--- de
+Schwerkraft über 4 g
+--- en
+Gravity above 4 g
+
+=== daten.kategorie.10
+--- de
+luftlos
+--- en
+Airless
+
+=== daten.kategorie.11
+--- de
+mehrere Grenzen zusammen
+--- en
+Several limits combined
+
+=== daten.kategorie.12
+--- de
+nicht ausgeschlossen
+--- en
+Not excluded
+
+=== daten.kategorie.13
+--- de
+bis 20 Lichtjahre
+--- en
+Up to 20 light-years
+
+=== daten.kategorie.14
+--- de
+20 bis 50
+--- en
+20 to 50
+
+=== daten.kategorie.15
+--- de
+50 bis 100
+--- en
+50 to 100
+
+=== daten.kategorie.16
+--- de
+100 bis 500
+--- en
+100 to 500
+
+=== daten.kategorie.17
+--- de
+über 500
+--- en
+Over 500
+
+=== daten.kategorie.18
+--- de
+unbekannt
+--- en
+Unknown
+
+=== daten.kategorie.19
+--- de
+roter Zwerg (M)
+--- en
+Red dwarf (M)
+
+=== daten.kategorie.20
+--- de
+oranger Zwerg (K)
+--- en
+Orange dwarf (K)
+
+=== daten.kategorie.21
+--- de
+sonnenähnlich (G)
+--- en
+Sun-like (G)
+
+=== daten.kategorie.22
+--- de
+heller (F)
+--- en
+Brighter (F)
+
+=== daten.kategorie.23
+--- de
+sehr heiß (A/B)
+--- en
+Very hot (A/B)
+
+=== daten.kategorie.24
+--- de
+Radius und Masse gemessen
+--- en
+Radius and mass measured
+
+=== daten.kategorie.25
+--- de
+nur Radius gemessen
+--- en
+Only radius measured
+
+=== daten.kategorie.26
+--- de
+nur Masse bekannt
+--- en
+Only mass known
+
+=== daten.kategorie.27
+--- de
+weder Radius noch Masse
+--- en
+Neither radius nor mass
+
+=== daten.kategorie.28
+--- de
+Radialgeschwindigkeit
+--- en
+Radial velocity
+
+=== daten.kategorie.29
+--- de
+Mikrolinse
+--- en
+Microlensing
+
+=== daten.kategorie.30
+--- de
+Direktaufnahme
+--- en
+Direct imaging
+
+=== daten.kategorie.31
+--- de
+andere
+--- en
+Other
+
+=== daten.kategorie.32
+--- de
+bis 1,6 Erdradien
+--- en
+Up to 1.6 Earth radii
+
+=== daten.kategorie.33
+--- de
+1,6 bis 3
+--- en
+1.6 to 3
+
+=== daten.kategorie.34
+--- de
+3 bis 8
+--- en
+3 to 8
+
+=== daten.kategorie.35
+--- de
+über 8
+--- en
+Over 8
+
+=== daten.kategorie.36
+--- de
+unter 0,8 g
+--- en
+Below 0.8 g
+
+=== daten.kategorie.37
+--- de
+0,8 bis 1,2 g
+--- en
+0.8 to 1.2 g
+
+=== daten.kategorie.38
+--- de
+1,2 bis 2 g
+--- en
+1.2 to 2 g
+
+=== daten.kategorie.39
+--- de
+2 bis 4 g
+--- en
+2 to 4 g
+
+=== daten.kategorie.40
+--- de
+über 4 g
+--- en
+Above 4 g
+
+=== daten.kategorie.41
+--- de
+unter 0,25× Erde
+--- en
+Below 0.25× Earth
+
+=== daten.kategorie.42
+--- de
+0,25 bis 2× (wie Erde)
+--- en
+0.25 to 2× (like Earth)
+
+=== daten.kategorie.43
+--- de
+2 bis 10×
+--- en
+2 to 10×
+
+=== daten.kategorie.44
+--- de
+10 bis 100×
+--- en
+10 to 100×
+
+=== daten.kategorie.45
+--- de
+über 100×
+--- en
+Over 100×
+
+=== daten.kategorie.46
+--- de
+unter 5 %
+--- en
+Below 5%
+
+=== daten.kategorie.47
+--- de
+5 bis 25 %
+--- en
+5 to 25%
+
+=== daten.kategorie.48
+--- de
+25 bis 50 %
+--- en
+25 to 50%
+
+=== daten.kategorie.49
+--- de
+50 bis 75 %
+--- en
+50 to 75%
+
+=== daten.kategorie.50
+--- de
+ab 75 %
+--- en
+75% and above
+
+=== daten.kategorie.51
+--- de
+Kandidat in allen drei
+--- en
+Candidate in all three
+
+=== daten.kategorie.52
+--- de
+in zwei
+--- en
+In two
+
+=== daten.kategorie.53
+--- de
+nur in der großzügigen
+--- en
+Only in the generous one
+
+=== daten.kategorie.54
+--- de
+in keiner
+--- en
+In none
+
+=== daten.kategorie.55
+--- de
+nicht im Rennen
+--- en
+Not in the race
+
+=== daten.kategorie.56
+--- de
+ab 50 im schlechtesten Fall
+--- en
+50+ in the worst case
+
+=== daten.kategorie.57
+--- de
+25 bis 50
+--- en
+25 to 50
+
+=== daten.kategorie.58
+--- de
+unter 25
+--- en
+Below 25
+
+=== daten.kategorie.59
+--- de
+A · Kern
+--- en
+A · Core
+
+=== daten.kategorie.60
+--- de
+B · erweitert
+--- en
+B · Extended
+
+=== daten.kategorie.61
+--- de
+C · beobachten
+--- en
+C · Watch
+
+=== daten.kategorie.62
+--- de
+keine Stufe
+--- en
+No tier
+
+=== daten.hilfe.1
+--- de
+sicher: in mindestens 95 % der Ziehungen eine harte Grenze verletzt · Kandidat: Chance ab 50 %
+--- en
+certainly: a hard limit violated in at least 95% of the draws · candidate: chance of 50% or more
+
+=== daten.hilfe.2
+--- de
+jeder Planet zählt bei der ersten Grenze in der Reihenfolge zu heiß, kein fester Boden, zu kalt, Stern, Schwerkraft, luftlos
+--- en
+each planet counts at the first limit in the order too hot, no solid ground, too cold, star, gravity, airless
+
+=== daten.hilfe.3
+--- de
+Entfernung des Systems von der Sonne in Lichtjahren
+--- en
+distance of the system from the Sun in light-years
+
+=== daten.hilfe.4
+--- de
+grobe Klasse aus der Temperatur des Sterns
+--- en
+rough class from the temperature of the star
+
+=== daten.hilfe.5
+--- de
+nur wenn beides gemessen ist, ist die Schwerkraft ein Messwert
+--- en
+only if both are measured is gravity a measured value
+
+=== daten.hilfe.6
+--- de
+das Verfahren bestimmt, was man über den Planeten weiß
+--- en
+the method determines what is known about the planet
+
+=== daten.hilfe.7
+--- de
+Radius (Median der Ziehungen): bis 1,6 wahrscheinlich Gestein, bis 3 Grauzone, darüber Gas- oder Eishülle
+--- en
+radius (median of the draws): up to 1.6 probably rocky, up to 3 gray zone, above that a gas or ice envelope
+
+=== daten.hilfe.8
+--- de
+Schwerkraft an der Oberfläche (Median der Ziehungen); meist geschätzt, nicht gemessen
+--- en
+surface gravity (median of the draws); mostly estimated, not measured
+
+=== daten.hilfe.9
+--- de
+über die Bahn gemittelte Einstrahlung im Vergleich zur Erde
+--- en
+insolation averaged over the orbit, compared with Earth
+
+=== daten.hilfe.10
+--- de
+Anteil der Ziehungen ohne harte Grenze und mit Gestein; keine Wahrscheinlichkeit für Bewohnbarkeit
+--- en
+share of draws without a hard limit and with rock; not a probability of habitability
+
+=== daten.hilfe.11
+--- de
+ab welcher Größe ein Planet kein Gestein mehr ist, rechnen wir streng, mittel und großzügig
+--- en
+the size above which a planet is no longer rocky is calculated in a strict, a base and a generous version
+
+=== daten.hilfe.12
+--- de
+kleinster Erwartungswert über sechs Rechnungen (drei Gesteinsannahmen, mit und ohne Atmosphärennote)
+--- en
+lowest expected score across six calculations (three rocky assumptions, with and without the atmosphere score)
+
+=== daten.hilfe.13
+--- de
+A: Kandidat in allen drei Gesteinsannahmen und ohne Datenwarnung · B: Kandidat in der mittleren Annahme · C: nur in der großzügigen
+--- en
+A: candidate in all three rocky assumptions and no data warning · B: candidate in the base assumption · C: only in the generous one
+
+=== daten.weg.1
+--- de
+Alle Planeten
+--- en
+All planets
+
+=== daten.weg.2
+--- de
+Jeder Punkt ist ein bestätigter Planet aus dem NASA Exoplanet Archive. Noch ist nichts sortiert.
+--- en
+Each dot is a confirmed planet from the NASA Exoplanet Archive. Nothing is sorted yet.
+
+=== daten.weg.3
+--- de
+Harte Ausschlüsse einfärben
+--- en
+Color the hard exclusions
+
+=== daten.weg.4
+--- de
+Jetzt trägt jeder Punkt die Farbe der ersten Grenze, die er sicher verletzt. Gelb bleibt, was keine verletzt.
+--- en
+Now each dot takes the color of the first limit it certainly violates. Planets that violate none stay yellow.
+
+=== daten.weg.5
+--- de
+Nach Ausschlussgrund sortieren
+--- en
+Sort by exclusion reason
+
+=== daten.weg.6
+--- de
+Dieselben Punkte, in Fächer sortiert. Die Fläche eines Stapels entspricht der Zahl der Planeten.
+--- en
+The same dots, sorted into bins. The area of a stack corresponds to the number of planets.
+
+=== daten.weg.7
+--- de
+Ausgeschlossene heraus
+--- en
+Remove the excluded
+
+=== daten.weg.8
+--- de
+Wer sicher eine harte Grenze verletzt, fällt weg. Übrig bleiben Planeten ohne sicheren Ausschluss.
+--- en
+Planets that certainly violate a hard limit drop out. What remains are the planets without certain exclusion.
+
+=== daten.weg.9
+--- de
+Nur bewertbare
+--- en
+Assessable only
+
+=== daten.weg.10
+--- de
+Ohne Einstrahlung, Sterntemperatur oder Größe ist kein Urteil möglich. Der Rest, sortiert nach Chance.
+--- en
+Without insolation, star temperature or size, no verdict is possible. The rest, sorted by chance.
+
+=== daten.weg.11
+--- de
+Kandidaten
+--- en
+Candidates
+
+=== daten.weg.12
+--- de
+Chance ab 50 %. Die Fächer zeigen, ob ein Planet auch bei strengerer Annahme über Gestein Kandidat bleibt.
+--- en
+Chance of 50% or more. The bins show whether a planet stays a candidate under a stricter rocky assumption too.
+
+=== daten.weg.13
+--- de
+Belastbar: Stufe A
+--- en
+Robust: tier A
+
+=== daten.weg.14
+--- de
+Kandidat in allen drei Gesteinsannahmen, nicht umstritten, keine widersprüchlichen Katalogwerte. Sortiert nach Entfernung.
+--- en
+Candidate in all three rocky assumptions, not disputed, no conflicting catalog values. Sorted by distance.
+
+=== daten.weg.15
+--- de
+Dazu ein Erwartungswert von mindestens 50, auch in der ungünstigsten der sechs Rechnungen. Das ist der Vorschlag für die Shortlist.
+--- en
+In addition, an expected score of at least 50, even in the least favorable of the six calculations. This is the proposal for the shortlist.
+
+=== gleich
+--- liste
+Transit

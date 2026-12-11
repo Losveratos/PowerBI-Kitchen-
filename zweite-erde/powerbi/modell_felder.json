@@ -1,0 +1,538 @@
+{
+  "tables": [
+    {
+      "name": "Planets",
+      "columns": [
+        {
+          "name": "Planet",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Planet DE",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Star",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Group",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Gruppe",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Verdict",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Verdict order"
+        },
+        {
+          "name": "Urteil",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Verdict order"
+        },
+        {
+          "name": "Verdict order",
+          "dataType": "int64",
+          "formatString": null,
+          "isHidden": true
+        },
+        {
+          "name": "Exclusion reason",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Exclusion order"
+        },
+        {
+          "name": "Ausschlussgrund",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Exclusion order"
+        },
+        {
+          "name": "Exclusion order",
+          "dataType": "int64",
+          "formatString": null,
+          "isHidden": true
+        },
+        {
+          "name": "Distance class",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Distance order"
+        },
+        {
+          "name": "Entfernungsklasse",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Distance order"
+        },
+        {
+          "name": "Distance order",
+          "dataType": "int64",
+          "formatString": null,
+          "isHidden": true
+        },
+        {
+          "name": "Star class",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Star order"
+        },
+        {
+          "name": "Sternklasse",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Star order"
+        },
+        {
+          "name": "Star order",
+          "dataType": "int64",
+          "formatString": null,
+          "isHidden": true
+        },
+        {
+          "name": "Discovery method",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Discovery order"
+        },
+        {
+          "name": "Entdeckung",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Discovery order"
+        },
+        {
+          "name": "Discovery order",
+          "dataType": "int64",
+          "formatString": null,
+          "isHidden": true
+        },
+        {
+          "name": "Data basis",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Data order"
+        },
+        {
+          "name": "Datenlage",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Data order"
+        },
+        {
+          "name": "Data order",
+          "dataType": "int64",
+          "formatString": null,
+          "isHidden": true
+        },
+        {
+          "name": "Composition",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Composition order"
+        },
+        {
+          "name": "Zusammensetzung",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Composition order"
+        },
+        {
+          "name": "Composition order",
+          "dataType": "int64",
+          "formatString": null,
+          "isHidden": true
+        },
+        {
+          "name": "Shortlist tier",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Tier order"
+        },
+        {
+          "name": "Shortlist-Stufe",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Tier order"
+        },
+        {
+          "name": "Tier order",
+          "dataType": "int64",
+          "formatString": null,
+          "isHidden": true
+        },
+        {
+          "name": "Shortlist group",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Shortlist group order"
+        },
+        {
+          "name": "Shortlist-Gruppe",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Shortlist group order"
+        },
+        {
+          "name": "Shortlist group order",
+          "dataType": "int64",
+          "formatString": null,
+          "isHidden": true
+        },
+        {
+          "name": "Notes",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Hinweise",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Score range",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Gravity range",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Schwerkraftspanne",
+          "dataType": "string",
+          "formatString": null
+        },
+        {
+          "name": "Distance ly",
+          "dataType": "double",
+          "formatString": "#,##0.0"
+        },
+        {
+          "name": "Distance ly min",
+          "dataType": "double",
+          "formatString": "#,##0.0"
+        },
+        {
+          "name": "Distance ly max",
+          "dataType": "double",
+          "formatString": "#,##0.0"
+        },
+        {
+          "name": "Radius",
+          "dataType": "double",
+          "formatString": "#,##0.00"
+        },
+        {
+          "name": "Mass",
+          "dataType": "double",
+          "formatString": "#,##0.00"
+        },
+        {
+          "name": "Gravity",
+          "dataType": "double",
+          "formatString": "0.00"
+        },
+        {
+          "name": "Gravity low",
+          "dataType": "double",
+          "formatString": "0.00"
+        },
+        {
+          "name": "Gravity high",
+          "dataType": "double",
+          "formatString": "0.00"
+        },
+        {
+          "name": "Insolation",
+          "dataType": "double",
+          "formatString": "#,##0.000"
+        },
+        {
+          "name": "Chance",
+          "dataType": "double",
+          "formatString": "0 %"
+        },
+        {
+          "name": "Chance strict",
+          "dataType": "double",
+          "formatString": "0 %"
+        },
+        {
+          "name": "Chance generous",
+          "dataType": "double",
+          "formatString": "0 %"
+        },
+        {
+          "name": "Quality",
+          "dataType": "double",
+          "formatString": "0.0"
+        },
+        {
+          "name": "Quality low",
+          "dataType": "double",
+          "formatString": "0.0"
+        },
+        {
+          "name": "Quality high",
+          "dataType": "double",
+          "formatString": "0.0"
+        },
+        {
+          "name": "Score",
+          "dataType": "double",
+          "formatString": "0.0"
+        },
+        {
+          "name": "Score without atmosphere",
+          "dataType": "double",
+          "formatString": "0.0"
+        },
+        {
+          "name": "Score min",
+          "dataType": "double",
+          "formatString": "0.0"
+        },
+        {
+          "name": "Score max",
+          "dataType": "double",
+          "formatString": "0.0"
+        },
+        {
+          "name": "Rank",
+          "dataType": "int64",
+          "formatString": "0"
+        },
+        {
+          "name": "Rank without atmosphere",
+          "dataType": "int64",
+          "formatString": "0"
+        },
+        {
+          "name": "Rank best",
+          "dataType": "int64",
+          "formatString": "0"
+        },
+        {
+          "name": "Rank worst",
+          "dataType": "int64",
+          "formatString": "0"
+        },
+        {
+          "name": "Top 10 share",
+          "dataType": "double",
+          "formatString": "0 %"
+        },
+        {
+          "name": "Rocky probability",
+          "dataType": "double",
+          "formatString": "0 %"
+        },
+        {
+          "name": "Discovery year",
+          "dataType": "int64",
+          "formatString": "0"
+        },
+        {
+          "name": "Radius measured",
+          "dataType": "boolean",
+          "formatString": null
+        },
+        {
+          "name": "Gravity measured",
+          "dataType": "boolean",
+          "formatString": null
+        },
+        {
+          "name": "Gravity plausible",
+          "dataType": "boolean",
+          "formatString": null
+        },
+        {
+          "name": "In catalog chart",
+          "dataType": "boolean",
+          "formatString": null
+        },
+        {
+          "name": "On shortlist",
+          "dataType": "boolean",
+          "formatString": null
+        },
+        {
+          "name": "Disputed",
+          "dataType": "boolean",
+          "formatString": null
+        }
+      ],
+      "measures": []
+    },
+    {
+      "name": "Key figures",
+      "columns": [
+        {
+          "name": "Placeholder",
+          "dataType": "string",
+          "formatString": null,
+          "isHidden": true
+        }
+      ],
+      "measures": [
+        {
+          "name": "Planets",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\" )",
+          "formatString": "#,##0"
+        },
+        {
+          "name": "Certainly excluded",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[Verdict] = \"Certainly excluded\" )",
+          "formatString": "#,##0"
+        },
+        {
+          "name": "Not assessable",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[Verdict] = \"Not assessable\" )",
+          "formatString": "#,##0"
+        },
+        {
+          "name": "Unlikely",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[Verdict] = \"Unlikely\" )",
+          "formatString": "#,##0"
+        },
+        {
+          "name": "Candidates",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[Verdict] = \"Candidate\" )",
+          "formatString": "#,##0"
+        },
+        {
+          "name": "Still in the race",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[Exclusion reason] = \"Not excluded\" )",
+          "formatString": "#,##0"
+        },
+        {
+          "name": "Shortlisted",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[On shortlist] = TRUE () )",
+          "formatString": "#,##0"
+        },
+        {
+          "name": "Share excluded",
+          "dax": "DIVIDE ( [Certainly excluded], [Planets] )",
+          "formatString": "0 %"
+        },
+        {
+          "name": "Candidates strict",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[Verdict] IN { \"Candidate\", \"Unlikely\" }, Planets[Chance strict] >= 0.5 )",
+          "formatString": "#,##0"
+        },
+        {
+          "name": "Candidates generous",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[Verdict] IN { \"Candidate\", \"Unlikely\" }, Planets[Chance generous] >= 0.5 )",
+          "formatString": "#,##0"
+        },
+        {
+          "name": "Nearest distance ly",
+          "dax": "CALCULATE ( MIN ( Planets[Distance ly] ), Planets[Group] = \"Exoplanet\" )",
+          "formatString": "#,##0.0"
+        },
+        {
+          "name": "Measured gravity",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[Gravity plausible] = TRUE () )",
+          "formatString": "#,##0"
+        },
+        {
+          "name": "Average score",
+          "dax": "CALCULATE ( AVERAGE ( Planets[Score] ), Planets[Group] = \"Exoplanet\" )",
+          "formatString": "0.0"
+        },
+        {
+          "name": "Planets in chart",
+          "dax": "CALCULATE ( COUNTROWS ( Planets ), Planets[Group] = \"Exoplanet\", Planets[In catalog chart] = TRUE () )",
+          "formatString": "#,##0"
+        }
+      ]
+    },
+    {
+      "name": "Sieve steps",
+      "columns": [
+        {
+          "name": "Step order",
+          "dataType": "int64",
+          "formatString": "0",
+          "isHidden": true
+        },
+        {
+          "name": "Step",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Step order"
+        },
+        {
+          "name": "Schritt",
+          "dataType": "string",
+          "formatString": null,
+          "sortByColumn": "Step order"
+        },
+        {
+          "name": "Remaining",
+          "dataType": "int64",
+          "formatString": "#,##0"
+        }
+      ],
+      "measures": [],
+      "rows": [
+        {
+          "Step order": 1,
+          "Step": "All planets",
+          "Schritt": "Alle Planeten",
+          "Remaining": 6470
+        },
+        {
+          "Step order": 2,
+          "Step": "Not too hot",
+          "Schritt": "Nicht zu heiß",
+          "Remaining": 1127
+        },
+        {
+          "Step order": 3,
+          "Step": "Solid ground possible",
+          "Schritt": "Fester Boden möglich",
+          "Remaining": 364
+        },
+        {
+          "Step order": 4,
+          "Step": "Not certainly excluded",
+          "Schritt": "Nicht sicher ausgeschlossen",
+          "Remaining": 318
+        },
+        {
+          "Step order": 5,
+          "Step": "Assessable",
+          "Schritt": "Bewertbar",
+          "Remaining": 171
+        },
+        {
+          "Step order": 6,
+          "Step": "Candidates",
+          "Schritt": "Kandidaten",
+          "Remaining": 33
+        },
+        {
+          "Step order": 7,
+          "Step": "Shortlist",
+          "Schritt": "Shortlist",
+          "Remaining": 13
+        }
+      ]
+    }
+  ]
+}

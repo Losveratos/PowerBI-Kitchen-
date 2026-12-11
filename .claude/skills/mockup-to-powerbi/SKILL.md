@@ -116,7 +116,11 @@ geht auch allein, ohne PBIP.
    ```
    Das Tool zeigt die Anzahl nativer und ChartKitchen-Visuals je Seite im
    Export-Dialog an.
-3. **Welche Spec-Version?** `meta.specVersion`. 3 = aktuell (stabile IDs, Hash,
+3. **Welche Spec-Version?** `meta.specVersion`. **4 = MockupKitchen 1.0**, der
+   eingefrorene Vertrag: Inhalt wie v3 mit allem aus 0.4 bis 0.13, Schema
+   geschlossen (unbekannte Schlüssel sind ein Befund, eigene nur mit `x-`),
+   Ansichten und Visual-Wechsel zählen zum Hash und werden als Lesezeichen
+   gebaut. 3 = Tool 0.3 bis 0.13 (stabile IDs, Hash,
    Berichtskopf, Analyse-Block, Issues; ab Tool 0.4.1 zusätzlich Small
    Multiples, Achse per Feldparameter, die nativen Klassiker `ncolumn`/`nbar`/
    `nline`/`ndonut` und `zones.header.navOn`; ab 0.4.3/0.4.4 Typografie,
@@ -125,16 +129,16 @@ geht auch allein, ohne PBIP.
    sichtbare Kopf oder `""`, dazu `titleShown`, `displayName`, die wirksame
    Δ-Basis in `analysis.deltaBasis` und der Block `display.*` mit gezeigten
    Szenarien, gezeichneten Δ-Ebenen, Zahlenformat und Schriftgrößen), 2 = mehrseitig mit
-   `design`/`links`, 1 = alte einseitige Fassung. Alle drei werden gelesen; v1/v2 werden intern
-   auf v3 gehoben. Eine **höhere** Hauptversion bricht ab — dann ist das Tool
+   `design`/`links`, 1 = alte einseitige Fassung. Alle vier werden gelesen; v3 wird
+   auf v4 gehoben (gleiche Felder, v3-Hash bleibt), v1/v2 intern aufgebaut. Eine
+   **höhere** Hauptversion (5) bricht ab — dann ist das Tool
    neuer als der Skill, und Raten wäre falsch. Unterschiede in
    [`references/spec-format.md`](references/spec-format.md), die 0.5.5-Felder
    im Abschnitt „Kachel-Anzeige".
 4. **CLIs da?** `pbir --version` (0.9.32 oder neuer), `te --version`. Beide sind
-   Preview. Die erste `te`-Preview ist am 30.09.2026 abgelaufen (`te --version`
-   meldet dann *expired*); die neue läuft bis 31.10.2026 und setzt Eigenschaften
-   mit `-p Name=Wert` statt `-q <Eigenschaft> -i <Wert>`. Welche Form gilt, zeigt
-   `te set --help`.
+   Preview. `te` ab 0.7 setzt Eigenschaften mit `-p Name=Wert` (nicht mehr
+   `-q <Eigenschaft> -i <Wert>`) und benennt mit `te move` statt `te rename`;
+   `model-todos.md` schreibt diese Form. Ablaufdatum zeigt `te --version`.
 5. **ChartKitchen in der Spec?** Wenn `engine == "ck"` vorkommt: Der Konverter
    legt je Kachel einen Slot mit **fertigen Einstellungen** an
    (`chartkitchen-slots.json` → `objects`, `container`, Rollen; Schritt 6).
@@ -244,12 +248,11 @@ Fehlende Felder sind von zweierlei Art:
   Workshop und einen DAX-**Vorschlag** samt fertigem `te add`-Befehl. DAX vom
   Menschen bestätigen lassen, **dann** anlegen:
   ```bash
-  # neue Preview (bis 31.10.2026): Eigenschaften mit -p Name=Wert
-  te add "_Measures/Deckungsbeitrag" -m "<Name>.SemanticModel" -t Measure \
-    -p "expression=[Umsatz] - [Kosten]" \
-    -p "description=Umsatz minus variable Kosten" \
-    -p "formatString=#,##0" --if-not-exists --save
-  # alte Preview: -i "<DAX>" bzw. te set … -q <Eigenschaft> -i <Wert> --save
+  # te ab 0.7: Eigenschaften mit -p Name=Wert
+  te add "_Measures/Deckungsbeitrag" -t Measure --model "<Name>.SemanticModel" \
+    -p Expression="[Umsatz] - [Kosten]" \
+    -p description="Umsatz minus variable Kosten" \
+    -p formatString="#,##0" --if-not-exists --save
   te validate -m "<Name>.SemanticModel" --errors-only
   ```
   Dieselben Ops (anlegen, DAX, Format, Beschreibung, Ordner, Umbenennen) mit
@@ -480,7 +483,13 @@ und Gitter. Details: [`chrome-build.md`](references/chrome-build.md).
   ein ausgeblendetes Panel links (`chrome_menu_bg`, Seiten als `chrome_nav_*`),
   der Burger öffnet es per Lesezeichen „Menü öffnen · Seite"; liegt der Filter
   auch im Burger, zeigt dasselbe Lesezeichen beides. **Gespeicherte Filter**
-  werden `chrome_chip_*` plus je ein Lesezeichen mit Datenzustand. **Handy-Format**
+  werden `chrome_chip_*` plus je ein Lesezeichen mit Datenzustand. **Ansichten**
+  (`pages[].viewGroup`) werden Schaltflächen `chrome_view_*` im Kopfband mit je
+  einem Lesezeichen, das nur die Seite merkt. **Visual-Wechsel**
+  (`visuals[].alternatives`) wird je Fassung ein Visual am selben Platz
+  (`<id>_v<n>`), ein Schaltersatz `<id>_sw<Fassung>_<n>` und ein Lesezeichen
+  (Sichtbarkeit, in Desktop einmal aktualisieren). Rezept in `navigation.md`.
+  **Handy-Format**
   bleibt eine Hochformat-Seite 1080 × 1920 mit den Rechtecken aus der Spec (kein
   Mobiles Layout). Der Plan zeigt das als Freigabe-Schritt `shell` mit den Codes
   `PHONE`, `TABS`, `BURGER_NAV`, `SAVED_FILTERS`, `VIEW_SWITCH`, `TILE_SWITCH`,
@@ -836,13 +845,22 @@ Golden-Vergleich über zwölf Fixtures
 echte Exporte aus MockupKitchen 0.12.1: `v3-mk0121-handy-uebersicht`,
 `v3-mk0121-app-quer-burger`, `v3-mk0121-pbi-handy`; zwei weitere, `chips-aus`
 und `pixelfree`, prüft die Gruppe „Handy und App“),
-Negativtests der Validierung (`kaputt.json`, `v4-zukunft.json` für eine
+Negativtests der Validierung (`kaputt.json`, `v5-zukunft.json` für eine
 unbekannte Hauptversion, doppelte Seitennamen — je einmal mit dem Paket
 `jsonschema` und einmal mit dem eingebauten Validator) sowie Einzelprüfungen
 (Einheiten, Chrome-pt-Regel, ChartKitchen-`objects` gegen die
 `capabilities.json` der `.pbiviz`, KPI-Karte, Kachel-Anzeige). Reine
 Standardbibliothek, kein Power BI nötig. Nach **bewussten** Änderungen an den
 Skripten: `--update`, dann den Diff der Goldens ansehen.
+
+Der **Vertragstest** (Gruppe „Vertrag specVersion 4“) liest die Golden-Specs aus
+`tests/mockup/contract.fixtures/` im Kitchen-Repo (fünf echte Exporte aus
+MockupKitchen, erzeugt mit `node tests/mockup/contract.generate.js`; dieselben
+Dateien übernimmt die dwg cli) und prüft Schema, specHash JS = Python,
+`--validate`/`--plan`, Upgrade 3 nach 4, Abbruch bei 5, jedes Schemafeld in
+`spec-format.md`, Lesezeichen für Ansichten und Visual-Wechsel, Toleranz je Seite
+und die Slicer-Geometrie gegen die pbir-Visuals des Tools. Ohne Kitchen-Repo
+laufen nur die Teile ohne Fixtures.
 
 Die Tests des Live-Runners liegen getrennt unter `mockup-live/tests/run_tests.py`
 (Attrappen für Bridge, `pbir`-Desktop und `te`, rund 11 Minuten).
@@ -905,8 +923,8 @@ Die Tests des Live-Runners liegen getrennt unter `mockup-live/tests/run_tests.py
 
 ## Referenzen
 - [`references/spec-format.md`](references/spec-format.md) — `mockup-spec.json`
-  vollständig (specVersion 1, 2 und 3, dazu die Erweiterungen aus Tool 0.4 und
-  0.4.1): Berichtskopf, Seiten, Design mit Varianz-Palette und Farbsatz, Zonen,
+  vollständig (specVersion 1 bis 4, Vertrag ab MockupKitchen 1.0 mit
+  Feldverzeichnis, dazu die Erweiterungen aus Tool 0.4 und 0.4.1): Berichtskopf, Seiten, Design mit Varianz-Palette und Farbsatz, Zonen,
   Filter-Modi, `header.navOn`, Links, Analyse-Block, **Darstellungsvarianten**
   (0.4.1), **Typografie, Fußleisten-Navigation, Filterbereich mit Slicer-Art und
   Barrierefreiheit** (0.4.3/0.4.4)

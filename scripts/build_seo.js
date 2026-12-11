@@ -22,6 +22,8 @@ const ALIAS = {
   'koelner-raser-story-v1.html': 'koelner-raser-story.html',
   'koelner-raser-story-v2.html': 'koelner-raser-story.html',
   'koeln-raser/story_template.html': 'koelner-raser-story.html',
+  'zweite-erde/story_template.html': 'zweite-erde-story.html',
+  'zweite-erde/analyse_template.html': 'zweite-erde-analyse.html',
   'blog/assets/raser-infografik.html': 'koelner-raser-post.html',
   'pnl-treiberbaum-standalone.html': 'pnl-treiberbaum-demo.html',
 };
@@ -37,6 +39,9 @@ const SOFTWARE = {
     download: ['downloads/fabscan-skill.zip', 'downloads/fabscan_tenant.ipynb'], code: 'https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner' },
 };
 SOFTWARE['fabscan_en.html'] = SOFTWARE['fabscan.html'];
+// dwg cli liegt in einem eigenen Repo (Losveratos/dwg-cli): Version wie dort in package.json und auf der Seite
+SOFTWARE['dwg-cli.html'] = { name: 'dwg cli', version: '0.1.1', os: 'Windows, macOS, Linux (Node.js 20+)', download: [], code: 'https://github.com/Losveratos/dwg-cli' };
+SOFTWARE['dwg-cli_en.html'] = SOFTWARE['dwg-cli.html'];
 
 const urlOf = f => SITE + f.replace(/(^|\/)index\.html$/, '$1');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -95,7 +100,7 @@ function ldFor(f, h) {
     const s = SOFTWARE[f];
     return { ...base, '@type': 'SoftwareApplication', ...page, name: s.name, alternateName: title,
       applicationCategory: 'DeveloperApplication', operatingSystem: s.os,
-      ...(s.version ? { softwareVersion: s.version } : {}), downloadUrl: s.download.map(d => SITE + d),
+      ...(s.version ? { softwareVersion: s.version } : {}), ...(s.download.length ? { downloadUrl: s.download.map(d => SITE + d) } : {}),
       codeRepository: s.code, license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true,
       publisher: ORG, author: { '@id': SITE + '#org' } };
   }

@@ -1,5 +1,33 @@
 # Changelog — P&L Statement byDatenWG
 
+## 1.12.0.0 (2026-12-04): Hinweis ohne Rechenvorzeichen, Leerzustand für Leser
+
+UX-Review vom 03.12.2026, Auftrag F (PL-2), in Power BI Desktop abgenommen. Keine neue Eigenschaft, keine neue
+Rolle. Mit gebundenem Rechenvorzeichen und mit Daten rendert ein Bericht wie 1.11 (DOM-Vergleich aller 150
+Stufen von `test/test.html` gegen das Bundle von main: keine Abweichung).
+
+- **Hinweisstreifen ohne Rechenvorzeichen:** Ist die Rolle `signConvention` nicht gebunden, zeigt der
+  Bearbeitungsmodus (`viewMode` ≥ 1, Interaktionen erlaubt) über dem Titel einen schmalen Streifen: „Kein
+  Rechenvorzeichen gebunden: alle Zeilen zählen als Ertrag. Kostenzeilen brauchen das Feld Rechenvorzeichen
+  (±1).“ Der Knopf „🚀 Loslegen öffnen“ öffnet den Start als Ebene auf der Seite 🚀 Loslegen, ✕ schließt den
+  Streifen für dieses Visual (lokaler Zustand, nichts wird gespeichert). Leser, Export, Abos, die Demo, die
+  Minis des Hubs und Hosts ohne gemeldeten View-Mode (Test-Harness) sehen ihn nie. Die Färbung bleibt
+  unverändert. Texte in de, en, es, ja (`UI_SignHint`, `UI_SignHintGo`, `UI_SignHintGoTip`, `UI_SignHintClose`).
+- **Leerzustand für Leser:** Sind AC und Ebenen oder Konto-ID gebunden und kommen null Zeilen, zeigt das
+  Visual in Lese- und Bearbeitungsmodus „Keine Daten für die aktuelle Auswahl“ (`data-pnl="no-data"`), ohne
+  Hub, ohne Landing-Karte. Bis 1.11 galt das nur, wenn der Host die Spalten leer mitschickte; fehlten die
+  Measure-Spalten oder die Kategorien ganz, erschien im Bearbeitungsmodus der Start-Hub und für Leser die
+  Karte „noch keine Daten“. Eine offene Start-Ebene schließt sich dabei. Ohne gebundene Rollen bleibt alles
+  wie bisher, `emptyState.title` und `body` haben weiter Vorrang.
+- **Wortlaut ohne Schlusspunkt:** `UI_NoData` heißt jetzt in allen Sprachen wie in ChartKitchen und der
+  dwg-App „Keine Daten für die aktuelle Auswahl“ / „No data for the current selection“ (es, ja ebenso ohne
+  Satzzeichen am Ende). Das betrifft auch den Standardtext unter einem eigenen Leer-Titel.
+- Tests: `npm run test:signhint` (42 Prüfungen, vorher 25 bzw. 11 rot). `hub-interact` S und F erreichen
+  Checkliste und Feld-Intro jetzt über „☰ Start“ auf echten Zeilen, weil gebundene Pflichtrollen ohne Zeilen
+  den Leerzustand zeigen.
+
+Paket `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.12.0.0.pbiviz`, 259 526 Byte, SHA-256 `d1a72b22142f94d574412619db9a1c67c214538ddb036e4bed10a9f9f0df3243` (gebaut aus einer LF-Arbeitskopie dieses Stands). Paketprüfung: 0 Treffer der Sicherheitsmuster in Quelle und Bundle, `privileges` und `externalJS` leer, `npm audit --omit=dev` ohne Befund.
+
 ## 1.11.0.0 (2026-11-29): Tabellentypen, neutrale Abweichung, Schwarzweiß-Druck, Kommentare im Bericht
 
 Welle 5 aus dem Best-in-Class-Abgleich (Punkte 10, 3 und der P&L-Anteil an 5, 8 und 14). IBCS dient nur als

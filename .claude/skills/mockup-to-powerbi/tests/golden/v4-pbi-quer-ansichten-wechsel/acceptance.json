@@ -1,0 +1,901 @@
+{
+  "generated": "<zeitstempel>",
+  "report": "Test.Report",
+  "specHash": "95942c58",
+  "specName": "Vertrag · Power BI quer",
+  "tolerance": 1,
+  "pages": [
+    {
+      "name": "Übersicht",
+      "background": "#F4F4F1",
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "visuals": [
+        {
+          "name": "chrome_header_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 84
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 83,
+            "w": 1920,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_logo",
+          "type": "shape",
+          "rect": {
+            "x": 24,
+            "y": 19,
+            "w": 132,
+            "h": 45
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 1767,
+            "y": 20,
+            "w": 129,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_view_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 455,
+            "y": 22,
+            "w": 129,
+            "h": 40
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_view_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 584,
+            "y": 22,
+            "w": 129,
+            "h": 40
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_title",
+          "type": "shape",
+          "rect": {
+            "x": 177,
+            "y": 11,
+            "w": 251,
+            "h": 37
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_subtitle",
+          "type": "shape",
+          "rect": {
+            "x": 177,
+            "y": 48,
+            "w": 251,
+            "h": 24
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_chip_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 24,
+            "y": 91,
+            "w": 115,
+            "h": 30
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_chip_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 148,
+            "y": 91,
+            "w": 152,
+            "h": 30
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_sw1_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 779,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_sw1_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 853,
+            "y": 348,
+            "w": 82,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_sw1_3",
+          "type": "actionButton",
+          "rect": {
+            "x": 935,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_sw2_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 779,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_sw2_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 853,
+            "y": 348,
+            "w": 82,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_sw2_3",
+          "type": "actionButton",
+          "rect": {
+            "x": 935,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_sw3_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 779,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_sw3_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 853,
+            "y": 348,
+            "w": 82,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_sw3_3",
+          "type": "actionButton",
+          "rect": {
+            "x": 935,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_bg",
+          "type": "shape",
+          "rect": {
+            "x": 1620,
+            "y": 129,
+            "w": 300,
+            "h": 915
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_rule",
+          "type": "shape",
+          "rect": {
+            "x": 1620,
+            "y": 129,
+            "w": 1,
+            "h": 915
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1044,
+            "w": 1920,
+            "h": 36
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1044,
+            "w": 1920,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_text",
+          "type": "shape",
+          "rect": {
+            "x": 24,
+            "y": 1045,
+            "w": 1872,
+            "h": 35
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_v2",
+          "type": "tableEx",
+          "rect": {
+            "x": 24,
+            "y": 340,
+            "w": 1036,
+            "h": 679
+          },
+          "role": "content",
+          "fields": {
+            "Values": [
+              "DimDate.Month",
+              "_Measures.AC"
+            ]
+          }
+        },
+        {
+          "name": "mk_slicer_Region_p1",
+          "type": "slicer",
+          "rect": {
+            "x": 1635,
+            "y": 147,
+            "w": 270,
+            "h": 78
+          },
+          "role": "slicer",
+          "fields": {
+            "Values": [
+              "DimRegion.Region"
+            ]
+          }
+        },
+        {
+          "name": "mk_slicer_Year_p1",
+          "type": "slicer",
+          "rect": {
+            "x": 1635,
+            "y": 235,
+            "w": 270,
+            "h": 141
+          },
+          "role": "slicer",
+          "fields": {
+            "Values": [
+              "DimDate.Year"
+            ]
+          }
+        },
+        {
+          "name": "mk_r5ps67t",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 25,
+            "y": 153,
+            "w": 379,
+            "h": 169
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_hpt3oqw",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 422,
+            "y": 153,
+            "w": 379,
+            "h": 169
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_5augdjo",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 819,
+            "y": 153,
+            "w": 379,
+            "h": 169
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_xzyeqi7",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 1216,
+            "y": 153,
+            "w": 379,
+            "h": 169
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 24,
+            "y": 340,
+            "w": 1036,
+            "h": 679
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_07s584h_v3",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 24,
+            "y": 340,
+            "w": 1036,
+            "h": 679
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_362ldc4",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 1078,
+            "y": 340,
+            "w": 518,
+            "h": 679
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "name": "Übersicht · Ansicht 2",
+      "background": "#F4F4F1",
+      "canvas": {
+        "width": 1920,
+        "height": 1080
+      },
+      "visuals": [
+        {
+          "name": "chrome_header_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 84
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 83,
+            "w": 1920,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_logo",
+          "type": "shape",
+          "rect": {
+            "x": 24,
+            "y": 19,
+            "w": 132,
+            "h": 45
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_nav_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 1767,
+            "y": 20,
+            "w": 129,
+            "h": 43
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_view_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 455,
+            "y": 22,
+            "w": 129,
+            "h": 40
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_view_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 584,
+            "y": 22,
+            "w": 129,
+            "h": 40
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_title",
+          "type": "shape",
+          "rect": {
+            "x": 177,
+            "y": 11,
+            "w": 251,
+            "h": 37
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_header_subtitle",
+          "type": "shape",
+          "rect": {
+            "x": 177,
+            "y": 48,
+            "w": 251,
+            "h": 24
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_chip_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 24,
+            "y": 91,
+            "w": 115,
+            "h": 30
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_chip_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 148,
+            "y": 91,
+            "w": 152,
+            "h": 30
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_sw1_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 779,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_sw1_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 853,
+            "y": 348,
+            "w": 82,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_sw1_3",
+          "type": "actionButton",
+          "rect": {
+            "x": 935,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_sw2_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 779,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_sw2_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 853,
+            "y": 348,
+            "w": 82,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_sw2_3",
+          "type": "actionButton",
+          "rect": {
+            "x": 935,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_sw3_1",
+          "type": "actionButton",
+          "rect": {
+            "x": 779,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_sw3_2",
+          "type": "actionButton",
+          "rect": {
+            "x": 853,
+            "y": 348,
+            "w": 82,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_sw3_3",
+          "type": "actionButton",
+          "rect": {
+            "x": 935,
+            "y": 348,
+            "w": 74,
+            "h": 27
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_bg",
+          "type": "shape",
+          "rect": {
+            "x": 1620,
+            "y": 129,
+            "w": 300,
+            "h": 915
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_filter_rule",
+          "type": "shape",
+          "rect": {
+            "x": 1620,
+            "y": 129,
+            "w": 1,
+            "h": 915
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_bg",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1044,
+            "w": 1920,
+            "h": 36
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_rule",
+          "type": "shape",
+          "rect": {
+            "x": 0,
+            "y": 1044,
+            "w": 1920,
+            "h": 1
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "chrome_footer_text",
+          "type": "shape",
+          "rect": {
+            "x": 24,
+            "y": 1045,
+            "w": 1872,
+            "h": 35
+          },
+          "role": "chrome",
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_v2",
+          "type": "tableEx",
+          "rect": {
+            "x": 24,
+            "y": 340,
+            "w": 1036,
+            "h": 679
+          },
+          "role": "content",
+          "fields": {
+            "Values": [
+              "DimDate.Month",
+              "_Measures.AC"
+            ]
+          }
+        },
+        {
+          "name": "mk_slicer_Region_p2",
+          "type": "slicer",
+          "rect": {
+            "x": 1635,
+            "y": 147,
+            "w": 270,
+            "h": 78
+          },
+          "role": "slicer",
+          "fields": {
+            "Values": [
+              "DimRegion.Region"
+            ]
+          }
+        },
+        {
+          "name": "mk_slicer_Year_p2",
+          "type": "slicer",
+          "rect": {
+            "x": 1635,
+            "y": 235,
+            "w": 270,
+            "h": 141
+          },
+          "role": "slicer",
+          "fields": {
+            "Values": [
+              "DimDate.Year"
+            ]
+          }
+        },
+        {
+          "name": "mk_jo15zgm",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 25,
+            "y": 153,
+            "w": 379,
+            "h": 169
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_ea133z2",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 422,
+            "y": 153,
+            "w": 379,
+            "h": 169
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_3lns1gl",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 819,
+            "y": 153,
+            "w": 379,
+            "h": 169
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_szkc6vz",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 1216,
+            "y": 153,
+            "w": 379,
+            "h": 169
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 24,
+            "y": 340,
+            "w": 1036,
+            "h": 679
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_umgpbsz_v3",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 24,
+            "y": 340,
+            "w": 1036,
+            "h": 679
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        },
+        {
+          "name": "mk_nwws2z3",
+          "type": "chartKitchen|shape",
+          "rect": {
+            "x": 1078,
+            "y": 340,
+            "w": 518,
+            "h": 679
+          },
+          "role": "chartkitchen",
+          "optional": true,
+          "fields": {}
+        }
+      ]
+    }
+  ],
+  "bookmarks": [
+    "Alle Regionen",
+    "Ansicht · Übersicht",
+    "Ansicht · Übersicht · Ansicht 2",
+    "Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht",
+    "Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht · Ansicht 2",
+    "Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht",
+    "Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht · Ansicht 2",
+    "Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht",
+    "Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht · Ansicht 2",
+    "Nord 2026"
+  ],
+  "drillthrough": [],
+  "annotations": {
+    "mockup-spec-hash": "95942c58"
+  }
+}

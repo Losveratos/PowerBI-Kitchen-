@@ -1,6 +1,6 @@
 /* MockupKitchen · App-Kern v0.2: Zustand (mehrere Seiten), Container-Layout, Rendering, Interaktion, Datenmodell (TMDL/Demo) */
 // Einzige Quelle der Tool-Version: Kopfzeile, meta.version der Spec, AGENT-BRIEF und WORKSHOP-DOKU lesen diesen Wert.
-window.MK_VERSION = '0.13.2';
+window.MK_VERSION = '0.15.1';
 (function () {
   'use strict';
   const CAT = window.MK_CATALOG;
@@ -34,12 +34,127 @@ window.MK_VERSION = '0.13.2';
     const light = r < 4.5 && rl > r; const col = light ? LIGHT_INK : ink;
     return { ink: col, chosen: !light, ratio: r, rendered: light ? rl : r, dark: relLum(col) > relLum(bg) };
   }
+  // Filterzone folgt dem Seitengrund (R14): auf dunkler Seite leicht aufgehellt mit heller Überschrift, sonst das gewohnte Beige.
+  // Gilt für Bühne und PNG (render-png.js), damit Mockup und Seitenbild gleich aussehen.
+  const mixHex = (a, b, w) => { const p = h => { const n = parseInt(String(h).replace('#', ''), 16) || 0; return [n >> 16, (n >> 8) & 255, n & 255]; }; const x = p(a), y = p(b); return '#' + x.map((c, i) => Math.round(c + (y[i] - c) * w).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+  function filterFill(d) {
+    const z = d && d.zones && typeof d.zones === 'object' ? d.zones : null;
+    if (z && z.filterBg) { const s = surfaceOf(d); return { bg: s.filter.bg, line: s.filter.line, head: s.filter.ink }; }
+    const bg = pageBgOf(d || {});
+    return isDark(bg) ? { bg: mixHex(bg, '#FFFFFF', 0.1), line: mixHex(bg, '#FFFFFF', 0.22), head: '#C9CED6' } : { bg: '#ECEBE5', line: '#E3E1D8', head: '#6B7280' };
+  }
+
+  // ------------------------------------------------------------------ Oberflächen-Stile (ab 0.15.0)
+  // Ein Stil legt die Töne aller Zonen fest: Seite, Kachel, Kopfband, Filterbereich, Navigation, Fußleiste, dazu Trennlinie,
+  // Kachelrahmen, Radius, Kachel-Stil (Rahmen, Schatten, flach) und die Kante unter dem Kopfband (Linie, Schatten, keine).
+  // Gespeichert wird in den bisherigen Feldern (pageBg, tileBg, ink, header, radius, tile) plus design.zones für das Neue.
+  // design.surface merkt den gewählten Stil; ob er noch gilt, entscheidet surfaceId() durch Vergleich (danach von Hand geändert = Eigene).
+  // Alle Schriftfarben der Vorlagen erreichen 4,5:1 auf ihrer Zone (WCAG AA, geprüft in surfaceContrast).
+  const SURFACE_IDS = ['kitchen', 'fine', 'calm', 'contrast', 'framed', 'dark'];
+  const deepen = (hex, ink, min) => { let c = hex; for (let i = 0; i < 12 && contrastOf(ink, c) < min; i++) c = mixHex(c, '#000000', 0.08); return c; };
+  const SURFACES = {
+    kitchen: d => ({ pageBg: '#F4F4F1', tileBg: '#FFFFFF', ink: '#0F1E2E', tile: 'border', radius: 8, header: 'light', headerBg: '#FFFFFF', headerInk: '#0F1E2E',
+      zones: { filterBg: '#ECEBE5', filterInk: '#555C66', navBg: '#0F1E2E', navInk: '#FFFFFF', footerBg: '#F4F4F1', footerInk: '#555C66', line: '#E3E1D8', tileLine: '#E1DFD6', headerRule: 'line' } }),
+    fine: d => ({ pageBg: '#FFFFFF', tileBg: '#FFFFFF', ink: '#111827', tile: 'border', radius: 4, header: 'custom', headerBg: '#FFFFFF', headerInk: '#111827',
+      zones: { filterBg: '#F7F8FA', filterInk: '#4B5563', navBg: '#F7F8FA', navInk: '#374151', footerBg: '#FFFFFF', footerInk: '#4B5563', line: '#E6E8EB', tileLine: '#E6E8EB', headerRule: 'line' } }),
+    calm: d => ({ pageBg: '#F2F3F5', tileBg: '#FFFFFF', ink: '#1F2937', tile: 'shadow', radius: 8, header: 'custom', headerBg: '#FFFFFF', headerInk: '#1F2937',
+      zones: { filterBg: '#E6E8EC', filterInk: '#3F4753', navBg: '#E6E8EC', navInk: '#1F2937', footerBg: '#F2F3F5', footerInk: '#4B5563', line: '#DADDE2', tileLine: '#E4E6EA', headerRule: 'shadow' } }),
+    contrast: d => { const h = deepen((d && d.accent) || '#C25A2D', '#FFFFFF', 4.6); return { pageBg: '#F5F5F3', tileBg: '#FFFFFF', ink: '#0F1E2E', tile: 'border', radius: 6, header: 'custom', headerBg: h, headerInk: '#FFFFFF',
+      zones: { filterBg: '#FFFFFF', filterInk: '#4B5563', navBg: h, navInk: '#FFFFFF', footerBg: '#F5F5F3', footerInk: '#4B5563', line: '#E3E1DA', tileLine: '#E3E1DA', headerRule: 'none' } }; },
+    framed: d => ({ pageBg: '#EDF0F4', tileBg: '#FFFFFF', ink: '#0F1E2E', tile: 'shadow', radius: 12, header: 'custom', headerBg: '#FFFFFF', headerInk: '#0F1E2E',
+      zones: { filterBg: '#F8FAFC', filterInk: '#475569', navBg: '#FFFFFF', navInk: '#334155', footerBg: '#EDF0F4', footerInk: '#475569', line: '#DCE1E8', tileLine: '#E1E5EB', headerRule: 'shadow' } }),
+    dark: d => ({ pageBg: '#F3F4F6', tileBg: '#FFFFFF', ink: '#0F1E2E', tile: 'border', radius: 6, header: 'dark', headerBg: '#0F1E2E', headerInk: '#FFFFFF',
+      zones: { filterBg: '#E8EBEF', filterInk: '#3E4652', navBg: '#0F1E2E', navInk: '#FFFFFF', footerBg: '#F3F4F6', footerInk: '#4B5563', line: '#DDE1E6', tileLine: '#E2E5E9', headerRule: 'none' } }),
+  };
+  const ZONE_KEYS = ['filterBg', 'filterInk', 'navBg', 'navInk', 'footerBg', 'footerInk', 'line', 'tileLine', 'headerRule'];
+  const HEXRX = /^#[0-9a-fA-F]{6}$/;
+  const up = h => String(h || '').toUpperCase();
+  // Schrift, die auf einem Grund am besten lesbar ist (dunkles Ink oder helles Grau)
+  const autoInk = bg => contrastOf('#1F2937', bg) >= contrastOf('#F3F4F6', bg) ? '#1F2937' : '#F3F4F6';
+  function headerColors(d) {
+    const st = d.header || 'light';
+    if (st === 'custom') return { bg: d.headerBg || '#0F1E2E', ink: d.headerInk || '#FFFFFF' };
+    if (st === 'dark') return { bg: '#0F1E2E', ink: '#FFFFFF' };
+    if (st === 'accent') return { bg: d.accent || '#C25A2D', ink: '#FFFFFF' };
+    return { bg: '#FFFFFF', ink: '#0F1E2E' };
+  }
+  // Alle Zonen aufgelöst: eine Quelle für Bühne, Seitenbild (render-png.js), Export und Assistent.
+  // Ohne design.zones gelten die Töne von vor 0.15.0 (Filter beige bzw. auf dunkler Seite getönt, Navigation Ink, Fußleiste transparent).
+  function surfaceOf(d) {
+    d = d || {}; const z = (d.zones && typeof d.zones === 'object') ? d.zones : {};
+    const page = pageBgOf(d), hc = headerColors(d), ti = tileInk(d);
+    const legacyF = (() => { if (isDark(page)) return { bg: mixHex(page, '#FFFFFF', 0.1), line: mixHex(page, '#FFFFFF', 0.22), head: '#C9CED6' }; return { bg: '#ECEBE5', line: '#E3E1D8', head: '#6B7280' }; })();
+    const line = HEXRX.test(z.line) ? z.line : legacyF.line;
+    const fBg = HEXRX.test(z.filterBg) ? z.filterBg : legacyF.bg;
+    const fInk = HEXRX.test(z.filterInk) ? z.filterInk : (z.filterBg ? autoInk(fBg) : legacyF.head);
+    const fDark = isDark(fBg);
+    const nBg = HEXRX.test(z.navBg) ? z.navBg : '#0F1E2E';
+    const ftBg = HEXRX.test(z.footerBg) ? z.footerBg : page;
+    const ftInk = HEXRX.test(z.footerInk) ? z.footerInk : (z.footerBg ? autoInk(ftBg) : '#6B7280');
+    const hLight = !isDark(hc.bg);
+    const rule = ['line', 'shadow', 'none'].includes(z.headerRule) ? z.headerRule : (hLight ? 'line' : 'none');
+    const acc = d.accent || '#C25A2D';
+    // aktive Seite im Kopfband: Akzent, solange er sich vom Kopfband abhebt (3:1), sonst umgekehrt (Grund in Schriftfarbe)
+    const act = (d.header || 'light') === 'accent' ? { bg: '#0F1E2E', ink: '#FFFFFF' } : (contrastOf(acc, hc.bg) >= 3 ? { bg: acc, ink: '#FFFFFF' } : { bg: hc.ink, ink: hc.bg });
+    return {
+      style: surfaceId(d), page,
+      tile: { bg: d.tileBg || '#FFFFFF', ink: ti.ink, line: HEXRX.test(z.tileLine) ? z.tileLine : '#E1DFD6', style: d.tile || 'border', radius: d.radius == null ? 8 : +d.radius },
+      header: { bg: hc.bg, ink: hc.ink, muted: mixHex(hc.ink, hc.bg, 0.3), rule, light: hLight, actBg: act.bg, actInk: act.ink },
+      filter: { bg: fBg, ink: fInk, line, slicerBg: fDark ? mixHex(fBg, '#FFFFFF', 0.12) : '#FFFFFF', slicerLine: fDark ? mixHex(fBg, '#FFFFFF', 0.3) : (z.filterBg ? mixHex(fBg, '#5B6472', 0.22) : '#D9D6CC'), slicerInk: fDark ? '#E6E6E6' : '#374151' },
+      nav: { bg: nBg, ink: HEXRX.test(z.navInk) ? z.navInk : autoInk(nBg) === '#F3F4F6' ? '#FFFFFF' : '#1F2937' },
+      footer: { bg: ftBg, ink: ftInk, line, navInk: isDark(ftBg) ? '#E6E6E6' : '#475569' },
+      line,
+    };
+  }
+  // Stil anwenden (Vorlage), bzw. „Eigene": die übergebenen Zonentöne zusätzlich setzen
+  function applySurface(d, id, custom) {
+    const f = SURFACES[id]; if (!f && id !== 'custom') return false;
+    if (f) {
+      const p = f(d); d.pageBg = 'custom'; d.pageBgHex = p.pageBg; ['tileBg', 'ink', 'tile', 'radius', 'header', 'headerBg', 'headerInk'].forEach(k => { d[k] = p[k]; });
+      // Kitchen-Seitengrund bleibt der benannte Ton, damit Auswahl und alte Specs gleich lesen
+      if (id === 'kitchen') d.pageBg = 'light';
+      d.zones = Object.assign({}, p.zones);
+    }
+    if (custom && typeof custom === 'object') {
+      if (HEXRX.test(custom.pageBg)) { d.pageBg = 'custom'; d.pageBgHex = up(custom.pageBg); }
+      if (HEXRX.test(custom.tileBg)) { d.tileBg = up(custom.tileBg); if (contrastOf(d.ink || '#0F1E2E', d.tileBg) < 4.5) d.ink = autoInk(d.tileBg); }
+      if (HEXRX.test(custom.headerBg)) { d.header = 'custom'; d.headerBg = up(custom.headerBg); d.headerInk = HEXRX.test(custom.headerInk) ? up(custom.headerInk) : (autoInk(d.headerBg) === '#F3F4F6' ? '#FFFFFF' : '#0F1E2E'); }
+      d.zones = Object.assign({}, d.zones || {});
+      ['filter', 'nav', 'footer'].forEach(zn => { const bg = custom[zn + 'Bg']; if (HEXRX.test(bg)) { d.zones[zn + 'Bg'] = up(bg); d.zones[zn + 'Ink'] = HEXRX.test(custom[zn + 'Ink']) ? up(custom[zn + 'Ink']) : (zn === 'nav' && isDark(bg) ? '#FFFFFF' : autoInk(bg)); } });
+      if (HEXRX.test(custom.line)) d.zones.line = up(custom.line);
+      if (['line', 'shadow', 'none'].includes(custom.headerRule)) d.zones.headerRule = custom.headerRule;
+    }
+    d.surface = id;
+    return true;
+  }
+  // Gilt der gewählte Stil noch? Vergleich der Werte, die er setzt; sonst passt vielleicht ein anderer, sonst „Eigene".
+  // Stände ohne Zonen (vor 0.15.0) mit den Kitchen-Grundtönen heißen „Kitchen" (alte Schriftgrau-Werte, siehe surfaceOf)
+  function surfaceMatches(d, id) {
+    const f = SURFACES[id]; if (!f) return false; const p = f(d);
+    if (up(pageBgOf(d)) !== up(p.pageBg) || up(d.tileBg || '#FFFFFF') !== up(p.tileBg) || (d.tile || 'border') !== p.tile || +(d.radius == null ? 8 : d.radius) !== p.radius) return false;
+    const hc = headerColors(d); if (up(hc.bg) !== up(p.headerBg) || up(hc.ink) !== up(p.headerInk)) return false;
+    const z = d.zones || {}; if (!d.zones) return id === 'kitchen';
+    return ZONE_KEYS.every(k => k === 'headerRule' ? (z[k] || '') === p.zones[k] : up(z[k]) === up(p.zones[k]));
+  }
+  function surfaceId(d) {
+    d = d || {}; if (d.surface && d.surface !== 'custom' && surfaceMatches(d, d.surface)) return d.surface;
+    const hit = SURFACE_IDS.find(id => surfaceMatches(d, id)); return hit || 'custom';
+  }
+  // Kontrast der Schrift je Zone (WCAG): Text 4,5:1; Navigation trägt in Power BI Text (Seitennamen) und zählt mit
+  function surfaceContrast(d, chrome) {
+    const s = surfaceOf(d); chrome = chrome || (S && S.chrome) || {}; const r = x => Math.round(x * 10) / 10;
+    const list = [{ zone: 'tile', ink: s.tile.ink, bg: s.tile.bg }, { zone: 'header', ink: s.header.ink, bg: s.header.bg }];
+    if (!chrome.filter || chrome.filter.on !== false) list.push({ zone: 'filter', ink: s.filter.ink, bg: s.filter.bg }, { zone: 'slicer', ink: s.filter.slicerInk, bg: s.filter.slicerBg });
+    if (!chrome.nav || chrome.nav.on) list.push({ zone: 'nav', ink: s.nav.ink, bg: s.nav.bg });
+    if (!chrome.footer || chrome.footer.on !== false) list.push({ zone: 'footer', ink: s.footer.ink, bg: s.footer.bg });
+    return list.map(x => Object.assign(x, { ratio: r(contrastOf(x.ink, x.bg)), ok: contrastOf(x.ink, x.bg) >= 4.5 }));
+  }
 
   // ------------------------------------------------------------------ Zustand
   const TARGETS = ['pbi', 'app', 'wire'];
   // Pixelraster als Vorgabe je Ziel: die einzige Stelle dafür (neues Projekt, Start-Assistent, Ziel wechseln mit Vorgaben).
-  // Offene Entscheidung (Fahrplan 1.0, M7): Raster auch für Power BI als Vorgabe. Dann hier pbi: true setzen, sonst nichts.
-  const PIXEL_DEFAULT = { pbi: false, app: true, wire: false };
+  // Entschieden am 01.12.2026 (Fahrplan 1.0, M7): Raster auch für Power BI als Vorgabe.
+  const PIXEL_DEFAULT = { pbi: true, app: true, wire: false };
   const pixelDefault = target => (PIXEL_DEFAULT[target] ? { mode: 'lattice', n: 12 } : null);
   function defaultState() {
     // Achtung: S ist hier noch null; die Feldreferenzen der Vorlage löst load() nach dem Zuweisen auf.
@@ -59,7 +174,8 @@ window.MK_VERSION = '0.13.2';
         filter: { on: true, side: 'right', w: 200, topH: 56, collapsible: false, fields: [] },
         footer: { on: true, h: 24, text: t('state.footerText'), dflt: { text: 'state.footerText' } },
       },
-      design: { radius: 8, tile: 'border', pageBg: 'light', header: 'light', accent: '#C25A2D', palette: 'teal', nativePalette: 'neutral', pageBgHex: '#F4F4F1', tileBg: '#FFFFFF', ink: '#0F1E2E', headerBg: '#0F1E2E', headerInk: '#FFFFFF' },
+      // Oberfläche „Kitchen" (0.15.0) mit Zonentönen, Schrift automatisch aus Canvas- und Kachelgröße
+      design: { radius: 8, tile: 'border', pageBg: 'light', header: 'light', accent: '#C25A2D', palette: 'teal', nativePalette: 'neutral', pageBgHex: '#F4F4F1', tileBg: '#FFFFFF', ink: '#0F1E2E', headerBg: '#0F1E2E', headerInk: '#FFFFFF', surface: 'kitchen', zones: Object.assign({}, SURFACES.kitchen().zones), typo: { mode: 'auto' } },
       report: { audience: '', purpose: '', decision: '', participants: '', version: '0.1', dataDate: '' },
       lang: I18N.lang,
       fieldMeta: {},
@@ -329,8 +445,30 @@ window.MK_VERSION = '0.13.2';
   // Seitennavigation: 'header' | 'footer' | 'off' (aeltere Staende kennen nur header.navOn)
   // Typografie: zentrale Basisgroessen (px bei 1280 px Breite) und Skalierung, je Kachel ueberschreibbar
   const TYPO_DEF = { scale: 1, title: 12, sub: 9.5, chart: 9 };
-  function typo() { return Object.assign({}, TYPO_DEF, (S.design && S.design.typo) || {}); }
-  function tileScale(v) { return (v && v.typo && v.typo.scale) || 1; }
+  // Schrift „Automatisch" (ab 0.15.0, Vorgabe): Basisgrößen wie bisher, die Seite skaliert sie mit k (Canvas-Breite / Basis).
+  // Darunter gilt eine Mindestgröße in Canvas-Pixeln, damit im Bericht nichts unter 10,5 pt (Titel), 9 pt (Untertitel) und
+  // 8 pt (Diagramm) fällt; das greift bei HD und kleiner. Je Kachel kommt ein Faktor aus ihrer Fläche dazu (0,9 bis 1,2):
+  // kleine Karten etwas kleiner, große Hauptgrafiken etwas größer. Werte von Hand (design.typo.mode 'manual' bzw. ältere
+  // Stände mit eigenen Werten) und der Faktor einer Kachel im Kachel-Fenster überschreiben die Automatik.
+  const TYPO_MIN_PX = { title: 14, sub: 12, chart: 10.7 };
+  const ceilHalf = x => Math.ceil(x * 2 - 1e-9) / 2;
+  function typoMode(d) { d = d || (S && S.design) || {}; const t0 = d.typo; if (!t0 || typeof t0 !== 'object') return 'auto'; if (t0.mode) return t0.mode === 'manual' ? 'manual' : 'auto'; return ['title', 'sub', 'chart', 'scale'].some(k => t0[k] != null) ? 'manual' : 'auto'; }
+  function typo() {
+    const t0 = (S.design && S.design.typo) || {};
+    if (typoMode() === 'manual') { const o = Object.assign({}, TYPO_DEF); ['scale', 'title', 'sub', 'chart'].forEach(k => { if (t0[k] != null && isFinite(+t0[k])) o[k] = +t0[k]; }); o.mode = 'manual'; return o; }
+    const k = ui(); const sub = ceilHalf(Math.max(TYPO_DEF.sub, TYPO_MIN_PX.sub / k));
+    return { scale: 1, title: ceilHalf(Math.max(TYPO_DEF.title, TYPO_MIN_PX.title / k, sub * 1.2)), sub, chart: ceilHalf(Math.max(TYPO_DEF.chart, TYPO_MIN_PX.chart / k)), mode: 'auto' };
+  }
+  // Faktor je Kachel aus ihrer Fläche in logischen Pixeln (Basis 1280): vierte Wurzel des Verhältnisses zu 380 × 240, auf 0,05 gerundet
+  const autoScale = new WeakMap();
+  function autoTileScale(rect) {
+    const k = ui(); const w = rect.w / k, h = rect.h / k;
+    const f = Math.pow(Math.max(1, w * h) / (380 * 240), 0.25);
+    // Untergrenze: auch verkleinert bleiben Titel, Untertitel und Diagramm über den Mindestgrößen am Bildschirm
+    const t = typo(); const floor = Math.ceil(Math.max(0.9, ...Object.keys(TYPO_MIN_PX).map(key => TYPO_MIN_PX[key] / ((t[key] || 1) * k))) * 20 - 1e-9) / 20;
+    return Math.max(floor, Math.round(clamp(Math.min(f, 0.16 * h / 12), 0.9, 1.2) * 20) / 20);
+  }
+  function tileScale(v) { if (v && v.typo && v.typo.scale) return v.typo.scale; if (v && typoMode() === 'auto' && autoScale.has(v)) return autoScale.get(v); return 1; }
   function navPosOf(c) { c = c || S.chrome; return c.navPos || (c.header.navOn === false ? 'off' : 'header'); }
   // Seitenrolle: nav = steht in der Navigation, detail = ausgeblendet (Sprung per Schaltfläche), drill = Drillthrough-Ziel (ausgeblendet)
   const PAGE_ROLES = ['nav', 'detail', 'drill'];
@@ -944,7 +1082,7 @@ window.MK_VERSION = '0.13.2';
     });
   }
   function roundRect(r) { return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.w), h: Math.round(r.h) }; }
-  function computeAll(p) { p = p || page(); const z = zones(); const out = { leaves: [], gutters: [], zones: z }; rectsOf(p.layout, z.content, out); if (p === page()) lastRects = out; return out; }
+  function computeAll(p) { p = p || page(); const z = zones(); const out = { leaves: [], gutters: [], zones: z }; rectsOf(p.layout, z.content, out); out.leaves.forEach(l => { if (l.node.visual) autoScale.set(l.node.visual, autoTileScale(l.rect)); }); if (p === page()) lastRects = out; return out; }
   window.MK_GEOM = { zones, computeAll, lattice };
 
   // ------------------------------------------------------------------ Rendering: Seite
@@ -962,7 +1100,11 @@ window.MK_VERSION = '0.13.2';
     const fa = document.activeElement, faIn = !!fa && fa !== pageEl && pageEl.contains(fa), faTile = faIn && fa.closest('[data-leaf]');
     pageEl.style.width = w + 'px'; pageEl.style.height = h + 'px'; pageEl.style.transform = 'scale(' + zoom + ')';
     // Kacheltitel und Eyebrow folgen derselben Kontrast-Regel wie die Skizze (tileInk: tileHtml, render-png), sonst 1:1 auf dunklem Kachelgrund (B5)
-    pageEl.style.setProperty('--ui', k); pageEl.style.setProperty('--zoom', zoom); pageEl.style.setProperty('--tile-r', Math.round(d.radius * k) + 'px'); pageEl.style.setProperty('--page-bg', pageBgOf(d)); pageEl.style.setProperty('--accent', d.accent || '#C25A2D'); pageEl.style.setProperty('--tile-bg', d.tileBg || '#FFFFFF'); pageEl.style.setProperty('--ink-page', tileInk(d).ink); pageEl.style.setProperty('--hdr-bg', d.headerBg || '#0F1E2E'); pageEl.style.setProperty('--hdr-ink', d.headerInk || '#FFFFFF'); const ty = typo(); pageEl.style.setProperty('--fs-title', (ty.title * ty.scale) + 'px'); pageEl.style.setProperty('--fs-sub', (ty.sub * ty.scale) + 'px');
+    pageEl.style.setProperty('--ui', k); pageEl.style.setProperty('--zoom', zoom); pageEl.style.setProperty('--tile-r', Math.round(d.radius * k) + 'px'); pageEl.style.setProperty('--page-bg', pageBgOf(d)); pageEl.style.setProperty('--accent', d.accent || '#C25A2D'); pageEl.style.setProperty('--tile-bg', d.tileBg || '#FFFFFF'); pageEl.style.setProperty('--ink-page', tileInk(d).ink); { const sf = surfaceOf(d), V = (n, x) => pageEl.style.setProperty(n, x);
+      // Zonentöne (0.15.0): Filterbereich, Slicer-Kästen, Navigation, Fußleiste, Linien; Kopfband aus headerColors()
+      V('--flt-bg', sf.filter.bg); V('--flt-line', sf.filter.line); V('--flt-head', sf.filter.ink); V('--flt-sl-bg', sf.filter.slicerBg); V('--flt-sl-line', sf.filter.slicerLine); V('--flt-sl-ink', sf.filter.slicerInk);
+      V('--nav-bg', sf.nav.bg); V('--nav-ink', sf.nav.ink); V('--nav-edge', isDark(sf.nav.bg) ? 'transparent' : sf.line); V('--ft-bg', d.zones ? sf.footer.bg : 'transparent'); V('--ft-ink', sf.footer.ink); V('--ft-line', sf.footer.line); V('--ft-nav-ink', sf.footer.navInk);
+      V('--hdr-bg', sf.header.bg); V('--hdr-ink', sf.header.ink); V('--hdr-line', sf.line); V('--hdr-act-bg', sf.header.actBg); V('--hdr-act-ink', sf.header.actInk); V('--tile-line', sf.tile.line); pageEl.dataset.hdrRule = sf.header.rule; } const ty = typo(); pageEl.style.setProperty('--fs-title', (ty.title * ty.scale) + 'px'); pageEl.style.setProperty('--fs-sub', (ty.sub * ty.scale) + 'px');
     pageEl.className = 'page tile-' + (d.tile || 'border') + ' target-' + (S.target || 'pbi') + (focusId ? ' focus' : ''); document.body.dataset.target = S.target || 'pbi'; document.body.classList.toggle('tile-focus', !!focusId);
     $('#stageInner').style.minWidth = `max(100%, ${Math.round(w * zoom + 56)}px)`; $('#stageInner').style.minHeight = `max(100%, ${Math.round(h * zoom + 56)}px)`;
     pageEl.style.marginRight = (w * zoom - w) + 'px'; pageEl.style.marginBottom = (h * zoom - h) + 'px';
@@ -1189,10 +1331,11 @@ window.MK_VERSION = '0.13.2';
   });
   // Auswahl ohne Neu-Rendern der Seite, sonst geht das Zielelement zwischen zwei Klicks verloren (Doppelklick)
   // Eine gewählte Kachel bringt den Reiter „Kachel" nach vorn: sonst gibt es auf „Seite" oder „Design" keine Ablageziele für Felder (Review 09.10., R8)
-  function showTab(key) { const tb = $('.tab[data-tab="' + key + '"]'); if (tb && !tb.classList.contains('active')) tb.click(); }
+  const INS_TABS = '.panel.right .tabs .tab';   // Reiter der rechten Leiste (die Tab-Leiste auf der Seite nutzt ebenfalls .tab)
+  function showTab(key) { const tb = $(INS_TABS + '[data-tab="' + key + '"]'); if (tb && !tb.classList.contains('active')) tb.click(); }
   function selectTile(id) { sel = id; $$('.tile', pageEl).forEach(t => t.classList.toggle('sel', t.dataset.leaf === id)); if (id) showTab('el'); renderInspector(); }
   function openFrameSection(key) {
-    const tab = $('.tab[data-tab="chrome"]'); if (tab) tab.click();
+    const tab = $(INS_TABS + '[data-tab="chrome"]'); if (tab) tab.click();
     const sec = $('#sec' + key.charAt(0).toUpperCase() + key.slice(1)); if (!sec) return;
     if (sec.tagName === 'DETAILS') sec.open = true;
     sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash');
@@ -1598,7 +1741,13 @@ window.MK_VERSION = '0.13.2';
   $$('.panel.right details.sub[id]').forEach(d => { if (d.id in panelOpen) d.open = !!panelOpen[d.id]; });
   $('.panel.right').addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details.sub')) { const key = d.dataset.grp || d.id; if (key) grpRemember(key, d.open); } }, true);
   // Tab „Live" (live.js, nur mit ?live=1 sichtbar): den Inhalt zeichnet live.js, hier nur das Umschalten wie bei den anderen Tabs
-  $$('.tab').forEach(tb => tb.onclick = () => { $$('.tab').forEach(x => x.classList.toggle('active', x === tb)); ['el', 'page', 'report', 'chrome', 'design', 'live'].forEach(k => { const el = $('#ins' + k[0].toUpperCase() + k.slice(1)); if (el) el.hidden = tb.dataset.tab !== k; }); try { window.dispatchEvent(new CustomEvent('mk:tab', { detail: tb.dataset.tab })); } catch (e) { /* kein Listener */ } });
+  // Reiter als ARIA-Tabs (S5): ein Tabstopp, Pfeiltasten, Pos1/Ende. Nur die Reiter der rechten Leiste, die Tab-Leiste auf der Seite heißt auch .tab
+  $$(INS_TABS).forEach(tb => tb.onclick = () => { $$(INS_TABS).forEach(x => { const on = x === tb; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; }); ['el', 'page', 'report', 'chrome', 'design', 'live'].forEach(k => { const el = $('#ins' + k[0].toUpperCase() + k.slice(1)); if (el) el.hidden = tb.dataset.tab !== k; }); try { window.dispatchEvent(new CustomEvent('mk:tab', { detail: tb.dataset.tab })); } catch (e) { /* kein Listener */ } });
+  $('.panel.right .tabs').addEventListener('keydown', e => {
+    const tabs = $$(INS_TABS).filter(x => getComputedStyle(x).display !== 'none'); const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    const k = e.key, n = (k === 'ArrowRight' || k === 'ArrowDown') ? (i + 1) % tabs.length : (k === 'ArrowLeft' || k === 'ArrowUp') ? (i - 1 + tabs.length) % tabs.length : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : -1;
+    if (n < 0) return; e.preventDefault(); e.stopPropagation(); tabs[n].click(); tabs[n].focus();
+  });
 
   // ------------------------------------------------------------------ Inspector · Seite / Rahmen / Design
   const bind = (id, set, ev) => {
@@ -1617,11 +1766,44 @@ window.MK_VERSION = '0.13.2';
     const sum = $('#dsA11y > summary'); if (sum) sum.textContent = t('sec.a11y') + ' · ' + window.MK_A11Y.summary(f, S.lang);
     if (a11yGuideLang !== S.lang) { $('#a11yGuide').innerHTML = window.MK_A11Y.renderGuide(S.lang); a11yGuideLang = S.lang; }
   }
-  // Kurze Namen für Felder ohne sichtbares Label (S5): Projektname, Feldsuche, Demo-Auswahl, Sprachknopf
-  const A11Y_LBL = [['projName', 'a11y.projName'], ['modelSearch', 'a11y.fieldSearch'], ['demoModelSel', 'a11y.demoModel'], ['btnLang', 'a11y.lang']];
-  function syncA11yLabels() { A11Y_LBL.forEach(([id, k]) => { const e = document.getElementById(id); if (e && e.getAttribute('aria-label') !== t(k)) e.setAttribute('aria-label', t(k)); }); }
+  // Kleine Vorschau einer Oberfläche (Design-Reiter und Start-Assistent): Kopfband, Filterbereich, Kacheln, Fußleiste
+  function surfaceArt(sf, o) {
+    o = o || {}; const W = o.w || 120, H = o.h || 70, f = o.filter || 'right', r = Math.min(4, (sf.tile.radius || 0) / 3);
+    const R = (x, y, w, h, fill, extra) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra || ''}/>`;
+    let g = R(0, 0, W, H, sf.page); const hh = 11, fh = o.footer === false ? 0 : 6; let cx = 4, cy = hh + 4, cw = W - 8, ch = H - hh - 8 - fh;
+    if (o.nav) { g += R(0, hh, 12, H - hh, sf.nav.bg) + R(3, hh + 4, 6, 4, 'none', ` rx="1" stroke="${sf.nav.ink}" stroke-opacity=".6" stroke-width=".8"`); cx += 12; cw -= 12; }
+    if (f === 'right' || f === 'left') { const fw = 26, fx = f === 'right' ? W - fw : (o.nav ? 12 : 0); g += R(fx, hh, fw, H - hh - fh, sf.filter.bg) + R(f === 'right' ? fx : fx + fw - 0.6, hh, 0.6, H - hh - fh, sf.filter.line) + R(fx + 3, hh + 3, 12, 1.6, sf.filter.ink);
+      [0, 1, 2].forEach(i => { g += R(fx + 3, hh + 7 + i * 7, fw - 6, 5, sf.filter.slicerBg, ` rx="1" stroke="${sf.filter.slicerLine}" stroke-width=".5"`); }); if (f === 'right') cw -= fw; else { cx += fw; cw -= fw; } }
+    else if (f === 'top') { g += R(cx - 4 + (o.nav ? 0 : 0), hh, W - (o.nav ? 12 : 0), 9, sf.filter.bg) + R(o.nav ? 12 : 0, hh + 8.4, W, 0.6, sf.filter.line); [0, 1, 2].forEach(i => { g += R(cx + 2 + i * 20, hh + 2, 17, 5, sf.filter.slicerBg, ` rx="1" stroke="${sf.filter.slicerLine}" stroke-width=".5"`); }); cy += 9; ch -= 9; }
+    g += R(0, 0, W, hh, sf.header.bg) + R(4, 4, 26, 3, sf.header.ink) + R(W - 30, 4, 10, 3.4, sf.header.actBg, ' rx="1"') + R(W - 17, 4, 10, 3.4, 'none', ` rx="1" stroke="${sf.header.ink}" stroke-opacity=".45" stroke-width=".6"`);
+    if (sf.header.rule === 'line') g += R(0, hh - 0.6, W, 0.6, sf.line); else if (sf.header.rule === 'shadow') g += R(0, hh, W, 1.6, '#0F1E2E', ' opacity=".08"') + R(0, hh + 1.6, W, 1.2, '#0F1E2E', ' opacity=".04"');
+    if (fh) g += R(0, H - fh, W, fh, sf.footer.bg) + R(0, H - fh, W, 0.6, sf.footer.line) + R(4, H - fh / 2 - 0.8, 22, 1.6, sf.footer.ink, ' opacity=".8"');
+    const gap = 3, tw = (cw - gap) / 2, th = (ch - gap) / 2;
+    [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([i, j]) => { const x = cx + i * (tw + gap), y = cy + j * (th + gap); const sh = sf.tile.style === 'shadow' ? R(x + 0.4, y + 1, tw, th, '#0F1E2E', ` rx="${r}" opacity=".09"`) : '';
+      g += sh + R(x, y, tw, th, sf.tile.bg, ` rx="${r}"` + (sf.tile.style === 'border' ? ` stroke="${sf.tile.line}" stroke-width=".7"` : '')) + R(x + 3, y + 3, tw * 0.45, 1.8, sf.tile.ink, ' opacity=".85"') + R(x + 3, y + th - 6, tw - 6, 3, (S && S.design && S.design.accent) || '#C25A2D', ' opacity=".35"'); });
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${g}</svg>`;
+  }
+  function syncLook() {
+    const box = $('#dsLookCards'); if (!box) return; const d = S.design; const cur = d.surface === 'custom' ? 'custom' : surfaceId(d);
+    const fl = S.chrome.filter.on ? (S.chrome.filter.side === 'burger' ? 'none' : S.chrome.filter.side) : 'none';
+    box.innerHTML = SURFACE_IDS.concat(['custom']).map(id => { const dd = id === 'custom' ? d : (() => { const x = JSON.parse(JSON.stringify(d)); applySurface(x, id); return x; })();
+      return `<button type="button" class="lk-card" role="radio" data-look="${id}" aria-checked="${cur === id}" tabindex="${cur === id ? 0 : -1}" title="${esc(t('look.d.' + id))}">${surfaceArt(surfaceOf(dd), { filter: fl, nav: !!S.chrome.nav.on })}<b>${esc(t('look.s.' + id))}</b><small>${esc(t('look.d.' + id))}</small></button>`; }).join('');
+    const cu = $('#dsLookCustom'); cu.hidden = cur !== 'custom';
+    const sf = surfaceOf(d); const val = { lkPage: sf.page, lkTile: sf.tile.bg, lkHeader: sf.header.bg, lkHeaderInk: sf.header.ink, lkFilter: sf.filter.bg, lkFilterInk: sf.filter.ink, lkNav: sf.nav.bg, lkNavInk: sf.nav.ink, lkFooter: sf.footer.bg, lkFooterInk: sf.footer.ink, lkLine: sf.line };
+    Object.keys(val).forEach(id => { const el = $('#' + id); if (el && document.activeElement !== el) el.value = String(val[id]).toLowerCase(); });
+    $('#lkRule').value = sf.header.rule;
+    const loc = I18N.lang === 'en' ? 'en' : 'de';
+    $('#dsLookCheck').innerHTML = `<p>${esc(t('look.check'))}</p>` + surfaceContrast(d).map(x => `<span class="${x.ok ? '' : 'bad'}" title="${esc(x.ink + ' / ' + x.bg)}">${esc(t('look.z.' + x.zone))} ${x.ratio.toLocaleString(loc)}:1 ${x.ok ? '✓' : '⚠'}</span>`).join('');
+  }
+  function syncTypo() {
+    const el = $('#tyMode'); if (!el) return; const m = typoMode(); el.value = m; $('#tyAutoHint').hidden = m !== 'auto';
+    const ty = typo(), k = ui(); const ls = computeAll().leaves.filter(l => l.node.visual).map(l => tileScale(l.node.visual)); const lo = ls.length ? Math.min.apply(null, ls) : 1, hi = ls.length ? Math.max.apply(null, ls) : 1;
+    const r1 = x => (Math.round(x * 10) / 10).toLocaleString(I18N.lang === 'en' ? 'en' : 'de'); const fr = lo === hi ? r1(lo) : r1(lo) + '–' + r1(hi);
+    $('#tyNow').textContent = t('typo.now', { t: r1(ty.title * ty.scale * k), s: r1(ty.sub * ty.scale * k), c: r1(ty.chart * ty.scale * k), f: fr });
+    ['tyScale', 'tyTitle', 'tySub', 'tyChart'].forEach(id => { const x = $('#' + id); if (x) x.classList.toggle('muted', m === 'auto'); });
+  }
   function syncPageInputs() {
-    renderA11y(); syncA11yLabels();
+    renderA11y();
     const c = S.chrome, d = S.design, p = page();
     $('#projName').value = S.name; $('#rpName').value = S.name; $('#pageName').value = p.name; $('#pageNotes').value = p.notes || ''; { const r = $('#pagePxRow'); if (r) { r.hidden = !latticeOn(); $('#pagePx').checked = !pageFree(p); } } $('#pageQuestion').value = p.question || ''; renderPageList();
     const rp = S.report; $('#rpAudience').value = rp.audience; $('#rpPurpose').value = rp.purpose; $('#rpDecision').value = rp.decision; $('#rpVersion').value = rp.version; $('#rpDataDate').value = rp.dataDate; $('#rpParticipants').value = rp.participants; $('#rpLang').value = S.lang || 'de';
@@ -1639,9 +1821,10 @@ window.MK_VERSION = '0.13.2';
     $('#dsPalette').value = d.palette || 'teal'; $('#dsNative').value = d.nativePalette || 'neutral'; $('#dsPageBgRow').hidden = d.pageBg !== 'custom'; $('#dsPageBgHex').value = d.pageBgHex || '#F4F4F1'; $('#dsPageBgHexTxt').textContent = d.pageBgHex || '#F4F4F1';
     $('#dsTileBg').value = d.tileBg || '#FFFFFF'; $('#dsTileBgTxt').textContent = d.tileBg || '#FFFFFF'; $('#dsInk').value = d.ink || '#0F1E2E'; $('#dsInkTxt').textContent = d.ink || '#0F1E2E';
     // Kontrast direkt am Farbwähler zeigen (B5), nicht nur im eingeklappten Kontrast-Check weiter unten
-    // Die Zahl ist der Kontrast der gewählten Farbe (die übernimmt der Export). Zeichnet die Skizze stattdessen hell (tileInk), sagt der Zusatz das.
+    // Die Zahl ist der Kontrast der gewählten Farbe. Zeichnet das Tool stattdessen hell (tileInk), sagt der Zusatz das; der Export übernimmt dann die helle Schrift (R14).
     { const ti = tileInk(d); const warn = $('#dsInkWarn'); const low = ti.ratio < 4.5; warn.hidden = !low;
       if (low) warn.textContent = t('hint.inkContrast', { r: (Math.round(ti.ratio * 10) / 10).toLocaleString(I18N.lang === 'en' ? 'en' : 'de') }) + (ti.chosen ? '' : ' ' + t('hint.inkAuto')); }
+    syncLook(); syncTypo();
     $('#dsHeaderRow').hidden = d.header !== 'custom'; $('#dsHeaderBg').value = d.headerBg || '#0F1E2E'; $('#dsHeaderBgTxt').textContent = d.headerBg || '#0F1E2E'; $('#dsHeaderInk').value = d.headerInk || '#FFFFFF'; $('#dsHeaderInkTxt').textContent = d.headerInk || '#FFFFFF';
     const dsel = $('#demoModelSel'); if (!dsel.options.length || dsel.dataset.lang !== S.lang) { dsel.innerHTML = CAT.demoModels.map(m => `<option value="${m.id}">${esc(m.label)}</option>`).join(''); dsel.dataset.lang = S.lang; dsel.value = S.demoId || 'controlling'; }
   }
@@ -1710,7 +1893,20 @@ window.MK_VERSION = '0.13.2';
   bind('defScenario', v => S.defScenario = v);
   bind('hdOn', v => S.chrome.header.on = v); bind('hdH', v => S.chrome.header.h = clamp(+v, 32, 120), 'input'); bind('hdLogoPos', v => S.chrome.header.logoPos = v);
   bind('ftHeadShow', v => { S.chrome.filter.heading = Object.assign({}, S.chrome.filter.heading, { show: v }); }); bind('ftHeadText', v => { S.chrome.filter.heading = Object.assign({}, S.chrome.filter.heading, { text: v }); }, 'input'); bind('ftText', v => S.chrome.filter.text = v, 'input');
-  bind('tyScale', v => { S.design.typo = Object.assign({}, S.design.typo, { scale: +v || 1 }); }); bind('tyTitle', v => { S.design.typo = Object.assign({}, S.design.typo, { title: +v || 12 }); }); bind('tySub', v => { S.design.typo = Object.assign({}, S.design.typo, { sub: +v || 9.5 }); }); bind('tyChart', v => { S.design.typo = Object.assign({}, S.design.typo, { chart: +v || 9 }); });
+  // Ein Wert von Hand schaltet die Automatik ab; die übrigen Größen bleiben auf dem, was die Automatik gerade zeigt
+  const typoManual = patch => { const cur = typo(); S.design.typo = Object.assign({ scale: cur.scale, title: cur.title, sub: cur.sub, chart: cur.chart }, typoMode() === 'manual' ? S.design.typo : {}, patch, { mode: 'manual' }); };
+  bind('tyScale', v => typoManual({ scale: +v || 1 })); bind('tyTitle', v => typoManual({ title: +v || 12 })); bind('tySub', v => typoManual({ sub: +v || 9.5 })); bind('tyChart', v => typoManual({ chart: +v || 9 }));
+  bind('tyMode', v => { if (v === 'manual') typoManual({}); else S.design.typo = { mode: 'auto' }; });
+  // Oberfläche: Karten wählen den Stil, „Eigene" zeigt die Farbfelder; jedes Farbfeld setzt den Stil auf „Eigene"
+  { const cards = $('#dsLookCards'); if (cards) cards.addEventListener('click', e => { const b = e.target.closest('[data-look]'); if (!b) return; const id = b.dataset.look;
+      if (id === 'custom') { S.design.surface = 'custom'; if (!S.design.zones) S.design.zones = Object.assign({}, SURFACES.kitchen().zones); commit(); return; }
+      applySurface(S.design, id); commit(); toastUndo(t('look.applied', { s: t('look.s.' + id) })); });
+    if (cards) cards.addEventListener('keydown', e => { const d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0; if (!d) return; e.preventDefault(); const bs = $$('[data-look]', cards); const i = bs.indexOf(document.activeElement); const nx = bs[(i + d + bs.length) % bs.length]; if (nx) { nx.click(); setTimeout(() => { const again = $(`[data-look="${nx.dataset.look}"]`, cards); if (again) again.focus(); }, 0); } }); }
+  const LOOK_FIELDS = { lkPage: 'pageBg', lkTile: 'tileBg', lkHeader: 'headerBg', lkHeaderInk: 'headerInk', lkFilter: 'filterBg', lkFilterInk: 'filterInk', lkNav: 'navBg', lkNavInk: 'navInk', lkFooter: 'footerBg', lkFooterInk: 'footerInk', lkLine: 'line' };
+  Object.keys(LOOK_FIELDS).forEach(id => bind(id, v => { const key = LOOK_FIELDS[id], sf = surfaceOf(S.design);
+    const o = {}; o[key] = v; if (/Bg$/.test(key) && key !== 'pageBg' && key !== 'tileBg') { const ik = key.replace(/Bg$/, 'Ink'); o[ik] = undefined; } else if (/Ink$/.test(key)) { o[key.replace(/Ink$/, 'Bg')] = ({ headerInk: sf.header.bg, filterInk: sf.filter.bg, navInk: sf.nav.bg, footerInk: sf.footer.bg })[key]; }
+    applySurface(S.design, 'custom', o); }, 'input'));
+  bind('lkRule', v => applySurface(S.design, 'custom', { headerRule: v }));
   bind('hdTitle', v => { S.chrome.header.title = v; dropDefault(S.chrome.header, 'title'); }, 'input'); bind('hdSub', v => { S.chrome.header.sub = v; dropDefault(S.chrome.header, 'sub'); }, 'input'); bind('hdNavPos', v => { S.chrome.navPos = v; S.chrome.header.navOn = v === 'header'; }); bind('hdNavAuto', v => S.chrome.header.navAuto = v);
   bind('hdNav', v => S.chrome.header.nav = v.split(',').map(s => s.trim()).filter(Boolean), 'input');
   bind('nvOn', v => S.chrome.nav.on = v); bind('nvW', v => S.chrome.nav.w = clamp(+v, 40, 120), 'input');
@@ -1810,7 +2006,9 @@ window.MK_VERSION = '0.13.2';
   // ------------------------------------------------------------------ Datenmodell (TMDL / Demo)
   function parseTmdl(text) {
     const lines = text.replace(/^﻿/, '').replace(/\r/g, '').split('\n');
-    let table = null, cur = null, pendingDesc = []; const out = [];
+    // base: Einrückung der table-Zeilen. Im Ordner (tables/*.tmdl) 0, im TMDL-Skript (createOrReplace, model, table) tiefer.
+    // Alle Stufen darunter rechnen relativ dazu (Dez. 2026). Bis zur ersten Tabelle ist jede Einrückung erlaubt.
+    let table = null, base = Infinity, cur = null, pendingDesc = []; const out = [];
     const unq = s => { s = s.trim(); return (s.startsWith("'") && s.endsWith("'")) ? s.slice(1, -1).replace(/''/g, "'") : s; };
     // DAX-Formeln (v0.5.3): einzeilig hinter „=", mehrzeilig tiefer eingerückt als die Eigenschaften, oder in ```-Blöcken
     let expr = null;          // { target, lines, fence, indent }
@@ -1831,15 +2029,17 @@ window.MK_VERSION = '0.13.2';
         endExpr();
       }
       if (!t) continue;
-      if (indent === 0) {
-        if (t.startsWith('table ')) { table = { name: unq(t.slice(6).replace(/\s*\/\/.*$/, '')), columns: [], measures: [], hidden: false, desc: pendingDesc.join(' ') }; out.push(table); cur = null; pendingDesc = []; }
+      if (indent <= base) {
+        const tm = t.match(/^table\s+([^\s=].*)$/);
+        if (tm) { table = { name: unq(tm[1].replace(/\s*\/\/.*$/, '')), columns: [], measures: [], hidden: false, desc: pendingDesc.join(' ') }; out.push(table); base = indent; cur = null; pendingDesc = []; }
         else if (t.startsWith('///')) pendingDesc.push(t.slice(3).trim());
-        else { cur = null; pendingDesc = []; }
+        else { if (base !== Infinity) table = null; cur = null; pendingDesc = []; }   // Beziehung, Ausdruck, Rolle o. Ä. im Skript beendet die Tabelle
         continue;
       }
       if (!table) continue;
-      if (indent <= 4 && t.startsWith('///')) { pendingDesc.push(t.slice(3).trim()); continue; }
-      if (indent <= 4) {
+      const rel = indent - base;
+      if (rel <= 4 && t.startsWith('///')) { pendingDesc.push(t.slice(3).trim()); continue; }
+      if (rel <= 4) {
         const m = t.match(/^(measure|column|calculatedColumn|hierarchy)\s+('(?:[^']|'')+'|[^\s=]+)(\s*=.*)?$/);
         if (m) {
           const kind = m[1] === 'measure' ? 'measure' : (m[1] === 'hierarchy' ? 'hierarchy' : 'column');
@@ -1855,7 +2055,7 @@ window.MK_VERSION = '0.13.2';
         else { cur = null; pendingDesc = []; }
         continue;
       }
-      if (cur && indent <= 8) {
+      if (cur && rel <= 8) {
         if (t.startsWith('dataType:')) cur.type = t.slice(9).trim();
         else if (t === 'isHidden' || t.startsWith('isHidden:')) cur.hidden = true;
         else if (t.startsWith('formatString:')) cur.format = tmdlValue(t.slice(13));
@@ -1875,12 +2075,20 @@ window.MK_VERSION = '0.13.2';
   const relPath = f => f.webkitRelativePath || f.__mkPath || '';          // __mkPath: beim Ziehen gesetzt (entry.fullPath)
   const GENERIC_MODEL = /^(tables|definition|model|database|cultures|expressions)$/i;
   const stripSm = n => String(n || '').trim().replace(/\.SemanticModel$/i, '');
-  function modelNameFromTmdl(text, kind) {   // „database 'Mein Modell'" bzw. „model Name"; PBIP schreibt oft nur „database" oder „model Model"
-    const m = text.replace(/^﻿/, '').match(new RegExp('^' + kind + "[ \\t]+('(?:[^']|'')+'|\\S+)", 'm'));
-    if (!m) return '';
-    const v = m[1], name = (v.startsWith("'") && v.endsWith("'")) ? v.slice(1, -1).replace(/''/g, "'") : v;
-    return GENERIC_MODEL.test(name) ? '' : stripSm(name);
+  // „database 'Mein Modell'" bzw. „model Name"; PBIP schreibt oft nur „database" oder „model Model".
+  // Im TMDL-Skript (eine Datei mit createOrReplace) stehen die Zeilen eingerückt: gesucht wird nur vor der ersten Tabelle,
+  // damit „database = Sql.Database(…)" in einer Partition nicht zählt (Dez. 2026).
+  function modelNameFromTmdl(text, kind) {
+    for (const line of text.replace(/^﻿/, '').replace(/\r/g, '').split('\n')) {
+      if (/^\s*table\s/.test(line)) break;
+      const m = line.match(new RegExp('^[ \\t]*' + kind + "[ \\t]+('(?:[^']|'')+'|[^\\s=']+)[ \\t]*(?:$|//)"));
+      if (!m) continue;
+      const v = m[1], name = (v.startsWith("'") && v.endsWith("'")) ? v.slice(1, -1).replace(/''/g, "'") : v;
+      return GENERIC_MODEL.test(name) ? '' : stripSm(name);
+    }
+    return '';
   }
+  const isTmdlScript = text => /^\s*createOrReplace\s*$/m.test(text) || /^[ \t]+(?:model|database)[ \t]+\S/m.test(text.split(/^\s*table\s/m)[0]);
   function modelNameFromPath(files) {
     for (const f of files) { const hit = relPath(f).split('/').filter(Boolean).slice(0, -1).find(p => /\.SemanticModel$/i.test(p)); if (hit) return stripSm(hit); }
     return '';
@@ -1905,9 +2113,13 @@ window.MK_VERSION = '0.13.2';
       const tables = []; texts.forEach(txt => parseTmdl(txt).forEach(tb => tables.push(tb)));
       const good = tables.filter(tb => tb.columns.length || tb.measures.length);
       if (!good.length) { toast(t('toast.tmdlEmpty')); return false; }
-      // Modellname: database.tmdl / model.tmdl, dann Projektname (live), dann Ordner „*.SemanticModel", sonst nachfragen
-      let name = metaNames.find(Boolean) || stripSm(opts && opts.source) || modelNameFromPath(files);
-      if (!name) { const ans = prompt(t('ask.modelName'), modelFolderGuess(tmdl)); if (ans && stripSm(ans)) name = stripSm(ans); }   // Abbrechen: bisheriges Label
+      // Modellname: database.tmdl / model.tmdl bzw. database/model im TMDL-Skript, dann Projektname (live), dann Ordner „*.SemanticModel", sonst nachfragen
+      const scripts = tmdl.map((f, i) => ({ f, txt: texts[i] })).filter(x => isTmdlScript(x.txt));
+      const scriptName = scripts.map(x => modelNameFromTmdl(x.txt, 'database') || modelNameFromTmdl(x.txt, 'model')).find(Boolean);
+      let name = metaNames.find(Boolean) || scriptName || stripSm(opts && opts.source) || modelNameFromPath(files);
+      // Vorschlag beim Nachfragen: Ordner über den Dateien, beim Skript sonst der Dateiname („ControllingModel.tmdl" → ControllingModel)
+      const guess = () => modelFolderGuess(tmdl) || (scripts.length === 1 ? stripSm(scripts[0].f.name.replace(/\.tmdl$/i, '')) : '');
+      if (!name) { const ans = prompt(t('ask.modelName'), guess()); if (ans && stripSm(ans)) name = stripSm(ans); }   // Abbrechen: bisheriges Label
       const rel = relPath(tmdl[0]); const src = name || (rel.includes('/') ? rel.split('/')[0] : t('model.tmdlSrc', { n: tmdl.length }));
       const mdl = { tables: good, source: src, loadedAt: new Date().toISOString(), parser: 2 };   // parser 2 = mit DAX-Formeln (v0.5.3)
       if (opts && opts.parse) return mdl;   // Start-Assistent (0.12.0): nur lesen, das Modell setzt erst „Anlegen“
@@ -1963,13 +2175,13 @@ window.MK_VERSION = '0.13.2';
   }
   const openTables = new Set();
   function renderModel() {
-    const list = $('#modelList'); const q = ($('#modelSearch').value || '').toLowerCase(); const onlyUsed = $('#onlyUsed').checked; const used = usedFieldKeys(); const m = S.model;
+    const list = $('#modelList'); const q = ($('#modelSearch').value || '').toLowerCase(); const onlyUsed = $('#onlyUsed').checked; const showHid = !!($('#showHidden') && $('#showHidden').checked); const used = usedFieldKeys(); const m = S.model;
     const mm = $('#modelMeta'); mm.textContent = m.tables.length ? t('model.meta', { src: m.source || t('model.fallbackSrc'), tables: m.tables.length, measures: m.tables.reduce((a, tb) => a + tb.measures.length, 0) }) : t('model.none');
     if (m.tables.length) { mm.setAttribute('role', 'button'); mm.tabIndex = 0; mm.title = t('tip.modelName'); } else { mm.removeAttribute('role'); mm.removeAttribute('tabindex'); mm.removeAttribute('title'); }
     $('#nmTables').innerHTML = Array.from(new Set(m.tables.map(tb => tb.name).concat(S.newFields.map(f => f.table)))).map(n => `<option value="${esc(n)}">`).join('');
     const chip = (f, table, extra) => {
       const key = table + '|' + f.name; if (onlyUsed && !used.has(key)) return ''; if (q && !(f.name + ' ' + table).toLowerCase().includes(q)) return '';
-      return `<span class="fchip ${f.kind === 'measure' ? 'm' : 'c'}${f.isNew ? ' new' : ''}${f.missing ? ' missing' : ''}${used.has(key) ? ' used' : ''}" draggable="${f.missing ? 'false' : 'true'}"${f.missing ? ' data-missing="1"' : ''} data-field='${esc(JSON.stringify({ table, name: f.name, kind: f.kind, type: f.type || '', isNew: !!f.isNew }))}' title="${esc((f.desc || '') + (f.type ? ' · ' + f.type : '') + (f.open ? ' · offen: ' + f.open : ''))}"><span class="ico">${f.kind === 'measure' ? 'Σ' : '≡'}</span><span class="nm">${esc(f.name)}</span>${extra || ''}</span>`;
+      return `<span class="fchip ${f.kind === 'measure' ? 'm' : 'c'}${f.isNew ? ' new' : ''}${f.missing ? ' missing' : ''}${f.hidden ? ' hid' : ''}${used.has(key) ? ' used' : ''}" draggable="${f.missing ? 'false' : 'true'}"${f.missing ? ' data-missing="1"' : ''} data-field='${esc(JSON.stringify({ table, name: f.name, kind: f.kind, type: f.type || '', isNew: !!f.isNew }))}' title="${esc((f.hidden ? t('model.hiddenTip') + (f.desc ? ' · ' : '') : '') + (f.desc || '') + (f.type ? ' · ' + f.type : '') + (f.open ? ' · offen: ' + f.open : ''))}"><span class="ico">${f.kind === 'measure' ? 'Σ' : '≡'}</span><span class="nm">${esc(f.name)}</span>${f.hidden ? `<span class="hid-ico" aria-hidden="true">⊘</span><span class="sr-only">${esc(t('model.hiddenTip'))}</span>` : ''}${extra || ''}</span>`;
     };
     let html = '';
     // Gebundene Felder, die das geladene Modell nicht kennt (Review B3): sichtbar oben, damit die Suche sie findet
@@ -1979,9 +2191,12 @@ window.MK_VERSION = '0.13.2';
     if (S.newFields.length) html += `<div class="table-block open"><div class="table-head"><span class="car">▸</span>${esc(t('model.newGroup'))}<span class="cnt">${S.newFields.length}</span></div><div class="table-body">${S.newFields.map((f, i) => chip(f, f.table, `<button class="x" data-rmnew="${i}" title="${esc(t('tip.rmNewField'))}" aria-label="${esc(t('tip.removeNamed', { name: f.name }))}">×</button>`)).join('')}</div></div>`;
     if (!m.tables.length && !S.newFields.length) html += `<div class="empty-model"><strong>${esc(t('model.emptyTitle'))}</strong>${esc(t('model.emptyText'))}</div>`;
     m.tables.forEach(tb => {
-      const inner = tb.measures.map(f => chip(f, tb.name)).join('') + tb.columns.filter(c => !c.hidden || used.has(tb.name + '|' + c.name)).map(f => chip(f, tb.name)).join('');
+      // Ausgeblendete Felder (isHidden, R11): mit Schalter oder bei der Suche sichtbar und markiert, gebundene immer; der Zähler zählt, was die Liste zeigt
+      const vis = f => !f.hidden || showHid || !!q || used.has(tb.name + '|' + f.name);
+      const ms = tb.measures.filter(vis), cs = tb.columns.filter(vis), nHid = tb.measures.length + tb.columns.length - ms.length - cs.length;
+      const inner = ms.map(f => chip(f, tb.name)).join('') + cs.map(f => chip(f, tb.name)).join('');
       if (!inner) return; const open = openTables.has(tb.name) || !!q || onlyUsed;
-      html += `<div class="table-block${open ? ' open' : ''}" data-table="${esc(tb.name)}"><div class="table-head"><span class="car">▸</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(tb.name)}</span><span class="cnt">${tb.measures.length}Σ ${tb.columns.length}≡</span></div><div class="table-body">${inner}</div></div>`;
+      html += `<div class="table-block${open ? ' open' : ''}" data-table="${esc(tb.name)}"><div class="table-head"><span class="car">▸</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(tb.name)}</span><span class="cnt">${ms.length}Σ ${cs.length}≡${nHid ? `<span class="hidn" title="${esc(t('model.hiddenCnt', { n: nHid }))}"> +${nHid}⊘</span>` : ''}</span></div><div class="table-body">${inner}</div></div>`;
     });
     list.innerHTML = html;
   }
@@ -2006,9 +2221,10 @@ window.MK_VERSION = '0.13.2';
     blk.classList.toggle('open'); if (blk.classList.contains('open')) openTables.add(nm); else openTables.delete(nm);
   });
   $('#modelList').addEventListener('dragstart', e => { const c = e.target.closest('[data-field]'); if (!c) return; e.dataTransfer.setData('application/mk-field', c.dataset.field); e.dataTransfer.effectAllowed = 'copy'; });
-  $('#modelSearch').addEventListener('input', renderModel); $('#onlyUsed').addEventListener('change', renderModel);
-  // Standardtabelle: Measures in die Measure-Tabelle (erste mit Measures, sonst „_Measures"), Dimensionen in die erste Dimensionstabelle
-  const defaultTableFor = kind => { const tb = kind === 'measure' ? S.model.tables.find(x => x.measures.length) : S.model.tables.find(x => x.columns.length && !x.measures.length); return tb ? tb.name : (kind === 'measure' ? '_Measures' : 'DimNeu'); };
+  $('#modelSearch').addEventListener('input', renderModel); $('#onlyUsed').addEventListener('change', renderModel); $('#showHidden').addEventListener('change', renderModel);
+  // Standardtabelle: Measures in die Measure-Tabelle (erste mit Measures, sonst „_Measures"). Dimensionen bekommen keine Vorgabe,
+  // die Tabelle wird gefragt (R12): sonst landete z. B. „Phase" aus der Rolle Zeit still in der Datumstabelle
+  const defaultTableFor = kind => { if (kind !== 'measure') return ''; const tb = S.model.tables.find(x => x.measures.length); return tb ? tb.name : '_Measures'; };
   // Neues Feld direkt aus einer Datenrolle heraus anlegen (erster Workshop: Kennzahlen fehlen oft noch) und sofort binden
   let pendingNewField = null;
   function openNewFieldFor(tileId, roleKey, roleKind) {
@@ -2020,15 +2236,16 @@ window.MK_VERSION = '0.13.2';
   $('#btnNewMeasure').onclick = () => { pendingNewField = null; $('#nmName').value = ''; $('#nmDesc').value = ''; $('#nmOpen').value = ''; $('#nmTable').value = defaultTableFor($('#nmKind').value); nmTableReset(); $('#dlgNewMeasure').showModal(); $('#nmName').focus(); };
   $('#nmKind').addEventListener('change', () => { $('#nmTable').value = defaultTableFor($('#nmKind').value); nmTableReset(); });
   // Tabellenname gegen das Modell prüfen (Review B26): vorhandene Tabelle, schon vorgemerkte neue Tabelle, unbekannt (nur mit Häkchen) oder unzulässig (Punkt)
-  const nmTableOf = kind => $('#nmTable').value.trim() || (kind === 'measure' ? '_Measures' : 'DimNeu');
+  const nmTableOf = kind => $('#nmTable').value.trim() || (kind === 'measure' ? '_Measures' : '');
   function nmTableCheck(strict) {
     const tb = nmTableOf($('#nmKind').value); const names = S.model.tables.map(x => x.name);
-    const state = tb.includes('.') ? 'dot' : (!names.length || names.includes(tb)) ? 'ok' : S.newFields.some(x => x.table === tb) ? 'staged' : 'unknown';
+    const state = !tb ? 'ask' : tb.includes('.') ? 'dot' : (!names.length || names.includes(tb)) ? 'ok' : S.newFields.some(x => x.table === tb) ? 'staged' : 'unknown';
     const box = $('#nmTableCheck'), msg = $('#nmTableMsg'), near = $('#nmTableNear');
     box.hidden = state === 'ok'; $('#nmNewTableRow').hidden = state !== 'unknown'; near.hidden = true;
-    const blocked = state === 'dot' || (strict && state === 'unknown' && !$('#nmNewTable').checked);
+    const blocked = state === 'dot' || (strict && state === 'ask') || (strict && state === 'unknown' && !$('#nmNewTable').checked);
     box.classList.toggle('bad', blocked); $('#nmTable').setAttribute('aria-invalid', blocked ? 'true' : 'false');
-    if (state === 'dot') msg.textContent = t('nm.tableDot');
+    if (state === 'ask') msg.textContent = t('nm.tableAsk');
+    else if (state === 'dot') msg.textContent = t('nm.tableDot');
     else if (state === 'staged') msg.textContent = t('nm.tableStaged', { tb });
     else if (state === 'unknown') {
       msg.textContent = t('nm.tableUnknown', { tb }) + (blocked ? ' ' + t('nm.tableConfirm') : '');
@@ -2038,7 +2255,7 @@ window.MK_VERSION = '0.13.2';
     }
     return { state, tb, blocked };
   }
-  function nmTableReset() { $('#nmNewTable').checked = false; nmTableCheck(false); }
+  function nmTableReset() { $('#nmNewTable').checked = false; $('#nmTable').placeholder = $('#nmKind').value === 'measure' ? t('ph.nmTable') : t('nm.tablePh'); nmTableCheck(false); }
   $('#nmTable').addEventListener('input', nmTableReset);
   $('#nmNewTable').addEventListener('change', () => nmTableCheck(false));
   $('#nmTableNear').addEventListener('click', e => { $('#nmTable').value = e.currentTarget.dataset.tb || ''; nmTableReset(); $('#nmTable').focus(); });
@@ -2062,6 +2279,11 @@ window.MK_VERSION = '0.13.2';
   $('#btnZoomOut').onclick = () => { zoom = clamp(zoom / 1.15, 0.1, 3); render(); };
   window.addEventListener('resize', () => { if (focusId) { const id = focusId; zoom = zoomBefore != null ? zoomBefore : zoom; fitZoom(); zoomBefore = zoom; focusTile(id); } else { fitZoom(); render(); } });
   $('#btnHelp').onclick = () => $('#dlgHelp').showModal();
+  // Panel „Über“ (M14): Version, Lizenz, Speicherort, Grenzen; aus der Hilfe und über den Link unter der Seite
+  function openAbout() { const v = $('#aboutVer'); if (v) v.textContent = window.MK_VERSION; const h = $('#dlgHelp'); if (h.open) h.close(); $('#dlgAbout').showModal(); }
+  $('#helpAbout').onclick = openAbout;
+  $('#lnkAbout').addEventListener('click', e => { e.preventDefault(); openAbout(); });
+  $('#helpTour').onclick = () => { $('#dlgHelp').close(); if (window.MK_TOUR) window.MK_TOUR.openMenu(); };
   // Pixelgenau pruefen (v0.5.0): Befunde je Seite, Ausrichten, Rand/Zwischenraum anpassen
   // „Pixelgenau machen" (Pixelraster Stufe 2, v0.10.0): Seiten in einem Schritt aufs 12er-Raster bringen. Die Gewichte entstehen aus
   // den sichtbaren Pixeln (gridcheck.toLattice: Kachel plus Zwischenraum), die alten Zahlen werden nie umgedeutet. Nahe Linien werden
@@ -2321,7 +2543,9 @@ window.MK_VERSION = '0.13.2';
     TARGETS, pixelDefault, ask, applyTemplate, commit, render, gotoPage, burgerOn, chipsOn, togglePresent, fitZoom, showTab, uid,
     // Einrichten-Modus, Typauswahl und Ansichten einer Seite (ab 0.8.0)
     focusTile, unfocusTile, get focusId() { return focusId; }, get sel() { return sel; }, openCatalog, selectTile, viewFamily, addView, dropView,
-    setLang, get lang() { return I18N.lang; }, copyText, tileInk,
+    setLang, get lang() { return I18N.lang; }, copyText, tileInk, filterFill,
+    // Oberflächen-Stile und Schrift automatisch (0.15.0)
+    surface: { IDS: SURFACE_IDS, of: surfaceOf, apply: applySurface, id: surfaceId, contrast: surfaceContrast, art: surfaceArt, preset: (id, d) => (SURFACES[id] ? SURFACES[id](d || S.design) : null) }, typoMode, autoTileScale,
     ingestTmdlFiles, setPages, setKind,
     // Template-Modus der Visuals (templates-visuals.js, ab 0.11.0): Kachel-Visual aus Vorlagenangaben bauen (roleRefs gegen das Modell)
     normVisual,

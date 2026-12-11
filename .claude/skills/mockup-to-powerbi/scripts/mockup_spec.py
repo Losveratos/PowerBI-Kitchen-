@@ -5,13 +5,18 @@ Gemeinsamer Unterbau von `mockup_to_pbir.py` (Bericht) und `mockup_to_docs.py`
 (Workshop-Doku). Reine Standardbibliothek.
 
   * `load(pfad)`      liest die JSON-Datei, klare Fehlermeldung statt Traceback
-  * `upgrade(spec)`   hebt specVersion 1 und 2 auf die innere Form von v3;
-                      v3 bleibt unveraendert. Unbekannte Hauptversion -> SpecError
+  * `upgrade_file(spec)` hebt eine Datei mit specVersion 3 auf die v4-Form
+                      (Vertrag, den das Schema prueft); v4 bleibt, 5 und hoeher
+                      -> SpecError
+  * `upgrade(spec)`   hebt specVersion 1 bis 4 auf die innere Arbeitsform.
+                      Unbekannte Hauptversion -> SpecError
+  * `file_document(raw, nspec)` die Fassung, die gegen das Schema geprueft wird
   * `validate(spec)`  prueft gegen `references/mockup-spec.schema.json`
                       (nutzt das Paket `jsonschema`, wenn installiert, sonst
                       einen kompakten eigenen Validator fuer die hier
-                      benoetigten Konstrukte). Ergebnis: Liste von Meldungen
-                      mit Feldpfad.
+                      benoetigten Konstrukte, auch additionalProperties und
+                      patternProperties). Ergebnis: Liste von Meldungen mit
+                      Feldpfad.
   * `structural_errors(spec)` prueft, was ein Schema nicht kann: doppelte
                       Seitennamen, doppelte Visualnamen je Seite, Links ins
                       Leere, Slicer-Refs.
@@ -27,7 +32,9 @@ import re
 import unicodedata
 from pathlib import Path
 
-SUPPORTED_SPEC_VERSION = 3
+# specVersion 4 = Vertrag von MockupKitchen 1.0 (eingefroren): Schema geschlossen, Erweiterungen nur mit x-,
+# in 4.x nur optionale Felder. Gelesen werden 1 bis 4; ab 5 bricht der Skill ab, statt zu raten.
+SUPPORTED_SPEC_VERSION = 4
 SCHEMA_PATH = Path(__file__).resolve().parent.parent / "references" / "mockup-spec.schema.json"
 
 
@@ -274,7 +281,12 @@ KITCHEN_CHROME = {
     "slicerInk": "#374151",      # .zone.filter .sl color
     "footerNavInk": "#475569",   # .zone.footer .nav span color
 }
-CHROME_COLOR_KEYS = tuple(KITCHEN_CHROME) + ("footerBackground",)
+# Tool 0.15: Oberflaechen-Stile bringen je Zone eigene Text- und Grundfarben mit.
+# Fehlen sie, gilt die bisherige Herleitung (Filtertext und Fusstext = muted,
+# Nav-Leiste = ink mit weisser Schrift).
+ZONE_COLOR_KEYS = ("panelInk", "footerInk", "navBackground", "navInk")
+CHROME_COLOR_KEYS = tuple(KITCHEN_CHROME) + ("footerBackground",) + ZONE_COLOR_KEYS
+HEADER_RULES = ("line", "shadow", "none")
 
 # Szenario-Farben der IBCS-Skizzen (assets/mockup/sketches.js -> theme(): ac, py,
 # plf/pls = PL-Fuellung/-Umriss, fcc = FC). Hell und dunkel.
@@ -530,6 +542,10 @@ def normalise_typography(value):
             out[key] = num
     if isinstance(value.get("basis"), str) and value["basis"].strip():
         out["basis"] = value["basis"].strip()
+    # Tool 0.15: "auto" = Groessen aus Seiten- und Kachelgroesse abgeleitet (die
+    # Werte stehen schon fertig in der Spec), "manual" = von Hand gesetzt.
+    if value.get("mode") in ("auto", "manual"):
+        out["mode"] = value["mode"]
     return out
 
 
@@ -806,6 +822,10 @@ def normalise_design(design: dict) -> dict:
     for key in CHROME_COLOR_KEYS:
         if isinstance(given.get(key), str) and HEX_RX.match(given[key]):
             design["colors"][key] = given[key]
+    # Tool 0.15: Kante unter dem Kopfband (line | shadow | none). Nur normalisieren,
+    # wenn gesetzt (Hash, siehe sourceReport); unbekannte Werte fallen weg.
+    if "headerRule" in design and design["headerRule"] not in HEADER_RULES:
+        design.pop("headerRule")
     design["accent"] = accent
     design["pageBackground"] = page_bg
     design["tileBackground"] = tile_bg
@@ -1026,6 +1046,23 @@ def _hash_core_v3(spec: dict) -> dict:
     return core
 
 
+# specVersion 4: Ansichten und Visual-Wechsel zaehlen mit (gleiche Liste wie der Kern in export.js)
+HASH_PAGE_KEYS_V4 = ("viewGroup", "viewLabel", "views")
+HASH_VISUAL_KEYS_V4 = ("switchLabel", "switchIndex", "alternatives")
+
+
+def _hash_core_v4(spec: dict) -> dict:
+    """Bau-Kern ab specVersion 4: v3-Kern plus Ansichten je Seite und Visual-Wechsel je
+    Kachel, jeweils nur, wenn sie in der Datei stehen (in JS faellt undefined weg)."""
+    core = _hash_core_v3(spec)
+    src = [p for p in (spec.get("pages") or []) if isinstance(p, dict)]
+    for page, cp in zip(src, core.get("pages") or []):
+        cp.update(_pick(page, HASH_PAGE_KEYS_V4))
+        for v, cv in zip(page.get("visuals") or [], cp.get("visuals") or []):
+            cv.update(_pick(v, HASH_VISUAL_KEYS_V4))
+    return core
+
+
 def _hash_core_legacy(spec: dict) -> dict:
     """Bau-Kern einer gehobenen v1/v2-Spec (Regeln seit Tool 0.4, unveraendert)."""
     return {
@@ -1058,10 +1095,16 @@ def spec_hash(spec: dict) -> str:
 
     v3 (die Datei aus dem Tool, roh wie von `load`): gleiche Felder wie `core`
     in buildSpec (export.js), Werte wie geschrieben; reproduziert
-    `meta.specHash` exakt. Gehobene v1/v2-Specs: alte Regeln mit
+    `meta.specHash` exakt. Ab v4 zaehlen zusaetzlich Ansichten
+    (`viewGroup`, `viewLabel`, `views`) und Visual-Wechsel (`switchLabel`,
+    `switchIndex`, `alternatives`); eine auf v4 gehobene v3-Datei behaelt ihren
+    v3-Hash (`meta.sourceSpecVersion`). Gehobene v1/v2-Specs: alte Regeln mit
     HASH_SKIP_DESIGN, HASH_SKIP_ANALYSIS_IF_NULL und `_canon_legacy`, damit
     ihr Hash stabil bleibt."""
-    if _hash_source_version(spec) >= 3:
+    src = _hash_source_version(spec)
+    if src >= 4:
+        return fnv1a(_canon(_hash_core_v4(spec)))
+    if src >= 3:
         return fnv1a(_canon(_hash_core_v3(spec)))
     return fnv1a(_canon_legacy(_hash_core_legacy(spec)))
 
@@ -1181,9 +1224,8 @@ def _field_record(f: dict) -> dict:
     return out
 
 
-def upgrade(raw: dict, page_name_override=None) -> dict:
-    """Liefert eine v3-foermige Spec. v3 wird durchgereicht, v1/v2 gehoben."""
-    version = spec_version(raw)
+def check_version(version: int) -> None:
+    """Gelesen werden 1 bis 4. Ab 5 Abbruch: ein neuerer Vertrag darf Felder anders meinen."""
     if version > SUPPORTED_SPEC_VERSION:
         raise SpecError(
             "Spec-Version %d wird von diesem Skill nicht unterstuetzt (bekannt: 1-%d). "
@@ -1192,8 +1234,39 @@ def upgrade(raw: dict, page_name_override=None) -> dict:
     if version < 1:
         raise SpecError("Spec-Version %d ist ungueltig." % version)
 
+
+# Schluessel, die nur die Arbeitsform von upgrade() traegt; sie stehen nicht im Vertrag
+INTERNAL_META_KEYS = ("sourceSpecVersion",)
+INTERNAL_VISUAL_KEYS = ("engineSource", "kpiCardWarnings")
+
+
+def upgrade_file(raw: dict) -> dict:
+    """Datei mit specVersion 3 oder 4 in der v4-Form des Vertrags (tiefe Kopie).
+
+    v3 -> v4 aendert keine Bedeutung: alle v3-Felder gibt es in v4 unveraendert, v4
+    schreibt nur `meta.specVersion: 4` und zaehlt Ansichten und Visual-Wechsel zum
+    Hash. Der Hash einer gehobenen v3-Datei bleibt der v3-Hash (er steht in der Datei
+    und im gebauten Bericht). v1/v2 haben keine Dateiform in v4 (siehe upgrade())."""
+    version = spec_version(raw)
+    check_version(version)
+    if version < 3:
+        raise SpecError("upgrade_file() hebt nur specVersion 3 und 4; v1/v2 laufen ueber upgrade().")
+    doc = json.loads(json.dumps(raw))
+    meta = doc.setdefault("meta", {})
+    meta["specVersion"] = SUPPORTED_SPEC_VERSION
+    for k in INTERNAL_META_KEYS:
+        meta.pop(k, None)
+    return doc
+
+
+def upgrade(raw: dict, page_name_override=None) -> dict:
+    """Liefert die innere Arbeitsform (v4). v4 und v3 tragen dieselben Felder und
+    werden nur ergaenzt, v1/v2 werden aufgebaut."""
+    version = spec_version(raw)
+    check_version(version)
+
     spec = json.loads(json.dumps(raw))          # tiefe Kopie, Original bleibt
-    # v3: Hash aus der Datei, wie sie ist (vor jeder Normalisierung), wie buildSpec ihn rechnet
+    # v3/v4: Hash aus der Datei, wie sie ist (vor jeder Normalisierung), wie buildSpec ihn rechnet
     raw_hash = spec_hash(raw) if version >= 3 else None
     meta = dict(spec.get("meta") or {})
     canvas = spec.get("canvas") or {}
@@ -1458,15 +1531,40 @@ def hash_mismatch(nspec: dict):
 
 
 def as_document(nspec: dict) -> dict:
-    """Die gehobene Spec in der Form, wie sie das Schema erwartet."""
+    """Die gehobene Spec in der Form, wie sie das Schema erwartet (ohne die
+    Schluessel der Arbeitsform, siehe INTERNAL_*_KEYS)."""
+    meta = {k: v for k, v in (nspec.get("meta") or {}).items() if k not in INTERNAL_META_KEYS}
+    meta["specVersion"] = SUPPORTED_SPEC_VERSION
+    pages = []
+    for p in nspec["pages"]:
+        p = dict(p)
+        p["visuals"] = [{k: v for k, v in vis.items() if k not in INTERNAL_VISUAL_KEYS}
+                        if isinstance(vis, dict) else vis for vis in (p.get("visuals") or [])]
+        pages.append(p)
+    zones = nspec["zones"]
+    header = (zones or {}).get("header")
+    if isinstance(header, dict) and "logo" in header:
+        # v1 (Tool 0.1) kannte nur logo: true/false; der Vertrag kennt logoPos (wie migrate() im Tool)
+        header = {k: v for k, v in header.items() if k != "logo"}
+        header.setdefault("logoPos", "none" if nspec["zones"]["header"]["logo"] is False else "left")
+        zones = dict(zones, header=header)
     return {
-        "meta": nspec["meta"], "report": nspec["report"], "canvas": nspec["canvas"],
-        "spacing": nspec["spacing"], "design": nspec["design"], "zones": nspec["zones"],
-        "pages": nspec["pages"], "links": nspec["links"], "model": nspec["model"],
+        "meta": meta, "report": nspec["report"], "canvas": nspec["canvas"],
+        "spacing": nspec["spacing"], "design": nspec["design"], "zones": zones,
+        "pages": pages, "links": nspec["links"], "model": nspec["model"],
         "fields": nspec["fields"], "newFields": nspec["newFields"],
         "issues": nspec["issues"], "warnings": nspec["warnings"],
         **({"app": nspec["app"]} if isinstance(nspec.get("app"), dict) else {}),
     }
+
+
+def file_document(raw: dict, nspec: dict) -> dict:
+    """Was gegen das Schema geprueft wird: v3/v4 die Datei selbst in v4-Form (so
+    bleibt der Vertrag geschlossen, auch fuer Schluessel, die upgrade() nicht
+    uebernimmt); v1/v2 die aufgebaute Arbeitsform."""
+    if spec_version(raw) >= 3:
+        return upgrade_file(raw)
+    return as_document(nspec)
 
 
 # --------------------------------------------------------------------------- #
@@ -1548,6 +1646,22 @@ def _check(value, schema: dict, root: dict, path: str, out: list) -> None:
         for key, sub in props.items():
             if key in value:
                 _check(value[key], sub, root, ("%s.%s" % (path, key)) if path else key, out)
+        patterns = schema.get("patternProperties") or {}
+        extra = schema.get("additionalProperties", True)
+        for key in value:
+            if key in props:
+                continue
+            where = ("%s.%s" % (path, key)) if path else key
+            hits = [sub for pat, sub in patterns.items() if re.search(pat, key)]
+            for sub in hits:
+                _check(value[key], sub, root, where, out)
+            if hits:
+                continue
+            if extra is False:
+                out.append("%s: Feld ist im Vertrag nicht vorgesehen (eigene Erweiterungen "
+                           "nur mit Praefix x-)" % where)
+            elif isinstance(extra, dict):
+                _check(value[key], extra, root, where, out)
 
 
 def validate(document: dict, schema_path=None) -> list:
@@ -1571,6 +1685,150 @@ def validate(document: dict, schema_path=None) -> list:
                         for p in err.path).lstrip(".")
         msgs.append("%s: %s" % (where or "(Wurzel)", err.message))
     return msgs
+
+
+# --------------------------------------------------------------------------- #
+# Ansichten und Visual-Wechsel (Tool 0.8.0/0.8.1, gebaut ab specVersion 4)
+# --------------------------------------------------------------------------- #
+# Native Gegenstuecke je Kachel-Typ (Quelle: assets/mockup/catalog.js, `native` je Typ):
+# (Visual-Typ, {Rolle: Bucket}). Gebraucht fuer weitere Fassungen einer Kachel, denn
+# `visuals[].alternatives` tragen Typ und Rollen, aber keine Buckets. run_tests.py prueft
+# die Tabelle gegen catalog.js, wenn das Kitchen-Repo daneben liegt.
+NATIVE_OF_KIND = {
+    "columns": ("clusteredColumnChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "kombi": ("clusteredColumnChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "colline": ("lineClusteredColumnComboChart", {"category": "Category", "ac": "Y", "ref": "Y2"}),
+    "absvar": ("clusteredColumnChart", {"category": "Category", "ac": "Y"}),
+    "relvar": ("clusteredColumnChart", {"category": "Category", "ac": "Y"}),
+    "bars": ("clusteredBarChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "barskombi": ("clusteredBarChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "bullet": ("clusteredBarChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "tornado": ("clusteredBarChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "dotplot": ("clusteredBarChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "pareto": ("lineClusteredColumnComboChart", {"category": "Category", "ac": "Y"}),
+    "stackcol": ("columnChart", {"category": "Category", "series": "Series", "ac": "Y"}),
+    "stackbar": ("barChart", {"category": "Category", "series": "Series", "ac": "Y"}),
+    "line": ("lineChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "slope": ("lineChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "fan": ("lineChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "zchart": ("lineChart", {"category": "Category", "ac": "Y"}),
+    "multiples": ("clusteredColumnChart", {"category": "Category", "series": "Rows", "ac": "Y", "ref": "Y"}),
+    "area": ("areaChart", {"category": "Category", "ac": "Y", "series": "Series"}),
+    "areastack": ("areaChart", {"category": "Category", "series": "Series", "ac": "Y"}),
+    "cumline": ("lineChart", {"category": "Category", "ac": "Y", "ref": "Y"}),
+    "lineidx": ("lineChart", {"category": "Category", "series": "Series", "ac": "Y"}),
+    "waterfall": ("waterfallChart", {"category": "Category", "ac": "Y"}),
+    "bridge": ("waterfallChart", {"category": "Category", "ac": "Y"}),
+    "tree": ("decompositionTreeVisual", {"ac": "Analyze", "category": "ExplainBy", "subcategory": "ExplainBy"}),
+    "heatmap": ("pivotTable", {"category": "Rows", "subcategory": "Columns", "ac": "Values"}),
+    "scatter": ("scatterChart", {"category": "Category", "x": "X", "y": "Y", "size": "Size"}),
+    "bubshare": ("scatterChart", {"category": "Category", "x": "X", "y": "Y", "size": "Size"}),
+    "kpi": ("card", {"indicator": "Values"}),
+    "card": ("card", {"indicator": "Values"}),
+    "multirow": ("multiRowCard", {"values": "Values"}),
+    "table": ("tableEx", {"rows": "Values", "ac": "Values", "ref": "Values"}),
+    "ckmatrix": ("pivotTable", {"rows": "Rows", "columns": "Columns", "ac": "Values", "ref": "Values"}),
+    "sparktable": ("tableEx", {"rows": "Values", "ac": "Values"}),
+    "matrix": ("pivotTable", {"rows": "Rows", "columns": "Columns", "values": "Values"}),
+    "gauge": ("gauge", {"indicator": "Y", "goal": "TargetValue"}),
+    "ncolumn": ("clusteredColumnChart", {"category": "Category", "series": "Series", "values": "Y"}),
+    "nbar": ("clusteredBarChart", {"category": "Category", "series": "Series", "values": "Y"}),
+    "nline": ("lineChart", {"category": "Category", "series": "Series", "values": "Y"}),
+    "ndonut": ("donutChart", {"category": "Category", "ac": "Y"}),
+    "pie": ("pieChart", {"category": "Category", "ac": "Y"}),
+    "treemap": ("treemap", {"category": "Group", "ac": "Values"}),
+    "decomp": ("decompositionTreeVisual", {"ac": "Analyze", "category": "ExplainBy"}),
+    "map": ("map", {"category": "Category", "size": "Size"}),
+}
+
+# Rollen, die eine Kennzahl tragen (Feldart, wenn eine Fassung ein Feld bindet, das
+# sonst nirgends in der Spec steht)
+MEASURE_ROLES = ("ac", "ref", "fc", "values", "indicator", "goal", "x", "y", "size",
+                 "share")
+# Engines, deren weitere Fassungen der Konverter als Visual baut (Custom Visuals
+# brauchen GUID und Buckets aus dem Katalog: bleiben To-do)
+ALT_ENGINES = ("native", "ck", "deneb")
+
+
+def tile_versions(visual: dict) -> list:
+    """Fassungen einer Kachel mit Visual-Wechsel in der Reihenfolge des Schalters.
+
+    `alternatives` sind die anderen Fassungen in Reihenfolge, `switchIndex` die Stelle
+    der gezeigten (wie altList() in appmode.js). Liefert
+    [{"n": 1.., "label", "current": bool, "alt": dict oder None}], leer ohne Wechsel."""
+    alts = [a for a in ((visual or {}).get("alternatives") or []) if isinstance(a, dict)]
+    if not alts:
+        return []
+    try:
+        ix = int(visual.get("switchIndex") or 0)
+    except (TypeError, ValueError):
+        ix = 0
+    ix = max(0, min(ix, len(alts)))
+    rows = [{"label": str(a.get("label") or a.get("kind") or "?"), "alt": a} for a in alts]
+    rows.insert(ix, {"label": str(visual.get("switchLabel") or display_name(visual)),
+                     "alt": None})
+    return [dict(r, n=i + 1, current=r["alt"] is None) for i, r in enumerate(rows)]
+
+
+def alternative_visual(visual: dict, version: dict, field_kinds: dict) -> dict:
+    """Weitere Fassung einer Kachel als eigene Kachel in der Arbeitsform (gleiches
+    Rechteck, ID `<id>_v<n>`). Analyse-Vorgaben der Kachel gelten weiter, ohne Small
+    Multiples und Feldparameter (die haengen an Rollen der gezeigten Fassung)."""
+    a = version["alt"] or {}
+    roles = {}
+    for key, refs in (a.get("roles") or {}).items():
+        out = []
+        for ref in refs or []:
+            ref = str(ref.get("ref") if isinstance(ref, dict) else ref)
+            table, _, name = ref.partition(".")
+            kind = field_kinds.get(ref) or ("measure" if key in MEASURE_ROLES else "column")
+            out.append({"table": table, "name": name, "kind": kind, "ref": ref,
+                        "isNew": False})
+        if out:
+            roles[key] = out
+    engine = a.get("engine") or "native"
+    native = None
+    nat = NATIVE_OF_KIND.get(a.get("kind"))
+    if nat and engine in ("native", "ck"):
+        buckets = {}
+        for role, bucket in nat[1].items():
+            for f in roles.get(role) or []:
+                buckets.setdefault(bucket, []).append(
+                    {"ref": f["ref"], "kind": f["kind"], "isNew": False})
+        native = {"type": nat[0], "buckets": buckets}
+    analysis = dict(DEFAULT_ANALYSIS)
+    analysis.update(visual.get("analysis") or {})
+    analysis.update(smallMultiples=None, fieldParam=None)
+    title = str(a.get("title") or "")
+    vid = "%s_v%d" % (visual.get("id"), version["n"])
+    return {
+        "id": vid, "stableId": "%s_v%d" % (visual.get("stableId") or visual.get("id"),
+                                           version["n"]),
+        "slug": slug(title or version["label"]), "page": visual.get("page"),
+        "kind": a.get("kind"), "label": version["label"], "engine": engine,
+        "chartKitchenType": None,
+        "chartKitchenMode": a.get("chartKitchenMode") if engine == "ck" else None,
+        "native": native, "customVisual": None,
+        "title": title, "titleShown": bool(title),
+        "displayName": title or version["label"], "subtitle": "", "content": "",
+        "scenario": visual.get("scenario"), "analysis": analysis,
+        "workshop": dict(visual.get("workshop") or DEFAULT_WORKSHOP),
+        "typography": visual.get("typography"), "interaction": visual.get("interaction"),
+        "rect": dict(visual.get("rect") or {}), "roles": roles, "notes": "",
+        "link": None, "warnings": [],
+        "altOf": visual.get("id"), "altN": version["n"], "altLabel": version["label"],
+    }
+
+
+def view_switch(page: dict) -> list:
+    """Ansichten der Seite fuer den Schalter im Kopfband: [{"n", "label", "page",
+    "current"}], leer ohne Ansichten (Tool 0.8.0: jede Ansicht ist eine eigene Seite)."""
+    views = [v for v in ((page or {}).get("views") or []) if isinstance(v, dict)]
+    if len(views) < 2 or not page.get("viewGroup"):
+        return []
+    return [{"n": i + 1, "label": str(v.get("label") or v.get("name") or ""),
+             "page": str(v.get("name") or ""), "current": v.get("name") == page.get("name")}
+            for i, v in enumerate(views)]
 
 
 # --------------------------------------------------------------------------- #
@@ -1645,6 +1903,33 @@ def resnap(nspec: dict) -> dict:
     return out
 
 
+def structural_warnings(nspec: dict) -> list:
+    """R19 (Review 09.10.), Warnungen statt Abbruch: Kachel ausserhalb des
+    Inhaltsbereichs der Seite (1 px Toleranz) und Ueberlappung zweier Kacheln."""
+    out = []
+
+    def box(r):
+        if not isinstance(r, dict) or not all(isinstance(r.get(k), (int, float))
+                                              for k in ("x", "y", "w", "h")):
+            return None
+        return r["x"], r["y"], r["x"] + r["w"], r["y"] + r["h"]
+
+    for p in nspec["pages"]:
+        cr = box(p.get("contentRect") or (nspec.get("zones") or {}).get("content"))
+        tiles = [(v.get("id"), box(v.get("rect"))) for v in (p.get("visuals") or [])]
+        tiles = [(i, b) for i, b in tiles if b]
+        for vid, b in tiles:
+            if cr and (b[0] < cr[0] - 1 or b[1] < cr[1] - 1 or b[2] > cr[2] + 1 or b[3] > cr[3] + 1):
+                out.append("Seite „%s\": „%s\" ragt aus dem Inhaltsbereich (%d/%d bis %d/%d, "
+                           "Inhalt %d/%d bis %d/%d)." % ((p.get("name"), vid) + tuple(b) + tuple(cr)))
+        for i, (a_id, a) in enumerate(tiles):
+            for b_id, b in tiles[i + 1:]:
+                if min(a[2], b[2]) - max(a[0], b[0]) > 1 and min(a[3], b[3]) - max(a[1], b[1]) > 1:
+                    out.append("Seite „%s\": „%s\" und „%s\" ueberlappen sich."
+                               % (p.get("name"), a_id, b_id))
+    return out
+
+
 def structural_errors(nspec: dict) -> list:
     """Regeln, die ein JSON-Schema nicht ausdruecken kann."""
     out = []
@@ -1693,11 +1978,34 @@ def structural_errors(nspec: dict) -> list:
                                "PBIR-Visual-GUID (nur Buchstaben und Ziffern)."
                                % (p.get("index"), cv.get("guid")))
     names = {p.get("name") for p in nspec["pages"]}
+    by_id = {str(p.get("id")): p.get("name") for p in nspec["pages"] if p.get("id")}
     for l in nspec["links"]:
         if l.get("toPage") not in names:
             out.append("links: Ziel „%s\" ist keine Seite im Mockup." % l.get("toPage"))
         if l.get("fromPage") not in names:
             out.append("links: Quelle „%s\" ist keine Seite im Mockup." % l.get("fromPage"))
+        # R19 (Review 09.10.): toPageId muss zur Seite passen, nicht nur der Name
+        tid = l.get("toPageId")
+        if tid and by_id and str(tid) not in by_id:
+            out.append("links: toPageId „%s\" (Ziel „%s\") ist keine Seiten-ID im Mockup."
+                       % (tid, l.get("toPage")))
+        elif tid and by_id and by_id.get(str(tid)) != l.get("toPage"):
+            out.append("links: toPageId „%s\" gehört zur Seite „%s\", nicht zu „%s\"."
+                       % (tid, by_id.get(str(tid)), l.get("toPage")))
+    # R19: Kacheln liegen auf der Seite (Rechteck innerhalb des Canvas)
+    cw = (nspec.get("canvas") or {}).get("width")
+    ch = (nspec.get("canvas") or {}).get("height")
+    if isinstance(cw, (int, float)) and isinstance(ch, (int, float)):
+        for p in nspec["pages"]:
+            for v in p.get("visuals") or []:
+                r = v.get("rect")
+                if not isinstance(r, dict) or not all(isinstance(r.get(k), (int, float))
+                                                      for k in ("x", "y", "w", "h")):
+                    continue
+                if r["x"] < 0 or r["y"] < 0 or r["x"] + r["w"] > cw or r["y"] + r["h"] > ch:
+                    out.append("pages[%s].visuals: „%s\" liegt mit %s/%s/%s/%s ausserhalb "
+                               "des Canvas %sx%s." % (p.get("index"), v.get("id"), r["x"],
+                                                     r["y"], r["w"], r["h"], cw, ch))
     for f in nspec["fields"]:
         if "." not in str(f.get("ref") or ""):
             out.append("fields: „%s\" ist kein Feldverweis der Form Tabelle.Feld"

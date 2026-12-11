@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datenwg.de/schemas/mockup-spec/v3.json",
-  "title": "MockupKitchen byDatenWG - mockup-spec.json (specVersion 3)",
-  "description": "Pruefschema fuer die Spec aus assets/mockup/export.js. Geprueft wird die auf v3 gehobene Fassung: mockup_to_pbir.py hebt specVersion 1 und 2 intern auf diese Form, bevor validiert wird. Absichtlich permissiv gegenueber zusaetzlichen Schluesseln (das Tool darf wachsen), streng bei Typen, Enums und Pflichtfeldern.",
+  "$id": "https://datenwg.de/schemas/mockup-spec/v4.json",
+  "title": "MockupKitchen byDatenWG - mockup-spec.json (specVersion 4)",
+  "description": "Vertrag der Spec aus assets/mockup/export.js (MockupKitchen 1.0, specVersion 4). Einzige Quelle fuer Feldnamen, Typen und Pflichtfelder; references/spec-format.md erklaert sie, ein Test prueft, dass dort jedes Feld genannt ist. Geschlossen: jedes Objekt mit festen Schluesseln hat additionalProperties false, eigene Erweiterungen nur mit Praefix x- (werden ignoriert). Geprueft wird die Datei in v4-Form: v3 hebt mockup_spec.upgrade_file() auf v4, v1/v2 heben die Skripte intern. In 4.x kommen nur optionale Felder dazu; ein Pflichtfeld oder eine geaenderte Bedeutung heisst specVersion 5.",
   "type": "object",
   "required": [
     "meta",
@@ -25,14 +25,8 @@
           "type": "string"
         },
         "specVersion": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 3
-        },
-        "sourceSpecVersion": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 3
+          "const": 4,
+          "description": "Hauptversion des Vertrags. Dieser Skill liest 1 bis 4 (1 bis 3 werden gehoben) und lehnt 5 und hoeher ab."
         },
         "specHash": {
           "type": [
@@ -53,8 +47,11 @@
           "type": "string"
         },
         "skill": {
-          "type": "string",
-          "description": "Ausgang, für den der Export gedacht ist: \"mockup-to-powerbi\" (Ziel Power BI und Wireframe) oder ab Tool 0.13.0 \"dwg mockup import\" (Ziel Fabric App). Nur Hinweis, der Konverter liest beide."
+          "enum": [
+            "mockup-to-powerbi",
+            "dwg mockup import"
+          ],
+          "description": "Wer baut aus der Spec: mockup-to-powerbi (Ziel pbi und wire) oder dwg mockup import (Ziel app, ab Tool 0.13.0)."
         },
         "target": {
           "type": "string",
@@ -65,6 +62,10 @@
           ],
           "description": "Ziel des Entwurfs (ab Tool 0.7.0): pbi = Power BI (Vorgabe, wenn das Feld fehlt), app = Fabric App (Rayfin, dwg cli), wire = Wireframe ohne Zielsystem. Zählt nicht zum specHash."
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "report": {
@@ -112,6 +113,10 @@
             "null"
           ]
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "canvas": {
@@ -146,23 +151,73 @@
         },
         "form": {
           "type": "string",
-          "enum": ["phone"],
+          "enum": [
+            "phone"
+          ],
           "description": "Ab Tool 0.7.1: gesetzt beim Handy-Format (Hochformat mit base 400)."
         },
         "pixel": {
           "description": "Rastermodus (assets/mockup/pixelgrid.js, KONZEPT-PIXELRASTER.md): Spaltenschritt, Zeilenschritt, Zwischenraum und Ränder in px. Fehlt der Block, gilt die bisherige Verteilung. exact = true: Abnahme mit Toleranz 0; mockup_to_pbir.py --resnap rechnet Positionen aus visuals[].cell und diesem Block.",
           "type": "object",
-          "required": ["mode", "n", "pitchX", "pitchY", "gutter"],
+          "required": [
+            "mode",
+            "n",
+            "pitchX",
+            "pitchY",
+            "gutter"
+          ],
           "properties": {
-            "mode": { "const": "lattice" },
-            "n": { "type": "integer", "minimum": 1 },
-            "pitchX": { "type": "number" },
-            "pitchY": { "type": "number" },
-            "gutter": { "type": "integer", "minimum": 0 },
-            "margins": { "type": "object", "properties": { "l": { "type": "integer" }, "r": { "type": "integer" }, "t": { "type": "integer" }, "b": { "type": "integer" } } },
-            "exact": { "type": "boolean" }
+            "mode": {
+              "const": "lattice"
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "pitchX": {
+              "type": "number"
+            },
+            "pitchY": {
+              "type": "number"
+            },
+            "gutter": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "margins": {
+              "type": "object",
+              "properties": {
+                "l": {
+                  "type": "integer"
+                },
+                "r": {
+                  "type": "integer"
+                },
+                "t": {
+                  "type": "integer"
+                },
+                "b": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-": {}
+              }
+            },
+            "exact": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "spacing": {
@@ -181,8 +236,31 @@
           "minimum": 0
         },
         "base": {
-          "type": "object"
+          "type": "object",
+          "description": "Werte bei 1280 px Basisbreite (vor der Skalierung mit k).",
+          "properties": {
+            "margin": {
+              "type": "number",
+              "minimum": 0
+            },
+            "gutter": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tilePadding": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
+          }
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "design": {
@@ -242,6 +320,10 @@
             "bad": {
               "$ref": "#/$defs/hex"
             }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         },
         "colors": {
@@ -301,16 +383,52 @@
               "$ref": "#/$defs/hex",
               "description": "optional: Fussleisten-Band (sonst Seitenhintergrund)"
             },
+            "panelInk": {
+              "$ref": "#/$defs/hex",
+              "description": "Ab Tool 0.15 (Oberflaechen-Stil): Text im Filterbereich (Ueberschrift, Hinweis, Schliessen-Kreuz); sonst muted"
+            },
+            "footerInk": {
+              "$ref": "#/$defs/hex",
+              "description": "Ab Tool 0.15: Fussleisten-Text; sonst muted"
+            },
+            "navBackground": {
+              "$ref": "#/$defs/hex",
+              "description": "Ab Tool 0.15: Grund der linken Nav-Leiste; sonst ink"
+            },
+            "navInk": {
+              "$ref": "#/$defs/hex",
+              "description": "Ab Tool 0.15: Schrift und Umrisse in der linken Nav-Leiste; sonst Weiss"
+            },
             "brand": {
               "type": "object",
               "description": "Ab Tool 0.7.2: Firmenfarben (Reiter Design, Farbschema). palette = bis zu acht Farben, active = true, wenn das Farbschema Firmenfarben gewaehlt ist.",
               "properties": {
-                "name": { "type": "string" },
-                "palette": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/hex" } },
-                "source": { "type": "string" },
-                "active": { "type": "boolean" }
+                "name": {
+                  "type": "string"
+                },
+                "palette": {
+                  "type": "array",
+                  "maxItems": 8,
+                  "items": {
+                    "$ref": "#/$defs/hex"
+                  }
+                },
+                "source": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-": {}
               }
             }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         },
         "typography": {
@@ -325,10 +443,34 @@
             "brand"
           ]
         },
+        "surface": {
+          "description": "Ab Tool 0.15: gewaehlter Oberflaechen-Stil (Vorlage fuer Seite, Kachel, Kopfband, Filterbereich, Navigation, Fuss). Nur zur Information; die wirksamen Farben stehen in design.colors, die Kante in headerRule.",
+          "enum": [
+            "kitchen",
+            "fine",
+            "calm",
+            "contrast",
+            "framed",
+            "dark",
+            "custom"
+          ]
+        },
+        "headerRule": {
+          "description": "Ab Tool 0.15: Kante unter dem Kopfband. line = 1-px-Linie in colors.rule, shadow = dezenter Schatten, none = ohne. Fehlt der Schluessel: Linie nur unter hellem Kopfband (wie bisher).",
+          "enum": [
+            "line",
+            "shadow",
+            "none"
+          ]
+        },
         "sourceReport": {
           "description": "Optional (Konverter 0.6, Befund B2 Demo-Test 02.10.2026, nur ohne Live-Helfer: das Kitchen setzt es nicht, der Live-Runner liest es nicht): true, wenn die Gestaltung beim Einlesen aus dem Bericht uebernommen und seitdem nicht bewusst geaendert wurde. Dann keine Schritte fuer Seitenhintergrund (Seiten mit pbir.page) und Kachelstil (Kacheln mit pbir.visual: Flaeche, Rahmen, Schatten). Neue Seiten und Kacheln bekommen die Gestaltung wie bisher. Fehlt der Schluessel, aendert sich nichts (auch nicht am Spec-Hash).",
           "type": "boolean"
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "zones": {
@@ -402,9 +544,17 @@
                             "type": "string"
                           }
                         }
+                      },
+                      "additionalProperties": false,
+                      "patternProperties": {
+                        "^x-": {}
                       }
                     }
                   }
+                },
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^x-": {}
                 }
               }
             },
@@ -419,11 +569,23 @@
                   "filters": {
                     "type": "string"
                   }
+                },
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^x-": {}
                 }
               }
             }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "app": {
@@ -475,9 +637,17 @@
                             "type": "string"
                           }
                         }
+                      },
+                      "additionalProperties": false,
+                      "patternProperties": {
+                        "^x-": {}
                       }
                     }
                   }
+                },
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^x-": {}
                 }
               }
             },
@@ -499,6 +669,10 @@
               "const": false,
               "description": "Ab Tool 0.13.0, nur false: Chip-Zeile ausgeblendet, gespeicherte Filter nur im Menü."
             }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         },
         "notBuildable": {
@@ -515,9 +689,17 @@
               "kind": {
                 "type": "string"
               }
+            },
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
             }
           }
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "pages": {
@@ -554,6 +736,10 @@
             "$ref": "#/$defs/field"
           }
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "fields": {
@@ -609,30 +795,63 @@
           "type": "integer",
           "minimum": 0
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "navZone": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/zone"
-        }
-      ],
       "properties": {
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 0
+        },
         "pages": {
           "type": "array",
           "items": {
             "type": "string"
           }
         }
+      },
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "headerZone": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/zone"
-        }
-      ],
       "properties": {
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 0
+        },
         "style": {
           "enum": [
             "light",
@@ -690,15 +909,35 @@
           },
           "description": "Ab Tool 0.8: Seiten im Burger-Menue (Seiten mit Rolle nav), nur bei navPosition = burger."
         }
+      },
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "filterZone": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/zone"
-        }
-      ],
       "properties": {
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 0
+        },
         "mode": {
           "enum": [
             "right",
@@ -756,18 +995,42 @@
               "showsPanel": {
                 "type": "boolean"
               }
+            },
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
             }
           }
         }
+      },
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "footerZone": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/zone"
-        }
-      ],
       "properties": {
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "w": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "h": {
+          "type": "integer",
+          "minimum": 0
+        },
         "text": {
           "type": [
             "string",
@@ -788,6 +1051,17 @@
           "type": "boolean",
           "description": "Ab Tool 0.7.1: true bei navPosition = tabs (die Fusszone ist die Tab-Leiste, ohne Fusstext)."
         }
+      },
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "navPosition": {
@@ -829,7 +1103,18 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "maximum": 96
+        },
+        "mode": {
+          "description": "Ab Tool 0.15: auto = Groessen aus Seiten- und Kachelgroesse abgeleitet (Mindestgroessen am Bildschirm Titel 14 px, Untertitel 12 px, Diagramm 10,7 px), die Werte oben sind schon fertig gerechnet; manual = von Hand gesetzt. Fehlt: manual.",
+          "enum": [
+            "auto",
+            "manual"
+          ]
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "visualTypography": {
@@ -843,7 +1128,15 @@
           "type": "number",
           "exclusiveMinimum": 0,
           "maximum": 8
+        },
+        "auto": {
+          "description": "Ab Tool 0.15: true, wenn der Faktor automatisch aus der Kachelgroesse kommt (Schrift Automatisch), nicht von Hand gesetzt.",
+          "type": "boolean"
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "interaction": {
@@ -865,6 +1158,10 @@
             "null"
           ]
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "slicer": {
@@ -907,18 +1204,13 @@
           ]
         },
         "type": {
-          "description": "Ab Tool 0.4.4. Slicer-Art; fehlt sie (aeltere Specs), bleibt der Slicer wie pbir ihn anlegt.",
-          "enum": [
-            "dropdown",
-            "list",
-            "tile",
-            "between",
-            "date",
-            "search",
-            "relative",
-            "button"
-          ]
+          "$ref": "#/$defs/slicerType",
+          "description": "Ab Tool 0.4.4. Slicer-Art; fehlt sie (aeltere Specs), bleibt der Slicer wie pbir ihn anlegt."
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "page": {
@@ -953,7 +1245,11 @@
         },
         "role": {
           "description": "Optional (Tool 0.6.1): Rolle der Seite. nav = steht in der Seitennavigation (Standard), detail = Detailseite, drill = Drillthrough-Ziel. detail und drill sind in Power BI ausgeblendet (visibility HiddenInViewMode).",
-          "enum": ["nav", "detail", "drill"]
+          "enum": [
+            "nav",
+            "detail",
+            "drill"
+          ]
         },
         "hidden": {
           "description": "Optional (Tool 0.6.1): true, wenn die Seite in Power BI ausgeblendet ist (folgt aus role).",
@@ -970,6 +1266,10 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         },
         "contentRect": {
@@ -989,9 +1289,19 @@
           "items": {
             "type": "object",
             "properties": {
-              "id": { "type": "string" },
-              "name": { "type": "string" },
-              "label": { "type": "string" }
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
             }
           }
         },
@@ -1016,6 +1326,10 @@
           "const": true,
           "description": "Ab Tool 0.13.0, nur bei aktivem Pixelraster: Seite nicht am Raster ausgerichtet (Schalter je Seite seit 0.12.1). Lage steht wie immer in rect und cell."
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "visual": {
@@ -1047,6 +1361,10 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         },
         "stableId": {
@@ -1156,30 +1474,149 @@
           "description": "Ab Tool 0.6.0 (ChartKitchen 1.47), erweitert in 0.7.0 (ChartKitchen 1.55 bis 1.57): Properties fuer das Objekt `chart`, nur bei engine ck. Feste Werte des Kachel-Typs (z. B. areastack: stackShape = area) und im Workshop gewaehlte Optionen, jeweils aufgeloest. Fehlt der Schluessel, gelten die Vorgaben des Visuals. Erlaubte Namen und Werte: CK_PROPS in mockup_spec.py; unbekannte fallen im Konverter weg. Zaehlt zum specHash.",
           "type": "object",
           "properties": {
-            "cardTrendChart": { "enum": ["off", "sparkline", "columns"] },
-            "cardTrendValue": { "enum": ["last", "sum"] },
-            "bridgeOrientation": { "enum": ["auto", "bars", "columns"] },
-            "scatterQuadrant": { "enum": ["off", "mean", "median"] },
-            "cumulativeKind": { "enum": ["ytd", "qtd", "r12"] },
-            "stackShape": { "enum": ["columns", "area"] },
-            "lineIndex": { "enum": ["off", "base100"] },
-            "scatterPath": { "enum": ["off", "line"] }
+            "cardTrendChart": {
+              "enum": [
+                "off",
+                "sparkline",
+                "columns"
+              ]
+            },
+            "cardTrendValue": {
+              "enum": [
+                "last",
+                "sum"
+              ]
+            },
+            "bridgeOrientation": {
+              "enum": [
+                "auto",
+                "bars",
+                "columns"
+              ]
+            },
+            "scatterQuadrant": {
+              "enum": [
+                "off",
+                "mean",
+                "median"
+              ]
+            },
+            "stackShape": {
+              "enum": [
+                "columns",
+                "area"
+              ]
+            },
+            "stackNormalize": {
+              "enum": [
+                "off",
+                "pct100"
+              ]
+            },
+            "stackThickness": {
+              "enum": [
+                "equal",
+                "total"
+              ]
+            },
+            "cumulative": {
+              "type": "boolean"
+            },
+            "cumulativeKind": {
+              "enum": [
+                "ytd",
+                "qtd",
+                "r12"
+              ]
+            },
+            "lineSeries": {
+              "type": "boolean"
+            },
+            "lineIndex": {
+              "enum": [
+                "off",
+                "base100"
+              ]
+            },
+            "scatterPath": {
+              "enum": [
+                "off",
+                "line"
+              ]
+            },
+            "scatterColorBy": {
+              "enum": [
+                "single",
+                "status",
+                "group"
+              ]
+            },
+            "scatterArrows": {
+              "type": "boolean"
+            },
+            "scatterPlay": {
+              "type": "boolean"
+            },
+            "scatterPathArrow": {
+              "type": "boolean"
+            },
+            "scatterValueLabels": {
+              "type": "boolean"
+            },
+            "scatterTotalBubble": {
+              "type": "boolean"
+            },
+            "sfNet": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         },
         "customVisualProps": {
           "description": "Ab Tool 0.7.0: Format-Einstellungen eines Custom Visuals byDatenWG als {\"objekt.eigenschaft\": Wert}, heute fuer die P&L-Varianten (pnlmega/pnlbs: columns.template und columns.templateApplied, pnltree: columns.treeCard, pnltree/pnlsankey: state.uiState als JSON-Text). Der Konverter schreibt sie nach visual.objects. Fehlt der Schluessel, gelten die Vorgaben des Visuals. Zaehlt zum specHash.",
           "type": "object",
-          "additionalProperties": { "type": ["string", "number", "boolean"] }
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
         },
         "visualTemplate": {
           "description": "Ab Tool 0.11.0: Template der Visuals (ChartKitchen C01 ff., P&L Statement T01A ff., 11A) aus dem Template-Katalog der dwg cli. objects = alle Format-Objekte, die das Visual beim Anwenden schreibt ({objekt: {eigenschaft: Wert}}), inklusive template und templateApplied. Bei P&L stehen dieselben Werte zusaetzlich flach in customVisualProps. Fehlt ohne Template. Zaehlt zum specHash.",
           "type": "object",
-          "required": ["id", "visual", "objects"],
+          "required": [
+            "id",
+            "visual",
+            "objects"
+          ],
           "properties": {
-            "id": { "type": "string" },
-            "visual": { "enum": ["chartkitchen", "pnl"] },
-            "version": { "type": "string" },
-            "objects": { "type": "object", "additionalProperties": { "type": "object" } }
+            "id": {
+              "type": "string"
+            },
+            "visual": {
+              "enum": [
+                "chartkitchen",
+                "pnl"
+              ]
+            },
+            "version": {
+              "type": "string"
+            },
+            "objects": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         },
         "native": {
@@ -1250,6 +1687,10 @@
                 "type": "number"
               }
             }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         },
         "rect": {
@@ -1258,10 +1699,41 @@
         "cell": {
           "description": "Nur im Rastermodus: Lage der Kachel als Brüche [Zähler, Nenner] im Pitch-Raum, x = [Anfang, Ende], y = [Anfang, Ende]. Pixel: x = contentRect.x + L(Anfang), w = L(Ende) - L(Anfang) - gutter mit L(a/b) = floor((2·a·P + b) / (2·b)), P = pitchX · n (y mit pitchY). Grundlage von mockup_to_pbir.py --resnap.",
           "type": "object",
-          "required": ["x", "y"],
+          "required": [
+            "x",
+            "y"
+          ],
           "properties": {
-            "x": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 } },
-            "y": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 } }
+            "x": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "y": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         },
         "roles": {
@@ -1287,12 +1759,36 @@
           "items": {
             "type": "object",
             "properties": {
-              "label": { "type": "string" },
-              "kind": { "type": "string" },
-              "engine": { "enum": ["native", "ck", "deneb", "custom"] },
-              "chartKitchenMode": { "type": ["string", "null"] },
-              "title": { "type": "string" },
-              "roles": { "type": "object" }
+              "label": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "engine": {
+                "enum": [
+                  "native",
+                  "ck",
+                  "deneb",
+                  "custom"
+                ]
+              },
+              "chartKitchenMode": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "roles": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": {}
             }
           }
         },
@@ -1323,13 +1819,6 @@
         },
         "displayName": {
           "description": "Ab Kitchen 0.5.5: Name fuer Auswahlbereich und Meldungen (eigener Titel, sonst Katalog-Label).",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "engineSource": {
-          "description": "Vom Skill gesetzt (mockup_spec.upgrade): Engine vor der Umstellung kpi ck -> custom (ibcsKpiCard). Nicht im Tool-Export.",
           "type": [
             "string",
             "null"
@@ -1459,7 +1948,18 @@
                     "boolean",
                     "null"
                   ]
+                },
+                "sparkline": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Ab Tool 0.12: KPI-Kachel zeigt eine Verlaufslinie (nur mit gebundenem Zeitfeld); ibcsKpiCard showSparkline."
                 }
+              },
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-": {}
               }
             },
             "numbers": {
@@ -1486,6 +1986,10 @@
                     "null"
                   ]
                 }
+              },
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-": {}
               }
             },
             "fontPx": {
@@ -1518,6 +2022,10 @@
                     "null"
                   ]
                 }
+              },
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-": {}
               }
             },
             "fontPt": {
@@ -1550,10 +2058,22 @@
                     "null"
                   ]
                 }
+              },
+              "additionalProperties": false,
+              "patternProperties": {
+                "^x-": {}
               }
             }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "rect": {
@@ -1579,6 +2099,10 @@
           "type": "integer",
           "minimum": 1
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "native": {
@@ -1594,6 +2118,10 @@
         "buckets": {
           "type": "object"
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "customVisual": {
@@ -1618,6 +2146,10 @@
         "buckets": {
           "type": "object"
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "analysis": {
@@ -1715,6 +2247,10 @@
                 "desc"
               ]
             }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
           }
         },
         "topN": {
@@ -1782,6 +2318,10 @@
             null
           ]
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "smallMultiples": {
@@ -1798,6 +2338,10 @@
           ],
           "pattern": "^[^.]+\\..+$"
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "fieldParam": {
@@ -1826,6 +2370,10 @@
             "pattern": "^[^.]+\\..+$"
           }
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "workshop": {
@@ -1856,6 +2404,10 @@
         "openQuestion": {
           "type": "boolean"
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "link": {
@@ -1894,6 +2446,10 @@
             "null"
           ]
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "field": {
@@ -2056,7 +2612,22 @@
             "null"
           ],
           "description": "Ab Tool 0.5.3. Kommentar aus dem Workshop zu Berechnung und Beschreibung."
+        },
+        "default": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Nur bei Slicer-Feldern: Vorauswahl wie zones.filter.slicers[].default."
+        },
+        "type": {
+          "$ref": "#/$defs/slicerType",
+          "description": "Nur bei Slicer-Feldern: Slicer-Art wie zones.filter.slicers[].type."
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "newField": {
@@ -2126,6 +2697,10 @@
           "type": "boolean",
           "description": "Seit Tool-Review 2026-09-25. true = die Tabelle steht nicht in model.tables (Issue NEW_FIELD_NEW_TABLE). Zuerst die Tabelle klaeren bzw. anlegen."
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
     },
     "issue": {
@@ -2163,7 +2738,27 @@
             "null"
           ]
         }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
       }
+    },
+    "slicerType": {
+      "enum": [
+        "dropdown",
+        "list",
+        "tile",
+        "between",
+        "date",
+        "search",
+        "relative",
+        "button"
+      ]
     }
+  },
+  "additionalProperties": false,
+  "patternProperties": {
+    "^x-": {}
   }
 }

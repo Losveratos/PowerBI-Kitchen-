@@ -1,0 +1,9 @@
+﻿ProjektID,Projekt,Kunde,Budget_Stunden,Start,Status
+P-01,Vertriebs-Dashboard,Kunde A,400,2025-01-13,Abgeschlossen
+P-02,Datenmigration ERP,Kunde B,900,2025-02-03,Abgeschlossen
+P-03,Webshop-Relaunch,Kunde C,1200,2025-03-03,Abgeschlossen
+P-04,Reporting-Automatisierung,Kunde A,300,2025-06-02,Abgeschlossen
+P-05,Intranet-Portal,Kunde D,700,2025-09-01,Abgeschlossen
+P-06,Lagerplanung,Kunde B,500,2026-01-12,Aktiv
+P-07,Kunden-App,Kunde C,1500,2026-02-02,Aktiv
+P-08,Finanzcockpit,Kunde E,350,2026-05-04,Aktiv

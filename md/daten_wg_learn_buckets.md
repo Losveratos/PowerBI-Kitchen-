@@ -2,21 +2,21 @@
 
 > Markdown-Fassung von [daten_wg_learn_buckets.html](../daten_wg_learn_buckets.html) · https://datenwgknowledgekitchen.com/daten_wg_learn_buckets.html · generiert mit scripts/build_learn_md.py aus den Episodendaten — bei Abweichungen gilt die HTML-Fassung.
 
-Kanal: [@Daten-WG](https://www.youtube.com/@Daten-WG) · **183 Folgen** insgesamt · Sprachverteilung: 161 DE / 22 EN.
+Kanal: [@Daten-WG](https://www.youtube.com/@Daten-WG) · **185 Folgen** insgesamt · Sprachverteilung: 163 DE / 22 EN.
 
 ## Übersicht
 
 | Bucket | Folgen |
 | --- | --- |
 | 01 · Quarterly · Updates & News | 26 |
-| 02 · Microsoft Fabric | 29 |
+| 02 · Microsoft Fabric | 30 |
 | 03 · Datenmodellierung & Architektur | 37 |
 | 04 · Self-Service & Governance | 5 |
 | 05 · Visualisierung & IBCS | 12 |
 | 06 · Power BI · Deep Dive & Vergleiche | 33 |
 | 07 · Karriere & Community | 7 |
 | 08 · Digitalisierung & Strategie | 8 |
-| 09 · Daten-WG Konferenz | 10 |
+| 09 · Daten-WG Konferenz | 11 |
 | 10 · 1 Minute Power BI | 16 |
 
 ## 01 · Quarterly · Updates & News
@@ -538,6 +538,31 @@ Kapitel:
 ## 02 · Microsoft Fabric
 
 _Lakehouse, OneLake, F-SKUs, Direct Lake — Fabric ist die strategische Wette von Microsoft. Hier geht es um die ehrlichen Fragen: Für wen ist es wirklich? Wo sind die Stolperfallen? Wann lohnt es sich, wann nicht? Mit echten Praxis-Stimmen statt Marketing._
+
+### 3 Jahre Fabric und 11 Dinge, die ich gelernt habe | Daten-WG Podcast mit Artur König
+
+Dezember 2026 · 37 min · DE · Tags: Fabric, Erfahrungen, Fabric Planning, TMDL, DE
+
+YouTube: https://www.youtube.com/watch?v=WoL_n4zHoF8
+
+Spontane Solofolge zu drei Jahren Microsoft Fabric: elf Lehren von Preview-Features und Trial Capacity über den Sync-Lag des SQL-Endpunkts bis zur Frage, ob Fabric Enterprise-ready ist. Dazu Fabric Planning, Code-first mit TMDL und die Vision von Fabric als Self-Service-Datenplattform für die Fachbereiche.
+
+Kapitel:
+- [00:00](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=0s) Spontane Solofolge: 11 Dinge über drei Jahre Fabric
+- [00:38](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=38s) Firmengründung, und plötzlich war Fabric da
+- [01:31](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=91s) 1. Preview: das Mehr sehen statt das Fehlende
+- [03:23](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=203s) 2. Trial Capacity: testen ja, produktiv nein
+- [07:10](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=430s) 3. Einfach machen statt ewig planen
+- [09:00](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=540s) 4. Die 80/20-Regel für Fabric
+- [11:27](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=687s) 5. Nichts ist so beständig wie die Veränderung
+- [14:06](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=846s) 6. Der SQL-Endpunkt und sein Sync-Lag
+- [17:38](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=1058s) 7. High-End, aber nicht sofort
+- [20:54](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=1254s) 8. Ist Fabric Enterprise-ready?
+- [22:53](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=1373s) 9. Fabric Planning und PowerTable
+- [27:30](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=1650s) 10. Code-first und API-first mit TMDL
+- [29:15](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=1755s) 11. Self-Service-Datenplattform als Vision
+- [33:20](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=2000s) Fabric im KI-Zeitalter
+- [35:39](https://www.youtube.com/watch?v=WoL_n4zHoF8&t=2139s) Ausblick und Kontakt
 
 ### Daten-WG Life-Update | Fabric Architekturen
 
@@ -2468,6 +2493,14 @@ Kapitel:
 ## 09 · Daten-WG Konferenz
 
 _Rückblicke und Eindrücke von der Daten-WG-Konferenz. Was wurde diskutiert, welche Sessions sind nachhörbar, was nehmen die Teilnehmer mit nach Hause?_
+
+### IT-Snobs, überall..! | Artur König beim DSLAM
+
+November 2026 · 9 min · DE · Tags: Slam, Community, KI, DE
+
+YouTube: https://www.youtube.com/watch?v=eIyySTdPGL8
+
+Artur beim DSLAM, dem IT-Slam für ITler und normale Menschen: eine Zeitreise durch die kleinen Grabenkämpfe der IT, von Vibe Coding und dem LAMP-Stack über Java gegen Tabellenmenschen bis zur Maschinensprache. Mit einer überraschend versöhnlichen Antwort auf die Frage, wer ein echter Informatiker ist.
 
 ### Daten-WG 2026 Recap Trailer
 

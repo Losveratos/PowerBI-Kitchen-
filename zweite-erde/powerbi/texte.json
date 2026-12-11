@@ -1,0 +1,607 @@
+{
+  "meta": {
+    "note": "Texte für den 5-seitigen Power-BI-Bericht zu Zweite Erde. Platzhalter in doppelten geschweiften Klammern stammen aus story_data.json (zahlen) und sind deutsch formatiert; der Build wandelt das Zahlenformat je Sprache um."
+  },
+  "report": {
+    "title": {
+      "de": "Zweite Erde gesucht",
+      "en": "Searching for a Second Earth"
+    },
+    "subtitle": {
+      "de": "{{n_gesamt}} bestätigte Planeten bei fremden Sternen, {{n_kandidat}} Kandidaten",
+      "en": "{{n_gesamt}} confirmed planets around other stars, {{n_kandidat}} candidates"
+    },
+    "source": {
+      "de": "Quelle: NASA Exoplanet Archive, Planetary Systems Composite Parameters, Stichtag 15. November 2026, abgerufen am {{stand_abruf}}",
+      "en": "Source: NASA Exoplanet Archive, Planetary Systems Composite Parameters, cut-off 15 November 2026, retrieved {{stand_abruf_en}}"
+    },
+    "method_note": {
+      "de": "Für jeden Planeten ziehen wir viele mögliche Werte aus seinen Messfehlern. „Sicher“ heißt: in mindestens 95 % der Ziehungen wird eine Grenze verletzt. Die Grenzen selbst gelten dabei als exakt.",
+      "en": "For each planet we draw many possible values from its measurement errors. “Certainly” means: in at least 95 % of the draws a limit is violated. The limits themselves are treated as exact."
+    }
+  },
+  "pages": {
+    "p1": {
+      "nav": {
+        "de": "Katalog",
+        "en": "Catalog"
+      },
+      "title": {
+        "de": "Der Katalog: ein Abbild unserer Suche",
+        "en": "The catalog: a picture of our search"
+      },
+      "chart_title": {
+        "de": "Ein Punkt ist ein Planet. Waagerecht: Einstrahlung, senkrecht: Radius, beide logarithmisch.",
+        "en": "One dot is one planet. Horizontal: insolation, vertical: radius, both logarithmic."
+      },
+      "steps": [
+        {
+          "id": "p1s1",
+          "label": {
+            "de": "Alle",
+            "en": "All"
+          },
+          "head": {
+            "de": "Zwei Angaben genügen für ein erstes Bild",
+            "en": "Two values are enough for a first picture"
+          },
+          "body": {
+            "de": "Waagerecht: wie viel Licht der Planet von seinem Stern bekommt, im Vergleich zur Erde (Einstrahlung). Senkrecht: der Radius in Erdradien. {{n_im_bild_log}} der {{n_gesamt}} Planeten lassen sich so einzeichnen. Der mittlere davon bekommt {{median_einstrahlung_log}}-mal so viel Licht wie die Erde und ist {{median_radius_log}}-mal so groß.",
+            "en": "Horizontal: how much light the planet gets from its star compared with Earth (insolation). Vertical: the radius in Earth radii. {{n_im_bild_log}} of the {{n_gesamt}} planets can be drawn this way. The median one gets {{median_einstrahlung_log}} times as much light as Earth and is {{median_radius_log}} times as large."
+          }
+        },
+        {
+          "id": "p1s2",
+          "label": {
+            "de": "Methode",
+            "en": "Method"
+          },
+          "head": {
+            "de": "Wir finden, was leicht zu finden ist",
+            "en": "We find what is easy to find"
+          },
+          "body": {
+            "de": "Von den eingezeichneten Planeten verraten sich {{n_transit_log}} ({{anteil_transit_log}} %) beim Vorbeiziehen vor ihrem Stern, {{n_rv_log}} durch ihren Zug am Stern. Beides klappt bei großen Planeten besser. Der Katalog zeigt unsere Suche, nicht die Milchstraße. Bei {{n_radius_geschaetzt_log}} Punkten ist der Radius aus der Masse geschätzt, nicht gemessen.",
+            "en": "Of the planets drawn, {{n_transit_log}} ({{anteil_transit_log}} %) give themselves away by passing in front of their star, {{n_rv_log}} by tugging on it. Both work better for large planets. The catalog shows our search, not the galaxy. For {{n_radius_geschaetzt_log}} dots the radius is estimated from the mass, not measured."
+          }
+        },
+        {
+          "id": "p1s3",
+          "label": {
+            "de": "Sonnensystem",
+            "en": "Solar System"
+          },
+          "head": {
+            "de": "Die Erde steht am Rand",
+            "en": "Earth sits at the edge"
+          },
+          "body": {
+            "de": "Zum Vergleich die acht Planeten des Sonnensystems. Die Erde liegt dort, wo der Katalog dünn wird: {{anteil_mehr_licht_log}} % der eingezeichneten Planeten bekommen mehr Licht als sie. Venus und Mars liegen gleich daneben.",
+            "en": "For comparison, the eight planets of the Solar System. Earth lies where the catalog gets thin: {{anteil_mehr_licht_log}} % of the drawn planets get more light than it does. Venus and Mars sit right next to it."
+          }
+        }
+      ]
+    },
+    "p2": {
+      "nav": {
+        "de": "Sieb",
+        "en": "Sieve"
+      },
+      "title": {
+        "de": "Das Sieb: wer sicher ausscheidet und warum",
+        "en": "The sieve: who is certainly out, and why"
+      },
+      "chart_title": {
+        "de": "Ein Punkt ist ein Planet, Farbe: erster sicherer Ausschlussgrund. Achsen wie auf der Katalogseite.",
+        "en": "One dot is one planet, colour: first certain exclusion reason. Axes as on the catalog page."
+      },
+      "steps": [
+        {
+          "id": "p2s1",
+          "label": {
+            "de": "Gründe",
+            "en": "Reasons"
+          },
+          "head": {
+            "de": "Sechs Grenzen, ein Sieb",
+            "en": "Six limits, one sieve"
+          },
+          "body": {
+            "de": "Für jeden Planeten ziehen wir mindestens {{ziehungen}} mögliche Fassungen aus seinen Messwerten. Sicher ausgeschlossen heißt: In mindestens 95 % davon verletzt er eine Grenze. Das gilt für die Messfehler, nicht für die Grenzen selbst. Die Farbe zeigt den ersten Grund. Die Balken zählen alle {{n_gesamt}} Planeten, das Bild zeigt die {{n_im_bild_log}} mit bekannter Einstrahlung und bekanntem Radius.",
+            "en": "For each planet we draw at least {{ziehungen}} possible versions from its measured values. Certainly excluded means: in at least 95 % of them it violates a limit. This refers to measurement error, not to the limits themselves. The colour shows the first reason. The bars count all {{n_gesamt}} planets, the chart shows the {{n_im_bild_log}} with known insolation and radius."
+          }
+        },
+        {
+          "id": "p2s2",
+          "label": {
+            "de": "Zu heiß",
+            "en": "Too hot"
+          },
+          "head": {
+            "de": "Zu heiß: {{sieb_zu_heiss}} Planeten",
+            "en": "Too hot: {{sieb_zu_heiss}} planets"
+          },
+          "body": {
+            "de": "Bekommt ein Planet mehr Licht als die Venus vor rund einer Milliarde Jahren, verdampft sein Wasser. Bei einem Stern wie der Sonne liegt die Grenze beim {{hz_innen}}-Fachen der Einstrahlung auf der Erde. Das trifft {{sieb_zu_heiss}} Planeten. Übrig: {{rest_nach_heiss}}, davon {{rest_nach_heiss_log}} im Bild.",
+            "en": "If a planet gets more light than Venus did about a billion years ago, its water evaporates. For a Sun-like star the limit is {{hz_innen}} times the insolation on Earth. This hits {{sieb_zu_heiss}} planets. Remaining: {{rest_nach_heiss}}, of which {{rest_nach_heiss_log}} in the chart."
+          }
+        },
+        {
+          "id": "p2s3",
+          "label": {
+            "de": "Boden, kalt",
+            "en": "Ground, cold"
+          },
+          "head": {
+            "de": "Kein fester Boden, zu kalt, ungeeigneter Stern",
+            "en": "No solid ground, too cold, unsuitable star"
+          },
+          "body": {
+            "de": "Über 3 Erdradien oder 25 Erdmassen gibt es keinen bekannten Gesteinsplaneten: weitere {{sieb_boden}} fallen heraus. Dann zu kalt ({{sieb_kalt}}), ungeeigneter Stern ({{sieb_stern}}) und {{sieb_zusammen}}, die erst mehrere Grenzen zusammen sicher ausschließen. Schwerkraft über 4 g und fehlende Atmosphäre sieben niemanden mehr aus: Wer daran scheitert, ist vorher schon gescheitert. Übrig: {{rest_nach_sieb}}.",
+            "en": "Above 3 Earth radii or 25 Earth masses no rocky planet is known: another {{sieb_boden}} drop out. Then too cold ({{sieb_kalt}}), unsuitable star ({{sieb_stern}}) and {{sieb_zusammen}} that only several limits combined exclude with certainty. Gravity above 4 g and a missing atmosphere remove nobody new: those planets had already failed on something else. Remaining: {{rest_nach_sieb}}."
+          }
+        },
+        {
+          "id": "p2s4",
+          "label": {
+            "de": "Übrig",
+            "en": "Remaining"
+          },
+          "head": {
+            "de": "Was übrig bleibt",
+            "en": "What remains"
+          },
+          "body": {
+            "de": "Von den {{rest_nach_sieb}} lassen sich {{n_nicht_bewertbar}} nicht bewerten, weil Angaben fehlen. {{n_eher_nicht}} sind eher nicht geeignet: keine Grenze sicher verletzt, aber unter 50 % Chance. {{n_kandidat}} bleiben als Kandidaten. Die Zahl hängt an der Annahme, wann ein Planet kein Gestein mehr ist: streng {{n_kand_streng}}, großzügig {{n_kand_grosszuegig}}. Kandidat heißt nicht ausgeschlossen, nicht bewohnbar.",
+            "en": "Of the {{rest_nach_sieb}}, {{n_nicht_bewertbar}} cannot be assessed because values are missing. {{n_eher_nicht}} are unlikely: no limit certainly violated, but under 50 % chance. {{n_kandidat}} remain as candidates. The count depends on an assumption about when a planet stops being rocky: {{n_kand_streng}} if strict, {{n_kand_grosszuegig}} if generous. Candidate means not excluded, not habitable."
+          }
+        }
+      ]
+    },
+    "p3": {
+      "nav": {
+        "de": "Schwerkraft",
+        "en": "Gravity"
+      },
+      "title": {
+        "de": "Schwerkraft: fast nie der Ausschlussgrund",
+        "en": "Gravity: almost never the reason"
+      },
+      "chart_title": {
+        "de": "Ein Punkt ist ein Planet mit gemessener Masse und gemessenem Radius. Waagerecht: Masse, senkrecht: Schwerkraft an der Oberfläche, beide logarithmisch.",
+        "en": "One dot is a planet with measured mass and measured radius. Horizontal: mass, vertical: surface gravity, both logarithmic."
+      },
+      "steps": [
+        {
+          "id": "p3s1",
+          "label": {
+            "de": "Zwei Sorten",
+            "en": "Two kinds"
+          },
+          "head": {
+            "de": "Gestein oben, Gashülle darunter",
+            "en": "Rock on top, gas envelopes below"
+          },
+          "body": {
+            "de": "Der naheliegende Verdacht bei einer Super-Erde: zu schwer. Prüfen lässt sich das, wo Masse und Radius gemessen sind: bei {{n_mr}} Planeten. Bei gleicher Masse ist ein Gesteinsplanet kleiner als einer mit Gas- oder Eishülle, seine Schwerkraft ist also höher. Gestein bildet deshalb links den oberen Rand der Wolke.",
+            "en": "The obvious suspicion for a super-Earth: too heavy. This can be tested where mass and radius are both measured: for {{n_mr}} planets. At the same mass a rocky planet is smaller than one with a gas or ice envelope, so its gravity is higher. Rock therefore forms the upper edge of the cloud on the left."
+          }
+        },
+        {
+          "id": "p3s2",
+          "label": {
+            "de": "Über 4 g",
+            "en": "Above 4 g"
+          },
+          "head": {
+            "de": "Jenseits von 4 g liegen fast nur Riesen",
+            "en": "Beyond 4 g lie almost only giants"
+          },
+          "body": {
+            "de": "Bei 4 g ist nach einer groben Abschätzung aus der Bewegungsphysik Schluss: Gehen und Kreislauf halten das auf Dauer nicht aus. Die Grenze stammt aus einer einzelnen Arbeit mit stark vereinfachtem Körpermodell. Im ganzen Katalog liegen {{krit_schwerkraft}} Planeten sicher darüber, {{n_mr_sicher_4g}} davon mit gemessener Schwerkraft hier im Bild. Fast alle sind Gasriesen oder Braune Zwerge.",
+            "en": "According to a rough estimate from the physics of movement, 4 g is the limit: walking and circulation cannot cope with it in the long run. The limit comes from a single study with a much simplified body model. In the whole catalog {{krit_schwerkraft}} planets are certainly above it, {{n_mr_sicher_4g}} of them with measured gravity in this chart. Almost all are gas giants or brown dwarfs."
+          }
+        },
+        {
+          "id": "p3s3",
+          "label": {
+            "de": "Gestein",
+            "en": "Rock"
+          },
+          "head": {
+            "de": "Gestein wächst mit, aber langsam",
+            "en": "Rock grows too, but slowly"
+          },
+          "body": {
+            "de": "Ein schwererer Gesteinsplanet wird auch größer, seine Schwerkraft steigt langsamer als die Masse. Merkur, Venus, Erde und Mars zeigen die Richtung. Kein Planet, der sicher Gestein ist, liegt sicher über 4 g. Das folgt zum Teil daraus, dass Gestein nur bis etwa 25 Erdmassen beobachtet ist. Zwei wahrscheinliche Gesteinsplaneten liegen mit ihrem mittleren Wert darüber: {{fels_ueber4_namen}}.",
+            "en": "A heavier rocky planet also grows larger, so its gravity rises more slowly than its mass. Mercury, Venus, Earth and Mars show the trend. No planet that is certainly rocky lies certainly above 4 g. This follows partly from rocky planets being observed only up to about 25 Earth masses. Two probably rocky planets have a median value above it: {{fels_ueber4_namen_en}}."
+          }
+        }
+      ]
+    },
+    "p4": {
+      "nav": {
+        "de": "Rangliste",
+        "en": "Ranking"
+      },
+      "title": {
+        "de": "Chance mal Qualität: die Rangliste",
+        "en": "Chance times quality: the ranking"
+      },
+      "chart_title": {
+        "de": "Ein Punkt ist ein bewertbarer Planet ohne sicheren Ausschluss. Waagerecht: Chance, senkrecht: Qualität. Die Balken ordnen nach Erwartungswert.",
+        "en": "One dot is an assessable planet without certain exclusion. Horizontal: chance, vertical: quality. The bars rank by expected score."
+      },
+      "steps": [
+        {
+          "id": "p4s1",
+          "label": {
+            "de": "Zwei Fragen",
+            "en": "Two questions"
+          },
+          "head": {
+            "de": "Zwei Fragen statt einer Note",
+            "en": "Two questions instead of one grade"
+          },
+          "body": {
+            "de": "Chance: In wie vielen der {{ziehungen}} Fassungen übersteht der Planet alle Grenzen und ist Gestein? Das ist keine Wahrscheinlichkeit für Bewohnbarkeit. Qualität: Wie gut sind die Bedingungen, wenn er sie übersteht? Die Erde ergibt {{erde_note}}. Beides zusammen ergibt den Erwartungswert.",
+            "en": "Chance: in how many of the {{ziehungen}} versions does the planet pass all limits and count as rocky? This is not a probability of habitability. Quality: how good are the conditions if it passes? Earth scores {{erde_note}}. Together they give the expected score."
+          }
+        },
+        {
+          "id": "p4s2",
+          "label": {
+            "de": "Berühmte",
+            "en": "Famous"
+          },
+          "head": {
+            "de": "Die berühmten Fälle stehen links der Mitte",
+            "en": "The famous cases sit left of the middle"
+          },
+          "body": {
+            "de": "Kepler-452 b hat bei {{k452_radius}} Erdradien nur {{k452_chance}} % Chance: Bei dieser Größe ist nach unserer Annahme etwa jeder zweite Planet Gestein. Kepler-22 b: {{k22_chance}} %. K2-18 b: {{k2_18_chance}} %, eher zu hoch gegriffen, denn für Gestein ist er bei seiner Masse zu groß.",
+            "en": "At {{k452_radius}} Earth radii Kepler-452 b has only {{k452_chance}} % chance: at this size, by our assumption, about every second planet is rocky. Kepler-22 b: {{k22_chance}} %. K2-18 b: {{k2_18_chance}} %, probably too generous, because for its mass it is too large to be rocky."
+          }
+        },
+        {
+          "id": "p4s3",
+          "label": {
+            "de": "Top 12",
+            "en": "Top 12"
+          },
+          "head": {
+            "de": "Rangliste mit Atmosphärennote",
+            "en": "Ranking with the atmosphere score"
+          },
+          "body": {
+            "de": "{{top1}} liegt vorn mit {{top1_erw}}, dahinter {{top2}} ({{top2_erw}}) und {{top3}} ({{top3_erw}}). Die Atmosphärennote schätzt, ob ein Planet seine Lufthülle hält. Sie stützt sich auf eine noch nicht begutachtete Arbeit.",
+            "en": "{{top1}} leads with {{top1_erw}}, followed by {{top2}} ({{top2_erw}}) and {{top3}} ({{top3_erw}}). The atmosphere score estimates whether a planet keeps its air. It rests on a study that has not yet been peer reviewed."
+          }
+        },
+        {
+          "id": "p4s4",
+          "label": {
+            "de": "Vorbehalt",
+            "en": "Caveat"
+          },
+          "head": {
+            "de": "Eine offene Frage dreht die Liste",
+            "en": "An open question turns the list"
+          },
+          "body": {
+            "de": "Fast alle Kandidaten kreisen um rote Zwerge. Ob ihre Planeten dort die Atmosphäre behalten, ist offen. Lässt man die Atmosphärennote weg, liegen {{ohne1}} und {{ohne2}} praktisch gleichauf vorn ({{ohne1_erw}} und {{ohne2_erw}}); mit der Note stehen sie nur auf Platz {{ohne1_rang}} und {{ohne2_rang}}. {{top1}} führt, solange man der Note folgt.",
+            "en": "Almost all candidates orbit red dwarfs. Whether their planets keep an atmosphere there is an open question. Without the atmosphere score, {{ohne1}} and {{ohne2}} are virtually tied for the lead ({{ohne1_erw}} and {{ohne2_erw}}); with it they rank only {{ohne1_rang}} and {{ohne2_rang}}. {{top1}} leads as long as one trusts the score."
+          }
+        }
+      ]
+    },
+    "p5": {
+      "nav": {
+        "de": "Shortlist",
+        "en": "Shortlist"
+      },
+      "title": {
+        "de": "Die Shortlist: wo sich das Nachsehen lohnt",
+        "en": "The shortlist: where a closer look pays off"
+      },
+      "chart_title": {
+        "de": "Ein Punkt und eine Karte je Planet. Waagerecht: Entfernung in Lichtjahren (logarithmisch), senkrecht: Erwartungswert.",
+        "en": "One dot and one card per planet. Horizontal: distance in light-years (log scale), vertical: expected score."
+      },
+      "steps": [
+        {
+          "id": "p5s1",
+          "label": {
+            "de": "Regel",
+            "en": "Rule"
+          },
+          "head": {
+            "de": "Wer auf die Shortlist kommt",
+            "en": "Who makes the shortlist"
+          },
+          "body": {
+            "de": "Auf der Shortlist steht, wer in allen drei Gesteinsannahmen Kandidat ist, nicht als umstritten gilt, keine widersprüchlichen Werte hat und in der schlechtesten von sechs Rechnungen mindestens 50 erreicht. Das sind {{n_shortlist}} Planeten. Der nächste ist {{naechster_name}}, {{naechster_lj}} Lichtjahre entfernt. Der Filter „Gruppe“ blendet ein, wer knapp scheitert.",
+            "en": "A planet is shortlisted if it is a candidate in all three rocky assumptions, is not listed as disputed, has no conflicting values, and scores at least 50 in the worst of six calculations. That leaves {{n_shortlist}} planets. The nearest is {{naechster_name}}, {{naechster_lj}} light-years away. The “Group” filter brings in those that narrowly miss."
+          }
+        },
+        {
+          "id": "p5s2",
+          "label": {
+            "de": "Grenzen",
+            "en": "Limits"
+          },
+          "head": {
+            "de": "Was die Liste nicht sagen kann",
+            "en": "What the list cannot say"
+          },
+          "body": {
+            "de": "Die Note misst Voraussetzungen, nicht den Zustand. Der Mars erreicht {{mars_note}}, obwohl seine Atmosphäre zum Atmen viel zu dünn ist. Fast alle Kandidaten kreisen um rote Zwerge. Bei nur {{kand_gemessen}} Kandidaten sind Masse und Radius gemessen, die Schwerkraft ist meist geschätzt.",
+            "en": "The score measures requirements, not condition. Mars scores {{mars_note}}, although its atmosphere is far too thin to breathe. Almost all candidates orbit red dwarfs. For only {{kand_gemessen}} candidates are mass and radius both measured, so gravity is mostly estimated."
+          }
+        }
+      ]
+    }
+  },
+  "labels": {
+    "axis_insolation": {
+      "de": "Einstrahlung (Erde = 1), logarithmische Skala",
+      "en": "Insolation (Earth = 1), log scale"
+    },
+    "axis_radius": {
+      "de": "Radius in Erdradien, logarithmische Skala",
+      "en": "Radius in Earth radii, log scale"
+    },
+    "axis_mass": {
+      "de": "Masse in Erdmassen, logarithmische Skala",
+      "en": "Mass in Earth masses, log scale"
+    },
+    "axis_gravity": {
+      "de": "Schwerkraft an der Oberfläche in g, logarithmische Skala",
+      "en": "Surface gravity in g, log scale"
+    },
+    "axis_chance": {
+      "de": "Chance: Anteil der Ziehungen ohne Ausschluss",
+      "en": "Chance: share of draws without exclusion"
+    },
+    "axis_quality": {
+      "de": "Qualität (Erde = 100)",
+      "en": "Quality (Earth = 100)"
+    },
+    "axis_score": {
+      "de": "Erwartungswert (Erde = 100)",
+      "en": "Expected score (Earth = 100)"
+    },
+    "more_light": {
+      "de": "mehr Licht",
+      "en": "more light"
+    },
+    "less_light": {
+      "de": "weniger Licht",
+      "en": "less light"
+    },
+    "line_4g": {
+      "de": "4-g-Grenze",
+      "en": "4 g limit"
+    },
+    "kpi_planets": {
+      "de": "Planeten",
+      "en": "Planets"
+    },
+    "kpi_excluded": {
+      "de": "Sicher ausgeschlossen",
+      "en": "Certainly excluded"
+    },
+    "kpi_unlikely": {
+      "de": "Eher nicht",
+      "en": "Unlikely"
+    },
+    "kpi_candidates": {
+      "de": "Kandidaten",
+      "en": "Candidates"
+    },
+    "kpi_not_assessable": {
+      "de": "Nicht bewertbar",
+      "en": "Not assessable"
+    },
+    "kpi_in_race": {
+      "de": "Noch im Rennen",
+      "en": "Still in the race"
+    },
+    "kpi_shortlisted": {
+      "de": "Auf der Shortlist",
+      "en": "On the shortlist"
+    },
+    "kpi_nearest": {
+      "de": "Nächster, Lichtjahre",
+      "en": "Nearest, light-years"
+    },
+    "kpi_measured_gravity": {
+      "de": "Schwerkraft gemessen",
+      "en": "Gravity measured"
+    },
+    "col_planet": {
+      "de": "Planet",
+      "en": "Planet"
+    },
+    "col_star": {
+      "de": "Stern",
+      "en": "Star"
+    },
+    "col_distance": {
+      "de": "Entfernung (Lj)",
+      "en": "Distance (ly)"
+    },
+    "col_score": {
+      "de": "Erwartungswert",
+      "en": "Expected score"
+    },
+    "col_score_range": {
+      "de": "Spanne Erwartungswert",
+      "en": "Expected score range"
+    },
+    "col_chance": {
+      "de": "Chance",
+      "en": "Chance"
+    },
+    "col_gravity": {
+      "de": "Schwerkraft (g)",
+      "en": "Gravity (g)"
+    },
+    "col_gravity_range": {
+      "de": "Spanne Schwerkraft (g)",
+      "en": "Gravity range (g)"
+    },
+    "col_star_class": {
+      "de": "Sternklasse",
+      "en": "Star class"
+    },
+    "col_tier": {
+      "de": "Stufe",
+      "en": "Tier"
+    },
+    "col_notes": {
+      "de": "Hinweise",
+      "en": "Notes"
+    },
+    "col_rank": {
+      "de": "Rang",
+      "en": "Rank"
+    },
+    "slicer_distance": {
+      "de": "Entfernung",
+      "en": "Distance"
+    },
+    "slicer_tier": {
+      "de": "Stufe",
+      "en": "Tier"
+    },
+    "slicer_star": {
+      "de": "Sternklasse",
+      "en": "Star class"
+    },
+    "slicer_measured": {
+      "de": "Schwerkraft gemessen",
+      "en": "Gravity measured"
+    },
+    "with_atmosphere": {
+      "de": "Mit Atmosphärennote",
+      "en": "With atmosphere score"
+    },
+    "without_atmosphere": {
+      "de": "Ohne Atmosphärennote",
+      "en": "Without atmosphere score"
+    },
+    "step": {
+      "de": "Schritt",
+      "en": "Step"
+    },
+    "legend_estimated": {
+      "de": "Radius aus Masse geschätzt",
+      "en": "radius estimated from mass"
+    },
+    "footer": {
+      "de": "Daten: NASA Exoplanet Archive. Alle Werte sind Modellschätzungen mit Unsicherheit.",
+      "en": "Data: NASA Exoplanet Archive. Values are model estimates with uncertainty."
+    },
+    "col_insolation": {
+      "de": "Einstrahlung (Erde = 1)",
+      "en": "Insolation (Earth = 1)"
+    },
+    "col_radius": {
+      "de": "Radius in Erdradien",
+      "en": "Radius in Earth radii"
+    },
+    "col_mass": {
+      "de": "Masse in Erdmassen",
+      "en": "Mass in Earth masses"
+    },
+    "col_quality": {
+      "de": "Qualität (Erde = 100)",
+      "en": "Quality (Earth = 100)"
+    },
+    "col_score_min": {
+      "de": "Erwartungswert min",
+      "en": "Expected score min"
+    },
+    "col_score_max": {
+      "de": "Erwartungswert max",
+      "en": "Expected score max"
+    },
+    "col_gravity_low": {
+      "de": "Schwerkraft (g) min",
+      "en": "Gravity (g) min"
+    },
+    "col_gravity_high": {
+      "de": "Schwerkraft (g) max",
+      "en": "Gravity (g) max"
+    },
+    "col_chance_strict": {
+      "de": "Chance, streng",
+      "en": "Chance, strict"
+    },
+    "col_chance_generous": {
+      "de": "Chance, großzügig",
+      "en": "Chance, generous"
+    },
+    "col_verdict": {
+      "de": "Urteil",
+      "en": "Verdict"
+    },
+    "kpi_in_chart": {
+      "de": "Planeten im Bild",
+      "en": "Planets in the chart"
+    },
+    "kpi_share_excluded": {
+      "de": "Anteil sicher ausgeschlossen",
+      "en": "Share certainly excluded"
+    },
+    "kpi_cand_strict": {
+      "de": "Kandidaten, streng",
+      "en": "Candidates, strict"
+    },
+    "kpi_cand_generous": {
+      "de": "Kandidaten, großzügig",
+      "en": "Candidates, generous"
+    },
+    "kpi_avg_score": {
+      "de": "Ø Erwartungswert",
+      "en": "Ø Expected score"
+    },
+    "line_1g": {
+      "de": "1 g (Erde)",
+      "en": "1 g (Earth)"
+    },
+    "hint_less_light": {
+      "de": "← weniger Licht",
+      "en": "← less light"
+    },
+    "hint_more_light": {
+      "de": "mehr Licht →",
+      "en": "more light →"
+    },
+    "slicer_group": {
+      "de": "Gruppe",
+      "en": "Group"
+    },
+    "slicer_data_basis": {
+      "de": "Datenlage",
+      "en": "Data basis"
+    },
+    "axis_distance": {
+      "de": "Entfernung in Lichtjahren, logarithmische Skala",
+      "en": "Distance in light-years, log scale"
+    },
+    "sieve_steps_title": {
+      "de": "Übrig nach jedem Schritt",
+      "en": "Remaining after each step"
+    },
+    "reasons_title": {
+      "de": "Erster sicherer Ausschlussgrund",
+      "en": "First certain exclusion reason"
+    },
+    "col_remaining": {
+      "de": "Übrig",
+      "en": "Remaining"
+    }
+  }
+}

@@ -202,6 +202,8 @@
       S: S, p: p, k: k, d: d, c: c, o: o, accent: accent, P: P,
       radius: Math.round((d.radius || 0) * k),
       tileBg: d.tileBg || '#FFFFFF', ink: ti.ink,
+      // Zonentöne wie auf der Bühne (MK.surface.of, 0.15.0); ohne die Funktion die Töne von vor 0.15.0
+      sf: (M.surface && M.surface.of) ? M.surface.of(d) : null,
       dark: !!ti.dark,
       palette: d.palette || 'teal',
       pad: Math.round((S.spacing ? S.spacing.pad : 8) * k),
@@ -241,15 +243,16 @@
 
   /* --------------------------------------------------------- Navigationsleiste */
   function navRail(ctx, z) {
-    var k = ctx.k, S = ctx.S, out = rc(z.x, z.y, z.w, z.h, { fill: '#0F1E2E' });
+    var k = ctx.k, S = ctx.S, nb = ctx.sf ? ctx.sf.nav.bg : '#0F1E2E', ni = ctx.sf ? ctx.sf.nav.ink : '#FFFFFF', nl = (mk().isDark && mk().isDark(nb)) || !ctx.sf ? null : ctx.sf.line;
+    var out = rc(z.x, z.y, z.w, z.h, { fill: nb }) + (nl ? ln(z.x + z.w - 0.5, z.y, z.x + z.w - 0.5, z.y + z.h, nl, 1) : '');
     var sz = 28 * k, cx = z.x + z.w / 2, y = z.y + 12 * k;
-    out += rc(cx - sz / 2, y, sz, sz, { r: 6 * k, stroke: 'rgba(255,255,255,.35)', sw: 1.5 * k, dash: nm(4 * k) + ' ' + nm(3 * k) });
+    out += rc(cx - sz / 2, y, sz, sz, { r: 6 * k, stroke: ni, sw: 1.5 * k, dash: nm(4 * k) + ' ' + nm(3 * k), opacity: 0.4 });
     y += sz + 10 * k + 6 * k;
     S.pages.forEach(function (pg) {
       var act = pg.id === ctx.p.id;
       out += rc(cx - sz / 2, y, sz, sz, act
         ? { r: 6 * k, fill: ctx.accent }
-        : { r: 6 * k, stroke: 'rgba(255,255,255,.35)', sw: 1.5 * k });
+        : { r: 6 * k, stroke: ni, sw: 1.5 * k, opacity: 0.4 });
       y += sz + 10 * k;
     });
     return out;
@@ -284,8 +287,14 @@
     var style = d.header || 'light', light = style === 'light';
     var bgc = style === 'dark' ? '#0F1E2E' : style === 'accent' ? ctx.accent : style === 'custom' ? (d.headerBg || '#0F1E2E') : '#FFFFFF';
     var fg = style === 'custom' ? (d.headerInk || '#FFFFFF') : light ? '#0F1E2E' : '#FFFFFF';
-    var out = rc(z.x, z.y, z.w, z.h, { fill: bgc });
-    if (light) out += ln(z.x, z.y + z.h - 0.5, z.x + z.w, z.y + z.h - 0.5, '#E3E1D8', 1);
+    var hs = ctx.sf ? ctx.sf.header : null; if (hs) light = hs.light;
+    var rule = hs ? hs.rule : (light ? 'line' : 'none');
+    var actBg = hs ? hs.actBg : (style === 'accent' ? '#0F1E2E' : ctx.accent), actInk = hs ? hs.actInk : '#FFFFFF';
+    var out = '';
+    // Kante unter dem Kopfband (0.15.0): Linie wie bisher, weicher Schatten als zwei abklingende Streifen, oder keine
+    if (rule === 'shadow') out += rc(z.x, z.y + z.h, z.w, 2 * k, { fill: '#0F1E2E', opacity: 0.07 }) + rc(z.x, z.y + z.h + 2 * k, z.w, 4 * k, { fill: '#0F1E2E', opacity: 0.03 });
+    out += rc(z.x, z.y, z.w, z.h, { fill: bgc });
+    if (rule === 'line') out += ln(z.x, z.y + z.h - 0.5, z.x + z.w, z.y + z.h - 0.5, ctx.sf ? ctx.sf.line : '#E3E1D8', 1);
 
     var padX = 16 * k, gap = 14 * k, cy = z.y + z.h / 2;
     var x = z.x + padX;
@@ -333,9 +342,9 @@
       items.forEach(function (it) {
         var act = it.t === cur;
         out += rc(nx, cy - bh2 / 2, it.w, bh2, act
-          ? { r: 4 * k, fill: style === 'accent' ? '#0F1E2E' : ctx.accent }
+          ? { r: 4 * k, fill: actBg }
           : { r: 4 * k, stroke: light ? 'rgba(15,30,46,.3)' : 'rgba(255,255,255,.35)', sw: 1 });
-        out += tx(nx + it.w / 2, cy + fs * MID, fit(it.t, it.w - 8 * k, fs), { size: fs, anchor: 'middle', fill: act ? '#FFFFFF' : fg });
+        out += tx(nx + it.w / 2, cy + fs * MID, fit(it.t, it.w - 8 * k, fs), { size: fs, anchor: 'middle', fill: act ? actInk : fg });
         nx += it.w + g2;
       });
       if (items.length) rightX = rightX - navW - gap;
@@ -357,8 +366,8 @@
       if (vx + vW <= rightX) {
         out += rc(vx, cy - vh / 2, vW, vh, { r: 7 * k, stroke: light ? 'rgba(15,30,46,.28)' : 'rgba(255,255,255,.4)', sw: 1 });
         vItems.forEach(function (it) {
-          if (it.act) out += rc(vx, cy - vh / 2, it.w, vh, { r: 7 * k, fill: style === 'accent' ? '#0F1E2E' : ctx.accent });
-          out += tx(vx + it.w / 2, cy + vfs * MID, it.t, { size: vfs, anchor: 'middle', fill: it.act ? '#FFFFFF' : fg });
+          if (it.act) out += rc(vx, cy - vh / 2, it.w, vh, { r: 7 * k, fill: actBg });
+          out += tx(vx + it.w / 2, cy + vfs * MID, it.t, { size: vfs, anchor: 'middle', fill: it.act ? actInk : fg });
           vx += it.w;
         });
       }
@@ -368,8 +377,10 @@
 
   /* ------------------------------------------------------------ Fusszeile */
   function footerZone(ctx, z) {
-    var k = ctx.k, fs = 10 * k, S = ctx.S, c = ctx.c;
-    var out = ln(z.x, z.y + 0.5, z.x + z.w, z.y + 0.5, '#E3E1D8', 1);
+    var k = ctx.k, fs = 10 * k, S = ctx.S, c = ctx.c, fz = ctx.sf ? ctx.sf.footer : null;
+    var fLine = fz ? fz.line : '#E3E1D8', fInk = fz ? fz.ink : '#6B7280', fNav = fz ? fz.navInk : '#475569';
+    // Fußleiste mit eigener Fläche nur, wenn Zonen gesetzt sind (vor 0.15.0: transparent über dem Seitengrund)
+    var out = (fz && ctx.d.zones ? rc(z.x, z.y, z.w, z.h, { fill: fz.bg }) : '') + ln(z.x, z.y + 0.5, z.x + z.w, z.y + 0.5, fLine, 1);
     /* Seitennavigation in der Fussleiste (rechts), wenn so eingestellt */
     var navPos = (S.chrome && S.chrome.navPos) || (c.header.navOn === false ? 'off' : 'header');
     var navW = 0;
@@ -377,7 +388,7 @@
       /* Tab-Leiste unten (Handy-Format): gleich breite Tabs mit Symbol und Name, aktive Seite in Akzentfarbe */
       var tn = (c.header.navAuto ? S.pages.filter(function (pg) { return !pg.role || pg.role === 'nav'; }).map(function (pg) { return pg.name; }) : (c.header.nav || []).slice()).slice(0, 5);
       var tw = z.w / Math.max(1, tn.length), tfs = 10.5 * k, ic = 18 * k;
-      var tout = rc(z.x, z.y, z.w, z.h, { fill: ctx.tileBg }) + ln(z.x, z.y + 0.5, z.x + z.w, z.y + 0.5, '#E3E1D8', 1);
+      var tout = rc(z.x, z.y, z.w, z.h, { fill: ctx.tileBg }) + ln(z.x, z.y + 0.5, z.x + z.w, z.y + 0.5, fLine, 1);
       tn.forEach(function (nme, i) {
         var act = nme === ctx.p.name, cx = z.x + tw * (i + 0.5), col = act ? ctx.accent : '#6B7280', top = z.y + (z.h - ic - 4 * k - tfs) / 2;
         if (act) tout += rc(cx - tw * 0.28, z.y, tw * 0.56, 2.5 * k, { fill: ctx.accent });
@@ -395,21 +406,23 @@
       items.forEach(function (it) {
         var act = it.t === ctx.p.name;
         out += rc(nx, cy - bh / 2, it.w, bh, act ? { r: 3 * k, fill: ctx.accent } : { r: 3 * k, stroke: 'rgba(15,30,46,.3)', sw: 1 });
-        out += tx(nx + it.w / 2, cy + nfs * MID, it.t, { size: nfs, anchor: 'middle', fill: act ? '#FFFFFF' : '#475569' });
+        out += tx(nx + it.w / 2, cy + nfs * MID, it.t, { size: nfs, anchor: 'middle', fill: act ? '#FFFFFF' : fNav });
         nx += it.w + g;
       });
       navW += 16 * k;
     }
-    return out + tx(z.x + 16 * k, z.y + z.h / 2 + fs * MID, fit(c.footer.text || '', z.w - 32 * k - navW, fs), { size: fs, fill: '#6B7280' });
+    return out + tx(z.x + 16 * k, z.y + z.h / 2 + fs * MID, fit(c.footer.text || '', z.w - 32 * k - navW, fs), { size: fs, fill: fInk });
   }
 
   /* --------------------------------------------------------- Filter-Panel */
   function filterZone(ctx, z) {
     var k = ctx.k, f = ctx.c.filter, side = f.side;
-    var out = rc(z.x, z.y, z.w, z.h, { fill: '#ECEBE5' });
-    if (side === 'right') out += ln(z.x + 0.5, z.y, z.x + 0.5, z.y + z.h, '#E3E1D8', 1);
-    else if (side === 'left') out += ln(z.x + z.w - 0.5, z.y, z.x + z.w - 0.5, z.y + z.h, '#E3E1D8', 1);
-    else if (side === 'top') out += ln(z.x, z.y + z.h - 0.5, z.x + z.w, z.y + z.h - 0.5, '#E3E1D8', 1);
+    // Farben wie auf der Bühne (MK.filterFill, R14): auf dunkler Seite getönt mit heller Überschrift
+    var MKo = mk(), ff = (MKo && MKo.filterFill && MKo.filterFill(ctx.d)) || { bg: '#ECEBE5', line: '#E3E1D8', head: '#6B7280' };
+    var out = rc(z.x, z.y, z.w, z.h, { fill: ff.bg });
+    if (side === 'right') out += ln(z.x + 0.5, z.y, z.x + 0.5, z.y + z.h, ff.line, 1);
+    else if (side === 'left') out += ln(z.x + z.w - 0.5, z.y, z.x + z.w - 0.5, z.y + z.h, ff.line, 1);
+    else if (side === 'top') out += ln(z.x, z.y + z.h - 0.5, z.x + z.w, z.y + z.h - 0.5, ff.line, 1);
 
     var hfs = 11 * k, sfs = 10.5 * k;
     var slH = Math.round(sfs * LH + 10 * k + 2);
@@ -424,12 +437,12 @@
     if (side === 'top') {
       var x = z.x + 16 * k, cy = z.y + z.h / 2;
       if (head) {
-        out += tx(x, cy + hfs * MID, head, { size: hfs, fill: '#6B7280', ls: 0.66 * k });
+        out += tx(x, cy + hfs * MID, head, { size: hfs, fill: ff.head, ls: 0.66 * k });
         x += textW(head, hfs, null, false, 0.66 * k) + 8 * k;
       }
       if (note) {
         var one = fit(note.replace(/\s+/g, ' '), 220 * k, nfs);
-        out += tx(x, cy + nfs * MID, one, { size: nfs, fill: '#6B7280' });
+        out += tx(x, cy + nfs * MID, one, { size: nfs, fill: ff.head });
         x += textW(one, nfs) + 8 * k;
       }
       var bw = 160 * k;
@@ -442,14 +455,14 @@
     }
     var px = z.x + 10 * k, pw = Math.max(20, z.w - 20 * k), y = z.y + 12 * k;
     if (head) {
-      out += tx(px, y + hfs * ASC, fit(head, pw, hfs, null, false, 0.66 * k), { size: hfs, fill: '#6B7280', ls: 0.66 * k });
+      out += tx(px, y + hfs * ASC, fit(head, pw, hfs, null, false, 0.66 * k), { size: hfs, fill: ff.head, ls: 0.66 * k });
       y += hfs * LH + 8 * k;
     }
     if (note) {
       var nl = nfs * 1.35;
       wrapLines(note, pw, nfs).forEach(function (line) {
         if (y + nl > z.y + z.h - 6 * k) return;
-        out += tx(px, y + nfs * (ASC - 0.05), line, { size: nfs, fill: '#6B7280' });
+        out += tx(px, y + nfs * (ASC - 0.05), line, { size: nfs, fill: ff.head });
         y += nl;
       });
       y += 8 * k;
@@ -475,8 +488,9 @@
   }
   function slicer(ctx, x, y, w, h, name, fs) {
     var k = ctx.k;
-    return rc(x + 0.5, y + 0.5, w - 1, h - 1, { r: 4 * k, fill: '#FFFFFF', stroke: '#D9D6CC', sw: 1 }) +
-      tx(x + 7 * k, y + h / 2 + fs * MID, fit(name, w - 14 * k, fs), { size: fs, fill: '#374151' });
+    var fs2 = ctx.sf ? ctx.sf.filter : { slicerBg: '#FFFFFF', slicerLine: '#D9D6CC', slicerInk: '#374151' };
+    return rc(x + 0.5, y + 0.5, w - 1, h - 1, { r: 4 * k, fill: fs2.slicerBg, stroke: fs2.slicerLine, sw: 1 }) +
+      tx(x + 7 * k, y + h / 2 + fs * MID, fit(name, w - 14 * k, fs), { size: fs, fill: fs2.slicerInk });
   }
 
   /* --------------------------------------------------------------- Kachel */
@@ -527,7 +541,7 @@
     /* Kachelflaeche */
     var out = rc(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1, {
       r: tr, fill: ctx.tileBg,
-      stroke: style === 'border' ? (ctx.dark ? '#3A4756' : '#E1DFD6') : null, sw: 1,
+      stroke: style === 'border' ? (ctx.dark ? '#3A4756' : (ctx.sf ? ctx.sf.tile.line : '#E1DFD6')) : null, sw: 1,
       filter: style === 'shadow' ? ctx.P + 'sh' : null
     });
 

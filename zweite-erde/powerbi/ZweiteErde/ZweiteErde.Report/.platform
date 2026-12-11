@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ZweiteErde"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ef30c3f2-dadb-5f03-97ee-d86a03780909"
+  }
+}

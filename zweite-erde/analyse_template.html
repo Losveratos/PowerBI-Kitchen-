@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Planeten-Sieb · {{n_gesamt}} Planeten, jeder ein Punkt</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse.html">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse.html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse_en.html">
+<link rel="alternate" hreflang="x-default" href="https://datenwgknowledgekitchen.com/zweite-erde-analyse.html">
+<meta name="description" content="Interaktive Analyse zu {{n_gesamt}} Exoplaneten: jeder Planet ein Punkt, sortierbar nach Ausschlussgrund, Entfernung, Stern oder Schwerkraft, einfärbbar und per Klick eingrenzbar, bis eine Shortlist mit {{n_liste}} Planeten übrig bleibt.">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="assets/zweite-erde/sieb.css?v=__SIEB_V__">
+<style>
+/* Designsystem der Storys (rhein-story.html, koelner-raser-story.html, zweite-erde-story.html) */
+:root{
+  --bg:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --muted-chart:#a3a19a;
+  --grid:#2c2c2a; --axis:#5a5955; --amber:#c2831a; --amber-soft:#f0b54a; --red:#e66767;
+  --ring:rgba(255,255,255,.14);
+  --sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--amber);color:#fff}
+a{color:var(--ink-2)}
+main{max-width:1160px;margin:0 auto;padding:0 20px 60px}
+.kopf{padding:84px 0 26px;max-width:760px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber-soft);margin-bottom:14px}
+h1{font-weight:750;font-size:clamp(32px,5.4vw,58px);line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+h1 em{font-style:normal;color:var(--amber-soft)}
+.kopf p{margin-top:18px;font-size:clamp(16px,1.9vw,18.5px)}
+h2{font-weight:700;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.015em;color:var(--ink);margin:0 0 6px}
+.lab{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-chart);margin-bottom:8px}
+
+.fuss{margin-top:44px;padding-top:22px;border-top:1px solid var(--grid);font-size:13.5px;color:var(--muted-chart);max-width:820px}
+.fuss p+p{margin-top:10px}
+.zur-story{display:inline-block;font-family:var(--mono);font-size:12px;color:var(--ink-2);text-decoration:none;border-bottom:1px dotted var(--muted);margin-bottom:22px}
+.zur-story:hover{color:var(--ink)}
+.lang-switch{float:right;margin:0 0 12px 14px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--muted-chart);text-decoration:none;border:1px solid var(--ring);padding:4px 11px}
+.lang-switch:hover{color:var(--ink);border-color:var(--muted)}
+.sprung{position:absolute;left:-999px;top:0;background:var(--amber-soft);color:#16140f;padding:8px 12px;font-family:var(--mono);font-size:12px;z-index:100}
+.sprung:focus{left:8px;top:8px}
+@media (max-width:760px){
+  main{padding:0 10px 50px}
+  .kopf{padding-top:70px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="mini"></script>
+<a class="sprung" href="#sieb-liste">Zur Liste springen</a>
+<main>
+  <header class="kopf">
+    <a class="lang-switch" href="zweite-erde-analyse_en.html" hreflang="en" lang="en">EN</a>
+    <a class="zur-story" href="zweite-erde-story.html">← zur Story „Zweite Erde gesucht“</a>
+    <div class="kicker">Zweite Erde gesucht · Analyse</div>
+    <h1>Das Planeten-Sieb.<br><em>{{n_gesamt}}</em> Punkte, eine Liste.</h1>
+    <p>Jeder Punkt ist ein Planet. Sortieren Sie die Punkte in Fächer, färben Sie sie ein und grenzen Sie ein, bis nur
+    noch die übrig sind, die auf die Liste gehören. Der Weg unten führt in acht Schritten dorthin; jeder Schritt lässt
+    sich auch frei verändern.</p>
+  </header>
+
+  <div id="sieb"></div>
+
+  <div class="fuss">
+    <p><b style="color:var(--ink)">Wie die Punkte zustande kommen.</b> Grundlage ist das NASA Exoplanet Archive
+    (Stichtag 15.11.2026). Für jeden Planeten werden 4.000 mögliche Fassungen aus seinen Messwerten gezogen, für die
+    Planeten im Rennen 20.000. „Sicher ausgeschlossen“ heißt: In mindestens 95 % der Fassungen ist eine veröffentlichte
+    Grenze verletzt. Die Chance ist der Anteil der Fassungen ohne Ausschluss und mit Gestein; sie ist keine
+    Wahrscheinlichkeit für Bewohnbarkeit. Radius, Masse und Schwerkraft sind bei den meisten Planeten Schätzungen mit
+    breiter Spanne.</p>
+    <p>Methode, Grenzen und Quellen stehen in der <a href="zweite-erde-story.html#appendix">Story</a>. Die Tabelle hinter
+    dieser Seite liegt im Repository unter <code>zweite-erde/data/analyse/</code>.</p>
+    <p>This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of
+    Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration
+    Program.</p>
+  </div>
+</main>
+
+<script>
+const BASIS = /*__BASIS__*/null;
+</script>
+<script src="assets/zweite-erde/sieb-daten.js?v=__SIEB_V__"></script>
+<script src="assets/zweite-erde/sieb.js?v=__SIEB_V__"></script>
+<script>
+PlanetenSieb.mount(document.getElementById("sieb"), {daten: window.SIEB_DATEN, basis: BASIS.p, liste: BASIS.liste, id: "sieb",
+  ueberschrift: 2, ende: {href: "zweite-erde-story.html#shortlist", text: "zur Shortlist in der Story →"}});
+</script>
+</body>
+</html>

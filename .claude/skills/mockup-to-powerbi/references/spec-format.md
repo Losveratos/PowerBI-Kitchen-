@@ -15,11 +15,40 @@ Geprüft wird gegen [`mockup-spec.schema.json`](mockup-spec.schema.json).
 Alle Koordinaten sind absolute Canvas-Pixel, `x`/`y` = linke obere Ecke, und
 **bereits mit `canvas.uiScale` multipliziert**. Nichts nachrechnen.
 
+## specVersion 4: der Vertrag ab MockupKitchen 1.0
+
+Ab MockupKitchen 1.0 schreibt der Export `meta.specVersion: 4`. Inhaltlich ist v4 die v3-Form mit allem, was 0.4 bis
+0.13 dazugebracht hat; neu sind die Regeln, die den Vertrag zwischen Tool (`assets/mockup/export.js`), diesem Skill und
+der dwg cli (`dwg mockup import`) einfrieren:
+
+| Regel | Inhalt |
+|---|---|
+| Schema ist die einzige Quelle | [`mockup-spec.schema.json`](mockup-spec.schema.json) legt Feldnamen, Typen und Pflichtfelder fest. Dieses Dokument erklärt sie; `tests/run_tests.py` prüft, dass hier jedes Schemafeld genannt ist (siehe [Feldverzeichnis](#feldverzeichnis-specversion-4)) |
+| geschlossen | Jedes Objekt mit festen Schlüsseln hat `additionalProperties: false`. Ein Tippfehler (`smallMultiple`) fällt in `--validate` auf, statt still als „nicht gesetzt“ zu wirken. Freie Karten bleiben frei: `roles`, `native.buckets`, `customVisual.buckets`, `customVisualProps`, `visualTemplate.objects`, `layoutTree`, `alternatives[].roles` |
+| Erweiterungen nur mit `x-` | Eigene Schlüssel (`x-review`, `x-tool`) sind überall erlaubt, wo feste Schlüssel stehen; Skill und dwg ignorieren sie, sie zählen nicht zum Hash |
+| Versionen | Der Skill liest 1 bis 4. v3 hebt `mockup_spec.upgrade_file()` auf v4 (gleiche Felder, nur `meta.specVersion` wird 4), v1/v2 hebt `upgrade()`. **5 und höher bricht ab** („Spec-Version 5 wird von diesem Skill nicht unterstützt“). `meta.version` (Tool-Version) ist nur Information |
+| nur optionale Felder in 4.x | Ein neues Feld in 4.x ist optional und kommt zuerst ins Schema. Ein neues Pflichtfeld, ein entferntes Feld oder eine geänderte Bedeutung (`rect` absolut in px, `cell` als Brüche, Hash-Kern) heißt specVersion 5 |
+| Hash | Ab v4 zählen Ansichten (`pages[].viewGroup`, `viewLabel`, `views`) und Visual-Wechsel (`visuals[].switchLabel`, `switchIndex`, `alternatives`) zum `specHash`, in JS und Python gleich. Eine v3-Datei behält ihren v3-Hash |
+| Golden-Specs | `tests/mockup/contract.fixtures/` im Kitchen-Repo: fünf echte Exporte (Power BI und App, quer und Handy, Chip-Zeile aus, Seite und Kachel frei, Ansichten, Visual-Wechsel), erzeugt mit `node tests/mockup/contract.generate.js` (Playwright). Skill-Tests und dwg (`mockup/test`) nutzen dieselben Dateien |
+
+Geprüft wird die Datei in v4-Form (`mockup_spec.file_document()`): bei v3 und v4 die Datei selbst, bei v1/v2 die
+aufgebaute Arbeitsform. Schlüssel, die nur die Arbeitsform von `upgrade()` trägt (`meta.sourceSpecVersion`,
+`visuals[].engineSource`, `visuals[].kpiCardWarnings`), gehören nicht zum Vertrag.
+
+**Was der Skill ab v4 baut** (Entscheidung 01.12.2026: als Lesezeichen bauen, nicht nur beschreiben):
+
+| Mockup | Power BI |
+|---|---|
+| Ansichten einer Seite (`pages[].viewGroup`, `viewLabel`, `views[]`) | jede Ansicht eine eigene Seite (die weiteren als Detailseite ausgeblendet), im Kopfband Schaltflächen `chrome_view_<n>` hinter dem Titel, je Ansicht ein Lesezeichen „Ansicht · Seite“ nur mit Seite (ohne Daten, ohne Sichtbarkeit) und Bookmark-Aktion; kein Desktop-Schritt |
+| Visual-Wechsel (`visuals[].switchLabel`, `switchIndex`, `alternatives[]`) | jede Fassung ein Visual am selben Platz (`<id>` gezeigt, `<id>_v<n>` weitere; nativ über `mockup_spec.NATIVE_OF_KIND`, ChartKitchen und Deneb als Slot), je Fassung ein Schaltersatz `<id>_sw<Fassung>_<n>` oben rechts in der Kachel und ein Lesezeichen „Fassung · Kachel · Name“ nur für die Sichtbarkeit; in Desktop einmal aktualisieren. Fassungen als Custom Visual oder Text bleiben To-do |
+| Gespeicherte Filter (`zones.chips.views`, `app.shell.savedFilters`) | wie seit 30.11.2026: je Filter ein Lesezeichen mit Datenzustand, mit sichtbarer Chip-Zeile zusätzlich `chrome_chip_<i>` |
+| Raster je Seite (`pages[].pixelExact`, `pages[].pixelFree`) | `acceptance.json` → `pages[].tolerance`: 0 für exakte Seiten, 1 für freie; `mockup_verify.py` nutzt sie, solange `--tolerance` nicht gesetzt ist |
+
 ## Versionen
 
 `meta.specVersion` sagt, welche Form vorliegt:
 
-| | specVersion 1 (Tool 0.1) | specVersion 2 (Tool 0.2) | specVersion 3 (Tool 0.3, aktuell) |
+| | specVersion 1 (Tool 0.1) | specVersion 2 (Tool 0.2) | specVersion 3 (Tool 0.3 bis 0.13), 4 (ab 1.0) |
 |---|---|---|---|
 | Seiten | eine, `page: {name, notes}` | viele, `pages[]` | wie v2, zusätzlich `pages[].question` |
 | Visuals | `visuals[]` oben | `pages[].visuals[]` | wie v2 |
@@ -38,8 +67,8 @@ Alle Koordinaten sind absolute Canvas-Pixel, `x`/`y` = linke obere Ecke, und
 | pbir-Datei | eine `pbir-visuals.json` | eine je Seite | eine je Seite, **ohne** Visuals mit leerer Pflichtrolle |
 | Seitenbilder | – | – | `page-<Index>-<Slug>.png` bei „Alle Dateien" |
 
-`mockup_to_pbir.py` und `mockup_to_docs.py` lesen **alle drei** Versionen und
-heben v1/v2 intern auf die v3-Form (`scripts/mockup_spec.py → upgrade()`):
+`mockup_to_pbir.py` und `mockup_to_docs.py` lesen **alle vier** Versionen und
+heben v1/v2 intern auf die v3/v4-Form (`scripts/mockup_spec.py → upgrade()`):
 Analyse-Block mit Vorgaben, `workshop` auf „offen", `content` leer, `fields` aus
 `model.usedFields`, `issues` aus den vorhandenen `warnings`, `drillField` aus dem
 Kategorie-Feld der Quellkachel, `specHash` nachgerechnet. v1 wird zusätzlich auf
@@ -48,7 +77,7 @@ genau eine Seite normalisiert (Seitenname aus `page.name`, per `--page-name`
 **Visualnamen bleiben, wie die jeweilige Version sie vergibt** — sonst würde ein
 zweiter Lauf an einem alten Bericht Dubletten anlegen.
 
-Eine **höhere** Hauptversion bricht ab (`Spec-Version 4 wird von diesem Skill
+Eine **höhere** Hauptversion bricht ab (`Spec-Version 5 wird von diesem Skill
 nicht unterstützt`). Dann ist MockupKitchen neuer als der Skill; raten wäre falsch.
 
 ### Tool 0.4 (specVersion bleibt 3)
@@ -107,6 +136,28 @@ Wieder abwärtskompatibel: fehlt ein Schlüssel, baut der Skill genau wie vorher
 | `zones.filter.slicers[].type` | 0.4.4 / 0.4.6 | Slicer-Art `dropdown` · `list` · `tile` · `between` · `date` · `search` · ab 0.4.6 `relative` · `button` |
 | `design.sourceReport` | 0.6 | nur ohne Live-Helfer: Gestaltung stammt aus dem eingelesenen Bericht, kein Seitenhintergrund und kein Kachelstil für Seiten und Kacheln aus dem Bericht, siehe [`design.sourceReport`](#designsourcereport-gestaltung-aus-dem-bericht) |
 | Issue-Codes `A11Y_*` | 0.4.4 | Befunde der Barrierefreiheits-Prüfung |
+
+### Tool 0.15.0: Oberflächen-Stile, UHD, Schrift automatisch (specVersion bleibt 4)
+
+Alles optional; fehlt ein Schlüssel, baut der Skill wie bisher, und der
+`specHash` älterer Mockups bleibt gleich.
+
+| Neu | Wo | Wirkung im Bericht |
+|---|---|---|
+| `design.surface` | `kitchen` · `fine` · `calm` · `contrast` · `framed` · `dark` · `custom` | nur Information (Plan, Workshop-Doku); die wirksamen Farben stehen in `design.colors` |
+| `design.headerRule` | `line` · `shadow` · `none` | Kante unter dem Kopfband: Linie `chrome_header_rule` in `colors.rule`, Schatten am `chrome_header_bg` (`dropShadow`, 90 % Transparenz) oder nichts. Fehlt: Linie nur unter hellem Kopfband |
+| `design.colors.panelInk` | Hex | Text im Filterbereich (Überschrift, Hinweis, Schließen-Kreuz); sonst `muted` |
+| `design.colors.footerInk` | Hex | Fußleisten-Text; sonst `muted` |
+| `design.colors.navBackground`, `navInk` | Hex | linke Nav-Leiste: Fläche und Schrift/Umriss der Buttons; sonst Ink und Weiß. Helle Leiste bekommt eine Kante `chrome_nav_rule` |
+| `design.typography.mode` | `auto` · `manual` | `auto`: die Größen sind aus Seiten- und Kachelgröße abgeleitet und stehen schon fertig in der Spec (Mindestgrößen am Bildschirm Titel 14 px, Untertitel 12 px, Diagramm 10,7 px). Gerechnet wird wie immer |
+| `visuals[].typography.auto` | bool | `true`: der Kachel-Faktor `scale` kommt automatisch aus der Kachelgröße (0,9 bis 1,2) |
+| Leinwand UHD | `canvas` 3840 × 2160 | keine neue Form, `fontScale` = 3 |
+
+Ein Oberflächen-Stil schreibt im Tool die bekannten Felder (`pageBackground`,
+`tileBackground`, `tileStyle`, `cornerRadius`, `headerStyle`, Kopfbandfarben)
+und dazu die Zonenfarben (`panel`, `panelInk`, `rule`, `tileBorder`,
+`slicer*`, `footerBackground`, `footerInk`, `footerNavInk`, `navBackground`,
+`navInk`). Alle Paare Text auf Fläche halten im Tool WCAG AA (4,5 : 1).
 
 ### Tool 0.13.0: Export nach Ziel, Chip-Zeile aus, Raster je Seite (specVersion bleibt 3)
 
@@ -181,10 +232,10 @@ Liste maschinenlesbar.
 | Tab-Leiste (`navPosition: "tabs"`) | Fußzone als Leiste aus bis zu fünf gleich breiten `actionButton` `chrome_nav_<i>` über die ganze Breite, Name 10,5 px × k, aktive Seite in Akzentschrift ohne Aktion plus Strich `chrome_tab_mark` (56 % der Tabbreite, 2,5 px × k), andere `PageNavigation`. Symbole und Fußtext entfallen (wie im Mockup) | `TABS` |
 | Burger-Menü (`navPosition: "burger"`) | Panel `chrome_menu_bg` links (200 px × k breit, so breit wie das Filter-Overlay), Überschrift `chrome_menu_title`, Schließen `chrome_menu_close`, Seiten als `chrome_nav_<i>` untereinander. Ausgeblendet angelegt; der Burger öffnet es per Lesezeichen „Menü öffnen · Seite". Liegt der Filter auch im Burger, zeigt dasselbe Lesezeichen Menü (links) und Filter (rechts), wie im Mockup ein Burger für alles | `BURGER_NAV` |
 | Gespeicherte Filter (`zones.chips.views`, sonst `app.shell.savedFilters`) | Je Filter ein Lesezeichen mit Datenzustand ohne Seitenwechsel; mit Chip-Zeile zusätzlich `chrome_chip_<i>` mit Bookmark-Aktion. Den Filterzustand setzt man in Desktop und aktualisiert das Lesezeichen. Chip-Zeile aus (`zones.chips.on: false`, ab 0.13.0): nur die Lesezeichen, keine Schaltflächen (0.12.1 hatte die Filter dann gar nicht exportiert) | `SAVED_FILTERS` |
-| Ansichten-Schalter (`pages[].viewGroup`, `viewLabel`, `views[]`, ab 0.8.0) | jede Ansicht eine eigene Seite, kein Schalter | `VIEW_SWITCH` |
-| Visual-Wechsel (`visuals[].switchLabel`, `switchIndex`, `alternatives[]`, ab 0.8.1) | nur die gezeigte Fassung wird gebaut | `TILE_SWITCH` |
+| Ansichten-Schalter (`pages[].viewGroup`, `viewLabel`, `views[]`, ab 0.8.0) | jede Ansicht eine eigene Seite; ab Skill-Stand specVersion 4 Schaltflächen `chrome_view_<n>` im Kopfband mit je einem Lesezeichen (nur Seite) | `VIEW_SWITCH` |
+| Visual-Wechsel (`visuals[].switchLabel`, `switchIndex`, `alternatives[]`, ab 0.8.1) | ab Skill-Stand specVersion 4: jede Fassung ein Visual am selben Platz, je Fassung Schaltersatz und Lesezeichen (Sichtbarkeit), vorher nur die gezeigte Fassung | `TILE_SWITCH` |
 | `meta.target: "app"` | dieselben Seiten als Bericht; App-Shell und Kreuzfilter entfallen | `TARGET_APP` |
-| `pixelFree` auf Seite oder Kachel (0.12.1, in der Spec ab 0.13.0: `pages[].pixelFree`, `pages[].pixelExact`, `visuals[].pixelFree`) | Hinweis; die Kachel trägt ihre Lage wie immer in `rect` und `cell`, `--resnap` verschiebt nichts. `acceptance.json` nutzt weiter `canvas.pixel.exact` für alle Seiten | – |
+| `pixelFree` auf Seite oder Kachel (0.12.1, in der Spec ab 0.13.0: `pages[].pixelFree`, `pages[].pixelExact`, `visuals[].pixelFree`) | Hinweis; die Kachel trägt ihre Lage wie immer in `rect` und `cell`, `--resnap` verschiebt nichts. `acceptance.json` setzt ab specVersion 4 die Toleranz je Seite (`pages[].tolerance`: 0 exakt, 1 frei), oben bleibt `tolerance` aus `canvas.pixel.exact` | – |
 
 Das Schema prüft seitdem auch den Block `app` (`as_document()` nimmt ihn mit). Neu im Schema: `navPosition`
 `tabs`/`burger`, `zones.header.burgerNav`/`burgerPages`, `zones.footer.tabBar`, `app.shell.navigation: "tabs"`,
@@ -222,11 +273,18 @@ sich aus der Spec allein nachrechnen.
 
 ```
 { canvas: {width, height}, design, zones,
-  pages: [{ name, question,
+  pages: [{ name, question, role (nur wenn nicht nav),
+            viewGroup, viewLabel, views (ab v4),
             visuals: [{ id, kind, engine, title, content, rect, roles, analysis, link,
-                        chartKitchenProps }] }],
+                        chartKitchenProps, customVisualProps, visualTemplate,
+                        switchLabel, switchIndex, alternatives (ab v4) }] }],
   fields, newFields, links }
 ```
+
+- **v4:** wie v3, zusätzlich die mit „ab v4“ markierten Schlüssel (`_hash_core_v4`,
+  `HASH_PAGE_KEYS_V4`, `HASH_VISUAL_KEYS_V4`; in `export.js` derselbe Kern). Fehlen
+  sie in der Datei, fehlen sie im Kern: ein Mockup ohne Ansichten und Visual-Wechsel
+  hat in v3 und v4 denselben Hash.
 
 - **v3 (Datei aus dem Tool):** Werte genau so, wie sie in der Datei stehen,
   ganze Objekte (`design` mit `colors`, `zones`, `analysis`, `fields[]` mit
@@ -275,11 +333,11 @@ Hash noch über seinen inneren Zustand; solche Exporte sind aus der Spec nicht
 nachrechenbar und erzeugen die Warnung. Ein Bericht, dessen Annotation noch
 diesen alten Hash trägt, bekommt beim nächsten Lauf einmal einen Delta-Lauf.
 
-## Oberste Ebene (specVersion 3)
+## Oberste Ebene (specVersion 3 und 4)
 
 | Schlüssel | Inhalt |
 |---|---|
-| `meta` | `tool`, `version`, `specVersion`, `specHash`, `name` (Mockup-Name), `lang` (`de`/`en`), `exportedAt` (ISO), `skill: "mockup-to-powerbi"` |
+| `meta` | `tool`, `version`, `specVersion`, `specHash`, `name` (Mockup-Name), `lang` (`de`/`en`), `exportedAt` (ISO), `skill` (`mockup-to-powerbi` oder ab 0.13.0 `dwg mockup import`), `target` (`pbi`/`app`/`wire`) |
 | `report` | Berichtskopf, siehe unten |
 | `fields` | Kennzahlen-Steckbriefe (identisch zu `model.usedFields`), siehe unten |
 | `issues` | strukturierte Befunde, siehe unten |
@@ -398,9 +456,10 @@ ein Theme (Theme macht der Skill `powerbi-design-framework`).
 | `headerStyle: "custom"` | ab 0.4 | Kopfbandfarben kommen aus `colors.headerBackground` / `colors.headerInk`; Trennlinie nur, wenn die Fläche hell ist |
 | `variancePalette` | `teal` · `ibcs` | wählt die Abweichungsfarben: `teal` = `#1E8F9E`/`#D64541`, `ibcs` = `#3A9A5B`/`#C8412F` |
 | `varianceColors` | `{good, bad}` | die konkreten Farben (das Tool schreibt sie passend zur Palette mit); gehen ins Theme-Fragment als `good` / `bad` |
-| `colors` | `{pageBackground, tileBackground, ink, headerBackground, headerInk}`, optional `panel`, `rule`, `tileBorder`, `muted`, `slicerBorder`, `slicerBackground`, `slicerInk`, `footerNavInk`, `footerBackground` | vollständiger Farbsatz. `ink` ist die Vordergrundfarbe (Theme `foreground`, Titel), die Kopfbandfarben ersetzen die Herleitung aus `headerStyle`. Die optionalen Chrome-Farben fehlen → Kitchen-Vorgaben (`#ECEBE5`, `#E3E1D8`, `#E1DFD6`, `#6B7280`, `#D9D6CC`, `#FFFFFF`, `#374151`, `#475569`, Seitenhintergrund) |
+| `colors` | `{pageBackground, tileBackground, ink, headerBackground, headerInk}`, optional `panel`, `rule`, `tileBorder`, `muted`, `slicerBorder`, `slicerBackground`, `slicerInk`, `footerNavInk`, `footerBackground`, ab 0.15 `panelInk`, `footerInk`, `navBackground`, `navInk` | vollständiger Farbsatz. `ink` ist die Vordergrundfarbe (Theme `foreground`, Titel), die Kopfbandfarben ersetzen die Herleitung aus `headerStyle`. Die optionalen Chrome-Farben fehlen → Kitchen-Vorgaben (`#ECEBE5`, `#E3E1D8`, `#E1DFD6`, `#6B7280`, `#D9D6CC`, `#FFFFFF`, `#374151`, `#475569`, Seitenhintergrund) |
 | `nativePalette` | `neutral` · `pbi` · `kitchen` | Datenfarben der nativen Klassiker: `dataColors` im Theme-Fragment und `dataPoint.field(…).fill` je Kennzahl; `pbi` = Power-BI-Standard, dann nichts |
-| `typography` | ab 0.4.3: `{basis, scale, title, sub, chart}` | Schriftgrößen in px bei 1280 px Breite; wirksam `× scale × fontScale`, im Bericht `× 0,75` in pt. Siehe [Tool 0.4.4](#typografie-designtypography-visualstypography) |
+| `typography` | ab 0.4.3: `{basis, scale, title, sub, chart}`, ab 0.15 `mode` | Schriftgrößen in px bei 1280 px Breite; wirksam `× scale × fontScale`, im Bericht `× 0,75` in pt. Siehe [Tool 0.4.4](#typografie-designtypography-visualstypography) |
+| `surface`, `headerRule` | ab 0.15, optional | Oberflächen-Stil und Kante unter dem Kopfband, siehe [Tool 0.15.0](#tool-0150-oberflächen-stile-uhd-schrift-automatisch-specversion-bleibt-4) |
 | `darkMode` | bool | `true`, wenn die Kachelfarbe dunkel ist; steht in `checklist.md` und im Theme-Kommentar. Farben kommen trotzdem aus `colors` — es wird nichts umgerechnet |
 | `sourceReport` | bool, optional (Konverter 0.6, nur ohne Live-Helfer) | `true`: Gestaltung aus dem Bericht übernommen. Seiten mit `pbir.page` bekommen keinen `pbir pages background`, Kacheln mit `pbir.visual` keine Fläche, keinen Rahmen und keinen Schatten. Details unten |
 
@@ -1318,3 +1377,458 @@ macht:
 | `display.numbers` | `displayUnits`, `decimals`, `unitText` | vor `analysis.displayUnits`/`decimals`: ChartKitchen `labels.*`, KPI-Karte `labels.*`, nativ `labelDisplayUnits`/`labelPrecision` |
 | `display.fontPx`, `display.fontPt` | `title`, `subtitle`, `label`, `axis` (Faktoren eingerechnet) | Kacheltitel/-untertitel in pt (nativ, Container), ChartKitchen-Schriften (`labels.fontScale`, `labels.fontSize`, `categoryAxis.fontSize`), native `labels.fontSize` |
 
+## Feldverzeichnis (specVersion 4)
+
+Alle Felder aus [`mockup-spec.schema.json`](mockup-spec.schema.json), erzeugt aus dem Schema. `[]` = Eintrag einer
+Liste. Pflicht = muss stehen, wenn das übergeordnete Objekt steht. Hash = zählt zum `specHash` (Bau-Kern, siehe
+[Kanonisierung](#kanonisierung-des-spechash)). Freie Karten (`roles`, `buckets`, `customVisualProps`,
+`visualTemplate.objects`, `layoutTree`, `alternatives[].roles`) haben keine festen Unterfelder. Weitere Schlüssel nur mit
+Präfix `x-`. Bei einem neuen Feld in 4.x: zuerst Schema, dann diese Tabelle neu erzeugen, dann `export.js`.
+
+| Feld | Typ | Pflicht | Hash |
+|---|---|---|---|
+| `meta` | object | ja |  |
+| `meta.tool` | string |  |  |
+| `meta.version` | string |  |  |
+| `meta.specVersion` | const 4 | ja |  |
+| `meta.specHash` | string/null |  |  |
+| `meta.name` | string | ja |  |
+| `meta.lang` | "de" \| "en" |  |  |
+| `meta.exportedAt` | string |  |  |
+| `meta.skill` | "mockup-to-powerbi" \| "dwg mockup import" |  |  |
+| `meta.target` | "pbi" \| "app" \| "wire" |  |  |
+| `report` | object |  |  |
+| `report.name` | string/null |  |  |
+| `report.audience` | string/null |  |  |
+| `report.purpose` | string/null |  |  |
+| `report.decision` | string/null |  |  |
+| `report.participants` | string/null |  |  |
+| `report.version` | string/null |  |  |
+| `report.dataDate` | string/null |  |  |
+| `canvas` | object | ja | ja |
+| `canvas.width` | integer | ja | ja |
+| `canvas.height` | integer | ja | ja |
+| `canvas.preset` | string/null |  |  |
+| `canvas.uiScale` | number |  |  |
+| `canvas.base` | number |  |  |
+| `canvas.form` | "phone" |  |  |
+| `canvas.pixel` | object |  |  |
+| `canvas.pixel.mode` | const "lattice" | ja |  |
+| `canvas.pixel.n` | integer | ja |  |
+| `canvas.pixel.pitchX` | number | ja |  |
+| `canvas.pixel.pitchY` | number | ja |  |
+| `canvas.pixel.gutter` | integer | ja |  |
+| `canvas.pixel.margins` | object |  |  |
+| `canvas.pixel.margins.l` | integer |  |  |
+| `canvas.pixel.margins.r` | integer |  |  |
+| `canvas.pixel.margins.t` | integer |  |  |
+| `canvas.pixel.margins.b` | integer |  |  |
+| `canvas.pixel.exact` | boolean |  |  |
+| `spacing` | object |  |  |
+| `spacing.margin` | integer |  |  |
+| `spacing.gutter` | integer |  |  |
+| `spacing.tilePadding` | integer |  |  |
+| `spacing.base` | object |  |  |
+| `spacing.base.margin` | number |  |  |
+| `spacing.base.gutter` | number |  |  |
+| `spacing.base.tilePadding` | number |  |  |
+| `design` | object |  | ja |
+| `design.cornerRadius` | integer |  | ja |
+| `design.tileStyle` | "border" \| "shadow" \| "flat" |  | ja |
+| `design.pageBackground` | string |  | ja |
+| `design.tileBackground` | string |  | ja |
+| `design.headerStyle` | "light" \| "dark" \| "accent" \| "custom" |  | ja |
+| `design.accent` | string |  | ja |
+| `design.darkMode` | boolean |  | ja |
+| `design.fontScale` | number |  | ja |
+| `design.variancePalette` | "teal" \| "ibcs" |  | ja |
+| `design.varianceColors` | object/null |  | ja |
+| `design.varianceColors.good` | string |  | ja |
+| `design.varianceColors.bad` | string |  | ja |
+| `design.colors` | object/null |  | ja |
+| `design.colors.pageBackground` | string |  | ja |
+| `design.colors.tileBackground` | string |  | ja |
+| `design.colors.ink` | string |  | ja |
+| `design.colors.headerBackground` | string |  | ja |
+| `design.colors.headerInk` | string |  | ja |
+| `design.colors.panel` | string |  | ja |
+| `design.colors.rule` | string |  | ja |
+| `design.colors.tileBorder` | string |  | ja |
+| `design.colors.muted` | string |  | ja |
+| `design.colors.slicerBorder` | string |  | ja |
+| `design.colors.slicerBackground` | string |  | ja |
+| `design.colors.slicerInk` | string |  | ja |
+| `design.colors.footerNavInk` | string |  | ja |
+| `design.colors.footerBackground` | string |  | ja |
+| `design.colors.panelInk` | string |  | ja |
+| `design.colors.footerInk` | string |  | ja |
+| `design.colors.navBackground` | string |  | ja |
+| `design.colors.navInk` | string |  | ja |
+| `design.colors.brand` | object |  | ja |
+| `design.colors.brand.name` | string |  | ja |
+| `design.colors.brand.palette` | array |  | ja |
+| `design.colors.brand.source` | string |  | ja |
+| `design.colors.brand.active` | boolean |  | ja |
+| `design.typography` | object/null |  | ja |
+| `design.typography.basis` | string |  | ja |
+| `design.typography.scale` | number |  | ja |
+| `design.typography.title` | number |  | ja |
+| `design.typography.sub` | number |  | ja |
+| `design.typography.chart` | number |  | ja |
+| `design.typography.mode` | "auto" \| "manual" |  | ja |
+| `design.nativePalette` | "neutral" \| "pbi" \| "kitchen" \| "brand" |  | ja |
+| `design.surface` | "kitchen" \| "fine" \| "calm" \| "contrast" \| "framed" \| "dark" \| "custom" |  | ja |
+| `design.headerRule` | "line" \| "shadow" \| "none" |  | ja |
+| `design.sourceReport` | boolean |  | ja |
+| `zones` | object | ja | ja |
+| `zones.content` | object | ja | ja |
+| `zones.content.x` | integer | ja | ja |
+| `zones.content.y` | integer | ja | ja |
+| `zones.content.w` | integer | ja | ja |
+| `zones.content.h` | integer | ja | ja |
+| `zones.nav` | object |  | ja |
+| `zones.nav.x` | integer | ja | ja |
+| `zones.nav.y` | integer | ja | ja |
+| `zones.nav.w` | integer | ja | ja |
+| `zones.nav.h` | integer | ja | ja |
+| `zones.nav.pages` | array |  | ja |
+| `zones.header` | object |  | ja |
+| `zones.header.x` | integer | ja | ja |
+| `zones.header.y` | integer | ja | ja |
+| `zones.header.w` | integer | ja | ja |
+| `zones.header.h` | integer | ja | ja |
+| `zones.header.style` | "light" \| "dark" \| "accent" \| "custom" |  | ja |
+| `zones.header.logoPos` | "left" \| "right" \| "none" |  | ja |
+| `zones.header.title` | string/null |  | ja |
+| `zones.header.subtitle` | string/null |  | ja |
+| `zones.header.nav` | array |  | ja |
+| `zones.header.navOn` | boolean |  | ja |
+| `zones.header.navPosition` | "header" \| "footer" \| "off" \| "tabs" \| "burger" |  | ja |
+| `zones.header.navAuto` | boolean |  | ja |
+| `zones.header.burger` | boolean |  | ja |
+| `zones.header.burgerNav` | boolean |  | ja |
+| `zones.header.burgerPages` | array |  | ja |
+| `zones.filter` | object |  | ja |
+| `zones.filter.x` | integer | ja | ja |
+| `zones.filter.y` | integer | ja | ja |
+| `zones.filter.w` | integer | ja | ja |
+| `zones.filter.h` | integer | ja | ja |
+| `zones.filter.mode` | "right" \| "left" \| "top" \| "burger" |  | ja |
+| `zones.filter.side` | string |  | ja |
+| `zones.filter.collapsible` | boolean |  | ja |
+| `zones.filter.heading` | string/null |  | ja |
+| `zones.filter.text` | string/null |  | ja |
+| `zones.filter.overlay` | boolean |  | ja |
+| `zones.filter.note` | string/null |  | ja |
+| `zones.filter.slicers` | array |  | ja |
+| `zones.filter.slicers[].table` | string | ja | ja |
+| `zones.filter.slicers[].name` | string | ja | ja |
+| `zones.filter.slicers[].kind` | "column" \| "measure" |  | ja |
+| `zones.filter.slicers[].ref` | string | ja | ja |
+| `zones.filter.slicers[].isNew` | boolean |  | ja |
+| `zones.filter.slicers[].missing` | boolean |  | ja |
+| `zones.filter.slicers[].default` | string/number/boolean/null |  | ja |
+| `zones.filter.slicers[].type` | enum (8 Werte) |  | ja |
+| `zones.filter.bookmarks` | array |  | ja |
+| `zones.filter.bookmarks[].name` | string | ja | ja |
+| `zones.filter.bookmarks[].showsPanel` | boolean |  | ja |
+| `zones.footer` | object |  | ja |
+| `zones.footer.x` | integer | ja | ja |
+| `zones.footer.y` | integer | ja | ja |
+| `zones.footer.w` | integer | ja | ja |
+| `zones.footer.h` | integer | ja | ja |
+| `zones.footer.text` | string/null |  | ja |
+| `zones.footer.nav` | array |  | ja |
+| `zones.footer.navPosition` | "header" \| "footer" \| "off" \| "tabs" \| "burger" |  | ja |
+| `zones.footer.tabBar` | boolean |  | ja |
+| `zones.chips` | object |  | ja |
+| `zones.chips.on` | const false |  | ja |
+| `zones.chips.x` | number |  | ja |
+| `zones.chips.y` | number |  | ja |
+| `zones.chips.w` | number |  | ja |
+| `zones.chips.h` | number |  | ja |
+| `zones.chips.views` | array |  | ja |
+| `zones.chips.views[].id` | string |  | ja |
+| `zones.chips.views[].name` | string |  | ja |
+| `zones.chips.views[].filters` | string |  | ja |
+| `zones.chips.views[].parsed` | array |  | ja |
+| `zones.chips.views[].parsed[].field` | string |  | ja |
+| `zones.chips.views[].parsed[].values` | array |  | ja |
+| `zones.chips.bookmarks` | array |  | ja |
+| `zones.chips.bookmarks[].name` | string |  | ja |
+| `zones.chips.bookmarks[].filters` | string |  | ja |
+| `app` | object |  |  |
+| `app.shell` | object |  |  |
+| `app.shell.navigation` | "header" \| "footer" \| "off" \| "burger" \| "tabs" |  |  |
+| `app.shell.filterPanel` | string |  |  |
+| `app.shell.savedFilters` | array |  |  |
+| `app.shell.savedFilters[].id` | string |  |  |
+| `app.shell.savedFilters[].name` | string |  |  |
+| `app.shell.savedFilters[].filters` | string |  |  |
+| `app.shell.savedFilters[].parsed` | array |  |  |
+| `app.shell.savedFilters[].parsed[].field` | string |  |  |
+| `app.shell.savedFilters[].parsed[].values` | array |  |  |
+| `app.shell.crossFilter` | boolean |  |  |
+| `app.shell.resolution` | "fullhd" \| "hd" \| "custom" \| "phone" |  |  |
+| `app.shell.chipRow` | const false |  |  |
+| `app.notBuildable` | array |  |  |
+| `app.notBuildable[].page` | string |  |  |
+| `app.notBuildable[].id` | string |  |  |
+| `app.notBuildable[].kind` | string |  |  |
+| `pages` | array | ja | ja |
+| `pages[].id` | string |  |  |
+| `pages[].index` | integer |  |  |
+| `pages[].name` | string | ja | ja |
+| `pages[].question` | string/null |  | ja |
+| `pages[].notes` | string/null |  |  |
+| `pages[].role` | "nav" \| "detail" \| "drill" |  | ja |
+| `pages[].hidden` | boolean |  |  |
+| `pages[].pbir` | object |  |  |
+| `pages[].pbir.page` | string | ja |  |
+| `pages[].contentRect` | object |  |  |
+| `pages[].contentRect.x` | integer | ja |  |
+| `pages[].contentRect.y` | integer | ja |  |
+| `pages[].contentRect.w` | integer | ja |  |
+| `pages[].contentRect.h` | integer | ja |  |
+| `pages[].viewGroup` | string |  | ja |
+| `pages[].viewLabel` | string |  | ja |
+| `pages[].views` | array |  | ja |
+| `pages[].views[].id` | string |  | ja |
+| `pages[].views[].name` | string |  | ja |
+| `pages[].views[].label` | string |  | ja |
+| `pages[].visuals` | array | ja | ja |
+| `pages[].visuals[].id` | string | ja | ja |
+| `pages[].visuals[].pbir` | object |  |  |
+| `pages[].visuals[].pbir.page` | string | ja |  |
+| `pages[].visuals[].pbir.visual` | string | ja |  |
+| `pages[].visuals[].stableId` | string |  |  |
+| `pages[].visuals[].slug` | string |  |  |
+| `pages[].visuals[].page` | string |  |  |
+| `pages[].visuals[].kind` | enum (63 Werte) | ja | ja |
+| `pages[].visuals[].label` | string/null |  |  |
+| `pages[].visuals[].engine` | "native" \| "ck" \| "deneb" \| "custom" | ja | ja |
+| `pages[].visuals[].chartKitchenType` | string/null |  |  |
+| `pages[].visuals[].chartKitchenMode` | string/null |  |  |
+| `pages[].visuals[].chartKitchenProps` | object |  | ja |
+| `pages[].visuals[].chartKitchenProps.cardTrendChart` | "off" \| "sparkline" \| "columns" |  | ja |
+| `pages[].visuals[].chartKitchenProps.cardTrendValue` | "last" \| "sum" |  | ja |
+| `pages[].visuals[].chartKitchenProps.bridgeOrientation` | "auto" \| "bars" \| "columns" |  | ja |
+| `pages[].visuals[].chartKitchenProps.scatterQuadrant` | "off" \| "mean" \| "median" |  | ja |
+| `pages[].visuals[].chartKitchenProps.stackShape` | "columns" \| "area" |  | ja |
+| `pages[].visuals[].chartKitchenProps.stackNormalize` | "off" \| "pct100" |  | ja |
+| `pages[].visuals[].chartKitchenProps.stackThickness` | "equal" \| "total" |  | ja |
+| `pages[].visuals[].chartKitchenProps.cumulative` | boolean |  | ja |
+| `pages[].visuals[].chartKitchenProps.cumulativeKind` | "ytd" \| "qtd" \| "r12" |  | ja |
+| `pages[].visuals[].chartKitchenProps.lineSeries` | boolean |  | ja |
+| `pages[].visuals[].chartKitchenProps.lineIndex` | "off" \| "base100" |  | ja |
+| `pages[].visuals[].chartKitchenProps.scatterPath` | "off" \| "line" |  | ja |
+| `pages[].visuals[].chartKitchenProps.scatterColorBy` | "single" \| "status" \| "group" |  | ja |
+| `pages[].visuals[].chartKitchenProps.scatterArrows` | boolean |  | ja |
+| `pages[].visuals[].chartKitchenProps.scatterPlay` | boolean |  | ja |
+| `pages[].visuals[].chartKitchenProps.scatterPathArrow` | boolean |  | ja |
+| `pages[].visuals[].chartKitchenProps.scatterValueLabels` | boolean |  | ja |
+| `pages[].visuals[].chartKitchenProps.scatterTotalBubble` | boolean |  | ja |
+| `pages[].visuals[].chartKitchenProps.sfNet` | boolean |  | ja |
+| `pages[].visuals[].customVisualProps` | object |  | ja |
+| `pages[].visuals[].visualTemplate` | object |  | ja |
+| `pages[].visuals[].visualTemplate.id` | string | ja | ja |
+| `pages[].visuals[].visualTemplate.visual` | "chartkitchen" \| "pnl" | ja | ja |
+| `pages[].visuals[].visualTemplate.version` | string |  | ja |
+| `pages[].visuals[].visualTemplate.objects` | object | ja | ja |
+| `pages[].visuals[].native` | object/null |  |  |
+| `pages[].visuals[].native.type` | string |  |  |
+| `pages[].visuals[].native.buckets` | object |  |  |
+| `pages[].visuals[].customVisual` | object/null |  |  |
+| `pages[].visuals[].customVisual.name` | string | ja |  |
+| `pages[].visuals[].customVisual.guid` | string | ja |  |
+| `pages[].visuals[].customVisual.buckets` | object |  |  |
+| `pages[].visuals[].title` | string/null |  | ja |
+| `pages[].visuals[].subtitle` | string/null |  |  |
+| `pages[].visuals[].content` | string/null |  | ja |
+| `pages[].visuals[].scenario` | string/null |  |  |
+| `pages[].visuals[].analysis` | object/null |  | ja |
+| `pages[].visuals[].analysis.polarity` | "higher" \| "lower" \| null |  | ja |
+| `pages[].visuals[].analysis.polarityAuto` | boolean |  | ja |
+| `pages[].visuals[].analysis.deltaBasis` | "PL" \| "PY" \| "BU" \| "FC" \| null |  | ja |
+| `pages[].visuals[].analysis.deltaBasisAuto` | boolean |  | ja |
+| `pages[].visuals[].analysis.deltaKind` | array |  | ja |
+| `pages[].visuals[].analysis.unit` | string/null |  | ja |
+| `pages[].visuals[].analysis.displayUnits` | "none" \| "K" \| "M" \| null |  | ja |
+| `pages[].visuals[].analysis.decimals` | integer/null |  | ja |
+| `pages[].visuals[].analysis.sort` | object/null |  | ja |
+| `pages[].visuals[].analysis.sort.by` | "value" \| "delta" \| "category" | ja | ja |
+| `pages[].visuals[].analysis.sort.dir` | "asc" \| "desc" | ja | ja |
+| `pages[].visuals[].analysis.topN` | integer/null |  | ja |
+| `pages[].visuals[].analysis.timeGrain` | "day" \| "week" \| "month" \| "quarter" \| "year" \| null |  | ja |
+| `pages[].visuals[].analysis.cumulative` | boolean |  | ja |
+| `pages[].visuals[].analysis.scaleGroup` | string/null |  | ja |
+| `pages[].visuals[].analysis.message` | string/null |  | ja |
+| `pages[].visuals[].analysis.smallMultiples` | object/null |  | ja |
+| `pages[].visuals[].analysis.smallMultiples.field` | string/null |  | ja |
+| `pages[].visuals[].analysis.fieldParam` | object/null |  | ja |
+| `pages[].visuals[].analysis.fieldParam.name` | string | ja | ja |
+| `pages[].visuals[].analysis.fieldParam.role` | "category" |  | ja |
+| `pages[].visuals[].analysis.fieldParam.fields` | array |  | ja |
+| `pages[].visuals[].analysis.deltaBasisSource` | "explicit" \| "auto" \| null |  | ja |
+| `pages[].visuals[].analysis.deltaBasisRequested` | "PL" \| "PY" \| "BU" \| "FC" \| null |  | ja |
+| `pages[].visuals[].workshop` | object/null |  |  |
+| `pages[].visuals[].workshop.priority` | "must" \| "should" \| "could" \| null |  |  |
+| `pages[].visuals[].workshop.status` | "open" \| "agreed" \| "approved" |  |  |
+| `pages[].visuals[].workshop.openQuestion` | boolean |  |  |
+| `pages[].visuals[].typography` | object/null |  |  |
+| `pages[].visuals[].typography.scale` | number |  |  |
+| `pages[].visuals[].typography.auto` | boolean |  |  |
+| `pages[].visuals[].interaction` | object/null |  |  |
+| `pages[].visuals[].interaction.drillDown` | boolean |  |  |
+| `pages[].visuals[].interaction.crossFilter` | boolean |  |  |
+| `pages[].visuals[].interaction.drillThrough` | object/null |  |  |
+| `pages[].visuals[].samples` | object/null |  |  |
+| `pages[].visuals[].samples.categories` | array |  |  |
+| `pages[].visuals[].samples.values` | array |  |  |
+| `pages[].visuals[].samples.refValues` | array |  |  |
+| `pages[].visuals[].rect` | object | ja | ja |
+| `pages[].visuals[].rect.x` | integer | ja | ja |
+| `pages[].visuals[].rect.y` | integer | ja | ja |
+| `pages[].visuals[].rect.w` | integer | ja | ja |
+| `pages[].visuals[].rect.h` | integer | ja | ja |
+| `pages[].visuals[].cell` | object |  |  |
+| `pages[].visuals[].cell.x` | array | ja |  |
+| `pages[].visuals[].cell.y` | array | ja |  |
+| `pages[].visuals[].roles` | object |  | ja |
+| `pages[].visuals[].switchLabel` | string |  | ja |
+| `pages[].visuals[].switchIndex` | integer |  | ja |
+| `pages[].visuals[].pixelFree` | const true |  |  |
+| `pages[].visuals[].alternatives` | array |  | ja |
+| `pages[].visuals[].alternatives[].label` | string |  | ja |
+| `pages[].visuals[].alternatives[].kind` | string |  | ja |
+| `pages[].visuals[].alternatives[].engine` | "native" \| "ck" \| "deneb" \| "custom" |  | ja |
+| `pages[].visuals[].alternatives[].chartKitchenMode` | string/null |  | ja |
+| `pages[].visuals[].alternatives[].title` | string |  | ja |
+| `pages[].visuals[].alternatives[].roles` | object |  | ja |
+| `pages[].visuals[].notes` | string/null |  |  |
+| `pages[].visuals[].link` | object/null |  | ja |
+| `pages[].visuals[].warnings` | array |  |  |
+| `pages[].visuals[].titleShown` | boolean/null |  |  |
+| `pages[].visuals[].displayName` | string/null |  |  |
+| `pages[].visuals[].display` | object/null |  |  |
+| `pages[].visuals[].display.scenarios` | array/null |  |  |
+| `pages[].visuals[].display.refSource` | "bound" \| "none" \| "placeholder" \| null |  |  |
+| `pages[].visuals[].display.placeholders` | array/null |  |  |
+| `pages[].visuals[].display.deltaBasis` | "PL" \| "PY" \| "BU" \| "FC" \| null |  |  |
+| `pages[].visuals[].display.deltaBasisSource` | "explicit" \| "auto" \| null |  |  |
+| `pages[].visuals[].display.drawn` | object/null |  |  |
+| `pages[].visuals[].display.drawn.refs` | array/null |  |  |
+| `pages[].visuals[].display.drawn.marker` | array/null |  |  |
+| `pages[].visuals[].display.drawn.delta` | array/null |  |  |
+| `pages[].visuals[].display.drawn.deltaBasis` | string/null |  |  |
+| `pages[].visuals[].display.drawn.labels` | boolean/null |  |  |
+| `pages[].visuals[].display.drawn.total` | boolean/null |  |  |
+| `pages[].visuals[].display.drawn.forecast` | boolean/null |  |  |
+| `pages[].visuals[].display.drawn.unit` | string/null |  |  |
+| `pages[].visuals[].display.drawn.reduced` | boolean/null |  |  |
+| `pages[].visuals[].display.drawn.sparkline` | boolean/null |  |  |
+| `pages[].visuals[].display.numbers` | object/null |  |  |
+| `pages[].visuals[].display.numbers.displayUnits` | string/null |  |  |
+| `pages[].visuals[].display.numbers.decimals` | integer/null |  |  |
+| `pages[].visuals[].display.numbers.unitText` | string/null |  |  |
+| `pages[].visuals[].display.fontPx` | object/null |  |  |
+| `pages[].visuals[].display.fontPx.title` | number/null |  |  |
+| `pages[].visuals[].display.fontPx.subtitle` | number/null |  |  |
+| `pages[].visuals[].display.fontPx.label` | number/null |  |  |
+| `pages[].visuals[].display.fontPx.axis` | number/null |  |  |
+| `pages[].visuals[].display.fontPt` | object/null |  |  |
+| `pages[].visuals[].display.fontPt.title` | number/null |  |  |
+| `pages[].visuals[].display.fontPt.subtitle` | number/null |  |  |
+| `pages[].visuals[].display.fontPt.label` | number/null |  |  |
+| `pages[].visuals[].display.fontPt.axis` | number/null |  |  |
+| `pages[].layoutTree` | object/null |  |  |
+| `pages[].pixelExact` | boolean |  |  |
+| `pages[].pixelFree` | const true |  |  |
+| `links` | array |  | ja |
+| `links[].fromVisual` | string | ja | ja |
+| `links[].fromPage` | string | ja | ja |
+| `links[].toPage` | string | ja | ja |
+| `links[].toPageId` | string/null |  | ja |
+| `links[].kind` | "navigation" \| "drillthrough" | ja | ja |
+| `links[].drillField` | string/null |  | ja |
+| `model` | object |  |  |
+| `model.source` | string/null |  |  |
+| `model.tables` | array |  |  |
+| `model.usedFields` | array |  |  |
+| `model.usedFields[].table` | string | ja |  |
+| `model.usedFields[].name` | string | ja |  |
+| `model.usedFields[].kind` | "column" \| "measure" |  |  |
+| `model.usedFields[].ref` | string | ja |  |
+| `model.usedFields[].isNew` | boolean |  |  |
+| `model.usedFields[].missing` | boolean |  |  |
+| `model.usedFields[].description` | string/null |  |  |
+| `model.usedFields[].formatString` | string/null |  |  |
+| `model.usedFields[].dataType` | string/null |  |  |
+| `model.usedFields[].alias` | string/null |  |  |
+| `model.usedFields[].renameInModel` | boolean |  |  |
+| `model.usedFields[].confirmed` | boolean |  |  |
+| `model.usedFields[].owner` | string/null |  |  |
+| `model.usedFields[].source` | string/null |  |  |
+| `model.usedFields[].target` | string/null |  |  |
+| `model.usedFields[].unit` | string/null |  |  |
+| `model.usedFields[].note` | string/null |  |  |
+| `model.usedFields[].expression` | string/null |  |  |
+| `model.usedFields[].formatExpression` | string/null |  |  |
+| `model.usedFields[].formatDynamic` | boolean |  |  |
+| `model.usedFields[].displayFolder` | string/null |  |  |
+| `model.usedFields[].formatDescription` | string/null |  |  |
+| `model.usedFields[].formatSample` | string/null |  |  |
+| `model.usedFields[].formatWish` | enum (12 Werte) |  |  |
+| `model.usedFields[].formatWishString` | string/null |  |  |
+| `model.usedFields[].daxComment` | string/null |  |  |
+| `model.usedFields[].default` | string/null |  |  |
+| `model.usedFields[].type` | enum (8 Werte) |  |  |
+| `fields` | array |  | ja |
+| `fields[].table` | string | ja | ja |
+| `fields[].name` | string | ja | ja |
+| `fields[].kind` | "column" \| "measure" |  | ja |
+| `fields[].ref` | string | ja | ja |
+| `fields[].isNew` | boolean |  | ja |
+| `fields[].missing` | boolean |  | ja |
+| `fields[].description` | string/null |  | ja |
+| `fields[].formatString` | string/null |  | ja |
+| `fields[].dataType` | string/null |  | ja |
+| `fields[].alias` | string/null |  | ja |
+| `fields[].renameInModel` | boolean |  | ja |
+| `fields[].confirmed` | boolean |  |  |
+| `fields[].owner` | string/null |  |  |
+| `fields[].source` | string/null |  |  |
+| `fields[].target` | string/null |  |  |
+| `fields[].unit` | string/null |  | ja |
+| `fields[].note` | string/null |  |  |
+| `fields[].expression` | string/null |  | ja |
+| `fields[].formatExpression` | string/null |  | ja |
+| `fields[].formatDynamic` | boolean |  | ja |
+| `fields[].displayFolder` | string/null |  | ja |
+| `fields[].formatDescription` | string/null |  | ja |
+| `fields[].formatSample` | string/null |  | ja |
+| `fields[].formatWish` | enum (12 Werte) |  | ja |
+| `fields[].formatWishString` | string/null |  | ja |
+| `fields[].daxComment` | string/null |  |  |
+| `fields[].default` | string/null |  | ja |
+| `fields[].type` | enum (8 Werte) |  | ja |
+| `newFields` | array |  | ja |
+| `newFields[].table` | string | ja | ja |
+| `newFields[].name` | string | ja | ja |
+| `newFields[].kind` | "column" \| "measure" |  | ja |
+| `newFields[].ref` | string | ja | ja |
+| `newFields[].description` | string/null |  | ja |
+| `newFields[].unit` | string/null |  | ja |
+| `newFields[].target` | string/null |  |  |
+| `newFields[].owner` | string/null |  |  |
+| `newFields[].source` | string/null |  |  |
+| `newFields[].openQuestion` | string/null |  |  |
+| `newFields[].used` | boolean |  | ja |
+| `newFields[].newTable` | boolean |  | ja |
+| `issues` | array |  |  |
+| `issues[].level` | "error" \| "warn" \| "info" | ja |  |
+| `issues[].code` | string | ja |  |
+| `issues[].text` | string | ja |  |
+| `issues[].page` | string/null |  |  |
+| `issues[].visual` | string/null |  |  |
+| `warnings` | array |  |  |

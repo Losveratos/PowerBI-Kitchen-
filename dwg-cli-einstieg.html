@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen · Daten-WG</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html">
+<link rel="alternate" hreflang="x-default" href="https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html">
+<link rel="alternate" type="text/markdown" title="Markdown" href="md/dwg-cli-einstieg.md">
+<meta name="description" content="Der schnelle Einstieg in dwg cli für Controlling und Fachbereich: warum Bericht und App heute doppelt gebaut werden, wie aus einer Skizze ein Power-BI-Bericht und eine Fabric App mit denselben Kennzahlen entstehen, und wie man es ausprobiert.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen">
+<meta property="og:description" content="Einmal skizzieren, Bericht und App bekommen: dwg cli baut aus einer Beschreibung der Seiten einen Power-BI-Bericht und eine Fabric App mit denselben Kennzahlen.">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html">
+<meta property="og:image" content="https://datenwgknowledgekitchen.com/assets/start/shots/talk-dwg-cli.webp">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<style>
+/* dwg-cli-Seite (Aufbau wie fabscan.html): Kitchen-Design hell, dunkel per prefers-color-scheme. Werkzeugseite, daher nur Geist und JetBrains Mono. */
+:root {
+  --bg: #FAFAF7; --surface: #FFFFFF; --soft: #F1F0EA; --line: #E4E2DA; --line-strong: #B5B2A6;
+  --ink: #0F1E2E; --ink-2: #364353; --muted: #5C6675;
+  --accent: #C25A2D; --accent-ink: #A94C25; --own-tint: rgba(194,90,45,.08); --flow: #1F5FBF;
+  --ok: #2E7D5B; --warn: #A87700; --bad: #B8392F; --grey: #7C828B;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0d0d; --surface: #161616; --soft: #1e1e1c; --line: rgba(255,255,255,.13); --line-strong: rgba(255,255,255,.3);
+    --ink: #ffffff; --ink-2: #c9c7bd; --muted: #9b998f;
+    --accent: #E08A52; --accent-ink: #EFA374; --own-tint: rgba(224,138,82,.12); --flow: #6FA8EE;
+    --ok: #74C29B; --warn: #E3B341; --bad: #EE7B70; --grey: #9EA3AA;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink-2); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+main {
+  max-width: 1240px; margin: 0 auto;
+  padding-block: 72px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 56px;
+}
+section, figure { scroll-margin-top: 24px; }
+.eyebrow-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lang-switch { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .16em; color: var(--muted); text-decoration: none; border: 1px solid var(--line); padding: 5px 12px; }
+.lang-switch:hover { color: var(--flow); border-color: var(--flow); }
+.intro { display: grid; gap: 16px; max-width: 78ch; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-ink); }
+h1 { font-size: clamp(34px, 5.6vw, 62px); line-height: 1.04; margin: 0; font-weight: 700; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+h1 small { display: block; font-size: .42em; font-weight: 500; letter-spacing: -.005em; color: var(--ink-2); margin-top: 10px; }
+h2 { font-size: clamp(22px, 2.6vw, 28px); margin: 0; font-weight: 700; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+h3 { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+p { margin: 0; }
+.lead { font-size: clamp(16px, 2vw, 19px); color: var(--ink-2); }
+code { font-family: var(--mono); font-size: .86em; color: var(--ink); background: var(--soft); padding: 1px 5px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--soft); border: 1px solid var(--line); padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: 1em; overflow-wrap: normal; }
+pre .c { color: var(--muted); }
+a { color: var(--flow); text-underline-offset: 3px; }
+a:focus-visible, .diagram:focus-visible, .btn:focus-visible { outline: 2px solid var(--flow); outline-offset: 3px; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+.btn:hover { border-color: var(--flow); color: var(--flow); }
+.btn.primary { background: #BD572B; border-color: #BD572B; color: #fff; }
+.btn.primary:hover { background: #A94C25; border-color: #A94C25; color: #fff; }
+.btn small { font-family: var(--mono); font-size: 11px; font-weight: 500; opacity: .85; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.facts span::before { content: "· "; color: var(--accent); }
+.facts span:first-child::before { content: ""; }
+
+/* Schaubild */
+figure { margin: 0; display: grid; gap: 14px; }
+.diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); padding: 18px 12px; }
+.diagram svg { display: block; width: 100%; min-width: 980px; height: auto; color: var(--muted); }
+figcaption { color: var(--muted); font-size: 14.5px; max-width: 86ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--muted); font-family: var(--mono); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 16px; height: 12px; border: 1.5px solid; display: inline-block; }
+.sw.own { background: var(--own-tint); border-color: var(--accent); }
+.sw.ext { background: var(--surface); border-color: var(--muted); }
+.sw.fb { width: 22px; height: 0; border: 0; border-top: 2px dashed var(--accent); }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); } .dot.grey { background: var(--grey); }
+
+svg .n-own { fill: var(--own-tint); stroke: var(--accent); stroke-width: 1.4; }
+svg .n-hub { fill: var(--own-tint); stroke: var(--accent); stroke-width: 2.4; }
+svg .n-ext { fill: var(--surface); stroke: var(--muted); stroke-width: 1.1; }
+svg .t-name { fill: var(--ink); font: 600 14px var(--sans); }
+svg .t-theme { fill: var(--ink); font: 600 13px var(--sans); }
+svg .t-big { fill: var(--accent-ink); font: 700 21px var(--sans); }
+svg .t-sub { fill: var(--ink-2); font: 400 12px var(--sans); }
+svg .t-cmd { fill: var(--ink); font: 400 11.5px var(--mono); }
+svg .t-rule { fill: var(--accent-ink); font: 600 11.5px var(--mono); }
+svg .t-sec { fill: var(--muted); font: 500 10.5px var(--mono); letter-spacing: .12em; }
+svg .t-phase { fill: var(--flow); font: 500 11px var(--mono); letter-spacing: .1em; }
+svg .lbl { fill: var(--muted); font: 400 11px var(--mono); }
+svg .lbl-acc { fill: var(--accent-ink); font: 500 11.5px var(--mono); }
+svg .edge { fill: none; stroke: currentColor; stroke-width: 1.4; }
+svg .edge-fb { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 6 5; }
+svg .sep { stroke: var(--line); stroke-width: 1; }
+svg .mk { fill: currentColor; }
+svg .mk-acc { fill: var(--accent); }
+svg .ring { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+svg .d-ok { fill: var(--ok); } svg .d-warn { fill: var(--warn); } svg .d-bad { fill: var(--bad); } svg .d-grey { fill: var(--grey); }
+svg a { cursor: pointer; }
+svg a:hover rect, svg a:focus-visible rect { stroke: var(--flow); stroke-width: 2.2; }
+svg a:hover .t-name, svg a:focus-visible .t-name { text-decoration: underline; text-decoration-color: var(--flow); }
+svg a:focus { outline: none; }
+
+/* Abschnitte */
+.sec { display: grid; gap: 18px; }
+.sec-head { display: grid; gap: 6px; max-width: 80ch; }
+.sec-head .num { font-family: var(--mono); color: var(--flow); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.sec-head p { color: var(--ink-2); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.tile { border-top: 2px solid var(--accent); padding-top: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.tile p { font-size: 15px; }
+.card { background: var(--surface); border: 1px solid var(--line); padding: 18px 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.own { border-left: 3px solid var(--accent); }
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.chip { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; padding: 2px 8px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.card.own .chip { color: var(--accent-ink); border-color: var(--accent); background: var(--own-tint); }
+.card ul, .card ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+.card p { font-size: 15px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--soft); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+td code { white-space: nowrap; }
+.themes { display: grid; gap: 10px; }
+.theme { display: grid; grid-template-columns: 170px 1fr; gap: 6px 18px; background: var(--surface); border: 1px solid var(--line); padding: 14px 18px; }
+.theme b { color: var(--ink); font-weight: 600; }
+.theme em { font-style: normal; color: var(--ink); }
+.states { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; }
+.states span { display: inline-flex; align-items: center; gap: 8px; }
+.not { display: grid; gap: 12px; counter-reset: n; }
+.not li { list-style: none; display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+.not li::before { counter-increment: n; content: counter(n); font-family: var(--mono); color: var(--accent-ink); border: 1px solid var(--accent); width: 28px; height: 28px; display: grid; place-items: center; font-size: 13px; }
+.not { padding: 0; margin: 0; }
+.quote { border-left: 3px solid var(--flow); padding: 6px 0 6px 16px; color: var(--ink); font-size: 16.5px; max-width: 80ch; }
+.dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.dl .card { gap: 14px; }
+.meta { font-size: 14px; color: var(--muted); }
+.card pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.soon { border: 1.5px dashed var(--line-strong); background: transparent; }
+.soon .chip { color: var(--accent-ink); border-color: var(--accent); }
+.note { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 560px) {
+  .theme { grid-template-columns: 1fr; }
+  td:first-child { white-space: normal; }
+}
+.steps { display: grid; gap: 16px; }
+.steps li > div { display: grid; gap: 10px; min-width: 0; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.links ul { list-style: none; padding: 0; }
+
+/* Kurzvorstellung: Gegenüberstellung, Bilder */
+.vs2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+.vs2 .card ul { list-style: none; padding: 0; gap: 10px; font-size: 16px; }
+.vs2 .card li { padding-left: 26px; position: relative; }
+.vs2 .card li::before { content: ""; position: absolute; left: 0; top: .72em; width: 14px; height: 2px; background: var(--muted); }
+.vs2 .card.own li::before { width: 9px; height: 9px; top: .5em; left: 2px; background: var(--accent); }
+.shot { background: var(--surface); border: 1px solid var(--line); padding: 12px 14px 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.shot p { font-size: 14px; color: var(--muted); }
+.shot p b { color: var(--ink); }
+.shot img { display: block; width: 100%; height: auto; background: #fff; }
+.how { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.how .steps3 { display: grid; gap: 12px; }
+.pair { display: grid; grid-template-columns: minmax(0, 788fr) minmax(0, 1015fr); gap: 16px; align-items: start; }
+.step-n { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+.dl .card pre { white-space: pre; overflow-wrap: normal; font-size: 12px; }
+@media (max-width: 480px) { .dl .card pre { padding: 12px 10px; font-size: clamp(8.5px, calc((100vw - 100px) / 25.4), 12px); } }
+@media (max-width: 860px) { .how, .pair { grid-template-columns: 1fr; } }
+</style>
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#article","headline":"dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen","url":"https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html","name":"dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Der schnelle Einstieg in dwg cli für Controlling und Fachbereich: warum Bericht und App heute doppelt gebaut werden, wie aus einer Skizze ein Power-BI-Bericht und eine Fabric App mit denselben Kennzahlen entstehen, und wie man es ausprobiert.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/talk-dwg-cli.webp","mainEntityOfPage":"https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="mini"></script>
+<main>
+  <header class="intro">
+    <div class="eyebrow-row"><div class="eyebrow">Kurzvorstellung · dwg cli · Stand 09.12.2026</div><a class="lang-switch" href="dwg-cli-einstieg_en.html" hreflang="en" lang="en">EN</a></div>
+    <h1>Einmal skizzieren. Bericht und App bekommen.<small>dwg cli für Controlling und Fachbereich</small></h1>
+    <p class="lead">dwg cli baut aus einer Beschreibung deiner Seiten einen Power-BI-Bericht und eine Fabric App: mit denselben Kennzahlen, demselben Layout und denselben Visuals. Skizziert wird im Browser, gemeinsam mit Claude. Geprüft wird, bevor gebaut wird.</p>
+    <div class="cta">
+      <a class="btn primary" href="#wie">So geht es</a>
+      <a class="btn" href="talks/dwg-cli/?lang=de">Als Folien ansehen</a>
+      <a class="btn" href="dwg-cli.html">Zur Werkzeugseite</a>
+    </div>
+    <div class="facts"><span>Power-BI-Bericht und Fabric App</span><span>Kennzahlen aus dem Semantikmodell</span><span>47 Vorlagen</span><span>Open Source, MIT-Lizenz</span></div>
+  </header>
+
+  <section class="sec" id="warum" aria-labelledby="warum-h">
+    <div class="sec-head"><span class="num">Ausgangslage</span><h2 id="warum-h">Heute entsteht jede Seite zweimal</h2>
+      <p>Wer einen Bericht und eine App anbietet, baut dieselbe Seite im Bericht und noch einmal in der App. Fabric Apps haben keine Berichtsoberfläche, ohne Werkzeug ist dort jede Seite Handarbeit in React.</p></div>
+    <div class="vs2">
+      <article class="card soon">
+        <div class="card-top"><h3>Ohne dwg</h3><span class="chip">heute</span></div>
+        <ul>
+          <li>Die Seite im Bericht bauen, dann in der App nachbauen</li>
+          <li>Kennzahlen und Layout laufen mit der Zeit auseinander</li>
+          <li>Abstimmung über Screenshots und Mails</li>
+          <li>Jede Änderung kostet doppelt</li>
+        </ul>
+      </article>
+      <article class="card own">
+        <div class="card-top"><h3>Mit dwg</h3><span class="chip">eine Beschreibung</span></div>
+        <ul>
+          <li>Eine Beschreibung der Seite, zwei Ergebnisse</li>
+          <li>Alle Zahlen kommen aus den Measures des Semantikmodells</li>
+          <li>Abstimmung an der Skizze, bevor gebaut wird</li>
+          <li>Einmal ändern, Bericht und App ziehen nach</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="wie" aria-labelledby="wie-h">
+    <div class="sec-head"><span class="num">So geht es</span><h2 id="wie-h">Drei Schritte von der Idee zur fertigen Seite</h2>
+      <p>Die Skizze ist kein eigener Datenbestand. Sie ist dieselbe Beschreibung, nur mit Oberfläche.</p></div>
+    <div class="how">
+      <div class="shot"><p><b>MockupKitchen</b> · Skizze im Browser, Oberfläche hier englisch, Demodaten</p><img src="talks/dwg-cli/assets/mk-sketch-en.webp" width="1582" height="960" loading="lazy" alt="MockupKitchen: Skizze einer Berichtsseite mit zwei Kacheln"></div>
+      <div class="steps3">
+        <article class="card"><span class="step-n">01 · Skizzieren</span><h3>Im Browser, zusammen mit Claude</h3><p>Du schiebst Kacheln und wählst Vorlagen, Claude ändert mit. Die Felder kommen aus deinem Datenmodell.</p></article>
+        <article class="card"><span class="step-n">02 · Prüfen</span><h3>Vor dem Bau, nicht danach</h3><p>dwg prüft Aufbau und Felder gegen das Semantikmodell. Was nicht passt, steht in Klartext da.</p></article>
+        <article class="card own"><span class="step-n">03 · Bauen</span><h3>Bericht und App aus derselben Datei</h3><p>Ein Befehl schreibt die Seiten in das Power-BI-Projekt, ein zweiter in die Fabric App.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ergebnis" aria-labelledby="ergebnis-h">
+    <div class="sec-head"><span class="num">Ergebnis</span><h2 id="ergebnis-h">Gleiche Zahlen, gleiches Bild</h2>
+      <p>Dieselbe GuV mit Abweichungen, einmal in der Fabric App und einmal in Power BI. Beide Seiten stammen aus derselben Beschreibung.</p></div>
+    <div class="pair">
+      <div class="shot"><p><b>Fabric App</b> · GuV mit Abweichungen, Demodaten</p><img src="talks/dwg-cli/assets/app-t04b-crop.webp" width="788" height="500" loading="lazy" alt="GuV mit Abweichungen in der Fabric App"></div>
+      <div class="shot"><p><b>Power BI</b> · dieselbe Seite als Bericht</p><img src="talks/dwg-cli/assets/pbi-t04b-crop.webp" width="1015" height="488" loading="lazy" alt="Dieselbe GuV als Power-BI-Bericht"></div>
+    </div>
+    <div class="grid">
+      <div class="tile"><h3>Visuals</h3><p>ChartKitchen und P&amp;L Statement. In der App läuft derselbe Code wie in Power BI.</p></div>
+      <div class="tile"><h3>Kennzahlen</h3><p>Sie kommen aus dem Semantikmodell. Die App rechnet nicht selbst.</p></div>
+      <div class="tile"><h3>Vorlagen</h3><p>47 Seiten als Startpunkt, von Zeitreihe bis GuV und Cashflow.</p></div>
+      <div class="tile"><h3>Notation</h3><p>Ist, Vorjahr, Plan und Abweichung einheitlich, von IBCS inspiriert.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="loslegen" aria-labelledby="loslegen-h">
+    <div class="sec-head"><span class="num">Loslegen</span><h2 id="loslegen-h">Einmal beschreiben. Zweimal liefern.</h2>
+      <p>Drei Wege, je nachdem, wie tief du einsteigen willst.</p></div>
+    <div class="dl">
+      <article class="card">
+        <div class="card-top"><h3>Ansehen</h3><span class="chip">Werkzeugseite</span></div>
+        <p>Schaubild, Ausgaben nach der Installation und der erste Einsatz in vier Schritten.</p><p><a href="dwg-cli.html">Zur Werkzeugseite dwg cli</a></p>
+      </article>
+      <article class="card own">
+        <div class="card-top"><h3>Ausprobieren</h3><span class="chip">zwei Zeilen</span></div>
+        <p>In einer Sitzung von Claude Code, ein Klon ist nicht nötig:</p>
+<pre><code>/plugin marketplace add Losveratos/dwg-cli
+/plugin install dwg@dwg-cli</code></pre>
+      </article>
+      <article class="card">
+        <div class="card-top"><h3>Einordnen</h3><span class="chip">Kette</span></div>
+        <p>Wie Skizze, Prüfung, Bau und Governance zusammenspielen.</p><p><a href="fabric-app-werkzeugkette.html">Zur Fabric-App-Werkzeugkette</a></p>
+      </article>
+    </div>
+    <p class="meta">Diese Seite gibt es auch als <a href="talks/dwg-cli/?lang=de">fünf Folien zum Durchblättern</a>.</p>
+  </section>
+
+  <p class="note">dwg cli ist ein Werkzeug der Daten-WG unter MIT-Lizenz, Version 0.1.1, frühe Vorschau, und kein Produkt von Microsoft oder Anthropic. Die Visuals sind von IBCS inspiriert, nicht zertifiziert. Microsoft Fabric und Power BI sind Marken von Microsoft, Claude ist eine Marke von Anthropic, IBCS® ist eine Marke der IBCS Association. Fabric Apps sind in Preview.</p>
+</main>
+</body>
+</html>

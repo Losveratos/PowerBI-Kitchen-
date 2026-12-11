@@ -6,7 +6,7 @@
 > Power-BI-Custom-Visuals **ChartKitchen byDatenWG** (`ibcsInspiredChartDeck/`),
 > **P&L Statement byDatenWG** (`pnlByDatenWG/`) und **dataKitchenGantt**
 > (`dataKitchenGantt/`). Überblick und aktueller Stand: `README.md` und
-> `STATUS.md`; Visual-Arbeit beginnt beim `AGENT-GUIDE.md` im jeweiligen
+> `STATUS.md`, offene Punkte priorisiert in `BACKLOG.md`; Visual-Arbeit beginnt beim `AGENT-GUIDE.md` im jeweiligen
 > Visual-Ordner (Release-Konvention, Property-Referenz, bekannte Fallen).
 > Der Rest dieser Datei ist der ursprüngliche Auftrag für den
 > YouTube-Channel-Guide — er gilt weiter für `daten_wg_learn_buckets.html`

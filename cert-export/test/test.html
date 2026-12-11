@@ -13964,5 +13964,86 @@ setTimeout(() => {
 }
 // ---- CK161-B1-END
 </script>
+<script>
+// ---- CKUX-E · UX-Review 12/2026 Auftrag E: genaue Zahl im Tooltip (CK-1) und Leerzustand ohne Zeilen (CK-2)
+{
+  const q = (id, sel) => [...document.querySelectorAll(`#${id} ${sel}`)];
+  const tipRun = (id, fmt) => {
+    let tip = null;
+    runCap(id, dataView(["Jan", "Feb", "Mär"], [col("actual", [820000, 771000, 1400000], fmt), col("previousYear", [760000, 800000, 1300000], fmt)]),
+      700, 320, { hostPatch: h => { h.tooltipService = { show: o => { tip = o; }, move() {}, hide() {} }; } });
+    const grp = cat => q(id, "g.icd-cat").find(g => (g.getAttribute("aria-label") || "").startsWith(cat + ","));
+    const hover = cat => {
+      tip = null; const g = grp(cat);
+      if (g) { g.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })); }
+      const it = tip ? tip.dataItems : [];
+      return { ac: (it.find(d => d.displayName === "Actual (AC)") || {}).value || "", d: (it.find(d => d.displayName === "ΔPY") || {}).value || "",
+        aria: g ? g.getAttribute("aria-label") : "" };
+    };
+    return { jan: hover("Jan"), feb: hover("Feb"), texts: q(id, "svg text").map(t => t.textContent) };
+  };
+  // CK-1: measure format "#,0 €": the labels keep the display unit, tooltip and aria-label do not
+  addStage("c1368", "UX-E · Tooltip und aria-label im Format der Measure: 820.000 € und 771.000 € (Beschriftung bleibt 0,8M, Achse bis 1,4M)", 700, 320);
+  const a = tipRun("c1368", "#,0 €");
+  check(a.jan.ac === "820.000 €" && a.feb.ac === "771.000 €" && a.jan.d === "+60.000 €" && a.feb.d === "−29.000 €",
+    `c1368: Tooltip Jan ${a.jan.ac} (${a.jan.d}) · Feb ${a.feb.ac} (${a.feb.d})`);
+  check(/820\.000 €/.test(a.jan.aria) && /771\.000 €/.test(a.feb.aria) && /ΔPY \+60\.000 €/.test(a.jan.aria),
+    `c1368: aria-label ${a.jan.aria} · ${a.feb.aria}`);
+  check(!a.texts.some(t => /820\.000|771\.000/.test(t)), `c1368: Beschriftung im Diagramm unverändert gerundet (${a.texts.filter(t => /0,8/.test(t)).join(" | ")})`);
+  // CK-1 without a format string: thousands separators, no unit
+  addStage("c1369", "UX-E · Tooltip ohne Formatstring: 820.000 und 771.000", 700, 320);
+  const b = tipRun("c1369", undefined);
+  check(b.jan.ac === "820.000" && b.feb.ac === "771.000" && /820\.000/.test(b.jan.aria) && /771\.000/.test(b.feb.aria),
+    `c1369: Tooltip ${b.jan.ac} · ${b.feb.ac} · aria ${b.jan.aria} · ${b.feb.aria}`);
+
+  // CK-2: category and two measures bound, the selection returns no rows
+  const noRowsDv = (objects) => dataView([], [col("actual", []), col("previousYear", [])], objects);
+  const noRows = id => q(id, '[data-icd="no-rows"]')[0];
+  const landing = id => document.getElementById(id).querySelectorAll('[data-icd="reader-card"], [data-icd^="hub-"], [data-icd="hub"], [role="button"]').length;
+  addStage("c1370", "UX-E · Lesemodus, Rollen gebunden, null Zeilen: „Keine Daten für die aktuelle Auswahl“", 700, 300);
+  runCap("c1370", noRowsDv(), 700, 300, { viewMode: 0 });
+  check(!!noRows("c1370") && noRows("c1370").textContent === "No data for the current selection" && landing("c1370") === 0
+    && q("c1370", "svg rect").length === 0, `c1370: ${noRows("c1370") ? noRows("c1370").textContent : "kein Leerzustand"} · Landing-Elemente ${landing("c1370")}`);
+  addStage("c1371", "UX-E · Bearbeitungsmodus, Rollen gebunden, null Zeilen: derselbe Satz, kein Hub", 700, 300);
+  runCap("c1371", noRowsDv(), 700, 300, { viewMode: 1 });
+  check(!!noRows("c1371") && noRows("c1371").textContent === "No data for the current selection" && landing("c1371") === 0
+    && q("c1371", "svg rect").length === 0, `c1371: ${noRows("c1371") ? noRows("c1371").textContent : "kein Leerzustand"} · Landing-Elemente ${landing("c1371")}`);
+  // Power BI lists the bound fields in metadata.columns even when categorical brings nothing
+  addStage("c1372", "UX-E · gebunden nur laut metadata.columns, keine Wertspalten: Leerzustand", 700, 200);
+  runCap("c1372", { metadata: { columns: [{ displayName: "Umsatz", roles: { actual: true }, isMeasure: true }], objects: {} },
+    categorical: { categories: [], values: [] } }, 700, 200, { viewMode: 0 });
+  check(!!noRows("c1372") && landing("c1372") === 0, "c1372: Leerzustand aus metadata.columns");
+  // no roles bound: the landing stays as it was (reader card / start hub)
+  addStage("c1373", "UX-E · ohne gebundene Rollen, Lesemodus: weiter die Leser-Karte", 700, 300);
+  runCap("c1373", { metadata: { columns: [], objects: {} }, categorical: { categories: [], values: [] } }, 700, 300, { viewMode: 0 });
+  addStage("c1374", "UX-E · ohne gebundene Rollen, Bearbeitungsmodus: weiter der Start-Hub", 700, 300);
+  runCap("c1374", { metadata: { columns: [], objects: {} }, categorical: { categories: [], values: [] } }, 700, 300, { viewMode: 1 });
+  check(!noRows("c1373") && !!q("c1373", '[data-icd="reader-card"]')[0] && !noRows("c1374") && q("c1374", '[data-icd^="hub-"]').length > 0,
+    `c1373/c1374: Leser-Karte ${q("c1373", '[data-icd="reader-card"]').length}, Hub-Elemente ${q("c1374", '[data-icd^="hub-"]').length}`);
+  // only a category bound (no value measure): the hint of the landing stays
+  addStage("c1375", "UX-E · nur Kategorie gebunden, null Zeilen: kein Leerzustand für Leser", 700, 300);
+  runCap("c1375", { metadata: { columns: [{ displayName: "Monat", roles: { category: true } }], objects: {} },
+    categorical: { categories: [{ source: { displayName: "Monat", roles: { category: true } }, values: [] }], values: [] } }, 700, 300, { viewMode: 0 });
+  check(!noRows("c1375") && !!q("c1375", '[data-icd="reader-card"]')[0], "c1375: ohne Wert-Measure bleibt die Leser-Karte");
+  // emptyState.title / body keep the lead, in both modes, without previews
+  addStage("c1376", "UX-E · Rollen gebunden, null Zeilen, eigener Leer-Text (Bearbeitung): Autor-Text gewinnt", 700, 300);
+  runCap("c1376", noRowsDv({ emptyState: { title: "Kein Umsatz", body: "Bitte Filter prüfen." } }), 700, 300, { viewMode: 1 });
+  addStage("c1377", "UX-E · Rollen gebunden, null Zeilen, eigener Leer-Text (Lesen)", 700, 300);
+  runCap("c1377", noRowsDv({ emptyState: { body: "Bitte Filter prüfen." } }), 700, 300, { viewMode: 0 });
+  const cc = q("c1376", '[data-icd="reader-card"]')[0], cr = q("c1377", '[data-icd="reader-card"]')[0];
+  check(!noRows("c1376") && !!cc && /Kein Umsatz/.test(cc.textContent) && /Bitte Filter prüfen/.test(cc.textContent)
+    && cc.querySelectorAll(":scope > rect").length === 1 && q("c1376", '[data-icd^="hub-"]').length === 0
+    && !noRows("c1377") && !!cr && /Bitte Filter prüfen/.test(cr.textContent) && cr.querySelectorAll(":scope > rect").length === 1,
+    "c1376/c1377: eigener Leer-Text gewinnt, keine Vorschauen, kein Hub");
+  // the state follows the data: rows back → chart, rows gone → state again
+  addStage("c1378", "UX-E · Daten kommen zurück und gehen wieder: Diagramm, dann Leerzustand", 700, 300);
+  const r = runCap("c1378", noRowsDv(), 700, 300, { viewMode: 1 });
+  r.upd(dataView(["Jan", "Feb"], [col("actual", [5, 6]), col("previousYear", [4, 7])]));
+  const drawn = !noRows("c1378") && q("c1378", "g.icd-cat").length > 0;
+  r.upd(noRowsDv());
+  check(drawn && !!noRows("c1378") && q("c1378", "g.icd-cat").length === 0, "c1378: Diagramm mit Zeilen, Leerzustand ohne");
+}
+// ---- CKUX-E-END
+</script>
 </body>
 </html>

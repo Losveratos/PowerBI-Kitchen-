@@ -2,13 +2,13 @@
 
 > Markdown-Fassung von [fabscan.html](../fabscan.html) · https://datenwgknowledgekitchen.com/fabscan.html · generiert mit scripts/build_md.py — bei Abweichungen gilt die HTML-Fassung.
 
-Werkzeug · Version 0.7.0 · Stand 01.12.2026
+Werkzeug · Version 0.8.1 · Stand 01.12.2026
 
-Rechnet die Fabric App mit den Kennzahlen des Semantikmodells oder mit eigener Logik? Sieht jeder nur, was er sehen darf? Kommt alles aus dem Modell? fabscan liest App-Code, Modelle und die tatsächlich ausgeführten Abfragen und schreibt das Ergebnis als Bericht in Klartext: Ampel je Thema, Maßnahmen mit Verantwortlichen, Trend seit dem letzten Lauf.
+Rechnet die Fabric App mit den Kennzahlen des Semantikmodells oder mit eigener Logik? Sieht jeder nur, was er sehen darf? Kommt alles aus dem Modell, und woher kommt das Modell? fabscan liest App-Code, Modelle und die tatsächlich ausgeführten Abfragen und schreibt das Ergebnis als Bericht in Klartext: Ampel je Thema, Maßnahmen mit Verantwortlichen, Trend seit dem letzten Lauf.
 
 nur lesend · Python ab 3.10, keine Abhängigkeiten · auch ohne Admin-Rechte · CLI, Claude-Skill, Fabric-Notebook · MIT-Lizenz
 
-**Schaubild: So arbeitet fabscan.** Vier Eingänge: das App-Repo mit Code, Abfragen, rayfin.yml und dem Modell als TMDL; Workspaces und Modelle über die Fabric-API; die ausgeführten DAX-Abfragen aus dem Workspace Monitoring; das Fabric-Notebook, das denselben Ablauf im Tenant ausführt. fabscan prüft nur lesend mit fünf Regelgruppen: rechnet die App selbst, ist der Datenweg vollständig, Identität, Zeilensicherheit und fremde Server, veränderte Filter oder Measures, nachgerechnete Werte. Dabei zählen Ausnahmen mit Begründung, fabscan.json je App, der Vorlauf für den Trend und Pseudonyme für Personen. Heraus kommen ein Bericht mit Ampel je Thema, im Tenant-Modus mit Abdeckung vorab (Eine Zahl, Zeilensicherheit, Datenweg, Abfluss, Zuordnung; Zustände geprüft, prüfen, kritisch, nicht prüfbar), eine Maßnahmenliste mit Trend und Daten als JSON, CSV und Delta-Tabelle. Danach handeln Entscheider, Governance-Team und App-Team; das App-Team behebt und prüft erneut. Gestrichelt und als kommt mit 0.8 gekennzeichnet: die Herkunft der App-Modelle aus Dataflows, Shortcuts und Lakehouse, als zweite Frage im Thema Datenweg.
+**Schaubild: So arbeitet fabscan.** Vier Eingänge: das App-Repo mit Code, Abfragen, rayfin.yml und dem Modell als TMDL; Workspaces und Modelle über die Fabric-API; die ausgeführten DAX-Abfragen aus dem Workspace Monitoring; das Fabric-Notebook, das denselben Ablauf im Tenant ausführt. fabscan prüft nur lesend mit fünf Regelgruppen: rechnet die App selbst, ist der Datenweg vollständig, Identität, Zeilensicherheit und fremde Server, veränderte Filter oder Measures, nachgerechnete Werte. Dabei zählen Ausnahmen mit Begründung, fabscan.json je App, der Vorlauf für den Trend und Pseudonyme für Personen. Heraus kommen ein Bericht mit Ampel je Thema, im Tenant-Modus mit Abdeckung vorab (Eine Zahl, Zeilensicherheit, Datenweg, Abfluss, Zuordnung; Zustände geprüft, prüfen, kritisch, nicht prüfbar), eine Maßnahmenliste mit Trend und Daten als JSON, CSV und Delta-Tabelle. Danach handeln Entscheider, Governance-Team und App-Team; das App-Team behebt und prüft erneut. Dazu seit 0.8 die Herkunft der App-Modelle über Lakehouse, Dataflows und Shortcuts bis zur Quelle, als zweite Frage im Thema Datenweg, mit den Regeln LIN-SRC.
 
 *fabscan nimmt, was es bekommt: ein App-Repo mit dem Modell als TMDL, den Workspace über die Fabric-API oder beides zusammen mit den Abfragen aus dem Workspace Monitoring. Code und Wirklichkeit laufen durch dasselbe Regelwerk. Der Bericht beantwortet fünf Fragen je App oder Client, statt eine Gesamtnote zu vergeben, und sagt im Tenant-Modus vorab, was der Lauf gesehen hat und was nicht. Ein Kasten führt zur passenden Stelle in der Doku.*
 
@@ -110,10 +110,12 @@ Liest Modelle über die Fabric-API und die ausgeführten Abfragen aus dem Worksp
 | `fabscan --kein-vorlauf` | ohne Trend und ohne `verlauf.json` |
 | `fabscan --klarnamen` | Nutzerkennungen im Klartext statt als Pseudonym |
 | `fabscan --ausnahmen DATEI` | begründete Ausnahmen (Standard: `fabscan-ausnahmen.json` im Repo bzw. aktuellen Ordner) |
+| `fabscan --herkunft` | Herkunft hinter dem Lakehouse nachladen: Dataflows und Shortcuts, nur lesend, Anmeldung wie bei `fetch` |
 | `fabscan --config DATEI` | `fabscan.json` (Standard im geprüften Ordner, zusätzlich je App im App-Ordner) |
 | `fabscan fetch -w WORKSPACE` | Workspace direkt prüfen, ohne `-w` alle aktiven |
 | `fabscan fetch --ohne-admin` | gleich im Workspace-Modus, nur eigene Workspaces |
 | `fabscan fetch --monitoring URI=DATENBANK` | Monitoring-Datenbank von Hand angeben statt sie suchen zu lassen |
+| `fabscan fetch --herkunft-offline` | Herkunft nur aus den Modellen, ohne Dataflows und Shortcuts nachzuladen |
 | `fabscan fetch --include-reports` | auch Abfragen aus Power-BI-Berichten prüfen (Standard: ausgenommen) |
 | `fabscan --scan-result scan.json --query-log logs.csv` | mit exportierten Dateien, ganz ohne Verbindung |
 | `fabscan notebook` | Fabric-Notebook für den Tenant-Scan schreiben |
@@ -125,8 +127,8 @@ fabscan liest nur. Anmeldung per `az login` oder Service Principal (`AZURE_TENAN
 
 | Modus | Voraussetzung | Was fabscan sieht |
 | --- | --- | --- |
-| Repo | Lesezugriff auf das App-Repo, Python ab 3.10. Keine Verbindung zu Fabric. | App-Code, Abfragen, `rayfin.yml` und die Modelle als TMDL im Repo oder über `--models` und `fabscan.json`. |
-| Ohne Admin | Mitglied im Workspace. Für `getDefinition` mindestens die Rolle Mitwirkender. Mit nur Leserecht braucht es das Build-Recht, dann liest fabscan Tabellen, Spalten und Measures über `INFO.VIEW`. Für die Abfragen Workspace Monitoring und Lesezugriff auf dessen KQL-Datenbank, ohne Monitoring gibt es nur die Modell-Übersicht. | Nur die eigenen Workspaces, keine Tenant-Einstellungen nötig. Mit Leserecht fehlen DAX-Ausdrücke und Rollen: Zeilensicherheit zeigt „?“. Der Bericht trägt den Hinweis „Teilscan“. |
+| Repo | Lesezugriff auf das App-Repo, Python ab 3.10. Keine Verbindung zu Fabric, außer mit `--herkunft` (Anmeldung wie bei `fetch`). | App-Code, Abfragen, `rayfin.yml` und die Modelle als TMDL im Repo oder über `--models` und `fabscan.json`. |
+| Ohne Admin | Mitglied im Workspace. Für `getDefinition` mindestens die Rolle Mitwirkender. Mit nur Leserecht braucht es das Build-Recht, dann liest fabscan Tabellen, Spalten und Measures über `INFO.VIEW`. Für die Abfragen Workspace Monitoring und Lesezugriff auf dessen KQL-Datenbank, ohne Monitoring gibt es nur die Modell-Übersicht. | Nur die eigenen Workspaces, keine Tenant-Einstellungen nötig. Mit Leserecht fehlen DAX-Ausdrücke und Rollen: Zeilensicherheit zeigt „?“. Der Bericht trägt den Hinweis „Teilscan“. Workspaces ohne Zugriff im Herkunftsweg erscheinen als „ohne Zugriff“. |
 | Mit Admin | Fabric-Administrator oder ein für Admin-APIs freigegebener Service Principal. Tenant-Einstellungen *Enhance admin APIs responses with detailed metadata* und *… with DAX and mashup expressions*. Workspace Monitoring in jedem Workspace mit Modellen, am besten an ein zentrales Eventhouse. | Alle aktiven Workspaces, Modelle mit Measures und Rollen über die Scanner-API, Abfragen aus dem Monitoring, Abdeckung über den Tenant. |
 
 > Fabric-Admin gibt keinen Datenzugriff. Für die Abfrage-Logs braucht das prüfende Konto mindestens die Rolle Mitwirkender im zentralen Monitoring-Workspace, sonst bleiben die Datenbanken unlesbar. Eine unlesbare Datenbank bricht den Lauf nicht ab, sie steht in der Abdeckung.
@@ -145,7 +147,7 @@ Je App oder Client bekommt jedes Thema einen von vier Zuständen. Ein gefundener
 
 **Datenweg**
 
-*Kommt alles aus dem Modell?* Kritisch, wenn Felder oder Tabellen fehlen oder die App mit eigener Identität am Modell vorbei liest.
+*Kommt alles aus dem Modell, und woher kommt das Modell?* Kritisch, wenn Felder oder Tabellen fehlen, die App mit eigener Identität am Modell vorbei liest oder das Modell aus einem persönlichen OneDrive liest. Grau, wenn die Herkunft nicht erkennbar ist.
 
 **Abfluss**
 
@@ -164,7 +166,7 @@ Jede Regel hat eine ID. Die vollständige Liste mit Stufen steht im [README](htt
 | Gruppe | Frage | Beispiele |
 | --- | --- | --- |
 | CALC · Berechnung | Rechnet die App selbst, statt Measures abzufragen? | Rohzeilen statt Measures, eigene Kennzahlen per `DEFINE`, Rechnen im TypeScript |
-| LIN · Datenweg | Ist der Weg App, Abfrage, Modell vollständig? | Feld oder Tabelle fehlt im Modell, Modell nicht im Repo, Lakehouse am Modell vorbei |
+| LIN · Datenweg | Ist der Weg App, Abfrage, Modell, Quelle vollständig? | Feld oder Tabelle fehlt im Modell, Modell nicht im Repo, Lakehouse am Modell vorbei, Modell liest aus persönlichem OneDrive oder lokalen Dateien (siehe [Herkunft](#herkunft)) |
 | SEC · Sicherheit | Wer greift zu, und wohin gehen Daten? | App-Identität statt Nutzer, anonyme Datenrolle, Geheimnisse, ausgeblendete Felder, fremde Server und Schriften, Browser-Speicher |
 | QRY · Abfrage verändert | Werden Filter oder Measures verändert? | Measure überschrieben, `ALL` und `REMOVEFILTERS`, feste Filterwerte, Textersetzung |
 | DEV · Abweichung | Weicht die App vom Modell ab? | Runden oder Bereinigen in der Abfrage, Modell-Kennzahl im Code nachgerechnet |
@@ -174,7 +176,8 @@ Feste Filter, die die App den Nutzern sichtbar anzeigt, meldet man in `fabscan.j
 ```json
 {
   "models": ["../../Finanzmodell.SemanticModel"],
-  "visibleFilters": [{"column": "'Kalender'[Jahr]", "values": [2026]}]
+  "visibleFilters": [{"column": "'Kalender'[Jahr]", "values": [2026]}],
+  "severity": {"LIN-SRC-PERSONAL": "warn"}
 }
 ```
 
@@ -187,15 +190,46 @@ Geprüfte und gewollte Befunde kommen mit Begründung in `fabscan-ausnahmen.json
 ]}
 ```
 
+## Woher kommen die Zahlen des Modells?
+
+Das Thema Datenweg fragt zweimal: kommt alles aus dem Modell, und woher kommt das Modell. fabscan liest dafür die Partitionen und Expressions des Modells (TMDL im Repo, getDefinition im Workspace-Modus, M-Ausdrücke der Scanner-API) und verfolgt jede Modelltabelle zurück. Geprüft werden nur Modelle, die eine App bindet oder ein Client abfragt.
+
+```
+App → Konnektor → Semantikmodell → Modelltabelle → Lakehouse- oder Warehouse-Tabelle → Dataflow oder Shortcut → Quelle
+```
+
+### Aus dem Modell allein
+
+Ohne weiteren Abruf reicht der Weg bis zur Lakehouse-Tabelle (Direct Lake) oder bis zur Quelle, die das Modell selbst nennt (Import). Der Repo-Lauf macht dafür keinen einzigen API-Aufruf.
+
+### Dahinter nachladen
+
+Wer die Lakehouse-Tabelle füllt: Dataflows Gen2 und Gen1 sowie Shortcuts, bis Tiefe 4 und nur entlang gefundener Wege. Bei `fetch` von selbst (aus mit `--herkunft-offline`), im Repo mit `--herkunft`, im Notebook mit `HERKUNFT_ONLINE`. Nur GET und getDefinition.
+
+### Im Bericht
+
+Je App eine Spaltenansicht Quelle, Dataflow, Lakehouse, Modelltabelle, App, dazu die Wege als Tabelle. Pfade mit Nutzernamen und OneDrive-Adressen erscheinen als Pseudonym, M-Code nie.
+
+| Regel | Vorgabe | Auslöser |
+| --- | --- | --- |
+| `LIN-SRC-PERSONAL` | ✗ kritisch | Quelle im persönlichen OneDrive: die Zahlen einer geteilten App hängen am Konto einer Person |
+| `LIN-SRC-LOCAL` | ⚠ prüfen | lokale Dateien oder Laufwerkspfade: Gateway und Rechner im Datenweg |
+| `LIN-SRC-EMBEDDED` | ⚠ prüfen | Daten im Modell selbst, etwa über „Daten eingeben“ |
+| `LIN-SRC-UNKNOWN` | ℹ Hinweis | Konnektor nicht erkannt, Quelle nicht lesbar oder Workspace ohne Zugriff; grau, wenn keine Tabelle eine Herkunft hat |
+| `LIN-SRC-GEN1` | ℹ Hinweis | Dataflow Gen1 im Datenweg, Hinweis für eine spätere Umstellung |
+| `LIN-SRC-EXTERNAL` | ℹ Hinweis | Datenbank, Web, OData oder ADX außerhalb von Fabric (Eventhouse, OneLake und SQL-Endpunkte in Fabric zählen nicht) |
+
+Kein Befund gibt es für Tabellen, die im Modell entstehen, etwa Kalender, berechnete oder leere Tabellen. Die Befunde hängen am Modell, nicht am Tabellennamen, und die Maßnahmenliste bündelt sie je Modell für die Modell-Verantwortlichen. Die Schwere jeder Regel lässt sich in `fabscan.json` unter `severity` ändern (`fail`, `warn`, `info`, `off`); der Bericht nennt jede Abweichung im Kopf.
+
 ## Ein Ordner je Lauf
 
 Immer in denselben Ordner schreiben, dann vergleicht fabscan von selbst mit dem Vorlauf.
 
 | Datei | Für wen und wofür |
 | --- | --- |
-| `bericht.html` | Menschen. Oben Abdeckung (im Tenant-Modus), Trend, Ampel je Thema und die drei wichtigsten Maßnahmen, darunter Gesamtbild, Maßnahmenliste, Verlauf und je App die Fundstellen. Eine Datei ohne externe Ressourcen. |
+| `bericht.html` | Menschen. Oben Abdeckung (im Tenant-Modus), Trend, Ampel je Thema und die drei wichtigsten Maßnahmen, darunter Gesamtbild, Maßnahmenliste, Verlauf und je App die Fundstellen und die Herkunft als Spaltenansicht. Eine Datei ohne externe Ressourcen. |
 | `zusammenfassung.md` | Chat, Pull Request, Ticket |
-| `befunde.json`, `befunde.csv` | Weiterverarbeitung in Power BI oder einer Fabric App. Eine Zeile je Befund mit stabiler `finding_id`, Status offen, akzeptiert oder abgelaufen, erstem Auftreten und Thema (Datenvertrag Version 3) |
+| `befunde.json`, `befunde.csv` | Weiterverarbeitung in Power BI oder einer Fabric App. Eine Zeile je Befund mit stabiler `finding_id`, Status offen, akzeptiert oder abgelaufen, erstem Auftreten und Thema (Datenvertrag Version 4, dazu in `befunde.json` der Block `herkunft`) |
 | `verlauf.json` | Die letzten 52 Läufe: je Thema rote, gelbe und graue Apps, dazu Abdeckung |
 | `fabscan_findings` | Delta-Tabelle aus dem Notebook mit denselben Spalten, für einen Bericht über alle Läufe |
 
@@ -209,7 +243,7 @@ Bündelt kritische und zu prüfende Befunde je Regel über alle Apps zu einer Ze
 
 ### Pseudonyme
 
-Wo Nutzerkennungen erscheinen, dann als „Kennung-“ mit acht Zeichen, gleich über Läufe. Heute nennen Befunde nur technische Identitäten, die lesbar bleiben. Klartext nur mit `--klarnamen`.
+Wo Nutzerkennungen erscheinen, dann als „Kennung-“ mit acht Zeichen, gleich über Läufe. Ebenso Pfade mit Nutzernamen und OneDrive-Adressen in der Herkunft. Technische Identitäten bleiben lesbar. Klartext nur mit `--klarnamen`.
 
 ## Was fabscan nicht tut
 
@@ -230,6 +264,8 @@ fabscan prüft Governance in kooperativen Umgebungen. Drei Dinge lässt es mit A
 - Welche Anwendung hinter einem Log-Eintrag steckt, hängt davon ab, was der Client meldet.
 - Excel und andere MDX-Clients werden gezählt, aber nicht geprüft.
 - Fabric Apps sind in Preview, Regeln dazu altern schnell. Der Leser-Weg nutzt `INFO.VIEW` über `executeQueries` entgegen dem Wortlaut der REST-Referenz und kann sich ändern.
+- Was Lakehouses über Notebooks, Pipelines oder Uploads befüllt, wertet fabscan nicht aus. Der Bericht sagt dann „Herkunft geprüft bis Lakehouse“.
+- Den Workspace eines Fabric-SQL-Endpunkts leitet fabscan aus dem Hostnamen ab. Das ist nicht dokumentiert und wird gegen die eigene Tenant-ID geprüft.
 
 ### Abdeckung im Bericht
 
@@ -241,11 +277,11 @@ fabscan prüft Governance in kooperativen Umgebungen. Drei Dinge lässt es mit A
 
 ## Was kommt
 
-### 0.8 · Herkunft der App-Modelle
+### 0.9 · Herkunft im ganzen Tenant
 
-in Arbeit
+geplant
 
-Das Thema Datenweg bekommt eine zweite Frage: nicht nur „kommt alles aus dem Modell“, sondern auch „woher kommt das Modell“. fabscan verfolgt die Partitionen der App-Modelle über Lakehouse, Dataflows und Shortcuts bis zur Quelle. Lokale Dateien, persönliche Ablagen oder im Modell eingebettete Daten werden so sichtbar. Noch nicht veröffentlicht, die Downloads auf dieser Seite sind 0.7.0.
+fabscan soll die Herkunftstabellen lesen, die ein Lineage-Notebook im Tenant schreibt, statt den Tenant selbst abzuholen. Ein Tenant-Inventar wird fabscan damit nicht: Es bleibt bei den Modellen, die Apps und Clients tatsächlich nutzen.
 
 ### Danach, mit echten Logs
 
@@ -255,13 +291,13 @@ Roadmap
 - Abfragen um Nutzer, Identität, Status und Ergebniszeilen erweitern
 - Wirksamkeit der Zeilensicherheit für beobachtete Modelle: wer mit Schreibrecht wird nicht gefiltert
 
-## Version 0.7.0 holen
+## Version 0.8.1 holen
 
-Beide Dateien enthalten fabscan 0.7.0 vom 25.11.2026. Keine Telemetrie, nichts wird nachgeladen. Netzzugriffe gibt es nur im Tenant-Modus, lesend auf die Fabric-APIs des eigenen Tenants.
+Beide Dateien enthalten fabscan 0.8.1 vom 01.12.2026. Keine Telemetrie, nichts wird nachgeladen. Netzzugriffe gibt es nur im Tenant-Modus und mit `--herkunft`, lesend auf die Fabric-APIs des eigenen Tenants.
 
 ### Skill für Claude
 
-0.7.0 · ZIP · 98 KB
+0.8.1 · ZIP · 125 KB
 
 1. In claude.ai *Einstellungen → Skills* öffnen, Code-Ausführung einschalten.
 2. `fabscan-skill.zip` hochladen.
@@ -269,19 +305,19 @@ Beide Dateien enthalten fabscan 0.7.0 vom 25.11.2026. Keine Telemetrie, nichts w
 
 Für Claude Code: Ordner `fabscan/` aus dem ZIP nach `.claude/skills/` kopieren.
 
-[fabscan-skill.zip 98 KB](../downloads/fabscan-skill.zip)
+[fabscan-skill.zip 125 KB](../downloads/fabscan-skill.zip)
 
 ### Notebook für den Tenant
 
-0.7.0 · ipynb · 134 KB
+0.8.1 · ipynb · 170 KB
 
 1. In einen Fabric-Workspace importieren und ein Lakehouse als Standard anhängen.
-2. Parameter ausfüllen: `WORKSPACES` (leer heißt alle), `DAYS`, bei Bedarf `MONITORING` und `AUSNAHMEN`.
+2. Parameter ausfüllen: `WORKSPACES` (leer heißt alle), `DAYS`, bei Bedarf `MONITORING`, `AUSNAHMEN` und `SEVERITY`. `HERKUNFT_ONLINE` lädt Dataflows und Shortcuts nach (Standard an).
 3. *Alle ausführen*. Bericht und Rohdaten landen unter `Files/fabscan`, die Befunde in der Tabelle `fabscan_findings`.
 
 Mit Admin-Rechten über den ganzen Tenant, ohne Admin-Rechte über die eigenen Workspaces. Lässt sich wöchentlich planen.
 
-[fabscan_tenant.ipynb 134 KB](../downloads/fabscan_tenant.ipynb)
+[fabscan_tenant.ipynb 170 KB](../downloads/fabscan_tenant.ipynb)
 
 ### Kommandozeile
 
@@ -292,7 +328,7 @@ pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory
 fabscan --version
 ```
 
-Keine weiteren Abhängigkeiten. Im Repo dazu ein Beispiel für GitHub Actions und 128 Tests.
+Keine weiteren Abhängigkeiten. Im Repo dazu ein Beispiel für GitHub Actions und 154 Tests.
 
 [fabric-app-scanner auf GitHub](https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/fabric-app-scanner)
 

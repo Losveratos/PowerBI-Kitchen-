@@ -65,6 +65,15 @@ def cmd_scan(argv) -> int:
     if root and not os.path.isdir(root):
         print(f"Kein Ordner: {root}", file=sys.stderr)
         return 2
+    # Ausdrücklich angegebene Pfade müssen existieren (seit dem UX-Review 12/2026; vorher lief der Scan still ohne sie)
+    if a.config and not os.path.isfile(a.config):
+        print(f"Konfiguration nicht gefunden: {a.config}", file=sys.stderr)
+        return 2
+    extra_models = [m if os.path.isabs(m) else os.path.join(root or ".", m) for m in a.models]
+    missing = [m for m, p in zip(a.models, extra_models) if not os.path.exists(p)]
+    if missing:
+        print(f"--models nicht gefunden: {', '.join(missing)}", file=sys.stderr)
+        return 2
     cfg_path = a.config or (os.path.join(root, config.FILE_NAME) if root else "")
     try:
         cfg = config.load(cfg_path, root or ".") if cfg_path and os.path.exists(cfg_path) else config.Config()
@@ -73,8 +82,8 @@ def cmd_scan(argv) -> int:
         return 2
 
     models = tmdl.find_models(root) if root else []
-    for extra in a.models:
-        models += tmdl.find_models(extra if os.path.isabs(extra) else os.path.join(root or ".", extra))
+    for extra in extra_models:
+        models += tmdl.find_models(extra)
     for extra in cfg.models:
         models += tmdl.find_models(extra)
     models = _unique_models(models)
@@ -151,6 +160,7 @@ def cmd_scan(argv) -> int:
               f"Daten:            {paths['json']} · {paths['csv']}")
     else:
         print(paths["html"])
+    _report_ausnahmen(extra["ausnahmen"])
     return _fail_code(apps, a.fail_on)
 
 
@@ -240,6 +250,13 @@ def _apply_ausnahmen(apps, path: str, *folders: str) -> dict:
     return info
 
 
+def _report_ausnahmen(info: dict) -> None:
+    """Nach dem Lauf: abgelaufene und wirkungslose Ausnahmen als eine Zeile auf stderr (auch mit -q)."""
+    line = ausnahmen.summary_line(info)
+    if line:
+        print(line, file=sys.stderr)
+
+
 def _fail_code(apps, fail_on: str) -> int:
     if fail_on == "never":
         return 0
@@ -277,6 +294,9 @@ def cmd_fetch(argv, fetcher=None) -> int:
                     help="Admin-API überspringen: nur Workspaces mit eigenem Zugriff, Modelle per getDefinition. "
                          "Ohne den Schalter wechselt fetch bei 401/403 der Admin-API von selbst in diesen Modus.")
     a = ap.parse_args(argv)
+    if a.config and not os.path.isfile(a.config):
+        print(f"Konfiguration nicht gefunden: {a.config}", file=sys.stderr)
+        return 2
     cfg_path = a.config or (config.FILE_NAME if os.path.exists(config.FILE_NAME) else "")
     try:
         cfg = config.load(cfg_path, os.path.dirname(os.path.abspath(cfg_path))) if cfg_path else config.Config()
@@ -347,6 +367,7 @@ def cmd_fetch(argv, fetcher=None) -> int:
     print(f"\nBericht:          {paths['html']}\nZusammenfassung:  {paths['md']}\n"
           f"Daten:            {paths['json']} · {paths['csv']}\nRohdaten:         {raw}\n"
           f"Angemeldet über:  {f.auth.method or '–'}")
+    _report_ausnahmen(extra["ausnahmen"])
     return _fail_code(log_apps, a.fail_on)
 
 

@@ -44,7 +44,8 @@
   function T(de, en) { return EN ? en : de; }
   var PAIRS = ['chartkitchen-doku', 'chartkitchen-schnellstart', 'fabric-apps-controlling-post', 'finance-reporting-budapest-post',
     'ki-entwicklung-zehn-tage', 'morally_aligned_ai', 'pnl-beta-post', 'pnl-doku', 'pnl-schnellstart', 'prototyping-pnl-treiberbaum',
-    'sankey-wasserfall-post', 'visuals-sicherheit', 'fabscan', 'whitepaper-ki-entwicklung-roi', 'index'];
+    'sankey-wasserfall-post', 'visuals-sicherheit', 'fabscan', 'whitepaper-ki-entwicklung-roi', 'index',
+    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg', 'fabric-app-werkzeugkette'];
   var base = rel.replace(/_en\.html$/, '').replace(/\.html$/, '');
   var hasPair = PAIRS.indexOf(base) !== -1;
   var HOME = EN ? 'index_en.html' : 'index.html';
@@ -56,20 +57,23 @@
     ['Dein erstes Dashboard', 'powerbi_praxis_pfad.html', 'Praxis-Pfad, in gut zwei Stunden'],
     ['Power BI von A bis Z', 'power_bi_einsteiger_guide_v4.html', 'Einsteiger-Guide End-to-End'],
     ['Microsoft Fabric End-to-End', 'fabric_einsteiger_guide_v1.html', 'Einsteiger-Guide'],
+    ['KitchenCoach', 'kitchencoach.html', 'KI-Coach · Power BI mit deinen eigenen Daten'],
     ['IBCS-Trainer', 'ibcs-trainer.html', 'Quiz und „Finde den Verstoß“'],
     ['Fabric Alchemie', 'fabric-alchemie-post.html', 'Lernspiel nach Little-Alchemy-Prinzip'],
     ['Daten-Imperium', 'daten-imperium.html', 'Retro-Lernspiel mit DAX, Fabric & Co.']
   ];
   var WERKZEUGE = [
-    ['Skizzieren & bauen', [
+    ['Fabric Apps & Berichte bauen', [
+      ['→ Werkzeugkette (Überblick)', 'fabric-app-werkzeugkette.html'],
       ['MockupKitchen', 'mockup-kitchen.html'],
-      ['Chart-Builder', 'business-chart-builder.html'],
+      ['dwg cli', 'dwg-cli.html'],
       ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'],
       ['P&L-Visual', 'pnl-schnellstart.html'],
-      ['P&L-Treiberbaum', 'pnl-treiberbaum-demo.html'],
       ['fabscan', 'fabscan.html']
     ]],
-    ['Entscheiden & lernen', [
+    ['Weitere Werkzeuge', [
+      ['Chart-Builder', 'business-chart-builder.html'],
+      ['P&L-Treiberbaum', 'pnl-treiberbaum-demo.html'],
       ['Visual-Standards-Rechner', 'visual-standards-rechner.html'],
       ['IBCS-Trainer', 'ibcs-trainer.html']
     ]],
@@ -83,7 +87,7 @@
   var FOOTER = [
     ['Folgen', [['Alle Folgen', 'folgen.html#folgen'], ['Start hier', 'folgen.html#start'], ['Suche', 'folgen.html#suche'], ['Library', 'wissensgraph/']]],
     ['Lernen', LERNEN.map(function (l) { return [l[0], l[1]]; })],
-    ['Werkzeuge', [['MockupKitchen', 'mockup-kitchen.html'], ['Chart-Builder', 'business-chart-builder.html'], ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'], ['P&L-Visual', 'pnl-schnellstart.html'], ['Visual-Standards-Rechner', 'visual-standards-rechner.html'], ['Alle Werkzeuge', 'beitraege.html#werkzeuge']]],
+    ['Werkzeuge', [['Fabric-App-Werkzeugkette', 'fabric-app-werkzeugkette.html'], ['MockupKitchen', 'mockup-kitchen.html'], ['dwg cli', 'dwg-cli.html'], ['fabscan', 'fabscan.html'], ['Chart-Builder', 'business-chart-builder.html'], ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'], ['P&L-Visual', 'pnl-schnellstart.html'], ['Visual-Standards-Rechner', 'visual-standards-rechner.html'], ['Alle Werkzeuge', 'beitraege.html#werkzeuge']]],
     ['Beiträge', [['Alle Beiträge', 'beitraege.html'], ['Posts', 'beitraege.html#posts'], ['Visual Stories', 'beitraege.html#stories'], ['Whitepaper', 'beitraege.html#whitepaper'], ['Talks', 'beitraege.html#talks'], ['Doku', 'beitraege.html#doku'], ['Blog', 'blog/']]],
     ['Event-Rückblick', [['Agenda 2026', 'daten-wg-agenda.html'], ['Sponsoren', 'daten-wg-sponsoren.html'], ['Spiel', 'daten-wg-game.html']]],
     ['Abonnieren', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['daten-wg.com', 'https://daten-wg.com']]],
@@ -98,10 +102,12 @@
     ['Security & deployment', 'visuals-sicherheit_en.html', 'For Power BI admins and IT security']
   ];
   var TOOLS_EN = [
+    ['Fabric App toolchain', 'fabric-app-werkzeugkette_en.html', 'Start here: every tool from sketch to app at a glance'],
     ['MockupKitchen', 'mockup-kitchen.html', 'Sketch Power BI pages · EN switch top right'],
     ['Business Chart Builder', 'business-chart-builder.html', 'Business charts with Deneb export'],
     ['Visual Standards Calculator', 'visual-standards-rechner.html?lang=en', 'What do IBCS standards cost?'],
     ['fabscan', 'fabscan_en.html', 'Governance checks for Fabric Apps'],
+    ['dwg cli', 'dwg-cli_en.html', 'One app spec for a Fabric App and a Power BI report'],
     ['Fermi Paradox', 'fermi_paradox_en.html', 'Interactive simulation']
   ];
   var FOOTER_EN = [

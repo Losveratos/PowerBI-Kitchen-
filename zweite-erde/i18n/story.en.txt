@@ -1,0 +1,2920 @@
+# Englische Texte der Story (Vorlage zweite-erde/story_template.html → zweite-erde-story_en.html, gebaut von build_story.py).
+# Je Eintrag: Kennung, deutscher Text (genau wie in der Quelle), englischer Text. Gesucht wird nach dem deutschen Text.
+# Ablauf bei Textänderungen: zweite-erde/README.md, Abschnitt „Englische Fassung“. Format: zweite-erde/scripts/i18n.py.
+
+=== story.text.1
+--- de
+Zweite Erde gesucht · {{n_gesamt}} Planeten im Test
+--- en
+Searching for a Second Earth · {{n_gesamt}} planets put to the test
+
+=== story.text.2
+--- de
+{{n_gesamt}} bestätigte Exoplaneten aus dem NASA Exoplanet Archive, geprüft an sechs Ausschlusskriterien: eine Scrollytelling-Datenstory darüber, wo Menschen sicher nicht leben können, welche {{n_kandidat}} Planeten übrig bleiben und wie sicher das Urteil ist.
+--- en
+{{n_gesamt}} confirmed exoplanets from the NASA Exoplanet Archive, checked against six exclusion criteria: a scrollytelling data story about where humans certainly cannot live, which {{n_kandidat}} planets remain and how certain the verdict is.
+
+=== story.hero-canvas.1
+--- de
+<a class="home-pill" href="index.html" rel="noopener">← Daten-WG Knowledge Kitchen</a>
+  <a class="home-pill lang-switch" href="zweite-erde-story_en.html" hreflang="en" lang="en">EN</a>
+--- en
+<a class="home-pill" href="index_en.html" rel="noopener">← Daten-WG Knowledge Kitchen</a>
+  <a class="home-pill lang-switch" href="zweite-erde-story.html" hreflang="de" lang="de">DE</a>
+
+=== story.hero-canvas.2
+--- de
+Zweite Erde gesucht · NASA Exoplanet Archive
+--- en
+Searching for a Second Earth · NASA Exoplanet Archive
+
+=== story.hero-canvas.3
+--- de
+{{n_gesamt}} Welten.<br><em>{{n_kandidat}}</em> Kandidaten.
+--- en
+{{n_gesamt}} worlds.<br><em>{{n_kandidat}}</em> candidates.
+
+=== story.hero-canvas.4
+--- de
+Wir kennen tausende Planeten bei fremden Sternen. Auf fast allen können Menschen nach heutigem
+    Wissen nicht leben. Die Daten zeigen, woran es scheitert, was übrig bleibt und wie sicher das Urteil ist. Ein
+    naheliegender Verdacht bestätigt sich dabei nicht: Zu hohe Schwerkraft ist
+    <b style="color:var(--ink)">fast nie der Grund</b>.
+--- en
+We know of thousands of planets around other stars. As far as we know today, humans cannot live on
+    almost any of them. The data show what rules them out, what remains and how certain the verdict is. One
+    obvious suspicion does not hold up: too much gravity is
+    <b style="color:var(--ink)">almost never the reason</b>.
+
+=== story.hero-canvas.5
+--- de
+<span><b>{{n_sicher}}</b> sicher ausgeschlossen</span>
+      <span><b>{{n_eher_nicht}}</b> eher nicht</span>
+      <span><b>{{n_kandidat}}</b> Kandidaten</span>
+      <span>der nächste <b>{{naechster_lj}} Lichtjahre</b> entfernt</span>
+--- en
+<span><b>{{n_sicher}}</b> certainly excluded</span>
+      <span><b>{{n_eher_nicht}}</b> unlikely</span>
+      <span><b>{{n_kandidat}}</b> candidates</span>
+      <span>the nearest <b>{{naechster_lj}} light-years</b> away</span>
+
+=== story.hero-clock.1
+--- de
+scrollen ↓
+--- en
+scroll ↓
+
+=== story.prolog.1
+--- de
+Prolog
+--- en
+Prologue
+
+=== story.prolog.2
+--- de
+Ein einziges Beispiel
+--- en
+A single example
+
+=== story.prolog.3
+--- de
+Wir kennen genau einen Planeten, auf dem Menschen leben können. Alles, was wir über eine zweite Erde
+  sagen, ist ein Vergleich mit der ersten.
+--- en
+We know exactly one planet on which humans can live. Everything we say about a second Earth
+  is a comparison with the first.
+
+=== story.prolog.4
+--- de
+Das NASA Exoplanet Archive führt <b>{{n_gesamt}} bestätigte Planeten</b> außerhalb des Sonnensystems
+  (Stichtag 15. November 2026, abgerufen am {{stand_abruf}}). Zu jedem stehen dort ein paar Messwerte: wie groß er ist, wie schwer, wie viel Licht er
+  von seinem Stern bekommt. Mehr nicht. Kein Foto, keine Wetterkarte, keine Luftprobe.
+--- en
+The NASA Exoplanet Archive lists <b>{{n_gesamt}} confirmed planets</b> outside the Solar System
+  (cut-off 15 November 2026, retrieved {{stand_abruf}}). For each one it holds a few measured values: how large it is,
+  how heavy, how much light it gets from its star. Nothing more. No photo, no weather map, no air sample.
+
+=== story.prolog.5
+--- de
+Diese Seite stellt deshalb zuerst die bescheidenere Frage: <b>Wo können wir sicher nicht leben, und warum?</b>
+  Dafür gibt es veröffentlichte Grenzen. Erst danach bewerten wir, was übrig bleibt.
+--- en
+So this page first asks the more modest question: <b>Where can we certainly not live, and why?</b>
+  There are published limits for that. Only then do we assess what remains.
+
+=== story.prolog.6
+--- de
+Die wichtigste Regel für alles, was folgt: <b>Ein Messwert hat einen Fehlerbalken, und viele Werte im Katalog
+  sind gar keine Messung.</b> Wir sagen deshalb bei jedem Urteil dazu, wie sicher es ist.
+--- en
+The most important rule for everything that follows: <b>a measured value has an error bar, and many values in
+  the catalog are not measurements at all.</b> So with every verdict we say how certain it is.
+
+=== story.prolog.7
+--- de
+Zuerst der ganze Katalog in einem Bild: was er zeigt und was er nicht zeigen kann.
+--- en
+First the whole catalog in one picture: what it shows and what it cannot show.
+
+=== story.svg1.1
+--- de
+Punktwolke aller Exoplaneten nach Einstrahlung und Radius, mit den Planeten des Sonnensystems zum Vergleich
+--- en
+Scatter plot of all exoplanets by insolation and radius, with the planets of the Solar System for comparison
+
+=== story.svg1.2
+--- de
+Akt 1 · Der Katalog
+--- en
+Act 1 · The catalog
+
+=== story.svg1.3
+--- de
+Jeder Punkt ein Planet · nach rechts weniger Sternenlicht, nach oben größer
+--- en
+One dot per planet · less starlight to the right, larger towards the top
+
+=== story.svg1.4
+--- de
+<span class="n">Akt 1 / Schritt 1</span>
+--- en
+<span class="n">Act 1 / Step 1</span>
+
+=== story.svg1.5
+--- de
+Zwei Angaben genügen für ein erstes Bild
+--- en
+Two values are enough for a first picture
+
+=== story.svg1.6
+--- de
+Waagerecht: wie viel Licht der Planet von seinem Stern bekommt, im Vergleich zur Erde. Senkrecht: sein Radius
+      in Erdradien. <span class="big">{{n_im_bild}}</span> der {{n_gesamt}} Planeten lassen sich so einzeichnen.
+--- en
+Horizontal: how much light the planet gets from its star compared with Earth. Vertical: its radius
+      in Earth radii. <span class="big">{{n_im_bild}}</span> of the {{n_gesamt}} planets can be drawn this way.
+
+=== story.svg1.7
+--- de
+Der mittlere Planet im Katalog bekommt <span class="big rd">{{median_einstrahlung}}-mal</span> so viel Licht
+      wie die Erde und ist <span class="big">{{median_radius}}-mal</span> so groß.
+--- en
+The median planet in the catalog gets <span class="big rd">{{median_einstrahlung}} times</span> as much light
+      as Earth and is <span class="big">{{median_radius}} times</span> as large.
+
+=== story.svg1.8
+--- de
+<span class="n">Akt 1 / Schritt 2</span>
+--- en
+<span class="n">Act 1 / Step 2</span>
+
+=== story.svg1.9
+--- de
+Wir finden, was leicht zu finden ist
+--- en
+We find what is easy to find
+
+=== story.svg1.10
+--- de
+<span class="sw" style="background:var(--blue)"></span><span class="big">{{n_transit}}</span> Planeten
+      ({{anteil_transit}} %) verraten sich, weil sie vor ihrem Stern vorbeiziehen und ihn kurz abdunkeln. Das klappt am
+      besten bei großen Planeten auf engen Bahnen.
+--- en
+<span class="sw" style="background:var(--blue)"></span><span class="big">{{n_transit}}</span> planets
+      ({{anteil_transit}}%) give themselves away by passing in front of their star and briefly dimming it. This works
+      best for large planets on tight orbits.
+
+=== story.svg1.11
+--- de
+<span class="sw" style="background:var(--amber-soft)"></span><span class="big">{{n_rv}}</span> zerren messbar
+      an ihrem Stern. Das klappt am besten bei schweren Planeten.
+--- en
+<span class="sw" style="background:var(--amber-soft)"></span><span class="big">{{n_rv}}</span> tug measurably
+      on their star. This works best for heavy planets.
+
+=== story.svg1.12
+--- de
+Der Katalog ist also ein Abbild unserer Suche, nicht der Milchstraße. Kleine, kühle Planeten sind im
+      Katalog selten, weil sie schwer zu entdecken sind. Wie häufig sie wirklich sind, zeigt er nicht.
+--- en
+So the catalog is a picture of our search, not of the Milky Way. Small, cool planets are rare in the
+      catalog because they are hard to detect. How common they really are, it does not show.
+
+=== story.svg1.13
+--- de
+Bei <span class="big">{{n_radius_geschaetzt}}</span> Punkten ist der Radius nicht gemessen, sondern aus der
+      Masse geschätzt. Das waagerechte Band oben rechts ist deshalb zum großen Teil ein Abdruck dieser Schätzformel.
+--- en
+For <span class="big">{{n_radius_geschaetzt}}</span> dots the radius is not measured but estimated from the
+      mass. The horizontal band at the top right is therefore largely an imprint of this estimation formula.
+
+=== story.svg1.14
+--- de
+<span class="n">Akt 1 / Schritt 3</span>
+--- en
+<span class="n">Act 1 / Step 3</span>
+
+=== story.svg1.15
+--- de
+Die Erde steht am Rand
+--- en
+Earth sits at the edge
+
+=== story.svg1.16
+--- de
+Zum Vergleich die Planeten des Sonnensystems. Die Erde liegt dort, wo der Katalog dünn wird:
+      <span class="big">{{anteil_mehr_licht_als_erde}} %</span> der eingezeichneten Planeten bekommen mehr Licht als sie.
+--- en
+For comparison, the planets of the Solar System. Earth lies where the catalog gets thin:
+      <span class="big">{{anteil_mehr_licht_als_erde}}%</span> of the planets drawn get more light than it does.
+
+=== story.svg1.17
+--- de
+Venus und Mars liegen links und rechts gleich daneben. Die Unterschiede zwischen Hölle, Heimat und Eiswüste
+      sind in diesem Bild nur ein paar Millimeter.
+--- en
+Venus and Mars sit just to its left and right. In this picture, hell, home and icy desert are only a few
+      millimeters apart.
+
+=== story.svg1.18
+--- de
+Über dieses Bild legen wir jetzt die veröffentlichten Grenzen, eine nach der anderen.
+--- en
+Now we lay the published limits over this picture, one after the other.
+
+=== story.svg2.1
+--- de
+Dieselbe Punktwolke, schrittweise ausgesiebt nach zu heiß, kein fester Boden, zu kalt und ungeeignetem Stern
+--- en
+The same scatter plot, sieved step by step: too hot, no solid ground, too cold and unsuitable star
+
+=== story.svg2.2
+--- de
+Akt 2 · Das Sieb
+--- en
+Act 2 · The sieve
+
+=== story.sub2.1
+--- de
+Noch im Rennen: {{n_gesamt}}
+--- en
+Still in the race: {{n_gesamt}}
+
+=== story.sub2.2
+--- de
+<span class="n">Akt 2 / Schritt 1</span>
+--- en
+<span class="n">Act 2 / Step 1</span>
+
+=== story.sub2.3
+--- de
+Zu heiß: {{sieb_zu_heiss}} Planeten
+--- en
+Too hot: {{sieb_zu_heiss}} planets
+
+=== story.sub2.4
+--- de
+<span class="sw" style="background:var(--red)"></span>Bekommt ein Planet mehr Licht als die Venus vor rund
+      einer Milliarde Jahren, verdampft sein Wasser und das Treibhaus läuft davon. Bei einem Stern wie der Sonne liegt die
+      Grenze beim <span class="big">{{hz_innen}}-Fachen</span> der Einstrahlung auf der Erde.
+--- en
+<span class="sw" style="background:var(--red)"></span>If a planet gets more light than Venus did about
+      a billion years ago, its water evaporates and the greenhouse effect runs away. For a star like the Sun the limit
+      is <span class="big">{{hz_innen}} times</span> the insolation on Earth.
+
+=== story.sub2.5
+--- de
+Das trifft <span class="big rd">{{sieb_zu_heiss}}</span> Planeten. Für
+      <span class="big">{{allein_zu_heiss}}</span> davon ist es der einzige Grund, den wir als sicher einstufen.
+      {{allein_zu_heiss_fels}} von ihnen sind wahrscheinlich Gestein: die richtige Sorte Planet, aber zu nah am
+      Stern. Übrig: {{rest_nach_heiss}}.
+--- en
+This hits <span class="big rd">{{sieb_zu_heiss}}</span> planets. For
+      <span class="big">{{allein_zu_heiss}}</span> of them it is the only reason we rate as certain.
+      {{allein_zu_heiss_fels}} of these are probably rocky: the right kind of planet, but too close to its
+      star. Remaining: {{rest_nach_heiss}}.
+
+=== story.sub2.6
+--- de
+<span class="n">Akt 2 / Schritt 2</span>
+--- en
+<span class="n">Act 2 / Step 2</span>
+
+=== story.sub2.7
+--- de
+Kein fester Boden: weitere {{sieb_boden}}
+--- en
+No solid ground: another {{sieb_boden}}
+
+=== story.sub2.8
+--- de
+<span class="sw" style="background:var(--gas)"></span>Über 3 Erdradien oder 25 Erdmassen gibt es keinen
+      bekannten Gesteinsplaneten mehr. Was größer ist, trägt eine dicke Hülle aus Gas oder Eis, ohne Oberfläche, auf
+      der man stehen könnte.
+--- en
+<span class="sw" style="background:var(--gas)"></span>Above 3 Earth radii or 25 Earth masses no rocky
+      planet is known. Anything larger carries a thick envelope of gas or ice, with no surface you could
+      stand on.
+
+=== story.sub2.9
+--- de
+Insgesamt verletzen <span class="big">{{krit_boden}}</span> Planeten diese Grenze sicher. Die meisten sind
+      schon im ersten Schritt herausgefallen, <span class="big">{{sieb_boden}}</span> kommen neu dazu.
+      Übrig: {{rest_nach_boden}}.
+--- en
+In total <span class="big">{{krit_boden}}</span> planets certainly violate this limit. Most of them had
+      already dropped out in the first step; <span class="big">{{sieb_boden}}</span> are new.
+      Remaining: {{rest_nach_boden}}.
+
+=== story.sub2.10
+--- de
+<span class="n">Akt 2 / Schritt 3</span>
+--- en
+<span class="n">Act 2 / Step 3</span>
+
+=== story.sub2.11
+--- de
+Zu kalt oder am falschen Stern
+--- en
+Too cold or around the wrong star
+
+=== story.sub2.12
+--- de
+<span class="sw" style="background:var(--blue)"></span><span class="big bl">{{sieb_kalt}}</span> weitere
+      Planeten bekommen so wenig Licht, dass auch ein dichtes Treibhaus kein Wasser flüssig hält.
+--- en
+<span class="sw" style="background:var(--blue)"></span><span class="big bl">{{sieb_kalt}}</span> more
+      planets get so little light that even a dense greenhouse atmosphere cannot keep water liquid.
+
+=== story.sub2.13
+--- de
+<span class="sw" style="background:var(--rest)"></span><span class="big">{{krit_stern}}</span> Planeten kreisen um
+      einen Pulsar, einen Weißen Zwerg, einen Riesenstern oder einen sehr heißen Stern. Für sie gilt keine unserer
+      Formeln. Fast alle sind schon vorher herausgefallen, neu sind es <span class="big">{{sieb_stern}}</span>.
+      Das ist ein Ausschluss aus Vorsicht, kein Beweis.
+--- en
+<span class="sw" style="background:var(--rest)"></span><span class="big">{{krit_stern}}</span> planets orbit
+      a pulsar, a white dwarf, a giant star or a very hot star. None of our formulas apply to them. Almost all of them
+      had already dropped out; <span class="big">{{sieb_stern}}</span> are new.
+      This is an exclusion out of caution, not proof.
+
+=== story.sub2.14
+--- de
+Schwerkraft über 4 g und fehlende Atmosphäre sieben danach <span class="big">niemanden</span> mehr aus.
+      Wer daran scheitert, ist vorher schon an etwas anderem gescheitert. {{sieb_zusammen}} weitere Planeten scheitern
+      erst an mehreren Grenzen zusammen.
+--- en
+After that, gravity above 4 g and a missing atmosphere remove <span class="big">nobody</span> new.
+      Planets that fail on these had already failed on something else. {{sieb_zusammen}} more planets fail
+      only on several limits combined.
+
+=== story.sub2.15
+--- de
+<span class="n">Akt 2 / Schritt 4</span>
+--- en
+<span class="n">Act 2 / Step 4</span>
+
+=== story.sub2.16
+--- de
+Was übrig bleibt
+--- en
+What remains
+
+=== story.sub2.17
+--- de
+<span class="big">{{n_sicher}}</span> von {{n_gesamt}} Planeten sind sicher ausgeschlossen, das sind
+      {{anteil_sicher}} %. Bei <span class="big">{{n_nicht_bewertbar}}</span> fehlen Angaben für ein Urteil.
+--- en
+<span class="big">{{n_sicher}}</span> of {{n_gesamt}} planets are certainly excluded, that is
+      {{anteil_sicher}}%. For <span class="big">{{n_nicht_bewertbar}}</span> the values needed for a verdict are missing.
+
+=== story.sub2.18
+--- de
+<span class="sw" style="background:var(--amber)"></span><span class="big">{{n_eher_nicht}}</span> verletzen
+      keine Grenze sicher, haben aber weniger als 50 % Chance, meist weil sie wahrscheinlich kein Gestein sind.
+--- en
+<span class="sw" style="background:var(--amber)"></span><span class="big">{{n_eher_nicht}}</span> do not certainly
+      violate any limit, but have less than 50% chance, mostly because they are probably not rocky.
+
+=== story.sub2.19
+--- de
+<span class="sw" style="background:var(--amber-soft)"></span><span class="big am">{{n_kandidat}}</span>
+      bleiben als Kandidaten. Sie liegen in einem schmalen Streifen rund um die Erde. Kandidat heißt: nicht
+      ausgeschlossen. Es heißt nicht: bewohnbar.
+--- en
+<span class="sw" style="background:var(--amber-soft)"></span><span class="big am">{{n_kandidat}}</span>
+      remain as candidates. They lie in a narrow strip around Earth. Candidate means: not
+      excluded. It does not mean: habitable.
+
+=== story.sub2.20
+--- de
+Die Zahl hängt an einer Annahme: ab welcher Größe ein Planet kein Gestein mehr ist. Streng gerechnet sind es
+      <span class="big">{{n_kand_streng}}</span>, großzügig <span class="big">{{n_kand_grosszuegig}}</span>.
+      {{n_kand_alle_drei}} sind in jeder der drei Rechnungen dabei.
+--- en
+The count depends on an assumption: at what size a planet stops being rocky. With the strict assumption there
+      are <span class="big">{{n_kand_streng}}</span>, with the generous one <span class="big">{{n_kand_grosszuegig}}</span>.
+      {{n_kand_alle_drei}} are included in all three calculations.
+
+=== story.sub2.21
+--- de
+Was „sicher“ hier heißt
+--- en
+What “certainly” means here
+
+=== story.sub2.22
+--- de
+Jede Angabe im Katalog hat einen Fehlerbalken. Wir ziehen deshalb für jeden Planeten
+  <b>{{ziehungen}} mögliche Fassungen</b> aus seinen Messwerten und prüfen jede einzeln; für die {{n_fein}} Planeten,
+  die danach noch im Rennen sind, {{ziehungen_fein}}. <b>Sicher ausgeschlossen</b>
+  ist ein Planet, wenn er in mindestens 95 % dieser Fassungen eine der Grenzen verletzt.
+--- en
+Every value in the catalog has an error bar. So for each planet we draw
+  <b>{{ziehungen}} possible versions</b> from its measured values and check each one; for the {{n_fein}} planets
+  still in the race after that, {{ziehungen_fein}}. A planet is <b>certainly excluded</b>
+  if it violates one of the limits in at least 95% of these versions.
+
+=== story.sub2.23
+--- de
+Hart ist dabei nur, was eine veröffentlichte Arbeit als Grenze trägt. Die Grauzone zwischen 1,6 und 3 Erdradien,
+  in der ein Planet Gestein sein kann oder nicht, senkt nur seine Chance.
+--- en
+Only what a published study supports as a limit counts as hard. The gray zone between 1.6 and 3 Earth radii,
+  where a planet may or may not be rocky, only lowers its chance.
+
+=== story.sub2.24
+--- de
+Eine Grenze hat im Sieb niemanden zuerst aussortiert, obwohl viele genau sie erwarten: die Schwerkraft.
+--- en
+In the sieve, one limit was never the first to remove a planet, although many people expect exactly this one: gravity.
+
+=== story.svg3.1
+--- de
+Masse und Radius der Planeten mit gemessener Masse und gemessenem Radius, mit Linien gleicher Schwerkraft
+--- en
+Mass and radius of the planets with measured mass and measured radius, with lines of equal gravity
+
+=== story.svg3.2
+--- de
+Akt 3 · Die Schwerkraft
+--- en
+Act 3 · Gravity
+
+=== story.svg3.3
+--- de
+{{n_mr}} Planeten mit gemessener Masse und gemessenem Radius
+--- en
+{{n_mr}} planets with measured mass and measured radius
+
+=== story.svg3.4
+--- de
+<span class="n">Akt 3 / Schritt 1</span>
+--- en
+<span class="n">Act 3 / Step 1</span>
+
+=== story.svg3.5
+--- de
+Zwei Sorten Planet
+--- en
+Two kinds of planet
+
+=== story.svg3.6
+--- de
+Der naheliegende Verdacht bei einer „Super-Erde“: zu schwer, die Schwerkraft erdrückt uns. Um das zu prüfen,
+      braucht man Masse und Radius. Beides gemessen ist bei <span class="big">{{n_mr}}</span> Planeten.
+--- en
+The obvious suspicion about a “super-Earth”: too heavy, its gravity would crush us. To test this,
+      you need mass and radius. Both are measured for <span class="big">{{n_mr}}</span> planets.
+
+=== story.svg3.7
+--- de
+<span class="sw" style="background:var(--amber-soft)"></span>Gesteinsplaneten folgen einer flachen Linie:
+      Mehr Masse macht sie nur wenig größer. <span class="sw" style="background:var(--gas)"></span>Darüber liegen
+      Planeten mit Gashülle, die bei gleicher Masse viel größer sind.
+--- en
+<span class="sw" style="background:var(--amber-soft)"></span>Rocky planets follow a flat line:
+      more mass makes them only slightly larger. <span class="sw" style="background:var(--gas)"></span>Above them lie
+      planets with a gas envelope, which are much larger at the same mass.
+
+=== story.svg3.8
+--- de
+<span class="n">Akt 3 / Schritt 2</span>
+--- en
+<span class="n">Act 3 / Step 2</span>
+
+=== story.svg3.9
+--- de
+Jenseits von 4 g liegen fast nur Riesen
+--- en
+Beyond 4 g lie almost only giants
+
+=== story.svg3.10
+--- de
+Die schrägen Linien verbinden Planeten mit gleicher Schwerkraft an der Oberfläche. Bei
+      <span class="big rd">4 g</span> ist nach einer Abschätzung aus der Bewegungsphysik Schluss: Gehen und Kreislauf
+      halten das auf Dauer nicht aus, auch nicht mit Training.
+--- en
+The diagonal lines connect planets with the same surface gravity. According to an estimate from the
+      physics of movement, <span class="big rd">4 g</span> is the limit: walking and the cardiovascular system cannot cope with it
+      in the long run, not even with training.
+
+=== story.svg3.11
+--- de
+Im ganzen Katalog liegen <span class="big">{{krit_schwerkraft}}</span> Planeten sicher darüber. Fast alle sind
+      Gasriesen und Braune Zwerge: {{g4_anteil_2mj}} % haben mindestens die doppelte Masse des Jupiter, die Hälfte
+      mehr als das {{g4_median_mj}}-Fache.
+--- en
+In the whole catalog <span class="big">{{krit_schwerkraft}}</span> planets are certainly above it. Almost all
+      are gas giants and brown dwarfs: {{g4_anteil_2mj}}% have at least twice the mass of Jupiter, half of them
+      more than {{g4_median_mj}} times that.
+
+=== story.svg3.12
+--- de
+<span class="n">Akt 3 / Schritt 3</span>
+--- en
+<span class="n">Act 3 / Step 3</span>
+
+=== story.svg3.13
+--- de
+Gestein wächst mit
+--- en
+Rock grows too
+
+=== story.svg3.14
+--- de
+<span class="big am">{{satz_fels_4g}}</span> Ein schwererer Gesteinsplanet wird auch größer. Seine
+      Schwerkraft steigt deshalb mit der Masse, aber viel langsamer als die Masse selbst. Gesteinsplaneten sind bis
+      etwa 25 Erdmassen beobachtet, das ergibt auf der Gesteinslinie rund {{g_gesteinslinie_max}} g.
+--- en
+<span class="big am">{{satz_fels_4g}}</span> A heavier rocky planet also grows larger. Its
+      gravity therefore rises with its mass, but much more slowly than the mass itself. Rocky planets have been
+      observed up to about 25 Earth masses, which gives about {{g_gesteinslinie_max}} g on the rocky line.
+
+=== story.svg3.15
+--- de
+Knapp wird es trotzdem: {{fels_max_name}} kommt auf rund <span class="big">{{fels_max_g}} g</span>, und
+      {{fels_ueber4_namen}} liegen im Mittel sogar über 4 g, nur eben nicht sicher. Wirklich gemessen ist die
+      Schwerkraft bei {{n_fels_gemessen}} der {{n_fels}} wahrscheinlichen Gesteinsplaneten; bei den übrigen folgt sie
+      aus unserer Schätzung. <span class="big">{{n_fels_2g}}</span> haben wahrscheinlich mehr als 2 g.
+--- en
+It still gets close: {{fels_max_name}} reaches about <span class="big">{{fels_max_g}} g</span>, and
+      {{fels_ueber4_namen}} even have a median above 4 g, just not with certainty. Gravity is actually measured for
+      {{n_fels_gemessen}} of the {{n_fels}} probably rocky planets; for the rest it follows from our
+      estimate. <span class="big">{{n_fels_2g}}</span> probably have more than 2 g.
+
+=== story.svg3.16
+--- de
+Schwerkraft ist damit fast nie der Ausschlussgrund. Sie ist eine Frage, wie anstrengend das Leben wäre.
+--- en
+So gravity is almost never the reason for exclusion. It is a question of how strenuous life would be.
+
+=== story.svg3.17
+--- de
+Wer keine Grenze sicher verletzt, ist damit noch keine zweite Erde. Die übrigen Planeten bewerten wir in zwei Fragen.
+--- en
+A planet that does not certainly violate any limit is not yet a second Earth. We assess the remaining planets with two questions.
+
+=== story.svg4.1
+--- de
+Chance und Qualität der nicht ausgeschlossenen Planeten
+--- en
+Chance and quality of the planets that are not excluded
+
+=== story.svg4.2
+--- de
+Akt 4 · Chance mal Qualität
+--- en
+Act 4 · Chance times quality
+
+=== story.svg4.3
+--- de
+{{n_rest}} bewertbare Planeten ohne sicheren Ausschluss · Details: Maus/Tippen
+--- en
+{{n_rest}} assessable planets without certain exclusion · details: hover or tap
+
+=== story.svg4.4
+--- de
+<span class="n">Akt 4 / Schritt 1</span>
+--- en
+<span class="n">Act 4 / Step 1</span>
+
+=== story.svg4.5
+--- de
+Zwei Fragen statt einer Note
+--- en
+Two questions instead of one grade
+
+=== story.svg4.6
+--- de
+<b style="color:var(--ink)">Chance</b> (waagerecht): In wie vielen der {{ziehungen}} Fassungen übersteht der
+      Planet alle Grenzen und ist Gestein?
+--- en
+<b style="color:var(--ink)">Chance</b> (horizontal): in how many of the {{ziehungen}} versions does the
+      planet pass all limits and count as rocky?
+
+=== story.svg4.7
+--- de
+<b style="color:var(--ink)">Qualität</b> (senkrecht): Wie gut sind die Bedingungen, wenn er sie übersteht?
+      Fünf Teilnoten für Klima, Atmosphäre, Schwerkraft, Bahn und Stern. Die Erde ergibt {{erde_note}}.
+--- en
+<b style="color:var(--ink)">Quality</b> (vertical): how good are the conditions if it passes?
+      Five sub-scores for climate, atmosphere, gravity, orbit and star. Earth scores {{erde_note}}.
+
+=== story.svg4.8
+--- de
+Beides zusammen ergibt den Erwartungswert. Die Bögen verbinden Planeten mit gleichem Erwartungswert.
+--- en
+Together they give the expected score. The arcs connect planets with the same expected score.
+
+=== story.svg4.9
+--- de
+<span class="n">Akt 4 / Schritt 2</span>
+--- en
+<span class="n">Act 4 / Step 2</span>
+
+=== story.svg4.10
+--- de
+Die berühmten Fälle stehen links der Mitte
+--- en
+The famous cases sit left of the middle
+
+=== story.svg4.11
+--- de
+Kepler-452 b wurde als „Cousin der Erde“ bekannt. Seine Bedingungen wären gut, aber mit
+      {{k452_radius}} Erdradien liegt seine Chance bei <span class="big">{{k452_chance}} %</span>: Bei dieser Größe
+      ist nach unserer Annahme etwa jeder zweite Planet Gestein.
+--- en
+Kepler-452 b became known as “Earth’s cousin”. Its conditions would be good, but at
+      {{k452_radius}} Earth radii its chance is <span class="big">{{k452_chance}}%</span>: at this size, by our
+      assumption, about every other planet is rocky.
+
+=== story.svg4.12
+--- de
+Kepler-22 b: <span class="big">{{k22_chance}} %</span>. K2-18 b, über dessen Atmosphäre viel berichtet
+      wurde: <span class="big">{{k2_18_chance}} %</span>, und das ist eher zu hoch gegriffen, denn für Gestein ist er
+      bei seiner Masse zu groß.
+--- en
+Kepler-22 b: <span class="big">{{k22_chance}}%</span>. K2-18 b, whose atmosphere has been widely
+      reported on: <span class="big">{{k2_18_chance}}%</span>, and that is probably too generous, because for its mass
+      it is too large to be rocky.
+
+=== story.svg4.13
+--- de
+Hohe Qualität nützt wenig, wenn der Planet wahrscheinlich keinen Boden hat.
+--- en
+High quality is of little use if the planet probably has no ground.
+
+=== story.svg4.14
+--- de
+<span class="n">Akt 4 / Schritt 3</span>
+--- en
+<span class="n">Act 4 / Step 3</span>
+
+=== story.svg4.15
+--- de
+{{n_kandidat}} Kandidaten, {{kand_gemessen}} davon vermessen
+--- en
+{{n_kandidat}} candidates, {{kand_gemessen}} of them measured
+
+=== story.svg4.16
+--- de
+<span class="sw" style="background:var(--amber-soft)"></span>Rechts der Mitte stehen die Kandidaten mit
+      mindestens 50 % Chance. <span class="big">{{kand_m}}</span> von ihnen kreisen um rote Zwergsterne,
+      {{kand_k}} um etwas hellere, {{satz_sonnenaehnlich}}.
+--- en
+<span class="sw" style="background:var(--amber-soft)"></span>Right of the middle are the candidates with
+      at least 50% chance. <span class="big">{{kand_m}}</span> of them orbit red dwarf stars,
+      {{kand_k}} somewhat brighter ones, {{satz_sonnenaehnlich}}.
+
+=== story.svg4.17
+--- de
+Nur bei <span class="big am">{{kand_gemessen}}</span> (weiß umrandet) sind Masse und Radius beide gemessen.
+      Bei den anderen ist die Schwerkraft eine Schätzung. Über alle Kandidaten liegt der mittlere Wert bei
+      {{kand_g_median}} g, der kleinste bei {{kand_g_min}} g, der größte bei {{kand_g_max}} g.
+--- en
+Only for <span class="big am">{{kand_gemessen}}</span> (white outline) are mass and radius both measured.
+      For the others, gravity is an estimate. Across all candidates the median is
+      {{kand_g_median}} g, the lowest {{kand_g_min}} g, the highest {{kand_g_max}} g.
+
+=== story.svg4.18
+--- de
+Chance und Qualität zusammen ergeben eine Reihenfolge.
+--- en
+Chance and quality together give an order.
+
+=== story.svg5.1
+--- de
+Rangliste der Kandidaten nach Erwartungswert, mit und ohne Atmosphärennote
+--- en
+Ranking of the candidates by expected score, with and without the atmosphere score
+
+=== story.svg5.2
+--- de
+Akt 5 · Die Rangliste
+--- en
+Act 5 · The ranking
+
+=== story.sub5.1
+--- de
+Erwartungswert = Chance × Qualität · Erde = {{erde_note}}
+--- en
+Expected score = chance × quality · Earth = {{erde_note}}
+
+=== story.sub5.2
+--- de
+<span class="n">Akt 5 / Schritt 1</span>
+--- en
+<span class="n">Act 5 / Step 1</span>
+
+=== story.sub5.3
+--- de
+{{top1}} liegt vorn
+--- en
+{{top1}} leads
+
+=== story.sub5.4
+--- de
+Mit einem Erwartungswert von <span class="big am">{{top1_erw}}</span>: kaum größer als die Erde, in der
+      habitablen Zone, {{toi700_lj}} Lichtjahre entfernt. Dahinter {{top2}} ({{top2_erw}}) und {{top3}} ({{top3_erw}}).
+--- en
+With an expected score of <span class="big am">{{top1_erw}}</span>: barely larger than Earth, in the
+      habitable zone, {{toi700_lj}} light-years away. Behind it come {{top2}} ({{top2_erw}}) and {{top3}} ({{top3_erw}}).
+
+=== story.sub5.5
+--- de
+Der nächste Kandidat überhaupt ist <span class="big">{{naechster_name}}</span> in {{naechster_lj}}
+      Lichtjahren, auf Platz {{prox_rang}}.
+--- en
+The nearest candidate of all is <span class="big">{{naechster_name}}</span> at {{naechster_lj}}
+      light-years, ranked {{prox_rang}}.
+
+=== story.sub5.6
+--- de
+<span class="n">Akt 5 / Schritt 2</span>
+--- en
+<span class="n">Act 5 / Step 2</span>
+
+=== story.sub5.7
+--- de
+Eine offene Frage dreht die Liste
+--- en
+An open question turns the list
+
+=== story.sub5.8
+--- de
+Fast alle Kandidaten kreisen um rote Zwerge. Diese Sterne sind klein und kühl, ihre Planeten stehen deshalb
+      sehr nah und bekommen viel harte Strahlung ab. Ob sie dabei ihre Atmosphäre behalten, ist offen.
+--- en
+Almost all candidates orbit red dwarfs. These stars are small and cool, so their planets orbit
+      very close and receive a lot of harsh radiation. Whether they keep their atmosphere under these conditions is an open question.
+
+=== story.sub5.9
+--- de
+Unsere Atmosphärennote stützt sich auf eine noch nicht begutachtete Arbeit. Lässt man sie weg, rückt
+      {{naechster_name}} von Platz {{prox_rang}} auf <span class="big bl">Platz {{prox_rang_ohne}}</span>, und
+      {{ohne1}} und {{ohne2}} liegen praktisch gleichauf vorn ({{ohne1_erw}} und {{ohne2_erw}}), mit
+      Atmosphärennote nur auf Platz {{ohne1_rang}} und {{ohne2_rang}}. Der Strich zeigt jeweils den Wert mit
+      Atmosphärennote.
+--- en
+Our atmosphere score rests on a study that has not yet been peer reviewed. Leave it out, and
+      {{naechster_name}} moves from rank {{prox_rang}} to <span class="big bl">rank {{prox_rang_ohne}}</span>, while
+      {{ohne1}} and {{ohne2}} are virtually tied for the lead ({{ohne1_erw}} and {{ohne2_erw}}); with the
+      atmosphere score they rank only {{ohne1_rang}} and {{ohne2_rang}}. The tick marks the value with the
+      atmosphere score.
+
+=== story.sub5.10
+--- de
+<span class="n">Akt 5 / Schritt 3</span>
+--- en
+<span class="n">Act 5 / Step 3</span>
+
+=== story.sub5.11
+--- de
+Was stabil bleibt
+--- en
+What stays stable
+
+=== story.sub5.12
+--- de
+Die Gewichte der fünf Teilnoten sind unsere Festlegung. Wir haben deshalb
+      <span class="big">{{gewichte_ziehungen}}</span> andere Gewichtungen durchgerechnet. Rechts steht, in wie vielen
+      davon ein Planet unter den ersten zehn bleibt.
+--- en
+The weights of the five sub-scores are our choice. So we calculated
+      <span class="big">{{gewichte_ziehungen}}</span> other weightings. On the right: in how many of
+      them a planet stays in the top ten.
+
+=== story.sub5.13
+--- de
+<span class="big am">{{top10_stabil}}</span> Planeten schaffen das praktisch immer. Das gilt für Gewichte
+      in der Nähe unserer Wahl. Lässt man eine Teilnote ganz weg, wie in Schritt 2, kippt die Spitze.
+--- en
+<span class="big am">{{top10_stabil}}</span> planets manage this practically always. That holds for weights
+      close to our choice. Leave out one sub-score entirely, as in step 2, and the top of the list changes.
+
+=== story.sub5.14
+--- de
+Bevor man dieser Reihenfolge traut, muss das Verfahren an Planeten bestehen, die wir kennen.
+--- en
+Before trusting this order, the method has to pass a test on planets we know.
+
+=== story.probe-kapitel.1
+--- de
+Die Probe
+--- en
+The Solar System test
+
+=== story.probe-kapitel.2
+--- de
+Was das Verfahren zum Sonnensystem sagt
+--- en
+What the method says about the Solar System
+
+=== story.probe-kapitel.3
+--- de
+Ein Urteil über fremde Planeten taugt nur, wenn es bei bekannten stimmt. Wir haben
+  {{n_probe}} Körper des Sonnensystems durch dieselbe Rechnung geschickt.
+--- en
+A verdict on distant planets is only worth something if it is right for the ones we know. We sent
+  {{n_probe}} bodies of the Solar System through the same calculation.
+
+=== story.probe-kapitel.4
+--- de
+Die Erde ergibt {{erde_note}}. Die Venus scheidet als zu heiß aus, Merkur als zu heiß und luftlos, der Mond als
+  luftlos, alles jenseits des Mars als zu kalt. Ein unabhängiger Test ist das nicht: Die Grenzen sind an Venus und
+  Mars geeicht, die Noten an der Erde. Die Probe zeigt, dass die Rechnung tut, was sie soll.
+--- en
+Earth scores {{erde_note}}. Venus drops out as too hot, Mercury as too hot and airless, the Moon as
+  airless, everything beyond Mars as too cold. This is not an independent test: the limits are calibrated on Venus and
+  Mars, the scores on Earth. The test shows that the calculation does what it is meant to do.
+
+=== story.probe-kapitel.5
+--- de
+<b>Der Mars erreicht {{mars_note}}</b>, das wäre Platz {{mars_rang}} unserer Rangliste, und zeigt die Grenze des
+  Verfahrens. Er liegt in der habitablen Zone, ist
+  Gestein und hat eine Atmosphäre. Dass sie zum Atmen und Wärmen viel zu dünn ist, lässt sich aus Masse, Radius und
+  Einstrahlung nicht ablesen. <b>Die Note misst Voraussetzungen, nicht den Zustand eines Planeten.</b>
+--- en
+<b>Mars reaches {{mars_note}}</b>, which would be rank {{mars_rang}} in our ranking, and shows the limit of the
+  method. It lies in the habitable zone, is
+  rocky and has an atmosphere. That this atmosphere is far too thin to breathe or to keep the planet warm cannot be read
+  from mass, radius and insolation. <b>The score measures requirements, not the condition of a planet.</b>
+
+=== story.probe.1
+--- de
+Körper
+--- en
+Body
+
+=== story.probe.2
+--- de
+Urteil
+--- en
+Verdict
+
+=== story.probe.3
+--- de
+Sichere Gründe
+--- en
+Certain reasons
+
+=== story.probe.4
+--- de
+Schwerkraft
+--- en
+Gravity
+
+=== story.probe.5
+--- de
+Licht (Erde = 1)
+--- en
+Light (Earth = 1)
+
+=== story.probe.6
+--- de
+Erwartungswert
+--- en
+Expected score
+
+=== story.probe.7
+--- de
+Das Verfahren tut, was es soll. Im nächsten Kapitel gehen Sie den Weg vom ganzen Katalog bis zur Liste selbst.
+--- en
+The method does what it is meant to do. In the next chapter you walk the path from the whole catalog to the list yourself.
+
+=== story.selbst-sieben.1
+--- de
+Selbst sieben
+--- en
+Sieve it yourself
+
+=== story.selbst-sieben.2
+--- de
+Das Planeten-Sieb: {{n_gesamt}} Punkte, eine Liste
+--- en
+The Planet Sieve: {{n_gesamt}} dots, one list
+
+=== story.selbst-sieben.3
+--- de
+Jeder Punkt unten ist einer der {{n_gesamt}} Planeten. Diesmal sieben Sie.
+--- en
+Each dot below is one of the {{n_gesamt}} planets. This time, you do the sieving.
+
+=== story.selbst-sieben.4
+--- de
+Der Weg führt in {{sieb_stufen}} Stufen vom ganzen Katalog zum Vorschlag für die Shortlist: erst einfärben, dann
+  die sicher Ausgeschlossenen heraus ({{sieb_weg_ohne_ausschluss}} bleiben), dann nur die bewertbaren
+  ({{n_rest}}), die Kandidaten ({{n_kandidat}}), die belastbaren der Stufe A ({{n_stufe_a}}) und zuletzt die mit
+  ausreichender Mindestgüte ({{n_shortlist}}). Jede Stufe lässt sich frei verändern: Punkte nach einem Merkmal in
+  Fächer sortieren, nach einem zweiten einfärben, ein Fach behalten oder entfernen. Sobald nur noch wenige Planeten
+  übrig sind, erscheint unter den Punkten die Liste.
+--- en
+The path leads in {{sieb_stufen}} steps from the whole catalog to the proposal for the shortlist: first add color,
+  then take out the certainly excluded ({{sieb_weg_ohne_ausschluss}} remain), then keep only the assessable
+  ({{n_rest}}), the candidates ({{n_kandidat}}), the robust ones in tier A ({{n_stufe_a}}) and finally those with
+  a sufficient minimum score ({{n_shortlist}}). You can change every step freely: sort the dots into bins by one
+  attribute, color them by a second, keep or remove a bin. As soon as only a few planets remain, the list appears
+  below the dots.
+
+=== story.selbst-sieben.5
+--- de
+Auch hier gilt: Kandidat heißt nicht ausgeschlossen, und die Chance ist keine Wahrscheinlichkeit für
+  Bewohnbarkeit. Wer das Sieb lieber auf einer eigenen Seite benutzt: <a href="zweite-erde-analyse.html">Das
+  Planeten-Sieb</a>.
+--- en
+The same applies here: candidate means not excluded, and the chance is not a probability of
+  habitability. If you prefer to use the sieve on a page of its own: <a href="zweite-erde-analyse_en.html">The
+  Planet Sieve</a>.
+
+=== story.sieb.1
+--- de
+Das Planeten-Sieb lädt, sobald Sie hier ankommen.
+--- en
+The Planet Sieve loads as soon as you get here.
+
+=== story.sieb.2
+--- de
+Am Ende des Wegs stehen {{n_shortlist}} Planeten. Die Shortlist zeigt sie als Karten, mit den Spannen
+hinter jeder Zahl.
+--- en
+At the end of the path there are {{n_shortlist}} planets. The shortlist shows them as cards, with the ranges
+behind every number.
+
+=== story.shortlist.1
+--- de
+Zum Auswählen
+--- en
+Your pick
+
+=== story.shortlist.2
+--- de
+Die Shortlist: Ihre Bedingungen
+--- en
+The shortlist: your conditions
+
+=== story.shortlist.3
+--- de
+Die Rangliste in Akt 5 folgt unseren Gewichten. Hier stellen Sie Ihre eigenen Bedingungen.
+--- en
+The ranking in act 5 follows our weights. Here you set your own conditions.
+
+=== story.shortlist.4
+--- de
+Voreingestellt ist der Vorschlag, bei dem das Sieb endet: Stufe A und ein Erwartungswert von mindestens 50 auch in
+  der ungünstigsten der sechs Rechnungen, das sind {{n_shortlist}} Planeten. Ein Klick erweitert auf alle
+  {{n_stufe_a}} der Stufe A, auf die {{n_stufe_abc}} der Stufen A bis C oder auf alle {{n_rest}} bewertbaren Planeten
+  ohne sicheren Ausschluss. Wer dort eine Chance von mindestens 50 % verlangt, erhält die {{n_kandidat}} Kandidaten;
+  wer nur in der Nachbarschaft sucht, bis 20 Lichtjahre, behält davon {{n_kurz_nah}}.
+--- en
+The preset is the proposal where the sieve ends: tier A and an expected score of at least 50 even in
+  the least favorable of the six calculations, that is {{n_shortlist}} planets. One click widens it to all
+  {{n_stufe_a}} in tier A, to the {{n_stufe_abc}} in tiers A to C, or to all {{n_rest}} assessable planets
+  without certain exclusion. Ask there for a chance of at least 50% and you get the {{n_kandidat}} candidates;
+  search only the neighborhood, up to 20 light-years, and {{n_kurz_nah}} of them remain.
+
+=== story.shortlist.5
+--- de
+Jede Karte zeigt die Entfernung mit Messfehler, den Erwartungswert mit seiner Spanne über sechs Rechnungen (der
+  Strich ist der Wert der mittleren Gesteinsannahme), die Chance je nach Gesteinsannahme und die Schwerkraft mit
+  Spanne. „Gemessen“ steht nur dort, wo Masse und Radius beide gemessen sind. Qualität und die fünf Teilnoten lassen
+  sich aufklappen; eine rote Säule markiert die schwächste Stelle unter 0,5.
+--- en
+Each card shows the distance with its measurement error, the expected score with its range over six calculations (the
+  tick is the value for the base rocky assumption), the chance for each rocky assumption and gravity with its
+  range. “Measured” appears only where mass and radius are both measured. Quality and the five sub-scores
+  expand on click; a red bar marks the weakest point below 0.5.
+
+=== story.kurz.1
+--- de
+Filter der Shortlist
+--- en
+Shortlist filters
+
+=== story.kl-umfang.1
+--- de
+Auswahl
+--- en
+Selection
+
+=== story.kl-stufe.1
+--- de
+Shortlist-Stufe
+--- en
+Shortlist tier
+
+=== story.kl-ek.1
+--- de
+Entfernung
+--- en
+Distance
+
+=== story.kl-stern.1
+--- de
+Sternklasse
+--- en
+Star class
+
+=== story.kl-stern.2
+--- de
+Chance mindestens <output id="kf-chance-out" for="kf-chance"></output>
+--- en
+Chance at least <output id="kf-chance-out" for="kf-chance"></output>
+
+=== story.kf-g.1
+--- de
+alle
+--- en
+all
+
+=== story.kf-g.2
+--- de
+0,8 bis 1,2 g
+--- en
+0.8 to 1.2 g
+
+=== story.kf-g.3
+--- de
+bis 1,5 g
+--- en
+up to 1.5 g
+
+=== story.kf-g.4
+--- de
+Nur Planeten mit
+--- en
+Only planets with
+
+=== story.kf-gem.1
+--- de
+gemessener Masse und Radius
+--- en
+measured mass and radius
+
+=== story.kf-atm.1
+--- de
+Atmosphärennote ab 0,5
+--- en
+atmosphere score of 0.5 or more
+
+=== story.kf-frei.1
+--- de
+wahrscheinlich ohne Gezeitenbindung
+--- en
+probably no tidal locking
+
+=== story.kl-sort.1
+--- de
+Sortieren nach
+--- en
+Sort by
+
+=== story.kf-sort.1
+--- de
+A: Kandidat in allen drei Gesteinsannahmen und ohne Datenwarnung. B: Kandidat in der
+    mittleren Annahme. C: nur in der großzügigen Annahme, zum Beobachten.
+--- en
+A: candidate in all three rocky assumptions and no data warning. B: candidate in the
+    base assumption. C: only in the generous assumption, to watch.
+
+=== story.kurz-reset.1
+--- de
+alles zurücksetzen
+--- en
+reset all
+
+=== story.kurz-csv.1
+--- de
+Auswahl als CSV speichern
+--- en
+Save selection as CSV
+
+=== story.kurz-liste.1
+--- de
+Ihr Planet ist nicht dabei? Der Atlas führt alle {{n_gesamt}}, auch die ausgeschlossenen.
+--- en
+Your planet is not included? The atlas lists all {{n_gesamt}}, including the excluded ones.
+
+=== story.atlas-kapitel.1
+--- de
+Zum Nachschlagen
+--- en
+For reference
+
+=== story.atlas-kapitel.2
+--- de
+Der Planeten-Atlas: Ihr Planet
+--- en
+The Planet Atlas: your planet
+
+=== story.atlas-kapitel.3
+--- de
+Alle {{n_gesamt}} Planeten mit Urteil, Gründen und den Werten, auf denen es beruht. Radius, Masse und
+  Schwerkraft sind die Mediane unserer Ziehungen; wo das Archiv nur schätzt, schätzen wir neu.
+--- en
+All {{n_gesamt}} planets with verdict, reasons and the values it rests on. Radius, mass and
+  gravity are the medians of our draws; where the archive only estimates, we estimate afresh.
+
+=== story.atlas-q.1
+--- de
+Planet suchen, z. B. TRAPPIST-1 oder Kepler-452
+--- en
+Search for a planet, e.g. TRAPPIST-1 or Kepler-452
+
+=== story.atlas-q.2
+--- de
+Planet suchen
+--- en
+Search for a planet
+
+=== story.atlas-q.3
+--- de
+Nach Urteil filtern
+--- en
+Filter by verdict
+
+=== story.atlas-q.4
+--- de
+Alle
+--- en
+All
+
+=== story.atlas-q.5
+--- de
+Kandidaten
+--- en
+Candidates
+
+=== story.atlas-q.6
+--- de
+Eher nicht
+--- en
+Unlikely
+
+=== story.atlas-q.7
+--- de
+Sicher ausgeschlossen
+--- en
+Certainly excluded
+
+=== story.atlas-q.8
+--- de
+Nicht bewertbar
+--- en
+Not assessable
+
+=== story.atlas-q.9
+--- de
+Planet
+--- en
+Planet
+
+=== story.atlas-q.10
+--- de
+Chance
+--- en
+Chance
+
+=== story.atlas-q.11
+--- de
+Qualität
+--- en
+Quality
+
+=== story.atlas-q.12
+--- de
+Radius
+--- en
+Radius
+
+=== story.atlas-q.13
+--- de
+Masse
+--- en
+Mass
+
+=== story.atlas-q.14
+--- de
+Licht
+--- en
+Light
+
+=== story.atlas-more.1
+--- de
+mehr anzeigen
+--- en
+show more
+
+=== story.atlas-more.2
+--- de
+Und was heißt das alles zusammen?
+--- en
+So what does it all add up to?
+
+=== story.fazit.1
+--- de
+Fazit
+--- en
+Conclusion
+
+=== story.fazit.2
+--- de
+Was die {{n_gesamt}} Planeten sagen, und was nicht
+--- en
+What the {{n_gesamt}} planets tell us, and what they do not
+
+=== story.fazit.3
+--- de
+Die Suche nach einer zweiten Erde ist vor allem ein Aussieben. <b>{{anteil_sicher}} % der bekannten Planeten
+  scheiden sicher aus</b>, die meisten, weil sie zu heiß sind oder keinen festen Boden haben. Das sagt mehr über
+  unsere Messmethoden als über die Milchstraße: Wir finden große, heiße Planeten leichter als kleine, kühle.
+--- en
+The search for a second Earth is above all a process of elimination. <b>{{anteil_sicher}}% of the known planets
+  are certainly excluded</b>, most of them because they are too hot or have no solid ground. That says more about
+  our measurement methods than about the Milky Way: we find large, hot planets more easily than small, cool ones.
+
+=== story.fazit.4
+--- de
+<b>Die Schwerkraft ist fast nie der Grund.</b> Was sicher über 4 g liegt, ist fast immer ein Gasriese und
+  scheitert in jedem Fall schon an einer anderen Grenze. Kein Planet, der sicher Gestein ist, liegt sicher darüber.
+  Das folgt zum Teil daraus, dass Gesteinsplaneten nur bis etwa 25 Erdmassen beobachtet sind. Für die Kandidaten heißt
+  das: etwas schwerer als gewohnt, im Mittel {{kand_g_median}} g, meist geschätzt.
+--- en
+<b>Gravity is almost never the reason.</b> A planet that is certainly above 4 g is almost always a gas giant and
+  in any case already fails on another limit. No planet that is certainly rocky lies certainly above 4 g.
+  This follows partly from rocky planets being observed only up to about 25 Earth masses. For the candidates this
+  means: somewhat heavier than we are used to, a median of {{kand_g_median}} g, mostly estimated.
+
+=== story.fazit.5
+--- de
+<b>{{n_kandidat}} Kandidaten bleiben</b>, der nächste {{naechster_lj}} Lichtjahre entfernt. {{top1}} führt,
+  solange man unserer Atmosphärennote folgt; ohne sie liegen {{ohne1}} und {{ohne2}} praktisch gleichauf vorn. Fast
+  alle kreisen um rote Zwerge, und nur bei {{kand_gemessen}} sind Masse und Radius gemessen. Ob einer von ihnen
+  bewohnbar ist, kann diese Rechnung nicht zeigen. Sie zeigt, wo sich das Nachsehen lohnt.
+--- en
+<b>{{n_kandidat}} candidates remain</b>, the nearest {{naechster_lj}} light-years away. {{top1}} leads
+  as long as you follow our atmosphere score; without it, {{ohne1}} and {{ohne2}} are virtually tied for the lead. Almost
+  all of them orbit red dwarfs, and only for {{kand_gemessen}} are mass and radius measured. Whether any of them
+  is habitable, this calculation cannot show. It shows where a closer look pays off.
+
+=== story.fazit.6
+--- de
+Und sie zeigt, warum ein einzelner Ähnlichkeitswert zu wenig ist: Der verbreitete Earth Similarity Index stuft
+  {{esi_n}} Planeten als sehr erdähnlich ein. {{esi_kandidat}} davon sind bei uns Kandidaten,
+  {{esi_eher_nicht}} haben weniger als 50 % Chance.
+--- en
+And it shows why a single similarity value is not enough: the widely used Earth Similarity Index rates
+  {{esi_n}} planets as very Earth-like. {{esi_kandidat}} of them are candidates in our assessment,
+  {{esi_eher_nicht}} have less than 50% chance.
+
+=== story.fazit.7
+--- de
+Was diese Rechnung nicht leisten kann, gehört dazu.
+--- en
+What this calculation cannot do is part of the picture.
+
+=== story.grenzen.1
+--- de
+Ehrlichkeit
+--- en
+Caveats
+
+=== story.grenzen.2
+--- de
+Grenzen dieser Analyse
+--- en
+Limitations of this analysis
+
+=== story.grenzen.3
+--- de
+Eine Erde, kein Lernen
+--- en
+One Earth, no learning
+
+=== story.grenzen.4
+--- de
+Es gibt keinen zweiten Planeten, von dem wir wissen, dass er bewohnbar ist. Ein Modell, das Bewohnbarkeit aus Daten lernt, ist deshalb nicht möglich. Wir prüfen Grenzen, wir sagen nichts voraus.
+--- en
+There is no second planet that we know to be habitable. A model that learns habitability from data is therefore not possible. We check limits; we do not predict anything.
+
+=== story.grenzen.5
+--- de
+Auswahl statt Abbild
+--- en
+A selection, not a portrait
+
+=== story.grenzen.6
+--- de
+Der Katalog enthält, was sich finden ließ. Der hohe Anteil heißer Planeten beschreibt die Suchmethoden, nicht die Milchstraße.
+--- en
+The catalog contains what could be found. The high share of hot planets describes the search methods, not the Milky Way.
+
+=== story.grenzen.7
+--- de
+Rote Zwerge
+--- en
+Red dwarfs
+
+=== story.grenzen.8
+--- de
+Ob Planeten roter Zwerge ihre Atmosphäre behalten, ist offen. Die Atmosphärennote beruht auf einer noch nicht begutachteten Arbeit; Akt 5 zeigt die Liste auch ohne sie.
+--- en
+Whether planets around red dwarfs keep their atmosphere is an open question. The atmosphere score rests on a study that has not yet been peer reviewed; act 5 also shows the list without it.
+
+=== story.grenzen.9
+--- de
+Grenzen sind nicht exakt
+--- en
+Limits are not exact
+
+=== story.grenzen.10
+--- de
+„Sicher“ bezieht sich auf die Messfehler, nicht auf die Grenzen selbst. Planeten, die ihrem Stern immer dieselbe Seite zeigen, vertragen nach manchen Rechnungen mehr Licht. {{n_heiss_knapp_m}} nur wegen Hitze ausgeschlossene Planeten roter Zwerge liegen weniger als das Doppelte über der Grenze, darunter {{heiss_knapp_beispiele}}.
+--- en
+“Certainly” refers to the measurement errors, not to the limits themselves. According to some calculations, planets that always show the same side to their star can tolerate more light. {{n_heiss_knapp_m}} red-dwarf planets that are excluded only for heat receive less than twice the limit, among them {{heiss_knapp_beispiele}}.
+
+=== story.grenzen.11
+--- de
+Geschätzte Schwerkraft
+--- en
+Estimated gravity
+
+=== story.grenzen.12
+--- de
+Bei den meisten Kandidaten ist nur Radius oder nur Masse gemessen. Die fehlende Größe ziehen wir aus einer Beziehung zwischen Masse und Radius, getrennt für Gestein und Gashülle.
+--- en
+For most candidates only the radius or only the mass is measured. We draw the missing value from a relation between mass and radius, separately for rock and for a gas envelope.
+
+=== story.grenzen.13
+--- de
+4 g ist grob
+--- en
+4 g is a rough limit
+
+=== story.grenzen.14
+--- de
+Die Grenze stammt aus einer einzelnen Abschätzung mit stark vereinfachtem Körpermodell. Für untrainierte Menschen dürfte sie tiefer liegen. Eine Untergrenze ist nicht belegt.
+--- en
+The limit comes from a single estimate with a much simplified body model. For untrained people it is probably lower. A lower limit is not established.
+
+=== story.grenzen.15
+--- de
+Festlegungen
+--- en
+Our choices
+
+=== story.grenzen.16
+--- de
+Die Schwelle von 95 %, die Gewichte und die Kurven der Teilnoten sind unsere Wahl. Ein anderer Wert ändert einzelne Einstufungen an der Grenze; {{genau_wechsel}} Planeten liegen so knapp, dass schon der Zufall der Ziehung entscheidet.
+--- en
+The 95% threshold, the weights and the curves of the sub-scores are our choice. A different value changes individual classifications near the threshold; {{genau_wechsel}} planets are so close that the randomness of the draws alone decides.
+
+=== story.grenzen.17
+--- de
+Voraussetzung, nicht Zustand
+--- en
+Requirements, not condition
+
+=== story.grenzen.18
+--- de
+Der Mars erreicht {{mars_note}}. Luftdruck, Zusammensetzung der Atmosphäre, Wasser und Magnetfeld sind für fremde Planeten nicht bekannt und fehlen deshalb.
+--- en
+Mars reaches {{mars_note}}. Air pressure, composition of the atmosphere, water and magnetic field are not known for distant planets, so they are missing.
+
+=== story.grenzen.19
+--- de
+Wie wir gerechnet haben und woher jede Grenze stammt, steht im Appendix.
+--- en
+How we calculated and where each limit comes from is in the appendix.
+
+=== story.appendix.2
+--- de
+Methoden &amp; Daten
+--- en
+Methods &amp; data
+
+=== story.gl-daten.1
+--- de
+Datenbasis
+--- en
+Data basis
+
+=== story.gl-daten.2
+--- de
+NASA Exoplanet Archive, Tabelle „Planetary Systems Composite Parameters“ (DOI 10.26133/NEA13), abgerufen am
+    {{stand_abruf}} über die öffentliche Schnittstelle. Das Archiv führte an diesem Tag {{n_archiv}} Planeten.
+    {{n_nach_freeze}} davon sind erst nach dem 15.11.2026 erschienen und bleiben außen vor, übrig sind {{n_gesamt}}.
+--- en
+NASA Exoplanet Archive, table “Planetary Systems Composite Parameters” (DOI 10.26133/NEA13), retrieved on
+    {{stand_abruf}} via the public interface. On that day the archive listed {{n_archiv}} planets.
+    {{n_nach_freeze}} of them were published only after 15 November 2026 and are left out, leaving {{n_gesamt}}.
+
+=== story.gl-daten.3
+--- de
+Anlass ist die zweite Runde der Power BI Dataviz World Champs 2027 mit dem Thema „Find Us a Second Earth!“.
+    Die Datei der Veranstalter lag uns nicht vor; wir haben dieselbe Quelle selbst abgerufen. Einzelne Werte können
+    deshalb abweichen.
+--- en
+The occasion is the second round of the Power BI Dataviz World Champs 2027 with the theme “Find Us a Second Earth!”.
+    We did not have the organizers’ file; we retrieved the same source ourselves. Individual values may
+    therefore differ.
+
+=== story.gl-daten.4
+--- de
+Die Tabelle setzt je Planet Werte aus verschiedenen Veröffentlichungen zusammen. Wo eine Masse oder ein Radius
+    fehlt, füllt das Archiv den Wert aus einer Masse-Radius-Beziehung. Solche Werte behandeln wir nie als Messung.
+--- en
+The table combines values from different publications for each planet. Where a mass or a radius
+    is missing, the archive fills it in from a mass-radius relation. We never treat such values as measurements.
+
+=== story.gl-sieb.1
+--- de
+Die sechs Ausschlusskriterien
+--- en
+The six exclusion criteria
+
+=== story.gl-sieb.2
+--- de
+Kriterium
+--- en
+Criterion
+
+=== story.gl-sieb.3
+--- de
+Grenze
+--- en
+Limit
+
+=== story.gl-sieb.4
+--- de
+sicher verletzt
+--- en
+certainly violated
+
+=== story.gl-sieb.5
+--- de
+einziger Grund
+--- en
+only reason
+
+=== story.gl-sieb.6
+--- de
+zu heiß
+--- en
+too hot
+
+=== story.gl-sieb.7
+--- de
+mittlere Einstrahlung über der Grenze „Recent Venus“
+--- en
+mean insolation above the “Recent Venus” limit
+
+=== story.gl-sieb.8
+--- de
+kein fester Boden
+--- en
+no solid ground
+
+=== story.gl-sieb.9
+--- de
+über 3 Erdradien, über 25 Erdmassen oder, wenn beides gemessen ist, Dichte unter 2,8 g/cm³ bei über 1,8 Erdradien
+--- en
+above 3 Earth radii, above 25 Earth masses or, if both are measured, density below 2.8 g/cm³ at more than 1.8 Earth radii
+
+=== story.gl-sieb.10
+--- de
+über 4 g
+--- en
+above 4 g
+
+=== story.gl-sieb.11
+--- de
+Stern
+--- en
+Star
+
+=== story.gl-sieb.12
+--- de
+Pulsar, Weißer Zwerg, Riese oder Unterriese; Sterntemperatur über 7200 K oder unter 2300 K (methodisch)
+--- en
+pulsar, white dwarf, giant or subgiant; star temperature above 7200 K or below 2300 K (methodological)
+
+=== story.gl-sieb.13
+--- de
+zu kalt
+--- en
+too cold
+
+=== story.gl-sieb.14
+--- de
+mittlere Einstrahlung unter der Grenze „Early Mars“
+--- en
+mean insolation below the “Early Mars” limit
+
+=== story.gl-sieb.15
+--- de
+luftlos
+--- en
+airless
+
+=== story.gl-sieb.16
+--- de
+Einstrahlung über dem Zehnfachen der „Cosmic Shoreline“
+--- en
+insolation above ten times the “Cosmic Shoreline”
+
+=== story.gl-sieb.17
+--- de
+Ein Planet kann mehrere Grenzen verletzen. „Einziger Grund“ heißt: dieses Kriterium ist sicher verletzt, jedes
+    andere zu weniger als 50 %. Im Sieb von Akt 2 zählt jeder Planet nur einmal, bei der ersten Grenze in der
+    Reihenfolge zu heiß, kein fester Boden, zu kalt, Stern, Schwerkraft, luftlos. {{sieb_zusammen}} Planeten sind
+    nur in der Summe mehrerer Grenzen sicher ausgeschlossen und stehen im Bild bei „Stern“.
+--- en
+A planet can violate several limits. “Only reason” means: this criterion is certainly violated, every
+    other one with less than 50%. In the sieve of act 2 each planet counts only once, at the first limit in the
+    order too hot, no solid ground, too cold, star, gravity, airless. {{sieb_zusammen}} planets are
+    certainly excluded only by several limits combined and appear in the chart under “star”.
+
+=== story.gl-sieb.18
+--- de
+Die Einstrahlung ist über die Bahn gemittelt. Die Grenzen der habitablen Zone hängen von der Temperatur des
+    Sterns ab; die Linien in den Bildern gelten für einen Stern wie die Sonne.
+--- en
+Insolation is averaged over the orbit. The limits of the habitable zone depend on the temperature of the
+    star; the lines in the charts apply to a star like the Sun.
+
+=== story.gl-note.1
+--- de
+Die Bewertung
+--- en
+The assessment
+
+=== story.gl-note.2
+--- de
+Fünf Teilnoten zwischen 0 und 1, verbunden als gewichtetes geometrisches Mittel. Eine schlechte Teilnote lässt
+    sich so nicht durch gute ausgleichen.
+--- en
+Five sub-scores between 0 and 1, combined as a weighted geometric mean. This way a poor sub-score
+    cannot be offset by good ones.
+
+=== story.gl-note.3
+--- de
+Teilnote
+--- en
+Sub-score
+
+=== story.gl-note.4
+--- de
+Gewicht
+--- en
+Weight
+
+=== story.gl-note.5
+--- de
+Verlauf
+--- en
+Curve
+
+=== story.gl-note.6
+--- de
+Klima
+--- en
+Climate
+
+=== story.gl-note.7
+--- de
+1 in der konservativen habitablen Zone, 0,25 am Rand der optimistischen
+--- en
+1 in the conservative habitable zone, 0.25 at the edge of the optimistic one
+
+=== story.gl-note.8
+--- de
+Atmosphäre
+--- en
+Atmosphere
+
+=== story.gl-note.9
+--- de
+Wahrscheinlichkeit, eine Atmosphäre zu halten, aus Fluchtgeschwindigkeit, Einstrahlung und Leuchtkraft des Sterns
+--- en
+probability of holding an atmosphere, from escape velocity, insolation and luminosity of the star
+
+=== story.gl-note.10
+--- de
+1 bei 0,8 bis 1,2 g; 0,3 bei 0,4 g; 0,5 bei 2 g; 0,05 bei 4 g
+--- en
+1 at 0.8 to 1.2 g; 0.3 at 0.4 g; 0.5 at 2 g; 0.05 at 4 g
+
+=== story.gl-note.11
+--- de
+Bahn
+--- en
+Orbit
+
+=== story.gl-note.12
+--- de
+1 bis Exzentrizität 0,2; Abschlag, wenn der Planet seinem Stern wahrscheinlich immer dieselbe Seite zeigt
+--- en
+1 up to eccentricity 0.2; a penalty if the planet probably always shows the same side to its star
+
+=== story.gl-note.13
+--- de
+1 ab 4 Milliarden Jahren Lebensdauer des Sterns
+--- en
+1 from a stellar lifetime of 4 billion years
+
+=== story.gl-note.14
+--- de
+Chance ist der Anteil der Fassungen ohne Ausschluss, Qualität die mittlere Note dieser Fassungen, der
+    Erwartungswert das Mittel über alle Fassungen, wobei ausgeschlossene 0 zählen.
+--- en
+Chance is the share of versions without exclusion, quality the mean score of these versions, the
+    expected score the mean over all versions, with excluded ones counting as 0.
+
+=== story.gl-modell.1
+--- de
+Das Unsicherheitsmodell
+--- en
+The uncertainty model
+
+=== story.gl-modell.2
+--- de
+Messwerte werden aus ihren Fehlerbalken gezogen, getrennt nach oben und unten. Wo das Archiv keinen Fehler
+      nennt, gilt ein Standardfehler (Radius 10 %, Masse 25 %, Einstrahlung 20 %).
+--- en
+Measured values are drawn from their error bars, separately upwards and downwards. Where the archive gives no
+      error, a standard error applies (radius 10%, mass 25%, insolation 20%).
+
+=== story.gl-modell.3
+--- de
+Ist nur der Radius gemessen, ziehen wir die Masse aus dem Radius; ist nur die Masse bekannt, den Radius aus
+      der Masse. Bei Mindestmassen kommt eine zufällige Neigung der Bahn dazu.
+--- en
+If only the radius is measured, we draw the mass from the radius; if only the mass is known, the radius from
+      the mass. For minimum masses, a random orbital inclination is added.
+
+=== story.gl-modell.4
+--- de
+Ob ein Planet Gestein ist, entscheidet bei gemessener Dichte die Dichte und der Abstand zur Gesteinslinie,
+      sonst eine Wahrscheinlichkeit aus Radius (Mitte 1,6 Erdradien) oder Masse (Mitte 5 Erdmassen).
+--- en
+Whether a planet is rocky is decided by density and distance from the rocky line where density is measured,
+      otherwise by a probability from radius (midpoint 1.6 Earth radii) or mass (midpoint 5 Earth masses).
+
+=== story.gl-modell.5
+--- de
+Zwei Hälften der Ziehungen weichen bei den {{n_strittig}} strittigen Planeten im Mittel um {{genau_mittel}}
+      Prozentpunkte voneinander ab; bei allen übrigen ist das Urteil in jeder Ziehung gleich.
+--- en
+For the {{n_strittig}} borderline planets, two halves of the draws differ by {{genau_mittel}}
+      percentage points on average; for all others the verdict is the same in every draw.
+
+=== story.gl-modell.6
+--- de
+Die Gesteinsannahme rechnen wir in drei Fassungen (streng, Basis, großzügig) mit denselben Zufallszahlen.
+      Die Tabelle zum Nachrechnen liegt im Repository unter <code>zweite-erde/data/analyse/</code>.
+--- en
+We calculate the rocky assumption in three versions (strict, base, generous) with the same random numbers.
+      The table to recalculate it is in the repository under <code>zweite-erde/data/analyse/</code>.
+
+=== story.gl-modell.7
+--- de
+Alle Stellschrauben stehen in <code>zweite-erde/data/annahmen.json</code>, die Rechnung in
+    <code>zweite-erde/scripts/model.py</code> im Repository der Seite.
+--- en
+All settings are in <code>zweite-erde/data/annahmen.json</code>, the calculation in
+    <code>zweite-erde/scripts/model.py</code> in the site’s repository.
+
+=== story.gl-quellen.1
+--- de
+Quellen und Belegstufen
+--- en
+Sources and evidence levels
+
+=== story.gl-quellen.2
+--- de
+A = Daten einer Behörde (NASA) · B = begutachtete Studie zur Frage · C = einzelne Studie mit starken Annahmen,
+    noch nicht begutachtete Arbeit oder Übertragung aus anderem Zusammenhang · M = eigene Festlegung
+--- en
+A = data from a public agency (NASA) · B = peer-reviewed study on the question · C = single study with strong assumptions,
+    study not yet peer reviewed, or transfer from another context · M = our own choice
+
+=== story.gl-quellen.3
+--- de
+Thema
+--- en
+Topic
+
+=== story.gl-quellen.4
+--- de
+Quelle
+--- en
+Source
+
+=== story.gl-quellen.5
+--- de
+Stufe
+--- en
+Level
+
+=== story.gl-quellen.6
+--- de
+<a class="home-pill" href="index.html" rel="noopener">← Daten-WG Knowledge Kitchen</a>
+--- en
+<a class="home-pill" href="index_en.html" rel="noopener">← Daten-WG Knowledge Kitchen</a>
+
+=== story.gl-quellen.7
+--- de
+Daten: NASA Exoplanet Archive · Planetary Systems Composite Parameters · DOI 10.26133/NEA13 · abgerufen am {{stand_abruf}}<br>
+  This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.<br>
+  Vergleichswerte des Sonnensystems: NASA NSSDCA Planetary Fact Sheets<br>
+  Analyse &amp; Visualisierung: Daten-WG · Python + handgebautes SVG, keine Chart-Bibliothek<br>
+  Kontakt: <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a>
+--- en
+Data: NASA Exoplanet Archive · Planetary Systems Composite Parameters · DOI 10.26133/NEA13 · retrieved {{stand_abruf}}<br>
+  This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program.<br>
+  Solar System reference values: NASA NSSDCA Planetary Fact Sheets<br>
+  Analysis &amp; visualization: Daten-WG · Python + hand-built SVG, no chart library<br>
+  Contact: <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a>
+
+=== story.tip.1
+--- de
+Kapitel
+--- en
+Chapters
+
+=== story.js.helpers.1
+--- de
+Ring = geschätzt · ${fmt(n)}
+--- en
+Ring = estimated · ${fmt(n)}
+
+=== story.js.helpers.2
+--- de
+Ring: Radius geschätzt, nicht gemessen · ${fmt(n)}
+--- en
+Ring: radius estimated, not measured · ${fmt(n)}
+
+=== story.js.helpers.3
+--- de
+sicher ausgeschlossen
+--- en
+certainly excluded
+
+=== story.js.helpers.4
+--- de
+eher nicht
+--- en
+unlikely
+
+=== story.js.helpers.5
+--- de
+Kandidat
+--- en
+candidate
+
+=== story.js.helpers.6
+--- de
+nicht bewertbar
+--- en
+not assessable
+
+=== story.js.helpers.7
+--- de
+Schwerkraft über 4 g
+--- en
+gravity above 4 g
+
+=== story.js.helpers.8
+--- de
+Radius und Masse gemessen
+--- en
+radius and mass measured
+
+=== story.js.helpers.9
+--- de
+nur Radius gemessen
+--- en
+only radius measured
+
+=== story.js.helpers.10
+--- de
+nur Masse bekannt
+--- en
+only mass known
+
+=== story.js.helpers.11
+--- de
+weder Radius noch Masse
+--- en
+neither radius nor mass
+
+=== story.js.helpers.12
+--- de
+← mehr Licht vom Stern
+--- en
+← more light from the star
+
+=== story.js.helpers.13
+--- de
+weniger Licht →
+--- en
+less light →
+
+=== story.js.helpers.14
+--- de
+Einstrahlung (Erde = 1)
+--- en
+Insolation (Earth = 1)
+
+=== story.js.helpers.15
+--- de
+Radius in Erdradien
+--- en
+Radius in Earth radii
+
+=== story.js.hero.1
+--- de
+Jeder Punkt ein Planet an seinem Ort am Himmel · Kandidat <b>${i+1}</b> von ${kand.length}: <b>${p[F.name]}</b> · ${fmtG(p[F.lj])} Lichtjahre
+--- en
+Each dot a planet at its place in the sky · candidate <b>${i+1}</b> of ${kand.length}: <b>${p[F.name]}</b> · ${fmtG(p[F.lj])} light-years
+
+=== story.js.akt-1-der-katalog.1
+--- de
+${Z.n_im_bild} Planeten
+--- en
+${Z.n_im_bild} planets
+
+=== story.js.akt-1-der-katalog.3
+--- de
+Radialgeschwindigkeit · ${Z.n_rv}
+--- en
+Radial velocity · ${Z.n_rv}
+
+=== story.js.akt-1-der-katalog.4
+--- de
+andere Verfahren · ${Z.n_andere_methode}
+--- en
+Other methods · ${Z.n_andere_methode}
+
+=== story.js.akt-1-der-katalog.5
+--- de
+Merkur
+--- en
+Mercury
+
+=== story.js.akt-1-der-katalog.7
+--- de
+Erde
+--- en
+Earth
+
+=== story.js.akt-1-der-katalog.12
+--- de
+Neptun
+--- en
+Neptune
+
+=== story.js.akt-1-der-katalog.13
+--- de
+○ Planeten des Sonnensystems
+--- en
+○ Planets of the Solar System
+
+=== story.js.akt-2-das-sieb.1
+--- de
+zu heiß ab ${Z.hz_innen}×
+--- en
+too hot above ${Z.hz_innen}×
+
+=== story.js.akt-2-das-sieb.2
+--- de
+über 3 Erdradien: kein fester Boden
+--- en
+above 3 Earth radii: no solid ground
+
+=== story.js.akt-2-das-sieb.3
+--- de
+1,6 bis 3: Grauzone
+--- en
+1.6 to 3: gray zone
+
+=== story.js.akt-2-das-sieb.4
+--- de
+1,6 bis 3 Erdradien: Grauzone, senkt nur die Chance
+--- en
+1.6 to 3 Earth radii: gray zone, only lowers the chance
+
+=== story.js.akt-2-das-sieb.5
+--- de
+zu kalt unter ${Z.hz_aussen}×
+--- en
+too cold below ${Z.hz_aussen}×
+
+=== story.js.akt-2-das-sieb.6
+--- de
+im Rennen
+--- en
+in the race
+
+=== story.js.akt-2-das-sieb.7
+--- de
+noch im Rennen
+--- en
+still in the race
+
+=== story.js.akt-2-das-sieb.8
+--- de
+<b>${p[F.name]}</b><br><span class="l">${KL_TEXT[p[F.kl]]} · Chance</span> ${p[F.ch]} %<br><span class="l">Radius</span> ${fmtG(p[F.r])}${geschaetzt(p) ? ' <span class="l">(geschätzt)</span>' : ""} <span class="l">· Licht</span> ${fmtG(p[F.s])}×
+--- en
+<b>${p[F.name]}</b><br><span class="l">${KL_TEXT[p[F.kl]]} · chance</span> ${p[F.ch]}%<br><span class="l">Radius</span> ${fmtG(p[F.r])}${geschaetzt(p) ? ' <span class="l">(geschätzt)</span>' : ""} <span class="l">· light</span> ${fmtG(p[F.s])}×
+
+=== story.js.akt-2-das-sieb.9
+--- de
+ <span class="l">(geschätzt)</span>
+--- en
+ <span class="l">(estimated)</span>
+
+=== story.js.akt-2-das-sieb.10
+--- de
+Noch im Rennen: ${fmt(rest[0])}
+--- en
+Still in the race: ${fmt(rest[0])}
+
+=== story.js.akt-2-das-sieb.11
+--- de
+Noch im Rennen: ${fmt(rest[i+1])} von ${fmt(N)} · Grenzen für einen Stern wie die Sonne
+--- en
+Still in the race: ${fmt(rest[i+1])} of ${fmt(N)} · limits for a star like the Sun
+
+=== story.js.akt-2-das-sieb.12
+--- de
+Im Rennen: ${fmt(a(9))} Kandidaten und ${fmt(a(8))} „eher nicht“ · ${fmt(a(7))} nicht bewertbar
+--- en
+In the race: ${fmt(a(9))} candidates and ${fmt(a(8))} “unlikely” · ${fmt(a(7))} not assessable
+
+=== story.js.akt-3-die-schwerkraft.1
+--- de
+Masse (Erde = 1)
+--- en
+Mass (Earth = 1)
+
+=== story.js.akt-3-die-schwerkraft.2
+--- de
+Gestein bis 25 Erdmassen
+--- en
+Rock up to 25 Earth masses
+
+=== story.js.akt-3-die-schwerkraft.3
+--- de
+Gestein bis etwa 25 Erdmassen beobachtet
+--- en
+Rock observed up to about 25 Earth masses
+
+=== story.js.akt-3-die-schwerkraft.4
+--- de
+Gesteinslinie
+--- en
+Rocky line
+
+=== story.js.akt-3-die-schwerkraft.5
+--- de
+<b>${p[F.name]}</b><br><span class="l">Kandidat · Schwerkraft</span> ${fmtG(p[F.g])} g
+--- en
+<b>${p[F.name]}</b><br><span class="l">Candidate · gravity</span> ${fmtG(p[F.g])} g
+
+=== story.js.akt-3-die-schwerkraft.6
+--- de
+${kd.length} Kandidaten mit gemessener Masse und Radius
+--- en
+${kd.length} candidates with measured mass and radius
+
+=== story.js.akt-4-chance-mal-qualit-.1
+--- de
+Chance: Anteil der Fassungen ohne Ausschluss
+--- en
+Chance: share of draws without exclusion
+
+=== story.js.akt-4-chance-mal-qualit-.2
+--- de
+Qualität (Erde = 100)
+--- en
+Quality (Earth = 100)
+
+=== story.js.akt-4-chance-mal-qualit-.3
+--- de
+Erwartungswert 25
+--- en
+Expected score 25
+
+=== story.js.akt-4-chance-mal-qualit-.4
+--- de
+Kandidat ab 50 %
+--- en
+Candidate ≥ 50%
+
+=== story.js.akt-4-chance-mal-qualit-.7
+--- de
+<b>${p[F.name]}</b><br><span class="l">Chance</span> ${p[F.ch]} % <span class="l">· Qualität</span> ${fmtN(p[F.q],0)}<br><span class="l">Erwartungswert</span> ${fmtN(p[F.e],0)} <span class="l">· ${DL_TEXT[p[F.dl]]}</span>
+--- en
+<b>${p[F.name]}</b><br><span class="l">Chance</span> ${p[F.ch]}% <span class="l">· quality</span> ${fmtN(p[F.q],0)}<br><span class="l">Expected score</span> ${fmtN(p[F.e],0)} <span class="l">· ${DL_TEXT[p[F.dl]]}</span>
+
+=== story.js.akt-5-die-rangliste.1
+--- de
+Lichtjahre
+--- en
+light-years
+
+=== story.js.akt-5-die-rangliste.2
+--- de
+Entfernung in Lichtjahren
+--- en
+Distance in light-years
+
+=== story.js.akt-5-die-rangliste.3
+--- de
+<b>${r.name}</b> <span class="l">· Stern der Klasse ${r.stern}</span><br><span class="l">Chance</span> ${r.chance} % <span class="l">· Qualität</span> ${fmtN(r.qual,0)} <span class="l">(${fmtN(r.q05,0)} bis ${fmtN(r.q95,0)})</span><br><span class="l">Schwerkraft</span> ${fmtG(r.g)} g <span class="l">· ${r.gemessen ? "gemessen" : "geschätzt"}</span>
+--- en
+<b>${r.name}</b> <span class="l">· class ${r.stern} star</span><br><span class="l">Chance</span> ${r.chance}% <span class="l">· quality</span> ${fmtN(r.qual,0)} <span class="l">(${fmtN(r.q05,0)} to ${fmtN(r.q95,0)})</span><br><span class="l">Gravity</span> ${fmtG(r.g)} g <span class="l">· ${r.gemessen ? "gemessen" : "geschätzt"}</span>
+
+=== story.js.akt-5-die-rangliste.4
+--- de
+gemessen
+--- en
+measured
+
+=== story.js.akt-5-die-rangliste.5
+--- de
+geschätzt
+--- en
+estimated
+
+=== story.js.akt-5-die-rangliste.6
+--- de
+Erwartungswert = Chance × Qualität · Erde = ${Z.erde_note}
+--- en
+Expected score = chance × quality · Earth = ${Z.erde_note}
+
+=== story.js.akt-5-die-rangliste.7
+--- de
+Ohne Atmosphärennote · Strich: Wert mit Atmosphärennote
+--- en
+Without atmosphere score · tick: value with atmosphere score
+
+=== story.js.akt-5-die-rangliste.8
+--- de
+Anteil von ${Z.gewichte_ziehungen} anderen Gewichtungen, in denen der Planet unter den ersten zehn bleibt
+--- en
+Share of ${Z.gewichte_ziehungen} other weightings in which the planet stays in the top ten
+
+=== story.js.probe-am-sonnensystem.1
+--- de
+besteht
+--- en
+passes
+
+=== story.js.shortlist-als-karten-vor.1
+--- de
+Atmo­sphäre
+--- en
+Atmo­sphere
+
+=== story.js.shortlist-als-karten-vor.2
+--- de
+Schwer­kraft
+--- en
+Grav­ity
+
+=== story.js.shortlist-als-karten-vor.3
+--- de
+A · Kern
+--- en
+A · Core
+
+=== story.js.shortlist-als-karten-vor.4
+--- de
+B · erweitert
+--- en
+B · Extended
+
+=== story.js.shortlist-als-karten-vor.5
+--- de
+C · beobachten
+--- en
+C · Watch
+
+=== story.js.shortlist-als-karten-vor.6
+--- de
+ohne Stufe
+--- en
+no tier
+
+=== story.js.shortlist-als-karten-vor.7
+--- de
+roter Zwerg (M)
+--- en
+Red dwarf (M)
+
+=== story.js.shortlist-als-karten-vor.8
+--- de
+oranger Zwerg (K)
+--- en
+Orange dwarf (K)
+
+=== story.js.shortlist-als-karten-vor.9
+--- de
+sonnenähnlich (G)
+--- en
+Sun-like (G)
+
+=== story.js.shortlist-als-karten-vor.10
+--- de
+heller (F)
+--- en
+Brighter (F)
+
+=== story.js.shortlist-als-karten-vor.11
+--- de
+sehr heiß (A/B)
+--- en
+Very hot (A/B)
+
+=== story.js.shortlist-als-karten-vor.12
+--- de
+Stern unbekannt
+--- en
+Star unknown
+
+=== story.js.shortlist-als-karten-vor.13
+--- de
+Existenz umstritten
+--- en
+existence disputed
+
+=== story.js.shortlist-als-karten-vor.14
+--- de
+Einstrahlung widersprüchlich
+--- en
+insolation values conflict
+
+=== story.js.shortlist-als-karten-vor.15
+--- de
+Bahnform unbekannt
+--- en
+orbit shape unknown
+
+=== story.js.shortlist-als-karten-vor.16
+--- de
+nur Mindestmasse
+--- en
+minimum mass only
+
+=== story.js.shortlist-als-karten-vor.17
+--- de
+Fehler angenommen
+--- en
+error assumed
+
+=== story.js.shortlist-als-karten-vor.18
+--- de
+Dichte unplausibel
+--- en
+implausible density
+
+=== story.js.shortlist-als-karten-vor.19
+--- de
+Grenzfall bei 50 %
+--- en
+borderline at 50%
+
+=== story.js.shortlist-als-karten-vor.20
+--- de
+Qualität nicht belastbar
+--- en
+quality not reliable
+
+=== story.js.shortlist-als-karten-vor.21
+--- de
+größtes Risiko: kein Gestein (${100-k.felsig} %)
+--- en
+biggest risk: not rocky (${100-k.felsig}%)
+
+=== story.js.shortlist-als-karten-vor.22
+--- de
+größtes Risiko: zu heiß
+--- en
+biggest risk: too hot
+
+=== story.js.shortlist-als-karten-vor.23
+--- de
+größtes Risiko: zu kalt
+--- en
+biggest risk: too cold
+
+=== story.js.shortlist-als-karten-vor.24
+--- de
+größtes Risiko: Stern
+--- en
+biggest risk: star
+
+=== story.js.shortlist-als-karten-vor.25
+--- de
+größtes Risiko: Schwerkraft
+--- en
+biggest risk: gravity
+
+=== story.js.shortlist-als-karten-vor.26
+--- de
+größtes Risiko: kein fester Boden
+--- en
+biggest risk: no solid ground
+
+=== story.js.shortlist-als-karten-vor.27
+--- de
+größtes Risiko: luftlos
+--- en
+biggest risk: airless
+
+=== story.js.shortlist-als-karten-vor.28
+--- de
+Vorschlag: Stufe A, Mindestgüte 50
+--- en
+Proposal: tier A, minimum score 50
+
+=== story.js.shortlist-als-karten-vor.29
+--- de
+alle der Stufe A
+--- en
+all of tier A
+
+=== story.js.shortlist-als-karten-vor.30
+--- de
+Stufen A bis C
+--- en
+Tiers A to C
+
+=== story.js.shortlist-als-karten-vor.31
+--- de
+alle bewertbaren
+--- en
+all assessable
+
+=== story.js.shortlist-als-karten-vor.32
+--- de
+ohne Atmosphärennote
+--- en
+without atmosphere score
+
+=== story.js.shortlist-als-karten-vor.33
+--- de
+Schwerkraft nah an 1 g
+--- en
+Gravity close to 1 g
+
+=== story.js.shortlist-als-karten-vor.34
+--- de
+Name
+--- en
+Name
+
+=== story.js.shortlist-als-karten-vor.35
+--- de
+<span class="tag">wahrscheinlich gezeitengebunden</span>
+--- en
+<span class="tag">probably tidally locked</span>
+
+=== story.js.shortlist-als-karten-vor.36
+--- de
+<small>${STERN_NAME[k.stern || ""]} · Rang ${L[6]} von ${fmt(K.length)}${k.jahr ? " · entdeckt "+k.jahr : ""}</small>
+--- en
+<small>${STERN_NAME[k.stern || ""]} · rank ${L[6]} of ${fmt(K.length)}${k.jahr ? " · entdeckt "+k.jahr : ""}</small>
+
+=== story.js.shortlist-als-karten-vor.37
+--- de
+<span class="kc-lab">Entfernung</span>
+--- en
+<span class="kc-lab">Distance</span>
+
+=== story.js.shortlist-als-karten-vor.38
+--- de
+<span class="kc-lab">Erwartungswert</span>
+--- en
+<span class="kc-lab">Expected score</span>
+
+=== story.js.shortlist-als-karten-vor.39
+--- de
+${fmtN(L[3],0)}<span>von 100</span>
+--- en
+${fmtN(L[3],0)}<span>of 100</span>
+
+=== story.js.shortlist-als-karten-vor.40
+--- de
+${skala(L[3], L[4], L[5])}
+        <span class="kc-sp">${fmtN(L[4],0)} bis ${fmtN(L[5],0)} über die sechs Rechnungen · ohne Atmosphärennote ${L[15] == null ? "–" : fmtN(L[15],0)}</span>
+--- en
+${skala(L[3], L[4], L[5])}
+        <span class="kc-sp">${fmtN(L[4],0)} to ${fmtN(L[5],0)} across the six calculations · without atmosphere score ${L[15] == null ? "–" : fmtN(L[15],0)}</span>
+
+=== story.js.shortlist-als-karten-vor.41
+--- de
+<span class="kc-lab">Chance</span>
+--- en
+<span class="kc-lab">Chance</span>
+
+=== story.js.shortlist-als-karten-vor.42
+--- de
+${skala(L[0], L[1], L[2])}
+        <span class="kc-sp">${L[1]} bis ${L[2]} % je nach Gesteinsannahme</span>
+--- en
+${skala(L[0], L[1], L[2])}
+        <span class="kc-sp">${L[1]} to ${L[2]}% depending on the rocky assumption</span>
+
+=== story.js.shortlist-als-karten-vor.43
+--- de
+<span class="kc-lab">Schwerkraft <span class="kc-art${L[11] ? " gemessen" : ""}">${L[11] ? "gemessen" : "geschätzt"}</span></span>
+--- en
+<span class="kc-lab">Gravity <span class="kc-art${L[11] ? " gemessen" : ""}">${L[11] ? "gemessen" : "geschätzt"}</span></span>
+
+=== story.js.shortlist-als-karten-vor.44
+--- de
+Datenhinweise: ${hw.length ? hw.map(h=>`<span class="h">${h}</span>`).join("") : "<b>keine</b>"}
+--- en
+Data notes: ${hw.length ? hw.map(h=>`<span class="h">${h}</span>`).join("") : "<b>keine</b>"}
+
+=== story.js.shortlist-als-karten-vor.45
+--- de
+Qualität und Teilnoten
+--- en
+Quality and sub-scores
+
+=== story.js.shortlist-als-karten-vor.46
+--- de
+<span>Qualität</span>
+--- en
+<span>Quality</span>
+
+=== story.js.shortlist-als-karten-vor.47
+--- de
+Radius <b>${fmtG(P[k.i][F.r])}</b> · Masse <b>${fmtG(k.m)}</b> · Licht <b>${fmtG(P[k.i][F.s])}×</b>
+--- en
+Radius <b>${fmtG(P[k.i][F.r])}</b> · mass <b>${fmtG(k.m)}</b> · light <b>${fmtG(P[k.i][F.s])}×</b>
+
+=== story.js.shortlist-als-karten-vor.48
+--- de
+ · entdeckt 
+--- en
+ · discovered 
+
+=== story.js.shortlist-als-karten-vor.49
+--- de
+<span class="kc-stufe">keine Stufe</span>
+--- en
+<span class="kc-stufe">no tier</span>
+
+=== story.js.shortlist-als-karten-vor.50
+--- de
+unbekannt
+--- en
+unknown
+
+=== story.js.shortlist-als-karten-vor.51
+--- de
+<span>Lichtjahre</span>
+--- en
+<span>light-years</span>
+
+=== story.js.shortlist-als-karten-vor.52
+--- de
+Spanne ${dez(L[13])} bis ${dez(L[14])} Lj
+--- en
+range ${dez(L[13])} to ${dez(L[14])} ly
+
+=== story.js.shortlist-als-karten-vor.53
+--- de
+ohne Fehlerangabe
+--- en
+no error given
+
+=== story.js.shortlist-als-karten-vor.54
+--- de
+ gemessen
+--- en
+ gemessen
+
+=== story.js.shortlist-als-karten-vor.55
+--- de
+${fmtG(L[9])} bis ${fmtG(L[10])} g
+--- en
+${fmtG(L[9])} to ${fmtG(L[10])} g
+
+=== story.js.shortlist-als-karten-vor.56
+--- de
+ohne Spanne
+--- en
+no range
+
+=== story.js.shortlist-als-karten-vor.57
+--- de
+<b>keine</b>
+--- en
+<b>none</b>
+
+=== story.js.shortlist-als-karten-vor.58
+--- de
+ bis 
+--- en
+ to 
+
+=== story.js.shortlist-als-karten-vor.59
+--- de
+Chance ab ${chance.value} %
+--- en
+Chance at least ${chance.value}%
+
+=== story.js.shortlist-als-karten-vor.60
+--- de
+Schwerkraft ${G_TEXT[S.g]}
+--- en
+Gravity ${G_TEXT[S.g]}
+
+=== story.js.shortlist-als-karten-vor.61
+--- de
+Masse und Radius gemessen
+--- en
+Mass and radius measured
+
+=== story.js.shortlist-als-karten-vor.62
+--- de
+ohne Gezeitenbindung
+--- en
+no tidal locking
+
+=== story.js.shortlist-als-karten-vor.63
+--- de
+Filter entfernen: ${esc(t)}
+--- en
+Remove filter: ${esc(t)}
+
+=== story.js.shortlist-als-karten-vor.64
+--- de
+alle aufheben
+--- en
+clear all
+
+=== story.js.shortlist-als-karten-vor.65
+--- de
+<b>${fmt(aktuell.length)}</b> von ${fmt(basis)} Planeten der Auswahl · davon <b>${fmt(nk)}</b> Kandidaten
+--- en
+<b>${fmt(aktuell.length)}</b> of ${fmt(basis)} planets in the selection · <b>${fmt(nk)}</b> of them candidates
+
+=== story.js.shortlist-als-karten-vor.66
+--- de
+Kein Planet erfüllt alle Bedingungen zugleich. Lockern Sie einen Filter oder erweitern Sie die Auswahl.
+--- en
+No planet meets all conditions at once. Loosen a filter or widen the selection.
+
+=== story.js.shortlist-als-karten-vor.67
+--- de
+Platz
+--- en
+Position
+
+=== story.js.shortlist-als-karten-vor.68
+--- de
+Erwartungswert min
+--- en
+Expected score min
+
+=== story.js.shortlist-als-karten-vor.69
+--- de
+Erwartungswert max
+--- en
+Expected score max
+
+=== story.js.shortlist-als-karten-vor.70
+--- de
+Erwartungswert ohne Atmosphaerennote
+--- en
+Expected score without atmosphere score
+
+=== story.js.shortlist-als-karten-vor.71
+--- de
+Chance %
+--- en
+Chance %
+
+=== story.js.shortlist-als-karten-vor.72
+--- de
+Chance streng %
+--- en
+Chance strict %
+
+=== story.js.shortlist-als-karten-vor.73
+--- de
+Chance grosszuegig %
+--- en
+Chance generous %
+
+=== story.js.shortlist-als-karten-vor.74
+--- de
+Rang
+--- en
+Rank
+
+=== story.js.shortlist-als-karten-vor.75
+--- de
+Rang bester
+--- en
+Rank best
+
+=== story.js.shortlist-als-karten-vor.76
+--- de
+Rang schlechtester
+--- en
+Rank worst
+
+=== story.js.shortlist-als-karten-vor.77
+--- de
+Qualitaet
+--- en
+Quality
+
+=== story.js.shortlist-als-karten-vor.78
+--- de
+Qualitaet von
+--- en
+Quality low
+
+=== story.js.shortlist-als-karten-vor.79
+--- de
+Qualitaet bis
+--- en
+Quality high
+
+=== story.js.shortlist-als-karten-vor.80
+--- de
+Entfernung Lichtjahre
+--- en
+Distance ly
+
+=== story.js.shortlist-als-karten-vor.81
+--- de
+Entfernung von
+--- en
+Distance ly min
+
+=== story.js.shortlist-als-karten-vor.82
+--- de
+Entfernung bis
+--- en
+Distance ly max
+
+=== story.js.shortlist-als-karten-vor.83
+--- de
+Schwerkraft g
+--- en
+Gravity g
+
+=== story.js.shortlist-als-karten-vor.84
+--- de
+Schwerkraft von
+--- en
+Gravity g low
+
+=== story.js.shortlist-als-karten-vor.85
+--- de
+Schwerkraft bis
+--- en
+Gravity g high
+
+=== story.js.shortlist-als-karten-vor.86
+--- de
+Schwerkraft gemessen
+--- en
+Gravity measured
+
+=== story.js.shortlist-als-karten-vor.87
+--- de
+Radius Erdradien
+--- en
+Radius Earth radii
+
+=== story.js.shortlist-als-karten-vor.88
+--- de
+Masse Erdmassen
+--- en
+Mass Earth masses
+
+=== story.js.shortlist-als-karten-vor.89
+--- de
+Einstrahlung Erde=1
+--- en
+Insolation Earth=1
+
+=== story.js.shortlist-als-karten-vor.90
+--- de
+Note 
+--- en
+Note 
+
+=== story.js.shortlist-als-karten-vor.91
+--- de
+Datenlage
+--- en
+Data basis
+
+=== story.js.shortlist-als-karten-vor.92
+--- de
+Gezeitenbindung wahrscheinlich
+--- en
+Tidal locking probable
+
+=== story.js.shortlist-als-karten-vor.93
+--- de
+Datenhinweise
+--- en
+Data notes
+
+=== story.js.shortlist-als-karten-vor.94
+--- de
+ja
+--- en
+yes
+
+=== story.js.shortlist-als-karten-vor.95
+--- de
+nein
+--- en
+no
+
+=== story.js.kapitel-selbst-sieben.1
+--- de
+zu den ${fmt(n)} Karten der Shortlist ↓
+--- en
+to the ${fmt(n)} cards of the shortlist ↓
+
+=== story.js.kapitel-selbst-sieben.2
+--- de
+Das Planeten-Sieb ließ sich nicht laden. Bitte die Seite neu laden.
+--- en
+The Planet Sieve could not be loaded. Please reload the page.
+
+=== story.js.kapitel-selbst-sieben.3
+--- de
+Das Planeten-Sieb lädt …
+--- en
+The Planet Sieve is loading …
+
+=== story.js.kapitel-navigation.2
+--- de
+Die Shortlist
+--- en
+The shortlist
+
+=== story.js.kapitel-navigation.3
+--- de
+Der Atlas
+--- en
+The atlas
+
+=== story.js.kapitel-navigation.4
+--- de
+Grenzen
+--- en
+Limitations
+
+=== story.js.kapitel-navigation.5
+--- de
+Methoden & Daten
+--- en
+Methods & data
+
+=== story.js.atlas.1
+--- de
+${fmt(rows.length)} von ${fmt(P.length)} Planeten
+--- en
+${fmt(rows.length)} of ${fmt(P.length)} planets
+
+=== story.js.atlas.2
+--- de
+ · Katalogwerte unplausibel
+--- en
+ · implausible catalog values
+
+=== story.js.atlas.3
+--- de
+mehrere Grenzen zusammen
+--- en
+several limits combined
+
+=== story.js.atlas.4
+--- de
+Angaben fehlen
+--- en
+values missing
+
+=== story.js.atlas.5
+--- de
+ Lj
+--- en
+ ly
+
+# ---------------------------------------------------------------- gleiche deutsche Wörter, anderer Ort
+# Als Name eines Kriteriums (Tabelle im Appendix, Gründe im Atlas und in der Probe) klein, als Teilnote/Filter groß.
+=== story.stern.kriterium
+--- de
+Stern
+--- kontext
+^(gl-sieb|js\.helpers|js\.probe)
+--- en
+star
+
+=== story.schwerkraft.kriterium
+--- de
+Schwerkraft
+--- kontext
+^(gl-sieb|js\.probe)
+--- en
+gravity
+
+# ---------------------------------------------------------------- Code (wird vor der Übersetzung im deutschen Quelltext ersetzt)
+=== story.code.sprache [code]
+--- de
+<html lang="de">
+--- en
+<html lang="en">
+
+=== story.code.canonical [code]
+--- de
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/zweite-erde-story.html">
+--- en
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/zweite-erde-story_en.html">
+
+=== story.code.zahlenformat [code]
+--- de
+toLocaleString("de-DE"
+--- en
+toLocaleString("en-US"
+
+=== story.code.sortierung [code]
+--- de
+"de", {numeric:true}
+--- en
+"en", {numeric:true}
+
+=== story.code.erde [code]
+--- de
+const e = REF.Erde;
+--- en
+const e = REF.Earth;
+
+=== story.code.csv-zahl [code]
+--- de
+const de = v => v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : `"${String(v).replace(/"/g,'""')}"`;
+--- en
+const de = v => v == null ? "" : typeof v === "number" ? String(v) : `"${String(v).replace(/"/g,'""')}"`;
+
+=== story.code.csv-trenner-kopf [code]
+--- de
+new Blob(["﻿" + kopf.join(";")
+--- en
+new Blob(["﻿" + kopf.join(",")
+
+=== story.code.csv-trenner-zeile [code]
+--- de
+hinweise(k).join(", ")].map(de).join(";"); });
+--- en
+hinweise(k).join(", ")].map(de).join(","); });
+
+=== story.code.csv-teilnoten [code]
+--- de
+DATA.teilnoten.map(k=>"Note "+k)
+--- en
+DATA.teilnoten.map(k=>"Score "+{klima:"climate",atmosphaere:"atmosphere",schwerkraft:"gravity",bahn:"orbit",stern:"star"}[k])
+
+=== story.code.csv-datei [code]
+--- de
+a.download = "zweite-erde-shortlist.csv"
+--- en
+a.download = "second-earth-shortlist.csv"
+
+=== story.code.sieb-dateien [code]
+--- de
+data-laden="assets/zweite-erde/sieb-daten.js?v=__SIEB_V__ assets/zweite-erde/sieb.js?v=__SIEB_V__"
+--- en
+data-laden="assets/zweite-erde/sieb-daten.js?v=__SIEB_V__ assets/zweite-erde/sieb-labels.en.js?v=__SIEB_V__ assets/zweite-erde/sieb.en.js?v=__SIEB_V__"
+
+# Prozentzeichen ohne Leerzeichen (95% statt 95 %), wo die Zahl im Code zusammengesetzt wird
+=== story.code.prozent-achse [code]
+--- de
+txt(g, x(v), H-M.b+20, v+" %"
+--- en
+txt(g, x(v), H-M.b+20, v+"%"
+
+=== story.code.prozent-rangliste [code]
+--- de
+o.r.top10 + " %"
+--- en
+o.r.top10 + "%"
+
+=== story.code.prozent-karte [code]
+--- de
+<div class="wert">${L[0]} %</div>
+--- en
+<div class="wert">${L[0]}%</div>
+
+=== story.code.prozent-regler [code]
+--- de
+chanceOut.textContent = chance.value + " %";
+--- en
+chanceOut.textContent = chance.value + "%";
+
+=== story.code.prozent-atlas [code]
+--- de
+num(p[F.ch], v=>v+" %")
+--- en
+num(p[F.ch], v=>v+"%")
+
+=== story.gl-note.15
+--- de
+0,30
+--- en
+0.30
+
+=== story.gl-note.16
+--- de
+0,25
+--- en
+0.25
+
+=== story.gl-note.17
+--- de
+0,20
+--- en
+0.20
+
+=== story.gl-note.18
+--- de
+0,15
+--- en
+0.15
+
+=== story.gl-note.19
+--- de
+0,10
+--- en
+0.10
+
+# ---------------------------------------------------------------- Beschriftungen in den Diagrammen, die im Englischen länger sind
+# Akt 2, Handy: „too cold below 0.32×“ ragt über den rechten Rand; auf dem Handy kürzer (neuer Text wird übersetzt).
+=== story.code.zu-kalt-handy [code vorher]
+--- de
+`zu kalt unter ${Z.hz_aussen}×`
+--- en
+(MOB ? `zu kalt < ${Z.hz_aussen}×` : `zu kalt unter ${Z.hz_aussen}×`)
+
+=== story.js.akt-2-das-sieb.kalt-handy
+--- de
+zu kalt < ${Z.hz_aussen}×
+--- en
+too cold <${Z.hz_aussen}×
+
+# Akt 4, breites Fenster: „Earth“ ist länger als „Erde“ und würde am rechten Rand abgeschnitten; links vom Kreis setzen.
+=== story.code.erde-akt4 [code]
+--- de
+else txt(g, x(c)+9, y(q)+4, n, {"font-size":12, class:"lab-strong"});
+--- en
+else txt(g, x(c)+(n==="Earth"?-9:9), y(q)+4, n, {"font-size":12, class:"lab-strong", "text-anchor":n==="Earth"?"end":"start"});
+
+=== gleich
+--- liste
+Appendix
+IntersectionObserver
+Jupiter
+Kepler-22 b
+Kepler-452 b
+Mars
+Saturn
+Start
+Transit · ${Z.n_transit}
+Uranus
+Venus

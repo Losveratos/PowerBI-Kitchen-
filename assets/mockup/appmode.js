@@ -66,7 +66,7 @@
   .bm-warn{margin:8px 0 0;padding:8px 10px;border-radius:8px;border:1px solid #E6C86E;background:#FFF8DC;color:#5A4500;font-size:12px;line-height:1.4}
   .bm-warn.info{border-color:#B9D8D2;background:#EAF5F3;color:#16453E}
   /* Tab-Leiste unten (navPos 'tabs', Handy-Format) */
-  .zone.footer.tabs{padding:0;gap:0;justify-content:stretch;align-items:stretch;background:var(--tile-bg,#fff);border-top:1px solid #E3E1D8;color:#6B7280}
+  .zone.footer.tabs{padding:0;gap:0;justify-content:stretch;align-items:stretch;background:var(--tile-bg,#fff);border-top:1px solid var(--ft-line,#E3E1D8);color:#6B7280}
   .zone.footer.tabs .tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4px * var(--ui));font-size:calc(10.5px * var(--ui));position:relative}
   .zone.footer.tabs .tab i{width:calc(18px * var(--ui));height:calc(18px * var(--ui));border-radius:calc(5px * var(--ui));border:calc(1.5px * var(--ui)) solid currentColor;opacity:.55}
   .zone.footer.tabs .tab b{font-weight:500;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -147,7 +147,7 @@
   .topbar .btn,#btnExport{white-space:nowrap}
   #btnExport{flex:none}
   /* Bis 1640 px (M10): Version nur im Tooltip der Marke, engere Abstände; so bleibt die Kopfzeile bei 1440 px auch mit „Alle Optionen“ einzeilig */
-  @media (max-width:1640px){.topbar input.name{flex:0 1 130px;width:130px;min-width:90px}.topbar{gap:4px;padding-left:10px;padding-right:10px}.topbar .btn{padding-left:7px;padding-right:7px}#btnTour .mkt-lbl{display:none}.brand small{display:none}.brand{margin-right:2px}.simple-sw .seg{padding:3px 7px}}
+  @media (max-width:1640px){.topbar input.name{flex:0 1 130px;width:130px;min-width:90px}.topbar{gap:4px;padding-left:10px;padding-right:10px}.topbar .btn{padding-left:7px;padding-right:7px}.brand small{display:none}.brand{margin-right:2px}.simple-sw .seg{padding:3px 7px}}
   body.simple .px-adv,body.simple #btnImportTmdl,body.simple #dsTypo,body.simple #dsA11y,body.simple #secNav,body.simple #btnDiff,body.simple #btnGridCheck,body.simple #btnGridCheck2,body.simple #btnSplitRoot,body.simple .tab[data-tab="report"],
   body.simple:not([data-target="app"]) #dsFormat .field:has(#spPixel),body.simple #dsFormat .field:has(#spMargin),body.simple #dsFormat .grid3:has(#spMargin),body.simple #dsFormat .field:has(#defScenario),body.simple #uiScaleInfo,
   body.simple #secHeader .field:has(#hdNav),body.simple #secHeader .toggle:has(#hdNavAuto),body.simple #secHeader .grid2:has(#hdH),
@@ -432,8 +432,11 @@
     } else if (which === 'clean') {
       const hd = S().chrome.header; if (d.scheme !== 'clean') d.logoBefore = hd.logoPos || 'left';
       d.scheme = 'clean'; Object.assign(d, CLEAN); hd.logoPos = 'none';
+      // Zonen (0.15.0): neutrale Grautöne wie „Hell und fein", Ecken und flache Kacheln bleiben von „Klar"
+      if (MK.surface) { const fz = MK.surface.preset('fine', d); d.zones = Object.assign({}, fz.zones, { tileLine: fz.zones.tileLine }); d.surface = 'custom'; }
     } else {
       d.scheme = 'kitchen'; Object.assign(d, KITCHEN);
+      if (MK.surface) { const kz = MK.surface.preset('kitchen', d); d.zones = Object.assign({}, kz.zones); d.surface = 'kitchen'; }
     }
     // Verlässt man „Klar", kommen Rahmen, Rundung, Teal/Rot und das Logo zurück
     if (which !== 'clean' && d.logoBefore !== undefined) { Object.assign(d, KITCHEN_LOOK); S().chrome.header.logoPos = d.logoBefore || 'left'; delete d.logoBefore; }
@@ -446,7 +449,7 @@
       <button type="button" class="sch-card" data-scheme="brand"><span class="sch-sw" id="schBrandSw"></span><b id="schBrandName"></b><small id="schBrandSub"></small></button>
     </div>
     <div class="sch-row"><button type="button" class="btn sm" id="schLoad" data-i18n="scheme.load" data-i18n-title="scheme.loadTip"></button><input type="file" id="schFile" accept=".json,.txt,.css,.scss,.xml,application/json,text/plain" hidden></div>
-    <div class="sch-row"><input class="ctl" id="schHex" data-i18n-ph="scheme.hexPh" spellcheck="false"><button type="button" class="btn sm" id="schHexGo" data-i18n="scheme.apply"></button></div>
+    <div class="sch-row"><input class="ctl" id="schHex" data-i18n-ph="scheme.hexPh" data-i18n-aria="a11y.schHex" spellcheck="false"><button type="button" class="btn sm" id="schHexGo" data-i18n="scheme.apply"></button></div>
     <div id="schDetail" hidden>
       <div class="sch-row"><input class="ctl" id="schName" data-i18n-ph="scheme.namePh"></div>
       <p class="sch-lbl" data-i18n="scheme.head"></p><div class="sch-pick" id="schHead"></div>
@@ -686,7 +689,7 @@
     try { localStorage.setItem(SIMPLE_LS, on ? '1' : '0'); } catch (e) { /* privater Modus */ }
     ssw.setAttribute('aria-checked', on ? 'true' : 'false');
     // Stand der Reiter: liegt der aktive Reiter jetzt im Verborgenen, auf „Kachel" wechseln
-    const act = $('.tab.active'); if (on && act && getComputedStyle(act).display === 'none') MK.showTab('el');
+    const act = $('.panel.right .tabs .tab.active'); if (on && act && getComputedStyle(act).display === 'none') MK.showTab('el');
     if (!quiet) MK.toast(t(on ? 'simple.onToast' : 'simple.offToast'));
   }
   ssw.addEventListener('click', () => setSimple(!document.body.classList.contains('simple')));

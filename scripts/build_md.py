@@ -687,6 +687,22 @@ def h_step_card(conv: Converter, node: Node) -> str:
     return "\n\n".join(out)
 
 
+def h_step_code(conv: Converter, node: Node) -> str:
+    """`.step` mit eingebetteten `.codeblock`-Kästen (KitchenCoach-Seiten): Reihenfolge bleibt erhalten."""
+    base = h_step_card(conv, node)
+    lines = base.split("\n\n")[:1]
+    inner = node.children[-1] if node.children else None
+    for c in (inner.children if inner is not None else []):
+        if c.tag == "p":
+            t = conv.inline_children(c).strip()
+            if t:
+                lines.append(t)
+        elif "codeblock" in c.classes:
+            code = c.plain_text().strip()
+            lines.append("```\n" + code + "\n```")
+    return "\n\n".join(lines)
+
+
 # -- business-chart-builder-anleitung ---------------------------------------
 
 def h_live_link(conv: Converter, node: Node) -> str:
@@ -1538,6 +1554,34 @@ PAGES: list[dict] = [
     # --- Posts -------------------------------------------------------------
     {
         **POST_COMMON,
+        "drop": POST_COMMON["drop"] + [".lang", ".topbar", ".hero-fig"],
+        "custom": {**POST_COMMON["custom"], ".step": h_step_code, ".codeblock": h_code},
+        "basename": "kitchencoach",
+        "lang": "de",
+        "title": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
+        "append_md": (
+            "---\n\n"
+            "- HTML (maßgeblich): https://datenwgknowledgekitchen.com/kitchencoach.html\n"
+            "- Englische Fassung: [kitchencoach_en.html](../kitchencoach_en.html) · [kitchencoach_en.md](kitchencoach_en.md)\n"
+            "- Repo: https://github.com/Losveratos/powerbi-onboarding-coach\n"
+        ),
+    },
+    {
+        **POST_COMMON,
+        "drop": POST_COMMON["drop"] + [".lang", ".topbar", ".hero-fig"],
+        "custom": {**POST_COMMON["custom"], ".step": h_step_code, ".codeblock": h_code},
+        "basename": "kitchencoach_en",
+        "lang": "en",
+        "title": "KitchenCoach: Learn Power BI with your own data",
+        "append_md": (
+            "---\n\n"
+            "- HTML (authoritative): https://datenwgknowledgekitchen.com/kitchencoach_en.html\n"
+            "- German version: [kitchencoach.html](../kitchencoach.html) · [kitchencoach.md](kitchencoach.md)\n"
+            "- Repo: https://github.com/Losveratos/powerbi-onboarding-coach\n"
+        ),
+    },
+    {
+        **POST_COMMON,
         "basename": "ki-entwicklung-zehn-tage",
         "lang": "de",
         "title": "Zehn Tage bis zum marktfähigen Stand",
@@ -1726,6 +1770,64 @@ PAGES: list[dict] = [
             "- German: [fabscan.html](../fabscan.html) · [fabscan.md](fabscan.md)\n"
             "- README with all rules (German): [fabric-app-scanner/README.md](../fabric-app-scanner/README.md)\n"
             "- Toolchain: [fabric-app-werkzeugkette_en.md](fabric-app-werkzeugkette_en.md)\n"
+        ),
+    },
+    # --- dwg cli · Fabric App und Power-BI-Bericht aus einer App-Spec --------
+    # gleicher Aufbau wie die fabscan-Seite (header.intro, figure mit Inline-SVG, section.sec)
+    {
+        **FABSCAN_COMMON,
+        "basename": "dwg-cli",
+        "lang": "de",
+        "title": "dwg cli · Fabric App und Power-BI-Bericht aus einer App-Spec",
+        "append_md": (
+            "---\n\n"
+            "## Weitere Fassungen dieser Seite\n\n"
+            "- HTML (maßgeblich): https://datenwgknowledgekitchen.com/dwg-cli.html\n"
+            "- Englisch: [dwg-cli_en.html](../dwg-cli_en.html) · [dwg-cli_en.md](dwg-cli_en.md)\n"
+            "- Quellcode und README: https://github.com/Losveratos/dwg-cli\n"
+            "- Werkzeugkette: [fabric-app-werkzeugkette.md](fabric-app-werkzeugkette.md)\n"
+        ),
+    },
+    {
+        **FABSCAN_COMMON,
+        "basename": "dwg-cli_en",
+        "lang": "en",
+        "title": "dwg cli · A Fabric App and a Power BI report from one app spec",
+        "append_md": (
+            "---\n\n"
+            "## Other versions of this page\n\n"
+            "- HTML (authoritative): https://datenwgknowledgekitchen.com/dwg-cli_en.html\n"
+            "- German: [dwg-cli.html](../dwg-cli.html) · [dwg-cli.md](dwg-cli.md)\n"
+            "- Source and README: https://github.com/Losveratos/dwg-cli\n"
+            "- Toolchain: [fabric-app-werkzeugkette_en.md](fabric-app-werkzeugkette_en.md)\n"
+        ),
+    },
+    {
+        **FABSCAN_COMMON,
+        "basename": "dwg-cli-einstieg",
+        "lang": "de",
+        "title": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
+        "append_md": (
+            "---\n\n"
+            "## Weitere Fassungen dieser Seite\n\n"
+            "- HTML (maßgeblich): https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html\n"
+            "- Englisch: [dwg-cli-einstieg_en.html](../dwg-cli-einstieg_en.html) · [dwg-cli-einstieg_en.md](dwg-cli-einstieg_en.md)\n"
+            "- Als Folien: https://datenwgknowledgekitchen.com/talks/dwg-cli/?lang=de\n"
+            "- Werkzeugseite: [dwg-cli.md](dwg-cli.md)\n"
+        ),
+    },
+    {
+        **FABSCAN_COMMON,
+        "basename": "dwg-cli-einstieg_en",
+        "lang": "en",
+        "title": "dwg cli in short: sketch once, get the report and the app",
+        "append_md": (
+            "---\n\n"
+            "## Other versions of this page\n\n"
+            "- HTML (authoritative): https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html\n"
+            "- German: [dwg-cli-einstieg.html](../dwg-cli-einstieg.html) · [dwg-cli-einstieg.md](dwg-cli-einstieg.md)\n"
+            "- As slides: https://datenwgknowledgekitchen.com/talks/dwg-cli/\n"
+            "- Tool page: [dwg-cli_en.md](dwg-cli_en.md)\n"
         ),
     },
 ]

@@ -1,0 +1,251 @@
+{
+  "version": 2,
+  "name": "mockup · Overview",
+  "root": "Test.Report",
+  "stop_on_error": false,
+  "steps": [
+    {
+      "id": "format",
+      "op": "set",
+      "select": "Overview.Page/chrome_filter_bg.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#ECEBE5",
+        "outline.show": false,
+        "position.z": 0,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-2",
+      "op": "set",
+      "select": "Overview.Page/chrome_filter_rule.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#E3E1D8",
+        "outline.show": false,
+        "position.z": 1,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-3",
+      "op": "set",
+      "select": "Overview.Page/chrome_filter_title.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "FILTERS",
+        "text.default.fontSize": 12.5,
+        "text.default.fontColor": "#555C66",
+        "text.default.horizontalAlignment": "left",
+        "text.default.verticalAlignment": "middle",
+        "text.default.leftMargin": 0,
+        "text.default.rightMargin": 0,
+        "text.default.topMargin": 0,
+        "text.default.bottomMargin": 0,
+        "text.default.bold": true,
+        "position.z": 4,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-4",
+      "op": "set",
+      "select": "Overview.Page/chrome_footer_bg.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#F4F4F1",
+        "outline.show": false,
+        "position.z": 0,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-5",
+      "op": "set",
+      "select": "Overview.Page/chrome_footer_rule.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#E3E1D8",
+        "outline.show": false,
+        "position.z": 1,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-6",
+      "op": "set",
+      "select": "Overview.Page/chrome_footer_text.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "As of: YYYY-MM-DD · Source: DWH · Contact: Controlling",
+        "text.default.fontSize": 11.5,
+        "text.default.fontColor": "#555C66",
+        "text.default.horizontalAlignment": "left",
+        "text.default.verticalAlignment": "middle",
+        "text.default.leftMargin": 0,
+        "text.default.rightMargin": 0,
+        "text.default.topMargin": 0,
+        "text.default.bottomMargin": 0,
+        "position.z": 4,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-7",
+      "op": "set",
+      "select": "Overview.Page/chrome_header_bg.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#FFFFFF",
+        "outline.show": false,
+        "position.z": 0,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-8",
+      "op": "set",
+      "select": "Overview.Page/chrome_header_rule.Visual",
+      "set": {
+        "shape.tileShape": "rectangle",
+        "fill.show": true,
+        "fill.fillColor": "#E3E1D8",
+        "outline.show": false,
+        "position.z": 1,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-9",
+      "op": "set",
+      "select": "Overview.Page/chrome_header_subtitle.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "in k€ · YTD 2026",
+        "text.default.fontSize": 12.5,
+        "text.default.fontColor": "#57626D",
+        "text.default.horizontalAlignment": "left",
+        "text.default.verticalAlignment": "middle",
+        "text.default.leftMargin": 0,
+        "text.default.rightMargin": 0,
+        "text.default.topMargin": 0,
+        "text.default.bottomMargin": 0,
+        "position.z": 4,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-10",
+      "op": "set",
+      "select": "Overview.Page/chrome_header_title.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": false,
+        "text.show": true,
+        "text.default.text": "Management Report",
+        "text.default.fontSize": 19,
+        "text.default.fontColor": "#0F1E2E",
+        "text.default.horizontalAlignment": "left",
+        "text.default.verticalAlignment": "middle",
+        "text.default.leftMargin": 0,
+        "text.default.rightMargin": 0,
+        "text.default.topMargin": 0,
+        "text.default.bottomMargin": 0,
+        "text.default.bold": true,
+        "position.z": 4,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-11",
+      "op": "set",
+      "select": "Overview.Page/chrome_logo.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": true,
+        "outline.lineColor": "#0F1E2E",
+        "outline.transparency": 60,
+        "outline.weight": 1,
+        "shape.tileShape": "rectangleRounded",
+        "shape.rectangleRoundedCurve": 6,
+        "text.show": true,
+        "text.default.text": "LOGO",
+        "text.default.fontSize": 11.5,
+        "text.default.fontColor": "#6F7882",
+        "text.default.horizontalAlignment": "center",
+        "text.default.verticalAlignment": "middle",
+        "position.z": 4,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-12",
+      "op": "set",
+      "select": "Overview.Page/chrome_nav_1.Visual",
+      "set": {
+        "fill.show": true,
+        "fill.fillColor": "#C25A2D",
+        "outline.show": true,
+        "outline.lineColor": "#C25A2D",
+        "outline.weight": 1,
+        "text.default.fontColor": "#FFFFFF",
+        "shape.default.tileShape": "rectangleRounded",
+        "shape.default.rectangleRoundedCurve": 6,
+        "text.show": true,
+        "text.default.text": "Overview",
+        "text.default.fontSize": 13,
+        "text.default.horizontalAlignment": "center",
+        "text.default.verticalAlignment": "middle",
+        "position.z": 5,
+        "title.show": false
+      },
+      "continue_on_error": true
+    },
+    {
+      "id": "format-13",
+      "op": "set",
+      "select": "Overview.Page/chrome_nav_2.Visual",
+      "set": {
+        "fill.show": false,
+        "outline.show": true,
+        "outline.lineColor": "#0F1E2E",
+        "outline.transparency": 70,
+        "outline.weight": 1,
+        "text.default.fontColor": "#0F1E2E",
+        "shape.default.tileShape": "rectangleRounded",
+        "shape.default.rectangleRoundedCurve": 6,
+        "text.show": true,
+        "text.default.text": "Detail",
+        "text.default.fontSize": 13,
+        "text.default.horizontalAlignment": "center",
+        "text.default.verticalAlignment": "middle",
+        "position.z": 5,
+        "title.show": false
+      },
+      "continue_on_error": true
+    }
+  ]
+}

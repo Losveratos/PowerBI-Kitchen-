@@ -1,6 +1,6 @@
 # Checkliste vor dem Schreiben
 
-Mockup: **Management Report · Beispiel** · specVersion 2 (gelesen als v3) · Hash `02f4ddc3` · 2 Seite(n) · Canvas 1280×720 (uiScale ×1.0)
+Mockup: **Management Report · Beispiel** · specVersion 2 (gelesen als v4) · Hash `02f4ddc3` · 2 Seite(n) · Canvas 1280×720 (uiScale ×1.0)
 
 ## Berichtskopf
 

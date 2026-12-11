@@ -1,0 +1,418 @@
+{
+  "generated": "<zeitstempel>",
+  "tool": "mockup_to_pbir.py",
+  "spec": {
+    "name": "Vertrag · Power BI quer",
+    "specVersion": 4,
+    "specHash": "95942c58",
+    "lang": "de"
+  },
+  "report": "Test.Report",
+  "model": "<Modell>.SemanticModel",
+  "modelNote": "Der Modellname in der Spec („Demo · Controlling\") ist kein Name für `te -m` (das Mockup wurde auf einem Demo-Modell gezeichnet). `<Modell>.SemanticModel` durch den Ordnernamen des Semantikmodells im PBIP ersetzen, z. B. `Vertrieb.SemanticModel`.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "pages": [
+    {
+      "name": "Übersicht",
+      "dir": "Ubersicht",
+      "slug": "Ubersicht",
+      "visuals": 3,
+      "chrome": 24,
+      "ck": 7,
+      "deneb": 0
+    },
+    {
+      "name": "Übersicht · Ansicht 2",
+      "dir": "Ubersicht_Ansicht_2",
+      "slug": "Ubersicht_Ansicht_2",
+      "visuals": 3,
+      "chrome": 24,
+      "ck": 7,
+      "deneb": 0
+    }
+  ],
+  "rules": [
+    "Visualname = `id` aus der Spec (stabil über Läufe).",
+    "Vorhandene Visuals werden aktualisiert (delta-batch.json), nie neu angelegt.",
+    "Was im Bericht steht, aber nicht mehr im Mockup: nur melden, nie löschen.",
+    "Kein Schritt schreibt, bevor der Mensch den Plan freigegeben hat."
+  ],
+  "steps": [
+    {
+      "id": "shell",
+      "op": "confirm",
+      "page": null,
+      "idempotent": "reine Freigabe, schreibt nichts",
+      "delta": "Dem Menschen vorlegen: so sieht der Nachbau in Power BI aus. Wer es anders will, ändert das Mockup (z. B. Navigation ins Kopfband) und exportiert neu.",
+      "commands": [
+        "# Handy- und App-Teile, die Power BI nicht kennt (Nachbau, siehe navigation.md):",
+        "# SAVED_FILTERS: Gespeicherte Filter (2): je Filter ein Lesezeichen mit Datenzustand und eine Chip-Schaltfläche. Den Filterzustand setzt man in Desktop.",
+        "# VIEW_SWITCH: Ansichten-Schalter (1 Gruppe(n)): jede Ansicht eine eigene Seite, im Kopfband Schaltflächen `chrome_view_*` mit je einem Lesezeichen, das nur die Seite merkt.",
+        "# TILE_SWITCH: Visual-Wechsel an 2 Kachel(n): jede Fassung ein Visual am selben Platz, je Fassung ein Schaltersatz und ein Lesezeichen (Sichtbarkeit). Lesezeichen in Desktop einmal aktualisieren."
+      ],
+      "batch": null
+    },
+    {
+      "id": "backup",
+      "op": "backup",
+      "page": null,
+      "idempotent": "Legt eine weitere Sicherung an; mehrfach ausführen schadet nicht.",
+      "delta": "immer vor dem ersten schreibenden Schritt",
+      "commands": [
+        "pbir backup \"Test.Report\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "page:Ubersicht",
+      "op": "add_page",
+      "page": "Übersicht",
+      "idempotent": "Seite existiert bereits → diesen Schritt überspringen und stattdessen `pbir pages resize \"Test.Report/Übersicht.Page\" -w 1920 -h 1080`.",
+      "delta": "vorhandene Seite wird nie gelöscht",
+      "commands": [
+        "pbir add page \"Test.Report/Ubersicht.Page\" -n \"Übersicht\" -w 1920 -h 1080",
+        "pbir rm \"Test.Report/Übersicht.Page/Title.Visual\" -f"
+      ],
+      "batch": null
+    },
+    {
+      "id": "chrome:Ubersicht",
+      "op": "add_visuals",
+      "page": "Übersicht",
+      "idempotent": "Schlägt fehl, wenn die Chrome-Visuals schon existieren → dann delta-batch.json statt dieses Schritts.",
+      "delta": "delta-batch.json aktualisiert Position/Größe",
+      "commands": [
+        "pbir add visual \"Test.Report/Übersicht.Page\" --from-json \"<out>/Ubersicht/chrome-visuals.json\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "visuals:Ubersicht",
+      "op": "add_visuals",
+      "page": "Übersicht",
+      "idempotent": "Namen sind stabil; ein zweiter Lauf legt nichts doppelt an, sondern scheitert → delta-batch.json.",
+      "delta": "delta-batch.json aktualisiert Position, Größe und Bindung",
+      "commands": [
+        "pbir add visual \"Test.Report/Übersicht.Page\" --from-json \"<out>/Ubersicht/pbir-visuals.json\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "background:Ubersicht",
+      "op": "page_background",
+      "page": "Übersicht",
+      "idempotent": "Setzt eine feste Farbe — beliebig oft ausfuehrbar.",
+      "delta": "unveraendert im zweiten Lauf",
+      "commands": [
+        "pbir pages background \"Test.Report/Übersicht.Page\" --color \"#F4F4F1\" --transparency 0"
+      ],
+      "batch": null
+    },
+    {
+      "id": "format:Ubersicht",
+      "op": "batch",
+      "page": "Übersicht",
+      "idempotent": "Setzt Eigenschaften auf feste Werte — beliebig oft ausführbar.",
+      "delta": "unverändert im zweiten Lauf",
+      "commands": [
+        "pbir batch validate \"<out>/Ubersicht/chrome-batch.json\"",
+        "pbir batch plan \"<out>/Ubersicht/chrome-batch.json\" --root \"Test.Report\"",
+        "pbir batch run \"<out>/Ubersicht/chrome-batch.json\" --root \"Test.Report\""
+      ],
+      "batch": "Ubersicht/chrome-batch.json"
+    },
+    {
+      "id": "analysis:Ubersicht",
+      "op": "commands",
+      "page": "Übersicht",
+      "idempotent": "Sortierung und Untertitel ja; `pbir add filter` legt bei erneutem Lauf ggf. einen zweiten Filter an — vorher `pbir filters list` prüfen.",
+      "delta": "Top-N/Vorauswahl vor dem zweiten Lauf prüfen",
+      "commands": [
+        "bash \"<out>/Ubersicht/analysis-commands.sh\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "page:Ubersicht_Ansicht_2",
+      "op": "add_page",
+      "page": "Übersicht · Ansicht 2",
+      "idempotent": "Seite existiert bereits → diesen Schritt überspringen und stattdessen `pbir pages resize \"Test.Report/Übersicht · Ansicht 2.Page\" -w 1920 -h 1080`.",
+      "delta": "vorhandene Seite wird nie gelöscht",
+      "commands": [
+        "pbir add page \"Test.Report/Ubersicht_Ansicht_2.Page\" -n \"Übersicht · Ansicht 2\" -w 1920 -h 1080",
+        "pbir rm \"Test.Report/Übersicht · Ansicht 2.Page/Title.Visual\" -f"
+      ],
+      "batch": null
+    },
+    {
+      "id": "chrome:Ubersicht_Ansicht_2",
+      "op": "add_visuals",
+      "page": "Übersicht · Ansicht 2",
+      "idempotent": "Schlägt fehl, wenn die Chrome-Visuals schon existieren → dann delta-batch.json statt dieses Schritts.",
+      "delta": "delta-batch.json aktualisiert Position/Größe",
+      "commands": [
+        "pbir add visual \"Test.Report/Übersicht · Ansicht 2.Page\" --from-json \"<out>/Ubersicht_Ansicht_2/chrome-visuals.json\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "visuals:Ubersicht_Ansicht_2",
+      "op": "add_visuals",
+      "page": "Übersicht · Ansicht 2",
+      "idempotent": "Namen sind stabil; ein zweiter Lauf legt nichts doppelt an, sondern scheitert → delta-batch.json.",
+      "delta": "delta-batch.json aktualisiert Position, Größe und Bindung",
+      "commands": [
+        "pbir add visual \"Test.Report/Übersicht · Ansicht 2.Page\" --from-json \"<out>/Ubersicht_Ansicht_2/pbir-visuals.json\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "background:Ubersicht_Ansicht_2",
+      "op": "page_background",
+      "page": "Übersicht · Ansicht 2",
+      "idempotent": "Setzt eine feste Farbe — beliebig oft ausfuehrbar.",
+      "delta": "unveraendert im zweiten Lauf",
+      "commands": [
+        "pbir pages background \"Test.Report/Übersicht · Ansicht 2.Page\" --color \"#F4F4F1\" --transparency 0"
+      ],
+      "batch": null
+    },
+    {
+      "id": "format:Ubersicht_Ansicht_2",
+      "op": "batch",
+      "page": "Übersicht · Ansicht 2",
+      "idempotent": "Setzt Eigenschaften auf feste Werte — beliebig oft ausführbar.",
+      "delta": "unverändert im zweiten Lauf",
+      "commands": [
+        "pbir batch validate \"<out>/Ubersicht_Ansicht_2/chrome-batch.json\"",
+        "pbir batch plan \"<out>/Ubersicht_Ansicht_2/chrome-batch.json\" --root \"Test.Report\"",
+        "pbir batch run \"<out>/Ubersicht_Ansicht_2/chrome-batch.json\" --root \"Test.Report\""
+      ],
+      "batch": "Ubersicht_Ansicht_2/chrome-batch.json"
+    },
+    {
+      "id": "analysis:Ubersicht_Ansicht_2",
+      "op": "commands",
+      "page": "Übersicht · Ansicht 2",
+      "idempotent": "Sortierung und Untertitel ja; `pbir add filter` legt bei erneutem Lauf ggf. einen zweiten Filter an — vorher `pbir filters list` prüfen.",
+      "delta": "Top-N/Vorauswahl vor dem zweiten Lauf prüfen",
+      "commands": [
+        "bash \"<out>/Ubersicht_Ansicht_2/analysis-commands.sh\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "navigation",
+      "op": "commands",
+      "page": null,
+      "idempotent": "`pbir add bookmark` legt bei gleichem Namen keinen zweiten an (prüfen mit `pbir bookmarks list`).",
+      "delta": "Lesezeichen nur ergänzen, nie löschen",
+      "commands": [
+        "# Befehle in navigation.md — erst wenn alle Seiten stehen"
+      ],
+      "batch": null
+    },
+    {
+      "id": "annotate",
+      "op": "annotation",
+      "page": null,
+      "idempotent": "Gleicher Name überschreibt den Wert.",
+      "delta": "Beim nächsten Lauf mit `pbir annotations list \"Test.Report\" --json` vergleichen: gleicher Hash = nichts zu tun.",
+      "commands": [
+        "pbir add annotation \"Test.Report\" --name mockup-spec-hash --value \"95942c58\"",
+        "pbir add annotation \"Test.Report\" --name mockup-spec-name --value \"Vertrag · Power BI quer\""
+      ],
+      "batch": null
+    },
+    {
+      "id": "verify",
+      "op": "verify",
+      "page": null,
+      "idempotent": "reine Prüfung",
+      "delta": "immer",
+      "commands": [
+        "pbir validate \"Test.Report\" --fields",
+        "te validate -m \"<Modell>.SemanticModel\" --errors-only",
+        "python .claude/skills/mockup-to-powerbi/scripts/mockup_verify.py \"Test.Report\" \"<out>/acceptance.json\""
+      ],
+      "batch": null
+    }
+  ],
+  "todos": [
+    {
+      "code": "SORT_NOT_NATIVE",
+      "page": "Übersicht",
+      "visual": "mk_362ldc4",
+      "title": "Δ PL je Produktlinie",
+      "text": "Sortierung delta desc: Kachel ist kein natives Visual im Bericht (ChartKitchen/Deneb regeln das selbst)."
+    },
+    {
+      "code": "SORT_NOT_NATIVE",
+      "page": "Übersicht · Ansicht 2",
+      "visual": "mk_nwws2z3",
+      "title": "Δ PL je Produktlinie",
+      "text": "Sortierung delta desc: Kachel ist kein natives Visual im Bericht (ChartKitchen/Deneb regeln das selbst)."
+    }
+  ],
+  "issues": [],
+  "fieldParams": [],
+  "smallMultiples": [],
+  "customVisuals": [],
+  "typography": {
+    "basis": "1280px",
+    "scale": 1.0,
+    "k": 1.5,
+    "titlePt": 13.5,
+    "subtitlePt": 10.5,
+    "labelPt": 10,
+    "tileOverrides": [
+      {
+        "page": "Übersicht",
+        "visual": "mk_r5ps67t",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_hpt3oqw",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_5augdjo",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_xzyeqi7",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_07s584h",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_07s584h_v2",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_07s584h_v3",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht",
+        "visual": "mk_362ldc4",
+        "scale": 1.15,
+        "titlePt": 15.5
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_jo15zgm",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_ea133z2",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_3lns1gl",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_szkc6vz",
+        "scale": 0.9,
+        "titlePt": 12
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_umgpbsz",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_umgpbsz_v2",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_umgpbsz_v3",
+        "scale": 1.2,
+        "titlePt": 16
+      },
+      {
+        "page": "Übersicht · Ansicht 2",
+        "visual": "mk_nwws2z3",
+        "scale": 1.15,
+        "titlePt": 15.5
+      }
+    ]
+  },
+  "filter": {
+    "heading": null,
+    "text": null,
+    "slicers": [
+      {
+        "name": "Region",
+        "ref": "DimRegion.Region",
+        "type": "dropdown",
+        "format": {
+          "data.mode": "Dropdown"
+        }
+      },
+      {
+        "name": "Year",
+        "ref": "DimDate.Year",
+        "type": "list",
+        "format": {
+          "data.mode": "Basic",
+          "general.orientation": 0
+        }
+      }
+    ]
+  },
+  "navigation": {
+    "position": "header",
+    "footer": []
+  },
+  "shell": {
+    "phone": false,
+    "savedFilters": [
+      "Nord 2026",
+      "Alle Regionen"
+    ],
+    "differences": [
+      {
+        "code": "SAVED_FILTERS",
+        "text": "Gespeicherte Filter (2): je Filter ein Lesezeichen mit Datenzustand und eine Chip-Schaltfläche. Den Filterzustand setzt man in Desktop."
+      },
+      {
+        "code": "VIEW_SWITCH",
+        "text": "Ansichten-Schalter (1 Gruppe(n)): jede Ansicht eine eigene Seite, im Kopfband Schaltflächen `chrome_view_*` mit je einem Lesezeichen, das nur die Seite merkt."
+      },
+      {
+        "code": "TILE_SWITCH",
+        "text": "Visual-Wechsel an 2 Kachel(n): jede Fassung ein Visual am selben Platz, je Fassung ein Schaltersatz und ein Lesezeichen (Sichtbarkeit). Lesezeichen in Desktop einmal aktualisieren."
+      }
+    ]
+  }
+}

@@ -39,6 +39,8 @@ DOCS = [
     ("md/laender-indikatoren-explorer.md", "md/laender-indikatoren-explorer.md"),
     ("md/wohlstandsatlas.md", "md/wohlstandsatlas.md"),
     ("md/zwei-heimaten.md", "md/zwei-heimaten.md"),
+    ("md/zweite-erde-story.md", "md/zweite-erde-story.md"),
+    ("md/zweite-erde-story_en.md", "md/zweite-erde-story_en.md"),
     ("md/zugfahrten-europa.md", "md/zugfahrten-europa.md"),
     ("md/waermestreifen-3d.md", "md/waermestreifen-3d.md"),
     ("md/powerbi_praxis_pfad.md", "md/powerbi_praxis_pfad.md"),

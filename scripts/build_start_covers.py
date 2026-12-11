@@ -50,7 +50,7 @@ TEXTY = [
     "pdoom-ki-risiko.html", "power_bi_einsteiger_guide_v4.html", "powerbi_praxis_pfad.html",
     "blog/ibcs-reporting-power-bi.md", "visuals-sicherheit.html", "daten-wg-agenda.html",
     "business-chart-builder-anleitung.html", "mockupkitchen-post.html", "pnl-schnellstart.html",
-    "chartkitchen-schnellstart.html", "fabscan.html",
+    "chartkitchen-schnellstart.html", "fabscan.html", "dwg-cli.html",
 ]
 # Ressort-Farben (dunkel, hell) passend zu den Ressorts der Startseite
 RCOL = {

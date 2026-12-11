@@ -1,6 +1,6 @@
 # Checkliste vor dem Schreiben
 
-Mockup: **Custom-Visual-Testfall** · specVersion 3 (gelesen als v3) · Hash `customvis` · 1 Seite(n) · Canvas 1280×720 (uiScale ×1.0)
+Mockup: **Custom-Visual-Testfall** · specVersion 3 (gelesen als v4) · Hash `customvis` · 1 Seite(n) · Canvas 1280×720 (uiScale ×1.0)
 
 ## Berichtskopf
 

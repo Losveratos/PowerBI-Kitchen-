@@ -15,7 +15,7 @@
      node     tests/mockup/version.test.js (Version, Stempel, README, DE/EN), release.test.js (Release-Skript)
               und alle assets/mockup/*-test.js
      python   Skill mockup-to-powerbi (tests/run_tests.py), mockup-live --fast, test_page_order
-     browser  tests/mockup/smoke.test.js, e2e-pbir.test.js, standalone.test.js (Playwright + Chromium)
+     browser  tests/mockup/smoke.test.js, e2e-pbir.test.js, tmdl-import.test.js, dwg-bridge.test.js, standalone.test.js (Playwright + Chromium)
 
    Exit-Code 0 nur, wenn jede gestartete Stufe grün ist. Zusammenfassung zusätzlich als JSON unter
    tests/mockup/.artifacts/check-summary.json. Läuft aus jedem Verzeichnis. */
@@ -66,6 +66,8 @@ if (FULL) {
 const q = QUIET ? ['--quiet'] : [];
 stages.push({ name: 'smoke', group: 'browser', cmd: process.execPath, args: ['tests/mockup/smoke.test.js'].concat(q), timeout: 600 });
 stages.push({ name: 'e2e-pbir', group: 'browser', cmd: process.execPath, args: ['tests/mockup/e2e-pbir.test.js'].concat(q, CI ? ['--no-pbir'] : []), timeout: 900 });
+stages.push({ name: 'tmdl-import', group: 'browser', cmd: process.execPath, args: ['tests/mockup/tmdl-import.test.js'].concat(q), timeout: 300 });
+stages.push({ name: 'dwg-bridge', group: 'browser', cmd: process.execPath, args: ['tests/mockup/dwg-bridge.test.js'].concat(q), timeout: 300 });
 stages.push({ name: 'standalone', group: 'browser', cmd: process.execPath, args: ['tests/mockup/standalone.test.js'].concat(q), timeout: 600 });
 
 let run = stages;
