@@ -413,6 +413,7 @@
     help: {
       body: [
         '<p>MockupKitchen skizziert Berichtsseiten für Power BI und Fabric Apps, bevor jemand baut: im Workshop, am eigenen Rechner, ohne Anmeldung. Am Ende steht eine Spec, aus der Claude Code den Bericht oder die App baut. Alles bleibt in deinem Browser.</p>',
+        '<p>Ausführliche Doku: <a href="https://datenwgknowledgekitchen.com/mockupkitchen-doku.html" target="_blank" rel="noopener">MockupKitchen-Dokumentation</a>.</p>',
         '<h3>1 · Einstieg</h3>',
         '<p><b>Neu</b> öffnet den Einstieg mit drei Wegen: <b>Weiterarbeiten</b> am zuletzt gemerkten Stand (dazu eine andere Projektdatei öffnen oder einen Power-BI-Bericht als PBIP-Ordner einlesen), <b>Neu mit dem Assistenten</b> (Ziel, Auflösung, Daten, Use Case, Seiten, Filter, dann eine Vorschau) oder <b>direkt ins ganze Kitchen</b> mit einer leeren Seite oder einer Beispielseite. Ein geänderter Entwurf wird erst nach Rückfrage ersetzt.</p>',
         '<h3>2 · Einfach oder alle Optionen</h3>',
@@ -802,7 +803,7 @@
       an: {
         polarity: 'Polarität {v}', higher: 'größer = besser', lower: 'kleiner = besser', auto: ' (auto)',
         basis: 'Δ-Basis {b}{auto}, Δ {kinds}', unit: 'Einheit {u}', display: 'Anzeige {d}', decimals: '{n} Dezimalstellen',
-        sort: 'Sortierung {by} {dir}', topN: 'Top {n}', grain: 'Granularität {g}', cumulative: 'kumuliert', scaleGroup: 'Skalengruppe {g}',
+        sort: 'Sortierung {by} {dir}', topN: 'Top {n}', grain: 'Granularität {g}', cumulative: 'kumuliert', scaleGroup: 'Skalengruppe {g}', colFmt: 'Spaltenformate: {l}',
         smallMultiples: 'Small Multiples nach {f}', fieldParam: 'Achse per Feldparameter „{n}" ({fields})',
         behaviour: 'Verhalten: {list}', drillDown: 'Drill-down', noCross: 'kein Cross-Filter', drillThrough: 'Drill-through → {p}',
       },
@@ -1447,6 +1448,7 @@
     help: {
       body: [
         '<p>MockupKitchen sketches report pages for Power BI and Fabric apps before anyone builds them: in a workshop, on your own machine, without signing in. The result is a spec that Claude Code uses to build the report or the app. Everything stays in your browser.</p>',
+        '<p>Full documentation: <a href="https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html" target="_blank" rel="noopener">MockupKitchen documentation</a>.</p>',
         '<h3>1 · Getting started</h3>',
         '<p><b>New</b> opens the start screen with three ways: <b>continue</b> with the last saved state (or open another project file or read a Power BI report as a PBIP folder), <b>start over with the assistant</b> (target, resolution, data, use case, pages, filters, then a preview) or go <b>straight into the full Kitchen</b> with an empty page or a sample page. A changed draft is only replaced after you confirm.</p>',
         '<h3>2 · Simple or all options</h3>',
@@ -1834,7 +1836,7 @@
       an: {
         polarity: 'Polarity {v}', higher: 'higher is better', lower: 'lower is better', auto: ' (auto)',
         basis: 'Δ base {b}{auto}, Δ {kinds}', unit: 'Unit {u}', display: 'Display {d}', decimals: '{n} decimals',
-        sort: 'Sorting {by} {dir}', topN: 'Top {n}', grain: 'Grain {g}', cumulative: 'cumulative', scaleGroup: 'Scale group {g}',
+        sort: 'Sorting {by} {dir}', topN: 'Top {n}', grain: 'Grain {g}', cumulative: 'cumulative', scaleGroup: 'Scale group {g}', colFmt: 'Column formats: {l}',
         smallMultiples: 'Small multiples by {f}', fieldParam: 'Axis via field parameter “{n}” ({fields})',
         behaviour: 'Behaviour: {list}', drillDown: 'drill-down', noCross: 'no cross-filter', drillThrough: 'drill-through → {p}',
       },

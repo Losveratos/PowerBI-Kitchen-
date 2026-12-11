@@ -11,7 +11,20 @@
   // ------------------------------------------------------------------ Texte
   const T = {
     de: {
-      fab: 'Claude', title: 'Claude', chat: 'Mit Claude bauen', deploy: 'Spec & Deploy', close: 'Schließen',
+      fab: 'Claude', title: 'Claude', chat: 'Chat', project: 'Projekt', deploy: 'Spec & Deploy', close: 'Ausblenden',
+      start_t: 'Mit Claude bauen', start_s: 'Beschreibe, was entstehen soll. Claude baut die Seiten aus deinem Modell, du korrigierst im Editor.', start_b: 'Claude',
+      p_h: 'Projekt öffnen', p_lead: 'Wähle den Ordner deines Power-BI-Projekts (PBIP). MockupKitchen liest das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar.',
+      p_open: 'Projekt öffnen (Modell und Seiten)', p_model: 'Nur das Modell laden', p_browse: 'Ordner durchsuchen', p_up: 'Eine Ebene höher', p_pick: 'Diesen Ordner nehmen',
+      p_done: '„{n}“ geöffnet: {p} Seiten{m}', p_doneM: ', Modell mit {t} Tabellen', p_noRep: 'Kein *.Report im Ordner, nur das Modell geladen.', p_nothing: 'Weder *.Report noch *.SemanticModel in diesem Ordner.',
+      p_cur: 'Projektordner: {p}', p_none: 'Noch kein Projektordner gewählt.', p_change: 'Ändern', p_browser: 'Im Browser geht das nicht: Installiere die App, dann liest sie deinen Projektordner direkt. Hier kannst du TMDL-Dateien links in das Datenmodell ziehen.',
+      tb_open: 'Projekt öffnen',
+      c_ws: 'Workshop-Interview', c_var: 'Layout-Varianten', c_img: 'Seite aus Bild', c_dax: 'DAX vorschlagen', c_ibcs: 'IBCS-Check', c_fix: 'Export prüfen',
+      p_ws: 'Führe mit mir ein kurzes Workshop-Interview für diesen Bericht. Frag nacheinander, immer höchstens zwei Fragen auf einmal: Wer liest den Bericht, welche Entscheidung soll er stützen, welche Kennzahlen und Vergleiche (AC, PL, PY, FC) zählen, welche Gliederungen und Zeitebenen, welche Filter. Halte jede Antwort sofort fest (set_frame audience, purpose, decision; Seiten-Notizen; fehlende Kennzahlen mit add_field). Wenn alles klar ist, fasse zusammen und frag, ob du die Seiten bauen sollst.',
+      p_var: 'Baue zur aktuellen Seite drei Layout-Varianten als neue Seiten mit dem Namen der Seite und „· Variante A“, „B“, „C“. Gleiche Aussage und gleiche Felder, aber deutlich andere Anordnung oder Visual-Arten (z. B. KPI-Leiste oben gegen Spalte links, Zeitreihe groß gegen Tabelle groß). Die Originalseite bleibt unverändert. Schreib danach zu jeder Variante einen Satz, wofür sie sich eignet.',
+      p_img: 'Baue aus dem beigefügten Bild (Skizze, Whiteboard-Foto oder Screenshot eines Berichts) eine neue Seite: Aufteilung, Visual-Arten und Titel möglichst nah am Bild, Felder aus meinem Modell. Was im Bild nicht eindeutig ist, nimm sinnvoll an und nenne es am Ende.',
+      p_dax: 'Schlage für die Kennzahlen dieses Entwurfs, die es im Modell noch nicht gibt oder die keine Formel haben, DAX vor. Lege jeden Vorschlag mit suggest_dax als Kommentar an die Kennzahl, nicht ins Modell. Nutze die Tabellen und Spalten aus get_model; fehlt eine Kennzahl ganz, merke sie vorher mit add_field vor.',
+      p_ibcs: 'Prüfe den Entwurf nach IBCS (SUCCESS: Say, Unify, Condense, Check, Express, Simplify, Structure). Achte auf Szenario-Notation AC/PL/PY/FC, einheitliche Skalen, Abweichungen absolut und in Prozent, sortierte Strukturvergleiche, Zeit waagerecht, Titel mit Aussage, keine 3D-, Torten- oder Tachoelemente. Liste die Befunde knapp je Kachel mit Vorschlag. Ändere noch nichts, frag erst, welche ich umsetzen soll.',
+      img_add: 'Bild anhängen', img_on: 'Bild angehängt: {f}', img_rm: 'Bild entfernen', img_need: 'Erst ein Bild anhängen (Knopf oder Strg+V im Eingabefeld).',
       ph: 'Was soll entstehen? Z. B. „Baue eine Vertriebsseite: 4 KPIs, Umsatz je Monat AC gegen PL, Top 10 Kunden“',
       send: 'Senden', stop: 'Stopp', thinking: 'Claude denkt nach …', clear: 'Neu beginnen',
       q1: 'Baue aus meinem Modell eine Management-Übersicht', q2: 'Prüfe den Entwurf und behebe, was den Export blockiert', q3: 'Mach die aktuelle Seite IBCS-konformer',
@@ -36,7 +49,20 @@
       d_fixdwg: 'Claude die dwg-Befunde beheben lassen', d_fixq: 'dwg mockup import und dwg check melden Folgendes zur Spec aus diesem Entwurf. Behebe es im Entwurf (Felder auf das geladene Modell umbinden, fehlende Kennzahlen mit add_field vormerken) und prüfe danach mit check_export:',
     },
     en: {
-      fab: 'Claude', title: 'Claude', chat: 'Build with Claude', deploy: 'Spec & deploy', close: 'Close',
+      fab: 'Claude', title: 'Claude', chat: 'Chat', project: 'Project', deploy: 'Spec & deploy', close: 'Hide',
+      start_t: 'Build with Claude', start_s: 'Describe what you need. Claude builds the pages from your model, you refine them in the editor.', start_b: 'Claude',
+      p_h: 'Open project', p_lead: 'Choose the folder of your Power BI project (PBIP). MockupKitchen reads the semantic model and the existing report pages. Your previous state stays reachable with Ctrl+Z.',
+      p_open: 'Open project (model and pages)', p_model: 'Load the model only', p_browse: 'Browse folders', p_up: 'One level up', p_pick: 'Use this folder',
+      p_done: 'Opened “{n}”: {p} pages{m}', p_doneM: ', model with {t} tables', p_noRep: 'No *.Report in the folder, loaded the model only.', p_nothing: 'Neither *.Report nor *.SemanticModel in this folder.',
+      p_cur: 'Project folder: {p}', p_none: 'No project folder chosen yet.', p_change: 'Change', p_browser: 'Not possible in the browser: install the app, then it reads your project folder directly. Here you can drag TMDL files into the data model on the left.',
+      tb_open: 'Open project',
+      c_ws: 'Workshop interview', c_var: 'Layout variants', c_img: 'Page from image', c_dax: 'Suggest DAX', c_ibcs: 'IBCS check', c_fix: 'Check export',
+      p_ws: 'Run a short workshop interview with me for this report. Ask one step at a time, at most two questions at once: who reads the report, which decision it supports, which measures and comparisons (AC, PL, PY, FC) matter, which breakdowns and time levels, which filters. Record every answer right away (set_frame audience, purpose, decision; page notes; missing measures with add_field). When everything is clear, summarise and ask whether you should build the pages.',
+      p_var: 'Build three layout variants of the current page as new pages named after the page plus “· Variant A”, “B”, “C”. Same message and same fields, but clearly different arrangement or visual kinds (e.g. KPI strip on top vs column on the left, large time series vs large table). Leave the original page unchanged. Then write one sentence per variant on what it suits best.',
+      p_img: 'Build a new page from the attached image (sketch, whiteboard photo or screenshot of a report): layout, visual kinds and titles as close to the image as possible, fields from my model. Where the image is ambiguous, make a sensible assumption and name it at the end.',
+      p_dax: 'Suggest DAX for the measures in this draft that do not exist in the model yet or have no formula. Attach each suggestion as a comment to the measure with suggest_dax, not to the model. Use tables and columns from get_model; if a measure is missing entirely, stage it with add_field first.',
+      p_ibcs: 'Review the draft against IBCS (SUCCESS: Say, Unify, Condense, Check, Express, Simplify, Structure). Check scenario notation AC/PL/PY/FC, unified scales, variances absolute and in percent, sorted structure comparisons, time on the horizontal axis, titles with a message, no 3D, pie or gauge elements. List findings briefly per tile with a suggestion. Do not change anything yet, ask me which ones to apply.',
+      img_add: 'Attach image', img_on: 'Image attached: {f}', img_rm: 'Remove image', img_need: 'Attach an image first (button or Ctrl+V in the input).',
       ph: 'What should we build? E.g. “Build a sales page: 4 KPIs, revenue by month AC vs PL, top 10 customers”',
       send: 'Send', stop: 'Stop', thinking: 'Claude is thinking …', clear: 'Start over',
       q1: 'Build a management overview from my model', q2: 'Check the draft and fix what blocks the export', q3: 'Make the current page more IBCS compliant',
@@ -111,6 +137,8 @@
       if (v.notes) o.notes = String(v.notes).slice(0, 200);
       if (v.content) o.content = String(v.content).slice(0, 200);
       if (v.link) o.link = v.link;
+      const vt = window.MK_VTPL && window.MK_VTPL.activeOf(v); if (vt) o.template = vt.id;
+      if (an.columnFormats && an.columnFormats.length) o.columnFormats = an.columnFormats;
       return o;
     }
     if (n.type === 'grid') return { grid: true, cells: n.children.map(c => Object.assign({ r: c.r, c: c.c, rs: c.rs, cs: c.cs }, compactNode(c.node))) };
@@ -222,8 +250,8 @@
         afterWrite(p, pending, notes);
         return { ok: true, page: { id: p.id, name: p.name }, tiles: MK.leaves(p.layout).map(l => compactNode(l)), notes };
       } },
-    { name: 'update_tile', description: 'Ändert eine Kachel per tile-ID: kind (Art wechseln), title, sub, scenario, roles (ersetzt nur die genannten Rollen), analysis (wird zusammengeführt), notes, content, link (Seiten-ID für Navigation/Drill).',
-      inputSchema: { type: 'object', properties: { tile: { type: 'string' }, kind: { type: 'string' }, title: { type: 'string' }, sub: { type: 'string' }, scenario: { type: 'string' }, roles: { type: 'object' }, analysis: { type: 'object' }, notes: { type: 'string' }, content: { type: 'string' }, link: { type: 'string' } }, required: ['tile'] },
+    { name: 'update_tile', description: 'Ändert eine Kachel per tile-ID: kind (Art wechseln), engine (Umsetzung: ck, native, custom, deneb; laut get_catalog), title, sub, scenario, roles (ersetzt nur die genannten Rollen), analysis (wird zusammengeführt), notes, content, link (Seiten-ID für Navigation/Drill).',
+      inputSchema: { type: 'object', properties: { tile: { type: 'string' }, kind: { type: 'string' }, engine: { type: 'string', enum: ['ck', 'native', 'custom', 'deneb'] }, title: { type: 'string' }, sub: { type: 'string' }, scenario: { type: 'string' }, roles: { type: 'object' }, analysis: { type: 'object' }, notes: { type: 'string' }, content: { type: 'string' }, link: { type: 'string' } }, required: ['tile'] },
       execute(input) {
         const hit = findLeaf(String(input.tile)); if (!hit) throw new Error('Kachel nicht gefunden: ' + input.tile);
         const notes = []; const old = hit.leaf.visual || {}; const kind = input.kind || old.kind;
@@ -231,6 +259,7 @@
         if (!MK.catalog.byId[kind]) throw new Error('Art unbekannt: ' + kind);
         const v = Object.assign({}, old, { kind });
         if (input.kind && input.kind !== old.kind) { const def = MK.catalog.byId[kind]; v.engine = def.engine; const keep = {}; Object.keys(old.roles || {}).forEach(k => { const r = def.roles.find(x => x.key === k); if (r) keep[k] = old.roles[k].filter(f => r.kind === 'any' || f.kind === r.kind).slice(0, r.max); }); v.roles = keep; }
+        if (input.engine) { const def = MK.catalog.byId[kind]; if (!def.engines.includes(input.engine)) throw new Error(kind + ' gibt es nicht mit Umsetzung ' + input.engine + ' (möglich: ' + def.engines.join(', ') + ')'); v.engine = input.engine; }
         ['title', 'sub', 'scenario', 'notes', 'content', 'link'].forEach(k => { if (input[k] != null) { v[k] = String(input[k]); if (v.dflt) delete v.dflt[k]; } });
         if (input.analysis && typeof input.analysis === 'object') v.analysis = Object.assign({}, old.analysis || {}, input.analysis);
         let refs = null;
@@ -288,7 +317,7 @@
 
   const RULES = () => [
     'Du bist der Bau-Assistent in MockupKitchen byDatenWG, einem Werkzeug, in dem Power-BI-Berichte und Fabric Apps als Mockup skizziert werden. Aus dem Mockup entsteht eine Export-Spec (mockup-spec.json), die dwg und der Skill mockup-to-powerbi direkt in eine Fabric App und einen PBIP-Bericht übersetzen. Dein Ziel: ein Entwurf, der ohne Fehler exportiert und fachlich trägt.',
-    'Arbeite mit den Werkzeugen direkt am Entwurf: get_report, get_model, get_catalog lesen; build_page, update_tile, split_tile, remove_tile, add_field, set_frame schreiben; check_export prüft. Jede Änderung ist für den Menschen mit Strg+Z umkehrbar. Lösche nur, was er ausdrücklich nennt.',
+    'Arbeite mit den Werkzeugen direkt am Entwurf: get_report, get_model, get_catalog, get_templates lesen; build_page, update_tile, split_tile, remove_tile, add_field, set_frame, set_template, set_column_formats, suggest_dax schreiben; check_export prüft. Templates (P&L Statement und ChartKitchen) legst du mit set_template auf eine Kachel, danach die Felder auf das Modell umbinden. Bei Tabellen fragt der Mensch oft nach bedingter Formatierung je Spalte: dafür set_column_formats. Regeln: dataBars (Balken nach Betrag), colorScale (Grund nach Wert), icons (Ampel nach Vorzeichen), signColor (Schrift gut/schlecht), threshold (Schwelle steht in note, z. B. „unter -5 %“ oder „> 1.000“), background, bold (Summen). Die Fabric App (dwg) zeichnet alle Regeln nur in der nativen Tabelle (kind table mit engine native) und nur für gebundene Felder, nicht für Δ-Spalten; bei ChartKitchen- und P&L-Tabellen und im Power-BI-Bericht werden sie ein To-do. Wenn der Mensch die Formate in der App sehen will, stelle die Tabelle auf engine native um und binde die Abweichung als eigene Kennzahl. Jede Änderung ist für den Menschen mit Strg+Z umkehrbar. Lösche nur, was er ausdrücklich nennt.',
     'Regeln: Binde nur Felder aus dem Modell (Tabelle[Feld]); fehlt eine Kennzahl, merke sie mit add_field vor und binde sie dann. Nutze bevorzugt ChartKitchen-Arten (engine ck) und IBCS-Notation: Szenarien AC (Ist), PL (Plan), PY (Vorjahr), FC (Forecast); Zeitverläufe als Säulen oder Linie über die Zeit, Strukturvergleiche als sortierte Balken, Abweichungen als Δ absolut und Δ %; ein KPI-Band oben, Detail unten. Höchstens etwa 6 bis 8 Kacheln je Seite. Titel kurz und fachlich, Einheit in sub (z. B. „in T€“). Pflichtrollen (*) immer belegen.',
     'Nach dem Bauen check_export aufrufen und Fehler beheben, bevor du fertig meldest. Antworte am Ende kurz in der Sprache des Menschen (' + (L() === 'en' ? 'Englisch' : 'Deutsch') + '), ohne Gedankenstriche: was du gebaut oder geändert hast, was offen ist (z. B. vorgemerkte Kennzahlen) und ob der Export bereit ist.',
     '',
@@ -302,7 +331,20 @@
 #mkc-fab{position:fixed;right:18px;bottom:18px;z-index:9000;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border:0;border-radius:999px;background:#C25A2D;color:#fff;font:600 14px/1 Geist,system-ui,sans-serif;box-shadow:0 6px 22px rgba(15,30,46,.28);cursor:pointer}
 #mkc-fab:focus-visible,#mkc button:focus-visible,#mkc textarea:focus-visible,#mkc input:focus-visible{outline:3px solid #0F1E2E;outline-offset:2px}
 #mkc-fab svg{width:20px;height:20px}
-#mkc{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:9001;display:none;flex-direction:column;background:#FAFAF7;color:#0F1E2E;border-left:1px solid #E1DFD6;box-shadow:-10px 0 40px rgba(15,30,46,.18);font:14px/1.5 Geist,system-ui,sans-serif}
+#mkc{position:fixed;top:0;right:0;bottom:0;width:var(--mkc-w);z-index:900;display:none;flex-direction:column;background:#FAFAF7;color:#0F1E2E;border-left:1px solid #E1DFD6;font:14px/1.5 Geist,system-ui,sans-serif}
+:root{--mkc-w:min(400px,100vw)}
+html.mkc-dock .app{margin-right:var(--mkc-w)}
+html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mkc-att{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+@media (max-width:900px){html.mkc-dock .app{margin-right:0}#mkc{z-index:9001;box-shadow:-10px 0 40px rgba(15,30,46,.18)}}
+#btnClaude{display:inline-flex;align-items:center;gap:6px;background:#0F1E2E;color:#fff;border-color:#0F1E2E}#btnClaude svg{width:15px;height:15px}#btnClaude[aria-pressed=true]{background:#C25A2D;border-color:#C25A2D}
+.mks-cards.mkc4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1100px){.mks-cards.mkc4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mkw-card.mkc-card .art svg{width:120px;height:120px}
+#mkc .dirs{display:flex;flex-direction:column;gap:2px;margin:8px 0;max-height:260px;overflow:auto;border:1px solid #E1DFD6;border-radius:8px;background:#fff;padding:4px}
+#mkc .dirs button{text-align:left;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:#0F1E2E;font:14px/1.3 inherit;cursor:pointer;min-height:36px}
+#mkc .dirs button:hover{background:#F4F4F1}#mkc .dirs button.pb{font-weight:600}#mkc .dirs button.pb::after{content:' · PBIP';color:#C25A2D;font-weight:500}
+#mkc .cur{font-size:13px;color:#475569;overflow-wrap:anywhere;margin:0 0 10px}
+#mkc .cur button{margin-left:6px;border:0;background:none;color:#C25A2D;font:600 13px inherit;cursor:pointer;text-decoration:underline}
 #mkc.on{display:flex}
 #mkc header{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#0F1E2E;color:#fff;app-region:drag}
 #mkc header b{font:600 16px/1 Geist,system-ui,sans-serif;flex:1}
@@ -343,15 +385,23 @@
   document.head.append(el('style', { text: css }));
 
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>';
-  const fab = el('button', { id: 'mkc-fab', type: 'button', 'aria-controls': 'mkc', 'aria-expanded': 'false' });
+  // Knopf in der Kopfleiste (vor „Export für Claude Code“); die Ecke bleibt nur als Rückfall ohne Kopfleiste
+  const fab = el('button', { id: 'btnClaude', class: 'btn', type: 'button', 'aria-controls': 'mkc', 'aria-pressed': 'false', title: 'Claude' });
   fab.innerHTML = ICON; fab.append(el('span', { text: t('fab') }));
+  const exp = $('#btnExport');
+  if (exp && exp.parentNode) exp.parentNode.insertBefore(fab, exp); else { fab.id = 'mkc-fab'; document.body.append(fab); }
   const panel = el('aside', { id: 'mkc', 'aria-label': 'Claude' });
-  document.body.append(fab, panel);
+  document.body.append(panel);
 
   let tab = 'chat', turns = [], busy = null, log = [];
-  const toggle = on => { panel.classList.toggle('on', on); fab.hidden = on; fab.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) render(); };
-  fab.onclick = () => toggle(true);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('on') && !document.querySelector('dialog[open]')) toggle(false); });
+  const toggle = (on, keep) => {
+    panel.classList.toggle('on', on); document.documentElement.classList.toggle('mkc-dock', on);
+    fab.setAttribute('aria-pressed', on ? 'true' : 'false'); if (!keep) LS.set('dock', on ? '1' : '0');
+    if (on) render();
+    // Bühne an die neue Breite anpassen
+    setTimeout(() => { try { window.dispatchEvent(new Event('resize')); if (MK.fitZoom) MK.fitZoom(); } catch (e) { /* nur Zoom */ } }, 30);
+  };
+  fab.onclick = () => toggle(!panel.classList.contains('on'));
 
   function render() {
     panel.textContent = '';
@@ -359,9 +409,9 @@
     const inst = el('span', { id: 'mkc-inst' }); head.append(inst, el('button', { class: 'ghost', type: 'button', text: t('close'), onclick: () => toggle(false) }));
     panel.append(head);
     paintInstall(inst);
-    const tabs = el('div', { class: 'tabs', role: 'tablist' }, [['chat', t('chat')], ['deploy', t('deploy')]].map(([k, lbl]) => el('button', { type: 'button', role: 'tab', 'aria-selected': tab === k ? 'true' : 'false', class: tab === k ? 'on' : '', text: lbl, onclick: () => { tab = k; render(); } })));
+    const tabs = el('div', { class: 'tabs', role: 'tablist' }, [['chat', t('chat')], ['project', t('project')], ['deploy', t('deploy')]].map(([k, lbl]) => el('button', { type: 'button', role: 'tab', 'aria-selected': tab === k ? 'true' : 'false', class: tab === k ? 'on' : '', text: lbl, onclick: () => { tab = k; render(); } })));
     panel.append(tabs);
-    if (tab === 'chat') renderChat(); else renderDeploy();
+    if (tab === 'chat') renderChat(); else if (tab === 'project') renderProject(); else renderDeploy();
   }
 
   async function paintInstall(slot, cls) {
@@ -387,17 +437,38 @@
     const pane = el('div', { class: 'pane', 'aria-live': 'polite' }); logEl = pane;
     if (!log.length) pane.append(el('div', { class: 'msg a', text: sample ? t('hello') : t('off') }));
     log.forEach(x => { const m = el('div', { class: 'msg ' + x.kind, text: x.text }); if (x.live && liveEl) { liveEl = m; } pane.append(m); });
-    if (sample && !busy) pane.append(el('div', { class: 'chips' }, ['q1', 'q2', 'q3'].map(k => el('button', { type: 'button', text: t(k), onclick: () => ask(t(k)) }))));
+    if (sample && !busy) {
+      const chips = [['q1', () => ask(t('q1'))], ['c_ws', () => ask(t('p_ws'))], ['c_var', () => ask(t('p_var'))], ['c_img', () => (attach ? ask(t('p_img')) : pickImage(() => ask(t('p_img'))))], ['c_dax', () => ask(t('p_dax'))], ['c_ibcs', () => ask(t('p_ibcs'))], ['c_fix', () => ask(t('q2'))]];
+      pane.append(el('div', { class: 'chips' }, chips.map(([k, fn]) => el('button', { type: 'button', text: t(k), onclick: fn }))));
+    }
     panel.append(pane);
     const ta = el('textarea', { id: 'mkc-in', placeholder: t('ph'), 'aria-label': t('ph'), disabled: !sample });
     ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); form.requestSubmit(); } });
     const send = el('button', { class: 'btn p', type: 'submit', text: busy ? t('stop') : t('send'), disabled: !sample });
     const clear = el('button', { class: 'btn', type: 'button', text: t('clear'), onclick: () => { if (busy) busy.abort(); turns = []; log = []; render(); } });
     const img = canImg ? el('label', { class: 'chk' }, [el('input', { type: 'checkbox', checked: LS.get('img', '1') === '1', onchange: e => LS.set('img', e.target.checked ? '1' : '0') }), document.createTextNode(' ' + t('img'))]) : null;
-    const form = el('form', {}, [ta, el('div', { class: 'row' }, [send, clear, img])]);
+    ta.addEventListener('paste', e => { const f = Array.from((e.clipboardData && e.clipboardData.files) || []).find(x => /^image\//.test(x.type)); if (f) { e.preventDefault(); setAttach(f); } });
+    const att = canImg ? (attach ? el('span', { class: 'mkc-att' }, [document.createTextNode(t('img_on', { f: attach.name || 'Bild' }) + ' '), el('button', { type: 'button', class: 'btn sm', 'aria-label': t('img_rm'), title: t('img_rm'), text: '×', onclick: () => { attach = null; render(); } })])
+      : el('button', { class: 'btn', type: 'button', text: t('img_add'), disabled: !sample, onclick: () => pickImage() })) : null;
+    const form = el('form', {}, [ta, el('div', { class: 'row' }, [send, clear, att, img])]);
     form.addEventListener('submit', e => { e.preventDefault(); if (busy) { busy.abort(); return; } const q = ta.value.trim(); if (q) { ta.value = ''; ask(q); } });
     panel.append(form);
     pane.scrollTop = pane.scrollHeight;
+  }
+  // ---- Bild anhängen (Seite aus Bild): verkleinert auf höchstens 1600 px, damit es als Bild an Claude geht
+  let attach = null;
+  function setAttach(file) {
+    if (!file || !/^image\//.test(file.type)) return Promise.resolve();
+    return createImageBitmap(file).then(bm => {
+      const k = Math.min(1, 1600 / Math.max(bm.width, bm.height)); const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      return new Promise(res => c.toBlob(b => { attach = b; attach.name = file.name || 'Bild'; res(); }, 'image/png'));
+    }).catch(() => { attach = file; }).then(() => render());
+  }
+  function pickImage(then) {
+    const inp = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif' });
+    inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; if (f) setAttach(f).then(() => { if (then) then(); }); });
+    inp.click();
   }
   const errText = e => ({ not_granted: t('denied'), sampling_disabled: t('off'), rate_limited: t('rate'), tools_unavailable: t('off') }[e && e.code] || (t('err') + (e && e.message ? ': ' + e.message : '')));
   async function ask(q) {
@@ -413,9 +484,10 @@
     } }));
     try {
       const hist = turns.slice(-12); if (hist[0] && hist[0].role !== 'user') hist.shift();
-      let images;
-      if (canImg && LS.get('img', '1') === '1' && window.MK_PNG && window.MK_PNG.pagePng) { try { const b = await window.MK_PNG.pagePng(S().cur, { scale: 0.5 }); if (b) images = [b]; } catch (e) { /* ohne Bild */ } }
-      const r = await sample([{ role: 'user', content: RULES() + (images ? '\n\nBeigefügt: Bild der aktuellen Seite, so wie sie im Mockup aussieht.' : '') }].concat(hist), { tools, cache: false, images, signal: busy.signal, onText: ({ text }) => { answer = text; if (liveEl) liveEl.textContent = text; } });
+      let images; const own = attach; attach = null;
+      if (own) images = [own];
+      else if (canImg && LS.get('img', '1') === '1' && window.MK_PNG && window.MK_PNG.pagePng) { try { const b = await window.MK_PNG.pagePng(S().cur, { scale: 0.5 }); if (b) images = [b]; } catch (e) { /* ohne Bild */ } }
+      const r = await sample([{ role: 'user', content: RULES() + (own ? '\n\nBeigefügt: Bild, das der Mensch angehängt hat (Vorlage für die Seite).' : images ? '\n\nBeigefügt: Bild der aktuellen Seite, so wie sie im Mockup aussieht.' : '') }].concat(hist), { tools, cache: false, images, signal: busy.signal, onText: ({ text }) => { answer = text; if (liveEl) liveEl.textContent = text; } });
       answer = r.text; turns.push({ role: 'assistant', content: answer });
       log[log.findIndex(x => x.live)] = { kind: 'a', text: answer };
     } catch (e) {
@@ -451,14 +523,14 @@
       const inst = el('div', { class: 'row' }); paintInstall(inst, 'btn d'); pane.append(inst);
       return;
     }
-    const proj = el('input', { type: 'text', value: LS.get('proj', ''), placeholder: '~/Projekte/Vertrieb', 'aria-label': t('d_proj') });
+    const proj = { get value() { return LS.get('proj', ''); } };
+    pane.append(el('p', { class: 'cur' }, [document.createTextNode(LS.get('proj', '') ? t('p_cur', { p: LS.get('proj', '') }) : t('p_none')), el('button', { type: 'button', text: t('p_change'), onclick: () => { tab = 'project'; render(); } })]));
     const dwg = el('input', { type: 'text', value: LS.get('dwg', 'dwg'), placeholder: 'dwg', 'aria-label': t('d_dwg') });
-    proj.onchange = () => LS.set('proj', proj.value.trim()); dwg.onchange = () => LS.set('dwg', dwg.value.trim() || 'dwg');
+    dwg.onchange = () => LS.set('dwg', dwg.value.trim() || 'dwg');
     const out = el('pre', { hidden: true });
     const say = s => { out.hidden = false; out.textContent += s + '\n'; out.scrollTop = out.scrollHeight; };
-    pane.append(el('label', { text: t('d_proj') }), proj, el('label', { text: t('d_dwg') }), dwg);
+    pane.append(el('label', { text: t('d_dwg') }), dwg);
     const row = el('div', { class: 'stack', style: 'margin-top:12px' });
-    row.append(el('button', { class: 'btn', type: 'button', text: t('d_model'), onclick: () => loadModel(proj.value.trim()).then(n => say(n ? t('modelOk', { n }) : t('noModel'))).catch(e => say(e.message)) }));
     row.append(el('button', { class: 'btn d', type: 'button', text: t('d_write'), onclick: () => writeSpec(proj.value.trim()).then(r => say(t('wrote', { n: r.n, d: r.dir }))).catch(e => say(e.message)) }));
     const fix = el('button', { class: 'btn', type: 'button', hidden: true, text: t('d_fixdwg') });
     fix.onclick = () => ask(t('d_fixq') + '\n\n' + out.textContent.slice(-6000));
@@ -510,6 +582,86 @@
   }
 
   const joinP = (a, b) => a.replace(/[\\/]+$/, '') + '/' + b;
+  const parentP = a => { const x = a.replace(/[\\/]+$/, ''); const i = Math.max(x.lastIndexOf('/'), x.lastIndexOf('\\')); return i > 0 ? x.slice(0, i) : (i === 0 ? '/' : x); };
+  const baseP = a => a.replace(/[\\/]+$/, '').split(/[\\/]/).pop();
+
+  // ---- Projekt
+  let browse = null;   // { path, entries }
+  function renderProject() {
+    const pane = el('div', { class: 'pane' }); panel.append(pane); logEl = null;
+    pane.append(el('h3', { text: t('p_h') }));
+    if (!desktop || !desktop.fs) { pane.append(el('p', { text: t('p_browser') })); const inst = el('div', { class: 'row' }); paintInstall(inst, 'btn d'); pane.append(inst); return; }
+    pane.append(el('p', { text: t('p_lead') }));
+    const proj = el('input', { type: 'text', value: LS.get('proj', ''), placeholder: '~/Projekte/Vertrieb', 'aria-label': t('d_proj') });
+    proj.onchange = () => LS.set('proj', proj.value.trim());
+    const out = el('p', { class: 'cur', role: 'status' });
+    const st = el('div', { class: 'stack', style: 'margin-top:12px' });
+    const busyDo = (b, fn) => async () => { b.disabled = true; out.textContent = ''; try { LS.set('proj', proj.value.trim()); out.textContent = await fn(proj.value.trim()); } catch (e) { out.textContent = t('err') + ': ' + (e.message || e); } finally { b.disabled = false; } };
+    const bo = el('button', { class: 'btn p', type: 'button', text: t('p_open') }); bo.onclick = busyDo(bo, openProject);
+    const bm = el('button', { class: 'btn', type: 'button', text: t('p_model') }); bm.onclick = busyDo(bm, async pth => { const n = await loadModel(pth); return n ? t('modelOk', { n }) : t('noModel'); });
+    const bb = el('button', { class: 'btn', type: 'button', text: t('p_browse') });
+    const box = el('div');
+    const showDir = async pth => {
+      box.textContent = '';
+      let ents; try { ents = await desktop.fs.readdir(pth || '~'); } catch (e) { box.append(el('p', { class: 'cur', text: t('err') + ': ' + (e.message || e) })); return; }
+      const dirs = ents.filter(e => e.isDirectory && !/^\./.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
+      const isPb = dirs.some(e => /\.(Report|SemanticModel)$/i.test(e.name));
+      const list = el('div', { class: 'dirs' }, [el('button', { type: 'button', text: '↑ ' + t('p_up'), onclick: () => showDir(parentP(pth || '~')) })].concat(dirs.filter(e => !/\.(Report|SemanticModel)$/i.test(e.name)).map(e => el('button', { type: 'button', text: '▸ ' + e.name, onclick: () => showDir(joinP(pth || '~', e.name)) }))));
+      box.append(el('p', { class: 'cur', text: pth || '~' }), list);
+      const pick = el('button', { class: 'btn ' + (isPb ? 'p' : ''), type: 'button', text: t('p_pick') + (isPb ? ' · PBIP' : ''), onclick: () => { proj.value = pth || '~'; LS.set('proj', proj.value); box.textContent = ''; } });
+      box.append(pick);
+    };
+    bb.onclick = () => showDir(proj.value.trim() || '~');
+    pane.append(el('label', { text: t('d_proj') }), proj, el('div', { class: 'row', style: 'margin-top:8px' }, [bb]), box);
+    st.append(bo, bm); pane.append(st, out);
+  }
+  // Ordner als FileSystemDirectoryHandle-Ersatz über desktop.fs, damit MK_PBIR.readDir ihn lesen kann
+  function fsDir(path, name) {
+    return {
+      kind: 'directory', name: name || baseP(path),
+      async getDirectoryHandle(n) { const p = joinP(path, n); const s = await desktop.fs.stat(p); if (!s.isDirectory) throw new Error('ENOTDIR: ' + n); return fsDir(p, n); },
+      async getFileHandle(n) { const p = joinP(path, n); const s = await desktop.fs.stat(p); if (!s.isFile) throw new Error('EISDIR: ' + n); return { kind: 'file', name: n, getFile: async () => new File([await desktop.fs.readFile(p, 'utf8')], n) }; },
+      async *entries() { for (const e of await desktop.fs.readdir(path)) yield [e.name, e.isDirectory ? fsDir(joinP(path, e.name), e.name) : { kind: 'file', name: e.name }]; },
+    };
+  }
+  async function openProject(pth) {
+    if (!pth) throw new Error(t('d_proj') + '?');
+    const ents = await desktop.fs.readdir(pth);
+    const hasRep = ents.some(e => e.isDirectory && /\.Report$/i.test(e.name)) || ents.some(e => e.isDirectory && e.name === 'definition');
+    const hasSm = ents.some(e => e.isDirectory && /\.SemanticModel$/i.test(e.name));
+    if (!hasRep && !hasSm) return t('p_nothing');
+    if (!hasRep) { const n = await loadModel(pth); return n ? t('p_noRep') : t('noModel'); }
+    const res = await window.MK_PBIR.readDir(fsDir(pth));
+    if (!res || !res.pages || !res.pages.length) throw new Error('0 Seiten');
+    MK.reset();
+    const mn = hasSm ? await loadModel(pth) : null;
+    window.MK_PBIR.applyTo(MK, res);
+    const S0 = MK.state; const nm = res.name || baseP(pth);
+    if (nm) { S0.name = nm; if (S0.dflt) delete S0.dflt.name; }
+    MK.commit(); if (MK.markClean) MK.markClean();
+    const pn = $('#projName'); if (pn) pn.value = S0.name;
+    const msg = t('p_done', { n: nm, p: res.pages.length, m: mn ? t('p_doneM', { t: (S0.model.tables || []).length }) : '' });
+    MK.toast(msg); return msg;
+  }
+
+  // ---- Startdialog: vierter Weg „Mit Claude bauen“
+  const START_ART = '<svg viewBox="0 0 220 120" width="220" height="120"><rect x="30" y="12" width="120" height="96" rx="6" fill="#fff" stroke="#8A8F98"/><g fill="#EEF4F2"><rect x="38" y="22" width="32" height="18" rx="2"/><rect x="74" y="22" width="32" height="18" rx="2"/><rect x="110" y="22" width="32" height="18" rx="2"/><rect x="38" y="46" width="104" height="54" rx="2"/></g><rect x="120" y="30" width="76" height="80" rx="6" fill="#0F1E2E"/><rect x="128" y="40" width="54" height="8" rx="4" fill="#C25A2D"/><rect x="134" y="54" width="54" height="8" rx="4" fill="#FAFAF7"/><rect x="128" y="68" width="44" height="8" rx="4" fill="#C25A2D"/><rect x="128" y="94" width="60" height="9" rx="4" fill="#FAFAF7" opacity=".6"/></svg>';
+  function addStartCard() {
+    const cards = document.querySelector('dialog .mks-cards');
+    if (!cards || !sample || cards.querySelector('.mkc-card')) return;
+    const c = el('button', { type: 'button', class: 'mkw-card mkc-card', 'data-mkc': '1' });
+    c.innerHTML = '<span class="tick">✓</span><span class="art">' + START_ART + '</span>';
+    c.append(el('b', { text: t('start_t') }), el('p', { text: t('start_s') }), el('span', { class: 'badge fit', text: t('start_b') }));
+    cards.classList.add('mkc4'); cards.append(c);
+    const lead = cards.parentNode && cards.parentNode.querySelector('.lead'); if (lead) lead.textContent = lead.textContent.replace(/^Drei Wege/, 'Vier Wege').replace(/^Three ways/, 'Four ways');
+  }
+  new MutationObserver(() => addStartCard()).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('click', e => {
+    const c = e.target && e.target.closest ? e.target.closest('[data-mkc]') : null; if (!c) return;
+    e.preventDefault(); e.stopPropagation();
+    const dlg = c.closest('dialog'); const x = dlg && dlg.querySelector('#mksClose'); if (x) x.click(); else if (dlg) dlg.close();
+    tab = 'chat'; toggle(true); setTimeout(() => { const ta = $('#mkc-in'); if (ta) ta.focus(); }, 60);
+  }, true);
   async function findModelDir(proj) {
     if (!proj) return null;
     const ents = await desktop.fs.readdir(proj);
@@ -556,12 +708,18 @@
     [desktop, sample, downloads] = await Promise.all([use('desktop'), use('sample'), use('downloads')]);
     if (desktop && desktop.fs && desktop.permissions) {
       const st = await desktop.permissions.state('full-access').catch(() => 'unavailable');
-      fsOk = st === 'granted';
+      fsOk = st === 'granted' || st === 'prompt';
       try { await desktop.window.setOptions({ width: 1440, height: 900, minWidth: 1024, minHeight: 640 }); } catch (e) { /* Fenster wie es ist */ }
       try { desktop.app.dock.setIcon(drawIcon()).catch(() => {}); } catch (e) { /* Standardsymbol */ }
     }
     if (sample && sample.limits) { const lim = await sample.limits().catch(() => null); if (lim && !lim.tools) sample = null; canImg = !!(lim && lim.images); }
-    if (panel.classList.contains('on')) render();
+    if (desktop && desktop.fs) {
+      const ob = el('button', { class: 'btn hide-present', type: 'button', id: 'btnOpenProject', text: '⇄ ' + t('tb_open'), onclick: () => { tab = 'project'; toggle(true); } });
+      const anchor = $('#btnOpen'); if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(ob, anchor);
+    }
+    addStartCard();
+    if (sample && LS.get('dock', '1') === '1') toggle(true, true);
+    else if (panel.classList.contains('on')) render();
   })();
 
   function drawIcon() {
@@ -573,6 +731,47 @@
     g.fillStyle = '#0F1E2E'; [[176, 110, 28, 8], [176, 128, 22, 8], [176, 146, 26, 8], [176, 164, 18, 8]].forEach(([x, y, w, h]) => g.fillRect(x, y, w, h));
     return c.toDataURL('image/png');
   }
+
+  // ---- Kachel-Optionen kommen aus dem Kern (assets/mockup/tile-options.js)
+  const TO = window.MK_TILEOPT || null;
+  const TABLE_KINDS = TO ? TO.TABLE_KINDS : [], CF_RULES = TO ? TO.CF_RULES : [];
+  const switchTemplate = (n, id) => TO.switchTemplate(n, id), tableColumns = v => TO.tableColumns(v), setColumnFormats = (v, l) => TO.setColumnFormats(v, l), templatesView = () => TO.templates();
+
+  TOOLS.push({ name: 'suggest_dax', description: 'Hängt einen DAX-Vorschlag als Kommentar an eine Kennzahl (Feld-Metadaten, im Export als daxComment). Ändert das Modell nicht. field als "Tabelle[Feld]", dax = Formel, comment = kurze Erklärung oder Annahme.',
+    inputSchema: { type: 'object', properties: { field: { type: 'string' }, dax: { type: 'string' }, comment: { type: 'string' } }, required: ['field', 'dax'] },
+    execute(input) {
+      const r = normRef(input.field); const k = r.indexOf('.'); if (k < 1) throw new Error('field als Tabelle[Feld] angeben');
+      const tb = r.slice(0, k), nm = r.slice(k + 1); const s = S();
+      const known = s.model.tables.some(x => x.name === tb && (x.measures.some(m => m.name === nm) || x.columns.some(c => c.name === nm))) || (s.newFields || []).some(f => f.table === tb && f.name === nm);
+      if (!known) throw new Error('Feld unbekannt: ' + input.field + '. Erst mit add_field vormerken.');
+      const m = Object.assign({}, s.fieldMeta[r] || {}); m.daxNote = (input.comment ? String(input.comment).trim() + '\n' : '') + String(input.dax).trim(); s.fieldMeta[r] = m;
+      MK.commit(); return { ok: true, field: tb + '[' + nm + ']' };
+    } });
+
+  if (TO) TOOLS.push(
+    { name: 'get_templates', description: 'Alle Visual-Templates von P&L Statement byDatenWG und ChartKitchen byDatenWG: id, visual, kind (Kachel-Art), title, use (wofür). Mit set_template auf eine Kachel legen.',
+      execute: () => templatesView() },
+    { name: 'set_template', description: 'Legt ein Template (id aus get_templates) auf eine Kachel oder nimmt es mit template "" weg. Die Kachel wechselt auf die Art des Templates; gebundene Felder bleiben, soweit die Rolle dort existiert, der eigene Titel bleibt.',
+      inputSchema: { type: 'object', properties: { tile: { type: 'string' }, template: { type: 'string' } }, required: ['tile', 'template'] },
+      execute(input) {
+        const hit = findLeaf(String(input.tile)); if (!hit) throw new Error('Kachel nicht gefunden: ' + input.tile);
+        const r = switchTemplate(hit.leaf, String(input.template || '').trim()); const notes = [];
+        if (r.visual) { const miss = []; Object.values(r.visual.roles || {}).forEach(l => (l || []).forEach(f => { if (MK.fieldStatus(f) === 'missing') miss.push(ref(f)); })); if (miss.length) notes.push('Template-Felder fehlen im Modell, bitte umbinden: ' + miss.join(', ')); }
+        S().cur = hit.page.id; afterWrite(hit.page, [], notes);
+        return { ok: true, kept: r.kept, tile: compactNode(hit.leaf), notes };
+      } },
+    { name: 'set_column_formats', description: 'Bedingte Formatierung je Spalte einer Tabellenkachel (' + TABLE_KINDS.join(', ') + '). formats ersetzt die Liste: [{field: "Tabelle[Feld]" oder "Δ abs" / "Δ %", rule: ' + CF_RULES.join('|') + ', note: Detail wie Schwellwerte oder Farben}]. Leere Liste entfernt alles.',
+      inputSchema: { type: 'object', properties: { tile: { type: 'string' }, formats: { type: 'array', items: { type: 'object', properties: { field: { type: 'string' }, rule: { type: 'string', enum: CF_RULES }, note: { type: 'string' } }, required: ['field', 'rule'] } } }, required: ['tile', 'formats'] },
+      execute(input) {
+        const hit = findLeaf(String(input.tile)); if (!hit || !hit.leaf.visual) throw new Error('Kachel nicht gefunden oder leer: ' + input.tile);
+        const v = hit.leaf.visual; if (!TABLE_KINDS.includes(v.kind)) throw new Error('Spaltenformate nur für Tabellen: ' + TABLE_KINDS.join(', '));
+        const known = tableColumns(v).map(c => c.field); const notes = [];
+        const list = (input.formats || []).map(c => Object.assign({}, c, { field: /^Δ/.test(String(c.field)) ? String(c.field) : (n => { const k = n.indexOf('.'); return k > 0 ? n.slice(0, k) + '[' + n.slice(k + 1) + ']' : n; })(normRef(c.field)) }));
+        list.forEach(c => { if (!known.includes(c.field)) notes.push('Spalte ' + c.field + ' ist nicht gebunden und wurde übergangen (vorhanden: ' + known.join(', ') + ')'); });
+        const saved = setColumnFormats(v, list.filter(c => known.includes(c.field))); S().cur = hit.page.id; MK.commit();
+        return { ok: true, columnFormats: saved, notes };
+      } },
+  );
 
   window.MK_CLAUDE = { tools: TOOLS, ask, saveFile, reportView, checkView };
 })();

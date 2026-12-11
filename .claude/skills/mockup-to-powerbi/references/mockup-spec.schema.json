@@ -2290,6 +2290,37 @@
             "null"
           ]
         },
+        "columnFormats": {
+          "description": "Ab Kitchen 0.15.2: bedingte Formatierung je Spalte einer Tabellenkachel (Bauauftrag). field = Tabelle[Feld] oder Δ abs / Δ %.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "rule"
+            ],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "rule": {
+                "enum": [
+                  "dataBars",
+                  "colorScale",
+                  "icons",
+                  "signColor",
+                  "threshold",
+                  "background",
+                  "bold"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
         "smallMultiples": {
           "$ref": "#/$defs/smallMultiples"
         },

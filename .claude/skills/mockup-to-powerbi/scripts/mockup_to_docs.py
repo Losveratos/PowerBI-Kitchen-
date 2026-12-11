@@ -156,7 +156,7 @@ TXT = {
             "Review der gebauten Seiten mit den Teilnehmenden"],
         "theme_check": "Formatierung gegen das Theme prüfen",
         "lower_better": "kleiner = besser", "sorted_by": "sortiert nach",
-        "top": "Top", "cum": "kumuliert", "scale": "Skalengruppe",
+        "top": "Top", "cum": "kumuliert", "scale": "Skalengruppe", "colfmt": "Spaltenformate",
         # Wortlaut wie im Tool (assets/mockup/i18n.js -> exp.an.*)
         "small_multiples": "Small Multiples nach %s",
         "field_param": "Achse per Feldparameter „%s\" (%s)",
@@ -237,7 +237,7 @@ TXT = {
             "Review the built pages with the participants"],
         "theme_check": "Check formatting against the theme",
         "lower_better": "lower is better", "sorted_by": "sorted by",
-        "top": "Top", "cum": "cumulative", "scale": "scale group",
+        "top": "Top", "cum": "cumulative", "scale": "scale group", "colfmt": "Column formats",
         "small_multiples": "Small multiples by %s",
         "field_param": "Axis via field parameter “%s” (%s)",
         "palette": "Variance palette", "good": "good", "bad": "bad",
@@ -312,6 +312,10 @@ def analysis_summary(v: dict, lang: str) -> str:
         parts.append(t["cum"])
     if a.get("scaleGroup"):
         parts.append("%s %s" % (t["scale"], a["scaleGroup"]))
+    cf = [c for c in (a.get("columnFormats") or []) if isinstance(c, dict) and c.get("field") and c.get("rule")]
+    if cf:
+        parts.append("%s: %s" % (t["colfmt"], "; ".join(
+            "%s %s%s" % (c["field"], c["rule"], " (%s)" % c["note"] if c.get("note") else "") for c in cf)))
     # Darstellungsvarianten (Tool 0.4.1) — Wortlaut wie analysisLine in export.js
     sm = a.get("smallMultiples")
     if isinstance(sm, dict):

@@ -181,6 +181,9 @@ T = {
                            "(`pbir visuals axis <Visual> value --min <a> --max <b>`).",
         "todo_message": "Kernaussage „%s\" als Titelzeile pruefen (Titel steht "
                         "derzeit auf „%s\").",
+        "todo_colfmt": "Bedingte Formatierung je Spalte setzen: %s. Native Tabelle/Matrix: "
+                       "Format-Bereich > Zellelemente der Spalte (Datenbalken, Hintergrund, "
+                       "Schriftfarbe, Symbole); ChartKitchen/P&L: passende Visual-Option.",
         "todo_polarity": "Polaritaet „kleiner = besser\": natives Visual faerbt "
                          "nicht automatisch um. ChartKitchen: `chart.invert = true`; "
                          "nativ: bedingte Formatierung oder Farbe pruefen.",
@@ -220,6 +223,9 @@ T = {
                            "every tile of the group.",
         "todo_message": "Check key message „%s\" as the title line (title is "
                         "„%s\").",
+        "todo_colfmt": "Set conditional formatting per column: %s. Native table/matrix: "
+                       "Format pane > Cell elements of the column (data bars, background, "
+                       "font color, icons); ChartKitchen/P&L: matching visual option.",
         "todo_polarity": "Polarity „lower is better\": native visuals do not "
                          "recolour by themselves. ChartKitchen: `chart.invert = true`.",
         "todo_unit": "Unit „%s\" set as subtitle — proofread in the report.",
@@ -2641,6 +2647,10 @@ def analysis_actions(nspec: dict, page: dict, built_names, lang: str):
             todo(v, "SCALE_GROUP", tr["todo_scalegroup"] % a["scaleGroup"])
         if a.get("message") and v.get("engine") != "ck":
             todo(v, "MESSAGE", tr["todo_message"] % (a["message"], v.get("title") or ""))
+        cf = [c for c in (a.get("columnFormats") or []) if isinstance(c, dict) and c.get("field") and c.get("rule")]
+        if cf:
+            todo(v, "COLUMN_FORMATS", tr["todo_colfmt"] % "; ".join(
+                "%s %s%s" % (c["field"], c["rule"], " (%s)" % c["note"] if c.get("note") else "") for c in cf))
         # Δ-Basis, Polaritaet, Einheiten, Kumulierung & Co. stehen bei ChartKitchen
         # fertig in chartkitchen-slots.json (`objects`). Was dort nicht aufgeht
         # (Basis ohne passende Rolle, FC), meldet der Slot als Warnung.

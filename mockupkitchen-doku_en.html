@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MockupKitchen byDatenWG · Documentation</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html">
+<meta name="description" content="Documentation of MockupKitchen byDatenWG: sketch Power BI reports and Fabric Apps in a workshop, ChartKitchen and P&amp;L Statement templates as a switch per tile, conditional formatting per table column, export as a spec for dwg and Claude Code, plus the Claude app.">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/mockupkitchen-doku.html">
+<link rel="alternate" type="text/markdown" title="Markdown" href="md/mockupkitchen-doku_en.md">
+<style>
+:root{
+  --bg:#FAFAF7; --bg-card:#FFFFFF; --bg-soft:#F4F1E8;
+  --ink:#0F1E2E; --ink-soft:#475569; --ink-mute:#6B7686;
+  --line:#E4E2DA; --accent:#C25A2D; --accent-deep:#A2481F; --teal:#1B9AA8;
+  --radius:10px; --radius-lg:16px;
+  --shadow-sm:0 1px 2px rgba(15,30,46,.04),0 1px 3px rgba(15,30,46,.06);
+  --shadow-md:0 6px 18px rgba(15,30,46,.08),0 2px 6px rgba(15,30,46,.05);
+  --serif:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);font-size:16px;line-height:1.62;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(circle at 10% -5%,rgba(194,90,45,.05),transparent 34%),radial-gradient(circle at 96% 8%,rgba(27,154,168,.05),transparent 40%);
+  -webkit-font-smoothing:antialiased;min-height:100vh;}
+a{color:inherit;}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 26px 120px;display:grid;grid-template-columns:230px 1fr;gap:48px;}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:20px;}}
+
+/* top chrome */
+.topbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.back-link,.lang-pill,.pdf-btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  padding:8px 14px;border:1px solid var(--line);border-radius:100px;color:var(--ink-mute);transition:all .15s ease;background:var(--bg-card);}
+.back-link:hover,.pdf-btn:hover{color:var(--accent);border-color:var(--accent);}
+.lang-group{display:inline-flex;gap:6px;}
+.lang-pill.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.lang-pill:hover{border-color:var(--accent);}
+.pdf-btn{color:var(--accent);border-color:var(--accent);}
+.pdf-btn:hover{background:var(--accent);color:#fff;}
+
+/* header */
+header.doc-head{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:8px;}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--accent);}
+h1.doc-title{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,5.5vw,3.5rem);line-height:1.04;letter-spacing:-.02em;margin-bottom:16px;}
+h1.doc-title em{font-style:normal;color:var(--accent);}
+.dek{font-size:17px;color:var(--ink-soft);line-height:1.55;max-width:74ch;margin-bottom:20px;}
+.meta{display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-mute);}
+.meta strong{color:var(--ink);}
+
+/* sticky toc */
+nav.toc{position:sticky;top:24px;align-self:start;font-size:14px;}
+@media(max-width:900px){nav.toc{position:static;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;}}
+nav.toc .toc-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:12px;}
+nav.toc ol{list-style:none;counter-reset:toc;}
+nav.toc li{counter-increment:toc;margin-bottom:2px;}
+nav.toc a{display:flex;gap:10px;padding:7px 10px;border-radius:8px;color:var(--ink-soft);text-decoration:none;line-height:1.3;transition:all .12s ease;border-left:2px solid transparent;}
+nav.toc a::before{content:counter(toc,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--ink-mute);}
+nav.toc a:hover{background:var(--bg-soft);color:var(--ink);}
+nav.toc a.active{color:var(--accent);border-left-color:var(--accent);background:var(--bg-card);font-weight:600;}
+
+/* content */
+main{min-width:0;}
+section.doc-sec{margin-bottom:8px;padding-top:14px;scroll-margin-top:20px;}
+section.doc-sec>h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,3.4vw,2.05rem);letter-spacing:-.01em;margin:40px 0 18px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:flex;align-items:baseline;gap:14px;}
+section.doc-sec>h2 .snum{font-family:var(--mono);font-size:1rem;color:var(--accent);font-weight:700;}
+h3{font-family:var(--serif);font-weight:600;font-size:1.16rem;margin:26px 0 10px;color:var(--ink);}
+p{margin:0 0 14px;color:var(--ink-soft);max-width:76ch;}
+strong{color:var(--ink);font-weight:600;}
+em{color:var(--ink);font-style:normal;font-weight:600;}
+code{font-family:var(--mono);font-size:.86em;background:var(--bg-soft);padding:1px 5px;border-radius:4px;color:var(--accent-deep);}
+ol.steps,ul.steps{margin:0 0 16px;padding-left:0;list-style:none;counter-reset:st;max-width:78ch;}
+ol.steps li,ul.steps li{position:relative;padding:7px 0 7px 34px;color:var(--ink-soft);border-bottom:1px solid var(--line);}
+ol.steps li:last-child,ul.steps li:last-child{border-bottom:none;}
+ol.steps{counter-reset:st;}
+ol.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:8px;width:22px;height:22px;
+  background:var(--accent);color:#fff;border-radius:50%;font-family:var(--mono);font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;}
+ul.steps li::before{content:'';position:absolute;left:8px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--teal);}
+
+/* figures */
+figure.fig{margin:18px 0 8px;}
+figure.fig img{width:100%;display:block;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);background:#fff;}
+figcaption{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--ink-mute);margin-top:10px;line-height:1.5;}
+
+/* modes / feats / faq */
+.mode,.feat{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px 24px;margin:18px 0;box-shadow:var(--shadow-sm);}
+.mode-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px;}
+.mode-n{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent);}
+.mode h3,.feat h3{margin:0 0 8px;}
+.mode p,.feat li{max-width:none;}
+.mode p{margin-top:6px;margin-bottom:0;}
+.faq{border-left:3px solid var(--teal);background:var(--bg-card);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:var(--radius);padding:16px 20px;margin:12px 0;box-shadow:var(--shadow-sm);}
+.faq h3{margin:0 0 6px;font-size:1.05rem;}
+.faq p{margin:0;}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line);border-radius:var(--radius);}
+table.ref{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--bg-card);}
+table.ref th{text-align:left;background:var(--bg-soft);border-bottom:2px solid var(--ink);padding:9px 12px;font-weight:600;color:var(--ink);white-space:nowrap;}
+table.ref td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top;color:var(--ink-soft);}
+table.ref tr:last-child td{border-bottom:none;}
+td.rname,td.sname{font-weight:600;color:var(--ink);white-space:nowrap;}
+td.rkind{color:var(--teal);font-family:var(--mono);font-size:12px;white-space:nowrap;}
+td.sopt{font-family:var(--mono);font-size:11.5px;color:var(--ink-mute);min-width:170px;}
+.muted{color:var(--ink-mute);}
+.card-h{font-family:var(--serif);font-size:1.28rem;margin:30px 0 6px;padding-top:6px;color:var(--accent-deep);}
+.grp-h{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);margin:16px 0 6px;}
+.notebox{background:var(--bg-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:14px 18px;margin:6px 0 18px;font-size:14px;color:var(--ink-soft);}
+
+/* settings-reference pane schematics */
+.sref-row{display:grid;grid-template-columns:266px minmax(0,1fr);gap:26px;align-items:start;margin:12px 0 24px;}
+@media(max-width:760px){.sref-row{grid-template-columns:1fr;gap:14px;}}
+.sref-row .tbl-wrap{margin:0;}
+figure.pane-fig{margin:14px 0 8px;}
+.sref-row figure.pane-fig{margin:0;}
+figure.pane-fig img{width:100%;max-width:266px;background:#fff;}
+figure.pane-fig.pane-overview{max-width:320px;margin:16px 0 20px;}
+figure.pane-fig.pane-overview img{max-width:320px;}
+
+/* footer */
+footer.doc-foot{grid-column:1/-1;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-mute);line-height:1.65;}
+footer.doc-foot a{color:var(--accent);}
+footer.doc-foot .ibcs{font-size:12px;margin-top:12px;color:var(--ink-mute);}
+
+figure.fig-pbi img{border-color:#B9DEE2;}
+.pbi-badge{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--teal);padding:2px 8px;border-radius:100px;margin-right:8px;vertical-align:1.5px;}
+/* product family: shared chapter in chartkitchen-doku + pnl-doku (DE/EN) */
+.fam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 18px;}
+@media(max-width:760px){.fam-grid{grid-template-columns:1fr;}}
+.fam-col{background:var(--bg-card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius-lg);padding:18px 20px 16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-width:0;}
+.fam-col.fam-pnl{border-top-color:var(--teal);}
+.fam-col.fam-self{box-shadow:var(--shadow-md);}
+.fam-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:6px;}
+h4.fam-h{font-family:var(--serif);font-weight:600;font-size:1.14rem;line-height:1.3;color:var(--ink);margin:0 0 8px;}
+.fam-col p{max-width:none;}
+.fam-col ul.steps{margin-bottom:12px;}
+p.fam-foot{margin:auto 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;}
+a.fam-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:7px 13px;border:1px solid var(--accent);border-radius:100px;color:var(--accent);background:var(--bg-card);transition:all .15s ease;}
+a.fam-link:hover{background:var(--accent);color:#fff;}
+.fam-here{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);}
+td.fam-what{color:var(--ink-soft);min-width:190px;}
+td.fam-what strong{display:block;}
+@media(max-width:760px){table.fam-tbl{min-width:620px;}td.fam-what{min-width:0;}}
+figure.fig.narrow{max-width:380px;}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}@media(max-width:760px){.two{grid-template-columns:1fr;}}
+</style>
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html","name":"MockupKitchen byDatenWG · Documentation","inLanguage":"en","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Documentation of MockupKitchen byDatenWG: sketch Power BI reports and Fabric Apps in a workshop, ChartKitchen and P&L Statement templates as a switch per tile, conditional formatting per table column, export as a spec for dwg and Claude Code, plus the Claude app.","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back-link" href="index_en.html">← Back to the Knowledge Kitchen</a>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <div class="lang-group">
+        <a class="lang-pill" href="mockupkitchen-doku.html">DE</a>
+        <a class="lang-pill active" href="mockupkitchen-doku_en.html">EN</a>
+      </div>
+      <a class="pdf-btn" href="mockup-kitchen.html">Open MockupKitchen ↗</a>
+    </div>
+  </div>
+
+  <header class="doc-head">
+    <div class="eyebrow">Tool · Documentation</div>
+    <h1 class="doc-title">MockupKitchen <em>byDatenWG</em></h1>
+    <p class="dek">MockupKitchen sketches report pages for Power BI and Fabric Apps before anyone builds: in a workshop, on your own computer, without sign-in and without a server. The sketch becomes a machine-readable spec from which Claude Code builds the report or the dwg cli builds the app.</p>
+    <div class="meta">
+      <span>Version · <strong>0.15.1</strong></span>
+      <span>Updated · <strong>2026-12-11</strong></span>
+      <span>Runs in the browser</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="toc-t">Contents</div>
+    <ol><li><a href='#intro'>What is MockupKitchen?</a></li><li><a href='#start'>Getting started</a></li><li><a href='#first'>First steps</a></li><li><a href='#ui'>Working with MockupKitchen</a></li><li><a href='#visuals'>Visuals, fields and model</a></li><li><a href='#templates'>Template mode: templates as a switch</a></li><li><a href='#tables'>Tables: conditional formatting per column</a></li><li><a href='#export'>Export and build</a></li><li><a href='#claude'>MockupKitchen with Claude (Claude app)</a></li><li><a href='#privacy'>Storage and privacy</a></li><li><a href='#limits'>Limits</a></li><li><a href='#keys'>Keyboard</a></li></ol>
+  </nav>
+
+  <main><section class='doc-sec' id='intro'><h2><span class='snum'>01</span>What is MockupKitchen?</h2><p><strong>MockupKitchen byDatenWG</strong> is not a report generator but a <strong>requirements tool with a defined output</strong>: the workshop decides pages, tiles, fields and decisions, the build is derived from them. Tiles show sketches with sample values in IBCS notation, bound to the fields of your semantic model.</p>
+<figure class="fig"><img src="doku-assets/mockupkitchen-overview-en.webp" alt="MockupKitchen with the data model on the left, the report page in the middle and tile settings on the right" loading="lazy"><figcaption>Data model on the left, the page in the middle, settings of the selected tile on the right.</figcaption></figure>
+<ul class="steps">
+<li><strong>Who it is for:</strong> controlling, business teams and BI teams who want to agree on a report page before it is built.</li>
+<li><strong>What you get:</strong> <code>mockup-spec.json</code> with agent brief, workshop doc, PBIR templates and page images. The <code>mockup-to-powerbi</code> skill builds the PBIP report from it, <code>dwg mockup import</code> the Fabric App.</li>
+<li><strong>What it is not:</strong> the sketches are not real visuals and do not compute data.</li>
+</ul>
+</section>
+<section class='doc-sec' id='start'><h2><span class='snum'>02</span>Getting started</h2><div class="tbl-wrap"><table class="ref"><thead><tr><th>Way</th><th>How</th></tr></thead><tbody>
+<tr><td class="sname">Online</td><td>Open <a href="mockup-kitchen.html">mockup-kitchen.html</a>, ideally on a laptop or desktop with at least 1280 px width.</td></tr>
+<tr><td class="sname">Locally from the repo</td><td>In the repo root run <code>python -m http.server 8022</code>, then open <code>http://localhost:8022/mockup-kitchen.html</code>. Double-clicking the file works too.</td></tr>
+<tr><td class="sname">One file, offline</td><td><code>python scripts/build_mockup_standalone.py MockupKitchen.html</code> builds a single HTML file with embedded fonts that runs without a network.</td></tr>
+<tr><td class="sname">With Claude</td><td>The Claude app (chapter 09) runs in Claude (claude.ai or Claude Desktop) and can be installed there as a desktop app.</td></tr>
+</tbody></table></div>
+<p>No sign-in, no build, no requests to third-party servers. Switch the language to DE or EN at the top right.</p>
+</section>
+<section class='doc-sec' id='first'><h2><span class='snum'>03</span>First steps</h2><p><strong>New</strong> opens the start dialog (it appears by itself the first time) with three ways:</p>
+<ol class="steps">
+<li><strong>Continue</strong> with the last saved state, open another project file (<code>.mockup.json</code>) or read a Power BI report: choose a PBIP folder, pages and tiles come from the PBIR, the model from <code>*.SemanticModel</code>.</li>
+<li><strong>New with the assistant:</strong> six questions (goal, resolution, data, use case, pages, filters), then a preview. “Create” builds the skeleton; Ctrl+Z brings back the previous state.</li>
+<li><strong>Straight into the full kitchen:</strong> empty page or sample page, no questions.</li>
+</ol>
+<p>Then <strong>◎ Tour</strong> helps: essentials in two minutes or the app tour for Fabric Apps. Help opens with <code>?</code> or F1.</p>
+</section>
+<section class='doc-sec' id='ui'><h2><span class='snum'>04</span>Working with MockupKitchen</h2><div class="feat"><h3>Simple or all options</h3><p><em>Simple</em> shows only the essentials. <em>All options</em> adds TMDL import, the report tab, typography, accessibility, grid per page and tile, drill, small multiples, field parameters and compare versions. Switching changes nothing in the project.</p></div>
+<div class="feat"><h3>Target</h3><p>The pill at the top left selects <em>Power BI</em>, <em>Fabric App</em> or <em>Wireframe</em>. The target sets the matching frame (burger menu and header for apps) and decides what the export contains. Tiles the target cannot build are marked.</p></div>
+<div class="feat"><h3>Pages and tiles</h3><ul class="steps">
+<li>“+ Page” adds a page, double-click renames, drag sorts. Tab <em>Page</em>: role (navigation, detail, drillthrough), views, question, duplicate.</li>
+<li>Split a selected tile with ⇔ or ⇕, ✕ removes it. Dragging dividers resizes, dropping a tile on a tile swaps contents.</li>
+<li>Power BI and Fabric App use the <strong>12 px grid</strong>: edges snap, all gaps are equal. Shift drags freely, G shows the grid.</li>
+<li>Everything is one undo step (Ctrl+Z, Ctrl+Y).</li></ul></div>
+<div class="feat"><h3>Zones and design</h3><p><em>Zones:</em> header band, page navigation, filter area with slicer style per field, saved filters, footer. <em>Design:</em> canvas (HD, Full HD, Ultra HD, 4:3, phone or custom), spacing, corners, surfaces, color scheme or company colors from a Power BI theme file, typography and accessibility check.</p></div>
+<div class="feat"><h3>Present</h3><p>“▶ Present” (key P) shows the pages as a clickable demo with menu, filters, cross-filtering and jump targets.</p></div>
+</section>
+<section class='doc-sec' id='visuals'><h2><span class='snum'>05</span>Visuals, fields and model</h2><ul class="steps">
+<li><strong>Choose visual</strong> sets the tile type: ChartKitchen, native Power BI visuals, Deneb and the DatenWG custom visuals. <strong>Set up</strong> opens the workspace with a large preview, roles and formatting.</li>
+<li>Drag <strong>fields</strong> from the model onto the tile or into a role. A click puts a field on the selected tile.</li>
+<li><strong>Measure profile:</strong> double-click a field. It shows type, format, DAX from the TMDL, owner, source, target and a <em>DAX note</em>. The note goes into the spec as <code>daxComment</code>.</li>
+<li><strong>Something missing?</strong> Add it with “+ Measure / dimension”; it goes into the export as a to-do.</li>
+<li><strong>Model:</strong> load one of eight demo models or drop a TMDL folder (<code>*.SemanticModel/definition</code>) on the left. Names, types, descriptions, formats, display folders and DAX are read.</li>
+</ul>
+</section>
+<section class='doc-sec' id='templates'><h2><span class='snum'>06</span>Template mode: templates as a switch</h2><p>MockupKitchen knows all <strong>IBCS-inspired templates</strong> of the visuals <a href="pnl-doku_en.html">P&amp;L Statement byDatenWG</a> (T01A to 12H, balance sheet and cash flow) and <a href="chartkitchen-doku_en.html">ChartKitchen byDatenWG</a> (C01 to C25). There are two ways to set them:</p>
+<div class="two"><div>
+<h3>Switch in the tile</h3>
+<ol class="steps">
+<li>Select a tile. Below the visual type there is the <strong>Template</strong> field.</li>
+<li>Pick a template from the list (grouped by P&amp;L Statement and ChartKitchen) or step through with ◀ ▶.</li>
+<li>The tile switches to the template's kind. <strong>Bound fields stay</strong> where the role exists in the template; your own title, notes, priority and status stay as well.</li>
+<li>“No template (free)” removes the template, the tile stays as it is.</li>
+</ol>
+</div><figure class="fig narrow"><img src="doku-assets/mockupkitchen-template-en.webp" alt="Template field with previous and next buttons in the tile settings" loading="lazy"><figcaption>Template T01A on a P&amp;L table, with what it is meant for below.</figcaption></figure></div>
+<h3>From the gallery</h3>
+<p>“▦ Templates” shows the templates as cards. If a template needs another demo model or replaces tiles, a dialog asks first: load model and set template, set template and keep model, or cancel.</p>
+<div class="notebox"><strong>In the export</strong> the active template of each tile is written as <code>visualTemplate</code> with all template objects, for P&amp;L also flat as custom visual properties. A template applies as long as the engine fits: ChartKitchen templates with engine ChartKitchen, P&amp;L templates with engine Custom. The switch for the whole template mode is in the template gallery (on by default).</div>
+</section>
+<section class='doc-sec' id='tables'><h2><span class='snum'>07</span>Tables: conditional formatting per column</h2><p>For tables you decide which conditional formatting each column needs. This applies to table, matrix, ChartKitchen matrix, sparkline table, P&amp;L tables (P&amp;L Statement and ChartKitchen) and multi-row card.</p>
+<div class="two"><div>
+<ol class="steps">
+<li>Select a table tile and bind fields.</li>
+<li>The section <strong>Conditional formatting per column</strong> lists every bound column, plus Δ absolute and Δ % when a reference is bound.</li>
+<li>Pick a rule per column and add a detail if needed, such as “red below 0” or “target 95 %”.</li>
+</ol>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Rule</th><th>Meant for</th></tr></thead><tbody>
+<tr><td class="sname">Data bars</td><td>comparing sizes in a value column</td></tr>
+<tr><td class="sname">Color scale</td><td>distribution from high to low</td></tr>
+<tr><td class="sname">Icons (traffic light)</td><td>status against thresholds, often on Δ %</td></tr>
+<tr><td class="sname">Font color by sign</td><td>good and bad variances</td></tr>
+<tr><td class="sname">Highlight threshold</td><td>marking single outliers</td></tr>
+<tr><td class="sname">Background by rule</td><td>rows or cells by your own rule</td></tr>
+<tr><td class="sname">Bold (totals)</td><td>total and subtotal rows</td></tr>
+</tbody></table></div>
+</div><figure class="fig narrow"><img src="doku-assets/mockupkitchen-colfmt-en.webp" alt="Section conditional formatting per column with rule and detail" loading="lazy"><figcaption>Data bars for AC, traffic-light icons for Δ % with a detail.</figcaption></figure></div>
+<div class="notebox">The rules are written to the spec under <code>analysis.columnFormats</code> (field, rule, detail) and to the agent brief and workshop doc as a “Column formats” line. What happens to them:</div>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Target</th><th>Implementation</th></tr></thead><tbody>
+<tr><td class="sname">Fabric App (dwg)</td><td>The native table (engine native) draws every rule per cell, colours from accent and variance colours. The threshold comes from the detail, e.g. “below -5 %”. <code>dwg check</code> validates field and rule. Δ columns and ChartKitchen or P&amp;L tables get a hint listing the rules.</td></tr>
+<tr><td class="sname">Power BI report</td><td>The <code>mockup-to-powerbi</code> skill writes the to-do <code>COLUMN_FORMATS</code> with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli reports the same as a hint.</td></tr>
+<tr><td class="sname">Round trip</td><td><code>dwg mockup export</code> brings the rules back into the mockup as <code>analysis.columnFormats</code>.</td></tr>
+</tbody></table></div>
+</section>
+<section class='doc-sec' id='export'><h2><span class='snum'>08</span>Export and build</h2><p>“Export for Claude Code” checks the draft (clickable notes jump to the tile) and downloads everything as a ZIP:</p>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>File</th><th>Content</th></tr></thead><tbody>
+<tr><td class="sname"><code>mockup-spec.json</code></td><td>pages, zones, tiles with rectangles, roles, fields, templates, column formats, analysis and workshop details, grid, app shell (specVersion 4, hash <code>meta.specHash</code>)</td></tr>
+<tr><td class="sname"><code>AGENT-BRIEF.md</code></td><td>build guide for the agent, per page and tile</td></tr>
+<tr><td class="sname"><code>WORKSHOP-DOKU.md</code></td><td>workshop results for reading and sign-off</td></tr>
+<tr><td class="sname"><code>pbir-visuals.&lt;page&gt;.json</code></td><td>native visuals and slicers per page (Power BI target only)</td></tr>
+<tr><td class="sname">Page images (PNG)</td><td>sketch per page</td></tr>
+</tbody></table></div>
+<ul class="steps">
+<li><strong>Power BI:</strong> put the files into the PBIP folder and run the <code>mockup-to-powerbi</code> skill in Claude Code.</li>
+<li><strong>Fabric App:</strong> <code>dwg mockup import</code> of the <a href="dwg-cli_en.html">dwg cli</a> builds the app spec, <code>dwg check</code> checks it against the model, <code>dwg deploy</code> brings it to the workspace.</li>
+<li><strong>Round trip with dwg:</strong> <code>dwg mockup open</code> opens MockupKitchen with the state of an app spec, “Back to dwg” sends it back.</li>
+<li><strong>Saving:</strong> the state is kept in the browser. “Save” writes a <code>.mockup.json</code>, “Open” loads it again.</li>
+</ul>
+</section>
+<section class='doc-sec' id='claude'><h2><span class='snum'>09</span>MockupKitchen with Claude (Claude app)</h2><p>The Claude app is MockupKitchen with a <strong>Claude column</strong> on the right. Claude works on the draft with tools: add pages, place tiles, bind fields, set templates and column formats, stage measures and check the export. Every step can be undone with Ctrl+Z. The app is a preview and runs in Claude (claude.ai or Claude Desktop); it can be installed there as a desktop app.</p>
+<figure class="fig"><img src="doku-assets/mockupkitchen-claude-en.webp" alt="MockupKitchen with the Claude column: chat with tool steps and quick starts" loading="lazy"><figcaption>Claude builds a sales page. Tool steps appear above the answer, the quick starts below.</figcaption></figure>
+<h3>Quick starts in the chat</h3>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Button</th><th>What Claude does</th></tr></thead><tbody>
+<tr><td class="sname">Management overview</td><td>builds an overview page from your model</td></tr>
+<tr><td class="sname">Workshop interview</td><td>asks step by step about readers, decision, measures, comparisons, breakdowns and filters, records every answer in the draft and builds on request</td></tr>
+<tr><td class="sname">Layout variants</td><td>builds three variants of the current page as new pages (A, B, C) with the same fields; the original stays</td></tr>
+<tr><td class="sname">Page from image</td><td>takes a sketch, whiteboard photo or screenshot (“Attach image” or Ctrl+V) and builds a page from it with your fields</td></tr>
+<tr><td class="sname">Suggest DAX</td><td>writes a DAX suggestion for missing measures as a comment on the measure (DAX note in the profile), not into the model</td></tr>
+<tr><td class="sname">IBCS check</td><td>reviews the draft against IBCS (SUCCESS) and lists findings per tile; changes only what you pick</td></tr>
+<tr><td class="sname">Check export</td><td>checks the spec and fixes what blocks the export</td></tr>
+</tbody></table></div>
+<p>On request the app sends an image of the current page so Claude sees the layout (switch “Send page image”).</p>
+<h3>Open project</h3>
+<p>In the installed app, “⇄ Open project” reads your PBIP folder directly: the semantic model and the existing report pages. The previous state stays reachable with Ctrl+Z.</p>
+<h3>Spec &amp; deploy</h3>
+<ol class="steps">
+<li>Check of the draft, export as ZIP or <code>mockup-spec.json</code> only, copy the task for Claude Code.</li>
+<li>In the installed app: write the spec to the project folder and run <code>dwg mockup import</code> and <code>dwg check</code>. If dwg reports findings, let Claude fix them with one click.</li>
+<li>Deploy to Fabric: plan first (changes nothing), “Deploy now” only after a plan without problems. Your sign-in to fab and rayfin is used.</li>
+</ol>
+<div class="notebox"><strong>Privacy in the Claude app:</strong> for each request your text, a compact form of the draft, the model's field names and, if enabled, the page image or your attached image go to Claude under your Claude account. The online tool itself sends nothing.</div>
+</section>
+<section class='doc-sec' id='privacy'><h2><span class='snum'>10</span>Storage and privacy</h2><p>In the online tool everything stays in the browser. Draft and settings live in the page's local storage (<code>mockupkitchen.state.v1</code> and further <code>mockupkitchen.*</code> entries); the tool sends nothing to a server and loads nothing from third-party servers. It reads files only when you choose them. The full list is in the <a href="datenschutz.html#mockupkitchen">privacy policy</a> (German).</p>
+</section>
+<section class='doc-sec' id='limits'><h2><span class='snum'>11</span>Limits</h2><ul class="steps">
+<li><strong>Sketches, not real visuals.</strong> Tiles show sample values; the build comes afterwards.</li>
+<li><strong>Power BI build:</strong> the skill uses the <code>pbir</code> CLI, licensed for non-commercial use only. The Tabular Editor CLI <code>te</code> is a preview.</li>
+<li><strong>Column formats</strong> are a build instruction, not a finished rule in the visual. Thresholds and colors belong in the detail.</li>
+<li><strong>Live mode</strong> (<code>?live=1</code>): beta, Chrome and Edge only.</li>
+<li><strong>Screen:</strong> at least 1280 px wide.</li>
+</ul>
+</section>
+<section class='doc-sec' id='keys'><h2><span class='snum'>12</span>Keyboard</h2><div class="tbl-wrap"><table class="ref"><thead><tr><th>Key</th><th>Effect</th></tr></thead><tbody>
+<tr><td class="sname">Del</td><td>clear the selected tile, remove an empty tile</td></tr>
+<tr><td class="sname">Esc</td><td>clear selection, end presentation</td></tr>
+<tr><td class="sname">N</td><td>note and settings of the tile</td></tr>
+<tr><td class="sname">P</td><td>present on and off</td></tr>
+<tr><td class="sname">G</td><td>show the grid</td></tr>
+<tr><td class="sname">Ctrl+Z, Ctrl+Y</td><td>undo, redo</td></tr>
+<tr><td class="sname">Ctrl+S, Ctrl+E</td><td>save, export</td></tr>
+<tr><td class="sname">F1 or ?</td><td>help</td></tr>
+<tr><td class="sname">Ctrl+Enter</td><td>send in the Claude chat</td></tr>
+</tbody></table></div>
+</section>
+</main>
+
+  <footer class="doc-foot">MockupKitchen is open source (MIT). Microsoft, Power BI and Fabric are trademarks of Microsoft Corporation. The ChartKitchen sketches use an IBCS®-inspired notation; MockupKitchen is not certified and not affiliated with the IBCS Association.</footer>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function onScroll(){
+    var y=window.scrollY+120,cur=0;
+    for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)cur=i;}
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>

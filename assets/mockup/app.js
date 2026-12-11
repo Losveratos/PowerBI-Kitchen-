@@ -504,6 +504,8 @@ window.MK_VERSION = '0.15.1';
       unit: a.unit || '', displayUnits: a.displayUnits || 'auto', decimals: a.decimals == null ? null : a.decimals,
       sort: a.sort || null, topN: a.topN || null, timeGrain: a.timeGrain || null, cumulative: !!a.cumulative, scaleGroup: a.scaleGroup || '', message: a.message || '',
       smallMultiples: !!a.smallMultiples, fieldParam: !!a.fieldParam, fieldParamName: a.fieldParamName || '',
+      // Bedingte Formatierung je Spalte (Tabellen, ab MockupKitchen-App 0.4): [{ field: 'Tabelle.Feld', rule, note? }]
+      columnFormats: Array.isArray(a.columnFormats) && a.columnFormats.length ? a.columnFormats.filter(c => c && c.field && c.rule).map(c => Object.assign({ field: String(c.field), rule: String(c.rule) }, c.note ? { note: String(c.note) } : {})) : null,
     };
   }
 
