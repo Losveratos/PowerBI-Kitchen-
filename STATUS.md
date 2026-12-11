@@ -23,7 +23,7 @@ Vorbereitung (hängt organisatorisch, technisch ready). Die Visuals sind
 | P&L Statement byDatenWG | 1.11.0.0 | `pnlByDatenWG/` | Mega-Table (Templates T01A–12H inkl. T01C, T01D, T02D; Blatt-Optionen Ellipse, Margen-Δ% und Margen-Δ an der Achse, Notation wie im Referenzblatt; 1.8.4: Δ% n.a. bei Vorzeichenwechsel, Schwellen-Rot und ⚡ am gedruckten Wert, gekappte Pins mit Kopf, FY-Kopf nach 12G, flache Listen, Maximieren ohne Überlauf; 1.8.5: fixierter Spaltenkopf breiter Tabellen wieder über seinen Spalten; 1.9: wählbarer Berichtsmonat, auch per Rolle mit eigenem Monats-Slicer, nicht einzeln erschienen; 1.10: ROI-Baum 11A füllt die Kachel (`treeFill`), Ellipse am Wert per Adresse `Zeile@Periode` und `highlightTarget`, Skalen-Rollen `scaleMax`/`scaleVarMax`, `fixedMin`, Skalenwerte am DOM; 1.11 (live seit 30.11.2026, PR #96): „davon“-Zeilen, Top N mit Rest, Spalten-Kategorie in der Mega-Table, neutrale Abweichung, Schwarzweiß-Druck, Kommentare im Bericht, Quellenzeile), Gesamtzeile über mehrere Wurzeln, Sortierung nach Δ%, Treiberbaum mit ROI-Baum 11A, Sankey, Bilanz/Cashflow (Bestandsgrößen), ⚡ Nur Ausnahmen, Start-Hub, IBCS-2.0-Skalierung. GUID `pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358` |
 | dataKitchenGantt | 2.3.1.0 | `dataKitchenGantt/` | Gruppenzeilen-Klick überall, skalierungs-fest (Version laut pbiviz.json, Stand 11/2026) |
 | fabscan | 0.7.0 | `fabric-app-scanner/` | Governance-Prüfung für Fabric Apps und den Tenant, Seite `fabscan.html` mit Doku und Downloads; 0.7.0 (PR #76/#79): Ampel je Thema, Maßnahmen, Trend, Pseudonyme, Rayfin-Regeln; davor (PR #56): Abruf auch ohne Admin-Rechte, Monitoring-Item, Lauf über den ganzen Tenant, Ausnahmen mit Begründung, Abdeckung im Bericht, weniger Fehlalarme. Skill-ZIP in `downloads/`, Roadmap in `fabric-app-scanner/recherche/` |
-| MockupKitchen | — | `mockup-kitchen.html` | Browser-Tool, Export für den Skill `mockup-to-powerbi` |
+| MockupKitchen | 1.0.0 | `mockup-kitchen.html`, `assets/mockup/` | Browser-Tool für Power-BI- und Fabric-App-Mockups, Export als Spec (specVersion 4) für den Skill `mockup-to-powerbi` und `dwg mockup import`. Einstieg mit drei Wegen, Start-Assistent, Pixelraster mit Abnahme bei Toleranz 0, 47 Templates aus ChartKitchen und P&L, Handy-Format mit Tab-Leiste und Burger-Menü, Standalone-Datei, Live-Modus als Beta (`mockup-live/`). Prüfen: `node scripts/mockup-check.js`; Release: `node scripts/mockup-release.js`; Fahrplan `assets/mockup/PLAN-1.0.md`; Post `mockupkitchen-post.html` (+ `_en`) |
 
 ## Release-Konvention (Kurzform)
 
@@ -58,6 +58,10 @@ jeweiligen Visual-Ordner.
   Abweichung (Token `neutral`, Liste, Farbe), Preset Schwarzweiß-Druck mit Kreuzschraffur, Kommentare im Bericht
   (`commentsPanel.editComments`), Quellenzeile und Bereinigung, Platzhalter `{month}` in Titeltexten, Fokus nach
   Neuaufbau. Bestandsberichte unverändert (DOM-Vergleich 166 Stufen). Ohne eigenen Desktop-Termin freigegeben.
+- **MockupKitchen 1.0.0** (Release nach der Abnahme M16, geplant 16.12.2026): Post DE/EN mit Cover und OG-Bild,
+  Feed-Eintrag in `beitraege.html` (Datum 2026-12-16), LinkedIn-Text in `blog/mockupkitchen-linkedin.md` (wird von
+  Michael gepostet, nicht automatisch). Nach 1.0 offen: Sollte-Punkte S3, S9, S14 und der Abschnitt „Später“ aus
+  `assets/mockup/PLAN-1.0.md`.
 - **Showcase** (dwg-cli) auf ChartKitchen 1.61 und P&L 1.11: dwg-cli PR #7/#8, Fabric-Deploy offen. Offen ist auch die Doku von
   dwg-cli (Visual-Versionen, Template-Katalog).
 - **Talk „One Model, Three Visual Stacks"** (Budapest BI Forum, 17.11.2026):
