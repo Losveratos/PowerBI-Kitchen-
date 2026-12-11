@@ -257,7 +257,7 @@ figure.fig.narrow{max-width:380px;}
 <div class="notebox">The rules are written to the spec under <code>analysis.columnFormats</code> (field, rule, detail) and to the agent brief and workshop doc as a “Column formats” line. What happens to them:</div>
 <div class="tbl-wrap"><table class="ref"><thead><tr><th>Target</th><th>Implementation</th></tr></thead><tbody>
 <tr><td class="sname">Fabric App (dwg)</td><td>The native table (engine native) draws every rule per cell, colours from accent and variance colours. The threshold comes from the detail, e.g. “below -5 %”. <code>dwg check</code> validates field and rule. Δ columns and ChartKitchen or P&amp;L tables get a hint listing the rules.</td></tr>
-<tr><td class="sname">Power BI report</td><td>The <code>mockup-to-powerbi</code> skill writes the to-do <code>COLUMN_FORMATS</code> with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli reports the same as a hint.</td></tr>
+<tr><td class="sname">Power BI report</td><td>The <code>mockup-to-powerbi</code> skill writes the to-do <code>COLUMN_FORMATS</code> with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli (<code>dwg pbip pages</code>) sets data bars, color scale, font color by sign, threshold (with a number in the detail) and background directly in the native table; icons, bold and Δ columns come as a hint.</td></tr>
 <tr><td class="sname">Round trip</td><td><code>dwg mockup export</code> brings the rules back into the mockup as <code>analysis.columnFormats</code>.</td></tr>
 </tbody></table></div>
 </section>

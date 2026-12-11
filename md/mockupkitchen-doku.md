@@ -138,7 +138,7 @@ Bei Tabellen legst du fest, welche bedingte Formatierung jede Spalte braucht. Da
 | Ziel | Umsetzung |
 | --- | --- |
 | Fabric App (dwg) | Die native Tabelle (Umsetzung nativ) zeichnet jede Regel je Zelle, Farben aus Akzent und Abweichungsfarben. Die Schwelle kommt aus dem Detail, z. B. „unter -5 %“. `dwg check` prüft Feld und Regel. Δ-Spalten und ChartKitchen- oder P&L-Tabellen bekommen einen Hinweis mit den Regeln. |
-| Power-BI-Bericht | Der Skill `mockup-to-powerbi` schreibt das To-do `COLUMN_FORMATS` mit allen Regeln der Kachel; gesetzt wird im Format-Bereich unter Zellelemente der Spalte. Die dwg cli meldet dasselbe als Hinweis. |
+| Power-BI-Bericht | Der Skill `mockup-to-powerbi` schreibt das To-do `COLUMN_FORMATS` mit allen Regeln der Kachel; gesetzt wird im Format-Bereich unter Zellelemente der Spalte. Die dwg cli (`dwg pbip pages`) setzt in der nativen Tabelle Datenbalken, Farbskala, Schrift nach Vorzeichen, Schwellwert (mit Zahl im Detail) und Hintergrund direkt; Symbole, Fett und Δ-Spalten meldet sie als Hinweis. |
 | Rundweg | `dwg mockup export` bringt die Regeln als `analysis.columnFormats` zurück ins Mockup. |
 
 ## 08 · Export und Bau

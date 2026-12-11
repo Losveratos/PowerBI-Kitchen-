@@ -138,7 +138,7 @@ For tables you decide which conditional formatting each column needs. This appli
 | Target | Implementation |
 | --- | --- |
 | Fabric App (dwg) | The native table (engine native) draws every rule per cell, colours from accent and variance colours. The threshold comes from the detail, e.g. “below -5 %”. `dwg check` validates field and rule. Δ columns and ChartKitchen or P&L tables get a hint listing the rules. |
-| Power BI report | The `mockup-to-powerbi` skill writes the to-do `COLUMN_FORMATS` with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli reports the same as a hint. |
+| Power BI report | The `mockup-to-powerbi` skill writes the to-do `COLUMN_FORMATS` with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli (`dwg pbip pages`) sets data bars, color scale, font color by sign, threshold (with a number in the detail) and background directly in the native table; icons, bold and Δ columns come as a hint. |
 | Round trip | `dwg mockup export` brings the rules back into the mockup as `analysis.columnFormats`. |
 
 ## 08 · Export and build

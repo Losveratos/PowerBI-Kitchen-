@@ -257,7 +257,7 @@ figure.fig.narrow{max-width:380px;}
 <div class="notebox">Die Regeln stehen in der Spec unter <code>analysis.columnFormats</code> (Feld, Regel, Detail) und in Agent-Brief und Workshop-Doku als Zeile „Spaltenformate“. Was daraus wird:</div>
 <div class="tbl-wrap"><table class="ref"><thead><tr><th>Ziel</th><th>Umsetzung</th></tr></thead><tbody>
 <tr><td class="sname">Fabric App (dwg)</td><td>Die native Tabelle (Umsetzung nativ) zeichnet jede Regel je Zelle, Farben aus Akzent und Abweichungsfarben. Die Schwelle kommt aus dem Detail, z. B. „unter -5 %“. <code>dwg check</code> prüft Feld und Regel. Δ-Spalten und ChartKitchen- oder P&amp;L-Tabellen bekommen einen Hinweis mit den Regeln.</td></tr>
-<tr><td class="sname">Power-BI-Bericht</td><td>Der Skill <code>mockup-to-powerbi</code> schreibt das To-do <code>COLUMN_FORMATS</code> mit allen Regeln der Kachel; gesetzt wird im Format-Bereich unter Zellelemente der Spalte. Die dwg cli meldet dasselbe als Hinweis.</td></tr>
+<tr><td class="sname">Power-BI-Bericht</td><td>Der Skill <code>mockup-to-powerbi</code> schreibt das To-do <code>COLUMN_FORMATS</code> mit allen Regeln der Kachel; gesetzt wird im Format-Bereich unter Zellelemente der Spalte. Die dwg cli (<code>dwg pbip pages</code>) setzt in der nativen Tabelle Datenbalken, Farbskala, Schrift nach Vorzeichen, Schwellwert (mit Zahl im Detail) und Hintergrund direkt; Symbole, Fett und Δ-Spalten meldet sie als Hinweis.</td></tr>
 <tr><td class="sname">Rundweg</td><td><code>dwg mockup export</code> bringt die Regeln als <code>analysis.columnFormats</code> zurück ins Mockup.</td></tr>
 </tbody></table></div>
 </section>
