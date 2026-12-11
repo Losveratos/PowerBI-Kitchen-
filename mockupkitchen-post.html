@@ -3,9 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MockupKitchen · Vom Whiteboard zur Power-BI-Seite · Daten-WG</title>
+<title>MockupKitchen 1.0 · Vom Workshop zum Power-BI-Bericht und zur Fabric App · Daten-WG</title>
 <link rel="canonical" href="https://datenwgknowledgekitchen.com/mockupkitchen-post.html">
-<meta name="description" content="MockupKitchen: Power-BI-Berichtsseiten im Workshop skizzieren und als Spezifikation exportieren, die ein KI-Agent direkt in ein PBIP-Projekt baut. Was wir gebaut haben, was man damit macht, was es bringt.">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/mockupkitchen-post.html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/mockupkitchen-post_en.html">
+<meta name="description" content="MockupKitchen 1.0: Power-BI- und Fabric-App-Seiten im Workshop skizzieren und als Spezifikation exportieren. Ein Skill baut daraus den Power-BI-Bericht, die dwg cli die Fabric App. Mit Start-Assistent, Pixelraster, Templates aus ChartKitchen und P&amp;L, Handy-Format und Standalone-Datei, alles lokal im Browser.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Daten-WG Knowledge Kitchen">
+<meta property="og:title" content="MockupKitchen 1.0 · Vom Workshop zum Power-BI-Bericht und zur Fabric App">
+<meta property="og:description" content="Ein Anforderungswerkzeug mit deterministischem Ausgang: skizzieren, exportieren, bauen lassen. Kostenlos, ohne Installation, alles lokal im Browser.">
+<meta property="og:image" content="https://datenwgknowledgekitchen.com/blog/assets/mockupkitchen/og-mockupkitchen-de.jpg">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/mockupkitchen-post.html">
+<meta property="og:locale" content="de_DE">
+<link rel="stylesheet" href="assets/fonts/fraunces/fraunces.css">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
 <style>
 :root {
   --bg:#FAFAF5; --bg-card:#FFFFFF; --bg-soft:#F4F1E8;
@@ -16,9 +28,9 @@
   --shadow-sm:0 1px 2px rgba(10,10,10,.04),0 1px 3px rgba(10,10,10,.06);
   --shadow-md:0 4px 12px rgba(10,10,10,.08),0 2px 4px rgba(10,10,10,.06);
   --radius-sm:6px; --radius:10px; --radius-lg:16px;
-  --serif:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-  --sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-  --mono:"Segoe UI Variable Small","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Geist","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
@@ -28,28 +40,29 @@ body {
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; min-height:100vh;
 }
 a { color:inherit; }
-.container { max-width:820px; margin:0 auto; padding:36px 28px 110px; }
+.container { max-width:860px; margin:0 auto; padding:36px 28px 110px; }
 
 .back-link {
   display:inline-flex; align-items:center; gap:8px;
-  font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
+  font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
   color:var(--ink-mute); text-decoration:none; padding:8px 14px; border:1px solid var(--line); border-radius:100px;
   transition:all .15s ease; margin-bottom:40px;
 }
 .back-link:hover { color:var(--accent); border-color:var(--accent); background:var(--bg-card); }
-.lang-switch { display:inline-flex; align-items:center; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-mute); text-decoration:none; margin-left:8px; padding:8px 14px; border:1px solid var(--line); border-radius:100px; transition:all .15s ease; }
+.lang-switch { display:inline-flex; align-items:center; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-mute); text-decoration:none; margin-left:8px; padding:8px 14px; border:1px solid var(--line); border-radius:100px; transition:all .15s ease; }
 .lang-switch:hover { color:var(--accent); border-color:var(--accent); background:var(--bg-card); }
 
-.post-eyebrow { display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--topic); margin-bottom:20px; }
+.post-eyebrow { display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--topic); margin-bottom:20px; }
 .post-eyebrow::before { content:''; width:28px; height:1px; background:var(--topic); }
 .post-title { font-family:var(--serif); font-weight:300; font-size:clamp(2.1rem,5.5vw,3.6rem); line-height:1.05; letter-spacing:-0.025em; color:var(--black); margin-bottom:18px; }
 .post-title em { font-style:italic; font-weight:300; color:var(--topic); }
-.beta-badge { display:inline-block; margin-left:12px; padding:4px 11px 5px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#fff; background:var(--beta); border-radius:100px; vertical-align:middle; line-height:1; }
+.ver-badge { display:inline-block; margin-left:12px; padding:5px 12px 6px; font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:0.1em; color:#fff; background:var(--accent); border-radius:100px; vertical-align:middle; line-height:1; }
 .post-dek { font-size:18px; color:var(--ink-soft); line-height:1.5; max-width:64ch; margin-bottom:24px; }
-.post-meta { display:flex; flex-wrap:wrap; gap:18px; align-items:center; font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-mute); padding:16px 0 28px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:40px; }
+.post-dek strong { color:var(--ink); }
+.post-meta { display:flex; flex-wrap:wrap; gap:18px; align-items:center; font-family:var(--mono); font-size:11px; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-mute); padding:16px 0 28px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:40px; }
 .post-meta strong { color:var(--ink); font-weight:600; }
 
-.prose h2 { font-family:var(--serif); font-weight:500; font-size:clamp(1.5rem,3.2vw,2rem); letter-spacing:-0.015em; color:var(--black); margin:52px 0 16px; line-height:1.15; }
+.prose h2 { font-family:var(--serif); font-weight:500; font-size:clamp(1.5rem,3.2vw,2rem); letter-spacing:-0.015em; color:var(--black); margin:56px 0 16px; line-height:1.15; }
 .prose h2 em { font-style:italic; color:var(--topic); font-weight:500; }
 .prose p { margin-bottom:18px; color:var(--ink-soft); max-width:70ch; }
 .prose p strong { color:var(--ink); font-weight:600; }
@@ -58,7 +71,13 @@ a { color:inherit; }
 .prose ul li:last-child { border-bottom:none; }
 .prose ul li::before { content:''; position:absolute; left:6px; top:16px; width:7px; height:7px; border-radius:50%; background:var(--topic); }
 .prose ul li strong { color:var(--ink); font-weight:600; }
-.prose code { font-family:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,monospace; font-size:.86em; background:var(--bg-soft); padding:1px 5px; border-radius:4px; color:var(--accent-deep); }
+.prose code { font-family:var(--mono); font-size:.84em; background:var(--bg-soft); padding:1px 5px; border-radius:4px; color:var(--accent-deep); }
+
+.steps { counter-reset:st; list-style:none; margin:8px 0 24px; max-width:72ch; }
+.steps li { counter-increment:st; position:relative; padding:12px 0 12px 52px; color:var(--ink-soft); border-bottom:1px solid var(--line); }
+.steps li:last-child { border-bottom:none; }
+.steps li::before { content:counter(st); position:absolute; left:0; top:11px; width:34px; height:34px; border-radius:50%; background:var(--black); color:#fff; font-family:var(--mono); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.steps li strong { color:var(--ink); font-weight:600; }
 
 .bigstat { display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center; background:linear-gradient(135deg,var(--bg-card) 0%,rgba(194,90,45,.05) 100%); border:1px solid var(--line); border-left:4px solid var(--topic); border-radius:var(--radius-lg); padding:26px 30px; margin:36px 0; }
 .bigstat-num { font-family:var(--serif); font-weight:300; font-style:italic; font-size:clamp(2rem,6vw,3.4rem); line-height:1; letter-spacing:-0.03em; color:var(--topic); white-space:nowrap; }
@@ -66,18 +85,33 @@ a { color:inherit; }
 .bigstat-text strong { color:var(--ink); font-weight:600; }
 @media (max-width:560px){ .bigstat { grid-template-columns:1fr; gap:12px; } }
 
-.src-box { background:var(--bg-soft); border:1px solid var(--line); border-left:4px solid var(--ink-mute); border-radius:var(--radius); padding:20px 24px; margin:28px 0; font-size:13.5px; color:var(--ink-soft); line-height:1.6; }
-.src-box h3 { font-family:var(--serif); font-weight:600; font-size:1.05rem; color:var(--black); margin-bottom:8px; }
+.figure { margin:32px 0 28px; }
+.figure a { display:block; border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-md); background:#fff; }
+.figure img { width:100%; height:auto; display:block; }
+.figure figcaption, .gallery figcaption { font-family:var(--mono); font-size:11px; letter-spacing:0.02em; color:var(--ink-mute); margin-top:10px; padding-left:2px; line-height:1.55; }
+.figure figcaption strong, .gallery figcaption strong { color:var(--ink-soft); }
+.gallery { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:28px 0 28px; }
+.gallery figure { margin:0; }
+.gallery a { display:block; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); background:#fff; transition:box-shadow .15s ease; }
+.gallery a:hover { box-shadow:var(--shadow-md); }
+.gallery img { width:100%; height:auto; display:block; }
+@media (max-width:640px){ .gallery { grid-template-columns:1fr; } }
+
+.src-box { background:var(--bg-soft); border:1px solid var(--line); border-left:4px solid var(--ink-mute); border-radius:var(--radius); padding:20px 24px; margin:28px 0; font-size:14px; color:var(--ink-soft); line-height:1.6; }
+.src-box h3 { font-family:var(--serif); font-weight:600; font-size:1.1rem; color:var(--black); margin-bottom:8px; }
 .src-box a { color:var(--accent); }
 .src-box.beta { border-left-color:var(--beta); }
+.src-box ul { list-style:none; margin:6px 0 0; }
+.src-box li { position:relative; padding:4px 0 4px 18px; }
+.src-box li::before { content:''; position:absolute; left:2px; top:12px; width:6px; height:6px; border-radius:50%; background:var(--ink-mute); }
 
 .cta-card { display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; background:var(--black); color:#fff; border-radius:var(--radius-lg); padding:28px 32px; margin:52px 0 0; }
 .cta-card-text { max-width:46ch; }
-.cta-card-text .k { font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mid); display:block; margin-bottom:8px; }
+.cta-card-text .k { font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--mid); display:block; margin-bottom:8px; }
 .cta-card-text h3 { font-family:var(--serif); font-weight:500; font-size:1.35rem; color:#fff; margin:0 0 6px; }
-.cta-card-text p { color:rgba(255,255,255,.7); font-size:14px; margin:0; }
+.cta-card-text p { color:rgba(255,255,255,.72); font-size:14px; margin:0; }
 .cta-actions { display:flex; flex-wrap:wrap; gap:12px; }
-.cta-btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--black); background:var(--mid); padding:13px 22px; border-radius:100px; text-decoration:none; white-space:nowrap; transition:filter .15s ease; }
+.cta-btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--black); background:var(--mid); padding:13px 22px; border-radius:100px; text-decoration:none; white-space:nowrap; transition:filter .15s ease; }
 .cta-btn:hover { filter:brightness(1.08); }
 .cta-btn.ghost { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4); }
 .cta-btn.ghost:hover { border-color:#fff; filter:none; }
@@ -86,80 +120,140 @@ a { color:inherit; }
 .post-foot a { color:var(--accent); }
 .post-foot .ibcs { margin-top:12px; font-size:11px; line-height:1.6; }
 </style>
-<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://datenwgknowledgekitchen.com/mockupkitchen-post.html#article","headline":"MockupKitchen · Vom Whiteboard zur Power-BI-Seite","url":"https://datenwgknowledgekitchen.com/mockupkitchen-post.html","name":"MockupKitchen · Vom Whiteboard zur Power-BI-Seite","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"MockupKitchen: Power-BI-Berichtsseiten im Workshop skizzieren und als Spezifikation exportieren, die ein KI-Agent direkt in ein PBIP-Projekt baut. Was wir gebaut haben, was man damit macht, was es bringt.","image":"https://datenwgknowledgekitchen.com/assets/start/covers/p-mockupkitchen-post.webp","mainEntityOfPage":"https://datenwgknowledgekitchen.com/mockupkitchen-post.html","datePublished":"2026-09-01","dateModified":"2026-12-08","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://datenwgknowledgekitchen.com/mockupkitchen-post.html#article","headline":"MockupKitchen 1.0 · Vom Workshop zum Power-BI-Bericht und zur Fabric App","url":"https://datenwgknowledgekitchen.com/mockupkitchen-post.html","name":"MockupKitchen 1.0 · Vom Workshop zum Power-BI-Bericht und zur Fabric App","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"MockupKitchen 1.0: Power-BI- und Fabric-App-Seiten im Workshop skizzieren und als Spezifikation exportieren. Ein Skill baut daraus den Power-BI-Bericht, die dwg cli die Fabric App. Mit Start-Assistent, Pixelraster, Templates aus ChartKitchen und P&L, Handy-Format und Standalone-Datei, alles lokal im Browser.","image":"https://datenwgknowledgekitchen.com/blog/assets/mockupkitchen/og-mockupkitchen-de.jpg","mainEntityOfPage":"https://datenwgknowledgekitchen.com/mockupkitchen-post.html","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="full"></script>
 <div class="container">
 
   <a class="back-link" href="index.html">← Zurück zur Knowledge Kitchen</a>
+  <a class="lang-switch" href="mockupkitchen-post_en.html" hreflang="en" lang="en">EN</a>
 
   <header>
     <div class="post-eyebrow">Post · Tool &amp; KI</div>
-    <h1 class="post-title">Vom Whiteboard zur <em>Power-BI-Seite</em><span class="beta-badge">v0.15.0 · Test</span></h1>
-    <p class="post-dek">Jeder Reporting-Workshop endet mit einem Foto vom Whiteboard oder einer PowerPoint voller Rechtecke. Beides muss danach jemand in Power BI nachbauen, und beim Nachbauen geht verloren, was besprochen wurde. <strong>MockupKitchen</strong> macht aus der Skizze eine Spezifikation: exakte Kacheln, echte Felder aus dem Datenmodell, Entscheidungen als Daten. Ein KI-Agent baut daraus die Seiten.</p>
+    <h1 class="post-title">Vom Workshop zum <em>Bericht</em><span class="ver-badge">1.0</span></h1>
+    <p class="post-dek">Jeder Reporting-Workshop endet mit einem Foto vom Whiteboard oder einer PowerPoint voller Rechtecke. Danach baut es jemand in Power BI nach, und beim Nachbauen geht verloren, was besprochen wurde. <strong>MockupKitchen</strong> macht aus der Skizze eine Spezifikation. Daraus entsteht ein Power-BI-Bericht oder eine Fabric App, auf das Pixel so, wie es im Workshop entschieden wurde. Ab heute als Version 1.0.</p>
     <div class="post-meta">
       <span>Von <strong>Michael Tenner</strong></span>
       <span>Stand · <strong>Dezember 2026</strong></span>
-      <span>Version · <strong>0.15.0 (Testphase)</strong></span>
-      <span>Lesezeit · <strong>~3 min</strong></span>
+      <span>Version · <strong>1.0</strong></span>
+      <span>Lesezeit · <strong>~6 min</strong></span>
     </div>
   </header>
 
   <div class="prose">
 
-    <h2>Was wir <em>gebaut</em> haben</h2>
-    <p>Ein Browser-Tool ohne Installation und ohne Backend. Man zieht das <code>tables</code>-Verzeichnis eines Power-BI-Semantikmodells (TMDL) auf die Ablagefläche, und alle Tabellen, Spalten und Measures stehen als Felder bereit. Nichts verlässt den Browser. Die Seite wird nicht frei gemalt, sondern aus Containern gebaut: teilen, Verhältnisse ziehen, Abstände einstellen. Kopfband, Navigation, Filter (rechts, links, oben oder als Burger-Menü) und Fußleiste sind Zonen, die den Inhaltsbereich automatisch ausschneiden. Jede Kachel bekommt einen Typ aus 46 Vorlagen, darunter die ChartKitchen-Typen mit semantischer Notation und die nativen Power-BI-Visuals, jeweils als stilisierte Skizze mit Szenario-Notation AC · PY · PL · FC.</p>
+    <figure class="figure">
+      <a href="blog/assets/mockupkitchen/praesentation-de.webp"><img src="blog/assets/mockupkitchen/praesentation-de.webp" width="1600" height="1000" alt="MockupKitchen im Präsentiermodus: Management-Übersicht mit vier KPI-Karten, integrierter Varianz je Monat und Abweichung je Produktlinie" fetchpriority="high"></a>
+      <figcaption><strong>Präsentiermodus:</strong> die Management-Übersicht aus dem Start-Assistenten, so wie sie im Workshop auf dem Beamer steht. Alle Zahlen sind Skizzenwerte aus einem Demo-Modell.</figcaption>
+    </figure>
+
+    <h2>Was MockupKitchen <em>ist</em></h2>
+    <p>Ein Browser-Tool für Power-BI- und Fabric-App-Mockups, ohne Installation, ohne Konto, ohne Backend. Es ist kein Report-Generator, sondern ein <strong>Anforderungswerkzeug mit deterministischem Ausgang</strong>. Der Workshop legt fest, was auf die Seite kommt: Kacheln, Felder aus dem echten Datenmodell, Szenarien wie AC, PY, PL und FC, Sortierung, Polarität, Sprungziele und offene Fragen. Der Bau ist danach eine Ableitung und keine Interpretation.</p>
+    <p>Generieren kann Copilot bald selbst. Was fehlt, ist der Schritt davor: festhalten, was der Fachbereich wirklich will, so dass eine Maschine es ohne Rückfragen bauen kann und ein Mensch es nachprüfen kann.</p>
 
     <div class="bigstat">
-      <div class="bigstat-num">1 Skizze</div>
-      <div class="bigstat-text"><strong>fünf Artefakte.</strong> mockup-spec.json (maschinenlesbar), AGENT-BRIEF.md (Regelsatz für den Agenten), WORKSHOP-DOKU.md (Protokoll), pbir-visuals je Seite (direkt importierbar) und ein PNG je Seite. Dazu auf Wunsch eine PowerPoint.</div>
+      <div class="bigstat-num">1 Spec</div>
+      <div class="bigstat-text"><strong>zwei Ausgänge.</strong> Die Datei <code>mockup-spec.json</code> geht an den Skill <code>mockup-to-powerbi</code> und wird ein Power-BI-Bericht (PBIP), oder an die <code>dwg cli</code> und wird eine Fabric App. Im selben ZIP liegen der Regelsatz für den Agenten (AGENT-BRIEF.md), das Workshop-Protokoll (WORKSHOP-DOKU.md) und ein Bild je Seite.</div>
     </div>
 
-    <h2>Was man damit <em>macht</em></h2>
-    <ul>
-      <li><strong>Im Workshop skizzieren:</strong> Vorlage wählen, Kacheln teilen, Felder auf Kacheln ziehen. Fehlt eine Kennzahl, wird sie als „neu" angelegt, mit Beschreibung, Owner, Quelle und offener Frage.</li>
-      <li><strong>Entscheidungen festhalten:</strong> Zielgruppe, Ziel und die Entscheidung, die der Bericht auslösen soll. Je Seite die Fragestellung, je Kachel Priorität, Status, Polarität (bei Kosten ist „unter Plan" gut), Sortierung, Top-N, Einheit. Notizen hängen als Symbol an der Kachel.</li>
-      <li><strong>Kennzahlen bestätigen:</strong> Doppelklick auf ein Feld öffnet den Steckbrief mit der Definition aus dem Modell. Der Fachbereich trägt seinen Begriff ein und hakt „bestätigt" ab.</li>
-      <li><strong>Mehrere Seiten und Drill:</strong> Detailseiten anlegen, Kacheln auf Zielseiten verweisen lassen. Der Export kennt daraus Navigation und Drill-through.</li>
-      <li><strong>Präsentieren:</strong> Taste P blendet die Panels aus, die Seite füllt den Beamer. Umschaltbar Deutsch/Englisch, auch die Dokumente.</li>
-      <li><strong>Bauen lassen:</strong> Die Exportdateien in den PBIP-Ordner legen und in Claude Code den Skill <code>mockup-to-powerbi</code> starten. Er validiert die Spec, zeigt einen Plan, baut nach Freigabe Seiten, Zonen, Visuals, Slicer, Lesezeichen und Drill-Wege über die pbir-CLI und nimmt am Ende gegen ein Sollbild ab.</li>
-    </ul>
+    <h2>Der Weg vom <em>Workshop</em> zum Bericht</h2>
+    <ol class="steps">
+      <li><strong>Starten.</strong> Beim Öffnen fragt MockupKitchen, wie es losgehen soll: am letzten Stand weiterarbeiten, neu mit dem Assistenten oder direkt ins ganze Kitchen.</li>
+      <li><strong>Skizzieren.</strong> Kacheln teilen, Felder aus dem Modell auf Kacheln ziehen, Visual wählen. Fehlt eine Kennzahl, wird sie als „neu“ angelegt, mit Beschreibung, Owner, Quelle und offener Frage.</li>
+      <li><strong>Entscheiden.</strong> Zielgruppe und Entscheidung je Bericht, Fragestellung je Seite, Priorität und Status je Kachel. Mit der Taste P geht es in den Präsentiermodus, die Seite füllt den Beamer.</li>
+      <li><strong>Exportieren.</strong> „Export für Claude Code“ prüft die Seiten, nennt Warnungen mit dem Namen der Kachel und packt alles in ein ZIP.</li>
+      <li><strong>Bauen lassen.</strong> Für Power BI baut der Skill <code>mockup-to-powerbi</code> in Claude Code die Seiten über die pbir-CLI ins PBIP-Projekt: Spec prüfen, Plan zeigen, nach Freigabe bauen, gegen das Sollbild abnehmen. Für die Fabric App übersetzt <code>dwg mockup import</code> die Spec in eine App-Spec, und die dwg cli baut daraus die App und denselben Bericht als PBIP.</li>
+      <li><strong>Nachziehen.</strong> Ändert sich im zweiten Workshop etwas, ist der nächste Lauf ein Delta und kein Neubau. Visual-IDs bleiben stabil, jede Spec trägt einen Hash.</li>
+    </ol>
 
-    <h2>Der <em>Vorteil</em></h2>
-    <p>Power BI speichert jedes Visual als Rechteck in Pixeln. Ein Container-Layout liefert genau diese Rechtecke, ohne Nachmessen. Felder heißen im Export so, wie sie im Modell heißen, also gibt es keine Rückfragerunde „welcher Umsatz". Was im Workshop entschieden wurde, steht strukturiert in der Spec statt in Prosa, und der zweite Lauf ist ein Delta, kein Neubau: Visual-IDs bleiben stabil, jede Spec trägt einen Hash. Die Strecke vom Workshop zum ersten klickbaren Bericht schrumpft von Tagen auf Stunden, und die Doku entsteht nebenbei.</p>
-    <p>Der Punkt dahinter: Es ist kein Report-Generator. Generieren kann Copilot bald selbst. Es ist ein Anforderungswerkzeug mit deterministischem Ausgang. Der Mensch legt fest, die Maschine leitet ab, und beides ist nachprüfbar.</p>
+    <div class="gallery">
+      <figure><a href="blog/assets/mockupkitchen/export-pbi-de.webp"><img src="blog/assets/mockupkitchen/export-pbi-de.webp" width="1600" height="1000" alt="Exportdialog mit Ziel Power BI und Prompt für den Skill mockup-to-powerbi" loading="lazy"></a><figcaption><strong>Ziel Power BI:</strong> Spec, Agent-Brief, Workshop-Doku und der Prompt für den Skill.</figcaption></figure>
+      <figure><a href="blog/assets/mockupkitchen/export-app-de.webp"><img src="blog/assets/mockupkitchen/export-app-de.webp" width="1600" height="1000" alt="Exportdialog mit Ziel Fabric App und Prompt für dwg mockup import" loading="lazy"></a><figcaption><strong>Ziel Fabric App:</strong> derselbe Export führt auf <code>dwg mockup import</code>.</figcaption></figure>
+    </div>
 
-    <h2>Neu in <em>v0.15.0</em></h2>
-    <p>Ein Modell lädt jetzt auch als einzelnes TMDL-Skript, so wie Desktop, SSMS oder Tabular Editor es erzeugen. Sieben Oberflächen-Stile setzen Seite, Kacheln, Kopfband, Filter, Navigation und Fuß in einem Schritt, der Kontrast wird je Zone geprüft. Der Start-Assistent bietet Ultra HD (3840 × 2160) an, und die Schrift folgt auf Wunsch automatisch der Seiten- und Kachelgröße.</p>
+    <h2>Einstieg und <em>Start-Assistent</em></h2>
+    <p>Ein leeres Blatt ist im Workshop der schlechteste Anfang. Wer schon einen Stand hat, arbeitet weiter, öffnet eine Projektdatei oder liest einen vorhandenen Power-BI-Bericht (PBIP) ein, Seiten und Kacheln kommen dann aus dem Bericht. Wer neu anfängt, nimmt den Assistenten: <strong>sieben kurze Fragen</strong> zu Ziel, Auflösung, Daten, Use Case, Seiten, Filter und Aussehen. Danach steht das Grundgerüst, mit passenden Visuals und gebundenen Feldern aus einem der acht Demo-Modelle oder aus dem eigenen TMDL. Und wer lieber selbst baut, geht direkt ins ganze Kitchen.</p>
+    <p>Der Assistent baut nur, was das Ziel auch kann. Kacheln, die eine Fabric App nicht darstellt, markiert die Vorschau, statt sie still anzulegen. Alles ist ein Rückgängig-Schritt, und ein geänderter Entwurf wird erst nach Rückfrage ersetzt.</p>
 
-    <h2>Neu in <em>v0.4</em></h2>
-    <p>Aus dem ersten Testen: Die Abweichungsebene der integrierten Varianz ist jetzt eine echte kumulierte Brücke, jeder Balken setzt auf dem Stand des vorigen auf, mit Verbindern, Wertlabels und Σ-Spalte. Abweichungsfarben sind standardmäßig Teal und Rot wie im ChartKitchen-Visual, umschaltbar auf das klassische Grün/Rot. Zwei Custom Visuals aus dem Repo sind als Kacheltypen dabei, das Gantt (Projektplan) und das P&amp;L-Statement, beide mit den echten Datenrollen des Visuals im Export. Seiten-, Kachel-, Schrift- und Kopfbandfarben lassen sich zusätzlich zu den Presets frei wählen, dunkle Kacheln passen die Skizzen automatisch an. Und statt eines Demo-Modells gibt es fünf: Controlling, Sales, HR, Online-Marketing und GuV.</p>
+    <div class="gallery">
+      <figure><a href="blog/assets/mockupkitchen/einstieg-de.webp"><img src="blog/assets/mockupkitchen/einstieg-de.webp" width="1600" height="1000" alt="Einstieg mit drei Wegen: Vorhandenes öffnen, Neu mit dem Assistenten, Direkt ins ganze Kitchen" loading="lazy"></a><figcaption><strong>Einstieg:</strong> drei Wege, alle führen in denselben Editor.</figcaption></figure>
+      <figure><a href="blog/assets/mockupkitchen/assistent-de.webp"><img src="blog/assets/mockupkitchen/assistent-de.webp" width="1600" height="1000" alt="Start-Assistent beim Schritt Use Case mit Vorschauen je Thema" loading="lazy"></a><figcaption><strong>Assistent:</strong> sieben Fragen, jede mit Vorgabe, jederzeit überspringbar.</figcaption></figure>
+    </div>
+
+    <figure class="figure">
+      <a href="blog/assets/mockupkitchen/editor-de.webp"><img src="blog/assets/mockupkitchen/editor-de.webp" width="1600" height="1000" alt="Editor nach dem Assistenten: drei Seiten, links das Datenmodell, rechts die Panels für Kachel, Seite, Zonen und Design" loading="lazy"></a>
+      <figcaption><strong>Das Grundgerüst:</strong> drei Seiten mit Übersicht, Details und Drill, links das Datenmodell, rechts Kachel, Seite, Zonen und Design. „Einfach“ blendet aus, was man am Anfang nicht braucht.</figcaption>
+    </figure>
+
+    <h2>Pixelraster: <em>auf das Pixel</em></h2>
+    <p>Power BI speichert jedes Visual als Rechteck in Pixeln. Wenn die Skizze 1038 Pixel sagt, soll der Bericht 1038 Pixel haben und nicht 1037,4. MockupKitchen legt dafür ein Raster mit zwölf Spalten über die Seite. Zwischenräume rasten beim Ziehen ein, gleich große Kacheln bleiben gleich groß, und die Fußleiste zeigt „Raster 12 ✓“ oder die Zahl der Abweichungen. Mit Shift zieht man frei, die Taste G blendet das Raster ein. Am Ende prüft der Skill den gebauten Bericht mit <strong>Toleranz 0</strong> gegen die Spec.</p>
+    <p>Das Raster ist nachgiebig, wo es sein muss. Kopfband, Filter oder Fußleiste ein- und ausschalten, Kacheln löschen oder teilen, das Raster aus und wieder an: alles landet wieder auf denselben Pixeln. Einzelne Seiten oder Kacheln dürfen frei bleiben.</p>
+
+    <figure class="figure">
+      <a href="blog/assets/mockupkitchen/handy-raster-de.webp"><img src="blog/assets/mockupkitchen/handy-raster-de.webp" width="1600" height="1000" alt="Fabric App im Handy-Format mit eingeblendetem Pixelraster, Burger-Menü und gespeicherten Filtern als Chips" loading="lazy"></a>
+      <figcaption><strong>Handy und Raster:</strong> Fabric App im Hochformat 1080 × 1920 mit Burger-Menü und gespeicherten Filtern, das Raster mit Taste G eingeblendet. Unten: „Raster 12 ✓“.</figcaption>
+    </figure>
+
+    <h2>Fürs <em>Handy</em> und für die App</h2>
+    <p>Neben Full HD, HD und 4:3 gibt es das Handy-Format im Hochformat. Die Seiten bekommen eine Tab-Leiste oder ein Burger-Menü, Filter wandern ins Menü, gespeicherte Filter stehen als Chips über der Seite. Der Export kennt das alles: Die dwg cli baut daraus die Fabric App fürs Handy, der Skill den Power-BI-Bericht im Handy-Format. Mehr als fünf Seiten? Dann liegen die übrigen im Burger-Menü, und der Assistent sagt das, bevor er etwas anlegt.</p>
+
+    <h2>Templates aus <em>ChartKitchen und P&amp;L</em></h2>
+    <p>Unsere zwei Power-BI-Visuals bringen ihre Vorlagen mit: <strong>47 Templates</strong>, 24 aus ChartKitchen und 23 aus dem P&amp;L Statement byDatenWG. Im Dialog „Vorlagen“ liegen sie hinter dem Schalter „IBCS-inspired Templates“, gruppiert nach Zweck wie in den Galerien der Visuals. Jede Karte zeigt die echte Skizze, die Pflichtrollen, die Ziele Power BI und Fabric App und das passende Demo-Modell. Ein Klick legt die Seite an: Kontextkarten oben, darunter die Kachel mit dem Template, Felder gebunden. Die Einstellungen des Templates gehen unverändert in den Export, und der Skill schreibt sie ins Visual.</p>
+    <p>Titel, Zweck und Rollen kommen aus dem Code der Visuals, nicht von Hand. Die Notation ist an die IBCS®-Standards angelehnt. Das ist ein Bezug und keine Zertifizierung.</p>
+
+    <figure class="figure">
+      <a href="blog/assets/mockupkitchen/templates-de.webp"><img src="blog/assets/mockupkitchen/templates-de.webp" width="1600" height="1000" alt="Dialog Seitenvorlagen mit eingeschalteten Templates aus ChartKitchen und P&amp;L Statement, Gruppe Zeitverlauf" loading="lazy"></a>
+      <figcaption><strong>Templates:</strong> ChartKitchen · Zeitverlauf, jede Karte mit Skizze, Zielen, Pflichtrollen und Beispieldaten.</figcaption>
+    </figure>
+
+    <h2>Eigenes Modell, <em>eigener Stil</em></h2>
+    <p>Das eigene Datenmodell kommt als TMDL-Ordner oder als <strong>einzelnes TMDL-Skript</strong>, so wie Power BI Desktop, SSMS oder Tabular Editor es erzeugen. Beides liefert dasselbe Modell mit Tabellen, Spalten und Kennzahlen.</p>
+    <p>Für das Aussehen gibt es <strong>sieben Oberflächen-Stile</strong>: sechs fertige von Kitchen über Hell und fein bis Dunkler Kopf und einen eigenen mit Farben je Zone. Ein Stil setzt Seite, Kacheln, Kopfband, Filterbereich, Navigation und Fußleiste in einem Schritt, und der Kontrast von Text auf Fläche wird je Zone nach WCAG AA geprüft. Neben Full HD bietet der Assistent auch Ultra HD (3840 × 2160) an. Die Schrift folgt auf Wunsch automatisch der Seiten- und Kachelgröße, mit festen Mindestgrößen.</p>
+
+    <h2>Eine Datei, <em>alles lokal</em></h2>
+    <p>MockupKitchen läuft komplett im Browser. Das Datenmodell wird lokal gelesen, die Skizze liegt im Speicher des Browsers, zum Austausch gibt es Speichern und Öffnen als Datei. Es gibt kein Backend, kein Konto und kein Tracking, und das Tool lädt nichts von fremden Servern, auch keine Schriften. Welche Speicherorte es nutzt, steht vollständig in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+    <p>Für Workshops beim Kunden, in denen keine fremde Website geöffnet werden darf, gibt es MockupKitchen als <strong>Standalone-Datei</strong>: eine einzige HTML-Datei mit eingebetteten Schriften, offline nutzbar, ohne eine einzige Anfrage nach außen.</p>
+
+    <h2>Rundlauf mit der <em>dwg cli</em></h2>
+    <p>Mensch und Agent können auch an derselben Seite arbeiten. <code>dwg mockup open</code> öffnet MockupKitchen mit dem Stand aus der dwg cli, nur auf dem eigenen Rechner (127.0.0.1) und mit Token. Jede Änderung im Browser geht als Entwurf an dwg, und was der Agent mit <code>dwg mockup push</code> schickt, erscheint in der offenen Seite, mit Rückgängig. Der Knopf „Zurück an dwg“ übergibt am Ende die fertige Spec.</p>
+
+    <h2>Live-Modus <em>(Beta)</em></h2>
+    <p>Wer mehr will, verbindet MockupKitchen mit einem Power-BI-Projekt auf dem eigenen Rechner. Ein kleiner Live-Helfer schreibt die Seite in den Bericht, Power BI Desktop lädt neu, und das Desktop-Bild liegt neben der Skizze. Im Workshop stehen so nach Sekunden echte Zahlen statt Skizzenwerten auf der Seite. Das ist ausdrücklich eine <strong>Beta</strong>: nur Windows, nur Chrome oder Edge, nur mit Testkopien, und die pbir-CLI darunter ist nur für nicht-kommerzielle Nutzung lizenziert.</p>
 
     <h2>Wie es <em>entstanden</em> ist</h2>
-    <p>An einem Tag, KI-gestützt in Claude Code, mit Agenten für Skizzen, Sprachfassung, Seitenbilder und den Übersetzungs-Skill. Danach haben sechs Reviewer-Agenten mit unterschiedlichen Perspektiven das Tool auseinandergenommen: eine Fullstack-Sicht mit Fokus auf Vertrauen, eine Plattform- und Agenten-Sicht, UX, Data Visualization, ein Reporting-Berater und ein Agenten-Architekt. Die Roadmap aus diesem Review ist die Version 0.3, die jetzt zum Testen online ist.</p>
+    <p>Die erste Fassung entstand im September an einem Tag, KI-gestützt in Claude Code. Danach haben Reviewer-Agenten mit unterschiedlichen Rollen das Tool dreimal auseinandergenommen: Fullstack-Entwicklung, Plattform und Agenten, UX, Data Visualization, Reporting-Beratung und Agenten-Architektur. Aus der Testversion 0.4 wurden über viele Zwischenstände die 1.0.</p>
+    <p>Für die 1.0 haben wir den Vertrag eingefroren. Die Spec hat ein geschlossenes Schema (specVersion 4), das Tool, Skill und dwg cli gleich lesen, und neue Felder kommen in 4.x nur noch optional dazu. Mehrere tausend automatische Prüfungen und ein Browser-Rauchtest laufen bei jeder Änderung, und vor dem Release haben wir einmal alles Ende zu Ende abgenommen: Export, Skill, Power BI Desktop und Fabric, quer und im Handy-Format.</p>
 
-    <div class="src-box beta">
-      <h3>Was es (noch) nicht ist</h3>
-      Eine Testversion. ChartKitchen-Visuals braucht der Skill weiterhin als einmal in Desktop platzierte Referenz-Instanz, sonst setzt er Platzhalter. Der Stand liegt im Browser (localStorage), zum Austausch gibt es Speichern und Öffnen als Datei. Touch und Tablet funktionieren beim Ziehen nicht, gedacht ist es für den Desktop ab etwa 1200 px. Dark Mode, Round-Trip aus bestehenden Berichten und die Feldliste direkt aus dem Fabric-Workspace stehen auf der Liste.
+    <div class="src-box">
+      <h3>Was es nicht ist</h3>
+      <ul>
+        <li>Kein Report-Generator und kein Ersatz für ein gutes Datenmodell. Fehlende Kennzahlen landen als Aufgabe im Export, nicht als geratenes DAX.</li>
+        <li>Gebaut für den Desktop ab etwa 1200 px Breite. Das Handy-Format ist eine Zielgröße für den Bericht, das Tool selbst ist nicht für Tablet oder Handy gedacht.</li>
+        <li>Nicht alles aus der App-Shell hat in Power BI ein Gegenstück. Was der Skill nicht bauen kann, steht im Plan und im Protokoll, statt geraten zu werden.</li>
+        <li>ChartKitchen-Kacheln braucht der Skill ohne Live-Modus als einmal platzierte Referenz-Instanz im Bericht, sonst setzt er Platzhalter.</li>
+        <li>Skill und Live-Modus nutzen Werkzeuge mit eigenen Lizenzen und Laufzeiten: die pbir-CLI (nicht-kommerziell) und die Tabular Editor CLI (Preview).</li>
+      </ul>
     </div>
 
     <div class="cta-card">
       <div class="cta-card-text">
-        <span class="k">MockupKitchen · v0.15.0</span>
+        <span class="k">MockupKitchen · 1.0</span>
         <h3>Ausprobieren und widersprechen</h3>
-        <p>Vorlage wählen, Demo-Modell ist schon geladen, „Export für Claude Code" ansehen. Für den Ernstfall das eigene TMDL-Verzeichnis ziehen.</p>
+        <p>Assistent durchklicken, Demo-Modell nehmen, „Export für Claude Code“ ansehen. Für den Ernstfall das eigene TMDL-Verzeichnis ziehen.</p>
       </div>
       <div class="cta-actions">
         <a class="cta-btn" href="mockup-kitchen.html">MockupKitchen öffnen →</a>
+        <!-- 3c: Ziel und Dateiname der Standalone-Datei legt Welle 4 fest (Build: scripts/build_mockup_standalone.py) -->
+        <a class="cta-btn ghost" href="downloads/MockupKitchen.html" download>Standalone-Datei</a>
         <a class="cta-btn ghost" href="https://github.com/losveratos/powerbi-kitchen-/issues">Feedback geben</a>
       </div>
     </div>
 
     <div class="post-foot">
       Rückfragen, Fehlerberichte und Gegenbeispiele: <strong>Michael Tenner</strong> · <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a> · Issues: <a href="https://github.com/losveratos/powerbi-kitchen-/issues">github.com/losveratos/powerbi-kitchen-/issues</a><br>
-      Quellcode, Skizzen-Bibliothek und Skill sind öffentlich: <a href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/assets/mockup">assets/mockup im Repository</a>.
-      <div class="ibcs">Einzelne Konzepte der Skizzen-Notation (Szenario-Kennzeichnung, Abweichungsdarstellung) sind an die IBCS®-Standards der IBCS Association angelehnt (CC BY-SA 4.0, ibcs.com). IBCS® ist eine eingetragene Marke der HICHERT+FAISST GmbH. Dieses Tool ist nicht von der IBCS Association zertifiziert und steht in keiner Verbindung zu ihr.</div>
+      Quellcode, Skizzen-Bibliothek und Skill sind öffentlich: <a href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/assets/mockup">assets/mockup im Repository</a> · dwg cli: <a href="https://github.com/Losveratos/dwg-cli">github.com/Losveratos/dwg-cli</a>.
+      <div class="ibcs">Die Notation der Skizzen und Templates (Szenario-Kennzeichnung, Abweichungsdarstellung) ist an die IBCS®-Standards der IBCS Association angelehnt (CC BY-SA 4.0, ibcs.com). IBCS® ist eine eingetragene Marke der HICHERT+FAISST GmbH. MockupKitchen, ChartKitchen und P&amp;L Statement byDatenWG sind nicht von der IBCS Association zertifiziert und stehen in keiner Verbindung zu ihr.</div>
     </div>
 
   </div>

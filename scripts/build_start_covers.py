@@ -36,7 +36,7 @@ ART = {
     "ki-entwicklung-zehn-tage.html": "whitepaper-assets/fig-kostenvergleich.svg",
     "fabric_einsteiger_guide_v1.html": "assets/learn/fabric-architecture.png",
     "business-chart-builder-anleitung.html": "assets/start/shots/tool-chart-builder.webp",
-    "mockupkitchen-post.html": "assets/start/shots/tool-mockup-kitchen.webp",
+    "mockupkitchen-post.html": "blog/assets/mockupkitchen/praesentation-de.webp",
     "pnl-schnellstart.html": "assets/start/shots/vis-pnl-tabelle.webp",
     "chartkitchen-schnellstart.html": "assets/start/shots/vis-chartkitchen.webp",
     "blog/ibcs-reporting-power-bi.md": "assets/start/shots/p-blog.webp",
