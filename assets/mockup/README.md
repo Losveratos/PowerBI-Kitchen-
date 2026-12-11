@@ -8,6 +8,7 @@ Kein Report-Generator, sondern ein **Anforderungswerkzeug mit deterministischem 
 Kacheln, Felder und Entscheidungen fest, der Bau ist eine Ableitung davon.
 
 - Online: [datenwgknowledgekitchen.com/mockup-kitchen.html](https://datenwgknowledgekitchen.com/mockup-kitchen.html)
+- Doku: [mockupkitchen-doku.html](https://datenwgknowledgekitchen.com/mockupkitchen-doku.html) (DE) · [mockupkitchen-doku_en.html](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html) (EN)
 - Versionsgeschichte: [`CHANGELOG.md`](CHANGELOG.md) · Fahrplan zur 1.0: [`PLAN-1.0.md`](PLAN-1.0.md)
 
 ## Starten
@@ -165,6 +166,7 @@ Build (`window.MK*`).
 | `stage.js` | Präsentieren als klickbare Bühne |
 | `tour.js` | Essentials- und App-Tour (Texte DE und EN in der Datei) |
 | `catalog.js`, `templates-visuals.js`, `templates-visuals-data.js`, `demo-models-extra.js` | Visual-Katalog, Seitenvorlagen, IBCS-inspired Templates, Demo-Modelle |
+| `tile-options.js` | Template-Schalter und bedingte Formatierung je Spalte im Kachel-Inspector (`window.MK_TILEOPT`) |
 | `sketches.js` | SVG-Skizzen je Typ |
 | `pixelgrid.js`, `gridcheck.js` | Pixelraster (gemeinsam mit der dwg cli) und Rasterprüfung |
 | `export.js`, `render-png.js` | Spec, Brief, Workshop-Doku, pbir-Visuals, Seitenbilder, ZIP |

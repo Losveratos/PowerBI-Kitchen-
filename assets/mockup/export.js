@@ -211,7 +211,7 @@
           customVisual: cvBuckets ? { name: def.customVisual.name, guid: def.customVisual.guid, buckets: cvBuckets } : null,
           title: titleShown ? title : '', titleShown, displayName: title, subtitle: v.sub || '', content: v.content || '', scenario: def.roles.some(r => r.key === 'ref') ? v.scenario : null,
           // deltaBasis = wirksame Basis (gegen die die Skizze rechnet, null ohne gezeigten Bezug); gewählt, aber nicht gezeigt: deltaBasisRequested
-          analysis: { polarity: hasMeasure ? an.polarity : null, polarityAuto: hasMeasure ? an.polarityAuto : false, deltaBasis: hasRef ? an.deltaBasis : null, deltaBasisAuto: hasRef ? an.deltaBasisAuto : false, deltaBasisSource: hasRef ? (an.deltaBasisSource || null) : null, deltaBasisRequested: hasRef ? (an.deltaBasisRequested || null) : null, deltaKind: hasRef ? an.deltaKind : [], unit: an.unit || null, displayUnits: an.displayUnits === 'auto' ? null : an.displayUnits, decimals: an.decimals, sort: an.sort, topN: an.topN, timeGrain: an.timeGrain, cumulative: an.cumulative, scaleGroup: an.scaleGroup || null, message: an.message || null,
+          analysis: { polarity: hasMeasure ? an.polarity : null, polarityAuto: hasMeasure ? an.polarityAuto : false, deltaBasis: hasRef ? an.deltaBasis : null, deltaBasisAuto: hasRef ? an.deltaBasisAuto : false, deltaBasisSource: hasRef ? (an.deltaBasisSource || null) : null, deltaBasisRequested: hasRef ? (an.deltaBasisRequested || null) : null, deltaKind: hasRef ? an.deltaKind : [], unit: an.unit || null, displayUnits: an.displayUnits === 'auto' ? null : an.displayUnits, decimals: an.decimals, sort: an.sort, topN: an.topN, timeGrain: an.timeGrain, cumulative: an.cumulative, scaleGroup: an.scaleGroup || null, message: an.message || null, columnFormats: an.columnFormats && an.columnFormats.length ? an.columnFormats : undefined,
             smallMultiples: an.smallMultiples ? { field: (v.roles.multiples || [])[0] ? fieldRef(v.roles.multiples[0]) : null } : null,
             fieldParam: an.fieldParam ? { name: an.fieldParamName || 'Achse', role: 'category', fields: (v.roles.category || []).map(fieldRef) } : null },
           display: displayOf(l, v, an),
@@ -398,6 +398,7 @@
     if (a.unit) parts.push(T('exp.an.unit', { u: a.unit })); if (a.displayUnits) parts.push(T('exp.an.display', { d: a.displayUnits })); if (a.decimals != null) parts.push(T('exp.an.decimals', { n: a.decimals }));
     if (a.sort) parts.push(T('exp.an.sort', { by: a.sort.by, dir: a.sort.dir })); if (a.topN) parts.push(T('exp.an.topN', { n: a.topN })); if (a.timeGrain) parts.push(T('exp.an.grain', { g: a.timeGrain })); if (a.cumulative) parts.push(T('exp.an.cumulative'));
     if (a.scaleGroup) parts.push(T('exp.an.scaleGroup', { g: a.scaleGroup }));
+    if (a.columnFormats && a.columnFormats.length) parts.push(T('exp.an.colFmt', { l: a.columnFormats.map(c => c.field + ' ' + c.rule + (c.note ? ' (' + c.note + ')' : '')).join('; ') }));
     if (a.smallMultiples) parts.push(T('exp.an.smallMultiples', { f: a.smallMultiples.field || '?' }));
     if (a.fieldParam) parts.push(T('exp.an.fieldParam', { n: a.fieldParam.name, fields: (a.fieldParam.fields || []).join(', ') || '–' }));
     return parts.join(' · ');

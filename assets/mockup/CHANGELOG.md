@@ -3,6 +3,21 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
+## Unveröffentlicht
+
+- **Template-Schalter in der Kachel** (`tile-options.js`): Unter dem Visual-Typ steht das Feld „Template“ mit allen
+  P&L- und ChartKitchen-Templates (gruppiert) und ◀ ▶ zum Durchblättern. Beim Wechsel bleiben gebundene Felder je
+  Rolle, ein eigener Titel, Notizen, Priorität und Status. „Kein Template (frei)“ nimmt es weg. Sichtbar, solange der
+  Template-Modus an ist.
+- **Bedingte Formatierung je Spalte** für Tabellenkacheln (table, matrix, ckmatrix, sparktable, pnl, pnlmega, pnlbs,
+  ckpnl, multirow): je gebundener Spalte, bei Referenz auch Δ abs und Δ %, eine Regel (Datenbalken, Farbskala,
+  Symbole, Schrift nach Vorzeichen, Schwellwert, Hintergrund, Fett) mit Detail. Neu in der Spec:
+  `analysis.columnFormats` (optional, specVersion bleibt 4; Schema und `spec-format.md` ergänzt), dazu die Zeile
+  „Spaltenformate“ in Agent-Brief und Workshop-Doku. Die dwg cli braucht danach `dwg mockup build`, sonst lehnt ihre
+  Schema-Kopie das Feld ab.
+- **Doku online:** `mockupkitchen-doku.html` und `mockupkitchen-doku_en.html` (mit Markdown unter `md/`), verlinkt aus
+  der Hilfe.
+
 ## v0.15.1 (08.12.2026)
 
 - **Rundlauf mit der dwg cli** (`dwg-bridge.js`): `dwg mockup open` startet einen Server nur auf 127.0.0.1 und öffnet

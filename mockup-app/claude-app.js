@@ -18,6 +18,13 @@
       p_done: '„{n}“ geöffnet: {p} Seiten{m}', p_doneM: ', Modell mit {t} Tabellen', p_noRep: 'Kein *.Report im Ordner, nur das Modell geladen.', p_nothing: 'Weder *.Report noch *.SemanticModel in diesem Ordner.',
       p_cur: 'Projektordner: {p}', p_none: 'Noch kein Projektordner gewählt.', p_change: 'Ändern', p_browser: 'Im Browser geht das nicht: Installiere die App, dann liest sie deinen Projektordner direkt. Hier kannst du TMDL-Dateien links in das Datenmodell ziehen.',
       tb_open: 'Projekt öffnen',
+      c_ws: 'Workshop-Interview', c_var: 'Layout-Varianten', c_img: 'Seite aus Bild', c_dax: 'DAX vorschlagen', c_ibcs: 'IBCS-Check', c_fix: 'Export prüfen',
+      p_ws: 'Führe mit mir ein kurzes Workshop-Interview für diesen Bericht. Frag nacheinander, immer höchstens zwei Fragen auf einmal: Wer liest den Bericht, welche Entscheidung soll er stützen, welche Kennzahlen und Vergleiche (AC, PL, PY, FC) zählen, welche Gliederungen und Zeitebenen, welche Filter. Halte jede Antwort sofort fest (set_frame audience, purpose, decision; Seiten-Notizen; fehlende Kennzahlen mit add_field). Wenn alles klar ist, fasse zusammen und frag, ob du die Seiten bauen sollst.',
+      p_var: 'Baue zur aktuellen Seite drei Layout-Varianten als neue Seiten mit dem Namen der Seite und „· Variante A“, „B“, „C“. Gleiche Aussage und gleiche Felder, aber deutlich andere Anordnung oder Visual-Arten (z. B. KPI-Leiste oben gegen Spalte links, Zeitreihe groß gegen Tabelle groß). Die Originalseite bleibt unverändert. Schreib danach zu jeder Variante einen Satz, wofür sie sich eignet.',
+      p_img: 'Baue aus dem beigefügten Bild (Skizze, Whiteboard-Foto oder Screenshot eines Berichts) eine neue Seite: Aufteilung, Visual-Arten und Titel möglichst nah am Bild, Felder aus meinem Modell. Was im Bild nicht eindeutig ist, nimm sinnvoll an und nenne es am Ende.',
+      p_dax: 'Schlage für die Kennzahlen dieses Entwurfs, die es im Modell noch nicht gibt oder die keine Formel haben, DAX vor. Lege jeden Vorschlag mit suggest_dax als Kommentar an die Kennzahl, nicht ins Modell. Nutze die Tabellen und Spalten aus get_model; fehlt eine Kennzahl ganz, merke sie vorher mit add_field vor.',
+      p_ibcs: 'Prüfe den Entwurf nach IBCS (SUCCESS: Say, Unify, Condense, Check, Express, Simplify, Structure). Achte auf Szenario-Notation AC/PL/PY/FC, einheitliche Skalen, Abweichungen absolut und in Prozent, sortierte Strukturvergleiche, Zeit waagerecht, Titel mit Aussage, keine 3D-, Torten- oder Tachoelemente. Liste die Befunde knapp je Kachel mit Vorschlag. Ändere noch nichts, frag erst, welche ich umsetzen soll.',
+      img_add: 'Bild anhängen', img_on: 'Bild angehängt: {f}', img_rm: 'Bild entfernen', img_need: 'Erst ein Bild anhängen (Knopf oder Strg+V im Eingabefeld).',
       ph: 'Was soll entstehen? Z. B. „Baue eine Vertriebsseite: 4 KPIs, Umsatz je Monat AC gegen PL, Top 10 Kunden“',
       send: 'Senden', stop: 'Stopp', thinking: 'Claude denkt nach …', clear: 'Neu beginnen',
       q1: 'Baue aus meinem Modell eine Management-Übersicht', q2: 'Prüfe den Entwurf und behebe, was den Export blockiert', q3: 'Mach die aktuelle Seite IBCS-konformer',
@@ -49,6 +56,13 @@
       p_done: 'Opened “{n}”: {p} pages{m}', p_doneM: ', model with {t} tables', p_noRep: 'No *.Report in the folder, loaded the model only.', p_nothing: 'Neither *.Report nor *.SemanticModel in this folder.',
       p_cur: 'Project folder: {p}', p_none: 'No project folder chosen yet.', p_change: 'Change', p_browser: 'Not possible in the browser: install the app, then it reads your project folder directly. Here you can drag TMDL files into the data model on the left.',
       tb_open: 'Open project',
+      c_ws: 'Workshop interview', c_var: 'Layout variants', c_img: 'Page from image', c_dax: 'Suggest DAX', c_ibcs: 'IBCS check', c_fix: 'Check export',
+      p_ws: 'Run a short workshop interview with me for this report. Ask one step at a time, at most two questions at once: who reads the report, which decision it supports, which measures and comparisons (AC, PL, PY, FC) matter, which breakdowns and time levels, which filters. Record every answer right away (set_frame audience, purpose, decision; page notes; missing measures with add_field). When everything is clear, summarise and ask whether you should build the pages.',
+      p_var: 'Build three layout variants of the current page as new pages named after the page plus “· Variant A”, “B”, “C”. Same message and same fields, but clearly different arrangement or visual kinds (e.g. KPI strip on top vs column on the left, large time series vs large table). Leave the original page unchanged. Then write one sentence per variant on what it suits best.',
+      p_img: 'Build a new page from the attached image (sketch, whiteboard photo or screenshot of a report): layout, visual kinds and titles as close to the image as possible, fields from my model. Where the image is ambiguous, make a sensible assumption and name it at the end.',
+      p_dax: 'Suggest DAX for the measures in this draft that do not exist in the model yet or have no formula. Attach each suggestion as a comment to the measure with suggest_dax, not to the model. Use tables and columns from get_model; if a measure is missing entirely, stage it with add_field first.',
+      p_ibcs: 'Review the draft against IBCS (SUCCESS: Say, Unify, Condense, Check, Express, Simplify, Structure). Check scenario notation AC/PL/PY/FC, unified scales, variances absolute and in percent, sorted structure comparisons, time on the horizontal axis, titles with a message, no 3D, pie or gauge elements. List findings briefly per tile with a suggestion. Do not change anything yet, ask me which ones to apply.',
+      img_add: 'Attach image', img_on: 'Image attached: {f}', img_rm: 'Remove image', img_need: 'Attach an image first (button or Ctrl+V in the input).',
       ph: 'What should we build? E.g. “Build a sales page: 4 KPIs, revenue by month AC vs PL, top 10 customers”',
       send: 'Send', stop: 'Stop', thinking: 'Claude is thinking …', clear: 'Start over',
       q1: 'Build a management overview from my model', q2: 'Check the draft and fix what blocks the export', q3: 'Make the current page more IBCS compliant',
@@ -123,6 +137,8 @@
       if (v.notes) o.notes = String(v.notes).slice(0, 200);
       if (v.content) o.content = String(v.content).slice(0, 200);
       if (v.link) o.link = v.link;
+      const vt = window.MK_VTPL && window.MK_VTPL.activeOf(v); if (vt) o.template = vt.id;
+      if (an.columnFormats && an.columnFormats.length) o.columnFormats = an.columnFormats;
       return o;
     }
     if (n.type === 'grid') return { grid: true, cells: n.children.map(c => Object.assign({ r: c.r, c: c.c, rs: c.rs, cs: c.cs }, compactNode(c.node))) };
@@ -300,7 +316,7 @@
 
   const RULES = () => [
     'Du bist der Bau-Assistent in MockupKitchen byDatenWG, einem Werkzeug, in dem Power-BI-Berichte und Fabric Apps als Mockup skizziert werden. Aus dem Mockup entsteht eine Export-Spec (mockup-spec.json), die dwg und der Skill mockup-to-powerbi direkt in eine Fabric App und einen PBIP-Bericht übersetzen. Dein Ziel: ein Entwurf, der ohne Fehler exportiert und fachlich trägt.',
-    'Arbeite mit den Werkzeugen direkt am Entwurf: get_report, get_model, get_catalog lesen; build_page, update_tile, split_tile, remove_tile, add_field, set_frame schreiben; check_export prüft. Jede Änderung ist für den Menschen mit Strg+Z umkehrbar. Lösche nur, was er ausdrücklich nennt.',
+    'Arbeite mit den Werkzeugen direkt am Entwurf: get_report, get_model, get_catalog, get_templates lesen; build_page, update_tile, split_tile, remove_tile, add_field, set_frame, set_template, set_column_formats, suggest_dax schreiben; check_export prüft. Templates (P&L Statement und ChartKitchen) legst du mit set_template auf eine Kachel, danach die Felder auf das Modell umbinden. Bei Tabellen fragt der Mensch oft nach bedingter Formatierung je Spalte: dafür set_column_formats. Jede Änderung ist für den Menschen mit Strg+Z umkehrbar. Lösche nur, was er ausdrücklich nennt.',
     'Regeln: Binde nur Felder aus dem Modell (Tabelle[Feld]); fehlt eine Kennzahl, merke sie mit add_field vor und binde sie dann. Nutze bevorzugt ChartKitchen-Arten (engine ck) und IBCS-Notation: Szenarien AC (Ist), PL (Plan), PY (Vorjahr), FC (Forecast); Zeitverläufe als Säulen oder Linie über die Zeit, Strukturvergleiche als sortierte Balken, Abweichungen als Δ absolut und Δ %; ein KPI-Band oben, Detail unten. Höchstens etwa 6 bis 8 Kacheln je Seite. Titel kurz und fachlich, Einheit in sub (z. B. „in T€“). Pflichtrollen (*) immer belegen.',
     'Nach dem Bauen check_export aufrufen und Fehler beheben, bevor du fertig meldest. Antworte am Ende kurz in der Sprache des Menschen (' + (L() === 'en' ? 'Englisch' : 'Deutsch') + '), ohne Gedankenstriche: was du gebaut oder geändert hast, was offen ist (z. B. vorgemerkte Kennzahlen) und ob der Export bereit ist.',
     '',
@@ -317,6 +333,8 @@
 #mkc{position:fixed;top:0;right:0;bottom:0;width:var(--mkc-w);z-index:900;display:none;flex-direction:column;background:#FAFAF7;color:#0F1E2E;border-left:1px solid #E1DFD6;font:14px/1.5 Geist,system-ui,sans-serif}
 :root{--mkc-w:min(400px,100vw)}
 html.mkc-dock .app{margin-right:var(--mkc-w)}
+html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mkc-att{display:inline-flex;align-items:center;gap:4px;font-size:12px}
 @media (max-width:900px){html.mkc-dock .app{margin-right:0}#mkc{z-index:9001;box-shadow:-10px 0 40px rgba(15,30,46,.18)}}
 #btnClaude{display:inline-flex;align-items:center;gap:6px;background:#0F1E2E;color:#fff;border-color:#0F1E2E}#btnClaude svg{width:15px;height:15px}#btnClaude[aria-pressed=true]{background:#C25A2D;border-color:#C25A2D}
 .mks-cards.mkc4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1100px){.mks-cards.mkc4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -418,17 +436,38 @@ html.mkc-dock .app{margin-right:var(--mkc-w)}
     const pane = el('div', { class: 'pane', 'aria-live': 'polite' }); logEl = pane;
     if (!log.length) pane.append(el('div', { class: 'msg a', text: sample ? t('hello') : t('off') }));
     log.forEach(x => { const m = el('div', { class: 'msg ' + x.kind, text: x.text }); if (x.live && liveEl) { liveEl = m; } pane.append(m); });
-    if (sample && !busy) pane.append(el('div', { class: 'chips' }, ['q1', 'q2', 'q3'].map(k => el('button', { type: 'button', text: t(k), onclick: () => ask(t(k)) }))));
+    if (sample && !busy) {
+      const chips = [['q1', () => ask(t('q1'))], ['c_ws', () => ask(t('p_ws'))], ['c_var', () => ask(t('p_var'))], ['c_img', () => (attach ? ask(t('p_img')) : pickImage(() => ask(t('p_img'))))], ['c_dax', () => ask(t('p_dax'))], ['c_ibcs', () => ask(t('p_ibcs'))], ['c_fix', () => ask(t('q2'))]];
+      pane.append(el('div', { class: 'chips' }, chips.map(([k, fn]) => el('button', { type: 'button', text: t(k), onclick: fn }))));
+    }
     panel.append(pane);
     const ta = el('textarea', { id: 'mkc-in', placeholder: t('ph'), 'aria-label': t('ph'), disabled: !sample });
     ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); form.requestSubmit(); } });
     const send = el('button', { class: 'btn p', type: 'submit', text: busy ? t('stop') : t('send'), disabled: !sample });
     const clear = el('button', { class: 'btn', type: 'button', text: t('clear'), onclick: () => { if (busy) busy.abort(); turns = []; log = []; render(); } });
     const img = canImg ? el('label', { class: 'chk' }, [el('input', { type: 'checkbox', checked: LS.get('img', '1') === '1', onchange: e => LS.set('img', e.target.checked ? '1' : '0') }), document.createTextNode(' ' + t('img'))]) : null;
-    const form = el('form', {}, [ta, el('div', { class: 'row' }, [send, clear, img])]);
+    ta.addEventListener('paste', e => { const f = Array.from((e.clipboardData && e.clipboardData.files) || []).find(x => /^image\//.test(x.type)); if (f) { e.preventDefault(); setAttach(f); } });
+    const att = canImg ? (attach ? el('span', { class: 'mkc-att' }, [document.createTextNode(t('img_on', { f: attach.name || 'Bild' }) + ' '), el('button', { type: 'button', class: 'btn sm', 'aria-label': t('img_rm'), title: t('img_rm'), text: '×', onclick: () => { attach = null; render(); } })])
+      : el('button', { class: 'btn', type: 'button', text: t('img_add'), disabled: !sample, onclick: () => pickImage() })) : null;
+    const form = el('form', {}, [ta, el('div', { class: 'row' }, [send, clear, att, img])]);
     form.addEventListener('submit', e => { e.preventDefault(); if (busy) { busy.abort(); return; } const q = ta.value.trim(); if (q) { ta.value = ''; ask(q); } });
     panel.append(form);
     pane.scrollTop = pane.scrollHeight;
+  }
+  // ---- Bild anhängen (Seite aus Bild): verkleinert auf höchstens 1600 px, damit es als Bild an Claude geht
+  let attach = null;
+  function setAttach(file) {
+    if (!file || !/^image\//.test(file.type)) return Promise.resolve();
+    return createImageBitmap(file).then(bm => {
+      const k = Math.min(1, 1600 / Math.max(bm.width, bm.height)); const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+      return new Promise(res => c.toBlob(b => { attach = b; attach.name = file.name || 'Bild'; res(); }, 'image/png'));
+    }).catch(() => { attach = file; }).then(() => render());
+  }
+  function pickImage(then) {
+    const inp = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif' });
+    inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; if (f) setAttach(f).then(() => { if (then) then(); }); });
+    inp.click();
   }
   const errText = e => ({ not_granted: t('denied'), sampling_disabled: t('off'), rate_limited: t('rate'), tools_unavailable: t('off') }[e && e.code] || (t('err') + (e && e.message ? ': ' + e.message : '')));
   async function ask(q) {
@@ -444,9 +483,10 @@ html.mkc-dock .app{margin-right:var(--mkc-w)}
     } }));
     try {
       const hist = turns.slice(-12); if (hist[0] && hist[0].role !== 'user') hist.shift();
-      let images;
-      if (canImg && LS.get('img', '1') === '1' && window.MK_PNG && window.MK_PNG.pagePng) { try { const b = await window.MK_PNG.pagePng(S().cur, { scale: 0.5 }); if (b) images = [b]; } catch (e) { /* ohne Bild */ } }
-      const r = await sample([{ role: 'user', content: RULES() + (images ? '\n\nBeigefügt: Bild der aktuellen Seite, so wie sie im Mockup aussieht.' : '') }].concat(hist), { tools, cache: false, images, signal: busy.signal, onText: ({ text }) => { answer = text; if (liveEl) liveEl.textContent = text; } });
+      let images; const own = attach; attach = null;
+      if (own) images = [own];
+      else if (canImg && LS.get('img', '1') === '1' && window.MK_PNG && window.MK_PNG.pagePng) { try { const b = await window.MK_PNG.pagePng(S().cur, { scale: 0.5 }); if (b) images = [b]; } catch (e) { /* ohne Bild */ } }
+      const r = await sample([{ role: 'user', content: RULES() + (own ? '\n\nBeigefügt: Bild, das der Mensch angehängt hat (Vorlage für die Seite).' : images ? '\n\nBeigefügt: Bild der aktuellen Seite, so wie sie im Mockup aussieht.' : '') }].concat(hist), { tools, cache: false, images, signal: busy.signal, onText: ({ text }) => { answer = text; if (liveEl) liveEl.textContent = text; } });
       answer = r.text; turns.push({ role: 'assistant', content: answer });
       log[log.findIndex(x => x.live)] = { kind: 'a', text: answer };
     } catch (e) {
@@ -690,6 +730,47 @@ html.mkc-dock .app{margin-right:var(--mkc-w)}
     g.fillStyle = '#0F1E2E'; [[176, 110, 28, 8], [176, 128, 22, 8], [176, 146, 26, 8], [176, 164, 18, 8]].forEach(([x, y, w, h]) => g.fillRect(x, y, w, h));
     return c.toDataURL('image/png');
   }
+
+  // ---- Kachel-Optionen kommen aus dem Kern (assets/mockup/tile-options.js)
+  const TO = window.MK_TILEOPT || null;
+  const TABLE_KINDS = TO ? TO.TABLE_KINDS : [], CF_RULES = TO ? TO.CF_RULES : [];
+  const switchTemplate = (n, id) => TO.switchTemplate(n, id), tableColumns = v => TO.tableColumns(v), setColumnFormats = (v, l) => TO.setColumnFormats(v, l), templatesView = () => TO.templates();
+
+  TOOLS.push({ name: 'suggest_dax', description: 'Hängt einen DAX-Vorschlag als Kommentar an eine Kennzahl (Feld-Metadaten, im Export als daxComment). Ändert das Modell nicht. field als "Tabelle[Feld]", dax = Formel, comment = kurze Erklärung oder Annahme.',
+    inputSchema: { type: 'object', properties: { field: { type: 'string' }, dax: { type: 'string' }, comment: { type: 'string' } }, required: ['field', 'dax'] },
+    execute(input) {
+      const r = normRef(input.field); const k = r.indexOf('.'); if (k < 1) throw new Error('field als Tabelle[Feld] angeben');
+      const tb = r.slice(0, k), nm = r.slice(k + 1); const s = S();
+      const known = s.model.tables.some(x => x.name === tb && (x.measures.some(m => m.name === nm) || x.columns.some(c => c.name === nm))) || (s.newFields || []).some(f => f.table === tb && f.name === nm);
+      if (!known) throw new Error('Feld unbekannt: ' + input.field + '. Erst mit add_field vormerken.');
+      const m = Object.assign({}, s.fieldMeta[r] || {}); m.daxNote = (input.comment ? String(input.comment).trim() + '\n' : '') + String(input.dax).trim(); s.fieldMeta[r] = m;
+      MK.commit(); return { ok: true, field: tb + '[' + nm + ']' };
+    } });
+
+  if (TO) TOOLS.push(
+    { name: 'get_templates', description: 'Alle Visual-Templates von P&L Statement byDatenWG und ChartKitchen byDatenWG: id, visual, kind (Kachel-Art), title, use (wofür). Mit set_template auf eine Kachel legen.',
+      execute: () => templatesView() },
+    { name: 'set_template', description: 'Legt ein Template (id aus get_templates) auf eine Kachel oder nimmt es mit template "" weg. Die Kachel wechselt auf die Art des Templates; gebundene Felder bleiben, soweit die Rolle dort existiert, der eigene Titel bleibt.',
+      inputSchema: { type: 'object', properties: { tile: { type: 'string' }, template: { type: 'string' } }, required: ['tile', 'template'] },
+      execute(input) {
+        const hit = findLeaf(String(input.tile)); if (!hit) throw new Error('Kachel nicht gefunden: ' + input.tile);
+        const r = switchTemplate(hit.leaf, String(input.template || '').trim()); const notes = [];
+        if (r.visual) { const miss = []; Object.values(r.visual.roles || {}).forEach(l => (l || []).forEach(f => { if (MK.fieldStatus(f) === 'missing') miss.push(ref(f)); })); if (miss.length) notes.push('Template-Felder fehlen im Modell, bitte umbinden: ' + miss.join(', ')); }
+        S().cur = hit.page.id; afterWrite(hit.page, [], notes);
+        return { ok: true, kept: r.kept, tile: compactNode(hit.leaf), notes };
+      } },
+    { name: 'set_column_formats', description: 'Bedingte Formatierung je Spalte einer Tabellenkachel (' + TABLE_KINDS.join(', ') + '). formats ersetzt die Liste: [{field: "Tabelle[Feld]" oder "Δ abs" / "Δ %", rule: ' + CF_RULES.join('|') + ', note: Detail wie Schwellwerte oder Farben}]. Leere Liste entfernt alles.',
+      inputSchema: { type: 'object', properties: { tile: { type: 'string' }, formats: { type: 'array', items: { type: 'object', properties: { field: { type: 'string' }, rule: { type: 'string', enum: CF_RULES }, note: { type: 'string' } }, required: ['field', 'rule'] } } }, required: ['tile', 'formats'] },
+      execute(input) {
+        const hit = findLeaf(String(input.tile)); if (!hit || !hit.leaf.visual) throw new Error('Kachel nicht gefunden oder leer: ' + input.tile);
+        const v = hit.leaf.visual; if (!TABLE_KINDS.includes(v.kind)) throw new Error('Spaltenformate nur für Tabellen: ' + TABLE_KINDS.join(', '));
+        const known = tableColumns(v).map(c => c.field); const notes = [];
+        const list = (input.formats || []).map(c => Object.assign({}, c, { field: /^Δ/.test(String(c.field)) ? String(c.field) : (n => { const k = n.indexOf('.'); return k > 0 ? n.slice(0, k) + '[' + n.slice(k + 1) + ']' : n; })(normRef(c.field)) }));
+        list.forEach(c => { if (!known.includes(c.field)) notes.push('Spalte ' + c.field + ' ist nicht gebunden und wurde übergangen (vorhanden: ' + known.join(', ') + ')'); });
+        const saved = setColumnFormats(v, list.filter(c => known.includes(c.field))); S().cur = hit.page.id; MK.commit();
+        return { ok: true, columnFormats: saved, notes };
+      } },
+  );
 
   window.MK_CLAUDE = { tools: TOOLS, ask, saveFile, reportView, checkView };
 })();

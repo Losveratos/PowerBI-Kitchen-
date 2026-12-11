@@ -1,0 +1,222 @@
+# MockupKitchen byDatenWG — Documentation
+
+> Markdown version of [mockupkitchen-doku_en.html](../mockupkitchen-doku_en.html) · https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html · generated with scripts/build_md.py — if the two differ, the HTML version prevails.
+
+Tool · Documentation
+
+MockupKitchen sketches report pages for Power BI and Fabric Apps before anyone builds: in a workshop, on your own computer, without sign-in and without a server. The sketch becomes a machine-readable spec from which Claude Code builds the report or the dwg cli builds the app.
+
+Version · **0.15.1** · Updated · **2026-12-11** · Runs in the browser
+
+## Contents
+
+1. [What is MockupKitchen?](#intro)
+2. [Getting started](#start)
+3. [First steps](#first)
+4. [Working with MockupKitchen](#ui)
+5. [Visuals, fields and model](#visuals)
+6. [Template mode: templates as a switch](#templates)
+7. [Tables: conditional formatting per column](#tables)
+8. [Export and build](#export)
+9. [MockupKitchen with Claude (Claude app)](#claude)
+10. [Storage and privacy](#privacy)
+11. [Limits](#limits)
+12. [Keyboard](#keys)
+
+## 01 · What is MockupKitchen?
+
+**MockupKitchen byDatenWG** is not a report generator but a **requirements tool with a defined output**: the workshop decides pages, tiles, fields and decisions, the build is derived from them. Tiles show sketches with sample values in IBCS notation, bound to the fields of your semantic model.
+
+![MockupKitchen with the data model on the left, the report page in the middle and tile settings on the right](../doku-assets/mockupkitchen-overview-en.webp)
+
+*Data model on the left, the page in the middle, settings of the selected tile on the right.*
+
+- **Who it is for:** controlling, business teams and BI teams who want to agree on a report page before it is built.
+- **What you get:** `mockup-spec.json` with agent brief, workshop doc, PBIR templates and page images. The `mockup-to-powerbi` skill builds the PBIP report from it, `dwg mockup import` the Fabric App.
+- **What it is not:** the sketches are not real visuals and do not compute data.
+
+## 02 · Getting started
+
+| Way | How |
+| --- | --- |
+| Online | Open [mockup-kitchen.html](../mockup-kitchen.html), ideally on a laptop or desktop with at least 1280 px width. |
+| Locally from the repo | In the repo root run `python -m http.server 8022`, then open `http://localhost:8022/mockup-kitchen.html`. Double-clicking the file works too. |
+| One file, offline | `python scripts/build_mockup_standalone.py MockupKitchen.html` builds a single HTML file with embedded fonts that runs without a network. |
+| With Claude | The Claude app (chapter 09) runs in Claude (claude.ai or Claude Desktop) and can be installed there as a desktop app. |
+
+No sign-in, no build, no requests to third-party servers. Switch the language to DE or EN at the top right.
+
+## 03 · First steps
+
+**New** opens the start dialog (it appears by itself the first time) with three ways:
+
+1. **Continue** with the last saved state, open another project file (`.mockup.json`) or read a Power BI report: choose a PBIP folder, pages and tiles come from the PBIR, the model from `*.SemanticModel`.
+2. **New with the assistant:** six questions (goal, resolution, data, use case, pages, filters), then a preview. “Create” builds the skeleton; Ctrl+Z brings back the previous state.
+3. **Straight into the full kitchen:** empty page or sample page, no questions.
+
+Then **◎ Tour** helps: essentials in two minutes or the app tour for Fabric Apps. Help opens with `?` or F1.
+
+## 04 · Working with MockupKitchen
+
+### Simple or all options
+
+*Simple* shows only the essentials. *All options* adds TMDL import, the report tab, typography, accessibility, grid per page and tile, drill, small multiples, field parameters and compare versions. Switching changes nothing in the project.
+
+### Target
+
+The pill at the top left selects *Power BI*, *Fabric App* or *Wireframe*. The target sets the matching frame (burger menu and header for apps) and decides what the export contains. Tiles the target cannot build are marked.
+
+### Pages and tiles
+
+- “+ Page” adds a page, double-click renames, drag sorts. Tab *Page*: role (navigation, detail, drillthrough), views, question, duplicate.
+- Split a selected tile with ⇔ or ⇕, ✕ removes it. Dragging dividers resizes, dropping a tile on a tile swaps contents.
+- Power BI and Fabric App use the **12 px grid**: edges snap, all gaps are equal. Shift drags freely, G shows the grid.
+- Everything is one undo step (Ctrl+Z, Ctrl+Y).
+
+### Zones and design
+
+*Zones:* header band, page navigation, filter area with slicer style per field, saved filters, footer. *Design:* canvas (HD, Full HD, Ultra HD, 4:3, phone or custom), spacing, corners, surfaces, color scheme or company colors from a Power BI theme file, typography and accessibility check.
+
+### Present
+
+“▶ Present” (key P) shows the pages as a clickable demo with menu, filters, cross-filtering and jump targets.
+
+## 05 · Visuals, fields and model
+
+- **Choose visual** sets the tile type: ChartKitchen, native Power BI visuals, Deneb and the DatenWG custom visuals. **Set up** opens the workspace with a large preview, roles and formatting.
+- Drag **fields** from the model onto the tile or into a role. A click puts a field on the selected tile.
+- **Measure profile:** double-click a field. It shows type, format, DAX from the TMDL, owner, source, target and a *DAX note*. The note goes into the spec as `daxComment`.
+- **Something missing?** Add it with “+ Measure / dimension”; it goes into the export as a to-do.
+- **Model:** load one of eight demo models or drop a TMDL folder (`*.SemanticModel/definition`) on the left. Names, types, descriptions, formats, display folders and DAX are read.
+
+## 06 · Template mode: templates as a switch
+
+MockupKitchen knows all **IBCS-inspired templates** of the visuals [P&L Statement byDatenWG](../pnl-doku_en.html) (T01A to 12H, balance sheet and cash flow) and [ChartKitchen byDatenWG](../chartkitchen-doku_en.html) (C01 to C25). There are two ways to set them:
+
+### Switch in the tile
+
+1. Select a tile. Below the visual type there is the **Template** field.
+2. Pick a template from the list (grouped by P&L Statement and ChartKitchen) or step through with ◀ ▶.
+3. The tile switches to the template's kind. **Bound fields stay** where the role exists in the template; your own title, notes, priority and status stay as well.
+4. “No template (free)” removes the template, the tile stays as it is.
+
+![Template field with previous and next buttons in the tile settings](../doku-assets/mockupkitchen-template-en.webp)
+
+*Template T01A on a P&L table, with what it is meant for below.*
+
+### From the gallery
+
+“▦ Templates” shows the templates as cards. If a template needs another demo model or replaces tiles, a dialog asks first: load model and set template, set template and keep model, or cancel.
+
+> **In the export** the active template of each tile is written as `visualTemplate` with all template objects, for P&L also flat as custom visual properties. A template applies as long as the engine fits: ChartKitchen templates with engine ChartKitchen, P&L templates with engine Custom. The switch for the whole template mode is in the template gallery (on by default).
+
+## 07 · Tables: conditional formatting per column
+
+For tables you decide which conditional formatting each column needs. This applies to table, matrix, ChartKitchen matrix, sparkline table, P&L tables (P&L Statement and ChartKitchen) and multi-row card.
+
+1. Select a table tile and bind fields.
+2. The section **Conditional formatting per column** lists every bound column, plus Δ absolute and Δ % when a reference is bound.
+3. Pick a rule per column and add a detail if needed, such as “red below 0” or “target 95 %”.
+
+| Rule | Meant for |
+| --- | --- |
+| Data bars | comparing sizes in a value column |
+| Color scale | distribution from high to low |
+| Icons (traffic light) | status against thresholds, often on Δ % |
+| Font color by sign | good and bad variances |
+| Highlight threshold | marking single outliers |
+| Background by rule | rows or cells by your own rule |
+| Bold (totals) | total and subtotal rows |
+
+![Section conditional formatting per column with rule and detail](../doku-assets/mockupkitchen-colfmt-en.webp)
+
+*Data bars for AC, traffic-light icons for Δ % with a detail.*
+
+> The rules are written to the spec under `analysis.columnFormats` (field, rule, detail) and to the agent brief and workshop doc as a “Column formats” line. The `mockup-to-powerbi` skill and dwg take them as a build instruction; how a rule is implemented in the specific visual is decided by the build.
+
+## 08 · Export and build
+
+“Export for Claude Code” checks the draft (clickable notes jump to the tile) and downloads everything as a ZIP:
+
+| File | Content |
+| --- | --- |
+| `mockup-spec.json` | pages, zones, tiles with rectangles, roles, fields, templates, column formats, analysis and workshop details, grid, app shell (specVersion 4, hash `meta.specHash`) |
+| `AGENT-BRIEF.md` | build guide for the agent, per page and tile |
+| `WORKSHOP-DOKU.md` | workshop results for reading and sign-off |
+| `pbir-visuals.<page>.json` | native visuals and slicers per page (Power BI target only) |
+| Page images (PNG) | sketch per page |
+
+- **Power BI:** put the files into the PBIP folder and run the `mockup-to-powerbi` skill in Claude Code.
+- **Fabric App:** `dwg mockup import` of the [dwg cli](../dwg-cli_en.html) builds the app spec, `dwg check` checks it against the model, `dwg deploy` brings it to the workspace.
+- **Round trip with dwg:** `dwg mockup open` opens MockupKitchen with the state of an app spec, “Back to dwg” sends it back.
+- **Saving:** the state is kept in the browser. “Save” writes a `.mockup.json`, “Open” loads it again.
+
+## 09 · MockupKitchen with Claude (Claude app)
+
+The Claude app is MockupKitchen with a **Claude column** on the right. Claude works on the draft with tools: add pages, place tiles, bind fields, set templates and column formats, stage measures and check the export. Every step can be undone with Ctrl+Z. The app is a preview and runs in Claude (claude.ai or Claude Desktop); it can be installed there as a desktop app.
+
+![MockupKitchen with the Claude column: chat with tool steps and quick starts](../doku-assets/mockupkitchen-claude-en.webp)
+
+*Claude builds a sales page. Tool steps appear above the answer, the quick starts below.*
+
+### Quick starts in the chat
+
+| Button | What Claude does |
+| --- | --- |
+| Management overview | builds an overview page from your model |
+| Workshop interview | asks step by step about readers, decision, measures, comparisons, breakdowns and filters, records every answer in the draft and builds on request |
+| Layout variants | builds three variants of the current page as new pages (A, B, C) with the same fields; the original stays |
+| Page from image | takes a sketch, whiteboard photo or screenshot (“Attach image” or Ctrl+V) and builds a page from it with your fields |
+| Suggest DAX | writes a DAX suggestion for missing measures as a comment on the measure (DAX note in the profile), not into the model |
+| IBCS check | reviews the draft against IBCS (SUCCESS) and lists findings per tile; changes only what you pick |
+| Check export | checks the spec and fixes what blocks the export |
+
+On request the app sends an image of the current page so Claude sees the layout (switch “Send page image”).
+
+### Open project
+
+In the installed app, “⇄ Open project” reads your PBIP folder directly: the semantic model and the existing report pages. The previous state stays reachable with Ctrl+Z.
+
+### Spec & deploy
+
+1. Check of the draft, export as ZIP or `mockup-spec.json` only, copy the task for Claude Code.
+2. In the installed app: write the spec to the project folder and run `dwg mockup import` and `dwg check`. If dwg reports findings, let Claude fix them with one click.
+3. Deploy to Fabric: plan first (changes nothing), “Deploy now” only after a plan without problems. Your sign-in to fab and rayfin is used.
+
+> **Privacy in the Claude app:** for each request your text, a compact form of the draft, the model's field names and, if enabled, the page image or your attached image go to Claude under your Claude account. The online tool itself sends nothing.
+
+## 10 · Storage and privacy
+
+In the online tool everything stays in the browser. Draft and settings live in the page's local storage (`mockupkitchen.state.v1` and further `mockupkitchen.*` entries); the tool sends nothing to a server and loads nothing from third-party servers. It reads files only when you choose them. The full list is in the [privacy policy](../datenschutz.html#mockupkitchen) (German).
+
+## 11 · Limits
+
+- **Sketches, not real visuals.** Tiles show sample values; the build comes afterwards.
+- **Power BI build:** the skill uses the `pbir` CLI, licensed for non-commercial use only. The Tabular Editor CLI `te` is a preview.
+- **Column formats** are a build instruction, not a finished rule in the visual. Thresholds and colors belong in the detail.
+- **Live mode** (`?live=1`): beta, Chrome and Edge only.
+- **Screen:** at least 1280 px wide.
+
+## 12 · Keyboard
+
+| Key | Effect |
+| --- | --- |
+| Del | clear the selected tile, remove an empty tile |
+| Esc | clear selection, end presentation |
+| N | note and settings of the tile |
+| P | present on and off |
+| G | show the grid |
+| Ctrl+Z, Ctrl+Y | undo, redo |
+| Ctrl+S, Ctrl+E | save, export |
+| F1 or ? | help |
+| Ctrl+Enter | send in the Claude chat |
+
+MockupKitchen is open source (MIT). Microsoft, Power BI and Fabric are trademarks of Microsoft Corporation. The ChartKitchen sketches use an IBCS®-inspired notation; MockupKitchen is not certified and not affiliated with the IBCS Association.
+
+---
+
+## Other versions of this page
+
+- HTML (authoritative): https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html
+- German: [mockupkitchen-doku.html](../mockupkitchen-doku.html) · [mockupkitchen-doku.md](mockupkitchen-doku.md)
+- Tool: [mockup-kitchen.html](../mockup-kitchen.html)

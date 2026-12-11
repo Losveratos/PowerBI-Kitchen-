@@ -1428,6 +1428,36 @@ PAGES: list[dict] = [
         "title": "ChartKitchen byDatenWG — Quick Start",
     },
 
+    # --- MockupKitchen byDatenWG: Doku (gleiches Markup wie chartkitchen-doku)
+    {
+        **DOKU_COMMON,
+        "basename": "mockupkitchen-doku",
+        "lang": "de",
+        "title": "MockupKitchen byDatenWG — Dokumentation",
+        "append_md": (
+            "---\n\n"
+            "## Weitere Fassungen dieser Seite\n\n"
+            "- HTML (maßgeblich): https://datenwgknowledgekitchen.com/mockupkitchen-doku.html\n"
+            "- Englisch: [mockupkitchen-doku_en.html](../mockupkitchen-doku_en.html) · "
+            "[mockupkitchen-doku_en.md](mockupkitchen-doku_en.md)\n"
+            "- Werkzeug: [mockup-kitchen.html](../mockup-kitchen.html)\n"
+        ),
+    },
+    {
+        **DOKU_COMMON,
+        "basename": "mockupkitchen-doku_en",
+        "lang": "en",
+        "title": "MockupKitchen byDatenWG — Documentation",
+        "append_md": (
+            "---\n\n"
+            "## Other versions of this page\n\n"
+            "- HTML (authoritative): https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html\n"
+            "- German: [mockupkitchen-doku.html](../mockupkitchen-doku.html) · "
+            "[mockupkitchen-doku.md](mockupkitchen-doku.md)\n"
+            "- Tool: [mockup-kitchen.html](../mockup-kitchen.html)\n"
+        ),
+    },
+
     # --- Sicherheit & Betrieb der byDatenWG-Visuals (Admin-Seite, DE/EN)
     {
         **SICHERHEIT_COMMON,
