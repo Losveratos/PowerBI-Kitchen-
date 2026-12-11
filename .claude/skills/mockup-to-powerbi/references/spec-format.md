@@ -630,7 +630,7 @@ heißt: aus Namen oder Szenario abgeleitet — ein Vorschlag, keine Entscheidung
 | `cumulative` | bool | nur als To-do: braucht eine YTD-Kennzahl im Modell |
 | `scaleGroup` | Freitext | nur als To-do: gleiche Wertachse auf allen Kacheln der Gruppe (`pbir visuals axis … value --min --max`) |
 | `message` | Freitext | Kernaussage für die Titelzeile — To-do, weil sie den Titel aus dem Mockup überschreiben würde |
-| `columnFormats` | `[{field, rule, note?}]` · fehlt | ab 0.15.2, nur Tabellenkacheln: bedingte Formatierung je Spalte. `field` = `Tabelle[Feld]` oder `Δ abs` / `Δ %`, `rule` = `dataBars` · `colorScale` · `icons` · `signColor` · `threshold` · `background` · `bold`, `note` = Schwellen oder Farben. Native Tabelle/Matrix: als bedingte Formatierung der Spalte setzen (Datenbalken, Farbskala, Symbole, Schriftfarbe, Hintergrund); ChartKitchen und P&L Statement: passende Visual-Option, sonst To-do mit Code |
+| `columnFormats` | `[{field, rule, note?}]` · fehlt | ab 0.15.2, nur Tabellenkacheln: bedingte Formatierung je Spalte. `field` = `Tabelle[Feld]` oder `Δ abs` / `Δ %`, `rule` = `dataBars` · `colorScale` · `icons` · `signColor` · `threshold` · `background` · `bold`, `note` = Schwellen oder Farben. Native Tabelle/Matrix: als bedingte Formatierung der Spalte setzen (Datenbalken, Farbskala, Symbole, Schriftfarbe, Hintergrund); ChartKitchen und P&L Statement: passende Visual-Option. Der Konverter schreibt dafür das To-do `COLUMN_FORMATS` (analysis-todos.md) |
 | `smallMultiples` | `{field}` · `null` | ab 0.4.1 — ein Mini-Chart je Ausprägung, siehe unten |
 | `fieldParam` | `{name, role, fields}` · `null` | ab 0.4.1 — Achse per Feldparameter, siehe unten |
 
