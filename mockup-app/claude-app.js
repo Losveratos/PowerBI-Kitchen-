@@ -132,7 +132,7 @@
       if (v.engine !== 'native' || v.scenario) o.scenario = v.scenario;
       const roles = {}; Object.keys(v.roles || {}).forEach(k => { if ((v.roles[k] || []).length) roles[k] = v.roles[k].map(f => ref(f) + (f.isNew ? ' (neu)' : '')); });
       if (Object.keys(roles).length) o.roles = roles;
-      const an = v.analysis || {}; const a = {}; ['polarity', 'sort', 'topN', 'unit', 'displayUnits', 'timeGrain', 'cumulative', 'message', 'deltaKind'].forEach(k => { if (an[k] != null && an[k] !== '' && !(Array.isArray(an[k]) && !an[k].length)) a[k] = an[k]; });
+      const an = v.analysis || {}; const a = {}; ['polarity', 'sort', 'topN', 'unit', 'displayUnits', 'timeGrain', 'cumulative', 'message', 'deltaKind', 'smallMultiples', 'fieldParam', 'fieldParamName'].forEach(k => { if (an[k] != null && an[k] !== '' && !(Array.isArray(an[k]) && !an[k].length)) a[k] = an[k]; });
       if (Object.keys(a).length) o.analysis = a;
       if (v.notes) o.notes = String(v.notes).slice(0, 200);
       if (v.content) o.content = String(v.content).slice(0, 200);
@@ -192,7 +192,8 @@
     const def = MK.catalog.byId[kind]; const out = {}; if (!roles || typeof roles !== 'object') return out;
     Object.keys(roles).forEach(k => {
       const list = (Array.isArray(roles[k]) ? roles[k] : [roles[k]]).map(normRef).filter(Boolean);
-      if (def && !def.roles.some(r => r.key === k)) { notes.push(`${kind}: Rolle „${k}“ gibt es nicht (erlaubt: ${def.roles.map(r => r.key).join(', ')})`); return; }
+      const sm = k === 'multiples' && MK.catalog.variantsFor(def);
+      if (def && !sm && !def.roles.some(r => r.key === k)) { notes.push(`${kind}: Rolle „${k}“ gibt es nicht (erlaubt: ${def.roles.map(r => r.key).join(', ')}${MK.catalog.variantsFor(def) ? ', multiples' : ''})`); return; }
       out[k] = list;
     });
     return out;
@@ -216,6 +217,7 @@
     const v = { kind: n.kind, title: String(n.title || ''), roleRefs: refs };
     ['sub', 'scenario', 'notes', 'content', 'link'].forEach(k => { if (n[k] != null) v[k] = String(n[k]); });
     if (n.analysis && typeof n.analysis === 'object') v.analysis = n.analysis;
+    if (refs.multiples && refs.multiples.length) v.analysis = Object.assign({}, v.analysis || {}, { smallMultiples: true });
     const leaf = { type: 'leaf', visual: v }; pending.push({ leaf, refs: JSON.parse(JSON.stringify(refs)) });
     return leaf;
   }
@@ -250,7 +252,7 @@
         afterWrite(p, pending, notes);
         return { ok: true, page: { id: p.id, name: p.name }, tiles: MK.leaves(p.layout).map(l => compactNode(l)), notes };
       } },
-    { name: 'update_tile', description: 'Ändert eine Kachel per tile-ID: kind (Art wechseln), engine (Umsetzung: ck, native, custom, deneb; laut get_catalog), title, sub, scenario, roles (ersetzt nur die genannten Rollen), analysis (wird zusammengeführt), notes, content, link (Seiten-ID für Navigation/Drill).',
+    { name: 'update_tile', description: 'Ändert eine Kachel per tile-ID: kind (Art wechseln), engine (Umsetzung: ck, native, custom, deneb; laut get_catalog), title, sub, scenario, roles (ersetzt nur die genannten Rollen; multiples schaltet Small Multiples ein, leere Liste aus), analysis (wird zusammengeführt), notes, content, link (Seiten-ID für Navigation/Drill).',
       inputSchema: { type: 'object', properties: { tile: { type: 'string' }, kind: { type: 'string' }, engine: { type: 'string', enum: ['ck', 'native', 'custom', 'deneb'] }, title: { type: 'string' }, sub: { type: 'string' }, scenario: { type: 'string' }, roles: { type: 'object' }, analysis: { type: 'object' }, notes: { type: 'string' }, content: { type: 'string' }, link: { type: 'string' } }, required: ['tile'] },
       execute(input) {
         const hit = findLeaf(String(input.tile)); if (!hit) throw new Error('Kachel nicht gefunden: ' + input.tile);
@@ -258,12 +260,12 @@
         if (!kind) throw new Error('Leere Kachel: kind angeben');
         if (!MK.catalog.byId[kind]) throw new Error('Art unbekannt: ' + kind);
         const v = Object.assign({}, old, { kind });
-        if (input.kind && input.kind !== old.kind) { const def = MK.catalog.byId[kind]; v.engine = def.engine; const keep = {}; Object.keys(old.roles || {}).forEach(k => { const r = def.roles.find(x => x.key === k); if (r) keep[k] = old.roles[k].filter(f => r.kind === 'any' || f.kind === r.kind).slice(0, r.max); }); v.roles = keep; }
+        if (input.kind && input.kind !== old.kind) { const def = MK.catalog.byId[kind]; v.engine = def.engine; const keep = {}; const sm = old.analysis && old.analysis.smallMultiples && MK.catalog.variantsFor(def); if (old.analysis && old.analysis.smallMultiples && !sm) { v.analysis = Object.assign({}, old.analysis); delete v.analysis.smallMultiples; notes.push(kind + ' kann keine Small Multiples, Option entfernt'); } Object.keys(old.roles || {}).forEach(k => { const r = def.roles.find(x => x.key === k) || (sm && k === 'multiples' ? { kind: 'column', max: 1 } : null); if (r) keep[k] = old.roles[k].filter(f => r.kind === 'any' || f.kind === r.kind).slice(0, r.max); }); v.roles = keep; }
         if (input.engine) { const def = MK.catalog.byId[kind]; if (!def.engines.includes(input.engine)) throw new Error(kind + ' gibt es nicht mit Umsetzung ' + input.engine + ' (möglich: ' + def.engines.join(', ') + ')'); v.engine = input.engine; }
         ['title', 'sub', 'scenario', 'notes', 'content', 'link'].forEach(k => { if (input[k] != null) { v[k] = String(input[k]); if (v.dflt) delete v.dflt[k]; } });
         if (input.analysis && typeof input.analysis === 'object') v.analysis = Object.assign({}, old.analysis || {}, input.analysis);
         let refs = null;
-        if (input.roles) { refs = rolesToRefs(kind, input.roles, notes); const cur = {}; Object.keys(v.roles || {}).forEach(k => { cur[k] = v.roles[k].map(f => f.table + '.' + f.name); }); v.roleRefs = Object.assign(cur, refs); }
+        if (input.roles) { refs = rolesToRefs(kind, input.roles, notes); if (refs.multiples) { const a = Object.assign({}, v.analysis || {}); if (refs.multiples.length) a.smallMultiples = true; else delete a.smallMultiples; v.analysis = a; } const cur = {}; Object.keys(v.roles || {}).forEach(k => { cur[k] = v.roles[k].map(f => f.table + '.' + f.name); }); v.roleRefs = Object.assign(cur, refs); }
         hit.leaf.visual = MK.normVisual(v);
         if (refs) checkResolved(hit.leaf.visual, refs, notes);
         S().cur = hit.page.id; afterWrite(hit.page, [], notes);
@@ -317,7 +319,7 @@
 
   const RULES = () => [
     'Du bist der Bau-Assistent in MockupKitchen byDatenWG, einem Werkzeug, in dem Power-BI-Berichte und Fabric Apps als Mockup skizziert werden. Aus dem Mockup entsteht eine Export-Spec (mockup-spec.json), die dwg und der Skill mockup-to-powerbi direkt in eine Fabric App und einen PBIP-Bericht übersetzen. Dein Ziel: ein Entwurf, der ohne Fehler exportiert und fachlich trägt.',
-    'Arbeite mit den Werkzeugen direkt am Entwurf: get_report, get_model, get_catalog, get_templates lesen; build_page, update_tile, split_tile, remove_tile, add_field, set_frame, set_template, set_column_formats, suggest_dax schreiben; check_export prüft. Templates (P&L Statement und ChartKitchen) legst du mit set_template auf eine Kachel, danach die Felder auf das Modell umbinden. Bei Tabellen fragt der Mensch oft nach bedingter Formatierung je Spalte: dafür set_column_formats. Regeln: dataBars (Balken nach Betrag), colorScale (Grund nach Wert), icons (Ampel nach Vorzeichen), signColor (Schrift gut/schlecht), threshold (Schwelle steht in note, z. B. „unter -5 %“ oder „> 1.000“), background, bold (Summen). Die Fabric App (dwg) zeichnet alle Regeln nur in der nativen Tabelle (kind table mit engine native) und nur für gebundene Felder, nicht für Δ-Spalten; bei ChartKitchen- und P&L-Tabellen und im Power-BI-Bericht werden sie ein To-do. Wenn der Mensch die Formate in der App sehen will, stelle die Tabelle auf engine native um und binde die Abweichung als eigene Kennzahl. Jede Änderung ist für den Menschen mit Strg+Z umkehrbar. Lösche nur, was er ausdrücklich nennt.',
+    'Arbeite mit den Werkzeugen direkt am Entwurf: get_report, get_model, get_catalog, get_templates lesen; build_page, update_tile, split_tile, remove_tile, add_field, set_frame, set_template, set_column_formats, suggest_dax schreiben; check_export prüft. Templates (P&L Statement und ChartKitchen) legst du mit set_template auf eine Kachel, danach die Felder auf das Modell umbinden. Bei Tabellen fragt der Mensch oft nach bedingter Formatierung je Spalte: dafür set_column_formats. Regeln: dataBars (Balken nach Betrag), colorScale (Grund nach Wert), icons (Ampel nach Vorzeichen), signColor (Schrift gut/schlecht), threshold (Schwelle steht in note, z. B. „unter -5 %“ oder „> 1.000“), background, bold (Summen). Die Fabric App (dwg) zeichnet alle Regeln nur in der nativen Tabelle (kind table mit engine native) und nur für gebundene Felder, nicht für Δ-Spalten; bei ChartKitchen- und P&L-Tabellen und im Power-BI-Bericht werden sie ein To-do. Wenn der Mensch die Formate in der App sehen will, stelle die Tabelle auf engine native um und binde die Abweichung als eigene Kennzahl. Small Multiples sind eine Option jeder Kachel mit Kategorieachse (Säulen, Balken, Linie, Wasserfall u. a., nicht Kreis, Karte, Treemap, Tacho, P&L): Rolle multiples mit einer Spalte binden (setzt analysis.smallMultiples), z. B. roles {multiples:["DimRegion[Region]"]}. Die feste Art multiples gibt es nur noch für alte Entwürfe; nimm lieber columns mit der Option. Feldparameter: analysis {fieldParam:true, fieldParamName}; die Achsenrolle nimmt dann mehrere Felder. Jede Änderung ist für den Menschen mit Strg+Z umkehrbar. Lösche nur, was er ausdrücklich nennt.',
     'Regeln: Binde nur Felder aus dem Modell (Tabelle[Feld]); fehlt eine Kennzahl, merke sie mit add_field vor und binde sie dann. Nutze bevorzugt ChartKitchen-Arten (engine ck) und IBCS-Notation: Szenarien AC (Ist), PL (Plan), PY (Vorjahr), FC (Forecast); Zeitverläufe als Säulen oder Linie über die Zeit, Strukturvergleiche als sortierte Balken, Abweichungen als Δ absolut und Δ %; ein KPI-Band oben, Detail unten. Höchstens etwa 6 bis 8 Kacheln je Seite. Titel kurz und fachlich, Einheit in sub (z. B. „in T€“). Pflichtrollen (*) immer belegen.',
     'Nach dem Bauen check_export aufrufen und Fehler beheben, bevor du fertig meldest. Antworte am Ende kurz in der Sprache des Menschen (' + (L() === 'en' ? 'Englisch' : 'Deutsch') + '), ohne Gedankenstriche: was du gebaut oder geändert hast, was offen ist (z. B. vorgemerkte Kennzahlen) und ob der Export bereit ist.',
     '',

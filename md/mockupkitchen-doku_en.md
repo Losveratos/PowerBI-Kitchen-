@@ -86,6 +86,7 @@ The pill at the top left selects *Power BI*, *Fabric App* or *Wireframe*. The ta
 - **Choose visual** sets the tile type: ChartKitchen, native Power BI visuals, Deneb and the DatenWG custom visuals. **Set up** opens the workspace with a large preview, roles and formatting.
 - Drag **fields** from the model onto the tile or into a role. A click puts a field on the selected tile.
 - **Measure profile:** double-click a field. It shows type, format, DAX from the TMDL, owner, source, target and a *DAX note*. The note goes into the spec as `daxComment`.
+- **Small multiples** are an option, not a visual of their own: select the tile, switch “▦ Small multiples” below the visual choice, then drag a field into the role “Small multiples by”. Works for every chart with a category axis (columns, bars, line, waterfall, ChartKitchen templates), not for pie, map, treemap, gauge and P&L. When you change the type or template the option stays if the target supports it. One click turns the older fixed visual “Small multiples (columns, fixed)” into columns with this option. The spec holds `analysis.smallMultiples`; Power BI gets the role *Small multiples* (native charts) or *multiples* (ChartKitchen).
 - **Something missing?** Add it with “+ Measure / dimension”; it goes into the export as a to-do.
 - **Model:** load one of eight demo models or drop a TMDL folder (`*.SemanticModel/definition`) on the left. Names, types, descriptions, formats, display folders and DAX are read.
 

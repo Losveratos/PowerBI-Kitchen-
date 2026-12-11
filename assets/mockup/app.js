@@ -215,14 +215,15 @@ window.MK_VERSION = '0.15.1';
     const out = Object.assign({ kind: v.kind, engine: def ? def.engine : 'native', title: '', sub: '', scenario: S ? S.defScenario : 'AC/PL', roles: {}, notes: '', link: '', content: '', priority: '', status: 'open', openQuestion: false, analysis: {} }, v);
     if (def && !def.engines.includes(out.engine)) out.engine = def.engine;
     out.roles = out.roles || {}; out.analysis = out.analysis || {};
-    if (out.roleRefs) { out.roles = resolveRoleRefs(out.roleRefs, def); delete out.roleRefs; }
+    if (out.roleRefs) { out.roles = resolveRoleRefs(out.roleRefs, def, out); delete out.roleRefs; }
     return out;
   }
   // 'Tabelle.Feld'-Referenzen einer Vorlage gegen das geladene Modell auflösen; unbekannte Felder bleiben weg
-  function resolveRoleRefs(refs, def) {
-    const roles = {}; if (!S || !def) return roles;
+  // Mit v zählen die Darstellungsvarianten mit (Small Multiples bringt die Rolle multiples, Feldparameter mehr Achsenfelder)
+  function resolveRoleRefs(refs, def, v) {
+    const roles = {}; if (!S || !def) return roles; const rdefs = v ? CAT.rolesFor(def, v) : def.roles;
     Object.keys(refs).forEach(key => {
-      const r = def.roles.find(x => x.key === key); if (!r) return;
+      const r = rdefs.find(x => x.key === key); if (!r) return;
       const list = refs[key].map(ref => findField(ref)).filter(Boolean).slice(0, r.max);
       if (list.length) roles[key] = list;
     });

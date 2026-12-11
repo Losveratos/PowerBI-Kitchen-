@@ -86,6 +86,7 @@ Die Pille oben links wählt *Power BI*, *Fabric App* oder *Wireframe*. Das Ziel 
 - **Visual wählen** legt den Typ der Kachel fest: ChartKitchen, native Power-BI-Visuals, Deneb und die Custom Visuals von DatenWG. **Einrichten** öffnet den Arbeitsbereich mit großer Vorschau, Rollen und Darstellung.
 - **Felder** ziehst du aus dem Modell auf die Kachel oder in eine Rolle. Ein Klick legt ein Feld auf die gewählte Kachel.
 - **Kennzahlen-Steckbrief:** Doppelklick auf ein Feld. Dort stehen Typ, Format, DAX aus dem TMDL, Verantwortliche, Quelle, Ziel und eine *DAX-Notiz*. Die Notiz geht als `daxComment` in die Spec.
+- **Small Multiples** sind eine Option, kein eigenes Visual: Kachel wählen, Schalter „▦ Small Multiples“ unter der Visual-Wahl, dann ein Feld in die Rolle „Small Multiples nach“ ziehen. Geht bei allen Diagrammen mit Kategorieachse (Säulen, Balken, Linie, Wasserfall, ChartKitchen-Templates), nicht bei Kreis, Karte, Treemap, Tacho und P&L. Beim Wechsel von Art oder Template bleibt die Option, wenn das Ziel sie kann. Das ältere feste Visual „Small Multiples (Säulen, fest)“ stellt ein Klick auf Säulen mit dieser Option um. In der Spec steht `analysis.smallMultiples`; Power BI bekommt die Rolle *Small multiples* (native Diagramme) bzw. *multiples* (ChartKitchen).
 - **Fehlt etwas**, legst du es mit „+ Kennzahl / Dimension“ an; es geht als To-do in den Export.
 - **Modell:** eines der acht Demo-Modelle laden oder einen TMDL-Ordner (`*.SemanticModel/definition`) links ablegen. Gelesen werden Namen, Typen, Beschreibungen, Formate, Anzeigeordner und DAX.
 
