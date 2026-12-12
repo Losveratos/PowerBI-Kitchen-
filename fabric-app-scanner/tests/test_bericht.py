@@ -135,7 +135,7 @@ class Trend(unittest.TestCase):
 
     def test_first_run_has_no_trend(self):
         d = self.run_scan()
-        self.assertEqual(d["schema_version"], 4)
+        self.assertEqual(d["schema_version"], 5)
         self.assertIsNone(d["trend"]["previous"])
         self.assertEqual({r["first_seen"] for r in d["findings"]}, {d["run_date"]})
         with open(os.path.join(self.out, "befunde.csv"), encoding="utf-8") as fh:
@@ -208,7 +208,7 @@ class Pseudonyms(unittest.TestCase):
         self.assertEqual(querylog.kennung("6a1f0c3e-1111-2222-3333-444455556666"), "6a1f0c3e-1111-2222-3333-444455556666")
         self.assertEqual(querylog.kennung("app@contoso.onmicrosoft.com"), "app@contoso.onmicrosoft.com")
         p = querylog.kennung("Anna.Muster@contoso.com")
-        self.assertRegex(p, r"^Kennung-[0-9a-f]{8}$")
+        self.assertRegex(p, r"^Kennung-[0-9a-f]{12}$")   # seit 0.8.2 HMAC, 12 Zeichen
         self.assertEqual(p, querylog.kennung("anna.muster@contoso.com"), "gleich über Läufe und Schreibweise")
         self.assertEqual(querylog.kennung("Anna.Muster@contoso.com", klarnamen=True), "Anna.Muster@contoso.com")
 

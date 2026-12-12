@@ -42,6 +42,7 @@ class Client:
     item_name: str
     workspace: str
     texts: Counter = field(default_factory=Counter)
+    samples: dict = field(default_factory=dict)   # normalisierter Text → erster Originaltext (zum Parsen, seit 0.8.2)
     users: set = field(default_factory=set)
     first: str = ""
     last: str = ""
@@ -109,15 +110,13 @@ def is_mdx(text: str) -> bool:
 
 def kennung(user: str, klarnamen: bool = False) -> str:
     """Nutzerkennung für den Bericht. Technische Identitäten (is_service_principal) bleiben, Personen-Kennungen
-    werden zum Pseudonym „Kennung-<8 Zeichen>“ (SHA-256, gleich über Läufe; Salz per Umgebung
-    FABSCAN_PSEUDONYM_SALZ). Klarnamen nur auf Wunsch (--klarnamen)."""
+    werden zum Pseudonym „Kennung-<12 Zeichen>“ (seit 0.8.2 HMAC-SHA256 mit einem Salz je Installation, siehe
+    datenschutz.salt; gleich über Läufe derselben Installation). Klarnamen nur auf Wunsch (--klarnamen)."""
     u = (user or "").strip()
     if klarnamen or not u or is_service_principal(u):
         return u
-    import hashlib
-    import os
-    salt = os.environ.get("FABSCAN_PSEUDONYM_SALZ", "fabscan")
-    return "Kennung-" + hashlib.sha256((salt + "|" + u.lower()).encode("utf-8")).hexdigest()[:8]
+    from .datenschutz import pseudonym
+    return pseudonym(u)
 
 
 def is_service_principal(user: str) -> bool:
@@ -159,6 +158,8 @@ def union_source(databases: list[str], table: str = "SemanticModelLogs") -> str:
 
 
 def normalize(text: str) -> str:
+    """Schlüssel zum Zusammenfassen gleicher Abfragen. Nie parsen: Ein Zeilenkommentar am Anfang würde sonst die
+    ganze Abfrage verschlucken (Review 0.8.1, K1); geparst wird Client.samples."""
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -179,6 +180,7 @@ def clients(entries: list[LogQuery], include_reports: bool = False, max_texts: i
         norm = normalize(q.text)
         if norm in c.texts or len(c.texts) < max_texts:
             c.texts[norm] += q.count
+            c.samples.setdefault(norm, q.text)
         else:
             c.dropped += q.count
         if q.user:
