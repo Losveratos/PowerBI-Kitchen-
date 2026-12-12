@@ -28,7 +28,7 @@ def scan_client(c: Client, models: list[Model], klarnamen: bool = False) -> AppR
                 "dropped": c.dropped}
     b = Binding(con)
     for i, (text, n) in enumerate(c.texts.most_common(), 1):
-        q = dax.parse(text, f"Abfrage {i} · {n}× ausgeführt")
+        q = dax.parse(c.samples.get(text, text), f"Abfrage {i} · {n}× ausgeführt")   # Originaltext (K1)
         q.connector = con.name
         b.queries.append(q)
     b.model = _find_model(models, c)
@@ -38,7 +38,7 @@ def scan_client(c: Client, models: list[Model], klarnamen: bool = False) -> AppR
     if sp_users:
         # Ein Service Principal ist für Automatisierung oft Vorgabe. Zum Befund wird er erst auf einem Modell mit
         # Zeilensicherheit: Er lässt sich keiner Rolle zuordnen und liest, wenn überhaupt, ungefiltert.
-        rls = b.model is not None and bool(b.model.roles)
+        rls = b.model is not None and bool(b.model.rls_roles())     # nur Rollen mit Filter (W7)
         part = "" if auth == "application" else " (teilweise)"
         if rls:
             app.add("security", "warn", "SEC-AUTH", "Service Principal fragt ein Modell mit Zeilensicherheit ab" + part,

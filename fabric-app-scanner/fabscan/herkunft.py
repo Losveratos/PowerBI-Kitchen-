@@ -87,10 +87,39 @@ def new_cont(kind, **kw):
     return c
 
 
+def mask_m_comments(text: str) -> str:
+    """// … und /* … */ durch Leerzeichen gleicher Länge ersetzen (Zeilenumbrüche bleiben); Strings "…" und #"…"
+    bleiben unverändert, auch mit // darin (Adressen). Seit 0.8.2 (Review 0.8.1, W4)."""
+    out, i, n = list(text or ""), 0, len(text or "")
+    while i < n:
+        c = text[i]
+        if c == '"' or (c == "#" and i + 1 < n and text[i + 1] == '"'):
+            j = i + (2 if c == "#" else 1)
+            while j < n:
+                if text[j] == '"':
+                    if j + 1 < n and text[j + 1] == '"':
+                        j += 2
+                        continue
+                    break
+                j += 1
+            i = j + 1
+        elif c == "/" and i + 1 < n and text[i + 1] in "/*":
+            j = (text.find("\n", i) if text[i + 1] == "/" else text.find("*/", i + 2))
+            j = n if j < 0 else (j if text[i + 1] == "/" else j + 2)
+            for k in range(i, j):
+                if text[k] != "\n":
+                    out[k] = " "
+            i = j
+        else:
+            i += 1
+    return "".join(out)
+
+
 def process_chunk(text, params, start=None):
-    """Liest einen Codeblock (eine Abfrage, Partition oder Expression).
+    """Liest einen Codeblock (eine Abfrage, Partition oder Expression). Kommentare zählen nicht (mask_m_comments).
     Rückgabe: (refs, letzter Container, braucht_vererbung)
     refs: ("table", cont, schema, table) | ("item", cont) | ("dataflow", id, ws) | ("source", func, a1, a2)"""
+    text = mask_m_comments(text)
     events = [(m.start(), "call", m) for m in RE_CALL.finditer(text)]
     for name, rx in RE_NAVS:
         events += [(m.start(), name, m) for m in rx.finditer(text)]
@@ -764,7 +793,7 @@ def analyse(model, catalog: Catalog | None = None, item_id: str = "") -> ModelOr
         before = len(cat.loaded) + len(cat.denied)
         g = Graph(cat)
         g.add_shortcuts(cat.shortcuts)
-        for d in cat.docs.values():
+        for d in list(cat.docs.values()):   # add_mashup kann nachladen und cat.docs erweitern (Review 0.8.1, K2)
             g.add_mashup(d)
         tnodes = g.add_model(art, model.name, ws, getattr(model, "expressions", {}) or {}, parts)
         if not cat.loader:
@@ -854,21 +883,12 @@ def source_rule(node: dict) -> str:
     return "LIN-SRC-EXTERNAL"
 
 
-RE_USER_PATH = re.compile(r"(?i)([A-Za-z]:[\\/]+(?:Users|Benutzer)[\\/]+)([^\\/\"'\s]+)")
-RE_PERSONAL_ACC = re.compile(r"(?i)(/personal/)([^/?#\"'\s]+)")
-RE_LIVE_CID = re.compile(r"(?i)(d\.docs\.live\.net/)([0-9a-f]{8,})")
-
-
 def pseudo(text: str, klarnamen: bool = False) -> str:
-    """Nutzerkennungen in Pfaden und Adressen als Pseudonym (wie Nutzer aus den Logs): C:\\Users\\<name>\\,
-    …-my.sharepoint.com/personal/<konto>/, d.docs.live.net/<cid>/."""
-    if klarnamen or not text:
-        return text or ""
-    from .querylog import kennung
-
-    def sub(m):
-        return m.group(1) + kennung(m.group(2))
-    return RE_LIVE_CID.sub(sub, RE_PERSONAL_ACC.sub(sub, RE_USER_PATH.sub(sub, text)))
+    """Text für Bericht und Datenvertrag (seit 0.8.2 über datenschutz.text): Geheimnisse immer maskiert (Passwörter,
+    Schlüssel, Query-Strings), Nutzerkennungen in Pfaden und Adressen als Pseudonym außer mit klarnamen
+    (C:\\Users\\<name>\\, UNC-Heimatordner, /Users/<name>/, …-my.sharepoint.com/personal/<konto>/, OneDrive-cid, E-Mail)."""
+    from .datenschutz import text as _text
+    return _text(text or "", klarnamen)
 
 
 # ================================================================ Befunde und Datenvertrag

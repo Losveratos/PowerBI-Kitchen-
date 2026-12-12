@@ -4,11 +4,12 @@ from __future__ import annotations
 import datetime as _dt
 import html
 import json
+import os
 import re
 import subprocess
 from urllib.parse import quote
 
-from . import __version__, herkunft, themen, verlauf
+from . import __version__, datenschutz, herkunft, themen, verlauf
 from .checks import CATEGORIES, SEV_ORDER, AppResult
 from .texts import OVERALL_LABEL, OVERALL_ORDER, RULES
 
@@ -743,7 +744,8 @@ def to_html(apps: list[AppResult], root: str, title: str = "", tenant: dict | No
     now = _dt.datetime.now().strftime("%d.%m.%Y %H:%M")
     nq = sum(len(a.queries) for a in apps)
     cnt = {s: sum(1 for a in apps for f in a.findings if f.severity == s) for s in ("fail", "warn", "info")}
-    slug = meta.get("slug") or root or (tenant or {}).get("scope", "Tenant")
+    # Ohne Git-Remote nur der Ordnername: der absolute Pfad nennt oft den Nutzernamen (Review 0.8.1, W2)
+    slug = meta.get("slug") or (os.path.basename(os.path.normpath(root)) if root else "") or (tenant or {}).get("scope", "Tenant")
     lead = ("Rechnen die Apps mit den Kennzahlen des Semantikmodells oder mit eigener Logik? Ist der Datenweg "
             "nachvollziehbar, und sieht jeder nur, was er sehen darf? Geprüft wurden der Code und die Abfragen jeder App gegen "
             "das Modell im Repository, ohne Zugriff auf Fabric oder echte Daten.")
@@ -770,6 +772,7 @@ def to_html(apps: list[AppResult], root: str, title: str = "", tenant: dict | No
          f"<span>{e(themen.exception_sentence((extra or {}).get('ausnahmen')))}</span></p>",
          f"<p class='lead'>{e(lead)}</p>",
          f"<div class='meta mono'>{e(slug)} · {e(period if tenant else (meta.get('sha') or '')[:10])} · erstellt {now}</div>",
+         f"<div class='meta'>{e(datenschutz.header_line(bool((extra or {}).get('klarnamen'))))}</div>",
          "<div class='kpis'>",
          "".join(f"<div class='kpi'><b>{v}</b><span>{e(l)}</span></div>" for v, l in kpis),
          f"<div class='kpi'><b class='s fail'>{worst['rot']}</b><span>{noun} mit mindestens einem roten Thema ✗</span></div>",

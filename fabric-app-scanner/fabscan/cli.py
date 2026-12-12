@@ -8,7 +8,10 @@
 
 Jeder Prüflauf schreibt einen Ordner (Standard: fabscan-bericht/) mit
 bericht.html, zusammenfassung.md, befunde.json und befunde.csv.
-Exit-Code: 0 = unter der Schwelle (--fail-on) · 1 = Befunde ab Schwelle · 2 = Aufruffehler.
+Exit-Code: 0 = unter der Schwelle (--fail-on) · 1 = Befunde ab Schwelle · 2 = Aufruffehler (auch fehlende Datei)
+· 3 = Abbruch (Eingabe nicht lesbar oder interner Fehler; eine Zeile auf stderr, FABSCAN_DEBUG=1 zeigt den Traceback).
+
+Datenschutz (seit 0.8.2): Geheimnisse und Klarnamen werden vor jedem Speichern maskiert (datenschutz.py).
 """
 from __future__ import annotations
 
@@ -17,8 +20,10 @@ import json
 import os
 import sys
 
-from . import (__version__, ausnahmen, checks, config, export, fetch, herkunft, querylog, report, scanapi, tenant, tmdl,
-               verlauf)
+from . import (__version__, ausnahmen, checks, config, datenschutz, export, fetch, herkunft, querylog, report, scanapi,
+               tenant, tmdl, verlauf)
+
+EXIT_ABORT = 3
 
 
 def _scan_parser(prog: str) -> argparse.ArgumentParser:
@@ -74,6 +79,11 @@ def cmd_scan(argv) -> int:
     if missing:
         print(f"--models nicht gefunden: {', '.join(missing)}", file=sys.stderr)
         return 2
+    for opt, paths in (("--scan-result", a.scan_result), ("--query-log", a.query_log)):
+        missing = [p for p in paths if not os.path.isfile(p)]
+        if missing:            # seit 0.8.2 Aufruffehler statt Traceback (Review W1)
+            print(f"{opt} nicht gefunden: {', '.join(missing)}", file=sys.stderr)
+            return 2
     cfg_path = a.config or (os.path.join(root, config.FILE_NAME) if root else "")
     try:
         cfg = config.load(cfg_path, root or ".") if cfg_path and os.path.exists(cfg_path) else config.Config()
@@ -126,6 +136,7 @@ def cmd_scan(argv) -> int:
     for n in cat.notes:
         print(f"Hinweis {n}", file=sys.stderr)
     settings = _severity(apps, cfg.severity, app_sev)
+    datenschutz.apps(apps, a.klarnamen)       # vor den Befund-IDs: IDs entstehen aus dem maskierten Titel
     if a.query_log or (a.scan_result and not [x for x in apps if x.origin == "repo"]):
         tenant_info = {"models": tenant.model_rows(models, [x for x in apps if x.origin == "log"]), "scope": "Tenant"}
     try:
@@ -287,6 +298,9 @@ def cmd_fetch(argv, fetcher=None) -> int:
                     help="ohne Trend und ohne verlauf.json")
     ap.add_argument("--klarnamen", action="store_true",
                     help="Nutzerkennungen im Klartext (Standard: Pseudonym, App-IDs bleiben)")
+    ap.add_argument("--rohdaten", action="store_true",
+                    help="Scan-Ergebnis und Abfragen zusätzlich unter <out>/rohdaten speichern (Nutzerkennungen als "
+                         "Pseudonym, Geheimnisse maskiert; mit --klarnamen nur die Geheimnisse)")
     ap.add_argument("--config", help=f"{config.FILE_NAME} mit severity (Standard: {config.FILE_NAME} im aktuellen Ordner)")
     ap.add_argument("--herkunft-offline", dest="herkunft_offline", action="store_true",
                     help="Herkunft nur aus den Modellen, ohne Dataflows und Shortcuts nachzuladen")
@@ -314,9 +328,10 @@ def cmd_fetch(argv, fetcher=None) -> int:
         ids = f.workspaces(a.workspace)
         print(f"2 · Modelle ({f.source})")
         results = f.scan(ids)
-        os.makedirs(raw, exist_ok=True)
-        with open(os.path.join(raw, "scan.json"), "w", encoding="utf-8") as fh:
-            json.dump(results, fh, ensure_ascii=False, default=str)
+        if a.rohdaten:        # seit 0.8.2 nur auf Wunsch und maskiert (Review 0.8.1, K4)
+            os.makedirs(raw, exist_ok=True)
+            with open(os.path.join(raw, "scan.json"), "w", encoding="utf-8") as fh:
+                json.dump(datenschutz.raw(results, a.klarnamen), fh, ensure_ascii=False, default=str)
         models = scanapi.load_scan(results)
         print(f"  {len(models)} Semantikmodelle, {sum(m.measure_count for m in models)} Measures")
         if models and not any(m.tables for m in models) and f.mode == "admin":
@@ -327,8 +342,9 @@ def cmd_fetch(argv, fetcher=None) -> int:
         rows, counts = f.logs_all(mons, a.days, a.include_reports, a.log_table)
         for label, n in counts:
             print(f"  {label}: {n} verschiedene Abfragen")
-        with open(os.path.join(raw, "abfragen.json"), "w", encoding="utf-8") as fh:
-            json.dump(rows, fh, ensure_ascii=False, default=str)
+        if a.rohdaten:
+            with open(os.path.join(raw, "abfragen.json"), "w", encoding="utf-8") as fh:
+                json.dump(datenschutz.raw(rows, a.klarnamen), fh, ensure_ascii=False, default=str)
     except fetch.FetchError as e:
         print(f"\nAbbruch: {e}", file=sys.stderr)
         return 2
@@ -338,6 +354,7 @@ def cmd_fetch(argv, fetcher=None) -> int:
     her = herkunft.pruefen(log_apps, cat, a.klarnamen)
     f.notes += [n for n in cat.notes if n not in f.notes]
     settings = _severity(log_apps, cfg.severity)
+    datenschutz.apps(log_apps, a.klarnamen)
     scope = "Tenant" if f.mode == "admin" else "Workspaces"
     title = a.title or ("Tenant-Prüfbericht Fabric Apps" if f.mode == "admin"
                         else "Prüfbericht Fabric Apps (Workspaces mit eigenem Zugriff)")
@@ -365,8 +382,9 @@ def cmd_fetch(argv, fetcher=None) -> int:
     for n in f.notes:
         print(f"\nHinweis: {n}")
     print(f"\nBericht:          {paths['html']}\nZusammenfassung:  {paths['md']}\n"
-          f"Daten:            {paths['json']} · {paths['csv']}\nRohdaten:         {raw}\n"
-          f"Angemeldet über:  {f.auth.method or '–'}")
+          f"Daten:            {paths['json']} · {paths['csv']}\n"
+          + (f"Rohdaten:         {raw}\n" if a.rohdaten else "")
+          + f"Angemeldet über:  {f.auth.method or '–'}")
     _report_ausnahmen(extra["ausnahmen"])
     return _fail_code(log_apps, a.fail_on)
 
@@ -411,15 +429,23 @@ def utf8_output() -> None:
 def main(argv=None) -> int:
     utf8_output()
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] == "fetch":
-        return cmd_fetch(argv[1:])
-    if argv and argv[0] == "notebook":
-        return cmd_notebook(argv[1:])
-    if argv and argv[0] == "skill":
-        return cmd_skill(argv[1:])
-    if argv and argv[0] == "scan":
-        argv = argv[1:]
-    return cmd_scan(argv)
+    try:
+        if argv and argv[0] == "fetch":
+            return cmd_fetch(argv[1:])
+        if argv and argv[0] == "notebook":
+            return cmd_notebook(argv[1:])
+        if argv and argv[0] == "skill":
+            return cmd_skill(argv[1:])
+        if argv and argv[0] == "scan":
+            argv = argv[1:]
+        return cmd_scan(argv)
+    except Exception as err:  # noqa: BLE001 (Absturz von „Befunde gefunden“ (1) unterscheiden, Review 0.8.1, W1)
+        if os.environ.get("FABSCAN_DEBUG"):
+            raise
+        msg = datenschutz.text(" ".join(str(err).split()))[:300]
+        print(f"fabscan: Abbruch ({type(err).__name__}: {msg}). Mit FABSCAN_DEBUG=1 erneut starten für Details.",
+              file=sys.stderr)
+        return EXIT_ABORT
 
 
 if __name__ == "__main__":

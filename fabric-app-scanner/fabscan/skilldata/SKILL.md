@@ -14,8 +14,13 @@ description: >
 
 # fabscan · Governance-Prüfung für Fabric Apps
 
-fabscan liest Code und Abfragen, führt nichts aus und braucht keine Verbindung zu Fabric. Es kommt mit der
+fabscan liest Code und Abfragen und führt nichts aus. Im Repository braucht es keine Verbindung zu Fabric; nur
+`fetch`, `--herkunft` und das Notebook lesen aus Fabric, ausschließlich lesend. Es kommt mit der
 Python-Standardbibliothek aus (Python ≥ 3.10).
+
+**Exit-Codes:** 0 unter der Schwelle, 1 Befunde ab `--fail-on`, 2 Aufruffehler (angegebene Datei fehlt), 3 Abbruch
+(Eingabe nicht lesbar oder interner Fehler, eine Zeile auf stderr). Bei 3 die Zeile dem Nutzer in Klartext erklären;
+für Details `FABSCAN_DEBUG=1` setzen.
 
 **Aufruf:** `python3 <SKILL_DIR>/run.py …`. `<SKILL_DIR>` ist der Ordner dieser SKILL.md. Ist fabscan
 installiert (`fabscan --version` funktioniert), geht auch `fabscan …`.
@@ -55,8 +60,9 @@ Nutzer in Klartext sagen:
 Der Zählsatz zählt je App die schlechteste Themenfarbe. Keine Gesamtnote und kein Freigabe-Urteil daraus machen.
 
 Für den Trend denselben Ausgabeordner wiederverwenden (fabscan vergleicht mit der `befunde.json` darin und führt
-`verlauf.json` fort) oder `--vorlauf <alte befunde.json>`. Nutzerkennungen bleiben Pseudonyme; `--klarnamen` nur,
-wenn der Nutzer es ausdrücklich will.
+`verlauf.json` fort) oder `--vorlauf <alte befunde.json>`. Nutzerkennungen bleiben Pseudonyme (HMAC mit Salz je Installation,
+`~/.fabscan/pseudonym-salz` oder `FABSCAN_PSEUDONYM_SALZ`); `--klarnamen` nur, wenn der Nutzer es ausdrücklich will.
+Geheimnisse (Passwörter, Schlüssel, Query-Strings) maskiert fabscan immer als `***`, auch mit `--klarnamen`.
 
 Keine Regel-IDs und keine Code-Schnipsel in der Antwort, außer der Nutzer fragt danach.
 
@@ -84,6 +90,14 @@ Je Befund im App-Code. Danach immer erneut prüfen und sagen, was sich geändert
 | `LIN-SRC-EMBEDDED` | Nur berichten: eingegebene Daten im Modell; echte Zahlen in eine gepflegte Quelle auslagern. |
 | `LIN-SRC-UNKNOWN`, `LIN-SRC-EXTERNAL` | Hinweise: Herkunft nicht erkennbar bzw. Quelle außerhalb von Fabric. |
 | `SEC-NO-RLS`, `SEC-HIDDEN` | Nur berichten: Änderungen am Modell (RLS, OLS) gehören zum Modell-Owner. |
+| `LIN-MISSING-TABLE`, `LIN-MISSING-FIELD`, `LIN-UNKNOWN-REF` | Feld oder Tabelle im Modell suchen (umbenannt?) und die Abfrage anpassen; fehlt es wirklich, mit dem Nutzer klären. |
+| `LIN-OTHER-SOURCE`, `LIN-FULL-TABLE`, `LIN-LOCAL-DATA` | Nur berichten: Datenweg am Modell vorbei, ganze Tabellen im Browser, Zahlen aus mitgelieferten Dateien. |
+| `QRY-REPLACE`, `QRY-RUNTIME` | Werte nur über klar benannte Parameter einsetzen und escapen. Verweise mit `${…}` prüft fabscan nicht. |
+| `SEC-EXTERNAL`, `SEC-HTML`, `SEC-CLIENT-RLS` | Fremde Abrufe entfernen oder dokumentieren; Inhalte escapen statt als HTML einfügen; Zeilensicherheit ins Modell. |
+| `SEC-PASSWORD`, `SEC-NOAUTH`, `SEC-ASSETS`, `SEC-REDIRECT` | In `rayfin/rayfin.yml` nur mit Zustimmung ändern: Passwort-Anmeldung aus, Anmeldung an, `assetAccess: protected`, localhost-Redirects getrennt halten. |
+| `SEC-FETCH`, `SEC-DATAFILE`, `LIN-SRC-GEN1` | Hinweise: berechnete Abrufadresse, Datendatei im Repo, Dataflow Gen1 im Weg. |
+| `LIN-NO-RAYFIN`, `LIN-NO-QUERY`, `LIN-MDX`, `LIN-CALCGROUP` | Hinweise: keine `rayfin.yml`, keine statischen Abfragen, MDX nicht geprüft, Berechnungsgruppe in der Abfrage. |
+| `CALC-DEFINE-COLUMN`, `CALC-DEFINE-TABLE`, `QRY-TREATAS`, `QRY-TRUNC` | Hinweise: eigene Spalte oder Tabelle in der Abfrage, TREATAS-Filter der App, TOPN/SAMPLE schneidet ab. |
 
 Nie deployen (`rayfin up`), nie Fabric-Items oder Modelle ändern, keine Geheimnisse ins Repo schreiben.
 
@@ -98,6 +112,7 @@ Für Admins: Welche Anwendungen fragen die Modelle außerhalb von Power-BI-Beric
   - Ohne `-w` prüft es alle aktiven Workspaces.
   - Anmeldung: `az login` vorher, oder ein Service Principal über `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` und
     `AZURE_CLIENT_SECRET`.
+  - Rohdaten (Scan, Abfragen) nur mit `--rohdaten`, dann maskiert.
   - Nur Lesezugriffe. Für den ganzen Tenant braucht es Fabric-Admin-Rechte bzw. einen Service Principal, der für
     Admin-APIs freigegeben ist.
   - **Ohne Admin-Rechte** wechselt `fetch` bei 401/403 von selbst in den Workspace-Modus (oder gleich mit
@@ -131,10 +146,11 @@ Hinweis. Abgelaufene Ausnahmen und solche ohne Treffer stehen nach dem Lauf in e
 
 ## 4 · Ausgaben für später
 
-`befunde.json` und `befunde.csv` folgen einem festen Datenvertrag (`schema_version` 1, eine Zeile je Befund:
+`befunde.json` und `befunde.csv` folgen einem festen Datenvertrag (`schema_version` 5, eine Zeile je Befund:
 run_id, run_date, source, scope, client, workspace, model, category, severity, rule, headline, why, todo, …).
 Das Notebook schreibt dieselben Spalten in die Tabelle `fabscan_findings`. Damit kann ein Power-BI-Bericht
-oder eine Fabric App die Läufe über die Zeit zeigen.
+oder eine Fabric App die Läufe über die Zeit zeigen. Alle Texte darin sind maskiert (Geheimnisse, Pseudonyme);
+`befunde.json` beschreibt das im Block `datenschutz`.
 
 ## Grenzen
 

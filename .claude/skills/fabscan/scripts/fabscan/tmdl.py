@@ -56,6 +56,11 @@ class Model:
     item_id: str = ""        # Fabric-Item-ID, wenn bekannt (Scan, getDefinition)
     workspace_id: str = ""
 
+    def rls_roles(self) -> list[str]:
+        """Rollen, die Zeilen wirklich einschränken: mindestens eine tablePermission mit Filterausdruck. Eine Rolle nur
+        mit modelPermission: read ist keine Zeilensicherheit (Review 0.8.1, W7)."""
+        return [r for r, perms in self.roles.items() if any((f or "").strip() for _t, f in perms or [])]
+
     def add_helper(self, table: str, column: str) -> None:
         if table and column:
             self.helper_columns.add((table.lower(), column.lower()))

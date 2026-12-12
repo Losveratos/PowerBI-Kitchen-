@@ -159,7 +159,8 @@ class Fetch(unittest.TestCase):
         f = fetch.Fetcher(TokenStub(), request=fake, log=lambda *a: None, sleep=lambda s: None, admin=admin)
         out = io.StringIO()
         with redirect_stdout(out), mock.patch("sys.stderr", new=io.StringIO()) as err:
-            rc = cli.cmd_fetch(args + ["-o", os.path.join(self.tmp, "out")], fetcher=f)
+            # Rohdaten seit 0.8.2 nur mit --rohdaten (maskiert); die Tests hier lesen scan.json
+            rc = cli.cmd_fetch(args + ["--rohdaten", "-o", os.path.join(self.tmp, "out")], fetcher=f)
         return rc, out.getvalue(), err.getvalue(), f
 
     def test_full_run(self):
