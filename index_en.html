@@ -89,10 +89,15 @@ nav.sections .wrap{display:flex;align-items:center;gap:8px;height:50px}
 .tb-cta{background:var(--yel);color:#14110A;font-weight:750;font-size:14px;padding:8px 16px;border-radius:100px;white-space:nowrap}
 .tb-cta:hover{background:#FFC93A}
 .burger,.sheet-head,.sheet-sub{display:none}
-.quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 20px}
-.quick span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-right:4px}
-.quick a{font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 13px;border-radius:100px;transition:background .15s}
-.quick a:hover{background:rgba(255,255,255,.2)}
+.tools{display:flex;gap:10px;padding:2px 0 24px;list-style:none}
+.tools li{flex:1 1 0;min-width:0;display:flex}
+.tools a{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.17);border-radius:12px;padding:10px 14px;transition:background .15s,border-color .15s}
+.tools a:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+.tools a:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.tools b{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools span{font-size:12.5px;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools li.all{flex:0 0 auto}
+.tools li.all a{justify-content:center;background:none;border-style:dashed;font-weight:700;font-size:14.5px}
 .mast-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 18px}
 @media(max-width:960px){
   .burger{display:grid}
@@ -108,9 +113,9 @@ nav.sections .wrap{display:flex;align-items:center;gap:8px;height:50px}
   .dd.open>.panel.wide{display:block}
   .sheet-sub{display:block;margin-top:auto;padding-top:20px;font-size:14px;color:var(--mute)}
   .sheet-sub a{color:var(--accent);font-weight:600}
-  .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 18px}
-  .quick::-webkit-scrollbar{display:none}
-  .quick a{flex:0 0 auto}
+  .tools{overflow-x:auto;scrollbar-width:none;margin:0 -28px;padding:2px 28px 20px;scroll-snap-type:x proximity}
+  .tools::-webkit-scrollbar{display:none}
+  .tools li{flex:0 0 210px;scroll-snap-align:start}
 }
 @media(max-width:520px){.tb-cta{padding:7px 12px;font-size:13px}.tb-brand b{display:none}}
 
@@ -251,6 +256,8 @@ footer a:hover{color:var(--accent)}
 }
 @media(max-width:720px){
   .wrap{padding:0 16px}
+  .tools{margin:0 -16px;padding:2px 16px 18px;scroll-padding-left:16px}
+  .tools li{flex-basis:62%}
   .brand img{width:48px;height:48px}
   .brand{gap:12px}
   .front{grid-template-columns:1fr}
@@ -270,9 +277,12 @@ footer a:hover{color:var(--accent)}
 }
 
 /* ---------- English edition ---------- */
-.sec-links a{flex:0 0 auto;padding:7px 12px;font-size:14px;font-weight:550;color:var(--ink-2);border-radius:100px;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:background .15s,color .15s}
-.sec-links a i{width:8px;height:8px;border-radius:50%;background:var(--rc)}
-.sec-links a:hover{background:var(--paper-2);color:var(--ink)}
+.sec-links{align-self:stretch;gap:2px}
+.sec-links>:first-child{margin-left:0}.sec-links>:last-child{margin-right:0}
+.sec-links a{flex:0 0 auto;display:flex;align-items:center;padding:3px 12px 0;font-size:14.5px;font-weight:550;color:var(--ink-2);white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+.sec-links a:hover{color:var(--ink);border-bottom-color:var(--rc)}
+.sec-links a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--rc)}
+.sec-links a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 .intro{font-size:17px;line-height:1.55;color:var(--ink-2);max-width:68ch;padding-bottom:8px}
 .intro b{color:var(--ink)}
@@ -342,11 +352,18 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}
   <div class="wrap">
     <div class="mast-row"><a class="brand" href="index_en.html"><img src="assets/start/hat.svg" alt=""><div><h1>DWG Knowledge <span>Kitchen</span></h1><p>Power BI, Fabric and data. Freshly cooked by Daten-WG.</p></div></a>
     <div class="mast-meta"><b>English edition</b><span>Visuals · articles · podcast episodes</span></div></div>
-    <div class="quick"><span>Jump to</span><a href="dokumentation_en.html">Docs</a><a href="zweite-erde-story_en.html">Second Earth story</a><a href="chartkitchen-schnellstart_en.html">ChartKitchen</a><a href="pnl-schnellstart_en.html">P&amp;L Statement</a><a href="visuals-sicherheit_en.html">Security</a><a href="mockup-kitchen.html">MockupKitchen</a><a href="visual-standards-rechner.html?lang=en">Standards Calculator</a><a href="#episodes">Podcast</a></div>
+    <ul class="tools" aria-label="Tools">
+      <li><a href="fabric-app-werkzeugkette_en.html"><b>Toolchain</b><span>From sketch to Fabric App</span></a></li>
+      <li><a href="mockup-kitchen.html"><b>MockupKitchen</b><span>Sketch reports and apps</span></a></li>
+      <li><a href="dwg-cli_en.html"><b>dwg cli</b><span>App and report from one spec</span></a></li>
+      <li><a href="chartkitchen-schnellstart_en.html"><b>ChartKitchen</b><span>IBCS charts as a custom visual</span></a></li>
+      <li><a href="pnl-schnellstart_en.html"><b>P&amp;L Statement</b><span>Income statement as a visual</span></a></li>
+      <li class="all"><a href="#tools">All →</a></li>
+    </ul>
   </div>
 </header>
 <nav class="sections" aria-label="Sections"><div class="wrap"><div class="sec-links">
-  <a href="#story" style="--rc:#3B3A78"><i></i>Data story</a><a href="#visuals" style="--rc:#117865"><i></i>Visuals</a><a href="#articles" style="--rc:#B4532A"><i></i>Articles</a><a href="#episodes" style="--rc:#14110A"><i></i>Episodes</a><a href="#tools" style="--rc:#2F6BA8"><i></i>Tools</a>
+  <a href="#story" style="--rc:#3B3A78">Data story</a><a href="#visuals" style="--rc:#117865">Visuals</a><a href="#articles" style="--rc:#B4532A">Articles</a><a href="#episodes" style="--rc:#14110A">Episodes</a><a href="#tools" style="--rc:#2F6BA8">Tools</a>
 </div></div></nav>
 
 <div class="wrap">
@@ -474,6 +491,17 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}
   $('#burger').addEventListener('click', function () { menu.classList.add('sheet'); });
   document.addEventListener('click', function (e) { if (!e.target.closest('.dd')) closeDd(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeDd(); menu.classList.remove('sheet'); } });
+  // Section tabs: underline the section in view
+  var tabs = [].slice.call(document.querySelectorAll('.sec-links a[href^="#"]'));
+  var spy = function () {
+    var cur = null, atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    tabs.forEach(function (a) { var t = document.getElementById(a.hash.slice(1)); if (t && t.getBoundingClientRect().top <= 140) cur = a; });
+    if (atEnd && tabs.length) cur = tabs[tabs.length - 1];
+    tabs.forEach(function (a) { var on = a === cur; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  };
+  var spyQ = false;
+  addEventListener('scroll', function () { if (!spyQ) { spyQ = true; requestAnimationFrame(function () { spyQ = false; spy(); }); } }, { passive: true });
+  spy();
 })();
 </script>
 </body>
