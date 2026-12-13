@@ -55,6 +55,9 @@ die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.202
   Reiterleiste der Arten, Themen in einer Zeile, ohne Filter einen Aufmacher und darunter die Zeitungsliste mit
   Vorschaubild. Die Bilder kommen aus `assets/start/feed-data.js` (Schlüssel ist die URL); neue Beiträge bekommen
   ihr Bild also erst nach `node scripts/build_start_feed.js`. Menüleiste oben bleibt `site-chrome.js` (hell).
+- **Doku-Seite im Stil der Startseite** (13.12.2026): `dokumentation.html` und `dokumentation_en.html` nur noch in
+  Geist, mit Farbkopf, mitlaufender Reiterleiste der Abschnitte und Einträgen im Nachrichtenstil mit Vorschaubild
+  (Pfade aus `assets/start/`, fest im HTML). Neue Doku-Einträge: Eintrag als `li.item` nach dem vorhandenen Muster.
 - **Story „Die Treppe und die Wolke“** (`schlau-gebildet-reich-story.html`, live seit 01.12.2026): Schulbildung,
   Intelligenz und Einkommen in Deutschland in sieben Akten, mit Belegstufen A/B/C/M und offenem Modell.
   Seite und `md/schlau-gebildet-reich-story.md` sind **generiert** (`python3 -I schlau-gebildet-reich/scripts/build_story.py`);

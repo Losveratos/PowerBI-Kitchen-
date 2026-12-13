@@ -13,92 +13,121 @@
 <meta property="og:title" content="Doku und Anleitungen · Daten-WG Knowledge Kitchen">
 <meta property="og:description" content="Alle Dokumentationen, Schnellstarts und Anleitungen der Daten-WG Knowledge Kitchen an einem Ort: Power-BI-Visuals, MockupKitchen, dwg cli, fabscan, Skills und Einsteiger-Guides.">
 <meta property="og:url" content="https://datenwgknowledgekitchen.com/dokumentation.html">
-<link rel="stylesheet" href="assets/fonts/fraunces/fraunces.css">
 <link rel="stylesheet" href="assets/fonts/geist/geist.css">
-<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
 <style>
+/* Doku im Stil der Startseite: Farbkopf, Reiterleiste, Einträge im Nachrichtenstil mit Vorschaubild */
 :root{
-  --bg:#FAFAF7; --bg-card:#FFFFFF; --bg-soft:#F4F1E8;
-  --ink:#0F1E2E; --ink-soft:#475569; --ink-mute:#6B7686;
-  --line:#E4E2DA; --accent:#C25A2D; --accent-deep:#A2481F; --teal:#1B9AA8;
-  --radius:10px; --radius-lg:16px;
-  --shadow-sm:0 1px 2px rgba(15,30,46,.04),0 1px 3px rgba(15,30,46,.06);
-  --shadow-md:0 6px 18px rgba(15,30,46,.08),0 2px 6px rgba(15,30,46,.05);
-  --serif:"Fraunces",Georgia,serif;
-  --sans:"Geist","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --paper:#FFFFFF; --paper-2:#F5F4EF; --ink:#111; --ink-2:#3A3A3A; --mute:#6E6E6E;
+  --rule:#E6E3DB; --accent:#117865; --deep:#0B3B33; --yel:#F5B301;
+  --sans:"Geist","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;}
-a{color:var(--accent-deep);text-underline-offset:3px;}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-.wrap{max-width:1180px;margin:0 auto;padding:32px 26px 100px;display:grid;grid-template-columns:220px 1fr;gap:48px;}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:20px;}}
-.topbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-.back-link,.lang-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:100px;color:var(--ink-mute);background:var(--bg-card);}
-.back-link:hover,.lang-pill:hover{color:var(--accent);border-color:var(--accent);}
-.lang-group{display:inline-flex;gap:6px;}
-.lang-pill.active{background:var(--accent);border-color:var(--accent);color:#fff;}
-header.doc-head{grid-column:1/-1;border-bottom:1px solid var(--line);padding:8px 0 26px;}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
-.eyebrow::before{content:'';width:26px;height:1px;background:var(--accent);}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px;}
-h1 em{font-style:normal;color:var(--accent);}
-.dek{font-size:17px;color:var(--ink-soft);max-width:70ch;}
-nav.toc{position:sticky;top:24px;align-self:start;font-size:14px;}
-@media(max-width:900px){nav.toc{position:static;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;}}
-nav.toc .toc-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:10px;}
-nav.toc ol{list-style:none;}
-nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink-soft);text-decoration:none;line-height:1.3;}
-nav.toc a:hover{background:var(--bg-soft);color:var(--ink);}
-main{min-width:0;}
-section.grp{scroll-margin-top:20px;margin-bottom:12px;}
-section.grp h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.45rem,3.2vw,1.9rem);letter-spacing:-.01em;margin:34px 0 8px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:flex;align-items:baseline;gap:14px;}
-section.grp:first-child h2{margin-top:4px;}
-.snum{font-family:var(--mono);font-size:1rem;color:var(--accent);font-weight:700;}
-p.sub{color:var(--ink-soft);max-width:76ch;margin:0 0 14px;}
-code{font-family:var(--mono);font-size:.86em;background:var(--bg-soft);padding:1px 5px;border-radius:4px;color:var(--accent-deep);}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;}
-.card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;}
-.card h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;line-height:1.25;color:var(--ink);}
-.card p{color:var(--ink-soft);font-size:14.5px;flex:1;}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
-a.dl{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:100px;padding:5px 12px 5px 6px;background:var(--bg);}
-a.dl:hover{border-color:var(--accent);color:var(--accent-deep);}
-a.dl .k{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--ink-mute);border-radius:100px;padding:2px 7px;}
-a.k-start .k{background:var(--teal);}
-a.k-doku .k{background:var(--accent);}
-a.k-admin .k{background:#1E3A5F;}
-a.k-app .k{background:#2A857A;}
-a.k-repo .k{background:#3B3B3B;}
-a.k-guide .k{background:#4A7C59;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1260px;margin:0 auto;padding:0 28px}
+/* Farbkopf */
+.mast{background:linear-gradient(120deg,var(--deep) 0%,#0F5A4D 55%,var(--accent) 100%);color:#fff;position:relative;overflow:hidden}
+.mast::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px) 0 0/22px 22px}
+.mast::after{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(245,179,1,.28),transparent 65%)}
+.mast .wrap{position:relative;z-index:1;padding-top:28px;padding-bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.mast h1{font-weight:800;font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.04em;line-height:1.02;margin:6px 0 8px}
+.mast h1 em{font-style:normal;color:var(--yel)}
+.dek{font-size:16px;color:rgba(255,255,255,.8);max-width:66ch}
+.lang-group{display:inline-flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.25);border-radius:100px;flex:none}
+.lang-pill{font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:5px 12px;border-radius:100px;color:rgba(255,255,255,.8)}
+.lang-pill:hover{color:#fff;background:rgba(255,255,255,.1)}
+.lang-pill.active{background:#fff;color:var(--deep)}
+/* Reiterleiste */
+nav.sections{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--rule)}
+nav.sections .wrap{display:flex;height:52px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;display:flex;align-items:center;padding:3px 12px 0;font-size:14.5px;font-weight:550;color:var(--ink-2);white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+.tabs a:hover{color:var(--ink);border-bottom-color:var(--rc)}
+.tabs a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--rc)}
+.tabs a:focus-visible{outline-offset:-2px}
+/* Abschnitte wie die Ressort-Blöcke der Startseite */
+main{padding-bottom:70px}
+section.grp{padding:30px 0 6px}
+.block-head{display:flex;align-items:center;border-bottom:2px solid var(--rc);margin-bottom:6px}
+.block-head h2{font-size:14px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;background:var(--rc);color:#fff;padding:7px 14px 6px;border-radius:6px 6px 0 0}
+p.sub{color:var(--ink-2);font-size:15px;max-width:76ch;margin:12px 0 4px}
+p.sub a{color:var(--accent);font-weight:600}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:var(--paper-2);padding:1px 5px;border-radius:4px}
+/* Einträge */
+.items{list-style:none}
+.item{position:relative;display:grid;grid-template-columns:1fr 240px;gap:26px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.item:last-child{border-bottom:0}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--rc);margin-bottom:4px;display:block}
+.hl{font-size:1.3rem;font-weight:700;letter-spacing:-.022em;line-height:1.2}
+.hl a::after{content:"";position:absolute;inset:0}
+.item:hover .hl{color:var(--accent)}
+.teaser{color:var(--ink-2);font-size:15px;line-height:1.5;margin-top:6px;max-width:68ch}
+.links{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+a.dl{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink);border:1px solid var(--rule);border-radius:100px;padding:4px 12px 4px 5px;background:#fff}
+a.dl:hover{border-color:var(--ink)}
+a.dl .k{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--mute);border-radius:100px;padding:2px 8px}
+a.k-start .k{background:#1B7F8C}
+a.k-doku .k{background:#C25A2D}
+a.k-admin .k{background:#1E3A5F}
+a.k-app .k{background:#2A857A}
+a.k-repo .k{background:#3B3B3B}
+a.k-guide .k{background:#4A7C59}
+.pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--paper-2);border-radius:6px;align-self:start}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s ease}
+.item:hover .pic img{transform:scale(1.03)}
+@media(max-width:720px){
+  .wrap{padding:0 16px}
+  .mast .wrap{flex-direction:column;align-items:flex-start;padding-top:22px;padding-bottom:22px}
+  .dek{font-size:15px}
+  .item{grid-template-columns:1fr 112px;gap:14px;padding:16px 0}
+  .hl{font-size:1.06rem}
+  .teaser{font-size:14px}
+}
 </style>
 <!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://datenwgknowledgekitchen.com/dokumentation.html","name":"Doku und Anleitungen","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Alle Dokumentationen, Schnellstarts und Anleitungen der Daten-WG Knowledge Kitchen an einem Ort: Power-BI-Visuals, MockupKitchen, dwg cli, fabscan, Skills und Einsteiger-Guides.","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="full"></script>
-<div class="wrap">
-  <div class="topbar">
-    <a class="back-link" href="index.html">← Zurück zur Knowledge Kitchen</a>
-    <div class="lang-group">
+<header class="mast">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Doku</p>
+      <h1>Doku und <em>Anleitungen</em></h1>
+      <p class="dek">Alles zum Nachlesen an einem Ort: Schnellstarts für den Einstieg, vollständige Dokumentationen zum Nachschlagen und Seiten für Admins. Die meisten Seiten gibt es auf Deutsch und Englisch.</p>
+    </div>
+    <div class="lang-group" role="group" aria-label="Sprache">
       <a class="lang-pill active" href="dokumentation.html" hreflang="de" lang="de">DE</a>
       <a class="lang-pill" href="dokumentation_en.html" hreflang="en" lang="en">EN</a>
     </div>
   </div>
-  <header class="doc-head">
-    <div class="eyebrow">Doku</div>
-    <h1>Doku und <em>Anleitungen</em></h1>
-    <p class="dek">Alles zum Nachlesen an einem Ort: Schnellstarts für den Einstieg, vollständige Dokumentationen zum Nachschlagen und Seiten für Admins. Die meisten Seiten gibt es auf Deutsch und Englisch.</p>
-  </header>
-  <nav class="toc" aria-label="Inhalt"><div class="toc-t">Inhalt</div><ol><li><a href="#power-bi-visuals">Power-BI-Visuals</a></li><li><a href="#building-fabric-apps-and-reports">Fabric Apps und Berichte bauen</a></li><li><a href="#more-tools-and-skills">Weitere Werkzeuge und Skills</a></li><li><a href="#beginner-guides">Einsteiger-Guides</a></li><li><a href="#agents">Für KI-Agenten</a></li></ol></nav>
-  <main>
-<section class="grp" id="power-bi-visuals"><h2><span class="snum">01</span>Power-BI-Visuals</h2><p class="sub">Custom Visuals für Power BI, mit Schnellstart, vollständiger Doku und einer Seite für die IT.</p><div class="cards"><article class="card"><h3>ChartKitchen byDatenWG</h3><p>IBCS-inspiriertes Chart-Deck: 14 Diagramm-Modi in einem Visual.</p><div class="links"><a class="dl k-start" href="chartkitchen-schnellstart.html"><span class="k">Einstieg</span>Schnellstart</a><a class="dl k-doku" href="chartkitchen-doku.html"><span class="k">Doku</span>Dokumentation</a></div></article><article class="card"><h3>P&amp;L Statement byDatenWG</h3><p>GuV als Visual: Tabelle, Struktur-Bars, Zeilen-Waterfall und Werttreiberbaum.</p><div class="links"><a class="dl k-start" href="pnl-schnellstart.html"><span class="k">Einstieg</span>Schnellstart</a><a class="dl k-doku" href="pnl-doku.html"><span class="k">Doku</span>Dokumentation</a></div></article><article class="card"><h3>Sicherheit &amp; Betrieb</h3><p>Für Power-BI-Admins und IT-Security: Datenfluss, Rechte, Zertifizierung, Betrieb der Visuals.</p><div class="links"><a class="dl k-admin" href="visuals-sicherheit.html"><span class="k">IT</span>Für Admins und IT</a></div></article></div></section>
-<section class="grp" id="building-fabric-apps-and-reports"><h2><span class="snum">02</span>Fabric Apps und Berichte bauen</h2><p class="sub">Die Werkzeugkette von der Skizze bis zur geprüften App. Wer neu ist, beginnt beim Überblick.</p><div class="cards"><article class="card"><h3>Werkzeugkette im Überblick</h3><p>Alle Werkzeuge von der Skizze bis zur App, mit Rolle und Reihenfolge.</p><div class="links"><a class="dl k-start" href="fabric-app-werkzeugkette.html"><span class="k">Einstieg</span>Überblick</a></div></article><article class="card"><h3>MockupKitchen byDatenWG</h3><p>Berichtsseiten und Fabric Apps im Browser skizzieren, Export für Claude Code und dwg cli.</p><div class="links"><a class="dl k-doku" href="mockupkitchen-doku.html"><span class="k">Doku</span>Dokumentation</a><a class="dl k-app" href="mockup-kitchen.html"><span class="k">App</span>App öffnen</a><a class="dl k-repo" href="https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/README.md" target="_blank" rel="noopener" title="öffnet GitHub"><span class="k">GitHub</span>Live-Modus (Beta) ↗</a></div></article><article class="card"><h3>dwg cli</h3><p>Aus einer App-Spec die Fabric App und denselben Power-BI-Bericht bauen.</p><div class="links"><a class="dl k-start" href="dwg-cli-einstieg.html"><span class="k">Einstieg</span>Einstieg</a><a class="dl k-doku" href="dwg-cli.html"><span class="k">Doku</span>Werkzeugseite</a><a class="dl k-repo" href="https://github.com/Losveratos/dwg-cli" target="_blank" rel="noopener" title="öffnet GitHub"><span class="k">GitHub</span>Repo und README ↗</a></div></article><article class="card"><h3>fabscan</h3><p>Governance-Prüfung für Fabric Apps und den Tenant, nur lesend.</p><div class="links"><a class="dl k-doku" href="fabscan.html"><span class="k">Doku</span>Werkzeugseite und Doku</a></div></article></div></section>
-<section class="grp" id="more-tools-and-skills"><h2><span class="snum">03</span>Weitere Werkzeuge und Skills</h2><p class="sub">Anleitungen zu Browser-Werkzeugen und Skills für Claude.</p><div class="cards"><article class="card"><h3>Business Chart Builder</h3><p>IBCS-orientierte Charts im Browser, Export als Deneb-Template.</p><div class="links"><a class="dl k-doku" href="business-chart-builder-anleitung.html"><span class="k">Doku</span>Anleitung</a></div></article><article class="card"><h3>Power BI Design Skill</h3><p>Skill für Claude Code: Theme, Seitengerüst, Bulk-Restyle und Design-Linter.</p><div class="links"><a class="dl k-doku" href="powerbi-design-skill.html"><span class="k">Doku</span>Beschreibung</a></div></article><article class="card"><h3>KitchenCoach</h3><p>KI-Skill, der Power BI mit deinen eigenen Daten beibringt.</p><div class="links"><a class="dl k-doku" href="kitchencoach.html"><span class="k">Doku</span>Werkzeugseite</a></div></article></div></section>
-<section class="grp" id="beginner-guides"><h2><span class="snum">04</span>Einsteiger-Guides</h2><p class="sub">Zum Lernen von Grund auf, ohne Vorkenntnisse.</p><div class="cards"><article class="card"><h3>Dein erstes Dashboard</h3><p>Praxis-Pfad, in gut zwei Stunden zum fertigen Dashboard.</p><div class="links"><a class="dl k-guide" href="powerbi_praxis_pfad.html"><span class="k">Guide</span>Praxis-Pfad</a></div></article><article class="card"><h3>Power BI von A bis Z</h3><p>Einsteiger-Guide End-to-End.</p><div class="links"><a class="dl k-guide" href="power_bi_einsteiger_guide_v4.html"><span class="k">Guide</span>Guide</a></div></article><article class="card"><h3>Microsoft Fabric End-to-End</h3><p>Einsteiger-Guide für Fabric.</p><div class="links"><a class="dl k-guide" href="fabric_einsteiger_guide_v1.html"><span class="k">Guide</span>Guide</a></div></article></div></section>
-<section class="grp" id="agents"><h2><span class="snum">05</span>Für KI-Agenten</h2><p class="sub">Jede Doku-Seite gibt es auch als Markdown unter <code>md/&lt;seite&gt;.md</code>, zum Beispiel <a href="md/mockupkitchen-doku.md">md/mockupkitchen-doku.md</a>. Die Übersicht für Agenten steht in <a href="llms.txt">llms.txt</a>.</p><p class="sub">Weitere Beiträge, Talks und Werkzeuge findest du unter <a href="beitraege.html#doku">Beiträge</a> und auf der <a href="index.html?art=Doku">Startseite im Format Doku</a>.</p></section>
+</header>
+<nav class="sections" aria-label="Inhalt"><div class="wrap"><div class="tabs"><a href="#power-bi-visuals" style="--rc:#C25A2D">Power-BI-Visuals</a><a href="#building-fabric-apps-and-reports" style="--rc:#117865">Fabric Apps und Berichte bauen</a><a href="#more-tools-and-skills" style="--rc:#2B5C96">Weitere Werkzeuge und Skills</a><a href="#beginner-guides" style="--rc:#4A7C59">Einsteiger-Guides</a><a href="#agents" style="--rc:#6B46B8">Für KI-Agenten</a></div></div></nav>
+<main class="wrap">
+<section class="grp" id="power-bi-visuals" style="--rc:#C25A2D"><div class="block-head"><h2>Power-BI-Visuals</h2></div><p class="sub">Custom Visuals für Power BI, mit Schnellstart, vollständiger Doku und einer Seite für die IT.</p><ul class="items"><li class="item"><div><span class="kicker">Einstieg · Doku</span><h3 class="hl"><a href="chartkitchen-schnellstart.html">ChartKitchen byDatenWG</a></h3><p class="teaser">IBCS-inspiriertes Chart-Deck: 14 Diagramm-Modi in einem Visual.</p><div class="links"><a class="dl k-start" href="chartkitchen-schnellstart.html"><span class="k">Einstieg</span>Schnellstart</a><a class="dl k-doku" href="chartkitchen-doku.html"><span class="k">Doku</span>Dokumentation</a></div></div><div class="pic"><img src="assets/start/covers/p-chartkitchen-schnellstart.webp" alt="" loading="lazy" decoding="async"></div></li><li class="item"><div><span class="kicker">Einstieg · Doku</span><h3 class="hl"><a href="pnl-schnellstart.html">P&amp;L Statement byDatenWG</a></h3><p class="teaser">GuV als Visual: Tabelle, Struktur-Bars, Zeilen-Waterfall und Werttreiberbaum.</p><div class="links"><a class="dl k-start" href="pnl-schnellstart.html"><span class="k">Einstieg</span>Schnellstart</a><a class="dl k-doku" href="pnl-doku.html"><span class="k">Doku</span>Dokumentation</a></div></div><div class="pic"><img src="assets/start/covers/p-pnl-schnellstart.webp" alt="" loading="lazy" decoding="async"></div></li><li class="item"><div><span class="kicker">IT</span><h3 class="hl"><a href="visuals-sicherheit.html">Sicherheit &amp; Betrieb</a></h3><p class="teaser">Für Power-BI-Admins und IT-Security: Datenfluss, Rechte, Zertifizierung, Betrieb der Visuals.</p><div class="links"><a class="dl k-admin" href="visuals-sicherheit.html"><span class="k">IT</span>Für Admins und IT</a></div></div><div class="pic"><img src="assets/start/covers/p-visuals-sicherheit.webp" alt="" loading="lazy" decoding="async"></div></li></ul></section>
+<section class="grp" id="building-fabric-apps-and-reports" style="--rc:#117865"><div class="block-head"><h2>Fabric Apps und Berichte bauen</h2></div><p class="sub">Die Werkzeugkette von der Skizze bis zur geprüften App. Wer neu ist, beginnt beim Überblick.</p><ul class="items"><li class="item"><div><span class="kicker">Einstieg</span><h3 class="hl"><a href="fabric-app-werkzeugkette.html">Werkzeugkette im Überblick</a></h3><p class="teaser">Alle Werkzeuge von der Skizze bis zur App, mit Rolle und Reihenfolge.</p><div class="links"><a class="dl k-start" href="fabric-app-werkzeugkette.html"><span class="k">Einstieg</span>Überblick</a></div></div><div class="pic"><img src="assets/start/shots/p-fabric-app-werkzeugkette.webp" alt="" loading="lazy" decoding="async"></div></li><li class="item"><div><span class="kicker">Doku · App · GitHub</span><h3 class="hl"><a href="mockupkitchen-doku.html">MockupKitchen byDatenWG</a></h3><p class="teaser">Berichtsseiten und Fabric Apps im Browser skizzieren, Export für Claude Code und dwg cli.</p><div class="links"><a class="dl k-doku" href="mockupkitchen-doku.html"><span class="k">Doku</span>Dokumentation</a><a class="dl k-app" href="mockup-kitchen.html"><span class="k">App</span>App öffnen</a><a class="dl k-repo" href="https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/README.md" target="_blank" rel="noopener" title="öffnet GitHub"><span class="k">GitHub</span>Live-Modus (Beta) ↗</a></div></div><div class="pic"><img src="assets/start/shots/tool-mockup-kitchen.webp" alt="" loading="lazy" decoding="async"></div></li><li class="item"><div><span class="kicker">Einstieg · Doku · GitHub</span><h3 class="hl"><a href="dwg-cli-einstieg.html">dwg cli</a></h3><p class="teaser">Aus einer App-Spec die Fabric App und denselben Power-BI-Bericht bauen.</p><div class="links"><a class="dl k-start" href="dwg-cli-einstieg.html"><span class="k">Einstieg</span>Einstieg</a><a class="dl k-doku" href="dwg-cli.html"><span class="k">Doku</span>Werkzeugseite</a><a class="dl k-repo" href="https://github.com/Losveratos/dwg-cli" target="_blank" rel="noopener" title="öffnet GitHub"><span class="k">GitHub</span>Repo und README ↗</a></div></div><div class="pic"><img src="assets/start/shots/talk-dwg-cli.webp" alt="" loading="lazy" decoding="async"></div></li><li class="item"><div><span class="kicker">Doku</span><h3 class="hl"><a href="fabscan.html">fabscan</a></h3><p class="teaser">Governance-Prüfung für Fabric Apps und den Tenant, nur lesend.</p><div class="links"><a class="dl k-doku" href="fabscan.html"><span class="k">Doku</span>Werkzeugseite und Doku</a></div></div><div class="pic"><img src="assets/start/covers/p-fabscan.webp" alt="" loading="lazy" decoding="async"></div></li></ul></section>
+<section class="grp" id="more-tools-and-skills" style="--rc:#2B5C96"><div class="block-head"><h2>Weitere Werkzeuge und Skills</h2></div><p class="sub">Anleitungen zu Browser-Werkzeugen und Skills für Claude.</p><ul class="items"><li class="item"><div><span class="kicker">Doku</span><h3 class="hl"><a href="business-chart-builder-anleitung.html">Business Chart Builder</a></h3><p class="teaser">IBCS-orientierte Charts im Browser, Export als Deneb-Template.</p><div class="links"><a class="dl k-doku" href="business-chart-builder-anleitung.html"><span class="k">Doku</span>Anleitung</a></div></div><div class="pic"><img src="assets/start/covers/p-bcb-anleitung.webp" alt="" loading="lazy" decoding="async"></div></li><li class="item"><div><span class="kicker">Doku</span><h3 class="hl"><a href="powerbi-design-skill.html">Power BI Design Skill</a></h3><p class="teaser">Skill für Claude Code: Theme, Seitengerüst, Bulk-Restyle und Design-Linter.</p><div class="links"><a class="dl k-doku" href="powerbi-design-skill.html"><span class="k">Doku</span>Beschreibung</a></div></div><div class="pic"><img src="assets/start/covers/p-design-skill.webp" alt="" loading="lazy" decoding="async"></div></li><li class="item"><div><span class="kicker">Doku</span><h3 class="hl"><a href="kitchencoach.html">KitchenCoach</a></h3><p class="teaser">KI-Skill, der Power BI mit deinen eigenen Daten beibringt.</p><div class="links"><a class="dl k-doku" href="kitchencoach.html"><span class="k">Doku</span>Werkzeugseite</a></div></div><div class="pic"><img src="assets/start/covers/p-kitchencoach.webp" alt="" loading="lazy" decoding="async"></div></li></ul></section>
+<section class="grp" id="beginner-guides" style="--rc:#4A7C59"><div class="block-head"><h2>Einsteiger-Guides</h2></div><p class="sub">Zum Lernen von Grund auf, ohne Vorkenntnisse.</p><ul class="items"><li class="item"><div><span class="kicker">Guide</span><h3 class="hl"><a href="powerbi_praxis_pfad.html">Dein erstes Dashboard</a></h3><p class="teaser">Praxis-Pfad, in gut zwei Stunden zum fertigen Dashboard.</p><div class="links"><a class="dl k-guide" href="powerbi_praxis_pfad.html"><span class="k">Guide</span>Praxis-Pfad</a></div></div><div class="pic"><img src="assets/start/covers/p-praxis-pfad.webp" alt="" loading="lazy" decoding="async"></div></li><li class="item"><div><span class="kicker">Guide</span><h3 class="hl"><a href="power_bi_einsteiger_guide_v4.html">Power BI von A bis Z</a></h3><p class="teaser">Einsteiger-Guide End-to-End.</p><div class="links"><a class="dl k-guide" href="power_bi_einsteiger_guide_v4.html"><span class="k">Guide</span>Guide</a></div></div><div class="pic"><img src="assets/start/covers/p-pbi-guide.webp" alt="" loading="lazy" decoding="async"></div></li><li class="item"><div><span class="kicker">Guide</span><h3 class="hl"><a href="fabric_einsteiger_guide_v1.html">Microsoft Fabric End-to-End</a></h3><p class="teaser">Einsteiger-Guide für Fabric.</p><div class="links"><a class="dl k-guide" href="fabric_einsteiger_guide_v1.html"><span class="k">Guide</span>Guide</a></div></div><div class="pic"><img src="assets/start/covers/p-fabric-guide.webp" alt="" loading="lazy" decoding="async"></div></li></ul></section>
+<section class="grp" id="agents" style="--rc:#6B46B8"><div class="block-head"><h2>Für KI-Agenten</h2></div><p class="sub">Jede Doku-Seite gibt es auch als Markdown unter <code>md/&lt;seite&gt;.md</code>, zum Beispiel <a href="md/mockupkitchen-doku.md">md/mockupkitchen-doku.md</a>. Die Übersicht für Agenten steht in <a href="llms.txt">llms.txt</a>.</p><p class="sub">Weitere Beiträge, Talks und Werkzeuge findest du unter <a href="beitraege.html#doku">Beiträge</a> und auf der <a href="index.html?art=Doku">Startseite im Format Doku</a>.</p></section>
   </main>
-</div>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.tabs a'));
+  var spy = function () {
+    var cur = null, atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    tabs.forEach(function (a) { var t = document.getElementById(a.hash.slice(1)); if (t && t.getBoundingClientRect().top <= 90) cur = a; });
+    if (atEnd && tabs.length) cur = tabs[tabs.length - 1];
+    tabs.forEach(function (a) { var on = a === cur; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  };
+  var q = false;
+  addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(function () { q = false; spy(); }); } }, { passive: true });
+  spy();
+})();
+</script>
 </body>
 </html>
