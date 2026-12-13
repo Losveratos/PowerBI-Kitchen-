@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docs and guides · Daten-WG Knowledge Kitchen</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/dokumentation_en.html">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/dokumentation.html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/dokumentation_en.html">
+<link rel="alternate" hreflang="x-default" href="https://datenwgknowledgekitchen.com/dokumentation.html">
+<meta name="description" content="All documentation, quick starts and guides of the Daten-WG Knowledge Kitchen in one place: Power BI visuals, MockupKitchen, dwg cli, fabscan, skills and beginner guides.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Docs and guides · Daten-WG Knowledge Kitchen">
+<meta property="og:description" content="All documentation, quick starts and guides of the Daten-WG Knowledge Kitchen in one place: Power BI visuals, MockupKitchen, dwg cli, fabscan, skills and beginner guides.">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/dokumentation_en.html">
+<link rel="stylesheet" href="assets/fonts/fraunces/fraunces.css">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<style>
+:root{
+  --bg:#FAFAF7; --bg-card:#FFFFFF; --bg-soft:#F4F1E8;
+  --ink:#0F1E2E; --ink-soft:#475569; --ink-mute:#6B7686;
+  --line:#E4E2DA; --accent:#C25A2D; --accent-deep:#A2481F; --teal:#1B9AA8;
+  --radius:10px; --radius-lg:16px;
+  --shadow-sm:0 1px 2px rgba(15,30,46,.04),0 1px 3px rgba(15,30,46,.06);
+  --shadow-md:0 6px 18px rgba(15,30,46,.08),0 2px 6px rgba(15,30,46,.05);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Geist","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;}
+a{color:var(--accent-deep);text-underline-offset:3px;}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 26px 100px;display:grid;grid-template-columns:220px 1fr;gap:48px;}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:20px;}}
+.topbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
+.back-link,.lang-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:100px;color:var(--ink-mute);background:var(--bg-card);}
+.back-link:hover,.lang-pill:hover{color:var(--accent);border-color:var(--accent);}
+.lang-group{display:inline-flex;gap:6px;}
+.lang-pill.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+header.doc-head{grid-column:1/-1;border-bottom:1px solid var(--line);padding:8px 0 26px;}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--accent);}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px;}
+h1 em{font-style:normal;color:var(--accent);}
+.dek{font-size:17px;color:var(--ink-soft);max-width:70ch;}
+nav.toc{position:sticky;top:24px;align-self:start;font-size:14px;}
+@media(max-width:900px){nav.toc{position:static;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;}}
+nav.toc .toc-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:10px;}
+nav.toc ol{list-style:none;}
+nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink-soft);text-decoration:none;line-height:1.3;}
+nav.toc a:hover{background:var(--bg-soft);color:var(--ink);}
+main{min-width:0;}
+section.grp{scroll-margin-top:20px;margin-bottom:12px;}
+section.grp h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.45rem,3.2vw,1.9rem);letter-spacing:-.01em;margin:34px 0 8px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:flex;align-items:baseline;gap:14px;}
+section.grp:first-child h2{margin-top:4px;}
+.snum{font-family:var(--mono);font-size:1rem;color:var(--accent);font-weight:700;}
+p.sub{color:var(--ink-soft);max-width:76ch;margin:0 0 14px;}
+code{font-family:var(--mono);font-size:.86em;background:var(--bg-soft);padding:1px 5px;border-radius:4px;color:var(--accent-deep);}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;line-height:1.25;color:var(--ink);}
+.card p{color:var(--ink-soft);font-size:14.5px;flex:1;}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+a.dl{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:100px;padding:5px 12px 5px 6px;background:var(--bg);}
+a.dl:hover{border-color:var(--accent);color:var(--accent-deep);}
+a.dl .k{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--ink-mute);border-radius:100px;padding:2px 7px;}
+a.k-start .k{background:var(--teal);}
+a.k-doku .k{background:var(--accent);}
+a.k-admin .k{background:#1E3A5F;}
+a.k-app .k{background:#2A857A;}
+a.k-repo .k{background:#3B3B3B;}
+a.k-guide .k{background:#4A7C59;}
+</style>
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://datenwgknowledgekitchen.com/dokumentation_en.html","name":"Docs and guides","inLanguage":"en","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"All documentation, quick starts and guides of the Daten-WG Knowledge Kitchen in one place: Power BI visuals, MockupKitchen, dwg cli, fabscan, skills and beginner guides.","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back-link" href="index_en.html">← Back to the Knowledge Kitchen</a>
+    <div class="lang-group">
+      <a class="lang-pill" href="dokumentation.html" hreflang="de" lang="de">DE</a>
+      <a class="lang-pill active" href="dokumentation_en.html" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+  <header class="doc-head">
+    <div class="eyebrow">Docs</div>
+    <h1>Docs and <em>guides</em></h1>
+    <p class="dek">Everything to read up on in one place: quick starts to get going, full documentation to look things up, and pages for admins. Most pages are available in English and German.</p>
+  </header>
+  <nav class="toc" aria-label="Contents"><div class="toc-t">Contents</div><ol><li><a href="#power-bi-visuals">Power BI visuals</a></li><li><a href="#building-fabric-apps-and-reports">Building Fabric Apps and reports</a></li><li><a href="#more-tools-and-skills">More tools and skills</a></li><li><a href="#beginner-guides">Beginner guides</a></li><li><a href="#agents">For AI agents</a></li></ol></nav>
+  <main>
+<section class="grp" id="power-bi-visuals"><h2><span class="snum">01</span>Power BI visuals</h2><p class="sub">Custom visuals for Power BI, with a quick start, full documentation and a page for IT.</p><div class="cards"><article class="card"><h3>ChartKitchen byDatenWG</h3><p>IBCS-inspired chart deck: 14 chart modes in one visual.</p><div class="links"><a class="dl k-start" href="chartkitchen-schnellstart_en.html"><span class="k">Start</span>Quick start</a><a class="dl k-doku" href="chartkitchen-doku_en.html"><span class="k">Docs</span>Documentation</a></div></article><article class="card"><h3>P&amp;L Statement byDatenWG</h3><p>Income statement as a visual: table, structure bars, row waterfall and value driver tree.</p><div class="links"><a class="dl k-start" href="pnl-schnellstart_en.html"><span class="k">Start</span>Quick start</a><a class="dl k-doku" href="pnl-doku_en.html"><span class="k">Docs</span>Documentation</a></div></article><article class="card"><h3>Sicherheit &amp; Betrieb</h3><p>For Power BI admins and IT security: data flow, permissions, certification and operation of the visuals.</p><div class="links"><a class="dl k-admin" href="visuals-sicherheit_en.html"><span class="k">IT</span>For admins and IT</a></div></article></div></section>
+<section class="grp" id="building-fabric-apps-and-reports"><h2><span class="snum">02</span>Building Fabric Apps and reports</h2><p class="sub">The toolchain from sketch to checked app. New here? Start with the overview.</p><div class="cards"><article class="card"><h3>Werkzeugkette im Überblick</h3><p>Every tool from sketch to app, with its role and order.</p><div class="links"><a class="dl k-start" href="fabric-app-werkzeugkette_en.html"><span class="k">Start</span>Overview</a></div></article><article class="card"><h3>MockupKitchen byDatenWG</h3><p>Sketch report pages and Fabric Apps in the browser, export for Claude Code and dwg cli.</p><div class="links"><a class="dl k-doku" href="mockupkitchen-doku_en.html"><span class="k">Docs</span>Documentation</a><a class="dl k-app" href="mockup-kitchen.html"><span class="k">App</span>Open the app</a><a class="dl k-repo" href="https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/README.md" target="_blank" rel="noopener" title="opens GitHub"><span class="k">GitHub</span>Live mode (beta) ↗</a></div></article><article class="card"><h3>dwg cli</h3><p>Build the Fabric App and the same Power BI report from one app spec.</p><div class="links"><a class="dl k-start" href="dwg-cli-einstieg_en.html"><span class="k">Start</span>Introduction</a><a class="dl k-doku" href="dwg-cli_en.html"><span class="k">Docs</span>Tool page</a><a class="dl k-repo" href="https://github.com/Losveratos/dwg-cli" target="_blank" rel="noopener" title="opens GitHub"><span class="k">GitHub</span>Repo and README ↗</a></div></article><article class="card"><h3>fabscan</h3><p>Governance checks for Fabric Apps and the tenant, read-only.</p><div class="links"><a class="dl k-doku" href="fabscan_en.html"><span class="k">Docs</span>Tool page and docs</a></div></article></div></section>
+<section class="grp" id="more-tools-and-skills"><h2><span class="snum">03</span>More tools and skills</h2><p class="sub">Guides to browser tools and skills for Claude.</p><div class="cards"><article class="card"><h3>Business Chart Builder</h3><p>IBCS-oriented charts in the browser, export as a Deneb template.</p><div class="links"><a class="dl k-doku" href="business-chart-builder-anleitung.html"><span class="k">Docs</span>How-to (German)</a></div></article><article class="card"><h3>Power BI Design Skill</h3><p>Skill for Claude Code: theme, page layout, bulk restyle and design linter.</p><div class="links"><a class="dl k-doku" href="powerbi-design-skill.html"><span class="k">Docs</span>Description (German)</a></div></article><article class="card"><h3>KitchenCoach</h3><p>AI skill that teaches Power BI with your own data.</p><div class="links"><a class="dl k-doku" href="kitchencoach_en.html"><span class="k">Docs</span>Tool page</a></div></article></div></section>
+<section class="grp" id="beginner-guides"><h2><span class="snum">04</span>Beginner guides</h2><p class="sub">For learning from scratch, no prior knowledge needed. In German.</p><div class="cards"><article class="card"><h3>Dein erstes Dashboard</h3><p>Hands-on path to a finished dashboard in about two hours.</p><div class="links"><a class="dl k-guide" href="powerbi_praxis_pfad.html"><span class="k">Guide</span>Hands-on path</a></div></article><article class="card"><h3>Power BI von A bis Z</h3><p>End-to-end beginner guide.</p><div class="links"><a class="dl k-guide" href="power_bi_einsteiger_guide_v4.html"><span class="k">Guide</span>Guide</a></div></article><article class="card"><h3>Microsoft Fabric End-to-End</h3><p>Beginner guide for Fabric.</p><div class="links"><a class="dl k-guide" href="fabric_einsteiger_guide_v1.html"><span class="k">Guide</span>Guide</a></div></article></div></section>
+<section class="grp" id="agents"><h2><span class="snum">05</span>For AI agents</h2><p class="sub">Every documentation page is also available as Markdown under <code>md/&lt;page&gt;.md</code>, for example <a href="md/mockupkitchen-doku_en.md">md/mockupkitchen-doku_en.md</a>. The overview for agents is in <a href="llms.txt">llms.txt</a>.</p><p class="sub">More articles, talks and tools are on the <a href="index_en.html">English home page</a>.</p></section>
+  </main>
+</div>
+</body>
+</html>

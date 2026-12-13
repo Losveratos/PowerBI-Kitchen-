@@ -21,6 +21,9 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
   `analysis.columnFormats` (optional, specVersion bleibt 4; Schema und `spec-format.md` ergänzt), dazu die Zeile
   „Spaltenformate“ in Agent-Brief und Workshop-Doku. Die dwg cli braucht danach `dwg mockup build`, sonst lehnt ihre
   Schema-Kopie das Feld ab.
+- **Doku ergänzt:** neue Kapitel „Handy-Ansicht“ und „Live-Modus am Power-BI-Projekt (Beta)“ in
+  `mockupkitchen-doku.html` und `_en.html` (Kapitel ab 08 neu nummeriert), `mockup-live/BETA.md` und `PLAYBOOK.md` auf
+  Stand 0.15.1 und Runner 0.3.3. Alle Dokus der Kitchen stehen jetzt auf `dokumentation.html` (Menüpunkt „Doku“).
 - **Doku online:** `mockupkitchen-doku.html` und `mockupkitchen-doku_en.html` (mit Markdown unter `md/`), verlinkt aus
   der Hilfe.
 

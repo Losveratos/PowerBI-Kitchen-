@@ -148,7 +148,7 @@ td.fam-what strong{display:block;}
 figure.fig.narrow{max-width:380px;}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}@media(max-width:760px){.two{grid-template-columns:1fr;}}
 </style>
-<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","name":"MockupKitchen byDatenWG · Dokumentation","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Dokumentation von MockupKitchen byDatenWG: Power-BI-Berichte und Fabric Apps im Workshop skizzieren, Templates von ChartKitchen und P&L Statement als Schalter je Kachel, bedingte Formatierung je Tabellenspalte, Export als Spec für dwg und Claude Code, dazu die Claude-App.","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#article","headline":"MockupKitchen byDatenWG · Dokumentation","url":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","name":"MockupKitchen byDatenWG · Dokumentation","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Dokumentation von MockupKitchen byDatenWG: Power-BI-Berichte und Fabric Apps im Workshop skizzieren, Templates von ChartKitchen und P&L Statement als Schalter je Kachel, bedingte Formatierung je Tabellenspalte, Export als Spec für dwg und Claude Code, dazu die Claude-App.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/tool-mockup-kitchen.webp","mainEntityOfPage":"https://datenwgknowledgekitchen.com/mockupkitchen-doku.html","datePublished":"2026-12-01","dateModified":"2026-12-13","author":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="full"></script>
@@ -170,14 +170,14 @@ figure.fig.narrow{max-width:380px;}
     <p class="dek">MockupKitchen skizziert Berichtsseiten für Power BI und Fabric Apps, bevor jemand baut: im Workshop, am eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude Code den Bericht oder die dwg cli die App baut.</p>
     <div class="meta">
       <span>Version · <strong>0.15.1</strong></span>
-      <span>Stand · <strong>2026-12-11</strong></span>
+      <span>Stand · <strong>2026-12-13</strong></span>
       <span>Läuft im Browser</span>
     </div>
   </header>
 
   <nav class="toc">
     <div class="toc-t">Inhalt</div>
-    <ol><li><a href='#intro'>Was ist MockupKitchen?</a></li><li><a href='#start'>Starten</a></li><li><a href='#first'>Erste Schritte</a></li><li><a href='#ui'>Bedienung im Überblick</a></li><li><a href='#visuals'>Visuals, Felder und Modell</a></li><li><a href='#templates'>Template-Modus: Templates als Schalter</a></li><li><a href='#tables'>Tabellen: bedingte Formatierung je Spalte</a></li><li><a href='#export'>Export und Bau</a></li><li><a href='#claude'>MockupKitchen mit Claude (Claude-App)</a></li><li><a href='#privacy'>Speicherort und Datenschutz</a></li><li><a href='#limits'>Grenzen</a></li><li><a href='#keys'>Tastatur</a></li></ol>
+    <ol><li><a href='#intro'>Was ist MockupKitchen?</a></li><li><a href='#start'>Starten</a></li><li><a href='#first'>Erste Schritte</a></li><li><a href='#ui'>Bedienung im Überblick</a></li><li><a href='#visuals'>Visuals, Felder und Modell</a></li><li><a href='#templates'>Template-Modus: Templates als Schalter</a></li><li><a href='#tables'>Tabellen: bedingte Formatierung je Spalte</a></li><li><a href='#phone'>Handy-Ansicht</a></li><li><a href='#export'>Export und Bau</a></li><li><a href='#live'>Live-Modus am Power-BI-Projekt (Beta)</a></li><li><a href='#claude'>MockupKitchen mit Claude (Claude-App)</a></li><li><a href='#privacy'>Speicherort und Datenschutz</a></li><li><a href='#limits'>Grenzen</a></li><li><a href='#keys'>Tastatur</a></li></ol>
   </nav>
 
   <main><section class='doc-sec' id='intro'><h2><span class='snum'>01</span>Was ist MockupKitchen?</h2><p><strong>MockupKitchen byDatenWG</strong> ist kein Report-Generator, sondern ein <strong>Anforderungswerkzeug mit festem Ausgang</strong>: Der Workshop legt Seiten, Kacheln, Felder und Entscheidungen fest, der Bau ist eine Ableitung davon. Die Kacheln zeigen Skizzen mit Beispielwerten in IBCS-Notation, gebunden an die Felder deines Semantikmodells.</p>
@@ -261,7 +261,18 @@ figure.fig.narrow{max-width:380px;}
 <tr><td class="sname">Rundweg</td><td><code>dwg mockup export</code> bringt die Regeln als <code>analysis.columnFormats</code> zurück ins Mockup.</td></tr>
 </tbody></table></div>
 </section>
-<section class='doc-sec' id='export'><h2><span class='snum'>08</span>Export und Bau</h2><p>„Export für Claude Code“ prüft den Entwurf (anklickbare Hinweise springen zur Kachel) und lädt alles als ZIP:</p>
+<section class='doc-sec' id='phone'><h2><span class='snum'>08</span>Handy-Ansicht</h2><p>Berichte und Fabric Apps lassen sich auch im <strong>Hochformat fürs Handy</strong> skizzieren. MockupKitchen selbst braucht dafür einen Bildschirm ab 1280 px Breite; die Skizze zeigt, wie die Seite auf dem Handy aussieht.</p>
+<ul class="steps">
+<li><strong>Einschalten:</strong> im Start-Assistenten die Auflösung <em>Handy · Hochformat</em> wählen, unter <em>Design</em> den Canvas <em>Handy</em> setzen oder in <strong>▦ Vorlagen</strong> eine Seitenvorlage im Handy-Format nehmen.</li>
+<li><strong>Format:</strong> 1080 × 1920 Pixel mit einer logischen Breite von 400. Schriften, Abstände und Kacheln wirken dadurch so groß wie auf einem echten Handy.</li>
+<li><strong>Kacheln:</strong> stehen untereinander, nur Kennzahl-Karten paarweise nebeneinander. Der Assistent stapelt die Kacheln einer Vorlage selbst, wenn das Thema keine eigene Handy-Seite hat.</li>
+<li><strong>Navigation:</strong> eine Tab-Leiste unten trägt bis zu fünf Seiten, weitere Seiten wandern ins Burger-Menü. Filter liegen am besten im Burger-Menü (Vorgabe für Handy und Fabric App); bei Filtern links, rechts oder oben warnt der Assistent.</li>
+<li><strong>Filterseite:</strong> Eine eigene Slicer-Seite in der Navigation ersetzt auf dem Handy oft das Filter-Panel.</li>
+<li><strong>Chip-Zeile:</strong> Die Zeile mit den gespeicherten Filtern lässt sich ausblenden. Die Filter bleiben erhalten, in der App erreichbar über das Menü.</li>
+</ul>
+<div class="notebox"><strong>Beim Bau:</strong> Für eine <strong>Fabric App</strong> baut die <a href="dwg-cli.html">dwg cli</a> die App im Handy-Format, der Agent-Brief nennt das Format ausdrücklich. Für <strong>Power BI</strong> entsteht eine Berichtsseite im Hochformat; das eigene Handy-Layout von Power BI ist ein zusätzlicher Schritt in Power BI Desktop.</div>
+</section>
+<section class='doc-sec' id='export'><h2><span class='snum'>09</span>Export und Bau</h2><p>„Export für Claude Code“ prüft den Entwurf (anklickbare Hinweise springen zur Kachel) und lädt alles als ZIP:</p>
 <div class="tbl-wrap"><table class="ref"><thead><tr><th>Datei</th><th>Inhalt</th></tr></thead><tbody>
 <tr><td class="sname"><code>mockup-spec.json</code></td><td>Seiten, Zonen, Kacheln mit Rechtecken, Rollen, Feldern, Templates, Spaltenformaten, Analyse- und Workshop-Angaben, Raster, App-Shell (specVersion 4, Hash <code>meta.specHash</code>)</td></tr>
 <tr><td class="sname"><code>AGENT-BRIEF.md</code></td><td>Bauanleitung für den Agenten, je Seite und Kachel</td></tr>
@@ -276,7 +287,28 @@ figure.fig.narrow{max-width:380px;}
 <li><strong>Speichern:</strong> Der Stand wird im Browser gemerkt. „Speichern“ schreibt eine <code>.mockup.json</code>, „Öffnen“ lädt sie wieder.</li>
 </ul>
 </section>
-<section class='doc-sec' id='claude'><h2><span class='snum'>09</span>MockupKitchen mit Claude (Claude-App)</h2><p>Die Claude-App ist MockupKitchen mit einer <strong>Claude-Spalte</strong> rechts. Claude arbeitet mit Werkzeugen direkt am Entwurf: Seiten anlegen, Kacheln setzen, Felder binden, Templates und Spaltenformate setzen, Kennzahlen vormerken und den Export prüfen. Jeder Schritt ist mit Strg+Z umkehrbar. Die App ist eine Vorschau und läuft in Claude (claude.ai oder Claude Desktop); dort lässt sie sich als Desktop-App installieren.</p>
+<section class='doc-sec' id='live'><h2><span class='snum'>10</span>Live-Modus am Power-BI-Projekt (Beta)</h2><p>Im Live-Modus ist MockupKitchen mit einem <strong>Power-BI-Projekt (PBIP)</strong> auf deinem Rechner verbunden. Du skizzierst, klickst <strong>Deploy</strong>, ein kleiner Live-Helfer schreibt die Seite in den Bericht, Power BI Desktop lädt neu, und MockupKitchen legt das Desktop-Bild neben die Skizze. Im Workshop stehen so nach Sekunden echte Zahlen statt Beispielwerten.</p>
+<div class="tbl-wrap"><table class="ref"><thead><tr><th>Was</th><th>Hinweis</th></tr></thead><tbody>
+<tr><td class="sname">Rechner</td><td>Windows 10 oder 11, Power BI Desktop mit eingeschaltetem Zugriff externer Tools über sichere lokale APIs (Desktop Bridge)</td></tr>
+<tr><td class="sname">Browser</td><td>Chrome oder Edge (File System Access API)</td></tr>
+<tr><td class="sname">Live-Helfer</td><td><code>mk-live</code> aus dem Repo, dazu Python 3.11, <code>pbir</code> 0.9.32 (nur nicht-kommerziell lizenziert) und die Bridge-CLI; <code>te</code> nur für Modelländerungen</td></tr>
+<tr><td class="sname">Projekt</td><td>immer eine <strong>Testkopie</strong>, nie das Original</td></tr>
+</tbody></table></div>
+<ol class="steps">
+<li><strong>Einrichten:</strong> im Repo-Ordner einmal <code>mockup-live\bin\mk-live.cmd setup</code>.</li>
+<li><strong>Prüfen und starten:</strong> <code>mk-live doctor "&lt;Projektordner&gt;"</code> zeigt eine Ampel, <code>mk-live start "&lt;Projektordner&gt;"</code> startet den Helfer und öffnet MockupKitchen mit <code>?live=1</code>.</li>
+<li><strong>Verbinden:</strong> oben <strong>PBIP verbinden</strong>, den Ordner mit der <code>.pbip</code> wählen, Lesen und Schreiben erlauben. Das Layout des Berichts lässt sich übernehmen.</li>
+<li><strong>Sitzung vorbereiten:</strong> bringt ChartKitchen und Theme einmal in den Bericht, mit einem Desktop-Neustart nach deiner Bestätigung.</li>
+<li><strong>Deploy:</strong> <kbd>Strg</kbd>+<kbd>Enter</kbd> zeigt die Vorschau, <kbd>Enter</kbd> überträgt. Das Sitzungsband zeigt jeden Schritt bis zum Bildvergleich.</li>
+</ol>
+<ul class="steps">
+<li><strong>Bestätigungen:</strong> Der Helfer beendet Desktop nie von sich aus. Neustarts, ungespeicherte Änderungen in Desktop und neue Kennzahlen im Modell legt er dir vorher vor.</li>
+<li><strong>Zurück:</strong> Im Verlauf führt <em>Zu diesem Stand zurück …</em> den Bericht auf einen früheren Deploy zurück.</li>
+<li><strong>Ohne Schalter</strong> sieht MockupKitchen aus wie immer; <code>?live=0</code> schaltet die Live-Oberfläche wieder aus.</li>
+</ul>
+<div class="notebox">Installation, Neustart-Dialoge, Grenzen und Fehlermeldung stehen in <a href="https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/BETA.md">BETA.md</a>, der Ablauf einer Sitzung im <a href="https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/PLAYBOOK.md">Playbook</a>. Agenten fahren die Sitzung mit dem Skill <code>mockup-live</code>. Der Rundlauf mit der dwg cli (<code>dwg mockup open</code>) ist etwas anderes: Er verbindet MockupKitchen mit einer App-Spec, nicht mit einem PBIP.</div>
+</section>
+<section class='doc-sec' id='claude'><h2><span class='snum'>11</span>MockupKitchen mit Claude (Claude-App)</h2><p>Die Claude-App ist MockupKitchen mit einer <strong>Claude-Spalte</strong> rechts. Claude arbeitet mit Werkzeugen direkt am Entwurf: Seiten anlegen, Kacheln setzen, Felder binden, Templates und Spaltenformate setzen, Kennzahlen vormerken und den Export prüfen. Jeder Schritt ist mit Strg+Z umkehrbar. Die App ist eine Vorschau und läuft in Claude (claude.ai oder Claude Desktop); dort lässt sie sich als Desktop-App installieren.</p>
 <figure class="fig"><img src="doku-assets/mockupkitchen-claude-de.webp" alt="MockupKitchen mit Claude-Spalte: Chat mit Werkzeugschritten und Schnellstarts" loading="lazy"><figcaption>Claude baut eine Vertriebsseite. Die Werkzeugschritte stehen über der Antwort, darunter die Schnellstarts.</figcaption></figure>
 <h3>Schnellstarts im Chat</h3>
 <div class="tbl-wrap"><table class="ref"><thead><tr><th>Knopf</th><th>Was Claude tut</th></tr></thead><tbody>
@@ -299,17 +331,17 @@ figure.fig.narrow{max-width:380px;}
 </ol>
 <div class="notebox"><strong>Datenschutz in der Claude-App:</strong> Für jede Anfrage gehen dein Text, der Entwurf in Kurzform, die Feldnamen des Modells und auf Wunsch das Seitenbild oder dein angehängtes Bild an Claude, unter deinem Claude-Konto. Das Online-Tool selbst überträgt nichts.</div>
 </section>
-<section class='doc-sec' id='privacy'><h2><span class='snum'>10</span>Speicherort und Datenschutz</h2><p>Im Online-Tool bleibt alles im Browser. Entwurf und Einstellungen liegen im Local Storage der Seite (<code>mockupkitchen.state.v1</code> und weitere <code>mockupkitchen.*</code>-Einträge); das Tool überträgt nichts an einen Server und lädt nichts von fremden Servern nach. Dateien liest es nur, wenn du sie selbst wählst. Die vollständige Liste steht in der <a href="datenschutz.html#mockupkitchen">Datenschutzerklärung</a>.</p>
+<section class='doc-sec' id='privacy'><h2><span class='snum'>12</span>Speicherort und Datenschutz</h2><p>Im Online-Tool bleibt alles im Browser. Entwurf und Einstellungen liegen im Local Storage der Seite (<code>mockupkitchen.state.v1</code> und weitere <code>mockupkitchen.*</code>-Einträge); das Tool überträgt nichts an einen Server und lädt nichts von fremden Servern nach. Dateien liest es nur, wenn du sie selbst wählst. Die vollständige Liste steht in der <a href="datenschutz.html#mockupkitchen">Datenschutzerklärung</a>.</p>
 </section>
-<section class='doc-sec' id='limits'><h2><span class='snum'>11</span>Grenzen</h2><ul class="steps">
+<section class='doc-sec' id='limits'><h2><span class='snum'>13</span>Grenzen</h2><ul class="steps">
 <li><strong>Skizzen, keine echten Visuals.</strong> Die Kacheln zeigen Beispielwerte; gebaut wird danach.</li>
 <li><strong>Bau für Power BI:</strong> Der Skill nutzt die <code>pbir</code>-CLI, die nur für nicht-kommerzielle Nutzung lizenziert ist. Die Tabular-Editor-CLI <code>te</code> ist eine Preview.</li>
 <li><strong>Spaltenformate</strong> sind ein Bauauftrag, keine fertige Regel im Visual. Schwellen und Farben gehören ins Detail.</li>
-<li><strong>Live-Modus</strong> (<code>?live=1</code>): Beta, nur in Chrome und Edge.</li>
+<li><strong>Live-Modus</strong> (<code>?live=1</code>): Beta, nur in Chrome und Edge, siehe <a href="#live">Live-Modus</a>.</li>
 <li><strong>Bildschirm:</strong> ab 1280 px Breite.</li>
 </ul>
 </section>
-<section class='doc-sec' id='keys'><h2><span class='snum'>12</span>Tastatur</h2><div class="tbl-wrap"><table class="ref"><thead><tr><th>Taste</th><th>Wirkung</th></tr></thead><tbody>
+<section class='doc-sec' id='keys'><h2><span class='snum'>14</span>Tastatur</h2><div class="tbl-wrap"><table class="ref"><thead><tr><th>Taste</th><th>Wirkung</th></tr></thead><tbody>
 <tr><td class="sname">Entf</td><td>gewählte Kachel leeren, leere Kachel entfernen</td></tr>
 <tr><td class="sname">Esc</td><td>Auswahl aufheben, Präsentation beenden</td></tr>
 <tr><td class="sname">N</td><td>Notiz und Einstellungen der Kachel</td></tr>
