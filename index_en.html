@@ -239,6 +239,8 @@ footer img{width:26px}
 footer a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
 footer a:hover{color:var(--accent)}
 
+/* with the Docs item the bar gets wider: below 1200 px the in-page link Data story stays in the burger sheet only */
+@media(min-width:961px) and (max-width:1199px){#menu .mi-story{display:none}}
 @media(max-width:1060px){
   .layout{grid-template-columns:1fr}
   aside{border-left:0;padding-left:0;margin-top:20px;border-top:1px solid var(--rule)}
@@ -326,7 +328,8 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}
       <a class="pi" href="fabscan_en.html"><b>fabscan</b><span>Governance checks for Fabric Apps</span></a>
       <a class="pi" href="fermi_paradox_en.html"><b>Fermi Paradox</b><span>Interactive simulation</span></a>
     </div></div>
-    <a class="mi" href="#story">Data story</a>
+    <a class="mi mi-story" href="#story">Data story</a>
+    <a class="mi" href="dokumentation_en.html">Docs</a>
     <a class="mi" href="#articles">Articles</a>
     <a class="mi" href="#episodes">Episodes</a>
     <div class="lsw" role="group" aria-label="Language"><a href="index.html" hreflang="de" lang="de" aria-label="Deutsch"><svg viewBox="0 0 5 3" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><b>DE</b></a><span aria-current="true" title="English"><svg viewBox="0 0 60 30" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 30,15M60,30 30,15" stroke="#C8102E" stroke-width="2.4" transform="translate(-1.3 1.3)"/><path d="M60,0 30,15M0,30 30,15" stroke="#C8102E" stroke-width="2.4" transform="translate(1.3 1.3)"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><b>EN</b><span class="sr-only"> (English)</span></span></div>
@@ -339,7 +342,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}
   <div class="wrap">
     <div class="mast-row"><a class="brand" href="index_en.html"><img src="assets/start/hat.svg" alt=""><div><h1>DWG Knowledge <span>Kitchen</span></h1><p>Power BI, Fabric and data. Freshly cooked by Daten-WG.</p></div></a>
     <div class="mast-meta"><b>English edition</b><span>Visuals · articles · podcast episodes</span></div></div>
-    <div class="quick"><span>Jump to</span><a href="zweite-erde-story_en.html">Second Earth story</a><a href="chartkitchen-schnellstart_en.html">ChartKitchen</a><a href="pnl-schnellstart_en.html">P&amp;L Statement</a><a href="visuals-sicherheit_en.html">Security</a><a href="mockup-kitchen.html">MockupKitchen</a><a href="visual-standards-rechner.html?lang=en">Standards Calculator</a><a href="#episodes">Podcast</a></div>
+    <div class="quick"><span>Jump to</span><a href="dokumentation_en.html">Docs</a><a href="zweite-erde-story_en.html">Second Earth story</a><a href="chartkitchen-schnellstart_en.html">ChartKitchen</a><a href="pnl-schnellstart_en.html">P&amp;L Statement</a><a href="visuals-sicherheit_en.html">Security</a><a href="mockup-kitchen.html">MockupKitchen</a><a href="visual-standards-rechner.html?lang=en">Standards Calculator</a><a href="#episodes">Podcast</a></div>
   </div>
 </header>
 <nav class="sections" aria-label="Sections"><div class="wrap"><div class="sec-links">

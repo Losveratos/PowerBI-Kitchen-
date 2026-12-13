@@ -45,7 +45,7 @@
   var PAIRS = ['chartkitchen-doku', 'chartkitchen-schnellstart', 'fabric-apps-controlling-post', 'finance-reporting-budapest-post',
     'ki-entwicklung-zehn-tage', 'morally_aligned_ai', 'pnl-beta-post', 'pnl-doku', 'pnl-schnellstart', 'prototyping-pnl-treiberbaum',
     'sankey-wasserfall-post', 'visuals-sicherheit', 'fabscan', 'whitepaper-ki-entwicklung-roi', 'index',
-    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg', 'fabric-app-werkzeugkette'];
+    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg', 'fabric-app-werkzeugkette', 'dokumentation'];
   var base = rel.replace(/_en\.html$/, '').replace(/\.html$/, '');
   var hasPair = PAIRS.indexOf(base) !== -1;
   var HOME = EN ? 'index_en.html' : 'index.html';
@@ -88,7 +88,7 @@
     ['Folgen', [['Alle Folgen', 'folgen.html#folgen'], ['Start hier', 'folgen.html#start'], ['Suche', 'folgen.html#suche'], ['Library', 'wissensgraph/']]],
     ['Lernen', LERNEN.map(function (l) { return [l[0], l[1]]; })],
     ['Werkzeuge', [['Fabric-App-Werkzeugkette', 'fabric-app-werkzeugkette.html'], ['MockupKitchen', 'mockup-kitchen.html'], ['dwg cli', 'dwg-cli.html'], ['fabscan', 'fabscan.html'], ['Chart-Builder', 'business-chart-builder.html'], ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'], ['P&L-Visual', 'pnl-schnellstart.html'], ['Visual-Standards-Rechner', 'visual-standards-rechner.html'], ['Alle Werkzeuge', 'beitraege.html#werkzeuge']]],
-    ['Beiträge', [['Alle Beiträge', 'beitraege.html'], ['Posts', 'beitraege.html#posts'], ['Visual Stories', 'beitraege.html#stories'], ['Whitepaper', 'beitraege.html#whitepaper'], ['Talks', 'beitraege.html#talks'], ['Doku', 'beitraege.html#doku'], ['Blog', 'blog/']]],
+    ['Beiträge', [['Alle Beiträge', 'beitraege.html'], ['Posts', 'beitraege.html#posts'], ['Visual Stories', 'beitraege.html#stories'], ['Whitepaper', 'beitraege.html#whitepaper'], ['Talks', 'beitraege.html#talks'], ['Doku und Anleitungen', 'dokumentation.html'], ['Blog', 'blog/']]],
     ['Event-Rückblick', [['Agenda 2026', 'daten-wg-agenda.html'], ['Sponsoren', 'daten-wg-sponsoren.html'], ['Spiel', 'daten-wg-game.html']]],
     ['Abonnieren', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['daten-wg.com', 'https://daten-wg.com']]],
     ['Rechtliches', [['Impressum', 'impressum.html'], ['Datenschutz', 'datenschutz.html'], ['llms.txt', 'llms.txt']]]
@@ -101,6 +101,7 @@
     ['P&L Statement · Documentation', 'pnl-doku_en.html', 'Templates, roles, driver tree, Sankey'],
     ['Security & deployment', 'visuals-sicherheit_en.html', 'For Power BI admins and IT security']
   ];
+  var DOCS_EN = ['All docs and guides', 'dokumentation_en.html'];
   var TOOLS_EN = [
     ['Fabric App toolchain', 'fabric-app-werkzeugkette_en.html', 'Start here: every tool from sketch to app at a glance'],
     ['MockupKitchen', 'mockup-kitchen.html', 'Sketch Power BI pages · EN switch top right'],
@@ -111,7 +112,7 @@
     ['Fermi Paradox', 'fermi_paradox_en.html', 'Interactive simulation']
   ];
   var FOOTER_EN = [
-    ['Visuals', VISUALS_EN.map(function (l) { return [l[0], l[1]]; })],
+    ['Visuals', VISUALS_EN.map(function (l) { return [l[0], l[1]]; }).concat([DOCS_EN])],
     ['Articles', [['Finance reporting talk', 'finance-reporting-budapest-post_en.html'], ['Fabric Apps', 'fabric-apps-controlling-post_en.html'], ['Sankey meets the waterfall', 'sankey-wasserfall-post_en.html'], ['AI prototyping', 'prototyping-pnl-treiberbaum_en.html'], ['All articles', 'index_en.html#articles']]],
     ['Tools', TOOLS_EN.map(function (l) { return [l[0], l[1]]; })],
     ['Subscribe', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['English episodes', 'index_en.html#episodes'], ['daten-wg.com', 'https://daten-wg.com']]],
@@ -131,8 +132,9 @@
   var section =
     /^wissensgraph\//.test(rel) ? 'library' :
     rel === 'beitraege.html' || /^(blog|sessions)\//.test(rel) ? 'beitraege' :
+    base === 'dokumentation' ? 'doku' :
     inList(LERNEN) ? 'lernen' : inList(werkzeugFlat) ? 'werkzeuge' : '';
-  if (EN) section = inList(VISUALS_EN) ? 'visuals' : inList(TOOLS_EN) ? 'tools' : '';
+  if (EN) section = base === 'dokumentation' ? 'doku' : inList(VISUALS_EN) ? 'visuals' : inList(TOOLS_EN) ? 'tools' : '';
   var FLAG_DE = '<svg viewBox="0 0 5 3" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg>';
   var FLAG_EN = '<svg viewBox="0 0 60 30" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 30,15M60,30 30,15" stroke="#C8102E" stroke-width="2.4" transform="translate(-1.3 1.3)"/><path d="M60,0 30,15M0,30 30,15" stroke="#C8102E" stroke-width="2.4" transform="translate(1.3 1.3)"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>';
   // Sprachumschalter mit zwei Flaggen: aktuelle Sprache markiert, die andere als Link
@@ -212,7 +214,9 @@
     '.lang:hover{background:var(--soft);color:var(--ink);}' +
     '.burger{display:none;}' +
     '@media (max-width:1060px){.main .top{padding:0 9px;font-size:14px;}.in{gap:10px;}}' +
-    '@media (max-width:900px){.in{height:56px;padding:0 8px 0 16px;gap:4px;}.main,.start,.act .lang,.act .lsw{display:none;}.burger{display:inline-flex;}.brand{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;}}' +
+    // mit dem Menüpunkt Doku wird die Leiste breiter: unter 1100 px entfällt „Start hier“ (bleibt im Menü und auf der Startseite)
+    '@media (max-width:1100px){.act .start{display:none;}}' +
+    '@media (max-width:960px){.in{height:56px;padding:0 8px 0 16px;gap:4px;}.main,.start,.act .lang,.act .lsw{display:none;}.burger{display:inline-flex;}.brand{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;}}' +
     '@media (max-width:360px){.brand{font-size:14px;}}' +
     /* Sheet */
     '.sheet{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}' +
@@ -329,6 +333,7 @@
             '<div class="panel" id="kc-p-vis" hidden>' + panel(VISUALS_EN) + '</div></li>' +
           '<li class="dd"><button class="top' + (toolOn ? ' on' : '') + '" type="button" aria-expanded="false" aria-controls="kc-p-tools">Tools' + CARET + '</button>' +
             '<div class="panel" id="kc-p-tools" hidden>' + panel(TOOLS_EN) + '</div></li>' +
+          '<li><a class="top' + (section === 'doku' ? ' on' : '') + '" href="' + esc(U('dokumentation_en.html')) + '"' + cur('dokumentation_en.html') + '>Docs</a></li>' +
           '<li><a class="top" href="' + esc(U('index_en.html#articles')) + '">Articles</a></li>' +
           '<li><a class="top" href="' + esc(U('index_en.html#episodes')) + '">Episodes</a></li>' +
         '</ul>' +
@@ -345,6 +350,7 @@
             '<div class="sh-sub" id="kc-s-vis" hidden>' + VISUALS_EN.map(function (l) { return a(l[0], l[1]); }).join('') + '</div></li>' +
           '<li class="sh-item"><button class="sh-acc' + (toolOn ? ' on' : '') + '" type="button" aria-expanded="false" aria-controls="kc-s-tools">Tools' + CARET + '</button>' +
             '<div class="sh-sub" id="kc-s-tools" hidden>' + TOOLS_EN.map(function (l) { return a(l[0], l[1]); }).join('') + '</div></li>' +
+          '<li class="sh-item">' + a('Docs', 'dokumentation_en.html', 'sh-link' + (section === 'doku' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Articles', 'index_en.html#articles', 'sh-link') + '</li>' +
           '<li class="sh-item">' + a('Episodes', 'index_en.html#episodes', 'sh-link') + '</li>' +
         '</ul>' +
@@ -379,6 +385,7 @@
             '<div class="panel" id="kc-p-lernen" hidden>' + lernenPanel + '</div></li>' +
           '<li class="dd"><button class="top' + (werkOn ? ' on' : '') + '" type="button" aria-expanded="false" aria-controls="kc-p-werk">Werkzeuge' + CARET + '</button>' +
             '<div class="panel wide" id="kc-p-werk" hidden>' + werkPanel + '</div></li>' +
+          '<li><a class="top' + (section === 'doku' ? ' on' : '') + '" href="' + esc(U('dokumentation.html')) + '"' + cur('dokumentation.html') + '>Doku</a></li>' +
           '<li><a class="top' + (section === 'beitraege' ? ' on' : '') + '" href="' + esc(U('beitraege.html')) + '"' + cur('beitraege.html') + '>Beiträge</a></li>' +
           '<li><a class="top' + (section === 'library' ? ' on' : '') + '" href="' + esc(U('wissensgraph/')) + '">Library</a></li>' +
         '</ul>' +
@@ -399,6 +406,7 @@
             '<div class="sh-sub" id="kc-s-werk" hidden>' + WERKZEUGE.map(function (g) {
               return '<p class="gh">' + esc(g[0]) + '</p>' + g[1].map(function (l) { return a(l[0], l[1]); }).join('');
             }).join('') + '<div class="more">' + a('Alle Werkzeuge →', 'beitraege.html#werkzeuge') + '</div></div></li>' +
+          '<li class="sh-item">' + a('Doku', 'dokumentation.html', 'sh-link' + (section === 'doku' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Beiträge', 'beitraege.html', 'sh-link' + (section === 'beitraege' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Library', 'wissensgraph/', 'sh-link' + (section === 'library' ? ' on' : '')) + '</li>' +
         '</ul>' +
@@ -503,7 +511,7 @@
         else if (!e.shiftKey && (act === last || !sheet.contains(act))) { e.preventDefault(); first.focus(); }
       }
     });
-    window.addEventListener('resize', function () { if (!sheet.hidden && window.innerWidth > 900) closeSheet(false); });
+    window.addEventListener('resize', function () { if (!sheet.hidden && window.innerWidth > 960) closeSheet(false); });
   }
 
   /* ---------------------------------------------------------------- Footer */

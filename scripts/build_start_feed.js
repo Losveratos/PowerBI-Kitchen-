@@ -50,7 +50,7 @@ const SHOT_FOR = {
   'power-bi-on-claude.html': 'talk-pbi-on-claude', 'sessions/how-i-started-to-build-custom-visuals.html': 'talk-custom-visuals',
   'wohlstandsatlas.html': 'tool-wohlstandsatlas', 'laender-indikatoren-explorer.html': 'tool-laender',
   'ibcs-trainer.html': 'tool-ibcs-trainer', 'mockup-kitchen.html': 'tool-mockup-kitchen',
-  'mockupkitchen-post.html': 'tool-mockup-kitchen', 'business-chart-builder.html': 'tool-chart-builder',
+  'mockupkitchen-post.html': 'tool-mockup-kitchen', 'mockupkitchen-doku.html': 'tool-mockup-kitchen', 'business-chart-builder.html': 'tool-chart-builder',
   'business-chart-builder-anleitung.html': 'tool-chart-builder', 'ki-co2-simulator.html': 'tool-co2',
   'daten-imperium.html': 'tool-daten-imperium', 'sankey-wasserfall-post.html': 'post-sankey',
   'fabric-apps-controlling-post.html': 'post-fabric-apps', 'pnl-doku.html': 'vis-pnl-tabelle',
@@ -64,8 +64,10 @@ const SHOT_FOR = {
 // Was willst du? -> Art
 const KIND = {
   story: 'Story', talk: 'Talk', post: 'Post', whitepaper: 'Post', werkzeug: 'Werkzeug',
-  doku: 'Lernen', event: 'Event',
+  doku: 'Doku', event: 'Event',
 };
+// Einsteiger-Guides sind Lernstoff, keine Produktdoku: bleiben im Format Lernen
+const GUIDES = new Set(['praxis-pfad', 'pbi-guide', 'fabric-guide']);
 const isVisual = url => /chartkitchen|pnl-|pnl_|sankey/.test(url);
 
 // Themen vereinheitlichen (Beitraege-Topics und Folgen-Buckets)
@@ -118,7 +120,8 @@ posts.forEach(p => {
   const shot = SHOT_FOR[key];
   items.push({
     id: 'p-' + p.id,
-    kind: isVisual(url) && p.type !== 'story' ? 'Visual' : (KIND[p.type] || 'Post'),
+    kind: p.type === 'doku' ? (GUIDES.has(p.id) ? 'Lernen' : 'Doku')
+      : isVisual(url) && p.type !== 'story' ? 'Visual' : (KIND[p.type] || 'Post'),
     title: p.title,
     desc: p.desc,
     date: postDate(p.date),
@@ -135,7 +138,7 @@ posts.forEach(p => {
 });
 
 // Seiten, die nicht in beitraege.html stehen
-items.push({ id: 'p-visuals-sicherheit', kind: 'Lernen', title: 'Sicherheit & Betrieb der byDatenWG-Visuals',
+items.push({ id: 'p-visuals-sicherheit', kind: 'Doku', title: 'Sicherheit & Betrieb der byDatenWG-Visuals',
   desc: 'Eine Seite für Power-BI-Admins, IT-Security und Datenschutz: was die Custom Visuals tun, was nicht, und wie man sie prüft und verteilt.',
   date: '2026-10-20', dateLabel: '2026-10', meta: 'Visuals · Admin & Security', topic: 'Visualisierung & IBCS', topics: ['Visualisierung & IBCS'],
   section: 'Visuals', url: 'visuals-sicherheit.html', img: hasShot('p-visuals-sicherheit') ? `${OUT}/shots/p-visuals-sicherheit.webp` : null });
@@ -149,7 +152,7 @@ const noImg = items.filter(i => !i.img);
 if (noImg.length) console.warn('Ohne Bild (erscheinen als Text, ggf. render_start_shots.py / fetch_start_thumbs.py laufen lassen):', noImg.map(i => i.id).join(', '));
 
 // Wichtigkeit: neuer ist wichtiger; Stories, Talks und Gast-Folgen wiegen mehr; mit Bild mehr.
-const WEIGHT = { Story: 34, Talk: 30, Visual: 24, Werkzeug: 22, Post: 20, Folge: 14, Lernen: 8, Event: 6, Short: 2 };
+const WEIGHT = { Story: 34, Talk: 30, Visual: 24, Werkzeug: 22, Post: 20, Folge: 14, Doku: 10, Lernen: 8, Event: 6, Short: 2 };
 const newest = items.reduce((m, i) => (i.date > m ? i.date : m), '0');
 const days = d => (Date.parse(newest) - Date.parse(d)) / 864e5;
 for (const i of items) {

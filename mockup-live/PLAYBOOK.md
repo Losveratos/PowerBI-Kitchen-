@@ -1,4 +1,4 @@
-> Stand 03.10.2026 · Beta · Kitchen 0.6 live, Live-Helfer `mk-live` 0.1.2 mit Runner 0.3.2 (`agent/live_runner.py`), pbir 0.9.32, Bridge-CLI `powerbi-desktop` 0.1.1 (so installiert und getestet). Neustart, losgelöster Start aus Desktop und Store-Desktop sind bisher nur mit Attrappen getestet, nicht an einem echten Desktop.
+> Stand 13.12.2026 · Beta · MockupKitchen 0.15.1 mit Live-Oberfläche (`?live=1`), Live-Helfer `mk-live` 0.1.2 mit Runner 0.3.3 (`agent/live_runner.py`), pbir 0.9.32, Bridge-CLI `powerbi-desktop` 0.1.1 (so installiert und getestet). Letzter Lauf am echten Desktop: 29.11.2026 mit dem Store-Desktop (Abschnitt 6). Neustart und losgelöster Start aus Desktop sind bisher nur mit Attrappen getestet.
 
 # Playbook: MockupKitchen live am Power-BI-Projekt
 

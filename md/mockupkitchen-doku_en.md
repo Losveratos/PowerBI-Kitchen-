@@ -6,7 +6,7 @@ Tool · Documentation
 
 MockupKitchen sketches report pages for Power BI and Fabric Apps before anyone builds: in a workshop, on your own computer, without sign-in and without a server. The sketch becomes a machine-readable spec from which Claude Code builds the report or the dwg cli builds the app.
 
-Version · **0.15.1** · Updated · **2026-12-11** · Runs in the browser
+Version · **0.15.1** · Updated · **2026-12-13** · Runs in the browser
 
 ## Contents
 
@@ -17,11 +17,13 @@ Version · **0.15.1** · Updated · **2026-12-11** · Runs in the browser
 5. [Visuals, fields and model](#visuals)
 6. [Template mode: templates as a switch](#templates)
 7. [Tables: conditional formatting per column](#tables)
-8. [Export and build](#export)
-9. [MockupKitchen with Claude (Claude app)](#claude)
-10. [Storage and privacy](#privacy)
-11. [Limits](#limits)
-12. [Keyboard](#keys)
+8. [Phone view](#phone)
+9. [Export and build](#export)
+10. [Live mode with a Power BI project (beta)](#live)
+11. [MockupKitchen with Claude (Claude app)](#claude)
+12. [Storage and privacy](#privacy)
+13. [Limits](#limits)
+14. [Keyboard](#keys)
 
 ## 01 · What is MockupKitchen?
 
@@ -141,7 +143,20 @@ For tables you decide which conditional formatting each column needs. This appli
 | Power BI report | The `mockup-to-powerbi` skill writes the to-do `COLUMN_FORMATS` with all rules of the tile; set them in the format pane under cell elements of the column. The dwg cli (`dwg pbip pages`) sets data bars, color scale, font color by sign, threshold (with a number in the detail) and background directly in the native table; icons, bold and Δ columns come as a hint. |
 | Round trip | `dwg mockup export` brings the rules back into the mockup as `analysis.columnFormats`. |
 
-## 08 · Export and build
+## 08 · Phone view
+
+Reports and Fabric Apps can also be sketched in **portrait format for phones**. MockupKitchen itself needs a screen at least 1280 px wide; the sketch shows how the page looks on a phone.
+
+- **Turn it on:** pick the resolution *Phone · portrait* in the setup wizard, set the canvas to *Phone* under *Design*, or take a page template in phone format from **▦ Templates**.
+- **Format:** 1080 × 1920 pixels with a logical width of 400. Fonts, spacing and tiles therefore look as large as on a real phone.
+- **Tiles:** stack vertically, only KPI cards sit side by side in pairs. The wizard stacks the tiles of a template by itself if the theme has no phone page of its own.
+- **Navigation:** a tab bar at the bottom holds up to five pages, further pages move into the burger menu. Filters fit best in the burger menu (default for phone and Fabric App); with filters on the left, right or top the wizard shows a warning.
+- **Filter page:** a slicer page of its own in the navigation often replaces the filter panel on phones.
+- **Chip row:** the row with the saved filters can be hidden. The filters stay, reachable through the app menu.
+
+> **When building:** for a **Fabric App** the [dwg cli](../dwg-cli_en.html) builds the app in phone format, and the agent brief states the format explicitly. For **Power BI** you get a report page in portrait format; the Power BI mobile layout is an extra step in Power BI Desktop.
+
+## 09 · Export and build
 
 “Export for Claude Code” checks the draft (clickable notes jump to the tile) and downloads everything as a ZIP:
 
@@ -158,7 +173,30 @@ For tables you decide which conditional formatting each column needs. This appli
 - **Round trip with dwg:** `dwg mockup open` opens MockupKitchen with the state of an app spec, “Back to dwg” sends it back.
 - **Saving:** the state is kept in the browser. “Save” writes a `.mockup.json`, “Open” loads it again.
 
-## 09 · MockupKitchen with Claude (Claude app)
+## 10 · Live mode with a Power BI project (beta)
+
+In live mode MockupKitchen is connected to a **Power BI project (PBIP)** on your computer. You sketch, click **Deploy**, a small live helper writes the page into the report, Power BI Desktop reloads, and MockupKitchen puts the Desktop image next to the sketch. In a workshop you see real numbers within seconds instead of sample values.
+
+| What | Note |
+| --- | --- |
+| Computer | Windows 10 or 11, Power BI Desktop with external tool access through secure local APIs turned on (Desktop Bridge) |
+| Browser | Chrome or Edge (File System Access API) |
+| Live helper | `mk-live` from the repo, plus Python 3.11, `pbir` 0.9.32 (licensed for non-commercial use only) and the Bridge CLI; `te` only for model changes |
+| Project | always a **test copy**, never the original |
+
+1. **Set up:** run `mockup-live\bin\mk-live.cmd setup` once in the repo folder.
+2. **Check and start:** `mk-live doctor "<project folder>"` shows a traffic light, `mk-live start "<project folder>"` starts the helper and opens MockupKitchen with `?live=1`.
+3. **Connect:** click **Connect PBIP** at the top, pick the folder with the `.pbip` and allow read and write. You can take over the report layout.
+4. **Prepare the session:** brings ChartKitchen and the theme into the report once, with one Desktop restart after you confirm.
+5. **Deploy:** `Ctrl`+`Enter` shows the preview, `Enter` transfers. The session band shows every step up to the image comparison.
+
+- **Confirmations:** the helper never closes Desktop on its own. It asks you first about restarts, unsaved changes in Desktop and new measures in the model.
+- **Going back:** in the history, *Back to this state …* returns the report to an earlier deploy.
+- **Without the switch** MockupKitchen looks as usual; `?live=0` turns the live interface off again.
+
+> Installation, restart dialogs, limits and bug reports are described in [BETA.md](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/BETA.md) (German), the flow of a session in the [playbook](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/PLAYBOOK.md) (German). Agents run the session with the skill `mockup-live`. The round trip with the dwg cli (`dwg mockup open`) is something else: it connects MockupKitchen to an app spec, not to a PBIP.
+
+## 11 · MockupKitchen with Claude (Claude app)
 
 The Claude app is MockupKitchen with a **Claude column** on the right. Claude works on the draft with tools: add pages, place tiles, bind fields, set templates and column formats, stage measures and check the export. Every step can be undone with Ctrl+Z. The app is a preview and runs in Claude (claude.ai or Claude Desktop); it can be installed there as a desktop app.
 
@@ -192,19 +230,19 @@ In the installed app, “⇄ Open project” reads your PBIP folder directly: th
 
 > **Privacy in the Claude app:** for each request your text, a compact form of the draft, the model's field names and, if enabled, the page image or your attached image go to Claude under your Claude account. The online tool itself sends nothing.
 
-## 10 · Storage and privacy
+## 12 · Storage and privacy
 
 In the online tool everything stays in the browser. Draft and settings live in the page's local storage (`mockupkitchen.state.v1` and further `mockupkitchen.*` entries); the tool sends nothing to a server and loads nothing from third-party servers. It reads files only when you choose them. The full list is in the [privacy policy](../datenschutz.html#mockupkitchen) (German).
 
-## 11 · Limits
+## 13 · Limits
 
 - **Sketches, not real visuals.** Tiles show sample values; the build comes afterwards.
 - **Power BI build:** the skill uses the `pbir` CLI, licensed for non-commercial use only. The Tabular Editor CLI `te` is a preview.
 - **Column formats** are a build instruction, not a finished rule in the visual. Thresholds and colors belong in the detail.
-- **Live mode** (`?live=1`): beta, Chrome and Edge only.
+- **Live mode** (`?live=1`): beta, Chrome and Edge only, see [live mode](#live).
 - **Screen:** at least 1280 px wide.
 
-## 12 · Keyboard
+## 14 · Keyboard
 
 | Key | Effect |
 | --- | --- |

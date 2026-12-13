@@ -9,6 +9,7 @@ Kacheln, Felder und Entscheidungen fest, der Bau ist eine Ableitung davon.
 
 - Online: [datenwgknowledgekitchen.com/mockup-kitchen.html](https://datenwgknowledgekitchen.com/mockup-kitchen.html)
 - Doku: [mockupkitchen-doku.html](https://datenwgknowledgekitchen.com/mockupkitchen-doku.html) (DE) · [mockupkitchen-doku_en.html](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html) (EN)
+- Alle Dokus der Kitchen: [dokumentation.html](https://datenwgknowledgekitchen.com/dokumentation.html)
 - Versionsgeschichte: [`CHANGELOG.md`](CHANGELOG.md) · Fahrplan zur 1.0: [`PLAN-1.0.md`](PLAN-1.0.md)
 
 ## Starten
@@ -70,6 +71,17 @@ ChartKitchen und P&L Statement byDatenWG (Schalter, Vorgabe an). Ersetzt eine Vo
 anderes Demo-Modell, fragt ein Dialog vorher: Modell laden und Template setzen, Template setzen und Modell behalten,
 oder Abbrechen.
 
+**Template-Schalter und Spaltenformate.** Im Kachel-Inspector wählt das Feld „Template“ ein P&L- oder
+ChartKitchen-Template, ◀ ▶ blättern durch; gebundene Felder, Titel und Notizen bleiben beim Wechsel. Bei
+Tabellenkacheln legt „Bedingte Formatierung“ je Spalte eine Regel fest (Datenbalken, Farbskala, Symbole, Schrift nach
+Vorzeichen, Schwellwert, Hintergrund, Fett), bei Referenz auch für Δ und Δ %. Das landet in der Spec unter
+`analysis.columnFormats` und in Agent-Brief und Workshop-Doku als Bauauftrag.
+
+**Handy.** Der Start-Assistent (*Handy · Hochformat*), der Canvas *Handy* unter Design oder eine Handy-Vorlage stellen
+auf 1080 × 1920 mit logischer Breite 400. Kacheln stehen untereinander, eine Tab-Leiste unten trägt bis zu fünf
+Seiten, Filter liegen im Burger-Menü. Die dwg cli baut daraus die App im Handy-Format; für Power BI entsteht eine
+Seite im Hochformat, das Handy-Layout von Power BI bleibt ein eigener Schritt.
+
 **Visual und Felder.** An der gewählten Kachel legt „Visual wählen“ den Typ fest (ChartKitchen, native Power-BI-Visuals,
 Deneb, Custom Visuals von DatenWG), „Einrichten“ öffnet den Arbeitsbereich mit Feldern, großer Vorschau, Rollen und
 Darstellung. Felder zieht man aus dem Modell auf die Kachel oder in eine Rolle; Klick auf ein Feld legt es auf die
@@ -129,7 +141,7 @@ vollständige Liste der Einträge steht in [`datenschutz.html`](../../datenschut
 - **Bau für Power BI:** Der Skill nutzt die `pbir`-CLI, die nur für nicht-kommerzielle Nutzung lizenziert ist; für
   kommerziellen Einsatz braucht es eine eigene Lizenzklärung. Die Tabular-Editor-CLI `te` ist eine Preview und läuft
   bis 31.12.2026.
-- **Live-Modus** (`?live=1`, siehe `mockup-live/BETA.md`): Beta, nur in Chromium-Browsern (Chrome, Edge), weil er
+- **Live-Modus** (`?live=1`, siehe Kapitel Live-Modus der Doku und `mockup-live/BETA.md`): Beta, nur in Chromium-Browsern (Chrome, Edge), weil er
   Projektordner über die File System Access API öffnet.
 - **Bildschirm:** ab 1280 px Breite; auf dem Handy erscheint ein Hinweis.
 - **IBCS:** Die ChartKitchen-Skizzen nutzen eine an IBCS® angelehnte Notation. MockupKitchen ist nicht zertifiziert

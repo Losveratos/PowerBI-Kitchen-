@@ -1,4 +1,4 @@
-> Stand 03.10.2026 · Beta · Kitchen 0.6 live · Live-Helfer `mk-live` 0.1.2 mit Runner 0.3.2 · nur für Testkopien
+> Stand 13.12.2026 · Beta · MockupKitchen 0.15.1 · Live-Helfer `mk-live` 0.1.2 mit Runner 0.3.3 · zuletzt am echten Desktop gelaufen am 29.11.2026 (Store-Desktop) · nur für Testkopien
 
 # MockupKitchen live · Beta
 
@@ -60,14 +60,14 @@ Manche Deploys brauchen einen Desktop-Neustart, etwa wenn ein Kitchen-Visual zum
 - **Bildvergleich:** prüft den Aufbau, nicht die Zahlen. 12 echte Monate gegen 6 Beispielmonate sind kein Fehler.
 
 ## Bekannte Grenzen aus dem ersten Praxistest
-Ein Test mit einem fertig gestalteten Bericht (23 Seiten, Kitchen-Visuals schon drin) hat gezeigt, wo die Beta hakte. Stand jetzt (Runner 0.3.2, Kitchen 0.6):
+Ein Test mit einem fertig gestalteten Bericht (23 Seiten, Kitchen-Visuals schon drin) hat gezeigt, wo die Beta hakte. Stand jetzt (Runner 0.3.3, MockupKitchen 0.15.1):
 - **Behoben:** Der erste Deploy schreibt keine Kitchen-Gestaltung mehr auf eingelesene Seiten (das Kitchen übernimmt die Gestaltung des Berichts, erst eine bewusste Designänderung im Kitchen gilt). Ein Bericht ohne eigenes Theme behält sein Theme. Kitchen-Visuals im Bericht (ChartKitchen, KPI-Karte, Gantt, GuV) lassen sich verschieben (der Helfer schreibt ihre Lage direkt, nicht über `pbir batch`). Ein Typwechsel ersetzt ein Visual, das der Helfer selbst angelegt hat; fremde Visuals bleiben eine Aufgabe. Ein neues Visual, das beim Anlegen fehlt, versucht der Helfer im selben Deploy noch einmal. Aufgenommen werden nur geänderte Seiten.
 - **KPI-Karte:** Ab Helfer 0.3.3 ist sie ChartKitchen `cards` (Wert, Δ, Verlaufslinie). Die Verlaufslinie gibt es nur mit Zeitfeld und genug Höhe (360 × 300 px reicht, 360 × 200 px nicht). Die frühere KPI-Karte (`ibcsKpiCard`) gibt es mit `MK_KPI_CARD=ibcs` vor dem Start.
 - **Bildvergleich bei vielen hellen Flächen:** Findet der Helfer die Seite im Desktop-Bild nicht, nimmt er das Rechteck derselben Desktop-Sitzung und markiert den Vergleich als unsicher. Der Deploy gilt immer.
 - **Kitchen mit anderem Ordner verbunden als der Helfer:** Das Kitchen meldet „Agent nicht aktiv" bzw. sperrt Deploy. Den Pfad im Sitzungsband mit dem Ordner des Helfers vergleichen, den Helfer für den richtigen Ordner starten.
 - **Updates vorhandener Kitchen-Visuals:** Hat dein Bericht eine ältere ChartKitchen- oder KPI-Karten-Version, bietet der Neustart-Dialog **Vorhandene Version behalten** an. Ist Desktop beim Deploy geschlossen, aktualisiert der Helfer ohne Frage (dauerhaft abschalten: Helfer mit `-- --keep-visual-versions` starten).
 - **Neuere Formate** (`compatibilityLevel` 1702, neuere Visual-Schemas) liefen durch; `pbir` meldet dabei nur, dass es ein Schema nicht kennt.
-- **Noch nicht an einem echten Desktop geprüft:** Neustart aus der Store-Version über Externe Tools, die direkt geschriebene Lage von Custom Visuals nach dem Neuladen.
+- **Noch nicht an einem echten Desktop geprüft:** Neustart über Externe Tools, die direkt geschriebene Lage von Custom Visuals nach dem Neuladen. Der Lauf vom 29.11.2026 am Store-Desktop ist in [PLAYBOOK.md](PLAYBOOK.md), Abschnitt 6, beschrieben.
 
 ## Grenzen und Sicherheit
 - **Previews:** Desktop Bridge, `te` und Teile von Desktop sind Preview. Ein Desktop-Update kann Verhalten ändern.

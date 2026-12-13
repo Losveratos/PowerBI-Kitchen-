@@ -6,7 +6,7 @@ Werkzeug · Dokumentation
 
 MockupKitchen skizziert Berichtsseiten für Power BI und Fabric Apps, bevor jemand baut: im Workshop, am eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude Code den Bericht oder die dwg cli die App baut.
 
-Version · **0.15.1** · Stand · **2026-12-11** · Läuft im Browser
+Version · **0.15.1** · Stand · **2026-12-13** · Läuft im Browser
 
 ## Inhalt
 
@@ -17,11 +17,13 @@ Version · **0.15.1** · Stand · **2026-12-11** · Läuft im Browser
 5. [Visuals, Felder und Modell](#visuals)
 6. [Template-Modus: Templates als Schalter](#templates)
 7. [Tabellen: bedingte Formatierung je Spalte](#tables)
-8. [Export und Bau](#export)
-9. [MockupKitchen mit Claude (Claude-App)](#claude)
-10. [Speicherort und Datenschutz](#privacy)
-11. [Grenzen](#limits)
-12. [Tastatur](#keys)
+8. [Handy-Ansicht](#phone)
+9. [Export und Bau](#export)
+10. [Live-Modus am Power-BI-Projekt (Beta)](#live)
+11. [MockupKitchen mit Claude (Claude-App)](#claude)
+12. [Speicherort und Datenschutz](#privacy)
+13. [Grenzen](#limits)
+14. [Tastatur](#keys)
 
 ## 01 · Was ist MockupKitchen?
 
@@ -141,7 +143,20 @@ Bei Tabellen legst du fest, welche bedingte Formatierung jede Spalte braucht. Da
 | Power-BI-Bericht | Der Skill `mockup-to-powerbi` schreibt das To-do `COLUMN_FORMATS` mit allen Regeln der Kachel; gesetzt wird im Format-Bereich unter Zellelemente der Spalte. Die dwg cli (`dwg pbip pages`) setzt in der nativen Tabelle Datenbalken, Farbskala, Schrift nach Vorzeichen, Schwellwert (mit Zahl im Detail) und Hintergrund direkt; Symbole, Fett und Δ-Spalten meldet sie als Hinweis. |
 | Rundweg | `dwg mockup export` bringt die Regeln als `analysis.columnFormats` zurück ins Mockup. |
 
-## 08 · Export und Bau
+## 08 · Handy-Ansicht
+
+Berichte und Fabric Apps lassen sich auch im **Hochformat fürs Handy** skizzieren. MockupKitchen selbst braucht dafür einen Bildschirm ab 1280 px Breite; die Skizze zeigt, wie die Seite auf dem Handy aussieht.
+
+- **Einschalten:** im Start-Assistenten die Auflösung *Handy · Hochformat* wählen, unter *Design* den Canvas *Handy* setzen oder in **▦ Vorlagen** eine Seitenvorlage im Handy-Format nehmen.
+- **Format:** 1080 × 1920 Pixel mit einer logischen Breite von 400. Schriften, Abstände und Kacheln wirken dadurch so groß wie auf einem echten Handy.
+- **Kacheln:** stehen untereinander, nur Kennzahl-Karten paarweise nebeneinander. Der Assistent stapelt die Kacheln einer Vorlage selbst, wenn das Thema keine eigene Handy-Seite hat.
+- **Navigation:** eine Tab-Leiste unten trägt bis zu fünf Seiten, weitere Seiten wandern ins Burger-Menü. Filter liegen am besten im Burger-Menü (Vorgabe für Handy und Fabric App); bei Filtern links, rechts oder oben warnt der Assistent.
+- **Filterseite:** Eine eigene Slicer-Seite in der Navigation ersetzt auf dem Handy oft das Filter-Panel.
+- **Chip-Zeile:** Die Zeile mit den gespeicherten Filtern lässt sich ausblenden. Die Filter bleiben erhalten, in der App erreichbar über das Menü.
+
+> **Beim Bau:** Für eine **Fabric App** baut die [dwg cli](../dwg-cli.html) die App im Handy-Format, der Agent-Brief nennt das Format ausdrücklich. Für **Power BI** entsteht eine Berichtsseite im Hochformat; das eigene Handy-Layout von Power BI ist ein zusätzlicher Schritt in Power BI Desktop.
+
+## 09 · Export und Bau
 
 „Export für Claude Code“ prüft den Entwurf (anklickbare Hinweise springen zur Kachel) und lädt alles als ZIP:
 
@@ -158,7 +173,30 @@ Bei Tabellen legst du fest, welche bedingte Formatierung jede Spalte braucht. Da
 - **Rundlauf mit dwg:** `dwg mockup open` öffnet MockupKitchen mit dem Stand einer App-Spec, „Zurück an dwg“ schickt ihn zurück.
 - **Speichern:** Der Stand wird im Browser gemerkt. „Speichern“ schreibt eine `.mockup.json`, „Öffnen“ lädt sie wieder.
 
-## 09 · MockupKitchen mit Claude (Claude-App)
+## 10 · Live-Modus am Power-BI-Projekt (Beta)
+
+Im Live-Modus ist MockupKitchen mit einem **Power-BI-Projekt (PBIP)** auf deinem Rechner verbunden. Du skizzierst, klickst **Deploy**, ein kleiner Live-Helfer schreibt die Seite in den Bericht, Power BI Desktop lädt neu, und MockupKitchen legt das Desktop-Bild neben die Skizze. Im Workshop stehen so nach Sekunden echte Zahlen statt Beispielwerten.
+
+| Was | Hinweis |
+| --- | --- |
+| Rechner | Windows 10 oder 11, Power BI Desktop mit eingeschaltetem Zugriff externer Tools über sichere lokale APIs (Desktop Bridge) |
+| Browser | Chrome oder Edge (File System Access API) |
+| Live-Helfer | `mk-live` aus dem Repo, dazu Python 3.11, `pbir` 0.9.32 (nur nicht-kommerziell lizenziert) und die Bridge-CLI; `te` nur für Modelländerungen |
+| Projekt | immer eine **Testkopie**, nie das Original |
+
+1. **Einrichten:** im Repo-Ordner einmal `mockup-live\bin\mk-live.cmd setup`.
+2. **Prüfen und starten:** `mk-live doctor "<Projektordner>"` zeigt eine Ampel, `mk-live start "<Projektordner>"` startet den Helfer und öffnet MockupKitchen mit `?live=1`.
+3. **Verbinden:** oben **PBIP verbinden**, den Ordner mit der `.pbip` wählen, Lesen und Schreiben erlauben. Das Layout des Berichts lässt sich übernehmen.
+4. **Sitzung vorbereiten:** bringt ChartKitchen und Theme einmal in den Bericht, mit einem Desktop-Neustart nach deiner Bestätigung.
+5. **Deploy:** `Strg`+`Enter` zeigt die Vorschau, `Enter` überträgt. Das Sitzungsband zeigt jeden Schritt bis zum Bildvergleich.
+
+- **Bestätigungen:** Der Helfer beendet Desktop nie von sich aus. Neustarts, ungespeicherte Änderungen in Desktop und neue Kennzahlen im Modell legt er dir vorher vor.
+- **Zurück:** Im Verlauf führt *Zu diesem Stand zurück …* den Bericht auf einen früheren Deploy zurück.
+- **Ohne Schalter** sieht MockupKitchen aus wie immer; `?live=0` schaltet die Live-Oberfläche wieder aus.
+
+> Installation, Neustart-Dialoge, Grenzen und Fehlermeldung stehen in [BETA.md](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/BETA.md), der Ablauf einer Sitzung im [Playbook](https://github.com/Losveratos/PowerBI-Kitchen-/blob/main/mockup-live/PLAYBOOK.md). Agenten fahren die Sitzung mit dem Skill `mockup-live`. Der Rundlauf mit der dwg cli (`dwg mockup open`) ist etwas anderes: Er verbindet MockupKitchen mit einer App-Spec, nicht mit einem PBIP.
+
+## 11 · MockupKitchen mit Claude (Claude-App)
 
 Die Claude-App ist MockupKitchen mit einer **Claude-Spalte** rechts. Claude arbeitet mit Werkzeugen direkt am Entwurf: Seiten anlegen, Kacheln setzen, Felder binden, Templates und Spaltenformate setzen, Kennzahlen vormerken und den Export prüfen. Jeder Schritt ist mit Strg+Z umkehrbar. Die App ist eine Vorschau und läuft in Claude (claude.ai oder Claude Desktop); dort lässt sie sich als Desktop-App installieren.
 
@@ -192,19 +230,19 @@ In der installierten App liest „⇄ Projekt öffnen“ deinen PBIP-Ordner dire
 
 > **Datenschutz in der Claude-App:** Für jede Anfrage gehen dein Text, der Entwurf in Kurzform, die Feldnamen des Modells und auf Wunsch das Seitenbild oder dein angehängtes Bild an Claude, unter deinem Claude-Konto. Das Online-Tool selbst überträgt nichts.
 
-## 10 · Speicherort und Datenschutz
+## 12 · Speicherort und Datenschutz
 
 Im Online-Tool bleibt alles im Browser. Entwurf und Einstellungen liegen im Local Storage der Seite (`mockupkitchen.state.v1` und weitere `mockupkitchen.*`-Einträge); das Tool überträgt nichts an einen Server und lädt nichts von fremden Servern nach. Dateien liest es nur, wenn du sie selbst wählst. Die vollständige Liste steht in der [Datenschutzerklärung](../datenschutz.html#mockupkitchen).
 
-## 11 · Grenzen
+## 13 · Grenzen
 
 - **Skizzen, keine echten Visuals.** Die Kacheln zeigen Beispielwerte; gebaut wird danach.
 - **Bau für Power BI:** Der Skill nutzt die `pbir`-CLI, die nur für nicht-kommerzielle Nutzung lizenziert ist. Die Tabular-Editor-CLI `te` ist eine Preview.
 - **Spaltenformate** sind ein Bauauftrag, keine fertige Regel im Visual. Schwellen und Farben gehören ins Detail.
-- **Live-Modus** (`?live=1`): Beta, nur in Chrome und Edge.
+- **Live-Modus** (`?live=1`): Beta, nur in Chrome und Edge, siehe [Live-Modus](#live).
 - **Bildschirm:** ab 1280 px Breite.
 
-## 12 · Tastatur
+## 14 · Tastatur
 
 | Taste | Wirkung |
 | --- | --- |
