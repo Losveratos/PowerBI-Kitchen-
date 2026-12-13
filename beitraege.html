@@ -101,6 +101,21 @@ h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 6vw, 52
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--accent)); flex: none; }
 .chip[aria-pressed="true"] .dot { box-shadow: 0 0 0 2px #fff; }
 .topics-toggle { display: none; }
+/* Art als Umschalter in einer Zeile */
+.seg { flex-wrap: nowrap; gap: 2px; padding: 4px; background: var(--bg-soft); border-radius: 12px; overflow-x: auto; scrollbar-width: none; flex: 0 1 auto; }
+.seg::-webkit-scrollbar { display: none; }
+.seg .chip { flex: none; min-height: 40px; padding: 0 12px; border: 0; border-radius: 9px; background: none; }
+.seg .chip:hover { background: rgba(255,255,255,.6); }
+.seg .chip[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 650; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.seg .chip[aria-pressed="true"] .n { color: var(--ink-mute); }
+.seg .chip[aria-pressed="true"] .dot { box-shadow: none; }
+/* Themen: eine Zeile, Rest hinter „Mehr“ */
+.chips.one { max-height: 44px; overflow: hidden; }
+.chips.one.open { max-height: none; }
+.chips.one .chip.ovf { visibility: hidden; }
+.chips.one .chip { min-height: 40px; margin: 2px 0; }
+.topics-more { flex: none; min-height: 44px; padding: 0 14px; border: 1px dashed var(--ink-mute); border-radius: 999px; background: var(--bg-card); font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.topics-more:hover { border-style: solid; }
 
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 22px 0 14px; }
 .count { font-size: 15px; color: var(--ink-soft); }
@@ -175,7 +190,9 @@ h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 6vw, 52
   .chips { flex: none; }
   .flabel { width: auto; padding-top: 0; }
   /* Arten als waagrechte Leiste, die innerhalb der Box scrollt */
-  .chips.types { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .chips.types { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .chips.one { max-height: none; }
+  .topics-more { display: none; }
   .chips.types::-webkit-scrollbar { display: none; }
   .chips.types .chip { flex: none; }
   .row-topics .flabel { display: none; }
@@ -212,7 +229,7 @@ h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 6vw, 52
     </div>
     <div class="frow">
       <span class="flabel" id="lbl-type">Art</span>
-      <div class="chips types" id="types" role="group" aria-labelledby="lbl-type"></div>
+      <div class="chips types seg" id="types" role="group" aria-labelledby="lbl-type"></div>
     </div>
     <div class="frow row-topics">
       <span class="flabel" id="lbl-topic">Thema</span>
@@ -220,7 +237,8 @@ h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 6vw, 52
         <span id="topics-toggle-label">Themen</span>
         <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m3 4.5 3 3 3-3"/></svg>
       </button>
-      <div class="chips" id="topics" role="group" aria-labelledby="lbl-topic"></div>
+      <div class="chips one" id="topics" role="group" aria-labelledby="lbl-topic"></div>
+      <button class="topics-more" type="button" id="topics-more" aria-expanded="false" aria-controls="topics" hidden>Mehr</button>
     </div>
   </section>
 
@@ -344,6 +362,7 @@ h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 6vw, 52
     ['perf', 'Performance & Kosten'], ['devops', 'Developer-Workflow'], ['governance', 'Governance & Self-Service'],
     ['strategie', 'Strategie & Datenkultur'], ['oekosystem', 'Tool-Vergleiche'], ['karriere', 'Karriere & Community']
   ];
+  var TYPE_SHORT = { post: 'Posts', story: 'Stories', whitepaper: 'Whitepaper', talk: 'Talks', doku: 'Doku', werkzeug: 'Werkzeuge', event: 'Events' };
   var MONTHS = ['Jan.', 'Feb.', 'März', 'April', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'];
 
   var POSTS = JSON.parse(document.getElementById('posts-data').textContent);
@@ -411,20 +430,40 @@ h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 6vw, 52
     TYPES.forEach(function (t) {
       var n = base.filter(function (p) { return p.type === t.id; }).length;
       var on = state.type === t.id;
-      html += '<button type="button" class="chip' + (n === 0 && !on ? ' zero' : '') + '" data-type="' + t.id + '" aria-pressed="' + on + '" style="--c:var(--t-' + t.id + ')"' + (n === 0 && !on ? ' aria-disabled="true"' : '') + '><span class="dot" aria-hidden="true"></span>' + esc(t.plural) + ' <span class="n">' + n + '</span></button>';
+      html += '<button type="button" class="chip' + (n === 0 && !on ? ' zero' : '') + '" data-type="' + t.id + '" aria-pressed="' + on + '" style="--c:var(--t-' + t.id + ')"' + (n === 0 && !on ? ' aria-disabled="true"' : '') + ' title="' + esc(t.plural) + '"><span class="dot" aria-hidden="true"></span>' + esc(TYPE_SHORT[t.id] || t.plural) + ' <span class="n">' + n + '</span></button>';
     });
     var sl = elTypes.scrollLeft;
     elTypes.innerHTML = html;
     elTypes.scrollLeft = sl;
 
     // Themen: Zahl unter Suche + Art (ohne Themen-Filter), 0 ausgegraut
+    // aktive Themen zuerst, dann nach Treffern: so steht das Wichtige in der ersten Zeile
     var tbase = POSTS.filter(function (p) { return matches(p, 'topics'); });
-    elTopics.innerHTML = usedTopics.map(function (t) {
-      var n = tbase.filter(function (p) { return p.topics.indexOf(t[0]) !== -1; }).length;
+    var tn = {}; usedTopics.forEach(function (t) { tn[t[0]] = tbase.filter(function (p) { return p.topics.indexOf(t[0]) !== -1; }).length; });
+    var ordered = usedTopics.slice().sort(function (a, b) {
+      return (state.topics.indexOf(b[0]) !== -1) - (state.topics.indexOf(a[0]) !== -1) || tn[b[0]] - tn[a[0]];
+    });
+    elTopics.innerHTML = ordered.map(function (t) {
+      var n = tn[t[0]];
       var on = state.topics.indexOf(t[0]) !== -1;
       return '<button type="button" class="chip' + (n === 0 && !on ? ' zero' : '') + '" data-topic="' + t[0] + '" aria-pressed="' + on + '"' + (n === 0 && !on ? ' aria-disabled="true"' : '') + '>' + esc(t[1]) + ' <span class="n">' + n + '</span></button>';
     }).join('');
     $('topics-toggle-label').textContent = state.topics.length ? 'Themen (' + state.topics.length + ' aktiv)' : 'Themen';
+    fitTopics();
+  }
+  var topicsOpen = false;
+  function fitTopics() {
+    var more = $('topics-more');
+    var bs = elTopics.querySelectorAll('.chip');
+    elTopics.classList.remove('open');
+    bs.forEach(function (b) { b.classList.remove('ovf'); });
+    if (!bs.length || matchMedia('(max-width: 700px)').matches) { more.hidden = true; return; }
+    var top = bs[0].offsetTop, hidden = 0;
+    bs.forEach(function (b) { if (b.offsetTop > top + 4) { hidden++; if (!topicsOpen) b.classList.add('ovf'); } });
+    elTopics.classList.toggle('open', topicsOpen && hidden > 0);
+    more.hidden = !hidden;
+    more.setAttribute('aria-expanded', topicsOpen);
+    more.textContent = topicsOpen ? 'Weniger ▴' : '+' + hidden + ' mehr ▾';
   }
 
   function render() {
@@ -482,6 +521,8 @@ h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 6vw, 52
     var i = state.topics.indexOf(id);
     if (i === -1) state.topics.push(id); else state.topics.splice(i, 1);
   }
+  $('topics-more').addEventListener('click', function () { topicsOpen = !topicsOpen; fitTopics(); });
+  var fitT; addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fitTopics, 120); });
   elTopics.addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
     if (b.getAttribute('aria-disabled') === 'true') return;

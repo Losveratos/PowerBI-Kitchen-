@@ -45,6 +45,12 @@ die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.202
   (bestätigt 01.12.). Für alle offen: Browser-Lauf ohne Netzwerk, Schwester-Repo, Showcase (dwg-cli, Fabric-Deploy).
 - **P&L 1.12.0.0** (04.12.2026, UX-Review Auftrag F, PL-2): Hinweis ohne Rechenvorzeichen und Leerzustand für Leser,
   in Desktop abgenommen, Release lokal vorbereitet (Branch `claude/pnl-auftrag-f`), noch nicht auf `main`.
+- **Navigation der Startseite** (13.12.2026): Statt der Pillen „Direkt zu“ trägt der Kopf von `index.html` und
+  `index_en.html` eine Zeile mit fünf Werkzeug-Kacheln (`ul.tools`). Die Leiste darunter zeigt nur noch die Ressorts als
+  Textreiter; die Formate (Alle, Folgen, Talks, Tools, Doku) stehen rechts in einem Umschalter (`#fmt`), unter 900 px
+  hinter dem Knopf „Format“ mit Blatt von unten (`#fsheet`). Ressort und Format lassen sich kombinieren. Der Block
+  „Ressorts“ in der Seitenleiste ist entfallen. `beitraege.html`: Art als Umschalter in einer Zeile, Themen nach
+  Treffern sortiert in einer Zeile mit „+N mehr“.
 - **Story „Die Treppe und die Wolke“** (`schlau-gebildet-reich-story.html`, live seit 01.12.2026): Schulbildung,
   Intelligenz und Einkommen in Deutschland in sieben Akten, mit Belegstufen A/B/C/M und offenem Modell.
   Seite und `md/schlau-gebildet-reich-story.md` sind **generiert** (`python3 -I schlau-gebildet-reich/scripts/build_story.py`);
