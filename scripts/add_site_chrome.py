@@ -49,7 +49,7 @@ MINI = {
     "rhein-story.html", "strommix-story.html", "koelner-raser-story.html", "zwei-heimaten.html",
     "zweite-erde-story.html", "zweite-erde-analyse.html", "zweite-erde-story_en.html", "zweite-erde-analyse_en.html",
     "koelner-raser-story-v1.html", "koelner-raser-story-v2.html", "eauto-klimabilanz.html",
-    "pdoom-ki-risiko.html", "pdoom-rollen.html", "pdoom-verteilung.html", "pdoom-zeitverlauf.html",
+    "pdoom-ki-risiko.html", "pdoom-rollen.html", "pdoom-verteilung.html", "pdoom-zeitverlauf.html", "pdoom-2026.html",
     "fermi_paradox_en.html", "pnl-treiberbaum-demo.html",
     "sessions/how-i-started-to-build-custom-visuals.html",
 }
@@ -63,6 +63,7 @@ EXTRA = {
     "pdoom-rollen.html": ' data-chrome-pill="bl"',
     "pdoom-verteilung.html": ' data-chrome-pill="bl"',
     "pdoom-zeitverlauf.html": ' data-chrome-pill="bl"',
+    "pdoom-2026.html": ' data-chrome-pill="bl"',
     "zugfahrten-europa-2024.html": ' data-chrome-pill="bl"',
     "zugfahrten-europa-2024-animiert.html": ' data-chrome-pill="bl"',
 }

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>p(doom) 2026: Vorher und nachher</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/pdoom-2026.html">
+<link rel="stylesheet" href="assets/fonts/anton/anton.css">
+<link rel="stylesheet" href="assets/fonts/archivo/archivo.css">
+<style>
+  :root{ --paper:#f4f1e8; --ink:#13233b; }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{ background:var(--paper); background-image:radial-gradient(rgba(19,35,59,.03) 1px,transparent 1px);
+    background-size:22px 22px; min-height:100vh; display:flex; justify-content:center; padding:clamp(10px,2.5vw,40px); }
+  .wrap{width:100%;max-width:1040px;position:relative;}
+  svg{width:100%;height:auto;display:block;}
+  .hl{font-family:'Anton',sans-serif;fill:var(--ink);letter-spacing:.5px;}
+  .nm{font-family:'Archivo',sans-serif;font-weight:700;fill:var(--ink);}
+  .vl{font-family:'Archivo',sans-serif;font-weight:800;fill:var(--ink);}
+  .sub2{font-family:'Archivo',sans-serif;font-weight:700;fill:var(--ink);letter-spacing:.8px;}
+  text{dominant-baseline:alphabetic;}
+  .arr{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d);}
+  .nw{opacity:0;animation:pop .4s ease forwards;animation-delay:calc(var(--d) + .7s);}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes pop{to{opacity:1;}}
+  @media (prefers-reduced-motion: reduce){ .arr{animation:none;stroke-dashoffset:0;} .nw{animation:none;opacity:1;} }
+</style>
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="mini" data-chrome-pill="bl"></script>
+<div class="wrap"><div id="map"></div></div>
+<script>
+/* Vorher/Nachher: nur Reihen mit gleicher Frage und gleicher Zielgruppe (Review Fable, 15.12.2026).
+   a = früherer Wert, b = neuer Wert, da/db = Erhebungszeitraum. */
+const PANELS = [
+  { title:'KI-FORSCHENDE · AI IMPACTS EXPERT SURVEY', unit:'GESCHÄTZTE WAHRSCHEINLICHKEIT FÜR AUSLÖSCHUNG ODER DAUERHAFTE ENTMACHTUNG',
+    max:25, ticks:[0,5,10,15,20,25], col:'#8B2E2E',
+    rows:[
+      { lab:'Median', sub:'über alle drei Fragevarianten', a:5, b:10, da:'Okt. 2023', db:'Dez. 2024' },
+      { lab:'Mittelwert', sub:'über alle drei Fragevarianten', a:16.5, b:18.2, da:'Okt. 2023', db:'Dez. 2024' },
+    ]},
+  { title:'US-BEVÖLKERUNG · ANTEIL DER BEFRAGTEN', unit:'KEINE WAHRSCHEINLICHKEIT, SONDERN ANTEIL DER BEFRAGTEN MIT DIESER ANTWORT',
+    max:60, ticks:[0,10,20,30,40,50,60], col:'#C9962E',
+    rows:[
+      { lab:'Besorgt über Ende der Menschheit', sub:'YouGov · sehr oder etwas besorgt', a:42, b:50, da:'Nov. 2023', db:'Sep. 2026' },
+      { lab:'Großer Schaden binnen 20 Jahren', sub:'Pew · extrem oder sehr wahrscheinlich', a:35, b:42, da:'2024', db:'Okt. 2026' },
+    ]},
+];
+const INK="#13233b", MUT="#7c8794", OLD="#9aa3ad";
+const fmt = v => (''+v).replace('.',',');
+const BX=330, BR=990;
+let y=150, out='', k=0;
+PANELS.forEach((P,pi)=>{
+  const x = v => BX + v/P.max*(BR-BX);
+  out += `<text class="sub2" x="40" y="${y}" font-size="13" fill="${INK}">${P.title}</text>`
+       + `<text class="sub2" x="40" y="${y+18}" font-size="10" fill="${MUT}">${P.unit}</text>`;
+  const top=y+40, rowH=74, bot=top+P.rows.length*rowH-14;
+  P.ticks.forEach(t=>{ out+=`<line x1="${x(t)}" y1="${top-6}" x2="${x(t)}" y2="${bot}" stroke="${INK}" opacity="0.08"/>`
+    +`<text class="nm" x="${x(t)}" y="${bot+18}" font-size="11" text-anchor="middle" fill="${MUT}">${t} %</text>`; });
+  P.rows.forEach((r,ri)=>{
+    const cy=top+ri*rowH+22, xa=x(r.a), xb=x(r.b), d=(0.2+k*0.35).toFixed(2), len=Math.max(1,xb-xa-12); k++;
+    const diff=r.b-r.a, dtxt=(diff>0?'+':'')+fmt(Math.round(diff*10)/10)+' Pkt.';
+    out += `<rect x="30" y="${cy-30}" width="${BR+20}" height="${rowH-14}" rx="8" fill="${INK}" opacity="${ri%2?0.025:0.045}"/>`
+      + `<text class="nm" x="${BX-22}" y="${cy-2}" font-size="14" text-anchor="end">${r.lab}</text>`
+      + `<text class="sub2" x="${BX-22}" y="${cy+15}" font-size="10" text-anchor="end" fill="${MUT}">${r.sub}</text>`
+      + `<line class="arr" style="--len:${len};--d:${d}s" x1="${xa+7}" y1="${cy}" x2="${xb-9}" y2="${cy}" stroke="${P.col}" stroke-width="4" stroke-linecap="round"/>`
+      + `<path class="nw" style="--d:${d}s" d="M${xb-8},${cy-7} L${xb+1},${cy} L${xb-8},${cy+7} Z" fill="${P.col}"/>`
+      + `<circle cx="${xa}" cy="${cy}" r="8" fill="#fff" stroke="${OLD}" stroke-width="3"/>`
+      + `<circle class="nw" style="--d:${d}s" cx="${xb+9}" cy="${cy}" r="9" fill="${P.col}" stroke="#fff" stroke-width="2"/>`
+      + `<text class="vl" x="${xa-14}" y="${cy+5}" font-size="14" text-anchor="end" fill="${MUT}">${fmt(r.a)} %</text>`
+      + `<text class="sub2" x="${xa-14}" y="${cy+20}" font-size="9.5" text-anchor="end" fill="${MUT}">${r.da}</text>`
+      + `<g class="nw" style="--d:${d}s"><text class="vl" x="${xb+26}" y="${cy+5}" font-size="16">${fmt(r.b)} %</text>`
+      + `<text class="sub2" x="${xb+26}" y="${cy+20}" font-size="9.5" fill="${MUT}">${r.db} · ${dtxt}</text></g>`;
+  });
+  y = bot + 70;
+});
+const head=`
+ <text class="hl" x="40" y="62" font-size="42">WAS SICH VERSCHOBEN HAT</text>
+ <text class="sub2" x="42" y="88" font-size="12.5" fill="${INK}">VORHER UND NACHHER · NUR REIHEN MIT GLEICHER FRAGE UND GLEICHER ZIELGRUPPE</text>
+ <text class="sub2" x="42" y="106" font-size="11" fill="${MUT}">GRAUER KREIS = FRÜHERE ERHEBUNG · FARBIGER PUNKT = NEUE ERHEBUNG · DATUM = ERHEBUNGSZEITRAUM</text>`;
+const VBH=y-8;
+const source=`<text class="sub2" x="40" y="${VBH-14}" font-size="10" fill="${MUT}">QUELLE: AI IMPACTS ESPAI 2024 (TAB. 4, GEPOOLT, N = 1.489) · YOUGOV 14.09.2026 · PEW RESEARCH 09.12.2026 · STAND DEZEMBER 2026</text>`;
+document.getElementById('map').innerHTML =
+ `<svg viewBox="0 0 1040 ${VBH}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vorher und nachher: AI Impacts Median 5 auf 10 Prozent, Mittelwert 16,5 auf 18,2 Prozent; YouGov besorgt 42 auf 50 Prozent; Pew großer Schaden 35 auf 42 Prozent">${head}${out}${source}</svg>`;
+</script>
+</body>
+</html>
