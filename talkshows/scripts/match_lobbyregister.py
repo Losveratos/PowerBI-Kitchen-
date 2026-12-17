@@ -24,6 +24,21 @@ ALIASES = {"VDA": "R001243", "BDI": "R000534", "BDEW": "R000888", "VKU": "R00009
            "VdK": "R001964", "vzbv": "R001211", "Bitkom": "R000672", "DPolG": "R003660", "DMB": "R002288"}
 
 
+# Stichwörter in der Vorstellung, die sicher auf einen Registereintrag zeigen (Wortgrenze, Groß/klein egal)
+WORD_ALIASES = [
+    (r"Paritätische", "R002086"), (r"Volkswagen|\bVW\b", "R001681"), (r"foodwatch", "R001267"),
+    (r"Rheinmetall", "R002018"), (r"\bVDMA\b|Maschinen- und Anlagenbau", "R000802"),
+    (r"Familienunternehmer", "R000433"), (r"Mieterbund", "R002288"), (r"Pro Asyl", "R002696"),
+    (r"Umwelthilfe", "R001683"), (r"Verbraucherzentrale Bundesverband|\bvzbv\b", "R001211"),
+    (r"Handwerk(?:s)?präsident|\bZDH\b", "R002265"), (r"Bauernverband|Bauernpräsident", "R002175"),
+    (r"Sozialverband Deutschland|\bSoVD\b", "R001866"), (r"Caritas", "R000896"), (r"Greenpeace", "R001281"),
+    (r"Handelsverband|\bHDE\b", "R000479"), (r"\bBUND\b(?!es)", "R002287"),
+    (r"Automobilindustrie|Autoverband|Autoindustrie-Verband", "R001243"),
+]
+# Bekannte Fehlgriffe: Treffer verwerfen, wenn die Vorstellung so aussieht
+NOT_ORG = re.compile(r"FC Carl Zeiss|New[- ]Work[- ]Expert|Fußball|ehemalig|früher|\bEx-|Betriebsrat|Aufsichtsrat", re.I)
+
+
 def norm(s: str) -> str:
     s = unicodedata.normalize("NFKC", s).replace("\u200b", "")
     s = re.sub(LEGAL, " ", s)
@@ -54,13 +69,25 @@ def main() -> None:
     con = connect()
     names, abbr = build_index(con)
     max_len = max(len(n.split()) for n in names)
+    # jedes Mal komplett neu abgleichen, damit geänderte Regeln alte Treffer ersetzen
+    con.execute("UPDATE appearances SET org_id=NULL")
+    con.execute("DELETE FROM review_queue WHERE kind='lobby' AND decision IS NULL")
     rows = con.execute("SELECT episode_id, person_id, raw_role FROM appearances "
-                       "WHERE raw_role IS NOT NULL AND org_id IS NULL").fetchall()
+                       "WHERE raw_role IS NOT NULL AND raw_role NOT LIKE 'aus Folgentext:%' "
+                       "AND role_class != 'Journalismus'").fetchall()
+    word = [(re.compile(rx, re.I if "\\b" not in rx else 0), nr) for rx, nr in WORD_ALIASES]
     hits = 0
     for eid, pid, role in rows:
+        if NOT_ORG.search(role):
+            continue
         toks = norm(role).split()
         best, how = None, None
-        for size in range(min(max_len, len(toks)), 1, -1):  # längster Treffer gewinnt
+        for rx, nr in word:
+            if rx.search(role):
+                best, how = con.execute("SELECT register_nr, name, activity, fields FROM lobby_entries WHERE register_nr=?",
+                                        (nr,)).fetchone(), "stichwort"
+                break
+        for size in range(min(max_len, len(toks)), 1, -1) if not best else ():  # längster Treffer gewinnt
             for i in range(len(toks) - size + 1):
                 cand = " ".join(toks[i:i + size])
                 if cand in names:

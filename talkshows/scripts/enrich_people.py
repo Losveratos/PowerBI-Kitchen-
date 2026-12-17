@@ -68,7 +68,7 @@ PARTY_SHORT = {
     "Freie Wähler": "Freie Wähler",
 }
 ROLE_PARTY = [("CDU/CSU", None), ("CDU", "CDU"), ("CSU", "CSU"), ("SPD", "SPD"), ("Grüne", "Grüne"),
-              ("FDP", "FDP"), ("AfD", "AfD"), ("Linke", "Linke"), ("BSW", "BSW"), ("Freie Wähler", "Freie Wähler")]
+              ("FDP", "FDP"), ("AfD", "AfD"), ("Linke", "Linke"), ("LINKE", "Linke"), ("BSW", "BSW"), ("Freie Wähler", "Freie Wähler"), ("FREIE WÄHLER", "Freie Wähler")]
 
 
 def short(label: str) -> str:
@@ -77,10 +77,20 @@ def short(label: str) -> str:
 
 def party_from_role(role: str | None) -> str | None:
     """Partei, wenn die Sendung sie in der Vorstellung nennt („CDU, Bundestagsabgeordneter“)."""
-    if not role:
-        return None
-    found = {p for token, p in ROLE_PARTY if p and re.search(rf"(?<![\w-]){re.escape(token)}", role)}
+    if not role or role.startswith("aus Folgentext:"):
+        return None  # Textfenster aus Podcast-Beschreibungen sind zu unsicher für eine Partei
+    if re.search(r"\bparteilos", role):
+        return "parteilos"
+    role = FORMER.sub(" ", role)
+    found = {p for token, p in ROLE_PARTY
+             if p and re.search(rf"(?<![\w-]){re.escape(token)}(?![\w-]*(?:{NOT_MEMBER}))", role)}
     return found.pop() if len(found) == 1 else None
+
+
+# „(zuvor Grüne)“, „ehemals SPD“: frühere Partei zählt nicht; „AfD-Anhänger“, „AfD-Experte“: keine Mitgliedschaft
+FORMER = re.compile(r"\((?:zuvor|früher|ehemals|bis \d{4})[^)]*\)|(?:zuvor|früher|ehemals|ehemalige[rs]?|Ex-)\s*(?:Mitglied (?:der|bei) )?\S+", re.I)
+NOT_MEMBER = (r"Mitglied ist|Anhänger|Wähler|Veranstaltung|Experte|Expertin|Kritiker|Aussteiger|Forscher|Verbot|"
+              r"Sympathisant|Umfeld|Vater|Mutter|Thema|Erfolg|Hochburg|Wahlkampf")
 
 
 POLITICS = re.compile(r"Politiker|abgeordnete|Minister|Staatssekretär|Bürgermeister|Fraktion|Generalsekretär|"
@@ -99,6 +109,52 @@ def aw_politician(name: str, con) -> int | None:
     url = f"{AW}/politicians?" + urllib.parse.urlencode({"first_name": first, "last_name": last})
     data = json.loads(fetch(url, con)).get("data", [])
     return data[0]["id"] if len(data) == 1 else None
+
+
+def reassign_parties(con) -> int:
+    """Parteien aus der Vorstellung nach den aktuellen Regeln neu ableiten und Übernahmen
+    aus anderen Folgen zurücksetzen, damit propagate_party sie frisch bestimmt."""
+    n = 0
+    for eid, pid, role, party, src in con.execute(
+            "SELECT episode_id, person_id, raw_role, party, party_source FROM appearances "
+            "WHERE party_source LIKE 'Vorstellung%' OR party_source LIKE 'Politikrolle%' "
+            "OR party_source LIKE 'keine Politikrolle%'").fetchall():
+        fr = party_from_role(role)
+        if fr:
+            new, nsrc = short(fr), "Vorstellung in der Sendung"
+        elif role and POLITICS.search(role) or src.startswith("Vorstellung derselben") or src.startswith("Politikrolle"):
+            new, nsrc = "unbekannt", "Politikrolle ohne belegte Partei"
+        else:
+            new, nsrc = "ohne Parteiangabe", "keine Politikrolle laut Vorstellung"
+        if new != party or not src.startswith(nsrc):
+            con.execute("UPDATE appearances SET party=?, party_source=? WHERE episode_id=? AND person_id=?",
+                        (new, f"{nsrc}@{now()[:10]}", eid, pid))
+            n += 1
+    con.commit()
+    return n
+
+
+def propagate_party(con) -> int:
+    """„unbekannt“ füllen, wenn dieselbe Person in einer anderen Folge mit Partei vorgestellt wurde:
+    die Angabe des zeitlich nächsten Auftritts, nur wenn sie nicht wechselt (keine Parteiwechsler-Raterei)."""
+    known: dict[str, list] = {}
+    for pid, day, party in con.execute(
+            "SELECT a.person_id, e.air_date, a.party FROM appearances a JOIN episodes e USING(episode_id) "
+            "WHERE (a.party_source LIKE 'Vorstellung in der Sendung%' OR a.party_source LIKE 'wikidata:Q%@%') "
+            "AND a.party NOT IN ('unbekannt','ohne Parteiangabe')"):
+        known.setdefault(pid, []).append((day, party))
+    n = 0
+    for eid, pid, day in con.execute(
+            "SELECT a.episode_id, a.person_id, e.air_date FROM appearances a JOIN episodes e USING(episode_id) "
+            "WHERE a.party = 'unbekannt'").fetchall():
+        spans = known.get(pid)
+        if not spans or len({p for _, p in spans}) != 1:
+            continue
+        con.execute("UPDATE appearances SET party=?, party_source=? WHERE episode_id=? AND person_id=?",
+                    (spans[0][1], f"Vorstellung derselben Person in anderer Folge@{now()[:10]}", eid, pid))
+        n += 1
+    con.commit()
+    return n
 
 
 def main() -> None:
@@ -167,7 +223,10 @@ def main() -> None:
         con.execute("UPDATE appearances SET party=?, party_source=? WHERE episode_id=? AND person_id=?",
                     (short(party), f"{src}@{now()[:10]}", eid, pid))
     con.commit()
-    print(f"✓ {len(rows)} Personen geprüft, Partei für {len(todo)} Auftritte gesetzt")
+    r = reassign_parties(con)
+    n = propagate_party(con)
+    print(f"  {r} Parteiangaben nach geänderten Regeln neu gesetzt")
+    print(f"✓ {len(rows)} Personen geprüft, Partei für {len(todo)} Auftritte gesetzt, {n} aus anderen Folgen ergänzt")
 
 
 if __name__ == "__main__":

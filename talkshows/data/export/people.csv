@@ -2,13 +2,13 @@ person_id;name;wikidata_qid;aw_politician_id;auftritte
 fs:elmar-thevessen;Elmar Theveßen;;;78
 fs:robin-alexander;Robin Alexander;;;73
 fs:eva-quadbeck;Eva Quadbeck;;;65
-fs:norbert-roettgen;Norbert Röttgen;;79043;65
+fs:norbert-roettgen;Norbert Röttgen;Q61903;79043;65
 fs:michael-broecker;Michael Bröcker;;;64
 fs:melanie-amann;Dr. Melanie Amann;;;62
 fs:kevin-kuehnert;Kevin Kühnert;Q43567875;175456;61
 fs:prof-dr-karl-lauterbach;Prof. Dr. Karl Lauterbach;;79215;60
 fs:lars-klingbeil;Lars Klingbeil;;79241;59
-fs:jens-spahn;Jens Spahn;;78993;55
+fs:jens-spahn;Jens Spahn;Q86294;78993;55
 fs:kerstin-muenstermann;Kerstin Münstermann;Q112583879;;54
 fs:marie-agnes-strack-zimmermann;Marie-Agnes Strack-Zimmermann;;137564;54
 fs:thorsten-frei;Thorsten Frei;Q2429104;79378;53
@@ -20,7 +20,7 @@ fs:omid-nouripour;Omid Nouripour;;79103;48
 fs:ulrike-herrmann;Ulrike Herrmann;;;48
 fs:roderich-kiesewetter;Roderich Kiesewetter;;79246;46
 fs:claudia-major;Dr. Claudia Major;;;45
-fs:ricarda-lang;Ricarda Lang;;164990;43
+fs:ricarda-lang;Ricarda Lang;Q42841188;164990;43
 fs:christian-lindner;Christian Lindner;;119742;39
 fs:sahra-wagenknecht;Sahra Wagenknecht;Q77193;78934;39
 fs:markus-feldenkirchen;Markus Feldenkirchen;;;37
@@ -41,7 +41,7 @@ fs:boris-palmer;Boris Palmer;;131792;30
 fs:wolfgang-ischinger;Wolfgang Ischinger;;;30
 fs:anna-lehmann;Anna Lehmann;;;29
 fs:paul-ronzheimer;Paul Ronzheimer;;;29
-fs:wolfram-weimer;Dr. Wolfram Weimer;;;28
+fs:wolfram-weimer;Dr. Wolfram Weimer;Q2592191;;28
 fs:hubertus-heil;Hubertus Heil;;79316;28
 fs:julia-loehr;Julia Löhr;;;28
 fs:theo-koll;Theo Koll;;;28
@@ -62,7 +62,7 @@ n:sabine adler;Sabine Adler;;;23
 fs:veronika-grimm;Veronika Grimm;;;23
 fs:amira-mohamed-ali;Amira Mohamed Ali;;;22
 fs:annalena-baerbock;Annalena Baerbock;;79475;22
-fs:manfred-weber;Manfred Weber;;;22
+fs:manfred-weber;Manfred Weber;Q88866;;22
 fs:susanne-gaschke;Susanne Gaschke;;;22
 fs:gerhart-baum;Gerhart Baum;;;21
 fs:monika-schnitzer;Prof. Dr. Monika Schnitzer;;;21
@@ -95,14 +95,14 @@ fs:alev-dogan;Alev Doğan;;;16
 fs:andrij-melnyk;Andrij Melnyk;;;16
 fs:christoph-schwennicke;Christoph Schwennicke;;;16
 fs:hubert-aiwanger;Hubert Aiwanger;;133638;16
-fs:joachim-gauck;Joachim Gauck;;;16
+fs:joachim-gauck;Joachim Gauck;Q2538;;16
 fs:marina-weisband;Marina Weisband;;;16
 fs:michael-kretschmer;Michael Kretschmer;;;16
 fs:sabine-rennefanz;Sabine Rennefanz;;;16
 fs:ursula-weidenfeld;Ursula Weidenfeld;;;16
 fs:vassili-golod;Vassili Golod;;;16
 fs:veit-medick;Veit Medick;Q52973112;;16
-fs:alexander-dobrindt;Alexander Dobrindt;;79412;15
+fs:alexander-dobrindt;Alexander Dobrindt;Q85783;79412;15
 fs:dietmar-bartsch;Dietmar Bartsch;;79454;15
 fs:hannah-bethke;Hannah Bethke;;;15
 fs:hermann-josef-tenhagen;Hermann-Josef Tenhagen;;;15
@@ -166,7 +166,7 @@ fs:ines-schwerdtner;Ines Schwerdtner;;180854;11
 fs:iris-sayram;Iris Sayram;Q130479079;;11
 fs:jagoda-marinic;Jagoda Marinic;;;11
 n:jens spahn;Jens Spahn;;;11
-fs:jens-suedekum;Jens Südekum;;;11
+fs:jens-suedekum;Jens Südekum;Q28738891;;11
 fs:julia-kloeckner;Julia Klöckner;;110066;11
 fs:kai-ambos;Kai Ambos;;;11
 fs:karina-moessbauer;Karina Mößbauer;;;11
@@ -188,7 +188,7 @@ fs:eckart-von-hirschhausen;Dr. Eckart von Hirschhausen;;;10
 fs:katarina-barley;Dr. Katarina Barley;;79466;10
 fs:manfred-luetz;Dr. Manfred Lütz;;;10
 fs:jana-puglierin;Jana Puglierin;;;10
-fs:john-bolton;John Bolton;;;10
+fs:john-bolton;John Bolton;Q311269;;10
 fs:juergen-becker-1;Jürgen Becker;;;10
 n:kerstin münstermann;Kerstin Münstermann;;;10
 fs:klara-geywitz;Klara Geywitz;;30803;10
@@ -223,7 +223,7 @@ fs:liana-fix;Liana Fix;;;9
 fs:marc-felix-serrao;Marc Felix Serrao;;;9
 n:mariam lau;Mariam Lau;;;9
 fs:olaf-scholz;Olaf Scholz;;66924;9
-fs:clemens-fuest;Prof. Clemens Fuest;;;9
+fs:clemens-fuest;Prof. Clemens Fuest;Q100749;;9
 fs:richard-david-precht;Prof. Dr. Richard David Precht;;;9
 fs:alena-buyx;Prof. Dr. med. Alena Buyx;;;9
 fs:steffi-lemke;Steffi Lemke;;79199;9
@@ -321,12 +321,12 @@ fs:margarete-klein;Margarete Klein;;;6
 n:markus söder;Markus Söder;;;6
 fs:martin-schulz;Martin Schulz;;;6
 fs:mathias-middelberg;Mathias Middelberg;;79132;6
-fs:michael-kellner;Michael Kellner;;175629;6
+fs:michael-kellner;Michael Kellner;Q15432507;175629;6
 fs:micky-beisenherz;Micky Beisenherz;;;6
 fs:nadine-lindner;Nadine Lindner;;;6
 fs:olaf-sundermeyer;Olaf Sundermeyer;Q19297582;;6
 fs:olivia-kortas;Olivia Kortas;;;6
-fs:oskar-lafontaine;Oskar Lafontaine;;119141;6
+fs:oskar-lafontaine;Oskar Lafontaine;Q110719;119141;6
 fs:paul-ziemiak;Paul Ziemiak;;145878;6
 fs:peter-tschentscher;Peter Tschentscher;;66929;6
 fs:philipp-peyman-engel;Philipp Peyman-Engel;;;6
@@ -360,7 +360,7 @@ fs:christian-herrgott;Christian Herrgott;;31398;5
 fs:christoph-von-marschall;Christoph von Marschall;;;5
 fs:claudia-wittig;Claudia Wittig;Q133424735;185105;5
 n:constanze stelzenmüller;Constanze Stelzenmüller;;;5
-fs:dmytro-kuleba;Dmytro Kuleba;;;5
+fs:dmytro-kuleba;Dmytro Kuleba;Q24025631;;5
 fs:dorothea-siems;Dorothea Siems;;;5
 fs:dorothee-baer;Dorothee Bär;;79468;5
 fs:dr-azadeh-zamirirad;Dr. Azadeh Zamirirad;;;5
@@ -395,7 +395,7 @@ fs:marco-langhof;Marco Langhof;;;5
 fs:margarethe-hruby;Margarethe Hruby;;;5
 fs:mark-schieritz;Mark Schieritz;;;5
 fs:martin-richenhagen;Martin Richenhagen;;;5
-n:michael kretschmer;Michael Kretschmer;;;5
+n:michael kretschmer;Michael Kretschmer;Q1928299;;5
 n:natalie amiri;Natalie Amiri;;;5
 fs:nicole-razavi;Nicole Razavi;;108742;5
 n:norbert röttgen;Norbert Röttgen;;79043;5
@@ -421,7 +421,7 @@ fs:udo-lielischkies;Udo Lielischkies;;;5
 fs:ulrike-franke;Ulrike Franke;;;5
 fs:ulrike-winkelmann;Ulrike Winkelmann;;;5
 fs:verena-hubertz;Verena Hubertz;;175512;5
-fs:vitali-klitschko;Vitali Klitschko;;;5
+fs:vitali-klitschko;Vitali Klitschko;Q31919;;5
 fs:winfried-hermann;Winfried Hermann;;108976;5
 fs:yasmin-fahimi;Yasmin Fahimi;;;5
 fs:alexander-prinz;Alexander Prinz;;;4
@@ -443,9 +443,9 @@ n:benedikt franke;Benedikt Franke;;;4
 n:boris pistorius;Boris Pistorius;;;4
 fs:carsten-maschmeyer;Carsten Maschmeyer;;;4
 fs:carsten-schneider;Carsten Schneider;;79014;4
-n:cem özdemir;Cem Özdemir;;79102;4
+n:cem özdemir;Cem Özdemir;Q12839;79102;4
 fs:christian-stecker;Christian Stecker;Q133360598;;4
-fs:christian-wulff;Christian Wulff;;136423;4
+fs:christian-wulff;Christian Wulff;Q2540;136423;4
 fs:christine-aschenberg-dugnus;Christine Aschenberg-Dugnus;;118250;4
 fs:christoph-ehrhardt;Christoph Ehrhardt;;;4
 fs:claus-strunz;Claus Strunz;;;4
@@ -497,7 +497,7 @@ n:katherina reiche;Katherina Reiche;;;4
 fs:klaus-brinkbaeumer;Klaus Brinkbäumer;;;4
 fs:leif-erik-holm;Leif-Erik Holm;Q26270011;123559;4
 fs:lena-cassel;Lena Cassel;;;4
-fs:luca-piwodda;Luca Piwodda;;177052;4
+fs:luca-piwodda;Luca Piwodda;Q138479139;177052;4
 n:manfred lütz;Manfred Lütz;;;4
 fs:manuel-hagel;Manuel Hagel;;108626;4
 n:marie-agnes strack-zimmermann;Marie-Agnes Strack-Zimmermann;;137564;4
@@ -626,7 +626,7 @@ n:franz-stefan gady;Franz-Stefan Gady;;;3
 fs:frauke-rostalski;Frauke Rostalski;;;3
 n:frederik schindler;Frederik Schindler;;;3
 n:friedrich merz;Friedrich Merz;;;3
-fs:gabriel-felbermayr;Gabriel Felbermayr;;;3
+fs:gabriel-felbermayr;Gabriel Felbermayr;Q15835034;;3
 fs:gazelle-sharmahd;Gazelle Sharmahd;;;3
 fs:gerald-traufetter;Gerald Traufetter;;;3
 fs:gerhard-delling;Gerhard Delling;;;3
@@ -665,7 +665,7 @@ n:julia reuschenbach;Julia Reuschenbach;;;3
 n:juliane schäuble;Juliane Schäuble;;;3
 n:julie kurz;Julie Kurz;;;3
 n:julius van de laar;Julius van de Laar;;;3
-fs:jutta-steinruck;Jutta Steinruck;;28958;3
+fs:jutta-steinruck;Jutta Steinruck;Q103764;28958;3
 fs:juergen-hardt;Jürgen Hardt;;78863;3
 n:kt guttenberg;KT Guttenberg;;;3
 fs:kai-wegner;Kai Wegner;;78928;3
@@ -706,7 +706,7 @@ fs:mona-jaeger;Mona Jaeger;;;3
 fs:nicole-hoffmeister-kraut;Nicole Hoffmeister-Kraut;;108803;3
 fs:nina-kolleck;Nina Kolleck;;;3
 n:nina warken;Nina Warken;;;3
-n:olaf scholz;Olaf Scholz;;66924;3
+n:olaf scholz;Olaf Scholz;Q61053;66924;3
 fs:paula-piechotta;Paula Piechotta;;31707;3
 n:pauline von pezold;Pauline von Pezold;;;3
 n:peter altmaier;Peter Altmaier;;;3
@@ -748,7 +748,7 @@ fs:tobias-hans;Tobias Hans;;138390;3
 fs:ulrike-malmendier;Ulrike Malmendier;;;3
 n:veronika grimm;Veronika Grimm;;;3
 fs:vincent-stamer;Vincent Stamer;;;3
-fs:werner-henning;Werner Henning;;;3
+fs:werner-henning;Werner Henning;Q19758169;;3
 n:wolfgang richter;Wolfgang Richter;;;3
 n:wolfram weimer;Wolfram Weimer;;;3
 n:yasmin fahimi;Yasmin Fahimi;;;3
@@ -761,7 +761,7 @@ fs:albert-scherr;Albert Scherr;;;2
 n:alena buyx;Alena Buyx;;;2
 fs:alexander-gauland;Alexander Gauland;;31216;2
 fs:alexander-held;Alexander Held;;;2
-fs:alexander-hoffmann;Alexander Hoffmann;;79295;2
+fs:alexander-hoffmann;Alexander Hoffmann;Q15782242;79295;2
 fs:alexander-throm;Alexander Throm;;108605;2
 fs:alice-schwarzer;Alice Schwarzer;;;2
 n:alisha mendgen;Alisha Mendgen;;;2
@@ -855,7 +855,7 @@ n:cornelius pollmer;Cornelius Pollmer;;;2
 n:danyal bayaz;Danyal Bayaz;;;2
 fs:dennis-rehbein;Dennis Rehbein;;178628;2
 n:detlef müller;Detlef Müller;;;2
-fs:diana-kinnert;Diana Kinnert;;;2
+fs:diana-kinnert;Diana Kinnert;Q43150632;;2
 fs:diba-mirzaei;Diba Mirzaei;;;2
 n:dietmar woidke;Dietmar Woidke;;;2
 fs:dietrich-schulze-marmeling;Dietrich Schulze-Marmeling;;;2
@@ -889,7 +889,7 @@ n:eva von redecker;Eva von Redecker;;;2
 fs:ewald-lienen;Ewald Lienen;;;2
 fs:fdp;FDP;;;2
 fs:fabian-grischkat;Fabian Grischkat;;;2
-fs:felix-schwenke;Felix Schwenke;;;2
+fs:felix-schwenke;Felix Schwenke;Q40906565;;2
 fs:florian-fabricius;Florian Fabricius;;;2
 fs:florian-harms;Florian Harms;;;2
 fs:florian-hummel;Florian Hummel;;;2
@@ -915,7 +915,7 @@ fs:gottfried-haerle;Gottfried Härle;;;2
 fs:greta-thunberg;Greta Thunberg;;;2
 n:gudrun engel;Gudrun Engel;;;2
 fs:gunter-erfurt;Gunter Erfurt;;;2
-fs:guenther-oettinger;Günther Oettinger;;131911;2
+fs:guenther-oettinger;Günther Oettinger;Q57956;131911;2
 fs:hamed-abdel-samad;Hamed Abdel-Samad;;;2
 fs:hans-goldenbaum;Hans Goldenbaum;;;2
 fs:hans-uszkoreit;Hans Uszkoreit;;;2
@@ -948,7 +948,7 @@ n:jan van aken;Jan van Aken;;;2
 n:jana puglierin;Jana Puglierin;;;2
 n:janka oertel;Janka Oertel;;;2
 fs:jason-stanley;Jason Stanley;;;2
-fs:jean-asselborn;Jean Asselborn;;;2
+fs:jean-asselborn;Jean Asselborn;Q58200;;2
 n:jean asselborn;Jean Asselborn;;;2
 n:jeannette zu fürstenberg;Jeannette zu Fürstenberg;;;2
 fs:jenny-havemann;Jenny Havemann;;;2
@@ -1014,7 +1014,7 @@ fs:lena-schwelling;Lena Schwelling;;;2
 fs:leni-breymaier;Leni Breymaier;;146860;2
 fs:linus-neumann;Linus Neumann;;;2
 fs:lisa-badum;Lisa Badum;;120254;2
-n:lisa paus;Lisa Paus;;79090;2
+n:lisa paus;Lisa Paus;Q1827771;79090;2
 fs:lucas-vogelsang;Lucas Vogelsang;;;2
 n:luisa neubauer;Luisa Neubauer;;;2
 fs:lukas-rietzschel;Lukas Rietzschel;;;2
@@ -1051,7 +1051,7 @@ n:michael lüders;Michael Lüders;;;2
 fs:michael-otto;Michael Otto;;;2
 n:michael schöllhorn;Michael Schöllhorn;;;2
 n:michael wolffsohn;Michael Wolffsohn;;;2
-fs:michail-kasjanow;Michail Kasjanow;;;2
+fs:michail-kasjanow;Michail Kasjanow;Q62551;;2
 fs:mike-mohring;Mike Mohring;;31394;2
 fs:mona-neubaur;Mona Neubaur;;120397;2
 fs:moritz-brake;Moritz Brake;;;2
@@ -1076,12 +1076,12 @@ fs:pascal-reddig;Pascal Reddig;;182879;2
 n:pascal reddig;Pascal Reddig;;;2
 fs:patrick-bernau;Patrick Bernau;;;2
 n:patrick schnieder;Patrick Schnieder;;;2
-n:paula piechotta;Paula Piechotta;;31707;2
+n:paula piechotta;Paula Piechotta;Q108734306;31707;2
 fs:pauline-bruenger;Pauline Brünger;;;2
-n:peer steinbrück;Peer Steinbrück;;78984;2
+n:peer steinbrück;Peer Steinbrück;Q49328;78984;2
 n:peter matuschek;Peter Matuschek;;;2
 fs:peter-ramsauer;Peter Ramsauer;;79068;2
-n:petra köpping;Petra Köpping;;30955;2
+n:petra köpping;Petra Köpping;Q1788125;30955;2
 n:petra pinzler;Petra Pinzler;;;2
 n:philipp justus;Philipp Justus;;;2
 fs:philipp-koester;Philipp Köster;;;2
@@ -1116,7 +1116,7 @@ fs:ron-williams;Ron Williams;;;2
 fs:ronja-ebeling;Ronja Ebeling;;;2
 fs:ruprecht-polenz;Ruprecht Polenz;;119301;2
 n:ruud koopmans;Ruud Koopmans;;;2
-fs:ryyan-alshebl;Ryyan Alshebl;;;2
+fs:ryyan-alshebl;Ryyan Alshebl;Q123177311;;2
 fs:sabine-griebsch;Sabine Griebsch;;;2
 n:sabine nallinger;Sabine Nallinger;;;2
 fs:sabine-zimmermann;Sabine Zimmermann;;78894;2
@@ -1124,7 +1124,7 @@ fs:sahra-mirow;Sahra Mirow;;108876;2
 fs:salman-rushdie;Salman Rushdie;;;2
 fs:samina-sultan;Samina Sultan;;;2
 fs:sandra-detzer;Sandra Detzer;;29534;2
-fs:sanna-marin;Sanna Marin;;;2
+fs:sanna-marin;Sanna Marin;Q16986436;;2
 n:sara sievert;Sara Sievert;;;2
 fs:sara-weber;Sara Weber;;;2
 fs:sarah-bosetti;Sarah Bosetti;;;2
@@ -1136,7 +1136,7 @@ fs:sebastian-ebel;Sebastian Ebel;;;2
 n:sebastian ebel;Sebastian Ebel;;;2
 fs:sebastian-eichfelder;Sebastian Eichfelder;;;2
 fs:sebastian-krumbiegel;Sebastian Krumbiegel;;;2
-fs:sebastian-kurz;Sebastian Kurz;;108882;2
+fs:sebastian-kurz;Sebastian Kurz;Q2262885;108882;2
 fs:sebastian-sons;Sebastian Sons;;;2
 fs:sebastian-thieswald;Sebastian Thieswald;;;2
 n:serap güler;Serap Güler;;130691;2
@@ -1177,7 +1177,7 @@ fs:tichon-dsjadko;Tichon Dsjadko;;;2
 fs:tijen-onaran;Tijen Onaran;;;2
 n:tim klüssendorf;Tim Klüssendorf;;;2
 n:tim röhn;Tim Röhn;;;2
-fs:tim-von-winning;Tim von Winning;;;2
+fs:tim-von-winning;Tim von Winning;Q133313736;;2
 fs:tina-hildebrandt;Tina Hildebrandt;;;2
 n:tina hildebrandt;Tina Hildebrandt;;;2
 fs:tino-sorge;Tino Sorge;;78992;2
@@ -1255,7 +1255,7 @@ fs:amy-kirchhoff;Amy Kirchhoff;;;1
 fs:ana-maria-salomon;Ana Maria Salomon;;;1
 n:ana-maria trăsnea;Ana-Maria Trăsnea;;175392;1
 n:anat saragusti;Anat Saragusti;;;1
-fs:anders-fogh-rasmussen;Anders Fogh Rasmussen;;;1
+fs:anders-fogh-rasmussen;Anders Fogh Rasmussen;Q46052;;1
 n:anders indset;Anders Indset;;;1
 n:andi babler;Andi Babler;;;1
 fs:andrea-lindlohr;Andrea Lindlohr;;108381;1
@@ -1264,9 +1264,9 @@ fs:andrea-sawatzki;Andrea Sawatzki;;;1
 fs:andrea-titziani;Andrea Titziani;;;1
 fs:andrea-zinhard;Andrea Zinhard;;;1
 n:andreas audretsch;Andreas Audretsch;;;1
-fs:andreas-bausewein;Andreas Bausewein;;;1
+fs:andreas-bausewein;Andreas Bausewein;Q97784;;1
 fs:andreas-beivers;Andreas Beivers;;;1
-n:andreas bovenschulte;Andreas Bovenschulte;;165939;1
+n:andreas bovenschulte;Andreas Bovenschulte;Q496300;165939;1
 fs:andreas-braune;Andreas Braune;;;1
 fs:andreas-dittmann;Andreas Dittmann;;;1
 fs:andreas-dressel;Andreas Dressel;;66989;1
@@ -1300,7 +1300,7 @@ n:andré wüstner;André Wüstner;;;1
 fs:andy-grote;Andy Grote;;133434;1
 fs:anette-wohlfarth;Anette Wohlfarth;;;1
 n:angela köckritz;Angela Köckritz;;;1
-fs:angela-merkel;Angela Merkel;;79137;1
+fs:angela-merkel;Angela Merkel;Q567;79137;1
 n:angela merkel;Angela Merkel;;;1
 fs:angelika-kuestermann;Angelika Küstermann;;;1
 fs:angelika-linckh;Angelika Linckh;;;1
@@ -1412,12 +1412,12 @@ fs:bernd-lange;Bernd Lange;;;1
 fs:bernd-meurer;Bernd Meurer;;;1
 fs:bernd-mueller;Bernd Müller;;;1
 fs:bernd-raffelhueschen;Bernd Raffelhüschen;;;1
-fs:bernd-riexinger;Bernd Riexinger;;108427;1
+fs:bernd-riexinger;Bernd Riexinger;Q69346;108427;1
 fs:bernd-siggelkow;Bernd Siggelkow;;;1
 n:bernhard pörksen;Bernhard Pörksen;;;1
 fs:bernhard-schneider;Bernhard Schneider;;;1
 fs:bernhard-stengele;Bernhard Stengele;;170244;1
-fs:bernie-sanders;Bernie Sanders;;;1
+fs:bernie-sanders;Bernie Sanders;Q359442;;1
 n:bernie sanders;Bernie Sanders;;;1
 n:bert hoffmann;Bert Hoffmann;;;1
 fs:bertram-kawlath;Bertram Kawlath;;;1
@@ -1478,7 +1478,7 @@ fs:cansel-kiziltepe;Cansel Kiziltepe;;79244;1
 n:cansin köktürk;Cansin Köktürk;;;1
 fs:caren-lay;Caren Lay;;79205;1
 n:caren lay;Caren Lay;;79205;1
-fs:carl-bildt;Carl Bildt;;;1
+fs:carl-bildt;Carl Bildt;Q52922;;1
 n:carla hinrichs;Carla Hinrichs;;;1
 n:carla reemtsma;Carla Reemtsma;;;1
 fs:carolin-matzko;Caro Matzko;;;1
@@ -1543,7 +1543,7 @@ fs:christian-staeblein;Christian Stäblein;;;1
 n:christian stöcker;Christian Stöcker;;;1
 fs:christian-thieme;Christian Thieme;;;1
 fs:christian-tischner;Christian Tischner;;31404;1
-n:christian wulff;Christian Wulff;;136423;1
+n:christian wulff;Christian Wulff;Q2540;136423;1
 n:christiane benner;Christiane Benner;;;1
 fs:christiane-jacke;Christiane Jacke;;;1
 fs:christiane-rebhan;Christiane Rebhan;;;1
@@ -1558,7 +1558,7 @@ fs:christina-stumpp;Christina Stumpp;;177578;1
 fs:christina-wallraf;Christina Wallraf;;;1
 fs:christina-zacharias;Christina Zacharias;;;1
 n:christine hannemann;Christine Hannemann;;;1
-fs:christine-herntier;Christine Herntier;;;1
+fs:christine-herntier;Christine Herntier;Q84953535;;1
 fs:christine-lagarde;Christine Lagarde;;;1
 fs:christine-lemaitre;Christine Lemaitre;;;1
 fs:christine-nkulikiyinka;Christine Nkulikiyinka;;;1
@@ -1610,14 +1610,14 @@ fs:constance-chucholowski;Constance Chucholowski;;;1
 n:constance chucholowski;Constance Chucholowski;;;1
 fs:constanze-geiert;Constanze Geiert;;;1
 n:constanze janda;Constanze Janda;;;1
-fs:cordelia-koch;Cordelia Koch;;122795;1
+fs:cordelia-koch;Cordelia Koch;Q121593146;122795;1
 fs:cordula-heckmann;Cordula Heckmann;;;1
 fs:cordula-kersbaum;Cordula Kersbaum;;;1
 fs:cordula-weimann;Cordula Weimann;;;1
 fs:cornelia;Cornelia;;;1
 fs:cornelia-betsch;Cornelia Betsch;;;1
 fs:cornelia-hoesemann;Cornelia Hösemann;;;1
-fs:cornelia-lueddemann;Cornelia Lüddemann;;138850;1
+fs:cornelia-lueddemann;Cornelia Lüddemann;Q1133372;138850;1
 fs:curly-howard;Curly Howard;;;1
 fs:celia-sasic;Célia Šašic;;;1
 fs:dagmar-schulz;Dagmar Schulz;;;1
@@ -1685,7 +1685,7 @@ n:dirk deppe;Dirk Deppe;;;1
 n:dirk ehnts;Dirk Ehnts;;;1
 fs:dirk-koecher;Dirk Köcher;;;1
 n:dirk messner;Dirk Messner;;;1
-fs:dirk-niebel;Dirk Niebel;;118314;1
+fs:dirk-niebel;Dirk Niebel;Q63415;118314;1
 fs:dirk-panter;Dirk Panter;;30890;1
 fs:dirk-rossmann;Dirk Roßmann;;;1
 fs:dirk-salewski;Dirk Salewski;;;1
@@ -1693,7 +1693,7 @@ fs:dirk-schuemer;Dirk Schümer;;;1
 n:dmytro kuleba;Dmytro Kuleba;;;1
 n:dominik krause;Dominik Krause;;;1
 fs:dominik-spitzer;Dominik Spitzer;;141372;1
-fs:donata-vogtschmidt;Donata Vogtschmidt;;170273;1
+fs:donata-vogtschmidt;Donata Vogtschmidt;Q109593885;170273;1
 fs:doreen-denstaedt;Doreen Denstädt;;181984;1
 fs:doreen-lorsch;Doreen Lorsch;;;1
 fs:doris-fischer;Doris Fischer;;;1
@@ -1776,7 +1776,7 @@ fs:dunja-neukam;Dunja Neukam;;;1
 fs:desiree-nosbusch;Désirée Nosbusch;;;1
 n:désirée schrade;Désirée Schrade;;;1
 fs:edina-mueller;Edina Müller;;;1
-n:edmund stoiber;Edmund Stoiber;;119543;1
+n:edmund stoiber;Edmund Stoiber;Q44507;119543;1
 fs:efrat-machikawa;Efrat Machikawa;;;1
 fs:elena-lierck;Elena Lierck;;;1
 fs:eli-sharabi;Eli Sharabi;;;1
@@ -1785,7 +1785,7 @@ fs:elisa-deiss-helbig;Elisa Deiss-Helbig;;;1
 fs:elisabeth-grupp;Elisabeth Grupp;;;1
 fs:elisabeth-kaiser;Elisabeth Kaiser;;146830;1
 n:elisabeth kaiser;Elisabeth Kaiser;;;1
-fs:elisabeth-winkelmeier-becker;Elisabeth Winkelmeier-Becker;;78916;1
+fs:elisabeth-winkelmeier-becker;Elisabeth Winkelmeier-Becker;Q1279621;78916;1
 fs:elisabeth-van-der-wal;Elisabeth van der Wal;;;1
 n:elke büdenbender;Elke Büdenbender;;;1
 fs:elke-eckardt;Elke Eckardt;;;1
@@ -1811,7 +1811,7 @@ fs:ernst-joerg-von-studnitz;Ernst-Jörg von Studnitz;;;1
 fs:erzbischof-ludwig-schick;Erzbischof Ludwig Schick;;;1
 fs:eugen-brysch;Eugen Brysch;;;1
 fs:eva-hummers;Eva Hummers;;;1
-fs:eva-hoegl;Eva Högl;;79284;1
+fs:eva-hoegl;Eva Högl;Q1379228;79284;1
 fs:eva-lang;Eva Lang;;;1
 fs:eva-linsinger;Eva Linsinger;;;1
 fs:eva-szepesi;Eva Szepesi;;;1
@@ -1891,7 +1891,7 @@ n:friederike schmitz;Friederike Schmitz;;;1
 n:friedhelm taube;Friedhelm Taube;;;1
 fs:friedrich-haag;Friedrich Haag;;174222;1
 fs:fritz-espenlaub;Fritz Espenlaub;;;1
-fs:fritz-schramma;Fritz Schramma;;;1
+fs:fritz-schramma;Fritz Schramma;Q96758;;1
 n:gabor steingart;Gabor Steingart;;;1
 n:gabriel felbermayr;Gabriel Felbermayr;;;1
 fs:gabriel-shipton;Gabriel Shipton;;;1
@@ -1937,7 +1937,7 @@ fs:gesa-lonnemann;Gesa Lonnemann;;;1
 n:geschäftsführer der kind;Geschäftsführer der Kind;;;1
 n:gesundheitsminister lucha;Gesundheitsminister Lucha;;;1
 fs:ghazal-abdollahi;Ghazal Abdollahi;;;1
-fs:gina-schoeler;Gina Schöler;;;1
+fs:gina-schoeler;Gina Schöler;Q113841979;;1
 fs:giovanni-maio;Giovanni Maio;;;1
 fs:giovanni-maiorana;Giovanni Maiorana;;;1
 n:giovanni di lorenzo;Giovanni di Lorenzo;;;1
@@ -1963,12 +1963,12 @@ n:güner balci;Güner Balci;;;1
 fs:guener-yasemin-balci;Güner Yasemin Balci;;;1
 n:günther beckstein;Günther Beckstein;;119544;1
 n:günther wassilowsky;Günther Wassilowsky;;;1
-fs:guenther-martin-pauli;Günther-Martin Pauli;;131914;1
+fs:guenther-martin-pauli;Günther-Martin Pauli;Q1280199;131914;1
 n:h.r. mcmaster;H.R. McMaster;;;1
 fs:hadija-haruna-oelker;Hadija Haruna-Oelker;;;1
 fs:hajo-seppelt;Hajo Seppelt;;;1
 fs:hanka-owsian;Hanka Owsian;;;1
-fs:hanna-maljar;Hanna Maljar;;;1
+fs:hanna-maljar;Hanna Maljar;Q111024035;;1
 fs:hanna-notte;Hanna Notte;;;1
 fs:hanna-stoiak;Hanna Stoiak;;;1
 fs:hanna-veiler;Hanna Veiler;;;1
@@ -1983,7 +1983,7 @@ fs:hans-christian-roessler;Hans-Christian Rößler;;;1
 n:hans-hennig von grünberg;Hans-Hennig von Grünberg;;;1
 fs:hans-jakob-schindler;Hans-Jakob Schindler;;;1
 fs:hans-joachim-kuempel;Hans-Joachim Kümpel;;;1
-fs:hans-olaf-henkel;Hans-Olaf Henkel;;29466;1
+fs:hans-olaf-henkel;Hans-Olaf Henkel;Q105564;29466;1
 n:hans-werner sinn;Hans-Werner Sinn;;;1
 n:harald grethe;Harald Grethe;;;1
 n:harald welzer;Harald Welzer;;;1
@@ -2007,7 +2007,7 @@ fs:heike-werner;Heike Werner;;30911;1
 fs:heiner-bremer;Heiner Bremer;;;1
 fs:heiner-kamps;Heiner Kamps;;;1
 fs:heiner-lauterbach;Heiner Lauterbach;;;1
-fs:heiner-scheffold;Heiner Scheffold;;;1
+fs:heiner-scheffold;Heiner Scheffold;Q28913318;;1
 fs:heinrich-wefing;Heinrich Wefing;;;1
 n:heinz bude;Heinz Bude;;;1
 fs:heinz-hilgers;Heinz Hilgers;;;1
@@ -2022,7 +2022,7 @@ fs:helga-prohoehr-schmidt;Helga Prohoehr Schmidt;;;1
 n:helge fuhst;Helge Fuhst;;;1
 fs:helge-lindh;Helge Lindh;;146804;1
 fs:helge-sommerwerk;Helge Sommerwerk;;;1
-fs:helmut-holter;Helmut Holter;;118719;1
+fs:helmut-holter;Helmut Holter;Q1603669;118719;1
 fs:helmut-markwort;Helmut Markwort;;;1
 fs:helmut-sonneberg;Helmut Sonneberg;;;1
 fs:hendrik-ambrus;Hendrik Ambrus;;;1
@@ -2045,7 +2045,7 @@ fs:hermann-leimgruber;Hermann Leimgruber;;;1
 n:hermann-josef tenhagen;Hermann-Josef Tenhagen;;;1
 fs:herrmann-hutter;Herrmann Hutter;;;1
 fs:hilke-petersen;Hilke Petersen;;;1
-fs:hillary-clinton;Hillary Clinton;;;1
+fs:hillary-clinton;Hillary Clinton;Q6294;;1
 fs:hoda-salah;Hoda Salah;;;1
 n:hohe preise;Hohe Preise;;;1
 fs:holger-griesshammer;Holger Grießhammer;;180143;1
@@ -2141,7 +2141,7 @@ fs:jenny-mueller;Jenny Müller;;;1
 fs:jens-baas;Jens Baas;;;1
 n:jens brodersen;Jens Brodersen;;;1
 fs:jens-diezinger;Jens Diezinger;;;1
-fs:jens-stoltenberg;Jens Stoltenberg;;;1
+fs:jens-stoltenberg;Jens Stoltenberg;Q57665;;1
 n:jens van scherpenberg;Jens van Scherpenberg;;;1
 n:jens-christian wagner;Jens-Christian Wagner;;;1
 n:jerome evans;Jerome Evans;;;1
@@ -2200,7 +2200,7 @@ fs:julia-zilles;Julia Zilles;;;1
 fs:julia-von-weiler;Julia von Weiler;;;1
 fs:julian-christ;Julian Christ;;;1
 fs:julian-nejkow;Julian Nejkow;;;1
-fs:julian-vonarb;Julian Vonarb;;;1
+fs:julian-vonarb;Julian Vonarb;Q52341819;;1
 fs:juliane-brosz;Juliane Brosz;;;1
 n:juliane löffler;Juliane Löffler;;;1
 fs:juliane-schaeuble;Juliane Schäuble;;;1
@@ -2244,7 +2244,7 @@ fs:juergen-schmieder;Jürgen Schmieder;;;1
 n:jürgen trittin;Jürgen Trittin;;;1
 n:jürgen zimmerer;Jürgen Zimmerer;;;1
 n:kuka-chef christoph schell;KUKA-Chef Christoph Schell;;;1
-fs:kaare-dybvad-bek;Kaare Dybvad Bek;;;1
+fs:kaare-dybvad-bek;Kaare Dybvad Bek;Q20175887;;1
 fs:kai-a-kasri;Kai A. Kasri;;;1
 n:kai diekmann;Kai Diekmann;;;1
 n:kai gniffke;Kai Gniffke;;;1
@@ -2281,14 +2281,14 @@ n:katarina barley;Katarina Barley;;;1
 fs:katarina-schickling;Katarina Schickling;;;1
 fs:katarina-stengler;Katarina Stengler;;;1
 fs:katharina-anna-zweig;Katharina Anna Zweig;;;1
-n:katharina beck;Katharina Beck;;175596;1
+n:katharina beck;Katharina Beck;Q108705838;175596;1
 fs:katharina-guenther-wuensch;Katharina Günther-Wünsch;;176480;1
 fs:katharina-hoelzle;Katharina Hölzle;;;1
 n:katharina stolla;Katharina Stolla;;;1
 fs:katharina-welsh-schied;Katharina Welsh-Schied;;;1
 fs:kathrin-behrends;Kathrin Behrends;;;1
 fs:kathrin-hartmann;Kathrin Hartmann;;;1
-fs:kathrin-uhlemann;Kathrin Uhlemann;;;1
+fs:kathrin-uhlemann;Kathrin Uhlemann;Q110647395;;1
 n:kati ernst;Kati Ernst;;;1
 fs:kati-wilhelm;Kati Wilhelm;;;1
 n:katja adler;Katja Adler;;175755;1
@@ -2345,7 +2345,7 @@ n:klaus brinkbäumer;Klaus Brinkbäumer;;;1
 n:klaus dörre;Klaus Dörre;;;1
 fs:klaus-ehringfeld;Klaus Ehringfeld;;;1
 fs:klaus-kraemer;Klaus Krämer;;;1
-n:klaus lederer;Klaus Lederer;;117504;1
+n:klaus lederer;Klaus Lederer;Q1659501;117504;1
 fs:klaus-pflieger;Klaus Pflieger;;;1
 fs:klaus-staudt;Klaus Staudt;;;1
 fs:klaus-stratmann;Klaus Stratmann;;;1
@@ -2424,7 +2424,7 @@ n:ljudmyla melnyk;Ljudmyla Melnyk;;;1
 n:lothar wieler;Lothar Wieler;;;1
 fs:lucas-stratmann;Lucas Stratmann;;;1
 fs:lucia-eitenbichler;Lucia Eitenbichler;;;1
-fs:lucia-puttrich;Lucia Puttrich;;120260;1
+fs:lucia-puttrich;Lucia Puttrich;Q108954;120260;1
 fs:lucienne-balke;Lucienne Balke;;;1
 fs:luigi-catapano;Luigi Catapano;;;1
 fs:luigi-pantisano;Luigi Pantisano;;175374;1
@@ -2469,7 +2469,7 @@ fs:marcel-emmerich;Marcel Emmerich;;146042;1
 fs:marcel-felgner;Marcel Felgner;;;1
 fs:marcel-koch;Marcel Koch;;;1
 n:marco buschmann;Marco Buschmann;;;1
-fs:marco-boehme;Marco Böhme;;49225;1
+fs:marco-boehme;Marco Böhme;Q18024817;49225;1
 fs:marco-scheel;Marco Scheel;;;1
 fs:marcus-bark;Marcus Bark;;;1
 fs:marcus-engert;Marcus Engert;;;1
@@ -2508,7 +2508,7 @@ fs:marielusie-beck;Marielusie Beck;;;1
 fs:marina-rudyak;Marina Rudyak;;;1
 n:marina rudyak;Marina Rudyak;;;1
 fs:marina-schweizer;Marina Schweizer;;;1
-n:mario czaja;Mario Czaja;;117510;1
+n:mario czaja;Mario Czaja;Q1898733;117510;1
 fs:mario-dieringer;Mario Dieringer;;;1
 n:mario kohle;Mario Kohle;;;1
 fs:mario-schwan;Mario Schwan;;;1
@@ -2545,7 +2545,7 @@ fs:martin-kindl;Martin Kindl;;;1
 fs:martin-reichardt;Martin Reichardt;;150298;1
 fs:martin-reinhardt;Martin Reinhardt;;;1
 fs:martin-roehrenbeck;Martin Röhrenbeck;;;1
-fs:martin-schirdewan;Martin Schirdewan;;29542;1
+fs:martin-schirdewan;Martin Schirdewan;Q17124693;29542;1
 n:martin schmidt;Martin Schmidt;;;1
 n:martin schulz;Martin Schulz;;;1
 n:martin schulze wessel;Martin Schulze Wessel;;;1
@@ -2603,12 +2603,12 @@ fs:melanie-eckert;Melanie Eckert;;;1
 n:melanie jaeger-erben;Melanie Jaeger-Erben;;;1
 fs:melanie-reibold-rolinger;Melanie Reibold-Rolinger;;;1
 fs:melanie-vogelbach;Melanie Vogelbach;;;1
-fs:melis-sekmen;Melis Sekmen;;175626;1
+fs:melis-sekmen;Melis Sekmen;Q108705691;175626;1
 fs:mercedes-mende;Mercedes Mende;;;1
 fs:merlind-theile;Merlind Theile;;;1
 fs:meron-mendel;Meron Mendel;;;1
 n:metin tolan;Metin Tolan;;;1
-fs:mette-frederiksen;Mette Frederiksen;;;1
+fs:mette-frederiksen;Mette Frederiksen;Q5015;;1
 fs:mia-gatow;Mia Gatow;;;1
 fs:mia-guethe;Mia Guethe;;;1
 n:michael barenboim;Michael Barenboim;;;1
@@ -2626,7 +2626,7 @@ n:michael horeni;Michael Horeni;;;1
 fs:michael-hose;Michael Hose;;29094;1
 fs:michael-klundt;Michael Klundt;;;1
 fs:michael-kyrath;Michael Kyrath;;;1
-fs:michael-lang;Michael Lang;;;1
+fs:michael-lang;Michael Lang;Q720768;;1
 fs:michael-lueders;Michael Lüders;;181258;1
 n:michael meister;Michael Meister;;;1
 fs:michael-mueller-spd-mdb;Michael Müller ((SPD) MdB;;;1
@@ -2716,7 +2716,7 @@ n:nicholas potter;Nicholas Potter;;;1
 fs:nico-elsner;Nico Elsner;;184953;1
 fs:nico-fried;Nico Fried;;;1
 fs:nico-heymer;Nico Heymer;;;1
-fs:nico-reith;Nico Reith;;;1
+fs:nico-reith;Nico Reith;Q123667885;;1
 fs:nico-rudolph;Nico Rudolph;;182342;1
 fs:nicola-fuchs-schuendeln;Nicola Fuchs-Schündeln;;;1
 n:nicola kuhrt;Nicola Kuhrt;;;1
@@ -2743,7 +2743,7 @@ fs:nils-schmid;Nils Schmid;;108960;1
 fs:nils-thal;Nils Thal;;;1
 fs:nina-chruschtschowa;Nina Chruschtschowa;;;1
 fs:nina-scheer;Nina Scheer;;79023;1
-n:nina scheer;Nina Scheer;;79023;1
+n:nina scheer;Nina Scheer;Q2789935;79023;1
 fs:nina-zimmermann;Nina Zimmermann;;;1
 n:noam petri;Noam Petri;;;1
 fs:noelia-steinmeier;Noelia Steinmeier;;;1
@@ -2754,7 +2754,7 @@ n:norbert frei;Norbert Frei;;;1
 n:norbert himmler;Norbert Himmler;;;1
 n:norbert lammert;Norbert Lammert;;;1
 n:norbert rollinger;Norbert Rollinger;;;1
-n:nyke slawik;Nyke Slawik;;164992;1
+n:nyke slawik;Nyke Slawik;Q108705294;164992;1
 n:ob der kanzler;Ob der Kanzler;;;1
 fs:oberst-georg-oel;Oberst Georg Oel;;;1
 fs:ofer-waldman;Ofer Waldman;;;1
@@ -2788,10 +2788,10 @@ fs:paola-rapp;Paola Rapp;;;1
 n:papperger;Papperger;;;1
 fs:patrice-aminati;Patrice Aminati;;;1
 fs:patricia-riekel;Patricia Riekel;;;1
-fs:patrick-haas;Patrick Haas;;;1
+fs:patrick-haas;Patrick Haas;Q21043201;;1
 fs:patrick-mueller;Patrick Müller;;;1
 fs:patrick-puhlmann;Patrick Puhlmann;;;1
-fs:patrick-rapp;Patrick Rapp;;108715;1
+fs:patrick-rapp;Patrick Rapp;Q2057903;108715;1
 fs:patrick-zahn;Patrick Zahn;;;1
 fs:paul-burkhard;Paul Burkhard;;;1
 n:paul ronzheimer;Paul Ronzheimer;;;1
@@ -2813,9 +2813,9 @@ fs:peter-maffay;Peter Maffay;;;1
 n:peter r. neumann;Peter R. Neumann;;;1
 fs:peter-schlobinski;Peter Schlobinski;;;1
 n:peter sölkner;Peter Sölkner;;;1
-fs:peter-tauber;Peter Tauber;;78969;1
+fs:peter-tauber;Peter Tauber;Q124622;78969;1
 n:peter tauber;Peter Tauber;;;1
-n:peter tschentscher;Peter Tschentscher;;66929;1
+n:peter tschentscher;Peter Tschentscher;Q971774;66929;1
 n:peter wittig;Peter Wittig;;;1
 n:peter wohlleben;Peter Wohlleben;;;1
 n:petr pavel;Petr Pavel;;;1
@@ -2902,13 +2902,13 @@ fs:prof-georg-hirte;Prof. Georg Hirte;;;1
 fs:prof-hans-vorlaender;Prof. Hans Vorländer;;;1
 fs:prof-hartmut-rosa;Prof. Hartmut Rosa;;;1
 n:prof. hendrik streeck;Prof. Hendrik Streeck;;;1
-fs:prof-jens-suedekum;Prof. Jens Südekum;;;1
+fs:prof-jens-suedekum;Prof. Jens Südekum;Q28738891;;1
 fs:prof-julia-hartmann;Prof. Julia Hartmann;;;1
 fs:prof-karl-schloegel;Prof. Karl Schlögel;;;1
 n:prof. karl-rudolf korte;Prof. Karl-Rudolf Korte;;;1
 fs:prof-kerstin-schneider;Prof. Kerstin Schneider;;;1
 n:prof. klaus heine;Prof. Klaus Heine;;;1
-fs:prof-lars-feld;Prof. Lars Feld;;;1
+fs:prof-lars-feld;Prof. Lars Feld;Q1806196;;1
 fs:prof-matthias-quent;Prof. Matthias Quent;;;1
 fs:prof-michael-brenner;Prof. Michael Brenner;;;1
 fs:prof-solveig-richter;Prof. Solveig Richter;;;1
@@ -2965,7 +2965,7 @@ fs:rebecca-barth;Rebecca Barth;;;1
 fs:regina-birner;Regina Birner;;;1
 fs:regina-goerner;Regina Görner;;;1
 fs:regina-kraushaar;Regina Kraushaar;;;1
-fs:regina-dolores-stieler-hinz;Regina-Dolores Stieler-Hinz;;;1
+fs:regina-dolores-stieler-hinz;Regina-Dolores Stieler-Hinz;Q131523291;;1
 n:reiner holznagel;Reiner Holznagel;;;1
 fs:reiner-nuthmann;Reiner Nuthmann;;;1
 fs:reinhard-busse;Reinhard Busse;;;1
@@ -2975,7 +2975,7 @@ n:renate künast;Renate Künast;;79217;1
 fs:rentnerin;Rentnerin;;;1
 fs:rene-aust;René Aust;;170148;1
 fs:rene-hobusch;René Hobusch;;;1
-fs:rene-wilke;René Wilke;;31084;1
+fs:rene-wilke;René Wilke;Q18335010;31084;1
 n:rewert hoffer;Rewert Hoffer;;;1
 n:reza pahlavi;Reza Pahlavi;;;1
 fs:ria-schroeder;Ria Schröder;;146289;1
@@ -3004,7 +3004,7 @@ fs:roland-saurer;Roland Saurer;;;1
 fs:roland-seifert;Roland Seifert;;;1
 fs:roland-sing;Roland Sing;;;1
 fs:roland-weissert;Roland Weissert;;;1
-fs:roland-woeller;Roland Wöller;;30958;1
+fs:roland-woeller;Roland Wöller;Q121327;30958;1
 fs:rolf-geisel;Rolf Geisel;;;1
 fs:rolf-schmiel;Rolf Schmiel;;;1
 n:rolf schumann;Rolf Schumann;;;1
@@ -3088,7 +3088,7 @@ n:shimon stein;Shimon Stein;;;1
 fs:sibylla-abenteuer;Sibylla Abenteuer;;;1
 fs:sibylle-beck;Sibylle Beck;;;1
 fs:sibylle-winter;Sibylle Winter;;;1
-fs:siegfried-lorek;Siegfried Lorek;;108743;1
+fs:siegfried-lorek;Siegfried Lorek;Q28545906;108743;1
 n:sieglinde lemke;Sieglinde Lemke;;;1
 n:sigrid nikutta;Sigrid Nikutta;;;1
 fs:sigrid-scribiac;Sigrid Scribiac;;;1
@@ -3129,7 +3129,7 @@ n:stefan evers;Stefan Evers;;;1
 fs:stefan-fassbinder;Stefan Fassbinder;;;1
 n:stefan groß-selbeck;Stefan Groß-Selbeck;;;1
 fs:stefan-gruhner;Stefan Gruhner;;31397;1
-fs:stefan-kerth;Stefan Kerth;;;1
+fs:stefan-kerth;Stefan Kerth;Q57443335;;1
 fs:stefan-kooths;Stefan Kooths;;;1
 n:stefan kühl;Stefan Kühl;;;1
 n:stefan meister;Stefan Meister;;;1
@@ -3143,7 +3143,7 @@ fs:stefanie-poetzsch;Stefanie Pötzsch;;;1
 n:steffen bilger;Steffen Bilger;;;1
 fs:steffen-burchhardt;Steffen Burchhardt;;;1
 fs:steffen-kampeter;Steffen Kampeter;;;1
-fs:steffen-kotre;Steffen Kotré;;31221;1
+fs:steffen-kotre;Steffen Kotré;Q40846824;31221;1
 fs:steffen-krach;Steffen Krach;;185161;1
 n:steffen saebisch;Steffen Saebisch;;;1
 n:steffen schwarzkopf;Steffen Schwarzkopf;;;1
@@ -3152,7 +3152,7 @@ fs:steffen-sibler;Steffen Sibler;;;1
 fs:steffen-simon;Steffen Simon;;;1
 fs:steffen-stiebling;Steffen Stiebling;;;1
 fs:steffi-burkhart;Steffi Burkhart;;;1
-n:steffi lemke;Steffi Lemke;;79199;1
+n:steffi lemke;Steffi Lemke;Q1502854;79199;1
 fs:stella-merendino;Stella Merendino;;183186;1
 fs:stella-pazzi;Stella Pazzi;;;1
 n:stephan anpalagan;Stephan Anpalagan;;;1
@@ -3189,10 +3189,10 @@ fs:sven-hennig;Sven Hennig;;;1
 fs:sven-henning;Sven Henning;;;1
 fs:svenja-bolldorf;Svenja Bolldorf;;;1
 n:svenja flaßpöhler;Svenja Flaßpöhler;;;1
-fs:svenja-schulze;Svenja Schulze;;131019;1
+fs:svenja-schulze;Svenja Schulze;Q1407342;131019;1
 n:svenja schulze;Svenja Schulze;;;1
 fs:svetlana-tikhanovskaya;Svetlana Tikhanovskaya;;;1
-fs:swetlana-tichanowskaja;Swetlana Tichanowskaja;;;1
+fs:swetlana-tichanowskaja;Swetlana Tichanowskaja;Q97010473;;1
 fs:sylvia-m-felder;Sylvia M. Felder;;;1
 fs:sylvia-ottmueller;Sylvia Ottmüller;;;1
 fs:sylvia-schenk;Sylvia Schenk;;;1
@@ -3217,7 +3217,7 @@ fs:theodor-schnarr;Theodor Schnarr;;;1
 fs:theresa-fidusek;Theresa Fidušek;;;1
 fs:theresa-krumrey;Theresa Krumrey;;;1
 n:theresa schmidt;Theresa Schmidt;;;1
-fs:theresa-schopper;Theresa Schopper;;134279;1
+fs:theresa-schopper;Theresa Schopper;Q1336537;134279;1
 fs:theresa-weiss;Theresa Weiß;;;1
 fs:theresia-crone;Theresia Crone;;;1
 n:thilo bode;Thilo Bode;;;1
@@ -3281,7 +3281,7 @@ n:tom krebs;Tom Krebs;;;1
 fs:tom-lenk;Tom Lenk;;;1
 fs:tommy-haeder;Tommy Haeder;;;1
 fs:toni-winkelmann;Toni Winkelmann;;;1
-fs:tony-blair;Tony Blair;;;1
+fs:tony-blair;Tony Blair;Q9545;;1
 fs:torben-braga;Torben Braga;;170159;1
 fs:torsten-herbst;Torsten Herbst;;31751;1
 fs:torsten-kleditzsch;Torsten Kleditzsch;;;1
@@ -3311,7 +3311,7 @@ n:ulrike döpfner;Ulrike Döpfner;;;1
 n:ulrike herrman;Ulrike Herrman;;;1
 fs:ulrike-holzgrabe;Ulrike Holzgrabe;;;1
 fs:ulrike-lorenz;Ulrike Lorenz;;;1
-fs:ulrike-scharf;Ulrike Scharf;;133725;1
+fs:ulrike-scharf;Ulrike Scharf;Q1525807;133725;1
 fs:ulrike-wilhelm;Ulrike Wilhelm;;;1
 fs:urban-wiesing;Urban Wiesing;;;1
 fs:ursula-marschall;Ursula Marschall;;;1
@@ -3414,7 +3414,7 @@ fs:yuval-noah-harari;Yuval Noah Harari;;;1
 fs:yves-kuhlmann;Yves Kuhlmann;;;1
 fs:yvonne-lissel;Yvonne Lissel;;;1
 fs:yvonne-magwas;Yvonne Magwas;;78793;1
-fs:yvonne-mosler;Yvonne Mosler;;181813;1
+fs:yvonne-mosler;Yvonne Mosler;Q132896284;181813;1
 fs:zarifa-ghafari;Zarifa Ghafari;;;1
 fs:zuhra-visnjic;Zuhra Visnjic;;;1
 n:des ibiza-videos;des Ibiza-Videos;;;1

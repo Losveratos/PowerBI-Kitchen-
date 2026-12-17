@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wer redet mit? · Gäste in Talkshows und Politik-Podcasts 2021 bis 2026</title>
+<meta name="description" content="10.040 Gastauftritte in 14 Talkshows und Podcasts seit September 2021: wer am Tisch sitzt, welche Parteien wie oft eingeladen werden und wer zu welchem Thema spricht. Eine Datenstory der Daten-WG.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Wer redet mit? Gäste in Talkshows und Politik-Podcasts">
+<meta property="og:description" content="Journalisten sitzen fast so oft am Tisch wie Politiker. Die AfD kommt selten vor, die Union seit der Wahl sehr oft. 10.040 Auftritte ausgewertet.">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/talkshow-story.html">
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/talkshow-story.html">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<style>
+/* Designsystem: Geschwister von zwei-heimaten.html, rhein-story.html und koelner-raser-story.html
+   (gleiche Flächen, Typo, Scrolly-Mechanik). Parteifarben für dunklen Grund aufgehellt. */
+:root{
+  --bg:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --muted-chart:#a3a19a;
+  --grid:#2c2c2a; --axis:#383835; --amber:#c2831a; --amber-soft:#f0b54a; --red:#e66767;
+  --card:rgba(20,21,23,.86); --ring:rgba(255,255,255,.14);
+  --sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink-2);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+b{color:var(--ink)}
+a{color:var(--ink-2)} a:hover{color:var(--ink)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 55% 50% at 50% 48%,rgba(13,13,13,.94) 0%,rgba(13,13,13,.7) 55%,rgba(13,13,13,0) 100%)}
+.hero-inner{position:relative;max-width:900px;padding:32px 24px;z-index:2}
+.hero-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber-soft);margin-bottom:22px}
+.hero h1{font-weight:750;font-size:clamp(40px,7.4vw,86px);line-height:1.04;color:var(--ink);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--amber-soft)}
+.hero-sub{margin:28px auto 0;max-width:660px;font-size:clamp(16px,2vw,19px)}
+.hero-meta{margin-top:40px;display:flex;gap:28px;justify-content:center;flex-wrap:wrap;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.hero-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.prose{max-width:660px;margin:0 auto;padding:80px 24px}
+.prose h2{font-weight:700;letter-spacing:-.015em;font-size:clamp(26px,3.4vw,36px);color:var(--ink);margin-bottom:18px;line-height:1.2}
+.prose p{margin-bottom:16px}
+.prose .lede{font-size:19px;color:var(--ink)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber-soft);margin-bottom:14px}
+.scrolly{position:relative}
+.graphic{position:sticky;top:0;height:100svh;display:flex;align-items:flex-start;justify-content:center;overflow:hidden;padding-top:2vh}
+.fig{position:relative;width:min(1100px,99vw)}
+.fig svg{display:block;width:100%;height:auto;background:var(--surface);border:1px solid var(--ring)}
+.fig-title{position:absolute;top:22px;left:28px;right:28px;pointer-events:none}
+.fig-title .t{font-weight:700;letter-spacing:-.015em;font-size:clamp(16px,2vw,21px);color:var(--ink)}
+.fig-title .s{font-family:var(--mono);font-size:12px;color:var(--muted-chart);margin-top:3px}
+.steps{position:relative;z-index:5;padding-bottom:4vh;pointer-events:none}
+.step{min-height:88svh;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4vh;pointer-events:none}
+.step-card{pointer-events:auto;width:min(440px,92vw);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ring);border-top:2px solid var(--amber);padding:22px 24px;opacity:.5;transition:opacity .45s ease;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.step.is-active .step-card{opacity:1}
+.step-card .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.step-card h3{color:var(--ink);font-size:20px;line-height:1.25;margin:6px 0 10px;letter-spacing:-.01em}
+.step-card p{font-size:15px;margin-bottom:10px}
+.step-card p:last-child{margin-bottom:0}
+.big{font-weight:700;color:var(--ink);font-size:1.08em}
+@media (min-width:1020px){
+  .scrolly{display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);column-gap:6px}
+  .graphic{grid-area:1/2;height:100vh;align-items:center;padding:0 20px 0 0}
+  .fig{width:100%;max-width:1400px}
+  .steps{grid-area:1/1;padding:0 0 6vh clamp(12px,2.5vw,36px)}
+  .step{min-height:80vh;align-items:center;justify-content:flex-start;padding-bottom:0}
+  .step-card{width:min(400px,100%)}
+}
+svg text{fill:var(--muted-chart);font-family:var(--mono);font-size:13px}
+svg text.lab{fill:var(--ink-2);font-family:var(--sans);font-size:14px}
+svg text.val{fill:var(--ink);font-weight:600}
+svg text.ttl{fill:var(--ink);font-family:var(--sans);font-weight:700;font-size:15px}
+svg .gridl{stroke:var(--grid)} svg .axis{stroke:var(--axis)}
+svg .fade{opacity:.18;transition:opacity .5s ease}
+svg g,svg rect,svg circle,svg line,svg path{transition:opacity .5s ease}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono);font-size:12px;color:var(--muted-chart);margin:10px 4px 0}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.limits{max-width:1000px;margin:0 auto;padding:0 24px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.limit-card{background:var(--surface);border:1px solid var(--ring);padding:20px}
+.limit-card h4{font-weight:700;color:var(--ink);font-size:16px;margin-bottom:8px}
+.limit-card p{font-size:13.5px;line-height:1.55}
+details.gloss{background:var(--surface);border:1px solid var(--ring);margin:10px 0}
+details.gloss>summary{cursor:pointer;list-style:none;font-weight:700;font-size:15px;color:var(--ink);padding:14px 18px}
+details.gloss>summary::-webkit-details-marker{display:none}
+details.gloss>summary::before{content:"▸ ";font-family:var(--mono);color:var(--amber-soft)}
+details.gloss[open]>summary::before{content:"▾ "}
+.gloss-body{padding:0 18px 16px;font-size:14px;line-height:1.6}
+.gloss-body p+p{margin-top:10px}
+.gloss-body ul{margin:10px 0 0;padding-left:18px}
+.cta{display:inline-block;font-family:var(--mono);font-size:13px;padding:11px 18px;border:1px solid var(--amber);color:var(--amber-soft);text-decoration:none;letter-spacing:.04em}
+.cta:hover{background:rgba(194,131,26,.14);color:var(--ink)}
+#tip{position:fixed;pointer-events:none;background:#222320;border:1px solid var(--ring);padding:8px 11px;font-family:var(--mono);font-size:12px;color:var(--ink);opacity:0;transition:opacity .15s ease;z-index:99;max-width:320px;line-height:1.55}
+footer{border-top:1px solid var(--grid);padding:44px 24px 60px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);line-height:2}
+.noscript{max-width:660px;margin:0 auto;padding:20px 24px;color:var(--red)}
+@media (max-width:760px){
+  svg text{font-size:29px} svg text.lab{font-size:31px} svg text.ttl{font-size:31px}
+  .step{min-height:100svh}
+  .fig{width:100vw;padding:0 6px;display:flex;flex-direction:column}
+  .fig .fig-title{position:static;order:-1;padding:58px 10px 8px}
+  .hero-meta{gap:10px 20px}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="mini"></script>
+<noscript><p class="noscript">Die Grafiken dieser Story brauchen JavaScript. Die Rohdaten stehen als CSV im Abschnitt Methodik.</p></noscript>
+
+<header class="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-vignette"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Eine Datenstory der Daten-WG</div>
+    <h1>Wer redet <em>mit?</em></h1>
+    <p class="hero-sub">Seit September 2021 habe ich jede Folge der großen Polittalks, dreier Regionaltalks und vier Politik-Podcasts erfasst.
+    <b>10.002 Gastauftritte</b> in 3.597 Folgen mit Gästen (von 4.772 Folgen insgesamt). Wer sitzt da am Tisch, für wen sprechen die Gäste, und wer wird zu welchem Thema eingeladen?</p>
+    <div class="hero-meta"><span><b>14</b> Formate</span><span><b>2.890</b> Personen</span><span><b>09/2021 bis 12/2026</b></span></div>
+  </div>
+  <div class="hero-scroll">scrollen ↓</div>
+</header>
+
+<section class="prose">
+  <div class="kicker">Prolog</div>
+  <h2>Die Runde am Abend</h2>
+  <p class="lede">Talkshows sind für viele der Ort, an dem Politik erklärt und gestritten wird.
+  Wer dort sitzt, prägt mit, welche Sicht auf ein Thema überhaupt vorkommt.</p>
+  <p>Ich habe für jede Folge die Gästeliste gesammelt, so wie die Sender ihre Gäste vorstellen:
+  „CDU, Bundestagsabgeordneter“, „Journalistin“, „Ökonom“. Dazu kamen die Themen der Folge, die Partei zum Sendetermin
+  und ob eine Organisation im Lobbyregister des Bundestags steht. Wie das genau läuft und wo es hakt, steht am Ende.</p>
+  <p>Ein <b>Auftritt</b> ist ein Gast in einer Folge. Wer zehnmal da war, zählt zehnmal. Gezählt wird, wie oft jemand am Tisch sitzt, nicht wie lange er redet. „n“ in den Grafiken ist die Zahl der Auftritte, auf die sich ein Anteil bezieht.</p>
+  <p>Drei Gruppen im Vergleich: die <b>bundesweiten Polittalks</b> von ARD und ZDF (Markus Lanz, maybrit illner, maischberger,
+  Anne Will, Caren Miosga, hart aber fair, Presseclub), <b>Regionaltalks</b> der Dritten (Fakt ist! vom MDR, Zur Sache Baden-Württemberg! vom SWR,
+  Jetzt red i vom BR) und <b>Podcasts</b> (Jung &amp; Naiv, Table.Today, Ronzheimer, Politik mit Anne Will).</p>
+</section>
+
+<!-- ================= AKT 1 ================= -->
+<section class="scrolly" data-act="1" id="akt-1">
+  <div class="graphic"><div class="fig" id="g1" data-step="-1">
+    <svg id="svg1" viewBox="0 0 1060 640" role="img" aria-label="Anteil der Rollen an allen Gastauftritten, je Format und je Sendung"></svg>
+    <div class="fig-title"><div class="t">Akt 1 · Wer sitzt am Tisch?</div><div class="s" id="g1s">Anteil an allen Gastauftritten · Rolle so, wie die Sendung den Gast vorstellt</div></div>
+  </div></div>
+  <div class="steps">
+    <div class="step" data-idx="0"><div class="step-card"><span class="n">Akt 1 / Schritt 1</span>
+      <h3>Fast so viele Journalisten wie Politiker</h3>
+      <p>In den bundesweiten Talks von ARD und ZDF kommen <span class="big">36,0 %</span> der Auftritte aus der Politik.
+      Gleich dahinter: <span class="big">34,4 %</span> Journalistinnen und Journalisten.</p>
+      <p>Wissenschaft stellt 14,3 %. Verbände, Unternehmen, Thinktanks, Zivilgesellschaft und Menschen, die ein Thema selbst betrifft, zusammen rund 6 %. Lanz und maischberger liefern zusammen 64 % aller Auftritte im Bund und prägen damit den Schnitt.</p>
+    </div></div>
+    <div class="step" data-idx="1"><div class="step-card"><span class="n">Akt 1 / Schritt 2</span>
+      <h3>Jede Sendung hat ihr Rezept</h3>
+      <p>Im <b>Presseclub</b> sitzen per Konzept fast nur Journalisten (nur 33 von 191 Folgen mit Gästeliste). Bei <b>maischberger</b> stellen sie fast die Hälfte der Gäste,
+      die Sendung arbeitet mit einer festen Kommentatorenrunde.</p>
+      <p><b>Anne Will</b> (56 % Politik) und <b>maybrit illner</b> (44 %) setzten stärker auf Politik. <b>Markus Lanz</b> holt am häufigsten die Wissenschaft dazu (22 %).</p>
+    </div></div>
+    <div class="step" data-idx="2"><div class="step-card"><span class="n">Akt 1 / Schritt 3</span>
+      <h3>Regional: mehr Betroffene, mehr Verbände</h3>
+      <p>In den Regionaltalks sitzen fast keine Journalisten. Dafür kommen Verbände, Unternehmen und Bürgerinnen deutlich häufiger zu Wort.
+      Bei <b>Jetzt red i</b> sind die Bürger das Publikum und fragen die Politik direkt.</p>
+      <p>Vorsicht bei den <b>Podcasts</b>: Dort fehlt oft eine Vorstellung, knapp ein Drittel der Gäste lässt sich keiner Rolle zuordnen. Die Feeds reichen teils nur bis 2023 oder 2024 zurück.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= AKT 2 ================= -->
+<section class="scrolly" data-act="2" id="akt-2">
+  <div class="graphic"><div class="fig" id="g2" data-step="-1">
+    <svg id="svg2" viewBox="0 0 1060 640" role="img" aria-label="Anteil der Parteien an Politiker-Auftritten in den bundesweiten Talks im Vergleich zum Zweitstimmenergebnis"></svg>
+    <div class="fig-title"><div class="t">Akt 2 · Parteien am Tisch und an der Urne</div><div class="s" id="g2s">Bundesweite Talks · nur Gäste aus der Politik mit belegter Partei · Punkt = Talkshow-Anteil, Strich = Anteil an den Zweitstimmen dieser sieben Parteien</div></div>
+  </div></div>
+  <div class="steps">
+    <div class="step" data-idx="0"><div class="step-card"><span class="n">Akt 2 / Schritt 1</span>
+      <h3>Vor der Wahl 2025: die Ampel am Tisch</h3>
+      <p>Bis zur Bundestagswahl am 23. Februar 2025 stellen <b>Grüne</b> (18,7 %) und <b>FDP</b> (15,5 %) mehr Politik-Gäste,
+      als ihr Ergebnis von 2021 erwarten ließe (16,1 und 12,5 % der Stimmen dieser sieben Parteien). Als Regierungsparteien erklären sie ihre Politik.</p>
+      <p>Die <b>AfD</b> kommt auf <span class="big">2,2 %</span> der Auftritte (35 von 1.609), bei 11,4 % der Stimmen.</p>
+    </div></div>
+    <div class="step" data-idx="1"><div class="step-card"><span class="n">Akt 2 / Schritt 2</span>
+      <h3>Nach der Wahl: Union und SPD vorn</h3>
+      <p>Seit der Wahl stellt die <b>Union</b> <span class="big">41,0 %</span> der Politik-Gäste, bei 29,9 % der Stimmen dieser Parteien.
+      Die <b>SPD</b> liegt mit 26,4 % noch deutlicher über ihrem Ergebnis (17,2 %). Die <b>FDP</b>, nicht mehr im Bundestag, kommt auf 3,8 %.</p>
+      <p>Die <b>AfD</b>, zweitstärkste Kraft, sitzt bei <span class="big">4,2 %</span> der Politik-Auftritte am Tisch (31 von 743), bei 21,8 % der Stimmen und 24,1 % der Sitze.</p>
+    </div></div>
+    <div class="step" data-idx="2"><div class="step-card"><span class="n">Akt 2 / Schritt 3</span>
+      <h3>Warum das kein Proporz sein muss</h3>
+      <p>Talkshows sind kein Parlament. Wer regiert, wird öfter gefragt. Wie oft die AfD eingeladen werden sollte, wird seit Jahren gestritten. Die Daten zeigen nur, wie groß der Abstand ist.</p>
+      <p>Grenzen: 7,7 % der Politik-Auftritte haben keine belegte Partei, darunter ausländische Politiker. Mitgezählt sind auch Landes-, Kommunal- und Europapolitik sowie ehemalige Amtsträger. Einzelne Fehlzuordnungen sind möglich, die Prüfliste ist offen.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= AKT 3 ================= -->
+<section class="scrolly" data-act="3" id="akt-3">
+  <div class="graphic"><div class="fig" id="g3" data-step="-1">
+    <svg id="svg3" viewBox="0 0 1060 640" role="img" aria-label="Die 20 häufigsten Gäste der bundesweiten Talks nach Zahl der Auftritte"></svg>
+    <div class="fig-title"><div class="t">Akt 3 · Die Dauergäste</div><div class="s">Bundesweite Talks · Auftritte seit 09/2021 · Farbe = Rolle</div></div>
+  </div></div>
+  <div class="steps">
+    <div class="step" data-idx="0"><div class="step-card"><span class="n">Akt 3 / Schritt 1</span>
+      <h3>78 Mal in gut fünf Jahren</h3>
+      <p>Häufigster Gast ist <b>Elmar Theveßen</b>, der ZDF-Korrespondent in Washington, mit <span class="big">78</span> Auftritten, fast immer bei Lanz.
+      Dahinter <b>Robin Alexander</b> von der „Welt“ mit 74.</p>
+    </div></div>
+    <div class="step" data-idx="1"><div class="step-card"><span class="n">Akt 3 / Schritt 2</span>
+      <h3>Die Erklärer</h3>
+      <p>Unter den 20 häufigsten Gästen sind neun aus dem Journalismus und einer aus der Wissenschaft (Carlo Masala).
+      Sie ordnen ein, statt Partei zu sein. Michael Bröcker und Helene Bubrowski moderieren außerdem selbst den Podcast Table.Today, hier zählen nur ihre Auftritte als Gäste im Fernsehen.</p>
+    </div></div>
+    <div class="step" data-idx="2"><div class="step-card"><span class="n">Akt 3 / Schritt 3</span>
+      <h3>Die Politik-Stammgäste</h3>
+      <p>Bei den Politikern führen <b>Norbert Röttgen</b> (66), <b>Karl Lauterbach</b> (63) und <b>Kevin Kühnert</b> (61).
+      Keiner der 20 häufigsten Gäste kommt aus der AfD, dem BSW oder der Linken.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= AKT 4 ================= -->
+<section class="scrolly" data-act="4" id="akt-4">
+  <div class="graphic"><div class="fig" id="g4" data-step="-1">
+    <svg id="svg4" viewBox="0 0 1060 640" role="img" aria-label="Themen der Folgen je Partei der Politik-Gäste"></svg>
+    <div class="fig-title"><div class="t">Akt 4 · Wer spricht zu welchem Thema?</div><div class="s">Bundesweite Talks · Politik-Gäste · Anteil der Auftritte einer Partei in Folgen zum Thema (eine Folge kann mehrere Themen haben)</div></div>
+  </div></div>
+  <div class="steps">
+    <div class="step" data-idx="0"><div class="step-card"><span class="n">Akt 4 / Schritt 1</span>
+      <h3>Jede Partei hat ihre Themen</h3>
+      <p>Je dunkler das Feld, desto öfter saß die Partei in Folgen zu diesem Thema. Regierung, Koalition und Wahlen sind für alle das Hauptthema.</p>
+    </div></div>
+    <div class="step" data-idx="1"><div class="step-card"><span class="n">Akt 4 / Schritt 2</span>
+      <h3>Die AfD sitzt vor allem in Folgen über die AfD</h3>
+      <p>24 von 66 AfD-Auftritten (36 %) fallen in Folgen über Rechtsextremismus oder die AfD selbst. Bei Union, SPD, Grünen und FDP sind es höchstens 5 %.
+      Zu Klima und Energie saß die AfD nur einmal am Tisch.</p>
+      <p>Vorsicht, kleine Zahlen. Und bei Lanz und maischberger beschreibt der Sendertext die Gäste, dort kann der AfD-Gast das Thema selbst auslösen. Ohne diese beiden Sendungen sind es 12 von 23.</p>
+    </div></div>
+    <div class="step" data-idx="2"><div class="step-card"><span class="n">Akt 4 / Schritt 3</span>
+      <h3>Krieg und Frieden: Linke, SPD und FDP</h3>
+      <p>Bei der <b>Linken</b> fällt fast jeder dritte Auftritt (30 %) in eine Folge über die Ukraine. Bei <b>SPD</b> und <b>FDP</b> ist es etwa jeder vierte (25 und 24 %).
+      Bei Klima und Energie liegen die <b>Grünen</b> vorn (17 %), knapp vor der FDP (15 %).</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= AKT 5 ================= -->
+<section class="scrolly" data-act="5" id="akt-5">
+  <div class="graphic"><div class="fig" id="g5" data-step="-1">
+    <svg id="svg5" viewBox="0 0 1060 640" role="img" aria-label="Anteil der Parteien an Politik-Auftritten je Halbjahr"></svg>
+    <div class="fig-title"><div class="t">Akt 5 · Vor und nach der Wahl</div><div class="s">Bundesweite Talks · Anteil an Politik-Auftritten mit Partei je Halbjahr · Linie = Bundestagswahl 23.02.2025</div></div>
+  </div></div>
+  <div class="steps">
+    <div class="step" data-idx="0"><div class="step-card"><span class="n">Akt 5 / Schritt 1</span>
+      <h3>Wer regiert, sitzt am Tisch</h3>
+      <p>Mit dem Regierungswechsel kippt das Bild. Die Union steigt von knapp einem Drittel auf rund zwei Fünftel der Politik-Gäste mit Partei, die SPD bleibt als Regierungspartei bei gut einem Viertel.
+      Die FDP fällt nach ihrem Ausscheiden aus dem Bundestag fast ganz weg, die Grünen sinken auf rund ein Siebtel.</p>
+    </div></div>
+    <div class="step" data-idx="1"><div class="step-card"><span class="n">Akt 5 / Schritt 2</span>
+      <h3>Die AfD im Zeitverlauf</h3>
+      <p>Die AfD liegt in jedem Halbjahr im einstelligen Bereich. Am höchsten ist ihr Anteil im zweiten Halbjahr 2026 mit 9 %, rund um die Landtagswahl in Sachsen-Anhalt.
+      Jeder Punkt fasst ein halbes Jahr mit 160 bis 270 Politik-Auftritten zusammen, damit Einzelfolgen das Bild nicht verzerren.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= AKT 6 ================= -->
+<section class="scrolly" data-act="6" id="akt-6">
+  <div class="graphic"><div class="fig" id="g6" data-step="-1">
+    <svg id="svg6" viewBox="0 0 1060 640" role="img" aria-label="Organisationen aus dem Lobbyregister nach Zahl der Auftritte"></svg>
+    <div class="fig-title"><div class="t">Akt 6 · Verbände und Lobby</div><div class="s">Alle Formate · Gäste, deren Organisation im Lobbyregister des Bundestags steht</div></div>
+  </div></div>
+  <div class="steps">
+    <div class="step" data-idx="0"><div class="step-card"><span class="n">Akt 6 / Schritt 1</span>
+      <h3>Schwer zu messen</h3>
+      <p>Bei mindestens <span class="big">112</span> von 10.002 Auftritten nennt die Sendung eine Organisation, die im Lobbyregister steht.
+      Vorn liegen der Sozialverband VdK, die Münchner Sicherheitskonferenz und der Paritätische Wohlfahrtsverband. Nicht mitgezählt sind Journalisten, auch wenn ihr Verlag eingetragen ist, sowie ehemalige Chefs, Betriebs- und Aufsichtsräte.</p>
+    </div></div>
+    <div class="step" data-idx="1"><div class="step-card"><span class="n">Akt 6 / Schritt 2</span>
+      <h3>Was das heißt und was nicht</h3>
+      <p>„Im Lobbyregister“ heißt nur: Die Organisation vertritt Interessen gegenüber Bundestag und Regierung und hat sich eingetragen.
+      Das ist keine Wertung. Große Gewerkschaften und kommunale Spitzenverbände fehlen im Register, Stiftungen und Medienhäuser stehen teils drin.</p>
+      <p>Und die Zahl ist eine Untergrenze: Wird ein Gast nur als „Ökonom“ vorgestellt, sehe ich nicht, wer ihn bezahlt.</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="prose" id="explorer-cta">
+  <div class="kicker">Selbst suchen</div>
+  <h2>Deine Sendung, deine Partei, dein Gast</h2>
+  <p>Im <b>Talkshow-Explorer</b> kannst du alle 10.002 Auftritte selbst filtern: nach Sendung, Zeitraum, Partei, Rolle, Thema und Person.
+  Geführte Touren zeigen die Befunde dieser Story Schritt für Schritt.</p>
+  <p><a class="cta" href="talkshow-explorer.html">Zum Talkshow-Explorer →</a></p>
+</section>
+
+<section class="prose" id="methodik">
+  <div class="kicker">Methodik</div>
+  <h2>So ist die Auswertung entstanden</h2>
+  <details class="gloss"><summary>Quellen</summary><div class="gloss-body">
+    <p><b>Gäste der TV-Talks:</b> Episodenführer von <a href="https://www.fernsehserien.de">fernsehserien.de</a>, der die Gästetexte der Sender übernimmt
+    (markiert mit „Text: ZDF“, „Text: ARD“). So sind auch Folgen erfasst, die die Mediatheken schon gelöscht haben.</p>
+    <p><b>Podcasts:</b> die öffentlichen RSS-Feeds. Gäste erkenne ich aus Titel und Beschreibung („Mit …“). Die Feeds von Ronzheimer (ab 08/2023),
+    Table.Today (ab 01/2024) und Politik mit Anne Will (ab 04/2024) reichen nicht weiter zurück.</p>
+    <p><b>Partei und Mandat:</b> die Vorstellung durch die Sendung („CDU, Bundestagsabgeordneter“), sonst die Angabe derselben Person aus anderen Folgen, wenn sie nie wechselt. Wikidata und <a href="https://www.abgeordnetenwatch.de/api">abgeordnetenwatch</a> habe ich abgefragt, sie ergänzen aber kaum etwas. „parteilos“ und frühere Parteien („zuvor Grüne“) zählen nicht als Mitgliedschaft. <b>Lobby:</b> <a href="https://www.lobbyregister.bundestag.de/informationen-und-hilfe/open-data-1049716">Lobbyregister des Bundestags</a> (API V2, 7.014 Einträge, Stand 17.12.2026).
+    <b>Wahlergebnisse:</b> Bundeswahlleiterin, Zweitstimmen <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2021/ergebnisse/bund-99.html">2021</a> und <a href="https://www.bundeswahlleiterin.de/bundestagswahlen/2025/ergebnisse/bund-99.html">2025</a>.</p>
+  </div></details>
+  <details class="gloss"><summary>Regeln</summary><div class="gloss-body">
+    <ul>
+      <li><b>Partei</b> nur, wenn sie zum Sendetermin belegt ist. Sonst „unbekannt“ oder, bei Gästen ohne Politikrolle, „ohne Parteiangabe“. CDU und CSU zählen zusammen als Union.</li>
+      <li><b>Rolle:</b> eine Hauptrolle je Auftritt, aus der Vorstellung durch die Sendung, per Regeln. Ohne Vorstellung (Podcasts) aus dem Folgentext oder anderen Auftritten derselben Person.</li>
+      <li><b>Themen:</b> 13 Themenfelder per Stichwortregeln auf Titel und Beschreibung, bis zu drei je Folge. Die Gästevorstellung wird vorher herausgeschnitten. 764 Folgen bleiben ohne Thema.</li>
+      <li><b>Moderation</b> zählt nicht als Gast. Zugeschaltete Gäste zählen mit.</li>
+      <li>Nur öffentliche Personen in öffentlicher Rolle. Keine Fotos, keine privaten Angaben.</li>
+    </ul>
+  </div></details>
+  <details class="gloss"><summary>Grenzen</summary><div class="gloss-body">
+    <ul>
+      <li>Vom Presseclub hat der Episodenführer nur für wenige Folgen Gästelisten. Phoenix Runde, „Wir müssen reden!“ (rbb) und „Zur Sache Rheinland-Pfalz!“ fehlen mangels Quelle.</li>
+      <li>Rollen und Themen sind regelbasiert. Unsichere Fälle stehen in einer offenen <a href="talkshows/data/export/review_queue.csv">Prüfliste</a> (1.274 Fälle). Korrekturhinweise gern über das <a href="impressum.html">Impressum</a>.</li>
+      <li>Ein Peer-Review mit sieben Rollen hat Version 1 geprüft. Danach korrigiert: Rollen aus dem Text des Nachbargastes, Parteien von Nicht-Politikern und Parteilosen, falsche Lobbyregister-Treffer, Namensdubletten.</li>
+      <li>Häufigkeit ist nicht Redezeit. Ein Gast kann eine Minute zugeschaltet sein oder die ganze Sendung prägen.</li>
+    </ul>
+  </div></details>
+  <p style="margin-top:18px">Rohdaten als CSV: <a href="talkshows/data/export/appearances.csv">Auftritte</a> · <a href="talkshows/data/export/episodes.csv">Folgen</a> ·
+  <a href="talkshows/data/export/people.csv">Personen</a> · <a href="talkshows/data/export/organisations.csv">Organisationen</a></p>
+</section>
+
+<footer>Daten-WG Knowledge Kitchen · Stand 17.12.2026 · Quellen: fernsehserien.de (Sendertexte), RSS der Podcasts, Lobbyregister des Bundestags, abgeordnetenwatch, Wikidata, Bundeswahlleiterin</footer>
+<div id="tip"></div>
+
+<script src="talkshows/talkshow-data.js"></script>
+<script>
+"use strict";
+const T = window.TALK;
+const NS = "http://www.w3.org/2000/svg";
+const PARTY_COL = {Union:"#d9d9d4",SPD:"#e5484d",Grüne:"#5cb85c",FDP:"#f2d400",AfD:"#2fa8e0",Linke:"#d0508f",BSW:"#b07acc"};
+const ROLE_COL = {"Politik":"#c2831a","Journalismus":"#3987e5","Wissenschaft":"#4fb39a","Verband/Unternehmen":"#e66767",
+  "Thinktank/Stiftung":"#b07acc","Zivilgesellschaft":"#8cc152","Bürger/Betroffene":"#f0b54a","Kultur/Sport/Unterhaltung":"#86b6ef","Sonstiges":"#55544f"};
+const BIG = ["Union","SPD","Grüne","FDP","AfD","Linke","BSW"];
+const mobile = () => window.matchMedia("(max-width:760px)").matches;
+const fmt = (v,d=1) => v.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+function el(tag, attrs={}, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, s, cls="", anchor="start", extra={}){ const t=el("text",{x,y,class:cls,"text-anchor":anchor,...extra},parent); t.textContent=s; return t; }
+const tip=document.getElementById("tip");
+function tipOn(e,html){ tip.innerHTML=html; tip.style.opacity=1; const x=Math.min(e.clientX+14, innerWidth-330); tip.style.left=x+"px"; tip.style.top=(e.clientY+14)+"px"; }
+function tipOff(){ tip.style.opacity=0; }
+function hover(node, html){ node.addEventListener("mousemove",e=>tipOn(e,html)); node.addEventListener("mouseleave",tipOff); node.addEventListener("click",e=>tipOn(e,html)); }
+
+// ---------- Datenzugriff ----------
+const EP=T.episodes, APPS=T.apps, SH=T.shows;
+const kindOf = a => SH[EP[a[0]][1]].kind;
+const showOf = a => SH[EP[a[0]][1]];
+const dayOf = a => EP[a[0]][0];
+const party = a => T.parties[a[2]];
+const role = a => T.roles[a[3]];
+const TVB = APPS.filter(a=>kindOf(a)==="tv_bund");
+const POL = TVB.filter(a=>role(a)==="Politik");
+function shares(rows, key, cats){ const c={}; rows.forEach(a=>{const k=key(a); c[k]=(c[k]||0)+1;}); const n=rows.length; return {n, c, s:Object.fromEntries(cats.map(k=>[k,n?100*(c[k]||0)/n:0]))}; }
+
+// ---------- Hero: ein Punkt je Auftritt ----------
+(function hero(){
+  const cv=document.getElementById("heroCanvas"), ctx=cv.getContext("2d");
+  function draw(){ const w=cv.width=cv.clientWidth*devicePixelRatio, h=cv.height=cv.clientHeight*devicePixelRatio;
+    const n=APPS.length, cols=Math.ceil(Math.sqrt(n*w/h)), rows=Math.ceil(n/cols), s=Math.min(w/cols,h/rows);
+    APPS.forEach((a,i)=>{ ctx.fillStyle=ROLE_COL[role(a)]; ctx.globalAlpha=.75; ctx.fillRect((i%cols)*s, Math.floor(i/cols)*s, s*.7, s*.7); }); }
+  draw(); addEventListener("resize",()=>{ clearTimeout(cv._t); cv._t=setTimeout(draw,200); });
+})();
+
+// ---------- Akt 1: Rollen-Mix ----------
+const act1=(function(){
+  const svg=document.getElementById("svg1"), g=document.getElementById("g1");
+  function rows(step){
+    if(step===0) return [{label:"Bundesweite Talks",apps:TVB}];
+    if(step===1) return SH.filter(s=>s.kind==="tv_bund").map(s=>({label:s.name,apps:TVB.filter(a=>showOf(a)===s)})).filter(r=>r.apps.length>50)
+      .sort((a,b)=>shares(b.apps,role,T.roles).s.Journalismus-shares(a.apps,role,T.roles).s.Journalismus);
+    return [{label:"Bundesweite Talks",apps:TVB}, ...SH.filter(s=>s.kind==="tv_regional").map(s=>({label:s.name,apps:APPS.filter(a=>showOf(a)===s)})),
+      {label:"Podcasts (alle vier)",apps:APPS.filter(a=>kindOf(a)==="podcast")}];
+  }
+  function step(i){
+    g.dataset.step=i; svg.innerHTML=""; svg.setAttribute("viewBox","0 0 1060 "+(mobile()?740:640));
+    const R=rows(i), m=mobile(), x0=m?330:260, x1=1020, top=m?150:120, rowH=Math.min(m?80:62,(600-top)/R.length), bh=rowH*.62;
+    R.forEach((r,j)=>{ const {s,n}=shares(r.apps,role,T.roles); const y=top+j*rowH; let x=x0;
+      txt(svg,x0-14,y+bh/2+5,r.label,"lab","end"); txt(svg,x0-14,y+bh/2+(m?30:22),`n = ${n.toLocaleString("de-DE")}`,"","end",{style:"font-size:"+(m?26:11)+"px"});
+      T.roles.forEach(k=>{ const w=(x1-x0)*s[k]/100; if(w<=0) return; const rc=el("rect",{x,y,width:Math.max(w-1,0),height:bh,fill:ROLE_COL[k]},svg);
+        hover(rc,`<b>${r.label}</b><br>${k}: ${fmt(s[k])} %`);
+        if(w>46) txt(svg,x+w/2,y+bh/2+5,fmt(s[k],0)+" %","val","middle",{style:"fill:#0d0d0d;font-size:"+(m?24:12)+"px"}); x+=w; });
+    });
+    const ly=top+R.length*rowH+18; let lx=x0;
+    const fs=m?27:12, cwid=fs*.62; let lyy=ly; lx=m?40:x0;
+    T.roles.forEach(k=>{ const w=fs+8+k.length*cwid+22; if(lx+w>x1+20){ lx=m?40:x0; lyy+=fs+10; }
+      el("rect",{x:lx,y:lyy,width:fs-1,height:fs-1,fill:ROLE_COL[k]},svg); txt(svg,lx+fs+6,lyy+fs-2,k,"",'start',{style:"font-size:"+fs+"px"}); lx+=w; });
+  }
+  return {step};
+})();
+
+// ---------- Akt 2: Parteien vs. Zweitstimmen ----------
+const act2=(function(){
+  const svg=document.getElementById("svg2"), g=document.getElementById("g2");
+  const known = rows => rows.filter(a=>BIG.includes(party(a)));
+  const pre=shares(known(POL.filter(a=>dayOf(a)<=T.meta.election_day)),party,BIG), post=shares(known(POL.filter(a=>dayOf(a)>T.meta.election_day)),party,BIG);
+  function step(i){
+    g.dataset.step=i; svg.innerHTML=""; svg.setAttribute("viewBox","0 0 1060 "+(mobile()?740:640));
+    const m=mobile(), x0=m?190:170, x1=1010, top=m?170:150, rowH=(595-top)/BIG.length, max=45, X=v=>x0+(x1-x0)*v/max;
+    for(let v=0;v<=max;v+=5){ el("line",{x1:X(v),x2:X(v),y1:top-14,y2:top+rowH*BIG.length-20,class:"gridl"},svg); txt(svg,X(v),top-22,v+" %","","middle"); }
+    const per = i===0? {sh:pre, el:T.elections["2021"], lab:"bis 23.02.2025 · Wahl 2021"} : {sh:post, el:T.elections["2025"], lab:"seit 24.02.2025 · Wahl 2025"};
+    txt(svg,x1,m?720:628,per.lab+` · n = ${per.sh.n.toLocaleString("de-DE")} Auftritte`,"","end",{style:"font-size:"+(m?26:12)+"px"});
+    const vsum=BIG.reduce((t,p)=>t+(per.el.votes[p]||0),0);
+    BIG.forEach((p,j)=>{ const y=top+j*rowH+rowH/2-10, talk=per.sh.s[p], raw=per.el.votes[p], vote=raw==null?null:100*raw/vsum, seat=100*(per.el.seats[p]||0)/per.el.seats_total;
+      const fade = i===2 && !["AfD","Union","FDP"].includes(p);
+      const grp=el("g",{class:fade?"fade":""},svg);
+      txt(grp,x0-16,y+5,p,"lab","end");
+      if(vote!=null){ el("line",{x1:X(Math.min(talk,vote)),x2:X(Math.max(talk,vote)),y1:y,y2:y,stroke:PARTY_COL[p],"stroke-width":3,opacity:.45},grp);
+        el("rect",{x:X(vote)-2,y:y-14,width:4,height:28,fill:"#fff"},grp); }
+      const c=el("circle",{cx:X(talk),cy:y,r:m?14:9,fill:PARTY_COL[p]},grp);
+      hover(c,`<b>${p}</b><br>Talkshow-Anteil: ${fmt(talk)} % (${per.sh.c[p]} von ${per.sh.n})<br>Anteil an den Stimmen der sieben Parteien: ${vote==null?"nicht angetreten":fmt(vote)+" %"}<br>Zweitstimmen gesamt: ${raw==null?"":fmt(raw,2)+" %"}<br>Sitzanteil: ${fmt(seat)} %`);
+      txt(grp,X(talk)+(talk>=(vote??0)?16:-16),y-12,fmt(talk)+" %","val",talk>=(vote??0)?"start":"end");
+    });
+    txt(svg,m?20:x0,m?680:600,"● Anteil an Politik-Auftritten   ▮ Anteil an den Zweitstimmen der sieben Parteien","","start",{style:"font-size:"+(m?24:12)+"px"});
+  }
+  return {step:i=>step(Math.min(i,2))};
+})();
+
+// ---------- Akt 3: Dauergäste ----------
+const act3=(function(){
+  const svg=document.getElementById("svg3"), g=document.getElementById("g3");
+  const cnt={}, rc={}; TVB.forEach(a=>{ cnt[a[1]]=(cnt[a[1]]||0)+1; (rc[a[1]]=rc[a[1]]||{})[role(a)]=(rc[a[1]][role(a)]||0)+1; });
+  const top20=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,20).map(([p,n])=>{ const r=Object.entries(rc[p]).sort((a,b)=>b[1]-a[1])[0][0]; return {name:T.people[p],n,role:r}; });
+  function step(i){
+    g.dataset.step=i; svg.innerHTML=""; svg.setAttribute("viewBox","0 0 1060 "+(mobile()?1400:640));
+    const m=mobile(), x0=m?440:250, x1=m?960:1000, top=m?30:100, rowH=((m?1390:615)-top)/20, max=80;
+    top20.forEach((d,j)=>{ const y=top+j*rowH, fade=(i===1&&d.role!=="Journalismus"&&d.role!=="Wissenschaft")||(i===2&&d.role!=="Politik");
+      const grp=el("g",{class:fade?"fade":""},svg);
+      txt(grp,x0-12,y+rowH*.62,m?d.name.replace(/^(\S)\S*(?:-(\S)\S*)?\s/,(x,a,b2)=>a+"."+(b2?"-"+b2+".":"")+" "):d.name,"lab","end",{style:m?"":"font-size:13.5px"});
+      const r=el("rect",{x:x0,y:y+2,width:(x1-x0)*d.n/max,height:rowH-6,fill:ROLE_COL[d.role]},grp);
+      hover(r,`<b>${d.name}</b><br>${d.n} Auftritte · ${d.role}`);
+      txt(grp,x0+(x1-x0)*d.n/max+8,y+rowH*.62,d.n,"val");
+    });
+  }
+  return {step};
+})();
+
+// ---------- Akt 4: Themen × Partei ----------
+const SHORT_T={"Regierung, Parteien, Wahlen":"Regierung","USA und Weltpolitik":"USA, Welt","Ukraine und Russland":"Ukraine","Wirtschaft und Finanzen":"Wirtschaft",
+  "Klima und Energie":"Klima","Gesellschaft, Medien, Kultur":"Gesellschaft","Soziales und Rente":"Soziales","Rechtsextremismus und AfD":"Rechtsextr./AfD",
+  "Innere Sicherheit":"Sicherheit","Gesundheit und Corona":"Gesundheit","Bundeswehr und Verteidigung":"Bundeswehr"};
+const act4=(function(){
+  const svg=document.getElementById("svg4"), g=document.getElementById("g4");
+  const rows=POL.filter(a=>BIG.includes(party(a)));
+  const tot={}, mat={}; rows.forEach(a=>{ const p=party(a); tot[p]=(tot[p]||0)+1; EP[a[0]][3].forEach(t=>{ (mat[p]=mat[p]||{})[t]=(mat[p][t]||0)+1; }); });
+  function step(i){
+    g.dataset.step=i; svg.innerHTML=""; svg.setAttribute("viewBox","0 0 1060 "+(mobile()?1300:640));
+    const m=mobile(), x0=m?330:300, x1=1040, top=m?70:150, cw=(x1-x0)/BIG.length, rh=((m?1290:610)-top)/T.topics.length;
+    BIG.forEach((p,k)=>txt(svg,x0+k*cw+cw/2,top-14,m?p.slice(0,3):p,"lab","middle",m?{style:"font-size:30px"}:{}));
+    T.topics.forEach((t,j)=>{ txt(svg,x0-10,top+j*rh+rh*.6,m?(SHORT_T[t]||t):t,"","end",{style:m?"font-size:31px":"font-size:12px"});
+      BIG.forEach((p,k)=>{ const cnt=(mat[p]||{})[j]||0, v=100*cnt/tot[p], small=cnt<5; const fade=(i===1&&p!=="AfD")||(i===2&&!["Linke","FDP","Grüne"].includes(p));
+        const r=el("rect",{x:x0+k*cw+1,y:top+j*rh+1,width:cw-2,height:rh-2,fill:small?"#3a3a37":PARTY_COL[p],"fill-opacity":small?.5:Math.min(.08+v/40,1),class:fade?"fade":""},svg);
+        hover(r,`<b>${p}</b> · ${t}<br>${cnt} von ${tot[p]} Auftritten (${fmt(v,0)} %)${small?"<br>unter 5 Fällen, nicht eingefärbt":""}`);
+        if(!fade && !small && (v>=10)) txt(svg,x0+k*cw+cw/2,top+j*rh+rh*.66,fmt(v,0),"val","middle",{style:"font-size:"+(m?20:11)+"px;fill:"+(v>25?"#0d0d0d":"#fff")});
+      }); });
+  }
+  return {step};
+})();
+
+// ---------- Akt 5: Quartale ----------
+const act5=(function(){
+  const svg=document.getElementById("svg5"), g=document.getElementById("g5");
+  const q=d=>d.slice(0,4)+"-H"+(+d.slice(5,7)<=6?1:2);
+  const byQ={}; POL.filter(a=>BIG.includes(party(a))).forEach(a=>{ const k=q(dayOf(a)); (byQ[k]=byQ[k]||[]).push(a); });
+  const Q=Object.keys(byQ).sort();
+  const lines=["Union","SPD","Grüne","FDP","AfD","Linke"];
+  function step(i){
+    g.dataset.step=i; svg.innerHTML=""; svg.setAttribute("viewBox","0 0 1060 "+(mobile()?740:640));
+    const m=mobile(), x0=80, x1=m?900:960, top=m?170:120, y1=580, max=50, X=j=>x0+(x1-x0)*j/(Q.length-1), Y=v=>y1-(y1-top)*v/max;
+    for(let v=0;v<=max;v+=10){ el("line",{x1:x0,x2:x1,y1:Y(v),y2:Y(v),class:"gridl"},svg); txt(svg,x0-10,Y(v)+4,v+" %","","end"); }
+    Q.forEach((k,j)=>{ if(k.endsWith("H1")) txt(svg,X(j),y1+(m?34:24),k.slice(0,4),"","middle"); });
+    const ej=Q.indexOf("2025-H1")+.2; if(ej>=0){ el("line",{x1:X(ej),x2:X(ej),y1:top-10,y2:y1,stroke:"#fff","stroke-dasharray":"4 4",opacity:.6},svg); txt(svg,X(ej)+6,top-14,"Wahl 23.02.2025","",'start'); }
+    lines.forEach(p=>{ const pts=Q.map((k,j)=>[X(j),Y(shares(byQ[k],party,BIG).s[p])]); const fade=i===1&&p!=="AfD";
+      el("path",{d:"M"+pts.map(p=>p.join(",")).join("L"),fill:"none",stroke:PARTY_COL[p],"stroke-width":p==="AfD"&&i===1?4:2.5,class:fade?"fade":""},svg);
+      const last=pts[pts.length-1]; txt(svg,last[0]+8,last[1]+4,p,"lab","start",{class:"lab"+(fade?" fade":""),style:"fill:"+PARTY_COL[p]});
+      pts.forEach((pt,j)=>{ const c=el("circle",{cx:pt[0],cy:pt[1],r:m?8:4,fill:PARTY_COL[p],class:fade?"fade":""},svg);
+        hover(c,`<b>${p}</b> · ${Q[j]}<br>${fmt(shares(byQ[Q[j]],party,BIG).s[p])} % von ${byQ[Q[j]].length} Politik-Auftritten`); });
+    });
+  }
+  return {step};
+})();
+
+// ---------- Akt 6: Lobby ----------
+const act6=(function(){
+  const svg=document.getElementById("svg6"), g=document.getElementById("g6");
+  const cnt={}; APPS.forEach(a=>{ if(a[4]>=0) cnt[a[4]]=(cnt[a[4]]||0)+1; });
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([o,n])=>({name:T.orgs[o][0].replace(/\s*(gemeinnützige GmbH|e\.\s?V\.)\s*/g," ").trim(),sector:T.orgs[o][1],n}));
+  function step(i){
+    g.dataset.step=i; svg.innerHTML=""; svg.setAttribute("viewBox","0 0 1060 "+(mobile()?1250:640));
+    const m=mobile(), x0=m?560:470, x1=1000, y0=m?110:110, rowH=((m?1230:600)-y0)/top.length, max=Math.max(...top.map(d=>d.n));
+    top.forEach((d,j)=>{ const y=y0+j*rowH; const short=d.name.length>(m?30:52)?d.name.slice(0,m?29:51)+"…":d.name;
+      txt(svg,x0-12,y+rowH*.62,short,"lab","end",{style:m?"":"font-size:13px"});
+      const r=el("rect",{x:x0,y:y+3,width:(x1-x0-40)*d.n/max,height:rowH-8,fill:i===1&&/Unternehmen|Stiftung|Privatrecht/.test(d.sector)?"#c2831a":"#e66767"},svg);
+      hover(r,`<b>${d.name}</b><br>${d.n} Auftritte<br>Register: ${d.sector}`); txt(svg,x0+(x1-x0-40)*d.n/max+8,y+rowH*.62,d.n,"val"); });
+    if(i===1){ const fs=m?20:12; el("rect",{x:x0,y:y0-40,width:fs,height:fs,fill:"#e66767"},svg); txt(svg,x0+fs+6,y0-40+fs-1,"Verband, Gewerkschaft, Verein","","start",{style:"font-size:"+fs+"px"});
+      el("rect",{x:x0,y:y0-40+fs+8,width:fs,height:fs,fill:"#c2831a"},svg); txt(svg,x0+fs+6,y0-40+2*fs+7,"Unternehmen, Stiftung","","start",{style:"font-size:"+fs+"px"}); }
+  }
+  return {step};
+})();
+
+// ---------- Scroll-Steuerung (wie zwei-heimaten.html) ----------
+const ACTS={1:act1,2:act2,3:act3,4:act4,5:act5,6:act6};
+const io=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(!e.isIntersecting) return;
+  const st=e.target, act=st.closest(".scrolly").dataset.act, idx=+st.dataset.idx;
+  st.parentElement.querySelectorAll(".step").forEach(s=>s.classList.toggle("is-active",s===st)); ACTS[act].step(idx); }); },{rootMargin:"-42% 0px -42% 0px"});
+document.querySelectorAll(".step").forEach(s=>io.observe(s));
+Object.values(ACTS).forEach(a=>a.step(0));
+addEventListener("resize",()=>{ clearTimeout(window._rs); window._rs=setTimeout(()=>{ for(const k in ACTS){ ACTS[k].step(Math.max(+document.getElementById("g"+k).dataset.step,0)); } },250); });
+</script>
+</body>
+</html>

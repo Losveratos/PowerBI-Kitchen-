@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talkshow-Explorer · Gäste in Polittalks und Podcasts seit 2021 · Daten-WG</title>
+<meta name="description" content="Alle 10.040 Gastauftritte in 14 Polittalks und Politik-Podcasts seit September 2021 selbst filtern: nach Sendung, Zeitraum, Partei, Rolle, Thema und Person. Mit geführten Geschichten und Vergleich.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Talkshow-Explorer: Wer sitzt am Tisch?">
+<meta property="og:description" content="10.040 Gastauftritte in Talkshows und Podcasts, filterbar nach Sendung, Partei, Rolle, Thema und Person. Mit Geschichten zum Durchklicken.">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/talkshow-explorer.html">
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/talkshow-explorer.html">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/fonts/fraunces/fraunces.css">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<style>
+/* Aufbau wie wohlstandsatlas.html: Satz mit dem Befund, Geschichten, Filter, dann die Panels.
+   Alles rechnet live aus talkshows/talkshow-data.js, keine Bibliothek. */
+:root{
+  --bg:#FAFAF7; --surface:#FFFFFF; --ink:#0F1E2E; --muted:#475569; --line:#DEDBD2; --track:#EEECE6;
+  --sel:#C25A2D; --grp:#6B4FB8; --warn:#9A3F12;
+  --p-union:#2B2B2B; --p-spd:#D7121F; --p-gruene:#3F8F27; --p-fdp:#C9A800; --p-afd:#0A8CC9; --p-linke:#BE3075; --p-bsw:#7D254F;
+  --display:"Fraunces",ui-serif,Georgia,serif;
+  --body:"Geist",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1720; --surface:#16202B; --ink:#E6ECF1; --muted:#9AA8B5; --line:#2A3744; --track:#1E2A36;
+  --sel:#EE8A57; --grp:#AE97F2; --warn:#F0A36B;
+  --p-union:#D9D9D9; --p-spd:#F0565F; --p-gruene:#6CC24A; --p-fdp:#F2D33B; --p-afd:#38B6F0; --p-linke:#E2669E; --p-bsw:#C77DA4; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:58px 40px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+header{display:grid;gap:6px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,4.5vw,2.3rem);letter-spacing:-.02em;margin:0;line-height:1.05}
+.lead{font-size:clamp(1rem,2.4vw,1.2rem);margin:0;max-width:66ch;text-wrap:pretty}
+.lead b{font-weight:600}
+.sub{color:var(--muted);font-size:.8rem;margin:0}
+.kc-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.kc-eyebrow a{color:inherit}
+.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;align-items:center}
+.row::-webkit-scrollbar{display:none}
+@media (max-width:700px){.row.scroll{-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent);padding-right:28px}}
+.lab{flex:none;font:600 .68rem var(--body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-right:2px;min-width:68px}
+.chip{flex:none;font:500 .82rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.grp[aria-pressed="true"]{background:var(--grp);border-color:var(--grp);color:#fff}
+.chip.story{border-style:dashed}
+.chip.story[aria-pressed="true"]{border-style:solid;background:var(--sel);border-color:var(--sel);color:#fff}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+.search{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.search input,.search select{font:500 .85rem var(--body);padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);min-width:0}
+.search input{flex:1 1 220px;max-width:360px}
+.reset{font:500 .78rem var(--body);background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
+.storybox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sel);border-radius:10px;padding:14px 16px;display:grid;gap:6px}
+.storybox[hidden]{display:none}
+.storybox{position:sticky;top:54px;z-index:20;box-shadow:0 8px 28px rgba(0,0,0,.18);max-height:46vh;overflow:auto}
+@media (max-width:700px){.storybox{position:fixed;top:auto;bottom:0;left:0;right:0;border-radius:12px 12px 0 0;max-height:38vh;border-left-width:1px;border-top:4px solid var(--sel)}
+  body.touring{padding-bottom:40vh} .chip{padding:11px 14px} .br{min-height:40px} .sbar{height:34px} .storybox .nav button{padding:10px 16px}}
+@media (max-width:700px){.storybox{padding:10px 12px;gap:4px}.storybox h2{font-size:1rem}.storybox p{font-size:.88rem}}
+.storybox .k{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sel)}
+.storybox h2{font:700 1.15rem var(--display);margin:0}
+.storybox p{margin:0;max-width:78ch}
+.storybox .nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.storybox .nav button{font:500 .82rem var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.storybox .nav button.primary{background:var(--sel);border-color:var(--sel);color:#fff}
+.storybox .nav button:disabled{opacity:.4;cursor:default}
+.storybox .nav .x{border:0;background:none;text-decoration:underline;color:var(--muted);padding:6px 4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;min-width:0;align-content:start}
+.panel.wide{grid-column:1/-1}
+.panel{scroll-margin-top:260px}
+@media (max-width:700px){.panel{scroll-margin-top:60px}}
+.panel.hl{box-shadow:0 0 0 2px var(--sel)}
+.panel h3{font:600 .76rem var(--body);margin:0;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.panel .note{font-size:.78rem;color:var(--muted);margin:0}
+.panel .note b{color:var(--ink);font-weight:600}
+.stack{display:grid;gap:8px}
+.stack .lbl{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.stack .lbl b{color:var(--ink);font-weight:600}
+.sbar{display:flex;height:26px;border-radius:5px;overflow:hidden;background:var(--track)}
+.sbar button{border:0;padding:0;height:100%;cursor:pointer;font:600 .7rem var(--mono);color:#0d0d0d;overflow:hidden;white-space:nowrap;min-width:0}
+.sbar button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:-2px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.75rem;color:var(--muted)}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.bars{display:grid;gap:5px}
+.br{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:.84rem;background:none;border:0;color:var(--ink);padding:2px 0;text-align:left;cursor:pointer;width:100%;font-family:var(--body)}
+.br:hover .nm{text-decoration:underline}
+.br[aria-pressed="true"] .nm{font-weight:700}
+.br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .nm small{color:var(--muted);font-size:.74rem}
+.br .tr{position:relative;height:16px;background:var(--track);border-radius:3px}
+.br .tr .a{position:absolute;left:0;top:0;height:100%;border-radius:3px}
+.br .tr .b{position:absolute;left:0;bottom:-5px;height:4px;background:var(--grp);border-radius:2px}
+.br .tr .v{position:absolute;top:-3px;width:3px;height:22px;background:var(--ink);border-radius:1px}
+.br .tr .v.old{background:none;border:1.5px dashed var(--muted);width:0}
+.br .num{font:500 .78rem var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.br .num small{display:block;color:var(--grp);font-size:.7rem}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.eps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.eps li{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 12px;font-size:.86rem}
+.eps .d{font:500 .76rem var(--mono);color:var(--muted)}
+.eps .t{font-weight:600}
+.eps .g{grid-column:2;color:var(--muted);font-size:.8rem}
+.eps .g mark{background:none;color:var(--ink);font-weight:600}
+.eps a{color:var(--muted);font-size:.76rem}
+.more{font:500 .82rem var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;justify-self:start}
+.tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:.78rem;box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:50;max-width:280px}
+.tip[hidden]{display:none}
+footer{color:var(--muted);font-size:.78rem;margin-top:10px;max-width:90ch}
+footer a{color:inherit}
+.empty{color:var(--muted);font-size:.86rem;margin:0}
+</style>
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="mini"></script>
+<div class="wrap">
+  <header>
+    <p class="kc-eyebrow"><a href="talkshow-story.html">Datenstory „Wer redet mit?“</a> · Daten-WG Knowledge Kitchen</p>
+    <h1>Talkshow-Explorer</h1>
+    <p class="lead" id="lead" aria-live="polite"></p>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <div class="row scroll" role="group" aria-label="Geschichten"><span class="lab">Geschichten</span><span id="tours" style="display:contents"></span></div>
+  <section class="storybox" id="storybox" hidden aria-live="polite">
+    <span class="k" id="storyk"></span>
+    <h2 id="storytitle"></h2>
+    <p id="storytext"></p>
+    <div class="nav"><button type="button" id="prev">← Zurück</button><button type="button" class="primary" id="next">Weiter →</button><button type="button" class="x" id="storyclose">Geschichte schließen</button></div>
+  </section>
+
+  <div class="row scroll" role="group" aria-label="Format"><span class="lab">Format</span><span id="f-fmt" style="display:contents"></span></div>
+  <div class="row scroll" role="group" aria-label="Sendung"><span class="lab">Sendung</span><span id="f-show" style="display:contents"></span></div>
+  <div class="row scroll" role="group" aria-label="Zeitraum"><span class="lab">Zeitraum</span><span id="f-per" style="display:contents"></span></div>
+  <div class="row scroll" role="group" aria-label="Vergleich"><span class="lab">Vergleich</span><span id="f-cmp" style="display:contents"></span></div>
+  <div class="search">
+    <span class="lab">Suche</span>
+    <input id="q" type="search" list="names" placeholder="Person oder Organisation, z. B. Masala" aria-label="Person oder Organisation suchen">
+    <datalist id="names"></datalist>
+    <select id="topic" aria-label="Thema"><option value="">Alle Themen</option></select>
+    <button class="reset" type="button" id="reset">Alle Filter zurücksetzen</button>
+  </div>
+
+  <div class="grid">
+    <section class="panel" id="p-role"><h3>Wer sitzt am Tisch? · Rolle</h3><div class="stack" id="roles"></div><div class="keys" id="rolekeys"></div>
+      <p class="note">Rolle so, wie die Sendung den Gast vorstellt. Klick auf ein Segment filtert.</p></section>
+    <section class="panel" id="p-party"><h3>Parteien am Tisch · nur Gäste aus der Politik</h3><div class="bars" id="parties"></div>
+      <div class="keys" id="partykeys"></div></section>
+    <section class="panel wide" id="p-time"><h3 id="timeh">Verlauf · Auftritte je Quartal</h3><svg id="time" viewBox="0 0 1180 220" style="width:100%;height:auto;display:block" role="img" aria-label="Auftritte je Quartal"></svg><p class="note" id="timenote"></p></section>
+    <section class="panel" id="p-people"><h3>Häufigste Gäste</h3><div class="bars" id="people"></div><p class="note">Klick setzt die Suche auf die Person.</p></section>
+    <section class="panel" id="p-topic"><h3>Themen der Folgen</h3><div class="bars" id="topics"></div><p class="note">Anteil der Folgen mit Treffern, eine Folge kann bis zu drei Themen haben. Regelbasiert aus Titel und Sendertext.</p></section>
+    <section class="panel" id="p-org"><h3>Organisationen im Lobbyregister</h3><div class="bars" id="orgs"></div><p class="note">Nur Gäste, deren Organisation im Lobbyregister des Bundestags steht. Das ist keine Wertung.</p></section>
+    <section class="panel" id="p-eps"><h3 id="epsh">Folgen</h3><ul class="eps" id="eps"></ul><button class="more" type="button" id="more" hidden>Mehr Folgen</button></section>
+  </div>
+
+  <footer>
+    <p>Quellen: Sendertexte über fernsehserien.de, RSS-Feeds der Podcasts, Lobbyregister des Bundestags, abgeordnetenwatch, Bundeswahlleiterin. Rollen, Parteien und Themen sind per Regel zugeordnet und können im Einzelfall falsch sein.
+    Lücken: Presseclub nur mit wenigen Gästelisten, Phoenix Runde und einige Regionaltalks ohne Quelle, mehrere Podcast-Feeds beginnen erst 2023 oder 2024.
+    Methodik und Rohdaten als CSV in der <a href="talkshow-story.html#methodik">Story</a>.</p>
+  </footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script src="talkshows/talkshow-data.js"></script>
+<script>
+"use strict";
+const T=window.TALK, EP=T.episodes, A=T.apps, SH=T.shows;
+const BIG=["Union","SPD","Grüne","FDP","AfD","Linke","BSW"];
+const PVAR={"Union":"--p-union","SPD":"--p-spd","Grüne":"--p-gruene","FDP":"--p-fdp","AfD":"--p-afd","Linke":"--p-linke","BSW":"--p-bsw"};
+const pcol=p=>PVAR[p]?`var(${PVAR[p]})`:"var(--muted)";
+const ROLE_COL={"Politik":"#c2831a","Journalismus":"#3987e5","Wissenschaft":"#4fb39a","Verband/Unternehmen":"#e66767","Thinktank/Stiftung":"#b07acc",
+  "Zivilgesellschaft":"#8cc152","Bürger/Betroffene":"#f0b54a","Kultur/Sport/Unterhaltung":"#86b6ef","Sonstiges":"#9a978f"};
+const FMT=[["all","Alle"],["tv_bund","Bundesweite Talks"],["tv_regional","Regionaltalks"],["podcast","Podcasts"]];
+const ED=T.meta.election_day;
+const PER=[["all","Alle seit 09/2021"],["pre","Vor der Wahl 2025"],["post","Nach der Wahl 2025"],["2021","2021"],["2022","2022"],["2023","2023"],["2024","2024"],["2025","2025"],["2026","2026"]];
+const CMP=[["","Aus"],["fmt:tv_bund","Bundesweite Talks"],["fmt:tv_regional","Regionaltalks"],["fmt:podcast","Podcasts"],["per:pre","Vor der Wahl"],["per:post","Nach der Wahl"]];
+const fmtN=n=>n.toLocaleString("de-DE"), pc=(v,d=1)=>v.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d})+"\u00a0%";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const PN=T.people.map(norm), ON=T.orgs.map(o=>norm(o[0]));
+
+// ---------- Zustand ----------
+const DEF={fmt:"all",show:"",per:"all",role:"",party:"",topic:"",q:"",cmp:""};
+let st={...DEF}, tour=null, tstep=0, epLimit=30;
+
+function inPer(day,per){ if(per==="all") return true; if(per==="pre") return day<=ED; if(per==="post") return day>ED; return day.slice(0,4)===per; }
+function match(a,s,skip={}){
+  const e=EP[a[0]], sh=SH[e[1]];
+  if(s.fmt!=="all" && sh.kind!==s.fmt) return false;
+  if(s.show && sh.id!==s.show) return false;
+  if(!inPer(e[0],s.per)) return false;
+  if(!skip.role && s.role && T.roles[a[3]]!==s.role) return false;
+  if(!skip.party && s.party && T.parties[a[2]]!==s.party) return false;
+  if(s.topic!=="" && !e[3].includes(+s.topic)) return false;
+  if(s.q){ const q=norm(s.q); if(!(PN[a[1]].includes(q) || (a[4]>=0 && ON[a[4]].includes(q)))) return false; }
+  return true;
+}
+const sel=(s,skip)=>A.filter(a=>match(a,s,skip));
+function stateB(){ if(!st.cmp) return null; const [k,v]=st.cmp.split(":"); const b={...st,[k]:v}; if(k==="fmt") b.show=""; return b; }
+function count(rows,key){ const c=new Map(); rows.forEach(a=>{const k=key(a); c.set(k,(c.get(k)||0)+1);}); return c; }
+
+// ---------- Hash ----------
+function writeHash(){ const p=[]; for(const k in DEF) if(st[k]!==DEF[k]) p.push(k+"="+encodeURIComponent(st[k])); if(tour) p.push("tour="+tour.id+"&s="+(tstep+1));
+  try{ history.replaceState(null,"",p.length?"#"+p.join("&"):location.pathname); }catch(e){} }
+function readHash(){ const h=new URLSearchParams(location.hash.slice(1)); for(const k in DEF) if(h.has(k)) st[k]=h.get(k);
+  if(h.has("tour")){ const t=TOURS.find(x=>x.id===h.get("tour")); if(t){ tour=t; tstep=Math.min(Math.max((+h.get("s")||1)-1,0),t.steps.length-1); Object.assign(st,DEF,t.steps[tstep].s); } } }
+
+// ---------- Kennzahlen für Texte ----------
+function stats(s){ const r=sel(s); const eps=new Set(r.map(a=>a[0]));
+  const rc=count(r,a=>T.roles[a[3]]); const pol=r.filter(a=>T.roles[a[3]]==="Politik"); const pk=pol.filter(a=>BIG.includes(T.parties[a[2]]));
+  const pcnt=count(pk,a=>T.parties[a[2]]);
+  return {r,n:r.length,eps:eps.size,role:k=>r.length?100*(rc.get(k)||0)/r.length:0,party:k=>pk.length?100*(pcnt.get(k)||0)/pk.length:0,npk:pk.length,
+    top:[...count(r,a=>a[1])].sort((x,y)=>y[1]-x[1])}; }
+
+// ---------- Geschichten (Storymodus) ----------
+const TI=n=>String(T.topics.indexOf(n)); // Themen per Name, nicht per fester Nummer
+const TOURS=[
+ {id:"tisch",t:"Wer sitzt am Tisch?",steps:[
+  {s:{fmt:"tv_bund"},h:"Fast so viele Journalisten wie Politiker",p:"role",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund"});return `In den bundesweiten Talks kommen ${pc(k.role("Politik"))} der Auftritte aus der Politik und ${pc(k.role("Journalismus"))} aus dem Journalismus. Wissenschaft stellt ${pc(k.role("Wissenschaft"))}. Alle anderen zusammen bleiben klein.`;}},
+  {s:{fmt:"tv_bund",show:"presseclub"},h:"Presseclub: nur Presse",p:"role",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund",show:"presseclub"});return `Im Presseclub sitzen per Konzept Journalistinnen und Journalisten (${pc(k.role("Journalismus"),0)}). Für viele Folgen fehlt allerdings die Gästeliste, deshalb ist n hier klein (${fmtN(k.n)} Auftritte).`;}},
+  {s:{fmt:"tv_regional"},h:"Regional sieht der Tisch anders aus",p:"role",
+   x:()=>{const k=stats({...DEF,fmt:"tv_regional"});return `In den Regionaltalks von MDR, BR und SWR kommt die Politik auf ${pc(k.role("Politik"),0)}, der Journalismus nur auf ${pc(k.role("Journalismus"),0)}. Dafür sitzen Verbände, Unternehmen und Betroffene häufiger am Tisch.`;}},
+  {s:{fmt:"podcast"},h:"Podcasts: ein Gast, viel Raum",p:"people",
+   x:()=>{const k=stats({...DEF,fmt:"podcast"});const all=EP.filter(e=>SH[e[1]].kind==="podcast").length; return `In den vier Politik-Podcasts gibt es ${fmtN(all)} Folgen, aber nur in ${fmtN(k.eps)} davon ist ein Gast erfasst. Table.Today und Ronzheimer kommen oft ohne Gast aus, und die Rollen sind seltener eindeutig: ${pc(k.role("Sonstiges"),0)} bleiben ohne klare Zuordnung.`;}},
+ ]},
+ {id:"wahl",t:"Vor und nach der Wahl",steps:[
+  {s:{fmt:"tv_bund",per:"pre",role:"Politik"},h:"Die Ampel am Tisch",p:"party",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund",per:"pre",role:"Politik"});return `Bis zur Wahl am 23.02.2025 stellen SPD (${pc(k.party("SPD"))}), Grüne (${pc(k.party("Grüne"))}) und FDP (${pc(k.party("FDP"))}) zusammen über 60 % der Politik-Gäste mit Partei. Der Strich zeigt ihren Anteil an den Zweitstimmen 2021, gerechnet auf die sieben Parteien.`;}},
+  {s:{fmt:"tv_bund",per:"post",role:"Politik"},h:"Nach der Wahl: Union vorn",p:"party",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund",per:"post",role:"Politik"});return `Seit der Wahl kommt die Union auf ${pc(k.party("Union"))} der Politik-Gäste, bei 29,9 % der Stimmen der sieben Parteien. Die SPD liegt mit ${pc(k.party("SPD"))} noch deutlicher über ihrem Ergebnis (17,2 %). Die FDP, nicht mehr im Bundestag, kommt auf ${pc(k.party("FDP"))}.`;}},
+  {s:{fmt:"tv_bund",party:"AfD"},h:"Die AfD im Zeitverlauf",p:"time",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund",per:"post",role:"Politik"});const r=sel({...DEF,fmt:"tv_bund",party:"AfD",role:"Politik"}); return `Die AfD kommt nach der Wahl auf ${pc(k.party("AfD"))} der Politik-Gäste mit Partei (${fmtN(r.filter(a=>EP[a[0]][0]>ED).length)} Auftritte), bei 21,8 % der Stimmen der sieben Parteien. Der Verlauf zeigt die Auftritte je Quartal: ${fmtN(r.filter(a=>EP[a[0]][0]<=ED).length)} in gut drei Jahren vor der Wahl, ${fmtN(r.filter(a=>EP[a[0]][0]>ED).length)} in knapp zwei Jahren danach. Wenige Folgen verschieben hier viel.`;}},
+  {s:{fmt:"tv_bund",per:"pre",role:"Politik",cmp:"per:post"},h:"Direkt verglichen",p:"party",
+   x:()=>"Der violette Strich unter jedem Balken zeigt die Zeit nach der Wahl. So sieht man auf einen Blick, wer gewonnen und wer verloren hat: Union und Linke legen zu, FDP und Grüne verlieren."},
+ ]},
+ {id:"stamm",t:"Die Dauergäste",steps:[
+  {s:{fmt:"tv_bund"},h:"Wer am häufigsten da ist",p:"people",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund"});const [p,n]=k.top[0];return `Häufigster Gast der bundesweiten Talks ist ${T.people[p]} mit ${n} Auftritten. Unter den ersten 20 sind die meisten aus dem Journalismus oder der Politik.`;}},
+  {s:{fmt:"tv_bund",role:"Journalismus"},h:"Die Erklärer",p:"people",
+   x:()=>{const r=sel({...DEF,fmt:"tv_bund",role:"Journalismus"}), c=count(r,a=>SH[EP[a[0]][1]].name); const l=c.get("Markus Lanz")||0, m=c.get("maischberger")||0; return `Gefiltert auf den Journalismus: Korrespondenten und Hauptstadtjournalisten ordnen ein, statt Partei zu sein. Gut zwei Drittel dieser ${fmtN(r.length)} Auftritte entfallen auf Markus Lanz (${fmtN(l)}) und maischberger (${fmtN(m)}).`;}},
+  {s:{fmt:"tv_bund",role:"Wissenschaft"},h:"Wissenschaft heißt oft Sicherheitspolitik",p:"people",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund",role:"Wissenschaft"});return `Bei der Wissenschaft führen Fachleute für Sicherheit und Außenpolitik. ${T.people[k.top[0][0]]} liegt mit ${k.top[0][1]} Auftritten vorn.`;}},
+  {s:{fmt:"tv_bund",role:"Politik"},h:"Die Politik-Stammgäste",p:"people",
+   x:()=>"Bei den Politikern führen Union und SPD. Klick auf einen Namen zeigt alle Folgen dieser Person."},
+ ]},
+ {id:"themen",t:"Wer spricht zu welchem Thema?",steps:[
+  {s:{fmt:"tv_bund",role:"Politik",topic:TI("Ukraine und Russland")},h:"Ukraine und Russland",p:"party",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund",role:"Politik",topic:TI("Ukraine und Russland")});const all=stats({...DEF,fmt:"tv_bund",role:"Politik"}); return `In Folgen über die Ukraine kommen ${fmtN(k.n)} Politik-Auftritte zusammen. Die Linke stellt hier ${pc(k.party("Linke"))} der Gäste mit Partei, über alle Themen sind es ${pc(all.party("Linke"))}.`;}},
+  {s:{fmt:"tv_bund",role:"Politik",topic:TI("Klima und Energie")},h:"Klima und Energie",p:"party",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund",role:"Politik",topic:TI("Klima und Energie")});return `Bei Klima und Energie stellen die Grünen ${pc(k.party("Grüne"))} der Politik-Gäste mit Partei, die AfD ${pc(k.party("AfD"))}.`;}},
+  {s:{fmt:"tv_bund",role:"Politik",topic:TI("Migration")},h:"Migration",p:"party",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund",role:"Politik",topic:TI("Migration")});return `Bei Migration liegt die Union mit ${pc(k.party("Union"))} vorn. Die AfD kommt auf ${pc(k.party("AfD"))}.`;}},
+  {s:{fmt:"tv_bund",topic:TI("Rechtsextremismus und AfD")},h:"Über die AfD wird viel geredet",p:"role",
+   x:()=>{const k=stats({...DEF,fmt:"tv_bund",topic:TI("Rechtsextremismus und AfD")});return `In Folgen über Rechtsextremismus und die AfD stellt die Politik ${pc(k.role("Politik"),0)} der Gäste, der Journalismus ${pc(k.role("Journalismus"),0)}. Die AfD selbst sitzt dabei nur in einem Teil der Folgen am Tisch.`;}},
+ ]},
+];
+
+// ---------- Filter-Chips ----------
+function chips(host,items,cur,on,cls=""){ host.innerHTML=""; items.forEach(([v,l,dot])=>{ const b=document.createElement("button"); b.type="button"; b.className="chip "+cls;
+  b.setAttribute("aria-pressed",String(v===cur)); b.innerHTML=(dot?`<i style="background:${dot}"></i>`:"")+esc(l); b.onclick=()=>on(v); host.appendChild(b); }); }
+function setF(patch){ Object.assign(st,patch); tour=null; epLimit=30; render(); }
+function controls(){
+  chips(document.getElementById("f-fmt"),FMT,st.fmt,v=>setF({fmt:v,show:""}));
+  const shows=SH.filter(s=>st.fmt==="all"||s.kind===st.fmt).filter(s=>A.some(a=>EP[a[0]][1]===SH.indexOf(s)));
+  chips(document.getElementById("f-show"),[["","Alle"],...shows.map(s=>[s.id,s.name])],st.show,v=>setF({show:v}));
+  chips(document.getElementById("f-per"),PER,st.per,v=>setF({per:v}));
+  chips(document.getElementById("f-cmp"),CMP,st.cmp,v=>setF({cmp:v}),"grp");
+  chips(document.getElementById("tours"),TOURS.map(t=>[t.id,t.t]),tour?tour.id:"",v=>startTour(v),"story");
+  document.getElementById("q").value=st.q; document.getElementById("topic").value=st.topic;
+}
+
+// ---------- Tooltip ----------
+const tip=document.getElementById("tip");
+function tipOn(e,h){ tip.innerHTML=h; tip.hidden=false; tip.style.left=Math.min(e.clientX+14,innerWidth-300)+"px"; tip.style.top=(e.clientY+14)+"px"; }
+function tipOff(){ tip.hidden=true; }
+
+// ---------- Panels ----------
+function renderRoles(ra,rb){
+  const host=document.getElementById("roles"); host.innerHTML="";
+  const block=(rows,label,isB)=>{ const n=rows.length, c=count(rows,a=>T.roles[a[3]]); const w=document.createElement("div");
+    w.innerHTML=`<div class="lbl"><span${isB?' style="color:var(--grp)"':""}>${esc(label)}</span><b>${fmtN(n)} Auftritte</b></div>`;
+    const bar=document.createElement("div"); bar.className="sbar"; if(isB) bar.style.height="16px";
+    T.roles.forEach(k=>{ const v=n?100*(c.get(k)||0)/n:0; if(v<=0) return; const b=document.createElement("button"); b.type="button";
+      b.style.width=v+"%"; b.style.background=ROLE_COL[k]; b.textContent=v>=7&&!isB?Math.round(v)+" %":""; b.setAttribute("aria-label",`${k}: ${pc(v)}`);
+      b.setAttribute("aria-pressed",String(st.role===k)); b.onclick=()=>setF({role:st.role===k?"":k});
+      b.onmousemove=e=>tipOn(e,`<b>${esc(k)}</b><br>${pc(v)} · ${fmtN(c.get(k)||0)} Auftritte`); b.onmouseleave=tipOff; bar.appendChild(b); });
+    w.appendChild(bar); host.appendChild(w); };
+  block(ra,"Auswahl"+(st.role?" (ohne Rollenfilter)":""),false); if(rb) block(rb,"Vergleich: "+CMP.find(c=>c[0]===st.cmp)[1],true);
+  document.getElementById("rolekeys").innerHTML=T.roles.map(k=>`<span><i style="background:${ROLE_COL[k]}"></i>${esc(k)}</span>`).join("");
+}
+function nv(y,p){ const v=T.elections[y].votes; if(v[p]==null) return null; return 100*v[p]/BIG.reduce((t,q)=>t+(v[q]||0),0); }
+function periodOf(s){ if(s.per==="pre"||(/^\d{4}$/.test(s.per)&&+s.per<2025)) return ["2021"]; if(s.per==="post"||s.per==="2026") return ["2025"]; return ["2021","2025"]; }
+function renderParties(ra,rb){
+  const host=document.getElementById("parties");
+  const prep=rows=>{ const pk=rows.filter(a=>T.roles[a[3]]==="Politik"&&BIG.includes(T.parties[a[2]])); const c=count(pk,a=>T.parties[a[2]]); return {n:pk.length,s:p=>pk.length?100*(c.get(p)||0)/pk.length:0}; };
+  const a=prep(ra), b=rb?prep(rb):null, el=periodOf(st), max=Math.max(45,...BIG.map(p=>a.s(p)),...(b?BIG.map(p=>b.s(p)):[0]));
+  if(!a.n){ host.innerHTML='<p class="empty">In dieser Auswahl gibt es keine Politik-Gäste mit Partei.</p>'; document.getElementById("partykeys").innerHTML=""; return; }
+  host.innerHTML=BIG.map(p=>{ const va=a.s(p), vb=b?b.s(p):null;
+    const ticks=el.map((y,i)=>{ const v=nv(y,p); return v==null?"":`<span class="v${el.length>1&&i===0?" old":""}" style="left:calc(${100*v/max}% - 1px)"></span>`; }).join("");
+    return `<button type="button" class="br" data-p="${p}" aria-pressed="${st.party===p}"><span class="nm">${p}</span>
+      <span class="tr"><span class="a" style="width:${100*va/max}%;background:${pcol(p)}"></span>${b?`<span class="b" style="width:${100*vb/max}%"></span>`:""}${ticks}</span>
+      <span class="num">${pc(va)}${b?`<small>${pc(vb)}</small>`:""}</span></button>`; }).join("");
+  host.querySelectorAll(".br").forEach(x=>{ const p=x.dataset.p; x.onclick=()=>setF({party:st.party===p?"":p});
+    x.onmousemove=e=>tipOn(e,`<b>${p}</b><br>Anteil: ${pc(a.s(p))}${b?`<br>Vergleich: ${pc(b.s(p))}`:""}<br>${el.map(y=>`Wahl ${y}: ${nv(y,p)==null?"nicht angetreten":pc(nv(y,p))} der Stimmen der sieben Parteien, ${pc(100*(T.elections[y].seats[p]||0)/T.elections[y].seats_total)} der Sitze`).join("<br>")}`); x.onmouseleave=tipOff; });
+  const elTxt=(el.length>1?"Strich = Wahl 2025, gestrichelt = 2021":"Strich = Wahl "+el[0])+", Anteil an den Zweitstimmen der sieben Parteien";
+  document.getElementById("partykeys").innerHTML=`<span>Balken = Anteil an ${fmtN(a.n)} Politik-Auftritten mit Partei${b?` · <span style="color:var(--grp)">violett = Vergleich (${fmtN(b.n)})</span>`:""}</span><span>${elTxt}</span>`
+    +(st.party?`<span>Parteifilter wirkt auf die anderen Panels</span>`:"");
+}
+const quarter=d=>d.slice(0,4)+"-Q"+(Math.floor((+d.slice(5,7)-1)/3)+1);
+const QS=(()=>{ const s=new Set(EP.map(e=>quarter(e[0]))); return [...s].sort(); })();
+function renderTime(ra,rb){
+  const svg=document.getElementById("time"), W=Math.max(320,Math.round(svg.parentElement.clientWidth-34)||1180),H=W<600?200:220,x0=40,x1=W-10,y0=14,y1=H-28; svg.innerHTML=""; svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const ca=count(ra,a=>quarter(EP[a[0]][0])), cb=rb?count(rb,a=>quarter(EP[a[0]][0])):null;
+  const max=Math.max(1,...QS.map(q=>ca.get(q)||0),...(cb?QS.map(q=>cb.get(q)||0):[0])), bw=(x1-x0)/QS.length;
+  const NS="http://www.w3.org/2000/svg", mk=(t,o)=>{const e=document.createElementNS(NS,t); for(const k in o) e.setAttribute(k,o[k]); svg.appendChild(e); return e;};
+  const step=max>200?100:max>80?40:max>40?20:max>16?5:2;
+  for(let v=0;v<=max;v+=step){ const y=y1-(y1-y0)*v/max; mk("line",{x1:x0,x2:x1,y1:y,y2:y,stroke:"var(--line)"}); const t=mk("text",{x:x0-6,y:y+4,"text-anchor":"end"}); t.textContent=v; }
+  QS.forEach((q,i)=>{ const x=x0+i*bw, va=ca.get(q)||0, h=(y1-y0)*va/max;
+    const r=mk("rect",{x:x+2,y:y1-h,width:Math.max(bw-(cb?bw/2:4),1),height:h,fill:st.party?pcol(st.party):"var(--sel)",rx:2});
+    r.onmousemove=e=>tipOn(e,`<b>${q}</b><br>${fmtN(va)} Auftritte${cb?`<br>Vergleich: ${fmtN(cb.get(q)||0)}`:""}`); r.onmouseleave=tipOff;
+    if(cb){ const vb=cb.get(q)||0, hb=(y1-y0)*vb/max; mk("rect",{x:x+bw/2,y:y1-hb,width:Math.max(bw/2-3,1),height:hb,fill:"var(--grp)",rx:2}); }
+    if(q.endsWith("Q1")){ const t=mk("text",{x:x+2,y:y1+16}); t.textContent=W<600?"’"+q.slice(2,4):q.slice(0,4); } });
+  const ei=QS.indexOf(quarter(ED)); if(ei>=0){ const x=x0+ei*bw+bw*.6; mk("line",{x1:x,x2:x,y1:y0,y2:y1,stroke:"var(--ink)","stroke-dasharray":"4 4",opacity:.6}); const t=mk("text",{x:x+5,y:y0+10}); t.textContent=W<600?"Wahl":"Wahl 23.02.2025"; }
+  document.getElementById("timenote").textContent="Zählt Auftritte, nicht Anteile. Podcast-Feeds von Ronzheimer, Table.Today und Politik mit Anne Will beginnen erst 2023 oder 2024, das hebt die späteren Quartale bei „Alle“ und „Podcasts“.";
+}
+function bars(host,items,max,onClick,label){
+  host.innerHTML=items.length?"":'<p class="empty">Keine Treffer in dieser Auswahl.</p>';
+  items.forEach(it=>{ const b=document.createElement("button"); b.type="button"; b.className="br"; b.setAttribute("aria-pressed",String(!!it.on));
+    b.innerHTML=`<span class="nm" title="${esc(it.name)}">${esc(it.name)}${it.sub?` <small>${esc(it.sub)}</small>`:""}</span><span class="tr"><span class="a" style="width:${100*it.v/max}%;background:${it.col||"var(--sel)"}"></span>${it.vb!=null?`<span class="b" style="width:${100*it.vb/max}%"></span>`:""}</span><span class="num">${label(it)}</span>`;
+    b.onclick=()=>onClick(it); host.appendChild(b); }); }
+function renderPeople(ra){
+  const c=[...count(ra,a=>a[1])].sort((x,y)=>y[1]-x[1]).slice(0,15);
+  const info=p=>{ const rs=ra.filter(a=>a[1]===p); const r=[...count(rs,a=>T.roles[a[3]])].sort((x,y)=>y[1]-x[1])[0][0]; const pa=[...count(rs,a=>T.parties[a[2]])].sort((x,y)=>y[1]-x[1])[0][0];
+    return {r,sub:r==="Politik"&&BIG.includes(pa)?pa:r}; };
+  bars(document.getElementById("people"),c.map(([p,n])=>{const i=info(p); return {name:T.people[p],sub:i.sub,v:n,col:i.r==="Politik"&&BIG.includes(i.sub)?pcol(i.sub):ROLE_COL[i.r],on:st.q===T.people[p]};}),
+    c.length?c[0][1]:1,it=>setF({q:st.q===it.name?"":it.name}),it=>fmtN(it.v));
+}
+function renderTopics(ra,rb){
+  const epsOf=rows=>{ const s=new Set(rows.map(a=>a[0])); return [...s]; };
+  const ea=epsOf(ra), eb=rb?epsOf(rb):null;
+  const share=(eps,j)=>eps.length?100*eps.filter(e=>EP[e][3].includes(j)).length/eps.length:0;
+  const items=T.topics.map((t,j)=>({name:t,j,v:share(ea,j),vb:eb?share(eb,j):null,on:st.topic===String(j)})).sort((x,y)=>y.v-x.v);
+  bars(document.getElementById("topics"),items,Math.max(1,...items.map(i=>Math.max(i.v,i.vb||0))),it=>setF({topic:st.topic===String(it.j)?"":String(it.j)}),
+    it=>pc(it.v,0)+(it.vb!=null?`<small>${pc(it.vb,0)}</small>`:""));
+}
+function renderOrgs(ra){
+  const c=[...count(ra.filter(a=>a[4]>=0),a=>a[4])].sort((x,y)=>y[1]-x[1]).slice(0,10);
+  bars(document.getElementById("orgs"),c.map(([o,n])=>({name:T.orgs[o][0].replace(/\s*(gemeinnützige GmbH|e\.\s?V\.)\s*/g," ").trim(),v:n,col:"#e66767",on:false})),
+    c.length?c[0][1]:1,it=>setF({q:it.name}),it=>fmtN(it.v));
+}
+function renderEps(ra){
+  const by=new Map(); ra.forEach(a=>{ if(!by.has(a[0])) by.set(a[0],[]); by.get(a[0]).push(a); });
+  const ids=[...by.keys()].sort((x,y)=>EP[y][0].localeCompare(EP[x][0]));
+  document.getElementById("epsh").textContent=`Folgen · ${fmtN(ids.length)} in der Auswahl, neueste zuerst`;
+  const q=st.q?norm(st.q):null;
+  document.getElementById("eps").innerHTML=ids.slice(0,epLimit).map(id=>{ const e=EP[id], all=A.filter(a=>a[0]===id);
+    const g=all.map(a=>{ const nm=esc(T.people[a[1]]), pa=T.parties[a[2]], hit=q?norm(T.people[a[1]]).includes(q):ra.includes(a)&&(st.party||st.role);
+      return (hit?`<mark>${nm}</mark>`:nm)+(BIG.includes(pa)?` (${pa})`:""); }).join(", ");
+    const d=e[0].split("-").reverse().join(".");
+    return `<li><span class="d">${d}</span><span><span class="t">${esc(SH[e[1]].name)}</span> · ${esc(e[2])}${e[4]?` · <a href="${esc(e[4])}" rel="noopener" target="_blank">Quelle</a>`:""}</span><span class="g">${g||"keine Gäste erfasst"}</span></li>`; }).join("");
+  const more=document.getElementById("more"); more.hidden=ids.length<=epLimit; more.onclick=()=>{ epLimit+=30; renderEps(ra); };
+}
+
+// ---------- Kopfzeile ----------
+function describe(s){ const p=[]; const f=FMT.find(x=>x[0]===s.fmt); if(s.show) p.push(SH.find(x=>x.id===s.show).name); else if(s.fmt!=="all") p.push(f[1]);
+  if(s.per!=="all") p.push(PER.find(x=>x[0]===s.per)[1]); if(s.role) p.push(s.role); if(s.party) p.push(s.party); if(s.topic!=="") p.push("Thema "+T.topics[+s.topic]); if(s.q) p.push("„"+s.q+"“"); return p; }
+function head(ra){
+  const k=stats({...st,role:"",party:""}), d=describe(st), lead=document.getElementById("lead"), kr=stats({...st,party:""});
+  if(!ra.length){ lead.innerHTML="Für diese Auswahl gibt es keine Auftritte. Lockere einen Filter."; }
+  else if(st.q){ const eps=new Set(ra.map(a=>a[0])).size; const sh=[...count(ra,a=>SH[EP[a[0]][1]].name)].sort((x,y)=>y[1]-x[1]);
+    lead.innerHTML=`<b>${esc(st.q)}</b>: ${fmtN(ra.length)} Auftritte in ${fmtN(eps)} Folgen, am häufigsten bei ${esc(sh[0][0].replace(/\.$/,""))} (${sh[0][1]}).`; }
+  else if(st.party){ const pp=k.party(st.party); lead.innerHTML=`Die <b>${esc(st.party)}</b> stellt in dieser Auswahl <b>${pc(pp)}</b> der Politik-Gäste mit Partei, das sind ${fmtN(ra.length)} Auftritte.`; }
+  else if(st.role){ const top=[...count(ra,a=>SH[EP[a[0]][1]].name)].sort((x,y)=>y[1]-x[1])[0]; lead.innerHTML=`<b>${esc(st.role)}</b> stellt <b>${pc(k.role(st.role),0)}</b> der Auftritte dieser Auswahl, das sind ${fmtN(ra.length)}. Die meisten davon bei ${esc(top[0].replace(/\.$/,""))} (${fmtN(top[1])}).`; }
+  else { lead.innerHTML=`Politik stellt <b>${pc(k.role("Politik"),0)}</b> der Auftritte, Journalismus <b>${pc(k.role("Journalismus"),0)}</b>, Wissenschaft <b>${pc(k.role("Wissenschaft"),0)}</b>.`; }
+  document.getElementById("sub").textContent=`${d.length?d.join(" · ")+" · ":"Alle 14 Formate · "}${fmtN(ra.length)} Auftritte in ${fmtN(new Set(ra.map(a=>a[0])).size)} Folgen · Stand ${T.meta.stand.split("-").reverse().join(".")}`;
+}
+
+// ---------- Storymodus ----------
+function startTour(id){ if(tour&&tour.id===id){ tour=null; render(); return; } tour=TOURS.find(t=>t.id===id); tstep=0; applyStep(); }
+function applyStep(){ st={...DEF,...tour.steps[tstep].s}; epLimit=30; render(); const p=document.getElementById("p-"+tour.steps[tstep].p);
+  if(p && matchMedia("(max-width:860px)").matches) p.scrollIntoView({behavior:"smooth",block:"start"}); }
+function storyBox(){ const box=document.getElementById("storybox"); box.hidden=!tour; document.body.classList.toggle("touring",!!tour); document.querySelectorAll(".panel").forEach(p=>p.classList.remove("hl"));
+  if(!tour) return; const s=tour.steps[tstep];
+  document.getElementById("storyk").textContent=`${tour.t} · Schritt ${tstep+1} von ${tour.steps.length}`;
+  document.getElementById("storytitle").textContent=s.h; document.getElementById("storytext").textContent=s.x();
+  document.getElementById("prev").disabled=tstep===0; document.getElementById("next").textContent=tstep===tour.steps.length-1?"Fertig":"Weiter →";
+  const p=document.getElementById("p-"+s.p); if(p) p.classList.add("hl"); }
+document.getElementById("prev").onclick=()=>{ if(tstep>0){ tstep--; applyStep(); } };
+document.getElementById("next").onclick=()=>{ if(tstep<tour.steps.length-1){ tstep++; applyStep(); } else { tour=null; render(); } };
+document.getElementById("storyclose").onclick=()=>{ tour=null; render(); };
+addEventListener("keydown",e=>{ if(!tour||/INPUT|SELECT/.test(document.activeElement.tagName)) return; if(e.key==="ArrowRight") document.getElementById("next").click(); if(e.key==="ArrowLeft") document.getElementById("prev").click(); if(e.key==="Escape") document.getElementById("storyclose").click(); });
+
+// ---------- Suche, Thema ----------
+(function(){ const dl=document.getElementById("names"); const c=[...count(A,a=>a[1])].sort((x,y)=>y[1]-x[1]).slice(0,800);
+  dl.innerHTML=c.map(([p])=>`<option value="${esc(T.people[p])}">`).join("")+[...new Set(A.filter(a=>a[4]>=0).map(a=>a[4]))].map(o=>`<option value="${esc(T.orgs[o][0])}">`).join("");
+  const ts=document.getElementById("topic"); T.topics.forEach((t,j)=>{ const o=document.createElement("option"); o.value=String(j); o.textContent=t; ts.appendChild(o); });
+  ts.onchange=()=>setF({topic:ts.value});
+  const q=document.getElementById("q"); let tm; q.oninput=()=>{ clearTimeout(tm); tm=setTimeout(()=>setF({q:q.value.trim()}),250); };
+  document.getElementById("reset").onclick=()=>{ st={...DEF}; tour=null; render(); };
+})();
+
+// ---------- Rendern ----------
+function render(){
+  const ra=sel(st), b=stateB(), rb=b?sel(b):null;
+  controls(); head(ra);
+  renderRoles(sel(st,{role:1}),b?sel(b,{role:1}):null);
+  renderParties(sel(st,{party:1}),b?sel(b,{party:1}):null);
+  document.getElementById("timeh").textContent="Verlauf · Auftritte je Quartal"+(st.party?" · "+st.party:"");
+  renderTime(ra,rb); renderPeople(ra); renderTopics(ra,rb); renderOrgs(ra); renderEps(ra);
+  storyBox(); writeHash();
+}
+readHash(); render();
+let rsz; addEventListener("resize",()=>{ clearTimeout(rsz); rsz=setTimeout(render,200); });
+</script>
+</body>
+</html>

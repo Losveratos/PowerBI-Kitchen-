@@ -22,10 +22,13 @@ python3 talkshows/scripts/fetch_podcasts.py       # Podcast-Folgen aus RSS
 python3 talkshows/scripts/fetch_guests.py         # Gästeliste je TV-Folge („Cast & Crew“), ca. 2 s je Folge
 python3 talkshows/scripts/parse_text_guests.py    # Gäste aus Titel/Text, wo keine Liste vorliegt
 python3 talkshows/scripts/fetch_lobbyregister.py  # Lobbyregister komplett (API V2), fortsetzbar
-python3 talkshows/scripts/enrich_people.py        # Partei zum Sendetermin, abgeordnetenwatch; --wikidata als Nachlauf
-python3 talkshows/scripts/match_lobbyregister.py  # Organisationen der Gäste gegen das Register
-python3 talkshows/scripts/classify_roles.py       # Hauptrolle je Auftritt
+python3 talkshows/scripts/classify_roles.py       # Hauptrolle je Auftritt (vor der Partei)
+python3 talkshows/scripts/enrich_people.py        # Partei zum Sendetermin; „parteilos“, „zuvor X“ zählen nicht
+python3 talkshows/scripts/match_lobbyregister.py  # Organisationen gegen das Register, jedes Mal komplett neu
+python3 talkshows/scripts/classify_topics.py      # bis zu drei Themen je Folge (Gästevorstellung herausgeschnitten)
+python3 talkshows/scripts/build_story_data.py     # talkshow-data.js für Story und Explorer (Namensdubletten, Müll-Namen)
 python3 talkshows/scripts/export_csv.py           # data/export/*.csv
+python3 talkshows/scripts/check_numbers.py        # feste Zahlen der Story gegen die Daten prüfen
 ```
 
 Alle Abrufe laufen seriell mit Pause je Host und Datei-Cache unter `data/raw/`;
@@ -35,15 +38,15 @@ ein zweiter Lauf holt nur Neues.
 
 | | Folgen | davon mit Gästen | Auftritte |
 |---|---|---|---|
-| TV bundesweit (Lanz, Illner, maischberger, Will, Miosga, hart aber fair, Presseclub) | 1.752 | 1.583 | 7.204 |
-| TV regional (Fakt ist!, Zur Sache BW, Jetzt red i) | 487 | 385 | 1.137 |
-| Podcasts (Jung & Naiv, Table.Today, Ronzheimer, Politik mit Anne Will) | 2.533 | 1.636 | 1.699 |
+| TV bundesweit (Lanz, Illner, maischberger, Will, Miosga, hart aber fair, Presseclub) | 1.752 | 1.583 | 7.178 |
+| TV regional (Fakt ist!, Zur Sache BW, Jetzt red i) | 487 | 385 | 1.132 |
+| Podcasts (Jung & Naiv, Table.Today, Ronzheimer, Politik mit Anne Will) | 2.533 | 1.629 | 1.692 |
 
 Offen: Presseclub hat kaum Gästelisten; Phoenix Runde, rbb „Wir müssen reden!“ und
 SWR „Zur Sache RP“ ohne Quelle; Podcast-Feeds von Ronzheimer (ab 08/2023), Table.Today
 (ab 01/2024) und Anne Will (ab 04/2024) reichen nicht weiter zurück; Wikidata drosselt
-stark, Partei kommt daher zuerst aus der Vorstellung durch die Sendung; Themen noch nicht
-zugeordnet; 489 Fälle in der Prüfliste.
+stark, Partei kommt daher zuerst aus der Vorstellung durch die Sendung; 764 Folgen ohne
+Thema; 1.274 offene Fälle in der Prüfliste. Peer-Review v1 mit Umsetzung: `research/peer-review-v1.md`.
 
 ## Regeln
 
