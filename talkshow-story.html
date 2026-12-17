@@ -222,7 +222,7 @@ footer{border-top:1px solid var(--grid);padding:44px 24px 60px;text-align:center
   <div class="steps">
     <div class="step" data-idx="0"><div class="step-card"><span class="n">Akt 4 / Schritt 1</span>
       <h3>Jede Partei hat ihre Themen</h3>
-      <p>Je dunkler das Feld, desto öfter saß die Partei in Folgen zu diesem Thema. Regierung, Koalition und Wahlen sind für alle das Hauptthema.</p>
+      <p>Je kräftiger das Feld leuchtet, desto öfter saß die Partei in Folgen zu diesem Thema. Regierung, Koalition und Wahlen sind für alle das Hauptthema.</p>
     </div></div>
     <div class="step" data-idx="1"><div class="step-card"><span class="n">Akt 4 / Schritt 2</span>
       <h3>Die AfD sitzt vor allem in Folgen über die AfD</h3>
@@ -242,7 +242,7 @@ footer{border-top:1px solid var(--grid);padding:44px 24px 60px;text-align:center
 <section class="scrolly" data-act="5" id="akt-5">
   <div class="graphic"><div class="fig" id="g5" data-step="-1">
     <svg id="svg5" viewBox="0 0 1060 640" role="img" aria-label="Anteil der Parteien an Politik-Auftritten je Halbjahr"></svg>
-    <div class="fig-title"><div class="t">Akt 5 · Vor und nach der Wahl</div><div class="s">Bundesweite Talks · Anteil an Politik-Auftritten mit Partei je Halbjahr · Linie = Bundestagswahl 23.02.2025</div></div>
+    <div class="fig-title"><div class="t">Akt 5 · Vor und nach der Wahl</div><div class="s">Bundesweite Talks · Anteil an Politik-Auftritten mit Partei je Halbjahr</div></div>
   </div></div>
   <div class="steps">
     <div class="step" data-idx="0"><div class="step-card"><span class="n">Akt 5 / Schritt 1</span>
@@ -327,9 +327,12 @@ footer{border-top:1px solid var(--grid);padding:44px 24px 60px;text-align:center
 "use strict";
 const T = window.TALK;
 const NS = "http://www.w3.org/2000/svg";
-const PARTY_COL = {Union:"#d9d9d4",SPD:"#e5484d",Grüne:"#5cb85c",FDP:"#f2d400",AfD:"#2fa8e0",Linke:"#d0508f",BSW:"#b07acc"};
-const ROLE_COL = {"Politik":"#c2831a","Journalismus":"#3987e5","Wissenschaft":"#4fb39a","Verband/Unternehmen":"#e66767",
-  "Thinktank/Stiftung":"#b07acc","Zivilgesellschaft":"#8cc152","Bürger/Betroffene":"#f0b54a","Kultur/Sport/Unterhaltung":"#86b6ef","Sonstiges":"#55544f"};
+// Farbe nur für das, worum es im Schritt geht. Alles andere bleibt grau.
+const PARTY_COL = {Union:"#e8e6dc",SPD:"#d9665f",Grüne:"#6fae6a",FDP:"#dcc24e",AfD:"#4fa3d1",Linke:"#c0679a",BSW:"#a184bd"};
+const GREY="#77756e", GREY_D="#4a4945", ACC="#f0b54a";
+const ROLE_COL = {"Politik":ACC,"Journalismus":"#dedcd2","Wissenschaft":"#a8a69c","Verband/Unternehmen":"#85837b",
+  "Thinktank/Stiftung":"#6e6c66","Zivilgesellschaft":"#605f59","Bürger/Betroffene":"#55544f","Kultur/Sport/Unterhaltung":"#4a4945","Sonstiges":"#3c3b38"};
+const dark = c => { const n=parseInt(c.slice(1),16); return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))>140; };
 const BIG = ["Union","SPD","Grüne","FDP","AfD","Linke","BSW"];
 const mobile = () => window.matchMedia("(max-width:760px)").matches;
 const fmt = (v,d=1) => v.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -377,7 +380,7 @@ const act1=(function(){
       txt(svg,x0-14,y+bh/2+5,r.label,"lab","end"); txt(svg,x0-14,y+bh/2+(m?30:22),`n = ${n.toLocaleString("de-DE")}`,"","end",{style:"font-size:"+(m?26:11)+"px"});
       T.roles.forEach(k=>{ const w=(x1-x0)*s[k]/100; if(w<=0) return; const rc=el("rect",{x,y,width:Math.max(w-1,0),height:bh,fill:ROLE_COL[k]},svg);
         hover(rc,`<b>${r.label}</b><br>${k}: ${fmt(s[k])} %`);
-        if(w>46) txt(svg,x+w/2,y+bh/2+5,fmt(s[k],0)+" %","val","middle",{style:"fill:#0d0d0d;font-size:"+(m?24:12)+"px"}); x+=w; });
+        if(w>46) txt(svg,x+w/2,y+bh/2+5,fmt(s[k],0)+" %","val","middle",{style:"fill:"+(dark(ROLE_COL[k])?"#0d0d0d":"#fff")+";font-size:"+(m?24:12)+"px"}); x+=w; });
     });
     const ly=top+R.length*rowH+18; let lx=x0;
     const fs=m?27:12, cwid=fs*.62; let lyy=ly; lx=m?40:x0;
@@ -400,12 +403,12 @@ const act2=(function(){
     txt(svg,x1,m?720:628,per.lab+` · n = ${per.sh.n.toLocaleString("de-DE")} Auftritte`,"","end",{style:"font-size:"+(m?26:12)+"px"});
     const vsum=BIG.reduce((t,p)=>t+(per.el.votes[p]||0),0);
     BIG.forEach((p,j)=>{ const y=top+j*rowH+rowH/2-10, talk=per.sh.s[p], raw=per.el.votes[p], vote=raw==null?null:100*raw/vsum, seat=100*(per.el.seats[p]||0)/per.el.seats_total;
-      const fade = i===2 && !["AfD","Union","FDP"].includes(p);
+      const focus = [["Grüne","FDP","AfD"],["Union","SPD","AfD"],["AfD","Union","FDP"]][i].includes(p), fade = i===2 && !focus, col = focus?PARTY_COL[p]:GREY;
       const grp=el("g",{class:fade?"fade":""},svg);
       txt(grp,x0-16,y+5,p,"lab","end");
-      if(vote!=null){ el("line",{x1:X(Math.min(talk,vote)),x2:X(Math.max(talk,vote)),y1:y,y2:y,stroke:PARTY_COL[p],"stroke-width":3,opacity:.45},grp);
+      if(vote!=null){ el("line",{x1:X(Math.min(talk,vote)),x2:X(Math.max(talk,vote)),y1:y,y2:y,stroke:col,"stroke-width":3,opacity:.4},grp);
         el("rect",{x:X(vote)-2,y:y-14,width:4,height:28,fill:"#fff"},grp); }
-      const c=el("circle",{cx:X(talk),cy:y,r:m?14:9,fill:PARTY_COL[p]},grp);
+      const c=el("circle",{cx:X(talk),cy:y,r:m?14:9,fill:col},grp);
       hover(c,`<b>${p}</b><br>Talkshow-Anteil: ${fmt(talk)} % (${per.sh.c[p]} von ${per.sh.n})<br>Anteil an den Stimmen der sieben Parteien: ${vote==null?"nicht angetreten":fmt(vote)+" %"}<br>Zweitstimmen gesamt: ${raw==null?"":fmt(raw,2)+" %"}<br>Sitzanteil: ${fmt(seat)} %`);
       txt(grp,X(talk)+(talk>=(vote??0)?16:-16),y-12,fmt(talk)+" %","val",talk>=(vote??0)?"start":"end");
     });
@@ -425,7 +428,7 @@ const act3=(function(){
     top20.forEach((d,j)=>{ const y=top+j*rowH, fade=(i===1&&d.role!=="Journalismus"&&d.role!=="Wissenschaft")||(i===2&&d.role!=="Politik");
       const grp=el("g",{class:fade?"fade":""},svg);
       txt(grp,x0-12,y+rowH*.62,m?d.name.replace(/^(\S)\S*(?:-(\S)\S*)?\s/,(x,a,b2)=>a+"."+(b2?"-"+b2+".":"")+" "):d.name,"lab","end",{style:m?"":"font-size:13.5px"});
-      const r=el("rect",{x:x0,y:y+2,width:(x1-x0)*d.n/max,height:rowH-6,fill:ROLE_COL[d.role]},grp);
+      const r=el("rect",{x:x0,y:y+2,width:(x1-x0)*d.n/max,height:rowH-6,fill:(i===0?d.role==="Politik"||d.role==="Journalismus":!fade)?(d.role==="Politik"?ACC:"#dedcd2"):GREY},grp);
       hover(r,`<b>${d.name}</b><br>${d.n} Auftritte · ${d.role}`);
       txt(grp,x0+(x1-x0)*d.n/max+8,y+rowH*.62,d.n,"val");
     });
@@ -447,7 +450,7 @@ const act4=(function(){
     BIG.forEach((p,k)=>txt(svg,x0+k*cw+cw/2,top-14,m?p.slice(0,3):p,"lab","middle",m?{style:"font-size:30px"}:{}));
     T.topics.forEach((t,j)=>{ txt(svg,x0-10,top+j*rh+rh*.6,m?(SHORT_T[t]||t):t,"","end",{style:m?"font-size:31px":"font-size:12px"});
       BIG.forEach((p,k)=>{ const cnt=(mat[p]||{})[j]||0, v=100*cnt/tot[p], small=cnt<5; const fade=(i===1&&p!=="AfD")||(i===2&&!["Linke","FDP","Grüne"].includes(p));
-        const r=el("rect",{x:x0+k*cw+1,y:top+j*rh+1,width:cw-2,height:rh-2,fill:small?"#3a3a37":PARTY_COL[p],"fill-opacity":small?.5:Math.min(.08+v/40,1),class:fade?"fade":""},svg);
+        const r=el("rect",{x:x0+k*cw+1,y:top+j*rh+1,width:cw-2,height:rh-2,fill:small?"#3a3a37":ACC,"fill-opacity":small?.5:Math.min(.06+v/40,1),class:fade?"fade":""},svg);
         hover(r,`<b>${p}</b> · ${t}<br>${cnt} von ${tot[p]} Auftritten (${fmt(v,0)} %)${small?"<br>unter 5 Fällen, nicht eingefärbt":""}`);
         if(!fade && !small && (v>=10)) txt(svg,x0+k*cw+cw/2,top+j*rh+rh*.66,fmt(v,0),"val","middle",{style:"font-size:"+(m?20:11)+"px;fill:"+(v>25?"#0d0d0d":"#fff")});
       }); });
@@ -468,10 +471,10 @@ const act5=(function(){
     for(let v=0;v<=max;v+=10){ el("line",{x1:x0,x2:x1,y1:Y(v),y2:Y(v),class:"gridl"},svg); txt(svg,x0-10,Y(v)+4,v+" %","","end"); }
     Q.forEach((k,j)=>{ if(k.endsWith("H1")) txt(svg,X(j),y1+(m?34:24),k.slice(0,4),"","middle"); });
     const ej=Q.indexOf("2025-H1")+.2; if(ej>=0){ el("line",{x1:X(ej),x2:X(ej),y1:top-10,y2:y1,stroke:"#fff","stroke-dasharray":"4 4",opacity:.6},svg); txt(svg,X(ej)+6,top-14,"Wahl 23.02.2025","",'start'); }
-    lines.forEach(p=>{ const pts=Q.map((k,j)=>[X(j),Y(shares(byQ[k],party,BIG).s[p])]); const fade=i===1&&p!=="AfD";
-      el("path",{d:"M"+pts.map(p=>p.join(",")).join("L"),fill:"none",stroke:PARTY_COL[p],"stroke-width":p==="AfD"&&i===1?4:2.5,class:fade?"fade":""},svg);
-      const last=pts[pts.length-1]; txt(svg,last[0]+8,last[1]+4,p,"lab","start",{class:"lab"+(fade?" fade":""),style:"fill:"+PARTY_COL[p]});
-      pts.forEach((pt,j)=>{ const c=el("circle",{cx:pt[0],cy:pt[1],r:m?8:4,fill:PARTY_COL[p],class:fade?"fade":""},svg);
+    lines.forEach(p=>{ const pts=Q.map((k,j)=>[X(j),Y(shares(byQ[k],party,BIG).s[p])]); const focus=i===0?["Union","SPD"].includes(p):p==="AfD", fade=i===1&&!focus, col=focus?PARTY_COL[p]:GREY_D;
+      el("path",{d:"M"+pts.map(p=>p.join(",")).join("L"),fill:"none",stroke:focus?col:GREY,"stroke-width":p==="AfD"&&i===1?4:2.5,class:fade?"fade":""},svg);
+      const last=pts[pts.length-1]; txt(svg,last[0]+8,last[1]+4,p,"lab","start",{class:"lab"+(fade?" fade":""),style:"fill:"+(focus?col:GREY)});
+      pts.forEach((pt,j)=>{ const c=el("circle",{cx:pt[0],cy:pt[1],r:m?8:4,fill:focus?col:GREY,class:fade?"fade":""},svg);
         hover(c,`<b>${p}</b> · ${Q[j]}<br>${fmt(shares(byQ[Q[j]],party,BIG).s[p])} % von ${byQ[Q[j]].length} Politik-Auftritten`); });
     });
   }
@@ -488,10 +491,10 @@ const act6=(function(){
     const m=mobile(), x0=m?560:470, x1=1000, y0=m?110:110, rowH=((m?1230:600)-y0)/top.length, max=Math.max(...top.map(d=>d.n));
     top.forEach((d,j)=>{ const y=y0+j*rowH; const short=d.name.length>(m?30:52)?d.name.slice(0,m?29:51)+"…":d.name;
       txt(svg,x0-12,y+rowH*.62,short,"lab","end",{style:m?"":"font-size:13px"});
-      const r=el("rect",{x:x0,y:y+3,width:(x1-x0-40)*d.n/max,height:rowH-8,fill:i===1&&/Unternehmen|Stiftung|Privatrecht/.test(d.sector)?"#c2831a":"#e66767"},svg);
+      const r=el("rect",{x:x0,y:y+3,width:(x1-x0-40)*d.n/max,height:rowH-8,fill:i===1&&/Unternehmen|Stiftung|Privatrecht/.test(d.sector)?ACC:"#a8a69c"},svg);
       hover(r,`<b>${d.name}</b><br>${d.n} Auftritte<br>Register: ${d.sector}`); txt(svg,x0+(x1-x0-40)*d.n/max+8,y+rowH*.62,d.n,"val"); });
-    if(i===1){ const fs=m?20:12; el("rect",{x:x0,y:y0-40,width:fs,height:fs,fill:"#e66767"},svg); txt(svg,x0+fs+6,y0-40+fs-1,"Verband, Gewerkschaft, Verein","","start",{style:"font-size:"+fs+"px"});
-      el("rect",{x:x0,y:y0-40+fs+8,width:fs,height:fs,fill:"#c2831a"},svg); txt(svg,x0+fs+6,y0-40+2*fs+7,"Unternehmen, Stiftung","","start",{style:"font-size:"+fs+"px"}); }
+    if(i===1){ const fs=m?20:12; el("rect",{x:x0,y:y0-40,width:fs,height:fs,fill:"#a8a69c"},svg); txt(svg,x0+fs+6,y0-40+fs-1,"Verband, Gewerkschaft, Verein","","start",{style:"font-size:"+fs+"px"});
+      el("rect",{x:x0,y:y0-40+fs+8,width:fs,height:fs,fill:ACC},svg); txt(svg,x0+fs+6,y0-40+2*fs+7,"Unternehmen, Stiftung","","start",{style:"font-size:"+fs+"px"}); }
   }
   return {step};
 })();
