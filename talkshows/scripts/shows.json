@@ -1,0 +1,134 @@
+{
+  "_hinweis": "Sendungsregister. kind: tv_bund | tv_regional | podcast. Regionale Talks und Podcasts sind Vorschläge und werden beim ersten Abruf geprüft.",
+  "zeitraum_ab": "2021-09-01",
+  "shows": [
+    {
+      "show_id": "lanz",
+      "name": "Markus Lanz",
+      "broadcaster": "ZDF",
+      "kind": "tv_bund",
+      "fs_slug": "markus-lanz"
+    },
+    {
+      "show_id": "illner",
+      "name": "maybrit illner",
+      "broadcaster": "ZDF",
+      "kind": "tv_bund",
+      "fs_slug": "maybrit-illner"
+    },
+    {
+      "show_id": "maischberger",
+      "name": "maischberger",
+      "broadcaster": "ARD",
+      "kind": "tv_bund",
+      "fs_slug": "maischberger-ard"
+    },
+    {
+      "show_id": "miosga",
+      "name": "Caren Miosga",
+      "broadcaster": "ARD",
+      "kind": "tv_bund",
+      "hinweis": "ab Januar 2024, davor Anne Will",
+      "fs_slug": "caren-miosga"
+    },
+    {
+      "show_id": "will",
+      "name": "Anne Will",
+      "broadcaster": "ARD",
+      "kind": "tv_bund",
+      "hinweis": "bis Dezember 2023",
+      "fs_slug": "anne-will"
+    },
+    {
+      "show_id": "hartaberfair",
+      "name": "hart aber fair",
+      "broadcaster": "ARD",
+      "kind": "tv_bund",
+      "fs_slug": "hart-aber-fair"
+    },
+    {
+      "show_id": "presseclub",
+      "name": "Presseclub",
+      "broadcaster": "ARD",
+      "kind": "tv_bund",
+      "optional": true,
+      "fs_slug": "presseclub"
+    },
+    {
+      "show_id": "phoenixrunde",
+      "name": "phoenix runde",
+      "broadcaster": "Phoenix",
+      "kind": "tv_bund",
+      "optional": true,
+      "fs_slug": "phoenix-runde"
+    },
+    {
+      "show_id": "fakt-ist",
+      "name": "Fakt ist!",
+      "broadcaster": "MDR",
+      "kind": "tv_regional",
+      "region": "SN, ST, TH",
+      "fs_slug": "fakt-ist"
+    },
+    {
+      "show_id": "jetzt-red-i",
+      "name": "Jetzt red i",
+      "broadcaster": "BR",
+      "kind": "tv_regional",
+      "region": "BY",
+      "fs_slug": "jetzt-red-i"
+    },
+    {
+      "show_id": "zur-sache",
+      "name": "Zur Sache Baden-Württemberg!",
+      "broadcaster": "SWR",
+      "kind": "tv_regional",
+      "region": "BW",
+      "fs_slug": "zur-sache-baden-wuerttemberg"
+    },
+    {
+      "show_id": "zur-sache-rp",
+      "name": "Zur Sache Rheinland-Pfalz!",
+      "broadcaster": "SWR",
+      "kind": "tv_regional",
+      "region": "RP",
+      "fs_slug": "zur-sache-rheinland-pfalz"
+    },
+    {
+      "show_id": "wir-muessen-reden",
+      "name": "Wir müssen reden!",
+      "broadcaster": "rbb",
+      "kind": "tv_regional",
+      "region": "BE, BB",
+      "fs_slug": "wir-muessen-reden"
+    },
+    {
+      "show_id": "jung-naiv",
+      "name": "Jung & Naiv",
+      "broadcaster": "Podcast",
+      "kind": "podcast",
+      "feed": "https://jung-naiv.podigee.io/feed/mp3"
+    },
+    {
+      "show_id": "table-today",
+      "name": "Table.Today",
+      "broadcaster": "Podcast",
+      "kind": "podcast",
+      "feed": "https://feeds.acast.com/public/shows/658d5f3c514889001711a470"
+    },
+    {
+      "show_id": "ronzheimer",
+      "name": "Ronzheimer.",
+      "broadcaster": "Podcast",
+      "kind": "podcast",
+      "feed": "https://ronzheimer.podigee.io/feed/mp3"
+    },
+    {
+      "show_id": "will-podcast",
+      "name": "Politik mit Anne Will",
+      "broadcaster": "Podcast",
+      "kind": "podcast",
+      "feed": "https://feeds.megaphone.fm/WMG5916123897"
+    }
+  ]
+}
