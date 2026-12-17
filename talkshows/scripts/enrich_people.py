@@ -83,6 +83,11 @@ def party_from_role(role: str | None) -> str | None:
     return found.pop() if len(found) == 1 else None
 
 
+POLITICS = re.compile(r"Politiker|abgeordnete|Minister|Staatssekretär|Bürgermeister|Fraktion|Generalsekretär|"
+                      r"Kanzler|Parteivorsitz|Landrat|Senator|Bundespräsident|Parteichef|Spitzenkandidat", re.I)
+TITLES = re.compile(r"\b(Prof\.|Dr\.|med\.|h\.\s?c\.|Dipl\.-\w+\.?)\s*")
+
+
 def party_at(spans: list[dict], day: str, labels: dict) -> str | None:
     hits = {labels.get(s["id"], s["id"]) for s in spans
             if (s["start"] is None or s["start"] <= day) and (s["end"] is None or day <= s["end"])}
@@ -99,27 +104,43 @@ def aw_politician(name: str, con) -> int | None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--wikidata", action="store_true",
+                    help="Wikidata für Politiker ohne Partei in der Vorstellung fragen (stark gedrosselt, langsam)")
     args = ap.parse_args()
     con = connect()
-    rows = con.execute("SELECT person_id, name FROM people WHERE wikidata_qid IS NULL AND note IS NULL").fetchall()
+    rows = con.execute("SELECT person_id, name FROM people WHERE wikidata_qid IS NULL AND "
+                       + ("(note IS NULL OR note LIKE 'wd:%' OR note = 'ohne Wikidata-Abfrage')" if args.wikidata else "note IS NULL")).fetchall()
     if args.limit:
         rows = rows[: args.limit]
+    roles = {pid: " ".join(r for (r,) in con.execute(
+        "SELECT raw_role FROM appearances WHERE person_id=? AND raw_role IS NOT NULL", (pid,))) for pid, _ in rows}
     for i, (pid, name) in enumerate(rows, 1):
-        qid, alt = best_match(name, con)
+        role = roles.get(pid) or ""
+        politician = bool(party_from_role(role) or POLITICS.search(role))
+        if not politician:
+            # Wikidata ist stark gedrosselt; Nicht-Politiker brauchen keine Partei
+            con.execute("UPDATE people SET note=? WHERE person_id=?", ("keine Politikrolle laut Vorstellung", pid))
+            con.commit()
+            continue
+        clean = TITLES.sub("", name).strip()
+        aw = aw_politician(clean, con)
+        qid, alt = (None, [])
+        if args.wikidata and not party_from_role(role):  # Partei nicht in der Vorstellung: Wikidata fragen
+            qid, alt = best_match(clean, con)
         if qid:
             con.execute("UPDATE people SET wikidata_qid=? WHERE person_id=?", (qid, pid))
         else:
-            con.execute("UPDATE people SET note=? WHERE person_id=?", ("wd: kein eindeutiger Treffer", pid))
+            con.execute("UPDATE people SET note=? WHERE person_id=?",
+                        ("Partei aus Vorstellung" if party_from_role(role)
+                         else "wd: kein eindeutiger Treffer" if args.wikidata else "ohne Wikidata-Abfrage", pid))
             if alt:
                 con.execute("INSERT INTO review_queue(kind,ref,question,suggestion) VALUES(?,?,?,?)",
                             ("name_match", pid, f"Welche Wikidata-Person ist „{name}“?", json.dumps(alt, ensure_ascii=False)[:2000]))
-        aw = aw_politician(name, con)
         if aw:
             con.execute("UPDATE people SET aw_politician_id=? WHERE person_id=?", (aw, pid))
-        con.commit()  # kurz halten, andere Skripte schreiben parallel
+        con.commit()
         if i % 50 == 0:
             print(f"  {i}/{len(rows)} Personen", flush=True)
-    con.commit()
 
     # Partei je Auftritt zum Sendetermin, aus Wikidata P102 mit Zeitraum
     todo = con.execute(
@@ -131,19 +152,20 @@ def main() -> None:
     party_ids = sorted({s["id"] for v in spans.values() for s in v})
     labels = {q: e.get("labels", {}).get("de", {}).get("value", q) for q, e in entities(party_ids, con).items()}
     for eid, pid, qid, day, role in todo:
+        from_role = party_from_role(role)
         sp = spans.get(qid, []) if qid else []
-        party, src = (party_at(sp, day, labels), f"wikidata:{qid}") if sp else (None, None)
-        if party is None:
-            from_role = party_from_role(role)
-            if from_role:
-                party, src = from_role, "Vorstellung in der Sendung"
-            elif qid and not sp:
-                party, src = "parteilos", f"wikidata:{qid} (keine Parteimitgliedschaft)"
-            else:
-                party, src = "unbekannt", src or "keine Angabe"
+        if from_role:
+            party, src = from_role, "Vorstellung in der Sendung"
+        elif sp and party_at(sp, day, labels):
+            party, src = party_at(sp, day, labels), f"wikidata:{qid}"
+        elif qid and not sp:
+            party, src = "parteilos", f"wikidata:{qid} (keine Parteimitgliedschaft)"
+        elif role and POLITICS.search(role):
+            party, src = "unbekannt", "Politikrolle ohne belegte Partei"
+        else:
+            party, src = "ohne Parteiangabe", "keine Politikrolle laut Vorstellung"
         con.execute("UPDATE appearances SET party=?, party_source=? WHERE episode_id=? AND person_id=?",
                     (short(party), f"{src}@{now()[:10]}", eid, pid))
-        con.commit()
     con.commit()
     print(f"✓ {len(rows)} Personen geprüft, Partei für {len(todo)} Auftritte gesetzt")
 

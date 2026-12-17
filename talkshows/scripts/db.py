@@ -15,6 +15,8 @@ DB_PATH = BASE / "data" / "talkshows.sqlite"
 RAW = BASE / "data" / "raw"
 UA = "DatenWG-Talkshow-Analyse/0.1 (+https://datenwgknowledgekitchen.com)"
 _last_hit: dict[str, float] = {}
+# Mindestabstand je Host in Sekunden (sonst 1 s); seriell, also nie parallel
+INTERVAL = {"www.wikidata.org": 0.3, "www.abgeordnetenwatch.de": 0.5}
 
 
 def connect() -> sqlite3.Connection:
@@ -53,7 +55,7 @@ def fetch(url: str, con: sqlite3.Connection | None = None, refresh: bool = False
     path = RAW / host / f"{key}.raw"
     if path.exists() and not refresh:
         return path.read_bytes()
-    wait = 1.0 - (time.time() - _last_hit.get(host, 0))
+    wait = INTERVAL.get(host, 1.0) - (time.time() - _last_hit.get(host, 0))
     if wait > 0:
         time.sleep(wait)
     req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
@@ -74,6 +76,7 @@ def fetch(url: str, con: sqlite3.Connection | None = None, refresh: bool = False
     if con is not None:
         con.execute("INSERT OR REPLACE INTO fetch_log VALUES(?,?,?,?)",
                     (url, status, now(), str(path.relative_to(BASE))))
+        con.commit()  # Schreibsperre nie über den nächsten Abruf halten
     return body
 
 

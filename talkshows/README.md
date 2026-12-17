@@ -10,17 +10,40 @@ Alles liegt in **`data/talkshows.sqlite`** (Schema: `scripts/schema.sql`):
 `shows`, `episodes`, `appearances`, `people`, `organisations`, `episode_topics`,
 `review_queue` (unsichere Fälle), `fetch_log`. CSV unter `data/export/` nur als Download.
 Rohantworten werden unter `data/raw/<host>/` zwischengespeichert (nicht versioniert).
+Quelle der TV-Gäste ist der Episodenführer von fernsehserien.de, der die Texte der Sender
+übernimmt („Text: ZDF“) und auch depublizierte Folgen enthält.
 
 ## Pipeline
 
 ```bash
-python3 talkshows/scripts/db.py              # Datenbank + Sendungsregister (scripts/shows.json)
-python3 talkshows/scripts/fetch_shows.py     # Sendungen und Gäste holen
-python3 talkshows/scripts/enrich_people.py   # Wikidata + abgeordnetenwatch, Partei zum Sendetermin
-python3 talkshows/scripts/match_lobbyregister.py
-python3 talkshows/scripts/classify_topics.py
-python3 talkshows/scripts/export_csv.py
+python3 talkshows/scripts/db.py                   # Datenbank + Sendungsregister (scripts/shows.json)
+python3 talkshows/scripts/fetch_shows.py          # TV-Folgen (Episodenführer fernsehserien.de, Sendertexte)
+python3 talkshows/scripts/fetch_podcasts.py       # Podcast-Folgen aus RSS
+python3 talkshows/scripts/fetch_guests.py         # Gästeliste je TV-Folge („Cast & Crew“), ca. 2 s je Folge
+python3 talkshows/scripts/parse_text_guests.py    # Gäste aus Titel/Text, wo keine Liste vorliegt
+python3 talkshows/scripts/fetch_lobbyregister.py  # Lobbyregister komplett (API V2), fortsetzbar
+python3 talkshows/scripts/enrich_people.py        # Partei zum Sendetermin, abgeordnetenwatch; --wikidata als Nachlauf
+python3 talkshows/scripts/match_lobbyregister.py  # Organisationen der Gäste gegen das Register
+python3 talkshows/scripts/classify_roles.py       # Hauptrolle je Auftritt
+python3 talkshows/scripts/export_csv.py           # data/export/*.csv
 ```
+
+Alle Abrufe laufen seriell mit Pause je Host und Datei-Cache unter `data/raw/`;
+ein zweiter Lauf holt nur Neues.
+
+## Stand 17.12.2026
+
+| | Folgen | davon mit Gästen | Auftritte |
+|---|---|---|---|
+| TV bundesweit (Lanz, Illner, maischberger, Will, Miosga, hart aber fair, Presseclub) | 1.752 | 1.583 | 7.204 |
+| TV regional (Fakt ist!, Zur Sache BW, Jetzt red i) | 487 | 385 | 1.137 |
+| Podcasts (Jung & Naiv, Table.Today, Ronzheimer, Politik mit Anne Will) | 2.533 | 1.636 | 1.699 |
+
+Offen: Presseclub hat kaum Gästelisten; Phoenix Runde, rbb „Wir müssen reden!“ und
+SWR „Zur Sache RP“ ohne Quelle; Podcast-Feeds von Ronzheimer (ab 08/2023), Table.Today
+(ab 01/2024) und Anne Will (ab 04/2024) reichen nicht weiter zurück; Wikidata drosselt
+stark, Partei kommt daher zuerst aus der Vorstellung durch die Sendung; Themen noch nicht
+zugeordnet; 489 Fälle in der Prüfliste.
 
 ## Regeln
 
