@@ -155,9 +155,12 @@ footer a{color:inherit}
 .pl button:hover b{text-decoration:underline}
 .pl button:focus-visible{outline:2px solid var(--sel)}
 .pl .n{font:600 .8rem var(--mono);text-align:right}
+.pl .n em{display:block;font:400 .68rem var(--mono);color:var(--muted);font-style:normal}
+.pl li.weak b{font-weight:500;color:var(--muted)}
 .pl small{grid-column:1/-1;color:var(--muted);font-size:.74rem}
 @media (max-width:700px){.mx{width:auto;min-width:0}.mx td:not(.nm){min-width:28px}.mx td.nm{max-width:132px;font-size:.76rem}.mx thead th:not(:first-child){height:96px}}
 #net.mob text{font-size:17px;stroke-width:4px}
+@media (max-width:700px){.mx-wrap{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}}
 .pairoff{font:500 .78rem var(--body);border:1px solid var(--sel);color:var(--sel);background:none;border-radius:999px;padding:5px 12px;cursor:pointer;justify-self:start}
 </style>
 </head>
@@ -196,7 +199,7 @@ footer a{color:inherit}
       <div class="sv-ctl"><label>In Fächer sortieren nach <select id="sv-bin"></select></label><label>Einfärben nach <select id="sv-col"></select></label><span id="sv-n"></span></div>
       <div class="sv-stage"><div class="sv-inner" id="sv-inner"><canvas id="sv" role="img" aria-label="Punktdiagramm: jeder Auftritt ein Punkt"></canvas><div class="sv-bins" id="sv-bins"></div></div></div>
       <div class="keys" id="sv-keys"></div>
-      <p class="sv-hint">Klick auf den Namen eines Fachs grenzt die Auswahl darauf ein. Maus oder Tippen auf einen Punkt zeigt Gast und Folge, Klick setzt die Suche auf die Person. Die Fläche eines Stapels entspricht der Zahl der Auftritte.</p></section>
+      <p class="sv-hint">Klick auf den Namen eines Fachs grenzt die Auswahl darauf ein (beim Hauptthema auf alle Folgen mit diesem Thema, die Fächer wechseln dann auf Sendung). Maus oder Tippen auf einen Punkt zeigt Gast und Folge, Klick oder zweites Tippen setzt die Suche auf die Person. Die Fläche eines Stapels entspricht der Zahl der Auftritte.</p></section>
     <section class="panel" id="p-role"><h3>Wer sitzt am Tisch? · Rolle</h3><div class="stack" id="roles"></div><div class="keys" id="rolekeys"></div>
       <p class="note">Rolle so, wie die Sendung den Gast vorstellt. Klick auf ein Segment filtert.</p></section>
     <section class="panel" id="p-party"><h3>Parteien am Tisch · nur Gäste aus der Politik</h3><div class="bars" id="parties"></div>
@@ -207,11 +210,11 @@ footer a{color:inherit}
     <section class="panel wide" id="p-mx"><h3>Wer kommt immer wieder zum selben Thema?</h3>
       <div class="sv-ctl"><span class="seg" id="mx-sort"><button type="button" data-v="n">Häufigste Gäste</button><button type="button" data-v="spec">Spezialisten zuerst</button></span><span id="mx-note"></span></div>
       <div class="mx-wrap"><table class="mx" id="mx"></table></div>
-      <p class="note">Je Gast: Anteil seiner Auftritte in Folgen zu diesem Thema (eine Folge kann bis zu drei Themen haben). Gäste mit mindestens 8 Auftritten in der Auswahl. Klick auf ein Feld zeigt genau diese Folgen.</p></section>
-    <section class="panel wide" id="p-pairs"><h3>Wer sitzt oft mit wem am Tisch?</h3>
-      <button type="button" class="pairoff" id="pairoff" hidden></button>
+      <p class="note">Je Gast: Anteil seiner Auftritte in Folgen zu diesem Thema (eine Folge kann bis zu drei Themen haben). Gäste mit mindestens 8 Auftritten in der Auswahl, Themenfilter bleibt hier unberücksichtigt. „Spezialisten“: größter Abstand zum Schnitt, mal n/(n+6), damit wenige Auftritte nicht ganz oben landen. 100 % bei 8 Auftritten heißt 8 von 8. Die Themen stammen aus dem Sendertext, der bei manchen Sendungen die Gäste beschreibt; ein Teil der Spezialisierung ist deshalb eingebaut, ein anderer Konjunktur (Ukraine 2022). Klick auf ein Feld zeigt genau diese Folgen.</p></section>
+    <section class="panel wide" id="p-pairs"><h3>Wer ist oft in derselben Folge?</h3>
+      <div class="sv-ctl"><span class="seg" id="pair-sort"><button type="button" data-v="n">Am häufigsten</button><button type="button" data-v="f">Am meisten über Erwartung</button></span><button type="button" class="pairoff" id="pairoff" hidden></button></div>
       <div class="pairs-grid"><svg id="net" role="img" aria-label="Netz der häufigsten Tischpaare"></svg><ol class="pl" id="pairs"></ol></div>
-      <p class="note">Ein Paar zählt, wenn beide Gäste in derselben Folge sitzen. Gezählt werden Folgen der Auswahl, mitgezählt sind alle Gäste dieser Folgen. Moderatorinnen und Moderatoren sind nicht erfasst. Klick auf ein Paar zeigt die gemeinsamen Folgen, Klick auf einen Punkt im Netz die Person.</p></section>
+      <p class="note">Ein Paar zählt, wenn beide in derselben Folge zu Gast sind. Das heißt nicht, dass sie nebeneinander saßen: maischberger trennt Kommentatoren und Gesprächsgäste, bei Lanz sind Korrespondenten oft zugeschaltet. Folgen mit mehr als 8 Gästen (Jahresrückblicke) zählen nicht, Moderation ist nicht erfasst. „Erwartet“: so oft träfen sich beide, wenn jede Sendung ihre Gäste zufällig auf die Folgen verteilte. Wer oft eingeladen wird, trifft zwangsläufig oft dieselben Leute; grau heißt weniger als doppelt so oft wie erwartet. Klick auf ein Paar zeigt die gemeinsamen Folgen, Klick auf einen Punkt im Netz die Person.</p></section>
     <section class="panel" id="p-org"><h3>Organisationen im Lobbyregister</h3><div class="bars" id="orgs"></div><p class="note">Nur Gäste, deren Organisation im Lobbyregister des Bundestags steht. Das ist keine Wertung.</p></section>
     <section class="panel" id="p-eps"><h3 id="epsh">Folgen</h3><ul class="eps" id="eps"></ul><button class="more" type="button" id="more" hidden>Mehr Folgen</button></section>
   </div>
@@ -232,8 +235,12 @@ const BIG=["Union","SPD","Grüne","FDP","AfD","Linke","BSW"];
 const PVAR={"Union":"--p-union","SPD":"--p-spd","Grüne":"--p-gruene","FDP":"--p-fdp","AfD":"--p-afd","Linke":"--p-linke","BSW":"--p-bsw"};
 const pcol=p=>PVAR[p]?`var(${PVAR[p]})`:"var(--muted)";
 // Rollenfarben gedeckt: Politik trägt den Akzent, der Rest bleibt ruhig.
+const ROLE_DARK={"Politik":"#E07A4A","Journalismus":"#6F93B3","Wissenschaft":"#7FB3A0","Verband/Unternehmen":"#C9A56C","Thinktank/Stiftung":"#A897CC",
+  "Zivilgesellschaft":"#9AB874","Bürger/Betroffene":"#E0C08E","Kultur/Sport/Unterhaltung":"#B5C2CE","Sonstiges":"#6B7682"};
+const isDark=()=>!lightCol("#"+getComputedStyle(document.documentElement).getPropertyValue("--bg").trim().slice(1));
 const ROLE_COL={"Politik":"#C25A2D","Journalismus":"#3E5C76","Wissenschaft":"#5B8E7D","Verband/Unternehmen":"#B08D57","Thinktank/Stiftung":"#8B7BB0",
-  "Zivilgesellschaft":"#7F9A5A","Bürger/Betroffene":"#D3B07C","Kultur/Sport/Unterhaltung":"#9AA8B5","Sonstiges":"#CFCBC0"};
+  "Zivilgesellschaft":"#7F9A5A","Bürger/Betroffene":"#C29A5E","Kultur/Sport/Unterhaltung":"#8E9DAB","Sonstiges":"#A9A497"};
+const ROLE_LIGHT={...ROLE_COL};
 const lightCol=c=>{ const n=parseInt(c.slice(1),16); return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))>150; };
 const FMT=[["all","Alle"],["tv_bund","Bundesweite Talks"],["tv_regional","Regionaltalks"],["podcast","Podcasts"]];
 const ED=T.meta.election_day;
@@ -269,6 +276,9 @@ function count(rows,key){ const c=new Map(); rows.forEach(a=>{const k=key(a); c.
 function writeHash(){ const p=[]; for(const k in DEF) if(st[k]!==DEF[k]) p.push(k+"="+encodeURIComponent(st[k])); if(SV.bin!=="show") p.push("sb="+SV.bin); if(SV.col!=="role") p.push("sc="+SV.col); if(tour) p.push("tour="+tour.id+"&s="+(tstep+1));
   try{ history.replaceState(null,"",p.length?"#"+p.join("&"):location.pathname); }catch(e){} }
 function readHash(){ const h=new URLSearchParams(location.hash.slice(1)); for(const k in DEF) if(h.has(k)) st[k]=h.get(k);
+  const ok={fmt:v=>FMT.some(x=>x[0]===v),show:v=>v===""||SH.some(x=>x.id===v),per:v=>PER.some(x=>x[0]===v),cmp:v=>CMP.some(x=>x[0]===v),
+    role:v=>v===""||T.roles.includes(v),party:v=>v===""||T.parties.includes(v),topic:v=>v===""||(/^\d+$/.test(v)&&+v<T.topics.length)};
+  for(const k in ok) if(!ok[k](st[k])) st[k]=DEF[k];
   if(SVD[h.get("sb")]) SV.bin=h.get("sb"); if(SVCOL.includes(h.get("sc"))) SV.col=h.get("sc");
   if(h.has("tour")){ const t=TOURS.find(x=>x.id===h.get("tour")); if(t){ tour=t; tstep=Math.min(Math.max((+h.get("s")||1)-1,0),t.steps.length-1); Object.assign(st,DEF,t.steps[tstep].s); } } }
 
@@ -324,14 +334,15 @@ const TOURS=[
  ]},
  {id:"muster",t:"Muster am Tisch",steps:[
   {s:{fmt:"tv_bund"},sv:{bin:"show",col:"role"},h:"Jeder Auftritt ein Punkt",p:"sieve",
-   x:()=>{const r=sel({...DEF,fmt:"tv_bund"}), c=count(r,showName), top=[...c].sort((x,y)=>y[1]-x[1]); return `${fmtN(r.length)} Auftritte in den bundesweiten Talks, sortiert nach Sendung. ${top[0][0]} ist mit ${fmtN(top[0][1])} Punkten der größte Stapel, weil die Sendung viermal pro Woche läuft. Die Farbe zeigt die Rolle.`;}},
+   x:()=>{const r=sel({...DEF,fmt:"tv_bund"}), c=count(r,showName), top=[...c].sort((x,y)=>y[1]-x[1]); return `${fmtN(r.length)} Auftritte in den bundesweiten Talks, sortiert nach Sendung. ${top[0][0]} ist mit ${fmtN(top[0][1])} Punkten der größte Stapel, weil die Sendung an drei Abenden pro Woche läuft. Die Farbe zeigt die Rolle.`;}},
   {s:{fmt:"tv_bund",role:"Politik"},sv:{bin:"elec",col:"party"},h:"Politik vor und nach der Wahl",p:"sieve",
    x:()=>{const r=sel({...DEF,fmt:"tv_bund",role:"Politik"}).filter(a=>BIG.includes(T.parties[a[2]])), pre=r.filter(a=>EP[a[0]][0]<=ED), post=r.filter(a=>EP[a[0]][0]>ED), sh=(x,p)=>pc(100*x.filter(a=>T.parties[a[2]]===p).length/x.length,0);
      return `Dieselben Punkte, jetzt nur Politik und nach Partei gefärbt. Vor der Wahl stellt die Union ${sh(pre,"Union")} der Politik-Gäste mit Partei, danach ${sh(post,"Union")}. Das AfD-Band bleibt in beiden Fächern schmal.`;}},
   {s:{fmt:"tv_bund"},h:"Wer kommt immer zum selben Thema?",p:"mx",
-   x:()=>"Die Matrix vergleicht jeden Stammgast mit dem Schnitt. Oben stehen die Spezialisten: Sicherheitsexperten fast nur in Ukraine-Folgen, US-Korrespondenten in Folgen über die USA. Klick auf ein Feld zeigt genau diese Folgen."},
-  {s:{fmt:"tv_bund"},h:"Wer sitzt oft mit wem?",p:"pairs",
-   x:()=>{const {P}=pairsOf(sel({...DEF,fmt:"tv_bund"})), p=P[0], s=[...p.sh].sort((x,y)=>y[1]-x[1])[0]; return `Das häufigste Paar in den bundesweiten Talks: ${T.people[p.a]} und ${T.people[p.b]}, ${p.n}-mal zusammen am Tisch, davon ${s[1]}-mal bei ${s[0].replace(/\.$/,"")}. Im Netz liegen Gäste nah beieinander, die oft gemeinsam eingeladen werden.`;}},
+   x:()=>{const r=sel({...DEF,fmt:"tv_bund"}), f=n=>{const i=PIDX.get(norm(n)); const x=r.filter(a=>a[1]===i); return x.length?pc(100*x.filter(a=>EP[a[0]][3].includes(+TI("Ukraine und Russland"))).length/x.length,0):"–";};
+     return `Die Matrix vergleicht jeden Stammgast mit dem Schnitt der Auswahl. Oben stehen die Spezialisten. Sicherheitsfachleute sitzen überwiegend in Ukraine-Folgen (Carlo Masala ${f("Carlo Masala")}, Sönke Neitzel ${f("Sönke Neitzel")}), US-Korrespondenten in Folgen über die USA. Ein Teil davon ist Konjunktur: 2022 drehte sich fast jede Folge um die Ukraine.`;}},
+  {s:{fmt:"tv_bund"},h:"Wer ist oft in derselben Folge?",p:"pairs",
+   x:()=>{const {P}=pairsOf(sel({...DEF,fmt:"tv_bund"})), p=P[0], s=[...p.sh].sort((x,y)=>y[1]-x[1])[0]; return `Das häufigste Paar in den bundesweiten Talks: ${T.people[p.a]} und ${T.people[p.b]}, ${p.n}-mal gemeinsam zu Gast, davon ${s[1]}-mal bei ${s[0].replace(/\.$/,"")}. Bei zufälliger Verteilung wären ${fmtE(p.e)} gemeinsame Folgen zu erwarten. Das Netz zeigt nur Gleichzeitigkeit, nicht wer neben wem saß.`;}},
  ]},
 ];
 
@@ -455,7 +466,7 @@ const SVD={
     set:v=>({per:v.startsWith("vor")?"pre":"post"}),off:{per:"all"},on:v=>(st.per==="pre"&&v.startsWith("vor"))||(st.per==="post"&&v.startsWith("nach"))},
   role:{l:"Rolle",key:a=>T.roles[a[3]],cats:T.roles,set:v=>({role:v}),off:{role:""},on:v=>st.role===v},
   party:{l:"Partei",key:a=>T.roles[a[3]]!=="Politik"?NOPOL:BIG.includes(T.parties[a[2]])?T.parties[a[2]]:OTHERP,cats:[...BIG,OTHERP,NOPOL],
-    set:v=>BIG.includes(v)?{party:v}:v===OTHERP?{role:"Politik"}:null,off:{party:""},on:v=>st.party===v},
+    set:v=>BIG.includes(v)?{party:v}:null,off:{party:""},on:v=>st.party===v},
   topic:{l:"Hauptthema der Folge",key:a=>{const t=EP[a[0]][3]; return t.length?T.topics[t[0]]:"ohne Thema";},cats:[...T.topics,"ohne Thema"],
     set:v=>v==="ohne Thema"?null:{topic:String(T.topics.indexOf(v))},off:{topic:""},on:v=>st.topic!==""&&T.topics[+st.topic]===v},
 };
@@ -525,19 +536,30 @@ function renderSieve(ra){
     const on=d.on?d.on(g.name):false; b.setAttribute("aria-pressed",String(on)); b.title=g.name+": "+fmtN(g.m.length)+" Auftritte";
     b.innerHTML=`${esc(SHORT_N[g.name]||g.name.replace(/\.$/,""))}<small>${fmtN(g.m.length)}</small>`;
     const patch=d.set?d.set(g.name):null; if(!patch) b.disabled=!on;
-    b.onclick=()=>{ if(on) setF({...d.off}); else if(patch) setF(patch); }; bins.appendChild(b); });
+    b.onclick=()=>{ if(on) setF({...d.off}); else if(patch){ if(SV.bin==="topic") SV.bin="show"; setF(patch); } }; bins.appendChild(b); });
   document.getElementById("sv-n").textContent=`${fmtN(ra.length)} Punkte · ${fmtN(L.G.length)} ${L.G.length===1?"Fach":"Fächer"}`;
   const cnt=pal.key?count(ra,pal.key):new Map();
   document.getElementById("sv-keys").innerHTML=pal.cats.filter(c=>cnt.get(c)).map(c=>`<span><i style="background:${pal.m[c]}"></i>${esc(c)} <span style="font-family:var(--mono)">${fmtN(cnt.get(c))}</span></span>`).join("");
 }
 (function(){ const cv=document.getElementById("sv");
-  const hit=e=>{ const L=SV.lay; if(!L) return null; const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
-    const g=L.G.find(g=>mx>=g.left&&mx<g.left+g.per*L.s); if(!g) return null;
-    const c=Math.floor((mx-g.left)/L.s), row=Math.floor((L.H-L.bot-my)/L.s), j=row*g.per+c; return row>=0&&j<g.m.length?g.m[j]:null; };
-  cv.addEventListener("mousemove",e=>{ const a=hit(e); if(!a){ tipOff(); return; } const ep=EP[a[0]], pa=T.parties[a[2]];
-    tipOn(e,`<b>${esc(T.people[a[1]])}</b><br>${esc(T.roles[a[3]])}${BIG.includes(pa)?" · "+pa:""}<br>${esc(showName(a))} · ${ep[0].split("-").reverse().join(".")}<br><span style="color:var(--muted)">${esc(ep[2].slice(0,90))}</span>`); });
+  const hit=(e,rad=0)=>{ const L=SV.lay; if(!L) return null; const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+    let best=null, bd=rad*rad+1e-9;
+    L.G.forEach(g=>{ if(mx<g.left-rad||mx>g.left+g.per*L.s+rad) return; const k=Math.ceil(rad/L.s);
+      const c0=Math.floor((mx-g.left)/L.s), r0=Math.floor((L.H-L.bot-my)/L.s);
+      for(let dc=-k;dc<=k;dc++) for(let dr=-k;dr<=k;dr++){ const c=c0+dc, row=r0+dr; if(c<0||c>=g.per||row<0) continue; const j=row*g.per+c; if(j>=g.m.length) continue;
+        const a=g.m[j], dx=a._x+L.s/2-mx, dy=a._y+L.s/2-my, d=dx*dx+dy*dy; if(dc===0&&dr===0&&!rad) { best=a; bd=-1; } else if(d<bd){ bd=d; best=a; } } });
+    return best; };
+  const show=(e,a,extra="")=>{ const ep=EP[a[0]], pa=T.parties[a[2]];
+    tipOn(e,`<b>${esc(T.people[a[1]])}</b><br>${esc(T.roles[a[3]])}${BIG.includes(pa)?" · "+pa:""}<br>${esc(showName(a))} · ${ep[0].split("-").reverse().join(".")}<br><span style="color:var(--muted)">${esc(ep[2].slice(0,90))}</span>${extra}`); };
+  let pt="mouse", tapped=null;
+  cv.addEventListener("pointerdown",e=>{ pt=e.pointerType; });
+  cv.addEventListener("mousemove",e=>{ if(pt!=="mouse") return; const a=hit(e); if(!a){ tipOff(); return; } show(e,a); });
   cv.addEventListener("mouseleave",tipOff);
-  cv.addEventListener("click",e=>{ const a=hit(e); if(a){ tipOff(); setF({q:T.people[a[1]],w:""}); } });
+  cv.addEventListener("click",e=>{
+    if(pt==="mouse"){ const a=hit(e); if(a){ tipOff(); setF({q:T.people[a[1]],w:""}); } return; }
+    const a=hit(e,12); if(!a){ tipOff(); tapped=null; return; }
+    if(tapped===a){ tipOff(); tapped=null; setF({q:T.people[a[1]],w:""}); return; }
+    tapped=a; show(e,a,'<br><i>Noch einmal tippen: Suche auf diese Person</i>'); });
 })();
 
 // ---------- Person × Thema ----------
@@ -547,7 +569,8 @@ const SHORT_T={"Regierung, Parteien, Wahlen":"Regierung, Wahlen","USA und Weltpo
 let mxSort="spec";
 function renderMatrix(ra){
   document.querySelectorAll("#mx-sort button").forEach(b=>{ b.setAttribute("aria-pressed",String(b.dataset.v===mxSort)); b.onclick=()=>{ mxSort=b.dataset.v; renderMatrix(sel(st)); }; });
-  const eps=[...new Set(ra.map(a=>a[0]))], base=T.topics.map((_,j)=>eps.length?eps.filter(e=>EP[e][3].includes(j)).length/eps.length:0);
+  const DK=isDark(); ra=sel({...st,topic:""}); const rb0=sel({...st,topic:"",q:"",w:""});
+  const eps=[...new Set(rb0.map(a=>a[0]))], base=T.topics.map((_,j)=>eps.length?eps.filter(e=>EP[e][3].includes(j)).length/eps.length:0);
   const byP=new Map(); ra.forEach(a=>{ if(!byP.has(a[1])) byP.set(a[1],[]); byP.get(a[1]).push(a); });
   let P=[...byP].filter(([,r])=>r.length>=8).map(([p,r])=>{ const sh=T.topics.map((_,j)=>r.filter(a=>EP[a[0]][3].includes(j)).length/r.length);
     const ex=sh.map((v,j)=>v-base[j]), mj=ex.indexOf(Math.max(...ex)); return {p,n:r.length,sh,mj,ex:ex[mj]*r.length/(r.length+6)}; });
@@ -558,7 +581,7 @@ function renderMatrix(ra){
   tb.innerHTML=`<thead><tr><th></th>${T.topics.map(t=>`<th title="${esc(t)}">${esc(SHORT_T[t]||t)}</th>`).join("")}</tr></thead><tbody>`+
     `<tr><td class="nm"><small>Schnitt der Auswahl</small></td>${base.map(v=>`<td style="background:color-mix(in srgb,var(--muted) ${Math.round(Math.min(1,v*1.5)*70)}%,var(--track));cursor:default">${v>=.1?Math.round(100*v):""}</td>`).join("")}</tr>`+
     P.map(o=>`<tr><td class="nm" title="${esc(T.people[o.p])}">${esc(T.people[o.p])}<small>${o.n}</small></td>${o.sh.map((v,j)=>{ const a=Math.round(Math.min(1,v*1.5)*100);
-      return `<td data-p="${o.p}" data-j="${j}" style="background:color-mix(in srgb,var(--sel) ${a}%,var(--track));${a>62?"color:#fff;":""}${mxSort==="spec"&&j===o.mj?"box-shadow:inset 0 0 0 2px var(--ink);":""}">${v>=.15?Math.round(100*v):""}</td>`; }).join("")}</tr>`).join("")+"</tbody>";
+      return `<td data-p="${o.p}" data-j="${j}" style="background:color-mix(in srgb,var(--sel) ${a}%,var(--track));${a>62?(DK?"color:#0F1720;":"color:#fff;"):""}${mxSort==="spec"&&j===o.mj?"box-shadow:inset 0 0 0 2px var(--ink);":""}">${v>=.15?Math.round(100*v):""}</td>`; }).join("")}</tr>`).join("")+"</tbody>";
   tb.querySelectorAll("td[data-p]").forEach(td=>{ const p=+td.dataset.p, j=+td.dataset.j, o=P.find(x=>x.p===p);
     td.onmousemove=e=>tipOn(e,`<b>${esc(T.people[p])}</b> · ${esc(T.topics[j])}<br>${Math.round(100*o.sh[j])} % seiner/ihrer ${o.n} Auftritte<br>Schnitt der Auswahl: ${Math.round(100*base[j])} %`); td.onmouseleave=tipOff;
     td.onclick=()=>{ tipOff(); setF({q:T.people[p],w:"",topic:String(j)}); document.getElementById("p-eps").scrollIntoView({behavior:"smooth",block:"start"}); }; });
@@ -569,21 +592,33 @@ const EPG=(()=>{ const m=new Map(); A.forEach(a=>{ if(!m.has(a[0])) m.set(a[0],n
 const PIDX=(()=>{ const m=new Map(); T.people.forEach((p,i)=>{ const k=norm(p); if(!m.has(k)) m.set(k,i); }); return m; })();
 const PROLE=(()=>{ const c=new Map(); A.forEach(a=>{ const k=a[1]+"|"+a[3]; c.set(k,(c.get(k)||0)+1); }); const best=new Map();
   c.forEach((n,k)=>{ const [p,r]=k.split("|").map(Number); if(!best.has(p)||best.get(p)[1]<n) best.set(p,[r,n]); }); return p=>T.roles[(best.get(p)||[8])[0]]; })();
-function pairsOf(ra){ const eps=new Set(ra.map(a=>a[0])), c=new Map(), pe=new Map();
-  eps.forEach(e=>{ const g=[...EPG.get(e)].sort((x,y)=>x-y), s=showName([e]); g.forEach(p=>pe.set(p,(pe.get(p)||0)+1));
+// Paare: zwei Gäste derselben Folge. Folgen mit mehr als 8 Gästen (Jahresrückblicke) zählen nicht.
+// Erwartung je Paar: Summe über die Sendungen von (Folgen A in s · Folgen B in s / Folgen in s), also wie oft sich
+// beide träfen, wenn die Redaktion ihre Gäste rein zufällig auf die Folgen verteilte.
+const fmtE=v=>v.toLocaleString("de-DE",{maximumFractionDigits:1});
+let pairSort="n";
+function pairsOf(ra){ const eps=new Set(ra.map(a=>a[0])), c=new Map(), pe=new Map(), es=new Map(), ps=new Map();
+  eps.forEach(e=>{ const g=[...EPG.get(e)].sort((x,y)=>x-y); if(g.length<2||g.length>8) return; const s=showName([e]);
+    es.set(s,(es.get(s)||0)+1); if(!ps.has(s)) ps.set(s,new Map()); const m=ps.get(s);
+    g.forEach(p=>{ pe.set(p,(pe.get(p)||0)+1); m.set(p,(m.get(p)||0)+1); });
     for(let i=0;i<g.length;i++) for(let j=i+1;j<g.length;j++){ const k=g[i]*1e5+g[j]; let o=c.get(k); if(!o){ o={a:g[i],b:g[j],n:0,sh:new Map(),last:""}; c.set(k,o); }
       o.n++; o.sh.set(s,(o.sh.get(s)||0)+1); if(EP[e][0]>o.last) o.last=EP[e][0]; } });
-  return {P:[...c.values()].sort((x,y)=>y.n-x.n||(x.last<y.last?1:-1)),pe}; }
+  const P=[...c.values()].filter(o=>o.n>=2);
+  P.forEach(o=>{ let e=0; es.forEach((E,s)=>{ const m=ps.get(s); e+=(m.get(o.a)||0)*(m.get(o.b)||0)/E; }); o.e=e; o.f=o.n/Math.max(e,.05); });
+  P.sort((x,y)=>y.n-x.n||y.f-x.f);
+  return {P,pe}; }
+function pairList(P){ return pairSort==="f"?P.filter(p=>p.n>=3).sort((x,y)=>(y.n-y.e)-(x.n-x.e)||y.n-x.n):P; }
 const surname=n=>{ const w=n.replace(/\s*\(.*?\)\s*/g," ").trim().split(/\s+/); return w.length>1?w[w.length-1]:n; };
 function renderPairs(ra){
-  const {P,pe}=pairsOf(ra), off=document.getElementById("pairoff");
-  off.hidden=!st.w; if(st.w){ off.textContent=`Paar-Filter aufheben: ${st.q} und ${st.w}`; off.onclick=()=>setF({q:"",w:""}); }
-  const top=P.filter(p=>p.n>=2).slice(0,15);
+  const {P:P0,pe}=pairsOf(ra), P=pairList(P0), off=document.getElementById("pairoff");
+  document.querySelectorAll("#pair-sort button").forEach(b=>{ b.setAttribute("aria-pressed",String(b.dataset.v===pairSort)); b.onclick=()=>{ pairSort=b.dataset.v; renderPairs(sel(st)); }; });
+  off.hidden=!st.w; if(st.w){ off.textContent=st.q?`Paar-Filter aufheben: ${st.q} und ${st.w}`:`Filter „mit ${st.w}“ aufheben`; off.onclick=()=>setF({q:"",w:""}); }
+  const top=P.slice(0,15);
   document.getElementById("pairs").innerHTML=top.length?top.map((p,i)=>{ const sh=[...p.sh].sort((x,y)=>y[1]-x[1]).map(([s,n])=>`${s.replace(/\.$/,"")} ${n}`).join(" · ");
-    return `<li><button type="button" data-i="${i}"><span><b>${esc(T.people[p.a])}</b> und <b>${esc(T.people[p.b])}</b></span><span class="n">${p.n}</span><small>${esc(sh)} · zuletzt ${p.last.slice(5,7)}/${p.last.slice(0,4)}</small></button></li>`; }).join("")
-    :'<li><p class="empty" style="padding:8px 0">Kein Paar sitzt in dieser Auswahl mehr als einmal zusammen.</p></li>';
+    return `<li${p.f<2?' class="weak"':""}><button type="button" data-i="${i}"><span><b>${esc(T.people[p.a])}</b> und <b>${esc(T.people[p.b])}</b></span><span class="n">${p.n}<em>erwartet ${fmtE(p.e)}</em></span><small>${esc(sh)} · zuletzt ${p.last.slice(5,7)}/${p.last.slice(0,4)}${p.f<2?" · kaum mehr als der Zufall":` · ${fmtE(p.f)}-mal so oft wie erwartet`}</small></button></li>`; }).join("")
+    :'<li><p class="empty" style="padding:8px 0">Kein Paar ist in dieser Auswahl mehr als einmal gemeinsam zu Gast.</p></li>';
   document.querySelectorAll("#pairs button").forEach(b=>{ const p=top[+b.dataset.i]; b.onclick=()=>setF({q:T.people[p.a],w:T.people[p.b]}); });
-  renderNet(P.filter(p=>p.n>=2),pe);
+  renderNet(P,pe);
 }
 function renderNet(P,pe){
   const svg=document.getElementById("net"), mob=matchMedia("(max-width:860px)").matches, W=mob?520:720, H=mob?560:480;
@@ -621,7 +656,7 @@ function head(ra){
   const k=stats({...st,role:"",party:""}), d=describe(st), lead=document.getElementById("lead"), kr=stats({...st,party:""});
   if(!ra.length){ lead.innerHTML="Für diese Auswahl gibt es keine Auftritte. Lockere einen Filter."; }
   else if(st.q&&st.w){ const eps=new Set(ra.map(a=>a[0])).size; const sh=[...count(ra,a=>SH[EP[a[0]][1]].name)].sort((x,y)=>y[1]-x[1]);
-    lead.innerHTML=`<b>${esc(st.q)}</b> und <b>${esc(st.w)}</b> saßen in ${fmtN(eps)} ${eps===1?"Folge":"Folgen"} zusammen am Tisch, am häufigsten bei ${esc(sh[0][0].replace(/\.$/,""))} (${sh[0][1]}).`; }
+    lead.innerHTML=`<b>${esc(st.q)}</b> und <b>${esc(st.w)}</b> waren in ${fmtN(eps)} ${eps===1?"Folge":"Folgen"} gemeinsam zu Gast, am häufigsten bei ${esc(sh[0][0].replace(/\.$/,""))} (${sh[0][1]}).`; }
   else if(st.q){ const eps=new Set(ra.map(a=>a[0])).size; const sh=[...count(ra,a=>SH[EP[a[0]][1]].name)].sort((x,y)=>y[1]-x[1]);
     lead.innerHTML=`<b>${esc(st.q)}</b>: ${fmtN(ra.length)} Auftritte in ${fmtN(eps)} Folgen, am häufigsten bei ${esc(sh[0][0].replace(/\.$/,""))} (${sh[0][1]}).`; }
   else if(st.party){ const pp=k.party(st.party); lead.innerHTML=`Die <b>${esc(st.party)}</b> stellt in dieser Auswahl <b>${pc(pp)}</b> der Politik-Gäste mit Partei, das sind ${fmtN(ra.length)} Auftritte.`; }
@@ -656,6 +691,7 @@ addEventListener("keydown",e=>{ if(!tour||/INPUT|SELECT/.test(document.activeEle
 
 // ---------- Rendern ----------
 function render(){
+  Object.assign(ROLE_COL,isDark()?ROLE_DARK:ROLE_LIGHT);
   const ra=sel(st), b=stateB(), rb=b?sel(b):null;
   controls(); head(ra);
   renderRoles(sel(st,{role:1}),b?sel(b,{role:1}):null);
@@ -666,6 +702,7 @@ function render(){
   storyBox(); writeHash();
 }
 readHash(); render();
+addEventListener("hashchange",()=>{ st={...DEF}; tour=null; readHash(); render(); });
 let rsz; addEventListener("resize",()=>{ clearTimeout(rsz); rsz=setTimeout(render,200); });
 </script>
 </body>

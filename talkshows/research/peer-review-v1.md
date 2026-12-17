@@ -198,3 +198,20 @@ Prüfbasis: Datenstand 17.12.2026 (10.002 Auftritte, 2.890 Personen), `check_num
 | Handy-Schrift Akt 1, 2, 4 | Schrift vergrößert |
 | Wahlergebnisse gegen die Bundeswahlleiterin geprüft | umgesetzt: 2021 nach der Berliner Wiederholungswahl (FDP 11,43 %, AfD 10,39 %, 735 Sitze), Werte mit zwei Nachkommastellen |
 | Barrierefreiheit (Datentabellen, Fokus-Tooltips), Regierungsphasen, Merkmal Ebene, Handprüfung von 300 Rollen | offen |
+
+## Dritte Runde (Version 1.3, Design und neue Explorer-Panels)
+
+Auftrag von Michael: Story ruhiger, Explorer ohne Serifen, Punktansicht wie das Planeten-Sieb, Themen-Spezialisten und häufige Paare. Gutachten wieder durch Fable mit denselben sieben Personas, Noten zwischen 2− und 3−. Volltext: `peer-review-v3.md`.
+
+| Muss-Punkt | Umsetzung |
+| --- | --- |
+| Faktenfehler in der Geschichte „Muster am Tisch“ | Lanz an drei Abenden; „überwiegend“ statt „fast nur“, Werte live aus den Daten |
+| Absturz bei ungültigem Hash | Werte werden geprüft, sonst Standard; `hashchange` lädt neu |
+| Paare ohne Erwartungswert | Erwartung je Sendung, Anzeige „erwartet“, Sortierung „Am meisten über Erwartung“, grau unter Faktor 2 |
+| „Am Tisch“ zu stark | „Wer ist oft in derselben Folge?“, Hinweis auf maischberger und Schalten, Folgen mit mehr als 8 Gästen ausgenommen |
+| Tippen im Punktepanel | erster Tipp zeigt den Gast, zweiter setzt die Suche; Trefferradius 12 px |
+| Fächer-Klick inkonsistent | Hauptthema wechselt nach Klick auf Fächer nach Sendung; „andere/ohne Partei“ nicht klickbar |
+| Kontrast | eigene Rollenfarben für den Dark Mode, Matrixschrift je Hintergrund |
+| Story Akt 2 mobil | Werte rechts der Marken, Legende zweizeilig, Titel mit Hintergrund; Story jetzt in Geist |
+
+Offen bleiben: Tastaturbedienung von Matrix und Punkten, Textalternative für das Punktepanel, exakter Personenabgleich statt Teilstring, Matrix mobil nur mit Wischhinweis.

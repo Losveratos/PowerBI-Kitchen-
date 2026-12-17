@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://datenwgknowledgekitchen.com/talkshow-story.html">
 <link rel="canonical" href="https://datenwgknowledgekitchen.com/talkshow-story.html">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
 <link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
 <style>
 /* Designsystem: Geschwister von zwei-heimaten.html, rhein-story.html und koelner-raser-story.html
@@ -19,7 +20,7 @@
   --bg:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781; --muted-chart:#a3a19a;
   --grid:#2c2c2a; --axis:#383835; --amber:#c2831a; --amber-soft:#f0b54a; --red:#e66767;
   --card:rgba(20,21,23,.86); --ring:rgba(255,255,255,.14);
-  --sans:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --sans:"Geist","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -96,7 +97,7 @@ footer{border-top:1px solid var(--grid);padding:44px 24px 60px;text-align:center
   svg text{font-size:29px} svg text.lab{font-size:31px} svg text.ttl{font-size:31px}
   .step{min-height:100svh}
   .fig{width:100vw;padding:0 6px;display:flex;flex-direction:column}
-  .fig .fig-title{position:static;order:-1;padding:58px 10px 8px}
+  .fig .fig-title{position:static;order:-1;padding:58px 10px 8px;background:var(--bg)}
   .hero-meta{gap:10px 20px}
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
@@ -396,11 +397,11 @@ const act2=(function(){
   const known = rows => rows.filter(a=>BIG.includes(party(a)));
   const pre=shares(known(POL.filter(a=>dayOf(a)<=T.meta.election_day)),party,BIG), post=shares(known(POL.filter(a=>dayOf(a)>T.meta.election_day)),party,BIG);
   function step(i){
-    g.dataset.step=i; svg.innerHTML=""; svg.setAttribute("viewBox","0 0 1060 "+(mobile()?740:640));
-    const m=mobile(), x0=m?190:170, x1=1010, top=m?170:150, rowH=(595-top)/BIG.length, max=45, X=v=>x0+(x1-x0)*v/max;
+    g.dataset.step=i; svg.innerHTML=""; svg.setAttribute("viewBox","0 0 1060 "+(mobile()?800:640));
+    const m=mobile(), x0=m?190:170, x1=1010, top=m?170:150, rowH=((m?660:595)-top)/BIG.length, max=45, X=v=>x0+(x1-x0)*v/max;
     for(let v=0;v<=max;v+=5){ el("line",{x1:X(v),x2:X(v),y1:top-14,y2:top+rowH*BIG.length-20,class:"gridl"},svg); txt(svg,X(v),top-22,v+" %","","middle"); }
     const per = i===0? {sh:pre, el:T.elections["2021"], lab:"bis 23.02.2025 · Wahl 2021"} : {sh:post, el:T.elections["2025"], lab:"seit 24.02.2025 · Wahl 2025"};
-    txt(svg,x1,m?720:628,per.lab+` · n = ${per.sh.n.toLocaleString("de-DE")} Auftritte`,"","end",{style:"font-size:"+(m?26:12)+"px"});
+    txt(svg,x1,m?785:628,per.lab+` · n = ${per.sh.n.toLocaleString("de-DE")} Auftritte`,"","end",{style:"font-size:"+(m?26:12)+"px"});
     const vsum=BIG.reduce((t,p)=>t+(per.el.votes[p]||0),0);
     BIG.forEach((p,j)=>{ const y=top+j*rowH+rowH/2-10, talk=per.sh.s[p], raw=per.el.votes[p], vote=raw==null?null:100*raw/vsum, seat=100*(per.el.seats[p]||0)/per.el.seats_total;
       const focus = [["Grüne","FDP","AfD"],["Union","SPD","AfD"],["AfD","Union","FDP"]][i].includes(p), fade = i===2 && !focus, col = focus?PARTY_COL[p]:GREY;
@@ -410,9 +411,11 @@ const act2=(function(){
         el("rect",{x:X(vote)-2,y:y-14,width:4,height:28,fill:"#fff"},grp); }
       const c=el("circle",{cx:X(talk),cy:y,r:m?14:9,fill:col},grp);
       hover(c,`<b>${p}</b><br>Talkshow-Anteil: ${fmt(talk)} % (${per.sh.c[p]} von ${per.sh.n})<br>Anteil an den Stimmen der sieben Parteien: ${vote==null?"nicht angetreten":fmt(vote)+" %"}<br>Zweitstimmen gesamt: ${raw==null?"":fmt(raw,2)+" %"}<br>Sitzanteil: ${fmt(seat)} %`);
-      txt(grp,X(talk)+(talk>=(vote??0)?16:-16),y-12,fmt(talk)+" %","val",talk>=(vote??0)?"start":"end");
+      if(m) txt(grp,X(Math.max(talk,vote??0))+22,y+10,fmt(talk)+" %","val","start");
+      else txt(grp,X(talk)+(talk>=(vote??0)?16:-16),y-12,fmt(talk)+" %","val",talk>=(vote??0)?"start":"end");
     });
-    txt(svg,m?20:x0,m?680:600,"● Anteil an Politik-Auftritten   ▮ Anteil an den Zweitstimmen der sieben Parteien","","start",{style:"font-size:"+(m?24:12)+"px"});
+    if(m){ txt(svg,20,700,"● Anteil an Politik-Auftritten","","start",{style:"font-size:26px"}); txt(svg,20,738,"▮ Anteil an den Zweitstimmen der sieben Parteien","","start",{style:"font-size:26px"}); }
+    else txt(svg,x0,600,"● Anteil an Politik-Auftritten   ▮ Anteil an den Zweitstimmen der sieben Parteien","","start",{style:"font-size:12px"});
   }
   return {step:i=>step(Math.min(i,2))};
 })();
