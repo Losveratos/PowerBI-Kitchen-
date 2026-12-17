@@ -1,0 +1,195 @@
+{
+ "episodes": 4772,
+ "appearances": 10002,
+ "people": 2890,
+ "shows": 14,
+ "from": "2021-09-01",
+ "to": "2026-12-17",
+ "tv_bund_appearances": 7178,
+ "tv_bund_roles": {
+  "Politik": 36.0,
+  "Journalismus": 34.4,
+  "Wissenschaft": 14.3,
+  "Sonstiges": 5.7,
+  "Kultur/Sport/Unterhaltung": 3.9,
+  "Verband/Unternehmen": 2.5,
+  "Bürger/Betroffene": 1.3,
+  "Zivilgesellschaft": 0.9,
+  "Thinktank/Stiftung": 1.1
+ },
+ "party_pre": {
+  "Linke": 5.0,
+  "Grüne": 18.7,
+  "AfD": 2.2,
+  "FDP": 15.5,
+  "SPD": 26.8,
+  "Union": 29.9,
+  "BSW": 1.9
+ },
+ "party_pre_n": 1609,
+ "party_post": {
+  "Grüne": 13.6,
+  "SPD": 26.4,
+  "FDP": 3.8,
+  "Union": 41.0,
+  "Linke": 8.2,
+  "AfD": 4.2,
+  "BSW": 2.8
+ },
+ "party_post_n": 743,
+ "per_kind": {
+  "tv_bund": {
+   "appearances": 7178,
+   "episodes": 1583,
+   "episodes_total": 1752,
+   "roles": {
+    "Politik": 36.0,
+    "Journalismus": 34.4,
+    "Wissenschaft": 14.3,
+    "Sonstiges": 5.7,
+    "Kultur/Sport/Unterhaltung": 3.9,
+    "Verband/Unternehmen": 2.5,
+    "Bürger/Betroffene": 1.3,
+    "Zivilgesellschaft": 0.9,
+    "Thinktank/Stiftung": 1.1
+   }
+  },
+  "tv_regional": {
+   "appearances": 1132,
+   "episodes": 385,
+   "episodes_total": 487,
+   "roles": {
+    "Sonstiges": 15.0,
+    "Wissenschaft": 16.2,
+    "Journalismus": 4.9,
+    "Kultur/Sport/Unterhaltung": 0.8,
+    "Politik": 48.0,
+    "Verband/Unternehmen": 8.2,
+    "Bürger/Betroffene": 3.3,
+    "Zivilgesellschaft": 2.8,
+    "Thinktank/Stiftung": 0.9
+   }
+  },
+  "podcast": {
+   "appearances": 1692,
+   "episodes": 1629,
+   "episodes_total": 2533,
+   "roles": {
+    "Politik": 21.9,
+    "Sonstiges": 31.8,
+    "Wissenschaft": 20.9,
+    "Journalismus": 15.1,
+    "Zivilgesellschaft": 0.8,
+    "Verband/Unternehmen": 6.2,
+    "Kultur/Sport/Unterhaltung": 1.1,
+    "Thinktank/Stiftung": 2.1,
+    "Bürger/Betroffene": 0.1
+   }
+  }
+ },
+ "top_guests": [
+  [
+   "Elmar Theveßen",
+   78
+  ],
+  [
+   "Robin Alexander",
+   74
+  ],
+  [
+   "Norbert Röttgen",
+   66
+  ],
+  [
+   "Eva Quadbeck",
+   65
+  ],
+  [
+   "Michael Bröcker",
+   64
+  ],
+  [
+   "Karl Lauterbach",
+   63
+  ],
+  [
+   "Melanie Amann",
+   63
+  ],
+  [
+   "Kevin Kühnert",
+   61
+  ],
+  [
+   "Lars Klingbeil",
+   59
+  ],
+  [
+   "Jens Spahn",
+   55
+  ],
+  [
+   "Marie-Agnes Strack-Zimmermann",
+   54
+  ],
+  [
+   "Kerstin Münstermann",
+   54
+  ],
+  [
+   "Carlo Masala",
+   52
+  ],
+  [
+   "Ralf Stegner",
+   51
+  ],
+  [
+   "Kristina Dunz",
+   50
+  ],
+  [
+   "Helene Bubrowski",
+   50
+  ],
+  [
+   "Thorsten Frei",
+   49
+  ],
+  [
+   "Ulrike Herrmann",
+   48
+  ],
+  [
+   "Omid Nouripour",
+   48
+  ],
+  [
+   "Roderich Kiesewetter",
+   46
+  ],
+  [
+   "Claudia Major",
+   45
+  ],
+  [
+   "Ricarda Lang",
+   42
+  ],
+  [
+   "Sahra Wagenknecht",
+   39
+  ],
+  [
+   "Christian Lindner",
+   38
+  ],
+  [
+   "Markus Feldenkirchen",
+   37
+  ]
+ ],
+ "lobby_appearances": 112,
+ "lobby_orgs": 46,
+ "party_unknown_share_politik": 7.7
+}
