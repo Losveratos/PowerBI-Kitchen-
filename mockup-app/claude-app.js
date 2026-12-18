@@ -30,6 +30,7 @@
       q1: 'Baue aus meinem Modell eine Management-Übersicht', q2: 'Prüfe den Entwurf und behebe, was den Export blockiert', q3: 'Mach die aktuelle Seite IBCS-konformer',
       hello: 'Ich baue mit dir am Entwurf: Seiten anlegen, Kacheln setzen, Felder binden, neue Kennzahlen vormerken und den Export prüfen. Jeder Schritt lässt sich mit Strg+Z zurücknehmen.',
       off: 'Claude ist in dieser Ansicht nicht verfügbar. Öffne MockupKitchen in Claude (claude.ai oder Claude Desktop).',
+      consent: 'Claude fragt zuerst, ob der Assistent antworten darf. Die installierte App kann diese Frage gerade nicht anzeigen. Öffne MockupKitchen einmal im Browser, sende dort eine Nachricht und bestätige die Frage. Danach die App ganz schließen und neu öffnen.', consentLink: 'MockupKitchen im Browser öffnen',
       denied: 'Claude wurde für diese Seite nicht erlaubt.', rate: 'Gerade zu viele Anfragen oder dein Kontingent ist erreicht. Bitte später erneut.',
       err: 'Das hat nicht geklappt', tool: 'Werkzeug',
       install: 'Als App installieren', open: 'App öffnen', installed: 'App ist installiert',
@@ -68,6 +69,7 @@
       q1: 'Build a management overview from my model', q2: 'Check the draft and fix what blocks the export', q3: 'Make the current page more IBCS compliant',
       hello: 'I build the draft with you: add pages, place tiles, bind fields, stage new measures and check the export. Every step can be undone with Ctrl+Z.',
       off: 'Claude is not available in this view. Open MockupKitchen in Claude (claude.ai or Claude Desktop).',
+      consent: 'Claude first asks whether the assistant may answer. The installed app cannot show that question right now. Open MockupKitchen once in the browser, send a message there and confirm the question. Then close the app completely and open it again.', consentLink: 'Open MockupKitchen in the browser',
       denied: 'Claude was not allowed for this page.', rate: 'Too many requests right now or your usage limit is reached. Please try later.',
       err: 'That did not work', tool: 'Tool',
       install: 'Install as app', open: 'Open app', installed: 'App is installed',
@@ -438,7 +440,7 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
   function renderChat() {
     const pane = el('div', { class: 'pane', 'aria-live': 'polite' }); logEl = pane;
     if (!log.length) pane.append(el('div', { class: 'msg a', text: sample ? t('hello') : t('off') }));
-    log.forEach(x => { const m = el('div', { class: 'msg ' + x.kind, text: x.text }); if (x.live && liveEl) { liveEl = m; } pane.append(m); });
+    log.forEach(x => { const m = el('div', { class: 'msg ' + x.kind, text: x.text }); if (x.link) { m.append(el('br'), el('a', { href: APP_URL, target: '_blank', rel: 'noopener', text: t('consentLink') })); } if (x.live && liveEl) { liveEl = m; } pane.append(m); });
     if (sample && !busy) {
       const chips = [['q1', () => ask(t('q1'))], ['c_ws', () => ask(t('p_ws'))], ['c_var', () => ask(t('p_var'))], ['c_img', () => (attach ? ask(t('p_img')) : pickImage(() => ask(t('p_img'))))], ['c_dax', () => ask(t('p_dax'))], ['c_ibcs', () => ask(t('p_ibcs'))], ['c_fix', () => ask(t('q2'))]];
       pane.append(el('div', { class: 'chips' }, chips.map(([k, fn]) => el('button', { type: 'button', text: t(k), onclick: fn }))));
@@ -473,6 +475,10 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
     inp.click();
   }
   const errText = e => ({ not_granted: t('denied'), sampling_disabled: t('off'), rate_limited: t('rate'), tools_unavailable: t('off') }[e && e.code] || (t('err') + (e && e.message ? ': ' + e.message : '')));
+  // In der installierten App kann das Claude-Fenster die Freigabe-Frage für den Assistenten nicht immer zeigen
+  // („This artifact asked you a question that can't be shown here“). Dann den Weg über den Browser auf der Seite zeigen.
+  const APP_URL = 'https://claude.ai/artifact/CCuAaa4qXMfXgxruQn3ZY7';
+  const installed = () => !!(desktop && desktop.fs);
   async function ask(q) {
     if (!sample || busy) return;
     if (!panel.classList.contains('on')) toggle(true);
@@ -489,12 +495,14 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
       let images; const own = attach; attach = null;
       if (own) images = [own];
       else if (canImg && LS.get('img', '1') === '1' && window.MK_PNG && window.MK_PNG.pagePng) { try { const b = await window.MK_PNG.pagePng(S().cur, { scale: 0.5 }); if (b) images = [b]; } catch (e) { /* ohne Bild */ } }
-      const r = await sample([{ role: 'user', content: RULES() + (own ? '\n\nBeigefügt: Bild, das der Mensch angehängt hat (Vorlage für die Seite).' : images ? '\n\nBeigefügt: Bild der aktuellen Seite, so wie sie im Mockup aussieht.' : '') }].concat(hist), { tools, cache: false, images, signal: busy.signal, onText: ({ text }) => { answer = text; if (liveEl) liveEl.textContent = text; } });
+      let gotText = false; const hint = { kind: 'e', text: t('consent'), link: true }; const waitHint = installed() ? setTimeout(() => { if (!gotText && busy) { log.push(hint); render(); } }, 12000) : null;
+      const r = await sample([{ role: 'user', content: RULES() + (own ? '\n\nBeigefügt: Bild, das der Mensch angehängt hat (Vorlage für die Seite).' : images ? '\n\nBeigefügt: Bild der aktuellen Seite, so wie sie im Mockup aussieht.' : '') }].concat(hist), { tools, cache: false, images, signal: busy.signal, onText: ({ text }) => { answer = text; if (!gotText && log.includes(hint)) { log.splice(log.indexOf(hint), 1); gotText = true; render(); } gotText = true; if (liveEl) liveEl.textContent = text; } }).finally(() => clearTimeout(waitHint));
       answer = r.text; turns.push({ role: 'assistant', content: answer });
       log[log.findIndex(x => x.live)] = { kind: 'a', text: answer };
     } catch (e) {
       const idx = log.findIndex(x => x.live);
       if (e && e.code === 'cancelled') { if (idx >= 0) log[idx] = { kind: 's', text: e.text || '…' }; }
+      else if (e && e.code === 'not_granted' && installed()) { const msg = t('consent'); if (idx >= 0) log[idx] = { kind: 'e', text: msg, link: true }; else log.push({ kind: 'e', text: msg, link: true }); }
       else { const msg = (e && e.text ? e.text + '\n\n' : '') + errText(e); if (idx >= 0) log[idx] = { kind: 'e', text: msg }; else log.push({ kind: 'e', text: msg }); }
       turns.pop();
     } finally { busy = null; liveEl = null; render(); }
