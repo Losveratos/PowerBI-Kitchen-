@@ -18,7 +18,7 @@
    Alles rechnet live aus talkshows/talkshow-data.js, keine Bibliothek. */
 :root{
   --bg:#FAFAF7; --surface:#FFFFFF; --ink:#0F1E2E; --muted:#475569; --line:#DEDBD2; --track:#EEECE6;
-  --sel:#C25A2D; --grp:#6B4FB8; --warn:#9A3F12;
+  --sel:#C25A2D; --grp:#6B4FB8; --warn:#9A3F12; --g-w:#B4497E; --g-m:#2F6E6A;
   --p-union:#2B2B2B; --p-spd:#D7121F; --p-gruene:#3F8F27; --p-fdp:#C9A800; --p-afd:#0A8CC9; --p-linke:#BE3075; --p-bsw:#7D254F;
   --display:"Geist",ui-sans-serif,system-ui,sans-serif;
   --body:"Geist",ui-sans-serif,system-ui,sans-serif;
@@ -26,7 +26,7 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0F1720; --surface:#16202B; --ink:#E6ECF1; --muted:#9AA8B5; --line:#2A3744; --track:#1E2A36;
-  --sel:#EE8A57; --grp:#AE97F2; --warn:#F0A36B;
+  --sel:#EE8A57; --grp:#AE97F2; --warn:#F0A36B; --g-w:#E58BB6; --g-m:#5FB3AD;
   --p-union:#D9D9D9; --p-spd:#F0565F; --p-gruene:#6CC24A; --p-fdp:#F2D33B; --p-afd:#38B6F0; --p-linke:#E2669E; --p-bsw:#C77DA4; color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;
@@ -193,6 +193,7 @@ footer a{color:inherit}
   <div class="row scroll" role="group" aria-label="Sendung"><span class="lab">Sendung</span><span id="f-show" style="display:contents"></span></div>
   <div class="row scroll" role="group" aria-label="Zeitraum"><span class="lab">Zeitraum</span><span id="f-per" style="display:contents"></span></div>
   <div class="row scroll" role="group" aria-label="Partei"><span class="lab">Partei</span><span id="f-party" style="display:contents"></span></div>
+  <div class="row scroll" role="group" aria-label="Geschlecht"><span class="lab">Geschlecht</span><span id="f-g" style="display:contents"></span></div>
   <div class="row scroll" role="group" aria-label="Rolle"><span class="lab">Rolle</span><span id="f-role" style="display:contents"></span></div>
   <div class="row scroll" role="group" aria-label="Thema"><span class="lab">Thema</span><span id="f-topic" style="display:contents"></span></div>
   <div class="row scroll" role="group" aria-label="Vergleich"><span class="lab">Vergleich</span><span id="f-cmp" style="display:contents"></span></div>
@@ -233,6 +234,7 @@ footer a{color:inherit}
   <footer>
     <p>Quellen: Sendertexte über fernsehserien.de, RSS-Feeds der Podcasts, Lobbyregister des Bundestags, abgeordnetenwatch, Bundeswahlleiterin. Rollen, Parteien und Themen sind per Regel zugeordnet und können im Einzelfall falsch sein.
     Lücken: Presseclub nur mit wenigen Gästelisten, Phoenix Runde und einige Regionaltalks ohne Quelle, mehrere Podcast-Feeds beginnen erst 2023 oder 2024.
+    Geschlecht: aus der öffentlichen Vorstellung abgeleitet („Journalistin“, „Abgeordneter“), sonst aus Wikidata oder dem Vornamen; keine Selbstauskunft, nichtbinäre Personen sind so nicht verlässlich erfasst. Bei rund 2 % der Auftritte bleibt es unbekannt.
     Methodik und Rohdaten als CSV in der <a href="talkshow-story.html#methodik">Story</a>.</p>
   </footer>
 </div>
@@ -263,7 +265,9 @@ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const PN=T.people.map(norm), ON=T.orgs.map(o=>norm(o[0]));
 
 // ---------- Zustand ----------
-const DEF={fmt:"all",show:"",per:"all",role:"",party:"",topic:"",q:"",o:"",w:"",cmp:""};
+const DEF={fmt:"all",show:"",per:"all",role:"",party:"",g:"",topic:"",q:"",o:"",w:"",cmp:""};
+// Geschlecht je Person aus classify_gender.py: w, m, u (unbekannt). Aus der öffentlichen Vorstellung abgeleitet.
+const GEN=T.genders||"", GL={w:"Frauen",m:"Männer",u:"unbekannt"}, gOf=a=>GEN[a[1]]||"u";
 // Mehrfachauswahl: Werte einer Zeile stehen kommagetrennt im Zustand ("lanz,illner"); "all" und "" heißen „alle“.
 const LS=v=>v&&v!=="all"?String(v).split(","):[];
 const has=(k,v)=>LS(st[k]).includes(String(v));
@@ -274,7 +278,7 @@ let st={...DEF}, tour=null, tstep=0, epLimit=30;
 
 function inPer(day,per){ if(per==="all") return true; if(per==="pre") return day<=ED; if(per==="post") return day>ED; return day.slice(0,4)===per; }
 function compile(s,skip={}){
-  const F=LS(s.fmt), S=LS(s.show), P=LS(s.per), R=skip.role?[]:LS(s.role), Pa=skip.party?[]:LS(s.party), Tp=LS(s.topic).map(Number);
+  const F=LS(s.fmt), S=LS(s.show), P=LS(s.per), R=skip.role?[]:LS(s.role), Pa=skip.party?[]:LS(s.party), Tp=LS(s.topic).map(Number), Gd=LS(s.g);
   const qi=s.q?PIDX.get(norm(s.q)):null, q=s.q?norm(s.q):"", o=s.o?norm(s.o):"", wi=s.w?PIDX.get(norm(s.w)):null;
   return a=>{ const e=EP[a[0]], sh=SH[e[1]];
     if(F.length && !F.includes(sh.kind)) return false;
@@ -282,6 +286,7 @@ function compile(s,skip={}){
     if(P.length && !P.some(p=>inPer(e[0],p))) return false;
     if(R.length && !R.includes(T.roles[a[3]])) return false;
     if(Pa.length && !Pa.includes(pkey(a))) return false;
+    if(Gd.length && !Gd.includes(gOf(a))) return false;
     if(Tp.length && !Tp.some(t=>e[3].includes(t))) return false;
     if(q){ if(qi!=null){ if(a[1]!==qi) return false; } else if(!PN[a[1]].includes(q)) return false; }
     if(o && !(a[4]>=0 && ON[a[4]].includes(o))) return false;
@@ -297,7 +302,7 @@ function writeHash(){ const p=[]; for(const k in DEF) if(st[k]!==DEF[k]) p.push(
   try{ history.replaceState(null,"",p.length?"#"+p.join("&"):location.pathname); }catch(e){} }
 function readHash(){ const h=new URLSearchParams(location.hash.slice(1)); for(const k in DEF) if(h.has(k)) st[k]=h.get(k);
   const ok={fmt:v=>FMT.some(x=>x[0]===v),show:v=>SH.some(x=>x.id===v),per:v=>PER.some(x=>x[0]===v),
-    role:v=>T.roles.includes(v),party:v=>BIG.includes(v)||v===OTHER_PARTY,topic:v=>/^\d+$/.test(v)&&+v<T.topics.length};
+    role:v=>T.roles.includes(v),g:v=>v in GL,party:v=>BIG.includes(v)||v===OTHER_PARTY,topic:v=>/^\d+$/.test(v)&&+v<T.topics.length};
   for(const k in ok){ const l=LS(st[k]).filter(ok[k]); st[k]=l.length?l.join(","):DEF[k]; }
   if(!CMP.some(x=>x[0]===st.cmp)) st.cmp=DEF.cmp;
   if(SVD[h.get("sf")]&&h.get("sf")!=="none") SV.facet=h.get("sf");
@@ -383,6 +388,7 @@ function controls(){
   chipsM(document.getElementById("f-show"),"show",[["","Alle"],...shows.map(s=>[s.id,s.name])]);
   chipsM(document.getElementById("f-per"),"per",PER);
   chipsM(document.getElementById("f-party"),"party",[["","Alle"],...BIG.map(p=>[p,p,pcol(p)]),[OTHER_PARTY,"andere"]]);
+  chipsM(document.getElementById("f-g"),"g",[["","Alle"],["w","Frauen",GCOL().w],["m","Männer",GCOL().m],["u","unbekannt"]]);
   chipsM(document.getElementById("f-role"),"role",[["","Alle"],...T.roles.map(r=>[r,r,ROLE_COL[r]])]);
   chipsM(document.getElementById("f-topic"),"topic",[["","Alle"],...T.topics.map((t,j)=>[String(j),SHORT_T[t]||t])]);
   chips(document.getElementById("f-cmp"),CMP,st.cmp,v=>setF({cmp:v}),"grp");
@@ -494,6 +500,7 @@ const SVD={
   year:{l:"Jahr",key:a=>EP[a[0]][0].slice(0,4),cats:["2021","2022","2023","2024","2025","2026"],fk:"per",fv:v=>v},
   elec:{l:"vor / nach der Wahl",key:a=>EP[a[0]][0]<=ED?"vor der Wahl 2025":"nach der Wahl 2025",cats:["vor der Wahl 2025","nach der Wahl 2025"],fk:"per",fv:v=>v.startsWith("vor")?"pre":"post"},
   role:{l:"Rolle",key:a=>T.roles[a[3]],cats:T.roles,fk:"role",fv:v=>v},
+  gender:{l:"Geschlecht",key:a=>GL[gOf(a)],cats:["Frauen","Männer","unbekannt"],fk:"g",fv:v=>Object.keys(GL).find(k=>GL[k]===v)},
   party:{l:"Partei",key:a=>T.roles[a[3]]!=="Politik"?NOPOL:BIG.includes(T.parties[a[2]])?T.parties[a[2]]:OTHERP,cats:[...BIG,OTHERP,NOPOL],fk:"party",fv:v=>BIG.includes(v)?v:v===OTHERP?OTHER_PARTY:null},
   topic:{l:"Hauptthema der Folge",key:a=>{const t=EP[a[0]][3]; return t.length?T.topics[t[0]]:"ohne Thema";},cats:[...T.topics,"ohne Thema"],fk:"topic",fv:v=>v==="ohne Thema"?null:String(T.topics.indexOf(v))},
 };
@@ -503,7 +510,8 @@ function svPick(d,name){ if(!d.fk) return null; const v=d.fv(name); if(v==null) 
 const SHORT_N={"Zur Sache Baden-Württemberg!":"Zur Sache BW","Politik mit Anne Will":"Will-Podcast","vor der Wahl 2025":"vor der Wahl","nach der Wahl 2025":"nach der Wahl",
   "Kultur/Sport/Unterhaltung":"Kultur, Sport","Verband/Unternehmen":"Verband, Untern.","Thinktank/Stiftung":"Thinktank","Bürger/Betroffene":"Betroffene","Zivilgesellschaft":"Zivilges.",...SHORT_T_LATE()};
 function SHORT_T_LATE(){ return {"Regierung, Parteien, Wahlen":"Regierung","USA und Weltpolitik":"USA, Welt","Ukraine und Russland":"Ukraine","Wirtschaft und Finanzen":"Wirtschaft","Klima und Energie":"Klima","Gesellschaft, Medien, Kultur":"Gesellschaft","Soziales und Rente":"Soziales","Rechtsextremismus und AfD":"Rechtsextr.","Innere Sicherheit":"Sicherheit","Gesundheit und Corona":"Gesundheit","Bundeswehr und Verteidigung":"Bundeswehr"}; }
-const SVCOL=["none","role","party","fmt","elec","year"];
+const SVCOL=["none","role","gender","party","fmt","elec","year"];
+function GCOL(){ const cs=getComputedStyle(document.documentElement); return {w:cs.getPropertyValue("--g-w").trim(),m:cs.getPropertyValue("--g-m").trim(),u:cs.getPropertyValue("--line").trim()}; }
 const SV={bin:"show",col:"role",facet:"none",pos:new Map(),lay:null,raf:0};
 const YEAR_RAMP=["#E8D9CC","#DABB9F","#CB9B73","#BC7C4A","#9C5E30","#70421F"];
 function svPalette(){
@@ -515,6 +523,7 @@ function svPalette(){
   if(SV.col==="fmt"){ m[FMTN.tv_bund]=v("--ink"); m[FMTN.tv_regional]=v("--sel"); m[FMTN.podcast]=v("--grp"); }
   if(SV.col==="elec"){ m["vor der Wahl 2025"]=v("--muted"); m["nach der Wahl 2025"]=v("--sel"); }
   if(SV.col==="year") cats.forEach((y,i)=>m[y]=YEAR_RAMP[i]);
+  if(SV.col==="gender"){ const g=GCOL(); m.Frauen=g.w; m["Männer"]=g.m; m.unbekannt=g.u; }
   return {cats,m,key,c:a=>m[key(a)]||v("--muted"),idx:a=>cats.indexOf(key(a))};
 }
 function svLayout(rows,pal){
@@ -699,7 +708,7 @@ function renderNet(P,pe){
 const orJ=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" oder "+l[l.length-1];
 function describe(s){ const p=[];
   if(LS(s.show).length) p.push(orJ(LS(s.show).map(id=>SH.find(x=>x.id===id).name))); else if(LS(s.fmt).length) p.push(orJ(LS(s.fmt).map(v=>FMT.find(x=>x[0]===v)[1])));
-  if(LS(s.per).length) p.push(orJ(LS(s.per).map(v=>PER.find(x=>x[0]===v)[1]))); if(s.role) p.push(orJ(LS(s.role))); if(s.party) p.push(orJ(LS(s.party)));
+  if(LS(s.per).length) p.push(orJ(LS(s.per).map(v=>PER.find(x=>x[0]===v)[1]))); if(s.g) p.push(orJ(LS(s.g).map(v=>GL[v]))); if(s.role) p.push(orJ(LS(s.role))); if(s.party) p.push(orJ(LS(s.party)));
   if(s.topic!=="") p.push("Thema "+orJ(LS(s.topic).map(t=>T.topics[+t]))); if(s.q) p.push("„"+s.q+"“"); if(s.o) p.push("Organisation „"+s.o+"“"); if(s.w) p.push("mit „"+s.w+"“"); return p; }
 function head(ra){
   const k=stats({...st,role:"",party:""}), d=describe(st), lead=document.getElementById("lead"), kr=stats({...st,party:""});
@@ -715,6 +724,8 @@ function head(ra){
   else if(st.role&&LS(st.role).length>1){ const L=LS(st.role), v=L.reduce((t,r)=>t+k.role(r),0); lead.innerHTML=`<b>${esc(orJ(L).replace(" oder "," und "))}</b> stellen zusammen <b>${pc(v,0)}</b> der Auftritte dieser Auswahl, das sind ${fmtN(ra.length)}.`; }
   else if(st.role){ const top=[...count(ra,a=>SH[EP[a[0]][1]].name)].sort((x,y)=>y[1]-x[1])[0]; lead.innerHTML=`<b>${esc(st.role)}</b> stellt <b>${pc(k.role(st.role),0)}</b> der Auftritte dieser Auswahl, das sind ${fmtN(ra.length)}. Die meisten davon bei ${esc(top[0].replace(/\.$/,""))} (${fmtN(top[1])}).`; }
   else { lead.innerHTML=`Politik stellt <b>${pc(k.role("Politik"),0)}</b> der Auftritte, Journalismus <b>${pc(k.role("Journalismus"),0)}</b>, Wissenschaft <b>${pc(k.role("Wissenschaft"),0)}</b>.`; }
+  { const rg=st.g?sel({...st,g:""}):ra, gk=count(rg,gOf), kn=(gk.get("w")||0)+(gk.get("m")||0);
+    if(ra.length&&kn>=20&&!st.q){ const v=100*(gk.get("w")||0)/kn; lead.innerHTML+=` Frauen stellen <b>${pc(v,0)}</b> der Auftritte mit bekanntem Geschlecht${st.g?" (ohne Geschlechterfilter)":""}.`; } }
   document.getElementById("sub").textContent=`${d.length?d.join(" · ")+" · ":"Alle 14 Formate · "}${fmtN(ra.length)} Auftritte in ${fmtN(new Set(ra.map(a=>a[0])).size)} Folgen · Stand ${T.meta.stand.split("-").reverse().join(".")}`;
 }
 

@@ -16,7 +16,7 @@ QUERIES = {
                        "o.name AS organisation_lobbyregister, o.lobby_register_nr AS registernummer, a.confidence AS sicherheit "
                        "FROM appearances a JOIN episodes e USING(episode_id) JOIN shows s USING(show_id) "
                        "LEFT JOIN organisations o USING(org_id) ORDER BY e.air_date, s.name",
-    "people.csv": "SELECT person_id, name, wikidata_qid, aw_politician_id, "
+    "people.csv": "SELECT person_id, name, gender, gender_source, wikidata_qid, aw_politician_id, "
                   "(SELECT count(*) FROM appearances a WHERE a.person_id = p.person_id) AS auftritte "
                   "FROM people p ORDER BY auftritte DESC, name",
     "organisations.csv": "SELECT org_id, name, lobby_register_nr, lobby_sector, "

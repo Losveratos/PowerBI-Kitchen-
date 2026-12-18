@@ -26,6 +26,7 @@ python3 talkshows/scripts/classify_roles.py       # Hauptrolle je Auftritt (vor 
 python3 talkshows/scripts/enrich_people.py        # Partei zum Sendetermin; „parteilos“, „zuvor X“ zählen nicht
 python3 talkshows/scripts/match_lobbyregister.py  # Organisationen gegen das Register, jedes Mal komplett neu
 python3 talkshows/scripts/classify_topics.py      # bis zu drei Themen je Folge (Gästevorstellung herausgeschnitten)
+python3 talkshows/scripts/classify_gender.py      # Geschlecht je Person: Vorstellung, Wikidata, Vorname (sonst unbekannt)
 python3 talkshows/scripts/build_story_data.py     # talkshow-data.js für Story und Explorer (Namensdubletten, Müll-Namen)
 python3 talkshows/scripts/export_csv.py           # data/export/*.csv
 python3 talkshows/scripts/check_numbers.py        # feste Zahlen der Story gegen die Daten prüfen
