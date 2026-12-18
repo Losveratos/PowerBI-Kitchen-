@@ -680,7 +680,7 @@ window.MK_VERSION = '0.15.1';
     if (!ok) return toast(t('toast.mergeNotRect'));
     const has = c => c.node.type !== 'leaf' || !!c.node.visual;
     const lbl = c => c.node.type === 'leaf' && c.node.visual ? (c.node.visual.title || CAT.byId[c.node.visual.kind].label) : t('tab.el');
-    if (has(A) && has(B) && !confirm(t('ask.mergeReplace', { t: lbl(B) }))) return false;
+    if (has(A) && has(B) && !gi.asked) { askYes(t('ask.mergeReplace', { t: lbl(B) })).then(ok => { if (ok) mergeGridGutter(Object.assign({}, gi, { asked: true })); }); return true; }
     const keepNode = (has(A) || !has(B)) ? A.node : B.node;
     const merged = { r: A.r, c: A.c, rs: gi.axis === 'col' ? A.rs : A.rs + B.rs, cs: gi.axis === 'col' ? A.cs + B.cs : A.cs, node: keepNode };
     grid.children.splice(grid.children.indexOf(A), 1, merged); grid.children.splice(grid.children.indexOf(B), 1);
@@ -751,7 +751,7 @@ window.MK_VERSION = '0.15.1';
     const isLeaf = c => c.node.type === 'leaf', empty = c => isLeaf(c) && !c.node.visual;
     let keep, drop;
     if (isLeaf(A) && isLeaf(B)) {
-      if (A.node.visual && B.node.visual && !confirm(t('ask.mergeReplace', { t: B.node.visual.title || CAT.byId[B.node.visual.kind].label }))) return;
+      if (A.node.visual && B.node.visual && !gi.asked) { askYes(t('ask.mergeReplace', { t: B.node.visual.title || CAT.byId[B.node.visual.kind].label })).then(ok => { if (ok) mergeGutter(Object.assign({}, gi, { asked: true })); }); return; }
       keep = A; drop = B; if (!A.node.visual && B.node.visual) { keep = B; drop = A; }
     } else if (empty(A)) { keep = B; drop = A; }
     else if (empty(B)) { keep = A; drop = B; }
@@ -925,10 +925,10 @@ window.MK_VERSION = '0.15.1';
   function dupPage() { const src = page(); const p = JSON.parse(JSON.stringify(src)); p.id = uid(); p.name = src.name + t('state.copySuffix'); dropDefault(p, 'name'); delete p.pbir; reId(p.layout); S.pages.splice(S.pages.indexOf(src) + 1, 0, p); S.cur = p.id; sel = null; commit(); }
   // Kopien zeigen nie auf dasselbe PBIR-Objekt wie das Original (live, CONTRACT.md)
   function reId(n) { n.id = uid(); if (n.type === 'leaf') { if (n.visual) delete n.visual.pbir; } else n.children.forEach(c => reId(c.node)); }
-  function delPage(pid) {
+  async function delPage(pid) {
     const p = S.pages.find(x => x.id === pid) || page();
     if (S.pages.length === 1) return toast(t('toast.lastPage'));
-    if (!confirm(t('ask.delPage', { n: p.name }))) return;
+    if (!(await askYes(t('ask.delPage', { n: p.name })))) return;
     const i = S.pages.indexOf(p); const id = p.id; S.pages.splice(i, 1); S.cur = S.pages[Math.max(0, i - 1)].id; sel = null;
     S.pages.forEach(p => visuals(p).forEach(l => { if (l.visual.link === id) l.visual.link = ''; }));
     commit();
@@ -954,7 +954,7 @@ window.MK_VERSION = '0.15.1';
   }
   $('#pagebar').addEventListener('click', e => {
     const del = e.target.closest('[data-delpage]'); if (del) { delPage(del.dataset.delpage); return; }
-    const ren = e.target.closest('[data-renpage]'); if (ren) { const p = S.pages.find(x => x.id === ren.dataset.renpage); const n = prompt(t('ask.pageName'), p.name); if (n && n.trim()) { p.name = n.trim(); dropDefault(p, 'name'); commit(); } return; }
+    const ren = e.target.closest('[data-renpage]'); if (ren) { const p = S.pages.find(x => x.id === ren.dataset.renpage); askText(t('ask.pageName'), p.name).then(n => { if (n && n.trim()) { p.name = n.trim(); dropDefault(p, 'name'); commit(); } }); return; }
     const tab = e.target.closest('[data-page]'); if (tab) { if (tab.dataset.page !== S.cur) { S.cur = tab.dataset.page; sel = null; commit({ noUndo: true }); } return; }
     if (e.target.id === 'btnAddPage') addPage();
     if (e.target.id === 'btnPageLeft') movePage(-1);
@@ -1015,7 +1015,7 @@ window.MK_VERSION = '0.15.1';
     });
     $('#pageList').addEventListener('change', e => { const x = e.target.closest('[data-pgrole]'); if (x) setPageRole(x.dataset.pgrole, x.value); });
   }
-  $('#pagebar').addEventListener('dblclick', e => { const el = e.target.closest('[data-page]'); if (!el || e.target.closest('[data-delpage]')) return; const p = S.pages.find(x => x.id === el.dataset.page); const n = prompt(t('ask.pageName'), p.name); if (n && n.trim()) { p.name = n.trim(); dropDefault(p, 'name'); commit(); } });
+  $('#pagebar').addEventListener('dblclick', e => { const el = e.target.closest('[data-page]'); if (!el || e.target.closest('[data-delpage]')) return; const p = S.pages.find(x => x.id === el.dataset.page); askText(t('ask.pageName'), p.name).then(n => { if (n && n.trim()) { p.name = n.trim(); dropDefault(p, 'name'); commit(); } }); });
 
   // ------------------------------------------------------------------ Geometrie
   // Zonen und Raster aus pixelgrid.js (eine Quelle mit der dwg cli). Ohne S.pixel byte-gleich wie bis 0.6.2;
@@ -1959,14 +1959,14 @@ window.MK_VERSION = '0.15.1';
   // Beim Tippen: nur Felder, die schon als ungültig markiert sind und es noch sind, bleiben markiert (nicht beide auf einmal freigeben)
   ['#spRows', '#spCols'].forEach(s => $(s).addEventListener('input', () => splitErr([$('#spRows'), $('#spCols')].filter(el => el.getAttribute('aria-invalid') === 'true' && !spOkNum(el)), true)));
   $('#btnSplitRoot').onclick = () => { splitErr([]); $('#dlgSplit').showModal(); };
-  $('#spOk').onclick = () => {
+  $('#spOk').onclick = async () => {
     const bad = [$('#spRows'), $('#spCols')].filter(el => !spOkNum(el)); if (bad.length) return splitErr(bad);
     const rows = +$('#spRows').value, cols = +$('#spCols').value;
     const vs = visuals(), lost = vs.slice(rows * cols);
     if (lost.length) {
       const names = lost.map(l => l.visual.title || (CAT.byId[l.visual.kind] || {}).label || l.visual.kind);
       const list = names.slice(0, 8).join(', ') + (names.length > 8 ? ' ' + t('ask.splitMore', { n: names.length - 8 }) : '');
-      if (!confirm(t('ask.splitReplace', { c: rows * cols, k: vs.length, n: lost.length, t: list }))) return;
+      if (!(await askYes(t('ask.splitReplace', { c: rows * cols, k: vs.length, n: lost.length, t: list })))) return;
     }
     rebuildGrid(rows, cols); $('#dlgSplit').close();
   };
@@ -1988,7 +1988,7 @@ window.MK_VERSION = '0.15.1';
   $('#catBody').addEventListener('dragstart', e => { const b = e.target.closest('[data-kind]'); if (!b) return; e.dataTransfer.setData('application/mk-kind', b.dataset.kind); dlgCat.close(); });
 
   // ------------------------------------------------------------------ Vorlagen-Dialog
-  $('#btnNew').onclick = () => { const n = S.pages.reduce((a, p) => a + leaves(p.layout).filter(l => l.visual).length, 0); if ((n || S.pages.length > 1) && !confirm(t('ask.newReplace', { n, p: S.pages.length }))) return; window.MK.reset(); toast(t('toast.newProject')); };
+  $('#btnNew').onclick = async () => { const n = S.pages.reduce((a, p) => a + leaves(p.layout).filter(l => l.visual).length, 0); if ((n || S.pages.length > 1) && !(await askYes(t('ask.newReplace', { n, p: S.pages.length })))) return; window.MK.reset(); toast(t('toast.newProject')); };
   // Vorlagenkarten sind per Tab erreichbar und mit Enter/Leertaste wählbar, sonst hat der Dialog nur den Schließen-Knopf
   $('#btnTemplates').onclick = () => { $('#tplGrid').innerHTML = CAT.templates.filter(tp => !tp.hidden).map(tp => `<div class="tpl${tp.form === 'phone' ? ' phone' : ''}" data-tpl="${tp.id}" role="button" tabindex="0" aria-label="${esc(tp.label)}"><div class="pv">${templateSvg(tp)}</div><b>${esc(tp.label)}</b><span class="tplb">${tplBadges(tp)}</span><small>${esc(tp.desc)}</small></div>`).join(''); $('#dlgTemplates').showModal(); };
   $('#tplGrid').addEventListener('click', e => { const el = e.target.closest('[data-tpl]'); if (!el) return; applyTemplate(el.dataset.tpl); $('#dlgTemplates').close(); });
@@ -2100,9 +2100,9 @@ window.MK_VERSION = '0.15.1';
     for (const f of files) { const ps = relPath(f).split('/').filter(Boolean); if (ps.length > 1 && !GENERIC_MODEL.test(ps[0])) return ps[0]; }
     return '';
   }
-  function renameModel() {
+  async function renameModel() {
     if (!S.model.tables.length) return;
-    const ans = prompt(t('ask.modelName'), S.model.source || '');
+    const ans = await askText(t('ask.modelName'), S.model.source || '');
     if (ans == null || !stripSm(ans)) return;
     S.model.source = stripSm(ans); commit();
   }
@@ -2112,7 +2112,7 @@ window.MK_VERSION = '0.15.1';
     const tmdl = files.filter(f => /\.tmdl$/i.test(f.name) && !/^(model|database|relationships|expressions|cultures)\.tmdl$/i.test(f.name));
     if (!tmdl.length) { toast(t('toast.noTmdl', { n: files.length })); return Promise.resolve(false); }
     const metaFiles = ['database', 'model'].map(k => files.find(f => f.name.toLowerCase() === k + '.tmdl')).filter(Boolean);
-    return Promise.all([Promise.all(tmdl.map(f => f.text())), Promise.all(metaFiles.map(f => f.text().then(tx => modelNameFromTmdl(tx, f.name.toLowerCase().replace('.tmdl', '')))))]).then(([texts, metaNames]) => {
+    return Promise.all([Promise.all(tmdl.map(f => f.text())), Promise.all(metaFiles.map(f => f.text().then(tx => modelNameFromTmdl(tx, f.name.toLowerCase().replace('.tmdl', '')))))]).then(async ([texts, metaNames]) => {
       const tables = []; texts.forEach(txt => parseTmdl(txt).forEach(tb => tables.push(tb)));
       const good = tables.filter(tb => tb.columns.length || tb.measures.length);
       if (!good.length) { toast(t('toast.tmdlEmpty')); return false; }
@@ -2122,7 +2122,7 @@ window.MK_VERSION = '0.15.1';
       let name = metaNames.find(Boolean) || scriptName || stripSm(opts && opts.source) || modelNameFromPath(files);
       // Vorschlag beim Nachfragen: Ordner über den Dateien, beim Skript sonst der Dateiname („ControllingModel.tmdl" → ControllingModel)
       const guess = () => modelFolderGuess(tmdl) || (scripts.length === 1 ? stripSm(scripts[0].f.name.replace(/\.tmdl$/i, '')) : '');
-      if (!name) { const ans = prompt(t('ask.modelName'), guess()); if (ans && stripSm(ans)) name = stripSm(ans); }   // Abbrechen: bisheriges Label
+      if (!name) { const ans = await askText(t('ask.modelName'), guess()); if (ans && stripSm(ans)) name = stripSm(ans); }   // Abbrechen: bisheriges Label
       const rel = relPath(tmdl[0]); const src = name || (rel.includes('/') ? rel.split('/')[0] : t('model.tmdlSrc', { n: tmdl.length }));
       const mdl = { tables: good, source: src, loadedAt: new Date().toISOString(), parser: 2 };   // parser 2 = mit DAX-Formeln (v0.5.3)
       if (opts && opts.parse) return mdl;   // Start-Assistent (0.12.0): nur lesen, das Modell setzt erst „Anlegen“
@@ -2204,7 +2204,7 @@ window.MK_VERSION = '0.15.1';
     list.innerHTML = html;
   }
   $('#modelList').addEventListener('dblclick', e => { const c = e.target.closest('[data-field]'); if (c) openFieldMeta(JSON.parse(c.dataset.field)); });
-  $('#modelList').addEventListener('click', e => {
+  $('#modelList').addEventListener('click', async e => {
     // Klick-Fallback zur Feldzuweisung (Tastatur/Touch): Chip anklicken → gewählte Kachel
     const chip = e.target.closest('[data-field]');
     if (chip && !e.target.closest('.x') && sel && !chip.dataset.missing) { assignField(sel, JSON.parse(chip.dataset.field)); return; }
@@ -2215,7 +2215,7 @@ window.MK_VERSION = '0.15.1';
       // erst zählen, dann fragen, dann entfernen (sonst wäre der Zustand bei „Abbrechen" schon verändert)
       let n = S.chrome.filter.fields.filter(same).length;
       S.pages.forEach(p => visuals(p).forEach(l => Object.values(l.visual.roles).forEach(list => { n += list.filter(same).length; })));
-      if (n && !confirm(t('ask.rmField', { n: f.name, c: n }))) return;
+      if (n && !(await askYes(t('ask.rmField', { n: f.name, c: n })))) return;
       S.pages.forEach(p => visuals(p).forEach(l => Object.keys(l.visual.roles).forEach(k => { l.visual.roles[k] = l.visual.roles[k].filter(x => !same(x)); })));
       S.chrome.filter.fields = S.chrome.filter.fields.filter(x => !same(x));
       S.newFields.splice(+rm.dataset.rmnew, 1); commit(); if (n) toast(t('toast.fieldRemoved', { n: f.name, c: n })); return;
@@ -2374,7 +2374,7 @@ window.MK_VERSION = '0.15.1';
       return lines.length ? t('gc.impactPage', { p: b.p.name, list: lines.join('; ') }) : null;
     }).filter(Boolean);
   }
-  $('#gcMargin').onclick = () => {
+  $('#gcMargin').onclick = async () => {
     const fix = gridFix(); if (!fix || (!fix.margin && !fix.gutter)) return;
     const k = ui(), sp = S.spacing;
     const m = clamp(Math.round(((Math.round(sp.margin * k) + fix.margin) / k) * 100) / 100, 0, 64), gu = clamp(Math.round(((Math.round(sp.gutter * k) + fix.gutter) / k) * 100) / 100, 0, 48);
@@ -2383,7 +2383,7 @@ window.MK_VERSION = '0.15.1';
       // Vorschau: mit den neuen Werten rechnen, dann zurückstellen (nichts wird gespeichert)
       const old = { margin: sp.margin, gutter: sp.gutter }; sp.margin = m; sp.gutter = gu; const guess = spacingImpact(before, pageStates()); sp.margin = old.margin; sp.gutter = old.gutter; computeAll();
       const more = '\n\n' + (guess.length ? t('ask.marginAffected') + '\n' + guess.join('\n') : t('ask.marginNone'));
-      if (!confirm(t('ask.marginAll', { n: S.pages.length, more }))) return;
+      if (!(await askYes(t('ask.marginAll', { n: S.pages.length, more })))) return;
     }
     sp.margin = m; sp.gutter = gu; commit();
     const hit = spacingImpact(before, pageStates());
@@ -2536,8 +2536,26 @@ window.MK_VERSION = '0.15.1';
   function isPristine() { const cur = S; let fresh = null; try { S = defaultState(); S.pages.forEach(p => markTemplate(ensureIds(p.layout))); fresh = S; } catch (e) { fresh = null; } finally { S = cur; } return !!fresh && fingerprint(fresh) === fingerprint(S); }
   let cleanPrint = null;
 
+  // Rückfragen als Dialog in der Seite statt confirm()/prompt(): Die Claude-App (Artefakt) lässt die Browser-Dialoge nicht
+  // zu und meldet dann nur „This artifact asked you a question that can't be shown here“. Beide geben ein Promise zurück.
+  function askDlg(msg, withText, def) {
+    return new Promise(resolve => {
+      const d = document.createElement('dialog'); d.className = 'narrow mk-ask';
+      d.innerHTML = `<div class="dlg-body"><p style="white-space:pre-line;margin:0 0 12px"></p>${withText ? '<input class="ctl" style="width:100%">' : ''}</div><div class="dlg-foot"><button class="btn" type="button" data-a="0">${esc(t('btn.cancel'))}</button><button class="btn primary" type="button" data-a="1">${esc(t('btn.ok'))}</button></div>`;
+      d.querySelector('p').textContent = msg; const inp = d.querySelector('input'); if (inp) inp.value = def == null ? '' : String(def);
+      let done = false; const end = ok => { if (done) return; done = true; const v = inp ? inp.value : true; d.close(); d.remove(); resolve(ok ? v : (withText ? null : false)); };
+      d.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) end(b.dataset.a === '1'); });
+      d.addEventListener('cancel', e => { e.preventDefault(); end(false); });
+      if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); end(true); } });
+      document.body.append(d); d.showModal(); (inp || d.querySelector('[data-a="1"]')).focus(); if (inp) inp.select();
+    });
+  }
+  const askYes = msg => askDlg(msg, false);
+  const askText = (msg, def) => askDlg(msg, true, def);
+
   // Öffentliche API für export.js
   window.MK = {
+    askYes, askText,
     get state() { return S; }, set state(v) { S = migrate(v); try { syncFieldFlags(); } catch (e) { /* Prüfung darf das Öffnen nie verhindern */ } sel = null; syncLatKey(); commit(); },
     page, visuals, leaves, zones, computeAll, lattice, ui, ckSketchOpt, toast, findNode, insertEdge, mergeGutter, fmtOf, FORMAT_WISH, rebuildGrid, splitLeaf, removeLeaf, gridCheck, samplesOf, samplesOpt, catalog: CAT, persist, pageBg: PAGE_BG, pageBgOf, isDark, analysisOf, navPosOf, navNames, roleOf, PAGE_ROLES, typo, tileScale, a11yFindings, primaryMeasure, fieldInfo, seedOf, anti: ANTI,
     fieldStatus, refMismatch, sketchScenario, basisOfName, syncFieldFlags,
