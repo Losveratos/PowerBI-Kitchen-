@@ -127,6 +127,12 @@ footer a{color:inherit}
 .sv-bins button:hover{border-top-color:var(--sel)}
 .sv-bins button[aria-pressed="true"]{border-top-color:var(--ink);font-weight:700}
 .sv-bins button small{display:block;font:500 .68rem var(--mono);color:var(--muted)}
+.sv-facets{position:absolute;left:0;top:0;width:0;height:0}
+.sv-facets button{position:absolute;left:8px;white-space:nowrap;font:600 .74rem var(--body);color:var(--ink);background:var(--surface);border:0;padding:1px 6px 1px 0;cursor:pointer}
+.sv-facets button small{font:500 .68rem var(--mono);color:var(--muted)}
+.sv-facets button[aria-pressed="true"]{color:var(--sel)}
+.sv-facets button:hover{text-decoration:underline}
+.search input{min-width:0}
 .sv-hint{font-size:.76rem;color:var(--muted);margin:0}
 /* ---------- Person × Thema ---------- */
 .mx-wrap{overflow-x:auto}
@@ -172,6 +178,7 @@ footer a{color:inherit}
     <h1>Talkshow-Explorer</h1>
     <p class="lead" id="lead" aria-live="polite"></p>
     <p class="sub" id="sub"></p>
+    <p class="sub">Mehrere Pillen pro Zeile lassen sich kombinieren: in einer Zeile gilt „oder“, zwischen den Zeilen „und“.</p>
   </header>
 
   <div class="row scroll" role="group" aria-label="Geschichten"><span class="lab">Geschichten</span><span id="tours" style="display:contents"></span></div>
@@ -185,21 +192,25 @@ footer a{color:inherit}
   <div class="row scroll" role="group" aria-label="Format"><span class="lab">Format</span><span id="f-fmt" style="display:contents"></span></div>
   <div class="row scroll" role="group" aria-label="Sendung"><span class="lab">Sendung</span><span id="f-show" style="display:contents"></span></div>
   <div class="row scroll" role="group" aria-label="Zeitraum"><span class="lab">Zeitraum</span><span id="f-per" style="display:contents"></span></div>
+  <div class="row scroll" role="group" aria-label="Partei"><span class="lab">Partei</span><span id="f-party" style="display:contents"></span></div>
+  <div class="row scroll" role="group" aria-label="Rolle"><span class="lab">Rolle</span><span id="f-role" style="display:contents"></span></div>
+  <div class="row scroll" role="group" aria-label="Thema"><span class="lab">Thema</span><span id="f-topic" style="display:contents"></span></div>
   <div class="row scroll" role="group" aria-label="Vergleich"><span class="lab">Vergleich</span><span id="f-cmp" style="display:contents"></span></div>
   <div class="search">
     <span class="lab">Suche</span>
-    <input id="q" type="search" list="names" placeholder="Person oder Organisation, z. B. Masala" aria-label="Person oder Organisation suchen">
+    <input id="q" type="search" list="names" placeholder="Person, z. B. Carlo Masala" aria-label="Person suchen" autocomplete="off">
     <datalist id="names"></datalist>
-    <select id="topic" aria-label="Thema"><option value="">Alle Themen</option></select>
+    <input id="o" type="search" list="orgs" placeholder="Organisation, z. B. VdK" aria-label="Organisation suchen" autocomplete="off">
+    <datalist id="orgs"></datalist>
     <button class="reset" type="button" id="reset">Alle Filter zurücksetzen</button>
   </div>
 
   <div class="grid">
     <section class="panel wide" id="p-sieve"><h3>Jeder Auftritt ein Punkt</h3>
-      <div class="sv-ctl"><label>In Fächer sortieren nach <select id="sv-bin"></select></label><label>Einfärben nach <select id="sv-col"></select></label><span id="sv-n"></span></div>
-      <div class="sv-stage"><div class="sv-inner" id="sv-inner"><canvas id="sv" role="img" aria-label="Punktdiagramm: jeder Auftritt ein Punkt"></canvas><div class="sv-bins" id="sv-bins"></div></div></div>
+      <div class="sv-ctl"><label>In Fächer sortieren nach <select id="sv-bin"></select></label><label>Einfärben nach <select id="sv-col"></select></label><label>Facetten nach <select id="sv-fac"></select></label><span id="sv-n"></span></div>
+      <div class="sv-stage"><div class="sv-inner" id="sv-inner"><canvas id="sv" role="img" aria-label="Punktdiagramm: jeder Auftritt ein Punkt"></canvas><div class="sv-facets" id="sv-facets"></div><div class="sv-bins" id="sv-bins"></div></div></div>
       <div class="keys" id="sv-keys"></div>
-      <p class="sv-hint">Klick auf den Namen eines Fachs grenzt die Auswahl darauf ein (beim Hauptthema auf alle Folgen mit diesem Thema, die Fächer wechseln dann auf Sendung). Maus oder Tippen auf einen Punkt zeigt Gast und Folge, Klick oder zweites Tippen setzt die Suche auf die Person. Die Fläche eines Stapels entspricht der Zahl der Auftritte.</p></section>
+      <p class="sv-hint">Facetten teilen die Punkte zusätzlich in Zeilen, mit denselben Fächern und derselben Punktgröße. Klick auf den Namen eines Fachs oder einer Facette grenzt die Auswahl darauf ein, ein zweiter Klick hebt das wieder auf (beim Hauptthema auf alle Folgen mit diesem Thema, die Fächer wechseln dann auf Sendung). Maus oder Tippen auf einen Punkt zeigt Gast und Folge, Klick oder zweites Tippen setzt die Suche auf die Person. Die Fläche eines Stapels entspricht der Zahl der Auftritte.</p></section>
     <section class="panel" id="p-role"><h3>Wer sitzt am Tisch? · Rolle</h3><div class="stack" id="roles"></div><div class="keys" id="rolekeys"></div>
       <p class="note">Rolle so, wie die Sendung den Gast vorstellt. Klick auf ein Segment filtert.</p></section>
     <section class="panel" id="p-party"><h3>Parteien am Tisch · nur Gäste aus der Politik</h3><div class="bars" id="parties"></div>
@@ -252,33 +263,44 @@ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const PN=T.people.map(norm), ON=T.orgs.map(o=>norm(o[0]));
 
 // ---------- Zustand ----------
-const DEF={fmt:"all",show:"",per:"all",role:"",party:"",topic:"",q:"",w:"",cmp:""};
+const DEF={fmt:"all",show:"",per:"all",role:"",party:"",topic:"",q:"",o:"",w:"",cmp:""};
+// Mehrfachauswahl: Werte einer Zeile stehen kommagetrennt im Zustand ("lanz,illner"); "all" und "" heißen „alle“.
+const LS=v=>v&&v!=="all"?String(v).split(","):[];
+const has=(k,v)=>LS(st[k]).includes(String(v));
+function tog(k,v){ v=String(v); const l=LS(st[k]), i=l.indexOf(v); if(i>=0) l.splice(i,1); else l.push(v); return {[k]:l.length?l.join(","):DEF[k]}; }
+const OTHER_PARTY="andere";
+const pkey=a=>{ const p=T.parties[a[2]]; return BIG.includes(p)?p:T.roles[a[3]]==="Politik"?OTHER_PARTY:""; };
 let st={...DEF}, tour=null, tstep=0, epLimit=30;
 
 function inPer(day,per){ if(per==="all") return true; if(per==="pre") return day<=ED; if(per==="post") return day>ED; return day.slice(0,4)===per; }
-function match(a,s,skip={}){
-  const e=EP[a[0]], sh=SH[e[1]];
-  if(s.fmt!=="all" && sh.kind!==s.fmt) return false;
-  if(s.show && sh.id!==s.show) return false;
-  if(!inPer(e[0],s.per)) return false;
-  if(!skip.role && s.role && T.roles[a[3]]!==s.role) return false;
-  if(!skip.party && s.party && T.parties[a[2]]!==s.party) return false;
-  if(s.topic!=="" && !e[3].includes(+s.topic)) return false;
-  if(s.q){ const q=norm(s.q); if(!(PN[a[1]].includes(q) || (a[4]>=0 && ON[a[4]].includes(q)))) return false; }
-  if(s.w){ const wi=PIDX.get(norm(s.w)); if(wi==null || wi===a[1] || !EPG.get(a[0]).has(wi)) return false; }
-  return true;
+function compile(s,skip={}){
+  const F=LS(s.fmt), S=LS(s.show), P=LS(s.per), R=skip.role?[]:LS(s.role), Pa=skip.party?[]:LS(s.party), Tp=LS(s.topic).map(Number);
+  const qi=s.q?PIDX.get(norm(s.q)):null, q=s.q?norm(s.q):"", o=s.o?norm(s.o):"", wi=s.w?PIDX.get(norm(s.w)):null;
+  return a=>{ const e=EP[a[0]], sh=SH[e[1]];
+    if(F.length && !F.includes(sh.kind)) return false;
+    if(S.length && !S.includes(sh.id)) return false;
+    if(P.length && !P.some(p=>inPer(e[0],p))) return false;
+    if(R.length && !R.includes(T.roles[a[3]])) return false;
+    if(Pa.length && !Pa.includes(pkey(a))) return false;
+    if(Tp.length && !Tp.some(t=>e[3].includes(t))) return false;
+    if(q){ if(qi!=null){ if(a[1]!==qi) return false; } else if(!PN[a[1]].includes(q)) return false; }
+    if(o && !(a[4]>=0 && ON[a[4]].includes(o))) return false;
+    if(s.w){ if(wi==null || wi===a[1] || !EPG.get(a[0]).has(wi)) return false; }
+    return true; };
 }
-const sel=(s,skip)=>A.filter(a=>match(a,s,skip));
+const sel=(s,skip)=>A.filter(compile(s,skip));
 function stateB(){ if(!st.cmp) return null; const [k,v]=st.cmp.split(":"); const b={...st,[k]:v}; if(k==="fmt") b.show=""; return b; }
 function count(rows,key){ const c=new Map(); rows.forEach(a=>{const k=key(a); c.set(k,(c.get(k)||0)+1);}); return c; }
 
 // ---------- Hash ----------
-function writeHash(){ const p=[]; for(const k in DEF) if(st[k]!==DEF[k]) p.push(k+"="+encodeURIComponent(st[k])); if(SV.bin!=="show") p.push("sb="+SV.bin); if(SV.col!=="role") p.push("sc="+SV.col); if(tour) p.push("tour="+tour.id+"&s="+(tstep+1));
+function writeHash(){ const p=[]; for(const k in DEF) if(st[k]!==DEF[k]) p.push(k+"="+encodeURIComponent(st[k])); if(SV.bin!=="show") p.push("sb="+SV.bin); if(SV.col!=="role") p.push("sc="+SV.col); if(SV.facet!=="none") p.push("sf="+SV.facet); if(tour) p.push("tour="+tour.id+"&s="+(tstep+1));
   try{ history.replaceState(null,"",p.length?"#"+p.join("&"):location.pathname); }catch(e){} }
 function readHash(){ const h=new URLSearchParams(location.hash.slice(1)); for(const k in DEF) if(h.has(k)) st[k]=h.get(k);
-  const ok={fmt:v=>FMT.some(x=>x[0]===v),show:v=>v===""||SH.some(x=>x.id===v),per:v=>PER.some(x=>x[0]===v),cmp:v=>CMP.some(x=>x[0]===v),
-    role:v=>v===""||T.roles.includes(v),party:v=>v===""||T.parties.includes(v),topic:v=>v===""||(/^\d+$/.test(v)&&+v<T.topics.length)};
-  for(const k in ok) if(!ok[k](st[k])) st[k]=DEF[k];
+  const ok={fmt:v=>FMT.some(x=>x[0]===v),show:v=>SH.some(x=>x.id===v),per:v=>PER.some(x=>x[0]===v),
+    role:v=>T.roles.includes(v),party:v=>BIG.includes(v)||v===OTHER_PARTY,topic:v=>/^\d+$/.test(v)&&+v<T.topics.length};
+  for(const k in ok){ const l=LS(st[k]).filter(ok[k]); st[k]=l.length?l.join(","):DEF[k]; }
+  if(!CMP.some(x=>x[0]===st.cmp)) st.cmp=DEF.cmp;
+  if(SVD[h.get("sf")]&&h.get("sf")!=="none") SV.facet=h.get("sf");
   if(SVD[h.get("sb")]) SV.bin=h.get("sb"); if(SVCOL.includes(h.get("sc"))) SV.col=h.get("sc");
   if(h.has("tour")){ const t=TOURS.find(x=>x.id===h.get("tour")); if(t){ tour=t; tstep=Math.min(Math.max((+h.get("s")||1)-1,0),t.steps.length-1); Object.assign(st,DEF,t.steps[tstep].s); } } }
 
@@ -349,15 +371,23 @@ const TOURS=[
 // ---------- Filter-Chips ----------
 function chips(host,items,cur,on,cls=""){ host.innerHTML=""; items.forEach(([v,l,dot])=>{ const b=document.createElement("button"); b.type="button"; b.className="chip "+cls;
   b.setAttribute("aria-pressed",String(v===cur)); b.innerHTML=(dot?`<i style="background:${dot}"></i>`:"")+esc(l); b.onclick=()=>on(v); host.appendChild(b); }); }
-function setF(patch){ Object.assign(st,patch); tour=null; epLimit=30; render(); }
+function chipsM(host,k,items,extra){ host.innerHTML=""; const l=LS(st[k]);
+  items.forEach(([v,lab,dot])=>{ const b=document.createElement("button"); b.type="button"; b.className="chip"; const all=v===""||v==="all";
+    b.setAttribute("aria-pressed",String(all?!l.length:l.includes(String(v)))); b.innerHTML=(dot?`<i style="background:${dot}"></i>`:"")+esc(lab);
+    b.onclick=()=>setF(all?{[k]:DEF[k],...(extra?extra(null):{})}:{...tog(k,v),...(extra?extra(v):{})}); host.appendChild(b); }); }
+function setF(patch){ Object.assign(st,patch); if(patch.fmt!==undefined){ const F=LS(st.fmt); st.show=LS(st.show).filter(id=>!F.length||F.includes(SH.find(x=>x.id===id).kind)).join(","); } tour=null; epLimit=30; render(); }
 function controls(){
-  chips(document.getElementById("f-fmt"),FMT,st.fmt,v=>setF({fmt:v,show:""}));
-  const shows=SH.filter(s=>st.fmt==="all"||s.kind===st.fmt).filter(s=>A.some(a=>EP[a[0]][1]===SH.indexOf(s)));
-  chips(document.getElementById("f-show"),[["","Alle"],...shows.map(s=>[s.id,s.name])],st.show,v=>setF({show:v}));
-  chips(document.getElementById("f-per"),PER,st.per,v=>setF({per:v}));
+  // Format wechseln: Sendungen, die nicht mehr passen, fallen aus der Auswahl
+  chipsM(document.getElementById("f-fmt"),"fmt",FMT);
+  const F=LS(st.fmt), shows=SH.filter(s=>!F.length||F.includes(s.kind)).filter(s=>A.some(a=>EP[a[0]][1]===SH.indexOf(s)));
+  chipsM(document.getElementById("f-show"),"show",[["","Alle"],...shows.map(s=>[s.id,s.name])]);
+  chipsM(document.getElementById("f-per"),"per",PER);
+  chipsM(document.getElementById("f-party"),"party",[["","Alle"],...BIG.map(p=>[p,p,pcol(p)]),[OTHER_PARTY,"andere"]]);
+  chipsM(document.getElementById("f-role"),"role",[["","Alle"],...T.roles.map(r=>[r,r,ROLE_COL[r]])]);
+  chipsM(document.getElementById("f-topic"),"topic",[["","Alle"],...T.topics.map((t,j)=>[String(j),SHORT_T[t]||t])]);
   chips(document.getElementById("f-cmp"),CMP,st.cmp,v=>setF({cmp:v}),"grp");
   chips(document.getElementById("tours"),TOURS.map(t=>[t.id,t.t]),tour?tour.id:"",v=>startTour(v),"story");
-  document.getElementById("q").value=st.q; document.getElementById("topic").value=st.topic;
+  const qe=document.getElementById("q"), oe=document.getElementById("o"); if(document.activeElement!==qe) qe.value=st.q; if(document.activeElement!==oe) oe.value=st.o;
 }
 
 // ---------- Tooltip ----------
@@ -373,14 +403,14 @@ function renderRoles(ra,rb){
     const bar=document.createElement("div"); bar.className="sbar"; if(isB) bar.style.height="16px";
     T.roles.forEach(k=>{ const v=n?100*(c.get(k)||0)/n:0; if(v<=0) return; const b=document.createElement("button"); b.type="button";
       b.style.width=v+"%"; b.style.background=ROLE_COL[k]; b.style.color=lightCol(ROLE_COL[k])?"#0d0d0d":"#fff"; b.textContent=v>=7&&!isB?Math.round(v)+" %":""; b.setAttribute("aria-label",`${k}: ${pc(v)}`);
-      b.setAttribute("aria-pressed",String(st.role===k)); b.onclick=()=>setF({role:st.role===k?"":k});
+      b.setAttribute("aria-pressed",String(has("role",k))); b.onclick=()=>setF(tog("role",k));
       b.onmousemove=e=>tipOn(e,`<b>${esc(k)}</b><br>${pc(v)} · ${fmtN(c.get(k)||0)} Auftritte`); b.onmouseleave=tipOff; bar.appendChild(b); });
     w.appendChild(bar); host.appendChild(w); };
   block(ra,"Auswahl"+(st.role?" (ohne Rollenfilter)":""),false); if(rb) block(rb,"Vergleich: "+CMP.find(c=>c[0]===st.cmp)[1],true);
   document.getElementById("rolekeys").innerHTML=T.roles.map(k=>`<span><i style="background:${ROLE_COL[k]}"></i>${esc(k)}</span>`).join("");
 }
 function nv(y,p){ const v=T.elections[y].votes; if(v[p]==null) return null; return 100*v[p]/BIG.reduce((t,q)=>t+(v[q]||0),0); }
-function periodOf(s){ if(s.per==="pre"||(/^\d{4}$/.test(s.per)&&+s.per<2025)) return ["2021"]; if(s.per==="post"||s.per==="2026") return ["2025"]; return ["2021","2025"]; }
+function periodOf(s){ const P=LS(s.per); if(P.length>1){ const r=new Set(); P.forEach(p=>periodOf({per:p}).forEach(y=>r.add(y))); return [...r].sort(); } if(s.per==="pre"||(/^\d{4}$/.test(s.per)&&+s.per<2025)) return ["2021"]; if(s.per==="post"||s.per==="2026") return ["2025"]; return ["2021","2025"]; }
 function renderParties(ra,rb){
   const host=document.getElementById("parties");
   const prep=rows=>{ const pk=rows.filter(a=>T.roles[a[3]]==="Politik"&&BIG.includes(T.parties[a[2]])); const c=count(pk,a=>T.parties[a[2]]); return {n:pk.length,s:p=>pk.length?100*(c.get(p)||0)/pk.length:0}; };
@@ -388,10 +418,10 @@ function renderParties(ra,rb){
   if(!a.n){ host.innerHTML='<p class="empty">In dieser Auswahl gibt es keine Politik-Gäste mit Partei.</p>'; document.getElementById("partykeys").innerHTML=""; return; }
   host.innerHTML=BIG.map(p=>{ const va=a.s(p), vb=b?b.s(p):null;
     const ticks=el.map((y,i)=>{ const v=nv(y,p); return v==null?"":`<span class="v${el.length>1&&i===0?" old":""}" style="left:calc(${100*v/max}% - 1px)"></span>`; }).join("");
-    return `<button type="button" class="br" data-p="${p}" aria-pressed="${st.party===p}"><span class="nm">${p}</span>
+    return `<button type="button" class="br" data-p="${p}" aria-pressed="${has("party",p)}"><span class="nm">${p}</span>
       <span class="tr"><span class="a" style="width:${100*va/max}%;background:${pcol(p)}"></span>${b?`<span class="b" style="width:${100*vb/max}%"></span>`:""}${ticks}</span>
       <span class="num">${pc(va)}${b?`<small>${pc(vb)}</small>`:""}</span></button>`; }).join("");
-  host.querySelectorAll(".br").forEach(x=>{ const p=x.dataset.p; x.onclick=()=>setF({party:st.party===p?"":p});
+  host.querySelectorAll(".br").forEach(x=>{ const p=x.dataset.p; x.onclick=()=>setF(tog("party",p));
     x.onmousemove=e=>tipOn(e,`<b>${p}</b><br>Anteil: ${pc(a.s(p))}${b?`<br>Vergleich: ${pc(b.s(p))}`:""}<br>${el.map(y=>`Wahl ${y}: ${nv(y,p)==null?"nicht angetreten":pc(nv(y,p))} der Stimmen der sieben Parteien, ${pc(100*(T.elections[y].seats[p]||0)/T.elections[y].seats_total)} der Sitze`).join("<br>")}`); x.onmouseleave=tipOff; });
   const elTxt=(el.length>1?"Strich = Wahl 2025, gestrichelt = 2021":"Strich = Wahl "+el[0])+", Anteil an den Zweitstimmen der sieben Parteien";
   document.getElementById("partykeys").innerHTML=`<span>Balken = Anteil an ${fmtN(a.n)} Politik-Auftritten mit Partei${b?` · <span style="color:var(--grp)">violett = Vergleich (${fmtN(b.n)})</span>`:""}</span><span>${elTxt}</span>`
@@ -407,7 +437,7 @@ function renderTime(ra,rb){
   const step=max>200?100:max>80?40:max>40?20:max>16?5:2;
   for(let v=0;v<=max;v+=step){ const y=y1-(y1-y0)*v/max; mk("line",{x1:x0,x2:x1,y1:y,y2:y,stroke:"var(--line)"}); const t=mk("text",{x:x0-6,y:y+4,"text-anchor":"end"}); t.textContent=v; }
   QS.forEach((q,i)=>{ const x=x0+i*bw, va=ca.get(q)||0, h=(y1-y0)*va/max;
-    const r=mk("rect",{x:x+2,y:y1-h,width:Math.max(bw-(cb?bw/2:4),1),height:h,fill:st.party?pcol(st.party):"var(--sel)",rx:2});
+    const r=mk("rect",{x:x+2,y:y1-h,width:Math.max(bw-(cb?bw/2:4),1),height:h,fill:LS(st.party).length===1?pcol(st.party):"var(--sel)",rx:2});
     r.onmousemove=e=>tipOn(e,`<b>${q}</b><br>${fmtN(va)} Auftritte${cb?`<br>Vergleich: ${fmtN(cb.get(q)||0)}`:""}`); r.onmouseleave=tipOff;
     if(cb){ const vb=cb.get(q)||0, hb=(y1-y0)*vb/max; mk("rect",{x:x+bw/2,y:y1-hb,width:Math.max(bw/2-3,1),height:hb,fill:"var(--grp)",rx:2}); }
     if(q.endsWith("Q1")){ const t=mk("text",{x:x+2,y:y1+16}); t.textContent=W<600?"’"+q.slice(2,4):q.slice(0,4); } });
@@ -430,14 +460,14 @@ function renderTopics(ra,rb){
   const epsOf=rows=>{ const s=new Set(rows.map(a=>a[0])); return [...s]; };
   const ea=epsOf(ra), eb=rb?epsOf(rb):null;
   const share=(eps,j)=>eps.length?100*eps.filter(e=>EP[e][3].includes(j)).length/eps.length:0;
-  const items=T.topics.map((t,j)=>({name:t,j,v:share(ea,j),vb:eb?share(eb,j):null,on:st.topic===String(j)})).sort((x,y)=>y.v-x.v);
-  bars(document.getElementById("topics"),items,Math.max(1,...items.map(i=>Math.max(i.v,i.vb||0))),it=>setF({topic:st.topic===String(it.j)?"":String(it.j)}),
+  const items=T.topics.map((t,j)=>({name:t,j,v:share(ea,j),vb:eb?share(eb,j):null,on:has("topic",j)})).sort((x,y)=>y.v-x.v);
+  bars(document.getElementById("topics"),items,Math.max(1,...items.map(i=>Math.max(i.v,i.vb||0))),it=>setF(tog("topic",it.j)),
     it=>pc(it.v,0)+(it.vb!=null?`<small>${pc(it.vb,0)}</small>`:""));
 }
 function renderOrgs(ra){
   const c=[...count(ra.filter(a=>a[4]>=0),a=>a[4])].sort((x,y)=>y[1]-x[1]).slice(0,10);
   bars(document.getElementById("orgs"),c.map(([o,n])=>({name:T.orgs[o][0].replace(/\s*(gemeinnützige GmbH|e\.\s?V\.)\s*/g," ").trim(),v:n,col:"#e66767",on:false})),
-    c.length?c[0][1]:1,it=>setF({q:it.name}),it=>fmtN(it.v));
+    c.length?c[0][1]:1,it=>setF({o:st.o===it.name?"":it.name}),it=>fmtN(it.v));
 }
 function renderEps(ra){
   const by=new Map(); ra.forEach(a=>{ if(!by.has(a[0])) by.set(a[0],[]); by.get(a[0]).push(a); });
@@ -459,22 +489,22 @@ const OTHERP="andere/ohne Partei", NOPOL="kein Politik-Gast";
 const showName=a=>SH[EP[a[0]][1]].name;
 const SVD={
   none:{l:"nichts (ein Stapel)",key:()=>"Alle Auftritte der Auswahl"},
-  show:{l:"Sendung",key:showName,set:v=>({show:SH.find(s=>s.name===v).id}),off:{show:""},on:v=>!!st.show&&SH.find(s=>s.id===st.show).name===v},
-  fmt:{l:"Format",key:a=>FMTN[SH[EP[a[0]][1]].kind],cats:Object.values(FMTN),set:v=>({fmt:Object.keys(FMTN).find(k=>FMTN[k]===v),show:""}),off:{fmt:"all",show:""},on:v=>FMTN[st.fmt]===v},
-  year:{l:"Jahr",key:a=>EP[a[0]][0].slice(0,4),cats:["2021","2022","2023","2024","2025","2026"],set:v=>({per:v}),off:{per:"all"},on:v=>st.per===v},
-  elec:{l:"vor / nach der Wahl",key:a=>EP[a[0]][0]<=ED?"vor der Wahl 2025":"nach der Wahl 2025",cats:["vor der Wahl 2025","nach der Wahl 2025"],
-    set:v=>({per:v.startsWith("vor")?"pre":"post"}),off:{per:"all"},on:v=>(st.per==="pre"&&v.startsWith("vor"))||(st.per==="post"&&v.startsWith("nach"))},
-  role:{l:"Rolle",key:a=>T.roles[a[3]],cats:T.roles,set:v=>({role:v}),off:{role:""},on:v=>st.role===v},
-  party:{l:"Partei",key:a=>T.roles[a[3]]!=="Politik"?NOPOL:BIG.includes(T.parties[a[2]])?T.parties[a[2]]:OTHERP,cats:[...BIG,OTHERP,NOPOL],
-    set:v=>BIG.includes(v)?{party:v}:null,off:{party:""},on:v=>st.party===v},
-  topic:{l:"Hauptthema der Folge",key:a=>{const t=EP[a[0]][3]; return t.length?T.topics[t[0]]:"ohne Thema";},cats:[...T.topics,"ohne Thema"],
-    set:v=>v==="ohne Thema"?null:{topic:String(T.topics.indexOf(v))},off:{topic:""},on:v=>st.topic!==""&&T.topics[+st.topic]===v},
+  show:{l:"Sendung",key:showName,fk:"show",fv:v=>SH.find(s=>s.name===v).id},
+  fmt:{l:"Format",key:a=>FMTN[SH[EP[a[0]][1]].kind],cats:Object.values(FMTN),fk:"fmt",fv:v=>Object.keys(FMTN).find(k=>FMTN[k]===v)},
+  year:{l:"Jahr",key:a=>EP[a[0]][0].slice(0,4),cats:["2021","2022","2023","2024","2025","2026"],fk:"per",fv:v=>v},
+  elec:{l:"vor / nach der Wahl",key:a=>EP[a[0]][0]<=ED?"vor der Wahl 2025":"nach der Wahl 2025",cats:["vor der Wahl 2025","nach der Wahl 2025"],fk:"per",fv:v=>v.startsWith("vor")?"pre":"post"},
+  role:{l:"Rolle",key:a=>T.roles[a[3]],cats:T.roles,fk:"role",fv:v=>v},
+  party:{l:"Partei",key:a=>T.roles[a[3]]!=="Politik"?NOPOL:BIG.includes(T.parties[a[2]])?T.parties[a[2]]:OTHERP,cats:[...BIG,OTHERP,NOPOL],fk:"party",fv:v=>BIG.includes(v)?v:v===OTHERP?OTHER_PARTY:null},
+  topic:{l:"Hauptthema der Folge",key:a=>{const t=EP[a[0]][3]; return t.length?T.topics[t[0]]:"ohne Thema";},cats:[...T.topics,"ohne Thema"],fk:"topic",fv:v=>v==="ohne Thema"?null:String(T.topics.indexOf(v))},
 };
+// Klick auf ein Fach oder eine Facette: eingrenzen; ist der Wert schon gewählt, nimmt der Klick ihn wieder heraus.
+function svPick(d,name){ if(!d.fk) return null; const v=d.fv(name); if(v==null) return null; const on=has(d.fk,v);
+  return {on,go:()=>{ if(on) setF(tog(d.fk,v)); else { if(d===SVD.topic&&SV.bin==="topic") SV.bin="show"; setF({[d.fk]:v}); } }}; }
 const SHORT_N={"Zur Sache Baden-Württemberg!":"Zur Sache BW","Politik mit Anne Will":"Will-Podcast","vor der Wahl 2025":"vor der Wahl","nach der Wahl 2025":"nach der Wahl",
   "Kultur/Sport/Unterhaltung":"Kultur, Sport","Verband/Unternehmen":"Verband, Untern.","Thinktank/Stiftung":"Thinktank","Bürger/Betroffene":"Betroffene","Zivilgesellschaft":"Zivilges.",...SHORT_T_LATE()};
 function SHORT_T_LATE(){ return {"Regierung, Parteien, Wahlen":"Regierung","USA und Weltpolitik":"USA, Welt","Ukraine und Russland":"Ukraine","Wirtschaft und Finanzen":"Wirtschaft","Klima und Energie":"Klima","Gesellschaft, Medien, Kultur":"Gesellschaft","Soziales und Rente":"Soziales","Rechtsextremismus und AfD":"Rechtsextr.","Innere Sicherheit":"Sicherheit","Gesundheit und Corona":"Gesundheit","Bundeswehr und Verteidigung":"Bundeswehr"}; }
 const SVCOL=["none","role","party","fmt","elec","year"];
-const SV={bin:"show",col:"role",pos:new Map(),lay:null,raf:0};
+const SV={bin:"show",col:"role",facet:"none",pos:new Map(),lay:null,raf:0};
 const YEAR_RAMP=["#E8D9CC","#DABB9F","#CB9B73","#BC7C4A","#9C5E30","#70421F"];
 function svPalette(){
   const cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue(n).trim();
@@ -488,64 +518,80 @@ function svPalette(){
   return {cats,m,key,c:a=>m[key(a)]||v("--muted"),idx:a=>cats.indexOf(key(a))};
 }
 function svLayout(rows,pal){
-  const d=SVD[SV.bin], groups=new Map();
-  if(d.cats) d.cats.forEach(c=>groups.set(c,[]));
-  rows.forEach(a=>{ const k=d.key(a); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(a); });
-  const G=[...groups].map(([name,m])=>({name,m})).filter(g=>g.m.length);
-  if(!d.cats) G.sort((x,y)=>y.m.length-x.m.length);
+  const d=SVD[SV.bin], fd=SV.facet!=="none"?SVD[SV.facet]:null, cnt=new Map();
+  if(d.cats) d.cats.forEach(c=>cnt.set(c,0));
+  rows.forEach(a=>{ const k=d.key(a); cnt.set(k,(cnt.get(k)||0)+1); });
+  const G=[...cnt].filter(([,n])=>n).map(([name,n])=>({name,n}));
+  if(!d.cats) G.sort((x,y)=>y.n-x.n);
+  // Facetten: eine Zeile je Wert, alle Zeilen teilen Fächer und Punktgröße
+  let F=[{name:null,m:rows}], more=0;
+  if(fd){ const fm=new Map(); if(fd.cats) fd.cats.forEach(c=>fm.set(c,[])); rows.forEach(a=>{ const k=fd.key(a); if(!fm.has(k)) fm.set(k,[]); fm.get(k).push(a); });
+    F=[...fm].map(([name,m])=>({name,m})).filter(f=>f.m.length); if(!fd.cats) F.sort((x,y)=>y.m.length-x.m.length); if(F.length>12){ more=F.length-12; F=F.slice(0,12); } }
+  const gi=new Map(G.map((g,i)=>[g.name,i]));
+  F.forEach(f=>{ f.cells=G.map(()=>[]); f.m.forEach(a=>f.cells[gi.get(d.key(a))].push(a)); });
   const mob=matchMedia("(max-width:700px)").matches, stage=document.querySelector(".sv-stage");
   const k=Math.max(1,G.length), minW=mob?60:70, gap=k>1?(mob?6:8):0, pad=8;
-  const W=Math.max(stage.clientWidth||600,k*minW+gap*(k-1)+2*pad), Hmax=mob?330:400, top=6, bot=2, hh=Hmax-top-bot;
-  const free=W-2*pad-gap*(k-1), rt=G.map(g=>Math.sqrt(g.m.length)), sum=rt.reduce((a,b)=>a+b,0)||1, mw=Math.min(free/k,minW);
-  G.forEach((g,i)=>{ g.w=mw+(free-k*mw)*rt[i]/sum; });
+  const W=Math.max(stage.clientWidth||600,k*minW+gap*(k-1)+2*pad), top=6, bot=2, lab=fd?20:0, sep=fd?10:0;
+  const Hmax=fd?(mob?620:Math.min(980,260+F.length*80)):(mob?330:400);
+  const free=W-2*pad-gap*(k-1), rt=G.map(g=>Math.sqrt(g.n)), sum=rt.reduce((a,b)=>a+b,0)||1, mw=Math.min(free/k,minW);
+  let x=pad; G.forEach((g,i)=>{ g.w=mw+(free-k*mw)*rt[i]/sum; g.x=x; x+=g.w+gap; });
+  const rowsOf=(f,q)=>Math.max(1,...f.cells.map((m,i)=>Math.ceil(m.length/Math.max(1,Math.floor(G[i].w/q)))));
+  const need=q=>F.reduce((t,f)=>t+lab+rowsOf(f,q)*q+sep,0);
   let s=Math.min(mob?16:22,...G.map(g=>g.w/2));
-  const fits=q=>G.every(g=>Math.ceil(g.m.length/Math.max(1,Math.floor(g.w/q)))*q<=hh);
-  while(s>1.4&&!fits(s)) s*=.96;
-  const rowsMax=Math.max(1,...G.map(g=>Math.ceil(g.m.length/Math.max(1,Math.floor(g.w/s)))));
-  const H=Math.round(Math.max(110,Math.min(Hmax,rowsMax*s+top+bot+2)));
-  let x=pad;
-  G.forEach(g=>{ g.x=x; g.per=Math.max(1,Math.floor(g.w/s)); g.left=x+(g.w-Math.min(g.m.length,g.per)*s)/2;
-    g.m.sort((p,q)=>(pal.idx?pal.idx(p)-pal.idx(q):0)||(EP[p[0]][0]<EP[q[0]][0]?-1:EP[p[0]][0]>EP[q[0]][0]?1:0));
-    g.m.forEach((a,j)=>{ a._x=g.left+(j%g.per)*s; a._y=H-bot-(Math.floor(j/g.per)+1)*s; });
-    x+=g.w+gap; });
-  return {G,W,H,s,bot};
+  while(s>1.2&&need(s)>Hmax-top-bot) s*=.96;
+  const H=Math.round(Math.max(110,Math.min(Hmax,need(s)+top+bot+2)));
+  const C=[]; let y=top;
+  F.forEach(f=>{ f.labY=y; y+=lab; const base=y+rowsOf(f,s)*s; f.base=base;
+    f.cells.forEach((m,i)=>{ const g=G[i], per=Math.max(1,Math.floor(g.w/s)), left=g.x+(g.w-Math.min(m.length,per)*s)/2;
+      m.sort((p,q)=>(pal.idx?pal.idx(p)-pal.idx(q):0)||(EP[p[0]][0]<EP[q[0]][0]?-1:EP[p[0]][0]>EP[q[0]][0]?1:0));
+      m.forEach((a,j)=>{ a._x=left+(j%per)*s; a._y=base-(Math.floor(j/per)+1)*s; }); if(m.length) C.push({left,per,base,m}); });
+    y=base+sep; });
+  return {G,F,C,W,H,s,bot,fd,more,drawn:F.reduce((t,f)=>t+f.m.length,0)};
 }
 function renderSieve(ra){
-  const bs=document.getElementById("sv-bin"), cs=document.getElementById("sv-col");
+  const bs=document.getElementById("sv-bin"), cs=document.getElementById("sv-col"), fs=document.getElementById("sv-fac");
   if(!bs.options.length){ bs.innerHTML=Object.entries(SVD).map(([k,d])=>`<option value="${k}">${esc(d.l)}</option>`).join("");
     cs.innerHTML=SVCOL.map(k=>`<option value="${k}">${k==="none"?"nichts":esc(SVD[k].l)}</option>`).join("");
-    bs.onchange=()=>{ SV.bin=bs.value; renderSieve(sel(st)); writeHash(); }; cs.onchange=()=>{ SV.col=cs.value; renderSieve(sel(st)); writeHash(); }; }
-  bs.value=SV.bin; cs.value=SV.col;
+    fs.innerHTML=Object.entries(SVD).map(([k,d])=>`<option value="${k}">${k==="none"?"keine":esc(d.l)}</option>`).join("");
+    bs.onchange=()=>{ SV.bin=bs.value; renderSieve(sel(st)); writeHash(); }; cs.onchange=()=>{ SV.col=cs.value; renderSieve(sel(st)); writeHash(); };
+    fs.onchange=()=>{ SV.facet=fs.value; renderSieve(sel(st)); writeHash(); }; }
+  bs.value=SV.bin; cs.value=SV.col; fs.value=SV.facet;
   const pal=svPalette(), L=svLayout(ra,pal); SV.lay=L;
   const cv=document.getElementById("sv"), inner=document.getElementById("sv-inner"), dpr=Math.min(2,devicePixelRatio||1);
   inner.style.width=L.W+"px"; cv.style.height=L.H+"px"; cv.width=Math.round(L.W*dpr); cv.height=Math.round(L.H*dpr);
   const ctx=cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
-  const from=new Map(); ra.forEach(a=>{ const p=SV.pos.get(a); from.set(a,p?[p[0],p[1],1]:[a._x,a._y,0]); });
+  const shown=L.fd?L.F.flatMap(f=>f.m):ra;
+  const from=new Map(); shown.forEach(a=>{ const p=SV.pos.get(a); from.set(a,p?[p[0],p[1],1]:[a._x,a._y,0]); });
   const gapPx=L.s>4?Math.max(.6,L.s*.14):L.s>2.2?.4:0, round=L.s>=6;
+  const lineC=getComputedStyle(document.documentElement).getPropertyValue("--line").trim();
   const draw=t=>{ const e=t<1?1-Math.pow(1-t,3):1; ctx.clearRect(0,0,L.W,L.H);
-    ra.forEach(a=>{ const f=from.get(a), x=f[0]+(a._x-f[0])*e, y=f[1]+(a._y-f[1])*e; ctx.globalAlpha=f[2]?1:e; ctx.fillStyle=pal.c(a);
+    if(L.fd){ ctx.fillStyle=lineC; L.F.forEach(f=>ctx.fillRect(4,f.base+.5,L.W-8,1)); }
+    shown.forEach(a=>{ const f=from.get(a), x=f[0]+(a._x-f[0])*e, y=f[1]+(a._y-f[1])*e; ctx.globalAlpha=f[2]?1:e; ctx.fillStyle=pal.c(a);
       const w=L.s-gapPx; if(round){ ctx.beginPath(); ctx.arc(x+L.s/2,y+L.s/2,w/2,0,7); ctx.fill(); } else ctx.fillRect(x+gapPx/2,y+gapPx/2,w,w); });
     ctx.globalAlpha=1; };
   cancelAnimationFrame(SV.raf);
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches||!SV.pos.size;
   if(reduce) draw(1); else { const t0=performance.now(); const tick=now=>{ const t=Math.min(1,(now-t0)/550); draw(t); if(t<1) SV.raf=requestAnimationFrame(tick); }; SV.raf=requestAnimationFrame(tick); }
-  SV.pos=new Map(ra.map(a=>[a,[a._x,a._y]]));
+  SV.pos=new Map(shown.map(a=>[a,[a._x,a._y]]));
+  // Facetten-Beschriftung
+  const fh=document.getElementById("sv-facets"); fh.innerHTML="";
+  if(L.fd) L.F.forEach(f=>{ const b=document.createElement("button"); b.type="button"; b.style.top=f.labY+"px"; const pk=svPick(L.fd,f.name);
+    b.innerHTML=`${esc(f.name)} <small>${fmtN(f.m.length)}</small>`; b.setAttribute("aria-pressed",String(!!(pk&&pk.on))); if(pk) b.onclick=pk.go; else b.disabled=true; fh.appendChild(b); });
   // Fächer-Beschriftung
   const d=SVD[SV.bin], bins=document.getElementById("sv-bins"); bins.innerHTML="";
   L.G.forEach(g=>{ const b=document.createElement("button"); b.type="button"; b.style.left=g.x+"px"; b.style.width=g.w+"px";
-    const on=d.on?d.on(g.name):false; b.setAttribute("aria-pressed",String(on)); b.title=g.name+": "+fmtN(g.m.length)+" Auftritte";
-    b.innerHTML=`${esc(SHORT_N[g.name]||g.name.replace(/\.$/,""))}<small>${fmtN(g.m.length)}</small>`;
-    const patch=d.set?d.set(g.name):null; if(!patch) b.disabled=!on;
-    b.onclick=()=>{ if(on) setF({...d.off}); else if(patch){ if(SV.bin==="topic") SV.bin="show"; setF(patch); } }; bins.appendChild(b); });
-  document.getElementById("sv-n").textContent=`${fmtN(ra.length)} Punkte · ${fmtN(L.G.length)} ${L.G.length===1?"Fach":"Fächer"}`;
+    const pk=svPick(d,g.name); b.setAttribute("aria-pressed",String(!!(pk&&pk.on))); b.title=g.name+": "+fmtN(g.n)+" Auftritte";
+    b.innerHTML=`${esc(SHORT_N[g.name]||g.name.replace(/\.$/,""))}<small>${fmtN(g.n)}</small>`;
+    if(pk) b.onclick=pk.go; else b.disabled=true; bins.appendChild(b); });
+  document.getElementById("sv-n").textContent=`${fmtN(ra.length)} Punkte · ${fmtN(L.G.length)} ${L.G.length===1?"Fach":"Fächer"}${L.fd?` · ${L.F.length} Facetten`:""}${L.more?` (${L.more} kleinere nicht gezeigt, ${fmtN(ra.length-L.drawn)} Punkte)`:""}`;
   const cnt=pal.key?count(ra,pal.key):new Map();
   document.getElementById("sv-keys").innerHTML=pal.cats.filter(c=>cnt.get(c)).map(c=>`<span><i style="background:${pal.m[c]}"></i>${esc(c)} <span style="font-family:var(--mono)">${fmtN(cnt.get(c))}</span></span>`).join("");
 }
 (function(){ const cv=document.getElementById("sv");
   const hit=(e,rad=0)=>{ const L=SV.lay; if(!L) return null; const r=cv.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
     let best=null, bd=rad*rad+1e-9;
-    L.G.forEach(g=>{ if(mx<g.left-rad||mx>g.left+g.per*L.s+rad) return; const k=Math.ceil(rad/L.s);
-      const c0=Math.floor((mx-g.left)/L.s), r0=Math.floor((L.H-L.bot-my)/L.s);
+    L.C.forEach(g=>{ if(mx<g.left-rad||mx>g.left+g.per*L.s+rad||my>g.base+rad) return; const k=Math.ceil(rad/L.s);
+      const c0=Math.floor((mx-g.left)/L.s), r0=Math.floor((g.base-my)/L.s);
       for(let dc=-k;dc<=k;dc++) for(let dr=-k;dr<=k;dr++){ const c=c0+dc, row=r0+dr; if(c<0||c>=g.per||row<0) continue; const j=row*g.per+c; if(j>=g.m.length) continue;
         const a=g.m[j], dx=a._x+L.s/2-mx, dy=a._y+L.s/2-my, d=dx*dx+dy*dy; if(dc===0&&dr===0&&!rad) { best=a; bd=-1; } else if(d<bd){ bd=d; best=a; } } });
     return best; };
@@ -650,16 +696,23 @@ function renderNet(P,pe){
 }
 
 // ---------- Kopfzeile ----------
-function describe(s){ const p=[]; const f=FMT.find(x=>x[0]===s.fmt); if(s.show) p.push(SH.find(x=>x.id===s.show).name); else if(s.fmt!=="all") p.push(f[1]);
-  if(s.per!=="all") p.push(PER.find(x=>x[0]===s.per)[1]); if(s.role) p.push(s.role); if(s.party) p.push(s.party); if(s.topic!=="") p.push("Thema "+T.topics[+s.topic]); if(s.q) p.push("„"+s.q+"“"); if(s.w) p.push("mit „"+s.w+"“"); return p; }
+const orJ=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" oder "+l[l.length-1];
+function describe(s){ const p=[];
+  if(LS(s.show).length) p.push(orJ(LS(s.show).map(id=>SH.find(x=>x.id===id).name))); else if(LS(s.fmt).length) p.push(orJ(LS(s.fmt).map(v=>FMT.find(x=>x[0]===v)[1])));
+  if(LS(s.per).length) p.push(orJ(LS(s.per).map(v=>PER.find(x=>x[0]===v)[1]))); if(s.role) p.push(orJ(LS(s.role))); if(s.party) p.push(orJ(LS(s.party)));
+  if(s.topic!=="") p.push("Thema "+orJ(LS(s.topic).map(t=>T.topics[+t]))); if(s.q) p.push("„"+s.q+"“"); if(s.o) p.push("Organisation „"+s.o+"“"); if(s.w) p.push("mit „"+s.w+"“"); return p; }
 function head(ra){
   const k=stats({...st,role:"",party:""}), d=describe(st), lead=document.getElementById("lead"), kr=stats({...st,party:""});
   if(!ra.length){ lead.innerHTML="Für diese Auswahl gibt es keine Auftritte. Lockere einen Filter."; }
   else if(st.q&&st.w){ const eps=new Set(ra.map(a=>a[0])).size; const sh=[...count(ra,a=>SH[EP[a[0]][1]].name)].sort((x,y)=>y[1]-x[1]);
     lead.innerHTML=`<b>${esc(st.q)}</b> und <b>${esc(st.w)}</b> waren in ${fmtN(eps)} ${eps===1?"Folge":"Folgen"} gemeinsam zu Gast, am häufigsten bei ${esc(sh[0][0].replace(/\.$/,""))} (${sh[0][1]}).`; }
+  else if(st.o&&!st.q){ const eps=new Set(ra.map(a=>a[0])).size; lead.innerHTML=ra.length?`Gäste von <b>${esc(st.o)}</b>: ${fmtN(ra.length)} Auftritte in ${fmtN(eps)} Folgen.`:"Für diese Organisation gibt es in der Auswahl keinen Auftritt."; }
   else if(st.q){ const eps=new Set(ra.map(a=>a[0])).size; const sh=[...count(ra,a=>SH[EP[a[0]][1]].name)].sort((x,y)=>y[1]-x[1]);
     lead.innerHTML=`<b>${esc(st.q)}</b>: ${fmtN(ra.length)} Auftritte in ${fmtN(eps)} Folgen, am häufigsten bei ${esc(sh[0][0].replace(/\.$/,""))} (${sh[0][1]}).`; }
-  else if(st.party){ const pp=k.party(st.party); lead.innerHTML=`Die <b>${esc(st.party)}</b> stellt in dieser Auswahl <b>${pc(pp)}</b> der Politik-Gäste mit Partei, das sind ${fmtN(ra.length)} Auftritte.`; }
+  else if(st.party){ const L=LS(st.party), big=L.filter(p=>BIG.includes(p)), pp=big.reduce((t,p)=>t+k.party(p),0);
+    lead.innerHTML=big.length===L.length?`${L.length>1?"Zusammen stellen":"Die"} <b>${esc(L.join(", ").replace(/, ([^,]*)$/," und $1"))}</b> ${L.length>1?"":"stellt "}in dieser Auswahl <b>${pc(pp)}</b> der Politik-Gäste mit Partei, das sind ${fmtN(ra.length)} Auftritte.`
+      :`Die gewählten Parteien kommen in dieser Auswahl auf <b>${fmtN(ra.length)}</b> Politik-Auftritte.`; }
+  else if(st.role&&LS(st.role).length>1){ const L=LS(st.role), v=L.reduce((t,r)=>t+k.role(r),0); lead.innerHTML=`<b>${esc(orJ(L).replace(" oder "," und "))}</b> stellen zusammen <b>${pc(v,0)}</b> der Auftritte dieser Auswahl, das sind ${fmtN(ra.length)}.`; }
   else if(st.role){ const top=[...count(ra,a=>SH[EP[a[0]][1]].name)].sort((x,y)=>y[1]-x[1])[0]; lead.innerHTML=`<b>${esc(st.role)}</b> stellt <b>${pc(k.role(st.role),0)}</b> der Auftritte dieser Auswahl, das sind ${fmtN(ra.length)}. Die meisten davon bei ${esc(top[0].replace(/\.$/,""))} (${fmtN(top[1])}).`; }
   else { lead.innerHTML=`Politik stellt <b>${pc(k.role("Politik"),0)}</b> der Auftritte, Journalismus <b>${pc(k.role("Journalismus"),0)}</b>, Wissenschaft <b>${pc(k.role("Wissenschaft"),0)}</b>.`; }
   document.getElementById("sub").textContent=`${d.length?d.join(" · ")+" · ":"Alle 14 Formate · "}${fmtN(ra.length)} Auftritte in ${fmtN(new Set(ra.map(a=>a[0])).size)} Folgen · Stand ${T.meta.stand.split("-").reverse().join(".")}`;
@@ -682,10 +735,12 @@ addEventListener("keydown",e=>{ if(!tour||/INPUT|SELECT/.test(document.activeEle
 
 // ---------- Suche, Thema ----------
 (function(){ const dl=document.getElementById("names"); const c=[...count(A,a=>a[1])].sort((x,y)=>y[1]-x[1]).slice(0,800);
-  dl.innerHTML=c.map(([p])=>`<option value="${esc(T.people[p])}">`).join("")+[...new Set(A.filter(a=>a[4]>=0).map(a=>a[4]))].map(o=>`<option value="${esc(T.orgs[o][0])}">`).join("");
-  const ts=document.getElementById("topic"); T.topics.forEach((t,j)=>{ const o=document.createElement("option"); o.value=String(j); o.textContent=t; ts.appendChild(o); });
-  ts.onchange=()=>setF({topic:ts.value});
-  const q=document.getElementById("q"); let tm; q.oninput=()=>{ clearTimeout(tm); tm=setTimeout(()=>setF({q:q.value.trim(),w:""}),250); };
+  dl.innerHTML=c.map(([p,n])=>`<option value="${esc(T.people[p])}">${n} Auftritte</option>`).join("");
+  document.getElementById("orgs").innerHTML=[...count(A.filter(a=>a[4]>=0),a=>a[4])].sort((x,y)=>y[1]-x[1]).map(([o])=>`<option value="${esc(T.orgs[o][0])}">`).join("");
+  const q=document.getElementById("q"), oe=document.getElementById("o"); let tm;
+  // Exakter Treffer bei einem vollständigen Namen aus der Liste, sonst Teilstring
+  q.oninput=()=>{ clearTimeout(tm); tm=setTimeout(()=>setF({q:q.value.trim(),w:""}),PIDX.has(norm(q.value.trim()))?0:350); };
+  oe.oninput=()=>{ clearTimeout(tm); tm=setTimeout(()=>setF({o:oe.value.trim()}),350); };
   document.getElementById("reset").onclick=()=>{ st={...DEF}; tour=null; render(); };
 })();
 
@@ -696,7 +751,7 @@ function render(){
   controls(); head(ra);
   renderRoles(sel(st,{role:1}),b?sel(b,{role:1}):null);
   renderParties(sel(st,{party:1}),b?sel(b,{party:1}):null);
-  document.getElementById("timeh").textContent="Verlauf · Auftritte je Quartal"+(st.party?" · "+st.party:"");
+  document.getElementById("timeh").textContent="Verlauf · Auftritte je Quartal"+(st.party?" · "+LS(st.party).join(", "):"");
   renderTime(ra,rb); renderPeople(ra); renderTopics(ra,rb); renderOrgs(ra); renderEps(ra);
   renderSieve(ra); renderMatrix(ra); renderPairs(ra);
   storyBox(); writeHash();
