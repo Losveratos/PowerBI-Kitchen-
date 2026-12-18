@@ -227,7 +227,7 @@
 
   // ------------------------------------------------------------------ Wege
   function close(focusPage) { done = !!focusPage; if (dlg.open) dlg.close(); }
-  function go() {
+  async function go() {
     if (pick === 'resume') { if (ctx.work) close(true); else openFile(); return; }
     if (pick === 'wizard') {
       const back = mode; close();
@@ -235,7 +235,7 @@
       WZ.open(back === 'start' && !ctx.work ? 'first' : 'new', { onCancel: () => open(back) });
       return;
     }
-    const d = dirtyInfo(); if (d && !confirm(t('ask.newReplace', d))) return;
+    const d = dirtyInfo(); if (d && !(await MK.askYes(t('ask.newReplace', d)))) return;
     const page = ctx.kitchen; close(true);
     try {
       if (page === 'sample') MK.reset(); else WZ.blank();
@@ -277,7 +277,7 @@
     let res;
     try { res = await window.MK_PBIR.readDir(dir); } catch (e) { MK.toast(t('mks.report.fail', { msg: e.message || e })); return; }
     if (!res || !res.pages || !res.pages.length) { MK.toast(t('mks.report.fail', { msg: '0 pages' })); return; }
-    const d = dirtyInfo(); if (d && !confirm(t('ask.newReplace', d))) return;
+    const d = dirtyInfo(); if (d && !(await MK.askYes(t('ask.newReplace', d)))) return;
     const tm = await tmdlOf(dir);
     close(true);
     try {

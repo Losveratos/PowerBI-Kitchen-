@@ -820,11 +820,11 @@
     const b = document.createElement('button'); b.type = 'button'; b.textContent = t('toast.undoBtn'); b.onclick = () => { el.classList.remove('show'); u.click(); };
     el.appendChild(document.createTextNode(' ')); el.appendChild(b); el.classList.add('act');
   }
-  const ask = () => { const d = dirtyInfo(); return !d || confirm(t('ask.newReplace', d)); };
-  $('#mkwGo', dlg).onclick = () => {
+  const ask = async () => { const d = dirtyInfo(); return !d || MK.askYes(t('ask.newReplace', d)); };
+  $('#mkwGo', dlg).onclick = async () => {
     if (step < STEPS.length - 1) { go(step + 1); return; }
     if (W.data.mode === 'tmdl' && !W.data.model) { go(STEPS.indexOf('data')); dataMsg = t('mkw.data.fail'); render(); return; }
-    if (!ask()) return;
+    if (!(await ask())) return;
     const w = W; finish(() => {
       const r = build(w);
       const ds = $('#demoModelSel'); if (ds && w.data.mode === 'demo') ds.value = w.data.demo;   // Auswahl links zeigt das geladene Demo

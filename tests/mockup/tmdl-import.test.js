@@ -48,7 +48,14 @@ const find = (m, tb, kind, name) => { const t = (m.tables || []).find(x => x.nam
     const { ctx, page, log } = await B.openTool(browser, srv.url);
     await page.waitForFunction(() => window.MK && typeof MK.ingestTmdlFiles === 'function');
     // Nachfrage zum Modellnamen mitschreiben und mit dem Vorschlag beantworten
-    await page.evaluate(() => { window.__prompts = []; window.prompt = (msg, def) => { window.__prompts.push(def == null ? null : String(def)); return def; }; });
+    // Rückfrage als Dialog in der Seite (die Claude-App lässt window.prompt nicht zu): Vorschlag merken, mit OK bestätigen
+    await page.evaluate(() => {
+      window.__prompts = []; window.__native = 0; window.prompt = () => { window.__native++; return null; };
+      new MutationObserver(() => document.querySelectorAll('dialog.mk-ask[open]:not([data-seen])').forEach(d => {
+        d.dataset.seen = '1'; const inp = d.querySelector('input'); window.__prompts.push(inp ? inp.value : null);
+        setTimeout(() => d.querySelector('[data-a="1"]').click(), 0);
+      })).observe(document.body, { childList: true, subtree: true });
+    });
 
     // ------------------------------------------------------------ A · Ordner
     S.section('A · Ordner *.SemanticModel/definition');
@@ -96,6 +103,7 @@ const find = (m, tb, kind, name) => { const t = (m.tables || []).find(x => x.nam
     await page.waitForFunction(() => MK.state.model && MK.state.model.source === 'Controlling', null, { timeout: 5000 }).catch(() => {});
     const drop = await page.evaluate(() => ({ model: MK.state.model, toast: document.getElementById('toast').textContent, prompts: window.__prompts }));
     S.ok(drop.prompts.length === 1 && drop.prompts[0] === 'Controlling', 'C: Nachfrage schlägt den Dateinamen vor', JSON.stringify(drop.prompts));
+    S.ok(await page.evaluate(() => window.__native) === 0, 'C: kein window.prompt (Claude-App)');
     S.ok(drop.model && drop.model.source === 'Controlling', 'C: Modellname übernommen', drop.model && drop.model.source);
     S.ok(JSON.stringify(tablesOf(drop.model)) === JSON.stringify(tablesOf({ tables: [dat] })), 'C: Tabelle zwei Ebenen tief erkannt, gleich wie im Ordner', drop.toast);
     S.ok(/^1 Tabellen, 0 Measures, 3 Spalten geladen/.test(drop.toast), 'C: Toast', drop.toast);

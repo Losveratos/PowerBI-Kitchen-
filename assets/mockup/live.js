@@ -301,7 +301,7 @@
     if (c.report && window.MK_PBIR && typeof window.MK_PBIR.readDir === 'function') {
       try {
         const r = await window.MK_PBIR.readDir(c.report); const pages = (r && r.pages) || []; const warns = (r && r.warnings) || [];
-        if (pages.length && window.confirm(t('live.ask.layout', { name: c.name, n: pages.length }))) {
+        if (pages.length && (await MK().askYes(t('live.ask.layout', { name: c.name, n: pages.length })))) {
           const ok = typeof window.MK_PBIR.applyTo === 'function' ? window.MK_PBIR.applyTo(MK(), r) : MK().setPages(pages, { canvas: r.canvas });
           // Grundlinie für den Runner: das eingelesene Layout gilt als schon angewendet
           if (ok && window.MK_EXPORT) { try { await writeFile(await mockupDir(true), 'baseline-spec.json', JSON.stringify(window.MK_EXPORT.buildSpec(), null, 2)); } catch (e) { /* ohne Grundlinie gilt die Delta-Regel aus CONTRACT.md */ } }
