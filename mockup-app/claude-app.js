@@ -479,6 +479,9 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
   // („This artifact asked you a question that can't be shown here“). Dann den Weg über den Browser auf der Seite zeigen.
   const APP_URL = 'https://claude.ai/artifact/CCuAaa4qXMfXgxruQn3ZY7';
   const installed = () => !!(desktop && desktop.fs);
+  // Die erste Anfrage einer Sitzung fragt nach der Freigabe. Das Fenster zeigt die Frage nur, solange der Klick noch
+  // frisch ist: deshalb geht die erste Anfrage ohne vorher gerendertes Seitenbild sofort raus.
+  let warm = false;
   async function ask(q) {
     if (!sample || busy) return;
     if (!panel.classList.contains('on')) toggle(true);
@@ -494,10 +497,10 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
       const hist = turns.slice(-12); if (hist[0] && hist[0].role !== 'user') hist.shift();
       let images; const own = attach; attach = null;
       if (own) images = [own];
-      else if (canImg && LS.get('img', '1') === '1' && window.MK_PNG && window.MK_PNG.pagePng) { try { const b = await window.MK_PNG.pagePng(S().cur, { scale: 0.5 }); if (b) images = [b]; } catch (e) { /* ohne Bild */ } }
+      else if (warm && canImg && LS.get('img', '1') === '1' && window.MK_PNG && window.MK_PNG.pagePng) { try { const b = await window.MK_PNG.pagePng(S().cur, { scale: 0.5 }); if (b) images = [b]; } catch (e) { /* ohne Bild */ } }
       let gotText = false; const hint = { kind: 'e', text: t('consent'), link: true }; const waitHint = installed() ? setTimeout(() => { if (!gotText && busy) { log.push(hint); render(); } }, 12000) : null;
       const r = await sample([{ role: 'user', content: RULES() + (own ? '\n\nBeigefügt: Bild, das der Mensch angehängt hat (Vorlage für die Seite).' : images ? '\n\nBeigefügt: Bild der aktuellen Seite, so wie sie im Mockup aussieht.' : '') }].concat(hist), { tools, cache: false, images, signal: busy.signal, onText: ({ text }) => { answer = text; if (!gotText && log.includes(hint)) { log.splice(log.indexOf(hint), 1); gotText = true; render(); } gotText = true; if (liveEl) liveEl.textContent = text; } }).finally(() => clearTimeout(waitHint));
-      answer = r.text; turns.push({ role: 'assistant', content: answer });
+      warm = true; answer = r.text; turns.push({ role: 'assistant', content: answer });
       log[log.findIndex(x => x.live)] = { kind: 'a', text: answer };
     } catch (e) {
       const idx = log.findIndex(x => x.live);
