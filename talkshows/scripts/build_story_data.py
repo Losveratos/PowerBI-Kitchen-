@@ -91,8 +91,9 @@ def main() -> None:
     paidx = {p: i for i, p in enumerate(parties)}
     ridx = {r: i for i, r in enumerate(ROLE_ORDER)}
     apps = []
-    for eid, pid, name, role, rcls, party, org in con.execute(
-            "SELECT a.episode_id, a.person_id, p.name, a.raw_role, a.role_class, a.party, a.org_id "
+    gvotes = defaultdict(Counter)
+    for eid, pid, name, role, rcls, party, org, gender in con.execute(
+            "SELECT a.episode_id, a.person_id, p.name, a.raw_role, a.role_class, a.party, a.org_id, p.gender "
             "FROM appearances a JOIN people p USING(person_id)"):
         dn = display(name)
         if is_junk(dn):
@@ -102,6 +103,8 @@ def main() -> None:
             pidx[key] = len(people)
             people.append(dn)
         pid = key
+        if gender in ("w", "m"):
+            gvotes[pidx[pid]][gender] += 1
         # Partei nur für Gäste in der Rolle Politik (Journalisten mit Parteibuch zählen nicht)
         pu = union(party) if rcls == "Politik" else "ohne Parteiangabe"
         apps.append([eidx[eid], pidx[pid], paidx.get(pu, paidx["unbekannt"]), ridx.get(rcls or "Sonstiges", 8),
@@ -120,6 +123,8 @@ def main() -> None:
             filled += 1
     print(f"  {filled} Politik-Auftritte ohne Partei nach Zusammenführung ergänzt")
     apps.sort(key=lambda a: (a[0], a[1]))
+    # Geschlecht je zusammengeführter Person: nur wenn alle Teile übereinstimmen (classify_gender.py)
+    genders = "".join((next(iter(gvotes[i])) if len(gvotes[i]) == 1 else "u") for i in range(len(people)))
 
     # ---------- Fakten für den Text ----------
     def kind(a): return shows[episodes[a[0]][1]]["kind"]
@@ -155,7 +160,7 @@ def main() -> None:
     }
     data = {"meta": {"stand": episodes[-1][0], "election_day": ELECTION_DAY,
                      "source": "fernsehserien.de (Sendertexte), RSS der Podcasts, Lobbyregister des Bundestags, abgeordnetenwatch, Wikidata"},
-            "shows": shows, "topics": topics, "parties": parties, "roles": ROLE_ORDER, "people": people,
+            "shows": shows, "topics": topics, "parties": parties, "roles": ROLE_ORDER, "people": people, "genders": genders,
             "orgs": orgs, "episodes": episodes, "apps": apps, "elections": ELECTIONS, "facts": facts}
     out = BASE.parent / "talkshows" / "talkshow-data.js"
     out.write_text("window.TALK=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
