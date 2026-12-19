@@ -45,6 +45,7 @@ die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.202
   (bestätigt 01.12.). Für alle offen: Browser-Lauf ohne Netzwerk, Schwester-Repo, Showcase (dwg-cli, Fabric-Deploy).
 - **P&L 1.12.0.0** (04.12.2026, UX-Review Auftrag F, PL-2): Hinweis ohne Rechenvorzeichen und Leerzustand für Leser,
   in Desktop abgenommen, Release lokal vorbereitet (Branch `claude/pnl-auftrag-f`), noch nicht auf `main`.
+- **Marke und Me-Seite** (19.12.2026): Die Kitchen heißt im Kopf von `index.html`/`index_en.html`, im Footer (`assets/js/site-chrome.js`) und in `llms.txt` „die offene Werkstatt der Daten-WG“. Neue Seite `michael-tenner.html` (+ `_en`) „Wer kocht hier?“ mit Sessionize-Foto (`assets/about/`), Werdegang, vier Rollen und Verhältnis Daten-WG und Kitchen. Menüpunkt „Beratung & Training ↗“ zu daten-wg.com (ab 1280 px und im Burger-Menü). Etappe A aus dem Plan zum Feedback von GPT Astra.
 - **Navigation der Startseite** (13.12.2026): Statt der Pillen „Direkt zu“ trägt der Kopf von `index.html` und
   `index_en.html` eine Zeile mit fünf Werkzeug-Kacheln (`ul.tools`). Die Leiste darunter zeigt nur noch die Ressorts als
   Textreiter; die Formate (Alle, Folgen, Talks, Tools, Doku) stehen rechts in einem Umschalter (`#fmt`), unter 900 px

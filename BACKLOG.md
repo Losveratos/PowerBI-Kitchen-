@@ -34,6 +34,7 @@ _Stand: 2026-12-01 · Was als Nächstes kommt. Was **ist**, steht in [`STATUS.md
   und `highlight: 'ROI@2026'`.
 ## P2 · als Nächstes
 
+- **Website nach dem Feedback von GPT Astra**, Etappen B bis D: Feed aufräumen (Meta-Zeile „Story · Datenstorys“ doppelt, ein Datumsformat, Doku-Einträge mit Anlass-Titel, kürzere Teaser), Seite „Datenstorys“, Einstiegsseite `start-hier.html` (Lernen, Bauen, Entdecken), Steckbrief je Werkzeugseite, Kasten „Mit der Daten-WG umsetzen“, Werkzeugketten-Seite (23 vs. 47 Templates) nach `releases.json` aus dwg-cli PR 29. 👤 Impressum nennt die Kitchen noch „Privatprojekt“, passt das zu „offene Werkstatt der Daten-WG“?
 - **MockupKitchen 1.0** nach [`PLAN-1.0.md`](assets/mockup/PLAN-1.0.md); offen: 👤 welches `te` gilt
   (Ablauf 31.12.2026, im Pfad liegt zusätzlich te 0.9.3 mit Ablauf 31.10.).
 - **Talk-Repo „one-model-three-stacks“**: Staging liegt unter `talk-repo-staging/` auf dem Arbeitszweig

@@ -45,7 +45,8 @@
   var PAIRS = ['chartkitchen-doku', 'chartkitchen-schnellstart', 'fabric-apps-controlling-post', 'finance-reporting-budapest-post',
     'ki-entwicklung-zehn-tage', 'morally_aligned_ai', 'pnl-beta-post', 'pnl-doku', 'pnl-schnellstart', 'prototyping-pnl-treiberbaum',
     'sankey-wasserfall-post', 'visuals-sicherheit', 'fabscan', 'whitepaper-ki-entwicklung-roi', 'index',
-    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg', 'fabric-app-werkzeugkette', 'dokumentation'];
+    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg', 'fabric-app-werkzeugkette', 'dokumentation',
+    'michael-tenner'];
   var base = rel.replace(/_en\.html$/, '').replace(/\.html$/, '');
   var hasPair = PAIRS.indexOf(base) !== -1;
   var HOME = EN ? 'index_en.html' : 'index.html';
@@ -90,7 +91,7 @@
     ['Werkzeuge', [['Fabric-App-Werkzeugkette', 'fabric-app-werkzeugkette.html'], ['MockupKitchen', 'mockup-kitchen.html'], ['dwg cli', 'dwg-cli.html'], ['fabscan', 'fabscan.html'], ['Chart-Builder', 'business-chart-builder.html'], ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'], ['P&L-Visual', 'pnl-schnellstart.html'], ['Visual-Standards-Rechner', 'visual-standards-rechner.html'], ['Alle Werkzeuge', 'beitraege.html#werkzeuge']]],
     ['Beiträge', [['Alle Beiträge', 'beitraege.html'], ['Posts', 'beitraege.html#posts'], ['Visual Stories', 'beitraege.html#stories'], ['Whitepaper', 'beitraege.html#whitepaper'], ['Talks', 'beitraege.html#talks'], ['Doku und Anleitungen', 'dokumentation.html'], ['Blog', 'blog/']]],
     ['Event-Rückblick', [['Agenda 2026', 'daten-wg-agenda.html'], ['Sponsoren', 'daten-wg-sponsoren.html'], ['Spiel', 'daten-wg-game.html']]],
-    ['Abonnieren', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['daten-wg.com', 'https://daten-wg.com']]],
+    ['Abonnieren', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['LinkedIn', 'https://de.linkedin.com/in/michael-tenner-5b885970'], ['Skool-Community', 'https://www.skool.com/daten-wg-3203/about'], ['daten-wg.com', 'https://daten-wg.com']]],
     ['Rechtliches', [['Impressum', 'impressum.html'], ['Datenschutz', 'datenschutz.html'], ['llms.txt', 'llms.txt']]]
   ];
 
@@ -115,7 +116,7 @@
     ['Visuals', VISUALS_EN.map(function (l) { return [l[0], l[1]]; }).concat([DOCS_EN])],
     ['Articles', [['Finance reporting talk', 'finance-reporting-budapest-post_en.html'], ['Fabric Apps', 'fabric-apps-controlling-post_en.html'], ['Sankey meets the waterfall', 'sankey-wasserfall-post_en.html'], ['AI prototyping', 'prototyping-pnl-treiberbaum_en.html'], ['All articles', 'index_en.html#articles']]],
     ['Tools', TOOLS_EN.map(function (l) { return [l[0], l[1]]; })],
-    ['Subscribe', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['English episodes', 'index_en.html#episodes'], ['daten-wg.com', 'https://daten-wg.com']]],
+    ['Subscribe', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['LinkedIn', 'https://de.linkedin.com/in/michael-tenner-5b885970'], ['Skool community', 'https://www.skool.com/daten-wg-3203/about'], ['English episodes', 'index_en.html#episodes'], ['daten-wg.com', 'https://daten-wg.com']]],
     ['Legal', [['Legal notice', 'impressum.html'], ['Privacy', 'datenschutz.html'], ['llms.txt', 'llms.txt']]]
   ];
 
@@ -525,10 +526,10 @@
     var html = '<style>' + BASE_CSS + FOOT_CSS + '</style>' +
       '<div class="ft" role="contentinfo"><div class="ft-in">' +
         '<a class="ft-brand" href="' + esc(U(HOME)) + '">Daten-WG ·<em>Knowledge Kitchen</em></a>' +
-        '<p class="ft-lead">' + T('Podcast, Tutorials, Werkzeuge und Datenstorys rund um Power BI, Microsoft Fabric und ehrliches Reporting. Lust, mit uns zu arbeiten? Die Daten-WG findest du auf ',
-          'Podcast, tutorials, tools and data stories around Power BI, Microsoft Fabric and honest reporting. Want to work with us? You will find Daten-WG at ') + a('daten-wg.com', 'https://www.daten-wg.com') + '.</p>' +
+        '<p class="ft-lead">' + T('Die offene Werkstatt der Daten-WG: Werkzeuge, Datenstorys, Podcast und Wissen rund um Power BI, Microsoft Fabric und ehrliches Reporting. Beratung und Trainings bietet die Daten-WG auf ',
+          'Daten-WG\'s open workshop: tools, data stories, podcast and know-how around Power BI, Microsoft Fabric and honest reporting. Consulting and training: Daten-WG at ') + a('daten-wg.com', 'https://www.daten-wg.com') + '.</p>' +
         '<div class="ft-grid">' + cols + '</div>' +
-        '<div class="ft-base"><span>Daten-WG Knowledge Kitchen · Michael Tenner · ' + langLink('') + '</span>' +
+        '<div class="ft-base"><span>Daten-WG Knowledge Kitchen · ' + a(T('Wer kocht hier? Michael Tenner', 'Who\'s cooking here? Michael Tenner'), EN ? 'michael-tenner_en.html' : 'michael-tenner.html') + ' · ' + langLink('') + '</span>' +
           '<span>' + a(T('Impressum', 'Legal notice'), 'impressum.html') + ' · ' + a(T('Datenschutz', 'Privacy'), 'datenschutz.html') + T('', ' (in German)') + '</span></div>' +
       '</div></div>';
     var h = host('kc-footer', 'position:relative;z-index:1;clear:both;');
