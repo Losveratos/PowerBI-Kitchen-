@@ -59,6 +59,9 @@ s = STD.suggest(nat('matrix', { rows: [c('Kontoebene 1', 'DimKonto')], values: [
 ok(s && s.to === 'pnl' && s.engine === 'custom' && s.code === 'pnl', 'Matrix mit Konten → P&L (ist ' + (s && s.to) + ')');
 s = STD.suggest(nat('matrix', { rows: [c('Region', 'DimRegion')], values: [m('Umsatz')] }), env);
 ok(s && s.to === 'table', 'Matrix nach Region → Tabelle');
+// Tabelle mit nur einer Spalte: das Feld steht in Zeilen und Spalten der Liste, die Rolle nimmt es nur einmal (dwg lehnt doppelte Felder ab)
+s = STD.suggest(nat('table', { rows: [c('Kunde', 'Kunde')], ac: [m('Umsatz')], ref: [m('Umsatz VJ')] }), env);
+ok(s && s.to === 'table' && Object.values(s.roles).every(l => new Set(l.map(f => f.table + '|' + f.name)).size === l.length) && (s.roles.rows || []).length === 1, 'Tabelle: jedes Feld nur einmal je Rolle (' + JSON.stringify(s && s.roles.rows) + ')');
 
 // --- Mehr Kennzahlen als Rollen: übrig bleibt eine Notiz
 const v3 = nat('ncolumn', { category: [c('MonthName')], values: [m('Umsatz'), m('Kosten'), m('Umsatz VJ')] });

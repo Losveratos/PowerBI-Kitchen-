@@ -582,6 +582,7 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     if (wsModel) parts.push('--model', q(wsModel));
     if (rayfin) parts.push('--app', q(rayfin)); else parts.push('--no-app');
     parts.push('--pbip', q(proj)); if (model) parts.push('--local-model', q(model));
+    if (framed()) parts.push('--add-only');
     return parts.join(' ');
   }
   function stream(cmd, cwd, say) {
@@ -706,6 +707,8 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     for (const [n, d] of files) await desktop.fs.writeFile(joinP(dir, n), d, 'utf8');
     return { n: files.length, dir };
   }
+  // Gerahmte Seiten (aus „In DatenWG-Standards bringen“) kommen neben die alten: dwg schreibt nur neue Seiten.
+  const framed = () => ((S() || {}).pages || []).some(p => p && p.framedFrom);
   const q = s => /^[\w./~:\\-]+$/.test(s) ? s : '"' + String(s).replace(/(["\\$`])/g, '\\$1') + '"';
   async function runDwg(proj, dwg, say) {
     const w = await writeSpec(proj); say(t('wrote', { n: w.n, d: w.dir }));
@@ -721,7 +724,7 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
       if (r.stdout) say(r.stdout.trim()); if (r.stderr) say(r.stderr.trim());
       if (r.code !== 0) { say('Exit ' + r.code); bad = true; if (cmd.includes('mockup import')) return bad; }
     }
-    say(t('d_cmd')); say(`${dwg} deploy --spec ${q(joinP(w.dir, 'app-spec.json'))} --workspace <Workspace> --plan`);
+    say(t('d_cmd')); say(`${dwg} deploy --spec ${q(joinP(w.dir, 'app-spec.json'))} --workspace <Workspace>` + (framed() ? ' --add-only' : '') + ' --plan');
     return bad;
   }
 
