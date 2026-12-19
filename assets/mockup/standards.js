@@ -90,7 +90,8 @@
     const pri = meas.filter(f => !basisOf(f.name, env)), refs = meas.filter(f => BASES.indexOf(basisOf(f.name, env)) >= 0);
     const main = pri[0] || meas.find(f => basisOf(f.name, env) !== 'delta') || meas[0] || null;
     const roles = {}, used = {};
-    const take = (key, list, max) => { const l = list.filter(f => f && !used[f.table + '|' + f.name]).slice(0, max); if (l.length) { roles[key] = l; l.forEach(f => { used[f.table + '|' + f.name] = 1; }); } };
+    // Ein Feld nur einmal: auch wenn es im alten Visual in zwei Rollen stand (z. B. Zeilen und Kategorie der Tabelle)
+    const take = (key, list, max) => { const l = []; list.forEach(f => { const k = f && f.table + '|' + f.name; if (f && !used[k] && l.length < (max == null ? Infinity : max)) { used[k] = 1; l.push(f); } }); if (l.length) roles[key] = l; };
     const timeCol = cols.find(f => isTime(f, env.model));
     (def.roles || []).forEach(r => {
       const old = (v.roles || {})[r.key] || [];

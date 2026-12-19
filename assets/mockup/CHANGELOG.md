@@ -5,6 +5,12 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
 
 ## Unveröffentlicht
 
+- **Gerahmte Seiten neben die alten (Schritt 5):** Die Claude-App hängt an den Deploy-Befehl `--add-only`, sobald eine
+  Seite aus „In DatenWG-Standards bringen“ stammt. dwg legt dann nur neue Seiten an und bricht ab, statt eine vorhandene
+  Seite zu ersetzen (dwg-cli, `dwg pbip pages` und `dwg deploy`). Behoben: eine Tabelle mit nur einer Spalte bekam das
+  Feld doppelt in die Zeilen, dwg lehnte die Kachel ab. Durchstich mit dem Testprojekt Altbericht: drei Seiten „… (Standard)“
+  neben den drei alten, die alten Dateien unverändert.
+
 - **Einstieg „Bestehendes Projekt“** (`standards.js`, Plan im Thread vom 19.12.2026, Schritte 1 bis 4): vierte Karte im
   Einstieg. Ein PBIP-Ordner wird mit Modell eingelesen, danach zeigt der Dialog „In DatenWG-Standards bringen“, was vom
   Standard abweicht: Kopfband, Navigation, Filterpanel, Fußleiste, Pixelraster, Lücken und Farben DatenWG (abwählbar, dann
