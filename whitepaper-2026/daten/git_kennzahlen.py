@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kennzahlen je Fall aus der Git-Historie (Whitepaper 2026).
 
-Aufruf: python3 -I whitepaper-2026/daten/git_kennzahlen.py <repo> > git_kennzahlen.json
+Aufruf: python3 -I whitepaper-2026/daten/git_kennzahlen.py <repo> [<rev>] > git_kennzahlen.json
 Aufwand: Commits mit Abstand <= 60 min bilden eine Sitzung; Dauer = erster bis
 letzter Commit + 20 min Vorlauf. Squash-Merges verdichten Sitzungen, die
 Schaetzung ist dort eine Untergrenze.
@@ -9,7 +9,8 @@ Schaetzung ist dort eine Untergrenze.
 import subprocess, re, sys, json, datetime as dt
 from collections import defaultdict
 repo=sys.argv[1]
-out=subprocess.run(['git','-C',repo,'log','--no-merges','--format=@@%H|%at|%ae|%s','--name-only'],capture_output=True,text=True).stdout
+REV=sys.argv[2] if len(sys.argv)>2 else 'decf4a52'  # Stand 19.12.2026 (origin/main)
+out=subprocess.run(['git','-C',repo,'log',REV,'--no-merges','--format=@@%H|%at|%ae|%s','--name-only'],capture_output=True,text=True).stdout
 commits=[]
 for block in out.split('@@')[1:]:
     lines=block.strip().split('\n'); h,t,ae,s=lines[0].split('|',3)
@@ -57,4 +58,14 @@ res['cal_jul6_15']=stats(w)
 m=defaultdict(list)
 for c in commits: m[utc(c['t']).strftime('%Y-%m')].append(c)
 res['monthly']={k:stats(v) for k,v in sorted(m.items())}
+
+# Zeitachse je Werkzeug ab dem ersten Commit (Tag 0), Entwicklung vs. Wartung (Heuristik ueber die Betreffzeile)
+MAINT=re.compile(r'(fix|behoben|behebt|bugfix|hotfix|regression|revert|korrektur|repariert|doku|docs|changelog|readme|'
+                 r'statt|aufr[aä]um|cleanup|lint|politur|audit|nachgezogen|sync|abnahme|guide|version)',re.I)
+timeline={}
+for k in ['chartkitchen','pnl','mockupkitchen','fabscan','gantt']:
+    r=re.compile(CASES[k]); cs=[c for c in commits if any(r.search(f) for f in c['files'])]
+    t0=min(c['t'] for c in cs)
+    timeline[k]=sorted([[int((c['t']-t0)//86400), 1 if MAINT.search(c['s']) else 0] for c in cs])
+res['timeline_day0']=timeline
 print(json.dumps(res,indent=1))

@@ -24,10 +24,10 @@ Forschung dazu?
    (ChartKitchen, P&L Statement, dataKitchenGantt, MockupKitchen, fabscan), dazu ein Plugin für
    Claude Code, eine Website mit über 100 Seiten und eine Reihe von Datenstories. 1.168 Commits an
    131 aktiven Tagen, 98 % davon mit einem KI-Agenten als Autor oder Co-Autor. [M]
-2. **Der Aufwand blieb überschaubar und erstaunlich konstant.** Rund 40 Stunden pro Monat laut
+2. **Der Aufwand blieb überschaubar.** Rund 40 Stunden pro Monat laut
    Zeitstempeln, 50 bis 60 Stunden nach eigener Einschätzung, dazu 100 bis 200 $ Abo pro Monat.
    [M] [A]
-3. **Der Kostenhebel bleibt zweistellig, wird aber kleiner.** Im Juli lag er symmetrisch gerechnet bei
+3. **Der Kostenhebel bleibt deutlich über 1, wird aber kleiner.** Im Juli lag er symmetrisch gerechnet bei
    13 bis 93. Für das Portfolio seit Juli liegt er bei 5 bis 58, je nachdem, wie streng man rechnet.
    Wartung, Audits, Abnahmen und Dokumentation kosten Zeit, die ein Einzelsprint nicht zeigt. [S]
 4. **Qualität entsteht nicht von selbst, aber sie lässt sich herstellen.** Der Stand, den wir im Juli
@@ -109,7 +109,7 @@ Beide Wege werden nebeneinander geführt. Die Eigenangabe ist die strengere (hö
 ~700 €. Token-Verbräuche haben wir für diesen Zeitraum nicht ausgewertet.
 
 **Output.** Code-Zeilen ohne Leerzeilen, Kommentare, Tests, gebaute Dateien und Fremdbibliotheken
-[M]. Weil Code-Zeilen ein schlechtes Maß für Nutzen sind (Kapitel 9), stellen wir ihnen
+[M]. Weil Code-Zeilen ein schlechtes Maß für Nutzen sind (Kapitel 8), stellen wir ihnen
 funktionale Maße an die Seite: Chart-Modi, Vorlagen, Feldrollen, Releases, Seiten. [M]
 
 **Wichtige Einschränkungen.** Viele Pull Requests wurden per Squash zusammengeführt. Dann bleibt von
@@ -136,7 +136,31 @@ Repositories (dwg cli, Schwester-Repo mit Downloads) ist nicht enthalten.
 ChartKitchen ist seit Juli auf das 3,3-Fache gewachsen. Aus einem Sprint ist ein gepflegtes Produkt
 mit Release-Konvention, Agent-Guide, Audits und Desktop-Abnahmen geworden.
 
-### 3.2 Die Website als eigener Fall
+### 3.2 Jedes Werkzeug ab Tag 0: Entwicklung und Wartung im Vergleich
+
+Legt man alle Werkzeuge auf eine gemeinsame Zeitachse, die beim jeweils ersten Commit mit Tag 0
+beginnt, werden sie vergleichbar. Zwei Muster zeigen sich. [M]
+
+![Abb. 1: Kumulierte Commits je Werkzeug ab dem ersten Commit (Tag 0).](abb/fig-tag0-kumuliert.svg)
+
+- **Steiler Start, dann Plateaus mit Wellen.** ChartKitchen erreichte in den ersten zehn Tagen
+  114 Commits, danach wächst es in Schüben: einer Audit-Welle im Oktober, einer Vorlagen-Welle im
+  November. P&L zeigt dasselbe Muster, nur flacher. MockupKitchen wächst bis heute gleichmäßig, es
+  ist noch in der Aufbauphase.
+- **Wartung wird mit der Zeit zum Hauptteil der Arbeit.** Ordnet man jeden Commit per Stichwort
+  der Entwicklung oder der Wartung zu (Fix, Doku, Versionspflege, Audit), steigt der Wartungsanteil
+  bei ChartKitchen von 20 % in den ersten 30 Tagen auf 40 % danach, bei P&L von 15 % auf 46 %.
+  MockupKitchen liegt nach 30 Tagen bei 20 %, weil dort noch Funktionen dazukommen. [S]
+
+![Abb. 2: Commits pro Woche ab Tag 0, getrennt nach Entwicklung und Wartung (Heuristik über die Betreffzeile).](abb/fig-tag0-wartung.svg)
+
+Für die Bewertung heißt das: Der erste Sprint ist nicht repräsentativ. Ab etwa dem zweiten Monat
+fließt fast die Hälfte der Arbeit in Pflege. Das ist kein Mangel der KI-Entwicklung, sondern
+normaler Software-Lebenszyklus, nur zeitlich stark verdichtet. Die Klassifikation per Stichwort
+ist grob; Squash-Merges verdecken bei fabscan und Gantt die meisten Zwischenschritte, deshalb
+fehlen sie in Abb. 2.
+
+### 3.3 Die Website als eigener Fall
 
 datenwgknowledgekitchen.com ist ebenfalls vollständig KI-gestützt entstanden: News-Startseite im
 Zeitungsstil, Folgen-Bibliothek mit über 100 Videos, Dokumentationen in Deutsch und Englisch,
@@ -145,7 +169,7 @@ Seiten), selbst gehostete Schriften und Datenschutz ohne Drittanbieter. Im Repo 
 mit rund 171.000 Zeilen. Laut Zeitstempel flossen rund 145 h in alles, was keinem anderen Fall
 zugeordnet ist. [M]
 
-### 3.3 Die Datenstories als eigener Fall
+### 3.4 Die Datenstories als eigener Fall
 
 | Story | Umfang | Qualitätssicherung | Evidenz |
 | --- | --- | --- | :-: |
@@ -168,10 +192,12 @@ Die Talkshow-Datenbank etwa umfasst 14 Pipeline-Schritte von der Abfrage bis zur
 
 *[M] für die Zeitstempel, [A] für die Eigenangabe und die Werkzeugkosten.*
 
-**Pro Monat** liegt die gemessene Zeit erstaunlich stabil bei 32 bis 63 h, im Mittel rund 40 h. Der
-Output schwankt dagegen stark: Im November entstanden 314 Commits in 63 h, im Oktober 109 in 32 h.
-Mehr Ertrag pro Stunde entsteht also nicht durch mehr Stunden, sondern durch bessere Leitplanken und
-parallele Agenten-Sitzungen (Kapitel 10). [M]
+**Pro Monat** liegt die gemessene Zeit von Juni bis November bei 32 bis 63 h, im Mittel rund 40 h. Der
+Output schwankt stärker: Von Juli bis Oktober entstanden 3,2 bis 3,9 Commits je Stunde, im November 5,0.
+Der Sprung fällt mit parallelen Agenten-Sitzungen und fertigen Leitplanken zusammen (Kapitel 9). [M]
+Commits sind allerdings ein grobes Maß, eine ursächliche Aussage lässt sich daraus nicht ableiten. [H]
+
+![Abb. 3: Commits und geschätzte Stunden pro Monat, Mai bis Dezember 2026 (Zeitstempel-Methode, Dezember bis 19.12.).](abb/fig-monate.svg)
 
 **Gesamtinvest seit Juli** [S], alle Stunden voll den Produkten zugerechnet (auch die für Website und
 Stories, das ist bewusst ungünstig für die KI-Seite):
@@ -195,7 +221,7 @@ Größe überproportional wächst. Bewertet wird nur, was seit dem 16.07. neu en
 Zuwachs von ChartKitchen plus P&L, MockupKitchen, fabscan und Gantt. [S]
 
 Neu ist ein **Abschlag für KI-Code**: Studien zeigen, dass KI-Werkzeuge mehr duplizierten und
-ausführlicheren Code erzeugen (Kapitel 9). Code-Zeilen überschätzen den Wert dann. Wir rechnen
+ausführlicheren Code erzeugen (Kapitel 8). Code-Zeilen überschätzen den Wert dann. Wir rechnen
 deshalb zusätzlich mit nur der Hälfte der Zeilen.
 
 | Rechnung | Aufwand klassisch | Wert intern | Wert extern |
@@ -211,6 +237,8 @@ deshalb zusätzlich mit nur der Hälfte der Zeilen.
 *Mittlere Rechnung: halbe Zeilen, Wert und Stunden zum internen Satz, 211 bis 305 h. Die günstigste
 Rechnung kombiniert wie im Juli den externen Wiederbeschaffungswert mit dem internen Stundensatz.*
 
+![Abb. 4: Kostenhebel im Juli (Einzelfall, symmetrisch) und für das Portfolio seit Juli, jeweils strengste bis günstigste Rechnung.](abb/fig-hebel.svg)
+
 **Lesart.** Der Hebel bleibt deutlich über 1, auch bei strengen Annahmen. Er ist aber kleiner als im
 Juli. Das ist plausibel und sogar beruhigend: Ein Zehn-Tage-Sprint zeigt den günstigsten Ausschnitt.
 Ein Produkt über Monate zu pflegen kostet Audits, Abnahmen, Dokumentation in zwei Sprachen,
@@ -218,8 +246,8 @@ Rückwärtskompatibilität und Release-Arbeit. Genau diese Arbeit ist in den 211
 enthalten. [S]
 
 **Was der Hebel nicht ist.** Kein ROI. Er vergleicht vermiedene Wiederbeschaffungskosten mit dem
-Invest. Realisiert wird Wert erst über Nutzung, Beratung und vermiedene Lizenzen, und dazu haben wir
-noch keine belastbaren Zahlen (Kapitel 11).
+Invest. Realisiert wird Wert erst über Nutzung, Beratung und vermiedene Lizenzen. Weil die Produkte
+ohne Gate und ohne Telemetrie frei verfügbar sind, haben wir dazu keine Zahlen (Kapitel 10).
 
 ---
 
@@ -294,6 +322,8 @@ ebenso im schnellen Prüfen und Korrigieren. Erst beides zusammen ergibt Qualit�
 | Faros AI 2025 | Telemetrie, >10.000 Entwickler | +21 % Aufgaben, +98 % PRs, aber +91 % Review-Zeit und keine Verbesserung auf Unternehmensebene | Der Engpass wandert zur Prüfung, wie bei uns |
 | Anthropic 2026 | Randomisiert, 52 meist junge Entwickler | 17 % schlechteres Verständnis des eben genutzten Codes, außer wer die KI zum Verstehen nutzt | Risiko für Lernende; Steuerung braucht Fachwissen |
 
+![Abb. 5: Gemessene Produktivitätseffekte in kontrollierten Studien (Punkt = Schätzer, Linie = Konfidenzintervall, soweit veröffentlicht). Unser Fall liegt mit Faktor 5 bis 58 außerhalb dieser Skala.](abb/fig-forschung.svg)
+
 *Quellen im Anhang. Die Studien von GitClear und Faros stammen von Anbietern von Analyse-Werkzeugen;
 ihre Zahlen haben wir nur aus Sekundärberichten.*
 
@@ -360,8 +390,10 @@ verschoben. [M] [H]
    lösen das Problem aber nicht.
 4. **Aufwand ist geschätzt.** Zeitstempel unterschätzen bei Squash-Merges und erfassen keine Zeit
    außerhalb von Sitzungen.
-5. **Wert ist nicht gleich Ertrag.** Downloads, Nutzerzahlen, Beratungsumsätze aus den Produkten
-   fehlen in dieser Fassung.
+5. **Wert ist nicht gleich Ertrag, und Nutzung messen wir bewusst nicht.** Die Produkte sind frei,
+   ohne Registrierung, ohne Download-Gate und ohne Telemetrie. Das ist Teil des Modells, heißt aber:
+   Downloads, Nutzerzahlen und Einsätze beim Kunden lassen sich nicht belegen. Einziger öffentlicher
+   Indikator sind Sterne und Forks auf GitHub (4 bzw. 1 am 19.12.2026), und der sagt wenig.
 
 ---
 
