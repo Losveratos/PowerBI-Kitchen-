@@ -1,0 +1,9 @@
+model Model
+	culture: de-DE
+
+ref table Datum
+ref table Region
+ref table Kunde
+ref table Produkt
+ref table Konto
+ref table Kennzahlen

@@ -342,7 +342,7 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
 .mkc-att{display:inline-flex;align-items:center;gap:4px;font-size:12px}
 @media (max-width:900px){html.mkc-dock .app{margin-right:0}#mkc{z-index:9001;box-shadow:-10px 0 40px rgba(15,30,46,.18)}}
 #btnClaude{display:inline-flex;align-items:center;gap:6px;background:#0F1E2E;color:#fff;border-color:#0F1E2E}#btnClaude svg{width:15px;height:15px}#btnClaude[aria-pressed=true]{background:#C25A2D;border-color:#C25A2D}
-.mks-cards.mkc4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1100px){.mks-cards.mkc4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:1300px){.mks-cards.mkc4{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:800px){.mks-cards.mkc4{grid-template-columns:1fr}}
 .mkw-card.mkc-card .art svg{width:120px;height:120px}
 #mkc .dirs{display:flex;flex-direction:column;gap:2px;margin:8px 0;max-height:260px;overflow:auto;border:1px solid #E1DFD6;border-radius:8px;background:#fff;padding:4px}
 #mkc .dirs button{text-align:left;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:#0F1E2E;font:14px/1.3 inherit;cursor:pointer;min-height:36px}
@@ -654,8 +654,17 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
     MK.commit(); if (MK.markClean) MK.markClean();
     const pn = $('#projName'); if (pn) pn.value = S0.name;
     const msg = t('p_done', { n: nm, p: res.pages.length, m: mn ? t('p_doneM', { t: (S0.model.tables || []).length }) : '' });
-    MK.toast(msg); return msg;
+    MK.toast(msg);
+    // Einstieg „Bestehendes Projekt“ (0.16.0): nach dem Einlesen gleich der Dialog „In DatenWG-Standards bringen“
+    if (stdNext && window.MK_STD) { stdNext = false; window.MK_STD.open({ report: nm }); }
+    return msg;
   }
+  // Einstieg „Bestehendes Projekt“: in der Desktop-App über den Projektordner (desktop.fs), sonst wie im Browser
+  let stdNext = false;
+  if (window.MK_START) window.MK_START.openExisting = () => {
+    if (desktop && desktop.fs) { stdNext = true; tab = 'project'; toggle(true); return; }
+    if (window.MK_STD && window.MK_STD.pickAndImport) window.MK_STD.pickAndImport();
+  };
 
   // ---- Startdialog: vierter Weg „Mit Claude bauen“
   const START_ART = '<svg viewBox="0 0 220 120" width="220" height="120"><rect x="30" y="12" width="120" height="96" rx="6" fill="#fff" stroke="#8A8F98"/><g fill="#EEF4F2"><rect x="38" y="22" width="32" height="18" rx="2"/><rect x="74" y="22" width="32" height="18" rx="2"/><rect x="110" y="22" width="32" height="18" rx="2"/><rect x="38" y="46" width="104" height="54" rx="2"/></g><rect x="120" y="30" width="76" height="80" rx="6" fill="#0F1E2E"/><rect x="128" y="40" width="54" height="8" rx="4" fill="#C25A2D"/><rect x="134" y="54" width="54" height="8" rx="4" fill="#FAFAF7"/><rect x="128" y="68" width="44" height="8" rx="4" fill="#C25A2D"/><rect x="128" y="94" width="60" height="9" rx="4" fill="#FAFAF7" opacity=".6"/></svg>';
@@ -666,7 +675,7 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
     c.innerHTML = '<span class="tick">✓</span><span class="art">' + START_ART + '</span>';
     c.append(el('b', { text: t('start_t') }), el('p', { text: t('start_s') }), el('span', { class: 'badge fit', text: t('start_b') }));
     cards.classList.add('mkc4'); cards.append(c);
-    const lead = cards.parentNode && cards.parentNode.querySelector('.lead'); if (lead) lead.textContent = lead.textContent.replace(/^Drei Wege/, 'Vier Wege').replace(/^Three ways/, 'Four ways');
+    const lead = cards.parentNode && cards.parentNode.querySelector('.lead'); if (lead) lead.textContent = lead.textContent.replace(/^(Drei|Vier) Wege/, m => m.startsWith('Drei') ? 'Vier Wege' : 'Fünf Wege').replace(/^(Three|Four) ways/, m => m.startsWith('Three') ? 'Four ways' : 'Five ways');
   }
   new MutationObserver(() => addStartCard()).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('click', e => {

@@ -103,7 +103,7 @@ function checkLog(tag, log) {
       const { ctx, page, log } = await B.openTool(browser, srv.url);
       await B.waitOpen(page, 'dlgStart', 6000);
       const ways = await page.evaluate(() => [...document.querySelectorAll('#dlgStart [data-way]')].map(b => b.dataset.way));
-      S.ok(ways.length === 3 && ways.includes('wizard') && ways.includes('kitchen'), 'C: Einstieg mit drei Wegen', ways.join());
+      S.ok(ways.length === 4 && ways.includes('wizard') && ways.includes('kitchen') && ways.includes('existing'), 'C: Einstieg mit vier Wegen', ways.join());
       await page.click('#dlgStart [data-way="kitchen"]'); await page.click('#mksGo');
       await B.waitClosed(page, 'dlgStart');
       const tiles = await page.evaluate(() => MK.state.pages.reduce((n, p) => n + MK.leaves(p.layout).length, 0));

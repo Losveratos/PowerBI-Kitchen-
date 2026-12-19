@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "card_ebit",
+  "position": {
+    "x": 960,
+    "y": 358,
+    "z": 1000,
+    "width": 304,
+    "height": 346,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kennzahlen"
+                    }
+                  },
+                  "Property": "EBIT"
+                }
+              },
+              "queryRef": "Kennzahlen.EBIT",
+              "nativeQueryRef": "EBIT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kennzahlen"
+                    }
+                  },
+                  "Property": "EBIT Plan"
+                }
+              },
+              "queryRef": "Kennzahlen.EBIT Plan",
+              "nativeQueryRef": "EBIT Plan"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'EBIT'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
