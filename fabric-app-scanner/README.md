@@ -12,13 +12,15 @@ als Bericht in Klartext:
 | **Veränderte Abfragen** | Feste Filter, aufgehobene Filter, überschriebene Measures? |
 | **Abweichungen zum Modell** | Gerundete oder bereinigte Werte, nachgerechnete Kennzahlen? |
 
-fabscan liest nur, führt nichts aus und braucht keine Verbindung zu Fabric. Es läuft mit Python ab 3.10 und hat
-keine weiteren Abhängigkeiten.
+fabscan liest nur und führt nichts aus. Im Repository braucht es keine Verbindung zu Fabric; nur `fabscan fetch`,
+der Schalter `--herkunft` und das Notebook lesen aus Fabric, ausschließlich lesend. Es läuft mit Python ab 3.10 und
+hat keine weiteren Abhängigkeiten.
 
-**Stand 0.7.0** (25.11.2026): Abruf auch ohne Admin-Rechte, Workspace Monitoring über das Monitoring-Item, Lauf über
-den ganzen Tenant, Ausnahmen mit Begründung, Abdeckung im Bericht, weniger Fehlalarme, `fabscan.json` je App,
-sichtbare feste Filter, Rayfin-Regeln und ein Bericht für Entscheider: Ampel je Thema, Maßnahmenliste, Trend gegen
-den Vorlauf und Pseudonyme für Nutzerkennungen. Was sich je Version
+**Stand 0.8.2** (12.12.2026): Vertrauen und Datenschutz. Geheimnisse und Klarnamen werden vor jedem Speichern
+maskiert (Bericht, Zusammenfassung, JSON, CSV, Delta-Tabelle, Rohdaten), Pseudonyme mit Salz je Installation,
+Rohdaten nur auf Wunsch, weniger falsche ✗ (Platzhalter `${…}`, auskommentierter M-Code, mehrzeilige
+`DEFINE MEASURE`), kein Absturz an YAML-Kurzschreibweisen, Exit-Code 3 für Abbrüche. Davor: Herkunft der Modelle
+(0.8), Abruf ohne Admin-Rechte, Ausnahmen mit Begründung, Ampel je Thema, Maßnahmenliste und Trend. Was sich je Version
 geändert hat, steht in [UEBERGABE-0.4.md](UEBERGABE-0.4.md); Recherche und Roadmap liegen unter
 [recherche/](recherche/00-ueberblick.md).
 
@@ -59,11 +61,16 @@ Weitere Befehle:
 | `fabscan --fail-on fail` | Exit-Code 1 bei kritischen Befunden (für CI) |
 | `fabscan --vorlauf alt/befunde.json` | Trend gegen einen früheren Lauf (Standard: `befunde.json` im Ausgabeordner) |
 | `fabscan --kein-vorlauf` | ohne Trend und ohne `verlauf.json` |
-| `fabscan --klarnamen` | Nutzerkennungen im Klartext statt als Pseudonym (auch bei `fetch`) |
+| `fabscan --klarnamen` | Nutzerkennungen im Klartext statt als Pseudonym (auch bei `fetch`); Geheimnisse bleiben maskiert |
 | `fabscan fetch -w WORKSPACE` | Tenant direkt prüfen (Admin-Scanner-API + Workspace Monitoring), ohne Admin-Rechte die eigenen Workspaces |
 | `fabscan fetch --ohne-admin` | gleich im Workspace-Modus prüfen (normale Fabric-API, Modelle per getDefinition) |
+| `fabscan fetch --rohdaten` | Scan-Ergebnis und Abfragen zusätzlich unter `rohdaten/` speichern, maskiert (seit 0.8.2 nur auf Wunsch) |
 | `fabscan notebook` | Fabric-Notebook für den Tenant-Scan schreiben |
 | `fabscan skill` | Skill nach `~/.claude/skills/fabscan` installieren, `--zip datei.zip` für claude.ai |
+
+Exit-Codes: 0 unter der Schwelle von `--fail-on`, 1 Befunde ab der Schwelle, 2 Aufruffehler (auch eine angegebene
+Datei fehlt), 3 Abbruch (Eingabe nicht lesbar oder interner Fehler, eine Zeile auf stderr; mit `FABSCAN_DEBUG=1` der
+ganze Traceback). So unterscheidet CI einen Absturz von „Befunde gefunden“.
 
 ### 3 · Den ganzen Tenant prüfen
 
@@ -180,7 +187,7 @@ Jeder Lauf schreibt einen Ordner:
 | `befunde.json`, `befunde.csv` | Weiterverarbeitung: Power BI, Fabric App, Verlauf über die Zeit. `befunde.json` enthält zusätzlich `trend` und `themes` (Ampel je App) |
 | `verlauf.json` | Zeitreihe der letzten 52 Läufe: je Thema, wie viele Apps oder Clients rot, gelb oder grau waren, dazu Abdeckung |
 
-**Datenvertrag** (`schema_version` 4): eine Zeile je Befund mit den Spalten `run_id, run_date, source, scope,
+**Datenvertrag** (`schema_version` 5): eine Zeile je Befund mit den Spalten `run_id, run_date, source, scope,
 client, client_path, workspace, model, category, category_label, severity, rule, title, headline, why, todo,
 occurrences, runs, users, scanner_version, finding_id, status, exception_reason, exception_owner, exception_until,
 first_seen, theme`. `first_seen` ist der erste Lauf mit diesem Befund (aus dem Vorlauf übernommen, gleich `run_date`
@@ -190,6 +197,8 @@ dieselben Spalten in die Tabelle `fabscan_findings` (neue Spalten per `mergeSche
 Fabric App alle Läufe zeigen und „behoben“ von „akzeptiert“ unterscheiden.
 Seit Version 4 (fabscan 0.8) enthält `befunde.json`, wenn die Herkunft geprüft wurde, den Block `herkunft`
 (`abdeckung`, `knoten`, `kanten`) und bei geänderter Schwere `settings`; die Spalten bleiben gleich.
+Version 5 (fabscan 0.8.2) hat ebenfalls keine neue Spalte, aber maskierte Werte (siehe Datenschutz) und in
+`befunde.json` den Block `datenschutz` (`pseudonym`, `geheimnisse`, `salz`).
 
 **Abdeckung:** Im Tenant-Modus steht vor den Befunden, was der Lauf gesehen hat und was nicht: Workspaces mit und
 ohne Workspace Monitoring, Modelle (lesbar, nur mit Namen, nicht lesbar), Abfragen und Clients im Zeitraum, dazu
@@ -234,7 +243,8 @@ Maßnahmenliste bündelt sie je Modell für die Modell-Verantwortlichen. Die Sch
 
 Im Bericht steht je App eine **Spaltenansicht** Quelle | Dataflow | Lakehouse | Modelltabelle | App, dazu die Wege als
 Tabelle. Pfade unter `C:\Users\<name>\` und OneDrive-Adressen unter `/personal/<konto>/` erscheinen als Pseudonym wie
-Nutzerkennungen aus den Logs (Klartext nur mit `--klarnamen`). M-Code selbst steht nie im Bericht. Im Tenant-Bericht
+Nutzerkennungen aus den Logs (Klartext nur mit `--klarnamen`). M-Code selbst steht nie im Bericht, und Quelladressen
+erscheinen ohne Zugangsdaten und Query-String (siehe Datenschutz). Im Tenant-Bericht
 zeigt die Modell-Übersicht zusätzlich eine Kurzform der Herkunft je Modell; Befunde gibt es nur für Modelle, die
 Clients abfragen.
 
@@ -265,9 +275,34 @@ Der **Trend** vergleicht über die stabile Befund-ID mit dem Vorlauf: „3 neu, 
 wurde. Standard ist die `befunde.json` im Ausgabeordner, also einfach immer in denselben Ordner schreiben; das Notebook
 nimmt den jüngsten Lauf unter `OUTPUT_DIR` und führt `verlauf.json` dort fort (Parameter `TREND`).
 
-**Nutzerkennungen** erscheinen nur als Pseudonym „Kennung-<8 Zeichen>“ (SHA-256, gleich über Läufe, Salz über die
-Umgebungsvariable `FABSCAN_PSEUDONYM_SALZ`). Technische Identitäten (App-IDs, `app@…`) bleiben lesbar. Klartext nur
-mit `--klarnamen` bzw. im Notebook `KLARNAMEN = True`.
+## Datenschutz
+
+Seit 0.8.2 läuft alles, was ein Lauf speichert, durch eine zentrale Maskierung (`fabscan/datenschutz.py`): Bericht,
+Zusammenfassung, `befunde.json`, `befunde.csv`, die Delta-Tabelle des Notebooks und die Rohdaten.
+
+- **Geheimnisse**, immer, auch mit `--klarnamen`: Werte von `Pwd`, `Password`, `Secret`, `Key`, `Token`, `sig` …
+  in Verbindungszeichenfolgen und Code, Query-Strings und `user:pass@` in Adressen, Token-Muster (JWT, GitHub, AWS,
+  private Schlüssel) werden zu `***`. Der Befund `SEC-SECRET` zeigt die Fundstelle, nie den Wert.
+- **Nutzerkennungen** erscheinen nur als Pseudonym „Kennung-<12 Zeichen>“: Nutzer aus den Logs, E-Mail-Adressen in
+  Abfragetexten und Belegen, Nutzernamen in Pfaden (`C:\Users\<name>\` auch mit Leerzeichen, `\\server\users\<name>\`,
+  `\\server\home$\<name>\`, `/Users/<name>/`, OneDrive `/personal/<konto>/`, `d.docs.live.net/<cid>`). Technische
+  Identitäten (App-IDs, `app@…`) bleiben lesbar. Klartext nur mit `--klarnamen` bzw. im Notebook `KLARNAMEN = True`.
+- **Pseudonym:** HMAC-SHA256 mit einem Salz je Installation, gleich über Läufe derselben Installation, über
+  Installationen hinweg nicht verknüpfbar. Das Salz kommt aus `FABSCAN_PSEUDONYM_SALZ` (mindestens 16 Zeichen, sonst
+  ein Hinweis), sonst aus der Datei in `FABSCAN_SALZ_DATEI`, sonst aus `~/.fabscan/pseudonym-salz` (beim ersten Lauf
+  mit 32 Zufallszeichen angelegt). Ist keine Datei lesbar oder anlegbar, gilt ein Zufallssalz nur für diesen Lauf,
+  und fabscan sagt das. Im Notebook liegt das Salz unter `OUTPUT_DIR` oder kommt über `PSEUDONYM_SALZ` aus einem
+  Key Vault. Ein Pseudonym ist nicht anonym: Wer das Salz und eine Namensliste hat, kann es zurückrechnen. Das Salz
+  also wie ein Passwort behandeln.
+- **Rohdaten** (`fetch --rohdaten`, im Notebook `ROHDATEN = True`) schreibt fabscan nur auf Wunsch, mit
+  pseudonymisierten Kennungen und maskierten Geheimnissen.
+- Der **Berichtskopf** nennt nur den Ordnernamen bzw. das GitHub-Repo, keinen absoluten Pfad, und sagt, wie
+  pseudonymisiert wurde.
+
+Pseudonyme aus Läufen vor 0.8.2 (8 Zeichen, festes Salz) passen nicht zu den neuen. Ausnahmen per `regel` gelten
+weiter. Ausnahmen per `id` gelten weiter, außer bei Befunden, deren Titel ein Pseudonym oder ein Geheimnis enthält
+(etwa `LIN-SRC-LOCAL` mit Nutzerpfad, `LIN-SRC-EXTERNAL` mit Zugangsdaten in der Adresse): deren ID ändert sich
+einmal, fabscan meldet die alte Ausnahme dann als „ohne Treffer“.
 
 ## Ausnahmen: Befunde bewusst akzeptieren
 
@@ -319,11 +354,17 @@ statt `begruendung`, meldet fabscan als Hinweis mit Vorschlag; sie wirken nicht.
 | `SEC-BUILD` | ℹ | Delegierter Semantikmodell-Connector: jeder App-Nutzer braucht Build, und Build gilt auch für Excel, XMLA und REST |
 | `SEC-SECRET`, `SEC-TRACKED` | ✗ | Geheimnis im Code, `.env` o. Ä. im Repo |
 | `SEC-HIDDEN` | ⚠/ℹ | ausgeblendetes Feld abgefragt (⚠ bei vertraulich klingendem Namen); Sortier- und Schlüsselspalten zählen nicht |
-| `SEC-NO-RLS` | ℹ | Modell ohne Rollen |
+| `SEC-NO-RLS` | ℹ | Modell ohne Rollen mit Filter (eine Rolle nur mit `modelPermission: read` zählt seit 0.8.2 nicht als RLS) |
 | `SEC-CDN`, `SEC-EXTERNAL`, `SEC-STORAGE`, `SEC-HTML`, `SEC-CLIENT-RLS` | ⚠ | fremde Server, Browser-Speicher, HTML-Injektion, Nutzerfilter im Browser |
 | `QRY-SHADOW` | ✗ | `DEFINE MEASURE` überschreibt ein Modell-Measure |
-| `QRY-OVERRIDE`, `QRY-HARDCODED`, `QRY-REPLACE` | ⚠ | Filter aufgehoben, feste Filterwerte, Textersetzung in Abfragen. `QRY-HARDCODED` ist ℹ, wenn der Filter in `fabscan.json` als sichtbar gemeldet ist |
+| `QRY-OVERRIDE`, `QRY-HARDCODED`, `QRY-REPLACE` | ⚠ | Filter aufgehoben (`ALL`, `REMOVEFILTERS` …; `KEEPFILTERS` seit 0.8.2 nicht), feste Filterwerte, Textersetzung in Abfragen. `QRY-HARDCODED` ist ℹ, wenn der Filter in `fabscan.json` als sichtbar gemeldet ist |
 | `DEV-TRANSFORM`, `DEV-NAME` | ⚠ | Runden/Bereinigen in der Abfrage, Modell-Kennzahl nachgerechnet |
+| `LIN-UNKNOWN-REF`, `LIN-NO-RAYFIN`, `LIN-LOCAL-DATA` | ⚠ | `[Name]` im Modell nicht gefunden, keine `rayfin/rayfin.yml`, Zahlen aus einer mitgelieferten Datei |
+| `LIN-NO-QUERY`, `LIN-MDX`, `LIN-FULL-TABLE`, `LIN-CALCGROUP` | ℹ | keine statischen Abfragen, MDX-Abfragen (z. B. Excel) nicht geprüft, ganze Tabellen ungefiltert in den Browser, Abfrage nutzt eine Berechnungsgruppe |
+| `CALC-DEFINE-COLUMN`, `CALC-DEFINE-TABLE` | ℹ | Abfrage definiert eine eigene Spalte bzw. Tabelle |
+| `SEC-PASSWORD`, `SEC-NOAUTH`, `SEC-ASSETS` | ⚠ | Passwort-Anmeldung an, Anmeldung aus, statische Dateien nicht geschützt (`rayfin.yml`) |
+| `SEC-REDIRECT`, `SEC-FETCH`, `SEC-DATAFILE` | ℹ | localhost-Redirect neben der deployten Adresse, Abruf mit berechneter Adresse, Datendatei (CSV, Parquet, Excel) im Repo |
+| `QRY-TREATAS`, `QRY-TRUNC`, `QRY-RUNTIME` | ℹ | TREATAS setzt Filter, TOPN oder SAMPLE schneidet ab, DAX entsteht zur Laufzeit (Verweise mit `${…}` prüft fabscan nicht gegen das Modell) |
 
 ## Grenzen
 

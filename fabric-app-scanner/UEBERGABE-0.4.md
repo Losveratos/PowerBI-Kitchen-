@@ -3,6 +3,70 @@
 Für den Agenten, der fabscan weiterbaut. Stand 19.11.2026, Branch `feat/fabscan-nonadmin-fallback`, PR #56.
 Neueste Version zuerst: 0.8.x, 0.7.0, 0.6.x, dann 0.5.x, darunter unverändert die Übergabe zu 0.4.0.
 
+## 0.8.2 · Vertrauen und Datenschutz
+
+Stand 12.12.2026, Branch `claude/fabscan-082-5b920c` auf `main`. Grundlage: Review vom 12.12.2026 (5 kritische, 13
+wichtige, 17 kleine Lücken), hier Arbeitspaket 1: K1 bis K5, W1, W2, W4, W5, W7, W12. Ohne Zugriff auf Fabric gebaut
+und getestet. Jede Korrektur hat einen Test aus der Reproduktion des Reviews in `tests/test_082.py`.
+
+**Zentrale Maskierung** (`fabscan/datenschutz.py`, neu)
+- `datenschutz.text(s, klarnamen)`: Geheimnisse immer (`mask_secrets`: Schlüssel-Wert-Paare wie `Pwd=`, `api_key=`,
+  `sig=`, Code-Zuweisungen wie `client_secret: "…"`, Query-Strings, `user:pass@`, JWT, GitHub- und AWS-Schlüssel,
+  private Schlüssel → `***`), Personen außer mit `klarnamen` (`mask_people`: E-Mail, Windows-Nutzerpfade bis zum
+  nächsten Trenner, UNC `users`/`home$`/`profiles$`, `/Users/` und `/home/`, OneDrive `personal/`, `d.docs.live.net`,
+  `cid=`). Idempotent; vorhandene Pseudonyme bleiben.
+- `datenschutz.apps(apps, klarnamen)` maskiert Titel, Detail, Beleg, Rat und Fundstellen aller Befunde. Aufruf in
+  `cli.cmd_scan` und `cli.cmd_fetch` direkt nach `_severity` und vor `_apply_ausnahmen` (die Befund-ID entsteht aus dem
+  maskierten Titel), im Notebook vor `ausnahmen.apply`, und als Sicherheitsnetz in `export.write_run`.
+- `herkunft.pseudo` ruft jetzt `datenschutz.text`: Knoten, Kanten und Hinweise im Block `herkunft` und in der
+  Spaltenansicht sind damit ebenfalls maskiert.
+- `datenschutz.raw` für Rohdaten (rekursiv, Kennungsfelder wie `ExecutingUser` als Pseudonym).
+
+**Pseudonym** (`datenschutz.pseudonym`, `querylog.kennung` ruft es)
+- HMAC-SHA256, 12 Hex-Zeichen, Salz: `FABSCAN_PSEUDONYM_SALZ` → Datei aus `FABSCAN_SALZ_DATEI` → `~/.fabscan/pseudonym-salz`
+  (wird mit `secrets.token_hex(16)` angelegt). Ohne lesbares Salz ein Zufallssalz nur für den Lauf, mit Hinweis auf
+  stderr; Hinweis auch bei Salz unter 16 Zeichen. Notebook: Datei unter `OUTPUT_DIR` oder Parameter `PSEUDONYM_SALZ`
+  (Key Vault). Die Tests setzen `FABSCAN_SALZ_DATEI` in `tests/umgebung.py` auf den Temp-Ordner.
+- Kopfzeile in `bericht.html` und `zusammenfassung.md` (`datenschutz.header_line`), Block `datenschutz` in
+  `befunde.json` (`describe`). Berichtskopf ohne Git-Remote nur mit dem Ordnernamen.
+
+**Datenvertrag 5**: keine neue Spalte, andere Werte (maskiert, neues Pseudonym), Block `datenschutz`.
+
+**Bestehende Ausnahmen**: per `regel` unverändert. Per `id` unverändert, außer bei Befunden mit Pseudonym oder
+Geheimnis im Titel (LIN-SRC-* mit Nutzerpfad oder Zugangsdaten): deren ID ändert sich einmal, die alte Ausnahme
+erscheint als „ohne Treffer“. Eine Übergangsregel dafür gehört zu W3 (stabile IDs, 0.8.3); bis dahin die Ausnahme
+mit der neuen ID aus dem Bericht neu anlegen.
+
+**Weitere Korrekturen**
+- K1 · `querylog.Client.samples` hält je normalisiertem Text den ersten Originaltext; `tenant.scan_client` parst ihn.
+  `normalize` bleibt nur Schlüssel zum Zusammenfassen.
+- K2 · `herkunft.analyse` iteriert über `list(cat.docs.values())`. Der Graph wird weiter je Runde neu gebaut; das
+  Nachladen nur entlang der Upstream-Kanten (W10) bleibt für 0.8.3.
+- K4 · `fetch --rohdaten` (Vorgabe aus), Notebook `ROHDATEN = False`; beide schreiben nur über `datenschutz.raw`.
+- K5 · `dax.parse` entfernt Verweise mit `__X__` aus `refs` und zählt sie in `Query.placeholders`; damit fallen sie aus
+  Abgleich, Abdeckung (`bind_models`) und Nutzung. `QRY-RUNTIME` ℹ meldet die Stelle wie bisher.
+- W1 · Mini-YAML liest `{a: b}` und `[x, y]` (`rayfin._flow`), `rayfin.load` liest Nicht-Mappings als leer.
+  `cli.main` fängt jede Ausnahme: eine Zeile `fabscan: Abbruch (Typ: Meldung)` auf stderr (maskiert), Exit-Code 3;
+  `FABSCAN_DEBUG=1` wirft weiter. Fehlende Dateien bei `--scan-result`/`--query-log` → Exit-Code 2.
+- W4 · `herkunft.mask_m_comments` vor `process_chunk`: Kommentare werden zu Leerzeichen, Strings (auch mit `//`) bleiben.
+- W5 · `dax._define_entries`: ein `VAR` am Zeilenanfang gehört zum vorigen Eintrag, solange dessen Ausdruck leer ist,
+  eine Klammer offen hat oder nach dem letzten `VAR` kein `RETURN` steht. `checks`: lokal definierte Measures auch
+  in `EVALUATE` qualifiziert nicht als fehlend. `KEEPFILTERS` aus `dax.FILTER_OVERRIDES`.
+- W7 · `tmdl.Model.rls_roles()` (Rollen mit mindestens einem Filterausdruck) für `SEC-NO-RLS` und den Service
+  Principal im Tenant; `themen._grey` grau, sobald ein Semantikmodell-Konnektor ohne Modell ist (Grund nennt die
+  Konnektoren).
+- W12 · README (Stand, Regeltabelle vollständig, Exit-Codes, Abschnitt Datenschutz), SKILL.md (alle Regeln,
+  `schema_version` 5, kein „braucht keine Verbindung zu Fabric“ mehr pauschal), `export`-Kopf, Notebook-Kommentar.
+  `tests/test_082.py::W12Docs` prüft Version (`__init__`, `pyproject`, CHANGELOG, diese Datei, README), Schema und
+  Regel-IDs gegen README und SKILL.md. Die Website `fabscan.html` prüft der Test nicht.
+
+**Tests**: 204, grün, Laufzeit rund 4 bis 5 min (vorher 168). Neu `tests/test_082.py` (35 Tests) und `tests/test_aaa_umgebung.py`.
+Angepasst: `test_fetch` (Rohdaten nur mit `--rohdaten`), `schema_version` 5, Pseudonym 12 Zeichen.
+
+**Offen für 0.8.3** (aus dem Review): W3 stabile Befund-IDs mit Übergangsregel (auch für die hier geänderten IDs),
+W8 Paging und Polling in `fetch`, W9 Monitoring-Präfix, W10 Herkunft-Abdeckung und Nachladen entlang der Kanten,
+W11 Repo-Sonderfälle; W13 Bericht kann mitlaufen. Kleine Punkte k1 bis k17 unverändert offen.
+
 ## 0.8.1 · Herkunft online: Dataflows und Shortcuts
 
 Stand 01.12.2026, Branch `claude/fabscan-081-online` auf `claude/fabscan-080-lineage-a985a1` (0.8.0) gestapelt.

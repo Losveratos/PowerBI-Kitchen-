@@ -541,7 +541,7 @@ fabscan fetch -w "My workspace" --days 14</code></pre>
     <div class="grid">
       <div class="tile"><h3>Action list</h3><p>Groups critical and review findings per rule across all apps into one row: what is wrong, next step, who acts, rough effort, affected apps, status.</p></div>
       <div class="tile"><h3>Trend</h3><p>“3 new, 5 fixed, 12 unchanged, 2 deliberately accepted”, plus new and vanished apps or clients. Fixed only counts if the app was checked again.</p></div>
-      <div class="tile"><h3>Pseudonyms</h3><p>Where user IDs appear, they show as “Kennung-” plus eight characters, stable across runs. The same goes for paths with user names and OneDrive addresses in the origin. Technical identities stay readable. Clear text only with <code>--klarnamen</code>.</p></div>
+      <div class="tile"><h3>Pseudonyms</h3><p>Where user IDs appear, from 0.8.2 they show as “Kennung-” plus twelve characters, stable across runs of one installation (HMAC with its own salt). The same goes for paths with user names, e-mail addresses and OneDrive addresses in findings, origin, report and data. Secrets such as passwords, keys and tokens always show as <code>***</code>. Technical identities stay readable. Clear text for people only with <code>--klarnamen</code>.</p></div>
     </div>
   </section>
 
@@ -621,7 +621,7 @@ fabscan fetch -w "My workspace" --days 14</code></pre>
         <ol>
           <li>Import it into a Fabric workspace and attach a lakehouse as default.</li>
           <li>Fill in the parameters: <code>WORKSPACES</code> (empty means all), <code>DAYS</code>, if needed <code>MONITORING</code>, <code>AUSNAHMEN</code> and <code>SEVERITY</code>. <code>HERKUNFT_ONLINE</code> loads dataflows and shortcuts (on by default).</li>
-          <li><em>Run all</em>. Report and raw data land in <code>Files/fabscan</code>, the findings in the table <code>fabscan_findings</code>.</li>
+          <li><em>Run all</em>. The report lands in <code>Files/fabscan</code> (raw data from 0.8.2 only with <code>ROHDATEN = True</code>), the findings in the table <code>fabscan_findings</code>.</li>
         </ol>
         <p class="meta">With admin rights the whole tenant, without them your own workspaces. Can be scheduled weekly.</p>
         <a class="btn primary" href="downloads/fabscan_tenant.ipynb" download>fabscan_tenant.ipynb <small>170 KB</small></a>

@@ -63,7 +63,9 @@ Daten, unbekannte Konnektoren, externe Quellen. Ohne Abruf bis zur Lakehouse-Tab
 - Für die Abfragen: **Workspace Monitoring** in den Workspaces mit den Modellen (Workspace-Einstellungen →
   Monitoring, legt ein Monitoring-Item mit Eventhouse und KQL-Datenbank an, Datensammlung einschalten).
   Ohne Monitoring zeigt der Bericht nur die Modell-Übersicht.
-- Ein Lakehouse als Standard an das Notebook hängen (dort landen Bericht und Rohdaten).
+- Ein Lakehouse als Standard an das Notebook hängen (dort landen Bericht, Salz für die Pseudonyme und, nur mit
+  `ROHDATEN = True`, die Rohdaten). Jeder Mitwirkende des Workspace kann sie lesen: das Notebook in einem
+  abgeschotteten Workspace betreiben.
 
 **So geht's:** Parameter in der nächsten Zelle ausfüllen, dann *Alle ausführen*. Danach lässt sich das Notebook
 planen (z. B. wöchentlich).
@@ -94,6 +96,11 @@ REPORT_TITLE = "Tenant-Prüfbericht Fabric Apps"
 WRITE_DELTA = True                 # Befunde zusätzlich als Tabelle fabscan_findings (für Power BI)
 AUSNAHMEN = "/lakehouse/default/Files/fabscan/fabscan-ausnahmen.json"   # begründet akzeptierte Befunde (optional)
 KLARNAMEN = False                  # True = Nutzerkennungen im Klartext statt als Pseudonym
+ROHDATEN = False                   # True = Scan-Ergebnis und Abfragen zusätzlich speichern (Kennungen als Pseudonym,
+                                   # Geheimnisse maskiert); jeder Mitwirkende des Workspace kann sie lesen
+# Salz für die Pseudonyme (HMAC-SHA256). Leer: Datei unter OUTPUT_DIR, beim ersten Lauf angelegt. Besser aus einem
+# Key Vault: notebookutils.credentials.getSecret("https://<vault>.vault.azure.net/", "fabscan-salz")
+PSEUDONYM_SALZ = ""
 TREND = True                       # Vergleich mit dem letzten Lauf unter OUTPUT_DIR und verlauf.json
 HERKUNFT_ONLINE = True             # Herkunft hinter der Lakehouse-Tabelle: Dataflows und Shortcuts nachladen (nur lesend)
 SEVERITY = {}                      # Schwere je Regel anders als die Vorgabe, z. B. {"LIN-SRC-PERSONAL": "warn"}
@@ -109,13 +116,16 @@ zipfile.ZipFile(io.BytesIO(base64.b64decode(_FABSCAN_ZIP))).extractall(_dir)
 if _dir not in sys.path:
     sys.path.insert(0, _dir)
 import fabscan
+os.environ["FABSCAN_SALZ_DATEI"] = os.path.join(OUTPUT_DIR, "pseudonym-salz")
+if PSEUDONYM_SALZ:
+    os.environ["FABSCAN_PSEUDONYM_SALZ"] = PSEUDONYM_SALZ
 print("fabscan", fabscan.__version__)
 """
 
 SCAN = """
 # 1 · Modelle: Admin-Scanner-API, ohne Admin-Rechte die eigenen Workspaces per getDefinition
 import datetime as dt, json
-from fabscan import scanapi, fetch as fsfetch
+from fabscan import datenschutz, scanapi, fetch as fsfetch
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 stamp = dt.datetime.now().strftime("%Y-%m-%d")
@@ -186,8 +196,9 @@ elif not MONITORING:
     for n in _f.notes:
         print("Hinweis:", n)
 
-with open(f"{OUTPUT_DIR}/scan-{stamp}.json", "w", encoding="utf-8") as fh:
-    json.dump(scan_results, fh, ensure_ascii=False, default=str)
+if ROHDATEN:      # seit 0.8.2 nur auf Wunsch, Kennungen als Pseudonym und Geheimnisse maskiert
+    with open(f"{OUTPUT_DIR}/scan-{stamp}.json", "w", encoding="utf-8") as fh:
+        json.dump(datenschutz.raw(scan_results, KLARNAMEN), fh, ensure_ascii=False, default=str)
 
 models = scanapi.load_scan(scan_results)
 print(f"{len(models)} Semantikmodelle, {sum(m.measure_count for m in models)} Measures")
@@ -241,8 +252,9 @@ for _cluster, _dbs in _by_cluster.items():
 entries = querylog.load_log(log_rows)
 for path in QUERY_LOG_FILES:
     entries += querylog.load_log(path)
-with open(f"{OUTPUT_DIR}/abfragen-{stamp}.json", "w", encoding="utf-8") as fh:
-    json.dump(log_rows, fh, ensure_ascii=False, default=str)
+if ROHDATEN:
+    with open(f"{OUTPUT_DIR}/abfragen-{stamp}.json", "w", encoding="utf-8") as fh:
+        json.dump(datenschutz.raw(log_rows, KLARNAMEN), fh, ensure_ascii=False, default=str)
 print(f"{sum(e.count for e in entries)} Ausführungen gelesen")
 if not MONITORING and not QUERY_LOG_FILES:
     print("Kein Workspace Monitoring angegeben: Der Bericht zeigt nur die Modell-Übersicht.")
@@ -271,6 +283,7 @@ for w in _sev_warns:
     print("Hinweis:", w)
 for _a in apps:
     checks.apply_severity(_a, _sev)
+datenschutz.apps(apps, KLARNAMEN)        # Geheimnisse und Klarnamen maskieren, vor den Befund-IDs
 info = {"models": tenant.model_rows(models, apps), "scope": SCOPE}
 _rules, _warns = ausnahmen.load(AUSNAHMEN)
 for w in _warns:
@@ -305,7 +318,7 @@ if WRITE_DELTA and apps:
     rows = export.rows(apps, SCOPE, run_date=stamp)      # Datenvertrag wie befunde.csv
     if rows:
         (spark.createDataFrame(pd.DataFrame(rows)).write.mode("append")
-         .option("mergeSchema", "true").saveAsTable("fabscan_findings"))      # Datenvertrag 3: neue Spalten
+         .option("mergeSchema", "true").saveAsTable("fabscan_findings"))      # Datenvertrag 5 (Spalten wie 3)
         print(f"{len(rows)} Befunde in fabscan_findings geschrieben")
 """
 

@@ -352,7 +352,7 @@ class Severity(unittest.TestCase):
         self.assertEqual(cli.main([self.root, "-o", out, "-q", "--kein-vorlauf"]), 0)
         with open(os.path.join(out, "befunde.json"), encoding="utf-8") as fh:
             data = json.load(fh)
-        self.assertEqual(data["schema_version"], 4)
+        self.assertEqual(data["schema_version"], 5)
         self.assertEqual(data["settings"]["severity"], {"LIN-SRC-PERSONAL": "warn", "SEC-BUILD": "off"})
         rules = {(r["rule"], r["severity"]) for r in data["findings"]}
         self.assertIn(("LIN-SRC-PERSONAL", "warn"), rules)

@@ -10,11 +10,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-# Funktionen, die den Filterkontext des Modells übersteuern
+# Funktionen, die den Filterkontext des Modells übersteuern. KEEPFILTERS nicht: es schränkt nur zusätzlich ein (0.8.2)
 FILTER_OVERRIDES = {
     "REMOVEFILTERS", "ALL", "ALLEXCEPT", "ALLSELECTED", "ALLNOBLANKROW",
-    "ALLCROSSFILTERED", "KEEPFILTERS", "CROSSFILTER", "USERELATIONSHIP",
+    "ALLCROSSFILTERED", "CROSSFILTER", "USERELATIONSHIP",
 }
+PLACEHOLDER = "__X__"     # ${…} aus Template-Literalen (tsscan.inline_queries): Wert erst zur Laufzeit bekannt
 # Funktionen, die Ergebnisse abschneiden oder stichprobenhaft liefern
 TRUNCATING = {"TOPN", "TOPNSKIP", "SAMPLE"}
 # Funktionen, die gelieferte Werte gegenüber dem Modell verändern
@@ -186,6 +187,7 @@ class Query:
     vars: dict = field(default_factory=dict)
     define_end: int = 0
     tvars: set = field(default_factory=set)   # Namen, die als Tabelle verwendet werden können (VAR, DEFINE TABLE)
+    placeholders: int = 0                      # ausgelassene Verweise mit ${…}-Platzhalter
 
     def defined(self, table: str | None, name: str) -> bool:
         return any(d.name.lower() == name.lower() and (table is None or (d.table or "").lower() == table.lower())
@@ -223,6 +225,10 @@ def parse(text: str, source: str, line0: int = 1) -> Query:
         if any(a <= r.start() < b for a, b in spans):
             continue
         q.refs.append(Ref(None, r.group(1).replace("]]", "]"), r.start(), line_of(text, r.start())))
+    # Verweise mit ${…}-Platzhalter: Tabelle oder Feld steht erst zur Laufzeit fest. Nicht gegen das Modell prüfen und
+    # nicht in die Abdeckung zählen (Review 0.8.1, K5); QRY-RUNTIME meldet die Stelle.
+    q.placeholders = sum(1 for r in q.refs if PLACEHOLDER in r.name or PLACEHOLDER in (r.table or ""))
+    q.refs = [r for r in q.refs if PLACEHOLDER not in r.name and PLACEHOLDER not in (r.table or "")]
 
     # DEFINE-Block: Einträge bis zum ersten EVALUATE
     dm = re.search(r"\bDEFINE\b", m, re.IGNORECASE)
@@ -230,7 +236,7 @@ def parse(text: str, source: str, line0: int = 1) -> Query:
         ev = re.search(r"\bEVALUATE\b", m[dm.end():], re.IGNORECASE)
         block_end = dm.end() + ev.start() if ev else len(m)
         q.define_end = block_end
-        entries = [e for e in _DEFINE_ENTRY.finditer(m, dm.start(), block_end)]
+        entries = _define_entries(m, dm.start(), block_end)
         for idx, e in enumerate(entries):
             kind = e.group(1).upper()
             head = text[e.start(2):e.end(2)].strip()
@@ -278,6 +284,23 @@ def parse(text: str, source: str, line0: int = 1) -> Query:
                 funcs = [f.group(1).upper() for f in _FUNC.finditer(mask(q.vars[expr_m.lower()]))]
             q.projections.append(Projection(alias, expr, kind, funcs, line_of(text, b0)))
     return q
+
+
+def _define_entries(m: str, start: int, end: int) -> list:
+    """Einträge des DEFINE-Blocks. Ein VAR am Zeilenanfang gehört zum vorigen Eintrag, solange dessen Ausdruck noch
+    leer ist, eine Klammer offen hat oder nach dem letzten VAR noch kein RETURN steht (mehrzeiliges MEASURE mit VAR … RETURN, Review
+    0.8.1, W5)."""
+    out = []
+    for e in _DEFINE_ENTRY.finditer(m, start, end):
+        if out and e.group(1).upper() == "VAR" and not re.match(r"(?i)DEFINE\b", m[e.start():e.start() + 6].lstrip()):
+            body = m[out[-1].end():e.start()]
+            depth = body.count("(") - body.count(")")
+            last = {w: max([x.start() for x in re.finditer(rf"\b{w}\b", body, re.IGNORECASE)], default=-1)
+                    for w in ("VAR", "RETURN")}
+            if not body.strip() or depth > 0 or last["VAR"] > last["RETURN"]:
+                continue
+        out.append(e)
+    return out
 
 
 def _is_str(seg: str) -> bool:
