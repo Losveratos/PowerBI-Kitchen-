@@ -1,0 +1,3 @@
+// Kennzahlen oben
+EVALUATE
+ROW ( "Umsatz", [Umsatz], "Umsatz VJ", [Umsatz VJ] )

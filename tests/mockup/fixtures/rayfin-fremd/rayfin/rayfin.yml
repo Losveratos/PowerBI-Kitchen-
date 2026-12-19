@@ -1,0 +1,7 @@
+id: vertrieb-fremd
+connectors:
+  - name: vertrieb
+    type: fabric-semanticmodel
+    config:
+      workspaceId: 00000000-0000-0000-0000-000000000000
+      itemId: 00000000-0000-0000-0000-000000000000

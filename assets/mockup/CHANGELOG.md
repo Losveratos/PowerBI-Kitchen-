@@ -5,6 +5,17 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
 
 ## Unveröffentlicht
 
+- **Fabric App als Einstieg (Schritt 6, `rayfin-import.js`):** „Bestehendes Projekt“ erkennt einen Rayfin-Ordner
+  (`rayfin/rayfin.yml`, `packages/frontend`). Eine von dwg gebaute App liest MockupKitchen direkt aus `src/dwg` (Seiten,
+  Lage, Titel, Bindungen, Slicer), in der Claude-App exakt über `dwg mockup export --app … --out -`. Eine fremde App wird
+  genähert: DAX-Abfragen (.dax-Dateien und Abfragen im Code) geben Kategorien und Kennzahlen, Chart-Komponenten (BarChart,
+  LineChart, Table …) die Kachelart, Seiten sind die Dateien unter `pages/`, `routes/`, `views/`. Jede Kachel nennt in der
+  Notiz ihre Quelle, der Dialog zeigt „Hinweise zum Einlesen“ (genähert, Ausdrücke in der Abfrage, Rechnen im Code).
+  Gerahmt bekommt auch der App-Name den Zusatz „(Standard)“, `dwg app page` legt die neue App neben die alte, der Code der
+  App bleibt unverändert. ChartKitchen-Karten aus PBIR behalten jetzt Indikator und Ziel. Tests:
+  `assets/mockup/rayfin-test.js`, Abschnitte Fabric App in `tests/mockup/standards.test.js`, Test-Apps
+  `tests/mockup/fixtures/rayfin-fremd` (`make-rayfin.js`) und `rayfin-dwg`.
+
 - **Gerahmte Seiten neben die alten (Schritt 5):** Die Claude-App hängt an den Deploy-Befehl `--add-only`, sobald eine
   Seite aus „In DatenWG-Standards bringen“ stammt. dwg legt dann nur neue Seiten an und bricht ab, statt eine vorhandene
   Seite zu ersetzen (dwg-cli, `dwg pbip pages` und `dwg deploy`). Behoben: eine Tabelle mit nur einer Spalte bekam das

@@ -1,0 +1,48 @@
+table Kennzahlen
+
+	column Platzhalter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Platzhalter
+
+	measure Umsatz = 0
+		formatString: #,##0
+
+	measure 'Umsatz VJ' = 0
+		formatString: #,##0
+
+	measure 'Umsatz Plan' = 0
+		formatString: #,##0
+
+	measure Deckungsbeitrag = 0
+		formatString: #,##0
+
+	measure 'Deckungsbeitrag Plan' = 0
+		formatString: #,##0
+
+	measure Auftragseingang = 0
+		formatString: #,##0
+
+	measure Ist = 0
+		formatString: #,##0
+
+	measure Vorjahr = 0
+		formatString: #,##0
+
+	measure Plan = 0
+		formatString: #,##0
+
+	measure Kosten = 0
+		formatString: #,##0
+
+	measure EBIT = 0
+		formatString: #,##0
+
+	measure 'EBIT Plan' = 0
+		formatString: #,##0
+
+	measure 'Marge %' = 0
+		formatString: 0.0%
+
+	measure 'Marge % Plan' = 0
+		formatString: 0.0%

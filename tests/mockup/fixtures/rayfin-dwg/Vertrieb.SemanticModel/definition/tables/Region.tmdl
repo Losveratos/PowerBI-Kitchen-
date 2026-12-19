@@ -1,0 +1,11 @@
+table Region
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Land
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Land

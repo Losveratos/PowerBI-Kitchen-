@@ -1,0 +1,7 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Datum'[Monat],
+    "Umsatz", [Umsatz],
+    "Umsatz VJ", [Umsatz VJ]
+)
+ORDER BY 'Datum'[Monat]
