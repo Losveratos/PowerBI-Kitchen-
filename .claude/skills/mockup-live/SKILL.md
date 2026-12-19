@@ -42,7 +42,7 @@ mk-live doctor "$P"
 
 | Befund | Folge |
 |---|---|
-| `pbir` fehlt oder nicht 0.9.32 | nicht starten. Lizenzhinweis: `pbir` nur nicht-kommerziell |
+| `pbir` fehlt oder nicht 0.9.32 | nicht starten. Lizenzhinweis: `pbir` nur nicht-kommerziell; in einem Kundenprojekt vor dem Start nachfragen, ob eine Erlaubnis vorliegt ([LIZENZEN.md](https://github.com/Losveratos/dwg-cli/blob/main/LIZENZEN.md)) |
 | `te` abgelaufen oder fehlt | starten geht, Modellwünsche bleiben To-dos (Kitchen: „Vormerken"). Nutzer informieren (die neue Preview lädt der Nutzer mit seinem Konto, du legst sie ab, Helfer neu starten) |
 | Bridge aus oder per Richtlinie gesperrt | Nutzer schaltet sie unter Optionen → Sicherheit ein, startet Desktop neu |
 | Desktop hat `P` nicht offen | Nutzer öffnet die `.pbip` **einmal** |

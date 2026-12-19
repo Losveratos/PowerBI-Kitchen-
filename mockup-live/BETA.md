@@ -14,7 +14,7 @@ MockupKitchen ist eine Skizzentafel für Power-BI-Berichtsseiten im Browser. Im 
 | Power BI Desktop ab August 2026 | Store oder Installer. **Desktop Bridge einschalten:** Datei → Optionen und Einstellungen → Optionen → **Sicherheit** → Zugriff externer Tools über sichere lokale APIs (englisch *Enable external tool access … through secure local APIs*). Kann per Richtlinie gesperrt sein. |
 | Chrome oder Edge | Das Kitchen braucht die File System Access API. |
 | Python 3.11 oder neuer | `python --version` |
-| `pbir` 0.9.32 | `uv tool install pbir-cli==0.9.32` · **nur für nicht-kommerzielle Nutzung lizenziert.** Kommerzieller Einsatz braucht eine eigene Lizenzklärung. |
+| `pbir` 0.9.32 | `uv tool install pbir-cli==0.9.32` · **nur für nicht-kommerzielle Nutzung lizenziert.** Bezahlte Beratung und Entwicklung sind ausgeschlossen; kommerzieller Einsatz braucht eine schriftliche Erlaubnis der Rechteinhaber. Übersicht aller Lizenzen: [LIZENZEN.md](https://github.com/Losveratos/dwg-cli/blob/main/LIZENZEN.md). |
 | Bridge-CLI `powerbi-desktop` 0.1.1 | `npm install -g @microsoft/powerbi-desktop-bridge-cli@0.1.1` (Node.js nötig, MIT-Lizenz). Getestet ist 0.1.1, `doctor` zeigt die installierte Version. |
 | optional `te` (Tabular Editor CLI) | nur für Modelländerungen. Preview mit Ablaufdatum: `te --version` zeigt es, eine abgelaufene meldet „expired on …". Ohne gültiges `te` laufen Layout-Deploys, Modellwünsche bleiben Aufgaben. |
 
