@@ -53,20 +53,21 @@ def fig_monate():
 
 def fig_hebel():
     rows = [("Juli · Einzelfall ChartKitchen (symmetrisch)", 13, 93, GREY),
-            ("Portfolio seit Juli (5 Produkte)", 5, 58, TEAL)]
-    w, h, x0, x1 = 860, 220, 330, 820
+            ("Produkte seit Juli (6 inkl. dwg cli)", 7, 72, TEAL),
+            ("Produkte + Datenstories", 9, 88, "#2F6FAF")]
+    w, h, x0, x1 = 860, 260, 330, 820
     scale = lambda v: x0 + (x1 - x0) * v / 100
     b = []
     for t in (0, 10, 25, 50, 75, 100):
-        b.append(f'<line x1="{scale(t):.1f}" y1="70" x2="{scale(t):.1f}" y2="180" stroke="{GRID}"/>'
-                 f'<text x="{scale(t):.1f}" y="198" font-size="11" text-anchor="middle" fill="{SOFT}">{t}×</text>')
+        b.append(f'<line x1="{scale(t):.1f}" y1="70" x2="{scale(t):.1f}" y2="230" stroke="{GRID}"/>'
+                 f'<text x="{scale(t):.1f}" y="248" font-size="11" text-anchor="middle" fill="{SOFT}">{t}×</text>')
     for i, (label, lo, hi, col) in enumerate(rows):
         y = 100 + i * 50
         b.append(f'<text x="24" y="{y+5}" font-size="13" fill="{INK}">{html.escape(label)}</text>'
                  f'<rect x="{scale(lo):.1f}" y="{y-9}" width="{scale(hi)-scale(lo):.1f}" height="18" rx="9" fill="{col}"/>'
                  f'<text x="{scale(lo)-6:.1f}" y="{y+5}" font-size="12" text-anchor="end" font-weight="700" fill="{INK}">{lo}</text>'
                  f'<text x="{scale(hi)+6:.1f}" y="{y+5}" font-size="12" font-weight="700" fill="{INK}">{hi}</text>')
-    b.append(f'<line x1="{scale(1):.1f}" y1="70" x2="{scale(1):.1f}" y2="180" stroke="{ACC}" stroke-dasharray="4 3"/>'
+    b.append(f'<line x1="{scale(1):.1f}" y1="70" x2="{scale(1):.1f}" y2="230" stroke="{ACC}" stroke-dasharray="4 3"/>'
              f'<text x="{scale(1)+4:.1f}" y="80" font-size="11" fill="{ACC}">1× = Break-even</text>')
     return svg(w, h, "".join(b), "Der Kostenhebel bleibt deutlich über 1, wird aber kleiner",
                "Wiederbeschaffungswert ÷ Invest (Kostenhebel, kein ROI) · strengste bis günstigste Rechnung")
@@ -105,7 +106,8 @@ def fig_forschung():
 
 
 TOOLS = [("chartkitchen", "ChartKitchen", TEAL), ("pnl", "P&L Statement", ACC), ("mockupkitchen", "MockupKitchen", "#5B4B8A"),
-         ("fabscan", "fabscan", "#4A6B5B"), ("gantt", "dataKitchenGantt", GREY)]
+         ("fabscan", "fabscan", "#4A6B5B"), ("gantt", "dataKitchenGantt", GREY),
+         ("dwgcli", "dwg cli", "#B8860B"), ("klima", "Klima-Stories", "#2F6FAF"), ("talkshow", "Talkshow-Story", "#A0527A")]
 
 
 def fig_tag0_kumuliert():
@@ -148,7 +150,7 @@ def fig_tag0_kumuliert():
 
 def fig_tag0_wartung():
     tl = DATA["timeline_day0"]
-    tools = [t for t in TOOLS if t[0] in ("chartkitchen", "pnl", "mockupkitchen")]
+    tools = [t for t in TOOLS if t[0] in ("chartkitchen", "pnl", "mockupkitchen", "dwgcli")]
     w, ph, x0, x1 = 860, 120, 270, 830
     h = 80 + len(tools) * (ph + 20)
     weeks = 22
@@ -206,9 +208,9 @@ def build_html():
     heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', frag)
     toc = "\n".join(f'<a class="tocrow" href="#{i}">{t}</a>' for i, t in heads)
     s = DATA["ALL"]
-    facts = [("1.168 Commits", "an 131 aktiven Tagen, 98 % mit KI als Autor oder Co-Autor"),
+    facts = [("1.292 Commits", "in zwei Repos, fast alle mit KI als Autor oder Co-Autor"),
              ("~40 h / Monat", "Steuerungszeit laut Zeitstempeln (Eigenangabe 50–60 h)"),
-             ("5–58×", "Kostenhebel Portfolio seit Juli (Juli: 13–93×)"),
+             ("7–72×", "Kostenhebel der Produkte seit Juli (Juli: 13–93×)"),
              ("83 → 197", "Render-Testfälle ChartKitchen, dazu Audits und Desktop-Abnahmen")]
     facts_html = "\n".join(f'  <div class="fact"><div class="n">{n}</div><div class="l">{l}</div></div>' for n, l in facts)
     assert s["commits"] == 1168 or "--force" in sys.argv, "Fakten-Kacheln an neue Zahlen anpassen"

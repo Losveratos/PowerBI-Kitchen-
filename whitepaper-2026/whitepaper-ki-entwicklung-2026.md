@@ -20,15 +20,16 @@ Forschung dazu?
 
 **Die fünf Befunde in Kürze**
 
-1. **Der Output ist real und hat sich vervielfacht.** Aus einem Werkzeug wurden fünf Software-Produkte
-   (ChartKitchen, P&L Statement, dataKitchenGantt, MockupKitchen, fabscan), dazu ein Plugin für
-   Claude Code, eine Website mit über 100 Seiten und eine Reihe von Datenstories. 1.168 Commits an
-   131 aktiven Tagen, 98 % davon mit einem KI-Agenten als Autor oder Co-Autor. [M]
+1. **Der Output ist real und hat sich vervielfacht.** Aus einem Werkzeug wurden sechs Software-Produkte
+   (ChartKitchen, P&L Statement, dataKitchenGantt, MockupKitchen, fabscan und die dwg cli mit Plugin
+   für Claude Code) mit zusammen rund 95.000 Zeilen Code, dazu eine Website mit über 100 Seiten und
+   Datenstories mit weiteren rund 20.000 Zeilen. 1.292 Commits in zwei Repositories, fast alle mit
+   einem KI-Agenten als Autor oder Co-Autor. [M]
 2. **Der Aufwand blieb überschaubar.** Rund 40 Stunden pro Monat laut
    Zeitstempeln, 50 bis 60 Stunden nach eigener Einschätzung, dazu 100 bis 200 $ Abo pro Monat.
    [M] [A]
 3. **Der Kostenhebel bleibt deutlich über 1, wird aber kleiner.** Im Juli lag er symmetrisch gerechnet bei
-   13 bis 93. Für das Portfolio seit Juli liegt er bei 5 bis 58, je nachdem, wie streng man rechnet.
+   13 bis 93. Für das Portfolio seit Juli liegt er bei 7 bis 72, je nachdem, wie streng man rechnet.
    Wartung, Audits, Abnahmen und Dokumentation kosten Zeit, die ein Einzelsprint nicht zeigt. [S]
 4. **Qualität entsteht nicht von selbst, aber sie lässt sich herstellen.** Der Stand, den wir im Juli
    „marktfähig“ nannten, hatte drei Tage später im ersten adversarialen Audit 32 bestätigte Fehler,
@@ -44,13 +45,14 @@ Forschung dazu?
 | Kernergebnis | Wert | Evidenz |
 | --- | --- | :-: |
 | Zeitraum | 12.05. bis 19.12.2026 (Visuals ab 06.07.) | [M] |
-| Commits / aktive Tage | 1.168 / 131 | [M] |
-| Anteil Commits mit KI-Autor oder -Co-Autor | 98 % | [M] |
-| Code der fünf Produkte (ohne Leerzeilen, Kommentare, Tests) | ~69.600 Zeilen | [M] |
-| Steuerungszeit seit 16.07. | 211 h (Zeitstempel) bis ~305 h (Eigenangabe) | [M] [A] |
+| Commits (Website-Repo + dwg cli) | 1.168 + 124 = 1.292 | [M] |
+| Anteil Commits mit KI-Autor oder -Co-Autor | 98 % (Website-Repo) | [M] |
+| Code der sechs Produkte (ohne Leerzeilen, Kommentare, Tests) | ~94.600 Zeilen, Stories ~19.800 | [M] |
+| Steuerungszeit seit 16.07. | 244 h (Zeitstempel) bis ~305 h (Eigenangabe) | [M] [A] |
 | Werkzeugkosten seit 16.07. | ~700 € | [A] |
-| Wiederbeschaffungswert neu seit Juli, konservativ | 0,4 bis 1,3 Mio € | [S] |
-| Kostenhebel Portfolio | 5 bis 58 (Juli, Einzelfall: 13 bis 93) | [S] |
+| Wiederbeschaffungswert neu seit Juli, konservativ | 0,6 bis 1,8 Mio € | [S] |
+| Kostenhebel Portfolio | 7 bis 72 (Juli, Einzelfall: 13 bis 93) | [S] |
+| Kosten je Code-Zeile | 0,22 bis 0,67 € (klassisch 15 bis 35 €) | [S] |
 | Kontrollierte Studien zur KI-Produktivität | −19 % bis +56 % | Literatur |
 
 **Für wen dieses Papier ist.** Für Menschen, die selbst mit KI entwickeln oder es vorhaben: Was hat
@@ -88,7 +90,7 @@ Rechnung, 4 und 5 als Hypothesen.
 ## 2 · Methode
 
 **Datenquellen.** Die Git-Historie des Repos `PowerBI-Kitchen-` (1.331 Commits inklusive Merges,
-1.168 ohne), die Changelogs der Visuals, die Audit-Berichte in den Produktordnern, die
+1.168 ohne) und des Repos `dwg-cli` (124 Commits seit 23.10.2026), die Changelogs der Visuals, die Audit-Berichte in den Produktordnern, die
 Review-Protokolle der Datenstories sowie `STATUS.md` und `BACKLOG.md`. Das Skript
 `daten/git_kennzahlen.py` ordnet jeden Commit über seine Dateipfade einem oder mehreren Fällen zu
 und schreibt `daten/git_kennzahlen.json`. [M]
@@ -114,8 +116,8 @@ funktionale Maße an die Seite: Chart-Modi, Vorlagen, Feldrollen, Releases, Seit
 
 **Wichtige Einschränkungen.** Viele Pull Requests wurden per Squash zusammengeführt. Dann bleibt von
 einer mehrstündigen Sitzung ein einziger Commit. Für fabscan, die Talkshow-Story und Teile der Website
-ist die Zeitstempel-Schätzung deshalb eine deutliche Untergrenze. Die Arbeit an den externen
-Repositories (dwg cli, Schwester-Repo mit Downloads) ist nicht enthalten.
+ist die Zeitstempel-Schätzung deshalb eine deutliche Untergrenze. Das Schwester-Repo mit den
+Downloads ist nicht enthalten, es enthält nur gebaute Dateien.
 
 ---
 
@@ -130,8 +132,8 @@ Repositories (dwg cli, Schwester-Repo mit Downloads) ist nicht enthalten.
 | MockupKitchen | 18.09. | 0.15, Browser-Werkzeug für Berichtsskizzen, Live-Modus mit Agent | 19.400 | 38 h | [M] |
 | fabscan | 01.11. | 0.8, Governance-Prüfung für Fabric Apps und Tenant | 6.200 | ≥ 7 h | [M] |
 | dataKitchenGantt | 05.08. | 2.3 | 3.400 | 6 h | [M] |
-| dwg-Plugin für Claude Code | 12/2026 | Skill + MCP-Server, Skizze → Fabric App und PBIP | extern | nicht erfasst | [M] |
-| **Summe** | | | **~69.600** | **~170 h** | |
+| dwg cli mit Plugin für Claude Code | 23.10. | 0.1, eine App-Spec → Fabric App und Power-BI-Bericht, Paritätstest, MCP-Server, Plugin seit 12/2026 | 25.000 | 33 h | [M] |
+| **Summe** | | | **~94.600** | **~204 h** | |
 
 ChartKitchen ist seit Juli auf das 3,3-Fache gewachsen. Aus einem Sprint ist ein gepflegtes Produkt
 mit Release-Konvention, Agent-Guide, Audits und Desktop-Abnahmen geworden.
@@ -152,18 +154,23 @@ beginnt, werden sie vergleichbar. Zwei Muster zeigen sich. [M]
   MockupKitchen und P&L rund 22.000 Zeilen nach 80 bzw. 124 Tagen, ChartKitchen
   nach 138 Tagen. Jeder Sprung in der Kurve ist eine Ausbauwelle, die flachen Strecken
   dazwischen sind Pflege und Pausen.
+- **Die dwg cli wuchs am schnellsten.** In 56 Tagen entstanden rund 31.000 Zeilen, mehr als bei
+  jedem Visual im selben Zeitraum. Sie baut auf den fertigen Visuals und MockupKitchen auf: Je mehr
+  Bausteine schon da sind, desto schneller entsteht das nächste Werkzeug. [M] [H]
+- **Die Datenstories verlaufen anders.** Die Klima-Stories wuchsen in drei abgegrenzten Projekten
+  über vier Monate auf rund 20.000 Zeilen, mit langen Pausen dazwischen. Die Talkshow-Story kam per
+  Squash in einem Stück und erscheint deshalb als Sprung an Tag 0. [M]
 - **Wartung wird mit der Zeit zum Hauptteil der Arbeit.** Ordnet man jeden Commit per Stichwort
   der Entwicklung oder der Wartung zu (Fix, Doku, Versionspflege, Audit), steigt der Wartungsanteil
   bei ChartKitchen von 20 % in den ersten 30 Tagen auf 40 % danach, bei P&L von 15 % auf 46 %.
-  MockupKitchen liegt nach 30 Tagen bei 20 %, weil dort noch Funktionen dazukommen. [S]
+  MockupKitchen liegt nach 30 Tagen bei 20 %, die dwg cli bei 17 %: Beide sind noch im Aufbau. [S]
 
-![Abb. 2: Commits pro Woche ab Tag 0, getrennt nach Entwicklung und Wartung (Heuristik über die Betreffzeile).](abb/fig-tag0-wartung.svg)
+![Abb. 2: Commits pro Woche ab Tag 0, getrennt nach Entwicklung und Wartung (Heuristik über die Betreffzeile). fabscan, Gantt und die Stories fehlen, weil Squash-Merges dort die Zwischenschritte verdecken.](abb/fig-tag0-wartung.svg)
 
 Für die Bewertung heißt das: Der erste Sprint ist nicht repräsentativ. Ab etwa dem zweiten Monat
 fließt fast die Hälfte der Arbeit in Pflege. Das ist kein Mangel der KI-Entwicklung, sondern
 normaler Software-Lebenszyklus, nur zeitlich stark verdichtet. Die Klassifikation per Stichwort
-ist grob; Squash-Merges verdecken bei fabscan und Gantt die meisten Zwischenschritte, deshalb
-fehlen sie in Abb. 2.
+ist grob.
 
 ### 3.3 Die Website als eigener Fall
 
@@ -178,12 +185,15 @@ zugeordnet ist. [M]
 
 | Story | Umfang | Qualitätssicherung | Evidenz |
 | --- | --- | --- | :-: |
-| **Wer redet mit?** Talkshow- und Podcast-Gäste (12/2026) | eigene Datenbank, 4.772 Folgen, ~10.000 Auftritte, Abgleich mit dem Lobbyregister, Explorer mit Filtern | Pipeline mit Zahlen-Check (`check_numbers.py`), Prüfliste für unsichere Fälle, Peer-Review v1 | [M] |
-| **Klima der Welt:** Wärmestreifen 3D (Story und Power-BI-Visual), Strommix, E-Auto-Klimabilanz (07 bis 11/2026) | drei Stories, ein Visual, Monte-Carlo-Modell, interaktives Whitepaper | Strommix: Panel aus sieben Persona-Reviews in zwei Runden, E-Auto: adversariales Review, 10.000 Ziehungen und Tornado-Analyse | [M] |
+| **Wer redet mit?** Talkshow- und Podcast-Gäste (12/2026), ~2.600 Zeilen Code, Aufwand nicht messbar* | eigene Datenbank, 4.772 Folgen, ~10.000 Auftritte, Abgleich mit dem Lobbyregister, Explorer mit Filtern | Pipeline mit Zahlen-Check (`check_numbers.py`), Prüfliste für unsichere Fälle, Peer-Review v1 | [M] |
+| **Klima der Welt:** Wärmestreifen 3D (Story und Power-BI-Visual), Strommix, E-Auto-Klimabilanz (07 bis 11/2026), ~17.200 Zeilen Code, 18 h |  drei Stories, ein Visual, Monte-Carlo-Modell, interaktives Whitepaper | Strommix: Panel aus sieben Persona-Reviews in zwei Runden, E-Auto: adversariales Review, 10.000 Ziehungen und Tornado-Analyse | [M] |
 
 Die Stories zeigen einen zweiten Typ von Mehrwert: nicht schneller Code, sondern Recherche,
 Datenaufbereitung und Gegenprüfung in einem Umfang, den ein Einzelner sonst nicht leisten würde.
 Die Talkshow-Datenbank etwa umfasst 14 Pipeline-Schritte von der Abfrage bis zur Klassifikation.
+
+\* Die Talkshow-Story wurde in drei Squash-Commits zusammengeführt; die Sitzungen dahinter sind in
+der Historie nicht sichtbar.
 
 ---
 
@@ -192,7 +202,7 @@ Die Talkshow-Datenbank etwa umfasst 14 Pipeline-Schritte von der Abfrage bis zur
 | Zeitraum | Zeitstempel | Eigenangabe | Werkzeuge |
 | --- | ---: | ---: | ---: |
 | 06.07. bis 15.07. (Thesenpapier) | 33 h | 20 h dokumentiert | ~180 € |
-| 16.07. bis 19.12. | 211 h | 255 bis 305 h | ~700 € |
+| 16.07. bis 19.12. (inkl. dwg cli) | 244 h | 255 bis 305 h | ~700 € |
 | Gesamtjahr ab 12.05. | 310 h | | |
 
 *[M] für die Zeitstempel, [A] für die Eigenangabe und die Werkzeugkosten.*
@@ -207,10 +217,10 @@ Commits sind allerdings ein grobes Maß, eine ursächliche Aussage lässt sich d
 **Gesamtinvest seit Juli** [S], alle Stunden voll den Produkten zugerechnet (auch die für Website und
 Stories, das ist bewusst ungünstig für die KI-Seite):
 
-| | 211 h | 305 h |
+| | 244 h | 305 h |
 | --- | ---: | ---: |
-| interner Satz 100 €/h | ~21.800 € | ~31.200 € |
-| externer Satz 250 €/h | ~53.500 € | ~77.000 € |
+| interner Satz 100 €/h | ~25.100 € | ~31.200 € |
+| externer Satz 250 €/h | ~61.700 € | ~77.000 € |
 
 Werkzeugkosten machen 1 bis 3 % aus. Wie im Juli gilt: Der Engpass ist die Zeit des Menschen,
 der weiß, was gebaut werden soll.
@@ -223,7 +233,8 @@ Wir verwenden dieselbe Methode wie im Juli (COCOMO II, A = 2,94, E = 1,10, angep
 Aufwandsmultiplikatoren 0,4 bis 0,5 für ein erfahrenes Spezialistenteam, 9 T€ je Personenmonat
 intern, 900 bis 1.200 € je Tag extern). Gerechnet wird je Produkt, weil Software-Aufwand mit der
 Größe überproportional wächst. Bewertet wird nur, was seit dem 16.07. neu entstanden ist: der
-Zuwachs von ChartKitchen plus P&L, MockupKitchen, fabscan und Gantt. [S]
+Zuwachs von ChartKitchen plus P&L, MockupKitchen, fabscan, Gantt und dwg cli. Der Code der
+Datenstories wird zusätzlich ausgewiesen, weil COCOMO für Analyse-Pipelines nur bedingt passt. [S]
 
 Neu ist ein **Abschlag für KI-Code**: Studien zeigen, dass KI-Werkzeuge mehr duplizierten und
 ausführlicheren Code erzeugen (Kapitel 8). Code-Zeilen überschätzen den Wert dann. Wir rechnen
@@ -231,15 +242,17 @@ deshalb zusätzlich mit nur der Hälfte der Zeilen.
 
 | Rechnung | Aufwand klassisch | Wert intern | Wert extern |
 | --- | ---: | ---: | ---: |
-| volle Zeilen | 95 bis 119 PM | 0,86 bis 1,07 Mio € | 1,6 bis 2,7 Mio € |
-| halbe Zeilen (Abschlag) | 44 bis 56 PM | 0,40 bis 0,50 Mio € | 0,76 bis 1,27 Mio € |
+| Produkte, volle Zeilen | 136 bis 170 PM | 1,2 bis 1,5 Mio € | 2,3 bis 3,9 Mio € |
+| Produkte, halbe Zeilen (Abschlag) | 63 bis 79 PM | 0,57 bis 0,71 Mio € | 1,1 bis 1,8 Mio € |
+| Produkte + Stories, halbe Zeilen | 77 bis 97 PM | 0,70 bis 0,87 Mio € | 1,3 bis 2,2 Mio € |
 
 | Kostenhebel | strengste Rechnung | mittlere Rechnung | günstigste Rechnung |
 | --- | ---: | ---: | ---: |
-| Portfolio seit Juli | **5** (halbe Zeilen, Wert intern, 305 h extern) | **13 bis 23** (halbe Zeilen, intern) | **58** (halbe Zeilen, Wert extern, 211 h intern) |
+| Produkte seit Juli | **7** (halbe Zeilen, Wert intern, 305 h extern) | **18 bis 28** (halbe Zeilen, intern) | **72** (halbe Zeilen, Wert extern, 244 h intern) |
+| Produkte + Stories | 9 | 22 bis 35 | 88 |
 | Juli, Einzelfall, symmetrisch | 13 | | 93 |
 
-*Mittlere Rechnung: halbe Zeilen, Wert und Stunden zum internen Satz, 211 bis 305 h. Die günstigste
+*Mittlere Rechnung: halbe Zeilen, Wert und Stunden zum internen Satz, 244 bis 305 h. Die günstigste
 Rechnung kombiniert wie im Juli den externen Wiederbeschaffungswert mit dem internen Stundensatz.*
 
 ![Abb. 4: Kostenhebel im Juli (Einzelfall, symmetrisch) und für das Portfolio seit Juli, jeweils strengste bis günstigste Rechnung.](abb/fig-hebel.svg)
@@ -247,8 +260,13 @@ Rechnung kombiniert wie im Juli den externen Wiederbeschaffungswert mit dem inte
 **Lesart.** Der Hebel bleibt deutlich über 1, auch bei strengen Annahmen. Er ist aber kleiner als im
 Juli. Das ist plausibel und sogar beruhigend: Ein Zehn-Tage-Sprint zeigt den günstigsten Ausschnitt.
 Ein Produkt über Monate zu pflegen kostet Audits, Abnahmen, Dokumentation in zwei Sprachen,
-Rückwärtskompatibilität und Release-Arbeit. Genau diese Arbeit ist in den 211 bis 305 Stunden
+Rückwärtskompatibilität und Release-Arbeit. Genau diese Arbeit ist in den 244 bis 305 Stunden
 enthalten. [S]
+
+**Kosten je Zeile.** Teilt man den Invest durch den Code aller Produkte und Stories (~114.400
+Zeilen, ohne Abschlag), kostet eine Zeile 0,22 € (244 h intern) bis 0,67 € (305 h extern). Im Juli
+waren es 0,20 bis 0,50 €. Klassisch rechnet man mit 15 bis 35 € je produktiver Zeile. Auch hier gilt:
+Zeilen sind kein Nutzen, die Zahl zeigt nur die Größenordnung. [S]
 
 **Was der Hebel nicht ist.** Kein ROI. Er vergleicht vermiedene Wiederbeschaffungskosten mit dem
 Invest. Realisiert wird Wert erst über Nutzung, Beratung und vermiedene Lizenzen. Weil die Produkte
@@ -327,7 +345,7 @@ ebenso im schnellen Prüfen und Korrigieren. Erst beides zusammen ergibt Qualit�
 | Faros AI 2025 | Telemetrie, >10.000 Entwickler | +21 % Aufgaben, +98 % PRs, aber +91 % Review-Zeit und keine Verbesserung auf Unternehmensebene | Der Engpass wandert zur Prüfung, wie bei uns |
 | Anthropic 2026 | Randomisiert, 52 meist junge Entwickler | 17 % schlechteres Verständnis des eben genutzten Codes, außer wer die KI zum Verstehen nutzt | Risiko für Lernende; Steuerung braucht Fachwissen |
 
-![Abb. 5: Gemessene Produktivitätseffekte in kontrollierten Studien (Punkt = Schätzer, Linie = Konfidenzintervall, soweit veröffentlicht). Unser Fall liegt mit Faktor 5 bis 58 außerhalb dieser Skala.](abb/fig-forschung.svg)
+![Abb. 5: Gemessene Produktivitätseffekte in kontrollierten Studien (Punkt = Schätzer, Linie = Konfidenzintervall, soweit veröffentlicht). Unser Fall liegt mit Faktor 7 bis 72 außerhalb dieser Skala.](abb/fig-forschung.svg)
 
 *Quellen im Anhang. Die Studien von GitClear und Faros stammen von Anbietern von Analyse-Werkzeugen;
 ihre Zahlen haben wir nur aus Sekundärberichten.*
@@ -341,7 +359,7 @@ Entwickler in großen, fremden Codebasen mit hohen impliziten Qualitätsansprüc
 
 ### 8.2 Wo wir abweichen, und warum das kein Widerspruch ist
 
-Unsere Faktoren (5 bis 58) liegen weit über den Prozenten der Studien. Drei Gründe:
+Unsere Faktoren (7 bis 72) liegen weit über den Prozenten der Studien. Drei Gründe:
 
 1. **Anderer Vergleich.** Die Studien vergleichen Entwickler mit und ohne KI. Wir vergleichen einen
    Fachexperten ohne Entwicklerteam mit einem klassischen Projekt mit Team. Ohne KI wäre der Experte
@@ -444,7 +462,8 @@ Aus `daten/git_kennzahlen.json` (Commits ohne Merges, ein Commit kann mehreren F
 | Talkshow-Story | 3 | 2 | 3 | 1* | 0 % | 17.12. bis 18.12. |
 | Thesenpapier Juli | 37 | 9 | 16 | 13 | 11 % | 16.07. bis 22.11. |
 | Website und Übriges | 490 | 97 | 171 | 145 | 6 % | 12.05. bis 19.12. |
-| **Gesamt** | **1.168** | **131** | **282** | **310** | **7 %** | |
+| **Gesamt Website-Repo** | **1.168** | **131** | **282** | **310** | **7 %** | |
+| dwg cli (eigenes Repo) | 124 | 18 | 30 | 33 | 5 % | 23.10. bis 19.12. |
 
 \* Squash-Merge: Die Story entstand in mehreren Sitzungen, die Historie zeigt nur drei Commits.
 
