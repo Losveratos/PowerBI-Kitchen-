@@ -5,6 +5,18 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
 
 ## Unveröffentlicht
 
+- **Einstieg „Bestehendes Projekt“** (`standards.js`, Plan im Thread vom 19.12.2026, Schritte 1 bis 4): vierte Karte im
+  Einstieg. Ein PBIP-Ordner wird mit Modell eingelesen, danach zeigt der Dialog „In DatenWG-Standards bringen“, was vom
+  Standard abweicht: Kopfband, Navigation, Filterpanel, Fußleiste, Pixelraster, Lücken und Farben DatenWG (abwählbar, dann
+  bleibt die Kunden-CI). Je native Kachel ein Vorschlag aus dem Katalog: Säulen über Zeit werden ChartKitchen-Säulen,
+  sonst Balken, Kreis, Ring und Treemap werden Balken, Karte und Tacho werden KPI-Karten, eine Matrix mit Kontenzeilen
+  wird die GuV (P&L Statement byDatenWG). Vergleichskennzahlen (PY, PL, BU, FC) werden zur Referenz und ergeben die
+  Szenario-Notation, nicht übernommene Felder stehen in der Notiz. Slicer wandern ins Filterpanel. Jeder Punkt einzeln
+  abwählbar, Übernehmen ist ein Rückgängig-Schritt. Gerahmte Seiten heißen „… (Standard)“ und verlieren die Zuordnung zum
+  Bericht (Herkunft in `framedFrom`), ein Deploy legt sie also neben die alten Seiten. Vorher und nachher als Bild je Seite,
+  auch über den Knopf im Reiter Bericht. Claude-App: die Karte öffnet „Projekt öffnen“ über den Projektordner, danach
+  derselbe Dialog. Tests: `assets/mockup/standards-test.js`, `tests/mockup/standards.test.js` mit dem Testprojekt
+  `tests/mockup/fixtures/altbericht` (`make-altbericht.js`). Rayfin Apps und Fabric Workspace folgen.
 - **Template-Schalter in der Kachel** (`tile-options.js`): Unter dem Visual-Typ steht das Feld „Template“ mit allen
   P&L- und ChartKitchen-Templates (gruppiert) und ◀ ▶ zum Durchblättern. Beim Wechsel bleiben gebundene Felder je
   Rolle, ein eigener Titel, Notizen, Priorität und Status. „Kein Template (frei)“ nimmt es weg. Sichtbar, solange der

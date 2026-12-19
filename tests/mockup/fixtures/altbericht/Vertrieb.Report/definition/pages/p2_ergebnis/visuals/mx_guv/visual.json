@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "mx_guv",
+  "position": {
+    "x": 16,
+    "y": 16,
+    "z": 1000,
+    "width": 620,
+    "height": 688,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Konto"
+                    }
+                  },
+                  "Property": "Kontoebene 1"
+                }
+              },
+              "queryRef": "Konto.Kontoebene 1",
+              "nativeQueryRef": "Kontoebene 1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Konto"
+                    }
+                  },
+                  "Property": "Kontoebene 2"
+                }
+              },
+              "queryRef": "Konto.Kontoebene 2",
+              "nativeQueryRef": "Kontoebene 2"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kennzahlen"
+                    }
+                  },
+                  "Property": "Ist"
+                }
+              },
+              "queryRef": "Kennzahlen.Ist",
+              "nativeQueryRef": "Ist"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kennzahlen"
+                    }
+                  },
+                  "Property": "Vorjahr"
+                }
+              },
+              "queryRef": "Kennzahlen.Vorjahr",
+              "nativeQueryRef": "Vorjahr"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kennzahlen"
+                    }
+                  },
+                  "Property": "Plan"
+                }
+              },
+              "queryRef": "Kennzahlen.Plan",
+              "nativeQueryRef": "Plan"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'GuV'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

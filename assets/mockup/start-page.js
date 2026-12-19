@@ -1,10 +1,12 @@
 /* MockupKitchen · Einstieg (ab 0.13.2)
  *
- * Ganzseitige Auswahl vor dem Start-Assistenten, beim Öffnen und über „Neu": drei gleichwertige Wege.
+ * Ganzseitige Auswahl vor dem Start-Assistenten, beim Öffnen und über „Neu": vier gleichwertige Wege (ab 0.16.0).
  *   1. Weiterarbeiten: der zuletzt bearbeitete Stand (localStorage) bleibt; dazu Projektdatei öffnen und einen
  *      Power-BI-Bericht (PBIP, PBIR-Format) einlesen. Ohne gespeicherten Stand heißt die Karte „Vorhandenes öffnen".
  *   2. Neu mit dem Assistenten (setup-wizard.js). Abbrechen im Assistenten führt hierher zurück.
  *   3. Direkt ins ganze Kitchen: leere Seite oder Beispielseite, Einfach-Modus aus, keine Fragen.
+ *   4. Bestehendes Projekt (0.16.0): PBIP-Ordner einlesen, danach der Dialog „In DatenWG-Standards bringen“ (standards.js).
+ *      Die Claude-App setzt MK_START.openExisting und liest den Ordner über desktop.fs.
  * Ist ein gespeicherter Stand da, ist „Weiterarbeiten" vorgewählt, sonst der Assistent. Die Reihenfolge der Karten bleibt.
  * „Beim Start nicht mehr zeigen" merkt sich der Browser (mockupkitchen.start.v1); über „Neu" bleibt der Einstieg erreichbar.
  *
@@ -26,7 +28,7 @@
   Object.assign(I.dict.de, {
     'tip.new': 'Einstieg: weiterarbeiten oder Vorhandenes öffnen, neu mit dem Assistenten oder direkt ins ganze Kitchen. Ein geänderter Entwurf wird erst nach Rückfrage ersetzt.',
     'mks.brand': 'MockupKitchen', 'mks.brandSub': 'Power-BI- und Fabric-App-Mockups',
-    'mks.q': 'Wie möchtest du starten?', 'mks.lead': 'Drei Wege, alle führen in denselben Editor. Über „Neu“ kommst du jederzeit hierher zurück.',
+    'mks.q': 'Wie möchtest du starten?', 'mks.lead': 'Vier Wege, alle führen in denselben Editor. Über „Neu“ kommst du jederzeit hierher zurück.',
     'mks.close': 'Schließen, zum Editor',
     'mks.c.resume': 'Weiterarbeiten', 'mks.c.resume.sub': 'Am zuletzt bearbeiteten Stand weitermachen. Er liegt in diesem Browser.',
     'mks.c.resumeNew': 'Den aktuellen Entwurf weiterbearbeiten. Er bleibt, wie er ist.',
@@ -52,7 +54,7 @@
   if (I.dict.en) Object.assign(I.dict.en, {
     'tip.new': 'Start: continue or open existing work, new with the assistant, or straight into the full kitchen. A changed draft is only replaced after you confirm.',
     'mks.brand': 'MockupKitchen', 'mks.brandSub': 'Power BI and Fabric app mock-ups',
-    'mks.q': 'How do you want to start?', 'mks.lead': 'Three ways, all lead into the same editor. “New” brings you back here at any time.',
+    'mks.q': 'How do you want to start?', 'mks.lead': 'Four ways, all lead into the same editor. “New” brings you back here at any time.',
     'mks.close': 'Close, go to the editor',
     'mks.c.resume': 'Continue', 'mks.c.resume.sub': 'Pick up the last edited draft. It is stored in this browser.',
     'mks.c.resumeNew': 'Keep working on the current draft. It stays as it is.',
@@ -78,12 +80,13 @@
 
   // ------------------------------------------------------------------ Planung (ohne DOM prüfbar)
   // ctx: { work: { name, p, n, t, m } | null, mode: 'start'|'new', report: 'live'|'read'|'none', kitchen: 'empty'|'sample', dirty }
-  const WAYS = ['resume', 'wizard', 'kitchen'];
+  const WAYS = ['resume', 'wizard', 'kitchen', 'existing'];
   function choices(ctx) {
     const work = ctx && ctx.work, mode = (ctx && ctx.mode) || 'start';
     const cards = WAYS.map(id => {
       if (id === 'resume') return { id, title: t(work ? 'mks.c.resume' : 'mks.c.open'), sub: t(work ? (mode === 'new' ? 'mks.c.resumeNew' : 'mks.c.resume.sub') : 'mks.c.open.sub'), work: !!work };
       if (id === 'wizard') return { id, title: t('mks.c.wizard'), sub: t('mks.c.wizard.sub'), badge: work ? '' : t('mks.badge.first') };
+      if (id === 'existing') return { id, title: t('mks.c.existing'), sub: t('mks.c.existing.sub'), badge: t('mks.badge.existing') };
       return { id, title: t('mks.c.kitchen'), sub: t('mks.c.kitchen.sub'), badge: t('mks.badge.all') };
     });
     // Vorgewählt: gespeicherter Stand beim Öffnen, sonst der Assistent. Über „Neu" will man meist etwas Neues: dann der Assistent.
@@ -94,6 +97,7 @@
     const work = ctx && ctx.work;
     if (id === 'resume') return work ? t('mks.go.resume', { n: work.name }) : t('mks.go.open');
     if (id === 'wizard') return t('mks.go.wizard');
+    if (id === 'existing') return t('mks.go.existing');
     return t(ctx && ctx.dirty ? 'mks.go.kitchenReplace' : 'mks.go.kitchen');
   }
 
@@ -108,8 +112,10 @@
   dialog.mks .mkw-body{padding:34px 34px 18px}
   dialog.mks .mkw-inner{max-width:1040px}
   dialog.mks h2{font-size:26px}
-  .mks-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
-  @media (max-width:900px){.mks-cards{grid-template-columns:1fr}}
+  .mks-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6px}
+  @media (max-width:1100px){.mks-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:700px){.mks-cards{grid-template-columns:1fr}}
+  .mks-cards .mkw-card .art svg{max-width:100%;height:auto}
   .mks-cards .mkw-card{padding:16px 16px 18px;gap:8px;min-height:250px}
   .mks-cards .mkw-card b{font-size:17px}
   .mks-cards .mkw-card p{font-size:13px}
@@ -163,6 +169,7 @@
     kitchen: '<svg viewBox="0 0 220 120" width="220" height="120"><rect x="14" y="10" width="192" height="100" rx="6" fill="#fff" stroke="#8A8F98"/><rect x="14" y="10" width="192" height="12" rx="6" fill="#0F1E2E"/><rect x="20" y="27" width="34" height="78" rx="3" fill="#ECEBE5"/><rect x="166" y="27" width="34" height="78" rx="3" fill="#ECEBE5"/><g fill="#C9C6BA"><rect x="24" y="33" width="26" height="4" rx="2"/><rect x="24" y="41" width="20" height="4" rx="2"/><rect x="24" y="49" width="24" height="4" rx="2"/><rect x="170" y="33" width="26" height="4" rx="2"/><rect x="170" y="41" width="22" height="4" rx="2"/><rect x="170" y="49" width="18" height="4" rx="2"/></g><rect x="60" y="27" width="100" height="78" rx="3" fill="#F4F4F1" stroke="#DAD8CF"/><g fill="#fff" stroke="#DAD8CF" stroke-dasharray="3 2"><rect x="66" y="33" width="42" height="32" rx="2"/><rect x="112" y="33" width="42" height="32" rx="2"/><rect x="66" y="69" width="88" height="30" rx="2"/></g></svg>',
   };
 
+  ART.existing = '<svg viewBox="0 0 220 120" width="220" height="120"><path d="M22 34h40l8 8h58a4 4 0 0 1 4 4v54a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V38a4 4 0 0 1 4-4z" fill="#F3F1EA" stroke="#8A8F98"/><g fill="#fff" stroke="#C9C6BB"><rect x="30" y="52" width="40" height="22" rx="2"/><rect x="76" y="52" width="46" height="22" rx="2"/><rect x="30" y="78" width="92" height="18" rx="2"/></g><path d="M138 70h22" stroke="var(--accent-strong)" stroke-width="2.4" stroke-linecap="round"/><path d="M154 63l7 7-7 7" fill="none" stroke="var(--accent-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="166" y="34" width="44" height="70" rx="4" fill="#fff" stroke="#8A8F98"/><rect x="166" y="34" width="44" height="9" rx="4" fill="#0F1E2E"/><g fill="#EEF4F2"><rect x="170" y="48" width="17" height="14" rx="1.5"/><rect x="189" y="48" width="17" height="14" rx="1.5"/><rect x="170" y="65" width="36" height="24" rx="1.5"/></g><rect x="170" y="93" width="36" height="5" rx="2" fill="#ECEBE5"/></svg>';
   function card(c) {
     const on = c.id === pick; const w = c.id === 'resume' && ctx.work;
     const meta = w ? `<span class="mks-meta"><b>${esc(w.name)}</b><span>${esc(t('mks.meta', w))}</span>${w.m ? `<span>${esc(t('mks.metaModel', { m: w.m }))}</span>` : ''}</span>` : '';
@@ -176,6 +183,10 @@
       h += `<button type="button" class="btn" data-act="report" title="${esc(t('mks.reportTip'))}"${rep === 'none' ? ' aria-disabled="true"' : ''}>${esc(t('mks.report'))}</button></div>`;
       h += `<p class="hint">${esc(rep === 'none' ? t('mks.reportNo') : t('mks.reportTip') + (rep === 'live' ? ' ' + t('mks.reportLive') : ''))}</p>`;
       return `<div class="mks-x">${h}</div>`;
+    }
+    if (pick === 'existing') {
+      const can = !!API.openExisting || canRead();
+      return `<div class="mks-x"><div class="mkw-sec">${esc(t('mks.x.existing'))}</div><p class="hint" style="margin-top:0">${esc(t('mks.x.existing.t'))}</p>${can ? '' : `<p class="mkw-note warn">${esc(t('mks.reportNo'))}</p>`}</div>`;
     }
     if (pick === 'kitchen') {
       const h = `<div class="mkw-sec">${esc(t('mks.x.kitchen'))}</div><div class="mkw-row" role="radiogroup" aria-label="${esc(t('mks.x.kitchen'))}">${['empty', 'sample'].map(k => `<button type="button" class="mkw-chip" role="radio" data-kpage="${k}" aria-checked="${ctx.kitchen === k}">${esc(t('mks.k.' + k))}<small>${esc(t('mks.k.' + k + '.sub'))}</small></button>`).join('')}</div>`;
@@ -229,6 +240,7 @@
   function close(focusPage) { done = !!focusPage; if (dlg.open) dlg.close(); }
   async function go() {
     if (pick === 'resume') { if (ctx.work) close(true); else openFile(); return; }
+    if (pick === 'existing') { openExisting(); return; }
     if (pick === 'wizard') {
       const back = mode; close();
       // Abbrechen im Assistenten führt zurück auf den Einstieg
@@ -291,6 +303,20 @@
       MK.toast(tables ? t('mks.done.reportModel', { n: nm, p: res.pages.length, m: tables }) : t('mks.done.report', { n: nm, p: res.pages.length }) + (tm.files.length ? '' : '. ' + t('mks.report.noModel')));
       if (res.warnings && res.warnings.length && window.console) console.info('[MockupKitchen] Bericht eingelesen, Hinweise', res.warnings);
     } catch (e) { MK.toast(t('mks.report.fail', { msg: e.message || e })); }
+  }
+
+  // Bestehendes Projekt: Ordner wählen (Nutzergeste des Klicks), dann erst nach Rückfrage den Entwurf ersetzen, einlesen und
+  // den Dialog „In DatenWG-Standards bringen“ öffnen. Die Claude-App ersetzt das Wählen über MK_START.openExisting.
+  async function openExisting() {
+    if (API.openExisting) { close(); API.openExisting(); return; }
+    const STD = window.MK_STD;
+    if (!canRead() || !STD || !STD.importDir) { MK.toast(t('mks.reportNo')); return; }
+    let dir;
+    try { dir = await window.showDirectoryPicker({ id: 'mk-pbip', mode: 'read' }); }
+    catch (e) { if (e && e.name !== 'AbortError') MK.toast(t('mks.report.fail', { msg: e.message || e.name })); return; }
+    const d = dirtyInfo(); if (d && !(await MK.askYes(t('ask.newReplace', d)))) return;
+    close(true);
+    try { await STD.importDir(dir); } catch (e) { MK.toast(t('mks.report.fail', { msg: e.message || e })); }
   }
 
   dlg.addEventListener('close', () => {

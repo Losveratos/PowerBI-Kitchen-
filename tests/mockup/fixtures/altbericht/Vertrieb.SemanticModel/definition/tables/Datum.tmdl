@@ -1,0 +1,16 @@
+table Datum
+
+	column Datum
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Datum
+
+	column Jahr
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Jahr
+
+	column Monat
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Monat

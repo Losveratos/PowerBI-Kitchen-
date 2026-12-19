@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "donut_kosten",
+  "position": {
+    "x": 648,
+    "y": 358,
+    "z": 1000,
+    "width": 300,
+    "height": 346,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Konto"
+                    }
+                  },
+                  "Property": "Kostenart"
+                }
+              },
+              "queryRef": "Konto.Kostenart",
+              "nativeQueryRef": "Kostenart"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kennzahlen"
+                    }
+                  },
+                  "Property": "Kosten"
+                }
+              },
+              "queryRef": "Kennzahlen.Kosten",
+              "nativeQueryRef": "Kosten"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kosten nach Art'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

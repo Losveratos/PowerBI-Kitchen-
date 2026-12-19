@@ -2568,6 +2568,8 @@ window.MK_VERSION = '0.15.1';
     // Oberflächen-Stile und Schrift automatisch (0.15.0)
     surface: { IDS: SURFACE_IDS, of: surfaceOf, apply: applySurface, id: surfaceId, contrast: surfaceContrast, art: surfaceArt, preset: (id, d) => (SURFACES[id] ? SURFACES[id](d || S.design) : null) }, typoMode, autoTileScale,
     ingestTmdlFiles, setPages, setKind,
+    // Einstieg „Bestehendes Projekt“ (standards.js, 0.16.0): alle Seiten ins Pixelraster, ohne commit (der Aufrufer macht einen Schritt daraus)
+    toLattice: () => toLatticePages(true),
     // Template-Modus der Visuals (templates-visuals.js, ab 0.11.0): Kachel-Visual aus Vorlagenangaben bauen (roleRefs gegen das Modell)
     normVisual,
     // Start-Assistent (ab 0.12.0): Seitenbaum wie eine Vorlage anlegen (IDs, Felder gegen das Modell, Standardtexte markiert)
