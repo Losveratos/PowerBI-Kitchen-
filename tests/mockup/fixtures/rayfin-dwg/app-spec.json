@@ -1,0 +1,103 @@
+{
+  "name": "Vertrieb dwg",
+  "slicers": [
+    {
+      "label": "Region",
+      "column": "'Region'[Region]"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Übersicht",
+      "tiles": [
+        {
+          "id": "kpi",
+          "visual": "chartkitchen",
+          "title": "Umsatz",
+          "rect": [
+            336,
+            132,
+            500,
+            200
+          ],
+          "bindings": {
+            "category": "'Datum'[Jahr]",
+            "actual": "'Kennzahlen'[Umsatz]",
+            "previousYear": "'Kennzahlen'[Umsatz VJ]"
+          },
+          "objects": {
+            "chart": {
+              "orientation": "cards"
+            }
+          }
+        },
+        {
+          "id": "monat",
+          "visual": "chartkitchen",
+          "title": "Umsatz je Monat",
+          "rect": [
+            852,
+            132,
+            1032,
+            420
+          ],
+          "bindings": {
+            "category": "'Datum'[Monat]",
+            "actual": "'Kennzahlen'[Umsatz]",
+            "previousYear": "'Kennzahlen'[Umsatz VJ]"
+          },
+          "objects": {
+            "chart": {
+              "orientation": "columns"
+            }
+          }
+        },
+        {
+          "id": "kunden",
+          "visual": "table",
+          "title": "Kunden",
+          "rect": [
+            336,
+            348,
+            500,
+            660
+          ],
+          "bindings": {
+            "rows": [
+              "'Kunde'[Kunde]"
+            ],
+            "values": [
+              "'Kennzahlen'[Umsatz]"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Regionen",
+      "tiles": [
+        {
+          "id": "reg",
+          "visual": "chartkitchen",
+          "title": "Umsatz je Region",
+          "rect": [
+            336,
+            132,
+            1548,
+            876
+          ],
+          "bindings": {
+            "category": "'Region'[Region]",
+            "actual": "'Kennzahlen'[Umsatz]",
+            "plan": "'Kennzahlen'[Umsatz Plan]"
+          },
+          "objects": {
+            "chart": {
+              "orientation": "bars"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

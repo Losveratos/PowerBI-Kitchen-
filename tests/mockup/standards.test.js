@@ -3,7 +3,7 @@
 /* Einstieg „Bestehendes Projekt“ im Browser (standards.js, 0.16.0).
    Der Ordner kommt als Ersatz für FileSystemDirectoryHandle aus tests/mockup/fixtures/altbericht (Vertrieb, Standard-Visuals,
    ohne Kopfband und Raster), so läuft derselbe Weg wie nach showDirectoryPicker.
-   Geprüft: vierte Karte im Einstieg, Einlesen mit Modell, Dialog mit Rahmen- und Visual-Vorschlägen, Übernehmen als ein
+   Geprüft: vierte Karte im Einstieg, Einlesen mit Modell (PBIP und Fabric App, fremd und von dwg), Dialog mit Rahmen- und Visual-Vorschlägen, Übernehmen als ein
    Rückgängig-Schritt, Seiten mit Namenszusatz und ohne pbir-Zuordnung (neue Seiten im Projekt), ChartKitchen statt
    Standard-Visual, Slicer im Filterpanel, Pixelraster an, Vorher und nachher, Strg+Z holt den eingelesenen Stand zurück,
    Abwählen der Farben behält die Gestaltung des Berichts, keine Konsolenfehler.
@@ -53,7 +53,7 @@ const FAKE_DIR = `window.__fakeDir = function mk(t) {
     await page.click('#dlgStart [data-way="existing"]');
     const go = await page.textContent('#mksGo');
     S.ok(/Projektordner/.test(go), 'Knopf „Projektordner wählen …“', go);
-    S.ok(/Rayfin/.test(await page.textContent('#dlgStart .mks-x')), 'Hinweis nennt, dass Fabric Apps folgen');
+    S.ok(/Fabric App .*rayfin\.yml/.test(await page.textContent('#dlgStart .mks-x')), 'Hinweis nennt Fabric Apps (rayfin.yml)');
     await page.screenshot({ path: path.join(SHOTS, 'einstieg.png') });
     await page.click('#mksClose');
 
@@ -116,6 +116,39 @@ const FAKE_DIR = `window.__fakeDir = function mk(t) {
     await page.waitForFunction(() => !!document.querySelector('#dlgStd .cmp'));
     const d = await page.evaluate(() => window.MK.state.design.headerBg);
     S.ok(d === '#123456', 'Farbe des Berichts bleibt', d);
+    await page.click('#dlgStd .dlg-foot [data-close]');
+
+    S.section('Fabric App, fremd (genähert)');
+    const RF = path.join(FIX, '..', 'rayfin-fremd');
+    if (!fs.existsSync(RF)) require('child_process').execFileSync(process.execPath, [path.join(FIX, '..', 'make-rayfin.js')]);
+    const ri = await page.evaluate(async t => window.MK_STD.importDir(window.__fakeDir(t)), tree(RF));
+    S.ok(ri.kind === 'foreign' && ri.pages === 2 && ri.tables >= 6, 'App mit Modell eingelesen: zwei Seiten', JSON.stringify({ k: ri.kind, p: ri.pages, t: ri.tables }));
+    await B.waitOpen(page, 'dlgStd', 4000);
+    const hint = await page.$eval('#dlgStd details.hints', e => ({ open: e.open, n: e.querySelectorAll('li').length, txt: e.textContent }));
+    S.ok(hint.open && hint.n >= 3 && /genähert/.test(hint.txt) && /Marge/.test(hint.txt), 'Hinweise zum Einlesen offen: genähert, Ausdruck in der Abfrage', hint.txt.slice(0, 200));
+    const rv = await page.evaluate(() => { const s = window.MK.state; const vs = []; s.pages.forEach(p => window.MK.leaves(p.layout).forEach(l => { if (l.visual) vs.push(l.visual); }));
+      return { rayfin: s.pages.every(p => p.rayfin && !p.pbir), notes: vs.every(v => /Genähert aus .*\.(dax|tsx)/.test(v.notes || '')), meas: vs.flatMap(v => Object.values(v.roles).flat()).filter(f => f.kind === 'measure').map(f => f.table) }; });
+    S.ok(rv.rayfin, 'Seiten mit Herkunft rayfin, ohne pbir');
+    S.ok(rv.notes, 'jede Kachel mit Quelle in der Notiz');
+    S.ok(rv.meas.length && rv.meas.filter(x => x === 'Kennzahlen').length >= rv.meas.length - 1, 'Kennzahlen aus dem Modell zugeordnet', rv.meas.join());
+    await page.screenshot({ path: path.join(SHOTS, 'rayfin-hinweise.png') });
+    await page.click('#stdGo');
+    await page.waitForFunction(() => !!document.querySelector('#dlgStd .cmp'));
+    const rf = await page.evaluate(() => { const s = window.MK.state; const vs = []; s.pages.forEach(p => window.MK.leaves(p.layout).forEach(l => { if (l.visual) vs.push(l.visual); }));
+      return { name: s.name, pages: s.pages.map(p => p.name), framed: s.pages.every(p => p.framedFrom && p.framedFrom.rayfin && !p.rayfin), kinds: vs.map(v => v.kind + ':' + v.engine) }; });
+    S.ok(/ \(Standard\)$/.test(rf.name), 'App-Name mit Zusatz (neue App neben der alten)', rf.name);
+    S.ok(rf.pages.every(n => / \(Standard\)$/.test(n)) && rf.framed, 'Seiten mit Zusatz, Herkunft in framedFrom.rayfin', rf.pages.join());
+    S.ok(!rf.kinds.some(k => /:native$/.test(k) && !/^table:/.test(k)), 'keine Standard-Visuals mehr (außer Tabelle)', rf.kinds.join());
+    await page.screenshot({ path: path.join(SHOTS, 'rayfin-nachher.png') });
+    await page.click('#dlgStd .dlg-foot [data-close]');
+
+    S.section('Fabric App von dwg');
+    const rd = await page.evaluate(async t => window.MK_STD.importDir(window.__fakeDir(t)), tree(path.join(FIX, '..', 'rayfin-dwg')));
+    S.ok(rd.kind === 'dwg' && rd.pages === 2, 'dwg-App eingelesen', JSON.stringify(rd));
+    await B.waitOpen(page, 'dlgStd', 4000);
+    const dd = await page.evaluate(() => ({ f: window.MK.state.chrome.filter, h: (document.querySelector('#dlgStd details.hints') || {}).textContent || '' }));
+    S.ok(dd.f.on && dd.f.fields.some(x => x.name === 'Region'), 'Slicer der App im Filterpanel');
+    S.ok(/dwg mockup export --app/.test(dd.h), 'Hinweis auf den exakten Weg über dwg', dd.h.slice(0, 160));
     await page.click('#dlgStd .dlg-foot [data-close]');
 
     S.section('Englisch');

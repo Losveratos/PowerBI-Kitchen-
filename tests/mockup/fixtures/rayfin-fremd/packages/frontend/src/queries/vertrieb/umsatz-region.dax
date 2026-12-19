@@ -1,0 +1,6 @@
+EVALUATE
+SUMMARIZECOLUMNS (
+    Region[Region],
+    TREATAS ( { 2026 }, 'Datum'[Jahr] ),
+    "Umsatz", [Umsatz]
+)

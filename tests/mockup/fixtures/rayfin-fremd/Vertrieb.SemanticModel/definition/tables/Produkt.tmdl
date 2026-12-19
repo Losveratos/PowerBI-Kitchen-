@@ -1,0 +1,6 @@
+table Produkt
+
+	column Produktlinie
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Produktlinie
