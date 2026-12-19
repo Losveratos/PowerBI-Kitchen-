@@ -45,7 +45,8 @@
   var PAIRS = ['chartkitchen-doku', 'chartkitchen-schnellstart', 'fabric-apps-controlling-post', 'finance-reporting-budapest-post',
     'ki-entwicklung-zehn-tage', 'morally_aligned_ai', 'pnl-beta-post', 'pnl-doku', 'pnl-schnellstart', 'prototyping-pnl-treiberbaum',
     'sankey-wasserfall-post', 'visuals-sicherheit', 'fabscan', 'whitepaper-ki-entwicklung-roi', 'index',
-    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg', 'fabric-app-werkzeugkette', 'dokumentation'];
+    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg', 'fabric-app-werkzeugkette', 'dokumentation',
+    'michael-tenner'];
   var base = rel.replace(/_en\.html$/, '').replace(/\.html$/, '');
   var hasPair = PAIRS.indexOf(base) !== -1;
   var HOME = EN ? 'index_en.html' : 'index.html';
@@ -525,10 +526,10 @@
     var html = '<style>' + BASE_CSS + FOOT_CSS + '</style>' +
       '<div class="ft" role="contentinfo"><div class="ft-in">' +
         '<a class="ft-brand" href="' + esc(U(HOME)) + '">Daten-WG ·<em>Knowledge Kitchen</em></a>' +
-        '<p class="ft-lead">' + T('Podcast, Tutorials, Werkzeuge und Datenstorys rund um Power BI, Microsoft Fabric und ehrliches Reporting. Lust, mit uns zu arbeiten? Die Daten-WG findest du auf ',
-          'Podcast, tutorials, tools and data stories around Power BI, Microsoft Fabric and honest reporting. Want to work with us? You will find Daten-WG at ') + a('daten-wg.com', 'https://www.daten-wg.com') + '.</p>' +
+        '<p class="ft-lead">' + T('Die offene Werkstatt der Daten-WG: Werkzeuge, Datenstorys, Podcast und Wissen rund um Power BI, Microsoft Fabric und ehrliches Reporting. Beratung und Trainings bietet die Daten-WG auf ',
+          'Daten-WG\'s open workshop: tools, data stories, podcast and know-how around Power BI, Microsoft Fabric and honest reporting. Consulting and training: Daten-WG at ') + a('daten-wg.com', 'https://www.daten-wg.com') + '.</p>' +
         '<div class="ft-grid">' + cols + '</div>' +
-        '<div class="ft-base"><span>Daten-WG Knowledge Kitchen · Michael Tenner · ' + langLink('') + '</span>' +
+        '<div class="ft-base"><span>Daten-WG Knowledge Kitchen · ' + a(T('Wer kocht hier? Michael Tenner', 'Who\'s cooking here? Michael Tenner'), EN ? 'michael-tenner_en.html' : 'michael-tenner.html') + ' · ' + langLink('') + '</span>' +
           '<span>' + a(T('Impressum', 'Legal notice'), 'impressum.html') + ' · ' + a(T('Datenschutz', 'Privacy'), 'datenschutz.html') + T('', ' (in German)') + '</span></div>' +
       '</div></div>';
     var h = host('kc-footer', 'position:relative;z-index:1;clear:both;');
