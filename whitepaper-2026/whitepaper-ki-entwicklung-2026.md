@@ -141,12 +141,17 @@ mit Release-Konvention, Agent-Guide, Audits und Desktop-Abnahmen geworden.
 Legt man alle Werkzeuge auf eine gemeinsame Zeitachse, die beim jeweils ersten Commit mit Tag 0
 beginnt, werden sie vergleichbar. Zwei Muster zeigen sich. [M]
 
-![Abb. 1: Kumulierte Commits je Werkzeug ab dem ersten Commit (Tag 0).](abb/fig-tag0-kumuliert.svg)
+![Abb. 1: Kumulierte Commits und Code-Zeilen je Werkzeug ab dem ersten Commit (Tag 0).](abb/fig-tag0-kumuliert.svg)
 
 - **Steiler Start, dann Plateaus mit Wellen.** ChartKitchen erreichte in den ersten zehn Tagen
   114 Commits, danach wächst es in Schüben: einer Audit-Welle im Oktober, einer Vorlagen-Welle im
   November. P&L zeigt dasselbe Muster, nur flacher. MockupKitchen wächst bis heute gleichmäßig, es
   ist noch in der Aufbauphase.
+- **Code wächst in Schüben, nicht gleichmäßig.** Gemessen in Code-Zeilen (hinzugefügt minus
+  gelöscht, inklusive Leer- und Kommentarzeilen, daher etwas höher als in Tabelle 3.1) erreichten
+  MockupKitchen und P&L rund 22.000 Zeilen nach 80 bzw. 124 Tagen, ChartKitchen
+  nach 138 Tagen. Jeder Sprung in der Kurve ist eine Ausbauwelle, die flachen Strecken
+  dazwischen sind Pflege und Pausen.
 - **Wartung wird mit der Zeit zum Hauptteil der Arbeit.** Ordnet man jeden Commit per Stichwort
   der Entwicklung oder der Wartung zu (Fix, Doku, Versionspflege, Audit), steigt der Wartungsanteil
   bei ChartKitchen von 20 % in den ersten 30 Tagen auf 40 % danach, bei P&L von 15 % auf 46 %.

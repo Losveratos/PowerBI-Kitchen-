@@ -109,31 +109,41 @@ TOOLS = [("chartkitchen", "ChartKitchen", TEAL), ("pnl", "P&L Statement", ACC), 
 
 
 def fig_tag0_kumuliert():
-    tl = DATA["timeline_day0"]
-    w, h, x0, x1, top, base = 860, 330, 70, 700, 70, 280
-    dmax = 160
-    cmax = max(len(v) for v in tl.values())
+    tl, loc = DATA["timeline_day0"], DATA["loc_day0"]
+    w, x0, x1, dmax = 860, 80, 620, 160
+    panels = [("Commits (kumuliert)", 80, 250, {k: [[d, i + 1] for i, (d, _) in enumerate(v)] for k, v in tl.items()}, 100, "{:.0f}"),
+              ("Code-Zeilen (netto)", 300, 470, loc, 10000, "{:,.0f}")]
+    h = 520
     sx = lambda d: x0 + (x1 - x0) * d / dmax
-    sy = lambda c: base - (base - top) * c / (cmax * 1.05)
     b = []
+    for title, top, base, series, tick, fmt in panels:
+        vmax = max(v[-1][1] for v in series.values() if v) * 1.05
+        sy = lambda c, top=top, base=base, vmax=vmax: base - (base - top) * c / vmax
+        b.append(f'<text x="{x0}" y="{top-8}" font-size="13" font-weight="700" fill="{INK}">{title}</text>')
+        for d in range(0, dmax + 1, 30):
+            b.append(f'<line x1="{sx(d):.1f}" y1="{top}" x2="{sx(d):.1f}" y2="{base}" stroke="{GRID}"/>')
+        for c in range(0, int(vmax) + 1, tick):
+            b.append(f'<text x="{x0-8}" y="{sy(c)+4:.1f}" font-size="11" text-anchor="end" fill="{SOFT}">{fmt.format(c).replace(",", ".")}</text>')
+        b.append(f'<line x1="{x0}" y1="{base}" x2="{x1}" y2="{base}" stroke="{INK}"/>')
+        ends = []
+        for key, name, col in TOOLS:
+            v = series.get(key) or []
+            if not v:
+                continue
+            pts = [f"{sx(0):.1f},{sy(0):.1f}"] + [f"{sx(d):.1f},{sy(c):.1f}" for d, c in v]
+            b.append(f'<polyline fill="none" stroke="{col}" stroke-width="2.3" stroke-linejoin="round" points="{" ".join(pts)}"/>')
+            b.append(f'<circle cx="{sx(v[-1][0]):.1f}" cy="{sy(v[-1][1]):.1f}" r="3.5" fill="{col}"/>')
+            ends.append([sy(v[-1][1]) + 4, sx(v[-1][0]), name, col, fmt.format(v[-1][1]).replace(",", ".")])
+        ends.sort()
+        for i in range(1, len(ends)):  # Beschriftungen nicht übereinander
+            ends[i][0] = max(ends[i][0], ends[i - 1][0] + 14)
+        for y, x, name, col, val in ends:
+            b.append(f'<line x1="{x+5:.1f}" y1="{y-4:.1f}" x2="{x1+14}" y2="{y-4:.1f}" stroke="{col}" stroke-width="0.8" stroke-dasharray="2 2"/>'
+                     f'<text x="{x1+18}" y="{y:.1f}" font-size="12" fill="{col}" font-weight="700">{html.escape(name)} · {val}</text>')
     for d in range(0, dmax + 1, 30):
-        b.append(f'<line x1="{sx(d):.1f}" y1="{top}" x2="{sx(d):.1f}" y2="{base}" stroke="{GRID}"/>'
-                 f'<text x="{sx(d):.1f}" y="{base+18}" font-size="11" text-anchor="middle" fill="{SOFT}">Tag {d}</text>')
-    for c in range(0, cmax + 1, 100):
-        b.append(f'<text x="{x0-8}" y="{sy(c)+4:.1f}" font-size="11" text-anchor="end" fill="{SOFT}">{c}</text>')
-    b.append(f'<line x1="{x0}" y1="{base}" x2="{x1}" y2="{base}" stroke="{INK}"/>')
-    for key, name, col in TOOLS:
-        v = tl[key]
-        pts, n = [f"{sx(0):.1f},{sy(0):.1f}"], 0
-        for d, _ in v:
-            n += 1
-            pts.append(f"{sx(d):.1f},{sy(n):.1f}")
-        b.append(f'<polyline fill="none" stroke="{col}" stroke-width="2.5" stroke-linejoin="round" points="{" ".join(pts)}"/>')
-        ex, ey = sx(v[-1][0]), sy(len(v)) + {"pnl": 12, "mockupkitchen": -6}.get(key, 0)
-        b.append(f'<circle cx="{sx(v[-1][0]):.1f}" cy="{sy(len(v)):.1f}" r="3.5" fill="{col}"/>'
-                 f'<text x="{ex+8:.1f}" y="{ey+4:.1f}" font-size="12" fill="{col}" font-weight="700">{html.escape(name)} · {len(v)}</text>')
-    return svg(w, h, "".join(b), "Jedes Werkzeug ab Tag 0: Wie die Arbeit verläuft",
-               "Kumulierte Commits ab dem ersten Commit des jeweiligen Werkzeugs · bis 19.12.2026")
+        b.append(f'<text x="{sx(d):.1f}" y="{h-30}" font-size="11" text-anchor="middle" fill="{SOFT}">Tag {d}</text>')
+    return svg(w, h, "".join(b), "Jedes Werkzeug ab Tag 0: Commits und Code-Zeilen",
+               "Ab dem ersten Commit des jeweiligen Werkzeugs · Code-Zeilen: hinzugefügt minus gelöscht, ohne Tests und Fremdcode · bis 19.12.2026")
 
 
 def fig_tag0_wartung():

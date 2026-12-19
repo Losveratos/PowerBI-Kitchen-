@@ -68,4 +68,24 @@ for k in ['chartkitchen','pnl','mockupkitchen','fabscan','gantt']:
     t0=min(c['t'] for c in cs)
     timeline[k]=sorted([[int((c['t']-t0)//86400), 1 if MAINT.search(c['s']) else 0] for c in cs])
 res['timeline_day0']=timeline
+
+# Code-Zeilen je Werkzeug ab Tag 0 (netto hinzugefuegt minus geloescht, Quellcode ohne Tests/Build/Fremdcode)
+CODE={'chartkitchen':(r'^ibcsInspiredChartDeck/src/.*\.ts$',),'pnl':(r'^pnlByDatenWG/src/.*\.ts$',),
+      'gantt':(r'^dataKitchenGantt/src/.*\.ts$',),'mockupkitchen':(r'^assets/mockup/.*\.(m?js)$',),
+      'fabscan':(r'^fabric-app-scanner/.*\.(py|m?js)$',)}
+ns=subprocess.run(['git','-C',repo,'log',REV,'--no-merges','--reverse','--format=@@%at','--numstat'],capture_output=True,text=True).stdout
+loc={}
+for k,(rx,) in CODE.items():
+    r=re.compile(rx); t0=None; tot=0; series=[]
+    for block in ns.split('@@')[1:]:
+        lines=block.strip().split('\n'); t=int(lines[0]); d=0
+        for l in lines[1:]:
+            parts=l.split('\t')
+            if len(parts)==3 and parts[0]!='-' and r.search(parts[2]) and not re.search(r'(/test|/tests/|vendor|/dist/)',parts[2]):
+                d+=int(parts[0])-int(parts[1])
+        if d:
+            if t0 is None: t0=t
+            tot+=d; series.append([int((t-t0)//86400),tot])
+    loc[k]=series
+res['loc_day0']=loc
 print(json.dumps(res,indent=1))

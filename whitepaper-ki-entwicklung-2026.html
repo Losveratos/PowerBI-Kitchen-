@@ -321,11 +321,12 @@ pre{max-width:100%;overflow-x:auto;}
 <h3 id="jedes-werkzeug-ab-tag-0-entwicklung-und-wartung-im-vergleich">3.2 Jedes Werkzeug ab Tag 0: Entwicklung und Wartung im Vergleich</h3>
 <p>Legt man alle Werkzeuge auf eine gemeinsame Zeitachse, die beim jeweils ersten Commit mit Tag 0 beginnt, werden sie vergleichbar. Zwei Muster zeigen sich. <span class="ev ev-M">M</span></p>
 <figure>
-<img src="whitepaper-2026/abb/fig-tag0-kumuliert.svg" alt="Abb. 1: Kumulierte Commits je Werkzeug ab dem ersten Commit (Tag 0)." />
-<figcaption aria-hidden="true">Abb. 1: Kumulierte Commits je Werkzeug ab dem ersten Commit (Tag 0).</figcaption>
+<img src="whitepaper-2026/abb/fig-tag0-kumuliert.svg" alt="Abb. 1: Kumulierte Commits und Code-Zeilen je Werkzeug ab dem ersten Commit (Tag 0)." />
+<figcaption aria-hidden="true">Abb. 1: Kumulierte Commits und Code-Zeilen je Werkzeug ab dem ersten Commit (Tag 0).</figcaption>
 </figure>
 <ul>
 <li><strong>Steiler Start, dann Plateaus mit Wellen.</strong> ChartKitchen erreichte in den ersten zehn Tagen 114 Commits, danach wächst es in Schüben: einer Audit-Welle im Oktober, einer Vorlagen-Welle im November. P&amp;L zeigt dasselbe Muster, nur flacher. MockupKitchen wächst bis heute gleichmäßig, es ist noch in der Aufbauphase.</li>
+<li><strong>Code wächst in Schüben, nicht gleichmäßig.</strong> Gemessen in Code-Zeilen (hinzugefügt minus gelöscht, inklusive Leer- und Kommentarzeilen, daher etwas höher als in Tabelle 3.1) erreichten MockupKitchen und P&amp;L rund 22.000 Zeilen nach 80 bzw. 124 Tagen, ChartKitchen nach 138 Tagen. Jeder Sprung in der Kurve ist eine Ausbauwelle, die flachen Strecken dazwischen sind Pflege und Pausen.</li>
 <li><strong>Wartung wird mit der Zeit zum Hauptteil der Arbeit.</strong> Ordnet man jeden Commit per Stichwort der Entwicklung oder der Wartung zu (Fix, Doku, Versionspflege, Audit), steigt der Wartungsanteil bei ChartKitchen von 20 % in den ersten 30 Tagen auf 40 % danach, bei P&amp;L von 15 % auf 46 %. MockupKitchen liegt nach 30 Tagen bei 20 %, weil dort noch Funktionen dazukommen. <span class="ev ev-S">S</span></li>
 </ul>
 <figure>
