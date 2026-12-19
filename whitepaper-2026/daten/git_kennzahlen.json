@@ -5812,5 +5812,55 @@
   "talkshow": 2594,
   "klima": 17204,
   "dwgcli": 24951
+ },
+ "largest_file": {
+  "chartkitchen": {
+   "datei": "ibcsInspiredChartDeck/src/visual.ts",
+   "zeilen": 22455,
+   "anteil": 0.893,
+   "dateien": 2
+  },
+  "pnl": {
+   "datei": "pnlByDatenWG/src/visual.ts",
+   "zeilen": 10637,
+   "anteil": 0.682,
+   "dateien": 11
+  },
+  "gantt": {
+   "datei": "dataKitchenGantt/src/gantt.ts",
+   "zeilen": 2566,
+   "anteil": 0.764,
+   "dateien": 4
+  },
+  "mockupkitchen": {
+   "datei": "assets/mockup/sketches.js",
+   "zeilen": 4687,
+   "anteil": 0.242,
+   "dateien": 33
+  },
+  "fabscan": {
+   "datei": "fabric-app-scanner/fabscan/herkunft.py",
+   "zeilen": 872,
+   "anteil": 0.141,
+   "dateien": 22
+  },
+  "talkshow": {
+   "datei": "talkshow-explorer.html",
+   "zeilen": 716,
+   "anteil": 0.276,
+   "dateien": 17
+  },
+  "klima": {
+   "datei": "whitepaper-strommix.js",
+   "zeilen": 4292,
+   "anteil": 0.249,
+   "dateien": 19
+  },
+  "dwgcli": {
+   "datei": "app/templates/DwgShell.tsx",
+   "zeilen": 1801,
+   "anteil": 0.072,
+   "dateien": 109
+  }
  }
 }

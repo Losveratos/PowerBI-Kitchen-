@@ -1,0 +1,91 @@
+From f4fa6ed89dc2b11841da5301f290b0331422ee6a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 19 Dec 2026 20:39:53 +0000
+Subject: [PATCH] pnl: Sparkline-Label Jan 1 px einruecken, shot.js-Toleranz am
+ linken Rand zurueckgenommen
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VMPzbP7MZTBYvstij7595S
+---
+ pnlByDatenWG/BACKLOG.md    | 3 ---
+ pnlByDatenWG/CHANGELOG.md  | 8 ++++++++
+ pnlByDatenWG/src/visual.ts | 4 +++-
+ pnlByDatenWG/test/shot.js  | 9 +++------
+ 4 files changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/pnlByDatenWG/BACKLOG.md b/pnlByDatenWG/BACKLOG.md
+index e6c7c2aa..f33300b1 100644
+--- a/pnlByDatenWG/BACKLOG.md
++++ b/pnlByDatenWG/BACKLOG.md
+@@ -69,9 +69,6 @@ Produktverantwortlichen (29.10.2026): Farbsemantik des Sankey bleibt vorerst, wi
+   Tinte der Karten; die Mega-Tabelle zeichnet ihn in der Vordergrundfarbe.
+ - **`data-fixed` und dwg CLI (Review 28.11.2026):** seit dem Review heißt 1 „ein fester Wert bestimmt
+   den Maßstab der Einheit“ (alle Marken einer Mega-Tabelle). Mit der CLI abstimmen, ob sie das so liest.
+-- **Sparkline-Label „Jan“ (p6):** der Glyph „J“ steht 1 px vor dem SVG; `test/shot.js` duldet den
+-  Überhang am linken Rand (bis 1,5 px). Ein echter Fix (Label 1 px einrücken) ändert jede Stufe mit
+-  Sparkline und wartet auf eine Runde mit Notationskorrekturen.
+ - **Mindestschrift im Baum:** die Prüfung, ob 10 px passen, ist eine Schätzung (0,56 × Schriftgröße je
+   Zeichen); eine Messung am eingehängten SVG wäre genauer.
+ - **Ring in engen Karten:** In der kompakten 11A-Karte (600 × 742) streift der Ring um 19,2 die
+diff --git a/pnlByDatenWG/CHANGELOG.md b/pnlByDatenWG/CHANGELOG.md
+index fb439576..dd1a176b 100644
+--- a/pnlByDatenWG/CHANGELOG.md
++++ b/pnlByDatenWG/CHANGELOG.md
+@@ -1,5 +1,13 @@
+ # Changelog — P&L Statement byDatenWG
+ 
++## Unveröffentlicht (noch ohne Versionsnummer)
++
++- **Sparkline-Label „Jan“ eingerückt:** das erste Monatslabel der Sparkline steht 1 px (mit der Schrift
++  skaliert) statt 0 px vom linken Rand, der Glyph „J“ von Segoe UI ragt nicht mehr aus dem SVG.
++  `test/shot.js` prüft wieder alle Labels mit 0,5 px Toleranz (keine Sonderregel mehr für den linken Rand).
++  DOM-Vergleich aller 156 Stufen von `test/test.html` gegen das Bundle von main: nur p6 weicht ab, und
++  dort nur `x="0"` → `x="1"`.
++
+ ## 1.12.0.0 (2026-12-04): Hinweis ohne Rechenvorzeichen, Leerzustand für Leser
+ 
+ UX-Review vom 03.12.2026, Auftrag F (PL-2), in Power BI Desktop abgenommen. Keine neue Eigenschaft, keine neue
+diff --git a/pnlByDatenWG/src/visual.ts b/pnlByDatenWG/src/visual.ts
+index 5eca4dec..1116a7d4 100644
+--- a/pnlByDatenWG/src/visual.ts
++++ b/pnlByDatenWG/src/visual.ts
+@@ -7805,7 +7805,9 @@ export class Visual implements IVisual {
+         if (node.series.fc) { line(node.series.fc, C.ac, "3,2", 1.2); }
+         if (node.series.ac) { line(node.series.ac, C.ac, null, 1.6); }
+         const l0 = document.createElementNS(ns, "text");
+-        l0.setAttribute("x", "0"); l0.setAttribute("y", String(h / 2));
++        // inset by 1 px (scaled with the 8 px label): the first glyph's left side bearing
++        // ("J" of "Jan" in Segoe UI) would otherwise reach 1 px left of the svg
++        l0.setAttribute("x", String(this.k(1))); l0.setAttribute("y", String(h / 2));
+         l0.setAttribute("font-size", String(lfs)); l0.setAttribute("font-family", FONT); l0.setAttribute("fill", C.soft);
+         l0.textContent = this.monthLabel(months[0]);
+         const l1 = document.createElementNS(ns, "text");
+diff --git a/pnlByDatenWG/test/shot.js b/pnlByDatenWG/test/shot.js
+index 38e21336..258d522a 100644
+--- a/pnlByDatenWG/test/shot.js
++++ b/pnlByDatenWG/test/shot.js
+@@ -11,18 +11,15 @@ catch { ({ chromium } = require("/opt/node22/lib/node_modules/playwright")); }
+     page.on("pageerror", e => { errors++; console.log("[pageerror]", e.message); });
+     await page.goto("file://" + __dirname + "/test.html");
+     await page.waitForTimeout(600);
+-    // geometry check: no SVG label may be clipped by its svg viewport. 1.10: a label set at x = 0
+-    // (sparkline month "Jan" in p6) reports the side bearing of its first glyph: the "J" of Segoe UI
+-    // has its box 1.0 px left of the pen position at 8 px. That overhang (up to 1.5 px, only for a
+-    // label that starts at its viewport edge) is the font, not the layout; everything else keeps 0.5 px
++    // geometry check: no SVG label may be clipped by its svg viewport (0.5 px tolerance). The
++    // sparkline's first month label is inset 1 px, so "J" of "Jan" no longer overhangs the left edge
+     const clipped = await page.evaluate(() => {
+         const bad = [];
+         document.querySelectorAll("svg text").forEach(t => {
+             const svg = t.ownerSVGElement;
+             const b = t.getBBox();
+             const w = parseFloat(svg.getAttribute("width"));
+-            const atEdge = (t.getAttribute("text-anchor") || "start") === "start" && parseFloat(t.getAttribute("x") || "1") === 0;
+-            if (b.x < (atEdge ? -1.5 : -0.5) || b.x + b.width > w + 0.5) { bad.push(t.textContent + " (" + b.x.toFixed(1) + ")"); }
++            if (b.x < -0.5 || b.x + b.width > w + 0.5) { bad.push(t.textContent + " (" + b.x.toFixed(1) + ")"); }
+         });
+         return bad;
+     });
+-- 
+2.43.0
+

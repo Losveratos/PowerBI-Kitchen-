@@ -31,6 +31,9 @@ FALL = {
     "juli": dict(sloc={"chartkitchen": JUL}, hours=(33, 45), tools=180),
     "portfolio": dict(sloc=PRODUKTE, hours=H_PORT, tools=700),
     "portfolio_mit_stories": dict(sloc={**PRODUKTE, **STORIES}, hours=H_PORT, tools=700),
+    # Gegenprobe ohne dwg cli (eigenes Repo): ohne dessen Zeilen und Zeitstempel-Stunden; Obergrenze bleibt die Eigenangabe
+    "portfolio_ohne_dwg": dict(sloc={k: v for k, v in PRODUKTE.items() if k != "dwgcli"},
+                               hours=(round(gk["since_jul16"]["est_hours"]), 305), tools=700),
 }
 RATE = {"intern": 100, "extern": 250}
 
@@ -57,7 +60,9 @@ def invest(hours, rate, tools):
     return hours * rate + tools
 
 
-out = {"eingaben": dict(sloc_juli=JUL, produkte=PRODUKTE, stories=STORIES, stunden_portfolio=H_PORT)}
+out = {"eingaben": dict(sloc_juli=JUL, produkte=PRODUKTE, stories=STORIES, stunden_portfolio=H_PORT,
+                        zeilen_je_stunde_juli=[round(JUL / h) for h in reversed(FALL["juli"]["hours"])],
+                        zeilen_je_stunde_portfolio=[round(sum(PRODUKTE.values()) / h) for h in reversed(H_PORT)])}
 for fall, f in FALL.items():
     res = {}
     for method in ("cocomo", "fp"):

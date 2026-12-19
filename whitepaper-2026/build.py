@@ -49,7 +49,9 @@ def fig_monate():
         b.append(f'<text x="24" y="{(top+base)/2+4:.0f}" font-size="13" font-weight="700" fill="{col}">{label}</text>')
         if band:
             b.append(f'<rect x="{x0+step*2}" y="{sy(band[1]):.1f}" width="{x1-x0-step*2}" height="{sy(band[0])-sy(band[1]):.1f}" fill="{ACC}" opacity="0.12"/>'
-                     f'<text x="{x1-4}" y="{sy(band[1])-4:.1f}" font-size="11" text-anchor="end" fill="{ACC}">Eigenangabe 50–60 h ab Juli</text>')
+                     f'<rect x="24" y="{(top+base)/2+14:.0f}" width="12" height="10" fill="{ACC}" opacity="0.18"/>'
+                     f'<text x="40" y="{(top+base)/2+23:.0f}" font-size="11" fill="{ACC}">Eigenangabe</text>'
+                     f'<text x="40" y="{(top+base)/2+37:.0f}" font-size="11" fill="{ACC}">50–60 h ab Juli</text>')
         b.append(f'<line x1="{x0}" y1="{base}" x2="{x1}" y2="{base}" stroke="{INK}"/>')
         for i, k in enumerate(keys):
             v = months[k][field]
@@ -61,39 +63,35 @@ def fig_monate():
         i = keys.index(k); x = x0 + step * i
         b.append(f'<line x1="{x:.1f}" y1="66" x2="{x:.1f}" y2="318" stroke="{SOFT}" stroke-dasharray="3 3"/>'
                  f'<text x="{x+4:.1f}" y="76" font-size="11" fill="{SOFT}">{lab}</text>')
-    return svg(w, h, "".join(b), "Die Stunden bleiben bei rund 40 im Monat, die Commits springen im November",
-               "Commits ohne Merges und Stunden laut Zeitstempeln je Monat · Dezember bis 19.12. · gestrichelt: Wechsel der Arbeitsweise")
+    return svg(w, h, "".join(b), "Die Stunden schwanken zwischen 32 und 63 im Monat, die Commits springen im November",
+               "Website-Repo ohne dwg cli · Commits ohne Merges, Stunden laut Zeitstempeln · Dezember bis 19.12. · gestrichelt: Wechsel der Arbeitsweise")
+
+
+VALID = [("Mai bis Juli", 66, 20, 0.30, 0.21, 0.42, 0.29, 0.17), ("August, September", 37, 11, 0.30, 0.17, 0.46, 0.32, 0.28),
+         ("Oktober bis Dezember", 47, 15, 0.32, 0.20, 0.46, 0.19, 0.28)]  # aus daten/validierung.txt
 
 
 def fig_typen():
-    """V5: Commit-Typen je Monat (100 %), Juli-Sprint getrennt."""
-    m = DATA["monthly"]
-    rows = [("Mai–Jun", [m["2026-05"], m["2026-06"]]), ("Jul", [m["2026-07"]]), ("Aug", [m["2026-08"]]), ("Sep", [m["2026-09"]]),
-            ("Okt*", [m["2026-10"]]), ("Nov", [m["2026-11"]]), ("Dez", [m["2026-12"]])]
-    w, x0, x1 = 860, 150, 760
-    h = 100 + len(rows) * 34 + 30
-    cols = (("F", "Funktion bauen", NAVY), ("W", "Fehler beheben, prüfen, dokumentieren", ACC), ("R", "Release und Status", GREY))
+    """Abb. 6: Wartungsanteil je Zeitraum, Handstichprobe mit Intervall gegen Heuristik."""
+    w, h, x0, x1 = 860, 300, 250, 800
+    sc = lambda v: x0 + (x1 - x0) * v / 0.6
     b = []
-    lx = 24
-    for k, lab, col in cols:
-        b.append(f'<rect x="{lx}" y="66" width="12" height="12" fill="{col}"/><text x="{lx+17}" y="76" font-size="12" fill="{INK}">{lab}</text>')
-        lx += 30 + len(lab) * 6.6
-    for i, (lab, ms) in enumerate(rows):
-        y = 100 + i * 34
-        n = sum(x["commits"] for x in ms)
-        t = {k: sum(x["types"][k] for x in ms) for k in "FWR"}
-        b.append(f'<text x="24" y="{y+15}" font-size="12.5" fill="{INK}">{lab}</text>')
-        xx = x0
-        for k, _, col in cols:
-            ww = (x1 - x0) * t[k] / n
-            b.append(f'<rect x="{xx:.1f}" y="{y}" width="{ww:.1f}" height="22" fill="{col}"/>')
-            if ww > 34:
-                b.append(f'<text x="{xx+ww/2:.1f}" y="{y+15}" font-size="11" text-anchor="middle" fill="#FFFFFF">{100*t[k]/n:.0f} %</text>')
-            xx += ww
-        b.append(f'<text x="{x1+8}" y="{y+15}" font-size="11" fill="{SOFT}">n = {n}</text>')
-    b.append(f'<text x="24" y="{h-14}" font-size="11" fill="{SOFT}">* ab Oktober viele Squash-Merges: Fixes verschwinden in zusammengefassten Commits. Heuristik erkennt Wartung eher zu selten (Trefferquote 0,65).</text>')
-    return svg(w, h, "".join(b), "Pflegen und Prüfen nimmt zu: von gut einem Fünftel auf ein Drittel bis zwei Fünftel",
-               "Anteil der Commits je Typ und Monat · Einordnung per Betreffzeile, validiert an 150 Commits · PowerBI-Kitchen 2026")
+    for t in range(0, 61, 10):
+        b.append(f'<line x1="{sc(t/100):.1f}" y1="78" x2="{sc(t/100):.1f}" y2="226" stroke="{GRID}"/>'
+                 f'<text x="{sc(t/100):.1f}" y="244" font-size="11" text-anchor="middle" fill="{SOFT}">{t} %</text>')
+    for i, (lab, n, _, ph, lo, hi, heur_s, heur_all) in enumerate(VALID):
+        y = 104 + i * 48
+        b.append(f'<text x="24" y="{y+4}" font-size="13" fill="{INK}">{lab}</text>'
+                 f'<text x="24" y="{y+20}" font-size="11" fill="{SOFT}">Stichprobe n = {n}</text>'
+                 f'<line x1="{sc(lo):.1f}" y1="{y}" x2="{sc(hi):.1f}" y2="{y}" stroke="{NAVY}" stroke-width="3" opacity="0.35" stroke-linecap="round"/>'
+                 f'<circle cx="{sc(ph):.1f}" cy="{y}" r="6" fill="{NAVY}"/>'
+                 f'<text x="{sc(ph):.1f}" y="{y-11}" font-size="11.5" text-anchor="middle" font-weight="700" fill="{INK}">{100*ph:.0f} %</text>'
+                 f'<circle cx="{sc(heur_all):.1f}" cy="{y}" r="5" fill="#FFFFFF" stroke="{ACC}" stroke-width="2"/>')
+    ly = h - 26
+    b.append(f'<circle cx="30" cy="{ly-4}" r="6" fill="{NAVY}"/><text x="42" y="{ly}" font-size="11.5" fill="{INK}">von Hand eingeordnet (Linie: 95-%-Intervall)</text>'
+             f'<circle cx="350" cy="{ly-4}" r="5" fill="#FFFFFF" stroke="{ACC}" stroke-width="2"/><text x="362" y="{ly}" font-size="11.5" fill="{INK}">laut Heuristik, alle Commits des Zeitraums (Trefferquote schwankt)</text>')
+    return svg(w, h, "".join(b), "Rund ein Drittel der Commits ist Wartung, im Sommer wie im Herbst",
+               "Anteil der Wartungs-Commits (Fehler beheben, prüfen, dokumentieren) je Zeitraum · PowerBI-Kitchen 2026 · daten/validierung.txt")
 
 
 def fig_hebel():
@@ -219,17 +217,21 @@ def fig_tag0_kumuliert():
                "Ab dem ersten Commit des jeweiligen Werkzeugs · Code-Zeilen: hinzugefügt minus gelöscht, ohne Tests und Fremdcode · bis 19.12.2026")
 
 
+STATUS2 = {"chartkitchen": "steigt", "pnl": "steigt", "mockupkitchen": "fällt, evtl. Messartefakt",
+           "dwgcli": "n links zu klein", "klima": "n rechts zu klein"}
+
+
 def fig_tag0_wartung():
     """V1: Wartungsanteil in %, Tag 0–29 gegen ab Tag 30, gemeinsame Skala, alle Richtungen sichtbar."""
     ms = DATA["maint_split_day30"]
     tools = [t for t in TOOLS if t[0] in ("chartkitchen", "pnl", "mockupkitchen", "dwgcli", "klima")]
     w, h = 860, 400
-    xa, xb, top, base = 300, 560, 90, 340
+    xa, xb, top, base = 270, 500, 90, 340
     sy = lambda p: base - (base - top) * p / 60
     b = []
     for p in range(0, 61, 10):
-        b.append(f'<line x1="{xa-40}" y1="{sy(p):.1f}" x2="{xb+40}" y2="{sy(p):.1f}" stroke="{GRID}"/>'
-                 f'<text x="{xa-48}" y="{sy(p)+4:.1f}" font-size="11" text-anchor="end" fill="{SOFT}">{p} %</text>')
+        b.append(f'<line x1="{xa}" y1="{sy(p):.1f}" x2="{xb}" y2="{sy(p):.1f}" stroke="{GRID}"/>'
+                 f'<text x="{xa+5}" y="{sy(p)-3:.1f}" font-size="10" fill="{SOFT}">{p} %</text>')
     for x, lab in ((xa, "Tag 0 bis 29"), (xb, "ab Tag 30")):
         b.append(f'<line x1="{x}" y1="{top-6}" x2="{x}" y2="{base}" stroke="{INK}"/>'
                  f'<text x="{x}" y="{base+20}" font-size="12.5" font-weight="700" text-anchor="middle" fill="{INK}">{lab}</text>')
@@ -240,15 +242,15 @@ def fig_tag0_wartung():
         b.append(f'<line x1="{xa}" y1="{sy(pa):.1f}" x2="{xb}" y2="{sy(pc):.1f}" stroke="{col}" stroke-width="2.5"/>'
                  f'<circle cx="{xa}" cy="{sy(pa):.1f}" r="5" fill="{col}"/><circle cx="{xb}" cy="{sy(pc):.1f}" r="5" fill="{col}"/>')
         left.append([sy(pa) + 4, f"{name} {pa:.0f} % (n = {a['n']})", col])
-        right.append([sy(pc) + 4, f"{pc:.0f} % (n = {c['n']}) {'↑' if pc > pa else '↓'}", col])
+        right.append([sy(pc) + 4, f"{pc:.0f} % (n = {c['n']}) · {STATUS2[key]}", col])
     for arr, x, anchor in ((left, xa - 12, "end"), (right, xb + 12, "start")):
         arr.sort()
         for i in range(1, len(arr)):
             arr[i][0] = max(arr[i][0], arr[i - 1][0] + 14)
         for y, t, col in arr:
-            b.append(f'<text x="{x if anchor == "start" else x-60}" y="{y:.1f}" font-size="11.5" text-anchor="{anchor}" fill="{col}" font-weight="700">{html.escape(t)}</text>')
-    b.append(f'<text x="24" y="{h-14}" font-size="11" fill="{SOFT}">Wartung = Fehler beheben, prüfen/testen, dokumentieren. Heuristik über die Betreffzeile, Holdout: Präzision 1,0, Trefferquote 0,65 (eher zu niedrig).</text>')
-    return svg(w, h, "".join(b), "Wartungsanteil: steigt bei den zwei ältesten Produkten, fällt bei den jüngeren",
+            b.append(f'<text x="{x}" y="{y:.1f}" font-size="11.5" text-anchor="{anchor}" fill="{col}" font-weight="700">{html.escape(t)}</text>')
+    b.append(f'<text x="24" y="{h-14}" font-size="11" fill="{SOFT}">Heuristik über die Betreffzeile, an 150 Commits geprüft: Präzision 0,88, Trefferquote 0,76; ab Oktober erkennt sie Wartung seltener.</text>')
+    return svg(w, h, "".join(b), "Wartungsanteil steigt bei den zwei ältesten Produkten, sonst kein klares Bild",
                "Anteil der Wartungs-Commits in den ersten 30 Tagen und danach, je Werkzeug ab dem ersten Commit")
 
 
@@ -281,9 +283,9 @@ def build_html():
     s = DATA["ALL"]
     p = HEBEL["portfolio"]["cocomo_50"]; j = HEBEL["juli"]["cocomo_50"]
     lev = lambda r: f'{min(r["hebel_intern"][0], r["hebel_extern"][0]):.0f}–{max(r["hebel_intern"][1], r["hebel_extern"][1]):.0f}'
-    ai = (s["ai_author_or_coauthor"] + DATA["dwgcli"]["ai_author_or_coauthor"]) / (s["commits"] + DATA["dwgcli"]["commits"])
+    ai = s["ai_author_or_coauthor"] / s["commits"]
     facts = [(f'{s["commits"] + DATA["dwgcli"]["commits"]:,}'.replace(",", ".") + " Commits", f"in zwei Repos, {100*ai:.0f} % mit KI-Agent als Autor oder Co-Autor"),
-             ("~40 h / Monat", "Steuerungszeit laut Zeitstempeln (Eigenangabe 50–60 h)"),
+             ("~48 h / Monat", "seit Juli laut Zeitstempeln (Eigenangabe 50–60 h)"),
              (lev(p) + "×", f"Kostenhebel seit Juli, gleich gerechnet (Juli: {lev(j)}×)"),
              ("83 → 197", "Render-Testfälle ChartKitchen, dazu Audits und Desktop-Abnahmen")]
     facts_html = "\n".join(f'  <div class="fact"><div class="n">{n}</div><div class="l">{l}</div></div>' for n, l in facts)
@@ -300,7 +302,30 @@ def build_html():
 <link rel="stylesheet" href="assets/fonts/fraunces/fraunces.css">
 <link rel="stylesheet" href="assets/fonts/geist/geist.css">
 <link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
-<style>{v1_css()}</style>
+<style>{v1_css()}
+@media print {{
+  h2 {{ break-before:auto; margin-top:30px; }}
+  h2#management-summary, h2#anhang-a-kennzahlen-je-fall {{ break-before:page; }}
+  h2, h3 {{ break-after:avoid; }}
+  figure, tr, .fact {{ break-inside:avoid; }}
+  nav.toc {{ display:none; }}
+  .hero {{ padding:8px 0 10px; }}
+  h1.hero-t {{ font-size:30px; margin-bottom:8px; }}
+  .hero-sub {{ font-size:14px; }}
+  .hero-meta {{ margin-top:8px; font-size:10.5px; }}
+  .facts {{ grid-template-columns:repeat(4,1fr); gap:8px; padding:0 0 10px; }}
+  .fact {{ padding:8px 10px; }}
+  .fact .n {{ font-size:18px; }}
+  .fact .l {{ font-size:10px; }}
+  main {{ padding-top:0; }}
+  h2#auf-einer-seite {{ margin-top:6px; }}
+  body {{ font-size:10pt; }}
+  table {{ font-size:9.5pt; }}
+  th, td {{ padding:4px 8px !important; line-height:1.35; }}
+  figure {{ margin:12px 0; }}
+  p, li {{ line-height:1.5; }}
+}}
+</style>
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="full"></script>
@@ -309,7 +334,7 @@ def build_html():
   <div class="kicker">Whitepaper · Jahresbilanz 2026</div>
   <h1 class="hero-t">Ein Jahr KI-gestützte Entwicklung: Was belegbar ist</h1>
   <p class="hero-sub">Output, Aufwand und Qualität an sechs Produkten, einer Website und Datenstories, gemessen an der Git-Historie und gegen die Forschung geprüft</p>
-  <div class="hero-meta">Michael Tenner · Daten-WG · Dezember 2026 · Entwurf v0.2 · <a href="whitepaper-ki-entwicklung-2026.pdf">Als PDF laden</a> · <a href="ki-entwicklung-zehn-tage.html">Thesenpapier vom Juli</a></div>
+  <div class="hero-meta">Michael Tenner · Daten-WG · Dezember 2026 · Entwurf v0.3 · <a href="whitepaper-ki-entwicklung-2026.pdf">Als PDF laden</a> · <a href="ki-entwicklung-zehn-tage.html">Thesenpapier vom Juli</a></div>
 </header>
 <div class="facts">
 {facts_html}
@@ -321,13 +346,13 @@ def build_html():
 <main>
 {frag}
 <hr>
-<p><em>Entwurf v0.2 · Zahlen Stand 19.12.2026 · Rohdaten und Skript: <code>whitepaper-2026/daten/</code>. Feedback willkommen:
+<p><em>Entwurf v0.3 · Zahlen Stand 19.12.2026 · Rohdaten und Skript: <code>whitepaper-2026/daten/</code>. Feedback willkommen:
 Michael Tenner · <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a></em></p>
 </main>
 <footer><div class="foot-in">
   <span><b>Michael Tenner</b> · Daten-WG · <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a></span>
   <span><a href="whitepaper-2026/whitepaper-ki-entwicklung-2026.md">📄 Dieses Whitepaper als Markdown</a></span>
-  <span>Dezember 2026 · Entwurf v0.2</span>
+  <span>Dezember 2026 · Entwurf v0.3</span>
 </div></footer>
 </body></html>
 """

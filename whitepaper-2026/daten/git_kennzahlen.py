@@ -163,11 +163,12 @@ def loc_series(cs, rx):
     return series
 
 
-def sloc(repo, rev, rx):
+def sloc_files(repo, rev, rx):
+    """Code-Zeilen je Datei (ohne Leer- und Kommentarzeilen)."""
     files = [f for f in git(repo, "ls-tree", "-r", "--name-only", rev).split("\n") if f and rx.search(f) and not EXCLUDE.search(f)]
-    n = 0
+    out = {}
     for f in files:
-        in_block = False
+        n, in_block = 0, False
         for line in git(repo, "show", f"{rev}:{f}").split("\n"):
             s = line.strip()
             if in_block:
@@ -179,7 +180,18 @@ def sloc(repo, rev, rx):
                 in_block = "*/" not in s
                 continue
             n += 1
-    return n
+        out[f] = n
+    return out
+
+
+def sloc(repo, rev, rx):
+    return sum(sloc_files(repo, rev, rx).values())
+
+
+def largest_file(repo, rev, rx):
+    per = sloc_files(repo, rev, rx)
+    f = max(per, key=per.get)
+    return dict(datei=f, zeilen=per[f], anteil=round(per[f] / sum(per.values()), 3), dateien=len(per))
 
 
 def main():
@@ -209,10 +221,11 @@ def main():
             mm[utc(c["t"]).strftime("%Y-%m")][mdl] += 1
     res["models_monthly"] = {k: dict(sorted(v.items(), key=lambda x: -x[1])) for k, v in sorted(mm.items())}
 
-    loc, sl = {}, {}
+    loc, sl, big = {}, {}, {}
     for k, rx in KITCHEN_CODE.items():
         loc[k] = loc_series(cases[k], re.compile(rx))
         sl[k] = sloc(repo, REV_KITCHEN, re.compile(rx))
+        big[k] = largest_file(repo, REV_KITCHEN, re.compile(rx))
     if dwg:
         dc = read_commits(dwg, REV_DWG)
         cases["dwgcli"] = dc
@@ -220,6 +233,7 @@ def main():
         res["dwgcli_since_jul16"] = res["dwgcli"]
         loc["dwgcli"] = loc_series(dc, re.compile(DWG_CODE))
         sl["dwgcli"] = sloc(dwg, REV_DWG, re.compile(DWG_CODE))
+        big["dwgcli"] = largest_file(dwg, REV_DWG, re.compile(DWG_CODE))
     res["timeline_day0"] = {k: timeline(cases[k]) for k in TIMELINE if cases.get(k)}
     res["maint_split_day30"] = {k: maint_split(cases[k]) for k in TIMELINE if cases.get(k)}
     # Juli-Stand von ChartKitchen nach beiden Zählregeln (Thesenpapier: alle Zeilen; hier: ohne Leer-/Kommentarzeilen)
@@ -230,6 +244,7 @@ def main():
                                      raw_lines=sum(len(git(repo, "show", f"{rev_jul}:{f}").splitlines()) for f in ck_files))
     res["loc_day0"] = loc
     res["sloc_now"] = sl
+    res["largest_file"] = big
     print(json.dumps(res, indent=1))
 
 
