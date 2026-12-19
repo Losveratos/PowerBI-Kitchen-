@@ -205,10 +205,10 @@
     'std.done': 'In Standards gebracht: {n} Änderung(en). Strg+Z nimmt alles zurück.', 'std.suffix': ' (Standard)',
     'std.cmp.h': 'Vorher und nachher', 'std.cmp.p': 'Links der eingelesene Bericht, rechts die gerahmte Seite.', 'std.cmp.before': 'Vorher', 'std.cmp.after': 'Nachher',
     'std.undo': 'Rückgängig', 'std.cmp.btn': 'Vorher und nachher', 'std.footer': 'Quelle: {s}',
-    'std.sec': 'Standards', 'std.secHint': 'Prüft Rahmen, Raster, Farben und Visuals gegen den DatenWG-Standard und schlägt Änderungen vor.', 'std.btn': 'In Standards bringen …',
-    'mks.c.existing': 'Bestehendes Projekt', 'mks.c.existing.sub': 'Power-BI-Projekt (PBIP) einlesen und in unsere Standards bringen: Rahmen, Raster, IBCS-Visuals. Das Original bleibt unberührt.',
+    'std.hints': 'Hinweise zum Einlesen', 'std.sec': 'Standards', 'std.secHint': 'Prüft Rahmen, Raster, Farben und Visuals gegen den DatenWG-Standard und schlägt Änderungen vor.', 'std.btn': 'In Standards bringen …',
+    'mks.c.existing': 'Bestehendes Projekt', 'mks.c.existing.sub': 'Power-BI-Projekt (PBIP) oder Fabric App (Rayfin) einlesen und in unsere Standards bringen: Rahmen, Raster, IBCS-Visuals. Das Original bleibt unberührt.',
     'mks.badge.existing': 'neu', 'mks.go.existing': 'Projektordner wählen …', 'mks.x.existing': 'Was passiert beim Einlesen?',
-    'mks.x.existing.t': 'Seiten, Kacheln und Modell kommen aus dem Ordner, die Dateien bleiben auf deinem Rechner. Danach zeigt MockupKitchen, was vom Standard abweicht, und du entscheidest Punkt für Punkt. Fabric Apps (Rayfin) folgen.',
+    'mks.x.existing.t': 'Seiten, Kacheln und Modell kommen aus dem Ordner, die Dateien bleiben auf deinem Rechner. Danach zeigt MockupKitchen, was vom Standard abweicht, und du entscheidest Punkt für Punkt. Bei einer Fabric App (Ordner mit rayfin/rayfin.yml) liest MockupKitchen die Seiten von dwg direkt, eine fremde App genähert aus den DAX-Abfragen und Charts; was unsicher ist, steht als Hinweis da.',
   });
   if (I.dict.en) Object.assign(I.dict.en, {
     'std.h': 'Bring up to DatenWG standards', 'std.p': '{p} page(s), {n} tile(s) from “{r}”. The original project stays as it is, the framed pages are added as new pages.',
@@ -230,10 +230,10 @@
     'std.done': 'Brought up to standard: {n} change(s). Ctrl+Z undoes all of it.', 'std.suffix': ' (standard)',
     'std.cmp.h': 'Before and after', 'std.cmp.p': 'Left the report as read, right the framed page.', 'std.cmp.before': 'Before', 'std.cmp.after': 'After',
     'std.undo': 'Undo', 'std.cmp.btn': 'Before and after', 'std.footer': 'Source: {s}',
-    'std.sec': 'Standards', 'std.secHint': 'Checks frame, grid, colours and visuals against the DatenWG standard and suggests changes.', 'std.btn': 'Bring up to standards …',
-    'mks.c.existing': 'Existing project', 'mks.c.existing.sub': 'Read a Power BI project (PBIP) and bring it up to our standards: frame, grid, IBCS visuals. The original stays untouched.',
+    'std.hints': 'Notes on reading', 'std.sec': 'Standards', 'std.secHint': 'Checks frame, grid, colours and visuals against the DatenWG standard and suggests changes.', 'std.btn': 'Bring up to standards …',
+    'mks.c.existing': 'Existing project', 'mks.c.existing.sub': 'Read a Power BI project (PBIP) or a Fabric app (Rayfin) and bring it up to our standards: frame, grid, IBCS visuals. The original stays untouched.',
     'mks.badge.existing': 'new', 'mks.go.existing': 'Choose project folder …', 'mks.x.existing': 'What happens when reading?',
-    'mks.x.existing.t': 'Pages, tiles and model come from the folder, the files stay on your computer. MockupKitchen then shows what differs from the standard and you decide item by item. Fabric apps (Rayfin) follow.',
+    'mks.x.existing.t': 'Pages, tiles and model come from the folder, the files stay on your computer. MockupKitchen then shows what differs from the standard and you decide item by item. For a Fabric app (folder with rayfin/rayfin.yml) MockupKitchen reads pages built by dwg directly and approximates a third-party app from its DAX queries and charts; anything uncertain is listed as a note.',
   });
 
   const gridIssues = () => { try { return MK.state.pages.reduce((a, p) => a + MK.gridCheck(p).findings.filter(f => f.level !== 'warn').length, 0); } catch (e) { return 0; } };
@@ -253,6 +253,9 @@
   .mkstd .pg{font-size:12.5px;font-weight:600;margin:12px 0 6px;color:var(--ink)}
   .mkstd .arr{color:var(--ink-mute);margin:0 4px}
   .mkstd .tag{font-family:var(--ff-mono,monospace);font-size:11px;padding:1px 6px;border-radius:999px;background:var(--bg,#FAFAF7);border:1px solid var(--line);margin-left:6px;white-space:nowrap}
+  .mkstd details.hints{margin:0 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg-soft,#F6F5F0);font-size:12.5px}
+  .mkstd details.hints summary{cursor:pointer;font-weight:600}
+  .mkstd details.hints ul{margin:6px 0 0;padding-left:18px;color:var(--ink-soft)}
   .mkstd .ok{padding:14px;border:1px dashed var(--line);border-radius:8px;color:var(--ink-soft)}
   .mkstd .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .mkstd .cmp figure{margin:0}
@@ -273,7 +276,7 @@
   document.body.appendChild(dlg);
   dlg.addEventListener('click', e => { if (e.target.closest('[data-close]')) dlg.close(); });
 
-  let res = null, picks = null, before = null, view = 'check', cmpPage = null, reportName = '';
+  let res = null, picks = null, before = null, view = 'check', cmpPage = null, reportName = '', hints = [];
   const keyOf = it => it.type === 'frame' ? 'f:' + it.code : 'i:' + it.page + ':' + it.tile;
 
   function itemText(it) {
@@ -290,6 +293,7 @@
     $('#dlgStdH', dlg).textContent = t('std.h');
     $('#dlgStdP', dlg).textContent = t('std.p', { p: S.pages.length, n, r: reportName || S.name || '' });
     let h = '';
+    if (hints.length) h += `<details class="hints"${hints.some(x => x.code === 'approx') ? ' open' : ''}><summary>${esc(t('std.hints'))} (${hints.length})</summary><ul>${hints.map(x => `<li>${esc(x.text)}</li>`).join('')}</ul></details>`;
     if (!res.counts.total) h = `<p class="ok">${esc(t('std.none'))}</p>`;
     if (res.frame.length) {
       h += `<h3>${esc(t('std.frame'))}<span class="sp"></span></h3><div class="rows">`;
@@ -388,10 +392,12 @@
     // Gerahmte Seiten: neue Seiten im Projekt (Namenszusatz, Herkunft statt pbir-Zuordnung)
     if (n) S.pages.forEach(p => {
       if (p.framedFrom) return;
-      p.framedFrom = Object.assign({ name: p.name }, p.pbir && p.pbir.page ? { page: p.pbir.page } : {});
-      delete p.pbir; p.name = p.name + t('std.suffix');
-      leavesOf(p.layout).forEach(l => { const v = l.visual; if (v && v.pbir) { v.framedFrom = Object.assign({ kind: v.kind }, v.pbir); delete v.pbir; } });
+      p.framedFrom = Object.assign({ name: p.name }, p.pbir && p.pbir.page ? { page: p.pbir.page } : {}, p.rayfin ? { rayfin: p.rayfin } : {});
+      delete p.pbir; delete p.rayfin; p.name = p.name + t('std.suffix');
+      leavesOf(p.layout).forEach(l => { const v = l.visual; if (v && (v.pbir || v.rayfin)) { v.framedFrom = Object.assign({ kind: v.kind }, v.pbir || {}, v.rayfin ? { rayfin: v.rayfin } : {}); delete v.pbir; delete v.rayfin; } });
     });
+    // Fabric App: eigener App-Name, damit `dwg app page` eine neue App neben die alte legt (src/dwg/apps/<name>.ts)
+    if (n && S.source && S.source.rayfin && !S.source.rayfin.framed) { S.name = (S.name || S.source.rayfin.name || 'App') + t('std.suffix'); S.source.rayfin.framed = true; }
     if (only.indexOf('gaps') >= 0) S.pages.forEach(p => { let k = 0; const stuck = {}; for (let guard = 0; guard < 60; guard++) { if (!p.layout || p.layout.type === 'leaf') break; const e = leavesOf(p.layout).find(l => !l.visual && !stuck[l.id]); if (!e) break; if (dropLeaf(p, e.id)) k++; else stuck[e.id] = 1; } if (k) n++; });
     // Raster: gewählt oder schon an (dann ziehen Rahmen, entfernte Slicer und geschlossene Lücken die Kanten nach)
     if (MK.toLattice && (only.indexOf('grid') >= 0 || (S.pixel && S.pixel.mode === 'lattice' && n))) { MK.toLattice(); if (only.indexOf('grid') >= 0) n++; }
@@ -402,6 +408,7 @@
 
   function open(opts) {
     opts = opts || {}; reportName = opts.report || reportName || '';
+    if (opts.hints) hints = opts.hints.slice(); else if (opts.report) hints = [];
     res = check(MK.state, env()); picks = {};
     res.frame.forEach(f => { picks['f:' + f.code] = !(f.code === 'colors' && opts.keepColors); });
     res.pages.forEach(p => p.items.forEach(it => { picks[keyOf(it)] = true; }));
@@ -430,6 +437,8 @@
   async function importDir(dir, o) {
     o = o || {};
     if (/\.SemanticModel$/i.test(dir.name)) throw new Error(t('mks.report.pickParent', { f: dir.name }));
+    // Fabric App (Rayfin): eigener Leser (rayfin-import.js), danach derselbe Dialog
+    if (root.MK_RAYFIN && await root.MK_RAYFIN.isRayfin(dir)) return root.MK_RAYFIN.importDir(dir, o);
     const r = await root.MK_PBIR.readDir(dir);
     if (!r || !r.pages || !r.pages.length) throw new Error('0 pages');
     const tm = o.model === false ? { files: [] } : await tmdlOf(dir);
@@ -450,7 +459,7 @@
     try { return await importDir(dir); } catch (e) { MK.toast(t('mks.report.fail', { msg: e.message || e })); return null; }
   }
 
-  Object.assign(API, { open, compare, frame, importDir, pickAndImport, get before() { return before; } });
+  Object.assign(API, { open, compare, frame, importDir, pickAndImport, tmdlOf, get before() { return before; }, get hints() { return hints.slice(); } });
 
   // Knopf im Reiter Bericht, vor „Stände vergleichen“
   { const anchor = $('#btnDiff'); const sec = anchor && anchor.closest('.section');

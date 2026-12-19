@@ -15,7 +15,7 @@
       start_t: 'Mit Claude bauen', start_s: 'Beschreibe, was entstehen soll. Claude baut die Seiten aus deinem Modell, du korrigierst im Editor.', start_b: 'Claude',
       p_h: 'Projekt öffnen', p_lead: 'Wähle den Ordner deines Power-BI-Projekts (PBIP). MockupKitchen liest das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar.',
       p_open: 'Projekt öffnen (Modell und Seiten)', p_model: 'Nur das Modell laden', p_browse: 'Ordner durchsuchen', p_up: 'Eine Ebene höher', p_pick: 'Diesen Ordner nehmen',
-      p_done: '„{n}“ geöffnet: {p} Seiten{m}', p_doneM: ', Modell mit {t} Tabellen', p_noRep: 'Kein *.Report im Ordner, nur das Modell geladen.', p_nothing: 'Weder *.Report noch *.SemanticModel in diesem Ordner.',
+      p_done: '„{n}“ geöffnet: {p} Seiten{m}', p_doneM: ', Modell mit {t} Tabellen', p_noRep: 'Kein *.Report im Ordner, nur das Modell geladen.', p_nothing: 'Weder *.Report noch *.SemanticModel noch eine Fabric App in diesem Ordner.', p_rayDone: 'Fabric App „{n}“ geöffnet: {p} Seiten ({k})', p_rayApprox: 'genähert', p_rayExact: 'Von dwg gebaute App, exakt über dwg mockup export --app gelesen.', p_rayDwg: 'dwg mockup export ging nicht ({e}), lese die App direkt.',
       p_cur: 'Projektordner: {p}', p_none: 'Noch kein Projektordner gewählt.', p_change: 'Ändern', p_browser: 'Im Browser geht das nicht: Installiere die App, dann liest sie deinen Projektordner direkt. Hier kannst du TMDL-Dateien links in das Datenmodell ziehen.',
       tb_open: 'Projekt öffnen',
       c_ws: 'Workshop-Interview', c_var: 'Layout-Varianten', c_img: 'Seite aus Bild', c_dax: 'DAX vorschlagen', c_ibcs: 'IBCS-Check', c_fix: 'Export prüfen',
@@ -54,7 +54,7 @@
       start_t: 'Build with Claude', start_s: 'Describe what you need. Claude builds the pages from your model, you refine them in the editor.', start_b: 'Claude',
       p_h: 'Open project', p_lead: 'Choose the folder of your Power BI project (PBIP). MockupKitchen reads the semantic model and the existing report pages. Your previous state stays reachable with Ctrl+Z.',
       p_open: 'Open project (model and pages)', p_model: 'Load the model only', p_browse: 'Browse folders', p_up: 'One level up', p_pick: 'Use this folder',
-      p_done: 'Opened “{n}”: {p} pages{m}', p_doneM: ', model with {t} tables', p_noRep: 'No *.Report in the folder, loaded the model only.', p_nothing: 'Neither *.Report nor *.SemanticModel in this folder.',
+      p_done: 'Opened “{n}”: {p} pages{m}', p_doneM: ', model with {t} tables', p_noRep: 'No *.Report in the folder, loaded the model only.', p_nothing: 'Neither *.Report nor *.SemanticModel nor a Fabric app in this folder.', p_rayDone: 'Opened Fabric app “{n}”: {p} pages ({k})', p_rayApprox: 'approximated', p_rayExact: 'App built by dwg, read exactly with dwg mockup export --app.', p_rayDwg: 'dwg mockup export failed ({e}), reading the app directly.',
       p_cur: 'Project folder: {p}', p_none: 'No project folder chosen yet.', p_change: 'Change', p_browser: 'Not possible in the browser: install the app, then it reads your project folder directly. Here you can drag TMDL files into the data model on the left.',
       tb_open: 'Open project',
       c_ws: 'Workshop interview', c_var: 'Layout variants', c_img: 'Page from image', c_dax: 'Suggest DAX', c_ibcs: 'IBCS check', c_fix: 'Check export',
@@ -641,6 +641,8 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
   async function openProject(pth) {
     if (!pth) throw new Error(t('d_proj') + '?');
     const ents = await desktop.fs.readdir(pth);
+    // Fabric App (Rayfin): rayfin/rayfin.yml bzw. packages/frontend
+    if (ents.some(e => e.isDirectory && (e.name === 'rayfin' || e.name === 'packages')) && window.MK_RAYFIN) return openRayfin(pth);
     const hasRep = ents.some(e => e.isDirectory && /\.Report$/i.test(e.name)) || ents.some(e => e.isDirectory && e.name === 'definition');
     const hasSm = ents.some(e => e.isDirectory && /\.SemanticModel$/i.test(e.name));
     if (!hasRep && !hasSm) return t('p_nothing');
@@ -658,6 +660,36 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     MK.toast(msg);
     // Einstieg „Bestehendes Projekt“ (0.16.0): nach dem Einlesen gleich der Dialog „In DatenWG-Standards bringen“
     if (stdNext && window.MK_STD) { stdNext = false; window.MK_STD.open({ report: nm }); }
+    return msg;
+  }
+  // Fabric App: von dwg gebaut → exakt über `dwg mockup export --app … --out -` (Formatbereich und Kachelarten wie dwg),
+  // sonst (fremde App oder dwg fehlt) MK_RAYFIN liest den Ordner, genähert. Danach der Dialog „In DatenWG-Standards bringen“.
+  async function openRayfin(pth) {
+    const dwgApp = await desktop.fs.exists(joinP(pth, 'packages/frontend/src/dwg/apps')).catch(() => false);
+    let r = null;
+    if (dwgApp && desktop.childProcess) {
+      const model = await findModelDir(pth).catch(() => null);
+      const cmd = `${LS.get('dwg', 'dwg')} mockup export --app ${q(pth)} --out - --json` + (model ? ` --model ${q(model)}` : '');
+      const x = await desktop.childProcess.exec(cmd, { cwd: pth, timeout: 120000 }).catch(e => ({ code: -1, stderr: e.message }));
+      try { if (x.code === 0) { const j = JSON.parse(x.stdout); if (j && j.state && Array.isArray(j.state.pages)) r = j; } } catch (e) { r = null; }
+      if (!r) MK.toast(t('p_rayDwg', { e: String(x.stderr || '').trim().split('\n').pop() || x.code }));
+    }
+    let nm, hints, kind;
+    if (r) {
+      MK.state = r.state; const S0 = MK.state;
+      S0.source = Object.assign({}, S0.source || {}, { rayfin: { name: S0.name, kind: 'dwg' } });
+      S0.pages.forEach(p => { p.rayfin = { kind: 'dwg', file: null, page: p.name }; });
+      MK.commit(); if (MK.markClean) MK.markClean();
+      nm = S0.name; kind = 'dwg'; hints = (r.hints || []).map(text => ({ code: 'dwg', text }));
+      hints.unshift({ code: 'dwg', text: t('p_rayExact') });
+    } else {
+      const res = await window.MK_RAYFIN.importDir(fsDir(pth), { open: false });
+      nm = res.name; kind = res.kind; hints = res.hints;
+    }
+    const pn = $('#projName'); if (pn) pn.value = MK.state.name;
+    const msg = t('p_rayDone', { n: nm, p: MK.state.pages.length, k: kind === 'dwg' ? 'dwg' : t('p_rayApprox') });
+    MK.toast(msg);
+    if (window.MK_STD) { stdNext = false; window.MK_STD.open({ report: nm, hints }); }
     return msg;
   }
   // Einstieg „Bestehendes Projekt“: in der Desktop-App über den Projektordner (desktop.fs), sonst wie im Browser

@@ -1,0 +1,16 @@
+table Konto
+
+	column 'Kontoebene 1'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Kontoebene 1
+
+	column 'Kontoebene 2'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Kontoebene 2
+
+	column Kostenart
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Kostenart

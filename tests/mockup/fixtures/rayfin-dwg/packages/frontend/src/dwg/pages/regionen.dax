@@ -1,0 +1,11 @@
+// Abfragen der Seite „Regionen“ ohne Querfilter, zum Prüfen in der DAX-Abfrageansicht.
+// erzeugt von `dwg app page`, nicht von Hand ändern.
+
+// Kachel reg (chartkitchen)
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Region'[Region],
+        "actual", 'Kennzahlen'[Umsatz],
+        "plan", 'Kennzahlen'[Umsatz Plan]
+    )
+ORDER BY 'Region'[Region]

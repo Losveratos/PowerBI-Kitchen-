@@ -1,0 +1,6 @@
+table Kunde
+
+	column Kunde
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Kunde
