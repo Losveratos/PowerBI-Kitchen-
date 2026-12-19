@@ -208,7 +208,7 @@
     'std.hints': 'Hinweise zum Einlesen', 'std.sec': 'Standards', 'std.secHint': 'Prüft Rahmen, Raster, Farben und Visuals gegen den DatenWG-Standard und schlägt Änderungen vor.', 'std.btn': 'In Standards bringen …',
     'mks.c.existing': 'Bestehendes Projekt', 'mks.c.existing.sub': 'Power-BI-Projekt (PBIP) oder Fabric App (Rayfin) einlesen und in unsere Standards bringen: Rahmen, Raster, IBCS-Visuals. Das Original bleibt unberührt.',
     'mks.badge.existing': 'neu', 'mks.go.existing': 'Projektordner wählen …', 'mks.x.existing': 'Was passiert beim Einlesen?',
-    'mks.x.existing.t': 'Seiten, Kacheln und Modell kommen aus dem Ordner, die Dateien bleiben auf deinem Rechner. Danach zeigt MockupKitchen, was vom Standard abweicht, und du entscheidest Punkt für Punkt. Bei einer Fabric App (Ordner mit rayfin/rayfin.yml) liest MockupKitchen die Seiten von dwg direkt, eine fremde App genähert aus den DAX-Abfragen und Charts; was unsicher ist, steht als Hinweis da.',
+    'mks.x.existing.t': 'Seiten, Kacheln und Modell kommen aus dem Ordner, die Dateien bleiben auf deinem Rechner. Danach zeigt MockupKitchen, was vom Standard abweicht, und du entscheidest Punkt für Punkt. Bei einer Fabric App (Ordner mit rayfin/rayfin.yml) liest MockupKitchen die Seiten von dwg direkt, eine fremde App genähert aus den DAX-Abfragen und Charts; was unsicher ist, steht als Hinweis da. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP: in der Claude-App mit „Aus Fabric holen“, sonst mit dwg fabric pull.',
   });
   if (I.dict.en) Object.assign(I.dict.en, {
     'std.h': 'Bring up to DatenWG standards', 'std.p': '{p} page(s), {n} tile(s) from “{r}”. The original project stays as it is, the framed pages are added as new pages.',
@@ -233,7 +233,7 @@
     'std.hints': 'Notes on reading', 'std.sec': 'Standards', 'std.secHint': 'Checks frame, grid, colours and visuals against the DatenWG standard and suggests changes.', 'std.btn': 'Bring up to standards …',
     'mks.c.existing': 'Existing project', 'mks.c.existing.sub': 'Read a Power BI project (PBIP) or a Fabric app (Rayfin) and bring it up to our standards: frame, grid, IBCS visuals. The original stays untouched.',
     'mks.badge.existing': 'new', 'mks.go.existing': 'Choose project folder …', 'mks.x.existing': 'What happens when reading?',
-    'mks.x.existing.t': 'Pages, tiles and model come from the folder, the files stay on your computer. MockupKitchen then shows what differs from the standard and you decide item by item. For a Fabric app (folder with rayfin/rayfin.yml) MockupKitchen reads pages built by dwg directly and approximates a third-party app from its DAX queries and charts; anything uncertain is listed as a note.',
+    'mks.x.existing.t': 'Pages, tiles and model come from the folder, the files stay on your computer. MockupKitchen then shows what differs from the standard and you decide item by item. For a Fabric app (folder with rayfin/rayfin.yml) MockupKitchen reads pages built by dwg directly and approximates a third-party app from its DAX queries and charts; anything uncertain is listed as a note. If the report only lives in the Fabric workspace, fetch it as a PBIP first: in the Claude app with “Get from Fabric”, otherwise with dwg fabric pull.',
   });
 
   const gridIssues = () => { try { return MK.state.pages.reduce((a, p) => a + MK.gridCheck(p).findings.filter(f => f.level !== 'warn').length, 0); } catch (e) { return 0; } };

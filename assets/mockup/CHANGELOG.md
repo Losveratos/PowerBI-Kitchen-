@@ -5,6 +5,12 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
 
 ## Unveröffentlicht
 
+- **Bericht aus dem Fabric-Workspace (Schritt 7):** In der Claude-App gibt es unter „Projekt“ den Abschnitt „Aus Fabric
+  holen“: Workspace und Bericht eintragen, `dwg fabric pull` holt Bericht und Modell mit der fab-Anmeldung als PBIP
+  (nur lesend, Standard-Ziel `~/Projekte/Fabric-<Bericht>`), danach öffnet MockupKitchen den Ordner wie „Projekt öffnen“
+  und zeigt gleich „In DatenWG-Standards bringen“. Workspace und Modell stehen danach schon im Deploy-Bereich, der
+  Deploy läuft mit `--add-only`. Im Browser nennt die Erklärung zu „Bestehendes Projekt“ diesen Weg.
+
 - **Fabric App als Einstieg (Schritt 6, `rayfin-import.js`):** „Bestehendes Projekt“ erkennt einen Rayfin-Ordner
   (`rayfin/rayfin.yml`, `packages/frontend`). Eine von dwg gebaute App liest MockupKitchen direkt aus `src/dwg` (Seiten,
   Lage, Titel, Bindungen, Slicer), in der Claude-App exakt über `dwg mockup export --app … --out -`. Eine fremde App wird
