@@ -1,0 +1,194 @@
+{
+ "chartkitchen": {
+  "commits": 329,
+  "active_days": 40,
+  "est_hours": 83.9,
+  "sessions": 75,
+  "fix_share": 0.064,
+  "first": "2026-07-06",
+  "last": "2026-12-04",
+  "claude_author": 137
+ },
+ "pnl": {
+  "commits": 126,
+  "active_days": 30,
+  "est_hours": 35.0,
+  "sessions": 53,
+  "fix_share": 0.079,
+  "first": "2026-08-01",
+  "last": "2026-12-04",
+  "claude_author": 37
+ },
+ "gantt": {
+  "commits": 16,
+  "active_days": 8,
+  "est_hours": 6.2,
+  "sessions": 10,
+  "fix_share": 0.0,
+  "first": "2026-08-05",
+  "last": "2026-10-30",
+  "claude_author": 9
+ },
+ "mockupkitchen": {
+  "commits": 115,
+  "active_days": 29,
+  "est_hours": 37.7,
+  "sessions": 50,
+  "fix_share": 0.104,
+  "first": "2026-09-18",
+  "last": "2026-12-18",
+  "claude_author": 8
+ },
+ "fabscan": {
+  "commits": 20,
+  "active_days": 8,
+  "est_hours": 6.7,
+  "sessions": 12,
+  "fix_share": 0.0,
+  "first": "2026-11-01",
+  "last": "2026-12-03",
+  "claude_author": 0
+ },
+ "talkshow": {
+  "commits": 3,
+  "active_days": 2,
+  "est_hours": 1.0,
+  "sessions": 3,
+  "fix_share": 0.0,
+  "first": "2026-12-17",
+  "last": "2026-12-18",
+  "claude_author": 0
+ },
+ "klima": {
+  "commits": 69,
+  "active_days": 9,
+  "est_hours": 18.2,
+  "sessions": 14,
+  "fix_share": 0.174,
+  "first": "2026-07-30",
+  "last": "2026-11-22",
+  "claude_author": 68
+ },
+ "whitepaper_v1": {
+  "commits": 37,
+  "active_days": 9,
+  "est_hours": 12.5,
+  "sessions": 16,
+  "fix_share": 0.108,
+  "first": "2026-07-16",
+  "last": "2026-11-22",
+  "claude_author": 36
+ },
+ "website_rest": {
+  "commits": 490,
+  "active_days": 97,
+  "est_hours": 144.5,
+  "sessions": 171,
+  "fix_share": 0.057,
+  "first": "2026-05-12",
+  "last": "2026-12-19",
+  "claude_author": 102
+ },
+ "ALL": {
+  "commits": 1168,
+  "active_days": 131,
+  "est_hours": 309.7,
+  "sessions": 282,
+  "fix_share": 0.072,
+  "first": "2026-05-12",
+  "last": "2026-12-19",
+  "claude_author": 374
+ },
+ "cal_jul6_15": {
+  "commits": 134,
+  "active_days": 9,
+  "est_hours": 33.4,
+  "sessions": 27,
+  "fix_share": 0.075,
+  "first": "2026-07-06",
+  "last": "2026-07-15",
+  "claude_author": 128
+ },
+ "monthly": {
+  "2026-05": {
+   "commits": 65,
+   "active_days": 7,
+   "est_hours": 17.5,
+   "sessions": 12,
+   "fix_share": 0.077,
+   "first": "2026-05-12",
+   "last": "2026-05-25",
+   "claude_author": 0
+  },
+  "2026-06": {
+   "commits": 130,
+   "active_days": 13,
+   "est_hours": 38.0,
+   "sessions": 25,
+   "fix_share": 0.108,
+   "first": "2026-06-04",
+   "last": "2026-06-29",
+   "claude_author": 0
+  },
+  "2026-07": {
+   "commits": 211,
+   "active_days": 20,
+   "est_hours": 58.8,
+   "sessions": 48,
+   "fix_share": 0.1,
+   "first": "2026-07-01",
+   "last": "2026-07-30",
+   "claude_author": 180
+  },
+  "2026-08": {
+   "commits": 145,
+   "active_days": 19,
+   "est_hours": 36.6,
+   "sessions": 41,
+   "fix_share": 0.124,
+   "first": "2026-08-01",
+   "last": "2026-08-31",
+   "claude_author": 121
+  },
+  "2026-09": {
+   "commits": 128,
+   "active_days": 18,
+   "est_hours": 39.6,
+   "sessions": 43,
+   "fix_share": 0.094,
+   "first": "2026-09-01",
+   "last": "2026-09-28",
+   "claude_author": 9
+  },
+  "2026-10": {
+   "commits": 109,
+   "active_days": 22,
+   "est_hours": 32.2,
+   "sessions": 46,
+   "fix_share": 0.046,
+   "first": "2026-10-01",
+   "last": "2026-10-30",
+   "claude_author": 37
+  },
+  "2026-11": {
+   "commits": 314,
+   "active_days": 18,
+   "est_hours": 63.2,
+   "sessions": 40,
+   "fix_share": 0.029,
+   "first": "2026-11-01",
+   "last": "2026-11-30",
+   "claude_author": 17
+  },
+  "2026-12": {
+   "commits": 66,
+   "active_days": 14,
+   "est_hours": 23.8,
+   "sessions": 27,
+   "fix_share": 0.0,
+   "first": "2026-12-01",
+   "last": "2026-12-19",
+   "claude_author": 10
+  }
+ }
+}
