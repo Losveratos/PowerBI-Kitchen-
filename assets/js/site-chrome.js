@@ -91,7 +91,7 @@
     ['Werkzeuge', [['Fabric-App-Werkzeugkette', 'fabric-app-werkzeugkette.html'], ['MockupKitchen', 'mockup-kitchen.html'], ['dwg cli', 'dwg-cli.html'], ['fabscan', 'fabscan.html'], ['Chart-Builder', 'business-chart-builder.html'], ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'], ['P&L-Visual', 'pnl-schnellstart.html'], ['Visual-Standards-Rechner', 'visual-standards-rechner.html'], ['Alle Werkzeuge', 'beitraege.html#werkzeuge']]],
     ['Beiträge', [['Alle Beiträge', 'beitraege.html'], ['Posts', 'beitraege.html#posts'], ['Visual Stories', 'beitraege.html#stories'], ['Whitepaper', 'beitraege.html#whitepaper'], ['Talks', 'beitraege.html#talks'], ['Doku und Anleitungen', 'dokumentation.html'], ['Blog', 'blog/']]],
     ['Event-Rückblick', [['Agenda 2026', 'daten-wg-agenda.html'], ['Sponsoren', 'daten-wg-sponsoren.html'], ['Spiel', 'daten-wg-game.html']]],
-    ['Abonnieren', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['daten-wg.com', 'https://daten-wg.com']]],
+    ['Abonnieren', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['LinkedIn', 'https://de.linkedin.com/in/michael-tenner-5b885970'], ['Skool-Community', 'https://www.skool.com/daten-wg-3203/about'], ['daten-wg.com', 'https://daten-wg.com']]],
     ['Rechtliches', [['Impressum', 'impressum.html'], ['Datenschutz', 'datenschutz.html'], ['llms.txt', 'llms.txt']]]
   ];
 
@@ -116,7 +116,7 @@
     ['Visuals', VISUALS_EN.map(function (l) { return [l[0], l[1]]; }).concat([DOCS_EN])],
     ['Articles', [['Finance reporting talk', 'finance-reporting-budapest-post_en.html'], ['Fabric Apps', 'fabric-apps-controlling-post_en.html'], ['Sankey meets the waterfall', 'sankey-wasserfall-post_en.html'], ['AI prototyping', 'prototyping-pnl-treiberbaum_en.html'], ['All articles', 'index_en.html#articles']]],
     ['Tools', TOOLS_EN.map(function (l) { return [l[0], l[1]]; })],
-    ['Subscribe', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['English episodes', 'index_en.html#episodes'], ['daten-wg.com', 'https://daten-wg.com']]],
+    ['Subscribe', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['LinkedIn', 'https://de.linkedin.com/in/michael-tenner-5b885970'], ['Skool community', 'https://www.skool.com/daten-wg-3203/about'], ['English episodes', 'index_en.html#episodes'], ['daten-wg.com', 'https://daten-wg.com']]],
     ['Legal', [['Legal notice', 'impressum.html'], ['Privacy', 'datenschutz.html'], ['llms.txt', 'llms.txt']]]
   ];
 
