@@ -2,63 +2,68 @@
 
 ## Jahresbilanz 2026 der Daten-WG Knowledge Kitchen: Output, Aufwand, Qualität und die Forschung im Vergleich
 
-**Whitepaper · Michael Tenner, Daten-WG · Dezember 2026 · Entwurf v0.1**
+**Whitepaper · Michael Tenner, Daten-WG · Dezember 2026 · Entwurf v0.2**
 
 *Evidenz-Kennzeichnung wie im Thesenpapier vom Juli: **[M]** gemessen (Git-Historie, Changelogs,
 Audit-Berichte) · **[A]** Annahme (gesetzt und begründet) · **[S]** Schätzung oder Modellrechnung ·
-**[H]** Hypothese. Alle Rohzahlen und das Auswertungsskript liegen in `whitepaper-2026/daten/`.*
+**[H]** Hypothese. Alle Rohzahlen und Skripte liegen in `whitepaper-2026/daten/`.*
+
+---
+
+## Auf einer Seite
+
+**Im Juli habe ich zu früh „marktfähig“ gesagt.** Drei Tage nach dem Thesenpapier fand ein
+Agenten-Audit 32 bestätigte Fehler in dem Visual, das ich in zehn Tagen gebaut hatte. **Seitdem ist
+nicht das Bauen der Engpass, sondern das Prüfen und Entscheiden.** Und der größte Wert liegt nicht
+im Tempo: **Ein Fachexperte ohne Entwicklerteam baut heute Software, die er vorher gar nicht hätte
+bauen können.**
+
+| Was ich gemessen habe | Wert | Was das heißt |
+| --- | --- | --- |
+| Output seit Mai | 6 Software-Produkte mit ~95.000 Zeilen Code, eine Website, zwei Datenstory-Reihen; 1.292 Commits, 98 % mit KI-Agent als Autor oder Co-Autor [M] | Aus einem Fall wurde ein Portfolio, gebaut von einer Person mit Agenten. |
+| Aufwand seit 16.07. | 246 h laut Zeitstempeln, 255 bis 305 h laut Eigenangabe, ~700 € Werkzeuge [M] [A] | Rund 40 bis 60 Stunden im Monat neben dem Beruf. |
+| Kostenhebel (Leitwert) | **14 bis 29**; Juli mit derselben Methode 8 bis 18 [S] | Über fünf Monate stabil, eher gestiegen. Kein ROI, sondern vermiedene Wiederbeschaffung. |
+| Qualität | 32 Funde im ersten Audit (≈ 4 je 1.000 Zeilen, Literatur 1 bis 25); seitdem Audits, 197 Render-Tests, Desktop-Abnahmen [M] | Qualität entsteht nicht von selbst, lässt sich aber mit Agenten herstellen. |
+| Forschung | Prozent-Effekte von −19 bis +56 %, keine Faktoren | Unsere Faktoren entstehen nur unter engen Bedingungen und messen etwas anderes. |
+
+**Für Entscheider heißt das:** Rechnet mit Faktoren nur für neue, abgegrenzte Fachwerkzeuge in
+festen Plattformen. Budgetiert Prüfung und Abnahme, nicht nur das Bauen. Und klärt, wer Code
+freigibt, der nicht von Entwicklern stammt (Kapitel 6.4 und 11).
+
+**Interessenlage.** Ich gebe die untersuchten Produkte heraus, berate dazu und biete Schulungen an.
+Das Papier ist eine Fallserie aus einem Haus, keine unabhängige Studie. Deshalb trägt jede Zahl ihre
+Evidenzstufe, und die Skripte liegen offen.
 
 ---
 
 ## Management Summary
 
-Im Juli 2026 haben wir in einem Thesenpapier gezeigt, wie ein Controlling-Experte mit einem KI-Agenten
-in zehn Tagen ein Power-BI-Visual baut. Die Schwäche des Papiers war offen benannt: ein einziger Fall.
-Dieses Whitepaper ist kein Update, sondern die Gegenprobe. Es fragt fünf Monate später: Was ist aus dem
-Fall geworden, was ist dazugekommen, was ist belegbar, wie gut ist die Qualität, und was sagt die
-Forschung dazu?
+Im Juli 2026 habe ich in einem Thesenpapier gezeigt, wie ich als Controlling-Experte mit einem
+KI-Agenten in zehn Tagen ein Power-BI-Visual baue. Die Schwäche war offen benannt: ein einziger Fall.
+Dieses Papier ist die Gegenprobe fünf Monate später.
 
-**Die fünf Befunde in Kürze**
+**Die fünf Befunde**
 
-1. **Der Output ist real und hat sich vervielfacht.** Aus einem Werkzeug wurden sechs Software-Produkte
-   (ChartKitchen, P&L Statement, dataKitchenGantt, MockupKitchen, fabscan und die dwg cli mit Plugin
-   für Claude Code) mit zusammen rund 95.000 Zeilen Code, dazu eine Website mit über 100 Seiten und
-   Datenstories mit weiteren rund 20.000 Zeilen. 1.292 Commits in zwei Repositories, fast alle mit
-   einem KI-Agenten als Autor oder Co-Autor. [M]
-2. **Der Aufwand blieb überschaubar.** Rund 40 Stunden pro Monat laut
-   Zeitstempeln, 50 bis 60 Stunden nach eigener Einschätzung, dazu 100 bis 200 $ Abo pro Monat.
-   [M] [A]
-3. **Der Kostenhebel bleibt deutlich über 1, wird aber kleiner.** Im Juli lag er symmetrisch gerechnet bei
-   13 bis 93. Für das Portfolio seit Juli liegt er bei 7 bis 72, je nachdem, wie streng man rechnet.
-   Wartung, Audits, Abnahmen und Dokumentation kosten Zeit, die ein Einzelsprint nicht zeigt. [S]
-4. **Qualität entsteht nicht von selbst, aber sie lässt sich herstellen.** Der Stand, den wir im Juli
-   „marktfähig“ nannten, hatte drei Tage später im ersten adversarialen Audit 32 bestätigte Fehler,
-   zwei davon schwer. Seitdem prüfen Agenten-Audits, Render-Tests (83 auf 197 Fälle) und
-   Desktop-Abnahmen jede größere Welle. Kritische Befunde aus dem Oktober-Audit waren am selben Tag
-   behoben. [M]
-5. **Die Forschung widerspricht uns nicht, sie grenzt uns ein.** Kontrollierte Studien finden
-   Produktivitätsgewinne zwischen minus 19 % und plus 56 %, nicht das Zehn- bis Hundertfache. Die
-   großen Gewinne treten dort auf, wo auch unser Fall liegt: neue Software (Greenfield), klarer
-   Rahmen, Aufgaben innerhalb der Fähigkeitsgrenze der KI, und ein Mensch, der das Fach versteht.
-   Wo diese Bedingungen fehlen, messen die Studien wenig oder gar keinen Gewinn. [M] [H]
-
-| Kernergebnis | Wert | Evidenz |
-| --- | --- | :-: |
-| Zeitraum | 12.05. bis 19.12.2026 (Visuals ab 06.07.) | [M] |
-| Commits (Website-Repo + dwg cli) | 1.168 + 124 = 1.292 | [M] |
-| Anteil Commits mit KI-Autor oder -Co-Autor | 98 % (Website-Repo) | [M] |
-| Code der sechs Produkte (ohne Leerzeilen, Kommentare, Tests) | ~94.600 Zeilen, Stories ~19.800 | [M] |
-| Steuerungszeit seit 16.07. | 244 h (Zeitstempel) bis ~305 h (Eigenangabe) | [M] [A] |
-| Werkzeugkosten seit 16.07. | ~700 € | [A] |
-| Wiederbeschaffungswert neu seit Juli, konservativ | 0,6 bis 1,8 Mio € | [S] |
-| Kostenhebel Portfolio | 7 bis 72 (Juli, Einzelfall: 13 bis 93) | [S] |
-| Kosten je Code-Zeile | 0,22 bis 0,67 € (klassisch 15 bis 35 €) | [S] |
-| Kontrollierte Studien zur KI-Produktivität | −19 % bis +56 % | Literatur |
-
-**Für wen dieses Papier ist.** Für Menschen, die selbst mit KI entwickeln oder es vorhaben: Was hat
-funktioniert, was hat Zeit gekostet, welche Leitplanken tragen? Und für C-Level, die den Impact
-einschätzen wollen: Welche Zahlen halten, welche nicht, und was folgt daraus für Budget, Organisation
-und Build-vs.-Buy?
+1. **Der Output ist real und hat sich vervielfacht.** Aus einem Werkzeug wurden sechs
+   Software-Produkte (ChartKitchen, P&L Statement, dataKitchenGantt, MockupKitchen, fabscan und die
+   dwg cli mit Plugin für Claude Code) mit zusammen rund 95.000 Zeilen Code, dazu eine Website mit
+   über 100 Seiten und Datenstories mit weiteren rund 20.000 Zeilen. 1.292 Commits in zwei
+   Repositories, 98 % davon mit einem KI-Agenten als Autor oder Co-Autor. [M]
+2. **Der Aufwand blieb überschaubar.** Rund 40 Stunden pro Monat laut Zeitstempeln, 50 bis 60 Stunden
+   nach eigener Einschätzung, dazu rund 90 bis 185 € Abo pro Monat. [M] [A]
+3. **Gleich gerechnet ist der Kostenhebel über fünf Monate stabil geblieben.** Mit derselben Methode
+   und einem Abschlag von 50 % auf KI-Code liegt er für das Portfolio seit Juli bei 14 bis 29, für den
+   Juli-Sprint bei 8 bis 18. Ohne Abschlag sind es 30 bis 62 gegen 17 bis 38. Auch mit Pflege,
+   Audits und Abnahmen bleibt der Hebel zweistellig. [S]
+4. **Qualität entsteht nicht von selbst, aber sie lässt sich herstellen.** Der Stand, den ich im Juli
+   „marktfähig“ nannte, hatte im ersten adversarialen Audit 32 bestätigte Fehler, zwei davon schwer.
+   Gemessen an der Größe ist das ein üblicher Wert. Seitdem prüfen Agenten-Audits, Render-Tests (83
+   auf 197 Fälle) und Desktop-Abnahmen jede größere Welle. [M]
+5. **Die Forschung widerspricht uns nicht, sie grenzt uns ein.** Randomisierte Studien finden
+   Effekte zwischen −19 % und +56 %, nicht das Zehn- bis Hundertfache. Große Gewinne zeigen sich bei
+   neuer Software, klar umrissenen Aufgaben und innerhalb dessen, was die KI zuverlässig kann. Unser
+   Fall misst zudem etwas anderes: nicht schnellere Entwickler, sondern eine Fähigkeit, die vorher
+   fehlte. [M] [H]
 
 ---
 
@@ -90,34 +95,84 @@ Rechnung, 4 und 5 als Hypothesen.
 ## 2 · Methode
 
 **Datenquellen.** Die Git-Historie des Repos `PowerBI-Kitchen-` (1.331 Commits inklusive Merges,
-1.168 ohne) und des Repos `dwg-cli` (124 Commits seit 23.10.2026), die Changelogs der Visuals, die Audit-Berichte in den Produktordnern, die
-Review-Protokolle der Datenstories sowie `STATUS.md` und `BACKLOG.md`. Das Skript
-`daten/git_kennzahlen.py` ordnet jeden Commit über seine Dateipfade einem oder mehreren Fällen zu
-und schreibt `daten/git_kennzahlen.json`. [M]
+1.168 ohne, Stand 19.12.2026) und des Repos `dwg-cli` (124 Commits ohne Merges seit 23.10.2026), die
+Changelogs der Visuals, die Audit-Berichte in den Produktordnern, die Review-Protokolle der
+Datenstories, `STATUS.md`, `BACKLOG.md` und die Pull Requests über die GitHub-API. Das Skript
+`daten/git_kennzahlen.py` ordnet jeden Commit über seine Dateipfade einem oder mehreren Fällen zu,
+bestimmt seinen Typ und seine KI-Co-Autoren und schreibt `daten/git_kennzahlen.json`. Die
+Hebelrechnung steht in `daten/hebel.py`, die Prüfung der Typ-Heuristik in
+`daten/validiere_heuristik.py`. [M]
+
+**KI-Anteil.** Ein Commit zählt als KI-gestützt, wenn ein Agent Autor ist oder im Commit-Text als
+Co-Autor eingetragen ist. Das trifft auf 1.149 von 1.168 Commits im Website-Repo (98 %) und auf alle
+124 Commits der dwg cli zu. [M]
 
 **Aufwand, zwei Wege.**
 
 - *Zeitstempel* [M]: Commits mit weniger als 60 Minuten Abstand bilden eine Sitzung. Ihre Dauer ist
   die Spanne vom ersten bis zum letzten Commit plus 20 Minuten Vorlauf. Zur Kalibrierung: Für die
   zehn Tage im Juli ergibt das 33 h, dokumentiert waren 20 h. Die Methode misst also eher die Zeit, in
-  der Agenten arbeiten, als reine Steuerungszeit, und liegt im Sprint über der dokumentierten Zeit.
+  der Agenten arbeiten, als reine Steuerungszeit. Ab Oktober verdichten Squash-Merges mehrere
+  Sitzungen zu einem Commit, dort unterschätzt sie. Die Netto-Richtung über das ganze Jahr ist
+  deshalb offen.
 - *Eigenangabe* [A]: 50 bis 60 h pro Monat, einschließlich Nachdenken, Testen in Power BI Desktop und
-  Abstimmung.
+  Abstimmung. Sie ist die strengere Basis und wird in allen Rechnungen als Obergrenze geführt.
 
-Beide Wege werden nebeneinander geführt. Die Eigenangabe ist die strengere (höhere) Basis.
-
-**Werkzeugkosten** [A]: Claude Max (100 $/Monat) bis Mitte November, danach Claude Ultra
-(200 $/Monat). Für den 16.07. bis 19.12. ergibt das rund 650 $, mit Zusatzbudgets aufgerundet
-~700 €. Token-Verbräuche haben wir für diesen Zeitraum nicht ausgewertet.
+**Werkzeugkosten** [A]: Claude Max (100 $ im Monat) bis Mitte November, danach Claude Ultra (200 $
+im Monat). Für den 16.07. bis 19.12. sind das rund 650 $, bei einem Kurs von 0,92 € rund 600 €;
+mit Zusatzbudgets runde ich auf **700 €** auf. Alle Beträge in diesem Papier sind in Euro.
 
 **Output.** Code-Zeilen ohne Leerzeilen, Kommentare, Tests, gebaute Dateien und Fremdbibliotheken
-[M]. Weil Code-Zeilen ein schlechtes Maß für Nutzen sind (Kapitel 8), stellen wir ihnen
-funktionale Maße an die Seite: Chart-Modi, Vorlagen, Feldrollen, Releases, Seiten. [M]
+[M]. Das Juli-Papier zählte alle Zeilen der Quelldateien, also mit Leer- und Kommentarzeilen. Nach
+der Juli-Regel hatte ChartKitchen am 15.07. 9.032 Zeilen (eine Woche später rund 10.000, das sind die
+~10.200 im Thesenpapier), nach der hier verwendeten Regel 7.722. Alle Vergleiche verwenden die neue
+Regel für beide Zeitpunkte. Weil Code-Zeilen ein schlechtes Maß für Nutzen sind (Kapitel 8), stehen
+daneben funktionale Maße: Chart-Modi, Vorlagen, Feldrollen, Releases, Seiten. [M]
 
-**Wichtige Einschränkungen.** Viele Pull Requests wurden per Squash zusammengeführt. Dann bleibt von
-einer mehrstündigen Sitzung ein einziger Commit. Für fabscan, die Talkshow-Story und Teile der Website
-ist die Zeitstempel-Schätzung deshalb eine deutliche Untergrenze. Das Schwester-Repo mit den
-Downloads ist nicht enthalten, es enthält nur gebaute Dateien.
+**Commit-Typen.** Jeder Commit wird über seine Betreffzeile einem von drei Typen zugeordnet:
+*Funktion* (neu oder ausgebaut), *Wartung* (Fehler beheben, prüfen und testen, dokumentieren) oder
+*Release* (Versionsstand, Pakete, Statusdateien). Die Regeln habe ich an 100 zufälligen, von Hand
+eingeordneten Commits festgelegt und an 50 weiteren geprüft. Im Holdout ist jeder als Wartung
+erkannte Commit tatsächlich Wartung (Präzision 1,0), aber nur zwei Drittel der Wartungs-Commits
+werden erkannt (Trefferquote 0,65). Wartungsanteile in diesem Papier sind also eher zu niedrig. Die
+Stichwortliste aus Entwurf v0.1 war deutlich ungenauer (Präzision 0,54 bis 0,79). Grenze: Ich habe
+die Stichprobe selbst eingeordnet, und beim Holdout war die Vorhersage sichtbar. [M]
+
+**Ein Bruch in der Arbeitsweise.** Bis Juli liefen Änderungen als direkte Commits. Ab August kamen
+Pull Requests dazu, ab Oktober häufig zusammengefasst per Squash-Merge, im November mit mehreren
+parallelen Agenten-Sitzungen.
+
+| Monat | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Commits (ohne Merges) | 65 | 130 | 211 | 145 | 128 | 109 | 314 | 66 |
+| Merge-Commits | 0 | 0 | 5 | 15 | 15 | 14 | 78 | 36 |
+| Squash-Commits | 0 | 0 | 0 | 0 | 4 | 30 | 11 | 18 |
+| Pull Requests eröffnet | 0 | 0 | 1 | 8 | 11 | 31 | 53 | 50 |
+| Fix-Anteil (Stichwort im Betreff) | 8 % | 11 % | 10 % | 12 % | 9 % | 5 % | 3 % | 0 % |
+
+*[M], Dezember bis 19.12. Squash-Commits: Betreff endet auf „(#Nummer)“.*
+
+Zeitreihen über diesen Bruch hinweg sind nur eingeschränkt vergleichbar. Vor allem der Rückgang des
+Fix-Anteils ab Oktober ist **kein Qualitätssignal**: Fixes verschwinden in zusammengefassten
+PR-Commits. Der Sprung der Commits im November fällt mit 78 PR-Merges aus parallelen Sitzungen
+zusammen.
+
+**Kurz erklärt**
+
+- *Commit*: eine gespeicherte Änderung in Git. *Pull Request (PR)*: ein Änderungsvorschlag, der in
+  den Hauptstand übernommen wird. *Squash-Merge*: viele Commits eines PR werden zu einem einzigen.
+- *Agent*: ein KI-Modell, das selbständig Dateien liest, Code schreibt, Tests startet und Commits
+  anlegt, hier Claude in Claude Code.
+- *Render-Test*: ein automatischer Screenshot des Visuals für einen festen Testfall, verglichen mit
+  dem erwarteten Bild. *Adversarialer Audit*: Agenten suchen gezielt Fehler, andere Agenten prüfen
+  jede Fundstelle am Code nach.
+- *Desktop-Abnahme*: Ich prüfe eine Version von Hand in Power BI Desktop, bevor sie veröffentlicht
+  wird.
+- *Greenfield / Brownfield*: neue Software / Arbeit an gewachsenem Bestand.
+- *COCOMO II*, *Function Points*: anerkannte Verfahren, um den Aufwand klassischer
+  Software-Entwicklung aus der Größe zu schätzen. *Personenmonat (PM)*: ein Monat Arbeit einer
+  Person, 152 Stunden.
+- *Kostenhebel*: Wiederbeschaffungswert geteilt durch den tatsächlichen Invest. Kein ROI.
 
 ---
 
@@ -127,7 +182,7 @@ Downloads ist nicht enthalten, es enthält nur gebaute Dateien.
 
 | Produkt | Start | Stand 12/2026 | Code (Zeilen) | Aufwand laut Zeitstempel | Evidenz |
 | --- | --- | --- | ---: | ---: | :-: |
-| ChartKitchen byDatenWG | 06.07. | 1.62, 14 Chart-Modi, IBCS-Vorlagen C01 bis C25, 23 Feldrollen, 4 Sprachen | 25.200 (Juli: 7.700) | 84 h | [M] |
+| ChartKitchen byDatenWG | 06.07. | 1.62, 14 Chart-Modi, IBCS-Vorlagen C01 bis C25, 23 Feldrollen, 4 Sprachen | 25.200 (15.07.: 7.700) | 84 h | [M] |
 | P&L Statement byDatenWG | 01.08. | 1.12, Mega-Table, Treiberbaum, Sankey, Bilanz und Cashflow | 15.600 | 35 h | [M] |
 | MockupKitchen | 18.09. | 0.15, Browser-Werkzeug für Berichtsskizzen, Live-Modus mit Agent | 19.400 | 38 h | [M] |
 | fabscan | 01.11. | 0.8, Governance-Prüfung für Fabric Apps und Tenant | 6.200 | ≥ 7 h | [M] |
@@ -135,42 +190,53 @@ Downloads ist nicht enthalten, es enthält nur gebaute Dateien.
 | dwg cli mit Plugin für Claude Code | 23.10. | 0.1, eine App-Spec → Fabric App und Power-BI-Bericht, Paritätstest, MCP-Server, Plugin seit 12/2026 | 25.000 | 33 h | [M] |
 | **Summe** | | | **~94.600** | **~204 h** | |
 
-ChartKitchen ist seit Juli auf das 3,3-Fache gewachsen. Aus einem Sprint ist ein gepflegtes Produkt
-mit Release-Konvention, Agent-Guide, Audits und Desktop-Abnahmen geworden.
+*Die 204 h enthalten den Juli-Sprint (33 h) und sind nicht mit den 246 h seit 16.07. in Kapitel 4
+zu vergleichen, die zusätzlich Website und Stories enthalten.*
+
+ChartKitchen ist seit dem 15.07. auf das 3,3-Fache gewachsen (nach der Juli-Zählregel von 9.000 auf
+rund 30.500 Zeilen, ebenfalls ×3,4). Aus einem Sprint ist ein gepflegtes Produkt mit
+Release-Konvention, Agent-Guide, Audits und Desktop-Abnahmen geworden.
 
 ### 3.2 Jedes Werkzeug ab Tag 0: Entwicklung und Wartung im Vergleich
 
 Legt man alle Werkzeuge auf eine gemeinsame Zeitachse, die beim jeweils ersten Commit mit Tag 0
-beginnt, werden sie vergleichbar. Zwei Muster zeigen sich. [M]
+beginnt, werden sie vergleichbar. [M]
 
 ![Abb. 1: Kumulierte Commits und Code-Zeilen je Werkzeug ab dem ersten Commit (Tag 0).](abb/fig-tag0-kumuliert.svg)
 
 - **Steiler Start, dann Plateaus mit Wellen.** ChartKitchen erreichte in den ersten zehn Tagen
   114 Commits, danach wächst es in Schüben: einer Audit-Welle im Oktober, einer Vorlagen-Welle im
-  November. P&L zeigt dasselbe Muster, nur flacher. MockupKitchen wächst bis heute gleichmäßig, es
-  ist noch in der Aufbauphase.
-- **Code wächst in Schüben, nicht gleichmäßig.** Gemessen in Code-Zeilen (hinzugefügt minus
-  gelöscht, inklusive Leer- und Kommentarzeilen, daher etwas höher als in Tabelle 3.1) erreichten
-  MockupKitchen und P&L rund 22.000 Zeilen nach 80 bzw. 124 Tagen, ChartKitchen
-  nach 138 Tagen. Jeder Sprung in der Kurve ist eine Ausbauwelle, die flachen Strecken
-  dazwischen sind Pflege und Pausen.
+  November. P&L zeigt dasselbe Muster, nur flacher. MockupKitchen wächst bis heute gleichmäßig.
+- **Code wächst in Schüben.** Gemessen in Code-Zeilen (hinzugefügt minus gelöscht, inklusive Leer-
+  und Kommentarzeilen, daher höher als in Tabelle 3.1) erreichten MockupKitchen und P&L rund 22.000
+  Zeilen nach 90 bzw. 124 Tagen, ChartKitchen rund 30.500 nach 149 Tagen.
 - **Die dwg cli wuchs am schnellsten.** In 56 Tagen entstanden rund 31.000 Zeilen, mehr als bei
-  jedem Visual im selben Zeitraum. Sie baut auf den fertigen Visuals und MockupKitchen auf: Je mehr
-  Bausteine schon da sind, desto schneller entsteht das nächste Werkzeug. [M] [H]
+  jedem Visual im selben Zeitraum. Sie baut auf den fertigen Visuals und MockupKitchen auf. Ob
+  Bausteine das nächste Werkzeug generell beschleunigen, zeigt ein einzelner Fall nicht. [M] [H]
 - **Die Datenstories verlaufen anders.** Die Klima-Stories wuchsen in drei abgegrenzten Projekten
-  über vier Monate auf rund 20.000 Zeilen, mit langen Pausen dazwischen. Die Talkshow-Story kam per
-  Squash in einem Stück und erscheint deshalb als Sprung an Tag 0. [M]
-- **Wartung wird mit der Zeit zum Hauptteil der Arbeit.** Ordnet man jeden Commit per Stichwort
-  der Entwicklung oder der Wartung zu (Fix, Doku, Versionspflege, Audit), steigt der Wartungsanteil
-  bei ChartKitchen von 20 % in den ersten 30 Tagen auf 40 % danach, bei P&L von 15 % auf 46 %.
-  MockupKitchen liegt nach 30 Tagen bei 20 %, die dwg cli bei 17 %: Beide sind noch im Aufbau. [S]
+  über vier Monate auf rund 20.000 Zeilen, mit langen Pausen dazwischen. [M]
 
-![Abb. 2: Commits pro Woche ab Tag 0, getrennt nach Entwicklung und Wartung (Heuristik über die Betreffzeile). fabscan, Gantt und die Stories fehlen, weil Squash-Merges dort die Zwischenschritte verdecken.](abb/fig-tag0-wartung.svg)
+**Wartung: kein einheitliches Muster.** Mit der geprüften Typ-Heuristik (Kapitel 2) ergibt sich:
 
-Für die Bewertung heißt das: Der erste Sprint ist nicht repräsentativ. Ab etwa dem zweiten Monat
-fließt fast die Hälfte der Arbeit in Pflege. Das ist kein Mangel der KI-Entwicklung, sondern
-normaler Software-Lebenszyklus, nur zeitlich stark verdichtet. Die Klassifikation per Stichwort
-ist grob.
+| Werkzeug | Wartungsanteil Tag 0 bis 29 | ab Tag 30 | Richtung |
+| --- | ---: | ---: | :-: |
+| ChartKitchen | 24 % (n = 137) | 39 % (n = 192) | ↑ |
+| P&L Statement | 9 % (n = 33) | 44 % (n = 93) | ↑ |
+| MockupKitchen | 39 % (n = 61) | 19 % (n = 54) | ↓ |
+| dwg cli | 46 % (n = 13) | 30 % (n = 111) | ↓ |
+| Klima-Stories | 42 % (n = 59) | 30 % (n = 10) | ↓ |
+
+![Abb. 2: Wartungsanteil je Werkzeug in den ersten 30 Tagen und danach.](abb/fig-tag0-wartung.svg)
+
+Nur bei den **beiden ältesten Produkten** steigt der Wartungsanteil nach dem ersten Monat auf rund
+40 %. Bei den drei jüngeren fällt er. Eine plausible Erklärung: ChartKitchen und P&L sind
+veröffentlicht, haben Nutzer und eine Release-Konvention mit Doku in vier bzw. zwei Sprachen.
+MockupKitchen und dwg cli sind noch vor 1.0, ihre frühe Wartung ist eher Aufräumen nach schnellen
+Prototypen. Das ist eine Deutung, kein Beleg. [M] [H]
+
+Über alle Commits seit 16.07. sind 27 % Wartung und 7 % Release-Arbeit; wegen der Trefferquote der
+Heuristik eher mehr. [M] Der erste Sprint ist also nicht repräsentativ, aber „Wartung wird zum
+Hauptteil“ lässt sich aus den Daten nicht allgemein ableiten.
 
 ### 3.3 Die Website als eigener Fall
 
@@ -186,7 +252,7 @@ zugeordnet ist. [M]
 | Story | Umfang | Qualitätssicherung | Evidenz |
 | --- | --- | --- | :-: |
 | **Wer redet mit?** Talkshow- und Podcast-Gäste (12/2026), ~2.600 Zeilen Code, Aufwand nicht messbar* | eigene Datenbank, 4.772 Folgen, ~10.000 Auftritte, Abgleich mit dem Lobbyregister, Explorer mit Filtern | Pipeline mit Zahlen-Check (`check_numbers.py`), Prüfliste für unsichere Fälle, Peer-Review v1 | [M] |
-| **Klima der Welt:** Wärmestreifen 3D (Story und Power-BI-Visual), Strommix, E-Auto-Klimabilanz (07 bis 11/2026), ~17.200 Zeilen Code, 18 h |  drei Stories, ein Visual, Monte-Carlo-Modell, interaktives Whitepaper | Strommix: Panel aus sieben Persona-Reviews in zwei Runden, E-Auto: adversariales Review, 10.000 Ziehungen und Tornado-Analyse | [M] |
+| **Klima der Welt:** Wärmestreifen 3D (Story und Power-BI-Visual), Strommix, E-Auto-Klimabilanz (07 bis 11/2026), ~17.200 Zeilen Code, 18 h | drei Stories, ein Visual, Monte-Carlo-Modell, interaktives Whitepaper | Strommix: Panel aus sieben Persona-Reviews in zwei Runden, E-Auto: adversariales Review, 10.000 Ziehungen und Tornado-Analyse | [M] |
 
 Die Stories zeigen einen zweiten Typ von Mehrwert: nicht schneller Code, sondern Recherche,
 Datenaufbereitung und Gegenprüfung in einem Umfang, den ein Einzelner sonst nicht leisten würde.
@@ -202,75 +268,105 @@ der Historie nicht sichtbar.
 | Zeitraum | Zeitstempel | Eigenangabe | Werkzeuge |
 | --- | ---: | ---: | ---: |
 | 06.07. bis 15.07. (Thesenpapier) | 33 h | 20 h dokumentiert | ~180 € |
-| 16.07. bis 19.12. (inkl. dwg cli) | 244 h | 255 bis 305 h | ~700 € |
-| Gesamtjahr ab 12.05. | 310 h | | |
+| 16.07. bis 19.12. (inkl. dwg cli) | 246 h | 255 bis 305 h | ~700 € |
+| Gesamtjahr ab 12.05. (ohne dwg cli) | 310 h | | |
 
 *[M] für die Zeitstempel, [A] für die Eigenangabe und die Werkzeugkosten.*
 
-**Pro Monat** liegt die gemessene Zeit von Juni bis November bei 32 bis 63 h, im Mittel rund 40 h. Der
-Output schwankt stärker: Von Juli bis Oktober entstanden 3,2 bis 3,9 Commits je Stunde, im November 5,0.
-Der Sprung fällt mit parallelen Agenten-Sitzungen und fertigen Leitplanken zusammen (Kapitel 9). [M]
-Commits sind allerdings ein grobes Maß, eine ursächliche Aussage lässt sich daraus nicht ableiten. [H]
+**Pro Monat** liegt die gemessene Zeit von Juni bis November bei 32 bis 63 h, im Mittel rund 40 h, und
+damit unter der Eigenangabe von 50 bis 60 h. Die Commits schwanken stärker: von 109 im Oktober bis 314
+im November. Der Sprung fällt mit dem Wechsel zu parallelen Agenten-Sitzungen und Pull Requests
+zusammen (Kapitel 2). Commits je Stunde sind über diesen Wechsel hinweg kein belastbares Maß. [M]
 
-![Abb. 3: Commits und geschätzte Stunden pro Monat, Mai bis Dezember 2026 (Zeitstempel-Methode, Dezember bis 19.12.).](abb/fig-monate.svg)
+![Abb. 3: Commits und geschätzte Stunden pro Monat, Mai bis Dezember 2026.](abb/fig-monate.svg)
 
 **Gesamtinvest seit Juli** [S], alle Stunden voll den Produkten zugerechnet (auch die für Website und
 Stories, das ist bewusst ungünstig für die KI-Seite):
 
-| | 244 h | 305 h |
+| | 246 h (Zeitstempel) | 305 h (Eigenangabe) |
 | --- | ---: | ---: |
-| interner Satz 100 €/h | ~25.100 € | ~31.200 € |
-| externer Satz 250 €/h | ~61.700 € | ~77.000 € |
+| interner Satz 100 €/h, plus 700 € Werkzeuge | ~25.300 € | ~31.200 € |
+| externer Satz 250 €/h, plus 700 € Werkzeuge | ~62.200 € | ~77.000 € |
 
 Werkzeugkosten machen 1 bis 3 % aus. Wie im Juli gilt: Der Engpass ist die Zeit des Menschen,
 der weiß, was gebaut werden soll.
 
 ---
 
-## 5 · Der Kostenhebel, neu gerechnet
+## 5 · Der Kostenhebel, gleich gerechnet
 
-Wir verwenden dieselbe Methode wie im Juli (COCOMO II, A = 2,94, E = 1,10, angepasste
-Aufwandsmultiplikatoren 0,4 bis 0,5 für ein erfahrenes Spezialistenteam, 9 T€ je Personenmonat
-intern, 900 bis 1.200 € je Tag extern). Gerechnet wird je Produkt, weil Software-Aufwand mit der
-Größe überproportional wächst. Bewertet wird nur, was seit dem 16.07. neu entstanden ist: der
-Zuwachs von ChartKitchen plus P&L, MockupKitchen, fabscan, Gantt und dwg cli. Der Code der
-Datenstories wird zusätzlich ausgewiesen, weil COCOMO für Analyse-Pipelines nur bedingt passt. [S]
+**Methode, für Juli und Portfolio identisch** (`daten/hebel.py`) [S]:
 
-Neu ist ein **Abschlag für KI-Code**: Studien zeigen, dass KI-Werkzeuge mehr duplizierten und
-ausführlicheren Code erzeugen (Kapitel 8). Code-Zeilen überschätzen den Wert dann. Wir rechnen
-deshalb zusätzlich mit nur der Hälfte der Zeilen.
+- *Wiederbeschaffungswert*: COCOMO II je Produkt (A = 2,94, E = 1,10, Aufwandsmultiplikatoren 0,4 bis
+  0,5 für ein erfahrenes Spezialistenteam), 9.000 € je Personenmonat intern, 900 bis 1.200 € je Tag
+  extern. Je Produkt gerechnet, weil Aufwand mit der Größe überproportional wächst. Zweites
+  Verfahren wie im Juli: Function Points per Backfiring (50 Zeilen je Function Point, 8 bis 15 h je
+  Function Point), linear in der Größe.
+- *Was zählt*: für den Juli ChartKitchen am 15.07. (7.722 Zeilen), für das Portfolio alles, was seit
+  dem 16.07. neu entstand: der Zuwachs von ChartKitchen plus P&L, MockupKitchen, fabscan, Gantt und
+  dwg cli (86.900 Zeilen). Die Datenstories (19.800 Zeilen) stehen getrennt, weil COCOMO für
+  Analyse-Pipelines nur bedingt passt.
+- *Invest*: Stunden mal Satz plus Werkzeuge. Juli 33 h (Zeitstempel) bis 45 h (20 h dokumentiert plus
+  15 bis 25 h für den Vollumfang laut Thesenpapier) und 180 €; Portfolio 246 bis 305 h und 700 €.
+- *Symmetrisch*: Wert und Stunden zum selben Satz, intern gegen intern, extern gegen extern.
+- *Abschlag für KI-Code* [A]: Studien zeigen mehr duplizierten Code seit KI-Werkzeugen (GitClear,
+  Kapitel 8), aber keine Zahl, um wie viel Code-Zeilen den Wert überschätzen. Ich setze deshalb einen
+  Abschlag als Annahme und zeige, wie das Ergebnis darauf reagiert. Leitwert: 50 %.
 
-| Rechnung | Aufwand klassisch | Wert intern | Wert extern |
-| --- | ---: | ---: | ---: |
-| Produkte, volle Zeilen | 136 bis 170 PM | 1,2 bis 1,5 Mio € | 2,3 bis 3,9 Mio € |
-| Produkte, halbe Zeilen (Abschlag) | 63 bis 79 PM | 0,57 bis 0,71 Mio € | 1,1 bis 1,8 Mio € |
-| Produkte + Stories, halbe Zeilen | 77 bis 97 PM | 0,70 bis 0,87 Mio € | 1,3 bis 2,2 Mio € |
+**Ergebnis**
 
-| Kostenhebel | strengste Rechnung | mittlere Rechnung | günstigste Rechnung |
-| --- | ---: | ---: | ---: |
-| Produkte seit Juli | **7** (halbe Zeilen, Wert intern, 305 h extern) | **18 bis 28** (halbe Zeilen, intern) | **72** (halbe Zeilen, Wert extern, 244 h intern) |
-| Produkte + Stories | 9 | 22 bis 35 | 88 |
-| Juli, Einzelfall, symmetrisch | 13 | | 93 |
+| Kostenhebel, symmetrisch | Abschlag 0 % | 25 % | **50 % (Leitwert)** | 75 % |
+| --- | ---: | ---: | ---: | ---: |
+| Juli · ChartKitchen-Sprint | 17 bis 38 | 12 bis 27 | **8 bis 18** | 4 bis 8 |
+| Produkte seit 16.07. | 30 bis 62 | 22 bis 45 | **14 bis 29** | 7 bis 14 |
+| Produkte + Datenstories | 37 bis 76 | 27 bis 55 | **17 bis 36** | 8 bis 17 |
 
-*Mittlere Rechnung: halbe Zeilen, Wert und Stunden zum internen Satz, 244 bis 305 h. Die günstigste
-Rechnung kombiniert wie im Juli den externen Wiederbeschaffungswert mit dem internen Stundensatz.*
+| Gegenprobe | Juli | Produkte seit 16.07. |
+| --- | ---: | ---: |
+| Function Points, 50 % Abschlag, symmetrisch | 6 bis 21 | 10 bis 31 |
+| COCOMO, 50 % Abschlag, Extremwerte (Wert intern gegen Stunden extern bis Wert extern gegen Stunden intern) | 4 bis 43 | 7 bis 71 |
+| Wiederbeschaffungswert, COCOMO, 50 % Abschlag | 47 bis 148 T€ | 0,57 bis 1,8 Mio € |
 
-![Abb. 4: Kostenhebel im Juli (Einzelfall, symmetrisch) und für das Portfolio seit Juli, jeweils strengste bis günstigste Rechnung.](abb/fig-hebel.svg)
+![Abb. 4: Kostenhebel mit derselben Methode für den Juli-Sprint und das Portfolio seit Juli.](abb/fig-hebel.svg)
 
-**Lesart.** Der Hebel bleibt deutlich über 1, auch bei strengen Annahmen. Er ist aber kleiner als im
-Juli. Das ist plausibel und sogar beruhigend: Ein Zehn-Tage-Sprint zeigt den günstigsten Ausschnitt.
-Ein Produkt über Monate zu pflegen kostet Audits, Abnahmen, Dokumentation in zwei Sprachen,
-Rückwärtskompatibilität und Release-Arbeit. Genau diese Arbeit ist in den 244 bis 305 Stunden
-enthalten. [S]
+**Lesart.** Gleich gerechnet ist der Hebel für das Portfolio **nicht kleiner** als im Juli, sondern
+eher größer. Das gilt bei jedem Abschlag und mit beiden Verfahren. In Entwurf v0.1 stand das
+Gegenteil; der Rückgang war ein Artefakt, weil ich nur für das Portfolio einen Abschlag und
+asymmetrische Extremwerte verwendet hatte. Die richtige Beobachtung dahinter bleibt: Pflege, Audits,
+Abnahmen und Doku kosten Zeit, die ein Sprint nicht zeigt. Diese Zeit steckt in den 246 bis 305
+Stunden, und trotzdem bleibt der Hebel zweistellig. [S]
 
-**Kosten je Zeile.** Teilt man den Invest durch den Code aller Produkte und Stories (~114.400
-Zeilen, ohne Abschlag), kostet eine Zeile 0,22 € (244 h intern) bis 0,67 € (305 h extern). Im Juli
-waren es 0,20 bis 0,50 €. Klassisch rechnet man mit 15 bis 35 € je produktiver Zeile. Auch hier gilt:
-Zeilen sind kein Nutzen, die Zahl zeigt nur die Größenordnung. [S]
+**Warum die Juli-Zahl hier anders ist als im Thesenpapier.** Im Juli lag der symmetrische Hebel bei
+13 bis 93. Er beruhte auf 10.200 Zeilen nach alter Zählregel, einem Wiederbeschaffungswert aus drei
+Verfahren (150 bis 350 T€) und ohne Abschlag. Mit der Methode dieses Papiers ergeben sich ohne
+Abschlag 17 bis 38, mit 50 % Abschlag 8 bis 18. Der Juli-Wert war also eher optimistisch gerechnet,
+nicht falsch.
+
+**Wie robust ist das?** Selbst mit 75 % Abschlag (nur ein Viertel der Zeilen zählt) und der
+Eigenangabe als Stundenbasis bleibt der Hebel für das Portfolio bei rund 7. Unter 1 fällt er erst,
+wenn man über 95 % der Zeilen als wertlos ansieht. [S]
 
 **Was der Hebel nicht ist.** Kein ROI. Er vergleicht vermiedene Wiederbeschaffungskosten mit dem
-Invest. Realisiert wird Wert erst über Nutzung, Beratung und vermiedene Lizenzen. Weil die Produkte
-ohne Gate und ohne Telemetrie frei verfügbar sind, haben wir dazu keine Zahlen (Kapitel 10).
+Invest. Realisiert wird Wert erst über Nutzung, Beratung und vermiedene Lizenzen (nächster Abschnitt).
+
+### 5.1 Wo der Wert realisiert wird
+
+Die Produkte sind frei, ohne Registrierung und ohne Telemetrie. Nutzerzahlen gibt es deshalb nicht.
+Was sich zählen lässt [M]:
+
+- **Eine Konzern-Anfrage** (Oktober): Ein Interessent aus einem Konzern fragte, ob die Skalierung
+  immer stimmt. Daraus entstand das Skalierungs-Audit in Kapitel 6.
+- **Ein externer Beta-Test** im echten Service-Einsatz mit fünf dokumentierten Rückmeldungen, die als
+  Backlog-Punkte und im Politur-Paket ChartKitchen 1.39 umgesetzt wurden.
+- **Zwei Konferenzvorträge** mit den Werkzeugen als Material: Budapest BI Forum (November) und Data
+  Bash (Dezember), dazu ein Pre-Conference-Workshop zu Visual-Standards (Oktober), dessen Material
+  die Visuals enthält.
+- **Ein neues Beratungsformat** „Power BI on Claude“, das auf diesen Werkzeugen aufbaut.
+- **Lizenzvergleich aus dem Juli** [S]: Der Eigenbau entspricht dem Lizenz-Barwert eines
+  kommerziellen Visuals ab etwa 30 bis 45 Nutzern. Wer mehr Nutzer hat, spart Lizenzkosten, sofern
+  die eigenen Visuals den Bedarf decken.
+
+Das sind Signale, keine Umsatzzahlen. Ein Marktbeweis fehlt (Kapitel 7, These 3).
 
 ---
 
@@ -278,14 +374,19 @@ ohne Gate und ohne Telemetrie frei verfügbar sind, haben wir dazu keine Zahlen 
 
 ### 6.1 Die unbequeme Wahrheit zuerst
 
-Am 15.07. nannten wir ChartKitchen 1.34 „marktfähig“. Am 18.07. lief der erste adversariale
+Am 15.07. nannte ich ChartKitchen 1.34 „marktfähig“. Am 18.07. lief der erste adversariale
 Multi-Agenten-Audit: acht Prüfer-Agenten, jede Fundstelle von einem zweiten Agenten am Code
 nachgeprüft. Ergebnis: **32 bestätigte Funde (2 schwer, 19 mittel, 11 leicht), 11 Grenzfall-Anomalien
 und 28 Abweichungen von der IBCS-Notation.** Einer der schweren Funde: Die Laufsumme kumulierte in
 einer Matrix über Zeilengrenzen hinweg, die Zahlen waren falsch. [M]
 
-Das relativiert das Juli-Papier. Der Stand war funktional reich, aber nicht abnahmereif. Die Fehler
-wurden in vier Bugfix-Paketen und einem Politur-Paket behoben (CHANGELOG ChartKitchen). [M]
+**Einordnung.** 32 Funde auf 7.700 Zeilen sind rund 4 je 1.000 Zeilen, davon 0,3 schwer. Für
+ausgelieferte Software nennt die Literatur typischerweise 1 bis 25 Fehler je 1.000 Zeilen
+(McConnell, *Code Complete*). Audit-Funde und Feldfehler sind nicht dasselbe, die Größenordnung zeigt
+aber: Der Juli-Stand war kein Ausreißer nach unten, sondern ein üblicher erster Stand. [S]
+
+Das relativiert das Juli-Papier trotzdem. Der Stand war funktional reich, aber nicht abnahmereif. Die
+Fehler wurden in vier Bugfix-Paketen und einem Politur-Paket behoben (CHANGELOG ChartKitchen). [M]
 
 ### 6.2 Wie Qualität seitdem hergestellt wird
 
@@ -297,20 +398,76 @@ wurden in vier Bugfix-Paketen und einem Politur-Paket behoben (CHANGELOG ChartKi
 | **Persona-Reviews für Inhalte** | Strommix: sieben Personas (Energie-Professor bis Klimaaktivist), zwei Runden, 5 von 5 schweren Befunden behoben | [M] |
 | **Release-Konvention und Agent-Guide** je Visual | feste Schrittfolge, bekannte Fallen dokumentiert, Guide wird aus dem Code generiert und geprüft | [M] |
 
-**Beispiel Oktober.** Ein Konzern-Interessent fragte: „Ist die Skalierung immer richtig?“ Ein
-Skalierungs-Audit am 16.10. fand fünf kritische Lücken in Spezial- und Kombinationsmodi, darunter
+**Beispiel Oktober.** Die Konzern-Anfrage „Ist die Skalierung immer richtig?“ löste am 16.10. ein
+Skalierungs-Audit aus. Es fand fünf kritische Lücken in Spezial- und Kombinationsmodi, darunter
 einen Einheitenfehler um den Faktor 1.000 bei Formaten wie „#,0 T€“. Release 1.45 vom selben Tag
 behebt alle fünf. Von der Kundenfrage bis zum korrigierten Release verging ein Tag. [M]
 
 ### 6.3 Was die Qualitätszahlen zeigen und was nicht
 
-- Der Anteil der Commits, die ausdrücklich Fehler beheben, liegt bei rund 7 %. Er sank von
-  10 bis 12 % im Sommer auf 3 % im November. [M] Das ist ein schwacher Indikator: Fixes stecken
-  oft in Feature-Commits, und Squash-Merges verdecken Zwischenschritte.
+- Der Anteil der Commits, die ausdrücklich Fehler beheben, liegt über das Jahr bei 7 %. Sein
+  Rückgang ab Oktober fällt mit Squash-Merges zusammen und ist deshalb kein Qualitätssignal
+  (Kapitel 2). [M]
 - Verworfene Arbeit gehört zur Bilanz: Zum 01.12. waren 35 Zweige nicht gemergt und warten auf eine
   Entscheidung. Parallele Agenten-Sitzungen erzeugen Varianten, von denen nicht alle tragen. [M]
 - Was fehlt: unabhängige Nutzertests, Fehlerberichte aus dem Feld, eine externe Code-Review. Ohne sie
   bleibt die Qualitätsaussage eine Innensicht. [H]
+
+### 6.4 Governance und Sicherheit
+
+Wer Code einsetzt, den kein Entwickler geschrieben hat, fragt zu Recht nach Lieferkette, Datenfluss
+und Freigabe. Was es gibt [M]:
+
+- **Keine Daten nach außen.** Die Visuals enthalten keinen Netzwerk-Code, keine Telemetrie, keine
+  externen Schriften oder Skripte. Die öffentliche Sicherheitsseite (`visuals-sicherheit.html`)
+  belegt das je Release mit einer Paketprüfung (Trefferzahlen für Netzwerk-APIs, `externalJS` leer).
+- **Lieferkette.** Vega wird lokal ausgeliefert statt von einem CDN, mit Content-Security-Policy.
+  Abhängigkeiten werden je Release mit `npm audit` geprüft. Eine CI baut, lintet und prüft das
+  Rendering bei jedem Push.
+- **Lizenzrecht.** Alle Produkte stehen unter Apache 2.0 bzw. MIT, mit NOTICE-Datei für Marken und
+  Fremdcode und einem Beitragsprozess mit Developer Certificate of Origin.
+- **Eigene Antwort auf die Governance-Frage.** fabscan prüft Fabric Apps und den Tenant darauf, wo
+  Apps selbst rechnen, statt die Measures des Semantikmodells zu nutzen.
+
+Was fehlt, offen benannt [M]:
+
+- **Freigabe.** Pull Requests werden meist innerhalb einer Minute nach dem Öffnen gemergt (Median
+  über 154 PRs). Die eigentliche Freigabe ist meine Desktop-Abnahme vor dem Release, nicht ein Review
+  im PR. Ein Vier-Augen-Prinzip gibt es nicht.
+- **Zertifizierung.** Die Visuals sind nicht im AppSource gelistet und nicht von Microsoft
+  zertifiziert. Folge: Export nach PDF und PowerPoint zeigt sie nicht an.
+- **Datenfluss der Agenten.** Beim Entwickeln sehen die Agenten Code und Testdaten, keine
+  Kundendaten. Eine formale Bewertung dieses Datenflusses (etwa für ein Unternehmens-Setup) fehlt.
+- **Automatische Abhängigkeits-Updates** und eine Software-Stückliste (SBOM) gibt es nicht.
+
+### 6.5 Übergabefähigkeit: der Bus-Faktor
+
+Alles hängt an einer Person. Das ist das größte Risiko für jeden, der diese Werkzeuge einsetzt.
+Um zu prüfen, ob die Dokumentation eine Übergabe trägt, habe ich einen kleinen Test gemacht [M]:
+
+**Aufbau.** Ein frischer Agent ohne Vorgeschichte und ohne Ansprechpartner bekam nur den AGENT-GUIDE
+des P&L-Visuals und einen echten offenen Backlog-Punkt: Das Sparkline-Label „Jan“ ragt 1 Pixel aus
+dem Bild, ein Test duldet das bisher. Er arbeitete in einer eigenen Kopie des Repos, ohne Push und
+ohne Merge.
+
+**Ergebnis.**
+
+- Nach **rund 3,5 Minuten** und etwa sechs gelesenen Dateien war die richtige Stelle gefunden, der
+  Fix geschrieben (Label um 1 Pixel einrücken, skaliert mit der Schriftgröße), die Toleranz im Test
+  zurückgenommen, CHANGELOG und Backlog nachgezogen und lokal committet.
+- Sieben Testläufe bestanden (Render, Engine, Baum, Skalierung, Stufen, Performance, Lint). Ein
+  selbst geschriebener Vergleich aller 156 Teststufen zeigte genau eine erwartete Änderung.
+- Vier Stellen, an denen er einen Menschen gefragt hätte, darunter: „Der Backlog sagt, der Fix
+  wartet auf eine Notationsrunde. Darf er jetzt einzeln rein?“
+- **Was nicht ging:** Die Wirkung ließ sich nicht nachweisen, weil der Testumgebung die Schrift
+  Segoe UI fehlt; mit der Ersatzschrift gibt es den Überhang gar nicht. Der Nachweis blieb rechnerisch.
+- **Was dem Guide fehlte:** Er richtet sich an Berichtsbauer, nicht an Visual-Entwickler. Mit
+  1.421 Zeilen ist er für eine solche Aufgabe überwiegend irrelevant; die Test-Konvention steht in
+  einer anderen Datei, und wo der Sparkline-Code liegt, steht nirgends.
+
+**Grenzen.** Eine kleine Aufgabe, ein Agent derselben Modellfamilie, kein Mensch, keine Prüfung in
+Power BI Desktop, nicht gemergt. Der Test zeigt, dass Repo, Tests und Kommentare eine Übergabe an
+einen Agenten tragen. Ob ein Mensch ohne Agent den Code übernehmen kann, zeigt er nicht.
 
 ---
 
@@ -318,69 +475,73 @@ behebt alle fünf. Von der Kundenfrage bis zum korrigierten Release verging ein 
 
 | These (Juli) | Befund Dezember | Urteil |
 | --- | --- | :-: |
-| 1 · KI × Framework × Domänenexpertise | Bestätigt und erweitert: Wo kein äußeres Framework vorgegeben war (MockupKitchen im Browser, fabscan in Python), haben wir eigene Leitplanken gebaut: AGENT-GUIDE, Release-Konvention, Skills, feste Spec-Formate. Ohne sie wäre die Pflege über Monate nicht beherrschbar. | **bestätigt** |
-| 2 · Git ist das Fundament | Bestätigt: 1.331 Commits, 145 Pull Requests, jede Zahl dieses Papiers stammt aus der Historie. Neu sichtbar: Parallelität hat einen Preis (35 offene Zweige, Squash verdichtet die Spur). | **bestätigt, mit Kosten** |
-| 3 · Build-vs.-Buy verschiebt sich | Der Wiederbeschaffungswert wächst schneller als der Invest (Kapitel 5). Eine Konzern-Anfrage zeigt Nachfrage. Ein Marktbeweis fehlt: AppSource-Listing technisch fertig, organisatorisch offen. | **gestützt, nicht bewiesen** |
-| 4 · Verhandlungsmacht | Keine Daten. Wir kennen keinen Fall, in dem ein Kunde mit unseren Visuals eine Lizenzverhandlung geführt hat. | **offen** |
+| 1 · KI × Framework × Domänenexpertise | Bestätigt und erweitert: Wo kein äußeres Framework vorgegeben war (MockupKitchen im Browser, fabscan in Python), habe ich eigene Leitplanken gebaut: AGENT-GUIDE, Release-Konvention, Skills, feste Spec-Formate. Ohne sie wäre die Pflege über Monate nicht beherrschbar. | **bestätigt** |
+| 2 · Git ist das Fundament | Bestätigt: 1.331 Commits, 154 Pull Requests, jede Zahl dieses Papiers stammt aus der Historie. Neu sichtbar: Parallelität hat einen Preis (35 offene Zweige, Squash verdichtet die Spur). | **bestätigt, mit Kosten** |
+| 3 · Build-vs.-Buy verschiebt sich | Der Hebel ist gleich gerechnet stabil (Kapitel 5). Eine Konzern-Anfrage und ein externer Beta-Test zeigen Interesse. Ein Marktbeweis fehlt: AppSource-Listing technisch vorbereitet, organisatorisch offen. | **gestützt, nicht bewiesen** |
+| 4 · Verhandlungsmacht | Keine Daten. Ich kenne keinen Fall, in dem ein Kunde mit diesen Visuals eine Lizenzverhandlung geführt hat. | **offen** |
 | 5 · Open Source × KI | Teilweise: Alle Produkte sind offen (Apache 2.0 bzw. MIT), die Website hat eine eigene Ausgabe für KI-Agenten, das dwg-Plugin macht die Werkzeugkette für andere Agenten nutzbar. Externe Beiträge aus der Community sind nicht belegt. | **offen, erste Signale** |
 
 **Die wichtigste Korrektur.** Das Juli-Papier hat die Geschwindigkeit richtig gemessen, aber
-„marktfähig“ zu früh gesagt. Der Mehrwert der KI liegt nicht nur im schnellen Bauen, sondern
-ebenso im schnellen Prüfen und Korrigieren. Erst beides zusammen ergibt Qualität.
+„marktfähig“ zu früh gesagt und den Hebel eher optimistisch gerechnet. Der Mehrwert der KI liegt
+nicht nur im schnellen Bauen, sondern ebenso im schnellen Prüfen und Korrigieren. Erst beides
+zusammen ergibt Qualität.
 
 ---
 
 ## 8 · Was die Forschung findet
 
-| Studie | Design | Ergebnis | Bezug zu uns |
+| Studie | Design | Metrik und Ergebnis | Bezug zu uns |
 | --- | --- | --- | --- |
-| Peng et al. 2023 (GitHub Copilot) | Randomisiert, 95 Entwickler, eine klar umrissene neue Aufgabe (HTTP-Server) | 55,8 % schneller (KI 21 bis 89 %) | Greenfield, klarer Rahmen: wie unser Fall, aber nur eine Stunde Aufgabe |
-| Cui, Demirer et al. 2025 (Management Science) | Drei Feldexperimente, Microsoft, Accenture, Fortune-100-Firma, 4.867 Entwickler | +26 % erledigte Aufgaben, größte Effekte bei Unerfahrenen | Alltag in Unternehmen; Effekt real, aber Prozente, nicht Faktoren |
-| METR 2025 | Randomisiert, 16 erfahrene Open-Source-Entwickler, eigene reife Repos | 19 % **langsamer**, obwohl sie sich 20 % schneller fühlten | Brownfield, Experten in fremdem Rahmen: das Gegenbild zu uns |
-| METR Update Feb. 2026 | 57 Entwickler, 800+ Aufgaben, Werkzeuge Ende 2025 | Rückkehrer ~18 % schneller, Neue ~4 % (beide Intervalle schließen 0 ein); METR wertet die Daten als unzuverlässig, weil Entwickler nicht mehr ohne KI arbeiten wollten | Effekt wächst mit den Werkzeugen; Messung wird schwieriger |
-| Dell'Acqua et al. 2026 (BCG, Organization Science) | Feldexperiment, 758 Berater | Innerhalb der Fähigkeitsgrenze: 12 % mehr Aufgaben, 25 % schneller, bessere Qualität; außerhalb: 19 Prozentpunkte weniger richtige Lösungen | Domänenexpertise entscheidet, ob man die Grenze erkennt |
-| DORA 2025 (Google) | Befragung, ~5.000 Fachleute | KI erhöht den Durchsatz, aber oft auf Kosten der Stabilität; KI verstärkt, was schon da ist | Unsere Audits und Abnahmen sind genau diese Stabilitätsarbeit |
-| Stanford, Denisov-Blanch 2025 | Git-Daten von ~100.000 Entwicklern | netto ~15 bis 20 % mehr Produktivität nach Nacharbeit; groß bei Greenfield, klein bei komplexem Bestand | Warnt vor Code-Zeilen als Maß; wir rechnen deshalb mit Abschlag |
-| GitClear 2025 | 211 Mio. geänderte Zeilen | deutlich mehr duplizierter Code seit KI-Werkzeugen | Grund für den 50-%-Abschlag in Kapitel 5 |
-| Faros AI 2025 | Telemetrie, >10.000 Entwickler | +21 % Aufgaben, +98 % PRs, aber +91 % Review-Zeit und keine Verbesserung auf Unternehmensebene | Der Engpass wandert zur Prüfung, wie bei uns |
-| Anthropic 2026 | Randomisiert, 52 meist junge Entwickler | 17 % schlechteres Verständnis des eben genutzten Codes, außer wer die KI zum Verstehen nutzt | Risiko für Lernende; Steuerung braucht Fachwissen |
+| Peng et al. 2023 (GitHub Copilot) | randomisiert, 95 Entwickler, eine neue Aufgabe (HTTP-Server) | Zeit: 55,8 % schneller (KI 21 bis 89 %) | Greenfield, klarer Rahmen: wie unser Fall, aber nur eine Aufgabe von rund einer Stunde |
+| Cui, Demirer et al. 2025 (Management Science) | drei randomisierte Feldexperimente, Microsoft, Accenture, Fortune-100-Firma, 4.867 Entwickler | erledigte Aufgaben: +26 % (KI etwa 6 bis 46 %), größte Effekte bei Unerfahrenen | Alltag in Unternehmen, auch an Bestandscode; Effekt real, aber Prozente |
+| METR 2025 | randomisiert, 16 erfahrene Open-Source-Entwickler, eigene reife Repos | Zeit je Aufgabe: 19 % **länger** (KI +2 bis +39 %), obwohl sie sich 20 % schneller fühlten | Brownfield, hohe implizite Ansprüche: das Gegenbild zu uns |
+| METR Update Feb. 2026 | 57 Entwickler, 800+ Aufgaben, Werkzeuge Ende 2025 | Zeit: Rückkehrer ~18 % kürzer, Neue ~4 % kürzer, beide Intervalle schließen 0 ein; **METR wertet die Daten selbst als unzuverlässig** | Messung wird mit Agenten schwieriger |
+| Dell'Acqua et al. 2026 (BCG, Organization Science) | randomisiertes Feldexperiment, 758 Berater | innerhalb der Fähigkeitsgrenze: 12 % mehr Aufgaben, 25 % schneller, bessere Qualität; außerhalb: 19 Prozentpunkte weniger richtige Lösungen | Fachwissen entscheidet, ob man die Grenze erkennt |
+| Anthropic 2026 | randomisiert, 52 meist junge Entwickler | Verständnis im Quiz: 50 % gegen 67 %, also **17 Prozentpunkte** schlechter; Zeitgewinn nicht signifikant; wer die KI zum Verstehen nutzt, schneidet besser ab | Risiko für Lernende; Steuerung braucht Fachwissen |
+| DORA 2025 (Google) | Befragung, ~5.000 Fachleute | KI erhöht den Durchsatz, oft auf Kosten der Stabilität; KI verstärkt, was schon da ist | Unsere Audits und Abnahmen sind genau diese Stabilitätsarbeit |
+| Stanford, Denisov-Blanch 2025 | Beobachtung, Git-Daten von ~100.000 Entwicklern (Vortrag) | Produktivität netto ~15 bis 20 % nach Nacharbeit; groß bei Greenfield, klein bei komplexem Bestand | Warnt vor Code-Zeilen als Maß; deshalb der Abschlag |
+| GitClear 2025 | Beobachtung, 211 Mio. geänderte Zeilen | deutlich mehr duplizierter Code seit KI-Werkzeugen | Begründet einen Abschlag, nicht seine Höhe |
+| Faros AI 2025 | Beobachtung, Telemetrie, >10.000 Entwickler | +21 % Aufgaben, +98 % PRs, aber +91 % Review-Zeit und keine Verbesserung auf Unternehmensebene | Der Engpass wandert zur Prüfung, wie bei uns |
 
-![Abb. 5: Gemessene Produktivitätseffekte in kontrollierten Studien (Punkt = Schätzer, Linie = Konfidenzintervall, soweit veröffentlicht). Unser Fall liegt mit Faktor 7 bis 72 außerhalb dieser Skala.](abb/fig-forschung.svg)
+![Abb. 5: Was Studien messen. Punkt = Schätzer, Linie = Konfidenzintervall, soweit veröffentlicht; Metrik je Studie verschieden. Unser Fall (Faktor 14 bis 29) liegt außerhalb dieser Skala und misst etwas anderes.](abb/fig-forschung.svg)
 
-*Quellen im Anhang. Die Studien von GitClear und Faros stammen von Anbietern von Analyse-Werkzeugen;
-ihre Zahlen haben wir nur aus Sekundärberichten.*
+*Quellen im Anhang. GitClear und Faros sind Anbieter von Analyse-Werkzeugen; ihre Zahlen habe ich
+nur aus Sekundärberichten. Bei METR ist eine kürzere Zeit als positiver Effekt dargestellt.*
 
 ### 8.1 Wo wir zur Forschung passen
 
-Alle Studien mit großen Effekten haben drei Dinge gemeinsam, die auch unseren Fall prägen:
-**neue statt gewachsene Software, klar begrenzte Aufgaben und ein Rahmen, der Fehler früh sichtbar
-macht.** Die Studien mit kleinen oder negativen Effekten untersuchen das Gegenteil: erfahrene
-Entwickler in großen, fremden Codebasen mit hohen impliziten Qualitätsansprüchen.
+Die großen Effekte in den randomisierten Studien entstehen bei **neuer Software und klar umrissenen
+Aufgaben** (Peng) oder **innerhalb dessen, was die KI zuverlässig kann** (Dell'Acqua). Cui und
+Demirer zeigen, dass auch im Unternehmensalltag ein realer, aber prozentualer Effekt bleibt. Die
+Studien mit kleinen oder negativen Effekten untersuchen erfahrene Entwickler in großen, eigenen
+Codebasen mit hohen impliziten Qualitätsansprüchen (METR 2025). Unser Fall liegt klar auf der Seite
+von Greenfield und abgegrenzten Aufgaben in einem festen Rahmen.
 
 ### 8.2 Wo wir abweichen, und warum das kein Widerspruch ist
 
-Unsere Faktoren (7 bis 72) liegen weit über den Prozenten der Studien. Drei Gründe:
+Unsere Faktoren (14 bis 29) liegen weit über den Prozenten der Studien. Drei Gründe:
 
-1. **Anderer Vergleich.** Die Studien vergleichen Entwickler mit und ohne KI. Wir vergleichen einen
-   Fachexperten ohne Entwicklerteam mit einem klassischen Projekt mit Team. Ohne KI wäre der Experte
-   nicht 20 % langsamer gewesen, er hätte diese Software gar nicht gebaut. Der Mehrwert liegt hier
-   in einer Fähigkeit, die vorher fehlte, nicht in Tempo. [H]
+1. **Anderer Vergleich.** Die Studien vergleichen Entwickler mit und ohne KI. Ich vergleiche einen
+   Fachexperten ohne Entwicklerteam mit einem klassischen Projekt mit Team. Ohne KI wäre ich nicht
+   20 % langsamer gewesen, ich hätte diese Software gar nicht gebaut. Der Mehrwert liegt in einer
+   Fähigkeit, die vorher fehlte, nicht in Tempo. [H]
 2. **Agenten statt Autovervollständigung.** Die meisten Studien messen Werkzeuge von 2023 bis Anfang
-   2025. Unser Fall arbeitet mit Agenten, die selbständig bauen, testen und prüfen. METR selbst hält
-   seine früheren Zahlen inzwischen für überholt. [M]
-3. **Schätzung statt Experiment.** Unser Vergleichswert ist ein Modell (COCOMO II), kein
-   gemessenes Kontrollprojekt. Das ist die größte methodische Schwäche dieses Papiers. [S]
+   2025. Ich arbeite mit Agenten, die selbständig bauen, testen und prüfen. METR selbst hält seine
+   früheren Zahlen inzwischen für überholt. [M]
+3. **Schätzung statt Experiment.** Mein Vergleichswert ist ein Modell (COCOMO II), kein gemessenes
+   Kontrollprojekt. Das ist die größte methodische Schwäche dieses Papiers. [S]
 
 ### 8.3 Wo die Forschung uns warnt
 
 - **Stabilität** (DORA, Faros): Mehr Output erzeugt mehr Prüfarbeit. Bei uns bestätigt: Die
-  Release-Frequenz von ChartKitchen fiel von 72 Releases im Juli auf wenige gebündelte Wellen pro
-  Monat mit Audit und Desktop-Abnahme.
-- **Verständnis** (Anthropic): Wer nur generieren lässt, versteht weniger. Unser Gegenmittel sind
-  Agent-Guides und Audit-Berichte, die erklären, warum etwas so gebaut ist. Ob das reicht, wenn eine
-  zweite Person den Code übernehmen muss, ist nicht getestet.
+  Release-Frequenz von ChartKitchen fiel von rund 60 Releases im Juli-Sprint auf wenige gebündelte
+  Wellen pro Monat mit Audit und Desktop-Abnahme.
+- **Verständnis** (Anthropic): Wer nur generieren lässt, versteht weniger. Mein Gegenmittel sind
+  Agent-Guides und Audit-Berichte, die erklären, warum etwas so gebaut ist. Der Übergabetest
+  (Kapitel 6.5) zeigt, dass das für einen Agenten reicht; für einen Menschen ist es nicht getestet.
 - **Selbsteinschätzung** (METR): Menschen überschätzen ihren KI-Gewinn. Deshalb stützt sich dieses
-  Papier auf Zeitstempel und nicht nur auf Gefühl.
+  Papier auf Zeitstempel und nicht nur auf Gefühl. Meine Eigenangabe liegt sogar über den
+  Zeitstempeln.
 
 ---
 
@@ -388,7 +549,8 @@ Unsere Faktoren (7 bis 72) liegen weit über den Prozenten der Studien. Drei Gr�
 
 | | Mai bis Juli 2026 | Herbst 2026 |
 | --- | --- | --- |
-| Arbeitsform | eine Chat-Sitzung, ein Thema | mehrere parallele Agenten-Sitzungen in der Cloud, je eine pro Aufgabe |
+| Arbeitsform | eine Chat-Sitzung, ein Thema, direkte Commits | parallele Agenten-Sitzungen in der Cloud, je eine pro Aufgabe; bis zu 10 Pull Requests an einem Tag, bis zu 5 gleichzeitig offen |
+| Modelle (Co-Autor im Commit) | Mai Opus 4.7, Juni Opus 4.8, Juli Sonnet 5 und Fable 5 | August Fable 5, September Fable 5.1, ab Oktober überwiegend Opus 5.5, daneben Fable 5.2 |
 | Steuerung | Satz für Satz, Screenshot für Screenshot | Aufträge in Wellen, Agenten-Audits als Entscheidungsvorlage |
 | Wissen | im Kopf und in der Chathistorie | `CLAUDE.md`, AGENT-GUIDE je Produkt, Skills für wiederkehrende Abläufe |
 | Release-Takt | ~60 kleine Releases in 10 Tagen | gebündelte Wellen mit Audit und Desktop-Abnahme |
@@ -397,26 +559,41 @@ Unsere Faktoren (7 bis 72) liegen weit über den Prozenten der Studien. Drei Gr�
 | Werkzeug | Claude Max | Claude Ultra, eigenes Plugin und MCP-Server |
 | Reichweite | ein Visual | Werkzeugkette vom Skizzieren bis zum Deploy in Fabric |
 
-Der Kern der Veränderung: **Bauen ist billig geworden, Entscheiden und Prüfen nicht.** Die Rolle des
-Menschen hat sich vom Auftraggeber einzelner Änderungen zum Produktverantwortlichen eines Portfolios
+*Modelle [M]: aus den Co-Autor-Einträgen der Commits je Monat, `models_monthly` in
+`daten/git_kennzahlen.json`. Den Anteil einzelner Modellwechsel am Ergebnis kann ich nicht trennen.*
+
+**Wohin die Arbeit geht.** Wie ich meine eigene Zeit auf Formulieren, Prüfen und Entscheiden
+verteile, habe ich nicht gemessen. Messbar ist, wofür die Commits stehen: Der Anteil von Wartung und
+Release-Arbeit stieg von gut einem Fünftel im Juli auf ein Drittel bis zwei Fünftel im November und
+Dezember. [M]
+
+![Abb. 6: Commit-Typen je Monat, Anteil an allen Commits.](abb/fig-typen.svg)
+
+Der Kern der Veränderung: **Bauen ist billig geworden, Entscheiden und Prüfen nicht.** Meine Rolle
+hat sich vom Auftraggeber einzelner Änderungen zum Produktverantwortlichen eines Portfolios
 verschoben. [M] [H]
 
 ---
 
 ## 10 · Grenzen dieses Papiers
 
-1. **Ein Autor, ein Team, eigene Produkte.** Es bleibt eine Fallserie aus einem Haus, keine
-   unabhängige Stichprobe. Die Interessenlage ist offen: Die Daten-WG gibt die Produkte heraus und
-   berät dazu.
-2. **Der Vergleichswert ist modelliert.** Ein klassisches Kontrollprojekt gibt es nicht.
-3. **Code-Zeilen als Output-Maß sind schwach.** Wir mildern das mit Abschlag und funktionalen Maßen,
-   lösen das Problem aber nicht.
-4. **Aufwand ist geschätzt.** Zeitstempel unterschätzen bei Squash-Merges und erfassen keine Zeit
-   außerhalb von Sitzungen.
-5. **Wert ist nicht gleich Ertrag, und Nutzung messen wir bewusst nicht.** Die Produkte sind frei,
+1. **Ein Autor, eigene Produkte.** Es bleibt eine Fallserie aus einem Haus, keine unabhängige
+   Stichprobe. Ich gebe die Produkte heraus und berate dazu.
+2. **Der Vergleichswert ist modelliert.** Ein klassisches Kontrollprojekt gibt es nicht. Der Abschlag
+   für KI-Code ist eine Annahme; Kapitel 5 zeigt, wie das Ergebnis auf ihn reagiert.
+3. **Code-Zeilen als Output-Maß sind schwach.** Abschlag, zweites Verfahren und funktionale Maße
+   mildern das, lösen es aber nicht.
+4. **Aufwand ist geschätzt.** Zeitstempel überschätzen im Sprint und unterschätzen bei Squash-Merges.
+   Die Eigenangabe ist eine Erinnerung, keine Zeiterfassung.
+5. **Die Arbeitsweise hat sich im Jahr verändert.** Monatsvergleiche über den Wechsel zu Pull Requests
+   und Squash-Merges sind nur eingeschränkt aussagekräftig.
+6. **Die Typ-Heuristik ist grob.** Sie ist an 150 Commits geprüft, die ich selbst eingeordnet habe,
+   und erkennt Wartung eher zu selten.
+7. **Wert ist nicht gleich Ertrag, und Nutzung messe ich bewusst nicht.** Die Produkte sind frei,
    ohne Registrierung, ohne Download-Gate und ohne Telemetrie. Das ist Teil des Modells, heißt aber:
    Downloads, Nutzerzahlen und Einsätze beim Kunden lassen sich nicht belegen. Einziger öffentlicher
    Indikator sind Sterne und Forks auf GitHub (4 bzw. 1 am 19.12.2026), und der sagt wenig.
+8. **Der Übergabetest ist klein.** Eine Aufgabe, ein Agent, kein Mensch.
 
 ---
 
@@ -425,11 +602,11 @@ verschoben. [M] [H]
 ### Für Menschen, die mit KI entwickeln
 
 1. **Baut Leitplanken, bevor ihr Features baut.** Ein Agent-Guide und eine Release-Konvention je
-   Produkt sparen mehr Zeit, als sie kosten.
+   Produkt sparen mehr Zeit, als sie kosten. Haltet sie aufgabenbezogen kurz (Anhang B).
 2. **Lasst Agenten gegen Agenten prüfen.** Ein adversarialer Audit vor jeder großen Welle findet,
    was ein einzelner Durchlauf übersieht.
 3. **Messt mit Git, nicht mit Gefühl.** Zeitstempel, Changelog und Testfälle sind die ehrlichste
-   Bilanz.
+   Bilanz. Haltet die Arbeitsweise stabil, wenn ihr vergleichen wollt.
 4. **Bündelt.** Viele kleine Releases sind im Sprint gut, im Betrieb kosten sie Abnahmezeit.
 5. **Bleibt im Fach.** Der größte Hebel entsteht dort, wo ihr selbst beurteilen könnt, ob das
    Ergebnis stimmt.
@@ -442,8 +619,9 @@ verschoben. [M] [H]
    und Entscheidung. Wer dort nicht investiert, kauft Instabilität ein.
 3. **Stellt Build-vs.-Buy neu auf den Prüfstand,** aber mit Wartung über Jahre gerechnet, nicht mit
    dem ersten Sprint.
-4. **Fachexperten werden zu Produktverantwortlichen.** Das verändert Rollen, Verantwortung und
-   Governance, etwa wer Code freigibt, der nicht von Entwicklern stammt.
+4. **Regelt Freigabe und Übergabe.** Fachexperten werden zu Produktverantwortlichen. Klärt, wer Code
+   freigibt, der nicht von Entwicklern stammt, und verlangt eine Dokumentation, die eine Übergabe
+   trägt.
 
 ---
 
@@ -451,30 +629,82 @@ verschoben. [M] [H]
 
 Aus `daten/git_kennzahlen.json` (Commits ohne Merges, ein Commit kann mehreren Fällen angehören):
 
-| Fall | Commits | aktive Tage | Sitzungen | Aufwand (h) | Fix-Anteil | Zeitraum |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| ChartKitchen | 329 | 40 | 75 | 84 | 6 % | 06.07. bis 04.12. |
-| P&L Statement | 126 | 30 | 53 | 35 | 8 % | 01.08. bis 04.12. |
-| MockupKitchen | 115 | 29 | 50 | 38 | 10 % | 18.09. bis 18.12. |
-| fabscan | 20 | 8 | 12 | 7 | 0 % | 01.11. bis 03.12. |
-| dataKitchenGantt | 16 | 8 | 10 | 6 | 0 % | 05.08. bis 30.10. |
-| Klima-Stories | 69 | 9 | 14 | 18 | 17 % | 30.07. bis 22.11. |
-| Talkshow-Story | 3 | 2 | 3 | 1* | 0 % | 17.12. bis 18.12. |
-| Thesenpapier Juli | 37 | 9 | 16 | 13 | 11 % | 16.07. bis 22.11. |
-| Website und Übriges | 490 | 97 | 171 | 145 | 6 % | 12.05. bis 19.12. |
-| **Gesamt Website-Repo** | **1.168** | **131** | **282** | **310** | **7 %** | |
-| dwg cli (eigenes Repo) | 124 | 18 | 30 | 33 | 5 % | 23.10. bis 19.12. |
+| Fall | Commits | aktive Tage | Sitzungen | Aufwand (h) | Wartung | Release | Zeitraum |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| ChartKitchen | 329 | 40 | 75 | 84 | 33 % | 7 % | 06.07. bis 04.12. |
+| P&L Statement | 126 | 30 | 53 | 35 | 35 % | 5 % | 01.08. bis 04.12. |
+| MockupKitchen | 115 | 29 | 50 | 38 | 30 % | 8 % | 18.09. bis 18.12. |
+| fabscan | 20 | 8 | 12 | 7 | 5 % | 15 % | 01.11. bis 03.12. |
+| dataKitchenGantt | 16 | 8 | 10 | 6 | 0 % | 0 % | 05.08. bis 30.10. |
+| Klima-Stories | 69 | 9 | 14 | 18 | 41 % | 0 % | 30.07. bis 22.11. |
+| Talkshow-Story | 3 | 2 | 3 | 1* | 0 % | 0 % | 17.12. bis 18.12. |
+| Thesenpapier Juli | 37 | 9 | 16 | 13 | 14 % | 0 % | 16.07. bis 22.11. |
+| Website und Übriges | 490 | 97 | 171 | 145 | 14 % | 4 % | 12.05. bis 19.12. |
+| **Gesamt Website-Repo** | **1.168** | **131** | **282** | **310** | **24 %** | **5 %** | |
+| dwg cli (eigenes Repo) | 124 | 18 | 30 | 33 | 31 % | 2 % | 23.10. bis 19.12. |
 
 \* Squash-Merge: Die Story entstand in mehreren Sitzungen, die Historie zeigt nur drei Commits.
 
-**Commits und Aufwand pro Monat** (Zeitstempel):
+**Stunden pro Monat** (Zeitstempel, ohne dwg cli): Mai 18, Juni 38, Juli 59, August 37, September 40,
+Oktober 32, November 63, Dezember (bis 19.) 24. Commits, Merges, Squash und Pull Requests je Monat:
+Tabelle in Kapitel 2.
 
-| Monat | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Commits | 65 | 130 | 211 | 145 | 128 | 109 | 314 | 66 |
-| Stunden | 18 | 38 | 59 | 37 | 40 | 32 | 63 | 24 |
+**Reproduzieren.** Aus dem Wurzelordner des Repos, mit einem Klon von `Losveratos/dwg-cli`:
 
-## Anhang B · Quellen
+```
+python3 -I whitepaper-2026/daten/git_kennzahlen.py . --dwg <dwg-cli> > whitepaper-2026/daten/git_kennzahlen.json
+python3 -I whitepaper-2026/daten/hebel.py > whitepaper-2026/daten/hebel.json
+python3 -I whitepaper-2026/daten/validiere_heuristik.py
+```
+
+Die Pull-Request-Zahlen stammen aus der GitHub-API (`daten/pull_requests.tsv`).
+
+## Anhang B · So arbeite ich (Praxis)
+
+Für Leser, die selbst mit Agenten entwickeln: die Leitplanken, wie sie im Repo stehen.
+
+**1 · Der AGENT-GUIDE je Produkt.** Er beschreibt Datenvertrag, Feldrollen, jede Einstellung und vor
+allem die bekannten Fallen. Ein Auszug aus ChartKitchen, „Bekannte Fallen“:
+
+> *Non-blank-Measures erzeugen Geisterzeilen.* · *`acFcSplit`: `full` vs. `rest` MUSS zur FC-Measure
+> passen, sonst wird der angebrochene Monat doppelt gezählt.* · *Export/Abo rendert ohne
+> In-Chart-Buttons und (Default) alles aufgeklappt; Bildschirm-Screenshots und PDF können sich
+> absichtlich unterscheiden.*
+
+Die Settings-Referenz darin wird aus dem Code erzeugt (`npm run guide`) und bei jedem Release
+geprüft. Der Übergabetest hat eine Schwäche gezeigt: Der Guide ist für Berichtsbauer geschrieben und
+für Code-Änderungen zu lang. Die naheliegende Verbesserung ist ein kurzer Entwickler-Abschnitt: wo
+liegt was, welche Tests, welche Schrift fehlt in der Testumgebung.
+
+**2 · Der Audit-Aufbau.** Aus dem Audit-Bericht vom 18.07.: acht Finder-Agenten über die
+Feature-Pakete, danach Verifikation je Bereich, bei der der prüfende Agent die Stelle selbst im Code
+lesen und bestätigen muss, zwei Grenzfall-Suiten mit 22 neuen Testfällen, Performance-Messung und
+IBCS-Abgleich. Wichtig: **Der Audit behebt nichts.** Er ist die Entscheidungsvorlage, ich wähle aus,
+was in welches Paket geht.
+
+**3 · Die Release-Konvention** (aus `STATUS.md`, Kurzform): Version in `pbiviz.json` → Paket bauen →
+alte Pakete raus → Downloads → CHANGELOG → Doku und Schnellstart in beiden Sprachen → AGENT-GUIDE neu
+erzeugen → Zertifizierungs-Export und Deploy-Katalog → Commit → PR → Merge → Pages-Workflow prüfen →
+Schwester-Repo nachziehen. Davor: Desktop-Abnahme durch mich.
+
+**4 · Parallele Sitzungen.** Seit November laufen mehrere Agenten-Sitzungen gleichzeitig, je eine
+pro Aufgabe, jede auf einem eigenen Zweig. An Spitzentagen entstanden bis zu 10 Pull Requests.
+`STATUS.md` und `BACKLOG.md` sind das gemeinsame Gedächtnis: Jede Sitzung, die einen Punkt erledigt
+oder einen neuen findet, ändert den Backlog im selben Commit.
+
+**Drei Dinge, die nicht funktioniert haben**
+
+1. **„Marktfähig“ nach zehn Tagen.** Tempo hat mich zu einem Urteil verleitet, das erst ein Audit
+   hätte tragen können. Seitdem gibt es kein Release ohne Audit oder Abnahme.
+2. **Bauen, weil es billig ist.** Wenn eine Funktion in Minuten entsteht, entsteht auch, was niemand
+   braucht: Die Summenzeilen der Brücke wurden am selben Tag zurückgenommen, eine Favoriten-Funktion
+   wieder entfernt, weil sie Nutzer verwirrte, ein Ressourcen-Abschnitt zurückgestellt. Billiges
+   Bauen braucht strengeres Entscheiden.
+3. **Parallelität ohne Aufräumen.** Parallele Sitzungen erzeugen Varianten. Am 01.12. lagen 35 nicht
+   gemergte Zweige herum, und Squash-Merges haben die Spur in Git verdichtet, die dieses Papier
+   auswertet. Wer messen will, muss die Arbeitsweise mitdokumentieren.
+
+## Anhang C · Quellen
 
 1. Peng, S., Kalliamvakou, E., Cihon, P., Demirer, M. (2023): *The Impact of AI on Developer
    Productivity: Evidence from GitHub Copilot.* arXiv:2302.06590. https://arxiv.org/abs/2302.06590
@@ -486,7 +716,7 @@ Aus `daten/git_kennzahlen.json` (Commits ohne Merges, ein Commit kann mehreren F
 4. METR (24.02.2026): *We are Changing our Developer Productivity Experiment Design.*
    https://metr.org/blog/2026-02-24-uplift-update/
 5. Dell'Acqua, F. et al. (2026): *Navigating the Jagged Technological Frontier.* Organization
-   Science (online 11.03.2026).
+   Science (online 11.03.2026). DOI 10.1287/orsc.2025.21838
 6. DORA / Google Cloud (2025): *State of AI-assisted Software Development.*
    https://dora.dev/insights/dora-2025-year-in-review/
 7. Denisov-Blanch, Y. (2025): *Does AI Actually Boost Developer Productivity? (100k Devs Study).*
@@ -496,7 +726,10 @@ Aus `daten/git_kennzahlen.json` (Commits ohne Merges, ein Commit kann mehreren F
 9. Faros AI (2025): *The AI Productivity Paradox.* Zahlen aus Sekundärquellen, z. B.
    https://www.augmentcode.com/guides/ai-productivity-paradox-engineering-delivery
 10. Anthropic (29.01.2026): *How AI assistance impacts the formation of coding skills.*
-    https://www.anthropic.com/research/AI-assistance-coding-skills
+    arXiv:2601.20245. https://www.anthropic.com/research/AI-assistance-coding-skills
 11. Boehm, B. et al. (2000): *Software Cost Estimation with COCOMO II.* Prentice Hall.
-12. Tenner, M. (2026): *Zehn Tage bis zum marktfähigen Stand.* Thesenpapier v2.2.
+12. McConnell, S. (2004): *Code Complete.* 2. Auflage, Microsoft Press, Kapitel 20.
+13. Jones, C. (2008): *Applied Software Measurement: Global Analysis of Productivity and Quality.*
+    3. Auflage, McGraw-Hill (Backfiring-Tabellen LOC zu Function Points).
+14. Tenner, M. (2026): *Zehn Tage bis zum marktfähigen Stand.* Thesenpapier v2.2.
     https://datenwgknowledgekitchen.com/ki-entwicklung-zehn-tage.html

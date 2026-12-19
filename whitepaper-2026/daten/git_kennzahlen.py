@@ -46,8 +46,31 @@ EXCLUDE = re.compile(r"(^|/)(test|tests|dist|vendor|node_modules|data|research|r
 TIMELINE = ["chartkitchen", "pnl", "mockupkitchen", "fabscan", "gantt", "dwgcli", "klima", "talkshow"]
 
 FIX = re.compile(r"\b(fix|fixes|bugfix|hotfix|behoben|behebt|regression|revert|korrektur|repariert)", re.I)
-MAINT = re.compile(r"(fix|behoben|behebt|bugfix|hotfix|regression|revert|korrektur|repariert|doku|docs|changelog|readme|"
-                   r"statt|aufr[aä]um|cleanup|lint|politur|audit|nachgezogen|sync|abnahme|guide|version)", re.I)
+
+# Commit-Typ aus der Betreffzeile: W = Wartung (Fehler beheben, prüfen/testen, dokumentieren),
+# R = Release/Status (Versionsstand, Pakete, Statusdateien), F = Funktion (neu oder ausgebaut).
+# Validiert an 150 von Hand klassifizierten Commits, siehe daten/stichprobe_wartung.csv und
+# daten/validiere_heuristik.py.
+K_FIX = re.compile(r"(\bfix(es|ed)?\b|\bfix:|-fix|behoben|behebt|bugfix|hotfix|regression|\brevert|korrektur|repariert|"
+                   r"nacharbeit|\bfehlten?\b|\bremove\b|entfernt|\bstreich|übersetz|angeglichen|aufgeräumt\b(?!:))", re.I)
+K_REV = re.compile(r"(\baudit|\breview\b|review-|befunde?\b|\btests?\b(?!.*(wip|in arbeit))|teststufe|harness|testrahmen|"
+                   r"lint\b|abnahme|barrierefreiheit|accessibility)", re.I)
+K_DOC = re.compile(r"(\bdoku\b|\bdocs?\b|readme|changelog|backlog|plan-1|fahrplan|\bdocument|handbuch|auf stand)", re.I)
+K_REL = re.compile(r"(: version,|paket in dist|downloads|zum download|cert-export|deploy-katalog|^release|\blive:|^status|"
+                   r"stand: |seite auf \d|auf \S+ \d+\.\d+)", re.I)
+K_FEAT = re.compile(r"(\(entwurf\)|\(in arbeit\)|\(wip|neuer typ|: neu|^add |^neue? )", re.I)
+
+
+def commit_type(subject):
+    if K_REL.search(subject):
+        return "R"
+    if K_FIX.search(subject) or K_REV.search(subject) or K_DOC.search(subject):
+        return "F" if K_FEAT.search(subject) and not K_FIX.search(subject) else "W"
+    return "F"
+
+
+CO_AUTHOR = re.compile(r"Co-Authored-By:\s*Claude\s*([^<\n]*?)\s*<", re.I)
+SQUASH = re.compile(r"\(#\d+\)\s*$")
 
 
 def utc(t):
@@ -60,6 +83,10 @@ def git(repo, *args):
 
 def read_commits(repo, rev):
     out = git(repo, "log", rev, "--no-merges", "--reverse", "--format=@@%H|%at|%ae|%s", "--numstat")
+    bodies = {}
+    for chunk in git(repo, "log", rev, "--no-merges", "--format=%x1e%H%x1f%B").split("\x1e")[1:]:
+        h, b = chunk.split("\x1f", 1)
+        bodies[h] = b
     commits = []
     for block in out.split("@@")[1:]:
         lines = block.strip().split("\n")
@@ -70,7 +97,9 @@ def read_commits(repo, rev):
             if len(p) == 3:
                 a, d = (0, 0) if p[0] == "-" else (int(p[0]), int(p[1]))
                 files.append((p[2], a, d))
-        commits.append(dict(h=h, t=int(t), ae=ae, s=s, files=files))
+        models = sorted({(m.strip() or "ohne Angabe").replace(" (1M context)", "") for m in CO_AUTHOR.findall(bodies.get(h, ""))})
+        commits.append(dict(h=h, t=int(t), ae=ae, s=s, files=files, typ=commit_type(s), models=models,
+                            ai="anthropic" in ae.lower() or bool(models)))
     return commits
 
 
@@ -96,7 +125,10 @@ def stats(cs):
     return dict(commits=len(cs), active_days=len({utc(t).date() for t in ts}), est_hours=round(h, 1), sessions=n,
                 fix_share=round(sum(1 for c in cs if FIX.search(c["s"])) / len(cs), 3),
                 first=utc(min(ts)).date().isoformat(), last=utc(max(ts)).date().isoformat(),
-                claude_author=sum(1 for c in cs if "anthropic" in c["ae"]))
+                claude_author=sum(1 for c in cs if "anthropic" in c["ae"]),
+                ai_author_or_coauthor=sum(1 for c in cs if c["ai"]),
+                types={k: sum(1 for c in cs if c["typ"] == k) for k in "FWR"},
+                squash=sum(1 for c in cs if SQUASH.search(c["s"])))
 
 
 def touches(c, rx):
@@ -105,7 +137,19 @@ def touches(c, rx):
 
 def timeline(cs):
     t0 = min(c["t"] for c in cs)
-    return [[int((c["t"] - t0) // 86400), 1 if MAINT.search(c["s"]) else 0] for c in sorted(cs, key=lambda c: c["t"])]
+    return [[int((c["t"] - t0) // 86400), c["typ"]] for c in sorted(cs, key=lambda c: c["t"])]
+
+
+def maint_split(cs, day=30):
+    """Wartungsanteil (Typ W) vor und ab Tag `day`, Release-Commits zählen mit in die Basis."""
+    t0 = min(c["t"] for c in cs)
+    out = {}
+    for name, sel in (("tag0_29", lambda d: d < day), ("ab_tag30", lambda d: d >= day)):
+        part = [c for c in cs if sel((c["t"] - t0) // 86400)]
+        n = len(part)
+        out[name] = dict(n=n, W=sum(c["typ"] == "W" for c in part), R=sum(c["typ"] == "R" for c in part),
+                         w_share=round(sum(c["typ"] == "W" for c in part) / n, 3) if n else None)
+    return out
 
 
 def loc_series(cs, rx):
@@ -154,6 +198,16 @@ def main():
     for c in commits:
         m[utc(c["t"]).strftime("%Y-%m")].append(c)
     res["monthly"] = {k: stats(v) for k, v in sorted(m.items())}
+    res["since_jul16"] = stats([c for c in commits if utc(c["t"]).date() >= dt.date(2026, 7, 16)])
+    merges = defaultdict(int)
+    for line in git(repo, "log", REV_KITCHEN, "--merges", "--format=%at").split():
+        merges[utc(int(line)).strftime("%Y-%m")] += 1
+    res["merges_monthly"] = dict(sorted(merges.items()))
+    mm = defaultdict(lambda: defaultdict(int))
+    for c in commits:
+        for mdl in c["models"]:
+            mm[utc(c["t"]).strftime("%Y-%m")][mdl] += 1
+    res["models_monthly"] = {k: dict(sorted(v.items(), key=lambda x: -x[1])) for k, v in sorted(mm.items())}
 
     loc, sl = {}, {}
     for k, rx in KITCHEN_CODE.items():
@@ -163,9 +217,17 @@ def main():
         dc = read_commits(dwg, REV_DWG)
         cases["dwgcli"] = dc
         res["dwgcli"] = stats(dc)
+        res["dwgcli_since_jul16"] = res["dwgcli"]
         loc["dwgcli"] = loc_series(dc, re.compile(DWG_CODE))
         sl["dwgcli"] = sloc(dwg, REV_DWG, re.compile(DWG_CODE))
     res["timeline_day0"] = {k: timeline(cases[k]) for k in TIMELINE if cases.get(k)}
+    res["maint_split_day30"] = {k: maint_split(cases[k]) for k in TIMELINE if cases.get(k)}
+    # Juli-Stand von ChartKitchen nach beiden Zählregeln (Thesenpapier: alle Zeilen; hier: ohne Leer-/Kommentarzeilen)
+    rev_jul = git(repo, "rev-list", "-1", "--before=2026-07-15 23:59:59 +0000", REV_KITCHEN).strip()
+    ck_rx = re.compile(KITCHEN_CODE["chartkitchen"])
+    ck_files = [f for f in git(repo, "ls-tree", "-r", "--name-only", rev_jul).split("\n") if ck_rx.search(f)]
+    res["chartkitchen_jul15"] = dict(rev=rev_jul[:8], sloc=sloc(repo, rev_jul, ck_rx),
+                                     raw_lines=sum(len(git(repo, "show", f"{rev_jul}:{f}").splitlines()) for f in ck_files))
     res["loc_day0"] = loc
     res["sloc_now"] = sl
     print(json.dumps(res, indent=1))
