@@ -16,7 +16,7 @@
       p_h: 'Projekt öffnen', p_lead: 'Wähle den Ordner deines Power-BI-Projekts (PBIP). MockupKitchen liest das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar.',
       p_open: 'Projekt öffnen (Modell und Seiten)', p_model: 'Nur das Modell laden', p_browse: 'Ordner durchsuchen', p_up: 'Eine Ebene höher', p_pick: 'Diesen Ordner nehmen',
       p_done: '„{n}“ geöffnet: {p} Seiten{m}', p_doneM: ', Modell mit {t} Tabellen', p_noRep: 'Kein *.Report im Ordner, nur das Modell geladen.', p_nothing: 'Weder *.Report noch *.SemanticModel noch eine Fabric App in diesem Ordner.', p_rayDone: 'Fabric App „{n}“ geöffnet: {p} Seiten ({k})', p_rayApprox: 'genähert', p_rayExact: 'Von dwg gebaute App, exakt über dwg mockup export --app gelesen.', p_rayDwg: 'dwg mockup export ging nicht ({e}), lese die App direkt.',
-      p_cur: 'Projektordner: {p}', p_none: 'Noch kein Projektordner gewählt.', p_change: 'Ändern', p_browser: 'Im Browser geht das nicht: Installiere die App, dann liest sie deinen Projektordner direkt. Hier kannst du TMDL-Dateien links in das Datenmodell ziehen.',
+      p_cur: 'Projektordner: {p}', p_none: 'Noch kein Projektordner gewählt.', p_change: 'Ändern', f_h: 'Aus Fabric holen', f_lead: 'Liegt der Bericht nur im Fabric-Workspace, holt dwg ihn mit deiner fab-Anmeldung als PBIP in einen Ordner (nur lesend, im Workspace ändert sich nichts). Danach geht es weiter wie oben.', f_ws: 'Workspace', f_rep: 'Bericht', f_out: 'Zielordner (leer: ~/Projekte/Fabric-<Bericht>)', f_go: 'Holen und öffnen', f_busy: 'Hole „{r}“ aus „{w}“ …', f_done: 'Aus Fabric geholt: {o}', f_err: 'dwg fabric pull ging nicht: {e}', p_browser: 'Im Browser geht das nicht: Installiere die App, dann liest sie deinen Projektordner direkt. Hier kannst du TMDL-Dateien links in das Datenmodell ziehen.',
       tb_open: 'Projekt öffnen',
       c_ws: 'Workshop-Interview', c_var: 'Layout-Varianten', c_img: 'Seite aus Bild', c_dax: 'DAX vorschlagen', c_ibcs: 'IBCS-Check', c_fix: 'Export prüfen',
       p_ws: 'Führe mit mir ein kurzes Workshop-Interview für diesen Bericht. Frag nacheinander, immer höchstens zwei Fragen auf einmal: Wer liest den Bericht, welche Entscheidung soll er stützen, welche Kennzahlen und Vergleiche (AC, PL, PY, FC) zählen, welche Gliederungen und Zeitebenen, welche Filter. Halte jede Antwort sofort fest (set_frame audience, purpose, decision; Seiten-Notizen; fehlende Kennzahlen mit add_field). Wenn alles klar ist, fasse zusammen und frag, ob du die Seiten bauen sollst.',
@@ -55,7 +55,7 @@
       p_h: 'Open project', p_lead: 'Choose the folder of your Power BI project (PBIP). MockupKitchen reads the semantic model and the existing report pages. Your previous state stays reachable with Ctrl+Z.',
       p_open: 'Open project (model and pages)', p_model: 'Load the model only', p_browse: 'Browse folders', p_up: 'One level up', p_pick: 'Use this folder',
       p_done: 'Opened “{n}”: {p} pages{m}', p_doneM: ', model with {t} tables', p_noRep: 'No *.Report in the folder, loaded the model only.', p_nothing: 'Neither *.Report nor *.SemanticModel nor a Fabric app in this folder.', p_rayDone: 'Opened Fabric app “{n}”: {p} pages ({k})', p_rayApprox: 'approximated', p_rayExact: 'App built by dwg, read exactly with dwg mockup export --app.', p_rayDwg: 'dwg mockup export failed ({e}), reading the app directly.',
-      p_cur: 'Project folder: {p}', p_none: 'No project folder chosen yet.', p_change: 'Change', p_browser: 'Not possible in the browser: install the app, then it reads your project folder directly. Here you can drag TMDL files into the data model on the left.',
+      p_cur: 'Project folder: {p}', p_none: 'No project folder chosen yet.', p_change: 'Change', f_h: 'Get from Fabric', f_lead: 'If the report only lives in the Fabric workspace, dwg fetches it with your fab sign-in as a PBIP into a folder (read only, nothing changes in the workspace). Then continue as above.', f_ws: 'Workspace', f_rep: 'Report', f_out: 'Target folder (empty: ~/Projekte/Fabric-<report>)', f_go: 'Fetch and open', f_busy: 'Fetching “{r}” from “{w}” …', f_done: 'Fetched from Fabric: {o}', f_err: 'dwg fabric pull failed: {e}', p_browser: 'Not possible in the browser: install the app, then it reads your project folder directly. Here you can drag TMDL files into the data model on the left.',
       tb_open: 'Open project',
       c_ws: 'Workshop interview', c_var: 'Layout variants', c_img: 'Page from image', c_dax: 'Suggest DAX', c_ibcs: 'IBCS check', c_fix: 'Check export',
       p_ws: 'Run a short workshop interview with me for this report. Ask one step at a time, at most two questions at once: who reads the report, which decision it supports, which measures and comparisons (AC, PL, PY, FC) matter, which breakdowns and time levels, which filters. Record every answer right away (set_frame audience, purpose, decision; page notes; missing measures with add_field). When everything is clear, summarise and ask whether you should build the pages.',
@@ -628,6 +628,35 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     bb.onclick = () => showDir(proj.value.trim() || '~');
     pane.append(el('label', { text: t('d_proj') }), proj, el('div', { class: 'row', style: 'margin-top:8px' }, [bb]), box);
     st.append(bo, bm); pane.append(st, out);
+    renderFabricPull(pane, proj, out, busyDo);
+  }
+  // „Aus Fabric holen“: `dwg fabric pull` legt Bericht und Modell als PBIP ab, danach wie „Projekt öffnen“
+  function renderFabricPull(pane, proj, out, busyDo) {
+    if (!desktop.childProcess) return;
+    pane.append(el('h3', { text: t('f_h'), style: 'margin-top:18px' }), el('p', { text: t('f_lead') }));
+    const ws = el('input', { type: 'text', value: LS.get('fabWs', LS.get('ws', '')), 'aria-label': t('f_ws') });
+    const rep = el('input', { type: 'text', value: LS.get('fabRep', ''), 'aria-label': t('f_rep') });
+    const dst = el('input', { type: 'text', value: '', placeholder: '~/Projekte/Fabric-…', 'aria-label': t('f_out') });
+    const b = el('button', { class: 'btn p', type: 'button', text: t('f_go') });
+    b.onclick = busyDo(b, () => fabricPull(ws.value.trim(), rep.value.trim(), dst.value.trim(), o => { proj.value = o; }));
+    pane.append(el('label', { text: t('f_ws') }), ws, el('label', { text: t('f_rep') }), rep, el('label', { text: t('f_out') }), dst, el('div', { class: 'stack', style: 'margin-top:12px' }, [b]));
+  }
+  const slugP = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'Bericht';
+  async function fabricPull(ws, rep, dst, setProj) {
+    if (!ws) throw new Error(t('f_ws') + '?'); if (!rep) throw new Error(t('f_rep') + '?');
+    LS.set('fabWs', ws); LS.set('fabRep', rep);
+    const outDir = dst || '~/Projekte/Fabric-' + slugP(rep);
+    MK.toast(t('f_busy', { r: rep, w: ws }));
+    const cmd = `${LS.get('dwg', 'dwg')} fabric pull --workspace ${q(ws)} --report ${q(rep)} --out ${q(outDir)} --json`;
+    const x = await desktop.childProcess.exec(cmd, { timeout: 600000 }).catch(e => ({ code: -1, stderr: e.message }));
+    let r = null; try { if (x.code === 0) r = JSON.parse(x.stdout); } catch (e) { r = null; }
+    if (!r || !r.out) throw new Error(t('f_err', { e: String(x.stderr || '').trim().split('\n').pop() || x.code }));
+    LS.set('proj', r.out); LS.set('ws', ws); setProj(r.out);
+    if (r.model) LS.set('wsModel', baseP(r.model).replace(/\.SemanticModel$/i, ''));
+    stdNext = true;
+    const msg = await openProject(r.out);
+    if (MK.state) { MK.state.source = Object.assign({}, MK.state.source || {}, { fabric: { workspace: ws, report: rep, notes: r.notes || [] } }); MK.commit(); if (MK.markClean) MK.markClean(); }
+    return [t('f_done', { o: r.out }), msg].concat(r.notes || []).join(' · ');
   }
   // Ordner als FileSystemDirectoryHandle-Ersatz über desktop.fs, damit MK_PBIR.readDir ihn lesen kann
   function fsDir(path, name) {
