@@ -23,7 +23,7 @@ Agenten hätte ich als Fachexperte ohne Entwicklerteam diese Software nicht geba
 | Output seit Mai | 6 Produkte, ~95.000 Zeilen Code, Website, Datenstories; 1.292 Commits, 98 % mit KI-Agent [M] | Ein Portfolio, gebaut von einer Person mit Agenten |
 | Aufwand seit 16.07. | 246 h (Zeitstempel) bis 305 h (Eigenangabe), ~700 € Werkzeuge [M] [A] | 45 bis 60 Stunden im Monat |
 | Kostenhebel | **14 bis 29**, Juli gleich gerechnet 8 bis 18 [S] | Stabil zweistellig, auch mit Pflege; kein ROI |
-| Qualität | 32 bestätigte Audit-Funde, mindestens 4 je 1.000 Zeilen (Literatur 1 bis 25); heute 197 Render-Tests [M] | Qualität entsteht nicht von selbst, lässt sich aber herstellen |
+| Qualität | 32 bestätigte Audit-Funde, mindestens 4 je 1.000 Zeilen (Literatur 1 bis 25); heute 199 Render-Tests [M] [S] | Qualität entsteht nicht von selbst, lässt sich aber herstellen |
 | Forschung | randomisierte Studien: −19 bis +56 % | Prozente, keine Faktoren; unser Fall misst etwas anderes |
 
 **Für Entscheider heißt das:** Rechnet mit Faktoren nur für neue, abgegrenzte Fachwerkzeuge in
@@ -60,9 +60,10 @@ Dieses Papier ist die Gegenprobe fünf Monate später.
 4. **Qualität entsteht nicht von selbst, aber sie lässt sich herstellen.** Der Stand, den ich im Juli
    „marktfähig“ nannte, hatte im ersten adversarialen Audit 32 bestätigte Fehler, zwei davon schwer.
    Das sind mindestens 4 je 1.000 Zeilen, ein Wert in der Spanne, die die Literatur für ausgelieferte
-   Software nennt. Seitdem prüfen Agenten-Audits, Render-Tests (83 auf 197 Fälle) und
-   Desktop-Abnahmen jede größere Welle. Ein Wegwerf-Prototyp war der Sprint trotzdem nicht: 84 bis
-   91 % seiner Code-Zeilen stehen fünf Monate später unverändert (Kapitel 6.3). [M]
+   Software nennt. Seitdem prüfen Agenten-Audits, Render-Tests (83 auf 199 Fälle) und
+   Desktop-Abnahmen jede größere Welle. Weggeworfen wurde der Sprint-Code nicht: 84 bis 91 % seiner
+   Zeilen stehen fünf Monate später unverändert; ein Qualitätsurteil ist das nicht (Kapitel 6.3).
+   [M] [S]
 5. **Die Forschung widerspricht uns nicht, sie grenzt uns ein.** Randomisierte Studien finden
    Effekte zwischen −19 % und +56 %, nicht das Zehn- bis Hundertfache. Große Gewinne zeigen sich bei
    neuer Software, klar umrissenen Aufgaben und innerhalb dessen, was die KI zuverlässig kann. Unser
@@ -416,14 +417,14 @@ Complete*; andere Quellen nennen bis 50). Audit-Funde und Feldfehler sind nicht 
 liegt in dieser Spanne; mehr lässt sich ohne Feldfehler nicht sagen. [S]
 
 Das relativiert das Juli-Papier trotzdem. Der Stand war funktional reich, aber nicht abnahmereif. Die
-Fehler wurden in vier Bugfix-Paketen und einem Politur-Paket behoben (CHANGELOG ChartKitchen). [M]
+Fehler wurden in fünf Korrektur-Paketen und einem Politur-Paket behoben (CHANGELOG ChartKitchen). [M]
 
 ### 6.2 Wie Qualität seitdem hergestellt wird
 
 | Mechanismus | Beleg | Evidenz |
 | --- | --- | :-: |
 | **Adversariale Agenten-Audits** vor großen Wellen | ChartKitchen: Audits 07/2026, 10/2026 (IBCS, Skalierung, UX), MockupKitchen: Review 09.10.2026 | [M] |
-| **Render-Tests im Browser** (Headless Chromium, ein Screenshot je Fall) | ChartKitchen 83 Fälle im Juli, 197 heute; P&L 29 Fälle plus Unit-Tests; fabscan 27 Testdateien | [M] |
+| **Render-Tests im Browser** (Headless Chromium, ein Screenshot je Fall) | ChartKitchen 83 Fälle im Juli, 199 heute; P&L 29 Fälle plus Unit-Tests; fabscan 27 Testdateien | [M] |
 | **Desktop-Abnahme durch den Menschen** | z. B. ChartKitchen 1.60 und P&L 1.10 am 29.11., 1.62 und 1.12 am 04.12. | [M] |
 | **Persona-Reviews für Inhalte** | Strommix: sieben Personas (Energie-Professor bis Klimaaktivist), zwei Runden, 5 von 5 schweren Befunden behoben | [M] |
 | **Release-Konvention und Agent-Guide** je Visual | feste Schrittfolge, bekannte Fallen dokumentiert, Guide wird aus dem Code generiert und geprüft | [M] |
@@ -438,32 +439,43 @@ behebt alle fünf. Von der Kundenfrage bis zum korrigierten Release verging ein 
 - Der Anteil der Commits, die ausdrücklich Fehler beheben, liegt über das Jahr bei 7 %. Sein
   Rückgang ab Oktober fällt mit Squash-Merges zusammen und ist deshalb kein Qualitätssignal
   (Kapitel 2). [M]
-- **Nacharbeit am Code ist messbar gering.** Je 100 hinzugefügte Zeilen Quellcode wurden wieder
-  gelöscht: ChartKitchen 17, P&L 17, MockupKitchen 19 (`daten/nacharbeit.py`). Ausdrücklich
-  zurückgenommen wurden vier von 1.168 Commits; das ist eine Untergrenze, weil nur zählt, was im
-  Betreff so heißt. [M]
+- **Der Umschlag im Hauptstand liegt bei 17 bis 19 gelöschten je 100 hinzugefügten Zeilen**
+  Quellcode: ChartKitchen 17, P&L 17, MockupKitchen 19, in den ersten 30 Tagen 18 bis 24
+  (`daten/nacharbeit.py`). Eine geänderte Zeile zählt dabei als eine gelöschte und eine hinzugefügte.
+  Ein Vergleichswert fehlt. Nicht enthalten sind Arbeit auf nie übernommenen Zweigen (siehe unten)
+  und das Hin und Her innerhalb zusammengefasster Pull Requests. [M]
+- **Rücknahmen lassen sich nicht zählen, nur zeigen.** Im Betreff als Rücknahme erkennbar sind
+  mindestens sechs Commits, alle bis Mitte Juli: Das Skript findet vier, zwei weitere („Remove
+  Favoriten feature“, „Remove scrolling top-strip marquee“) habe ich von Hand gefunden. Als Maß taugt
+  die Zahl nicht. [M]
 - **Der frühe Code steht noch.** Wie viele der Zeilen eines Stichtags stehen am 19.12. unverändert
   im Code? Die Spanne reicht von streng (jede Änderung an der Zeile zählt) bis tolerant (Leerraum und
   verschobene Zeilen zählen nicht):
 
-  | Produkt | Stichtag | Zeilen damals | heute unverändert |
+  | Produkt | Stichtag (Stand: letzter Commit davor) | Zeilen damals | heute unverändert |
   | --- | --- | ---: | ---: |
   | ChartKitchen | 15.07. (Ende des Sprints) | 8.569 | 84 bis 91 % |
   | ChartKitchen | Tag 30 (05.08.) | 9.683 | 87 bis 92 % |
   | P&L Statement | Tag 30 (31.08.) | 6.784 | 84 bis 88 % |
   | MockupKitchen | Tag 30 (18.10.) | 10.851 | 95 bis 96 % |
 
-  Nicht leere Zeilen im Quellcode. Gegenprobe für ChartKitchen: Ein direkter Vergleich der Datei
-  `visual.ts` vom 15.07. mit dem heutigen Stand (`git diff --minimal`) ergibt ebenfalls 84 %.
-  ChartKitchen ist seitdem auf mehr als das Dreifache gewachsen, also vor allem durch Anbau, nicht
-  durch Umbau. Je jünger der Stichtag, desto weniger Zeit gab es für Änderungen. Das ist kein Qualitätsurteil: Code kann auch stehen bleiben, weil ihn
+  Nicht leere Zeilen im Quellcode einschließlich Kommentaren, deshalb mehr als die 7.722 Code-Zeilen
+  aus Kapitel 2. Gegenprobe für ChartKitchen: Ein direkter Vergleich der Datei `visual.ts` vom 15.07.
+  mit dem heutigen Stand (`git diff --minimal`) ergibt ebenfalls 84 %. ChartKitchen ist seitdem auf
+  mehr als das Dreifache gewachsen; nach Zeilen gezählt kam also vor allem Neues dazu, während das
+  Alte stehen blieb. Über die Struktur sagt das nichts (Kapitel 6.5). Je jünger der Stichtag, desto
+  weniger Zeit gab es für Änderungen. Das ist kein Qualitätsurteil: Code kann auch stehen bleiben, weil ihn
   niemand anfasst, und einen Vergleichswert für klassisch entwickelte Software habe ich nicht. [M]
-- **Von Fund bis Fix vergeht weniger als ein Tag.** Der Audit-Bericht vom Juli wurde am 18.07. abends
-  eingecheckt, die Korrektur-Pakete 1.34.2 bis 1.35.4 folgten am 19.07. Im Oktober lagen
+- **In beiden Audits verging von Fund bis Fix weniger als ein Tag.** Der Audit-Bericht vom Juli wurde
+  am 18.07. abends eingecheckt, die Korrektur-Pakete 1.34.2 bis 1.34.5, 1.35.2 und 1.35.4 folgten am
+  19.07. Im Oktober lagen
   Skalierungs-Audit und korrigiertes Release am selben Tag (Kapitel 6.2). [M]
-- **Verworfene und liegengebliebene Arbeit gehört zur Bilanz.** Am 20.12. nennt Git 44 Zweige nicht
-  gemergt. 21 davon sind über einen Pull Request übernommen (nach einem Squash-Merge bleibt der Zweig
-  für Git offen), 3 haben einen offenen Pull Request, **20 haben keinen**, 15 davon sind älter als
+- **Verworfene und liegengebliebene Arbeit gehört zur Bilanz.** Am 20.12., einen Tag nach dem Stand
+  der übrigen Zahlen, nennt Git 44 Zweige nicht gemergt. 21 davon sind über einen Pull Request
+  übernommen (nach einem Squash-Merge bleibt der Zweig für Git offen; spätere, nie übernommene
+  Commits auf einem solchen Zweig lassen sich nicht trennen), 3 haben einen offenen Pull Request,
+  **20 haben keinen**. Diese 20 tragen zusammen 181 eigene Commits, die in keiner anderen Zahl dieses
+  Papiers stecken; einer ist ein Datenzweig, einer hat keine eigenen Commits, 15 sind älter als
   30 Tage (`daten/zweige.py`). Frühere Entwürfe nannten 35 wartende Zweige nach der Statusdatei vom
   01.12.; diese Zahl enthielt bereits übernommene Zweige und war zu hoch. Parallele Sitzungen
   erzeugen Varianten, von denen nicht alle tragen. [M]
@@ -688,7 +700,7 @@ Eine Fallserie taugt als Indikation nur für Situationen, die ihr ähneln. Die R
 | Merkmal | In diesem Fall | Wenn es bei euch anders ist |
 | --- | --- | --- |
 | Wer baut | ein Fachexperte für Controlling und Power BI, kein ausgebildeter Entwickler, allein | Teams brauchen Abstimmung; für Entwicklerteams findet die Forschung Prozente, keine Faktoren (Kapitel 8) |
-| Was gebaut wird | neue, abgegrenzte Werkzeuge | An gewachsenem Bestand sind die Effekte klein bis negativ (METR 2025) |
+| Was gebaut wird | neue, abgegrenzte Werkzeuge | Bei erfahrenen Entwicklern in eigenen, reifen Repos sind die Effekte klein bis negativ (METR 2025, Stanford) |
 | Rahmen | feste Plattform mit klarer Schnittstelle: Power-BI-Visual, Browser, Kommandozeile | Ohne festen Rahmen müssen Leitplanken erst gebaut werden (These 1) |
 | Prüfbarkeit | Das Ergebnis ist sichtbar, und der Fachexperte kann selbst beurteilen, ob ein Diagramm oder eine Zahl stimmt | Wo Fehler unsichtbar bleiben (Sicherheit, Lastverhalten, Datenintegrität), trägt die eigene Abnahme nicht |
 | Risiko | freie Werkzeuge ohne Vertragspflichten, keine Kundendaten in der Entwicklung | Regulierte oder geschäftskritische Systeme brauchen Freigabe, Zertifizierung und Vier-Augen-Prinzip (Kapitel 6.4) |
@@ -701,49 +713,53 @@ sind die Prozentwerte der Forschung die bessere Erwartung als dieser Fall. [H]
 
 **Lehre 1 · Tempo ist kein Qualitätsurteil.**
 
-- *Beleg* [M]: Drei Tage nach „marktfähig“ fand der erste Audit 32 bestätigte Fehler, zwei davon
-  schwer, mindestens 4 je 1.000 Zeilen (Kapitel 6.1).
+- *Beleg*: Drei Tage nach „marktfähig“ fand der erste Audit 32 bestätigte Fehler, zwei davon
+  schwer [M]; das sind mindestens 4 je 1.000 Zeilen [S] (Kapitel 6.1).
 - *Grenze*: ein Audit an einem Produkt; Audit-Funde sind keine Fehler aus dem Feld.
 - *Übertragbar*: überall, wo ein Stand ohne unabhängige Prüfung als fertig gilt. Die Forschung zeigt
-  dieselbe Richtung: mehr Durchsatz, weniger Stabilität (DORA 2025).
+  dieselbe Richtung: mehr Durchsatz, oft weniger Stabilität (DORA 2025, Befragung).
 
-**Lehre 2 · Finden und Beheben lassen sich mit Agenten beschleunigen, die Abnahme nicht.**
+**Lehre 2 · Finden und Beheben gehen mit Agenten in Stunden, die Abnahme bleibt beim Menschen.**
 
 - *Beleg* [M]: Der Audit-Bericht lag am 18.07. abends vor, die Korrektur-Pakete folgten am 19.07. Im
-  Oktober lagen Skalierungs-Audit und korrigiertes Release am selben Tag (Kapitel 6.2 und 6.3). Jede Version geht trotzdem erst nach
-  meiner Abnahme in Power BI Desktop hinaus.
-- *Grenze*: Prüfer und Bauer sind Agenten derselben Modellfamilie und können dieselben blinden
-  Flecken haben. Ob behobene Fehler behoben bleiben, zeigen nur die Render-Tests, keine Nutzerdaten.
-- *Übertragbar*: wenn Fehler reproduzierbar und automatisch prüfbar sind. Die Abnahme bleibt beim
-  Menschen und begrenzt den Takt.
+  Oktober lagen Skalierungs-Audit und korrigiertes Release am selben Tag (Kapitel 6.2 und 6.3). Seit
+  dem Herbst geht jede größere Welle erst nach meiner Abnahme in Power BI Desktop hinaus (Beispiele
+  in Kapitel 6.2). Dass die Abnahme den Takt
+  begrenzt, ist meine Erfahrung, keine Messung [H].
+- *Grenze*: Prüfende und bauende Agenten stammen aus derselben Modellfamilie und können dieselben
+  blinden Flecken haben. Ob behobene Fehler behoben bleiben, zeigen nur die Render-Tests, keine
+  Nutzerdaten.
+- *Übertragbar*: wenn Fehler reproduzierbar und automatisch prüfbar sind.
 
-**Lehre 3 · Der Code aus dem Sprint war kein Wegwerf-Prototyp.**
+**Lehre 3 · Der früh gebaute Code wurde nicht weggeworfen.**
 
 - *Beleg* [M]: Von den Zeilen, die am 15.07. in ChartKitchen standen, stehen fünf Monate später
   84 bis 91 % unverändert im Code, obwohl das Produkt auf mehr als das Dreifache gewachsen ist. Bei P&L sind es
-  84 bis 88 % der Zeilen von Tag 30, bei MockupKitchen 95 bis 96 %. Je 100 hinzugefügte Zeilen wurden über alle drei
-  Produkte 17 bis 19 wieder gelöscht (Kapitel 6.3).
+  84 bis 88 % der Zeilen von Tag 30, bei MockupKitchen 95 bis 96 %. Im Hauptstand kommen auf 100 hinzugefügte
+  Zeilen 17 bis 19 gelöschte (Kapitel 6.3).
 - *Grenze*: Unverändert heißt nicht gut. Code kann auch stehen bleiben, weil sich niemand herantraut;
-  ChartKitchen steckt zu 89 % in einer Datei (Kapitel 6.5). Einen Vergleichswert für klassisch
-  entwickelte Software habe ich nicht gemessen.
+  ChartKitchen steckt zu 89 % in einer Datei (Kapitel 6.5). Arbeit auf nie übernommenen Zweigen
+  zählt nicht mit, und einen Vergleichswert für klassisch entwickelte Software habe ich nicht.
 - *Übertragbar*: als Hinweis, dass schnell gebauter Code eine tragfähige Basis sein kann, wenn danach
   geprüft und gepflegt wird. Mehr gibt die Zahl nicht her.
 
 **Lehre 4 · Billiges Bauen braucht strengeres Entscheiden.**
 
-- *Beleg* [M]: vier ausdrückliche Rücknahmen in der Historie, darunter die Summenzeilen der Brücke am
-  selben Tag; am 20.12. 20 Zweige ohne Pull Request, 15 davon älter als 30 Tage; das AppSource-Listing
-  seit Monaten technisch fertig und organisatorisch offen (Kapitel 6.3 und 9).
+- *Beleg* [M]: am 20.12. 20 Zweige ohne Pull Request mit zusammen 181 Commits, 15 davon älter als
+  30 Tage; das AppSource-Listing seit Monaten technisch fertig und organisatorisch offen. Dazu
+  Beispiele für Gebautes, das wieder verschwand: die Summenzeilen der Brücke am selben Tag, die
+  Favoriten-Funktion, ein Lauftext auf der Website (Kapitel 6.3 und 9).
 - *Grenze*: Das sind Indizien. Wie viel meiner Zeit auf Entscheiden und Prüfen entfällt, habe ich
-  nicht gemessen; die Aussage zum Engpass bleibt deshalb eine Hypothese [H]. Vier Rücknahmen sind eine
-  Untergrenze, weil nur zählt, was im Betreff so heißt.
+  nicht gemessen; die Aussage zum Engpass bleibt deshalb eine Hypothese [H]. Nicht jeder liegengebliebene
+  Zweig ist eine offene Entscheidung; manche sind schlicht nicht aufgeräumt.
 - *Übertragbar*: plausibel für jeden, der allein mit mehreren Agenten arbeitet. Faros AI beschreibt
   dasselbe Muster in Unternehmen: mehr Pull Requests, deutlich mehr Review-Zeit.
 
-**Lehre 5 · Leitplanken helfen, aber ihre Wirkung ist nicht gemessen.**
+**Lehre 5 · Leitplanken sind gebaut; ob sie wirken, ist nicht gemessen.**
 
-- *Beleg* [M] für die Existenz: Agent-Guide, Release-Konvention und Skills je Produkt, der Guide wird
-  aus dem Code erzeugt und je Release geprüft (Anhang B). *Für die Wirkung* nur [H]: Ich habe keinen
+- *Beleg* [M] für die Existenz: Agent-Guide und Release-Konvention je Visual, Skills für vier
+  Produkte; die Settings-Referenz im Guide wird aus dem Code erzeugt und je Release geprüft
+  (Anhang B). *Für die Wirkung* nur [H]: Ich habe keinen
   Zeitraum ohne Leitplanken, mit dem sich vergleichen ließe.
 - *Gegenbeleg* [M]: Im Übergabetest spielte der Guide kaum eine Rolle; geholfen haben ein Kommentar
   im Test und die Suche im Code (Kapitel 6.5).
@@ -753,15 +769,17 @@ sind die Prozentwerte der Forschung die bessere Erwartung als dieser Fall. [H]
 
 - *Beleg* [S]: Kostenhebel 14 bis 29 für neue Fachwerkzeuge, gleich gerechnet 8 bis 18 im Juli, robust
   bis zu einem Abschlag von 75 % (Kapitel 5).
-- *Grenze*: Der Vergleichswert ist ein Modell, kein Kontrollprojekt. Die Forschung findet für
-  Entwickler in Unternehmen −19 bis +56 % (Kapitel 8).
+- *Grenze*: Der Vergleichswert ist ein Modell, kein Kontrollprojekt. Randomisierte Studien finden
+  zwischen −19 % (erfahrene Open-Source-Entwickler in eigenen Repos) und +56 % (eine abgegrenzte
+  Laboraufgabe), im Unternehmensalltag +26 % (Kapitel 8).
 - *Übertragbar*: nur bei den Randbedingungen aus 11.1, vor allem Neubau, fester Rahmen und Fachwissen
   beim Steuernden. Der eigentliche Gewinn ist dann eine Fähigkeit, die vorher fehlte, nicht Tempo. [H]
 
 **Lehre 7 · Wer messen will, muss die Arbeitsweise mitdokumentieren.**
 
-- *Beleg* [M]: Der Wechsel zu Squash-Merges hat die Trefferquote der Commit-Heuristik von 0,85 auf
-  0,53 gedrückt und Sitzungen aus der Historie entfernt. Git nennt 44 Zweige nicht gemergt, obwohl 21
+- *Beleg* [M]: Mit dem Wechsel zu Squash-Merges und neuen Modellen fiel die Trefferquote der
+  Commit-Heuristik von 0,85 auf 0,53 (kleine Stichprobe); Squash-Merges haben zudem Sitzungen aus der
+  Historie entfernt. Git nennt 44 Zweige nicht gemergt, obwohl 21
   davon über einen Pull Request übernommen sind; die Zahl 35 aus früheren Entwürfen war deshalb zu
   hoch (Kapitel 2 und 6.3). In Entwurf v0.1 kippte eine Kernaussage, weil ich zwei Zeiträume
   verschieden gerechnet hatte (Kapitel 5).
@@ -777,8 +795,8 @@ sind die Prozentwerte der Forschung die bessere Erwartung als dieser Fall. [H]
    was ein einzelner Durchlauf übersieht (Lehre 1 und 2).
 2. **Entscheidet strenger, als ihr baut.** Räumt Zweige auf, bündelt Releases und baut nicht alles,
    was in Minuten entsteht (Lehre 4).
-3. **Schreibt Leitplanken kurz und für die Aufgabe.** Ein langer Guide für Berichtsbauer hilft einem
-   Agenten beim Ändern des Codes wenig (Lehre 5).
+3. **Schreibt Leitplanken kurz und für die Aufgabe.** In meinem einen Test half ein langer Guide für
+   Berichtsbauer einem Agenten beim Ändern des Codes wenig (Lehre 5).
 4. **Bleibt im Fach.** Der größte Hebel entsteht dort, wo ihr selbst beurteilen könnt, ob das
    Ergebnis stimmt (Lehre 6).
 5. **Messt von Anfang an.** Zeitaufteilung, Arbeitsweise und Fehler aus dem Einsatz lassen sich
@@ -789,9 +807,9 @@ sind die Prozentwerte der Forschung die bessere Erwartung als dieser Fall. [H]
 1. **Rechnet mit Faktoren nur für passende Aufgaben.** Neue, abgegrenzte Fachwerkzeuge in festen
    Plattformen: ja. Umbau gewachsener Kernsysteme: eher Prozente (Lehre 6, Kapitel 11.1).
 2. **Budgetiert die Prüfung, nicht nur das Bauen.** Finden und Beheben werden billig, Abnahme und
-   Entscheidung nicht (Lehre 2 und 4).
+   Entscheidung bleiben beim Menschen (Lehre 2 und 4).
 3. **Stellt Build-vs.-Buy neu auf den Prüfstand,** aber mit Pflege über Jahre gerechnet, nicht mit
-   dem ersten Sprint. Rund ein Drittel der Arbeit ist Wartung (Kapitel 3.2).
+   dem ersten Sprint. Rund ein Drittel der Commits ist Wartung (Kapitel 3.2).
 4. **Regelt Freigabe und Übergabe.** Fachexperten werden zu Produktverantwortlichen. Klärt, wer Code
    freigibt, der nicht von Entwicklern stammt, und verlangt eine Dokumentation, die eine Übergabe
    trägt (Kapitel 6.4 und 6.5).
@@ -921,7 +939,7 @@ Jede tragende Aussage mit Wert, Evidenzstufe und Fundstelle. Pfade ohne Ordner l
 | Aussage | Wert | Stufe | Fundstelle | Kapitel |
 | --- | --- | :-: | --- | --- |
 | Commits ohne Merges, zwei Repos | 1.168 + 124 | [M] | `git_kennzahlen.json` → `ALL`, `dwgcli` | 2 |
-| Anteil mit KI-Agent als Autor oder Co-Autor | 98 % | [M] | `git_kennzahlen.json` → `ai_author_or_coauthor` | 2 |
+| Anteil mit KI-Agent als Autor oder Co-Autor | 98 % | [M] | `git_kennzahlen.json` → `ALL` → `ai_author_or_coauthor` | 2 |
 | Code-Zeilen der sechs Produkte | ~94.600 | [M] | `git_kennzahlen.json` → `sloc_now` | 3.1 |
 | Aufwand seit 16.07. laut Zeitstempeln | 246 h | [M] | `git_kennzahlen.json` → `since_jul16`, `dwgcli_since_jul16` | 4 |
 | Aufwand laut Eigenangabe | 50 bis 60 h im Monat | [A] | Angabe des Autors, keine Zeiterfassung | 4 |
@@ -931,12 +949,12 @@ Jede tragende Aussage mit Wert, Evidenzstufe und Fundstelle. Pfade ohne Ordner l
 | Trefferquote der Heuristik je Zeitraum | 0,85 / 0,91 / 0,53 | [M] | `validierung.txt` | 2 |
 | Audit-Funde Juli | 32 bestätigt, 2 schwer | [M] | `ibcsInspiredChartDeck/AUDIT-2026-07.md` | 6.1 |
 | Fehlerdichte | mindestens 4 je 1.000 Zeilen | [S] | 32 Funde auf 7.722 Zeilen | 6.1 |
-| Zeit vom Audit-Bericht bis zu den Korrekturen | unter einem Tag | [M] | Commits `72a65d64` (18.07.) bis `f07e8c91` (19.07.), `ibcsInspiredChartDeck/CHANGELOG.md` | 6.3 |
-| Render-Testfälle ChartKitchen | 83 → 197 | [M] | `ibcsInspiredChartDeck/test/` | 6.2 |
+| Zeit vom Audit-Bericht bis zu den Korrekturen (zwei Audits) | unter einem Tag | [M] | Commits `72a65d64` (18.07.) bis `f07e8c91` (19.07.), `ibcsInspiredChartDeck/CHANGELOG.md` | 6.3 |
+| Render-Testfälle ChartKitchen | 83 → 199 | [M] | verschiedene Fall-Kennungen `id="c…"` in `ibcsInspiredChartDeck/test/test.html`, Stände `55a59fe1` und `decf4a52` | 6.2 |
 | Haltbarkeit des Sprint-Codes | 84 bis 91 % | [M] | `nacharbeit.py` → `nacharbeit.json` | 6.3 |
-| Gelöschte je 100 hinzugefügte Zeilen | 17 bis 19 | [M] | `nacharbeit.json` → `umschlag` | 6.3 |
-| Ausdrückliche Rücknahmen | 4 von 1.168 Commits | [M] | `nacharbeit.json` → `ruecknahmen` | 6.3 |
-| Zweige ohne Pull Request am 20.12. | 20, davon 15 älter als 30 Tage | [M] | `zweige.py` → `zweige.txt` | 6.3 |
+| Gelöschte je 100 hinzugefügte Zeilen im Hauptstand | 17 bis 19 | [M] | `nacharbeit.json` → je Produkt → `umschlag` → `gesamt` | 6.3 |
+| Im Betreff erkennbare Rücknahmen | mindestens 6, kein Maß | [M] | `nacharbeit.json` → `ruecknahmen` (4), dazu `3b0827a1`, `18a8b643` | 6.3 |
+| Zweige ohne Pull Request am 20.12. | 20 mit 181 Commits, 15 älter als 30 Tage | [M] | `zweige.py` → `zweige.txt` | 6.3 |
 | Median vom Öffnen bis zum Merge eines PR | 33 Sekunden (n = 151) | [M] | `pull_requests.tsv` | 6.4 |
 | Größte Datei je Produkt | 89 % (ChartKitchen), 68 % (P&L) | [M] | `git_kennzahlen.json` → `largest_file` | 6.5 |
 | Übergabetest | eine Aufgabe, rund 3,5 Minuten | [M] | `uebergabetest/` | 6.5 |
@@ -945,11 +963,13 @@ Jede tragende Aussage mit Wert, Evidenzstufe und Fundstelle. Pfade ohne Ordner l
 
 ## Anhang E · Selbst nachmessen
 
-Wer den eigenen Fall genauso prüfen will, kann die Skripte übernehmen. Sie brauchen nur ein
-Git-Repository und Python 3, keine weiteren Pakete.
+Wer den eigenen Fall genauso prüfen will, kann die Skripte übernehmen. Sie brauchen ein
+Git-Repository und Python 3, keine weiteren Pakete; nur `zweige.py` braucht zusätzlich eine Liste der
+Pull Requests aus der GitHub-API.
 
-1. **Stand festlegen.** Einen Commit als Stichtag wählen und in den Skripten eintragen (`REV`),
-   damit spätere Änderungen die Zahlen nicht verschieben.
+1. **Stand festlegen.** Einen Commit als Stichtag wählen und in den Skripten eintragen
+   (`REV_KITCHEN` in `git_kennzahlen.py`, `REV` in `nacharbeit.py`), damit spätere Änderungen die
+   Zahlen nicht verschieben. `zweige.py` rechnet gegen den aktuellen Hauptstand; das Datum dazuschreiben.
 2. **Fälle abgrenzen.** Je Produkt ein Muster für seine Pfade und eines für seinen Quellcode
    (`KITCHEN_CASES`, `KITCHEN_CODE` in `git_kennzahlen.py`). Tests, gebaute Dateien und Fremdcode
    ausschließen.

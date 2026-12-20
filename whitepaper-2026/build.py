@@ -291,7 +291,7 @@ def build_html():
     facts = [(f'{s["commits"] + DATA["dwgcli"]["commits"]:,}'.replace(",", ".") + " Commits", f"in zwei Repos, {100*ai:.0f} % mit KI-Agent als Autor oder Co-Autor"),
              ("~48 h / Monat", "seit Juli laut Zeitstempeln (Eigenangabe 50–60 h)"),
              (lev(p) + "×", f"Kostenhebel seit Juli, gleich gerechnet (Juli: {lev(j)}×)"),
-             ("83 → 197", "Render-Testfälle ChartKitchen, dazu Audits und Desktop-Abnahmen")]
+             ("83 → 199", "Render-Testfälle ChartKitchen, dazu Audits und Desktop-Abnahmen")]
     facts_html = "\n".join(f'  <div class="fact"><div class="n">{n}</div><div class="l">{l}</div></div>' for n, l in facts)
     assert s["commits"] == 1168 or "--force" in sys.argv, "Fakten-Kacheln an neue Zahlen anpassen"
     page = f"""<!doctype html>
