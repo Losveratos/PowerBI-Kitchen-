@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lernen · Power BI und Fabric · Daten-WG Knowledge Kitchen</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/lernen.html">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/lernen.html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/lernen_en.html">
+<meta name="description" content="Alle Lernwege der Knowledge Kitchen nach Absicht: erstes Dashboard, Power BI von A bis Z, KitchenCoach, Fabric, IBCS-Trainer, Lernspiele und Trainings bei der Daten-WG.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lernen · Power BI und Fabric · Daten-WG Knowledge Kitchen">
+<meta property="og:description" content="Alle Lernwege der Knowledge Kitchen nach Absicht: erstes Dashboard, Power BI von A bis Z, KitchenCoach, Fabric, IBCS-Trainer, Lernspiele und Trainings bei der Daten-WG.">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/lernen.html">
+<meta property="og:image" content="https://datenwgknowledgekitchen.com/assets/start/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<style>
+:root{--paper:#FFFFFF;--paper-2:#F5F4EF;--ink:#111;--ink-2:#3A3A3A;--mute:#6E6E6E;--rule:#E6E3DB;--accent:#117865;--deep:#0B3B33;--yel:#F5B301;
+--sans:"Geist","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);font-size:16.5px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.mast{background:linear-gradient(120deg,var(--deep) 0%,#0F5A4D 55%,var(--accent) 100%);color:#fff;position:relative;overflow:hidden}
+.mast::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px) 0 0/22px 22px}
+.mast::after{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(245,179,1,.28),transparent 65%)}
+.hero{position:relative;z-index:1;padding:54px 28px 58px}
+.hero .eyebrow{color:var(--yel)}
+.hero h1{font-weight:800;font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1.02;letter-spacing:-.045em;margin:10px 0 14px;max-width:18ch}
+.hero h1 span{color:var(--yel)}
+.hero p.lead{color:rgba(255,255,255,.85);max-width:62ch;font-size:1.08rem}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{font-size:14px;font-weight:650;text-decoration:none;padding:9px 17px;border-radius:100px;border:1.5px solid var(--ink);white-space:nowrap}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.links a.primary{background:var(--yel);border-color:var(--yel);color:#14110A;font-weight:750}
+.links a.primary:hover{background:#FFC93A;border-color:#FFC93A;color:#14110A}
+.hero .links a:not(.primary),.biz .links a:not(.primary){border-color:rgba(255,255,255,.45);color:#fff}
+.hero .links a:not(.primary):hover,.biz .links a:not(.primary):hover{border-color:var(--yel);color:var(--yel)}
+main.wrap{padding-top:44px;padding-bottom:90px}
+.sec{margin-top:56px}.sec:first-child{margin-top:0}
+.sec h2{font-weight:800;font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.035em;line-height:1.1;margin:8px 0 14px}
+.sec>p{color:var(--ink-2);max-width:68ch;margin-bottom:8px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.box{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--c,var(--accent));border-radius:14px;padding:22px 24px 20px;display:flex;flex-direction:column}
+.box .eyebrow{color:var(--c,var(--accent))}
+.box h2{font-size:1.45rem;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:6px 0 4px}
+.box .sub{color:var(--mute);font-size:15px;margin-bottom:12px}
+.box ul{list-style:none;flex:1}
+.box li a{display:block;text-decoration:none;padding:10px 0;border-top:1px solid var(--rule)}
+.box li a b{display:block;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.box li a span{display:block;font-size:14px;color:var(--ink-2);line-height:1.4}
+.box li a:hover b{color:var(--c,var(--accent))}
+.box .all{margin-top:12px;font-size:14px;font-weight:700;color:var(--c,var(--accent));text-decoration:none;border-bottom:2px solid currentColor;align-self:flex-start}
+.ways{width:100%;border-collapse:collapse;margin-top:18px}
+.ways th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700;padding:0 14px 8px 0;border-bottom:2px solid var(--ink)}
+.ways td{padding:14px 14px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ways td:first-child{font-weight:700;letter-spacing:-.01em;width:34%}
+.ways td a{font-weight:700;color:var(--accent);text-decoration:none}
+.ways td a:hover{text-decoration:underline}
+.ways td span{display:block;font-size:14px;color:var(--ink-2)}
+.ways tr.biz-row td{background:var(--paper-2)}
+.ways tr.biz-row td:first-child{padding-left:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.step{background:var(--paper-2);border-radius:12px;padding:20px 22px;text-decoration:none;display:block}
+.step i{font-style:normal;font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.step b{display:block;font-size:1.2rem;font-weight:800;letter-spacing:-.02em;margin:4px 0}
+.step span{display:block;font-size:14.5px;color:var(--ink-2)}
+.step:hover b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:100px}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+.biz{background:var(--deep);color:#fff;border-radius:16px;padding:30px 32px;margin-top:56px;position:relative;overflow:hidden}
+.biz::after{content:"";position:absolute;right:-90px;bottom:-140px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(245,179,1,.22),transparent 65%)}
+.biz>*{position:relative;z-index:1}
+.biz .eyebrow{color:var(--yel)}
+.biz h2{font-weight:800;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.03em;line-height:1.15;margin:6px 0 10px}
+.biz p{color:rgba(255,255,255,.82);max-width:64ch}
+.note{font-size:14px;color:var(--mute);margin-top:26px}
+@media(max-width:760px){.hero{padding:36px 20px 42px}.wrap{padding:0 20px}.grid4,.steps{grid-template-columns:1fr}.ways td:first-child{width:auto}.ways,.ways tbody,.ways tr,.ways td{display:block}.ways thead{display:none}.ways td{border:0;padding:0 0 4px}.ways tr{border-bottom:1px solid var(--rule);padding:12px 0}.ways tr.biz-row{padding:12px}.biz{padding:24px 22px}}
+</style>
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<header class="mast"><div class="wrap hero">
+  <div class="eyebrow">Lernen</div>
+  <h1>Power BI und Fabric lernen, <span>so wie es zu dir passt</span></h1>
+  <p class="lead">Guides, Übungen, Lernspiele und ein KI-Coach, alles frei zugänglich. Such dir aus, wie viel Zeit du hast und was du vorhast. Für Teams im Unternehmen gibt es die Trainings der Daten-WG.</p>
+  <div class="links"><a class="primary" href="powerbi_praxis_pfad.html">Mit dem ersten Dashboard starten</a><a href="start-hier.html">Start hier</a></div>
+</div></header>
+<main class="wrap">
+  <section class="sec">
+    <div class="eyebrow">Nach Absicht</div>
+    <h2>Was hast du vor?</h2>
+    <table class="ways"><thead><tr><th>Wenn du sagst</th><th>Dann starte hier</th></tr></thead><tbody>
+      <tr><td>Ich habe zwei Stunden</td><td><a href="powerbi_praxis_pfad.html">Dein erstes Dashboard</a><span>Praxis-Pfad ohne Vorkenntnisse, Schritt für Schritt zum eigenen Bericht</span></td></tr>
+      <tr><td>Ich möchte systematisch lernen</td><td><a href="power_bi_einsteiger_guide_v4.html">Power BI von A bis Z</a><span>Für alle, die Power BI seit ein bis zwei Jahren nutzen und den ganzen Weg verstehen wollen</span></td></tr>
+      <tr><td>Ich möchte mit meinen eigenen Daten lernen</td><td><a href="kitchencoach.html">KitchenCoach</a><span>Ein KI-Coach führt dich mit deiner eigenen Datei durch Power BI</span></td></tr>
+      <tr><td>Ich möchte die Plattform verstehen</td><td><a href="fabric_einsteiger_guide_v1.html">Microsoft Fabric End-to-End</a><span>OneLake, Lakehouse und Direct Lake in sechs Etappen</span></td></tr>
+      <tr><td>Ich möchte Standards verstehen</td><td><a href="ibcs-trainer.html">IBCS-Trainer</a><span>Quiz und „Finde den Verstoß“ für bessere Geschäftsdiagramme</span></td></tr>
+      <tr><td>Ich möchte mein Wissen spielerisch testen</td><td><a href="daten-imperium.html">Daten-Imperium</a><span>Retro-Wirtschaftsspiel mit DAX, Fabric und Co.</span></td></tr>
+      <tr><td>Ich suche eine konkrete Antwort</td><td><a href="folgen.html#suche">Podcast-Suche</a><span>Über alle Folgen, Gäste und Kapitel, mit Sprung an die Stelle</span></td></tr>
+      <tr><td>Ich möchte Power BI mit KI bauen</td><td><a href="power-bi-on-claude.html">Power BI on Claude</a><span>Wie Claude Code beim Bauen von Berichten hilft, mit Grenzen</span></td></tr>
+      <tr class="biz-row"><td>Mein ganzes Team soll lernen</td><td><a href="https://www.daten-wg.com/" target="_blank" rel="noopener">Trainings bei der Daten-WG ↗</a><span>Workshops und Schulungen für Unternehmen, abgestimmt auf eure Daten</span></td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Lernpfad</div>
+    <h2>In drei Stufen vom ersten Bericht zur Plattform</h2>
+    <div class="steps">
+      <a class="step" href="powerbi_praxis_pfad.html"><i>Stufe 1</i><b>Dein erstes Dashboard</b><span>Daten laden, Modell bauen, erste Visuals. Ohne Vorkenntnisse.</span></a>
+      <a class="step" href="power_bi_einsteiger_guide_v4.html"><i>Stufe 2</i><b>Power BI von A bis Z</b><span>Modellierung, DAX, Berichtsdesign und Betrieb im Zusammenhang.</span></a>
+      <a class="step" href="fabric_einsteiger_guide_v1.html"><i>Stufe 3</i><b>Microsoft Fabric</b><span>Die Plattform dahinter: OneLake, Lakehouse, Direct Lake.</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Zum Üben und Ausprobieren</div>
+    <h2>Lernspiele und Werkzeuge</h2>
+    <p>Wer lieber spielt oder baut, findet hier den Einstieg.</p>
+    <div class="chips">
+      <a href="daten-imperium.html">Daten-Imperium</a>
+      <a href="fabric-alchemie-post.html">Fabric Alchemie</a>
+      <a href="ibcs-trainer.html">IBCS-Trainer</a>
+      <a href="kitchencoach.html">KitchenCoach</a>
+      <a href="business-chart-builder.html">Chart-Builder</a>
+      <a href="mockup-kitchen.html">MockupKitchen</a>
+      <a href="wissensgraph/">Library</a>
+    </div>
+  </section>
+
+  <section class="biz">
+    <div class="eyebrow">Für Teams</div>
+    <h2>Ihr wollt das als Team lernen?</h2>
+    <p>Die Daten-WG bietet Trainings und Workshops zu Power BI, Fabric und Reportingstandards an, mit euren Fragen und gern mit euren Daten.</p>
+    <div class="links"><a class="primary" href="https://www.daten-wg.com/" target="_blank" rel="noopener">Trainings bei der Daten-WG ↗</a><a href="https://www.skool.com/daten-wg-3203/about" target="_blank" rel="noopener">Community auf Skool ↗</a></div>
+  </section>
+  <p class="note">English version: <a href="lernen_en.html">Learning paths</a></p>
+</main>
+</body>
+</html>
