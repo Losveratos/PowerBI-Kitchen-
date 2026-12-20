@@ -2,7 +2,7 @@
 
 ## Jahresbilanz 2026 der Daten-WG Knowledge Kitchen: Output, Aufwand, Qualität und die Forschung im Vergleich
 
-**Whitepaper · Michael Tenner, Daten-WG · Dezember 2026 · Entwurf v0.4**
+**Whitepaper · Michael Tenner, Daten-WG · Dezember 2026 · Version 1.0**
 
 *Evidenz-Kennzeichnung wie im Thesenpapier vom Juli: **[M]** gemessen (Git-Historie, Changelogs,
 Audit-Berichte) · **[A]** Annahme (gesetzt und begründet) · **[S]** Schätzung oder Modellrechnung ·
