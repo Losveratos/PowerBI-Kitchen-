@@ -1,0 +1,136 @@
+{
+ "rev": "decf4a52",
+ "chartkitchen": {
+  "first_commit": "2026-07-06",
+  "umschlag": {
+   "tag_0_29": {
+    "commits": 106,
+    "added": 11426,
+    "deleted": 2096,
+    "deleted_per_added": 0.183
+   },
+   "ab_tag_30": {
+    "commits": 121,
+    "added": 25470,
+    "deleted": 4272,
+    "deleted_per_added": 0.168
+   },
+   "gesamt": {
+    "commits": 227,
+    "added": 36896,
+    "deleted": 6368,
+    "deleted_per_added": 0.173
+   }
+  },
+  "haltbarkeit": {
+   "sprint_15_07": {
+    "stand": "55a59fe1",
+    "zeilen_damals": 8569,
+    "heute_unveraendert_streng": 7181,
+    "anteil_streng": 0.838,
+    "heute_unveraendert_tolerant": 7769,
+    "anteil_tolerant": 0.907
+   },
+   "tag_30": {
+    "stand": "0887aded",
+    "zeilen_damals": 9683,
+    "heute_unveraendert_streng": 8433,
+    "anteil_streng": 0.871,
+    "heute_unveraendert_tolerant": 8935,
+    "anteil_tolerant": 0.923
+   }
+  },
+  "zeilen_heute": 30244
+ },
+ "pnl": {
+  "first_commit": "2026-08-01",
+  "umschlag": {
+   "tag_0_29": {
+    "commits": 25,
+    "added": 9189,
+    "deleted": 1943,
+    "deleted_per_added": 0.211
+   },
+   "ab_tag_30": {
+    "commits": 49,
+    "added": 17188,
+    "deleted": 2462,
+    "deleted_per_added": 0.143
+   },
+   "gesamt": {
+    "commits": 74,
+    "added": 26377,
+    "deleted": 4405,
+    "deleted_per_added": 0.167
+   }
+  },
+  "haltbarkeit": {
+   "tag_30": {
+    "stand": "d892f51a",
+    "zeilen_damals": 6784,
+    "heute_unveraendert_streng": 5676,
+    "anteil_streng": 0.837,
+    "heute_unveraendert_tolerant": 5940,
+    "anteil_tolerant": 0.876
+   }
+  },
+  "zeilen_heute": 20195
+ },
+ "mockupkitchen": {
+  "first_commit": "2026-09-18",
+  "umschlag": {
+   "tag_0_29": {
+    "commits": 47,
+    "added": 18148,
+    "deleted": 4339,
+    "deleted_per_added": 0.239
+   },
+   "ab_tag_30": {
+    "commits": 38,
+    "added": 9285,
+    "deleted": 772,
+    "deleted_per_added": 0.083
+   },
+   "gesamt": {
+    "commits": 85,
+    "added": 27433,
+    "deleted": 5111,
+    "deleted_per_added": 0.186
+   }
+  },
+  "haltbarkeit": {
+   "tag_30": {
+    "stand": "6b10a2a1",
+    "zeilen_damals": 10851,
+    "heute_unveraendert_streng": 10329,
+    "anteil_streng": 0.952,
+    "heute_unveraendert_tolerant": 10403,
+    "anteil_tolerant": 0.959
+   }
+  },
+  "zeilen_heute": 21623
+ },
+ "ruecknahmen": [
+  {
+   "datum": "2026-05-13",
+   "commit": "d54a6a87",
+   "betreff": "Revert Ressourcen section — kommt in einer naechsten Version zurueck"
+  },
+  {
+   "datum": "2026-05-15",
+   "commit": "8db70cde",
+   "betreff": "Revert: analysis.html bleibt erstmal lokal"
+  },
+  {
+   "datum": "2026-07-07",
+   "commit": "0f5faea7",
+   "betreff": "Revert \"Bridge: total rows option — PL/PY/AC as anchor bars (v1.4.0.0)\""
+  },
+  {
+   "datum": "2026-07-15",
+   "commit": "c62a6a8c",
+   "betreff": "Revert landing wordmark, ship clean 1.30.4.0"
+  }
+ ],
+ "commits_ohne_merges": 1168
+}

@@ -1,0 +1,13 @@
+Ziehung reproduziert: 100 + 50 Commits
+
+neu         kalibrierung  n=100  Wartung von Hand 29, erkannt 29, Präzision 0.83 [0.65–0.92], Trefferquote 0.83 [0.65–0.92]
+neu         holdout       n= 50  Wartung von Hand 17, erkannt 11, Präzision 1.00 [0.74–1.00], Trefferquote 0.65 [0.41–0.83]
+neu         alle          n=150  Wartung von Hand 46, erkannt 40, Präzision 0.88 [0.74–0.95], Trefferquote 0.76 [0.62–0.86]
+alt (v0.1)  kalibrierung  n=100  Wartung von Hand 29, erkannt 28, Präzision 0.54 [0.36–0.70], Trefferquote 0.52 [0.34–0.69]
+alt (v0.1)  holdout       n= 50  Wartung von Hand 17, erkannt 14, Präzision 0.79 [0.52–0.92], Trefferquote 0.65 [0.41–0.83]
+alt (v0.1)  alle          n=150  Wartung von Hand 46, erkannt 42, Präzision 0.62 [0.47–0.75], Trefferquote 0.57 [0.42–0.70]
+
+Wartungsanteil je Zeitraum (neue Heuristik)
+Mai–Jul: Stichprobe n=66, von Hand 30% [21%–42%], Heuristik 29%, Trefferquote 0.85 · alle 406 Commits laut Heuristik 17%
+Aug–Sep: Stichprobe n=37, von Hand 30% [17%–46%], Heuristik 32%, Trefferquote 0.91 · alle 273 Commits laut Heuristik 28%
+Okt–Dez: Stichprobe n=47, von Hand 32% [20%–46%], Heuristik 19%, Trefferquote 0.53 · alle 489 Commits laut Heuristik 28%

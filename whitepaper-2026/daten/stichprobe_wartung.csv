@@ -1,0 +1,151 @@
+stichprobe,commit,betreff,von_hand
+kalibrierung,c792f4bb,"P&L 1.8.4 (in Arbeit): n.a. statt Leerstelle, Kopf am gekappten Pin der klassischen Tabelle, roundedZero plain in allen Templates",W
+kalibrierung,c864547f,strommix: Pages-Build-Fix — ungueltiges Frontmatter-Datum '2026-08' -> '2026-08-01',W
+kalibrierung,35780f57,Gantt-Daten editierbar (eigene Phasen/Tasks/Termine statt statischer Demo),F
+kalibrierung,a5807eb3,IBCS-Check (Linter): prueft Konfiguration gegen Compliance-Checkliste,F
+kalibrierung,d8291722,"Kartenrechner: Ante wählbar (Standard 5 €), Werte in Euro",F
+kalibrierung,81482971,"Power-BI-Guide: DAX-Rezepte, Learn-Abgleich Viz/Interaktivität, Video-Sprungmarken (Stand Oktober 2026)",F
+kalibrierung,a7a5dfd4,Guide: add back-to-hub navigation in topnav + footer,F
+kalibrierung,a5f948c3,"Ship 1.16.0.0: preliminary-period status, sum-safe rounding, export mode + 14 review fixes",F
+kalibrierung,a24ff9e8,Talk: Morally Aligned AI Seite + Fermi Sim (EN) + Nav-Link,F
+kalibrierung,a9d93128,Fix: Bruecke Referenz-2-Saeulen - Hinweis statt stillem No-Op ohne v3,W
+kalibrierung,0f5faea7,"Revert ""Bridge: total rows option — PL/PY/AC as anchor bars (v1.4.0.0)""",W
+kalibrierung,ada6eb51,"Raser-Post: Hinweis, dass die Rohdaten gepackt im Repo liegen",W
+kalibrierung,41bd775a,"Website: Doku-Seite DE/EN im Stil der Startseite, serifenlos, Einträge mit Vorschaubild (#143)",F
+kalibrierung,13d69fac,P&L: Skalen-Rollen scaleMax/scaleVarMax (K1) und numbers.fixedMin (K2),F
+kalibrierung,225e592d,STATUS und llms.txt auf ChartKitchen 1.58.0.0 und P&L Statement 1.8.4.0,R
+kalibrierung,5ea2fcda,Rechner v0.5: Aufwandsannahmen aus simuliertem Expertenpanel (20 Profile),F
+kalibrierung,e6595d9d,P&L: Tests und Mega-Shot-Stufen zum Berichtsmonat,W
+kalibrierung,54d8b876,Test: in-repo render harness (npm run test:render),W
+kalibrierung,c157aed2,MockupKitchen: Rundlauf mit der dwg cli (Zurück an dwg),F
+kalibrierung,4a857577,"Demo: Referenz-2 in Bruecken-Demo + Firma einheitlich ""DataKitchen Inc.""",F
+kalibrierung,aec93ae7,ChartKitchen 1.42.0.0 zum Download freigegeben,R
+kalibrierung,8c897c5e,ChartKitchen 1.51.2.0: KPI-Karten mit gleicher Skala (cardSameScale),F
+kalibrierung,697fc873,"Whitepaper als PDF-Export (A4, 10 Seiten, inkl. gerenderter Mermaid-Diagramme)",F
+kalibrierung,4d7f70a0,"MockupKitchen v0.4.7: Skizzen zeigen Beispielwerte (Kategorien, formatierte Zahlen mit Tsd./Mio./Mrd., Vergleich, negative Werte) und Farbschema neutral/pbi/kitchen; ohne Optionen byte-identisch (105.378 Renderings), 58.236 Renderings mit Daten ohne Befund",F
+kalibrierung,6c2ab1c1,Country Indicator Explorer: interaktive Scatter-Plots + CSV-Download,F
+kalibrierung,1fec37b7,Add powerbi-design-framework skill: Interview → Seitengerüst + Theme,F
+kalibrierung,7e4e4133,Ticket-Links zu Daten-WG.com auf Karten und im Session-Modal,F
+kalibrierung,08a144e5,varint: dynamisches Deneb-Template (4-Tier integrierte Varianz),F
+kalibrierung,1b67ab11,ChartKitchen: Prozentformat je Gebietsschema zwischenspeichern,F
+kalibrierung,1c26f5f5,strommix: Build-Skript fuer Standalone-Version (Review-Weitergabe ohne Server),F
+kalibrierung,f36007a2,"P&L: Teststufe p35 (Spalten-Kategorie, KPI, fester Juni)",W
+kalibrierung,18a8b643,Remove scrolling top-strip marquee — felt out of place,W
+kalibrierung,66d7ff83,Post: Bild gegen originalen ChatGPT-Draft tauschen,W
+kalibrierung,bd579e85,"DatenWG Library: 1124 Kernaussagen aus 62 Folgen, Suche ueber Aliase und Kernaussagen, Handy-Layout, Personen bereinigt",F
+kalibrierung,8428abfd,"Kitchen: Visual-Standards-Rechner als Tool-Karte, Markdown-Fassung und llms-Index",F
+kalibrierung,a1f779d8,IBCS: waterfall / bridge chart mode,F
+kalibrierung,917a1da1,B18: Feldname „Kategorien hervorheben“ auch in den es/ja-Beschreibungen,W
+kalibrierung,3ec8f791,"P&L-Visual 0.12.0.0: integriertes ChartKitchen-Diagramm im Kachel-Zoom, schlanker Zoom-Kopf, Design-Pass, Akzentfarbe",F
+kalibrierung,14f9e904,"MockupKitchen Welle 3b: Doku, Hilfe, Über, Barrierefreiheit, Review-Reste (M14, S5, S12)",W
+kalibrierung,f969932f,Add ready-to-open PBIP demo project for pnlByDatenWG,F
+kalibrierung,7a6c0fd0,Backlog: Beta-Feedback Alexander Korn (5 Punkte aus echtem Service-Test),W
+kalibrierung,2b0a81f9,UX: total (Σ) header with overall variance,F
+kalibrierung,f87d9468,Document stale-instance behavior after visual updates in README,W
+kalibrierung,34a3a314,ChartKitchen 1.60 (Entwurf): K3 Skalenwerte am DOM,F
+kalibrierung,40cca2d4,Backlog: Builder-UX-Ideation (10 Ideen fuer den Report-Ersteller),W
+kalibrierung,3b0827a1,Remove Favoriten feature — confused users when no stars were set,W
+kalibrierung,86138e36,Scatter als Korrelations-Chart: Trendlinie + R² und Facetten je Gruppe,F
+kalibrierung,c28375ad,"Lernseiten auf Stand November 2026: Power-BI-Guide, Fabric-Guide, Praxis-Pfad (#75)",W
+kalibrierung,c07a182e,"Chart Deck 1.14.0.0: Kumulierung YTD/QTD/R12 + Fiskaljahr, Margen-%-Zeilen (rowType pct)",F
+kalibrierung,d6cc7f72,Anleitungsseite: Farben & Schriften an die Knowledge-Kitchen-Hauptseite angeglichen,W
+kalibrierung,6fe7b0ef,"Whitepaper-Entwurf: KI-Entwicklung, ROI und Marktthese (ChartKitchen-Fallstudie)",F
+kalibrierung,21a9dd89,Chart-Builder: kleine Flaggen vor DE/EN-Umschalter,F
+kalibrierung,332524ed,"MockupKitchen: Kachel-Fenster als Workshop-Ansicht (ganze Seite, zwei Spalten), Akzent-Button über volle Breite, keine Serifenschrift mehr",F
+kalibrierung,39b91aa8,"Table 2.0 wave 1: auto Σ row, numeric Δ% fallback, persisted drill, scale sync (1.17.0.0)",F
+kalibrierung,68e664e4,Embed Einsteiger-Guide overview inline (10 chapters),F
+kalibrierung,7ef353f5,Typ-Picker: Diagrammtyp-Gruppen einklappbar (gemerkt),F
+kalibrierung,1c50989e,Demo-Daten: Heatmap/Marimekko an Serien-Tabelle + FC fuer varint/fan,F
+kalibrierung,13970b2a,Neuer Typ 'Integrierte Varianz' (4 Tiers) – v1: SVG/Preview + Preset,F
+kalibrierung,6dc6ce8c,"fabscan-Seite auf 0.8.1: Herkunft der Modelle, Downloads, Werkzeugkette",R
+kalibrierung,bf808ad6,Beiträge-Seite und gemeinsame Navigation für alle Unterseiten,F
+kalibrierung,4e773a0d,"B24/B25 Review: Doku (CHANGELOG „Nach dem Review“, AGENT-GUIDE Review-Stand, Doku DE/EN, md): Untergrenze 110 px, Klemme der großen Kachel, Export statt Druck, Legende",W
+kalibrierung,18ec7ed0,"P&L 1.11 (WIP 2): Fokus nach Neuaufbau, davon im Ebenen-Modus, Top N mit Other, Tests w5, CHANGELOG, AGENT-GUIDE, TEMPLATE-GUIDE, Version 1.11.0.0",F
+kalibrierung,8ffc0767,Chart-Builder: negative Werte in Klammern + CSV-Datenexport,F
+kalibrierung,f7fd2a9c,Chart Deck 1.12.0.0: KPI-Karten (Kacheln) — Card-Visual ins Deck integriert,F
+kalibrierung,8bab5223,CO2-Simulator: Kompensationspreis + Gauge-Bar-Fix,W
+kalibrierung,e9f1fefa,"B18: CHANGELOG 1.57.0.0 (in Arbeit), AGENT-GUIDE Neu in 1.57 und C23-Zeile, Property-Referenz neu generiert",W
+kalibrierung,7e714ad7,Gantt: echtes Deneb-Template mit Feld-Mapping (usermeta.dataset + Platzhalter),F
+kalibrierung,c84bac20,"ChartKitchen 1.44 + Gantt 1.14: Leer-Zustand, Dark-Tooltip, Zustands-Persistenz + Download-Flip (#23)",F
+kalibrierung,232db16c,ChartKitchen 1.58 (in Arbeit): KPI-Karten aus dem Template-Prüfstand,F
+kalibrierung,8763fdb2,IBCS: strict forecast notation in variance panels and baselines,F
+kalibrierung,461c732d,CO2-Simulator: Anhang optisch aufgewertet,F
+kalibrierung,5ddabc87,Talk: Persoenlicher Einstieg + Brueckentexte + LinkedIn-Closing,F
+kalibrierung,0c46b63f,"MockupKitchen v0.4.8: rechtes Panel aufgeräumt: Klappgruppen mit gemerktem Zustand (Kachel: Darstellung, Analyse mit Badge, Workshop), Canvas/Abstände/Standard-Szenario unter Design, Zonen als Klappgruppen (Zahnrad/Doppelklick klappt auf), Vergleich ans Ende von Bericht, Hilfetexte angepasst",F
+kalibrierung,8560bc91,"Onboarding pt.2: Top-Picks section, bucket teasers, topnav cleanup, permalinks",F
+kalibrierung,0e994d07,Freier Schrift-Faktor + Schriften-Selector auf der Startseite (1.31.0.0),F
+kalibrierung,6727e933,pnlByDatenWG v0.13.1.0: fixierter Kopf — Durchbluten der Body-Zeilen behoben,W
+kalibrierung,c2415c27,Add 4 externe Folgen (Hans-Ulrik Harnisch / LogiMAT / M365 Summit),F
+kalibrierung,2c44a2c7,"Vertikaler Wasserfall: frei waehlbare, verschachtelte Unter-Ebenen",F
+kalibrierung,59cfb723,Fix: Referenz-Achsenlinien (PL/BU-Doppellinie) fehlten im Deneb/Vega-Lite,W
+kalibrierung,a0d2a457,Blog: Artikel erweitert — Brücken als Small Multiples + Extras-Abschnitt,F
+kalibrierung,4cda3282,Release-Stand: Downloads und Doku auf ChartKitchen 1.52.2.0 und P&L 1.5.2.0,R
+kalibrierung,9660bfec,"Startseite: Library-Streifen entfernt, Header-Link reicht",W
+kalibrierung,7cbfc838,dataKitchenGantt 1.12.0.0: mehrstufige Hierarchie,F
+kalibrierung,25d7844e,dwg cli kurz erklärt (DE/EN): die Kurzvorstellung auch als Seite,F
+kalibrierung,933deead,MockupKitchen: Fahrplan zur Version 1.0 (PLAN-1.0.md),W
+kalibrierung,4f0b532f,"B17 Serienlinien mit Index (07A, Vorlage C22): Renderer, Properties, Tests (WIP)",F
+kalibrierung,23111a7c,Docs: README + screenshot for the new UX feature set,W
+kalibrierung,1e6b49d7,Chart-Builder: Hilfe-Popup (How-to + Lizenz) in der Top-Navi,F
+kalibrierung,e6bba36d,Enterprise #1a: Raw-Vega-IBCS-Tabelle (interaktiv) als Deneb-Template,F
+kalibrierung,301ae999,STATUS: ChartKitchen auf 1.39.0.0,R
+kalibrierung,93ad4838,"Tools: LinkedIn-Banner-Template (WG meets Kitchen, Chart-Fliesenspiegel) (#39)",F
+kalibrierung,5007a161,"MockupKitchen v0.4.1: Small Multiples je Kachel, Achse per Feldparameter, native Klassiker, Nav-Schalter, Rücklink",F
+kalibrierung,a0b4f5b7,Raw-Vega: echte FC-Schraffur via eingebettetes SVG-Pattern (Vorschau),F
+kalibrierung,d6deea61,CO2-Simulator: Accessibility-Batch aus dem Multi-Agent-Review,W
+kalibrierung,abaff473,IBCS-Check: Live-Badge unter der Vorschau,F
+kalibrierung,12e89e9f,Optionen-Kasten: Farb-/Barrierefreiheits-Option (cbSafe) aufgenommen,F
+kalibrierung,5031a893,"Chart Deck 1.10.0.0: Controller-Extras — In-Chart-Kommentare, Wesentlichkeit, YTD-Button",F
+kalibrierung,d54a6a87,Revert Ressourcen section — kommt in einer naechsten Version zurueck,W
+kalibrierung,ffa9aec9,mockup-to-powerbi: Handy- und App-Exporte aus MockupKitchen 0.12.1,F
+kalibrierung,498b5dd5,Rechner: Headless-Szenario-Harness fuer Tests und Reviews,W
+holdout,14e74aa8,"P&L 1.8.4 (in Arbeit): Runde 3, flache Listen, Maximieren, ⚡ gedruckt, n.a.-Lücken, FY-Kopf schraffiert",W
+holdout,3fd8e1a5,Collapsible-Zeilen fuer Tabelle + vertikalen Wasserfall,F
+holdout,0e6e4b72,ChartKitchen 1.60 (Entwurf): Kommas vor dem Dezimalpunkt skalieren ebenfalls,F
+holdout,9cbd4832,"Data-Bash-Talk nach vorn: Datum 5.12., Aufmacher auf der englischen Startseite (#124)",F
+holdout,24074d50,"strommix: Recherche EE- und Speicherkosten (11 Technologien, Konfidenz A/B/C)",F
+holdout,937e1789,"Five builder-parity additions: pareto, dumbbell, slope, combo line, stacked (v1.7.0.0)",F
+holdout,c0822787,"Daten-Imperium: Retro-Lernspiel für Daten-Nerds (unverlinkt, noindex)",F
+holdout,5ecc5f30,Chart Deck 1.12.5.0: Bugfix-Release Teil 3 — 13 nachverifizierte Funde,W
+holdout,bdeef33b,dataKitchenGantt 1.18.0.0: Sammelvorgang nur aus Meilensteinen als Balken,F
+holdout,b76b8fce,"Add pnlByDatenWG: IBCS P&L statement visual (MVP, F1-F4/F7/F9)",F
+holdout,da1fb898,pnlByDatenWG v0.18.0.0: Sankey-Fluss-Ansicht und vom Autor wählbare Ansichten,F
+holdout,d4db1a5a,"Knowledge Library (Beta) im Header, Beta-Kennzeichnung in der Library",F
+holdout,10dbfbd1,"P&L-Visual 0.13.0.0: fixierbarer Kopfbereich, selbstskalierender Kachel-Zoom, lesbare Treiber-Karten, Referenzsäulen je Monat, ehrlicher Umgang mit fehlenden Monaten",F
+holdout,847ead50,"P&L: Ellipse am Knoten, columns.highlightTarget und Adressen Zeile@Periode",F
+holdout,990098a7,"Consistent period blocks, toolbar curation, font presets, color overrides (v0.4.1.0)",F
+holdout,ae6efd3e,strommix: Modell v0.2c — 5 Zahlenkern-Fixes aus Panel-Runde 2,W
+holdout,a1d95c40,"P&L 1.10 Review: Doku (Fallen 32 bis 35, Rezept 11A, fixedMin, Backlog)",W
+holdout,e9ed447b,Doku auf v0.16 und Kipp-Punkt im Entscheidungsbaum korrigiert,W
+holdout,6155450f,WIP Doku: Kernaussagen auf v0.16 (llms-full folgt),W
+holdout,041da087,IBCS: outlier capping with double-break marker,F
+holdout,62153dd2,Brand: Beta-Pill an den Topnav-Brand · warm-rot,F
+holdout,f27a71d1,"Raser-Story v3.1: Peer-Review aus sieben Perspektiven umgesetzt, Blog + LinkedIn",W
+holdout,7f577071,"ChartKitchen B09: Differenzmarker (01A, 01B) und zweite Überleitung (05X)",F
+holdout,2f3ef714,ChartKitchen 1.39.0.0: Politur-Paket aus Beta-Feedback + Backlog-Quick-Wins,W
+holdout,a30ffa44,Add star-schema level-columns mode to pnlByDatenWG (v0.2.0.0),F
+holdout,0f400ff6,Konferenzband: Pille zur Sponsorenseite neben Tickets,F
+holdout,ee258f9d,"Chart Deck 1.12.6.0: Feinschliff — fcFlag-Parsing, Modus-Chip, Button-Tooltips, Pane-Gates",W
+holdout,b79ab500,Fix: Referenz-2-Saeulen der Bruecke im gefuehrten Optionen-Kasten,W
+holdout,8a0b9b32,"Add Apache-2.0 license, NOTICE (trademarks + OSS attribution), CONTRIBUTING (DCO)",F
+holdout,7fe2acdb,fabscan 0.5.1: Lauf über den ganzen Tenant,F
+holdout,203050eb,Neue Anleitungsseite (HTML) + Link aus der Hilfe-Box,F
+holdout,55a59fe1,Tabelle/Matrix: Zeilenhoehe an Schrift gekoppelt statt Flaeche fuellen (1.34.1.0),F
+holdout,8d5fd8a0,strommix: build_standalone generalisiert (Whitepaper + Story als Quelle),F
+holdout,e22dd864,Kitchen: 8 neue Folgen - BI Thinkers Talk nr.78-84 und GxP Talk aus dem Live-Tab,F
+holdout,605d4465,P&L 1.5.2.0: kosmetische Restpunkte der Showcase-Messung,W
+holdout,9c1513c3,"STATUS: Jan-Label in test:render toleriert, Fix im Visual offen",R
+holdout,ac11b82f,Laender-Explorer: Quellen je Indikator als Tabelle (Quelle + Jahr),F
+holdout,66176493,Sicherheit: Vega lokal hosten statt CDN + Content-Security-Policy,W
+holdout,0051ce2e,Rechner v0.14: Report-Klassen und IBCS-Pflicht als eigener Treiber,F
+holdout,8228f17b,Talk Data Bash 2026: Übersicht enger und breiter,F
+holdout,f8d5117a,Visual-Standards-Rechner v0.1: Kostenindikation Core vs. Deneb vs. 3rd-Party,F
+holdout,d32e4941,IBCS: absolute variance bars use the full base bar width,F
+holdout,8e15d06b,Bullet zoom to target range with axis-break marker (1.22.1.0),F
+holdout,6eb29549,P&L: Rolle Berichtsmonat ohne Datums-Typ (capabilities gültig),W
+holdout,a7d771ab,"Doku + Schnellstart P&L 1.6: Sankey-Ansicht und „Ansichten anbieten"" (DE/EN) (#50)",W
+holdout,21723271,"Rechner: Break-even je Viewer ab 5 % der Skala, Labels entzerrt",F
+holdout,8d36e874,ChartKitchen: keine negativen oder NaN-SVG-Attribute (Konsolenfehler bei kleinen Flaechen),W
+holdout,5daefe88,ChartKitchen 1.60 (Entwurf): KPI-Kommentarnummer und Titel vor dem Modus-Chip,F
+holdout,8db70cde,Revert: analysis.html bleibt erstmal lokal,W
+holdout,66cc427b,"CI: build, lint and render-verify the visual on every push",W

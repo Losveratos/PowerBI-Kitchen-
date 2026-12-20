@@ -1,0 +1,1061 @@
+{
+ "eingaben": {
+  "sloc_juli": 7722,
+  "produkte": {
+   "chartkitchen (Zuwachs)": 17433,
+   "pnl": 15599,
+   "mockupkitchen": 19368,
+   "fabscan": 6169,
+   "gantt": 3357,
+   "dwgcli": 24951
+  },
+  "stories": {
+   "klima": 17204,
+   "talkshow": 2594
+  },
+  "stunden_portfolio": [
+   246,
+   305
+  ],
+  "zeilen_je_stunde_juli": [
+   172,
+   234
+  ],
+  "zeilen_je_stunde_portfolio": [
+   285,
+   353
+  ]
+ },
+ "juli": {
+  "cocomo_0": {
+   "pm": [
+    11.1,
+    13.9
+   ],
+   "wert_intern": [
+    100266,
+    125332
+   ],
+   "wert_extern": [
+    190505,
+    317508
+   ],
+   "invest_intern": [
+    3480,
+    4680
+   ],
+   "invest_extern": [
+    8430,
+    11430
+   ],
+   "hebel_intern": [
+    21.4,
+    36.0
+   ],
+   "hebel_extern": [
+    16.7,
+    37.7
+   ],
+   "hebel_streng": 8.8,
+   "hebel_guenstig": 91.2
+  },
+  "cocomo_25": {
+   "pm": [
+    8.1,
+    10.1
+   ],
+   "wert_intern": [
+    73067,
+    91333
+   ],
+   "wert_extern": [
+    138827,
+    231378
+   ],
+   "invest_intern": [
+    3480,
+    4680
+   ],
+   "invest_extern": [
+    8430,
+    11430
+   ],
+   "hebel_intern": [
+    15.6,
+    26.2
+   ],
+   "hebel_extern": [
+    12.1,
+    27.4
+   ],
+   "hebel_streng": 6.4,
+   "hebel_guenstig": 66.5
+  },
+  "cocomo_50": {
+   "pm": [
+    5.2,
+    6.5
+   ],
+   "wert_intern": [
+    46776,
+    58470
+   ],
+   "wert_extern": [
+    88874,
+    148123
+   ],
+   "invest_intern": [
+    3480,
+    4680
+   ],
+   "invest_extern": [
+    8430,
+    11430
+   ],
+   "hebel_intern": [
+    10.0,
+    16.8
+   ],
+   "hebel_extern": [
+    7.8,
+    17.6
+   ],
+   "hebel_streng": 4.1,
+   "hebel_guenstig": 42.6
+  },
+  "cocomo_75": {
+   "pm": [
+    2.4,
+    3.0
+   ],
+   "wert_intern": [
+    21822,
+    27277
+   ],
+   "wert_extern": [
+    41461,
+    69102
+   ],
+   "invest_intern": [
+    3480,
+    4680
+   ],
+   "invest_extern": [
+    8430,
+    11430
+   ],
+   "hebel_intern": [
+    4.7,
+    7.8
+   ],
+   "hebel_extern": [
+    3.6,
+    8.2
+   ],
+   "hebel_streng": 1.9,
+   "hebel_guenstig": 19.9
+  },
+  "fp_0": {
+   "pm": [
+    8.1,
+    15.2
+   ],
+   "wert_intern": [
+    73156,
+    137167
+   ],
+   "wert_extern": [
+    138996,
+    347490
+   ],
+   "invest_intern": [
+    3480,
+    4680
+   ],
+   "invest_extern": [
+    8430,
+    11430
+   ],
+   "hebel_intern": [
+    15.6,
+    39.4
+   ],
+   "hebel_extern": [
+    12.2,
+    41.2
+   ],
+   "hebel_streng": 6.4,
+   "hebel_guenstig": 99.9
+  },
+  "fp_25": {
+   "pm": [
+    6.1,
+    11.4
+   ],
+   "wert_intern": [
+    54867,
+    102875
+   ],
+   "wert_extern": [
+    104247,
+    260618
+   ],
+   "invest_intern": [
+    3480,
+    4680
+   ],
+   "invest_extern": [
+    8430,
+    11430
+   ],
+   "hebel_intern": [
+    11.7,
+    29.6
+   ],
+   "hebel_extern": [
+    9.1,
+    30.9
+   ],
+   "hebel_streng": 4.8,
+   "hebel_guenstig": 74.9
+  },
+  "fp_50": {
+   "pm": [
+    4.1,
+    7.6
+   ],
+   "wert_intern": [
+    36578,
+    68584
+   ],
+   "wert_extern": [
+    69498,
+    173745
+   ],
+   "invest_intern": [
+    3480,
+    4680
+   ],
+   "invest_extern": [
+    8430,
+    11430
+   ],
+   "hebel_intern": [
+    7.8,
+    19.7
+   ],
+   "hebel_extern": [
+    6.1,
+    20.6
+   ],
+   "hebel_streng": 3.2,
+   "hebel_guenstig": 49.9
+  },
+  "fp_75": {
+   "pm": [
+    2.0,
+    3.8
+   ],
+   "wert_intern": [
+    18289,
+    34292
+   ],
+   "wert_extern": [
+    34749,
+    86872
+   ],
+   "invest_intern": [
+    3480,
+    4680
+   ],
+   "invest_extern": [
+    8430,
+    11430
+   ],
+   "hebel_intern": [
+    3.9,
+    9.9
+   ],
+   "hebel_extern": [
+    3.0,
+    10.3
+   ],
+   "hebel_streng": 1.6,
+   "hebel_guenstig": 25.0
+  }
+ },
+ "portfolio": {
+  "cocomo_0": {
+   "pm": [
+    135.7,
+    169.6
+   ],
+   "wert_intern": [
+    1221280,
+    1526600
+   ],
+   "wert_extern": [
+    2320432,
+    3867386
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    39.1,
+    60.3
+   ],
+   "hebel_extern": [
+    30.2,
+    62.2
+   ],
+   "hebel_streng": 15.9,
+   "hebel_guenstig": 152.9
+  },
+  "cocomo_25": {
+   "pm": [
+    98.9,
+    123.6
+   ],
+   "wert_intern": [
+    889985,
+    1112481
+   ],
+   "wert_extern": [
+    1690971,
+    2818285
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    28.5,
+    44.0
+   ],
+   "hebel_extern": [
+    22.0,
+    45.3
+   ],
+   "hebel_streng": 11.6,
+   "hebel_guenstig": 111.4
+  },
+  "cocomo_50": {
+   "pm": [
+    63.3,
+    79.1
+   ],
+   "wert_intern": [
+    569747,
+    712184
+   ],
+   "wert_extern": [
+    1082520,
+    1804199
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    18.3,
+    28.1
+   ],
+   "hebel_extern": [
+    14.1,
+    29.0
+   ],
+   "hebel_streng": 7.4,
+   "hebel_guenstig": 71.3
+  },
+  "cocomo_75": {
+   "pm": [
+    29.5,
+    36.9
+   ],
+   "wert_intern": [
+    265796,
+    332246
+   ],
+   "wert_extern": [
+    505013,
+    841689
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    8.5,
+    13.1
+   ],
+   "hebel_extern": [
+    6.6,
+    13.5
+   ],
+   "hebel_streng": 3.5,
+   "hebel_guenstig": 33.3
+  },
+  "fp_0": {
+   "pm": [
+    91.4,
+    171.5
+   ],
+   "wert_intern": [
+    823045,
+    1543210
+   ],
+   "wert_extern": [
+    1563786,
+    3909465
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    26.4,
+    61.0
+   ],
+   "hebel_extern": [
+    20.3,
+    62.9
+   ],
+   "hebel_streng": 10.7,
+   "hebel_guenstig": 154.5
+  },
+  "fp_25": {
+   "pm": [
+    68.6,
+    128.6
+   ],
+   "wert_intern": [
+    617284,
+    1157407
+   ],
+   "wert_extern": [
+    1172840,
+    2932099
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    19.8,
+    45.7
+   ],
+   "hebel_extern": [
+    15.2,
+    47.1
+   ],
+   "hebel_streng": 8.0,
+   "hebel_guenstig": 115.9
+  },
+  "fp_50": {
+   "pm": [
+    45.7,
+    85.7
+   ],
+   "wert_intern": [
+    411523,
+    771605
+   ],
+   "wert_extern": [
+    781893,
+    1954733
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    13.2,
+    30.5
+   ],
+   "hebel_extern": [
+    10.2,
+    31.4
+   ],
+   "hebel_streng": 5.3,
+   "hebel_guenstig": 77.3
+  },
+  "fp_75": {
+   "pm": [
+    22.9,
+    42.9
+   ],
+   "wert_intern": [
+    205761,
+    385802
+   ],
+   "wert_extern": [
+    390947,
+    977366
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    6.6,
+    15.2
+   ],
+   "hebel_extern": [
+    5.1,
+    15.7
+   ],
+   "hebel_streng": 2.7,
+   "hebel_guenstig": 38.6
+  }
+ },
+ "portfolio_mit_stories": {
+  "cocomo_0": {
+   "pm": [
+    165.9,
+    207.4
+   ],
+   "wert_intern": [
+    1493495,
+    1866869
+   ],
+   "wert_extern": [
+    2837641,
+    4729402
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    47.9,
+    73.8
+   ],
+   "hebel_extern": [
+    36.9,
+    76.0
+   ],
+   "hebel_streng": 19.4,
+   "hebel_guenstig": 186.9
+  },
+  "cocomo_25": {
+   "pm": [
+    120.9,
+    151.2
+   ],
+   "wert_intern": [
+    1088357,
+    1360446
+   ],
+   "wert_extern": [
+    2067878,
+    3446463
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    34.9,
+    53.8
+   ],
+   "hebel_extern": [
+    26.9,
+    55.4
+   ],
+   "hebel_streng": 14.1,
+   "hebel_guenstig": 136.2
+  },
+  "cocomo_50": {
+   "pm": [
+    77.4,
+    96.8
+   ],
+   "wert_intern": [
+    696740,
+    870925
+   ],
+   "wert_extern": [
+    1323807,
+    2206344
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    22.3,
+    34.4
+   ],
+   "hebel_extern": [
+    17.2,
+    35.5
+   ],
+   "hebel_streng": 9.1,
+   "hebel_guenstig": 87.2
+  },
+  "cocomo_75": {
+   "pm": [
+    36.1,
+    45.1
+   ],
+   "wert_intern": [
+    325041,
+    406301
+   ],
+   "wert_extern": [
+    617578,
+    1029296
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    10.4,
+    16.1
+   ],
+   "hebel_extern": [
+    8.0,
+    16.5
+   ],
+   "hebel_streng": 4.2,
+   "hebel_guenstig": 40.7
+  },
+  "fp_0": {
+   "pm": [
+    112.3,
+    210.5
+   ],
+   "wert_intern": [
+    1010605,
+    1894885
+   ],
+   "wert_extern": [
+    1920150,
+    4800375
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    32.4,
+    74.9
+   ],
+   "hebel_extern": [
+    25.0,
+    77.2
+   ],
+   "hebel_streng": 13.1,
+   "hebel_guenstig": 189.7
+  },
+  "fp_25": {
+   "pm": [
+    84.2,
+    157.9
+   ],
+   "wert_intern": [
+    757954,
+    1421164
+   ],
+   "wert_extern": [
+    1440112,
+    3600281
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    24.3,
+    56.2
+   ],
+   "hebel_extern": [
+    18.7,
+    57.9
+   ],
+   "hebel_streng": 9.8,
+   "hebel_guenstig": 142.3
+  },
+  "fp_50": {
+   "pm": [
+    56.1,
+    105.3
+   ],
+   "wert_intern": [
+    505303,
+    947442
+   ],
+   "wert_extern": [
+    960075,
+    2400188
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    16.2,
+    37.4
+   ],
+   "hebel_extern": [
+    12.5,
+    38.6
+   ],
+   "hebel_streng": 6.6,
+   "hebel_guenstig": 94.9
+  },
+  "fp_75": {
+   "pm": [
+    28.1,
+    52.6
+   ],
+   "wert_intern": [
+    252651,
+    473721
+   ],
+   "wert_extern": [
+    480038,
+    1200094
+   ],
+   "invest_intern": [
+    25300,
+    31200
+   ],
+   "invest_extern": [
+    62200,
+    76950
+   ],
+   "hebel_intern": [
+    8.1,
+    18.7
+   ],
+   "hebel_extern": [
+    6.2,
+    19.3
+   ],
+   "hebel_streng": 3.3,
+   "hebel_guenstig": 47.4
+  }
+ },
+ "portfolio_ohne_dwg": {
+  "cocomo_0": {
+   "pm": [
+    95.2,
+    119.0
+   ],
+   "wert_intern": [
+    856990,
+    1071238
+   ],
+   "wert_extern": [
+    1628282,
+    2713803
+   ],
+   "invest_intern": [
+    22000,
+    31200
+   ],
+   "invest_extern": [
+    53950,
+    76950
+   ],
+   "hebel_intern": [
+    27.5,
+    48.7
+   ],
+   "hebel_extern": [
+    21.2,
+    50.3
+   ],
+   "hebel_streng": 11.1,
+   "hebel_guenstig": 123.4
+  },
+  "cocomo_25": {
+   "pm": [
+    69.4,
+    86.7
+   ],
+   "wert_intern": [
+    624516,
+    780645
+   ],
+   "wert_extern": [
+    1186580,
+    1977633
+   ],
+   "invest_intern": [
+    22000,
+    31200
+   ],
+   "invest_extern": [
+    53950,
+    76950
+   ],
+   "hebel_intern": [
+    20.0,
+    35.5
+   ],
+   "hebel_extern": [
+    15.4,
+    36.7
+   ],
+   "hebel_streng": 8.1,
+   "hebel_guenstig": 89.9
+  },
+  "cocomo_50": {
+   "pm": [
+    44.4,
+    55.5
+   ],
+   "wert_intern": [
+    399800,
+    499750
+   ],
+   "wert_extern": [
+    759620,
+    1266034
+   ],
+   "invest_intern": [
+    22000,
+    31200
+   ],
+   "invest_extern": [
+    53950,
+    76950
+   ],
+   "hebel_intern": [
+    12.8,
+    22.7
+   ],
+   "hebel_extern": [
+    9.9,
+    23.5
+   ],
+   "hebel_streng": 5.2,
+   "hebel_guenstig": 57.5
+  },
+  "cocomo_75": {
+   "pm": [
+    20.7,
+    25.9
+   ],
+   "wert_intern": [
+    186513,
+    233142
+   ],
+   "wert_extern": [
+    354375,
+    590626
+   ],
+   "invest_intern": [
+    22000,
+    31200
+   ],
+   "invest_extern": [
+    53950,
+    76950
+   ],
+   "hebel_intern": [
+    6.0,
+    10.6
+   ],
+   "hebel_extern": [
+    4.6,
+    10.9
+   ],
+   "hebel_streng": 2.4,
+   "hebel_guenstig": 26.8
+  },
+  "fp_0": {
+   "pm": [
+    65.2,
+    122.2
+   ],
+   "wert_intern": [
+    586667,
+    1100001
+   ],
+   "wert_extern": [
+    1114668,
+    2786670
+   ],
+   "invest_intern": [
+    22000,
+    31200
+   ],
+   "invest_extern": [
+    53950,
+    76950
+   ],
+   "hebel_intern": [
+    18.8,
+    50.0
+   ],
+   "hebel_extern": [
+    14.5,
+    51.7
+   ],
+   "hebel_streng": 7.6,
+   "hebel_guenstig": 126.7
+  },
+  "fp_25": {
+   "pm": [
+    48.9,
+    91.7
+   ],
+   "wert_intern": [
+    440001,
+    825001
+   ],
+   "wert_extern": [
+    836001,
+    2090002
+   ],
+   "invest_intern": [
+    22000,
+    31200
+   ],
+   "invest_extern": [
+    53950,
+    76950
+   ],
+   "hebel_intern": [
+    14.1,
+    37.5
+   ],
+   "hebel_extern": [
+    10.9,
+    38.7
+   ],
+   "hebel_streng": 5.7,
+   "hebel_guenstig": 95.0
+  },
+  "fp_50": {
+   "pm": [
+    32.6,
+    61.1
+   ],
+   "wert_intern": [
+    293334,
+    550001
+   ],
+   "wert_extern": [
+    557334,
+    1393335
+   ],
+   "invest_intern": [
+    22000,
+    31200
+   ],
+   "invest_extern": [
+    53950,
+    76950
+   ],
+   "hebel_intern": [
+    9.4,
+    25.0
+   ],
+   "hebel_extern": [
+    7.2,
+    25.8
+   ],
+   "hebel_streng": 3.8,
+   "hebel_guenstig": 63.3
+  },
+  "fp_75": {
+   "pm": [
+    16.3,
+    30.6
+   ],
+   "wert_intern": [
+    146667,
+    275000
+   ],
+   "wert_extern": [
+    278667,
+    696668
+   ],
+   "invest_intern": [
+    22000,
+    31200
+   ],
+   "invest_extern": [
+    53950,
+    76950
+   ],
+   "hebel_intern": [
+    4.7,
+    12.5
+   ],
+   "hebel_extern": [
+    3.6,
+    12.9
+   ],
+   "hebel_streng": 1.9,
+   "hebel_guenstig": 31.7
+  }
+ }
+}
