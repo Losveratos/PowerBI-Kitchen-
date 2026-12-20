@@ -215,6 +215,7 @@
     '.lang:hover{background:var(--soft);color:var(--ink);}' +
     '.burger{display:none;}' +
     '@media (max-width:1060px){.main .top{padding:0 9px;font-size:14px;}.in{gap:10px;}}' +
+    '@media (max-width:1279px){.main li.who{display:none;}}' +
     // mit dem Menüpunkt Doku wird die Leiste breiter: unter 1100 px entfällt „Start hier“ (bleibt im Menü und auf der Startseite)
     '@media (max-width:1100px){.act .start{display:none;}}' +
     '@media (max-width:960px){.in{height:56px;padding:0 8px 0 16px;gap:4px;}.main,.start,.act .lang,.act .lsw{display:none;}.burger{display:inline-flex;}.brand{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;}}' +
@@ -337,6 +338,7 @@
           '<li><a class="top' + (section === 'doku' ? ' on' : '') + '" href="' + esc(U('dokumentation_en.html')) + '"' + cur('dokumentation_en.html') + '>Docs</a></li>' +
           '<li><a class="top" href="' + esc(U('index_en.html#articles')) + '">Articles</a></li>' +
           '<li><a class="top" href="' + esc(U('index_en.html#episodes')) + '">Episodes</a></li>' +
+          '<li class="who"><a class="top" href="' + esc(U('michael-tenner_en.html')) + '"' + cur('michael-tenner_en.html') + '>Who\'s cooking?</a></li>' +
         '</ul>' +
         '<div class="act">' + langSwitch('') +
           '<a class="start" href="' + esc(U('index_en.html#visuals')) + '">Get the visuals</a>' +
@@ -354,6 +356,7 @@
           '<li class="sh-item">' + a('Docs', 'dokumentation_en.html', 'sh-link' + (section === 'doku' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Articles', 'index_en.html#articles', 'sh-link') + '</li>' +
           '<li class="sh-item">' + a('Episodes', 'index_en.html#episodes', 'sh-link') + '</li>' +
+          '<li class="sh-item">' + a('Who\'s cooking here?', 'michael-tenner_en.html', 'sh-link') + '</li>' +
         '</ul>' +
         '<div class="sh-cta"><a class="start" href="' + esc(U('index_en.html#visuals')) + '">Get the visuals</a>' +
           '<a href="' + esc(U('index_en.html')) + '">English home</a></div>' +
@@ -389,6 +392,7 @@
           '<li><a class="top' + (section === 'doku' ? ' on' : '') + '" href="' + esc(U('dokumentation.html')) + '"' + cur('dokumentation.html') + '>Doku</a></li>' +
           '<li><a class="top' + (section === 'beitraege' ? ' on' : '') + '" href="' + esc(U('beitraege.html')) + '"' + cur('beitraege.html') + '>Beiträge</a></li>' +
           '<li><a class="top' + (section === 'library' ? ' on' : '') + '" href="' + esc(U('wissensgraph/')) + '">Library</a></li>' +
+          '<li class="who"><a class="top" href="' + esc(U('michael-tenner.html')) + '"' + cur('michael-tenner.html') + '>Wer kocht hier?</a></li>' +
         '</ul>' +
         '<div class="act">' + langSwitch('') +
           '<a class="ib" href="' + esc(U('folgen.html#suche')) + '" aria-label="Folgen durchsuchen" title="Suche">' + ICON_SEARCH + '</a>' +
@@ -410,6 +414,7 @@
           '<li class="sh-item">' + a('Doku', 'dokumentation.html', 'sh-link' + (section === 'doku' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Beiträge', 'beitraege.html', 'sh-link' + (section === 'beitraege' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Library', 'wissensgraph/', 'sh-link' + (section === 'library' ? ' on' : '')) + '</li>' +
+          '<li class="sh-item">' + a('Wer kocht hier?', 'michael-tenner.html', 'sh-link') + '</li>' +
         '</ul>' +
         '<div class="sh-cta"><a class="start" href="' + esc(U('folgen.html#start')) + '">Start hier</a>' +
           '<a href="' + esc(U('folgen.html#suche')) + '">' + ICON_SEARCH + 'Suche</a></div>' +
