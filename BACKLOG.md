@@ -34,7 +34,7 @@ _Stand: 2026-12-01 · Was als Nächstes kommt. Was **ist**, steht in [`STATUS.md
   und `highlight: 'ROI@2026'`.
 ## P2 · als Nächstes
 
-- **Website nach dem Feedback von GPT Astra**, Etappen C und D (B erledigt am 20.12.2026): Einstiegsseite „Start hier“ kuratiert (Entdecken, Bauen, Lernen, Zuhören, Daten-WG-Box), eigene Lernen-Übersicht, Werkzeugkette nach Tätigkeit benannt, Kasten „Mit der Daten-WG umsetzen“ (Ziel auf daten-wg.com wählen wir selbst), Me-Seite: „Wenn du nur fünf Minuten hast“, „Woran ich gerade arbeite“, drei Kontaktwege, Werkzeugketten-Seite nach `releases.json` aus dwg-cli. Später: Dossiers, „Folgen“ zu „Podcast“, „Library“ zu „Wissensbibliothek“, Kontrast der Ressortfarben, zweite Leiste beim Scrollen einklappen. ReportKitchen noch nicht verlinken.
+- **Website nach dem Feedback von GPT Astra**, Etappe D (B und C erledigt am 20.12.2026): Werkzeugkette nach Tätigkeit benannt, Kasten „Mit der Daten-WG umsetzen“ (Ziel auf daten-wg.com wählen wir selbst), Me-Seite: „Wenn du nur fünf Minuten hast“, „Woran ich gerade arbeite“, drei Kontaktwege, Werkzeugketten-Seite nach `releases.json` aus dwg-cli. Später: Dossiers, „Folgen“ zu „Podcast“, „Library“ zu „Wissensbibliothek“, Kontrast der Ressortfarben, zweite Leiste beim Scrollen einklappen. ReportKitchen noch nicht verlinken.
 - **MockupKitchen 1.0** nach [`PLAN-1.0.md`](assets/mockup/PLAN-1.0.md); offen: 👤 welches `te` gilt
   (Ablauf 31.12.2026, im Pfad liegt zusätzlich te 0.9.3 mit Ablauf 31.10.).
 - **Talk-Repo „one-model-three-stacks“**: Staging liegt unter `talk-repo-staging/` auf dem Arbeitszweig
