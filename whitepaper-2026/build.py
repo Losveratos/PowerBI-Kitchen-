@@ -338,7 +338,7 @@ def build_html():
   <div class="kicker">Whitepaper · Jahresbilanz 2026</div>
   <h1 class="hero-t">Ein Jahr KI-gestützte Entwicklung: Was belegbar ist</h1>
   <p class="hero-sub">Output, Aufwand und Qualität an sechs Produkten, einer Website und Datenstories, gemessen an der Git-Historie und gegen die Forschung geprüft</p>
-  <div class="hero-meta">Michael Tenner · Daten-WG · Dezember 2026 · Entwurf v0.3 · <a href="whitepaper-ki-entwicklung-2026.pdf">Als PDF laden</a> · <a href="ki-entwicklung-zehn-tage.html">Thesenpapier vom Juli</a></div>
+  <div class="hero-meta">Michael Tenner · Daten-WG · Dezember 2026 · Entwurf v0.4 · <a href="whitepaper-ki-entwicklung-2026.pdf">Als PDF laden</a> · <a href="ki-entwicklung-zehn-tage.html">Thesenpapier vom Juli</a></div>
 </header>
 <div class="facts">
 {facts_html}
@@ -350,13 +350,13 @@ def build_html():
 <main>
 {frag}
 <hr>
-<p><em>Entwurf v0.3 · Zahlen Stand 19.12.2026 · Rohdaten und Skript: <code>whitepaper-2026/daten/</code>. Feedback willkommen:
+<p><em>Entwurf v0.4 · Zahlen Stand 19.12.2026 · Rohdaten und Skript: <code>whitepaper-2026/daten/</code>. Feedback willkommen:
 Michael Tenner · <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a></em></p>
 </main>
 <footer><div class="foot-in">
   <span><b>Michael Tenner</b> · Daten-WG · <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a></span>
   <span><a href="whitepaper-2026/whitepaper-ki-entwicklung-2026.md">📄 Dieses Whitepaper als Markdown</a></span>
-  <span>Dezember 2026 · Entwurf v0.3</span>
+  <span>Dezember 2026 · Entwurf v0.4</span>
 </div></footer>
 </body></html>
 """

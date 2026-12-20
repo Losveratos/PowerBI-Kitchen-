@@ -1,0 +1,49 @@
+Nicht gemergte Zweige laut Git am 2026-12-20: 44
+  PR gemergt: 21, davon letzter Commit vor 2026-11-20: 5
+  PR offen: 3, davon letzter Commit vor 2026-11-20: 0
+  kein PR: 20, davon letzter Commit vor 2026-11-20: 15
+
+PR gemergt	2026-09-17	10 eigene Commits	claude/power-bi-visual-standards-zpbron
+PR gemergt	2026-11-01	1 eigene Commits	claude/chartkitchen-weiterentwicklung-puk00i
+PR gemergt	2026-11-09	0 eigene Commits	claude/wohlstandsatlas
+PR gemergt	2026-11-10	3 eigene Commits	claude/zwei-heimaten
+PR gemergt	2026-11-19	13 eigene Commits	claude/pnl-ibcs-backlog-cfaae6
+PR gemergt	2026-11-21	2 eigene Commits	claude/pnl-11a-feinschliff
+PR gemergt	2026-11-22	5 eigene Commits	claude/pnl-blatt-1.8.3
+PR gemergt	2026-11-22	8 eigene Commits	claude/pnl-runde-1.8.2
+PR gemergt	2026-11-24	15 eigene Commits	claude/epic-heisenberg-iuuzli
+PR gemergt	2026-12-02	0 eigene Commits	claude/databash-2026-en-online
+PR gemergt	2026-12-02	0 eigene Commits	claude/databash-60-min
+PR gemergt	2026-12-02	22 eigene Commits	claude/blissful-wozniak-jzjewm
+PR gemergt	2026-12-04	0 eigene Commits	claude/databash-aufmacher
+PR gemergt	2026-12-04	0 eigene Commits	claude/databash-prominent
+PR gemergt	2026-12-13	0 eigene Commits	claude/project-thread-gzzj2y
+PR gemergt	2026-12-13	0 eigene Commits	claude/project-thread-t8em8a
+PR gemergt	2026-12-15	2 eigene Commits	claude/project-thread-5xlat9
+PR gemergt	2026-12-18	0 eigene Commits	claude/project-thread-2vyxw7
+PR gemergt	2026-12-18	3 eigene Commits	claude/project-thread-oqqwow
+PR gemergt	2026-12-19	0 eigene Commits	claude/project-thread-sglosj
+PR gemergt	2026-12-20	0 eigene Commits	claude/project-thread-sd0e3s
+PR offen	2026-12-11	2 eigene Commits	claude/project-thread-nz4bpi
+PR offen	2026-12-12	1 eigene Commits	claude/fabscan-082-5b920c
+PR offen	2026-12-20	7 eigene Commits	claude/project-thread-e0ndo9
+kein PR	2026-06-30	2 eigene Commits	claude/chartbuilder-deployment-wmf9r0
+kein PR	2026-07-13	2 eigene Commits	claude/power-bi-custom-visual-6j7r39
+kein PR	2026-08-11	2 eigene Commits	claude/gantt-display-options-xyam4d
+kein PR	2026-08-12	1 eigene Commits	kitchen-refresh-data
+kein PR	2026-08-13	1 eigene Commits	claude/fabric-workspace-metadata-extract-7bvd2l
+kein PR	2026-08-13	1 eigene Commits	claude/powerbi-modeling-mcp-install-b3i8bf
+kein PR	2026-10-16	2 eigene Commits	claude/sweet-hypatia-o5ahaf
+kein PR	2026-10-18	5 eigene Commits	claude/mock-upkitche-rayfin-chartkitchen-roqocc
+kein PR	2026-10-23	0 eigene Commits	integration/ibcs-skala
+kein PR	2026-11-11	27 eigene Commits	claude/epic-ritchie-vvvr8t
+kein PR	2026-11-13	1 eigene Commits	claude/confident-gates-fmukkd
+kein PR	2026-11-13	3 eigene Commits	claude/nice-tesla-nubv8r
+kein PR	2026-11-18	1 eigene Commits	claude/festive-hamilton-cbc36c
+kein PR	2026-11-18	19 eigene Commits	claude/zealous-newton-12ii30
+kein PR	2026-11-19	14 eigene Commits	claude/magical-dirac-uck1gz
+kein PR	2026-11-21	4 eigene Commits	claude/bold-brown-9clpcc
+kein PR	2026-11-23	89 eigene Commits	claude/gifted-lamport-n1yhda
+kein PR	2026-11-24	1 eigene Commits	claude/confident-archimedes-1v3y8r
+kein PR	2026-12-01	2 eigene Commits	review/schlau-gebildet-reich-2026-12-01
+kein PR	2026-12-08	4 eigene Commits	claude/fabric-apps-zero-to-value-1796730747
