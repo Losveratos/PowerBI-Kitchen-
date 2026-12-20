@@ -91,6 +91,27 @@ function postDate(d) {
   return '2025-01-15';
 }
 
+// Ein Datumsformat fuer alle Eintraege: "18. Dezember 2026", ohne Tag "Dezember 2026".
+function dateDe(date, label) {
+  const [y, m, d] = date.split('-');
+  const exact = /^\d{4}-\d{2}-\d{2}$/.test(label || '');
+  return (exact ? +d + '. ' : '') + MONTHS[+m - 1] + ' ' + y;
+}
+// Kurzer Teaser: ganze Saetze bis ~170 Zeichen, sonst an Wortgrenze kuerzen. desc bleibt fuer die Suche.
+function teaserOf(desc) {
+  const t = String(desc || '').trim();
+  if (t.length <= 170) return t;
+  // Satzende = Punkt/!/? gefolgt von Leerzeichen (so bleibt "10.002" ganz)
+  let out = '';
+  for (const m of t.matchAll(/[.!?](?=\s|$)/g)) { if (m.index + 1 > 170) break; out = t.slice(0, m.index + 1); }
+  if (out.length >= 60) return out;
+  const cut = t.slice(0, 165); return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:·\s]+$/, '') + ' …';
+}
+// Lesbare Art fuer die statische Liste; Thema nur, wenn es etwas Neues sagt.
+const KIND_DE = { Story: 'Datenstory', Folge: 'Podcast-Folge', Short: 'Short', Talk: 'Talk', Visual: 'Visual',
+  Werkzeug: 'Werkzeug', Post: 'Beitrag', Doku: 'Doku', Lernen: 'Lernen', Event: 'Event' };
+const kindLine = i => [KIND_DE[i.kind] || i.kind, i.topic && !(i.topic === 'Datenstorys' && i.kind === 'Story') && i.topic !== 'Event' ? i.topic : null].filter(Boolean).join(' · ');
+
 const items = [];
 
 EPISODES.forEach((e, k) => {
@@ -157,6 +178,8 @@ const WEIGHT = { Story: 34, Talk: 30, Visual: 24, Werkzeug: 22, Post: 20, Folge:
 const newest = items.reduce((m, i) => (i.date > m ? i.date : m), '0');
 const days = d => (Date.parse(newest) - Date.parse(d)) / 864e5;
 for (const i of items) {
+  i.dateLabel = dateDe(i.date, i.dateLabel);
+  i.teaser = teaserOf(i.desc);
   i.score = Math.round(100 - days(i.date) * 0.9 + (WEIGHT[i.kind] || 0) + (i.img ? 18 : 0) + (i.guest ? 10 : 0) + (i.boost || 0));
 }
 
@@ -170,7 +193,7 @@ fs.writeFileSync(path.join(OUT, 'feed-data.js'),
 {
   const escH = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const latest = [...items].filter(i => i.kind !== 'Short').sort((a, b) => b.date.localeCompare(a.date) || b.score - a.score).slice(0, 40);
-  const li = latest.map(i => `<li><article><a href="${escH(i.url)}"><h3>${escH(i.title)}</h3></a><p><span>${escH(i.kind)} · ${escH(i.topic || '')} · <time datetime="${i.date}">${escH(i.dateLabel)}</time></span> ${escH(i.desc)}</p></article></li>`).join('\n');
+  const li = latest.map(i => `<li><article><a href="${escH(i.url)}"><h3>${escH(i.title)}</h3></a><p><span>${escH(kindLine(i))} · <time datetime="${i.date}">${escH(i.dateLabel)}</time></span> ${escH(i.teaser)}</p></article></li>`).join('\n');
   const block = `<!--feed-static:start--><section class="static-feed" aria-label="Neueste Beiträge"><h2>Neueste Beiträge und Folgen</h2><ul>\n${li}\n</ul><p>Alles auf einen Blick: <a href="folgen.html">alle Folgen</a> · <a href="beitraege.html">alle Beiträge</a> · <a href="wissensgraph/">Library</a> · <a href="index_en.html">English edition</a></p></section><!--feed-static:end-->`;
   const idx = fs.readFileSync('index.html', 'utf8');
   const rx = /<!--feed-static:start-->[\s\S]*?<!--feed-static:end-->/;
