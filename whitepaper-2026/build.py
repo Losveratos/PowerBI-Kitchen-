@@ -230,8 +230,10 @@ def fig_tag0_wartung():
     sy = lambda p: base - (base - top) * p / 60
     b = []
     for p in range(0, 61, 10):
-        b.append(f'<line x1="{xa}" y1="{sy(p):.1f}" x2="{xb}" y2="{sy(p):.1f}" stroke="{GRID}"/>'
-                 f'<text x="{xa+5}" y="{sy(p)-3:.1f}" font-size="10" fill="{SOFT}">{p} %</text>')
+        # Achsenbeschriftung nur oben und unten, damit sie nicht unter Punkten und Etiketten verschwindet
+        b.append(f'<line x1="{xa}" y1="{sy(p):.1f}" x2="{xb}" y2="{sy(p):.1f}" stroke="{GRID}"/>')
+        if p in (0, 60):
+            b.append(f'<text x="{(xa+xb)/2:.0f}" y="{sy(p)-4:.1f}" font-size="10" fill="{SOFT}" text-anchor="middle">{p} %</text>')
     for x, lab in ((xa, "Tag 0 bis 29"), (xb, "ab Tag 30")):
         b.append(f'<line x1="{x}" y1="{top-6}" x2="{x}" y2="{base}" stroke="{INK}"/>'
                  f'<text x="{x}" y="{base+20}" font-size="12.5" font-weight="700" text-anchor="middle" fill="{INK}">{lab}</text>')
@@ -264,7 +266,9 @@ def write_svgs():
 
 def v1_css():
     src = (ROOT / "whitepaper-ki-entwicklung-roi.html").read_text(encoding="utf-8")
-    return re.search(r"<style>(.*?)</style>", src, re.S).group(1)
+    css = re.search(r"<style>(.*?)</style>", src, re.S).group(1)
+    # Kitchen-Layout: durchgehend serifenlos, Überschriften in Geist statt Fraunces
+    return css.replace("font-family:'Fraunces',serif", "font-family:'Geist',system-ui,sans-serif;letter-spacing:-0.01em")
 
 
 def build_html():
@@ -299,10 +303,10 @@ def build_html():
 <link rel="alternate" type="text/markdown" title="Markdown" href="whitepaper-2026/whitepaper-ki-entwicklung-2026.md">
 <meta name="description" content="Jahresbilanz 2026: Output, Aufwand und Qualität KI-gestützter Entwicklung an sechs Produkten, einer Website und Datenstories, gemessen an der Git-Historie und gegen die Forschung geprüft.">
 <meta name="author" content="Michael Tenner · Daten-WG">
-<link rel="stylesheet" href="assets/fonts/fraunces/fraunces.css">
 <link rel="stylesheet" href="assets/fonts/geist/geist.css">
 <link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
 <style>{v1_css()}
+.fact .n {{ font-size:23px; letter-spacing:-0.02em; white-space:nowrap; }}
 @media print {{
   h2 {{ break-before:auto; margin-top:30px; }}
   h2#management-summary, h2#anhang-a-kennzahlen-je-fall {{ break-before:page; }}
