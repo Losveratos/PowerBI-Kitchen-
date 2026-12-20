@@ -15,6 +15,7 @@ Wichtig fuer die Weiterverwendung: Die datenjournalistischen Arbeiten sind als *
 
 - [Michael Tenner (DE)](https://datenwgknowledgekitchen.com/michael-tenner.html): Wer hinter der Knowledge Kitchen steht und wie sie zur Daten-WG gehört. Die Daten-WG hilft Unternehmen, aus Daten bessere Entscheidungen zu machen; die Kitchen zeigt, wie sie das macht. Beratung und Trainings laufen über daten-wg.com.
 - [Michael Tenner (EN)](https://datenwgknowledgekitchen.com/michael-tenner_en.html): Englische Fassung.
+- [Vorträge (DE)](https://datenwgknowledgekitchen.com/vortraege.html): Wo Michael Tenner mit welchem Talk gesprochen hat, seit 2024, mit Folien und Material.
 
 ## ChartKitchen (Power-BI-Custom-Visual)
 

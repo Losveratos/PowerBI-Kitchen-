@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vorträge · Michael Tenner · Daten-WG Knowledge Kitchen</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/vortraege.html">
+<meta name="description" content="Wo Michael Tenner mit welchem Talk gesprochen hat: Konferenzen, Workshops und Community-Sessions seit 2024, mit Folien, PDF und Nachlese.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vorträge · Michael Tenner · Daten-WG">
+<meta property="og:description" content="Konferenzen, Workshops und Community-Sessions seit 2024, mit Folien und Material.">
+<meta property="og:image" content="https://datenwgknowledgekitchen.com/assets/about/og-michael-tenner.jpg">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/vortraege.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#117865">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<style>
+:root {
+  --paper:#FFFFFF; --paper-2:#F5F4EF; --ink:#111; --ink-2:#3A3A3A; --mute:#6E6E6E;
+  --rule:#E6E3DB; --accent:#117865; --deep:#0B3B33; --yel:#F5B301; --talk:#A82D60;
+  --sans:"Geist","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:var(--sans); font-size:16.5px; line-height:1.6; color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+.wrap { max-width:1060px; margin:0 auto; padding:0 28px; }
+.eyebrow { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+
+/* Farbkopf wie auf „Wer kocht hier?" */
+.mast { background:linear-gradient(120deg,var(--deep) 0%,#0F5A4D 55%,var(--accent) 100%); color:#fff; position:relative; overflow:hidden; }
+.mast::before { content:""; position:absolute; inset:0; background:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px) 0 0/22px 22px; }
+.mast::after { content:""; position:absolute; right:-120px; top:-160px; width:460px; height:460px; border-radius:50%; background:radial-gradient(circle,rgba(245,179,1,.28),transparent 65%); }
+.hero { position:relative; z-index:1; padding:52px 28px 50px; }
+.hero .eyebrow { color:var(--yel); }
+.hero h1 { font-weight:800; font-size:clamp(2.4rem,6vw,3.9rem); line-height:1; letter-spacing:-.045em; margin:10px 0 14px; }
+.hero h1 span { color:var(--yel); }
+.hero p.lead { color:rgba(255,255,255,.84); max-width:62ch; font-size:1.08rem; }
+.hero p.lead a { color:#fff; }
+.stats { display:flex; flex-wrap:wrap; gap:28px; margin-top:26px; }
+.stat b { display:block; font-size:2rem; font-weight:800; line-height:1; letter-spacing:-.04em; color:#fff; }
+.stat span { font-size:13px; color:rgba(255,255,255,.75); }
+
+main.wrap { padding-top:40px; padding-bottom:90px; }
+
+.year { margin-top:44px; }
+.year:first-of-type { margin-top:0; }
+.year h2 { display:flex; align-items:baseline; gap:12px; font-weight:800; font-size:clamp(1.6rem,3.4vw,2.2rem); letter-spacing:-.035em; line-height:1.1; padding-bottom:10px; border-bottom:2px solid var(--ink); }
+.year h2 small { font-size:13px; font-weight:600; letter-spacing:0; color:var(--mute); }
+
+ol.talks { list-style:none; }
+.talk { display:grid; grid-template-columns:132px 1fr; gap:22px; padding:22px 0; border-bottom:1px solid var(--rule); }
+.when { font-variant-numeric:tabular-nums; }
+.when b { display:block; font-size:1.05rem; font-weight:750; letter-spacing:-.01em; }
+.when span { display:block; font-size:13px; color:var(--mute); }
+.ev { font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+.ev .place { color:var(--mute); font-weight:600; }
+.talk h3 { font-size:1.25rem; font-weight:750; letter-spacing:-.02em; line-height:1.3; margin:4px 0 6px; }
+.talk p { color:var(--ink-2); max-width:70ch; font-size:15.5px; }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.tag { font-size:12px; font-weight:650; padding:3px 10px; border-radius:100px; background:var(--paper-2); color:var(--ink-2); }
+.tag.kind { background:var(--talk); color:#fff; }
+.tag.kind.ws { background:var(--deep); }
+.tag.kind.panel { background:#5B3B7A; }
+.tag.soon { background:var(--yel); color:#14110A; }
+.links { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.links a { display:inline-flex; align-items:center; min-height:40px; font-size:14px; font-weight:650; text-decoration:none; padding:0 16px; border-radius:100px; border:1.5px solid var(--ink); white-space:nowrap; }
+.links a:hover { border-color:var(--accent); color:var(--accent); }
+.links a.primary { background:var(--yel); border-color:var(--yel); color:#14110A; font-weight:750; }
+.links a.primary:hover { background:#FFC93A; border-color:#FFC93A; color:#14110A; }
+
+.cta { margin-top:60px; background:var(--paper-2); border-radius:14px; padding:26px 28px; }
+.cta h2 { font-weight:800; font-size:1.5rem; letter-spacing:-.03em; margin-bottom:6px; }
+.cta p { color:var(--ink-2); max-width:68ch; }
+.cta .links { margin-top:16px; }
+
+@media (max-width:760px) {
+  .wrap { padding:0 20px; }
+  .hero { padding:34px 20px 38px; }
+  .talk { grid-template-columns:1fr; gap:6px; }
+  .when b, .when span { display:inline; }
+  .when span::before { content:" · "; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<header class="mast">
+  <div class="wrap hero">
+    <div class="eyebrow">Michael Tenner · Vorträge</div>
+    <h1>Wo ich <span>gesprochen</span> habe</h1>
+    <p class="lead">Konferenzen, Workshops und Community-Sessions seit 2024, meist zu Finance-Reporting, IBCS, Fabric Apps und KI in der Power-BI-Entwicklung. Wo es Folien oder Material gibt, sind sie verlinkt. Anfragen für Talks und Workshops gern über <a href="https://de.linkedin.com/in/michael-tenner-5b885970" target="_blank" rel="noopener">LinkedIn</a> oder <a href="https://sessionize.com/michael-tenner/" target="_blank" rel="noopener">Sessionize</a>.</p>
+    <div class="stats" id="stats" aria-label="Kennzahlen"></div>
+  </div>
+</header>
+<main class="wrap" id="talks-root">
+
+  <!--
+    Pflege: Ein Eintrag = ein <li class="talk"> mit data-year, data-status (gehalten | geplant).
+    Neueste oben. Die Kennzahlen im Kopf zählt das Skript unten aus diesen Einträgen.
+  -->
+
+  <section class="year" aria-labelledby="y2027">
+    <h2 id="y2027">2027 <small>angekündigt</small></h2>
+    <ol class="talks">
+      <li class="talk" data-status="geplant" data-event="SQL Konferenz 2027">
+        <div class="when"><b>Feb 2027</b><span>Hanau am Main</span></div>
+        <div>
+          <div class="ev">SQL Konferenz 2027 <span class="place">· Hanau, DE</span></div>
+          <h3>Session wird noch bekanntgegeben</h3>
+          <div class="tags"><span class="tag soon">Angekündigt</span></div>
+        </div>
+      </li>
+      <li class="talk" data-status="geplant" data-event="Data Community Day Austria 2027">
+        <div class="when"><b>Jan 2027</b><span>Wien</span></div>
+        <div>
+          <div class="ev">Data Community Day Austria 2027 <span class="place">· Wien, AT</span></div>
+          <h3>Session wird noch bekanntgegeben</h3>
+          <div class="tags"><span class="tag soon">Angekündigt</span></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="year" aria-labelledby="y2026">
+    <h2 id="y2026">2026</h2>
+    <ol class="talks">
+      <li class="talk" data-status="gehalten" data-event="DATA_BASH 2026">
+        <div class="when"><b>05.12.2026</b><span>online</span></div>
+        <div>
+          <div class="ev">DATA_BASH 2026 <span class="place">· online</span></div>
+          <h3>A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps for Controlling and Finance</h3>
+          <p>Aus einer App-Spec entstehen eine Fabric App und derselbe Power-BI-Bericht mit ChartKitchen und P&amp;L Statement. Dazu ein Standard als Leitplanke, wenn KI alles bauen kann.</p>
+          <div class="tags"><span class="tag kind">Talk</span><span class="tag">60 min</span><span class="tag">DE · EN</span><span class="tag">Fabric Apps</span><span class="tag">IBCS</span></div>
+          <div class="links">
+            <a class="primary" href="talks/databash-2026/?lang=de">Folien</a>
+            <a href="talks/databash-2026/Fabric-Apps-Playbook-DE.pdf">PDF (DE)</a>
+            <a href="talks/databash-2026/Fabric-Apps-Playbook-EN.pdf">PDF (EN)</a>
+          </div>
+        </div>
+      </li>
+      <li class="talk" data-status="gehalten" data-event="Budapest BI &amp; Analytics Forum 2026">
+        <div class="when"><b>17.11.2026</b><span>Budapest</span></div>
+        <div>
+          <div class="ev">Budapest BI &amp; Analytics Forum 2026 <span class="place">· Budapest, HU</span></div>
+          <h3>Finance Reporting in Power BI: One Model, Three Visual Stacks Compared</h3>
+          <p>Dieselbe GuV-Seite auf einem Modell, gebaut mit Core-Visuals, DAX und SVG, Deneb und Custom Visuals, und was jeder Weg kostet.</p>
+          <div class="tags"><span class="tag kind">Talk</span><span class="tag">40 min</span><span class="tag">EN</span><span class="tag">Finance</span><span class="tag">IBCS</span></div>
+          <div class="links">
+            <a class="primary" href="talks/budapest-bi26/">Folien</a>
+            <a href="talks/budapest-bi26/One-Model-Three-Visual-Stacks.pdf">PDF</a>
+            <a href="finance-reporting-budapest-post.html">Nachlese</a>
+            <a href="https://github.com/Losveratos/BI-Forum-Budapest-2026" target="_blank" rel="noopener">Demo auf GitHub ↗</a>
+          </div>
+        </div>
+      </li>
+      <li class="talk" data-status="gehalten" data-event="Daten-WG 2026">
+        <div class="when"><b>15.10.2026</b><span>Köln</span></div>
+        <div>
+          <div class="ev">Daten-WG 2026 <span class="place">· Köln, DE</span></div>
+          <h3>Dashboard Roast</h3>
+          <p>Vorab eingereichte Dashboards, live bewertet von einem Panel aus Frontend-Leuten: ehrlich, fair und mit einer Portion Spaß.</p>
+          <div class="tags"><span class="tag kind panel">Panel</span><span class="tag">60 min</span><span class="tag">DE</span><span class="tag">Datenvisualisierung</span></div>
+          <div class="links"><a href="daten-wg-agenda.html">Agenda der Konferenz</a></div>
+        </div>
+      </li>
+      <li class="talk" data-status="gehalten" data-event="Daten-WG 2026">
+        <div class="when"><b>14.10.2026</b><span>Köln</span></div>
+        <div>
+          <div class="ev">Daten-WG 2026 · Pre-Conference <span class="place">· Köln, DE</span></div>
+          <h3>Visual Standards in Power BI für Controlling und Finance: Von Easy über Flexibel bis MacGyver</h3>
+          <p>Ganztägiger Workshop: Datenmodell für AC, PY, PL und FC, visuelle Standards mit 3rd-Party-Visuals, Deneb und Core Visuals plus SVG, dazu Governance und KI im Finance-Umfeld.</p>
+          <div class="tags"><span class="tag kind ws">Workshop</span><span class="tag">ganztägig</span><span class="tag">DE</span><span class="tag">Finance</span><span class="tag">IBCS</span></div>
+          <div class="links">
+            <a class="primary" href="visual-standards-rechner.html">Visual-Standards-Rechner</a>
+            <a href="sessions/">Material zum Workshop</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="cta">
+    <h2>Einen Talk oder Workshop anfragen</h2>
+    <p>Alle aktuellen Session-Abstracts stehen auf Sessionize. Für Trainings und Workshops im Unternehmen ist die Daten-WG der richtige Weg.</p>
+    <div class="links">
+      <a class="primary" href="https://sessionize.com/michael-tenner/" target="_blank" rel="noopener">Sessions auf Sessionize ↗</a>
+      <a href="https://de.linkedin.com/in/michael-tenner-5b885970" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.daten-wg.com/" target="_blank" rel="noopener">daten-wg.com ↗</a>
+      <a href="michael-tenner.html">Wer kocht hier?</a>
+    </div>
+  </section>
+
+</main>
+<script>
+(function () {
+  var items = [].slice.call(document.querySelectorAll('#talks-root .talk'));
+  var done = items.filter(function (li) { return li.dataset.status === 'gehalten'; });
+  var events = {};
+  done.forEach(function (li) { events[li.dataset.event] = 1; });
+  var soon = items.length - done.length;
+  var stats = [
+    [done.length, done.length === 1 ? 'Vortrag gehalten' : 'Vorträge und Workshops gehalten'],
+    [Object.keys(events).length, 'Events'],
+  ];
+  if (soon) stats.push([soon, 'angekündigt']);
+  var host = document.getElementById('stats');
+  stats.forEach(function (s) {
+    var d = document.createElement('div'); d.className = 'stat';
+    var b = document.createElement('b'); b.textContent = s[0];
+    var sp = document.createElement('span'); sp.textContent = s[1];
+    d.appendChild(b); d.appendChild(sp); host.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
