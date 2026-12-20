@@ -45,7 +45,8 @@
   var PAIRS = ['chartkitchen-doku', 'chartkitchen-schnellstart', 'fabric-apps-controlling-post', 'finance-reporting-budapest-post',
     'ki-entwicklung-zehn-tage', 'morally_aligned_ai', 'pnl-beta-post', 'pnl-doku', 'pnl-schnellstart', 'prototyping-pnl-treiberbaum',
     'sankey-wasserfall-post', 'visuals-sicherheit', 'fabscan', 'whitepaper-ki-entwicklung-roi', 'index',
-    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg', 'fabric-app-werkzeugkette', 'dokumentation'];
+    'zweite-erde-story', 'zweite-erde-analyse', 'kitchencoach', 'dwg-cli', 'dwg-cli-einstieg', 'fabric-app-werkzeugkette', 'dokumentation',
+    'michael-tenner', 'start-hier', 'lernen'];
   var base = rel.replace(/_en\.html$/, '').replace(/\.html$/, '');
   var hasPair = PAIRS.indexOf(base) !== -1;
   var HOME = EN ? 'index_en.html' : 'index.html';
@@ -54,6 +55,7 @@
 
   /* ---------------------------------------------------------------- Inhalt */
   var LERNEN = [
+    ['→ Alle Lernwege', 'lernen.html', 'Nach Absicht: Was hast du vor?'],
     ['Dein erstes Dashboard', 'powerbi_praxis_pfad.html', 'Praxis-Pfad, in gut zwei Stunden'],
     ['Power BI von A bis Z', 'power_bi_einsteiger_guide_v4.html', 'Einsteiger-Guide End-to-End'],
     ['Microsoft Fabric End-to-End', 'fabric_einsteiger_guide_v1.html', 'Einsteiger-Guide'],
@@ -85,12 +87,12 @@
     ]]
   ];
   var FOOTER = [
-    ['Folgen', [['Alle Folgen', 'folgen.html#folgen'], ['Start hier', 'folgen.html#start'], ['Suche', 'folgen.html#suche'], ['Library', 'wissensgraph/']]],
+    ['Folgen', [['Alle Folgen', 'folgen.html#folgen'], ['Start hier', 'start-hier.html'], ['Suche', 'folgen.html#suche'], ['Library', 'wissensgraph/']]],
     ['Lernen', LERNEN.map(function (l) { return [l[0], l[1]]; })],
     ['Werkzeuge', [['Fabric-App-Werkzeugkette', 'fabric-app-werkzeugkette.html'], ['MockupKitchen', 'mockup-kitchen.html'], ['dwg cli', 'dwg-cli.html'], ['fabscan', 'fabscan.html'], ['Chart-Builder', 'business-chart-builder.html'], ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'], ['P&L-Visual', 'pnl-schnellstart.html'], ['Visual-Standards-Rechner', 'visual-standards-rechner.html'], ['Alle Werkzeuge', 'beitraege.html#werkzeuge']]],
     ['Beiträge', [['Alle Beiträge', 'beitraege.html'], ['Posts', 'beitraege.html#posts'], ['Visual Stories', 'beitraege.html#stories'], ['Whitepaper', 'beitraege.html#whitepaper'], ['Talks', 'beitraege.html#talks'], ['Doku und Anleitungen', 'dokumentation.html'], ['Blog', 'blog/']]],
     ['Event-Rückblick', [['Agenda 2026', 'daten-wg-agenda.html'], ['Sponsoren', 'daten-wg-sponsoren.html'], ['Spiel', 'daten-wg-game.html']]],
-    ['Abonnieren', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['daten-wg.com', 'https://daten-wg.com']]],
+    ['Abonnieren', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['LinkedIn', 'https://de.linkedin.com/in/michael-tenner-5b885970'], ['Skool-Community', 'https://www.skool.com/daten-wg-3203/about'], ['daten-wg.com', 'https://daten-wg.com']]],
     ['Rechtliches', [['Impressum', 'impressum.html'], ['Datenschutz', 'datenschutz.html'], ['llms.txt', 'llms.txt']]]
   ];
 
@@ -103,7 +105,7 @@
   ];
   var DOCS_EN = ['All docs and guides', 'dokumentation_en.html'];
   var TOOLS_EN = [
-    ['Fabric App toolchain', 'fabric-app-werkzeugkette_en.html', 'Start here: every tool from sketch to app at a glance'],
+    ['Fabric App toolchain', 'fabric-app-werkzeugkette_en.html', 'Every tool from sketch to app at a glance'],
     ['MockupKitchen', 'mockup-kitchen.html', 'Sketch Power BI pages · EN switch top right'],
     ['Business Chart Builder', 'business-chart-builder.html', 'Business charts with Deneb export'],
     ['Visual Standards Calculator', 'visual-standards-rechner.html?lang=en', 'What do IBCS standards cost?'],
@@ -115,7 +117,8 @@
     ['Visuals', VISUALS_EN.map(function (l) { return [l[0], l[1]]; }).concat([DOCS_EN])],
     ['Articles', [['Finance reporting talk', 'finance-reporting-budapest-post_en.html'], ['Fabric Apps', 'fabric-apps-controlling-post_en.html'], ['Sankey meets the waterfall', 'sankey-wasserfall-post_en.html'], ['AI prototyping', 'prototyping-pnl-treiberbaum_en.html'], ['All articles', 'index_en.html#articles']]],
     ['Tools', TOOLS_EN.map(function (l) { return [l[0], l[1]]; })],
-    ['Subscribe', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['English episodes', 'index_en.html#episodes'], ['daten-wg.com', 'https://daten-wg.com']]],
+    ['Subscribe', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['LinkedIn', 'https://de.linkedin.com/in/michael-tenner-5b885970'], ['Skool community', 'https://www.skool.com/daten-wg-3203/about'], ['English episodes', 'index_en.html#episodes'], ['daten-wg.com', 'https://daten-wg.com']]],
+    ['Start', [['Start here', 'start-hier_en.html'], ['Learning paths', 'lernen_en.html'], ['Who\'s cooking here?', 'michael-tenner_en.html']]],
     ['Legal', [['Legal notice', 'impressum.html'], ['Privacy', 'datenschutz.html'], ['llms.txt', 'llms.txt']]]
   ];
 
@@ -214,6 +217,7 @@
     '.lang:hover{background:var(--soft);color:var(--ink);}' +
     '.burger{display:none;}' +
     '@media (max-width:1060px){.main .top{padding:0 9px;font-size:14px;}.in{gap:10px;}}' +
+    '@media (max-width:1279px){.main li.who{display:none;}}' +
     // mit dem Menüpunkt Doku wird die Leiste breiter: unter 1100 px entfällt „Start hier“ (bleibt im Menü und auf der Startseite)
     '@media (max-width:1100px){.act .start{display:none;}}' +
     '@media (max-width:960px){.in{height:56px;padding:0 8px 0 16px;gap:4px;}.main,.start,.act .lang,.act .lsw{display:none;}.burger{display:inline-flex;}.brand{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;}}' +
@@ -336,6 +340,7 @@
           '<li><a class="top' + (section === 'doku' ? ' on' : '') + '" href="' + esc(U('dokumentation_en.html')) + '"' + cur('dokumentation_en.html') + '>Docs</a></li>' +
           '<li><a class="top" href="' + esc(U('index_en.html#articles')) + '">Articles</a></li>' +
           '<li><a class="top" href="' + esc(U('index_en.html#episodes')) + '">Episodes</a></li>' +
+          '<li class="who"><a class="top" href="' + esc(U('michael-tenner_en.html')) + '"' + cur('michael-tenner_en.html') + '>Who\'s cooking?</a></li>' +
         '</ul>' +
         '<div class="act">' + langSwitch('') +
           '<a class="start" href="' + esc(U('index_en.html#visuals')) + '">Get the visuals</a>' +
@@ -353,9 +358,11 @@
           '<li class="sh-item">' + a('Docs', 'dokumentation_en.html', 'sh-link' + (section === 'doku' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Articles', 'index_en.html#articles', 'sh-link') + '</li>' +
           '<li class="sh-item">' + a('Episodes', 'index_en.html#episodes', 'sh-link') + '</li>' +
+          '<li class="sh-item">' + a('Learning paths', 'lernen_en.html', 'sh-link') + '</li>' +
+          '<li class="sh-item">' + a('Who\'s cooking here?', 'michael-tenner_en.html', 'sh-link') + '</li>' +
         '</ul>' +
         '<div class="sh-cta"><a class="start" href="' + esc(U('index_en.html#visuals')) + '">Get the visuals</a>' +
-          '<a href="' + esc(U('index_en.html')) + '">English home</a></div>' +
+          '<a href="' + esc(U('start-hier_en.html')) + '">Start here</a></div>' +
         langSwitch('big') +
         '<div class="sh-legal">' + a('Legal notice', 'impressum.html') + a('Privacy', 'datenschutz.html') + a('YouTube', 'https://www.youtube.com/@Daten-WG') + '</div>' +
         '</div></div>';
@@ -388,10 +395,11 @@
           '<li><a class="top' + (section === 'doku' ? ' on' : '') + '" href="' + esc(U('dokumentation.html')) + '"' + cur('dokumentation.html') + '>Doku</a></li>' +
           '<li><a class="top' + (section === 'beitraege' ? ' on' : '') + '" href="' + esc(U('beitraege.html')) + '"' + cur('beitraege.html') + '>Beiträge</a></li>' +
           '<li><a class="top' + (section === 'library' ? ' on' : '') + '" href="' + esc(U('wissensgraph/')) + '">Library</a></li>' +
+          '<li class="who"><a class="top" href="' + esc(U('michael-tenner.html')) + '"' + cur('michael-tenner.html') + '>Wer kocht hier?</a></li>' +
         '</ul>' +
         '<div class="act">' + langSwitch('') +
           '<a class="ib" href="' + esc(U('folgen.html#suche')) + '" aria-label="Folgen durchsuchen" title="Suche">' + ICON_SEARCH + '</a>' +
-          '<a class="start" href="' + esc(U('folgen.html#start')) + '">Start hier</a>' +
+          '<a class="start" href="' + esc(U('start-hier.html')) + '">Start hier</a>' +
           '<button class="ib burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="kc-sheet">' + ICON_MENU + '</button>' +
         '</div>' +
       '</div></div>' +
@@ -409,8 +417,9 @@
           '<li class="sh-item">' + a('Doku', 'dokumentation.html', 'sh-link' + (section === 'doku' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Beiträge', 'beitraege.html', 'sh-link' + (section === 'beitraege' ? ' on' : '')) + '</li>' +
           '<li class="sh-item">' + a('Library', 'wissensgraph/', 'sh-link' + (section === 'library' ? ' on' : '')) + '</li>' +
+          '<li class="sh-item">' + a('Wer kocht hier?', 'michael-tenner.html', 'sh-link') + '</li>' +
         '</ul>' +
-        '<div class="sh-cta"><a class="start" href="' + esc(U('folgen.html#start')) + '">Start hier</a>' +
+        '<div class="sh-cta"><a class="start" href="' + esc(U('start-hier.html')) + '">Start hier</a>' +
           '<a href="' + esc(U('folgen.html#suche')) + '">' + ICON_SEARCH + 'Suche</a></div>' +
         langSwitch('big') +
         '<div class="sh-legal">' + a('Impressum', 'impressum.html') + a('Datenschutz', 'datenschutz.html') + a('YouTube', 'https://www.youtube.com/@Daten-WG') + '</div>' +
@@ -525,10 +534,10 @@
     var html = '<style>' + BASE_CSS + FOOT_CSS + '</style>' +
       '<div class="ft" role="contentinfo"><div class="ft-in">' +
         '<a class="ft-brand" href="' + esc(U(HOME)) + '">Daten-WG ·<em>Knowledge Kitchen</em></a>' +
-        '<p class="ft-lead">' + T('Podcast, Tutorials, Werkzeuge und Datenstorys rund um Power BI, Microsoft Fabric und ehrliches Reporting. Lust, mit uns zu arbeiten? Die Daten-WG findest du auf ',
-          'Podcast, tutorials, tools and data stories around Power BI, Microsoft Fabric and honest reporting. Want to work with us? You will find Daten-WG at ') + a('daten-wg.com', 'https://www.daten-wg.com') + '.</p>' +
+        '<p class="ft-lead">' + T('Die offene Werkstatt der Daten-WG: Werkzeuge, Datenstorys, Podcast und Wissen rund um Power BI, Microsoft Fabric und ehrliches Reporting. Beratung und Trainings bietet die Daten-WG auf ',
+          'Daten-WG\'s open workshop: tools, data stories, podcast and know-how around Power BI, Microsoft Fabric and honest reporting. Consulting and training: Daten-WG at ') + a('daten-wg.com', 'https://www.daten-wg.com') + '.</p>' +
         '<div class="ft-grid">' + cols + '</div>' +
-        '<div class="ft-base"><span>Daten-WG Knowledge Kitchen · Michael Tenner · ' + langLink('') + '</span>' +
+        '<div class="ft-base"><span>Daten-WG Knowledge Kitchen · ' + a(T('Wer kocht hier? Michael Tenner', 'Who\'s cooking here? Michael Tenner'), EN ? 'michael-tenner_en.html' : 'michael-tenner.html') + ' · ' + langLink('') + '</span>' +
           '<span>' + a(T('Impressum', 'Legal notice'), 'impressum.html') + ' · ' + a(T('Datenschutz', 'Privacy'), 'datenschutz.html') + T('', ' (in German)') + '</span></div>' +
       '</div></div>';
     var h = host('kc-footer', 'position:relative;z-index:1;clear:both;');

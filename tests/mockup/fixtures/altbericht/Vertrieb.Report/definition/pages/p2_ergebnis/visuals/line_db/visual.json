@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "line_db",
+  "position": {
+    "x": 648,
+    "y": 16,
+    "z": 1000,
+    "width": 616,
+    "height": 330,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Datum"
+                    }
+                  },
+                  "Property": "Monat"
+                }
+              },
+              "queryRef": "Datum.Monat",
+              "nativeQueryRef": "Monat"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kennzahlen"
+                    }
+                  },
+                  "Property": "Deckungsbeitrag"
+                }
+              },
+              "queryRef": "Kennzahlen.Deckungsbeitrag",
+              "nativeQueryRef": "Deckungsbeitrag"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kennzahlen"
+                    }
+                  },
+                  "Property": "Deckungsbeitrag Plan"
+                }
+              },
+              "queryRef": "Kennzahlen.Deckungsbeitrag Plan",
+              "nativeQueryRef": "Deckungsbeitrag Plan"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Deckungsbeitrag nach Monat'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -164,7 +164,7 @@ Object.keys(I.dict.de).filter(k => k.indexOf('tpl.t.wzPh') === 0).forEach(k => o
 vm.runInContext(fs.readFileSync(path.join(HERE, 'start-page.js'), 'utf8'), ctx, { filename: 'start-page.js' });
 const ST = ctx.MK_START;
 ok(!!ST && typeof ST.choices === 'function', 'MK_START geladen');
-ok(ST.WAYS.join() === 'resume,wizard,kitchen', 'Einstieg: drei Wege in fester Reihenfolge');
+ok(ST.WAYS.join() === 'resume,wizard,kitchen,existing', 'Einstieg: vier Wege in fester Reihenfolge (0.16.0: Bestehendes Projekt)');
 { const src = fs.readFileSync(path.join(HERE, 'setup-wizard.js'), 'utf8'); ok(src.indexOf('function open(mode, o)') >= 0 && /onCancel/.test(src), 'Assistent nimmt open(mode, { onCancel })'); ok(/!window.MK_START && !dlg.open/.test(src), 'Assistent öffnet nicht selbst, wenn der Einstieg da ist'); }
 {
   // Texte: jeder mks.*-Schlüssel in DE und EN, verschieden, ohne Gedankenstrich; „Neu" hat einen neuen Tooltip
@@ -180,7 +180,7 @@ ok(ST.WAYS.join() === 'resume,wizard,kitchen', 'Einstieg: drei Wege in fester Re
     // Erststart ohne Stand: Assistent vorgewählt, Karte 1 heißt „Vorhandenes öffnen", Hauptaktion öffnet eine Datei
     let c = ST.choices({ work: null, mode: 'start' });
     ok(c.pick === 'wizard', l + ': ohne Stand ist der Assistent vorgewählt');
-    ok(c.cards.map(x => x.id).join() === 'resume,wizard,kitchen', l + ': Reihenfolge bleibt ohne Stand');
+    ok(c.cards.map(x => x.id).join() === 'resume,wizard,kitchen,existing', l + ': Reihenfolge bleibt ohne Stand');
     ok(c.cards[0].title === I.t('mks.c.open') && !c.cards[0].work, l + ': Karte 1 ohne Stand = Vorhandenes öffnen');
     ok(!!c.cards[1].badge, l + ': Assistent ohne Stand mit Hinweis');
     ok(ST.goLabel('resume', { work: null }) === I.t('mks.go.open'), l + ': Hauptaktion ohne Stand öffnet eine Datei');

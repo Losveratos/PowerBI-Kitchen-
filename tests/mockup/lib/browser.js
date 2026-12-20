@@ -8,7 +8,7 @@ const path = require('path');
 /** Neue Seite mit frischem Speicher; sammelt Konsolenfehler, Seitenfehler, fehlgeschlagene und fremde Anfragen. */
 async function openTool(browser, base, opts) {
   opts = opts || {};
-  const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1440, height: 900 }, locale: opts.locale || 'de-DE', acceptDownloads: true });
+  const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1440, height: 900 }, deviceScaleFactor: opts.scale || 1, locale: opts.locale || 'de-DE', acceptDownloads: true });
   const page = await ctx.newPage();
   const log = { errors: [], warnings: [], foreign: [], failed: [], dialogs: [] };
   const origin = new URL(base).origin;

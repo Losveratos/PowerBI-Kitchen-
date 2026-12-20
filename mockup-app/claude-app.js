@@ -15,8 +15,8 @@
       start_t: 'Mit Claude bauen', start_s: 'Beschreibe, was entstehen soll. Claude baut die Seiten aus deinem Modell, du korrigierst im Editor.', start_b: 'Claude',
       p_h: 'Projekt öffnen', p_lead: 'Wähle den Ordner deines Power-BI-Projekts (PBIP). MockupKitchen liest das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar.',
       p_open: 'Projekt öffnen (Modell und Seiten)', p_model: 'Nur das Modell laden', p_browse: 'Ordner durchsuchen', p_up: 'Eine Ebene höher', p_pick: 'Diesen Ordner nehmen',
-      p_done: '„{n}“ geöffnet: {p} Seiten{m}', p_doneM: ', Modell mit {t} Tabellen', p_noRep: 'Kein *.Report im Ordner, nur das Modell geladen.', p_nothing: 'Weder *.Report noch *.SemanticModel in diesem Ordner.',
-      p_cur: 'Projektordner: {p}', p_none: 'Noch kein Projektordner gewählt.', p_change: 'Ändern', p_browser: 'Im Browser geht das nicht: Installiere die App, dann liest sie deinen Projektordner direkt. Hier kannst du TMDL-Dateien links in das Datenmodell ziehen.',
+      p_done: '„{n}“ geöffnet: {p} Seiten{m}', p_doneM: ', Modell mit {t} Tabellen', p_noRep: 'Kein *.Report im Ordner, nur das Modell geladen.', p_nothing: 'Weder *.Report noch *.SemanticModel noch eine Fabric App in diesem Ordner.', p_rayDone: 'Fabric App „{n}“ geöffnet: {p} Seiten ({k})', p_rayApprox: 'genähert', p_rayExact: 'Von dwg gebaute App, exakt über dwg mockup export --app gelesen.', p_rayDwg: 'dwg mockup export ging nicht ({e}), lese die App direkt.',
+      p_cur: 'Projektordner: {p}', p_none: 'Noch kein Projektordner gewählt.', p_change: 'Ändern', f_h: 'Aus Fabric holen', f_lead: 'Liegt der Bericht nur im Fabric-Workspace, holt dwg ihn mit deiner fab-Anmeldung als PBIP in einen Ordner (nur lesend, im Workspace ändert sich nichts). Danach geht es weiter wie oben.', f_ws: 'Workspace', f_rep: 'Bericht', f_out: 'Zielordner (leer: ~/Projekte/Fabric-<Bericht>)', f_go: 'Holen und öffnen', f_busy: 'Hole „{r}“ aus „{w}“ …', f_done: 'Aus Fabric geholt: {o}', f_err: 'dwg fabric pull ging nicht: {e}', p_browser: 'Im Browser geht das nicht: Installiere die App, dann liest sie deinen Projektordner direkt. Hier kannst du TMDL-Dateien links in das Datenmodell ziehen.',
       tb_open: 'Projekt öffnen',
       c_ws: 'Workshop-Interview', c_var: 'Layout-Varianten', c_img: 'Seite aus Bild', c_dax: 'DAX vorschlagen', c_ibcs: 'IBCS-Check', c_fix: 'Export prüfen',
       p_ws: 'Führe mit mir ein kurzes Workshop-Interview für diesen Bericht. Frag nacheinander, immer höchstens zwei Fragen auf einmal: Wer liest den Bericht, welche Entscheidung soll er stützen, welche Kennzahlen und Vergleiche (AC, PL, PY, FC) zählen, welche Gliederungen und Zeitebenen, welche Filter. Halte jede Antwort sofort fest (set_frame audience, purpose, decision; Seiten-Notizen; fehlende Kennzahlen mit add_field). Wenn alles klar ist, fasse zusammen und frag, ob du die Seiten bauen sollst.',
@@ -54,8 +54,8 @@
       start_t: 'Build with Claude', start_s: 'Describe what you need. Claude builds the pages from your model, you refine them in the editor.', start_b: 'Claude',
       p_h: 'Open project', p_lead: 'Choose the folder of your Power BI project (PBIP). MockupKitchen reads the semantic model and the existing report pages. Your previous state stays reachable with Ctrl+Z.',
       p_open: 'Open project (model and pages)', p_model: 'Load the model only', p_browse: 'Browse folders', p_up: 'One level up', p_pick: 'Use this folder',
-      p_done: 'Opened “{n}”: {p} pages{m}', p_doneM: ', model with {t} tables', p_noRep: 'No *.Report in the folder, loaded the model only.', p_nothing: 'Neither *.Report nor *.SemanticModel in this folder.',
-      p_cur: 'Project folder: {p}', p_none: 'No project folder chosen yet.', p_change: 'Change', p_browser: 'Not possible in the browser: install the app, then it reads your project folder directly. Here you can drag TMDL files into the data model on the left.',
+      p_done: 'Opened “{n}”: {p} pages{m}', p_doneM: ', model with {t} tables', p_noRep: 'No *.Report in the folder, loaded the model only.', p_nothing: 'Neither *.Report nor *.SemanticModel nor a Fabric app in this folder.', p_rayDone: 'Opened Fabric app “{n}”: {p} pages ({k})', p_rayApprox: 'approximated', p_rayExact: 'App built by dwg, read exactly with dwg mockup export --app.', p_rayDwg: 'dwg mockup export failed ({e}), reading the app directly.',
+      p_cur: 'Project folder: {p}', p_none: 'No project folder chosen yet.', p_change: 'Change', f_h: 'Get from Fabric', f_lead: 'If the report only lives in the Fabric workspace, dwg fetches it with your fab sign-in as a PBIP into a folder (read only, nothing changes in the workspace). Then continue as above.', f_ws: 'Workspace', f_rep: 'Report', f_out: 'Target folder (empty: ~/Projekte/Fabric-<report>)', f_go: 'Fetch and open', f_busy: 'Fetching “{r}” from “{w}” …', f_done: 'Fetched from Fabric: {o}', f_err: 'dwg fabric pull failed: {e}', p_browser: 'Not possible in the browser: install the app, then it reads your project folder directly. Here you can drag TMDL files into the data model on the left.',
       tb_open: 'Open project',
       c_ws: 'Workshop interview', c_var: 'Layout variants', c_img: 'Page from image', c_dax: 'Suggest DAX', c_ibcs: 'IBCS check', c_fix: 'Check export',
       p_ws: 'Run a short workshop interview with me for this report. Ask one step at a time, at most two questions at once: who reads the report, which decision it supports, which measures and comparisons (AC, PL, PY, FC) matter, which breakdowns and time levels, which filters. Record every answer right away (set_frame audience, purpose, decision; page notes; missing measures with add_field). When everything is clear, summarise and ask whether you should build the pages.',
@@ -342,7 +342,7 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
 .mkc-att{display:inline-flex;align-items:center;gap:4px;font-size:12px}
 @media (max-width:900px){html.mkc-dock .app{margin-right:0}#mkc{z-index:9001;box-shadow:-10px 0 40px rgba(15,30,46,.18)}}
 #btnClaude{display:inline-flex;align-items:center;gap:6px;background:#0F1E2E;color:#fff;border-color:#0F1E2E}#btnClaude svg{width:15px;height:15px}#btnClaude[aria-pressed=true]{background:#C25A2D;border-color:#C25A2D}
-.mks-cards.mkc4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1100px){.mks-cards.mkc4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-columns:repeat(5,minmax(0,1fr))}@media (max-width:1300px){.mks-cards.mkc4{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:800px){.mks-cards.mkc4{grid-template-columns:1fr}}
 .mkw-card.mkc-card .art svg{width:120px;height:120px}
 #mkc .dirs{display:flex;flex-direction:column;gap:2px;margin:8px 0;max-height:260px;overflow:auto;border:1px solid #E1DFD6;border-radius:8px;background:#fff;padding:4px}
 #mkc .dirs button{text-align:left;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:#0F1E2E;font:14px/1.3 inherit;cursor:pointer;min-height:36px}
@@ -582,6 +582,7 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
     if (wsModel) parts.push('--model', q(wsModel));
     if (rayfin) parts.push('--app', q(rayfin)); else parts.push('--no-app');
     parts.push('--pbip', q(proj)); if (model) parts.push('--local-model', q(model));
+    if (framed()) parts.push('--add-only');
     return parts.join(' ');
   }
   function stream(cmd, cwd, say) {
@@ -627,6 +628,35 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
     bb.onclick = () => showDir(proj.value.trim() || '~');
     pane.append(el('label', { text: t('d_proj') }), proj, el('div', { class: 'row', style: 'margin-top:8px' }, [bb]), box);
     st.append(bo, bm); pane.append(st, out);
+    renderFabricPull(pane, proj, out, busyDo);
+  }
+  // „Aus Fabric holen“: `dwg fabric pull` legt Bericht und Modell als PBIP ab, danach wie „Projekt öffnen“
+  function renderFabricPull(pane, proj, out, busyDo) {
+    if (!desktop.childProcess) return;
+    pane.append(el('h3', { text: t('f_h'), style: 'margin-top:18px' }), el('p', { text: t('f_lead') }));
+    const ws = el('input', { type: 'text', value: LS.get('fabWs', LS.get('ws', '')), 'aria-label': t('f_ws') });
+    const rep = el('input', { type: 'text', value: LS.get('fabRep', ''), 'aria-label': t('f_rep') });
+    const dst = el('input', { type: 'text', value: '', placeholder: '~/Projekte/Fabric-…', 'aria-label': t('f_out') });
+    const b = el('button', { class: 'btn p', type: 'button', text: t('f_go') });
+    b.onclick = busyDo(b, () => fabricPull(ws.value.trim(), rep.value.trim(), dst.value.trim(), o => { proj.value = o; }));
+    pane.append(el('label', { text: t('f_ws') }), ws, el('label', { text: t('f_rep') }), rep, el('label', { text: t('f_out') }), dst, el('div', { class: 'stack', style: 'margin-top:12px' }, [b]));
+  }
+  const slugP = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'Bericht';
+  async function fabricPull(ws, rep, dst, setProj) {
+    if (!ws) throw new Error(t('f_ws') + '?'); if (!rep) throw new Error(t('f_rep') + '?');
+    LS.set('fabWs', ws); LS.set('fabRep', rep);
+    const outDir = dst || '~/Projekte/Fabric-' + slugP(rep);
+    MK.toast(t('f_busy', { r: rep, w: ws }));
+    const cmd = `${LS.get('dwg', 'dwg')} fabric pull --workspace ${q(ws)} --report ${q(rep)} --out ${q(outDir)} --json`;
+    const x = await desktop.childProcess.exec(cmd, { timeout: 600000 }).catch(e => ({ code: -1, stderr: e.message }));
+    let r = null; try { if (x.code === 0) r = JSON.parse(x.stdout); } catch (e) { r = null; }
+    if (!r || !r.out) throw new Error(t('f_err', { e: String(x.stderr || '').trim().split('\n').pop() || x.code }));
+    LS.set('proj', r.out); LS.set('ws', ws); setProj(r.out);
+    if (r.model) LS.set('wsModel', baseP(r.model).replace(/\.SemanticModel$/i, ''));
+    stdNext = true;
+    const msg = await openProject(r.out);
+    if (MK.state) { MK.state.source = Object.assign({}, MK.state.source || {}, { fabric: { workspace: ws, report: rep, notes: r.notes || [] } }); MK.commit(); if (MK.markClean) MK.markClean(); }
+    return [t('f_done', { o: r.out }), msg].concat(r.notes || []).join(' · ');
   }
   // Ordner als FileSystemDirectoryHandle-Ersatz über desktop.fs, damit MK_PBIR.readDir ihn lesen kann
   function fsDir(path, name) {
@@ -640,6 +670,8 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
   async function openProject(pth) {
     if (!pth) throw new Error(t('d_proj') + '?');
     const ents = await desktop.fs.readdir(pth);
+    // Fabric App (Rayfin): rayfin/rayfin.yml bzw. packages/frontend
+    if (ents.some(e => e.isDirectory && (e.name === 'rayfin' || e.name === 'packages')) && window.MK_RAYFIN) return openRayfin(pth);
     const hasRep = ents.some(e => e.isDirectory && /\.Report$/i.test(e.name)) || ents.some(e => e.isDirectory && e.name === 'definition');
     const hasSm = ents.some(e => e.isDirectory && /\.SemanticModel$/i.test(e.name));
     if (!hasRep && !hasSm) return t('p_nothing');
@@ -654,8 +686,47 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
     MK.commit(); if (MK.markClean) MK.markClean();
     const pn = $('#projName'); if (pn) pn.value = S0.name;
     const msg = t('p_done', { n: nm, p: res.pages.length, m: mn ? t('p_doneM', { t: (S0.model.tables || []).length }) : '' });
-    MK.toast(msg); return msg;
+    MK.toast(msg);
+    // Einstieg „Bestehendes Projekt“ (0.16.0): nach dem Einlesen gleich der Dialog „In DatenWG-Standards bringen“
+    if (stdNext && window.MK_STD) { stdNext = false; window.MK_STD.open({ report: nm }); }
+    return msg;
   }
+  // Fabric App: von dwg gebaut → exakt über `dwg mockup export --app … --out -` (Formatbereich und Kachelarten wie dwg),
+  // sonst (fremde App oder dwg fehlt) MK_RAYFIN liest den Ordner, genähert. Danach der Dialog „In DatenWG-Standards bringen“.
+  async function openRayfin(pth) {
+    const dwgApp = await desktop.fs.exists(joinP(pth, 'packages/frontend/src/dwg/apps')).catch(() => false);
+    let r = null;
+    if (dwgApp && desktop.childProcess) {
+      const model = await findModelDir(pth).catch(() => null);
+      const cmd = `${LS.get('dwg', 'dwg')} mockup export --app ${q(pth)} --out - --json` + (model ? ` --model ${q(model)}` : '');
+      const x = await desktop.childProcess.exec(cmd, { cwd: pth, timeout: 120000 }).catch(e => ({ code: -1, stderr: e.message }));
+      try { if (x.code === 0) { const j = JSON.parse(x.stdout); if (j && j.state && Array.isArray(j.state.pages)) r = j; } } catch (e) { r = null; }
+      if (!r) MK.toast(t('p_rayDwg', { e: String(x.stderr || '').trim().split('\n').pop() || x.code }));
+    }
+    let nm, hints, kind;
+    if (r) {
+      MK.state = r.state; const S0 = MK.state;
+      S0.source = Object.assign({}, S0.source || {}, { rayfin: { name: S0.name, kind: 'dwg' } });
+      S0.pages.forEach(p => { p.rayfin = { kind: 'dwg', file: null, page: p.name }; });
+      MK.commit(); if (MK.markClean) MK.markClean();
+      nm = S0.name; kind = 'dwg'; hints = (r.hints || []).map(text => ({ code: 'dwg', text }));
+      hints.unshift({ code: 'dwg', text: t('p_rayExact') });
+    } else {
+      const res = await window.MK_RAYFIN.importDir(fsDir(pth), { open: false });
+      nm = res.name; kind = res.kind; hints = res.hints;
+    }
+    const pn = $('#projName'); if (pn) pn.value = MK.state.name;
+    const msg = t('p_rayDone', { n: nm, p: MK.state.pages.length, k: kind === 'dwg' ? 'dwg' : t('p_rayApprox') });
+    MK.toast(msg);
+    if (window.MK_STD) { stdNext = false; window.MK_STD.open({ report: nm, hints }); }
+    return msg;
+  }
+  // Einstieg „Bestehendes Projekt“: in der Desktop-App über den Projektordner (desktop.fs), sonst wie im Browser
+  let stdNext = false;
+  if (window.MK_START) window.MK_START.openExisting = () => {
+    if (desktop && desktop.fs) { stdNext = true; tab = 'project'; toggle(true); return; }
+    if (window.MK_STD && window.MK_STD.pickAndImport) window.MK_STD.pickAndImport();
+  };
 
   // ---- Startdialog: vierter Weg „Mit Claude bauen“
   const START_ART = '<svg viewBox="0 0 220 120" width="220" height="120"><rect x="30" y="12" width="120" height="96" rx="6" fill="#fff" stroke="#8A8F98"/><g fill="#EEF4F2"><rect x="38" y="22" width="32" height="18" rx="2"/><rect x="74" y="22" width="32" height="18" rx="2"/><rect x="110" y="22" width="32" height="18" rx="2"/><rect x="38" y="46" width="104" height="54" rx="2"/></g><rect x="120" y="30" width="76" height="80" rx="6" fill="#0F1E2E"/><rect x="128" y="40" width="54" height="8" rx="4" fill="#C25A2D"/><rect x="134" y="54" width="54" height="8" rx="4" fill="#FAFAF7"/><rect x="128" y="68" width="44" height="8" rx="4" fill="#C25A2D"/><rect x="128" y="94" width="60" height="9" rx="4" fill="#FAFAF7" opacity=".6"/></svg>';
@@ -666,7 +737,7 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
     c.innerHTML = '<span class="tick">✓</span><span class="art">' + START_ART + '</span>';
     c.append(el('b', { text: t('start_t') }), el('p', { text: t('start_s') }), el('span', { class: 'badge fit', text: t('start_b') }));
     cards.classList.add('mkc4'); cards.append(c);
-    const lead = cards.parentNode && cards.parentNode.querySelector('.lead'); if (lead) lead.textContent = lead.textContent.replace(/^Drei Wege/, 'Vier Wege').replace(/^Three ways/, 'Four ways');
+    const lead = cards.parentNode && cards.parentNode.querySelector('.lead'); if (lead) lead.textContent = lead.textContent.replace(/^(Drei|Vier) Wege/, m => m.startsWith('Drei') ? 'Vier Wege' : 'Fünf Wege').replace(/^(Three|Four) ways/, m => m.startsWith('Three') ? 'Four ways' : 'Five ways');
   }
   new MutationObserver(() => addStartCard()).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('click', e => {
@@ -697,6 +768,8 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
     for (const [n, d] of files) await desktop.fs.writeFile(joinP(dir, n), d, 'utf8');
     return { n: files.length, dir };
   }
+  // Gerahmte Seiten (aus „In DatenWG-Standards bringen“) kommen neben die alten: dwg schreibt nur neue Seiten.
+  const framed = () => ((S() || {}).pages || []).some(p => p && p.framedFrom);
   const q = s => /^[\w./~:\\-]+$/.test(s) ? s : '"' + String(s).replace(/(["\\$`])/g, '\\$1') + '"';
   async function runDwg(proj, dwg, say) {
     const w = await writeSpec(proj); say(t('wrote', { n: w.n, d: w.dir }));
@@ -712,7 +785,7 @@ html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellips
       if (r.stdout) say(r.stdout.trim()); if (r.stderr) say(r.stderr.trim());
       if (r.code !== 0) { say('Exit ' + r.code); bad = true; if (cmd.includes('mockup import')) return bad; }
     }
-    say(t('d_cmd')); say(`${dwg} deploy --spec ${q(joinP(w.dir, 'app-spec.json'))} --workspace <Workspace> --plan`);
+    say(t('d_cmd')); say(`${dwg} deploy --spec ${q(joinP(w.dir, 'app-spec.json'))} --workspace <Workspace>` + (framed() ? ' --add-only' : '') + ' --plan');
     return bad;
   }
 

@@ -5,6 +5,41 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
 
 ## Unveröffentlicht
 
+- **Bericht aus dem Fabric-Workspace (Schritt 7):** In der Claude-App gibt es unter „Projekt“ den Abschnitt „Aus Fabric
+  holen“: Workspace und Bericht eintragen, `dwg fabric pull` holt Bericht und Modell mit der fab-Anmeldung als PBIP
+  (nur lesend, Standard-Ziel `~/Projekte/Fabric-<Bericht>`), danach öffnet MockupKitchen den Ordner wie „Projekt öffnen“
+  und zeigt gleich „In DatenWG-Standards bringen“. Workspace und Modell stehen danach schon im Deploy-Bereich, der
+  Deploy läuft mit `--add-only`. Im Browser nennt die Erklärung zu „Bestehendes Projekt“ diesen Weg.
+
+- **Fabric App als Einstieg (Schritt 6, `rayfin-import.js`):** „Bestehendes Projekt“ erkennt einen Rayfin-Ordner
+  (`rayfin/rayfin.yml`, `packages/frontend`). Eine von dwg gebaute App liest MockupKitchen direkt aus `src/dwg` (Seiten,
+  Lage, Titel, Bindungen, Slicer), in der Claude-App exakt über `dwg mockup export --app … --out -`. Eine fremde App wird
+  genähert: DAX-Abfragen (.dax-Dateien und Abfragen im Code) geben Kategorien und Kennzahlen, Chart-Komponenten (BarChart,
+  LineChart, Table …) die Kachelart, Seiten sind die Dateien unter `pages/`, `routes/`, `views/`. Jede Kachel nennt in der
+  Notiz ihre Quelle, der Dialog zeigt „Hinweise zum Einlesen“ (genähert, Ausdrücke in der Abfrage, Rechnen im Code).
+  Gerahmt bekommt auch der App-Name den Zusatz „(Standard)“, `dwg app page` legt die neue App neben die alte, der Code der
+  App bleibt unverändert. ChartKitchen-Karten aus PBIR behalten jetzt Indikator und Ziel. Tests:
+  `assets/mockup/rayfin-test.js`, Abschnitte Fabric App in `tests/mockup/standards.test.js`, Test-Apps
+  `tests/mockup/fixtures/rayfin-fremd` (`make-rayfin.js`) und `rayfin-dwg`.
+
+- **Gerahmte Seiten neben die alten (Schritt 5):** Die Claude-App hängt an den Deploy-Befehl `--add-only`, sobald eine
+  Seite aus „In DatenWG-Standards bringen“ stammt. dwg legt dann nur neue Seiten an und bricht ab, statt eine vorhandene
+  Seite zu ersetzen (dwg-cli, `dwg pbip pages` und `dwg deploy`). Behoben: eine Tabelle mit nur einer Spalte bekam das
+  Feld doppelt in die Zeilen, dwg lehnte die Kachel ab. Durchstich mit dem Testprojekt Altbericht: drei Seiten „… (Standard)“
+  neben den drei alten, die alten Dateien unverändert.
+
+- **Einstieg „Bestehendes Projekt“** (`standards.js`, Plan im Thread vom 19.12.2026, Schritte 1 bis 4): vierte Karte im
+  Einstieg. Ein PBIP-Ordner wird mit Modell eingelesen, danach zeigt der Dialog „In DatenWG-Standards bringen“, was vom
+  Standard abweicht: Kopfband, Navigation, Filterpanel, Fußleiste, Pixelraster, Lücken und Farben DatenWG (abwählbar, dann
+  bleibt die Kunden-CI). Je native Kachel ein Vorschlag aus dem Katalog: Säulen über Zeit werden ChartKitchen-Säulen,
+  sonst Balken, Kreis, Ring und Treemap werden Balken, Karte und Tacho werden KPI-Karten, eine Matrix mit Kontenzeilen
+  wird die GuV (P&L Statement byDatenWG). Vergleichskennzahlen (PY, PL, BU, FC) werden zur Referenz und ergeben die
+  Szenario-Notation, nicht übernommene Felder stehen in der Notiz. Slicer wandern ins Filterpanel. Jeder Punkt einzeln
+  abwählbar, Übernehmen ist ein Rückgängig-Schritt. Gerahmte Seiten heißen „… (Standard)“ und verlieren die Zuordnung zum
+  Bericht (Herkunft in `framedFrom`), ein Deploy legt sie also neben die alten Seiten. Vorher und nachher als Bild je Seite,
+  auch über den Knopf im Reiter Bericht. Claude-App: die Karte öffnet „Projekt öffnen“ über den Projektordner, danach
+  derselbe Dialog. Tests: `assets/mockup/standards-test.js`, `tests/mockup/standards.test.js` mit dem Testprojekt
+  `tests/mockup/fixtures/altbericht` (`make-altbericht.js`). Rayfin Apps und Fabric Workspace folgen.
 - **Template-Schalter in der Kachel** (`tile-options.js`): Unter dem Visual-Typ steht das Feld „Template“ mit allen
   P&L- und ChartKitchen-Templates (gruppiert) und ◀ ▶ zum Durchblättern. Beim Wechsel bleiben gebundene Felder je
   Rolle, ein eigener Titel, Notizen, Priorität und Status. „Kein Template (frei)“ nimmt es weg. Sichtbar, solange der

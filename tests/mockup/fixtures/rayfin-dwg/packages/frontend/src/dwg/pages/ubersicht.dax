@@ -1,0 +1,28 @@
+// Abfragen der Seite „Übersicht“ ohne Querfilter, zum Prüfen in der DAX-Abfrageansicht.
+// erzeugt von `dwg app page`, nicht von Hand ändern.
+
+// Kachel kpi (chartkitchen)
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Datum'[Jahr],
+        "actual", 'Kennzahlen'[Umsatz],
+        "previousYear", 'Kennzahlen'[Umsatz VJ]
+    )
+ORDER BY 'Datum'[Jahr]
+
+// Kachel monat (chartkitchen)
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Datum'[Monat],
+        "actual", 'Kennzahlen'[Umsatz],
+        "previousYear", 'Kennzahlen'[Umsatz VJ]
+    )
+ORDER BY 'Datum'[Monat]
+
+// Kachel kunden (table)
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Kunde'[Kunde],
+        "v1", 'Kennzahlen'[Umsatz]
+    )
+ORDER BY 'Kunde'[Kunde]

@@ -139,6 +139,8 @@
   };
   // ChartKitchen (chart.orientation → Kitchen-Art, Umkehrung von CK_MODE in catalog.js)
   const CK_KIND = { columns: 'columns', bars: 'bars', dumbbell: 'dotplot', pareto: 'pareto', line: 'line', slope: 'slope', intwaterfall: 'varint', waterfall: 'waterfall', catbridge: 'bridge', cards: 'kpi', table: 'table' };
+  // ChartKitchen-Karten (orientation cards): Ist ist der Indikator, Bezüge das Ziel, die Kategorie der Trend (wie dwg mockupKindOf)
+  const CK_KPI_ROLES = { category: 'category', actual: 'indicator', plan: 'goal', previousYear: 'goal', forecast: 'goal', benchmark: 'goal' };
   const CK_ROLES = { category: 'category', actual: 'ac', plan: 'ref', previousYear: 'ref', benchmark: 'ref', prevForecast: 'ref', forecast: 'fc', multiples: 'multiples' };
   function customKind(vt) {
     if (/^chartKitchenByDatenWG|^ibcsInspiredChartDeck/i.test(vt)) return { kind: null, engine: 'ck', b: CK_ROLES };
@@ -172,7 +174,7 @@
     const vis = it.vis; const vt = it.type; const title = titleOf(vis);
     let spec = NATIVE[vt], engine = 'native', kind, fieldsLost = [];
     const cust = !spec ? customKind(vt) : null;
-    if (cust) { engine = cust.engine; kind = cust.kind; spec = { b: cust.b }; if (engine === 'ck') { const o = String(prop(vis.objects, 'chart', 'orientation') || 'columns'); kind = CK_KIND[o] || 'columns'; } }
+    if (cust) { engine = cust.engine; kind = cust.kind; spec = { b: cust.b }; if (engine === 'ck') { const o = String(prop(vis.objects, 'chart', 'orientation') || 'columns'); kind = CK_KIND[o] || 'columns'; if (kind === 'kpi') spec = { b: CK_KPI_ROLES }; } }
     else if (spec) kind = spec.kind;
     const v = { kind: null, engine, title, sub: '', roles: {}, notes: '', link: '', content: '', analysis: {}, priority: '', status: 'open', openQuestion: false, pbir: { page: pageFolder, visual: it.folder, type: vt } };
     // Bindungen einsammeln

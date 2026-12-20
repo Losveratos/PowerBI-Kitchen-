@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://datenwgknowledgekitchen.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Daten-WG Knowledge Kitchen · English edition">
-<meta property="og:description" content="Power BI custom visuals, articles, talks and podcast episodes in English.">
+<meta property="og:description" content="Daten-WG's open workshop: Power BI custom visuals, tools, articles, talks and podcast episodes in English.">
 <meta property="og:url" content="https://datenwgknowledgekitchen.com/index_en.html">
 <meta property="og:image" content="https://datenwgknowledgekitchen.com/assets/start/og-en.jpg">
 <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
@@ -44,6 +44,15 @@ button,input,select{font:inherit;color:inherit}
 .brand h1{font-weight:800;font-size:clamp(1.7rem,3.6vw,2.7rem);letter-spacing:-.04em;line-height:1}
 .brand h1 span{color:var(--yel)}
 .brand p{font-size:14px;color:rgba(255,255,255,.75);margin-top:5px}
+.brand>a{display:flex;align-items:center;flex:none}
+.brand p a{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px;white-space:nowrap}
+.brand p a:hover{text-decoration-color:var(--yel)}
+.mi-ext{color:rgba(255,255,255,.7)!important;font-weight:500!important}
+.mi-ext .l-short{display:none}
+@media(min-width:961px) and (max-width:1439px){.mi-ext .l-long{display:none}.mi-ext .l-short{display:inline}}
+@media(min-width:961px) and (max-width:1279px){.menu .mi{padding:8px 8px;font-size:14px}}
+@media(min-width:961px) and (max-width:1099px){.menu .mi{padding:8px 6px}}
+@media(min-width:961px) and (max-width:1279px){.mi-who{display:none!important}}
 .mast-meta{text-align:right;font-size:13px;color:rgba(255,255,255,.75);line-height:1.6}
 .mast-meta b{color:#fff;font-weight:650;display:block;font-size:14px}
 
@@ -342,6 +351,8 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}
     <a class="mi" href="dokumentation_en.html">Docs</a>
     <a class="mi" href="#articles">Articles</a>
     <a class="mi" href="#episodes">Episodes</a>
+    <a class="mi mi-who" href="michael-tenner_en.html">Who's cooking?</a>
+    <a class="mi mi-ext" href="https://www.daten-wg.com/" target="_blank" rel="noopener" title="Daten-WG: consulting, training and delivery"><span class="l-long">Consulting &amp; training</span><span class="l-short">Consulting</span>&nbsp;↗</a>
     <div class="lsw" role="group" aria-label="Language"><a href="index.html" hreflang="de" lang="de" aria-label="Deutsch"><svg viewBox="0 0 5 3" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><b>DE</b></a><span aria-current="true" title="English"><svg viewBox="0 0 60 30" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 30,15M60,30 30,15" stroke="#C8102E" stroke-width="2.4" transform="translate(-1.3 1.3)"/><path d="M60,0 30,15M0,30 30,15" stroke="#C8102E" stroke-width="2.4" transform="translate(1.3 1.3)"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><b>EN</b><span class="sr-only"> (English)</span></span></div>
     <p class="sheet-sub">Subscribe: <a href="https://www.youtube.com/@Daten-WG" target="_blank" rel="noopener">YouTube</a> · <a href="https://podcasters.spotify.com/pod/show/daten-wg" target="_blank" rel="noopener">Spotify</a> · <a href="https://www.daten-wg.com" target="_blank" rel="noopener">daten-wg.com</a></p>
   </nav>
@@ -350,7 +361,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}
 </div></header>
 <header class="mast">
   <div class="wrap">
-    <div class="mast-row"><a class="brand" href="index_en.html"><img src="assets/start/hat.svg" alt=""><div><h1>DWG Knowledge <span>Kitchen</span></h1><p>Power BI, Fabric and data. Freshly cooked by Daten-WG.</p></div></a>
+    <div class="mast-row"><div class="brand"><a href="index_en.html" aria-label="Home"><img src="assets/start/hat.svg" alt=""></a><div><h1><a href="index_en.html">DWG Knowledge <span>Kitchen</span></a></h1><p>Daten-WG's open workshop: tools, data stories and know-how around Power BI, Fabric and AI. <a href="michael-tenner_en.html">Who's cooking here?</a></p></div></div>
     <div class="mast-meta"><b>English edition</b><span>Visuals · articles · podcast episodes</span></div></div>
     <ul class="tools" aria-label="Tools">
       <li><a href="fabric-app-werkzeugkette_en.html"><b>Toolchain</b><span>From sketch to Fabric App</span></a></li>
@@ -369,7 +380,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}
 <div class="wrap">
   <div class="layout">
     <main id="main">
-      <p class="intro">The Kitchen is the home of <b>Daten-WG</b>: a podcast, talks, data stories and free tools around Power BI and Microsoft Fabric. Most of it is written in German. This page collects everything that is available in English.</p>
+      <p class="intro">The Kitchen is the open workshop of <b>Daten-WG</b>: a podcast, talks, data stories and free tools around Power BI and Microsoft Fabric. Most of it is written in German. This page collects everything that is available in English.</p>
 
       <section class="block" id="talk-crm" style="--rc:#B4532A">
         <div class="block-head"><h2>Talk · CRM with Fabric Apps</h2></div>
@@ -470,7 +481,7 @@ html{scroll-padding-top:120px;scroll-behavior:smooth}
       </section>
     </main>
     <aside><div class="aside-in">
-      <div class="about"><img src="assets/start/hat.svg" alt=""><div><b>About the Kitchen</b><br>Podcast episodes, talks, data stories and tools around Power BI and Fabric. All free, no tracking.<span class="about-cta">Want to work with us? <a href="https://www.daten-wg.com" target="_blank" rel="noopener">daten-wg.com</a></span></div></div>
+      <div class="about"><img src="assets/start/hat.svg" alt=""><div><b>About the Kitchen</b><br>Daten-WG's open workshop: podcast episodes, talks, data stories and tools around Power BI and Fabric. All free, no tracking. <a href="michael-tenner_en.html">Who's cooking here?</a><span class="about-cta">Want to work with us? <a href="https://www.daten-wg.com" target="_blank" rel="noopener">daten-wg.com</a></span></div></div>
       <div class="aside-box"><b>Subscribe</b><a href="https://www.youtube.com/@Daten-WG" target="_blank" rel="noopener">YouTube</a><a href="https://podcasters.spotify.com/pod/show/daten-wg" target="_blank" rel="noopener">Spotify</a></div>
       <div class="aside-box"><b>Deutsch?</b><a href="index.html" lang="de" hreflang="de">Zur deutschen Startseite</a><a href="beitraege.html" lang="de" hreflang="de">Alle Beiträge</a></div>
     </div></aside>

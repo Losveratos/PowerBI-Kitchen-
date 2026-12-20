@@ -1,10 +1,20 @@
 # Daten-WG Knowledge Kitchen
 
-> Werkstatt und Publikationsplattform von Michael Tenner rund um Business Intelligence, Datenanalyse und die ehrliche Auseinandersetzung mit Zahlen: Power BI und Microsoft Fabric, IBCS-konformes Reporting, eigene Power-BI-Custom-Visuals — dazu datenjournalistische Analysen (Strommix, Rhein-Abflussreihe, KI-Risiko, KI-CO2) und der Daten-WG-Podcast. Alles selbst gebaut, quellenbelegt und mit offengelegten Grenzen.
+> Die offene Werkstatt der Daten-WG (https://www.daten-wg.com, Beratung, Training, Podcast und Community), betrieben von Michael Tenner: Werkstatt und Publikationsplattform rund um Business Intelligence, Datenanalyse und die ehrliche Auseinandersetzung mit Zahlen: Power BI und Microsoft Fabric, IBCS-konformes Reporting, eigene Power-BI-Custom-Visuals — dazu datenjournalistische Analysen (Strommix, Rhein-Abflussreihe, KI-Risiko, KI-CO2) und der Daten-WG-Podcast. Alles selbst gebaut, quellenbelegt und mit offengelegten Grenzen.
 
 Diese Datei folgt der Konvention von llmstxt.org. Sie listet die inhaltlich wichtigen Seiten der Site in einer maschinenlesbaren Markdown-Fassung unter `/md/`. Die HTML-Fassungen sind interaktiv (Regler, Filter, Scrollytelling, eingebettete Power-BI-Berichte); die Markdown-Fassungen enthalten denselben Fliesstext plus die zugehoerigen Zahlen als Tabelle. Inhaltsseiten verweisen zusaetzlich selbst auf ihre Markdown-Fassung — per `<link rel="alternate" type="text/markdown">` im Head und einem sichtbaren Footer-Link.
 
 Wichtig fuer die Weiterverwendung: Die datenjournalistischen Arbeiten sind als **Entwurf** gekennzeichnet und tragen je Zahl eine **Konfidenzstufe** (A mehrfach belegt · B einfach belegt · C schwache Belegbasis · M Modellsetzung). Eine Zahl ohne ihre Konfidenzstufe zu uebernehmen, verfaelscht die Aussage. Sprache: ueberwiegend Deutsch; einzelne Dokumente zusaetzlich auf Englisch. Eine englische Startseite mit allen englischen Inhalten: https://datenwgknowledgekitchen.com/index_en.html
+
+## Einstieg
+
+- [Start hier (DE)](https://datenwgknowledgekitchen.com/start-hier.html): Kuratierter Einstieg für Erstbesucher in vier Wegen: Datenstorys entdecken, Werkzeuge bauen, Power BI und Fabric lernen, Podcast hören. Dazu der Weg zur Daten-WG für Unternehmen. Englisch: [Start here](https://datenwgknowledgekitchen.com/start-hier_en.html).
+- [Lernen (DE)](https://datenwgknowledgekitchen.com/lernen.html): Alle Lernwege nach Absicht, vom ersten Dashboard über Power BI von A bis Z und KitchenCoach bis Fabric, dazu Lernspiele und Trainings bei der Daten-WG. Englisch: [Learning paths](https://datenwgknowledgekitchen.com/lernen_en.html).
+
+## Wer kocht hier
+
+- [Michael Tenner (DE)](https://datenwgknowledgekitchen.com/michael-tenner.html): Wer hinter der Knowledge Kitchen steht und wie sie zur Daten-WG gehört. Die Daten-WG hilft Unternehmen, aus Daten bessere Entscheidungen zu machen; die Kitchen zeigt, wie sie das macht. Beratung und Trainings laufen über daten-wg.com.
+- [Michael Tenner (EN)](https://datenwgknowledgekitchen.com/michael-tenner_en.html): Englische Fassung.
 
 ## ChartKitchen (Power-BI-Custom-Visual)
 

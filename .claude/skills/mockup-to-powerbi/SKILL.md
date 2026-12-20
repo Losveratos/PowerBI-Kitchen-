@@ -65,6 +65,13 @@ geht auch allein, ohne PBIP.
 **Ablauf in einer Zeile:** `validate` → `plan` → **Freigabe** → `apply` →
 `verify`.
 
+> **Lizenz `pbir`:** Dieser Ablauf baut den Bericht über `pbir` (pbir-cli). Es ist
+> nur für nicht-kommerzielle Nutzung lizenziert, bezahlte Beratung und
+> Entwicklung sind ausdrücklich ausgeschlossen. In Kundenprojekten ohne
+> schriftliche Erlaubnis der Rechteinhaber nicht verwenden und den Nutzer
+> darauf hinweisen. Weg ohne `pbir`: `dwg mockup import` und `dwg pbip pages`
+> (dwg cli, MIT). Übersicht: [LIZENZEN.md der dwg cli](https://github.com/Losveratos/dwg-cli/blob/main/LIZENZEN.md).
+
 ## Werkzeugregeln (nicht verhandelbar)
 - Bericht nur über `pbir`, Modell nur über `te`. **Kein Handeditieren** von
   `visual.json`/`page.json`/TMDL, solange eine CLI es kann.
