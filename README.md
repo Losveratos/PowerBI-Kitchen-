@@ -19,6 +19,7 @@ Das Repo hinter **[datenwgknowledgekitchen.com](https://www.datenwgknowledgekitc
 | **Stories & Posts** | `*-story.html`, `*-post.html`, `blog/`, `md/` | Daten-Stories (Kölner Raser, Rhein, Strommix, …), Blog-/LinkedIn-Begleittexte, Markdown-Spiegel der Seiten |
 | **Skills** | `.claude/skills/` | Claude-Code-Skills: Reports mit den Visuals bauen, Finance-Datenmodell, Deneb-Deploy, Mockup-Umsetzung, Kitchen-Update, fabscan (Governance-Prüfung für Fabric Apps) |
 | **Einreichung** | `cert-export/` | AppSource-Einreichungsstand von ChartKitchen (wird je Release synchron gehalten) |
+| **Designsystem** | `assets/css/kitchen.css`, `designsystem.html`, `vorlage-*.html` | Kitchen-Stil für neue Seiten: Tokens, Bausteine, Musterseite, drei Seitenvorlagen (Regeln in `CLAUDE.md`) |
 | **Sonstiges** | `assets/` (selbst gehostete Fonts, JS-Vendor), `tests/`, `tools/`, `whitepaper-*`, `wissensgraph/` | Design-System, Playwright-Tests, Social-Media-Vorlagen, Whitepaper |
 
 Schwester-Repo für die Visual-Downloads:

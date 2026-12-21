@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  VORLAGE Werkzeug und Doku · Designsystem Kitchen-Stil (designsystem.html)
+  So wird daraus eine Seite:
+   1. Datei kopieren und umbenennen (englisches Gegenstück: name_en.html, lang="en").
+   2. Alle Texte in [eckigen Klammern] ersetzen, Titel, Beschreibung, canonical, og-Bild setzen.
+   3. Die Zeile mit robots/noindex löschen.
+   4. Seite in sitemap-seiten.xml eintragen; Beiträge zusätzlich in beitraege.html
+      (dann node scripts/build_start_feed.js für die Startseite).
+   5. Eigenes CSS nur im <style> unten, mit eigenem Präfix, keine neuen :root-Farben.
+-->
+<meta name="robots" content="noindex">
+<title>[Seitentitel] · Daten-WG Knowledge Kitchen</title>
+<meta name="description" content="[Ein bis zwei Sätze, worum es geht, höchstens 160 Zeichen.]">
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/[datei].html">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/[datei].html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/[datei]_en.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Seitentitel]">
+<meta property="og:description" content="[Beschreibung]">
+<meta property="og:image" content="https://datenwgknowledgekitchen.com/assets/start/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="assets/css/kitchen.css">
+<style>
+/* Nur was diese Seite besonders macht, mit eigenem Präfix. */
+</style>
+</head>
+<body class="k" style="--k-rc:var(--k-r-visual)">
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<a class="k-skip" href="#inhalt">Zum Inhalt</a>
+
+<!-- Ressortfarbe des Werkzeugs oben am body. Der Produktkopf nimmt sie als Verlauf. -->
+<header class="k-mast k-mast--product">
+  <div class="k-wrap">
+    <div class="k-mast__row">
+      <div>
+        <span class="k-eyebrow">[Power-BI-Visual · Version 1.0.0 · Stand 12/2026]</span>
+        <h1>[Werkzeugname] <em>[Zusatz]</em></h1>
+        <p class="k-dek">[Was das Werkzeug macht, in einem Satz. Für wen, in einem zweiten.]</p>
+        <div class="k-actions">
+          <a class="k-btn k-btn--primary" href="#schnellstart">[Installieren]</a>
+          <a class="k-btn" href="[doku].html">[Dokumentation]</a>
+          <a class="k-btn" href="https://github.com/Losveratos/[repo]">[Quellcode]</a>
+        </div>
+      </div>
+      <nav class="k-lang" aria-label="Sprache"><a href="[datei].html" aria-current="true">DE</a><a href="[datei]_en.html" lang="en">EN</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt" class="k-wrap k-main">
+  <div class="k-facts">
+    <div class="k-fact"><b>[14]</b><span>[Diagramm-Modi]</span></div>
+    <div class="k-fact"><b>[0 €]</b><span>[frei nutzbar]</span></div>
+    <div class="k-fact"><b>[lokal]</b><span>[keine Telemetrie]</span></div>
+    <div class="k-fact"><b>[DE · EN]</b><span>[Oberfläche und Doku]</span></div>
+  </div>
+
+  <div class="k-layout k-layout--doc k-section">
+    <aside>
+      <div class="k-aside-in">
+        <p class="k-toc-title">Inhalt</p>
+        <ol class="k-toc">
+          <li><a href="#was">Was ist [Werkzeug]?</a></li>
+          <li><a href="#schnellstart">Schnellstart</a></li>
+          <li><a href="#funktionen">Funktionen</a></li>
+          <li><a href="#faq">Häufige Fragen</a></li>
+        </ol>
+      </div>
+    </aside>
+
+    <div>
+      <section id="was">
+        <span class="k-eyebrow">01</span>
+        <h2 class="k-h2">Was ist [Werkzeug]?</h2>
+        <div class="k-prose">
+          <p>[Zwei, drei Absätze Erklärung.]</p>
+        </div>
+        <figure class="k-figure" style="margin-top:24px">
+          <div><img src="assets/start/covers/p-chartkitchen-schnellstart.webp" alt="[Was das Bild zeigt]" loading="lazy"></div>
+          <figcaption>[Bildunterschrift.]</figcaption>
+        </figure>
+      </section>
+
+      <section class="k-section" id="schnellstart">
+        <span class="k-eyebrow">02</span>
+        <h2 class="k-h2">Schnellstart</h2>
+        <ol class="k-steps">
+          <li><div><h3>[Herunterladen]</h3><p>[Was zu tun ist.]</p></div></li>
+          <li><div><h3>[Installieren]</h3><p>[Befehl oder Klickweg.]</p><pre class="k-code" style="margin-top:10px"><code>[npx dwg install]</code></pre></div></li>
+          <li><div><h3>[Erstes Ergebnis]</h3><p>[Was man danach sieht.]</p></div></li>
+        </ol>
+        <div class="k-note k-note--warn" style="margin-top:16px"><b>[Frühe Vorschau]</b>[Einschränkungen oder Voraussetzungen.]</div>
+      </section>
+
+      <section class="k-section" id="funktionen">
+        <span class="k-eyebrow">03</span>
+        <h2 class="k-h2">Funktionen</h2>
+        <div class="k-table-wrap">
+          <table class="k-table">
+            <thead><tr><th>[Funktion]</th><th>[Wofür]</th><th class="num">[Seit]</th></tr></thead>
+            <tbody>
+              <tr><td>[Funktion A]</td><td>[Beschreibung]</td><td class="num">[1.0]</td></tr>
+              <tr><td>[Funktion B]</td><td>[Beschreibung]</td><td class="num">[1.1]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="k-section" id="faq">
+        <span class="k-eyebrow">04</span>
+        <h2 class="k-h2">Häufige Fragen</h2>
+        <div class="k-faq">
+          <details><summary>[Frage 1?]</summary><p>[Antwort.]</p></details>
+          <details><summary>[Frage 2?]</summary><p>[Antwort.]</p></details>
+        </div>
+      </section>
+
+      <aside class="k-band k-section">
+        <span class="k-eyebrow">[Teil der Werkzeugkette]</span>
+        <h2 class="k-h3" style="margin:6px 0">[Wie das Werkzeug mit den anderen zusammenspielt]</h2>
+        <p>[Ein Satz.]</p>
+        <div class="k-actions"><a class="k-btn k-btn--primary" href="fabric-app-werkzeugkette.html">Zur Werkzeugkette</a></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script>
+/* Inhaltsverzeichnis: aktuellen Abschnitt markieren */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.k-toc a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (ents) {
+    ents.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (a) { if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+})();
+</script>
+</body>
+</html>

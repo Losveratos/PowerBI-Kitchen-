@@ -11,7 +11,8 @@
 > Der Rest dieser Datei ist der ursprüngliche Auftrag für den
 > YouTube-Channel-Guide — er gilt weiter für `daten_wg_learn_buckets.html`
 > und die `scripts/`-Pipeline (heute per Skill `kitchen-update`).
-> Das Kapitel „Design-System" unten gilt für **alle** Seiten des Repos.
+> Das Kapitel „Design-System" unten gilt für **alle** neuen Seiten des Repos
+> (Kitchen-Stil, `assets/css/kitchen.css`, Musterseite `designsystem.html`).
 >
 > **Startseite seit Nov 2026:** `index.html` ist eine News-Startseite im Zeitungsstil
 > (Ressorts, Blog-Seitenleiste mit Suche/Formaten/Schlagworten/Archiv). Sie liest
@@ -266,17 +267,68 @@ python3 -m http.server 8000
 
 ---
 
-## Design-System (nicht ändern)
+## Design-System „Kitchen-Stil“ (gilt für alle neuen Seiten)
 
-Schriften: `Fraunces` (Serif, Titel), `Geist` (Sans, Body), `JetBrains Mono`
-(Tags/Metadata). Alle Schriften sind **selbst gehostet** unter `assets/fonts/`
-(je Familie ein Ordner mit `woff2`-Dateien, `OFL.txt` und einer CSS-Datei, z. B.
-`assets/fonts/fraunces/fraunces.css`; Subsets latin + latin-ext, `font-display: swap`).
+Stand Dez 2026. Quelle der Wahrheit: **`assets/css/kitchen.css`** (Tokens und
+Bausteine) und die Musterseite **`designsystem.html`** (jeder Baustein live mit
+kopierbarem HTML). Abgeleitet aus Startseite, Beiträge, Doku, Lernen und
+„Wer kocht hier?“. Ältere Seiten (cremefarben, Segoe, Terrakotta/Navy) bleiben,
+bis sie bewusst umgebaut werden; neue Seiten folgen nur noch diesem Stil.
+
+**Neue Seite anlegen:** eine der drei Vorlagen kopieren und umbenennen:
+`vorlage-uebersicht.html` (Sammelseiten), `vorlage-beitrag.html` (Beiträge),
+`vorlage-werkzeug.html` (Werkzeug- und Doku-Seiten). Anleitung steht im
+Kommentar im `<head>` jeder Vorlage (Platzhalter in `[eckigen Klammern]`
+ersetzen, `noindex` entfernen, Sitemap, Beiträge/Feed). Die Vorlagen selbst
+und `designsystem.html` sind `noindex` und gehören nicht in Sitemap oder Feed.
+
+**Einbinden:**
+
+```html
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="assets/css/kitchen.css">
+<body class="k">                         <!-- hell, Standard -->
+<body class="k" data-k-theme="story">    <!-- dunkel, für Datenstorys -->
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+```
+
+**Regeln:**
+
+- Tokens heißen `--k-*`, Klassen `.k-*`. Keine eigenen `:root`-Farben für
+  etwas, das es als Token gibt. Seitenspezifisches CSS mit eigenem Präfix.
+- Farben: weißes Papier `--k-paper`, Schrift `--k-ink`, Fließtext `--k-ink-2`,
+  einziger Akzent Kitchen-Grün `--k-accent` (#117865), Farbkopf-Verlauf
+  `--k-accent-deep`. Gelb `--k-yel` nur auf dunklem Grund (Farbkopf, Band,
+  Hauptbutton), nie als Textfarbe auf Weiß.
+- Ressortfarbe eines Abschnitts über `--k-rc` setzen, z. B.
+  `style="--k-rc:var(--k-r-fabric)"`. Ressorts: `--k-r-ki`, `-storys`,
+  `-visual`, `-fabric`, `-pbi`, `-strategie`, `-community` (wie `RESSORTS`
+  in `index.html`, alle mit weißer Schrift ≥ 4,5:1).
+- Schrift: nur **Geist** (Gewichte 550 bis 800, Überschriften eng gesetzt),
+  **JetBrains Mono** nur für Code. Keine Serifen, keine Kursiven als
+  Auszeichnung. Fließtext höchstens 68 Zeichen breit.
+- Seitenaufbau: ein Farbkopf `.k-mast` (Varianten `--hero`, `--product`),
+  darunter optional Reiterleiste `.k-tabs`, dann Inhalt auf Weiß.
+  Bausteine siehe `designsystem.html`: Block-Kopf, Einträge, Teaser-Spalten,
+  Karten, Kennzahlen, Buttons/Pillen/Tags, Hinweise, Schritte, Zeitleiste,
+  Tabelle, Fließtext `.k-prose`, Abbildung, FAQ, IBCS-Notation, Band, Story.
+- Navigation und Footer immer über `site-chrome.js` (Modi `full`, `footer`,
+  `mini`), nie selbst nachbauen. Sprachpaare als `seite.html` / `seite_en.html`.
+- Vor der Abgabe bei 1280 und 390 px im Browser prüfen: keine Konsolenfehler,
+  kein waagrechter Überlauf.
+- Neuer Baustein, der auf mehr als einer Seite gebraucht wird: in
+  `kitchen.css` aufnehmen und in `designsystem.html` zeigen, statt ihn in die
+  Seite zu kopieren.
+
+**Schriften** sind **selbst gehostet** unter `assets/fonts/` (je Familie ein
+Ordner mit `woff2`-Dateien, `OFL.txt` und einer CSS-Datei, z. B.
+`assets/fonts/geist/geist.css`; Subsets latin + latin-ext, `font-display: swap`).
 Einbinden per `<link rel="stylesheet" href="assets/fonts/<familie>/<familie>.css">`
 (Pfad relativ zur Ordnertiefe, z. B. `../assets/...` in Unterordnern).
-Vorhanden: Fraunces, Geist, JetBrains Mono, IBM Plex Sans/Mono, Space Grotesk,
-Inter, Archivo, Anton, Press Start 2P. Neue Familien mit
-`fonts.googleapis.com` → woff2 herunterladen und genauso ablegen.
+Vorhanden: Geist, JetBrains Mono, Fraunces, IBM Plex Sans/Mono, Space Grotesk,
+Inter, Archivo, Anton, Exo 2, Press Start 2P (die übrigen nur für Spiele,
+Storys und Bestandsseiten). Neue Familien mit `fonts.googleapis.com` → woff2
+herunterladen und genauso ablegen.
 
 **Keine Google Fonts, keine Drittanbieter-CDNs:** Neue Seiten dürfen weder
 Schriften noch Skripte/Styles von fremden Servern laden (kein
@@ -286,20 +338,9 @@ ablegen (z. B. `d3-7.9.0.min.js`). Externe Einbettungen (YouTube, Power BI) nur
 per Klick-zum-Laden mit Hinweis (Power BI: `assets/js/embed-consent.js`) und in
 `datenschutz.html` dokumentieren.
 
-CSS-Variablen, die für neue Karten/Buckets gelten:
-
-```css
-:root {
-  --bg: #FAFAF7;
-  --bg-card: #FFFFFF;
-  --ink: #0F1E2E;
-  --ink-soft: #475569;
-  --accent: #C25A2D;
-  /* Bucket-Farben siehe Tabelle oben */
-}
-```
-
-Wenn ein 10. Bucket entstehen sollte (z. B. neuer Themen-Cluster „KI-Agents"):
+**Folgen-Bibliothek** (`daten_wg_learn_buckets.html`, `folgen.html`) behält
+ihre eigenen Bucket-Farben (`--c-update` … `--c-event`). Wenn ein 10. Bucket
+entstehen sollte (z. B. „KI-Agents“):
 - Neue Farb-Variable in `:root` (z. B. `--c-agents: #4A6B5B;`)
 - Neuer Eintrag in `const BUCKETS = [...]`
 - Neuer `<a class="bucket-tile">` im Bucket-Overview-Grid
