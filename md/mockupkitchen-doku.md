@@ -61,7 +61,7 @@ Keine Anmeldung, kein Build, keine Anfragen an fremde Server. Die Sprache stells
 
 Gedacht für den Workshop mit einem Bericht, den es schon gibt: einlesen, ansehen, was vom Standard abweicht, und Punkt für Punkt entscheiden.
 
-1. **Ordner wählen.** Power BI: der Projektordner mit der Datei `.pbip` (darin `.Report` im PBIR-Format und `.SemanticModel`). Fabric App: der Ordner mit `rayfin/rayfin.yml`. Die Dateien bleiben auf deinem Rechner. Ordnerzugriff gibt es im Browser nur in Chrome und Edge; die Claude-App liest den Ordner selbst. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP (Claude-App „Aus Fabric holen“ oder `dwg fabric pull`).
+1. **Ordner wählen.** Power BI: der Projektordner mit der Datei `.pbip` (darin `.Report` im PBIR-Format und `.SemanticModel`). Fabric App: der Ordner mit `rayfin/rayfin.yml`. Die Dateien bleiben auf deinem Rechner. Ordnerzugriff gibt es im Browser nur in Chrome und Edge; die Claude-App liest den Ordner selbst. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP (Claude-App „Bestehendes Projekt“ › „Aus Fabric-Workspace“ oder `dwg fabric pull`).
 2. **Prüfen.** Der Dialog *In DatenWG-Standards bringen* listet den Rahmen (Kopfband, Navigation, Filter, Fußleiste, bei einer Fabric App Burger-Menü), Pixelraster, Zwischenraum, Lücken und Farben, dazu je Kachel einen Vorschlag: ChartKitchen mit Szenario-Notation statt Säulen, Balken statt Kreis, KPI-Karte statt Tacho, die GuV mit P&L Statement, Slicer ins Filterpanel. Fehlt einer Kachel die Vergleichskennzahl, schlägt das Modell eine passende vor (z. B. „Umsatz VJ“ zu „Umsatz“). Hinweise zum Einlesen (übereinanderliegende oder ausgeblendete Kacheln, Measures, die nur im Bericht stehen, fehlendes Datenmodell) stehen oben.
 3. **Auswählen.** Jeder Punkt lässt sich abwählen. *Farben DatenWG* abwählen behält die Firmenfarben (Kunden-CI). Vorschläge, bei denen Felder verloren gingen, sind nicht vorgewählt. Der Knopf zählt, was übernommen wird.
 4. **Übernehmen.** Geänderte Seiten bekommen den Zusatz `(Standard)` (eindeutig: „(Standard 2)“ und so weiter) und kommen beim Bau als neue Seiten neben die alten; Seiten ohne Änderung bleiben mit dem Original verbunden. *Vorher und nachher* zeigt beide Stände nebeneinander, ein Klick vergrößert das Bild. Strg+Z nimmt alles in einem Schritt zurück.
@@ -233,9 +233,12 @@ Auf Wunsch schickt die App ein Bild der aktuellen Seite mit, damit Claude das La
 
 ### Projekt öffnen
 
-In der installierten App liest „⇄ Projekt öffnen“ deinen PBIP-Ordner direkt: das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar. Ein Ordner mit `rayfin/rayfin.yml` wird als Fabric App gelesen, eine von dwg gebaute App exakt über `dwg mockup export --app`. Danach öffnet sich gleich *In DatenWG-Standards bringen*.
+In der installierten App führen „Bestehendes Projekt“ im Startdialog und „⇄ Projekt öffnen“ in der Kopfleiste in denselben Schritt. Du wählst zwei Wege:
 
-**Aus Fabric holen:** Liegt der Bericht nur im Fabric-Workspace, trägst du Workspace und Bericht ein. `dwg fabric pull` holt Bericht und Modell mit deiner fab-Anmeldung als PBIP in einen Ordner (nur lesend, Standard `~/Projekte/Fabric-<Bericht>`), danach geht es weiter wie bei „Projekt öffnen“. Workspace und Modell stehen dann schon unter Spec & Deploy.
+- **Ordner auf dem Rechner:** Links stehen „Zuletzt genutzt“ und Orte wie Dokumente und Projekte, rechts die Unterordner. Ordner mit einem Power-BI-Projekt sind mit *PBIP* markiert, Fabric Apps (`rayfin/rayfin.yml`) mit *Fabric App*. „Öffnen“ in der Zeile liest den Ordner ein, „Nur das Modell laden“ übernimmt nur das Semantikmodell. Ein Pfad lässt sich auch eintippen. Eine von dwg gebaute App liest die App exakt über `dwg mockup export --app`.
+- **Aus Fabric-Workspace:** Die App listet mit `dwg fabric list` deine Workspaces (mit Suche), danach die Berichte darin. `dwg fabric pull` holt den gewählten Bericht und sein Modell mit deiner fab-Anmeldung als PBIP (nur lesend, Ziel `~/Projekte/Fabric-<Bericht>`, gibt es den Ordner schon, mit Datum). Workspace und Modell stehen danach unter Spec & Deploy.
+
+Danach öffnet sich gleich *In DatenWG-Standards bringen*. Der bisherige Stand bleibt mit Strg+Z erreichbar. Der Reiter *Projekt* zeigt das aktuelle Projekt, „Anderes Projekt …“ und „Neu einlesen“.
 
 ### Spec & Deploy
 

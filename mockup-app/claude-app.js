@@ -156,6 +156,16 @@
       p_h: 'Projekt öffnen', p_lead: 'Wähle den Ordner deines Power-BI-Projekts (PBIP). MockupKitchen liest das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar.',
       p_open: 'Projekt öffnen (Modell und Seiten)', p_model: 'Nur das Modell laden', p_browse: 'Ordner durchsuchen', p_up: 'Eine Ebene höher', p_pick: 'Diesen Ordner nehmen',
       p_done: '„{n}“ geöffnet: {p} Seiten{m}', p_doneM: ', Modell mit {t} Tabellen', p_noRep: 'Kein *.Report im Ordner, nur das Modell geladen.', p_nothing: 'Weder *.Report noch *.SemanticModel noch eine Fabric App in diesem Ordner.', p_rayDone: 'Fabric App „{n}“ geöffnet: {p} Seiten ({k})', p_rayApprox: 'genähert', p_rayExact: 'Von dwg gebaute App, exakt über dwg mockup export --app gelesen.', p_rayDwg: 'dwg mockup export ging nicht ({e}), lese die App direkt.',
+      x_brand: 'Bestehendes Projekt', x_sub: 'Power BI oder Fabric in die DatenWG-Standards bringen', x_back: '← Alle Wege', x_close: 'Schließen',
+      x_q: 'Woher kommt dein Projekt?', x_lead: 'MockupKitchen liest es ein und zeigt danach, was vom DatenWG-Standard abweicht. Das Original bleibt, wie es ist.',
+      x_folder: 'Ordner auf dem Rechner', x_folderS: 'Power-BI-Projekt (PBIP) oder Fabric App', x_fabric: 'Aus Fabric-Workspace', x_fabricS: 'Bericht mit deiner fab-Anmeldung holen, nur lesend',
+      x_recent: 'Zuletzt genutzt', x_places: 'Orte', x_home: 'Persönlicher Ordner', x_docs: 'Dokumente', x_projs: 'Projekte', x_desk: 'Schreibtisch', x_up: 'Eine Ebene höher',
+      x_pbip: 'PBIP', x_app: 'Fabric App', x_model: 'nur Modell', x_openRow: 'Öffnen', x_empty: 'Keine Unterordner.', x_reading: 'Lese Ordner …', x_here: 'Dieser Ordner',
+      x_path: 'Oder Pfad eingeben', x_pathGo: 'Öffnen', x_open: 'Öffnen und prüfen', x_pick: 'Wähle einen markierten Ordner', x_modelOnly: 'Nur das Modell laden',
+      x_busyOpen: 'Lese „{n}“ …', x_ws: 'Workspace', x_rep: 'Bericht', x_wsSearch: 'Workspace suchen', x_repSearch: 'Bericht suchen', x_wsLoad: 'Lese deine Workspaces über dwg fabric list …',
+      x_repLoad: 'Lese die Berichte in „{w}“ …', x_noWs: 'Keine Workspaces gefunden.', x_noRep: 'In „{w}“ gibt es keine Berichte.', x_noHit: 'Kein Treffer für „{q}“.', x_otherWs: '← anderer Workspace',
+      x_retry: 'Erneut versuchen', x_fabErr: 'Liste nicht gelesen: {e}', x_pull: 'Holen und prüfen', x_pickRep: 'Wähle einen Bericht', x_target: 'Ziel: {o}', x_noFs: 'Für diesen Weg braucht die App Zugriff auf deine Dateien. Erlauben geht im Reiter „Projekt“.',
+      p_other: 'Anderes Projekt …', p_reload: 'Neu einlesen', p_lead2: 'Öffnet einen PBIP-Ordner, eine Fabric App oder holt einen Bericht aus deinem Fabric-Workspace.',
       p_cur: 'Projektordner: {p}', p_none: 'Noch kein Projektordner gewählt.', p_change: 'Ändern', f_h: 'Aus Fabric holen', f_lead: 'Liegt der Bericht nur im Fabric-Workspace, holt dwg ihn mit deiner fab-Anmeldung als PBIP in einen Ordner (nur lesend, im Workspace ändert sich nichts). Danach geht es weiter wie oben.', f_ws: 'Workspace', f_rep: 'Bericht', f_out: 'Zielordner (leer: ~/Projekte/Fabric-<Bericht>)', f_go: 'Holen und öffnen', f_busy: 'Hole „{r}“ aus „{w}“ …', f_done: 'Aus Fabric geholt: {o}', f_err: 'dwg fabric pull ging nicht: {e}', p_browser: 'Im Browser geht das nicht: Installiere die App, dann liest sie deinen Projektordner direkt. Hier kannst du TMDL-Dateien links in das Datenmodell ziehen.',
       tb_open: 'Projekt öffnen',
       c_ws: 'Workshop-Interview', c_var: 'Layout-Varianten', c_img: 'Seite aus Bild', c_dax: 'DAX vorschlagen', c_ibcs: 'IBCS-Check', c_fix: 'Export prüfen',
@@ -225,6 +235,16 @@
       p_h: 'Open project', p_lead: 'Choose the folder of your Power BI project (PBIP). MockupKitchen reads the semantic model and the existing report pages. Your previous state stays reachable with Ctrl+Z.',
       p_open: 'Open project (model and pages)', p_model: 'Load the model only', p_browse: 'Browse folders', p_up: 'One level up', p_pick: 'Use this folder',
       p_done: 'Opened “{n}”: {p} pages{m}', p_doneM: ', model with {t} tables', p_noRep: 'No *.Report in the folder, loaded the model only.', p_nothing: 'Neither *.Report nor *.SemanticModel nor a Fabric app in this folder.', p_rayDone: 'Opened Fabric app “{n}”: {p} pages ({k})', p_rayApprox: 'approximated', p_rayExact: 'App built by dwg, read exactly with dwg mockup export --app.', p_rayDwg: 'dwg mockup export failed ({e}), reading the app directly.',
+      x_brand: 'Existing project', x_sub: 'Bring Power BI or Fabric up to the DatenWG standards', x_back: '← All ways', x_close: 'Close',
+      x_q: 'Where does your project come from?', x_lead: 'MockupKitchen reads it and then shows what differs from the DatenWG standard. The original stays as it is.',
+      x_folder: 'Folder on this computer', x_folderS: 'Power BI project (PBIP) or Fabric app', x_fabric: 'From a Fabric workspace', x_fabricS: 'Fetch a report with your fab sign-in, read only',
+      x_recent: 'Recently used', x_places: 'Places', x_home: 'Home folder', x_docs: 'Documents', x_projs: 'Projects', x_desk: 'Desktop', x_up: 'One level up',
+      x_pbip: 'PBIP', x_app: 'Fabric app', x_model: 'model only', x_openRow: 'Open', x_empty: 'No subfolders.', x_reading: 'Reading folder …', x_here: 'This folder',
+      x_path: 'Or enter a path', x_pathGo: 'Open', x_open: 'Open and check', x_pick: 'Choose a marked folder', x_modelOnly: 'Load the model only',
+      x_busyOpen: 'Reading “{n}” …', x_ws: 'Workspace', x_rep: 'Report', x_wsSearch: 'Search workspace', x_repSearch: 'Search report', x_wsLoad: 'Reading your workspaces with dwg fabric list …',
+      x_repLoad: 'Reading the reports in “{w}” …', x_noWs: 'No workspaces found.', x_noRep: 'There are no reports in “{w}”.', x_noHit: 'Nothing matches “{q}”.', x_otherWs: '← other workspace',
+      x_retry: 'Try again', x_fabErr: 'List not read: {e}', x_pull: 'Fetch and check', x_pickRep: 'Choose a report', x_target: 'Target: {o}', x_noFs: 'This way needs access to your files. You can allow it in the “Project” tab.',
+      p_other: 'Other project …', p_reload: 'Read again', p_lead2: 'Opens a PBIP folder or a Fabric app, or fetches a report from your Fabric workspace.',
       p_cur: 'Project folder: {p}', p_none: 'No project folder chosen yet.', p_change: 'Change', f_h: 'Get from Fabric', f_lead: 'If the report only lives in the Fabric workspace, dwg fetches it with your fab sign-in as a PBIP into a folder (read only, nothing changes in the workspace). Then continue as above.', f_ws: 'Workspace', f_rep: 'Report', f_out: 'Target folder (empty: ~/Projekte/Fabric-<report>)', f_go: 'Fetch and open', f_busy: 'Fetching “{r}” from “{w}” …', f_done: 'Fetched from Fabric: {o}', f_err: 'dwg fabric pull failed: {e}', p_browser: 'Not possible in the browser: install the app, then it reads your project folder directly. Here you can drag TMDL files into the data model on the left.',
       tb_open: 'Open project',
       c_ws: 'Workshop interview', c_var: 'Layout variants', c_img: 'Page from image', c_dax: 'Suggest DAX', c_ibcs: 'IBCS check', c_fix: 'Check export',
@@ -344,7 +364,7 @@
   const why = (x, timeout) => (x.signal ? (timeout ? t('x_time', { s: Math.round(timeout / 1000) }) : t('x_sig', { s: x.signal })) : '') || (x.truncated ? t('x_trunc') : '') || lastLine(x.stderr) || lastLine(x.stdout) || ('Exit ' + x.code);
   // Ein gemeinsames Läuft-Kennzeichen für alle Projekt- und Deploy-Aktionen, gesetzt vor dem ersten await (Review E10c)
   let running = false;
-  const syncJob = () => { panel.querySelectorAll('[data-job]').forEach(b => { b.disabled = running || (b.dataset.job === 'plan' && !deployPlan); if (b.dataset.job === 'plan' && !deployPlan) b.textContent = t('dep_go', { w: '…' }); }); };
+  const syncJob = () => { document.querySelectorAll('#mkc [data-job], #mkx [data-job]').forEach(b => { b.disabled = running || (b.dataset.job === 'plan' && !deployPlan); if (b.dataset.job === 'plan' && !deployPlan) b.textContent = t('dep_go', { w: '…' }); }); };
   const job = fn => async (...a) => {
     if (running) { MK.toast(t('j_busy')); return undefined; }
     running = true; syncJob();
@@ -632,6 +652,31 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
 #mkc .dirs{display:flex;flex-direction:column;gap:2px;margin:8px 0;max-height:260px;overflow:auto;border:1px solid #E1DFD6;border-radius:8px;background:#fff;padding:4px}
 #mkc .dirs button{text-align:left;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:#0F1E2E;font:14px/1.3 inherit;cursor:pointer;min-height:36px}
 #mkc .dirs button:hover{background:#F4F4F1}#mkc .dirs button.pb{font-weight:600}#mkc .dirs button.pb::after{content:' · PBIP';color:#C25A2D;font-weight:500}
+dialog#mkx .mkw-wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}dialog#mkx .mkx-cards .mkw-card b{font-size:15px}dialog#mkx .mkx-cards .mkw-card p{font-size:13px}
+dialog#mkx .mkx-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 20px}
+dialog#mkx .mkx-cards .mkw-card{cursor:pointer}dialog#mkx .mkx-cards .mkw-card[aria-checked=true]{border-color:#C25A2D;box-shadow:0 0 0 1px #C25A2D}
+dialog#mkx .mkx-cols{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){dialog#mkx .mkx-cols{grid-template-columns:1fr}}
+dialog#mkx .mkx-side h4{font:600 11px/1.2 Geist,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#64748B;margin:4px 0 6px}
+dialog#mkx .mkx-side button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:6px;font:13.5px/1.3 inherit;color:#0F1E2E;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog#mkx .mkx-side button:hover{background:#F1EFE8}dialog#mkx .mkx-side button small{color:#64748B;margin-left:6px}
+dialog#mkx .mkx-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-width:0}
+dialog#mkx .mkx-bar code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#334155}
+dialog#mkx .mkx-list{border:1px solid #E1DFD6;border-radius:10px;background:#fff;max-height:46vh;overflow:auto;padding:4px}
+dialog#mkx .mkx-row{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;text-align:left;padding:9px 10px;border-radius:7px;font:14px/1.3 inherit;color:#0F1E2E;cursor:pointer;min-height:40px}
+dialog#mkx .mkx-row:hover,dialog#mkx .mkx-row:focus-visible{background:#F4F4F1}dialog#mkx .mkx-row[aria-selected=true]{background:#FBEFE8;box-shadow:inset 0 0 0 1px #C25A2D}
+dialog#mkx .mkx-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog#mkx .mkx-tag{font:600 11px/1 Geist,system-ui,sans-serif;padding:4px 7px;border-radius:999px;background:#EEF4F2;color:#1F5F52;white-space:nowrap}
+dialog#mkx .mkx-tag.k-app{background:#E9EEF7;color:#27446E}dialog#mkx .mkx-tag.k-model{background:#F1EFE8;color:#5B5A52}
+dialog#mkx .mkx-go{border:1px solid #C25A2D;background:#C25A2D;color:#fff;border-radius:7px;padding:6px 10px;font:600 12.5px/1 inherit;cursor:pointer}
+dialog#mkx .mkx-note{color:#64748B;font-size:13px;padding:10px}
+dialog#mkx .mkx-path{display:flex;gap:8px;margin-top:12px}dialog#mkx .mkx-path input,dialog#mkx .mkx-search{flex:1;min-width:0;min-height:40px;border:1px solid #CFCBBE;border-radius:8px;padding:8px 10px;font:14px inherit;background:#fff;color:#0F1E2E}
+dialog#mkx .mkx-search{width:100%;margin-bottom:8px;box-sizing:border-box}
+dialog#mkx .mkx-steps{display:flex;gap:10px;align-items:center;font-size:13px;color:#64748B;margin-bottom:10px}dialog#mkx .mkx-steps b{color:#0F1E2E}
+dialog#mkx .mkx-lnk{border:0;background:none;color:#C25A2D;font:600 13px inherit;cursor:pointer;padding:0}
+dialog#mkx .mkx-st{min-height:20px;margin:0 0 8px;font-size:13px;color:#475569;overflow-wrap:anywhere}dialog#mkx .mkx-st.err{color:#9F1D1D}
+dialog#mkx .mkx-foot{display:flex;gap:10px;align-items:center}dialog#mkx .mkx-foot .btn{min-height:44px;padding:10px 18px;border-radius:9px;border:1px solid #CFCBBE;background:#fff;color:#0F1E2E;font:600 14px/1.2 inherit;cursor:pointer}
+dialog#mkx .mkx-foot .btn.p{flex:1;text-align:center;background:#C25A2D;border-color:#C25A2D;color:#fff}dialog#mkx .mkx-foot .btn:disabled{opacity:.5;cursor:default}
 #mkc .cur{font-size:13px;color:#475569;overflow-wrap:anywhere;margin:0 0 10px}
 #mkc .cur button{margin-left:6px;border:0;background:none;color:#C25A2D;font:600 13px inherit;cursor:pointer;text-decoration:underline}
 #mkc.on{display:flex}
@@ -1045,54 +1090,240 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     const pane = el('div', { class: 'pane' }); panel.append(pane); logEl = null;
     pane.append(el('h3', { text: t('p_h') }));
     if (!desktop || !desktop.fs) { pane.append(el('p', { text: t('p_browser') })); const inst = el('div', { class: 'row' }); paintInstall(inst, 'btn d'); pane.append(inst); return; }
-    pane.append(el('p', { text: t('p_lead') }));
     // Vollzugriff abgelehnt oder nicht verfügbar: wie im Deploy-Bereich der Weg zum Erlauben, keine Knöpfe, die nur EPERM brächten
-    if (!fsOk) { pane.append(el('p', { text: t('d_noperm') })); permBox(pane); return; }
-    const proj = el('input', { type: 'text', value: LS.get('proj', ''), placeholder: '~/Projekte/Vertrieb', 'aria-label': t('d_proj') });
-    proj.onchange = () => { LS.set('proj', proj.value.trim()); deployPlan = null; };
-    const out = el('p', { class: 'cur', role: 'status' });
-    const st = el('div', { class: 'stack', style: 'margin-top:12px' });
-    // Ein Kennzeichen für alle Läufe (job); der Projektordner wird vorher absolut (~ und relativ ab Home).
-    // Fehler beim Öffnen in Alltagssprache (MK_STD.errText, W9), eigene Sätze der App unverändert
-    const busyDo = fn => job(async () => {
-      out.textContent = '';
-      try {
-        const raw = proj.value.trim(); const p = raw ? await absP(raw) : '';
-        if (p && p !== raw) proj.value = p;
-        LS.set('proj', p); out.textContent = await fn(p);
-      } catch (e) { out.textContent = openErr(e); }
+    if (!fsOk) { pane.append(el('p', { text: t('p_lead') }), el('p', { text: t('d_noperm') })); permBox(pane); return; }
+    // Abnahme 21.12.: der Reiter zeigt nur das aktuelle Projekt; Öffnen und Holen laufen im Dialog „Bestehendes Projekt“
+    const cur = LS.get('proj', '');
+    pane.append(el('p', { text: t('p_lead2') }));
+    pane.append(el('p', { class: 'cur', 'data-mkc-proj': cur, text: cur ? t('p_cur', { p: cur }) : t('p_none') }));
+    const out = el('p', { class: 'cur', role: 'status', text: X.last || '' });
+    const bo = el('button', { class: 'btn p', type: 'button', 'data-job': '1', disabled: running, text: t('p_other') }); bo.onclick = () => xOpen('folder');
+    const br = el('button', { class: 'btn', type: 'button', 'data-job': '1', disabled: running || !cur, text: t('p_reload') });
+    br.onclick = job(async () => { out.textContent = ''; try { X.last = await openProject(cur); } catch (e) { X.last = openErr(e); } out.textContent = X.last; });
+    pane.append(el('div', { class: 'stack', style: 'margin-top:12px' }, [bo, br]), out);
+  }
+
+  // ---- Einstieg „Bestehendes Projekt“ als eigener Schritt (Abnahme 21.12.2026: wählen statt tippen, keine Seitenleiste,
+  // ein Weg für Kopfleiste, Startdialog und Reiter). Zwei Wege: Ordner auf dem Rechner (Ordneransicht mit Zuletzt genutzt,
+  // PBIP und Fabric App markiert) und Fabric-Workspace (Listen über `dwg fabric list --json`, dann `dwg fabric pull`).
+  const X = { path: '', note: '', way: 'folder', cur: null, rows: null, here: null, sel: null, err: '', busy: '', last: '', wsList: null, wsErr: '', ws: null, reps: null, repErr: '', rep: null, q: '', places: null };
+  let xd = null;
+  const recentGet = () => { try { const a = JSON.parse(LS.get('recent', '[]')); return Array.isArray(a) ? a.filter(x => x && typeof x.p === 'string') : []; } catch (e) { return []; } };
+  const recentAdd = (p, kind) => { const a = recentGet().filter(x => x.p !== p); a.unshift({ p, kind: kind || null }); LS.set('recent', JSON.stringify(a.slice(0, 8))); };
+  // Art eines Ordners: pbip (*.Report), app (Fabric App ohne *.Report), model (nur *.SemanticModel), sonst null
+  async function kindOf(p) {
+    let ents; try { ents = await desktop.fs.readdir(p); } catch (e) { return null; }
+    if (ents.some(e => e.isDirectory && /\.Report$/i.test(e.name))) return 'pbip';
+    if (ents.some(e => e.isDirectory && (e.name === 'rayfin' || e.name === 'packages')) && await isRayfinDir(p)) return 'app';
+    if (ents.some(e => e.isDirectory && /\.SemanticModel$/i.test(e.name))) return 'model';
+    return null;
+  }
+  const kindTag = k => k ? el('span', { class: 'mkx-tag k-' + k, text: t(k === 'pbip' ? 'x_pbip' : k === 'app' ? 'x_app' : 'x_model') }) : null;
+  function xOpen(way) {
+    if (!desktop || !desktop.fs) { if (window.MK_STD && window.MK_STD.pickAndImport) window.MK_STD.pickAndImport(); return; }
+    if (!fsOk) { tab = 'project'; toggle(true); MK.toast(t('x_noFs')); return; }
+    if (!xd) xBuild();
+    if (way) X.way = way;
+    X.err = ''; X.busy = ''; X.note = ''; X.q = ''; X.path = '';
+    xRender(); if (!xd.open) xd.showModal();
+    if (X.way === 'folder' && !X.cur) xList(LS.get('proj', '') ? parentP(LS.get('proj', '')) : '~');
+    if (X.way === 'fabric' && !X.wsList && !X.wsErr) xLoadWs();
+    xPlaces();
+  }
+  function xBuild() {
+    xd = el('dialog', { id: 'mkx', class: 'mkw mks', 'aria-labelledby': 'mkxQ' });
+    xd.innerHTML = '<div class="mkw-wrap"><div class="mkw-head"><div class="mkw-brand"><b data-x="brand"></b><small data-x="sub"></small></div><span class="sp"></span>'
+      + '<button type="button" class="mkw-link" data-x="back"></button><button type="button" class="mkw-x" data-x="close">✕</button></div>'
+      + '<div class="mkw-main"><div class="mkw-body"><div class="mkw-inner" data-x="body"></div></div>'
+      + '<div class="mkw-foot"><div class="in"><p class="mkx-st" data-x="st" role="status"></p><div class="mkx-foot" data-x="foot"></div></div></div></div></div>';
+    document.body.append(xd);
+    xd.querySelector('[data-x="close"]').onclick = () => xd.close();
+    xd.querySelector('[data-x="back"]').onclick = () => { xd.close(); if (window.MK_START && window.MK_START.open) window.MK_START.open('new'); };
+    xd.addEventListener('cancel', e => { if (running) e.preventDefault(); });
+  }
+  async function xPlaces() {
+    if (X.places) return;
+    const cands = [['x_home', '~'], ['x_docs', '~/Documents'], ['x_projs', '~/Projekte'], ['x_desk', '~/Desktop']];
+    const out = [];
+    for (const [k, p] of cands) { try { const a = await absP(p); if (await desktop.fs.exists(a).catch(() => false)) out.push([k, a]); } catch (e) { /* Ort fehlt */ } }
+    X.places = out;
+    const rec = [];
+    for (const r of recentGet()) { if (await desktop.fs.exists(r.p).catch(() => false)) rec.push(r); }
+    X.recent = rec;
+    if (xd && xd.open) xRender();
+  }
+  // Ordner zeigen: erst die Namen, dann nach und nach die Markierungen (höchstens 120 Unterordner werden geprüft)
+  async function xList(pIn) {
+    let p = pIn; try { p = await absP(pIn); } catch (e) { /* desktop.fs versteht ~ selbst */ }
+    X.cur = p; X.rows = null; X.here = null; X.sel = null; X.err = ''; xRender();
+    let ents; try { ents = await desktop.fs.readdir(p); } catch (e) { X.rows = []; X.err = openErr(e); xRender(); return; }
+    if (X.cur !== p) return;
+    X.rows = ents.filter(e => e.isDirectory && !/^\./.test(e.name) && !/\.(Report|SemanticModel)$/i.test(e.name) && e.name !== 'node_modules')
+      .sort((a, b) => a.name.localeCompare(b.name)).map(e => ({ name: e.name, p: joinP(p, e.name), kind: undefined }));
+    X.here = await kindOf(p); if (X.here && X.here !== 'model') X.sel = p;
+    xRender();
+    const todo = X.rows.slice(0, 120);
+    for (let i = 0; i < todo.length; i += 12) {
+      const part = todo.slice(i, i + 12);
+      await Promise.all(part.map(async r => { r.kind = await kindOf(r.p); }));
+      if (X.cur !== p || !xd.open || X.way !== 'folder') return;
+      // nur die betroffenen Zeilen ersetzen: Eingaben und Fokus im Dialog bleiben, wie sie sind
+      const rows = Array.from(xd.querySelectorAll('.mkx-row'));
+      part.filter(r => r.kind).forEach(r => { const b = rows.find(x => x.title === r.p); if (b) { const n = xRow(r, false); const f = document.activeElement === b; b.replaceWith(n); if (f) n.focus({ preventScroll: true }); } });
+    }
+  }
+  const xSetSt = () => { const st = xd.querySelector('[data-x="st"]'); st.textContent = X.busy || X.err || X.note || ''; st.className = 'mkx-st' + (X.err && !X.busy ? ' err' : ''); st.setAttribute('role', X.err && !X.busy ? 'alert' : 'status'); };
+  function xRender() {
+    if (!xd) return;
+    const q = s => xd.querySelector('[data-x="' + s + '"]');
+    q('brand').textContent = t('x_brand'); q('sub').textContent = t('x_sub'); q('back').textContent = t('x_back');
+    q('close').title = t('x_close'); q('close').setAttribute('aria-label', t('x_close'));
+    const body = q('body'); const keep = document.activeElement && body.contains(document.activeElement) ? document.activeElement.getAttribute('data-k') : null;
+    body.textContent = '';
+    body.append(el('h2', { id: 'mkxQ', text: t('x_q') }), el('p', { class: 'lead', text: t('x_lead') }));
+    const cards = el('div', { class: 'mkx-cards', role: 'radiogroup', 'aria-labelledby': 'mkxQ' });
+    [['folder', 'x_folder', 'x_folderS'], ['fabric', 'x_fabric', 'x_fabricS']].forEach(([w, a, b]) => {
+      const c = el('button', { type: 'button', class: 'mkw-card', role: 'radio', 'aria-checked': X.way === w ? 'true' : 'false', 'data-k': 'way-' + w, 'data-xway': w }, [el('b', { text: t(a) }), el('p', { text: t(b) })]);
+      c.onclick = () => { if (running) return; X.way = w; X.err = ''; X.q = ''; xRender(); if (w === 'folder' && !X.cur) xList('~'); if (w === 'fabric' && !X.wsList && !X.wsErr) xLoadWs(); };
+      cards.append(c);
     });
-    const bo = el('button', { class: 'btn p', type: 'button', 'data-job': '1', disabled: running, text: t('p_open') }); bo.onclick = busyDo(openProject);
-    const bm = el('button', { class: 'btn', type: 'button', 'data-job': '1', disabled: running, text: t('p_model') }); bm.onclick = busyDo(async pth => { const n = await loadModel(pth); return n ? t('modelOk', { n }) : t('noModel'); });
-    const bb = el('button', { class: 'btn', type: 'button', text: t('p_browse') });
-    const box = el('div');
-    const showDir = async pth => {
-      box.textContent = '';
-      let cur = pth || '~'; try { cur = await absP(cur); } catch (e) { /* desktop.fs versteht ~ selbst */ }
-      let ents; try { ents = await desktop.fs.readdir(cur); } catch (e) { box.append(el('p', { class: 'cur', text: t('err') + ': ' + errMsg(e) })); return; }
-      const dirs = ents.filter(e => e.isDirectory && !/^\./.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
-      const isPb = dirs.some(e => /\.(Report|SemanticModel)$/i.test(e.name));
-      const list = el('div', { class: 'dirs' }, [el('button', { type: 'button', text: '↑ ' + t('p_up'), onclick: () => showDir(parentP(cur)) })].concat(dirs.filter(e => !/\.(Report|SemanticModel)$/i.test(e.name)).map(e => el('button', { type: 'button', text: '▸ ' + e.name, onclick: () => showDir(joinP(cur, e.name)) }))));
-      box.append(el('p', { class: 'cur', text: cur }), list);
-      const pick = el('button', { class: 'btn ' + (isPb ? 'p' : ''), type: 'button', text: t('p_pick') + (isPb ? ' · PBIP' : ''), onclick: () => { proj.value = cur; LS.set('proj', cur); deployPlan = null; box.textContent = ''; } });
-      box.append(pick);
-    };
-    bb.onclick = () => showDir(proj.value.trim() || '~');
-    pane.append(el('label', { text: t('d_proj') }), proj, el('div', { class: 'row', style: 'margin-top:8px' }, [bb]), box);
-    st.append(bo, bm); pane.append(st, out);
-    renderFabricPull(pane, proj, out, busyDo);
+    body.append(cards);
+    const foot = q('foot'); foot.textContent = '';
+    if (X.way === 'folder') xFolder(body, foot); else xFabric(body, foot);
+    xSetSt();
+    if (keep) { const k = body.querySelector('[data-k="' + keep + '"]'); if (k) k.focus({ preventScroll: true }); }
   }
-  // „Aus Fabric holen“: `dwg fabric pull` legt Bericht und Modell als PBIP ab, danach wie „Projekt öffnen“
-  function renderFabricPull(pane, proj, out, busyDo) {
-    if (!desktop.childProcess) return;
-    pane.append(el('h3', { text: t('f_h'), style: 'margin-top:18px' }), el('p', { text: t('f_lead') }));
-    const ws = el('input', { type: 'text', value: LS.get('fabWs', LS.get('ws', '')), 'aria-label': t('f_ws') });
-    const rep = el('input', { type: 'text', value: LS.get('fabRep', ''), 'aria-label': t('f_rep') });
-    const dst = el('input', { type: 'text', value: '', placeholder: '~/Projekte/Fabric-…', 'aria-label': t('f_out') });
-    const b = el('button', { class: 'btn p', type: 'button', 'data-job': '1', disabled: running, text: t('f_go') });
-    b.onclick = busyDo(() => fabricPull(ws.value.trim(), rep.value.trim(), dst.value.trim(), o => { proj.value = o; }));
-    pane.append(el('label', { text: t('f_ws') }), ws, el('label', { text: t('f_rep') }), rep, el('label', { text: t('f_out') }), dst, el('div', { class: 'stack', style: 'margin-top:12px' }, [b]));
+  function xFolder(body, foot) {
+    const side = el('div', { class: 'mkx-side' });
+    if (X.recent && X.recent.length) {
+      side.append(el('h4', { text: t('x_recent') }));
+      X.recent.slice(0, 6).forEach(r => { const b = el('button', { type: 'button', title: r.p, 'data-k': 'rec-' + r.p }, [document.createTextNode(baseP(r.p))]); const tg = kindTag(r.kind); if (tg) b.append(' ', tg); b.onclick = () => xList(r.p); side.append(b); });
+    }
+    if (X.places && X.places.length) { side.append(el('h4', { text: t('x_places'), style: 'margin-top:12px' })); X.places.forEach(([k, p]) => { const b = el('button', { type: 'button', title: p, 'data-k': 'pl-' + k, text: t(k) }); b.onclick = () => xList(p); side.append(b); }); }
+    const main = el('div');
+    const up = el('button', { type: 'button', class: 'btn', 'data-k': 'up', title: t('x_up'), 'aria-label': t('x_up'), text: '↑' }); up.onclick = () => X.cur && xList(parentP(X.cur));
+    const bar = el('div', { class: 'mkx-bar' }, [up, el('code', { title: X.cur || '', text: X.cur || '…' })]);
+    const tg = kindTag(X.here); if (tg) bar.append(tg);
+    main.append(bar);
+    const list = el('div', { class: 'mkx-list', role: 'listbox', 'aria-label': X.cur || '' });
+    if (X.here && X.here !== 'model') list.append(xRow({ name: t('x_here'), p: X.cur, kind: X.here }, true));
+    if (X.rows == null) list.append(el('p', { class: 'mkx-note', text: t('x_reading') }));
+    else if (!X.rows.length && !X.here) list.append(el('p', { class: 'mkx-note', text: t('x_empty') }));
+    else X.rows.forEach(r => list.append(xRow(r, false)));
+    main.append(list);
+    // Eingabe überlebt das Neuzeichnen (die Markierungen der Ordner kommen nach und nach)
+    const pi = el('input', { type: 'text', placeholder: '~/Projekte/Vertrieb', 'aria-label': t('d_proj'), 'data-k': 'path', value: X.path || '' });
+    pi.addEventListener('input', () => { X.path = pi.value; });
+    const pg = el('button', { type: 'button', class: 'btn', 'data-job': '1', disabled: running, 'data-k': 'pathgo', text: t('x_pathGo') });
+    pg.onclick = () => { const v = pi.value.trim(); if (v) xOpenPath(v); };
+    pi.addEventListener('keydown', e => { if (e.key === 'Enter' && pi.value.trim()) { e.preventDefault(); xOpenPath(pi.value.trim()); } });
+    main.append(el('label', { text: t('x_path'), style: 'display:block;margin-top:14px;font-size:13px;color:#475569' }), el('div', { class: 'mkx-path' }, [pi, pg]));
+    body.append(el('div', { class: 'mkx-cols' }, [side, main]));
+    const selKind = X.sel ? (X.sel === X.cur ? X.here : ((X.rows || []).find(r => r.p === X.sel) || {}).kind) : null;
+    const go = el('button', { type: 'button', class: 'btn p', 'data-job': '1', 'data-k': 'go', disabled: running || !X.sel || selKind === 'model', text: X.sel && selKind !== 'model' ? t('x_open') + ' · ' + baseP(X.sel) : t('x_pick') });
+    go.onclick = () => X.sel && xOpenPath(X.sel);
+    foot.append(go);
+    if (X.sel && (selKind === 'pbip' || selKind === 'model')) {
+      const m = el('button', { type: 'button', class: 'btn', 'data-job': '1', 'data-k': 'model', disabled: running, text: t('x_modelOnly') });
+      m.onclick = job(async () => { X.err = ''; X.busy = t('x_busyOpen', { n: baseP(X.sel) }); xSetSt(); try { const n = await loadModel(X.sel); X.busy = ''; if (n) { X.last = t('modelOk', { n }); LS.set('proj', X.sel); recentAdd(X.sel, selKind); xd.close(); MK.toast(X.last); } else X.err = t('noModel'); } catch (e) { X.busy = ''; X.err = openErr(e); } if (xd.open) xRender(); else if (tab === 'project' && panel.classList.contains('on')) render(); });
+      foot.append(m);
+    }
   }
+  function xRow(r, here) {
+    const b = el('button', { type: 'button', class: 'mkx-row', role: 'option', 'aria-selected': X.sel === r.p ? 'true' : 'false', title: r.p, 'data-k': 'row-' + r.p, 'data-xrow': r.name });
+    b.append(el('span', { 'aria-hidden': 'true', text: r.kind ? '◆' : '▸' }), el('span', { class: 'nm', text: r.name }));
+    const tg = kindTag(r.kind); if (tg) b.append(tg);
+    if (r.kind === 'pbip' || r.kind === 'app') {
+      const o = el('span', { class: 'mkx-go', role: 'button', tabindex: '-1', 'data-xopen': '1', text: t('x_openRow') });
+      o.onclick = e => { e.stopPropagation(); if (!running) xOpenPath(r.p); };
+      b.append(o);
+    }
+    b.onclick = () => { if (running) return; if (here) { X.sel = r.p; xRender(); return; } if (r.kind) { X.sel = r.p; xRender(); } else xList(r.p); };
+    b.ondblclick = () => { if (!running && r.kind && r.kind !== 'model') xOpenPath(r.p); else if (!r.kind && !here) xList(r.p); };
+    return b;
+  }
+  // Öffnen wie bisher openProject (Rückfrage bei Änderungen, erst lesen, dann ersetzen, danach Standards-Dialog); Fehler bleiben im Dialog
+  const xOpenPath = job(async pIn => {
+    X.err = ''; X.note = ''; let p = pIn;
+    try { p = await absP(pIn); } catch (e) { X.err = openErr(e); xSetSt(); return; }
+    X.busy = t('x_busyOpen', { n: baseP(p) }); xSetSt();
+    let msg = null;
+    try { msg = await openProject(p); } catch (e) { X.err = openErr(e); }
+    X.busy = '';
+    if (msg === t('p_kept')) { X.note = msg; X.last = msg; xPanel(); xSetSt(); return; }
+    if (msg && (msg === t('p_nothing') || msg === t('noModel'))) { X.err = msg; msg = null; }
+    if (msg) { X.last = msg; LS.set('proj', p); deployPlan = null; recentAdd(p, await kindOf(p)); X.places = null; xd.close(); xPanel(); return; }
+    X.last = X.err; xPanel();
+    if (xd.open) xRender();
+  });
+  // Reiter „Projekt“ zeigt das letzte Ergebnis (auch Fehler und Abbruch), wenn er offen ist
+  const xPanel = () => { if (tab === 'project' && panel.classList.contains('on')) render(); };
+  async function xFabList(args) {
+    const x = await run(await dwgLine(['fabric', 'list'].concat(args, ['--json'])), 120000);
+    let j = null; try { if (x.code === 0 && !x.truncated) j = JSON.parse(x.stdout); } catch (e) { j = null; }
+    if (!j) throw appE(t('x_fabErr', { e: why(x, 120000) }));
+    return j;
+  }
+  async function xLoadWs() {
+    X.wsList = null; X.wsErr = ''; xRender();
+    try { const j = await xFabList([]); X.wsList = (j.workspaces || []).filter(w => w && w.name && w.type !== 'Personal'); } catch (e) { X.wsErr = e && e.mkc ? e.message : openErr(e); }
+    xRender();
+  }
+  async function xLoadRep(ws) {
+    X.ws = ws; X.reps = null; X.repErr = ''; X.rep = null; X.q = ''; LS.set('fabWs', ws.name); xRender();
+    try { const j = await xFabList(['--workspace', ws.id || ws.name]); if (X.ws !== ws) return; X.reps = (j.reports || []).filter(r => r && r.name); } catch (e) { X.repErr = e && e.mkc ? e.message : openErr(e); }
+    xRender();
+  }
+  function xFabric(body, foot) {
+    const steps = el('div', { class: 'mkx-steps' }, [el(X.ws ? 'span' : 'b', { text: '1 ' + t('x_ws') }), document.createTextNode('›'), el(X.ws ? 'b' : 'span', { text: '2 ' + t('x_rep') })]);
+    body.append(steps);
+    const search = (k, lbl) => { const i = el('input', { type: 'search', class: 'mkx-search', placeholder: lbl, 'aria-label': lbl, 'data-k': k, value: X.q }); i.addEventListener('input', () => { X.q = i.value; xRender(); }); return i; };
+    const hit = n => !X.q || n.toLowerCase().includes(X.q.trim().toLowerCase());
+    const list = el('div', { class: 'mkx-list', role: 'listbox' });
+    const retry = fn => { const b = el('button', { type: 'button', class: 'mkx-lnk', text: t('x_retry') }); b.onclick = fn; return b; };
+    if (!X.ws) {
+      body.append(search('wsq', t('x_wsSearch')));
+      list.setAttribute('aria-label', t('x_ws'));
+      if (X.wsErr) list.append(el('p', { class: 'mkx-note', role: 'alert' }, [document.createTextNode(X.wsErr + ' '), retry(xLoadWs)]));
+      else if (!X.wsList) list.append(el('p', { class: 'mkx-note', text: t('x_wsLoad') }));
+      else if (!X.wsList.length) list.append(el('p', { class: 'mkx-note', text: t('x_noWs') }));
+      else {
+        const ws = X.wsList.filter(w => hit(w.name));
+        if (!ws.length) list.append(el('p', { class: 'mkx-note', text: t('x_noHit', { q: X.q }) }));
+        ws.forEach(w => { const b = el('button', { type: 'button', class: 'mkx-row', role: 'option', 'aria-selected': 'false', 'data-k': 'ws-' + w.id, 'data-xws': w.name }, [el('span', { 'aria-hidden': 'true', text: '▸' }), el('span', { class: 'nm', text: w.name })]); b.onclick = () => { if (!running) xLoadRep(w); }; list.append(b); });
+      }
+      body.append(list);
+    } else {
+      const back = el('button', { type: 'button', class: 'mkx-lnk', 'data-k': 'wsback', text: t('x_otherWs') }); back.onclick = () => { if (running) return; X.ws = null; X.rep = null; X.q = ''; xRender(); };
+      body.append(el('div', { class: 'mkx-bar' }, [back, el('code', { text: X.ws.name })]), search('repq', t('x_repSearch')));
+      list.setAttribute('aria-label', t('x_rep'));
+      if (X.repErr) list.append(el('p', { class: 'mkx-note', role: 'alert' }, [document.createTextNode(X.repErr + ' '), retry(() => xLoadRep(X.ws))]));
+      else if (!X.reps) list.append(el('p', { class: 'mkx-note', text: t('x_repLoad', { w: X.ws.name }) }));
+      else if (!X.reps.length) list.append(el('p', { class: 'mkx-note', text: t('x_noRep', { w: X.ws.name }) }));
+      else {
+        const rs = X.reps.filter(r => hit(r.name));
+        if (!rs.length) list.append(el('p', { class: 'mkx-note', text: t('x_noHit', { q: X.q }) }));
+        rs.forEach(r => { const b = el('button', { type: 'button', class: 'mkx-row', role: 'option', 'aria-selected': X.rep === r ? 'true' : 'false', 'data-k': 'rep-' + r.id, 'data-xrep': r.name }, [el('span', { 'aria-hidden': 'true', text: '◆' }), el('span', { class: 'nm', text: r.name })]); b.onclick = () => { if (running) return; X.rep = r; xRender(); }; b.ondblclick = () => { X.rep = r; xPull(); }; list.append(b); });
+      }
+      body.append(list);
+      if (X.rep) body.append(el('p', { class: 'mkx-note', text: t('x_target', { o: '~/Projekte/Fabric-' + slugP(X.rep.name) }) }));
+    }
+    const go = el('button', { type: 'button', class: 'btn p', 'data-job': '1', 'data-k': 'go', disabled: running || !X.rep, text: X.rep ? t('x_pull') + ' · ' + X.rep.name : t('x_pickRep') });
+    go.onclick = () => xPull();
+    foot.append(go);
+  }
+  // Holen wie bisher fabricPull (Ziel mit Datum, wenn es den Ordner schon gibt), danach openProject und der Standards-Dialog
+  const xPull = job(async () => {
+    if (!X.ws || !X.rep) return;
+    X.err = ''; X.note = ''; X.busy = t('f_busy', { r: X.rep.name, w: X.ws.name }); xSetSt();
+    let msg = null;
+    try { msg = await fabricPull(X.ws.name, X.rep.name, '', () => {}); } catch (e) { X.err = e && e.mkc ? e.message : openErr(e); }
+    X.busy = '';
+    if (msg === t('p_kept')) { X.note = msg; X.last = msg; xPanel(); xSetSt(); return; }
+    if (msg) { X.last = msg; recentAdd(LS.get('proj', ''), 'pbip'); X.places = null; xd.close(); xPanel(); return; }
+    X.last = X.err; xPanel();
+    if (xd.open) xRender();
+  });
   const slugP = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '') || 'Bericht';
   // Ungespeicherte Änderungen nicht still ersetzen (Review W5)
   const confirmReplace = async () => (MK.isUnchanged && MK.isUnchanged()) || !MK.askYes || !!(await MK.askYes(t('p_replace')));
@@ -1266,10 +1497,9 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
   }
   // Einstieg „Bestehendes Projekt“: in der Desktop-App über den Projektordner (desktop.fs; nach dem Öffnen kommt der
   // Standards-Dialog), sonst wie im Browser
-  if (window.MK_START) window.MK_START.openExisting = () => {
-    if (desktop && desktop.fs) { tab = 'project'; toggle(true); return; }
-    if (window.MK_STD && window.MK_STD.pickAndImport) window.MK_STD.pickAndImport();
-  };
+  if (window.MK_START) window.MK_START.openExisting = () => xOpen();
+  // Im Startdialog führt „Bestehendes Projekt“ in der App erst zur Wahl des Wegs (Ordner oder Fabric), nicht direkt zu einem Ordner
+  { const I = window.MK_I18N; if (I && I.dict) { if (I.dict.de) I.dict.de['mks.go.existing'] = 'Weiter: Ordner oder Fabric wählen …'; if (I.dict.en) I.dict.en['mks.go.existing'] = 'Next: choose folder or Fabric …'; } }
 
   // ---- Startdialog: vierter Weg „Mit Claude bauen“
   const START_ART = '<svg viewBox="0 0 220 120" width="220" height="120"><rect x="30" y="12" width="120" height="96" rx="6" fill="#fff" stroke="#8A8F98"/><g fill="#EEF4F2"><rect x="38" y="22" width="32" height="18" rx="2"/><rect x="74" y="22" width="32" height="18" rx="2"/><rect x="110" y="22" width="32" height="18" rx="2"/><rect x="38" y="46" width="104" height="54" rx="2"/></g><rect x="120" y="30" width="76" height="80" rx="6" fill="#0F1E2E"/><rect x="128" y="40" width="54" height="8" rx="4" fill="#C25A2D"/><rect x="134" y="54" width="54" height="8" rx="4" fill="#FAFAF7"/><rect x="128" y="68" width="44" height="8" rx="4" fill="#C25A2D"/><rect x="128" y="94" width="60" height="9" rx="4" fill="#FAFAF7" opacity=".6"/></svg>';
@@ -1390,7 +1620,7 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     }
     if (sample && sample.limits) { const lim = await sample.limits().catch(() => null); if (lim && !lim.tools) sample = null; canImg = !!(lim && lim.images); }
     if (desktop && desktop.fs) {
-      const ob = el('button', { class: 'btn hide-present', type: 'button', id: 'btnOpenProject', text: '⇄ ' + t('tb_open'), onclick: () => { tab = 'project'; toggle(true); } });
+      const ob = el('button', { class: 'btn hide-present', type: 'button', id: 'btnOpenProject', text: '⇄ ' + t('tb_open'), onclick: () => xOpen() });
       const anchor = $('#btnOpen'); if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(ob, anchor);
     }
     addStartCard(); patchPrivacy();

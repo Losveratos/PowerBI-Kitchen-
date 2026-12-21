@@ -364,7 +364,7 @@
     'mks.badge.existing': 'neu', 'mks.go.existing': 'Projektordner wählen …', 'mks.x.existing': 'Was passiert beim Einlesen?',
     'mks.x.existing.t': 'Du wählst den Projektordner auf deinem Rechner. MockupKitchen liest Seiten und Kacheln, die Dateien bleiben bei dir. Danach siehst du, was vom Standard abweicht, und entscheidest Punkt für Punkt. Geänderte Seiten kommen als neue Seiten dazu.',
     'mks.x.existing.more': 'Technische Details',
-    'mks.x.existing.tech': 'Power BI: der Ordner mit der Datei .pbip (PBIR-Format), darin .Report und .SemanticModel. Fabric App: der Ordner mit rayfin/rayfin.yml. Seiten von dwg liest MockupKitchen direkt, eine fremde App genähert aus den DAX-Abfragen und Charts; was unsicher ist, steht als Hinweis da. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP: in der Claude-App mit „Aus Fabric holen“, sonst mit dwg fabric pull.',
+    'mks.x.existing.tech': 'Power BI: der Ordner mit der Datei .pbip (PBIR-Format), darin .Report und .SemanticModel. Fabric App: der Ordner mit rayfin/rayfin.yml. Seiten von dwg liest MockupKitchen direkt, eine fremde App genähert aus den DAX-Abfragen und Charts; was unsicher ist, steht als Hinweis da. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP: in der Claude-App unter „Aus Fabric-Workspace“, sonst mit dwg fabric pull.',
   });
   if (I.dict.en) Object.assign(I.dict.en, {
     'std.h': 'Bring up to DatenWG standards', 'std.p': '{p} page(s), {n} tile(s) from “{r}”. The original project stays as it is. Changed pages are added as new pages.',
@@ -415,7 +415,7 @@
     'mks.badge.existing': 'new', 'mks.go.existing': 'Choose project folder …', 'mks.x.existing': 'What happens when reading?',
     'mks.x.existing.t': 'You choose the project folder on your computer. MockupKitchen reads pages and tiles, the files stay with you. Then you see what differs from the standard and decide item by item. Changed pages are added as new pages.',
     'mks.x.existing.more': 'Technical details',
-    'mks.x.existing.tech': 'Power BI: the folder with the .pbip file (PBIR format), holding .Report and .SemanticModel. Fabric App: the folder with rayfin/rayfin.yml. MockupKitchen reads pages built by dwg directly and approximates a third-party app from its DAX queries and charts; anything uncertain is listed as a note. If the report only lives in the Fabric workspace, fetch it as a PBIP first: in the Claude app with “Get from Fabric”, otherwise with dwg fabric pull.',
+    'mks.x.existing.tech': 'Power BI: the folder with the .pbip file (PBIR format), holding .Report and .SemanticModel. Fabric App: the folder with rayfin/rayfin.yml. MockupKitchen reads pages built by dwg directly and approximates a third-party app from its DAX queries and charts; anything uncertain is listed as a note. If the report only lives in the Fabric workspace, fetch it as a PBIP first: in the Claude app under “From a Fabric workspace”, otherwise with dwg fabric pull.',
   });
 
   const isApp = () => !!(MK.state && MK.state.target === 'app');

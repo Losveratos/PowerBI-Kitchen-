@@ -61,7 +61,7 @@ No sign-in, no build, no requests to third-party servers. Switch the language to
 
 Made for a workshop with a report that already exists: read it, see what differs from the standard and decide item by item.
 
-1. **Choose the folder.** Power BI: the project folder with the `.pbip` file (holding `.Report` in PBIR format and `.SemanticModel`). Fabric app: the folder with `rayfin/rayfin.yml`. The files stay on your computer. In the browser, folder access works only in Chrome and Edge; the Claude app reads the folder itself. If the report only lives in the Fabric workspace, fetch it as a PBIP first (Claude app “Get from Fabric” or `dwg fabric pull`).
+1. **Choose the folder.** Power BI: the project folder with the `.pbip` file (holding `.Report` in PBIR format and `.SemanticModel`). Fabric app: the folder with `rayfin/rayfin.yml`. The files stay on your computer. In the browser, folder access works only in Chrome and Edge; the Claude app reads the folder itself. If the report only lives in the Fabric workspace, fetch it as a PBIP first (Claude app “Existing project” › “From a Fabric workspace” or `dwg fabric pull`).
 2. **Check.** The dialog *Bring up to DatenWG standards* lists the frame (header, navigation, filters, footer, for a Fabric app the burger menu), pixel grid, gap, empty areas and colours, plus one suggestion per tile: ChartKitchen with scenario notation instead of columns, bars instead of a pie, a KPI card instead of a gauge, the P&L with P&L Statement, slicers into the filter panel. If a tile lacks a comparison measure, the model suggests a matching one (e.g. “Revenue PY” for “Revenue”). Notes on reading (overlapping or hidden tiles, measures that exist only in the report, a missing data model) sit at the top.
 3. **Select.** Any item can be unticked. Untick *DatenWG colours* to keep the corporate colours. Suggestions that would lose fields are not preselected. The button counts what will be applied.
 4. **Apply.** Changed pages get the suffix `(Standard)` (unique: “(Standard 2)” and so on) and are added as new pages next to the old ones when building; pages without changes stay linked to the original. *Before and after* shows both side by side, a click enlarges the image. Ctrl+Z undoes everything in one step.
@@ -233,9 +233,12 @@ On request the app sends an image of the current page so Claude sees the layout 
 
 ### Open project
 
-In the installed app, “⇄ Open project” reads your PBIP folder directly: the semantic model and the existing report pages. The previous state stays reachable with Ctrl+Z. A folder with `rayfin/rayfin.yml` is read as a Fabric app, an app built by dwg exactly through `dwg mockup export --app`. *Bring up to DatenWG standards* opens right after.
+In the installed app, “Existing project” in the start dialog and “⇄ Open project” in the header lead to the same step. You choose one of two ways:
 
-**Get from Fabric:** if the report only lives in the Fabric workspace, enter workspace and report. `dwg fabric pull` fetches report and model with your fab sign-in as a PBIP into a folder (read only, default `~/Projekte/Fabric-<report>`), then it continues like “Open project”. Workspace and model are then already filled in under Spec & deploy.
+- **Folder on this computer:** on the left “Recently used” and places such as Documents and Projects, on the right the subfolders. Folders with a Power BI project are marked *PBIP*, Fabric apps (`rayfin/rayfin.yml`) *Fabric app*. “Open” in the row reads the folder, “Load the model only” takes only the semantic model. You can also type a path. An app built by dwg is read exactly through `dwg mockup export --app`.
+- **From a Fabric workspace:** the app lists your workspaces with `dwg fabric list` (with search), then the reports in one. `dwg fabric pull` fetches the chosen report and its model with your fab sign-in as a PBIP (read only, target `~/Projekte/Fabric-<report>`, with a date if the folder exists). Workspace and model are then filled in under Spec & deploy.
+
+*Bring up to DatenWG standards* opens right after. The previous state stays reachable with Ctrl+Z. The *Project* tab shows the current project, “Other project …” and “Read again”.
 
 ### Spec & deploy
 
