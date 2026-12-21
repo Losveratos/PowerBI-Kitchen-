@@ -957,6 +957,16 @@ def cmd_start(args) -> int:
             % (p.root, alive["pid"], alive["sessionId"]))
         open_browser(url, args.no_browser)
         return 0
+    # Review L2: auch ohne frischen Herzschlag (Runner hängt in einem langen Schritt, once aus
+    # einem Skript) gilt die Sperre .state/runner.lock. Eine veraltete Sperre stört nicht.
+    holder = LR.RunnerLock.holder(p.lock_file)
+    if holder:
+        say("Live-Helfer läuft schon für %s (pid %s, %s seit %s, Sperre "
+            "mockup/.state/runner.lock). Kein zweiter Start." % (
+                p.root, holder.get("pid") or "?", holder.get("mode") or "Runner",
+                holder.get("startedAt") or "?"))
+        open_browser(url, args.no_browser)
+        return 0
     pid, exe = project_desktop(doc)
     if args.pin_pid:
         pid = int(args.pin_pid)
@@ -1156,8 +1166,10 @@ def cmd_diag(args) -> int:
                "weil --with-images gesetzt war. Bilder und Ausgaben zeigen echte Daten und "
                "Feldnamen.\n" if with_images else
                "Ohne Bilder und ohne Konverter-Ausgabe (nur mit mk-live diag --with-images).\n") +
-              "Status und Protokoll enthalten Seiten-, Kachel- und Feldnamen. Vor dem "
-              "Weitergeben öffnen und prüfen. Issues auf GitHub sind öffentlich.\n")
+              "Status und Protokoll enthalten Seiten-, Kachel- und Feldnamen, DAX-Ausdrücke "
+              "(Modellwünsche, Freigaben, To-dos) und Roh-Ausgaben von pbir, te und der "
+              "Bridge-CLI (Fehlermeldungen, Teile von Dateiinhalten). Vor dem Weitergeben "
+              "öffnen und prüfen. Issues auf GitHub sind öffentlich.\n")
     n = 0
     names = user_names()
 
@@ -1183,10 +1195,29 @@ def cmd_diag(args) -> int:
                 n += 1
             except OSError as e:
                 z.writestr(arc + ".fehler.txt", scrub(str(e)))
-    say("Diagnose: %s (%d Dateien, %s). Vor dem Weitergeben ansehen." % (
-        out, n + 2, "mit Bildern: zeigen echte Daten" if with_images
-        else "ohne Bilder, Pfade gekürzt"))
+    say("Diagnose: %s (%d Dateien, %s). Enthält DAX und Roh-Ausgaben, vor dem Weitergeben "
+        "ansehen." % (out, n + 2, "mit Bildern: zeigen echte Daten" if with_images
+                      else "ohne Bilder, Pfade gekürzt"))
+    prune_diag(p.state_dir / "diag")
     return 0
+
+
+DIAG_KEEP = 5
+
+
+def prune_diag(folder: Path, keep: int = DIAG_KEEP) -> list:
+    """Alte Diagnose-ZIPs in .state/diag/ löschen, die neuesten `keep` bleiben (Review L10c:
+    sie enthalten echte Namen und DAX). Nur eigene Dateien mk-live-diag-*.zip."""
+    zips = sorted(folder.glob("mk-live-diag-*.zip"), key=lambda f: (f.stat().st_mtime, f.name)) \
+        if folder.is_dir() else []
+    gone = []
+    for f in zips[:-keep] if keep > 0 else zips:
+        try:
+            f.unlink()
+            gone.append(f.name)
+        except OSError:
+            pass
+    return gone
 
 
 TEXT_SUFFIXES = {".json", ".log", ".txt", ".md", ".jsonl", ".csv", ".sh", ".ps1"}

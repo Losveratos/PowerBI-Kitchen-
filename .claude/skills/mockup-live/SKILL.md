@@ -47,7 +47,7 @@ mk-live doctor "$P"
 | Bridge aus oder per Richtlinie gesperrt | Nutzer schaltet sie unter Optionen → Sicherheit ein, startet Desktop neu |
 | Desktop hat `P` nicht offen | Nutzer öffnet die `.pbip` **einmal** |
 | zwei Instanzen mit `P` | Nutzer schließt alle bis auf eine, ohne zu speichern |
-| Helfer läuft schon (Herzschlag jünger als 15 s) | **keinen zweiten starten** |
+| Helfer läuft schon (Herzschlag jünger als 15 s oder Sperre `mockup/.state/runner.lock` eines laufenden Prozesses) | **keinen zweiten starten**. `mk-live start` meldet dann „Live-Helfer läuft schon …", der Runner selbst endet mit Exit-Code 4 („Läuft schon"). Die Sperre nie von Hand löschen; eine veraltete ersetzt der nächste Start selbst |
 | `unappliedChanges.json` | Nutzer übernimmt in Desktop und speichert |
 | `compatibilityLevel` unter 1600 | bei geschlossenem Desktop über `te` anheben, nach OK des Nutzers |
 | Projekt ist ein Original, kein Git | Arbeitskopie vorschlagen, bevor geschrieben wird |
@@ -78,7 +78,7 @@ Beobachten:
 - **Projekt eindeutig:** `runner.projectPath` muss `P` sein und `runner.sessionId` zu `mockup/desktop-session.json` passen. Sonst Nutzer warnen (zwei Kopien) und nichts bestätigen.
 - Warten auf einen Deploy: Monitor mit `until`-Schleife auf `seq` und `runner.state`, nicht mit `sleep` pollen.
 
-**Kitchen:** Verbinden braucht eine Geste des Nutzers (Ordnerauswahl). Der Nutzer klickt **Deploy**: der Klick ist seine Freigabe für Layout und Formate. Eine selbst geschriebene `deploy-request.json` (auch `dryRun`, `prepare`, `restore`) nur auf ausdrückliche Bitte im Chat. Steuerst du das Kitchen per Browser, liefert `window.MK_LIVE.info()` den Verbindungsstand.
+**Kitchen:** Verbinden braucht eine Geste des Nutzers (Ordnerauswahl). Der Nutzer klickt **Deploy**: der Klick ist seine Freigabe für Layout und Formate. Eine selbst geschriebene `deploy-request.json` (auch `dryRun`, `prepare`, `restore`) nur auf ausdrückliche Bitte im Chat. Steuerst du das Kitchen per Browser, liefert `window.MK_LIVE.info()` den Verbindungsstand. Liegt im Ordner schon eine andere Skizze (`mockup/mockup-spec.json` mit anderem `specHash`), fragt das Kitchen beim Verbinden: **Skizze aus dem Ordner laden**, **Geöffnete Skizze übernehmen** (überschreibt die Datei) oder **Abbrechen**. Bis zur Antwort schreibt es nichts und schickt keinen Deploy. Diese Wahl trifft der Nutzer, nicht du; im Workshop meist „laden", wenn er am Vortag schon skizziert hat.
 
 ## 3 · Wartende Deploys (`awaiting`) und Bestätigungen
 
@@ -104,7 +104,7 @@ Regeln:
 
 ## 4 · Zustände auflösen
 
-`state` gilt für die letzte `seq`. Bei `blocked` ist in der Regel nichts geschrieben, bei `failed` hat der Helfer die Sicherung zurückgespielt. Er nimmt in beiden Fällen den nächsten Deploy an.
+`state` gilt für die letzte `seq`. Bei `blocked` ist in der Regel nichts geschrieben, bei `failed` hat der Helfer die Sicherung zurückgespielt. Er nimmt in beiden Fällen den nächsten Deploy an. `interrupted` heißt: der Helfer wurde mitten im Deploy beendet und die Sicherung war unvollständig, darum hat er nichts zurückgespielt (siehe unten).
 
 | Meldung (Schritt) | Ursache | Was du tust |
 |---|---|---|
@@ -130,7 +130,10 @@ Regeln:
 | KPI-Kachel in Desktop ohne Verlaufslinie (Wert und Δ da) | ab Runner 0.3.3 ist `kpi` ChartKitchen `cards` mit Rolle `trend`; die Kachel ist zu niedrig (360 × 200 px bei Schrift 150 % reicht nicht, 360 × 300 px schon) oder kein Zeitfeld gebunden | Nutzer zieht die Kachel im Kitchen höher bzw. bindet „Zeit (Sparkline)". Das frühere Visual `ibcsKpiCard` nur auf Wunsch: Helfer mit `MK_KPI_CARD=ibcs` neu starten |
 | Rückfrage „ungespeicherte Änderungen, die nicht vom Live-Helfer stammen" direkt nach einem `failed` mit „Modelländerungen zurückgenommen" | Helfer älter als 0.3.3: Desktop hat die kurzzeitige `te`-Änderung bemerkt (Banner „Dateien wurden extern geändert") | Nutzer fragen, ob er in Desktop etwas geändert hat; wenn nicht, ist **Verwerfen und neu laden** (`discard`) gefahrlos. Ab 0.3.3 lädt der Helfer nach der Rücknahme selbst neu |
 
-Stirbt der Helfer (Herzschlag alt, `runner.state` bleibt `running` oder `awaiting`): `mk-live start "$P"` erneut. Ein unterbrochener Deploy endet dabei als `failed` (er wird nicht fortgesetzt); der Nutzer deployt im Kitchen erneut.
+Stirbt der Helfer (Herzschlag alt, `runner.state` bleibt `running` oder `awaiting`): `mk-live start "$P"` erneut. Ein unterbrochener Deploy wird nicht fortgesetzt; der neue Helfer räumt beim Start auf:
+- vollständige Sicherung (`backup/<seq>/.backup-complete.json` da): Bericht, `.state`-Dateien und gegebenenfalls das Modell kommen zurück, Ergebnis `failed` („Sicherung backup/n zurückgespielt"). Zeigt Desktop danach noch den neueren Stand, Desktop ohne Speichern neu laden oder schließen; dann deployt der Nutzer erneut.
+- Sicherung ohne Abschlussmarke: Ergebnis `interrupted`, nichts zurückgespielt. Nicht erneut deployen, bevor der Nutzer den Bericht in Desktop geprüft hat. Die unvollständige Sicherung `mockup/backup/<seq>/` bleibt liegen; was daraus zurück soll, entscheidet der Nutzer.
+- keine Sicherung: `failed`, der Bericht war noch unverändert.
 
 ## 5 · Modelländerungen prüfen und freigeben
 

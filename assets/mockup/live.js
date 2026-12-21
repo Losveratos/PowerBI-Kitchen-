@@ -23,6 +23,43 @@
   const I18N = window.MK_I18N;
   const t = (key, vars) => I18N.t(key, vars);
   const has = key => I18N.has(key);
+  // Texte dieser Datei, die (noch) nicht in i18n.js stehen (Review 21.12.2026): beim Laden ergänzt, i18n.js gewinnt, sobald es sie kennt
+  const LOCAL_TEXT = {
+    de: {
+      'live.state.interrupted': 'unterbrochen',
+      'live.row.interrupted': '<b>Deploy {bon} unterbrochen.</b> {msg}',
+      'live.spec.h': 'Im Projektordner liegt schon eine Skizze',
+      'live.spec.p': '{name} hat in mockup/mockup-spec.json die Skizze „{other}“ (Stand {hash}). Geöffnet ist „{cur}“ (Stand {curHash}).',
+      'live.spec.pBad': '{name} hat eine mockup/mockup-spec.json, die sich nicht lesen lässt. Geöffnet ist „{cur}“.',
+      'live.spec.p2': 'Verbunden schreibt das Kitchen laufend in diese Datei. Welche Skizze soll gelten?',
+      'live.spec.load': 'Skizze aus dem Ordner laden', 'live.spec.loadSub': 'Ersetzt die geöffnete Skizze, Strg+Z holt sie zurück',
+      'live.spec.overwrite': 'Geöffnete Skizze übernehmen', 'live.spec.overwriteSub': 'Überschreibt die Skizze im Ordner',
+      'live.spec.cancel': 'Abbrechen, nicht verbinden',
+      'live.toast.specLoaded': 'Skizze „{name}“ aus dem Projektordner geladen',
+      'live.toast.specCancelled': 'Nicht verbunden. Die Skizze im Ordner bleibt, wie sie ist.',
+      'live.toast.specWait': 'Erst die Frage zur Skizze im Projektordner beantworten',
+      'live.toast.specLoadFailed': 'Skizze aus dem Ordner nicht lesbar ({msg}). Nicht verbunden.',
+    },
+    en: {
+      'live.state.interrupted': 'interrupted',
+      'live.row.interrupted': '<b>Deploy {bon} interrupted.</b> {msg}',
+      'live.spec.h': 'This project folder already has a sketch',
+      'live.spec.p': '{name} has the sketch “{other}” in mockup/mockup-spec.json (state {hash}). Open here is “{cur}” (state {curHash}).',
+      'live.spec.pBad': '{name} has a mockup/mockup-spec.json that cannot be read. Open here is “{cur}”.',
+      'live.spec.p2': 'While connected the Kitchen keeps writing this file. Which sketch should count?',
+      'live.spec.load': 'Load the sketch from the folder', 'live.spec.loadSub': 'Replaces the open sketch, Ctrl+Z brings it back',
+      'live.spec.overwrite': 'Keep the open sketch', 'live.spec.overwriteSub': 'Overwrites the sketch in the folder',
+      'live.spec.cancel': 'Cancel, do not connect',
+      'live.toast.specLoaded': 'Sketch “{name}” loaded from the project folder',
+      'live.toast.specCancelled': 'Not connected. The sketch in the folder stays as it is.',
+      'live.toast.specWait': 'First answer the question about the sketch in the project folder',
+      'live.toast.specLoadFailed': 'Sketch in the folder cannot be read ({msg}). Not connected.',
+    },
+  };
+  (function addLocalText() {
+    const d = I18N.dict; if (!d) return;
+    ['de', 'en'].forEach(l => { if (d[l]) Object.keys(LOCAL_TEXT[l]).forEach(k => { if (d[l][k] == null) d[l][k] = LOCAL_TEXT[l][k]; }); });
+  })();
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -49,6 +86,7 @@
   let status = null, statusRaw = '', statusMtime = 0, statusSeen = false, toastKey = '';
   let session = null, doctor = null, doctorAt = 0, approvals = null;   // desktop-session.json, doctor.json, model-approvals.json
   let lastCmp = null, lastWriteAt = 0, writeT = null, queue = Promise.resolve(), pollT = null, tickT = null, deploying = false;
+  let specOk = false;         // Spec darf geschrieben werden: Frage zur Skizze im Ordner beantwortet (Review 21.12.2026, L4)
   // dep: seq = letzte Anfrage (auch Vorschau), real = letzter echter Deploy, fps = Fingerabdrücke beim Deploy, seals/rows je Seite bzw. Kachel
   let dep = freshDep();
   let plan = null;            // Vorschau: { seq, local, remote, scope }
@@ -288,6 +326,12 @@
     session = null; doctor = null; doctorAt = 0; approvals = null; plan = null; dismissed = {}; appliedAt = 0; arrivedSeq = 0; awaitKey = ''; confirmed = null;
     try { await idbSet({ handle: c.root, name: c.name }); } catch (e) { /* ohne Merken weiter, dann eben kein Wieder-verbinden */ }
     try { await ensureMockupDir(); } catch (e) { if (isPerm(e)) { lose(); return; } }
+    // Liegt im Ordner schon eine andere Skizze, erst fragen (Laden, Überschreiben, Abbrechen); bis dahin schreibt doWrite nichts
+    let gate = 'none';
+    try { gate = await specGate(c); } catch (e) { if (isPerm(e)) { lose(); return; } toast(t('live.toast.specLoadFailed', { msg: e.message || e.name })); gate = 'cancel'; }
+    if (!proj) return;
+    if (gate === 'cancel') { stopConn(false); try { await idbSet(null); } catch (e) { /* egal */ } renderAll(); toast(t('live.toast.specCancelled')); return; }
+    specOk = true;
     bump(); updateUi(); toast(t('live.toast.connected', { name: c.name }));
     if (projectHint && projectHint.toLowerCase() !== c.name.toLowerCase()) toast(t('live.toast.projectHint', { p: projectHint, name: c.name }));
     // PBIP ist die Wahrheit: erst das Modell, dann (falls pbir-import.js da ist) das Layout
@@ -298,7 +342,8 @@
       if (files.length && MK().ingestTmdlFiles) await MK().ingestTmdlFiles(files, { source: c.name });
       else toast(t('live.toast.noTmdl'));
     } else toast(t('live.toast.noModel'));
-    if (c.report && window.MK_PBIR && typeof window.MK_PBIR.readDir === 'function') {
+    // Skizze aus dem Ordner geladen: nicht noch das Layout des Berichts anbieten, das würde sie gleich wieder ersetzen
+    if (c.report && gate !== 'loaded' && window.MK_PBIR && typeof window.MK_PBIR.readDir === 'function') {
       try {
         const r = await window.MK_PBIR.readDir(c.report); const pages = (r && r.pages) || []; const warns = (r && r.warnings) || [];
         if (pages.length && (await MK().askYes(t('live.ask.layout', { name: c.name, n: pages.length })))) {
@@ -316,9 +361,49 @@
     approvals = await readJsonAt(FILES.approvals); bump();
     schedule(0); await poll(); startPoll();
   }
+  // Steht in mockup/mockup-spec.json eine andere Skizze als die geöffnete (anderer specHash oder nicht lesbar), fragen.
+  // Ergebnis: none (keine Datei), same (gleicher Stand), loaded (Skizze aus dem Ordner geladen), overwrite, cancel.
+  async function specGate(c) {
+    let text = '';
+    try { text = await (await fileAt(FILES.spec)).text(); } catch (e) { if (isPerm(e)) throw e; return 'none'; }
+    if (!stripBom(text).trim()) return 'none';
+    let other = null; try { other = JSON.parse(stripBom(text)); } catch (e) { other = null; }
+    const cur = window.MK_EXPORT ? window.MK_EXPORT.buildSpec() : null;
+    const om = (other && other.meta) || {}, cm = (cur && cur.meta) || {};
+    if (om.specHash && om.specHash === cm.specHash) return 'same';
+    const ok = !!(other && Array.isArray(other.pages) && other.pages.length);
+    const curName = cm.name || MK().state.name || '';
+    const text1 = ok ? t('live.spec.p', { name: c.name, other: om.name || (other.report || {}).name || '?', hash: om.specHash || '?', cur: curName, curHash: cm.specHash || '?' })
+      : t('live.spec.pBad', { name: c.name, cur: curName });
+    const actions = (ok ? [{ id: 'load', label: t('live.spec.load'), sub: t('live.spec.loadSub') }] : []).concat([{ id: 'overwrite', label: t('live.spec.overwrite'), sub: t('live.spec.overwriteSub') }]);
+    const a = await MK().ask({ title: t('live.spec.h'), text: [text1, t('live.spec.p2')], actions, cancel: t('live.spec.cancel') });
+    if (!proj) return 'cancel';
+    if (a === 'load') return (await loadFolderSketch(other)) ? 'loaded' : 'cancel';
+    return a === 'overwrite' ? 'overwrite' : 'cancel';
+  }
+  // Skizze aus dem Ordner übernehmen: verlustfrei aus kitchen/<n>/state.json, wenn ein Deploy genau diesen Stand hatte, sonst
+  // über stateFromSpec (wie „Zurück zu Deploy n"). Modell und Sprache bleiben die aktuellen, Strg+Z holt die vorige Skizze zurück.
+  async function loadFolderSketch(spec) {
+    const hash = (spec.meta || {}).specHash; let st = null;
+    try {
+      const kdir = await (await mockupDir(false)).getDirectoryHandle('kitchen');
+      const seqs = (await listDir(kdir)).filter(e => e.h.kind === 'directory' && /^\d+$/.test(e.name)).map(e => +e.name).sort((a, b) => b - a).slice(0, 30);
+      for (const n of hash ? seqs : []) {
+        const tl = await readJsonAt('kitchen/' + n + '/tiles.json'); if (!tl || tl.specHash !== hash) continue;
+        const s = await readJsonAt('kitchen/' + n + '/state.json'); if (s && Array.isArray(s.pages) && s.pages.length) { st = s; break; }
+      }
+    } catch (e) { if (isPerm(e)) throw e; /* ohne kitchen/ über die Spec */ }
+    if (!proj) return false;
+    if (!st) { try { st = stateFromSpec(spec); } catch (e) { toast(t('live.toast.specLoadFailed', { msg: e.message || e.name })); return false; } }
+    const cur = MK().state; st.model = cur.model; st.lang = cur.lang; if (cur.demoId) st.demoId = cur.demoId;
+    MK().state = st;                                   // ein Rückgängig-Schritt (commit)
+    bump(); lastCmp = null;
+    toast(t('live.toast.specLoaded', { name: st.name || (spec.meta || {}).name || '' }));
+    return true;
+  }
   // Verbindung beenden. keep: den gemerkten Ordner nicht vergessen (für „Wieder verbinden")
   function stopConn(keep) {
-    clearTimeout(writeT); writeT = null; clearTimeout(pollT); pollT = null; clearInterval(tickT); tickT = null;
+    specOk = false; clearTimeout(writeT); writeT = null; clearTimeout(pollT); pollT = null; clearInterval(tickT); tickT = null;
     if (shot.url) URL.revokeObjectURL(shot.url);
     shot.url = null; shot.key = null; shot.on = false;
     Object.values(cmp.urls).forEach(u => URL.revokeObjectURL(u)); cmp.urls = {}; cmp.key = ''; cmp.seq = 0; cmp.tiles = null;
@@ -344,7 +429,7 @@
     return { spec, cmp: cmpS };
   }
   async function doWrite(force) {
-    if (!proj || !window.MK_EXPORT) return null;
+    if (!proj || !window.MK_EXPORT || !specOk) return null;
     const f = buildFiles();
     if (!force && f.cmp === lastCmp) return f.spec;
     const brief = window.MK_EXPORT.buildBrief(f.spec);
@@ -405,6 +490,7 @@
   async function deploy(opts) {
     opts = opts || {};
     if (!proj || deploying) return null;
+    if (!specOk) { toast(t('live.toast.specWait')); return null; }
     if (mismatch() && !opts.dryRun) { toast(t('live.toast.locked')); flashRow(); return null; }
     deploying = true; updateUi(); closeMenus();
     let seq = 0;
@@ -510,7 +596,7 @@
   function onStatus() {
     if (!status) return;
     const seq = +status.seq || 0; const key = seq + ':' + status.state;
-    const terminal = ['applied', 'blocked', 'failed', 'cancelled', 'planned'].includes(status.state);
+    const terminal = ['applied', 'blocked', 'failed', 'cancelled', 'planned', 'interrupted'].includes(status.state);
     if (statusSeen && key !== toastKey && terminal && seq >= (dep.real || 0) && status.state === 'applied' && runnerState() !== 'running') {
       appliedAt = Date.now(); appliedSeq = seq; if (seq === dep.real) arrivedSeq = 0;
       setTimeout(() => { renderAll(); }, APPLIED_MS + 50);
@@ -519,8 +605,8 @@
     if (status.awaiting && status.awaiting.kind === 'approval') { /* Bandzeile reicht */ }
     toastKey = key; statusSeen = true;
     if (status.state === 'cancelled' && seq === dep.cancelled) dep.cancelled = 0;
-    // Nichts angekommen (cancelled, failed, blocked): Fingerabdrücke von vor dem Deploy, die Änderungen bleiben offen
-    if (['cancelled', 'failed', 'blocked'].includes(status.state) && seq === dep.real && dep.prevFps && dep.rolledBack !== seq) {
+    // Nichts angekommen (cancelled, failed, blocked; interrupted: ungewiss): Fingerabdrücke von vor dem Deploy, die Änderungen bleiben offen
+    if (['cancelled', 'failed', 'blocked', 'interrupted'].includes(status.state) && seq === dep.real && dep.prevFps && dep.rolledBack !== seq) {
       dep.fps = dep.prevFps; dep.fpsSeq = dep.prevSeq || 0; dep.real = dep.prevReal || 0; dep.rolledBack = seq; dep.prevFps = null; bump(); saveDep();
     }
     // Zurück zu Deploy n angekommen: Skizze auf den Stand von n setzen (sonst brächte der nächste Deploy die späteren Änderungen zurück)
@@ -812,7 +898,7 @@
     $$('.lv-shot', pageEl).forEach(n => n.remove());
     if (!shot.on || !shot.url || !MK()) return;
     const { w, h } = MK().state.canvas;
-    pageEl.insertAdjacentHTML('beforeend', `<img class="lv-shot" alt="" src="${esc(shot.url)}" style="width:${w}px;height:${h}px;opacity:${shot.opacity}">`);
+    pageEl.insertAdjacentHTML('beforeend', `<img class="lv-shot" alt="" src="${esc(shot.url)}" style="width:${+w || 0}px;height:${+h || 0}px;opacity:${+shot.opacity || 0}">`);
   }
   function updateShotUi() {
     const ctl = $('#liveShotCtl'), btn = $('#btnLiveShot'), rng = $('#liveShotOpacity'); if (!ctl) return;
@@ -831,7 +917,7 @@
     if (dep.seq && (!status || seq < dep.seq) && dep.cancelled !== dep.seq) return { s: 'pending', seq: dep.seq, pill: pend };
     if (appliedAt && Date.now() - appliedAt < APPLIED_MS && appliedSeq === seq) return { s: 'applied', seq, pill: pend, ms: +status.ms || 0 };
     if (status && seq >= (dep.real || 0) && seq === dep.seq && status.state === 'blocked') return { s: 'blocked', seq, pill: pend };
-    if (status && seq >= (dep.real || 0) && seq === dep.seq && status.state === 'failed') return { s: 'error', seq, pill: pend };
+    if (status && seq >= (dep.real || 0) && seq === dep.seq && (status.state === 'failed' || status.state === 'interrupted')) return { s: 'error', seq, pill: pend };
     const ready = readyModelOps();
     if (!ch.n && !ready) return { s: 'current', seq: dep.real || seq, pill: pend, n: 0 };
     const restart = !!(status && status.plan && status.plan.restart && status.state === 'planned' && seq > (dep.real || 0));
@@ -905,7 +991,7 @@
     if (st.s === 'running' && !st.dry) { renderStepper(band, st); } else {
       band.classList.remove('stepper');
       const desk = deskInfo(); const rd = readyCount(); const h = (status && Array.isArray(status.history)) ? status.history.slice(-8) : [];
-      const dots = h.map((x, i) => `<button type="button" class="tl-dot${i === h.length - 1 ? ' cur' : ''}${x.restoredFrom != null ? ' back' : ''}${x.state === 'failed' ? ' bad' : x.state === 'blocked' ? ' warn' : ''}" data-lv="tlDot" data-seq="${esc(x.seq)}" title="${esc(t('live.band.tlTip', { bon: bon(x.seq), time: hhmm(x.at), state: has('live.state.' + x.state) ? t('live.state.' + x.state) : x.state }))}" aria-label="${esc(t('live.band.tlTip', { bon: bon(x.seq), time: hhmm(x.at), state: x.state }))}"></button>`).join('');
+      const dots = h.map((x, i) => `<button type="button" class="tl-dot${i === h.length - 1 ? ' cur' : ''}${x.restoredFrom != null ? ' back' : ''}${x.state === 'failed' || x.state === 'interrupted' ? ' bad' : x.state === 'blocked' ? ' warn' : ''}" data-lv="tlDot" data-seq="${esc(x.seq)}" title="${esc(t('live.band.tlTip', { bon: bon(x.seq), time: hhmm(x.at), state: has('live.state.' + x.state) ? t('live.state.' + x.state) : x.state }))}" aria-label="${esc(t('live.band.tlTip', { bon: bon(x.seq), time: hhmm(x.at), state: x.state }))}"></button>`).join('');
       const uo = curStep() === 'desktop' ? null : ownUnsaved();
       const pp = projectPath(); const deskTxt = curStep() === 'desktop' ? t('live.band.desktopRestart') : uo && uo.n ? t('live.band.desktopUnsavedOwn', { bon: bon(uo.n) }) : (desk && desk.connected ? t('live.band.desktopOn') : t('live.band.desktopOff'));
       const deskCls = curStep() === 'desktop' ? 'warn pulse' : uo ? 'warn' : (desk && desk.connected ? 'ok' : 'ring');
@@ -951,6 +1037,8 @@
     if (status && seq === dep.seq && seq >= (dep.real || 0) && !busy()) {
       if (status.state === 'blocked') return { kind: 'warn', icon: '⏸', html: t('live.row.blocked', { bon: bon(seq), msg: esc(status.message || '') }), actions: [{ act: 'retry', label: t('live.row.retry'), cls: 'primary' }, { act: 'protocol', label: t('live.row.details') }], key: 'blocked:' + seq };
       if (status.state === 'failed') return { kind: 'bad', icon: '✕', html: t('live.row.failed', { bon: bon(seq), msg: `<span class="ws mono">${esc(status.message || '')}</span>` }), actions: [{ act: 'retry', label: t('live.row.retry'), cls: 'primary' }, { act: 'protocol', label: t('live.row.details') }], key: 'failed:' + seq };
+      // Runner während des Deploys beendet und Sicherung unvollständig (Review 21.12.2026, L5): nichts zurückgespielt, Bericht prüfen
+      if (status.state === 'interrupted') return { kind: 'bad', icon: '✕', html: t('live.row.interrupted', { bon: bon(seq), msg: `<span class="ws mono">${esc(status.message || '')}</span>` }), actions: [{ act: 'protocol', label: t('live.row.details'), cls: 'primary' }], key: 'interrupted:' + seq };
       // Abbruch durch den Runner (Antwort „Abbrechen", deploy-cancel.json, mk-live stop): Ergebnis-Zustand cancelled (CONTRACT)
       if (status.state === 'cancelled' && !dismissed['cancelledR:' + seq]) return { kind: 'info', icon: '↩', html: t('live.row.cancelledRunner', { bon: bon(seq), msg: esc(status.message || '') }), close: true, key: 'cancelledR:' + seq };
       // Zurück zu Deploy n: die Skizze folgt dem Bericht (oder konnte es nicht)
@@ -1055,7 +1143,7 @@
     const desk = (status && status.desktop) || {};
     const unsaved = aw.hasUnsavedChanges != null ? !!aw.hasUnsavedChanges : !!desk.hasUnsavedChanges;
     const realWork = aw.kind === 'unsaved' || unsaved;
-    return { unsaved, realWork, own: unsaved && !!aw.unsavedByUs, countdown: !realWork && !aw.waitingForSave && aw.countdown !== false };
+    return { unsaved, realWork, own: unsaved && !!aw.unsavedByUs, countdown: !realWork && !aw.waitingForSave && aw.countdown === true };
   }
   // Knöpfe genau aus awaiting.options, in fester Reihenfolge; Neustart in Tinte (Orange nur für Deploy), Verwerfen als Gefahr
   const AWAIT_ORDER = ['saveFirst', 'restart', 'skipRestart', 'discard', 'cancel'];
@@ -1082,7 +1170,7 @@
     // B7: Neustart nur für Updates schon installierter Visuals -> skipRestart heißt „Vorhandene Version behalten"
     const lbl = o => answerLabel(o, aw);
     const ups = Array.isArray(aw.updates) && aw.updates.length ? `<p>${esc(t('live.restart.updates', { list: aw.updates.map(u => `${u.name || '?'} ${u.from || '?'} → ${u.to || '?'}`).join(', ') }))}</p>` : '';
-    const btn = (o, cls, id) => opts.includes(o) ? `<button type="button" class="btn ${cls}" data-lv="confirm" data-arg="${o}"${id ? ` id="${id}"` : ''}${waiting && o !== 'discard' && o !== 'cancel' && o !== 'skipRestart' ? ' disabled' : ''}>${esc(lbl(o))}</button>` : '';
+    const btn = (o, cls, id) => opts.includes(o) ? `<button type="button" class="btn ${cls}" data-lv="confirm" data-arg="${esc(o)}"${id ? ` id="${id}"` : ''}${waiting && o !== 'discard' && o !== 'cancel' && o !== 'skipRestart' ? ' disabled' : ''}>${esc(lbl(o))}</button>` : '';
     if (!cs.realWork) {
       // Fall A: nichts ungespeichert. Countdown nur, wenn restart angeboten ist; der Knopf in Tinte, nicht Orange
       const cd = cs.countdown && opts.includes('restart');
@@ -1268,7 +1356,7 @@
     if (!h.length) return `<h3>${esc(t('live.lt.history'))}</h3><p class="hint" style="margin:0">${esc(t('live.lt.noHistory'))}</p>`;
     const cur = h[h.length - 1].seq; const list = h.slice().reverse();
     return `<h3>${esc(t('live.lt.history'))} <span class="r lv-mute">${esc(t('live.lt.deploys', { n: h.length }))}</span></h3><ul class="lv-hist">` + list.map(x => {
-      const bad = x.state === 'failed' || x.state === 'blocked' || x.state === 'cancelled'; const sum = [x.message, x.counts ? `${x.counts.applied || 0} ✓${x.counts.warn ? ` · ${x.counts.warn} !` : ''}${x.counts.error ? ` · ${x.counts.error} ✕` : ''}` : ''].filter(Boolean).join(' · ');
+      const bad = x.state === 'failed' || x.state === 'blocked' || x.state === 'cancelled' || x.state === 'interrupted'; const sum = [x.message, x.counts ? `${x.counts.applied || 0} ✓${x.counts.warn ? ` · ${x.counts.warn} !` : ''}${x.counts.error ? ` · ${x.counts.error} ✕` : ''}` : ''].filter(Boolean).join(' · ');
       const url = x.kitchenPng ? hist.urls[x.kitchenPng] : null;
       return `<li class="${x.seq === cur ? 'cur' : ''}" data-hseq="${esc(x.seq)}"><div class="th" data-lv="openResult" data-seq="${esc(x.seq)}" style="${url ? `background-image:url(${esc(url)})` : ''}"${x.kitchenPng ? ` data-png="${esc(x.kitchenPng)}"` : ''}></div>
         <div class="meta"><div class="top">${bonHtml(x.seq)}<span class="mono lv-mute">${esc(hhmm(x.at))}</span>${x.seq === cur ? `<span class="lv-pl ok" style="padding:0 7px;font-size:10.5px">${esc(t('live.lt.current'))}</span>` : ''}${bad ? `<span class="lv-pl" style="color:var(--bad)">${esc(has('live.state.' + x.state) ? t('live.state.' + x.state) : x.state)}</span>` : ''}${x.restoredFrom != null ? `<span class="lv-pl">↶${esc(x.restoredFrom)}</span>` : ''}${x.prepare ? `<span class="lv-pl">${esc(t('live.lt.prepareLbl'))}</span>` : ''}</div><small>${esc(sum)}</small>
@@ -1326,6 +1414,9 @@
     catch (e) { return { url: URL.createObjectURL(f), raw: true }; }
   }
   // Ergebnis laden: tiles.json und die Seitenliste sofort, Bilder nur für die angezeigte Seite (bei 23 Seiten sonst 46 Bilder auf einmal)
+  // Zahlen aus Dateien im Projektordner (tiles.json, state.json) nur als endliche Zahl > 0 in Stil und Rechnung (Review 21.12.2026, L3)
+  const num = (v, d) => { const n = +v; return isFinite(n) && n > 0 ? n : d; };
+  const rectOf = r => { r = r || {}; return { x: +r.x || 0, y: +r.y || 0, w: num(r.w, 1), h: num(r.h, 1) }; };
   async function loadResult(seq) {
     const key = resKey(seq); if (res.key === key || res.loading) return; res.loading = true;
     let tj = null; const pages = {};
@@ -1336,7 +1427,7 @@
       for (const name of names) {
         const n = nfc(name); const tp = ((tj && tj.pages) || []).find(p => p && nfc(p.name) === n);
         const entry = statusHas(seq) ? pageEntry(name) : null;
-        pages[n] = { w: (tp && tp.width) || W, h: (tp && tp.height) || H, tp, entry, time: entry && status.finishedAt ? hhmm(status.finishedAt) : '', loaded: false, raw: false };
+        pages[n] = { w: num(tp && tp.width, W), h: num(tp && tp.height, H), tp, entry, time: entry && status.finishedAt ? hhmm(status.finishedAt) : '', loaded: false, raw: false };
       }
       Object.values(res.urls).forEach(u => URL.revokeObjectURL(u));
       res.urls = {}; res.tiles = tj; res.pages = pages; res.seq = seq; res.key = key;
@@ -1364,7 +1455,7 @@
   function closeResult() { const v = $('#liveResult'); if (v) { v.hidden = true; v.innerHTML = ''; } res.open = false; blinkStop(true); const l = $('#liveLoupe'); if (l) l.hidden = true; }
   function tilesOnPage(n) {
     const tj = res.tiles || {}; const out = [];
-    Object.keys(tj.tiles || {}).forEach(id => { const x = tj.tiles[id]; if (x && nfc(x.page) === n) out.push({ id, name: x.displayName || x.title || x.kind || id, kind: x.kind, mk: x.id, rect: x.rect }); });
+    Object.keys(tj.tiles || {}).forEach(id => { const x = tj.tiles[id]; if (x && nfc(x.page) === n) out.push({ id, name: x.displayName || x.title || x.kind || id, kind: x.kind, mk: x.id, rect: rectOf(x.rect) }); });
     if (!out.length) { const pg = MK().state.pages.find(p => nfc(p.name) === n); if (pg) MK().computeAll(pg).leaves.forEach(l => { const v = l.node.visual; if (v) out.push({ id: l.node.id, name: v.title || ((MK().catalog.byId[v.kind] || {}).label) || v.kind, kind: v.kind, mk: 'mk_' + l.node.id, rect: l.rect }); }); }
     out.sort((a, b) => (a.rect.y - b.rect.y) || (a.rect.x - b.rect.x));
     return out;
@@ -1387,7 +1478,7 @@
         <div class="rl-foot" id="liveRlFoot">${seal ? `<div class="lv-accepted"><span class="lv-ck">${CHECK_SVG}</span>${esc(t('live.res.accepted', { t: hhmm(seal.at) }))}</div>` : `<button type="button" class="btn primary" data-lv="accept">${esc(t('live.res.accept'))}</button>`}</div></aside></div>`;
     renderCmp();
   }
-  function fitHtml(url, none, pg) { return `<div class="lv-fit" style="--ar:${pg.w}/${pg.h}">${url ? `<img src="${esc(url)}" alt="" draggable="false">` : `<div class="lv-none">${esc(none)}</div>`}</div>`; }
+  function fitHtml(url, none, pg) { return `<div class="lv-fit" style="--ar:${esc(num(pg.w, 16))}/${esc(num(pg.h, 9))}">${url ? `<img src="${esc(url)}" alt="" draggable="false">` : `<div class="lv-none">${esc(none)}</div>`}</div>`; }
   function cropW() { const listW = window.innerWidth >= 1700 ? 520 : (window.innerWidth <= 1100 ? 360 : 450); return Math.floor((listW - 32 - 22 - 6) / 2); }
   function cropHtml(url, pg, r, w, label) {
     let s = w / r.w; if (r.h * s > 118) s = 118 / r.h;
@@ -1419,7 +1510,7 @@
       c.innerHTML = `<div class="cmp-side"><figure class="fig" id="liveFigSk">${cs}${fitHtml(ku, noKit, pg)}</figure><figure class="fig">${cd}${pg.raw && du ? `<div class="lv-fit raw"><img src="${esc(du)}" alt="" draggable="false"></div>` : fitHtml(du, noDesk, pg)}</figure></div>`;
       tools.innerHTML = `<span>${esc(pg.raw ? t('live.res.rawTip') : t('live.res.sideTip'))}</span>`;
     } else {
-      c.innerHTML = `<div class="stack ${mode === 'diff' ? 'diff' : ''}" id="liveStack" style="--arw:${pg.w};--arh:${pg.h}">${fitHtml(ku, t('live.res.noKitchen'), pg)}<div class="top" id="liveTop">${fitHtml(du, t('live.res.noDesktop'), pg)}</div>
+      c.innerHTML = `<div class="stack ${mode === 'diff' ? 'diff' : ''}" id="liveStack" style="--arw:${esc(num(pg.w, 1920))};--arh:${esc(num(pg.h, 1080))}">${fitHtml(ku, t('live.res.noKitchen'), pg)}<div class="top" id="liveTop">${fitHtml(du, t('live.res.noDesktop'), pg)}</div>
         ${mode === 'slider' ? `${cs}<span class="lv-corner dt r">${esc(t('live.res.desktop'))}${pg.time ? ' · ' + esc(pg.time) : ''}</span><div class="handle" id="liveHandle"><span>⇔</span></div>` : ''}
         ${mode === 'fade' || mode === 'diff' ? `${cs}<span class="lv-corner dt r">${esc(t('live.res.desktop'))}${pg.time ? ' · ' + esc(pg.time) : ''}</span>` : ''}
         ${mode === 'blink' ? `<span class="blinkcap" id="liveBlinkCap">${esc(t('live.res.sketch'))}</span>` : ''}</div>`;
@@ -1461,7 +1552,7 @@
 
   // ------------------------------------------------------------------ Protokoll (alter Statusdialog, Werkstatt)
   function kv(k, v) { return `<span class="k">${esc(k)}</span><span>${v}</span>`; }
-  function tag(state) { const s = state === 'ok' ? 'applied' : state; const cls = { applied: 'ok', skipped: 'mute', warn: 'warn', error: 'bad', running: 'run', pending: 'run', awaiting: 'warn', blocked: 'warn', failed: 'bad', idle: 'mute', inactive: 'mute', planned: 'mute', cancelled: 'mute' }[s] || 'mute'; return `<span class="lv-tag lv-${cls}">${esc(has('live.state.' + state) ? t('live.state.' + state) : state)}</span>`; }
+  function tag(state) { const s = state === 'ok' ? 'applied' : state; const cls = { applied: 'ok', skipped: 'mute', warn: 'warn', error: 'bad', running: 'run', pending: 'run', awaiting: 'warn', blocked: 'warn', failed: 'bad', interrupted: 'bad', idle: 'mute', inactive: 'mute', planned: 'mute', cancelled: 'mute' }[s] || 'mute'; return `<span class="lv-tag lv-${cls}">${esc(has('live.state.' + state) ? t('live.state.' + state) : state)}</span>`; }
   function renderDialog() {
     const body = $('#dlgLiveBody'); if (!body) return;
     $('#dlgLiveP').textContent = proj ? (projectPath() || proj.path) : '';
