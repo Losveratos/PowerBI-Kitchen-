@@ -1529,10 +1529,14 @@ def add_only(nspec: dict) -> bool:
     """Stand aus einem bestehenden Projekt (Vertrag 4.x, `meta.addOnly`): nur neue Seiten
     anlegen; vorhandene Seiten, das berichtsweite Theme und die Berichtseinstellungen nie
     aendern. Gilt auch ohne das Feld, wenn eine Seite aus dem Bericht stammt (`pbir`) oder
-    aus einer Seite des Berichts gerahmt wurde (`framedFrom`), wie addOnlyOf() im Tool."""
+    aus einer Seite des Berichts gerahmt wurde (`framedFrom`), wie addOnlyOf() im Tool.
+    `meta.addOnly: false` schaltet das ab: so schreibt der Live-Modus die Spec, wenn er am
+    eigenen PBIP mit Sicherung arbeitet und eingelesene Seiten bearbeitbar bleiben sollen."""
     meta = nspec.get("meta") or {}
     if meta.get("addOnly") is True:
         return True
+    if meta.get("addOnly") is False:
+        return False
     return any(isinstance(p, dict) and (p.get("pbir") or p.get("framedFrom"))
                for p in nspec.get("pages") or [])
 

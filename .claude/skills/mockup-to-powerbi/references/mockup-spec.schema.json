@@ -64,7 +64,7 @@
         },
         "addOnly": {
           "type": "boolean",
-          "description": "Optional (ab Kitchen 0.16.0): true, wenn der Stand aus einem bestehenden Projekt kommt (eine Seite hat pbir oder framedFrom, oder der Zustand kommt aus Power BI, Rayfin oder Fabric). Bauende legen dann nur neue Seiten an: vorhandene Seiten, das Theme und die Berichtseinstellungen bleiben unverändert, keine Startseite setzen. Gibt es den Namen einer neuen Seite im Bericht schon und stammt die Seite nicht aus einem früheren Lauf, bricht der Bau mit klarer Meldung ab. Fehlt sonst. Zählt nicht zum specHash."
+          "description": "Optional (ab Kitchen 0.16.0): true, wenn der Stand aus einem bestehenden Projekt kommt (eine Seite hat pbir oder framedFrom, oder der Zustand kommt aus Power BI, Rayfin oder Fabric). Bauende legen dann nur neue Seiten an: vorhandene Seiten, das Theme und die Berichtseinstellungen bleiben unverändert, keine Startseite setzen. Gibt es den Namen einer neuen Seite im Bericht schon und stammt die Seite nicht aus einem früheren Lauf, bricht der Bau mit klarer Meldung ab. false schaltet das ausdrücklich ab (Live-Modus am eigenen PBIP mit Sicherung: eingelesene Seiten bleiben bearbeitbar). Fehlt sonst. Zählt nicht zum specHash."
         }
       },
       "additionalProperties": false,

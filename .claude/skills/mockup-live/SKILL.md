@@ -89,7 +89,7 @@ Steht `runner.state: "awaiting"`, wartet der Helfer auf `mockup/deploy-confirm.j
 | `cancel` | Deploy endet ohne Schreiben | wenn der Nutzer abbrechen will |
 | `skipRestart` | Deploy ohne Neustart: fehlendes Visual bleibt To-do, ein schon installiertes älteres bleibt in seiner Version. Bei `awaiting.updateOnly: true` heißt das im Kitchen „Vorhandene Version behalten" (`awaiting.updates` nennt alt → neu) | nach OK im Chat |
 | `saveFirst` | Helfer wartet, bis Desktop gespeichert meldet | nach OK im Chat; speichern tut der Nutzer in Desktop |
-| `restart` | Desktop-Instanz `pid` schließen, installieren, neu öffnen | nur nach ausdrücklichem OK im Chat und nur, wenn `restart` in `awaiting.options` steht. Das ist nur Fall A (Desktop ohne Ungespeichertes). Bei jeder Markierung „ungespeichert", auch `unsavedByUs: true`, bietet der Helfer kein `restart` an, nur `saveFirst`, `skipRestart`, `discard`, `cancel` (CONTRACT, Tabelle „Rückfragen") |
+| `restart` | Desktop-Instanz `pid` schließen (nur Desktop und seine eigenen Helfer wie `msmdsrv.exe`; DAX Studio, Tabular Editor, Excel laufen weiter), installieren, neu öffnen | nur nach ausdrücklichem OK im Chat und nur, wenn `restart` in `awaiting.options` steht. Das ist nur Fall A (Desktop ohne Ungespeichertes). Bei jeder Markierung „ungespeichert", auch `unsavedByUs: true`, bietet der Helfer kein `restart` an, nur `saveFirst`, `skipRestart`, `discard`, `cancel` (CONTRACT, Tabelle „Rückfragen") |
 | `discard` | Desktop trotz ungespeicherter Arbeit beenden bzw. überschreiben | **nie ohne ausdrückliches OK des Nutzers im Chat**, das den Verlust benennt („ja, verwerfen"). Vorher sagen, was verloren geht. Bei `unsavedByUs: true` vorher fragen, ob der Nutzer seit dem letzten Deploy in Desktop etwas geändert hat: ungespeicherte Änderungen nach dem Reload sieht der Helfer nicht |
 
 Regeln:
@@ -114,6 +114,11 @@ Regeln:
 | „Desktop startet nicht, bitte Desktop öffnen und anmelden" (`desktop`) | Kontodialog, gesperrter Bildschirm | Nutzer entsperrt, wählt Konto, Deploy. Dateien sind schon geschrieben |
 | „Power BI Desktop nicht gefunden (PBI_DESKTOP_PATH …)" (`desktop`) | exe-Suche gescheitert | Pfad per `Get-AppxPackage` ermitteln, Helfer mit `PBI_DESKTOP_PATH` neu starten |
 | „specHash passt nicht" (`spec`) | Spec kam nicht an, oft Ordnerfreigabe verloren | Nutzer klickt „Wieder verbinden", Deploy erneut |
+| „Nur neue Seiten (meta.addOnly): „X" gibt es im Bericht schon …" (`build`, `blocked`, Status `addOnlyConflict`) | Stand aus einem bestehenden Projekt; eine neue Seite heißt wie eine Seite im Bericht, die nicht aus dem Kitchen stammt. Nichts geschrieben | Nutzer benennt die Seite im Kitchen um, dann Deploy. Nie die fremde Seite umbenennen oder löschen |
+| To-do „… ist Altbestand. Änderungen daran … nicht in den Bericht" (`addOnly-kept`), Schritt `theme` skipped „Nur neue Seiten" | `meta.addOnly: true` (im Live-Modus nur, wenn eine Seite gerahmt ist; sonst schreibt das Kitchen `false` und eingelesene Seiten bleiben bearbeitbar): vorhandene Seiten, Theme, Seitenreihenfolge bleiben | erklären; Änderung in Desktop oder als gerahmte neue Seite |
+| Freigabe „gehört nicht zu dieser Sitzung" (Kitchen) bzw. „ohne Bindung" / „aus einer anderen Sitzung" (To-do) | Freigabe ohne `key` (alte Form, aus dem Repo) oder von einem anderen Rechner bzw. vor dem Löschen von `.state` | neu vorlegen und mit dem aktuellen `approvalKey` freigeben |
+| To-do „… trägt die GUID …, erwartet für … (GUID-Manifest …)" | `.pbiviz` in `dist/` mit fremder oder neuer GUID | nicht umgehen: Visual neu bauen (`pbiviz.json`, `visual.guid`) oder das Manifest in `visuals_install.py` bewusst anpassen |
+| Kitchen fragt „Projekt schon in einem anderen Tab verbunden" | zweiter Tab mit demselben Projekt | Nutzer entscheidet: hier übernehmen (der andere Tab trennt sich) oder abbrechen |
 | Fehler in `build` | Spec ungültig oder Konverterfehler | `python .claude/skills/mockup-to-powerbi/scripts/mockup_to_pbir.py "$P/mockup/mockup-spec.json" --validate`; Traceback = Konverter-Bug (Abschnitt 6) |
 | „pbir validate --fields: n neue Befunde" (`validate`) | Feld fehlt (dann auch `model`-To-do) oder fehlerhaftes `visual.json` | Feld: Modellweg (Abschnitt 5); Schemafehler: Konverter- oder Runner-Bug |
 | „geschützte Datei(en) verändert" (`validate`) | `report.json` o. ä. bei offenem Desktop geändert | prüfen, wer schrieb; Berichtsweites nur über „Sitzung vorbereiten" |
@@ -141,13 +146,14 @@ Quelle: `model`-To-dos und `plan.modelOps` (`id`, `kind`, `summary`, `needsAppro
 
 1. **Ohne Freigabe** laufen Format, Beschreibung und Anzeigeordner, sobald `te` gültig ist. Nur berichten.
 2. **Mit Freigabe** (`addMeasure`, `changeDax`, `rename`): im Chat je Op vorlegen: Op-ID, Ziel, DAX bzw. neuer Name, Format. Platzhalter (`<Zähler>`, `TODO`) nennen und einen Vorschlag machen, nie stillschweigend füllen. Normalweg ist der Tab **Freigaben** im Kitchen.
-3. **Erst nach ausdrücklichem OK im Chat** `mockup/model-approvals.json` in der neuen Form schreiben. Der `hash` bindet die Freigabe an den Inhalt. **Ohne Korrektur den Hash aus dem Status übernehmen, nicht selbst rechnen:** `todos[]` mit `kind: "model"` trägt je Op `id`, `hash`, `summary`, `commandLines`, `needsApproval`, dazu `opKind`, `target`, `opRef`, `after`, `newRef` (der Text nennt die fertige JSON-Zeile). `model_ops.op_hash` = sha256 über `kind`, `target` und Inhalt (`after` als JSON mit sortierten Schlüsseln, ohne Leerzeichen, bzw. neuer Name bei `rename`), durch `\n` getrennt. **Mit korrigiertem DAX** (`overrides.dax`) gilt der Hash über die korrigierte Op, sonst passt die Freigabe nie:
+3. **Erst nach ausdrücklichem OK im Chat** `mockup/model-approvals.json` in der neuen Form schreiben. Der `hash` bindet die Freigabe an den Inhalt, an den Stand im Modell davor und an diese Sitzung (Hash-Form 2, Review-Runde 2). **Ohne Korrektur den Hash aus dem Status übernehmen, nicht selbst rechnen:** `todos[]` mit `kind: "model"` trägt je Op `id`, `hash`, `summary`, `commandLines`, `needsApproval`, dazu `opKind`, `target`, `opRef`, `after`, `before`, `newRef`, `approvalKey` und `hashForm` (der Text nennt die fertige JSON-Zeile). **Jede Freigabe trägt `"key": todo["approvalKey"]`** (= `runner.approvalKey` im Status, aus `mockup/.state/approval-key.json`); ohne `key` oder mit einem anderen zählt sie nicht. Freigaben aus dem Repo, aus einer Kopie des Ordners oder von einem anderen Rechner gelten deshalb nicht: neu vorlegen, nie den Schlüssel aus einer anderen Datei übernehmen. `model_ops.op_hash(op, key)` = sha256 über `mk-approval-2`, `kind`, `target`, Inhalt (`after` als JSON mit sortierten Schlüsseln, ohne Leerzeichen, bzw. neuer Name bei `rename`), Stand davor (`before`, gleich kanonisch, sonst leer) und `key`, durch `\n` getrennt. **Mit korrigiertem DAX** (`overrides.dax`) gilt der Hash über die korrigierte Op, sonst passt die Freigabe nie:
    ```python
    import sys; sys.path.insert(0, r"<R>/mockup-live/agent"); import model_ops as MO
-   op = {"kind": todo["opKind"], "target": todo["target"], "after": todo["after"], "newRef": todo.get("newRef")}
-   h = MO.op_hash(MO.with_override_content(op, {"dax": "DIVIDE([Marge], [Umsatz])"}))
+   op = {"kind": todo["opKind"], "target": todo["target"], "after": todo["after"],
+         "before": todo.get("before"), "newRef": todo.get("newRef")}
+   h = MO.op_hash(MO.with_override_content(op, {"dax": "DIVIDE([Marge], [Umsatz])"}), todo["approvalKey"])
    ```
-   Steht `staleApproval: true`, hat sich der Vorschlag seit der Freigabe geändert: neu vorlegen. Steht `retry: true`, ist die Op gescheitert: nach Korrektur mit neuem `at` erneut freigeben. Bestehende Einträge behalten:
+   Steht `staleApproval: true`, hat sich der Vorschlag oder die Kennzahl im Modell seit der Freigabe geändert, oder die Freigabe gehört nicht zu dieser Sitzung (Grund im Text): neu vorlegen. Steht `retry: true`, ist die Op gescheitert: nach Korrektur mit neuem `at` erneut freigeben. Bestehende Einträge behalten:
    ```python
    import json, os, pathlib, datetime
    p = pathlib.Path(r"<P>/mockup/model-approvals.json")
@@ -155,12 +161,12 @@ Quelle: `model`-To-dos und `plan.modelOps` (`id`, `kind`, `summary`, `needsAppro
    d.setdefault("approvals", [])
    now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
    entry = {"id": "addMeasure:_Measures.Marge %", "hash": "<hash aus todos[] dieser Op>",
-            "by": "agent nach OK im Chat", "at": now,
+            "key": "<approvalKey aus todos[] dieser Op>", "by": "agent nach OK im Chat", "at": now,
             "overrides": {"dax": "DIVIDE([Marge], [Umsatz])"}}   # overrides nur bei korrigiertem DAX
    d["approvals"] = [a for a in d["approvals"] if a.get("id") != entry["id"]] + [entry]
    tmp = p.with_name(p.name + ".tmp"); tmp.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"); os.replace(tmp, p)
    ```
-   Die alte Form `{"ids": [...], "overrides": {...}}` führt der Helfer seit Runner 0.3.1 nicht mehr aus (To-do mit `staleApproval`, „erneut freigeben"); nur `approvals` mit `hash` schreiben. Beispiele je Form (Ziel als te-Pfad, Ziel als Op-Referenz, Umbenennung mit Rohtext) stehen in `mockup-live/CONTRACT.md`, „Modell-Freigaben, Hash".
+   Die alte Form `{"ids": [...], "overrides": {...}}` führt der Helfer seit Runner 0.3.1 nicht mehr aus (To-do mit `staleApproval`, „erneut freigeben"); nur `approvals` mit `hash` und `key` schreiben. Beispiele je Form (Ziel als te-Pfad, Ziel als Op-Referenz, mit `before`, Umbenennung mit Rohtext) stehen in `mockup-live/CONTRACT.md`, „Modell-Freigaben, Hash".
 4. Nutzer klickt **Deploy**. Eine neue Freigabe schaltet den Schnellweg „nichts geändert" ab.
 5. Danach prüfen: Schritt `model` („n angewendet"), `mockup/.state/model-applied.json`, selbst `te validate -m "$P/$N.SemanticModel" --errors-only`. Nach Umbenennungen `pbir validate "$P/$N.Report" --fields`.
 6. Nicht ausführbar bleiben neue Spalten (Power Query), schon vorhandene Kennzahlen, fehlende Tabellen. Erklären, nicht umgehen.

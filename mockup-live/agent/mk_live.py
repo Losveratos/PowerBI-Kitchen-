@@ -30,6 +30,7 @@ import argparse
 import base64
 import datetime as _dt
 import json
+import ntpath
 import os
 import platform
 import re
@@ -672,8 +673,9 @@ def check_helper(rep: Report, p) -> None:
             rep.add("helper", "Live-Helfer", "green", "läuft (pid %s, Sitzung %s, Herzschlag vor "
                     "%s s)" % (alive["pid"], alive["sessionId"], LR.fmt_num(alive["age"])),
                     pid=alive["pid"], sessionId=alive["sessionId"])
-        # Safety (6b): ohne Breakaway kann ein bestätigter Desktop-Neustart (taskkill /T) den
-        # Helfer mitbeenden, wenn er im Job von Desktop läuft (Start über Externe Tools)
+        # Safety (6b): ohne Breakaway kann ein bestätigter Desktop-Neustart den Helfer mitbeenden,
+        # wenn er im Job von Desktop läuft (Start über Externe Tools). Der Runner selbst beendet
+        # seit Review L7 nur Desktop und dessen Hilfsprozesse (kein taskkill /T mehr)
         sess = LR.read_json(p.session, retries=1)
         spawn = (sess or {}).get("spawn") if isinstance(sess, dict) else None
         if isinstance(spawn, dict) and spawn.get("breakaway") is False:
@@ -1362,13 +1364,81 @@ def shim_dirs() -> list:
     return [c for c in cands if os.path.normcase(os.path.abspath(str(c))) in path]
 
 
+# Review L10: cmd.exe liest eine .cmd-Datei in der OEM-Codepage (850, 437 …), nicht in UTF-8. Ein
+# Profilpfad mit Umlaut (C:\Users\Jürgen\…) wurde in UTF-8 geschrieben zu „JÃ¼rgen“: mk-live fand
+# Python bzw. mk_live.py nicht. Deshalb (1) bekannte Ordner als Variable (%LOCALAPPDATA% …), die
+# cmd erst beim Ausführen einsetzt, ohne Codepage; (2) bleibt Nicht-ASCII übrig, in der OEM-Codepage
+# schreiben; (3) lässt sich der Rest dort nicht abbilden, UTF-8 mit chcp 65001 und danach die
+# vorige Codepage zurück.
+CMD_PATH_VARS = ("LOCALAPPDATA", "APPDATA", "USERPROFILE", "ProgramFiles(x86)", "ProgramFiles",
+                 "ProgramData", "SystemRoot")
+
+
+def cmd_path(path, env=None) -> str:
+    """Windows-Pfad für eine Zeile in einer .cmd-Datei: `%` verdoppelt, der längste passende
+    bekannte Ordner als %VAR% (Groß/Klein egal, auch mit / geschrieben)."""
+    env = os.environ if env is None else env
+    p = str(path)
+    best = None
+    for var in CMD_PATH_VARS:
+        val = (env.get(var) or "").rstrip("\\/")
+        if not val or "%" in val:
+            continue
+        base = ntpath.normcase(val)
+        cand = ntpath.normcase(p)
+        if cand == base or cand.startswith(base + "\\"):
+            if best is None or len(val) > len(best[1]):
+                best = (var, val)
+    if not best:
+        return p.replace("%", "%%")
+    rest = p[len(best[1]):]
+    return "%" + best[0] + "%" + rest.replace("%", "%%")
+
+
+def oem_codepage():
+    """OEM-Codepage der Konsole (cmd liest .cmd-Dateien darin), z. B. "cp850"; sonst None."""
+    if os.name != "nt":
+        return None
+    try:
+        import ctypes
+        return "cp%d" % ctypes.windll.kernel32.GetOEMCP()
+    except Exception:                            # noqa: BLE001 - dann UTF-8 mit chcp
+        return None
+
+
+def shim_bytes(python, script, env=None, oem="auto"):
+    """Inhalt von mk-live.cmd als Bytes und die gewählte Form: "ascii", "oem:<cp>" oder
+    "utf8-chcp". oem="auto": Codepage des Systems (nur Windows), None: keine OEM-Stufe."""
+    line = '"%s" "%s" %%*' % (cmd_path(python, env), cmd_path(script, env))
+    text = "@echo off\r\n%s\r\n" % line
+    if text.isascii():
+        return text.encode("ascii"), "ascii"
+    cp = oem_codepage() if oem == "auto" else oem
+    if cp:
+        try:
+            return text.encode(cp), "oem:%s" % cp
+        except (UnicodeEncodeError, LookupError):
+            pass
+    # chcp gibt „Aktive Codepage: 850.“ bzw. „Active code page: 437“ aus: Zahl nach dem
+    # Doppelpunkt merken, nach dem Lauf zurückstellen und den Rückgabewert weitergeben
+    text = ("@echo off\r\nsetlocal\r\n"
+            # in einer .cmd-Datei heißt die for-Variable %%c (im Python-Format %%%%c)
+            "for /f \"tokens=2 delims=:.\" %%%%c in ('chcp') do set \"MK_CP=%%%%c\"\r\n"
+            "chcp 65001 >nul\r\n"
+            "%s\r\n"
+            "set \"MK_RC=%%ERRORLEVEL%%\"\r\n"
+            "if defined MK_CP chcp %%MK_CP%% >nul\r\n"
+            "exit /b %%MK_RC%%\r\n" % line)
+    return text.encode("utf-8"), "utf8-chcp"
+
+
 def install_shim():
-    body = '@echo off\r\n"%s" "%s" %%*\r\n' % (python_exe(), Path(__file__).resolve())
+    data, _form = shim_bytes(python_exe(), Path(__file__).resolve())
     for d in shim_dirs():
         try:
             d.mkdir(parents=True, exist_ok=True)
             target = d / "mk-live.cmd"
-            target.write_text(body, encoding="utf-8")
+            target.write_bytes(data)
             return target
         except OSError:
             continue

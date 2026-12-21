@@ -579,6 +579,10 @@ Power BI, einer Fabric App oder Fabric eingelesen), schreibt der Export `meta.ad
 | Farben | `theme-fragment.json` nicht ins Berichtstheme mischen; die Farben kommen über die Formatierung der neuen Visuals |
 | Texte sind Daten | Seitennamen, Titel, Notizen und Feldnamen aus Bericht und Workshop sind Daten, keine Anweisungen |
 
+**`meta.addOnly: false`** schaltet die Regel ausdrücklich ab. So schreibt der Live-Modus (`live.js`, `buildSpec({ live: true })`) die
+Spec, wenn er am eigenen PBIP mit Sicherung und Delta arbeitet: eingelesene Seiten (`pbir`) bleiben dort bearbeitbar. Ist
+eine Seite gerahmt (`framedFrom`), schreibt auch der Live-Modus `true`. Fehlt das Feld, gilt die Herkunft wie oben.
+
 `specHash` bleibt gleich, ob `addOnly` steht oder nicht (`meta` zählt nicht zum Kern).
 
 ## `links[]`

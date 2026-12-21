@@ -5,6 +5,9 @@
      L3   Seitengröße und Kachel-Rechtecke aus kitchen/<seq>/tiles.json landen nur als Zahl im Stil (kein HTML-Einschleusen)
      L10b Countdown vor dem Neustart nur bei awaiting.countdown === true
      L5   Zustand interrupted: rote Bandzeile mit der Meldung des Runners, Deploy-Knopf als Fehler
+   Runde 2 (21.12.2026): MK.state wirft bzw. setPages liefert false: Toast, kein halber Stand im Kitchen und im Live-Band;
+     L9 Freigabe-Hash Form 2 (before, Bindungsschlüssel), Gegenprobe gegen model_ops in Python;
+     L10 nur ein verbundener Tab je Projekt (navigator.locks, ohne locks über localStorage)
 
    Aufruf:  node mockup-live/tests/live_js.test.js      (Port 8746, mit MK_LIVE_TEST_PORT änderbar)
    Braucht Playwright mit Chromium (wie tests/mockup). Dauer rund 30 s. */
@@ -265,6 +268,188 @@ const FOREIGN = () => {
       S.ok(row.proto && !row.retry, 'Details statt „Erneut versuchen" (erst den Bericht prüfen)', JSON.stringify(row));
       S.ok(!row.pwn, 'Meldung escaped', JSON.stringify(row));
       S.ok(row.chip === 'error', 'Deploy-Knopf zeigt Fehler', row.chip);
+      S.ok(!errors.length, 'keine Seitenfehler', errors.join(' | '));
+      await ctx.close();
+    }
+    // ------------------------------------------------------------------ Runde 2: MK.state wirft, setPages liefert false
+    const BREAK_STATE = () => {
+      window.__toasts = []; const t0 = MK.toast; MK.toast = (m, ms) => { window.__toasts.push(String(m)); return t0(m, ms); };
+      const d = Object.getOwnPropertyDescriptor(MK, 'state');
+      Object.defineProperty(MK, 'state', { configurable: true, enumerable: true, get: d.get, set() { throw new Error('Stand kaputt'); } });
+    };
+    S.section('R2 · MK.state wirft beim Laden der Skizze aus dem Ordner');
+    {
+      const { ctx, page, errors } = await fresh(browser, server.url);
+      const f = await page.evaluate(FOREIGN);
+      const raw = JSON.stringify(f.spec);
+      await page.evaluate(r => window.__fs.write('mockup/mockup-spec.json', r), raw);
+      await page.evaluate(BREAK_STATE);
+      await page.evaluate(() => { window.__conn = window.MK_LIVE.connect(); });
+      await waitFor(page, () => { const d = document.getElementById('dlgAsk'); return !!(d && d.open); });
+      await page.click('#dlgAskFoot [data-ask="0"]');
+      await page.evaluate(() => window.__conn);
+      const r = await page.evaluate(() => ({ connected: window.MK_LIVE.info().connected, name: MK.state.name, page: MK.state.pages[0].name, toasts: window.__toasts }));
+      S.ok(!r.connected && r.name !== 'Fremdprojekt' && r.page !== 'Fremdseite', 'Laden scheitert: nicht verbunden, geöffnete Skizze bleibt', JSON.stringify(r));
+      S.ok(r.toasts.some(x => /Stand kaputt/.test(x)), 'Toast nennt den Fehler', r.toasts.join(' | '));
+      await sleep(1200);
+      S.ok((await page.evaluate(() => window.__fs.read('mockup/mockup-spec.json'))) === raw, 'Spec im Ordner unverändert');
+      S.ok(!errors.length, 'keine Seitenfehler', errors.join(' | '));
+      await ctx.close();
+    }
+    S.section('R2 · MK.state wirft bei „Zurück zu Deploy n"');
+    {
+      const { ctx, page, errors } = await fresh(browser, server.url, { fn: () => localStorage.setItem('mockupkitchen.live.v1', JSON.stringify({ Demo: { seq: 3, real: 2 } })) });
+      await page.evaluate(() => {
+        const st = JSON.parse(JSON.stringify(MK.state)); st.name = 'StandVon1';
+        window.__fs.write('mockup/kitchen/1/state.json', JSON.stringify(st));
+        window.__fs.write('mockup/agent-status.json', JSON.stringify({ contract: 1, seq: 3, state: 'applied', finishedAt: new Date().toISOString(), message: 'zurück',
+          restored: { fromBackup: 1, source: 2, spec: '.state/specs/1.json' }, runner: { heartbeatAt: new Date().toISOString(), state: 'idle', pid: 1, version: 'test', projectPath: '/x/Proj' } }));
+      });
+      const before = await page.evaluate(() => MK.state.name);
+      await page.evaluate(BREAK_STATE);
+      await page.evaluate(() => window.MK_LIVE.connect());
+      await page.evaluate(() => window.MK_LIVE.poll());
+      const ok = await waitFor(page, () => { const r = document.getElementById('liveBandRow'); return !!(r && !r.hidden && /nicht übernehmen/.test(r.textContent)); });
+      const r = await page.evaluate(() => ({ name: MK.state.name, real: window.MK_LIVE.info().real, restored: window.MK_LIVE.info().restored, toasts: window.__toasts, row: (document.getElementById('liveBandRow') || {}).textContent }));
+      S.ok(ok && r.restored && r.restored.ok === false, 'Bandzeile: Skizze ließ sich nicht übernehmen', JSON.stringify(r));
+      S.ok(r.name === before && r.real === 2, 'Skizze und letzter Deploy unverändert (kein halber Stand)', JSON.stringify(r));
+      S.ok(r.toasts.some(x => /Stand kaputt/.test(x)), 'Toast nennt den Fehler', r.toasts.join(' | '));
+      S.ok(!errors.length, 'keine Seitenfehler', errors.join(' | '));
+      await ctx.close();
+    }
+    for (const mode of ['false', 'throw']) {
+      S.section('R2 · Layout aus dem Bericht: setPages ' + (mode === 'false' ? 'liefert false' : 'wirft'));
+      const { ctx, page, errors } = await fresh(browser, server.url);
+      const before = await page.evaluate(m => {
+        window.__fs.write('Demo.Report/definition.pbir', '{}');
+        window.__toasts = []; const t0 = MK.toast; MK.toast = (x, ms) => { window.__toasts.push(String(x)); return t0(x, ms); };
+        MK.askYes = async () => true;
+        window.MK_PBIR = { readDir: async () => ({ pages: [{ name: 'Kaputt' }], warnings: [] }),
+          applyTo: (mk, r) => { mk.state.spacing.margin = 77; mk.state.design.tile = 'xx'; mk.state.chrome.header.title = 'Fremd'; if (m === 'throw') throw new Error('setPages kaputt'); return mk.setPages(r.pages, {}); } };
+        const S0 = MK.state; return JSON.stringify({ sp: S0.spacing, de: S0.design, ch: S0.chrome, pg: S0.pages.length, cur: S0.cur });
+      }, mode);
+      await page.evaluate(() => window.MK_LIVE.connect());
+      const r = await page.evaluate(() => { const S0 = MK.state; return { now: JSON.stringify({ sp: S0.spacing, de: S0.design, ch: S0.chrome, pg: S0.pages.length, cur: S0.cur }), toasts: window.__toasts, connected: window.MK_LIVE.info().connected }; });
+      S.ok(r.now === before, 'Abstände, Gestaltung, Rahmen und Seiten wie vorher', r.now.slice(0, 200));
+      const want = mode === 'false' ? /keine brauchbare Seite/ : /setPages kaputt/;
+      S.ok(r.toasts.some(x => want.test(x)) && !r.toasts.some(x => /Layout übernommen/.test(x)), 'Toast nennt den Grund, kein „Layout übernommen"', r.toasts.join(' | '));
+      S.ok(r.connected && (await page.evaluate(() => window.__fs.read('mockup/baseline-spec.json'))) === null, 'verbunden, keine Grundlinie geschrieben');
+      S.ok(!errors.length, 'keine Seitenfehler', errors.join(' | '));
+      await ctx.close();
+    }
+    // ------------------------------------------------------------------ Runde 2: add-only, Namenskonflikt als eigene Bandzeile
+    S.section('R2 · add-only: Seitenname schon im Bericht');
+    {
+      const { ctx, page, errors } = await fresh(browser, server.url, { fn: () => localStorage.setItem('mockupkitchen.live.v1', JSON.stringify({ Demo: { seq: 3, real: 2 } })) });
+      await page.evaluate(() => window.__fs.write('mockup/agent-status.json', JSON.stringify({ contract: 1, seq: 3, state: 'blocked', finishedAt: new Date().toISOString(),
+        message: 'Nur neue Seiten (meta.addOnly): „Übersicht" gibt es im Bericht schon',
+        addOnlyConflict: { pages: [{ page: 'Übersicht <img src=x id=pwn5 onerror="window.__pwned=5">', reportName: 'Übersicht', folder: 'f00' }] },
+        steps: [{ id: 'build', state: 'error', msg: 'Nur neue Seiten (meta.addOnly)' }], todos: [],
+        runner: { heartbeatAt: new Date().toISOString(), state: 'idle', pid: 1, version: 'test', projectPath: '/x/Proj' } })));
+      await page.evaluate(() => window.MK_LIVE.connect());
+      await page.evaluate(() => window.MK_LIVE.poll());
+      const ok = await waitFor(page, () => { const r = document.getElementById('liveBandRow'); return !!(r && !r.hidden && /schon im Bericht/.test(r.textContent)); });
+      const row = await page.evaluate(() => { const r = document.getElementById('liveBandRow'); return { txt: r.textContent, proto: !!r.querySelector('[data-lv="protocol"]'), retry: !!r.querySelector('[data-lv="retry"]'), pwn: !!document.getElementById('pwn5') || !!window.__pwned }; });
+      S.ok(ok && /Übersicht/.test(row.txt) && /umbenennen/.test(row.txt), 'eigene Bandzeile nennt die Seite und den Ausweg', row.txt && row.txt.slice(0, 200));
+      S.ok(row.proto && !row.retry, 'nur Details, kein „Erneut versuchen"', JSON.stringify(row));
+      S.ok(!row.pwn, 'Seitenname escaped', JSON.stringify(row));
+      S.ok(!errors.length, 'keine Seitenfehler', errors.join(' | '));
+      await ctx.close();
+    }
+    // ------------------------------------------------------------------ Runde 2, L9: Freigabe-Hash mit before und Bindung
+    S.section('R2 · L9 Freigabe gebunden an Sitzung, Hash mit Stand davor');
+    {
+      const crypto = require('crypto'); const sha = x => crypto.createHash('sha256').update(x, 'utf8').digest('hex');
+      const K = '0123456789abcdef0123456789abcdef'; const id = 'changeDax:_Measures.AC';
+      const after = { expression: 'SUM(F[Amount]) * 1.19' }; const before = { expression: 'SUM(F[Amount])' };
+      const hRunner = sha(['mk-approval-2', 'changeDax', '_Measures/AC', JSON.stringify(after), JSON.stringify(before), K].join('\n'));
+      const todo = { kind: 'model', id, ref: '_Measures.AC', needsApproval: true, hash: hRunner, opKind: 'changeDax', target: '_Measures/AC', opRef: '_Measures.AC',
+        after, before, approvalKey: K, hashForm: 'mk-approval-2', summary: 'DAX von „AC" ändern', text: 'x' };
+      const stat = (key, t) => JSON.stringify({ contract: 1, seq: 2, state: 'applied', finishedAt: new Date(Date.now() - 60000).toISOString(), todos: [t],
+        runner: Object.assign({ heartbeatAt: new Date().toISOString(), state: 'idle', pid: 1, version: 'test', projectPath: '/x/Proj' }, key ? { approvalKey: key } : {}) });
+      const { ctx, page, errors } = await fresh(browser, server.url, { fn: () => localStorage.setItem('mockupkitchen.live.v1', JSON.stringify({ Demo: { seq: 2, real: 2 } })) });
+      await page.evaluate(a => { window.__fs.write('mockup/agent-status.json', a.st); window.__fs.write('mockup/model-approvals.json', JSON.stringify({ approvals: [{ id: a.id, hash: a.h, by: 'Repo', at: '2026-12-01T10:00:00+01:00' }] })); },
+        { st: stat(K, todo), id, h: hRunner });
+      await page.evaluate(() => window.MK_LIVE.connect());
+      await page.evaluate(() => window.MK_LIVE.poll());
+      const st0 = await page.evaluate(i => window.MK_LIVE.approvalState(i), id);
+      S.ok(st0 && st0.k === 'stale' && st0.unbound, 'Freigabe ohne key (etwa aus dem Repo): veraltet, „nicht diese Sitzung"', JSON.stringify(st0));
+      // bearbeitetes DAX: das Kitchen rechnet Form 2 selbst; der Runner (model_ops.approval_hashes) muss denselben Hash kennen
+      const dax2 = 'SUM(F[Amount]) * 1.2';
+      const hk = await page.evaluate(a => window.MK_LIVE.hashFor(a.t, a.d), { t: todo, d: dax2 });
+      const want = sha(['mk-approval-2', 'changeDax', '_Measures.AC', JSON.stringify({ expression: dax2 }), JSON.stringify(before), K].join('\n'));
+      S.ok(hk.src === 'kitchen' && hk.hash === want, 'Kitchen-Hash Form 2: Ziel aus der ID, after mit DAX, before, Schlüssel', JSON.stringify(hk));
+      let py = null;
+      try {
+        const code = 'import json,sys; sys.path.insert(0, sys.argv[1]); import model_ops as MO; a = json.loads(sys.argv[2]); ' +
+          'print(json.dumps(sorted(MO.approval_hashes(a["op"], {"dax": a["dax"]}, a["key"]))))';
+        const op = { kind: 'changeDax', ref: '_Measures.AC', target: '_Measures/AC', table: '_Measures', after, before };
+        py = JSON.parse(require('child_process').execFileSync('python3', ['-I', '-c', code, path.join(__dirname, '..', 'agent'), JSON.stringify({ op, dax: dax2, key: K })], { encoding: 'utf8' }));
+      } catch (e) { py = null; }
+      if (py) S.ok(py.includes(hk.hash), 'Runner (model_ops.approval_hashes) nimmt den Kitchen-Hash an', JSON.stringify(py));
+      else S.skipped('python3 nicht aufrufbar, Gegenprobe mit model_ops übersprungen');
+      const hSame = await page.evaluate(a => window.MK_LIVE.hashFor(a.t, a.t.after.expression), { t: todo });
+      S.ok(hSame.src === 'runner' && hSame.hash === hRunner, 'unbearbeitet: Hash des Runners aus dem To-do', JSON.stringify(hSame));
+      // Freigeben im Kitchen schreibt key mit, danach gilt sie
+      await page.evaluate(i => window.MK_LIVE.approve(i), id);
+      const file = JSON.parse(await page.evaluate(() => window.__fs.read('mockup/model-approvals.json')));
+      const e = (file.approvals || []).find(x => x.id === id) || {};
+      S.ok(e.key === K && e.hash === hRunner, 'Freigabe trägt key und Hash des Runners', JSON.stringify(e));
+      const st1 = await page.evaluate(i => window.MK_LIVE.approvalState(i), id);
+      S.ok(st1 && st1.k === 'approved', 'mit passendem key: freigegeben', JSON.stringify(st1));
+      // fremder key (anderer Rechner): wieder veraltet
+      await page.evaluate(a => { window.__fs.write('mockup/model-approvals.json', JSON.stringify({ approvals: [{ id: a.id, hash: a.h, key: 'f'.repeat(32), by: 'x', at: new Date().toISOString() }] })); }, { id, h: hRunner });
+      await page.evaluate(async () => { window.MK_LIVE.disconnect(); await window.MK_LIVE.connect(); await window.MK_LIVE.poll(); });
+      const st2 = await page.evaluate(i => window.MK_LIVE.approvalState(i), id);
+      S.ok(st2 && st2.k === 'stale' && st2.unbound, 'fremder key: veraltet', JSON.stringify(st2));
+      // älterer Runner ohne Schlüssel: Form 1, Freigabe ohne key
+      const old = Object.assign({}, todo); delete old.approvalKey; delete old.hashForm; delete old.before;
+      const h1 = await page.evaluate(a => { window.__fs.write('mockup/agent-status.json', a.st); return window.MK_LIVE.poll().then(() => window.MK_LIVE.hashFor(a.t, a.d)); }, { st: stat(null, old), t: old, d: dax2 });
+      S.ok(h1.hash === sha(['changeDax', '_Measures.AC', JSON.stringify({ expression: dax2 })].join('\n')), 'Runner ohne Schlüssel: Hash-Form 1 wie bisher', JSON.stringify(h1));
+      S.ok(!errors.length, 'keine Seitenfehler', errors.join(' | '));
+      await ctx.close();
+    }
+    // ------------------------------------------------------------------ Runde 2, L10: ein Tab je Projekt
+    for (const mode of ['locks', 'ohne locks']) {
+      S.section('R2 · L10 ein verbundener Tab je Projekt (' + mode + ')');
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'de-DE' });
+      if (mode !== 'locks') await ctx.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'locks', { configurable: true, get() { return undefined; } }); } catch (e) { /* egal */ } });
+      await ctx.addInitScript(INIT);
+      const errors = [];
+      const tab = async () => {
+        const pg = await ctx.newPage(); pg.on('pageerror', e => errors.push(e.message));
+        await pg.goto(server.url + 'mockup-kitchen.html?live=1', { waitUntil: 'load' });
+        await pg.waitForFunction(() => window.MK && window.MK_LIVE && window.MK_EXPORT && window.MK_LIVE.supported);
+        await pg.evaluate(p => { window.__fs.write('Demo.pbip', p); window.__toasts = []; const t0 = MK.toast; MK.toast = (m, ms) => { window.__toasts.push(String(m)); return t0(m, ms); }; }, PBIP);
+        return pg;
+      };
+      const a = await tab(); const b = await tab();
+      S.ok(mode === 'locks' ? await a.evaluate(() => !!navigator.locks) : await a.evaluate(() => !navigator.locks), 'Testaufbau: navigator.locks ' + (mode === 'locks' ? 'da' : 'fehlt'));
+      await a.evaluate(() => window.MK_LIVE.connect());
+      S.ok(await a.evaluate(() => window.MK_LIVE.info().connected), 'Tab A verbunden');
+      await b.evaluate(() => { window.__conn = window.MK_LIVE.connect(); });
+      const asked = await waitFor(b, () => { const d = document.getElementById('dlgAsk'); return !!(d && d.open && /anderen Tab/.test(d.textContent)); });
+      S.ok(asked, 'Tab B: Rückfrage „schon in einem anderen Tab verbunden"');
+      if (asked) await b.click('#dlgAskFoot [data-ask="1"]');
+      await b.evaluate(() => window.__conn);
+      const rb = await b.evaluate(() => ({ c: window.MK_LIVE.info().connected, t: window.__toasts }));
+      S.ok(!rb.c && rb.t.some(x => /bleibt im anderen Tab/.test(x)), 'Abbrechen: B nicht verbunden, A bleibt', JSON.stringify(rb));
+      S.ok(await a.evaluate(() => window.MK_LIVE.info().connected), 'A weiter verbunden');
+      await b.evaluate(() => { window.__conn = window.MK_LIVE.connect(); });
+      if (await waitFor(b, () => { const d = document.getElementById('dlgAsk'); return !!(d && d.open); })) await b.click('#dlgAskFoot [data-ask="0"]');
+      await b.evaluate(() => window.__conn);
+      S.ok(await b.evaluate(() => window.MK_LIVE.info().connected), 'Hier übernehmen: B verbunden');
+      const gone = await waitFor(a, () => !window.MK_LIVE.info().connected, null, 9000);
+      const ta = await a.evaluate(() => window.__toasts);
+      S.ok(gone && ta.some(x => /in einem anderen Tab verbunden/.test(x)), 'A trennt sich und sagt es', JSON.stringify(ta));
+      await b.evaluate(() => window.MK_LIVE.disconnect());
+      await a.evaluate(() => { window.__conn = window.MK_LIVE.connect(); });
+      await a.evaluate(() => window.__conn);
+      S.ok(await a.evaluate(() => window.MK_LIVE.info().connected) && !(await a.evaluate(() => { const d = document.getElementById('dlgAsk'); return !!(d && d.open); })), 'nach Trennen in B: A verbindet ohne Rückfrage');
+      await a.evaluate(() => window.MK_LIVE.disconnect());
+      await a.evaluate(() => { window.__conn = window.MK_LIVE.connect(); });
+      await a.evaluate(() => window.__conn);
+      S.ok(await a.evaluate(() => window.MK_LIVE.info().connected), 'derselbe Tab verbindet erneut ohne Rückfrage (eigene Sperre frei)');
       S.ok(!errors.length, 'keine Seitenfehler', errors.join(' | '));
       await ctx.close();
     }

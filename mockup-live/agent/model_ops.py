@@ -64,6 +64,83 @@ class TeError(Exception):
     """`te` fehlt, ist abgelaufen oder lieferte Unbrauchbares."""
 
 
+# --------------------------------------------------------------------------- Windows-Skripte
+# Review L8: Ein .cmd/.bat läuft unter Windows immer durch cmd.exe. Dort trennt `&` Befehle,
+# `%…%` und `!…!` werden ersetzt, `"` schaltet das Quoting um. Seitennamen, Pfade und DAX gehen
+# als Argumente hinaus; ein Seitenname „Umsatz & calc" würde sonst einen zweiten Befehl
+# starten. Deshalb: npm-Shims (und gleich gebaute Skript-Shims) auflösen und den Einstieg
+# direkt starten; sonst jedes Argument in Anführungszeichen und Zeichen, die cmd.exe auch
+# darin auswertet, ablehnen. Echte .exe laufen als Argumentliste ohne Shell.
+
+class ShimError(Exception):
+    """Ein Aufruf über cmd.exe wäre mit diesen Argumenten nicht sicher."""
+
+
+SHIM_EXTS = (".cmd", ".bat")
+CMD_UNSAFE = frozenset('"%!')
+# Einstieg im Shim: "%dp0%\node_modules\pkg\bin\cli.js" (cmd-shim), "%~dp0\node_modules\…"
+# (ältere npm-Form) oder "%~dp0fake_te.py" (Test-Shims dieses Repos)
+_SHIM_TARGET_RX = re.compile(r'"%(?:~dp0|dp0%)\\?([^"%\r\n]+?\.(?:[cm]?js|py))"', re.I)
+
+
+def shim_target(path) -> list | None:
+    """Befehlspraefix ohne cmd.exe für einen Skript-Shim: [node, Einstieg.js] bzw.
+    [python, Einstieg.py], oder None, wenn die Datei kein solcher Shim ist. node: node.exe
+    neben dem Shim (wie npm), sonst node im PATH; Python: der laufende Interpreter."""
+    p = Path(str(path))
+    if p.suffix.lower() not in SHIM_EXTS or not p.is_file():
+        return None
+    try:
+        text = p.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    if len(text) > 20000:                        # npm-Shims sind wenige hundert Byte
+        return None
+    for m in _SHIM_TARGET_RX.finditer(text):
+        rel = [x for x in re.split(r"[\\/]+", m.group(1)) if x]
+        script = p.parent.joinpath(*rel).resolve() if rel else None
+        if not script or not script.is_file():
+            continue
+        if script.suffix.lower() == ".py":
+            import sys as _sys
+            return [_sys.executable, str(script)]
+        local = p.parent / "node.exe"
+        node = str(local) if local.is_file() else shutil.which("node")
+        if node:
+            return [node, str(script)]
+    return None
+
+
+def cmd_quote(arg: str) -> str:
+    """Ein Argument für cmd.exe und die C-Laufzeit: immer in Anführungszeichen, Backslashes
+    vor dem schließenden Anführungszeichen verdoppelt. Nur für Argumente ohne CMD_UNSAFE."""
+    return '"' + re.sub(r"(\\+)$", r"\1\1", arg) + '"'
+
+
+def safe_argv(argv):
+    """Aufruf vorbereiten (Review L8). argv[0] ein Skript-Shim (.cmd/.bat mit node- bzw.
+    Python-Einstieg): [node|python, Einstieg, Argumente …], ohne cmd.exe. Ein anderes .cmd/.bat:
+    unter Windows eine Befehlszeile mit jedem Argument in Anführungszeichen; enthält ein Argument
+    ", %, ! oder ein Steuerzeichen, ShimError. Alles andere unverändert (Liste, keine Shell)."""
+    argv = [str(a) for a in argv]
+    if not argv or Path(argv[0]).suffix.lower() not in SHIM_EXTS:
+        return argv
+    direct = shim_target(argv[0])
+    if direct:
+        return direct + argv[1:]
+    bad = [a for a in argv[1:] if (CMD_UNSAFE & set(a)) or any(ord(c) < 32 for c in a)]
+    if bad:
+        raise ShimError(
+            "%s ist ein Windows-Skript, das cmd.exe ausführt, und kein npm-Shim mit node-"
+            "Einstieg. Ein Argument enthält Zeichen, die cmd.exe auch in Anführungszeichen "
+            "auswertet (\", %%, ! oder Zeilenumbruch): %s. Nicht ausgeführt. Abhilfe: das "
+            "Programm direkt angeben (.exe bzw. node <Einstieg.js>) oder den Namen ändern."
+            % (Path(argv[0]).name, _tail(bad[0], 80)))
+    if os.name != "nt":
+        return argv
+    return " ".join(cmd_quote(a) for a in argv)
+
+
 # --------------------------------------------------------------------------- te-Aufruf
 
 def resolve_te(te=None) -> list | None:
@@ -92,7 +169,11 @@ def _run(prefix: list, args: list, timeout: int = 300) -> dict:
     argv = list(prefix) + [str(a) for a in args]
     t0 = time.time()
     try:
-        cp = subprocess.run(argv, capture_output=True, timeout=timeout,
+        call = safe_argv(argv)                   # Review L8: kein cmd.exe mit DAX und Namen
+    except ShimError as exc:
+        return {"argv": argv, "code": 126, "out": "", "err": str(exc), "ms": 0}
+    try:
+        cp = subprocess.run(call, capture_output=True, timeout=timeout,
                             stdin=subprocess.DEVNULL,
                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
                             if os.name == "nt" else 0)
@@ -429,8 +510,9 @@ def _op(kind, ref, table, name, summary, *, approval, action=None, executable=Tr
 
 
 def plan(spec: dict, model_dir, *, te=None, probe=True, report_dir=None,
-         dialect: str | None = None) -> list:
-    """Ops aus der Kitchen-Spec. Schreibt nichts.
+         dialect: str | None = None, approval_key: str = "") -> list:
+    """Ops aus der Kitchen-Spec. Schreibt nichts. approval_key: Bindungsschlüssel der
+    Freigaben (Review L9, .state/approval-key.json des Runners), geht in `hash` ein.
 
     Liest die ROH-Spec (fields[].formatWish/formatWishString/daxComment/renameInModel/
     alias, newFields[]). probe=True und te verfuegbar: aktuelle Werte ueber `te ls`
@@ -606,28 +688,51 @@ def plan(spec: dict, model_dir, *, te=None, probe=True, report_dir=None,
         op["commands"] = render(op["action"], model_dir, dialect) \
             if op["action"] and not empty_dax else []
         op["commandLines"] = [command_line(c) for c in op["commands"]]
-        op["hash"] = op_hash(op)
+        op["hash"] = op_hash(op, approval_key)
     return ops
 
 
 # --------------------------------------------------------------------------- Freigabe-Hash
+
+# Review L9 (21.12.2026): Hash-Form 2. Neu im Hash sind der Stand VOR der Op (`before`) und
+# der Bindungsschlüssel der Freigaben (Projekt + Rechner, .state/approval-key.json). Die erste
+# Zeile nennt die Form, damit ein Hash der alten Form nie zufällig passt.
+HASH_FORM = "mk-approval-2"
+
+
+def _canon(obj) -> str:
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
 
 def op_content(op: dict) -> str:
     """Inhalt einer Op für den Freigabe-Hash: `after` als kanonisches JSON (Schlüssel
     sortiert, ohne Leerzeichen, Unicode unverändert), bei Umbenennungen `newRef`, sonst ""."""
     after = op.get("after")
     if isinstance(after, dict) and after:
-        return json.dumps(after, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        return _canon(after)
     if op.get("newRef"):
         return str(op["newRef"])
     return ""
 
 
-def op_hash(op: dict) -> str:
-    """sha256 (hex) über kind, target und Inhalt, je durch einen Zeilenumbruch getrennt.
-    Eine Freigabe in model-approvals.json gilt nur, solange dieser Hash gleich bleibt
-    (geänderter DAX-Vorschlag, anderes Format, anderes Ziel: erneut freigeben)."""
-    text = "%s\n%s\n%s" % (op.get("kind") or "", op.get("target") or "", op_content(op))
+def op_before(op: dict) -> str:
+    """Stand vor der Op für den Freigabe-Hash (Review L9): `before` als kanonisches JSON wie
+    op_content, sonst "" (addMeasure, rename). Ändert jemand die Kennzahl im Modell zwischen
+    Freigabe und Deploy (anderes DAX, anderes Format), passt die Freigabe nicht mehr."""
+    before = op.get("before")
+    if isinstance(before, dict) and before:
+        return _canon(before)
+    return ""
+
+
+def op_hash(op: dict, key: str = "") -> str:
+    """sha256 (hex, UTF-8) über sechs Zeilen: HASH_FORM, kind, target, Inhalt (`after` bzw.
+    `newRef`), Stand davor (`before`) und Bindungsschlüssel `key`, je durch einen Zeilenumbruch
+    getrennt. Eine Freigabe in model-approvals.json gilt nur, solange dieser Hash gleich bleibt
+    (geänderter DAX-Vorschlag, anderes Format, anderes Ziel, Kennzahl im Modell inzwischen
+    geändert, andere Sitzung: erneut freigeben)."""
+    text = "\n".join((HASH_FORM, op.get("kind") or "", op.get("target") or "",
+                      op_content(op), op_before(op), key or ""))
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
@@ -652,14 +757,15 @@ def with_override_content(op: dict, ov: dict | None) -> dict:
     return out
 
 
-def approval_hashes(op: dict, ov: dict | None = None) -> set:
+def approval_hashes(op: dict, ov: dict | None = None, key: str = "") -> set:
     """Hashes, unter denen eine Freigabe diese Op (mit ihrer Korrektur) deckt: target als
     te-Pfad (`target`, so rechnet op_hash) oder als Referenz aus der Op-ID (`ref`, so rechnet
-    das Kitchen 0.6 mit targetOf(id)). Beides bezeichnet dieselbe Op."""
+    das Kitchen mit targetOf(id)). Beides bezeichnet dieselbe Op. `before` bleibt, wie es ist
+    (eine Korrektur ändert nur das Ziel), key = Bindungsschlüssel (Review L9)."""
     base = with_override_content(op, ov)
-    out = {op_hash(base)}
+    out = {op_hash(base, key)}
     if op.get("ref") and op.get("ref") != op.get("target"):
-        out.add(op_hash(dict(base, target=op["ref"])))
+        out.add(op_hash(dict(base, target=op["ref"]), key))
     return out
 
 
@@ -905,5 +1011,6 @@ def apply(ops: list, model_dir, approved_ids=(), *, te=None, overrides: dict | N
 
 __all__ = ["te_available", "te_dialect", "plan", "apply", "fields_exist", "validate",
            "model_index", "render", "te_path", "split_path", "expiry_from_text",
-           "dax_suggestion", "op_hash", "op_content", "approval_hashes",
-           "with_override_content", "FORMAT_WISH", "TeError"]
+           "dax_suggestion", "op_hash", "op_content", "op_before", "approval_hashes",
+           "HASH_FORM", "with_override_content", "FORMAT_WISH", "TeError", "ShimError",
+           "safe_argv", "shim_target"]

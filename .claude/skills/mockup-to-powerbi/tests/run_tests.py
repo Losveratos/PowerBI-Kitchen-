@@ -2638,6 +2638,14 @@ def review_d_tests(res: Results, tmp: Path):
               and not M.kept_page(n, n["pages"][1]))
     plain = M.upgrade(M.load(FIXTURES / "v3-typo-filter.json"))
     res.check("addOnly · ohne Herkunft kein addOnly", not M.add_only(plain))
+    live_off = json.loads(json.dumps(base))
+    live_off["meta"]["addOnly"] = False
+    live_off["pages"][0]["pbir"] = {"page": "p1_uebersicht"}
+    spec_lo = _write_spec(tmp / "d-live-off.json", live_off)
+    code_lo, _, err_lo = run([conv, str(spec_lo), "--validate"])
+    n_lo = M.upgrade(M.load(spec_lo))
+    res.check("addOnly · meta.addOnly false (Live) schaltet die Herkunft ab, Seite bleibt bearbeitbar",
+              code_lo == 0 and not M.add_only(n_lo) and not M.kept_page(n_lo, n_lo["pages"][0]), err_lo[-200:])
     res.check("addOnly · specHash unabhängig von addOnly/framedFrom",
               M.spec_hash(M.load(spec_ao)) == M.spec_hash(M.load(FIXTURES / "v3-typo-filter.json")))
     rep = tmp / "d-Alt.Report"
