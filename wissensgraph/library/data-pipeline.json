@@ -3,29 +3,29 @@
  "name": "Data Pipeline",
  "typ": "tool",
  "slug": "data-pipeline",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/data-pipeline.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/data-pipeline.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/data-pipeline.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/data-pipeline.json",
  "dokumente_gesamt": 10,
- "kernaussagen_gesamt": 13,
- "mit_kernaussagen": 10,
+ "kernaussagen_gesamt": 20,
+ "mit_kernaussagen": 13,
  "aliase": [
   "Pipelines",
   "Data Factory",
   "Pipeline"
  ],
- "einordnung": "User Data Functions ermöglichen es, Business Logic zu implementieren und zu kapseln und sie anschließend in einem Lakehouse, einer Data Pipeline und einem Warehouse wiederzuverwenden. (Stand 2025-04) Die neue Variable Library kann sowohl in Dataflows bzw. Data Pipelines als auch im CI/CD-Kontext genutzt werden, um workspace-spezifische Zielwerte für Variablen abzulegen. (Stand 2025-04) Shortcut Transformations wandeln CSV-, JSON- oder Parquet-Dateien direkt im Shortcut in Delta-Tabellen um, ohne separate ETL-Strecke.",
+ "einordnung": "Die Datenpipeline dient nicht nur dem Massenimport, sondern später auch der Orchestrierung der gesamten Lösung. (Stand 2024-08) User Data Functions ermöglichen es, Business Logic zu implementieren und zu kapseln und sie anschließend in einem Lakehouse, einer Data Pipeline und einem Warehouse wiederzuverwenden. (Stand 2025-04) Die neue Variable Library kann sowohl in Dataflows bzw. Data Pipelines als auch im CI/CD-Kontext genutzt werden, um workspace-spezifische Zielwerte für Variablen abzulegen. (Stand 2025-04)",
  "nachbarn": [
   {
    "id": "tool:dataflow",
    "name": "Dataflow",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 28,
+   "gemeinsame_segmente": 31,
    "beleg": "so eine Datenpipeline zu nehmen und die zwei Dataflows hintereinander zu hängen",
    "datei": "dataflow.md"
   },
@@ -34,7 +34,7 @@
    "name": "Dataflow",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 28,
+   "gemeinsame_segmente": 31,
    "beleg": "Bei Dataflus geht's garantiert.",
    "datei": "dataflow.md"
   },
@@ -43,7 +43,7 @@
    "name": "Dataflow",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 28,
+   "gemeinsame_segmente": 31,
    "beleg": "ich kann Dataflow nehmen und in der Pipeline einbauen",
    "datei": "dataflow.md"
   },
@@ -52,7 +52,7 @@
    "name": "Notebook",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 33,
+   "gemeinsame_segmente": 36,
    "beleg": "wenn ich aus der Pipeline heraus das anlege, dann geht's",
    "datei": "notebook.md"
   },
@@ -61,7 +61,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 42,
+   "gemeinsame_segmente": 55,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -70,7 +70,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 36,
+   "gemeinsame_segmente": 43,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -79,81 +79,81 @@
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 27,
+   "gemeinsame_segmente": 37,
    "beleg": "",
    "datei": "lakehouse.md"
-  },
-  {
-   "id": "tool:sql",
-   "name": "SQL",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 24,
-   "beleg": "",
-   "datei": "sql.md"
   },
   {
    "id": "tool:warehouse",
    "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 23,
+   "gemeinsame_segmente": 34,
    "beleg": "",
    "datei": "warehouse.md"
+  },
+  {
+   "id": "tool:sql",
+   "name": "SQL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 33,
+   "beleg": "",
+   "datei": "sql.md"
   },
   {
    "id": "tool:workspace",
    "name": "Workspace",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 22,
+   "gemeinsame_segmente": 29,
    "beleg": "",
    "datei": "workspace.md"
-  },
-  {
-   "id": "topic:reporting",
-   "name": "Reporting",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 20,
-   "beleg": "",
-   "datei": "reporting.md"
   },
   {
    "id": "tool:onelake",
    "name": "OneLake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 18,
+   "gemeinsame_segmente": 24,
    "beleg": "",
    "datei": "onelake.md"
   },
   {
-   "id": "tool:direct-lake",
-   "name": "Direct Lake",
+   "id": "topic:reporting",
+   "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 15,
+   "gemeinsame_segmente": 23,
    "beleg": "",
-   "datei": "direct-lake.md"
+   "datei": "reporting.md"
   },
   {
    "id": "tool:fabric-capacity",
    "name": "Fabric Capacity",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 15,
+   "gemeinsame_segmente": 22,
    "beleg": "",
    "datei": "fabric-capacity.md"
   },
   {
-   "id": "topic:performance",
-   "name": "Performance",
+   "id": "tool:direct-lake",
+   "name": "Direct Lake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
+   "gemeinsame_segmente": 18,
    "beleg": "",
-   "datei": "performance.md"
+   "datei": "direct-lake.md"
+  },
+  {
+   "id": "tool:azure",
+   "name": "Azure",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 17,
+   "beleg": "",
+   "datei": "azure.md"
   }
  ],
  "kernaussagen": [
@@ -185,6 +185,15 @@
    "aussage": "Eine Connection für Notebooks lässt sich aktuell nicht direkt unter Connections anlegen, sondern nur über den Umweg einer Data Pipeline."
   },
   {
+   "typ": "Fakt",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 1296,
+   "zeit": "21:36",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=1296s",
+   "aussage": "Ein Team mit fünf Personen nutzt eine F2-Kapazität, um Daten aus paginierten APIs wie HubSpot zentral zusammenzuführen."
+  },
+  {
    "typ": "Empfehlung",
    "dokument": "BI Thinkers Talk nr.67",
    "dokument_id": "yt:G8s96sHUHac",
@@ -201,6 +210,33 @@
    "zeit": "43:22",
    "url": "https://www.youtube.com/watch?v=G8s96sHUHac&t=2602s",
    "aussage": "Für Business Central existiert kein direkter Connector für Fabric-Pipelines, weshalb der Zugriff stattdessen über einen OData-basierten Dataflow mit Service Principal erfolgen muss."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 1201,
+   "zeit": "20:01",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=1201s",
+   "aussage": "Bei nur fünf Dateien ist Copy-Paste schneller als ein parametrisierter Ladeprozess."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 1327,
+   "zeit": "22:07",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=1327s",
+   "aussage": "Bei sehr vielen Dateien, etwa 100, würde man die Tabellen auflisten und iterieren oder das Notebook über die Pipeline mehrfach mit Parametern starten."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 1950,
+   "zeit": "32:30",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=1950s",
+   "aussage": "Eine Lade-Pipeline sollte nach einem Fehler dort wieder aufsetzen können, wo er auftrat, statt bei großen Datenmengen von vorne zu beginnen."
   },
   {
    "typ": "Meinung",
@@ -228,6 +264,33 @@
    "zeit": "30:09",
    "url": "https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=1809s",
    "aussage": "Die neue Variable Library kann sowohl in Dataflows bzw. Data Pipelines als auch im CI/CD-Kontext genutzt werden, um workspace-spezifische Zielwerte für Variablen abzulegen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 520,
+   "zeit": "08:40",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=520s",
+   "aussage": "Die Datenpipeline dient nicht nur dem Massenimport, sondern später auch der Orchestrierung der gesamten Lösung."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 901,
+   "zeit": "15:01",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=901s",
+   "aussage": "Vorerfahrung mit Azure, insbesondere Azure Data Factory, ist ein großer Vorteil für die Arbeit mit Fabric-Pipelines."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 1852,
+   "zeit": "30:52",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1852s",
+   "aussage": "Für Big-Data-Szenarien sind Notebooks laut Michael Tenner häufig die beste Wahl; Pipelines eignen sich eher für kleinere Datenmengen und Self-Service-Ansätze."
   },
   {
    "typ": "Empfehlung",
@@ -278,10 +341,10 @@
  "dokumente": [
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.279,
+   "anteil": 0.26,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
@@ -291,7 +354,7 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Workload-Landkarte%20%28Stand%202026%29",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Umzug%3A%20gef%C3%BChrt%2C%20aber%20kein%20Knopfdruck",
      "sekunde": null
     },
     {
@@ -305,7 +368,7 @@
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.194,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -405,7 +468,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.088,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -430,7 +493,7 @@
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.077,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -443,10 +506,10 @@
   },
   {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.066,
+   "anteil": 0.058,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
@@ -456,12 +519,12 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Operationen%2C%20die%20NICHT%20foldet",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Auto-Binding",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Hover%20f%C3%BCr%20Details",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Apps%2C%20Pipelines%20und%20Git%20im%20Alltag",
      "sekunde": null
     }
    ]

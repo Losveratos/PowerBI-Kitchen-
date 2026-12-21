@@ -3,21 +3,21 @@
  "name": "Tabular Editor",
  "typ": "tool",
  "slug": "tabular-editor",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/tabular-editor.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/tabular-editor.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/tabular-editor.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/tabular-editor.json",
- "dokumente_gesamt": 5,
- "kernaussagen_gesamt": 5,
- "mit_kernaussagen": 4,
+ "dokumente_gesamt": 14,
+ "kernaussagen_gesamt": 7,
+ "mit_kernaussagen": 5,
  "aliase": [
   "TabularEditor",
   "Tabular-Editor"
  ],
- "einordnung": "Ein Tabular-Modell im SQL Server der Standard Edition ist auf 16 GB Arbeitsspeicher begrenzt, was bei Überschreitung ein Enterprise-Lizenzthema auslöst. (Stand 2026-01) Der Power BI Fixer bietet im Notebook eine alternative Oberfläche ähnlich Tabular Editor, um Measures und DAX-Ausdrücke direkt am Semantic Model zu bearbeiten und zu formatieren. (Stand 2026-04) Ein Perspective Editor und ein Translation Editor stehen in Power BI Desktop nativ nicht zur Verfügung und erfordern sonst Drittanbieter-Tools wie Tabular Editor. (Stand 2026-04)",
+ "einordnung": "Ein Tabular-Modell im SQL Server der Standard Edition ist auf 16 GB Arbeitsspeicher begrenzt, was bei Überschreitung ein Enterprise-Lizenzthema auslöst. (Stand 2026-01) Für Object Level Security gibt es in Power BI Desktop keine Oberfläche, deshalb wird der Tabular Editor genutzt. (Stand 2025-06) Die OLS-Tabellenberechtigung lässt sich für Tabellen und Spalten setzen, für Measures findet man diese Einstellung nicht. (Stand 2025-06)",
  "nachbarn": [
   {
    "id": "tool:composite-models",
@@ -42,9 +42,27 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
+   "gemeinsame_segmente": 19,
    "beleg": "",
    "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:analysis-services",
+   "name": "Analysis Services",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 18,
+   "beleg": "",
+   "datei": "analysis-services.md"
+  },
+  {
+   "id": "tool:dax",
+   "name": "DAX",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 14,
+   "beleg": "",
+   "datei": "dax.md"
   },
   {
    "id": "topic:performance",
@@ -56,103 +74,85 @@
    "datei": "performance.md"
   },
   {
-   "id": "tool:dax",
-   "name": "DAX",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
-   "beleg": "",
-   "datei": "dax.md"
-  },
-  {
-   "id": "tool:power-bi-desktop",
-   "name": "Power BI Desktop",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "power-bi-desktop.md"
-  },
-  {
-   "id": "topic:visualisierung",
-   "name": "Visualisierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
-   "beleg": "",
-   "datei": "visualisierung.md"
-  },
-  {
-   "id": "tool:premium",
-   "name": "Premium",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
-   "beleg": "",
-   "datei": "premium.md"
-  },
-  {
-   "id": "tool:directquery",
-   "name": "DirectQuery",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
-   "beleg": "",
-   "datei": "directquery.md"
-  },
-  {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 11,
    "beleg": "",
    "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "tool:tmdl",
+   "name": "TMDL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 11,
+   "beleg": "",
+   "datei": "tmdl.md"
   },
   {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 10,
    "beleg": "",
    "datei": "reporting.md"
   },
   {
-   "id": "topic:sternschema",
-   "name": "Sternschema",
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 10,
    "beleg": "",
-   "datei": "sternschema.md"
+   "datei": "visualisierung.md"
   },
   {
-   "id": "tool:dax-studio",
-   "name": "DAX Studio",
+   "id": "tool:pbip",
+   "name": "PBIP",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 9,
    "beleg": "",
-   "datei": "dax-studio.md"
-  },
-  {
-   "id": "topic:lizenzen",
-   "name": "Lizenzen",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "lizenzen.md"
+   "datei": "pbip.md"
   },
   {
    "id": "topic:row-level-security",
    "name": "Row-Level Security",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 9,
    "beleg": "",
    "datei": "row-level-security.md"
+  },
+  {
+   "id": "topic:sicherheit",
+   "name": "Sicherheit",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "sicherheit.md"
+  },
+  {
+   "id": "tool:power-bi-desktop",
+   "name": "Power BI Desktop",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "power-bi-desktop.md"
+  },
+  {
+   "id": "tool:git",
+   "name": "Git",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "git.md"
   }
  ],
  "kernaussagen": [
@@ -185,6 +185,24 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.63",
+   "dokument_id": "yt:9VX4-lLa0EI",
+   "sekunde": 2628,
+   "zeit": "43:48",
+   "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI&t=2628s",
+   "aussage": "Für Object Level Security gibt es in Power BI Desktop keine Oberfläche, deshalb wird der Tabular Editor genutzt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.63",
+   "dokument_id": "yt:9VX4-lLa0EI",
+   "sekunde": 2704,
+   "zeit": "45:04",
+   "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI&t=2704s",
+   "aussage": "Die OLS-Tabellenberechtigung lässt sich für Tabellen und Spalten setzen, für Measures findet man diese Einstellung nicht."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Microsoft Power BI Einführung | Florian Wiefel | Hans-Ulrik Harnisch | M365 Summit Mai 2022",
    "dokument_id": "yt:Z8vpSSOmG24",
    "sekunde": 1405,
@@ -204,26 +222,126 @@
  ],
  "dokumente": [
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
    "abdeckung": "nur-text",
-   "anteil": 0.066,
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:mockupkitchen-post",
+   "titel": "MockupKitchen: vom Whiteboard zur Power-BI-Seite",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.111,
+   "url": "https://datenwgknowledgekitchen.com/mockupkitchen-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Neu%20in%20v0.15.0",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:Ot9vSKZabVE",
+   "titel": "BI Thinkers Talk nr.78",
+   "datum": "2026-06-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.056,
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE",
+   "sprungmarken": [
+    {
+     "label": "17:52",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=1072s",
+     "sekunde": 1072
+    },
+    {
+     "label": "37:04",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=2224s",
+     "sekunde": 2224
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.049,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=3.%20Bidirektional%20sparsam",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=10%20%C2%B7%20Erweitert%20%26%20%2AExterne%20Tools%2A",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=OLS-Einrichtung%20%C2%B7%20Weg%201%3A%20TMDL%20view%20%28ohne%20Zusatz-Tool%29",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=TE2%20vs.%20TE3",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Community%20%C2%B7%20SQLBI%20%26%20Tools",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:power-bi-on-claude",
+   "titel": "Power BI on Claude",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.049,
+   "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Power%20BI%20on%20Claude%20%C2%B7%20Master%20Class",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Kommandozeile",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:mockupkitchen-doku",
+   "titel": "MockupKitchen byDatenWG: Dokumentation",
+   "datum": "2026-12-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.038,
+   "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#:~:text=13%20%C2%B7%20Grenzen",
      "sekunde": null
     }
    ]
@@ -244,10 +362,55 @@
    ]
   },
   {
+   "id": "page:mockupkitchen-doku_en",
+   "titel": "MockupKitchen byDatenWG — Documentation",
+   "datum": "2026-12-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.037,
+   "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=13%20%C2%B7%20Limits",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20fabscan%20nicht%20tut",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20fabscan%20does%20not%20do",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:0FPA1k5YiTs",
    "titel": "Power BI Deep Dive: DAX UDF + TMDL",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.033,
    "url": "https://www.youtube.com/watch?v=0FPA1k5YiTs",
    "sprungmarken": [
@@ -259,11 +422,26 @@
    ]
   },
   {
+   "id": "yt:9VX4-lLa0EI",
+   "titel": "BI Thinkers Talk nr.63",
+   "datum": "2025-06-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.028,
+   "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI",
+   "sprungmarken": [
+    {
+     "label": "42:15",
+     "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI&t=2535s",
+     "sekunde": 2535
+    }
+   ]
+  },
+  {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.031,
+   "anteil": 0.024,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
@@ -280,21 +458,6 @@
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=XMLA%20%E2%80%94%20der%20Enterprise-Zugang",
      "sekunde": null
-    }
-   ]
-  },
-  {
-   "id": "yt:9VX4-lLa0EI",
-   "titel": "BI Thinkers Talk nr.63",
-   "datum": "2025-06-01",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 0.028,
-   "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI",
-   "sprungmarken": [
-    {
-     "label": "42:15",
-     "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI&t=2535s",
-     "sekunde": 2535
     }
    ]
   }

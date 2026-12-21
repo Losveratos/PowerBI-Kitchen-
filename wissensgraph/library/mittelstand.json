@@ -3,29 +3,29 @@
  "name": "Mittelstand",
  "typ": "thema",
  "slug": "mittelstand",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/mittelstand.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/mittelstand.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/mittelstand.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/mittelstand.json",
- "dokumente_gesamt": 18,
- "kernaussagen_gesamt": 9,
- "mit_kernaussagen": 7,
+ "dokumente_gesamt": 22,
+ "kernaussagen_gesamt": 18,
+ "mit_kernaussagen": 12,
  "aliase": [
   "KMU",
   "mittelständisch",
   "Mittelständler"
  ],
- "einordnung": "Ein mittelständisches Dienstleistungsunternehmen beauftragte Peter Gluchowski 1988 mit einem System zur Erfassung von Warenströmen zwischen Automobilherstellern und Gießereien und zur Erstellung von Auswertungen. (Stand 2026-05) Mittelstandsunternehmen wird empfohlen, mit KI schnell und günstig das nachzuholen, was Konzerne vor zwei Jahren gemacht haben, statt sechsstellige Individualsoftware-Projekte zu beauftragen. (Stand 2026-08) Für kleinere und mittelständische Unternehmen wird empfohlen, eine Fabric-F2-Kapazität zu kaufen, da sie besser sei als eine reine Excel- oder SharePoint-Lösung. (Stand 2025-07)",
+ "einordnung": "Ein mittelständisches Dienstleistungsunternehmen beauftragte Peter Gluchowski 1988 mit einem System zur Erfassung von Warenströmen zwischen Automobilherstellern und Gießereien und zur Erstellung von Auswertungen. (Stand 2026-05) AXRO hat ein Team von knapp 30 Leuten, das sich um Data und Tech kümmert. (Stand 2025-07) AXRO ist mit klassischen Druckerpatronen groß geworden und hat in der Coronazeit stärker auf Hardware wie Headsets und Gaming-Zubehör umgestellt. (Stand 2025-07)",
  "nachbarn": [
   {
    "id": "topic:lizenzen",
    "name": "Lizenzen",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 12,
+   "gemeinsame_segmente": 20,
    "beleg": "",
    "datei": "lizenzen.md"
   },
@@ -34,9 +34,36 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 13,
    "beleg": "",
    "datei": "ki.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "reporting.md"
+  },
+  {
+   "id": "tool:deneb",
+   "name": "Deneb",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 10,
+   "beleg": "",
+   "datei": "deneb.md"
+  },
+  {
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 10,
+   "beleg": "",
+   "datei": "visualisierung.md"
   },
   {
    "id": "tool:microsoft-fabric",
@@ -48,15 +75,6 @@
    "datei": "microsoft-fabric.md"
   },
   {
-   "id": "tool:deneb",
-   "name": "Deneb",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "deneb.md"
-  },
-  {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
@@ -66,22 +84,22 @@
    "datei": "power-bi.md"
   },
   {
-   "id": "topic:reporting",
-   "name": "Reporting",
+   "id": "topic:open-source",
+   "name": "Open Source",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 7,
    "beleg": "",
-   "datei": "reporting.md"
+   "datei": "open-source.md"
   },
   {
-   "id": "topic:visualisierung",
-   "name": "Visualisierung",
+   "id": "topic:governance",
+   "name": "Governance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 6,
    "beleg": "",
-   "datei": "visualisierung.md"
+   "datei": "governance.md"
   },
   {
    "id": "tool:fabric-capacity",
@@ -93,13 +111,22 @@
    "datei": "fabric-capacity.md"
   },
   {
-   "id": "topic:governance",
-   "name": "Governance",
+   "id": "tool:excel",
+   "name": "Excel",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 5,
    "beleg": "",
-   "datei": "governance.md"
+   "datei": "excel.md"
+  },
+  {
+   "id": "topic:sicherheit",
+   "name": "Sicherheit",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "sicherheit.md"
   },
   {
    "id": "tool:warehouse",
@@ -111,13 +138,13 @@
    "datei": "warehouse.md"
   },
   {
-   "id": "topic:sicherheit",
-   "name": "Sicherheit",
+   "id": "topic:schulung",
+   "name": "Schulung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 4,
    "beleg": "",
-   "datei": "sicherheit.md"
+   "datei": "schulung.md"
   },
   {
    "id": "topic:datenmodellierung",
@@ -127,36 +154,18 @@
    "gemeinsame_segmente": 3,
    "beleg": "",
    "datei": "datenmodellierung.md"
-  },
-  {
-   "id": "topic:performance",
-   "name": "Performance",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "performance.md"
-  },
-  {
-   "id": "tool:excel",
-   "name": "Excel",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "excel.md"
-  },
-  {
-   "id": "tool:sap",
-   "name": "SAP",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "sap.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 1968,
+   "zeit": "32:48",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1968s",
+   "aussage": "Je kleiner die Firma, desto besser laut Arthur im Trend die Adoption von KI, wobei er Pauschalisierung für schwierig hält."
+  },
   {
    "typ": "Empfehlung",
    "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
@@ -164,7 +173,34 @@
    "sekunde": 2806,
    "zeit": "46:46",
    "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=2806s",
-   "aussage": "Mittelstandsunternehmen wird empfohlen, mit KI schnell und günstig das nachzuholen, was Konzerne vor zwei Jahren gemacht haben, statt sechsstellige Individualsoftware-Projekte zu beauftragen."
+   "aussage": "Dem Mittelstand wird empfohlen, mit KI das nachzuholen, was Konzerne vor zwei Jahren gemacht haben, schneller und billiger."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 2732,
+   "zeit": "45:32",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=2732s",
+   "aussage": "Auch kleinere Unternehmen können heute mit KI-Unterstützung das bauen, wofür Konzerne vor einigen Jahren große Projekte brauchten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 769,
+   "zeit": "12:49",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=769s",
+   "aussage": "Der deutsche Mittelstand wird eher auf Anbieter wie Microsoft zurückgreifen, statt eine eigene Chatplattform mit allen Modellen zu bauen, während First Mover sich eigene Plattformen aufbauen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 1369,
+   "zeit": "22:49",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=1369s",
+   "aussage": "Laut einem gehörten Podcast gehen Teile des kleineren Mittelstands direkt mit Claude auf Databricks, statt Power BI zu nutzen."
   },
   {
    "typ": "Fakt",
@@ -210,6 +246,51 @@
    "zeit": "13:05",
    "url": "https://www.youtube.com/watch?v=6WhWLcuFvZE&t=785s",
    "aussage": "Layher beobachtet, dass deutschsprachige Unternehmen regulatorische Anforderungen häufig übertreiben und pauschal auf alle Unternehmensbereiche anwenden, auch wo der Gesetzgeber das nicht verlangt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 3739,
+   "zeit": "1:02:19",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=3739s",
+   "aussage": "Im Video wird die Meinung vertreten, dass sich Sternschema und Fabric auch für kleine Unternehmen lohnen und viele Probleme dadurch gar nicht erst entstehen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 44,
+   "zeit": "00:44",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=44s",
+   "aussage": "AXRO hat ein Team von knapp 30 Leuten, das sich um Data und Tech kümmert."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 93,
+   "zeit": "01:33",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=93s",
+   "aussage": "AXRO ist mit klassischen Druckerpatronen groß geworden und hat in der Coronazeit stärker auf Hardware wie Headsets und Gaming-Zubehör umgestellt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 125,
+   "zeit": "02:05",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=125s",
+   "aussage": "AXRO baut seine Middleware komplett selbst auf, weil Selbermachen und Selbstverstehen zur DNA des Unternehmens gehören."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 334,
+   "zeit": "05:34",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=334s",
+   "aussage": "AXRO hat vor Jahren ein eigenes Data Warehouse passend zum alten ERP entwickelt und sieht sich bei den Datengrundlagen dadurch vielen Unternehmen voraus."
   },
   {
    "typ": "Empfehlung",
@@ -261,31 +342,6 @@
    ]
   },
   {
-   "id": "page:visual-standards-rechner",
-   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
-   "datum": "2026-09-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.295,
-   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Voreinstellungen%20%28Auswahl%2C%20min%20%C2%B7%20wahrscheinlich%20%C2%B7%20max%29",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.12%20%28Paket%20C2%29%3A%20sieben%20Anforderungen%2C%20sechs%20Red%20Flags%2C%20vier%20neue%20Ausgaben",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Modellunsicherheit%20je%20Ansatz%20%28v0.12%29",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:DFw664hd1IE",
    "titel": "LogiMAT Arena Atrium 2026 | Expert Forum - Supply Chain Risiko Management",
    "datum": "2026-04-01",
@@ -307,6 +363,31 @@
      "label": "06:24",
      "url": "https://www.youtube.com/watch?v=DFw664hd1IE&t=384s",
      "sekunde": 384
+    }
+   ]
+  },
+  {
+   "id": "page:visual-standards-rechner",
+   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.225,
+   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Voreinstellungen%20%28Auswahl%2C%20min%20%C2%B7%20wahrscheinlich%20%C2%B7%20max%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.12%20%28Paket%20C2%29%3A%20sieben%20Anforderungen%2C%20sechs%20Red%20Flags%2C%20vier%20neue%20Ausgaben",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.14%3A%20Report-Klassen%20und%20IBCS-Pflicht",
+     "sekunde": null
     }
    ]
   },
@@ -339,7 +420,7 @@
    "id": "yt:KwySyTxW_EI",
    "titel": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
    "datum": "2023-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.1,
    "url": "https://www.youtube.com/watch?v=KwySyTxW_EI",
    "sprungmarken": [
@@ -379,7 +460,7 @@
    "id": "yt:s3CveEVoDvo",
    "titel": "Von Patronen zu Prozessen (nur Ton)",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.095,
    "url": "https://www.youtube.com/watch?v=s3CveEVoDvo",
    "sprungmarken": [
@@ -392,6 +473,26 @@
      "label": "06:03",
      "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=363s",
      "sekunde": 363
+    }
+   ]
+  },
+  {
+   "id": "yt:8emp-Fwo9fU",
+   "titel": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.074,
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU",
+   "sprungmarken": [
+    {
+     "label": "28:09",
+     "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1689s",
+     "sekunde": 1689
+    },
+    {
+     "label": "31:25",
+     "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1885s",
+     "sekunde": 1885
     }
    ]
   },
@@ -436,10 +537,25 @@
    ]
   },
   {
+   "id": "page:monte-carlo-kosten-je-viewer",
+   "titel": "Wie stark schwanken die Kosten je Viewer, und woran liegt es?",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.067,
+   "url": "https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:d3HdhRe_nK8",
    "titel": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.059,
    "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8",
    "sprungmarken": [
@@ -476,10 +592,30 @@
    ]
   },
   {
+   "id": "page:whitepaper-ki-entwicklung-roi",
+   "titel": "Zehn Tage bis zum marktfähigen Stand (Langfassung)",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.043,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=B.2%20Kapitalwertorientiert%3A%20DCF%2C%20Jahr%20f%C3%BCr%20Jahr",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=B.3%20Lizenzpreisanalogie%20%28Relief%20from%20Royalty%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:9wl_PLvgvyc",
    "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
    "datum": "2025-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.043,
    "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
    "sprungmarken": [
@@ -547,6 +683,21 @@
      "label": "48:17",
      "url": "https://www.youtube.com/watch?v=4VVNDNusq4U&t=2897s",
      "sekunde": 2897
+    }
+   ]
+  },
+  {
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.023,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
+   "sprungmarken": [
+    {
+     "label": "47:46",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=2866s",
+     "sekunde": 2866
     }
    ]
   },

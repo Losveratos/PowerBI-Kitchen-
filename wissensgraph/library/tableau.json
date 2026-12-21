@@ -3,19 +3,28 @@
  "name": "Tableau",
  "typ": "tool",
  "slug": "tableau",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/tableau.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/tableau.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/tableau.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/tableau.json",
  "dokumente_gesamt": 17,
- "kernaussagen_gesamt": 1,
- "mit_kernaussagen": 1,
+ "kernaussagen_gesamt": 4,
+ "mit_kernaussagen": 4,
  "aliase": [],
- "einordnung": "Eine breite, gejointe Tabelle funktioniert werkzeugübergreifend mit Power BI, Tableau und anderen Reporting-Tools, was zu ihrer Verbreitung beiträgt. (Stand 2026-01)",
+ "einordnung": "In einem geschilderten Fall war Tableau damals zu teuer (Einzellizenz rund 70 Dollar), weshalb Power BI die logischere Wahl war. (Stand 2025-08) Der frühere Fokus lag laut Gespräch auf Tableau, das wegen seiner Highlighting-Funktion geschätzt wird. (Stand 2021-09) Bei Geodaten sind die Karten mit Azure Maps ein Fortschritt, aber nach Ioannis' Eindruck noch nicht so gut wie die Kartenvisualisierungen in Tableau. (Stand 2025-10)",
  "nachbarn": [
+  {
+   "id": "tool:power-bi",
+   "name": "Power BI",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 16,
+   "beleg": "Tableau war damals einfach zu teuer",
+   "datei": "power-bi.md"
+  },
   {
    "id": "tool:power-bi",
    "name": "Power BI",
@@ -107,6 +116,33 @@
    "zeit": "05:55",
    "url": "https://www.youtube.com/watch?v=hbUYMyqb6r8&t=355s",
    "aussage": "Eine breite, gejointe Tabelle funktioniert werkzeugübergreifend mit Power BI, Tableau und anderen Reporting-Tools, was zu ihrer Verbreitung beiträgt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 1651,
+   "zeit": "27:31",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1651s",
+   "aussage": "Bei Geodaten sind die Karten mit Azure Maps ein Fortschritt, aber nach Ioannis' Eindruck noch nicht so gut wie die Kartenvisualisierungen in Tableau."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 221,
+   "zeit": "03:41",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=221s",
+   "aussage": "In einem geschilderten Fall war Tableau damals zu teuer (Einzellizenz rund 70 Dollar), weshalb Power BI die logischere Wahl war."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Visual Analytics with Power BI",
+   "dokument_id": "yt:UxE0DPnLgIg",
+   "sekunde": 214,
+   "zeit": "03:34",
+   "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg&t=214s",
+   "aussage": "Der frühere Fokus lag laut Gespräch auf Tableau, das wegen seiner Highlighting-Funktion geschätzt wird."
   }
  ],
  "dokumente": [
@@ -159,7 +195,7 @@
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.077,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -174,7 +210,7 @@
    "id": "yt:UxE0DPnLgIg",
    "titel": "Visual Analytics with Power BI",
    "datum": "2021-09-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.067,
    "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg",
    "sprungmarken": [
@@ -189,7 +225,7 @@
    "id": "yt:SSUpe1JON9Y",
    "titel": "The Power of User Groups",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.05,
    "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y",
    "sprungmarken": [
@@ -204,7 +240,7 @@
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.047,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [
@@ -244,7 +280,7 @@
    "id": "yt:9wl_PLvgvyc",
    "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
    "datum": "2025-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.043,
    "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
    "sprungmarken": [
@@ -289,7 +325,7 @@
    "id": "yt:0FPA1k5YiTs",
    "titel": "Power BI Deep Dive: DAX UDF + TMDL",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.033,
    "url": "https://www.youtube.com/watch?v=0FPA1k5YiTs",
    "sprungmarken": [
@@ -304,7 +340,7 @@
    "id": "yt:d3HdhRe_nK8",
    "titel": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8",
    "sprungmarken": [
@@ -319,7 +355,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -364,7 +400,7 @@
    "id": "yt:VD1N68Fhoco",
    "titel": "BI Thinkers Talk nr.68",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.025,
    "url": "https://www.youtube.com/watch?v=VD1N68Fhoco",
    "sprungmarken": [
@@ -379,7 +415,7 @@
    "id": "yt:_Vh5fDfHWz4",
    "titel": "Daten-WG Special: Power BI vs. Qlik -part2",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4",
    "sprungmarken": [

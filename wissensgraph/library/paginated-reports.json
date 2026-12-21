@@ -3,22 +3,22 @@
  "name": "Paginated Reports",
  "typ": "tool",
  "slug": "paginated-reports",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/paginated-reports.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/paginated-reports.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/paginated-reports.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/paginated-reports.json",
- "dokumente_gesamt": 4,
- "kernaussagen_gesamt": 2,
- "mit_kernaussagen": 2,
+ "dokumente_gesamt": 7,
+ "kernaussagen_gesamt": 6,
+ "mit_kernaussagen": 5,
  "aliase": [
   "Paginierte Berichte",
   "Report Builder",
   "Paginated Report"
  ],
- "einordnung": "Bei diesem gemeinsamen Aftercon-Projekt ging es unter anderem darum, paginierte Berichte per Power Automate in den Bericht einzubinden. (Stand 2025-05) Die Intelligence Sheets von Lumel könnten in klassischem, tabellarisch geprägtem Finanz- und Controlling-Reporting Paginated Reports in einigen Fällen ersetzen.",
+ "einordnung": "Der Web-Editor für paginierte Berichte ist allgemein verfügbar und laut Tenner deutlich besser als der lokale Editor. (Stand 2026-12) Paginierte Berichte haben weiterhin Anhänger: Die Hälfte der Besucher der Daten-WG hielt sie in einer Folgeumfrage für relevant. (Stand 2026-12) Auf der Aftercon bauten Teilnehmende gemeinsam eine Writeback-Anwendung, indem sie Wissen zu Power Automate, paginierten Berichten und Eingabefunktion im Power-BI-Bericht aufteilten. (Stand 2025-03)",
  "nachbarn": [
   {
    "id": "topic:planung",
@@ -39,25 +39,79 @@
    "datei": "power-automate.md"
   },
   {
-   "id": "topic:reporting",
-   "name": "Reporting",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "reporting.md"
-  },
-  {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 6,
    "beleg": "",
    "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "visualisierung.md"
+  },
+  {
+   "id": "topic:ki",
+   "name": "KI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "ki.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "reporting.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI Update Dezember 2026",
+   "dokument_id": "yt:J5icBryGz8w",
+   "sekunde": 311,
+   "zeit": "05:11",
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=311s",
+   "aussage": "Der Web-Editor für paginierte Berichte ist allgemein verfügbar und laut Tenner deutlich besser als der lokale Editor."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI Update Dezember 2026",
+   "dokument_id": "yt:J5icBryGz8w",
+   "sekunde": 321,
+   "zeit": "05:21",
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=321s",
+   "aussage": "Paginierte Berichte haben weiterhin Anhänger: Die Hälfte der Besucher der Daten-WG hielt sie in einer Folgeumfrage für relevant."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 2448,
+   "zeit": "40:48",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2448s",
+   "aussage": "Paginierte Berichte bleiben für seitengerechte Dokumente sinnvoll, und RDL-Dateien eignen sich wegen ihrer Struktur gut für die Arbeit mit KI."
+  },
   {
    "typ": "Fakt",
    "dokument": "Wie war die Daten-WG 2025? (Teil 1)",
@@ -66,6 +120,15 @@
    "zeit": "23:52",
    "url": "https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1432s",
    "aussage": "Bei diesem gemeinsamen Aftercon-Projekt ging es unter anderem darum, paginierte Berichte per Power Automate in den Bericht einzubinden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1437,
+   "zeit": "23:57",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1437s",
+   "aussage": "Auf der Aftercon bauten Teilnehmende gemeinsam eine Writeback-Anwendung, indem sie Wissen zu Power Automate, paginierten Berichten und Eingabefunktion im Power-BI-Bericht aufteilten."
   },
   {
    "typ": "Meinung",
@@ -79,10 +142,55 @@
  ],
  "dokumente": [
   {
+   "id": "yt:J5icBryGz8w",
+   "titel": "Power BI Update Dezember 2026",
+   "datum": "2026-12-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.154,
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w",
+   "sprungmarken": [
+    {
+     "label": "05:00",
+     "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=300s",
+     "sekunde": 300
+    },
+    {
+     "label": "05:31",
+     "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=331s",
+     "sekunde": 331
+    }
+   ]
+  },
+  {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.105,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "14:43",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=883s",
+     "sekunde": 883
+    },
+    {
+     "label": "36:40",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2200s",
+     "sekunde": 2200
+    },
+    {
+     "label": "38:12",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2292s",
+     "sekunde": 2292
+    }
+   ]
+  },
+  {
    "id": "yt:z4ZeHPzIeeU",
    "titel": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
    "datum": "2025-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.071,
    "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU",
    "sprungmarken": [
@@ -90,26 +198,6 @@
      "label": "22:25",
      "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1345s",
      "sekunde": 1345
-    }
-   ]
-  },
-  {
-   "id": "page:visual-standards-rechner",
-   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
-   "datum": "2026-09-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.045,
-   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Grenzen",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.12%20%28Paket%20C2%29%3A%20sieben%20Anforderungen%2C%20sechs%20Red%20Flags%2C%20vier%20neue%20Ausgaben",
-     "sekunde": null
     }
    ]
   },
@@ -125,6 +213,41 @@
      "label": "23:09",
      "url": "https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1389s",
      "sekunde": 1389
+    }
+   ]
+  },
+  {
+   "id": "page:budapest-bi26",
+   "titel": "Finance Reporting in Power BI: One Model, Three Visual Stacks Compared",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.03,
+   "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Fabric%20Apps",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:visual-standards-rechner",
+   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.025,
+   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Grenzen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.12%20%28Paket%20C2%29%3A%20sieben%20Anforderungen%2C%20sechs%20Red%20Flags%2C%20vier%20neue%20Ausgaben",
+     "sekunde": null
     }
    ]
   },

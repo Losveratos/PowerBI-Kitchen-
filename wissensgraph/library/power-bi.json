@@ -3,39 +3,48 @@
  "name": "Power BI",
  "typ": "tool",
  "slug": "power-bi",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi.json",
- "dokumente_gesamt": 137,
- "kernaussagen_gesamt": 144,
- "mit_kernaussagen": 39,
+ "dokumente_gesamt": 198,
+ "kernaussagen_gesamt": 239,
+ "mit_kernaussagen": 65,
  "aliase": [
   "PowerBI",
   "Power-BI",
   "Power DI",
   "PBI"
  ],
- "einordnung": "Arthur und Oliver haben eine dreiteilige Challenge mit identischen Aufgaben in Qlik und Power BI durchgeführt: Basics, Modellierung und Visualisierung. (Stand 2026-01) In Power BI ist das gezielte farbliche Hervorheben einer einzelnen Linie in einem Liniendiagramm aufwendiger als in Excel. (Stand 2026-01) Sowohl Qlik als auch Power BI lassen sich von der Quelle bis zum Modell als vollständige Datenplattform nutzen, Qlik über Skripte und Power BI über Power Query und das Datenmodell. (Stand 2026-01)",
+ "einordnung": "Eine Basisschulung zu Power BI lässt sich in etwa drei Stunden durchführen. (Stand 2024-02) Arthur und Oliver haben eine dreiteilige Challenge mit identischen Aufgaben in Qlik und Power BI durchgeführt: Basics, Modellierung und Visualisierung. (Stand 2026-01) In Power BI ist das gezielte farbliche Hervorheben einer einzelnen Linie in einem Liniendiagramm aufwendiger als in Excel. (Stand 2026-01)",
  "nachbarn": [
   {
    "id": "tool:analysis-services",
    "name": "Analysis Services",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 13,
    "beleg": "diese Analyse Services drin sind und die Microsoft im Kontext von Power BI so stark verheiratet hat, dass es eben bedient werden muss",
    "datei": "analysis-services.md"
+  },
+  {
+   "id": "tool:translytical-task-flows",
+   "name": "Translytical Task Flows",
+   "kantentyp": "teil-von",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 11,
+   "beleg": "schreibe ich über Power BI und Translutical die Jobs",
+   "datei": "translytical-task-flows.md"
   },
   {
    "id": "tool:power-query",
    "name": "Power Query",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 57,
+   "gemeinsame_segmente": 77,
    "beleg": "Bei Power BI ist das Power Query, was dann dabei ist und dann das Datenmodell.",
    "datei": "power-query.md"
   },
@@ -44,7 +53,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 230,
+   "gemeinsame_segmente": 389,
    "beleg": "irgendwann wird man bei Power VII in die Fabric wandern",
    "datei": "microsoft-fabric.md"
   },
@@ -53,16 +62,34 @@
    "name": "Qlik",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 8,
-   "beleg": "Wir haben in Power BI ja immer zwei Modell und Report",
+   "gemeinsame_segmente": 10,
+   "beleg": "was glaube ich bei Power BI Calculate heißt, der klick die sogenannte Setalyse",
    "datei": "qlik.md"
+  },
+  {
+   "id": "tool:qlik",
+   "name": "Qlik",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 10,
+   "beleg": "Power BI versus Click",
+   "datei": "qlik.md"
+  },
+  {
+   "id": "tool:tableau",
+   "name": "Tableau",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 16,
+   "beleg": "Tableau war damals einfach zu teuer",
+   "datei": "tableau.md"
   },
   {
    "id": "topic:sternschema",
    "name": "Sternschema",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 41,
+   "gemeinsame_segmente": 48,
    "beleg": "Power BI benötigt ein Sternschema, um die beste Leistung zu erzielen",
    "datei": "sternschema.md"
   },
@@ -71,7 +98,7 @@
    "name": "Qlik",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 10,
    "beleg": "wir hatten ursprünglich gedacht, klick Blick jetzt lass mal doch lieber Power BI als solches nehmen",
    "datei": "qlik.md"
   },
@@ -89,7 +116,7 @@
    "name": "Power Apps",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 9,
    "beleg": "die Eingabefunktion in den Power BI Bericht gebaut ... Rideback Funktionalität über Power App gebaut",
    "datei": "power-apps.md"
   },
@@ -98,7 +125,7 @@
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 201,
+   "gemeinsame_segmente": 404,
    "beleg": "",
    "datei": "visualisierung.md"
   },
@@ -107,7 +134,7 @@
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 163,
+   "gemeinsame_segmente": 329,
    "beleg": "",
    "datei": "reporting.md"
   },
@@ -116,7 +143,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 118,
+   "gemeinsame_segmente": 234,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -125,39 +152,57 @@
    "name": "Power BI Desktop",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 113,
+   "gemeinsame_segmente": 181,
    "beleg": "",
    "datei": "power-bi-desktop.md"
-  },
-  {
-   "id": "topic:performance",
-   "name": "Performance",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 91,
-   "beleg": "",
-   "datei": "performance.md"
-  },
-  {
-   "id": "tool:excel",
-   "name": "Excel",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 91,
-   "beleg": "",
-   "datei": "excel.md"
-  },
-  {
-   "id": "topic:datenmodellierung",
-   "name": "Datenmodellierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 88,
-   "beleg": "",
-   "datei": "datenmodellierung.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Warnung",
+   "dokument": "Power BI Update Dezember 2026",
+   "dokument_id": "yt:J5icBryGz8w",
+   "sekunde": 502,
+   "zeit": "08:22",
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=502s",
+   "aussage": "Die Unterstützung für R- und Python-Visuals läuft aus; laut Video wird die Produktion ab Mai 2027 eingestellt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 1755,
+   "zeit": "29:15",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1755s",
+   "aussage": "Auf der FabCon wurde ein neues Core Visual angekündigt: ein Gantt Chart."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 2148,
+   "zeit": "35:48",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2148s",
+   "aussage": "Dass Fabric Apps in Power-BI-Berichten eingebettet werden können, wurde von der Bühne angedeutet, von Gabi aber stand jetzt verneint."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 2320,
+   "zeit": "38:40",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2320s",
+   "aussage": "Eine zitierte Analogie beschreibt Power BI als Lego zum Ausprobieren, während Fabric Apps wie ein 3D-Drucker sind, bei dem man von Anfang an wissen muss, was man will."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 2550,
+   "zeit": "42:30",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2550s",
+   "aussage": "Die Zusammenarbeit mit KI an bereits bestehenden Berichten geht gefühlt meistens schief, während Ergebnisse bei einem leeren Blatt deutlich besser sind."
+  },
   {
    "typ": "Fakt",
    "dokument": "Fabric Workload Demo mit Alexander Korn und Lukasz Obst",
@@ -213,6 +258,78 @@
    "aussage": "In einem anderen Kundenprojekt fuehrte die Aufteilung eines urspruenglich komplett in Power BI gebauten Modells auf eine Medaillon-Architektur in Fabric dazu, dass Anpassungen durch mehrere zu orchestrierende Prozesse weniger fluessig und teils fragil wurden."
   },
   {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 217,
+   "zeit": "03:37",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=217s",
+   "aussage": "Abweichungscharts im IBCS-Stil sind in Power BI nicht out of the box vorhanden und lassen sich sonst nur mit Übereinanderlegen von Visuals oder aufwendigem DAX lösen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 1259,
+   "zeit": "20:59",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=1259s",
+   "aussage": "Michael hält die neue Karte von Microsoft wegen der verschachtelten Optionen für kaum bedienbar und die alte Karte für einfacher."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 633,
+   "zeit": "10:33",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=633s",
+   "aussage": "Das Nebeneinander mehrerer Copilots mit jeweils eigener Lizenzierung in GitHub, Office und Power BI wird als verwirrender Tool-Zoo empfunden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 1369,
+   "zeit": "22:49",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=1369s",
+   "aussage": "Laut einem gehörten Podcast gehen Teile des kleineren Mittelstands direkt mit Claude auf Databricks, statt Power BI zu nutzen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.78",
+   "dokument_id": "yt:Ot9vSKZabVE",
+   "sekunde": 1414,
+   "zeit": "23:34",
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=1414s",
+   "aussage": "Fabric Apps ermöglichen webseitenähnliche Reports auf einem Power BI Semantikmodell, ohne Power BI Reports zu verwenden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 1617,
+   "zeit": "26:57",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=1617s",
+   "aussage": "Die Stärke von Power BI lag für einen Teilnehmer nie im Frontend, sondern in der Möglichkeit, semantisch zu modellieren."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 1670,
+   "zeit": "27:50",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=1670s",
+   "aussage": "Ein Teilnehmer sieht Power BI mittlerweile eher als sterbend an, ein anderer hält semantische Modelle weiterhin für nötig, solange KI nicht stabil dieselbe Antwort gibt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 62,
+   "zeit": "01:02",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=62s",
+   "aussage": "Die Precon zu Visual Standards behandelt Standardvisuals, SVG-Erzeugung, Deneb und Custom Visuals bis zur Eigenentwicklung."
+  },
+  {
    "typ": "Meinung",
    "dokument": "BI Thinkers Talk nr.76",
    "dokument_id": "yt:mlkP-6i5Kq8",
@@ -223,12 +340,30 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 541,
+   "zeit": "09:01",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=541s",
+   "aussage": "Der Roboter wird über Bluetooth von einem lokalen Laptop-Agenten angesteuert, weil eine lokale Komponente nötig ist."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.76",
    "dokument_id": "yt:mlkP-6i5Kq8",
    "sekunde": 756,
    "zeit": "12:36",
    "url": "https://www.youtube.com/watch?v=mlkP-6i5Kq8&t=756s",
    "aussage": "Auf der Plattform skills.sh sind nach Angaben des Gasts aktuell rund 80.000 bis 90.000 Skills gelistet, davon etwa fünf speziell für Power BI."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1236,
+   "zeit": "20:36",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1236s",
+   "aussage": "Die Jobs werden aus Power BI über Translytical Task Flows (Data Functions) in die Datenbank geschrieben, und der Agent holt sie ab."
   },
   {
    "typ": "Meinung",
@@ -274,15 +409,6 @@
    "zeit": "02:31",
    "url": "https://www.youtube.com/watch?v=fbpu8zLG3cc&t=151s",
    "aussage": "Mit der Benutzer-Awareness lässt sich die Darstellung einer Spalte an die Culture-Einstellung des jeweiligen Nutzers anpassen, etwa bei Zahlen- und Datumsformaten."
-  },
-  {
-   "typ": "Fakt",
-   "dokument": "GxP Talk - Validierung vs. Agilität",
-   "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 104,
-   "zeit": "01:44",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=104s",
-   "aussage": "Martin Bubenheimer arbeitet als Power-BI-Architekt bei Daiichi Sankyo und betreut dort die Power-BI-Anwender und -Implementierungen."
   },
   {
    "typ": "Meinung",
@@ -744,6 +870,15 @@
    "aussage": "Das Standard-Wasserfall-Visual in Power BI gilt als funktional limitiert, unter anderem weil sich damit keine matrixbasierte Darstellung umsetzen lässt."
   },
   {
+   "typ": "Meinung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 173,
+   "zeit": "02:53",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=173s",
+   "aussage": "Die Arbeitszeit in Power-BI-Projekten verteilt sich im Allgemeinen etwa je zur Hälfte auf Backend und Frontend, wobei es von den Daten abhängt."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Unboxing MCP Server for Power BI Modelling",
    "dokument_id": "yt:iinfiHxznOU",
@@ -754,12 +889,39 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 458,
+   "zeit": "07:38",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=458s",
+   "aussage": "Mit einer Datenplattform wird häufig in Bronze, Silber und Gold gearbeitet, und die Datenmodellierung verschiebt sich dadurch aus dem Power-BI-Tool nach unten."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Unboxing MCP Server for Power BI Modelling",
    "dokument_id": "yt:iinfiHxznOU",
    "sekunde": 572,
    "zeit": "09:32",
    "url": "https://www.youtube.com/watch?v=iinfiHxznOU&t=572s",
    "aussage": "Für das Setup werden Visual Studio Code, der MCP Server für Power-BI-Modeling sowie GitHub Copilot und GitHub Copilot Chat benötigt."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 597,
+   "zeit": "09:57",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=597s",
+   "aussage": "Nach Roche's Maxime sollen Transformationen so weit wie möglich in Richtung Ursprung bzw. Datenplattform verlagert werden, statt sie in Power BI zu modellieren."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 620,
+   "zeit": "10:20",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=620s",
+   "aussage": "Git-Integration und Fabric erleichtern die Zusammenarbeit im Team, etwa wenn zwei Personen parallel an unterschiedlichen Berichtsseiten arbeiten."
   },
   {
    "typ": "Warnung",
@@ -772,12 +934,66 @@
   },
   {
    "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 662,
+   "zeit": "11:02",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=662s",
+   "aussage": "Im Power-BI-Kontext wird überwiegend das Sternschema bevorzugt."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 724,
+   "zeit": "12:04",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=724s",
+   "aussage": "Es wird empfohlen, nur die für die Anforderung nötigen Daten zu laden, weil sonst Performance-Probleme, hoher Speicherbedarf und teure Lizenzen drohen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 898,
+   "zeit": "14:58",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=898s",
+   "aussage": "Das Zurückschreiben von Kommentaren aus dem Bericht ist ein Vorteil gegenüber Power-Automate-Workarounds, befindet sich aber noch in der Vorschau und soll nicht in produktiven Projekten verwendet werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 1021,
+   "zeit": "17:01",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=1021s",
+   "aussage": "Eine große, breite Tabelle soll nicht erst in Power BI aufgeteilt werden; die Aufteilung nach Dimensionen soll möglichst schon im vorgelagerten System oder in der Quelle erfolgen."
+  },
+  {
+   "typ": "Empfehlung",
    "dokument": "Unboxing MCP Server for Power BI Modelling",
    "dokument_id": "yt:iinfiHxznOU",
    "sekunde": 1290,
    "zeit": "21:30",
    "url": "https://www.youtube.com/watch?v=iinfiHxznOU&t=1290s",
    "aussage": "Für eine Demo wird empfohlen, ein Modell anzubinden, das bereits Daten enthält, statt live mit einem leeren Modell zu starten."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 2031,
+   "zeit": "33:51",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=2031s",
+   "aussage": "Ideen für Power BI sollten im Microsoft-Ideenforum gepostet werden, weil Microsoft auf viele Stimmen von Nutzern hört und nicht nur auf MVPs."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 2092,
+   "zeit": "34:52",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=2092s",
+   "aussage": "Gewünscht wird eine bessere Einsteigerdokumentation für die Power-BI-REST-APIs, inklusive durchgängigem Beispiel zur Authentifizierung."
   },
   {
    "typ": "Meinung",
@@ -787,6 +1003,33 @@
    "zeit": "1:00:42",
    "url": "https://www.youtube.com/watch?v=iinfiHxznOU&t=3642s",
    "aussage": "Das Herausziehen von Power-BI-Daten zur Kombination mit anderen Quellen für z. B. eine Python-Visualisierung funktioniert über den MCP Server aktuell noch holprig, gilt aber als zukunftsträchtiger Ansatz."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 167,
+   "zeit": "02:47",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=167s",
+   "aussage": "Stefan Werner meint, dass die Entwicklung der generativen KI unterschätzt wird und manche Softwareprodukte sich dadurch überholen könnten, weshalb er Power BI in zehn Jahren in der heutigen Form für fraglich hält."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part3",
+   "dokument_id": "yt:iTK3xUd8V5I",
+   "sekunde": 202,
+   "zeit": "03:22",
+   "url": "https://www.youtube.com/watch?v=iTK3xUd8V5I&t=202s",
+   "aussage": "Der Ticketvorverkauf muss immer relativ zum Veranstaltungstermin bewertet werden, weil Festivals nicht jedes Jahr am selben Kalendertag stattfinden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 386,
+   "zeit": "06:26",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=386s",
+   "aussage": "Über MCP-Server lässt sich Software wie Power BI mit natürlicher Sprache durch eine KI bedienen."
   },
   {
    "typ": "Meinung",
@@ -808,12 +1051,84 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part3",
+   "dokument_id": "yt:iTK3xUd8V5I",
+   "sekunde": 1166,
+   "zeit": "19:26",
+   "url": "https://www.youtube.com/watch?v=iTK3xUd8V5I&t=1166s",
+   "aussage": "Mit Visual Calculations ließ sich die laufende Summe in Power BI fast ohne Code umsetzen."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "BI Thinkers Talk - Data Modelling - Fabric Data Days Edition",
    "dokument_id": "yt:mUALlPmGcEk",
    "sekunde": 1235,
    "zeit": "20:35",
    "url": "https://www.youtube.com/watch?v=mUALlPmGcEk&t=1235s",
    "aussage": "Bei einer als Datum erkannten, kontinuierlichen Achse im Liniendiagramm überbrückt Power BI fehlende Datumswerte automatisch, unabhängig vom zugrunde liegenden Datenmodell."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 1297,
+   "zeit": "21:37",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=1297s",
+   "aussage": "Nach Mainframes und IT-Admins hat Power BI Fachbereiche befähigt, mit Daten zu arbeiten; KI weitet die Zielgruppe nun auf alle aus, die einen Chat bedienen können."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 1517,
+   "zeit": "25:17",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=1517s",
+   "aussage": "Berechnungen liegen auf drei Ebenen: Semantic Model, Report-Measure und Visual Calculation, die jeweils eigene Formatierungsoptionen haben."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part3",
+   "dokument_id": "yt:iTK3xUd8V5I",
+   "sekunde": 1804,
+   "zeit": "30:04",
+   "url": "https://www.youtube.com/watch?v=iTK3xUd8V5I&t=1804s",
+   "aussage": "In Qlik lässt sich in einem Chart schnell wie in Excel eine Formel eintragen, während in Power BI jede Variante als eigenes Measure angelegt werden muss, etwa für eine Referenzlinie."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part3",
+   "dokument_id": "yt:iTK3xUd8V5I",
+   "sekunde": 2185,
+   "zeit": "36:25",
+   "url": "https://www.youtube.com/watch?v=iTK3xUd8V5I&t=2185s",
+   "aussage": "Die Set Analysis in Qlik entspricht nach Einschätzung im Video dem CALCULATE in Power BI, ihre Syntax ist gewöhnungsbedürftig."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 2275,
+   "zeit": "37:55",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2275s",
+   "aussage": "Measure Killer erkennt auch Report-Level-Measures und deren Nutzung."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part3",
+   "dokument_id": "yt:iTK3xUd8V5I",
+   "sekunde": 3422,
+   "zeit": "57:02",
+   "url": "https://www.youtube.com/watch?v=iTK3xUd8V5I&t=3422s",
+   "aussage": "Visual Calculations erlauben es, Hilfsfelder im Visual zu behalten, aber auszublenden; in Qlik geht das über Extensions."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part3",
+   "dokument_id": "yt:iTK3xUd8V5I",
+   "sekunde": 3703,
+   "zeit": "1:01:43",
+   "url": "https://www.youtube.com/watch?v=iTK3xUd8V5I&t=3703s",
+   "aussage": "Als Wunsch an Microsoft wird genannt, lokale Berechnungen in Visual Calculations wie in Qlik in globale Measures überführen zu können."
   },
   {
    "typ": "Empfehlung",
@@ -825,85 +1140,265 @@
    "aussage": "Für Einsteiger wird das One-Big-Table-Modell weniger aus konzeptionellen als aus werkzeugbedingten Gründen empfohlen, weil Power BI dabei mehr Standardverhalten von sich aus liefert."
   },
   {
-   "typ": "Empfehlung",
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 46,
+   "zeit": "00:46",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=46s",
+   "aussage": "Ioannis hat die Leitung der Berliner Power-BI-Benutzergruppe übernommen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part2",
+   "dokument_id": "yt:_Vh5fDfHWz4",
+   "sekunde": 133,
+   "zeit": "02:13",
+   "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=133s",
+   "aussage": "Der Use Case ist ein Ticketverkauf, bei dem Vorverkaufszahlen ausgewertet werden; in Teil 1 wurden die Daten von 2025 geladen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 134,
+   "zeit": "02:14",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=134s",
+   "aussage": "Ioannis hat zuvor die Athener Power-BI-Benutzergruppe geleitet, weil es in Griechenland und besonders in Athen eine solche Gruppe bis dahin nicht gab."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 186,
+   "zeit": "03:06",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=186s",
+   "aussage": "Die Berliner und die Athener Gruppe bündeln ihre Kräfte: Die Sprecher sind gleichzeitig dieselben, und die Sitzungen sollen live auf YouTube übertragen werden, um ein breiteres Publikum zu erreichen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 231,
+   "zeit": "03:51",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=231s",
+   "aussage": "Für den 9. Oktober ist ein Vortrag über die Integration von Databricks in Power BI bei der Berliner Benutzergruppe angekündigt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 612,
+   "zeit": "10:12",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=612s",
+   "aussage": "Ioannis hat bei den SQLBits in London einen Vortrag über benutzerdefinierte Visualisierungen in Power BI im Rahmen von Fabric February gehalten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part2",
+   "dokument_id": "yt:_Vh5fDfHWz4",
+   "sekunde": 677,
+   "zeit": "11:17",
+   "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=677s",
+   "aussage": "In Power BI muss man laut dem Qlik-Vertreter vorher gut wissen, wohin man will, weil für das Laden eines ganzen Ordners eine neue Connection statt der Excel-Quelle nötig wird."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Daten-WG Special: Power BI vs. Qlik",
    "dokument_id": "yt:aYHk_V8n_CE",
    "sekunde": 677,
    "zeit": "11:17",
    "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=677s",
-   "aussage": "Bei einer Entscheidung zwischen Qlik und Power BI sollte man sich nicht in erster Linie auf die Lizenzpreise konzentrieren, sondern den konkreten Use Case durchrechnen."
-  },
-  {
-   "typ": "Fakt",
-   "dokument": "Daten-WG Special: Power BI vs. Qlik",
-   "dokument_id": "yt:aYHk_V8n_CE",
-   "sekunde": 738,
-   "zeit": "12:18",
-   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=738s",
-   "aussage": "Qlik laesst sich komplett on-premise und sogar offline betreiben, waehrend fuer Power BI dafuer nur der als veraltet beschriebene Power BI Report Server existiert."
-  },
-  {
-   "typ": "Meinung",
-   "dokument": "Daten-WG Special: Power BI vs. Qlik",
-   "dokument_id": "yt:aYHk_V8n_CE",
-   "sekunde": 760,
-   "zeit": "12:40",
-   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=760s",
-   "aussage": "Der Power BI Report Server haenge bei Updates etwa eineinhalb Jahre hinter der Cloud-Version hinterher."
-  },
-  {
-   "typ": "Fakt",
-   "dokument": "Daten-WG Special: Power BI vs. Qlik",
-   "dokument_id": "yt:aYHk_V8n_CE",
-   "sekunde": 1900,
-   "zeit": "31:40",
-   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=1900s",
-   "aussage": "Ein implizites Measure gilt auch in Power BI nicht als Good Practice."
-  },
-  {
-   "typ": "Fakt",
-   "dokument": "Daten-WG Special: Power BI vs. Qlik",
-   "dokument_id": "yt:aYHk_V8n_CE",
-   "sekunde": 2037,
-   "zeit": "33:57",
-   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2037s",
-   "aussage": "In Power BI existieren semantisches Modell und Bericht als zwei getrennte Objekte, waehrend beides in Qlik in einer gemeinsamen App zusammengefasst ist."
-  },
-  {
-   "typ": "Fakt",
-   "dokument": "Daten-WG Special: Power BI vs. Qlik",
-   "dokument_id": "yt:aYHk_V8n_CE",
-   "sekunde": 2638,
-   "zeit": "43:58",
-   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2638s",
-   "aussage": "In Power BI werden Master-Measures ueblicherweise an eine Tabelle im Datenmodell gebunden, waehrend Master-Kennzahlen in Qlik zur Applikation gehoeren und nicht an einer Tabelle haengen."
+   "aussage": "Power BI ist etwas günstiger, bei Qlik ist dafür die komplette ETL-Strecke bereits im Preis enthalten, während bei Power BI Fabric hinzukommen kann."
   },
   {
    "typ": "Empfehlung",
    "dokument": "Daten-WG Special: Power BI vs. Qlik",
    "dokument_id": "yt:aYHk_V8n_CE",
-   "sekunde": 2657,
-   "zeit": "44:17",
-   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2657s",
-   "aussage": "Als Good Practice in Power BI wird empfohlen, konsequent eine dreischichtige Architektur mit getrennten Ordnern fuer Transform- und Output-Schritte umzusetzen."
+   "sekunde": 691,
+   "zeit": "11:31",
+   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=691s",
+   "aussage": "Bei der Wahl zwischen Qlik und Power BI sollte nicht nur auf Lizenzpreise geschaut werden, sondern der konkrete Use Case durchgerechnet werden."
   },
   {
    "typ": "Warnung",
    "dokument": "Daten-WG Special: Power BI vs. Qlik",
    "dokument_id": "yt:aYHk_V8n_CE",
-   "sekunde": 2759,
-   "zeit": "45:59",
-   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2759s",
-   "aussage": "Wird in Power BI eine Tabelle geloescht oder umbenannt, kann ein darin enthaltenes Measure verschwinden, wenn es nicht in einer separaten Measure-Tabelle liegt."
+   "sekunde": 760,
+   "zeit": "12:40",
+   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=760s",
+   "aussage": "Der Power BI Report Server hängt nach Aussage des Power-BI-Experten rund eineinhalb Jahre bei Updates hinterher."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 792,
+   "zeit": "13:12",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=792s",
+   "aussage": "In seinem Vortrag führte Ioannis in das Power BI Visual Software Development Kit ein, ein Open-Source-Toolkit, und zeigte den größten Teil der Zeit Demos."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part2",
+   "dokument_id": "yt:_Vh5fDfHWz4",
+   "sekunde": 1378,
+   "zeit": "22:58",
+   "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=1378s",
+   "aussage": "Qlik kann über ein Data Gateway auf einen Share Folder zugreifen; Power BI kann das nach Aussage ebenfalls, ein On-Premises-Aufbau wird aber als noch schlimmer als SharePoint empfunden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 1393,
+   "zeit": "23:13",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1393s",
+   "aussage": "Im Gespräch wird eingeschätzt, dass Copilot zum jetzigen Zeitpunkt und in naher Zukunft nicht jede erdenkliche Visualisierung erstellt und das Power-BI-Frontend ersetzt; die weitere Entwicklung sei offen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1716,
+   "zeit": "28:36",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1716s",
+   "aussage": "Objektivität lässt sich nicht durch vier Matrixvisualisierungen und 20 Slicer herstellen, die die Arbeit dem Betrachter überlassen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik",
+   "dokument_id": "yt:aYHk_V8n_CE",
+   "sekunde": 1900,
+   "zeit": "31:40",
+   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=1900s",
+   "aussage": "Implizite Measures gelten in Power BI nicht als gute Praxis, stattdessen sollen explizite Measures angelegt werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 2105,
+   "zeit": "35:05",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=2105s",
+   "aussage": "Ein Sprecher berichtet, dass Umschalter in seinen Qlik-Apps und -Projekten kein Ausnahmefall sind und häufig genutzt werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 2319,
+   "zeit": "38:39",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=2319s",
+   "aussage": "In ihrem Kurs vermittelt Lonneke Opsteegh die Gründe für Designentscheidungen statt Klickanleitungen, damit sich die Prinzipien auch in PowerPoint oder anderen Werkzeugen anwenden lassen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 2388,
+   "zeit": "39:48",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=2388s",
+   "aussage": "Für den Power-BI-gegen-Qlik-Vergleich dient ein realer Alltags-Use-Case aus der Eventbranche, der Vorverkauf von Eventtickets, mit komplett neu aufgesetzten Daten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 2532,
+   "zeit": "42:12",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=2532s",
+   "aussage": "Aus Sicht eines Sprechers liegt die Stärke von Power BI darin, viele Datenquellen gut anzubinden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 2638,
+   "zeit": "43:58",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=2638s",
+   "aussage": "Nach Einschätzung eines Sprechers, der kein Vertriebler ist, stimmte die Annahme, Power BI sei günstig und Qlik teuer, nie wirklich; die Modelle haben sich angenähert."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik",
+   "dokument_id": "yt:aYHk_V8n_CE",
+   "sekunde": 2658,
+   "zeit": "44:18",
+   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2658s",
+   "aussage": "Für Power-Query-Projekte wird empfohlen, immer eine Drei-Schicht-Architektur umzusetzen, auch bei zunächst trivialen Fällen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik",
+   "dokument_id": "yt:aYHk_V8n_CE",
+   "sekunde": 2706,
+   "zeit": "45:06",
+   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2706s",
+   "aussage": "Eine eigene Measure-Tabelle (im Beispiel Metricken genannt) bewahrt Measures bei Umbau der Quelltabellen; Measure-Tabelle gegenüber Measures an der Faktentabelle ist Geschmackssache."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik",
+   "dokument_id": "yt:aYHk_V8n_CE",
+   "sekunde": 3350,
+   "zeit": "55:50",
+   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=3350s",
+   "aussage": "Farbabweichungen im Frontend lassen sich nach Einschätzung des Qlik-Experten in Qlik angenehmer herstellen als in Power BI."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part2",
+   "dokument_id": "yt:_Vh5fDfHWz4",
+   "sekunde": 3707,
+   "zeit": "1:01:47",
+   "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3707s",
+   "aussage": "Aus Self-Service-Sicht spricht für Power BI, dass sich Datenbereinigung ohne Skriptkenntnisse per No Code umsetzen lässt."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part2",
+   "dokument_id": "yt:_Vh5fDfHWz4",
+   "sekunde": 3816,
+   "zeit": "1:03:36",
+   "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3816s",
+   "aussage": "Vor einer langfristigen Toolentscheidung wird empfohlen, den eigenen Use Case in beiden Tools nachzubauen, statt einen klaren Gewinner zu suchen."
   },
   {
    "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1555,
-   "zeit": "25:55",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1555s",
-   "aussage": "Die Custom-Engine benötigt laut Brian Bønk keine Datenmodellierung und kein Sternschema, während Power BI für die beste Performance ein Sternschema braucht."
+   "sekunde": 1399,
+   "zeit": "23:19",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1399s",
+   "aussage": "Bei einer Live-Demo mit Streaming-Daten musste im Gespräch von einer kleineren Kapazität auf eine F64-Testversion gewechselt werden, weil die Lösung dort nicht optimal und zu teuer war."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1495,
+   "zeit": "24:55",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1495s",
+   "aussage": "In der Kusto-Engine braucht man keine Datenmodellierung und kein Sternschema; sie ist auf sehr breite Tabellen ohne Joins ausgelegt, während Power BI für die beste Leistung ein Sternschema benötigt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 160,
+   "zeit": "02:40",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=160s",
+   "aussage": "In einem Versicherungsunternehmen wuchs ein Machbarkeitsnachweis mit Power BI zur vollständigen Einführung, nachdem man von Business Objects wegkommen wollte."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 221,
+   "zeit": "03:41",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=221s",
+   "aussage": "In einem geschilderten Fall war Tableau damals zu teuer (Einzellizenz rund 70 Dollar), weshalb Power BI die logischere Wahl war."
   },
   {
    "typ": "Fakt",
@@ -933,6 +1428,15 @@
    "aussage": "Wird eine Faktentabelle so groß, dass die Performance leidet, können in Power BI zusätzliche Aggregationstabellen für häufig genutzte Dimensionen gebaut werden."
   },
   {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 1106,
+   "zeit": "18:26",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1106s",
+   "aussage": "Auf Abteilungsebene bestehen Nutzer darauf, Excel anzubinden, und das funktioniert besser, wenn eine Fabric-Schicht vor Power BI liegt."
+  },
+  {
    "typ": "Warnung",
    "dokument": "Daten-WG BI Thinkers Talk nr.66",
    "dokument_id": "yt:DQENmzAkNqw",
@@ -940,6 +1444,60 @@
    "zeit": "19:07",
    "url": "https://www.youtube.com/watch?v=DQENmzAkNqw&t=1147s",
    "aussage": "Werden Platzhalternamen im Referenzmodell nicht sorgfältig gewählt, besteht das Risiko einer Art Power-BI-Code-Injection über eingeschleuste JSON- oder RLS-Inhalte."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 2069,
+   "zeit": "34:29",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=2069s",
+   "aussage": "Mit der Weiterentwicklung von Power BI zu Fabric verschiebt sich der Fokus von rein grafischen Oberflächen hin zu Code und Automatisierung."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 2156,
+   "zeit": "35:56",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=2156s",
+   "aussage": "Die Power-BI-Community machte Hilfe schnell auffindbar, im Gegensatz zur Beraterabhängigkeit in der Business-Objects-Welt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 142,
+   "zeit": "02:22",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=142s",
+   "aussage": "Die Quelldaten liegen als Rohdaten bereits in Fabric; daraus soll das Datenmodell für das Financial Reporting in Power BI entstehen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 310,
+   "zeit": "05:10",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=310s",
+   "aussage": "Im Lager wird auf der Fläche operativ mit Power BI gearbeitet; es schließt eine Lücke, wo die Standardsoftware nicht mehr ausreicht."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 381,
+   "zeit": "06:21",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=381s",
+   "aussage": "Herausforderung beim Wechsel ist, dass Nutzer ihre Berichte kaum verändert vorfinden sollen, während die Daten dahinter mit dem neuen ERP komplett neu sind; dafür kommen Fabric und BI zum Einsatz."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 1050,
+   "zeit": "17:30",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=1050s",
+   "aussage": "Power-BI-Reports lassen sich nativ in Business Central anzeigen; das war nicht der Hauptgrund für die Wahl von Microsoft, ist aber ein passender Vorteil."
   },
   {
    "typ": "Empfehlung",
@@ -996,6 +1554,15 @@
    "aussage": "Aus einer Kusto-Abfrage im Eventhaus laesst sich mit wenigen Klicks direkt ein Power-BI-Report generieren, inklusive der dafuer noetigen Abfrage und Connection Strings."
   },
   {
+   "typ": "Fakt",
+   "dokument": "Projektcontrolling mit dynamischen Arbeitstagen in Power BI",
+   "dokument_id": "yt:cD-5z_Bq0N4",
+   "sekunde": 274,
+   "zeit": "04:34",
+   "url": "https://www.youtube.com/watch?v=cD-5z_Bq0N4&t=274s",
+   "aussage": "Das Modell besteht aus Kalender und Bestellungen, wobei das Fälligkeitsdatum als zweite Beziehung über eine Role-Playing-Dimension zum Kalender läuft."
+  },
+  {
    "typ": "Meinung",
    "dokument": "BI Thinkers Talk Nr.62",
    "dokument_id": "yt:Wwvhv8WA2Qc",
@@ -1003,6 +1570,15 @@
    "zeit": "06:30",
    "url": "https://www.youtube.com/watch?v=Wwvhv8WA2Qc&t=390s",
    "aussage": "Das persönliche Highlight der auf der Microsoft Build vorgestellten Neuerungen war für den Sprecher das native Writeback in Power BI."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Projektcontrolling mit dynamischen Arbeitstagen in Power BI",
+   "dokument_id": "yt:cD-5z_Bq0N4",
+   "sekunde": 435,
+   "zeit": "07:15",
+   "url": "https://www.youtube.com/watch?v=cD-5z_Bq0N4&t=435s",
+   "aussage": "Der Anwendungsfall ist universell: Es soll dynamisch ermittelt werden, wie viele Arbeitstage zwischen zwei Daten liegen oder welches Datum nach einer Anzahl von Arbeitstagen erreicht ist."
   },
   {
    "typ": "Empfehlung",
@@ -1075,6 +1651,168 @@
    "zeit": "24:16",
    "url": "https://www.youtube.com/watch?v=XxPFAQfLyuA&t=1456s",
    "aussage": "Beim Power-BI-Quiz der Daten-WG 2025 kam als Detailwissen heraus, dass Elemente in Power BI eine Eckenabrundung von 100 Pixel haben."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1437,
+   "zeit": "23:57",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1437s",
+   "aussage": "Auf der Aftercon bauten Teilnehmende gemeinsam eine Writeback-Anwendung, indem sie Wissen zu Power Automate, paginierten Berichten und Eingabefunktion im Power-BI-Bericht aufteilten."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 451,
+   "zeit": "07:31",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=451s",
+   "aussage": "Dataflows Gen2 basieren auf derselben Technologie wie Power Query; wer Power Query kennt, kann sie weitgehend direkt nutzen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 2202,
+   "zeit": "36:42",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2202s",
+   "aussage": "Beim Arbeiten mit einem Lakehouse wird in Fabric automatisch ein Standard-Semantikmodell erstellt, das den direkten Zugriff mit Power BI ermöglicht."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 2486,
+   "zeit": "41:26",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2486s",
+   "aussage": "DAX ist eine der wichtigsten Fähigkeiten bei der Arbeit mit Power BI und wird sowohl im Backend als auch im Frontend benötigt, etwa für dynamische Header."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 2550,
+   "zeit": "42:30",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2550s",
+   "aussage": "Vor dem Erstellen eines Berichts sollte man mit den Beteiligten sprechen und einen Prototyp oder ein Wireframe erstellen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 819,
+   "zeit": "13:39",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=819s",
+   "aussage": "Eine Basisschulung zu Power BI lässt sich in etwa drei Stunden durchführen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 1075,
+   "zeit": "17:55",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=1075s",
+   "aussage": "Man sollte klein und agil mit dem wichtigsten Bericht und wenigen Kennzahlen starten und in kurzen Abständen Feedback einholen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 385,
+   "zeit": "06:25",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=385s",
+   "aussage": "Bei der Einführung soll man nicht mit einem riesigen Projekt starten, sondern mit kleinen, durchdachten Use Cases und später ausbauen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 444,
+   "zeit": "07:24",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=444s",
+   "aussage": "Ein erster Use Case im Asset Management ersetzte manuell in Excel eingetragene Börsenkurse durch ein Skript mit Power-BI-Visualisierung und war in zwei bis drei Tagen umgesetzt."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 536,
+   "zeit": "08:56",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=536s",
+   "aussage": "Für Power BI im Unternehmen wird ein Sponsor aus dem Top-Management empfohlen, der die Sache fördert und Rückendeckung gibt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 562,
+   "zeit": "09:22",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=562s",
+   "aussage": "Ein Bericht ist nie wirklich fertig; nach der Veröffentlichung entstehen neue Anforderungen, sodass man mit einer Version 2.0 rechnen sollte."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 660,
+   "zeit": "11:00",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=660s",
+   "aussage": "Die interne Power-BI-Community trifft sich im Moment alle zwei Wochen, um unternehmensweite Themen wie KPIs zu besprechen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 862,
+   "zeit": "14:22",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=862s",
+   "aussage": "Im Schulungskonzept gilt bei der Rheinland Versicherungsgruppe die Regel, dass es ohne eigenen Use Case keine Schulung gibt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 1089,
+   "zeit": "18:09",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=1089s",
+   "aussage": "Governance wird als Leitplanke verstanden, die alle schützt, und nicht als Einschränkung."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 1460,
+   "zeit": "24:20",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=1460s",
+   "aussage": "Das Team nutzt Vorschau-Features intensiv, um als Center of Excellence einen Wissensvorsprung vor den Anwendern zu behalten."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 1738,
+   "zeit": "28:58",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=1738s",
+   "aussage": "In Schulungen sollen Teilnehmende mit eigenen Use Cases und Daten arbeiten statt mit fremden Beispieldaten, das erhöht die Motivation."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 1853,
+   "zeit": "30:53",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=1853s",
+   "aussage": "Wegen der hohen Nachfrage sollen die ersten Schritte der Schulung künftig über eine Lernplattform mit Videos angeboten werden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 3192,
+   "zeit": "53:12",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=3192s",
+   "aussage": "Der Umstieg von SAP Business Objects auf Power BI ist schwierig, weil große Universen als Datasets neu gebaut werden müssen."
   },
   {
    "typ": "Fakt",
@@ -1312,6 +2050,51 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Visual Analytics with Power BI",
+   "dokument_id": "yt:UxE0DPnLgIg",
+   "sekunde": 91,
+   "zeit": "01:31",
+   "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg&t=91s",
+   "aussage": "Die Folge dreht sich um eine Power-BI-Lösung, die Daten deutscher Sparkassen analysiert."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Visual Analytics with Power BI",
+   "dokument_id": "yt:UxE0DPnLgIg",
+   "sekunde": 148,
+   "zeit": "02:28",
+   "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg&t=148s",
+   "aussage": "Michael Tenner arbeitet nach eigener Aussage seit 2010 als Business-Intelligence-Consultant."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Visual Analytics with Power BI",
+   "dokument_id": "yt:UxE0DPnLgIg",
+   "sekunde": 263,
+   "zeit": "04:23",
+   "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg&t=263s",
+   "aussage": "Das Highlighting von Daten war für Michael Tenner der Ausgangspunkt seiner Beschäftigung mit dem Thema."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Visual Analytics with Power BI",
+   "dokument_id": "yt:UxE0DPnLgIg",
+   "sekunde": 834,
+   "zeit": "13:54",
+   "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg&t=834s",
+   "aussage": "Der Bericht ist auf mehrere Seiten aufgeteilt, auf denen die Sparkassen analysiert werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Visual Analytics with Power BI",
+   "dokument_id": "yt:UxE0DPnLgIg",
+   "sekunde": 1158,
+   "zeit": "19:18",
+   "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg&t=1158s",
+   "aussage": "Das Highlighting funktioniert als Trick, der den Filter nicht vollständig anwendet und die übrigen Datenpunkte sichtbar lässt."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Fabric & Power BI Quarterly · 2026-2",
    "dokument_id": "yt:pTTYySb0Cyg",
    "sekunde": 40,
@@ -1338,6 +2121,15 @@
    "aussage": "Field Parameters wurden im Juli 2025 als GA (General Availability) für Power BI angekündigt."
   },
   {
+   "typ": "Meinung",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 101,
+   "zeit": "01:41",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=101s",
+   "aussage": "Fabric gilt Steffen Genz als erklärungsbedürftig und nicht einfach mit Office 365 vergleichbar, auch weil es noch nicht viele Quellen dazu gibt."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Metadaten als Superkraft",
    "dokument_id": "yt:UUlPoJOhco8",
@@ -1345,6 +2137,42 @@
    "zeit": "03:42",
    "url": "https://www.youtube.com/watch?v=UUlPoJOhco8&t=222s",
    "aussage": "Measure Killer nutzt Metadaten, um zu prüfen, ob Spalten, Tabellen und Measures tatsächlich in den Reportdateien verwendet werden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 270,
+   "zeit": "04:30",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=270s",
+   "aussage": "Im Team von Genz wurden berechnete Spalten in Power BI komplett abgeschafft; stattdessen rückt sauberere Datenmodellierung in den Vordergrund."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 314,
+   "zeit": "05:14",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=314s",
+   "aussage": "Das Power-BI-Team versteht sich durch Fabric weniger als Dashboarding-Service und mehr als Datendienstleister der Firma."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 329,
+   "zeit": "05:29",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=329s",
+   "aussage": "Die Shape Map (Flächenkartogramm) ist nach zehn Jahren in Power BI generell verfügbar (GA) geworden, im Rahmen von zehn GA-Updates in zwei Monaten."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 378,
+   "zeit": "06:18",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=378s",
+   "aussage": "Custom Totals und die zugrunde liegenden Visual Calculations sind in Power BI jetzt GA."
   },
   {
    "typ": "Fakt",
@@ -1410,6 +2238,15 @@
    "aussage": "Translytical User Defined Functions sind in Microsoft Fabric bereits GA, aus Power-BI-Sicht aber noch ein Preview-Feature."
   },
   {
+   "typ": "Meinung",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 768,
+   "zeit": "12:48",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=768s",
+   "aussage": "Mit Fabric müssen Power-BI-Teams den Ressourcenverbrauch aktiv managen, was sie als reine Power-BI-Leute vorher nicht brauchten."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Metadaten als Superkraft",
    "dokument_id": "yt:UUlPoJOhco8",
@@ -1420,12 +2257,30 @@
   },
   {
    "typ": "Meinung",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 868,
+   "zeit": "14:28",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=868s",
+   "aussage": "Klassische Reports behalten ihre Daseinsberechtigung; Fabric Apps ergänzen sie für Szenarien, in denen Reports bisher nur Notlösungen waren, etwa beim Einbetten."
+  },
+  {
+   "typ": "Meinung",
    "dokument": "Microsoft Fabric — braucht das wirklich jemand?",
    "dokument_id": "yt:mTVeZzshLzE",
    "sekunde": 1050,
    "zeit": "17:30",
    "url": "https://www.youtube.com/watch?v=mTVeZzshLzE&t=1050s",
    "aussage": "Fabric ist laut Martin für Business-User mit Excel- und Power-BI-Hintergrund zugänglicher als Snowflake."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 1133,
+   "zeit": "18:53",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=1133s",
+   "aussage": "Kurt Buhler vergleicht Power BI mit Lego und Rayfin mit einem 3D-Drucker, wobei man bei Rayfin vorher wissen muss, was man will."
   },
   {
    "typ": "Fakt",
@@ -1487,21 +2342,6 @@
    ]
   },
   {
-   "id": "yt:KOT5KXIff8E",
-   "titel": "#007 · Mehr als Balkendiagramme! Power BI kann das auch",
-   "datum": "2026-08-01",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 1.0,
-   "url": "https://www.youtube.com/watch?v=KOT5KXIff8E",
-   "sprungmarken": [
-    {
-     "label": "00:00",
-     "url": "https://www.youtube.com/watch?v=KOT5KXIff8E&t=0s",
-     "sekunde": 0
-    }
-   ]
-  },
-  {
    "id": "yt:u_ezQyN3a_s",
    "titel": "#009 · Lohnt es sich 2026 noch, Power BI zu lernen?",
    "datum": "2026-08-01",
@@ -1512,6 +2352,21 @@
     {
      "label": "00:00",
      "url": "https://www.youtube.com/watch?v=u_ezQyN3a_s&t=0s",
+     "sekunde": 0
+    }
+   ]
+  },
+  {
+   "id": "yt:KOT5KXIff8E",
+   "titel": "#007 · Mehr als Balkendiagramme! Power BI kann das auch",
+   "datum": "2026-08-01",
+   "abdeckung": "nur-zeitstempel",
+   "anteil": 1.0,
+   "url": "https://www.youtube.com/watch?v=KOT5KXIff8E",
+   "sprungmarken": [
+    {
+     "label": "00:00",
+     "url": "https://www.youtube.com/watch?v=KOT5KXIff8E&t=0s",
      "sekunde": 0
     }
    ]
@@ -1532,21 +2387,6 @@
    ]
   },
   {
-   "id": "yt:KCCs6e0MeWI",
-   "titel": "#005 · Bedingte Formatierung? Ich nutze fast immer Measures!",
-   "datum": "2026-08-01",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 1.0,
-   "url": "https://www.youtube.com/watch?v=KCCs6e0MeWI",
-   "sprungmarken": [
-    {
-     "label": "00:00",
-     "url": "https://www.youtube.com/watch?v=KCCs6e0MeWI&t=0s",
-     "sekunde": 0
-    }
-   ]
-  },
-  {
    "id": "yt:10jBGN2K52I",
    "titel": "#008 · Suchst du unsere Tutorials? Hier sind sie!",
    "datum": "2026-08-01",
@@ -1557,6 +2397,21 @@
     {
      "label": "00:00",
      "url": "https://www.youtube.com/watch?v=10jBGN2K52I&t=0s",
+     "sekunde": 0
+    }
+   ]
+  },
+  {
+   "id": "yt:KCCs6e0MeWI",
+   "titel": "#005 · Bedingte Formatierung? Ich nutze fast immer Measures!",
+   "datum": "2026-08-01",
+   "abdeckung": "nur-zeitstempel",
+   "anteil": 1.0,
+   "url": "https://www.youtube.com/watch?v=KCCs6e0MeWI",
+   "sprungmarken": [
+    {
+     "label": "00:00",
+     "url": "https://www.youtube.com/watch?v=KCCs6e0MeWI&t=0s",
      "sekunde": 0
     }
    ]
@@ -1595,7 +2450,7 @@
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.846,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -1617,34 +2472,59 @@
    ]
   },
   {
-   "id": "page:chartkitchen-schnellstart_en",
-   "titel": "ChartKitchen byDatenWG — Quick Start",
-   "datum": "2026-08-31",
+   "id": "page:dwg-cli-einstieg_en",
+   "titel": "dwg cli in short: sketch once, get the report and the app",
+   "datum": "2026-12-09",
    "abdeckung": "nur-text",
    "anteil": 0.8,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=Download%20the%20visual",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=01%20%C2%B7%20Get%20going%20in%20three%20steps",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli-einstieg",
+   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.8,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Gleiche%20Zahlen%2C%20gleiches%20Bild",
      "sekunde": null
     }
    ]
   },
   {
    "id": "page:chartkitchen-schnellstart",
-   "titel": "ChartKitchen byDatenWG — Schnellstart",
-   "datum": "2026-08-31",
+   "titel": "ChartKitchen byDatenWG: Schnellstart",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
    "anteil": 0.8,
    "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html",
@@ -1662,6 +2542,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=01%20%C2%B7%20In%20drei%20Schritten%20loslegen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-schnellstart_en",
+   "titel": "ChartKitchen byDatenWG — Quick Start",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.8,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=Download%20the%20visual",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=01%20%C2%B7%20Get%20going%20in%20three%20steps",
      "sekunde": null
     }
    ]
@@ -1717,9 +2622,59 @@
    ]
   },
   {
+   "id": "page:powerbi_praxis_pfad",
+   "titel": "Dein erstes Dashboard",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.778,
+   "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-plugin-post",
+   "titel": "Zwei Zeilen, und Claude baut Bericht und App: dwg als Plugin für Claude Code",
+   "datum": "2026-12-11",
+   "abdeckung": "nur-text",
+   "anteil": 0.778,
+   "url": "https://datenwgknowledgekitchen.com/dwg-plugin-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Was%20wir%20gebaut%20haben",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Die%20Werkzeugkette",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Die%20Werkzeugkette",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "page:waermestreifen-3d",
-   "titel": "175 Jahre Klimageschichte zum Anfassen — Waermestreifen 3D",
-   "datum": "2026-08-04",
+   "titel": "175 Jahre Klimageschichte zum Anfassen",
+   "datum": "2026-07-30",
    "abdeckung": "nur-text",
    "anteil": 0.75,
    "url": "https://datenwgknowledgekitchen.com/waermestreifen-3d.html",
@@ -1792,26 +2747,51 @@
    ]
   },
   {
-   "id": "page:powerbi_praxis_pfad",
-   "titel": "Dein erstes Dashboard — Power-BI-Praxis-Pfad",
-   "datum": "2026-08-31",
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
    "abdeckung": "nur-text",
-   "anteil": 0.706,
-   "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+   "anteil": 0.714,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=So%20geht%27s",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=So%20geht%27s",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.714,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
      "sekunde": null
     }
    ]
@@ -1820,7 +2800,7 @@
    "id": "yt:SSUpe1JON9Y",
    "titel": "The Power of User Groups",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.7,
    "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y",
    "sprungmarken": [
@@ -1845,7 +2825,7 @@
    "id": "yt:9wl_PLvgvyc",
    "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
    "datum": "2025-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.696,
    "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
    "sprungmarken": [
@@ -1918,8 +2898,8 @@
   },
   {
    "id": "page:powerbi-design-skill",
-   "titel": "Report-Design als Framework — ein Skill für Power BI",
-   "datum": "2026-08-31",
+   "titel": "Report-Design als Framework: der Power BI Design Skill",
+   "datum": "2026-08-15",
    "abdeckung": "nur-text",
    "anteil": 0.6,
    "url": "https://datenwgknowledgekitchen.com/powerbi-design-skill.html",
@@ -1967,6 +2947,81 @@
    ]
   },
   {
+   "id": "page:mockupkitchen-doku",
+   "titel": "MockupKitchen byDatenWG: Dokumentation",
+   "datum": "2026-12-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.577,
+   "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#:~:text=08%20%C2%B7%20Handy-Ansicht",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#:~:text=09%20%C2%B7%20Export%20und%20Bau",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#:~:text=10%20%C2%B7%20Live-Modus%20am%20Power-BI-Projekt%20%28Beta%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:mockupkitchen-doku_en",
+   "titel": "MockupKitchen byDatenWG — Documentation",
+   "datum": "2026-12-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.556,
+   "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=08%20%C2%B7%20Phone%20view",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=09%20%C2%B7%20Export%20and%20build",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=10%20%C2%B7%20Live%20mode%20with%20a%20Power%20BI%20project%20%28beta%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:mockupkitchen-post",
+   "titel": "MockupKitchen: vom Whiteboard zur Power-BI-Seite",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.556,
+   "url": "https://datenwgknowledgekitchen.com/mockupkitchen-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-post.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Was%20wir%20gebaut%20haben",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Was%20man%20damit%20macht",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:RtUiF1J5XEg",
    "titel": "600 SQL-Tabellen in Fabric",
    "datum": "",
@@ -1995,7 +3050,7 @@
    "id": "yt:c90oD4zR1Aw",
    "titel": "More than PBIX",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.522,
    "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw",
    "sprungmarken": [
@@ -2020,7 +3075,7 @@
    "id": "yt:YzfcMurbWNc",
    "titel": "Power BI-Teams werden Fabric-Datendienstleister",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.5,
    "url": "https://www.youtube.com/watch?v=YzfcMurbWNc",
    "sprungmarken": [
@@ -2117,31 +3172,6 @@
    ]
   },
   {
-   "id": "yt:LVSttJlhrqM",
-   "titel": "Power BI Update Oktober 2025",
-   "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 0.5,
-   "url": "https://www.youtube.com/watch?v=LVSttJlhrqM",
-   "sprungmarken": [
-    {
-     "label": "00:00",
-     "url": "https://www.youtube.com/watch?v=LVSttJlhrqM&t=0s",
-     "sekunde": 0
-    },
-    {
-     "label": "03:54",
-     "url": "https://www.youtube.com/watch?v=LVSttJlhrqM&t=234s",
-     "sekunde": 234
-    },
-    {
-     "label": "04:21",
-     "url": "https://www.youtube.com/watch?v=LVSttJlhrqM&t=261s",
-     "sekunde": 261
-    }
-   ]
-  },
-  {
    "id": "yt:GsLfiuPlsQE",
    "titel": "Visual Calculations erklärt – Prozent vom übergeordneten Wert einfach berechnen! | Power BI Tutorial",
    "datum": "2025-10-01",
@@ -2163,6 +3193,31 @@
      "label": "04:30",
      "url": "https://www.youtube.com/watch?v=GsLfiuPlsQE&t=270s",
      "sekunde": 270
+    }
+   ]
+  },
+  {
+   "id": "yt:LVSttJlhrqM",
+   "titel": "Power BI Update Oktober 2025",
+   "datum": "2025-10-01",
+   "abdeckung": "nur-zeitstempel",
+   "anteil": 0.5,
+   "url": "https://www.youtube.com/watch?v=LVSttJlhrqM",
+   "sprungmarken": [
+    {
+     "label": "00:00",
+     "url": "https://www.youtube.com/watch?v=LVSttJlhrqM&t=0s",
+     "sekunde": 0
+    },
+    {
+     "label": "03:54",
+     "url": "https://www.youtube.com/watch?v=LVSttJlhrqM&t=234s",
+     "sekunde": 234
+    },
+    {
+     "label": "04:21",
+     "url": "https://www.youtube.com/watch?v=LVSttJlhrqM&t=261s",
+     "sekunde": 261
     }
    ]
   },
@@ -2192,6 +3247,31 @@
    ]
   },
   {
+   "id": "page:visuals-sicherheit_en",
+   "titel": "Security & Deployment of the byDatenWG Visuals",
+   "datum": "2026-10-20",
+   "abdeckung": "nur-text",
+   "anteil": 0.476,
+   "url": "https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=Fonts%2C%20telemetry%2C%20third-party%20code",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=Export%20to%20PDF%2C%20PowerPoint%20and%20subscription%20emails",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=02%20%C2%B7%20Data%20flow%20%26%20network",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:hbUYMyqb6r8",
    "titel": "Denken in Tabellen",
    "datum": "2026-01-01",
@@ -2217,10 +3297,35 @@
    ]
   },
   {
+   "id": "page:visuals-sicherheit",
+   "titel": "Sicherheit & Betrieb der byDatenWG-Visuals",
+   "datum": "2026-10-20",
+   "abdeckung": "nur-text",
+   "anteil": 0.455,
+   "url": "https://datenwgknowledgekitchen.com/visuals-sicherheit.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visuals-sicherheit.html#:~:text=Schriften%2C%20Telemetrie%2C%20Fremdcode",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visuals-sicherheit.html#:~:text=Export%20nach%20PDF%2C%20PowerPoint%20und%20Abo-Mails",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visuals-sicherheit.html#:~:text=02%20%C2%B7%20Datenfluss%20%26%20Netzwerk",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:_Vh5fDfHWz4",
    "titel": "Daten-WG Special: Power BI vs. Qlik -part2",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.452,
    "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4",
    "sprungmarken": [
@@ -2245,7 +3350,7 @@
    "id": "yt:KwySyTxW_EI",
    "titel": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
    "datum": "2023-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.45,
    "url": "https://www.youtube.com/watch?v=KwySyTxW_EI",
    "sprungmarken": [
@@ -2288,6 +3393,31 @@
      "label": "19:44",
      "url": "https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=1184s",
      "sekunde": 1184
+    }
+   ]
+  },
+  {
+   "id": "page:pnl-beta-post",
+   "titel": "P&L Statement byDatenWG: die GuV als Visual",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.429,
+   "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html#:~:text=Was%20die%20Beta%20schon%20kann",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html#:~:text=Von%20KI%20gebaut%20%E2%80%94%20und%20offen%20dokumentiert",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html#:~:text=Ausprobieren%20und%20widersprechen",
+     "sekunde": null
     }
    ]
   },
@@ -2418,17 +3548,12 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.403,
+   "anteil": 0.402,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Community%20%C2%B7%20Deutschsprachig%20%26%20Video",
-     "sekunde": null
-    },
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20sich%20f%C3%BCr%20Power-BI-Teams%20%C3%A4ndert",
@@ -2436,33 +3561,113 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=01%20%C2%B7%20Einordnung%20von%20%2AMicrosoft%20Fabric%2A",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20wichtigsten%20Regeln%20%28Stand%20November%202026%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Copilot%20in%20Fabric",
      "sekunde": null
     }
    ]
   },
   {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.384,
+   "anteil": 0.39,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Soll%20man%20von%20Power%20BI%20Premium%20auf%20Fabric%20umstellen%3F",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Code%20first%3A%20PBIP%2C%20TMDL%2C%20MCP%20und%20Modell-Checks",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Quellen%20%26%20%2Aweiterf%C3%BChrende%20Literatur%2A",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Microsoft%20Learn%20%C2%B7%20Tools%2C%20KI%20%26%20Training%20%28Stand%20November%202026%29",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Daten-WG-Community%20%C2%B7%20Eigene%20YouTube-Kan%C3%A4le",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Lizenzen%2C%20Kapazit%C3%A4t%20und%20Storage%20Modes%20in%20der%20Praxis",
      "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli",
+   "titel": "dwg cli: Fabric App und Power-BI-Bericht aus einer App-Spec",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.385,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=Eine%20Beschreibung%20statt%20zweier%20Handarbeiten",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=Vier%20Schritte%20bis%20zur%20Seite",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli_en",
+   "titel": "dwg cli · A Fabric App and a Power BI report from one app spec",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.385,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=One%20description%20instead%20of%20two%20manual%20jobs",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Four%20steps%20to%20a%20page",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:J5icBryGz8w",
+   "titel": "Power BI Update Dezember 2026",
+   "datum": "2026-12-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.385,
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w",
+   "sprungmarken": [
+    {
+     "label": "00:01",
+     "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=1s",
+     "sekunde": 1
+    },
+    {
+     "label": "02:03",
+     "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=123s",
+     "sekunde": 123
+    },
+    {
+     "label": "08:08",
+     "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=488s",
+     "sekunde": 488
     }
    ]
   },
@@ -2538,6 +3743,31 @@
      "label": "47:01",
      "url": "https://www.youtube.com/watch?v=lZvpCBMKASM&t=2821s",
      "sekunde": 2821
+    }
+   ]
+  },
+  {
+   "id": "page:ibcs-reporting-power-bi",
+   "titel": "IBCS-Berichte in Power BI: Standard statt Bauchgefühl",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.357,
+   "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=IBCS-Berichte%20in%20Power%20BI%3A%20Standard%20statt%20Bauchgef%C3%BChl%20im%20Reporting",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Fazit%3A%20Erst%20die%20Sprache%20vereinbaren%2C%20dann%20die%20Berichte%20bauen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Warum%20Power%20BI%20das%20nicht%20von%20Haus%20aus%20kann",
+     "sekunde": null
     }
    ]
   },
@@ -2642,6 +3872,56 @@
    ]
   },
   {
+   "id": "page:fabric-apps-controlling-post",
+   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20man%20%2Abedenken%20sollte%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Wie%20wir%20es%20gebaut%20haben%3A%20%2Aein%20Playbook%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post_en",
+   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20you%20should%20%2Akeep%20in%20mind%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=How%20we%20built%20it%3A%20%2Aa%20playbook%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:gspmWlVrNdA",
    "titel": "So rettest du deine kaputte Power BI Theme Datei in 5 Minuten! | Power BI Tutorial",
    "datum": "2025-10-01",
@@ -2667,9 +3947,69 @@
    ]
   },
   {
+   "id": "page:zweite-erde-story_en",
+   "titel": "Searching for a Second Earth: 6,470 Planets Put to the Test",
+   "datum": "2026-12-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/zweite-erde-story_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/zweite-erde-story_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/zweite-erde-story_en.html#:~:text=Limitations%20of%20the%20analysis",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:kitchencoach",
+   "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
+   "datum": "2026-12-04",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Coach%20laden%2C%20Daten%20anh%C3%A4ngen%2C%20loslegen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:kitchencoach_en",
+   "titel": "KitchenCoach: Learn Power BI with your own data",
+   "datum": "2026-12-04",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html#:~:text=Get%20the%20coach%2C%20attach%20data%2C%20start",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "page:ki-entwicklung-zehn-tage",
    "titel": "Zehn Tage bis zum marktfähigen Stand",
-   "datum": "2026-08-31",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
    "anteil": 0.333,
    "url": "https://datenwgknowledgekitchen.com/ki-entwicklung-zehn-tage.html",
@@ -2730,7 +4070,7 @@
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.323,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -2802,10 +4142,60 @@
    ]
   },
   {
+   "id": "page:sankey-wasserfall-post_en",
+   "titel": "Sankey meets the IBCS waterfall",
+   "datum": "2026-10-29",
+   "abdeckung": "nur-text",
+   "anteil": 0.308,
+   "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Only%20the%20dynamics%20%2Amake%20it%20valuable%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:mockup-kitchen",
+   "titel": "MockupKitchen",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.308,
+   "url": "https://datenwgknowledgekitchen.com/mockup-kitchen.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockup-kitchen.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockup-kitchen.html#:~:text=So%20funktioniert%20MockupKitchen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockup-kitchen.html#:~:text=Raster",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:VD1N68Fhoco",
    "titel": "BI Thinkers Talk nr.68",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.3,
    "url": "https://www.youtube.com/watch?v=VD1N68Fhoco",
    "sprungmarken": [
@@ -2828,8 +4218,8 @@
   },
   {
    "id": "page:business-chart-builder-anleitung",
-   "titel": "Business Chart Builder — Anleitung",
-   "datum": "2026-08-31",
+   "titel": "Business Chart Builder: How-to und Live-Beispiele",
+   "datum": "2026-09-15",
    "abdeckung": "nur-text",
    "anteil": 0.3,
    "url": "https://datenwgknowledgekitchen.com/business-chart-builder-anleitung.html",
@@ -2847,6 +4237,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/business-chart-builder-anleitung.html#:~:text=Auch%20ohne%20Power%20BI%3A%20schnell%20starten%2C%20annotieren%2C%20ausgeben%20%F0%9F%98%89",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:business-chart-builder",
+   "titel": "Business Chart Builder",
+   "datum": "2026-06-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.3,
+   "url": "https://datenwgknowledgekitchen.com/business-chart-builder.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/business-chart-builder.html#:~:text=Optionen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/business-chart-builder.html#:~:text=Daten",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/business-chart-builder.html#:~:text=Export",
      "sekunde": null
     }
    ]
@@ -2902,9 +4317,29 @@
    ]
   },
   {
+   "id": "page:zweite-erde-story",
+   "titel": "Zweite Erde gesucht: 6.470 Planeten im Test",
+   "datum": "2026-12-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.286,
+   "url": "https://datenwgknowledgekitchen.com/zweite-erde-story.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/zweite-erde-story.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/zweite-erde-story.html#:~:text=Grenzen%20der%20Analyse",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "page:ki-entwicklung-zehn-tage_en",
    "titel": "Ten Days to a Market-Ready State",
-   "datum": "2026-08-31",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
    "anteil": 0.286,
    "url": "https://datenwgknowledgekitchen.com/ki-entwicklung-zehn-tage_en.html",
@@ -3000,7 +4435,7 @@
    "id": "yt:d3HdhRe_nK8",
    "titel": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.265,
    "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8",
    "sprungmarken": [
@@ -3022,26 +4457,101 @@
    ]
   },
   {
-   "id": "page:visual-standards-rechner",
-   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.263,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "14:43",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=883s",
+     "sekunde": 883
+    },
+    {
+     "label": "35:03",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2103s",
+     "sekunde": 2103
+    },
+    {
+     "label": "41:29",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2489s",
+     "sekunde": 2489
+    }
+   ]
+  },
+  {
+   "id": "page:how-i-started-to-build-custom-visuals",
+   "titel": "How I started to build custom visuals",
    "datum": "2026-09-15",
    "abdeckung": "nur-text",
    "anteil": 0.25,
-   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+   "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+     "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Quellen%20%28Auswahl%29",
+     "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html#:~:text=Vier%20Etappen%20%E2%80%94%20und%20ein%20Meta-Gag",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Quellen%20%28Auswahl%29",
+     "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html#:~:text=Deklarativ%20kommt%20man%20erstaunlich%20weit",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:sankey-wasserfall-post",
+   "titel": "Sankey trifft IBCS-Wasserfall",
+   "datum": "2026-10-29",
+   "abdeckung": "nur-text",
+   "anteil": 0.25,
+   "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Selbst%20umschalten",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Erst%20die%20Dynamik%20%2Amacht%20es%20wertvoll%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:kitchen-fuer-ki-agenten",
+   "titel": "Die Kitchen spricht jetzt Markdown",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.25,
+   "url": "https://datenwgknowledgekitchen.com/kitchen-fuer-ki-agenten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchen-fuer-ki-agenten.html#:~:text=Wer%20liest%20eigentlich%20noch%20Websites%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchen-fuer-ki-agenten.html#:~:text=Wirf%20die%20llms.txt%20in%20deinen%20Agenten-Chat",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchen-fuer-ki-agenten.html#:~:text=Ehrlichkeit%20ist%20eine%20Schnittstelle",
      "sekunde": null
     }
    ]
@@ -3065,7 +4575,7 @@
    "id": "yt:iB4vHRvaErE",
    "titel": "Mensch bleiben, wenn Power BI geht",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.244,
    "url": "https://www.youtube.com/watch?v=iB4vHRvaErE",
    "sprungmarken": [
@@ -3083,6 +4593,31 @@
      "label": "04:55",
      "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=295s",
      "sekunde": 295
+    }
+   ]
+  },
+  {
+   "id": "page:budapest-bi26",
+   "titel": "Finance Reporting in Power BI: One Model, Three Visual Stacks Compared",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.242,
+   "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Michael%20Tenner",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Thin%20measures%2C%20no%20YTD",
+     "sekunde": null
     }
    ]
   },
@@ -3187,6 +4722,31 @@
    ]
   },
   {
+   "id": "yt:Ot9vSKZabVE",
+   "titel": "BI Thinkers Talk nr.78",
+   "datum": "2026-06-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.222,
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE",
+   "sprungmarken": [
+    {
+     "label": "22:35",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=1355s",
+     "sekunde": 1355
+    },
+    {
+     "label": "32:16",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=1936s",
+     "sekunde": 1936
+    },
+    {
+     "label": "43:29",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=2609s",
+     "sekunde": 2609
+    }
+   ]
+  },
+  {
    "id": "yt:psLPsI32sAs",
    "titel": "Power BI Update Mai 2026",
    "datum": "2026-05-01",
@@ -3207,10 +4767,35 @@
    ]
   },
   {
+   "id": "page:power-bi-on-claude",
+   "titel": "Power BI on Claude",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.22,
+   "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Warum%20Kochtechnik%20und%20nicht%20Werkzeug",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Die%20Daten-WG",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:uxYFqwe_Wiw",
    "titel": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.218,
    "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw",
    "sprungmarken": [
@@ -3253,6 +4838,31 @@
      "label": "30:38",
      "url": "https://www.youtube.com/watch?v=TYmKrreMO3I&t=1838s",
      "sekunde": 1838
+    }
+   ]
+  },
+  {
+   "id": "page:databash-2026",
+   "titel": "A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps",
+   "datum": "2026-12-05",
+   "abdeckung": "nur-text",
+   "anteil": 0.209,
+   "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Michael%20Tenner",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Dieselbe%20Kachel%2C%20in%20der%20App%20und%20in%20Power%20BI",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=47%20Templates%2C%20gemessen%20statt%20behauptet",
+     "sekunde": null
     }
    ]
   },
@@ -3357,6 +4967,31 @@
    ]
   },
   {
+   "id": "page:whitepaper-ki-entwicklung-roi",
+   "titel": "Zehn Tage bis zum marktfähigen Stand (Langfassung)",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.196,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Management%20Summary",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Begriffe%20%26%20Pr%C3%A4missen%20%E2%80%94%20was%20Sie%20zum%20Lesen%20brauchen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Begriffe%20%26%20Pr%C3%A4missen%20%E2%80%94%20was%20Sie%20zum%20Lesen%20brauchen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:0cHtxIm7fVw",
    "titel": "Von Patronen zu Prozessen",
    "datum": "2025-08-01",
@@ -3385,7 +5020,7 @@
    "id": "yt:s3CveEVoDvo",
    "titel": "Von Patronen zu Prozessen (nur Ton)",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.19,
    "url": "https://www.youtube.com/watch?v=s3CveEVoDvo",
    "sprungmarken": [
@@ -3407,10 +5042,35 @@
    ]
   },
   {
+   "id": "page:whitepaper-ki-entwicklung-2026",
+   "titel": "Ein Jahr KI-gestützte Entwicklung: Was belegbar ist",
+   "datum": "2026-12-20",
+   "abdeckung": "nur-text",
+   "anteil": 0.186,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=Management%20Summary",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=11.1%20F%C3%BCr%20welche%20Situation%20dieser%20Fall%20steht",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=1%20%C2%B7%20Ausgangspunkt%3A%20Das%20Thesenpapier%20vom%20Juli",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.176,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -3460,7 +5120,7 @@
    "id": "yt:AX7b8_aNekw",
    "titel": "Daten-WG 2026 Lineup",
    "datum": "2026-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.171,
    "url": "https://www.youtube.com/watch?v=AX7b8_aNekw",
    "sprungmarken": [
@@ -3478,6 +5138,41 @@
      "label": "19:59",
      "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=1199s",
      "sekunde": 1199
+    }
+   ]
+  },
+  {
+   "id": "page:wissensgraph-aus-transkripten",
+   "titel": "Aus 126 Folgen wird ein Wissensgraph",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Ein%20Vokabular%20gegen%20die%20Spracherkennung%20Heuristik",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Und%20wo%20das%20Modell%20dazukommt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-alchemie-post",
+   "titel": "Fabric Alchemie: Fabric lernen, indem man es zusammenbraut",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html#:~:text=Gebaut%20von%20Ulrik%20Harnisch",
+     "sekunde": null
     }
    ]
   },
@@ -3547,10 +5242,35 @@
    ]
   },
   {
+   "id": "yt:tXBcz_b1PQc",
+   "titel": "BI Thinkers Talk nr.80",
+   "datum": "2026-07-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.158,
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc",
+   "sprungmarken": [
+    {
+     "label": "01:35",
+     "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=95s",
+     "sekunde": 95
+    },
+    {
+     "label": "03:18",
+     "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=198s",
+     "sekunde": 198
+    },
+    {
+     "label": "11:15",
+     "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=675s",
+     "sekunde": 675
+    }
+   ]
+  },
+  {
    "id": "yt:iTK3xUd8V5I",
    "titel": "Daten-WG Special: Power BI vs. Qlik -part3",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.154,
    "url": "https://www.youtube.com/watch?v=iTK3xUd8V5I",
    "sprungmarken": [
@@ -3597,6 +5317,81 @@
    ]
   },
   {
+   "id": "page:visual-standards-rechner",
+   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.15,
+   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Quellen%20%28Auswahl%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Quellen%20%28Auswahl%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:finance-reporting-budapest-post",
+   "titel": "Eine GuV-Seite, sechs Sprossen: Finance Reporting in Power BI",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.15,
+   "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Worum%20es%20im%20Vortrag%20geht",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Was%20im%20Repo%20liegt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:pnl-schnellstart",
+   "titel": "P&L Statement byDatenWG: Schnellstart",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.15,
+   "url": "https://datenwgknowledgekitchen.com/pnl-schnellstart.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-schnellstart.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-schnellstart.html#:~:text=Selektion%20%26%20Drillthrough",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-schnellstart.html#:~:text=P%26L%20mit%20Formelzeilen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:GKLxM3317Xk",
    "titel": "So hackst du einen Power BI Bericht | Power BI Tutorial",
    "datum": "2025-09-01",
@@ -3620,7 +5415,7 @@
    "id": "yt:z4ZeHPzIeeU",
    "titel": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
    "datum": "2025-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.143,
    "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU",
    "sprungmarken": [
@@ -3637,10 +5432,50 @@
    ]
   },
   {
+   "id": "page:newsletter-lupe-post",
+   "titel": "Was man in 657 Mails findet",
+   "datum": "2026-11-24",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/newsletter-lupe-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/newsletter-lupe-post.html#:~:text=Wer%20schreibt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.14,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
+   "sprungmarken": [
+    {
+     "label": "01:38",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=98s",
+     "sekunde": 98
+    },
+    {
+     "label": "03:14",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=194s",
+     "sekunde": 194
+    },
+    {
+     "label": "04:51",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=291s",
+     "sekunde": 291
+    }
+   ]
+  },
+  {
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.14,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [
@@ -3683,6 +5518,56 @@
      "label": "14:57",
      "url": "https://www.youtube.com/watch?v=bt81POE-9Ig&t=897s",
      "sekunde": 897
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.138,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Ein%20Ordner%20je%20Lauf",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Wenn%20Apps%20au%C3%9Ferhalb%20der%20Berichte%20rechnen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.138,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=One%20folder%20per%20run",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=When%20apps%20calculate%20outside%20the%20reports",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
+     "sekunde": null
     }
    ]
   },
@@ -3799,8 +5684,8 @@
   {
    "id": "yt:eWfTt93anl4",
    "titel": "BI Thinkers Talk nr.77",
-   "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "datum": "2026-05-01",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.122,
    "url": "https://www.youtube.com/watch?v=eWfTt93anl4",
    "sprungmarken": [
@@ -3825,7 +5710,7 @@
    "id": "yt:9VX4-lLa0EI",
    "titel": "BI Thinkers Talk nr.63",
    "datum": "2025-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.111,
    "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI",
    "sprungmarken": [
@@ -3850,7 +5735,7 @@
    "id": "yt:UnW4wHhw_IY",
    "titel": "Daten-WG Deep Dive Financial Reporting pt.4",
    "datum": "2025-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.111,
    "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY",
    "sprungmarken": [
@@ -3900,7 +5785,7 @@
    "id": "yt:232JhS9vbQ0",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 7",
    "datum": "2025-09-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.108,
    "url": "https://www.youtube.com/watch?v=232JhS9vbQ0",
    "sprungmarken": [
@@ -3947,31 +5832,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-doku_en",
-   "titel": "ChartKitchen byDatenWG — Documentation",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.105,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=01%20%C2%B7%20What%20is%20ChartKitchen%3F",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=06%20%C2%B7%20Settings%20reference",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:DQENmzAkNqw",
    "titel": "Daten-WG BI Thinkers Talk nr.66",
    "datum": "2025-08-01",
@@ -3997,35 +5857,10 @@
    ]
   },
   {
-   "id": "page:chartkitchen-doku",
-   "titel": "ChartKitchen byDatenWG — Dokumentation",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.1,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=01%20%C2%B7%20Was%20ist%20ChartKitchen%3F",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=06%20%C2%B7%20Einstellungs-Referenz",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:183uLZ3GYDo",
    "titel": "Data Binning and Lorenz Curve in DAX | Alberto Ferrari & Michael Tenner, Berlin Power BI User Group",
    "datum": "2023-01-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.1,
    "url": "https://www.youtube.com/watch?v=183uLZ3GYDo",
    "sprungmarken": [
@@ -4080,7 +5915,7 @@
    "id": "yt:3-hXnNLKnAw",
    "titel": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
    "datum": "2026-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.094,
    "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw",
    "sprungmarken": [
@@ -4104,7 +5939,7 @@
   {
    "id": "page:zugfahrten-europa",
    "titel": "Die Schweiz faehrt Europa davon — Bahnnutzung 2024",
-   "datum": "2026-06-05",
+   "datum": "2026-12-21",
    "abdeckung": "nur-text",
    "anteil": 0.091,
    "url": "https://datenwgknowledgekitchen.com/zugfahrten-infografik.html",
@@ -4112,6 +5947,46 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/zugfahrten-infografik.html#:~:text=Br%C3%BCcke%20zu%20Power%20BI%3A%20%2Aals%20DAX-HTML-Visual%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:zugfahrten-infografik",
+   "titel": "Die Schweiz fährt Europa davon",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.091,
+   "url": "https://datenwgknowledgekitchen.com/zugfahrten-infografik.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/zugfahrten-infografik.html#:~:text=Br%C3%BCcke%20zu%20Power%20BI%3A%20als%20DAX-HTML-Visual",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku_en",
+   "titel": "ChartKitchen byDatenWG — Documentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.09,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Large%20data%3A%20loading%20up%20to%2030%2C000%20rows",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Export%3A%20desktop%20PDF%2C%20print%20and%20the%20limit%20in%20the%20Power%20BI%20service",
      "sekunde": null
     }
    ]
@@ -4137,6 +6012,31 @@
    ]
   },
   {
+   "id": "page:chartkitchen-doku",
+   "titel": "ChartKitchen byDatenWG: Dokumentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.086,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Gro%C3%9Fe%20Datenmengen%3A%20Nachladen%20bis%2030.000%20Zeilen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Export%3A%20Desktop-PDF%2C%20Druck%20und%20die%20Grenze%20im%20Power-BI-Service",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:6gQiIbyhWEc",
    "titel": "Power BI Update September 2025",
    "datum": "2025-09-01",
@@ -4152,10 +6052,35 @@
    ]
   },
   {
+   "id": "yt:xVdorwCzKI8",
+   "titel": "BI Thinkers Talk nr.82",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.077,
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8",
+   "sprungmarken": [
+    {
+     "label": "01:38",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=98s",
+     "sekunde": 98
+    },
+    {
+     "label": "14:55",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=895s",
+     "sekunde": 895
+    },
+    {
+     "label": "18:38",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=1118s",
+     "sekunde": 1118
+    }
+   ]
+  },
+  {
    "id": "yt:inko8wG9jlY",
    "titel": "Boring Charts, Better Insights",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.077,
    "url": "https://www.youtube.com/watch?v=inko8wG9jlY",
    "sprungmarken": [
@@ -4207,10 +6132,60 @@
    ]
   },
   {
+   "id": "page:pnl-doku_en",
+   "titel": "P&L Statement byDatenWG — Documentation",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.065,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=Marks%20from%20other%20visuals%20%28cross-highlight%2C%201.7%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=Report%20month%20%281.9%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:pnl-doku",
+   "titel": "P&L Statement byDatenWG: Doku",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.064,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Markierungen%20anderer%20Visuals%20%28Cross-Highlight%2C%201.7%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Berichtsmonat%20%281.9%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:-_4bfrjRCVo",
    "titel": "Objektive Daten gibt es nicht",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.061,
    "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo",
    "sprungmarken": [
@@ -4223,6 +6198,56 @@
      "label": "36:41",
      "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=2201s",
      "sekunde": 2201
+    }
+   ]
+  },
+  {
+   "id": "yt:Vl0uywYVLZw",
+   "titel": "BI Thinkers Talk nr.84",
+   "datum": "2026-11-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.053,
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw",
+   "sprungmarken": [
+    {
+     "label": "42:41",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=2561s",
+     "sekunde": 2561
+    },
+    {
+     "label": "56:52",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=3412s",
+     "sekunde": 3412
+    }
+   ]
+  },
+  {
+   "id": "page:crm-fabric-apps",
+   "titel": "Ein CRM bauen mit Fabric Apps, inklusive MCP für Claude",
+   "datum": "2026-12-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.053,
+   "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Die%20Daten%20liegen%20in%20Fabric",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:newsletter-lupe-story",
+   "titel": "657 Newsletter unter der Lupe",
+   "datum": "2026-11-24",
+   "abdeckung": "nur-text",
+   "anteil": 0.048,
+   "url": "https://datenwgknowledgekitchen.com/newsletter-lupe-story.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/newsletter-lupe-story.html",
+     "sekunde": null
     }
    ]
   },
@@ -4245,7 +6270,7 @@
    "id": "yt:cD-5z_Bq0N4",
    "titel": "Projektcontrolling mit dynamischen Arbeitstagen in Power BI",
    "datum": "2025-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.04,
    "url": "https://www.youtube.com/watch?v=cD-5z_Bq0N4",
    "sprungmarken": [
@@ -4257,10 +6282,25 @@
    ]
   },
   {
+   "id": "page:morally_aligned_ai",
+   "titel": "Morally Aligned AI",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.037,
+   "url": "https://datenwgknowledgekitchen.com/morally_aligned_ai.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/morally_aligned_ai.html#:~:text=F%C3%BCr%20die%20Vertiefung",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:0FPA1k5YiTs",
    "titel": "Power BI Deep Dive: DAX UDF + TMDL",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.033,
    "url": "https://www.youtube.com/watch?v=0FPA1k5YiTs",
    "sprungmarken": [
@@ -4268,6 +6308,21 @@
      "label": "11:23",
      "url": "https://www.youtube.com/watch?v=0FPA1k5YiTs&t=683s",
      "sekunde": 683
+    }
+   ]
+  },
+  {
+   "id": "page:schlau-gebildet-reich-story",
+   "titel": "Die Treppe und die Wolke",
+   "datum": "2026-11-24",
+   "abdeckung": "nur-text",
+   "anteil": 0.032,
+   "url": "https://datenwgknowledgekitchen.com/schlau-gebildet-reich-story.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/schlau-gebildet-reich-story.html",
+     "sekunde": null
     }
    ]
   },
@@ -4290,7 +6345,7 @@
    "id": "yt:iymmxuXHh44",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 5",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=iymmxuXHh44",
    "sprungmarken": [
@@ -4317,12 +6372,93 @@
    ]
   },
   {
+   "id": "yt:pCtvleKEMxA",
+   "titel": "Power BI Update November 2026",
+   "datum": "2026-11-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=pCtvleKEMxA",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:n2j_NJVb-GE",
+   "titel": "Power BI Update Oktober 2026",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=n2j_NJVb-GE",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:G6hl4ivg3Mk",
+   "titel": "#016 · Power BI: Schluss mit dem vollständigen Daten-Refresh!",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=G6hl4ivg3Mk",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:6wcq2AooJZo",
+   "titel": "#014 · Kann Power BI Daten historisieren? Dieser Trick könnte funktionieren!",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=6wcq2AooJZo",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:0QZD26KPBcU",
+   "titel": "Fabric & Power BI Quarterly · 2026-4",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=0QZD26KPBcU",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:3V9DQwfm0GA",
+   "titel": "Power BI Update September 2026",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=3V9DQwfm0GA",
+   "sprungmarken": []
+  },
+  {
    "id": "yt:E9kgWtTmwdE",
    "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
    "datum": "2026-09-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:rk4ZJ-c8cS4",
+   "titel": "#012 · Das größte Power BI Feature der letzten Jahre?",
+   "datum": "2026-09-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=rk4ZJ-c8cS4",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:L8-LEDMLwJA",
+   "titel": "Davon träumen KI-Agenten | Daten-WG Podcast mit Simon Harrer",
+   "datum": "2026-09-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=L8-LEDMLwJA",
    "sprungmarken": []
   },
   {
@@ -4401,7 +6537,7 @@
    "id": "yt:UxE0DPnLgIg",
    "titel": "Visual Analytics with Power BI",
    "datum": "2021-09-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg",
    "sprungmarken": []

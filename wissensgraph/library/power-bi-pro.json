@@ -3,28 +3,28 @@
  "name": "Power BI Pro",
  "typ": "tool",
  "slug": "power-bi-pro",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi-pro.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi-pro.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi-pro.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi-pro.json",
- "dokumente_gesamt": 9,
- "kernaussagen_gesamt": 6,
- "mit_kernaussagen": 6,
+ "dokumente_gesamt": 11,
+ "kernaussagen_gesamt": 8,
+ "mit_kernaussagen": 7,
  "aliase": [
   "Pro-Lizenz",
   "Pro Lizenz"
  ],
- "einordnung": "Mit der Power-BI-Pro-Lizenz gilt eine Dateigrößengrenze von 1 GB, deren Überschreitung in Richtung Premium zu höheren Kosten führen kann. (Stand 2026-01) Für Echtzeit-Dashboards ist laut Brian Bønk keine Power-BI-Pro-Lizenz nötig, es genügt mindestens eine F2-Fabric-Instanz. (Stand 2025-09) In diesem Projekt wird bewusst weder DirectQuery noch Direct Lake genutzt, um die Fabric-Kapazitaet durch das mit Power-BI-Pro-Lizenzen ausgerollte Frontend nicht zu belasten. (Stand 2026-08)",
+ "einordnung": "Mit der Power-BI-Pro-Lizenz gilt eine Dateigrößengrenze von 1 GB, deren Überschreitung in Richtung Premium zu höheren Kosten führen kann. (Stand 2026-01) Für Echtzeit-Dashboards ist keine Power-BI-Lizenz nötig, aber mindestens eine F2-Kapazität. (Stand 2025-09) In diesem Projekt wird bewusst weder DirectQuery noch Direct Lake genutzt, um die Fabric-Kapazitaet durch das mit Power-BI-Pro-Lizenzen ausgerollte Frontend nicht zu belasten. (Stand 2026-08)",
  "nachbarn": [
   {
    "id": "tool:workspace",
    "name": "Workspace",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 0,
+   "gemeinsame_segmente": 6,
    "beleg": "eigene Workspaces, da braucht man eine Power BI Pro Lizenz",
    "datei": "workspace.md"
   },
@@ -33,7 +33,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
+   "gemeinsame_segmente": 15,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -42,7 +42,7 @@
    "name": "Lizenzen",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 13,
    "beleg": "",
    "datei": "lizenzen.md"
   },
@@ -51,57 +51,129 @@
    "name": "Fabric Capacity",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 11,
    "beleg": "",
    "datei": "fabric-capacity.md"
-  },
-  {
-   "id": "tool:premium",
-   "name": "Premium",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "premium.md"
   },
   {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 9,
    "beleg": "",
    "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "tool:premium",
+   "name": "Premium",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "premium.md"
   },
   {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 6,
    "beleg": "",
    "datei": "reporting.md"
   },
   {
-   "id": "tool:data-pipeline",
-   "name": "Data Pipeline",
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
-   "datei": "data-pipeline.md"
+   "datei": "visualisierung.md"
   },
   {
    "id": "tool:lakehouse",
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
    "datei": "lakehouse.md"
+  },
+  {
+   "id": "tool:sql",
+   "name": "SQL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "sql.md"
+  },
+  {
+   "id": "tool:power-bi-desktop",
+   "name": "Power BI Desktop",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "power-bi-desktop.md"
+  },
+  {
+   "id": "topic:echtzeit",
+   "name": "Echtzeit",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "echtzeit.md"
+  },
+  {
+   "id": "tool:semantic-model",
+   "name": "Semantic Model",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "semantic-model.md"
+  },
+  {
+   "id": "tool:direct-lake",
+   "name": "Direct Lake",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "direct-lake.md"
+  },
+  {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "warehouse.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 60,
+   "zeit": "01:00",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=60s",
+   "aussage": "Fabric Apps sind für die Runde auch deshalb ein wichtiges Update, weil sie Pro- und Premium-per-User-Kunden betreffen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 3531,
+   "zeit": "58:51",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=3531s",
+   "aussage": "In der Runde wird berichtet, in Barcelona sei verkündet worden, dass die SQL-Datenbank auch in Pro zu haben sein soll; das ist aufgeschnappt und nicht belegt."
+  },
   {
    "typ": "Fakt",
    "dokument": "Daten-WG Life-Update | Fabric Architekturen",
@@ -127,7 +199,7 @@
    "sekunde": 603,
    "zeit": "10:03",
    "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=603s",
-   "aussage": "Ein eigener Workspace in Power BI erfordert eine Power BI Pro Lizenz, die kostenlose Lizenz berechtigt nur zur Nutzung des persoenlichen My Workspace."
+   "aussage": "Eigene Workspaces im Power BI Service erfordern eine Power-BI-Pro-Lizenz; die Free-Lizenz reicht nur für den persönlichen Arbeitsbereich."
   },
   {
    "typ": "Fakt",
@@ -142,10 +214,10 @@
    "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1294,
-   "zeit": "21:34",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1294s",
-   "aussage": "Für Echtzeit-Dashboards ist laut Brian Bønk keine Power-BI-Pro-Lizenz nötig, es genügt mindestens eine F2-Fabric-Instanz."
+   "sekunde": 1286,
+   "zeit": "21:26",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1286s",
+   "aussage": "Für Echtzeit-Dashboards ist keine Power-BI-Lizenz nötig, aber mindestens eine F2-Kapazität."
   },
   {
    "typ": "Fakt",
@@ -162,7 +234,7 @@
    "id": "yt:9wl_PLvgvyc",
    "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
    "datum": "2025-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.043,
    "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
    "sprungmarken": [
@@ -204,6 +276,26 @@
    ]
   },
   {
+   "id": "page:powerbi_praxis_pfad",
+   "titel": "Dein erstes Dashboard",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.037,
+   "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=Und%20wenn%20ich%20das%20teilen%20will%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=Und%20wenn%20ich%20das%20teilen%20will%3F",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:J-lN5JN-F5I",
    "titel": "Daten-WG Life-Update | Fabric Architekturen",
    "datum": "2026-08-01",
@@ -215,6 +307,21 @@
      "label": "39:00",
      "url": "https://www.youtube.com/watch?v=J-lN5JN-F5I&t=2340s",
      "sekunde": 2340
+    }
+   ]
+  },
+  {
+   "id": "page:budapest-bi26",
+   "titel": "Finance Reporting in Power BI: One Model, Three Visual Stacks Compared",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.03,
+   "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Everything%20costs.%20Nothing%20always%20wins.",
+     "sekunde": null
     }
    ]
   },
@@ -235,17 +342,12 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.023,
+   "anteil": 0.018,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Plattform-Frage",
-     "sekunde": null
-    },
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20sich%20f%C3%BCr%20Power-BI-Teams%20%C3%A4ndert",
@@ -253,22 +355,12 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20wichtigsten%20Regeln",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Plattform-Frage",
      "sekunde": null
-    }
-   ]
-  },
-  {
-   "id": "page:visual-standards-rechner",
-   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
-   "datum": "2026-09-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.023,
-   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
-   "sprungmarken": [
+    },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Voreinstellungen%20%28Auswahl%2C%20min%20%C2%B7%20wahrscheinlich%20%C2%B7%20max%29",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Neu%3A%20Fabric%20Apps",
      "sekunde": null
     }
    ]
@@ -289,16 +381,41 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "id": "page:visual-standards-rechner",
+   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
+   "datum": "2026-09-15",
    "abdeckung": "nur-text",
-   "anteil": 0.004,
+   "anteil": 0.013,
+   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Voreinstellungen%20%28Auswahl%2C%20min%20%C2%B7%20wahrscheinlich%20%C2%B7%20max%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.009,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Die%20wichtigsten%20Regeln",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Die%20wichtigsten%20Regeln",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Fabric%20Apps%3A%20eigene%20Anwendungen%20auf%20dem%20Modell",
      "sekunde": null
     }
    ]

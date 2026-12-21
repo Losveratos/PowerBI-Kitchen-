@@ -7,7 +7,7 @@
 <meta name="description" content="Graph-Sicht der DatenWG Library: Themen, Tools und Personen aus den Folgen der Daten-WG als Netz, mit Zeitstrahl, Fokus und Abfrage-Vorlagen. Jede Verbindung springt auf die Sekunde ins Video.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DatenWG Library · Graph-Sicht">
-<meta property="og:description" content="Themen, Personen und Kernaussagen aus 159 Folgen als Graph. Jede Verbindung springt auf die Sekunde ins Video.">
+<meta property="og:description" content="Themen, Personen und Kernaussagen aus 188 Folgen als Graph. Jede Verbindung springt auf die Sekunde ins Video.">
 <meta property="og:site_name" content="Daten-WG Knowledge Kitchen">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -15,24 +15,36 @@
 <meta property="og:image" content="https://datenwgknowledgekitchen.com/wissensgraph/og.png">
 <meta property="og:url" content="https://datenwgknowledgekitchen.com/wissensgraph/graph.html">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<meta name="theme-color" content="#082A24">
+<link rel="stylesheet" href="../assets/fonts/geist/geist.css">
 <style>
 :root{
-  --bg:#FAFAF5;--bg-card:#FFFFFF;--bg-soft:#F4F1E8;--ink:#1A1A1A;--ink-soft:#4A4A4A;--ink-mute:#6B6B6B;
-  --line:#E6E2D6;--accent:#117865;--accent-warm:#C25A2D;
+  --bg:#FFFFFF;--bg-card:#FFFFFF;--bg-soft:#F5F4EF;--ink:#111;--ink-soft:#3A3A3A;--ink-mute:#6E6E6E;
+  --line:#E6E3DB;--accent:#117865;--accent-warm:#C25A2D;
   --c-update:#C25A2D;--c-fabric:#1E3A5F;--c-model:#2A857A;--c-gov:#8B2E2E;--c-viz:#5C2E2E;--c-pbi:#166088;
   --c-career:#B8336A;--c-strategy:#5B3B7A;--c-event:#B8860B;
   --n-topic:#2A857A;--n-tool:#166088;--n-person:#B8336A;--n-bucket:#B8860B;--n-org:#5B3B7A;--n-doc:#8A8A8A;--n-page:#4A4A4A;
-  --serif:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--mono:"Segoe UI Variable Small","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--code:ui-monospace,"Cascadia Code",Consolas,monospace;
+  --serif:"Geist","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;--sans:var(--serif);--mono:var(--serif);--deep:#0B3B33;--yel:#F5B301;--code:ui-monospace,"Cascadia Code",Consolas,monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px}
 a{color:var(--accent)}
-header{display:flex;align-items:baseline;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--bg-card)}
-header h1{font-family:var(--serif);font-weight:300;font-size:22px;letter-spacing:-0.01em;margin:0}
-header h1 em{font-style:normal;font-weight:700;color:var(--accent)}
-header .meta{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-mute)}
-header .back{margin-left:auto;font-size:13px}
-main{display:grid;grid-template-columns:300px 1fr 420px;height:calc(100% - 55px - var(--status-h,0px))}
+/* Kopf im Stil der Kitchen-Startseite: grünes Band, Reiter wie in der Wiki-Ansicht */
+header.lib{background:linear-gradient(120deg,var(--deep) 0%,#0F5A4D 55%,var(--accent) 100%);color:#fff;position:relative}
+header.lib::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px) 0 0/22px 22px;pointer-events:none}
+header.lib .in{position:relative;display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;padding:12px 22px}
+header.lib h1{font-weight:800;font-size:22px;letter-spacing:-.03em;margin:0;white-space:nowrap}
+header.lib h1 a{color:#fff;text-decoration:none}
+header.lib h1 span{color:var(--yel)}
+header.lib .beta{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--yel);color:#14110A;padding:2px 9px;border-radius:999px;vertical-align:middle;margin-left:8px}
+header.lib .meta{font-size:12.5px;color:rgba(255,255,255,.8)}
+header.lib nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+header.lib nav a{color:rgba(255,255,255,.88);text-decoration:none;font-size:14px;font-weight:600;padding:6px 11px;border-radius:8px;white-space:nowrap}
+header.lib nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+header.lib nav a[aria-current="page"]{background:#fff;color:var(--deep)}
+header.lib a:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+main{display:grid;grid-template-columns:300px 1fr 420px;height:calc(100vh - var(--top-h,0px) - var(--status-h,0px));min-height:520px}
 aside{overflow:auto;padding:16px;border-right:1px solid var(--line);background:var(--bg-card)}
 aside.right{border-right:0;border-left:1px solid var(--line)}
 h2{font-family:var(--serif);font-size:15px;font-weight:600;margin:14px 0 8px}
@@ -134,7 +146,7 @@ table.docs td.m{font-family:var(--mono);font-size:11px;color:var(--ink-mute);whi
 @media (max-width:1100px){main{grid-template-columns:260px 1fr;grid-template-rows:1fr auto}aside.right{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);max-height:45vh}}
 /* Handy: Filter oben als flacher Block, Graph volle Breite und mindestens 55 vh, Details darunter (R2-17) */
 @media (max-width:760px){
-  header{flex-wrap:wrap;gap:6px 12px;padding:10px 14px}
+  header.lib .in{padding:10px 14px}header.lib nav{margin-left:0}
   main{display:block;height:auto;min-height:calc(100vh - 55px)}
   aside.left{max-height:32vh;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}
   #graph{width:100%;min-height:55vh;height:55vh}
@@ -144,12 +156,12 @@ table.docs td.m{font-family:var(--mono);font-size:11px;color:var(--ink-mute);whi
 </style>
 </head>
 <body>
-<script src="../assets/js/site-chrome.js" data-chrome="footer"></script>
-<header>
-  <h1>DatenWG <em>Library</em> · Graph <span style="font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-warm);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px">Early Access Beta</span></h1>
+<script src="../assets/js/site-chrome.js" data-chrome="full"></script>
+<header class="lib"><div class="in">
+  <h1><a href="index.html">Daten-WG <span>Library</span></a><span class="beta" title="Early Access Beta: Kernaussagen und Beziehungen sind maschinell extrahiert und nicht redigiert.">Beta</span></h1>
   <span class="meta" id="hdr-stats">lädt …</span>
-  <a class="back" href="../index.html">← Knowledge Kitchen</a>
-</header>
+  <nav aria-label="Bereiche der Library"><a href="index.html">Suche</a><a href="index.html#v=themen">Themen</a><a href="index.html#v=neu">Neu</a><a href="index.html#v=personen">Personen</a><a href="graph.html" aria-current="page">Graph</a></nav>
+</div></header>
 <noscript><div style="padding:16px 22px;max-width:820px"><p><b>DatenWG Library, Graph-Sicht</b>: Themen, Tools und Personen aus den Folgen der Daten-WG als Netz. Diese Ansicht braucht JavaScript.</p><p>Ohne JavaScript: <a href="library/index.md">Markdown-Index aller Themen</a> · <a href="thema/">Themen-Landingpages</a> · <a href="../wissensgraph-aus-transkripten.html">Wie die Library entstanden ist</a></p></div></noscript>
 <details class="status" id="status"><summary id="status-sum">lädt …</summary><div class="body" id="status-body"></div></details>
 <main>
@@ -248,7 +260,7 @@ const deepLink = (doc, s, heading) => {
   return doc.url || '#';
 };
 const isDoc = n => n && n.type === 'Document';
-const docLabel = d => d.source === 'markdown' ? 'Seite' : 'Folge';
+const docLabel = d => d.kind || (d.source === 'youtube' ? 'Folge' : 'Seite');
 const shortTitle = t => t.length > 34 ? t.slice(0, 32) + '…' : t;
 
 // ---------- Laden ----------
@@ -266,6 +278,8 @@ function renderStatus(m) {
   $('#status-sum').innerHTML = `<span>Stand <b>${stand}</b></span><span><b>${m.episodes ?? '?'}</b> Folgen · <b>${m.episodes_with_transcript ?? '?'}</b> mit Transkript · <b>${m.episodes_with_claims ?? '?'}</b> mit Kernaussagen · <b>${m.pages ?? '?'}</b> Seiten</span><span>▸ was das heißt</span>`;
   $('#status-body').innerHTML = `<b>Early Access Beta.</b> ${esc(m.notice || '')} Beta heißt: unvollständig (${m.episodes_with_claims ?? '?'} von ${m.episodes ?? '?'} Folgen mit Kernaussagen) und unredigiert, nicht instabil. Durchgezogene Kanten stammen aus einer automatisch extrahierten Kernaussage mit Quellenstelle (nicht redaktionell geprüft), gestrichelte sind Ko-Vorkommen (zwei Themen im selben Segment, gezählt). Build ${esc(m.build || '?')} · <a href="library/index.md">Markdown-Fassung</a> · <a href="mailto:${FEEDBACK_MAIL}?subject=Library%20Feedback">Feedback</a>`;
   document.documentElement.style.setProperty('--status-h', $('#status').getBoundingClientRect().height + 'px');
+  const topH = () => document.documentElement.style.setProperty('--top-h', Math.round($('#status').getBoundingClientRect().top + window.scrollY) + 'px');
+  topH(); window.addEventListener('resize', topH); setTimeout(topH, 300);
   $('#status').addEventListener('toggle', () => { document.documentElement.style.setProperty('--status-h', $('#status').getBoundingClientRect().height + 'px'); fit(false); });
 }
 function maybeTour() {
@@ -457,7 +471,7 @@ function expandFocus(nid) {
 
 // ---------- Filter: Zeit und Quelle ----------
 function docActive(d) {
-  if (!d || !sources.has(d.source)) return false;
+  if (!d || !sources.has(d.source === 'youtube' ? 'youtube' : 'markdown')) return false;
   if (onlyClaims && !d.n_claims) return false;
   if (timeRange === 'all' || !d.published) return timeRange === 'all' || !d.published;   // undatierte immer drin
   const p = new Date(d.published), now = new Date();
@@ -541,7 +555,7 @@ function fit(animate) {
   if (animate) svg.transition().duration(500).call(zoomer.transform, t); else svg.call(zoomer.transform, t);
 }
 const radius = d => isDoc(d) ? 6 : 5 + Math.sqrt(docCount(d.id) || 1) * 2.2;
-const color = d => isDoc(d) ? (d.source === 'markdown' ? 'var(--n-page)' : (BUCKET_COLOR[d.bucket] || TYPE_COLOR.Document)) : TYPE_COLOR[d.type];
+const color = d => isDoc(d) ? (d.source !== 'youtube' ? 'var(--n-page)' : (BUCKET_COLOR[d.bucket] || TYPE_COLOR.Document)) : TYPE_COLOR[d.type];
 
 function render() {
   const {nodes, links} = currentGraph();
@@ -666,10 +680,10 @@ function showConcept(n) {
 function docRow(d, e, explains, role, nodeId, node2) {
   const ex = explains && explains.has(d.id) ? '<span class="badge ex">erklärt</span>' : '';
   const rb = role ? `<span class="badge ${role === 'host' ? 'host' : ''}">${role === 'host' ? 'Host' : 'Gast'}</span>` : '';
-  const pb = (d.source === 'markdown' ? '<span class="badge page">Seite</span>' : '') + covBadge(d);
+  const pb = (d.source !== 'youtube' ? '<span class="badge page">' + esc(docLabel(d)) + '</span>' : '') + covBadge(d);
   const sp = speakers(d.id).map(x => x.p.name).join(', ');
   const share = e ? `${Math.round((e.share||0)*100)} % der Segmente` : '';
-  return `<li><span class="t" data-id="${esc(d.id)}">${esc(d.name)}</span>${pb}${ex}${rb}<div class="m">${esc(sp || d.guest || (d.source === 'markdown' ? 'Kitchen-Seite' : 'Solo'))} · ${fmtD(d.published)} · ${share} ${nodeId ? `· <a href="#" class="ev" data-doc="${esc(d.id)}" data-node="${esc(nodeId)}" ${node2 ? 'data-node2="' + esc(node2) + '"' : ''}>Stellen zeigen</a>` : ''}</div><div class="evbox"></div></li>`;
+  return `<li><span class="t" data-id="${esc(d.id)}">${esc(d.name)}</span>${pb}${ex}${rb}<div class="m">${esc(sp || d.guest || (d.source !== 'youtube' ? 'Kitchen-Seite' : 'Solo'))} · ${fmtD(d.published)} · ${share} ${nodeId ? `· <a href="#" class="ev" data-doc="${esc(d.id)}" data-node="${esc(nodeId)}" ${node2 ? 'data-node2="' + esc(node2) + '"' : ''}>Stellen zeigen</a>` : ''}</div><div class="evbox"></div></li>`;
 }
 
 async function showEvidence(el, docId, nodeId, node2) {
@@ -712,15 +726,15 @@ async function showDoc(d) {
   const ments = (G.out.get(d.id) || []).filter(e => e.type === 'MENTIONS').map(e => ({n: byId.get(e.t), e})).filter(x => x.n).sort((a, b) => b.e.w - a.e.w).slice(0, 14);
   const explains = (G.out.get(d.id) || []).filter(e => e.type === 'EXPLAINS').map(e => ({n: byId.get(e.t), ev: e.ev})).filter(x => x.n);
   const persons = speakers(d.id);
-  let h = crumbsHtml() + `<h2>${esc(d.name)} ${d.source === 'markdown' ? '<span class="badge page">Seite</span>' : ''}</h2>`;
-  h += `<div class="stat">${d.format ? d.format + ' · ' : ''}${fmtD(d.published)}${d.source === 'markdown' ? ' (Dateistand)' : ''} · ${d.duration_s ? Math.round(d.duration_s/60) + ' min · ' : ''}${(d.lang||'').toUpperCase()}</div>`;
-  h += `<p class="desc">${esc(d.summary || d.desc)}</p><div><a class="btn" target="_blank" rel="noopener" href="${esc(d.url)}">${d.source === 'markdown' ? '📄 Seite öffnen' : '▶ Auf YouTube'}</a><span class="btn" id="add-doc">Im Graph zeigen</span>${shareBtn(null)}</div>`;
+  let h = crumbsHtml() + `<h2>${esc(d.name)} ${d.source !== 'youtube' ? '<span class="badge page">' + esc(docLabel(d)) + '</span>' : ''}</h2>`;
+  h += `<div class="stat">${d.format ? d.format + ' · ' : ''}${fmtD(d.published)}${d.source !== 'youtube' ? ' (Dateistand)' : ''} · ${d.duration_s ? Math.round(d.duration_s/60) + ' min · ' : ''}${(d.lang||'').toUpperCase()}</div>`;
+  h += `<p class="desc">${esc(d.summary || d.desc)}</p><div><a class="btn" target="_blank" rel="noopener" href="${esc(d.url)}">${d.source !== 'youtube' ? '📄 Seite öffnen' : '▶ Auf YouTube'}</a><span class="btn" id="add-doc">Im Graph zeigen</span>${shareBtn(null)}</div>`;
   if (persons.length) h += `<h2>Gespräch</h2><div class="chips">${persons.map(x => `<span class="chip" data-id="${esc(x.p.id)}">${esc(x.p.name)} <span class="stat">${x.role === 'host' ? 'Host' : 'Gast'}</span></span>`).join('')}</div>`;
   const claims = G.claims.filter(c => c.doc === d.id).sort((a, b) => (a.start_s || 0) - (b.start_s || 0));
   if (claims.length) h += `<h2>Kernaussagen (${claims.length})</h2>${claims.map(c => claimHtml(c)).join('')}`;
   if (explains.length) h += `<h2>Erklärt</h2><ul class="list">${explains.map(x => `<li><span class="t" data-id="${esc(x.n.id)}">${esc(x.n.name)}</span><div class="m">${esc(x.ev)}</div></li>`).join('')}</ul>`;
   h += `<h2>Erwähnt</h2><div class="chips">${ments.map(x => `<span class="chip" data-id="${esc(x.n.id)}">${esc(x.n.name)} <span class="stat">${x.e.segments}</span></span>`).join('')}</div>`;
-  h += `<h2>${d.source === 'markdown' ? 'Abschnitte' : 'Kapitel und Segmente'}</h2><div id="doc-segs" class="empty">lädt …</div>`;
+  h += `<h2>${d.source !== 'youtube' ? 'Abschnitte' : 'Kapitel und Segmente'}</h2><div id="doc-segs" class="empty">lädt …</div>`;
   $('#detail').innerHTML = h; $('#detail').scrollTop = 0;
   bindPanel(); bindCrumbs();
   $('#add-doc').onclick = () => { shownDocs.add(d.id); render(); };
@@ -747,7 +761,7 @@ async function search(q) {
   let h = `<h2>„${esc(q)}"</h2><div class="stat">${hits.length} Segmente in ${byDoc.size} Dokumenten · Zeitraum: ${$('#time-chips .on').textContent}</div>`;
   for (const [docId, ss] of docsSorted.slice(0, 30)) {
     const d = byId.get(docId);
-    h += `<h2 style="font-size:14px"><span class="t" data-id="${esc(docId)}" style="cursor:pointer">${esc(d.name)}</span> ${d.source === 'markdown' ? '<span class="badge page">Seite</span>' : ''}<span class="badge">${ss.length}</span> <span class="stat">${fmtD(d.published)}</span></h2>`;
+    h += `<h2 style="font-size:14px"><span class="t" data-id="${esc(docId)}" style="cursor:pointer">${esc(d.name)}</span> ${d.source !== 'youtube' ? '<span class="badge page">' + esc(docLabel(d)) + '</span>' : ''}<span class="badge">${ss.length}</span> <span class="stat">${fmtD(d.published)}</span></h2>`;
     h += ss.slice(0, 3).map(s => segHtml(d, s, terms)).join('');
   }
   $('#detail').innerHTML = h; $('#detail').scrollTop = 0; bindPanel();

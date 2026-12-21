@@ -3,16 +3,16 @@
  "name": "Azure",
  "typ": "tool",
  "slug": "azure",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/azure.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/azure.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/azure.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/azure.json",
- "dokumente_gesamt": 20,
- "kernaussagen_gesamt": 21,
- "mit_kernaussagen": 9,
+ "dokumente_gesamt": 27,
+ "kernaussagen_gesamt": 26,
+ "mit_kernaussagen": 14,
  "aliase": [
   "Microsoft Azure"
  ],
@@ -23,7 +23,7 @@
    "name": "SSIS",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 6,
    "beleg": "wir benötigen das Aure Feature Pack für Integration Services",
    "datei": "ssis.md"
   },
@@ -32,7 +32,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 34,
+   "gemeinsame_segmente": 48,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -41,7 +41,7 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 24,
+   "gemeinsame_segmente": 29,
    "beleg": "",
    "datei": "sql.md"
   },
@@ -50,25 +50,43 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 19,
+   "gemeinsame_segmente": 25,
    "beleg": "",
    "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:workspace",
+   "name": "Workspace",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 23,
+   "beleg": "",
+   "datei": "workspace.md"
   },
   {
    "id": "tool:warehouse",
    "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 16,
+   "gemeinsame_segmente": 22,
    "beleg": "",
    "datei": "warehouse.md"
+  },
+  {
+   "id": "tool:fabric-capacity",
+   "name": "Fabric Capacity",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 21,
+   "beleg": "",
+   "datei": "fabric-capacity.md"
   },
   {
    "id": "tool:lakehouse",
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
+   "gemeinsame_segmente": 20,
    "beleg": "",
    "datei": "lakehouse.md"
   },
@@ -77,9 +95,54 @@
    "name": "Data Pipeline",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
+   "gemeinsame_segmente": 17,
    "beleg": "",
    "datei": "data-pipeline.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 16,
+   "beleg": "",
+   "datei": "reporting.md"
+  },
+  {
+   "id": "tool:onelake",
+   "name": "OneLake",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 16,
+   "beleg": "",
+   "datei": "onelake.md"
+  },
+  {
+   "id": "tool:dataflow",
+   "name": "Dataflow",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 16,
+   "beleg": "",
+   "datei": "dataflow.md"
+  },
+  {
+   "id": "tool:eventhouse",
+   "name": "Eventhouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "eventhouse.md"
+  },
+  {
+   "id": "tool:notebook",
+   "name": "Notebook",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "notebook.md"
   },
   {
    "id": "tool:sql-server",
@@ -89,69 +152,6 @@
    "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "sql-server.md"
-  },
-  {
-   "id": "tool:onelake",
-   "name": "OneLake",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 12,
-   "beleg": "",
-   "datei": "onelake.md"
-  },
-  {
-   "id": "tool:workspace",
-   "name": "Workspace",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
-   "beleg": "",
-   "datei": "workspace.md"
-  },
-  {
-   "id": "tool:dataflow",
-   "name": "Dataflow",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
-   "beleg": "",
-   "datei": "dataflow.md"
-  },
-  {
-   "id": "tool:azure-maps",
-   "name": "Azure Maps",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
-   "beleg": "",
-   "datei": "azure-maps.md"
-  },
-  {
-   "id": "tool:fabric-capacity",
-   "name": "Fabric Capacity",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
-   "beleg": "",
-   "datei": "fabric-capacity.md"
-  },
-  {
-   "id": "tool:synapse",
-   "name": "Synapse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
-   "beleg": "",
-   "datei": "synapse.md"
-  },
-  {
-   "id": "topic:reporting",
-   "name": "Reporting",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "reporting.md"
   }
  ],
  "kernaussagen": [
@@ -163,6 +163,24 @@
    "zeit": "01:38",
    "url": "https://www.youtube.com/watch?v=J-lN5JN-F5I&t=98s",
    "aussage": "Beim SAP-Datasphere-Projekt lagen die Delta-Dateien zunaechst in einem Azure Data Lake Gen 2 statt im OneLake, liessen sich aber gut anbinden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.78",
+   "dokument_id": "yt:Ot9vSKZabVE",
+   "sekunde": 1589,
+   "zeit": "26:29",
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=1589s",
+   "aussage": "Claude lud im Demo-Projekt selbstständig die Azure-CLI-MSI-Datei herunter und startete die Installation, die der Nutzer nur bestätigte."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 2146,
+   "zeit": "35:46",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=2146s",
+   "aussage": "Im zweiten Aufbau dient ein Azure IoT Hub mit einem Device als Brücke zwischen Cloud und Roboter."
   },
   {
    "typ": "Fakt",
@@ -337,12 +355,39 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 191,
+   "zeit": "03:11",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=191s",
+   "aussage": "Inzwischen sind Leerzeichen in Spaltennamen in Fabric möglich; bei einem Shortcut aus Azure funktionieren auch Sonderzeichen bis auf verbotene wie Klammern."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "BI Thinkers Talk Nr.62",
    "dokument_id": "yt:Wwvhv8WA2Qc",
    "sekunde": 567,
    "zeit": "09:27",
    "url": "https://www.youtube.com/watch?v=Wwvhv8WA2Qc&t=567s",
    "aussage": "Datenfunktionen in Fabric funktionieren im Prinzip wie Azure Functions innerhalb von Fabric."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 502,
+   "zeit": "08:22",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=502s",
+   "aussage": "Zum Zeitpunkt der Aufnahme unterstützt Mirroring in Fabric Azure SQL-Datenbanken, Snowflake und Cosmos DB."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 819,
+   "zeit": "13:39",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=819s",
+   "aussage": "Rayfin ist nicht nur eine Bibliothek zum Anlegen von Apps, sondern ein Backend-as-a-Service, der eine Hosting-Umgebung für Webapplikationen in Fabric bereitstellt."
   }
  ],
  "dokumente": [
@@ -373,15 +418,15 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.155,
+   "anteil": 0.166,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20Fabric%20nicht%20ersetzt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Umzug%3A%20gef%C3%BChrt%2C%20aber%20kein%20Knopfdruck",
      "sekunde": null
     },
     {
@@ -425,7 +470,7 @@
    "id": "yt:SSUpe1JON9Y",
    "titel": "The Power of User Groups",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.1,
    "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y",
    "sprungmarken": [
@@ -527,10 +572,55 @@
    ]
   },
   {
+   "id": "page:fabric-apps-controlling-post",
+   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post_en",
+   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:wissensgraph-aus-transkripten",
+   "titel": "Aus 126 Folgen wird ein Wissensgraph",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Was%20das%20mit%20Microsoft%20Fabric%20zu%20tun%20hat",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.065,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -550,7 +640,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.059,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -587,26 +677,76 @@
    ]
   },
   {
+   "id": "yt:Ot9vSKZabVE",
+   "titel": "BI Thinkers Talk nr.78",
+   "datum": "2026-06-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.056,
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE",
+   "sprungmarken": [
+    {
+     "label": "16:18",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=978s",
+     "sekunde": 978
+    },
+    {
+     "label": "25:56",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=1556s",
+     "sekunde": 1556
+    }
+   ]
+  },
+  {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
    "anteil": 0.035,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Wann%20brauche%20ich%20ein%20Gateway%3F",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Zwei%20Gateway-Modi%20%E2%80%94%20plus%20VNet-Variante",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Datenbank-Quellen%20%C2%B7%20der%20Folding-Hebel",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Soll%20man%20von%20Power%20BI%20Premium%20auf%20Fabric%20umstellen%3F",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=03%20%C2%B7%20Deep%20Dive%3A%20%2AQuery%20Folding%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20du%20brauchst%2C%20was%20fabscan%20dann%20sieht",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20you%20need%20and%20what%20fabscan%20then%20sees",
      "sekunde": null
     }
    ]
@@ -630,7 +770,7 @@
    "id": "yt:UnW4wHhw_IY",
    "titel": "Daten-WG Deep Dive Financial Reporting pt.4",
    "datum": "2025-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.028,
    "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY",
    "sprungmarken": [
@@ -668,6 +808,21 @@
      "label": "49:58",
      "url": "https://www.youtube.com/watch?v=pTTYySb0Cyg&t=2998s",
      "sekunde": 2998
+    }
+   ]
+  },
+  {
+   "id": "yt:xVdorwCzKI8",
+   "titel": "BI Thinkers Talk nr.82",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8",
+   "sprungmarken": [
+    {
+     "label": "46:34",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=2794s",
+     "sekunde": 2794
     }
    ]
   },

@@ -3,16 +3,16 @@
  "name": "Deployment Pipelines",
  "typ": "tool",
  "slug": "deployment-pipelines",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/deployment-pipelines.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/deployment-pipelines.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/deployment-pipelines.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/deployment-pipelines.json",
- "dokumente_gesamt": 13,
- "kernaussagen_gesamt": 19,
- "mit_kernaussagen": 9,
+ "dokumente_gesamt": 14,
+ "kernaussagen_gesamt": 26,
+ "mit_kernaussagen": 14,
  "aliase": [
   "Bereitstellungspipelines",
   "Deployment Pipeline"
@@ -24,34 +24,16 @@
    "name": "Lakehouse",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 13,
    "beleg": "der Analytic Endpunkt vom Lake House wird nicht die Objekte da drin werden nicht übertragen",
    "datei": "lakehouse.md"
-  },
-  {
-   "id": "tool:workspace",
-   "name": "Workspace",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 12,
-   "beleg": "",
-   "datei": "workspace.md"
-  },
-  {
-   "id": "tool:power-bi",
-   "name": "Power BI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
-   "beleg": "",
-   "datei": "power-bi.md"
   },
   {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 17,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -60,18 +42,81 @@
    "name": "Data Pipeline",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 16,
    "beleg": "",
    "datei": "data-pipeline.md"
+  },
+  {
+   "id": "tool:workspace",
+   "name": "Workspace",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 15,
+   "beleg": "",
+   "datei": "workspace.md"
+  },
+  {
+   "id": "tool:power-bi",
+   "name": "Power BI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 13,
+   "beleg": "",
+   "datei": "power-bi.md"
   },
   {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 11,
    "beleg": "",
    "datei": "reporting.md"
+  },
+  {
+   "id": "tool:sql",
+   "name": "SQL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 10,
+   "beleg": "",
+   "datei": "sql.md"
+  },
+  {
+   "id": "tool:git",
+   "name": "Git",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "git.md"
+  },
+  {
+   "id": "tool:premium",
+   "name": "Premium",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "premium.md"
+  },
+  {
+   "id": "tool:direct-lake",
+   "name": "Direct Lake",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "direct-lake.md"
+  },
+  {
+   "id": "topic:row-level-security",
+   "name": "Row-Level Security",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "row-level-security.md"
   },
   {
    "id": "tool:dataflow",
@@ -87,75 +132,39 @@
    "name": "Notebook",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 7,
    "beleg": "",
    "datei": "notebook.md"
-  },
-  {
-   "id": "tool:sql",
-   "name": "SQL",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "sql.md"
-  },
-  {
-   "id": "tool:semantic-model",
-   "name": "Semantic Model",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "semantic-model.md"
-  },
-  {
-   "id": "tool:warehouse",
-   "name": "Warehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "warehouse.md"
-  },
-  {
-   "id": "tool:premium",
-   "name": "Premium",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "premium.md"
-  },
-  {
-   "id": "tool:direct-lake",
-   "name": "Direct Lake",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "direct-lake.md"
   },
   {
    "id": "topic:refresh",
    "name": "Refresh",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 7,
    "beleg": "",
    "datei": "refresh.md"
   },
   {
-   "id": "topic:row-level-security",
-   "name": "Row-Level Security",
+   "id": "tool:fabric-capacity",
+   "name": "Fabric Capacity",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 7,
    "beleg": "",
-   "datei": "row-level-security.md"
+   "datei": "fabric-capacity.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Warnung",
+   "dokument": "BI Thinkers Talk nr.82",
+   "dokument_id": "yt:xVdorwCzKI8",
+   "sekunde": 2580,
+   "zeit": "43:00",
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=2580s",
+   "aussage": "Powertable-Logik auf Anwendungsebene schlägt in Deployment Pipelines fehl und lässt sich nicht vernünftig sichern."
+  },
   {
    "typ": "Fakt",
    "dokument": "Daten-WG Life-Update | Fabric Architekturen",
@@ -182,6 +191,33 @@
    "zeit": "13:44",
    "url": "https://www.youtube.com/watch?v=J-lN5JN-F5I&t=824s",
    "aussage": "Bei Fabric Deployment Pipelines werden Objekte des SQL-Analytics-Endpunkts eines Lakehouse wie Views nicht mit uebertragen, waehrend das beim Warehouse funktioniert."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3241,
+   "zeit": "54:01",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3241s",
+   "aussage": "Für Direct-Lake-Modelle mit Lakehouse-Verbindung wurde ein Skript gebaut, das die Verbindung per Suchen und Ersetzen auf eine neue Umgebung umstellt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3718,
+   "zeit": "1:01:58",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3718s",
+   "aussage": "Bei Dataflows lässt sich das Datenziel im erweiterten Editor parametrisieren und mit Variablen bestücken."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3725,
+   "zeit": "1:02:05",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3725s",
+   "aussage": "Damit ist laut Gespräch erstmals CI/CD-Tauglichkeit bei Dataflows gegeben, bislang aber nur ohne Oberfläche und nicht intuitiv zugänglich."
   },
   {
    "typ": "Fakt",
@@ -238,6 +274,24 @@
    "aussage": "Für Import-Modelle gibt es in Deployment Pipelines eigene Deployment Rules, für Direct Lake dagegen nicht."
   },
   {
+   "typ": "Meinung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 704,
+   "zeit": "11:44",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=704s",
+   "aussage": "Wo Kunden keine Git-Integration nutzen wollen, können Deployment Pipelines immerhin als eine Art Backup dienen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 1411,
+   "zeit": "23:31",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1411s",
+   "aussage": "Im Enterprise-Umfeld sollten die Zugriffsrechte zum Bearbeiten großer Modelle stark eingeschränkt werden, ergänzt durch Feature Branches mit späterem Merge und Deployment."
+  },
+  {
    "typ": "Empfehlung",
    "dokument": "Daten-WG Thinkers Talk nr.65",
    "dokument_id": "yt:Fqt4gP1xB5w",
@@ -254,6 +308,15 @@
    "zeit": "30:09",
    "url": "https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=1809s",
    "aussage": "Die neue Variable Library kann sowohl in Dataflows bzw. Data Pipelines als auch im CI/CD-Kontext genutzt werden, um workspace-spezifische Zielwerte für Variablen abzulegen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 2786,
+   "zeit": "46:26",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=2786s",
+   "aussage": "Die Deployment Pipeline ist bei der Rheinland Versicherungsgruppe noch nicht aufgebaut, soll aber wegen wachsender Berichtszahl geprüft und künftig umgesetzt werden."
   },
   {
    "typ": "Fakt",
@@ -448,7 +511,7 @@
    "id": "yt:KwySyTxW_EI",
    "titel": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
    "datum": "2023-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.05,
    "url": "https://www.youtube.com/watch?v=KwySyTxW_EI",
    "sprungmarken": [
@@ -456,6 +519,31 @@
      "label": "45:10",
      "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=2710s",
      "sekunde": 2710
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.029,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Sicherheitsgruppen%20statt%20Einzelpersonen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Wie%20es%20funktioniert",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Apps%2C%20Pipelines%20und%20Git%20im%20Alltag",
+     "sekunde": null
     }
    ]
   },
@@ -505,26 +593,41 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "id": "yt:xVdorwCzKI8",
+   "titel": "BI Thinkers Talk nr.82",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8",
+   "sprungmarken": [
+    {
+     "label": "41:32",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=2492s",
+     "sekunde": 2492
+    }
+   ]
+  },
+  {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.022,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "anteil": 0.024,
+   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Sicherheitsgruppen%20statt%20Einzelpersonen",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Workspace-Schnitt%20%26%20Lifecycle",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Wie%20es%20funktioniert",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Einstellungen%20pr%C3%BCfen",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20nur%20im%20Service%20geht",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Fabric%20Data%20Agents",
      "sekunde": null
     }
    ]
@@ -556,21 +659,6 @@
      "label": "1:05:00",
      "url": "https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=3900s",
      "sekunde": 3900
-    }
-   ]
-  },
-  {
-   "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.008,
-   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Workspace-Schnitt",
-     "sekunde": null
     }
    ]
   }

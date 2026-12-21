@@ -3,16 +3,16 @@
  "name": "Power BI Service",
  "typ": "tool",
  "slug": "power-bi-service",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi-service.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi-service.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi-service.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi-service.json",
- "dokumente_gesamt": 10,
- "kernaussagen_gesamt": 16,
- "mit_kernaussagen": 9,
+ "dokumente_gesamt": 13,
+ "kernaussagen_gesamt": 37,
+ "mit_kernaussagen": 17,
  "aliase": [
   "Power BI Dienst",
   "app.powerbi.com"
@@ -24,63 +24,126 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 22,
+   "gemeinsame_segmente": 30,
    "beleg": "",
    "datei": "power-bi.md"
-  },
-  {
-   "id": "topic:reporting",
-   "name": "Reporting",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
-   "beleg": "",
-   "datei": "reporting.md"
   },
   {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 11,
    "beleg": "",
    "datei": "microsoft-fabric.md"
-  },
-  {
-   "id": "tool:workspace",
-   "name": "Workspace",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
-   "beleg": "",
-   "datei": "workspace.md"
   },
   {
    "id": "tool:power-bi-desktop",
    "name": "Power BI Desktop",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 10,
    "beleg": "",
    "datei": "power-bi-desktop.md"
   },
   {
-   "id": "tool:semantic-model",
-   "name": "Semantic Model",
+   "id": "tool:workspace",
+   "name": "Workspace",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "workspace.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "reporting.md"
+  },
+  {
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "visualisierung.md"
+  },
+  {
+   "id": "tool:premium",
+   "name": "Premium",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 5,
    "beleg": "",
-   "datei": "semantic-model.md"
+   "datei": "premium.md"
   },
   {
    "id": "topic:ibcs",
    "name": "IBCS",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 5,
    "beleg": "",
    "datei": "ibcs.md"
+  },
+  {
+   "id": "tool:fabric-capacity",
+   "name": "Fabric Capacity",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "fabric-capacity.md"
+  },
+  {
+   "id": "topic:lizenzen",
+   "name": "Lizenzen",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "lizenzen.md"
+  },
+  {
+   "id": "tool:copilot",
+   "name": "Copilot",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "copilot.md"
+  },
+  {
+   "id": "tool:semantic-model",
+   "name": "Semantic Model",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "semantic-model.md"
+  },
+  {
+   "id": "tool:custom-visuals",
+   "name": "Custom Visuals",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "custom-visuals.md"
+  },
+  {
+   "id": "topic:ki",
+   "name": "KI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "ki.md"
   },
   {
    "id": "tool:direct-lake",
@@ -90,45 +153,54 @@
    "gemeinsame_segmente": 3,
    "beleg": "",
    "datei": "direct-lake.md"
-  },
-  {
-   "id": "tool:lakehouse",
-   "name": "Lakehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "lakehouse.md"
-  },
-  {
-   "id": "tool:premium",
-   "name": "Premium",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "premium.md"
-  },
-  {
-   "id": "tool:onelake",
-   "name": "OneLake",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "onelake.md"
-  },
-  {
-   "id": "topic:visualisierung",
-   "name": "Visualisierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "visualisierung.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI Update Dezember 2026",
+   "dokument_id": "yt:J5icBryGz8w",
+   "sekunde": 205,
+   "zeit": "03:25",
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=205s",
+   "aussage": "Parameter in Web-API-URLs funktionieren nach einem Test auch im Power BI Service; Aktualisierung mit anonymem Zugriff läuft mit dem Modell."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI Update Dezember 2026",
+   "dokument_id": "yt:J5icBryGz8w",
+   "sekunde": 239,
+   "zeit": "03:59",
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=239s",
+   "aussage": "Früher musste man bei dynamischen Zeichenketten in Web-Abfragen Umgehungslösungen mit Parametern bauen, damit die geplante Aktualisierung im Service eingestellt werden konnte."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI Update Dezember 2026",
+   "dokument_id": "yt:J5icBryGz8w",
+   "sekunde": 311,
+   "zeit": "05:11",
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=311s",
+   "aussage": "Der Web-Editor für paginierte Berichte ist allgemein verfügbar und laut Tenner deutlich besser als der lokale Editor."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 867,
+   "zeit": "14:27",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=867s",
+   "aussage": "Kommentare im Visual werden im Visual selbst gespeichert und nicht ins Modell zurückgeschrieben; anlegen kann sie nur, wer Bearbeitungsrechte hat."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 1216,
+   "zeit": "20:16",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=1216s",
+   "aussage": "Ein Vortrag zeigt, wie sich per Skript der Power-BI-Tenant auslesen lässt, um Metadaten zu extrahieren und besser zu verwalten."
+  },
   {
    "typ": "Fakt",
    "dokument": "Power BI Update März 2026",
@@ -203,21 +275,120 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part3",
+   "dokument_id": "yt:iTK3xUd8V5I",
+   "sekunde": 725,
+   "zeit": "12:05",
+   "url": "https://www.youtube.com/watch?v=iTK3xUd8V5I&t=725s",
+   "aussage": "Die Bearbeitung des Datenmodells im Web wird im Power-BI-Teil als noch nicht stabil und noch Preview beschrieben; die Fehlermeldungen stammten von SharePoint-Zugangsdaten und Datenschutzoptionen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 1445,
+   "zeit": "24:05",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=1445s",
+   "aussage": "In der Weboberfläche des Service lassen sich keine Report-Measures erstellen, nur Visual Calculations."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 1695,
+   "zeit": "28:15",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=1695s",
+   "aussage": "Wird im zentralen Modell eine Tabelle nachträglich umbenannt, werden die Measures in verbundenen Live-Berichten nicht mehr gefunden, weil das Modell seine Nutzer nicht kennt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 2106,
+   "zeit": "35:06",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2106s",
+   "aussage": "Die zunächst vermutete Möglichkeit, Modell-Measures durch lokale Report-Measures zu überschreiben, war ein Irrtum, weil auf das falsche Modell zugegriffen wurde."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 3289,
+   "zeit": "54:49",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=3289s",
+   "aussage": "Beim Modellieren im Web erscheint bei tabellenübergreifenden Operationen eine Privacy-Level-Fehlermeldung, obwohl dort anders als in Desktop oder Dataflow keine Privacy-Einstellung vorhanden ist."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 3723,
+   "zeit": "1:02:03",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=3723s",
+   "aussage": "Zwei Tabellen aus derselben Datenbank über dieselbe Connection ließen sich im Web-Modelling verbinden; vermutet wird, dass die Connection der Schlüssel war, in komplexeren Szenarien ist das ungeprüft."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 3815,
+   "zeit": "1:03:35",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=3815s",
+   "aussage": "Beim Modellieren im Web werden frühere Modellversionen automatisch angelegt, manuelles Einchecken ist optional."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik",
+   "dokument_id": "yt:aYHk_V8n_CE",
+   "sekunde": 583,
+   "zeit": "09:43",
+   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=583s",
+   "aussage": "Mit dem Webeditor im Power BI Service sind Mac-Nutzer nicht mehr ausgeschlossen, Power BI Desktop bleibt aber das Standardwerkzeug."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik",
+   "dokument_id": "yt:aYHk_V8n_CE",
+   "sekunde": 603,
+   "zeit": "10:03",
+   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=603s",
+   "aussage": "Eigene Workspaces im Power BI Service erfordern eine Power-BI-Pro-Lizenz; die Free-Lizenz reicht nur für den persönlichen Arbeitsbereich."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 1275,
+   "zeit": "21:15",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=1275s",
+   "aussage": "Für eine dynamische Anzahl an Kacheln genügt ein dynamisches Measure; ein API-Aufruf zur Report-Definition wäre nur für zentrale Änderungen an alle Nutzer interessant."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Daten-WG Special: Power BI vs. Qlik",
    "dokument_id": "yt:aYHk_V8n_CE",
    "sekunde": 1936,
    "zeit": "32:16",
    "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=1936s",
-   "aussage": "Power BI unterstuetzt inzwischen im Web organisatorische Themes fuer Reports, was zuvor nur im Desktop moeglich war."
+   "aussage": "Im Power BI Service lassen sich inzwischen organisationsweite Themes für Berichte nutzen, was lange Zeit nur Power BI Desktop konnte."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik",
+   "dokument_id": "yt:aYHk_V8n_CE",
+   "sekunde": 2165,
+   "zeit": "36:05",
+   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2165s",
+   "aussage": "Power Query im Browser ist neu im Power BI Service und war bis vor kurzem reine Domäne von Power BI Desktop."
   },
   {
    "typ": "Meinung",
    "dokument": "Daten-WG Special: Power BI vs. Qlik",
    "dokument_id": "yt:aYHk_V8n_CE",
-   "sekunde": 2892,
-   "zeit": "48:12",
-   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2892s",
-   "aussage": "Die Web-Version von Power BI wirkt im direkten Vergleich zur Desktop-Variante moderner und gefaellt subjektiv besser."
+   "sekunde": 2895,
+   "zeit": "48:15",
+   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2895s",
+   "aussage": "Dem Qlik-Experten gefällt die Webversion von Power BI deutlich besser als die Desktop-Variante."
   },
   {
    "typ": "Fakt",
@@ -227,6 +398,24 @@
    "zeit": "05:09",
    "url": "https://www.youtube.com/watch?v=G8s96sHUHac&t=309s",
    "aussage": "Beim separaten Hochladen des semantischen Modells über die Fabric-Erweiterung werden die Daten nicht mitübertragen, sodass der Refresh anschließend im Power-BI-Service erfolgen muss."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 340,
+   "zeit": "05:40",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=340s",
+   "aussage": "Auf dem Direct-Lake-Modell existiert bereits ein Bericht, mit dem eine erste Summen- und Saldenliste getestet wird."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 1220,
+   "zeit": "20:20",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1220s",
+   "aussage": "Beim Umbenennen eines Measures in einem Direct-Lake-Modell wird der Bericht nicht automatisch mitgezogen, was als Direct-Lake-Bug bezeichnet wird."
   },
   {
    "typ": "Empfehlung",
@@ -245,6 +434,33 @@
    "zeit": "17:15",
    "url": "https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=1035s",
    "aussage": "Ein Sprecher warnt davor, Berichte über 'Publish to Web' zu veröffentlichen, weil dabei der Datenschutz komplett verloren geht."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 1299,
+   "zeit": "21:39",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=1299s",
+   "aussage": "Zusätzlich zu den Leitplanken wird ein Quality Gate eingesetzt: Berichte mit größerem Adressatenkreis werden vor der Veröffentlichung abgenommen, das Layout muss passen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 2033,
+   "zeit": "33:53",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=2033s",
+   "aussage": "Für das Berechtigungskonzept werden Windows-AD-Gruppen genutzt, Einzelfreigaben werden möglichst vermieden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 2786,
+   "zeit": "46:26",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=2786s",
+   "aussage": "Die Deployment Pipeline ist bei der Rheinland Versicherungsgruppe noch nicht aufgebaut, soll aber wegen wachsender Berichtszahl geprüft und künftig umgesetzt werden."
   },
   {
    "typ": "Fakt",
@@ -306,6 +522,46 @@
    ]
   },
   {
+   "id": "page:sankey-wasserfall-post_en",
+   "titel": "Sankey meets the IBCS waterfall",
+   "datum": "2026-10-29",
+   "abdeckung": "nur-text",
+   "anteil": 0.077,
+   "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:powerbi_praxis_pfad",
+   "titel": "Dein erstes Dashboard",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.056,
+   "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=Und%20wenn%20ich%20das%20teilen%20will%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:BQdSo6ZnmKY",
    "titel": "BI Thinkers Talk nr.75",
    "datum": "2026-04-01",
@@ -326,31 +582,6 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.048,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Microsoft%20Fabric%20%26%20OneLake",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Externe%20Tools%20aktivieren",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20ist%20das%3F",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:RtUiF1J5XEg",
    "titel": "600 SQL-Tabellen in Fabric",
    "datum": "",
@@ -362,6 +593,31 @@
      "label": "11:50",
      "url": "https://www.youtube.com/watch?v=RtUiF1J5XEg&t=710s",
      "sekunde": 710
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.038,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Externe%20Tools%20aktivieren",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20ist%20das%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Microsoft%20Fabric%20%26%20OneLake",
+     "sekunde": null
     }
    ]
   },
@@ -427,10 +683,10 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.016,
+   "anteil": 0.012,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
@@ -441,6 +697,26 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Microsoft%20Learn%20%C2%B7%20Snowflake%20%26%20Mirroring",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku_en",
+   "titel": "ChartKitchen byDatenWG — Documentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.009,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Export%3A%20desktop%20PDF%2C%20print%20and%20the%20limit%20in%20the%20Power%20BI%20service",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=01%20%C2%B7%20What%20is%20ChartKitchen%3F",
      "sekunde": null
     }
    ]

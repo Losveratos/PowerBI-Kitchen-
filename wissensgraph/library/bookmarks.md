@@ -2,10 +2,10 @@
 id: "tool:bookmarks"
 name: "Bookmarks"
 typ: tool
-stand: "2026-09-15"
-build: "20260915-2009"
+stand: "2026-12-21"
+build: "20261221-1535"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 8
+dokumente: 20
 kernaussagen: 6
 mit_kernaussagen: 1
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/bookmarks.html"
@@ -29,16 +29,21 @@ Lesezeichen, Bookmark
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Reporting](reporting.md) | Bookmarks und Reporting im selben Segment | Heuristik, gezählt |  | 17 |
-| [Visualisierung](visualisierung.md) | Bookmarks und Visualisierung im selben Segment | Heuristik, gezählt |  | 16 |
-| [Power BI](power-bi.md) | Bookmarks und Power BI im selben Segment | Heuristik, gezählt |  | 10 |
-| [Drillthrough](drillthrough.md) | Bookmarks und Drillthrough im selben Segment | Heuristik, gezählt |  | 5 |
-| [DAX](dax.md) | Bookmarks und DAX im selben Segment | Heuristik, gezählt |  | 4 |
-| [Field Parameters](field-parameters.md) | Bookmarks und Field Parameters im selben Segment | Heuristik, gezählt |  | 4 |
-| [Datenmodellierung](datenmodellierung.md) | Bookmarks und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 3 |
-| [KI](ki.md) | Bookmarks und KI im selben Segment | Heuristik, gezählt |  | 3 |
-| [Power BI Desktop](power-bi-desktop.md) | Bookmarks und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 3 |
-| [Workspace](workspace.md) | Bookmarks und Workspace im selben Segment | Heuristik, gezählt |  | 3 |
+| [Reporting](reporting.md) | Bookmarks und Reporting im selben Segment | Heuristik, gezählt |  | 44 |
+| [Visualisierung](visualisierung.md) | Bookmarks und Visualisierung im selben Segment | Heuristik, gezählt |  | 37 |
+| [Power BI](power-bi.md) | Bookmarks und Power BI im selben Segment | Heuristik, gezählt |  | 28 |
+| [Translytical Task Flows](translytical-task-flows.md) | Bookmarks und Translytical Task Flows im selben Segment | Heuristik, gezählt |  | 8 |
+| [Drillthrough](drillthrough.md) | Bookmarks und Drillthrough im selben Segment | Heuristik, gezählt |  | 8 |
+| [Field Parameters](field-parameters.md) | Bookmarks und Field Parameters im selben Segment | Heuristik, gezählt |  | 8 |
+| [Excel](excel.md) | Bookmarks und Excel im selben Segment | Heuristik, gezählt |  | 6 |
+| [Planung](planung.md) | Bookmarks und Planung im selben Segment | Heuristik, gezählt |  | 6 |
+| [PBIP](pbip.md) | Bookmarks und PBIP im selben Segment | Heuristik, gezählt |  | 5 |
+| [KI](ki.md) | Bookmarks und KI im selben Segment | Heuristik, gezählt |  | 5 |
+| [Power BI Desktop](power-bi-desktop.md) | Bookmarks und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 5 |
+| [IBCS](ibcs.md) | Bookmarks und IBCS im selben Segment | Heuristik, gezählt |  | 5 |
+| [Lizenzen](lizenzen.md) | Bookmarks und Lizenzen im selben Segment | Heuristik, gezählt |  | 4 |
+| [Dashboard Design](dashboard-design.md) | Bookmarks und Dashboard Design im selben Segment | Heuristik, gezählt |  | 4 |
+| [DAX](dax.md) | Bookmarks und DAX im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
 
@@ -58,12 +63,24 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
 | [Buttons, Drilling, Navigation und Dynamisches Filtern in einem Power BI Report](https://www.youtube.com/watch?v=K27nB68nR1M) | 2022-02-01 | kernaussagen+zeitstempel | [03:04](https://www.youtube.com/watch?v=K27nB68nR1M&t=184s) · [12:08](https://www.youtube.com/watch?v=K27nB68nR1M&t=728s) · [21:11](https://www.youtube.com/watch?v=K27nB68nR1M&t=1271s) |
+| [Sankey trifft IBCS-Wasserfall](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html) | 2026-10-29 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Erst%20die%20Dynamik%20%2Amacht%20es%20wertvoll%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Warum%20das%20im%20Controlling%20%2Aeine%20echte%20Alternative%2A%20ist) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Warum%20das%20im%20Controlling%20%2Aeine%20echte%20Alternative%2A%20ist) |
+| [Sankey meets the IBCS waterfall](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html) | 2026-10-29 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Only%20the%20dynamics%20%2Amake%20it%20valuable%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Why%20this%20is%20%2Aa%20real%20alternative%2A%20in%20controlling) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Why%20this%20is%20%2Aa%20real%20alternative%2A%20in%20controlling) |
+| [MockupKitchen: vom Whiteboard zur Power-BI-Seite](https://datenwgknowledgekitchen.com/mockupkitchen-post.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Was%20man%20damit%20macht) |
 | [10 Jahre Power BI](https://www.youtube.com/watch?v=ZaDd1uxeLbI) | 2025-07-01 | kernaussagen+zeitstempel | [56:52](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=3412s) · [58:28](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=3508s) · [1:13:50](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=4430s) |
+| [MockupKitchen](https://datenwgknowledgekitchen.com/mockup-kitchen.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockup-kitchen.html#:~:text=Raster) |
+| [IBCS-Berichte in Power BI: Standard statt Bauchgefühl](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Die%20Extras%2C%20die%20den%20Berichtsalltag%20tragen) |
 | [Microsoft Power BI Einführung \| Florian Wiefel \| Hans-Ulrik Harnisch \| M365 Summit Mai 2022](https://www.youtube.com/watch?v=Z8vpSSOmG24) | 2022-06-01 | kernaussagen+zeitstempel | [24:07](https://www.youtube.com/watch?v=Z8vpSSOmG24&t=1447s) |
-| [ChartKitchen byDatenWG — Documentation](https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html) | 2026-08-31 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Comments) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Cross-filter%2C%20tooltips%20%26%20bookmarks) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Comments) |
-| [ChartKitchen byDatenWG — Dokumentation](https://datenwgknowledgekitchen.com/chartkitchen-doku.html) | 2026-08-31 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Kommentare) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Cross-Filter%2C%20Tooltips%20%26%20Bookmarks) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Kommentare) |
-| [Power BI von A bis Z — Einsteiger-Guide (End-to-End)](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-08-31 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Cross-Report-Drillthrough) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Use%20Cases) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Bookmark%20Navigator) |
+| [How I started to build custom visuals](https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html#:~:text=Ein%20Chart%2C%20komplette%20Abweichungs-Story) |
+| [P&L Statement byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/pnl-schnellstart.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-schnellstart.html#:~:text=04Die%20f%C3%BCnf%20Ansichten) |
+| [Security & Deployment of the byDatenWG Visuals](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html) | 2026-10-20 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=03%20%C2%B7%20What%20is%20stored) |
+| [Sicherheit & Betrieb der byDatenWG-Visuals](https://datenwgknowledgekitchen.com/visuals-sicherheit.html) | 2026-10-20 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit.html#:~:text=03%20%C2%B7%20Was%20gespeichert%20wird) |
 | [Wie war die Daten-WG? (2025, Teil 2)](https://www.youtube.com/watch?v=XxPFAQfLyuA) | 2025-04-01 | kernaussagen+zeitstempel | [35:02](https://www.youtube.com/watch?v=XxPFAQfLyuA&t=2102s) |
+| [P&L Statement byDatenWG — Documentation](https://datenwgknowledgekitchen.com/pnl-doku_en.html) | 2026-10-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=Bookmarks) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=A%20bookmark%20does%20not%20change%20the%20report%20month.) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=Report%20month%20%281.9%29) |
+| [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20Bookmarks%20speichern) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Personal%20Bookmarks) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Bookmark%20Navigator) |
+| [P&L Statement byDatenWG: Doku](https://datenwgknowledgekitchen.com/pnl-doku.html) | 2026-10-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Lesezeichen%20%28Bookmarks%29) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Ein%20Lesezeichen%20wechselt%20den%20Berichtsmonat%20nicht.) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Berichtsmonat%20%281.9%29) |
+| [ChartKitchen byDatenWG — Documentation](https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Cross-filter%2C%20tooltips%20%26%20bookmarks) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Cross-filter%2C%20tooltips%20%26%20bookmarks) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=01%20%C2%B7%20What%20is%20ChartKitchen%3F) |
+| [ChartKitchen byDatenWG: Dokumentation](https://datenwgknowledgekitchen.com/chartkitchen-doku.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Cross-Filter%2C%20Tooltips%20%26%20Bookmarks) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Cross-Filter%2C%20Tooltips%20%26%20Bookmarks) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=01%20%C2%B7%20Was%20ist%20ChartKitchen%3F) |
+| [Zehn Tage bis zum marktfähigen Stand (Langfassung)](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=3%20%C2%B7%20Was%20derselbe%20Stand%20klassisch%20gekostet%20h%C3%A4tte) |
 | [BI Thinkers Talk Nr.62](https://www.youtube.com/watch?v=Wwvhv8WA2Qc) | 2025-05-01 | kernaussagen+zeitstempel | [09:50](https://www.youtube.com/watch?v=Wwvhv8WA2Qc&t=590s) |
 
 ## Hinweise

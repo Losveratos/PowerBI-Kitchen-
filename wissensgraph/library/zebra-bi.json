@@ -3,27 +3,27 @@
  "name": "Zebra BI",
  "typ": "tool",
  "slug": "zebra-bi",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/zebra-bi.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/zebra-bi.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/zebra-bi.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/zebra-bi.json",
- "dokumente_gesamt": 12,
- "kernaussagen_gesamt": 4,
- "mit_kernaussagen": 3,
+ "dokumente_gesamt": 19,
+ "kernaussagen_gesamt": 6,
+ "mit_kernaussagen": 5,
  "aliase": [
   "Zebra"
  ],
- "einordnung": "Zebra BI erzeugt bei einer Abweichungsberechnung standardmäßig ebenfalls einen automatisch generierten Spaltennamen wie \"Vorjahr\", den man teilweise anpassen muss. (Stand 2025-08) Zebra BI bietet mit Verweisbezeichnungen nach Position bereits eine ähnliche Funktion wie die neue Visual-Calculations-Option, allerdings in einem Untermenü verschachtelt. (Stand 2025-08) Gekaufte Custom Visuals wie Zebra BI bieten weniger Anpassungsspielraum als codebasierte Lösungen wie Deneb, weil man an die vom Hersteller vorgesehenen Optionen gebunden bleibt. (Stand 2026-01)",
+ "einordnung": "Zebra BI erzeugt bei einer Abweichungsberechnung standardmäßig ebenfalls einen automatisch generierten Spaltennamen wie \"Vorjahr\", den man teilweise anpassen muss. (Stand 2025-08) Der Markt für externe Visuals ist weiterhin groß und reicht von kleinen Visuals wie einem einzelnen Filter bis zu ganzen Anwendungen wie Zebra. (Stand 2025-10) Mit internem Verrechnungssatz hat die Entwicklung des Visuals inklusive KI-Aufwand nach Michaels Rechnung zwischen 2.000 und 3.000 Euro gekostet. (Stand 2026-07)",
  "nachbarn": [
   {
    "id": "tool:custom-visuals",
    "name": "Custom Visuals",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 13,
    "beleg": "wie lange wird's jetzt dauern einfach Zebra BI nachzucoden",
    "datei": "custom-visuals.md"
   },
@@ -32,25 +32,16 @@
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 21,
+   "gemeinsame_segmente": 29,
    "beleg": "",
    "datei": "visualisierung.md"
-  },
-  {
-   "id": "tool:power-bi",
-   "name": "Power BI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 16,
-   "beleg": "",
-   "datei": "power-bi.md"
   },
   {
    "id": "topic:ibcs",
    "name": "IBCS",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
+   "gemeinsame_segmente": 25,
    "beleg": "",
    "datei": "ibcs.md"
   },
@@ -59,16 +50,25 @@
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 20,
    "beleg": "",
    "datei": "reporting.md"
+  },
+  {
+   "id": "tool:power-bi",
+   "name": "Power BI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 18,
+   "beleg": "",
+   "datei": "power-bi.md"
   },
   {
    "id": "topic:lizenzen",
    "name": "Lizenzen",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 16,
    "beleg": "",
    "datei": "lizenzen.md"
   },
@@ -77,39 +77,75 @@
    "name": "Planung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "planung.md"
-  },
-  {
-   "id": "topic:ki",
-   "name": "KI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "ki.md"
   },
   {
    "id": "tool:deneb",
    "name": "Deneb",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 11,
    "beleg": "",
    "datei": "deneb.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "topic:ki",
+   "name": "KI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "ki.md"
+  },
+  {
+   "id": "topic:open-source",
+   "name": "Open Source",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "open-source.md"
   },
   {
    "id": "tool:dax",
    "name": "DAX",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
    "datei": "dax.md"
+  },
+  {
+   "id": "topic:schulung",
+   "name": "Schulung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "schulung.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 2982,
+   "zeit": "49:42",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2982s",
+   "aussage": "Mit internem Verrechnungssatz hat die Entwicklung des Visuals inklusive KI-Aufwand nach Michaels Rechnung zwischen 2.000 und 3.000 Euro gekostet."
+  },
   {
    "typ": "Meinung",
    "dokument": "BI Thinkers Talk nr.76",
@@ -127,6 +163,15 @@
    "zeit": "19:12",
    "url": "https://www.youtube.com/watch?v=luk4S4ukKmg&t=1152s",
    "aussage": "Gekaufte Custom Visuals wie Zebra BI bieten weniger Anpassungsspielraum als codebasierte Lösungen wie Deneb, weil man an die vom Hersteller vorgesehenen Optionen gebunden bleibt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 1465,
+   "zeit": "24:25",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1465s",
+   "aussage": "Der Markt für externe Visuals ist weiterhin groß und reicht von kleinen Visuals wie einem einzelnen Filter bis zu ganzen Anwendungen wie Zebra."
   },
   {
    "typ": "Fakt",
@@ -153,7 +198,7 @@
    "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
    "datum": "2026-09-15",
    "abdeckung": "nur-text",
-   "anteil": 0.182,
+   "anteil": 0.15,
    "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
    "sprungmarken": [
     {
@@ -168,7 +213,27 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.11%3A%20Zeitdynamik%2C%20Cash-out%20und%20neue%20Anforderungen%20%28Annahmen-Audit%20Runde%202%29",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.18%3A%20Die%20Lizenzmenge%20kennt%20die%20Report-Klassen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:ibcs-reporting-power-bi",
+   "titel": "IBCS-Berichte in Power BI: Standard statt Bauchgefühl",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=2.%20Kommerzielle%20IBCS-Visuals",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=3.%20Eigene%20Visuals%3A%20Deneb%20oder%20ein%20ma%C3%9Fgeschneidertes%20.pbiviz",
      "sekunde": null
     }
    ]
@@ -199,10 +264,95 @@
    ]
   },
   {
+   "id": "page:budapest-bi26",
+   "titel": "Finance Reporting in Power BI: One Model, Three Visual Stacks Compared",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.091,
+   "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Custom%20visual",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Everything%20costs.%20Nothing%20always%20wins.",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Custom%20visual%2C%20paid%3A%20finished%2C%20certified%2C%20per%20head",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:sankey-wasserfall-post",
+   "titel": "Sankey trifft IBCS-Wasserfall",
+   "datum": "2026-10-29",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Warum%20das%20im%20Controlling%20%2Aeine%20echte%20Alternative%2A%20ist",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:sankey-wasserfall-post_en",
+   "titel": "Sankey meets the IBCS waterfall",
+   "datum": "2026-10-29",
+   "abdeckung": "nur-text",
+   "anteil": 0.077,
+   "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Why%20this%20is%20%2Aa%20real%20alternative%2A%20in%20controlling",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:how-i-started-to-build-custom-visuals",
+   "titel": "How I started to build custom visuals",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.062,
+   "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html#:~:text=Warum%20%C3%BCberhaupt%20eigene%20Visuals%3F",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:finance-reporting-budapest-post",
+   "titel": "Eine GuV-Seite, sechs Sprossen: Finance Reporting in Power BI",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.05,
+   "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Custom%20Visual%20offen%20oder%20bezahlt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:SSUpe1JON9Y",
    "titel": "The Power of User Groups",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.05,
    "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y",
    "sprungmarken": [
@@ -210,46 +360,6 @@
      "label": "23:32",
      "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1412s",
      "sekunde": 1412
-    }
-   ]
-  },
-  {
-   "id": "page:chartkitchen-doku_en",
-   "titel": "ChartKitchen byDatenWG — Documentation",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.035,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Table%20comfort%3A%20zebra%2C%20grid%2C%20density%2C%20search%2C%20sorting",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Table",
-     "sekunde": null
-    }
-   ]
-  },
-  {
-   "id": "page:chartkitchen-doku",
-   "titel": "ChartKitchen byDatenWG — Dokumentation",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.033,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Tabellen-Komfort%3A%20Zebra%2C%20Gitter%2C%20Dichte%2C%20Suche%2C%20Sortierung",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Tabelle",
-     "sekunde": null
     }
    ]
   },
@@ -269,27 +379,17 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
+   "id": "yt:tXBcz_b1PQc",
+   "titel": "BI Thinkers Talk nr.80",
+   "datum": "2026-07-01",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.026,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc",
    "sprungmarken": [
     {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=06%20%C2%B7%20Deep%20Dive%3A%20%2AIBCS%2A%20%26%20Visualisierung",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=UNIFY%20%E2%80%94%20Apply%20semantic%20notation",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Outlined%20%C2%B7%20Plan%20%2F%20Budget%20%28PL%2C%20BU%29",
-     "sekunde": null
+     "label": "50:46",
+     "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=3046s",
+     "sekunde": 3046
     }
    ]
   },
@@ -327,7 +427,7 @@
    "id": "yt:VD1N68Fhoco",
    "titel": "BI Thinkers Talk nr.68",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.025,
    "url": "https://www.youtube.com/watch?v=VD1N68Fhoco",
    "sprungmarken": [
@@ -365,6 +465,71 @@
      "label": "37:28",
      "url": "https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=2248s",
      "sekunde": 2248
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.017,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=06%20%C2%B7%20Deep%20Dive%3A%20%2AIBCS%2A%20%26%20Visualisierung",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=UNIFY%20%E2%80%94%20Apply%20semantic%20notation",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Outlined%20%C2%B7%20Plan%20%2F%20Budget%20%28PL%2C%20BU%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku_en",
+   "titel": "ChartKitchen byDatenWG — Documentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.009,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Table",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Table%20comfort%3A%20zebra%2C%20grid%2C%20density%2C%20search%2C%20sorting",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku",
+   "titel": "ChartKitchen byDatenWG: Dokumentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.009,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Tabelle",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Tabellen-Komfort%3A%20Zebra%2C%20Gitter%2C%20Dichte%2C%20Suche%2C%20Sortierung",
+     "sekunde": null
     }
    ]
   }

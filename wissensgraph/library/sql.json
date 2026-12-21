@@ -3,28 +3,28 @@
  "name": "SQL",
  "typ": "tool",
  "slug": "sql",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql.json",
- "dokumente_gesamt": 52,
- "kernaussagen_gesamt": 16,
- "mit_kernaussagen": 8,
+ "dokumente_gesamt": 65,
+ "kernaussagen_gesamt": 31,
+ "mit_kernaussagen": 16,
  "aliase": [
   "SQL-Abfrage",
   "SQL-Abfragen"
  ],
- "einordnung": "Die Kusto Query Language ist deklarativ aufgebaut, weil man mit dem Tabellennamen beginnt, statt wie in SQL zuerst die gewünschten Spalten anzugeben. (Stand 2025-09) Die Replikation der Tabelle selbst erzeugt keine zusätzlichen Fabric-Kapazitätskosten, erst der Datenzugriff über SQL, Power BI oder Spark wird nach den regulären Tarifen berechnet. (Stand 2026-01) Nach Abschluss der Replikation lassen sich die gespiegelten Daten direkt per SQL-Abfrage in Fabric auslesen. (Stand 2026-01)",
+ "einordnung": "Die Kusto-Sprache ist deklarativ aufgebaut: Man beginnt mit dem Tabellennamen und teilt der Engine anschließend mit, was damit geschehen soll, anders als in SQL. (Stand 2025-09) Die Replikation der Tabelle selbst erzeugt keine zusätzlichen Fabric-Kapazitätskosten, erst der Datenzugriff über SQL, Power BI oder Spark wird nach den regulären Tarifen berechnet. (Stand 2026-01) Nach Abschluss der Replikation lassen sich die gespiegelten Daten direkt per SQL-Abfrage in Fabric auslesen. (Stand 2026-01)",
  "nachbarn": [
   {
    "id": "tool:translytical-task-flows",
    "name": "Translytical Task Flows",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 0,
+   "gemeinsame_segmente": 5,
    "beleg": "auch da ein gewisser Vorlauf mit erst Sequel in Fabric GA, dann User Data Functions GA, dann Input Slicer GA und jetzt transitas, das auf all diesen Bausteinen aufbaut",
    "datei": "translytical-task-flows.md"
   },
@@ -33,7 +33,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 75,
+   "gemeinsame_segmente": 116,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -42,7 +42,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 69,
+   "gemeinsame_segmente": 95,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -51,7 +51,7 @@
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 49,
+   "gemeinsame_segmente": 64,
    "beleg": "",
    "datei": "lakehouse.md"
   },
@@ -60,43 +60,88 @@
    "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 46,
+   "gemeinsame_segmente": 59,
    "beleg": "",
    "datei": "warehouse.md"
-  },
-  {
-   "id": "tool:sql-server",
-   "name": "SQL Server",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 38,
-   "beleg": "",
-   "datei": "sql-server.md"
   },
   {
    "id": "tool:direct-lake",
    "name": "Direct Lake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 31,
+   "gemeinsame_segmente": 51,
    "beleg": "",
    "datei": "direct-lake.md"
+  },
+  {
+   "id": "tool:onelake",
+   "name": "OneLake",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 49,
+   "beleg": "",
+   "datei": "onelake.md"
+  },
+  {
+   "id": "tool:sql-server",
+   "name": "SQL Server",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 49,
+   "beleg": "",
+   "datei": "sql-server.md"
+  },
+  {
+   "id": "topic:ki",
+   "name": "KI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 41,
+   "beleg": "",
+   "datei": "ki.md"
+  },
+  {
+   "id": "tool:workspace",
+   "name": "Workspace",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 40,
+   "beleg": "",
+   "datei": "workspace.md"
+  },
+  {
+   "id": "tool:fabric-capacity",
+   "name": "Fabric Capacity",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 37,
+   "beleg": "",
+   "datei": "fabric-capacity.md"
   },
   {
    "id": "topic:performance",
    "name": "Performance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 31,
+   "gemeinsame_segmente": 35,
    "beleg": "",
    "datei": "performance.md"
+  },
+  {
+   "id": "tool:dataflow",
+   "name": "Dataflow",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 35,
+   "beleg": "",
+   "datei": "dataflow.md"
   },
   {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 28,
+   "gemeinsame_segmente": 34,
    "beleg": "",
    "datei": "reporting.md"
   },
@@ -105,57 +150,93 @@
    "name": "Notebook",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 26,
+   "gemeinsame_segmente": 34,
    "beleg": "",
    "datei": "notebook.md"
-  },
-  {
-   "id": "tool:delta-lake",
-   "name": "Delta Lake",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 26,
-   "beleg": "",
-   "datei": "delta-lake.md"
-  },
-  {
-   "id": "topic:echtzeit",
-   "name": "Echtzeit",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 25,
-   "beleg": "",
-   "datei": "echtzeit.md"
-  },
-  {
-   "id": "topic:ki",
-   "name": "KI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 25,
-   "beleg": "",
-   "datei": "ki.md"
-  },
-  {
-   "id": "tool:onelake",
-   "name": "OneLake",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 25,
-   "beleg": "",
-   "datei": "onelake.md"
-  },
-  {
-   "id": "tool:dataflow",
-   "name": "Dataflow",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 25,
-   "beleg": "",
-   "datei": "dataflow.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.82",
+   "dokument_id": "yt:xVdorwCzKI8",
+   "sekunde": 2568,
+   "zeit": "42:48",
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=2568s",
+   "aussage": "Powertable wird als nützliches Excel-Frontend für SQL empfohlen, bei dem möglichst wenig Logik auf Anwendungsebene liegen sollte."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.82",
+   "dokument_id": "yt:xVdorwCzKI8",
+   "sekunde": 2647,
+   "zeit": "44:07",
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=2647s",
+   "aussage": "Bei Planungs-Frontends sollte der eigentliche Wert in der Datenbank liegen, damit das Frontend jederzeit austauschbar bleibt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 3311,
+   "zeit": "55:11",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=3311s",
+   "aussage": "Power Table in Fabric Planning ist eine Excel-Oberfläche für eine SQL-Datenbank, mit der sich zum Beispiel Mapping-Tabellen für Obergruppen pflegen lassen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 3607,
+   "zeit": "1:00:07",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=3607s",
+   "aussage": "Power Table erzwingt im Beispiel einen eindeutigen Primärschlüssel, hier die Kategorie, damit klar ist, welche Zeile überschrieben wird."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.78",
+   "dokument_id": "yt:Ot9vSKZabVE",
+   "sekunde": 1465,
+   "zeit": "24:25",
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=1465s",
+   "aussage": "Mit einer SQL-Datenbank in Fabric ist auch eine Planungs-App als Fabric App wahrscheinlich möglich."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 125,
+   "zeit": "02:05",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=125s",
+   "aussage": "Planning in Microsoft Fabric ermöglicht mit Power Table sehr niedrigschwelliges Datenmanagement direkt in Fabric, vergleichbar mit einem Excel-Frontend für die SQL-Datenbank."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1060,
+   "zeit": "17:40",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1060s",
+   "aussage": "Der Agent liest aus einer SQL-Datenbank einen Backlog an Jobs, statt direkt Python-Code aufzurufen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1170,
+   "zeit": "19:30",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1170s",
+   "aussage": "Der Agent prüft die Jobtabelle in kurzem Takt, laut Bestätigung im Gespräch alle 5 Sekunden, und bricht bei einem neuen Job das laufende Programm ab."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1236,
+   "zeit": "20:36",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1236s",
+   "aussage": "Die Jobs werden aus Power BI über Translytical Task Flows (Data Functions) in die Datenbank geschrieben, und der Agent holt sie ab."
+  },
   {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.75",
@@ -247,13 +328,31 @@
    "aussage": "Die SQL-Schnittstellen in Fabric sind auf Massendaten ausgelegt und nicht dafür gedacht, einzelne Datensätze zu schreiben."
   },
   {
+   "typ": "Meinung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 1571,
+   "zeit": "26:11",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=1571s",
+   "aussage": "Ob DAX oder SQL leichter zu lernen ist, hängt von den Personen ab; wer Excel-Formeln kennt, findet DAX oft vertraut."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 1692,
+   "zeit": "28:12",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=1692s",
+   "aussage": "DAX gilt als komplizierter als SQL, weil man das gesamte Modell mit Beziehungen und Filterrichtungen im Kopf haben muss."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 137,
-   "zeit": "02:17",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=137s",
-   "aussage": "Die Kusto Query Language ist deklarativ aufgebaut, weil man mit dem Tabellennamen beginnt, statt wie in SQL zuerst die gewünschten Spalten anzugeben."
+   "sekunde": 150,
+   "zeit": "02:30",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=150s",
+   "aussage": "Die Kusto-Sprache ist deklarativ aufgebaut: Man beginnt mit dem Tabellennamen und teilt der Engine anschließend mit, was damit geschehen soll, anders als in SQL."
   },
   {
    "typ": "Fakt",
@@ -299,6 +398,42 @@
    "zeit": "25:22",
    "url": "https://www.youtube.com/watch?v=Wwvhv8WA2Qc&t=1522s",
    "aussage": "In der Update-Query muss der Tabellenname mit dem Schema-Präfix SalesLT angegeben werden, sonst schlägt die Ausführung mit einem Invalid-Object-Name-Fehler fehl."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 1940,
+   "zeit": "32:20",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1940s",
+   "aussage": "Michael Tenner bevorzugt das Lakehouse gegenüber dem Warehouse wegen der Flexibilität, weil dort SQL und Python möglich sind."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 1961,
+   "zeit": "32:41",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1961s",
+   "aussage": "Beim Data Warehouse in Fabric ist man auf SQL beschränkt; die Wahl hängt daher auch von den eigenen Fähigkeiten ab."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 2077,
+   "zeit": "34:37",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2077s",
+   "aussage": "Der SQL-Endpunkt eines Lakehouse erlaubt Standard-T-SQL auf den Daten, ähnlich wie man es aus dem Management Studio kennt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 179,
+   "zeit": "02:59",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=179s",
+   "aussage": "Dataflows Gen2 können nach Genz deutlich mehr als Gen1, selbst wenn sie nur als SQL-Import und weitere Datenquelle genutzt werden."
   }
  ],
  "dokumente": [
@@ -319,10 +454,10 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.326,
+   "anteil": 0.396,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
@@ -332,12 +467,12 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20das%20Warehouse%20exklusiv%20kann",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Snippet%20%C2%B7%20Gold-Tabelle%20per%20CTAS%20aus%20dem%20Lakehouse",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20zwei%20Dinge%2C%20die%20man%20wissen%20muss",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Snippet%20%C2%B7%20View%20f%C3%BCr%20Ad-hoc-Analysen",
      "sekunde": null
     }
    ]
@@ -414,6 +549,31 @@
      "label": "25:05",
      "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1505s",
      "sekunde": 1505
+    }
+   ]
+  },
+  {
+   "id": "page:koelner-raser-post",
+   "titel": "Alle 71 Sekunden ein Blitz: Was ein Jahr Kölner Blitzerdaten zeigt",
+   "datum": "2026-09-26",
+   "abdeckung": "nur-text",
+   "anteil": 0.308,
+   "url": "https://datenwgknowledgekitchen.com/koelner-raser-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/koelner-raser-post.html#:~:text=Selbst%20bauen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/koelner-raser-post.html#:~:text=Selbst%20bauen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/koelner-raser-post.html#:~:text=Hinter%20den%20Kulissen%3A%20Aus%20%E2%80%9ELat.%20177%E2%80%9C%20wird%20ein%20Punkt",
+     "sekunde": null
     }
    ]
   },
@@ -496,7 +656,7 @@
    "id": "yt:c90oD4zR1Aw",
    "titel": "More than PBIX",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.217,
    "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw",
    "sprungmarken": [
@@ -514,6 +674,31 @@
      "label": "30:34",
      "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=1834s",
      "sekunde": 1834
+    }
+   ]
+  },
+  {
+   "id": "page:crm-fabric-apps",
+   "titel": "Ein CRM bauen mit Fabric Apps, inklusive MCP für Claude",
+   "datum": "2026-12-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.211,
+   "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Das%20Team%20arbeitet%20in%20der%20App",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Die%20Daten%20liegen%20in%20Fabric",
+     "sekunde": null
     }
    ]
   },
@@ -561,7 +746,7 @@
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.194,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -611,7 +796,7 @@
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.154,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -676,7 +861,7 @@
    "id": "yt:9wl_PLvgvyc",
    "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
    "datum": "2025-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.13,
    "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
    "sprungmarken": [
@@ -778,10 +963,35 @@
    ]
   },
   {
+   "id": "yt:xVdorwCzKI8",
+   "titel": "BI Thinkers Talk nr.82",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.103,
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8",
+   "sprungmarken": [
+    {
+     "label": "18:38",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=1118s",
+     "sekunde": 1118
+    },
+    {
+     "label": "41:32",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=2492s",
+     "sekunde": 2492
+    },
+    {
+     "label": "1:02:20",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=3740s",
+     "sekunde": 3740
+    }
+   ]
+  },
+  {
    "id": "yt:SSUpe1JON9Y",
    "titel": "The Power of User Groups",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.1,
    "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y",
    "sprungmarken": [
@@ -798,10 +1008,35 @@
    ]
   },
   {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.098,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Direct%20Lake%20%28Fabric%29%20%E2%80%94%20zwei%20Varianten",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Datenbank-Quellen%20%C2%B7%20der%20Folding-Hebel",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Strategie%204%3A%20Native%20Query%20%E2%80%94%20aber%20foldbar",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:eWfTt93anl4",
    "titel": "BI Thinkers Talk nr.77",
-   "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "datum": "2026-05-01",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.098,
    "url": "https://www.youtube.com/watch?v=eWfTt93anl4",
    "sprungmarken": [
@@ -823,35 +1058,10 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.096,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Datenbank-Quellen%20%C2%B7%20der%20Folding-Hebel",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Datenbank-Quellen%20%C2%B7%20der%20Folding-Hebel",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Strategie%204%3A%20Native%20Query%20als%20Ausweg",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:d3HdhRe_nK8",
    "titel": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.088,
    "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8",
    "sprungmarken": [
@@ -869,6 +1079,21 @@
      "label": "22:14",
      "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=1334s",
      "sekunde": 1334
+    }
+   ]
+  },
+  {
+   "id": "page:wissensgraph-aus-transkripten",
+   "titel": "Aus 126 Folgen wird ein Wissensgraph",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Und%20wo%20das%20Modell%20dazukommt",
+     "sekunde": null
     }
    ]
   },
@@ -898,6 +1123,31 @@
    ]
   },
   {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.079,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "18:11",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1091s",
+     "sekunde": 1091
+    },
+    {
+     "label": "21:19",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1279s",
+     "sekunde": 1279
+    },
+    {
+     "label": "59:00",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=3540s",
+     "sekunde": 3540
+    }
+   ]
+  },
+  {
    "id": "yt:hbUYMyqb6r8",
    "titel": "Denken in Tabellen",
    "datum": "2026-01-01",
@@ -918,10 +1168,25 @@
    ]
   },
   {
+   "id": "page:koelner-raser-story",
+   "titel": "Köln blitzt. 445.483 Mal.",
+   "datum": "2026-09-25",
+   "abdeckung": "nur-text",
+   "anteil": 0.077,
+   "url": "https://datenwgknowledgekitchen.com/koelner-raser-story.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/koelner-raser-story.html",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:AX7b8_aNekw",
    "titel": "Daten-WG 2026 Lineup",
    "datum": "2026-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.073,
    "url": "https://www.youtube.com/watch?v=AX7b8_aNekw",
    "sprungmarken": [
@@ -939,6 +1204,71 @@
      "label": "17:05",
      "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=1025s",
      "sekunde": 1025
+    }
+   ]
+  },
+  {
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.07,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
+   "sprungmarken": [
+    {
+     "label": "50:53",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=3053s",
+     "sekunde": 3053
+    },
+    {
+     "label": "54:19",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=3259s",
+     "sekunde": 3259
+    },
+    {
+     "label": "1:06:52",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=4012s",
+     "sekunde": 4012
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.069,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Im%20Bericht",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.069,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits",
+     "sekunde": null
     }
    ]
   },
@@ -961,7 +1291,7 @@
    "id": "yt:UxE0DPnLgIg",
    "titel": "Visual Analytics with Power BI",
    "datum": "2021-09-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.067,
    "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg",
    "sprungmarken": [
@@ -989,6 +1319,26 @@
      "label": "48:38",
      "url": "https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=2918s",
      "sekunde": 2918
+    }
+   ]
+  },
+  {
+   "id": "yt:Ot9vSKZabVE",
+   "titel": "BI Thinkers Talk nr.78",
+   "datum": "2026-06-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.056,
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE",
+   "sprungmarken": [
+    {
+     "label": "16:18",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=978s",
+     "sekunde": 978
+    },
+    {
+     "label": "22:35",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=1355s",
+     "sekunde": 1355
     }
    ]
   },
@@ -1029,6 +1379,26 @@
      "label": "43:34",
      "url": "https://www.youtube.com/watch?v=pTTYySb0Cyg&t=2614s",
      "sekunde": 2614
+    }
+   ]
+  },
+  {
+   "id": "yt:Vl0uywYVLZw",
+   "titel": "BI Thinkers Talk nr.84",
+   "datum": "2026-11-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.053,
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw",
+   "sprungmarken": [
+    {
+     "label": "29:26",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1766s",
+     "sekunde": 1766
+    },
+    {
+     "label": "31:05",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1865s",
+     "sekunde": 1865
     }
    ]
   },
@@ -1076,7 +1446,7 @@
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.047,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [
@@ -1096,7 +1466,7 @@
    "id": "yt:YzfcMurbWNc",
    "titel": "Power BI-Teams werden Fabric-Datendienstleister",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.045,
    "url": "https://www.youtube.com/watch?v=YzfcMurbWNc",
    "sprungmarken": [
@@ -1176,7 +1546,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -1191,7 +1561,7 @@
    "id": "yt:9VX4-lLa0EI",
    "titel": "BI Thinkers Talk nr.63",
    "datum": "2025-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.028,
    "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI",
    "sprungmarken": [
@@ -1206,7 +1576,7 @@
    "id": "yt:232JhS9vbQ0",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 7",
    "datum": "2025-09-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.027,
    "url": "https://www.youtube.com/watch?v=232JhS9vbQ0",
    "sprungmarken": [
@@ -1251,7 +1621,7 @@
    "id": "yt:VD1N68Fhoco",
    "titel": "BI Thinkers Talk nr.68",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.025,
    "url": "https://www.youtube.com/watch?v=VD1N68Fhoco",
    "sprungmarken": [
@@ -1321,6 +1691,24 @@
      "sekunde": 4008
     }
    ]
+  },
+  {
+   "id": "yt:WoL_n4zHoF8",
+   "titel": "3 Jahre Fabric und 11 Dinge, die ich gelernt habe | Daten-WG Podcast mit Artur König",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=WoL_n4zHoF8",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:sgrATEB16dI",
+   "titel": "Daten-WG Life-Update | 2026 fing KI an zu liefern",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=sgrATEB16dI",
+   "sprungmarken": []
   },
   {
    "id": "yt:l_aHydZyh4s",

@@ -3,30 +3,39 @@
  "name": "Echtzeit",
  "typ": "thema",
  "slug": "echtzeit",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/echtzeit.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/echtzeit.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/echtzeit.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/echtzeit.json",
- "dokumente_gesamt": 34,
- "kernaussagen_gesamt": 11,
- "mit_kernaussagen": 6,
+ "dokumente_gesamt": 39,
+ "kernaussagen_gesamt": 32,
+ "mit_kernaussagen": 14,
  "aliase": [
   "Real-Time",
   "Streaming",
   "Realtime",
   "Real Time"
  ],
- "einordnung": "Brian Bønk beschäftigt sich seit vier oder fünf Jahren mit Echtzeitanalysen, seine Datenkarriere begann jedoch vor 25 Jahren mit seinem ersten SQL Server. (Stand 2025-09) Die Real-Time-Intelligence-Suite in Microsoft Fabric umfasst unter anderem Eventstream, die KQL-Datenbank, Eventhouse, Activator, Echtzeit-Dashboards und KQL-Abfragesätze. (Stand 2025-09) In einem Hybrid-Setup in Fabric lassen sich laut Brian Bønk nach OneLake ausgelagerte Daten per Verknüpfung weiterhin zusammen mit nahezu in Echtzeit verfügbaren Live-Daten abfragen. (Stand 2025-09)",
+ "einordnung": "Die Real-Time-Intelligence-Suite in Fabric umfasst unter anderem Event Stream, KQL-Datenbank, Eventhouse, Activator, Echtzeit-Dashboards und KQL-Abfragesätze. (Stand 2025-09) Mit Kusto lassen sich Anomalieerkennung und Vorhersage in ein bis zwei Codezeilen umsetzen, auch über Billionen Zeilen mit Antwortzeiten unter einer Sekunde. (Stand 2025-09) Echtzeit-Dashboards in Fabric werden als kostenlos in Bezug auf die Visualisierung beschrieben; bezahlt werden nur die zugrunde liegenden Abfragen. (Stand 2025-09)",
  "nachbarn": [
+  {
+   "id": "tool:fabric-capacity",
+   "name": "Fabric Capacity",
+   "kantentyp": "setzt-voraus",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 16,
+   "beleg": "Natürlich benötigen Sie mindestens eine F2-Instanz",
+   "datei": "fabric-capacity.md"
+  },
   {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 53,
+   "gemeinsame_segmente": 58,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -35,34 +44,34 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 35,
+   "gemeinsame_segmente": 36,
    "beleg": "",
    "datei": "power-bi.md"
-  },
-  {
-   "id": "tool:sql",
-   "name": "SQL",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 25,
-   "beleg": "",
-   "datei": "sql.md"
   },
   {
    "id": "tool:eventhouse",
    "name": "Eventhouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 23,
+   "gemeinsame_segmente": 26,
    "beleg": "",
    "datei": "eventhouse.md"
+  },
+  {
+   "id": "tool:sql",
+   "name": "SQL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 26,
+   "beleg": "",
+   "datei": "sql.md"
   },
   {
    "id": "topic:ki",
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 18,
+   "gemeinsame_segmente": 20,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -71,7 +80,7 @@
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 17,
+   "gemeinsame_segmente": 18,
    "beleg": "",
    "datei": "lakehouse.md"
   },
@@ -83,15 +92,6 @@
    "gemeinsame_segmente": 17,
    "beleg": "",
    "datei": "warehouse.md"
-  },
-  {
-   "id": "tool:fabric-capacity",
-   "name": "Fabric Capacity",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 15,
-   "beleg": "",
-   "datei": "fabric-capacity.md"
   },
   {
    "id": "topic:performance",
@@ -116,7 +116,7 @@
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
+   "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "reporting.md"
   },
@@ -125,7 +125,7 @@
    "name": "Direct Lake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
+   "gemeinsame_segmente": 11,
    "beleg": "",
    "datei": "direct-lake.md"
   },
@@ -134,30 +134,138 @@
    "name": "Notebook",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
+   "gemeinsame_segmente": 11,
    "beleg": "",
    "datei": "notebook.md"
   },
   {
-   "id": "tool:dataflow",
-   "name": "Dataflow",
+   "id": "tool:data-pipeline",
+   "name": "Data Pipeline",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 11,
    "beleg": "",
-   "datei": "dataflow.md"
+   "datei": "data-pipeline.md"
   },
   {
-   "id": "topic:datenmodellierung",
-   "name": "Datenmodellierung",
+   "id": "tool:mirroring",
+   "name": "Mirroring",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 10,
    "beleg": "",
-   "datei": "datenmodellierung.md"
+   "datei": "mirroring.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 1391,
+   "zeit": "23:11",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1391s",
+   "aussage": "Bei Entscheidungen hilft die Frage, welche Genauigkeit nötig ist; hängt man einen Preis daran, verlieren Luxuswünsche wie Echtzeit oft an Gewicht."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.82",
+   "dokument_id": "yt:xVdorwCzKI8",
+   "sekunde": 2094,
+   "zeit": "34:54",
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=2094s",
+   "aussage": "Workload-spezifische Freigaben werden von vielen schon lange gewünscht und wären bei Planning überfällig, weil sich Kapazitäten sonst leicht lahmlegen lassen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 541,
+   "zeit": "09:01",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=541s",
+   "aussage": "Der Roboter wird über Bluetooth von einem lokalen Laptop-Agenten angesteuert, weil eine lokale Komponente nötig ist."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 842,
+   "zeit": "14:02",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=842s",
+   "aussage": "Der Roboter wird nicht in Echtzeit gesteuert, sondern erhält per Update neue Programme, die sein Verhalten festlegen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1170,
+   "zeit": "19:30",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1170s",
+   "aussage": "Der Agent prüft die Jobtabelle in kurzem Takt, laut Bestätigung im Gespräch alle 5 Sekunden, und bricht bei einem neuen Job das laufende Programm ab."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1222,
+   "zeit": "20:22",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1222s",
+   "aussage": "Das Vorgehen entspricht einem Update des gesamten Programms, das auf den Roboter geladen wird."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1717,
+   "zeit": "28:37",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1717s",
+   "aussage": "Wird der Agent beendet, läuft das zuletzt gestartete Programm lokal auf dem Roboter weiter."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1740,
+   "zeit": "29:00",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1740s",
+   "aussage": "Wegen Latenzen muss viel Logik und Sicherheit im Gerät selbst stecken, von außen kann man nur eingreifen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1777,
+   "zeit": "29:37",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1777s",
+   "aussage": "Logs und Notifications des Roboters werden zusätzlich per Agent zurückgespielt und mit einer Kusto-Abfrage ausgewertet."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 2146,
+   "zeit": "35:46",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=2146s",
+   "aussage": "Im zweiten Aufbau dient ein Azure IoT Hub mit einem Device als Brücke zwischen Cloud und Roboter."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 2376,
+   "zeit": "39:36",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=2376s",
+   "aussage": "Der Roboter sendet Sensordaten wie Batterie und Temperatur alle 5 Sekunden als Telemetrie."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 2855,
+   "zeit": "47:35",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=2855s",
+   "aussage": "Telemetrie läuft über Eventstream und KQL in ein semantisches Modell und einen Report, Befehle gehen über User Data Functions zurück an das Gerät."
+  },
   {
    "typ": "Empfehlung",
    "dokument": "LogiMAT Arena Atrium 2026 | Expert Forum - Supply Chain Risiko Management",
@@ -177,40 +285,94 @@
    "aussage": "Zurückgeschriebene Planungswerte müssen erst wieder in das Semantic Model integriert werden, um sie im Modell nahezu in Echtzeit nutzen zu können."
   },
   {
-   "typ": "Fakt",
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 1135,
+   "zeit": "18:55",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=1135s",
+   "aussage": "Für kurzfristiges Monitoring bleiben klassische Dashboards voraussichtlich sinnvoll, weil man Informationen schneller aufnimmt als einen Prompt abzusetzen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 1837,
+   "zeit": "30:37",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1837s",
+   "aussage": "Die Forderung, immer Realtime-Daten zu haben, wird als Hype hinterfragt; oft reichen vortagesaktuelle Daten für Entscheidungen."
+  },
+  {
+   "typ": "Meinung",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 44,
-   "zeit": "00:44",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=44s",
-   "aussage": "Brian Bønk beschäftigt sich seit vier oder fünf Jahren mit Echtzeitanalysen, seine Datenkarriere begann jedoch vor 25 Jahren mit seinem ersten SQL Server."
+   "sekunde": 207,
+   "zeit": "03:27",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=207s",
+   "aussage": "Laut Brian Bønk ermöglicht die Kusto-Engine mit wenigen Codezeilen Auswertungen, die im SQL Server ohne Add-ons nicht möglich waren, etwa multivariate Aggregationen und Ausreißererkennung."
   },
   {
    "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 953,
-   "zeit": "15:53",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=953s",
-   "aussage": "Die Real-Time-Intelligence-Suite in Microsoft Fabric umfasst unter anderem Eventstream, die KQL-Datenbank, Eventhouse, Activator, Echtzeit-Dashboards und KQL-Abfragesätze."
+   "sekunde": 954,
+   "zeit": "15:54",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=954s",
+   "aussage": "Die Real-Time-Intelligence-Suite in Fabric umfasst unter anderem Event Stream, KQL-Datenbank, Eventhouse, Activator, Echtzeit-Dashboards und KQL-Abfragesätze."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1095,
+   "zeit": "18:15",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1095s",
+   "aussage": "Mit Kusto lassen sich Anomalieerkennung und Vorhersage in ein bis zwei Codezeilen umsetzen, auch über Billionen Zeilen mit Antwortzeiten unter einer Sekunde."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1264,
+   "zeit": "21:04",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1264s",
+   "aussage": "Echtzeit-Dashboards in Fabric werden als kostenlos in Bezug auf die Visualisierung beschrieben; bezahlt werden nur die zugrunde liegenden Abfragen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1286,
+   "zeit": "21:26",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1286s",
+   "aussage": "Für Echtzeit-Dashboards ist keine Power-BI-Lizenz nötig, aber mindestens eine F2-Kapazität."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1399,
+   "zeit": "23:19",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1399s",
+   "aussage": "Bei einer Live-Demo mit Streaming-Daten musste im Gespräch von einer kleineren Kapazität auf eine F64-Testversion gewechselt werden, weil die Lösung dort nicht optimal und zu teuer war."
   },
   {
    "typ": "Empfehlung",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1617,
-   "zeit": "26:57",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1617s",
-   "aussage": "Brian Bønk empfiehlt, in einem Echtzeitsystem nur die für die Fachabteilung tatsächlich relevante Zeitspanne an Daten in der Echtzeitdatenbank vorzuhalten."
+   "sekunde": 1640,
+   "zeit": "27:20",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1640s",
+   "aussage": "Empfohlen wird ein Hybridmodell: Nur die zeitkritischen Daten, etwa die letzten sieben Tage, bleiben im Eventhouse, ältere Daten wandern nach OneLake."
   },
   {
-   "typ": "Fakt",
+   "typ": "Meinung",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1769,
-   "zeit": "29:29",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1769s",
-   "aussage": "In einem Hybrid-Setup in Fabric lassen sich laut Brian Bønk nach OneLake ausgelagerte Daten per Verknüpfung weiterhin zusammen mit nahezu in Echtzeit verfügbaren Live-Daten abfragen."
+   "sekunde": 1910,
+   "zeit": "31:50",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1910s",
+   "aussage": "Als Funktionswunsch nennt Brian Bønk materialisierte Sichten ohne die derzeit nötige Gruppierung oder Aggregation."
   },
   {
    "typ": "Fakt",
@@ -249,6 +411,24 @@
    "aussage": "Im Eventstream laesst sich ein benutzerdefinierter Zugangspunkt (Custom Endpoint) anlegen, der im Hintergrund automatisch einen erreichbaren Endpunkt generiert."
   },
   {
+   "typ": "Empfehlung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 1915,
+   "zeit": "31:55",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1915s",
+   "aussage": "Für Echtzeitanalysen mit Daten, die in Echtzeit gesehen werden sollen, ist das Eventhouse die richtige Wahl."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 986,
+   "zeit": "16:26",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=986s",
+   "aussage": "Zum Aufnahmezeitpunkt lassen sich Workloads innerhalb einer Kapazität nicht trennen, sodass Self-Service-Dataflows, Kusto-Abfragen oder Copilot die Kapazität schnell leerziehen können."
+  },
+  {
    "typ": "Meinung",
    "dokument": "Fabric & Power BI Quarterly · 2025 Q4",
    "dokument_id": "yt:9TsHkV8sIRo",
@@ -256,6 +436,15 @@
    "zeit": "37:06",
    "url": "https://www.youtube.com/watch?v=9TsHkV8sIRo&t=2226s",
    "aussage": "Bei Fabric Real-Time lag der Fokus dieses Quartals stark auf KI-Themen wie Anomaly Detection und Operations Agents."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 2572,
+   "zeit": "42:52",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2572s",
+   "aussage": "In Real-Time Intelligence gibt es jetzt Business Events und Mirroring von Change Data Capture aus gespiegelten Datenbanken."
   }
  ],
  "dokumente": [
@@ -385,31 +574,6 @@
    ]
   },
   {
-   "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.116,
-   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=01%20%C2%B7%20Einordnung%20von%20%2AMicrosoft%20Fabric%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20ist%20Microsoft%20Fabric%3F",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Real-Time-Kette",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:J-lN5JN-F5I",
    "titel": "Daten-WG Life-Update | Fabric Architekturen",
    "datum": "2026-08-01",
@@ -435,10 +599,35 @@
    ]
   },
   {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.095,
+   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Workload-Landkarte%20%28Stand%20November%202026%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=01%20%C2%B7%20Einordnung%20von%20%2AMicrosoft%20Fabric%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Real-Time-Kette",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:YzfcMurbWNc",
    "titel": "Power BI-Teams werden Fabric-Datendienstleister",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.091,
    "url": "https://www.youtube.com/watch?v=YzfcMurbWNc",
    "sprungmarken": [
@@ -593,7 +782,7 @@
    "id": "yt:0FPA1k5YiTs",
    "titel": "Power BI Deep Dive: DAX UDF + TMDL",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.067,
    "url": "https://www.youtube.com/watch?v=0FPA1k5YiTs",
    "sprungmarken": [
@@ -613,7 +802,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.059,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -712,8 +901,8 @@
   {
    "id": "yt:eWfTt93anl4",
    "titel": "BI Thinkers Talk nr.77",
-   "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "datum": "2026-05-01",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.049,
    "url": "https://www.youtube.com/watch?v=eWfTt93anl4",
    "sprungmarken": [
@@ -753,7 +942,7 @@
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.047,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [
@@ -805,6 +994,36 @@
    ]
   },
   {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20fabscan%20nicht%20tut",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20fabscan%20does%20not%20do",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:LUrL8A5lNgI",
    "titel": "BI Thinkers Talk nr.71",
    "datum": "2025-12-01",
@@ -828,7 +1047,7 @@
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.032,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -836,6 +1055,21 @@
      "label": "32:03",
      "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1923s",
      "sekunde": 1923
+    }
+   ]
+  },
+  {
+   "id": "yt:Ot9vSKZabVE",
+   "titel": "BI Thinkers Talk nr.78",
+   "datum": "2026-06-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.028,
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE",
+   "sprungmarken": [
+    {
+     "label": "00:00",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=0s",
+     "sekunde": 0
     }
    ]
   },
@@ -858,7 +1092,7 @@
    "id": "yt:9VX4-lLa0EI",
    "titel": "BI Thinkers Talk nr.63",
    "datum": "2025-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.028,
    "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI",
    "sprungmarken": [
@@ -870,10 +1104,50 @@
    ]
   },
   {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.026,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Die%20wichtigsten%20Regeln",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Refresh-Performance%20verbessern",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Microsoft%20Fabric%20%26%20OneLake",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:xVdorwCzKI8",
+   "titel": "BI Thinkers Talk nr.82",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8",
+   "sprungmarken": [
+    {
+     "label": "34:54",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=2094s",
+     "sekunde": 2094
+    }
+   ]
+  },
+  {
    "id": "yt:AX7b8_aNekw",
    "titel": "Daten-WG 2026 Lineup",
    "datum": "2026-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=AX7b8_aNekw",
    "sprungmarken": [
@@ -881,6 +1155,21 @@
      "label": "10:52",
      "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=652s",
      "sekunde": 652
+    }
+   ]
+  },
+  {
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.023,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
+   "sprungmarken": [
+    {
+     "label": "22:38",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1358s",
+     "sekunde": 1358
     }
    ]
   },
@@ -900,35 +1189,10 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.022,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Microsoft%20Fabric%20%26%20OneLake",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Direct%20Lake%20%28Fabric%29",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Drei%20Knotentypen",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:iB4vHRvaErE",
    "titel": "Mensch bleiben, wenn Power BI geht",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.022,
    "url": "https://www.youtube.com/watch?v=iB4vHRvaErE",
    "sprungmarken": [

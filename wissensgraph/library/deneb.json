@@ -3,16 +3,16 @@
  "name": "Deneb",
  "typ": "tool",
  "slug": "deneb",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/deneb.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/deneb.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/deneb.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/deneb.json",
- "dokumente_gesamt": 13,
- "kernaussagen_gesamt": 13,
- "mit_kernaussagen": 3,
+ "dokumente_gesamt": 26,
+ "kernaussagen_gesamt": 22,
+ "mit_kernaussagen": 9,
  "aliase": [
   "Vega",
   "Vega-Lite",
@@ -21,21 +21,30 @@
  "einordnung": "Für die gewünschte Wasserfall-Darstellung wurden zwei Eigenbau-Varianten entwickelt: eine Kombination aus gestapeltem Balkendiagramm und Liniendiagramm sowie eine Lösung mit Deneb. (Stand 2026-01) Bei der Deneb-Umsetzung lässt sich der benötigte Vega-Code mithilfe von KI generieren und anpassen, wobei die KI auch angibt, was im Vega-Standard möglich oder nur Bastelei ist. (Stand 2026-01) Bei Deneb-Templates lassen sich vorhandene Felder leicht austauschen, aber nachträglich neue Felder hinzuzufügen ist nur über die Codebasis und nicht über die Template-Oberfläche möglich. (Stand 2026-01)",
  "nachbarn": [
   {
-   "id": "tool:custom-visuals",
-   "name": "Custom Visuals",
-   "kantentyp": "gegensatz",
+   "id": "tool:python",
+   "name": "Python",
+   "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 11,
-   "beleg": "In Denb stößt er dann irgendwann an Grenzen ... In dem Power BI, also in den tatsächlichen Custom Visuals, ist er ziemlich frei.",
-   "datei": "custom-visuals.md"
+   "gemeinsame_segmente": 5,
+   "beleg": "gibt es auch Deneb, eine großartige kostenlose visuelle Oberfläche",
+   "datei": "python.md"
   },
   {
    "id": "tool:custom-visuals",
    "name": "Custom Visuals",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 11,
+   "gemeinsame_segmente": 33,
    "beleg": "dieses Custom Visual, mit dem ich über Vega Light bzw. Vega Aufgaben lösen kann",
+   "datei": "custom-visuals.md"
+  },
+  {
+   "id": "tool:custom-visuals",
+   "name": "Custom Visuals",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 33,
+   "beleg": "Im Vergleich zu Denab ist es dynamischer",
    "datei": "custom-visuals.md"
   },
   {
@@ -43,7 +52,7 @@
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 34,
+   "gemeinsame_segmente": 67,
    "beleg": "",
    "datei": "visualisierung.md"
   },
@@ -52,7 +61,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 23,
+   "gemeinsame_segmente": 42,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -61,102 +70,156 @@
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
+   "gemeinsame_segmente": 37,
    "beleg": "",
    "datei": "reporting.md"
-  },
-  {
-   "id": "topic:lizenzen",
-   "name": "Lizenzen",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
-   "beleg": "",
-   "datei": "lizenzen.md"
   },
   {
    "id": "topic:ibcs",
    "name": "IBCS",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
+   "gemeinsame_segmente": 27,
    "beleg": "",
    "datei": "ibcs.md"
   },
   {
-   "id": "topic:governance",
-   "name": "Governance",
+   "id": "topic:lizenzen",
+   "name": "Lizenzen",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 27,
    "beleg": "",
-   "datei": "governance.md"
-  },
-  {
-   "id": "topic:mittelstand",
-   "name": "Mittelstand",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "mittelstand.md"
-  },
-  {
-   "id": "topic:ki",
-   "name": "KI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "ki.md"
+   "datei": "lizenzen.md"
   },
   {
    "id": "topic:open-source",
    "name": "Open Source",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 15,
    "beleg": "",
    "datei": "open-source.md"
   },
   {
-   "id": "tool:zebra-bi",
-   "name": "Zebra BI",
+   "id": "topic:governance",
+   "name": "Governance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 14,
    "beleg": "",
-   "datei": "zebra-bi.md"
+   "datei": "governance.md"
+  },
+  {
+   "id": "tool:dax",
+   "name": "DAX",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 13,
+   "beleg": "",
+   "datei": "dax.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
   },
   {
    "id": "topic:schulung",
    "name": "Schulung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "schulung.md"
   },
   {
-   "id": "topic:sicherheit",
-   "name": "Sicherheit",
+   "id": "tool:zebra-bi",
+   "name": "Zebra BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 11,
    "beleg": "",
-   "datei": "sicherheit.md"
+   "datei": "zebra-bi.md"
   },
   {
-   "id": "tool:python",
-   "name": "Python",
+   "id": "topic:mittelstand",
+   "name": "Mittelstand",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 10,
    "beleg": "",
-   "datei": "python.md"
+   "datei": "mittelstand.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Empfehlung",
+   "dokument": "Power BI Update Dezember 2026",
+   "dokument_id": "yt:J5icBryGz8w",
+   "sekunde": 514,
+   "zeit": "08:34",
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=514s",
+   "aussage": "Als Ersatz für R- und Python-Visuals wird ein Wechsel zu Power BI Apps oder Fabric Apps empfohlen, alternativ Deneb."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI Update Dezember 2026",
+   "dokument_id": "yt:J5icBryGz8w",
+   "sekunde": 540,
+   "zeit": "09:00",
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=540s",
+   "aussage": "Deneb ist kostenlos, bietet viel Flexibilität und ist Microsoft-zertifiziert, ohne dass externer Code oder Bibliotheken nötig sind."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 1940,
+   "zeit": "32:20",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1940s",
+   "aussage": "Aus Sicht von Michael braucht man mit gut genutztem Deneb außer Filtern, Button-Slicern und Text-Slicern eigentlich keine weiteren Visuals mehr."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 1956,
+   "zeit": "32:36",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1956s",
+   "aussage": "Bei Vega Lite mit mehreren Elementen kann die Performance manchmal nicht optimal sein; offen ist, wie schnell die Engine im angekündigten Core-Vega-Visual sein wird."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 183,
+   "zeit": "03:03",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=183s",
+   "aussage": "Mehrere Deneb-Visuals auf einer Seite führten in einem Kundenfall zu langer Initialisierungszeit in Power BI, was der Anlass war, ein eigenes Custom Visual zu bauen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 2642,
+   "zeit": "44:02",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2642s",
+   "aussage": "Michael hat sich von Vega bzw. Vega Lite getrennt, weil das Initialisieren zu langsam war, und baut stattdessen eigene Custom Visuals."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 62,
+   "zeit": "01:02",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=62s",
+   "aussage": "Die Precon zu Visual Standards behandelt Standardvisuals, SVG-Erzeugung, Deneb und Custom Visuals bis zur Eigenentwicklung."
+  },
   {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.76",
@@ -248,6 +311,15 @@
    "aussage": "Bei Deneb-Templates lassen sich vorhandene Felder leicht austauschen, aber nachträglich neue Felder hinzuzufügen ist nur über die Codebasis und nicht über die Template-Oberfläche möglich."
   },
   {
+   "typ": "Meinung",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 1020,
+   "zeit": "17:00",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1020s",
+   "aussage": "Ein selbst entwickeltes Custom Visual ist im Vergleich zu Deneb dynamischer und besser integriert, dafür aufwendiger; es bleibt eine Abwägung je nach Anwendungsfall."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Was ist Self-Service und warum ist das so schwer?",
    "dokument_id": "yt:EVsJ6zyGUWc",
@@ -266,6 +338,15 @@
    "aussage": "Komplexe Deneb-Charts sind für Fachanwender oft nicht wartbar, weshalb einige lieber zwei einfache, handwerklich unschöne Balkendiagramme übereinanderlegen, statt eine elegante, aber schwer änderbare Deneb-Lösung zu nutzen."
   },
   {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 714,
+   "zeit": "11:54",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=714s",
+   "aussage": "Bei mit Rayfin erzeugten Fabric Apps sind die Visuals als Vega-Code umgesetzt und lassen sich daher grundsätzlich nach Deneb kopieren."
+  },
+  {
    "typ": "Meinung",
    "dokument": "Was ist Self-Service und warum ist das so schwer?",
    "dokument_id": "yt:EVsJ6zyGUWc",
@@ -278,8 +359,8 @@
  "dokumente": [
   {
    "id": "page:business-chart-builder-anleitung",
-   "titel": "Business Chart Builder — Anleitung",
-   "datum": "2026-08-31",
+   "titel": "Business Chart Builder: How-to und Live-Beispiele",
+   "datum": "2026-09-15",
    "abdeckung": "nur-text",
    "anteil": 0.5,
    "url": "https://datenwgknowledgekitchen.com/business-chart-builder-anleitung.html",
@@ -302,11 +383,61 @@
    ]
   },
   {
+   "id": "page:monte-carlo-kosten-je-viewer",
+   "titel": "Wie stark schwanken die Kosten je Viewer, und woran liegt es?",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.467,
+   "url": "https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=Skalen-Simulation%20bei%20festem%20Verh%C3%A4ltnis%20Ersteller%20%3A%20Viewer",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=3bWann%20f%C3%A4llt%20was%20an%2C%20und%20flie%C3%9Ft%20dabei%20Geld%3F%20Erstellung%20gegen%20Nutzung%2C%20direkt%20gegen%20indirekt",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=5Direktvergleich%20Paid%20gegen%20Open%20Source",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:how-i-started-to-build-custom-visuals",
+   "titel": "How I started to build custom visuals",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.375,
+   "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html#:~:text=Vier%20Etappen%20%E2%80%94%20und%20ein%20Meta-Gag",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html#:~:text=Deklarativ%20kommt%20man%20erstaunlich%20weit",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html#:~:text=Der%20Gantt%20hat%20uns%20die%20Decke%20gezeigt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "page:visual-standards-rechner",
    "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
    "datum": "2026-09-15",
    "abdeckung": "nur-text",
-   "anteil": 0.477,
+   "anteil": 0.362,
    "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
    "sprungmarken": [
     {
@@ -322,6 +453,81 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.12%20%28Paket%20C2%29%3A%20sieben%20Anforderungen%2C%20sechs%20Red%20Flags%2C%20vier%20neue%20Ausgaben",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:business-chart-builder",
+   "titel": "Business Chart Builder",
+   "datum": "2026-06-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.3,
+   "url": "https://datenwgknowledgekitchen.com/business-chart-builder.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/business-chart-builder.html#:~:text=Szenarien",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/business-chart-builder.html#:~:text=Optionen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/business-chart-builder.html#:~:text=Export",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:budapest-bi26",
+   "titel": "Finance Reporting in Power BI: One Model, Three Visual Stacks Compared",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.242,
+   "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Deneb%20%28Vega%29%20%C2%B7%20HTML",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Everything%20costs.%20Nothing%20always%20wins.",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Deneb%20and%20HTML%3A%20flexibility%20paid%20in%20template%20upkeep",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:finance-reporting-budapest-post",
+   "titel": "Eine GuV-Seite, sechs Sprossen: Finance Reporting in Power BI",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.2,
+   "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Worum%20es%20im%20Vortrag%20geht",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Deneb%20und%20Vega-Lite%20Spezifikation",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Nichts%20gewinnt%20immer%2C%20alles%20kostet",
      "sekunde": null
     }
    ]
@@ -392,6 +598,61 @@
    ]
   },
   {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.079,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "07:57",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=477s",
+     "sekunde": 477
+    },
+    {
+     "label": "29:44",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1784s",
+     "sekunde": 1784
+    },
+    {
+     "label": "31:42",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1902s",
+     "sekunde": 1902
+    }
+   ]
+  },
+  {
+   "id": "yt:J5icBryGz8w",
+   "titel": "Power BI Update Dezember 2026",
+   "datum": "2026-12-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.077,
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w",
+   "sprungmarken": [
+    {
+     "label": "08:08",
+     "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=488s",
+     "sekunde": 488
+    }
+   ]
+  },
+  {
+   "id": "page:ibcs-reporting-power-bi",
+   "titel": "IBCS-Berichte in Power BI: Standard statt Bauchgefühl",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.071,
+   "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=3.%20Eigene%20Visuals%3A%20Deneb%20oder%20ein%20ma%C3%9Fgeschneidertes%20.pbiviz",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:EVsJ6zyGUWc",
    "titel": "Was ist Self-Service und warum ist das so schwer?",
    "datum": "",
@@ -412,10 +673,30 @@
    ]
   },
   {
+   "id": "yt:tXBcz_b1PQc",
+   "titel": "BI Thinkers Talk nr.80",
+   "datum": "2026-07-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.053,
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc",
+   "sprungmarken": [
+    {
+     "label": "42:19",
+     "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2539s",
+     "sekunde": 2539
+    },
+    {
+     "label": "43:57",
+     "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2637s",
+     "sekunde": 2637
+    }
+   ]
+  },
+  {
    "id": "yt:SSUpe1JON9Y",
    "titel": "The Power of User Groups",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.05,
    "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y",
    "sprungmarken": [
@@ -427,10 +708,40 @@
    ]
   },
   {
+   "id": "page:mockupkitchen-doku",
+   "titel": "MockupKitchen byDatenWG: Dokumentation",
+   "datum": "2026-12-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.038,
+   "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#:~:text=05%20%C2%B7%20Visuals%2C%20Felder%20und%20Modell",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:mockupkitchen-doku_en",
+   "titel": "MockupKitchen byDatenWG — Documentation",
+   "datum": "2026-12-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.037,
+   "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=05%20%C2%B7%20Visuals%2C%20fields%20and%20model",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -438,6 +749,21 @@
      "label": "11:29",
      "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=689s",
      "sekunde": 689
+    }
+   ]
+  },
+  {
+   "id": "yt:Ot9vSKZabVE",
+   "titel": "BI Thinkers Talk nr.78",
+   "datum": "2026-06-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.028,
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE",
+   "sprungmarken": [
+    {
+     "label": "33:48",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=2028s",
+     "sekunde": 2028
     }
    ]
   },
@@ -472,6 +798,31 @@
    ]
   },
   {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.02,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Richtigen%20Chart-Typ%20w%C3%A4hlen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Visualisierung%20in%20Aktion",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Visualisierung%20in%20Aktion",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:xCzKEIB4W5I",
    "titel": "Fabric Planning unboxing",
    "datum": "2026-03-01",
@@ -487,21 +838,16 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "id": "page:whitepaper-ki-entwicklung-2026",
+   "titel": "Ein Jahr KI-gestützte Entwicklung: Was belegbar ist",
+   "datum": "2026-12-20",
    "abdeckung": "nur-text",
-   "anteil": 0.009,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "anteil": 0.017,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Visualisierung%20in%20Aktion",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Custom%20IBCS%20Viz%20Demo",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=6.4%20Governance%20und%20Sicherheit",
      "sekunde": null
     }
    ]

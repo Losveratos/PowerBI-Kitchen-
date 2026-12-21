@@ -3,16 +3,16 @@
  "name": "Translytical Task Flows",
  "typ": "tool",
  "slug": "translytical-task-flows",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/translytical-task-flows.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/translytical-task-flows.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/translytical-task-flows.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/translytical-task-flows.json",
- "dokumente_gesamt": 9,
- "kernaussagen_gesamt": 24,
- "mit_kernaussagen": 11,
+ "dokumente_gesamt": 19,
+ "kernaussagen_gesamt": 33,
+ "mit_kernaussagen": 15,
  "aliase": [
   "Writeback",
   "Write-back",
@@ -26,7 +26,7 @@
    "name": "SQL",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 0,
+   "gemeinsame_segmente": 5,
    "beleg": "auch da ein gewisser Vorlauf mit erst Sequel in Fabric GA, dann User Data Functions GA, dann Input Slicer GA und jetzt transitas, das auf all diesen Bausteinen aufbaut",
    "datei": "sql.md"
   },
@@ -35,7 +35,7 @@
    "name": "Planung",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 0,
+   "gemeinsame_segmente": 8,
    "beleg": "Da sind einfach zwei verschiedene Sachen, was es eben nicht gab in Power BI ... in Transluttical ist halt eine Inputtabelle und die gibt es jetzt mit dem Planning.",
    "datei": "planung.md"
   },
@@ -51,9 +51,18 @@
   {
    "id": "tool:power-automate",
    "name": "Power Automate",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 4,
+   "beleg": "Ich find es auch sauberer als Power Automate",
+   "datei": "power-automate.md"
+  },
+  {
+   "id": "tool:power-automate",
+   "name": "Power Automate",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 0,
+   "gemeinsame_segmente": 4,
    "beleg": "dann hat Power Automate ja explizit über ein Power BI Connector den Refresh triggern müssen. Jetzt ist das alles in einem",
    "datei": "power-automate.md"
   },
@@ -69,14 +78,104 @@
   {
    "id": "tool:power-bi",
    "name": "Power BI",
+   "kantentyp": "teil-von",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 11,
+   "beleg": "schreibe ich über Power BI und Translutical die Jobs",
+   "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "setzt-voraus",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 9,
+   "beleg": "wäre das ohne Fabric nicht möglich gewesen",
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 13,
+   "beleg": "",
+   "datei": "reporting.md"
+  },
+  {
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "visualisierung.md"
+  },
+  {
+   "id": "tool:bookmarks",
+   "name": "Bookmarks",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "bookmarks.md"
+  },
+  {
+   "id": "topic:lizenzen",
+   "name": "Lizenzen",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "lizenzen.md"
+  },
+  {
+   "id": "topic:sicherheit",
+   "name": "Sicherheit",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 4,
    "beleg": "",
-   "datei": "power-bi.md"
+   "datei": "sicherheit.md"
+  },
+  {
+   "id": "tool:lakehouse",
+   "name": "Lakehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "lakehouse.md"
+  },
+  {
+   "id": "topic:ki",
+   "name": "KI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "ki.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1236,
+   "zeit": "20:36",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1236s",
+   "aussage": "Die Jobs werden aus Power BI über Translytical Task Flows (Data Functions) in die Datenbank geschrieben, und der Agent holt sie ab."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 2855,
+   "zeit": "47:35",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=2855s",
+   "aussage": "Telemetrie läuft über Eventstream und KQL in ein semantisches Modell und einen Report, Befehle gehen über User Data Functions zurück an das Gerät."
+  },
   {
    "typ": "Fakt",
    "dokument": "Power BI Update März 2026",
@@ -112,6 +211,69 @@
    "zeit": "49:12",
    "url": "https://www.youtube.com/watch?v=TYp5xCAU2AU&t=2952s",
    "aussage": "Arthur wünscht sich für Translytical Task Flows eine bessere Eingabemöglichkeit als den aktuellen Text-Slicer, etwa mit Zeilenumbrüchen und Kommentarfunktion."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 841,
+   "zeit": "14:01",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=841s",
+   "aussage": "Benutzerdatenfunktionen (Translytical Task Flows) wären ohne Fabric nicht möglich gewesen; vorher hätte man zusätzlich Power Apps mit eigener Lizenz benötigt."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 898,
+   "zeit": "14:58",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=898s",
+   "aussage": "Das Zurückschreiben von Kommentaren aus dem Bericht ist ein Vorteil gegenüber Power-Automate-Workarounds, befindet sich aber noch in der Vorschau und soll nicht in produktiven Projekten verwendet werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 2890,
+   "zeit": "48:10",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2890s",
+   "aussage": "Ein Refresh-Button mit Translytical Task Flows ist für den Sprecher der wichtigste Use Case und wird als sauberer als Power Automate empfunden, auch aus Lizenzgründen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 3111,
+   "zeit": "51:51",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=3111s",
+   "aussage": "Der Refresh-Button aktualisiert in Power BI Desktop Modell und Report, nach der Veröffentlichung im Service dagegen nur den Report."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 3159,
+   "zeit": "52:39",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=3159s",
+   "aussage": "Im Service muss der Modell-Refresh im Task Flow per Python-Funktion eingebaut werden, weil eine leere Funktion nur in Desktop funktioniert."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 3176,
+   "zeit": "52:56",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=3176s",
+   "aussage": "Translytical Task Flows sind laut Gespräch noch deutlich unfertig, unter anderem fehlen Ausführungslogs."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 1175,
+   "zeit": "19:35",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=1175s",
+   "aussage": "Translytical Task Flows können nach den bisherigen Versuchen Semantic Link nicht ausführen; ein Versuch mit Service Principal steht aus."
   },
   {
    "typ": "Fakt",
@@ -296,6 +458,66 @@
  ],
  "dokumente": [
   {
+   "id": "page:sankey-wasserfall-post",
+   "titel": "Sankey trifft IBCS-Wasserfall",
+   "datum": "2026-10-29",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Warum%20das%20im%20Controlling%20%2Aeine%20echte%20Alternative%2A%20ist",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Warum%20das%20im%20Controlling%20%2Aeine%20echte%20Alternative%2A%20ist",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:wissensgraph-aus-transkripten",
+   "titel": "Aus 126 Folgen wird ein Wissensgraph",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Kernaussagen%20und%20belegte%20Beziehungen%20LLM",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Und%20wo%20das%20Modell%20dazukommt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:sankey-wasserfall-post_en",
+   "titel": "Sankey meets the IBCS waterfall",
+   "datum": "2026-10-29",
+   "abdeckung": "nur-text",
+   "anteil": 0.154,
+   "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Why%20this%20is%20%2Aa%20real%20alternative%2A%20in%20controlling",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Why%20this%20is%20%2Aa%20real%20alternative%2A%20in%20controlling",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:ASwcPvbMRZc",
    "titel": "Power BI Update März 2026",
    "datum": "2026-03-01",
@@ -356,6 +578,51 @@
    ]
   },
   {
+   "id": "yt:xVdorwCzKI8",
+   "titel": "BI Thinkers Talk nr.82",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8",
+   "sprungmarken": [
+    {
+     "label": "41:32",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=2492s",
+     "sekunde": 2492
+    }
+   ]
+  },
+  {
+   "id": "page:databash-2026",
+   "titel": "A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps",
+   "datum": "2026-12-05",
+   "abdeckung": "nur-text",
+   "anteil": 0.023,
+   "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Fabric%20Apps%20gl%C3%A4nzen.%20Finance%20braucht%20ein%20Arbeitspferd.",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:whitepaper-ki-entwicklung-roi",
+   "titel": "Zehn Tage bis zum marktfähigen Stand (Langfassung)",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.022,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=12%20%C2%B7%20Was%20das%20f%C3%BCr%20Unternehmen%20bedeuten%20kann",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:Wwvhv8WA2Qc",
    "titel": "BI Thinkers Talk Nr.62",
    "datum": "2025-05-01",
@@ -367,6 +634,31 @@
      "label": "12:58",
      "url": "https://www.youtube.com/watch?v=Wwvhv8WA2Qc&t=778s",
      "sekunde": 778
+    }
+   ]
+  },
+  {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.018,
+   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Workload-Landkarte%20%28Stand%20November%202026%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Microsoft%20Learn%20%C2%B7%20KI%2C%20Agents%20%26%20MCP",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Neu%3A%20Fabric%20Apps",
+     "sekunde": null
     }
    ]
   },
@@ -384,6 +676,49 @@
      "sekunde": 1035
     }
    ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.014,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Die%20Button-Aktionen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Slicer%3A%20was%20sich%20im%20November%202026%20ge%C3%A4ndert%20hat",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Interaktivit%C3%A4t%20konkret",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:3V9DQwfm0GA",
+   "titel": "Power BI Update September 2026",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=3V9DQwfm0GA",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
+   "sprungmarken": []
   },
   {
    "id": "yt:psLPsI32sAs",

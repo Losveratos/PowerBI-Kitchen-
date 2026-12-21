@@ -3,16 +3,16 @@
  "name": "Update",
  "typ": "thema",
  "slug": "update",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/update.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/update.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/update.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/update.json",
  "dokumente_gesamt": 3,
- "kernaussagen_gesamt": 8,
- "mit_kernaussagen": 8,
+ "kernaussagen_gesamt": 16,
+ "mit_kernaussagen": 14,
  "aliase": [
   "Updates",
   "Monthly Update",
@@ -22,7 +22,7 @@
   "GA",
   "General Availability"
  ],
- "einordnung": "Der Input Slicer, vormals Textslicer, ist im Power BI Update vom Februar 2026 generally available geworden. (Stand 2026-02) Seit einem Update im Januar merken sich Field Parameters in einer Matrix den zuletzt gewählten Hierarchie-Stand, wenn zwischen unterschiedlichen Gruppierungen umgeschaltet wird. (Stand 2026-02) Markus hat sein erstes Update-Video im Mai 2019 veröffentlicht. (Stand 2025-05)",
+ "einordnung": "Der Input Slicer, vormals Textslicer, ist im Power BI Update vom Februar 2026 generally available geworden. (Stand 2026-02) Seit einem Update im Januar merken sich Field Parameters in einer Matrix den zuletzt gewählten Hierarchie-Stand, wenn zwischen unterschiedlichen Gruppierungen umgeschaltet wird. (Stand 2026-02) Benutzerdefinierte DAX-Funktionen wurden Mitte September 2026 angekündigt und müssen in Power BI Desktop als Vorschaufunktion aktiviert werden. (Stand 2025-10)",
  "nachbarn": [
   {
    "id": "tool:power-bi",
@@ -135,6 +135,15 @@
  ],
  "kernaussagen": [
   {
+   "typ": "Warnung",
+   "dokument": "Power BI Update Dezember 2026",
+   "dokument_id": "yt:J5icBryGz8w",
+   "sekunde": 502,
+   "zeit": "08:22",
+   "url": "https://www.youtube.com/watch?v=J5icBryGz8w&t=502s",
+   "aussage": "Die Unterstützung für R- und Python-Visuals läuft aus; laut Video wird die Produktion ab Mai 2027 eingestellt."
+  },
+  {
    "typ": "Meinung",
    "dokument": "Power BI Update April 2026",
    "dokument_id": "yt:fbpu8zLG3cc",
@@ -171,13 +180,40 @@
    "aussage": "Seit einem Update im Januar merken sich Field Parameters in einer Matrix den zuletzt gewählten Hierarchie-Stand, wenn zwischen unterschiedlichen Gruppierungen umgeschaltet wird."
   },
   {
-   "typ": "Meinung",
+   "typ": "Fakt",
+   "dokument": "Power BI Deep Dive: DAX UDF + TMDL",
+   "dokument_id": "yt:0FPA1k5YiTs",
+   "sekunde": 108,
+   "zeit": "01:48",
+   "url": "https://www.youtube.com/watch?v=0FPA1k5YiTs&t=108s",
+   "aussage": "Benutzerdefinierte DAX-Funktionen wurden Mitte September 2026 angekündigt und müssen in Power BI Desktop als Vorschaufunktion aktiviert werden."
+  },
+  {
+   "typ": "Warnung",
    "dokument": "Daten-WG Special: Power BI vs. Qlik",
    "dokument_id": "yt:aYHk_V8n_CE",
    "sekunde": 760,
    "zeit": "12:40",
    "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=760s",
-   "aussage": "Der Power BI Report Server haenge bei Updates etwa eineinhalb Jahre hinter der Cloud-Version hinterher."
+   "aussage": "Der Power BI Report Server hängt nach Aussage des Power-BI-Experten rund eineinhalb Jahre bei Updates hinterher."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Power BI Deep Dive: DAX UDF + TMDL",
+   "dokument_id": "yt:0FPA1k5YiTs",
+   "sekunde": 2715,
+   "zeit": "45:15",
+   "url": "https://www.youtube.com/watch?v=0FPA1k5YiTs&t=2715s",
+   "aussage": "Die UDF-Funktion befindet sich noch in der Vorschauphase, weshalb fehlende Komfortfunktionen wie IntelliSense später nachgeliefert werden könnten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 814,
+   "zeit": "13:34",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=814s",
+   "aussage": "Bei Fabric erscheinen neue Funktionen teils in Abständen von weniger als einem Monat, was kaum zu überblicken ist."
   },
   {
    "typ": "Warnung",
@@ -190,6 +226,15 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.63",
+   "dokument_id": "yt:9VX4-lLa0EI",
+   "sekunde": 786,
+   "zeit": "13:06",
+   "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI&t=786s",
+   "aussage": "Nach der Previewphase soll Automatic dem unabhängigen Verhalten entsprechen, sofern Microsoft das so ankündigt."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "BI Thinkers Talk Nr.62",
    "dokument_id": "yt:Wwvhv8WA2Qc",
    "sekunde": 117,
@@ -199,12 +244,39 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 1460,
+   "zeit": "24:20",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=1460s",
+   "aussage": "Das Team nutzt Vorschau-Features intensiv, um als Center of Excellence einen Wissensvorsprung vor den Anwendern zu behalten."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Fabric & Power BI Quarterly · 2025 Q3",
    "dokument_id": "yt:lZvpCBMKASM",
    "sekunde": 46,
    "zeit": "00:46",
    "url": "https://www.youtube.com/watch?v=lZvpCBMKASM&t=46s",
    "aussage": "Sparklines in Power BI sind seit Dezember 2021 als Preview-Feature angekuendigt und zum Zeitpunkt der Aufnahme immer noch nicht GA."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 329,
+   "zeit": "05:29",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=329s",
+   "aussage": "Die Shape Map (Flächenkartogramm) ist nach zehn Jahren in Power BI generell verfügbar (GA) geworden, im Rahmen von zehn GA-Updates in zwei Monaten."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 378,
+   "zeit": "06:18",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=378s",
+   "aussage": "Custom Totals und die zugrunde liegenden Visual Calculations sind in Power BI jetzt GA."
   }
  ],
  "dokumente": [

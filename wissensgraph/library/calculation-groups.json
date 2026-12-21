@@ -3,66 +3,156 @@
  "name": "Calculation Groups",
  "typ": "tool",
  "slug": "calculation-groups",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/calculation-groups.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/calculation-groups.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/calculation-groups.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/calculation-groups.json",
  "dokumente_gesamt": 13,
- "kernaussagen_gesamt": 3,
- "mit_kernaussagen": 3,
+ "kernaussagen_gesamt": 4,
+ "mit_kernaussagen": 4,
  "aliase": [
   "Berechnungsgruppen",
   "Calculation Group"
  ],
- "einordnung": "DAX User Defined Functions ermöglichen wiederverwendbaren DAX-Code außerhalb von Calculation Groups mit echten Eingabeparametern, auch Tabellen als Input. Auf der Community-Plattform FabSnippets veröffentlichen Leute fertige TMDL-Snippets zum Copypasten, etwa Martin Bubenheimers Calculation-Group-Measure für gleitende Durchschnitte. (Stand 2025-04) NAMEOF wird laut Artur König besonders in Calculation Groups bei verschachtelten Bedingungen nützlich. (Stand 2026-02)",
+ "einordnung": "DAX User Defined Functions ermöglichen wiederverwendbaren DAX-Code außerhalb von Calculation Groups mit echten Eingabeparametern, auch Tabellen als Input. Mit einer UDF lässt sich die UND-Logik universell mit beliebigen Spaltenkombinationen aufrufen, ohne mehrere Measures zusammenzustellen. (Stand 2025-12) Auf der Community-Plattform FabSnippets veröffentlichen Leute fertige TMDL-Snippets zum Copypasten, etwa Martin Bubenheimers Calculation-Group-Measure für gleitende Durchschnitte. (Stand 2025-04)",
  "nachbarn": [
   {
    "id": "tool:dax",
    "name": "DAX",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "dax.md"
-  },
-  {
-   "id": "tool:power-bi",
-   "name": "Power BI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "power-bi.md"
   },
   {
    "id": "topic:visualisierung",
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "visualisierung.md"
   },
   {
-   "id": "tool:power-bi-desktop",
-   "name": "Power BI Desktop",
+   "id": "tool:power-bi",
+   "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 10,
    "beleg": "",
-   "datei": "power-bi-desktop.md"
+   "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:tmdl",
+   "name": "TMDL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "tmdl.md"
   },
   {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 5,
    "beleg": "",
    "datei": "reporting.md"
+  },
+  {
+   "id": "topic:ki",
+   "name": "KI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "ki.md"
+  },
+  {
+   "id": "tool:copilot",
+   "name": "Copilot",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "copilot.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "topic:performance",
+   "name": "Performance",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "performance.md"
+  },
+  {
+   "id": "tool:power-bi-desktop",
+   "name": "Power BI Desktop",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "power-bi-desktop.md"
+  },
+  {
+   "id": "tool:field-parameters",
+   "name": "Field Parameters",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "field-parameters.md"
+  },
+  {
+   "id": "tool:data-agent",
+   "name": "Data Agent",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "data-agent.md"
+  },
+  {
+   "id": "tool:dax-studio",
+   "name": "DAX Studio",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "dax-studio.md"
+  },
+  {
+   "id": "tool:workspace",
+   "name": "Workspace",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "workspace.md"
+  },
+  {
+   "id": "topic:daten-wg",
+   "name": "Daten-WG",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "daten-wg.md"
   }
  ],
  "kernaussagen": [
@@ -74,6 +164,15 @@
    "zeit": "02:31",
    "url": "https://www.youtube.com/watch?v=u-lgbDfIlLg&t=151s",
    "aussage": "NAMEOF wird laut Artur König besonders in Calculation Groups bei verschachtelten Bedingungen nützlich."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 4517,
+   "zeit": "1:15:17",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=4517s",
+   "aussage": "Mit einer UDF lässt sich die UND-Logik universell mit beliebigen Spaltenkombinationen aufrufen, ohne mehrere Measures zusammenzustellen."
   },
   {
    "typ": "Fakt",
@@ -206,6 +305,31 @@
    ]
   },
   {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.026,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Implizite%20Measures%20vermeiden",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Rezept%20%C2%B7%20Calculation%20Groups",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Beispiel%20%C2%B7%20Display%20Folder",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:9TsHkV8sIRo",
    "titel": "Fabric & Power BI Quarterly · 2025 Q4",
    "datum": "",
@@ -267,40 +391,20 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.016,
+   "anteil": 0.012,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Wann%20welcher%20Modus%3F",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=XMLA%20%E2%80%94%20der%20Enterprise-Zugang",
      "sekunde": null
-    }
-   ]
-  },
-  {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.009,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20Tabular%20Editor%20besser%20kann",
-     "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Beispiel%20%C2%B7%20Display%20Folder",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=MCP-Server%20rund%20um%20Fabric%3A%20die%20vier%20wichtigsten%20f%C3%BCr%20BI-Teams%20%28Stand%20November%202026%29",
      "sekunde": null
     }
    ]

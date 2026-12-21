@@ -3,16 +3,16 @@
  "name": "Eventhouse",
  "typ": "tool",
  "slug": "eventhouse",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/eventhouse.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/eventhouse.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/eventhouse.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/eventhouse.json",
- "dokumente_gesamt": 11,
- "kernaussagen_gesamt": 7,
- "mit_kernaussagen": 3,
+ "dokumente_gesamt": 13,
+ "kernaussagen_gesamt": 19,
+ "mit_kernaussagen": 6,
  "aliase": [
   "KQL",
   "Kusto",
@@ -20,7 +20,7 @@
   "Eventstream",
   "Realtime Intelligence"
  ],
- "einordnung": "Aus einer Kusto-Abfrage im Eventhaus laesst sich mit wenigen Klicks direkt ein Power-BI-Report generieren, inklusive der dafuer noetigen Abfrage und Connection Strings. (Stand 2025-06) Die Kusto Query Language wird unter anderem von Azure Sentinel, Azure Data Explorer und dem Eventhouse in Microsoft Fabric genutzt. (Stand 2025-09) Die Real-Time-Intelligence-Suite in Microsoft Fabric umfasst unter anderem Eventstream, die KQL-Datenbank, Eventhouse, Activator, Echtzeit-Dashboards und KQL-Abfragesätze. (Stand 2025-09)",
+ "einordnung": "Aus einer Kusto-Abfrage im Eventhaus laesst sich mit wenigen Klicks direkt ein Power-BI-Report generieren, inklusive der dafuer noetigen Abfrage und Connection Strings. (Stand 2025-06) Die Kusto-Sprache ist deklarativ aufgebaut: Man beginnt mit dem Tabellennamen und teilt der Engine anschließend mit, was damit geschehen soll, anders als in SQL. (Stand 2025-09) Die Real-Time-Intelligence-Suite in Fabric umfasst unter anderem Event Stream, KQL-Datenbank, Eventhouse, Activator, Echtzeit-Dashboards und KQL-Abfragesätze. (Stand 2025-09)",
  "nachbarn": [
   {
    "id": "tool:semantic-model",
@@ -36,7 +36,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 20,
+   "gemeinsame_segmente": 35,
    "beleg": "das ist ein Eventhaus in Fabric",
    "datei": "microsoft-fabric.md"
   },
@@ -45,34 +45,16 @@
    "name": "Echtzeit",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 23,
+   "gemeinsame_segmente": 26,
    "beleg": "",
    "datei": "echtzeit.md"
-  },
-  {
-   "id": "tool:dataflow",
-   "name": "Dataflow",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
-   "beleg": "",
-   "datei": "dataflow.md"
-  },
-  {
-   "id": "tool:lakehouse",
-   "name": "Lakehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
-   "beleg": "",
-   "datei": "lakehouse.md"
   },
   {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
+   "gemeinsame_segmente": 20,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -81,7 +63,7 @@
    "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
+   "gemeinsame_segmente": 20,
    "beleg": "",
    "datei": "warehouse.md"
   },
@@ -90,9 +72,72 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
+   "gemeinsame_segmente": 20,
    "beleg": "",
    "datei": "sql.md"
+  },
+  {
+   "id": "tool:lakehouse",
+   "name": "Lakehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 19,
+   "beleg": "",
+   "datei": "lakehouse.md"
+  },
+  {
+   "id": "tool:dataflow",
+   "name": "Dataflow",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 17,
+   "beleg": "",
+   "datei": "dataflow.md"
+  },
+  {
+   "id": "tool:onelake",
+   "name": "OneLake",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 14,
+   "beleg": "",
+   "datei": "onelake.md"
+  },
+  {
+   "id": "tool:data-pipeline",
+   "name": "Data Pipeline",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 14,
+   "beleg": "",
+   "datei": "data-pipeline.md"
+  },
+  {
+   "id": "tool:workspace",
+   "name": "Workspace",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 13,
+   "beleg": "",
+   "datei": "workspace.md"
+  },
+  {
+   "id": "tool:notebook",
+   "name": "Notebook",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "notebook.md"
+  },
+  {
+   "id": "tool:azure",
+   "name": "Azure",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "azure.md"
   },
   {
    "id": "tool:spark",
@@ -104,96 +149,141 @@
    "datei": "spark.md"
   },
   {
-   "id": "tool:data-pipeline",
-   "name": "Data Pipeline",
+   "id": "tool:mirroring",
+   "name": "Mirroring",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 10,
    "beleg": "",
-   "datei": "data-pipeline.md"
-  },
-  {
-   "id": "tool:fabric-capacity",
-   "name": "Fabric Capacity",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
-   "beleg": "",
-   "datei": "fabric-capacity.md"
-  },
-  {
-   "id": "tool:onelake",
-   "name": "OneLake",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
-   "beleg": "",
-   "datei": "onelake.md"
-  },
-  {
-   "id": "tool:notebook",
-   "name": "Notebook",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "notebook.md"
-  },
-  {
-   "id": "tool:azure",
-   "name": "Azure",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "azure.md"
-  },
-  {
-   "id": "tool:workspace",
-   "name": "Workspace",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "workspace.md"
+   "datei": "mirroring.md"
   }
  ],
  "kernaussagen": [
   {
    "typ": "Fakt",
-   "dokument": "Why Passion Beats Niche",
-   "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 124,
-   "zeit": "02:04",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=124s",
-   "aussage": "Die Kusto Query Language wird unter anderem von Azure Sentinel, Azure Data Explorer und dem Eventhouse in Microsoft Fabric genutzt."
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 1777,
+   "zeit": "29:37",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=1777s",
+   "aussage": "Logs und Notifications des Roboters werden zusätzlich per Agent zurückgespielt und mit einer Kusto-Abfrage ausgewertet."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 2376,
+   "zeit": "39:36",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=2376s",
+   "aussage": "Der Roboter sendet Sensordaten wie Batterie und Temperatur alle 5 Sekunden als Telemetrie."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 2855,
+   "zeit": "47:35",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=2855s",
+   "aussage": "Telemetrie läuft über Eventstream und KQL in ein semantisches Modell und einen Report, Befehle gehen über User Data Functions zurück an das Gerät."
   },
   {
    "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 953,
-   "zeit": "15:53",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=953s",
-   "aussage": "Die Real-Time-Intelligence-Suite in Microsoft Fabric umfasst unter anderem Eventstream, die KQL-Datenbank, Eventhouse, Activator, Echtzeit-Dashboards und KQL-Abfragesätze."
+   "sekunde": 150,
+   "zeit": "02:30",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=150s",
+   "aussage": "Die Kusto-Sprache ist deklarativ aufgebaut: Man beginnt mit dem Tabellennamen und teilt der Engine anschließend mit, was damit geschehen soll, anders als in SQL."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 207,
+   "zeit": "03:27",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=207s",
+   "aussage": "Laut Brian Bønk ermöglicht die Kusto-Engine mit wenigen Codezeilen Auswertungen, die im SQL Server ohne Add-ons nicht möglich waren, etwa multivariate Aggregationen und Ausreißererkennung."
   },
   {
    "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1366,
-   "zeit": "22:46",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1366s",
-   "aussage": "Die Aufbewahrungsfrist im Event House beträgt laut Brian Bønk 7 Tage."
+   "sekunde": 954,
+   "zeit": "15:54",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=954s",
+   "aussage": "Die Real-Time-Intelligence-Suite in Fabric umfasst unter anderem Event Stream, KQL-Datenbank, Eventhouse, Activator, Echtzeit-Dashboards und KQL-Abfragesätze."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1095,
+   "zeit": "18:15",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1095s",
+   "aussage": "Mit Kusto lassen sich Anomalieerkennung und Vorhersage in ein bis zwei Codezeilen umsetzen, auch über Billionen Zeilen mit Antwortzeiten unter einer Sekunde."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1226,
+   "zeit": "20:26",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1226s",
+   "aussage": "Die Kusto-Datenbank skaliert automatisch hoch und wieder herunter und pausiert, wenn sie nicht genutzt wird, sodass nur der tatsächliche Verbrauch bezahlt wird."
   },
   {
    "typ": "Empfehlung",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1617,
-   "zeit": "26:57",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1617s",
-   "aussage": "Brian Bønk empfiehlt, in einem Echtzeitsystem nur die für die Fachabteilung tatsächlich relevante Zeitspanne an Daten in der Echtzeitdatenbank vorzuhalten."
+   "sekunde": 1356,
+   "zeit": "22:36",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1356s",
+   "aussage": "Bei DirectQuery auf Streaming-Daten sollte das Abfragefenster klein gehalten werden: Wer nur fünf Minuten anzeigt, soll auch nur fünf Minuten abfragen statt der letzten sieben Tage."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1495,
+   "zeit": "24:55",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1495s",
+   "aussage": "In der Kusto-Engine braucht man keine Datenmodellierung und kein Sternschema; sie ist auf sehr breite Tabellen ohne Joins ausgelegt, während Power BI für die beste Leistung ein Sternschema benötigt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1570,
+   "zeit": "26:10",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1570s",
+   "aussage": "Die Kosten pro Gigabyte Verarbeitung liegen bei der Kusto-Datenbank höher als bei Lakehouse und Warehouse."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1640,
+   "zeit": "27:20",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1640s",
+   "aussage": "Empfohlen wird ein Hybridmodell: Nur die zeitkritischen Daten, etwa die letzten sieben Tage, bleiben im Eventhouse, ältere Daten wandern nach OneLake."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1779,
+   "zeit": "29:39",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1779s",
+   "aussage": "Ausgelagerte Daten lassen sich per Verknüpfung (Shortcut) weiter gemeinsam mit den Live-Daten abfragen, sodass man sich nicht zwischen beiden Welten entscheiden muss."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Why Passion Beats Niche",
+   "dokument_id": "yt:ihi7UiJ_TtQ",
+   "sekunde": 1910,
+   "zeit": "31:50",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1910s",
+   "aussage": "Als Funktionswunsch nennt Brian Bønk materialisierte Sichten ohne die derzeit nötige Gruppierung oder Aggregation."
   },
   {
    "typ": "Empfehlung",
@@ -221,6 +311,24 @@
    "zeit": "21:25",
    "url": "https://www.youtube.com/watch?v=BDnwlOqRElY&t=1285s",
    "aussage": "Aus einer Kusto-Abfrage im Eventhaus laesst sich mit wenigen Klicks direkt ein Power-BI-Report generieren, inklusive der dafuer noetigen Abfrage und Connection Strings."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 1915,
+   "zeit": "31:55",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1915s",
+   "aussage": "Für Echtzeitanalysen mit Daten, die in Echtzeit gesehen werden sollen, ist das Eventhouse die richtige Wahl."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 2572,
+   "zeit": "42:52",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2572s",
+   "aussage": "In Real-Time Intelligence gibt es jetzt Business Events und Mirroring von Change Data Capture aus gespiegelten Datenbanken."
   }
  ],
  "dokumente": [
@@ -276,10 +384,10 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.132,
+   "anteil": 0.13,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
@@ -289,7 +397,7 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Workload-Landkarte%20%28Stand%202026%29",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Workload-Landkarte%20%28Stand%20November%202026%29",
      "sekunde": null
     },
     {
@@ -325,6 +433,46 @@
    ]
   },
   {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.069,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20du%20brauchst%2C%20was%20fabscan%20dann%20sieht",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Im%20Bericht",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.069,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20you%20need%20and%20what%20fabscan%20then%20sees",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:lAh9ajR2Nrw",
    "titel": "Fabric & Power BI Quarterly | 2025 Q2",
    "datum": "2025-04-01",
@@ -348,7 +496,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -375,6 +523,21 @@
    ]
   },
   {
+   "id": "yt:eWfTt93anl4",
+   "titel": "BI Thinkers Talk nr.77",
+   "datum": "2026-05-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.024,
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4",
+   "sprungmarken": [
+    {
+     "label": "48:24",
+     "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=2904s",
+     "sekunde": 2904
+    }
+   ]
+  },
+  {
    "id": "yt:KMk1k5uCLZU",
    "titel": "Daten-WG Thinkers Talk n61",
    "datum": "2025-04-01",
@@ -386,21 +549,6 @@
      "label": "04:40",
      "url": "https://www.youtube.com/watch?v=KMk1k5uCLZU&t=280s",
      "sekunde": 280
-    }
-   ]
-  },
-  {
-   "id": "yt:eWfTt93anl4",
-   "titel": "BI Thinkers Talk nr.77",
-   "datum": "",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 0.024,
-   "url": "https://www.youtube.com/watch?v=eWfTt93anl4",
-   "sprungmarken": [
-    {
-     "label": "48:24",
-     "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=2904s",
-     "sekunde": 2904
     }
    ]
   },
@@ -421,12 +569,22 @@
   },
   {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.004,
+   "anteil": 0.012,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Refresh-Performance%20verbessern",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Microsoft%20Fabric%20%26%20OneLake",
+     "sekunde": null
+    },
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Fabric-Bausteine",

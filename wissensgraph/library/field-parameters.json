@@ -3,16 +3,16 @@
  "name": "Field Parameters",
  "typ": "tool",
  "slug": "field-parameters",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/field-parameters.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/field-parameters.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/field-parameters.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/field-parameters.json",
- "dokumente_gesamt": 12,
- "kernaussagen_gesamt": 25,
- "mit_kernaussagen": 7,
+ "dokumente_gesamt": 16,
+ "kernaussagen_gesamt": 32,
+ "mit_kernaussagen": 11,
  "aliase": [
   "Feldparameter",
   "Field Parameter"
@@ -24,7 +24,7 @@
    "name": "DAX",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 4,
    "beleg": "In diesem Fall wird jetzt eine Parametertabelle angelegt... die ist per DAX erstellt",
    "datei": "dax.md"
   },
@@ -42,43 +42,34 @@
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
+   "gemeinsame_segmente": 15,
    "beleg": "",
    "datei": "visualisierung.md"
-  },
-  {
-   "id": "tool:power-bi",
-   "name": "Power BI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
-   "beleg": "",
-   "datei": "power-bi.md"
   },
   {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 14,
    "beleg": "",
    "datei": "reporting.md"
   },
   {
-   "id": "tool:power-bi-desktop",
-   "name": "Power BI Desktop",
+   "id": "tool:power-bi",
+   "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 11,
    "beleg": "",
-   "datei": "power-bi-desktop.md"
+   "datei": "power-bi.md"
   },
   {
    "id": "tool:drillthrough",
    "name": "Drillthrough",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 8,
    "beleg": "",
    "datei": "drillthrough.md"
   },
@@ -87,9 +78,72 @@
    "name": "Bookmarks",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 8,
    "beleg": "",
    "datei": "bookmarks.md"
+  },
+  {
+   "id": "tool:copilot",
+   "name": "Copilot",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "copilot.md"
+  },
+  {
+   "id": "tool:tmdl",
+   "name": "TMDL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "tmdl.md"
+  },
+  {
+   "id": "topic:daten-wg",
+   "name": "Daten-WG",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "daten-wg.md"
+  },
+  {
+   "id": "tool:calculation-groups",
+   "name": "Calculation Groups",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "calculation-groups.md"
+  },
+  {
+   "id": "tool:tabular-editor",
+   "name": "Tabular Editor",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "tabular-editor.md"
+  },
+  {
+   "id": "topic:performance",
+   "name": "Performance",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "performance.md"
+  },
+  {
+   "id": "tool:translytical-task-flows",
+   "name": "Translytical Task Flows",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "translytical-task-flows.md"
   }
  ],
  "kernaussagen": [
@@ -302,12 +356,75 @@
   },
   {
    "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 2496,
+   "zeit": "41:36",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2496s",
+   "aussage": "Gewünscht wird, Parametertabellen direkt im Report anlegen zu können, ohne das zentrale Datenmodell dafür zu erweitern."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 1628,
+   "zeit": "27:08",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=1628s",
+   "aussage": "Ein per TMDL duplizierter zweiter Field Parameter in derselben Parametertabelle funktionierte nicht, weil die Extended Properties offenbar nur auf einer Spalte zulässig sind."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 1789,
+   "zeit": "29:49",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=1789s",
+   "aussage": "Als Workaround für zwei gleichzeitig zu steuernde Field Parameters wird eine übergeordnete Tabelle im Snowflake-Stil vorgeschlagen, die beide filtert."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 2139,
+   "zeit": "35:39",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=2139s",
+   "aussage": "Field Parameters gelten als Komfortfeature; wo sie unbequem werden, weicht man ohnehin auf klassische Switch-Measures aus."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Power BI Deep Dive: DAX UDF + TMDL",
+   "dokument_id": "yt:0FPA1k5YiTs",
+   "sekunde": 2609,
+   "zeit": "43:29",
+   "url": "https://www.youtube.com/watch?v=0FPA1k5YiTs&t=2609s",
+   "aussage": "Eine UDF mit Binning-Logik lässt sich auf jede Spalte und jeden Wert anwenden und ist damit flexibler als Field Parameters, die vorab definiert werden müssen."
+  },
+  {
+   "typ": "Meinung",
    "dokument": "10 Jahre Power BI",
    "dokument_id": "yt:ZaDd1uxeLbI",
    "sekunde": 2561,
    "zeit": "42:41",
    "url": "https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=2561s",
    "aussage": "Mehrere Teilnehmer nennen Field Parameters als eines der wirkungsvollsten neuen Power-BI-Features, weil sie ein einzelnes Visual für verschiedene Kennzahlen und Achsen mehrfach nutzbar machen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.63",
+   "dokument_id": "yt:9VX4-lLa0EI",
+   "sekunde": 1956,
+   "zeit": "32:36",
+   "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI&t=1956s",
+   "aussage": "Ein eigenes Measure \"Top pro X\" liefert nur für die ersten Einträge einen Wert und dient als Filter über nicht leere Werte."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.63",
+   "dokument_id": "yt:9VX4-lLa0EI",
+   "sekunde": 3369,
+   "zeit": "56:09",
+   "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI&t=3369s",
+   "aussage": "Ein Eintrag im Feldparameter lässt sich per Rollenfilter ausblenden, was als eleganter Fallback für OLS dient."
   },
   {
    "typ": "Fakt",
@@ -404,7 +521,7 @@
    "id": "yt:VD1N68Fhoco",
    "titel": "BI Thinkers Talk nr.68",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.075,
    "url": "https://www.youtube.com/watch?v=VD1N68Fhoco",
    "sprungmarken": [
@@ -492,25 +609,55 @@
   },
   {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.035,
+   "anteil": 0.038,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=07%20%C2%B7%20Interaktivit%C3%A4t%20%2A%C2%B7%20UX%2A",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Slicer%3A%20was%20sich%20im%20November%202026%20ge%C3%A4ndert%20hat",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Bookmark%20Navigator",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Neu%20seit%202025%2F26",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Field%20Parameters%20f%C3%BCr%20Dimensionen",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Interaktivit%C3%A4t%20konkret",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:mockupkitchen-doku",
+   "titel": "MockupKitchen byDatenWG: Dokumentation",
+   "datum": "2026-12-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.038,
+   "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#:~:text=Einfach%20oder%20alle%20Optionen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:mockupkitchen-doku_en",
+   "titel": "MockupKitchen byDatenWG — Documentation",
+   "datum": "2026-12-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.037,
+   "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=Simple%20or%20all%20options",
      "sekunde": null
     }
    ]
@@ -519,7 +666,7 @@
    "id": "yt:0FPA1k5YiTs",
    "titel": "Power BI Deep Dive: DAX UDF + TMDL",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.033,
    "url": "https://www.youtube.com/watch?v=0FPA1k5YiTs",
    "sprungmarken": [
@@ -534,7 +681,7 @@
    "id": "yt:9VX4-lLa0EI",
    "titel": "BI Thinkers Talk nr.63",
    "datum": "2025-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.028,
    "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI",
    "sprungmarken": [
@@ -544,6 +691,30 @@
      "sekunde": 1773
     }
    ]
+  },
+  {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "07:57",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=477s",
+     "sekunde": 477
+    }
+   ]
+  },
+  {
+   "id": "yt:n2j_NJVb-GE",
+   "titel": "Power BI Update Oktober 2026",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=n2j_NJVb-GE",
+   "sprungmarken": []
   }
  ],
  "hinweise": [

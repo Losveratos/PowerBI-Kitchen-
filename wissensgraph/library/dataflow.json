@@ -3,30 +3,30 @@
  "name": "Dataflow",
  "typ": "tool",
  "slug": "dataflow",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/dataflow.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/dataflow.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/dataflow.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/dataflow.json",
- "dokumente_gesamt": 32,
- "kernaussagen_gesamt": 31,
- "mit_kernaussagen": 14,
+ "dokumente_gesamt": 39,
+ "kernaussagen_gesamt": 52,
+ "mit_kernaussagen": 22,
  "aliase": [
   "Dataflows",
   "Dataflow Gen2",
   "Gen2",
   "Datenfluss"
  ],
- "einordnung": "Aus einem Fabric-Notebook lässt sich per API ein Dataflow ansteuern und darüber Power-Query-Code (M-Code) ausführen. (Stand 2026-03) Für Business Central existiert kein direkter Connector für Fabric-Pipelines, weshalb der Zugriff stattdessen über einen OData-basierten Dataflow mit Service Principal erfolgen muss. (Stand 2025-09) Copilot kann Fachanwendern helfen, bestehende Power-Query-Dataflows automatisiert in schnelleren Code zu übersetzen.",
+ "einordnung": "Das Team ist in einem frei laufenden Fabric-Workspace mit Dataflows Gen2 in Fabric gestartet. Dataflows Gen2 können nach Genz deutlich mehr als Gen1, selbst wenn sie nur als SQL-Import und weitere Datenquelle genutzt werden. Excel-Quellen werden im Team von Genz nicht mehr direkt ans Modell gehängt, sondern über einen Dataflow geladen, damit ein Fehler nicht das ganze Datenmodell trifft.",
  "nachbarn": [
   {
    "id": "tool:data-pipeline",
    "name": "Data Pipeline",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 28,
+   "gemeinsame_segmente": 31,
    "beleg": "so eine Datenpipeline zu nehmen und die zwei Dataflows hintereinander zu hängen",
    "datei": "data-pipeline.md"
   },
@@ -35,7 +35,7 @@
    "name": "Data Pipeline",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 28,
+   "gemeinsame_segmente": 31,
    "beleg": "Bei Dataflus geht's garantiert.",
    "datei": "data-pipeline.md"
   },
@@ -44,16 +44,25 @@
    "name": "Data Pipeline",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 28,
+   "gemeinsame_segmente": 31,
    "beleg": "ich kann Dataflow nehmen und in der Pipeline einbauen",
    "datei": "data-pipeline.md"
+  },
+  {
+   "id": "tool:power-query",
+   "name": "Power Query",
+   "kantentyp": "setzt-voraus",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 36,
+   "beleg": "Data Flows Gen 2 basiert auf derselben Technologie",
+   "datei": "power-query.md"
   },
   {
    "id": "tool:notebook",
    "name": "Notebook",
    "kantentyp": "empfiehlt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 56,
+   "gemeinsame_segmente": 66,
    "beleg": "benutze ich Dataflows, um die Daten in meinem meinem Bronze zu stagen und von da aus dann die Weiterverarbeitung mit dem Notebook zu machen",
    "datei": "notebook.md"
   },
@@ -62,8 +71,17 @@
    "name": "Notebook",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 56,
+   "gemeinsame_segmente": 66,
    "beleg": "einfach auch wartbar im Gegensatz zu Notebooks",
+   "datei": "notebook.md"
+  },
+  {
+   "id": "tool:notebook",
+   "name": "Notebook",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 66,
+   "beleg": "deutlich effizienter als Dataflows",
    "datei": "notebook.md"
   },
   {
@@ -71,7 +89,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 57,
+   "gemeinsame_segmente": 77,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -80,7 +98,7 @@
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 48,
+   "gemeinsame_segmente": 60,
    "beleg": "",
    "datei": "lakehouse.md"
   },
@@ -89,43 +107,16 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 45,
+   "gemeinsame_segmente": 55,
    "beleg": "",
    "datei": "power-bi.md"
-  },
-  {
-   "id": "tool:warehouse",
-   "name": "Warehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 30,
-   "beleg": "",
-   "datei": "warehouse.md"
-  },
-  {
-   "id": "tool:power-query",
-   "name": "Power Query",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 29,
-   "beleg": "",
-   "datei": "power-query.md"
-  },
-  {
-   "id": "topic:performance",
-   "name": "Performance",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 26,
-   "beleg": "",
-   "datei": "performance.md"
   },
   {
    "id": "tool:workspace",
    "name": "Workspace",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 26,
+   "gemeinsame_segmente": 36,
    "beleg": "",
    "datei": "workspace.md"
   },
@@ -134,25 +125,34 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 25,
+   "gemeinsame_segmente": 35,
    "beleg": "",
    "datei": "sql.md"
   },
   {
-   "id": "topic:reporting",
-   "name": "Reporting",
+   "id": "tool:warehouse",
+   "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 18,
+   "gemeinsame_segmente": 34,
    "beleg": "",
-   "datei": "reporting.md"
+   "datei": "warehouse.md"
+  },
+  {
+   "id": "topic:performance",
+   "name": "Performance",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 28,
+   "beleg": "",
+   "datei": "performance.md"
   },
   {
    "id": "topic:ki",
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 17,
+   "gemeinsame_segmente": 23,
    "beleg": "",
    "datei": "ki.md"
   }
@@ -166,6 +166,42 @@
    "zeit": "13:58",
    "url": "https://www.youtube.com/watch?v=J-lN5JN-F5I&t=838s",
    "aussage": "Dataflows eignen sich weiterhin gut fuer Citizen Developer, weil Fachbereiche dadurch ueber Tabellen, Quellen und Transformationen mit dem Datenteam kommunizieren lernen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 207,
+   "zeit": "03:27",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=207s",
+   "aussage": "Notebooks gelten als effizienter Weg, um aus kleinen Fabric-Kapazitäten möglichst viel herauszuholen, und deutlich effizienter als Dataflows."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3718,
+   "zeit": "1:01:58",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3718s",
+   "aussage": "Bei Dataflows lässt sich das Datenziel im erweiterten Editor parametrisieren und mit Variablen bestücken."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3725,
+   "zeit": "1:02:05",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3725s",
+   "aussage": "Damit ist laut Gespräch erstmals CI/CD-Tauglichkeit bei Dataflows gegeben, bislang aber nur ohne Oberfläche und nicht intuitiv zugänglich."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3854,
+   "zeit": "1:04:14",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3854s",
+   "aussage": "Das Standard-Datenziel in Dataflows gilt als wenig flexibel, weil die Schreibart nicht änderbar ist."
   },
   {
    "typ": "Empfehlung",
@@ -213,6 +249,24 @@
    "aussage": "Deployment Pipelines unterstützen Dataflows, Lakehouses und Direct Lake nicht zuverlässig, sodass danach oft manuell mit VS Code nachgearbeitet werden muss."
   },
   {
+   "typ": "Fakt",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 1109,
+   "zeit": "18:29",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=1109s",
+   "aussage": "Manche Kunden bleiben auch in der Fabric-Welt bei Dataflows, weil sie die Wartung selbst übernehmen wollen, obwohl Notebooks effizienter sind."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 1496,
+   "zeit": "24:56",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1496s",
+   "aussage": "Dataflows behalten laut Aussage ihre Berechtigung für die Datenaufbereitung, auch wenn Notebooks performanter sind und Dataflows mehr Kapazität verbrauchen."
+  },
+  {
    "typ": "Empfehlung",
    "dokument": "BI Thinkers Talk nr.67",
    "dokument_id": "yt:G8s96sHUHac",
@@ -238,6 +292,42 @@
    "zeit": "35:36",
    "url": "https://www.youtube.com/watch?v=bt81POE-9Ig&t=2136s",
    "aussage": "Im Warehouse ist beim Dataflow-Ziel nur der Modus Append wählbar und nicht mehr umkehrbar, während im Lakehouse nur Replace zur Verfügung steht."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 490,
+   "zeit": "08:10",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=490s",
+   "aussage": "Für die komplexe Transformation würde einer der beiden einen Dataflow statt sofort ein Notebook nutzen, weil er dort die Ausgabe besser sieht; das sei auch Gewohnheit."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 2069,
+   "zeit": "34:29",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=2069s",
+   "aussage": "Ein Dataflow ist für eine reine Anreicherung nicht der effizienteste Weg; im Notebook wäre der Kapazitätsverbrauch (CU) geringer."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 2186,
+   "zeit": "36:26",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=2186s",
+   "aussage": "Ein Dataflow hat keine Transaktionssicherheit; bei einem Abbruch ist unklar, welche Tabellen schon geschrieben wurden, außer bei Full Load mit Überschreiben."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 2327,
+   "zeit": "38:47",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=2327s",
+   "aussage": "Mit Power Query lässt sich einfach eine Indexspalte als ganzzahliger Surrogate Key ergänzen."
   },
   {
    "typ": "Warnung",
@@ -267,6 +357,15 @@
    "aussage": "Dataflow Gen2 mit Git-Integration wird gegenüber Gen1 grundsätzlich empfohlen, weil er inzwischen aus Pipelines nutzbar ist und neue Features bekommt."
   },
   {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 3126,
+   "zeit": "52:06",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=3126s",
+   "aussage": "Bei riesigen Daten würde einer der beiden den Dataflow prototypisch bauen und dann per KI nach Python übersetzen lassen."
+  },
+  {
    "typ": "Warnung",
    "dokument": "Daten-WG Thinkers Talk nr.65",
    "dokument_id": "yt:Fqt4gP1xB5w",
@@ -283,6 +382,33 @@
    "zeit": "1:04:43",
    "url": "https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=3883s",
    "aussage": "Bei Dataflow Gen1 lag die komplette Speicherschicht in der Hand des Dataflows selbst, während man bei Gen2 sein eigenes Ziel wie Warehouse oder Lakehouse selbst verwalten muss."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 3960,
+   "zeit": "1:06:00",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=3960s",
+   "aussage": "Dataflows eignen sich zum schnellen Prototyping; die Übersetzung von Power Query nach Python per KI klappt bei zu komplexen, vielschichtigen Abfragen schlechter und sollte in Stücken erfolgen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 150,
+   "zeit": "02:30",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=150s",
+   "aussage": "CSV-Dateien lassen sich wegen der Spaltenköpfe nicht direkt als Tabellen laden; üblicherweise ist ein Notebook oder Dataflow der erste Schritt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 263,
+   "zeit": "04:23",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=263s",
+   "aussage": "Michael wählt das Notebook statt Dataflow, weil es für ihn persönlich der einfachste Weg zum Laden von Dateien aus dem Lakehouse ist."
   },
   {
    "typ": "Empfehlung",
@@ -313,12 +439,48 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 451,
+   "zeit": "07:31",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=451s",
+   "aussage": "Dataflows Gen2 basieren auf derselben Technologie wie Power Query; wer Power Query kennt, kann sie weitgehend direkt nutzen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 174,
+   "zeit": "02:54",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=174s",
+   "aussage": "Das Team ist in einem frei laufenden Fabric-Workspace mit Dataflows Gen2 in Fabric gestartet."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 179,
+   "zeit": "02:59",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=179s",
+   "aussage": "Dataflows Gen2 können nach Genz deutlich mehr als Gen1, selbst wenn sie nur als SQL-Import und weitere Datenquelle genutzt werden."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Fabric & Power BI Quarterly · 2025 Q3",
    "dokument_id": "yt:lZvpCBMKASM",
    "sekunde": 213,
    "zeit": "03:33",
    "url": "https://www.youtube.com/watch?v=lZvpCBMKASM&t=213s",
    "aussage": "Microsoft hat sich entschieden, DataMarts abzuloesen, weil deren Mehrwert gegenueber Fabric mit Warehouse und Dataflows Gen 2 in der Community zunehmend infrage gestellt wurde."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 470,
+   "zeit": "07:50",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=470s",
+   "aussage": "Kuratierte Tabellen müssen von schnell selbst gebauten Dataflow-Tabellen anderer Abteilungen erkennbar unterschieden werden."
   },
   {
    "typ": "Fakt",
@@ -346,6 +508,15 @@
    "zeit": "15:37",
    "url": "https://www.youtube.com/watch?v=pTTYySb0Cyg&t=937s",
    "aussage": "Der Migration Accelerator in der Fabric Toolbox macht Abhängigkeiten von Dataflow Gen 1 sichtbar, migriert sie aber nicht automatisch."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 986,
+   "zeit": "16:26",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=986s",
+   "aussage": "Zum Aufnahmezeitpunkt lassen sich Workloads innerhalb einer Kapazität nicht trennen, sodass Self-Service-Dataflows, Kusto-Abfragen oder Copilot die Kapazität schnell leerziehen können."
   },
   {
    "typ": "Meinung",
@@ -394,6 +565,15 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 1468,
+   "zeit": "24:28",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=1468s",
+   "aussage": "Excel-Quellen werden im Team von Genz nicht mehr direkt ans Modell gehängt, sondern über einen Dataflow geladen, damit ein Fehler nicht das ganze Datenmodell trifft."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Fabric & Power BI Quarterly · 2025 Q4",
    "dokument_id": "yt:9TsHkV8sIRo",
    "sekunde": 1713,
@@ -409,6 +589,15 @@
    "zeit": "29:50",
    "url": "https://www.youtube.com/watch?v=9TsHkV8sIRo&t=1790s",
    "aussage": "Ein neuer, nur für Entwickler sichtbarer Filter erlaubt es, Dataflows während der Entwicklung auf einen kleinen Zeitraum zu beschränken, während der produktive Lauf trotzdem den vollen Zeitraum verarbeitet."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 1850,
+   "zeit": "30:50",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=1850s",
+   "aussage": "Als Einstiegsempfehlung gilt, mit einer kleinen F2-Kapazität und Dataflows Gen2 zu starten und Quick Wins mitzunehmen, ohne alles Alte sofort zu ersetzen."
   },
   {
    "typ": "Fakt",
@@ -468,7 +657,7 @@
    "id": "yt:YzfcMurbWNc",
    "titel": "Power BI-Teams werden Fabric-Datendienstleister",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.318,
    "url": "https://www.youtube.com/watch?v=YzfcMurbWNc",
    "sprungmarken": [
@@ -493,7 +682,7 @@
    "id": "yt:iymmxuXHh44",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 5",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.293,
    "url": "https://www.youtube.com/watch?v=iymmxuXHh44",
    "sprungmarken": [
@@ -550,16 +739,31 @@
    ]
   },
   {
-   "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "id": "page:chartkitchen-schnellstart",
+   "titel": "ChartKitchen byDatenWG: Schnellstart",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.225,
+   "anteil": 0.2,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=02%20%C2%B7%20Weiter%20in%20der%20Dokumentation",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.195,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Schnell-Heuristik",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Weg%20C%20%C2%B7%20Shortcut%2C%20wenn%20Daten%20schon%20existieren",
      "sekunde": null
     },
     {
@@ -569,7 +773,7 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Weg%20C%20%C2%B7%20Shortcut%2C%20wenn%20Daten%20schon%20existieren",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Gen2%20vs.%20Gen1%20%28Power-BI-Dataflows%29",
      "sekunde": null
     }
    ]
@@ -675,6 +879,56 @@
    ]
   },
   {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.172,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Dahinter%20nachladen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Im%20Bericht",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.172,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Loading%20what%20lies%20behind",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:9TsHkV8sIRo",
    "titel": "Fabric & Power BI Quarterly · 2025 Q4",
    "datum": "",
@@ -743,7 +997,7 @@
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.161,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -761,6 +1015,36 @@
      "label": "19:15",
      "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1155s",
      "sekunde": 1155
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
     }
    ]
   },
@@ -793,7 +1077,7 @@
    "id": "yt:UnW4wHhw_IY",
    "titel": "Daten-WG Deep Dive Financial Reporting pt.4",
    "datum": "2025-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.139,
    "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY",
    "sprungmarken": [
@@ -868,7 +1152,7 @@
    "id": "yt:c90oD4zR1Aw",
    "titel": "More than PBIX",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.087,
    "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw",
    "sprungmarken": [
@@ -912,8 +1196,8 @@
   {
    "id": "yt:eWfTt93anl4",
    "titel": "BI Thinkers Talk nr.77",
-   "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "datum": "2026-05-01",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.073,
    "url": "https://www.youtube.com/watch?v=eWfTt93anl4",
    "sprungmarken": [
@@ -993,7 +1277,7 @@
    "id": "yt:232JhS9vbQ0",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 7",
    "datum": "2025-09-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.054,
    "url": "https://www.youtube.com/watch?v=232JhS9vbQ0",
    "sprungmarken": [
@@ -1030,10 +1314,75 @@
    ]
   },
   {
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.047,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
+   "sprungmarken": [
+    {
+     "label": "1:03:46",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=3826s",
+     "sekunde": 3826
+    },
+    {
+     "label": "1:08:28",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=4108s",
+     "sekunde": 4108
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.043,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Wann%20lohnt%20sich%20ein%20Dataflow%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Dataflow%20Gen1%20vs.%20Gen2%20%28Stand%20November%202026%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Power%20Query%20aus%20dem%20Kanal",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:whitepaper-ki-entwicklung-2026",
+   "titel": "Ein Jahr KI-gestützte Entwicklung: Was belegbar ist",
+   "datum": "2026-12-20",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=6.4%20Governance%20und%20Sicherheit",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=6.4%20Governance%20und%20Sicherheit",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -1060,35 +1409,10 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.026,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Wann%20lohnt%20sich%20ein%20Dataflow%3F",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Dataflow%20Gen2%20%28Fabric%29",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Fabric-Bausteine",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:AX7b8_aNekw",
    "titel": "Daten-WG 2026 Lineup",
    "datum": "2026-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=AX7b8_aNekw",
    "sprungmarken": [
@@ -1118,7 +1442,7 @@
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.023,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [

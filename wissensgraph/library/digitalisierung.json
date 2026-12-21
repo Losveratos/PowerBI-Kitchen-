@@ -3,21 +3,21 @@
  "name": "Digitalisierung",
  "typ": "thema",
  "slug": "digitalisierung",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/digitalisierung.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/digitalisierung.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/digitalisierung.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/digitalisierung.json",
  "dokumente_gesamt": 10,
- "kernaussagen_gesamt": 25,
- "mit_kernaussagen": 9,
+ "kernaussagen_gesamt": 37,
+ "mit_kernaussagen": 11,
  "aliase": [
   "digitale Transformation",
   "Transformation"
  ],
- "einordnung": "Unternehmen unterscheiden bei der Digitalisierung typischerweise drei Horizonte: interne Prozessautomatisierung, nach außen gerichtete Produkt- und Serviceerweiterungen sowie die grundsätzliche Neuausrichtung des Geschäftsmodells. (Stand 2026-02) Trotz jahrzehntelanger Digitalisierungsbemühungen sind selbst Basisthemen wie die digitale Rechnungsverfolgung in vielen Unternehmen immer noch nicht flächendeckend ausgerollt. (Stand 2026-02) Laut Christoph betreiben mittlerweile die meisten großen Pharmakonzerne hybride Cloud-Umgebungen mit mehreren Anbietern und bauen darin Lakehouses für die Datenaufbereitung auf. (Stand 2026-05)",
+ "einordnung": "Unternehmen unterscheiden bei der Digitalisierung typischerweise drei Horizonte: interne Prozessautomatisierung, nach außen gerichtete Produkt- und Serviceerweiterungen sowie die grundsätzliche Neuausrichtung des Geschäftsmodells. (Stand 2026-02) Trotz jahrzehntelanger Digitalisierungsbemühungen sind selbst Basisthemen wie die digitale Rechnungsverfolgung in vielen Unternehmen immer noch nicht flächendeckend ausgerollt. (Stand 2026-02) Burkhardt Gasber hat begonnen, seine eigene operative Arbeit mit KI zu digitalisieren und sich damit teilweise selbst zu ersetzen. (Stand 2026-08)",
  "nachbarn": [
   {
    "id": "topic:ki",
@@ -59,12 +59,21 @@
  "kernaussagen": [
   {
    "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.82",
+   "dokument_id": "yt:xVdorwCzKI8",
+   "sekunde": 936,
+   "zeit": "15:36",
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=936s",
+   "aussage": "KI macht nach Einschätzung eines der Sprecher Prozesse mit geringem Mehrwert wieder lohnenswert, bei denen sich eine saubere Schnittstelle bisher nicht gerechnet hat."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
    "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 1612,
-   "zeit": "26:52",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1612s",
-   "aussage": "Auf Kundenseite konzentriert sich der KI-Einsatz aktuell vor allem auf Copilot nahe den Office-Produkten, während offene, strategische KI-Entwicklungsumgebungen wegen Datenschutzbedenken und Budgetzurückhaltung noch selten sind."
+   "sekunde": 56,
+   "zeit": "00:56",
+   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=56s",
+   "aussage": "Burkhardt Gasber hat begonnen, seine eigene operative Arbeit mit KI zu digitalisieren und sich damit teilweise selbst zu ersetzen."
   },
   {
    "typ": "Meinung",
@@ -73,7 +82,7 @@
    "sekunde": 2456,
    "zeit": "40:56",
    "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=2456s",
-   "aussage": "Der beschriebene Wandel wird explizit als Transformation statt als Ersetzung eingeordnet und als exponentiell statt linear verlaufend beschrieben, vergleichbar mit der historischen Einführung von Computern in der Bürowelt."
+   "aussage": "Gasber spricht nicht von Ersetzen, sondern von einer starken Transformation, bei der operative Tätigkeiten wegfallen können."
   },
   {
    "typ": "Empfehlung",
@@ -82,16 +91,7 @@
    "sekunde": 2806,
    "zeit": "46:46",
    "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=2806s",
-   "aussage": "Mittelstandsunternehmen wird empfohlen, mit KI schnell und günstig das nachzuholen, was Konzerne vor zwei Jahren gemacht haben, statt sechsstellige Individualsoftware-Projekte zu beauftragen."
-  },
-  {
-   "typ": "Empfehlung",
-   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
-   "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 3155,
-   "zeit": "52:35",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=3155s",
-   "aussage": "Als Abschlussempfehlung wird geraten, aktiv mit KI zu experimentieren, statt nur darüber zu lesen oder zuzuhören, und dabei auch ruhig etwas in Credits zu investieren."
+   "aussage": "Dem Mittelstand wird empfohlen, mit KI das nachzuholen, was Konzerne vor zwei Jahren gemacht haben, schneller und billiger."
   },
   {
    "typ": "Meinung",
@@ -112,49 +112,49 @@
    "aussage": "Laut Christoph betreiben mittlerweile die meisten großen Pharmakonzerne hybride Cloud-Umgebungen mit mehreren Anbietern und bauen darin Lakehouses für die Datenaufbereitung auf."
   },
   {
-   "typ": "Warnung",
-   "dokument": "GxP Talk - Testing im GxP-Umfeld",
-   "dokument_id": "yt:B0_sSJQVG8w",
-   "sekunde": 2913,
-   "zeit": "48:33",
-   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=2913s",
-   "aussage": "Ein häufiger Wechsel von Führungskräften im Pharmaumfeld kann mehrjährige Digitalisierungs- und Testautomatisierungsinitiativen gefährden, wenn die Strategie nicht organisationsweit verankert ist."
-  },
-  {
-   "typ": "Warnung",
-   "dokument": "GxP Talk - Validierung vs. Agilität",
-   "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 562,
-   "zeit": "09:22",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=562s",
-   "aussage": "Viele Unternehmen digitalisieren bestehende Prozesse unreflektiert, anstatt vorher zu hinterfragen, ob einzelne Schritte wie Unterschriften in der digitalen Welt überhaupt noch erforderlich sind."
-  },
-  {
    "typ": "Fakt",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 619,
-   "zeit": "10:19",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=619s",
-   "aussage": "Digitization bedeutet lediglich, ein Papierdokument in ein digitales Format wie PDF zu überführen, während Digitalization den zugrunde liegenden Prozess neu gestaltet."
+   "sekunde": 448,
+   "zeit": "07:28",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=448s",
+   "aussage": "Im Video wird berichtet, dass manche Pharmafirmen die Validierung digital umsetzen, etwa mit einem Git-Stack oder in einer DevOps-Umgebung."
   },
   {
-   "typ": "Fakt",
+   "typ": "Warnung",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 1048,
-   "zeit": "17:28",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1048s",
-   "aussage": "In einem der begleiteten GXP-Projekte ist die Validierung nach Einschätzung einer der Sprecherinnen bereits zu rund 30 Prozent digital und toolgestützt dokumentiert."
+   "sekunde": 478,
+   "zeit": "07:58",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=478s",
+   "aussage": "Wer KI-Projekte angeht, darf die Grundlagen und Pflichtaufgaben davor nicht vergessen; KI macht aus einer Exceltabelle keinen Innovationssprung."
   },
   {
    "typ": "Meinung",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 3132,
-   "zeit": "52:12",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=3132s",
-   "aussage": "Ein zentrales Fazit der Diskussion ist, dass der größte Hemmschuh für mehr Agilität in GXP-Projekten eher in der Organisation, insbesondere in der Verfügbarkeit des Fachbereichs, liegt als in der Technologie."
+   "sekunde": 550,
+   "zeit": "09:10",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=550s",
+   "aussage": "Bei der Digitalisierung von GxP-Prozessen wird laut Aussage im Video oft nur das Papier digitalisiert, etwa die Traceability-Matrix, statt den Prozess zu hinterfragen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 631,
+   "zeit": "10:31",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=631s",
+   "aussage": "Empfohlen wird, keinen unsinnigen Prozess zu digitalisieren, sondern zuerst aufzuräumen und zu prüfen, was fachlich gefordert ist."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 687,
+   "zeit": "11:27",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=687s",
+   "aussage": "Viele frühere Unterschriften dienten der Prozesssteuerung und werden mit einem Prozesstool als regulatorische Unterschrift nicht mehr benötigt."
   },
   {
    "typ": "Fakt",
@@ -248,12 +248,12 @@
   },
   {
    "typ": "Meinung",
-   "dokument": "Datenmodellierung ist Governance",
-   "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 1737,
-   "zeit": "28:57",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1737s",
-   "aussage": "Um relevant zu bleiben, muss sich Business Intelligence dringend mit Organisationsthemen statt nur mit Technik befassen."
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 1743,
+   "zeit": "29:03",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=1743s",
+   "aussage": "Die E-Rechnung könnte als Brandbeschleuniger für die Digitalisierung in Unternehmen wirken, weil dadurch Daten auf Artikelebene entstehen."
   },
   {
    "typ": "Meinung",
@@ -262,7 +262,115 @@
    "sekunde": 2344,
    "zeit": "39:04",
    "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=2344s",
-   "aussage": "Viele aktuell nachgefragten KI-Themen sind eigentlich Automatisierungsthemen, wobei den Anfragenden oft das Know-how zur Unterscheidung fehlt."
+   "aussage": "Viele aktuelle KI-Anfragen sind laut Erfahrung eigentlich Automatisierungsthemen, die bisher nicht behandelt wurden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 2725,
+   "zeit": "45:25",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=2725s",
+   "aussage": "KI- und Digitalisierungsprojekte scheitern laut Stefan Werner häufig am inneren Widerstand der Beschäftigten, die für sich keinen Mehrwert sehen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 44,
+   "zeit": "00:44",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=44s",
+   "aussage": "AXRO hat ein Team von knapp 30 Leuten, das sich um Data und Tech kümmert."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 93,
+   "zeit": "01:33",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=93s",
+   "aussage": "AXRO ist mit klassischen Druckerpatronen groß geworden und hat in der Coronazeit stärker auf Hardware wie Headsets und Gaming-Zubehör umgestellt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 163,
+   "zeit": "02:43",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=163s",
+   "aussage": "Das seit etwa 1990 selbst entwickelte ERP-System wird bei AXRO durch Microsoft Business Central abgelöst."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 334,
+   "zeit": "05:34",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=334s",
+   "aussage": "AXRO hat vor Jahren ein eigenes Data Warehouse passend zum alten ERP entwickelt und sieht sich bei den Datengrundlagen dadurch vielen Unternehmen voraus."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 474,
+   "zeit": "07:54",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=474s",
+   "aussage": "Prozessautomatisierung soll vom Gesamtprozess ausgehen und nicht nur einzelne Systeme verbessern."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 531,
+   "zeit": "08:51",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=531s",
+   "aussage": "AXRO automatisiert über Daten und Datenaustausch statt über Oberflächen-Klicks, damit Roboter nicht angepasst werden müssen, wenn sich ein Feld in der Oberfläche verschiebt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 725,
+   "zeit": "12:05",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=725s",
+   "aussage": "Datenqualität wird bei AXRO im laufenden Prozess permanent geprüft und verbessert, statt in einer einmaligen Aktion."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 783,
+   "zeit": "13:03",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=783s",
+   "aussage": "Regelbasierte Roboter sollen um KI ergänzt werden, damit Sachen interpretiert werden können, etwa unterschiedlich formatierte Lieferanten-E-Mails; vieles davon ist in Planung."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 814,
+   "zeit": "13:34",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=814s",
+   "aussage": "Ein Large Language Model kann per Anweisung Text in Komponenten zerlegen und in einem festen Format ausgeben und so flexible Automatisierung für E-Mails ermöglichen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 915,
+   "zeit": "15:15",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=915s",
+   "aussage": "Ziel der Automatisierung ist, die Organisation schlanker zu halten und trotzdem mehr Umsatz zu schaffen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 966,
+   "zeit": "16:06",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=966s",
+   "aussage": "Geplant ist, Roboter im neuen ERP nativ per Funktion anzustoßen, sodass Mitarbeiter den Roboter im Hintergrund nicht bemerken."
   },
   {
    "typ": "Meinung",
@@ -393,7 +501,7 @@
    "id": "yt:KwySyTxW_EI",
    "titel": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
    "datum": "2023-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.05,
    "url": "https://www.youtube.com/watch?v=KwySyTxW_EI",
    "sprungmarken": [
@@ -423,7 +531,7 @@
    "id": "yt:iB4vHRvaErE",
    "titel": "Mensch bleiben, wenn Power BI geht",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.022,
    "url": "https://www.youtube.com/watch?v=iB4vHRvaErE",
    "sprungmarken": [
@@ -447,7 +555,7 @@
    "id": "yt:s3CveEVoDvo",
    "titel": "Von Patronen zu Prozessen (nur Ton)",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=s3CveEVoDvo",
    "sprungmarken": []

@@ -2,10 +2,10 @@
 id: "tool:purview"
 name: "Purview"
 typ: tool
-stand: "2026-09-15"
-build: "20260915-2009"
+stand: "2026-12-21"
+build: "20261221-1535"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 1
+dokumente: 3
 kernaussagen: 1
 mit_kernaussagen: 1
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/purview.html"
@@ -28,13 +28,21 @@ Microsoft Purview
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Microsoft Fabric](microsoft-fabric.md) | Purview und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 4 |
-| [OneLake](onelake.md) | Purview und OneLake im selben Segment | Heuristik, gezählt |  | 4 |
+| [Governance](governance.md) | Purview und Governance im selben Segment | Heuristik, gezählt |  | 10 |
+| [Microsoft Fabric](microsoft-fabric.md) | Purview und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 8 |
+| [OneLake](onelake.md) | Purview und OneLake im selben Segment | Heuristik, gezählt |  | 7 |
+| [Sicherheit](sicherheit.md) | Purview und Sicherheit im selben Segment | Heuristik, gezählt |  | 7 |
+| [Row-Level Security](row-level-security.md) | Purview und Row-Level Security im selben Segment | Heuristik, gezählt |  | 5 |
+| [Fabric Capacity](fabric-capacity.md) | Purview und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 5 |
+| [Echtzeit](echtzeit.md) | Purview und Echtzeit im selben Segment | Heuristik, gezählt |  | 4 |
+| [Data Pipeline](data-pipeline.md) | Purview und Data Pipeline im selben Segment | Heuristik, gezählt |  | 4 |
 | [Power BI](power-bi.md) | Purview und Power BI im selben Segment | Heuristik, gezählt |  | 4 |
-| [Governance](governance.md) | Purview und Governance im selben Segment | Heuristik, gezählt |  | 4 |
-| [Data Pipeline](data-pipeline.md) | Purview und Data Pipeline im selben Segment | Heuristik, gezählt |  | 3 |
-| [Fabric Capacity](fabric-capacity.md) | Purview und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 3 |
-| [Synapse](synapse.md) | Purview und Synapse im selben Segment | Heuristik, gezählt |  | 3 |
+| [SQL](sql.md) | Purview und SQL im selben Segment | Heuristik, gezählt |  | 4 |
+| [Warehouse](warehouse.md) | Purview und Warehouse im selben Segment | Heuristik, gezählt |  | 4 |
+| [KI](ki.md) | Purview und KI im selben Segment | Heuristik, gezählt |  | 4 |
+| [Workspace](workspace.md) | Purview und Workspace im selben Segment | Heuristik, gezählt |  | 4 |
+| [Azure](azure.md) | Purview und Azure im selben Segment | Heuristik, gezählt |  | 3 |
+| [Spark](spark.md) | Purview und Spark im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
 
@@ -48,7 +56,9 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
-| [Microsoft Fabric — Einsteiger-Guide](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-08-31 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=01%20%C2%B7%20Einordnung%20von%20%2AMicrosoft%20Fabric%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20drei%20Plattform-Schichten%20unter%20den%20Workloads) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Fabric-Antwort) |
+| [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Sicherheit%20%26%20Compliance) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=01%20%C2%B7%20Einordnung%20von%20%2AMicrosoft%20Fabric%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20drei%20Plattform-Schichten%20unter%20den%20Workloads) |
+| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20fabscan%20nicht%20tut) |
+| [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20fabscan%20does%20not%20do) |
 
 ## Hinweise
 

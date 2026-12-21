@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DatenWG Library · Knowledge Kitchen</title>
-<meta name="description" content="DatenWG Library: Themen, Tools, Personen und automatisch extrahierte Kernaussagen mit Quellenstelle aus den Folgen und Seiten der Daten-WG. Jede Stelle springt ins Video oder auf den Abschnitt der Seite.">
+<meta name="description" content="DatenWG Library: alle Podcast-Folgen, Talks, Beiträge, Storys und Dokus der Daten-WG an einem Ort. Durchsuchbar bis ins Transkript, mit Kernaussagen und Sprung auf die Sekunde im Video.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DatenWG Library · Early Access Beta">
-<meta property="og:description" content="Themen, Personen und Kernaussagen aus 159 Folgen. Jede Verbindung springt auf die Sekunde ins Video.">
+<meta property="og:description" content="Themen, Personen und Kernaussagen aus 188 Folgen und allen Beiträgen der Kitchen. Jede Stelle springt auf die Sekunde ins Video.">
 <meta property="og:site_name" content="Daten-WG Knowledge Kitchen">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -15,198 +15,410 @@
 <meta property="og:image" content="https://datenwgknowledgekitchen.com/wissensgraph/og.png">
 <meta property="og:url" content="https://datenwgknowledgekitchen.com/wissensgraph/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082A24">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="alternate" type="text/markdown" title="Markdown-Index" href="library/index.md">
+<link rel="stylesheet" href="../assets/fonts/geist/geist.css">
 <style>
 :root{
-  --bg:#FAFAF5;--bg-card:#FFFFFF;--bg-soft:#F4F1E8;--ink:#1A1A1A;--ink-soft:#4A4A4A;--ink-mute:#6B6B6B;
-  --line:#E6E2D6;--accent:#117865;--accent-soft:#E3F2ED;--accent-warm:#C25A2D;
+  /* Kitchen-Startseite */
+  --paper:#FFFFFF;--paper-2:#F5F4EF;--ink:#111;--ink-2:#3A3A3A;--mute:#6E6E6E;--rule:#E6E3DB;
+  --accent:#117865;--accent-soft:#E3F2ED;--deep:#0B3B33;--yel:#F5B301;
+  --sans:"Geist","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  --code:ui-monospace,"Cascadia Code",Consolas,monospace;
+  /* Library: Themenbereiche und Knotentypen */
   --c-update:#C25A2D;--c-fabric:#1E3A5F;--c-model:#2A857A;--c-gov:#8B2E2E;--c-viz:#5C2E2E;--c-pbi:#166088;
   --c-career:#B8336A;--c-strategy:#5B3B7A;--c-event:#B8860B;
-  --n-topic:#2A857A;--n-tool:#166088;--n-person:#B8336A;--n-bucket:#B8860B;--n-org:#5B3B7A;--n-page:#4A4A4A;
-  --serif:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--sans:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--mono:"Segoe UI Variable Small","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--code:ui-monospace,"Cascadia Code",Consolas,monospace;
-  --shadow:0 1px 2px rgba(10,10,10,.04),0 2px 8px rgba(10,10,10,.06);
+  --n-topic:#1F7A6F;--n-tool:#166088;--n-person:#A62D5F;--n-bucket:#8A6500;--n-org:#5B3B7A;--n-page:#4A4A4A;
+  --warn:#7A4B12;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-header{display:flex;align-items:center;gap:16px;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--bg-card);position:sticky;top:0;z-index:5}
-header h1{font-family:var(--serif);font-weight:300;font-size:22px;letter-spacing:-0.01em;margin:0;white-space:nowrap}
-header h1 em{font-style:normal;font-weight:700;color:var(--accent)}
-header h1 a{color:inherit;text-decoration:none}
-.meta{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-mute)}
-.status{font-family:var(--mono);font-size:11px;color:var(--ink-mute);border-bottom:1px solid var(--line);background:var(--bg-soft)}
-.status summary{cursor:pointer;padding:6px 22px;list-style:none;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.status summary::-webkit-details-marker{display:none}
-.status summary b{color:var(--ink);font-weight:600}
-.status .body{padding:4px 22px 12px;max-width:900px;line-height:1.6;font-family:var(--sans);font-size:13px;color:var(--ink-soft)}
-.status .body a{color:var(--accent)}
-.cov{display:inline-block;font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:4px;margin-left:6px;border:1px solid var(--line);color:var(--ink-mute);background:var(--bg)}
-.cov.c4{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-.cov.c3{border-color:#8FD3C4;color:var(--accent)}
-.cov.c1{color:#6B6B6B;border-color:#D8D3C4}
+html{scroll-padding-top:64px}
+body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1260px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px}
+.skip:focus{top:12px}
+
+/* ---------- Farbkopf wie auf der Startseite ---------- */
+.mast{background:linear-gradient(120deg,var(--deep) 0%,#0F5A4D 55%,var(--accent) 100%);color:#fff;position:relative;z-index:35}
+.mast::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.2px) 0 0/22px 22px;pointer-events:none}
+.mast .glow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.mast .glow::after{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(245,179,1,.28),transparent 65%)}
+.mast .wrap{position:relative;z-index:2;padding-top:28px;padding-bottom:24px}
+.mast-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.beta{font-size:10.5px;letter-spacing:.08em;background:var(--yel);color:#14110A;padding:2px 9px;border-radius:999px;cursor:help}
+.mast h1{font-weight:800;font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.04em;line-height:1.02;margin:6px 0 8px}
+.mast h1 span{color:var(--yel)}
+.mast .lead{margin:0;font-size:17px;color:rgba(255,255,255,.86);max-width:64ch}
+.mast-meta{text-align:right;font-size:13px;color:rgba(255,255,255,.78);line-height:1.6;white-space:nowrap}
+.mast-meta b{color:#fff;font-weight:650;display:block;font-size:14px}
+.search{position:relative;max-width:820px;margin-top:20px;display:flex;gap:8px}
+.search .field{position:relative;flex:1;min-width:0}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.search input{width:100%;min-height:54px;padding:0 46px 0 46px;border:0;border-radius:14px;background:#fff;color:var(--ink);font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.search input:focus{outline:3px solid var(--yel);outline-offset:2px}
+.search input::-webkit-search-cancel-button{display:none}
+.search .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--mute);border-radius:10px;font-size:22px;line-height:1}
+.search .clear:hover{color:var(--ink)}
+.search .go{flex:none;min-height:54px;padding:0 22px;border:0;border-radius:14px;background:var(--yel);color:#14110A;font-weight:750;font-size:15px;cursor:pointer}
+.search .go:hover{background:#FFC93A}
+.search .go:focus-visible{outline:3px solid #fff}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:auto;max-height:min(440px,70vh);z-index:40;padding:6px}
+.suggest[hidden]{display:none}
+.suggest a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;font-size:15px}
+.suggest a .k{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap;padding-left:10px}
+.suggest a .sx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.suggest a.hot,.suggest a:hover{background:var(--paper-2)}
+.suggest a.hot .sx{color:var(--accent)}
+.suggest .sg-h{font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:8px 12px 2px}
+.suggest .claim-s{font-size:13.5px;color:var(--ink-2)}
+.tryq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13.5px;color:rgba(255,255,255,.75)}
+.tryq a{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:100px;padding:5px 12px;font-size:13.5px}
+.tryq a:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5)}
+body.sub .mast .wrap{padding-top:16px;padding-bottom:16px}
+body.sub .mast h1{font-size:1.6rem;margin:2px 0 0}
+body.sub .mast .lead,body.sub .tryq,body.sub .mast-meta{display:none}
+body.sub .search{margin-top:12px}
+body.sub .search input,body.sub .search .go{min-height:48px}
+
+/* ---------- Reiterleiste ---------- */
+nav.sections{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--rule)}
+nav.sections .wrap{display:flex;align-items:stretch;gap:8px;height:52px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:flex;align-items:center;gap:6px;border-bottom:3px solid transparent;padding:3px 12px 0;font-size:14.5px;font-weight:550;color:var(--ink-2);white-space:nowrap;transition:color .15s,border-color .15s}
+.tab .n{font-size:12px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.tab:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.tab[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+.tab:focus-visible{outline-offset:-2px}
+.tabsep{flex:0 0 auto;width:1px;background:var(--rule);margin:12px 8px}
+.tab.view{font-size:13.5px;color:var(--mute);font-weight:550}
+.tab.view:hover{color:var(--ink)}
+
+/* ---------- Inhalt ---------- */
+main.wrap{padding-top:26px;padding-bottom:30px;min-height:50vh}
+article:focus{outline:none}
+.crumbs{font-size:13px;color:var(--mute);margin-bottom:10px}
+.crumbs a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.crumbs a:hover{color:var(--accent)}
+h1.title{font-weight:800;font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.035em;line-height:1.08;margin:0 0 8px}
+h1.title:focus{outline:none}
+.lead{font-size:17px;color:var(--ink-2);line-height:1.55;max-width:72ch;margin:6px 0 14px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--c,var(--accent));margin-bottom:4px;display:block}
+.hl{font-weight:700;letter-spacing:-.022em;line-height:1.22;color:var(--ink);display:block}
+a:hover .hl{color:var(--accent)}
+.teaser{color:var(--ink-2);font-size:15px;line-height:1.5;margin:6px 0 0}
+.meta{font-size:12.5px;color:var(--mute);margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.meta>span+span::before{content:"·";margin-right:6px}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--paper-2);margin-bottom:11px;border-radius:6px}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .4s ease}
+.pic.yt img{object-position:center}
+a:hover .pic img{transform:scale(1.03)}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:linear-gradient(135deg,var(--paper-2),#ECEAE2);color:var(--c,var(--mute));font-weight:700;font-size:13px;letter-spacing:.04em}
+.ph b{font-size:30px;line-height:1;opacity:.7}
+.play{position:absolute;left:8px;bottom:8px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.72);padding:3px 8px 3px 7px;border-radius:4px}
+.play::before{content:"▶ ";font-size:9px}
+
+/* Blockköpfe wie Ressorts */
+.block{padding:28px 0 6px}
+.block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px;border-bottom:2px solid var(--rc,var(--ink))}
+.block-head h2{margin:0;font-size:14px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;background:var(--rc,var(--ink));color:#fff;padding:7px 14px 6px;border-radius:6px 6px 0 0;display:flex;align-items:center;gap:8px}
+.block-head h2 .n{opacity:.75;font-weight:500;letter-spacing:0}
+.block-head .more-l{font-size:13.5px;font-weight:650;color:var(--rc,var(--accent));padding:6px 0}
+.block-head .more-l:hover{text-decoration:underline}
+.sub-h{font-size:19px;font-weight:750;letter-spacing:-.02em;margin:30px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sub-h .s{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0}
+
+/* Einstieg */
+.entry{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{position:relative;border:1px solid var(--rule);border-radius:14px;padding:18px 18px 16px;background:#fff;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.tile:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.tile .ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:18px;font-weight:800}
+.tile h2{margin:4px 0 0;font-size:18px;font-weight:750;letter-spacing:-.02em}
+.tile h2 a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.tile h2 a:focus-visible{outline:none}
+.tile:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.tile p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.tile .ex{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tile .ex a{font-size:13px;border:1px solid var(--rule);border-radius:100px;padding:3px 10px;color:var(--ink-2);background:#fff}
+.tile .ex a:hover{border-color:var(--accent);color:var(--accent)}
+.tile .go{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:650;color:var(--accent)}
+.honest{display:flex;gap:10px;align-items:flex-start;background:var(--paper-2);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink-2);margin:18px 0 0}
+.honest b{color:var(--ink)}
+.honest a,.note a,.lnk{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.honest .i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;font-style:normal}
+
+/* Zeitungsraster */
+.front{display:grid;grid-template-columns:1.75fr 1fr;border-bottom:1px solid var(--rule);padding-bottom:24px}
+.front .lead-a{padding-right:26px;border-right:1px solid var(--rule)}
+.front .lead-a .hl{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:800;line-height:1.1;letter-spacing:-.035em}
+.front .lead-a .teaser{font-size:16.5px}
+.front .side{padding-left:26px;display:flex;flex-direction:column}
+.front .side>a{padding:0 0 14px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
+.front .side>a:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.front .side .hl{font-size:1.08rem}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0 4px}
+.row4>a{padding:0 18px;border-left:1px solid var(--rule);min-width:0}
+.row4>a:first-child{padding-left:0;border-left:0}
+.row4>a:last-child{padding-right:0}
+.row4 .hl{font-size:1.02rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 24px}
+.cards>a{min-width:0}
+.cards .hl{font-size:1.05rem}
+.carousel{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 14px;scrollbar-width:thin}
+.carousel>a{flex:0 0 250px;scroll-snap-align:start;min-width:0}
+.carousel .hl{font-size:1rem}
+
+/* Themen-Kacheln */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tcard{display:flex;flex-direction:column;gap:2px;border:1px solid var(--rule);border-left:4px solid var(--c,var(--accent));border-radius:10px;padding:12px 14px;background:#fff;transition:border-color .15s}
+.tcard:hover{border-color:var(--c,var(--accent))}
+.tcard .hl{font-size:1.05rem}
+.tcard .teaser{font-size:13.5px;margin-top:4px}
+.tcard .meta{margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:100px;background:#fff;font-size:13.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip .n{font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--accent));flex:none}
+.chip[aria-pressed="true"],.chip[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"] .n,.chip[aria-current="true"] .n{color:rgba(255,255,255,.75)}
+.chip.sm{min-height:26px;padding:0 9px;font-size:12px}
+.kindbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.legend{font-size:12px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.legend span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}
+
+/* Filter */
+.filters{margin:4px 0 14px;font-size:13.5px}
+.filters>summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;list-style:none;font-weight:650;color:var(--ink-2);padding:4px 12px;border:1px solid var(--rule);border-radius:100px;min-height:32px}
+.filters>summary::-webkit-details-marker{display:none}
+.filters>summary::after{content:"";width:6px;height:6px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 2px}
+.filters[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+.filters .on-b{background:var(--accent);color:#fff;border-radius:100px;font-size:11px;padding:1px 7px}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.flabel{font-size:11.5px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);min-width:84px}
+
+/* Antwort, Kernaussagen, Stellen */
+.answer{border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:10px;padding:14px 16px;background:#fff;margin:14px 0 6px}
+.answer .kicker{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
+.answer p{margin:4px 0 8px;color:var(--ink-2)}
+.answer .hl{font-size:1.2rem}
+.seg{margin:8px 0;padding:10px 14px;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--rule);border-radius:0 10px 10px 0;font-size:15px;line-height:1.55}
+.seg.claim{border-left-color:var(--accent)}
+.seg .h{font-size:12px;color:var(--mute);display:block;margin-bottom:4px}
+.seg .h a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:2px}
+.seg .h a:hover{color:var(--accent)}
+.seg mark{background:#FFE9A8;padding:0 1px;color:inherit}
+.seg .src{display:block;font-size:12.5px;color:var(--mute);margin-top:6px}
+.seg .src a{color:var(--ink-2);font-weight:600}
+.seg .src a:hover{color:var(--accent)}
+.ts{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:100px;padding:1px 9px 1px 8px;margin-right:8px;white-space:nowrap;vertical-align:1px}
+.ts:hover{background:var(--deep)}
+.ts.pg{background:var(--paper-2);color:var(--ink-2);border:1px solid var(--rule)}
+.ts.pg:hover{border-color:var(--ink)}
+.prec{font-size:11px;padding:1px 7px;border-radius:100px;background:#EEE9E0;color:#5B564C;margin-left:6px;white-space:nowrap}
+.prec.ok{background:#E3EFE6;color:#2F5D3A}.prec.warn{background:#F7E9D7;color:var(--warn)}
+.anchor{margin-top:5px;font-size:13px;color:var(--mute)}
+.anchor summary{cursor:pointer;font-size:12px;color:var(--mute)}
+.anchor q{font-style:italic}
+.fb{font-size:11.5px;color:var(--mute);margin-left:8px;text-decoration:underline;text-decoration-color:var(--rule)}
+.fb:hover{color:var(--n-person)}
+.note{background:var(--paper-2);border-left:3px solid var(--accent);padding:10px 14px;border-radius:8px;font-size:14.5px;margin:10px 0 14px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;border:1px solid var(--rule);border-radius:100px;padding:0 16px;font-size:14px;font-weight:600;cursor:pointer;background:#fff;margin:6px 8px 0 0;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{background:var(--deep);border-color:var(--deep)}
+.btn.more{background:var(--ink);color:#fff;border-color:var(--ink);margin:18px 0 0}
+.btn.more:hover{background:var(--accent);border-color:var(--accent)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:11px 0;border-bottom:1px solid var(--rule)}
+.list li:last-child{border-bottom:0}
+.list .t{font-weight:650;color:var(--ink)}
+.list a.t:hover{color:var(--accent)}
+.list .m{font-size:12.5px;color:var(--mute);margin-top:2px}
+.list .m a{color:var(--accent);font-weight:600}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:100px;background:var(--paper-2);color:var(--ink-2);margin-left:6px;vertical-align:1px}
+.badge.ex{background:var(--accent-soft);color:#0B5E4F}
+.badge.host{background:#FBE7EF;color:var(--n-person)}
+.badge.kind{color:#fff;background:var(--c,var(--n-page))}
+.cov{display:inline-block;font-size:11px;padding:1px 7px;border-radius:100px;margin-left:6px;border:1px solid var(--rule);color:var(--mute);background:#fff;white-space:nowrap}
+.cov.c4{border-color:var(--accent);color:#0B5E4F;background:var(--accent-soft)}
+.cov.c3{border-color:#8FD3C4;color:#0B5E4F}
+.gql{font-family:var(--code);font-size:12px;background:#0F1E2E;color:#DCE6EE;padding:12px 14px;border-radius:10px;white-space:pre-wrap;margin:10px 0 8px;line-height:1.55}
+.gql .k{color:#8FD3C4}
+.empty{color:var(--mute);font-style:italic}
+.doc-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:start}
+.doc-head .pic{margin:0;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.toc{list-style:none;margin:0;padding:0;columns:2 280px;column-gap:28px}
+.toc li{break-inside:avoid;padding:4px 0;font-size:14.5px;display:flex;gap:8px;align-items:baseline}
+.toc li a.in{color:var(--ink-2)}
+.toc li a.in:hover{color:var(--accent);text-decoration:underline}
+.sect-h{margin:18px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700;font-size:16px}
+.spark{display:flex;align-items:flex-end;gap:2px;height:46px;margin:6px 0 4px}
+.spark div{flex:1;background:var(--accent);opacity:.75;border-radius:2px 2px 0 0;min-width:3px}
+.spark div:hover{opacity:1}
+.spark-x{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.allhits>summary{cursor:pointer;font-weight:700;font-size:16px;padding:10px 0}
 .skel{background:linear-gradient(90deg,#F1EEE5 25%,#F7F5EE 50%,#F1EEE5 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px;height:16px;margin:10px 0}
 @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.err{background:#FBE7EF;border:1px solid var(--n-person);color:var(--n-person);padding:12px 14px;border-radius:10px;margin:16px 0}
-.tour{position:fixed;inset:0;background:rgba(26,26,26,.55);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
-.tour .box{background:var(--bg-card);border-radius:16px;padding:26px 28px;max-width:520px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.tour h2{margin:0 0 6px;font-size:22px;font-weight:300}
-.tour ol{margin:10px 0 18px;padding-left:22px;color:var(--ink-soft);line-height:1.7}
-.tour ol b{color:var(--ink)}
-.fb{font-family:var(--mono);font-size:10px;color:var(--ink-mute);margin-left:8px;text-decoration:none}
-.fb:hover{color:var(--n-person)}
-.beta{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-warm);color:#fff;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;cursor:help}
-.searchbox{position:relative;flex:1;max-width:520px}
-.searchbox input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg)}
-.suggest{position:absolute;left:0;right:0;top:100%;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);margin-top:4px;max-height:360px;overflow:auto;display:none;z-index:6}
-.suggest a{display:flex;gap:8px;align-items:center;padding:8px 12px;color:var(--ink);border-bottom:1px solid var(--line)}
-.suggest a:hover,.suggest a.hot{background:var(--accent-soft);text-decoration:none}
-.suggest .k{font-family:var(--mono);font-size:10px;color:var(--ink-mute);margin-left:auto;white-space:nowrap}
-.hdr-links{margin-left:auto;display:flex;gap:14px;font-size:13px;white-space:nowrap;align-items:center}
-.viewbar{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:999px;border:1px solid var(--line)}
-.viewbar a{border:0;border-radius:999px;padding:4px 11px;font-size:12px;color:var(--ink);text-decoration:none}
-.viewbar a.on{background:var(--ink);color:#fff}
-.viewbar a:hover{text-decoration:none;color:var(--accent)}
-.viewbar a.on:hover{color:#fff}
-main{display:grid;grid-template-columns:290px 1fr;min-height:calc(100% - 56px)}
-nav.tree{border-right:1px solid var(--line);background:var(--bg-card);padding:14px 12px 30px;overflow:auto;position:sticky;top:56px;height:calc(100vh - 56px)}
-h3.nav{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);margin:12px 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;background:var(--bg);user-select:none;color:var(--ink)}
-.chip.on{color:#fff;border-color:transparent;background:var(--ink)}
-a.chip:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
-a.chip.on:hover{color:#fff}
-.tree details{margin:2px 0}
-.tree summary{cursor:pointer;padding:5px 6px;border-radius:6px;font-weight:500;display:flex;align-items:center;gap:6px;list-style:none}
-.tree summary::-webkit-details-marker{display:none}
-.tree summary::before{content:'▸';font-size:10px;color:var(--ink-mute);width:10px}
-.tree details[open]>summary::before{content:'▾'}
-.tree summary:hover{background:var(--bg-soft)}
-.tree .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.tree .cnt{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink-mute)}
-.tree ul{list-style:none;margin:0;padding:0 0 0 14px}
-.tree li a{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:6px;color:var(--ink);font-size:13px}
-.tree li a:hover{background:var(--bg-soft);text-decoration:none}
-.tree li a.cur{background:var(--accent-soft);color:var(--accent);font-weight:500}
-.tree li a .cnt{margin-left:auto}
-.tree .more{font-size:11px;color:var(--ink-mute);padding:2px 6px;cursor:pointer}
-article{padding:22px 34px 60px;max-width:1080px}
-.crumbs{font-family:var(--mono);font-size:11px;color:var(--ink-mute);margin-bottom:10px}
-.crumbs a{color:var(--ink-mute)}
-h1.title{font-family:var(--serif);font-weight:300;font-size:36px;letter-spacing:-0.02em;margin:0 0 6px;line-height:1.08}
-h1.title small{font-family:var(--mono);font-size:11px;font-weight:400;color:#fff;padding:2px 8px;border-radius:4px;vertical-align:middle;margin-left:8px}
-.lead{font-size:16px;color:var(--ink-soft);line-height:1.55;max-width:70ch;margin:8px 0 12px}
-.kpis{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
-.kpi{background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--ink-soft)}
-.kpi b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:300;letter-spacing:-0.02em}
-h2{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-0.01em;margin:28px 0 10px}
-h2 .sub{font-family:var(--mono);font-size:11px;color:var(--ink-mute);font-weight:400;margin-left:8px}
-.carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}
-.card{flex:0 0 250px;scroll-snap-align:start;background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;color:var(--ink);transition:border-color .15s}
-.card:hover{border-color:var(--accent);text-decoration:none}
-.card .name{font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.25}
-.card .w{font-family:var(--mono);font-size:10px;color:var(--ink-mute)}
-.card .q{font-size:12.5px;color:var(--ink-soft);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card.doc{flex-basis:280px;padding:0;overflow:hidden}
-.card.doc img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--bg-soft)}
-.card.doc .ph{width:100%;aspect-ratio:16/9;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--ink-mute)}
-.card.doc .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px}
-.card.doc .name{font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.grid .card{flex-basis:auto}
-.badge{display:inline-block;font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:4px;background:var(--bg-soft);color:var(--ink-soft);margin-left:6px}
-.badge.ex{background:var(--accent-soft);color:var(--accent)}
-.badge.host{background:#FBE7EF;color:var(--n-person)}
-.badge.type{color:#fff}
-.badge.Topic{background:var(--n-topic)}.badge.Tool{background:var(--n-tool)}.badge.Person{background:var(--n-person)}
-.badge.Bucket{background:var(--n-bucket)}.badge.Organization{background:var(--n-org)}.badge.page{background:var(--n-page);color:#fff}
-.tabs{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
-.seg{margin:6px 0 10px;padding:9px 12px;border-left:3px solid var(--line);background:var(--bg-card);border:1px solid var(--line);border-left-width:3px;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.5}
-.seg.claim{border-left-color:var(--accent)}
-.prec{font-family:var(--mono);font-size:10px;padding:1px 6px;border-radius:4px;background:#EEE9E0;color:#5B564C;margin-left:6px}.prec.ok{background:#E3EFE6;color:#2F5D3A}.prec.warn{background:#F7E9D7;color:#7A4B12}
-.anchor{margin-top:4px;font-size:12px;color:var(--ink-mute)}.anchor summary{cursor:pointer;font-family:var(--mono);font-size:10px;color:var(--ink-mute)}.anchor q{font-style:italic}
-.note{background:#F5F2EB;border-left:3px solid var(--accent);padding:8px 12px;border-radius:6px;font-size:13px;margin:6px 0 12px;line-height:1.45}
-.tasks .card .name{font-weight:700}.tasks .card .w{white-space:normal;line-height:1.4}
-.seg .ts{font-family:var(--mono);font-size:11px;color:var(--accent);text-decoration:none;margin-right:6px;white-space:nowrap}
-.seg .h{font-family:var(--mono);font-size:10px;color:var(--ink-mute);display:block;margin-bottom:3px}
-.seg mark{background:#FFE9A8;padding:0 1px}
-.list{list-style:none;margin:0;padding:0}
-.list li{padding:9px 0;border-bottom:1px solid var(--line)}
-.list li:last-child{border-bottom:0}
-.list .t{font-weight:500;color:var(--ink)}
-.list .m{font-family:var(--mono);font-size:11px;color:var(--ink-mute);margin-top:2px}
-.btn{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;background:var(--bg-card);margin:4px 6px 0 0;color:var(--ink)}
-.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
-.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.spark{display:flex;align-items:flex-end;gap:2px;height:46px;margin:6px 0 4px}
-.spark div{flex:1;background:var(--accent);opacity:.75;border-radius:2px 2px 0 0;min-width:3px;position:relative}
-.spark div:hover{opacity:1}
-.spark-x{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-mute)}
-.gql{font-family:var(--code);font-size:11px;background:#0F1E2E;color:#DCE6EE;padding:10px 12px;border-radius:8px;white-space:pre-wrap;margin:8px 0 12px;line-height:1.5}
-.gql .k{color:#8FD3C4}
-.empty{color:var(--ink-mute);font-style:italic}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.legend{font-family:var(--mono);font-size:10px;color:var(--ink-mute);display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.legend span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:var(--c)}
-@media (max-width:900px){main{grid-template-columns:1fr}nav.tree{position:static;height:auto;max-height:40vh;border-right:0;border-bottom:1px solid var(--line)}article{padding:16px}.two{grid-template-columns:1fr}}
-/* Handy: Kopfzeile umbrechen, Suchfeld volle Breite, Baum als aufklappbarer Block, keine horizontale Scrollbreite (R2-10) */
-@media (max-width:700px){
-  header{flex-wrap:wrap;gap:8px 12px;padding:10px 14px}
-  header h1{white-space:normal;font-size:19px}
-  .searchbox{flex:1 1 100%;max-width:none;min-width:0;order:9}
-  .hdr-links{display:flex;gap:10px;align-items:center;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .viewbar{flex:0 0 auto}
-  main{display:block;min-height:0}
-  nav.tree{position:static;height:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px 10px}
-  nav.tree:not(.open) > *{display:none!important}
-  nav.tree::before{content:'Filter und Themen ▸';display:block;font-weight:700;font-size:13px;padding:6px 0;cursor:pointer}
-  nav.tree.open::before{content:'Filter und Themen ▾'}
-  article{padding:14px 14px 50px;max-width:none;min-width:0}
-  .two{grid-template-columns:1fr}
-  .kpis{flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}.pic img{transition:none}}
+.err{background:#FBE7EF;border:1px solid var(--n-person);color:#7A1F45;padding:12px 14px;border-radius:10px;margin:16px 0}
+.err a{text-decoration:underline}
+
+/* Status und Kit-Hinweis unten */
+.status{border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink-2)}
+.status>summary{cursor:pointer;padding:12px 0;list-style:none;display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:var(--mute)}
+.status>summary::-webkit-details-marker{display:none}
+.status>summary b{color:var(--ink);font-weight:650}
+.status>summary .lnk{margin-left:auto}
+.status .body{padding:0 0 14px;max-width:900px;line-height:1.6}
+.status .body a{color:var(--accent);text-decoration:underline}
+.kit{border-top:1px solid var(--rule);padding:18px 0 30px;font-size:14px;color:var(--ink-2);line-height:1.6}
+.kit b{color:var(--ink)}
+.kit a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+
+@media(max-width:1060px){.entry{grid-template-columns:1fr 1fr}.mast-meta{display:none}}
+@media(max-width:900px){.doc-head{grid-template-columns:1fr}.doc-head .pic{max-width:560px}}
+@media(max-width:720px){
+  html{scroll-padding-top:60px}
+  .wrap{padding:0 16px}
+  .mast .wrap{padding-top:18px;padding-bottom:18px}
+  .mast .lead{font-size:15.5px}
+  .search{flex-wrap:nowrap}
+  .search .go{padding:0 14px}
+  .search input{font-size:16px;padding-right:44px}
+  .entry{grid-template-columns:1fr;gap:10px}
+  .tile{padding:14px}
+  .tile .ic{display:none}
+  .tile h2{margin:0}
+  .front{grid-template-columns:1fr}
+  .front .lead-a{padding-right:0;border-right:0;padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+  .front .side{padding-left:0}
+  .row4{grid-template-columns:1fr 1fr;gap:20px 0}
+  .row4>a{padding:0 12px !important;border-left:1px solid var(--rule)}
+  .row4>a:nth-child(odd){padding-left:0 !important;border-left:0}
+  .cards{grid-template-columns:1fr 1fr;gap:20px 14px}
+  .cards .teaser{display:none}
+  .tgrid{grid-template-columns:1fr}
+  .flabel{min-width:0;width:100%}
+  .toc{columns:1}
 }
+@media(max-width:420px){.search .go{display:none}}
 </style>
 </head>
 <body>
-<script src="../assets/js/site-chrome.js" data-chrome="footer"></script>
-<header>
-  <h1><a href="#">DatenWG <em>Library</em></a> <span class="beta" title="Early Access Beta: Inhalte sind maschinell extrahiert, nicht redigiert. Feedback an michael.tenner84@gmail.com">Early Access Beta</span></h1>
-  <div class="searchbox"><input id="q" type="search" placeholder="Thema, Person, Folge oder Volltext … " autocomplete="off"><div class="suggest" id="suggest"></div></div>
-  <div class="hdr-links"><nav class="viewbar" id="viewbar" aria-label="Ansicht"><a class="on" href="#">Wiki</a><a id="graph-link" data-v="graph" href="graph.html">Graph</a><a data-v="timeline" href="graph.html#v=timeline">Zeitstrahl</a><a data-v="list" href="graph.html#v=list">Liste</a><a href="thema/" title="Alle Themen als statische Seiten, auch ohne JavaScript">A bis Z</a></nav><a href="../index.html">← Kitchen</a></div>
+<script src="../assets/js/site-chrome.js" data-chrome="full"></script>
+<a class="skip" href="#page">Zum Inhalt springen</a>
+<header class="mast" id="mast"><span class="glow" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="mast-row">
+      <div>
+        <p class="eyebrow"><span>Knowledge Kitchen</span><span class="beta" title="Early Access Beta: Kernaussagen und Themen sind maschinell extrahiert und nicht redigiert. Bei Widersprüchen gilt das Video.">Beta</span></p>
+        <h1><a href="#">Daten-WG <span>Library</span></a></h1>
+        <p class="lead">Alle Podcast-Folgen, Talks, Beiträge, Storys und Dokus der Daten-WG an einem Ort. Durchsuchbar bis ins Transkript, mit Sprung auf die Sekunde im Video.</p>
+      </div>
+      <div class="mast-meta" id="mast-meta"></div>
+    </div>
+    <form class="search" role="search" id="search-form" autocomplete="off">
+      <div class="field">
+        <label class="sr-only" for="q">Library durchsuchen oder eine Frage stellen</label>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="Frage oder Stichwort, z. B. Wer erklärt Direct Lake?" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" aria-describedby="q-hint">
+        <button class="clear" type="button" id="q-clear" aria-label="Eingabe leeren" hidden>×</button>
+        <div class="suggest" id="suggest" role="listbox" aria-label="Vorschläge" hidden></div>
+      </div>
+      <button class="go" type="submit">Suchen</button>
+      <span class="sr-only" id="q-hint">Taste Schrägstrich setzt den Cursor ins Suchfeld. Pfeiltasten wählen einen Vorschlag.</span>
+    </form>
+    <div class="tryq" id="tryq"></div>
+  </div>
 </header>
-<noscript><div style="padding:16px 22px;font-family:'Segoe UI',sans-serif;max-width:820px"><p><b>DatenWG Library</b>: Themen, Tools, Personen und automatisch extrahierte Kernaussagen mit Quellenstelle aus den Folgen und Seiten der Daten-WG. Jede Stelle springt ins Video oder auf den Abschnitt. Diese Ansicht braucht JavaScript.</p><p>Ohne JavaScript: <a href="library/index.md">Markdown-Index aller Themen</a> · <a href="thema/">Themen-Landingpages</a> · <a href="../wissensgraph-aus-transkripten.html">Wie die Library entstanden ist</a></p></div></noscript>
-<details class="status" id="status"><summary id="status-sum">lädt …</summary><div class="body" id="status-body"></div></details>
-<main>
-  <nav class="tree" id="tree"></nav>
+<nav class="sections" aria-label="Bereiche der Library"><div class="wrap">
+  <div class="tabs" id="tabs">
+    <a class="tab" data-tab="start" href="#">Start</a>
+    <a class="tab" data-tab="themen" href="#v=themen">Themen</a>
+    <a class="tab" data-tab="neu" href="#v=neu">Neu</a>
+    <a class="tab" data-tab="personen" href="#v=personen">Personen</a>
+    <span class="tabsep" aria-hidden="true"></span>
+    <a class="tab view" data-v="graph" href="graph.html">Graph</a>
+    <a class="tab view" data-v="timeline" href="graph.html#v=timeline">Zeitstrahl</a>
+    <a class="tab view" data-v="list" href="graph.html#v=list">Liste</a>
+    <a class="tab view" href="thema/" title="Alle Themen als statische Seiten, auch ohne JavaScript">A bis Z</a>
+  </div>
+</div></nav>
+<noscript><div class="wrap" style="padding-top:20px"><p class="note"><b>DatenWG Library</b>: alle Folgen, Talks, Beiträge, Storys und Dokus der Daten-WG mit Themen, Personen und automatisch extrahierten Kernaussagen. Diese Ansicht braucht JavaScript. Ohne JavaScript: <a href="library/index.md">Markdown-Index aller Themen</a> · <a href="thema/">Themen-Landingpages</a> · <a href="../wissensgraph-aus-transkripten.html">Wie die Library entstanden ist</a></p></div></noscript>
+<main class="wrap" id="main">
   <article id="page" tabindex="-1" aria-live="polite"><div class="skel" style="width:40%;height:28px"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:60%"></div><p class="meta" id="loading-note">Lade Datenbasis …</p></article>
 </main>
-<footer style="border-top:1px solid var(--line);background:var(--bg-card);padding:18px 34px 26px;font-size:13px;color:var(--ink-soft);line-height:1.6">
-  <b style="color:var(--ink)">Dasselbe Kit auf euren Daten.</b> Was hier aus Podcast-Transkripten entsteht, läuft mit denselben vier Tabellen über Teams-Mitschriften, Word-Dokumente und E-Mails, im eigenen Microsoft-Tenant: Segmente mit Zeit oder Absatz, Vokabular gegen Schreibvarianten, Kernaussagen mit Beleg, Graph in Fabric mit GQL, Data Agent für Fragen in natürlicher Sprache. Ob die Anreicherung im Tenant bleibt oder ein externes Modell nutzt, ist eine Entscheidung pro Kunde, nicht des Kits.
-  <span style="display:block;margin-top:6px"><a href="playbook.md">Playbook mit Checkpoints für das Enterprise-Szenario</a> · <a href="../wissensgraph-aus-transkripten.html">Wie die Library entstanden ist</a> · <a href="library/index.md">Markdown-Index für Agenten</a> · <a href="thema/">Alle Themen A bis Z</a> · Kontakt: <a href="mailto:michael.tenner84@gmail.com?subject=DatenWG%20Library%20im%20eigenen%20Tenant">Michael Tenner, Daten-WG</a></span>
-</footer>
+<div class="wrap">
+  <details class="status" id="status"><summary id="status-sum">lädt …</summary><div class="body" id="status-body"></div></details>
+  <section class="kit" aria-label="Das Kit hinter der Library">
+    <b>Dasselbe Kit auf euren Daten.</b> Was hier aus Podcast-Transkripten entsteht, läuft mit denselben vier Tabellen über Teams-Mitschriften, Word-Dokumente und E-Mails, im eigenen Microsoft-Tenant: Segmente mit Zeit oder Absatz, Vokabular gegen Schreibvarianten, Kernaussagen mit Beleg, Graph in Fabric mit GQL, Data Agent für Fragen in natürlicher Sprache. Ob die Anreicherung im Tenant bleibt oder ein externes Modell nutzt, ist eine Entscheidung pro Kunde, nicht des Kits.
+    <span style="display:block;margin-top:6px"><a href="playbook.md">Playbook mit Checkpoints für das Enterprise-Szenario</a> · <a href="../wissensgraph-aus-transkripten.html">Wie die Library entstanden ist</a> · <a href="library/index.md">Markdown-Index für Agenten</a> · <a href="thema/">Alle Themen A bis Z</a> · Kontakt: <a href="mailto:michael.tenner84@gmail.com?subject=DatenWG%20Library%20im%20eigenen%20Tenant">Michael Tenner, Daten-WG</a></span>
+  </section>
+</div>
 
 <script>
 const DATA = 'data/';
-const BUCKET_COLOR = {'bucket-1':'var(--c-update)','bucket-2':'var(--c-fabric)','bucket-3':'var(--c-model)','bucket-4':'var(--c-gov)','bucket-5':'var(--c-viz)','bucket-6':'var(--c-pbi)','bucket-7':'var(--c-career)','bucket-8':'var(--c-strategy)','bucket-9':'var(--c-event)'};
+const SITE = 'https://datenwgknowledgekitchen.com/';
+const BUCKET_COLOR = {'bucket-1':'var(--c-update)','bucket-2':'var(--c-fabric)','bucket-3':'var(--c-model)','bucket-4':'var(--c-gov)','bucket-5':'var(--c-viz)','bucket-6':'var(--c-pbi)','bucket-7':'var(--c-career)','bucket-8':'var(--c-strategy)','bucket-9':'var(--c-event)','bucket-10':'#0B5F7A'};
+const bkey = b => b.bucket || b.id.replace(/^bucket:/, '');   // Bucket-Knoten: Schlüssel aus der ID, falls das Feld fehlt
 const TYPE_COLOR = {Topic:'var(--n-topic)',Tool:'var(--n-tool)',Person:'var(--n-person)',Bucket:'var(--n-bucket)',Organization:'var(--n-org)'};
-const TYPE_DE = {Topic:'Thema',Tool:'Tool',Person:'Person',Bucket:'Bucket',Organization:'Organisation'};
+const TYPE_DE = {Topic:'Thema',Tool:'Tool',Person:'Person',Bucket:'Themenbereich',Organization:'Organisation'};
 const KIND = {fact:'Fakt', opinion:'Meinung', recommendation:'Empfehlung', warning:'Warnung'};
 const REL = {RECOMMENDS:'empfiehlt', CONTRASTS:'steht im Gegensatz zu', REQUIRES:'setzt voraus', REPLACES:'ersetzt', PART_OF:'ist Teil von'};
-let G, byId, segs = null, segsByDoc = null, timeRange = 'all', sources = new Set(['youtube','markdown']), dcCache = null, current = null;
+// Art eines Dokuments (graph.json: kind). Reihenfolge = Reihenfolge der Filter-Chips
+const KINDS = ['Folge','Short','Post','Story','Doku','Werkzeug','Talk','Visual','Lernen','Event','Seite'];
+const KIND_LABEL = {Folge:'Folge',Short:'Short',Post:'Post',Story:'Story',Doku:'Doku',Werkzeug:'Werkzeug',Talk:'Talk',Visual:'Visual',Lernen:'Lernpfad',Event:'Event',Seite:'Seite'};
+const KIND_PL = {Folge:'Folgen',Short:'Shorts',Post:'Posts',Story:'Storys',Doku:'Dokus',Werkzeug:'Werkzeuge',Talk:'Talks',Visual:'Visuals',Lernen:'Lernpfade',Event:'Events',Seite:'Seiten'};
+const KIND_COLOR = {Folge:'#0E6B5A',Short:'#0B5F7A',Post:'#A1461D',Story:'#6A3D8F',Doku:'#1F5A85',Werkzeug:'#A02A5C',Talk:'#7A5300',Visual:'#7A2E2E',Lernen:'#2F6B33',Event:'#8A5A00',Seite:'#555555'};
+const KIND_GO = {Folge:'Auf YouTube ansehen',Short:'Auf YouTube ansehen',Werkzeug:'Zum Werkzeug',Talk:'Zu den Folien',Story:'Zur Story',Doku:'Zur Doku',Lernen:'Zum Lernpfad'};
+let G, byId, segs = null, segsByDoc = null, timeRange = 'all', sources = new Set(['youtube','markdown']), dcCache = null, current = null, onlyClaims = false;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtT = s => { s = Math.floor(s || 0); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0'); };
 const fmtD = d => d ? new Date(d).toLocaleDateString('de-DE', {year:'numeric', month:'short'}) : '';
+const fmtN = n => Number(n || 0).toLocaleString('de-DE');
 const isDoc = n => n && n.type === 'Document';
-const deepLink = (doc, s, heading) => { if (doc.source === 'youtube' && s != null) return doc.url + '&t=' + Math.floor(s) + 's'; if (doc.source !== 'youtube' && heading) return doc.url + '#:~:text=' + encodeURIComponent(heading.replace(/[.,;:!?]+$/, '').slice(0, 80)); return doc.url || '#'; };
-// Keine YouTube-Vorschaubilder (i.ytimg.com): neutraler Platzhalter, damit beim Aufruf nichts an Google übertragen wird
-const isVideo = d => !!d.ytId;
-const href = (id, extra) => '#' + new URLSearchParams(Object.assign({n: id}, timeRange !== 'all' ? {t: timeRange} : {}, sources.size !== 2 ? {s: [...sources].join(',')} : {}, onlyClaims ? {c: '1'} : {}, extra || {})).toString();
+const isVideo = d => d.source === 'youtube';
+const srcOf = d => d.source === 'youtube' ? 'youtube' : 'markdown';   // Quellenfilter: Folgen oder Beiträge/Seiten (markdown und html)
+const kindOf = d => d.kind || (isVideo(d) ? 'Folge' : 'Seite');
+const deepLink = (doc, s, heading) => { if (isVideo(doc) && s != null) return doc.url + '&t=' + Math.floor(s) + 's'; if (!isVideo(doc) && heading) return doc.url + '#:~:text=' + encodeURIComponent(heading.replace(/[.,;:!?]+$/, '').slice(0, 80)); return doc.url || '#'; };
+const filterParams = () => Object.assign({}, timeRange !== 'all' ? {t: timeRange} : {}, sources.size !== 2 ? {s: [...sources].join(',')} : {}, onlyClaims ? {c: '1'} : {});
+const href = (id, extra) => '#' + new URLSearchParams(Object.assign({n: id}, filterParams(), extra || {})).toString();
+const vHref = (v, extra) => '#' + new URLSearchParams(Object.assign(v ? {v} : {}, filterParams(), extra || {})).toString();
+const qHref = (q, extra) => '#' + new URLSearchParams(Object.assign({q}, filterParams(), extra || {})).toString();
+const askHref = (t, a, b, p) => '#' + new URLSearchParams(Object.assign({ask: t, a}, b ? {b} : {}, p ? {p} : {}, filterParams())).toString();
 const nodeA = (n, cls) => `<a class="${cls || ''}" href="${href(n.id)}">${esc(n.name)}</a>`;
+const cleanDesc = d => { const s = d.summary || d.desc || ''; return /^(Markdown version of|Markdown-Fassung|Markdown-Version)/i.test(s) ? '' : s; };
+
+// Bilder: nur von der Kitchen selbst (Vorschaubilder der Folgen liegen lokal unter assets/start/yt), nie von YouTube/Google
+function imgSrc(d) {
+  if (d.ytId) return '../assets/start/yt/' + d.ytId + '.webp';
+  if (d.img && d.img.startsWith(SITE)) return '../' + d.img.slice(SITE.length);
+  if (d.img && /^(\.\.\/|\/)assets\//.test(d.img)) return d.img;
+  return null;
+}
+const phHtml = d => { const k = kindOf(d); return `<span class="ph" style="--c:${KIND_COLOR[k]}" aria-hidden="true"><b>${isVideo(d) ? '▶' : '¶'}</b>${esc(KIND_LABEL[k])}</span>`; };
+function pic(d, opts) {
+  opts = opts || {};
+  const src = imgSrc(d);
+  const dur = isVideo(d) && d.duration_s ? `<span class="play">${Math.max(1, Math.round(d.duration_s / 60))} min</span>` : '';
+  return `<div class="pic${isVideo(d) ? ' yt' : ''}">${src ? `<img ${opts.eager ? '' : 'loading="lazy" '}src="${esc(src)}" alt="" data-ph="${esc(d.id)}">` : phHtml(d)}${dur}</div>`;
+}
+// fehlt ein Bild (z. B. lokal ohne Kitchen-Assets), Platzhalter mit Art zeigen
+document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset.ph && byId) { const d = byId.get(t.dataset.ph); if (d) t.outerHTML = phHtml(d); } }, true);
 
 const COV = {'claims+timestamps': ['c4', 'Kernaussagen + Zeitstempel'], 'claims+text': ['c3', 'Kernaussagen + Text'], 'timestamps': ['c3', 'nur Zeitstempel'], 'text': ['c2', 'nur Text'], 'metadata': ['c1', 'nur Metadaten']};
-const covBadge = d => d.coverage ? `<span class="cov ${COV[d.coverage][0]}" title="Abdeckung: was die Library zu diesem Dokument weiß">${COV[d.coverage][1]}</span>` : '';
-let onlyClaims = false;
+const covBadge = d => d.coverage && COV[d.coverage] ? `<span class="cov ${COV[d.coverage][0]}" title="Abdeckung: was die Library zu diesem Dokument weiß">${COV[d.coverage][1]}</span>` : '';
 const FEEDBACK_MAIL = 'michael.tenner84@gmail.com';
 function feedbackLink(c, d) {
   const sub = encodeURIComponent(`Library: Fehler in Kernaussage (${d ? d.id : '?'})`);
@@ -222,42 +434,44 @@ fetch(DATA + 'graph.json').then(r => { if (!r.ok) throw new Error('graph.json: H
   clearTimeout(loadTimer);
   G = g; byId = new Map(g.nodes.map(n => [n.id, n]));
   G.meta = g.meta || {};
-  renderStatus(G.meta);
-  maybeTour();
   G.docs = g.nodes.filter(isDoc); G.claims = g.nodes.filter(n => n.type === 'Claim');
   G.concepts = g.nodes.filter(n => ['Topic','Tool','Person','Organization'].includes(n.type));
-  G.out = new Map(); G.in = new Map();
-  for (const e of g.edges) { (G.out.get(e.s) || G.out.set(e.s, []).get(e.s)).push(e); (G.in.get(e.t) || G.in.set(e.t, []).get(e.t)).push(e); }
+  G.out = new Map(); G.in = new Map(); G.claimAbout = new Map();
+  for (const e of g.edges) {
+    (G.out.get(e.s) || G.out.set(e.s, []).get(e.s)).push(e); (G.in.get(e.t) || G.in.set(e.t, []).get(e.t)).push(e);
+    if (e.type === 'ABOUT') (G.claimAbout.get(e.s) || G.claimAbout.set(e.s, []).get(e.s)).push(e.t);
+  }
+  renderStatus(G.meta);
+  renderMast();
   window.addEventListener('hashchange', route);
   route();
-  // Handy: Baum ein- und ausklappen (Klick auf die Zeile „Filter und Themen")
-  $('#tree').addEventListener('click', e => { if (window.innerWidth <= 700 && e.target === $('#tree')) $('#tree').classList.toggle('open'); });
 });
 
-// ---------- Status, Tour ----------
+// ---------- Kopf, Status ----------
+const EXAMPLES = [['Wer erklärt Direct Lake?'], ['Sternschema'], ['Was wurde zu Copilot gesagt?'], ['Row Level Security'], ['IBCS']];
+function renderMast() {
+  const m = G.meta, stand = m.stand ? new Date(m.stand).toLocaleDateString('de-DE') : '?';
+  const nPages = G.docs.length - (m.episodes || 0);
+  $('#mast-meta').innerHTML = `<b>Stand ${stand}</b><span>${fmtN(m.episodes)} Folgen · ${fmtN(nPages)} Beiträge</span><br><span>${fmtN(G.claims.length)} Kernaussagen</span>`;
+  if (window.matchMedia('(max-width:520px)').matches) qEl.placeholder = 'Frage oder Stichwort …';
+  $('#tryq').innerHTML = `<span>Zum Beispiel:</span>` + EXAMPLES.map(([q]) => `<a href="${qHref(q)}">${esc(q)}</a>`).join('');
+}
 function renderStatus(m) {
   const stand = m.stand ? new Date(m.stand).toLocaleDateString('de-DE') : '?';
-  $('#status-sum').innerHTML = `<span>Stand <b>${stand}</b></span><span><b>${m.episodes ?? '?'}</b> Folgen · <b>${m.episodes_with_transcript ?? '?'}</b> mit Transkript · <b>${m.episodes_with_claims ?? '?'}</b> mit Kernaussagen</span><span><b>${m.pages ?? '?'}</b> Seiten</span><span>▸ was das heißt</span>`;
+  const nPages = G.nodes.filter(n => isDoc(n) && n.source !== 'youtube').length;
+  $('#status-sum').innerHTML = `<span>Datenstand <b>${stand}</b></span><span><b>${m.episodes ?? '?'}</b> Folgen · <b>${m.episodes_with_transcript ?? '?'}</b> mit Transkript · <b>${m.episodes_with_claims ?? '?'}</b> mit Kernaussagen</span><span><b>${nPages}</b> Beiträge und Seiten</span><span class="lnk">Was die Zahlen heißen</span>`;
   $('#status-body').innerHTML = `<p style="margin:6px 0"><b>Early Access Beta.</b> ${esc(m.notice || '')} Beta heißt hier: unvollständig (${m.episodes_with_claims ?? '?'} von ${m.episodes ?? '?'} Folgen haben Kernaussagen) und unredigiert, nicht instabil.</p>
-    <p style="margin:6px 0"><b>Abdeckung je Dokument:</b> <span class="cov c4">Kernaussagen + Zeitstempel</span> automatisch extrahierte Aussagen mit Quellenstelle · <span class="cov c3">nur Zeitstempel</span> Stellen auf die Sekunde, aber keine Kernaussagen · <span class="cov c2">nur Text</span> Transkript ohne Zeit · <span class="cov c1">nur Metadaten</span> keine Untertitel bei YouTube.</p>
-    <p style="margin:6px 0"><b>Verbindungen:</b> „belegt" = aus einer Kernaussage mit Zitat, „Ko-Vorkommen" = zwei Themen im selben Segment, gezählt, nicht bewertet. Build ${esc(m.build || '?')} · <a href="library/index.md">Markdown-Fassung für Agenten</a> · <a href="mailto:${FEEDBACK_MAIL}?subject=Library%20Feedback">Feedback</a></p>`;
+    <p style="margin:6px 0"><b>Abdeckung je Dokument:</b> <span class="cov c4">Kernaussagen + Zeitstempel</span> automatisch extrahierte Aussagen mit Quellenstelle · <span class="cov c3">nur Zeitstempel</span> Stellen auf die Sekunde, aber keine Kernaussagen · <span class="cov c2">nur Text</span> Transkript oder Seitentext ohne Zeit · <span class="cov c1">nur Metadaten</span> keine Untertitel bei YouTube.</p>
+    <p style="margin:6px 0"><b>Verbindungen:</b> „belegt" = aus einer Kernaussage mit Zitat, „Ko-Vorkommen" = zwei Themen im selben Abschnitt, gezählt, nicht bewertet. Build ${esc(m.build || '?')} · <a href="library/index.md">Markdown-Fassung für Agenten</a> · <a href="mailto:${FEEDBACK_MAIL}?subject=Library%20Feedback">Feedback</a></p>`;
 }
-function maybeTour() {
-  let seen = false; try { seen = localStorage.getItem('dwglib_tour') === '1'; } catch (e) {}
-  const p = new URLSearchParams(location.hash.slice(1)); const q = new URLSearchParams(location.search);
-  if (seen || p.get('tour') === '0' || q.get('tour') === '0') return;
-  const t = document.createElement('div'); t.className = 'tour';
-  t.innerHTML = `<div class="box"><div class="meta">DatenWG Library · 3 Schritte</div><h2>Vom Thema auf die Sekunde ins Video</h2><ol><li><b>Thema anklicken</b>, links im Baum oder auf einer Karte.</li><li><b>„Stellen zeigen"</b> bei einer Folge aufklappen.</li><li><b>▶ Zeitmarke klicken</b>, das Video startet genau dort.</li></ol><div class="meta" style="margin-bottom:12px">Kernaussagen sind maschinell extrahiert und nicht redigiert. Bei Widersprüchen gilt das Video.</div><a class="btn primary" href="${href('tool:direct-lake')}" id="tour-go">Mit „Direct Lake" ausprobieren</a><span class="btn" id="tour-skip">Überspringen</span></div>`;
-  document.body.appendChild(t);
-  const done = () => { try { localStorage.setItem('dwglib_tour', '1'); } catch (e) {} t.remove(); };
-  $('#tour-skip').onclick = done; $('#tour-go').onclick = done; t.addEventListener('click', e => { if (e.target === t) done(); });
-}
+function openStatus() { const s = $('#status'); s.open = true; s.scrollIntoView({behavior: 'smooth', block: 'start'}); $('#status-sum').focus?.(); }
 
 // ---------- Filter ----------
 function docActive(d) {
-  if (!d || !sources.has(d.source)) return false;
+  if (!d || !sources.has(srcOf(d))) return false;
   if (onlyClaims && !d.n_claims) return false;
-  if (timeRange === 'all' || !d.published) return timeRange === 'all' || !d.published;
+  if (timeRange === 'all') return true;
+  if (!d.published) return false;
   const p = new Date(d.published), now = new Date();
   if (timeRange === 'm3') return (now - p) / 864e5 <= 92;
   if (timeRange === 'm12') return (now - p) / 864e5 <= 366;
@@ -276,17 +490,18 @@ function docCount(nid) {
 function speakers(docId) { return (G.in.get(docId) || []).filter(e => e.type === 'SPEAKS_IN').map(e => ({p: byId.get(e.s), role: e.role})).filter(x => x.p); }
 function neighbourDocs(nid) {
   const n = byId.get(nid);
-  if (n.type === 'Person') return (G.out.get(nid) || []).filter(e => e.type === 'SPEAKS_IN').map(e => ({doc: byId.get(e.t), e, role: e.role})).filter(x => x.doc && docActive(x.doc)).sort((a, b) => (b.doc.published || '').localeCompare(a.doc.published || ''));
-  if (n.type === 'Bucket') return (G.in.get(nid) || []).filter(e => e.type === 'IN_BUCKET').map(e => ({doc: byId.get(e.s), e})).filter(x => x.doc && docActive(x.doc)).sort((a, b) => (b.doc.published || '').localeCompare(a.doc.published || ''));
-  // Gewicht = Treffersegmente × (0,3 + Anteil): ein Werbeclip mit einem Segment (Anteil 100 %) landet nicht mehr vor einem Guide mit 45 Stellen
+  const byDate = (a, b) => (b.doc.published || '').localeCompare(a.doc.published || '');
+  if (n.type === 'Person') return (G.out.get(nid) || []).filter(e => e.type === 'SPEAKS_IN').map(e => ({doc: byId.get(e.t), e, role: e.role})).filter(x => x.doc && docActive(x.doc)).sort(byDate);
+  if (n.type === 'Bucket') return (G.in.get(nid) || []).filter(e => e.type === 'IN_BUCKET').map(e => ({doc: byId.get(e.s), e})).filter(x => x.doc && docActive(x.doc)).sort(byDate);
+  // Gewicht = Treffersegmente × (0,3 + Anteil): ein Werbeclip mit einem Segment landet nicht vor einem Guide mit 45 Stellen
   const w = e => (e.segments || 0) * (0.3 + (e.share || 0));
-  return (G.in.get(nid) || []).filter(e => e.type === 'MENTIONS').map(e => ({doc: byId.get(e.s), e})).filter(x => x.doc && docActive(x.doc)).sort((a, b) => w(b.e) - w(a.e));
+  return (G.in.get(nid) || []).filter(e => e.type === 'MENTIONS').map(e => ({doc: byId.get(e.s), e})).filter(x => x.doc && isDoc(x.doc) && docActive(x.doc)).sort((a, b) => w(b.e) - w(a.e));
 }
 function related(nid, limit) {
   return [...(G.out.get(nid) || []), ...(G.in.get(nid) || [])].filter(e => e.type === 'RELATES_TO').map(e => ({o: byId.get(e.s === nid ? e.t : e.s), w: e.w})).filter(x => x.o).sort((a, b) => b.w - a.w).slice(0, limit || 12);
 }
 function claimsOf(nid) { return (G.in.get(nid) || []).filter(e => e.type === 'ABOUT').map(e => byId.get(e.s)).filter(c => c && docActive(byId.get(c.doc))); }
-function bucketOfConcept(nid) {   // stärkster Bucket eines Konzepts nach Dokumentanteil
+function bucketOfConcept(nid) {   // stärkster Themenbereich eines Konzepts nach Dokumentanteil
   const acc = new Map();
   for (const x of neighbourDocs(nid)) { const b = x.doc.bucket; if (b) acc.set(b, (acc.get(b) || 0) + (x.e.share || 0)); }
   return [...acc.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
@@ -296,132 +511,132 @@ async function ensureSegs() {
   try { const r = await fetch(DATA + 'segments.json'); if (!r.ok) throw new Error('HTTP ' + r.status); segs = await r.json(); }
   catch (e) { $('#page').insertAdjacentHTML('afterbegin', `<div class="err">Die Textstellen (segments.json) konnten nicht geladen werden: ${esc(e.message || e)}. <a href="javascript:location.reload()">Neu laden</a></div>`); segs = []; }
   segsByDoc = new Map();
-  for (const s of segs) (segsByDoc.get(s.d) || segsByDoc.set(s.d, []).get(s.d)).push(s);
+  for (const s of segs) { s.lt = s.t.toLowerCase(); (segsByDoc.get(s.d) || segsByDoc.set(s.d, []).get(s.d)).push(s); }
 }
-
-// ---------- Routing ----------
-let lastHash = null;
-function afterRender(title) {
-  document.title = (title ? title + ' · ' : '') + 'DatenWG Library';
-  const h = document.querySelector('#page h1.title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); }
-}
-function route() {
-  const p = new URLSearchParams(location.hash.slice(1));
-  if (location.hash !== lastHash) { window.scrollTo(0, 0); lastHash = location.hash; }
-  const t = p.get('t') || 'all', s = p.get('s');
-  if (t !== timeRange) { timeRange = t; dcCache = null; }
-  const ns = new Set(s ? s.split(',') : ['youtube','markdown']);
-  if ([...ns].join() !== [...sources].join()) { sources = ns; dcCache = null; }
-  const oc = p.get('c') === '1'; if (oc !== onlyClaims) { onlyClaims = oc; dcCache = null; }
-  const id = p.get('n'), ask = p.get('ask'), q = p.get('q');
-  current = id || null;
-  renderTree();
-  document.querySelectorAll('#viewbar a[data-v]').forEach(a => { const p2 = new URLSearchParams(Object.assign({}, id ? {n: id} : {}, timeRange !== 'all' ? {t: timeRange} : {}, a.dataset.v !== 'graph' ? {v: a.dataset.v} : {})); a.href = 'graph.html' + (p2.toString() ? '#' + p2.toString() : ''); });
-  if (ask) return renderAsk(ask, p.get('a') || '', p.get('b') || '', p.get('p') || '');
-  if (q) return renderSearch(q);
-  const n = id && byId.get(id);
-  if (!n) { renderStart(); afterRender(''); return; }
-  if (isDoc(n)) { renderDoc(n).then(() => afterRender(n.name)); return; }
-  if (n.type === 'Bucket') { renderBucket(n); afterRender(n.name); return; }
-  renderConcept(n); afterRender(n.name);
-  setCanonical(n);
-}
-// R2-05: Themenseite meldet ihre Landingpage als kanonische Adresse und Teilen-Ziel
-function setCanonical(n) {
-  const slug = n.id.replace(/^(topic|tool):/, '');
-  const url = 'https://datenwgknowledgekitchen.com/wissensgraph/thema/' + slug + '.html';
-  let c = document.querySelector('link[rel=canonical]'); if (c) c.href = url;
-  let og = document.querySelector('meta[property="og:url"]'); if (og) og.content = url;
-  let ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.content = n.name + ' · DatenWG Library';
+function filterBar() {
+  const tl = [['all','Alle'],['m3','3 Monate'],['m12','12 Monate'],['2026','2026'],['2025','2025'],['2024','bis 2024']];
+  const active = timeRange !== 'all' || sources.size !== 2 || onlyClaims;
+  return `<details class="filters"${active ? ' open' : ''}><summary>Filter${active ? ' <span class="on-b">aktiv</span>' : ''}</summary>
+    <div class="frow" role="group" aria-label="Zeitraum"><span class="flabel">Zeitraum</span>${tl.map(([k, l]) => `<button type="button" class="chip sm" data-t="${k}" aria-pressed="${timeRange === k}">${l}</button>`).join('')}</div>
+    <div class="frow" role="group" aria-label="Quellen"><span class="flabel">Quellen</span><button type="button" class="chip sm" data-s="youtube" aria-pressed="${sources.has('youtube')}">Folgen</button><button type="button" class="chip sm" data-s="markdown" aria-pressed="${sources.has('markdown')}">Beiträge und Seiten</button><button type="button" class="chip sm" data-c="1" aria-pressed="${onlyClaims}" title="Nur Dokumente, für die belegte Kernaussagen vorliegen">nur mit Kernaussagen</button></div></details>`;
 }
 function setFilter(kind, v) {
   const p = new URLSearchParams(location.hash.slice(1));
   if (kind === 't') { if (v === 'all') p.delete('t'); else p.set('t', v); }
   if (kind === 'c') { onlyClaims ? p.delete('c') : p.set('c', '1'); }
   if (kind === 's') { const ns = new Set(sources); ns.has(v) ? ns.delete(v) : ns.add(v); if (ns.size === 2 || ns.size === 0) p.delete('s'); else p.set('s', [...ns].join(',')); }
+  keepFocus = kind + ':' + v;
   location.hash = p.toString();
 }
+let keepFocus = null;
+$('#page').addEventListener('click', e => {
+  const b = e.target.closest('button[data-t],button[data-s],button[data-c]');
+  if (b) { if (b.dataset.t) setFilter('t', b.dataset.t); else if (b.dataset.s) setFilter('s', b.dataset.s); else setFilter('c', '1'); return; }
+  const f = e.target.closest('[data-focus-search]'); if (f) { e.preventDefault(); focusSearch(f.dataset.focusSearch || ''); return; }
+  const st = e.target.closest('[data-open-status]'); if (st) { e.preventDefault(); openStatus(); }
+});
 
-// ---------- Baum ----------
-const treeOpen = new Set();
-function renderTree() {
-  const el = $('#tree');
-  const cur = current ? byId.get(current) : null;
-  const curBucket = cur ? (cur.type === 'Bucket' ? cur.id : isDoc(cur) ? (cur.bucket ? 'bucket:' + cur.bucket : null) : cur.type === 'Person' ? null : 'bucket:' + (bucketOfConcept(cur.id) || '')) : null;
-  if (curBucket) treeOpen.add(curBucket);
-  let h = `<h3 class="nav">Zeitraum</h3><div class="chips">${[['all','Alle'],['m3','3 Monate'],['m12','12 Monate'],['2026','2026'],['2025','2025'],['2024','≤ 2024']].map(([k, l]) => `<span class="chip${timeRange === k ? ' on' : ''}" data-t="${k}">${l}</span>`).join('')}</div>`;
-  h += `<h3 class="nav">Quellen</h3><div class="chips"><span class="chip${sources.has('youtube') ? ' on' : ''}" data-s="youtube">Folgen</span><span class="chip${sources.has('markdown') ? ' on' : ''}" data-s="markdown">Seiten</span><span class="chip${onlyClaims ? ' on' : ''}" data-c="1" title="Nur Dokumente, für die belegte Kernaussagen vorliegen">nur mit Kernaussagen</span></div>`;
-  h += `<h3 class="nav">Themenbereiche <span style="font-weight:400;text-transform:none;letter-spacing:0">(redaktionell)</span></h3>`;
-  const buckets = G.nodes.filter(n => n.type === 'Bucket').sort((a, b) => a.id.localeCompare(b.id));
-  for (const b of buckets) {
-    const docs = neighbourDocs(b.id).map(x => x.doc);
-    const acc = new Map();
-    for (const d of docs) for (const e of (G.out.get(d.id) || [])) if (e.type === 'MENTIONS' && (e.share || 0) >= 0.08) { const n = byId.get(e.t); if (n && (n.type === 'Topic' || n.type === 'Tool')) acc.set(e.t, (acc.get(e.t) || 0) + 1); }
-    const concepts = [...acc.entries()].sort((a, b) => b[1] - a[1]);
-    const open = treeOpen.has(b.id);
-    const showAll = treeOpen.has(b.id + ':all');
-    h += `<details data-id="${esc(b.id)}"${open ? ' open' : ''}><summary><span class="dot" style="background:${BUCKET_COLOR[b.bucket] || '#888'}"></span><a href="${href(b.id)}" style="color:inherit">${esc(b.name)}</a><span class="cnt">${docs.length}</span></summary><ul>`;
-    h += concepts.slice(0, showAll ? 40 : 8).map(([cid, c]) => { const n = byId.get(cid); return `<li><a href="${href(cid)}" class="${cid === current ? 'cur' : ''}"><span class="dot" style="background:${TYPE_COLOR[n.type]}"></span>${esc(n.name)}<span class="cnt">${c}</span></a></li>`; }).join('');
-    if (concepts.length > 8 && !showAll) h += `<li><span class="more" data-more="${esc(b.id)}">… ${concepts.length - 8} weitere</span></li>`;
-    h += `</ul></details>`;
-  }
-  const persons = G.nodes.filter(n => n.type === 'Person').map(n => [n, docCount(n.id)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
-  h += `<details data-id="persons"${treeOpen.has('persons') || (cur && cur.type === 'Person') ? ' open' : ''}><summary><span class="dot" style="background:var(--n-person)"></span>Personen<span class="cnt">${persons.length}</span></summary><ul>${persons.map(([n, c]) => `<li><a href="${href(n.id)}" class="${n.id === current ? 'cur' : ''}">${esc(n.name)}<span class="cnt">${c}</span></a></li>`).join('')}</ul></details>`;
-  const pages = G.docs.filter(d => d.source === 'markdown' && docActive(d)).sort((a, b) => a.name.localeCompare(b.name, 'de'));
-  h += `<details data-id="pages"${treeOpen.has('pages') || (cur && cur.source === 'markdown') ? ' open' : ''}><summary><span class="dot" style="background:var(--n-page)"></span>Seiten der Kitchen<span class="cnt">${pages.length}</span></summary><ul>${pages.map(d => `<li><a href="${href(d.id)}" class="${d.id === current ? 'cur' : ''}">${esc(d.name.length > 34 ? d.name.slice(0, 33) + '…' : d.name)}</a></li>`).join('')}</ul></details>`;
-  h += `<div class="legend"><span style="--c:var(--n-topic)">Thema</span><span style="--c:var(--n-tool)">Tool</span><span style="--c:var(--n-person)">Person</span><span style="--c:var(--n-page)">Seite</span></div>`;
-  el.innerHTML = h;
-  el.querySelectorAll('.chip[data-t]').forEach(c => c.onclick = () => setFilter('t', c.dataset.t));
-  el.querySelectorAll('.chip[data-s]').forEach(c => c.onclick = () => setFilter('s', c.dataset.s));
-  el.querySelectorAll('.chip[data-c]').forEach(c => c.onclick = () => setFilter('c', '1'));
-  el.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { d.open ? treeOpen.add(d.dataset.id) : treeOpen.delete(d.dataset.id); }));
-  el.querySelectorAll('.more').forEach(m => m.onclick = () => { treeOpen.add(m.dataset.more + ':all'); renderTree(); });
-  const c = el.querySelector('a.cur'); if (c) c.scrollIntoView({block: 'nearest'});
+// ---------- Routing ----------
+let lastHash = null, firstRoute = true;
+function afterRender(title) {
+  document.title = (title ? title + ' · ' : '') + 'DatenWG Library';
+  if (keepFocus) { const [k, v] = keepFocus.split(':'); const b = document.querySelector(`#page button[data-${k}="${v}"]`); keepFocus = null; if (b) { b.focus({preventScroll: true}); return; } }
+  if (firstRoute) { firstRoute = false; return; }   // beim ersten Laden nicht springen
+  const h = document.querySelector('#page h1.title'); if (h && document.activeElement !== qEl) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); }
+}
+function setTab(tab) { document.querySelectorAll('#tabs .tab[data-tab]').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); a.href = a.dataset.tab === 'start' ? (vHref('') === '#' ? '#' : vHref('')) : vHref(a.dataset.tab); }); }
+function route() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (location.hash !== lastHash && !keepFocus) { window.scrollTo(0, 0); }
+  lastHash = location.hash;
+  const t = p.get('t') || 'all', s = p.get('s');
+  if (t !== timeRange) { timeRange = t; dcCache = null; }
+  const ns = new Set(s ? s.split(',').map(x => x === 'html' ? 'markdown' : x) : ['youtube','markdown']);
+  if ([...ns].join() !== [...sources].join()) { sources = ns; dcCache = null; }
+  const oc = p.get('c') === '1'; if (oc !== onlyClaims) { onlyClaims = oc; dcCache = null; }
+  const id = p.get('n'), ask = p.get('ask'), q = p.get('q'), v = p.get('v'), k = p.get('k');
+  current = id || null;
+  hideSuggest();
+  document.querySelectorAll('#tabs a[data-v]').forEach(a => { const p2 = new URLSearchParams(Object.assign({}, id ? {n: id} : {}, timeRange !== 'all' ? {t: timeRange} : {}, a.dataset.v !== 'graph' ? {v: a.dataset.v} : {})); a.href = 'graph.html' + (p2.toString() ? '#' + p2.toString() : ''); });
+  const n = id && byId.get(id);
+  const isStart = !ask && !q && !n && !v;
+  document.body.classList.toggle('sub', !isStart);
+  if (q) qEl.value = q; else if (document.activeElement !== qEl) qEl.value = '';
+  syncClear();
+  resetCanonical();
+  if (ask) { setTab(''); renderAsk(ask, p.get('a') || '', p.get('b') || '', p.get('p') || '').then(() => afterRender('Frage')); return; }
+  if (q) { setTab(''); renderSearch(q, k).then(() => afterRender('Suche: ' + q)); return; }
+  if (v === 'themen') { setTab('themen'); renderThemen(); afterRender('Themen'); return; }
+  if (v === 'neu') { setTab('neu'); renderNeu(k); afterRender('Neueste Folgen und Beiträge'); return; }
+  if (v === 'personen') { setTab('personen'); renderPersonen(); afterRender('Personen'); return; }
+  if (!n) { setTab('start'); renderStart(); afterRender(''); return; }
+  if (isDoc(n)) { setTab('neu'); renderDoc(n).then(() => afterRender(n.name)); return; }
+  if (n.type === 'Bucket') { setTab('themen'); renderBucket(n); afterRender(n.name); return; }
+  setTab(n.type === 'Person' ? 'personen' : 'themen');
+  renderConcept(n); afterRender(n.name);
+  setCanonical(n);
+}
+// Themenseite meldet ihre Landingpage als kanonische Adresse und Teilen-Ziel
+const CANON = {c: 'https://datenwgknowledgekitchen.com/wissensgraph/', t: 'DatenWG Library · Early Access Beta'};
+function resetCanonical() { const c = document.querySelector('link[rel=canonical]'); if (c) c.href = CANON.c; const og = document.querySelector('meta[property="og:url"]'); if (og) og.content = CANON.c; const ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.content = CANON.t; }
+function setCanonical(n) {
+  if (n.type !== 'Topic' && n.type !== 'Tool') return;
+  const slug = n.id.replace(/^(topic|tool):/, '');
+  const url = 'https://datenwgknowledgekitchen.com/wissensgraph/thema/' + slug + '.html';
+  let c = document.querySelector('link[rel=canonical]'); if (c) c.href = url;
+  let og = document.querySelector('meta[property="og:url"]'); if (og) og.content = url;
+  let ot = document.querySelector('meta[property="og:title"]'); if (ot) ot.content = n.name + ' · DatenWG Library';
 }
 
 // ---------- Bausteine ----------
+function whoLine(d) { const sp = speakers(d.id).map(x => x.p.name).join(', '); return sp || (isVideo(d) ? (d.guest && d.guest !== 'Solo' ? d.guest : 'Solo') : ''); }
 function docCard(d, e, opts) {
   opts = opts || {};
-  const sp = speakers(d.id).map(x => x.p.name).join(', ');
-  const img = `<div class="ph" aria-hidden="true">${isVideo(d) ? '▶' : '📄'}</div>`;
-  const first = opts.firstSeg;
-  return `<a class="card doc" href="${href(d.id)}">${img}<div class="body"><div class="name">${esc(d.name)}</div><div class="w">${esc(sp || d.guest || (d.source === 'markdown' ? 'Kitchen-Seite' : 'Solo'))} · ${fmtD(d.published)}${e && e.share != null ? ' · ' + Math.round(e.share * 100) + ' %' : ''}${opts.explains ? ' · erklärt' : ''}</div><div>${covBadge(d).replace('margin-left:6px', '')}</div>${first ? `<div class="q">${esc(first)}</div>` : ''}</div></a>`;
+  const k = kindOf(d), desc = opts.teaser === false ? '' : cleanDesc(d);
+  const meta = [whoLine(d), fmtD(d.published), d.n_claims ? d.n_claims + ' Kernaussagen' : '', e && e.share != null ? Math.round(e.share * 100) + ' % der Abschnitte' : '', opts.explains ? 'erklärt das Thema' : '', opts.hits ? opts.hits + (opts.hits === 1 ? ' Stelle' : ' Stellen') : ''].filter(Boolean);
+  return `<a href="${href(d.id)}">${pic(d)}<span class="kicker" style="--c:${KIND_COLOR[k]}">${esc(KIND_LABEL[k])}${d.format && isVideo(d) ? ' · ' + esc(d.format) : ''}</span><span class="hl">${esc(d.name)}</span>${desc ? `<p class="teaser clamp${opts.lines || 3}">${esc(desc)}</p>` : ''}<div class="meta">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div></a>`;
 }
 function conceptCard(n, w, claim) {
-  return `<a class="card" href="${href(n.id)}" style="border-top:3px solid ${TYPE_COLOR[n.type]}"><div class="name">${esc(n.name)}</div><div class="w">${TYPE_DE[n.type]} · ${docCount(n.id)} Dokumente${w ? ' · Ko-Vorkommen: ' + w + ' Segmente' : ''}</div>${claim ? `<div class="q">${esc(claim)}</div>` : ''}</a>`;
+  const nc = claimsOf(n.id).length;
+  return `<a class="tcard" href="${href(n.id)}" style="--c:${TYPE_COLOR[n.type]}"><span class="kicker">${TYPE_DE[n.type]}</span><span class="hl">${esc(n.name)}</span><div class="meta"><span>${docCount(n.id)} Dokumente</span>${nc ? `<span>${nc} Kernaussagen</span>` : ''}${w ? `<span>${w} gemeinsame Abschnitte</span>` : ''}</div>${claim ? `<p class="teaser clamp2">„${esc(claim)}"</p>` : ''}</a>`;
 }
+function blockHead(title, n, more, color) { return `<div class="block-head" style="${color ? '--rc:' + color : ''}"><h2>${title}${n != null ? ` <span class="n">${fmtN(n)}</span>` : ''}</h2>${more || ''}</div>`; }
 // Kennzeichnung je Kernaussage: Herkunft (automatisch) und Genauigkeit der Quellenstelle getrennt ausweisen
 function precLabel(c, d) {
   if (c.precision === 'word') return `<span class="prec ok" title="Die Stelle wurde im Transkript wiedergefunden (${Math.round((c.anchor_score || 0) * 100)} % der Schlüsselwörter der Aussage). Der Sprung sitzt auf die Sekunde.">Stelle auf die Sekunde</span>`;
-  if (!d || c.start_s == null || c.precision === 'none') return d && d.source === 'markdown' ? '' : `<span class="prec" title="Für dieses Dokument gibt es keine Zeitstempel">ohne Sprungmarke</span>`;
+  if (!d || c.start_s == null || c.precision === 'none') return d && !isVideo(d) ? '' : `<span class="prec" title="Für dieses Dokument gibt es keine Zeitstempel">ohne Sprungmarke</span>`;
   return `<span class="prec warn" title="Die Stelle wurde im Transkript nicht eindeutig wiedergefunden. Der Sprung führt an den Anfang des Abschnitts, die Aussage fällt bis zu drei Minuten später.">Sprung auf Abschnittsanfang</span>`;
 }
-function claimHtml(c) {
+function claimHtml(c, terms) {
   const d = byId.get(c.doc);
-  const ts = d && c.start_s != null ? `<a class="ts" target="_blank" rel="noopener" href="${deepLink(d, c.start_s)}">▶ ${fmtT(c.start_s)}</a>` : '';
-  const anchor = c.anchor ? `<details class="anchor"><summary>Im Transkript</summary><q>… ${esc(c.anchor)} …</q> <span style="font-family:var(--mono);font-size:10px">(automatische Untertitel, wörtlich)</span></details>` : '';
-  return `<div class="seg claim"><span class="h">${KIND[c.kind] || c.kind}${d ? (d.published ? ' · Stand ' + fmtD(d.published) : ' · ohne Datum') + ' · <a href="' + href(d.id) + '">' + esc(d.name) + '</a>' : ''} · <span title="Von einem Sprachmodell aus dem Transkript verdichtet, nicht redaktionell geprüft">automatisch extrahiert</span>${precLabel(c, d)}</span>${ts}${esc(c.name)}${anchor}${feedbackLink(c, d)}</div>`;
+  const ts = d && c.start_s != null ? `<a class="ts" target="_blank" rel="noopener" href="${deepLink(d, c.start_s)}" aria-label="Video ab ${fmtT(c.start_s)} öffnen">▶ ab ${fmtT(c.start_s)}</a>` : '';
+  const anchor = c.anchor ? `<details class="anchor"><summary>Im Transkript</summary><q>… ${esc(c.anchor)} …</q> <span style="font-size:11.5px">(automatische Untertitel, wörtlich)</span></details>` : '';
+  return `<div class="seg claim"><span class="h">${KIND[c.kind] || esc(c.kind)} · <span title="Von einem Sprachmodell aus dem Transkript verdichtet, nicht redaktionell geprüft">automatisch extrahiert</span>${precLabel(c, d)}</span>${ts}${mark(esc(c.name), terms)}<span class="src">${d ? `aus <a href="${href(d.id)}">${esc(d.name)}</a>${d.published ? ' · ' + fmtD(d.published) : ''}` : ''}${feedbackLink(c, d)}</span>${anchor}</div>`;
 }
-function segHtml(doc, s, terms) {
+function mark(t, terms) {
+  for (const term of (terms || [])) { if (term.length < 2) continue; const rx = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'ig'); t = t.replace(rx, '<mark>$1</mark>'); }
+  return t;
+}
+function segHtml(doc, s, terms, withDoc, noHead) {
   terms = terms || [];
   let raw = s.t;
   if (terms.length && raw.length > 420) { const i = raw.toLowerCase().indexOf(terms[0].toLowerCase()); const a = Math.max(0, (i < 0 ? 0 : i) - 160); raw = (a > 0 ? '… ' : '') + raw.slice(a, a + 400) + ' …'; }
   else if (raw.length > 420) raw = raw.slice(0, 400) + ' …';
-  let t = linkUrls(esc(raw));
-  for (const term of terms) { const rx = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'ig'); t = t.replace(rx, '<mark>$1</mark>'); }
-  const ts = s.s != null ? `<a class="ts" target="_blank" rel="noopener" href="${deepLink(doc, s.s)}">▶ ${fmtT(s.s)}</a>` : `<a class="ts" target="_blank" rel="noopener" href="${deepLink(doc, null, s.h)}">📄 ${s.h ? 'Abschnitt' : 'Seite'}</a>`;
-  return `<div class="seg">${s.h ? `<span class="h">${esc(s.h)}</span>` : ''}${ts}${t}</div>`;
+  const t = mark(linkUrls(esc(raw)), terms);
+  const ts = s.s != null ? `<a class="ts" target="_blank" rel="noopener" href="${deepLink(doc, s.s)}" aria-label="Video ab ${fmtT(s.s)} öffnen">▶ ab ${fmtT(s.s)}</a>` : `<a class="ts pg" target="_blank" rel="noopener" href="${deepLink(doc, null, s.h)}">${s.h ? 'Zum Abschnitt' : 'Zur Seite'} ↗</a>`;
+  return `<div class="seg">${s.h && !noHead ? `<span class="h">${esc(s.h)}</span>` : ''}${ts}${t}${withDoc ? `<span class="src">${esc(KIND_LABEL[kindOf(doc)])}: <a href="${href(doc.id)}">${esc(doc.name)}</a>${doc.published ? ' · ' + fmtD(doc.published) : ''}</span>` : ''}</div>`;
 }
 // URLs im Text anklickbar machen (Text ist bereits HTML-escaped)
-const linkUrls = t => t.replace(/(https?:\/\/[^\s<>"']+?)([.,;:)!?]*)(?=\s|$|&lt;|<)/g, (m, u, tail) => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//, '')}</a>${tail}`);
+const linkUrls = t => t.replace(/(https?:\/\/[^\s<>"']+?)([.,;:)!?]*)(?=\s|$|&lt;|<)/g, (m, u, tail) => `<a class="lnk" href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//, '')}</a>${tail}`);
 function claimsSection(claims, title) {
   if (!claims.length) return '';
   const kinds = ['fact','opinion','recommendation','warning'].filter(k => claims.some(c => c.kind === k));
   const nWord = claims.filter(c => c.precision === 'word').length;
-  return `<h2>${title || 'Kernaussagen'}<span class="sub">${claims.length} · automatisch extrahiert, nicht geprüft · ${nWord} mit Stelle auf die Sekunde</span></h2><div class="tabs">${['all', ...kinds].map(k => `<span class="chip${k === 'all' ? ' on' : ''}" data-kind="${k}">${k === 'all' ? 'Alle' : KIND[k]} <span class="cnt">${k === 'all' ? claims.length : claims.filter(c => c.kind === k).length}</span></span>`).join('')}</div><div id="claims">${claims.slice(0, 40).map(claimHtml).join('')}</div>`;
+  return `<h2 class="sub-h">${title || 'Kernaussagen'}<span class="s">${claims.length} · automatisch extrahiert, nicht geprüft · ${nWord} mit Stelle auf die Sekunde</span></h2><div class="chips" role="group" aria-label="Art der Aussage">${['all', ...kinds].map(k => `<button type="button" class="chip sm" data-kind="${k}" aria-pressed="${k === 'all'}">${k === 'all' ? 'Alle' : KIND[k]} <span class="n">${k === 'all' ? claims.length : claims.filter(c => c.kind === k).length}</span></button>`).join('')}</div><div id="claims">${claims.slice(0, 8).map(c => claimHtml(c)).join('')}</div>${claims.length > 8 ? `<button type="button" class="btn" id="claims-all">Alle ${claims.length} Kernaussagen zeigen</button>` : ''}`;
 }
 function bindClaims(claims) {
-  document.querySelectorAll('.tabs .chip[data-kind]').forEach(c => c.onclick = () => { document.querySelectorAll('.tabs .chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); const k = c.dataset.kind; $('#claims').innerHTML = claims.filter(x => k === 'all' || x.kind === k).slice(0, 60).map(claimHtml).join(''); });
+  const all = $('#claims-all'); if (all) all.onclick = () => { $('#claims').innerHTML = claims.slice(0, 80).map(x => claimHtml(x)).join(''); all.remove(); $('#claims').children[8]?.querySelector('a')?.focus(); };
+  document.querySelectorAll('button[data-kind]').forEach(c => c.onclick = () => { $('#claims-all')?.remove(); document.querySelectorAll('button[data-kind]').forEach(x => x.setAttribute('aria-pressed', 'false')); c.setAttribute('aria-pressed', 'true'); const k = c.dataset.kind; $('#claims').innerHTML = claims.filter(x => k === 'all' || x.kind === k).slice(0, 60).map(x => claimHtml(x)).join(''); });
 }
 function sparkline(nid) {
   const docs = neighbourDocs(nid).map(x => x.doc).filter(d => d.published);
@@ -430,64 +645,124 @@ function sparkline(nid) {
   const keys = [...byM.keys()].sort(); const [y0, m0] = keys[0].split('-').map(Number); const end = keys[keys.length - 1];
   const months = []; let y = y0, m = m0; while (true) { const k = `${y}-${String(m).padStart(2, '0')}`; months.push(k); if (k >= end) break; m++; if (m > 12) { m = 1; y++; } }
   const max = Math.max(...byM.values());
-  return `<h2>Zeitverlauf<span class="sub">Dokumente pro Monat</span></h2><div class="spark">${months.map(k => `<div style="height:${Math.max(4, 100 * (byM.get(k) || 0) / max)}%" title="${k}: ${byM.get(k) || 0}"></div>`).join('')}</div><div class="spark-x"><span>${months[0]}</span><span>${months[months.length - 1]}</span></div>`;
+  return `<h2 class="sub-h">Zeitverlauf<span class="s">Dokumente pro Monat</span></h2><div class="spark" role="img" aria-label="Dokumente pro Monat von ${months[0]} bis ${months[months.length - 1]}">${months.map(k => `<div style="height:${Math.max(4, 100 * (byM.get(k) || 0) / max)}%" title="${k}: ${byM.get(k) || 0}"></div>`).join('')}</div><div class="spark-x"><span>${months[0]}</span><span>${months[months.length - 1]}</span></div>`;
 }
 function bindEvidence(nodeId, node2) {
   document.querySelectorAll('.ev[data-doc]').forEach(el => el.onclick = async e => {
     e.preventDefault(); await ensureSegs();
-    const box = el.closest('li').querySelector('.evbox'); if (box.innerHTML) { box.innerHTML = ''; return; }
+    const box = el.closest('li').querySelector('.evbox'); if (box.innerHTML) { box.innerHTML = ''; el.setAttribute('aria-expanded', 'false'); return; }
     const doc = byId.get(el.dataset.doc);
     const hits = (segsByDoc.get(doc.id) || []).filter(s => s.m.some(m => m[0] === nodeId) && (!node2 || s.m.some(m => m[0] === node2))).slice(0, 12);
-    box.innerHTML = hits.map(s => segHtml(doc, s, [byId.get(nodeId).name].concat(node2 ? [byId.get(node2).name] : []))).join('') || '<div class="empty">keine Segmente</div>';
+    box.innerHTML = hits.map(s => segHtml(doc, s, [byId.get(nodeId).name].concat(node2 ? [byId.get(node2).name] : []))).join('') || '<div class="empty">keine Abschnitte</div>';
+    el.setAttribute('aria-expanded', 'true');
   });
 }
 function docRow(d, e, explains, nodeId, node2, role) {
-  const sp = speakers(d.id).map(x => x.p.name).join(', ');
-  return `<li><a class="t" href="${href(d.id)}">${esc(d.name)}</a>${d.source === 'markdown' ? '<span class="badge page">Seite</span>' : ''}${explains && explains.has(d.id) ? '<span class="badge ex">erklärt</span>' : ''}${role ? `<span class="badge ${role === 'host' ? 'host' : ''}">${role === 'host' ? 'Host' : 'Gast'}</span>` : ''}${covBadge(d)}<div class="m">${esc(sp || d.guest || (d.source === 'markdown' ? 'Kitchen-Seite' : 'Solo'))} · ${fmtD(d.published)}${e && e.share != null ? ' · ' + Math.round(e.share * 100) + ' % der Segmente' : ''}${nodeId ? ` · <a href="#" class="ev" data-doc="${esc(d.id)}">Stellen zeigen</a>` : ''}</div><div class="evbox"></div></li>`;
+  const k = kindOf(d);
+  return `<li><a class="t" href="${href(d.id)}">${esc(d.name)}</a><span class="badge kind" style="--c:${KIND_COLOR[k]}">${esc(KIND_LABEL[k])}</span>${explains && explains.has(d.id) ? '<span class="badge ex">erklärt</span>' : ''}${role ? `<span class="badge ${role === 'host' ? 'host' : ''}">${role === 'host' ? 'Host' : 'Gast'}</span>` : ''}${covBadge(d)}<div class="m">${[whoLine(d), fmtD(d.published), e && e.share != null ? Math.round(e.share * 100) + ' % der Abschnitte' : ''].filter(Boolean).map(esc).join(' · ')}${nodeId ? ` · <a href="#" class="ev" data-doc="${esc(d.id)}" aria-expanded="false">Stellen zeigen</a>` : ''}</div><div class="evbox"></div></li>`;
 }
-const crumbs = parts => `<div class="crumbs"><a href="#">Start</a>${parts.map(p => ' › ' + (p.href ? `<a href="${p.href}">${esc(p.name)}</a>` : esc(p.name))).join('')}</div>`;
+const crumbs = parts => `<nav class="crumbs" aria-label="Brotkrumen"><a href="${vHref('')}">Library</a>${parts.map(p => ' › ' + (p.href ? `<a href="${p.href}">${esc(p.name)}</a>` : `<span aria-current="page">${esc(p.name)}</span>`)).join('')}</nav>`;
+const topicsOfConcepts = () => G.concepts.filter(n => n.type !== 'Person');
+const activePersons = () => G.nodes.filter(n => n.type === 'Person').map(n => [n, docCount(n.id)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
 
-// ---------- Seiten ----------
+// ---------- Start ----------
 function renderStart() {
-  const top = G.concepts.filter(n => n.type !== 'Person').map(n => [n, docCount(n.id)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 12);
-  const newest = G.docs.filter(d => docActive(d) && d.source === 'youtube').sort((a, b) => (b.published || '').localeCompare(a.published || '')).slice(0, 12);
-  const pagesN = G.docs.filter(d => docActive(d) && d.source === 'markdown').sort((a, b) => a.name.localeCompare(b.name, 'de'));
-  const examples = [['who','Direct Lake'],['both','Sternschema','Performance'],['said','Translytical Task Flows'],['person','Datenmodellierung','','Artur König'],['latest','Microsoft Fabric']];
-  const askHref = (t, a, b, p) => '#' + new URLSearchParams(Object.assign({ask: t, a}, b ? {b} : {}, p ? {p} : {}, timeRange !== 'all' ? {t: timeRange} : {})).toString();
-  const label = (t, a, b, p) => ({who: `Wer erklärt ${a}?`, both: `Was verbindet ${a} und ${b}?`, said: `Was wurde zu ${a} gesagt?`, person: `Was sagt ${p} zu ${a}?`, latest: `Neuestes zu ${a}`})[t];
-  $('#page').innerHTML = `
-    <h1 class="title">DatenWG Library: das Wissen der Daten-WG, <strong style="color:var(--accent);font-weight:700">verknüpft</strong></h1>
-    <p class="meta" style="margin:-2px 0 10px">Early Access Beta · Kernaussagen und Themen sind maschinell extrahiert, nicht redigiert. Bei Widersprüchen gilt das Video oder die Seite. Feedback: <a href="mailto:michael.tenner84@gmail.com">michael.tenner84@gmail.com</a></p>
-    <p class="lead">${G.meta.episodes} Folgen (${G.meta.episodes_with_transcript} mit Transkript, ${G.meta.episodes_with_claims} mit Kernaussagen) und ${G.meta.pages} Seiten der Kitchen als Graph: Themen, Tools, Personen und ${G.claims.length} automatisch extrahierte Kernaussagen mit Quellenstelle. Bei ${G.claims.filter(c => c.precision === 'word').length} davon sitzt der Sprung auf die Sekunde, sonst am Abschnittsanfang; Seiten springen auf den Abschnitt.</p>
-    <div class="kpis"><div class="kpi"><b>${G.meta.concepts || G.concepts.length}</b>Konzepte</div><div class="kpi"><b>${G.claims.length}</b>Kernaussagen</div><div class="kpi"><b>${G.edges.filter(e => e.type === 'RELATES_TO').length}</b>Themenbeziehungen</div><div class="kpi"><b>${G.docs.filter(d => docActive(d) && d.source === 'youtube').length}</b>Folgen im Filter</div><div class="kpi"><b>${G.docs.filter(d => docActive(d) && d.source === 'markdown').length}</b>Seiten im Filter</div></div>
-    <h2>Womit anfangen?<span class="sub">drei Aufgaben, drei Wege</span></h2><div class="grid tasks">
-      <a class="card" href="#q=Direct%20Lake" style="border-top:3px solid var(--accent)"><div class="name">Ein Thema nachschlagen</div><div class="w">Begriff in die Suche tippen (Taste <b>/</b>) oder links im Baum öffnen. Die Themenseite zeigt Kernaussagen, Folgen und Stellen. Beispiel: Direct Lake</div></a>
-      <a class="card" href="${'#' + new URLSearchParams({ask: 'said', a: 'Sternschema'}).toString()}" style="border-top:3px solid var(--accent)"><div class="name">Eine Erklärung wiederfinden</div><div class="w">Du weißt, dass es in einer Folge erklärt wurde: „Was wurde zu … gesagt?" listet die Aussagen mit Sekunde, „Stellen zeigen" das Transkript. Beispiel: Sternschema</div></a>
-      <a class="card" href="graph.html#n=tool%3Adirect-lake&f=tool%3Adirect-lake" style="border-top:3px solid var(--accent)"><div class="name">Zusammenhänge entdecken</div><div class="w">Im Graph sehen, welche Themen zusammen vorkommen und welche Beziehungen aus Kernaussagen stammen. Der Zeitstrahl zeigt, wann etwas Thema war.</div></a>
-    </div>
-    <h2>Fragen zum Ausprobieren</h2><div class="chips">${examples.map(([t, a, b, p]) => `<a class="chip" href="${askHref(t, a, b, p)}">${esc(label(t, a, b, p))}</a>`).join('')}</div>
-    <h2>Stärkste Themen<span class="sub">im gewählten Zeitraum</span></h2><div class="carousel">${top.map(([n]) => conceptCard(n, null, claimsOf(n.id)[0]?.name)).join('')}</div>
-    <h2>Neueste Folgen</h2><div class="carousel">${newest.map(d => docCard(d)).join('')}</div>
-    ${pagesN.length ? `<h2>Seiten der Kitchen<span class="sub">Anleitungen, Lernpfade, Whitepaper als Dokumente</span></h2><div class="carousel">${pagesN.map(d => docCard(d)).join('')}</div>` : ''}
-    <h2>Themenbereiche</h2><div class="grid">${G.nodes.filter(n => n.type === 'Bucket').map(b => `<a class="card" href="${href(b.id)}" style="border-top:3px solid ${BUCKET_COLOR[b.bucket]}"><div class="name">${esc(b.name)}</div><div class="w">${docCount(b.id)} Folgen</div></a>`).join('')}</div>`;
+  const m = G.meta;
+  const docsA = G.docs.filter(docActive);
+  const nEp = docsA.filter(isVideo).length, nPg = docsA.length - nEp;
+  const nTopics = topicsOfConcepts().filter(n => docCount(n.id) > 0).length, nPers = activePersons().length;
+  // Seiten (meist englische Fassungen) tragen das Dateidatum, nicht das Erscheinungsdatum: nicht in den Aufmacher
+  const newest = docsA.filter(d => kindOf(d) !== 'Seite').sort((a, b) => (b.published || '').localeCompare(a.published || '') || (imgSrc(b) ? 1 : 0) - (imgSrc(a) ? 1 : 0));
+  // Aufmacher: neuester Beitrag mit Bild, dann gemischt
+  const leadDoc = newest.find(d => imgSrc(d)) || newest[0];
+  const rest = newest.filter(d => d !== leadDoc);
+  const side = rest.slice(0, 3), row = rest.slice(3, 7);
+  const top = topicsOfConcepts().map(n => [n, docCount(n.id)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 9);
+  const buckets = G.nodes.filter(n => n.type === 'Bucket').map(b => [b, docCount(b.id)]).filter(x => x[1] > 0).sort((a, b) => a[0].id.localeCompare(b[0].id, 'de', {numeric: true}));
+  let h = `<h1 class="title sr-only">Daten-WG Library: Start</h1>
+  <section aria-label="Einstieg"><div class="entry">
+    <div class="tile"><span class="ic" aria-hidden="true">?</span><h2><a href="#" data-focus-search="">Frage stellen</a></h2><p>Frage oder Stichwort ins Suchfeld. Du bekommst Kernaussagen mit Sprung ins Video, passende Transkriptstellen und Beiträge.</p><div class="ex">${['Wer erklärt Direct Lake?', 'Was wurde zu Copilot gesagt?'].map(q => `<a href="${qHref(q)}">${esc(q)}</a>`).join('')}</div></div>
+    <div class="tile"><span class="ic" aria-hidden="true">#</span><h2><a href="${vHref('themen')}">Themen entdecken</a></h2><p>${nTopics} Themen und Tools von Direct Lake bis IBCS, jeweils mit Kernaussagen, Folgen und Stellen.</p><span class="go" aria-hidden="true">Alle Themen →</span></div>
+    <div class="tile"><span class="ic" aria-hidden="true">★</span><h2><a href="${vHref('neu')}">Neueste Folgen und Beiträge</a></h2><p>${nEp} Folgen und ${nPg} Beiträge: Posts, Storys, Dokus, Werkzeuge und Talks, neueste zuerst.</p><span class="go" aria-hidden="true">Was ist neu →</span></div>
+    <div class="tile"><span class="ic" aria-hidden="true">@</span><h2><a href="${vHref('personen')}">Personen</a></h2><p>${nPers} Gäste und Hosts mit ihren Folgen und den Themen, über die sie sprechen.</p><span class="go" aria-hidden="true">Alle Personen →</span></div>
+  </div>
+  <p class="honest"><i class="i" aria-hidden="true">i</i><span><b>Ehrlich gesagt:</b> Kernaussagen und Themen sind maschinell aus den Transkripten extrahiert, bisher für ${m.episodes_with_claims ?? '?'} von ${m.episodes ?? '?'} Folgen, und nicht redigiert. Bei Widersprüchen gilt das Video. <a href="#status" data-open-status>Was die Zahlen heißen</a></span></p></section>`;
+  if (leadDoc) {
+    h += `<section class="block" aria-labelledby="h-neu">${blockHead('<span id="h-neu">Neu in der Library</span>', null, `<a class="more-l" href="${vHref('neu')}">Alle anzeigen →</a>`, 'var(--accent)')}
+      <div class="front"><div class="lead-a">${docCard(leadDoc, null, {eager: true})}</div><div class="side">${side.map(d => docCard(d, null, {lines: 2})).join('')}</div></div>
+      <div class="row4">${row.map(d => docCard(d, null, {lines: 2})).join('')}</div></section>`;
+  }
+  h += `<section class="block" aria-labelledby="h-top">${blockHead('<span id="h-top">Häufige Themen</span>', null, `<a class="more-l" href="${vHref('themen')}">Alle Themen →</a>`, 'var(--n-topic)')}<div class="tgrid">${top.map(([n]) => conceptCard(n, null, claimsOf(n.id)[0]?.name)).join('')}</div></section>`;
+  h += `<section class="block" aria-labelledby="h-bereiche">${blockHead('<span id="h-bereiche">Themenbereiche</span>', null, '', 'var(--n-bucket)')}<p class="meta" style="margin:-8px 0 12px">Redaktionelle Einteilung der Folgen auf der Kitchen.</p><div class="chips">${buckets.map(([b, c]) => `<a class="chip" href="${href(b.id)}" style="--c:${BUCKET_COLOR[bkey(b)] || '#888'}"><span class="dot"></span>${esc(b.name)} <span class="n">${c}</span></a>`).join('')}</div></section>`;
+  $('#page').innerHTML = h;
 }
 
+// ---------- Übersichten ----------
+function renderThemen() {
+  const all = topicsOfConcepts().map(n => [n, docCount(n.id)]).filter(x => x[1] > 0);
+  const groups = new Map();
+  for (const [n, c] of all) { const b = bucketOfConcept(n.id) || 'other'; (groups.get(b) || groups.set(b, []).get(b)).push([n, c]); }
+  const order = G.nodes.filter(n => n.type === 'Bucket').sort((a, b) => a.id.localeCompare(b.id, 'de', {numeric: true}));
+  let h = crumbs([{name: 'Themen'}]) + `<h1 class="title">Themen</h1><p class="lead">${all.length} Themen, Tools und Organisationen aus allen Folgen und Beiträgen. Jedes Thema steht bei dem Themenbereich, in dem es am häufigsten vorkommt. Die Zahl nennt die Dokumente.</p>${filterBar()}<div class="legend"><span style="--c:var(--n-topic)">Thema</span><span style="--c:var(--n-tool)">Tool</span><span style="--c:var(--n-org)">Organisation</span></div>`;
+  const chip = ([n, c]) => `<a class="chip" href="${href(n.id)}" style="--c:${TYPE_COLOR[n.type]}"><span class="dot" aria-hidden="true"></span>${esc(n.name)} <span class="n" aria-label="${c} Dokumente">${c}</span></a>`;
+  for (const b of order) {
+    const list = (groups.get(bkey(b)) || []).sort((x, y) => y[1] - x[1]); if (!list.length) continue;
+    h += `<section class="block" aria-label="${esc(b.name)}">${blockHead(esc(b.name), list.length, `<a class="more-l" href="${href(b.id)}">Bereich öffnen →</a>`, BUCKET_COLOR[bkey(b)] || 'var(--ink)')}<div class="chips">${list.map(chip).join('')}</div></section>`;
+  }
+  const other = (groups.get('other') || []).sort((x, y) => y[1] - x[1]);
+  if (other.length) h += `<section class="block" aria-label="Weitere Themen">${blockHead('Weitere Themen', other.length, '', 'var(--n-page)')}<p class="meta" style="margin:-8px 0 12px">Kommen nur in Beiträgen und Seiten vor, nicht in Folgen.</p><div class="chips">${other.map(chip).join('')}</div></section>`;
+  h += `<p class="meta" style="margin-top:20px">Alle Themen auch als statische Seiten ohne JavaScript: <a class="lnk" href="thema/">Themen A bis Z</a> · <a class="lnk" href="library/index.md">Markdown-Index</a></p>`;
+  $('#page').innerHTML = h;
+}
+let neuLimit = 24;
+function renderNeu(k) {
+  const base = G.docs.filter(docActive).sort((a, b) => (b.published || '').localeCompare(a.published || ''));
+  const cnt = new Map(); for (const d of base) cnt.set(kindOf(d), (cnt.get(kindOf(d)) || 0) + 1);
+  const kf = k && KINDS.includes(k) ? k : null;
+  // „Alle" ohne Seiten: deren Datum ist der Dateistand (meist englische Fassungen), sie stehen unter dem eigenen Reiter
+  const list = kf ? base.filter(d => kindOf(d) === kf) : base.filter(d => kindOf(d) !== 'Seite');
+  let h = crumbs([{name: 'Neu'}]) + `<h1 class="title">${kf ? esc(KIND_PL[kf]) : 'Neueste Folgen und Beiträge'}</h1><p class="lead">${kf === 'Seite' ? 'Weitere Seiten der Kitchen, vor allem englische Fassungen. Das Datum ist der Dateistand.' : 'Neueste zuerst. Folgen springen ins Video, Beiträge auf den Abschnitt der Seite.'}</p>${filterBar()}`;
+  h += `<div class="kindbar" role="group" aria-label="Nach Art filtern"><a class="chip" href="${vHref('neu')}" aria-current="${!kf}">Alle <span class="n">${base.length - (cnt.get('Seite') || 0)}</span></a>${KINDS.filter(x => cnt.get(x)).map(x => `<a class="chip" href="${vHref('neu', {k: x})}" aria-current="${kf === x}" style="--c:${KIND_COLOR[x]}"><span class="dot" aria-hidden="true"></span>${esc(KIND_PL[x])} <span class="n">${cnt.get(x)}</span></a>`).join('')}</div>`;
+  h += `<p class="sr-only" role="status">${list.length} Einträge</p><div class="cards" id="neu-grid" style="margin-top:18px">${list.slice(0, neuLimit).map(d => docCard(d, null, {lines: 2})).join('')}</div>`;
+  if (list.length > neuLimit) h += `<button type="button" class="btn more" id="neu-more">Weitere ${Math.min(24, list.length - neuLimit)} von ${list.length - neuLimit} zeigen</button>`;
+  $('#page').innerHTML = h;
+  const more = $('#neu-more');
+  if (more) more.onclick = () => {
+    const from = neuLimit; neuLimit += 24;
+    $('#neu-grid').insertAdjacentHTML('beforeend', list.slice(from, neuLimit).map(d => docCard(d, null, {lines: 2})).join(''));
+    const first = $('#neu-grid').children[from]; if (first) first.focus();
+    if (list.length > neuLimit) more.textContent = `Weitere ${Math.min(24, list.length - neuLimit)} von ${list.length - neuLimit} zeigen`; else more.remove();
+  };
+}
+function renderPersonen() {
+  const ps = activePersons();
+  let h = crumbs([{name: 'Personen'}]) + `<h1 class="title">Personen</h1><p class="lead">${ps.length} Gäste und Hosts der Daten-WG. Die Themen stammen aus den Folgen, in denen die Person dabei ist; wer genau was sagt, weiß das Transkript nicht.</p>${filterBar()}`;
+  h += `<div class="tgrid">${ps.map(([p, c]) => {
+    const roles = (G.out.get(p.id) || []).filter(e => e.type === 'SPEAKS_IN'); const host = roles.filter(e => e.role === 'host').length > roles.length / 2;
+    const tops = derivedTopics(p.id).slice(0, 3).map(x => x.o.name);
+    return `<a class="tcard" href="${href(p.id)}" style="--c:var(--n-person)"><span class="kicker">${host ? 'Host' : 'Gast'}</span><span class="hl">${esc(p.name)}</span><div class="meta"><span>${c} ${c === 1 ? 'Folge' : 'Folgen'}</span></div>${tops.length ? `<p class="teaser clamp2">${esc(tops.join(', '))}</p>` : ''}</a>`;
+  }).join('')}</div>`;
+  $('#page').innerHTML = h;
+}
+
+// ---------- Themen-, Personen- und Bereichsseiten ----------
 function derivedTopics(pid) {   // Themen einer Person über ihre Dokumente
   const acc = new Map();
   for (const x of neighbourDocs(pid)) for (const e of (G.out.get(x.doc.id) || [])) if (e.type === 'MENTIONS' && (e.share || 0) >= 0.08) { const c = byId.get(e.t); if (c && (c.type === 'Topic' || c.type === 'Tool')) acc.set(e.t, (acc.get(e.t) || 0) + 1); }
   return [...acc.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([id, c]) => ({o: byId.get(id), w: c, docs: true}));
 }
 function renderConcept(n) {
-  const docs = neighbourDocs(n.id), rel = n.type === 'Person' ? derivedTopics(n.id) : related(n.id, 12), claims = claimsOf(n.id);
+  const isP = n.type === 'Person';
+  const docs = neighbourDocs(n.id), rel = isP ? derivedTopics(n.id) : related(n.id, 12), claims = claimsOf(n.id);
   const explains = new Set((G.in.get(n.id) || []).filter(e => e.type === 'EXPLAINS').map(e => e.s));
   const typed = [...(G.out.get(n.id) || []), ...(G.in.get(n.id) || [])].filter(e => REL[e.type]);
-  const persons = new Map(); for (const x of docs) for (const s of speakers(x.doc.id)) persons.set(s.p.id, (persons.get(s.p.id) || 0) + 1);
-  const b = bucketOfConcept(n.id); const bucket = b && byId.get('bucket:' + b);
+  const persons = new Map(); for (const x of docs) for (const s of speakers(x.doc.id)) if (s.p.id !== n.id) persons.set(s.p.id, (persons.get(s.p.id) || 0) + 1);
+  const b = isP ? null : bucketOfConcept(n.id); const bucket = b && byId.get('bucket:' + b);
   const lead = claims.find(c => c.kind === 'fact')?.name || (docs.length ? `${TYPE_DE[n.type]} in ${docs.length} Dokumenten, am stärksten in „${docs[0].doc.name}".` : 'Keine Dokumente im gewählten Zeitraum.');
-  const pages = docs.filter(x => x.doc.source === 'markdown'), eps = docs.filter(x => x.doc.source === 'youtube');
-  let h = crumbs([bucket ? {name: bucket.name, href: href(bucket.id)} : {name: TYPE_DE[n.type]}, {name: n.name}]);
-  h += `<h1 class="title">${esc(n.name)}<small style="background:${TYPE_COLOR[n.type]}">${TYPE_DE[n.type]}</small></h1><p class="lead">${esc(lead)}</p>`;
-  h += `<div class="kpis"><div class="kpi"><b>${docs.length}</b>Dokumente</div><div class="kpi"><b>${docs.reduce((a, x) => a + (x.e.segments || 0), 0)}</b>Segmente</div><div class="kpi"><b>${claims.length}</b>Kernaussagen</div><div class="kpi"><b>${explains.size}</b>Folgen mit Kapitel dazu</div></div>`;
+  const pages = docs.filter(x => !isVideo(x.doc)), eps = docs.filter(x => isVideo(x.doc));
+  let h = crumbs(isP ? [{name: 'Personen', href: vHref('personen')}, {name: n.name}] : [{name: 'Themen', href: vHref('themen')}].concat(bucket ? [{name: bucket.name, href: href(bucket.id)}] : []).concat([{name: n.name}]));
+  h += `<span class="kicker" style="--c:${TYPE_COLOR[n.type]}">${TYPE_DE[n.type]}</span><h1 class="title">${esc(n.name)}</h1><p class="lead">${esc(lead)}</p>`;
+  h += `<div class="meta" style="margin:0 0 10px"><span>${docs.length} Dokumente</span><span>${docs.reduce((a, x) => a + (x.e.segments || 0), 0)} Abschnitte</span><span>${claims.length} Kernaussagen</span>${isP ? '' : `<span>${explains.size} Folgen mit Kapitel dazu</span>`}</div>`;
   const slug = n.id.replace(/^(topic|tool):/, '');
   const isTT = n.type === 'Topic' || n.type === 'Tool';
   if (isTT && !claims.length && docs.length) {
@@ -496,20 +771,22 @@ function renderConcept(n) {
       ? `<div class="note"><b>Keine Kernaussagen zu diesem Thema gefunden.</b> ${evaluated} von ${docs.length} Dokumenten sind ausgewertet, das Modell hat dort keine Aussage diesem Thema zugeordnet. Die Stellen unter „Alle Dokumente" führen trotzdem ins Transkript.</div>`
       : `<div class="note"><b>Noch nicht ausgewertet.</b> Keines der ${docs.length} Dokumente zu diesem Thema ist bisher durch die Extraktion gelaufen (${G.meta.episodes_with_claims} von ${G.meta.episodes} Folgen sind es). Die Stellen unter „Alle Dokumente" führen ins Transkript, Kernaussagen fehlen noch.</div>`;
   }
-  h += isTT ? `<div class="meta" style="margin:4px 0 8px">Für Agenten und Werkzeuge: <a href="library/${slug}.md">Markdown</a> · <a href="library/${slug}.json">JSON</a> · <a href="thema/${slug}.html">Landingpage ohne JavaScript</a> · <a href="thema/${slug}.html" title="Diese Adresse teilen, sie zeigt Vorschaubild und Beschreibung">Teilen: thema/${slug}.html</a></div>` : '';
-  h += `<div><a class="btn" href="${'graph.html#' + new URLSearchParams({n: n.id, f: n.id}).toString()}">⌖ Im Graph öffnen</a><a class="btn" href="${'#' + new URLSearchParams({ask: 'said', a: n.name}).toString()}">Was wurde dazu gesagt?</a><a class="btn" href="${'#' + new URLSearchParams({ask: 'who', a: n.name}).toString()}">Wer erklärt das?</a></div>`;
-  if (rel.length) h += `<h2>${n.type === 'Person' ? 'Themen dieser Person' : 'Verwandte Themen'}<span class="sub">${n.type === 'Person' ? 'nach Dokumenten, in denen sie dabei ist' : 'nach gemeinsamen Segmenten'}</span></h2><div class="carousel">${rel.map(x => conceptCard(x.o, x.docs ? null : x.w, claimsOf(x.o.id)[0]?.name)).join('')}</div>`;
-  if (typed.length) h += `<h2>Beziehungen mit Quellenstelle<span class="sub">automatisch extrahiert, je aus einer Kernaussage</span></h2><ul class="list">${typed.map(e => { const a = byId.get(e.s), bb = byId.get(e.t), d = byId.get(e.doc_id); return `<li>${nodeA(a, 't')} <span class="badge">${REL[e.type]}</span> ${nodeA(bb, 't')}<div class="m">${esc(e.ev)}${d ? ' · <a href="' + href(d.id) + '">' + esc(d.name) + '</a>' : ''}</div></li>`; }).join('')}</ul>`;
+  h += `<div><a class="btn" href="${askHref('said', n.name)}">Was wurde dazu gesagt?</a>${isP ? '' : `<a class="btn" href="${askHref('who', n.name)}">Wer erklärt das?</a>`}<a class="btn" href="${'graph.html#' + new URLSearchParams({n: n.id, f: n.id}).toString()}">Im Graph öffnen</a></div>`;
+  h += isTT ? `<p class="meta">Für Agenten und Werkzeuge: <a class="lnk" href="library/${slug}.md">Markdown</a> · <a class="lnk" href="library/${slug}.json">JSON</a> · <a class="lnk" href="thema/${slug}.html" title="Diese Adresse teilen, sie zeigt Vorschaubild und Beschreibung">Landingpage zum Teilen</a></p>` : '';
+  h += `<div style="margin-top:14px">${filterBar()}</div>`;
   h += claimsSection(claims);
-  if (eps.length) h += `<h2>Folgen<span class="sub">${eps.length} · nach Gewicht: Stellen × Anteil</span></h2><div class="carousel">${eps.slice(0, 12).map(x => docCard(x.doc, x.e, {explains: explains.has(x.doc.id)})).join('')}</div>`;
-  h += `<h2>${n.type === 'Person' ? 'Dabei in' : 'Alle Dokumente mit Stellen'}</h2><ul class="list">${docs.slice(0, 60).map(x => docRow(x.doc, n.type === 'Person' ? null : x.e, explains, n.type === 'Person' ? null : n.id, null, x.role)).join('') || '<li class="empty">keine im Zeitraum</li>'}</ul>`;
-  if (pages.length) h += `<h2>Seiten der Kitchen dazu</h2><div class="grid">${pages.slice(0, 8).map(x => docCard(x.doc, x.e)).join('')}</div>`;
-  if (persons.size) h += `<h2>Personen</h2><div class="chips">${[...persons.entries()].sort((a, b) => b[1] - a[1]).map(([pid, c]) => `<a class="chip" href="${href(pid)}">${esc(byId.get(pid).name)} <span class="cnt" style="color:#6B6B6B">${c}</span></a>`).join('')}</div>`;
+  if (eps.length) h += `<section class="block" aria-label="Folgen">${blockHead('Folgen', eps.length, '', 'var(--accent)')}<p class="meta" style="margin:-8px 0 14px">${isP ? 'neueste zuerst' : 'nach Gewicht: Stellen mal Anteil'}</p><div class="cards">${eps.slice(0, 8).map(x => docCard(x.doc, isP ? null : x.e, {explains: explains.has(x.doc.id), lines: 2})).join('')}</div></section>`;
+  if (pages.length) h += `<section class="block" aria-label="Beiträge und Seiten">${blockHead('Beiträge und Seiten', pages.length, '', KIND_COLOR.Post)}<div class="cards">${pages.slice(0, 8).map(x => docCard(x.doc, x.e, {lines: 2})).join('')}</div></section>`;
+  if (rel.length) h += `<h2 class="sub-h">${isP ? 'Themen dieser Person' : 'Verwandte Themen'}<span class="s">${isP ? 'nach Dokumenten, in denen sie dabei ist' : 'nach gemeinsamen Abschnitten'}</span></h2><div class="tgrid">${rel.map(x => conceptCard(x.o, x.docs ? null : x.w, claimsOf(x.o.id)[0]?.name)).join('')}</div>`;
+  if (typed.length) h += `<h2 class="sub-h">Beziehungen mit Quellenstelle<span class="s">automatisch extrahiert, je aus einer Kernaussage</span></h2><ul class="list">${typed.map(e => { const a = byId.get(e.s), bb = byId.get(e.t), d = byId.get(e.doc_id); return `<li>${nodeA(a, 't')} <span class="badge">${REL[e.type]}</span> ${nodeA(bb, 't')}<div class="m">${esc(e.ev)}${d ? ' · <a href="' + href(d.id) + '">' + esc(d.name) + '</a>' : ''}</div></li>`; }).join('')}</ul>`;
+  h += `<h2 class="sub-h">${isP ? 'Dabei in' : 'Alle Dokumente mit Stellen'}<span class="s">${docs.length}</span></h2><ul class="list">${docs.slice(0, 60).map(x => docRow(x.doc, isP ? null : x.e, explains, isP ? null : n.id, null, x.role)).join('') || '<li class="empty">keine im Zeitraum</li>'}</ul>`;
+  if (persons.size) h += `<h2 class="sub-h">Personen</h2><div class="chips">${[...persons.entries()].sort((a, b) => b[1] - a[1]).map(([pid, c]) => `<a class="chip" href="${href(pid)}" style="--c:var(--n-person)"><span class="dot" aria-hidden="true"></span>${esc(byId.get(pid).name)} <span class="n">${c}</span></a>`).join('')}</div>`;
   h += sparkline(n.id);
   $('#page').innerHTML = h; bindClaims(claims); bindEvidence(n.id);
 }
 
 async function renderDoc(d) {
+  const k = kindOf(d), vid = isVideo(d);
   const ments = (G.out.get(d.id) || []).filter(e => e.type === 'MENTIONS').map(e => ({n: byId.get(e.t), e})).filter(x => x.n).sort((a, b) => b.e.w - a.e.w);
   const explains = (G.out.get(d.id) || []).filter(e => e.type === 'EXPLAINS').map(e => ({n: byId.get(e.t), ev: e.ev})).filter(x => x.n);
   const persons = speakers(d.id);
@@ -519,53 +796,60 @@ async function renderDoc(d) {
   const mine = new Map(ments.filter(x => (x.e.share || 0) >= 0.1).map(x => [x.n.id, x.e.share]));
   const relDocs = new Map();
   for (const [cid, sh] of mine) for (const e of (G.in.get(cid) || [])) if (e.type === 'MENTIONS' && e.s !== d.id && isDoc(byId.get(e.s)) && docActive(byId.get(e.s)) && (e.share || 0) >= 0.1) relDocs.set(e.s, (relDocs.get(e.s) || 0) + sh * e.share);
-  const relSorted = [...relDocs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => byId.get(x[0]));
-  let h = crumbs([bucket ? {name: bucket.name, href: href(bucket.id)} : {name: d.source === 'markdown' ? 'Seiten' : 'Folgen'}, {name: d.name}]);
-  h += `<div class="two"><div><h1 class="title" style="font-size:28px">${esc(d.name)}${d.source === 'markdown' ? '<small style="background:var(--n-page)">Seite</small>' : ''}</h1>`;
-  h += `<div class="meta">${d.format ? esc(d.format) + ' · ' : ''}${fmtD(d.published)}${d.source === 'markdown' ? ' (Dateistand)' : ''}${d.duration_s ? ' · ' + Math.round(d.duration_s / 60) + ' min' : ''} · ${(d.lang || '').toUpperCase()} ${covBadge(d)}</div>`;
-  h += `<p class="lead">${esc(d.summary || d.desc)}</p><div><a class="btn primary" target="_blank" rel="noopener" href="${esc(d.url)}">${d.source === 'markdown' ? '📄 Seite öffnen' : '▶ Auf YouTube'}</a><a class="btn" href="${'graph.html#' + new URLSearchParams({n: d.id}).toString()}">⌖ Im Graph</a></div>`;
-  if (persons.length) h += `<h2>Gespräch</h2><div class="chips">${persons.map(x => `<a class="chip" href="${href(x.p.id)}">${esc(x.p.name)} <span style="color:#6B6B6B">${x.role === 'host' ? 'Host' : 'Gast'}</span></a>`).join('')}</div>`;
-  h += `</div><div>${isVideo(d) ? `<a target="_blank" rel="noopener" href="${esc(d.url)}" style="display:flex;flex-direction:column;gap:6px;aspect-ratio:16/9;align-items:center;justify-content:center;background:var(--bg-soft);border-radius:12px;box-shadow:var(--shadow);color:var(--ink-mute);text-decoration:none"><span style="font-size:40px" aria-hidden="true">▶</span><span>Video auf YouTube ansehen</span></a>` : ''}</div></div>`;
-  h += `<h2>Themen in diesem Dokument</h2><div class="chips">${ments.slice(0, 20).map(x => `<a class="chip" href="${href(x.n.id)}" style="border-left:3px solid ${TYPE_COLOR[x.n.type]}">${esc(x.n.name)} <span style="color:#6B6B6B">${x.e.segments}</span></a>`).join('')}</div>`;
-  if (explains.length) h += `<h2>Erklärt<span class="sub">Kapitel oder Titel nennt das Thema</span></h2><ul class="list">${explains.map(x => `<li>${nodeA(x.n, 't')}<div class="m">${esc(x.ev)}</div></li>`).join('')}</ul>`;
-  h += claimsSection(claims, 'Kernaussagen dieser Folge');
-  h += `<h2>${d.source === 'markdown' ? 'Abschnitte' : 'Kapitel und Segmente'}<span class="sub">mit Themen je Abschnitt</span></h2><div id="doc-segs" class="empty">lädt …</div>`;
-  if (relSorted.length) h += `<h2>Verwandte Dokumente<span class="sub">gemeinsame Themen</span></h2><div class="carousel">${relSorted.map(x => docCard(x)).join('')}</div>`;
+  const relSorted = [...relDocs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => byId.get(x[0]));
+  const desc = cleanDesc(d);
+  let h = crumbs([{name: KIND_PL[k], href: vHref('neu', {k})}].concat(bucket ? [{name: bucket.name, href: href(bucket.id)}] : []).concat([{name: d.name}]));
+  h += `<div class="doc-head"><div><span class="kicker" style="--c:${KIND_COLOR[k]}">${esc(KIND_LABEL[k])}${d.format && vid ? ' · ' + esc(d.format) : ''}</span><h1 class="title">${esc(d.name)}</h1>`;
+  h += `<div class="meta">${[fmtD(d.published) + (!vid && d.published ? '' : ''), d.duration_s ? Math.round(d.duration_s / 60) + ' min' : '', (d.lang || '').toUpperCase()].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}${covBadge(d)}</div>`;
+  if (desc) h += `<p class="lead">${esc(desc)}</p>`;
+  h += `<div><a class="btn primary" target="_blank" rel="noopener" href="${esc(d.url)}">${vid ? '▶ ' : ''}${esc(KIND_GO[k] || 'Zum Beitrag')} ↗</a><a class="btn" href="${'graph.html#' + new URLSearchParams({n: d.id}).toString()}">Im Graph</a></div>`;
+  if (persons.length) h += `<div class="chips" style="margin-top:14px" aria-label="Im Gespräch">${persons.map(x => `<a class="chip" href="${href(x.p.id)}" style="--c:var(--n-person)"><span class="dot" aria-hidden="true"></span>${esc(x.p.name)} <span class="n">${x.role === 'host' ? 'Host' : 'Gast'}</span></a>`).join('')}</div>`;
+  h += `</div><a href="${esc(d.url)}" target="_blank" rel="noopener" aria-label="${esc(KIND_GO[k] || 'Zum Beitrag')}: ${esc(d.name)} (öffnet neues Fenster)">${pic(d, {eager: true})}</a></div>`;
+  if (ments.length) h += `<h2 class="sub-h">Themen in diesem Dokument</h2><div class="chips">${ments.slice(0, 20).map(x => `<a class="chip" href="${href(x.n.id)}" style="--c:${TYPE_COLOR[x.n.type]}"><span class="dot" aria-hidden="true"></span>${esc(x.n.name)} <span class="n">${x.e.segments}</span></a>`).join('')}</div>`;
+  if (explains.length) h += `<h2 class="sub-h">Erklärt<span class="s">Kapitel oder Titel nennt das Thema</span></h2><ul class="list">${explains.map(x => `<li>${nodeA(x.n, 't')}<div class="m">${esc(x.ev)}</div></li>`).join('')}</ul>`;
+  h += claimsSection(claims, vid ? 'Kernaussagen dieser Folge' : 'Kernaussagen');
+  h += `<h2 class="sub-h" id="abschnitte">${vid ? 'Kapitel und Transkript' : 'Abschnitte'}<span class="s">mit Themen je Abschnitt</span></h2><div id="doc-segs" class="empty">lädt …</div>`;
+  if (relSorted.length) h += `<section class="block" aria-label="Verwandt">${blockHead('Verwandte Folgen und Beiträge', null, '', 'var(--ink)')}<div class="cards">${relSorted.map(x => docCard(x, null, {lines: 2})).join('')}</div></section>`;
   $('#page').innerHTML = h; bindClaims(claims);
   await ensureSegs();
   const ss = segsByDoc.get(d.id) || [];
-  let last = null, out = '';
+  let last = null, out = '', toc = [], i = 0;
   for (const s of ss) {
     if (s.h && s.h !== last) {
       const tags = new Map(); for (const x of ss.filter(z => z.h === s.h)) for (const m of x.m) tags.set(m[0], (tags.get(m[0]) || 0) + m[1]);
       const topTags = [...tags.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id]) => byId.get(id)).filter(Boolean);
-      out += `<div style="margin:14px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><b>${s.s != null ? `<a class="ts" target="_blank" rel="noopener" href="${deepLink(d, s.s)}" style="font-family:var(--mono);font-size:11px;margin-right:6px">▶ ${fmtT(s.s)}</a>` : ''}${esc(s.h)}</b>${topTags.map(n => `<a class="chip" href="${href(n.id)}" style="padding:1px 7px;font-size:11px">${esc(n.name)}</a>`).join('')}</div>`;
+      const aid = 'abs-' + (++i);
+      toc.push({aid, h: s.h, s: s.s});
+      out += `<h3 class="sect-h" id="${aid}">${s.s != null ? `<a class="ts" target="_blank" rel="noopener" href="${deepLink(d, s.s)}" aria-label="Video ab ${fmtT(s.s)} öffnen">▶ ab ${fmtT(s.s)}</a>` : ''}${esc(s.h)}${topTags.map(n => `<a class="chip sm" href="${href(n.id)}">${esc(n.name)}</a>`).join('')}</h3>`;
       last = s.h;
     }
-    out += segHtml(d, s);
+    out += segHtml(d, s, null, false, true);
   }
-  const box = $('#doc-segs'); if (box) { box.className = ''; box.innerHTML = out || '<span class="empty">kein Transkript</span>'; }
+  const tocHtml = toc.length > 2 ? `<nav aria-label="Inhalt"><ol class="toc">${toc.map(t => `<li>${t.s != null ? `<a class="ts" target="_blank" rel="noopener" href="${deepLink(d, t.s)}" aria-label="Video ab ${fmtT(t.s)} öffnen">▶ ${fmtT(t.s)}</a>` : ''}<a class="in" href="#${t.aid}" data-jump="${t.aid}">${esc(t.h)}</a></li>`).join('')}</ol></nav>` : '';
+  const box = $('#doc-segs');
+  if (box) {
+    box.className = ''; box.innerHTML = (tocHtml + out) || '<span class="empty">kein Transkript</span>';
+    box.querySelectorAll('a[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) { t.setAttribute('tabindex', '-1'); t.scrollIntoView({block: 'start'}); t.focus({preventScroll: true}); } });
+  }
 }
 
 function renderBucket(b) {
   const docs = neighbourDocs(b.id);
   const acc = new Map();
   for (const x of docs) for (const e of (G.out.get(x.doc.id) || [])) if (e.type === 'MENTIONS' && (e.share || 0) >= 0.08) { const n = byId.get(e.t); if (n && (n.type === 'Topic' || n.type === 'Tool')) acc.set(e.t, (acc.get(e.t) || 0) + 1); }
-  const concepts = [...acc.entries()].sort((a, b) => b[1] - a[1]).slice(0, 16);
-  let h = crumbs([{name: b.name}]);
-  h += `<h1 class="title">${esc(b.name)}<small style="background:${BUCKET_COLOR[b.bucket]}">Themenbereich</small></h1><p class="lead">${docs.length} Folgen im gewählten Zeitraum.</p>`;
-  h += `<h2>Themen in diesem Bereich</h2><div class="carousel">${concepts.map(([cid, c]) => conceptCard(byId.get(cid), null, claimsOf(cid)[0]?.name)).join('')}</div>`;
-  h += `<h2>Folgen<span class="sub">neueste zuerst</span></h2><div class="grid">${docs.map(x => docCard(x.doc)).join('')}</div>`;
+  const concepts = [...acc.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+  let h = crumbs([{name: 'Themen', href: vHref('themen')}, {name: b.name}]);
+  h += `<span class="kicker" style="--c:${BUCKET_COLOR[bkey(b)] || 'var(--n-bucket)'}">Themenbereich</span><h1 class="title">${esc(b.name)}</h1><p class="lead">${docs.length} Folgen im gewählten Zeitraum. Themenbereiche sind die redaktionelle Einteilung der Kitchen.</p>${filterBar()}`;
+  h += `<h2 class="sub-h">Themen in diesem Bereich</h2><div class="tgrid">${concepts.map(([cid]) => conceptCard(byId.get(cid), null, claimsOf(cid)[0]?.name)).join('')}</div>`;
+  h += `<section class="block" aria-label="Folgen">${blockHead('Folgen', docs.length, '', BUCKET_COLOR[bkey(b)])}<div class="cards">${docs.map(x => docCard(x.doc, null, {lines: 2})).join('')}</div></section>`;
   $('#page').innerHTML = h;
 }
 
-function renderPersonExtras(n) { return ''; }
-
-// ---------- Fragen ----------
-const byName = name => G.concepts.find(x => x.name.toLowerCase() === name.toLowerCase()) || G.concepts.find(x => x.name.toLowerCase().startsWith(name.toLowerCase()));
+// ---------- Fragen (Abfrage-Vorlagen) ----------
+const byName = name => G.concepts.find(x => x.name.toLowerCase() === name.toLowerCase()) || G.concepts.find(x => (x.aliases || []).some(a => a.toLowerCase() === name.toLowerCase())) || G.concepts.find(x => x.name.toLowerCase().startsWith(name.toLowerCase()));
 const gqlTime = () => timeRange === 'all' ? '' : `\n<span class="k">FILTER</span> d.published >= '${timeRange === 'm3' ? 'heute-3M' : timeRange === 'm12' ? 'heute-12M' : timeRange === '2024' ? '…' : timeRange + '-01-01'}'`;
 async function renderAsk(tpl, a, b, p) {
-  const A = byName(a); if (!A) { $('#page').innerHTML = crumbs([{name: 'Frage'}]) + `<p class="empty">„${esc(a)}" ist kein bekannter Knoten.</p>`; return; }
+  const A = byName(a); if (!A) { $('#page').innerHTML = crumbs([{name: 'Frage'}]) + `<h1 class="title">Frage</h1><p class="empty">„${esc(a)}" ist kein bekanntes Thema. <a class="lnk" href="${qHref(a)}">Als Volltext suchen</a></p>`; return; }
   if (tpl === 'both') await ensureSegs();   // nur diese Vorlage braucht die Segmente
   const explains = new Set((G.in.get(A.id) || []).filter(e => e.type === 'EXPLAINS').map(e => e.s));
   let title = '', gql = '', body = '', node2 = null;
@@ -573,97 +857,225 @@ async function renderAsk(tpl, a, b, p) {
     const docs = neighbourDocs(A.id).filter(x => explains.has(x.doc.id)); const byP = new Map();
     for (const x of docs) for (const s of speakers(x.doc.id)) (byP.get(s.p.id) || byP.set(s.p.id, []).get(s.p.id)).push(x);
     title = `Wer erklärt ${A.name}?`;
-    gql = `<span class="k">MATCH</span> (p:Person)-[:SPEAKS_IN]->(d:Document)-[:EXPLAINS]->(t {name: '${A.name}'})${gqlTime()}\n<span class="k">RETURN</span> p.name, count(d) <span class="k">AS</span> folgen <span class="k">ORDER BY</span> folgen <span class="k">DESC</span>`;
-    body = [...byP.entries()].sort((x, y) => y[1].length - x[1].length).map(([pid, xs]) => `<h2>${nodeA(byId.get(pid), 't')}<span class="sub">${xs.length} Folgen mit Kapitel dazu</span></h2><ul class="list">${xs.map(x => docRow(x.doc, x.e, explains, A.id)).join('')}</ul>`).join('') || '<p class="empty">Niemand mit einem Kapitel dazu im Zeitraum.</p>';
+    gql = `<span class="k">MATCH</span> (p:Person)-[:SPEAKS_IN]->(d:Document)-[:EXPLAINS]->(t {name: '${esc(A.name)}'})${gqlTime()}\n<span class="k">RETURN</span> p.name, count(d) <span class="k">AS</span> folgen <span class="k">ORDER BY</span> folgen <span class="k">DESC</span>`;
+    body = [...byP.entries()].sort((x, y) => y[1].length - x[1].length).map(([pid, xs]) => `<h2 class="sub-h">${nodeA(byId.get(pid), '')}<span class="s">${xs.length} Folgen mit Kapitel dazu</span></h2><ul class="list">${xs.map(x => docRow(x.doc, x.e, explains, A.id)).join('')}</ul>`).join('') || '<p class="empty">Niemand mit einem Kapitel dazu im Zeitraum.</p>';
   } else if (tpl === 'said') {
     const docs = neighbourDocs(A.id), claims = claimsOf(A.id);
     title = `Was wurde zu ${A.name} gesagt?`;
-    gql = `<span class="k">MATCH</span> (d:Document)-[m:MENTIONS]->(t {name: '${A.name}'})${gqlTime()}\n<span class="k">OPTIONAL MATCH</span> (c:Claim)-[:ABOUT]->(t)\n<span class="k">RETURN</span> d.title, d.published, m.segments, c.text <span class="k">ORDER BY</span> d.published <span class="k">DESC</span>`;
-    body = claimsSection(claims) + `<h2>Dokumente<span class="sub">${docs.length}</span></h2><ul class="list">${docs.slice(0, 40).map(x => docRow(x.doc, x.e, explains, A.id)).join('') || '<li class="empty">keine</li>'}</ul>`;
+    gql = `<span class="k">MATCH</span> (d:Document)-[m:MENTIONS]->(t {name: '${esc(A.name)}'})${gqlTime()}\n<span class="k">OPTIONAL MATCH</span> (c:Claim)-[:ABOUT]->(t)\n<span class="k">RETURN</span> d.title, d.published, m.segments, c.text <span class="k">ORDER BY</span> d.published <span class="k">DESC</span>`;
+    body = claimsSection(claims) + `<h2 class="sub-h">Dokumente<span class="s">${docs.length}</span></h2><ul class="list">${docs.slice(0, 40).map(x => docRow(x.doc, x.e, explains, A.id)).join('') || '<li class="empty">keine</li>'}</ul>`;
     setTimeout(() => bindClaims(claims), 0);
   } else if (tpl === 'both') {
-    const B = byName(b); if (!B) { $('#page').innerHTML = crumbs([{name: 'Frage'}]) + '<p class="empty">Zweites Thema fehlt oder unbekannt.</p>'; return; }
+    const B = byName(b); if (!B) { $('#page').innerHTML = crumbs([{name: 'Frage'}]) + '<h1 class="title">Frage</h1><p class="empty">Zweites Thema fehlt oder unbekannt.</p>'; return; }
     node2 = B.id;
     const inB = new Set(neighbourDocs(B.id).map(x => x.doc.id));
     const joint = neighbourDocs(A.id).filter(x => inB.has(x.doc.id)).map(x => ({x, n: (segsByDoc.get(x.doc.id) || []).filter(s => s.m.some(m => m[0] === A.id) && s.m.some(m => m[0] === B.id)).length})).filter(y => y.n > 0).sort((y, z) => z.n - y.n);
     title = `Was verbindet ${A.name} und ${B.name}?`;
-    gql = `<span class="k">MATCH</span> (a {name: '${A.name}'})<-[:MENTIONS]-(s:Segment)-[:MENTIONS]->(b {name: '${B.name}'}),\n      (d:Document)-[:HAS_SEGMENT]->(s)${gqlTime()}\n<span class="k">RETURN</span> d.title, count(s) <span class="k">AS</span> segmente <span class="k">ORDER BY</span> segmente <span class="k">DESC</span>`;
-    body = `<ul class="list">${joint.map(y => docRow(y.x.doc, {share: y.x.e.share, segments: y.n}, explains, A.id).replace('% der Segmente', '% · ' + y.n + ' gemeinsame Segmente')).join('') || '<li class="empty">kein gemeinsames Segment im Zeitraum</li>'}</ul>`;
+    gql = `<span class="k">MATCH</span> (a {name: '${esc(A.name)}'})<-[:MENTIONS]-(s:Segment)-[:MENTIONS]->(b {name: '${esc(B.name)}'}),\n      (d:Document)-[:HAS_SEGMENT]->(s)${gqlTime()}\n<span class="k">RETURN</span> d.title, count(s) <span class="k">AS</span> segmente <span class="k">ORDER BY</span> segmente <span class="k">DESC</span>`;
+    body = `<ul class="list">${joint.map(y => docRow(y.x.doc, {share: y.x.e.share, segments: y.n}, explains, A.id, B.id).replace('% der Abschnitte', '% · ' + y.n + ' gemeinsame Abschnitte')).join('') || '<li class="empty">kein gemeinsamer Abschnitt im Zeitraum</li>'}</ul>`;
   } else if (tpl === 'person') {
-    const P = byName(p); if (!P || P.type !== 'Person') { $('#page').innerHTML = crumbs([{name: 'Frage'}]) + '<p class="empty">Person fehlt oder unbekannt.</p>'; return; }
+    const P = byName(p); if (!P || P.type !== 'Person') { $('#page').innerHTML = crumbs([{name: 'Frage'}]) + '<h1 class="title">Frage</h1><p class="empty">Person fehlt oder unbekannt.</p>'; return; }
     const spoken = new Set(neighbourDocs(P.id).map(x => x.doc.id));
     const docs = neighbourDocs(A.id).filter(x => spoken.has(x.doc.id));
     title = `Was sagt ${P.name} zu ${A.name}?`;
-    gql = `<span class="k">MATCH</span> (p:Person {name: '${P.name}'})-[:SPEAKS_IN]->(d:Document)-[m:MENTIONS]->(t {name: '${A.name}'})${gqlTime()}\n<span class="k">RETURN</span> d.title, d.published, m.segments <span class="k">ORDER BY</span> d.published <span class="k">DESC</span>`;
+    gql = `<span class="k">MATCH</span> (p:Person {name: '${esc(P.name)}'})-[:SPEAKS_IN]->(d:Document)-[m:MENTIONS]->(t {name: '${esc(A.name)}'})${gqlTime()}\n<span class="k">RETURN</span> d.title, d.published, m.segments <span class="k">ORDER BY</span> d.published <span class="k">DESC</span>`;
     body = `<p class="lead">Dokumente, in denen ${esc(P.name)} dabei ist und ${esc(A.name)} vorkommt. Wer genau spricht, weiß das Transkript nicht.</p><ul class="list">${docs.map(x => docRow(x.doc, x.e, explains, A.id)).join('') || '<li class="empty">nichts im Zeitraum</li>'}</ul>`;
   } else {
-    const docs = neighbourDocs(A.id).sort((x, y) => (y.doc.published || '').localeCompare(x.doc.published || '')).slice(0, 15);
+    const docs = neighbourDocs(A.id).sort((x, y) => (y.doc.published || '').localeCompare(x.doc.published || '')).slice(0, 16);
     title = `Neuestes zu ${A.name}`;
-    gql = `<span class="k">MATCH</span> (d:Document)-[m:MENTIONS]->(t {name: '${A.name}'})${gqlTime()}\n<span class="k">RETURN</span> d.title, d.published <span class="k">ORDER BY</span> d.published <span class="k">DESC LIMIT</span> 15`;
-    body = `<div class="carousel">${docs.map(x => docCard(x.doc, x.e)).join('')}</div>`;
+    gql = `<span class="k">MATCH</span> (d:Document)-[m:MENTIONS]->(t {name: '${esc(A.name)}'})${gqlTime()}\n<span class="k">RETURN</span> d.title, d.published <span class="k">ORDER BY</span> d.published <span class="k">DESC LIMIT</span> 16`;
+    body = `<div class="cards" style="margin-top:14px">${docs.map(x => docCard(x.doc, x.e, {lines: 2})).join('')}</div>`;
   }
-  $('#page').innerHTML = crumbs([{name: 'Frage'}]) + `<h1 class="title" style="font-size:26px">${esc(title)}</h1><div class="gql">${gql}</div><div class="meta">So sähe die Frage als GQL gegen Graph in Fabric aus. Hier beantwortet sie der Browser aus graph.json. Diese Adresse ist der Link zur Antwort.</div>` + body;
+  $('#page').innerHTML = crumbs([{name: 'Frage'}]) + `<h1 class="title">${esc(title)}</h1><p class="meta" style="margin:0 0 10px"><span><a class="lnk" href="${href(A.id)}">Zur Themenseite ${esc(A.name)}</a></span><span><a class="lnk" href="${qHref(title)}">Als Suche mit Transkriptstellen</a></span></p>${filterBar()}<details><summary class="meta" style="cursor:pointer;display:list-item">So sähe die Frage als GQL gegen Graph in Fabric aus</summary><div class="gql">${gql}</div><p class="meta">Hier beantwortet sie der Browser aus graph.json. Diese Adresse ist der Link zur Antwort.</p></details>` + body;
   bindEvidence(A.id, node2);
 }
 
-// ---------- Suche ----------
-const qEl = $('#q'), sug = $('#suggest');
-qEl.addEventListener('input', () => {
-  const v = qEl.value.trim().toLowerCase(); if (v.length < 2) { sug.style.display = 'none'; return; }
-  const hits = [];
+// ---------- Suche: Antwortansicht ----------
+const STOP = new Set('wer was wie wo wann warum wieso weshalb welche welcher welches gibt es ist sind war wurde wurden werden wird hat haben hatte kann können sollte soll muss man ich du er sie wir ihr mir mich uns zu zum zur über von vom mit ohne für im in am an auf aus bei bis durch und oder aber auch noch nicht kein keine ein eine einen einem einer eines der die das den dem des dass denn dann so als wenn ob sagt sagen gesagt erklärt erklären erklärung meint denkt halten hält the a an of to is are what who how why does do and or for with on about'.split(' '));
+const norm = s => s.toLowerCase().replace(/[„“"'?!.,;:()]/g, ' ').replace(/\s+/g, ' ').trim();
+const wordRx = w => new RegExp('(^|[^a-z0-9äöüß])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9äöüß])', 'i');
+function parseQuery(q) {
+  const ql = norm(q);
+  const tokens = ql.split(' ').filter(Boolean);
+  let terms = tokens.filter(t => t.length > 1 && !STOP.has(t));
+  if (!terms.length) terms = tokens.filter(t => t.length > 1);
+  // Themen und Personen im Satz erkennen (Name oder Alias als ganzes Wort), längste zuerst
+  const found = [];
   for (const n of G.concepts) {
-    if (n.name.toLowerCase().includes(v)) { hits.push({n, k: TYPE_DE[n.type]}); continue; }
-    const al = (n.aliases || []).find(a => a.toLowerCase().includes(v));
-    if (al) hits.push({n, k: `${TYPE_DE[n.type]} · über „${al}"`, alias: true});
+    const names = [n.name, ...(n.aliases || [])].filter(x => x && x.length >= 2);
+    for (const nm of names) { const l = norm(nm); if (l.length >= 2 && wordRx(l).test(ql)) { found.push({n, len: l.length, via: nm !== n.name ? nm : null}); break; } }
   }
-  for (const d of G.docs) if (d.name.toLowerCase().includes(v) && docActive(d)) hits.push({n: d, k: d.source === 'markdown' ? 'Seite' : (d.format || 'Folge')});
-  hits.sort((a, b) => (a.n.name.toLowerCase().startsWith(v) ? 0 : a.alias ? 1 : 2) - (b.n.name.toLowerCase().startsWith(v) ? 0 : b.alias ? 1 : 2));
-  const terms = v.split(/\s+/).filter(t => t.length > 1);
-  const cl = G.claims.filter(c => { const d = byId.get(c.doc); if (!d || !docActive(d)) return false; const lt = (c.name + ' ' + (c.anchor || '')).toLowerCase(); return terms.every(t => lt.includes(t)); }).slice(0, 3);
-  sug.innerHTML = hits.slice(0, 8).map(h => `<a href="${href(h.n.id)}">${esc(h.n.name)}<span class="k">${h.k}</span></a>`).join('')
-    + cl.map(c => `<a href="${href(c.doc)}" style="font-size:12px">${esc(c.name.length > 90 ? c.name.slice(0, 88) + ' …' : c.name)}<span class="k">Kernaussage</span></a>`).join('')
-    + `<a href="#q=${encodeURIComponent(qEl.value.trim())}">Volltext: „${esc(qEl.value.trim())}"<span class="k">Enter</span></a>`;
-  sug.style.display = 'block';
-});
-qEl.addEventListener('keydown', e => { if (e.key === 'Enter') { location.hash = 'q=' + encodeURIComponent(qEl.value.trim()); sug.style.display = 'none'; } if (e.key === 'Escape') sug.style.display = 'none'; });
-document.addEventListener('click', e => { if (!e.target.closest('.searchbox')) sug.style.display = 'none'; });
-document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== qEl) { e.preventDefault(); qEl.focus(); } });
-async function renderSearch(q) {
+  found.sort((a, b) => b.len - a.len);
+  const detected = [], used = [];
+  for (const f of found) { const l = norm(f.via || f.n.name); if (used.some(u => u.includes(l))) continue; used.push(l); detected.push(f); }
+  let intent = null;
+  if (/^(wer|who)\b/.test(ql)) intent = 'who';
+  else if (/^was (sagt|meint|denkt|hält)\b/.test(ql) && detected.some(f => f.n.type === 'Person')) intent = 'person';
+  else if (/^(was|wie|warum|wieso|wann|welche|what|how|why)\b/.test(ql)) intent = 'said';
+  return {ql, terms, detected, intent, question: !!intent || /\?\s*$/.test(q)};
+}
+const hitCount = (lt, terms) => terms.reduce((a, t) => a + (lt.includes(t) ? 1 : 0), 0);
+async function renderSearch(q, k) {
+  $('#page').innerHTML = crumbs([{name: 'Suche'}]) + `<h1 class="title">„${esc(q)}"</h1><div class="skel" style="width:60%"></div><div class="skel" style="width:75%"></div>`;
   await ensureSegs();
-  const terms = q.toLowerCase().split(/\s+/).filter(t => t.length > 1);
-  const ql = q.toLowerCase();
-  // 1. Konzepte, auch über Aliase (PBI, RLS, Power DI, Fabrik ...)
-  const direct = G.concepts.filter(n => n.name.toLowerCase() === ql || n.name.toLowerCase().includes(ql) || (n.aliases || []).some(a => a.toLowerCase() === ql));   // exakter Alias (PBI, RLS) zählt wie der Name
-  const viaAlias = G.concepts.filter(n => !direct.includes(n) && (n.aliases || []).some(a => a.toLowerCase() === ql || (ql.length >= 3 && a.toLowerCase().includes(ql))));
-  // 2. Kernaussagen (Aussage oder Transkript-Anker enthält alle Wörter)
-  const claims = G.claims.filter(c => { const d = byId.get(c.doc); if (!d || !docActive(d)) return false; const lt = (c.name + ' ' + (c.anchor || '')).toLowerCase(); return terms.every(t => lt.includes(t)); })
-    .sort((a, b) => ((byId.get(b.doc) || {}).published || '').localeCompare((byId.get(a.doc) || {}).published || ''));
-  // 3. Transkriptstellen: erst UND, sonst ODER mit Rangfolge nach Treffermenge
-  const active = segs.filter(s => { const d = byId.get(s.d); return d && docActive(d); });
-  let hits = active.filter(s => { const lt = s.t.toLowerCase(); return terms.every(t => lt.includes(t)); });
-  let mode = 'und';
-  if (!hits.length && terms.length > 1) {
-    hits = active.map(s => { const lt = s.t.toLowerCase(); return [s, terms.filter(t => lt.includes(t)).length]; }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 300).map(x => x[0]);
-    mode = 'oder';
+  const P = parseQuery(q), terms = P.terms, kf = k && KINDS.includes(k) ? k : null;
+  const ql = P.ql;
+  const topicD = P.detected.filter(f => f.n.type !== 'Person').map(f => f.n), personD = P.detected.filter(f => f.n.type === 'Person').map(f => f.n);
+  const detIds = new Set(P.detected.map(f => f.n.id));
+  // Themen, die zum Suchwort passen (auch über Aliase wie PBI, RLS, Fabrik)
+  const direct = G.concepts.filter(n => !detIds.has(n.id) && ql.length >= 3 && (n.name.toLowerCase().includes(ql) || (n.aliases || []).some(a => a.toLowerCase() === ql)));
+  const viaAlias = G.concepts.filter(n => !detIds.has(n.id) && !direct.includes(n) && ql.length >= 3 && (n.aliases || []).some(a => a.toLowerCase().includes(ql)));
+  const kindOk = d => !kf || kindOf(d) === kf;
+  // 1. Kernaussagen: alle Wörter oder über ein erkanntes Thema
+  const scoredClaims = [];
+  for (const c of G.claims) {
+    const d = byId.get(c.doc); if (!d || !docActive(d)) continue;
+    const lt = (c.name + ' ' + (c.anchor || '')).toLowerCase();
+    const hc = terms.length ? hitCount(lt, terms) : 0;
+    const about = (G.claimAbout.get(c.id) || []).some(id => detIds.has(id));
+    const all = terms.length && hc === terms.length;
+    if (!all && !about) continue;
+    scoredClaims.push({c, d, sc: (terms.length ? hc / terms.length : 0) * 2 + (about ? 2 : 0) + (c.precision === 'word' ? .4 : 0) + (c.kind === 'fact' || c.kind === 'recommendation' ? .2 : 0)});
   }
-  const byDoc = new Map(); for (const s of hits) (byDoc.get(s.d) || byDoc.set(s.d, []).get(s.d)).push(s);
-  const docsSorted = [...byDoc.entries()].sort((a, b) => b[1].length - a[1].length);
-  const cnt = new Map(); for (const s of hits) for (const m of s.m) cnt.set(m[0], (cnt.get(m[0]) || 0) + 1);
-  const topC = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, c]) => [byId.get(id), c]).filter(x => x[0]);
-  let h = crumbs([{name: 'Suche'}]) + `<h1 class="title" style="font-size:26px">„${esc(q)}"</h1><div class="meta">${claims.length} Kernaussagen · ${hits.length} Stellen in ${byDoc.size} Dokumenten${mode === 'oder' ? ' (kein Abschnitt enthält alle Wörter, gezeigt werden die mit den meisten Treffern)' : ''} · Zeitraum ${timeRange === 'all' ? 'alle' : timeRange}</div>`;
-  if (direct.length || viaAlias.length) h += `<div class="chips" style="margin:10px 0">${direct.slice(0, 6).map(n => `<a class="chip on" href="${href(n.id)}">${esc(n.name)} <span style="color:#6B6B6B">${TYPE_DE[n.type]}</span></a>`).join('')}${viaAlias.slice(0, 6).map(n => `<a class="chip" href="${href(n.id)}" title="Gefunden über den Alias „${esc((n.aliases || []).find(a => a.toLowerCase().includes(ql)) || '')}"">${esc(n.name)} <span style="color:#6B6B6B">Meintest du?</span></a>`).join('')}</div>`;
-  if (!claims.length && !hits.length && !direct.length && !viaAlias.length) {
+  scoredClaims.sort((a, b) => b.sc - a.sc || (b.d.published || '').localeCompare(a.d.published || ''));
+  // 2. Transkript- und Textstellen: erst alle Wörter, sonst die meisten, erkannte Themen zählen mit
+  const active = segs.filter(s => { const d = byId.get(s.d); return d && docActive(d); });
+  let mode = 'und';
+  const scoreSeg = s => { const hc = hitCount(s.lt, terms); const ment = s.m.some(m => detIds.has(m[0])) ? 1 : 0; return {s, hc, sc: hc + ment * 1.5}; };
+  let segHits = terms.length ? active.map(scoreSeg).filter(x => x.hc === terms.length) : [];
+  if (!segHits.length && terms.length > 1) { segHits = active.map(scoreSeg).filter(x => x.hc >= Math.max(1, terms.length - 1) || (x.hc >= 1 && x.sc > x.hc)).sort((a, b) => b.sc - a.sc).slice(0, 400); mode = 'oder'; }
+  segHits.sort((a, b) => b.sc - a.sc || ((b.s.s != null) - (a.s.s != null)));
+  // 3. Dokumente: Titel, Beschreibung, Stellen, Thema
+  const segByDoc = new Map(); for (const x of segHits) (segByDoc.get(x.s.d) || segByDoc.set(x.s.d, []).get(x.s.d)).push(x);
+  const docScores = [];
+  for (const d of G.docs) {
+    if (!docActive(d)) continue;
+    const tl = d.name.toLowerCase(), dl = (cleanDesc(d) + ' ' + (d.tags || []).join(' ') + ' ' + (d.guest || '')).toLowerCase();
+    const th = terms.length ? hitCount(tl, terms) : 0, dh = terms.length ? hitCount(dl, terms) : 0;
+    const sh = (segByDoc.get(d.id) || []).length;
+    const share = (G.out.get(d.id) || []).filter(e => e.type === 'MENTIONS' && detIds.has(e.t)).reduce((a, e) => a + (e.share || 0), 0);
+    const spk = personD.length && speakers(d.id).some(x => detIds.has(x.p.id)) ? 1 : 0;
+    const titleAll = terms.length && th === terms.length, descAll = terms.length && hitCount(tl + ' ' + dl, terms) === terms.length;
+    if (!titleAll && !descAll && !sh && share < .05 && !spk) continue;
+    docScores.push({d, hits: sh, sc: (titleAll ? 6 : th) + (descAll ? 2 : dh * .5) + Math.min(sh, 8) * .6 + share * 8 + spk * 3});
+  }
+  docScores.sort((a, b) => b.sc - a.sc || (b.d.published || '').localeCompare(a.d.published || ''));
+  // Zählung je Art (vor dem Art-Filter), dann filtern
+  const kc = new Map(); for (const x of docScores) kc.set(kindOf(x.d), (kc.get(kindOf(x.d)) || 0) + 1);
+  const claimsF = scoredClaims.filter(x => kindOk(x.d)), segsF = segHits.filter(x => kindOk(byId.get(x.s.d))), docsF = docScores.filter(x => kindOk(x.d));
+  const segDocs = new Set(segsF.map(x => x.s.d));
+  const markTerms = terms.concat(P.detected.map(f => f.n.name));
+
+  let h = crumbs([{name: 'Suche'}]) + `<h1 class="title">„${esc(q)}"</h1>`;
+  h += `<p class="meta" style="margin:0 0 6px"><span>${claimsF.length} Kernaussagen</span><span>${segsF.length} Stellen in ${segDocs.size} Dokumenten</span><span>${docsF.length} Folgen und Beiträge</span>${timeRange !== 'all' ? `<span>Zeitraum ${esc(timeRange)}</span>` : ''}</p>`;
+  if (!scoredClaims.length && !segHits.length && !docScores.length && !direct.length && !viaAlias.length && !P.detected.length) {
     const pre = terms.filter(t => t.length >= 3).map(t => t.slice(0, 3));
     const near = G.concepts.filter(n => pre.some(p => n.name.toLowerCase().startsWith(p) || (n.aliases || []).some(a => a.toLowerCase().startsWith(p)))).slice(0, 8);
-    h += `<div class="note"><b>Dazu gibt es in der Daten-WG keine Stelle.</b> Die Library kennt ${G.meta.episodes} Folgen und ${G.meta.pages} Seiten; das Thema kommt darin nicht vor, oder es heißt anders. ${near.length ? 'Ähnlich geschrieben: ' + near.map(n => `<a href="${href(n.id)}">${esc(n.name)}</a>`).join(', ') + '.' : ''} Alle Themen stehen links im Baum und in der <a href="library/index.md">Themenliste</a>.</div>`;
-    $('#page').innerHTML = h; return;
+    h += `<div class="note"><b>Dazu gibt es in der Daten-WG keine Stelle.</b> Die Library kennt ${G.meta.episodes} Folgen und ${G.docs.length - G.meta.episodes} Beiträge und Seiten; das Thema kommt darin nicht vor, oder es heißt anders. ${near.length ? 'Ähnlich geschrieben: ' + near.map(n => `<a href="${href(n.id)}">${esc(n.name)}</a>`).join(', ') + '.' : ''} Alle Themen stehen unter <a href="${vHref('themen')}">Themen</a> und in der <a href="library/index.md">Themenliste</a>.${timeRange !== 'all' || sources.size !== 2 || onlyClaims ? ` Es ist ein Filter aktiv: <a href="${'#' + new URLSearchParams({q}).toString()}">ohne Filter suchen</a>.` : ''}</div>`;
+    $('#page').innerHTML = h; announce(`Keine Treffer für ${q}`); return;
   }
-  if (claims.length) h += `<h2>Kernaussagen<span class="sub">${claims.length} · neueste zuerst · automatisch extrahiert</span></h2><div id="claims">${claims.slice(0, 12).map(claimHtml).join('')}</div>`;
-  if (topC.length) h += `<h2 style="font-size:16px">Themen in den Treffern</h2><div class="chips" style="margin:6px 0 10px">${topC.map(([n, c]) => `<a class="chip" href="${href(n.id)}">${esc(n.name)} <span style="color:#6B6B6B">${c}</span></a>`).join('')}</div>`;
-  if (docsSorted.length) h += `<h2>Stellen im Transkript<span class="sub">${hits.length} in ${byDoc.size} Dokumenten</span></h2>`;
-  for (const [docId, ss] of docsSorted.slice(0, 30)) { const d = byId.get(docId); h += `<h2 style="font-size:16px"><a href="${href(docId)}">${esc(d.name)}</a><span class="sub">${ss.length} · ${fmtD(d.published)}</span></h2>${ss.slice(0, 3).map(s => segHtml(d, s, terms)).join('')}`; }
+  // Kurzantwort aus dem Graph
+  const A = topicD[0], Pp = personD[0];
+  if (A || Pp) {
+    let ans = '';
+    if (P.intent === 'who' && A) {
+      const ex = new Set((G.in.get(A.id) || []).filter(e => e.type === 'EXPLAINS').map(e => e.s)); const byP = new Map();
+      for (const x of neighbourDocs(A.id)) { if (!ex.has(x.doc.id)) continue; for (const s of speakers(x.doc.id)) byP.set(s.p.id, (byP.get(s.p.id) || 0) + 1); }
+      const ps = [...byP.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+      ans = `<span class="kicker">Kurz beantwortet</span><span class="hl">Wer erklärt ${esc(A.name)}?</span><p>${ps.length ? `Mit eigenem Kapitel zu ${esc(A.name)} sind dabei:` : `Kein Kapitel nennt ${esc(A.name)} im Titel. Die Stellen unten zeigen, wo darüber gesprochen wird.`}</p>${ps.length ? `<div class="chips">${ps.map(([pid, c]) => `<a class="chip" href="${href(pid)}" style="--c:var(--n-person)"><span class="dot" aria-hidden="true"></span>${esc(byId.get(pid).name)} <span class="n">${c} ${c === 1 ? 'Folge' : 'Folgen'}</span></a>`).join('')}</div>` : ''}<p style="margin-top:10px"><a class="lnk" href="${askHref('who', A.name)}">Alle Folgen mit Kapitel dazu</a> · <a class="lnk" href="${href(A.id)}">Themenseite ${esc(A.name)}</a></p>`;
+    } else if (P.intent === 'person' && A && Pp) {
+      ans = `<span class="kicker">Kurz beantwortet</span><span class="hl">${esc(Pp.name)} und ${esc(A.name)}</span><p>Die Library weiß, in welchen Folgen ${esc(Pp.name)} dabei ist und ${esc(A.name)} vorkommt, nicht wer genau spricht.</p><p><a class="lnk" href="${askHref('person', A.name, '', Pp.name)}">Folgen mit ${esc(Pp.name)} zu ${esc(A.name)}</a> · <a class="lnk" href="${href(Pp.id)}">Personenseite</a></p>`;
+    } else {
+      const X = A || Pp, nc = claimsOf(X.id).length, nd = docCount(X.id);
+      const via = P.detected.find(f => f.n === X)?.via;
+      ans = `<span class="kicker" style="--c:${TYPE_COLOR[X.type]}">${TYPE_DE[X.type]}${via ? ` · erkannt über „${esc(via)}"` : ''}</span><a href="${href(X.id)}"><span class="hl">${esc(X.name)}</span></a><p>${nd} Dokumente${nc ? `, ${nc} Kernaussagen` : ''}. ${X.type === 'Person' ? 'Die Personenseite zeigt alle Folgen und Themen.' : 'Die Themenseite bündelt Kernaussagen, Folgen, Stellen und verwandte Themen.'}</p><p><a class="btn primary" href="${href(X.id)}">${X.type === 'Person' ? 'Zur Personenseite' : 'Zur Themenseite'}</a>${X.type !== 'Person' ? `<a class="btn" href="${askHref('who', X.name)}">Wer erklärt das?</a>` : ''}</p>`;
+    }
+    const more = P.detected.slice(1).map(f => f.n);
+    if (more.length) ans += `<p class="meta">Ebenfalls erkannt: ${more.map(n => `<a class="lnk" href="${href(n.id)}">${esc(n.name)}</a>`).join(', ')}</p>`;
+    h += `<div class="answer">${ans}</div>`;
+  }
+  if (direct.length || viaAlias.length) h += `<div class="chips" style="margin:10px 0" aria-label="Passende Themen">${direct.slice(0, 6).map(n => `<a class="chip" href="${href(n.id)}" style="--c:${TYPE_COLOR[n.type]}"><span class="dot" aria-hidden="true"></span>${esc(n.name)} <span class="n">${TYPE_DE[n.type]}</span></a>`).join('')}${viaAlias.slice(0, 6).map(n => `<a class="chip" href="${href(n.id)}" title="Gefunden über den Alias „${esc((n.aliases || []).find(a => a.toLowerCase().includes(ql)) || '')}"">${esc(n.name)} <span class="n">Meintest du?</span></a>`).join('')}</div>`;
+  // Art-Filter
+  if (docScores.length) h += `<div class="kindbar" role="group" aria-label="Treffer nach Art filtern"><a class="chip" href="${qHref(q)}" aria-current="${!kf}">Alle <span class="n">${docScores.length}</span></a>${KINDS.filter(x => kc.get(x)).map(x => `<a class="chip" href="${qHref(q, {k: x})}" aria-current="${kf === x}" style="--c:${KIND_COLOR[x]}"><span class="dot" aria-hidden="true"></span>${esc(KIND_PL[x])} <span class="n">${kc.get(x)}</span></a>`).join('')}</div>`;
+  if (kf && !claimsF.length && !segsF.length && !docsF.length) h += `<div class="note">In ${esc(KIND_PL[kf])} gibt es dazu nichts. <a href="${qHref(q)}">Alle Arten zeigen</a></div>`;
+  // Kernaussagen
+  if (claimsF.length) h += `<section class="block" aria-labelledby="h-claims">${blockHead('<span id="h-claims">Kernaussagen</span>', claimsF.length, '', 'var(--accent)')}<p class="meta" style="margin:-8px 0 8px">Automatisch extrahiert, nicht geprüft. ▶ springt an die Stelle im Video.</p><div id="s-claims">${claimsF.slice(0, 6).map(x => claimHtml(x.c, markTerms)).join('')}</div>${claimsF.length > 6 ? `<button type="button" class="btn" id="claims-more">Alle ${claimsF.length} Kernaussagen zeigen</button>` : ''}</section>`;
+  // Beste Stellen: höchstens zwei je Dokument
+  if (segsF.length) {
+    const per = new Map(), best = [];
+    for (const x of segsF) { const c = per.get(x.s.d) || 0; if (c >= 2) continue; per.set(x.s.d, c + 1); best.push(x); if (best.length >= 6) break; }
+    h += `<section class="block" aria-labelledby="h-segs">${blockHead('<span id="h-segs">Beste Stellen im Transkript und Text</span>', segsF.length, '', 'var(--n-tool)')}${mode === 'oder' ? '<p class="meta" style="margin:-8px 0 8px">Kein Abschnitt enthält alle Wörter. Gezeigt werden die mit den meisten Treffern.</p>' : ''}${best.map(x => segHtml(byId.get(x.s.d), x.s, markTerms, true)).join('')}</section>`;
+  }
+  // Folgen und Beiträge
+  if (docsF.length) h += `<section class="block" aria-labelledby="h-docs">${blockHead(`<span id="h-docs">${kf ? esc(KIND_PL[kf]) : 'Folgen und Beiträge'}</span>`, docsF.length, '', KIND_COLOR.Post)}<div class="cards" id="s-docs">${docsF.slice(0, 8).map(x => docCard(x.d, null, {hits: x.hits, lines: 2})).join('')}</div>${docsF.length > 8 ? `<button type="button" class="btn" id="docs-more">Alle ${docsF.length} zeigen</button>` : ''}</section>`;
+  // Themen in den Treffern
+  const cnt = new Map(); for (const x of segsF) for (const m of x.s.m) cnt.set(m[0], (cnt.get(m[0]) || 0) + 1);
+  const topC = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([id, c]) => [byId.get(id), c]).filter(x => x[0]);
+  if (topC.length) h += `<h2 class="sub-h">Themen in den Treffern</h2><div class="chips">${topC.map(([n, c]) => `<a class="chip" href="${href(n.id)}" style="--c:${TYPE_COLOR[n.type]}"><span class="dot" aria-hidden="true"></span>${esc(n.name)} <span class="n">${c}</span></a>`).join('')}</div>`;
+  // Alle Stellen nach Dokument
+  if (segsF.length) {
+    const byDoc = [...segDocs].map(id => [id, segsF.filter(x => x.s.d === id)]).sort((a, b) => b[1].length - a[1].length);
+    h += `<details class="allhits" style="margin-top:22px"><summary>Alle ${segsF.length} Stellen nach Dokument</summary><div id="allhits-body" data-n="${byDoc.length}"></div></details>`;
+    setTimeout(() => { const det = document.querySelector('.allhits'); if (det) det.addEventListener('toggle', () => { const b = $('#allhits-body'); if (det.open && !b.innerHTML) b.innerHTML = byDoc.slice(0, 40).map(([id, xs]) => { const d = byId.get(id); return `<h3 class="sect-h"><a href="${href(id)}">${esc(d.name)}</a><span class="badge kind" style="--c:${KIND_COLOR[kindOf(d)]}">${esc(KIND_LABEL[kindOf(d)])}</span><span class="meta" style="margin:0">${xs.length} · ${fmtD(d.published)}</span></h3>${xs.slice(0, 3).map(x => segHtml(d, x.s, markTerms)).join('')}`; }).join(''); }); }, 0);
+  }
+  h += `<div style="margin-top:22px">${filterBar()}</div>`;
   $('#page').innerHTML = h;
+  const cm = $('#claims-more'); if (cm) cm.onclick = () => { $('#s-claims').innerHTML = claimsF.slice(0, 60).map(x => claimHtml(x.c, markTerms)).join(''); cm.remove(); $('#s-claims').children[6]?.querySelector('a')?.focus(); };
+  const dm = $('#docs-more'); if (dm) dm.onclick = () => { $('#s-docs').insertAdjacentHTML('beforeend', docsF.slice(8, 60).map(x => docCard(x.d, null, {hits: x.hits, lines: 2})).join('')); dm.remove(); $('#s-docs').children[8]?.focus(); };
+  announce(`${claimsF.length} Kernaussagen, ${segsF.length} Stellen, ${docsF.length} Folgen und Beiträge für ${q}`);
 }
+function announce(t) { let el = $('#sr-live'); if (!el) { el = document.createElement('p'); el.id = 'sr-live'; el.className = 'sr-only'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; }
+
+// ---------- Suchfeld mit Vorschlägen ----------
+const qEl = $('#q'), sug = $('#suggest');
+let hot = -1;
+function hideSuggest() { sug.hidden = true; qEl.setAttribute('aria-expanded', 'false'); qEl.removeAttribute('aria-activedescendant'); hot = -1; }
+function syncClear() { $('#q-clear').hidden = !qEl.value; }
+function focusSearch(v) { window.scrollTo({top: 0}); qEl.focus(); if (v != null && v !== '') { qEl.value = v; qEl.dispatchEvent(new Event('input')); } }
+function suggest() {
+  syncClear();
+  if (!G) return;
+  const raw = qEl.value.trim(), v = raw.toLowerCase(); if (v.length < 2) { hideSuggest(); return; }
+  const P = parseQuery(raw);
+  const hits = [], seen = new Set();
+  for (const f of P.detected) { hits.push({h: href(f.n.id), t: f.n.name, k: TYPE_DE[f.n.type] + (f.via ? ` · über „${f.via}"` : '')}); seen.add(f.n.id); }
+  for (const n of G.concepts) {
+    if (seen.has(n.id)) continue;
+    if (n.name.toLowerCase().includes(v)) { hits.push({h: href(n.id), t: n.name, k: TYPE_DE[n.type], pre: n.name.toLowerCase().startsWith(v)}); continue; }
+    const al = (n.aliases || []).find(a => a.toLowerCase().includes(v));
+    if (al) hits.push({h: href(n.id), t: n.name, k: `${TYPE_DE[n.type]} · über „${al}"`});
+  }
+  hits.sort((a, b) => (b.pre ? 1 : 0) - (a.pre ? 1 : 0));
+  const docs = G.docs.filter(d => docActive(d) && P.terms.length && P.terms.every(t => d.name.toLowerCase().includes(t))).sort((a, b) => (b.published || '').localeCompare(a.published || '')).slice(0, 4);
+  const cl = P.terms.length ? G.claims.filter(c => { const d = byId.get(c.doc); if (!d || !docActive(d)) return false; const lt = (c.name + ' ' + (c.anchor || '')).toLowerCase(); return P.terms.every(t => lt.includes(t)); }).slice(0, 2) : [];
+  const items = [];
+  items.push(`<a role="option" href="${qHref(raw)}"><span class="sx">${P.question ? 'Frage stellen' : 'Alles durchsuchen'}: <b>„${esc(raw)}"</b></span><span class="k">Enter</span></a>`);
+  if (hits.length) items.push(`<div class="sg-h" role="presentation">Themen und Personen</div>` + hits.slice(0, 6).map(x => `<a role="option" href="${x.h}"><span class="sx">${esc(x.t)}</span><span class="k">${esc(x.k)}</span></a>`).join(''));
+  if (docs.length) items.push(`<div class="sg-h" role="presentation">Folgen und Beiträge</div>` + docs.map(d => `<a role="option" href="${href(d.id)}"><span class="sx">${esc(d.name)}</span><span class="k">${esc(KIND_LABEL[kindOf(d)])}</span></a>`).join(''));
+  if (cl.length) items.push(`<div class="sg-h" role="presentation">Kernaussagen</div>` + cl.map(c => `<a role="option" class="claim-s" href="${href(c.doc)}"><span class="sx">${esc(c.name)}</span><span class="k">${c.start_s != null ? '▶ ' + fmtT(c.start_s) : 'Aussage'}</span></a>`).join(''));
+  sug.innerHTML = items.join('');
+  sug.querySelectorAll('a[role=option]').forEach((a, i) => { a.id = 'sg-' + i; a.setAttribute('aria-selected', 'false'); a.tabIndex = -1; });
+  sug.hidden = false; qEl.setAttribute('aria-expanded', 'true'); hot = -1; qEl.removeAttribute('aria-activedescendant');
+}
+function setHot(i) {
+  const opts = [...sug.querySelectorAll('a[role=option]')]; if (!opts.length) return;
+  hot = (i + opts.length) % opts.length;
+  opts.forEach((a, j) => { a.classList.toggle('hot', j === hot); a.setAttribute('aria-selected', j === hot ? 'true' : 'false'); });
+  qEl.setAttribute('aria-activedescendant', opts[hot].id); opts[hot].scrollIntoView({block: 'nearest'});
+}
+qEl.addEventListener('input', suggest);
+qEl.addEventListener('focus', () => { if (qEl.value.trim().length >= 2 && G) suggest(); });
+qEl.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (sug.hidden) suggest(); setHot(hot + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setHot(hot - 1); }
+  else if (e.key === 'Escape') { if (!sug.hidden) { e.preventDefault(); hideSuggest(); } }
+  else if (e.key === 'Enter' && hot >= 0 && !sug.hidden) { e.preventDefault(); const a = sug.querySelectorAll('a[role=option]')[hot]; hideSuggest(); location.hash = a.getAttribute('href').slice(1); }
+});
+$('#search-form').addEventListener('submit', e => { e.preventDefault(); const v = qEl.value.trim(); if (!v) { qEl.focus(); return; } hideSuggest(); location.hash = qHref(v).slice(1); });
+$('#q-clear').addEventListener('click', () => { qEl.value = ''; syncClear(); hideSuggest(); qEl.focus(); });
+sug.addEventListener('click', e => { if (e.target.closest('a')) hideSuggest(); });
+document.addEventListener('click', e => { if (!e.target.closest('.search')) hideSuggest(); });
+document.addEventListener('keydown', e => { const t = e.target; if (e.key === '/' && t !== qEl && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !t.isContentEditable) { e.preventDefault(); focusSearch(); } });
 </script>
 </body>
 </html>

@@ -3,16 +3,16 @@
  "name": "Import Mode",
  "typ": "tool",
  "slug": "import-mode",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/import-mode.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/import-mode.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/import-mode.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/import-mode.json",
- "dokumente_gesamt": 13,
- "kernaussagen_gesamt": 18,
- "mit_kernaussagen": 12,
+ "dokumente_gesamt": 15,
+ "kernaussagen_gesamt": 19,
+ "mit_kernaussagen": 13,
  "aliase": [
   "Importmodus",
   "Import-Modus"
@@ -24,7 +24,7 @@
    "name": "Direct Lake",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 9,
    "beleg": "Aggregation kommt vor dem Laden in den Speicher, was natürlich auch extrem gut ist",
    "datei": "direct-lake.md"
   },
@@ -33,7 +33,7 @@
    "name": "Direct Lake",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 9,
    "beleg": "für Importmodelle gibt's ja Deployment Rules, für Direct Lake nicht",
    "datei": "direct-lake.md"
   },
@@ -42,7 +42,7 @@
    "name": "Direct Lake",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 9,
    "beleg": "Verbindung für den Bericht von dem Importmodell auf den Direct Lake Modell umgestellt",
    "datei": "direct-lake.md"
   },
@@ -56,15 +56,6 @@
    "datei": "power-bi.md"
   },
   {
-   "id": "topic:refresh",
-   "name": "Refresh",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
-   "beleg": "",
-   "datei": "refresh.md"
-  },
-  {
    "id": "tool:directquery",
    "name": "DirectQuery",
    "kantentyp": "ko-vorkommen",
@@ -74,20 +65,20 @@
    "datei": "directquery.md"
   },
   {
-   "id": "tool:microsoft-fabric",
-   "name": "Microsoft Fabric",
+   "id": "topic:refresh",
+   "name": "Refresh",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 6,
    "beleg": "",
-   "datei": "microsoft-fabric.md"
+   "datei": "refresh.md"
   },
   {
    "id": "topic:performance",
    "name": "Performance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 5,
    "beleg": "",
    "datei": "performance.md"
   },
@@ -96,7 +87,7 @@
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 5,
    "beleg": "",
    "datei": "lakehouse.md"
   },
@@ -110,29 +101,47 @@
    "datei": "warehouse.md"
   },
   {
-   "id": "tool:power-bi-desktop",
-   "name": "Power BI Desktop",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "power-bi-desktop.md"
-  },
-  {
    "id": "tool:sql",
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 5,
    "beleg": "",
    "datei": "sql.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "topic:row-level-security",
+   "name": "Row-Level Security",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "row-level-security.md"
+  },
+  {
+   "id": "topic:sicherheit",
+   "name": "Sicherheit",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "sicherheit.md"
   },
   {
    "id": "tool:delta-lake",
    "name": "Delta Lake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 3,
    "beleg": "",
    "datei": "delta-lake.md"
   },
@@ -141,18 +150,9 @@
    "name": "OneLake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "onelake.md"
-  },
-  {
-   "id": "tool:composite-models",
-   "name": "Composite Models",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 3,
    "beleg": "",
-   "datei": "composite-models.md"
+   "datei": "onelake.md"
   }
  ],
  "kernaussagen": [
@@ -191,6 +191,15 @@
    "zeit": "54:25",
    "url": "https://www.youtube.com/watch?v=luk4S4ukKmg&t=3265s",
    "aussage": "Für Import-Modelle gibt es in Deployment Pipelines eigene Deployment Rules, für Direct Lake dagegen nicht."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 2798,
+   "zeit": "46:38",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2798s",
+   "aussage": "In einem Projekt lieferte ein Top-5-Filter mit Ausschluss von Blank-Werten im DirectQuery nur vier Zeilen, nach Umstellung der Tabelle auf Dual Mode dagegen wie erwartet fünf, obwohl der Code gleich blieb."
   },
   {
    "typ": "Fakt",
@@ -351,6 +360,21 @@
    ]
   },
   {
+   "id": "page:wissensgraph-aus-transkripten",
+   "titel": "Aus 126 Folgen wird ein Wissensgraph",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Warum%20ein%20Graph%20und%20nicht%20noch%20eine%20Suche%3F",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:G8s96sHUHac",
    "titel": "BI Thinkers Talk nr.67",
    "datum": "2025-09-01",
@@ -404,7 +428,7 @@
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.032,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -476,11 +500,41 @@
    ]
   },
   {
-   "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
+   "id": "yt:r416vanitYw",
+   "titel": "BI Thinkers Talk nr.69",
+   "datum": "2025-11-01",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.023,
+   "url": "https://www.youtube.com/watch?v=r416vanitYw",
+   "sprungmarken": [
+    {
+     "label": "46:04",
+     "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2764s",
+     "sekunde": 2764
+    }
+   ]
+  },
+  {
+   "id": "page:powerbi_praxis_pfad",
+   "titel": "Dein erstes Dashboard",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.019,
+   "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.018,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
@@ -495,39 +549,19 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20den%20Fallback%20ausl%C3%B6st%20%28Direct%20Lake%20on%20SQL%29",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20den%20Fallback%20ausl%C3%B6st%20%28nur%20Direct%20Lake%20on%20SQL%29",
      "sekunde": null
-    }
-   ]
-  },
-  {
-   "id": "yt:r416vanitYw",
-   "titel": "BI Thinkers Talk nr.69",
-   "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 0.023,
-   "url": "https://www.youtube.com/watch?v=r416vanitYw",
-   "sprungmarken": [
-    {
-     "label": "46:04",
-     "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2764s",
-     "sekunde": 2764
     }
    ]
   },
   {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.009,
+   "anteil": 0.003,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Dataflow%20Gen2%20%28Fabric%29",
-     "sekunde": null
-    },
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Datenbank-Quellen%20%C2%B7%20der%20Folding-Hebel",

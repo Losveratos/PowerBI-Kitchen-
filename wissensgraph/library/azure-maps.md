@@ -2,12 +2,12 @@
 id: "tool:azure-maps"
 name: "Azure Maps"
 typ: tool
-stand: "2026-09-15"
-build: "20260915-2009"
+stand: "2026-12-21"
+build: "20261221-1535"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 5
-kernaussagen: 19
-mit_kernaussagen: 4
+dokumente: 6
+kernaussagen: 21
+mit_kernaussagen: 5
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/azure-maps.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/azure-maps.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/azure-maps.md"
@@ -29,8 +29,9 @@ Azure Map
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
 | [DAX](dax.md) | Azure Maps setzt-voraus DAX | automatisch extrahiert, Quellenstelle vorhanden | „Wenn ihr natürlich in euren Gebieten international arbeitet, habt ihr sowieso die Countryspalte mit drin. Dann braucht ihr die selbstverständlich nicht den DAX zu berechnen.“ (Power BI: (Vertriebs-) Regionen in Azure Maps, 2026-01) | 0 |
-| [Azure](azure.md) | Azure Maps und Azure im selben Segment | Heuristik, gezählt |  | 9 |
-| [Power BI](power-bi.md) | Azure Maps und Power BI im selben Segment | Heuristik, gezählt |  | 5 |
+| [Azure](azure.md) | Azure Maps und Azure im selben Segment | Heuristik, gezählt |  | 10 |
+| [Power BI](power-bi.md) | Azure Maps und Power BI im selben Segment | Heuristik, gezählt |  | 6 |
+| [Reporting](reporting.md) | Azure Maps und Reporting im selben Segment | Heuristik, gezählt |  | 3 |
 | [Visualisierung](visualisierung.md) | Azure Maps und Visualisierung im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
@@ -56,6 +57,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Empfehlung | Power BI: (Vertriebs-) Regionen in Azure Maps | 2026-01 | 20:42 | Abschnittsanfang | Damit die geladene Referenzebene sichtbar wird, muss die standardmäßig aktive Blasenebene im Azure-Maps-Visual deaktiviert werden. | [▶](https://www.youtube.com/watch?v=CvaOkO37HMU&t=1242s) |
 | Empfehlung | Power BI: (Vertriebs-) Regionen in Azure Maps | 2026-01 | 22:08 | auf die Sekunde | Über die bedingte Formatierung der Polygone lässt sich die Referenzebene als Farbverlauf (Heatmap) nach einer Kennzahl wie dem Umsatz einfärben. | [▶](https://www.youtube.com/watch?v=CvaOkO37HMU&t=1328s) |
 | Meinung | Power BI: (Vertriebs-) Regionen in Azure Maps | 2026-01 | 28:08 | Abschnittsanfang | Gegenüber dem Flächenkartogramm bietet Azure Maps den Vorteil einer echten Kartenbasis mit Straßen, Flüssen und Städten, die zusätzlichen räumlichen Kontext liefert. | [▶](https://www.youtube.com/watch?v=CvaOkO37HMU&t=1688s) |
+| Meinung | The Power of User Groups | 2025-10 | 27:31 | auf die Sekunde | Bei Geodaten sind die Karten mit Azure Maps ein Fortschritt, aber nach Ioannis' Eindruck noch nicht so gut wie die Kartenvisualisierungen in Tableau. | [▶](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1651s) |
+| Meinung | The Power of User Groups | 2025-10 | 28:43 | auf die Sekunde | Das Anlegen benutzerdefinierter Regionen auf einer Karte über eine GeoJSON-Datei ist nicht sehr intuitiv. | [▶](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1723s) |
 | Meinung | Daten-WG Thinkers Talk n61 | 2025-04 | 16:42 | auf die Sekunde | Für die Kartenansicht der Events im Dashboard wird Azure Maps verwendet, was scherzhaft als Datenversand in die USA kommentiert wird. | [▶](https://www.youtube.com/watch?v=KMk1k5uCLZU&t=1002s) |
 | Fakt | Fabric & Power BI Quarterly · 2025 Q3 |  | 50:16 | auf die Sekunde | Fuer das Azure-Maps-Visual gibt es jetzt zwei zusaetzliche Tenant-Settings, mit denen sich das Subprocessing der Kartendaten ausserhalb der eigenen Region deaktivieren laesst. | [▶](https://www.youtube.com/watch?v=lZvpCBMKASM&t=3016s) |
 
@@ -63,11 +66,12 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
-| [The Power of User Groups](https://www.youtube.com/watch?v=SSUpe1JON9Y) | 2025-10-01 | nur-zeitstempel | [26:45](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1605s) · [28:45](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1725s) |
+| [The Power of User Groups](https://www.youtube.com/watch?v=SSUpe1JON9Y) | 2025-10-01 | kernaussagen+zeitstempel | [26:45](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1605s) · [28:45](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1725s) |
 | [Power BI: (Vertriebs-) Regionen in Azure Maps](https://www.youtube.com/watch?v=CvaOkO37HMU) | 2026-01-01 | kernaussagen+zeitstempel | [00:02](https://www.youtube.com/watch?v=CvaOkO37HMU&t=2s) · [24:49](https://www.youtube.com/watch?v=CvaOkO37HMU&t=1489s) |
 | [Fabric & Power BI Quarterly · 2025 Q3](https://www.youtube.com/watch?v=lZvpCBMKASM) | — | kernaussagen+zeitstempel | [48:46](https://www.youtube.com/watch?v=lZvpCBMKASM&t=2926s) · [50:35](https://www.youtube.com/watch?v=lZvpCBMKASM&t=3035s) · [52:08](https://www.youtube.com/watch?v=lZvpCBMKASM&t=3128s) |
 | [Fabric & Power BI Quarterly · 2026-2](https://www.youtube.com/watch?v=pTTYySb0Cyg) | — | kernaussagen+zeitstempel | [49:58](https://www.youtube.com/watch?v=pTTYySb0Cyg&t=2998s) |
 | [Daten-WG Thinkers Talk n61](https://www.youtube.com/watch?v=KMk1k5uCLZU) | 2025-04-01 | kernaussagen+zeitstempel | [1:02:10](https://www.youtube.com/watch?v=KMk1k5uCLZU&t=3730s) |
+| [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Interaktivit%C3%A4t%20konkret) |
 
 ## Hinweise
 

@@ -3,29 +3,29 @@
  "name": "Strategie",
  "typ": "thema",
  "slug": "strategie",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/strategie.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/strategie.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/strategie.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/strategie.json",
- "dokumente_gesamt": 21,
- "kernaussagen_gesamt": 21,
- "mit_kernaussagen": 8,
+ "dokumente_gesamt": 24,
+ "kernaussagen_gesamt": 52,
+ "mit_kernaussagen": 20,
  "aliase": [
   "BI-Strategie",
   "Datenstrategie",
   "strategisch"
  ],
- "einordnung": "Unternehmen unterscheiden bei der Digitalisierung typischerweise drei Horizonte: interne Prozessautomatisierung, nach außen gerichtete Produkt- und Serviceerweiterungen sowie die grundsätzliche Neuausrichtung des Geschäftsmodells. (Stand 2026-02) KI-gestützte Interview-, Portfolio- und Systemanalysen können die Vorbereitung eines Zielbild-Workshops von vormals mehreren Monaten auf eine einzelne Session verkürzen. (Stand 2026-02) Die Entwicklung des Tools wurde aus eigener Tasche finanziert statt Kunden in Rechnung gestellt, zu geschätzt niedrigen vierstelligen statt sonst üblichen fünfstelligen Kosten für vergleichbare Programmierleistung. (Stand 2026-08)",
+ "einordnung": "Unternehmen unterscheiden bei der Digitalisierung typischerweise drei Horizonte: interne Prozessautomatisierung, nach außen gerichtete Produkt- und Serviceerweiterungen sowie die grundsätzliche Neuausrichtung des Geschäftsmodells. (Stand 2026-02) KI-gestützte Interview-, Portfolio- und Systemanalysen können die Vorbereitung eines Zielbild-Workshops von vormals mehreren Monaten auf eine einzelne Session verkürzen. (Stand 2026-02) Das Tool hätte als Programmierleistung laut Gasbers Schätzung fünfstellig gekostet; er bewältigte es mit niedrigen vierstelligen Summen für Credits. (Stand 2026-08)",
  "nachbarn": [
   {
    "id": "topic:ki",
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 21,
+   "gemeinsame_segmente": 23,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -34,7 +34,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 20,
+   "gemeinsame_segmente": 21,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -43,7 +43,7 @@
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
+   "gemeinsame_segmente": 14,
    "beleg": "",
    "datei": "reporting.md"
   },
@@ -79,7 +79,7 @@
    "name": "Sicherheit",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 9,
    "beleg": "",
    "datei": "sicherheit.md"
   },
@@ -91,6 +91,24 @@
    "gemeinsame_segmente": 6,
    "beleg": "",
    "datei": "lizenzen.md"
+  },
+  {
+   "id": "tool:power-bi-desktop",
+   "name": "Power BI Desktop",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "power-bi-desktop.md"
+  },
+  {
+   "id": "topic:planung",
+   "name": "Planung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "planung.md"
   },
   {
    "id": "topic:visualisierung",
@@ -111,13 +129,22 @@
    "datei": "direct-lake.md"
   },
   {
-   "id": "topic:self-service-bi",
-   "name": "Self-Service BI",
+   "id": "topic:governance",
+   "name": "Governance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 5,
    "beleg": "",
-   "datei": "self-service-bi.md"
+   "datei": "governance.md"
+  },
+  {
+   "id": "tool:snowflake",
+   "name": "Snowflake",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "snowflake.md"
   },
   {
    "id": "tool:copilot",
@@ -127,62 +154,71 @@
    "gemeinsame_segmente": 4,
    "beleg": "",
    "datei": "copilot.md"
-  },
-  {
-   "id": "tool:power-bi-desktop",
-   "name": "Power BI Desktop",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "power-bi-desktop.md"
-  },
-  {
-   "id": "topic:planung",
-   "name": "Planung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "planung.md"
-  },
-  {
-   "id": "tool:excel",
-   "name": "Excel",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "excel.md"
   }
  ],
  "kernaussagen": [
   {
    "typ": "Meinung",
-   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
-   "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 733,
-   "zeit": "12:13",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=733s",
-   "aussage": "Der Umgang mit KI-gestützter, datenbasierter Teamarbeit wird als zunehmend wichtige Führungsaufgabe eingeordnet."
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 532,
+   "zeit": "08:52",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=532s",
+   "aussage": "KI wird laut Christoph in Firmen oft als Abkürzung über das Sinnvolle hinaus eingesetzt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 1824,
+   "zeit": "30:24",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1824s",
+   "aussage": "KI ist oft die falsche, aber immer die teuerste Möglichkeit, ein Problem zu lösen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 2250,
+   "zeit": "37:30",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=2250s",
+   "aussage": "Gute Beratung arbeitet die wirklichen Anforderungen heraus und fragt nach dem eigentlichen Schmerz, der gelöst werden soll."
   },
   {
    "typ": "Fakt",
-   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
-   "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 1572,
-   "zeit": "26:12",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1572s",
-   "aussage": "Die Entwicklung des Tools wurde aus eigener Tasche finanziert statt Kunden in Rechnung gestellt, zu geschätzt niedrigen vierstelligen statt sonst üblichen fünfstelligen Kosten für vergleichbare Programmierleistung."
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 429,
+   "zeit": "07:09",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=429s",
+   "aussage": "Ein Entscheidungs-Wirk-Raster (Arbeitstitel) soll vor dem Dashboard klären, welche Entscheidung ansteht, welche Handlungsoptionen es gibt und welche Informationen dafür nötig sind."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 2604,
+   "zeit": "43:24",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=2604s",
+   "aussage": "Bei nutzungsabhängigen KI-Kosten wird abgewogen werden müssen, ob ein automatisierter Prozess mehr Mehrwert schafft, als er kostet."
   },
   {
    "typ": "Meinung",
    "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
    "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 1753,
-   "zeit": "29:13",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1753s",
-   "aussage": "Kunden würden die Beratung wegen des Tools nicht einfach einsparen, weil der eigentliche Mehrwert in der angesammelten Erfahrung liegt und nicht nur im Tool selbst."
+   "sekunde": 795,
+   "zeit": "13:15",
+   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=795s",
+   "aussage": "Gasber sieht KI als massive Führungsaufgabe: Teams mit Daten sollten aus ihren Silos geholt und zu einer gemeinsamen Datensicht geführt werden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
+   "dokument_id": "yt:oh-3_65IQ2Q",
+   "sekunde": 1576,
+   "zeit": "26:16",
+   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1576s",
+   "aussage": "Das Tool hätte als Programmierleistung laut Gasbers Schätzung fünfstellig gekostet; er bewältigte es mit niedrigen vierstelligen Summen für Credits."
   },
   {
    "typ": "Meinung",
@@ -191,7 +227,133 @@
    "sekunde": 2456,
    "zeit": "40:56",
    "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=2456s",
-   "aussage": "Der beschriebene Wandel wird explizit als Transformation statt als Ersetzung eingeordnet und als exponentiell statt linear verlaufend beschrieben, vergleichbar mit der historischen Einführung von Computern in der Bürowelt."
+   "aussage": "Gasber spricht nicht von Ersetzen, sondern von einer starken Transformation, bei der operative Tätigkeiten wegfallen können."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 244,
+   "zeit": "04:04",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=244s",
+   "aussage": "Nach Beobachtung von Reinhard Mense wird ein Data Warehouse im Schnitt etwa alle fünf Jahre neu aufgebaut (von ihm \"Data Warehouse Rebuild Cycle\" genannt)."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 294,
+   "zeit": "04:54",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=294s",
+   "aussage": "Eine neue Technologie wie Snowflake, Databricks oder Microsoft-Lösungen als Heilsbringer zu sehen, sieht Mense kritisch, weil der Ansatz und damit die Herausforderungen gleich bleiben."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 440,
+   "zeit": "07:20",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=440s",
+   "aussage": "Mense meint, dieselben Prinzipien und Probleme gälten auch für Lakehouse-Ansätze und nicht nur für klassische Data Warehouses."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 617,
+   "zeit": "10:17",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=617s",
+   "aussage": "Gängige Data-Warehouse-Automatisierung generiert physische Modelle aus dem logischen Modell; das Schwierige, das logische Modell zu erstellen, bleibt aber manuell."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 650,
+   "zeit": "10:50",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=650s",
+   "aussage": "Mense fordert, Automatisierung eine Ebene früher anzusetzen, nämlich bei einem konzeptionellen Modell aus Geschäftsobjekten, Beziehungen und Geschäftslogik, aus dem logisches und physisches Modell abgeleitet werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 805,
+   "zeit": "13:25",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=805s",
+   "aussage": "Mense vergleicht das mit Datenbanken: So wie die Tabelle als Abstraktionsebene akzeptiert ist, solle man eine weitere Ebene auf Geschäftsobjekte legen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 1030,
+   "zeit": "17:10",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=1030s",
+   "aussage": "Ziel der Vision ist, dass der Fachbereich nicht Wochen, sondern wenige Tage oder Stunden auf neue Anforderungen warten muss."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 1882,
+   "zeit": "31:22",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=1882s",
+   "aussage": "Mense hält Automatisierung der generativen KI für überlegen, weil KI-Ergebnisse nicht unbedingt deterministisch und nicht zu 100 Prozent sichergestellt sind und daher geprüft werden müssen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 2269,
+   "zeit": "37:49",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=2269s",
+   "aussage": "Es wird davon abgeraten, ein bereits erfolgreiches Dashboard einfach von einem BI-Tool in ein anderes zu migrieren; besser sei es, punktuell blinde Flecken zu verbessern."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 2567,
+   "zeit": "42:47",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=2567s",
+   "aussage": "Ein gut durchdachtes Modell in einem schlechten Tool ist laut dem Gastgeber besser als ein schlechtes Modell in einem guten Tool."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 2732,
+   "zeit": "45:32",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=2732s",
+   "aussage": "Auch kleinere Unternehmen können heute mit KI-Unterstützung das bauen, wofür Konzerne vor einigen Jahren große Projekte brauchten."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 166,
+   "zeit": "02:46",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=166s",
+   "aussage": "Ein Unternehmen mit SAP als neuem ERP hat sich dafür entschieden, im Analytics-Bereich bei Microsoft zu bleiben, weil dort mehr Potenzial gesehen wird."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 2419,
+   "zeit": "40:19",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=2419s",
+   "aussage": "Bei hohen Risiken wie Kündigungen, großen Investitionen oder Medikamenten sollte KI nur unterstützend und durch Experten genutzt werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.78",
+   "dokument_id": "yt:Ot9vSKZabVE",
+   "sekunde": 2882,
+   "zeit": "48:02",
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=2882s",
+   "aussage": "Als mögliche Zukunftsthese wird genannt, dass die Grenzkosten für das Neuerstellen so gering sind, dass Code kaum noch Wert hat und neu generiert werden kann."
   },
   {
    "typ": "Meinung",
@@ -215,19 +377,19 @@
    "typ": "Meinung",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 504,
-   "zeit": "08:24",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=504s",
-   "aussage": "Agilität sollte nicht als Angst vor Veränderung verstanden werden, sondern als Fähigkeit, flexibel auf neue Situationen reagieren zu können."
+   "sekunde": 1373,
+   "zeit": "22:53",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1373s",
+   "aussage": "In der Pharmaindustrie ist Prozesseffizienz auch ökonomisch relevant: Ein optimierter Prozess erlaubt nach Patentablauf niedrigere Preise gegenüber Generika."
   },
   {
    "typ": "Meinung",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 1348,
-   "zeit": "22:28",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1348s",
-   "aussage": "Der wirtschaftliche Druck durch ablaufende Patente wird als starker Antrieb dafür gesehen, dass Pharmaunternehmen ihre Prozesse innerhalb der regulatorischen Vorgaben effizienter gestalten."
+   "sekunde": 1417,
+   "zeit": "23:37",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1417s",
+   "aussage": "Die EU-Taxonomie wird als Druckmittel für Nachhaltigkeitsdokumentation genannt, wobei die ökonomische Nachhaltigkeit als größerer Antrieb eingeschätzt wird."
   },
   {
    "typ": "Fakt",
@@ -321,12 +483,120 @@
   },
   {
    "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 167,
+   "zeit": "02:47",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=167s",
+   "aussage": "Stefan Werner meint, dass die Entwicklung der generativen KI unterschätzt wird und manche Softwareprodukte sich dadurch überholen könnten, weshalb er Power BI in zehn Jahren in der heutigen Form für fraglich hält."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Datenmodellierung ist Governance",
    "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 1737,
-   "zeit": "28:57",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1737s",
-   "aussage": "Um relevant zu bleiben, muss sich Business Intelligence dringend mit Organisationsthemen statt nur mit Technik befassen."
+   "sekunde": 1192,
+   "zeit": "19:52",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1192s",
+   "aussage": "In hierarchischen Organisationen wird Anforderungen der obersten Person kaum widersprochen, weil die Frage durch ihr Stellen schon beantwortet wirkt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 1554,
+   "zeit": "25:54",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1554s",
+   "aussage": "Informationen werden auf dem Weg ins C-Level oft gefiltert, weil Kritik nicht nach oben getragen wird."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 1793,
+   "zeit": "29:53",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1793s",
+   "aussage": "Die Organisation und ihr Mindset beeinflussen das Datenmodell, zum Beispiel ob es eine zentrale Kundendimension oder ein zentrales Data Warehouse gibt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 1837,
+   "zeit": "30:37",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1837s",
+   "aussage": "Die Forderung, immer Realtime-Daten zu haben, wird als Hype hinterfragt; oft reichen vortagesaktuelle Daten für Entscheidungen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part2",
+   "dokument_id": "yt:_Vh5fDfHWz4",
+   "sekunde": 3816,
+   "zeit": "1:03:36",
+   "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3816s",
+   "aussage": "Vor einer langfristigen Toolentscheidung wird empfohlen, den eigenen Use Case in beiden Tools nachzubauen, statt einen klaren Gewinner zu suchen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 93,
+   "zeit": "01:33",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=93s",
+   "aussage": "AXRO ist mit klassischen Druckerpatronen groß geworden und hat in der Coronazeit stärker auf Hardware wie Headsets und Gaming-Zubehör umgestellt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 125,
+   "zeit": "02:05",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=125s",
+   "aussage": "AXRO baut seine Middleware komplett selbst auf, weil Selbermachen und Selbstverstehen zur DNA des Unternehmens gehören."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 242,
+   "zeit": "04:02",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=242s",
+   "aussage": "Beim ERP-Wechsel wurde jeder Prozess neu betrachtet, um aus altem System und Standardsoftware den besten Mix zu finden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 474,
+   "zeit": "07:54",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=474s",
+   "aussage": "Prozessautomatisierung soll vom Gesamtprozess ausgehen und nicht nur einzelne Systeme verbessern."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 915,
+   "zeit": "15:15",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=915s",
+   "aussage": "Ziel der Automatisierung ist, die Organisation schlanker zu halten und trotzdem mehr Umsatz zu schaffen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1303,
+   "zeit": "21:43",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1303s",
+   "aussage": "Hackathon-ähnliche Formate wie die Aftercon sind für eine Beratung wirtschaftlich nicht attraktiv und daher kein Massenprodukt, kleinere Events in diesem Format sind aber vorstellbar."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 338,
+   "zeit": "05:38",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=338s",
+   "aussage": "Vor dem Einstieg in Self-Service sollte geklärt werden, wozu er dient und wie er auf Geschäfts- und Datenstrategie einzahlt."
   },
   {
    "typ": "Meinung",
@@ -336,6 +606,15 @@
    "zeit": "06:54",
    "url": "https://www.youtube.com/watch?v=Z8vpSSOmG24&t=414s",
    "aussage": "Der Einsatz eines strukturierten Einführungsframeworks schafft Sicherheit für die Projektplanung, weil von Anfang an klar ist, worauf man sich einlässt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 314,
+   "zeit": "05:14",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=314s",
+   "aussage": "Das Power-BI-Team versteht sich durch Fabric weniger als Dashboarding-Service und mehr als Datendienstleister der Firma."
   },
   {
    "typ": "Fakt",
@@ -377,7 +656,7 @@
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.231,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -499,6 +778,31 @@
    ]
   },
   {
+   "id": "page:morally_aligned_ai",
+   "titel": "Morally Aligned AI",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.148,
+   "url": "https://datenwgknowledgekitchen.com/morally_aligned_ai.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/morally_aligned_ai.html#:~:text=AI-Gefangenendilemma%20%C2%B7%20bist%20du%20Vater%20von%20Skynet%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/morally_aligned_ai.html#:~:text=AI-Gefangenendilemma",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/morally_aligned_ai.html#:~:text=Was%20uns%20die%20Filme%20als%20Lehre%20hinterlassen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:RtUiF1J5XEg",
    "titel": "600 SQL-Tabellen in Fabric",
    "datum": "",
@@ -612,7 +916,7 @@
    "id": "yt:d3HdhRe_nK8",
    "titel": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.059,
    "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8",
    "sprungmarken": [
@@ -632,7 +936,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.059,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -669,35 +973,10 @@
    ]
   },
   {
-   "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.047,
-   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Reise%20durch%20Microsoft%20Fabric",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Einstellungen%20pr%C3%BCfen",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Voraussetzungen%20%26%20Trade-offs",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:9wl_PLvgvyc",
    "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
    "datum": "2025-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.043,
    "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
    "sprungmarken": [
@@ -709,10 +988,35 @@
    ]
   },
   {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.041,
+   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Voraussetzungen%20%26%20Trade-offs",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Reise%20durch%20Microsoft%20Fabric",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Einstellungen%20pr%C3%BCfen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:3-hXnNLKnAw",
    "titel": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
    "datum": "2026-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.031,
    "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw",
    "sprungmarken": [
@@ -769,11 +1073,26 @@
    ]
   },
   {
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.023,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
+   "sprungmarken": [
+    {
+     "label": "29:16",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1756s",
+     "sekunde": 1756
+    }
+   ]
+  },
+  {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.017,
+   "anteil": 0.009,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
@@ -783,15 +1102,24 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Strategie%202%3A%20UI-Code%20%C3%BCberschreiben",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Strategie%204%3A%20Native%20Query%20%E2%80%94%20aber%20foldbar",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Strategie%204%3A%20Native%20Query%20als%20Ausweg",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Strategie%206%3A%20Privacy%20Levels%20pr%C3%BCfen",
      "sekunde": null
     }
    ]
+  },
+  {
+   "id": "yt:gHkna-LZm0Q",
+   "titel": "Warum E-Commerce-Daten lügen | Daten-WG Podcast mit Corinna Zennig",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=gHkna-LZm0Q",
+   "sprungmarken": []
   }
  ],
  "hinweise": [

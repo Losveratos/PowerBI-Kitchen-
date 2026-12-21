@@ -3,16 +3,16 @@
  "name": "OneLake",
  "typ": "tool",
  "slug": "onelake",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/onelake.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/onelake.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/onelake.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/onelake.json",
- "dokumente_gesamt": 15,
- "kernaussagen_gesamt": 36,
- "mit_kernaussagen": 15,
+ "dokumente_gesamt": 18,
+ "kernaussagen_gesamt": 45,
+ "mit_kernaussagen": 19,
  "aliase": [
   "One Lake"
  ],
@@ -23,7 +23,7 @@
    "name": "Direct Lake",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 29,
+   "gemeinsame_segmente": 50,
    "beleg": "Direct Lake on Oneel Lake, um noch mal kurz das Thema zurückzuspannen",
    "datei": "direct-lake.md"
   },
@@ -32,7 +32,7 @@
    "name": "Composite Models",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 0,
+   "gemeinsame_segmente": 3,
    "beleg": "Composite Model wird das erst, wenn dann quasi diese große Änderung, die ja auch angekündigt wurde mit Oneelake Security",
    "datei": "composite-models.md"
   },
@@ -41,7 +41,7 @@
    "name": "Mirroring",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 16,
+   "gemeinsame_segmente": 25,
    "beleg": "geben ihn mit dem entsprechenden Event als Row Marker in Oneel Lake und Fabric baut daraus auf der Fabricseite eine identische Tabelle",
    "datei": "mirroring.md"
   },
@@ -50,25 +50,16 @@
    "name": "Gateway",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 0,
+   "gemeinsame_segmente": 7,
    "beleg": "ich musste auch lokal keine ähm kein Data Gateway installieren",
    "datei": "gateway.md"
-  },
-  {
-   "id": "tool:lakehouse",
-   "name": "Lakehouse",
-   "kantentyp": "setzt-voraus",
-   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 34,
-   "beleg": "könnte ich sie in OneLake auslagern und in Lakehouse verwenden, um darauf aufbauend ein semantisches Modell zu erstellen",
-   "datei": "lakehouse.md"
   },
   {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 57,
+   "gemeinsame_segmente": 82,
    "beleg": "Wir bringen erstmal nur die EP Daten von mir aus auch täglich in ein Warehouse oder in ein Oneel, wie es hier",
    "datei": "microsoft-fabric.md"
   },
@@ -77,84 +68,102 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 42,
+   "gemeinsame_segmente": 55,
    "beleg": "",
    "datei": "power-bi.md"
-  },
-  {
-   "id": "tool:delta-lake",
-   "name": "Delta Lake",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 31,
-   "beleg": "",
-   "datei": "delta-lake.md"
-  },
-  {
-   "id": "topic:reporting",
-   "name": "Reporting",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 26,
-   "beleg": "",
-   "datei": "reporting.md"
   },
   {
    "id": "tool:sql",
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 25,
+   "gemeinsame_segmente": 49,
    "beleg": "",
    "datei": "sql.md"
+  },
+  {
+   "id": "tool:lakehouse",
+   "name": "Lakehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 46,
+   "beleg": "",
+   "datei": "lakehouse.md"
   },
   {
    "id": "tool:warehouse",
    "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 25,
+   "gemeinsame_segmente": 36,
    "beleg": "",
    "datei": "warehouse.md"
   },
   {
-   "id": "tool:directquery",
-   "name": "DirectQuery",
+   "id": "tool:delta-lake",
+   "name": "Delta Lake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 22,
+   "gemeinsame_segmente": 34,
    "beleg": "",
-   "datei": "directquery.md"
+   "datei": "delta-lake.md"
   },
   {
    "id": "tool:fabric-capacity",
    "name": "Fabric Capacity",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 21,
+   "gemeinsame_segmente": 32,
    "beleg": "",
    "datei": "fabric-capacity.md"
+  },
+  {
+   "id": "tool:workspace",
+   "name": "Workspace",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 30,
+   "beleg": "",
+   "datei": "workspace.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 30,
+   "beleg": "",
+   "datei": "reporting.md"
+  },
+  {
+   "id": "tool:directquery",
+   "name": "DirectQuery",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 30,
+   "beleg": "",
+   "datei": "directquery.md"
   },
   {
    "id": "tool:data-pipeline",
    "name": "Data Pipeline",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 18,
+   "gemeinsame_segmente": 24,
    "beleg": "",
    "datei": "data-pipeline.md"
-  },
-  {
-   "id": "tool:snowflake",
-   "name": "Snowflake",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 18,
-   "beleg": "",
-   "datei": "snowflake.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 1306,
+   "zeit": "21:46",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1306s",
+   "aussage": "Eine Semantic View bringt die Semantik wie eine SQL-Tabelle ins Lakehouse und lässt sich über Shortcuts in andere Lakehouses verknüpfen, sodass ein Direct-Lake-Modell darauf zugreifen kann."
+  },
   {
    "typ": "Fakt",
    "dokument": "Daten-WG Life-Update | Fabric Architekturen",
@@ -321,19 +330,19 @@
    "typ": "Empfehlung",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1617,
-   "zeit": "26:57",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1617s",
-   "aussage": "Brian Bønk empfiehlt, in einem Echtzeitsystem nur die für die Fachabteilung tatsächlich relevante Zeitspanne an Daten in der Echtzeitdatenbank vorzuhalten."
+   "sekunde": 1640,
+   "zeit": "27:20",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1640s",
+   "aussage": "Empfohlen wird ein Hybridmodell: Nur die zeitkritischen Daten, etwa die letzten sieben Tage, bleiben im Eventhouse, ältere Daten wandern nach OneLake."
   },
   {
-   "typ": "Empfehlung",
+   "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1658,
-   "zeit": "27:38",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1658s",
-   "aussage": "Für Echtzeitanalysen nicht mehr relevante ältere Daten können laut Brian Bønk nach OneLake ausgelagert und im Lakehouse als Basis für ein semantisches Modell genutzt werden."
+   "sekunde": 1779,
+   "zeit": "29:39",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1779s",
+   "aussage": "Ausgelagerte Daten lassen sich per Verknüpfung (Shortcut) weiter gemeinsam mit den Live-Daten abfragen, sodass man sich nicht zwischen beiden Welten entscheiden muss."
   },
   {
    "typ": "Fakt",
@@ -391,6 +400,15 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 1850,
+   "zeit": "30:50",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=1850s",
+   "aussage": "Bei der Demo konnte die Kapazität einfach auf eine Trial umgeschaltet werden; die Daten bleiben in OneLake, die Lizenz liefert nur die Rechenleistung."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Daten-WG Deep Dive Financial Reporting",
    "dokument_id": "yt:TYmKrreMO3I",
    "sekunde": 539,
@@ -433,6 +451,15 @@
    "zeit": "33:44",
    "url": "https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=2024s",
    "aussage": "Der OneLake-Katalog ist ausdrücklich nicht als Catalog-of-Catalogs gedacht, der Werkzeuge wie Purview oder Informatica ersetzen soll, sondern als zentraler Discovery-Einstiegspunkt für Fabric-Nutzer."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 101,
+   "zeit": "01:41",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=101s",
+   "aussage": "Fabric gilt Steffen Genz als erklärungsbedürftig und nicht einfach mit Office 365 vergleichbar, auch weil es noch nicht viele Quellen dazu gibt."
   },
   {
    "typ": "Fakt",
@@ -478,20 +505,74 @@
    "zeit": "32:14",
    "url": "https://www.youtube.com/watch?v=pTTYySb0Cyg&t=1934s",
    "aussage": "Komplexere Sicherheitsszenarien wie dynamische Row-Level Security und Dynamic Data Masking fehlen in OneLake Security noch und stehen auf der Roadmap."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 2045,
+   "zeit": "34:05",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2045s",
+   "aussage": "Fabric bekommt Storage-Tiers (cold, hot, hottest): Ältere Daten lassen sich günstiger ablegen, Abfragen darauf kosten dafür mehr."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 2121,
+   "zeit": "35:21",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2121s",
+   "aussage": "SharePoint-Shortcuts sind in Fabric jetzt GA."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 2171,
+   "zeit": "36:11",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2171s",
+   "aussage": "Shortcut Transformations wandeln CSV- und Excel-Dateien live in Delta-Tabellen um, ohne die Daten persistent umzuwandeln; nach Einschätzung im Gespräch sind sie ebenfalls GA."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 2205,
+   "zeit": "36:45",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2205s",
+   "aussage": "Mit Delegated Shortcuts lässt sich ein Shortcut über Workspace Identity oder Service Principal anlegen, statt die Nutzeridentität durchzureichen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 2369,
+   "zeit": "39:29",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2369s",
+   "aussage": "Delegated Shortcuts erlauben eine Art Federation von Security: Eine Baseline-Berechtigung wird zentral im Lake definiert, die feingranulare Nutzerberechtigung im jeweiligen Team."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Fabric & Power BI Quarterly · 2026-3",
+   "dokument_id": "yt:PW6MP-SDmRk",
+   "sekunde": 2500,
+   "zeit": "41:40",
+   "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2500s",
+   "aussage": "Im OneLake Catalog ist jetzt eine Rollenzuweisung für mehrere Nutzer über mehrere Workspaces hinweg möglich."
   }
  ],
  "dokumente": [
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.45,
+   "anteil": 0.467,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=02%20%C2%B7%20Architektur%20%26%20%2Azentrale%20Komponenten%2A",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20drei%20Integrationswege%20im%20%C3%9Cberblick",
      "sekunde": null
     },
     {
@@ -501,7 +582,27 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20drei%20Plattform-Schichten%20unter%20den%20Workloads",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Zwei%20Varianten%20%E2%80%94%20die%20wichtigste%20Unterscheidung",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-alchemie-post",
+   "titel": "Fabric Alchemie: Fabric lernen, indem man es zusammenbraut",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html#:~:text=Warum%20das%20funktioniert",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html#:~:text=Vom%20Spiel%20zur%20echten%20Plattform",
      "sekunde": null
     }
    ]
@@ -615,7 +716,7 @@
    "id": "yt:YzfcMurbWNc",
    "titel": "Power BI-Teams werden Fabric-Datendienstleister",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.045,
    "url": "https://www.youtube.com/watch?v=YzfcMurbWNc",
    "sprungmarken": [
@@ -623,6 +724,31 @@
      "label": "01:10",
      "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=70s",
      "sekunde": 70
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.04,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20ist%20f%C3%BCr%20Power-BI-Nutzer%20relevant%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Direct%20Lake%20%28Fabric%29%20%E2%80%94%20zwei%20Varianten",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Neu%20rund%20um%20Direct%20Lake%20und%20DirectQuery%20%28Stand%20November%202026%29",
+     "sekunde": null
     }
    ]
   },
@@ -642,26 +768,31 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
    "abdeckung": "nur-text",
-   "anteil": 0.035,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20Power-BI-Nutzer%20wissen%20m%C3%BCssen",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Im%20Bericht",
      "sekunde": null
-    },
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Fabric%20vs.%20klassisches%20Power%20BI",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Direct%20Lake%20%28Fabric%29",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report",
      "sekunde": null
     }
    ]
@@ -670,7 +801,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -715,7 +846,7 @@
    "id": "yt:iymmxuXHh44",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 5",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=iymmxuXHh44",
    "sprungmarken": [

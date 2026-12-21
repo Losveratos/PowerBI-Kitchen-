@@ -3,16 +3,16 @@
  "name": "Notebook",
  "typ": "tool",
  "slug": "notebook",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/notebook.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/notebook.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/notebook.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/notebook.json",
- "dokumente_gesamt": 45,
- "kernaussagen_gesamt": 36,
- "mit_kernaussagen": 15,
+ "dokumente_gesamt": 53,
+ "kernaussagen_gesamt": 57,
+ "mit_kernaussagen": 24,
  "aliase": [
   "Notebooks",
   "Spark Notebook"
@@ -24,7 +24,7 @@
    "name": "Workspace",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 32,
+   "gemeinsame_segmente": 48,
    "beleg": "ihm eben Möglichkeiten gegeben, hier innerhalb des Arbeitsbereichs etwas Ich habe das Notebook angelegt.",
    "datei": "workspace.md"
   },
@@ -42,7 +42,7 @@
    "name": "Direct Lake",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 18,
+   "gemeinsame_segmente": 21,
    "beleg": "tut dann die Perspektive dann eben über das Notebook jeden Morgen um 7 Uhr äh laufen lassen",
    "datei": "direct-lake.md"
   },
@@ -51,7 +51,7 @@
    "name": "Dataflow",
    "kantentyp": "empfiehlt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 56,
+   "gemeinsame_segmente": 66,
    "beleg": "benutze ich Dataflows, um die Daten in meinem meinem Bronze zu stagen und von da aus dann die Weiterverarbeitung mit dem Notebook zu machen",
    "datei": "dataflow.md"
   },
@@ -60,7 +60,7 @@
    "name": "SQL Endpoint",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 8,
    "beleg": "Wenn du das Lake House über die Pipeline jagst, kriegst du die Daten aus dem SQLM Punkt nicht angezeigt ... die Definition der Views in TSQL Notebooks gepackt",
    "datei": "sql-endpoint.md"
   },
@@ -69,7 +69,7 @@
    "name": "Data Pipeline",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 33,
+   "gemeinsame_segmente": 36,
    "beleg": "wenn ich aus der Pipeline heraus das anlege, dann geht's",
    "datei": "data-pipeline.md"
   },
@@ -78,7 +78,7 @@
    "name": "Dataflow",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 56,
+   "gemeinsame_segmente": 66,
    "beleg": "einfach auch wartbar im Gegensatz zu Notebooks",
    "datei": "dataflow.md"
   },
@@ -87,7 +87,7 @@
    "name": "GitHub",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 10,
    "beleg": "Wir laden die Report Definition hier über das Gitub Repository",
    "datei": "github.md"
   },
@@ -96,16 +96,25 @@
    "name": "Microsoft Fabric",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 72,
+   "gemeinsame_segmente": 98,
    "beleg": "weil ich Notebook in Fabric schreiben will",
    "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "tool:dataflow",
+   "name": "Dataflow",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 66,
+   "beleg": "deutlich effizienter als Dataflows",
+   "datei": "dataflow.md"
   },
   {
    "id": "tool:lakehouse",
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 51,
+   "gemeinsame_segmente": 65,
    "beleg": "",
    "datei": "lakehouse.md"
   },
@@ -114,7 +123,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 43,
+   "gemeinsame_segmente": 51,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -123,7 +132,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 28,
+   "gemeinsame_segmente": 43,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -132,7 +141,7 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 26,
+   "gemeinsame_segmente": 34,
    "beleg": "",
    "datei": "sql.md"
   },
@@ -141,21 +150,21 @@
    "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 26,
+   "gemeinsame_segmente": 29,
    "beleg": "",
    "datei": "warehouse.md"
-  },
-  {
-   "id": "tool:spark",
-   "name": "Spark",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 24,
-   "beleg": "",
-   "datei": "spark.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.82",
+   "dokument_id": "yt:xVdorwCzKI8",
+   "sekunde": 3415,
+   "zeit": "56:55",
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=3415s",
+   "aussage": "Ein Notebook nutzt die Scanner API und weitere Endpunkte, um die Items eines Workspace umfassend zu scannen und je Item ein JSON abzulegen."
+  },
   {
    "typ": "Fakt",
    "dokument": "Daten-WG Life-Update | Fabric Architekturen",
@@ -200,6 +209,24 @@
    "zeit": "19:06",
    "url": "https://www.youtube.com/watch?v=e50qKdVn-24&t=1146s",
    "aussage": "Aus einem unspezifischen Prompt hat der Agent Hub eigenstaendig ein Notebook, ein Lakehouse, ein Semantic Model und einen Report erstellt, inklusive eines selbst geschriebenen Fabric Clients fuer die Fabric-APIs."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 70,
+   "zeit": "01:10",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=70s",
+   "aussage": "In einem geschilderten Projekt werden Daten aus SAP per Python-Skripten oder Notebooks in ein Lake abgelegt und parallel in die alte Data-Warehouse-Landschaft sowie in einen neuen Goldlayer in Fabric geladen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 207,
+   "zeit": "03:27",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=207s",
+   "aussage": "Notebooks gelten als effizienter Weg, um aus kleinen Fabric-Kapazitäten möglichst viel herauszuholen, und deutlich effizienter als Dataflows."
   },
   {
    "typ": "Fakt",
@@ -400,6 +427,33 @@
    "aussage": "Die im Lakehouse als Rohdaten liegenden Dateien lassen sich per COPY-INTO-Befehl in eine Warehouse-Tabelle laden oder mit einem Notebook, etwa in Python, weiterverarbeiten."
   },
   {
+   "typ": "Meinung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 1213,
+   "zeit": "20:13",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=1213s",
+   "aussage": "Für die Erklärung an Kunden erscheint ein Notebook im Moment einfacher als Power Query, weil dort Anmerkungen an einem Ort stehen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 1496,
+   "zeit": "24:56",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1496s",
+   "aussage": "Dataflows behalten laut Aussage ihre Berechtigung für die Datenaufbereitung, auch wenn Notebooks performanter sind und Dataflows mehr Kapazität verbrauchen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 1562,
+   "zeit": "26:02",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1562s",
+   "aussage": "In Schulungen für Fachbereiche lernen Teilnehmende, mit ChatGPT aus M-Code Notebooks zu erstellen, um bei größeren Unternehmen Kapazität zu sparen."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Daten-WG BI Thinkers Talk nr.66",
    "dokument_id": "yt:DQENmzAkNqw",
@@ -445,6 +499,114 @@
    "aussage": "Um aus einem Shortcut wirklich eine nutzbare Tabelle zu machen, muss man weiterhin ein Notebook oder einen Dataflow orchestrieren, da der Shortcut selbst nicht so echtzeitfähig ist, wie er sein könnte."
   },
   {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 490,
+   "zeit": "08:10",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=490s",
+   "aussage": "Für die komplexe Transformation würde einer der beiden einen Dataflow statt sofort ein Notebook nutzen, weil er dort die Ausgabe besser sieht; das sei auch Gewohnheit."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 1463,
+   "zeit": "24:23",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=1463s",
+   "aussage": "Copilot im Notebook funktioniert nur innerhalb einer aktiven Spark-Session; in der Demo scheiterte er auf einer F2-Kapazität."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 1934,
+   "zeit": "32:14",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=1934s",
+   "aussage": "Ein Pandas-DataFrame ist nicht parallelisierbar, was bei größeren Datenmengen relevant wird; bei einer Zeile spielt es keine Rolle."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 2069,
+   "zeit": "34:29",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=2069s",
+   "aussage": "Ein Dataflow ist für eine reine Anreicherung nicht der effizienteste Weg; im Notebook wäre der Kapazitätsverbrauch (CU) geringer."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 150,
+   "zeit": "02:30",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=150s",
+   "aussage": "CSV-Dateien lassen sich wegen der Spaltenköpfe nicht direkt als Tabellen laden; üblicherweise ist ein Notebook oder Dataflow der erste Schritt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 263,
+   "zeit": "04:23",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=263s",
+   "aussage": "Michael wählt das Notebook statt Dataflow, weil es für ihn persönlich der einfachste Weg zum Laden von Dateien aus dem Lakehouse ist."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 451,
+   "zeit": "07:31",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=451s",
+   "aussage": "Ohne anderweitige Gründe wird ein Lakehouse statt eines Warehouse empfohlen, weil es vielseitiger ist, etwa wegen Notebooks und Shortcuts."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 682,
+   "zeit": "11:22",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=682s",
+   "aussage": "Für Spaltennamen mit Leerzeichen und Sonderzeichen hilft die Delta-Option für Column Name Mapping beim Schreiben der Tabellen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 1201,
+   "zeit": "20:01",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=1201s",
+   "aussage": "Bei nur fünf Dateien ist Copy-Paste schneller als ein parametrisierter Ladeprozess."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 1327,
+   "zeit": "22:07",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=1327s",
+   "aussage": "Bei sehr vielen Dateien, etwa 100, würde man die Tabellen auflisten und iterieren oder das Notebook über die Pipeline mehrfach mit Parametern starten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 1562,
+   "zeit": "26:02",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=1562s",
+   "aussage": "Im Test lieferte Copilot im Fabric Notebook Code von niedriger Qualität mit teils erfundenen Details; ChatGPT war nach Michaels Erfahrung besser."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 1950,
+   "zeit": "32:30",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=1950s",
+   "aussage": "Eine Lade-Pipeline sollte nach einem Fehler dort wieder aufsetzen können, wo er auftrat, statt bei großen Datenmengen von vorne zu beginnen."
+  },
+  {
    "typ": "Empfehlung",
    "dokument": "Daten-WG Deep Dive Financial Reporting",
    "dokument_id": "yt:TYmKrreMO3I",
@@ -452,6 +614,33 @@
    "zeit": "37:36",
    "url": "https://www.youtube.com/watch?v=TYmKrreMO3I&t=2256s",
    "aussage": "Für das Auflösen der rekursiven Zeilen- und Kontenverweise in der Mapping-Tabelle wird ein Python-Notebook gegenüber Power Query bevorzugt, weil Power Query keine regulären Ausdrücke bietet."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 1610,
+   "zeit": "26:50",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1610s",
+   "aussage": "Fabric-Notebooks basieren auf Python und können auch auf andere Programmiersprachen umgestellt werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 1852,
+   "zeit": "30:52",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1852s",
+   "aussage": "Für Big-Data-Szenarien sind Notebooks laut Michael Tenner häufig die beste Wahl; Pipelines eignen sich eher für kleinere Datenmengen und Self-Service-Ansätze."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 1158,
+   "zeit": "19:18",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=1158s",
+   "aussage": "Fabric bringt Self-Service auch ins Backend, etwa über Low-Code-Werkzeuge wie den Data Wrangler, der Code aus Klicks erzeugt."
   },
   {
    "typ": "Fakt",
@@ -504,6 +693,56 @@
      "label": "06:11",
      "url": "https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=371s",
      "sekunde": 371
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.379,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.379,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
+     "sekunde": null
     }
    ]
   },
@@ -561,7 +800,7 @@
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.29,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -586,7 +825,7 @@
    "id": "yt:UnW4wHhw_IY",
    "titel": "Daten-WG Deep Dive Financial Reporting pt.4",
    "datum": "2025-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.278,
    "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY",
    "sprungmarken": [
@@ -626,7 +865,7 @@
    "id": "yt:iymmxuXHh44",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 5",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.244,
    "url": "https://www.youtube.com/watch?v=iymmxuXHh44",
    "sprungmarken": [
@@ -649,20 +888,20 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.233,
+   "anteil": 0.207,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Wer%20geht%20wo%20auf%3F",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Inkrementelle%20L%C3%A4ufe",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Typische%20Nutzung",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Aktualit%C3%A4t%20verifizieren",
      "sekunde": null
     },
     {
@@ -701,7 +940,7 @@
    "id": "yt:c90oD4zR1Aw",
    "titel": "More than PBIX",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.174,
    "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw",
    "sprungmarken": [
@@ -773,10 +1012,40 @@
    ]
   },
   {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:YzfcMurbWNc",
    "titel": "Power BI-Teams werden Fabric-Datendienstleister",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.136,
    "url": "https://www.youtube.com/watch?v=YzfcMurbWNc",
    "sprungmarken": [
@@ -926,7 +1195,7 @@
    "id": "yt:232JhS9vbQ0",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 7",
    "datum": "2025-09-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.108,
    "url": "https://www.youtube.com/watch?v=232JhS9vbQ0",
    "sprungmarken": [
@@ -1068,6 +1337,21 @@
    ]
   },
   {
+   "id": "page:wissensgraph-aus-transkripten",
+   "titel": "Aus 126 Folgen wird ein Wissensgraph",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Was%20das%20mit%20Microsoft%20Fabric%20zu%20tun%20hat",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:pOJpXxsfUt0",
    "titel": "BI Thinkers Talk n.73",
    "datum": "2026-02-01",
@@ -1093,10 +1377,35 @@
    ]
   },
   {
+   "id": "yt:xVdorwCzKI8",
+   "titel": "BI Thinkers Talk nr.82",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.077,
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8",
+   "sprungmarken": [
+    {
+     "label": "56:30",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=3390s",
+     "sekunde": 3390
+    },
+    {
+     "label": "1:02:20",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=3740s",
+     "sekunde": 3740
+    },
+    {
+     "label": "1:03:52",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=3832s",
+     "sekunde": 3832
+    }
+   ]
+  },
+  {
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.077,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -1151,7 +1460,7 @@
    "id": "yt:AX7b8_aNekw",
    "titel": "Daten-WG 2026 Lineup",
    "datum": "2026-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.049,
    "url": "https://www.youtube.com/watch?v=AX7b8_aNekw",
    "sprungmarken": [
@@ -1256,7 +1565,7 @@
    "id": "yt:d3HdhRe_nK8",
    "titel": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8",
    "sprungmarken": [
@@ -1271,7 +1580,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -1298,6 +1607,21 @@
    ]
   },
   {
+   "id": "yt:Ot9vSKZabVE",
+   "titel": "BI Thinkers Talk nr.78",
+   "datum": "2026-06-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.028,
+   "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE",
+   "sprungmarken": [
+    {
+     "label": "12:53",
+     "url": "https://www.youtube.com/watch?v=Ot9vSKZabVE&t=773s",
+     "sekunde": 773
+    }
+   ]
+  },
+  {
    "id": "yt:pTTYySb0Cyg",
    "titel": "Fabric & Power BI Quarterly · 2026-2",
    "datum": "",
@@ -1309,6 +1633,21 @@
      "label": "21:26",
      "url": "https://www.youtube.com/watch?v=pTTYySb0Cyg&t=1286s",
      "sekunde": 1286
+    }
+   ]
+  },
+  {
+   "id": "yt:Vl0uywYVLZw",
+   "titel": "BI Thinkers Talk nr.84",
+   "datum": "2026-11-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw",
+   "sprungmarken": [
+    {
+     "label": "40:42",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=2442s",
+     "sekunde": 2442
     }
    ]
   },
@@ -1331,7 +1670,7 @@
    "id": "yt:VD1N68Fhoco",
    "titel": "BI Thinkers Talk nr.68",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.025,
    "url": "https://www.youtube.com/watch?v=VD1N68Fhoco",
    "sprungmarken": [
@@ -1346,7 +1685,7 @@
    "id": "yt:_Vh5fDfHWz4",
    "titel": "Daten-WG Special: Power BI vs. Qlik -part2",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4",
    "sprungmarken": [
@@ -1361,7 +1700,7 @@
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.023,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [
@@ -1376,7 +1715,7 @@
    "id": "yt:iB4vHRvaErE",
    "titel": "Mensch bleiben, wenn Power BI geht",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.022,
    "url": "https://www.youtube.com/watch?v=iB4vHRvaErE",
    "sprungmarken": [
@@ -1404,10 +1743,10 @@
   },
   {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.009,
+   "anteil": 0.006,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {

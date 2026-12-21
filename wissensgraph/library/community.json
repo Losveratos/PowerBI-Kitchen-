@@ -3,16 +3,16 @@
  "name": "Community",
  "typ": "thema",
  "slug": "community",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-21",
+ "build": "20261221-1535",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/community.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/community.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/community.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/community.json",
- "dokumente_gesamt": 57,
- "kernaussagen_gesamt": 26,
- "mit_kernaussagen": 13,
+ "dokumente_gesamt": 68,
+ "kernaussagen_gesamt": 64,
+ "mit_kernaussagen": 26,
  "aliase": [
   "User Group",
   "Meetup",
@@ -20,52 +20,79 @@
   "Usergroup",
   "Meetups"
  ],
- "einordnung": "Brian hielt auf der Feb Con in Wien eine Podiumsdiskussion über Community und Benutzergruppen. (Stand 2026-05) Laut Erzählung auf der Daten-WG 2025 hat Stefan rund 13.000 Leute ausgebildet und die Community bei der Finanzverwaltung bottom-up aufgebaut. (Stand 2025-04) Durch die Wohnzimmeratmosphäre der Location gingen Vorträge auf der Daten-WG oft nahtlos in Diskussion und Networking über. (Stand 2025-05)",
+ "einordnung": "Brian hielt auf der Feb Con in Wien eine Podiumsdiskussion über Community und Benutzergruppen. (Stand 2026-05) Die interne Power-BI-Community trifft sich im Moment alle zwei Wochen, um unternehmensweite Themen wie KPIs zu besprechen. (Stand 2023-03) Laut Erzählung auf der Daten-WG 2025 hat Stefan rund 13.000 Leute ausgebildet und die Community bei der Finanzverwaltung bottom-up aufgebaut. (Stand 2025-04)",
  "nachbarn": [
   {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 38,
+   "gemeinsame_segmente": 42,
    "beleg": "",
    "datei": "power-bi.md"
-  },
-  {
-   "id": "tool:microsoft-fabric",
-   "name": "Microsoft Fabric",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 23,
-   "beleg": "",
-   "datei": "microsoft-fabric.md"
   },
   {
    "id": "topic:ki",
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 21,
+   "gemeinsame_segmente": 27,
    "beleg": "",
    "datei": "ki.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 26,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
   },
   {
    "id": "topic:daten-wg",
    "name": "Daten-WG",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 18,
+   "gemeinsame_segmente": 24,
    "beleg": "",
    "datei": "daten-wg.md"
+  },
+  {
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 18,
+   "beleg": "",
+   "datei": "visualisierung.md"
   },
   {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
+   "gemeinsame_segmente": 16,
    "beleg": "",
    "datei": "reporting.md"
+  },
+  {
+   "id": "topic:schulung",
+   "name": "Schulung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 15,
+   "beleg": "",
+   "datei": "schulung.md"
+  },
+  {
+   "id": "topic:konferenz",
+   "name": "Konferenz",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "konferenz.md"
   },
   {
    "id": "topic:sicherheit",
@@ -77,22 +104,13 @@
    "datei": "sicherheit.md"
   },
   {
-   "id": "topic:visualisierung",
-   "name": "Visualisierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 12,
-   "beleg": "",
-   "datei": "visualisierung.md"
-  },
-  {
-   "id": "topic:konferenz",
-   "name": "Konferenz",
+   "id": "topic:datenmodellierung",
+   "name": "Datenmodellierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 11,
    "beleg": "",
-   "datei": "konferenz.md"
+   "datei": "datenmodellierung.md"
   },
   {
    "id": "tool:excel",
@@ -104,61 +122,133 @@
    "datei": "excel.md"
   },
   {
-   "id": "topic:schulung",
-   "name": "Schulung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
-   "beleg": "",
-   "datei": "schulung.md"
-  },
-  {
    "id": "topic:performance",
    "name": "Performance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 10,
    "beleg": "",
    "datei": "performance.md"
-  },
-  {
-   "id": "topic:datenmodellierung",
-   "name": "Datenmodellierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "datenmodellierung.md"
   },
   {
    "id": "tool:warehouse",
    "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 9,
    "beleg": "",
    "datei": "warehouse.md"
-  },
-  {
-   "id": "tool:power-bi-desktop",
-   "name": "Power BI Desktop",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
-   "beleg": "",
-   "datei": "power-bi-desktop.md"
   },
   {
    "id": "tool:sap",
    "name": "SAP",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 8,
    "beleg": "",
    "datei": "sap.md"
+  },
+  {
+   "id": "tool:sql",
+   "name": "SQL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "sql.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 191,
+   "zeit": "03:11",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=191s",
+   "aussage": "Die Feedback-Umfrage zur Daten-WG kam auf 18 Rückläufer, weniger als sich der Gastgeber gewünscht hatte."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 484,
+   "zeit": "08:04",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=484s",
+   "aussage": "Nach Einschätzung der Gesprächsrunde lassen sich kleine Events schwerer füllen als große."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 816,
+   "zeit": "13:36",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=816s",
+   "aussage": "Bei der Daten-WG sollen weiterhin auch Freelancer und Anwender kommen dürfen, nicht nur Entscheider."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 823,
+   "zeit": "13:43",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=823s",
+   "aussage": "Die Teilnehmenden werden bei der Daten-WG nicht vorselektiert; alle dürfen kommen, und das soll so bleiben."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 1067,
+   "zeit": "17:47",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1067s",
+   "aussage": "Kundenvorträge entstehen kaum durch offene Einreichungen; Anwender müssen aktiv angesprochen werden, etwa für gemeinsame Vorträge mit Beratern."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 1204,
+   "zeit": "20:04",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1204s",
+   "aussage": "Rückmeldungen vermissten einen eigenen Networking-Raum; dieser war beim ersten Mal vorhanden, wurde diesmal mit dem großen Raum zusammengelegt und als zu unruhig empfunden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 2427,
+   "zeit": "40:27",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=2427s",
+   "aussage": "Als Idee wird erwogen, nicht weniger Speaker, sondern weniger Slots anzubieten, indem Speaker zu thematischen Sessions mit anschließender Diskussion zusammengelegt werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 3171,
+   "zeit": "52:51",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=3171s",
+   "aussage": "Für die nächste Aftercon ist eine gesteuertere Gestaltung geplant, damit Teilnehmende sich zu Themen und Gruppen zusammenfinden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 3386,
+   "zeit": "56:26",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=3386s",
+   "aussage": "Ein Barcamp-Track, bei dem erst vor Ort entschieden wird, wer vorträgt, wird als Option für die Daten-WG ins Spiel gebracht."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 211,
+   "zeit": "03:31",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=211s",
+   "aussage": "Michael hat eine Library-App auf Basis der YouTube-Inhalte und Transkripte gebaut, die eine Graph-Datenbank anbindet und die Folgen durchsuchbar macht."
+  },
   {
    "typ": "Fakt",
    "dokument": "Fabric Workload Demo mit Alexander Korn und Lukasz Obst",
@@ -196,6 +286,33 @@
    "aussage": "Brian freut sich darüber, dass die Zahl der Community-Konferenzen in Europa wächst."
   },
   {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 2122,
+   "zeit": "35:22",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=2122s",
+   "aussage": "Die Aftercon soll verhindern, dass nach der Konferenz nichts umgesetzt wird, indem direkt in die Praxis gegangen wird."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3526,
+   "zeit": "58:46",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3526s",
+   "aussage": "Die Daten-WG ist laut Ankündigung fast ausverkauft und nähert sich 100 Teilnehmenden, bei einem Maximum von 200."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3596,
+   "zeit": "59:56",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3596s",
+   "aussage": "Lego Spike wurde laut Aussage im Gespräch abgekündigt."
+  },
+  {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.75",
    "dokument_id": "yt:BQdSo6ZnmKY",
@@ -224,39 +341,138 @@
   },
   {
    "typ": "Empfehlung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 2031,
+   "zeit": "33:51",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=2031s",
+   "aussage": "Ideen für Power BI sollten im Microsoft-Ideenforum gepostet werden, weil Microsoft auf viele Stimmen von Nutzern hört und nicht nur auf MVPs."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 2903,
+   "zeit": "48:23",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=2903s",
+   "aussage": "Sinkende Zugriffe auf Websites durch KI-Antworten könnten nach Stefan Werner die Anreize für kostenlose Blogs und Inhalte beenden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 46,
+   "zeit": "00:46",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=46s",
+   "aussage": "Ioannis hat die Leitung der Berliner Power-BI-Benutzergruppe übernommen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 134,
+   "zeit": "02:14",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=134s",
+   "aussage": "Ioannis hat zuvor die Athener Power-BI-Benutzergruppe geleitet, weil es in Griechenland und besonders in Athen eine solche Gruppe bis dahin nicht gab."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 162,
+   "zeit": "02:42",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=162s",
+   "aussage": "Lonneke Opsteegh betont, dass man für den Einstieg in die Datenbranche kein Technikfreak sein muss; sie selbst kam ohne BI-Vorkenntnisse über die Statistik in die Branche."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 186,
+   "zeit": "03:06",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=186s",
+   "aussage": "Die Berliner und die Athener Gruppe bündeln ihre Kräfte: Die Sprecher sind gleichzeitig dieselben, und die Sitzungen sollen live auf YouTube übertragen werden, um ein breiteres Publikum zu erreichen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 231,
+   "zeit": "03:51",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=231s",
+   "aussage": "Für den 9. Oktober ist ein Vortrag über die Integration von Databricks in Power BI bei der Berliner Benutzergruppe angekündigt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 367,
+   "zeit": "06:07",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=367s",
+   "aussage": "Die Athener Benutzergruppe hat im Moment etwa 300 Mitglieder und ist damit deutlich kleiner als die Berliner Gruppe."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 399,
+   "zeit": "06:39",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=399s",
+   "aussage": "Die Arbeit in den Benutzergruppen ist unbezahlte Freiwilligenarbeit und lebt von der Leidenschaft der Organisatoren."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 501,
+   "zeit": "08:21",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=501s",
+   "aussage": "Ioannis empfiehlt allen, die sich für das Sprechen interessieren, die Initiative New Stars of Data, weil sie mit Mentoring eine geschützte Umgebung für den Einstieg bietet."
+  },
+  {
+   "typ": "Empfehlung",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
    "sekunde": 312,
    "zeit": "05:12",
    "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=312s",
-   "aussage": "Statt einer bewusst gewählten Nische sollten Menschen laut Brian Bønk lieber ihrer Leidenschaft folgen und diese der Community zeigen."
+   "aussage": "Brian Bønk empfiehlt, keine Nische zu wählen, sondern der eigenen Leidenschaft zu folgen."
   },
   {
    "typ": "Meinung",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 319,
-   "zeit": "05:19",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=319s",
-   "aussage": "Ohne Leidenschaft fehlt laut Brian Bønk die Motivation, und ohne Motivation bleibt die eigene Weiterentwicklung aus."
+   "sekunde": 325,
+   "zeit": "05:25",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=325s",
+   "aussage": "Nach Brian Bønk spürt das Publikum die Leidenschaft des Vortragenden, und ohne sie fehlen Motivation und Antrieb für den nächsten Schritt."
   },
   {
    "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 388,
-   "zeit": "06:28",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=388s",
-   "aussage": "Brian Bønk bietet Mentoring sowohl für angehende Community-Speaker als auch für Menschen an, die ihre Karriere im Datenbereich beginnen möchten."
+   "sekunde": 500,
+   "zeit": "08:20",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=500s",
+   "aussage": "Hinter sichtbaren Community-Beiträgen steckt ein Vielfaches an unsichtbarem Vorbereitungsaufwand, der in der Freizeit geleistet wird."
   },
   {
-   "typ": "Fakt",
+   "typ": "Empfehlung",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1390,
-   "zeit": "23:10",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1390s",
-   "aussage": "Brian Bønks Real-Time-Dashboard-Projekt wurde live auf der Data-Unplugged-Konferenz präsentiert und danach mit Community-Feedback beim SQL Saturday Rheinland weiter optimiert."
+   "sekunde": 860,
+   "zeit": "14:20",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=860s",
+   "aussage": "Beim Lösen von Problemen will Brian Bønk nicht nur die Lösung per Suchmaschine finden, sondern verstehen, warum sie funktioniert, um sie auf ähnliche Probleme zu übertragen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 2156,
+   "zeit": "35:56",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=2156s",
+   "aussage": "Die Power-BI-Community machte Hilfe schnell auffindbar, im Gegensatz zur Beraterabhängigkeit in der Business-Objects-Welt."
   },
   {
    "typ": "Fakt",
@@ -350,6 +566,132 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 256,
+   "zeit": "04:16",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=256s",
+   "aussage": "Die Idee zur Daten-WG kam im Sommer als spontaner Vorschlag des Kollegen Michael, dem ein einwöchiges Bootcamp vorschwebte; daraus wurde ein kürzeres Format."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 527,
+   "zeit": "08:47",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=527s",
+   "aussage": "Geistiges Vorbild der Daten-WG war unter anderem das Data Grillen in Lingen mit seiner kleinen, gemütlichen Atmosphäre."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 552,
+   "zeit": "09:12",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=552s",
+   "aussage": "Das Konzept der Daten-WG sieht Augenhöhe zwischen Speakern und Teilnehmenden vor, mit Diskussionsstarts durch Panel Leads und viel Raum für Fragen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 597,
+   "zeit": "09:57",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=597s",
+   "aussage": "Bei der Daten-WG gingen Vorträge oft fließend in Diskussion und Networking über, statt hart abmoderiert zu werden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1184,
+   "zeit": "19:44",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1184s",
+   "aussage": "Die Aftercon lief als Co-Working an einem langen Tisch, das laut König mit Ideenaustausch und gemeinsamer Problemlösung gut funktionierte."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1437,
+   "zeit": "23:57",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1437s",
+   "aussage": "Auf der Aftercon bauten Teilnehmende gemeinsam eine Writeback-Anwendung, indem sie Wissen zu Power Automate, paginierten Berichten und Eingabefunktion im Power-BI-Bericht aufteilten."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1565,
+   "zeit": "26:05",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1565s",
+   "aussage": "Im Feedback wurden die längeren Pausen mit Networking sowie die Location häufig gelobt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 2080,
+   "zeit": "34:40",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=2080s",
+   "aussage": "Das Fazit der Gesprächsrunde lautet, die Daten-WG sei gewolltes Chaos und nicht Chaos pur gewesen und habe Inspiration und Networking ermöglicht."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 924,
+   "zeit": "15:24",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=924s",
+   "aussage": "Kontinuierlicher Content, etwa über eine interne SharePoint-Seite mit Videos und Neuigkeiten, zeigt, dass das Thema wichtig ist."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 993,
+   "zeit": "16:33",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=993s",
+   "aussage": "Eine interne Community entlastet die IT und die Verantwortlichen für Power BI, weil Unterstützung breiter geteilt wird."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 660,
+   "zeit": "11:00",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=660s",
+   "aussage": "Die interne Power-BI-Community trifft sich im Moment alle zwei Wochen, um unternehmensweite Themen wie KPIs zu besprechen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 732,
+   "zeit": "12:12",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=732s",
+   "aussage": "Zum Start einer Community braucht es mindestens zwei Personen, die für das Thema brennen; langfristig soll sie sich selbst tragen und den Aufwand senken."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Data Binning and Lorenz Curve in DAX | Alberto Ferrari & Michael Tenner, Berlin Power BI User Group",
+   "dokument_id": "yt:183uLZ3GYDo",
+   "sekunde": 196,
+   "zeit": "03:16",
+   "url": "https://www.youtube.com/watch?v=183uLZ3GYDo&t=196s",
+   "aussage": "Wer etwas Interessantes baut, sollte es auf LinkedIn teilen; so kam die Zusammenarbeit zwischen den beiden zustande."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Data Binning and Lorenz Curve in DAX | Alberto Ferrari & Michael Tenner, Berlin Power BI User Group",
+   "dokument_id": "yt:183uLZ3GYDo",
+   "sekunde": 242,
+   "zeit": "04:02",
+   "url": "https://www.youtube.com/watch?v=183uLZ3GYDo&t=242s",
+   "aussage": "Wer auf Englisch kommuniziert, ermöglicht Beiträge aus der ganzen Welt."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Microsoft Power BI Einführung | Florian Wiefel | Hans-Ulrik Harnisch | M365 Summit Mai 2022",
    "dokument_id": "yt:Z8vpSSOmG24",
    "sekunde": 658,
@@ -429,7 +771,7 @@
    "id": "yt:KwySyTxW_EI",
    "titel": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
    "datum": "2023-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.55,
    "url": "https://www.youtube.com/watch?v=KwySyTxW_EI",
    "sprungmarken": [
@@ -476,10 +818,30 @@
    ]
   },
   {
+   "id": "page:fabric-alchemie-post",
+   "titel": "Fabric Alchemie: Fabric lernen, indem man es zusammenbraut",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html#:~:text=Gebaut%20von%20Ulrik%20Harnisch",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html#:~:text=Vom%20Spiel%20zur%20echten%20Plattform",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:AX7b8_aNekw",
    "titel": "Daten-WG 2026 Lineup",
    "datum": "2026-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.293,
    "url": "https://www.youtube.com/watch?v=AX7b8_aNekw",
    "sprungmarken": [
@@ -504,7 +866,7 @@
    "id": "yt:z4ZeHPzIeeU",
    "titel": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
    "datum": "2025-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.286,
    "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU",
    "sprungmarken": [
@@ -549,7 +911,7 @@
    "id": "yt:SSUpe1JON9Y",
    "titel": "The Power of User Groups",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.25,
    "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y",
    "sprungmarken": [
@@ -616,10 +978,35 @@
    ]
   },
   {
+   "id": "page:crm-fabric-apps",
+   "titel": "Ein CRM bauen mit Fabric Apps, inklusive MCP für Claude",
+   "datum": "2026-12-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.211,
+   "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Claude%20sagen%2C%20und%20es%20steht%20unter%20deinem%20Namen%20im%20CRM",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Firmenakte%20und%20Kontakte%20statt%20verstreuter%20Listen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Produktkatalog%20und%20Events%20geh%C3%B6ren%20ins%20selbe%20CRM",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:c90oD4zR1Aw",
    "titel": "More than PBIX",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.174,
    "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw",
    "sprungmarken": [
@@ -669,7 +1056,7 @@
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.154,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -776,6 +1163,26 @@
    ]
   },
   {
+   "id": "page:how-i-started-to-build-custom-visuals",
+   "titel": "How I started to build custom visuals",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.125,
+   "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html#:~:text=Der%20Gantt%20hat%20uns%20die%20Decke%20gezeigt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:B0_sSJQVG8w",
    "titel": "GxP Talk - Testing im GxP-Umfeld",
    "datum": "2026-04-01",
@@ -836,6 +1243,31 @@
    ]
   },
   {
+   "id": "yt:Vl0uywYVLZw",
+   "titel": "BI Thinkers Talk nr.84",
+   "datum": "2026-11-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.105,
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw",
+   "sprungmarken": [
+    {
+     "label": "06:17",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=377s",
+     "sekunde": 377
+    },
+    {
+     "label": "08:09",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=489s",
+     "sekunde": 489
+    },
+    {
+     "label": "15:01",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=901s",
+     "sekunde": 901
+    }
+   ]
+  },
+  {
    "id": "yt:ZaDd1uxeLbI",
    "titel": "10 Jahre Power BI",
    "datum": "2025-07-01",
@@ -864,7 +1296,7 @@
    "id": "yt:9wl_PLvgvyc",
    "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
    "datum": "2025-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.087,
    "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
    "sprungmarken": [
@@ -921,21 +1353,6 @@
    ]
   },
   {
-   "id": "page:pdoom-ki-risiko",
-   "titel": "Wie wahrscheinlich ist die KI-Apokalypse? — p(doom) im Ueberblick",
-   "datum": "2026-06-08",
-   "abdeckung": "nur-text",
-   "anteil": 0.077,
-   "url": "https://datenwgknowledgekitchen.com/pdoom-ki-risiko.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/pdoom-ki-risiko.html#:~:text=Die%20Rangliste%20%C2%B7%20%2A63%20Sch%C3%A4tzungen%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:KMk1k5uCLZU",
    "titel": "Daten-WG Thinkers Talk n61",
    "datum": "2025-04-01",
@@ -964,7 +1381,7 @@
    "id": "yt:iB4vHRvaErE",
    "titel": "Mensch bleiben, wenn Power BI geht",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.067,
    "url": "https://www.youtube.com/watch?v=iB4vHRvaErE",
    "sprungmarken": [
@@ -1001,6 +1418,31 @@
    ]
   },
   {
+   "id": "page:whitepaper-ki-entwicklung-roi",
+   "titel": "Zehn Tage bis zum marktfähigen Stand (Langfassung)",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.065,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=5%20%C2%B7%20Build%20vs.%20Buy%20im%20Barwertvergleich",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=10%20%C2%B7%20Die%20Marktthese%3A%20Open%20Source%20%C3%97%20KI%20wirkt%20multiplikativ",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Management%20Summary",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:G8s96sHUHac",
    "titel": "BI Thinkers Talk nr.67",
    "datum": "2025-09-01",
@@ -1029,7 +1471,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.059,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -1042,6 +1484,21 @@
      "label": "01:50",
      "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=110s",
      "sekunde": 110
+    }
+   ]
+  },
+  {
+   "id": "page:der-unsichtbare-kampf-post",
+   "titel": "Der unsichtbare Kampf: Interview mit Michael Thomanek",
+   "datum": "2026-10-25",
+   "abdeckung": "nur-text",
+   "anteil": 0.056,
+   "url": "https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html#:~:text=Was%20ich%20f%C3%BCr%20mich%20mitnehme",
+     "sekunde": null
     }
    ]
   },
@@ -1086,6 +1543,26 @@
    ]
   },
   {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.053,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "31:42",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1902s",
+     "sekunde": 1902
+    },
+    {
+     "label": "33:21",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2001s",
+     "sekunde": 2001
+    }
+   ]
+  },
+  {
    "id": "yt:BQdSo6ZnmKY",
    "titel": "BI Thinkers Talk nr.75",
    "datum": "2026-04-01",
@@ -1106,6 +1583,26 @@
    ]
   },
   {
+   "id": "page:power-bi-on-claude",
+   "titel": "Power BI on Claude",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.049,
+   "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Die%20Daten-WG",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Ulrik%20Harnisch",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:Fqt4gP1xB5w",
    "titel": "Daten-WG Thinkers Talk nr.65",
    "datum": "2025-07-01",
@@ -1122,6 +1619,21 @@
      "label": "1:07:18",
      "url": "https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=4038s",
      "sekunde": 4038
+    }
+   ]
+  },
+  {
+   "id": "page:pdoom-ki-risiko",
+   "titel": "Wie wahrscheinlich ist die KI-Apokalypse?",
+   "datum": "2026-06-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.045,
+   "url": "https://datenwgknowledgekitchen.com/pdoom-ki-risiko.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pdoom-ki-risiko.html#:~:text=Die%20Rangliste%20%C2%B7%20%2A69%20Sch%C3%A4tzungen%2A",
+     "sekunde": null
     }
    ]
   },
@@ -1209,7 +1721,7 @@
    "id": "yt:9VX4-lLa0EI",
    "titel": "BI Thinkers Talk nr.63",
    "datum": "2025-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.028,
    "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI",
    "sprungmarken": [
@@ -1224,7 +1736,7 @@
    "id": "yt:UnW4wHhw_IY",
    "titel": "Daten-WG Deep Dive Financial Reporting pt.4",
    "datum": "2025-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.028,
    "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY",
    "sprungmarken": [
@@ -1299,7 +1811,7 @@
    "id": "yt:VD1N68Fhoco",
    "titel": "BI Thinkers Talk nr.68",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.025,
    "url": "https://www.youtube.com/watch?v=VD1N68Fhoco",
    "sprungmarken": [
@@ -1314,7 +1826,7 @@
    "id": "yt:_Vh5fDfHWz4",
    "titel": "Daten-WG Special: Power BI vs. Qlik -part2",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4",
    "sprungmarken": [
@@ -1329,7 +1841,7 @@
    "id": "yt:iymmxuXHh44",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 5",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=iymmxuXHh44",
    "sprungmarken": [
@@ -1356,27 +1868,17 @@
    ]
   },
   {
-   "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.023,
-   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
    "sprungmarken": [
     {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Quellen%20%26%20%2Aweiterf%C3%BChrende%20Literatur%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Community%20%C2%B7%20Deutschsprachig%20%26%20Video",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Wann%20welcher%20Modus%3F",
-     "sekunde": null
+     "label": "03:14",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=194s",
+     "sekunde": 194
     }
    ]
   },
@@ -1384,7 +1886,7 @@
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.023,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [
@@ -1426,11 +1928,51 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.018,
+   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Quellen%20%26%20%2Aweiterf%C3%BChrende%20Literatur%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Community%20%C2%B7%20Deutschsprachig%20%26%20Video",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Wann%20welcher%20Modus%3F",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:whitepaper-ki-entwicklung-2026",
+   "titel": "Ein Jahr KI-gestützte Entwicklung: Was belegbar ist",
+   "datum": "2026-12-20",
    "abdeckung": "nur-text",
    "anteil": 0.017,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=7%20%C2%B7%20Die%20Thesen%20vom%20Juli%20im%20Test",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.014,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
@@ -1440,15 +1982,24 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Quellen%20%26%20%2Aweiterf%C3%BChrende%20Literatur%2A",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20ist%20ein%20Composite%20Model%3F",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Community%20%C2%B7%20SQLBI%20%26%20Tools",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Quellen%20%26%20%2Aweiterf%C3%BChrende%20Literatur%2A",
      "sekunde": null
     }
    ]
+  },
+  {
+   "id": "yt:Xd-qWYqV91k",
+   "titel": "Copilot - Besser als sein Ruf? | Daten-WG Podcast mit Enea Licaj",
+   "datum": "2026-11-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=Xd-qWYqV91k",
+   "sprungmarken": []
   },
   {
    "id": "yt:E9kgWtTmwdE",
@@ -1472,7 +2023,7 @@
    "id": "yt:183uLZ3GYDo",
    "titel": "Data Binning and Lorenz Curve in DAX | Alberto Ferrari & Michael Tenner, Berlin Power BI User Group",
    "datum": "2023-01-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=183uLZ3GYDo",
    "sprungmarken": []

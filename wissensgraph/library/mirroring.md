@@ -2,12 +2,12 @@
 id: "tool:mirroring"
 name: "Mirroring"
 typ: tool
-stand: "2026-09-15"
-build: "20260915-2009"
+stand: "2026-12-21"
+build: "20261221-1535"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 18
-kernaussagen: 34
-mit_kernaussagen: 11
+dokumente: 22
+kernaussagen: 37
+mit_kernaussagen: 14
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/mirroring.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/mirroring.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/mirroring.md"
@@ -30,21 +30,21 @@ Mirrored Database, Spiegelung, gespiegelt
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [DirectQuery](directquery.md) | Mirroring gegensatz DirectQuery | automatisch extrahiert, Quellenstelle vorhanden | „wenn Daten erstmal in Fabric sind gespiegelt, das ist schon besser als jetzt direct query auf irgendwelche großen Lake Systeme zu machen, die dann pro Computer halt berechnen und dann entsprechend teu“ (Fabric & Power BI Quarterly · 2026-1, 2026-01) | 8 |
-| [SAP](sap.md) | SAP teil-von Mirroring | automatisch extrahiert, Quellenstelle vorhanden | „es gibt SAP Mirroring, hat wirklich auf der Febru sehr große Augen für sehr große Augen gesorgt und ist inzwischen ja da Preview“ (Fabric & Power BI Quarterly · 2026-1, 2026-01) | 7 |
-| [Snowflake](snowflake.md) | Snowflake teil-von Mirroring | automatisch extrahiert, Quellenstelle vorhanden | „für Snowflake komplett bidirektionale Geschichte“ (Fabric & Power BI Quarterly · 2026-1, 2026-01) | 25 |
-| [OneLake](onelake.md) | Mirroring setzt-voraus OneLake | automatisch extrahiert, Quellenstelle vorhanden | „geben ihn mit dem entsprechenden Event als Row Marker in Oneel Lake und Fabric baut daraus auf der Fabricseite eine identische Tabelle“ (Open Mirroring in Microsoft Fabric – Daten replizieren ohne ETL \| Fabric Tutorial, 2026-01) | 16 |
-| [Fabric Capacity](fabric-capacity.md) | Mirroring teil-von Fabric Capacity | automatisch extrahiert, Quellenstelle vorhanden | „die Speicherkosten ... sind ja die Speicherkosten je nach äh Kapazität im Terabyte Bereich äh mit drin (Segment 8)“ (BI Thinkers Talk nr.71, 2025-12) | 10 |
-| [Fabric Capacity](fabric-capacity.md) | Mirroring setzt-voraus Fabric Capacity | automatisch extrahiert, Quellenstelle vorhanden | „hast du je nachdem, was für eine Kapazität du bei Fabric gekauft hast, kostenlosen Mirror Speicher dabei“ (Daten-WG Thinkers Talk nr.65, 2025-07) | 10 |
-| [Microsoft Fabric](microsoft-fabric.md) | Mirroring und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 34 |
-| [Power BI](power-bi.md) | Mirroring und Power BI im selben Segment | Heuristik, gezählt |  | 16 |
-| [SQL](sql.md) | Mirroring und SQL im selben Segment | Heuristik, gezählt |  | 13 |
-| [Lizenzen](lizenzen.md) | Mirroring und Lizenzen im selben Segment | Heuristik, gezählt |  | 10 |
-| [Reporting](reporting.md) | Mirroring und Reporting im selben Segment | Heuristik, gezählt |  | 9 |
-| [Governance](governance.md) | Mirroring und Governance im selben Segment | Heuristik, gezählt |  | 9 |
-| [Delta Lake](delta-lake.md) | Mirroring und Delta Lake im selben Segment | Heuristik, gezählt |  | 9 |
-| [Echtzeit](echtzeit.md) | Mirroring und Echtzeit im selben Segment | Heuristik, gezählt |  | 8 |
-| [Direct Lake](direct-lake.md) | Mirroring und Direct Lake im selben Segment | Heuristik, gezählt |  | 8 |
+| [DirectQuery](directquery.md) | Mirroring gegensatz DirectQuery | automatisch extrahiert, Quellenstelle vorhanden | „wenn Daten erstmal in Fabric sind gespiegelt, das ist schon besser als jetzt direct query auf irgendwelche großen Lake Systeme zu machen, die dann pro Computer halt berechnen und dann entsprechend teu“ (Fabric & Power BI Quarterly · 2026-1, 2026-01) | 9 |
+| [SAP](sap.md) | SAP teil-von Mirroring | automatisch extrahiert, Quellenstelle vorhanden | „es gibt SAP Mirroring, hat wirklich auf der Febru sehr große Augen für sehr große Augen gesorgt und ist inzwischen ja da Preview“ (Fabric & Power BI Quarterly · 2026-1, 2026-01) | 9 |
+| [Snowflake](snowflake.md) | Snowflake teil-von Mirroring | automatisch extrahiert, Quellenstelle vorhanden | „für Snowflake komplett bidirektionale Geschichte“ (Fabric & Power BI Quarterly · 2026-1, 2026-01) | 27 |
+| [OneLake](onelake.md) | Mirroring setzt-voraus OneLake | automatisch extrahiert, Quellenstelle vorhanden | „geben ihn mit dem entsprechenden Event als Row Marker in Oneel Lake und Fabric baut daraus auf der Fabricseite eine identische Tabelle“ (Open Mirroring in Microsoft Fabric – Daten replizieren ohne ETL \| Fabric Tutorial, 2026-01) | 25 |
+| [Fabric Capacity](fabric-capacity.md) | Mirroring teil-von Fabric Capacity | automatisch extrahiert, Quellenstelle vorhanden | „die Speicherkosten ... sind ja die Speicherkosten je nach äh Kapazität im Terabyte Bereich äh mit drin (Segment 8)“ (BI Thinkers Talk nr.71, 2025-12) | 9 |
+| [Fabric Capacity](fabric-capacity.md) | Mirroring setzt-voraus Fabric Capacity | automatisch extrahiert, Quellenstelle vorhanden | „hast du je nachdem, was für eine Kapazität du bei Fabric gekauft hast, kostenlosen Mirror Speicher dabei“ (Daten-WG Thinkers Talk nr.65, 2025-07) | 9 |
+| [Microsoft Fabric](microsoft-fabric.md) | Mirroring und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 42 |
+| [SQL](sql.md) | Mirroring und SQL im selben Segment | Heuristik, gezählt |  | 24 |
+| [Power BI](power-bi.md) | Mirroring und Power BI im selben Segment | Heuristik, gezählt |  | 22 |
+| [Warehouse](warehouse.md) | Mirroring und Warehouse im selben Segment | Heuristik, gezählt |  | 16 |
+| [Reporting](reporting.md) | Mirroring und Reporting im selben Segment | Heuristik, gezählt |  | 14 |
+| [Lakehouse](lakehouse.md) | Mirroring und Lakehouse im selben Segment | Heuristik, gezählt |  | 14 |
+| [Direct Lake](direct-lake.md) | Mirroring und Direct Lake im selben Segment | Heuristik, gezählt |  | 12 |
+| [Delta Lake](delta-lake.md) | Mirroring und Delta Lake im selben Segment | Heuristik, gezählt |  | 12 |
+| [Data Pipeline](data-pipeline.md) | Mirroring und Data Pipeline im selben Segment | Heuristik, gezählt |  | 11 |
 
 ## Kernaussagen
 
@@ -76,6 +76,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Fakt | BI Thinkers Talk n.72 | 2026-01 | 51:03 | auf die Sekunde | SharePoint-Listen lassen sich derzeit nicht direkt aus einem Notebook heraus anbinden, weshalb stattdessen Mirroring oder ein Umweg über Power Automate nötig ist. | [▶](https://www.youtube.com/watch?v=luk4S4ukKmg&t=3063s) |
 | Fakt | BI Thinkers Talk nr.71 | 2025-12 | 13:07 | auf die Sekunde | Für Fabric Mirroring existiert bereits ein Prototyp, mit dem Daten aus einer lokalen PostgreSQL-Datenbank in eine Mirror-Datenbank übertragen werden können. | [▶](https://www.youtube.com/watch?v=LUrL8A5lNgI&t=787s) |
 | Fakt | BI Thinkers Talk nr.71 | 2025-12 | 13:15 | auf die Sekunde | Beim Fabric Mirroring sind die Speicherkosten für gespiegelte Daten je nach Kapazität im Terabyte-Bereich bereits enthalten, sodass zusätzlich nur noch das Auslesen der Daten aus der Mirror-Datenbank bezahlt wird. | [▶](https://www.youtube.com/watch?v=LUrL8A5lNgI&t=795s) |
+| Meinung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 1:06:44 | auf die Sekunde | Mit Fabric ließe sich die Dateiverwaltung besser lösen, etwa über ein Lakehouse mit Open Mirroring zu SharePoint, was aber Zeit kosten würde. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=4004s) |
 | Fakt | BI Thinkers Talk nr.67 | 2025-09 | 55:58 | Abschnittsanfang | Mirroring in Microsoft Fabric enthält kostenlosen Speicherplatz proportional zur gebuchten Kapazität, etwa 64 TB bei einer F64-Kapazität, inklusive der automatischen Transformation in Tabellenformat. | [▶](https://www.youtube.com/watch?v=G8s96sHUHac&t=3358s) |
 | Fakt | BI Thinkers Talk nr.67 | 2025-09 | 55:58 | Abschnittsanfang | Beim Mirroring von Databricks-Daten werden nur die Metadaten gespiegelt, weil Fabric direkt auf denselben zugrunde liegenden Speicher wie OneLake oder ADLS Gen2 zugreift, den Databricks bereits nutzt. | [▶](https://www.youtube.com/watch?v=G8s96sHUHac&t=3358s) |
 | Fakt | Daten-WG Thinkers Talk nr.65 | 2025-07 | 11:33 | auf die Sekunde | Je nach gekaufter Fabric-Kapazität ist bei Open Mirroring kostenloser Mirror-Speicher enthalten, und das Processing wird nicht als Leistung angerechnet. | [▶](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=693s) |
@@ -84,8 +85,10 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Fakt | Daten-WG Thinkers Talk nr.65 | 2025-07 | 16:45 | auf die Sekunde | Der kostenlose Mirroring-Speicher in Fabric darf ausschließlich zum Speichern von Spiegelungsreplikaten verwendet werden, nicht für andere Daten. | [▶](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=1005s) |
 | Fakt | Daten-WG Deep Dive Financial Reporting | 2025-05 | 08:59 | auf die Sekunde | Die Erweiterung BC ADLS ermöglicht es, Business-Central-Tabellen aus der Cloud-Variante ähnlich wie bei einem Synapse Link direkt in ein Data Lake bzw. nach Fabric zu spiegeln. | [▶](https://www.youtube.com/watch?v=TYmKrreMO3I&t=539s) |
 | Fakt | Fabric & Power BI Quarterly \| 2025 Q2 | 2025-04 | 32:06 | auf die Sekunde | Im Bereich Data Integration wurde Support für Mirroring in Kombination mit On-Premises- und Virtual-Network-Data-Gateways ergänzt, um gesicherten Zugriff auf firewallgeschützte Quellen zu ermöglichen. | [▶](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=1926s) |
+| Fakt | Starting with Microsft Fabric the Skills you need | 2024-08 | 08:22 | auf die Sekunde | Zum Zeitpunkt der Aufnahme unterstützt Mirroring in Fabric Azure SQL-Datenbanken, Snowflake und Cosmos DB. | [▶](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=502s) |
 | Fakt | Fabric & Power BI Quarterly · 2025 Q4 |  | 23:40 | auf die Sekunde | Mirroring für Oracle ist zum Zeitpunkt der Aufnahme offizieller angekündigt als für SAP, das bisher nur in Sessions gezeigt wurde. | [▶](https://www.youtube.com/watch?v=9TsHkV8sIRo&t=1420s) |
 | Fakt | 600 SQL-Tabellen in Fabric |  | 28:30 | auf die Sekunde | Mit Snowflake Mirroring lassen sich Snowflake-Datenbanken als Kopie in Fabric einziehen, während eine Databricks-Verbindung per Link wie ein Shortcut funktioniert, ohne die Daten zu kopieren. | [▶](https://www.youtube.com/watch?v=RtUiF1J5XEg&t=1710s) |
+| Fakt | Fabric & Power BI Quarterly · 2026-3 |  | 42:52 | auf die Sekunde | In Real-Time Intelligence gibt es jetzt Business Events und Mirroring von Change Data Capture aus gespiegelten Datenbanken. | [▶](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2572s) |
 
 ## Dokumente
 
@@ -93,7 +96,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | --- | --- | --- | --- |
 | [Open Mirroring in Microsoft Fabric – Daten replizieren ohne ETL \| Fabric Tutorial](https://www.youtube.com/watch?v=7j34Ndng0Os) | 2026-01-01 | kernaussagen+zeitstempel | [00:02](https://www.youtube.com/watch?v=7j34Ndng0Os&t=2s) · [01:54](https://www.youtube.com/watch?v=7j34Ndng0Os&t=114s) · [02:40](https://www.youtube.com/watch?v=7j34Ndng0Os&t=160s) |
 | [Copilot + Power Automate = Gamechanger](https://www.youtube.com/watch?v=_MfM3rhJx58) | 2025-08-01 | nur-zeitstempel | [03:16](https://www.youtube.com/watch?v=_MfM3rhJx58&t=196s) |
-| [Microsoft Fabric — Einsteiger-Guide](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-08-31 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Microsoft%20Learn%20%C2%B7%20Snowflake%20%26%20Mirroring) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Konditionen%20%28Stand%20Juli%202026%29) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Grenzen%2C%20die%20man%20kennen%20muss) |
+| [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20drei%20Integrationswege%20im%20%C3%9Cberblick) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Der%20Connector-Pfad) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Microsoft%20Learn%20%C2%B7%20Snowflake%20%26%20Mirroring) |
 | [Daten-WG Thinkers Talk nr.65](https://www.youtube.com/watch?v=Fqt4gP1xB5w) | 2025-07-01 | kernaussagen+zeitstempel | [13:25](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=805s) · [15:05](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=905s) · [18:20](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=1100s) |
 | [Fabric & Power BI Quarterly · 2026-1](https://www.youtube.com/watch?v=TYp5xCAU2AU) | 2026-01-01 | kernaussagen+zeitstempel | [22:30](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=1350s) · [25:03](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=1503s) · [26:42](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=1602s) |
 | [Fabric & Power BI Quarterly · 2025 Q4](https://www.youtube.com/watch?v=9TsHkV8sIRo) | — | kernaussagen+zeitstempel | [22:42](https://www.youtube.com/watch?v=9TsHkV8sIRo&t=1362s) · [24:00](https://www.youtube.com/watch?v=9TsHkV8sIRo&t=1440s) · [25:36](https://www.youtube.com/watch?v=9TsHkV8sIRo&t=1536s) |
@@ -105,10 +108,14 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk nr.71](https://www.youtube.com/watch?v=LUrL8A5lNgI) | 2025-12-01 | kernaussagen+zeitstempel | [11:31](https://www.youtube.com/watch?v=LUrL8A5lNgI&t=691s) · [13:03](https://www.youtube.com/watch?v=LUrL8A5lNgI&t=783s) |
 | [Daten-WG Life-Update \| Fabric Architekturen](https://www.youtube.com/watch?v=J-lN5JN-F5I) | 2026-08-01 | kernaussagen+zeitstempel | [09:27](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=567s) |
 | [Fabric & Power BI Quarterly \| 2025 Q2](https://www.youtube.com/watch?v=lAh9ajR2Nrw) | 2025-04-01 | kernaussagen+zeitstempel | [30:50](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=1850s) |
-| [Fabric & Power BI Quarterly · 2026-3](https://www.youtube.com/watch?v=PW6MP-SDmRk) | — | nur-zeitstempel | [42:42](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2562s) |
-| [BI Thinkers Talk nr.68](https://www.youtube.com/watch?v=VD1N68Fhoco) | 2025-10-01 | nur-zeitstempel | [1:02:40](https://www.youtube.com/watch?v=VD1N68Fhoco&t=3760s) |
-| [Daten-WG Special: Power BI vs. Qlik -part2](https://www.youtube.com/watch?v=_Vh5fDfHWz4) | 2025-10-01 | nur-zeitstempel | [1:05:36](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3936s) |
-| [Power BI von A bis Z — Einsteiger-Guide (End-to-End)](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-08-31 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Soll%20man%20von%20Power%20BI%20Premium%20auf%20Fabric%20umstellen%3F) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Fabric%20%26%20Tooling%20in%20der%20Praxis) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Joins%20%28Merges%29%20%C2%B7%20Tabellen%20verkn%C3%BCpfen) |
+| [Fabric & Power BI Quarterly · 2026-3](https://www.youtube.com/watch?v=PW6MP-SDmRk) | — | kernaussagen+zeitstempel | [42:42](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2562s) |
+| [BI Thinkers Talk nr.78](https://www.youtube.com/watch?v=Ot9vSKZabVE) | 2026-06-01 | kernaussagen+zeitstempel | [03:19](https://www.youtube.com/watch?v=Ot9vSKZabVE&t=199s) |
+| [BI Thinkers Talk nr.68](https://www.youtube.com/watch?v=VD1N68Fhoco) | 2025-10-01 | kernaussagen+zeitstempel | [1:02:40](https://www.youtube.com/watch?v=VD1N68Fhoco&t=3760s) |
+| [Daten-WG Special: Power BI vs. Qlik -part2](https://www.youtube.com/watch?v=_Vh5fDfHWz4) | 2025-10-01 | kernaussagen+zeitstempel | [1:05:36](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3936s) |
+| [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Microsoft%20Fabric%20%26%20OneLake) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Fabric%20%26%20Tooling%20in%20der%20Praxis) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Joins%20%28Merges%29%20%C2%B7%20Tabellen%20verkn%C3%BCpfen) |
+| [ChartKitchen byDatenWG: Dokumentation](https://datenwgknowledgekitchen.com/chartkitchen-doku.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Skalierungs-Garantien%20%26%20Achsenschnitt%20%28Wasserfall%29) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Wie%20sieht%20die%20Br%C3%BCcke%20bei%20negativen%20Werten%20oder%20Verlusten%20aus%3F) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=05%20%C2%B7%20Integrierte%20Br%C3%BCcke) |
+| [P&L Statement byDatenWG: Doku](https://datenwgknowledgekitchen.com/pnl-doku.html) | 2026-10-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=%E2%9A%A1%20Nur%20Ausnahmen%20%281.7%29) |
+| [Fabric & Power BI Quarterly · 2026-4](https://www.youtube.com/watch?v=0QZD26KPBcU) | 2026-10-01 | nur-metadaten | — |
 
 ## Hinweise
 

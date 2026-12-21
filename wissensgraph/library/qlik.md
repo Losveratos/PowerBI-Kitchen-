@@ -2,12 +2,12 @@
 id: "tool:qlik"
 name: "Qlik"
 typ: tool
-stand: "2026-09-15"
-build: "20260915-2009"
+stand: "2026-12-21"
+build: "20261221-1535"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 4
-kernaussagen: 25
-mit_kernaussagen: 3
+dokumente: 6
+kernaussagen: 43
+mit_kernaussagen: 6
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/qlik.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/qlik.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/qlik.md"
@@ -20,7 +20,7 @@ aliase:
 
 # Qlik
 
-Power BI Desktop lässt sich kostenlos herunterladen, waehrend es eine kostenlose Desktop-Version von Qlik in dieser Form nicht mehr gibt. (Stand 2025-10) Das guenstigste Qlik-Angebot beginnt bei rund 2400 Euro im Jahr, bei zehn Nutzern liegt man bei etwa 20 Euro pro Nutzer und Monat. (Stand 2025-10) Qlik laesst sich komplett on-premise und sogar offline betreiben, waehrend fuer Power BI dafuer nur der als veraltet beschriebene Power BI Report Server existiert. (Stand 2025-10)
+Eine kostenlose Desktop-Version von Qlik gibt es in der bisherigen Form nicht mehr. (Stand 2025-10) Das kleinste Qlik-Angebot beginnt nach Einschätzung des Qlik-Experten bei rund 2400 Euro im Jahr. (Stand 2025-10) Power BI ist etwas günstiger, bei Qlik ist dafür die komplette ETL-Strecke bereits im Preis enthalten, während bei Power BI Fabric hinzukommen kann. (Stand 2025-10)
 
 ## Aliase
 
@@ -30,12 +30,12 @@ QlikView, Qlik Sense, Click
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Power BI](power-bi.md) | Qlik gegensatz Power BI | automatisch extrahiert, Quellenstelle vorhanden | „Wir haben in Power BI ja immer zwei Modell und Report“ (Daten-WG Special: Power BI vs. Qlik, 2025-10) | 8 |
-| [Power Query](power-query.md) | Qlik gegensatz Power Query | automatisch extrahiert, Quellenstelle vorhanden | „Das fand ich tatsächlich cool, dass du so eine Art explorative Suche in Klick hast“ (Daten-WG Special: Power BI vs. Qlik, 2025-10) | 0 |
-| [Power BI](power-bi.md) | Power BI ersetzt Qlik | automatisch extrahiert, Quellenstelle vorhanden | „wir hatten ursprünglich gedacht, klick Blick jetzt lass mal doch lieber Power BI als solches nehmen“ (Digitalisierung seit 20 Jahren — wann sind wir endlich fertig?, 2026-02) | 8 |
+| [Power BI](power-bi.md) | Qlik gegensatz Power BI | automatisch extrahiert, Quellenstelle vorhanden | „was glaube ich bei Power BI Calculate heißt, der klick die sogenannte Setalyse“ (Daten-WG Special: Power BI vs. Qlik -part3, 2025-11) | 10 |
+| [Power BI](power-bi.md) | Power BI gegensatz Qlik | automatisch extrahiert, Quellenstelle vorhanden | „Power BI versus Click“ (Daten-WG Special: Power BI vs. Qlik, 2025-10) | 10 |
+| [Power BI](power-bi.md) | Power BI ersetzt Qlik | automatisch extrahiert, Quellenstelle vorhanden | „wir hatten ursprünglich gedacht, klick Blick jetzt lass mal doch lieber Power BI als solches nehmen“ (Digitalisierung seit 20 Jahren — wann sind wir endlich fertig?, 2026-02) | 10 |
 | [DAX](dax.md) | DAX gegensatz Qlik | automatisch extrahiert, Quellenstelle vorhanden | „das war halt auch ganz cool, dass du mit diesem DAX viel mehr machen konntest aus meiner Sicht als in dieser Klicksprache mit Set Analysis“ (10 Jahre Power BI, 2025-07) | 0 |
+| [Microsoft Fabric](microsoft-fabric.md) | Qlik und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 4 |
 | [Excel](excel.md) | Qlik und Excel im selben Segment | Heuristik, gezählt |  | 4 |
-| [Microsoft Fabric](microsoft-fabric.md) | Qlik und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 3 |
 | [Lizenzen](lizenzen.md) | Qlik und Lizenzen im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
@@ -56,18 +56,36 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Meinung | Power BI vs. Qlik | 2026-01 | 12:59 | auf die Sekunde | Oliver vertritt die These, dass Qlik das stärkere Tool für Analysen ist, während Power BI und Qlik beim Reporting etwa gleichauf liegen. | [▶](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=779s) |
 | Meinung | Power BI vs. Qlik | 2026-01 | 20:54 | auf die Sekunde | Arthur ist der Meinung, dass Power BI mehr Fachanwender zum Self-Service befähigt, weil die Einstiegshürde niedriger ist als bei Qlik, dessen Lernkurve aber schneller abflacht. | [▶](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=1254s) |
 | Warnung | Power BI vs. Qlik | 2026-01 | 24:03 | auf die Sekunde | Arthur warnt davor, ein gut funktionierendes BI-Tool nur wegen konzernweiter Vereinheitlichung ohne echten Grund zu wechseln. | [▶](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=1443s) |
-| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 10:47 | auf die Sekunde | Power BI Desktop lässt sich kostenlos herunterladen, waehrend es eine kostenlose Desktop-Version von Qlik in dieser Form nicht mehr gibt. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=647s) |
-| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 11:04 | auf die Sekunde | Das guenstigste Qlik-Angebot beginnt bei rund 2400 Euro im Jahr, bei zehn Nutzern liegt man bei etwa 20 Euro pro Nutzer und Monat. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=664s) |
-| Empfehlung | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 11:17 | auf die Sekunde | Bei einer Entscheidung zwischen Qlik und Power BI sollte man sich nicht in erster Linie auf die Lizenzpreise konzentrieren, sondern den konkreten Use Case durchrechnen. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=677s) |
-| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 12:18 | auf die Sekunde | Qlik laesst sich komplett on-premise und sogar offline betreiben, waehrend fuer Power BI dafuer nur der als veraltet beschriebene Power BI Report Server existiert. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=738s) |
-| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 15:56 | auf die Sekunde | In Qlik Cloud heissen Workspaces schlicht Spaces und Reports werden als Apps bezeichnet, die Grafiken, Daten und Formeln als gemeinsamen Container enthalten. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=956s) |
-| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 19:26 | auf die Sekunde | Qlik Cloud hostet Rechenzentren unter anderem in Frankfurt, Irland und Singapur, sodass Kunden Datenverarbeitung nicht zwingend in den USA befuerchten muessen. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=1166s) |
-| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 23:37 | auf die Sekunde | In Qlik laesst sich das komplette Datenmodell per intelligenter Suche nach einem bekannten Wert durchsuchen, auch wenn der zugehoerige Feldname unbekannt ist. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=1417s) |
-| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 33:57 | auf die Sekunde | In Power BI existieren semantisches Modell und Bericht als zwei getrennte Objekte, waehrend beides in Qlik in einer gemeinsamen App zusammengefasst ist. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2037s) |
-| Meinung | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 36:20 | auf die Sekunde | Qlik bietet eine explorative Suche direkt im Aufbereitungs-Editor, die im Vergleich mit Power Query in Power BI als bisher nicht gefundenes Feature positiv auffiel. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2180s) |
-| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 43:58 | auf die Sekunde | In Power BI werden Master-Measures ueblicherweise an eine Tabelle im Datenmodell gebunden, waehrend Master-Kennzahlen in Qlik zur Applikation gehoeren und nicht an einer Tabelle haengen. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2638s) |
-| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 49:21 | auf die Sekunde | Qlik bietet eine eingebaute Funktion, um automatisch eine eindeutige laufende Nummer je unterschiedlicher Feldauspraegung zu erzeugen, ohne dafuer manuell eine separate Join-Tabelle aufbauen zu muessen. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2961s) |
-| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 51:27 | auf die Sekunde | In Qlik lassen sich Master-Kennzahlen als eigenstaendige Formel definieren, ohne dass sie fest an eine Tabelle im Datenmodell gebunden sind. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=3087s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik -part3 | 2025-11 | 03:22 | auf die Sekunde | Der Ticketvorverkauf muss immer relativ zum Veranstaltungstermin bewertet werden, weil Festivals nicht jedes Jahr am selben Kalendertag stattfinden. | [▶](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=202s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik -part3 | 2025-11 | 03:53 | auf die Sekunde | Der relative Kaufzeitpunkt wird als abgerundetes Kaufdatum minus Veranstaltungsdatum in ganzen Tagen berechnet. | [▶](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=233s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik -part3 | 2025-11 | 07:32 | auf die Sekunde | In Qlik lässt sich ein Wert über einen Modifikator ohne Formel akkumulieren. | [▶](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=452s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik -part3 | 2025-11 | 10:01 | auf die Sekunde | Die kumulierte Linie über alle Veranstaltungen entstand in Qlik, ohne dass eine Formel geschrieben werden musste. | [▶](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=601s) |
+| Meinung | Daten-WG Special: Power BI vs. Qlik -part3 | 2025-11 | 30:04 | auf die Sekunde | In Qlik lässt sich in einem Chart schnell wie in Excel eine Formel eintragen, während in Power BI jede Variante als eigenes Measure angelegt werden muss, etwa für eine Referenzlinie. | [▶](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=1804s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik -part3 | 2025-11 | 36:25 | auf die Sekunde | Die Set Analysis in Qlik entspricht nach Einschätzung im Video dem CALCULATE in Power BI, ihre Syntax ist gewöhnungsbedürftig. | [▶](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=2185s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik -part3 | 2025-11 | 40:42 | auf die Sekunde | Berechnungen, die in einem Qlik-Chart angelegt werden, wirken als lokale Measures und können zum Experimentieren genutzt werden. | [▶](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=2442s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik -part3 | 2025-11 | 57:02 | auf die Sekunde | Visual Calculations erlauben es, Hilfsfelder im Visual zu behalten, aber auszublenden; in Qlik geht das über Extensions. | [▶](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=3422s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 02:13 | auf die Sekunde | Der Use Case ist ein Ticketverkauf, bei dem Vorverkaufszahlen ausgewertet werden; in Teil 1 wurden die Daten von 2025 geladen. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=133s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 05:21 | auf die Sekunde | In Qlik lassen sich alle Excel-Dateien eines Ordners mit einem Platzhalter laden, sodass neue Jahre ohne Anpassung automatisch dazukommen. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=321s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 10:47 | auf die Sekunde | Eine kostenlose Desktop-Version von Qlik gibt es in der bisherigen Form nicht mehr. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=647s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 11:04 | auf die Sekunde | Das kleinste Qlik-Angebot beginnt nach Einschätzung des Qlik-Experten bei rund 2400 Euro im Jahr. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=664s) |
+| Meinung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 11:17 | auf die Sekunde | In Power BI muss man laut dem Qlik-Vertreter vorher gut wissen, wohin man will, weil für das Laden eines ganzen Ordners eine neue Connection statt der Excel-Quelle nötig wird. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=677s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 11:17 | auf die Sekunde | Power BI ist etwas günstiger, bei Qlik ist dafür die komplette ETL-Strecke bereits im Preis enthalten, während bei Power BI Fabric hinzukommen kann. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=677s) |
+| Empfehlung | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 11:31 | auf die Sekunde | Bei der Wahl zwischen Qlik und Power BI sollte nicht nur auf Lizenzpreise geschaut werden, sondern der konkrete Use Case durchgerechnet werden. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=691s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 12:18 | auf die Sekunde | Qlik lässt sich laut dem Qlik-Experten auch komplett On-Premises und theoretisch sogar offline betreiben. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=738s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 22:58 | auf die Sekunde | Qlik kann über ein Data Gateway auf einen Share Folder zugreifen; Power BI kann das nach Aussage ebenfalls, ein On-Premises-Aufbau wird aber als noch schlimmer als SharePoint empfunden. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=1378s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 24:56 | auf die Sekunde | Qlik Smart Search durchsucht alle Spalten und Werte des Datenmodells und zeigt, in welchem Feld ein gesuchter Wert wie ein Ticket-Typ liegt. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=1496s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 26:00 | auf die Sekunde | Eine Qlik-App orientiert sich bei der Lokalisierung standardmäßig am Server, sonst kann das nach Browser und Benutzer variieren. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=1560s) |
+| Meinung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 27:57 | auf die Sekunde | Aus Qlik-Sicht ist der Replace-Code für die Bereinigung nicht schwieriger als eine entsprechende Excel-Funktion. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=1677s) |
+| Meinung | BI Thinkers Talk nr.68 | 2025-10 | 35:05 | auf die Sekunde | Ein Sprecher berichtet, dass Umschalter in seinen Qlik-Apps und -Projekten kein Ausnahmefall sind und häufig genutzt werden. | [▶](https://www.youtube.com/watch?v=VD1N68Fhoco&t=2105s) |
+| Fakt | BI Thinkers Talk nr.68 | 2025-10 | 39:48 | auf die Sekunde | Für den Power-BI-gegen-Qlik-Vergleich dient ein realer Alltags-Use-Case aus der Eventbranche, der Vorverkauf von Eventtickets, mit komplett neu aufgesetzten Daten. | [▶](https://www.youtube.com/watch?v=VD1N68Fhoco&t=2388s) |
+| Meinung | BI Thinkers Talk nr.68 | 2025-10 | 42:12 | auf die Sekunde | Aus Sicht eines Sprechers liegt die Stärke von Power BI darin, viele Datenquellen gut anzubinden. | [▶](https://www.youtube.com/watch?v=VD1N68Fhoco&t=2532s) |
+| Meinung | BI Thinkers Talk nr.68 | 2025-10 | 43:58 | auf die Sekunde | Nach Einschätzung eines Sprechers, der kein Vertriebler ist, stimmte die Annahme, Power BI sei günstig und Qlik teuer, nie wirklich; die Modelle haben sich angenähert. | [▶](https://www.youtube.com/watch?v=VD1N68Fhoco&t=2638s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 44:02 | auf die Sekunde | In Qlik gehören Master-Kennzahlen zur App und nicht zu einer Tabelle im Datenmodell. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2642s) |
+| Warnung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 45:09 | auf die Sekunde | In Power Query lässt sich nur das Skript einer Tabelle durchsuchen, nicht alle Tabellen auf einmal, was ein Qlik-Anwender vermisst. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=2709s) |
+| Fakt | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 49:21 | auf die Sekunde | Für anonyme Kundennummern pro E-Mail-Adresse bietet Qlik eine eingebaute Funktion, während in Power Query im Beispiel Index, Merge und zusätzliche Tabellen nötig waren. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=2961s) |
+| Meinung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 54:20 | auf die Sekunde | Ein Qlik-Anwender schätzt, dass Qlik gut mit bereits geladenen Daten arbeiten und gegen Datenfelder prüfen kann. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3260s) |
+| Meinung | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 55:50 | auf die Sekunde | Farbabweichungen im Frontend lassen sich nach Einschätzung des Qlik-Experten in Qlik angenehmer herstellen als in Power BI. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=3350s) |
+| Empfehlung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 1:03:36 | auf die Sekunde | Vor einer langfristigen Toolentscheidung wird empfohlen, den eigenen Use Case in beiden Tools nachzubauen, statt einen klaren Gewinner zu suchen. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3816s) |
 | Meinung | 10 Jahre Power BI | 2025-07 | 18:55 | auf die Sekunde | Mit DAX ließen sich Lagerbestände zu einem bestimmten Zeitpunkt (Point in Time) einfacher berechnen als mit Set Analysis in Qlik. | [▶](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=1135s) |
 
 ## Dokumente
@@ -76,8 +94,10 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | --- | --- | --- | --- |
 | [Daten-WG Special: Power BI vs. Qlik](https://www.youtube.com/watch?v=aYHk_V8n_CE) | 2025-10-01 | kernaussagen+zeitstempel | [03:17](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=197s) · [09:43](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=583s) · [11:19](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=679s) |
 | [Power BI vs. Qlik](https://www.youtube.com/watch?v=vd1r02bj9Qk) | 2026-01-01 | kernaussagen+zeitstempel | [05:10](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=310s) · [07:12](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=432s) |
-| [Daten-WG Special: Power BI vs. Qlik -part2](https://www.youtube.com/watch?v=_Vh5fDfHWz4) | 2025-10-01 | nur-zeitstempel | [01:33](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=93s) · [1:07:18](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=4038s) |
-| [Daten-WG Special: Power BI vs. Qlik -part3](https://www.youtube.com/watch?v=iTK3xUd8V5I) | 2025-11-01 | nur-zeitstempel | [55:46](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=3346s) |
+| [Aus 126 Folgen wird ein Wissensgraph](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Ein%20Vokabular%20gegen%20die%20Spracherkennung%20Heuristik) |
+| [Daten-WG Special: Power BI vs. Qlik -part2](https://www.youtube.com/watch?v=_Vh5fDfHWz4) | 2025-10-01 | kernaussagen+zeitstempel | [01:33](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=93s) · [1:07:18](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=4038s) |
+| [Daten-WG Special: Power BI vs. Qlik -part3](https://www.youtube.com/watch?v=iTK3xUd8V5I) | 2025-11-01 | kernaussagen+zeitstempel | [55:46](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=3346s) |
+| [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20DAX-Konzepte%20am%20Beispiel) |
 
 ## Hinweise
 

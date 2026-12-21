@@ -2,8 +2,8 @@
 id: "tool:incremental-refresh"
 name: "Incremental Refresh"
 typ: tool
-stand: "2026-09-15"
-build: "20260915-2009"
+stand: "2026-12-21"
+build: "20261221-1535"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 6
 kernaussagen: 4
@@ -30,13 +30,16 @@ inkrementelle Aktualisierung, Incremental
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
 | [Refresh](refresh.md) | Incremental Refresh und Refresh im selben Segment | Heuristik, gezählt |  | 17 |
-| [Power Query](power-query.md) | Incremental Refresh und Power Query im selben Segment | Heuristik, gezählt |  | 7 |
-| [Performance](performance.md) | Incremental Refresh und Performance im selben Segment | Heuristik, gezählt |  | 6 |
-| [Dataflow](dataflow.md) | Incremental Refresh und Dataflow im selben Segment | Heuristik, gezählt |  | 5 |
+| [Power Query](power-query.md) | Incremental Refresh und Power Query im selben Segment | Heuristik, gezählt |  | 6 |
 | [Power BI](power-bi.md) | Incremental Refresh und Power BI im selben Segment | Heuristik, gezählt |  | 5 |
-| [Sternschema](sternschema.md) | Incremental Refresh und Sternschema im selben Segment | Heuristik, gezählt |  | 4 |
+| [Performance](performance.md) | Incremental Refresh und Performance im selben Segment | Heuristik, gezählt |  | 5 |
+| [Dataflow](dataflow.md) | Incremental Refresh und Dataflow im selben Segment | Heuristik, gezählt |  | 4 |
 | [Power BI Desktop](power-bi-desktop.md) | Incremental Refresh und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 3 |
 | [Microsoft Fabric](microsoft-fabric.md) | Incremental Refresh und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 3 |
+| [Analysis Services](analysis-services.md) | Incremental Refresh und Analysis Services im selben Segment | Heuristik, gezählt |  | 3 |
+| [DAX](dax.md) | Incremental Refresh und DAX im selben Segment | Heuristik, gezählt |  | 3 |
+| [Tabular Editor](tabular-editor.md) | Incremental Refresh und Tabular Editor im selben Segment | Heuristik, gezählt |  | 3 |
+| [TMDL](tmdl.md) | Incremental Refresh und TMDL im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
 
@@ -55,9 +58,9 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | --- | --- | --- | --- |
 | [Daten-WG Thinkers Talk nr.65](https://www.youtube.com/watch?v=Fqt4gP1xB5w) | 2025-07-01 | kernaussagen+zeitstempel | [49:14](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=2954s) · [52:31](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=3151s) · [1:02:14](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=3734s) |
 | [Daten-WG Deep Dive Financial Reporting](https://www.youtube.com/watch?v=TYmKrreMO3I) | 2025-05-01 | kernaussagen+zeitstempel | [52:11](https://www.youtube.com/watch?v=TYmKrreMO3I&t=3131s) · [55:24](https://www.youtube.com/watch?v=TYmKrreMO3I&t=3324s) |
-| [Power BI von A bis Z — Einsteiger-Guide (End-to-End)](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-08-31 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Die%20wichtigsten%20Regeln) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Refresh-Performance%20verbessern) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Surrogate%20Keys%20vor%20Business%20Keys) |
 | [Fabric & Power BI Quarterly · 2025 Q3](https://www.youtube.com/watch?v=lZvpCBMKASM) | — | kernaussagen+zeitstempel | [40:30](https://www.youtube.com/watch?v=lZvpCBMKASM&t=2430s) |
 | [Fabric & Power BI Quarterly · 2025 Q4](https://www.youtube.com/watch?v=9TsHkV8sIRo) | — | kernaussagen+zeitstempel | [29:00](https://www.youtube.com/watch?v=9TsHkV8sIRo&t=1740s) |
+| [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Inkrementelle%20Aktualisierung%20definieren) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Code%20first%3A%20PBIP%2C%20TMDL%2C%20MCP%20und%20Modell-Checks) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=DatenWG%20Library%20%C2%B7%20Themenseiten) |
 | [BI Thinkers Talk nr.67](https://www.youtube.com/watch?v=G8s96sHUHac) | 2025-09-01 | kernaussagen+zeitstempel | [49:24](https://www.youtube.com/watch?v=G8s96sHUHac&t=2964s) |
 
 ## Hinweise
