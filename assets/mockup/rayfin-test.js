@@ -2,7 +2,8 @@
    Prüft die reinen Teile aus rayfin-import.js: DAX lesen (SUMMARIZECOLUMNS mit Filtern, ROW, SELECTCOLUMNS, Ausdrücke,
    Kommentare), Abfragen im Code, Chart-Komponenten, die fremde Test-App (Seiten, Reihenfolge, Kachelarten, Rollen,
    Hinweise, Kennzahlen mit Tabelle aus dem Modell) und die von dwg gebaute Test-App (Seiten, Lage, Arten, Slicer), dazu
-   die Vorschläge des Standards-Dialogs für die fremde App. */
+   die Vorschläge des Standards-Dialogs für die fremde App. Review 12/2026: lineare Laufzeit bei bösartigen Eingaben (B17),
+   Fehlercodes (W9). */
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -83,6 +84,27 @@ ok(roleStr(vs[0][1]) === 'ac=Kennzahlen.Umsatz category=Datum.Monat ref=Kennzahl
 ok(!r.res.warnings.some(w => w.code === 'FIELDS_UNMAPPED'), 'dwg-App: keine Bindung verloren');
 ok(r.slicers.length === 1 && r.slicers[0].table === 'Region' && r.slicers[0].name === 'Region', 'dwg-App: Slicer Region');
 ok(vs[0].every(v => v.title), 'dwg-App: Titel übernommen');
+
+// --- B17: keine katastrophale Rückverfolgung bei langen, bösartigen Eingaben (je unter 1 s bei 200 000 Zeichen)
+{
+  const F = 'packages/frontend/src/', N = 2e5;
+  const fast = (label, fn) => { const t0 = Date.now(); let err = null; try { fn(); } catch (e) { err = e; } const ms = Date.now() - t0; ok(!err && ms < 1000, 'B17: ' + label + ' in ' + ms + ' ms' + (err ? ' (' + err.message + ')' : '')); };
+  const app = body => ({ name: 'T', files: { [F + 'q/k.dax']: 'EVALUATE ROW("a",[a])', [F + 'pages/A.tsx']: "import k from '../q/k.dax?raw';\n" + body } });
+  fast('Import mit vielen Leerzeichen', () => R.fromFiles(app('import a' + ' '.repeat(N) + 'b\n')));
+  fast('viele „import“', () => R.fromFiles(app('import '.repeat(N / 7))));
+  fast('offene Blockkommentare', () => R.fromFiles(app('/* '.repeat(N / 3))));
+  fast('viele offene Tags', () => R.chartsOf('<A '.repeat(N / 3)));
+  fast('offenes Template-Literal', () => R.queriesOf('x.ts', '`' + 'EVALUATE '.repeat(N / 9)));
+  fast('Anführungszeichen mit Escapes', () => R.queriesOf('x.ts', '"' + 'EVALUATE \\"'.repeat(N / 11)));
+  fast('maskierte Backticks', () => R.queriesOf('x.ts', '\\`'.repeat(N / 2)));
+  fast('Spaltenbezug mit Leerzeichen', () => R.parseQuery('EVALUATE SUMMARIZECOLUMNS(a' + ' '.repeat(N) + 'b, "x", [x])'));
+  ok(R.queriesOf('x.ts', 'const q = `\nEVALUATE ROW("a",[a])`;').length === 1, 'B17: Abfrage im Template-Literal wird weiter gefunden');
+}
+// --- W9: Fehler mit Code (Alltagssprache im Einstieg über MK_STD.errText)
+{
+  let e1 = null; try { R.fromFiles({ name: 'leer', files: {} }); } catch (e) { e1 = e; }
+  ok(e1 && /^RAY_/.test(e1.code || ''), 'W9: leerer Ordner liefert einen Fehlercode (' + (e1 && e1.code) + ')');
+}
 
 console.log(`rayfin-test: ${passed} ok, ${failures} Fehler`);
 process.exit(failures ? 1 : 0);

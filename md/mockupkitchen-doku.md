@@ -44,17 +44,29 @@ Version · **0.15.1** · Stand · **2026-12-13** · Läuft im Browser
 | Online | [mockup-kitchen.html](../mockup-kitchen.html) öffnen, am besten am Laptop oder Desktop ab 1280 px Breite. |
 | Lokal aus dem Repo | Im Repo-Root `python -m http.server 8022`, dann `http://localhost:8022/mockup-kitchen.html`. Doppelklick auf die Datei geht ebenfalls. |
 | Eine Datei, offline | `python scripts/build_mockup_standalone.py MockupKitchen.html` baut eine einzelne HTML-Datei mit eingebetteten Schriften, die ohne Netz läuft. |
-| Mit Claude | Die Claude-App (Kapitel 09) läuft in Claude (claude.ai oder Claude Desktop) und lässt sich dort als Desktop-App installieren. |
+| Mit Claude | Die Claude-App ([Kapitel 11](#claude)) läuft in Claude (claude.ai oder Claude Desktop) und lässt sich dort als Desktop-App installieren. |
 
 Keine Anmeldung, kein Build, keine Anfragen an fremde Server. Die Sprache stellst du oben rechts auf DE oder EN.
 
 ## 03 · Erste Schritte
 
-**Neu** öffnet den Einstieg (beim ersten Öffnen erscheint er von selbst) mit drei Wegen:
+**Neu** öffnet den Einstieg (beim ersten Öffnen erscheint er von selbst) mit vier Wegen:
 
-1. **Weiterarbeiten** am zuletzt gemerkten Stand, eine andere Projektdatei (`.mockup.json`) öffnen oder einen Power-BI-Bericht einlesen: PBIP-Ordner wählen, Seiten und Kacheln kommen aus dem PBIR, das Modell aus `*.SemanticModel`.
-2. **Neu mit dem Assistenten:** sechs Fragen (Ziel, Auflösung, Daten, Use Case, Seiten, Filter), danach eine Vorschau. „Anlegen“ baut das Grundgerüst; Strg+Z holt den vorigen Stand zurück.
+1. **Weiterarbeiten** am zuletzt gemerkten Stand oder eine Projektdatei (`.mockup.json`) öffnen. Ohne gespeicherten Stand heißt die Karte „Projektdatei öffnen“.
+2. **Neu mit dem Assistenten:** sieben Fragen (Ziel, Auflösung, Daten, Use Case, Seiten, Filter, Oberfläche), danach eine Vorschau. „Anlegen“ baut das Grundgerüst; Strg+Z holt den vorigen Stand zurück.
 3. **Direkt ins ganze Kitchen:** leere Seite oder Beispielseite, ohne Fragen.
+4. **Bestehendes Projekt:** einen Power-BI-Bericht (PBIP) oder eine Fabric App einlesen und in die DatenWG-Standards bringen. Das Original bleibt, wie es ist.
+
+### Bestehendes Projekt in die Standards bringen
+
+Gedacht für den Workshop mit einem Bericht, den es schon gibt: einlesen, ansehen, was vom Standard abweicht, und Punkt für Punkt entscheiden.
+
+1. **Ordner wählen.** Power BI: der Projektordner mit der Datei `.pbip` (darin `.Report` im PBIR-Format und `.SemanticModel`). Fabric App: der Ordner mit `rayfin/rayfin.yml`. Die Dateien bleiben auf deinem Rechner. Ordnerzugriff gibt es im Browser nur in Chrome und Edge; die Claude-App liest den Ordner selbst. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP (Claude-App „Aus Fabric holen“ oder `dwg fabric pull`).
+2. **Prüfen.** Der Dialog *In DatenWG-Standards bringen* listet den Rahmen (Kopfband, Navigation, Filter, Fußleiste, bei einer Fabric App Burger-Menü), Pixelraster, Zwischenraum, Lücken und Farben, dazu je Kachel einen Vorschlag: ChartKitchen mit Szenario-Notation statt Säulen, Balken statt Kreis, KPI-Karte statt Tacho, die GuV mit P&L Statement, Slicer ins Filterpanel. Fehlt einer Kachel die Vergleichskennzahl, schlägt das Modell eine passende vor (z. B. „Umsatz VJ“ zu „Umsatz“). Hinweise zum Einlesen (übereinanderliegende oder ausgeblendete Kacheln, Measures, die nur im Bericht stehen, fehlendes Datenmodell) stehen oben.
+3. **Auswählen.** Jeder Punkt lässt sich abwählen. *Farben DatenWG* abwählen behält die Firmenfarben (Kunden-CI). Vorschläge, bei denen Felder verloren gingen, sind nicht vorgewählt. Der Knopf zählt, was übernommen wird.
+4. **Übernehmen.** Geänderte Seiten bekommen den Zusatz `(Standard)` (eindeutig: „(Standard 2)“ und so weiter) und kommen beim Bau als neue Seiten neben die alten; Seiten ohne Änderung bleiben mit dem Original verbunden. *Vorher und nachher* zeigt beide Stände nebeneinander, ein Klick vergrößert das Bild. Strg+Z nimmt alles in einem Schritt zurück.
+
+Den Dialog öffnest du jederzeit wieder im Reiter *Zonen* mit **In Standards bringen …**, auch im Modus Einfach. Unter „Technische Details“ in der Karte liest *Ohne Standards einlesen …* einen Ordner 1:1 ein, ohne Vorschläge.
 
 Danach hilft **◎ Tour**: Essentials in zwei Minuten oder die App-Tour für Fabric Apps. Die Hilfe öffnet `?` oder F1.
 
@@ -62,7 +74,7 @@ Danach hilft **◎ Tour**: Essentials in zwei Minuten oder die App-Tour für Fab
 
 ### Einfach oder alle Optionen
 
-Im Modus *Einfach* siehst du nur das Wesentliche. *Alle Optionen* blendet TMDL-Import, Reiter Bericht, Typografie, Barrierefreiheit, Raster je Seite und Kachel, Drill, Small Multiples, Feldparameter und Stände vergleichen ein. Umschalten ändert nichts am Projekt.
+Im Modus *Einfach* siehst du nur das Wesentliche. *Alle Optionen* blendet TMDL-Import, Reiter Bericht, Typografie, Barrierefreiheit, Raster je Seite und Kachel, Drill, Feldparameter und Stände vergleichen ein. Umschalten ändert nichts am Projekt.
 
 ### Ziel
 

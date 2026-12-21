@@ -1,7 +1,9 @@
 /* MockupKitchen · Selbsttest „In DatenWG-Standards bringen“ (Node): node assets/mockup/standards-test.js
    Prüft die reinen Regeln aus standards.js: Vorschlag je nativer Kachel (Ziel-Art, Engine, Rollen, Szenario-Notation,
    nicht übernommene Felder), keine Vorschläge für ChartKitchen, Slicer, Text und Bild, Befunde zum Rahmen, Rahmen setzen
-   ohne Vorhandenes zu überschreiben, und einen echten Bericht (Zweite Erde, PBIR) durch pbir-import.js und die Prüfung. */
+   ohne Vorhandenes zu überschreiben, und einen echten Bericht (Zweite Erde, PBIR) durch pbir-import.js und die Prüfung.
+   Review 12/2026: implizite Measures (W2), Delta und Verhältnis (W3), Zeit- und Kontenwörter (W4), Rahmen je Ziel und navPos (W1,
+   W19), Zwischenraum (W7), eindeutige Namen gerahmter Seiten (H3), gruppierte Hinweise (W8), Bericht-Measures (B23). */
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -124,6 +126,88 @@ if (fs.existsSync(REP)) {
   ok(Object.keys(kinds).every(k => k === 'slicer' || /^(card|multirow)>kpi$|^(stackbar|stackcol|scatter|table|nbar|ncolumn)>/.test(k)), 'Zweite Erde: nur erwartete Umstellungen');
   ok(rr.pages.every(p => p.items.every(i => i.type !== 'visual' || ctx.MK_CATALOG.byId[i.sug.to])), 'Zweite Erde: jedes Ziel steht im Katalog');
 } else ok(true, 'Zweite Erde fehlt, übersprungen');
+
+// --- Review 12/2026 ---------------------------------------------------------------------------------------------
+const imp = (name, table) => ({ table: table || 'Sales', name, kind: 'column', agg: 0 });   // implizites Measure: Spalte mit Aggregation
+// W2: implizite Measures (Spalte mit Aggregation) zählen als Kennzahl
+s = STD.suggest(nat('ncolumn', { category: [c('MonthName')], values: [imp('Amount')] }), env);
+ok(s && s.roles.ac && s.roles.ac[0].name === 'Amount' && !s.dropped.length, 'W2: Summe einer Spalte wird AC (ist ' + JSON.stringify(s && s.roles) + ')');
+s = STD.suggest(nat('card', { indicator: [imp('Amount')] }), env);
+ok(s && s.to === 'kpi' && s.roles.indicator[0].name === 'Amount', 'W2: Karte mit Summe einer Spalte → KPI');
+s = STD.suggest(nat('pie', { category: [c('Region', 'DimRegion')], ac: [imp('Amount')] }), env);
+ok(s && s.to === 'bars' && s.roles.ac && s.roles.ac[0].name === 'Amount' && !(s.roles.category || []).some(f => f.name === 'Amount'), 'W2: implizites Measure landet nicht in der Kategorie');
+
+// W3: Delta und Verhältnis sind keine Referenz, Prozentkennzahlen behalten ihren Ist-Wert
+ok(['Umsatz Δ VJ', 'Abweichung Plan', 'Variance PY', 'Diff VJ', 'Umsatz vs PY'].every(n => STD.basisOf(n, env) === 'delta'), 'W3: Δ, Abweichung, Variance, Diff und vs sind Delta');
+ok(STD.basisOf('Marktanteil VJ', env) === 'PY' && STD.basisOf('Marge % Plan', env) === 'PL' && STD.basisOf('Diffusor Umsatz', env) === null, 'W3: Marktanteil VJ ist PY, Marge % Plan ist PL, „Diffusor“ ist kein Delta');
+s = STD.suggest(nat('ncolumn', { category: [c('MonthName')], values: [m('Marktanteil'), m('Marktanteil VJ')] }), env);
+ok(s && s.roles.ac[0].name === 'Marktanteil' && s.roles.ref && s.roles.ref[0].name === 'Marktanteil VJ' && s.scenario === 'AC/PY', 'W3: Marktanteil gegen Marktanteil VJ (ist ' + (s && s.scenario) + ')');
+s = STD.suggest(nat('gauge', { indicator: [m('Marge %')], goal: [m('Marge % Plan')] }), env);
+ok(s && s.roles.indicator[0].name === 'Marge %' && s.roles.goal && s.roles.goal[0].name === 'Marge % Plan' && s.scenario === 'AC/PL', 'W3: Tacho Marge % gegen Plan, nicht umgekehrt (ist ' + JSON.stringify(s && s.roles) + ')');
+s = STD.suggest(nat('ncolumn', { category: [c('MonthName')], values: [m('Umsatz'), m('Umsatz Δ VJ')] }), env);
+ok(s && s.roles.ac[0].name === 'Umsatz' && !(s.roles.ref || []).length && s.dropped.indexOf('Umsatz Δ VJ') >= 0, 'W3: „Umsatz Δ VJ“ ist keine Vorjahresreferenz');
+
+// W4: Zeit und Konten nur bei echten Wörtern
+const nt = n => ({ table: 'X', name: n, kind: 'column' });
+ok(['Quartier', 'Update Status', 'Candidate', 'Datenquelle', 'Ticket Owner'].every(n => !STD.isTime(nt(n), model)), 'W4: Quartier, Update, Candidate sind keine Zeit');
+ok(['Kalenderwoche', 'Monatsname', 'Quarter', 'fiscalYear', 'Geschäftsjahr'].every(n => STD.isTime(nt(n), model)), 'W4: Kalenderwoche, Monatsname, Quarter, fiscalYear, Geschäftsjahr sind Zeit');
+s = STD.suggest(nat('matrix', { rows: [c('Key Account', 'Kunde')], values: [m('Umsatz')] }), env);
+ok(s && s.to === 'table', 'W4: Matrix nach Key Account → Tabelle, nicht GuV (ist ' + (s && s.to) + ')');
+s = STD.suggest(nat('matrix', { rows: [c('Name', 'Accounts')], values: [m('Umsatz')] }), env);
+ok(s && s.to === 'table', 'W4: CRM-Tabelle Accounts → Tabelle (ist ' + (s && s.to) + ')');
+s = STD.suggest(nat('matrix', { rows: [c('GuV Position', 'DimGuV')], values: [m('Ist')] }), env);
+ok(s && s.to === 'pnl', 'W4: GuV-Position bleibt GuV');
+
+// W19: kein Nullvorschlag, Vergleich aus dem Modell, explizite Rollen zuerst
+ok(!STD.suggest({ kind: 'kpi', engine: 'ck', roles: { indicator: [m('Umsatz')] } }, env), 'W19: ChartKitchen-KPI ohne Vorschlag');
+const modelM = { tables: model.tables.concat([{ name: '_Measures', columns: [], measures: [{ name: 'Umsatz' }, { name: 'Umsatz Plan' }, { name: 'Umsatz VJ' }, { name: 'Umsatzrendite VJ' }] }]) };
+s = STD.suggest(nat('card', { indicator: [m('Umsatz')] }), { catalog: CAT, model: modelM });
+ok(s && s.to === 'kpi' && s.roles.goal && s.roles.goal[0].name === 'Umsatz VJ' && s.added.join() === 'Umsatz VJ' && s.scenario === 'AC/PY', 'W19: fehlende Referenz aus dem Modell, Vorjahr zuerst (ist ' + JSON.stringify(s && { goal: s.roles.goal, added: s.added, scen: s.scenario }) + ')');
+s = STD.suggest(nat('ncolumn', { category: [c('MonthName')], values: [m('Umsatzrendite')] }), { catalog: CAT, model: modelM });
+ok(s && (s.roles.ref || [])[0] && s.roles.ref[0].name === 'Umsatzrendite VJ', 'W19: Vergleich passt zum Namen (Umsatzrendite VJ)');
+s = STD.suggest(nat('ncolumn', { category: [c('MonthName')], values: [m('Kosten')] }), { catalog: CAT, model: modelM });
+ok(s && !(s.roles.ref || []).length && !s.added.length && s.scenario === 'AC', 'W19: ohne passende Kennzahl im Modell kein Vergleich');
+
+// W1, W7, W19: Rahmen je Ziel, Navigation über navPos, Zwischenraum
+const S3 = { name: 'R', pages: [{ id: 'a', name: 'A', layout: leaf('x1', null) }, { id: 'b', name: 'B', layout: leaf('x2', null) }],
+  chrome: { header: { on: true, navOn: true, title: 'R' }, navPos: 'off', filter: { on: true, side: 'right', fields: [] }, footer: { on: true } },
+  spacing: { margin: 18, gutter: 0, pad: 8 }, pixel: { mode: 'lattice' }, design: { surface: 'kitchen', header: 'light', tile: 'border' } };
+let fc = STD.frameFindings(S3).map(f => f.code).join();
+ok(fc === 'nav,gutter', 'W1/W7: navPos off zählt als fehlende Navigation, Zwischenraum 0 ist ein Befund (ist ' + fc + ')');
+ok(STD.frameFindings(S3).find(f => f.code === 'gutter').g === 0, 'W7: Befund nennt den Zwischenraum');
+const S4 = JSON.parse(JSON.stringify(S3)); STD.applyFrame(S4, { only: ['nav', 'gutter'] });
+ok(S4.chrome.navPos === 'header' && S4.chrome.header.navOn === true && S4.spacing.gutter === STD.GUTTER, 'W1/W7: Navigation ins Kopfband (navPos header), Zwischenraum 12 (ist ' + S4.chrome.navPos + ', ' + S4.spacing.gutter + ')');
+ok(STD.frameFindings(S4).length === 0, 'W1/W7: danach keine Befunde mehr');
+const S5 = JSON.parse(JSON.stringify(S3)); S5.target = 'app'; S5.spacing.gutter = 12;
+fc = STD.frameFindings(S5).map(f => f.code).join();
+ok(fc === 'nav,filter', 'W19: Fabric App will Burger-Menü für Navigation und Filter (ist ' + fc + ')');
+STD.applyFrame(S5, { only: ['nav', 'filter'] });
+ok(S5.chrome.navPos === 'burger' && S5.chrome.header.navOn === false && S5.chrome.filter.side === 'burger' && !STD.frameFindings(S5).length, 'W19: App-Rahmen setzt Burger-Menü (ist ' + S5.chrome.navPos + ', ' + S5.chrome.filter.side + ')');
+const S6 = JSON.parse(JSON.stringify(S3)); S6.spacing.gutter = 12; S6.chrome.navPos = 'header';
+ok(!STD.frameFindings(S6).length, 'W7: Zwischenraum 12 und Navigation im Kopfband sind Standard');
+
+// W6/H3: Namen gerahmter Seiten eindeutig, schon gerahmte bleiben
+const PG = [{ id: 'a', name: 'Übersicht' }, { id: 'b', name: 'Übersicht (Standard)' }, { id: 'c', name: 'Details' }, { id: 'd', name: 'Alt (Standard)', framedFrom: { name: 'Alt' } }];
+let nm = STD.framedNames(PG, ['a', 'c', 'd']);
+ok(nm.a === 'Übersicht (Standard 2)' && nm.c === 'Details (Standard)' && !('d' in nm) && !('b' in nm), 'H3: Zusatz eindeutig, gerahmte Seite bleibt (ist ' + JSON.stringify(nm) + ')');
+nm = STD.framedNames(PG, ['a', 'b']);
+ok(nm.a === 'Übersicht (Standard 2)' && nm.b === 'Übersicht (Standard 3)', 'H3: eingelesene „(Standard)“-Seite bekommt die nächste Nummer statt doppeltem Zusatz (ist ' + JSON.stringify(nm) + ')');
+ok(new Set(Object.values(STD.framedNames(PG, ['a', 'b', 'c'])).concat(PG.filter(p => p.id === 'd').map(p => p.name))).size === 4, 'H3: keine doppelten Namen');
+ok(STD.SUFFIX === ' (Standard)', 'H3: ein Zusatz „ (Standard)“, gleich in DE und EN (dwg und der Skill kennen nur diese Schreibweise)');
+ok(STD.framedName('Vertrieb') === 'Vertrieb (Standard)' && STD.framedName('Vertrieb (Standard)') === 'Vertrieb (Standard 2)' && STD.framedName('X (Standard 2)') === 'X (Standard 3)', 'H3: App-Name wird hochgezählt, das Original bleibt');
+
+// W8: Warnungen des Einlesens als gruppierte Hinweise, Deko zählt nicht
+const wh = STD.warnHints([
+  { code: 'VISUAL_OVERLAP', pageName: 'Übersicht', title: 'Umsatz' }, { code: 'VISUAL_OVERLAP', pageName: 'Übersicht', vtype: 'Karte' },
+  { code: 'VISUAL_SKIPPED', pageName: 'Details', title: 'Logo', decor: true }, { code: 'VISUAL_SKIPPED', pageName: 'Details', title: 'Alt', hidden: true },
+  { code: 'VISUAL_UNKNOWN', pageName: 'Details', vtype: 'Sankey' }, { code: 'PAGE_SIZE', text: 'x' }]);
+ok(wh.map(h => h.code).join() === 'overlap,hidden,unknown' && wh[0].vars.n === 2 && /Übersicht: Umsatz/.test(wh[0].vars.list), 'W8: Hinweise gruppiert mit Seite und Titel (ist ' + JSON.stringify(wh) + ')');
+ok(wh.every(h => ctx.MK_I18N.dict.de[h.key] === undefined || /\{n\}/.test(ctx.MK_I18N.dict.de[h.key])), 'W8: Schlüssel der Hinweise');
+
+// B23: Measures, die nur im Bericht stehen (Schema extension), werden erkannt
+const ext = ctx.MK_PBIR.fromDefinition({ name: 'E', pagesOrder: ['p'], pages: [{ folder: 'p', page: { name: 'p', displayName: 'P', width: 1280, height: 720 }, visuals: [{ folder: 'v', visual: { name: 'v', position: { x: 0, y: 0, width: 600, height: 400 }, visual: { visualType: 'card', query: { queryState: { Values: { projections: [{ field: { Measure: { Expression: { SourceRef: { Schema: 'extension', Entity: 'Sales' } }, Property: 'Marge Bericht' } }, queryRef: 'Sales.Marge Bericht' }] } } } } } }] }] });
+const extS = { pages: ext.pages };
+ok(STD.extMeasures(extS).join() === 'Marge Bericht', 'B23: Bericht-Measure erkannt (ist ' + STD.extMeasures(extS).join() + ')');
 
 console.log(`standards-test: ${passed} ok, ${failures} Fehler`);
 process.exit(failures ? 1 : 0);

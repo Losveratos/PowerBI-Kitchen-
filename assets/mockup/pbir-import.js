@@ -26,9 +26,11 @@
   const MIN_TRACK = 8;     // kleinste Spur, die layoutRects zeichnet (Math.max(8, …))
   const EDGE_TOL = 2, INSIDE_TOL = 2;
   const PRESETS = ['1280x720', '1920x1080', '3840x2160', '1280x960', '1080x1920'];
-  const DECOR = { textbox: 1, image: 1, shape: 1, basicShape: 1, actionButton: 1, pageNavigator: 1, bookmarkNavigator: 1 };
-  const SHAPES = { shape: 1, basicShape: 1, image: 1 };
-  const SLICERS = { slicer: 1, advancedSlicerVisual: 1, listSlicer: 1, textSlicer: 1 };
+  // Nachschlage-Tabellen ohne Prototyp: Namen aus dem Bericht wie „constructor“ oder „__proto__“ treffen sonst Object.prototype (Review B18)
+  const dict = o => Object.assign(Object.create(null), o);
+  const DECOR = dict({ textbox: 1, image: 1, shape: 1, basicShape: 1, actionButton: 1, pageNavigator: 1, bookmarkNavigator: 1 });
+  const SHAPES = dict({ shape: 1, basicShape: 1, image: 1 });
+  const SLICERS = dict({ slicer: 1, advancedSlicerVisual: 1, listSlicer: 1, textSlicer: 1 });
   const uid = () => Math.random().toString(36).slice(2, 9);
   const kOf = w => Math.max(0.6, Math.min(3.2, w / 1280));
   const catalog = () => root.MK_CATALOG || null;
@@ -80,10 +82,12 @@
   function titleOf(vis) { const t = prop(vis.visualContainerObjects, 'title', 'text'); return typeof t === 'string' ? t.trim() : ''; }
   // Feldbezug aus einer Projektion: Column / Measure / Aggregation / HierarchyLevel
   function entityOf(e) { const s = e && e.SourceRef; return s ? (s.Entity || s.Source || '') : ''; }
+  // Bericht-Measures (im Bericht angelegt, nicht im Modell): SourceRef.Schema = "extension" (Review B23)
+  const extOf = (e, o) => { const s = e && e.SourceRef; if (s && s.Schema === 'extension') o.ext = true; return o; };
   function fieldOf(f) {
     if (!f) return null;
-    if (f.Column) return { table: entityOf(f.Column.Expression), name: f.Column.Property, kind: 'column' };
-    if (f.Measure) return { table: entityOf(f.Measure.Expression), name: f.Measure.Property, kind: 'measure' };
+    if (f.Column) return extOf(f.Column.Expression, { table: entityOf(f.Column.Expression), name: f.Column.Property, kind: 'column' });
+    if (f.Measure) return extOf(f.Measure.Expression, { table: entityOf(f.Measure.Expression), name: f.Measure.Property, kind: 'measure' });
     if (f.Aggregation) { const inner = fieldOf(f.Aggregation.Expression); if (inner) { inner.agg = f.Aggregation.Function; } return inner; }
     if (f.HierarchyLevel) {
       // Datumshierarchie: Hierarchy.Expression.PropertyVariationSource { Expression, Property } → die Datumsspalte; sonst Stufe als Spalte
@@ -137,16 +141,17 @@
     pageNavigator: { kind: 'button', b: {} }, bookmarkNavigator: { kind: 'button', b: {} },
     shape: { kind: 'text', b: {} }, basicShape: { kind: 'text', b: {} },
   };
+  Object.setPrototypeOf(NATIVE, null); Object.keys(NATIVE).forEach(k => { NATIVE[k].b = dict(NATIVE[k].b); });
   // ChartKitchen (chart.orientation → Kitchen-Art, Umkehrung von CK_MODE in catalog.js)
-  const CK_KIND = { columns: 'columns', bars: 'bars', dumbbell: 'dotplot', pareto: 'pareto', line: 'line', slope: 'slope', intwaterfall: 'varint', waterfall: 'waterfall', catbridge: 'bridge', cards: 'kpi', table: 'table' };
+  const CK_KIND = dict({ columns: 'columns', bars: 'bars', dumbbell: 'dotplot', pareto: 'pareto', line: 'line', slope: 'slope', intwaterfall: 'varint', waterfall: 'waterfall', catbridge: 'bridge', cards: 'kpi', table: 'table' });
   // ChartKitchen-Karten (orientation cards): Ist ist der Indikator, Bezüge das Ziel, die Kategorie der Trend (wie dwg mockupKindOf)
-  const CK_KPI_ROLES = { category: 'category', actual: 'indicator', plan: 'goal', previousYear: 'goal', forecast: 'goal', benchmark: 'goal' };
-  const CK_ROLES = { category: 'category', actual: 'ac', plan: 'ref', previousYear: 'ref', benchmark: 'ref', prevForecast: 'ref', forecast: 'fc', multiples: 'multiples' };
+  const CK_KPI_ROLES = dict({ category: 'category', actual: 'indicator', plan: 'goal', previousYear: 'goal', forecast: 'goal', benchmark: 'goal' });
+  const CK_ROLES = dict({ category: 'category', actual: 'ac', plan: 'ref', previousYear: 'ref', benchmark: 'ref', prevForecast: 'ref', forecast: 'fc', multiples: 'multiples' });
   function customKind(vt) {
     if (/^chartKitchenByDatenWG|^ibcsInspiredChartDeck/i.test(vt)) return { kind: null, engine: 'ck', b: CK_ROLES };
-    if (/^pnlByDatenWG/i.test(vt)) return { kind: 'pnl', engine: 'custom', b: { levels: 'rows', ac: 'ac', py: 'ref', pl: 'ref', plFy: 'ref', fc: 'fc', rowType: 'rowType' } };
-    if (/^dataKitchenGantt/i.test(vt)) return { kind: 'gantt', engine: 'custom', b: { task: 'category', start: 'start', end: 'end', phase: 'series' } };
-    if (/^deneb/i.test(vt)) return { kind: 'deneb', engine: 'deneb', b: { dataset: 'values' } };
+    if (/^pnlByDatenWG/i.test(vt)) return { kind: 'pnl', engine: 'custom', b: dict({ levels: 'rows', ac: 'ac', py: 'ref', pl: 'ref', plFy: 'ref', fc: 'fc', rowType: 'rowType' }) };
+    if (/^dataKitchenGantt/i.test(vt)) return { kind: 'gantt', engine: 'custom', b: dict({ task: 'category', start: 'start', end: 'end', phase: 'series' }) };
+    if (/^deneb/i.test(vt)) return { kind: 'deneb', engine: 'deneb', b: dict({ dataset: 'values' }) };
     return null;
   }
   // Erste Art, die der Katalog kennt (erlaubt spätere eigene Arten für Zeit-/Button-Slicer oder unbekannte Visuals)
@@ -165,7 +170,7 @@
   }
   function rolesMax(kind, analysis) {
     const C = catalog(); const def = C && C.byId[kind]; if (!def) return null;
-    const out = {}; (C.rolesFor ? C.rolesFor(def, { analysis: analysis || {} }) : def.roles).forEach(r => { out[r.key] = r; });
+    const out = Object.create(null); (C.rolesFor ? C.rolesFor(def, { analysis: analysis || {} }) : def.roles).forEach(r => { out[r.key] = r; });
     return out;
   }
 
@@ -178,7 +183,7 @@
     else if (spec) kind = spec.kind;
     const v = { kind: null, engine, title, sub: '', roles: {}, notes: '', link: '', content: '', analysis: {}, priority: '', status: 'open', openQuestion: false, pbir: { page: pageFolder, visual: it.folder, type: vt } };
     // Bindungen einsammeln
-    const qs = ((vis.query || {}).queryState) || {}; const byBucket = {};
+    const qs = ((vis.query || {}).queryState) || {}; const byBucket = Object.create(null);
     Object.keys(qs).forEach(b => { (qs[b].projections || []).forEach(pr => { const f = fieldOf(pr.field); if (f && f.table && f.name) (byBucket[b] = byBucket[b] || []).push(f); else fieldsLost.push(b + ':' + Object.keys(pr.field || {})[0]); }); });
     if (!spec) {
       // unbekanntes oder fremdes Custom Visual: allgemeine Kachel mit Typvermerk
@@ -190,7 +195,7 @@
       warn('VISUAL_UNKNOWN', `${friendlyType(vt)}: Typ im Kitchen nicht vorhanden, als allgemeine Kachel übernommen`, it);
       return v;
     }
-    if (vt === 'cardVisual' && (byBucket.Data || []).length > 1) { kind = 'multirow'; spec = { b: { Data: 'values' } }; }
+    if (vt === 'cardVisual' && (byBucket.Data || []).length > 1) { kind = 'multirow'; spec = { b: dict({ Data: 'values' }) }; }
     if (SLICERS[vt]) {
       const st = slicerTypeOf(vt, vis, byBucket.Values || []);
       kind = st === 'button' ? firstKind(['btnslicer', 'buttonslicer', 'slicerButton', 'slicer']) : (st === 'date' || st === 'relative') ? firstKind(['timeslicer', 'dateslicer', 'slicerTime', 'slicer']) : 'slicer';
@@ -240,9 +245,9 @@
         rel: { x: +pos.x || 0, y: +pos.y || 0, w: +pos.width || 0, h: +pos.height || 0 } };
     });
     // Gruppenmitglieder: PBIR speichert die Position relativ zur Gruppe (wie scan_report.py)
-    const by = {}; raw.forEach(v => { by[v.name] = v; });
+    const by = new Map(); raw.forEach(v => { if (!by.has(v.name)) by.set(v.name, v); });
     const abs = (v, d) => {
-      if (v.r) return v.r; const r = Object.assign({}, v.rel); const par = v.parent ? by[v.parent] : null;
+      if (v.r) return v.r; const r = Object.assign({}, v.rel); const par = v.parent != null && by.get(v.parent) !== v ? by.get(v.parent) || null : null;
       if (par && d < 20) {
         const pr = abs(par, d + 1);
         const relFits = r.x + r.w <= par.rel.w + 2 && r.y + r.h <= par.rel.h + 2;
@@ -441,13 +446,14 @@
   // ------------------------------------------------------------------ Einstieg
   function fromDefinition(def) {
     def = def || {}; const warnings = [], skipped = [];
-    const W_ = (code, text, page, visual) => warnings.push({ code, text, page: page || null, visual: visual || null });
+    // extra: Angaben für den Dialog „In DatenWG-Standards bringen“ (pageName, title, vtype, hidden, decor), der Text bleibt für Protokolle
+    const W_ = (code, text, page, visual, extra) => warnings.push(Object.assign({ code, text, page: page || null, visual: visual || null }, extra || {}));
     // Seitenreihenfolge: pagesOrder, dann übrige Ordner (mit Hinweis)
-    const byFolder = {}; (def.pages || []).forEach(p => { if (p && p.folder) byFolder[p.folder] = p; });
-    const order = (def.pagesOrder || []).filter(f => byFolder[f]);
-    Object.keys(byFolder).sort().forEach(f => { if (!order.includes(f)) { order.push(f); if ((def.pagesOrder || []).length) W_('PAGE_NOT_IN_ORDER', `Seitenordner ${f} fehlt in pages.json/pageOrder (hinten angehängt)`, f); } });
+    const byFolder = new Map(); (def.pages || []).forEach(p => { if (p && typeof p.folder === 'string' && p.folder && !byFolder.has(p.folder)) byFolder.set(p.folder, p); });
+    const order = []; (def.pagesOrder || []).forEach(f => { if (byFolder.has(f) && !order.includes(f)) order.push(f); });
+    Array.from(byFolder.keys()).sort().forEach(f => { if (!order.includes(f)) { order.push(f); if ((def.pagesOrder || []).length) W_('PAGE_NOT_IN_ORDER', `Seitenordner ${f} fehlt in pages.json/pageOrder (hinten angehängt)`, f); } });
     // Tooltip-Seiten gehören nicht auf die Kitchen-Leinwand
-    let src = order.map(f => byFolder[f]).filter(p => {
+    let src = order.map(f => byFolder.get(f)).filter(p => {
       const pj = p.page || {}; const tip = (pj.pageBinding && pj.pageBinding.type === 'Tooltip') || pj.type === 'Tooltip';
       if (tip) { W_('PAGE_TOOLTIP', `Seite „${pj.displayName || p.folder}": QuickInfo-Seite, nicht übernommen`, p.folder); skipped.push({ page: p.folder, visual: null, type: 'page', reason: 'QuickInfo-Seite' }); }
       return !tip;
@@ -459,7 +465,7 @@
     if (W < 320 || W > 4000 || H < 200 || H > 4000) { W_('CANVAS_RANGE', `Seitengröße ${W} × ${H} liegt außerhalb dessen, was das Kitchen darstellt (320–4000 px)`); W = Math.max(320, Math.min(4000, W)); H = Math.max(200, Math.min(4000, H)); }
     src.forEach(p => { const pj = p.page || {}; const k = Math.round(+pj.width || 1280) + 'x' + Math.round(+pj.height || 720); if (k !== sizeKey) W_('PAGE_SIZE', `Seite „${pj.displayName || p.folder}" ist ${k.replace('x', ' × ')} px, das Kitchen nutzt für alle Seiten ${W} × ${H} px; Kacheln außerhalb werden gekürzt`, p.folder); });
     const k = kOf(W);
-    const pageIds = {}; src.forEach(p => { pageIds[p.folder] = uid(); });
+    const pageIds = Object.create(null); src.forEach(p => { pageIds[p.folder] = uid(); });
 
     // Seiten lesen und einordnen
     const P = src.map(p => {
@@ -501,7 +507,8 @@
       x.list.forEach(v => {
         if (v.role !== 'skip' && v.role !== 'chrome') return;
         skipped.push({ page: x.p.folder, visual: v.folder, type: v.type, reason: v.why });
-        if (v.role === 'skip' && !v.isGroup) W_(v.overlap ? 'VISUAL_OVERLAP' : 'VISUAL_SKIPPED', `Seite „${x.name}": ${friendlyType(v.type)}${titleOf(v.vis) ? ' „' + titleOf(v.vis) + '"' : ''} nicht übernommen: ${v.why}`, x.p.folder, v.folder);
+        if (v.role === 'skip' && !v.isGroup) W_(v.overlap ? 'VISUAL_OVERLAP' : 'VISUAL_SKIPPED', `Seite „${x.name}": ${friendlyType(v.type)}${titleOf(v.vis) ? ' „' + titleOf(v.vis) + '"' : ''} nicht übernommen: ${v.why}`, x.p.folder, v.folder,
+          { pageName: x.name, title: titleOf(v.vis), vtype: friendlyType(v.type), hidden: !!v.hidden, decor: !!DECOR[v.type] });
       });
     });
 
@@ -538,7 +545,7 @@
     // Seiten bauen
     const stats = []; let maxAll = 0; const usedIds = new Set(); const fields = []; const fieldKey = {};
     const pages = P.map(x => {
-      const warn = (code, text, it) => W_(code, `Seite „${x.name}": ${text}`, x.p.folder, it ? it.folder : null);
+      const warn = (code, text, it) => W_(code, `Seite „${x.name}": ${text}`, x.p.folder, it ? it.folder : null, it ? { pageName: x.name, title: titleOf(it.vis || {}), vtype: friendlyType(it.type) } : { pageName: x.name });
       let layout; const leafOf = new Map();
       if (!x.tiles.length) layout = { id: uid(), type: 'leaf', visual: null };
       else {
@@ -686,18 +693,20 @@
   async function dirs(dir) { const out = []; for await (const [name, h] of dir.entries()) if (h.kind === 'directory') out.push([name, h]); return out.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)); }
   async function readDir(handle) {
     const warnings = []; const warn = (code, text, page, visual) => warnings.push({ code, text, page: page || null, visual: visual || null });
-    if (!handle || handle.kind !== 'directory') throw new Error('MK_PBIR.readDir: Ordner erwartet');
+    // Fehler tragen einen Code (NO_REPORT, OLD_FORMAT, NO_PAGES): Einstieg und Standards-Dialog sagen ihn in Alltagssprache (Review W9)
+    const fail = (code, msg) => Object.assign(new Error(msg), { code });
+    if (!handle || handle.kind !== 'directory') throw fail('NO_DIR', 'MK_PBIR.readDir: Ordner erwartet');
     // Projektordner statt .Report übergeben: den einen <Name>.Report darunter nehmen
     let rep = handle; let defDir = await childDir(rep, 'definition');
     if (!defDir) {
       const reps = (await dirs(handle)).filter(([n]) => /\.Report$/i.test(n));
-      if (!reps.length) throw new Error('MK_PBIR.readDir: kein <Name>.Report-Ordner mit definition/ gefunden');
+      if (!reps.length) throw fail('NO_REPORT', 'MK_PBIR.readDir: kein <Name>.Report-Ordner mit definition/ gefunden');
       if (reps.length > 1) warn('REPORT_AMBIGUOUS', `Mehrere Berichte im Ordner (${reps.map(r => r[0]).join(', ')}), gelesen wird ${reps[0][0]}`);
       rep = reps[0][1]; defDir = await childDir(rep, 'definition');
-      if (!defDir) throw new Error('MK_PBIR.readDir: ' + reps[0][0] + ' hat keinen Ordner definition/ (PBIR-Format nötig, nicht report.json)');
+      if (!defDir) throw fail('OLD_FORMAT', 'MK_PBIR.readDir: ' + reps[0][0] + ' hat keinen Ordner definition/ (PBIR-Format nötig, nicht report.json)');
     }
     const pagesDir = await childDir(defDir, 'pages');
-    if (!pagesDir) throw new Error('MK_PBIR.readDir: definition/pages fehlt (PBIR-Format nötig)');
+    if (!pagesDir) throw fail('OLD_FORMAT', 'MK_PBIR.readDir: definition/pages fehlt (PBIR-Format nötig)');
     const meta = (await readJson(pagesDir, 'pages.json', warn, 'definition/pages/')) || {};
     const pages = [];
     for (const [folder, pd] of await dirs(pagesDir)) {

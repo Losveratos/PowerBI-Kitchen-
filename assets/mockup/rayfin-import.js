@@ -34,7 +34,7 @@
     const files = {}; let n = 0;
     const r = await childDir(dir, 'rayfin'); const yml = r ? await readText(r, 'rayfin.yml') : null;
     const p = await childDir(dir, 'packages'); const f = p && await childDir(p, 'frontend'); const src = f && await childDir(f, 'src');
-    if (!src) throw new Error(t('ray.noSrc'));
+    if (!src) throw Object.assign(new Error(t('ray.noSrc')), { code: 'RAY_NO_SRC' });
     const walk = async (h, pre, depth) => {
       if (depth > 12) return;
       for await (const [name, e] of h.entries()) {
@@ -58,9 +58,11 @@
     ? { Measure: { Expression: { SourceRef: { Entity: f.table } }, Property: f.name } }
     : { Column: { Expression: { SourceRef: { Entity: f.table } }, Property: f.name } });
   const proj = list => ({ projections: list.map(f => ({ field: field(f), queryRef: f.table + '.' + f.name })) });
-  // 'Tabelle'[Spalte] · Tabelle[Spalte] · [Measure]
-  const REF_RX = /^\s*(?:'((?:[^']|'')+)'|([A-Za-z_][\w .-]*?))?\s*\[((?:[^\]]|\]\])+)\]\s*$/;
-  function refOf(s) { const m = REF_RX.exec(String(s || '')); if (!m) return null; return { table: m[1] != null ? m[1].replace(/''/g, "'") : (m[2] || '').trim(), name: m[3].replace(/\]\]/g, ']').trim() }; }
+  // 'Tabelle'[Spalte] · Tabelle[Spalte] · [Measure]. Tabellenname ohne Anführung: Wörter mit einzelnen Leerzeichen, so gibt es keine
+  // zwei Wege für dieselben Leerzeichen (vorher [\w .-]*? vor \s*: quadratisch bei langen Leerzeichenfolgen, Review B17)
+  const REF_RX = /^\s*(?:'((?:[^']|'')+)'|([A-Za-z_][\w.-]*(?: +[\w.-]+)*))?\s*\[((?:[^\]]|\]\])+)\]\s*$/;
+  const REF_MAX = 400;
+  function refOf(s) { s = String(s || ''); if (s.length > REF_MAX) return null; const m = REF_RX.exec(s); if (!m) return null; return { table: m[1] != null ? m[1].replace(/''/g, "'") : (m[2] || '').trim(), name: m[3].replace(/\]\]/g, ']').trim() }; }
   const TIME_RX = /(^|[\s_])(jahr|year|monat|month|datum|date|quartal|quarter|periode|period|woche|week|tag|day|kw|ym|yyyymm)s?($|[\s_])/i;
   const isTime = f => TIME_RX.test(' ' + f.name.replace(/([a-z])([A-Z])/g, '$1 $2') + ' ');
   const pretty = s => String(s || '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\s+/g, ' ').trim().replace(/^./, c => c.toUpperCase());
@@ -158,12 +160,19 @@
     // ORDER BY / TOPN: nur Lesehilfe, keine Rollen
     return { found, groups, measures };
   }
+  // Zeichenketten und Kommentare als Token, jede Alternative passt immer (offenes Ende bis Zeilen- bzw. Dateiende): so läuft der
+  // Ausdruck linear, auch bei langen Zeilen ohne schließendes Zeichen (Review B17)
+  const TOKEN_RX = /\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|`((?:[^`\\]|\\[\s\S])*)(`|$)|"((?:[^"\\\n]|\\[\s\S])*)("|(?=\n)|$)|'((?:[^'\\\n]|\\[\s\S])*)('|(?=\n)|$)/g;
   // Abfragen einer Datei: .dax ganz, sonst Zeichenketten mit EVALUATE (Template-Literal, '…', "…")
   function queriesOf(path, text) {
     if (/\.dax$/i.test(path)) return [{ id: path, file: path, name: pretty(path.split('/').pop()), text, line: 1 }];
-    const out = []; const rx = /`([^`]*\bEVALUATE\b[^`]*)`|"((?:[^"\\\n]|\\.)*\bEVALUATE\b(?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*\bEVALUATE\b(?:[^'\\\n]|\\.)*)'/g;
-    let x; while ((x = rx.exec(text))) {
-      const q = x[1] || x[2] || x[3]; const line = text.slice(0, x.index).split('\n').length;
+    text = String(text || ''); const out = []; const rx = new RegExp(TOKEN_RX.source, 'g');
+    let x, lineAt = 0, line = 1;
+    while ((x = rx.exec(text))) {
+      if (!x[0]) { rx.lastIndex++; continue; }
+      const q = x[2] ? x[1] : x[4] ? x[3] : x[6] ? x[5] : null;
+      if (q == null || !/\bEVALUATE\b/.test(q)) continue;
+      for (; lineAt < x.index; lineAt++) if (text.charCodeAt(lineAt) === 10) line++;
       const before = text.slice(Math.max(0, x.index - 120), x.index); const nm = /(?:const|let|var)\s+(\w+)\s*=\s*$|(\w+)\s*:\s*$/.exec(before.replace(/\s+$/, ' ').trimEnd() + ' ');
       const name = nm ? (nm[1] || nm[2]) : pretty(path.split('/').pop()) + ' ' + (out.length + 1);
       out.push({ id: path + '#' + line, file: path, name: pretty(name), text: q, line });
@@ -176,17 +185,19 @@
     [/^(Pie|Donut)Chart$|^ResponsivePie$/, 'pieChart'], [/^Treemap$|^ResponsiveTreeMap$/, 'treemap'], [/^ComposedChart$/, 'lineClusteredColumnComboChart'],
     [/^(Table|DataTable|DataGrid|AgGridReact|Grid)$/, 'tableEx'], [/^(Kpi\w*|Card|Metric\w*|Stat\w*|Kennzahl\w*)$/, 'card']];
   function chartsOf(text) {
-    const out = []; const rx = /<([A-Z][\w.]*)\b([^>]*)>/g; let x;
+    // Attribute enden am nächsten < oder > (höchstens 2000 Zeichen): vorher [^>]* bis Dateiende je „<A“ ohne „>“ (Review B17)
+    const out = []; const rx = /<([A-Z][\w.]{0,200})\b([^<>]{0,2000})>/g; let x;
     while ((x = rx.exec(text))) { const tag = x[1].split('.').pop(); const hit = TAGS.find(([r]) => r.test(tag)); if (!hit) continue;
       let type = hit[1]; if (type === 'col') type = /layout\s*=\s*["{']*vertical/.test(x[2]) ? 'clusteredBarChart' : 'clusteredColumnChart';
       out.push({ tag, type, pos: x.index }); }
     return out;
   }
-  const ARITH = /\+=|-=|\*=|\/=|\.reduce\s*\(|\bsum[A-Z]?\w*\s*\(|d3\.sum\s*\(|[\w\)\]]\s*[/*]\s*[\w\(\[]/;
-  // Code ohne Zeichenketten und Kommentare (Pfade in Importen, Text in JSX-Attributen zählen nicht als Rechnen)
-  const codeOnly = s => String(s || '').replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|`(?:[^`\\]|\\.)*`|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, '""');
+  const ARITH = /\+=|-=|\*=|\/=|\.reduce\s{0,40}\(|\bsum[A-Z]?\w{0,60}\s{0,40}\(|d3\.sum\s{0,40}\(|[\w\)\]]\s{0,40}[/*]\s{0,40}[\w\(\[]/;
+  // Code ohne Zeichenketten und Kommentare (Pfade in Importen, Text in JSX-Attributen zählen nicht als Rechnen); linear wie queriesOf
+  const codeOnly = s => String(s || '').replace(TOKEN_RX, '""');
   const PAGE_RX = /(^|\/)(pages|routes|views|screens)\//i;
-  const IMPORT_RX = /import\s+(?:[\w*{}\s,]+\s+from\s+)?['"]([^'"]+)['"]/g;
+  // Importliste höchstens 600 Zeichen: vorher [\w*{}\s,]+\s+ quadratisch bei langen Leerzeichenfolgen (Review B17)
+  const IMPORT_RX = /import\s{1,20}(?:[\w*{}\s,]{1,600}?\sfrom\s{1,20})?['"]([^'"\n]{1,300})['"]/g;
   function resolve(from, spec) {
     if (!/^\./.test(spec)) return null;
     const parts = from.split('/').slice(0, -1); spec.split('?')[0].split('/').forEach(s => { if (s === '..') parts.pop(); else if (s !== '.') parts.push(s); });
@@ -261,7 +272,7 @@
     const seen = {}; for (let i = hints.length - 1; i >= 0; i--) { const k = hints[i].code + hints[i].text; if (seen[k]) hints.splice(i, 1); else seen[k] = 1; }
     return { def: { name: '', pagesOrder: pages.map(p => p.folder), pages }, meta, slicers: [], kind: 'foreign' };
   }
-  const exprTable = ex => { const m = /'((?:[^']|'')+)'\s*\[|\b([A-Za-z_][\w]*)\s*\[/.exec(ex || ''); return m ? (m[1] || m[2]).replace(/''/g, "'") : ''; };
+  const exprTable = ex => { const m = /'((?:[^']|''){1,200})'\s{0,20}\[|\b([A-Za-z_]\w{0,200})\s{0,20}\[/.exec(String(ex || '').slice(0, 2000)); return m ? (m[1] || m[2]).replace(/''/g, "'") : ''; };
   function typeOf(it) {
     const q = it.q, g = q.groups, m = q.measures;
     if (it.type) { if ((it.type === 'card') && m.length > 1) return 'multiRowCard'; if (it.type !== 'tableEx' && it.type !== 'card' && !g.length) return m.length > 1 ? 'multiRowCard' : 'card'; return it.type; }
@@ -288,7 +299,7 @@
     opts = opts || {}; const files = input.files || {}; const hints = [];
     const PB = opts.pbir || root.MK_PBIR; if (!PB) throw new Error('MK_PBIR fehlt');
     const d = dwgDef(files, hints) || foreignDef(files, hints, opts.model);
-    if (!d) throw new Error(t('ray.none'));
+    if (!d) throw Object.assign(new Error(t('ray.none')), { code: 'RAY_NONE' });
     if (input.truncated) hints.push({ code: 'many', text: t('ray.h.many', { n: MAX_FILES }) });
     // Name: bei dwg-Apps der App-Name der Spec, sonst die id aus rayfin.yml bzw. der Ordner
     const name = (d.kind === 'dwg' && d.def.name) || input.name || d.def.name;
@@ -315,24 +326,30 @@
     if (root.MK_APPMODE && root.MK_APPMODE.applyTarget) root.MK_APPMODE.applyTarget('app'); else S.target = 'app';
     return true;
   }
-  /** Ordner lesen und einlesen. Liefert { name, kind, pages, hints } */
+  /** Ordner lesen und einlesen. Liefert { name, kind, pages, hints, tables, model }.
+   *  Erst alles lesen (App, Modell), dann den Stand ersetzen: scheitert das Lesen, bleibt der Entwurf, wie er ist (Review B19).
+   *  Das Modell wird nur gelesen (parse) und nach dem Zurücksetzen gesetzt, so prüft das Tool die Felder gegen die App-Seiten statt
+   *  gegen die Beispielseite (keine falsche Meldung „Felder fehlen“). Ohne Modell im Ordner wird auch das vorige geleert (W5). */
   async function importDir(dir, o) {
     o = o || {}; const MK = root.MK; const STD = root.MK_STD;
     const input = await collect(dir);
     const tm = STD && STD.tmdlOf ? await STD.tmdlOf(dir) : { files: [] };
-    MK.reset();
-    if (tm.files.length) await MK.ingestTmdlFiles(tm.files, { source: tm.name });
-    const r = fromFiles(input, { model: MK.state.model });
+    const mdl = tm.files.some(f => !/^(model|database)\.tmdl$/i.test(f.name)) && MK.ingestTmdlFiles ? (await MK.ingestTmdlFiles(tm.files, { source: tm.name, parse: true })) || null : null;
+    const r = fromFiles(input, { model: mdl || null });
+    if (!mdl) r.hints.push({ code: 'noModel', text: t('ray.h.noModel') });
+    MK.reset(mdl ? undefined : { clearModel: true });
+    if (mdl) MK.state.model = mdl;
     applyTo(MK, r);
     const S = MK.state; S.name = r.name || dir.name; if (S.dflt) delete S.dflt.name; MK.commit();
     if (MK.markClean) MK.markClean();
-    if (o.open !== false && STD) STD.open({ report: S.name, hints: r.hints, rayfin: r.kind });
-    return { name: S.name, kind: r.kind, pages: S.pages.length, hints: r.hints, tables: ((S.model || {}).tables || []).length };
+    if (o.open !== false && STD) STD.open({ report: S.name, hints: r.hints, rayfin: r.kind, noModel: !mdl });
+    return { name: S.name, kind: r.kind, pages: S.pages.length, hints: r.hints, tables: mdl ? (mdl.tables || []).length : 0, model: !!mdl };
   }
 
   Object.assign(I18N.de, {
-    'ray.noSrc': 'Kein Frontend gefunden (packages/frontend/src fehlt).',
-    'ray.none': 'In der App keine Seiten von dwg und keine DAX-Abfragen gefunden.',
+    'ray.noSrc': 'In diesem Ordner liegt keine Fabric App mit Seiten (packages/frontend/src fehlt).',
+    'ray.none': 'In der App wurden keine Seiten gefunden, die sich einlesen lassen (keine Seiten von dwg, keine DAX-Abfragen).',
+    'ray.h.noModel': 'Kein Datenmodell im Ordner gefunden. Die Felder bleiben, wie sie in der App stehen, und werden nicht gegen ein Modell geprüft.',
     'ray.page': 'App', 'ray.unused': 'Nicht genutzte Abfragen',
     'ray.note': 'Genähert aus {f}',
     'ray.h.dwg': 'Von dwg gebaute App: Seiten, Lage und Bindungen direkt gelesen. Exakt mit Formatbereich in der Claude-App (dwg mockup export --app).',
@@ -345,8 +362,9 @@
     'ray.h.many': 'Mehr als {n} Quelldateien, der Rest nicht gelesen.',
   });
   Object.assign(I18N.en, {
-    'ray.noSrc': 'No frontend found (packages/frontend/src is missing).',
-    'ray.none': 'No dwg pages and no DAX queries found in the app.',
+    'ray.noSrc': 'This folder holds no Fabric app with pages (packages/frontend/src is missing).',
+    'ray.none': 'No pages found in the app that can be read (no dwg pages, no DAX queries).',
+    'ray.h.noModel': 'No data model found in the folder. The fields stay as they are in the app and are not checked against a model.',
     'ray.page': 'App', 'ray.unused': 'Unused queries',
     'ray.note': 'Approximated from {f}',
     'ray.h.dwg': 'App built by dwg: pages, layout and bindings read directly. Exact with the format pane in the Claude app (dwg mockup export --app).',

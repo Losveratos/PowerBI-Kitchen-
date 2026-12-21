@@ -1,7 +1,7 @@
 /* MockupKitchen · Start-Assistent (ab 0.12.0)
  *
- * Ganzseitiger Dialog beim ersten Öffnen und über „Neu": sechs Fragen (Ziel, Auflösung, Daten, Use Case, Seiten mit Rolle,
- * Filter), jede mit Vorgabe, danach eine Vorschau der Seiten. „Anlegen" baut das Grundgerüst aus vorhandenen Bausteinen:
+ * Ganzseitiger Dialog beim ersten Öffnen und über „Neu": sieben Fragen (Ziel, Auflösung, Daten, Use Case, Seiten mit Rolle,
+ * Filter, Oberfläche), jede mit Vorgabe, danach eine Vorschau der Seiten. „Anlegen" baut das Grundgerüst aus vorhandenen Bausteinen:
  * Zielmodus (MK_APPMODE.applyTarget), Canvas-Presets, Rahmen, Seitenvorlagen (catalog.js, IBCS-inspired Templates „vt-*"),
  * Seitenrollen (p.role) und Demo-Modelle. Alles läuft über MK.reset(build): ein Rückgängig-Schritt holt den vorigen Stand.
  * „Start ohne Voreinstellung": eine leere Seite (2 × 2), Power BI, Full HD.
@@ -27,7 +27,7 @@
   // ------------------------------------------------------------------ Texte
   // Kacheltitel liegen unter tpl.t.wz*: markTemplate() erkennt sie dann als Standardtext, ein Sprachwechsel übersetzt sie mit
   Object.assign(I.dict.de, {
-    'tip.new': 'Neues Projekt mit dem Start-Assistenten: Ziel, Auflösung, Daten, Use Case, Seiten und Filter wählen oder ohne Voreinstellung starten. Ein geänderter Entwurf wird erst nach Rückfrage ersetzt.',
+    'tip.new': 'Neues Projekt mit dem Start-Assistenten: Ziel, Auflösung, Daten, Use Case, Seiten, Filter und Oberfläche wählen oder ohne Voreinstellung starten. Ein geänderter Entwurf wird erst nach Rückfrage ersetzt.',
     'mkw.title': 'Neues Projekt', 'mkw.sub': 'Sieben kurze Fragen, dann steht das Grundgerüst. Jede Frage hat eine Vorgabe, du kannst jederzeit überspringen.',
     'mkw.blank': 'Start ohne Voreinstellung', 'mkw.blankSub': 'Eine leere Seite (2 × 2), Power BI, Full HD',
     'mkw.back': 'Zurück', 'mkw.next': 'Weiter', 'mkw.skip': 'Überspringen', 'mkw.skipTip': 'Restliche Fragen mit der Vorgabe beantworten und zur Vorschau springen',
@@ -107,7 +107,7 @@
     'tpl.t.wzPhDetailCost': 'Beispiel: Kontengruppe Material 3 % unter Plan.',
   });
   if (I.dict.en) Object.assign(I.dict.en, {
-    'tip.new': 'New project with the start assistant: choose target, resolution, data, use case, pages and filters, or start without presets. A changed draft is only replaced after you confirm.',
+    'tip.new': 'New project with the start assistant: choose target, resolution, data, use case, pages, filters and surface, or start without presets. A changed draft is only replaced after you confirm.',
     'mkw.title': 'New project', 'mkw.sub': 'Seven short questions, then the frame is ready. Every question has a default, and you can skip at any time.',
     'mkw.blank': 'Start without presets', 'mkw.blankSub': 'One empty page (2 × 2), Power BI, Full HD',
     'mkw.back': 'Back', 'mkw.next': 'Next', 'mkw.skip': 'Skip', 'mkw.skipTip': 'Answer the remaining questions with the defaults and go to the preview',

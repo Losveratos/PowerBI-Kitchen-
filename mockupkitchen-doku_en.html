@@ -192,19 +192,29 @@ figure.fig.narrow{max-width:380px;}
 <tr><td class="sname">Online</td><td>Open <a href="mockup-kitchen.html">mockup-kitchen.html</a>, ideally on a laptop or desktop with at least 1280 px width.</td></tr>
 <tr><td class="sname">Locally from the repo</td><td>In the repo root run <code>python -m http.server 8022</code>, then open <code>http://localhost:8022/mockup-kitchen.html</code>. Double-clicking the file works too.</td></tr>
 <tr><td class="sname">One file, offline</td><td><code>python scripts/build_mockup_standalone.py MockupKitchen.html</code> builds a single HTML file with embedded fonts that runs without a network.</td></tr>
-<tr><td class="sname">With Claude</td><td>The Claude app (chapter 09) runs in Claude (claude.ai or Claude Desktop) and can be installed there as a desktop app.</td></tr>
+<tr><td class="sname">With Claude</td><td>The Claude app (<a href="#claude">chapter 11</a>) runs in Claude (claude.ai or Claude Desktop) and can be installed there as a desktop app.</td></tr>
 </tbody></table></div>
 <p>No sign-in, no build, no requests to third-party servers. Switch the language to DE or EN at the top right.</p>
 </section>
-<section class='doc-sec' id='first'><h2><span class='snum'>03</span>First steps</h2><p><strong>New</strong> opens the start dialog (it appears by itself the first time) with three ways:</p>
+<section class='doc-sec' id='first'><h2><span class='snum'>03</span>First steps</h2><p><strong>New</strong> opens the start dialog (it appears by itself the first time) with four ways:</p>
 <ol class="steps">
-<li><strong>Continue</strong> with the last saved state, open another project file (<code>.mockup.json</code>) or read a Power BI report: choose a PBIP folder, pages and tiles come from the PBIR, the model from <code>*.SemanticModel</code>.</li>
-<li><strong>New with the assistant:</strong> six questions (goal, resolution, data, use case, pages, filters), then a preview. “Create” builds the skeleton; Ctrl+Z brings back the previous state.</li>
+<li><strong>Continue</strong> with the last saved state or open a project file (<code>.mockup.json</code>). Without a saved state the card is called “Open project file”.</li>
+<li><strong>New with the assistant:</strong> seven questions (goal, resolution, data, use case, pages, filters, surface), then a preview. “Create” builds the skeleton; Ctrl+Z brings back the previous state.</li>
 <li><strong>Straight into the full kitchen:</strong> empty page or sample page, no questions.</li>
+<li><strong>Existing project:</strong> read a Power BI report (PBIP) or a Fabric app and bring it up to the DatenWG standards. The original stays as it is.</li>
 </ol>
+<h3>Bring an existing project up to the standards</h3>
+<p>Made for a workshop with a report that already exists: read it, see what differs from the standard and decide item by item.</p>
+<ol class="steps">
+<li><strong>Choose the folder.</strong> Power BI: the project folder with the <code>.pbip</code> file (holding <code>.Report</code> in PBIR format and <code>.SemanticModel</code>). Fabric app: the folder with <code>rayfin/rayfin.yml</code>. The files stay on your computer. In the browser, folder access works only in Chrome and Edge; the Claude app reads the folder itself. If the report only lives in the Fabric workspace, fetch it as a PBIP first (Claude app “Get from Fabric” or <code>dwg fabric pull</code>).</li>
+<li><strong>Check.</strong> The dialog <em>Bring up to DatenWG standards</em> lists the frame (header, navigation, filters, footer, for a Fabric app the burger menu), pixel grid, gap, empty areas and colours, plus one suggestion per tile: ChartKitchen with scenario notation instead of columns, bars instead of a pie, a KPI card instead of a gauge, the P&amp;L with P&amp;L Statement, slicers into the filter panel. If a tile lacks a comparison measure, the model suggests a matching one (e.g. “Revenue PY” for “Revenue”). Notes on reading (overlapping or hidden tiles, measures that exist only in the report, a missing data model) sit at the top.</li>
+<li><strong>Select.</strong> Any item can be unticked. Untick <em>DatenWG colours</em> to keep the corporate colours. Suggestions that would lose fields are not preselected. The button counts what will be applied.</li>
+<li><strong>Apply.</strong> Changed pages get the suffix <code>(Standard)</code> (unique: “(Standard 2)” and so on) and are added as new pages next to the old ones when building; pages without changes stay linked to the original. <em>Before and after</em> shows both side by side, a click enlarges the image. Ctrl+Z undoes everything in one step.</li>
+</ol>
+<p>You can reopen the dialog at any time in the <em>Zones</em> tab with <strong>Bring up to standards …</strong>, also in Simple mode. Under “Technical details” on the card, <em>Read without standards …</em> reads a folder 1:1, without suggestions.</p>
 <p>Then <strong>◎ Tour</strong> helps: essentials in two minutes or the app tour for Fabric Apps. Help opens with <code>?</code> or F1.</p>
 </section>
-<section class='doc-sec' id='ui'><h2><span class='snum'>04</span>Working with MockupKitchen</h2><div class="feat"><h3>Simple or all options</h3><p><em>Simple</em> shows only the essentials. <em>All options</em> adds TMDL import, the report tab, typography, accessibility, grid per page and tile, drill, small multiples, field parameters and compare versions. Switching changes nothing in the project.</p></div>
+<section class='doc-sec' id='ui'><h2><span class='snum'>04</span>Working with MockupKitchen</h2><div class="feat"><h3>Simple or all options</h3><p><em>Simple</em> shows only the essentials. <em>All options</em> adds TMDL import, the report tab, typography, accessibility, grid per page and tile, drill, field parameters and compare versions. Switching changes nothing in the project.</p></div>
 <div class="feat"><h3>Target</h3><p>The pill at the top left selects <em>Power BI</em>, <em>Fabric App</em> or <em>Wireframe</em>. The target sets the matching frame (burger menu and header for apps) and decides what the export contains. Tiles the target cannot build are marked.</p></div>
 <div class="feat"><h3>Pages and tiles</h3><ul class="steps">
 <li>“+ Page” adds a page, double-click renames, drag sorts. Tab <em>Page</em>: role (navigation, detail, drillthrough), views, question, duplicate.</li>

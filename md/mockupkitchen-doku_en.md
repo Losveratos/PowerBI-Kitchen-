@@ -44,17 +44,29 @@ Version · **0.15.1** · Updated · **2026-12-13** · Runs in the browser
 | Online | Open [mockup-kitchen.html](../mockup-kitchen.html), ideally on a laptop or desktop with at least 1280 px width. |
 | Locally from the repo | In the repo root run `python -m http.server 8022`, then open `http://localhost:8022/mockup-kitchen.html`. Double-clicking the file works too. |
 | One file, offline | `python scripts/build_mockup_standalone.py MockupKitchen.html` builds a single HTML file with embedded fonts that runs without a network. |
-| With Claude | The Claude app (chapter 09) runs in Claude (claude.ai or Claude Desktop) and can be installed there as a desktop app. |
+| With Claude | The Claude app ([chapter 11](#claude)) runs in Claude (claude.ai or Claude Desktop) and can be installed there as a desktop app. |
 
 No sign-in, no build, no requests to third-party servers. Switch the language to DE or EN at the top right.
 
 ## 03 · First steps
 
-**New** opens the start dialog (it appears by itself the first time) with three ways:
+**New** opens the start dialog (it appears by itself the first time) with four ways:
 
-1. **Continue** with the last saved state, open another project file (`.mockup.json`) or read a Power BI report: choose a PBIP folder, pages and tiles come from the PBIR, the model from `*.SemanticModel`.
-2. **New with the assistant:** six questions (goal, resolution, data, use case, pages, filters), then a preview. “Create” builds the skeleton; Ctrl+Z brings back the previous state.
+1. **Continue** with the last saved state or open a project file (`.mockup.json`). Without a saved state the card is called “Open project file”.
+2. **New with the assistant:** seven questions (goal, resolution, data, use case, pages, filters, surface), then a preview. “Create” builds the skeleton; Ctrl+Z brings back the previous state.
 3. **Straight into the full kitchen:** empty page or sample page, no questions.
+4. **Existing project:** read a Power BI report (PBIP) or a Fabric app and bring it up to the DatenWG standards. The original stays as it is.
+
+### Bring an existing project up to the standards
+
+Made for a workshop with a report that already exists: read it, see what differs from the standard and decide item by item.
+
+1. **Choose the folder.** Power BI: the project folder with the `.pbip` file (holding `.Report` in PBIR format and `.SemanticModel`). Fabric app: the folder with `rayfin/rayfin.yml`. The files stay on your computer. In the browser, folder access works only in Chrome and Edge; the Claude app reads the folder itself. If the report only lives in the Fabric workspace, fetch it as a PBIP first (Claude app “Get from Fabric” or `dwg fabric pull`).
+2. **Check.** The dialog *Bring up to DatenWG standards* lists the frame (header, navigation, filters, footer, for a Fabric app the burger menu), pixel grid, gap, empty areas and colours, plus one suggestion per tile: ChartKitchen with scenario notation instead of columns, bars instead of a pie, a KPI card instead of a gauge, the P&L with P&L Statement, slicers into the filter panel. If a tile lacks a comparison measure, the model suggests a matching one (e.g. “Revenue PY” for “Revenue”). Notes on reading (overlapping or hidden tiles, measures that exist only in the report, a missing data model) sit at the top.
+3. **Select.** Any item can be unticked. Untick *DatenWG colours* to keep the corporate colours. Suggestions that would lose fields are not preselected. The button counts what will be applied.
+4. **Apply.** Changed pages get the suffix `(Standard)` (unique: “(Standard 2)” and so on) and are added as new pages next to the old ones when building; pages without changes stay linked to the original. *Before and after* shows both side by side, a click enlarges the image. Ctrl+Z undoes everything in one step.
+
+You can reopen the dialog at any time in the *Zones* tab with **Bring up to standards …**, also in Simple mode. Under “Technical details” on the card, *Read without standards …* reads a folder 1:1, without suggestions.
 
 Then **◎ Tour** helps: essentials in two minutes or the app tour for Fabric Apps. Help opens with `?` or F1.
 
@@ -62,7 +74,7 @@ Then **◎ Tour** helps: essentials in two minutes or the app tour for Fabric Ap
 
 ### Simple or all options
 
-*Simple* shows only the essentials. *All options* adds TMDL import, the report tab, typography, accessibility, grid per page and tile, drill, small multiples, field parameters and compare versions. Switching changes nothing in the project.
+*Simple* shows only the essentials. *All options* adds TMDL import, the report tab, typography, accessibility, grid per page and tile, drill, field parameters and compare versions. Switching changes nothing in the project.
 
 ### Target
 
