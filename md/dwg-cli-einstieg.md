@@ -117,7 +117,7 @@ Wie Skizze, Prüfung, Bau und Governance zusammenspielen.
 
 Diese Seite gibt es auch als [fünf Folien zum Durchblättern](../talks/dwg-cli/?lang=de).
 
-dwg cli ist ein Werkzeug der Daten-WG unter MIT-Lizenz, Version 0.1.1, frühe Vorschau, und kein Produkt von Microsoft oder Anthropic. Die Visuals sind von IBCS inspiriert, nicht zertifiziert. Microsoft Fabric und Power BI sind Marken von Microsoft, Claude ist eine Marke von Anthropic, IBCS® ist eine Marke der IBCS Association. Fabric Apps sind in Preview.
+dwg cli ist ein Werkzeug der Daten-WG unter MIT-Lizenz, Version 0.2.0, frühe Vorschau, und kein Produkt von Microsoft oder Anthropic. Die Visuals sind von IBCS inspiriert, nicht zertifiziert. Microsoft Fabric und Power BI sind Marken von Microsoft, Claude ist eine Marke von Anthropic, IBCS® ist eine Marke der IBCS Association. Fabric Apps sind in Preview.
 
 ---
 

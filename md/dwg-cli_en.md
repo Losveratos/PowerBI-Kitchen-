@@ -2,7 +2,7 @@
 
 > Markdown version of [dwg-cli_en.html](../dwg-cli_en.html) · https://datenwgknowledgekitchen.com/dwg-cli_en.html · generated with scripts/build_md.py — if the two differ, the HTML version prevails.
 
-Tool · Version 0.1.1 · early preview · as of 9 Dec 2026
+Tool · Version 0.2.0 · early preview · as of 9 Dec 2026
 
 You describe report pages once as an app spec (JSON). dwg builds the pages of a Microsoft Fabric App from it and the same report as a Power BI project, both with the visuals ChartKitchen and P&L Statement byDatenWG, with the same bindings and the same layout. You sketch together with Claude in MockupKitchen, and the spec is checked before anything is built.
 
@@ -75,7 +75,7 @@ both ways
 
 - **Node.js 20 or newer** on the `PATH` and **git**. The plugin needs no `npm install`.
 - **Python 3** for the way back from MockupKitchen.
-- **Only to deploy:** the Rayfin CLI in the app folder, the Fabric CLI `fab`, and `te` and `pbir` for the checks.
+- **Only to deploy:** the Rayfin CLI in the app folder, the Fabric CLI `fab`, and `te` for the checks, `pbir` only with `--pbir`.
 - **Internet** when MockupKitchen opens. Spec and model stay on your machine.
 
 ## The output after installing
@@ -155,7 +155,7 @@ Everything runs on your machine. The plugin has no hooks, stores no credentials 
 
 **Writes** Only to paths you or Claude name, plus a backup of the draft in the temp folder.
 
-**Deploy** Starts your own tools `fab`, `rayfin`, `te` and `pbir` with your sign-in, only after approval. dwg never sees tokens.
+**Deploy** Starts your own tools `fab`, `rayfin`, `te` and, with `--pbir`, `pbir` with your sign-in, only after approval. dwg never sees tokens.
 
 ## Five common cases
 
@@ -169,7 +169,7 @@ Everything runs on your machine. The plugin has no hooks, stores no credentials 
 
 ## Early preview
 
-1. Version 0.1.1, early preview: commands and spec may change. The plugin follows `main` without a pinned version.
+1. Version 0.2.0, early preview: commands and spec may change. The plugin follows `main` without a pinned version.
 2. Fabric Apps (Rayfin) are in preview at Microsoft.
 3. The plugin runs in Claude Code. For Claude Desktop chat, `node mcp/mcpb.mjs` builds an MCP bundle. The local server does not run on claude.ai in the browser.
 4. The skill text and the tool output are German; Claude answers in your language.

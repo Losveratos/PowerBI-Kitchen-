@@ -13,10 +13,14 @@ relativen Pfaden neben der Datei. Dafür
 - site-chrome.js (Website-Footer) weggelassen; die sichtbaren Links Impressum und Datenschutz
   zeigen absolut auf die Website,
 - der Titel mit „(Standalone)“ gekennzeichnet; i18n.js setzt document.title zur Laufzeit neu,
-  deshalb hängt ein kleiner Setter das Kennzeichen jedes Mal wieder an (i18n.js bleibt unverändert).
-Bleibt danach ein relativer Verweis übrig, bricht der Bau ab.
+  deshalb hängt ein kleiner Setter das Kennzeichen jedes Mal wieder an (i18n.js bleibt unverändert),
+- die Content Security Policy der Seite übernommen, nur script-src erlaubt statt 'self' genau die
+  eingebetteten Skripte über ihre sha256-Hashes (kein 'unsafe-inline'), font-src zusätzlich data:.
+Bleibt danach ein relativer Verweis übrig, bricht der Bau ab. mockup-app/build.py nimmt die CSP wieder
+heraus (im Artefakt gilt die CSP des Rahmens, der eigene Skripte einsetzt).
 """
 import base64
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -107,6 +111,52 @@ def absolute_links(html: str) -> str:
     return html
 
 
+CSP_RX = re.compile(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)">')
+SCRIPT_RX = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
+DATA_BLOCKS = ("application/ld+json", "application/json")
+
+
+def script_hashes(html: str) -> list[str]:
+    """sha256 je ausführbarem Inline-Skript, so wie der Browser ihn bildet (Text zwischen den Tags, Zeilenenden als LF)."""
+    out = []
+    for m in SCRIPT_RX.finditer(html):
+        attrs, body = m.group(1), m.group(2)
+        if re.search(r"\bsrc=", attrs):
+            raise SystemExit("Externes Skript in der Standalone-Datei: <script%s>" % attrs)
+        typ = re.search(r'\btype="([^"]*)"', attrs)
+        if typ and typ.group(1).strip().lower() in DATA_BLOCKS:
+            continue   # Datenblock (ld+json), führt der Browser nicht aus, die CSP prüft ihn nicht
+        if "<!--" in body and re.search(r"<script", body, re.I):
+            # <!-- … <script im Skript bringt den HTML-Parser in einen Sonderzustand: das Skript endete womöglich woanders
+            raise SystemExit("Skript mit <!-- und <script im Text, Grenze für den Hash unsicher: %s" % body[:60])
+        body = body.replace("\r\n", "\n").replace("\r", "\n")
+        out.append("'sha256-%s'" % base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode("ascii"))
+    return out
+
+
+def csp_with_hashes(html: str) -> tuple[str, int]:
+    """Meta-CSP der Seite: script-src = Hashes aller eingebetteten Skripte, font-src mit data: (eingebettete Schriften)."""
+    found = CSP_RX.findall(html)
+    if len(found) != 1:
+        raise SystemExit("Erwartet genau eine Meta-CSP in mockup-kitchen.html, gefunden %d" % len(found))
+    dirs = {}
+    for part in found[0].split(";"):
+        words = part.split()
+        if words:
+            dirs[words[0].lower()] = words[1:]
+    if dirs.get("script-src") != ["'self'"]:
+        raise SystemExit("script-src der Seite ist nicht nur 'self' (%s): Vorlage geändert, Bau abgebrochen" % dirs.get("script-src"))
+    hashes = script_hashes(html)
+    if not hashes:
+        raise SystemExit("Keine eingebetteten Skripte gefunden")
+    dirs["script-src"] = hashes
+    font = dirs.setdefault("font-src", ["'self'"])
+    if "data:" not in font:
+        font.append("data:")
+    policy = "; ".join(" ".join([k] + v) for k, v in dirs.items())
+    return CSP_RX.sub(lambda m: '<meta http-equiv="Content-Security-Policy" content="%s">' % policy, html, count=1), len(hashes)
+
+
 def main() -> None:
     html = SRC.read_text(encoding="utf-8")
     html, fonts = embed_fonts(html)
@@ -141,10 +191,13 @@ def main() -> None:
         raise SystemExit("assets/mockup/live.js wurde nicht eingebettet, Bau abgebrochen")
     out = out.replace(anchor, "<script>window.MK_STANDALONE = true; /* Standalone: Live-Oberfläche an */\n"
                       + TITLE_GUARD + " /* Titel behält „(Standalone)“ */</script>\n" + anchor, 1)
+    # Zuletzt: danach darf sich an keinem Skript mehr etwas ändern, sonst passt der Hash nicht
+    out, hashed = csp_with_hashes(out)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(out, encoding="utf-8")
     print(f"{n - len(missing)} Skripte eingebettet -> {OUT} ({OUT.stat().st_size // 1024} KB)")
     print("Schriften eingebettet: " + ("; ".join(fonts) if fonts else "keine"))
+    print(f"Content Security Policy: {hashed} Skripte per sha256 erlaubt, sonst keins")
     for rel in missing:
         print(f"Hinweis: {rel} fehlt und wurde übersprungen")
 

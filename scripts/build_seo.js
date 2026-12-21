@@ -40,7 +40,7 @@ const SOFTWARE = {
 };
 SOFTWARE['fabscan_en.html'] = SOFTWARE['fabscan.html'];
 // dwg cli liegt in einem eigenen Repo (Losveratos/dwg-cli): Version wie dort in package.json und auf der Seite
-SOFTWARE['dwg-cli.html'] = { name: 'dwg cli', version: '0.1.1', os: 'Windows, macOS, Linux (Node.js 20+)', download: [], code: 'https://github.com/Losveratos/dwg-cli' };
+SOFTWARE['dwg-cli.html'] = { name: 'dwg cli', version: '0.2.0', os: 'Windows, macOS, Linux (Node.js 20+)', download: [], code: 'https://github.com/Losveratos/dwg-cli' };
 SOFTWARE['dwg-cli_en.html'] = SOFTWARE['dwg-cli.html'];
 
 const urlOf = f => SITE + f.replace(/(^|\/)index\.html$/, '$1');

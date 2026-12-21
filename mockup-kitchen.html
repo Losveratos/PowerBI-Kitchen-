@@ -855,6 +855,15 @@ dialog.narrow.lv-wide{width:min(96vw,1120px);max-width:min(96vw,1120px)}
 .mn-legal .legal-link{display:inline-flex;align-items:center;min-height:44px;font-size:13px;padding:0 8px}
 </style>
 <!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"https://datenwgknowledgekitchen.com/mockup-kitchen.html","name":"MockupKitchen · Power-BI-Seiten skizzieren","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Mockup-Tool für Power-BI-Berichtsseiten: Container-Layout, mehrere Seiten, TMDL-Felder per Drag-and-drop, Skizzen mit semantischer Notation, Export als JSON-Spec + Agent-Brief + Workshop-Doku für Claude Code.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/tool-mockup-kitchen.webp","applicationCategory":"BusinessApplication","operatingSystem":"Webbrowser","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+<!-- CSP (Review K1, Verteidigung in der Tiefe): Skripte nur aus eigenen Dateien, kein Inline-Skript, kein eval, keine fremden
+     Server. connect-src: dwg-Brücke (dwg-bridge.js) auf 127.0.0.1 oder localhost mit wechselndem Port; [::1] versteht Chrome in
+     CSP nicht, dwg lauscht ohnehin nur auf 127.0.0.1. Steht vor allen Skripten (site-chrome.js oben in body, Module am Ende).
+     Eigene seo-ld-Marker mit Absicht: dwg mcp baut aus dieser Seite die Chat-Ansicht (ui://) mit eingebetteten Skripten und
+     wirft alles zwischen diesen Markern weg, dort gilt die CSP des Hosts; ohne die Marker sperrte diese Zeile jedes Skript der
+     Ansicht, auch mit dwg-Versionen, die es schon gibt. build_seo.js ersetzt nur den ersten Block (JSON-LD oben), dieser bleibt.
+     Der Standalone-Bau ersetzt die Zeile durch eine mit sha256-Hashes, der Bau der Claude-App nimmt sie heraus (dort gilt die
+     CSP des Artefakt-Rahmens). Prüfung: tests/mockup/csp.test.js -->
+<!--seo-ld:start--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' http://127.0.0.1:* http://localhost:*; media-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"><!--seo-ld:end-->
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="footer"></script>

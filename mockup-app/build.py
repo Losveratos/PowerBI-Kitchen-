@@ -4,6 +4,8 @@
 Aufruf (im Repo-Root): python3 mockup-app/build.py [Zielordner]   (Standard: dist/mockup-app)
 Schritte: scripts/build_mockup_standalone.py ausführen, dann
 - window.MK um settle (Raster nachziehen) ergänzen,
+- die Meta-CSP des Standalone-Baus (sha256-Hashes) herausnehmen: im Artefakt gilt die CSP des Rahmens, und der Rahmen
+  setzt eigene Skripte in die Seite, deren Hashes niemand vorher kennt (eine Meta-CSP würde sie sperren),
 - Kennzeichen „(Standalone)" aus dem Titel nehmen (der Titel wird der App-Name),
 - claude:search-Meta und Artifact-Manifest (Desktop-Rechte) in den Kopf,
 - claude-app.js vor </body>, mit Baudatum statt __MK_APP_BUILD__ (das Panel zeigt Version und Baudatum;
@@ -11,6 +13,7 @@ Schritte: scripts/build_mockup_standalone.py ausführen, dann
 """
 import datetime
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -33,6 +36,10 @@ def once(old, new):
 
 
 once("ingestTmdlFiles, setPages, setKind,", "ingestTmdlFiles, setPages, setKind, settle: p => settlePage(p, window.MK_GRIDCHECK.TOL),")
+html, n_csp = re.subn(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">',
+                      "<!-- Meta-CSP entfällt in der Claude-App: es gilt die CSP des Artefakt-Rahmens -->", html)
+if n_csp != 1:
+    sys.exit(f"Erwartet genau eine Meta-CSP im Standalone-Bau, gefunden {n_csp}")
 once("var M = ' (Standalone)';", "var M = '';")
 once(" (Standalone)</title>", "</title>")
 meta = (

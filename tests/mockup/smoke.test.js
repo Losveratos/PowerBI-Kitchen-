@@ -5,7 +5,8 @@
    A  DE · Einstieg → Assistent (Power BI, Vorgaben) → Anlegen → Export Power BI → ZIP
    B  EN · Sprache am Einstieg → Assistent (Fabric App, Handy) → Export App, keine rohen Schlüssel
    C  Einstieg „Direkt ins ganze Kitchen“, Neuladen bietet „Weiterarbeiten“ an, Sprachwechsel im Tool
-   Überall: keine Konsolenfehler, keine Seitenfehler, keine 404, keine Anfrage an fremde Server.
+   Überall: keine Konsolenfehler, keine Seitenfehler, keine 404, keine Anfrage an fremde Server, kein Verstoß gegen die
+   Content Security Policy (securitypolicyviolation, ausführlich in csp.test.js).
 
    Die exportierten Specs landen unter tests/mockup/.artifacts/smoke/<fall>/ (gitignoriert); e2e-pbir.test.js
    erzeugt seine eigenen, ist also nicht auf diesen Lauf angewiesen.
@@ -16,6 +17,7 @@ const fs = require('fs');
 const path = require('path');
 const { suite, loadPlaywright, startServer, artifactDir, mkVersion } = require('./lib/env');
 const B = require('./lib/browser');
+const { watchCsp, fmt } = require('./lib/csp');
 
 const S = suite('smoke');
 const VER = mkVersion();
@@ -24,8 +26,9 @@ const OUT = artifactDir('smoke');
 const zipNames = file => { const buf = fs.readFileSync(file); const names = []; for (let i = 0; i + 30 < buf.length; i++) { if (buf.readUInt32LE(i) === 0x04034b50) { const n = buf.readUInt16LE(i + 26), x = buf.readUInt16LE(i + 28); names.push(buf.slice(i + 30, i + 30 + n).toString('utf8')); i += 29 + n + x; } } return names; };
 const visualsOf = spec => (spec.pages || []).reduce((n, p) => n + (p.visuals || []).length, 0);
 
-function checkLog(tag, log) {
+function checkLog(tag, log, ctx) {
   S.ok(!log.errors.length, tag + ': keine Konsolen- oder Seitenfehler', log.errors.join(' | '));
+  S.ok(!(ctx.__csp || ['Horcher fehlt']).length, tag + ': kein CSP-Verstoß', ctx.__csp ? fmt(ctx.__csp) : 'Horcher fehlt');
   S.ok(!log.failed.length, tag + ': keine fehlgeschlagene Anfrage', log.failed.join(' | '));
   S.ok(!log.foreign.length, tag + ': nichts von fremden Servern geladen', log.foreign.join(' | '));
 }
@@ -35,6 +38,9 @@ function checkLog(tag, log) {
   try { pw = loadPlaywright(); } catch (e) { S.ok(false, 'Playwright verfügbar', e.message); S.done(); return; }
   const srv = await startServer();
   const browser = await pw.chromium.launch({ headless: !process.argv.includes('--headed') });
+  // Jeder Kontext aus B.openTool bekommt den CSP-Horcher, bevor die Seite lädt
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async o => { const c = await newContext(o); c.__csp = await watchCsp(c); return c; };
   try {
     // ------------------------------------------------------------ A · DE, Power BI
     S.section('A · DE, Assistent mit Vorgaben, Export Power BI');
@@ -63,14 +69,15 @@ function checkLog(tag, log) {
       S.ok(names.some(n => /pbir-visuals/.test(n)) && names.some(n => /\.png$/.test(n)), 'A: ZIP mit pbir-visuals und Seitenbildern', names.join(', '));
       await B.closeExport(page);
       S.ok(!(await B.rawKeys(page)).length, 'A: keine rohen i18n-Schlüssel sichtbar', (await B.rawKeys(page)).join(', '));
-      checkLog('A', log);
+      checkLog('A', log, ctx);
       await ctx.close();
     }
 
     // ------------------------------------------------------------ B · EN, Fabric App, Handy
     S.section('B · EN, Fabric App im Handy-Format, Export App');
     {
-      const { ctx, page, log } = await B.openTool(browser, srv.url, { locale: 'en-US' });
+      // Browser auf Deutsch: die Startsprache folgt seit W20 dem Browser, hier geht es um den Sprachknopf am Einstieg
+      const { ctx, page, log } = await B.openTool(browser, srv.url, { locale: 'de-DE' });
       await B.startToWizard(page, 'en');
       S.ok(await page.evaluate(() => document.documentElement.lang) === 'en', 'B: Sprache am Einstieg auf Englisch');
       const left = await B.runWizard(page, { target: 'app', res: 'phone' });
@@ -93,7 +100,7 @@ function checkLog(tag, log) {
       await B.closeExport(page);
       const raw2 = await B.rawKeys(page);
       S.ok(!raw2.length, 'B: Oberfläche ohne rohe i18n-Schlüssel', raw2.join(', '));
-      checkLog('B', log);
+      checkLog('B', log, ctx);
       await ctx.close();
     }
 
@@ -123,7 +130,7 @@ function checkLog(tag, log) {
       const ex = await B.openExport(page);
       S.ok(ex.spec.pages.length >= 1, 'C: Export aus dem Kitchen läuft');
       await B.closeExport(page);
-      checkLog('C', log);
+      checkLog('C', log, ctx);
       await ctx.close();
     }
   } catch (e) { S.errors++; console.log('ABBRUCH: ' + (e && e.stack || e)); }
