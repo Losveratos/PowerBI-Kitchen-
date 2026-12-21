@@ -204,6 +204,12 @@ const wh = STD.warnHints([
 ok(wh.map(h => h.code).join() === 'overlap,hidden,unknown' && wh[0].vars.n === 2 && /Übersicht: Umsatz/.test(wh[0].vars.list), 'W8: Hinweise gruppiert mit Seite und Titel (ist ' + JSON.stringify(wh) + ')');
 ok(wh.every(h => ctx.MK_I18N.dict.de[h.key] === undefined || /\{n\}/.test(ctx.MK_I18N.dict.de[h.key])), 'W8: Schlüssel der Hinweise');
 
+// E5/Import 2: Zuordnung nur nach Reihenfolge (TILE_ORDER) und Lese-Grenzen gruppiert, mit eigenem Text in beiden Sprachen
+const wh2 = STD.warnHints([
+  { code: 'TILE_ORDER', pageName: 'Start', title: 'Umsatz', vtype: 'BarChart' }, { code: 'TILE_ORDER', pageName: 'Start', title: 'Absatz' },
+  { code: 'VISUALS_LIMIT', text: 'Seite „X": 1200 Visuals, übernommen werden die 1000 größten' }, { code: 'DIR_LIMIT', text: 'Ordner: mehr als 5000 Einträge' }]);
+ok(wh2.map(h => h.code).join() === 'order,limit' && wh2[0].vars.n === 2 && /Start: Umsatz/.test(wh2[0].vars.list) && /1200 Visuals/.test(wh2[1].vars.list), 'E5: TILE_ORDER und Grenzen gruppiert (ist ' + JSON.stringify(wh2) + ')');
+
 // B23: Measures, die nur im Bericht stehen (Schema extension), werden erkannt
 const ext = ctx.MK_PBIR.fromDefinition({ name: 'E', pagesOrder: ['p'], pages: [{ folder: 'p', page: { name: 'p', displayName: 'P', width: 1280, height: 720 }, visuals: [{ folder: 'v', visual: { name: 'v', position: { x: 0, y: 0, width: 600, height: 400 }, visual: { visualType: 'card', query: { queryState: { Values: { projections: [{ field: { Measure: { Expression: { SourceRef: { Schema: 'extension', Entity: 'Sales' } }, Property: 'Marge Bericht' } }, queryRef: 'Sales.Marge Bericht' }] } } } } } }] }] });
 const extS = { pages: ext.pages };

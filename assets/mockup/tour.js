@@ -154,7 +154,7 @@
 .mkt-btn.primary:hover{background:var(--accent-strong-hover,#A94C25);border-color:var(--accent-strong-hover,#A94C25)}
 .mkt-btn:focus-visible{outline:2px solid var(--sel,#1F5FBF);outline-offset:2px}
 .mkt-card .mkt-full{flex-basis:100%;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
-.mkt-offer{position:fixed;right:16px;bottom:16px;z-index:2147482900;width:300px;max-width:calc(100vw - 32px);box-sizing:border-box;
+.mkt-offer{position:fixed;right:calc(16px + var(--mk-dock-right, 0px));bottom:16px;z-index:2147482900;width:300px;max-width:calc(100vw - 32px - var(--mk-dock-right, 0px));box-sizing:border-box;
   background:var(--bg-card,#fff);color:var(--ink,#0F1E2E);border:1px solid var(--line,#E4E2DA);border-radius:10px;
   box-shadow:0 8px 24px rgba(15,30,46,.18);padding:12px 14px;font-family:var(--ff-sans,system-ui,sans-serif);font-size:13px;line-height:1.5;
   transition:opacity .2s ease,transform .2s ease}
@@ -335,11 +335,13 @@ body.present .mkt-menu{display:none}
     return isVisible(el) ? el : null;
   }
 
+  // Rechts angedocktes Panel (Claude-App setzt --mk-dock-right auf <html>): Angebot und Karte bleiben links davon
+  function dockRight() { try { return Math.max(0, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mk-dock-right')) || 0); } catch (e) { return 0; } }
   // Spotlight und Karte setzen
   function position() {
     if (!els || !cur) return;
     try {
-      const vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+      const vw = Math.max(200, (window.innerWidth || document.documentElement.clientWidth || 1024) - dockRight());
       const vh = window.innerHeight || document.documentElement.clientHeight || 768;
       const card = els.card, spot = els.spot;
       const cw = card.offsetWidth || 340, ch = card.offsetHeight || 160;
@@ -530,8 +532,25 @@ body.present .mkt-menu{display:none}
     offerEl.querySelector('[data-o="start"]').textContent = t('tour.offer.start');
     offerEl.querySelector('[data-o="later"]').textContent = t('tour.offer.later');
   }
-  function showOffer() {
+  // W17: Wer schon arbeitet (Kachel gewählt oder Visual gesetzt), braucht das Angebot nicht: es geht von selbst und kommt in diesem
+  // Besuch nicht mehr von allein (der Knopf „◎ Tour" bleibt). Neues Projekt und Start-Assistent setzen nur eine neue Grundlinie.
+  let acted = false, base = null;
+  function editSig() {
+    const M = MKx(); if (!M || !M.state || typeof M.leaves !== 'function') return null; const S = M.state;
+    return { pages: S.pages.map(p => p.id).join(','), vis: S.pages.map(p => M.leaves(p.layout).map(l => (l.visual ? l.visual.kind : '')).join(',')).join('|') };
+  }
+  function watchAction() {
+    if (acted || cur) return;
+    try {
+      const M = MKx(), s = editSig(); if (!s) return;
+      if (!base || base.pages !== s.pages || document.body.classList.contains('mkw-open')) { base = s; return; }
+      if (M.sel || s.vis !== base.vis) { acted = true; hideOffer(); }
+    } catch (e) { /* robust */ }
+  }
+  window.addEventListener('mk:rendered', watchAction); window.addEventListener('mk:select', watchAction);
+  function showOffer(force) {
     if (offerEl || cur) return;
+    if (acted && !force) return;
     if (lsGet()) return;
     if (isPresent()) return;
     if (document.body.classList.contains('mkw-open')) return;   // Start-Assistent liegt vorn (0.12.0): er bietet die Tour danach an
@@ -564,6 +583,7 @@ body.present .mkt-menu{display:none}
   function init() {
     injectStyle();
     tourButton();
+    try { base = editSig(); } catch (e) { base = null; }
     if (!lsGet() && !(window.MK_DWG && window.MK_DWG.active)) setTimeout(showOffer, 1200);   // nicht im Rundlauf mit dwg
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
@@ -572,7 +592,7 @@ body.present .mkt-menu{display:none}
     start(id) { return start(id || 'essentials'); },
     openMenu() { const b = $('#btnTour'); if (b) openMenu(b); },
     stop() { stop(); },
-    offer() { showOffer(); },
+    offer() { showOffer(true); },
     tours,
     get active() { return cur ? { id: cur.id, step: cur.i, total: tours[cur.id].steps.length } : null; },
   };

@@ -49,7 +49,8 @@ const FAKE_DIR = `window.__fakeDir = function mk(t) {
   const T = tree(FIX);
   try {
     const { ctx, page, log } = await B.openTool(browser, srv.url, { viewport: { width: 1440, height: 900 }, scale: shotsArg > 0 ? 2 : 1 });
-    await page.addScriptTag({ content: FAKE_DIR });
+    // Über evaluate statt addScriptTag: die CSP der Seite (script-src 'self') sperrt Inline-Skripte
+    await page.evaluate(FAKE_DIR);
 
     S.section('Einstieg');
     await B.waitOpen(page, 'dlgStart', 6000);
@@ -87,6 +88,19 @@ const FAKE_DIR = `window.__fakeDir = function mk(t) {
     S.ok(w18.dis && /Projektordner einlesen braucht Chrome oder Edge/.test(w18.txt), 'W18: ohne Ordnerzugriff Knopf aus, Hinweis auf Chrome oder Edge', JSON.stringify(w18).slice(0, 160));
     await page.evaluate(() => { window.showDirectoryPicker = window.__sdp; });
     await page.click('#mksClose');
+
+    S.section('Übernehmen scheitert: Entwurf bleibt');
+    const fail = await page.evaluate(async t => {
+      const MK = window.MK; const before = JSON.stringify({ n: MK.state.name, p: MK.state.pages.map(x => x.name), m: (MK.state.model.tables || []).length });
+      const sp = MK.setPages; MK.setPages = () => false;
+      let code = null, msg = '';
+      try { await window.MK_STD.importDir(window.__fakeDir(t)); } catch (e) { code = e.code; msg = window.MK_STD.errText(e); }
+      MK.setPages = sp;
+      const after = JSON.stringify({ n: MK.state.name, p: MK.state.pages.map(x => x.name), m: (MK.state.model.tables || []).length });
+      return { code, msg, same: before === after, open: !!(document.getElementById('dlgStd') || {}).open };
+    }, T);
+    S.ok(fail.code === 'APPLY' && fail.same && !fail.open, 'Übernehmen scheitert: Fehler APPLY, Entwurf samt Modell unverändert, kein Dialog', JSON.stringify(fail));
+    S.ok(/Entwurf bleibt/.test(fail.msg), 'Übernehmen scheitert: Meldung in Alltagssprache', fail.msg);
 
     S.section('Einlesen');
     const info = await page.evaluate(async t => { const r = await window.MK_STD.importDir(window.__fakeDir(t)); return r; }, T);
@@ -138,6 +152,9 @@ const FAKE_DIR = `window.__fakeDir = function mk(t) {
     const cv = await page.evaluate(() => ({ w: document.getElementById('dlgStd').getBoundingClientRect().width, svg: Array.from(document.querySelectorAll('#dlgStd .cmp .img')).map(e => e.innerHTML).join('') }));
     S.ok(cv.w > 1200, 'W13: Vergleich nutzt die Breite', Math.round(cv.w) + ' px');
     S.ok(!/>(PBI|CK|CV)<\/text>/.test(cv.svg), 'W13: Bilder ohne Editor-Abzeichen');
+    // Vorher-Bilder mit Lücken: leere Kacheln nur als gestrichelte Fläche, ohne „+" und Bedienhinweis (render-png emptyHint: false)
+    const eh = await page.evaluate(() => { const all = Object.values(window.MK_STD.before || {}).join(''); return { empty: (all.match(/empty\)"/g) || []).length, plus: />\+<\/text>/.test(all), hint: /Visual wählen oder Feld ablegen/.test(all) }; });
+    S.ok(eh.empty > 0 && !eh.plus && !eh.hint, 'Vorher-Bilder: leere Kacheln ohne „+“ und „Visual wählen oder Feld ablegen“', JSON.stringify(eh));
     await page.click('#dlgStd [data-zoom="b"]');
     S.ok(!!(await page.$('#dlgStd .cmp.big')), 'W13: Klick aufs Bild vergrößert');
     await page.click('#dlgStd [data-zoom="b"]');
@@ -193,6 +210,36 @@ const FAKE_DIR = `window.__fakeDir = function mk(t) {
     const w6b = await page.evaluate(() => window.MK.state.pages.map(p => ({ id: p.id, name: p.name, ff: !!p.framedFrom })));
     S.ok(w6b.every(p => p.ff) && w6b.every(p => !/\(Standard\) \(Standard/.test(p.name)) && new Set(w6b.map(p => p.name)).size === w6b.length, 'H3: zweiter Lauf rahmt den Rest, kein doppelter Zusatz, Namen eindeutig', w6b.map(p => p.name).join());
     S.ok(await page.evaluate(([id, b]) => window.MK_STD.before[id] === b, [w6.find(p => p.ff).id, first]), 'W13: Vorher bleibt das erste Original');
+    await page.click('#dlgStd .dlg-foot [data-close]');
+
+    S.section('Ungerahmte Seiten bleiben pixelgleich (Raster schon an)');
+    // Raster an, jede Seite pixelgenau, dann auf allen Seiten außer der ersten eine Kante 2 px neben das Raster legen (wie von Hand
+    // mit Shift gezogen). Gerahmt wird nur eine Kachel der ersten Seite: die anderen Seiten dürfen sich um kein Pixel bewegen.
+    await page.evaluate(async t => window.MK_STD.importDir(window.__fakeDir(t)), T);
+    await B.waitOpen(page, 'dlgStd');
+    const lat0 = await page.evaluate(() => {
+      const M = window.MK, S = M.state;
+      M.toLattice();
+      const s = window.MK_GRIDCHECK.axisOf(M.lattice(), 'x').s; let bent = 0;
+      S.pages.slice(1).forEach(p => {
+        let host = null; (function walk(n) { if (host || n.type === 'leaf') return; if (n.type === 'grid' ? n.cols.length > 1 : n.dir === 'row') { host = n; return; } n.children.forEach(c => walk(c.node)); })(p.layout);
+        if (!host) return;
+        if (host.type === 'grid') { host.cols[0] += 2 * s; host.cols[1] -= 2 * s; } else { host.children[0].size += 2 * s; host.children[1].size -= 2 * s; }
+        bent++;
+      });
+      M.commit();
+      const rects = {}; S.pages.forEach(p => { rects[p.id] = JSON.stringify(M.computeAll(p).leaves.map(l => [l.node.id, l.rect])); });
+      return { on: !!(S.pixel && S.pixel.mode === 'lattice'), bent, first: S.pages[0].id, rects };
+    });
+    await page.evaluate(() => window.MK_STD.open());
+    await page.click('#dlgStd [data-all="0"]');
+    await page.evaluate(first => { document.querySelectorAll('#dlgStd [data-k^="f:"]').forEach(c => { if (c.checked) c.click(); }); const it = document.querySelector('#dlgStd [data-k^="i:' + first + ':"]'); if (it) it.click(); }, lat0.first);
+    await page.click('#stdGo');
+    await page.waitForFunction(() => !!document.querySelector('#dlgStd .cmp'));
+    const lat1 = await page.evaluate(() => { const M = window.MK, S = M.state, rects = {}; S.pages.forEach(p => { rects[p.id] = { ff: !!p.framedFrom, r: JSON.stringify(M.computeAll(p).leaves.map(l => [l.node.id, l.rect])) }; }); return rects; });
+    const others = Object.keys(lat1).filter(id => !lat1[id].ff);
+    S.ok(lat0.on && lat0.bent >= 1 && lat1[lat0.first].ff && others.length >= 1, 'Raster an, nur die erste Seite gerahmt', JSON.stringify({ on: lat0.on, bent: lat0.bent, others: others.length }));
+    S.ok(others.every(id => lat1[id].r === lat0.rects[id]), 'ungerahmte Seiten pixelgleich (MK.toLattice nur für gerahmte Seiten)', others.filter(id => lat1[id].r !== lat0.rects[id]).join());
     await page.click('#dlgStd .dlg-foot [data-close]');
 
     S.section('Ohne Datenmodell (W5)');

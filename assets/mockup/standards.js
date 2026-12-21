@@ -285,13 +285,15 @@
   function warnHints(ws) {
     const out = []; ws = ws || [];
     const lbl = w => (w.pageName ? w.pageName + ': ' : '') + (w.title || w.vtype || w.visual || '?');
-    const list = l => { const names = l.map(lbl).filter((x, i, a) => a.indexOf(x) === i); return names.slice(0, 6).join(', ') + (names.length > 6 ? ', …' : ''); };
-    const group = (code, pred) => { const l = ws.filter(pred); if (l.length) out.push({ code, key: 'std.w.' + code, vars: { n: l.length, list: list(l) } }); };
+    const list = (l, lb) => { const names = l.map(lb || lbl).filter((x, i, a) => a.indexOf(x) === i); return names.slice(0, 6).join(', ') + (names.length > 6 ? ', …' : ''); };
+    const group = (code, pred, lb) => { const l = ws.filter(pred); if (l.length) out.push({ code, key: 'std.w.' + code, vars: { n: l.length, list: list(l, lb) } }); };
     group('overlap', w => w.code === 'VISUAL_OVERLAP');
     group('hidden', w => w.code === 'VISUAL_SKIPPED' && w.hidden);
     group('skipped', w => w.code === 'VISUAL_SKIPPED' && !w.hidden && w.decor === false);
     group('unknown', w => w.code === 'VISUAL_UNKNOWN');
     group('unmapped', w => w.code === 'FIELDS_UNMAPPED');
+    group('order', w => w.code === 'TILE_ORDER');                                       // Fabric App: Chart nur nach Reihenfolge zugeordnet
+    group('limit', w => /^(PAGES_LIMIT|VISUALS_LIMIT|DIR_LIMIT)$/.test(w.code || ''), w => w.text || w.code);   // sehr großer Bericht
     return out;
   }
   // Bericht-Measures (nur im Bericht angelegt, B23): Namen aus allen Kacheln
@@ -348,6 +350,8 @@
     'std.w.overlap': '{n} Kachel(n) lagen übereinander und fehlen hier: {list}', 'std.w.hidden': '{n} ausgeblendete Kachel(n) nicht übernommen: {list}',
     'std.w.skipped': '{n} Kachel(n) nicht übernommen: {list}', 'std.w.unknown': '{n} Kachel(n) mit unbekanntem Typ, als allgemeine Kachel übernommen: {list}',
     'std.w.unmapped': '{n} Kachel(n) mit Feldern ohne passende Rolle: {list}',
+    'std.w.order': '{n} Kachel(n) nur nach der Reihenfolge im Code einem Chart zugeordnet, weil Abfrage und Chart keinen gemeinsamen Namen haben. Bitte die Kachelart prüfen: {list}',
+    'std.w.limit': 'Sehr großer Bericht: {n}-mal nicht alles gelesen (Grenze für Seiten, Visuals oder Ordnereinträge). Betroffen: {list}',
     'std.w.ext': 'Nur im Bericht angelegte Measures, nicht im Modell: {list}. Für den Standard gehören sie ins Modell.',
     'std.w.noModel': 'Kein Datenmodell im Ordner. Die Felder werden deshalb nicht gegen ein Modell geprüft.',
     'std.w.reportDir': 'Du hast den Berichtsordner (.Report) gewählt. Mit dem Ordner darüber liest MockupKitchen auch das Datenmodell.',
@@ -355,6 +359,7 @@
     'std.err.noReport': 'In diesem Ordner liegt kein Power-BI-Bericht und keine Fabric App. Wähle den Projektordner, in dem die Datei .pbip liegt.',
     'std.err.oldFormat': 'Der Bericht ist noch im alten Format gespeichert. In Power BI Desktop das PBIR-Format einschalten (Optionen, Vorschaufeatures) und einmal speichern.',
     'std.err.noPages': 'Der Bericht hat keine Seiten, die MockupKitchen lesen kann.', 'std.err.other': 'Einlesen hat nicht geklappt: {msg}',
+    'std.err.apply': 'Der Bericht ließ sich nicht übernehmen, der Entwurf bleibt, wie er war ({msg}).',
     'mks.c.existing': 'Bestehendes Projekt', 'mks.c.existing.sub': 'Einen vorhandenen Power-BI-Bericht oder eine Fabric App einlesen und in unser Design bringen. Das Original bleibt, wie es ist.',
     'mks.badge.existing': 'neu', 'mks.go.existing': 'Projektordner wählen …', 'mks.x.existing': 'Was passiert beim Einlesen?',
     'mks.x.existing.t': 'Du wählst den Projektordner auf deinem Rechner. MockupKitchen liest Seiten und Kacheln, die Dateien bleiben bei dir. Danach siehst du, was vom Standard abweicht, und entscheidest Punkt für Punkt. Geänderte Seiten kommen als neue Seiten dazu.',
@@ -396,6 +401,8 @@
     'std.w.overlap': '{n} tile(s) overlapped and are missing here: {list}', 'std.w.hidden': '{n} hidden tile(s) not carried over: {list}',
     'std.w.skipped': '{n} tile(s) not carried over: {list}', 'std.w.unknown': '{n} tile(s) of an unknown type, carried over as a general tile: {list}',
     'std.w.unmapped': '{n} tile(s) with fields that match no role: {list}',
+    'std.w.order': '{n} tile(s) matched to a chart only by their order in the code, because query and chart share no name. Please check the tile type: {list}',
+    'std.w.limit': 'Very large report: {n} time(s) not everything was read (limit for pages, visuals or folder entries). Affected: {list}',
     'std.w.ext': 'Measures created only in the report, not in the model: {list}. For the standard they belong in the model.',
     'std.w.noModel': 'No data model in the folder. The fields are therefore not checked against a model.',
     'std.w.reportDir': 'You chose the report folder (.Report). With the folder above it MockupKitchen also reads the data model.',
@@ -403,6 +410,7 @@
     'std.err.noReport': 'This folder holds no Power BI report and no Fabric app. Choose the project folder that contains the .pbip file.',
     'std.err.oldFormat': 'The report is still saved in the old format. In Power BI Desktop turn on the PBIR format (Options, Preview features) and save once.',
     'std.err.noPages': 'The report has no pages MockupKitchen can read.', 'std.err.other': 'Reading did not work: {msg}',
+    'std.err.apply': 'The report could not be applied, the draft stays as it was ({msg}).',
     'mks.c.existing': 'Existing project', 'mks.c.existing.sub': 'Read an existing Power BI report or Fabric app and bring it into our design. The original stays as it is.',
     'mks.badge.existing': 'new', 'mks.go.existing': 'Choose project folder …', 'mks.x.existing': 'What happens when reading?',
     'mks.x.existing.t': 'You choose the project folder on your computer. MockupKitchen reads pages and tiles, the files stay with you. Then you see what differs from the standard and decide item by item. Changed pages are added as new pages.',
@@ -535,8 +543,8 @@
     const z = e.target.closest('[data-zoom]'); if (z) { cmpBig = !cmpBig; renderCompare(); const n = $('[data-zoom="' + z.dataset.zoom + '"]', dlg); if (n) n.focus({ preventScroll: true }); }
   });
 
-  // Bild einer Seite ohne Editor-Markierungen (Platzhalter, Abzeichen, Notizen; W13)
-  function svgOf(pageId) { try { return root.MK_PNG ? root.MK_PNG.pageSvg(pageId, { chips: false, badges: false, notes: false }) : ''; } catch (e) { return ''; } }
+  // Bild einer Seite ohne Editor-Markierungen (Platzhalter, Abzeichen, Notizen, „+" in leeren Kacheln; W13)
+  function svgOf(pageId) { try { return root.MK_PNG ? root.MK_PNG.pageSvg(pageId, { chips: false, badges: false, notes: false, emptyHint: false }) : ''; } catch (e) { return ''; } }
   // Vergleich gilt nur, solange die gerahmten Seiten da sind: nach Strg+Z ist er weg, nach Wiederholen wieder da
   const cmpPages = () => (before && MK.state ? MK.state.pages.filter(p => before[p.id] && p.framedFrom) : []);
   function renderCompare() {
@@ -603,11 +611,12 @@
     });
     if (only.indexOf('gaps') >= 0) S.pages.forEach(p => { let k = 0; const stuck = {}; for (let guard = 0; guard < 60; guard++) { if (!p.layout || p.layout.type === 'leaf') break; const e = leavesOf(p.layout).find(l => !l.visual && !stuck[l.id]); if (!e) break; if (dropLeaf(p, e.id)) k++; else stuck[e.id] = 1; } if (k) touched[p.id] = 1; });
     if (!n) return 0;
-    // Raster: gewählt oder schon an (dann ziehen Rahmen, entfernte Slicer und geschlossene Lücken die Kanten nach)
-    if (MK.toLattice && (only.indexOf('grid') >= 0 || (S.pixel && S.pixel.mode === 'lattice'))) MK.toLattice();
     // Gerahmte Seiten: neue Seiten im Projekt (Namenszusatz eindeutig, Herkunft statt pbir-Zuordnung; H3)
     const all = only.some(c => c !== 'gaps') || (!filterWas && S.chrome.filter.on);
     const ids = S.pages.filter(p => all || touched[p.id]).map(p => p.id);
+    // Raster: gewählt oder schon an (dann ziehen Rahmen, entfernte Slicer und geschlossene Lücken die Kanten nach). Nur die gerahmten
+    // Seiten: ungerahmte bleiben mit dem Original verbunden und pixelgleich (sonst rasteten Kanten bis 3 px daneben ein).
+    if (MK.toLattice && (only.indexOf('grid') >= 0 || (S.pixel && S.pixel.mode === 'lattice'))) MK.toLattice(ids);
     const names = framedNames(S.pages, ids);
     S.pages.forEach(p => {
       if (ids.indexOf(p.id) < 0) return;
@@ -667,9 +676,18 @@
     if (!r || !r.pages || !r.pages.length) throw coded('NO_PAGES', t('std.err.noPages'));
     const tm = o.model === false ? { files: [], name: '' } : await tmdlOf(dir);
     const mdl = tm.files.some(f => !/^(model|database)\.tmdl$/i.test(f.name)) ? (await MK.ingestTmdlFiles(tm.files, { source: tm.name, parse: true })) || null : null;
-    MK.reset(mdl ? undefined : { clearModel: true });
-    if (mdl) MK.state.model = mdl;
-    root.MK_PBIR.applyTo(MK, r);
+    // Ersetzen als ein Block: scheitert das Übernehmen (Setter, setPages, Zeichnen), gilt wieder der Entwurf von vorher
+    let prev = null; try { prev = JSON.stringify(MK.state); } catch (e) { prev = null; }
+    let applied = false, why = null;
+    try {
+      MK.reset(mdl ? undefined : { clearModel: true });
+      if (mdl) MK.state.model = mdl;
+      applied = root.MK_PBIR.applyTo(MK, r, { rethrow: true, quiet: true }) !== false;
+    } catch (e) { why = e; }
+    if (!applied) {
+      if (prev != null) { try { MK.state = JSON.parse(prev); } catch (e) { /* der Stand davor lief; die nächste Zeichnung zeigt ihn */ } }
+      throw coded('APPLY', t('std.err.apply', { msg: String((why && (why.message || why.name)) || '?').slice(0, 200) }));
+    }
     const S = MK.state; const nm = r.name || String(dir.name || '').replace(/\.Report$/i, '');
     if (nm) { S.name = nm; if (S.dflt) delete S.dflt.name; }
     if (MK.syncFieldFlags) { try { MK.syncFieldFlags(); } catch (e) { /* Prüfung darf das Einlesen nie verhindern */ } }
@@ -688,6 +706,7 @@
     if (c === 'NO_REPORT' || c === 'NO_DIR') return t('std.err.noReport');
     if (c === 'OLD_FORMAT') return t('std.err.oldFormat');
     if (c === 'NO_PAGES') return t('std.err.noPages');
+    if (c === 'APPLY' && e.message) return e.message;
     if (c && /^RAY_/.test(c) && e.message) return e.message;
     return t('std.err.other', { msg: String((e && (e.message || e.name)) || e || '').replace(/^MK_PBIR\.readDir:\s*/, '') });
   }

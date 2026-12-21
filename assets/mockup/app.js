@@ -368,13 +368,16 @@ window.MK_VERSION = '0.15.1';
     healDflt(s);
   }
   // Seiten: ohne Seiten ist es kein Mockup. Ungültige Seiten-IDs bekommen eine neue, Verweise (aktuelle Seite, Sprungziele,
-  // Ansichten) ziehen mit. Knoten-IDs bleiben, wenn gültig (live.js nennt PBIR-Visuals danach).
+  // Ansichten) ziehen mit. Eine doppelte Seiten-ID bekommt beim zweiten Mal eine neue (Verweise bleiben bei der ersten).
+  // Knoten-IDs bleiben, wenn gültig (live.js nennt PBIR-Visuals danach).
   function healPages(s) {
     if (!Array.isArray(s.pages)) throw new Error('pages');
     s.pages = s.pages.filter(isObj); if (!s.pages.length) throw new Error('pages');
-    const map = {};
+    const map = {}, seen = new Set();
     s.pages.forEach((p, i) => {
       if (!okId(p.id)) { const nid = uid(); if (typeof p.id === 'string') map[p.id] = nid; p.id = nid; }
+      else if (seen.has(p.id)) p.id = uid();
+      seen.add(p.id);
       p.name = typeof p.name === 'string' ? p.name : (p.name == null ? t('state.pageN', { n: i + 1 }) : strOf(p.name));
       p.notes = strOf(p.notes); ['question', 'viewLabel'].forEach(k => fixKey(p, k, strOf));
       fixKey(p, 'role', x => oneOf(x, PAGE_ROLES, undefined)); fixKey(p, 'pixelFree', x => !!x); fixKey(p, 'pbir', x => (isObj(x) ? x : undefined));
@@ -766,19 +769,34 @@ window.MK_VERSION = '0.15.1';
     if (!on) return; const now = Date.now(); if (now - saveWarnAt < 30000) return; saveWarnAt = now;
     setTimeout(() => toastBtn(t('toast.autosaveFull'), t('toast.saveNow'), () => { const sb = $('#btnSave'); if (sb) sb.click(); }, 10000), 0);
   }
-  function persist() {
+  // Autosave gedrosselt (E9): Beim Tippen und Ziehen schrieb jeder Anschlag den ganzen Stand (mit großem Modell über 1 MB) in den Speicher.
+  // persist() merkt sich die Änderung und schreibt spätestens nach SAVE_MS. Sofort geschrieben wird bei persist(true) (jeder Rückgängig-Schritt,
+  // Rückgängig selbst, Sprache, Datei öffnen), beim Seitenwechsel und bevor die Seite geht (pagehide, beforeunload, Tab verdeckt).
+  // mk:changed geht weiter bei jeder Änderung sofort raus (live.js, dwg-Brücke).
+  const SAVE_MS = 400; let saveT = 0, saveDirty = false, savedCur = null;
+  function writeSave() {
     let ok = false, quota = false; const raw = JSON.stringify(S);
     try { localStorage.setItem(LS_KEY, raw); ok = true; ownWrite = raw; } catch (e) { quota = isQuota(e); }
+    savedCur = S.cur;
     if (quota) markUnsaved(true); else if (ok && saveFailed) { markUnsaved(false); toast(t('toast.autosaveBack')); }
+  }
+  function flushSave() { if (saveT) { clearTimeout(saveT); saveT = 0; } if (!saveDirty) return; saveDirty = false; writeSave(); }
+  function dropPendingSave() { if (saveT) { clearTimeout(saveT); saveT = 0; } saveDirty = false; }
+  function persist(now) {
+    saveDirty = true;
+    if (now === true || S.cur !== savedCur) flushSave(); else if (!saveT) saveT = setTimeout(flushSave, SAVE_MS);
     try { window.dispatchEvent(new Event('mk:changed')); } catch (e) { /* Listener-Fehler nicht weitertragen */ }
   }
-  window.addEventListener('beforeunload', e => { if (!saveFailed) return; try { if (cleanPrint !== null && cleanPrint === fingerprint(S)) return; } catch (x) { /* warnen */ } e.preventDefault(); e.returnValue = ''; });
+  window.addEventListener('pagehide', flushSave);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
+  window.addEventListener('beforeunload', e => { flushSave(); if (!saveFailed) return; try { if (cleanPrint !== null && cleanPrint === fingerprint(S)) return; } catch (x) { /* warnen */ } e.preventDefault(); e.returnValue = ''; });
   // Zweiter Tab (W16): schreibt ein anderer Tab den Autosave, überschreiben sich beide gegenseitig. Hinweis mit „Neu laden".
   let otherTabAt = 0;
   window.addEventListener('storage', e => {
     if (e.key !== LS_KEY || e.newValue == null || e.newValue === ownWrite) return;
     const now = Date.now(); if (now - otherTabAt < 20000) return; otherTabAt = now;
-    toastBtn(t('toast.otherTab'), t('toast.reload'), () => location.reload(), 12000);
+    // Neu laden holt den Stand des anderen Tabs: ein noch ausstehendes eigenes Speichern darf ihn beim Verlassen nicht überschreiben
+    toastBtn(t('toast.otherTab'), t('toast.reload'), () => { dropPendingSave(); location.reload(); }, 12000);
   });
   // Verlauf: höchstens UNDO_MAX Schritte (Tooltip tip.undo nennt dieselbe Zahl). Fällt ein alter Schritt heraus, merkt sich
   // undoDropped das, damit Strg+Z am Ende ehrlich „Verlauf voll, ältere verworfen" meldet statt „nichts rückgängig zu machen".
@@ -786,28 +804,68 @@ window.MK_VERSION = '0.15.1';
   const UNDO_MAX = 200; let undoDropped = false;
   // undoLabels/redoLabels laufen parallel zu den Stapeln: Name der Aktion (aus toastUndo), damit Strg+Z sagt, was es zurücknimmt (Review 09.10.)
   let undoLabels = [], redoLabels = [];
-  function pushUndo(s) { undoStack.push(s); undoLabels.push(null); if (undoStack.length > UNDO_MAX) { undoStack.shift(); undoLabels.shift(); if (undoDropped !== 'new') undoDropped = 'limit'; } redoStack = []; redoLabels = []; syncUndoButtons(); }
+  function pushUndo(s) { undoStack.push(s); undoLabels.push(null); if (undoStack.length > UNDO_MAX) { undoStack.shift(); undoLabels.shift(); if (undoDropped !== 'new') undoDropped = 'limit'; } redoStack = []; redoLabels = []; pruneModels(); syncUndoButtons(); }
   function syncUndoButtons() { const u = $('#btnUndo'), r = $('#btnRedo'); if (u) u.disabled = !undoStack.length && !undoDropped; if (r) r.disabled = !redoStack.length; }
+  // ---- Verlauf ohne Modellkopien (E9) ----
+  // Ein Schritt im Verlauf ist { s, m }: s ist der Stand als JSON, das Modell steht darin nur als Marke { $mkModel: m }. Jede Fassung des Modells
+  // liegt einmal als JSON in modelStore. Vorher trug jeder der bis zu 200 Schritte eine volle Kopie (1,3 MB Modell: über 500 MB Speicher).
+  // Fassungen werden am Inhalt erkannt (ein JSON.stringify des Modells, rund 1 ms bei 1,3 MB): auch ein an Ort und Stelle geändertes Modell
+  // ergibt eine neue Fassung, Rückgängig nimmt Modelländerungen also weiter zurück. Nicht mehr erreichbare Fassungen fallen in pruneModels() weg.
+  const modelStore = new Map(); let modelSeq = 0, modelCur = 0, modelJson = null;
+  function curModelVer() {
+    const j = JSON.stringify(S.model === undefined ? null : S.model);
+    if (modelJson !== null && j === modelJson) return modelCur;
+    for (const [v, mj] of modelStore) if (mj === j) { modelCur = v; modelJson = mj; return v; }
+    modelCur = ++modelSeq; modelJson = j; modelStore.set(modelCur, j); pruneModels(); return modelCur;
+  }
+  function pruneModels() {
+    if (modelStore.size <= 2) return;
+    const keep = new Set([modelCur]), add = e => { if (e && e.m != null) keep.add(e.m); };
+    undoStack.forEach(add); redoStack.forEach(add); add(snap);
+    Array.from(modelStore.keys()).forEach(v => { if (!keep.has(v)) modelStore.delete(v); });
+  }
+  function snapNow() {
+    const v = curModelVer(), m = S.model;
+    S.model = { $mkModel: v };   // Platzhalter an derselben Stelle, die Reihenfolge der Schlüssel bleibt
+    try { return { s: JSON.stringify(S), m: v }; } finally { S.model = m; }
+  }
+  // Stand aus dem Verlauf: das Modell aus modelStore, bei unveränderter Fassung das lebende Objekt (spart das Parsen)
+  function restoreSnap(e) {
+    const st = JSON.parse(e.s), v = st && st.model && st.model.$mkModel;
+    if (v != null) {
+      const j = v === modelCur ? null : modelStore.get(v);
+      st.model = j == null ? S.model : JSON.parse(j);
+      if (j != null) { modelCur = v; modelJson = j; }
+    }
+    S = migrate(st);
+  }
+  // Verlauf und Fassungen für Prüfungen (tests/mockup/perf.test.js): Zeichen in den Schritten und in den gemerkten Modellen
+  function historyStats() {
+    const len = a => a.reduce((n, e) => n + e.s.length, 0); let mc = 0; modelStore.forEach(j => { mc += j.length; });
+    return { undo: undoStack.length, redo: redoStack.length, stepChars: len(undoStack) + len(redoStack) + (snap ? snap.s.length : 0), models: modelStore.size, modelChars: mc };
+  }
   let snap = null;
+  const snapChanged = () => snap !== null && snap.s !== snapNow().s;
   function commit(opts) {
-    if (!(opts && opts.noUndo)) { if (snap !== null) pushUndo(snap); snap = null; settleZones(); }
-    persist(); if (opts && opts.keep) renderFocusSoon(); else if (opts && opts.soon) renderSoon(); else render();
-    if (snap === null) snap = JSON.stringify(S);
+    const step = !(opts && opts.noUndo);
+    if (step) { if (snap !== null) pushUndo(snap); snap = null; settleZones(); }
+    persist(step); if (opts && opts.keep) renderFocusSoon(); else if (opts && opts.soon) renderSoon(); else render();
+    if (snap === null) snap = snapNow();
   }
   // Nur ein Schritt, wenn sich seit dem letzten Stand etwas geändert hat (W20): ein leerer Schritt leerte sonst „Wiederholen"
-  function mark() { if (snap !== null && snap !== JSON.stringify(S)) pushUndo(snap); if (settleZones()) renderSoon(); snap = JSON.stringify(S); persist(); }
+  function mark() { const cur = snapNow(); if (snap !== null && snap.s !== cur.s) pushUndo(snap); const moved = settleZones(); if (moved) renderSoon(); snap = moved ? snapNow() : cur; persist(true); }
   // Wiederhergestellte Stände in die aktuelle UI-Sprache bringen (die Sprache ist eine Ansichtseinstellung, kein Bearbeitungsschritt)
   function syncLang() { if (S.lang !== I18N.lang) { relabelDefaults(I18N.lang); S.lang = I18N.lang; } }
   function undo() {
     if (!undoStack.length) return toast(undoDropped === 'new' ? t('toast.undoAfterNew') : undoDropped ? t('toast.undoLimit', { n: UNDO_MAX }) : t('toast.nothingUndo'));
-    redoStack.push(JSON.stringify(S)); const lbl = undoLabels.pop() || null; redoLabels.push(lbl);
-    S = migrate(JSON.parse(undoStack.pop())); syncLang(); syncLatKey(); sel = null; snap = null; persist(); render(); snap = JSON.stringify(S); syncUndoButtons();
+    redoStack.push(snapNow()); const lbl = undoLabels.pop() || null; redoLabels.push(lbl);
+    restoreSnap(undoStack.pop()); syncLang(); syncLatKey(); sel = null; snap = null; persist(true); render(); snap = snapNow(); syncUndoButtons();
     toast(lbl ? t('toast.undoneX', { a: lbl }) : t('toast.undone'));
   }
   function redo() {
     if (!redoStack.length) return toast(t('toast.nothingRedo'));
-    undoStack.push(JSON.stringify(S)); const lbl = redoLabels.pop() || null; undoLabels.push(lbl);
-    S = migrate(JSON.parse(redoStack.pop())); syncLang(); syncLatKey(); sel = null; snap = null; persist(); render(); snap = JSON.stringify(S); syncUndoButtons();
+    undoStack.push(snapNow()); const lbl = redoLabels.pop() || null; undoLabels.push(lbl);
+    restoreSnap(redoStack.pop()); syncLang(); syncLatKey(); sel = null; snap = null; persist(true); render(); snap = snapNow(); syncUndoButtons();
     toast(lbl ? t('toast.redoneX', { a: lbl }) : t('toast.redone'));
   }
   // ---- Standardtexte und Sprachwechsel (B27) -----------------------------------------------------------------
@@ -1165,14 +1223,28 @@ window.MK_VERSION = '0.15.1';
   }
 
   // ------------------------------------------------------------------ Seiten
+  // Seitennamen sind eindeutig, ohne Groß- und Kleinschreibung (der Export meldet doppelte als PAGE_NAME_DUP)
+  const nameKey = s => String(s == null ? '' : s).trim().toLocaleLowerCase();
+  const nameTaken = (name, exceptId) => S.pages.some(p => p.id !== exceptId && nameKey(p.name) === nameKey(name));
   function addPage(name, tplId) {
     const tpl = CAT.templates.find(t => t.id === (tplId || 'empty'));
-    const p = { id: uid(), name: name || t('state.pageN', { n: S.pages.length + 1 }), notes: '', layout: markTemplate(ensureIds(tpl.tree())) };
-    if (!name) setDefault(p, 'name', 'state.pageN', { n: S.pages.length + 1 });
+    // „Seite n": die nächste freie Nummer (nach dem Löschen einer Seite gäbe es n sonst schon)
+    let n = S.pages.length + 1; if (!name) while (n < 9999 && nameTaken(t('state.pageN', { n }))) n++;
+    const p = { id: uid(), name: name || t('state.pageN', { n }), notes: '', layout: markTemplate(ensureIds(tpl.tree())) };
+    if (!name) setDefault(p, 'name', 'state.pageN', { n });
     S.pages.push(p); S.cur = p.id; sel = null; settlePage(p, window.MK_GRIDCHECK.TOL); commit(); return p;
   }
+  // Name der Kopie: „(Kopie)", dann „(Kopie 2)", „(Kopie 3)" … (EN „(copy)", „(copy 2)"). Die Kopie einer Kopie zählt am Grundnamen weiter.
+  function copyName(name) {
+    const base = String(name == null ? '' : name).replace(/ \((?:Kopie|copy)(?: \d+)?\)$/i, '');
+    for (let n = 1; n < 10000; n++) { const c = base + (n === 1 ? t('state.copySuffix') : t('state.copySuffixN', { n })); if (!nameTaken(c)) return c; }
+    return base + t('state.copySuffix') + ' ' + uid();
+  }
   // Kopie einer Ansicht bleibt Ansicht derselben Seite mit neuer Nummer; Kopie einer Hauptseite ist eine eigene Seite ohne Ansichten-Namen (C10)
-  function dupPage() { const src = page(); const p = JSON.parse(JSON.stringify(src)); p.id = uid(); p.name = src.name + t('state.copySuffix'); dropDefault(p, 'name'); delete p.pbir; reId(p.layout); if (p.viewOf) p.viewLabel = t('app.viewN', { n: viewFamily(src).members.length + 1 }); else delete p.viewLabel; S.pages.splice(S.pages.indexOf(src) + 1, 0, p); S.cur = p.id; sel = null; commit(); }
+  function dupPage() { const src = page(); const p = JSON.parse(JSON.stringify(src)); p.id = uid(); p.name = copyName(src.name); dropDefault(p, 'name'); delete p.pbir; reId(p.layout); if (p.viewOf) p.viewLabel = t('app.viewN', { n: viewFamily(src).members.length + 1 }); else delete p.viewLabel; S.pages.splice(S.pages.indexOf(src) + 1, 0, p); S.cur = p.id; sel = null; commit(); }
+  // Umbenennen (Reiter ✎, Doppelklick, Feld im Reiter Seite): ein schon vergebener Name bleibt erlaubt, aber mit Hinweis
+  function renamePage(p, n) { if (!p || !n || !n.trim()) return; p.name = n.trim(); dropDefault(p, 'name'); commit(); warnNameTaken(p); }
+  function warnNameTaken(p) { if (p && nameTaken(p.name, p.id)) toast(t('toast.pageNameTaken', { n: p.name }), 6000); }
   // Kopien zeigen nie auf dasselbe PBIR-Objekt wie das Original (live, CONTRACT.md)
   function reId(n) { n.id = uid(); if (n.type === 'leaf') { if (n.visual) delete n.visual.pbir; } else n.children.forEach(c => reId(c.node)); }
   async function delPage(pid) {
@@ -1212,7 +1284,7 @@ window.MK_VERSION = '0.15.1';
   }
   $('#pagebar').addEventListener('click', e => {
     const del = e.target.closest('[data-delpage]'); if (del) { delPage(del.dataset.delpage); return; }
-    const ren = e.target.closest('[data-renpage]'); if (ren) { const p = S.pages.find(x => x.id === ren.dataset.renpage); askText(t('ask.pageName'), p.name).then(n => { if (n && n.trim()) { p.name = n.trim(); dropDefault(p, 'name'); commit(); } }); return; }
+    const ren = e.target.closest('[data-renpage]'); if (ren) { const p = S.pages.find(x => x.id === ren.dataset.renpage); askText(t('ask.pageName'), p.name).then(n => renamePage(p, n)); return; }
     const tab = e.target.closest('[data-page]'); if (tab) { if (tab.dataset.page !== S.cur) { S.cur = tab.dataset.page; sel = null; commit({ noUndo: true }); } return; }
     if (e.target.id === 'btnAddPage') addPage();
     if (e.target.id === 'btnPageLeft') movePage(-1);
@@ -1273,7 +1345,7 @@ window.MK_VERSION = '0.15.1';
     });
     $('#pageList').addEventListener('change', e => { const x = e.target.closest('[data-pgrole]'); if (x) setPageRole(x.dataset.pgrole, x.value); });
   }
-  $('#pagebar').addEventListener('dblclick', e => { const el = e.target.closest('[data-page]'); if (!el || e.target.closest('[data-delpage]')) return; const p = S.pages.find(x => x.id === el.dataset.page); askText(t('ask.pageName'), p.name).then(n => { if (n && n.trim()) { p.name = n.trim(); dropDefault(p, 'name'); commit(); } }); });
+  $('#pagebar').addEventListener('dblclick', e => { const el = e.target.closest('[data-page]'); if (!el || e.target.closest('[data-delpage]')) return; const p = S.pages.find(x => x.id === el.dataset.page); askText(t('ask.pageName'), p.name).then(n => renamePage(p, n)); });
 
   // ------------------------------------------------------------------ Geometrie
   // Zonen und Raster aus pixelgrid.js (eine Quelle mit der dwg cli). Ohne S.pixel byte-gleich wie bis 0.6.2;
@@ -1406,7 +1478,8 @@ window.MK_VERSION = '0.15.1';
     if (focusId) { const fe = pageEl.querySelector(`[data-leaf="${CSS.escape(focusId)}"]`); if (fe) fe.classList.add('foc'); }
     if (faIn) focusCanvas(faTile ? faTile.dataset.leaf : null, sel);
     $('#stageInfo').textContent = t('canvas.info', { w, h, cw: z.content.w, ch: z.content.h, k: k.toFixed(2), z: Math.round(zoom * 100) }) + pxStatus(all);
-    renderPages(); if (!(opts && opts.inspector === false)) renderInspector(); renderModel(); syncPageInputs();
+    // canvasOnly (Ziehen, E9): nur die Seite; Seitenleiste, Panels und Prüfungen zeichnet das render() beim Loslassen
+    if (!(opts && opts.canvasOnly)) { renderPages(); if (!(opts && opts.inspector === false)) renderInspector(); renderModel(); syncPageInputs(); }
     // Nach dem Zeichnen: live.js setzt Kachelmarken und das Desktop-Bild wieder ein (innerHTML hat sie ersetzt)
     try { window.dispatchEvent(new Event('mk:rendered')); } catch (e) { /* Listener-Fehler nicht weitertragen */ }
   }
@@ -1594,7 +1667,8 @@ window.MK_VERSION = '0.15.1';
   // Eine gewählte Kachel bringt den Reiter „Kachel" nach vorn: sonst gibt es auf „Seite" oder „Design" keine Ablageziele für Felder (Review 09.10., R8)
   const INS_TABS = '.panel.right .tabs .tab';   // Reiter der rechten Leiste (die Tab-Leiste auf der Seite nutzt ebenfalls .tab)
   function showTab(key) { const tb = $(INS_TABS + '[data-tab="' + key + '"]'); if (tb && !tb.classList.contains('active')) tb.click(); }
-  function selectTile(id) { sel = id; $$('.tile', pageEl).forEach(t => t.classList.toggle('sel', t.dataset.leaf === id)); if (id) showTab('el'); renderInspector(); }
+  // mk:select: Auswahl ohne Neuzeichnen der Seite (tour.js W17: erste echte Aktion im Editor)
+  function selectTile(id) { sel = id; $$('.tile', pageEl).forEach(t => t.classList.toggle('sel', t.dataset.leaf === id)); if (id) showTab('el'); renderInspector(); try { window.dispatchEvent(new CustomEvent('mk:select', { detail: id || null })); } catch (e) { /* Listener-Fehler nicht weitertragen */ } }
   function openFrameSection(key) {
     const tab = $(INS_TABS + '[data-tab="chrome"]'); if (tab) tab.click();
     const sec = $('#sec' + key.charAt(0).toUpperCase() + key.slice(1)); if (!sec) return;
@@ -1678,7 +1752,7 @@ window.MK_VERSION = '0.15.1';
     if (gd.arr) { gd.arr[gd.m - 1] = wa; gd.arr[gd.m] = wb; } else { gd.kids[gd.m - 1].size = wa; gd.kids[gd.m].size = wb; }
     const col = ax.P * ax.s / ax.n, ca = wa / col, cb = wb / col;
     pxHud = { auto: !!gd.free && !e.shiftKey, axis: gd.axis, px: tg.px, kind: tg.kind, j: tg.j, n: ax.n, a: Math.round(wa / ax.s) - z.g, b: Math.round(wb / ax.s) - z.g, ca: Number.isInteger(ca) ? ca : null, cb: Number.isInteger(cb) ? cb : null, at: gd.axis === 'x' ? gd.gi.rect.y : gd.gi.rect.x, len: gd.axis === 'x' ? gd.gi.rect.h : gd.gi.rect.w };
-    commit({ noUndo: true });
+    dragDraw();
   }
   // Rasterüberlagerung (Spalten bzw. Zeilen j/n) und Maßanzeige beim Ziehen; Taste G blendet das Raster dauerhaft ein
   function pxGridHtml(z) {
@@ -1707,8 +1781,11 @@ window.MK_VERSION = '0.15.1';
     let na = gdrag.a0 + d, nb = gdrag.b0 - d;
     if (na < minU) { nb -= (minU - na); na = minU; } if (nb < minU) { na -= (minU - nb); nb = minU; }
     if (gdrag.arr) { gdrag.arr[gdrag.i] = na; gdrag.arr[gdrag.i + 1] = nb; } else { gdrag.a.size = na; gdrag.b.size = nb; }
-    commit({ noUndo: true });
+    dragDraw();
   });
+  // Ziehen (E9): je Mausschritt nur die Seite zeichnen. Gespeichert, gemeldet (mk:changed), geprüft und als Schritt gemerkt wird beim Loslassen (mark).
+  // Vorher liefen je Schritt Autosave, alle Panels und die Live-Anzeige, mit großem Modell über 40 ms je Schritt.
+  function dragDraw() { render({ canvasOnly: true }); }
   window.addEventListener('mouseup', () => {
     if (!gdrag) return;
     const pending = gdrag.pending; gdrag = null; const hud = pxHud; pxHud = null;
@@ -1931,7 +2008,7 @@ window.MK_VERSION = '0.15.1';
     const dlg = $('#dlgTile'); mark();
     // Schließen über ✕, Esc oder Klick auf den Hintergrund: erst schließen, dann Zustand übernehmen und neu zeichnen.
     // Nicht am close-Ereignis hängen, das feuert nicht in jedem Browser zuverlässig (Oberfläche blieb sonst stehen).
-    let done = false; const finish = () => { if (done) return; done = true; if (dlg.open) dlg.close(); if (snap !== null && snap !== JSON.stringify(S)) { pushUndo(snap); snap = null; } commit({ noUndo: true }); };
+    let done = false; const finish = () => { if (done) return; done = true; if (dlg.open) dlg.close(); if (snapChanged()) { pushUndo(snap); snap = null; } commit({ noUndo: true }); };
     dlg.onclose = finish; dlg.oncancel = e => { e.preventDefault(); finish(); };
     dlg.onclick = e => { if (e.target === dlg) finish(); };
     $('#dlgTileClose').onclick = finish;
@@ -2092,6 +2169,7 @@ window.MK_VERSION = '0.15.1';
   // Eigene Eingabe löscht den Standardtext-Merker (B27): der Text folgt dann keinem Sprachwechsel mehr
   bind('projName', v => { S.name = v; dropDefault(S, 'name'); }, 'input'); bind('rpName', v => { S.name = v; dropDefault(S, 'name'); }, 'input');
   bind('pageName', v => { page().name = v; dropDefault(page(), 'name'); }, 'input');
+  $('#pageName').addEventListener('change', () => warnNameTaken(page()));
   bind('pagePx', v => { const p = page(); if (v) { delete p.pixelFree; settlePage(p, window.MK_GRIDCHECK.TOL); } else p.pixelFree = true; setTimeout(() => toastUndo(t(v ? 'px.page.on' : 'px.page.off')), 0); });
   bind('pageNotes', v => page().notes = v, 'input'); bind('pageQuestion', v => page().question = v, 'input');
   bind('rpAudience', v => S.report.audience = v, 'input'); bind('rpPurpose', v => S.report.purpose = v, 'input'); bind('rpDecision', v => S.report.decision = v, 'input');
@@ -2103,7 +2181,7 @@ window.MK_VERSION = '0.15.1';
     const n = relabelDefaults(to);
     S.lang = I18N.set(to);
     I18N.apply(document);
-    persist(); render(); snap = JSON.stringify(S);
+    persist(true); render(); snap = snapNow();
     toast(n ? t('toast.langSwitchedN', { n }) : t('toast.langSwitched'));
   }
   $('#rpLang').addEventListener('change', e => setLang(e.target.value));
@@ -2349,7 +2427,9 @@ window.MK_VERSION = '0.15.1';
     }
     return '';
   }
-  const isTmdlScript = text => /^\s*createOrReplace\s*$/m.test(text) || /^[ \t]+(?:model|database)[ \t]+\S/m.test(text.split(/^\s*table\s/m)[0]);
+  // Nur Leerzeichen und Tabs vor dem Schlüsselwort (nicht \s): \s mit Flag m läuft über Zeilenumbrüche, dann prüft die Engine ab
+  // jedem Zeilenanfang alle folgenden Leerzeilen, bei 200 000 Umbrüchen rund 20 s (ReDoS). So bleibt es linear.
+  const isTmdlScript = text => { text = String(text || '').replace(/^\uFEFF/, ''); return /^[ \t]*createOrReplace[ \t]*\r?$/m.test(text) || /^[ \t]+(?:model|database)[ \t]+\S/m.test(text.split(/^[ \t]*table\s/m)[0]); };
   function modelNameFromPath(files) {
     for (const f of files) { const hit = relPath(f).split('/').filter(Boolean).slice(0, -1).find(p => /\.SemanticModel$/i.test(p)); if (hit) return stripSm(hit); }
     return '';
@@ -2390,13 +2470,22 @@ window.MK_VERSION = '0.15.1';
       return true;
     }).catch(err => { toast(t('toast.readFailed', { msg: err.message })); return false; });
   }
-  // Seiten aus dem Projekt übernehmen (live.js, Layout aus dem PBIR): ein Rückgängig-Schritt. opts.canvas = { w, h } setzt die Seitengröße mit.
+  // Seiten aus dem Projekt übernehmen (live.js, Layout aus dem PBIR, Bericht einlesen): ein Rückgängig-Schritt. opts.canvas = { w, h } setzt die
+  // Seitengröße mit. Dieselbe Heilung wie beim Öffnen einer Datei (healPages: IDs, Typen, Zahlen, Verweise), jede Seite wird probeweise berechnet. Ist eine Seite unbrauchbar (kein Objekt, kein Layout-Objekt, nicht lesbar,
+  // Berechnung scheitert), gilt keine: Rückgabe false, Hinweis (außer opts.quiet), der Stand bleibt ganz wie er war.
+  // Vorher fielen solche Seiten still weg, der Rest wurde übernommen, und fehlende Typen oder Zahlen kamen ungeprüft durch.
   function setPages(pages, opts) {
-    if (!Array.isArray(pages) || !pages.length) return false;
-    const next = JSON.parse(JSON.stringify(pages)).filter(p => p && p.layout);
-    if (!next.length) return false;
-    next.forEach(p => { if (!p.id) p.id = uid(); if (p.name == null) p.name = t('state.firstPage'); if (p.notes == null) p.notes = ''; ensureIds(p.layout); });
-    S.pages = next; S.cur = next[0].id; sel = null;
+    const no = () => { if (!(opts && opts.quiet)) toast(t('toast.pagesUnusable')); return false; };
+    if (!Array.isArray(pages) || !pages.length) return no();
+    let next; try { next = plainCopy(pages); } catch (e) { return no(); }
+    if (next.length !== pages.length || !next.every(p => isObj(p) && isObj(p.layout))) return no();
+    const prev = S, probe = Object.assign({}, S, { pages: next, cur: next[0].id });
+    try {
+      healPages(probe); probe.pages.forEach(p => ensureIds(p.layout));
+      if (!probe.pages.some(p => p.id === probe.cur)) probe.cur = probe.pages[0].id;
+      S = probe; probeState();
+    } catch (e) { S = prev; return no(); }
+    S = prev; S.pages = probe.pages; S.cur = probe.cur; sel = null;
     const cv = opts && opts.canvas; if (cv && cv.w > 0 && cv.h > 0) { S.canvas.w = Math.round(cv.w); S.canvas.h = Math.round(cv.h); const pre = S.canvas.w + 'x' + S.canvas.h; S.canvas.preset = $$('#canvasPreset option').some(o => o.value === pre) ? pre : 'custom'; fitZoom(); }
     try { syncFieldFlags(); } catch (e) { /* Prüfung darf das Übernehmen nie verhindern */ }
     commit(); return true;
@@ -2435,19 +2524,27 @@ window.MK_VERSION = '0.15.1';
     return set;
   }
   const openTables = new Set();
+  let modelListKey = null; const objIds = new WeakMap(); let objSeq = 0;
+  const objId = o => { if (!o || typeof o !== 'object') return 0; let i = objIds.get(o); if (!i) objIds.set(o, i = ++objSeq); return i; };
   function renderModel() {
     const list = $('#modelList'); const q = ($('#modelSearch').value || '').toLowerCase(); const onlyUsed = $('#onlyUsed').checked; const showHid = !!($('#showHidden') && $('#showHidden').checked); const used = usedFieldKeys(); const m = S.model;
     const mm = $('#modelMeta'); mm.textContent = m.tables.length ? t('model.meta', { src: m.source || t('model.fallbackSrc'), tables: m.tables.length, measures: m.tables.reduce((a, tb) => a + tb.measures.length, 0) }) : t('model.none');
     if (m.tables.length) { mm.setAttribute('role', 'button'); mm.tabIndex = 0; mm.title = t('tip.modelName'); } else { mm.removeAttribute('role'); mm.removeAttribute('tabindex'); mm.removeAttribute('title'); }
+    // Gebundene Felder, die das geladene Modell nicht kennt (Review B3): sichtbar oben, damit die Suche sie findet
+    const missing = []; const seenMissing = new Set();
+    eachBinding(f => { const k = f.table + '|' + f.name; if (!seenMissing.has(k) && fieldStatus(f) === 'missing') { seenMissing.add(k); missing.push(f); } });
+    // Die Liste nur neu bauen, wenn sich etwas an ihr ändert (E9): mit großem Modell (Tausende Felder) kostete sie je Anschlag Dutzende ms.
+    // Das Modell zählt über Objekt, Quelle und Feldzahlen (es wird beim Laden ersetzt, nicht an Ort und Stelle umgebaut).
+    const key = [objId(m), m.source, m.loadedAt, m.tables.length, m.tables.reduce((a, tb) => a + tb.columns.length * 7 + tb.measures.length * 3 + (tb.hidden ? 1 : 0), 0), I18N.lang, q, onlyUsed, showHid,
+      Array.from(used).join('\n'), Array.from(seenMissing).join('\n'), JSON.stringify(S.newFields), Array.from(openTables).join('\n')].join('\u0001');
+    if (key === modelListKey && list.childElementCount) return;
+    modelListKey = key;
     $('#nmTables').innerHTML = Array.from(new Set(m.tables.map(tb => tb.name).concat(S.newFields.map(f => f.table)))).map(n => `<option value="${esc(n)}">`).join('');
     const chip = (f, table, extra) => {
       const key = table + '|' + f.name; if (onlyUsed && !used.has(key)) return ''; if (q && !(f.name + ' ' + table).toLowerCase().includes(q)) return '';
       return `<span class="fchip ${f.kind === 'measure' ? 'm' : 'c'}${f.isNew ? ' new' : ''}${f.missing ? ' missing' : ''}${f.hidden ? ' hid' : ''}${used.has(key) ? ' used' : ''}" draggable="${f.missing ? 'false' : 'true'}"${f.missing ? ' data-missing="1"' : ''} data-field='${esc(JSON.stringify({ table, name: f.name, kind: f.kind, type: f.type || '', isNew: !!f.isNew }))}' title="${esc((f.hidden ? t('model.hiddenTip') + (f.desc ? ' · ' : '') : '') + (f.desc || '') + (f.type ? ' · ' + f.type : '') + (f.open ? ' · ' + t('model.openQ', { o: f.open }) : ''))}"><span class="ico">${f.kind === 'measure' ? 'Σ' : '≡'}</span><span class="nm">${esc(f.name)}</span>${f.hidden ? `<span class="hid-ico" aria-hidden="true">⊘</span><span class="sr-only">${esc(t('model.hiddenTip'))}</span>` : ''}${extra || ''}</span>`;
     };
     let html = '';
-    // Gebundene Felder, die das geladene Modell nicht kennt (Review B3): sichtbar oben, damit die Suche sie findet
-    const missing = []; const seenMissing = new Set();
-    eachBinding(f => { const k = f.table + '|' + f.name; if (!seenMissing.has(k) && fieldStatus(f) === 'missing') { seenMissing.add(k); missing.push(f); } });
     if (missing.length) html += `<div class="table-block open missing"><div class="table-head"><span class="car">▸</span>${esc(t('model.missingGroup'))}<span class="cnt">${missing.length}</span></div><div class="table-body">${missing.map(f => chip({ name: f.name, kind: f.kind, type: f.type, missing: true, desc: f.name + ' · ' + t('model.missingTip', { r: f.table + '.' + f.name }) }, f.table)).join('')}</div></div>`;
     if (S.newFields.length) html += `<div class="table-block open"><div class="table-head"><span class="car">▸</span>${esc(t('model.newGroup'))}<span class="cnt">${S.newFields.length}</span></div><div class="table-body">${S.newFields.map((f, i) => chip(f, f.table, `<button class="x" data-rmnew="${i}" title="${esc(t('tip.rmNewField'))}" aria-label="${esc(t('tip.removeNamed', { name: f.name }))}">×</button>`)).join('')}</div></div>`;
     if (!m.tables.length && !S.newFields.length) html += `<div class="empty-model"><strong>${esc(t('model.emptyTitle'))}</strong>${esc(t('model.emptyText'))}</div>`;
@@ -2832,12 +2929,13 @@ window.MK_VERSION = '0.15.1';
   function probeState() { const cur = S.cur; try { S.pages.forEach(p => { S.cur = p.id; computeAll(p).leaves.forEach(l => tileHtml(l.node, l.rect)); }); } finally { S.cur = cur; } }
   function applyState(v) {
     const next = migrate(plainCopy(v));
-    const prev = { S, sel, snap, focusId, u: undoStack.slice(), ul: undoLabels.slice(), r: redoStack.slice(), rl: redoLabels.slice() };
+    const prev = { S, sel, snap, focusId, u: undoStack.slice(), ul: undoLabels.slice(), r: redoStack.slice(), rl: redoLabels.slice(), ms: new Map(modelStore), mc: modelCur, mj: modelJson };
     S = next;
     try { probeState(); try { syncFieldFlags(); } catch (e) { /* Prüfung darf das Öffnen nie verhindern */ } sel = null; syncLatKey(); commit(); }
     catch (e) {
       S = prev.S; sel = prev.sel; snap = prev.snap; focusId = prev.focusId; undoStack = prev.u; undoLabels = prev.ul; redoStack = prev.r; redoLabels = prev.rl;
-      try { syncLatKey(); persist(); render(); syncUndoButtons(); } catch (x) { /* der alte Stand lief vorher, Anzeige folgt beim nächsten Zeichnen */ }
+      modelStore.clear(); prev.ms.forEach((j, k) => modelStore.set(k, j)); modelCur = prev.mc; modelJson = prev.mj;
+      try { syncLatKey(); persist(true); render(); syncUndoButtons(); } catch (x) { /* der alte Stand lief vorher, Anzeige folgt beim nächsten Zeichnen */ }
       throw e;
     }
   }
@@ -2855,9 +2953,11 @@ window.MK_VERSION = '0.15.1';
     setLang, get lang() { return I18N.lang; }, copyText, tileInk, filterFill,
     // Oberflächen-Stile und Schrift automatisch (0.15.0)
     surface: { IDS: SURFACE_IDS, of: surfaceOf, apply: applySurface, id: surfaceId, contrast: surfaceContrast, art: surfaceArt, preset: (id, d) => (SURFACES[id] ? SURFACES[id](d || S.design) : null) }, typoMode, autoTileScale,
-    ingestTmdlFiles, setPages, setKind,
-    // Einstieg „Bestehendes Projekt“ (standards.js, 0.16.0): alle Seiten ins Pixelraster, ohne commit (der Aufrufer macht einen Schritt daraus)
-    toLattice: () => toLatticePages(true),
+    ingestTmdlFiles, setPages, setKind, historyStats,
+    // Einstieg „Bestehendes Projekt“ (standards.js, 0.16.0): Seiten ins Pixelraster, ohne commit (der Aufrufer macht einen Schritt daraus).
+    // pageIds: nur diese Seiten umstellen, die übrigen bleiben pixelgleich (ohne Liste alle). Ist das Raster noch aus, gilt die Liste
+    // nicht: das Raster gilt für den ganzen Bericht, eine nicht umgestellte Seite würde sonst beim Einschalten wandern.
+    toLattice: pageIds => toLatticePages(true, Array.isArray(pageIds) && latticeOn() ? S.pages.filter(p => pageIds.indexOf(p.id) >= 0) : undefined),
     // Template-Modus der Visuals (templates-visuals.js, ab 0.11.0): Kachel-Visual aus Vorlagenangaben bauen (roleRefs gegen das Modell)
     normVisual,
     // Start-Assistent (ab 0.12.0): Seitenbaum wie eine Vorlage anlegen (IDs, Felder gegen das Modell, Standardtexte markiert)
@@ -2875,7 +2975,7 @@ window.MK_VERSION = '0.15.1';
 
   { const vEl = $('#mkVersion'); if (vEl) vEl.textContent = window.MK_VERSION; }
   // Start: läuft der gespeicherte Stand trotz Prüfung nicht durch (W15), wird er gesichert und ein frisches Projekt geöffnet
-  const boot = () => { syncLatKey(); I18N.apply(document); snap = JSON.stringify(S); fitZoom(); render(); };
+  const boot = () => { syncLatKey(); I18N.apply(document); snap = snapNow(); fitZoom(); render(); };
   load();
   try { boot(); } catch (e) { if (!loadRaw || loadNote) throw e; keepBroken(loadRaw); freshState(); boot(); }
   syncUndoButtons();

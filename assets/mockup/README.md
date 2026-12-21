@@ -20,20 +20,26 @@ Kacheln, Felder und Entscheidungen fest, der Bau ist eine Ableitung davon.
 | Lokal aus dem Repo | Im Repo-Root `python -m http.server 8022`, dann `http://localhost:8022/mockup-kitchen.html`. Doppelklick auf `mockup-kitchen.html` (file://) geht ebenfalls. |
 | Eine Datei, offline | `python scripts/build_mockup_standalone.py MockupKitchen.html` baut eine einzelne HTML-Datei mit eingebetteten Schriften, die ohne Netz läuft. |
 
-Kein Build, keine Abhängigkeiten, keine Anfragen an fremde Server. Sprache DE oder EN über den Knopf oben rechts.
+Kein Build, keine Abhängigkeiten, keine Anfragen an fremde Server. Sprache DE oder EN über den Knopf oben rechts; beim
+ersten Start folgt sie der Browsersprache (Deutsch bei `de-*`, sonst Englisch), `?lang=de` oder `?lang=en` im Link
+geht vor. Danach gilt die gemerkte Wahl.
 
 ## Erste Schritte
 
-**Neu** öffnet den Einstieg mit drei Wegen (beim ersten Öffnen erscheint er von selbst):
+**Neu** öffnet den Einstieg mit vier Wegen (beim ersten Öffnen erscheint er von selbst):
 
-1. **Weiterarbeiten** am zuletzt gemerkten Stand. Dazu „Andere Projektdatei öffnen“ (`.mockup.json`) und
-   „Power-BI-Bericht einlesen“: einen PBIP-Ordner wählen, Seiten und Kacheln kommen aus dem PBIR, das Modell aus
-   `*.SemanticModel`, falls der Ordner es enthält.
-2. **Neu mit dem Assistenten:** sechs Fragen (Ziel, Auflösung, Daten, Use Case, Seiten 1 bis 6, Filter), danach eine
-   Vorschau der Seiten. „Anlegen“ baut das Grundgerüst, Strg+Z holt den vorigen Stand zurück.
+1. **Weiterarbeiten** am zuletzt gemerkten Stand, dazu „Andere Projektdatei öffnen“ (`.mockup.json`). Ohne gemerkten
+   Stand heißt die Karte „Projektdatei öffnen“.
+2. **Neu mit dem Assistenten:** sieben Fragen (Ziel, Auflösung, Daten, Use Case, Seiten 1 bis 6, Filter, Oberfläche),
+   danach eine Vorschau der Seiten. „Anlegen“ baut das Grundgerüst, Strg+Z holt den vorigen Stand zurück.
 3. **Direkt ins ganze Kitchen:** leere Seite (2 × 2) oder Beispielseite, ohne Fragen.
+4. **Bestehendes Projekt:** einen Power-BI-Projektordner (PBIP im PBIR-Format, das Modell aus `*.SemanticModel`, falls
+   der Ordner es enthält) oder eine Fabric App (`rayfin/rayfin.yml`) einlesen. Danach zeigt „In Standards bringen“, was
+   vom DatenWG-Standard abweicht (Rahmen, Raster, Farben, Visuals), und übernimmt die gewählten Punkte. Geänderte
+   Seiten kommen als neue Seiten neben die Originale, „Vorher und nachher“ vergleicht beide.
 
 Danach hilft **◎ Tour** oben: Essentials (das Wichtigste in zwei Minuten) oder die App-Tour für das Ziel Fabric App.
+Das Angebot zur Tour unten rechts verschwindet von selbst, sobald du eine Kachel wählst oder ein Visual setzt.
 Die Hilfe öffnet `?` oder F1.
 
 ## Bedienung im Überblick
@@ -48,13 +54,16 @@ kann, sind gekennzeichnet.
 
 **Zonen und Design** (Reiter rechts). *Zonen:* Kopfband, Seitennavigation (Kopfband, Fußleiste, Tab-Leiste,
 Burger-Menü), Filter (rechts, links, oben, Burger-Menü) mit Slicer-Art je Feld, gespeicherte Filter mit Chip-Zeile,
-Fußleiste. Zahnrad oder Doppelklick auf eine Zone öffnet ihren Abschnitt. *Design:* Canvas (HD, Full HD, Ultra HD,
+Fußleiste. Zahnrad oder Doppelklick auf eine Zone öffnet ihren Abschnitt. Unten im Reiter *Zonen* stehen
+„In Standards bringen …“ (derselbe Dialog wie beim Einstieg „Bestehendes Projekt“) und, sobald es gerahmte Seiten
+gibt, „Vorher und nachher“. *Design:* Canvas (HD, Full HD, Ultra HD,
 4:3, Handy 1080 × 1920, eigene Größe), Abstände, Pixelraster, Ecken, Flächen, Farbschema (Kitchen Basis, Klar oder
 Firmenfarben aus einer Power-BI-Theme-Datei), Abweichungsfarben, Typografie, Barrierefreiheits-Check.
 
 **Seiten.** Über der Zeichenfläche: „+ Seite“, Doppelklick benennt um, Ziehen sortiert. Reiter *Seite*: Rolle
 (Navigation, Detail, Drillthrough), Ansichten derselben Seite (z. B. Diagramm und Tabelle), Fragestellung, Raster,
-Duplizieren, Löschen.
+Duplizieren, Löschen. Seitennamen müssen eindeutig sein (Power BI verlangt es): Duplizieren hängt „(Kopie)“,
+„(Kopie 2)“ … an, ein schon vergebener Name beim Umbenennen bringt einen Hinweis.
 
 **Kacheln.** Eine gewählte Kachel teilst du mit ⇔ oder ⇕, ✕ entfernt sie und die Nachbarn füllen den Platz.
 Trennlinien ziehen ändert die Größen. Das „+“ im Zwischenraum verbindet zwei Kacheln, das „+“ am Seitenrand fügt eine
@@ -117,7 +126,9 @@ als ZIP herunter:
 - Spec-Format, Feldverzeichnis und Regeln: `.claude/skills/mockup-to-powerbi/references/spec-format.md`, Schema
   `mockup-spec.schema.json` daneben. Golden-Specs für alle Leser: `tests/mockup/contract.fixtures/`.
 
-**Speichern und Weiterarbeiten.** Der Stand wird automatisch im Browser gemerkt. „Speichern“ schreibt eine
+**Speichern und Weiterarbeiten.** Der Stand wird automatisch im Browser gemerkt: jeder Schritt sofort, beim Tippen
+und Ziehen gesammelt nach einer knappen halben Sekunde, und immer beim Seitenwechsel und bevor der Tab geht. Ist der
+Speicher voll, sagt das Tool es und markiert „Speichern“. „Speichern“ schreibt eine
 `.mockup.json`, „Öffnen“ lädt sie wieder; die Export-Dateien sind für den Bau gedacht, nicht zum Zurückladen.
 „Stände vergleichen“ (Reiter Bericht) zeigt, was sich gegenüber einer gespeicherten Datei geändert hat.
 
@@ -173,7 +184,8 @@ Build (`window.MK*`).
 |---|---|
 | `app.js` | Zustand, Layout (Teilungsbaum und Grid), Inspector, Feldliste, TMDL-Parser, Undo, `MK_VERSION` (einzige Versionsquelle) |
 | `appmode.js` | Ziel (Power BI, Fabric App, Wireframe), Einfach-Modus, Farbschema, gespeicherte Filter, Kachel-Leiste |
-| `setup-wizard.js`, `start-page.js` | Start-Assistent und Einstieg mit drei Wegen |
+| `setup-wizard.js`, `start-page.js` | Start-Assistent und Einstieg mit vier Wegen |
+| `standards.js`, `rayfin-import.js` | Einstieg „Bestehendes Projekt“: Fabric App einlesen, „In Standards bringen“, Vorher und nachher |
 | `studio.js` | Arbeitsbereich „Einrichten“ je Kachel |
 | `stage.js` | Präsentieren als klickbare Bühne |
 | `tour.js` | Essentials- und App-Tour (Texte DE und EN in der Datei) |
@@ -183,6 +195,7 @@ Build (`window.MK*`).
 | `pixelgrid.js`, `gridcheck.js` | Pixelraster (gemeinsam mit der dwg cli) und Rasterprüfung |
 | `export.js`, `render-png.js` | Spec, Brief, Workshop-Doku, pbir-Visuals, Seitenbilder, ZIP |
 | `pbir-import.js`, `diff.js`, `fmtinfo.js`, `a11y.js` | PBIR einlesen, Stände vergleichen, Formate in Klartext, Barrierefreiheit |
+| `dwg-bridge.js` | Rundlauf mit der dwg cli (`dwg mockup open`, „Zurück an dwg“) |
 | `i18n.js`, `i18n-app.js` | Texte DE und EN (Markup über `data-i18n`, `-html`, `-ph`, `-title`, `-aria`) |
 | `live.js` | Live-Modus (`?live=1`) mit dem Helfer in `mockup-live/` |
 

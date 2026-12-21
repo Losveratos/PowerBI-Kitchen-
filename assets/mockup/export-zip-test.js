@@ -85,6 +85,17 @@ assert(Z.addOnlyOf(null) === false, 'addOnly: kein Zustand');
 { const n = Z.slicerNames([{ table: 'DimDate', name: 'Year' }, { table: 'DimFiscal', name: 'Year' }, { table: 'DimFiscal', name: 'Year' }, { table: 'X', name: 'Region' }], 2, slug);
   assert(n.join(',') === 'mk_slicer_Year_p2,mk_slicer_DimFiscal_Year_p2,mk_slicer_DimFiscal_Year_2_p2,mk_slicer_Region_p2', 'Slicer-Namen: Tabelle bei gleichem Feldnamen, dann Nummer (wie slicer_names im Skill): ' + n.join(',')); }
 
+// ---------------------------------------------------------------- Texte exp.x.* nur aus i18n.js (kein Rückfall in export.js)
+{ const vm = require('vm'); const ctx = { console, localStorage: { getItem: () => null, setItem() {} }, document: { documentElement: { setAttribute() {} } } };
+  ctx.window = ctx; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(__dirname, 'i18n.js'), 'utf8'), ctx, { filename: 'i18n.js' });
+  const d = ctx.MK_I18N.dict, src = fs.readFileSync(path.join(__dirname, 'export.js'), 'utf8');
+  const used = [...new Set([...src.matchAll(/\bXT\([^,]+,\s*'(\w+)'/g)].map(m => m[1]))];
+  const miss = used.filter(k => !d.de['exp.x.' + k] || !d.en['exp.x.' + k]);
+  assert(used.length >= 13 && !miss.length, 'exp.x.*: jeder Text aus export.js in i18n.js, Deutsch und Englisch (' + used.length + '), fehlt: ' + miss.join(', '));
+  const xde = Object.keys(d.de).filter(k => k.startsWith('exp.x.')).sort().join(), xen = Object.keys(d.en).filter(k => k.startsWith('exp.x.')).sort().join();
+  assert(xde === xen, 'exp.x.*: gleiche Schlüssel in Deutsch und Englisch');
+  assert(!/XTXT|I18N\.has\('exp\.x\./.test(src), 'export.js ohne eigene Rückfalltexte für exp.x.*'); }
+
 // ---------------------------------------------------------------- Gegenprobe mit Python zipfile (wenn vorhanden)
 const tmp = path.join(os.tmpdir(), 'mk-zip-test-' + process.pid + '.zip'); fs.writeFileSync(tmp, zip);
 let py = null;

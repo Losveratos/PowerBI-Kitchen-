@@ -11,7 +11,11 @@
    E  Autosave voll (QuotaExceededError): Hinweis, Markierung, Warnung beim Schließen; zweiter Tab: Hinweis mit „Neu laden"
    F  Verlauf und Tasten: Kacheldialog ohne Änderung legt keinen Schritt an, Entf nur auf der Zeichenfläche, Strg+S/E aus
       Feldern, Teilen mit Mindestgröße
-   G  Ansichten beim Löschen und Kopieren, Schreibmarke im Studio, offene Frage übersetzt, MK.reset({ clearModel })
+   G  Ansichten beim Löschen und Kopieren, eindeutige Seitennamen beim Duplizieren, Schreibmarke im Studio, offene Frage
+      übersetzt, MK.reset({ clearModel })
+   H  Sprache beim ersten Start: Browsersprache, gemerkte Wahl, ?lang=
+   I  MK.setPages: heilbare Seiten durch dieselbe Heilung wie beim Öffnen (IDs, Typen, Zahlen, Verweise), unbrauchbare lehnen
+      die ganze Übernahme ab (false, Hinweis, Stand unverändert)
 
    node tests/mockup/load-safety.test.js [--quiet] [--headed] */
 
@@ -360,6 +364,33 @@ function poison(s) {
       const f4 = await fam();
       S.ok(f4.length === 4 && !f4[1].viewOf && !f4[1].label && f4[0].label === 'Ansicht 1', 'G: Kopie einer Hauptseite ist eine eigene Seite ohne Ansichten-Namen', JSON.stringify(f4));
 
+      // Seite zweimal duplizieren: eindeutige Namen „(Kopie)", „(Kopie 2)", Kopie der Kopie zählt weiter, ohne Groß/klein (Kern 2, P4)
+      const dn = await page.evaluate(() => {
+        MK.reset(); const st = MK.state, src = st.pages[0].id, dup = () => document.getElementById('btnPageDup').click();
+        dup(); MK.gotoPage(src); dup(); const after2 = st.pages.map(p => p.name);
+        MK.gotoPage(st.pages.find(p => / \(Kopie\)$/.test(p.name)).id); dup();
+        st.pages.find(p => p.id === src).name = 'Bericht'; MK.commit(); MK.gotoPage(src); dup();
+        const p5 = st.pages.find(p => p.name === 'Bericht (Kopie)'); p5.name = 'bericht (KOPIE)'; MK.commit(); MK.gotoPage(src); dup();
+        return { after2, names: st.pages.map(p => p.name), dups: MK_EXPORT.buildSpec().issues.filter(i => i.code === 'PAGE_NAME_DUP').length };
+      });
+      S.ok(dn.after2.join('|') === 'Übersicht|Übersicht (Kopie 2)|Übersicht (Kopie)', 'G: zweimal duplizieren: „(Kopie)“ und „(Kopie 2)“', dn.after2.join('|'));
+      S.ok(dn.names.includes('Übersicht (Kopie 3)') && dn.names.includes('Bericht (Kopie 2)') && new Set(dn.names.map(n => n.toLowerCase())).size === dn.names.length && !dn.dups,
+        'G: Kopie der Kopie zählt am Grundnamen weiter, Vergleich ohne Groß/klein, Export ohne PAGE_NAME_DUP', dn.names.join('|'));
+      await page.evaluate(() => { MK.reset(); document.getElementById('btnAddPage').click(); MK.gotoPage(MK.state.pages[0].id); });
+      await page.evaluate(() => document.querySelector('#pagebar [data-renpage]').click());
+      await page.waitForSelector('dialog.mk-ask[open] input', { timeout: 3000 });
+      await page.fill('dialog.mk-ask[open] input', 'SEITE 2'); await page.click('dialog.mk-ask[open] [data-a="1"]'); await page.waitForTimeout(150);
+      const rn = await page.evaluate(() => ({ name: MK.page().name, toast: document.getElementById('toast').textContent }));
+      S.ok(rn.name === 'SEITE 2' && /heißt schon „SEITE 2“/.test(rn.toast), 'G: Umbenennen auf einen vorhandenen Namen: Hinweis', JSON.stringify(rn));
+      await page.evaluate(() => { MK.showTab('page'); });
+      await page.fill('#pageName', 'Seite 2'); await page.press('#pageName', 'Tab'); await page.waitForTimeout(100);
+      S.ok(/heißt schon „Seite 2“/.test(await toastOf(page)), 'G: auch im Feld Seitenname (Reiter Seite)', await toastOf(page));
+      const ap = await page.evaluate(() => { MK.reset(); document.getElementById('btnAddPage').click(); document.getElementById('btnAddPage').click(); MK.gotoPage(MK.state.pages[1].id); document.getElementById('btnPageDel').click(); return MK.state.pages.length; });
+      await page.waitForSelector('dialog[open] [data-a="1"]', { timeout: 3000 }); await page.click('dialog[open] [data-a="1"]'); await page.waitForTimeout(150);
+      const an = await page.evaluate(() => { document.getElementById('btnAddPage').click(); return MK.state.pages.map(p => p.name); });
+      S.ok(ap === 3 && an.join('|') === 'Übersicht|Seite 3|Seite 4', 'G: neue Seite nimmt die nächste freie Nummer', an.join('|'));
+      await page.evaluate(() => MK.reset());
+
       // Schreibmarke im Studio bleibt, wo getippt wird (C11)
       const id = await firstTile(page);
       if (await page.evaluate(() => !!window.MK_STUDIO)) {
@@ -392,6 +423,88 @@ function poison(s) {
       S.ok(rs.keep > 0 && rs.keep2 === rs.keep && rs.build === 'Gebaut', 'G: MK.reset() und MK.reset(build) behalten das Modell', JSON.stringify(rs));
       S.ok(rs.clear === 0 && !rs.demo && rs.nf === 0 && rs.chips === 0 && rs.tiles > 0 && rs.build2 === 'Leer gebaut', 'G: MK.reset({ clearModel: true }) startet ohne Modell und Felder', JSON.stringify(rs));
       S.ok(!log.errors.length, 'G: keine Konsolen- oder Seitenfehler', log.errors.join(' | '));
+      await ctx.close();
+    }
+
+    // ------------------------------------------------------------ H · Sprache beim ersten Start
+    S.section('H · Sprache beim ersten Start (W20)');
+    {
+      const start = async (locale, o) => {
+        o = o || {};
+        const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale });
+        if (o.stored) await ctx.addInitScript(v => { try { localStorage.setItem('mockupkitchen.lang', v); } catch (e) { /* kein Speicher */ } }, o.stored);
+        const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
+        await page.goto(srv.url + 'mockup-kitchen.html' + (o.query || ''), { waitUntil: 'load' }); await page.waitForTimeout(500);
+        const r = await page.evaluate(() => ({ html: document.documentElement.lang, ui: MK.lang, proj: MK.state.lang, stored: localStorage.getItem('mockupkitchen.lang'), title: document.title }));
+        r.errs = errs.length; await ctx.close(); return r;
+      };
+      const en = await start('en-US');
+      S.ok(en.html === 'en' && en.ui === 'en' && en.proj === 'en' && !/skizzieren/.test(en.title) && en.stored === null, 'H: englischer Browser startet auf Englisch (nichts gemerkt)', JSON.stringify(en));
+      const at = await start('de-AT');
+      S.ok(at.ui === 'de' && at.proj === 'de', 'H: de-AT startet auf Deutsch', JSON.stringify(at));
+      const fr = await start('fr-FR');
+      S.ok(fr.ui === 'en', 'H: andere Sprache (fr-FR) startet auf Englisch', JSON.stringify(fr));
+      const keep = await start('en-US', { stored: 'de' });
+      S.ok(keep.ui === 'de' && keep.proj === 'de', 'H: gemerkte Wahl (de) gewinnt über den englischen Browser', JSON.stringify(keep));
+      const q1 = await start('de-DE', { query: '?lang=en' });
+      const q2 = await start('en-US', { query: '?lang=de', stored: 'en' });
+      S.ok(q1.ui === 'en' && q2.ui === 'de', 'H: ?lang= im Link gewinnt über Browser und gemerkte Wahl', JSON.stringify({ q1: q1.ui, q2: q2.ui }));
+      S.ok(![en, at, fr, keep, q1, q2].some(r => r.errs), 'H: keine Seitenfehler');
+    }
+
+    // ------------------------------------------------------------ I · MK.setPages heilt oder lehnt ganz ab
+    S.section('I · MK.setPages durch die Heilung');
+    {
+      const { ctx, page, log } = await fresh(browser, srv.url);
+      const hits = []; page.on('console', m => { if (/XSS:/.test(m.text())) hits.push(m.text()); });
+      const r = await page.evaluate(P => {
+        MK.reset(); MK.state.name = 'Vorher'; MK.commit();
+        const sig = () => JSON.stringify({ pages: MK.state.pages, cur: MK.state.cur, name: MK.state.name });
+        const before = sig();
+        const leaf = (id, v) => ({ id, type: 'leaf', visual: v === undefined ? null : v });
+        const out = {};
+        // unbrauchbar: ganze Übernahme abgelehnt, nichts teilweise übernommen
+        const bad = {
+          leer: [],
+          keineListe: { pages: [] },
+          ohneLayout: [{ id: 'p1', name: 'Gut', layout: leaf('a1') }, { id: 'p2', name: 'Ohne Layout' }],
+          layoutText: [{ id: 'p1', name: 'Gut', layout: leaf('a1') }, { id: 'p2', name: 'Text', layout: 'kaputt' }],
+          keinObjekt: [{ id: 'p1', name: 'Gut', layout: leaf('a1') }, null],
+          zuTief: (() => { let n = leaf('z'); for (let i = 0; i < 450; i++) n = { type: 'split', dir: 'row', children: [{ size: 1, node: n }] }; return [{ id: 'p1', name: 'Tief', layout: n }]; })(),
+        };
+        out.bad = {}; Object.entries(bad).forEach(([k, v]) => { document.getElementById('toast').textContent = ''; let res; try { res = MK.setPages(v); } catch (e) { res = 'wirft: ' + e.message; } out.bad[k] = { res, same: sig() === before, toast: document.getElementById('toast').textContent }; });
+        // heilbar: IDs, Typen, Zahlen, Verweise
+        const ok = MK.setPages([
+          { id: 'p a' + P, name: 42, layout: { type: 'split', dir: 'quer', children: [{ size: '2', node: leaf('k1', { kind: 'card', title: 'Kachel' + P, link: 'p a' + P }) }, { size: -5, node: { type: 'grid', cols: ['1', 'x'], rows: [1], children: [{ r: 0, c: 0, node: leaf('k2') }, { r: 7, c: 0, node: leaf('k3') }] } }, { size: 1, node: 'kaputt' }] } },
+          { id: 'p2', name: 'Zwei', viewOf: 'p a' + P, layout: { type: 'unbekannt', id: 'k4' } },
+          { id: 'p2', name: 'Doppelt', layout: leaf('k5') },
+          { name: 'Ohne ID', layout: leaf('k6') },
+        ], { canvas: { w: 1280, h: 720 } });
+        const S = MK.state, ps = S.pages, idRx = /^[A-Za-z0-9_-]+$/;
+        const root = ps[0].layout, kids = root.children || [];
+        out.ok = ok; out.n = ps.length;
+        out.ids = ps.every(p => typeof p.id === 'string' && idRx.test(p.id)) && new Set(ps.map(p => p.id)).size === ps.length;
+        out.names = ps.map(p => p.name);
+        out.root = { type: root.type, dir: root.dir, sizes: kids.map(c => c.size), third: kids[2] && kids[2].node.type };
+        const grid = kids[1] && kids[1].node; out.grid = grid ? { cols: grid.cols, rows: grid.rows, cells: grid.children.length } : null;
+        out.link = MK.leaves(root).find(l => l.visual) && MK.leaves(root).find(l => l.visual).visual.link === ps[0].id;
+        out.viewOf = ps[1].viewOf === ps[0].id; out.p2 = ps[1].layout.type; out.cur = S.cur === ps[0].id;
+        out.canvas = S.canvas.w + 'x' + S.canvas.h;
+        out.tiles = document.querySelectorAll('#page .tile').length;
+        document.getElementById('btnUndo').click(); out.undo = sig() === before;
+        return out;
+      }, P('setPages'));
+      const bads = Object.entries(r.bad).filter(([, v]) => !(v.res === false && v.same));
+      S.ok(!bads.length, 'I: unbrauchbare Seiten: false, Stand bleibt ganz wie er war', JSON.stringify(bads));
+      S.ok(Object.values(r.bad).every(v => /nicht übernommen/.test(v.toast)), 'I: Hinweis bei Ablehnung', JSON.stringify(Object.values(r.bad).map(v => v.toast)));
+      S.ok(r.ok === true && r.n === 4 && r.ids && r.cur, 'I: heilbare Seiten übernommen, IDs gültig und eindeutig', JSON.stringify(r));
+      S.ok(typeof r.names[0] === 'string' && r.names[3] && r.names[3].length > 0, 'I: Namen als Text, fehlender Name ergänzt', JSON.stringify(r.names));
+      S.ok(r.root.type === 'split' && r.root.dir === 'row' && r.root.sizes.every(x => typeof x === 'number' && x > 0) && r.root.third === 'leaf', 'I: Teilung geheilt (Richtung, Größen als Zahl, kaputter Knoten wird leere Kachel)', JSON.stringify(r.root));
+      S.ok(r.grid && r.grid.cols.every(x => typeof x === 'number') && r.grid.cells === 1, 'I: Raster geheilt (Spuren als Zahl, Zelle außerhalb fällt weg)', JSON.stringify(r.grid));
+      S.ok(r.link && r.viewOf && r.p2 === 'leaf', 'I: Verweise ziehen mit der neuen Seiten-ID mit, unbekannter Knotentyp wird Kachel', JSON.stringify(r));
+      S.ok(r.canvas === '1280x720' && r.tiles > 0, 'I: Leinwand übernommen, Seite gezeichnet', JSON.stringify(r));
+      S.ok(r.undo, 'I: ein Rückgängig-Schritt holt den Stand davor');
+      S.ok(!pageErrors(log).length && !hits.length, 'I: keine Seitenfehler, kein Schadcode', log.errors.concat(hits).join(' | '));
       await ctx.close();
     }
   } catch (e) { S.crash(e); }
