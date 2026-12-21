@@ -4,15 +4,15 @@
  "typ": "thema",
  "slug": "reporting",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/reporting.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/reporting.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/reporting.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/reporting.json",
  "dokumente_gesamt": 81,
- "kernaussagen_gesamt": 90,
- "mit_kernaussagen": 39,
+ "kernaussagen_gesamt": 94,
+ "mit_kernaussagen": 40,
  "aliase": [
   "Berichtswesen",
   "Controlling",
@@ -606,6 +606,33 @@
    "aussage": "Auf dem Direct-Lake-Modell existiert bereits ein Bericht, mit dem eine erste Summen- und Saldenliste getestet wird."
   },
   {
+   "typ": "Empfehlung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 778,
+   "zeit": "12:58",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=778s",
+   "aussage": "Berichte müssen auf das tatsächliche Publikum zugeschnitten sein, weil Darstellungsgewohnheiten je nach Land und Kultur verschieden sind."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 810,
+   "zeit": "13:30",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=810s",
+   "aussage": "Der Wunsch nach Tabellen statt Grafiken hängt für Alexander Arvidsson mit fehlendem Vertrauen in die Daten zusammen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 863,
+   "zeit": "14:23",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=863s",
+   "aussage": "Alexander Arvidsson vermutet, dass Teile Europas auch wegen der bankengetriebenen Finanzierung eher IBCS-orientiert und finanzgetrieben berichten, die USA eher marketing- und vertriebsgetrieben."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
    "dokument_id": "yt:232JhS9vbQ0",
@@ -658,6 +685,15 @@
    "zeit": "35:28",
    "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=2128s",
    "aussage": "Totaling-Bereiche bilden eine Klammer, deren Startzeile auch eine Überschrift ohne Konten sein kann und deshalb nicht ignoriert werden darf."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2748,
+   "zeit": "45:48",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2748s",
+   "aussage": "Vor dem Bericht sollte geklärt werden, welche Aktion er auslösen soll; viele Berichte wollen eigentlich nur einen KPI zeigen."
   },
   {
    "typ": "Fakt",
@@ -977,31 +1013,6 @@
  ],
  "dokumente": [
   {
-   "id": "page:fabric-app-werkzeugkette",
-   "titel": "Fabric-App-Werkzeugkette",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 1.0,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette_en",
    "titel": "Fabric App Toolchain",
    "datum": "2026-11-27",
@@ -1022,6 +1033,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Why%20it%20works%20this%20way",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 1.0,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
      "sekunde": null
     }
    ]
@@ -1167,31 +1203,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post",
-   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.667,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20das%20%2Asinnvoll%20ist%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20wir%20%2Agebaut%20haben%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post_en",
    "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
    "datum": "2026-10-06",
@@ -1212,6 +1223,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Why%20we%20rely%20on%20%2Astandards%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post",
+   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.667,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20das%20%2Asinnvoll%20ist%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20wir%20%2Agebaut%20haben%2A",
      "sekunde": null
     }
    ]
@@ -1267,31 +1303,6 @@
    ]
   },
   {
-   "id": "page:dwg-cli-einstieg",
-   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.6,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Gleiche%20Zahlen%2C%20gleiches%20Bild",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli-einstieg_en",
    "titel": "dwg cli in short: sketch once, get the report and the app",
    "datum": "2026-12-09",
@@ -1312,6 +1323,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli-einstieg",
+   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.6,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Gleiche%20Zahlen%2C%20gleiches%20Bild",
      "sekunde": null
     }
    ]

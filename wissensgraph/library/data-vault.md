@@ -3,7 +3,7 @@ id: "topic:data-vault"
 name: "Data Vault"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 3
 kernaussagen: 26

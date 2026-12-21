@@ -4,15 +4,15 @@
  "typ": "thema",
  "slug": "schulung",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/schulung.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/schulung.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/schulung.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/schulung.json",
- "dokumente_gesamt": 50,
- "kernaussagen_gesamt": 37,
- "mit_kernaussagen": 20,
+ "dokumente_gesamt": 51,
+ "kernaussagen_gesamt": 38,
+ "mit_kernaussagen": 21,
  "aliase": [
   "Training",
   "Enablement",
@@ -28,7 +28,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 63,
+   "gemeinsame_segmente": 65,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -37,7 +37,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 46,
+   "gemeinsame_segmente": 47,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -60,6 +60,15 @@
    "datei": "visualisierung.md"
   },
   {
+   "id": "topic:ki",
+   "name": "KI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 33,
+   "beleg": "",
+   "datei": "ki.md"
+  },
+  {
    "id": "topic:daten-wg",
    "name": "Daten-WG",
    "kantentyp": "ko-vorkommen",
@@ -69,13 +78,13 @@
    "datei": "daten-wg.md"
   },
   {
-   "id": "topic:ki",
-   "name": "KI",
+   "id": "topic:performance",
+   "name": "Performance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 32,
+   "gemeinsame_segmente": 20,
    "beleg": "",
-   "datei": "ki.md"
+   "datei": "performance.md"
   },
   {
    "id": "tool:dax",
@@ -87,6 +96,15 @@
    "datei": "dax.md"
   },
   {
+   "id": "topic:datenmodellierung",
+   "name": "Datenmodellierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 20,
+   "beleg": "",
+   "datei": "datenmodellierung.md"
+  },
+  {
    "id": "topic:lizenzen",
    "name": "Lizenzen",
    "kantentyp": "ko-vorkommen",
@@ -96,29 +114,11 @@
    "datei": "lizenzen.md"
   },
   {
-   "id": "topic:datenmodellierung",
-   "name": "Datenmodellierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 19,
-   "beleg": "",
-   "datei": "datenmodellierung.md"
-  },
-  {
-   "id": "topic:performance",
-   "name": "Performance",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 18,
-   "beleg": "",
-   "datei": "performance.md"
-  },
-  {
    "id": "tool:copilot",
    "name": "Copilot",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 17,
+   "gemeinsame_segmente": 18,
    "beleg": "",
    "datei": "copilot.md"
   },
@@ -312,6 +312,15 @@
    "zeit": "14:20",
    "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=860s",
    "aussage": "Beim Lösen von Problemen will Brian Bønk nicht nur die Lösung per Suchmaschine finden, sondern verstehen, warum sie funktioniert, um sie auf ähnliche Probleme zu übertragen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1455,
+   "zeit": "24:15",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1455s",
+   "aussage": "Beim Lernen soll Software laut Alexander Arvidsson anleiten, sodass man Wissen genau dann erwirbt, wenn man es braucht, statt vorab Theorie zu pauken."
   },
   {
    "typ": "Fakt",
@@ -842,6 +851,31 @@
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=3.%20Eigene%20Visuals%3A%20Deneb%20oder%20ein%20ma%C3%9Fgeschneidertes%20.pbiviz",
      "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.129,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "06:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=360s",
+     "sekunde": 360
+    },
+    {
+     "label": "22:13",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1333s",
+     "sekunde": 1333
+    },
+    {
+     "label": "23:46",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1426s",
+     "sekunde": 1426
     }
    ]
   },

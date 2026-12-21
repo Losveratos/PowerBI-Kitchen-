@@ -3,9 +3,9 @@ id: "topic:karriere"
 name: "Karriere"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 10
+dokumente: 11
 kernaussagen: 17
 mit_kernaussagen: 11
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/karriere.html"
@@ -33,8 +33,13 @@ Bewerbung, Berufseinstieg, Quereinstieg, Career, Job, Jobs
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Power BI](power-bi.md) | Karriere und Power BI im selben Segment | Heuristik, gezählt |  | 5 |
+| [Power BI](power-bi.md) | Karriere und Power BI im selben Segment | Heuristik, gezählt |  | 7 |
+| [Microsoft Fabric](microsoft-fabric.md) | Karriere und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 3 |
+| [Warehouse](warehouse.md) | Karriere und Warehouse im selben Segment | Heuristik, gezählt |  | 3 |
+| [KI](ki.md) | Karriere und KI im selben Segment | Heuristik, gezählt |  | 3 |
 | [Daten-WG](daten-wg.md) | Karriere und Daten-WG im selben Segment | Heuristik, gezählt |  | 3 |
+| [Community](community.md) | Karriere und Community im selben Segment | Heuristik, gezählt |  | 3 |
+| [Datenmodellierung](datenmodellierung.md) | Karriere und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
 
@@ -64,6 +69,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=1yuQVABBrNs&t=0s) · [19:01](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1141s) · [30:31](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1831s) |
 | [Datenmodellierung ist Governance](https://www.youtube.com/watch?v=lH_-A8NAQ-k) | 2025-11-01 | kernaussagen+zeitstempel | [18:17](https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1097s) · [23:28](https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1408s) · [25:50](https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1550s) |
 | [Boring Charts, Better Insights](https://www.youtube.com/watch?v=inko8wG9jlY) | 2025-10-01 | kernaussagen+zeitstempel | [00:36](https://www.youtube.com/watch?v=inko8wG9jlY&t=36s) · [02:21](https://www.youtube.com/watch?v=inko8wG9jlY&t=141s) · [15:37](https://www.youtube.com/watch?v=inko8wG9jlY&t=937s) |
 | [Der unsichtbare Kampf: Interview mit Michael Thomanek](https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html) | 2026-10-25 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html#:~:text=Warum%20dieses%20Buch%20in%20der%20Kitchen%3F) · [Abschnitt](https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html#:~:text=Was%20ich%20f%C3%BCr%20mich%20mitnehme) |

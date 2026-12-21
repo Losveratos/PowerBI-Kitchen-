@@ -4,26 +4,26 @@
  "typ": "tool",
  "slug": "sharepoint",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sharepoint.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sharepoint.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/sharepoint.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/sharepoint.json",
- "dokumente_gesamt": 26,
- "kernaussagen_gesamt": 19,
- "mit_kernaussagen": 9,
+ "dokumente_gesamt": 28,
+ "kernaussagen_gesamt": 21,
+ "mit_kernaussagen": 10,
  "aliase": [
   "Share Point"
  ],
- "einordnung": "Copilot prueft automatisch, ob die noetigen Zugaenge zu SharePoint und Teams fuer den vorgeschlagenen Flow vorhanden sind. (Stand 2025-08) Die Genehmigungsspalte in der SharePoint-Liste wurde als Auswahlliste mit den Optionen Submitted, Approved und Denied angelegt. (Stand 2025-08) Ueber das Feld 'Link zu Element' laesst sich im Genehmigungsschritt direkt auf den betroffenen SharePoint-Eintrag verlinken. (Stand 2025-08)",
+ "einordnung": "Die eingegebenen Daten werden in der Demo in einer vorbereiteten SharePoint-Liste gespeichert. (Stand 2026-10) Über den SharePoint-Listenconnector können die zurückgeschriebenen Daten wieder in Power BI importiert werden. (Stand 2026-10) Copilot prueft automatisch, ob die noetigen Zugaenge zu SharePoint und Teams fuer den vorgeschlagenen Flow vorhanden sind. (Stand 2025-08)",
  "nachbarn": [
   {
    "id": "tool:excel",
    "name": "Excel",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 22,
+   "gemeinsame_segmente": 24,
    "beleg": "Wir haben es da tatsächlich erstmal, weil es schneller ging mit Excel gelöst, aber ziel ist auch da Richtung SharePoint Liste zu gehen",
    "datei": "excel.md"
   },
@@ -41,7 +41,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 33,
+   "gemeinsame_segmente": 36,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -50,7 +50,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 24,
+   "gemeinsame_segmente": 26,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -77,7 +77,7 @@
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
+   "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "lakehouse.md"
   },
@@ -145,16 +145,34 @@
    "datei": "notebook.md"
   },
   {
-   "id": "tool:copilot",
-   "name": "Copilot",
+   "id": "topic:ki",
+   "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 7,
    "beleg": "",
-   "datei": "copilot.md"
+   "datei": "ki.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 59,
+   "zeit": "00:59",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=59s",
+   "aussage": "Die eingegebenen Daten werden in der Demo in einer vorbereiteten SharePoint-Liste gespeichert."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 67,
+   "zeit": "01:07",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=67s",
+   "aussage": "Über den SharePoint-Listenconnector können die zurückgeschriebenen Daten wieder in Power BI importiert werden."
+  },
   {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk n.72",
@@ -328,6 +346,21 @@
   }
  ],
  "dokumente": [
+  {
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 1.0,
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
+   "sprungmarken": [
+    {
+     "label": "00:01",
+     "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s",
+     "sekunde": 1
+    }
+   ]
+  },
   {
    "id": "yt:kP8YNW1XN_E",
    "titel": "Forms + Sharepoint + Powerautomate",
@@ -610,6 +643,26 @@
      "label": "11:57",
      "url": "https://www.youtube.com/watch?v=UUlPoJOhco8&t=717s",
      "sekunde": 717
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.065,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "26:42",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s",
+     "sekunde": 1602
+    },
+    {
+     "label": "42:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2520s",
+     "sekunde": 2520
     }
    ]
   },

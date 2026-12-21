@@ -4,15 +4,15 @@
  "typ": "thema",
  "slug": "sicherheit",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sicherheit.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sicherheit.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/sicherheit.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/sicherheit.json",
- "dokumente_gesamt": 85,
- "kernaussagen_gesamt": 53,
- "mit_kernaussagen": 30,
+ "dokumente_gesamt": 86,
+ "kernaussagen_gesamt": 54,
+ "mit_kernaussagen": 31,
  "aliase": [
   "Security",
   "Datenschutz",
@@ -44,7 +44,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 61,
+   "gemeinsame_segmente": 62,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -62,7 +62,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 49,
+   "gemeinsame_segmente": 50,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -80,7 +80,7 @@
    "name": "Governance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 31,
+   "gemeinsame_segmente": 32,
    "beleg": "",
    "datei": "governance.md"
   },
@@ -418,6 +418,15 @@
    "zeit": "02:29",
    "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=149s",
    "aussage": "Die nutzerspezifische E-Mail-Adresse wurde in eine abstrakte Kundennummer umgewandelt, damit die Daten für alle Beteiligten anonym vorliegen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1806,
+   "zeit": "30:06",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1806s",
+   "aussage": "Alexander Arvidsson hält Fabric zum Zeitpunkt der Aufnahme wegen fehlender grundlegender Sicherheitsfunktionen nicht für unternehmenstauglich."
   },
   {
    "typ": "Empfehlung",
@@ -863,21 +872,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-schnellstart_en",
-   "titel": "ChartKitchen byDatenWG — Quick Start",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.2,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=02%20%C2%B7%20Continue%20in%20the%20documentation",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:chartkitchen-schnellstart",
    "titel": "ChartKitchen byDatenWG: Schnellstart",
    "datum": "2026-07-15",
@@ -888,6 +882,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=02%20%C2%B7%20Weiter%20in%20der%20Dokumentation",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-schnellstart_en",
+   "titel": "ChartKitchen byDatenWG — Quick Start",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.2,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=02%20%C2%B7%20Continue%20in%20the%20documentation",
      "sekunde": null
     }
    ]
@@ -1824,6 +1833,21 @@
      "label": "23:36",
      "url": "https://www.youtube.com/watch?v=jETxUNQSl-w&t=1416s",
      "sekunde": 1416
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.032,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "46:52",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2812s",
+     "sekunde": 2812
     }
    ]
   },

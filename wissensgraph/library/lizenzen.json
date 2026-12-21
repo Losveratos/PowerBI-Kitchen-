@@ -4,15 +4,15 @@
  "typ": "thema",
  "slug": "lizenzen",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/lizenzen.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/lizenzen.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/lizenzen.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/lizenzen.json",
- "dokumente_gesamt": 61,
- "kernaussagen_gesamt": 48,
- "mit_kernaussagen": 26,
+ "dokumente_gesamt": 62,
+ "kernaussagen_gesamt": 49,
+ "mit_kernaussagen": 27,
  "aliase": [
   "Lizenz",
   "Lizenzierung",
@@ -21,7 +21,7 @@
   "Preise",
   "Preis"
  ],
- "einordnung": "Wird die Fabric-Kapazität heruntergefahren, wird das laufende Fabric Planning für die restlichen 30 Tage komplett abgerechnet. (Stand 2026-09) Im geschilderten Fall (ein Stakeholder auf einer F2) führte das Herunterfahren zu einer Abrechnung von im Grunde rund 20 Euro, obwohl der Ausreißer in der Capacity-Metrics-App dramatisch aussah. (Stand 2026-09) Nach Informationen von Khalid laufen die 30 Tage Planning-Abrechnung beim Pausieren und erneuten Starten der Kapazität weiter und beginnen nicht neu. (Stand 2026-09)",
+ "einordnung": "Je nach Lösung wird zusätzlich eine Fabric-Lizenz für Planning und möglicherweise Visuals von Drittanbietern benötigt. (Stand 2026-10) Wird die Fabric-Kapazität heruntergefahren, wird das laufende Fabric Planning für die restlichen 30 Tage komplett abgerechnet. (Stand 2026-09) Im geschilderten Fall (ein Stakeholder auf einer F2) führte das Herunterfahren zu einer Abrechnung von im Grunde rund 20 Euro, obwohl der Ausreißer in der Capacity-Metrics-App dramatisch aussah. (Stand 2026-09)",
  "nachbarn": [
   {
    "id": "topic:reporting",
@@ -37,7 +37,7 @@
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 82,
+   "gemeinsame_segmente": 83,
    "beleg": "",
    "datei": "visualisierung.md"
   },
@@ -46,7 +46,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 80,
+   "gemeinsame_segmente": 81,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -55,7 +55,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 68,
+   "gemeinsame_segmente": 69,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -91,7 +91,7 @@
    "name": "Planung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 30,
+   "gemeinsame_segmente": 31,
    "beleg": "",
    "datei": "planung.md"
   },
@@ -160,6 +160,15 @@
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 18,
+   "zeit": "00:18",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=18s",
+   "aussage": "Je nach Lösung wird zusätzlich eine Fabric-Lizenz für Planning und möglicherweise Visuals von Drittanbietern benötigt."
+  },
   {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.82",
@@ -594,6 +603,21 @@
   }
  ],
  "dokumente": [
+  {
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 1.0,
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
+   "sprungmarken": [
+    {
+     "label": "00:01",
+     "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s",
+     "sekunde": 1
+    }
+   ]
+  },
   {
    "id": "page:monte-carlo-kosten-je-viewer",
    "titel": "Wie stark schwanken die Kosten je Viewer, und woran liegt es?",

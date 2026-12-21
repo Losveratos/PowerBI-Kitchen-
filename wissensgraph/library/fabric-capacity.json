@@ -4,15 +4,15 @@
  "typ": "tool",
  "slug": "fabric-capacity",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/fabric-capacity.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/fabric-capacity.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/fabric-capacity.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/fabric-capacity.json",
  "dokumente_gesamt": 34,
- "kernaussagen_gesamt": 92,
- "mit_kernaussagen": 30,
+ "kernaussagen_gesamt": 93,
+ "mit_kernaussagen": 31,
  "aliase": [
   "Capacity",
   "Kapazität",
@@ -637,6 +637,15 @@
    "zeit": "24:56",
    "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1496s",
    "aussage": "Dataflows behalten laut Aussage ihre Berechtigung für die Datenaufbereitung, auch wenn Notebooks performanter sind und Dataflows mehr Kapazität verbrauchen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2109,
+   "zeit": "35:09",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2109s",
+   "aussage": "Fabric lässt sich leicht skalieren, was schnell dazu führen kann, dass es ziemlich teuer wird."
   },
   {
    "typ": "Fakt",

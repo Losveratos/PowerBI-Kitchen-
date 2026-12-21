@@ -3,9 +3,9 @@ id: "tool:sql"
 name: "SQL"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 65
+dokumente: 66
 kernaussagen: 31
 mit_kernaussagen: 16
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql.html"
@@ -34,13 +34,13 @@ SQL-Abfrage, SQL-Abfragen
 | [Power BI](power-bi.md) | SQL und Power BI im selben Segment | Heuristik, gezählt |  | 95 |
 | [Lakehouse](lakehouse.md) | SQL und Lakehouse im selben Segment | Heuristik, gezählt |  | 64 |
 | [Warehouse](warehouse.md) | SQL und Warehouse im selben Segment | Heuristik, gezählt |  | 59 |
+| [SQL Server](sql-server.md) | SQL und SQL Server im selben Segment | Heuristik, gezählt |  | 52 |
 | [Direct Lake](direct-lake.md) | SQL und Direct Lake im selben Segment | Heuristik, gezählt |  | 51 |
 | [OneLake](onelake.md) | SQL und OneLake im selben Segment | Heuristik, gezählt |  | 49 |
-| [SQL Server](sql-server.md) | SQL und SQL Server im selben Segment | Heuristik, gezählt |  | 49 |
 | [KI](ki.md) | SQL und KI im selben Segment | Heuristik, gezählt |  | 41 |
 | [Workspace](workspace.md) | SQL und Workspace im selben Segment | Heuristik, gezählt |  | 40 |
 | [Fabric Capacity](fabric-capacity.md) | SQL und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 37 |
-| [Performance](performance.md) | SQL und Performance im selben Segment | Heuristik, gezählt |  | 35 |
+| [Performance](performance.md) | SQL und Performance im selben Segment | Heuristik, gezählt |  | 36 |
 | [Dataflow](dataflow.md) | SQL und Dataflow im selben Segment | Heuristik, gezählt |  | 35 |
 | [Reporting](reporting.md) | SQL und Reporting im selben Segment | Heuristik, gezählt |  | 34 |
 | [Notebook](notebook.md) | SQL und Notebook im selben Segment | Heuristik, gezählt |  | 34 |
@@ -114,6 +114,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [The Power of User Groups](https://www.youtube.com/watch?v=SSUpe1JON9Y) | 2025-10-01 | kernaussagen+zeitstempel | [08:10](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=490s) · [10:04](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=604s) |
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Direct%20Lake%20%28Fabric%29%20%E2%80%94%20zwei%20Varianten) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Datenbank-Quellen%20%C2%B7%20der%20Folding-Hebel) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Strategie%204%3A%20Native%20Query%20%E2%80%94%20aber%20foldbar) |
 | [BI Thinkers Talk nr.77](https://www.youtube.com/watch?v=eWfTt93anl4) | 2026-05-01 | kernaussagen+zeitstempel | [17:34](https://www.youtube.com/watch?v=eWfTt93anl4&t=1054s) · [30:19](https://www.youtube.com/watch?v=eWfTt93anl4&t=1819s) · [41:47](https://www.youtube.com/watch?v=eWfTt93anl4&t=2507s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [10:59](https://www.youtube.com/watch?v=1yuQVABBrNs&t=659s) · [17:11](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1031s) · [20:36](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1236s) |
 | [Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools](https://www.youtube.com/watch?v=d3HdhRe_nK8) | 2026-06-01 | kernaussagen+zeitstempel | [02:10](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=130s) · [13:36](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=816s) · [22:14](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=1334s) |
 | [Aus 126 Folgen wird ein Wissensgraph](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Und%20wo%20das%20Modell%20dazukommt) |
 | [BI Thinkers Talk n.73](https://www.youtube.com/watch?v=pOJpXxsfUt0) | 2026-02-01 | kernaussagen+zeitstempel | [09:44](https://www.youtube.com/watch?v=pOJpXxsfUt0&t=584s) · [53:40](https://www.youtube.com/watch?v=pOJpXxsfUt0&t=3220s) · [57:27](https://www.youtube.com/watch?v=pOJpXxsfUt0&t=3447s) |
@@ -122,13 +123,12 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Köln blitzt. 445.483 Mal.](https://datenwgknowledgekitchen.com/koelner-raser-story.html) | 2026-09-25 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/koelner-raser-story.html) |
 | [Daten-WG 2026 Lineup](https://www.youtube.com/watch?v=AX7b8_aNekw) | 2026-05-01 | kernaussagen+zeitstempel | [01:43](https://www.youtube.com/watch?v=AX7b8_aNekw&t=103s) · [15:33](https://www.youtube.com/watch?v=AX7b8_aNekw&t=933s) · [17:05](https://www.youtube.com/watch?v=AX7b8_aNekw&t=1025s) |
 | [BI Thinkers Talk nr.81](https://www.youtube.com/watch?v=QzpefiJPU08) | 2026-09-01 | kernaussagen+zeitstempel | [50:53](https://www.youtube.com/watch?v=QzpefiJPU08&t=3053s) · [54:19](https://www.youtube.com/watch?v=QzpefiJPU08&t=3259s) · [1:06:52](https://www.youtube.com/watch?v=QzpefiJPU08&t=4012s) |
-| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Im%20Bericht) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen) |
 | [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits) |
+| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Im%20Bericht) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen) |
 | [Power BI Update August 2026](https://www.youtube.com/watch?v=GWCHNmLs72M) | 2026-08-01 | nur-zeitstempel | [07:35](https://www.youtube.com/watch?v=GWCHNmLs72M&t=455s) |
 | [Visual Analytics with Power BI](https://www.youtube.com/watch?v=UxE0DPnLgIg) | 2021-09-01 | kernaussagen+zeitstempel | [00:41](https://www.youtube.com/watch?v=UxE0DPnLgIg&t=41s) |
-| [Fabric & Power BI Quarterly \| 2025 Q2](https://www.youtube.com/watch?v=lAh9ajR2Nrw) | 2025-04-01 | kernaussagen+zeitstempel | [39:28](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=2368s) · [48:38](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=2918s) |
 
-40 von 65 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/sql.json).
+40 von 66 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/sql.json).
 
 ## Hinweise
 

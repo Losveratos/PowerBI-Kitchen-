@@ -4,13 +4,13 @@
  "typ": "thema",
  "slug": "migration",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/migration.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/migration.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/migration.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/migration.json",
- "dokumente_gesamt": 22,
+ "dokumente_gesamt": 23,
  "kernaussagen_gesamt": 19,
  "mit_kernaussagen": 10,
  "aliase": [
@@ -26,7 +26,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 30,
+   "gemeinsame_segmente": 31,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -35,7 +35,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 20,
+   "gemeinsame_segmente": 21,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -94,6 +94,15 @@
    "datei": "premium.md"
   },
   {
+   "id": "tool:lakehouse",
+   "name": "Lakehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 11,
+   "beleg": "",
+   "datei": "lakehouse.md"
+  },
+  {
    "id": "topic:visualisierung",
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
@@ -101,15 +110,6 @@
    "gemeinsame_segmente": 10,
    "beleg": "",
    "datei": "visualisierung.md"
-  },
-  {
-   "id": "tool:lakehouse",
-   "name": "Lakehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
-   "beleg": "",
-   "datei": "lakehouse.md"
   },
   {
    "id": "tool:sql",
@@ -628,6 +628,21 @@
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report",
      "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.032,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "26:42",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s",
+     "sekunde": 1602
     }
    ]
   },

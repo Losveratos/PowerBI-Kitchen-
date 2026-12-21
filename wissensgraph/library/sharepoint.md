@@ -3,11 +3,11 @@ id: "tool:sharepoint"
 name: "SharePoint"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 26
-kernaussagen: 19
-mit_kernaussagen: 9
+dokumente: 28
+kernaussagen: 21
+mit_kernaussagen: 10
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sharepoint.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sharepoint.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/sharepoint.md"
@@ -18,7 +18,7 @@ aliase:
 
 # SharePoint
 
-Copilot prueft automatisch, ob die noetigen Zugaenge zu SharePoint und Teams fuer den vorgeschlagenen Flow vorhanden sind. (Stand 2025-08) Die Genehmigungsspalte in der SharePoint-Liste wurde als Auswahlliste mit den Optionen Submitted, Approved und Denied angelegt. (Stand 2025-08) Ueber das Feld 'Link zu Element' laesst sich im Genehmigungsschritt direkt auf den betroffenen SharePoint-Eintrag verlinken. (Stand 2025-08)
+Die eingegebenen Daten werden in der Demo in einer vorbereiteten SharePoint-Liste gespeichert. (Stand 2026-10) Über den SharePoint-Listenconnector können die zurückgeschriebenen Daten wieder in Power BI importiert werden. (Stand 2026-10) Copilot prueft automatisch, ob die noetigen Zugaenge zu SharePoint und Teams fuer den vorgeschlagenen Flow vorhanden sind. (Stand 2025-08)
 
 ## Aliase
 
@@ -28,13 +28,13 @@ Share Point
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Excel](excel.md) | SharePoint ersetzt Excel | automatisch extrahiert, Quellenstelle vorhanden | „Wir haben es da tatsächlich erstmal, weil es schneller ging mit Excel gelöst, aber ziel ist auch da Richtung SharePoint Liste zu gehen“ (Metadaten als Superkraft) | 22 |
+| [Excel](excel.md) | SharePoint ersetzt Excel | automatisch extrahiert, Quellenstelle vorhanden | „Wir haben es da tatsächlich erstmal, weil es schneller ging mit Excel gelöst, aber ziel ist auch da Richtung SharePoint Liste zu gehen“ (Metadaten als Superkraft) | 24 |
 | [Power Automate](power-automate.md) | Power Automate setzt-voraus SharePoint | automatisch extrahiert, Quellenstelle vorhanden | „ob ich Zugang sowohl zu SharePoint als auch Teams habe“ (Forms + Sharepoint + Powerautomate, 2025-08) | 7 |
-| [Microsoft Fabric](microsoft-fabric.md) | SharePoint und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 33 |
-| [Power BI](power-bi.md) | SharePoint und Power BI im selben Segment | Heuristik, gezählt |  | 24 |
+| [Microsoft Fabric](microsoft-fabric.md) | SharePoint und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 36 |
+| [Power BI](power-bi.md) | SharePoint und Power BI im selben Segment | Heuristik, gezählt |  | 26 |
 | [Workspace](workspace.md) | SharePoint und Workspace im selben Segment | Heuristik, gezählt |  | 12 |
 | [Teams](teams.md) | SharePoint und Teams im selben Segment | Heuristik, gezählt |  | 12 |
-| [Lakehouse](lakehouse.md) | SharePoint und Lakehouse im selben Segment | Heuristik, gezählt |  | 11 |
+| [Lakehouse](lakehouse.md) | SharePoint und Lakehouse im selben Segment | Heuristik, gezählt |  | 12 |
 | [Snowflake](snowflake.md) | SharePoint und Snowflake im selben Segment | Heuristik, gezählt |  | 9 |
 | [Dataflow](dataflow.md) | SharePoint und Dataflow im selben Segment | Heuristik, gezählt |  | 9 |
 | [SQL](sql.md) | SharePoint und SQL im selben Segment | Heuristik, gezählt |  | 8 |
@@ -42,7 +42,7 @@ Share Point
 | [Power Query](power-query.md) | SharePoint und Power Query im selben Segment | Heuristik, gezählt |  | 8 |
 | [Mirroring](mirroring.md) | SharePoint und Mirroring im selben Segment | Heuristik, gezählt |  | 7 |
 | [Notebook](notebook.md) | SharePoint und Notebook im selben Segment | Heuristik, gezählt |  | 7 |
-| [Copilot](copilot.md) | SharePoint und Copilot im selben Segment | Heuristik, gezählt |  | 7 |
+| [KI](ki.md) | SharePoint und KI im selben Segment | Heuristik, gezählt |  | 7 |
 
 ## Kernaussagen
 
@@ -50,6 +50,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:59 | auf die Sekunde | Die eingegebenen Daten werden in der Demo in einer vorbereiteten SharePoint-Liste gespeichert. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=59s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 01:07 | auf die Sekunde | Über den SharePoint-Listenconnector können die zurückgeschriebenen Daten wieder in Power BI importiert werden. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=67s) |
 | Fakt | BI Thinkers Talk n.72 | 2026-01 | 51:03 | auf die Sekunde | SharePoint-Listen lassen sich derzeit nicht direkt aus einem Notebook heraus anbinden, weshalb stattdessen Mirroring oder ein Umweg über Power Automate nötig ist. | [▶](https://www.youtube.com/watch?v=luk4S4ukKmg&t=3063s) |
 | Fakt | Daten-WG Special: Power BI vs. Qlik -part3 | 2025-11 | 12:05 | auf die Sekunde | Die Bearbeitung des Datenmodells im Web wird im Power-BI-Teil als noch nicht stabil und noch Preview beschrieben; die Fehlermeldungen stammten von SharePoint-Zugangsdaten und Datenschutzoptionen. | [▶](https://www.youtube.com/watch?v=iTK3xUd8V5I&t=725s) |
 | Meinung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 11:17 | auf die Sekunde | In Power BI muss man laut dem Qlik-Vertreter vorher gut wissen, wohin man will, weil für das Laden eines ganzen Ordners eine neue Connection statt der Excel-Quelle nötig wird. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=677s) |
@@ -74,6 +76,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
+| [#015 · Daten in Power BI eingeben und speichern? So geht Writeback!](https://www.youtube.com/watch?v=d1RaD9wZRCM) | 2026-10-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s) |
 | [Forms + Sharepoint + Powerautomate](https://www.youtube.com/watch?v=kP8YNW1XN_E) | 2025-08-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=0s) · [01:36](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=96s) · [06:24](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=384s) |
 | [Copilot + Power Automate = Gamechanger](https://www.youtube.com/watch?v=_MfM3rhJx58) | 2025-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=_MfM3rhJx58&t=0s) · [01:43](https://www.youtube.com/watch?v=_MfM3rhJx58&t=103s) · [03:16](https://www.youtube.com/watch?v=_MfM3rhJx58&t=196s) |
 | [SharePoint direkt in Microsoft Fabric nutzen \| Lakehouse, Direct Lake & Power BI](https://www.youtube.com/watch?v=c-LWoo-O5PQ) | 2026-07-01 | nur-zeitstempel | [00:02](https://www.youtube.com/watch?v=c-LWoo-O5PQ&t=2s) · [02:05](https://www.youtube.com/watch?v=c-LWoo-O5PQ&t=125s) · [15:14](https://www.youtube.com/watch?v=c-LWoo-O5PQ&t=914s) |
@@ -87,6 +90,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Realtalk zu Self Service mit Power BI](https://www.youtube.com/watch?v=27rC2zefFOU) | 2024-02-01 | kernaussagen+zeitstempel | [14:04](https://www.youtube.com/watch?v=27rC2zefFOU&t=844s) |
 | [Microsoft Power BI Einführung \| Florian Wiefel \| Hans-Ulrik Harnisch \| M365 Summit Mai 2022](https://www.youtube.com/watch?v=Z8vpSSOmG24) | 2022-06-01 | kernaussagen+zeitstempel | [09:04](https://www.youtube.com/watch?v=Z8vpSSOmG24&t=544s) |
 | [Metadaten als Superkraft](https://www.youtube.com/watch?v=UUlPoJOhco8) | — | kernaussagen+zeitstempel | [11:57](https://www.youtube.com/watch?v=UUlPoJOhco8&t=717s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [26:42](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s) · [42:00](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2520s) |
 | [Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools](https://www.youtube.com/watch?v=d3HdhRe_nK8) | 2026-06-01 | kernaussagen+zeitstempel | [04:47](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=287s) · [08:14](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=494s) |
 | [Fabric & Power BI Quarterly · 2026-3](https://www.youtube.com/watch?v=PW6MP-SDmRk) | — | kernaussagen+zeitstempel | [35:11](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2111s) · [36:35](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2195s) |
 | [Fabric & Power BI Quarterly · 2025 Q3](https://www.youtube.com/watch?v=lZvpCBMKASM) | — | kernaussagen+zeitstempel | [02:08](https://www.youtube.com/watch?v=lZvpCBMKASM&t=128s) · [32:02](https://www.youtube.com/watch?v=lZvpCBMKASM&t=1922s) |

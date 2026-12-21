@@ -4,22 +4,22 @@
  "typ": "tool",
  "slug": "warehouse",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/warehouse.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/warehouse.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/warehouse.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/warehouse.json",
- "dokumente_gesamt": 53,
- "kernaussagen_gesamt": 42,
- "mit_kernaussagen": 20,
+ "dokumente_gesamt": 55,
+ "kernaussagen_gesamt": 44,
+ "mit_kernaussagen": 22,
  "aliase": [
   "Data Warehouse",
   "DWH",
   "Datawarehouse",
   "Data Warehousing"
  ],
- "einordnung": "Volker Nürnberg arbeitet seit 2005 ausschließlich mit Data Warehouses und kam in den frühen 2010er-Jahren zu Data Vault. (Stand 2025-07) Das neu gebaute Warehouse hatte am Ende über 150 SQL-Tabellen im Gold-Layer. Da ein Warehouse keine eigenen Shortcuts anlegen kann, mussten im Projekt Lake Houses repliziert werden, um darüber per Shortcut auf Bronze- und Gold-Layer zuzugreifen.",
+ "einordnung": "Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt. (Stand 2026-10) Volker Nürnberg arbeitet seit 2005 ausschließlich mit Data Warehouses und kam in den frühen 2010er-Jahren zu Data Vault. (Stand 2025-07) Das neu gebaute Warehouse hatte am Ende über 150 SQL-Tabellen im Gold-Layer.",
  "nachbarn": [
   {
    "id": "tool:translytical-task-flows",
@@ -80,7 +80,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 100,
+   "gemeinsame_segmente": 105,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -89,7 +89,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 79,
+   "gemeinsame_segmente": 84,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -158,6 +158,15 @@
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 10,
+   "zeit": "00:10",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=10s",
+   "aussage": "Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt."
+  },
   {
    "typ": "Fakt",
    "dokument": "Daten-WG Life-Update | Fabric Architekturen",
@@ -366,6 +375,15 @@
    "aussage": "Die Kosten pro Gigabyte Verarbeitung liegen bei der Kusto-Datenbank höher als bei Lakehouse und Warehouse."
   },
   {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2441,
+   "zeit": "40:41",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2441s",
+   "aussage": "Ein Konzern, der Datamarts (in der Untertitelung \"Data Mods\") im großen Stil einsetzte, empfand das nach Alexander Arvidssons Erfahrung nicht als gute Idee."
+  },
+  {
    "typ": "Warnung",
    "dokument": "Daten-WG Deep Dive Financial Reporting - part 6",
    "dokument_id": "yt:bt81POE-9Ig",
@@ -538,6 +556,21 @@
   }
  ],
  "dokumente": [
+  {
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 1.0,
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
+   "sprungmarken": [
+    {
+     "label": "00:01",
+     "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s",
+     "sekunde": 1
+    }
+   ]
+  },
   {
    "id": "yt:gMYj9UTWeWk",
    "titel": "#011 · Power BI ohne Fabric? Absolut!",
@@ -729,6 +762,31 @@
    ]
   },
   {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.194,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "00:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=0s",
+     "sekunde": 0
+    },
+    {
+     "label": "09:27",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=567s",
+     "sekunde": 567
+    },
+    {
+     "label": "37:47",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2267s",
+     "sekunde": 2267
+    }
+   ]
+  },
+  {
    "id": "yt:lAh9ajR2Nrw",
    "titel": "Fabric & Power BI Quarterly | 2025 Q2",
    "datum": "2025-04-01",
@@ -829,21 +887,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette",
-   "titel": "Fabric-App-Werkzeugkette",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.143,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette_en",
    "titel": "Fabric App Toolchain",
    "datum": "2026-11-27",
@@ -854,6 +897,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
      "sekunde": null
     }
    ]
@@ -1054,21 +1112,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post",
-   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.083,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post_en",
    "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
    "datum": "2026-10-06",
@@ -1079,6 +1122,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post",
+   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A",
      "sekunde": null
     }
    ]

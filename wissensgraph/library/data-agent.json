@@ -4,13 +4,13 @@
  "typ": "tool",
  "slug": "data-agent",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/data-agent.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/data-agent.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/data-agent.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/data-agent.json",
- "dokumente_gesamt": 6,
+ "dokumente_gesamt": 7,
  "kernaussagen_gesamt": 10,
  "mit_kernaussagen": 3,
  "aliase": [
@@ -42,7 +42,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 23,
+   "gemeinsame_segmente": 24,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -248,6 +248,21 @@
   }
  ],
  "dokumente": [
+  {
+   "id": "page:wissensgraph",
+   "titel": "DatenWG Library",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 1.0,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph/",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph/",
+     "sekunde": null
+    }
+   ]
+  },
   {
    "id": "page:fabric_einsteiger_guide_v1",
    "titel": "Microsoft Fabric End-to-End",

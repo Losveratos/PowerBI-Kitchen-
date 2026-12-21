@@ -1,16 +1,16 @@
 {
  "name": "DatenWG Library",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "schema": "Jede Themendatei hat denselben Aufbau: Frontmatter, Einordnung, Aliase, Nachbarthemen, Kernaussagen, Dokumente, Hinweise. Zu jeder Datei liegt eine inhaltsgleiche .json daneben.",
  "meta": {
   "episodes": 188,
   "pages": 85,
-  "episodes_with_transcript": 153,
-  "episodes_with_timestamps": 152,
-  "episodes_with_claims": 100,
-  "claims": 1846,
+  "episodes_with_transcript": 155,
+  "episodes_with_timestamps": 154,
+  "episodes_with_claims": 102,
+  "claims": 1874,
   "concepts": 146
  },
  "hinweise": [
@@ -22,9 +22,9 @@
    "name": "Power BI",
    "typ": "tool",
    "slug": "power-bi",
-   "dokumente": 198,
-   "kernaussagen": 239,
-   "staerkstes_dokument": "#011 · Power BI ohne Fabric? Absolut!",
+   "dokumente": 199,
+   "kernaussagen": 246,
+   "staerkstes_dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
    "datei": "power-bi.md",
    "landingpage": "../thema/power-bi.html"
   },
@@ -33,8 +33,8 @@
    "name": "KI",
    "typ": "thema",
    "slug": "ki",
-   "dokumente": 149,
-   "kernaussagen": 205,
+   "dokumente": 150,
+   "kernaussagen": 208,
    "staerkstes_dokument": "#011 · Power BI ohne Fabric? Absolut!",
    "datei": "ki.md",
    "landingpage": "../thema/ki.html"
@@ -55,8 +55,8 @@
    "name": "Visualisierung",
    "typ": "thema",
    "slug": "visualisierung",
-   "dokumente": 139,
-   "kernaussagen": 105,
+   "dokumente": 141,
+   "kernaussagen": 108,
    "staerkstes_dokument": "175 Jahre Klimageschichte zum Anfassen",
    "datei": "visualisierung.md",
    "landingpage": "../thema/visualisierung.html"
@@ -66,8 +66,8 @@
    "name": "Microsoft Fabric",
    "typ": "tool",
    "slug": "microsoft-fabric",
-   "dokumente": 135,
-   "kernaussagen": 230,
+   "dokumente": 137,
+   "kernaussagen": 237,
    "staerkstes_dokument": "Power BI Update April 2025",
    "datei": "microsoft-fabric.md",
    "landingpage": "../thema/microsoft-fabric.html"
@@ -77,8 +77,8 @@
    "name": "Excel",
    "typ": "tool",
    "slug": "excel",
-   "dokumente": 106,
-   "kernaussagen": 39,
+   "dokumente": 107,
+   "kernaussagen": 40,
    "staerkstes_dokument": "#006 · Power BI & Excel: Tabelle oder Tabellenblatt?",
    "datei": "excel.md",
    "landingpage": "../thema/excel.html"
@@ -88,8 +88,8 @@
    "name": "Datenmodellierung",
    "typ": "thema",
    "slug": "datenmodellierung",
-   "dokumente": 103,
-   "kernaussagen": 168,
+   "dokumente": 104,
+   "kernaussagen": 170,
    "staerkstes_dokument": "#004 · Bidirektionale Filterung? Meistens ein Fehler!",
    "datei": "datenmodellierung.md",
    "landingpage": "../thema/datenmodellierung.html"
@@ -110,8 +110,8 @@
    "name": "Sicherheit",
    "typ": "thema",
    "slug": "sicherheit",
-   "dokumente": 85,
-   "kernaussagen": 53,
+   "dokumente": 86,
+   "kernaussagen": 54,
    "staerkstes_dokument": "Microsoft Power BI Einführung | Florian Wiefel | Hans-Ulrik Harnisch | M365 Summit Mai 2022",
    "datei": "sicherheit.md",
    "landingpage": "../thema/sicherheit.html"
@@ -122,8 +122,8 @@
    "typ": "thema",
    "slug": "reporting",
    "dokumente": 81,
-   "kernaussagen": 90,
-   "staerkstes_dokument": "Fabric-App-Werkzeugkette",
+   "kernaussagen": 94,
+   "staerkstes_dokument": "Fabric App Toolchain",
    "datei": "reporting.md",
    "landingpage": "../thema/reporting.html"
   },
@@ -143,7 +143,7 @@
    "name": "Community",
    "typ": "thema",
    "slug": "community",
-   "dokumente": 68,
+   "dokumente": 69,
    "kernaussagen": 64,
    "staerkstes_dokument": "Brian Bønks Rat an kleine Konferenzen – und warum wir ihn ernst nehmen",
    "datei": "community.md",
@@ -154,9 +154,9 @@
    "name": "Planung",
    "typ": "thema",
    "slug": "planung",
-   "dokumente": 68,
-   "kernaussagen": 49,
-   "staerkstes_dokument": "#004 · Bidirektionale Filterung? Meistens ein Fehler!",
+   "dokumente": 69,
+   "kernaussagen": 50,
+   "staerkstes_dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
    "datei": "planung.md",
    "landingpage": "../thema/planung.html"
   },
@@ -165,7 +165,7 @@
    "name": "SQL",
    "typ": "tool",
    "slug": "sql",
-   "dokumente": 65,
+   "dokumente": 66,
    "kernaussagen": 31,
    "staerkstes_dokument": "Brian Bønks Rat an kleine Konferenzen – und warum wir ihn ernst nehmen",
    "datei": "sql.md",
@@ -176,7 +176,7 @@
    "name": "Copilot",
    "typ": "tool",
    "slug": "copilot",
-   "dokumente": 64,
+   "dokumente": 65,
    "kernaussagen": 54,
    "staerkstes_dokument": "Protokoll in 60 Sekunden! - So geht es mit Copilot!",
    "datei": "copilot.md",
@@ -187,9 +187,9 @@
    "name": "Lizenzen",
    "typ": "thema",
    "slug": "lizenzen",
-   "dokumente": 61,
-   "kernaussagen": 48,
-   "staerkstes_dokument": "Wie stark schwanken die Kosten je Viewer, und woran liegt es?",
+   "dokumente": 62,
+   "kernaussagen": 49,
+   "staerkstes_dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
    "datei": "lizenzen.md",
    "landingpage": "../thema/lizenzen.html"
   },
@@ -205,6 +205,17 @@
    "landingpage": "../thema/github.html"
   },
   {
+   "id": "topic:ibcs",
+   "name": "IBCS",
+   "typ": "thema",
+   "slug": "ibcs",
+   "dokumente": 59,
+   "kernaussagen": 13,
+   "staerkstes_dokument": "IBCS-Trainer",
+   "datei": "ibcs.md",
+   "landingpage": "../thema/ibcs.html"
+  },
+  {
    "id": "tool:power-bi-desktop",
    "name": "Power BI Desktop",
    "typ": "tool",
@@ -216,26 +227,26 @@
    "landingpage": "../thema/power-bi-desktop.html"
   },
   {
-   "id": "topic:ibcs",
-   "name": "IBCS",
-   "typ": "thema",
-   "slug": "ibcs",
-   "dokumente": 58,
-   "kernaussagen": 12,
-   "staerkstes_dokument": "IBCS-Trainer",
-   "datei": "ibcs.md",
-   "landingpage": "../thema/ibcs.html"
-  },
-  {
    "id": "tool:power-query",
    "name": "Power Query",
    "typ": "tool",
    "slug": "power-query",
-   "dokumente": 57,
+   "dokumente": 58,
    "kernaussagen": 82,
    "staerkstes_dokument": "#006 · Power BI & Excel: Tabelle oder Tabellenblatt?",
    "datei": "power-query.md",
    "landingpage": "../thema/power-query.html"
+  },
+  {
+   "id": "topic:refresh",
+   "name": "Refresh",
+   "typ": "thema",
+   "slug": "refresh",
+   "dokumente": 57,
+   "kernaussagen": 12,
+   "staerkstes_dokument": "#010 · Import vs. DirectQuery vs. Direct Lake — was ist schneller?",
+   "datei": "refresh.md",
+   "landingpage": "../thema/refresh.html"
   },
   {
    "id": "tool:python",
@@ -249,26 +260,37 @@
    "landingpage": "../thema/python.html"
   },
   {
-   "id": "topic:refresh",
-   "name": "Refresh",
-   "typ": "thema",
-   "slug": "refresh",
-   "dokumente": 56,
-   "kernaussagen": 12,
-   "staerkstes_dokument": "#010 · Import vs. DirectQuery vs. Direct Lake — was ist schneller?",
-   "datei": "refresh.md",
-   "landingpage": "../thema/refresh.html"
-  },
-  {
    "id": "tool:semantic-model",
    "name": "Semantic Model",
    "typ": "tool",
    "slug": "semantic-model",
    "dokumente": 55,
-   "kernaussagen": 112,
-   "staerkstes_dokument": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
+   "kernaussagen": 114,
+   "staerkstes_dokument": "dwg cli in short: sketch once, get the report and the app",
    "datei": "semantic-model.md",
    "landingpage": "../thema/semantic-model.html"
+  },
+  {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "typ": "tool",
+   "slug": "warehouse",
+   "dokumente": 55,
+   "kernaussagen": 44,
+   "staerkstes_dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datei": "warehouse.md",
+   "landingpage": "../thema/warehouse.html"
+  },
+  {
+   "id": "tool:lakehouse",
+   "name": "Lakehouse",
+   "typ": "tool",
+   "slug": "lakehouse",
+   "dokumente": 54,
+   "kernaussagen": 66,
+   "staerkstes_dokument": "Starting with Microsft Fabric the Skills you need",
+   "datei": "lakehouse.md",
+   "landingpage": "../thema/lakehouse.html"
   },
   {
    "id": "topic:governance",
@@ -276,21 +298,10 @@
    "typ": "thema",
    "slug": "governance",
    "dokumente": 53,
-   "kernaussagen": 156,
-   "staerkstes_dokument": "Fabric-App-Werkzeugkette",
+   "kernaussagen": 161,
+   "staerkstes_dokument": "Fabric App Toolchain",
    "datei": "governance.md",
    "landingpage": "../thema/governance.html"
-  },
-  {
-   "id": "tool:lakehouse",
-   "name": "Lakehouse",
-   "typ": "tool",
-   "slug": "lakehouse",
-   "dokumente": 53,
-   "kernaussagen": 66,
-   "staerkstes_dokument": "Starting with Microsft Fabric the Skills you need",
-   "datei": "lakehouse.md",
-   "landingpage": "../thema/lakehouse.html"
   },
   {
    "id": "tool:notebook",
@@ -304,23 +315,12 @@
    "landingpage": "../thema/notebook.html"
   },
   {
-   "id": "tool:warehouse",
-   "name": "Warehouse",
-   "typ": "tool",
-   "slug": "warehouse",
-   "dokumente": 53,
-   "kernaussagen": 42,
-   "staerkstes_dokument": "#011 · Power BI ohne Fabric? Absolut!",
-   "datei": "warehouse.md",
-   "landingpage": "../thema/warehouse.html"
-  },
-  {
    "id": "topic:schulung",
    "name": "Schulung",
    "typ": "thema",
    "slug": "schulung",
-   "dokumente": 50,
-   "kernaussagen": 37,
+   "dokumente": 51,
+   "kernaussagen": 38,
    "staerkstes_dokument": "Forms + Power Automate = Feedback-Alarm!",
    "datei": "schulung.md",
    "landingpage": "../thema/schulung.html"
@@ -330,7 +330,7 @@
    "name": "Performance",
    "typ": "thema",
    "slug": "performance",
-   "dokumente": 49,
+   "dokumente": 50,
    "kernaussagen": 84,
    "staerkstes_dokument": "Realtalk zu Self Service mit Power BI",
    "datei": "performance.md",
@@ -342,7 +342,7 @@
    "typ": "tool",
    "slug": "custom-visuals",
    "dokumente": 48,
-   "kernaussagen": 53,
+   "kernaussagen": 54,
    "staerkstes_dokument": "#007 · Mehr als Balkendiagramme! Power BI kann das auch",
    "datei": "custom-visuals.md",
    "landingpage": "../thema/custom-visuals.html"
@@ -440,9 +440,9 @@
    "name": "Teams",
    "typ": "tool",
    "slug": "teams",
-   "dokumente": 37,
+   "dokumente": 38,
    "kernaussagen": 5,
-   "staerkstes_dokument": "Forms + Sharepoint + Powerautomate",
+   "staerkstes_dokument": "DatenWG Library",
    "datei": "teams.md",
    "landingpage": "../thema/teams.html"
   },
@@ -463,7 +463,7 @@
    "typ": "tool",
    "slug": "fabric-capacity",
    "dokumente": 34,
-   "kernaussagen": 92,
+   "kernaussagen": 93,
    "staerkstes_dokument": "BI Thinkers Talk nr.64",
    "datei": "fabric-capacity.md",
    "landingpage": "../thema/fabric-capacity.html"
@@ -473,8 +473,8 @@
    "name": "Self-Service BI",
    "typ": "thema",
    "slug": "self-service-bi",
-   "dokumente": 30,
-   "kernaussagen": 83,
+   "dokumente": 31,
+   "kernaussagen": 86,
    "staerkstes_dokument": "Realtalk zu Self Service mit Power BI",
    "datei": "self-service-bi.md",
    "landingpage": "../thema/self-service-bi.html"
@@ -500,6 +500,17 @@
    "staerkstes_dokument": "MockupKitchen: vom Whiteboard zur Power-BI-Seite",
    "datei": "tmdl.md",
    "landingpage": "../thema/tmdl.html"
+  },
+  {
+   "id": "tool:sharepoint",
+   "name": "SharePoint",
+   "typ": "tool",
+   "slug": "sharepoint",
+   "dokumente": 28,
+   "kernaussagen": 21,
+   "staerkstes_dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datei": "sharepoint.md",
+   "landingpage": "../thema/sharepoint.html"
   },
   {
    "id": "tool:azure",
@@ -535,17 +546,6 @@
    "landingpage": "../thema/deneb.html"
   },
   {
-   "id": "tool:sharepoint",
-   "name": "SharePoint",
-   "typ": "tool",
-   "slug": "sharepoint",
-   "dokumente": 26,
-   "kernaussagen": 19,
-   "staerkstes_dokument": "Forms + Sharepoint + Powerautomate",
-   "datei": "sharepoint.md",
-   "landingpage": "../thema/sharepoint.html"
-  },
-  {
    "id": "tool:directquery",
    "name": "DirectQuery",
    "typ": "tool",
@@ -568,6 +568,28 @@
    "landingpage": "../thema/strategie.html"
   },
   {
+   "id": "topic:migration",
+   "name": "Migration",
+   "typ": "thema",
+   "slug": "migration",
+   "dokumente": 23,
+   "kernaussagen": 19,
+   "staerkstes_dokument": "Fabric & Power BI Quarterly · 2026-2",
+   "datei": "migration.md",
+   "landingpage": "../thema/migration.html"
+  },
+  {
+   "id": "topic:mittelstand",
+   "name": "Mittelstand",
+   "typ": "thema",
+   "slug": "mittelstand",
+   "dokumente": 23,
+   "kernaussagen": 18,
+   "staerkstes_dokument": "27 Jahre in 10 Minuten - Peter Gluchowski beim Daten-WG Offsite",
+   "datei": "mittelstand.md",
+   "landingpage": "../thema/mittelstand.html"
+  },
+  {
    "id": "tool:mirroring",
    "name": "Mirroring",
    "typ": "tool",
@@ -579,26 +601,15 @@
    "landingpage": "../thema/mirroring.html"
   },
   {
-   "id": "topic:migration",
-   "name": "Migration",
+   "id": "topic:open-source",
+   "name": "Open Source",
    "typ": "thema",
-   "slug": "migration",
+   "slug": "open-source",
    "dokumente": 22,
-   "kernaussagen": 19,
-   "staerkstes_dokument": "Fabric & Power BI Quarterly · 2026-2",
-   "datei": "migration.md",
-   "landingpage": "../thema/migration.html"
-  },
-  {
-   "id": "topic:mittelstand",
-   "name": "Mittelstand",
-   "typ": "thema",
-   "slug": "mittelstand",
-   "dokumente": 22,
-   "kernaussagen": 18,
-   "staerkstes_dokument": "27 Jahre in 10 Minuten - Peter Gluchowski beim Daten-WG Offsite",
-   "datei": "mittelstand.md",
-   "landingpage": "../thema/mittelstand.html"
+   "kernaussagen": 3,
+   "staerkstes_dokument": "Wie stark schwanken die Kosten je Viewer, und woran liegt es?",
+   "datei": "open-source.md",
+   "landingpage": "../thema/open-source.html"
   },
   {
    "id": "topic:datenqualitat",
@@ -623,17 +634,6 @@
    "landingpage": "../thema/row-level-security.html"
   },
   {
-   "id": "topic:open-source",
-   "name": "Open Source",
-   "typ": "thema",
-   "slug": "open-source",
-   "dokumente": 21,
-   "kernaussagen": 3,
-   "staerkstes_dokument": "Wie stark schwanken die Kosten je Viewer, und woran liegt es?",
-   "datei": "open-source.md",
-   "landingpage": "../thema/open-source.html"
-  },
-  {
    "id": "tool:bookmarks",
    "name": "Bookmarks",
    "typ": "tool",
@@ -650,7 +650,7 @@
    "typ": "tool",
    "slug": "translytical-task-flows",
    "dokumente": 19,
-   "kernaussagen": 33,
+   "kernaussagen": 34,
    "staerkstes_dokument": "Sankey trifft IBCS-Wasserfall",
    "datei": "translytical-task-flows.md",
    "landingpage": "../thema/translytical-task-flows.html"
@@ -689,6 +689,17 @@
    "landingpage": "../thema/visual-calculations.html"
   },
   {
+   "id": "tool:tableau",
+   "name": "Tableau",
+   "typ": "tool",
+   "slug": "tableau",
+   "dokumente": 18,
+   "kernaussagen": 4,
+   "staerkstes_dokument": "Power BI vs. Qlik",
+   "datei": "tableau.md",
+   "landingpage": "../thema/tableau.html"
+  },
+  {
    "id": "topic:supply-chain",
    "name": "Supply Chain",
    "typ": "thema",
@@ -709,17 +720,6 @@
    "staerkstes_dokument": "Sicherheit & Betrieb der byDatenWG-Visuals",
    "datei": "zertifizierung.md",
    "landingpage": "../thema/zertifizierung.html"
-  },
-  {
-   "id": "tool:tableau",
-   "name": "Tableau",
-   "typ": "tool",
-   "slug": "tableau",
-   "dokumente": 17,
-   "kernaussagen": 4,
-   "staerkstes_dokument": "Power BI vs. Qlik",
-   "datei": "tableau.md",
-   "landingpage": "../thema/tableau.html"
   },
   {
    "id": "tool:field-parameters",
@@ -805,9 +805,20 @@
    "slug": "tabular-editor",
    "dokumente": 14,
    "kernaussagen": 7,
-   "staerkstes_dokument": "Fabric-App-Werkzeugkette",
+   "staerkstes_dokument": "Fabric App Toolchain",
    "datei": "tabular-editor.md",
    "landingpage": "../thema/tabular-editor.html"
+  },
+  {
+   "id": "tool:sql-server",
+   "name": "SQL Server",
+   "typ": "tool",
+   "slug": "sql-server",
+   "dokumente": 14,
+   "kernaussagen": 6,
+   "staerkstes_dokument": "Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric | Fabric Tutorial",
+   "datei": "sql-server.md",
+   "landingpage": "../thema/sql-server.html"
   },
   {
    "id": "tool:power-bi-service",
@@ -843,15 +854,15 @@
    "landingpage": "../thema/gateway.html"
   },
   {
-   "id": "tool:sql-server",
-   "name": "SQL Server",
+   "id": "tool:power-apps",
+   "name": "Power Apps",
    "typ": "tool",
-   "slug": "sql-server",
+   "slug": "power-apps",
    "dokumente": 13,
-   "kernaussagen": 6,
-   "staerkstes_dokument": "Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric | Fabric Tutorial",
-   "datei": "sql-server.md",
-   "landingpage": "../thema/sql-server.html"
+   "kernaussagen": 8,
+   "staerkstes_dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datei": "power-apps.md",
+   "landingpage": "../thema/power-apps.html"
   },
   {
    "id": "tool:calculation-groups",
@@ -865,17 +876,6 @@
    "landingpage": "../thema/calculation-groups.html"
   },
   {
-   "id": "tool:power-apps",
-   "name": "Power Apps",
-   "typ": "tool",
-   "slug": "power-apps",
-   "dokumente": 12,
-   "kernaussagen": 3,
-   "staerkstes_dokument": "Wie war die Daten-WG 2025? (Teil 1)",
-   "datei": "power-apps.md",
-   "landingpage": "../thema/power-apps.html"
-  },
-  {
    "id": "tool:copilot-studio",
    "name": "Copilot Studio",
    "typ": "tool",
@@ -885,6 +885,17 @@
    "staerkstes_dokument": "Forms + Power Automate = Feedback-Alarm!",
    "datei": "copilot-studio.md",
    "landingpage": "../thema/copilot-studio.html"
+  },
+  {
+   "id": "topic:karriere",
+   "name": "Karriere",
+   "typ": "thema",
+   "slug": "karriere",
+   "dokumente": 11,
+   "kernaussagen": 17,
+   "staerkstes_dokument": "From Oracle to Empathy",
+   "datei": "karriere.md",
+   "landingpage": "../thema/karriere.html"
   },
   {
    "id": "tool:power-bi-pro",
@@ -903,7 +914,7 @@
    "typ": "thema",
    "slug": "datenkultur",
    "dokumente": 10,
-   "kernaussagen": 47,
+   "kernaussagen": 51,
    "staerkstes_dokument": "Interview bei der TDWI München 2026 | Stefanie Welle und Dr. Christian Krug",
    "datei": "datenkultur.md",
    "landingpage": "../thema/datenkultur.html"
@@ -931,23 +942,12 @@
    "landingpage": "../thema/data-pipeline.html"
   },
   {
-   "id": "topic:karriere",
-   "name": "Karriere",
-   "typ": "thema",
-   "slug": "karriere",
-   "dokumente": 10,
-   "kernaussagen": 17,
-   "staerkstes_dokument": "Datenmodellierung ist Governance",
-   "datei": "karriere.md",
-   "landingpage": "../thema/karriere.html"
-  },
-  {
    "id": "topic:dashboard-design",
    "name": "Dashboard Design",
    "typ": "thema",
    "slug": "dashboard-design",
-   "dokumente": 8,
-   "kernaussagen": 80,
+   "dokumente": 9,
+   "kernaussagen": 82,
    "staerkstes_dokument": "So rettest du deine kaputte Power BI Theme Datei in 5 Minuten! | Power BI Tutorial",
    "datei": "dashboard-design.md",
    "landingpage": "../thema/dashboard-design.html"
@@ -997,6 +997,17 @@
    "landingpage": "../thema/sql-endpoint.html"
   },
   {
+   "id": "tool:data-agent",
+   "name": "Data Agent",
+   "typ": "tool",
+   "slug": "data-agent",
+   "dokumente": 7,
+   "kernaussagen": 10,
+   "staerkstes_dokument": "DatenWG Library",
+   "datei": "data-agent.md",
+   "landingpage": "../thema/data-agent.html"
+  },
+  {
    "id": "tool:paginated-reports",
    "name": "Paginated Reports",
    "typ": "tool",
@@ -1028,17 +1039,6 @@
    "staerkstes_dokument": "The Power of User Groups",
    "datei": "azure-maps.md",
    "landingpage": "../thema/azure-maps.html"
-  },
-  {
-   "id": "tool:data-agent",
-   "name": "Data Agent",
-   "typ": "tool",
-   "slug": "data-agent",
-   "dokumente": 6,
-   "kernaussagen": 10,
-   "staerkstes_dokument": "Microsoft Fabric End-to-End",
-   "datei": "data-agent.md",
-   "landingpage": "../thema/data-agent.html"
   },
   {
    "id": "tool:composite-models",
@@ -1118,6 +1118,17 @@
    "landingpage": "../thema/update.html"
   },
   {
+   "id": "tool:synapse",
+   "name": "Synapse",
+   "typ": "tool",
+   "slug": "synapse",
+   "dokumente": 3,
+   "kernaussagen": 2,
+   "staerkstes_dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datei": "synapse.md",
+   "landingpage": "../thema/synapse.html"
+  },
+  {
    "id": "tool:purview",
    "name": "Purview",
    "typ": "tool",
@@ -1137,17 +1148,6 @@
    "kernaussagen": 3,
    "staerkstes_dokument": "Microsoft Fabric End-to-End",
    "datei": "azure-data-factory.md",
-   "landingpage": ""
-  },
-  {
-   "id": "tool:synapse",
-   "name": "Synapse",
-   "typ": "tool",
-   "slug": "synapse",
-   "dokumente": 2,
-   "kernaussagen": 2,
-   "staerkstes_dokument": "Microsoft Fabric End-to-End",
-   "datei": "synapse.md",
    "landingpage": ""
   }
  ]

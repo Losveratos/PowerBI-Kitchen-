@@ -3,7 +3,7 @@ id: "tool:tmdl"
 name: "TMDL"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 28
 kernaussagen: 34
@@ -92,13 +92,13 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [MockupKitchen: vom Whiteboard zur Power-BI-Seite](https://datenwgknowledgekitchen.com/mockupkitchen-post.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Was%20wir%20gebaut%20haben) · [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Neu%20in%20v0.15.0) · [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Ausprobieren%20und%20widersprechen) |
 | [Daten-WG Life-Update \| Fabric Architekturen](https://www.youtube.com/watch?v=J-lN5JN-F5I) | 2026-08-01 | kernaussagen+zeitstempel | [25:07](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=1507s) · [43:40](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=2620s) · [45:13](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=2713s) |
 | [A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de) | 2026-12-05 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Gleicher%20Befehl%2C%20gleiches%20Ergebnis) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Sechs%20Fragen%2C%20dann%20Felder%20aus%20dem%20Modell%20auf%20ein%20Template) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Das%20Modell%20beantwortet%20die%20Fragen.%20Die%20App%20zeichnet%20sie%20nur.) |
-| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=1%20%C2%B7%20In%20Claude) |
 | [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=1%20%C2%B7%20In%20Claude) |
+| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=1%20%C2%B7%20In%20Claude) |
 | [dwg cli: Fabric App und Power-BI-Bericht aus einer App-Spec](https://datenwgknowledgekitchen.com/dwg-cli.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli.html) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=Was%20Claude%20mit%20dem%20Plugin%20kann) |
 | [dwg cli · A Fabric App and a Power BI report from one app spec](https://datenwgknowledgekitchen.com/dwg-cli_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=What%20Claude%20can%20do%20with%20the%20plugin) |
 | [MockupKitchen](https://datenwgknowledgekitchen.com/mockup-kitchen.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockup-kitchen.html#:~:text=Kennzahlen-Steckbrief) · [Abschnitt](https://datenwgknowledgekitchen.com/mockup-kitchen.html#:~:text=Datenmodell) |
-| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
+| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Power BI on Claude](https://datenwgknowledgekitchen.com/power-bi-on-claude.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=%C3%9Cbergeben) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=DataViz%20World%20Champs%2C%20ohne%20Power%20BI%20Desktop) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Modell%20als%20Text) |
 | [Zwei Zeilen, und Claude baut Bericht und App: dwg als Plugin für Claude Code](https://datenwgknowledgekitchen.com/dwg-plugin-post.html) | 2026-12-11 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Die%20Werkzeugkette) |
 | [Unboxing MCP Server for Power BI Modelling](https://www.youtube.com/watch?v=iinfiHxznOU) | 2025-12-01 | kernaussagen+zeitstempel | [04:39](https://www.youtube.com/watch?v=iinfiHxznOU&t=279s) · [28:36](https://www.youtube.com/watch?v=iinfiHxznOU&t=1716s) · [41:19](https://www.youtube.com/watch?v=iinfiHxznOU&t=2479s) |
@@ -115,8 +115,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?](https://datenwgknowledgekitchen.com/visual-standards-rechner.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Voreinstellungen%20%28Auswahl%2C%20min%20%C2%B7%20wahrscheinlich%20%C2%B7%20max%29) |
 | [3 Jahre Fabric und 11 Dinge, die ich gelernt habe \| Daten-WG Podcast mit Artur König](https://www.youtube.com/watch?v=WoL_n4zHoF8) | 2026-12-01 | nur-metadaten | — |
 | [Power BI Update Juli 2026](https://www.youtube.com/watch?v=7xYgX6lWhuQ) | 2026-07-01 | nur-zeitstempel | — |
-| [Power BI Deep Dive: DAX UDF + TMDL](https://www.youtube.com/watch?v=0FPA1k5YiTs) | 2025-10-01 | kernaussagen+zeitstempel | — |
 | [TMDL Magie: Multi Parameter Tabelle - Feldparameter Next Level! \| Power BI Tutorial](https://www.youtube.com/watch?v=sShNdgnHjr4) | 2025-10-01 | nur-zeitstempel | — |
+| [Power BI Deep Dive: DAX UDF + TMDL](https://www.youtube.com/watch?v=0FPA1k5YiTs) | 2025-10-01 | kernaussagen+zeitstempel | — |
 
 ## Hinweise
 

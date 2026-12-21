@@ -4,15 +4,15 @@
  "typ": "thema",
  "slug": "ibcs",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/ibcs.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/ibcs.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/ibcs.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/ibcs.json",
- "dokumente_gesamt": 58,
- "kernaussagen_gesamt": 12,
- "mit_kernaussagen": 9,
+ "dokumente_gesamt": 59,
+ "kernaussagen_gesamt": 13,
+ "mit_kernaussagen": 10,
  "aliase": [
   "Hichert",
   "Semantic Notation",
@@ -240,6 +240,15 @@
    "aussage": "Die Funktion \"Fix IBCS Variance Chart\" des Fixers fügt automatisiert rund 175 Measures für Labels, Deltas und Arrow-Bars in das Semantic Model ein."
   },
   {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 863,
+   "zeit": "14:23",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=863s",
+   "aussage": "Alexander Arvidsson vermutet, dass Teile Europas auch wegen der bankengetriebenen Finanzierung eher IBCS-orientiert und finanzgetrieben berichten, die USA eher marketing- und vertriebsgetrieben."
+  },
+  {
    "typ": "Fakt",
    "dokument": "10 Jahre Power BI",
    "dokument_id": "yt:ZaDd1uxeLbI",
@@ -359,31 +368,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post",
-   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.583,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20das%20%2Asinnvoll%20ist%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20wir%20auf%20%2AStandards%2A%20setzen",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20wir%20auf%20%2AStandards%2A%20setzen",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post_en",
    "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
    "datum": "2026-10-06",
@@ -404,6 +388,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Why%20we%20rely%20on%20%2Astandards%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post",
+   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.583,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20das%20%2Asinnvoll%20ist%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20wir%20auf%20%2AStandards%2A%20setzen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20wir%20auf%20%2AStandards%2A%20setzen",
      "sekunde": null
     }
    ]
@@ -484,31 +493,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette",
-   "titel": "Fabric-App-Werkzeugkette",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.429,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Warum%20so",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette_en",
    "titel": "Fabric App Toolchain",
    "datum": "2026-11-27",
@@ -534,21 +518,26 @@
    ]
   },
   {
-   "id": "page:dwg-cli-einstieg",
-   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
-   "datum": "2026-12-09",
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
    "abdeckung": "nur-text",
-   "anteil": 0.4,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
+   "anteil": 0.429,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Gleiche%20Zahlen%2C%20gleiches%20Bild",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Warum%20so",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Einordnen",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
      "sekunde": null
     }
    ]
@@ -569,6 +558,26 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=See%20the%20whole%20chain",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli-einstieg",
+   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.4,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Gleiche%20Zahlen%2C%20gleiches%20Bild",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Einordnen",
      "sekunde": null
     }
    ]
@@ -769,31 +778,6 @@
    ]
   },
   {
-   "id": "page:dwg-cli_en",
-   "titel": "dwg cli · A Fabric App and a Power BI report from one app spec",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.231,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=One%20description%20instead%20of%20two%20manual%20jobs",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Early%20preview",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Context",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli",
    "titel": "dwg cli: Fabric App und Power-BI-Bericht aus einer App-Spec",
    "datum": "2026-12-09",
@@ -814,6 +798,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=Einordnung",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli_en",
+   "titel": "dwg cli · A Fabric App and a Power BI report from one app spec",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.231,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=One%20description%20instead%20of%20two%20manual%20jobs",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Early%20preview",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Context",
      "sekunde": null
     }
    ]
@@ -1385,6 +1394,21 @@
      "label": "17:36",
      "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1056s",
      "sekunde": 1056
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.032,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "14:05",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=845s",
+     "sekunde": 845
     }
    ]
   },

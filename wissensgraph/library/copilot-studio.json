@@ -4,7 +4,7 @@
  "typ": "tool",
  "slug": "copilot-studio",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/copilot-studio.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/copilot-studio.html",
@@ -135,21 +135,6 @@
    ]
   },
   {
-   "id": "page:kitchencoach_en",
-   "titel": "KitchenCoach: Learn Power BI with your own data",
-   "datum": "2026-12-04",
-   "abdeckung": "nur-text",
-   "anteil": 0.167,
-   "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:kitchencoach",
    "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
    "datum": "2026-12-04",
@@ -160,6 +145,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:kitchencoach_en",
+   "titel": "KitchenCoach: Learn Power BI with your own data",
+   "datum": "2026-12-04",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html",
      "sekunde": null
     }
    ]

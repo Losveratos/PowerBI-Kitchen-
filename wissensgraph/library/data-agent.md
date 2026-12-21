@@ -3,9 +3,9 @@ id: "tool:data-agent"
 name: "Data Agent"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 6
+dokumente: 7
 kernaussagen: 10
 mit_kernaussagen: 3
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/data-agent.html"
@@ -31,7 +31,7 @@ Fabric Data Agent, Data Agents
 | --- | --- | --- | --- | --- |
 | [Semantic Model](semantic-model.md) | Data Agent setzt-voraus Semantic Model | automatisch extrahiert, Quellenstelle vorhanden | „Data Agents klassische Fabric Data Agents ... basierend auf den bereits bestehenden Möglichkeiten wie semantischen Modellen z.B. an der Stelle als Kernfeature zu arbeiten“ (Fabric & Power BI Quarterly · 2026-1, 2026-01) | 4 |
 | [KI](ki.md) | Data Agent und KI im selben Segment | Heuristik, gezählt |  | 26 |
-| [Microsoft Fabric](microsoft-fabric.md) | Data Agent und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 23 |
+| [Microsoft Fabric](microsoft-fabric.md) | Data Agent und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 24 |
 | [Copilot](copilot.md) | Data Agent und Copilot im selben Segment | Heuristik, gezählt |  | 19 |
 | [Power BI](power-bi.md) | Data Agent und Power BI im selben Segment | Heuristik, gezählt |  | 15 |
 | [Fabric Capacity](fabric-capacity.md) | Data Agent und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 12 |
@@ -66,6 +66,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
+| [DatenWG Library](https://datenwgknowledgekitchen.com/wissensgraph/) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/wissensgraph/) |
 | [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Workload-Landkarte%20%28Stand%20November%202026%29) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20wichtigsten%20Regeln%20%28Stand%20November%202026%29) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Snippet%20%C2%B7%20gehosteten%20Authoring-Server%20%28Preview%29%20in%20VS%20Code%20eintragen) |
 | [Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools](https://www.youtube.com/watch?v=d3HdhRe_nK8) | 2026-06-01 | kernaussagen+zeitstempel | [16:05](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=965s) · [21:35](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=1295s) |
 | [Fabric & Power BI Quarterly · 2026-1](https://www.youtube.com/watch?v=TYp5xCAU2AU) | 2026-01-01 | kernaussagen+zeitstempel | [28:14](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=1694s) · [35:19](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=2119s) |

@@ -3,11 +3,11 @@ id: "topic:ki"
 name: "KI"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 149
-kernaussagen: 205
-mit_kernaussagen: 52
+dokumente: 150
+kernaussagen: 208
+mit_kernaussagen: 53
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/ki.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/ki.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/ki.md"
@@ -37,20 +37,20 @@ AI, Künstliche Intelligenz, LLM, ChatGPT, Claude, GPT, Agenten, Agent, Machine 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
 | [Semantic Model](semantic-model.md) | KI setzt-voraus Semantic Model | automatisch extrahiert, Quellenstelle vorhanden | „semantisches Modell, was ein Unternehmen haben“ (Mensch bleiben, wenn Power BI geht, 2025-11) | 46 |
-| [Power BI](power-bi.md) | KI und Power BI im selben Segment | Heuristik, gezählt |  | 234 |
-| [Microsoft Fabric](microsoft-fabric.md) | KI und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 192 |
-| [Visualisierung](visualisierung.md) | KI und Visualisierung im selben Segment | Heuristik, gezählt |  | 160 |
+| [Power BI](power-bi.md) | KI und Power BI im selben Segment | Heuristik, gezählt |  | 235 |
+| [Microsoft Fabric](microsoft-fabric.md) | KI und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 194 |
+| [Visualisierung](visualisierung.md) | KI und Visualisierung im selben Segment | Heuristik, gezählt |  | 161 |
 | [Reporting](reporting.md) | KI und Reporting im selben Segment | Heuristik, gezählt |  | 158 |
-| [Copilot](copilot.md) | KI und Copilot im selben Segment | Heuristik, gezählt |  | 102 |
+| [Copilot](copilot.md) | KI und Copilot im selben Segment | Heuristik, gezählt |  | 104 |
 | [Daten-WG](daten-wg.md) | KI und Daten-WG im selben Segment | Heuristik, gezählt |  | 66 |
 | [IBCS](ibcs.md) | KI und IBCS im selben Segment | Heuristik, gezählt |  | 61 |
 | [Performance](performance.md) | KI und Performance im selben Segment | Heuristik, gezählt |  | 59 |
 | [Lizenzen](lizenzen.md) | KI und Lizenzen im selben Segment | Heuristik, gezählt |  | 56 |
 | [DAX](dax.md) | KI und DAX im selben Segment | Heuristik, gezählt |  | 51 |
-| [Sicherheit](sicherheit.md) | KI und Sicherheit im selben Segment | Heuristik, gezählt |  | 49 |
+| [Sicherheit](sicherheit.md) | KI und Sicherheit im selben Segment | Heuristik, gezählt |  | 50 |
+| [Datenmodellierung](datenmodellierung.md) | KI und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 48 |
 | [Git](git.md) | KI und Git im selben Segment | Heuristik, gezählt |  | 48 |
-| [Datenmodellierung](datenmodellierung.md) | KI und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 47 |
-| [PBIP](pbip.md) | KI und PBIP im selben Segment | Heuristik, gezählt |  | 47 |
+| [Excel](excel.md) | KI und Excel im selben Segment | Heuristik, gezählt |  | 47 |
 
 ## Kernaussagen
 
@@ -223,10 +223,13 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Fakt | Power BI Deep Dive: DAX UDF + TMDL | 2025-10 | 18:37 | auf die Sekunde | Die Schrittweite der Histogramm-Funktion wurde zunächst über eine unübersichtliche Switch-Anweisung gelöst und später auf Vorschlag von ChatGPT per Potenz und Logarithmus verallgemeinert. | [▶](https://www.youtube.com/watch?v=0FPA1k5YiTs&t=1117s) |
 | Meinung | The Power of User Groups | 2025-10 | 23:13 | auf die Sekunde | Im Gespräch wird eingeschätzt, dass Copilot zum jetzigen Zeitpunkt und in naher Zukunft nicht jede erdenkliche Visualisierung erstellt und das Power-BI-Frontend ersetzt; die weitere Entwicklung sei offen. | [▶](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1393s) |
 | Warnung | Power BI Deep Dive: DAX UDF + TMDL | 2025-10 | 31:58 | auf die Sekunde | Von ChatGPT vorgeschlagener Code darf nicht blind übernommen werden: Die generierte Rundungslogik lieferte falsche Schrittweiten und musste geprüft werden. | [▶](https://www.youtube.com/watch?v=0FPA1k5YiTs&t=1918s) |
+| Fakt | From Oracle to Empathy | 2025-09 | 03:49 | auf die Sekunde | Selbst moderne KI-Tools können nach Alexander Arvidssons Erfahrung sehr irreführende Balkendiagramme erstellen. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=229s) |
 | Fakt | BI Thinkers Talk nr.67 | 2025-09 | 22:55 | auf die Sekunde | Rui Romano zeigte auf der FabCon, wie ein MCP-Server zusammen mit selbst geschriebenen Instruktions-Dokumenten genutzt wird, um per KI-Agent automatisch ein semantisches Modell samt Bericht generieren zu lassen. | [▶](https://www.youtube.com/watch?v=G8s96sHUHac&t=1375s) |
 | Fakt | BI Thinkers Talk nr.67 | 2025-09 | 24:50 | Abschnittsanfang | Dem KI-Agenten wurden bei der Modellgenerierung explizite Vorgaben mitgegeben, darunter das Vermeiden von Snowflake-Dimensionen, Beziehungen möglichst in eine Richtung und geschäftsfreundliche statt technische Tabellennamen. | [▶](https://www.youtube.com/watch?v=G8s96sHUHac&t=1490s) |
 | Fakt | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 26:02 | auf die Sekunde | In Schulungen für Fachbereiche lernen Teilnehmende, mit ChatGPT aus M-Code Notebooks zu erstellen, um bei größeren Unternehmen Kapazität zu sparen. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=1562s) |
 | Empfehlung | BI Thinkers Talk nr.67 | 2025-09 | 29:33 | Abschnittsanfang | Für sich wiederholende Aufgaben wie Suchen-und-Ersetzen über ein ganzes Projekt sollte die KI besser ein wiederverwendbares Skript, etwa in Python, generieren, statt jede Datei einzeln direkt durch die KI anpassen zu lassen, um Copilot-Credits zu sparen. | [▶](https://www.youtube.com/watch?v=G8s96sHUHac&t=1773s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 43:50 | auf die Sekunde | LLMs in ihrer jetzigen Form werden nach Einschätzung von Alexander Arvidsson keine guten Dashboards und Berichte erstellen können. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2630s) |
+| Warnung | From Oracle to Empathy | 2025-09 | 45:05 | auf die Sekunde | Ohne gutes Datenmodell lässt sich auch mit KI-Abfragen kaum Information aus dem Modell holen. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2705s) |
 | Fakt | Mythos Data Vault und richtig große Modelle | 2025-07 | 07:14 | auf die Sekunde | Bei Änderungen an Quellsystemen kann ein Data-Vault-Automatisierungssystem im Moment nur bei sogenannten Non-Breaking-Changes automatisch reagieren, bei Breaking Changes muss noch ein Mensch eingreifen. | [▶](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=434s) |
 | Fakt | BI Thinkers Talk nr.64 | 2025-07 | 11:19 | auf die Sekunde | Im Video wird beschrieben, dass man einer KI über MCP-Server (Model Context Protocol) zusätzliche Informationen wie Handbücher als Kontext geben kann. | [▶](https://www.youtube.com/watch?v=4VVNDNusq4U&t=679s) |
 | Meinung | BI Thinkers Talk nr.64 | 2025-07 | 12:38 | auf die Sekunde | In einer Cursor-ähnlichen KI-Umgebung agiert die generative KI wie ein Junior Consultant, der Code schreibt, ausführt und bei Fehlern selbst anpasst. | [▶](https://www.youtube.com/watch?v=4VVNDNusq4U&t=758s) |
@@ -299,17 +302,17 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Data Projects like Iron Man [AI dubbed]](https://www.youtube.com/watch?v=svytHaNMTf0) | 2025-04-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=svytHaNMTf0&t=0s) · [01:33](https://www.youtube.com/watch?v=svytHaNMTf0&t=93s) · [03:10](https://www.youtube.com/watch?v=svytHaNMTf0&t=190s) |
 | [MockupKitchen byDatenWG — Documentation](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html) | 2026-12-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=11%20%C2%B7%20MockupKitchen%20with%20Claude%20%28Claude%20app%29) · [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=Spec%20%26%20deploy) · [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=02%20%C2%B7%20Getting%20started) |
 | [MockupKitchen: vom Whiteboard zur Power-BI-Seite](https://datenwgknowledgekitchen.com/mockupkitchen-post.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Was%20wir%20gebaut%20haben) · [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Was%20man%20damit%20macht) · [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Wie%20es%20entstanden%20ist) |
-| [Ist KI das neue Papier, und Markdown der neue Stift?](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum.html) · [Abschnitt](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum.html#:~:text=M%C3%BCssen%20wir%20Prototyping%20%2Aneu%20denken%3F%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum.html#:~:text=LinkedIn-Post%20%C2%B7%20Original%20%28EN%29) |
 | [Is AI the New Paper — and Markdown the New Pen?](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum_en.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum_en.html#:~:text=Do%20we%20have%20to%20%2Arethink%20prototyping%3F%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum_en.html#:~:text=LinkedIn%20post%20%C2%B7%20Original%20%28EN%29) |
-| [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Wie%20wir%20es%20gebaut%20haben%3A%20%2Aein%20Playbook%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=4%20%C2%B7%20Bauen%2C%20testen%2C%20deployen%20%E2%80%94%20Claude%20Code%20%C2%B7%20Rayfin%20CLI) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20wir%20auf%20%2AStandards%2A%20setzen) |
+| [Ist KI das neue Papier, und Markdown der neue Stift?](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum.html) · [Abschnitt](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum.html#:~:text=M%C3%BCssen%20wir%20Prototyping%20%2Aneu%20denken%3F%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/prototyping-pnl-treiberbaum.html#:~:text=LinkedIn-Post%20%C2%B7%20Original%20%28EN%29) |
 | [Fabric Apps on Power BI's Home Turf: Sales and Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=How%20we%20built%20it%3A%20%2Aa%20playbook%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=4%20%C2%B7%20Build%2C%20test%2C%20deploy%20%E2%80%94%20Claude%20Code%20%C2%B7%20Rayfin%20CLI) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Why%20we%20rely%20on%20%2Astandards%2A) |
+| [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Wie%20wir%20es%20gebaut%20haben%3A%20%2Aein%20Playbook%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=4%20%C2%B7%20Bauen%2C%20testen%2C%20deployen%20%E2%80%94%20Claude%20Code%20%C2%B7%20Rayfin%20CLI) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20wir%20auf%20%2AStandards%2A%20setzen) |
 | [Power BI on Claude](https://datenwgknowledgekitchen.com/power-bi-on-claude.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Warum%20Kochtechnik%20und%20nicht%20Werkzeug) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Was%20Agentic%20Power%20BI%20Development%20bedeutet) |
 | [BI Thinkers Talk nr.83](https://www.youtube.com/watch?v=sR9tv-X0Pd0) | 2026-10-01 | kernaussagen+zeitstempel | [06:21](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=381s) · [41:29](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2489s) · [45:00](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2700s) |
 | [BI Thinkers Talk nr.82](https://www.youtube.com/watch?v=xVdorwCzKI8) | 2026-09-01 | kernaussagen+zeitstempel | [11:42](https://www.youtube.com/watch?v=xVdorwCzKI8&t=702s) · [14:55](https://www.youtube.com/watch?v=xVdorwCzKI8&t=895s) · [1:00:16](https://www.youtube.com/watch?v=xVdorwCzKI8&t=3616s) |
 | [Von Patronen zu Prozessen](https://www.youtube.com/watch?v=0cHtxIm7fVw) | 2025-08-01 | nur-zeitstempel | [12:35](https://www.youtube.com/watch?v=0cHtxIm7fVw&t=755s) · [14:01](https://www.youtube.com/watch?v=0cHtxIm7fVw&t=841s) · [17:12](https://www.youtube.com/watch?v=0cHtxIm7fVw&t=1032s) |
 | [Von Patronen zu Prozessen (nur Ton)](https://www.youtube.com/watch?v=s3CveEVoDvo) | 2025-07-01 | kernaussagen+zeitstempel | [12:35](https://www.youtube.com/watch?v=s3CveEVoDvo&t=755s) · [14:01](https://www.youtube.com/watch?v=s3CveEVoDvo&t=841s) · [17:12](https://www.youtube.com/watch?v=s3CveEVoDvo&t=1032s) |
 
-40 von 149 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/ki.json).
+40 von 150 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/ki.json).
 
 ## Hinweise
 

@@ -3,11 +3,11 @@ id: "tool:custom-visuals"
 name: "Custom Visuals"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 48
-kernaussagen: 53
-mit_kernaussagen: 18
+kernaussagen: 54
+mit_kernaussagen: 19
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/custom-visuals.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/custom-visuals.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/custom-visuals.md"
@@ -54,6 +54,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
 | Fakt | Power BI Update Dezember 2026 | 2026-12 | 09:00 | auf die Sekunde | Deneb ist kostenlos, bietet viel Flexibilität und ist Microsoft-zertifiziert, ohne dass externer Code oder Bibliotheken nötig sind. | [▶](https://www.youtube.com/watch?v=J5icBryGz8w&t=540s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:18 | auf die Sekunde | Je nach Lösung wird zusätzlich eine Fabric-Lizenz für Planning und möglicherweise Visuals von Drittanbietern benötigt. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=18s) |
 | Fakt | BI Thinkers Talk nr.83 | 2026-10 | 29:15 | auf die Sekunde | Auf der FabCon wurde ein neues Core Visual angekündigt: ein Gantt Chart. | [▶](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1755s) |
 | Fakt | BI Thinkers Talk nr.80 | 2026-07 | 03:03 | auf die Sekunde | Mehrere Deneb-Visuals auf einer Seite führten in einem Kundenfall zu langer Initialisierungszeit in Power BI, was der Anlass war, ein eigenes Custom Visual zu bauen. | [▶](https://www.youtube.com/watch?v=tXBcz_b1PQc&t=183s) |
 | Fakt | BI Thinkers Talk nr.80 | 2026-07 | 03:53 | auf die Sekunde | ChartKitchen byDatenWG wurde mit Hilfe von Claude entwickelt und ist aus HTML-Vorlagen des Chart-Builders entstanden. | [▶](https://www.youtube.com/watch?v=tXBcz_b1PQc&t=233s) |
@@ -129,8 +130,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [KitchenCoach: Learn Power BI with your own data](https://datenwgknowledgekitchen.com/kitchencoach_en.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html) |
 | [BI Thinkers Talk nr.80](https://www.youtube.com/watch?v=tXBcz_b1PQc) | 2026-07-01 | kernaussagen+zeitstempel | [03:18](https://www.youtube.com/watch?v=tXBcz_b1PQc&t=198s) · [43:57](https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2637s) · [47:20](https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2840s) |
 | [BI Thinkers Talk n.72](https://www.youtube.com/watch?v=luk4S4ukKmg) | 2026-01-01 | kernaussagen+zeitstempel | [10:52](https://www.youtube.com/watch?v=luk4S4ukKmg&t=652s) · [12:30](https://www.youtube.com/watch?v=luk4S4ukKmg&t=750s) · [20:44](https://www.youtube.com/watch?v=luk4S4ukKmg&t=1244s) |
-| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
+| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?](https://datenwgknowledgekitchen.com/visual-standards-rechner.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.12%20%28Paket%20C2%29%3A%20sieben%20Anforderungen%2C%20sechs%20Red%20Flags%2C%20vier%20neue%20Ausgaben) · [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.12%20%28Paket%20C2%29%3A%20sieben%20Anforderungen%2C%20sechs%20Red%20Flags%2C%20vier%20neue%20Ausgaben) · [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Klickpfad%20im%20Detail) |
 | [MockupKitchen: vom Whiteboard zur Power-BI-Seite](https://datenwgknowledgekitchen.com/mockupkitchen-post.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Neu%20in%20v0.4) |
 | [Ein Jahr KI-gestützte Entwicklung: Was belegbar ist](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html) | 2026-12-20 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=6.4%20Governance%20und%20Sicherheit) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=7%20%C2%B7%20Die%20Thesen%20vom%20Juli%20im%20Test) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=9%20%C2%B7%20Was%20sich%20seit%20dem%20Anfang%20ver%C3%A4ndert%20hat) |
@@ -138,8 +139,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Power BI on Claude](https://datenwgknowledgekitchen.com/power-bi-on-claude.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Power%20BI%20on%20Claude%20%C2%B7%20Menu) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Die%20Daten-WG) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Eigene%20Werkzeuge) |
 | [A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de) | 2026-12-05 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Gleicher%20Befehl%2C%20gleiches%20Ergebnis) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Die%20Notation%20geh%C3%B6rt%20dem%20Visual%2C%20nicht%20dem%20Prompt) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Dieselbe%20Kachel%2C%20in%20der%20App%20und%20in%20Power%20BI) |
 | [Was ist Self-Service und warum ist das so schwer?](https://www.youtube.com/watch?v=EVsJ6zyGUWc) | — | kernaussagen+zeitstempel | [05:13](https://www.youtube.com/watch?v=EVsJ6zyGUWc&t=313s) · [12:51](https://www.youtube.com/watch?v=EVsJ6zyGUWc&t=771s) · [14:10](https://www.youtube.com/watch?v=EVsJ6zyGUWc&t=850s) |
-| [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Wie%20wir%20es%20gebaut%20haben%3A%20%2Aein%20Playbook%2A) |
 | [Fabric Apps on Power BI's Home Turf: Sales and Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=How%20we%20built%20it%3A%20%2Aa%20playbook%2A) |
+| [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Wie%20wir%20es%20gebaut%20haben%3A%20%2Aein%20Playbook%2A) |
 | [MockupKitchen byDatenWG — Documentation](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html) | 2026-12-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=05%20%C2%B7%20Visuals%2C%20fields%20and%20model) · [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=From%20the%20gallery) |
 | [Power BI Update August 2026](https://www.youtube.com/watch?v=GWCHNmLs72M) | 2026-08-01 | nur-zeitstempel | [00:49](https://www.youtube.com/watch?v=GWCHNmLs72M&t=49s) |
 | [Fabric & Power BI Quarterly · 2025 Q3](https://www.youtube.com/watch?v=lZvpCBMKASM) | — | kernaussagen+zeitstempel | [07:46](https://www.youtube.com/watch?v=lZvpCBMKASM&t=466s) · [28:24](https://www.youtube.com/watch?v=lZvpCBMKASM&t=1704s) |

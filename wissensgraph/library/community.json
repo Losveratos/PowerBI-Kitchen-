@@ -4,13 +4,13 @@
  "typ": "thema",
  "slug": "community",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/community.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/community.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/community.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/community.json",
- "dokumente_gesamt": 68,
+ "dokumente_gesamt": 69,
  "kernaussagen_gesamt": 64,
  "mit_kernaussagen": 26,
  "aliase": [
@@ -27,9 +27,18 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 42,
+   "gemeinsame_segmente": 43,
    "beleg": "",
    "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 28,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
   },
   {
    "id": "topic:ki",
@@ -39,15 +48,6 @@
    "gemeinsame_segmente": 27,
    "beleg": "",
    "datei": "ki.md"
-  },
-  {
-   "id": "tool:microsoft-fabric",
-   "name": "Microsoft Fabric",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 26,
-   "beleg": "",
-   "datei": "microsoft-fabric.md"
   },
   {
    "id": "topic:daten-wg",
@@ -108,7 +108,7 @@
    "name": "Datenmodellierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
+   "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "datenmodellierung.md"
   },
@@ -117,7 +117,7 @@
    "name": "Excel",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
+   "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "excel.md"
   },
@@ -1439,6 +1439,26 @@
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Management%20Summary",
      "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.065,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "30:31",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1831s",
+     "sekunde": 1831
+    },
+    {
+     "label": "36:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2160s",
+     "sekunde": 2160
     }
    ]
   },

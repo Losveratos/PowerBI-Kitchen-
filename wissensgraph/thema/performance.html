@@ -50,7 +50,7 @@ footer { color:var(--soft); font-size:.85rem; margin-top:18px; }
 <h1>Performance</h1>
 <p class="lead">Mehrere Deneb-Visuals auf einer Seite führten in einem Kundenfall zu langer Initialisierungszeit in Power BI, was der Anlass war, ein eigenes Custom Visual zu bauen. (Stand 2026-07) Der verbesserte Code rechnet auch bei fast 160 Millionen Zeilen schnell, während der alte Code wegen fehlenden Speichers abbricht. (Stand 2023-01) Die Kategorie Andere im Performance Analyzer lässt sich nur durch weniger Visuals verkürzen; optimieren kann man nur die DAX-Abfragezeit. (Stand 2023-01)</p>
 <div class="btns"><a class="btn" href="../#n=topic%3Aperformance">In der Library öffnen</a><a class="btn" href="../graph.html#n=topic%3Aperformance&amp;f=topic%3Aperformance">Im Graph öffnen</a></div>
-<p class="meta">49 Dokumente · 84 Kernaussagen · Stand 2026-12-21 · Build 20261221-1535</p>
+<p class="meta">50 Dokumente · 84 Kernaussagen · Stand 2026-12-21 · Build 20261221-1811</p>
 <h2>Aliase</h2>
 <p><span class="tag">Performanz</span> <span class="tag">Optimierung</span> <span class="tag">Ladezeit</span> <span class="tag">langsam</span> <span class="tag">schnell</span></p>
 <h2>Kernaussagen</h2>
@@ -127,6 +127,7 @@ footer { color:var(--soft); font-size:.85rem; margin-top:18px; }
 <li><a href="https://www.youtube.com/watch?v=bt81POE-9Ig">Daten-WG Deep Dive Financial Reporting - part 6</a><span class="meta quote">2025-08-01 · kernaussagen+zeitstempel · <a href="https://www.youtube.com/watch?v=bt81POE-9Ig&amp;t=702s">11:42</a> · <a href="https://www.youtube.com/watch?v=bt81POE-9Ig&amp;t=897s">14:57</a> · <a href="https://www.youtube.com/watch?v=bt81POE-9Ig&amp;t=1003s">16:43</a></span></li>
 <li><a href="https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html">Power BI von A bis Z</a><span class="meta quote">2026-05-15 · nur-text · <a href="https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Wichtig%3A%20RLS%20gilt%20nur%20f%C3%BCr%20Viewer">Abschnitt</a> · <a href="https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Storage%20Engine%20vs.%20Formula%20Engine">Abschnitt</a> · <a href="https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Optimierungs-Checkliste">Abschnitt</a></span></li>
 <li><a href="https://www.youtube.com/watch?v=232JhS9vbQ0">Daten-WG Deep Dive Financial Reporting - part 7</a><span class="meta quote">2025-09-01 · kernaussagen+zeitstempel · <a href="https://www.youtube.com/watch?v=232JhS9vbQ0&amp;t=96s">01:36</a> · <a href="https://www.youtube.com/watch?v=232JhS9vbQ0&amp;t=324s">05:24</a> · <a href="https://www.youtube.com/watch?v=232JhS9vbQ0&amp;t=1530s">25:30</a></span></li>
+<li><a href="https://www.youtube.com/watch?v=1yuQVABBrNs">From Oracle to Empathy</a><span class="meta quote">2025-09-01 · kernaussagen+zeitstempel · <a href="https://www.youtube.com/watch?v=1yuQVABBrNs&amp;t=940s">15:40</a> · <a href="https://www.youtube.com/watch?v=1yuQVABBrNs&amp;t=1426s">23:46</a> · <a href="https://www.youtube.com/watch?v=1yuQVABBrNs&amp;t=1500s">25:00</a></span></li>
 <li><a href="https://www.youtube.com/watch?v=sR9tv-X0Pd0">BI Thinkers Talk nr.83</a><span class="meta quote">2026-10-01 · kernaussagen+zeitstempel · <a href="https://www.youtube.com/watch?v=sR9tv-X0Pd0&amp;t=290s">04:50</a> · <a href="https://www.youtube.com/watch?v=sR9tv-X0Pd0&amp;t=1902s">31:42</a> · <a href="https://www.youtube.com/watch?v=sR9tv-X0Pd0&amp;t=2582s">43:02</a></span></li>
 <li><a href="https://www.youtube.com/watch?v=vd1r02bj9Qk">Power BI vs. Qlik</a><span class="meta quote">2026-01-01 · kernaussagen+zeitstempel · <a href="https://www.youtube.com/watch?v=vd1r02bj9Qk&amp;t=648s">10:48</a> · <a href="https://www.youtube.com/watch?v=vd1r02bj9Qk&amp;t=745s">12:25</a> · <a href="https://www.youtube.com/watch?v=vd1r02bj9Qk&amp;t=957s">15:57</a></span></li>
 <li><a href="https://www.youtube.com/watch?v=mUALlPmGcEk">BI Thinkers Talk - Data Modelling - Fabric Data Days Edition</a><span class="meta quote">2025-11-01 · kernaussagen+zeitstempel · <a href="https://www.youtube.com/watch?v=mUALlPmGcEk&amp;t=574s">09:34</a> · <a href="https://www.youtube.com/watch?v=mUALlPmGcEk&amp;t=1052s">17:32</a> · <a href="https://www.youtube.com/watch?v=mUALlPmGcEk&amp;t=2139s">35:39</a></span></li>
@@ -151,20 +152,20 @@ footer { color:var(--soft); font-size:.85rem; margin-top:18px; }
 <h2>Nachbarthemen</h2>
 <ul>
 <li><a href="sternschema.html">Sternschema</a><span class="meta quote">Performance setzt-voraus Sternschema · automatisch extrahiert, Quellenstelle vorhanden · „schon ab einem gewissen Level muss man einfach das Sternschema machen“ (Power BI vs. Qlik, 2026-01) · 43 gemeinsame Segmente</span></li>
-<li><a href="power-bi.html">Power BI</a><span class="meta quote">Performance und Power BI im selben Segment · Heuristik, gezählt · 104 gemeinsame Segmente</span></li>
-<li><a href="microsoft-fabric.html">Microsoft Fabric</a><span class="meta quote">Performance und Microsoft Fabric im selben Segment · Heuristik, gezählt · 74 gemeinsame Segmente</span></li>
+<li><a href="power-bi.html">Power BI</a><span class="meta quote">Performance und Power BI im selben Segment · Heuristik, gezählt · 105 gemeinsame Segmente</span></li>
+<li><a href="microsoft-fabric.html">Microsoft Fabric</a><span class="meta quote">Performance und Microsoft Fabric im selben Segment · Heuristik, gezählt · 75 gemeinsame Segmente</span></li>
+<li><a href="visualisierung.html">Visualisierung</a><span class="meta quote">Performance und Visualisierung im selben Segment · Heuristik, gezählt · 60 gemeinsame Segmente</span></li>
 <li><a href="ki.html">KI</a><span class="meta quote">Performance und KI im selben Segment · Heuristik, gezählt · 59 gemeinsame Segmente</span></li>
-<li><a href="visualisierung.html">Visualisierung</a><span class="meta quote">Performance und Visualisierung im selben Segment · Heuristik, gezählt · 59 gemeinsame Segmente</span></li>
 <li><a href="dax.html">DAX</a><span class="meta quote">Performance und DAX im selben Segment · Heuristik, gezählt · 52 gemeinsame Segmente</span></li>
 <li><a href="reporting.html">Reporting</a><span class="meta quote">Performance und Reporting im selben Segment · Heuristik, gezählt · 48 gemeinsame Segmente</span></li>
-<li><a href="datenmodellierung.html">Datenmodellierung</a><span class="meta quote">Performance und Datenmodellierung im selben Segment · Heuristik, gezählt · 39 gemeinsame Segmente</span></li>
+<li><a href="datenmodellierung.html">Datenmodellierung</a><span class="meta quote">Performance und Datenmodellierung im selben Segment · Heuristik, gezählt · 40 gemeinsame Segmente</span></li>
 <li><a href="power-query.html">Power Query</a><span class="meta quote">Performance und Power Query im selben Segment · Heuristik, gezählt · 39 gemeinsame Segmente</span></li>
 <li><a href="refresh.html">Refresh</a><span class="meta quote">Performance und Refresh im selben Segment · Heuristik, gezählt · 37 gemeinsame Segmente</span></li>
+<li><a href="sql.html">SQL</a><span class="meta quote">Performance und SQL im selben Segment · Heuristik, gezählt · 36 gemeinsame Segmente</span></li>
 <li><a href="direct-lake.html">Direct Lake</a><span class="meta quote">Performance und Direct Lake im selben Segment · Heuristik, gezählt · 35 gemeinsame Segmente</span></li>
-<li><a href="sql.html">SQL</a><span class="meta quote">Performance und SQL im selben Segment · Heuristik, gezählt · 35 gemeinsame Segmente</span></li>
 <li><a href="directquery.html">DirectQuery</a><span class="meta quote">Performance und DirectQuery im selben Segment · Heuristik, gezählt · 32 gemeinsame Segmente</span></li>
-<li><a href="excel.html">Excel</a><span class="meta quote">Performance und Excel im selben Segment · Heuristik, gezählt · 29 gemeinsame Segmente</span></li>
-<li><a href="power-bi-desktop.html">Power BI Desktop</a><span class="meta quote">Performance und Power BI Desktop im selben Segment · Heuristik, gezählt · 28 gemeinsame Segmente</span></li>
+<li><a href="excel.html">Excel</a><span class="meta quote">Performance und Excel im selben Segment · Heuristik, gezählt · 31 gemeinsame Segmente</span></li>
+<li><a href="warehouse.html">Warehouse</a><span class="meta quote">Performance und Warehouse im selben Segment · Heuristik, gezählt · 28 gemeinsame Segmente</span></li>
 </ul>
 <h2>Hinweise</h2>
 <p>Kernaussagen und Beziehungen sind maschinell erzeugt und nicht redigiert. Heuristische Kanten zählen Erwähnungen, keine Bedeutung. Bei Widersprüchen gilt das Video.</p>

@@ -4,15 +4,15 @@
  "typ": "thema",
  "slug": "self-service-bi",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/self-service-bi.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/self-service-bi.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/self-service-bi.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/self-service-bi.json",
- "dokumente_gesamt": 30,
- "kernaussagen_gesamt": 83,
- "mit_kernaussagen": 31,
+ "dokumente_gesamt": 31,
+ "kernaussagen_gesamt": 86,
+ "mit_kernaussagen": 32,
  "aliase": [
   "Self-Service",
   "Self Service",
@@ -25,7 +25,7 @@
    "name": "Governance",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 8,
    "beleg": "dieses Spannungsfeld zwischen IT Chain und Selfsice nennen wir es einfach ITQ",
    "datei": "governance.md"
   },
@@ -34,7 +34,7 @@
    "name": "Governance",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 8,
    "beleg": "dass berechtigungskonzept sehen wir als gewisse leitplanken die quasi ein unsichtbares gerüst zur einhaltung von von ein paar spielregeln",
    "datei": "governance.md"
   },
@@ -43,7 +43,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 29,
+   "gemeinsame_segmente": 31,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -61,9 +61,18 @@
    "name": "Excel",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 16,
+   "gemeinsame_segmente": 18,
    "beleg": "",
    "datei": "excel.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 15,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
   },
   {
    "id": "topic:visualisierung",
@@ -73,15 +82,6 @@
    "gemeinsame_segmente": 14,
    "beleg": "",
    "datei": "visualisierung.md"
-  },
-  {
-   "id": "tool:microsoft-fabric",
-   "name": "Microsoft Fabric",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
-   "beleg": "",
-   "datei": "microsoft-fabric.md"
   },
   {
    "id": "topic:schulung",
@@ -453,6 +453,33 @@
    "zeit": "1:01:47",
    "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3707s",
    "aussage": "Aus Self-Service-Sicht spricht für Power BI, dass sich Datenbereinigung ohne Skriptkenntnisse per No Code umsetzen lässt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 588,
+   "zeit": "09:48",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=588s",
+   "aussage": "Niemand will ein Data Warehouse, jeder will die Ergebnisse daraus nutzen, egal mit welchem Werkzeug."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1572,
+   "zeit": "26:12",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1572s",
+   "aussage": "Schatten-IT entsteht, wenn der saubere Aufbau Wochen dauert; Nutzern sollte stattdessen ein Werkzeug für schnelles Testen von Ideen gegeben werden, mit Prozessen zur späteren Übernahme."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1871,
+   "zeit": "31:11",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1871s",
+   "aussage": "Governance muss laut Alexander Arvidsson laufend an das Verhalten der Nutzer angepasst werden, statt nur theoretische Leitplanken zu setzen (Minimum Viable Governance)."
   },
   {
    "typ": "Meinung",
@@ -1127,6 +1154,26 @@
    ]
   },
   {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.065,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "26:42",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s",
+     "sekunde": 1602
+    },
+    {
+     "label": "36:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2160s",
+     "sekunde": 2160
+    }
+   ]
+  },
+  {
    "id": "yt:-_4bfrjRCVo",
    "titel": "Objektive Daten gibt es nicht",
    "datum": "2026-06-01",
@@ -1427,21 +1474,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-doku",
-   "titel": "ChartKitchen byDatenWG: Dokumentation",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.005,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=03%20%C2%B7%20Der%20Start-Hub",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:chartkitchen-doku_en",
    "titel": "ChartKitchen byDatenWG — Documentation",
    "datum": "2026-07-15",
@@ -1452,6 +1484,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=03%20%C2%B7%20The%20start%20hub",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku",
+   "titel": "ChartKitchen byDatenWG: Dokumentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.005,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=03%20%C2%B7%20Der%20Start-Hub",
      "sekunde": null
     }
    ]

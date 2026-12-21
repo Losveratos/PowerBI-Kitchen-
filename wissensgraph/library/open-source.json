@@ -4,13 +4,13 @@
  "typ": "thema",
  "slug": "open-source",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/open-source.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/open-source.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/open-source.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/open-source.json",
- "dokumente_gesamt": 21,
+ "dokumente_gesamt": 22,
  "kernaussagen_gesamt": 3,
  "mit_kernaussagen": 3,
  "aliase": [
@@ -256,21 +256,6 @@
    ]
   },
   {
-   "id": "page:dwg-cli-einstieg",
-   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.2,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli-einstieg_en",
    "titel": "dwg cli in short: sketch once, get the report and the app",
    "datum": "2026-12-09",
@@ -281,6 +266,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli-einstieg",
+   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.2,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
      "sekunde": null
     }
    ]
@@ -361,21 +361,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post",
-   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.083,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post_en",
    "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
    "datum": "2026-10-06",
@@ -386,6 +371,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post",
+   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A",
      "sekunde": null
     }
    ]
@@ -467,6 +467,21 @@
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=14%20%C2%B7%20Keyboard",
      "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.032,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "17:11",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1031s",
+     "sekunde": 1031
     }
    ]
   },

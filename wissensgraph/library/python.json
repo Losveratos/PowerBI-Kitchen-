@@ -4,7 +4,7 @@
  "typ": "tool",
  "slug": "python",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/python.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/python.html",
@@ -467,26 +467,6 @@
    ]
   },
   {
-   "id": "page:dwg-cli_en",
-   "titel": "dwg cli · A Fabric App and a Power BI report from one app spec",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.154,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Requirements",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Local%2C%20no%20telemetry",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli",
    "titel": "dwg cli: Fabric App und Power-BI-Bericht aus einer App-Spec",
    "datum": "2026-12-09",
@@ -502,6 +482,26 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=Lokal%2C%20ohne%20Telemetrie",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli_en",
+   "titel": "dwg cli · A Fabric App and a Power BI report from one app spec",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.154,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Requirements",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Local%2C%20no%20telemetry",
      "sekunde": null
     }
    ]
@@ -552,21 +552,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette",
-   "titel": "Fabric-App-Werkzeugkette",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.143,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette_en",
    "titel": "Fabric App Toolchain",
    "datum": "2026-11-27",
@@ -577,6 +562,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
      "sekunde": null
     }
    ]
@@ -717,31 +717,6 @@
    ]
   },
   {
-   "id": "page:fabscan",
-   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.103,
-   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20du%20brauchst%2C%20was%20fabscan%20dann%20sieht",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Kommandozeile",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan_en",
    "titel": "fabscan · Governance checks for Fabric Apps",
    "datum": "2026-12-01",
@@ -762,6 +737,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Command%20line",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.103,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20du%20brauchst%2C%20was%20fabscan%20dann%20sieht",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Kommandozeile",
      "sekunde": null
     }
    ]

@@ -4,15 +4,15 @@
  "typ": "thema",
  "slug": "dashboard-design",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/dashboard-design.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/dashboard-design.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/dashboard-design.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/dashboard-design.json",
- "dokumente_gesamt": 8,
- "kernaussagen_gesamt": 80,
- "mit_kernaussagen": 27,
+ "dokumente_gesamt": 9,
+ "kernaussagen_gesamt": 82,
+ "mit_kernaussagen": 28,
  "aliase": [
   "Dashboard",
   "Report Design",
@@ -24,22 +24,22 @@
  "einordnung": "Wenn der Coding Agent mit denselben Frameworks und Tools arbeitet, sehen mehrere gebaute Apps ähnlich aus und sind wiedererkennbar. (Stand 2026-10) Beim Abnehmen mit Kalorienbudget ist das Gewicht die verzögert reagierende (lagging) Kennzahl, während die täglich steuerbare Größe die Kalorienzufuhr ist. (Stand 2026-09) Ein Entscheidungs-Wirk-Raster (Arbeitstitel) soll vor dem Dashboard klären, welche Entscheidung ansteht, welche Handlungsoptionen es gibt und welche Informationen dafür nötig sind. (Stand 2026-09)",
  "nachbarn": [
   {
-   "id": "topic:visualisierung",
-   "name": "Visualisierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 27,
-   "beleg": "",
-   "datei": "visualisierung.md"
-  },
-  {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 27,
+   "gemeinsame_segmente": 29,
    "beleg": "",
    "datei": "power-bi.md"
+  },
+  {
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 28,
+   "beleg": "",
+   "datei": "visualisierung.md"
   },
   {
    "id": "topic:reporting",
@@ -55,7 +55,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
+   "gemeinsame_segmente": 15,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -105,6 +105,15 @@
    "datei": "schulung.md"
   },
   {
+   "id": "tool:copilot",
+   "name": "Copilot",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "copilot.md"
+  },
+  {
    "id": "topic:planung",
    "name": "Planung",
    "kantentyp": "ko-vorkommen",
@@ -141,22 +150,13 @@
    "datei": "lizenzen.md"
   },
   {
-   "id": "tool:copilot",
-   "name": "Copilot",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
-   "beleg": "",
-   "datei": "copilot.md"
-  },
-  {
-   "id": "tool:semantic-model",
-   "name": "Semantic Model",
+   "id": "tool:excel",
+   "name": "Excel",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 5,
    "beleg": "",
-   "datei": "semantic-model.md"
+   "datei": "excel.md"
   }
  ],
  "kernaussagen": [
@@ -648,6 +648,24 @@
   },
   {
    "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2630,
+   "zeit": "43:50",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2630s",
+   "aussage": "LLMs in ihrer jetzigen Form werden nach Einschätzung von Alexander Arvidsson keine guten Dashboards und Berichte erstellen können."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2748,
+   "zeit": "45:48",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2748s",
+   "aussage": "Vor dem Bericht sollte geklärt werden, welche Aktion er auslösen soll; viele Berichte wollen eigentlich nur einen KPI zeigen."
+  },
+  {
+   "typ": "Meinung",
    "dokument": "10 Jahre Power BI",
    "dokument_id": "yt:ZaDd1uxeLbI",
    "sekunde": 2618,
@@ -939,6 +957,31 @@
      "label": "02:59",
      "url": "https://www.youtube.com/watch?v=GWCHNmLs72M&t=179s",
      "sekunde": 179
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.129,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "01:37",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=97s",
+     "sekunde": 97
+    },
+    {
+     "label": "25:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1500s",
+     "sekunde": 1500
+    },
+    {
+     "label": "43:35",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2615s",
+     "sekunde": 2615
     }
    ]
   },

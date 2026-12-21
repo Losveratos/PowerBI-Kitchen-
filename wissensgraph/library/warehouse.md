@@ -3,11 +3,11 @@ id: "tool:warehouse"
 name: "Warehouse"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 53
-kernaussagen: 42
-mit_kernaussagen: 20
+dokumente: 55
+kernaussagen: 44
+mit_kernaussagen: 22
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/warehouse.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/warehouse.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/warehouse.md"
@@ -21,7 +21,7 @@ aliase:
 
 # Warehouse
 
-Volker Nürnberg arbeitet seit 2005 ausschließlich mit Data Warehouses und kam in den frühen 2010er-Jahren zu Data Vault. (Stand 2025-07) Das neu gebaute Warehouse hatte am Ende über 150 SQL-Tabellen im Gold-Layer. Da ein Warehouse keine eigenen Shortcuts anlegen kann, mussten im Projekt Lake Houses repliziert werden, um darüber per Shortcut auf Bronze- und Gold-Layer zuzugreifen.
+Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt. (Stand 2026-10) Volker Nürnberg arbeitet seit 2005 ausschließlich mit Data Warehouses und kam in den frühen 2010er-Jahren zu Data Vault. (Stand 2025-07) Das neu gebaute Warehouse hatte am Ende über 150 SQL-Tabellen im Gold-Layer.
 
 ## Aliase
 
@@ -37,8 +37,8 @@ Data Warehouse, DWH, Datawarehouse, Data Warehousing
 | [Lakehouse](lakehouse.md) | Warehouse setzt-voraus Lakehouse | automatisch extrahiert, Quellenstelle vorhanden | „mussten wir effektiv die Lake Houses replizieren, Shortcuts in diesen Lake Houses reinsetzen und dann vom Warehouse über fully qualified Links dieser Lakees anziehen“ (600 SQL-Tabellen in Fabric) | 89 |
 | [Lakehouse](lakehouse.md) | Lakehouse gegensatz Warehouse | automatisch extrahiert, Quellenstelle vorhanden | „Beim Data Warehouse ist man hingegen auf SQL beschränkt“ (Starting with Microsft Fabric the Skills you need, 2024-08) | 89 |
 | [Data Vault](data-vault.md) | Data Vault teil-von Warehouse | automatisch extrahiert, Quellenstelle vorhanden | „Data Volt ist das Data Warehouse, wo wirklich Warehousing und Delivery komplett werden“ (Mythos Data Vault und richtig große Modelle, 2025-07) | 4 |
-| [Microsoft Fabric](microsoft-fabric.md) | Warehouse und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 100 |
-| [Power BI](power-bi.md) | Warehouse und Power BI im selben Segment | Heuristik, gezählt |  | 79 |
+| [Microsoft Fabric](microsoft-fabric.md) | Warehouse und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 105 |
+| [Power BI](power-bi.md) | Warehouse und Power BI im selben Segment | Heuristik, gezählt |  | 84 |
 | [SQL](sql.md) | Warehouse und SQL im selben Segment | Heuristik, gezählt |  | 59 |
 | [Reporting](reporting.md) | Warehouse und Reporting im selben Segment | Heuristik, gezählt |  | 40 |
 | [OneLake](onelake.md) | Warehouse und OneLake im selben Segment | Heuristik, gezählt |  | 36 |
@@ -53,6 +53,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:10 | auf die Sekunde | Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=10s) |
 | Fakt | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 06:59 | auf die Sekunde | In diesem Kundenprojekt wurde die Bronze-Schicht bewusst als Lakehouse aufgebaut, ab Silber und Gold aber mit Warehouses gearbeitet, weil sich der Kunde mit Stored Procedures und Views sicherer fuehlt. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=419s) |
 | Meinung | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 11:57 | auf die Sekunde | Bei einem Warehouse sind viele Optimierungen, die man sonst in Notebooks oder im Lake selbst umsetzen muesste, bereits managed abgenommen, was weniger Freiheit, aber auch weniger Risiko fuer die Kapazitaet bedeutet. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=717s) |
 | Fakt | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 12:40 | auf die Sekunde | Bei einem groesseren SAP-Konzernprojekt wurden Bronze und Silber als Warehouse aufgebaut, weil das Pipeline-Feature zum Refresh der SQL-Endpunkt-Metadaten damals noch nicht existierte. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=760s) |
@@ -76,6 +77,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Fakt | Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric \| Fabric Tutorial | 2025-12 | 01:20 | auf die Sekunde | In der Zielarchitektur schreiben die Integration Services die Daten aus der On-Premises-Umgebung zunächst in ein Azure Storage, von wo sie ins Warehouse oder Lakehouse geladen werden können. | [▶](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=80s) |
 | Empfehlung | Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric \| Fabric Tutorial | 2025-12 | 10:09 | Abschnittsanfang | Die im Lakehouse als Rohdaten liegenden Dateien lassen sich per COPY-INTO-Befehl in eine Warehouse-Tabelle laden oder mit einem Notebook, etwa in Python, weiterverarbeiten. | [▶](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=609s) |
 | Fakt | Why Passion Beats Niche | 2025-09 | 26:10 | auf die Sekunde | Die Kosten pro Gigabyte Verarbeitung liegen bei der Kusto-Datenbank höher als bei Lakehouse und Warehouse. | [▶](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1570s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 40:41 | auf die Sekunde | Ein Konzern, der Datamarts (in der Untertitelung "Data Mods") im großen Stil einsetzte, empfand das nach Alexander Arvidssons Erfahrung nicht als gute Idee. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2441s) |
 | Warnung | Daten-WG Deep Dive Financial Reporting - part 6 | 2025-08 | 35:36 | auf die Sekunde | Im Warehouse ist beim Dataflow-Ziel nur der Modus Append wählbar und nicht mehr umkehrbar, während im Lakehouse nur Replace zur Verfügung steht. | [▶](https://www.youtube.com/watch?v=bt81POE-9Ig&t=2136s) |
 | Fakt | Mythos Data Vault und richtig große Modelle | 2025-07 | 30:59 | auf die Sekunde | Volker Nürnberg arbeitet seit 2005 ausschließlich mit Data Warehouses und kam in den frühen 2010er-Jahren zu Data Vault. | [▶](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=1859s) |
 | Fakt | Daten-WG Thinkers Talk nr.65 | 2025-07 | 1:04:43 | auf die Sekunde | Bei Dataflow Gen1 lag die komplette Speicherschicht in der Hand des Dataflows selbst, während man bei Gen2 sein eigenes Ziel wie Warehouse oder Lakehouse selbst verwalten muss. | [▶](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=3883s) |
@@ -100,6 +102,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
+| [#015 · Daten in Power BI eingeben und speichern? So geht Writeback!](https://www.youtube.com/watch?v=d1RaD9wZRCM) | 2026-10-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s) |
 | [#011 · Power BI ohne Fabric? Absolut!](https://www.youtube.com/watch?v=gMYj9UTWeWk) | 2026-09-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=gMYj9UTWeWk&t=0s) |
 | [Mythos Data Vault und richtig große Modelle](https://www.youtube.com/watch?v=rrCi0lnGrCg) | 2025-07-01 | kernaussagen+zeitstempel | [01:47](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=107s) · [13:42](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=822s) · [24:37](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=1477s) |
 | [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Typische%20Nutzung) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Snippet%20%C2%B7%20Gold-Tabelle%20per%20CTAS%20aus%20dem%20Lakehouse) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Medallion%3A%20Bronze%20%C2%B7%20Silber%20%C2%B7%20Gold) |
@@ -108,12 +111,13 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Automatisierung gewinnt \| Daten-WG Podcast mit Reinhard Mense](https://www.youtube.com/watch?v=3-hXnNLKnAw) | 2026-07-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=3-hXnNLKnAw&t=0s) · [01:55](https://www.youtube.com/watch?v=3-hXnNLKnAw&t=115s) · [09:25](https://www.youtube.com/watch?v=3-hXnNLKnAw&t=565s) |
 | [Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric \| Fabric Tutorial](https://www.youtube.com/watch?v=5HhNQZlB-1E) | 2025-12-01 | kernaussagen+zeitstempel | [00:41](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=41s) · [01:15](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=75s) · [10:09](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=609s) |
 | [Daten-WG Life-Update \| Fabric Architekturen](https://www.youtube.com/watch?v=J-lN5JN-F5I) | 2026-08-01 | kernaussagen+zeitstempel | [12:15](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=735s) · [17:21](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=1041s) · [22:06](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=1326s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=1yuQVABBrNs&t=0s) · [09:27](https://www.youtube.com/watch?v=1yuQVABBrNs&t=567s) · [37:47](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2267s) |
 | [Fabric & Power BI Quarterly \| 2025 Q2](https://www.youtube.com/watch?v=lAh9ajR2Nrw) | 2025-04-01 | kernaussagen+zeitstempel | [10:33](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=633s) · [15:50](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=950s) · [37:56](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=2276s) |
 | [Fabric & Power BI Quarterly · 2025 Q3](https://www.youtube.com/watch?v=lZvpCBMKASM) | — | kernaussagen+zeitstempel | [03:02](https://www.youtube.com/watch?v=lZvpCBMKASM&t=182s) · [04:43](https://www.youtube.com/watch?v=lZvpCBMKASM&t=283s) · [33:41](https://www.youtube.com/watch?v=lZvpCBMKASM&t=2021s) |
 | [Power BI vs. Qlik](https://www.youtube.com/watch?v=vd1r02bj9Qk) | 2026-01-01 | kernaussagen+zeitstempel | [05:10](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=310s) · [07:12](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=432s) · [23:07](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=1387s) |
 | [Microsoft Fabric — braucht das wirklich jemand?](https://www.youtube.com/watch?v=mTVeZzshLzE) | — | kernaussagen+zeitstempel | [10:01](https://www.youtube.com/watch?v=mTVeZzshLzE&t=601s) · [21:24](https://www.youtube.com/watch?v=mTVeZzshLzE&t=1284s) · [36:01](https://www.youtube.com/watch?v=mTVeZzshLzE&t=2161s) |
-| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
+| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Power BI Update August 2025](https://www.youtube.com/watch?v=jTXo4aEr07o) | 2025-08-01 | nur-zeitstempel | [01:21](https://www.youtube.com/watch?v=jTXo4aEr07o&t=81s) |
 | [Was wir von Iron Man für Datenprojekte lernen können (data:unplugged Vortrag)](https://www.youtube.com/watch?v=qVZhboahaDE) | 2025-04-01 | nur-zeitstempel | [06:36](https://www.youtube.com/watch?v=qVZhboahaDE&t=396s) |
 | [Starting with Microsft Fabric the Skills you need](https://www.youtube.com/watch?v=m3xNYfVih0Q) | 2024-08-01 | kernaussagen+zeitstempel | [03:18](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=198s) · [32:03](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1923s) · [46:32](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2792s) |
@@ -123,8 +127,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Power BI-Teams werden Fabric-Datendienstleister](https://www.youtube.com/watch?v=YzfcMurbWNc) | — | kernaussagen+zeitstempel | [02:40](https://www.youtube.com/watch?v=YzfcMurbWNc&t=160s) · [28:09](https://www.youtube.com/watch?v=YzfcMurbWNc&t=1689s) |
 | [BI Thinkers Talk nr.67](https://www.youtube.com/watch?v=G8s96sHUHac) | 2025-09-01 | kernaussagen+zeitstempel | [36:23](https://www.youtube.com/watch?v=G8s96sHUHac&t=2183s) · [39:25](https://www.youtube.com/watch?v=G8s96sHUHac&t=2365s) · [41:02](https://www.youtube.com/watch?v=G8s96sHUHac&t=2462s) |
 | [BI Thinkers Talk nr.78](https://www.youtube.com/watch?v=Ot9vSKZabVE) | 2026-06-01 | kernaussagen+zeitstempel | [09:40](https://www.youtube.com/watch?v=Ot9vSKZabVE&t=580s) · [11:13](https://www.youtube.com/watch?v=Ot9vSKZabVE&t=673s) · [12:53](https://www.youtube.com/watch?v=Ot9vSKZabVE&t=773s) |
-| [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A) |
 | [Fabric Apps on Power BI's Home Turf: Sales and Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A) |
+| [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A) |
 | [Datenmodellierung ist Governance](https://www.youtube.com/watch?v=lH_-A8NAQ-k) | 2025-11-01 | kernaussagen+zeitstempel | [28:53](https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1733s) · [32:23](https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1943s) |
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [01:44](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=104s) · [13:46](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=826s) |
 | [Realtalk zu Self Service mit Power BI](https://www.youtube.com/watch?v=27rC2zefFOU) | 2024-02-01 | kernaussagen+zeitstempel | [29:05](https://www.youtube.com/watch?v=27rC2zefFOU&t=1745s) |
@@ -138,10 +142,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Von Patronen zu Prozessen](https://www.youtube.com/watch?v=0cHtxIm7fVw) | 2025-08-01 | nur-zeitstempel | [05:26](https://www.youtube.com/watch?v=0cHtxIm7fVw&t=326s) |
 | [Von Patronen zu Prozessen (nur Ton)](https://www.youtube.com/watch?v=s3CveEVoDvo) | 2025-07-01 | kernaussagen+zeitstempel | [05:26](https://www.youtube.com/watch?v=s3CveEVoDvo&t=326s) |
 | [Daten-WG Deep Dive Financial Reporting - part 6](https://www.youtube.com/watch?v=bt81POE-9Ig) | 2025-08-01 | kernaussagen+zeitstempel | [19:48](https://www.youtube.com/watch?v=bt81POE-9Ig&t=1188s) · [34:32](https://www.youtube.com/watch?v=bt81POE-9Ig&t=2072s) |
-| [Daten-WG Thinkers Talk nr.65](https://www.youtube.com/watch?v=Fqt4gP1xB5w) | 2025-07-01 | kernaussagen+zeitstempel | [1:00:37](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=3637s) · [1:02:14](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=3734s) |
-| [More than PBIX](https://www.youtube.com/watch?v=c90oD4zR1Aw) | 2025-12-01 | kernaussagen+zeitstempel | [16:06](https://www.youtube.com/watch?v=c90oD4zR1Aw&t=966s) |
 
-40 von 53 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/warehouse.json).
+40 von 55 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/warehouse.json).
 
 ## Hinweise
 

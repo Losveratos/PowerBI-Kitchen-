@@ -3,9 +3,9 @@ id: "topic:community"
 name: "Community"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 68
+dokumente: 69
 kernaussagen: 64
 mit_kernaussagen: 26
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/community.html"
@@ -32,17 +32,17 @@ User Group, Meetup, MVP, Usergroup, Meetups
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Power BI](power-bi.md) | Community und Power BI im selben Segment | Heuristik, gezählt |  | 42 |
+| [Power BI](power-bi.md) | Community und Power BI im selben Segment | Heuristik, gezählt |  | 43 |
+| [Microsoft Fabric](microsoft-fabric.md) | Community und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 28 |
 | [KI](ki.md) | Community und KI im selben Segment | Heuristik, gezählt |  | 27 |
-| [Microsoft Fabric](microsoft-fabric.md) | Community und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 26 |
 | [Daten-WG](daten-wg.md) | Community und Daten-WG im selben Segment | Heuristik, gezählt |  | 24 |
 | [Visualisierung](visualisierung.md) | Community und Visualisierung im selben Segment | Heuristik, gezählt |  | 18 |
 | [Reporting](reporting.md) | Community und Reporting im selben Segment | Heuristik, gezählt |  | 16 |
 | [Schulung](schulung.md) | Community und Schulung im selben Segment | Heuristik, gezählt |  | 15 |
 | [Konferenz](konferenz.md) | Community und Konferenz im selben Segment | Heuristik, gezählt |  | 12 |
 | [Sicherheit](sicherheit.md) | Community und Sicherheit im selben Segment | Heuristik, gezählt |  | 12 |
-| [Datenmodellierung](datenmodellierung.md) | Community und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 11 |
-| [Excel](excel.md) | Community und Excel im selben Segment | Heuristik, gezählt |  | 11 |
+| [Datenmodellierung](datenmodellierung.md) | Community und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 12 |
+| [Excel](excel.md) | Community und Excel im selben Segment | Heuristik, gezählt |  | 12 |
 | [Performance](performance.md) | Community und Performance im selben Segment | Heuristik, gezählt |  | 10 |
 | [Warehouse](warehouse.md) | Community und Warehouse im selben Segment | Heuristik, gezählt |  | 9 |
 | [SAP](sap.md) | Community und SAP im selben Segment | Heuristik, gezählt |  | 8 |
@@ -155,6 +155,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Mensch bleiben, wenn Power BI geht](https://www.youtube.com/watch?v=iB4vHRvaErE) | 2025-11-01 | kernaussagen+zeitstempel | [51:14](https://www.youtube.com/watch?v=iB4vHRvaErE&t=3074s) · [59:40](https://www.youtube.com/watch?v=iB4vHRvaErE&t=3580s) · [1:10:01](https://www.youtube.com/watch?v=iB4vHRvaErE&t=4201s) |
 | [Metadaten als Superkraft](https://www.youtube.com/watch?v=UUlPoJOhco8) | — | kernaussagen+zeitstempel | [10:24](https://www.youtube.com/watch?v=UUlPoJOhco8&t=624s) |
 | [Zehn Tage bis zum marktfähigen Stand (Langfassung)](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=5%20%C2%B7%20Build%20vs.%20Buy%20im%20Barwertvergleich) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=10%20%C2%B7%20Die%20Marktthese%3A%20Open%20Source%20%C3%97%20KI%20wirkt%20multiplikativ) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Management%20Summary) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [30:31](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1831s) · [36:00](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2160s) |
 | [BI Thinkers Talk nr.67](https://www.youtube.com/watch?v=G8s96sHUHac) | 2025-09-01 | kernaussagen+zeitstempel | [1:05:21](https://www.youtube.com/watch?v=G8s96sHUHac&t=3921s) · [1:10:03](https://www.youtube.com/watch?v=G8s96sHUHac&t=4203s) · [1:11:34](https://www.youtube.com/watch?v=G8s96sHUHac&t=4294s) |
 | [Fabric & Power BI Quarterly · 2026-3](https://www.youtube.com/watch?v=PW6MP-SDmRk) | — | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=0s) · [01:50](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=110s) |
 | [Der unsichtbare Kampf: Interview mit Michael Thomanek](https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html) | 2026-10-25 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html#:~:text=Was%20ich%20f%C3%BCr%20mich%20mitnehme) |
@@ -162,9 +163,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Fabric & Power BI Quarterly · 2026-2](https://www.youtube.com/watch?v=pTTYySb0Cyg) | — | kernaussagen+zeitstempel | [18:55](https://www.youtube.com/watch?v=pTTYySb0Cyg&t=1135s) · [56:00](https://www.youtube.com/watch?v=pTTYySb0Cyg&t=3360s) |
 | [BI Thinkers Talk nr.83](https://www.youtube.com/watch?v=sR9tv-X0Pd0) | 2026-10-01 | kernaussagen+zeitstempel | [31:42](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1902s) · [33:21](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2001s) |
 | [BI Thinkers Talk nr.75](https://www.youtube.com/watch?v=BQdSo6ZnmKY) | 2026-04-01 | kernaussagen+zeitstempel | [01:36](https://www.youtube.com/watch?v=BQdSo6ZnmKY&t=96s) · [58:01](https://www.youtube.com/watch?v=BQdSo6ZnmKY&t=3481s) |
-| [Power BI on Claude](https://datenwgknowledgekitchen.com/power-bi-on-claude.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Die%20Daten-WG) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Ulrik%20Harnisch) |
 
-40 von 68 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/community.json).
+40 von 69 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/community.json).
 
 ## Hinweise
 

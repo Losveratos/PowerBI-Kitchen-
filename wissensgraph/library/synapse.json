@@ -4,13 +4,13 @@
  "typ": "tool",
  "slug": "synapse",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/synapse.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/synapse.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/synapse.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/synapse.json",
- "dokumente_gesamt": 2,
+ "dokumente_gesamt": 3,
  "kernaussagen_gesamt": 2,
  "mit_kernaussagen": 2,
  "aliase": [
@@ -32,9 +32,27 @@
    "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 10,
    "beleg": "",
    "datei": "warehouse.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "tool:power-bi",
+   "name": "Power BI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "power-bi.md"
   },
   {
    "id": "tool:azure-data-factory",
@@ -53,24 +71,6 @@
    "gemeinsame_segmente": 8,
    "beleg": "",
    "datei": "data-pipeline.md"
-  },
-  {
-   "id": "tool:microsoft-fabric",
-   "name": "Microsoft Fabric",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "microsoft-fabric.md"
-  },
-  {
-   "id": "tool:power-bi",
-   "name": "Power BI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "power-bi.md"
   },
   {
    "id": "tool:sql",
@@ -109,6 +109,15 @@
    "datei": "onelake.md"
   },
   {
+   "id": "topic:planung",
+   "name": "Planung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "planung.md"
+  },
+  {
    "id": "tool:sql-server",
    "name": "SQL Server",
    "kantentyp": "ko-vorkommen",
@@ -143,15 +152,6 @@
    "gemeinsame_segmente": 3,
    "beleg": "",
    "datei": "spark.md"
-  },
-  {
-   "id": "topic:echtzeit",
-   "name": "Echtzeit",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "echtzeit.md"
   }
  ],
  "kernaussagen": [
@@ -175,6 +175,21 @@
   }
  ],
  "dokumente": [
+  {
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 1.0,
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
+   "sprungmarken": [
+    {
+     "label": "00:01",
+     "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s",
+     "sekunde": 1
+    }
+   ]
+  },
   {
    "id": "page:fabric_einsteiger_guide_v1",
    "titel": "Microsoft Fabric End-to-End",

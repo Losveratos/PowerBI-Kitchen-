@@ -3,7 +3,7 @@ id: "topic:echtzeit"
 name: "Echtzeit"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 39
 kernaussagen: 32
@@ -115,8 +115,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk nr.69](https://www.youtube.com/watch?v=r416vanitYw) | 2025-11-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=r416vanitYw&t=1s) · [05:28](https://www.youtube.com/watch?v=r416vanitYw&t=328s) |
 | [Datenmodellierung ist Governance](https://www.youtube.com/watch?v=lH_-A8NAQ-k) | 2025-11-01 | kernaussagen+zeitstempel | [28:53](https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1733s) |
 | [Fabric Planning unboxing](https://www.youtube.com/watch?v=xCzKEIB4W5I) | 2026-03-01 | kernaussagen+zeitstempel | [00:02](https://www.youtube.com/watch?v=xCzKEIB4W5I&t=2s) · [53:42](https://www.youtube.com/watch?v=xCzKEIB4W5I&t=3222s) |
-| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20fabscan%20nicht%20tut) |
 | [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20fabscan%20does%20not%20do) |
+| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20fabscan%20nicht%20tut) |
 | [BI Thinkers Talk nr.71](https://www.youtube.com/watch?v=LUrL8A5lNgI) | 2025-12-01 | kernaussagen+zeitstempel | [06:32](https://www.youtube.com/watch?v=LUrL8A5lNgI&t=392s) · [08:04](https://www.youtube.com/watch?v=LUrL8A5lNgI&t=484s) |
 | [Starting with Microsft Fabric the Skills you need](https://www.youtube.com/watch?v=m3xNYfVih0Q) | 2024-08-01 | kernaussagen+zeitstempel | [32:03](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1923s) |
 | [BI Thinkers Talk nr.78](https://www.youtube.com/watch?v=Ot9vSKZabVE) | 2026-06-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=Ot9vSKZabVE&t=0s) |

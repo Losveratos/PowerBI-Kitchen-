@@ -4,13 +4,13 @@
  "typ": "thema",
  "slug": "refresh",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/refresh.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/refresh.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/refresh.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/refresh.json",
- "dokumente_gesamt": 56,
+ "dokumente_gesamt": 57,
  "kernaussagen_gesamt": 12,
  "mit_kernaussagen": 8,
  "aliase": [
@@ -483,21 +483,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette",
-   "titel": "Fabric-App-Werkzeugkette",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.143,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette_en",
    "titel": "Fabric App Toolchain",
    "datum": "2026-11-27",
@@ -508,6 +493,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
      "sekunde": null
     }
    ]
@@ -1083,6 +1083,21 @@
    ]
   },
   {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.032,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "39:20",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2360s",
+     "sekunde": 2360
+    }
+   ]
+  },
+  {
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
@@ -1263,21 +1278,21 @@
    ]
   },
   {
-   "id": "yt:3V9DQwfm0GA",
-   "titel": "Power BI Update September 2026",
-   "datum": "2026-10-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=3V9DQwfm0GA",
-   "sprungmarken": []
-  },
-  {
    "id": "yt:G6hl4ivg3Mk",
    "titel": "#016 · Power BI: Schluss mit dem vollständigen Daten-Refresh!",
    "datum": "2026-10-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=G6hl4ivg3Mk",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:3V9DQwfm0GA",
+   "titel": "Power BI Update September 2026",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=3V9DQwfm0GA",
    "sprungmarken": []
   }
  ],

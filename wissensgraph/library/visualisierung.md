@@ -3,11 +3,11 @@ id: "topic:visualisierung"
 name: "Visualisierung"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 139
-kernaussagen: 105
-mit_kernaussagen: 38
+dokumente: 141
+kernaussagen: 108
+mit_kernaussagen: 39
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/visualisierung.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/visualisierung.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/visualisierung.md"
@@ -33,19 +33,19 @@ Visuals, Charts, Diagramme, Diagramm, Visualisierungen, Visual
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Power BI](power-bi.md) | Visualisierung und Power BI im selben Segment | Heuristik, gezählt |  | 404 |
+| [Power BI](power-bi.md) | Visualisierung und Power BI im selben Segment | Heuristik, gezählt |  | 407 |
 | [Reporting](reporting.md) | Visualisierung und Reporting im selben Segment | Heuristik, gezählt |  | 404 |
 | [IBCS](ibcs.md) | Visualisierung und IBCS im selben Segment | Heuristik, gezählt |  | 229 |
 | [Custom Visuals](custom-visuals.md) | Visualisierung und Custom Visuals im selben Segment | Heuristik, gezählt |  | 189 |
-| [KI](ki.md) | Visualisierung und KI im selben Segment | Heuristik, gezählt |  | 160 |
-| [Microsoft Fabric](microsoft-fabric.md) | Visualisierung und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 121 |
+| [KI](ki.md) | Visualisierung und KI im selben Segment | Heuristik, gezählt |  | 161 |
+| [Microsoft Fabric](microsoft-fabric.md) | Visualisierung und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 122 |
 | [DAX](dax.md) | Visualisierung und DAX im selben Segment | Heuristik, gezählt |  | 111 |
-| [Planung](planung.md) | Visualisierung und Planung im selben Segment | Heuristik, gezählt |  | 110 |
+| [Planung](planung.md) | Visualisierung und Planung im selben Segment | Heuristik, gezählt |  | 111 |
 | [Daten-WG](daten-wg.md) | Visualisierung und Daten-WG im selben Segment | Heuristik, gezählt |  | 86 |
 | [Power BI Desktop](power-bi-desktop.md) | Visualisierung und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 86 |
-| [Lizenzen](lizenzen.md) | Visualisierung und Lizenzen im selben Segment | Heuristik, gezählt |  | 82 |
+| [Lizenzen](lizenzen.md) | Visualisierung und Lizenzen im selben Segment | Heuristik, gezählt |  | 83 |
 | [Deneb](deneb.md) | Visualisierung und Deneb im selben Segment | Heuristik, gezählt |  | 67 |
-| [Performance](performance.md) | Visualisierung und Performance im selben Segment | Heuristik, gezählt |  | 59 |
+| [Performance](performance.md) | Visualisierung und Performance im selben Segment | Heuristik, gezählt |  | 60 |
 | [Datenmodellierung](datenmodellierung.md) | Visualisierung und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 55 |
 | [Sicherheit](sicherheit.md) | Visualisierung und Sicherheit im selben Segment | Heuristik, gezählt |  | 53 |
 
@@ -138,6 +138,9 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Empfehlung | Power BI Deep Dive: DAX UDF + TMDL | 2025-10 | 40:47 | auf die Sekunde | Statt die Schrittweite automatisch zu berechnen, könnte man dem Benutzer erlauben, die Bin-Größe selbst zu bestimmen. | [▶](https://www.youtube.com/watch?v=0FPA1k5YiTs&t=2447s) |
 | Fakt | Power BI Deep Dive: DAX UDF + TMDL | 2025-10 | 47:28 | Abschnittsanfang | UDFs eignen sich auch für Darstellungslogik, etwa für Textbalken oder vordefinierte SVG-Balken, die dann für viele Measures zentral geändert werden können. | [▶](https://www.youtube.com/watch?v=0FPA1k5YiTs&t=2848s) |
 | Meinung | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 55:50 | auf die Sekunde | Farbabweichungen im Frontend lassen sich nach Einschätzung des Qlik-Experten in Qlik angenehmer herstellen als in Power BI. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=3350s) |
+| Fakt | From Oracle to Empathy | 2025-09 | 03:49 | auf die Sekunde | Selbst moderne KI-Tools können nach Alexander Arvidssons Erfahrung sehr irreführende Balkendiagramme erstellen. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=229s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 04:46 | auf die Sekunde | Daten erzählen laut Alexander Arvidsson keine Geschichte, die der Erzähler nicht erzählen wollte. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=286s) |
+| Empfehlung | From Oracle to Empathy | 2025-09 | 12:58 | auf die Sekunde | Berichte müssen auf das tatsächliche Publikum zugeschnitten sein, weil Darstellungsgewohnheiten je nach Land und Kultur verschieden sind. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=778s) |
 | Warnung | 10 Jahre Power BI | 2025-07 | 52:08 | Abschnittsanfang | Ein Sprecher kritisiert, dass Power BI bis heute keinen nativen Boxplot als Standardvisual anbietet, obwohl es sich um einen gängigen Diagrammtyp handelt. | [▶](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=3128s) |
 | Fakt | BI Thinkers Talk nr.64 | 2025-07 | 55:04 | auf die Sekunde | Die bedingte Formatierung mit Datenbalken in Power BI kann keine dynamischen Farben pro Kategorie annehmen, sondern nur feste Minimum-/Mitte-/Maximum-Werte. | [▶](https://www.youtube.com/watch?v=4VVNDNusq4U&t=3304s) |
 | Empfehlung | BI Thinkers Talk nr.64 | 2025-07 | 59:07 | auf die Sekunde | Um zu verhindern, dass Text über einen manuell in einer Matrix gemalten Balken hinausragt, wird fast immer eine separate Spalte für den Text empfohlen. | [▶](https://www.youtube.com/watch?v=4VVNDNusq4U&t=3547s) |
@@ -166,18 +169,19 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
 | [175 Jahre Klimageschichte zum Anfassen](https://datenwgknowledgekitchen.com/waermestreifen-3d.html) | 2026-07-30 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/waermestreifen-3d.html) · [Abschnitt](https://datenwgknowledgekitchen.com/waermestreifen-3d.html) · [Abschnitt](https://datenwgknowledgekitchen.com/waermestreifen-3d.html#:~:text=Interaktion%3A%20ein%20Visual%2C%20kein%20Film) |
-| [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=F%C3%BCr%20KI-Agenten%3A%20der%20Agent-Guide) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=01%20%C2%B7%20In%20drei%20Schritten%20loslegen) |
 | [ChartKitchen byDatenWG — Quick Start](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=01%20%C2%B7%20Get%20going%20in%20three%20steps) |
+| [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=F%C3%BCr%20KI-Agenten%3A%20der%20Agent-Guide) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=01%20%C2%B7%20In%20drei%20Schritten%20loslegen) |
+| [#015 · Daten in Power BI eingeben und speichern? So geht Writeback!](https://www.youtube.com/watch?v=d1RaD9wZRCM) | 2026-10-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s) |
 | [IBCS-Trainer](https://datenwgknowledgekitchen.com/ibcs-trainer.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/ibcs-trainer.html) |
 | [#007 · Mehr als Balkendiagramme! Power BI kann das auch](https://www.youtube.com/watch?v=KOT5KXIff8E) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=KOT5KXIff8E&t=0s) |
-| [#002 · Alle Farben im Bericht auf einmal ändern](https://www.youtube.com/watch?v=3mwlFE7TWuY) | 2026-07-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=3mwlFE7TWuY&t=0s) |
 | [#001 · Power BI Desktop oder Web? Meine klare Antwort!](https://www.youtube.com/watch?v=4hap_ZZskzo) | 2026-07-01 | nur-zeitstempel | [00:01](https://www.youtube.com/watch?v=4hap_ZZskzo&t=1s) |
+| [#002 · Alle Farben im Bericht auf einmal ändern](https://www.youtube.com/watch?v=3mwlFE7TWuY) | 2026-07-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=3mwlFE7TWuY&t=0s) |
 | [Security & Deployment of the byDatenWG Visuals](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html) | 2026-10-20 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=Three%20ways%20into%20reporting) · [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=Export%20to%20PDF%2C%20PowerPoint%20and%20subscription%20emails) |
 | [BI Thinkers Talk nr.80](https://www.youtube.com/watch?v=tXBcz_b1PQc) | 2026-07-01 | kernaussagen+zeitstempel | [01:35](https://www.youtube.com/watch?v=tXBcz_b1PQc&t=95s) · [42:19](https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2539s) · [43:57](https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2637s) |
 | [Finance Reporting in Power BI: One Model, Three Visual Stacks Compared](https://datenwgknowledgekitchen.com/talks/budapest-bi26/) | 2026-11-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Fabric%20Apps) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Deneb%20and%20HTML%3A%20flexibility%20paid%20in%20template%20upkeep) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Custom%20visual%2C%20open%3A%20fastest%20build%2C%20your%20own%20upkeep) |
 | [Sicherheit & Betrieb der byDatenWG-Visuals](https://datenwgknowledgekitchen.com/visuals-sicherheit.html) | 2026-10-20 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit.html#:~:text=Schriften%2C%20Telemetrie%2C%20Fremdcode) · [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit.html#:~:text=Drei%20Wege%20ins%20Berichtswesen) · [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit.html#:~:text=Export%20nach%20PDF%2C%20PowerPoint%20und%20Abo-Mails) |
-| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Warum%20so) |
 | [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Why%20it%20works%20this%20way) |
+| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Warum%20so) |
 | [P&L Statement byDatenWG: die GuV als Visual](https://datenwgknowledgekitchen.com/pnl-beta-post.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-beta-post.html) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-beta-post.html#:~:text=Warum%20IBCS-inspiriert) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-beta-post.html#:~:text=Ausprobieren%20und%20widersprechen) |
 | [Sankey meets the IBCS waterfall](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html) | 2026-10-29 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Why%20this%20is%20%2Aa%20real%20alternative%2A%20in%20controlling) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Why%20this%20is%20%2Aa%20real%20alternative%2A%20in%20controlling) |
 | [How I started to build custom visuals](https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html) · [Abschnitt](https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html#:~:text=Warum%20%C3%BCberhaupt%20eigene%20Visuals%3F) · [Abschnitt](https://datenwgknowledgekitchen.com/sessions/how-i-started-to-build-custom-visuals.html#:~:text=Vier%20Etappen%20%E2%80%94%20und%20ein%20Meta-Gag) |
@@ -204,9 +208,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [TMDL Magie: Multi Parameter Tabelle - Feldparameter Next Level! \| Power BI Tutorial](https://www.youtube.com/watch?v=sShNdgnHjr4) | 2025-10-01 | nur-zeitstempel | [02:06](https://www.youtube.com/watch?v=sShNdgnHjr4&t=126s) · [03:11](https://www.youtube.com/watch?v=sShNdgnHjr4&t=191s) · [03:36](https://www.youtube.com/watch?v=sShNdgnHjr4&t=216s) |
 | [Zehn Tage bis zum marktfähigen Stand (Langfassung)](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=5%20%C2%B7%20Build%20vs.%20Buy%20im%20Barwertvergleich) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Anhang%20A%20%C2%B7%20Methodik%20und%20Belege) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Begriffe%20%26%20Pr%C3%A4missen%20%E2%80%94%20was%20Sie%20zum%20Lesen%20brauchen) |
 | [P&L Statement byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/pnl-schnellstart.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-schnellstart.html) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-schnellstart.html#:~:text=%E2%9A%A1%20Nur%20Ausnahmen) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-schnellstart.html#:~:text=05Format-Pane%20%E2%80%94%20was%20sich%20lohnt) |
-| [Boring Charts, Better Insights](https://www.youtube.com/watch?v=inko8wG9jlY) | 2025-10-01 | kernaussagen+zeitstempel | [05:44](https://www.youtube.com/watch?v=inko8wG9jlY&t=344s) · [17:36](https://www.youtube.com/watch?v=inko8wG9jlY&t=1056s) · [23:28](https://www.youtube.com/watch?v=inko8wG9jlY&t=1408s) |
 
-40 von 139 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/visualisierung.json).
+40 von 141 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/visualisierung.json).
 
 ## Hinweise
 

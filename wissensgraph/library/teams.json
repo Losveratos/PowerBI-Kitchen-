@@ -4,13 +4,13 @@
  "typ": "tool",
  "slug": "teams",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/teams.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/teams.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/teams.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/teams.json",
- "dokumente_gesamt": 37,
+ "dokumente_gesamt": 38,
  "kernaussagen_gesamt": 5,
  "mit_kernaussagen": 3,
  "aliase": [
@@ -42,7 +42,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 28,
+   "gemeinsame_segmente": 29,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -146,13 +146,13 @@
    "datei": "schulung.md"
   },
   {
-   "id": "topic:sicherheit",
-   "name": "Sicherheit",
+   "id": "topic:daten-wg",
+   "name": "Daten-WG",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 9,
    "beleg": "",
-   "datei": "sicherheit.md"
+   "datei": "daten-wg.md"
   }
  ],
  "kernaussagen": [
@@ -203,6 +203,21 @@
   }
  ],
  "dokumente": [
+  {
+   "id": "page:wissensgraph",
+   "titel": "DatenWG Library",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 1.0,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph/",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph/",
+     "sekunde": null
+    }
+   ]
+  },
   {
    "id": "yt:kP8YNW1XN_E",
    "titel": "Forms + Sharepoint + Powerautomate",

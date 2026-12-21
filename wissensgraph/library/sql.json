@@ -4,13 +4,13 @@
  "typ": "tool",
  "slug": "sql",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql.json",
- "dokumente_gesamt": 65,
+ "dokumente_gesamt": 66,
  "kernaussagen_gesamt": 31,
  "mit_kernaussagen": 16,
  "aliase": [
@@ -65,6 +65,15 @@
    "datei": "warehouse.md"
   },
   {
+   "id": "tool:sql-server",
+   "name": "SQL Server",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 52,
+   "beleg": "",
+   "datei": "sql-server.md"
+  },
+  {
    "id": "tool:direct-lake",
    "name": "Direct Lake",
    "kantentyp": "ko-vorkommen",
@@ -81,15 +90,6 @@
    "gemeinsame_segmente": 49,
    "beleg": "",
    "datei": "onelake.md"
-  },
-  {
-   "id": "tool:sql-server",
-   "name": "SQL Server",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 49,
-   "beleg": "",
-   "datei": "sql-server.md"
   },
   {
    "id": "topic:ki",
@@ -123,7 +123,7 @@
    "name": "Performance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 35,
+   "gemeinsame_segmente": 36,
    "beleg": "",
    "datei": "performance.md"
   },
@@ -1058,6 +1058,31 @@
    ]
   },
   {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.097,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "10:59",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=659s",
+     "sekunde": 659
+    },
+    {
+     "label": "17:11",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1031s",
+     "sekunde": 1031
+    },
+    {
+     "label": "20:36",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1236s",
+     "sekunde": 1236
+    }
+   ]
+  },
+  {
    "id": "yt:d3HdhRe_nK8",
    "titel": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
    "datum": "2026-06-01",
@@ -1233,26 +1258,6 @@
    ]
   },
   {
-   "id": "page:fabscan",
-   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.069,
-   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Im%20Bericht",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan_en",
    "titel": "fabscan · Governance checks for Fabric Apps",
    "datum": "2026-12-01",
@@ -1268,6 +1273,26 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.069,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Im%20Bericht",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen",
      "sekunde": null
     }
    ]

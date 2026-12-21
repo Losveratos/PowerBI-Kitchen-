@@ -3,11 +3,11 @@ id: "tool:fabric-capacity"
 name: "Fabric Capacity"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 34
-kernaussagen: 92
-mit_kernaussagen: 30
+kernaussagen: 93
+mit_kernaussagen: 31
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/fabric-capacity.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/fabric-capacity.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/fabric-capacity.md"
@@ -109,6 +109,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Fakt | Why Passion Beats Niche | 2025-09 | 21:26 | auf die Sekunde | Für Echtzeit-Dashboards ist keine Power-BI-Lizenz nötig, aber mindestens eine F2-Kapazität. | [▶](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1286s) |
 | Fakt | Why Passion Beats Niche | 2025-09 | 23:19 | auf die Sekunde | Bei einer Live-Demo mit Streaming-Daten musste im Gespräch von einer kleineren Kapazität auf eine F64-Testversion gewechselt werden, weil die Lösung dort nicht optimal und zu teuer war. | [▶](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1399s) |
 | Meinung | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 24:56 | auf die Sekunde | Dataflows behalten laut Aussage ihre Berechtigung für die Datenaufbereitung, auch wenn Notebooks performanter sind und Dataflows mehr Kapazität verbrauchen. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=1496s) |
+| Warnung | From Oracle to Empathy | 2025-09 | 35:09 | auf die Sekunde | Fabric lässt sich leicht skalieren, was schnell dazu führen kann, dass es ziemlich teuer wird. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2109s) |
 | Fakt | BI Thinkers Talk nr.67 | 2025-09 | 55:58 | Abschnittsanfang | Mirroring in Microsoft Fabric enthält kostenlosen Speicherplatz proportional zur gebuchten Kapazität, etwa 64 TB bei einer F64-Kapazität, inklusive der automatischen Transformation in Tabellenformat. | [▶](https://www.youtube.com/watch?v=G8s96sHUHac&t=3358s) |
 | Meinung | 10 Jahre BI für alle? Was Power BI wirklich verändert hat | 2025-08 | 17:39 | auf die Sekunde | Für Organisationen ohne Datenspeicherschicht lohnt sich schon eine F2-Kapazität, weil sie sich schnell amortisiert. | [▶](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1059s) |
 | Fakt | Daten-WG Deep Dive Financial Reporting - part 6 | 2025-08 | 27:10 | auf die Sekunde | Mit einer Fabric-F2-Kapazität lassen sich Realtime Intelligence, Translytical Task Flows und Copilot bereits gut nutzen, solange die traditionellen Batch-Workloads nicht zu intensiv sind. | [▶](https://www.youtube.com/watch?v=bt81POE-9Ig&t=1630s) |

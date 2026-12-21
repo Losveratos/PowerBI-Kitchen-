@@ -3,7 +3,7 @@ id: "topic:row-level-security"
 name: "Row-Level Security"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 21
 kernaussagen: 19
@@ -96,8 +96,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk nr.80](https://www.youtube.com/watch?v=tXBcz_b1PQc) | 2026-07-01 | kernaussagen+zeitstempel | [14:26](https://www.youtube.com/watch?v=tXBcz_b1PQc&t=866s) |
 | [Daten-WG Thinkers Talk n61](https://www.youtube.com/watch?v=KMk1k5uCLZU) | 2025-04-01 | kernaussagen+zeitstempel | [18:53](https://www.youtube.com/watch?v=KMk1k5uCLZU&t=1133s) |
 | [Fabric Planning unboxing](https://www.youtube.com/watch?v=xCzKEIB4W5I) | 2026-03-01 | kernaussagen+zeitstempel | [1:18:48](https://www.youtube.com/watch?v=xCzKEIB4W5I&t=4728s) |
-| [P&L Statement byDatenWG: Doku](https://datenwgknowledgekitchen.com/pnl-doku.html) | 2026-10-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Skala%20per%20Measure%20%281.10%29) |
 | [P&L Statement byDatenWG — Documentation](https://datenwgknowledgekitchen.com/pnl-doku_en.html) | 2026-10-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=Scale%20from%20a%20measure%20%281.10%29) |
+| [P&L Statement byDatenWG: Doku](https://datenwgknowledgekitchen.com/pnl-doku.html) | 2026-10-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Skala%20per%20Measure%20%281.10%29) |
 
 ## Hinweise
 

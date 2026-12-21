@@ -4,15 +4,15 @@
  "typ": "tool",
  "slug": "translytical-task-flows",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/translytical-task-flows.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/translytical-task-flows.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/translytical-task-flows.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/translytical-task-flows.json",
  "dokumente_gesamt": 19,
- "kernaussagen_gesamt": 33,
- "mit_kernaussagen": 15,
+ "kernaussagen_gesamt": 34,
+ "mit_kernaussagen": 16,
  "aliase": [
   "Writeback",
   "Write-back",
@@ -158,6 +158,15 @@
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 4,
+   "zeit": "00:04",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=4s",
+   "aussage": "Daten lassen sich nicht direkt in Power BI zurückschreiben, dafür ist zusätzliche Hilfe nötig."
+  },
   {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.77",
@@ -703,21 +712,21 @@
    ]
   },
   {
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
+   "sprungmarken": []
+  },
+  {
    "id": "yt:3V9DQwfm0GA",
    "titel": "Power BI Update September 2026",
    "datum": "2026-10-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=3V9DQwfm0GA",
-   "sprungmarken": []
-  },
-  {
-   "id": "yt:d1RaD9wZRCM",
-   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
-   "datum": "2026-10-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
    "sprungmarken": []
   },
   {

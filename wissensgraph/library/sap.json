@@ -4,7 +4,7 @@
  "typ": "tool",
  "slug": "sap",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sap.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sap.html",
@@ -953,21 +953,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-doku",
-   "titel": "ChartKitchen byDatenWG: Dokumentation",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.005,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=ChartKitchen-Titel",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:chartkitchen-doku_en",
    "titel": "ChartKitchen byDatenWG — Documentation",
    "datum": "2026-07-15",
@@ -978,6 +963,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=ChartKitchen%20title",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku",
+   "titel": "ChartKitchen byDatenWG: Dokumentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.005,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=ChartKitchen-Titel",
      "sekunde": null
     }
    ]

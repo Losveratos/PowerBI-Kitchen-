@@ -4,13 +4,13 @@
  "typ": "thema",
  "slug": "mittelstand",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/mittelstand.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/mittelstand.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/mittelstand.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/mittelstand.json",
- "dokumente_gesamt": 22,
+ "dokumente_gesamt": 23,
  "kernaussagen_gesamt": 18,
  "mit_kernaussagen": 12,
  "aliase": [
@@ -93,6 +93,15 @@
    "datei": "open-source.md"
   },
   {
+   "id": "tool:excel",
+   "name": "Excel",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "excel.md"
+  },
+  {
    "id": "topic:governance",
    "name": "Governance",
    "kantentyp": "ko-vorkommen",
@@ -109,15 +118,6 @@
    "gemeinsame_segmente": 5,
    "beleg": "",
    "datei": "fabric-capacity.md"
-  },
-  {
-   "id": "tool:excel",
-   "name": "Excel",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "excel.md"
   },
   {
    "id": "topic:sicherheit",
@@ -653,6 +653,21 @@
      "label": "07:50",
      "url": "https://www.youtube.com/watch?v=J-lN5JN-F5I&t=470s",
      "sekunde": 470
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.032,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "39:20",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2360s",
+     "sekunde": 2360
     }
    ]
   },

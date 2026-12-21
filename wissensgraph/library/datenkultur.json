@@ -4,15 +4,15 @@
  "typ": "thema",
  "slug": "datenkultur",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenkultur.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenkultur.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/datenkultur.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/datenkultur.json",
  "dokumente_gesamt": 10,
- "kernaussagen_gesamt": 47,
- "mit_kernaussagen": 19,
+ "kernaussagen_gesamt": 51,
+ "mit_kernaussagen": 20,
  "aliase": [
   "Data Culture",
   "Data Literacy",
@@ -345,6 +345,42 @@
    "zeit": "45:25",
    "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=2725s",
    "aussage": "KI- und Digitalisierungsprojekte scheitern laut Stefan Werner häufig am inneren Widerstand der Beschäftigten, die für sich keinen Mehrwert sehen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 133,
+   "zeit": "02:13",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=133s",
+   "aussage": "Für Alexander Arvidsson geht es bei Daten und Power BI nicht um das Werkzeug, sondern um die Menschen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 286,
+   "zeit": "04:46",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=286s",
+   "aussage": "Daten erzählen laut Alexander Arvidsson keine Geschichte, die der Erzähler nicht erzählen wollte."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 810,
+   "zeit": "13:30",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=810s",
+   "aussage": "Der Wunsch nach Tabellen statt Grafiken hängt für Alexander Arvidsson mit fehlendem Vertrauen in die Daten zusammen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1932,
+   "zeit": "32:12",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1932s",
+   "aussage": "Governance bedeutet Befähigung; wird sie als Hindernis erlebt, wurde sie nach Alexander Arvidssons Ansicht falsch implementiert."
   },
   {
    "typ": "Empfehlung",

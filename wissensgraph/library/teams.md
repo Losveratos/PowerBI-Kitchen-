@@ -3,9 +3,9 @@ id: "tool:teams"
 name: "Teams"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 37
+dokumente: 38
 kernaussagen: 5
 mit_kernaussagen: 3
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/teams.html"
@@ -31,7 +31,7 @@ Microsoft Teams, MS Teams
 | --- | --- | --- | --- | --- |
 | [Power Automate](power-automate.md) | Power Automate setzt-voraus Teams | automatisch extrahiert, Quellenstelle vorhanden | „ob ich Zugang sowohl zu SharePoint als auch Teams habe“ (Forms + Sharepoint + Powerautomate, 2025-08) | 3 |
 | [Power BI](power-bi.md) | Teams und Power BI im selben Segment | Heuristik, gezählt |  | 33 |
-| [Microsoft Fabric](microsoft-fabric.md) | Teams und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 28 |
+| [Microsoft Fabric](microsoft-fabric.md) | Teams und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 29 |
 | [KI](ki.md) | Teams und KI im selben Segment | Heuristik, gezählt |  | 26 |
 | [Reporting](reporting.md) | Teams und Reporting im selben Segment | Heuristik, gezählt |  | 22 |
 | [Visualisierung](visualisierung.md) | Teams und Visualisierung im selben Segment | Heuristik, gezählt |  | 22 |
@@ -43,7 +43,7 @@ Microsoft Teams, MS Teams
 | [Semantic Model](semantic-model.md) | Teams und Semantic Model im selben Segment | Heuristik, gezählt |  | 10 |
 | [Workspace](workspace.md) | Teams und Workspace im selben Segment | Heuristik, gezählt |  | 10 |
 | [Schulung](schulung.md) | Teams und Schulung im selben Segment | Heuristik, gezählt |  | 9 |
-| [Sicherheit](sicherheit.md) | Teams und Sicherheit im selben Segment | Heuristik, gezählt |  | 8 |
+| [Daten-WG](daten-wg.md) | Teams und Daten-WG im selben Segment | Heuristik, gezählt |  | 9 |
 
 ## Kernaussagen
 
@@ -61,6 +61,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
+| [DatenWG Library](https://datenwgknowledgekitchen.com/wissensgraph/) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/wissensgraph/) |
 | [Forms + Sharepoint + Powerautomate](https://www.youtube.com/watch?v=kP8YNW1XN_E) | 2025-08-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=0s) · [01:36](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=96s) · [08:12](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=492s) |
 | [Protokoll in 60 Sekunden! - So geht es mit Copilot!](https://www.youtube.com/watch?v=wuuPwUPQVxk) | 2025-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=wuuPwUPQVxk&t=0s) |
 | [KI hat mich abgelöst \| Daten-WG Podcast mit Burkhardt Gasber](https://www.youtube.com/watch?v=oh-3_65IQ2Q) | 2026-08-01 | kernaussagen+zeitstempel | [01:36](https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=96s) · [03:12](https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=192s) · [12:13](https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=733s) |

@@ -3,11 +3,11 @@ id: "tool:power-apps"
 name: "Power Apps"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 12
-kernaussagen: 3
-mit_kernaussagen: 3
+dokumente: 13
+kernaussagen: 8
+mit_kernaussagen: 4
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-apps.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-apps.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/power-apps.md"
@@ -19,7 +19,7 @@ aliase:
 
 # Power Apps
 
-Bei der Aftercon bauten Teilnehmende gemeinsam eine Writeback-Funktionalität über Power Apps in einen Power-BI-Bericht. (Stand 2025-05) Benutzerdatenfunktionen (Translytical Task Flows) wären ohne Fabric nicht möglich gewesen; vorher hätte man zusätzlich Power Apps mit eigener Lizenz benötigt. (Stand 2025-12) ColorCloud in Hamburg, eine Power-Platform-Konferenz, ist laut Plan Ende April; dort wird ein Vortrag über Fabric gehalten. (Stand 2025-03)
+Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt. (Stand 2026-10) Eine Power App lässt sich in einen Power-BI-Bericht integrieren und verhält sich dort wie ein vorgefertigtes visuelles Element. (Stand 2026-10) Wird im Bericht ein Datenpunkt ausgewählt, filtert sich die eingebettete App auf diesen Datenpunkt. (Stand 2026-10)
 
 ## Aliase
 
@@ -29,12 +29,13 @@ PowerApps, Power App
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Power BI](power-bi.md) | Power BI setzt-voraus Power Apps | automatisch extrahiert, Quellenstelle vorhanden | „die Eingabefunktion in den Power BI Bericht gebaut ... Rideback Funktionalität über Power App gebaut“ (Wie war die Daten-WG 2025? (Teil 1), 2025-05) | 9 |
-| [Microsoft Fabric](microsoft-fabric.md) | Power Apps und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 8 |
+| [Power BI](power-bi.md) | Power BI setzt-voraus Power Apps | automatisch extrahiert, Quellenstelle vorhanden | „die Eingabefunktion in den Power BI Bericht gebaut ... Rideback Funktionalität über Power App gebaut“ (Wie war die Daten-WG 2025? (Teil 1), 2025-05) | 10 |
+| [Microsoft Fabric](microsoft-fabric.md) | Power Apps und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 9 |
 | [Excel](excel.md) | Power Apps und Excel im selben Segment | Heuristik, gezählt |  | 4 |
+| [Lizenzen](lizenzen.md) | Power Apps und Lizenzen im selben Segment | Heuristik, gezählt |  | 4 |
+| [Planung](planung.md) | Power Apps und Planung im selben Segment | Heuristik, gezählt |  | 4 |
 | [SQL](sql.md) | Power Apps und SQL im selben Segment | Heuristik, gezählt |  | 3 |
-| [Lizenzen](lizenzen.md) | Power Apps und Lizenzen im selben Segment | Heuristik, gezählt |  | 3 |
-| [Planung](planung.md) | Power Apps und Planung im selben Segment | Heuristik, gezählt |  | 3 |
+| [Visualisierung](visualisierung.md) | Power Apps und Visualisierung im selben Segment | Heuristik, gezählt |  | 3 |
 | [Community](community.md) | Power Apps und Community im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
@@ -43,6 +44,11 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:10 | auf die Sekunde | Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=10s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:28 | auf die Sekunde | Eine Power App lässt sich in einen Power-BI-Bericht integrieren und verhält sich dort wie ein vorgefertigtes visuelles Element. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=28s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:41 | auf die Sekunde | Wird im Bericht ein Datenpunkt ausgewählt, filtert sich die eingebettete App auf diesen Datenpunkt. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=41s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:48 | auf die Sekunde | In der Demo wird in der App ein Kommentar eingegeben und gespeichert. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=48s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:59 | auf die Sekunde | Die eingegebenen Daten werden in der Demo in einer vorbereiteten SharePoint-Liste gespeichert. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=59s) |
 | Fakt | More than PBIX | 2025-12 | 14:01 | auf die Sekunde | Benutzerdatenfunktionen (Translytical Task Flows) wären ohne Fabric nicht möglich gewesen; vorher hätte man zusätzlich Power Apps mit eigener Lizenz benötigt. | [▶](https://www.youtube.com/watch?v=c90oD4zR1Aw&t=841s) |
 | Fakt | Wie war die Daten-WG 2025? (Teil 1) | 2025-05 | 23:24 | auf die Sekunde | Bei der Aftercon bauten Teilnehmende gemeinsam eine Writeback-Funktionalität über Power Apps in einen Power-BI-Bericht. | [▶](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1404s) |
 | Fakt | Wie war die Daten-WG? · Im Gespräch mit Artur König | 2025-03 | 30:44 | auf die Sekunde | ColorCloud in Hamburg, eine Power-Platform-Konferenz, ist laut Plan Ende April; dort wird ein Vortrag über Fabric gehalten. | [▶](https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1844s) |
@@ -51,6 +57,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
+| [#015 · Daten in Power BI eingeben und speichern? So geht Writeback!](https://www.youtube.com/watch?v=d1RaD9wZRCM) | 2026-10-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s) |
 | [Wie war die Daten-WG 2025? (Teil 1)](https://www.youtube.com/watch?v=aEXtFWW-pmo) | 2025-05-01 | kernaussagen+zeitstempel | [23:09](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1389s) · [26:21](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1581s) |
 | [Wie war die Daten-WG? (2025, Teil 2)](https://www.youtube.com/watch?v=XxPFAQfLyuA) | 2025-04-01 | kernaussagen+zeitstempel | [17:56](https://www.youtube.com/watch?v=XxPFAQfLyuA&t=1076s) · [33:27](https://www.youtube.com/watch?v=XxPFAQfLyuA&t=2007s) |
 | [Daten-WG Life-Update \| Fabric Architekturen](https://www.youtube.com/watch?v=J-lN5JN-F5I) | 2026-08-01 | kernaussagen+zeitstempel | [39:00](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=2340s) · [40:30](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=2430s) |

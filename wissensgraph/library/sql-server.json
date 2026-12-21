@@ -4,13 +4,13 @@
  "typ": "tool",
  "slug": "sql-server",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql-server.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql-server.json",
- "dokumente_gesamt": 13,
+ "dokumente_gesamt": 14,
  "kernaussagen_gesamt": 6,
  "mit_kernaussagen": 5,
  "aliase": [
@@ -24,7 +24,7 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 49,
+   "gemeinsame_segmente": 52,
    "beleg": "",
    "datei": "sql.md"
   },
@@ -110,6 +110,15 @@
    "datei": "echtzeit.md"
   },
   {
+   "id": "topic:performance",
+   "name": "Performance",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "performance.md"
+  },
+  {
    "id": "tool:delta-lake",
    "name": "Delta Lake",
    "kantentyp": "ko-vorkommen",
@@ -144,15 +153,6 @@
    "gemeinsame_segmente": 7,
    "beleg": "",
    "datei": "dataflow.md"
-  },
-  {
-   "id": "topic:performance",
-   "name": "Performance",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
-   "beleg": "",
-   "datei": "performance.md"
   }
  ],
  "kernaussagen": [
@@ -259,6 +259,31 @@
      "label": "25:05",
      "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1505s",
      "sekunde": 1505
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.097,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "10:59",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=659s",
+     "sekunde": 659
+    },
+    {
+     "label": "17:11",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1031s",
+     "sekunde": 1031
+    },
+    {
+     "label": "20:36",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1236s",
+     "sekunde": 1236
     }
    ]
   },

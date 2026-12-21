@@ -3,9 +3,9 @@ id: "tool:power-query"
 name: "Power Query"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 57
+dokumente: 58
 kernaussagen: 82
 mit_kernaussagen: 28
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-query.html"
@@ -33,8 +33,8 @@ M-Code, Power Query M, Query Editor, Abfrage-Editor
 | --- | --- | --- | --- | --- |
 | [TMDL](tmdl.md) | TMDL gegensatz Power Query | automatisch extrahiert, Quellenstelle vorhanden | „weil du ja in Tindel keine Power Query laden kannst“ (Daten-WG Thinkers Talk n61, 2025-04) | 9 |
 | [Dataflow](dataflow.md) | Dataflow setzt-voraus Power Query | automatisch extrahiert, Quellenstelle vorhanden | „Data Flows Gen 2 basiert auf derselben Technologie“ (Starting with Microsft Fabric the Skills you need, 2024-08) | 36 |
-| [Excel](excel.md) | Power Query teil-von Excel | automatisch extrahiert, Quellenstelle vorhanden | „dann unterstützt ja Excel mittlerweile Power Query“ (Denken in Tabellen, 2026-01) | 33 |
-| [Power BI](power-bi.md) | Power Query teil-von Power BI | automatisch extrahiert, Quellenstelle vorhanden | „Bei Power BI ist das Power Query, was dann dabei ist und dann das Datenmodell.“ (Power BI vs. Qlik, 2026-01) | 77 |
+| [Excel](excel.md) | Power Query teil-von Excel | automatisch extrahiert, Quellenstelle vorhanden | „dann unterstützt ja Excel mittlerweile Power Query“ (Denken in Tabellen, 2026-01) | 34 |
+| [Power BI](power-bi.md) | Power Query teil-von Power BI | automatisch extrahiert, Quellenstelle vorhanden | „Bei Power BI ist das Power Query, was dann dabei ist und dann das Datenmodell.“ (Power BI vs. Qlik, 2026-01) | 78 |
 | [TMDL](tmdl.md) | Power Query teil-von TMDL | automatisch extrahiert, Quellenstelle vorhanden | „alles im was Power Query, Datenmodell, Beziehung, DAX Measures, alles das, was darin embettet ist“ (Unboxing MCP Server for Power BI Modelling, 2025-12) | 9 |
 | [DAX](dax.md) | Power Query gegensatz DAX | automatisch extrahiert, Quellenstelle vorhanden | „oft ist es immer noch besser als wildes DAX“ (Projektcontrolling mit dynamischen Arbeitstagen in Power BI, 2025-05) | 29 |
 | [Performance](performance.md) | Power Query und Performance im selben Segment | Heuristik, gezählt |  | 39 |
@@ -42,7 +42,7 @@ M-Code, Power Query M, Query Editor, Abfrage-Editor
 | [Datenmodellierung](datenmodellierung.md) | Power Query und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 33 |
 | [Refresh](refresh.md) | Power Query und Refresh im selben Segment | Heuristik, gezählt |  | 31 |
 | [Sternschema](sternschema.md) | Power Query und Sternschema im selben Segment | Heuristik, gezählt |  | 30 |
-| [Microsoft Fabric](microsoft-fabric.md) | Power Query und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 28 |
+| [Microsoft Fabric](microsoft-fabric.md) | Power Query und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 29 |
 | [KI](ki.md) | Power Query und KI im selben Segment | Heuristik, gezählt |  | 22 |
 | [SQL](sql.md) | Power Query und SQL im selben Segment | Heuristik, gezählt |  | 22 |
 | [Reporting](reporting.md) | Power Query und Reporting im selben Segment | Heuristik, gezählt |  | 21 |
@@ -181,7 +181,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Daten-WG Special: Power BI vs. Qlik -part2](https://www.youtube.com/watch?v=_Vh5fDfHWz4) | 2025-10-01 | kernaussagen+zeitstempel | [12:08](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=728s) · [1:07:18](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=4038s) |
 | [BI Thinkers Talk nr.69](https://www.youtube.com/watch?v=r416vanitYw) | 2025-11-01 | kernaussagen+zeitstempel | [55:41](https://www.youtube.com/watch?v=r416vanitYw&t=3341s) · [1:00:24](https://www.youtube.com/watch?v=r416vanitYw&t=3624s) |
 
-40 von 57 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/power-query.json).
+40 von 58 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/power-query.json).
 
 ## Hinweise
 

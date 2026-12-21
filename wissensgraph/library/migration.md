@@ -3,9 +3,9 @@ id: "topic:migration"
 name: "Migration"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 22
+dokumente: 23
 kernaussagen: 19
 mit_kernaussagen: 10
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/migration.html"
@@ -31,16 +31,16 @@ migrieren, Ablösung, migriert, Umstieg
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Microsoft Fabric](microsoft-fabric.md) | Migration und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 30 |
-| [Power BI](power-bi.md) | Migration und Power BI im selben Segment | Heuristik, gezählt |  | 20 |
+| [Microsoft Fabric](microsoft-fabric.md) | Migration und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 31 |
+| [Power BI](power-bi.md) | Migration und Power BI im selben Segment | Heuristik, gezählt |  | 21 |
 | [Fabric Capacity](fabric-capacity.md) | Migration und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 16 |
 | [Warehouse](warehouse.md) | Migration und Warehouse im selben Segment | Heuristik, gezählt |  | 16 |
 | [Lizenzen](lizenzen.md) | Migration und Lizenzen im selben Segment | Heuristik, gezählt |  | 15 |
 | [Reporting](reporting.md) | Migration und Reporting im selben Segment | Heuristik, gezählt |  | 14 |
 | [Dataflow](dataflow.md) | Migration und Dataflow im selben Segment | Heuristik, gezählt |  | 12 |
 | [Premium](premium.md) | Migration und Premium im selben Segment | Heuristik, gezählt |  | 11 |
+| [Lakehouse](lakehouse.md) | Migration und Lakehouse im selben Segment | Heuristik, gezählt |  | 11 |
 | [Visualisierung](visualisierung.md) | Migration und Visualisierung im selben Segment | Heuristik, gezählt |  | 10 |
-| [Lakehouse](lakehouse.md) | Migration und Lakehouse im selben Segment | Heuristik, gezählt |  | 10 |
 | [SQL](sql.md) | Migration und SQL im selben Segment | Heuristik, gezählt |  | 10 |
 | [Workspace](workspace.md) | Migration und Workspace im selben Segment | Heuristik, gezählt |  | 10 |
 | [Data Pipeline](data-pipeline.md) | Migration und Data Pipeline im selben Segment | Heuristik, gezählt |  | 9 |
@@ -93,6 +93,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?](https://datenwgknowledgekitchen.com/visual-standards-rechner.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.12%20%28Paket%20C1%29%3A%20der%20Rechenkern%20rechnet%20Jahr%20fuer%20Jahr) · [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.14%3A%20Report-Klassen%20und%20IBCS-Pflicht) · [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Klickpfad%20im%20Detail) |
 | [Prinzipien oder Paragrafen](https://www.youtube.com/watch?v=6WhWLcuFvZE) | 2026-02-01 | kernaussagen+zeitstempel | [03:56](https://www.youtube.com/watch?v=6WhWLcuFvZE&t=236s) |
 | [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [26:42](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s) |
 | [GxP Talk - Testing im GxP-Umfeld](https://www.youtube.com/watch?v=B0_sSJQVG8w) | 2026-04-01 | kernaussagen+zeitstempel | [29:01](https://www.youtube.com/watch?v=B0_sSJQVG8w&t=1741s) |
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Surrogate%20Keys%20vor%20Business%20Keys) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Die%20wichtigsten%20Regeln) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Lizenzen%2C%20Kapazit%C3%A4t%20und%20Storage%20Modes%20in%20der%20Praxis) |
 | [Power BI on Claude](https://datenwgknowledgekitchen.com/power-bi-on-claude.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Michael%20Tenner) |

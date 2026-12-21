@@ -4,13 +4,13 @@
  "typ": "thema",
  "slug": "karriere",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/karriere.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/karriere.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/karriere.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/karriere.json",
- "dokumente_gesamt": 10,
+ "dokumente_gesamt": 11,
  "kernaussagen_gesamt": 17,
  "mit_kernaussagen": 11,
  "aliase": [
@@ -28,9 +28,36 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 7,
    "beleg": "",
    "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "warehouse.md"
+  },
+  {
+   "id": "topic:ki",
+   "name": "KI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "ki.md"
   },
   {
    "id": "topic:daten-wg",
@@ -40,6 +67,24 @@
    "gemeinsame_segmente": 3,
    "beleg": "",
    "datei": "daten-wg.md"
+  },
+  {
+   "id": "topic:community",
+   "name": "Community",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "community.md"
+  },
+  {
+   "id": "topic:datenmodellierung",
+   "name": "Datenmodellierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "datenmodellierung.md"
   }
  ],
  "kernaussagen": [
@@ -198,6 +243,31 @@
   }
  ],
  "dokumente": [
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.129,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "00:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=0s",
+     "sekunde": 0
+    },
+    {
+     "label": "19:01",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1141s",
+     "sekunde": 1141
+    },
+    {
+     "label": "30:31",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1831s",
+     "sekunde": 1831
+    }
+   ]
+  },
   {
    "id": "yt:lH_-A8NAQ-k",
    "titel": "Datenmodellierung ist Governance",

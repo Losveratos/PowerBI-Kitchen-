@@ -3,11 +3,11 @@ id: "topic:dashboard-design"
 name: "Dashboard Design"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 8
-kernaussagen: 80
-mit_kernaussagen: 27
+dokumente: 9
+kernaussagen: 82
+mit_kernaussagen: 28
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/dashboard-design.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/dashboard-design.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/dashboard-design.md"
@@ -33,21 +33,21 @@ Dashboard, Report Design, Berichtsdesign, Dashboards, Layout, Design
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Visualisierung](visualisierung.md) | Dashboard Design und Visualisierung im selben Segment | Heuristik, gezählt |  | 27 |
-| [Power BI](power-bi.md) | Dashboard Design und Power BI im selben Segment | Heuristik, gezählt |  | 27 |
+| [Power BI](power-bi.md) | Dashboard Design und Power BI im selben Segment | Heuristik, gezählt |  | 29 |
+| [Visualisierung](visualisierung.md) | Dashboard Design und Visualisierung im selben Segment | Heuristik, gezählt |  | 28 |
 | [Reporting](reporting.md) | Dashboard Design und Reporting im selben Segment | Heuristik, gezählt |  | 24 |
-| [Microsoft Fabric](microsoft-fabric.md) | Dashboard Design und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 14 |
+| [Microsoft Fabric](microsoft-fabric.md) | Dashboard Design und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 15 |
 | [Power BI Desktop](power-bi-desktop.md) | Dashboard Design und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 13 |
 | [IBCS](ibcs.md) | Dashboard Design und IBCS im selben Segment | Heuristik, gezählt |  | 10 |
 | [DAX](dax.md) | Dashboard Design und DAX im selben Segment | Heuristik, gezählt |  | 9 |
 | [Fabric Capacity](fabric-capacity.md) | Dashboard Design und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 8 |
 | [Schulung](schulung.md) | Dashboard Design und Schulung im selben Segment | Heuristik, gezählt |  | 8 |
+| [Copilot](copilot.md) | Dashboard Design und Copilot im selben Segment | Heuristik, gezählt |  | 7 |
 | [Planung](planung.md) | Dashboard Design und Planung im selben Segment | Heuristik, gezählt |  | 7 |
 | [Daten-WG](daten-wg.md) | Dashboard Design und Daten-WG im selben Segment | Heuristik, gezählt |  | 7 |
 | [Workspace](workspace.md) | Dashboard Design und Workspace im selben Segment | Heuristik, gezählt |  | 7 |
 | [Lizenzen](lizenzen.md) | Dashboard Design und Lizenzen im selben Segment | Heuristik, gezählt |  | 7 |
-| [Copilot](copilot.md) | Dashboard Design und Copilot im selben Segment | Heuristik, gezählt |  | 6 |
-| [Semantic Model](semantic-model.md) | Dashboard Design und Semantic Model im selben Segment | Heuristik, gezählt |  | 5 |
+| [Excel](excel.md) | Dashboard Design und Excel im selben Segment | Heuristik, gezählt |  | 5 |
 
 ## Kernaussagen
 
@@ -109,6 +109,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Empfehlung | Boring Charts, Better Insights | 2025-10 | 32:34 | auf die Sekunde | Kreativität heißt auch, Endnutzern Fragen zu stellen und ihren Prozess zu verstehen, bevor visualisiert wird. | [▶](https://www.youtube.com/watch?v=inko8wG9jlY&t=1954s) |
 | Empfehlung | Boring Charts, Better Insights | 2025-10 | 35:22 | auf die Sekunde | Ein Dashboard sollte top-down von der Kernbotschaft her entstehen und sie mit Zeitreihe, Kategorien und Gründen untermauern, statt den Analyseprozess nachzuzeichnen. | [▶](https://www.youtube.com/watch?v=inko8wG9jlY&t=2122s) |
 | Meinung | Boring Charts, Better Insights | 2025-10 | 38:39 | auf die Sekunde | In ihrem Kurs vermittelt Lonneke Opsteegh die Gründe für Designentscheidungen statt Klickanleitungen, damit sich die Prinzipien auch in PowerPoint oder anderen Werkzeugen anwenden lassen. | [▶](https://www.youtube.com/watch?v=inko8wG9jlY&t=2319s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 43:50 | auf die Sekunde | LLMs in ihrer jetzigen Form werden nach Einschätzung von Alexander Arvidsson keine guten Dashboards und Berichte erstellen können. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2630s) |
+| Empfehlung | From Oracle to Empathy | 2025-09 | 45:48 | auf die Sekunde | Vor dem Bericht sollte geklärt werden, welche Aktion er auslösen soll; viele Berichte wollen eigentlich nur einen KPI zeigen. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2748s) |
 | Meinung | 10 Jahre Power BI | 2025-07 | 43:38 | auf die Sekunde | Ganzseitige Tooltips gelten seit 2018 als beliebtes Feature, weil damit beim Überfahren eines Datenpunkts eine komplett gestaltete eigene Seite mit Detailinformationen angezeigt werden kann. | [▶](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=2618s) |
 | Meinung | 10 Jahre Power BI | 2025-07 | 49:30 | auf die Sekunde | Organizational Themes werden als überfälliges Feature bezeichnet, weil sie das manuelle Verteilen von Theme-JSON-Dateien im Unternehmen überflüssig machen. | [▶](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=2970s) |
 | Meinung | 10 Jahre Power BI | 2025-07 | 1:18:31 | Abschnittsanfang | Ein Sprecher prognostiziert, dass KI-Agentensysteme künftig Dashboards direkt aus natürlichsprachigen Anweisungen erstellen werden, wodurch klassische manuelle Berichtsentwicklung an Bedeutung verliert. | [▶](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=4711s) |
@@ -143,6 +145,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [So rettest du deine kaputte Power BI Theme Datei in 5 Minuten! \| Power BI Tutorial](https://www.youtube.com/watch?v=gspmWlVrNdA) | 2025-10-01 | nur-zeitstempel | [00:01](https://www.youtube.com/watch?v=gspmWlVrNdA&t=1s) · [01:31](https://www.youtube.com/watch?v=gspmWlVrNdA&t=91s) · [07:00](https://www.youtube.com/watch?v=gspmWlVrNdA&t=420s) |
 | [Power BI Update Juli 2026](https://www.youtube.com/watch?v=7xYgX6lWhuQ) | 2026-07-01 | nur-zeitstempel | [00:10](https://www.youtube.com/watch?v=7xYgX6lWhuQ&t=10s) |
 | [Power BI Update August 2026](https://www.youtube.com/watch?v=GWCHNmLs72M) | 2026-08-01 | nur-zeitstempel | [00:49](https://www.youtube.com/watch?v=GWCHNmLs72M&t=49s) · [02:59](https://www.youtube.com/watch?v=GWCHNmLs72M&t=179s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [01:37](https://www.youtube.com/watch?v=1yuQVABBrNs&t=97s) · [25:00](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1500s) · [43:35](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2615s) |
 | [Dein erstes Dashboard](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=So%20geht%27s) · [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=So%20geht%27s) · [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt) |
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Workspace-Typen) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Embedded) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Noise%20eliminieren) |
 | [Fabric Workload Demo mit Alexander Korn und Lukasz Obst](https://www.youtube.com/watch?v=e50qKdVn-24) | 2026-08-01 | kernaussagen+zeitstempel | [07:42](https://www.youtube.com/watch?v=e50qKdVn-24&t=462s) |

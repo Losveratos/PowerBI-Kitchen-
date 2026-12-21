@@ -4,13 +4,13 @@
  "typ": "tool",
  "slug": "power-query",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-query.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-query.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-query.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-query.json",
- "dokumente_gesamt": 57,
+ "dokumente_gesamt": 58,
  "kernaussagen_gesamt": 82,
  "mit_kernaussagen": 28,
  "aliase": [
@@ -44,7 +44,7 @@
    "name": "Excel",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 33,
+   "gemeinsame_segmente": 34,
    "beleg": "dann unterstützt ja Excel mittlerweile Power Query",
    "datei": "excel.md"
   },
@@ -53,7 +53,7 @@
    "name": "Power BI",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 77,
+   "gemeinsame_segmente": 78,
    "beleg": "Bei Power BI ist das Power Query, was dann dabei ist und dann das Datenmodell.",
    "datei": "power-bi.md"
   },
@@ -125,7 +125,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 28,
+   "gemeinsame_segmente": 29,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -1880,6 +1880,21 @@
      "label": "15:53",
      "url": "https://www.youtube.com/watch?v=J-lN5JN-F5I&t=953s",
      "sekunde": 953
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.032,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "36:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2160s",
+     "sekunde": 2160
     }
    ]
   },

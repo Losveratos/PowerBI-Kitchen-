@@ -3,11 +3,11 @@ id: "topic:datenmodellierung"
 name: "Datenmodellierung"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 103
-kernaussagen: 168
-mit_kernaussagen: 49
+dokumente: 104
+kernaussagen: 170
+mit_kernaussagen: 50
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenmodellierung.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenmodellierung.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/datenmodellierung.md"
@@ -36,12 +36,12 @@ Datenmodell, Data Modeling, Modellierung, Datenmodelle, Data Model
 | [Data Vault](data-vault.md) | Data Vault teil-von Datenmodellierung | automatisch extrahiert, Quellenstelle vorhanden | „Data W ist z.B. auch so eine entsprechende Modellierungsmethode... eine der Art, wie man erstmal Daten vormodellieren kann“ (BI Thinkers Talk - Data Modelling - Fabric Data Days Edition, 2025-11) | 3 |
 | [Sternschema](sternschema.md) | Sternschema teil-von Datenmodellierung | automatisch extrahiert, Quellenstelle vorhanden | „ein Sternschema ist das, was wir zum größten Teil favorisieren“ (BI Thinkers Talk - Data Modelling - Fabric Data Days Edition, 2025-11) | 34 |
 | [DAX](dax.md) | DAX setzt-voraus Datenmodellierung | automatisch extrahiert, Quellenstelle vorhanden | „je komplexer das datenmodell aussieht desto komplexer ist dann auch die berechnung der dax kennzahlen“ (Microsoft Power BI Einführung \| Florian Wiefel \| Hans-Ulrik Harnisch \| M365 Summit Mai 2022, 2022-06) | 28 |
-| [Power BI](power-bi.md) | Datenmodellierung und Power BI im selben Segment | Heuristik, gezählt |  | 110 |
+| [Power BI](power-bi.md) | Datenmodellierung und Power BI im selben Segment | Heuristik, gezählt |  | 111 |
 | [Reporting](reporting.md) | Datenmodellierung und Reporting im selben Segment | Heuristik, gezählt |  | 58 |
 | [Visualisierung](visualisierung.md) | Datenmodellierung und Visualisierung im selben Segment | Heuristik, gezählt |  | 55 |
-| [Microsoft Fabric](microsoft-fabric.md) | Datenmodellierung und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 51 |
-| [KI](ki.md) | Datenmodellierung und KI im selben Segment | Heuristik, gezählt |  | 47 |
-| [Performance](performance.md) | Datenmodellierung und Performance im selben Segment | Heuristik, gezählt |  | 39 |
+| [Microsoft Fabric](microsoft-fabric.md) | Datenmodellierung und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 52 |
+| [KI](ki.md) | Datenmodellierung und KI im selben Segment | Heuristik, gezählt |  | 48 |
+| [Performance](performance.md) | Datenmodellierung und Performance im selben Segment | Heuristik, gezählt |  | 40 |
 | [Power Query](power-query.md) | Datenmodellierung und Power Query im selben Segment | Heuristik, gezählt |  | 33 |
 | [Power BI Desktop](power-bi-desktop.md) | Datenmodellierung und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 24 |
 | [Daten-WG](daten-wg.md) | Datenmodellierung und Daten-WG im selben Segment | Heuristik, gezählt |  | 22 |
@@ -147,6 +147,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Meinung | BI Thinkers Talk nr.68 | 2025-10 | 53:25 | auf die Sekunde | Im Video wird dargestellt, dass eine Flat Table in bestimmten Fällen gleich performant bis performanter als ein Sternschema sein kann. | [▶](https://www.youtube.com/watch?v=VD1N68Fhoco&t=3205s) |
 | Fakt | BI Thinkers Talk nr.68 | 2025-10 | 55:07 | auf die Sekunde | In dem besprochenen Benchmark-Modell macht die Order-ID-Spalte über 80 Prozent der Größe aus; ohne sie wären es etwa 200 MB statt 1 GB. | [▶](https://www.youtube.com/watch?v=VD1N68Fhoco&t=3307s) |
 | Fakt | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 03:25 | Abschnittsanfang | Der anspruchsvollste Teil des Modells ist die Berichtszeile, die einiges an Transformation erfordert und hier mit Power Query zerlegt werden soll. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=205s) |
+| Warnung | From Oracle to Empathy | 2025-09 | 24:41 | auf die Sekunde | Ein schlecht designtes Datenmodell ist in der Business Intelligence nachträglich sehr aufwendig zu überarbeiten. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1481s) |
 | Fakt | BI Thinkers Talk nr.67 | 2025-09 | 24:50 | Abschnittsanfang | Dem KI-Agenten wurden bei der Modellgenerierung explizite Vorgaben mitgegeben, darunter das Vermeiden von Snowflake-Dimensionen, Beziehungen möglichst in eine Richtung und geschäftsfreundliche statt technische Tabellennamen. | [▶](https://www.youtube.com/watch?v=G8s96sHUHac&t=1490s) |
 | Fakt | Why Passion Beats Niche | 2025-09 | 24:55 | auf die Sekunde | In der Kusto-Engine braucht man keine Datenmodellierung und kein Sternschema; sie ist auf sehr breite Tabellen ohne Joins ausgelegt, während Power BI für die beste Leistung ein Sternschema benötigt. | [▶](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1495s) |
 | Fakt | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 29:07 | auf die Sekunde | Die Row Number muss nur vergeben werden, wenn eine Zeile referenziert wird; die Line Number ist die Reihenfolge im Layout und damit der eigentliche Schlüssel. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=1747s) |
@@ -154,6 +155,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Warnung | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 35:28 | auf die Sekunde | Totaling-Bereiche bilden eine Klammer, deren Startzeile auch eine Überschrift ohne Konten sein kann und deshalb nicht ignoriert werden darf. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=2128s) |
 | Empfehlung | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 41:33 | auf die Sekunde | Bereichsverweise sollten generisch aufgelöst werden: zuerst die Line Numbers der Start- und Endzeile nachschlagen, dann alles dazwischen einbeziehen. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=2493s) |
 | Empfehlung | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 44:25 | auf die Sekunde | Ein Ersetzen von Zeichen direkt im Code ist unschön; besser wären eine Mapping-Tabelle oder eine Funktion in Power Query beziehungsweise Python. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=2665s) |
+| Warnung | From Oracle to Empathy | 2025-09 | 45:05 | auf die Sekunde | Ohne gutes Datenmodell lässt sich auch mit KI-Abfragen kaum Information aus dem Modell holen. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2705s) |
 | Fakt | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 57:59 | auf die Sekunde | In der Formelspalte steht Text in einfachen Anführungszeichen für eine Zeilenreferenz, Zahlen ohne Anführungszeichen sind Konstanten in der Rechnung. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=3479s) |
 | Meinung | Daten-WG Deep Dive Financial Reporting - part 6 | 2025-08 | 06:19 | auf die Sekunde | Bei der Umsetzung des Financial-Reporting-Modells in Fabric wurden die aufbereiteten Tabellen unglücklich benannt, kaum anders als die ursprünglichen Quelltabellen. | [▶](https://www.youtube.com/watch?v=bt81POE-9Ig&t=379s) |
 | Fakt | Daten-WG Deep Dive Financial Reporting - part 6 | 2025-08 | 07:36 | auf die Sekunde | Eine wesentliche Anforderung an das Financial-Reporting-Datenmodell war, dass es mandantenfähig sein muss. | [▶](https://www.youtube.com/watch?v=bt81POE-9Ig&t=456s) |
@@ -242,10 +244,10 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Microsoft Power BI Einführung \| Florian Wiefel \| Hans-Ulrik Harnisch \| M365 Summit Mai 2022](https://www.youtube.com/watch?v=Z8vpSSOmG24) | 2022-06-01 | kernaussagen+zeitstempel | [18:05](https://www.youtube.com/watch?v=Z8vpSSOmG24&t=1085s) · [21:06](https://www.youtube.com/watch?v=Z8vpSSOmG24&t=1266s) · [24:07](https://www.youtube.com/watch?v=Z8vpSSOmG24&t=1447s) |
 | [Metadaten als Superkraft](https://www.youtube.com/watch?v=UUlPoJOhco8) | — | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=UUlPoJOhco8&t=1s) · [15:47](https://www.youtube.com/watch?v=UUlPoJOhco8&t=947s) · [21:03](https://www.youtube.com/watch?v=UUlPoJOhco8&t=1263s) |
 | [TMDL Magie: Multi Parameter Tabelle - Feldparameter Next Level! \| Power BI Tutorial](https://www.youtube.com/watch?v=sShNdgnHjr4) | 2025-10-01 | nur-zeitstempel | [03:36](https://www.youtube.com/watch?v=sShNdgnHjr4&t=216s) · [06:42](https://www.youtube.com/watch?v=sShNdgnHjr4&t=402s) |
-| [dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg) |
 | [dwg cli in short: sketch once, get the report and the app](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg) |
-| [ChartKitchen byDatenWG — Quick Start](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide) |
+| [dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg) |
 | [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=F%C3%BCr%20KI-Agenten%3A%20der%20Agent-Guide) |
+| [ChartKitchen byDatenWG — Quick Start](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide) |
 | [Analytics Speed Challenge \| Power BI vs. IBM Cognos Analytics](https://www.youtube.com/watch?v=g2Fijpqwcvw) | 2025-11-01 | nur-zeitstempel | [06:17](https://www.youtube.com/watch?v=g2Fijpqwcvw&t=377s) |
 | [Power BI Update Juni 2025](https://www.youtube.com/watch?v=LnNoXBIG7Lc) | 2025-06-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=LnNoXBIG7Lc&t=0s) |
 | [Starting with Microsft Fabric the Skills you need](https://www.youtube.com/watch?v=m3xNYfVih0Q) | 2024-08-01 | kernaussagen+zeitstempel | [35:12](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2112s) · [36:48](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2208s) · [38:43](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2323s) |
@@ -268,7 +270,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Why Passion Beats Niche](https://www.youtube.com/watch?v=ihi7UiJ_TtQ) | 2025-09-01 | kernaussagen+zeitstempel | [23:53](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1433s) · [25:05](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1505s) · [29:29](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1769s) |
 | [BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]](https://www.youtube.com/watch?v=uxYFqwe_Wiw) | 2025-12-01 | kernaussagen+zeitstempel | [07:38](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=458s) · [09:09](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=549s) · [13:38](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=818s) |
 
-40 von 103 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/datenmodellierung.json).
+40 von 104 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/datenmodellierung.json).
 
 ## Hinweise
 

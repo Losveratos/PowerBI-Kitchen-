@@ -3,11 +3,11 @@ id: "topic:lizenzen"
 name: "Lizenzen"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 61
-kernaussagen: 48
-mit_kernaussagen: 26
+dokumente: 62
+kernaussagen: 49
+mit_kernaussagen: 27
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/lizenzen.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/lizenzen.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/lizenzen.md"
@@ -23,7 +23,7 @@ aliase:
 
 # Lizenzen
 
-Wird die Fabric-Kapazität heruntergefahren, wird das laufende Fabric Planning für die restlichen 30 Tage komplett abgerechnet. (Stand 2026-09) Im geschilderten Fall (ein Stakeholder auf einer F2) führte das Herunterfahren zu einer Abrechnung von im Grunde rund 20 Euro, obwohl der Ausreißer in der Capacity-Metrics-App dramatisch aussah. (Stand 2026-09) Nach Informationen von Khalid laufen die 30 Tage Planning-Abrechnung beim Pausieren und erneuten Starten der Kapazität weiter und beginnen nicht neu. (Stand 2026-09)
+Je nach Lösung wird zusätzlich eine Fabric-Lizenz für Planning und möglicherweise Visuals von Drittanbietern benötigt. (Stand 2026-10) Wird die Fabric-Kapazität heruntergefahren, wird das laufende Fabric Planning für die restlichen 30 Tage komplett abgerechnet. (Stand 2026-09) Im geschilderten Fall (ein Stakeholder auf einer F2) führte das Herunterfahren zu einer Abrechnung von im Grunde rund 20 Euro, obwohl der Ausreißer in der Capacity-Metrics-App dramatisch aussah. (Stand 2026-09)
 
 ## Aliase
 
@@ -34,13 +34,13 @@ Lizenz, Lizenzierung, Licensing, Kosten, Preise, Preis
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
 | [Reporting](reporting.md) | Lizenzen und Reporting im selben Segment | Heuristik, gezählt |  | 86 |
-| [Visualisierung](visualisierung.md) | Lizenzen und Visualisierung im selben Segment | Heuristik, gezählt |  | 82 |
-| [Power BI](power-bi.md) | Lizenzen und Power BI im selben Segment | Heuristik, gezählt |  | 80 |
-| [Microsoft Fabric](microsoft-fabric.md) | Lizenzen und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 68 |
+| [Visualisierung](visualisierung.md) | Lizenzen und Visualisierung im selben Segment | Heuristik, gezählt |  | 83 |
+| [Power BI](power-bi.md) | Lizenzen und Power BI im selben Segment | Heuristik, gezählt |  | 81 |
+| [Microsoft Fabric](microsoft-fabric.md) | Lizenzen und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 69 |
 | [Fabric Capacity](fabric-capacity.md) | Lizenzen und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 56 |
 | [KI](ki.md) | Lizenzen und KI im selben Segment | Heuristik, gezählt |  | 56 |
 | [IBCS](ibcs.md) | Lizenzen und IBCS im selben Segment | Heuristik, gezählt |  | 39 |
-| [Planung](planung.md) | Lizenzen und Planung im selben Segment | Heuristik, gezählt |  | 30 |
+| [Planung](planung.md) | Lizenzen und Planung im selben Segment | Heuristik, gezählt |  | 31 |
 | [Workspace](workspace.md) | Lizenzen und Workspace im selben Segment | Heuristik, gezählt |  | 29 |
 | [Premium](premium.md) | Lizenzen und Premium im selben Segment | Heuristik, gezählt |  | 28 |
 | [Open Source](open-source.md) | Lizenzen und Open Source im selben Segment | Heuristik, gezählt |  | 27 |
@@ -55,6 +55,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:18 | auf die Sekunde | Je nach Lösung wird zusätzlich eine Fabric-Lizenz für Planning und möglicherweise Visuals von Drittanbietern benötigt. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=18s) |
 | Fakt | BI Thinkers Talk nr.82 | 2026-09 | 22:04 | auf die Sekunde | Wird die Fabric-Kapazität heruntergefahren, wird das laufende Fabric Planning für die restlichen 30 Tage komplett abgerechnet. | [▶](https://www.youtube.com/watch?v=xVdorwCzKI8&t=1324s) |
 | Fakt | BI Thinkers Talk nr.82 | 2026-09 | 25:03 | auf die Sekunde | Im geschilderten Fall (ein Stakeholder auf einer F2) führte das Herunterfahren zu einer Abrechnung von im Grunde rund 20 Euro, obwohl der Ausreißer in der Capacity-Metrics-App dramatisch aussah. | [▶](https://www.youtube.com/watch?v=xVdorwCzKI8&t=1503s) |
 | Fakt | BI Thinkers Talk nr.82 | 2026-09 | 26:22 | auf die Sekunde | Nach Informationen von Khalid laufen die 30 Tage Planning-Abrechnung beim Pausieren und erneuten Starten der Kapazität weiter und beginnen nicht neu. | [▶](https://www.youtube.com/watch?v=xVdorwCzKI8&t=1582s) |
@@ -108,6 +109,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
+| [#015 · Daten in Power BI eingeben und speichern? So geht Writeback!](https://www.youtube.com/watch?v=d1RaD9wZRCM) | 2026-10-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s) |
 | [Wie stark schwanken die Kosten je Viewer, und woran liegt es?](https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=%C3%9Cber%20alles%3A%20was%20den%20Preis%20je%20Viewer%20treibt) · [Abschnitt](https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=3bWann%20f%C3%A4llt%20was%20an%2C%20und%20flie%C3%9Ft%20dabei%20Geld%3F%20Erstellung%20gegen%20Nutzung%2C%20direkt%20gegen%20indirekt) · [Abschnitt](https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=3bWann%20f%C3%A4llt%20was%20an%2C%20und%20flie%C3%9Ft%20dabei%20Geld%3F%20Erstellung%20gegen%20Nutzung%2C%20direkt%20gegen%20indirekt) |
 | [Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?](https://datenwgknowledgekitchen.com/visual-standards-rechner.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Klickpfad%20im%20Detail) · [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.15%3A%20Anbieter-Angebote) · [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.18%3A%20Die%20Lizenzmenge%20kennt%20die%20Report-Klassen) |
 | [dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Einordnen) |
@@ -147,9 +149,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk nr.64](https://www.youtube.com/watch?v=4VVNDNusq4U) | 2025-07-01 | kernaussagen+zeitstempel | [17:20](https://www.youtube.com/watch?v=4VVNDNusq4U&t=1040s) · [27:01](https://www.youtube.com/watch?v=4VVNDNusq4U&t=1621s) · [28:46](https://www.youtube.com/watch?v=4VVNDNusq4U&t=1726s) |
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [31:45](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=1905s) · [35:27](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=2127s) |
 | [Alle 71 Sekunden ein Blitz: Was ein Jahr Kölner Blitzerdaten zeigt](https://datenwgknowledgekitchen.com/koelner-raser-post.html) | 2026-09-26 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/koelner-raser-post.html#:~:text=Selbst%20bauen) |
-| [Dein erstes Dashboard](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=Und%20wenn%20ich%20das%20teilen%20will%3F) · [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=Und%20wenn%20ich%20das%20teilen%20will%3F) · [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt) |
 
-40 von 61 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/lizenzen.json).
+40 von 62 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/lizenzen.json).
 
 ## Hinweise
 

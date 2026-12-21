@@ -4,15 +4,15 @@
  "typ": "thema",
  "slug": "datenmodellierung",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenmodellierung.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenmodellierung.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/datenmodellierung.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/datenmodellierung.json",
- "dokumente_gesamt": 103,
- "kernaussagen_gesamt": 168,
- "mit_kernaussagen": 49,
+ "dokumente_gesamt": 104,
+ "kernaussagen_gesamt": 170,
+ "mit_kernaussagen": 50,
  "aliase": [
   "Datenmodell",
   "Data Modeling",
@@ -63,7 +63,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 110,
+   "gemeinsame_segmente": 111,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -90,7 +90,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 51,
+   "gemeinsame_segmente": 52,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -99,7 +99,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 47,
+   "gemeinsame_segmente": 48,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -108,7 +108,7 @@
    "name": "Performance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 39,
+   "gemeinsame_segmente": 40,
    "beleg": "",
    "datei": "performance.md"
   },
@@ -997,6 +997,15 @@
    "aussage": "Der anspruchsvollste Teil des Modells ist die Berichtszeile, die einiges an Transformation erfordert und hier mit Power Query zerlegt werden soll."
   },
   {
+   "typ": "Warnung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1481,
+   "zeit": "24:41",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1481s",
+   "aussage": "Ein schlecht designtes Datenmodell ist in der Business Intelligence nachträglich sehr aufwendig zu überarbeiten."
+  },
+  {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.67",
    "dokument_id": "yt:G8s96sHUHac",
@@ -1058,6 +1067,15 @@
    "zeit": "44:25",
    "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=2665s",
    "aussage": "Ein Ersetzen von Zeichen direkt im Code ist unschön; besser wären eine Mapping-Tabelle oder eine Funktion in Power Query beziehungsweise Python."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2705,
+   "zeit": "45:05",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2705s",
+   "aussage": "Ohne gutes Datenmodell lässt sich auch mit KI-Abfragen kaum Information aus dem Modell holen."
   },
   {
    "typ": "Fakt",
@@ -1994,21 +2012,6 @@
    ]
   },
   {
-   "id": "page:dwg-cli-einstieg",
-   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.2,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli-einstieg_en",
    "titel": "dwg cli in short: sketch once, get the report and the app",
    "datum": "2026-12-09",
@@ -2024,16 +2027,16 @@
    ]
   },
   {
-   "id": "page:chartkitchen-schnellstart_en",
-   "titel": "ChartKitchen byDatenWG — Quick Start",
-   "datum": "2026-07-15",
+   "id": "page:dwg-cli-einstieg",
+   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
+   "datum": "2026-12-09",
    "abdeckung": "nur-text",
    "anteil": 0.2,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg",
      "sekunde": null
     }
    ]
@@ -2049,6 +2052,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=F%C3%BCr%20KI-Agenten%3A%20der%20Agent-Guide",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-schnellstart_en",
+   "titel": "ChartKitchen byDatenWG — Quick Start",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.2,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide",
      "sekunde": null
     }
    ]
@@ -2590,6 +2608,31 @@
      "label": "35:47",
      "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=2147s",
      "sekunde": 2147
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.097,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "23:46",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1426s",
+     "sekunde": 1426
+    },
+    {
+     "label": "30:31",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1831s",
+     "sekunde": 1831
+    },
+    {
+     "label": "43:35",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2615s",
+     "sekunde": 2615
     }
    ]
   },
@@ -3674,26 +3717,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-doku",
-   "titel": "ChartKitchen byDatenWG: Dokumentation",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.009,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Tabelle",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Warum%20gibt%20es%20keine%20Laufsumme%20%28YTD%29%20in%20der%20Matrix%3F",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:chartkitchen-doku_en",
    "titel": "ChartKitchen byDatenWG — Documentation",
    "datum": "2026-07-15",
@@ -3709,6 +3732,26 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Why%20is%20there%20no%20running%20total%20%28YTD%29%20in%20the%20matrix%3F",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku",
+   "titel": "ChartKitchen byDatenWG: Dokumentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.009,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Tabelle",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Warum%20gibt%20es%20keine%20Laufsumme%20%28YTD%29%20in%20der%20Matrix%3F",
      "sekunde": null
     }
    ]

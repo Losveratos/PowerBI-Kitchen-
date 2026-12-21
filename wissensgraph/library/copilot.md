@@ -3,9 +3,9 @@ id: "tool:copilot"
 name: "Copilot"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 64
+dokumente: 65
 kernaussagen: 54
 mit_kernaussagen: 26
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/copilot.html"
@@ -34,9 +34,9 @@ Co-Pilot
 | [TMDL](tmdl.md) | Copilot setzt-voraus TMDL | automatisch extrahiert, Quellenstelle vorhanden | „Du kannst halt alles nur verändern, was irgendwo im TMDL Model steht (Segment 30)“ (BI Thinkers Talk nr.71, 2025-12) | 9 |
 | [Fabric Capacity](fabric-capacity.md) | Copilot teil-von Fabric Capacity | automatisch extrahiert, Quellenstelle vorhanden | „Z.B. Copilot ist Backend.“ (BI Thinkers Talk nr.64, 2025-07) | 35 |
 | [Semantic Model](semantic-model.md) | Copilot setzt-voraus Semantic Model | automatisch extrahiert, Quellenstelle vorhanden | „du brauchst ja immer noch die semantischen Modelle“ (Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools, 2026-06) | 13 |
-| [KI](ki.md) | Copilot und KI im selben Segment | Heuristik, gezählt |  | 102 |
-| [Power BI](power-bi.md) | Copilot und Power BI im selben Segment | Heuristik, gezählt |  | 77 |
-| [Microsoft Fabric](microsoft-fabric.md) | Copilot und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 67 |
+| [KI](ki.md) | Copilot und KI im selben Segment | Heuristik, gezählt |  | 104 |
+| [Power BI](power-bi.md) | Copilot und Power BI im selben Segment | Heuristik, gezählt |  | 78 |
+| [Microsoft Fabric](microsoft-fabric.md) | Copilot und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 68 |
 | [Reporting](reporting.md) | Copilot und Reporting im selben Segment | Heuristik, gezählt |  | 52 |
 | [Visualisierung](visualisierung.md) | Copilot und Visualisierung im selben Segment | Heuristik, gezählt |  | 45 |
 | [DAX](dax.md) | Copilot und DAX im selben Segment | Heuristik, gezählt |  | 31 |
@@ -119,8 +119,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Forms + Sharepoint + Powerautomate](https://www.youtube.com/watch?v=kP8YNW1XN_E) | 2025-08-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=0s) · [08:12](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=492s) |
 | [Fabric Workload Demo mit Alexander Korn und Lukasz Obst](https://www.youtube.com/watch?v=e50qKdVn-24) | 2026-08-01 | kernaussagen+zeitstempel | [00:50](https://www.youtube.com/watch?v=e50qKdVn-24&t=50s) · [10:50](https://www.youtube.com/watch?v=e50qKdVn-24&t=650s) · [13:04](https://www.youtube.com/watch?v=e50qKdVn-24&t=784s) |
 | [BI Thinkers Talk n.74](https://www.youtube.com/watch?v=rWE0gMx7v7I) | 2026-03-01 | kernaussagen+zeitstempel | [14:34](https://www.youtube.com/watch?v=rWE0gMx7v7I&t=874s) · [22:42](https://www.youtube.com/watch?v=rWE0gMx7v7I&t=1362s) · [27:27](https://www.youtube.com/watch?v=rWE0gMx7v7I&t=1647s) |
-| [ChartKitchen byDatenWG — Quick Start](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide) |
 | [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=F%C3%BCr%20KI-Agenten%3A%20der%20Agent-Guide) |
+| [ChartKitchen byDatenWG — Quick Start](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide) |
 | [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html) |
 | [KitchenCoach: Learn Power BI with your own data](https://datenwgknowledgekitchen.com/kitchencoach_en.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html) |
 | [Power BI Update November 2025](https://www.youtube.com/watch?v=XJZxYNIeEVc) | 2025-11-01 | nur-zeitstempel | [03:31](https://www.youtube.com/watch?v=XJZxYNIeEVc&t=211s) |
@@ -145,12 +145,12 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Daten-WG Deep Dive Financial Reporting - part 5](https://www.youtube.com/watch?v=iymmxuXHh44) | 2025-07-01 | kernaussagen+zeitstempel | [22:25](https://www.youtube.com/watch?v=iymmxuXHh44&t=1345s) · [24:14](https://www.youtube.com/watch?v=iymmxuXHh44&t=1454s) · [29:15](https://www.youtube.com/watch?v=iymmxuXHh44&t=1755s) |
 | [Power BI Update Mai 2025](https://www.youtube.com/watch?v=zkfdfc5fo-E) | 2025-05-01 | nur-zeitstempel | [13:04](https://www.youtube.com/watch?v=zkfdfc5fo-E&t=784s) |
 | [Daten-WG Thinkers Talk nr.65](https://www.youtube.com/watch?v=Fqt4gP1xB5w) | 2025-07-01 | kernaussagen+zeitstempel | [29:35](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=1775s) · [31:10](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=1870s) · [32:58](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=1978s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [43:35](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2615s) · [46:52](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2812s) |
 | [Eine GuV-Seite, sechs Sprossen: Finance Reporting in Power BI](https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html) | 2026-11-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Pure%20Power%20BI%20Core-Visuals) |
 | [Power BI on Claude](https://datenwgknowledgekitchen.com/power-bi-on-claude.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Warum%20Kochtechnik%20und%20nicht%20Werkzeug) |
 | [Von Patronen zu Prozessen](https://www.youtube.com/watch?v=0cHtxIm7fVw) | 2025-08-01 | nur-zeitstempel | [17:12](https://www.youtube.com/watch?v=0cHtxIm7fVw&t=1032s) |
-| [Von Patronen zu Prozessen (nur Ton)](https://www.youtube.com/watch?v=s3CveEVoDvo) | 2025-07-01 | kernaussagen+zeitstempel | [17:12](https://www.youtube.com/watch?v=s3CveEVoDvo&t=1032s) |
 
-40 von 64 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/copilot.json).
+40 von 65 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/copilot.json).
 
 ## Hinweise
 

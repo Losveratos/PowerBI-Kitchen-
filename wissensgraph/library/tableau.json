@@ -4,13 +4,13 @@
  "typ": "tool",
  "slug": "tableau",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/tableau.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/tableau.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/tableau.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/tableau.json",
- "dokumente_gesamt": 17,
+ "dokumente_gesamt": 18,
  "kernaussagen_gesamt": 4,
  "mit_kernaussagen": 4,
  "aliase": [],
@@ -21,7 +21,7 @@
    "name": "Power BI",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 16,
+   "gemeinsame_segmente": 17,
    "beleg": "Tableau war damals einfach zu teuer",
    "datei": "power-bi.md"
   },
@@ -30,7 +30,7 @@
    "name": "Power BI",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 16,
+   "gemeinsame_segmente": 17,
    "beleg": "das war für mich viel einfacher, das war irgendwie Microsoft Kosmos, das war leichter zu lernen und so bin ich zu Power BI gekommen",
    "datei": "power-bi.md"
   },
@@ -39,7 +39,7 @@
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 7,
    "beleg": "",
    "datei": "visualisierung.md"
   },
@@ -333,6 +333,21 @@
      "label": "04:48",
      "url": "https://www.youtube.com/watch?v=0FPA1k5YiTs&t=288s",
      "sekunde": 288
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.032,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "04:55",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=295s",
+     "sekunde": 295
     }
    ]
   },

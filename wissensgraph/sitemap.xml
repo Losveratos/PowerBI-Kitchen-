@@ -81,11 +81,11 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi-desktop.html</loc>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/ibcs.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/ibcs.html</loc>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi-desktop.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -93,11 +93,11 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/python.html</loc>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/refresh.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/refresh.html</loc>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/python.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -105,7 +105,7 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/governance.html</loc>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/warehouse.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -113,11 +113,11 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/notebook.html</loc>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/governance.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/warehouse.html</loc>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/notebook.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -189,6 +189,10 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/sharepoint.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/azure.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
@@ -201,19 +205,11 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/sharepoint.html</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/directquery.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/strategie.html</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/mirroring.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -225,15 +221,19 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/mirroring.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/open-source.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/datenqualitat.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/row-level-security.html</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/open-source.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -257,15 +257,15 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/tableau.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/supply-chain.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/zertifizierung.html</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/tableau.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -301,6 +301,10 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi-service.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
@@ -313,7 +317,7 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html</loc>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/power-apps.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -321,11 +325,11 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/power-apps.html</loc>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/copilot-studio.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/copilot-studio.html</loc>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/karriere.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -342,10 +346,6 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/data-pipeline.html</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/karriere.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -369,6 +369,10 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/data-agent.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/paginated-reports.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
@@ -378,10 +382,6 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/azure-maps.html</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/data-agent.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
@@ -410,6 +410,10 @@
   </url>
   <url>
     <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/update.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://datenwgknowledgekitchen.com/wissensgraph/thema/synapse.html</loc>
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>

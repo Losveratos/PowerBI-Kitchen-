@@ -4,27 +4,27 @@
  "typ": "tool",
  "slug": "power-apps",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-apps.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-apps.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-apps.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-apps.json",
- "dokumente_gesamt": 12,
- "kernaussagen_gesamt": 3,
- "mit_kernaussagen": 3,
+ "dokumente_gesamt": 13,
+ "kernaussagen_gesamt": 8,
+ "mit_kernaussagen": 4,
  "aliase": [
   "PowerApps",
   "Power App"
  ],
- "einordnung": "Bei der Aftercon bauten Teilnehmende gemeinsam eine Writeback-Funktionalität über Power Apps in einen Power-BI-Bericht. (Stand 2025-05) Benutzerdatenfunktionen (Translytical Task Flows) wären ohne Fabric nicht möglich gewesen; vorher hätte man zusätzlich Power Apps mit eigener Lizenz benötigt. (Stand 2025-12) ColorCloud in Hamburg, eine Power-Platform-Konferenz, ist laut Plan Ende April; dort wird ein Vortrag über Fabric gehalten. (Stand 2025-03)",
+ "einordnung": "Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt. (Stand 2026-10) Eine Power App lässt sich in einen Power-BI-Bericht integrieren und verhält sich dort wie ein vorgefertigtes visuelles Element. (Stand 2026-10) Wird im Bericht ein Datenpunkt ausgewählt, filtert sich die eingebettete App auf diesen Datenpunkt. (Stand 2026-10)",
  "nachbarn": [
   {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 10,
    "beleg": "die Eingabefunktion in den Power BI Bericht gebaut ... Rideback Funktionalität über Power App gebaut",
    "datei": "power-bi.md"
   },
@@ -33,7 +33,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 9,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -47,6 +47,24 @@
    "datei": "excel.md"
   },
   {
+   "id": "topic:lizenzen",
+   "name": "Lizenzen",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "lizenzen.md"
+  },
+  {
+   "id": "topic:planung",
+   "name": "Planung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "planung.md"
+  },
+  {
    "id": "tool:sql",
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
@@ -56,22 +74,13 @@
    "datei": "sql.md"
   },
   {
-   "id": "topic:lizenzen",
-   "name": "Lizenzen",
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 3,
    "beleg": "",
-   "datei": "lizenzen.md"
-  },
-  {
-   "id": "topic:planung",
-   "name": "Planung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "planung.md"
+   "datei": "visualisierung.md"
   },
   {
    "id": "topic:community",
@@ -84,6 +93,51 @@
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 10,
+   "zeit": "00:10",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=10s",
+   "aussage": "Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 28,
+   "zeit": "00:28",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=28s",
+   "aussage": "Eine Power App lässt sich in einen Power-BI-Bericht integrieren und verhält sich dort wie ein vorgefertigtes visuelles Element."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 41,
+   "zeit": "00:41",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=41s",
+   "aussage": "Wird im Bericht ein Datenpunkt ausgewählt, filtert sich die eingebettete App auf diesen Datenpunkt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 48,
+   "zeit": "00:48",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=48s",
+   "aussage": "In der Demo wird in der App ein Kommentar eingegeben und gespeichert."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 59,
+   "zeit": "00:59",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=59s",
+   "aussage": "Die eingegebenen Daten werden in der Demo in einer vorbereiteten SharePoint-Liste gespeichert."
+  },
   {
    "typ": "Fakt",
    "dokument": "More than PBIX",
@@ -113,6 +167,21 @@
   }
  ],
  "dokumente": [
+  {
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 1.0,
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
+   "sprungmarken": [
+    {
+     "label": "00:01",
+     "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s",
+     "sekunde": 1
+    }
+   ]
+  },
   {
    "id": "yt:aEXtFWW-pmo",
    "titel": "Wie war die Daten-WG 2025? (Teil 1)",

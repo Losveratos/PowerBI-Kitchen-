@@ -4,20 +4,20 @@
  "typ": "tool",
  "slug": "microsoft-fabric",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/microsoft-fabric.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/microsoft-fabric.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/microsoft-fabric.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/microsoft-fabric.json",
- "dokumente_gesamt": 135,
- "kernaussagen_gesamt": 230,
- "mit_kernaussagen": 58,
+ "dokumente_gesamt": 137,
+ "kernaussagen_gesamt": 237,
+ "mit_kernaussagen": 60,
  "aliase": [
   "Fabric",
   "Fabrik"
  ],
- "einordnung": "Bei Fabric-Deployment-Pipelines werden Verbindungen zwischen Artefakten je nach Asset-Typ unterschiedlich und inkonsistent gehandhabt. Fabric bietet verschiedene Mirrored Items, mit denen sich bereits vorhandene Datenbanken in Fabric spiegeln lassen. (Stand 2026-01) Auch eigene Datenquellen wie Excel-Dateien lassen sich per Open Mirroring nach Fabric spiegeln. (Stand 2026-01)",
+ "einordnung": "Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt. (Stand 2026-10) Je nach Lösung wird zusätzlich eine Fabric-Lizenz für Planning und möglicherweise Visuals von Drittanbietern benötigt. (Stand 2026-10) Bei Fabric-Deployment-Pipelines werden Verbindungen zwischen Artefakten je nach Asset-Typ unterschiedlich und inkonsistent gehandhabt.",
  "nachbarn": [
   {
    "id": "tool:fabric-capacity",
@@ -51,7 +51,7 @@
    "name": "Power BI",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 389,
+   "gemeinsame_segmente": 397,
    "beleg": "irgendwann wird man bei Power VII in die Fabric wandern",
    "datei": "power-bi.md"
   },
@@ -63,6 +63,15 @@
    "gemeinsame_segmente": 9,
    "beleg": "wäre das ohne Fabric nicht möglich gewesen",
    "datei": "translytical-task-flows.md"
+  },
+  {
+   "id": "topic:governance",
+   "name": "Governance",
+   "kantentyp": "setzt-voraus",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 56,
+   "beleg": "solange man die Grenzen kennt und die Governance nicht vernachlässigt",
+   "datei": "governance.md"
   },
   {
    "id": "tool:python",
@@ -96,7 +105,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 192,
+   "gemeinsame_segmente": 194,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -123,7 +132,7 @@
    "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 130,
+   "gemeinsame_segmente": 131,
    "beleg": "",
    "datei": "lakehouse.md"
   },
@@ -132,7 +141,7 @@
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 121,
+   "gemeinsame_segmente": 122,
    "beleg": "",
    "datei": "visualisierung.md"
   },
@@ -144,15 +153,6 @@
    "gemeinsame_segmente": 116,
    "beleg": "",
    "datei": "sql.md"
-  },
-  {
-   "id": "tool:warehouse",
-   "name": "Warehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 100,
-   "beleg": "",
-   "datei": "warehouse.md"
   }
  ],
  "kernaussagen": [
@@ -173,6 +173,24 @@
    "zeit": "1:00:19",
    "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=3619s",
    "aussage": "Nach einer gemeinsamen Spark-Schulung stellt ein Gastgeber fest, dass man in Fabric nicht in allen Bereichen Experte sein kann: Zero-to-One gelingt, die Optimierung der Spark-Performance dagegen nicht allein."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 10,
+   "zeit": "00:10",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=10s",
+   "aussage": "Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "dokument_id": "yt:d1RaD9wZRCM",
+   "sekunde": 18,
+   "zeit": "00:18",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=18s",
+   "aussage": "Je nach Lösung wird zusätzlich eine Fabric-Lizenz für Planning und möglicherweise Visuals von Drittanbietern benötigt."
   },
   {
    "typ": "Meinung",
@@ -1273,6 +1291,51 @@
    "aussage": "Echtzeit-Dashboards in Fabric werden als kostenlos in Bezug auf die Visualisierung beschrieben; bezahlt werden nur die zugrunde liegenden Abfragen."
   },
   {
+   "typ": "Warnung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1755,
+   "zeit": "29:15",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1755s",
+   "aussage": "Fabric bietet laut Alexander Arvidsson Geschäftsanwendern ein unendliches Arsenal an Möglichkeiten, sich selbst zu schaden, es fehlen Leitplanken."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1806,
+   "zeit": "30:06",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1806s",
+   "aussage": "Alexander Arvidsson hält Fabric zum Zeitpunkt der Aufnahme wegen fehlender grundlegender Sicherheitsfunktionen nicht für unternehmenstauglich."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1834,
+   "zeit": "30:34",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1834s",
+   "aussage": "Mit Fabric lassen sich Prototypen erstaunlich gut umsetzen, solange man die Grenzen kennt und die Governance nicht vernachlässigt."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2109,
+   "zeit": "35:09",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2109s",
+   "aussage": "Fabric lässt sich leicht skalieren, was schnell dazu führen kann, dass es ziemlich teuer wird."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2441,
+   "zeit": "40:41",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2441s",
+   "aussage": "Ein Konzern, der Datamarts (in der Untertitelung \"Data Mods\") im großen Stil einsetzte, empfand das nach Alexander Arvidssons Erfahrung nicht als gute Idee."
+  },
+  {
    "typ": "Meinung",
    "dokument": "Daten-WG Deep Dive Financial Reporting - part 6",
    "dokument_id": "yt:bt81POE-9Ig",
@@ -2254,6 +2317,36 @@
    ]
   },
   {
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 1.0,
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
+   "sprungmarken": [
+    {
+     "label": "00:01",
+     "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s",
+     "sekunde": 1
+    }
+   ]
+  },
+  {
+   "id": "page:wissensgraph",
+   "titel": "DatenWG Library",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 1.0,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph/",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph/",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:gMYj9UTWeWk",
    "titel": "#011 · Power BI ohne Fabric? Absolut!",
    "datum": "2026-09-01",
@@ -2284,31 +2377,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post",
-   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.917,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20wir%20%2Agebaut%20haben%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post_en",
    "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
    "datum": "2026-10-06",
@@ -2334,26 +2402,26 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette",
-   "titel": "Fabric-App-Werkzeugkette",
-   "datum": "2026-11-27",
+   "id": "page:fabric-apps-controlling-post",
+   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
+   "datum": "2026-10-06",
    "abdeckung": "nur-text",
-   "anteil": 0.857,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "anteil": 0.917,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20wir%20%2Agebaut%20haben%2A",
      "sekunde": null
     }
    ]
@@ -2379,6 +2447,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Read%20on",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.857,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
      "sekunde": null
     }
    ]
@@ -2584,31 +2677,6 @@
    ]
   },
   {
-   "id": "page:fabscan",
-   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.621,
-   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Kommandozeile",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan_en",
    "titel": "fabscan · Governance checks for Fabric Apps",
    "datum": "2026-12-01",
@@ -2629,6 +2697,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Command%20line",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.621,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Kommandozeile",
      "sekunde": null
     }
    ]
@@ -3150,6 +3243,31 @@
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Erster%20Deploy%20nach%2039%20Minuten%2C%20abgesichert%20am%20Abend",
      "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.355,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "26:42",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s",
+     "sekunde": 1602
+    },
+    {
+     "label": "28:24",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1704s",
+     "sekunde": 1704
+    },
+    {
+     "label": "36:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2160s",
+     "sekunde": 2160
     }
    ]
   },
@@ -4964,21 +5082,6 @@
    ]
   },
   {
-   "id": "page:pnl-doku_en",
-   "titel": "P&L Statement byDatenWG — Documentation",
-   "datum": "2026-10-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.006,
-   "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=12%20%C2%B7%20Version%20note%201.12.0.0",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:pnl-doku",
    "titel": "P&L Statement byDatenWG: Doku",
    "datum": "2026-10-15",
@@ -4994,21 +5097,27 @@
    ]
   },
   {
+   "id": "page:pnl-doku_en",
+   "titel": "P&L Statement byDatenWG — Documentation",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.006,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=12%20%C2%B7%20Version%20note%201.12.0.0",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:WoL_n4zHoF8",
    "titel": "3 Jahre Fabric und 11 Dinge, die ich gelernt habe | Daten-WG Podcast mit Artur König",
    "datum": "2026-12-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=WoL_n4zHoF8",
-   "sprungmarken": []
-  },
-  {
-   "id": "yt:3V9DQwfm0GA",
-   "titel": "Power BI Update September 2026",
-   "datum": "2026-10-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=3V9DQwfm0GA",
    "sprungmarken": []
   },
   {
@@ -5021,6 +5130,15 @@
    "sprungmarken": []
   },
   {
+   "id": "yt:3V9DQwfm0GA",
+   "titel": "Power BI Update September 2026",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=3V9DQwfm0GA",
+   "sprungmarken": []
+  },
+  {
    "id": "yt:L8-LEDMLwJA",
    "titel": "Davon träumen KI-Agenten | Daten-WG Podcast mit Simon Harrer",
    "datum": "2026-09-01",
@@ -5030,21 +5148,21 @@
    "sprungmarken": []
   },
   {
-   "id": "yt:mIQU6gtnwoA",
-   "titel": "Fabric Planning Hands-On (2)",
-   "datum": "2026-05-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=mIQU6gtnwoA",
-   "sprungmarken": []
-  },
-  {
    "id": "yt:MmPs7IH0nBE",
    "titel": "Fabric Planning Hands-On (3)",
    "datum": "2026-05-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=MmPs7IH0nBE",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:mIQU6gtnwoA",
+   "titel": "Fabric Planning Hands-On (2)",
+   "datum": "2026-05-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=mIQU6gtnwoA",
    "sprungmarken": []
   },
   {
@@ -5063,15 +5181,6 @@
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=xU_s43HekPM",
-   "sprungmarken": []
-  },
-  {
-   "id": "yt:1yuQVABBrNs",
-   "titel": "From Oracle to Empathy",
-   "datum": "2025-09-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
    "sprungmarken": []
   },
   {

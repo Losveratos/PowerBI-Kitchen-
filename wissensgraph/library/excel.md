@@ -3,11 +3,11 @@ id: "tool:excel"
 name: "Excel"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 106
-kernaussagen: 39
-mit_kernaussagen: 27
+dokumente: 107
+kernaussagen: 40
+mit_kernaussagen: 28
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/excel.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/excel.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/excel.md"
@@ -27,21 +27,21 @@ Keine weiteren Schreibweisen hinterlegt.
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [SharePoint](sharepoint.md) | SharePoint ersetzt Excel | automatisch extrahiert, Quellenstelle vorhanden | „Wir haben es da tatsächlich erstmal, weil es schneller ging mit Excel gelöst, aber ziel ist auch da Richtung SharePoint Liste zu gehen“ (Metadaten als Superkraft) | 22 |
-| [Power Query](power-query.md) | Power Query teil-von Excel | automatisch extrahiert, Quellenstelle vorhanden | „dann unterstützt ja Excel mittlerweile Power Query“ (Denken in Tabellen, 2026-01) | 33 |
-| [Power BI](power-bi.md) | Excel und Power BI im selben Segment | Heuristik, gezählt |  | 110 |
-| [Microsoft Fabric](microsoft-fabric.md) | Excel und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 57 |
+| [SharePoint](sharepoint.md) | SharePoint ersetzt Excel | automatisch extrahiert, Quellenstelle vorhanden | „Wir haben es da tatsächlich erstmal, weil es schneller ging mit Excel gelöst, aber ziel ist auch da Richtung SharePoint Liste zu gehen“ (Metadaten als Superkraft) | 24 |
+| [Power Query](power-query.md) | Power Query teil-von Excel | automatisch extrahiert, Quellenstelle vorhanden | „dann unterstützt ja Excel mittlerweile Power Query“ (Denken in Tabellen, 2026-01) | 34 |
+| [Power BI](power-bi.md) | Excel und Power BI im selben Segment | Heuristik, gezählt |  | 115 |
+| [Microsoft Fabric](microsoft-fabric.md) | Excel und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 61 |
 | [Visualisierung](visualisierung.md) | Excel und Visualisierung im selben Segment | Heuristik, gezählt |  | 49 |
 | [Reporting](reporting.md) | Excel und Reporting im selben Segment | Heuristik, gezählt |  | 48 |
-| [KI](ki.md) | Excel und KI im selben Segment | Heuristik, gezählt |  | 46 |
+| [KI](ki.md) | Excel und KI im selben Segment | Heuristik, gezählt |  | 47 |
 | [Planung](planung.md) | Excel und Planung im selben Segment | Heuristik, gezählt |  | 32 |
 | [SQL](sql.md) | Excel und SQL im selben Segment | Heuristik, gezählt |  | 31 |
-| [Performance](performance.md) | Excel und Performance im selben Segment | Heuristik, gezählt |  | 29 |
+| [Performance](performance.md) | Excel und Performance im selben Segment | Heuristik, gezählt |  | 31 |
 | [Sternschema](sternschema.md) | Excel und Sternschema im selben Segment | Heuristik, gezählt |  | 27 |
 | [DAX](dax.md) | Excel und DAX im selben Segment | Heuristik, gezählt |  | 22 |
-| [Warehouse](warehouse.md) | Excel und Warehouse im selben Segment | Heuristik, gezählt |  | 19 |
+| [Warehouse](warehouse.md) | Excel und Warehouse im selben Segment | Heuristik, gezählt |  | 21 |
 | [Datenmodellierung](datenmodellierung.md) | Excel und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 19 |
-| [Sicherheit](sicherheit.md) | Excel und Sicherheit im selben Segment | Heuristik, gezählt |  | 17 |
+| [Self-Service BI](self-service-bi.md) | Excel und Self-Service BI im selben Segment | Heuristik, gezählt |  | 18 |
 
 ## Kernaussagen
 
@@ -69,6 +69,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Meinung | Mensch bleiben, wenn Power BI geht | 2025-11 | 04:23 | auf die Sekunde | Laut Stefan Werner hat OpenAI das erklärte Ziel, ein eigenes Office-Produkt zu entwickeln und direkt zu integrieren (Aussage im Gespräch, nicht belegt). | [▶](https://www.youtube.com/watch?v=iB4vHRvaErE&t=263s) |
 | Fakt | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 05:21 | auf die Sekunde | In Qlik lassen sich alle Excel-Dateien eines Ordners mit einem Platzhalter laden, sodass neue Jahre ohne Anpassung automatisch dazukommen. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=321s) |
 | Meinung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 27:57 | auf die Sekunde | Aus Qlik-Sicht ist der Replace-Code für die Bereinigung nicht schwieriger als eine entsprechende Excel-Funktion. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=1677s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 09:48 | auf die Sekunde | Niemand will ein Data Warehouse, jeder will die Ergebnisse daraus nutzen, egal mit welchem Werkzeug. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=588s) |
 | Meinung | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 59:09 | auf die Sekunde | Power Query erlaubt es, ein komplexes Problem strukturiert in Schritte zu zerlegen, während dieselbe Logik in Excel schwer nachvollziehbar wäre. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=3549s) |
 | Fakt | 10 Jahre BI für alle? Was Power BI wirklich verändert hat | 2025-08 | 11:38 | auf die Sekunde | Das tabulare Modell, die Grundlage von Power BI, war zuerst als kostenloses Add-In für Excel 2010 verfügbar. | [▶](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=698s) |
 | Meinung | 10 Jahre BI für alle? Was Power BI wirklich verändert hat | 2025-08 | 18:26 | auf die Sekunde | Auf Abteilungsebene bestehen Nutzer darauf, Excel anzubinden, und das funktioniert besser, wenn eine Fabric-Schicht vor Power BI liegt. | [▶](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1106s) |
@@ -102,6 +103,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [10 Jahre BI für alle? Was Power BI wirklich verändert hat](https://www.youtube.com/watch?v=9wl_PLvgvyc) | 2025-08-01 | kernaussagen+zeitstempel | [07:33](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=453s) · [11:07](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=667s) · [20:24](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1224s) |
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [06:50](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=410s) · [08:37](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=517s) · [10:21](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=621s) |
 | [Power BI vs. Qlik](https://www.youtube.com/watch?v=vd1r02bj9Qk) | 2026-01-01 | kernaussagen+zeitstempel | [03:37](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=217s) · [08:52](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=532s) · [19:36](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=1176s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [09:27](https://www.youtube.com/watch?v=1yuQVABBrNs&t=567s) · [22:13](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1333s) · [26:42](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s) |
 | [Automatisierung gewinnt \| Daten-WG Podcast mit Reinhard Mense](https://www.youtube.com/watch?v=3-hXnNLKnAw) | 2026-07-01 | kernaussagen+zeitstempel | [05:33](https://www.youtube.com/watch?v=3-hXnNLKnAw&t=333s) · [22:53](https://www.youtube.com/watch?v=3-hXnNLKnAw&t=1373s) · [24:00](https://www.youtube.com/watch?v=3-hXnNLKnAw&t=1440s) |
 | [Excel mit Microsoft Fabric Shortcut Transformation nutzen (inkl. Schema-Mismatch erklärt)](https://www.youtube.com/watch?v=lp8xNX81R2w) | 2026-07-01 | nur-zeitstempel | [00:01](https://www.youtube.com/watch?v=lp8xNX81R2w&t=1s) · [00:43](https://www.youtube.com/watch?v=lp8xNX81R2w&t=43s) |
 | [BI Thinkers Talk nr.81](https://www.youtube.com/watch?v=QzpefiJPU08) | 2026-09-01 | kernaussagen+zeitstempel | [27:40](https://www.youtube.com/watch?v=QzpefiJPU08&t=1660s) · [54:19](https://www.youtube.com/watch?v=QzpefiJPU08&t=3259s) · [57:27](https://www.youtube.com/watch?v=QzpefiJPU08&t=3447s) |
@@ -132,9 +134,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Wie war die Daten-WG 2025? (Teil 1)](https://www.youtube.com/watch?v=aEXtFWW-pmo) | 2025-05-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1s) · [01:40](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=100s) · [26:21](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1581s) |
 | [LogiMAT Arena Atrium 2026 \| Expert Forum - Supply Chain Risiko Management](https://www.youtube.com/watch?v=DFw664hd1IE) | 2026-04-01 | kernaussagen+zeitstempel | [12:39](https://www.youtube.com/watch?v=DFw664hd1IE&t=759s) · [19:14](https://www.youtube.com/watch?v=DFw664hd1IE&t=1154s) · [24:05](https://www.youtube.com/watch?v=DFw664hd1IE&t=1445s) |
 | [Expanded Tables in DAX verstehen – Beziehungen & Filter erklärt \| Power BI Tutorial](https://www.youtube.com/watch?v=LQQEn7IOb7w) | 2025-12-01 | nur-zeitstempel | [07:47](https://www.youtube.com/watch?v=LQQEn7IOb7w&t=467s) |
-| [Data Projects like Iron Man [AI dubbed]](https://www.youtube.com/watch?v=svytHaNMTf0) | 2025-04-01 | nur-zeitstempel | [07:49](https://www.youtube.com/watch?v=svytHaNMTf0&t=469s) |
 
-40 von 106 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/excel.json).
+40 von 107 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/excel.json).
 
 ## Hinweise
 

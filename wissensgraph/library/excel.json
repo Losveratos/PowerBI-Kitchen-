@@ -4,15 +4,15 @@
  "typ": "tool",
  "slug": "excel",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/excel.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/excel.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/excel.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/excel.json",
- "dokumente_gesamt": 106,
- "kernaussagen_gesamt": 39,
- "mit_kernaussagen": 27,
+ "dokumente_gesamt": 107,
+ "kernaussagen_gesamt": 40,
+ "mit_kernaussagen": 28,
  "aliase": [],
  "einordnung": "In Qlik lassen sich alle Excel-Dateien eines Ordners mit einem Platzhalter laden, sodass neue Jahre ohne Anpassung automatisch dazukommen. (Stand 2025-10) Das tabulare Modell, die Grundlage von Power BI, war zuerst als kostenloses Add-In für Excel 2010 verfügbar. (Stand 2025-08) Fachbereiche mit Excel-Hintergrund kennen meist nur flache Tabellen und setzen dieses Muster mit moderneren Tools wie Power BI fort. (Stand 2026-01)",
  "nachbarn": [
@@ -21,7 +21,7 @@
    "name": "SharePoint",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 22,
+   "gemeinsame_segmente": 24,
    "beleg": "Wir haben es da tatsächlich erstmal, weil es schneller ging mit Excel gelöst, aber ziel ist auch da Richtung SharePoint Liste zu gehen",
    "datei": "sharepoint.md"
   },
@@ -30,7 +30,7 @@
    "name": "Power Query",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 33,
+   "gemeinsame_segmente": 34,
    "beleg": "dann unterstützt ja Excel mittlerweile Power Query",
    "datei": "power-query.md"
   },
@@ -39,7 +39,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 110,
+   "gemeinsame_segmente": 115,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -48,7 +48,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 57,
+   "gemeinsame_segmente": 61,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -75,7 +75,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 46,
+   "gemeinsame_segmente": 47,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -102,7 +102,7 @@
    "name": "Performance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 29,
+   "gemeinsame_segmente": 31,
    "beleg": "",
    "datei": "performance.md"
   },
@@ -129,7 +129,7 @@
    "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 19,
+   "gemeinsame_segmente": 21,
    "beleg": "",
    "datei": "warehouse.md"
   },
@@ -143,13 +143,13 @@
    "datei": "datenmodellierung.md"
   },
   {
-   "id": "topic:sicherheit",
-   "name": "Sicherheit",
+   "id": "topic:self-service-bi",
+   "name": "Self-Service BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 17,
+   "gemeinsame_segmente": 18,
    "beleg": "",
-   "datei": "sicherheit.md"
+   "datei": "self-service-bi.md"
   }
  ],
  "kernaussagen": [
@@ -332,6 +332,15 @@
    "zeit": "27:57",
    "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=1677s",
    "aussage": "Aus Qlik-Sicht ist der Replace-Code für die Bereinigung nicht schwieriger als eine entsprechende Excel-Funktion."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 588,
+   "zeit": "09:48",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=588s",
+   "aussage": "Niemand will ein Data Warehouse, jeder will die Ergebnisse daraus nutzen, egal mit welchem Werkzeug."
   },
   {
    "typ": "Meinung",
@@ -713,6 +722,31 @@
      "label": "19:36",
      "url": "https://www.youtube.com/watch?v=vd1r02bj9Qk&t=1176s",
      "sekunde": 1176
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.258,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "09:27",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=567s",
+     "sekunde": 567
+    },
+    {
+     "label": "22:13",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1333s",
+     "sekunde": 1333
+    },
+    {
+     "label": "26:42",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s",
+     "sekunde": 1602
     }
    ]
   },
@@ -2272,21 +2306,6 @@
    ]
   },
   {
-   "id": "page:fabscan",
-   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.034,
-   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan_en",
    "titel": "fabscan · Governance checks for Fabric Apps",
    "datum": "2026-12-01",
@@ -2297,6 +2316,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen",
      "sekunde": null
     }
    ]
@@ -2562,21 +2596,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-doku",
-   "titel": "ChartKitchen byDatenWG: Dokumentation",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.005,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Formatstring%3A%20skalierende%20Kommas%20und%20Dezimalstellen%20wie%20Format%20%28seit%201.60%29",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:chartkitchen-doku_en",
    "titel": "ChartKitchen byDatenWG — Documentation",
    "datum": "2026-07-15",
@@ -2587,6 +2606,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Format%20string%3A%20scaling%20commas%20and%20decimals%20as%20in%20the%20format%20%28since%201.60%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku",
+   "titel": "ChartKitchen byDatenWG: Dokumentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.005,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Formatstring%3A%20skalierende%20Kommas%20und%20Dezimalstellen%20wie%20Format%20%28seit%201.60%29",
      "sekunde": null
     }
    ]

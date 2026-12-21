@@ -4,15 +4,15 @@
  "typ": "thema",
  "slug": "visualisierung",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/visualisierung.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/visualisierung.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/visualisierung.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/visualisierung.json",
- "dokumente_gesamt": 139,
- "kernaussagen_gesamt": 105,
- "mit_kernaussagen": 38,
+ "dokumente_gesamt": 141,
+ "kernaussagen_gesamt": 108,
+ "mit_kernaussagen": 39,
  "aliase": [
   "Visuals",
   "Charts",
@@ -28,7 +28,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 404,
+   "gemeinsame_segmente": 407,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -64,7 +64,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 160,
+   "gemeinsame_segmente": 161,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -73,7 +73,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 121,
+   "gemeinsame_segmente": 122,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -91,7 +91,7 @@
    "name": "Planung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 110,
+   "gemeinsame_segmente": 111,
    "beleg": "",
    "datei": "planung.md"
   },
@@ -118,7 +118,7 @@
    "name": "Lizenzen",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 82,
+   "gemeinsame_segmente": 83,
    "beleg": "",
    "datei": "lizenzen.md"
   },
@@ -136,7 +136,7 @@
    "name": "Performance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 59,
+   "gemeinsame_segmente": 60,
    "beleg": "",
    "datei": "performance.md"
   },
@@ -908,6 +908,33 @@
    "aussage": "Farbabweichungen im Frontend lassen sich nach Einschätzung des Qlik-Experten in Qlik angenehmer herstellen als in Power BI."
   },
   {
+   "typ": "Fakt",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 229,
+   "zeit": "03:49",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=229s",
+   "aussage": "Selbst moderne KI-Tools können nach Alexander Arvidssons Erfahrung sehr irreführende Balkendiagramme erstellen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 286,
+   "zeit": "04:46",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=286s",
+   "aussage": "Daten erzählen laut Alexander Arvidsson keine Geschichte, die der Erzähler nicht erzählen wollte."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 778,
+   "zeit": "12:58",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=778s",
+   "aussage": "Berichte müssen auf das tatsächliche Publikum zugeschnitten sein, weil Darstellungsgewohnheiten je nach Land und Kultur verschieden sind."
+  },
+  {
    "typ": "Warnung",
    "dokument": "10 Jahre Power BI",
    "dokument_id": "yt:ZaDd1uxeLbI",
@@ -1133,6 +1160,31 @@
    ]
   },
   {
+   "id": "page:chartkitchen-schnellstart_en",
+   "titel": "ChartKitchen byDatenWG — Quick Start",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 1.0,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=01%20%C2%B7%20Get%20going%20in%20three%20steps",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "page:chartkitchen-schnellstart",
    "titel": "ChartKitchen byDatenWG: Schnellstart",
    "datum": "2026-07-15",
@@ -1158,27 +1210,17 @@
    ]
   },
   {
-   "id": "page:chartkitchen-schnellstart_en",
-   "titel": "ChartKitchen byDatenWG — Quick Start",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 1.0,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
    "sprungmarken": [
     {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=01%20%C2%B7%20Get%20going%20in%20three%20steps",
-     "sekunde": null
+     "label": "00:01",
+     "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s",
+     "sekunde": 1
     }
    ]
   },
@@ -1213,21 +1255,6 @@
    ]
   },
   {
-   "id": "yt:3mwlFE7TWuY",
-   "titel": "#002 · Alle Farben im Bericht auf einmal ändern",
-   "datum": "2026-07-01",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 1.0,
-   "url": "https://www.youtube.com/watch?v=3mwlFE7TWuY",
-   "sprungmarken": [
-    {
-     "label": "00:00",
-     "url": "https://www.youtube.com/watch?v=3mwlFE7TWuY&t=0s",
-     "sekunde": 0
-    }
-   ]
-  },
-  {
    "id": "yt:4hap_ZZskzo",
    "titel": "#001 · Power BI Desktop oder Web? Meine klare Antwort!",
    "datum": "2026-07-01",
@@ -1239,6 +1266,21 @@
      "label": "00:01",
      "url": "https://www.youtube.com/watch?v=4hap_ZZskzo&t=1s",
      "sekunde": 1
+    }
+   ]
+  },
+  {
+   "id": "yt:3mwlFE7TWuY",
+   "titel": "#002 · Alle Farben im Bericht auf einmal ändern",
+   "datum": "2026-07-01",
+   "abdeckung": "nur-zeitstempel",
+   "anteil": 1.0,
+   "url": "https://www.youtube.com/watch?v=3mwlFE7TWuY",
+   "sprungmarken": [
+    {
+     "label": "00:00",
+     "url": "https://www.youtube.com/watch?v=3mwlFE7TWuY&t=0s",
+     "sekunde": 0
     }
    ]
   },
@@ -1343,31 +1385,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette",
-   "titel": "Fabric-App-Werkzeugkette",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.714,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Warum%20so",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette_en",
    "titel": "Fabric App Toolchain",
    "datum": "2026-11-27",
@@ -1388,6 +1405,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Why%20it%20works%20this%20way",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.714,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Warum%20so",
      "sekunde": null
     }
    ]
@@ -3088,6 +3130,31 @@
    ]
   },
   {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.161,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "03:17",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=197s",
+     "sekunde": 197
+    },
+    {
+     "label": "04:55",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=295s",
+     "sekunde": 295
+    },
+    {
+     "label": "12:30",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=750s",
+     "sekunde": 750
+    }
+   ]
+  },
+  {
    "id": "yt:HXAP16trRc8",
    "titel": "Daten-WG Deep Dive: AI on top of BI",
    "datum": "2025-07-01",
@@ -4058,21 +4125,6 @@
    ]
   },
   {
-   "id": "page:fabscan",
-   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.034,
-   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Kommandozeile",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan_en",
    "titel": "fabscan · Governance checks for Fabric Apps",
    "datum": "2026-12-01",
@@ -4083,6 +4135,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Command%20line",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Kommandozeile",
      "sekunde": null
     }
    ]

@@ -3,11 +3,11 @@ id: "tool:power-bi"
 name: "Power BI"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 198
-kernaussagen: 239
-mit_kernaussagen: 65
+dokumente: 199
+kernaussagen: 246
+mit_kernaussagen: 67
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi.md"
@@ -21,7 +21,7 @@ aliase:
 
 # Power BI
 
-Eine Basisschulung zu Power BI lässt sich in etwa drei Stunden durchführen. (Stand 2024-02) Arthur und Oliver haben eine dreiteilige Challenge mit identischen Aufgaben in Qlik und Power BI durchgeführt: Basics, Modellierung und Visualisierung. (Stand 2026-01) In Power BI ist das gezielte farbliche Hervorheben einer einzelnen Linie in einem Liniendiagramm aufwendiger als in Excel. (Stand 2026-01)
+Daten lassen sich nicht direkt in Power BI zurückschreiben, dafür ist zusätzliche Hilfe nötig. (Stand 2026-10) Eine Power App lässt sich in einen Power-BI-Bericht integrieren und verhält sich dort wie ein vorgefertigtes visuelles Element. (Stand 2026-10) Wird im Bericht ein Datenpunkt ausgewählt, filtert sich die eingebettete App auf diesen Datenpunkt. (Stand 2026-10)
 
 ## Aliase
 
@@ -33,18 +33,18 @@ PowerBI, Power-BI, Power DI, PBI
 | --- | --- | --- | --- | --- |
 | [Analysis Services](analysis-services.md) | Power BI setzt-voraus Analysis Services | automatisch extrahiert, Quellenstelle vorhanden | „diese Analyse Services drin sind und die Microsoft im Kontext von Power BI so stark verheiratet hat, dass es eben bedient werden muss“ (Denken in Tabellen, 2026-01) | 13 |
 | [Translytical Task Flows](translytical-task-flows.md) | Translytical Task Flows teil-von Power BI | automatisch extrahiert, Quellenstelle vorhanden | „schreibe ich über Power BI und Translutical die Jobs“ (BI Thinkers Talk nr.77, 2026-05) | 11 |
-| [Power Query](power-query.md) | Power Query teil-von Power BI | automatisch extrahiert, Quellenstelle vorhanden | „Bei Power BI ist das Power Query, was dann dabei ist und dann das Datenmodell.“ (Power BI vs. Qlik, 2026-01) | 77 |
-| [Microsoft Fabric](microsoft-fabric.md) | Power BI setzt-voraus Microsoft Fabric | automatisch extrahiert, Quellenstelle vorhanden | „irgendwann wird man bei Power VII in die Fabric wandern“ (Power BI vs. Qlik, 2026-01) | 389 |
+| [Power Query](power-query.md) | Power Query teil-von Power BI | automatisch extrahiert, Quellenstelle vorhanden | „Bei Power BI ist das Power Query, was dann dabei ist und dann das Datenmodell.“ (Power BI vs. Qlik, 2026-01) | 78 |
+| [Microsoft Fabric](microsoft-fabric.md) | Power BI setzt-voraus Microsoft Fabric | automatisch extrahiert, Quellenstelle vorhanden | „irgendwann wird man bei Power VII in die Fabric wandern“ (Power BI vs. Qlik, 2026-01) | 397 |
 | [Qlik](qlik.md) | Qlik gegensatz Power BI | automatisch extrahiert, Quellenstelle vorhanden | „was glaube ich bei Power BI Calculate heißt, der klick die sogenannte Setalyse“ (Daten-WG Special: Power BI vs. Qlik -part3, 2025-11) | 10 |
 | [Qlik](qlik.md) | Power BI gegensatz Qlik | automatisch extrahiert, Quellenstelle vorhanden | „Power BI versus Click“ (Daten-WG Special: Power BI vs. Qlik, 2025-10) | 10 |
-| [Tableau](tableau.md) | Power BI gegensatz Tableau | automatisch extrahiert, Quellenstelle vorhanden | „Tableau war damals einfach zu teuer“ (10 Jahre BI für alle? Was Power BI wirklich verändert hat, 2025-08) | 16 |
+| [Tableau](tableau.md) | Power BI gegensatz Tableau | automatisch extrahiert, Quellenstelle vorhanden | „Tableau war damals einfach zu teuer“ (10 Jahre BI für alle? Was Power BI wirklich verändert hat, 2025-08) | 17 |
 | [Sternschema](sternschema.md) | Power BI setzt-voraus Sternschema | automatisch extrahiert, Quellenstelle vorhanden | „Power BI benötigt ein Sternschema, um die beste Leistung zu erzielen“ (Why Passion Beats Niche, 2025-09) | 48 |
 | [Qlik](qlik.md) | Power BI ersetzt Qlik | automatisch extrahiert, Quellenstelle vorhanden | „wir hatten ursprünglich gedacht, klick Blick jetzt lass mal doch lieber Power BI als solches nehmen“ (Digitalisierung seit 20 Jahren — wann sind wir endlich fertig?, 2026-02) | 10 |
-| [Tableau](tableau.md) | Tableau gegensatz Power BI | automatisch extrahiert, Quellenstelle vorhanden | „das war für mich viel einfacher, das war irgendwie Microsoft Kosmos, das war leichter zu lernen und so bin ich zu Power BI gekommen“ (10 Jahre Power BI, 2025-07) | 16 |
-| [Power Apps](power-apps.md) | Power BI setzt-voraus Power Apps | automatisch extrahiert, Quellenstelle vorhanden | „die Eingabefunktion in den Power BI Bericht gebaut ... Rideback Funktionalität über Power App gebaut“ (Wie war die Daten-WG 2025? (Teil 1), 2025-05) | 9 |
-| [Visualisierung](visualisierung.md) | Power BI und Visualisierung im selben Segment | Heuristik, gezählt |  | 404 |
+| [Tableau](tableau.md) | Tableau gegensatz Power BI | automatisch extrahiert, Quellenstelle vorhanden | „das war für mich viel einfacher, das war irgendwie Microsoft Kosmos, das war leichter zu lernen und so bin ich zu Power BI gekommen“ (10 Jahre Power BI, 2025-07) | 17 |
+| [Power Apps](power-apps.md) | Power BI setzt-voraus Power Apps | automatisch extrahiert, Quellenstelle vorhanden | „die Eingabefunktion in den Power BI Bericht gebaut ... Rideback Funktionalität über Power App gebaut“ (Wie war die Daten-WG 2025? (Teil 1), 2025-05) | 10 |
+| [Visualisierung](visualisierung.md) | Power BI und Visualisierung im selben Segment | Heuristik, gezählt |  | 407 |
 | [Reporting](reporting.md) | Power BI und Reporting im selben Segment | Heuristik, gezählt |  | 329 |
-| [KI](ki.md) | Power BI und KI im selben Segment | Heuristik, gezählt |  | 234 |
+| [KI](ki.md) | Power BI und KI im selben Segment | Heuristik, gezählt |  | 235 |
 | [Power BI Desktop](power-bi-desktop.md) | Power BI und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 181 |
 
 ## Kernaussagen
@@ -54,6 +54,11 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
 | Warnung | Power BI Update Dezember 2026 | 2026-12 | 08:22 | auf die Sekunde | Die Unterstützung für R- und Python-Visuals läuft aus; laut Video wird die Produktion ab Mai 2027 eingestellt. | [▶](https://www.youtube.com/watch?v=J5icBryGz8w&t=502s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:04 | auf die Sekunde | Daten lassen sich nicht direkt in Power BI zurückschreiben, dafür ist zusätzliche Hilfe nötig. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=4s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:28 | auf die Sekunde | Eine Power App lässt sich in einen Power-BI-Bericht integrieren und verhält sich dort wie ein vorgefertigtes visuelles Element. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=28s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:41 | auf die Sekunde | Wird im Bericht ein Datenpunkt ausgewählt, filtert sich die eingebettete App auf diesen Datenpunkt. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=41s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:48 | auf die Sekunde | In der Demo wird in der App ein Kommentar eingegeben und gespeichert. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=48s) |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 01:07 | auf die Sekunde | Über den SharePoint-Listenconnector können die zurückgeschriebenen Daten wieder in Power BI importiert werden. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=67s) |
 | Fakt | BI Thinkers Talk nr.83 | 2026-10 | 29:15 | auf die Sekunde | Auf der FabCon wurde ein neues Core Visual angekündigt: ein Gantt Chart. | [▶](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1755s) |
 | Fakt | BI Thinkers Talk nr.83 | 2026-10 | 35:48 | auf die Sekunde | Dass Fabric Apps in Power-BI-Berichten eingebettet werden können, wurde von der Bühne angedeutet, von Gabi aber stand jetzt verneint. | [▶](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2148s) |
 | Meinung | BI Thinkers Talk nr.83 | 2026-10 | 38:40 | auf die Sekunde | Eine zitierte Analogie beschreibt Power BI als Lego zum Ausprobieren, während Fabric Apps wie ein 3D-Drucker sind, bei dem man von Anfang an wissen muss, was man will. | [▶](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2320s) |
@@ -187,7 +192,9 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Meinung | Daten-WG Special: Power BI vs. Qlik | 2025-10 | 55:50 | auf die Sekunde | Farbabweichungen im Frontend lassen sich nach Einschätzung des Qlik-Experten in Qlik angenehmer herstellen als in Power BI. | [▶](https://www.youtube.com/watch?v=aYHk_V8n_CE&t=3350s) |
 | Meinung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 1:01:47 | auf die Sekunde | Aus Self-Service-Sicht spricht für Power BI, dass sich Datenbereinigung ohne Skriptkenntnisse per No Code umsetzen lässt. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3707s) |
 | Empfehlung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 1:03:36 | auf die Sekunde | Vor einer langfristigen Toolentscheidung wird empfohlen, den eigenen Use Case in beiden Tools nachzubauen, statt einen klaren Gewinner zu suchen. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3816s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 02:13 | auf die Sekunde | Für Alexander Arvidsson geht es bei Daten und Power BI nicht um das Werkzeug, sondern um die Menschen. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=133s) |
 | Fakt | Why Passion Beats Niche | 2025-09 | 23:19 | auf die Sekunde | Bei einer Live-Demo mit Streaming-Daten musste im Gespräch von einer kleineren Kapazität auf eine F64-Testversion gewechselt werden, weil die Lösung dort nicht optimal und zu teuer war. | [▶](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1399s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 24:15 | auf die Sekunde | Beim Lernen soll Software laut Alexander Arvidsson anleiten, sodass man Wissen genau dann erwirbt, wenn man es braucht, statt vorab Theorie zu pauken. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1455s) |
 | Fakt | Why Passion Beats Niche | 2025-09 | 24:55 | auf die Sekunde | In der Kusto-Engine braucht man keine Datenmodellierung und kein Sternschema; sie ist auf sehr breite Tabellen ohne Joins ausgelegt, während Power BI für die beste Leistung ein Sternschema benötigt. | [▶](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1495s) |
 | Fakt | 10 Jahre BI für alle? Was Power BI wirklich verändert hat | 2025-08 | 02:40 | auf die Sekunde | In einem Versicherungsunternehmen wuchs ein Machbarkeitsnachweis mit Power BI zur vollständigen Einführung, nachdem man von Business Objects wegkommen wollte. | [▶](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=160s) |
 | Fakt | 10 Jahre BI für alle? Was Power BI wirklich verändert hat | 2025-08 | 03:41 | auf die Sekunde | In einem geschilderten Fall war Tableau damals zu teuer (Einzellizenz rund 70 Dollar), weshalb Power BI die logischere Wahl war. | [▶](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=221s) |
@@ -297,20 +304,21 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
-| [#011 · Power BI ohne Fabric? Absolut!](https://www.youtube.com/watch?v=gMYj9UTWeWk) | 2026-09-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=gMYj9UTWeWk&t=0s) |
+| [#015 · Daten in Power BI eingeben und speichern? So geht Writeback!](https://www.youtube.com/watch?v=d1RaD9wZRCM) | 2026-10-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s) |
 | [#010 · Import vs. DirectQuery vs. Direct Lake — was ist schneller?](https://www.youtube.com/watch?v=9u9YbdMUU-s) | 2026-09-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=9u9YbdMUU-s&t=0s) |
-| [#009 · Lohnt es sich 2026 noch, Power BI zu lernen?](https://www.youtube.com/watch?v=u_ezQyN3a_s) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=u_ezQyN3a_s&t=0s) |
-| [#007 · Mehr als Balkendiagramme! Power BI kann das auch](https://www.youtube.com/watch?v=KOT5KXIff8E) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=KOT5KXIff8E&t=0s) |
+| [#011 · Power BI ohne Fabric? Absolut!](https://www.youtube.com/watch?v=gMYj9UTWeWk) | 2026-09-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=gMYj9UTWeWk&t=0s) |
 | [#006 · Power BI & Excel: Tabelle oder Tabellenblatt?](https://www.youtube.com/watch?v=hkUHetX61jA) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=hkUHetX61jA&t=0s) |
+| [#007 · Mehr als Balkendiagramme! Power BI kann das auch](https://www.youtube.com/watch?v=KOT5KXIff8E) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=KOT5KXIff8E&t=0s) |
 | [#008 · Suchst du unsere Tutorials? Hier sind sie!](https://www.youtube.com/watch?v=10jBGN2K52I) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=10jBGN2K52I&t=0s) |
 | [#005 · Bedingte Formatierung? Ich nutze fast immer Measures!](https://www.youtube.com/watch?v=KCCs6e0MeWI) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=KCCs6e0MeWI&t=0s) |
+| [#009 · Lohnt es sich 2026 noch, Power BI zu lernen?](https://www.youtube.com/watch?v=u_ezQyN3a_s) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=u_ezQyN3a_s&t=0s) |
 | [#001 · Power BI Desktop oder Web? Meine klare Antwort!](https://www.youtube.com/watch?v=4hap_ZZskzo) | 2026-07-01 | nur-zeitstempel | [00:01](https://www.youtube.com/watch?v=4hap_ZZskzo&t=1s) |
 | [Werbung \| Daten WG Offsite in Dortmund – Power BI Event am 29.10.](https://www.youtube.com/watch?v=H0ENBDQnVcs) | 2025-09-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=H0ENBDQnVcs&t=0s) |
 | [Realtalk zu Self Service mit Power BI](https://www.youtube.com/watch?v=27rC2zefFOU) | 2024-02-01 | kernaussagen+zeitstempel | [02:02](https://www.youtube.com/watch?v=27rC2zefFOU&t=122s) · [08:02](https://www.youtube.com/watch?v=27rC2zefFOU&t=482s) · [23:05](https://www.youtube.com/watch?v=27rC2zefFOU&t=1385s) |
 | [dwg cli in short: sketch once, get the report and the app](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture) |
 | [dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Gleiche%20Zahlen%2C%20gleiches%20Bild) |
-| [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=Visual%20herunterladen) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=01%20%C2%B7%20In%20drei%20Schritten%20loslegen) |
 | [ChartKitchen byDatenWG — Quick Start](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=Download%20the%20visual) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=01%20%C2%B7%20Get%20going%20in%20three%20steps) |
+| [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=Visual%20herunterladen) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=01%20%C2%B7%20In%20drei%20Schritten%20loslegen) |
 | [Analytics Speed Challenge \| Power BI vs. IBM Cognos Analytics](https://www.youtube.com/watch?v=g2Fijpqwcvw) | 2025-11-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=g2Fijpqwcvw&t=0s) · [01:34](https://www.youtube.com/watch?v=g2Fijpqwcvw&t=94s) · [06:17](https://www.youtube.com/watch?v=g2Fijpqwcvw&t=377s) |
 | [Power BI Update Juni 2025](https://www.youtube.com/watch?v=LnNoXBIG7Lc) | 2025-06-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=LnNoXBIG7Lc&t=0s) · [01:45](https://www.youtube.com/watch?v=LnNoXBIG7Lc&t=105s) · [02:30](https://www.youtube.com/watch?v=LnNoXBIG7Lc&t=150s) |
 | [Dein erstes Dashboard](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt) · [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt) · [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt) |
@@ -318,8 +326,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [175 Jahre Klimageschichte zum Anfassen](https://datenwgknowledgekitchen.com/waermestreifen-3d.html) | 2026-07-30 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/waermestreifen-3d.html) · [Abschnitt](https://datenwgknowledgekitchen.com/waermestreifen-3d.html) · [Abschnitt](https://datenwgknowledgekitchen.com/waermestreifen-3d.html#:~:text=Das%20Beispiel%20%E2%80%94%20live%2C%20direkt%20hier) |
 | [Power BI Update April 2025](https://www.youtube.com/watch?v=lT-C7fPzxj4) | 2025-04-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=lT-C7fPzxj4&t=0s) · [01:36](https://www.youtube.com/watch?v=lT-C7fPzxj4&t=96s) · [04:42](https://www.youtube.com/watch?v=lT-C7fPzxj4&t=282s) |
 | [Power BI vs. Qlik](https://www.youtube.com/watch?v=vd1r02bj9Qk) | 2026-01-01 | kernaussagen+zeitstempel | [10:48](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=648s) · [19:36](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=1176s) · [23:07](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=1387s) |
-| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
+| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [The Power of User Groups](https://www.youtube.com/watch?v=SSUpe1JON9Y) | 2025-10-01 | kernaussagen+zeitstempel | [01:31](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=91s) · [02:12](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=132s) · [22:02](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1322s) |
 | [10 Jahre BI für alle? Was Power BI wirklich verändert hat](https://www.youtube.com/watch?v=9wl_PLvgvyc) | 2025-08-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=0s) · [09:06](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=546s) · [34:44](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=2084s) |
 | [Power BI Update Juli 2026](https://www.youtube.com/watch?v=7xYgX6lWhuQ) | 2026-07-01 | nur-zeitstempel | [00:04](https://www.youtube.com/watch?v=7xYgX6lWhuQ&t=4s) · [00:10](https://www.youtube.com/watch?v=7xYgX6lWhuQ&t=10s) · [01:06](https://www.youtube.com/watch?v=7xYgX6lWhuQ&t=66s) |
@@ -331,14 +339,13 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [MockupKitchen: vom Whiteboard zur Power-BI-Seite](https://datenwgknowledgekitchen.com/mockupkitchen-post.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html) · [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Was%20wir%20gebaut%20haben) · [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-post.html#:~:text=Was%20man%20damit%20macht) |
 | [600 SQL-Tabellen in Fabric](https://www.youtube.com/watch?v=RtUiF1J5XEg) | — | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=RtUiF1J5XEg&t=0s) · [04:14](https://www.youtube.com/watch?v=RtUiF1J5XEg&t=254s) · [05:56](https://www.youtube.com/watch?v=RtUiF1J5XEg&t=356s) |
 | [More than PBIX](https://www.youtube.com/watch?v=c90oD4zR1Aw) | 2025-12-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=c90oD4zR1Aw&t=0s) · [07:15](https://www.youtube.com/watch?v=c90oD4zR1Aw&t=435s) · [10:08](https://www.youtube.com/watch?v=c90oD4zR1Aw&t=608s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [04:55](https://www.youtube.com/watch?v=1yuQVABBrNs&t=295s) · [28:24](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1704s) · [36:00](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2160s) |
 | [Power BI-Teams werden Fabric-Datendienstleister](https://www.youtube.com/watch?v=YzfcMurbWNc) | — | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=YzfcMurbWNc&t=0s) · [20:36](https://www.youtube.com/watch?v=YzfcMurbWNc&t=1236s) · [29:52](https://www.youtube.com/watch?v=YzfcMurbWNc&t=1792s) |
 | [Power BI Update Mai 2025](https://www.youtube.com/watch?v=zkfdfc5fo-E) | 2025-05-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=zkfdfc5fo-E&t=0s) · [00:23](https://www.youtube.com/watch?v=zkfdfc5fo-E&t=23s) · [13:04](https://www.youtube.com/watch?v=zkfdfc5fo-E&t=784s) |
 | [Power BI Seiten per URL steuern - Sprechende URLs mit PBIP & VS Code \| Power BI Tutorial](https://www.youtube.com/watch?v=DcEfNIupEHM) | 2025-12-01 | nur-zeitstempel | [00:01](https://www.youtube.com/watch?v=DcEfNIupEHM&t=1s) · [00:27](https://www.youtube.com/watch?v=DcEfNIupEHM&t=27s) · [01:29](https://www.youtube.com/watch?v=DcEfNIupEHM&t=89s) |
 | [Power BI Update Juli 2025](https://www.youtube.com/watch?v=TkxwcAyBGUM) | 2025-07-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=TkxwcAyBGUM&t=0s) · [02:07](https://www.youtube.com/watch?v=TkxwcAyBGUM&t=127s) · [06:09](https://www.youtube.com/watch?v=TkxwcAyBGUM&t=369s) |
-| [Visual Calculations erklärt – Prozent vom übergeordneten Wert einfach berechnen! \| Power BI Tutorial](https://www.youtube.com/watch?v=GsLfiuPlsQE) | 2025-10-01 | nur-zeitstempel | [00:01](https://www.youtube.com/watch?v=GsLfiuPlsQE&t=1s) · [01:20](https://www.youtube.com/watch?v=GsLfiuPlsQE&t=80s) · [04:30](https://www.youtube.com/watch?v=GsLfiuPlsQE&t=270s) |
-| [Power BI Update Oktober 2025](https://www.youtube.com/watch?v=LVSttJlhrqM) | 2025-10-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=LVSttJlhrqM&t=0s) · [03:54](https://www.youtube.com/watch?v=LVSttJlhrqM&t=234s) · [04:21](https://www.youtube.com/watch?v=LVSttJlhrqM&t=261s) |
 
-40 von 198 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi.json).
+40 von 199 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi.json).
 
 ## Hinweise
 

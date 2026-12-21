@@ -3,11 +3,11 @@ id: "topic:self-service-bi"
 name: "Self-Service BI"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 30
-kernaussagen: 83
-mit_kernaussagen: 31
+dokumente: 31
+kernaussagen: 86
+mit_kernaussagen: 32
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/self-service-bi.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/self-service-bi.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/self-service-bi.md"
@@ -30,13 +30,13 @@ Self-Service, Self Service, Selfservice
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Governance](governance.md) | Self-Service BI gegensatz Governance | automatisch extrahiert, Quellenstelle vorhanden | „dieses Spannungsfeld zwischen IT Chain und Selfsice nennen wir es einfach ITQ“ (Was ist Self-Service und warum ist das so schwer?) | 7 |
-| [Governance](governance.md) | Self-Service BI setzt-voraus Governance | automatisch extrahiert, Quellenstelle vorhanden | „dass berechtigungskonzept sehen wir als gewisse leitplanken die quasi ein unsichtbares gerüst zur einhaltung von von ein paar spielregeln“ (Microsoft Power BI Einführung \| Florian Wiefel \| Hans-Ulrik Harnisch \| M365 Summit Mai 2022, 2022-06) | 7 |
-| [Power BI](power-bi.md) | Self-Service BI und Power BI im selben Segment | Heuristik, gezählt |  | 29 |
+| [Governance](governance.md) | Self-Service BI gegensatz Governance | automatisch extrahiert, Quellenstelle vorhanden | „dieses Spannungsfeld zwischen IT Chain und Selfsice nennen wir es einfach ITQ“ (Was ist Self-Service und warum ist das so schwer?) | 8 |
+| [Governance](governance.md) | Self-Service BI setzt-voraus Governance | automatisch extrahiert, Quellenstelle vorhanden | „dass berechtigungskonzept sehen wir als gewisse leitplanken die quasi ein unsichtbares gerüst zur einhaltung von von ein paar spielregeln“ (Microsoft Power BI Einführung \| Florian Wiefel \| Hans-Ulrik Harnisch \| M365 Summit Mai 2022, 2022-06) | 8 |
+| [Power BI](power-bi.md) | Self-Service BI und Power BI im selben Segment | Heuristik, gezählt |  | 31 |
 | [Reporting](reporting.md) | Self-Service BI und Reporting im selben Segment | Heuristik, gezählt |  | 21 |
-| [Excel](excel.md) | Self-Service BI und Excel im selben Segment | Heuristik, gezählt |  | 16 |
+| [Excel](excel.md) | Self-Service BI und Excel im selben Segment | Heuristik, gezählt |  | 18 |
+| [Microsoft Fabric](microsoft-fabric.md) | Self-Service BI und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 15 |
 | [Visualisierung](visualisierung.md) | Self-Service BI und Visualisierung im selben Segment | Heuristik, gezählt |  | 14 |
-| [Microsoft Fabric](microsoft-fabric.md) | Self-Service BI und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 13 |
 | [Schulung](schulung.md) | Self-Service BI und Schulung im selben Segment | Heuristik, gezählt |  | 9 |
 | [Lizenzen](lizenzen.md) | Self-Service BI und Lizenzen im selben Segment | Heuristik, gezählt |  | 9 |
 | [Performance](performance.md) | Self-Service BI und Performance im selben Segment | Heuristik, gezählt |  | 8 |
@@ -85,6 +85,9 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Empfehlung | BI Thinkers Talk - Data Modelling - Fabric Data Days Edition | 2025-11 | 1:11:12 | auf die Sekunde | Für Einsteiger wird das One-Big-Table-Modell weniger aus konzeptionellen als aus werkzeugbedingten Gründen empfohlen, weil Power BI dabei mehr Standardverhalten von sich aus liefert. | [▶](https://www.youtube.com/watch?v=mUALlPmGcEk&t=4272s) |
 | Meinung | The Power of User Groups | 2025-10 | 20:42 | auf die Sekunde | Bei vielen erfahrenen Self-Service-Nutzern ist die Kernvisualisierung wartungsfreundlicher; bei Konsumenten, die eine app-ähnliche Erfahrung wollen, kommen Custom Visuals in Frage. | [▶](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1242s) |
 | Meinung | Daten-WG Special: Power BI vs. Qlik -part2 | 2025-10 | 1:01:47 | auf die Sekunde | Aus Self-Service-Sicht spricht für Power BI, dass sich Datenbereinigung ohne Skriptkenntnisse per No Code umsetzen lässt. | [▶](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3707s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 09:48 | auf die Sekunde | Niemand will ein Data Warehouse, jeder will die Ergebnisse daraus nutzen, egal mit welchem Werkzeug. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=588s) |
+| Empfehlung | From Oracle to Empathy | 2025-09 | 26:12 | auf die Sekunde | Schatten-IT entsteht, wenn der saubere Aufbau Wochen dauert; Nutzern sollte stattdessen ein Werkzeug für schnelles Testen von Ideen gegeben werden, mit Prozessen zur späteren Übernahme. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1572s) |
+| Empfehlung | From Oracle to Empathy | 2025-09 | 31:11 | auf die Sekunde | Governance muss laut Alexander Arvidsson laufend an das Verhalten der Nutzer angepasst werden, statt nur theoretische Leitplanken zu setzen (Minimum Viable Governance). | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1871s) |
 | Meinung | 10 Jahre BI für alle? Was Power BI wirklich verändert hat | 2025-08 | 14:30 | auf die Sekunde | Ulrik zweifelt, ob das, was Fabric liefert, noch die angestrebte echte Selbstbedienung im Sinne von Self-Service ist. | [▶](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=870s) |
 | Fakt | 10 Jahre BI für alle? Was Power BI wirklich verändert hat | 2025-08 | 15:48 | auf die Sekunde | Arturs Fokus liegt auf Fabric for Business, der Datenplattform für Geschäftsanwender, nicht auf fortgeschrittenen Data-Science-Workloads. | [▶](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=948s) |
 | Meinung | Daten-WG BI Thinkers Talk nr.66 | 2025-08 | 24:00 | auf die Sekunde | Eine selbstgebaute SVG-Grafik lässt sich zwar gut über GitHub ausrollen, ist bei klar benannten Feldern nutzbar, schränkt aber die Self-Service-Tauglichkeit gegenüber Standardvisuals ein. | [▶](https://www.youtube.com/watch?v=DQENmzAkNqw&t=1440s) |
@@ -150,6 +153,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [IBCS-Berichte in Power BI: Standard statt Bauchgefühl](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Warum%20Power%20BI%20das%20nicht%20von%20Haus%20aus%20kann) |
 | [Wie war die Daten-WG? · Im Gespräch mit Artur König](https://www.youtube.com/watch?v=z4ZeHPzIeeU) | 2025-03-01 | kernaussagen+zeitstempel | [30:02](https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1802s) |
 | [BI Thinkers Talk nr.81](https://www.youtube.com/watch?v=QzpefiJPU08) | 2026-09-01 | kernaussagen+zeitstempel | [01:38](https://www.youtube.com/watch?v=QzpefiJPU08&t=98s) · [03:14](https://www.youtube.com/watch?v=QzpefiJPU08&t=194s) · [59:07](https://www.youtube.com/watch?v=QzpefiJPU08&t=3547s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [26:42](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s) · [36:00](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2160s) |
 | [Objektive Daten gibt es nicht](https://www.youtube.com/watch?v=-_4bfrjRCVo) | 2026-06-01 | kernaussagen+zeitstempel | [28:12](https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1692s) · [31:30](https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1890s) |
 | [Was ist Self-Service und warum ist das so schwer?](https://www.youtube.com/watch?v=EVsJ6zyGUWc) | — | kernaussagen+zeitstempel | [07:02](https://www.youtube.com/watch?v=EVsJ6zyGUWc&t=422s) · [08:44](https://www.youtube.com/watch?v=EVsJ6zyGUWc&t=524s) |
 | [The Power of User Groups](https://www.youtube.com/watch?v=SSUpe1JON9Y) | 2025-10-01 | kernaussagen+zeitstempel | [20:30](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1230s) |
@@ -167,8 +171,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Modellierung%20praktisch%20durchgespielt) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Stern-Schema%2C%20Rollen-Dimensionen%2C%20Granularit%C3%A4t) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Apps%2C%20Pipelines%20und%20Git%20im%20Alltag) |
 | [P&L Statement byDatenWG: Doku](https://datenwgknowledgekitchen.com/pnl-doku.html) | 2026-10-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=03%20%C2%B7%20Der%20Start-Hub) |
 | [P&L Statement byDatenWG — Documentation](https://datenwgknowledgekitchen.com/pnl-doku_en.html) | 2026-10-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=03%20%C2%B7%20The%20start%20hub) |
-| [ChartKitchen byDatenWG: Dokumentation](https://datenwgknowledgekitchen.com/chartkitchen-doku.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=03%20%C2%B7%20Der%20Start-Hub) |
 | [ChartKitchen byDatenWG — Documentation](https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=03%20%C2%B7%20The%20start%20hub) |
+| [ChartKitchen byDatenWG: Dokumentation](https://datenwgknowledgekitchen.com/chartkitchen-doku.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=03%20%C2%B7%20Der%20Start-Hub) |
 | [3 Jahre Fabric und 11 Dinge, die ich gelernt habe \| Daten-WG Podcast mit Artur König](https://www.youtube.com/watch?v=WoL_n4zHoF8) | 2026-12-01 | nur-metadaten | — |
 
 ## Hinweise

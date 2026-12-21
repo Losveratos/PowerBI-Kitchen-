@@ -3,11 +3,11 @@ id: "topic:governance"
 name: "Governance"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 53
-kernaussagen: 156
-mit_kernaussagen: 46
+kernaussagen: 161
+mit_kernaussagen: 47
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/governance.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/governance.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/governance.md"
@@ -30,21 +30,21 @@ Data Governance, Compliance, Richtlinien
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Self-Service BI](self-service-bi.md) | Self-Service BI gegensatz Governance | automatisch extrahiert, Quellenstelle vorhanden | „dieses Spannungsfeld zwischen IT Chain und Selfsice nennen wir es einfach ITQ“ (Was ist Self-Service und warum ist das so schwer?) | 7 |
-| [Self-Service BI](self-service-bi.md) | Self-Service BI setzt-voraus Governance | automatisch extrahiert, Quellenstelle vorhanden | „dass berechtigungskonzept sehen wir als gewisse leitplanken die quasi ein unsichtbares gerüst zur einhaltung von von ein paar spielregeln“ (Microsoft Power BI Einführung \| Florian Wiefel \| Hans-Ulrik Harnisch \| M365 Summit Mai 2022, 2022-06) | 7 |
-| [Microsoft Fabric](microsoft-fabric.md) | Governance und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 52 |
-| [Power BI](power-bi.md) | Governance und Power BI im selben Segment | Heuristik, gezählt |  | 49 |
+| [Self-Service BI](self-service-bi.md) | Self-Service BI gegensatz Governance | automatisch extrahiert, Quellenstelle vorhanden | „dieses Spannungsfeld zwischen IT Chain und Selfsice nennen wir es einfach ITQ“ (Was ist Self-Service und warum ist das so schwer?) | 8 |
+| [Self-Service BI](self-service-bi.md) | Self-Service BI setzt-voraus Governance | automatisch extrahiert, Quellenstelle vorhanden | „dass berechtigungskonzept sehen wir als gewisse leitplanken die quasi ein unsichtbares gerüst zur einhaltung von von ein paar spielregeln“ (Microsoft Power BI Einführung \| Florian Wiefel \| Hans-Ulrik Harnisch \| M365 Summit Mai 2022, 2022-06) | 8 |
+| [Microsoft Fabric](microsoft-fabric.md) | Microsoft Fabric setzt-voraus Governance | automatisch extrahiert, Quellenstelle vorhanden | „solange man die Grenzen kennt und die Governance nicht vernachlässigt“ (From Oracle to Empathy, 2025-09) | 56 |
+| [Power BI](power-bi.md) | Governance und Power BI im selben Segment | Heuristik, gezählt |  | 51 |
 | [Reporting](reporting.md) | Governance und Reporting im selben Segment | Heuristik, gezählt |  | 41 |
 | [Visualisierung](visualisierung.md) | Governance und Visualisierung im selben Segment | Heuristik, gezählt |  | 32 |
-| [Sicherheit](sicherheit.md) | Governance und Sicherheit im selben Segment | Heuristik, gezählt |  | 31 |
+| [Sicherheit](sicherheit.md) | Governance und Sicherheit im selben Segment | Heuristik, gezählt |  | 32 |
 | [Lizenzen](lizenzen.md) | Governance und Lizenzen im selben Segment | Heuristik, gezählt |  | 27 |
-| [KI](ki.md) | Governance und KI im selben Segment | Heuristik, gezählt |  | 24 |
+| [KI](ki.md) | Governance und KI im selben Segment | Heuristik, gezählt |  | 25 |
 | [Workspace](workspace.md) | Governance und Workspace im selben Segment | Heuristik, gezählt |  | 21 |
 | [IBCS](ibcs.md) | Governance und IBCS im selben Segment | Heuristik, gezählt |  | 17 |
 | [Row-Level Security](row-level-security.md) | Governance und Row-Level Security im selben Segment | Heuristik, gezählt |  | 17 |
+| [Excel](excel.md) | Governance und Excel im selben Segment | Heuristik, gezählt |  | 15 |
 | [Deneb](deneb.md) | Governance und Deneb im selben Segment | Heuristik, gezählt |  | 14 |
 | [Performance](performance.md) | Governance und Performance im selben Segment | Heuristik, gezählt |  | 14 |
-| [Excel](excel.md) | Governance und Excel im selben Segment | Heuristik, gezählt |  | 14 |
 
 ## Kernaussagen
 
@@ -137,6 +137,11 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Warnung | BI Thinkers Talk nr.69 | 2025-11 | 35:52 | auf die Sekunde | Gleichnamige Measures lassen sich im zentralen Modell und lokal im Live-Bericht anlegen, etwa per Code, und führen dann zu Fehlern; ein Überschreiben findet nicht statt. | [▶](https://www.youtube.com/watch?v=r416vanitYw&t=2152s) |
 | Empfehlung | BI Thinkers Talk - Data Modelling - Fabric Data Days Edition | 2025-11 | 1:21:08 | auf die Sekunde | Sobald mehrere Faktentabellen für einen Drill-Across kombiniert werden sollen oder unternehmensweit standardisierte Dimensionen benötigt werden, ist ein dimensionales Modell mit Sternschema vorzuziehen. | [▶](https://www.youtube.com/watch?v=mUALlPmGcEk&t=4868s) |
 | Empfehlung | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 23:31 | auf die Sekunde | Im Enterprise-Umfeld sollten die Zugriffsrechte zum Bearbeiten großer Modelle stark eingeschränkt werden, ergänzt durch Feature Branches mit späterem Merge und Deployment. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=1411s) |
+| Empfehlung | From Oracle to Empathy | 2025-09 | 26:12 | auf die Sekunde | Schatten-IT entsteht, wenn der saubere Aufbau Wochen dauert; Nutzern sollte stattdessen ein Werkzeug für schnelles Testen von Ideen gegeben werden, mit Prozessen zur späteren Übernahme. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1572s) |
+| Warnung | From Oracle to Empathy | 2025-09 | 29:15 | auf die Sekunde | Fabric bietet laut Alexander Arvidsson Geschäftsanwendern ein unendliches Arsenal an Möglichkeiten, sich selbst zu schaden, es fehlen Leitplanken. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1755s) |
+| Empfehlung | From Oracle to Empathy | 2025-09 | 30:34 | auf die Sekunde | Mit Fabric lassen sich Prototypen erstaunlich gut umsetzen, solange man die Grenzen kennt und die Governance nicht vernachlässigt. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1834s) |
+| Empfehlung | From Oracle to Empathy | 2025-09 | 31:11 | auf die Sekunde | Governance muss laut Alexander Arvidsson laufend an das Verhalten der Nutzer angepasst werden, statt nur theoretische Leitplanken zu setzen (Minimum Viable Governance). | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1871s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 32:12 | auf die Sekunde | Governance bedeutet Befähigung; wird sie als Hindernis erlebt, wurde sie nach Alexander Arvidssons Ansicht falsch implementiert. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1932s) |
 | Warnung | Forms + Sharepoint + Powerautomate | 2025-08 | 00:24 | auf die Sekunde | Die neuen Kundeneintraege landen auf einer gewoehnlichen SharePoint-Liste, auf die theoretisch jede Person Zugriff haben kann. | [▶](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=24s) |
 | Warnung | Daten-WG BI Thinkers Talk nr.66 | 2025-08 | 17:11 | auf die Sekunde | Das Notebook prüft aktuell nicht, ob bereits ein gleichnamiger Bericht existiert, sodass mehrfaches Ausführen zu mehreren Reports mit identischem Namen führt. | [▶](https://www.youtube.com/watch?v=DQENmzAkNqw&t=1031s) |
 | Warnung | Daten-WG BI Thinkers Talk nr.66 | 2025-08 | 19:07 | auf die Sekunde | Werden Platzhalternamen im Referenzmodell nicht sorgfältig gewählt, besteht das Risiko einer Art Power-BI-Code-Injection über eingeschleuste JSON- oder RLS-Inhalte. | [▶](https://www.youtube.com/watch?v=DQENmzAkNqw&t=1147s) |
@@ -213,14 +218,15 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
-| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Warum%20so) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Why%20it%20works%20this%20way) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
+| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Warum%20so) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Wie stark schwanken die Kosten je Viewer, und woran liegt es?](https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=3bWann%20f%C3%A4llt%20was%20an%2C%20und%20flie%C3%9Ft%20dabei%20Geld%3F%20Erstellung%20gegen%20Nutzung%2C%20direkt%20gegen%20indirekt) · [Abschnitt](https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=3bWann%20f%C3%A4llt%20was%20an%2C%20und%20flie%C3%9Ft%20dabei%20Geld%3F%20Erstellung%20gegen%20Nutzung%2C%20direkt%20gegen%20indirekt) · [Abschnitt](https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=3bWann%20f%C3%A4llt%20was%20an%2C%20und%20flie%C3%9Ft%20dabei%20Geld%3F%20Erstellung%20gegen%20Nutzung%2C%20direkt%20gegen%20indirekt) |
-| [dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Einordnen) |
 | [dwg cli in short: sketch once, get the report and the app](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=See%20the%20whole%20chain) |
+| [dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Einordnen) |
 | [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html) |
 | [KitchenCoach: Learn Power BI with your own data](https://datenwgknowledgekitchen.com/kitchencoach_en.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html) |
 | [Zehn Tage bis zum marktfähigen Stand](https://datenwgknowledgekitchen.com/ki-entwicklung-zehn-tage.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/ki-entwicklung-zehn-tage.html#:~:text=Was%20das%20%2Awirtschaftlich%2A%20bedeutet) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [30:31](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1831s) · [32:02](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1922s) · [33:33](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2013s) |
 | [Microsoft Fabric — braucht das wirklich jemand?](https://www.youtube.com/watch?v=mTVeZzshLzE) | — | kernaussagen+zeitstempel | [03:41](https://www.youtube.com/watch?v=mTVeZzshLzE&t=221s) · [06:05](https://www.youtube.com/watch?v=mTVeZzshLzE&t=365s) · [37:38](https://www.youtube.com/watch?v=mTVeZzshLzE&t=2258s) |
 | [Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?](https://datenwgknowledgekitchen.com/visual-standards-rechner.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Voreinstellungen%20%28Auswahl%2C%20min%20%C2%B7%20wahrscheinlich%20%C2%B7%20max%29) · [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Was%20das%20Werkzeug%20rechnet) · [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.18%3A%20Die%20Lizenzmenge%20kennt%20die%20Report-Klassen) |
 | [The Day After Tomorrow – Nach der Einführung geht es erst richtig los \| Power BI Summit 2023](https://www.youtube.com/watch?v=KwySyTxW_EI) | 2023-03-01 | kernaussagen+zeitstempel | [12:03](https://www.youtube.com/watch?v=KwySyTxW_EI&t=723s) · [15:04](https://www.youtube.com/watch?v=KwySyTxW_EI&t=904s) · [45:10](https://www.youtube.com/watch?v=KwySyTxW_EI&t=2710s) |
@@ -232,16 +238,16 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Mythos Data Vault und richtig große Modelle](https://www.youtube.com/watch?v=rrCi0lnGrCg) | 2025-07-01 | kernaussagen+zeitstempel | [16:10](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=970s) · [24:37](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=1477s) |
 | [Fabric & Power BI Quarterly · 2026-3](https://www.youtube.com/watch?v=PW6MP-SDmRk) | — | kernaussagen+zeitstempel | [11:29](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=689s) · [39:46](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2386s) · [41:32](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2492s) |
 | [Sankey trifft IBCS-Wasserfall](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html) | 2026-10-29 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Warum%20das%20im%20Controlling%20%2Aeine%20echte%20Alternative%2A%20ist) |
-| [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20man%20%2Abedenken%20sollte%2A) |
 | [Fabric Apps on Power BI's Home Turf: Sales and Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20you%20should%20%2Akeep%20in%20mind%2A) |
+| [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20man%20%2Abedenken%20sollte%2A) |
 | [Fabric & Power BI Quarterly · 2026-1](https://www.youtube.com/watch?v=TYp5xCAU2AU) | 2026-01-01 | kernaussagen+zeitstempel | [25:03](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=1503s) · [52:25](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=3145s) · [54:03](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=3243s) |
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=0s) · [37:00](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=2220s) |
-| [dwg cli · A Fabric App and a Power BI report from one app spec](https://datenwgknowledgekitchen.com/dwg-cli_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Context) |
 | [dwg cli: Fabric App und Power-BI-Bericht aus einer App-Spec](https://datenwgknowledgekitchen.com/dwg-cli.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=Einordnung) |
+| [dwg cli · A Fabric App and a Power BI report from one app spec](https://datenwgknowledgekitchen.com/dwg-cli_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Context) |
 | [Sankey meets the IBCS waterfall](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html) | 2026-10-29 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Why%20this%20is%20%2Aa%20real%20alternative%2A%20in%20controlling) |
 | [Realtalk zu Self Service mit Power BI](https://www.youtube.com/watch?v=27rC2zefFOU) | 2024-02-01 | kernaussagen+zeitstempel | [05:02](https://www.youtube.com/watch?v=27rC2zefFOU&t=302s) |
-| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20fabscan%20nicht%20tut) |
 | [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20fabscan%20does%20not%20do) |
+| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20fabscan%20nicht%20tut) |
 | [Digitalisierung seit 20 Jahren — wann sind wir endlich fertig?](https://www.youtube.com/watch?v=jETxUNQSl-w) | 2026-02-01 | kernaussagen+zeitstempel | [18:11](https://www.youtube.com/watch?v=jETxUNQSl-w&t=1091s) · [19:44](https://www.youtube.com/watch?v=jETxUNQSl-w&t=1184s) |
 | [Metadaten als Superkraft](https://www.youtube.com/watch?v=UUlPoJOhco8) | — | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=UUlPoJOhco8&t=1s) |
 | [Zehn Tage bis zum marktfähigen Stand (Langfassung)](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=8%20%C2%B7%20Git%3A%20das%20untersch%C3%A4tzte%20Fundament) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Management%20Summary) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Begriffe%20%26%20Pr%C3%A4missen%20%E2%80%94%20was%20Sie%20zum%20Lesen%20brauchen) |
@@ -252,7 +258,6 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric \| Fabric Tutorial](https://www.youtube.com/watch?v=5HhNQZlB-1E) | 2025-12-01 | kernaussagen+zeitstempel | [06:21](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=381s) |
 | [Ein Jahr KI-gestützte Entwicklung: Was belegbar ist](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html) | 2026-12-20 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=3.1%20Die%20Software-Produkte) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=6.4%20Governance%20und%20Sicherheit) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=9%20%C2%B7%20Was%20sich%20seit%20dem%20Anfang%20ver%C3%A4ndert%20hat) |
 | [Power BI on Claude](https://datenwgknowledgekitchen.com/power-bi-on-claude.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Power%20BI%20on%20Claude%20%C2%B7%20Master%20Class) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Details%20und%20Fragen) |
-| [Daten-WG 2026 Lineup](https://www.youtube.com/watch?v=AX7b8_aNekw) | 2026-05-01 | kernaussagen+zeitstempel | [11:28](https://www.youtube.com/watch?v=AX7b8_aNekw&t=688s) · [19:13](https://www.youtube.com/watch?v=AX7b8_aNekw&t=1153s) |
 
 40 von 53 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/governance.json).
 

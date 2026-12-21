@@ -3,9 +3,9 @@ id: "tool:tableau"
 name: "Tableau"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 17
+dokumente: 18
 kernaussagen: 4
 mit_kernaussagen: 4
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/tableau.html"
@@ -27,9 +27,9 @@ Keine weiteren Schreibweisen hinterlegt.
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Power BI](power-bi.md) | Power BI gegensatz Tableau | automatisch extrahiert, Quellenstelle vorhanden | „Tableau war damals einfach zu teuer“ (10 Jahre BI für alle? Was Power BI wirklich verändert hat, 2025-08) | 16 |
-| [Power BI](power-bi.md) | Tableau gegensatz Power BI | automatisch extrahiert, Quellenstelle vorhanden | „das war für mich viel einfacher, das war irgendwie Microsoft Kosmos, das war leichter zu lernen und so bin ich zu Power BI gekommen“ (10 Jahre Power BI, 2025-07) | 16 |
-| [Visualisierung](visualisierung.md) | Tableau und Visualisierung im selben Segment | Heuristik, gezählt |  | 6 |
+| [Power BI](power-bi.md) | Power BI gegensatz Tableau | automatisch extrahiert, Quellenstelle vorhanden | „Tableau war damals einfach zu teuer“ (10 Jahre BI für alle? Was Power BI wirklich verändert hat, 2025-08) | 17 |
+| [Power BI](power-bi.md) | Tableau gegensatz Power BI | automatisch extrahiert, Quellenstelle vorhanden | „das war für mich viel einfacher, das war irgendwie Microsoft Kosmos, das war leichter zu lernen und so bin ich zu Power BI gekommen“ (10 Jahre Power BI, 2025-07) | 17 |
+| [Visualisierung](visualisierung.md) | Tableau und Visualisierung im selben Segment | Heuristik, gezählt |  | 7 |
 | [KI](ki.md) | Tableau und KI im selben Segment | Heuristik, gezählt |  | 5 |
 | [Excel](excel.md) | Tableau und Excel im selben Segment | Heuristik, gezählt |  | 5 |
 | [Datenmodellierung](datenmodellierung.md) | Tableau und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 4 |
@@ -64,6 +64,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [04:19](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=259s) |
 | [Digitalisierung seit 20 Jahren — wann sind wir endlich fertig?](https://www.youtube.com/watch?v=jETxUNQSl-w) | 2026-02-01 | kernaussagen+zeitstempel | [19:44](https://www.youtube.com/watch?v=jETxUNQSl-w&t=1184s) |
 | [Power BI Deep Dive: DAX UDF + TMDL](https://www.youtube.com/watch?v=0FPA1k5YiTs) | 2025-10-01 | kernaussagen+zeitstempel | [04:48](https://www.youtube.com/watch?v=0FPA1k5YiTs&t=288s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [04:55](https://www.youtube.com/watch?v=1yuQVABBrNs&t=295s) |
 | [Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools](https://www.youtube.com/watch?v=d3HdhRe_nK8) | 2026-06-01 | kernaussagen+zeitstempel | [04:47](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=287s) |
 | [Fabric & Power BI Quarterly · 2026-3](https://www.youtube.com/watch?v=PW6MP-SDmRk) | — | kernaussagen+zeitstempel | [06:11](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=371s) |
 | [Fabric & Power BI Quarterly · 2025 Q3](https://www.youtube.com/watch?v=lZvpCBMKASM) | — | kernaussagen+zeitstempel | [52:08](https://www.youtube.com/watch?v=lZvpCBMKASM&t=3128s) |

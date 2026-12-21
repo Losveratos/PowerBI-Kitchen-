@@ -4,15 +4,15 @@
  "typ": "tool",
  "slug": "semantic-model",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/semantic-model.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/semantic-model.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/semantic-model.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/semantic-model.json",
  "dokumente_gesamt": 55,
- "kernaussagen_gesamt": 112,
- "mit_kernaussagen": 43,
+ "kernaussagen_gesamt": 114,
+ "mit_kernaussagen": 44,
  "aliase": [
   "Semantikmodell",
   "Semantic Models",
@@ -817,6 +817,24 @@
    "aussage": "Im Direct-Lake-Modell im Web wird die Bearbeitung für andere nicht gesperrt, sodass zwei Personen parallel am Modell arbeiten können."
   },
   {
+   "typ": "Warnung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1481,
+   "zeit": "24:41",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1481s",
+   "aussage": "Ein schlecht designtes Datenmodell ist in der Business Intelligence nachträglich sehr aufwendig zu überarbeiten."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2705,
+   "zeit": "45:05",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2705s",
+   "aussage": "Ohne gutes Datenmodell lässt sich auch mit KI-Abfragen kaum Information aus dem Modell holen."
+  },
+  {
    "typ": "Fakt",
    "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
    "dokument_id": "yt:9wl_PLvgvyc",
@@ -1170,31 +1188,6 @@
  ],
  "dokumente": [
   {
-   "id": "page:dwg-cli-einstieg",
-   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.6,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Gleiche%20Zahlen%2C%20gleiches%20Bild",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli-einstieg_en",
    "titel": "dwg cli in short: sketch once, get the report and the app",
    "datum": "2026-12-09",
@@ -1220,26 +1213,26 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette",
-   "titel": "Fabric-App-Werkzeugkette",
-   "datum": "2026-11-27",
+   "id": "page:dwg-cli-einstieg",
+   "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
+   "datum": "2026-12-09",
    "abdeckung": "nur-text",
-   "anteil": 0.429,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "anteil": 0.6,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Gleiche%20Zahlen%2C%20gleiches%20Bild",
      "sekunde": null
     }
    ]
@@ -1265,6 +1258,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.429,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
      "sekunde": null
     }
    ]
@@ -1320,31 +1338,6 @@
    ]
   },
   {
-   "id": "page:dwg-cli_en",
-   "titel": "dwg cli · A Fabric App and a Power BI report from one app spec",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.231,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=One%20description%20instead%20of%20two%20manual%20jobs",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=What%20Claude%20can%20do%20with%20the%20plugin",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli",
    "titel": "dwg cli: Fabric App und Power-BI-Bericht aus einer App-Spec",
    "datum": "2026-12-09",
@@ -1365,6 +1358,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=Was%20Claude%20mit%20dem%20Plugin%20kann",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli_en",
+   "titel": "dwg cli · A Fabric App and a Power BI report from one app spec",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.231,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=One%20description%20instead%20of%20two%20manual%20jobs",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=What%20Claude%20can%20do%20with%20the%20plugin",
      "sekunde": null
     }
    ]

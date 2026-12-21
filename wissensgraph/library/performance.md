@@ -3,9 +3,9 @@ id: "topic:performance"
 name: "Performance"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 49
+dokumente: 50
 kernaussagen: 84
 mit_kernaussagen: 41
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/performance.html"
@@ -33,20 +33,20 @@ Performanz, Optimierung, Ladezeit, langsam, schnell
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
 | [Sternschema](sternschema.md) | Performance setzt-voraus Sternschema | automatisch extrahiert, Quellenstelle vorhanden | „schon ab einem gewissen Level muss man einfach das Sternschema machen“ (Power BI vs. Qlik, 2026-01) | 43 |
-| [Power BI](power-bi.md) | Performance und Power BI im selben Segment | Heuristik, gezählt |  | 104 |
-| [Microsoft Fabric](microsoft-fabric.md) | Performance und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 74 |
+| [Power BI](power-bi.md) | Performance und Power BI im selben Segment | Heuristik, gezählt |  | 105 |
+| [Microsoft Fabric](microsoft-fabric.md) | Performance und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 75 |
+| [Visualisierung](visualisierung.md) | Performance und Visualisierung im selben Segment | Heuristik, gezählt |  | 60 |
 | [KI](ki.md) | Performance und KI im selben Segment | Heuristik, gezählt |  | 59 |
-| [Visualisierung](visualisierung.md) | Performance und Visualisierung im selben Segment | Heuristik, gezählt |  | 59 |
 | [DAX](dax.md) | Performance und DAX im selben Segment | Heuristik, gezählt |  | 52 |
 | [Reporting](reporting.md) | Performance und Reporting im selben Segment | Heuristik, gezählt |  | 48 |
-| [Datenmodellierung](datenmodellierung.md) | Performance und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 39 |
+| [Datenmodellierung](datenmodellierung.md) | Performance und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 40 |
 | [Power Query](power-query.md) | Performance und Power Query im selben Segment | Heuristik, gezählt |  | 39 |
 | [Refresh](refresh.md) | Performance und Refresh im selben Segment | Heuristik, gezählt |  | 37 |
+| [SQL](sql.md) | Performance und SQL im selben Segment | Heuristik, gezählt |  | 36 |
 | [Direct Lake](direct-lake.md) | Performance und Direct Lake im selben Segment | Heuristik, gezählt |  | 35 |
-| [SQL](sql.md) | Performance und SQL im selben Segment | Heuristik, gezählt |  | 35 |
 | [DirectQuery](directquery.md) | Performance und DirectQuery im selben Segment | Heuristik, gezählt |  | 32 |
-| [Excel](excel.md) | Performance und Excel im selben Segment | Heuristik, gezählt |  | 29 |
-| [Power BI Desktop](power-bi-desktop.md) | Performance und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 28 |
+| [Excel](excel.md) | Performance und Excel im selben Segment | Heuristik, gezählt |  | 31 |
+| [Warehouse](warehouse.md) | Performance und Warehouse im selben Segment | Heuristik, gezählt |  | 28 |
 
 ## Kernaussagen
 
@@ -172,6 +172,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Daten-WG Deep Dive Financial Reporting - part 6](https://www.youtube.com/watch?v=bt81POE-9Ig) | 2025-08-01 | kernaussagen+zeitstempel | [11:42](https://www.youtube.com/watch?v=bt81POE-9Ig&t=702s) · [14:57](https://www.youtube.com/watch?v=bt81POE-9Ig&t=897s) · [16:43](https://www.youtube.com/watch?v=bt81POE-9Ig&t=1003s) |
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Wichtig%3A%20RLS%20gilt%20nur%20f%C3%BCr%20Viewer) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Storage%20Engine%20vs.%20Formula%20Engine) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Optimierungs-Checkliste) |
 | [Daten-WG Deep Dive Financial Reporting - part 7](https://www.youtube.com/watch?v=232JhS9vbQ0) | 2025-09-01 | kernaussagen+zeitstempel | [01:36](https://www.youtube.com/watch?v=232JhS9vbQ0&t=96s) · [05:24](https://www.youtube.com/watch?v=232JhS9vbQ0&t=324s) · [25:30](https://www.youtube.com/watch?v=232JhS9vbQ0&t=1530s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [15:40](https://www.youtube.com/watch?v=1yuQVABBrNs&t=940s) · [23:46](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1426s) · [25:00](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1500s) |
 | [BI Thinkers Talk nr.83](https://www.youtube.com/watch?v=sR9tv-X0Pd0) | 2026-10-01 | kernaussagen+zeitstempel | [04:50](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=290s) · [31:42](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1902s) · [43:02](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2582s) |
 | [Power BI vs. Qlik](https://www.youtube.com/watch?v=vd1r02bj9Qk) | 2026-01-01 | kernaussagen+zeitstempel | [10:48](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=648s) · [12:25](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=745s) · [15:57](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=957s) |
 | [BI Thinkers Talk - Data Modelling - Fabric Data Days Edition](https://www.youtube.com/watch?v=mUALlPmGcEk) | 2025-11-01 | kernaussagen+zeitstempel | [09:34](https://www.youtube.com/watch?v=mUALlPmGcEk&t=574s) · [17:32](https://www.youtube.com/watch?v=mUALlPmGcEk&t=1052s) · [35:39](https://www.youtube.com/watch?v=mUALlPmGcEk&t=2139s) |
@@ -182,9 +183,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Snippet%20%C2%B7%20Gold-Schicht%20deklarativ%20als%20Materialized%20Lake%20View) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=NotebookUtils%20%E2%80%94%20der%20Werkzeugkasten) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Der%20Vergleich) |
 | [Morally Aligned AI](https://datenwgknowledgekitchen.com/morally_aligned_ai.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/morally_aligned_ai.html) · [Abschnitt](https://datenwgknowledgekitchen.com/morally_aligned_ai.html#:~:text=Das%20Dilemma%20in%20einem%20Satz) · [Abschnitt](https://datenwgknowledgekitchen.com/morally_aligned_ai.html#:~:text=Kulturelle%20Bezugspunkte) |
 | [Daten-WG Thinkers Talk nr.65](https://www.youtube.com/watch?v=Fqt4gP1xB5w) | 2025-07-01 | kernaussagen+zeitstempel | [04:49](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=289s) · [08:08](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=488s) · [11:32](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=692s) |
-| [Aus 126 Folgen wird ein Wissensgraph](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Was%20die%20Heuristik%20schon%20kann%2C%20bevor%20ein%20Modell%20dran%20ist) |
 
-40 von 49 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/performance.json).
+40 von 50 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/performance.json).
 
 ## Hinweise
 

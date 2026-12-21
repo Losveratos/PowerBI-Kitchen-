@@ -3,9 +3,9 @@ id: "topic:mittelstand"
 name: "Mittelstand"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 22
+dokumente: 23
 kernaussagen: 18
 mit_kernaussagen: 12
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/mittelstand.html"
@@ -38,9 +38,9 @@ KMU, mittelständisch, Mittelständler
 | [Microsoft Fabric](microsoft-fabric.md) | Mittelstand und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 8 |
 | [Power BI](power-bi.md) | Mittelstand und Power BI im selben Segment | Heuristik, gezählt |  | 7 |
 | [Open Source](open-source.md) | Mittelstand und Open Source im selben Segment | Heuristik, gezählt |  | 7 |
+| [Excel](excel.md) | Mittelstand und Excel im selben Segment | Heuristik, gezählt |  | 6 |
 | [Governance](governance.md) | Mittelstand und Governance im selben Segment | Heuristik, gezählt |  | 6 |
 | [Fabric Capacity](fabric-capacity.md) | Mittelstand und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 5 |
-| [Excel](excel.md) | Mittelstand und Excel im selben Segment | Heuristik, gezählt |  | 5 |
 | [Sicherheit](sicherheit.md) | Mittelstand und Sicherheit im selben Segment | Heuristik, gezählt |  | 5 |
 | [Warehouse](warehouse.md) | Mittelstand und Warehouse im selben Segment | Heuristik, gezählt |  | 4 |
 | [Schulung](schulung.md) | Mittelstand und Schulung im selben Segment | Heuristik, gezählt |  | 4 |
@@ -92,6 +92,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [10 Jahre BI für alle? Was Power BI wirklich verändert hat](https://www.youtube.com/watch?v=9wl_PLvgvyc) | 2025-08-01 | kernaussagen+zeitstempel | [04:00](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=240s) |
 | [Wie war die Daten-WG? (2025, Teil 2)](https://www.youtube.com/watch?v=XxPFAQfLyuA) | 2025-04-01 | kernaussagen+zeitstempel | [11:18](https://www.youtube.com/watch?v=XxPFAQfLyuA&t=678s) |
 | [Daten-WG Life-Update \| Fabric Architekturen](https://www.youtube.com/watch?v=J-lN5JN-F5I) | 2026-08-01 | kernaussagen+zeitstempel | [07:50](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=470s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [39:20](https://www.youtube.com/watch?v=1yuQVABBrNs&t=2360s) |
 | [Microsoft Fabric — braucht das wirklich jemand?](https://www.youtube.com/watch?v=mTVeZzshLzE) | — | kernaussagen+zeitstempel | [10:01](https://www.youtube.com/watch?v=mTVeZzshLzE&t=601s) |
 | [BI Thinkers Talk nr.64](https://www.youtube.com/watch?v=4VVNDNusq4U) | 2025-07-01 | kernaussagen+zeitstempel | [48:17](https://www.youtube.com/watch?v=4VVNDNusq4U&t=2897s) |
 | [BI Thinkers Talk nr.81](https://www.youtube.com/watch?v=QzpefiJPU08) | 2026-09-01 | kernaussagen+zeitstempel | [47:46](https://www.youtube.com/watch?v=QzpefiJPU08&t=2866s) |

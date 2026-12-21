@@ -3,9 +3,9 @@ id: "tool:sql-server"
 name: "SQL Server"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 13
+dokumente: 14
 kernaussagen: 6
 mit_kernaussagen: 5
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html"
@@ -29,7 +29,7 @@ T-SQL, MSSQL
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [SQL](sql.md) | SQL Server und SQL im selben Segment | Heuristik, gezählt |  | 49 |
+| [SQL](sql.md) | SQL Server und SQL im selben Segment | Heuristik, gezählt |  | 52 |
 | [Microsoft Fabric](microsoft-fabric.md) | SQL Server und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 21 |
 | [Warehouse](warehouse.md) | SQL Server und Warehouse im selben Segment | Heuristik, gezählt |  | 17 |
 | [Lakehouse](lakehouse.md) | SQL Server und Lakehouse im selben Segment | Heuristik, gezählt |  | 16 |
@@ -39,11 +39,11 @@ T-SQL, MSSQL
 | [Data Pipeline](data-pipeline.md) | SQL Server und Data Pipeline im selben Segment | Heuristik, gezählt |  | 10 |
 | [Power Query](power-query.md) | SQL Server und Power Query im selben Segment | Heuristik, gezählt |  | 9 |
 | [Echtzeit](echtzeit.md) | SQL Server und Echtzeit im selben Segment | Heuristik, gezählt |  | 9 |
+| [Performance](performance.md) | SQL Server und Performance im selben Segment | Heuristik, gezählt |  | 8 |
 | [Delta Lake](delta-lake.md) | SQL Server und Delta Lake im selben Segment | Heuristik, gezählt |  | 8 |
 | [Spark](spark.md) | SQL Server und Spark im selben Segment | Heuristik, gezählt |  | 8 |
 | [Reporting](reporting.md) | SQL Server und Reporting im selben Segment | Heuristik, gezählt |  | 8 |
 | [Dataflow](dataflow.md) | SQL Server und Dataflow im selben Segment | Heuristik, gezählt |  | 7 |
-| [Performance](performance.md) | SQL Server und Performance im selben Segment | Heuristik, gezählt |  | 7 |
 
 ## Kernaussagen
 
@@ -64,6 +64,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | --- | --- | --- | --- |
 | [Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric \| Fabric Tutorial](https://www.youtube.com/watch?v=5HhNQZlB-1E) | 2025-12-01 | kernaussagen+zeitstempel | [00:41](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=41s) · [01:15](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=75s) · [07:20](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=440s) |
 | [Why Passion Beats Niche](https://www.youtube.com/watch?v=ihi7UiJ_TtQ) | 2025-09-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=0s) · [04:38](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=278s) · [25:05](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1505s) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [10:59](https://www.youtube.com/watch?v=1yuQVABBrNs&t=659s) · [17:11](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1031s) · [20:36](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1236s) |
 | [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Das%20%E2%80%9EOne%20Copy%22-Prinzip) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Warehouse) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20ist%20das%3F) |
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [13:46](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=826s) · [31:45](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=1905s) |
 | [Metadaten als Superkraft](https://www.youtube.com/watch?v=UUlPoJOhco8) | — | kernaussagen+zeitstempel | [01:34](https://www.youtube.com/watch?v=UUlPoJOhco8&t=94s) |

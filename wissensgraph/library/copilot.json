@@ -4,13 +4,13 @@
  "typ": "tool",
  "slug": "copilot",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/copilot.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/copilot.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/copilot.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/copilot.json",
- "dokumente_gesamt": 64,
+ "dokumente_gesamt": 65,
  "kernaussagen_gesamt": 54,
  "mit_kernaussagen": 26,
  "aliase": [
@@ -77,7 +77,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 102,
+   "gemeinsame_segmente": 104,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -86,7 +86,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 77,
+   "gemeinsame_segmente": 78,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -95,7 +95,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 67,
+   "gemeinsame_segmente": 68,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -884,21 +884,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-schnellstart_en",
-   "titel": "ChartKitchen byDatenWG — Quick Start",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.2,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:chartkitchen-schnellstart",
    "titel": "ChartKitchen byDatenWG: Schnellstart",
    "datum": "2026-07-15",
@@ -909,6 +894,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=F%C3%BCr%20KI-Agenten%3A%20der%20Agent-Guide",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-schnellstart_en",
+   "titel": "ChartKitchen byDatenWG — Quick Start",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.2,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide",
      "sekunde": null
     }
    ]
@@ -1425,6 +1425,26 @@
      "label": "32:58",
      "url": "https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=1978s",
      "sekunde": 1978
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.065,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "43:35",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2615s",
+     "sekunde": 2615
+    },
+    {
+     "label": "46:52",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2812s",
+     "sekunde": 2812
     }
    ]
   },

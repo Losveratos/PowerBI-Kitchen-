@@ -4,13 +4,13 @@
  "typ": "thema",
  "slug": "performance",
  "stand": "2026-12-21",
- "build": "20261221-1535",
+ "build": "20261221-1811",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/performance.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/performance.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/performance.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/performance.json",
- "dokumente_gesamt": 49,
+ "dokumente_gesamt": 50,
  "kernaussagen_gesamt": 84,
  "mit_kernaussagen": 41,
  "aliase": [
@@ -36,7 +36,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 104,
+   "gemeinsame_segmente": 105,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -45,9 +45,18 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 74,
+   "gemeinsame_segmente": 75,
    "beleg": "",
    "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 60,
+   "beleg": "",
+   "datei": "visualisierung.md"
   },
   {
    "id": "topic:ki",
@@ -57,15 +66,6 @@
    "gemeinsame_segmente": 59,
    "beleg": "",
    "datei": "ki.md"
-  },
-  {
-   "id": "topic:visualisierung",
-   "name": "Visualisierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 59,
-   "beleg": "",
-   "datei": "visualisierung.md"
   },
   {
    "id": "tool:dax",
@@ -90,7 +90,7 @@
    "name": "Datenmodellierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 39,
+   "gemeinsame_segmente": 40,
    "beleg": "",
    "datei": "datenmodellierung.md"
   },
@@ -113,6 +113,15 @@
    "datei": "refresh.md"
   },
   {
+   "id": "tool:sql",
+   "name": "SQL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 36,
+   "beleg": "",
+   "datei": "sql.md"
+  },
+  {
    "id": "tool:direct-lake",
    "name": "Direct Lake",
    "kantentyp": "ko-vorkommen",
@@ -120,15 +129,6 @@
    "gemeinsame_segmente": 35,
    "beleg": "",
    "datei": "direct-lake.md"
-  },
-  {
-   "id": "tool:sql",
-   "name": "SQL",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 35,
-   "beleg": "",
-   "datei": "sql.md"
   },
   {
    "id": "tool:directquery",
@@ -144,18 +144,18 @@
    "name": "Excel",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 29,
+   "gemeinsame_segmente": 31,
    "beleg": "",
    "datei": "excel.md"
   },
   {
-   "id": "tool:power-bi-desktop",
-   "name": "Power BI Desktop",
+   "id": "tool:warehouse",
+   "name": "Warehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 28,
    "beleg": "",
-   "datei": "power-bi-desktop.md"
+   "datei": "warehouse.md"
   }
  ],
  "kernaussagen": [
@@ -1629,6 +1629,31 @@
      "label": "25:30",
      "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1530s",
      "sekunde": 1530
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.161,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "15:40",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=940s",
+     "sekunde": 940
+    },
+    {
+     "label": "23:46",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1426s",
+     "sekunde": 1426
+    },
+    {
+     "label": "25:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1500s",
+     "sekunde": 1500
     }
    ]
   },

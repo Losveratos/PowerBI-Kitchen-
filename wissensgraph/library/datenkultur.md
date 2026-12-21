@@ -3,11 +3,11 @@ id: "topic:datenkultur"
 name: "Datenkultur"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 10
-kernaussagen: 47
-mit_kernaussagen: 19
+kernaussagen: 51
+mit_kernaussagen: 20
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenkultur.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenkultur.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/datenkultur.md"
@@ -73,6 +73,10 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Empfehlung | Mensch bleiben, wenn Power BI geht | 2025-11 | 39:13 | auf die Sekunde | Gesparte Arbeitszeit durch KI soll nach Stefan Werner für kontinuierliche Weiterbildung genutzt werden, und er würde das von Mitarbeitenden erwarten. | [▶](https://www.youtube.com/watch?v=iB4vHRvaErE&t=2353s) |
 | Meinung | Datenmodellierung ist Governance | 2025-11 | 42:24 | auf die Sekunde | Datenmodellierung ist oft gar nicht so technisch, sondern ein Kommunikations- und Organisationsthema. | [▶](https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=2544s) |
 | Meinung | Mensch bleiben, wenn Power BI geht | 2025-11 | 45:25 | auf die Sekunde | KI- und Digitalisierungsprojekte scheitern laut Stefan Werner häufig am inneren Widerstand der Beschäftigten, die für sich keinen Mehrwert sehen. | [▶](https://www.youtube.com/watch?v=iB4vHRvaErE&t=2725s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 02:13 | auf die Sekunde | Für Alexander Arvidsson geht es bei Daten und Power BI nicht um das Werkzeug, sondern um die Menschen. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=133s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 04:46 | auf die Sekunde | Daten erzählen laut Alexander Arvidsson keine Geschichte, die der Erzähler nicht erzählen wollte. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=286s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 13:30 | auf die Sekunde | Der Wunsch nach Tabellen statt Grafiken hängt für Alexander Arvidsson mit fehlendem Vertrauen in die Daten zusammen. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=810s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 32:12 | auf die Sekunde | Governance bedeutet Befähigung; wird sie als Hindernis erlebt, wurde sie nach Alexander Arvidssons Ansicht falsch implementiert. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1932s) |
 | Empfehlung | 10 Jahre BI für alle? Was Power BI wirklich verändert hat | 2025-08 | 20:47 | auf die Sekunde | Es soll keine Trennung mehr zwischen IT und Fachabteilungen geben, beide Bereiche müssen enger verzahnt zusammenarbeiten. | [▶](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1247s) |
 | Meinung | 10 Jahre BI für alle? Was Power BI wirklich verändert hat | 2025-08 | 28:45 | auf die Sekunde | Self-Service braucht neben dem Werkzeug auch eine Selbstbedienungskultur, die in der Organisation tatsächlich gelebt wird. | [▶](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1725s) |
 | Meinung | 10 Jahre Power BI | 2025-07 | 1:13:50 | Abschnittsanfang | Nach Einschätzung eines Sprechers hat die COVID-19-Pandemie die Akzeptanz von Power BI in Unternehmen deutlich erhöht, weil öffentliche Dashboards wie das des RKI den Nutzen von Datenvisualisierung sichtbar machten. | [▶](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=4430s) |

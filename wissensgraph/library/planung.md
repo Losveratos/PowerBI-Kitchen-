@@ -3,11 +3,11 @@ id: "topic:planung"
 name: "Planung"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 68
-kernaussagen: 49
-mit_kernaussagen: 14
+dokumente: 69
+kernaussagen: 50
+mit_kernaussagen: 15
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/planung.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/planung.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/planung.md"
@@ -22,7 +22,7 @@ aliase:
 
 # Planung
 
-Das neue Planning-Feature, ehemals Lumel bzw. Inforiver, ist jetzt direkt in Microsoft Fabric integriert und benötigt keine zusätzliche Lizenz, sondern nur Fabric-Kapazität. (Stand 2026-03) Beim Anlegen eines Planning-Objekts wird automatisch eine Fabric SQL-Datenbank erstellt. (Stand 2026-03) Row-Level Security für Planning-Objekte greift über das zugrunde liegende Semantic Model, das für den Zugriff genutzt wird. (Stand 2026-03)
+Je nach Lösung wird zusätzlich eine Fabric-Lizenz für Planning und möglicherweise Visuals von Drittanbietern benötigt. (Stand 2026-10) Das neue Planning-Feature, ehemals Lumel bzw. Inforiver, ist jetzt direkt in Microsoft Fabric integriert und benötigt keine zusätzliche Lizenz, sondern nur Fabric-Kapazität. (Stand 2026-03) Beim Anlegen eines Planning-Objekts wird automatisch eine Fabric SQL-Datenbank erstellt. (Stand 2026-03)
 
 ## Aliase
 
@@ -37,13 +37,13 @@ Planning, Forecast, Budget, Plan, Planwerte
 | [Semantic Model](semantic-model.md) | Planung setzt-voraus Semantic Model | automatisch extrahiert, Quellenstelle vorhanden | „muss ich ja schon die Zieltabellen einbinden und Bedarf auch ein bisschen mehr, also Datenmodellierung“ (Fabric Planning unboxing, 2026-03) | 16 |
 | [Fabric Capacity](fabric-capacity.md) | Planung setzt-voraus Fabric Capacity | automatisch extrahiert, Quellenstelle vorhanden | „Wichtig ist, muss eine Fabric Kapazität sein.“ (BI Thinkers Talk nr.81, 2026-09) | 29 |
 | [Reporting](reporting.md) | Planung und Reporting im selben Segment | Heuristik, gezählt |  | 129 |
-| [Visualisierung](visualisierung.md) | Planung und Visualisierung im selben Segment | Heuristik, gezählt |  | 110 |
+| [Visualisierung](visualisierung.md) | Planung und Visualisierung im selben Segment | Heuristik, gezählt |  | 111 |
 | [IBCS](ibcs.md) | Planung und IBCS im selben Segment | Heuristik, gezählt |  | 106 |
-| [Power BI](power-bi.md) | Planung und Power BI im selben Segment | Heuristik, gezählt |  | 76 |
-| [Microsoft Fabric](microsoft-fabric.md) | Planung und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 75 |
+| [Power BI](power-bi.md) | Planung und Power BI im selben Segment | Heuristik, gezählt |  | 77 |
+| [Microsoft Fabric](microsoft-fabric.md) | Planung und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 76 |
 | [KI](ki.md) | Planung und KI im selben Segment | Heuristik, gezählt |  | 38 |
 | [Excel](excel.md) | Planung und Excel im selben Segment | Heuristik, gezählt |  | 32 |
-| [Lizenzen](lizenzen.md) | Planung und Lizenzen im selben Segment | Heuristik, gezählt |  | 30 |
+| [Lizenzen](lizenzen.md) | Planung und Lizenzen im selben Segment | Heuristik, gezählt |  | 31 |
 | [Daten-WG](daten-wg.md) | Planung und Daten-WG im selben Segment | Heuristik, gezählt |  | 27 |
 | [SQL](sql.md) | Planung und SQL im selben Segment | Heuristik, gezählt |  | 26 |
 | [DAX](dax.md) | Planung und DAX im selben Segment | Heuristik, gezählt |  | 26 |
@@ -54,6 +54,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:18 | auf die Sekunde | Je nach Lösung wird zusätzlich eine Fabric-Lizenz für Planning und möglicherweise Visuals von Drittanbietern benötigt. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=18s) |
 | Fakt | BI Thinkers Talk nr.82 | 2026-09 | 22:04 | auf die Sekunde | Wird die Fabric-Kapazität heruntergefahren, wird das laufende Fabric Planning für die restlichen 30 Tage komplett abgerechnet. | [▶](https://www.youtube.com/watch?v=xVdorwCzKI8&t=1324s) |
 | Fakt | BI Thinkers Talk nr.82 | 2026-09 | 25:03 | auf die Sekunde | Im geschilderten Fall (ein Stakeholder auf einer F2) führte das Herunterfahren zu einer Abrechnung von im Grunde rund 20 Euro, obwohl der Ausreißer in der Capacity-Metrics-App dramatisch aussah. | [▶](https://www.youtube.com/watch?v=xVdorwCzKI8&t=1503s) |
 | Fakt | BI Thinkers Talk nr.82 | 2026-09 | 26:22 | auf die Sekunde | Nach Informationen von Khalid laufen die 30 Tage Planning-Abrechnung beim Pausieren und erneuten Starten der Kapazität weiter und beginnen nicht neu. | [▶](https://www.youtube.com/watch?v=xVdorwCzKI8&t=1582s) |
@@ -108,6 +109,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
+| [#015 · Daten in Power BI eingeben und speichern? So geht Writeback!](https://www.youtube.com/watch?v=d1RaD9wZRCM) | 2026-10-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=1s) |
 | [#004 · Bidirektionale Filterung? Meistens ein Fehler!](https://www.youtube.com/watch?v=WLiGuGjE5m8) | 2026-07-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=WLiGuGjE5m8&t=0s) |
 | [Sankey trifft IBCS-Wasserfall](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html) | 2026-10-29 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Wie%20viel%3A%20%2Ader%20Wasserfall%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Wohin%3A%20%2Ader%20Sankey%2A) |
 | [Sankey meets the IBCS waterfall](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html) | 2026-10-29 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=How%20much%3A%20%2Athe%20waterfall%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post_en.html#:~:text=Where%20to%3A%20%2Athe%20Sankey%2A) |
@@ -118,8 +120,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Finance Reporting in Power BI: One Model, Three Visual Stacks Compared](https://datenwgknowledgekitchen.com/talks/budapest-bi26/) | 2026-11-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Actual.%20Then%20compared%20to%20something.) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Currency%3A%20compute%20local%2C%20translate%20after) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=A%20generated%20group%2C%20reconciled%20to%20the%20cent) |
 | [Data Projects like Iron Man [AI dubbed]](https://www.youtube.com/watch?v=svytHaNMTf0) | 2025-04-01 | nur-zeitstempel | [01:33](https://www.youtube.com/watch?v=svytHaNMTf0&t=93s) · [06:13](https://www.youtube.com/watch?v=svytHaNMTf0&t=373s) · [07:49](https://www.youtube.com/watch?v=svytHaNMTf0&t=469s) |
 | [IBCS-Berichte in Power BI: Standard statt Bauchgefühl](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=IBCS-Berichte%20in%20Power%20BI%3A%20Standard%20statt%20Bauchgef%C3%BChl%20im%20Reporting) · [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Was%20hinter%20IBCS%20steckt%20%E2%80%94%20und%20warum%20Controlling-Teams%20darauf%20schw%C3%B6ren) · [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Wie%20das%20konkret%20aussieht%3A%20vier%20Beispiele%20aus%20der%20Praxis) |
-| [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20wir%20%2Agebaut%20haben%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20wir%20auf%20%2AStandards%2A%20setzen) |
 | [Fabric Apps on Power BI's Home Turf: Sales and Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20we%20%2Abuilt%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Why%20we%20rely%20on%20%2Astandards%2A) |
+| [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20wir%20%2Agebaut%20haben%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20wir%20auf%20%2AStandards%2A%20setzen) |
 | [Zwei Zeilen, und Claude baut Bericht und App: dwg als Plugin für Claude Code](https://datenwgknowledgekitchen.com/dwg-plugin-post.html) | 2026-12-11 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Die%20Werkzeugkette) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Die%20Werkzeugkette) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Warum%20ein%20Plugin) |
 | [BI Thinkers Talk nr.81](https://www.youtube.com/watch?v=QzpefiJPU08) | 2026-09-01 | kernaussagen+zeitstempel | [49:21](https://www.youtube.com/watch?v=QzpefiJPU08&t=2961s) · [54:19](https://www.youtube.com/watch?v=QzpefiJPU08&t=3259s) · [55:55](https://www.youtube.com/watch?v=QzpefiJPU08&t=3355s) |
 | [Business Chart Builder: How-to und Live-Beispiele](https://datenwgknowledgekitchen.com/business-chart-builder-anleitung.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/business-chart-builder-anleitung.html#:~:text=Abweichungen%20%26%20Szenarien%20%E2%80%94%20das%20Herzst%C3%BCck) · [Abschnitt](https://datenwgknowledgekitchen.com/business-chart-builder-anleitung.html#:~:text=Neu%20%E2%80%94%20inspiriert%20von%20der%20FT%20Visual%20Vocabulary) · [Abschnitt](https://datenwgknowledgekitchen.com/business-chart-builder-anleitung.html#:~:text=Export%20%E2%80%94%20der%20eigentliche%20Trick) |
@@ -147,9 +149,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Zehn Tage bis zum marktfähigen Stand (Langfassung)](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=4%20%C2%B7%20Der%20Kostenhebel%20%E2%80%94%20bewusst%20kein%20%E2%80%9EROI%22) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=12%20%C2%B7%20Was%20das%20f%C3%BCr%20Unternehmen%20bedeuten%20kann) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=B.4%20Zeitsch%C3%A4tzung%20klassischer%20Entwicklung%20%E2%80%94%20mit%20Quellen) |
 | [Wie war die Daten-WG 2025? (Teil 1)](https://www.youtube.com/watch?v=aEXtFWW-pmo) | 2025-05-01 | kernaussagen+zeitstempel | [24:41](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1481s) · [32:39](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1959s) |
 | [Power BI Update September 2025](https://www.youtube.com/watch?v=6gQiIbyhWEc) | 2025-09-01 | nur-zeitstempel | [11:14](https://www.youtube.com/watch?v=6gQiIbyhWEc&t=674s) |
-| [BI Thinkers Talk nr.83](https://www.youtube.com/watch?v=sR9tv-X0Pd0) | 2026-10-01 | kernaussagen+zeitstempel | [25:00](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1500s) · [55:24](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=3324s) · [57:04](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=3424s) |
 
-40 von 68 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/planung.json).
+40 von 69 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/planung.json).
 
 ## Hinweise
 

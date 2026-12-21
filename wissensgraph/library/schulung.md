@@ -3,11 +3,11 @@ id: "topic:schulung"
 name: "Schulung"
 typ: thema
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 50
-kernaussagen: 37
-mit_kernaussagen: 20
+dokumente: 51
+kernaussagen: 38
+mit_kernaussagen: 21
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/schulung.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/schulung.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/schulung.md"
@@ -33,17 +33,17 @@ Training, Enablement, Lernen, Schulungen, Workshop, Trainings
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Power BI](power-bi.md) | Schulung und Power BI im selben Segment | Heuristik, gezählt |  | 63 |
-| [Microsoft Fabric](microsoft-fabric.md) | Schulung und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 46 |
+| [Power BI](power-bi.md) | Schulung und Power BI im selben Segment | Heuristik, gezählt |  | 65 |
+| [Microsoft Fabric](microsoft-fabric.md) | Schulung und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 47 |
 | [Reporting](reporting.md) | Schulung und Reporting im selben Segment | Heuristik, gezählt |  | 35 |
 | [Visualisierung](visualisierung.md) | Schulung und Visualisierung im selben Segment | Heuristik, gezählt |  | 35 |
+| [KI](ki.md) | Schulung und KI im selben Segment | Heuristik, gezählt |  | 33 |
 | [Daten-WG](daten-wg.md) | Schulung und Daten-WG im selben Segment | Heuristik, gezählt |  | 33 |
-| [KI](ki.md) | Schulung und KI im selben Segment | Heuristik, gezählt |  | 32 |
+| [Performance](performance.md) | Schulung und Performance im selben Segment | Heuristik, gezählt |  | 20 |
 | [DAX](dax.md) | Schulung und DAX im selben Segment | Heuristik, gezählt |  | 20 |
+| [Datenmodellierung](datenmodellierung.md) | Schulung und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 20 |
 | [Lizenzen](lizenzen.md) | Schulung und Lizenzen im selben Segment | Heuristik, gezählt |  | 19 |
-| [Datenmodellierung](datenmodellierung.md) | Schulung und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 19 |
-| [Performance](performance.md) | Schulung und Performance im selben Segment | Heuristik, gezählt |  | 18 |
-| [Copilot](copilot.md) | Schulung und Copilot im selben Segment | Heuristik, gezählt |  | 17 |
+| [Copilot](copilot.md) | Schulung und Copilot im selben Segment | Heuristik, gezählt |  | 18 |
 | [Fabric Capacity](fabric-capacity.md) | Schulung und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 16 |
 | [Community](community.md) | Schulung und Community im selben Segment | Heuristik, gezählt |  | 15 |
 | [SQL](sql.md) | Schulung und SQL im selben Segment | Heuristik, gezählt |  | 14 |
@@ -72,6 +72,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Meinung | Boring Charts, Better Insights | 2025-10 | 38:39 | auf die Sekunde | In ihrem Kurs vermittelt Lonneke Opsteegh die Gründe für Designentscheidungen statt Klickanleitungen, damit sich die Prinzipien auch in PowerPoint oder anderen Werkzeugen anwenden lassen. | [▶](https://www.youtube.com/watch?v=inko8wG9jlY&t=2319s) |
 | Meinung | Why Passion Beats Niche | 2025-09 | 12:09 | auf die Sekunde | Brian Bønk nutzt als tägliche Devise, jeden Tag nur 1 % besser zu werden, weil sich das über ein Jahr aufsummiert. | [▶](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=729s) |
 | Empfehlung | Why Passion Beats Niche | 2025-09 | 14:20 | auf die Sekunde | Beim Lösen von Problemen will Brian Bønk nicht nur die Lösung per Suchmaschine finden, sondern verstehen, warum sie funktioniert, um sie auf ähnliche Probleme zu übertragen. | [▶](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=860s) |
+| Meinung | From Oracle to Empathy | 2025-09 | 24:15 | auf die Sekunde | Beim Lernen soll Software laut Alexander Arvidsson anleiten, sodass man Wissen genau dann erwirbt, wenn man es braucht, statt vorab Theorie zu pauken. | [▶](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1455s) |
 | Fakt | Daten-WG Deep Dive Financial Reporting - part 7 | 2025-09 | 26:02 | auf die Sekunde | In Schulungen für Fachbereiche lernen Teilnehmende, mit ChatGPT aus M-Code Notebooks zu erstellen, um bei größeren Unternehmen Kapazität zu sparen. | [▶](https://www.youtube.com/watch?v=232JhS9vbQ0&t=1562s) |
 | Empfehlung | Von Patronen zu Prozessen (nur Ton) | 2025-07 | 20:03 | auf die Sekunde | AXRO will ein Center of Excellence etablieren, das bei Entwicklungen den Hut aufbehält, und KI-Wissen trotzdem im Unternehmen streuen. | [▶](https://www.youtube.com/watch?v=s3CveEVoDvo&t=1203s) |
 | Empfehlung | Von Patronen zu Prozessen (nur Ton) | 2025-07 | 21:08 | auf die Sekunde | Der Ansatz bei AXRO lautet, Wissen zu verteilen, die Entwicklung aber gemeinsam mit dem Fachbereich zu machen. | [▶](https://www.youtube.com/watch?v=s3CveEVoDvo&t=1268s) |
@@ -112,6 +113,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Metadaten als Superkraft](https://www.youtube.com/watch?v=UUlPoJOhco8) | — | kernaussagen+zeitstempel | [01:34](https://www.youtube.com/watch?v=UUlPoJOhco8&t=94s) · [08:50](https://www.youtube.com/watch?v=UUlPoJOhco8&t=530s) · [15:47](https://www.youtube.com/watch?v=UUlPoJOhco8&t=947s) |
 | [Power BI Update Juni 2025](https://www.youtube.com/watch?v=LnNoXBIG7Lc) | 2025-06-01 | nur-zeitstempel | [02:30](https://www.youtube.com/watch?v=LnNoXBIG7Lc&t=150s) |
 | [IBCS-Berichte in Power BI: Standard statt Bauchgefühl](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Wo%20IBCS%20an%20Grenzen%20st%C3%B6%C3%9Ft) · [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=3.%20Eigene%20Visuals%3A%20Deneb%20oder%20ein%20ma%C3%9Fgeschneidertes%20.pbiviz) |
+| [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [06:00](https://www.youtube.com/watch?v=1yuQVABBrNs&t=360s) · [22:13](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1333s) · [23:46](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1426s) |
 | [Daten-WG 2026 Lineup](https://www.youtube.com/watch?v=AX7b8_aNekw) | 2026-05-01 | kernaussagen+zeitstempel | [02:51](https://www.youtube.com/watch?v=AX7b8_aNekw&t=171s) · [04:01](https://www.youtube.com/watch?v=AX7b8_aNekw&t=241s) · [14:02](https://www.youtube.com/watch?v=AX7b8_aNekw&t=842s) |
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [15:33](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=933s) · [17:12](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=1032s) · [29:59](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=1799s) |
 | [GxP Talk - KI im regulierten Umfeld?](https://www.youtube.com/watch?v=XtH4JqTwaqM) | 2026-05-01 | kernaussagen+zeitstempel | [42:11](https://www.youtube.com/watch?v=XtH4JqTwaqM&t=2531s) · [48:52](https://www.youtube.com/watch?v=XtH4JqTwaqM&t=2932s) · [55:31](https://www.youtube.com/watch?v=XtH4JqTwaqM&t=3331s) |
@@ -136,9 +138,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Ein CRM bauen mit Fabric Apps, inklusive MCP für Claude](https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de) | 2026-12-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Produktkatalog%20und%20Events%20geh%C3%B6ren%20ins%20selbe%20CRM) |
 | [Unboxing MCP Server for Power BI Modelling](https://www.youtube.com/watch?v=iinfiHxznOU) | 2025-12-01 | kernaussagen+zeitstempel | [43:00](https://www.youtube.com/watch?v=iinfiHxznOU&t=2580s) · [52:39](https://www.youtube.com/watch?v=iinfiHxznOU&t=3159s) |
 | [BI Thinkers Talk nr.68](https://www.youtube.com/watch?v=VD1N68Fhoco) | 2025-10-01 | kernaussagen+zeitstempel | [46:52](https://www.youtube.com/watch?v=VD1N68Fhoco&t=2812s) · [1:01:04](https://www.youtube.com/watch?v=VD1N68Fhoco&t=3664s) |
-| [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Workload-Landkarte%20%28Stand%20November%202026%29) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20wichtigsten%20Regeln%20%28Stand%20November%202026%29) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Medallion%3A%20Bronze%20%C2%B7%20Silber%20%C2%B7%20Gold) |
 
-40 von 50 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/schulung.json).
+40 von 51 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/schulung.json).
 
 ## Hinweise
 

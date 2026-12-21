@@ -3,7 +3,7 @@ id: "tool:notebook"
 name: "Notebook"
 typ: tool
 stand: "2026-12-21"
-build: "20261221-1535"
+build: "20261221-1811"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 53
 kernaussagen: 57
@@ -114,8 +114,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
 | [SSIS Integration Services: Microsoft Fabric Notebook per REST API starten](https://www.youtube.com/watch?v=NvtZ-ehiTrg) | 2026-02-01 | kernaussagen+zeitstempel | [02:19](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=139s) · [05:39](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=339s) · [06:11](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=371s) |
-| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant) |
 | [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant) |
+| [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant) |
 | [Daten-WG BI Thinkers Talk nr.66](https://www.youtube.com/watch?v=DQENmzAkNqw) | 2025-08-01 | kernaussagen+zeitstempel | [01:48](https://www.youtube.com/watch?v=DQENmzAkNqw&t=108s) · [03:25](https://www.youtube.com/watch?v=DQENmzAkNqw&t=205s) · [04:56](https://www.youtube.com/watch?v=DQENmzAkNqw&t=296s) |
 | [BI Thinkers Talk n.72](https://www.youtube.com/watch?v=luk4S4ukKmg) | 2026-01-01 | kernaussagen+zeitstempel | [37:07](https://www.youtube.com/watch?v=luk4S4ukKmg&t=2227s) · [38:43](https://www.youtube.com/watch?v=luk4S4ukKmg&t=2323s) · [43:49](https://www.youtube.com/watch?v=luk4S4ukKmg&t=2629s) |
 | [Starting with Microsft Fabric the Skills you need](https://www.youtube.com/watch?v=m3xNYfVih0Q) | 2024-08-01 | kernaussagen+zeitstempel | [16:07](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=967s) · [17:44](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1064s) · [25:34](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1534s) |
@@ -127,8 +127,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [More than PBIX](https://www.youtube.com/watch?v=c90oD4zR1Aw) | 2025-12-01 | kernaussagen+zeitstempel | [17:40](https://www.youtube.com/watch?v=c90oD4zR1Aw&t=1060s) · [19:13](https://www.youtube.com/watch?v=c90oD4zR1Aw&t=1153s) · [20:52](https://www.youtube.com/watch?v=c90oD4zR1Aw&t=1252s) |
 | [Fabric Workload Demo mit Alexander Korn und Lukasz Obst](https://www.youtube.com/watch?v=e50qKdVn-24) | 2026-08-01 | kernaussagen+zeitstempel | [13:04](https://www.youtube.com/watch?v=e50qKdVn-24&t=784s) · [18:59](https://www.youtube.com/watch?v=e50qKdVn-24&t=1139s) · [24:39](https://www.youtube.com/watch?v=e50qKdVn-24&t=1479s) |
 | [BI Thinkers Talk n.74](https://www.youtube.com/watch?v=rWE0gMx7v7I) | 2026-03-01 | kernaussagen+zeitstempel | [39:06](https://www.youtube.com/watch?v=rWE0gMx7v7I&t=2346s) · [41:00](https://www.youtube.com/watch?v=rWE0gMx7v7I&t=2460s) · [1:16:34](https://www.youtube.com/watch?v=rWE0gMx7v7I&t=4594s) |
-| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
+| [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
 | [Power BI-Teams werden Fabric-Datendienstleister](https://www.youtube.com/watch?v=YzfcMurbWNc) | — | kernaussagen+zeitstempel | [13:41](https://www.youtube.com/watch?v=YzfcMurbWNc&t=821s) · [28:09](https://www.youtube.com/watch?v=YzfcMurbWNc&t=1689s) · [29:52](https://www.youtube.com/watch?v=YzfcMurbWNc&t=1792s) |
 | [Daten-WG Life-Update \| Fabric Architekturen](https://www.youtube.com/watch?v=J-lN5JN-F5I) | 2026-08-01 | kernaussagen+zeitstempel | [00:34](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=34s) · [02:11](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=131s) · [10:46](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=646s) |
 | [BI Thinkers Talk nr.67](https://www.youtube.com/watch?v=G8s96sHUHac) | 2025-09-01 | kernaussagen+zeitstempel | [32:47](https://www.youtube.com/watch?v=G8s96sHUHac&t=1967s) · [34:48](https://www.youtube.com/watch?v=G8s96sHUHac&t=2088s) · [42:46](https://www.youtube.com/watch?v=G8s96sHUHac&t=2566s) |
