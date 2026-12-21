@@ -31,7 +31,7 @@ THEME_OF_RULE = {
                           "SEC-NOAUTH", "SEC-REDIRECT")},
     # Datenweg
     **{r: "weg" for r in ("LIN-MISSING-TABLE", "LIN-MISSING-FIELD", "LIN-UNKNOWN-REF", "LIN-NO-MODEL", "LIN-OTHER-SOURCE",
-                          "LIN-LOCAL-DATA", "LIN-NO-RAYFIN", "LIN-NO-QUERY", "LIN-CALCGROUP", "LIN-MDX",
+                          "LIN-LOCAL-DATA", "LIN-NO-RAYFIN", "LIN-NO-QUERY", "LIN-CALCGROUP", "LIN-MDX", "LIN-UNREADABLE",
                           # Herkunft des Modells (0.8)
                           "LIN-SRC-LOCAL", "LIN-SRC-PERSONAL", "LIN-SRC-EMBEDDED", "LIN-SRC-UNKNOWN", "LIN-SRC-EXTERNAL",
                           "LIN-SRC-GEN1")},
@@ -90,23 +90,45 @@ def _color(a: AppResult, f: Finding) -> str | None:
     return "gelb"
 
 
+# Im Tenant-Modus bei jedem Client nicht prüfbar. Steht einmal unter „Abdeckung“ und zählt nicht in den Kacheln.
+SYSTEMIC = {"abfluss": "das Log enthält keine Ergebnismengen",
+            "zuordnung": "Zuordnung nur über den Anwendungsnamen, den der Client selbst meldet"}
+
+
+def systemic(a: AppResult, theme: str, reasons: list[str]) -> bool:
+    """Grau nur aus einem Grund, der für jeden Client aus dem Log gilt?"""
+    return a.origin == "log" and reasons == [SYSTEMIC.get(theme)]
+
+
+def unchecked(a: AppResult) -> list[str]:
+    """Themen, die für diese App nicht prüfbar waren (ohne die systembedingten des Tenant-Modus)."""
+    return [k for k, (state, why) in theme_status(a).items() if state == "grau" and not systemic(a, k, why)]
+
+
 def _grey(a: AppResult) -> dict[str, str]:
     """Gründe, warum ein Thema nicht prüfbar ist."""
     sm = [b for b in a.bindings if b.connector.type == "fabric-semanticmodel"]
     no_model = bool(sm) and all(b.model is None for b in sm)
-    out = {}
+    out = dict(a.meta.get("grey") or {})      # was nicht gelesen werden konnte (rayfin.yml, Modell)
+    if a.origin == "repo" and sm and not no_model and not any(b.queries for b in sm):
+        # keine Abfrage im Code erkannt: nichts gegen das Modell geprüft, also nicht grün
+        out.setdefault("zahl", "keine Abfragen im Code erkannt (entstehen vermutlich zur Laufzeit), nichts gegen das Modell geprüft")
+        out.setdefault("weg", "keine Abfragen im Code erkannt")
     if no_model:
         out["zahl"] = "Modell nicht gefunden, Abfragen nicht gegen das Modell prüfbar"
         out["weg"] = "kein Modell zugeordnet"
         out["rls"] = "Modell nicht gefunden, Rollen unbekannt"
     elif sm and all(getattr(b.model, "roles_unknown", False) for b in sm if b.model is not None):
         out["rls"] = "Rollen des Modells nicht lesbar (nur Leserecht)"
+    if sm and not no_model and all(not b.model.tables for b in sm if b.model is not None):
+        # Scan lieferte nur den Namen (z. B. Admin-API ohne detaillierte Metadaten): nichts geprüft, also nicht grün
+        out.setdefault("zahl", "Modell ohne Tabellen im Scan, Abfragen nicht gegen das Modell prüfbar")
+        out.setdefault("rls", "Modell ohne Tabellen im Scan, Rollen unbekannt")
     if a.origin == "log":
         if not a.queries and a.meta.get("mdx"):
             out["zahl"] = "nur MDX-Abfragen, nicht geprüft"
-        out["abfluss"] = "das Log enthält keine Ergebnismengen"
-        if a.name.startswith("(ohne"):
-            out["zuordnung"] = "Client meldet keinen Anwendungsnamen"
+        out["abfluss"] = SYSTEMIC["abfluss"]
+        out["zuordnung"] = "Client meldet keinen Anwendungsnamen" if a.name.startswith("(ohne") else SYSTEMIC["zuordnung"]
     elif a.rayfin is None:
         out["zuordnung"] = "keine rayfin/rayfin.yml"
     her = a.meta.get("herkunft") or []
@@ -136,8 +158,6 @@ def theme_status(a: AppResult) -> dict[str, tuple[str, list[str]]]:
             head = _group_head(f) or plain(f, a.origin)["head"]
             if head not in hits[theme_of(f)][c]:
                 hits[theme_of(f)][c].append(head)
-    if a.origin == "log":
-        hits["zuordnung"]["gelb"].append("Zuordnung nur über den Anwendungsnamen, den der Client selbst meldet")
     grey = _grey(a)
     out = {}
     for k, _, _ in THEMES:
@@ -158,7 +178,8 @@ def worst_counts(apps: list[AppResult]) -> dict[str, int]:
     Zählsatz und die Kacheln im Kopf, damit beide dasselbe zählen wie die Ampel."""
     out = {s: 0 for s in STATES}
     for a in apps:
-        out[min((v[0] for v in theme_status(a).values()), key=STATE_ORDER.get)] += 1
+        out[min((v[0] for k, v in theme_status(a).items() if not systemic(a, k, v[1])), key=STATE_ORDER.get,
+                default="gruen")] += 1
     return out
 
 
@@ -178,7 +199,8 @@ def count_sentence(apps: list[AppResult], noun: str = "Apps") -> str:
         more = "weitere "
     if c["grau"]:
         parts.append(f"{c['grau']} {more}{verb(c['grau'], 'ist', 'sind')} in mindestens einem Thema nicht prüfbar (?)")
-    parts.append(f"{c['gruen']} {verb(c['gruen'], 'ist', 'sind')} in allen Themen unauffällig (✓)")
+    scope = "in allen prüfbaren Themen" if any(a.origin == "log" for a in apps) else "in allen Themen"
+    parts.append(f"{c['gruen']} {verb(c['gruen'], 'ist', 'sind')} {scope} unauffällig (✓)")
     return ", ".join(parts) + "."
 
 

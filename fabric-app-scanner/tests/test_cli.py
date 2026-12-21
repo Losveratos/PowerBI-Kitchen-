@@ -37,7 +37,7 @@ class Cli(unittest.TestCase):
         rc = cli.main([fixture_repo(self.tmp), "-o", out, "-q"])
         self.assertEqual(rc, 0)
         self.assertEqual(sorted(os.listdir(out)), ["befunde.csv", "befunde.json", "bericht.html", "verlauf.json", "zusammenfassung.md"])
-        with open(os.path.join(out, "befunde.csv"), encoding="utf-8") as fh:
+        with open(os.path.join(out, "befunde.csv"), encoding="utf-8-sig") as fh:
             rows = list(csv.DictReader(fh))
         self.assertEqual(list(rows[0].keys()), export.COLUMNS)
         self.assertIn("QRY-SHADOW", {r["rule"] for r in rows})

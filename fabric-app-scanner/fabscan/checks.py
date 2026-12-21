@@ -64,7 +64,10 @@ class AppResult:
     accepted: list[Finding] = field(default_factory=list)   # bewusst akzeptiert (Ausnahme mit Begründung)
 
     def add(self, *a, **kw):
-        self.findings.append(Finding(*a, **kw))
+        f = Finding(*a, **kw)
+        f.evidence = tsscan.redact(f.evidence)      # zitierte Zeilen nie mit Schlüsseln, Token oder Kennwörtern
+        f.detail = tsscan.redact(f.detail)
+        self.findings.append(f)
 
     def status(self, cat: str | None = None) -> str:
         fs = [f for f in self.findings if cat is None or f.category == cat]
@@ -90,6 +93,11 @@ def _resolve(q: dax.Query, m: Model) -> tuple[int, int]:
         t = m.table(r.table)
         if t and (r.name.lower() in t.columns or r.name.lower() in t.measures):
             ok += 1
+    if not q.refs:                                   # EVALUATE <Tabelle>: der Tabellenname ist der einzige Bezug
+        hit = _BARE.search(dax.mask(q.text).strip())
+        if hit:
+            tot += 1
+            ok += m.table(dax.unquote_table(hit.group(1))) is not None
     return ok, tot
 
 
@@ -265,6 +273,31 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
             app.add("security", "info", "SEC-DATAFILE", f"Datendatei im Repo: {base}", "", t,
                     advice="Prüfen, ob echte Daten enthalten sind.")
 
+    # ---------- Was nicht gelesen werden konnte: nie still übergehen
+    grey = app.meta.setdefault("grey", {})
+    if rf is not None and rf.problem:
+        app.add("lineage", "warn", "LIN-UNREADABLE", "rayfin/rayfin.yml nicht vollständig lesbar",
+                f"{rf.problem}. Konnektoren und Anmeldung der App sind damit nicht sicher erkannt.",
+                os.path.relpath(rf.path, repo_root), 0, rf.problem,
+                "Datei in Block-Schreibweise ohne Anker ablegen oder den Fehler beheben, dann erneut prüfen.")
+        for k, why in (("rls", "rayfin.yml nicht lesbar, Anmeldung der Konnektoren unbekannt"),
+                       ("weg", "rayfin.yml nicht lesbar, Datenquellen unbekannt"),
+                       ("zahl", "rayfin.yml nicht lesbar, Abfragen keinem Modell zuordenbar"),
+                       ("zuordnung", "rayfin.yml nicht lesbar")):
+            grey.setdefault(k, why)
+    for rel, why in app.meta.get("skipped") or []:
+        app.add("lineage", "warn", "LIN-UNREADABLE", "Dateien der App wurden nicht geprüft",
+                "Was fabscan nicht lesen kann, ist nicht geprüft. Das Ergebnis gilt nur für die übrigen Dateien.",
+                rel, 0, why, "Dateien als Text in UTF-8 ablegen; Verknüpfungen nach außen entfernen.")
+    for b in sm_bind:
+        um = getattr(b, "unreadable", None)
+        if um is None:
+            continue
+        for rel, why in um.problems or [(um.path, "keine Tabellen erkannt")]:
+            app.add("lineage", "warn", "LIN-UNREADABLE", f"Semantikmodell „{um.name}“ nicht vollständig lesbar",
+                    "Fehlende Tabellen und Felder lassen sich so nicht beurteilen und werden nicht gemeldet.",
+                    rel, 0, why, "Modell erneut aus Fabric synchronisieren (TMDL) und prüfen, ob die Datei vollständig ist.")
+
     # ---------- Lineage
     if rf is None and app.origin == "repo":
         app.add("lineage", "warn", "LIN-NO-RAYFIN", "Keine rayfin/rayfin.yml gefunden", "Datenquellen der App unbekannt.", app.path)
@@ -280,7 +313,7 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
                     app.add("lineage", "info", "LIN-FULL-TABLE", "Ganze Tabellen werden ungefiltert in den Browser geladen",
                             "Alle Zeilen landen im Browser; bei App-Identität sieht jeder Nutzer alles.", h.file.rel, h.line, h.evidence)
             continue
-        if b.model is None:
+        if b.model is None and getattr(b, "unreadable", None) is None:
             app.add("lineage", "warn", "LIN-NO-MODEL", f"Semantikmodell für „{c.name}“ nicht im Repo",
                     f"itemId {c.item_id}. Abfragen können nicht gegen das Modell geprüft werden.",
                     os.path.relpath(rf.path, repo_root) if rf else "",
@@ -305,10 +338,14 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
                 if r.table is not None:
                     t = m.table(r.table)
                     f, ln = _loc(q, r.line)
+                    if t is None and getattr(b, "unreadable", None) is not None:
+                        continue        # Modell nur teilweise lesbar: fehlende Tabelle nicht der App anlasten
                     if t is None:
                         app.add("lineage", "fail", "LIN-MISSING-TABLE", f"Tabelle „{r.table}“ fehlt im Modell", "", f, ln, q.snippet(r.line))
                         continue
                     mem = t.columns.get(r.name.lower()) or t.measures.get(r.name.lower())
+                    if mem is None and not (t.columns or t.measures) and getattr(b, "unreadable", None) is not None:
+                        continue
                     if mem is None:
                         app.add("lineage", "fail", "LIN-MISSING-FIELD", f"„{r.table}[{r.name}]“ fehlt im Modell",
                                 "Umbenannt oder gelöscht? Die Abfrage schlägt fehl oder liefert leer.", f, ln, q.snippet(r.line))
@@ -374,6 +411,11 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
                     app.add("calc", "warn", "CALC-PROJ", "Berechnete Spalten in der Abfrage statt Modell-Measures",
                             "Ausdrücke in SELECTCOLUMNS/ADDCOLUMNS/SUMMARIZECOLUMNS/ROW: Logik, die im Modell nicht existiert.", f, ln,
                             f'"{p.alias}", {p.expr}', "Als Measure oder berechnete Spalte ins Modell übernehmen.")
+            for pos, expr in _table_ctor(q):
+                f, ln = _loc(q, dax.line_of(q.text, pos))
+                app.add("calc", "warn", "CALC-PROJ", "Berechnete Spalten in der Abfrage statt Modell-Measures",
+                        "Ausdruck im Tabellenkonstruktor { … }: Logik, die im Modell nicht existiert.", f, ln,
+                        _one_line(expr)[:300], "Als Measure oder berechnete Spalte ins Modell übernehmen.")
             for c in q.calls:
                 f, ln = _loc(q, c.line)
                 if c.func in dax.FILTER_OVERRIDES:
@@ -411,15 +453,28 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
                         used_measures.add(r.name.lower())
             raw_projs = [p for q in b.queries for p in q.projections if p.kind == "column"]
             aggs = {c.func for q in b.queries for c in q.calls if c.pos >= q.define_end} & dax.AGGREGATIONS
-            if not used_measures and raw_projs and not aggs:
+            # Rohspalten auch ohne Alias: SUMMARIZECOLUMNS(T[Spalte], …) nur mit Spalten, oder EVALUATE <Tabelle>
+            col_refs = [r for q in b.queries for r in q.refs
+                        if r.table and (t := m.table(r.table)) is not None and r.name.lower() in t.columns
+                        and not q.defined(r.table, r.name)]
+            bare = [q for q in b.queries if _bare_table(q, m)]
+            if not used_measures and (raw_projs or col_refs or bare) and not aggs:
                 app.add("calc", "warn", "CALC-RAW", f"Abfragen liefern Rohzeilen, kein einziges Measure ({m.measure_count} im Modell)",
                         "Summen, Quoten und Abweichungen entstehen damit in der App. Die Kennzahlen-Logik des Modells wird umgangen.",
-                        b.queries[0].source, 0, ", ".join(sorted({p.alias for p in raw_projs})[:20]),
+                        b.queries[0].source, 0,
+                        ", ".join(sorted({p.alias for p in raw_projs} or {f"{r.table}[{r.name}]" for r in col_refs}
+                                         or {f"EVALUATE {_bare_table(q, m)}" for q in bare})[:20]),
                         "Kennzahlen als Measures abfragen (SUMMARIZECOLUMNS mit [Measure]).")
             b.used_measures = used_measures  # type: ignore[attr-defined]
 
     # ---------- Berechnungen im TypeScript
     fields = tsscan.query_fields(app.queries) | {c.lower() for t in app.sql_tables for c in t["columns"]}
+    # EVALUATE <Tabelle>: die Zeilen tragen die Spaltennamen des Modells
+    for b in sm_bind:
+        for q in b.queries if b.model is not None else []:
+            tn = _bare_table(q, b.model)
+            if tn:
+                fields |= set(b.model.table(tn).columns)
     hits = tsscan.calc_hits(files, fields)
     by_file: dict[str, list] = {}
     for h in hits:
@@ -427,11 +482,11 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
     raw_mode = any(f.rule == "CALC-RAW" for f in app.findings)
     for rel, hs in sorted(by_file.items(), key=lambda kv: -len(kv[1])):
         fmt = bool(re.search(r"(?i)format|fmt|i18n|label|axis|scale|layout|render|chart|svg", rel))
-        sev = "info" if fmt else ("warn" if raw_mode else "info")
-        ex = "\n".join(f"{h.line}: {h.evidence[:140]}" for h in hs[:6])
-        flds = sorted({h.extra['field'] for h in hs})
         title = ("Rechnen mit Abfragefeldern im Darstellungscode" if fmt else "Kennzahlen und Abweichungen werden im Browser berechnet")
         for h in hs[:8]:
+            # Summe über Zeilen, Rechnung mit zwei Abfragefeldern oder ein Faktor, der keine Einheit umrechnet: ⚠,
+            # auch wenn die App daneben Measures abfragt. Reine Skalierung (÷ 1000, × 100) bleibt ein Hinweis.
+            sev = "info" if fmt else ("warn" if raw_mode or _real_calc(h.evidence, fields) else "info")
             app.add("calc", sev, "CALC-TS", title,
                     "Darstellungscode (Skalierung, Formatierung), meist unkritisch." if fmt else
                     "Summen, Quoten oder Abweichungen aus Abfragefeldern entstehen im TypeScript, nicht im Modell.",
@@ -503,6 +558,58 @@ def apply_severity(app: AppResult, mapping: dict) -> None:
                           key=lambda x: (SEV_ORDER[x.severity], [c for c, _ in CATEGORIES].index(x.category), x.title))
 
 
+_SCALE = {"1", "2", "10", "100", "1000", "1e3", "1e6", "1e9", "1000000", "1000000000", "0.01", "0.001"}
+
+
+def _real_calc(evidence: str, fields: set) -> bool:
+    """Sieht die Zeile nach einer Kennzahlen-Rechnung aus und nicht nach Skalierung für die Anzeige?"""
+    ev = evidence
+    if re.search(r"\+=|-=|\.reduce\s*\(|\bsum[A-Z]?\w*\s*\(", ev):
+        return True
+    used = {x.lower() for x in re.findall(r"(?:\.|\[\s*['\"](?:[\w À-ÿ']*\[)?)([A-Za-z_]\w*)", ev) if x.lower() in fields}
+    if len(used) >= 2 and re.search(r"[\w\)\]]\s*[/*]\s*[\w\(\[]|[\w\)\]]\s+-\s+[\w\(]", ev):
+        return True
+    nums = re.findall(r"[*/]\s*(\d[\d_.]*(?:e\d+)?)\b", ev) + re.findall(r"\b(\d[\d_.]*(?:e\d+)?)\s*[*/]", ev)
+    return any(n.replace("_", "").rstrip(".").lower() not in _SCALE for n in nums)
+
+
+_CTOR = re.compile(r"(?i)\bEVALUATE\s*\{")
+
+
+def _table_ctor(q: dax.Query) -> list[tuple[int, str]]:
+    """EVALUATE { Ausdruck }: rechnet der Tabellenkonstruktor selbst (Aggregation oder Rechenzeichen)?"""
+    masked, out = dax.mask(q.text), []
+    for hit in _CTOR.finditer(masked):
+        start, depth, end = hit.end(), 1, len(masked)
+        for i in range(start, len(masked)):
+            depth += (masked[i] == "{") - (masked[i] == "}")
+            if depth == 0:
+                end = i
+                break
+        body = masked[start:end]
+        funcs = {x.upper() for x in dax._FUNC.findall(body)}
+        if funcs & dax.AGGREGATIONS or re.search(r"[-+*/]", dax._QREF.sub("", body)):
+            out.append((start, q.text[start:end].strip()))
+    return out
+
+
+_BARE = re.compile(r"(?is)\bEVALUATE\s+('(?:[^']|'')+'|[A-Za-zÀ-ÿ_][\wÀ-ÿ]*)\s*(?:ORDER\s+BY\b.*)?$")
+
+
+def _bare_table(q: dax.Query, m: Model) -> str:
+    """Name der Tabelle, wenn die Abfrage eine ganze Modelltabelle holt (EVALUATE Sales), sonst ""."""
+    hit = _BARE.search(dax.mask(q.text).strip())
+    if not hit:
+        return ""
+    name = hit.group(1).strip("'").replace("''", "'")
+    return name if m.table(name) is not None else ""
+
+
+def _slash(p: str) -> str:
+    """Pfade in Befunden, JSON und CSV immer mit Schrägstrichen, auch unter Windows."""
+    return p.replace("\\", "/") if os.sep == "\\" else p
+
+
 def _one_line(s: str) -> str:
     return re.sub(r"\s+", " ", s.strip())
 
@@ -515,20 +622,31 @@ def scan_app(app_dir: str, repo_root: str, models: list[Model], overrides: dict,
     """visible: feste Filter, die die App laut fabscan.json sichtbar anzeigt (config.VisibleFilter)."""
     name = os.path.basename(app_dir.rstrip("/"))
     rf = rayfin.load(app_dir)
-    app = AppResult(name, os.path.relpath(app_dir, repo_root), rf)
+    app = AppResult(name, _slash(os.path.relpath(app_dir, repo_root)), rf)
     if rf:
         app.bindings = [Binding(c) for c in rf.connectors]
-    files = tsscan.list_sources(app_dir, repo_root)
+    skipped: list = []
+    files = tsscan.list_sources(app_dir, repo_root, skipped)
     app.files = len(files)
     queries = []
     for p in tsscan.dax_files(app_dir):
-        with open(p, encoding="utf-8-sig") as fh:
-            queries.append(dax.parse(fh.read(), os.path.relpath(p, repo_root)))
+        text = tsscan.read_dax(p, repo_root)
+        if text is None:
+            skipped.append((os.path.relpath(p, repo_root), "nicht lesbar oder Verknüpfung nach außen"))
+            continue
+        queries.append(dax.parse(text, os.path.relpath(p, repo_root)))
     for f in files:
         for s, txt in tsscan.inline_queries(f):
             queries.append(dax.parse(txt, f.rel, f.line(s.start)))
+    app.meta["skipped"] = skipped
     assign_queries(app, queries)
     bind_models(app, models, overrides)
+    for b in app.bindings:
+        m = b.model
+        if m is not None and getattr(m, "folder", "") and (m.problems or not m.tables):
+            b.unreadable = m  # type: ignore[attr-defined]
+            if not any(t.columns or t.measures for t in m.tables.values()):
+                b.model = None      # nichts Lesbares: wie „kein Modell“, Themen werden grau statt rot
     check_app(app, files, repo_root, app_dir, visible)
     for b in app.bindings:
         usage(b)
@@ -573,9 +691,9 @@ def group(findings: list[Finding]) -> list[Finding]:
     for f in findings:
         k = (f.category, f.severity, f.rule, f.title)
         if k not in out:
-            out[k] = Finding(f.category, f.severity, f.rule, f.title, f.detail, f.file, f.line, "", f.advice, [])
+            out[k] = Finding(f.category, f.severity, f.rule, f.title, f.detail, _slash(f.file or ""), f.line, "", f.advice, [])
         g = out[k]
-        occ = (f.file, f.line, f.evidence)
+        occ = (_slash(f.file or ""), f.line, f.evidence)
         if occ not in g.occurrences:
             g.occurrences.append(occ)
     return list(out.values())

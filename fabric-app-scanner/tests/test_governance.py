@@ -157,10 +157,43 @@ class Exceptions(unittest.TestCase):
     def test_load_rejects_missing_reason(self):
         rules, warns = ausnahmen.load(self.write([{"regel": "SEC-AUTH"}, {"id": "abc", "begruendung": "ok",
                                                                          "bis": "31.12.2027"}]))
-        self.assertEqual(len(rules), 1)
-        self.assertNotIn("bis", rules[0])
+        self.assertEqual(rules, [])                      # ungültiges Datum: Ausnahme gilt nicht (statt unbefristet)
         self.assertTrue(any("ohne Begründung" in w for w in warns))
-        self.assertTrue(any("JJJJ-MM-TT" in w for w in warns))
+        self.assertTrue(any("JJJJ-MM-TT" in w and "gilt nicht" in w for w in warns))
+        rules, warns = ausnahmen.load(self.write([{"id": "abc", "begruendung": "ok", "bis": "2027-02-30"}]))
+        self.assertEqual(rules, [])                      # kein echtes Kalenderdatum
+        with self.assertRaises(ValueError):
+            ausnahmen.load(self.write({"id": "abc"}))    # ausnahmen muss eine Liste sein
+
+    def test_exception_by_id_ends_when_occurrences_change(self):
+        _, apps = run_tenant()
+        ausnahmen.apply(apps, [])
+        nb = next(a for a in apps if a.name == "Notebook Export")
+        shadow = next(f for f in nb.findings if f.rule == "QRY-SHADOW")
+        full = ausnahmen.exception_id(shadow)
+        self.assertTrue(full.startswith(shadow.id + "-"))
+        rule = [{"id": full, "begruendung": "geprüft"}]
+        # dieselbe Regel, andere Fundstelle: Befund-ID bleibt, die Ausnahme greift nicht mehr
+        shadow.occurrences = [(f, ln, ev + " + 1") for f, ln, ev in shadow.occurrences]
+        self.assertNotEqual(ausnahmen.exception_id(shadow), full)
+        info = ausnahmen.apply(apps, rule, today="2026-11-19")
+        self.assertEqual(info["akzeptiert"], 0)
+        self.assertEqual(len(info["geaendert"]), 1)
+        self.assertIn("geänderten Fundstellen", ausnahmen.summary_line(info))
+        # alte Schreibweise ohne Stand gilt ebenfalls nicht mehr
+        info = ausnahmen.apply(apps, [{"id": shadow.id, "begruendung": "alt"}], today="2026-11-19")
+        self.assertEqual((info["akzeptiert"], len(info["geaendert"])), (0, 1))
+
+    def test_finding_id_normalizes_paths_and_keeps_hosts_apart(self):
+        from fabscan import checks
+        a = checks.AppResult(name="a", path="apps\\a", rayfin=None)
+        b = checks.AppResult(name="a", path="apps/a", rayfin=None)
+        f = checks.Finding("security", "warn", "SEC-EXTERNAL", "Verbindung zu 10.0.0.1")
+        g = checks.Finding("security", "warn", "SEC-EXTERNAL", "Verbindung zu 10.0.0.2")
+        self.assertEqual(ausnahmen.finding_id(a, f), ausnahmen.finding_id(b, f))
+        self.assertNotEqual(ausnahmen.finding_id(a, f), ausnahmen.finding_id(a, g))
+        b.meta["git_prefix"] = "sub/"
+        self.assertNotEqual(ausnahmen.finding_id(a, f), ausnahmen.finding_id(b, f))
 
     def test_apply_by_rule_id_and_expiry(self):
         _, apps = run_tenant()
@@ -168,7 +201,7 @@ class Exceptions(unittest.TestCase):
         nb = next(a for a in apps if a.name == "Notebook Export")
         shadow = next(f for f in nb.findings if f.rule == "QRY-SHADOW")
         rules, _ = ausnahmen.load(self.write([
-            {"id": shadow.id, "begruendung": "Bewusst, Testabfrage", "verantwortlich": "Data Team"},
+            {"id": ausnahmen.exception_id(shadow), "begruendung": "Bewusst, Testabfrage", "verantwortlich": "Data Team"},
             {"regel": "sec-hidden", "client": "notebook*", "begruendung": "Lohnspalte nur für HR", "bis": "2020-01-01"},
             {"regel": "CALC-RAW", "client": "Gibtsnicht", "begruendung": "alt"}]))
         info = ausnahmen.apply(apps, rules, today="2026-11-19")
@@ -186,14 +219,15 @@ class Exceptions(unittest.TestCase):
     def test_cli_run_with_exceptions_file(self):
         _, apps = run_tenant()
         ausnahmen.apply(apps, [])
-        fails = {a.name: [f.id for f in a.findings if f.severity == "fail"] for a in apps}
-        all_fails = [i for ids in fails.values() for i in ids]
-        path = self.write([{"id": i, "begruendung": "geprüft", "verantwortlich": "CoE"} for i in all_fails])
+        found = [f for a in apps for f in a.findings if f.severity == "fail"]
+        all_fails = [f.id for f in found]
+        path = self.write([{"id": ausnahmen.exception_id(f), "begruendung": "geprüft", "verantwortlich": "CoE"}
+                           for f in found])
         out = os.path.join(self.tmp, "out")
         rc = cli.main(["--scan-result", SCAN, "--query-log", LOGS, "-o", out, "-q", "--fail-on", "fail",
                        "--ausnahmen", path])
         self.assertEqual(rc, 0)                                 # akzeptierte Befunde zählen nicht für den Exit-Code
-        with open(os.path.join(out, "befunde.csv"), encoding="utf-8") as fh:
+        with open(os.path.join(out, "befunde.csv"), encoding="utf-8-sig") as fh:
             rows = list(csv.DictReader(fh))
         self.assertEqual(sorted(r["finding_id"] for r in rows if r["status"] == "akzeptiert"), sorted(all_fails))
         html = open(os.path.join(out, "bericht.html"), encoding="utf-8").read()

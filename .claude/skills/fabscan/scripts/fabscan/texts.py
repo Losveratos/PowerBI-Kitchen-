@@ -218,7 +218,8 @@ RULES = {
 }
 
 # Regeln ohne eigenen Klartext (Hinweise, die als Titel für sich sprechen)
-PLAIN_RULES = ("CALC-DEFINE-COLUMN", "CALC-DEFINE-TABLE", "LIN-MDX", "LIN-NO-QUERY", "LIN-NO-RAYFIN", "SEC-DATAFILE",
+PLAIN_RULES = ("CALC-DEFINE-COLUMN", "CALC-DEFINE-TABLE", "LIN-MDX", "LIN-NO-QUERY", "LIN-NO-RAYFIN", "LIN-UNREADABLE",
+               "SEC-DATAFILE",
                "SEC-NOAUTH")
 
 # Alle Regel-IDs, die fabscan melden kann: Prüfliste für severity in fabscan.json und SEVERITY im Notebook

@@ -70,7 +70,7 @@ def load(path: str, base: str) -> Config:
     cfg.warnings += [f"{path}: Schlüssel „{k}“ unbekannt, wird ignoriert" + suggestion(k, KEYS, KEY_ALIAS)
                      for k in raw if not is_comment(k) and k not in KEYS]
     models = raw.get("models") or []
-    if isinstance(models, str):
+    if not isinstance(models, list):
         models = [models]
     for m in models:
         if isinstance(m, str) and m.strip():
@@ -152,7 +152,11 @@ def parse_visible(entry) -> list[VisibleFilter]:
     if not isinstance(entry, dict):
         return []
     files = entry.get("file") or entry.get("files") or ()
-    files = tuple(p.replace("\\", "/").lower() for p in ([files] if isinstance(files, str) else files) if isinstance(p, str))
+    if isinstance(files, str):
+        files = [files]
+    elif not isinstance(files, (list, tuple)):
+        return []
+    files = tuple(p.replace("\\", "/").lower() for p in files if isinstance(p, str))
     if isinstance(entry.get("filter"), str):          # {"filter": "'T'[S] = 1", "file": "…"}
         return [VisibleFilter(f.table, f.column, f.op, f.values, files, src) for f in parse_visible(entry["filter"])]
     col = entry.get("column")
