@@ -170,7 +170,10 @@ class FalseGreen(Base):
         outside = os.path.join(self.tmp, "geheim.ts")
         with open(outside, "w", encoding="utf-8") as fh:
             fh.write("fetch('https://aussen.example.com/x');\n")
-        os.symlink(outside, os.path.join(self.src, "link.ts"))
+        try:
+            os.symlink(outside, os.path.join(self.src, "link.ts"))
+        except (OSError, NotImplementedError, AttributeError):
+            self.skipTest("Symlinks hier nicht möglich (Windows ohne Entwicklermodus)")
         rc, rules, themes, _ = self.scan()
         self.assertEqual(rc, 0)
         self.assertIn(("warn", "LIN-UNREADABLE"), rules)
