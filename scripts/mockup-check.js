@@ -12,10 +12,11 @@
    node scripts/mockup-check.js -v              volle Ausgabe jeder Stufe
 
    Gruppen
-     node     tests/mockup/version.test.js (Version, Stempel, README, DE/EN), release.test.js (Release-Skript)
-              und alle assets/mockup/*-test.js
+     node     tests/mockup/version.test.js (Version, Stempel, README, DE/EN), release.test.js (Release-Skript),
+              claude-app-cmd.test.js (Befehlszeilen der Claude-App) und alle assets/mockup/*-test.js
      python   Skill mockup-to-powerbi (tests/run_tests.py), mockup-live --fast, test_page_order
-     browser  tests/mockup/smoke.test.js, e2e-pbir.test.js, tmdl-import.test.js, dwg-bridge.test.js, standalone.test.js (Playwright + Chromium)
+     browser  tests/mockup/smoke.test.js, e2e-pbir.test.js, tmdl-import.test.js, dwg-bridge.test.js, standalone.test.js,
+              claude-app.test.js (Playwright + Chromium)
 
    Exit-Code 0 nur, wenn jede gestartete Stufe grün ist. Zusammenfassung zusätzlich als JSON unter
    tests/mockup/.artifacts/check-summary.json. Läuft aus jedem Verzeichnis. */
@@ -51,6 +52,7 @@ const node = (name, file, extra) => ({ name, group: 'node', cmd: process.execPat
 const stages = [];
 stages.push(node('version', 'tests/mockup/version.test.js', QUIET ? ['--quiet'] : []));
 stages.push(node('release', 'tests/mockup/release.test.js', QUIET ? ['--quiet'] : []));
+stages.push(node('claude-app-cmd', 'tests/mockup/claude-app-cmd.test.js', QUIET ? ['--quiet'] : []));
 for (const f of fs.readdirSync(path.join(REPO, 'assets', 'mockup')).filter(f => f.endsWith('-test.js')).sort()) {
   stages.push(node(f.replace(/-test\.js$/, ''), 'assets/mockup/' + f));
 }
@@ -69,7 +71,10 @@ stages.push({ name: 'e2e-pbir', group: 'browser', cmd: process.execPath, args: [
 stages.push({ name: 'tmdl-import', group: 'browser', cmd: process.execPath, args: ['tests/mockup/tmdl-import.test.js'].concat(q), timeout: 300 });
 stages.push({ name: 'dwg-bridge', group: 'browser', cmd: process.execPath, args: ['tests/mockup/dwg-bridge.test.js'].concat(q), timeout: 300 });
 stages.push({ name: 'standards', group: 'browser', cmd: process.execPath, args: ['tests/mockup/standards.test.js'].concat(q), timeout: 300 });
+stages.push({ name: 'load-safety', group: 'browser', cmd: process.execPath, args: ['tests/mockup/load-safety.test.js'].concat(q), timeout: 300 });
+stages.push({ name: 'contract', group: 'browser', cmd: process.execPath, args: ['tests/mockup/contract.test.js'], timeout: 600 });
 stages.push({ name: 'standalone', group: 'browser', cmd: process.execPath, args: ['tests/mockup/standalone.test.js'].concat(q), timeout: 600 });
+stages.push({ name: 'claude-app', group: 'browser', cmd: process.execPath, args: ['tests/mockup/claude-app.test.js'].concat(q), timeout: 600 });
 
 let run = stages;
 if (groupArg) run = run.filter(s => groupArg.includes(s.group));
