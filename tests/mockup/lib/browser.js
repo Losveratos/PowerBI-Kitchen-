@@ -29,7 +29,10 @@ async function waitClosed(page, id, ms) { await page.waitForFunction(i => { cons
 /** Vom Einstieg in den Assistenten; lang 'en' schaltet vorher über den Sprachknopf des Einstiegs um. */
 async function startToWizard(page, lang) {
   await waitOpen(page, 'dlgStart', 6000);
-  if (lang === 'en') { await page.click('#mksLang'); await page.waitForFunction(() => document.documentElement.lang === 'en'); }
+  // Seit 0.16 folgt die Startsprache dem Browser (navigator.languages): nur umschalten, wenn sie abweicht
+  if (lang && await page.evaluate(() => document.documentElement.lang) !== lang) {
+    await page.click('#mksLang'); await page.waitForFunction(l => document.documentElement.lang === l, lang);
+  }
   await page.click('#dlgStart [data-way="wizard"]');
   await page.click('#mksGo');
   await waitOpen(page, 'dlgWizard');

@@ -142,15 +142,33 @@
       if (r.origin === 'page') { conn.rev = r.rev; ss.set(conn); return null; }   // eigener Entwurf
       const MK = window.MK, s = r.state;
       if (!MK || !s || !(s.pages || s.layout) || !s.canvas) return null;
+      // Tippen geht vor (C9): der neue Stand wartet, bis das Eingabefeld verlassen wird (conn.rev bleibt, die nächste Abfrage holt ihn wieder)
+      if (typing()) { waitForBlur(); return null; }
       applying = true;
-      try { MK.state = s; if (s.lang && s.lang !== MK.lang && MK.setLang) MK.setLang(s.lang); if (MK.markClean) MK.markClean(); } finally { applying = false; }
-      lastJson = JSON.stringify(MK.state); conn.rev = r.rev; ss.set(conn); API.pulled++;
+      try { MK.state = s; if (s.lang && s.lang !== MK.lang && MK.setLang) MK.setLang(s.lang); if (MK.markClean) MK.markClean(); }
+      catch (e) { conn.rev = r.rev; ss.set(conn); API.error = 'state'; toast(t('dwg.badState')); return null; }   // kaputter Stand: alter bleibt, diese rev nicht erneut holen
+      finally { applying = false; }
+      lastJson = JSON.stringify(MK.state); conn.rev = r.rev; ss.set(conn); API.pulled++; if (API.error === 'state') API.error = null;
       toast(t('dwg.pushed', { r: r.rev, p: (s.pages || []).length }));
       return r;
     } catch (e) { if (++fails >= 3) gone(); return null; }
     finally { polling = false; }
   }
   API.poll = poll;
+  // Fokus in einem Eingabefeld (Text, Zahl, Auswahl, Textbereich, contenteditable): dann kein fremder Stand, das Neuzeichnen
+  // ersetzte sonst das Feld mitten im Tippen und der Fokus sprang weg. Nach dem Verlassen (focusout) wird sofort abgefragt.
+  const NO_TYPE = /^(checkbox|radio|button|submit|reset|file|range|color|image)$/i;
+  function typing() {
+    const a = document.activeElement; if (!a || a === document.body || a === document.documentElement) return false;
+    if (a.isContentEditable || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT') return true;
+    return a.tagName === 'INPUT' && !NO_TYPE.test(a.type || 'text');
+  }
+  let waitBlur = false;
+  function waitForBlur() {
+    if (waitBlur) return; waitBlur = true; toast(t('dwg.waiting'));
+    const h = () => setTimeout(() => { if (typing()) return; document.removeEventListener('focusout', h, true); waitBlur = false; poll(); }, 0);
+    document.addEventListener('focusout', h, true);
+  }
   function startLive(reloaded) {
     lastJson = reloaded ? null : JSON.stringify(window.MK.state);
     window.addEventListener('mk:changed', () => { if (applying) return; clearTimeout(draftT); draftT = setTimeout(sync, 800); });
@@ -167,7 +185,7 @@
     catch (e) { API.error = e.message; toast(t('dwg.loadFail', { msg: e instanceof TypeError ? t('dwg.goneShort') : e.message })); return false; }
     const s = r && r.state;
     if (!s || !(s.pages || s.layout) || !s.canvas) { API.error = 'state'; toast(t('dwg.loadFail', { msg: 'state' })); return false; }
-    MK.state = s;
+    try { MK.state = s; } catch (e) { API.error = 'state'; toast(t('dwg.badState')); return false; }   // kaputter Stand (W15): der bisherige bleibt
     if (s.lang && s.lang !== MK.lang && MK.setLang) MK.setLang(s.lang);
     if (MK.markClean) MK.markClean();
     conn.loaded = true; conn.file = String(r.file || ''); conn.rev = +r.rev || 0; API.file = conn.file; ss.set(conn);

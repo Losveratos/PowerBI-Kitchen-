@@ -27,6 +27,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 import zipfile
@@ -2321,9 +2322,11 @@ class V2Tests(unittest.TestCase):
         # Hash gilt seit Safety-Review 5 als veraltet) -> nächster Deploy legt die Kennzahl an
         self.assertEqual((todo["opKind"], todo["target"], todo["after"]["expression"]),
                          ("addMeasure", "_Measures/Marge %", "DIVIDE([Marge], [Umsatz])"))
+        self.assertEqual(todo["approvalKey"], st["runner"]["approvalKey"])   # Review L9
         (self.p.mk / "model-approvals.json").write_text(json.dumps(
             {"approvals": [{"id": "addMeasure:_Measures.Marge %", "hash": todo["hash"],
-                            "by": "Test", "at": LR.now_iso()}]}), encoding="utf-8")
+                            "key": todo["approvalKey"], "by": "Test",
+                            "at": LR.now_iso()}]}), encoding="utf-8")
         rc, out, st = self.p.deploy(self.model_spec("h1"), 2, env=env)
         self.assertApplied(rc, out, st)
         adds = self.te_calls("add")
@@ -3019,10 +3022,23 @@ class BetaTests(unittest.TestCase):
         todo = [t for t in st["todos"] if t.get("id") == oid][0]
         self.assertTrue(todo.get("staleApproval"), todo)
         self.assertIn("erneut freigeben", todo["text"])
+        # Review L9: passender Hash, aber ohne Bindungsschlüssel bzw. mit fremdem: veraltet
+        key = st["runner"]["approvalKey"]
+        self.assertRegex(key or "", r"^[0-9a-f]{32}$")
+        for seq, bad in ((21, None), (22, "f" * 32)):
+            e = {"id": oid, "hash": op["hash"], "by": "Test", "at": LR.now_iso()}
+            if bad:
+                e["key"] = bad
+            appr.write_text(json.dumps({"approvals": [e]}), encoding="utf-8")
+            rc, out, st = self.p.deploy(self.model_spec("h1"), seq, env=env)
+            self.assertEqual(self.te_calls("add"), [])
+            t = [t for t in st["todos"] if t.get("id") == oid][0]
+            self.assertTrue(t.get("staleApproval"), t)
+            self.assertIn("Bindung" if bad is None else "anderen Sitzung", t["text"])
         appr.write_text(json.dumps({"approvals": [
-            {"id": oid, "hash": op["hash"], "by": "Test", "at": LR.now_iso()}]}),
+            {"id": oid, "hash": op["hash"], "key": key, "by": "Test", "at": LR.now_iso()}]}),
             encoding="utf-8")
-        rc, out, st = self.p.deploy(self.model_spec("h1"), 3, env=env)
+        rc, out, st = self.p.deploy(self.model_spec("h1"), 30, env=env)
         self.assertApplied(rc, out, st)
         self.assertEqual(len(self.te_calls("add")), 1)
         done = json.loads((self.p.mk / ".state" / "model-applied.json").read_text(
@@ -3504,8 +3520,11 @@ class MkLiveTests(unittest.TestCase):
         self.assertEqual(cfg["kitchenUrl"], "https://datenwgknowledgekitchen.com/"
                                             "mockup-kitchen.html")
         self.assertIn("desktopExe", cfg)
-        cmd = (shim / "mk-live.cmd").read_text(encoding="utf-8")
-        self.assertIn(str(MK_LIVE), cmd)
+        cmd = (shim / "mk-live.cmd").read_bytes().decode("utf-8", "replace")
+        sys.path.insert(0, str(AGENT))
+        import mk_live as MK
+        sys.path.pop(0)
+        self.assertIn(MK.cmd_path(str(MK_LIVE)), cmd)      # Review L10: %LOCALAPPDATA% … erlaubt
         self.assertIn("%*", cmd)
         self.assertIn(rc, (0, 1))
 
@@ -3727,12 +3746,18 @@ class FixUnitTests(unittest.TestCase):
         self.assertNotIn(op["hash"], hs)
         self.assertIn(MO.op_hash(dict(op, after={"expression": ov["dax"],
                                                  "formatString": "0.0 %"})), hs)
-        # so rechnet das Kitchen 0.6: target aus der Op-ID, after mit dem bearbeiteten DAX
+        # so rechnet das Kitchen: target aus der Op-ID, after mit dem bearbeiteten DAX; seit
+        # Review L9 Hash-Form 2 mit Stand davor (bei addMeasure leer) und Bindungsschlüssel
         content = json.dumps({"expression": ov["dax"], "formatString": "0.0 %"},
                              sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-        kitchen = hashlib.sha256(("addMeasure\n_Measures.Marge %\n" + content)
-                                 .encode("utf-8")).hexdigest()
+        kitchen = hashlib.sha256(("mk-approval-2\naddMeasure\n_Measures.Marge %\n" + content
+                                  + "\n\n").encode("utf-8")).hexdigest()
         self.assertIn(kitchen, hs)
+        key = "0123456789abcdef0123456789abcdef"
+        self.assertNotIn(kitchen, MO.approval_hashes(op, ov, key))
+        self.assertIn(hashlib.sha256(("mk-approval-2\naddMeasure\n_Measures.Marge %\n" + content
+                                      + "\n\n" + key).encode("utf-8")).hexdigest(),
+                      MO.approval_hashes(op, ov, key))
         ren = {"kind": "rename", "ref": "_Measures.AC", "target": "_Measures/AC",
                "table": "_Measures", "newRef": "_Measures.Ist"}
         self.assertIn(MO.op_hash(dict(ren, newRef="_Measures.Istwert")),
@@ -4206,7 +4231,7 @@ class FixTests(unittest.TestCase):
         dax2 = "DIVIDE([Marge], [Umsatz], 0)"
 
         def approve(h, at, ov=True):
-            e = {"id": oid, "hash": h, "by": "Test", "at": at}
+            e = {"id": oid, "hash": h, "key": todo["approvalKey"], "by": "Test", "at": at}
             if ov:
                 e["overrides"] = {"dax": dax2}
             appr.write_text(json.dumps({"approvals": [e]}), encoding="utf-8")
@@ -4222,11 +4247,12 @@ class FixTests(unittest.TestCase):
         self.assertTrue(t3.get("staleApproval"))
         self.assertIn("alte Form", t3["text"])
         self.assertEqual(self.te_calls("add"), [])
-        # Hash wie das Kitchen ihn rechnet (target aus der ID, after mit bearbeitetem DAX)
+        # Hash wie das Kitchen ihn rechnet (target aus der ID, after mit bearbeitetem DAX;
+        # Review L9: Hash-Form 2 mit Stand davor, bei addMeasure leer, und Schlüssel)
         content = json.dumps(dict(todo["after"], expression=dax2), sort_keys=True,
                              ensure_ascii=False, separators=(",", ":"))
-        h = hashlib.sha256(("addMeasure\n_Measures.Marge %\n" + content).encode("utf-8")) \
-            .hexdigest()
+        h = hashlib.sha256(("mk-approval-2\naddMeasure\n_Measures.Marge %%\n%s\n\n%s" % (
+            content, todo["approvalKey"])).encode("utf-8")).hexdigest()
         approve(h, "2026-10-02T10:00:00.000+02:00")
         rc, out, st = self.p.deploy(self.model_spec("h1"), 4, env=env)
         adds = self.te_calls("add")
@@ -4450,6 +4476,1034 @@ class FixTests(unittest.TestCase):
                          "0.0.1.0")
 
 
+def mini_project(tmp: Path, name: str = "Mini"):
+    """Kleinstes PBIP für Einheitentests ohne Testbed: .pbip, Report mit definition/, Modell."""
+    root = tmp / "Proj"
+    rep = root / ("%s.Report" % name) / "definition"
+    (rep / "pages").mkdir(parents=True)
+    (rep / "report.json").write_text('{"v": "alt"}', encoding="utf-8")
+    tables = root / ("%s.SemanticModel" % name) / "definition" / "tables"
+    tables.mkdir(parents=True)
+    (tables / "Sales.tmdl").write_text("table Sales\n", encoding="utf-8")
+    (root / ("%s.pbip" % name)).write_text("{}", encoding="utf-8")
+    p = LR.Project(root)
+    p.ensure_mockup_dir()
+    return p
+
+
+class ReviewLiveUnitTests(unittest.TestCase):
+    """Review MockupKitchen 21.12.2026, Paket Live (L1 bis L6, L8 teilweise, L10). Schnelle Stufe;
+    live.js (L3, L4, L10b) über live_js.test.js im Browser."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="mk-review-live-"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    # --- L1: Freigaben genau einmal lesen, fail-closed --------------------------- #
+    def _model_fake(self, reads, captured):
+        from types import SimpleNamespace as NS
+        import model_ops as MO
+        key = "0123456789abcdef0123456789abcdef"            # Review L9: Bindungsschlüssel
+        ops = MO.plan({"fields": [{"table": "_Measures", "name": "AC", "ref": "_Measures.AC",
+                                   "kind": "measure", "daxProposal": "SUM(F[Amount])"}]},
+                      "/nonexistent", probe=False, approval_key=key)
+        op = [o for o in ops if o["kind"] == "changeDax"][0]
+        p = NS(model_applied=self.tmp / "model-applied.json", model=self.tmp / "model",
+               state_dir=self.tmp / "state")
+        fake = NS(scope="all", r=NS(te=None, approval_key=key), model_plan_error=None,
+                  model_ops=[op], p=p, seq=1,
+                  model_reload=False, st=NS(step=lambda *a, **k: None, lock=threading.RLock(),
+                                            doc={}, save=lambda: None),
+                  todos=[])
+        fake.te_status = lambda: (True, "1.0", "te ok")
+        fake.read_approvals = lambda: next(reads)
+        fake.approval_view = lambda approvals=None: LR.Deploy.approval_view(fake, approvals)
+        fake.approval_sig = LR.Deploy.approval_sig
+        fake.todo = lambda *a, **k: fake.todos.append(a)
+        return fake, op
+
+    def test_l1_approvals_read_once_and_fail_closed(self):
+        import model_ops as MO
+        captured = []
+
+        def fake_apply(runnable, model, approved_ids=(), te=None, overrides=None,
+                       backup_root=None, atomic=False):
+            captured.append({"ids": list(approved_ids), "overrides": overrides,
+                             "ops": [o["id"] for o in runnable]})
+            return {"results": [], "reloadModel": False, "followUps": []}
+        orig = MO.apply
+        MO.apply = fake_apply
+        try:
+            evil = lambda op: [{"id": op["id"], "hash": "0" * 64, "by": "x",   # noqa: E731
+                                "at": "2026-12-21T10:00:00+01:00", "form": "hash",
+                                "overrides": {"dax": 'ERROR("pwned")'}}]
+            # Repro: 1. Lesung leer (halb geschrieben), 2. Lesung mit falschem Hash
+            fake, op = self._model_fake(None, captured)
+            fake.read_approvals = iter([[], evil(op)]).__next__
+            LR.Deploy.model_step(fake, {})
+            self.assertEqual(captured, [], "nichts ausführen, wenn die Prüfung nichts sah")
+            # beide Lesungen gleich, Hash falsch: veraltet, nichts ausgeführt
+            fake.read_approvals = iter([evil(op), evil(op)]).__next__
+            LR.Deploy.model_step(fake, {})
+            self.assertEqual(captured, [])
+            # nicht lesbare Datei: nichts frei
+            fake.p.approvals = self.tmp / "model-approvals.json"
+            fake.p.approvals.write_text('{"approvals": [{"id": "', encoding="utf-8")
+            fake.read_approvals = lambda: LR.Deploy.read_approvals(fake)
+            LR.Deploy.model_step(fake, {})
+            self.assertEqual(captured, [])
+            # passender Hash: genau einmal gelesen und ausgeführt
+            good = [{"id": op["id"], "hash": op["hash"], "by": "k", "form": "hash",
+                     "key": fake.r.approval_key,
+                     "at": "2026-12-21T10:00:00+01:00", "overrides": {}}]
+            reads = iter([good])
+            fake.read_approvals = lambda: next(reads)          # zweite Lesung wäre StopIteration
+            LR.Deploy.model_step(fake, {})
+            self.assertEqual(len(captured), 1)
+            self.assertEqual(captured[0]["ids"], [op["id"]])
+            # Freigabe zu keiner Op: To-do, nie ausgeführt
+            captured.clear()
+            other = [{"id": "changeDax:_Measures.Gibtsnicht", "hash": "1" * 64, "by": "k",
+                      "form": "hash", "at": "2026-12-21T11:00:00+01:00", "overrides": {}}]
+            fake.read_approvals = iter([other]).__next__
+            fake.p.model_applied.unlink()
+            LR.Deploy.model_step(fake, {})
+            self.assertEqual(captured, [])
+            self.assertTrue(any("passt zu keinem Modellwunsch" in str(t) for t in fake.todos))
+        finally:
+            MO.apply = orig
+
+    # --- L2: Prozess-Sperre ------------------------------------------------------ #
+    def test_l2_runner_lock_exclusive_and_stale(self):
+        path = self.tmp / ".state" / "runner.lock"
+        a, b = LR.RunnerLock(path, "watch"), LR.RunnerLock(path, "once")
+        self.assertIsNone(a.acquire())
+        self.assertTrue(a.held and path.is_file())
+        other = b.acquire()
+        self.assertIsNotNone(other)
+        self.assertEqual(other["pid"], os.getpid())
+        self.assertFalse(b.held)
+        self.assertEqual(LR.RunnerLock.holder(path)["token"], a.token)
+        a.release()
+        self.assertFalse(path.exists())
+        # veraltet: Prozess beendet
+        dead = subprocess.Popen([sys.executable, "-c", "pass"])
+        dead.wait()
+        self.assertFalse(LR.pid_running(dead.pid))
+        self.assertTrue(LR.pid_running(os.getpid()))
+        path.write_text(json.dumps({"pid": dead.pid, "startedTs": time.time() - 60,
+                                    "host": __import__("socket").gethostname(),
+                                    "token": "alt"}), encoding="utf-8")
+        self.assertIsNone(LR.RunnerLock.holder(path))
+        self.assertIsNone(b.acquire())
+        self.assertEqual(LR.RunnerLock.read(path)["token"], b.token)
+        b.release()
+        # anderer Rechner: gilt nur mit frischem Herzschlag dieses Runners
+        path.write_text(json.dumps({"pid": 999999, "host": "anderer-rechner", "token": "x"}),
+                        encoding="utf-8")
+        status = self.tmp / "agent-status.json"
+        status.write_text(json.dumps({"runner": {"pid": 999999,
+                                                 "heartbeatAt": LR.now_iso()}}), encoding="utf-8")
+        self.assertIsNotNone(LR.RunnerLock.holder(path))
+        status.write_text(json.dumps({"runner": {"pid": 999999,
+                                                 "heartbeatAt": "2026-01-01T00:00:00+01:00"}}),
+                          encoding="utf-8")
+        self.assertIsNone(LR.RunnerLock.holder(path))
+        self.assertEqual([f.name for f in path.parent.iterdir()], ["runner.lock"])
+
+    def test_l2_second_runner_refused_and_start_reports_running(self):
+        p = mini_project(self.tmp)
+        holder = LR.RunnerLock(p.lock_file, "watch")
+        self.assertIsNone(holder.acquire())
+        try:
+            argv = ["once", str(p.root), "--no-bridge", "--pbir", str(FAKE_PBIR)]
+            self.assertEqual(LR.main(argv), LR.EXIT_BUSY)
+            self.assertEqual(LR.RunnerLock.read(p.lock_file)["token"], holder.token)
+            # mk-live start: Sperre gilt auch ohne Herzschlag, kein zweiter Prozess
+            import mk_live as MK
+            from types import SimpleNamespace as NS
+            said, spawned = [], []
+            orig = (MK.run_doctor, MK.print_doctor, MK.spawn_detached, MK.say)
+            MK.run_doctor = lambda root, write=True: {"checks": []}
+            MK.print_doctor = lambda doc, only_problems=False: None
+            MK.spawn_detached = lambda *a, **k: spawned.append(a) or 1
+            MK.say = said.append
+            try:
+                rc = MK.cmd_start(NS(project=str(p.root), force=False, open_kitchen=None,
+                                     pin_pid=None, no_browser=True, replace_timeout=1,
+                                     launcher=None, runner_args=[], wait=1))
+            finally:
+                MK.run_doctor, MK.print_doctor, MK.spawn_detached, MK.say = orig
+            self.assertEqual((rc, spawned), (0, []))
+            self.assertTrue(any("läuft schon" in x and "runner.lock" in x for x in said), said)
+        finally:
+            holder.release()
+        # frei: once läuft (keine Anfrage) und gibt die Sperre wieder frei
+        self.assertEqual(LR.main(["once", str(p.root), "--no-bridge", "--pbir", str(FAKE_PBIR)]), 0)
+        self.assertFalse(p.lock_file.exists())
+
+    # --- L5: Absturz mitten im Deploy ------------------------------------------- #
+    def _crashed(self, p, seq=5, steps=("bridge", "backup", "write", "reload"), **extra):
+        doc = {"contract": 1, "seq": seq, "state": "running",
+               "runner": {"state": "running", "current": "shots"},
+               "steps": [{"id": s, "state": "ok", "msg": ""} for s in steps]}
+        doc.update(extra)
+        LR.write_json_atomic(p.status, doc)
+        LR.write_json_atomic(p.runner_state, {"lastSeq": seq - 1})
+
+    def _backup(self, p, seq=5):
+        from types import SimpleNamespace as NS
+        d = NS(p=p, seq=seq, r=NS(prune=lambda base, keep=(): None),
+               st=NS(step=lambda *a, **k: None))
+        LR.Deploy.backup(d)
+        return d
+
+    def test_l5_crash_restores_complete_backup(self):
+        p = mini_project(self.tmp)
+        rj = p.report / "definition" / "report.json"
+        LR.write_json_atomic(p.state_dir / "last-applied-spec.json", {"stand": "vor 5"})
+        self._backup(p)
+        self.assertTrue((p.backups / "5" / LR.BACKUP_DONE).is_file())
+        # Deploy 5 schreibt, merkt sich den neuen Stand, dann Absturz
+        rj.write_text('{"v": "neu"}', encoding="utf-8")
+        (p.report / "definition" / "pages" / "neu.json").write_text("{}", encoding="utf-8")
+        LR.write_json_atomic(p.state_dir / "last-applied-spec.json", {"stand": "nach 5"})
+        LR.write_json_atomic(p.applied, {"specHash": "neu"})
+        self._crashed(p)
+        st = LR.Status(p, lambda m: None)
+        self.assertEqual(st.doc["state"], "failed")
+        self.assertIn("backup/5 zurückgespielt", st.doc["message"])
+        self.assertIn("ohne Speichern", st.doc["message"])      # reload lief schon
+        self.assertEqual(rj.read_text(encoding="utf-8"), '{"v": "alt"}')
+        self.assertFalse((p.report / "definition" / "pages" / "neu.json").exists())
+        self.assertEqual(LR.read_json(p.state_dir / "last-applied-spec.json"), {"stand": "vor 5"})
+        self.assertFalse(p.applied.exists())                    # gab es vor dem Deploy nicht
+        self.assertEqual(LR.read_json(p.status)["state"], "failed")   # sofort gespeichert
+        from types import SimpleNamespace as NS
+        self.assertEqual(LR.Runner.processed_seq(NS(p=p, status=st)), 5)
+
+    def test_l5_incomplete_backup_is_interrupted_and_untouched(self):
+        p = mini_project(self.tmp)
+        rj = p.report / "definition" / "report.json"
+        self._backup(p)
+        (p.backups / "5" / LR.BACKUP_DONE).unlink()            # Abbruch beim Sichern / alter Runner
+        rj.write_text('{"v": "neu"}', encoding="utf-8")
+        self._crashed(p)
+        st = LR.Status(p, lambda m: None)
+        self.assertEqual(st.doc["state"], "interrupted")
+        self.assertIn("unvollständig", st.doc["message"])
+        self.assertEqual(rj.read_text(encoding="utf-8"), '{"v": "neu"}')
+        self.assertIn("interrupted", LR.TERMINAL)
+        self.assertEqual(LR.EXIT_CODE["interrupted"], 1)
+
+    def test_l5_no_backup_and_model_rollback(self):
+        import model_ops as MO
+        p = mini_project(self.tmp)
+        tm = p.model / "definition" / "tables" / "Sales.tmdl"
+        bk = MO.snapshot(p.model, p.state_dir / "model-backups")
+        tm.write_text("table Sales\n\tmeasure X = 1\n", encoding="utf-8")   # te schrieb schon
+        LR.write_json_atomic(p.model_applied, {"changeDax:_M.X": {"seq": 5, "status": "applied"},
+                                               "changeDax:_M.Y": {"seq": 4, "status": "applied"}})
+        rel = bk.resolve().relative_to(p.mk.resolve()).as_posix()
+        self._crashed(p, steps=("bridge", "spec", "build", "model"), modelBackup=rel)
+        st = LR.Status(p, lambda m: None)
+        self.assertEqual(st.doc["state"], "failed")
+        self.assertIn("noch nicht geändert", st.doc["message"])
+        self.assertIn("Modelländerungen zurückgenommen", st.doc["message"])
+        self.assertNotIn("modelBackup", st.doc)
+        self.assertEqual(tm.read_text(encoding="utf-8"), "table Sales\n")
+        done = LR.read_json(p.model_applied)
+        self.assertEqual((done["changeDax:_M.X"]["status"], done["changeDax:_M.Y"]["status"]),
+                         ("reverted", "applied"))
+
+    def test_l5_no_recovery_without_lock(self):
+        p = mini_project(self.tmp)
+        self._backup(p)
+        (p.report / "definition" / "report.json").write_text('{"v": "neu"}', encoding="utf-8")
+        self._crashed(p)
+        st = LR.Status(p, lambda m: None, recover=False)       # z. B. live_runner.py status
+        self.assertEqual(st.doc["state"], "running")
+        self.assertEqual((p.report / "definition" / "report.json").read_text(encoding="utf-8"),
+                         '{"v": "neu"}')
+        self.assertEqual(LR.read_json(p.status)["state"], "running")
+        # watch/once mit Sperre: räumt auf
+        self.assertEqual(LR.main(["once", str(p.root), "--no-bridge", "--pbir", str(FAKE_PBIR)]), 0)
+        self.assertEqual(LR.read_json(p.status)["state"], "failed")
+        self.assertEqual((p.report / "definition" / "report.json").read_text(encoding="utf-8"),
+                         '{"v": "alt"}')
+
+    # --- L6: Rücknahme vor dem Neuladen nimmt auch das Modell zurück -------------- #
+    def test_l6_undo_write_rolls_back_model_without_reload(self):
+        import model_ops as MO
+        from types import SimpleNamespace as NS
+        p = mini_project(self.tmp)
+        tm = p.model / "definition" / "tables" / "Sales.tmdl"
+        bk = MO.snapshot(p.model, p.state_dir / "model-backups")
+        tm.write_text("table Sales\n\tmeasure X = 1\n", encoding="utf-8")
+        LR.write_json_atomic(p.model_applied, {"changeDax:_M.X": {"seq": 7, "status": "applied"}})
+        steps, todos, resync = [], [], []
+        d = NS(p=p, seq=7, state_snap={}, visuals={"a": {"state": "applied"}},
+               pages={"S": {"state": "applied"}}, model_reload=True, model_backup=str(bk),
+               model_applied_ids=["changeDax:_M.X"], model_followups=[], r=NS(log=lambda m: None),
+               st=NS(step=lambda *a: steps.append(a)))
+        d.restore = lambda: 0
+        d.todo = lambda *a: todos.append(a)
+        d.resync_desktop_model = lambda: resync.append(1)
+        d.rollback_model = lambda why, resync=True: LR.Deploy.rollback_model(d, why, resync)
+        LR.Deploy.undo_write(d, "Desktop hat ungespeicherte Änderungen")
+        self.assertEqual(tm.read_text(encoding="utf-8"), "table Sales\n")
+        self.assertEqual(LR.read_json(p.model_applied)["changeDax:_M.X"]["status"], "reverted")
+        self.assertEqual(resync, [], "kein Reload: er würde das Ungespeicherte verwerfen")
+        self.assertFalse(d.model_reload)
+        self.assertIn("zurückgenommen", steps[-1][2])
+        self.assertEqual(d.visuals["a"]["state"], "skipped")
+
+    # --- L10 ------------------------------------------------------------------ #
+    def test_l10a_converter_gets_checked_spec(self):
+        from types import SimpleNamespace as NS
+        p = mini_project(self.tmp)
+        raw = {"meta": {"specHash": "abc"}, "pages": []}
+        d = NS(p=p, seq=3)
+        snap = p.specs / "3.json"
+        LR.write_json_atomic(snap, raw)
+        LR.write_json_atomic(p.spec, {"meta": {"specHash": "spaeter"}, "pages": [1]})
+        self.assertEqual(LR.Deploy.build_input(d, raw), snap)
+        snap.unlink()                                         # Vorschau: keine Sicherung je seq
+        got = LR.Deploy.build_input(d, raw)
+        self.assertNotEqual(got, p.spec)
+        self.assertEqual(LR.read_json(got), raw)
+        import inspect
+        self.assertIn("self.build_input(raw)", inspect.getsource(LR.Deploy.build))
+
+    def test_l10c_diag_readme_and_prune(self):
+        import mk_live as MK
+        from types import SimpleNamespace as NS
+        p = mini_project(self.tmp)
+        diag = p.state_dir / "diag"
+        diag.mkdir(parents=True)
+        for i in range(7):
+            f = diag / ("mk-live-diag-2026120%d-120000.zip" % i)
+            f.write_bytes(b"x")
+            os.utime(f, (1_700_000_000 + i, 1_700_000_000 + i))
+        (diag / "fremd.zip").write_bytes(b"y")
+        orig = (MK.run_doctor, MK.say)
+        MK.run_doctor = lambda root, write=True: {"versions": {}}
+        MK.say = lambda m: None
+        try:
+            self.assertEqual(MK.cmd_diag(NS(project=str(p.root), out=None, with_images=False)), 0)
+        finally:
+            MK.run_doctor, MK.say = orig
+        zips = sorted(f.name for f in diag.glob("mk-live-diag-*.zip"))
+        self.assertEqual(len(zips), 5)
+        self.assertNotIn("mk-live-diag-20261200-120000.zip", zips)
+        self.assertTrue((diag / "fremd.zip").exists())
+        newest = max(diag.glob("mk-live-diag-*.zip"), key=lambda f: f.stat().st_mtime)
+        with zipfile.ZipFile(newest) as z:
+            text = z.read("LIESMICH.txt").decode("utf-8")
+        self.assertIn("DAX-Ausdrücke", text)
+        self.assertIn("Roh-Ausgaben", text)
+
+    def test_l10d_write_json_atomic_concurrent(self):
+        target = self.tmp / "status.json"
+        errors = []
+
+        def writer(n):
+            for i in range(40):
+                try:
+                    LR.write_json_atomic(target, {"writer": n, "i": i, "pad": "x" * 2000})
+                except Exception as e:           # noqa: BLE001
+                    errors.append(repr(e))
+        threads = [threading.Thread(target=writer, args=(n,)) for n in range(6)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(errors, [])
+        self.assertIn(LR.read_json(target)["writer"], range(6))
+        self.assertEqual([f.name for f in self.tmp.iterdir()], ["status.json"])
+
+    def test_l10e_visual_id_checked_before_pbir(self):
+        from types import SimpleNamespace as NS
+        d = NS(visuals={}, counts={"error": 0}, RANK=LR.Deploy.RANK)
+        d.vres = lambda *a, **k: LR.Deploy.vres(d, *a, **k)
+        for good in ("mk_ab12cd3", "e1b0858b01a0175d62dd", "A-b_9", "x" * 64):
+            self.assertFalse(LR.Deploy.bad_visual_id(d, "k", good), good)
+        for bad in ("../../x", "a/b", "C:x", "a b", "", None, "x" * 65, "ü1", "a\nb"):
+            self.assertTrue(LR.Deploy.bad_visual_id(d, "k", bad), bad)
+        self.assertEqual(d.counts["error"], 9)
+        self.assertEqual(d.visuals["k"]["state"], "error")
+        import inspect
+        self.assertIn("self.bad_visual_id(key, target)", inspect.getsource(LR.Deploy.plan))
+
+    # --- L8 (Teilmaßnahme): Bildname für die Bridge-CLI ohne cmd.exe-Sonderzeichen ---- #
+    def test_l8_shot_file_name_without_cmd_metachars(self):
+        import subprocess
+        for page, want in (("Umsatz&calc&x", "Umsatz_calc_x"), ("A^B%PATH%!x", "A_B_PATH__x"),
+                           ("Übersicht", "Übersicht"), ("Seite 1.", "Seite 1"), ("a<b>|c", "a_b__c")):
+            self.assertEqual(LR.shot_file_name(page), want, page)
+        argv = ["C:\\npm\\powerbi-desktop.cmd", "screenshot", "ReportSection1", "--output",
+                "C:\\P\\mockup\\shots\\7\\%s.png" % LR.shot_file_name("Umsatz&calc&x")]
+        self.assertFalse(set("&^%!") & set(subprocess.list2cmdline(argv)))
+        import inspect
+        self.assertIn("shot_file_name(pw[", inspect.getsource(LR.Deploy))
+
+    # --- L3, L4, L10b, interrupted im Browser: live_js.test.js (Playwright, Port 8746) - #
+    def test_live_js_browser(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node fehlt")
+        r = subprocess.run([node, str(HERE / "live_js.test.js"), "--quiet"], cwd=str(REPO),
+                           capture_output=True, text=True, encoding="utf-8", timeout=300)
+        import re
+        out = r.stdout + r.stderr
+        m = re.search(r"##SUITE## (\{.*\})", out)
+        res = json.loads(m.group(1)) if m else {}
+        if res.get("skip") and not res.get("pass"):
+            self.skipTest("Playwright fehlt")
+        self.assertEqual(r.returncode, 0, out[-3000:])
+        self.assertGreaterEqual(res.get("pass", 0), 30, out[-3000:])
+
+
+
+class ReviewLive2UnitTests(unittest.TestCase):
+    """Review MockupKitchen 21.12.2026, zweite Runde, Paket Live 2: add-only-Vertrag im Runner,
+    taskkill ohne /T (L7), .cmd-Shims (L8), Freigabe-Hash mit before und Sitzung (L9),
+    mk-live.cmd-Codepage und Visual-GUIDs (L10). Schnelle Stufe, ohne pbir, Desktop und
+    Testbed; Windows über Attrappen (subprocess, os.name, ctypes)."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="mk-review-live2-"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    # --- add-only: kleines Projekt auf der Platte, Deploy mit Attrappe statt Runner ------ #
+    def _project(self, foreign_detail=False):
+        root = self.tmp / "Proj"
+        pages = root / "Proj.Report" / "definition" / "pages"
+        (root / "mockup" / ".state").mkdir(parents=True)
+        (root / "Proj.pbip").write_text(json.dumps(
+            {"version": "1.0", "artifacts": [{"report": {"path": "Proj.Report"}}]}), encoding="utf-8")
+        (root / "Proj.Report" / "definition" / "report.json").parent.mkdir(parents=True, exist_ok=True)
+        (root / "Proj.Report" / "definition" / "report.json").write_text("{}", encoding="utf-8")
+        folders = [("alt0001", "Übersicht", ["v_alt1", "v_alt2"])]
+        if foreign_detail:
+            folders.append(("fremd02", "detail", ["fremdes_visual"]))
+        order = []
+        for folder, disp, vis in folders:
+            d = pages / folder
+            (d / "visuals").mkdir(parents=True)
+            (d / "page.json").write_text(json.dumps({"name": folder, "displayName": disp,
+                                                     "width": 1920, "height": 1080}), encoding="utf-8")
+            for v in vis:
+                (d / "visuals" / v).mkdir()
+                (d / "visuals" / v / "visual.json").write_text(json.dumps(
+                    {"name": v, "visual": {"visualType": "card"}}), encoding="utf-8")
+            order.append(folder)
+        (pages / "pages.json").write_text(json.dumps({"pageOrder": order}), encoding="utf-8")
+        return root
+
+    def _spec(self):
+        spec = F.base_spec("ao1")
+        spec["meta"]["addOnly"] = True
+        pg = spec["pages"][0]                    # Übersicht = Altbestand aus dem Bericht
+        pg["pbir"] = {"page": "alt0001"}
+        for v, name in zip(pg["visuals"], ("v_alt1", "v_alt2", "v_alt3")):
+            v["pbir"] = {"page": "alt0001", "visual": name}
+        return spec
+
+    def _deploy(self, root, **req):
+        from types import SimpleNamespace as NS
+        p = LR.Project(root)
+        st = NS(lock=threading.RLock(), doc={"desktop": {}}, steps=[], finished=[], history=[], prev={})
+        st.step = lambda sid, state, msg: st.steps.append((sid, state, msg))
+        st.begin_step = lambda sid: None
+        st.save = lambda: None
+        st.finish = lambda state, msg, entry=None: st.finished.append((state, msg))
+        opt = NS(ck_fallback=False, install=True, no_bridge=True, no_desktop_restart=False,
+                 restart_for_theme=False, keep_visual_versions=False)
+        logs = []
+        r = NS(p=p, opt=opt, status=st, pbir=NS(calls=0), desktop=NS(calls=[], busy_events=0),
+               converter=LR.DEFAULT_CONVERTER, spec_tools=LR.import_spec_tools(LR.DEFAULT_CONVERTER),
+               log=logs.append)
+        d = LR.Deploy(r, dict({"seq": 3}, **req))
+        return d, st, logs
+
+    def test_addonly_conflict_is_own_blocked_error(self):
+        root = self._project(foreign_detail=True)
+        before = LR.tree_hashes(root / "Proj.Report")
+        d, st, _ = self._deploy(root)
+        raw = self._spec()
+        with self.assertRaises(LR.AddOnlyConflict) as cm:
+            d.build(raw)
+        self.assertIsInstance(cm.exception, LR.Blocked, "blocked, nicht failed: nichts geschrieben")
+        conf = st.doc.get("addOnlyConflict") or {}
+        self.assertEqual([c["page"] for c in conf.get("pages") or []], ["Detail"])
+        self.assertEqual(conf["pages"][0]["folder"], "fremd02")
+        self.assertIn("umbenennen", str(cm.exception))
+        self.assertTrue(any(s[0] == "build" and s[1] == "error" for s in st.steps))
+        self.assertTrue(any(t["ref"] == "addOnly" for t in d.todos))
+        self.assertEqual(LR.tree_hashes(root / "Proj.Report"), before, "Bericht unverändert")
+        self.assertFalse(d.backup_dir if hasattr(d, "backup_dir") else False, "keine Sicherung")
+        # Vorschau: dieselbe Kollision als Blocker, Zustand planned (kein Absturz in blocked)
+        d2, st2, _ = self._deploy(root, dryRun=True)
+        d2.check_bridge = d2.check_model = lambda: None
+        d2.check_spec = lambda: raw
+        self.assertEqual(d2.run_dry(), "planned")
+        self.assertTrue(any("Nur neue Seiten" in b for b in st2.doc["plan"]["blockers"]))
+        # Meldungsformat des Konverters (eine Zeile je Seite)
+        self.assertEqual(LR.add_only_conflicts_from(
+            "Abbruch …\n  - „A“ (im Bericht „a“, Ordner f1)\nVorhandene …"),
+            [{"page": "A", "reportName": "a", "folder": "f1"}])
+
+    def test_addonly_kept_pages_untouched_and_no_theme(self):
+        root = self._project()
+        d, st, logs = self._deploy(root)
+        raw = self._spec()
+        nspec = d.build(raw)
+        self.assertTrue(d.add_only)
+        self.assertEqual(d.kept_pages, {"Übersicht"})
+        self.assertEqual(d.kept_folders, {"alt0001"})
+        plan_json = json.loads((root / "mockup" / "out" / "plan.json").read_text(encoding="utf-8"))
+        self.assertEqual([p_["name"] for p_ in plan_json["pages"] if p_.get("kept")], ["Übersicht"])
+        # Basis: die Altbestand-Seite war vorher anders (im Kitchen verschoben)
+        last = self._spec()
+        last["pages"][0]["visuals"][0]["rect"]["x"] += 40
+        LR.write_json_atomic(d.p.last_spec, last)
+        plan = d.plan(raw, nspec, report=False)
+        self.assertEqual([pw["name"] for pw in plan], ["Detail"], "nur die neue Seite")
+        self.assertTrue(d.pages["Übersicht"]["kept"])
+        self.assertEqual(d.pages["Übersicht"]["state"], "skipped")
+        self.assertFalse([t for t in d.todos if t["kind"] == "removed"], "Altbestand nicht als fehlend")
+        self.assertFalse([k for k, v in d.visuals.items() if "fehlt" in v.get("msg", "")])
+        self.assertTrue(any(t["ref"] == "addOnly-kept" for t in d.todos), "Änderung am Altbestand: To-do")
+        self.assertTrue(any(t["ref"] == "addOnly-order" for t in d.todos))
+        # nicht prüfen: der Altbestand zählt nicht zu den geschriebenen Orten
+        self.assertFalse(any(x.startswith("alt0001") for x in d.touched_prefixes(plan)))
+        # Theme und Reihenfolge: nie (Bericht ohne Custom Theme, Fragment da)
+        self.assertIsNotNone(d.theme_fragment())
+        self.assertIsNone(d.theme_info())
+        d.visuals_decide(nspec)
+        self.assertFalse(d.theme_reg, "kein Theme registrieren")
+        self.assertFalse(d.theme_allowed(), "kein set-colors")
+        self.assertFalse(d.theme_wanted())
+        self.assertEqual(d.page_order_moves(plan + [{"pageId": "alt0001"}]), [])
+        self.assertTrue(any(s[0] == "theme" and s[1] == "skipped" and "meta.addOnly" in s[2]
+                            for s in st.steps), "im Status vermerkt")
+        d.publish()
+        self.assertEqual(st.doc["addOnly"]["keptPages"], ["Übersicht"])
+        self.assertEqual(d.plan_summary(plan)["addOnly"]["keptPages"], ["Übersicht"])
+        # ohne addOnly: alles wie bisher (Übersicht wird Delta-Seite, Theme registrierbar)
+        d3, _, _ = self._deploy(root)
+        plain = F.base_spec("pl1")
+        n3 = d3.build(plain)
+        self.assertFalse(d3.add_only)
+        self.assertEqual(len(d3.plan(plain, n3, report=False)), 2)
+        d3.visuals_decide(n3)
+        self.assertTrue(d3.theme_reg)
+
+    def test_addonly_restore_leaves_kept_and_foreign_folders(self):
+        src, dst = self.tmp / "src", self.tmp / "dst"
+        for base, files in ((src, {"alt/page.json": "alt-alt", "neu/page.json": "neu-n",
+                                   "pages.json": "o1"}),
+                            (dst, {"alt/page.json": "alt-jetzt", "neu/page.json": "neu-spaeter",
+                                   "fremd/page.json": "nutzer", "eigen/page.json": "runner",
+                                   "pages.json": "o2"})):
+            for rel, text in files.items():
+                (base / rel).parent.mkdir(parents=True, exist_ok=True)
+                (base / rel).write_text(text, encoding="utf-8")
+        n = LR.sync_tree(src, dst, skip={"alt", "fremd"})
+        read = lambda rel: (dst / rel).read_text(encoding="utf-8")   # noqa: E731
+        self.assertEqual(read("alt/page.json"), "alt-jetzt", "Altbestand unberührt")
+        self.assertEqual(read("fremd/page.json"), "nutzer", "fremde Seite nicht gelöscht")
+        self.assertFalse((dst / "eigen").exists(), "eigene spätere Seite zurückgenommen")
+        self.assertEqual(read("neu/page.json"), "neu-n")
+        self.assertEqual(read("pages.json"), "o1")
+        self.assertEqual(n, 3)
+        import inspect
+        src_code = inspect.getsource(LR.Deploy.run_restore)
+        self.assertIn("skip=skip", src_code)
+        self.assertIn("spec_add_only(spec_raw)", src_code)
+
+    def test_analysis_commands_quotes_and_chains(self):
+        sc = LR.sh_commands
+        self.assertEqual(sc("pbir a 'b c' --x 'it'\\''s'"), [["pbir", "a", "b c", "--x", "it's"]])
+        self.assertEqual(sc("pbir a 'x;y|z&&$(q)' && pbir b \"c d\""),
+                         [["pbir", "a", "x;y|z&&$(q)"], ["pbir", "b", "c d"]])
+        for bad in ("pbir a | sh", "pbir a; rm -rf x", "pbir a & b", "pbir a || b", "pbir $(x)",
+                    "pbir \"$HOME\"", "pbir `id`", "pbir a > f", "pbir a*", "pbir 'offen",
+                    "pbir a &&", "pbir a\x07"):
+            self.assertIsNone(sc(bad), bad)
+        # run_analysis: Kette mit &&, Seitenpfad mit Sonderzeichen, zweiter Teil nur nach Erfolg
+        from types import SimpleNamespace as NS
+        out = self.tmp / "out" / "S"
+        out.mkdir(parents=True)
+        rep = "C:/P/R.Report"
+        page = "Umsatz & Kosten; 'Q1'"
+        qp = "'" + (rep + "/" + page + ".Page").replace("'", "'\\''") + "'"
+        (out / "analysis-commands.sh").write_text("\n".join([
+            "#!/usr/bin/env bash",
+            "pbir visuals sort %s/mk_a.Visual' --by 'X' && pbir visuals topn %s/mk_a.Visual' -n 5"
+            % (qp[:-1], qp[:-1]),
+            "pbir visuals sort %s/mk_b.Visual' --by 'Y' && pbir visuals topn %s/mk_b.Visual' -n 3"
+            % (qp[:-1], qp[:-1]),
+            "pbir visuals sort %s/mk_a.Visual' | tee x" % qp[:-1],
+        ]) + "\n", encoding="utf-8")
+        calls = []
+
+        def pbir(*args):
+            calls.append(list(args))
+            return (1, "", "kaputt") if args[1] == "sort" and "t_b" in args[2] else (0, "", "")
+        fake = NS(p=NS(report_arg=rep), failed_keys=set(), pbir=pbir, todos=[], visuals={},
+                  r=NS(log=lambda m: None))
+        fake.page_out = lambda name: out
+        fake.page_path = lambda pw: "%s/%s.Page" % (rep, pw["display"])
+        fake.todo = lambda *a, **k: fake.todos.append(a)
+        fake.vres = lambda key, state, msg="", **k: fake.visuals.__setitem__(key, (state, msg))
+        fake.run_analysis_cmd = lambda *a: LR.Deploy.run_analysis_cmd(fake, *a)
+        items = [{"key": k, "target": "t_" + k, "action": "create", "changes": set(), "cat": "native",
+                  "visual": {"id": "mk_" + k}} for k in ("a", "b")]
+        LR.Deploy.run_analysis(fake, {"name": page, "display": page, "items": items})
+        self.assertEqual([c[:2] for c in calls], [["visuals", "sort"], ["visuals", "topn"],
+                                                  ["visuals", "sort"]], calls)
+        self.assertEqual(calls[0][2], "%s/%s.Page/t_a.Visual" % (rep, page))
+        self.assertEqual(fake.visuals["b"][0], "warn")
+
+
+    # --- L7: Desktop-Neustart ohne taskkill /T ------------------------------------------ #
+    TABLE = {
+        100: {"ppid": 4, "name": "pbidesktop.exe", "created": 10.0},
+        101: {"ppid": 100, "name": "msmdsrv.exe", "created": 11.0},
+        102: {"ppid": 101, "name": "conhost.exe", "created": 11.5},
+        103: {"ppid": 100, "name": "microsoft.mashup.container.netfx45.exe", "created": 12.0},
+        104: {"ppid": 100, "name": "cefsharp.browsersubprocess.exe", "created": 12.5},
+        200: {"ppid": 100, "name": "daxstudio.exe", "created": 20.0},
+        201: {"ppid": 200, "name": "msmdsrv.exe", "created": 21.0},     # Kind von DAX Studio
+        202: {"ppid": 100, "name": "tabulareditor.exe", "created": 22.0},
+        203: {"ppid": 100, "name": "excel.exe", "created": 23.0},
+        204: {"ppid": 100, "name": "python.exe", "created": 24.0},
+        300: {"ppid": 100, "name": "msmdsrv.exe", "created": 5.0},      # pid-Wiederverwendung
+    }
+
+    def test_l7_desktop_tree_own_helpers_only(self):
+        own, foreign = LR.desktop_tree(100, self.TABLE)
+        self.assertEqual(sorted(h["pid"] for h in own), [101, 102, 103, 104])
+        self.assertEqual(sorted(h["pid"] for h in foreign), [200, 202, 203, 204])
+        self.assertNotIn(201, [h["pid"] for h in own + foreign], "Nachkommen fremder Kinder: nie")
+        self.assertNotIn(300, [h["pid"] for h in own], "älter als Desktop: kein Kind")
+        self.assertEqual(LR.desktop_tree("x", self.TABLE), ([], []))
+        self.assertEqual(LR.desktop_tree(999, self.TABLE), ([], []))
+
+    def _close_fake(self, unsaved, gone_polite, tables):
+        from types import SimpleNamespace as NS
+        calls, logs = [], []
+        orig = (LR.run, LR.process_info, LR.process_table)
+        LR.run = lambda argv, timeout=600, env=None: (calls.append(list(argv)) or (0, "", ""))
+        LR.process_info = lambda pid: ("pbidesktop.exe", "C:\\PBI\\PBIDesktop.exe")
+        seq = iter(tables)
+        last = {"t": tables[-1]}
+
+        def table():
+            try:
+                last["t"] = next(seq)
+            except StopIteration:
+                pass
+            return last["t"]
+        LR.process_table = table
+        st = NS(lock=threading.RLock(), doc={"desktop": {}}, steps=[])
+        st.step = lambda sid, state, msg: st.steps.append((sid, state, msg))
+        fake = NS(opt=NS(auto_restart=True), confirmed=None, inst={"pid": 100,
+                  "hasUnsavedChanges": unsaved}, r=NS(close_cmd=None, log=logs.append, pid=100),
+                  st=st, desk=NS(status=lambda wait=0: {"instances": []}),
+                  is_mine=lambda i: False, p=NS(pbip=Path("X.pbip")))
+        fake.wait_gone = lambda pid, seconds: gone_polite or any("/F" in c for c in calls)
+        wait0, LR.HELPER_WAIT = LR.HELPER_WAIT, 0.0
+        try:
+            LR.Deploy.close_desktop(fake)
+        finally:
+            LR.run, LR.process_info, LR.process_table = orig
+            LR.HELPER_WAIT = wait0
+        return calls, st, logs
+
+    def test_l7_close_never_tree_kills_foreign_children(self):
+        after = {k: v for k, v in self.TABLE.items() if k not in (100, 103, 104)}   # msmdsrv bleibt
+        # 1) höflich geschlossen, msmdsrv bleibt hängen
+        calls, st, logs = self._close_fake(False, True, [self.TABLE, after])
+        self.assertFalse(any("/T" in c for c in calls), calls)
+        self.assertEqual(calls[0], ["taskkill", "/PID", "100"])
+        kill = [c for c in calls if c[:2] == ["taskkill", "/F"]]
+        self.assertEqual(len(kill), 1, calls)
+        killed = {int(kill[0][i + 1]) for i, a in enumerate(kill[0]) if a == "/PID"}
+        self.assertEqual(killed, {101, 102}, "nur eigene Hilfsprozesse (AS-Instanz samt conhost)")
+        for foreign in (200, 201, 202, 203, 204, 300):
+            self.assertNotIn(str(foreign), sum(calls, []), "fremd: %s" % foreign)
+        msg = [m for sid, state, m in st.steps if sid == "desktop"][-1]
+        self.assertIn("laufen weiter", msg)
+        self.assertIn("daxstudio.exe", msg)
+        self.assertTrue(any("fremde Kindprozesse nicht angefasst" in l for l in logs))
+        # 2) ungespeichert: sofort hart, aber nur Desktop (/F ohne /T)
+        calls, st, _ = self._close_fake(True, False, [self.TABLE, {}])
+        self.assertEqual(calls[0], ["taskkill", "/PID", "100", "/F"])
+        self.assertFalse(any("/T" in c for c in calls), calls)
+        # 3) msmdsrv unter derselben pid, aber neu gestartet: nicht beenden
+        reused = dict(after)
+        reused[101] = dict(after[101], created=99.0)
+        reused.pop(102)
+        calls, _, _ = self._close_fake(False, True, [self.TABLE, reused])
+        self.assertFalse([c for c in calls if c[:2] == ["taskkill", "/F"]], calls)
+        import inspect
+        self.assertNotIn('"/T"', inspect.getsource(LR.Deploy.close_desktop))
+
+
+    def test_l7_process_table_powershell_and_wmic(self):
+        """Windows simuliert: os.name = "nt" über einen Stellvertreter, psutil fehlt, run liefert
+        die Ausgabe von PowerShell bzw. wmic."""
+        class OsNt:
+            name = "nt"
+
+            def __getattr__(self, k):
+                return getattr(os, k)
+        ps = json.dumps([{"ProcessId": 100, "ParentProcessId": 4, "Name": "PBIDesktop.exe",
+                          "Created": "2026-12-21T10:00:00.0000000Z"},
+                         {"ProcessId": 101, "ParentProcessId": 100, "Name": "msmdsrv.exe",
+                          "Created": "2026-12-21T10:00:05.0000000Z"}])
+        wmic = ("\r\nNode,CreationDate,Name,ParentProcessId,ProcessId\r\n"
+                "PC,20261221100000.000000+060,PBIDesktop.exe,4,100\r\n"
+                "PC,20261221100010.000000+060,DaxStudio.exe,100,200\r\n")
+        seen = []
+
+        def fake_run(argv, timeout=600, env=None):
+            seen.append(argv[0])
+            if argv[0] == "powershell":
+                return (0, ps, "") if mode["ps"] else (1, "", "nicht da")
+            return 0, wmic, ""
+        mode = {"ps": True}
+        orig_os, orig_run, orig_ps = LR.os, LR.run, sys.modules.get("psutil")
+        LR.os, LR.run, sys.modules["psutil"] = OsNt(), fake_run, None
+        try:
+            t = LR.process_table()
+            self.assertEqual(t[101], {"ppid": 100, "name": "msmdsrv.exe",
+                                      "created": "2026-12-21T10:00:05.0000000Z"})
+            self.assertEqual(LR.desktop_tree(100, t)[0][0]["pid"], 101)
+            mode["ps"] = False
+            t = LR.process_table()
+            self.assertEqual(seen[-2:], ["powershell", "wmic"])
+            self.assertEqual(t[200]["name"], "daxstudio.exe")
+            self.assertEqual(LR.desktop_tree(100, t), ([], [{"pid": 200, "name": "daxstudio.exe",
+                                                            "created": "20261221100010.000000+060"}]))
+        finally:
+            LR.os, LR.run = orig_os, orig_run
+            if orig_ps is None:
+                sys.modules.pop("psutil", None)
+            else:
+                sys.modules["psutil"] = orig_ps
+
+
+    # --- L8: .cmd-Shims ohne cmd.exe ----------------------------------------------------- #
+    NPM_SHIM = ('@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\n'
+                'SETLOCAL\r\nCALL :find_dp0\r\n\r\nIF EXIST "%dp0%\\node.exe" (\r\n'
+                '  SET "_prog=%dp0%\\node.exe"\r\n) ELSE (\r\n  SET "_prog=node"\r\n'
+                '  SET PATHEXT=%PATHEXT:;.JS;=;%\r\n)\r\n\r\nendLocal & goto #_undefined_# 2>NUL '
+                '|| title %COMSPEC% & "%_prog%"  "%dp0%\\node_modules\\@pbi\\desktop-bridge\\bin\\cli.js" %*\r\n')
+    OLD_SHIM = ('@IF EXIST "%~dp0\\node.exe" (\r\n  "%~dp0\\node.exe"  "%~dp0\\..\\pbir\\bin\\run.js" %*\r\n'
+                ') ELSE (\r\n  @SETLOCAL\r\n  @SET PATHEXT=%PATHEXT:;.JS;=;%\r\n'
+                '  node  "%~dp0\\..\\pbir\\bin\\run.js" %*\r\n)\r\n')
+
+    def _shim_dir(self):
+        d = self.tmp / "npm"
+        cli = d / "node_modules" / "@pbi" / "desktop-bridge" / "bin" / "cli.js"
+        cli.parent.mkdir(parents=True)
+        cli.write_text("console.log(JSON.stringify(process.argv.slice(2)));\n", encoding="utf-8")
+        (d / "powerbi-desktop.cmd").write_text(self.NPM_SHIM, encoding="utf-8")
+        return d, cli
+
+    def test_l8_npm_shim_resolved_to_node(self):
+        import model_ops as MO
+        d, cli = self._shim_dir()
+        shim = d / "powerbi-desktop.cmd"
+        node = shutil.which("node")
+        evil = ["screenshot", "Umsatz & calc", "100%PATH%", "a\"b", "x^y!z"]
+        if node:
+            self.assertEqual(MO.safe_argv([shim] + evil), [node, str(cli.resolve())] + evil)
+        # node.exe neben dem Shim gewinnt (wie npm)
+        (d / "node.exe").write_text("", encoding="utf-8")
+        self.assertEqual(MO.safe_argv([shim, "a"]), [str(d / "node.exe"), str(cli.resolve()), "a"])
+        (d / "node.exe").unlink()
+        # ältere npm-Form mit ..\\
+        run_js = self.tmp / "pbir" / "bin" / "run.js"
+        run_js.parent.mkdir(parents=True)
+        run_js.write_text("", encoding="utf-8")
+        (d / "pbir.cmd").write_text(self.OLD_SHIM, encoding="utf-8")
+        if node:
+            self.assertEqual(MO.safe_argv([d / "pbir.cmd", "ls"]), [node, str(run_js.resolve()), "ls"])
+        # Test-Shim dieses Repos (Python-Einstieg)
+        self.assertEqual(MO.safe_argv([HERE / "fake_te.cmd", "--version"]),
+                         [sys.executable, str((HERE / "fake_te.py").resolve()), "--version"])
+        # .exe und Programme ohne Endung: unverändert, Argumentliste
+        self.assertEqual(MO.safe_argv(["C:/te/te.exe", "a & b"]), ["C:/te/te.exe", "a & b"])
+        # Ende zu Ende: run() startet node direkt, & und % kommen unverändert an
+        if node:
+            rc, out, err = LR.run([str(shim)] + evil, timeout=60)
+            self.assertEqual(rc, 0, err)
+            self.assertEqual(json.loads(out), evil)
+
+    def test_l8_other_cmd_quoted_or_refused(self):
+        import model_ops as MO
+        plain = self.tmp / "tool.cmd"
+        plain.write_text("@echo off\r\nsomething.exe %*\r\n", encoding="utf-8")
+        for bad in ('Umsatz "Ist"', "100%", "Hallo!", "a\nb"):
+            with self.assertRaises(MO.ShimError) as cm:
+                MO.safe_argv([plain, "add", bad])
+            self.assertIn("cmd.exe", str(cm.exception))
+        rc, out, err = LR.run([str(plain), "x", "50%"])
+        self.assertEqual(rc, 126)
+        self.assertIn("Nicht ausgeführt", err)
+        r = MO._run([str(plain)], ["add", 'CALCULATE([A], T[x] = "a")'])
+        self.assertEqual(r["code"], 126)
+
+        class OsNt:                              # Windows simuliert: Befehlszeile für cmd.exe
+            name = "nt"
+
+            def __getattr__(self, k):
+                return getattr(os, k)
+        orig = MO.os
+        MO.os = OsNt()
+        try:
+            line = MO.safe_argv([plain, "Umsatz & calc", "C:\\Pfad mit Leer\\", "(Ist)|x"])
+        finally:
+            MO.os = orig
+        self.assertEqual(line, '"%s" "Umsatz & calc" "C:\\Pfad mit Leer\\\\" "(Ist)|x"' % plain)
+
+    def test_l8_te_dax_through_shim_unchanged(self):
+        import model_ops as MO
+        echo = self.tmp / "echo_args.py"
+        echo.write_text("import json, sys\nprint(json.dumps(sys.argv[1:]))\n", encoding="utf-8")
+        shim = self.tmp / "te.cmd"
+        shim.write_text('@echo off\r\npython "%~dp0echo_args.py" %*\r\n', encoding="utf-8")
+        dax = 'CALCULATE([Umsatz], DimRegion[Region] = "Nord & Süd", KEEPFILTERS(1)) & "%"'
+        r = MO._run([str(shim)], ["set", "_Measures/Marge %", "-p", "Expression=" + dax])
+        self.assertEqual(r["code"], 0, r["err"])
+        self.assertEqual(json.loads(r["out"]), ["set", "_Measures/Marge %", "-p", "Expression=" + dax])
+
+
+    # --- L9: Hash mit before und Bindungsschlüssel --------------------------------------- #
+    def test_l9_hash_covers_before_and_key(self):
+        import hashlib
+        import model_ops as MO
+        key = "0123456789abcdef0123456789abcdef"
+        op = {"kind": "changeDax", "ref": "_Measures.AC", "target": "_Measures/AC",
+              "table": "_Measures", "before": {"expression": "SUM(F[Amount])"},
+              "after": {"expression": "SUM(F[Amount]) * 1.19"}}
+        h = MO.op_hash(op, key)
+        text = ("mk-approval-2\nchangeDax\n_Measures/AC\n"
+                '{"expression":"SUM(F[Amount]) * 1.19"}\n{"expression":"SUM(F[Amount])"}\n' + key)
+        self.assertEqual(h, hashlib.sha256(text.encode("utf-8")).hexdigest())
+        # Stand im Modell geändert (jemand hat die Kennzahl inzwischen bearbeitet): anderer Hash
+        self.assertNotEqual(h, MO.op_hash(dict(op, before={"expression": "SUM(F[Betrag])"}), key))
+        self.assertNotEqual(h, MO.op_hash(op, "f" * 32))           # andere Sitzung
+        self.assertNotEqual(h, MO.op_hash(op))                     # ohne Schlüssel
+        # alte Form (kind, target, Inhalt) passt nie mehr
+        old = hashlib.sha256(("changeDax\n_Measures/AC\n"
+                              '{"expression":"SUM(F[Amount]) * 1.19"}').encode("utf-8")).hexdigest()
+        self.assertNotIn(old, MO.approval_hashes(op, None, key))
+        self.assertIn(h, MO.approval_hashes(op, None, key))
+        # Korrektur ändert nur das Ziel, before bleibt im Hash
+        ov = {"dax": "SUM(F[Amount]) * 1.2"}
+        self.assertIn(MO.op_hash(dict(op, after={"expression": ov["dax"]}), key),
+                      MO.approval_hashes(op, ov, key))
+        # plan(): Hash mit Schlüssel, before aus der Spec (ohne te)
+        ops = MO.plan({"fields": [{"table": "_Measures", "name": "AC", "ref": "_Measures.AC",
+                                   "kind": "measure", "expression": "SUM(F[Amount])",
+                                   "daxProposal": "SUM(F[Amount]) * 1.19"}]},
+                      "/nonexistent", probe=False, approval_key=key)
+        cd = [o for o in ops if o["kind"] == "changeDax"][0]
+        self.assertEqual(cd["before"], {"expression": "SUM(F[Amount])"})
+        self.assertEqual(cd["hash"], MO.op_hash(cd, key))
+
+    def test_l9_key_file_bound_to_project_and_host(self):
+        sd = self.tmp / "state"
+        logs = []
+        self.assertEqual(LR.load_approval_key(sd, create=False), "")
+        k1 = LR.load_approval_key(sd, logs.append)
+        self.assertRegex(k1, r"^[0-9a-f]{32}$")
+        doc = json.loads((sd / "approval-key.json").read_text(encoding="utf-8"))
+        self.assertEqual((doc["key"], doc["host"]), (k1, LR.host_tag()))
+        self.assertEqual(LR.load_approval_key(sd), k1)              # bleibt über Neustarts
+        self.assertEqual(LR.load_approval_key(sd, create=False), k1)
+        # Ordner auf einen anderen Rechner kopiert (anderer host): neuer Schlüssel
+        orig = LR.host_tag
+        LR.host_tag = lambda: "0" * 16
+        try:
+            k2 = LR.load_approval_key(sd, logs.append)
+        finally:
+            LR.host_tag = orig
+        self.assertNotEqual(k1, k2)
+        self.assertTrue(any("anderer Rechner" in m for m in logs), logs)
+        # kaputte Datei: neuer Schlüssel, kein Absturz
+        (sd / "approval-key.json").write_text('{"key": "zu kurz"', encoding="utf-8")
+        self.assertRegex(LR.load_approval_key(sd), r"^[0-9a-f]{32}$")
+        # host_tag verrät weder Rechner- noch Benutzernamen
+        import platform
+        self.assertNotIn(platform.node().lower(), LR.host_tag())
+
+    def test_l9_approval_view_requires_binding(self):
+        from types import SimpleNamespace as NS
+        import model_ops as MO
+        key = LR.load_approval_key(self.tmp / "state")
+        ops = MO.plan({"fields": [{"table": "_Measures", "name": "AC", "ref": "_Measures.AC",
+                                   "kind": "measure", "expression": "SUM(F[Amount])",
+                                   "daxProposal": "SUM(F[Amount]) * 1.19"}]},
+                      "/nonexistent", probe=False, approval_key=key)
+        op = [o for o in ops if o["kind"] == "changeDax"][0]
+        # Deploy-Attrappe ohne akey: approval_key_of liest den Schlüssel aus .state
+        fake = NS(model_ops=[op], p=NS(state_dir=self.tmp / "state"), r=NS(te=None))
+        self.assertEqual(LR.approval_key_of(fake), key)
+
+        def view(**e):
+            entry = dict({"id": op["id"], "hash": op["hash"], "by": "t", "at": "x",
+                          "overrides": {}, "form": "hash", "key": key}, **e)
+            return LR.Deploy.approval_view(fake, [entry])[op["id"]]
+        self.assertTrue(view()["approved"])
+        v = view(key=None)
+        self.assertTrue(v["stale"])
+        self.assertIn("ohne Bindung", v["why"])
+        v = view(key="f" * 32)
+        self.assertTrue(v["stale"])
+        self.assertIn("anderen Sitzung", v["why"])
+        # Freigabe mit Schlüssel, aber über einen anderen Stand davor gerechnet: veraltet
+        other = MO.op_hash(dict(op, before={"expression": "SUM(F[Betrag])"}), key)
+        v = view(hash=other)
+        self.assertTrue(v["stale"])
+        self.assertIn("Stand im Modell", v["why"])
+        # read_approvals liest key mit, Freigaben aus einem Repo ohne key gelten nicht
+        fake.p.approvals = self.tmp / "model-approvals.json"
+        fake.p.approvals.write_text(json.dumps({"approvals": [
+            {"id": op["id"], "hash": op["hash"], "by": "Kollege", "at": "2026-12-01"}]}),
+            encoding="utf-8")
+        entries = LR.Deploy.read_approvals(fake)
+        self.assertIsNone(entries[0]["key"])
+        self.assertTrue(LR.Deploy.approval_view(fake, entries)[op["id"]]["stale"])
+
+    def test_l9_status_publishes_key(self):
+        p = mini_project(self.tmp)
+        st = LR.Status(p, lambda m: None, session_id="s1", recover=False,
+                       approval_key="0123456789abcdef0123456789abcdef")
+        self.assertEqual(st.doc["runner"]["approvalKey"], "0123456789abcdef0123456789abcdef")
+
+
+    # --- L10: mk-live.cmd mit Umlauten im Profilpfad ------------------------------------ #
+    def test_l10_shim_cmd_codepage(self):
+        import mk_live as MK
+        env = {"LOCALAPPDATA": r"C:\Users\Jürgen\AppData\Local", "USERPROFILE": r"C:\Users\Jürgen",
+               "APPDATA": r"C:\Users\Jürgen\AppData\Roaming"}
+        py = r"C:\Users\Jürgen\AppData\Local\Programs\Python\Python313\python.exe"
+        script = r"C:\Users\Jürgen\Repos\Kitchen 100%\mockup-live\agent\mk_live.py"
+        # Fehlerbild vorher: UTF-8 geschrieben, cmd liest in der OEM-Codepage (850): Pfad kaputt
+        self.assertNotIn("Jürgen", py.encode("utf-8").decode("cp850"))
+        # (1) bekannte Ordner als Variable: rein ASCII, cmd setzt den Pfad zur Laufzeit ein
+        data, form = MK.shim_bytes(py, script, env, oem=None)
+        self.assertEqual(form, "ascii")
+        text = data.decode("ascii")
+        self.assertIn(r'"%LOCALAPPDATA%\Programs\Python\Python313\python.exe"', text)
+        self.assertIn(r'"%USERPROFILE%\Repos\Kitchen 100%%\mockup-live\agent\mk_live.py" %*', text)
+        self.assertTrue(text.startswith("@echo off\r\n") and text.endswith("\r\n"))
+        # Groß/Klein und / egal, längster Ordner gewinnt
+        self.assertEqual(MK.cmd_path("c:/users/jürgen/appdata/local/x.exe", env),
+                         "%LOCALAPPDATA%/x.exe")
+        self.assertEqual(MK.cmd_path(r"C:\Users\Jürgen2\x.exe", env), r"C:\Users\Jürgen2\x.exe")
+        # (2) Rest nicht ASCII, in der OEM-Codepage darstellbar: so geschrieben, cmd liest richtig
+        data, form = MK.shim_bytes(r"D:\Tools\Jürgen\python.exe", r"D:\x\mk_live.py", {}, oem="cp850")
+        self.assertEqual(form, "oem:cp850")
+        self.assertIn(r'"D:\Tools\Jürgen\python.exe"', data.decode("cp850"))
+        self.assertNotIn("chcp", data.decode("cp850"))
+        # (3) nicht darstellbar (Ł in 850): UTF-8 mit chcp 65001, vorige Codepage zurück, Rückgabewert
+        data, form = MK.shim_bytes(r"D:\Tools\Łukasz\python.exe", r"D:\x\mk_live.py", {}, oem="cp850")
+        self.assertEqual(form, "utf8-chcp")
+        lines = data.decode("utf-8").split("\r\n")
+        i_chcp = next(i for i, ln in enumerate(lines) if ln.startswith("chcp 65001"))
+        i_py = next(i for i, ln in enumerate(lines) if "Łukasz" in ln)
+        self.assertTrue(all(ln.isascii() for ln in lines[:i_py]), "vor chcp nur ASCII")
+        self.assertLess(i_chcp, i_py)
+        self.assertIn('for /f "tokens=2 delims=:." %%c in (\'chcp\') do set "MK_CP=%%c"', lines)
+        self.assertEqual(lines[i_py + 1:i_py + 4], ['set "MK_RC=%ERRORLEVEL%"',
+                                                   "if defined MK_CP chcp %MK_CP% >nul",
+                                                   "exit /b %MK_RC%"])
+        self.assertIn("setlocal", lines)
+        # install_shim schreibt Bytes (keine Neukodierung)
+        orig = (MK.shim_dirs, MK.python_exe, MK.oem_codepage)
+        MK.shim_dirs = lambda: [self.tmp / "bin"]
+        MK.python_exe = lambda: r"D:\Tools\Jürgen\python.exe"
+        MK.oem_codepage = lambda: "cp850"
+        try:
+            target = MK.install_shim()
+        finally:
+            MK.shim_dirs, MK.python_exe, MK.oem_codepage = orig
+        raw = target.read_bytes()
+        self.assertIn("Jürgen".encode("cp850"), raw)
+        self.assertNotIn("Jürgen".encode("utf-8"), raw)
+
+    # --- L10: GUID-Manifest der Kitchen-Visuals ------------------------------------------- #
+    def _pbiviz(self, path, guid, version="1.0.0.0"):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        res = "resources/%s.pbiviz.json" % guid
+        with zipfile.ZipFile(path, "w") as zf:
+            zf.writestr("package.json", json.dumps({"visual": {"guid": guid, "version": version,
+                                                               "displayName": "X"},
+                                                    "resources": [{"file": res}]}))
+            zf.writestr(res, json.dumps({"visual": {"guid": guid, "version": version}}))
+        return path
+
+    def test_l10_visual_guid_manifest(self):
+        import visuals_install as VI
+        good = VI.KITCHEN_GUIDS["chartkitchen"]
+        self.assertEqual(set(VI.KITCHEN_GUIDS), {"chartkitchen", "gantt", "pnl", "kpicard"})
+        repo = self.tmp / "repo"
+        ck = repo / "ibcsInspiredChartDeck" / "dist"
+        self._pbiviz(ck / ("%s.1.0.0.0.pbiviz" % good), good, "1.0.0.0")
+        # neuere Version, aber fremde GUID (umbenanntes oder falsch gebautes Paket)
+        evil = "chartKitchenByDatenWG00000000000000000000000000000000"
+        self._pbiviz(ck / ("%s.9.0.0.0.pbiviz" % evil), evil, "9.0.0.0")
+        self._pbiviz(repo / "pnlByDatenWG" / "dist" / "fremd.pbiviz", "fremdesVisual123", "5.0.0.0")
+        zg = "zugKpi" + "AB" * 16
+        self._pbiviz(repo / "zugKpi" / "dist" / ("%s.1.0.0.0.pbiviz" % zg), zg)
+        old = os.environ.pop("KITCHEN_VISUALS_ROOTS", None)
+        try:
+            probs = []
+            cat = VI.catalog(repo, problems=probs)
+            self.assertEqual((cat["chartkitchen"]["guid"], cat["chartkitchen"]["version"]),
+                             (good, "1.0.0.0"), "fremde GUID trotz höherer Version nicht genommen")
+            self.assertNotIn("pnl", cat)
+            self.assertEqual(cat["zugkpi"]["guid"], zg)        # ohne Manifest: Form Ordner + 32 Hex
+            self.assertEqual({p["name"] for p in probs}, {"chartkitchen", "pnl"})
+            msg = next(p for p in probs if p["name"] == "pnl")["message"]
+            self.assertIn(VI.KITCHEN_GUIDS["pnl"], msg)
+            self.assertIn("fremdesVisual123", msg)
+            # Name zeigt nur auf ein falsches Paket: klare Meldung statt „nicht gefunden"
+            with self.assertRaises(VI.VisualGuidError) as cm:
+                VI.resolve("pnl", repo)
+            self.assertIn("GUID-Manifest", str(cm.exception))
+            # install prüft vor dem Schreiben: Paket in dist/ mit falscher GUID, expect falsch
+            rep = mini_project(self.tmp).report
+            before = (rep / "definition" / "report.json").read_bytes()
+            with self.assertRaises(VI.VisualGuidError):
+                VI.install(rep, ck / ("%s.9.0.0.0.pbiviz" % evil))
+            with self.assertRaises(VI.VisualGuidError):
+                VI.install(rep, ck / ("%s.1.0.0.0.pbiviz" % good), expect=VI.KITCHEN_GUIDS["gantt"])
+            self.assertEqual((rep / "definition" / "report.json").read_bytes(), before)
+            self.assertFalse((rep / "CustomVisuals").exists())
+            res = VI.install(rep, ck / ("%s.1.0.0.0.pbiviz" % good), expect=good)
+            self.assertEqual((res["guid"], res["action"]), (good, "installed"))
+        finally:
+            if old is not None:
+                os.environ["KITCHEN_VISUALS_ROOTS"] = old
+        # das echte Repo: alle gebauten Kitchen-Visuals passen zum Manifest
+        probs = []
+        VI.catalog(problems=probs)
+        self.assertEqual(probs, [])
+
+
 def _flat(suite):
     for t in suite:
         if isinstance(t, unittest.TestSuite):
@@ -4478,6 +5532,8 @@ def main() -> int:
     suite.addTests(loader.loadTestsFromTestCase(CanvasTests))
     suite.addTests(loader.loadTestsFromTestCase(BetaUnitTests))
     suite.addTests(loader.loadTestsFromTestCase(FixUnitTests))
+    suite.addTests(loader.loadTestsFromTestCase(ReviewLiveUnitTests))
+    suite.addTests(loader.loadTestsFromTestCase(ReviewLive2UnitTests))
     if not opt.fast:
         suite.addTests(loader.loadTestsFromTestCase(RunnerTests))
         suite.addTests(loader.loadTestsFromTestCase(V2Tests))

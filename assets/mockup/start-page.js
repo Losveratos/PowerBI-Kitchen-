@@ -1,12 +1,15 @@
 /* MockupKitchen · Einstieg (ab 0.13.2)
  *
  * Ganzseitige Auswahl vor dem Start-Assistenten, beim Öffnen und über „Neu": vier gleichwertige Wege (ab 0.16.0).
- *   1. Weiterarbeiten: der zuletzt bearbeitete Stand (localStorage) bleibt; dazu Projektdatei öffnen und einen
- *      Power-BI-Bericht (PBIP, PBIR-Format) einlesen. Ohne gespeicherten Stand heißt die Karte „Vorhandenes öffnen".
+ *   1. Weiterarbeiten: der zuletzt bearbeitete Stand (localStorage) bleibt; dazu eine andere Projektdatei öffnen.
+ *      Ohne gespeicherten Stand heißt die Karte „Projektdatei öffnen“ (nur .mockup.json).
  *   2. Neu mit dem Assistenten (setup-wizard.js). Abbrechen im Assistenten führt hierher zurück.
  *   3. Direkt ins ganze Kitchen: leere Seite oder Beispielseite, Einfach-Modus aus, keine Fragen.
- *   4. Bestehendes Projekt (0.16.0): PBIP-Ordner einlesen, danach der Dialog „In DatenWG-Standards bringen“ (standards.js).
- *      Die Claude-App setzt MK_START.openExisting und liest den Ordner über desktop.fs.
+ *   4. Bestehendes Projekt (0.16.0): Projektordner (PBIP oder Fabric App) einlesen, danach der Dialog „In DatenWG-Standards
+ *      bringen“ (standards.js). Unter „Technische Details“ liest „Ohne Standards einlesen …“ den Ordner 1:1 ein (mit Live-Helfer:
+ *      verbinden). Fehler stehen in Alltagssprache im Kasten der Karte (MK_STD.errText), nicht als Meldung hinter dem Dialog.
+ *      Ohne Ordnerzugriff im Browser (nur Chrome und Edge) ist der Knopf aus. Die Claude-App setzt MK_START.openExisting und liest
+ *      den Ordner über desktop.fs.
  * Ist ein gespeicherter Stand da, ist „Weiterarbeiten" vorgewählt, sonst der Assistent. Die Reihenfolge der Karten bleibt.
  * „Beim Start nicht mehr zeigen" merkt sich der Browser (mockupkitchen.start.v1); über „Neu" bleibt der Einstieg erreichbar.
  *
@@ -26,22 +29,22 @@
 
   // ------------------------------------------------------------------ Texte
   Object.assign(I.dict.de, {
-    'tip.new': 'Einstieg: weiterarbeiten oder Vorhandenes öffnen, neu mit dem Assistenten oder direkt ins ganze Kitchen. Ein geänderter Entwurf wird erst nach Rückfrage ersetzt.',
+    'tip.new': 'Einstieg: weiterarbeiten oder eine Projektdatei öffnen, neu mit dem Assistenten, direkt ins ganze Kitchen oder ein bestehendes Projekt einlesen. Ein geänderter Entwurf wird erst nach Rückfrage ersetzt.',
     'mks.brand': 'MockupKitchen', 'mks.brandSub': 'Power-BI- und Fabric-App-Mockups',
     'mks.q': 'Wie möchtest du starten?', 'mks.lead': 'Vier Wege, alle führen in denselben Editor. Über „Neu“ kommst du jederzeit hierher zurück.',
     'mks.close': 'Schließen, zum Editor',
     'mks.c.resume': 'Weiterarbeiten', 'mks.c.resume.sub': 'Am zuletzt bearbeiteten Stand weitermachen. Er liegt in diesem Browser.',
     'mks.c.resumeNew': 'Den aktuellen Entwurf weiterbearbeiten. Er bleibt, wie er ist.',
-    'mks.c.open': 'Vorhandenes öffnen', 'mks.c.open.sub': 'Eine Projektdatei (.mockup.json) öffnen oder einen Power-BI-Bericht (PBIP) einlesen.',
-    'mks.c.wizard': 'Neu mit dem Assistenten', 'mks.c.wizard.sub': 'Sechs kurze Fragen: Ziel, Auflösung, Daten, Use Case, 1 bis 6 Seiten, Filter. Danach steht das Grundgerüst.',
+    'mks.c.open': 'Projektdatei öffnen', 'mks.c.open.sub': 'Einen gespeicherten Arbeitsstand öffnen (Datei .mockup.json).',
+    'mks.c.wizard': 'Neu mit dem Assistenten', 'mks.c.wizard.sub': 'Sieben kurze Fragen: Ziel, Auflösung, Daten, Use Case, 1 bis 6 Seiten, Filter, Oberfläche. Danach steht das Grundgerüst.',
     'mks.c.kitchen': 'Direkt ins ganze Kitchen', 'mks.c.kitchen.sub': 'Ohne Fragen, alle Optionen sichtbar. Du baust die Seiten selbst.',
     'mks.meta': '{p} Seite(n) · {n} Kachel(n) · {t}', 'mks.metaModel': 'Modell „{m}“',
     'mks.badge.first': 'gut für den Anfang', 'mks.badge.all': 'Einfach-Modus aus',
-    'mks.x.resume': 'Oder etwas anderes öffnen', 'mks.x.open': 'Was möchtest du öffnen?',
+    'mks.x.resume': 'Oder etwas anderes öffnen', 'mks.x.open.t': 'Einen Power-BI-Bericht oder eine Fabric App einlesen?', 'mks.x.open.go': 'Zu „Bestehendes Projekt“',
     'mks.x.kitchen': 'Womit beginnt die erste Seite?',
     'mks.file': 'Projektdatei öffnen …', 'mks.fileOther': 'Andere Projektdatei öffnen …',
-    'mks.report': 'Power-BI-Bericht einlesen …', 'mks.reportTip': 'PBIP-Ordner wählen: Seiten und Kacheln kommen aus dem Bericht (PBIR-Format), das Modell kommt mit, wenn der Ordner ein *.SemanticModel enthält. Die Dateien bleiben im Browser.',
-    'mks.reportLive': 'Mit Live-Verbindung: der Ordner bleibt verbunden.', 'mks.reportNo': 'Bericht einlesen braucht Chrome oder Edge (Ordnerzugriff im Browser).',
+    'mks.report': 'Ohne Standards einlesen …', 'mks.reportTip': 'Liest Seiten und Kacheln 1:1 ein, ohne Vorschläge. Das Modell kommt mit, wenn der Ordner ein *.SemanticModel enthält. Die Dateien bleiben im Browser.',
+    'mks.reportLive': 'Mit Live-Verbindung: der Ordner bleibt verbunden.', 'mks.reportNo': 'Projektordner einlesen braucht Chrome oder Edge.',
     'mks.k.empty': 'Leere Seite', 'mks.k.empty.sub': '2 × 2 leere Kacheln', 'mks.k.sample': 'Beispielseite', 'mks.k.sample.sub': 'Kennzahlen, Hauptgrafik, Details',
     'mks.go.resume': '„{n}“ weiterbearbeiten', 'mks.go.open': 'Projektdatei öffnen …', 'mks.go.wizard': 'Assistent starten',
     'mks.go.kitchen': 'Ins Kitchen', 'mks.go.kitchenReplace': 'Entwurf ersetzen und ins Kitchen',
@@ -49,25 +52,25 @@
     'mks.done.kitchen': 'Alle Optionen sichtbar. Der Schalter „Einfach“ oben blendet sie wieder aus.',
     'mks.done.report': 'Bericht „{n}“ eingelesen: {p} Seite(n)', 'mks.done.reportModel': 'Bericht „{n}“ eingelesen: {p} Seite(n), Modell mit {m} Tabellen',
     'mks.report.noModel': 'Kein Modell im Ordner: für die Felder den Projektordner mit *.SemanticModel wählen.',
-    'mks.report.fail': 'Bericht nicht lesbar: {msg}', 'mks.report.pickParent': '„{f}“ ist ein Modellordner. Bitte den Projektordner oder den *.Report-Ordner wählen.',
+    'mks.report.fail': 'Bericht nicht lesbar: {msg}',
   });
   if (I.dict.en) Object.assign(I.dict.en, {
-    'tip.new': 'Start: continue or open existing work, new with the assistant, or straight into the full kitchen. A changed draft is only replaced after you confirm.',
+    'tip.new': 'Start: continue or open a project file, new with the assistant, straight into the full kitchen, or read an existing project. A changed draft is only replaced after you confirm.',
     'mks.brand': 'MockupKitchen', 'mks.brandSub': 'Power BI and Fabric app mock-ups',
     'mks.q': 'How do you want to start?', 'mks.lead': 'Four ways, all lead into the same editor. “New” brings you back here at any time.',
     'mks.close': 'Close, go to the editor',
     'mks.c.resume': 'Continue', 'mks.c.resume.sub': 'Pick up the last edited draft. It is stored in this browser.',
     'mks.c.resumeNew': 'Keep working on the current draft. It stays as it is.',
-    'mks.c.open': 'Open existing', 'mks.c.open.sub': 'Open a project file (.mockup.json) or read a Power BI report (PBIP).',
-    'mks.c.wizard': 'New with the assistant', 'mks.c.wizard.sub': 'Six short questions: target, resolution, data, use case, 1 to 6 pages, filters. Then the frame is ready.',
+    'mks.c.open': 'Open project file', 'mks.c.open.sub': 'Open a saved draft (.mockup.json file).',
+    'mks.c.wizard': 'New with the assistant', 'mks.c.wizard.sub': 'Seven short questions: target, resolution, data, use case, 1 to 6 pages, filters, surface. Then the frame is ready.',
     'mks.c.kitchen': 'Straight into the full kitchen', 'mks.c.kitchen.sub': 'No questions, all options visible. You build the pages yourself.',
     'mks.meta': '{p} page(s) · {n} tile(s) · {t}', 'mks.metaModel': 'Model “{m}”',
     'mks.badge.first': 'good for a start', 'mks.badge.all': 'Simple mode off',
-    'mks.x.resume': 'Or open something else', 'mks.x.open': 'What do you want to open?',
+    'mks.x.resume': 'Or open something else', 'mks.x.open.t': 'Read a Power BI report or a Fabric app?', 'mks.x.open.go': 'Go to “Existing project”',
     'mks.x.kitchen': 'What does the first page start with?',
     'mks.file': 'Open project file …', 'mks.fileOther': 'Open another project file …',
-    'mks.report': 'Read Power BI report …', 'mks.reportTip': 'Choose a PBIP folder: pages and tiles come from the report (PBIR format), the model comes along if the folder holds a *.SemanticModel. The files stay in the browser.',
-    'mks.reportLive': 'With live connection: the folder stays connected.', 'mks.reportNo': 'Reading a report needs Chrome or Edge (folder access in the browser).',
+    'mks.report': 'Read without standards …', 'mks.reportTip': 'Reads pages and tiles 1:1, without suggestions. The model comes along if the folder holds a *.SemanticModel. The files stay in the browser.',
+    'mks.reportLive': 'With live connection: the folder stays connected.', 'mks.reportNo': 'Reading a project folder needs Chrome or Edge.',
     'mks.k.empty': 'Empty page', 'mks.k.empty.sub': '2 × 2 empty tiles', 'mks.k.sample': 'Sample page', 'mks.k.sample.sub': 'KPIs, main chart, details',
     'mks.go.resume': 'Continue “{n}”', 'mks.go.open': 'Open project file …', 'mks.go.wizard': 'Start the assistant',
     'mks.go.kitchen': 'Into the kitchen', 'mks.go.kitchenReplace': 'Replace draft, into the kitchen',
@@ -75,7 +78,7 @@
     'mks.done.kitchen': 'All options visible. The “Simple” switch at the top hides them again.',
     'mks.done.report': 'Report “{n}” read: {p} page(s)', 'mks.done.reportModel': 'Report “{n}” read: {p} page(s), model with {m} tables',
     'mks.report.noModel': 'No model in the folder: choose the project folder with *.SemanticModel to get the fields.',
-    'mks.report.fail': 'Report not readable: {msg}', 'mks.report.pickParent': '“{f}” is a model folder. Please choose the project folder or the *.Report folder.',
+    'mks.report.fail': 'Report not readable: {msg}',
   });
 
   // ------------------------------------------------------------------ Planung (ohne DOM prüfbar)
@@ -128,6 +131,11 @@
   .mks-x .btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
   .mks-x .hint{margin:10px 0 0;font-size:12px;color:var(--ink-mute);line-height:1.45}
   .mks-x .mkw-chip small{font-weight:400;color:var(--ink-mute);margin-left:6px}
+  .mks-x .lnk{background:none;border:0;padding:0;font:inherit;color:var(--accent-strong);text-decoration:underline;cursor:pointer}
+  .mks-x details{margin-top:10px;font-size:12.5px}
+  .mks-x details summary{cursor:pointer;color:var(--ink-soft);font-weight:600}
+  .mks-x details .mkw-row{margin-top:10px}
+  #mksGo:disabled{opacity:.5;cursor:not-allowed}
   dialog.mks .mkw-foot .sec label{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-soft);cursor:pointer}
   dialog.mks .mkw-foot .sec small{font-size:11px;color:var(--ink-mute)}
   `;
@@ -145,9 +153,12 @@
   </div>`;
   document.body.appendChild(dlg);
 
-  let ctx = null, pick = 'wizard', opener = null, mode = 'start', done = false;
+  // err: Fehler beim Einlesen, steht im Kasten der Karte „Bestehendes Projekt“ (W9), bis eine andere Karte gewählt wird
+  let ctx = null, pick = 'wizard', opener = null, mode = 'start', done = false, err = '';
   const live = () => { const L = window.MK_LIVE; try { const i = L && L.info && L.info(); return !!(i && i.enabled && i.supported); } catch (e) { return false; } };
-  const canRead = () => typeof window.showDirectoryPicker === 'function' && !!(window.MK_PBIR && window.MK_PBIR.readDir);
+  const canRead = () => typeof window.showDirectoryPicker === 'function' && !!(window.MK_PBIR && window.MK_PBIR.readDir) && !!(window.MK_STD && window.MK_STD.importDir);
+  const canExisting = () => !!API.openExisting || canRead();
+  const errOf = e => (window.MK_STD && window.MK_STD.errText ? window.MK_STD.errText(e) : t('mks.report.fail', { msg: (e && e.message) || e }));
   function workOf() {
     const s = MK.state; if (!s) return null;
     const pristine = typeof MK.isPristine === 'function' ? MK.isPristine() : MK.isUnchanged();
@@ -176,17 +187,22 @@
     return `<button type="button" class="mkw-card" role="radio" data-way="${c.id}" aria-checked="${on}"><span class="tick">✓</span><span class="art">${ART[c.id]}</span><b>${esc(c.title)}</b><p>${esc(c.sub)}</p>${c.badge ? `<span class="badge${c.id === 'wizard' ? ' fit' : ''}">${esc(c.badge)}</span>` : ''}${meta}</button>`;
   }
   function extra() {
+    // Projektdatei: nur .mockup.json; Berichte und Apps gehen über „Bestehendes Projekt“ (W10)
+    const toExisting = `<p class="hint">${esc(t('mks.x.open.t'))} <button type="button" class="lnk" data-goway="existing">${esc(t('mks.x.open.go'))}</button></p>`;
     if (pick === 'resume') {
-      const rep = ctx.report; const w = ctx.work;
-      let h = `<div class="mkw-sec">${esc(t(w ? 'mks.x.resume' : 'mks.x.open'))}</div><div class="mkw-row">`;
-      if (w) h += `<button type="button" class="btn" data-act="file">${esc(t('mks.fileOther'))}</button>`;
-      h += `<button type="button" class="btn" data-act="report" title="${esc(t('mks.reportTip'))}"${rep === 'none' ? ' aria-disabled="true"' : ''}>${esc(t('mks.report'))}</button></div>`;
-      h += `<p class="hint">${esc(rep === 'none' ? t('mks.reportNo') : t('mks.reportTip') + (rep === 'live' ? ' ' + t('mks.reportLive') : ''))}</p>`;
-      return `<div class="mks-x">${h}</div>`;
+      if (!ctx.work) return `<div class="mks-x">${toExisting.replace('<p class="hint">', '<p class="hint" style="margin-top:0">')}</div>`;
+      return `<div class="mks-x"><div class="mkw-sec">${esc(t('mks.x.resume'))}</div><div class="mkw-row"><button type="button" class="btn" data-act="file">${esc(t('mks.fileOther'))}</button></div>${toExisting}</div>`;
     }
+    // Bestehendes Projekt: Alltagssprache vorn, Technik aufklappbar, dort auch das Einlesen ohne Standards (W11)
     if (pick === 'existing') {
-      const can = !!API.openExisting || canRead();
-      return `<div class="mks-x"><div class="mkw-sec">${esc(t('mks.x.existing'))}</div><p class="hint" style="margin-top:0">${esc(t('mks.x.existing.t'))}</p>${can ? '' : `<p class="mkw-note warn">${esc(t('mks.reportNo'))}</p>`}</div>`;
+      const rep = ctx.report, raw = rep === 'live' || canRead();
+      let h = `<div class="mkw-sec">${esc(t('mks.x.existing'))}</div><p class="hint" style="margin-top:0">${esc(t('mks.x.existing.t'))}</p>`;
+      if (!canExisting()) h += `<p class="mkw-note warn">${esc(t('mks.reportNo'))}</p>`;
+      if (err) h += `<p class="mkw-note warn" role="alert">${esc(err)}</p>`;
+      h += `<details><summary>${esc(t('mks.x.existing.more'))}</summary><p class="hint">${esc(t('mks.x.existing.tech'))}</p>`;
+      h += `<div class="mkw-row"><button type="button" class="btn" data-act="report" title="${esc(t('mks.reportTip'))}"${raw ? '' : ' aria-disabled="true"'}>${esc(t('mks.report'))}</button></div>`;
+      h += `<p class="hint">${esc(t('mks.reportTip') + (rep === 'live' ? ' ' + t('mks.reportLive') : ''))}</p></details>`;
+      return `<div class="mks-x">${h}</div>`;
     }
     if (pick === 'kitchen') {
       const h = `<div class="mkw-sec">${esc(t('mks.x.kitchen'))}</div><div class="mkw-row" role="radiogroup" aria-label="${esc(t('mks.x.kitchen'))}">${['empty', 'sample'].map(k => `<button type="button" class="mkw-chip" role="radio" data-kpage="${k}" aria-checked="${ctx.kitchen === k}">${esc(t('mks.k.' + k))}<small>${esc(t('mks.k.' + k + '.sub'))}</small></button>`).join('')}</div>`;
@@ -203,7 +219,7 @@
     const cl = $('#mksClose', dlg); cl.title = t('mks.close'); cl.setAttribute('aria-label', t('mks.close'));
     $('#mksBody', dlg).innerHTML = `<div class="mkw-inner"><h2 id="mksQ">${esc(t('mks.q'))}</h2><p class="lead">${esc(t('mks.lead'))}</p>
       <div class="mks-cards" role="radiogroup" aria-labelledby="mksQ">${ch.cards.map(card).join('')}</div>${extra()}</div>`;
-    $('#mksGo', dlg).textContent = goLabel(pick, ctx);
+    const goB = $('#mksGo', dlg); goB.textContent = goLabel(pick, ctx); goB.disabled = pick === 'existing' && !canExisting();
     $('#mksHide', dlg).checked = lsGet(LS) === 'off'; $('#mksHideL', dlg).textContent = t('mks.hide'); $('#mksHideS', dlg).textContent = t('mks.hideTip');
     $('#mksVer', dlg).textContent = 'v' + (window.MK_VERSION || '');
     rove();
@@ -211,10 +227,13 @@
   // Radiogruppen wie im Assistenten: ein Tabstopp je Gruppe, Pfeiltasten wandern und wählen
   const radiosOf = g => Array.from(g.querySelectorAll('[role="radio"]')).filter(r => r.closest('[role="radiogroup"]') === g);
   function rove() { dlg.querySelectorAll('[role="radiogroup"]').forEach(g => { const rs = radiosOf(g); const cur = rs.find(r => r.getAttribute('aria-checked') === 'true') || rs[0]; rs.forEach(r => { r.tabIndex = r === cur ? 0 : -1; }); }); }
-  function select(way) { pick = way; ctx.dirty = !!dirtyInfo(); render(); const c = $(`[data-way="${way}"]`, dlg); if (c) c.focus({ preventScroll: true }); }
+  function select(way) { if (way !== pick) err = ''; pick = way; ctx.dirty = !!dirtyInfo(); render(); const c = $(`[data-way="${way}"]`, dlg); if (c) c.focus({ preventScroll: true }); }
+  // Fehler im Kasten zeigen (der Einstieg bleibt offen, die Meldung liegt nicht verdeckt hinter dem Dialog)
+  function showErr(msg) { err = String(msg || ''); if (!dlg.open || !ctx) { MK.toast(err); return; } pick = 'existing'; render(); const a = $('.mks-x [role="alert"]', dlg); if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest' }); }
 
   dlg.addEventListener('click', e => {
     const w = e.target.closest('[data-way]'); if (w) { select(w.dataset.way); return; }
+    const gw = e.target.closest('[data-goway]'); if (gw) { select(gw.dataset.goway); return; }
     const kp = e.target.closest('[data-kpage]'); if (kp) { ctx.kitchen = kp.dataset.kpage; render(); const a = $(`[data-kpage="${kp.dataset.kpage}"]`, dlg); if (a) a.focus({ preventScroll: true }); return; }
     const a = e.target.closest('[data-act]'); if (a) { if (a.getAttribute('aria-disabled') === 'true') return; if (a.dataset.act === 'file') openFile(); else readReport(); }
   });
@@ -240,7 +259,7 @@
   function close(focusPage) { done = !!focusPage; if (dlg.open) dlg.close(); }
   async function go() {
     if (pick === 'resume') { if (ctx.work) close(true); else openFile(); return; }
-    if (pick === 'existing') { openExisting(); return; }
+    if (pick === 'existing') { if (canExisting()) openExisting(); return; }
     if (pick === 'wizard') {
       const back = mode; close();
       // Abbrechen im Assistenten führt zurück auf den Einstieg
@@ -264,59 +283,35 @@
   }
   { const inp = $('#fileOpen'); if (inp) inp.addEventListener('change', () => { if (dlg.open && inp.files && inp.files.length) close(true); }); }
 
-  // Power-BI-Bericht: mit Live-Oberfläche über „PBIP verbinden" (Modell und Layout, Ordner bleibt verbunden),
-  // sonst nur lesen: PBIR-Seiten über MK_PBIR, Modell aus <Name>.SemanticModel/definition, falls der Ordner es enthält
-  async function tmdlOf(dir) {
-    const out = []; let name = '';
-    try {
-      for await (const [n, h] of dir.entries()) {
-        if (h.kind !== 'directory' || !/\.SemanticModel$/i.test(n)) continue;
-        let def; try { def = await h.getDirectoryHandle('definition'); } catch (e) { continue; }
-        for (const k of ['database.tmdl', 'model.tmdl']) { try { out.push(await (await def.getFileHandle(k)).getFile()); } catch (e) { /* fehlt */ } }
-        try { const tb = await def.getDirectoryHandle('tables'); for await (const [fn, fh] of tb.entries()) if (fh.kind === 'file' && /\.tmdl$/i.test(fn)) out.push(await fh.getFile()); } catch (e) { /* ohne tables */ }
-        name = n.replace(/\.SemanticModel$/i, ''); break;
-      }
-    } catch (e) { /* nicht lesbar */ }
-    return { files: out, name };
+  // Ohne Standards einlesen: mit Live-Oberfläche über „PBIP verbinden“ (Modell und Layout, Ordner bleibt verbunden), sonst nur
+  // lesen über MK_STD.importDir (PBIP oder Fabric App, erst lesen, dann ersetzen) ohne den Dialog. Fehler stehen im Kasten.
+  async function pickDir() {
+    try { return await window.showDirectoryPicker({ id: 'mk-pbip', mode: 'read' }); }
+    catch (e) { if (e && e.name !== 'AbortError') showErr(errOf(e)); return null; }
   }
   async function readReport() {
     if (ctx.report === 'live') { close(); try { window.MK_LIVE.connect(); } catch (e) { MK.toast(t('mks.report.fail', { msg: e.message || e })); } return; }
-    if (!canRead()) { MK.toast(t('mks.reportNo')); return; }
-    let dir;
-    try { dir = await window.showDirectoryPicker({ id: 'mk-pbip', mode: 'read' }); }
-    catch (e) { if (e && e.name !== 'AbortError') MK.toast(t('mks.report.fail', { msg: e.message || e.name })); return; }
-    if (/\.SemanticModel$/i.test(dir.name)) { MK.toast(t('mks.report.pickParent', { f: dir.name })); return; }
-    let res;
-    try { res = await window.MK_PBIR.readDir(dir); } catch (e) { MK.toast(t('mks.report.fail', { msg: e.message || e })); return; }
-    if (!res || !res.pages || !res.pages.length) { MK.toast(t('mks.report.fail', { msg: '0 pages' })); return; }
+    if (!canRead()) { showErr(t('mks.reportNo')); return; }
+    const dir = await pickDir(); if (!dir) return;
     const d = dirtyInfo(); if (d && !(await MK.askYes(t('ask.newReplace', d)))) return;
-    const tm = await tmdlOf(dir);
+    let r;
+    try { r = await window.MK_STD.importDir(dir, { open: false }); } catch (e) { showErr(errOf(e)); return; }
     close(true);
-    try {
-      MK.reset();
-      let tables = 0;
-      if (tm.files.length && await MK.ingestTmdlFiles(tm.files, { source: tm.name })) tables = ((MK.state.model || {}).tables || []).length;
-      window.MK_PBIR.applyTo(MK, res);
-      const S = MK.state; const nm = res.name || dir.name;
-      if (nm) { S.name = nm; if (S.dflt) delete S.dflt.name; MK.commit(); }
-      if (MK.markClean) MK.markClean();
-      MK.toast(tables ? t('mks.done.reportModel', { n: nm, p: res.pages.length, m: tables }) : t('mks.done.report', { n: nm, p: res.pages.length }) + (tm.files.length ? '' : '. ' + t('mks.report.noModel')));
-      if (res.warnings && res.warnings.length && window.console) console.info('[MockupKitchen] Bericht eingelesen, Hinweise', res.warnings);
-    } catch (e) { MK.toast(t('mks.report.fail', { msg: e.message || e })); }
+    MK.toast(r.tables ? t('mks.done.reportModel', { n: r.name, p: r.pages, m: r.tables }) : t('mks.done.report', { n: r.name, p: r.pages }) + (r.model ? '' : '. ' + t('mks.report.noModel')));
+    if (r.warnings && r.warnings.length && window.console) console.info('[MockupKitchen] Bericht eingelesen, Hinweise', r.warnings);
   }
 
-  // Bestehendes Projekt: Ordner wählen (Nutzergeste des Klicks), dann erst nach Rückfrage den Entwurf ersetzen, einlesen und
-  // den Dialog „In DatenWG-Standards bringen“ öffnen. Die Claude-App ersetzt das Wählen über MK_START.openExisting.
+  // Bestehendes Projekt: Ordner wählen (Nutzergeste des Klicks), nach Rückfrage einlesen, erst danach schließen und den Dialog
+  // „In DatenWG-Standards bringen“ öffnen. Die Claude-App ersetzt das Wählen über MK_START.openExisting.
   async function openExisting() {
     if (API.openExisting) { close(); API.openExisting(); return; }
-    const STD = window.MK_STD;
-    if (!canRead() || !STD || !STD.importDir) { MK.toast(t('mks.reportNo')); return; }
-    let dir;
-    try { dir = await window.showDirectoryPicker({ id: 'mk-pbip', mode: 'read' }); }
-    catch (e) { if (e && e.name !== 'AbortError') MK.toast(t('mks.report.fail', { msg: e.message || e.name })); return; }
+    if (!canRead()) { showErr(t('mks.reportNo')); return; }
+    const dir = await pickDir(); if (!dir) return;
     const d = dirtyInfo(); if (d && !(await MK.askYes(t('ask.newReplace', d)))) return;
+    let r;
+    try { r = await window.MK_STD.importDir(dir, { open: false }); } catch (e) { showErr(errOf(e)); return; }
     close(true);
-    try { await STD.importDir(dir); } catch (e) { MK.toast(t('mks.report.fail', { msg: e.message || e })); }
+    window.MK_STD.open({ report: r.name, hints: r.hints, noModel: !r.model });
   }
 
   dlg.addEventListener('close', () => {
@@ -327,7 +322,7 @@
 
   function open(m) {
     if (dlg.open || (WZ.isOpen && WZ.isOpen())) return;
-    mode = m === 'new' ? 'new' : 'start'; done = false; ctx = null; ctx = makeCtx();
+    mode = m === 'new' ? 'new' : 'start'; done = false; err = ''; ctx = null; ctx = makeCtx();
     pick = choices(ctx).pick;
     opener = document.activeElement && document.activeElement !== document.body && !document.activeElement.closest('dialog') ? document.activeElement : document.getElementById('btnNew');
     document.body.classList.add('mkw-open');

@@ -8,14 +8,14 @@
 # Voraussetzung: die .pbiviz ist im Bericht importiert (Desktop-Schritt).
 set -uo pipefail
 
-REPORT="Test.Report"
-PAGE="Fidelity"
-OUT="<out>/Fidelity"
+REPORT='Test.Report'
+PAGE='Fidelity'
+OUT='<out>/Fidelity'
 P="$REPORT/$PAGE.Page"
 
 # Umsatz — ibcsKpiCard (ibcsKpiCard2771CF65D0C343A19EAB34E43D7B8682)
-pbir add visual shape "$P" -n "mk_kpi1" -x 965 -y 414 -w 460 -h 300 -t "Umsatz"
-D=$(find "$REPORT/definition/pages" -type d -name "mk_kpi1" | head -1)
+pbir add visual shape "$P" -n 'mk_kpi1' -x 965 -y 414 -w 460 -h 300 -t 'Umsatz'
+D=$(find "$REPORT/definition/pages" -type d -name 'mk_kpi1' | head -1)
 if [ -n "$D" ]; then cp "$OUT/custom-visuals/mk_kpi1.visual.json" "$D/visual.json"; else echo "mk_kpi1: Visualordner nicht gefunden"; fi
 
 pbir validate "$REPORT" --fields

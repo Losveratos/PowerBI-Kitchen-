@@ -165,13 +165,13 @@ td code { white-space: nowrap; }
 .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
 .links ul { list-style: none; padding: 0; }
 </style>
-<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","url":"https://datenwgknowledgekitchen.com/dwg-cli.html","name":"dwg cli","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"dwg cli baut aus einer App-Spec (JSON) die Seiten einer Microsoft Fabric App und denselben Bericht als Power-BI-Projekt, mit ChartKitchen und P&L Statement byDatenWG. Als Plugin für Claude Code in zwei Zeilen installiert: Skill und MCP-Server, Skizze in MockupKitchen, Prüfung vor dem Bau.","image":"https://datenwgknowledgekitchen.com/assets/start/covers/p-dwg-cli.webp","alternateName":"dwg cli · Fabric App und Power-BI-Bericht aus einer App-Spec","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux (Node.js 20+)","softwareVersion":"0.1.1","codeRepository":"https://github.com/Losveratos/dwg-cli","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"author":{"@id":"https://datenwgknowledgekitchen.com/#org"}}</script><!--seo-ld:end-->
+<!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","url":"https://datenwgknowledgekitchen.com/dwg-cli.html","name":"dwg cli","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"dwg cli baut aus einer App-Spec (JSON) die Seiten einer Microsoft Fabric App und denselben Bericht als Power-BI-Projekt, mit ChartKitchen und P&L Statement byDatenWG. Als Plugin für Claude Code in zwei Zeilen installiert: Skill und MCP-Server, Skizze in MockupKitchen, Prüfung vor dem Bau.","image":"https://datenwgknowledgekitchen.com/assets/start/covers/p-dwg-cli.webp","alternateName":"dwg cli · Fabric App und Power-BI-Bericht aus einer App-Spec","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux (Node.js 20+)","softwareVersion":"0.2.0","codeRepository":"https://github.com/Losveratos/dwg-cli","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]},"author":{"@id":"https://datenwgknowledgekitchen.com/#org"}}</script><!--seo-ld:end-->
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="mini"></script>
 <main>
   <header class="intro">
-    <div class="eyebrow-row"><div class="eyebrow">Werkzeug · Version 0.1.1 · frühe Vorschau · Stand 09.12.2026</div><a class="lang-switch" href="dwg-cli_en.html" hreflang="en" lang="en">EN</a></div>
+    <div class="eyebrow-row"><div class="eyebrow">Werkzeug · Version 0.2.0 · frühe Vorschau · Stand 09.12.2026</div><a class="lang-switch" href="dwg-cli_en.html" hreflang="en" lang="en">EN</a></div>
     <h1>dwg cli<small>Eine App-Spec, zwei Ergebnisse: Fabric App und Power-BI-Bericht</small></h1>
     <p class="lead">Du beschreibst Berichtsseiten einmal als App-Spec (JSON). dwg baut daraus die Seiten einer Microsoft Fabric App und denselben Bericht als Power-BI-Projekt, beide mit den Visuals ChartKitchen und P&amp;L Statement byDatenWG, mit denselben Bindungen und demselben Layout. Skizziert wird gemeinsam mit Claude in MockupKitchen, geprüft wird vor dem Bau.</p>
     <div class="cta">
@@ -307,7 +307,7 @@ node install.mjs</code></pre>
         <ul>
           <li><b>Node.js ab 20</b> im <code>PATH</code> und <b>git</b>. Das Plugin braucht kein <code>npm install</code>.</li>
           <li><b>Python 3</b> für die Übergabe aus MockupKitchen.</li>
-          <li><b>Nur für den Deploy:</b> Rayfin-CLI im App-Ordner, Fabric CLI <code>fab</code>, zum Prüfen <code>te</code> und <code>pbir</code>.</li>
+          <li><b>Nur für den Deploy:</b> Rayfin-CLI im App-Ordner, Fabric CLI <code>fab</code>, zum Prüfen <code>te</code>, <code>pbir</code> nur mit <code>--pbir</code>.</li>
           <li><b>Internet</b> beim Öffnen von MockupKitchen. Spec und Modell bleiben auf dem Rechner.</li>
         </ul>
       </article>
@@ -398,7 +398,7 @@ Ansicht: http://127.0.0.1:55838/mockup-kitchen.html?dwg=…&amp;token=…</code>
       <div class="theme"><b>Lädt</b><span>Die MockupKitchen-Seite von <code>datenwgknowledgekitchen.com</code>, nur per GET. Inhalte von Spec und Modell gehen nirgendwohin.</span></div>
       <div class="theme"><b>Lauscht</b><span>Ein HTTP-Server auf <code>127.0.0.1</code> mit zufälligem Port und Token für die offene Skizze. Er endet mit der Sitzung.</span></div>
       <div class="theme"><b>Schreibt</b><span>Nur in Pfade, die du oder Claude nennen, dazu eine Sicherung des Entwurfs im Temp-Ordner.</span></div>
-      <div class="theme"><b>Deploy</b><span>Startet deine eigenen Werkzeuge <code>fab</code>, <code>rayfin</code>, <code>te</code> und <code>pbir</code> mit deiner Anmeldung, erst nach Freigabe. dwg sieht keine Tokens.</span></div>
+      <div class="theme"><b>Deploy</b><span>Startet deine eigenen Werkzeuge <code>fab</code>, <code>rayfin</code>, <code>te</code> und mit <code>--pbir</code> auch <code>pbir</code> mit deiner Anmeldung, erst nach Freigabe. dwg sieht keine Tokens.</span></div>
     </div>
   </section>
 
@@ -421,7 +421,7 @@ Ansicht: http://127.0.0.1:55838/mockup-kitchen.html?dwg=…&amp;token=…</code>
   <section class="sec" id="grenzen" aria-labelledby="grenzen-h">
     <div class="sec-head"><span class="num">Stand und Grenzen</span><h2 id="grenzen-h">Frühe Vorschau</h2></div>
     <ol class="not">
-      <li><p>Version 0.1.1, frühe Vorschau: Befehle und Spec können sich ändern. Das Plugin folgt <code>main</code> ohne feste Version.</p></li>
+      <li><p>Version 0.2.0, frühe Vorschau: Befehle und Spec können sich ändern. Das Plugin folgt <code>main</code> ohne feste Version.</p></li>
       <li><p>Fabric Apps (Rayfin) sind bei Microsoft in Preview.</p></li>
       <li><p>Das Plugin läuft in Claude Code. Für Claude Desktop im Chat baut <code>node mcp/mcpb.mjs</code> ein MCP-Bundle. Auf claude.ai im Browser läuft der lokale Server nicht.</p></li>
       <li><p>Der Skill ist deutsch geschrieben, Claude antwortet in deiner Sprache.</p></li>

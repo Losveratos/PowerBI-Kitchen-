@@ -1,0 +1,12 @@
+{
+  "specHash": "06df74da",
+  "specName": "Custom-Visual-Testfall",
+  "addOnly": false,
+  "pages": [
+    {
+      "name": "Projekt & GuV",
+      "dir": "Projekt_GuV"
+    }
+  ],
+  "stale": []
+}

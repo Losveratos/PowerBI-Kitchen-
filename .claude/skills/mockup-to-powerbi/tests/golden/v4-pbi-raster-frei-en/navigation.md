@@ -23,7 +23,7 @@ Ziel-Reihenfolge: Overview · Detail. Die Buttons heißen auf jeder Seite `chrom
 > `pbir visuals action --target` schreibt den Text 1:1 in `navigationSection`. Springt ein Button in Desktop nicht, den internen Seitennamen aus `definition/pages/<ordner>/page.json` (`name`) als `--target` setzen:
 
 ```bash
-pbir cat "Test.Report/Overview.Page" | head -5   # interner name
+pbir cat Test.Report/Overview.Page | head -5   # interner name
 ```
 
 ## Drill-through
@@ -43,7 +43,7 @@ Im Mockup ohne Chip-Zeile (ausgeblendet oder Ziel Fabric App). Power BI kennt ke
 | North | DimRegion.Region = Nord |
 
 ```bash
-pbir add bookmark "Test.Report" "North" --no-current-page
+pbir add bookmark Test.Report North --no-current-page
 ```
 
 > Ist ein Filterfeld nur als Kurzname notiert (z. B. `Year` statt `DimDate.Year`), das Feld in Desktop zuordnen.

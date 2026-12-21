@@ -13,11 +13,11 @@ Diese Felder existieren im Modell noch nicht. **Zuerst anlegen**, DAX vom Mensch
 ## Vorschlag (DAX bestätigen lassen, nicht ungefragt anlegen)
 
 ```bash
-te add "_Measures/Deckungsbeitrag" -t Measure --model "<Modell>.SemanticModel" \
-  -p Expression="[Umsatz] - [Kosten]" \
-  -p description="Umsatz minus Kosten" \
+te add _Measures/Deckungsbeitrag -t Measure --model '<Modell>.SemanticModel' \
+  -p Expression='[Umsatz] - [Kosten]' \
+  -p description='Umsatz minus Kosten' \
   -p formatString="#,##0" --if-not-exists --save
-te validate -m "<Modell>.SemanticModel" --errors-only
+te validate -m '<Modell>.SemanticModel' --errors-only
 ```
 
 ## Offene Fragen aus dem Workshop
@@ -33,5 +33,5 @@ Der Workshop hat für diese Felder einen Alias notiert und `renameInModel` geset
 | `_Measures.Umsatz` | Nettoerlös | ja | Controlling |
 
 ```bash
-te move "_Measures/Umsatz" "_Measures/Nettoerlös" --model "<Modell>.SemanticModel" --save
+te move _Measures/Umsatz '_Measures/Nettoerlös' --model '<Modell>.SemanticModel' --save
 ```

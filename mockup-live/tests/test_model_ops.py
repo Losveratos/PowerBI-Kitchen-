@@ -473,7 +473,8 @@ class Apply(Base):
 
 
 class ApprovalHash(Base):
-    """Freigabe-Hash (CONTRACT.md, Beta-Ergänzungen): sha256 über kind, target, Inhalt."""
+    """Freigabe-Hash (CONTRACT.md, Beta-Ergänzungen, Review L9): sha256 über Hash-Form,
+    kind, target, Inhalt, Stand davor (before) und Bindungsschlüssel."""
 
     def test_hash_in_plan_and_definition(self):
         import hashlib
@@ -482,9 +483,18 @@ class ApprovalHash(Base):
             self.assertEqual(op["hash"], MO.op_hash(op), op["id"])
             self.assertRegex(op["hash"], r"^[0-9a-f]{64}$")
         add = self.by_id(ops)["addMeasure:_Measures.Deckungsbeitrag"]
-        text = "addMeasure\n%s\n%s" % (add["target"], json.dumps(
+        text = "mk-approval-2\naddMeasure\n%s\n%s\n\n" % (add["target"], json.dumps(
             add["after"], sort_keys=True, ensure_ascii=False, separators=(",", ":")))
         self.assertEqual(add["hash"], hashlib.sha256(text.encode("utf-8")).hexdigest())
+        # Review L9: mit Schlüssel geht er als letzte Zeile in den Hash, before davor
+        key = "0123456789abcdef0123456789abcdef"
+        keyed = self.by_id(MO.plan(wish_spec(), self.model, probe=False, approval_key=key))
+        self.assertEqual(keyed[add["id"]]["hash"],
+                         hashlib.sha256((text + key).encode("utf-8")).hexdigest())
+        fmt = keyed["setFormat:_Measures.Umsatz"]
+        self.assertTrue(fmt.get("before"))
+        self.assertEqual(fmt["hash"], hashlib.sha256(("mk-approval-2\nsetFormat\n%s\n%s\n%s\n%s" % (
+            fmt["target"], MO.op_content(fmt), MO.op_before(fmt), key)).encode("utf-8")).hexdigest())
         ren = self.by_id(ops)["rename:_Measures.AC"]
         self.assertTrue(MO.op_content(ren))          # Umbenennung: Ziel oder neuer Name
         self.assertEqual(len({o["hash"] for o in ops}), len(ops))
@@ -502,6 +512,8 @@ class ApprovalHash(Base):
                                                           "formatString": "#,0"})))
         self.assertNotEqual(h, MO.op_hash(dict(op, target="_Measures/Y")))
         self.assertNotEqual(h, MO.op_hash(dict(op, kind="changeDax")))
+        self.assertNotEqual(h, MO.op_hash(dict(op, before={"expression": "0"})))   # L9
+        self.assertNotEqual(h, MO.op_hash(op, "0123456789abcdef0123456789abcdef"))
         spec = wish_spec()
         for nf in spec.get("newFields") or []:
             if nf.get("name") == "Deckungsbeitrag":

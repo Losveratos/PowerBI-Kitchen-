@@ -43,7 +43,37 @@
     all.forEach(b => { out.set(b, p); p += b.length; });
     return out;
   }
-  const api = { zip, crc32, uniqueNames };
+  // ---------------------------------------------------------------- reine Helfer ohne DOM (MK_EXPORT nutzt sie, Node testet sie)
+  // Herkunft aus einem bestehenden Projekt (Vertrag 4.x, meta.addOnly): eine Seite oder Kachel ist aus dem PBIP eingelesen (pbir),
+  // aus einer Fabric App (rayfin) oder gerahmt (framedFrom), oder der Stand selbst kommt aus einem Projekt (source.pbir,
+  // source.rayfin, source.fabric). Dann legen Skill und dwg nur neue Seiten an und lassen Vorhandenes unverändert.
+  const leavesOf = (n, out) => { out = out || []; if (!n) return out; if (n.type === 'leaf') out.push(n); else (n.children || []).forEach(c => leavesOf(c && c.node, out)); return out; };
+  const fromProject = o => !!(o && (o.pbir || o.rayfin || o.framedFrom));
+  function addOnlyOf(state) {
+    if (!state) return false;
+    const src = state.source || {};
+    if (src.pbir || src.rayfin || src.fabric) return true;
+    return (state.pages || []).some(p => p && (fromProject(p) || leavesOf(p.layout).some(l => fromProject(l.visual))));
+  }
+  // Dateiname der pbir-Visuals je Seite, eindeutig über alle Seiten (zwei Seiten mit gleichem Slug: _2 wie im ZIP).
+  // pages: Seiten der Spec (id, name); slug: dieselbe Funktion wie im Export. Ergebnis: { <Seiten-ID>: Dateiname }.
+  function pbirFileNames(pages, slug) {
+    const names = uniqueNames((pages || []).map(p => ({ id: p.id, name: 'pbir-visuals.' + slug(p.name) + '.json' })));
+    const out = {}; names.forEach(f => { out[f.id] = f.name; }); return out;
+  }
+  // Namen der Slicer einer Seite (wie slicer_names() im Skill): mk_slicer_<Feld>_p<n>; heißen zwei Felder gleich (DimDate.Year und
+  // DimFiscal.Year), kommt die Tabelle dazu, danach eine Nummer. Ohne Rücksicht auf Groß/klein (Visualordner unter Windows).
+  function slicerNames(slicers, pageIndex, slug) {
+    const used = new Set();
+    return (slicers || []).map(s => {
+      let n = 'mk_slicer_' + slug(s.name) + '_p' + pageIndex;
+      if (used.has(n.toLowerCase())) n = 'mk_slicer_' + slug(s.table) + '_' + slug(s.name) + '_p' + pageIndex;
+      const base = n.slice(0, n.length - ('_p' + pageIndex).length); let k = 2;
+      while (used.has(n.toLowerCase())) n = base + '_' + (k++) + '_p' + pageIndex;
+      used.add(n.toLowerCase()); return n;
+    });
+  }
+  const api = { zip, crc32, uniqueNames, addOnlyOf, pbirFileNames, slicerNames };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.MK_ZIP = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -77,6 +107,8 @@
   const UI = (k, v) => I18N.t(k, v);
   // Übersetzung mit Rückfallwert, wenn der Schlüssel (z. B. ein unbekanntes Preset) gar nicht im Wörterbuch steht
   const tr = (l, k, fallback) => (I18N.has(k, l) ? I18N.tl(l, k) : fallback);
+  // Texte für Altbestand (meta.addOnly) und die Prüfungen aus mockup_spec.py (Review E1/E7): i18n.js unter exp.x.*
+  const XT = (l, k, v) => TL(l === 'en' ? 'en' : 'de', 'exp.x.' + k, v);
 
   // FNV-1a-Hash über eine kanonische Serialisierung (Provenienz: welcher Mockup-Stand wurde gebaut?)
   // Regeln wie spec_hash() in mockup_spec.py, festgelegt in references/spec-format.md („Kanonisierung des specHash"):
@@ -146,7 +178,9 @@
   }
 
   // ------------------------------------------------------------------ Spec
-  function buildSpec() {
+  // opts.live (live.js): Live-Sitzung am eigenen PBIP mit Sicherung und Delta. Eingelesene Seiten (pbir) bleiben dort bearbeitbar,
+  // deshalb meta.addOnly ausdrücklich false, solange keine Seite gerahmt ist (dann gilt der Schutz des Altbestands wie sonst)
+  function buildSpec(opts) {
     const S = MK.state; const c = S.chrome; const d = S.design; const k = MK.ui();
     const L = S.lang || I18N.lang; const T = (key, vars) => TL(L, key, vars);
     const z = MK.zones(); const issues = []; const links = []; const target0 = (MK.TARGETS || []).includes(S.target) ? S.target : 'pbi';
@@ -193,6 +227,8 @@
         const an = MK.analysisOf(v);
         if (an.smallMultiples && !(v.roles.multiples || []).length) issue('warn', 'SM_NO_FIELD', T('exp.issue.smNoField', { t: title }), p.name, id);
         if (an.fieldParam && (v.roles.category || []).length < 2) issue('info', 'FIELDPARAM_FEW', T('exp.issue.fieldParamFew', { t: title, n: an.fieldParamName || 'Achse', k: (v.roles.category || []).length }), p.name, id);
+        // Wie structural_errors() im Skill (Review E7): der Name wird Tabellen- und Spaltenname ('<Name>'[<Name>]) und Feldverweis Tabelle.Feld
+        if (an.fieldParam) { const fpn = String(an.fieldParamName || 'Achse'); if (!fpn.trim()) issue('error', 'FIELDPARAM_NAME', XT(L, 'fpEmpty', { t: title }), p.name, id); else if (/['"\[\].]/.test(fpn)) issue('error', 'FIELDPARAM_NAME', XT(L, 'fpName', { t: title, n: fpn }), p.name, id); }
         const guessed = []; const cvBuckets = v.engine === 'custom' && def.customVisual ? customBuckets(def, v, guessed) : null;
         guessed.forEach(g => { vw.push(T('exp.issue.cvRoleGuessShort', { f: g.f, b: g.b })); issue('warn', 'CV_ROLE_GUESS', T('exp.issue.cvRoleGuess', { t: title, f: g.f, b: g.b }), p.name, id); });
         // Analyse-Angaben nur, wo der Typ sie tragen kann (Review 09.10., R4): Δ nur mit Referenz-Rolle, Polarität nur mit Kennzahl-Rolle
@@ -233,8 +269,13 @@
       const vf = MK.viewFamily ? MK.viewFamily(p) : null; const vOut = vf && vf.members.length > 1 ? { viewGroup: vf.root.id, viewLabel: p.viewLabel || p.name, views: vf.members.map(m => ({ id: m.id, name: m.name, label: m.viewLabel || m.name })) } : {};
       if (vf && vf.members.length > 1 && vf.root === p) issue('info', target0 === 'app' ? 'APP_VIEW_SWITCH' : 'VIEW_SWITCH', T(target0 === 'app' ? 'exp.issue.appViewSwitch' : 'exp.issue.viewSwitch', { n: vf.members.length }), p.name);
       const pxOut = lat ? Object.assign(p.pixelFree ? { pixelFree: true } : {}, { pixelExact: !!lat.exact && !p.pixelFree }) : {};
-      return Object.assign(vOut, { id: p.id, index: pi + 1, name: p.name, role, hidden: role !== 'nav', ...pxOut, pbir: pbirOf(p.pbir, false), question: p.question || '', notes: p.notes || '', contentRect: all.zones.content, visuals, layoutTree: stripTree(p.layout) });
+      return Object.assign(vOut, { id: p.id, index: pi + 1, name: p.name, role, hidden: role !== 'nav', ...pxOut, pbir: pbirOf(p.pbir, false), framedFrom: framedOf(p.framedFrom), question: p.question || '', notes: p.notes || '', contentRect: all.zones.content, visuals, layoutTree: stripTree(p.layout) });
     });
+    // Doppelte Seitennamen (zweimal „Seite duplizieren"): Skill und dwg lehnen die Spec ab (structural_errors), also hier schon ein Fehler
+    { const count = new Map(); pages.forEach(p => count.set(p.name, (count.get(p.name) || 0) + 1)); count.forEach((n, name) => { if (n > 1) issue('error', 'PAGE_NAME_DUP', XT(L, 'pageDup', { p: name, n }), name); }); }
+    const live = !!(opts && opts.live);
+    const addOnly = live ? (S.pages || []).some(p => p && p.framedFrom) : addOnlyOf(S);
+    const addOnlyField = addOnly ? { addOnly: true } : (live && addOnlyOf(S) ? { addOnly: false } : {});
     const zonesOut = {};
     Object.keys(z).forEach(key => { zonesOut[key] = Object.assign({}, z[key]); });
     const navPos = MK.navPosOf(c), navList = MK.navNames(c); const navNames = navPos === 'header' ? navList : [];
@@ -309,7 +350,8 @@
     pages.filter(p => p.role === 'drill' && !pages.some(q => q.visuals.some(v => v.link && v.link.pageId === p.id))).forEach(p => issue('info', 'DRILL_NO_SOURCE', T('exp.issue.drillNoSource', { p: p.name }), p.name));
     // specHash wird unten aus der fertigen Spec gerechnet; der Platzhalter hält die Schlüsselreihenfolge in meta
     const spec = {
-      meta: { tool: TOOL, version: VER, specVersion: SPEC_VERSION, specHash: '', name: S.name, lang: L, exportedAt: new Date().toISOString(), skill: SKILL_OF[target] || SKILL_OF.pbi, target },
+      // addOnly (Vertrag 4.x, nur wenn wahr): Stand aus einem bestehenden Projekt, Bauende legen nur neue Seiten an (MK_EXPORT.addOnlyOf)
+      meta: Object.assign({ tool: TOOL, version: VER, specVersion: SPEC_VERSION, specHash: '', name: S.name, lang: L, exportedAt: new Date().toISOString(), skill: SKILL_OF[target] || SKILL_OF.pbi, target }, addOnlyField),
       report: Object.assign({ name: S.name }, S.report),
       // Rastermodus (pixelgrid.js): Schritt, Zwischenraum und Ränder; cell je Kachel = Brüche im Pitch-Raum. Zählt nicht zum specHash.
       canvas: Object.assign({ width: S.canvas.w, height: S.canvas.h, preset: S.canvas.preset, uiScale: +k.toFixed(3) }, S.canvas.base && S.canvas.base !== 1280 ? { base: S.canvas.base, form: 'phone' } : {}, MK.lattice && MK.lattice() ? { pixel: window.MK_PIXELGRID.pixelBlock(MK.lattice()) } : {}),
@@ -362,6 +404,12 @@
     if (!visual) return { page: o.page };
     return typeof o.visual === 'string' && o.visual ? { page: o.page, visual: o.visual } : undefined;
   }
+  // Originalseite einer gerahmten Seite (standards.js): { name, page? } wie im Vertrag; ohne Rahmen fehlt der Schlüssel
+  function framedOf(o) {
+    if (!o || typeof o.name !== 'string' || !o.name) return undefined;
+    return typeof o.page === 'string' && o.page ? { name: o.name, page: o.page } : { name: o.name };
+  }
+  const { addOnlyOf, pbirFileNames, slicerNames } = window.MK_ZIP;
   function bucketsFor(def, v) {
     const b = {}; if (!def.native) return b;
     Object.keys(def.native.map).forEach(roleKey => { const bucket = def.native.map[roleKey]; const list = v.roles[roleKey] || []; if (!list.length) return; b[bucket] = (b[bucket] || []).concat(list.map(f => Object.assign({ ref: fieldRef(f), kind: f.kind }, liveFlags(f)))); });
@@ -453,6 +501,12 @@
       const vws = (z.chips && z.chips.views) || [];
       if (vws.length) { out.push(T('exp.brief.hViews'), '', ...vws.map(v => `- **${v.name || T('app.viewUnnamed')}**${v.filters ? ': `' + v.filters + '`' : ''}`), '', T('exp.brief.views_' + tg), ''); if (z.chips.on === false) out.push(B('chipsHidden_' + (tg === 'app' ? 'app' : 'pbi')), ''); }
       if (z.header && z.header.burgerNav) out.push(T('exp.brief.burgerNav_' + tg), ''); }
+    // Altbestand (meta.addOnly, Review E1/H1): gerahmte Seiten kommen neben die Originalseiten, Vorhandenes bleibt unverändert
+    if (spec.meta.addOnly) {
+      out.push(XT(L, 'hAddOnly'), '', XT(L, 'addOnly1'), XT(L, 'addOnly2'), XT(L, 'addOnly3'));
+      spec.pages.forEach(p => { if (p.framedFrom) out.push(XT(L, 'addOnlyFramed', { p: p.name, o: p.framedFrom.name })); else if (p.pbir) out.push(XT(L, 'addOnlyKept', { p: p.name })); });
+      out.push('');
+    }
     out.push(B('hCanvas'), '',
       B('cPages', { n: spec.pages.length, w: spec.canvas.width, h: spec.canvas.height, s: spec.canvas.uiScale }),
       B('cSpacing', { m: spec.spacing.margin, g: spec.spacing.gutter, p: spec.spacing.tilePadding }),
@@ -522,7 +576,7 @@
       spec.newFields.forEach(f => out.push(row(`| \`${f.name}\` | ${f.kind === 'measure' ? T('exp.measure') : T('exp.column')} | ${f.table} | ${f.description || '–'} | ${f.unit || '–'} | ${f.target || '–'} | ${f.owner || '–'} | ${f.source || '–'} | ${f.openQuestion || '–'} | ${f.used ? T('exp.yes') : T('exp.no')} |`)));
       out.push('');
     }
-    out.push(B('hRules'), '', ...(spec.meta.target === 'app' ? ['rApp1', 'rApp2', 'rApp3', 'r6', 'rApp4', 'rApp5'] : ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10']).map(k => B(k)));
+    out.push(B('hRules'), '', ...(spec.meta.target === 'app' ? ['rApp1', 'rApp2', 'rApp3', 'r6', 'rApp4', 'rApp5'] : ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10']).map(k => B(k)), XT(L, 'rData'));
     const open = spec.issues.filter(i => i.level !== 'info');
     if (open.length) { out.push('', B('hOpen'), ''); open.forEach(i => out.push(`- [${i.level}] ${i.page ? `${B('openPage', { p: i.page })}${i.visual ? ` · \`${i.visual}\`` : ''}: ` : ''}${i.text}`)); }
     return out.join('\n');
@@ -600,9 +654,9 @@
     // Slicer wie im Skill (filter_layout und slicer_rects in mockup_to_pbir.py, B24): Ursprung unter bzw. neben Überschrift und
     // Hinweistext, Höhe je Slicer-Art, Button-Slicer als advancedSlicerVisual. Slicer, deren Feld im Modell fehlt, fallen weg
     // und lassen keine Lücke. Der Paritätstest im Skill (run_tests.py, Golden-Specs) vergleicht die Rechtecke.
-    if (spec.zones.filter) slicerRects(spec.zones.filter, spec.canvas.uiScale).forEach(({ s, r }) => {
-      out.push({ visual_type: SLICER_VISUAL_TYPE[s.type] || 'slicer', name: 'mk_slicer_' + slug(s.name) + '_p' + p.index, title: s.name, x: r.x, y: r.y, width: r.w, height: r.h, fields: { Values: s.ref } });
-    });
+    // Namen über die Slicer ohne fehlendes Feld, wie der Skill nach drop_missing_slicers(); gleiche Feldnamen bekommen die Tabelle dazu
+    if (spec.zones.filter) { const rects = slicerRects(spec.zones.filter, spec.canvas.uiScale); const names = slicerNames(rects.map(x => x.s), p.index, slug);
+      rects.forEach(({ s, r }, i) => { out.push({ visual_type: SLICER_VISUAL_TYPE[s.type] || 'slicer', name: names[i], title: s.name, x: r.x, y: r.y, width: r.w, height: r.h, fields: { Values: s.ref } }); }); }
     return out;
   }
   // Maße aus dem Skill (mockup_to_pbir.py): Slicer-Kasten 27 px, Kopfzeile mit Feldnamen 25 px, Abstand 7 px, mindestens 76 px
@@ -643,7 +697,15 @@
     });
     return out;
   }
-  const pbirName = p => `pbir-visuals.${slug(p.name)}.json`;
+  // Dateiname je Seite; mit Spec eindeutig über alle Seiten (Review E7: zwei Seiten mit gleichem Slug überschrieben sich beim
+  // Schreiben in den Projektordner). Ohne Spec der bisherige Name (ältere Aufrufer).
+  const pbirName = (p, sp) => (sp && pbirFileNames(sp.pages, slug)[p.id]) || `pbir-visuals.${slug(p.name)}.json`;
+  // Alle Textdateien des Exports mit eindeutigen Namen (ZIP und Schreiben in den Ordner, z. B. die Claude-App): [[Name, Text], …]
+  function textFiles(sp) {
+    const files = [['mockup-spec.json', JSON.stringify(sp, null, 2)], ['AGENT-BRIEF.md', buildBrief(sp)], ['WORKSHOP-DOKU.md', buildDocs(sp)], ['claude-prompt.txt', buildPrompt(sp)]];
+    if (sp.meta.target !== 'app') sp.pages.forEach(p => files.push([pbirName(p, sp), JSON.stringify(buildPbir(sp, p.id), null, 2)]));
+    return files;
+  }
 
   // ------------------------------------------------------------------ Prompt
   function buildPrompt(spec) {
@@ -663,6 +725,7 @@
           views: (sh.savedFilters || []).length ? P('aViews', { n: sh.savedFilters.length }) : '', newFields }),
         '',
         P('a3', { file }),
+        ...(spec.meta.addOnly ? ['', XT(L, 'promptAddOnlyApp')] : []),
       ].join('\n');
     }
     return [
@@ -676,6 +739,7 @@
       }),
       '',
       P('p3'),
+      ...(spec.meta.addOnly ? ['', XT(L, 'promptAddOnly')] : []),
     ].join('\n');
   }
 
@@ -686,7 +750,7 @@
   const isApp = () => !!spec && spec.meta.target === 'app';
   const tabKeys = () => isApp() ? ['json', 'brief', 'docs', 'prompt'] : ['json', 'brief', 'docs', 'pbir', 'prompt'];
   const texts = () => ({ json: JSON.stringify(spec, null, 2), brief: buildBrief(spec), docs: buildDocs(spec), pbir: isApp() ? '' : JSON.stringify(buildPbir(spec, MK.page().id), null, 2), prompt: buildPrompt(spec) });
-  const fileNames = () => ({ json: 'mockup-spec.json', brief: 'AGENT-BRIEF.md', docs: 'WORKSHOP-DOKU.md', pbir: pbirName(MK.page()), prompt: 'claude-prompt.txt' });
+  const fileNames = () => ({ json: 'mockup-spec.json', brief: 'AGENT-BRIEF.md', docs: 'WORKSHOP-DOKU.md', pbir: pbirName(MK.page(), spec), prompt: 'claude-prompt.txt' });
   const zipName = () => slug(spec.meta.name) + (isApp() ? '-fabric-app' : '-power-bi') + '-export.zip';
   // Was steht je Seite in pbir-visuals.<Seite>.json und was nicht (und warum)?
   // Gezählt wird, was buildPbir tatsächlich schreibt, und jede übrige Kachel genau einmal mit ihrem Grund (B1)
@@ -701,7 +765,7 @@
       else if (v.engine === 'native') { if (!v.native) c.noNative++; else if (missingRequired(v)) c.incomplete++; else if (Object.values(v.native.buckets).some(l => l.some(f => f.missing))) c.missing++; }
       else c.other++;                                 // Custom Visual, Deneb
     });
-    return Object.assign({ page: p, file: pbirName(p), all: vs.length, nat, slicers, slicersMissing, empty: !out.length }, c);
+    return Object.assign({ page: p, file: pbirName(p, sp), all: vs.length, nat, slicers, slicersMissing, empty: !out.length }, c);
   }
   function pbirCheck(sp) {
     const stats = sp.pages.map(p => pbirStats(sp, p)); if (!stats.some(s => s.all)) return null;
@@ -756,6 +820,8 @@
     spec = buildSpec(); const all = spec.pages.flatMap(p => p.visuals); const boxes = [];
     const errs = spec.issues.filter(i => i.level === 'error'), warns = spec.issues.filter(i => i.level === 'warn'), infos = spec.issues.filter(i => i.level === 'info');
     // Texte enthalten Titel und Seitennamen aus Nutzereingaben: alles läuft durch esc()
+    // Altbestand (meta.addOnly): sichtbar sagen, dass die gerahmten Seiten neben die alten kommen (Review E1)
+    if (spec.meta.addOnly) boxes.push(`<div class="ok exp-addonly"><b>${esc(XT(I18N.lang, 'dlgAddOnly'))}</b></div>`);
     if (!all.length) boxes.push(`<div class="warn">${esc(UI('exp.check.noVisual'))}</div>`);
     if (errs.length) boxes.push(`<div class="warn"><b>${esc(UI('exp.check.errorsH', { n: errs.length }))}</b>${issueList(errs)}</div>`);
     if (warns.length) boxes.push(`<div class="warn"><b>${esc(UI(warns.length === 1 ? 'exp.check.warnsH1' : 'exp.check.warnsH', { n: warns.length }))}</b>${issueList(warns)}</div>`);
@@ -781,7 +847,7 @@
       json: () => UI(app ? 'exp.hint.jsonApp' : 'exp.hint.json', { sv: SPEC_VERSION }),
       brief: () => UI('exp.hint.brief'),
       docs: () => UI(app ? 'exp.hint.docsApp' : 'exp.hint.docs'),
-      pbir: () => UI('exp.hint.pbir', { p: MK.page().name, file: pbirName(MK.page()), nat: ps.nat, all: ps.all, s: ps.slicers, empty: ps.empty ? UI('exp.hint.pbirEmpty') : '' }),
+      pbir: () => UI('exp.hint.pbir', { p: MK.page().name, file: pbirName(MK.page(), spec), nat: ps.nat, all: ps.all, s: ps.slicers, empty: ps.empty ? UI('exp.hint.pbirEmpty') : '' }),
       prompt: () => UI(app ? 'exp.hint.promptApp' : 'exp.hint.prompt'),
     }[k]();
   }
@@ -795,8 +861,7 @@
   $('#btnExpAll').onclick = async () => {
     const btn = $('#btnExpAll'); btn.disabled = true;
     try {
-      const txt = texts(); const files = [['mockup-spec.json', txt.json], ['AGENT-BRIEF.md', txt.brief], ['WORKSHOP-DOKU.md', txt.docs], ['claude-prompt.txt', txt.prompt]];
-      if (!isApp()) spec.pages.forEach(p => files.push([pbirName(p), JSON.stringify(buildPbir(spec, p.id), null, 2)]));
+      const files = textFiles(spec);
       const entries = files.map(([name, data]) => ({ name, data })); let png = 0, pngErr = null;
       if (window.MK_PNG && window.MK_PNG.allPagesPng) {
         try { const pngs = await window.MK_PNG.allPagesPng({ scale: 2, chips: !!($('#expPngChips') || {}).checked, notes: !!($('#expPngNotes') || {}).checked }); for (const x of pngs) { entries.push({ name: x.fileName, data: new Uint8Array(await x.blob.arrayBuffer()) }); png++; } }
@@ -856,5 +921,5 @@
     dlg.showModal();
   }
 
-  window.MK_EXPORT = { buildSpec, buildBrief, buildDocs, buildPbir, buildPrompt, pbirName, specVersion: SPEC_VERSION, lang };
+  window.MK_EXPORT = { buildSpec, buildBrief, buildDocs, buildPbir, buildPrompt, pbirName, textFiles, addOnlyOf, pbirFileNames: sp => pbirFileNames(sp.pages, slug), specVersion: SPEC_VERSION, lang };
 })();

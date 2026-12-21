@@ -26,6 +26,12 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Stand ins Kitchen setzen. MK.state wirft bei einem unbrauchbaren Stand und lässt den vorigen stehen (app.js applyState); hier
+  // abfangen, Toast zeigen und false melden, damit das Live-Band keinen halben Stand übernimmt (Review 21.12.2026, Runde 2)
+  const errMsg = e => (e && (e.message || e.name)) || String(e);
+  function putState(st) {
+    try { MK().state = st; return true; } catch (e) { toast(t('live.toast.stateFailed', { msg: errMsg(e) })); return false; }
+  }
   const MK = () => window.MK;
   const toast = msg => { if (MK() && MK().toast) MK().toast(msg); };
   const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -49,6 +55,7 @@
   let status = null, statusRaw = '', statusMtime = 0, statusSeen = false, toastKey = '';
   let session = null, doctor = null, doctorAt = 0, approvals = null;   // desktop-session.json, doctor.json, model-approvals.json
   let lastCmp = null, lastWriteAt = 0, writeT = null, queue = Promise.resolve(), pollT = null, tickT = null, deploying = false;
+  let specOk = false;         // Spec darf geschrieben werden: Frage zur Skizze im Ordner beantwortet (Review 21.12.2026, L4)
   // dep: seq = letzte Anfrage (auch Vorschau), real = letzter echter Deploy, fps = Fingerabdrücke beim Deploy, seals/rows je Seite bzw. Kachel
   let dep = freshDep();
   let plan = null;            // Vorschau: { seq, local, remote, scope }
@@ -281,13 +288,75 @@
     if (!c) { await forget(); toast(t('live.toast.reconnectGone', { name: rec.name })); return; }
     await open(c);
   }
+  // ------------------------------------------------------------------ Ein Tab je Projekt (Review L10)
+  // navigator.locks: Sperre je Projektname, solange der Tab verbunden ist. Ist sie vergeben, fragt das Kitchen; „Hier übernehmen"
+  // nimmt sie dem anderen Tab weg (steal), der trennt sich dann. Ohne navigator.locks: Herzschlag in localStorage (15 s).
+  const TAB_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  const TAB_LS = 'mockupkitchen.live.tab:', TAB_STALE = 15000;
+  let tabLock = null, tabReleasing = null;
+  const tabName = c => 'mockupkitchen-live:' + nfc(String(c.name || '')).toLowerCase();
+  function tabLocks() { try { return navigator.locks && typeof navigator.locks.request === 'function' ? navigator.locks : null; } catch (e) { return null; } }
+  async function acquireTab(c, steal) {
+    releaseTab(); if (tabReleasing) { await tabReleasing; tabReleasing = null; }   // eigene Sperre erst ganz freigeben
+    const name = tabName(c); const L = tabLocks();
+    if (L) {
+      let release = null; const held = new Promise(r => { release = r; }); const me = { name, kind: 'locks', release, done: null };
+      const got = await new Promise(resolve => {
+        let p;
+        try { p = L.request(name, steal ? { steal: true } : { ifAvailable: true }, lock => { if (!lock) { resolve(false); return null; } resolve(true); return held; }); }
+        catch (e) { resolve(null); return; }
+        me.done = p.then(() => {}, () => {});
+        p.catch(() => { resolve(false); if (tabLock === me) lostTab(); });     // gestohlen: AbortError
+      });
+      if (got === null) return acquireTabLs(name, steal);
+      if (!got) return 'busy';
+      tabLock = me; return 'ok';
+    }
+    return acquireTabLs(name, steal);
+  }
+  function readTabLs(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
+  function acquireTabLs(name, steal) {
+    const key = TAB_LS + name; const cur = readTabLs(key);
+    if (!steal && cur && cur.id !== TAB_ID && Date.now() - (+cur.at || 0) < TAB_STALE) return 'busy';
+    const beat = () => { try { localStorage.setItem(key, JSON.stringify({ id: TAB_ID, at: Date.now() })); } catch (e) { /* ohne Speicher keine Sperre */ } };
+    beat();
+    const me = { name, kind: 'ls', key };
+    me.timer = setInterval(() => { const x = readTabLs(key); if (x && x.id !== TAB_ID) { if (tabLock === me) lostTab(); } else beat(); }, 5000);
+    me.onStorage = e => { if (e.key === key && tabLock === me) { const x = readTabLs(key); if (x && x.id !== TAB_ID) lostTab(); } };
+    window.addEventListener('storage', me.onStorage);
+    tabLock = me; return 'ok';
+  }
+  function releaseTab() {
+    const l = tabLock; if (!l) return; tabLock = null;
+    if (l.kind === 'locks') { l.release(); tabReleasing = l.done; return; }
+    clearInterval(l.timer); window.removeEventListener('storage', l.onStorage);
+    const x = readTabLs(l.key); if (x && x.id === TAB_ID) { try { localStorage.removeItem(l.key); } catch (e) { /* egal */ } }
+  }
+  function lostTab() {
+    const l = tabLock; tabLock = null; if (l && l.kind === 'ls') { clearInterval(l.timer); window.removeEventListener('storage', l.onStorage); }
+    const name = proj ? proj.name : ''; if (!proj) return;
+    const rec = { handle: proj.root, name: proj.name }; stopConn(true); stored = rec; renderAll(); toast(t('live.toast.tabTaken', { name }));
+  }
+  window.addEventListener('pagehide', () => releaseTab());
   async function open(c) {
     stopConn(true);
+    let tl = await acquireTab(c, false);
+    if (tl === 'busy') {
+      const a = await MK().ask({ title: t('live.tabLock.h'), text: [t('live.tabLock.p', { name: c.name })], actions: [{ id: 'take', label: t('live.tabLock.take'), sub: t('live.tabLock.takeSub') }], cancel: t('live.tabLock.cancel') });
+      tl = a === 'take' ? await acquireTab(c, true) : 'busy';
+      if (tl !== 'ok') { renderAll(); toast(t('live.toast.tabCancelled', { name: c.name })); return; }
+    }
     proj = { root: c.root, name: c.name, report: c.report, model: c.model, path: c.path };
     stored = null; dep = loadDep(c.name); status = null; statusRaw = ''; statusMtime = 0; statusSeen = false; toastKey = ''; lastCmp = null;
     session = null; doctor = null; doctorAt = 0; approvals = null; plan = null; dismissed = {}; appliedAt = 0; arrivedSeq = 0; awaitKey = ''; confirmed = null;
     try { await idbSet({ handle: c.root, name: c.name }); } catch (e) { /* ohne Merken weiter, dann eben kein Wieder-verbinden */ }
     try { await ensureMockupDir(); } catch (e) { if (isPerm(e)) { lose(); return; } }
+    // Liegt im Ordner schon eine andere Skizze, erst fragen (Laden, Überschreiben, Abbrechen); bis dahin schreibt doWrite nichts
+    let gate = 'none';
+    try { gate = await specGate(c); } catch (e) { if (isPerm(e)) { lose(); return; } toast(t('live.toast.specLoadFailed', { msg: e.message || e.name })); gate = 'cancel'; }
+    if (!proj) return;
+    if (gate === 'cancel') { stopConn(false); try { await idbSet(null); } catch (e) { /* egal */ } renderAll(); toast(t('live.toast.specCancelled')); return; }
+    specOk = true;
     bump(); updateUi(); toast(t('live.toast.connected', { name: c.name }));
     if (projectHint && projectHint.toLowerCase() !== c.name.toLowerCase()) toast(t('live.toast.projectHint', { p: projectHint, name: c.name }));
     // PBIP ist die Wahrheit: erst das Modell, dann (falls pbir-import.js da ist) das Layout
@@ -298,13 +367,25 @@
       if (files.length && MK().ingestTmdlFiles) await MK().ingestTmdlFiles(files, { source: c.name });
       else toast(t('live.toast.noTmdl'));
     } else toast(t('live.toast.noModel'));
-    if (c.report && window.MK_PBIR && typeof window.MK_PBIR.readDir === 'function') {
+    // Skizze aus dem Ordner geladen: nicht noch das Layout des Berichts anbieten, das würde sie gleich wieder ersetzen
+    if (c.report && gate !== 'loaded' && window.MK_PBIR && typeof window.MK_PBIR.readDir === 'function') {
       try {
         const r = await window.MK_PBIR.readDir(c.report); const pages = (r && r.pages) || []; const warns = (r && r.warnings) || [];
         if (pages.length && (await MK().askYes(t('live.ask.layout', { name: c.name, n: pages.length })))) {
-          const ok = typeof window.MK_PBIR.applyTo === 'function' ? window.MK_PBIR.applyTo(MK(), r) : MK().setPages(pages, { canvas: r.canvas });
+          // applyTo/setPages: false bei unbrauchbaren Seiten, MK.state wirft (Review 21.12.2026, Runde 2). applyTo setzt Abstände, Rahmen
+          // und Gestaltung vor setPages direkt in den Stand; geht es schief, kommt der Stand von vorher zurück (kein halber Stand)
+          const KEYS = ['spacing', 'chrome', 'design', 'pages', 'cur', 'canvas'];
+          const S0 = MK().state; const keep = JSON.parse(JSON.stringify(KEYS.reduce((o, k) => { o[k] = S0[k]; return o; }, {})));
+          let ok = false, thrown = false;
+          try { ok = typeof window.MK_PBIR.applyTo === 'function' ? window.MK_PBIR.applyTo(MK(), r, { quiet: true }) : MK().setPages(pages, { canvas: r.canvas, quiet: true }); }
+          catch (e) { ok = false; thrown = true; toast(t('live.toast.stateFailed', { msg: errMsg(e) })); }
+          if (!ok) {
+            const S1 = MK().state; if (S1) KEYS.forEach(k => { if (keep[k] !== undefined) S1[k] = keep[k]; });
+            try { if (typeof MK().render === 'function') MK().render(); } catch (e) { /* Anzeige folgt beim nächsten Zeichnen */ }
+            if (!thrown) toast(t('live.toast.layoutUnusable'));
+          }
           // Grundlinie für den Runner: das eingelesene Layout gilt als schon angewendet
-          if (ok && window.MK_EXPORT) { try { await writeFile(await mockupDir(true), 'baseline-spec.json', JSON.stringify(window.MK_EXPORT.buildSpec(), null, 2)); } catch (e) { /* ohne Grundlinie gilt die Delta-Regel aus CONTRACT.md */ } }
+          if (ok && window.MK_EXPORT) { try { await writeFile(await mockupDir(true), 'baseline-spec.json', JSON.stringify(window.MK_EXPORT.buildSpec({ live: true }), null, 2)); } catch (e) { /* ohne Grundlinie gilt die Delta-Regel aus CONTRACT.md */ } }
           if (ok) toast(warns.length ? t('live.toast.layoutWarn', { n: pages.length, w: warns.length }) : t('live.toast.layoutOk', { n: pages.length }));
           // Übernommenes Layout und übernommene Gestaltung (B2) zählen nicht als Änderung: Fingerabdrücke von jetzt
           if (ok) { bump(); setFps(dep.real); saveDep(); }
@@ -316,9 +397,49 @@
     approvals = await readJsonAt(FILES.approvals); bump();
     schedule(0); await poll(); startPoll();
   }
+  // Steht in mockup/mockup-spec.json eine andere Skizze als die geöffnete (anderer specHash oder nicht lesbar), fragen.
+  // Ergebnis: none (keine Datei), same (gleicher Stand), loaded (Skizze aus dem Ordner geladen), overwrite, cancel.
+  async function specGate(c) {
+    let text = '';
+    try { text = await (await fileAt(FILES.spec)).text(); } catch (e) { if (isPerm(e)) throw e; return 'none'; }
+    if (!stripBom(text).trim()) return 'none';
+    let other = null; try { other = JSON.parse(stripBom(text)); } catch (e) { other = null; }
+    const cur = window.MK_EXPORT ? window.MK_EXPORT.buildSpec({ live: true }) : null;
+    const om = (other && other.meta) || {}, cm = (cur && cur.meta) || {};
+    if (om.specHash && om.specHash === cm.specHash) return 'same';
+    const ok = !!(other && Array.isArray(other.pages) && other.pages.length);
+    const curName = cm.name || MK().state.name || '';
+    const text1 = ok ? t('live.spec.p', { name: c.name, other: om.name || (other.report || {}).name || '?', hash: om.specHash || '?', cur: curName, curHash: cm.specHash || '?' })
+      : t('live.spec.pBad', { name: c.name, cur: curName });
+    const actions = (ok ? [{ id: 'load', label: t('live.spec.load'), sub: t('live.spec.loadSub') }] : []).concat([{ id: 'overwrite', label: t('live.spec.overwrite'), sub: t('live.spec.overwriteSub') }]);
+    const a = await MK().ask({ title: t('live.spec.h'), text: [text1, t('live.spec.p2')], actions, cancel: t('live.spec.cancel') });
+    if (!proj) return 'cancel';
+    if (a === 'load') return (await loadFolderSketch(other)) ? 'loaded' : 'cancel';
+    return a === 'overwrite' ? 'overwrite' : 'cancel';
+  }
+  // Skizze aus dem Ordner übernehmen: verlustfrei aus kitchen/<n>/state.json, wenn ein Deploy genau diesen Stand hatte, sonst
+  // über stateFromSpec (wie „Zurück zu Deploy n"). Modell und Sprache bleiben die aktuellen, Strg+Z holt die vorige Skizze zurück.
+  async function loadFolderSketch(spec) {
+    const hash = (spec.meta || {}).specHash; let st = null;
+    try {
+      const kdir = await (await mockupDir(false)).getDirectoryHandle('kitchen');
+      const seqs = (await listDir(kdir)).filter(e => e.h.kind === 'directory' && /^\d+$/.test(e.name)).map(e => +e.name).sort((a, b) => b - a).slice(0, 30);
+      for (const n of hash ? seqs : []) {
+        const tl = await readJsonAt('kitchen/' + n + '/tiles.json'); if (!tl || tl.specHash !== hash) continue;
+        const s = await readJsonAt('kitchen/' + n + '/state.json'); if (s && Array.isArray(s.pages) && s.pages.length) { st = s; break; }
+      }
+    } catch (e) { if (isPerm(e)) throw e; /* ohne kitchen/ über die Spec */ }
+    if (!proj) return false;
+    if (!st) { try { st = stateFromSpec(spec); } catch (e) { toast(t('live.toast.specLoadFailed', { msg: e.message || e.name })); return false; } }
+    const cur = MK().state; st.model = cur.model; st.lang = cur.lang; if (cur.demoId) st.demoId = cur.demoId;
+    if (!putState(st)) return false;                   // ein Rückgängig-Schritt (commit); wirft MK.state, bleibt die geöffnete Skizze
+    bump(); lastCmp = null;
+    toast(t('live.toast.specLoaded', { name: st.name || (spec.meta || {}).name || '' }));
+    return true;
+  }
   // Verbindung beenden. keep: den gemerkten Ordner nicht vergessen (für „Wieder verbinden")
   function stopConn(keep) {
-    clearTimeout(writeT); writeT = null; clearTimeout(pollT); pollT = null; clearInterval(tickT); tickT = null;
+    specOk = false; clearTimeout(writeT); writeT = null; clearTimeout(pollT); pollT = null; clearInterval(tickT); tickT = null;
     if (shot.url) URL.revokeObjectURL(shot.url);
     shot.url = null; shot.key = null; shot.on = false;
     Object.values(cmp.urls).forEach(u => URL.revokeObjectURL(u)); cmp.urls = {}; cmp.key = ''; cmp.seq = 0; cmp.tiles = null;
@@ -326,6 +447,7 @@
     Object.values(hist.urls).forEach(u => URL.revokeObjectURL(u)); hist.urls = {}; hist.loading = {};
     closeMenus(); closePreview(); closeDialogs();
     proj = null; status = null; statusRaw = ''; session = null; doctor = null; approvals = null; plan = null; restoredSeq = 0; restoredNote = null; bump();
+    releaseTab();
     if (!keep) stored = null;
   }
   function lose() { const rec = proj ? { handle: proj.root, name: proj.name } : null; stopConn(true); stored = rec; renderAll(); toast(t('live.toast.permission')); }
@@ -339,12 +461,12 @@
 
   // ------------------------------------------------------------------ Spec laufend schreiben
   function buildFiles() {
-    const spec = window.MK_EXPORT.buildSpec();
+    const spec = window.MK_EXPORT.buildSpec({ live: true });
     const cmpS = JSON.stringify(Object.assign({}, spec, { meta: Object.assign({}, spec.meta, { exportedAt: '' }) }));
     return { spec, cmp: cmpS };
   }
   async function doWrite(force) {
-    if (!proj || !window.MK_EXPORT) return null;
+    if (!proj || !window.MK_EXPORT || !specOk) return null;
     const f = buildFiles();
     if (!force && f.cmp === lastCmp) return f.spec;
     const brief = window.MK_EXPORT.buildBrief(f.spec);
@@ -405,6 +527,7 @@
   async function deploy(opts) {
     opts = opts || {};
     if (!proj || deploying) return null;
+    if (!specOk) { toast(t('live.toast.specWait')); return null; }
     if (mismatch() && !opts.dryRun) { toast(t('live.toast.locked')); flashRow(); return null; }
     deploying = true; updateUi(); closeMenus();
     let seq = 0;
@@ -510,7 +633,7 @@
   function onStatus() {
     if (!status) return;
     const seq = +status.seq || 0; const key = seq + ':' + status.state;
-    const terminal = ['applied', 'blocked', 'failed', 'cancelled', 'planned'].includes(status.state);
+    const terminal = ['applied', 'blocked', 'failed', 'cancelled', 'planned', 'interrupted'].includes(status.state);
     if (statusSeen && key !== toastKey && terminal && seq >= (dep.real || 0) && status.state === 'applied' && runnerState() !== 'running') {
       appliedAt = Date.now(); appliedSeq = seq; if (seq === dep.real) arrivedSeq = 0;
       setTimeout(() => { renderAll(); }, APPLIED_MS + 50);
@@ -519,8 +642,8 @@
     if (status.awaiting && status.awaiting.kind === 'approval') { /* Bandzeile reicht */ }
     toastKey = key; statusSeen = true;
     if (status.state === 'cancelled' && seq === dep.cancelled) dep.cancelled = 0;
-    // Nichts angekommen (cancelled, failed, blocked): Fingerabdrücke von vor dem Deploy, die Änderungen bleiben offen
-    if (['cancelled', 'failed', 'blocked'].includes(status.state) && seq === dep.real && dep.prevFps && dep.rolledBack !== seq) {
+    // Nichts angekommen (cancelled, failed, blocked; interrupted: ungewiss): Fingerabdrücke von vor dem Deploy, die Änderungen bleiben offen
+    if (['cancelled', 'failed', 'blocked', 'interrupted'].includes(status.state) && seq === dep.real && dep.prevFps && dep.rolledBack !== seq) {
       dep.fps = dep.prevFps; dep.fpsSeq = dep.prevSeq || 0; dep.real = dep.prevReal || 0; dep.rolledBack = seq; dep.prevFps = null; bump(); saveDep();
     }
     // Zurück zu Deploy n angekommen: Skizze auf den Stand von n setzen (sonst brächte der nächste Deploy die späteren Änderungen zurück)
@@ -547,7 +670,8 @@
     if (!proj) return;
     if (!st) { restoredNote = { seq, n, ok: false }; toast(t('live.toast.restoreNoSketch', { bon: bon(n) })); renderAll(); return; }
     const cur = MK().state; st.model = cur.model; st.lang = cur.lang; if (cur.demoId) st.demoId = cur.demoId;
-    MK().state = st;                                   // ein Rückgängig-Schritt (commit)
+    // ein Rückgängig-Schritt (commit). Wirft MK.state, bleiben Skizze, dep und Fingerabdrücke wie vorher (kein halber Stand)
+    if (!putState(st)) { restoredNote = { seq, n, ok: false, bad: true }; renderAll(); return; }
     bump(); lastCmp = null; dep.real = seq; setFps(seq); saveDep();
     restoredNote = { seq, n, ok: true, src }; dismissed['restored:' + seq] = false;
     toast(t('live.toast.restored', { bon: bon(n) })); schedule(0); renderAll();
@@ -619,6 +743,7 @@
     if (!e) return todo.retry ? { k: 'retry' } : (rej ? { k: 'rejected', at: rej } : { k: 'open' });
     if (todo.retry && !reapproved(e)) return { k: 'retry', at: e.at };
     if (e.legacy || !e.hash) return { k: 'stale', at: e.at, legacy: true };
+    const key = approvalKey(todo); if (key && e.key !== key) return { k: 'stale', at: e.at, unbound: true };
     if (todo.staleApproval || !hashMatches(todo, e)) return { k: 'stale', at: e.at };
     return { k: teOn() ? 'approved' : 'noted', at: e.at };
   }
@@ -630,7 +755,7 @@
   function hashMatches(todo, e) {
     if (!todo.hash) return true;
     const dax = e.overrides && e.overrides.dax; if (!dax || dax === daxOf(todo)) return todo.hash === e.hash;
-    const key = todo.id + '\n' + fnv(JSON.stringify(todo.after || null)) + '\n' + dax;
+    const key = todo.id + '\n' + fnv(JSON.stringify([todo.after || null, todo.before || null, approvalKey(todo)])) + '\n' + dax;
     if (hashMemo[key] === undefined) { hashMemo[key] = null; hashFor(todo, dax).then(h => { hashMemo[key] = h.hash; bump(); renderAll(); renderFmLive(); }).catch(() => { hashMemo[key] = false; }); }
     return hashMemo[key] ? hashMemo[key] === e.hash : !todo.staleApproval;
   }
@@ -651,17 +776,22 @@
   function kindOf(id) { const k = String(id || '').split(':')[0]; return has('live.fg.' + k) ? t('live.fg.' + k) : t('live.fg.other'); }
   const targetOf = id => String(id || '').replace(/^[^:]*:/, '');
   function daxOf(todo) { return todo.dax || todo.expression || (todo.after && todo.after.expression) || ''; }
-  // Hash wie der Runner (model_ops.op_hash): sha256 über kind, target und Inhalt (je Zeilenumbruch). Der Runner liefert ihn im
-  // To-do (Feld „hash"); fehlt er oder ist das DAX bearbeitet, rechnet das Kitchen ihn über die Op MIT Korrektur: Inhalt = „after"
-  // des To-dos (bei addMeasure auch formatString) mit dem bearbeiteten expression, als kanonisches JSON (Schlüssel sortiert, Trenner
-  // „," und „:" ohne Leerzeichen, Unicode unverändert). Fehlt „after", bleibt es bei {"expression": DAX}.
+  // Hash wie der Runner (model_ops.op_hash). Der Runner liefert ihn im To-do (Feld „hash"); fehlt er oder ist das DAX bearbeitet,
+  // rechnet das Kitchen ihn über die Op MIT Korrektur: Inhalt = „after" des To-dos (bei addMeasure auch formatString) mit dem
+  // bearbeiteten expression, als kanonisches JSON (Schlüssel sortiert, Trenner „," und „:" ohne Leerzeichen, Unicode unverändert).
+  // Review L9, Hash-Form 2 (Runner mit Bindungsschlüssel): sha256 über „mk-approval-2", kind, target, Inhalt, Stand davor („before"
+  // des To-dos, gleich kanonisch, sonst leer) und Schlüssel, je durch einen Zeilenumbruch getrennt. Ältere Runner ohne Schlüssel:
+  // Form 1 (kind, target, Inhalt).
+  function approvalKey(todo) { return String((todo && todo.approvalKey) || (status && status.runner && status.runner.approvalKey) || ''); }
   function canonJson(o) { if (Array.isArray(o)) return '[' + o.map(canonJson).join(',') + ']'; if (o && typeof o === 'object') return '{' + Object.keys(o).sort().map(k => JSON.stringify(k) + ':' + canonJson(o[k])).join(',') + '}'; return JSON.stringify(o); }
   async function hashFor(todo, dax) {
     if (todo.hash && dax === daxOf(todo)) return { hash: todo.hash, src: 'runner' };
     const kind = String(todo.id).split(':')[0];
     const after = Object.assign({}, todo.after && typeof todo.after === 'object' ? todo.after : {}, dax ? { expression: dax } : {});
     const content = Object.keys(after).length ? canonJson(after) : '';
-    return { hash: await sha256(kind + '\n' + targetOf(todo.id) + '\n' + content), src: 'kitchen' };
+    const key = approvalKey(todo); if (!key && !todo.hashForm) return { hash: await sha256(kind + '\n' + targetOf(todo.id) + '\n' + content), src: 'kitchen' };
+    const before = todo.before && typeof todo.before === 'object' && Object.keys(todo.before).length ? canonJson(todo.before) : '';
+    return { hash: await sha256(['mk-approval-2', kind, targetOf(todo.id), content, before, key].join('\n')), src: 'kitchen' };
   }
   async function approve(id) {
     const todo = approvalTodos().find(x => x.id === id); if (!todo || !proj) return;
@@ -671,6 +801,7 @@
     const list = (Array.isArray(cur.approvals) ? cur.approvals : []).filter(x => x && x.id !== id);
     (Array.isArray(cur.ids) ? cur.ids : []).forEach(i => { if (i !== id && !list.find(x => x.id === i)) list.push({ id: i, hash: null, by: 'legacy', at: null, overrides: (cur.overrides || {})[i] || undefined }); });
     const entry = { id, hash: h.hash, by: 'MockupKitchen ' + window.MK_VERSION, at: isoLocal(new Date()) };
+    const key = approvalKey(todo); if (key) entry.key = key;      // Review L9: Bindung an Projekt und Rechner des Runners
     if (dax && dax !== daxOf(todo)) entry.overrides = { dax };
     list.push(entry);
     try { await writeJson(FILES.approvals, { approvals: list }); approvals = { approvals: list }; delete dep.rows['rej:' + id]; saveDep(); bump(); toast(t('live.fg.written', { id })); }
@@ -685,7 +816,7 @@
     const cmd = Array.isArray(todo.commandLines) && todo.commandLines.length ? `<div class="cmd ws">${esc(todo.commandLines.join('\n'))}</div>` : '';
     const again = st.k === 'stale' || st.k === 'retry';
     return `<div class="lv-fg${opts && opts.focus ? ' focus' : ''}" data-id="${esc(todo.id)}" data-state="${st.k}"><div class="fg-h"><div class="kind">${esc(kindOf(todo.id))}</div><b>${esc(todo.summary || targetOf(todo.id))}</b><span class="tbl">${esc(targetOf(todo.id))}${todo.hash ? ` <span class="ws">· ${esc(String(todo.hash).slice(0, 12))}</span>` : ''}</span></div><div class="fg-b">
-      ${st.k === 'stale' ? `<div class="fg-warn">${esc(t(st.legacy ? 'live.fg.legacy' : 'live.fg.changed'))}</div>` : ''}${st.k === 'retry' ? `<div class="fg-warn">${esc(t('live.fg.retry', { t: st.at ? hhmm(st.at) : '' }))}</div>` : ''}${off ? `<div class="fg-warn">${esc(t('live.fg.teOff'))}</div>` : ''}
+      ${st.k === 'stale' ? `<div class="fg-warn">${esc(t(st.legacy ? 'live.fg.legacy' : st.unbound ? 'live.fg.unbound' : 'live.fg.changed'))}</div>` : ''}${st.k === 'retry' ? `<div class="fg-warn">${esc(t('live.fg.retry', { t: st.at ? hhmm(st.at) : '' }))}</div>` : ''}${off ? `<div class="fg-warn">${esc(t('live.fg.teOff'))}</div>` : ''}
       ${todo.retry ? `<p class="hint">${esc(todo.text || '')}</p>` : ''}
       ${dax ? `<div class="field"><label>${esc(t('live.fg.dax'))}</label><textarea class="dax" spellcheck="false">${esc(dax)}</textarea></div>` : `<p class="hint">${esc(todo.text || '')}</p>`}
       ${cmd}<p class="hint ws" style="margin:0">${esc(t(todo.hash ? 'live.fg.hashRunner' : 'live.fg.hashLocal'))}</p></div>
@@ -812,7 +943,7 @@
     $$('.lv-shot', pageEl).forEach(n => n.remove());
     if (!shot.on || !shot.url || !MK()) return;
     const { w, h } = MK().state.canvas;
-    pageEl.insertAdjacentHTML('beforeend', `<img class="lv-shot" alt="" src="${esc(shot.url)}" style="width:${w}px;height:${h}px;opacity:${shot.opacity}">`);
+    pageEl.insertAdjacentHTML('beforeend', `<img class="lv-shot" alt="" src="${esc(shot.url)}" style="width:${+w || 0}px;height:${+h || 0}px;opacity:${+shot.opacity || 0}">`);
   }
   function updateShotUi() {
     const ctl = $('#liveShotCtl'), btn = $('#btnLiveShot'), rng = $('#liveShotOpacity'); if (!ctl) return;
@@ -831,7 +962,7 @@
     if (dep.seq && (!status || seq < dep.seq) && dep.cancelled !== dep.seq) return { s: 'pending', seq: dep.seq, pill: pend };
     if (appliedAt && Date.now() - appliedAt < APPLIED_MS && appliedSeq === seq) return { s: 'applied', seq, pill: pend, ms: +status.ms || 0 };
     if (status && seq >= (dep.real || 0) && seq === dep.seq && status.state === 'blocked') return { s: 'blocked', seq, pill: pend };
-    if (status && seq >= (dep.real || 0) && seq === dep.seq && status.state === 'failed') return { s: 'error', seq, pill: pend };
+    if (status && seq >= (dep.real || 0) && seq === dep.seq && (status.state === 'failed' || status.state === 'interrupted')) return { s: 'error', seq, pill: pend };
     const ready = readyModelOps();
     if (!ch.n && !ready) return { s: 'current', seq: dep.real || seq, pill: pend, n: 0 };
     const restart = !!(status && status.plan && status.plan.restart && status.state === 'planned' && seq > (dep.real || 0));
@@ -905,7 +1036,7 @@
     if (st.s === 'running' && !st.dry) { renderStepper(band, st); } else {
       band.classList.remove('stepper');
       const desk = deskInfo(); const rd = readyCount(); const h = (status && Array.isArray(status.history)) ? status.history.slice(-8) : [];
-      const dots = h.map((x, i) => `<button type="button" class="tl-dot${i === h.length - 1 ? ' cur' : ''}${x.restoredFrom != null ? ' back' : ''}${x.state === 'failed' ? ' bad' : x.state === 'blocked' ? ' warn' : ''}" data-lv="tlDot" data-seq="${esc(x.seq)}" title="${esc(t('live.band.tlTip', { bon: bon(x.seq), time: hhmm(x.at), state: has('live.state.' + x.state) ? t('live.state.' + x.state) : x.state }))}" aria-label="${esc(t('live.band.tlTip', { bon: bon(x.seq), time: hhmm(x.at), state: x.state }))}"></button>`).join('');
+      const dots = h.map((x, i) => `<button type="button" class="tl-dot${i === h.length - 1 ? ' cur' : ''}${x.restoredFrom != null ? ' back' : ''}${x.state === 'failed' || x.state === 'interrupted' ? ' bad' : x.state === 'blocked' ? ' warn' : ''}" data-lv="tlDot" data-seq="${esc(x.seq)}" title="${esc(t('live.band.tlTip', { bon: bon(x.seq), time: hhmm(x.at), state: has('live.state.' + x.state) ? t('live.state.' + x.state) : x.state }))}" aria-label="${esc(t('live.band.tlTip', { bon: bon(x.seq), time: hhmm(x.at), state: x.state }))}"></button>`).join('');
       const uo = curStep() === 'desktop' ? null : ownUnsaved();
       const pp = projectPath(); const deskTxt = curStep() === 'desktop' ? t('live.band.desktopRestart') : uo && uo.n ? t('live.band.desktopUnsavedOwn', { bon: bon(uo.n) }) : (desk && desk.connected ? t('live.band.desktopOn') : t('live.band.desktopOff'));
       const deskCls = curStep() === 'desktop' ? 'warn pulse' : uo ? 'warn' : (desk && desk.connected ? 'ok' : 'ring');
@@ -949,12 +1080,19 @@
     }
     if (dep.cancelled && !dismissed['cancelled:' + dep.cancelled]) return { kind: 'info', icon: '↩', html: t('live.row.cancelled', { bon: bon(dep.cancelled) }), close: true, key: 'cancelled:' + dep.cancelled };
     if (status && seq === dep.seq && seq >= (dep.real || 0) && !busy()) {
+      // Nur neue Seiten (meta.addOnly): eine neue Seite heißt wie eine fremde Seite im Bericht. Erneut versuchen hilft nicht, erst umbenennen
+      if (status.state === 'blocked' && status.addOnlyConflict && Array.isArray(status.addOnlyConflict.pages)) {
+        const list = status.addOnlyConflict.pages.map(c => '„' + String((c && c.page) || '?') + '“').join(', ') || '?';
+        return { kind: 'warn', icon: '⏸', html: t('live.row.addOnlyConflict', { bon: bon(seq), list: esc(list) }), actions: [{ act: 'protocol', label: t('live.row.details'), cls: 'primary' }], key: 'addOnly:' + seq };
+      }
       if (status.state === 'blocked') return { kind: 'warn', icon: '⏸', html: t('live.row.blocked', { bon: bon(seq), msg: esc(status.message || '') }), actions: [{ act: 'retry', label: t('live.row.retry'), cls: 'primary' }, { act: 'protocol', label: t('live.row.details') }], key: 'blocked:' + seq };
       if (status.state === 'failed') return { kind: 'bad', icon: '✕', html: t('live.row.failed', { bon: bon(seq), msg: `<span class="ws mono">${esc(status.message || '')}</span>` }), actions: [{ act: 'retry', label: t('live.row.retry'), cls: 'primary' }, { act: 'protocol', label: t('live.row.details') }], key: 'failed:' + seq };
+      // Runner während des Deploys beendet und Sicherung unvollständig (Review 21.12.2026, L5): nichts zurückgespielt, Bericht prüfen
+      if (status.state === 'interrupted') return { kind: 'bad', icon: '✕', html: t('live.row.interrupted', { bon: bon(seq), msg: `<span class="ws mono">${esc(status.message || '')}</span>` }), actions: [{ act: 'protocol', label: t('live.row.details'), cls: 'primary' }], key: 'interrupted:' + seq };
       // Abbruch durch den Runner (Antwort „Abbrechen", deploy-cancel.json, mk-live stop): Ergebnis-Zustand cancelled (CONTRACT)
       if (status.state === 'cancelled' && !dismissed['cancelledR:' + seq]) return { kind: 'info', icon: '↩', html: t('live.row.cancelledRunner', { bon: bon(seq), msg: esc(status.message || '') }), close: true, key: 'cancelledR:' + seq };
       // Zurück zu Deploy n: die Skizze folgt dem Bericht (oder konnte es nicht)
-      if (status.state === 'applied' && restoredNote && restoredNote.seq === seq && !dismissed['restored:' + seq]) return { kind: restoredNote.ok ? 'ok' : 'warn', icon: '↶', html: t(restoredNote.ok ? 'live.row.restored' : 'live.row.restoreNoSketch', { bon: bon(restoredNote.n) }), actions: restoredNote.ok ? [{ act: 'openResult', label: t('live.row.result') }] : [], close: true, key: 'restored:' + seq };
+      if (status.state === 'applied' && restoredNote && restoredNote.seq === seq && !dismissed['restored:' + seq]) return { kind: restoredNote.ok ? 'ok' : 'warn', icon: '↶', html: t(restoredNote.ok ? 'live.row.restored' : restoredNote.bad ? 'live.row.restoreBad' : 'live.row.restoreNoSketch', { bon: bon(restoredNote.n) }), actions: restoredNote.ok ? [{ act: 'openResult', label: t('live.row.result') }] : [], close: true, key: 'restored:' + seq };
       if (status.state === 'applied' && !dismissed['applied:' + seq]) {
         if (status.prepare) return { kind: 'ok', icon: '✓', html: t('live.row.prepared'), close: true, key: 'applied:' + seq };
         const sum = appliedSummary(); return { kind: 'ok', icon: '✓', html: t('live.row.applied', { bon: bon(seq), sum: esc(sum) }), actions: [{ act: 'openResult', label: t('live.row.result') }], close: true, key: 'applied:' + seq };
@@ -1055,7 +1193,7 @@
     const desk = (status && status.desktop) || {};
     const unsaved = aw.hasUnsavedChanges != null ? !!aw.hasUnsavedChanges : !!desk.hasUnsavedChanges;
     const realWork = aw.kind === 'unsaved' || unsaved;
-    return { unsaved, realWork, own: unsaved && !!aw.unsavedByUs, countdown: !realWork && !aw.waitingForSave && aw.countdown !== false };
+    return { unsaved, realWork, own: unsaved && !!aw.unsavedByUs, countdown: !realWork && !aw.waitingForSave && aw.countdown === true };
   }
   // Knöpfe genau aus awaiting.options, in fester Reihenfolge; Neustart in Tinte (Orange nur für Deploy), Verwerfen als Gefahr
   const AWAIT_ORDER = ['saveFirst', 'restart', 'skipRestart', 'discard', 'cancel'];
@@ -1082,7 +1220,7 @@
     // B7: Neustart nur für Updates schon installierter Visuals -> skipRestart heißt „Vorhandene Version behalten"
     const lbl = o => answerLabel(o, aw);
     const ups = Array.isArray(aw.updates) && aw.updates.length ? `<p>${esc(t('live.restart.updates', { list: aw.updates.map(u => `${u.name || '?'} ${u.from || '?'} → ${u.to || '?'}`).join(', ') }))}</p>` : '';
-    const btn = (o, cls, id) => opts.includes(o) ? `<button type="button" class="btn ${cls}" data-lv="confirm" data-arg="${o}"${id ? ` id="${id}"` : ''}${waiting && o !== 'discard' && o !== 'cancel' && o !== 'skipRestart' ? ' disabled' : ''}>${esc(lbl(o))}</button>` : '';
+    const btn = (o, cls, id) => opts.includes(o) ? `<button type="button" class="btn ${cls}" data-lv="confirm" data-arg="${esc(o)}"${id ? ` id="${id}"` : ''}${waiting && o !== 'discard' && o !== 'cancel' && o !== 'skipRestart' ? ' disabled' : ''}>${esc(lbl(o))}</button>` : '';
     if (!cs.realWork) {
       // Fall A: nichts ungespeichert. Countdown nur, wenn restart angeboten ist; der Knopf in Tinte, nicht Orange
       const cd = cs.countdown && opts.includes('restart');
@@ -1268,7 +1406,7 @@
     if (!h.length) return `<h3>${esc(t('live.lt.history'))}</h3><p class="hint" style="margin:0">${esc(t('live.lt.noHistory'))}</p>`;
     const cur = h[h.length - 1].seq; const list = h.slice().reverse();
     return `<h3>${esc(t('live.lt.history'))} <span class="r lv-mute">${esc(t('live.lt.deploys', { n: h.length }))}</span></h3><ul class="lv-hist">` + list.map(x => {
-      const bad = x.state === 'failed' || x.state === 'blocked' || x.state === 'cancelled'; const sum = [x.message, x.counts ? `${x.counts.applied || 0} ✓${x.counts.warn ? ` · ${x.counts.warn} !` : ''}${x.counts.error ? ` · ${x.counts.error} ✕` : ''}` : ''].filter(Boolean).join(' · ');
+      const bad = x.state === 'failed' || x.state === 'blocked' || x.state === 'cancelled' || x.state === 'interrupted'; const sum = [x.message, x.counts ? `${x.counts.applied || 0} ✓${x.counts.warn ? ` · ${x.counts.warn} !` : ''}${x.counts.error ? ` · ${x.counts.error} ✕` : ''}` : ''].filter(Boolean).join(' · ');
       const url = x.kitchenPng ? hist.urls[x.kitchenPng] : null;
       return `<li class="${x.seq === cur ? 'cur' : ''}" data-hseq="${esc(x.seq)}"><div class="th" data-lv="openResult" data-seq="${esc(x.seq)}" style="${url ? `background-image:url(${esc(url)})` : ''}"${x.kitchenPng ? ` data-png="${esc(x.kitchenPng)}"` : ''}></div>
         <div class="meta"><div class="top">${bonHtml(x.seq)}<span class="mono lv-mute">${esc(hhmm(x.at))}</span>${x.seq === cur ? `<span class="lv-pl ok" style="padding:0 7px;font-size:10.5px">${esc(t('live.lt.current'))}</span>` : ''}${bad ? `<span class="lv-pl" style="color:var(--bad)">${esc(has('live.state.' + x.state) ? t('live.state.' + x.state) : x.state)}</span>` : ''}${x.restoredFrom != null ? `<span class="lv-pl">↶${esc(x.restoredFrom)}</span>` : ''}${x.prepare ? `<span class="lv-pl">${esc(t('live.lt.prepareLbl'))}</span>` : ''}</div><small>${esc(sum)}</small>
@@ -1326,6 +1464,9 @@
     catch (e) { return { url: URL.createObjectURL(f), raw: true }; }
   }
   // Ergebnis laden: tiles.json und die Seitenliste sofort, Bilder nur für die angezeigte Seite (bei 23 Seiten sonst 46 Bilder auf einmal)
+  // Zahlen aus Dateien im Projektordner (tiles.json, state.json) nur als endliche Zahl > 0 in Stil und Rechnung (Review 21.12.2026, L3)
+  const num = (v, d) => { const n = +v; return isFinite(n) && n > 0 ? n : d; };
+  const rectOf = r => { r = r || {}; return { x: +r.x || 0, y: +r.y || 0, w: num(r.w, 1), h: num(r.h, 1) }; };
   async function loadResult(seq) {
     const key = resKey(seq); if (res.key === key || res.loading) return; res.loading = true;
     let tj = null; const pages = {};
@@ -1336,7 +1477,7 @@
       for (const name of names) {
         const n = nfc(name); const tp = ((tj && tj.pages) || []).find(p => p && nfc(p.name) === n);
         const entry = statusHas(seq) ? pageEntry(name) : null;
-        pages[n] = { w: (tp && tp.width) || W, h: (tp && tp.height) || H, tp, entry, time: entry && status.finishedAt ? hhmm(status.finishedAt) : '', loaded: false, raw: false };
+        pages[n] = { w: num(tp && tp.width, W), h: num(tp && tp.height, H), tp, entry, time: entry && status.finishedAt ? hhmm(status.finishedAt) : '', loaded: false, raw: false };
       }
       Object.values(res.urls).forEach(u => URL.revokeObjectURL(u));
       res.urls = {}; res.tiles = tj; res.pages = pages; res.seq = seq; res.key = key;
@@ -1364,7 +1505,7 @@
   function closeResult() { const v = $('#liveResult'); if (v) { v.hidden = true; v.innerHTML = ''; } res.open = false; blinkStop(true); const l = $('#liveLoupe'); if (l) l.hidden = true; }
   function tilesOnPage(n) {
     const tj = res.tiles || {}; const out = [];
-    Object.keys(tj.tiles || {}).forEach(id => { const x = tj.tiles[id]; if (x && nfc(x.page) === n) out.push({ id, name: x.displayName || x.title || x.kind || id, kind: x.kind, mk: x.id, rect: x.rect }); });
+    Object.keys(tj.tiles || {}).forEach(id => { const x = tj.tiles[id]; if (x && nfc(x.page) === n) out.push({ id, name: x.displayName || x.title || x.kind || id, kind: x.kind, mk: x.id, rect: rectOf(x.rect) }); });
     if (!out.length) { const pg = MK().state.pages.find(p => nfc(p.name) === n); if (pg) MK().computeAll(pg).leaves.forEach(l => { const v = l.node.visual; if (v) out.push({ id: l.node.id, name: v.title || ((MK().catalog.byId[v.kind] || {}).label) || v.kind, kind: v.kind, mk: 'mk_' + l.node.id, rect: l.rect }); }); }
     out.sort((a, b) => (a.rect.y - b.rect.y) || (a.rect.x - b.rect.x));
     return out;
@@ -1387,7 +1528,7 @@
         <div class="rl-foot" id="liveRlFoot">${seal ? `<div class="lv-accepted"><span class="lv-ck">${CHECK_SVG}</span>${esc(t('live.res.accepted', { t: hhmm(seal.at) }))}</div>` : `<button type="button" class="btn primary" data-lv="accept">${esc(t('live.res.accept'))}</button>`}</div></aside></div>`;
     renderCmp();
   }
-  function fitHtml(url, none, pg) { return `<div class="lv-fit" style="--ar:${pg.w}/${pg.h}">${url ? `<img src="${esc(url)}" alt="" draggable="false">` : `<div class="lv-none">${esc(none)}</div>`}</div>`; }
+  function fitHtml(url, none, pg) { return `<div class="lv-fit" style="--ar:${esc(num(pg.w, 16))}/${esc(num(pg.h, 9))}">${url ? `<img src="${esc(url)}" alt="" draggable="false">` : `<div class="lv-none">${esc(none)}</div>`}</div>`; }
   function cropW() { const listW = window.innerWidth >= 1700 ? 520 : (window.innerWidth <= 1100 ? 360 : 450); return Math.floor((listW - 32 - 22 - 6) / 2); }
   function cropHtml(url, pg, r, w, label) {
     let s = w / r.w; if (r.h * s > 118) s = 118 / r.h;
@@ -1419,7 +1560,7 @@
       c.innerHTML = `<div class="cmp-side"><figure class="fig" id="liveFigSk">${cs}${fitHtml(ku, noKit, pg)}</figure><figure class="fig">${cd}${pg.raw && du ? `<div class="lv-fit raw"><img src="${esc(du)}" alt="" draggable="false"></div>` : fitHtml(du, noDesk, pg)}</figure></div>`;
       tools.innerHTML = `<span>${esc(pg.raw ? t('live.res.rawTip') : t('live.res.sideTip'))}</span>`;
     } else {
-      c.innerHTML = `<div class="stack ${mode === 'diff' ? 'diff' : ''}" id="liveStack" style="--arw:${pg.w};--arh:${pg.h}">${fitHtml(ku, t('live.res.noKitchen'), pg)}<div class="top" id="liveTop">${fitHtml(du, t('live.res.noDesktop'), pg)}</div>
+      c.innerHTML = `<div class="stack ${mode === 'diff' ? 'diff' : ''}" id="liveStack" style="--arw:${esc(num(pg.w, 1920))};--arh:${esc(num(pg.h, 1080))}">${fitHtml(ku, t('live.res.noKitchen'), pg)}<div class="top" id="liveTop">${fitHtml(du, t('live.res.noDesktop'), pg)}</div>
         ${mode === 'slider' ? `${cs}<span class="lv-corner dt r">${esc(t('live.res.desktop'))}${pg.time ? ' · ' + esc(pg.time) : ''}</span><div class="handle" id="liveHandle"><span>⇔</span></div>` : ''}
         ${mode === 'fade' || mode === 'diff' ? `${cs}<span class="lv-corner dt r">${esc(t('live.res.desktop'))}${pg.time ? ' · ' + esc(pg.time) : ''}</span>` : ''}
         ${mode === 'blink' ? `<span class="blinkcap" id="liveBlinkCap">${esc(t('live.res.sketch'))}</span>` : ''}</div>`;
@@ -1461,7 +1602,7 @@
 
   // ------------------------------------------------------------------ Protokoll (alter Statusdialog, Werkstatt)
   function kv(k, v) { return `<span class="k">${esc(k)}</span><span>${v}</span>`; }
-  function tag(state) { const s = state === 'ok' ? 'applied' : state; const cls = { applied: 'ok', skipped: 'mute', warn: 'warn', error: 'bad', running: 'run', pending: 'run', awaiting: 'warn', blocked: 'warn', failed: 'bad', idle: 'mute', inactive: 'mute', planned: 'mute', cancelled: 'mute' }[s] || 'mute'; return `<span class="lv-tag lv-${cls}">${esc(has('live.state.' + state) ? t('live.state.' + state) : state)}</span>`; }
+  function tag(state) { const s = state === 'ok' ? 'applied' : state; const cls = { applied: 'ok', skipped: 'mute', warn: 'warn', error: 'bad', running: 'run', pending: 'run', awaiting: 'warn', blocked: 'warn', failed: 'bad', interrupted: 'bad', idle: 'mute', inactive: 'mute', planned: 'mute', cancelled: 'mute' }[s] || 'mute'; return `<span class="lv-tag lv-${cls}">${esc(has('live.state.' + state) ? t('live.state.' + state) : state)}</span>`; }
   function renderDialog() {
     const body = $('#dlgLiveBody'); if (!body) return;
     $('#dlgLiveP').textContent = proj ? (projectPath() || proj.path) : '';
@@ -1609,7 +1750,7 @@
     rowNote: a => { const id = a.closest('.lv-trow').dataset.tid; rowState(id, { noteOpen: true }); const ta = $(`#liveResult .lv-trow[data-tid="${CSS.escape(id)}"] textarea`); if (ta) ta.focus(); },
     rowNoteCancel: a => rowState(a.closest('.lv-trow').dataset.tid, { noteOpen: false }),
     rowNoteSave: a => { const r = a.closest('.lv-trow'); rowState(r.dataset.tid, { note: r.querySelector('textarea').value.trim(), noteOpen: false }); },
-    rowShow: a => { const id = a.closest('.lv-trow').dataset.tid; const pg = MK().state.pages.find(p => nfc(p.name) === res.page); closeResult(); if (pg && MK().state.cur !== pg.id) { const S = MK().state; S.cur = pg.id; MK().state = S; } setTimeout(() => { const tl = $(`#page .tile[data-leaf="${CSS.escape(id)}"]`); if (tl) { tl.classList.add('lv-flash'); tl.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); setTimeout(() => tl.classList.remove('lv-flash'), 1500); } }, 80); },
+    rowShow: a => { const id = a.closest('.lv-trow').dataset.tid; const pg = MK().state.pages.find(p => nfc(p.name) === res.page); closeResult(); if (pg && MK().state.cur !== pg.id) { try { if (typeof MK().gotoPage === 'function') MK().gotoPage(pg.id); else { const S = JSON.parse(JSON.stringify(MK().state)); S.cur = pg.id; putState(S); } } catch (e) { toast(t('live.toast.stateFailed', { msg: errMsg(e) })); } } setTimeout(() => { const tl = $(`#page .tile[data-leaf="${CSS.escape(id)}"]`); if (tl) { tl.classList.add('lv-flash'); tl.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); setTimeout(() => tl.classList.remove('lv-flash'), 1500); } }, 80); },
     accept: () => { const n = res.page; dep.seals[n] = { at: isoLocal(new Date()), seq: res.seq }; saveDep(); toast(t('live.toast.sealed')); renderResult(); decoratePages(); },
   };
 

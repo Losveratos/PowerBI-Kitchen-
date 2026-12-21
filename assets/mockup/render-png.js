@@ -17,6 +17,7 @@
      chipSpace:  false,  // Fusszeile als Flaeche behalten, auch wenn chips aus sind (Skizze so gross wie im Tool)
      badges:     false,  // Engine-Badges (PBI/CK/Deneb) oben rechts
      notes:      true,   // Notiz-Symbol, wenn die Kachel eine Notiz hat
+     emptyHint:  true,   // leere Kachel mit „+" und „Visual wählen oder Feld ziehen" (aus: nur der gestrichelte Rahmen)
      compare:    false,  // Vergleichsbild fuer den Runner: chips/badges/notes aus, chipSpace an (live.js, Deploy)
      seedBase:   0       // verschiebt die Demo-Daten aller Kacheln
    }
@@ -154,6 +155,7 @@
       chipSpace: cmp || o.chipSpace === true,
       badges: cmp ? false : o.badges === true,
       notes: cmp ? false : o.notes !== false,
+      emptyHint: o.emptyHint !== false,
       seedBase: (+o.seedBase || 0) | 0
     };
   }
@@ -505,6 +507,8 @@
       var out0 = rc(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1, {
         r: tr, fill: 'url(#' + ctx.P + 'empty)', stroke: '#C9C6BA', sw: 1, dash: nm(5 * k) + ' ' + nm(4 * k)
       });
+      // Bedienhinweis des Editors; Vorher/Nachher-Bilder (standards.js) zeigen nur die leere Fläche
+      if (!o.emptyHint) return out0;
       out0 += tx(r.x + r.w / 2, r.y + r.h / 2 + (tinyE ? 22 * k * MID : -2 * k), '+', { size: 22 * k, anchor: 'middle', fill: '#C9C6BA' });
       if (!tinyE) out0 += tx(r.x + r.w / 2, r.y + r.h / 2 + 16 * k, fit(L(ctx, 'canvas.emptyHint'), r.w - 16 * k, 11 * k), { size: 11 * k, anchor: 'middle', fill: '#8A94A6' });
       return out0;

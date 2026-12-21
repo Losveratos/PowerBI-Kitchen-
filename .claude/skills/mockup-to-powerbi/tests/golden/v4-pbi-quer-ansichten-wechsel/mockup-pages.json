@@ -1,0 +1,16 @@
+{
+  "specHash": "95942c58",
+  "specName": "Vertrag · Power BI quer",
+  "addOnly": false,
+  "pages": [
+    {
+      "name": "Übersicht",
+      "dir": "Ubersicht"
+    },
+    {
+      "name": "Übersicht · Ansicht 2",
+      "dir": "Ubersicht_Ansicht_2"
+    }
+  ],
+  "stale": []
+}

@@ -223,7 +223,9 @@
     'about.linkTip': 'Version, Lizenz, Speicherort und Grenzen',
     'about.open': 'Über MockupKitchen',
     'help.tour': '◎ Tour starten',
-    'about.body': '<h3>Lizenz</h3><p>MockupKitchen ist Teil der Knowledge Kitchen von Daten-WG und steht unter der MIT-Lizenz. Microsoft, Power BI und Fabric sind Marken der Microsoft Corporation; MockupKitchen ist kein Produkt von Microsoft.</p><h3>Speicherort</h3><p>Alles bleibt in deinem Browser. Der Entwurf und die Einstellungen liegen im Local Storage dieser Seite (z. B. <span class="mono">mockupkitchen.state.v1</span>); das Tool überträgt nichts an einen Server und lädt nichts von fremden Servern nach. Dateien liest es nur, wenn du sie selbst wählst, Exporte speicherst du über den Download deines Browsers. Öffnest du MockupKitchen über <span class="mono">dwg mockup open</span>, tauscht es den Entwurf nur mit der dwg cli auf deinem eigenen Rechner aus (127.0.0.1). Löschen: Websitedaten dieser Seite im Browser löschen. Wer den Stand sichern oder weitergeben will, nutzt „Speichern“ (<span class="mono">.mockup.json</span>). Alle Einträge stehen in der <a href="datenschutz.html#mockupkitchen" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p><h3>Grenzen</h3><ul><li><b>Skizzen, keine echten Visuals:</b> Die Kacheln zeigen Skizzen mit Beispielwerten. Gebaut wird danach, aus der Spec.</li><li><b>Bau für Power BI:</b> Der Skill <span class="mono">mockup-to-powerbi</span> nutzt die <span class="mono">pbir</span>-CLI, die nur für nicht-kommerzielle Nutzung lizenziert ist; kommerzieller Einsatz braucht eine eigene Lizenzklärung. Die Tabular-Editor-CLI <span class="mono">te</span> ist eine Preview und läuft bis 31.12.2026.</li><li><b>Live-Modus</b> (<span class="mono">?live=1</span>): Beta, nur in Chromium-Browsern wie Chrome und Edge, weil er Ordner über die File System Access API öffnet.</li><li><b>Bildschirm:</b> gedacht für Laptop und Desktop ab 1280 px Breite.</li><li><b>IBCS:</b> Die Notation ist an IBCS® angelehnt, MockupKitchen ist nicht zertifiziert und nicht mit der IBCS Association verbunden.</li></ul>',
+    // <div data-mk-priv="storage"> um den Abschnitt „Speicherort“ (Überschrift und Text): fester Haken für die Claude-App, die ihn durch
+    // ihren Datenschutzabschnitt ersetzt (mockup-app/claude-app.js). Beim Umformulieren den Haken behalten, auch im Englischen.
+    'about.body': '<h3>Lizenz</h3><p>MockupKitchen ist Teil der Knowledge Kitchen von Daten-WG und steht unter der MIT-Lizenz. Microsoft, Power BI und Fabric sind Marken der Microsoft Corporation; MockupKitchen ist kein Produkt von Microsoft.</p><div data-mk-priv="storage"><h3>Speicherort</h3><p>Alles bleibt in deinem Browser. Der Entwurf und die Einstellungen liegen im Local Storage dieser Seite (z. B. <span class="mono">mockupkitchen.state.v1</span>); das Tool überträgt nichts an einen Server und lädt nichts von fremden Servern nach. Dateien liest es nur, wenn du sie selbst wählst, Exporte speicherst du über den Download deines Browsers. Öffnest du MockupKitchen über <span class="mono">dwg mockup open</span>, tauscht es den Entwurf nur mit der dwg cli auf deinem eigenen Rechner aus (127.0.0.1). Löschen: Websitedaten dieser Seite im Browser löschen. Wer den Stand sichern oder weitergeben will, nutzt „Speichern“ (<span class="mono">.mockup.json</span>). Alle Einträge stehen in der <a href="datenschutz.html#mockupkitchen" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p></div><h3>Grenzen</h3><ul><li><b>Skizzen, keine echten Visuals:</b> Die Kacheln zeigen Skizzen mit Beispielwerten. Gebaut wird danach, aus der Spec.</li><li><b>Bau für Power BI:</b> Der Skill <span class="mono">mockup-to-powerbi</span> nutzt die <span class="mono">pbir</span>-CLI, die nur für nicht-kommerzielle Nutzung lizenziert ist; kommerzieller Einsatz braucht eine eigene Lizenzklärung. Die Tabular-Editor-CLI <span class="mono">te</span> ist eine Preview und läuft bis 31.12.2026.</li><li><b>Live-Modus</b> (<span class="mono">?live=1</span>): Beta, nur in Chromium-Browsern wie Chrome und Edge, weil er Ordner über die File System Access API öffnet.</li><li><b>Bildschirm:</b> gedacht für Laptop und Desktop ab 1280 px Breite.</li><li><b>IBCS:</b> Die Notation ist an IBCS® angelehnt, MockupKitchen ist nicht zertifiziert und nicht mit der IBCS Association verbunden.</li></ul>',
     // Rundlauf mit dwg (dwg-bridge.js)
     'dwg.back': 'Zurück an dwg',
     'dwg.backTip': 'Entwurf an die dwg cli zurückgeben: dwg schreibt daraus {f} (mockup import --base)',
@@ -238,6 +240,20 @@
     'dwg.sendFail': 'Übergabe an dwg gescheitert: {msg}',
     'dwg.pushed': 'Neuer Stand von dwg übernommen (rev {r}, {p} Seite(n)); Rückgängig holt den alten zurück',
     'dwg.gone': 'dwg läuft nicht mehr. Neu starten mit dwg mockup open, oder Export und Speichern nutzen.',
+    'dwg.badState': 'Stand von dwg ist kein gültiges Mockup und wurde nicht übernommen. Der bisherige Stand bleibt.',
+    'dwg.waiting': 'Neuer Stand von dwg wartet, bis du das Eingabefeld verlässt',
+
+    // Fremde Stände, Autosave und Teilen (Review C: K1, W15, W16, W20, C14)
+    'toast.autosaveFull': 'Nicht gesichert: Der Browserspeicher ist voll. Bitte speichern, sonst ist der Stand beim Schließen weg.',
+    'toast.saveNow': 'Speichern',
+    'toast.autosaveBack': 'Automatisch gesichert, der Browserspeicher hat wieder Platz',
+    'toast.otherTab': 'MockupKitchen ist in einem anderen Tab offen und hat den gesicherten Stand überschrieben. Beide Tabs überschreiben sich gegenseitig.',
+    'toast.reload': 'Neu laden',
+    'toast.autosaveBroken': 'Der gesicherte Stand ließ sich nicht öffnen. Er liegt jetzt im Browserspeicher unter {k}, ein neues Projekt ist gestartet.',
+    'toast.autosaveBrokenLost': 'Der gesicherte Stand ließ sich nicht öffnen und nicht beiseitelegen (Speicher voll). Ein neues Projekt ist gestartet.',
+    'toast.splitTooNarrow': 'Nicht geteilt: Kacheln wären nur {v} px breit (Minimum {min} px, sonst kaum lesbar).',
+    'toast.splitTooLow': 'Nicht geteilt: Kacheln wären nur {v} px hoch (Minimum {min} px, sonst kaum lesbar).',
+    'model.openQ': 'offen: {o}',
   };
 
   const EN = {
@@ -447,7 +463,7 @@
     'about.linkTip': 'Version, license, storage and limits',
     'about.open': 'About MockupKitchen',
     'help.tour': '◎ Start a tour',
-    'about.body': '<h3>License</h3><p>MockupKitchen is part of the Daten-WG Knowledge Kitchen and is released under the MIT license. Microsoft, Power BI and Fabric are trademarks of Microsoft Corporation; MockupKitchen is not a Microsoft product.</p><h3>Where your data lives</h3><p>Everything stays in your browser. The draft and the settings live in the local storage of this page (e.g. <span class="mono">mockupkitchen.state.v1</span>); the tool sends nothing to a server and loads nothing from third-party servers. It reads files only when you pick them, and you save exports through your browser download. Opened through <span class="mono">dwg mockup open</span>, it exchanges the draft only with the dwg cli on your own computer (127.0.0.1). To delete: clear the site data of this page in your browser. To back up or share a draft, use “Save” (<span class="mono">.mockup.json</span>). All entries are listed in the <a href="datenschutz.html#mockupkitchen" target="_blank" rel="noopener">privacy policy</a> (German).</p><h3>Limits</h3><ul><li><b>Sketches, not real visuals:</b> the tiles show sketches with sample values. The build happens afterwards, from the spec.</li><li><b>Building for Power BI:</b> the <span class="mono">mockup-to-powerbi</span> skill uses the <span class="mono">pbir</span> CLI, which is licensed for non-commercial use only; commercial use needs its own license clearance. The Tabular Editor CLI <span class="mono">te</span> is a preview and runs until 31 Dec 2026.</li><li><b>Live mode</b> (<span class="mono">?live=1</span>): beta, Chromium browsers only (Chrome, Edge), because it opens folders through the File System Access API.</li><li><b>Screen:</b> made for laptop and desktop from 1280 px width.</li><li><b>IBCS:</b> the notation draws on IBCS®; MockupKitchen is not certified and not affiliated with the IBCS Association.</li></ul>',
+    'about.body': '<h3>License</h3><p>MockupKitchen is part of the Daten-WG Knowledge Kitchen and is released under the MIT license. Microsoft, Power BI and Fabric are trademarks of Microsoft Corporation; MockupKitchen is not a Microsoft product.</p><div data-mk-priv="storage"><h3>Where your data lives</h3><p>Everything stays in your browser. The draft and the settings live in the local storage of this page (e.g. <span class="mono">mockupkitchen.state.v1</span>); the tool sends nothing to a server and loads nothing from third-party servers. It reads files only when you pick them, and you save exports through your browser download. Opened through <span class="mono">dwg mockup open</span>, it exchanges the draft only with the dwg cli on your own computer (127.0.0.1). To delete: clear the site data of this page in your browser. To back up or share a draft, use “Save” (<span class="mono">.mockup.json</span>). All entries are listed in the <a href="datenschutz.html#mockupkitchen" target="_blank" rel="noopener">privacy policy</a> (German).</p></div><h3>Limits</h3><ul><li><b>Sketches, not real visuals:</b> the tiles show sketches with sample values. The build happens afterwards, from the spec.</li><li><b>Building for Power BI:</b> the <span class="mono">mockup-to-powerbi</span> skill uses the <span class="mono">pbir</span> CLI, which is licensed for non-commercial use only; commercial use needs its own license clearance. The Tabular Editor CLI <span class="mono">te</span> is a preview and runs until 31 Dec 2026.</li><li><b>Live mode</b> (<span class="mono">?live=1</span>): beta, Chromium browsers only (Chrome, Edge), because it opens folders through the File System Access API.</li><li><b>Screen:</b> made for laptop and desktop from 1280 px width.</li><li><b>IBCS:</b> the notation draws on IBCS®; MockupKitchen is not certified and not affiliated with the IBCS Association.</li></ul>',
     // Round trip with dwg (dwg-bridge.js)
     'dwg.back': 'Back to dwg',
     'dwg.backTip': 'Hand the draft back to the dwg cli: dwg writes {f} from it (mockup import --base)',
@@ -462,6 +478,20 @@
     'dwg.sendFail': 'Hand-over to dwg failed: {msg}',
     'dwg.pushed': 'New state from dwg applied (rev {r}, {p} page(s)); Undo brings the old one back',
     'dwg.gone': 'dwg is no longer running. Start again with dwg mockup open, or use Export and Save.',
+    'dwg.badState': 'State from dwg is not a valid mockup and was not applied. The current state stays.',
+    'dwg.waiting': 'New state from dwg waits until you leave the input field',
+
+    // Foreign states, autosave and splitting (review C: K1, W15, W16, W20, C14)
+    'toast.autosaveFull': 'Not saved: browser storage is full. Please save, otherwise the state is gone when you close the tab.',
+    'toast.saveNow': 'Save',
+    'toast.autosaveBack': 'Autosaved, browser storage has room again',
+    'toast.otherTab': 'MockupKitchen is open in another tab and overwrote the saved state. Both tabs overwrite each other.',
+    'toast.reload': 'Reload',
+    'toast.autosaveBroken': 'The saved state could not be opened. It is kept in browser storage under {k}, a new project has started.',
+    'toast.autosaveBrokenLost': 'The saved state could not be opened or set aside (storage full). A new project has started.',
+    'toast.splitTooNarrow': 'Not split: tiles would be only {v} px wide (minimum {min} px, otherwise hard to read).',
+    'toast.splitTooLow': 'Not split: tiles would be only {v} px high (minimum {min} px, otherwise hard to read).',
+    'model.openQ': 'open: {o}',
   };
 
   Object.assign(I.dict.de, DE);

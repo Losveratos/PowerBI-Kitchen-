@@ -3,7 +3,9 @@
 
    MK_PBIR.readDir(handle)      FileSystemDirectoryHandle des <Name>.Report-Ordners (oder des Projektordners) → Promise<Ergebnis>
    MK_PBIR.fromDefinition(def)  rein: { name?, pagesOrder:[…], pages:[{ folder, page:<page.json>, visuals:[{ folder, visual:<visual.json> }] }] } → Ergebnis
-   MK_PBIR.applyTo(MK, res)     übernimmt ein Ergebnis in den Kitchen-Zustand (Leinwand, Abstände, Rahmen, Seiten) über die öffentliche MK-API
+   MK_PBIR.applyTo(MK, res, o)  übernimmt ein Ergebnis in den Kitchen-Zustand (Leinwand, Abstände, Rahmen, Seiten) über die öffentliche MK-API;
+                                wirft das Übernehmen, gilt der Stand davor, Hinweis, Rückgabe false (o.rethrow: werfen statt melden)
+   MK_PBIR.guarded(MK, fn, o)   fn() ausführen; wirft es oder liefert false, gilt wieder der Stand davor (für eigene Übernahmen, rayfin-import.js)
 
    Ergebnis: { pages, warnings, canvas, spacing, chrome, design, skipped, stats }
      pages    genau im Format von S.pages (app.js): { id, name, notes, question, layout, pbir:{ page } }, jede Kachel mit visual.pbir = { page, visual, type }
@@ -26,10 +28,19 @@
   const MIN_TRACK = 8;     // kleinste Spur, die layoutRects zeichnet (Math.max(8, …))
   const EDGE_TOL = 2, INSIDE_TOL = 2;
   const PRESETS = ['1280x720', '1920x1080', '3840x2160', '1280x960', '1080x1920'];
-  const DECOR = { textbox: 1, image: 1, shape: 1, basicShape: 1, actionButton: 1, pageNavigator: 1, bookmarkNavigator: 1 };
-  const SHAPES = { shape: 1, basicShape: 1, image: 1 };
-  const SLICERS = { slicer: 1, advancedSlicerVisual: 1, listSlicer: 1, textSlicer: 1 };
+  // Nachschlage-Tabellen ohne Prototyp: Namen aus dem Bericht wie „constructor“ oder „__proto__“ treffen sonst Object.prototype (Review B18)
+  const dict = o => Object.assign(Object.create(null), o);
+  const DECOR = dict({ textbox: 1, image: 1, shape: 1, basicShape: 1, actionButton: 1, pageNavigator: 1, bookmarkNavigator: 1 });
+  const SHAPES = dict({ shape: 1, basicShape: 1, image: 1 });
+  const SLICERS = dict({ slicer: 1, advancedSlicerVisual: 1, listSlicer: 1, textSlicer: 1 });
   const uid = () => Math.random().toString(36).slice(2, 9);
+  // Grenzen gegen große oder bösartige Berichte (Review 12/2026, Import 2): Seiten, Visuals je Seite, Größe einer JSON-Datei,
+  // Einträge je Ordner, Tiefe verschachtelter Ausdrücke; Positionen endlich und auf ±1e5 px begrenzt (unendliche Werte ließen das
+  // Einrasten der Kanten nie enden)
+  const MAX_PAGES = 300, MAX_VISUALS = 1000, MAX_JSON = 8e6, MAX_DIR = 5000, MAX_DEPTH = 32;
+  const arr = v => (Array.isArray(v) ? v : []);
+  const obj = v => (v && typeof v === 'object' ? v : {});
+  const num = v => { v = +v; return isFinite(v) ? Math.max(-1e5, Math.min(1e5, v)) : 0; };
   const kOf = w => Math.max(0.6, Math.min(3.2, w / 1280));
   const catalog = () => root.MK_CATALOG || null;
 
@@ -44,7 +55,7 @@
   }
   function prop(objs, group, name) {
     const list = (objs || {})[group]; if (!Array.isArray(list)) return undefined;
-    for (const e of list) { const p = (e && e.properties) || {}; if (name in p) return literal(p[name]); }
+    for (const e of list) { const p = obj(e && e.properties); if (name in p) return literal(p[name]); }
     return undefined;
   }
   // Farbe eines Eigenschaftswerts: { solid: { color: <expr> } } (PBIR), <expr> oder ein Klartext „#RRGGBB" (Theme-JSON)
@@ -58,20 +69,20 @@
   function hexOf(v) { const m = /^#?([0-9a-f]{6})$/i.exec(String(v == null ? '' : v).trim()); return m ? '#' + m[1].toUpperCase() : null; }
   function colorProp(objs, group, name) {
     const list = (objs || {})[group]; if (!Array.isArray(list)) return null;
-    for (const e of list) { const p = (e && e.properties) || {}; if (name in p) { const c = solidColor(p[name]); if (c) return c; } }
+    for (const e of list) { const p = obj(e && e.properties); if (name in p) { const c = solidColor(p[name]); if (c) return c; } }
     return null;
   }
   // Textfarbe einer Textbox: erster Textlauf mit textStyle.color
   function textboxColor(vis) {
-    for (const e of ((vis.objects || {}).general || [])) for (const para of ((e.properties || {}).paragraphs || [])) for (const r of (para.textRuns || [])) {
+    for (const e of arr(obj(vis.objects).general)) for (const para of arr(obj(obj(e).properties).paragraphs)) for (const r of arr(obj(para).textRuns)) {
       const c = r && r.textStyle && solidColor(r.textStyle.color); if (c) return c;
     }
     return null;
   }
   function textboxText(vis) {
     const out = [];
-    ((vis.objects || {}).general || []).forEach(e => ((e.properties || {}).paragraphs || []).forEach(para => {
-      const line = (para.textRuns || []).map(r => (typeof r.value === 'string' ? r.value : '{…}')).join('');
+    arr(obj(vis.objects).general).forEach(e => arr(obj(obj(e).properties).paragraphs).forEach(para => {
+      const line = arr(obj(para).textRuns).map(r => (r && typeof r.value === 'string' ? r.value : '{…}')).join('');
       if (line.trim()) out.push(line.trim());
     }));
     return out.join('\n');
@@ -80,11 +91,13 @@
   function titleOf(vis) { const t = prop(vis.visualContainerObjects, 'title', 'text'); return typeof t === 'string' ? t.trim() : ''; }
   // Feldbezug aus einer Projektion: Column / Measure / Aggregation / HierarchyLevel
   function entityOf(e) { const s = e && e.SourceRef; return s ? (s.Entity || s.Source || '') : ''; }
-  function fieldOf(f) {
-    if (!f) return null;
-    if (f.Column) return { table: entityOf(f.Column.Expression), name: f.Column.Property, kind: 'column' };
-    if (f.Measure) return { table: entityOf(f.Measure.Expression), name: f.Measure.Property, kind: 'measure' };
-    if (f.Aggregation) { const inner = fieldOf(f.Aggregation.Expression); if (inner) { inner.agg = f.Aggregation.Function; } return inner; }
+  // Bericht-Measures (im Bericht angelegt, nicht im Modell): SourceRef.Schema = "extension" (Review B23)
+  const extOf = (e, o) => { const s = e && e.SourceRef; if (s && s.Schema === 'extension') o.ext = true; return o; };
+  function fieldOf(f, depth) {
+    if (!f || typeof f !== 'object' || (depth = depth || 0) > MAX_DEPTH) return null;
+    if (f.Column) return extOf(f.Column.Expression, { table: entityOf(f.Column.Expression), name: f.Column.Property, kind: 'column' });
+    if (f.Measure) return extOf(f.Measure.Expression, { table: entityOf(f.Measure.Expression), name: f.Measure.Property, kind: 'measure' });
+    if (f.Aggregation) { const inner = fieldOf(f.Aggregation.Expression, depth + 1); if (inner) { inner.agg = f.Aggregation.Function; } return inner; }
     if (f.HierarchyLevel) {
       // Datumshierarchie: Hierarchy.Expression.PropertyVariationSource { Expression, Property } → die Datumsspalte; sonst Stufe als Spalte
       const h = (f.HierarchyLevel.Expression || {}).Hierarchy || {}; const src = (h.Expression || {}).PropertyVariationSource;
@@ -137,16 +150,17 @@
     pageNavigator: { kind: 'button', b: {} }, bookmarkNavigator: { kind: 'button', b: {} },
     shape: { kind: 'text', b: {} }, basicShape: { kind: 'text', b: {} },
   };
+  Object.setPrototypeOf(NATIVE, null); Object.keys(NATIVE).forEach(k => { NATIVE[k].b = dict(NATIVE[k].b); });
   // ChartKitchen (chart.orientation → Kitchen-Art, Umkehrung von CK_MODE in catalog.js)
-  const CK_KIND = { columns: 'columns', bars: 'bars', dumbbell: 'dotplot', pareto: 'pareto', line: 'line', slope: 'slope', intwaterfall: 'varint', waterfall: 'waterfall', catbridge: 'bridge', cards: 'kpi', table: 'table' };
+  const CK_KIND = dict({ columns: 'columns', bars: 'bars', dumbbell: 'dotplot', pareto: 'pareto', line: 'line', slope: 'slope', intwaterfall: 'varint', waterfall: 'waterfall', catbridge: 'bridge', cards: 'kpi', table: 'table' });
   // ChartKitchen-Karten (orientation cards): Ist ist der Indikator, Bezüge das Ziel, die Kategorie der Trend (wie dwg mockupKindOf)
-  const CK_KPI_ROLES = { category: 'category', actual: 'indicator', plan: 'goal', previousYear: 'goal', forecast: 'goal', benchmark: 'goal' };
-  const CK_ROLES = { category: 'category', actual: 'ac', plan: 'ref', previousYear: 'ref', benchmark: 'ref', prevForecast: 'ref', forecast: 'fc', multiples: 'multiples' };
+  const CK_KPI_ROLES = dict({ category: 'category', actual: 'indicator', plan: 'goal', previousYear: 'goal', forecast: 'goal', benchmark: 'goal' });
+  const CK_ROLES = dict({ category: 'category', actual: 'ac', plan: 'ref', previousYear: 'ref', benchmark: 'ref', prevForecast: 'ref', forecast: 'fc', multiples: 'multiples' });
   function customKind(vt) {
     if (/^chartKitchenByDatenWG|^ibcsInspiredChartDeck/i.test(vt)) return { kind: null, engine: 'ck', b: CK_ROLES };
-    if (/^pnlByDatenWG/i.test(vt)) return { kind: 'pnl', engine: 'custom', b: { levels: 'rows', ac: 'ac', py: 'ref', pl: 'ref', plFy: 'ref', fc: 'fc', rowType: 'rowType' } };
-    if (/^dataKitchenGantt/i.test(vt)) return { kind: 'gantt', engine: 'custom', b: { task: 'category', start: 'start', end: 'end', phase: 'series' } };
-    if (/^deneb/i.test(vt)) return { kind: 'deneb', engine: 'deneb', b: { dataset: 'values' } };
+    if (/^pnlByDatenWG/i.test(vt)) return { kind: 'pnl', engine: 'custom', b: dict({ levels: 'rows', ac: 'ac', py: 'ref', pl: 'ref', plFy: 'ref', fc: 'fc', rowType: 'rowType' }) };
+    if (/^dataKitchenGantt/i.test(vt)) return { kind: 'gantt', engine: 'custom', b: dict({ task: 'category', start: 'start', end: 'end', phase: 'series' }) };
+    if (/^deneb/i.test(vt)) return { kind: 'deneb', engine: 'deneb', b: dict({ dataset: 'values' }) };
     return null;
   }
   // Erste Art, die der Katalog kennt (erlaubt spätere eigene Arten für Zeit-/Button-Slicer oder unbekannte Visuals)
@@ -165,7 +179,7 @@
   }
   function rolesMax(kind, analysis) {
     const C = catalog(); const def = C && C.byId[kind]; if (!def) return null;
-    const out = {}; (C.rolesFor ? C.rolesFor(def, { analysis: analysis || {} }) : def.roles).forEach(r => { out[r.key] = r; });
+    const out = Object.create(null); (C.rolesFor ? C.rolesFor(def, { analysis: analysis || {} }) : def.roles).forEach(r => { out[r.key] = r; });
     return out;
   }
 
@@ -178,8 +192,8 @@
     else if (spec) kind = spec.kind;
     const v = { kind: null, engine, title, sub: '', roles: {}, notes: '', link: '', content: '', analysis: {}, priority: '', status: 'open', openQuestion: false, pbir: { page: pageFolder, visual: it.folder, type: vt } };
     // Bindungen einsammeln
-    const qs = ((vis.query || {}).queryState) || {}; const byBucket = {};
-    Object.keys(qs).forEach(b => { (qs[b].projections || []).forEach(pr => { const f = fieldOf(pr.field); if (f && f.table && f.name) (byBucket[b] = byBucket[b] || []).push(f); else fieldsLost.push(b + ':' + Object.keys(pr.field || {})[0]); }); });
+    const qs = ((vis.query || {}).queryState) || {}; const byBucket = Object.create(null);
+    Object.keys(obj(qs)).forEach(b => { arr(obj(qs[b]).projections).forEach(pr => { const f = fieldOf(pr && pr.field); if (f && f.table && f.name) (byBucket[b] = byBucket[b] || []).push(f); else fieldsLost.push(b + ':' + Object.keys(obj(pr && pr.field))[0]); }); });
     if (!spec) {
       // unbekanntes oder fremdes Custom Visual: allgemeine Kachel mit Typvermerk
       kind = firstKind(['custom', 'generic', 'text']);
@@ -190,7 +204,7 @@
       warn('VISUAL_UNKNOWN', `${friendlyType(vt)}: Typ im Kitchen nicht vorhanden, als allgemeine Kachel übernommen`, it);
       return v;
     }
-    if (vt === 'cardVisual' && (byBucket.Data || []).length > 1) { kind = 'multirow'; spec = { b: { Data: 'values' } }; }
+    if (vt === 'cardVisual' && (byBucket.Data || []).length > 1) { kind = 'multirow'; spec = { b: dict({ Data: 'values' }) }; }
     if (SLICERS[vt]) {
       const st = slicerTypeOf(vt, vis, byBucket.Values || []);
       kind = st === 'button' ? firstKind(['btnslicer', 'buttonslicer', 'slicerButton', 'slicer']) : (st === 'date' || st === 'relative') ? firstKind(['timeslicer', 'dateslicer', 'slicerTime', 'slicer']) : 'slicer';
@@ -232,17 +246,17 @@
 
   // ------------------------------------------------------------------ Seite lesen und einordnen
   function items(pg, warn) {
-    const raw = (pg.visuals || []).map(e => {
-      const vj = e.visual || {}; const pos = vj.position || {}; const vis = vj.visual || {};
+    const raw = arr(pg.visuals).filter(e => e && typeof e === 'object').map(e => {
+      const vj = obj(e.visual); const pos = obj(vj.position); const vis = obj(vj.visual);
       const isGroup = !!vj.visualGroup;
       return { folder: e.folder, name: vj.name || e.folder, type: isGroup ? 'visualGroup' : (vis.visualType || '?'), vis, vj, isGroup,
-        parent: vj.parentGroupName || null, hidden: !!vj.isHidden, z: +pos.z || 0,
-        rel: { x: +pos.x || 0, y: +pos.y || 0, w: +pos.width || 0, h: +pos.height || 0 } };
+        parent: vj.parentGroupName || null, hidden: !!vj.isHidden, z: num(pos.z),
+        rel: { x: num(pos.x), y: num(pos.y), w: num(pos.width), h: num(pos.height) } };
     });
     // Gruppenmitglieder: PBIR speichert die Position relativ zur Gruppe (wie scan_report.py)
-    const by = {}; raw.forEach(v => { by[v.name] = v; });
+    const by = new Map(); raw.forEach(v => { if (!by.has(v.name)) by.set(v.name, v); });
     const abs = (v, d) => {
-      if (v.r) return v.r; const r = Object.assign({}, v.rel); const par = v.parent ? by[v.parent] : null;
+      if (v.r) return v.r; const r = Object.assign({}, v.rel); const par = v.parent != null && by.get(v.parent) !== v ? by.get(v.parent) || null : null;
       if (par && d < 20) {
         const pr = abs(par, d + 1);
         const relFits = r.x + r.w <= par.rel.w + 2 && r.y + r.h <= par.rel.h + 2;
@@ -441,13 +455,15 @@
   // ------------------------------------------------------------------ Einstieg
   function fromDefinition(def) {
     def = def || {}; const warnings = [], skipped = [];
-    const W_ = (code, text, page, visual) => warnings.push({ code, text, page: page || null, visual: visual || null });
+    // extra: Angaben für den Dialog „In DatenWG-Standards bringen“ (pageName, title, vtype, hidden, decor), der Text bleibt für Protokolle
+    const W_ = (code, text, page, visual, extra) => warnings.push(Object.assign({ code, text, page: page || null, visual: visual || null }, extra || {}));
     // Seitenreihenfolge: pagesOrder, dann übrige Ordner (mit Hinweis)
-    const byFolder = {}; (def.pages || []).forEach(p => { if (p && p.folder) byFolder[p.folder] = p; });
-    const order = (def.pagesOrder || []).filter(f => byFolder[f]);
-    Object.keys(byFolder).sort().forEach(f => { if (!order.includes(f)) { order.push(f); if ((def.pagesOrder || []).length) W_('PAGE_NOT_IN_ORDER', `Seitenordner ${f} fehlt in pages.json/pageOrder (hinten angehängt)`, f); } });
+    const byFolder = new Map(); arr(def.pages).forEach(p => { if (p && typeof p.folder === 'string' && p.folder && !byFolder.has(p.folder)) byFolder.set(p.folder, p); });
+    const order = [], inOrder = new Set(); arr(def.pagesOrder).forEach(f => { if (byFolder.has(f) && !inOrder.has(f)) { order.push(f); inOrder.add(f); } });
+    Array.from(byFolder.keys()).sort().forEach(f => { if (!inOrder.has(f)) { order.push(f); inOrder.add(f); if (arr(def.pagesOrder).length) W_('PAGE_NOT_IN_ORDER', `Seitenordner ${f} fehlt in pages.json/pageOrder (hinten angehängt)`, f); } });
+    if (order.length > MAX_PAGES) { W_('PAGES_LIMIT', `${order.length} Seiten, übernommen werden die ersten ${MAX_PAGES}`); order.length = MAX_PAGES; }
     // Tooltip-Seiten gehören nicht auf die Kitchen-Leinwand
-    let src = order.map(f => byFolder[f]).filter(p => {
+    let src = order.map(f => byFolder.get(f)).filter(p => {
       const pj = p.page || {}; const tip = (pj.pageBinding && pj.pageBinding.type === 'Tooltip') || pj.type === 'Tooltip';
       if (tip) { W_('PAGE_TOOLTIP', `Seite „${pj.displayName || p.folder}": QuickInfo-Seite, nicht übernommen`, p.folder); skipped.push({ page: p.folder, visual: null, type: 'page', reason: 'QuickInfo-Seite' }); }
       return !tip;
@@ -459,12 +475,15 @@
     if (W < 320 || W > 4000 || H < 200 || H > 4000) { W_('CANVAS_RANGE', `Seitengröße ${W} × ${H} liegt außerhalb dessen, was das Kitchen darstellt (320–4000 px)`); W = Math.max(320, Math.min(4000, W)); H = Math.max(200, Math.min(4000, H)); }
     src.forEach(p => { const pj = p.page || {}; const k = Math.round(+pj.width || 1280) + 'x' + Math.round(+pj.height || 720); if (k !== sizeKey) W_('PAGE_SIZE', `Seite „${pj.displayName || p.folder}" ist ${k.replace('x', ' × ')} px, das Kitchen nutzt für alle Seiten ${W} × ${H} px; Kacheln außerhalb werden gekürzt`, p.folder); });
     const k = kOf(W);
-    const pageIds = {}; src.forEach(p => { pageIds[p.folder] = uid(); });
+    const pageIds = Object.create(null); src.forEach(p => { pageIds[p.folder] = uid(); });
 
     // Seiten lesen und einordnen
     const P = src.map(p => {
-      const pj = p.page || {}; const name = String(pj.displayName || p.folder);
-      const list = items(p); const cls = classify(list, W, H);
+      const pj = obj(p.page); const name = String(pj.displayName || p.folder);
+      let list = items(p);
+      // sehr viele Visuals: die größten bleiben (die Schritte danach vergleichen Visuals paarweise)
+      if (list.length > MAX_VISUALS) { W_('VISUALS_LIMIT', `Seite „${name}": ${list.length} Visuals, übernommen werden die ${MAX_VISUALS} größten`, p.folder, null, { pageName: name }); list = list.slice().sort((a, b) => area(b.r) - area(a.r)).slice(0, MAX_VISUALS); }
+      const cls = classify(list, W, H);
       const size = Math.round(+pj.width || 1280) + 'x' + Math.round(+pj.height || 720);
       return { p, pj, name, list, cls, size };
     });
@@ -481,6 +500,8 @@
     { const v = zoneOf('right'); if (same(v) && !Z.some(x => x.cls.blocked.right) && (tool || Z.some(x => (x.cls.sideSlicers.right || []).length))) zone.right = mode(v); }
     if (tool) { ['filterTop', 'filterLeft'].forEach(s => { const v = zoneOf(s); if (same(v)) zone[s] = mode(v); }); }
     const burger = Z.every(x => x.cls.frames.burger);
+    // Rahmen höchstens halb so hoch bzw. breit wie die Seite und größer als 0 (eine Form mit Höhe 1e300 ist kein Kopfband)
+    Object.keys(zone).forEach(key => { const lim = key === 'top' || key === 'bottom' || key === 'filterTop' ? H / 2 : W / 2; if (!(zone[key] > 0 && zone[key] <= lim)) delete zone[key]; });
     // Visuals in nicht übernommenen Rahmen: Deko fällt weg, Slicer werden wieder Kacheln
     P.forEach(x => {
       x.list.forEach(v => {
@@ -501,7 +522,8 @@
       x.list.forEach(v => {
         if (v.role !== 'skip' && v.role !== 'chrome') return;
         skipped.push({ page: x.p.folder, visual: v.folder, type: v.type, reason: v.why });
-        if (v.role === 'skip' && !v.isGroup) W_(v.overlap ? 'VISUAL_OVERLAP' : 'VISUAL_SKIPPED', `Seite „${x.name}": ${friendlyType(v.type)}${titleOf(v.vis) ? ' „' + titleOf(v.vis) + '"' : ''} nicht übernommen: ${v.why}`, x.p.folder, v.folder);
+        if (v.role === 'skip' && !v.isGroup) W_(v.overlap ? 'VISUAL_OVERLAP' : 'VISUAL_SKIPPED', `Seite „${x.name}": ${friendlyType(v.type)}${titleOf(v.vis) ? ' „' + titleOf(v.vis) + '"' : ''} nicht übernommen: ${v.why}`, x.p.folder, v.folder,
+          { pageName: x.name, title: titleOf(v.vis), vtype: friendlyType(v.type), hidden: !!v.hidden, decor: !!DECOR[v.type] });
       });
     });
 
@@ -538,7 +560,7 @@
     // Seiten bauen
     const stats = []; let maxAll = 0; const usedIds = new Set(); const fields = []; const fieldKey = {};
     const pages = P.map(x => {
-      const warn = (code, text, it) => W_(code, `Seite „${x.name}": ${text}`, x.p.folder, it ? it.folder : null);
+      const warn = (code, text, it) => W_(code, `Seite „${x.name}": ${text}`, x.p.folder, it ? it.folder : null, it ? { pageName: x.name, title: titleOf(it.vis || {}), vtype: friendlyType(it.type) } : { pageName: x.name });
       let layout; const leafOf = new Map();
       if (!x.tiles.length) layout = { id: uid(), type: 'leaf', visual: null };
       else {
@@ -550,7 +572,9 @@
           if (c.clash) { skipped.push({ page: x.p.folder, visual: c.tile.folder, type: c.tile.type, reason: 'teilt sich nach dem Einrasten Rasterzellen mit ' + c.clash.folder }); warn('VISUAL_OVERLAP', `${friendlyType(c.tile.type)} (${c.tile.folder}) teilt sich nach dem Einrasten den Platz mit ${c.clash.folder}, nicht übernommen`, c.tile); return; }
           for (let r = c.r; r < c.r + c.rs; r++) for (let q = c.c; q < c.c + c.cs; q++) occ[r][q] = c.tile;
           let id = /^mk_[a-z0-9]{4,}$/i.test(c.tile.folder) ? c.tile.folder.slice(3) : uid(); if (usedIds.has(id)) id = uid(); usedIds.add(id);
-          const node = { id, type: 'leaf', visual: toVisual(c.tile, x.p.folder, pageIds, warn) }; leafOf.set(c.tile, node);
+          // ein Visual mit unlesbarem Inhalt wird eine allgemeine Kachel, statt das Einlesen abzubrechen
+          let visual; try { visual = toVisual(c.tile, x.p.folder, pageIds, warn); } catch (e) { warn('VISUAL_UNKNOWN', `${friendlyType(c.tile.type)}: Inhalt nicht lesbar, als allgemeine Kachel übernommen`, c.tile); visual = { kind: firstKind(['custom', 'generic', 'text']), engine: 'native', title: friendlyType(c.tile.type), sub: '', roles: {}, notes: '', link: '', content: '', analysis: {}, priority: '', status: 'open', openQuestion: false, pbir: { page: x.p.folder, visual: c.tile.folder, type: c.tile.type, lossy: true } }; }
+          const node = { id, type: 'leaf', visual }; leafOf.set(c.tile, node);
           children.push({ r: c.r, c: c.c, rs: c.rs, cs: c.cs, node });
         });
         // Lücken: möglichst große leere Rechtecke
@@ -629,7 +653,7 @@
   function mode(counts) { const keys = Object.keys(counts); return keys.length ? keys.sort((a, b) => counts[b] - counts[a] || (a < b ? -1 : 1))[0] : null; }
   const bump = (o, v) => { if (v == null) return; o[v] = (o[v] || 0) + 1; };
   function themeStar(theme) { const vs = (theme && theme.visualStyles) || {}; return (vs['*'] && vs['*']['*']) || {}; }
-  function themeProp(theme, obj, name) { const list = themeStar(theme)[obj]; const e = Array.isArray(list) ? list[0] : null; return e && name in e ? e[name] : undefined; }
+  function themeProp(theme, key, name) { const list = themeStar(theme)[key]; const e = Array.isArray(list) ? list[0] : null; return e && typeof e === 'object' && name in e ? e[name] : undefined; }
   function designOf(Z, P0, theme, zone, titleV, W, H) {
     const d = { pageBackground: null, pageBackgroundSource: null, tile: null, tileBg: null, radius: null, borderColor: null, headerBg: null, headerInk: null, ink: null, tiles: 0 };
     // Seitenhintergrund
@@ -680,34 +704,57 @@
   async function childDir(dir, name) { try { return await dir.getDirectoryHandle(name); } catch (e) { return null; } }
   async function readJson(dir, name, warn, where) {
     let fh; try { fh = await dir.getFileHandle(name); } catch (e) { return undefined; }
-    try { const f = await fh.getFile(); const txt = (await f.text()).replace(/^﻿/, ''); return JSON.parse(txt); }
+    try {
+      const f = await fh.getFile();
+      // Riesige Dateien gar nicht erst lesen: eine page.json oder visual.json hat einige KB, nie Megabytes
+      if (f && f.size > MAX_JSON) { warn('FILE_UNREADABLE', `${where}${name} nicht lesbar: zu groß (${Math.round(f.size / 1e6)} MB)`); return null; }
+      const txt = (await f.text()).replace(/^﻿/, ''); return JSON.parse(txt);
+    }
     catch (e) { warn('FILE_UNREADABLE', `${where}${name} nicht lesbar: ${e && e.message ? e.message : e}`); return null; }
   }
-  async function dirs(dir) { const out = []; for await (const [name, h] of dir.entries()) if (h.kind === 'directory') out.push([name, h]); return out.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)); }
+  // Höchstens MAX_DIR Einträge je Ordner ansehen (sonst hängt das Einlesen an einem Ordner mit Zehntausenden Dateien)
+  async function dirs(dir, warn, where) {
+    const out = []; let seen = 0;
+    for await (const [name, h] of dir.entries()) {
+      if (++seen > MAX_DIR) { if (warn) warn('DIR_LIMIT', `${where || ''}: mehr als ${MAX_DIR} Einträge, der Rest wird nicht gelesen`); break; }
+      if (h && h.kind === 'directory') out.push([name, h]);
+    }
+    return out.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  }
   async function readDir(handle) {
     const warnings = []; const warn = (code, text, page, visual) => warnings.push({ code, text, page: page || null, visual: visual || null });
-    if (!handle || handle.kind !== 'directory') throw new Error('MK_PBIR.readDir: Ordner erwartet');
+    // Fehler tragen einen Code (NO_REPORT, OLD_FORMAT, NO_PAGES): Einstieg und Standards-Dialog sagen ihn in Alltagssprache (Review W9)
+    const fail = (code, msg) => Object.assign(new Error(msg), { code });
+    if (!handle || handle.kind !== 'directory') throw fail('NO_DIR', 'MK_PBIR.readDir: Ordner erwartet');
     // Projektordner statt .Report übergeben: den einen <Name>.Report darunter nehmen
     let rep = handle; let defDir = await childDir(rep, 'definition');
     if (!defDir) {
-      const reps = (await dirs(handle)).filter(([n]) => /\.Report$/i.test(n));
-      if (!reps.length) throw new Error('MK_PBIR.readDir: kein <Name>.Report-Ordner mit definition/ gefunden');
+      const reps = (await dirs(handle, warn, String(handle.name || ''))).filter(([n]) => /\.Report$/i.test(n));
+      if (!reps.length) throw fail('NO_REPORT', 'MK_PBIR.readDir: kein <Name>.Report-Ordner mit definition/ gefunden');
       if (reps.length > 1) warn('REPORT_AMBIGUOUS', `Mehrere Berichte im Ordner (${reps.map(r => r[0]).join(', ')}), gelesen wird ${reps[0][0]}`);
       rep = reps[0][1]; defDir = await childDir(rep, 'definition');
-      if (!defDir) throw new Error('MK_PBIR.readDir: ' + reps[0][0] + ' hat keinen Ordner definition/ (PBIR-Format nötig, nicht report.json)');
+      if (!defDir) throw fail('OLD_FORMAT', 'MK_PBIR.readDir: ' + reps[0][0] + ' hat keinen Ordner definition/ (PBIR-Format nötig, nicht report.json)');
     }
     const pagesDir = await childDir(defDir, 'pages');
-    if (!pagesDir) throw new Error('MK_PBIR.readDir: definition/pages fehlt (PBIR-Format nötig)');
+    if (!pagesDir) throw fail('OLD_FORMAT', 'MK_PBIR.readDir: definition/pages fehlt (PBIR-Format nötig)');
     const meta = (await readJson(pagesDir, 'pages.json', warn, 'definition/pages/')) || {};
     const pages = [];
-    for (const [folder, pd] of await dirs(pagesDir)) {
+    let pdirs = await dirs(pagesDir, warn, 'definition/pages');
+    // Ordnerweise Grenze wie in fromDefinition: mehr Seiten liest niemand, aber jede kostet Dateizugriffe
+    if (pdirs.length > MAX_PAGES) {
+      const want = new Set(Array.isArray(meta.pageOrder) ? meta.pageOrder.slice(0, MAX_PAGES).map(String) : []);
+      warn('PAGES_LIMIT', `${pdirs.length} Seitenordner, gelesen werden ${MAX_PAGES}`);
+      pdirs = pdirs.filter(([n]) => want.has(n)).concat(pdirs.filter(([n]) => !want.has(n))).slice(0, MAX_PAGES);
+    }
+    for (const [folder, pd] of pdirs) {
       const page = await readJson(pd, 'page.json', warn, folder + '/');
       if (!page) { if (page === undefined) warn('PAGE_NO_JSON', `Seitenordner ${folder}: page.json fehlt, übersprungen`, folder); continue; }
       const visuals = [];
       // Aufbau 1: <Seite>/visuals/<Visual>/visual.json · Aufbau 2: <Seite>/<Visual>/visual.json (Ordner mit oder ohne .Visual-Endung)
       const vdirs = []; const vd = await childDir(pd, 'visuals');
-      if (vd) (await dirs(vd)).forEach(e => vdirs.push(e));
-      for (const [n, h] of await dirs(pd)) if (n !== 'visuals') vdirs.push([n, h]);
+      if (vd) (await dirs(vd, warn, folder + '/visuals')).forEach(e => vdirs.push(e));
+      for (const [n, h] of await dirs(pd, warn, folder)) if (n !== 'visuals') vdirs.push([n, h]);
+      if (vdirs.length > MAX_VISUALS) { warn('VISUALS_LIMIT', `Seite ${folder}: ${vdirs.length} Visual-Ordner, gelesen werden ${MAX_VISUALS}`, folder); vdirs.length = MAX_VISUALS; }
       for (const [vf, vh] of vdirs) {
         const vj = await readJson(vh, 'visual.json', warn, folder + '/' + vf + '/');
         if (vj === undefined) { if (vd && vh !== vd) warn('VISUAL_NO_JSON', `Seite ${folder}: ${vf}/visual.json fehlt`, folder, vf); continue; }
@@ -749,25 +796,49 @@
       else { D.header = 'custom'; D.headerBg = bg; D.headerInk = ink; }
     }
   }
-  function applyTo(mk, res) {
+  // Stand ersetzen ohne Bruch (Review 12/2026, Import 2): der Setter MK.state wirft bei einem unbrauchbaren Stand, setPages und commit
+  // können beim Zeichnen werfen. Dann gilt wieder der Stand davor (nur wenn sich etwas geändert hat, sonst entstünde ein leerer
+  // Rückgängig-Schritt), ein Hinweis erscheint (vorhandener Text „Lesen fehlgeschlagen“) und die Rückgabe ist false.
+  // o.rethrow: nach dem Zurücksetzen werfen statt melden (der Aufrufer meldet selbst); o.quiet: nicht melden.
+  function say(mk, e) {
+    const msg = String((e && (e.message || e.name)) || e || '?').slice(0, 300);
+    let s = null; try { const I = root.MK_I18N; s = I && typeof I.t === 'function' ? I.t('toast.readFailed', { msg }) : null; } catch (x) { s = null; }
+    if (!s || s === 'toast.readFailed') s = 'Lesen fehlgeschlagen: ' + msg;
+    try { if (mk && typeof mk.toast === 'function') mk.toast(s); else if (root.console) root.console.warn('[MockupKitchen] ' + s); } catch (x) { /* ohne Anzeige */ }
+  }
+  function guarded(mk, fn, o) {
+    o = o || {}; let before = null;
+    try { before = JSON.stringify(mk.state); } catch (e) { before = null; }
+    let ok = false, err = null;
+    try { ok = fn() !== false; } catch (e) { err = e; }
+    if (ok) return true;
+    let now = null; try { now = JSON.stringify(mk.state); } catch (e) { now = null; }
+    if (before != null && now !== before) { try { mk.state = JSON.parse(before); } catch (e) { /* der Stand davor lief; bleibt er stehen, zeigt ihn die nächste Zeichnung */ } }
+    if (err && o.rethrow) throw err;
+    if (err && !o.quiet) say(mk, err);
+    return false;
+  }
+  function applyTo(mk, res, o) {
     if (!mk || !res || !res.pages || !res.pages.length) return false;
-    const S = mk.state; const clone = o => JSON.parse(JSON.stringify(o));
-    if (res.spacing) Object.assign(S.spacing, res.spacing);
-    if (res.design) { try { applyDesign(mk, S, res.design, res.canvas); } catch (e) { /* Gestaltung ist Zugabe, das Layout kommt trotzdem */ } }
-    if (res.chrome) {
-      const c = res.chrome;
-      ['header', 'nav', 'filter', 'footer'].forEach(z => { if (!c[z]) return; S.chrome[z] = Object.assign({}, S.chrome[z], clone(c[z])); });
-      if (c.filter && !c.filter.fields.length && S.chrome.filter) S.chrome.filter.fields = S.chrome.filter.fields || [];
-      ['title', 'sub'].forEach(p => { if (c.header && p in c.header && S.chrome.header.dflt) delete S.chrome.header.dflt[p]; });
-      if (c.footer && 'text' in c.footer && S.chrome.footer.dflt) delete S.chrome.footer.dflt.text;
-      if (c.navPos) S.chrome.navPos = c.navPos;
-    }
-    if (typeof mk.setPages === 'function') return mk.setPages(res.pages, { canvas: res.canvas });
-    const st = clone(S); st.pages = clone(res.pages); st.cur = st.pages[0].id; if (res.canvas) st.canvas = Object.assign({}, st.canvas, res.canvas); mk.state = st; return true;
+    return guarded(mk, () => {
+      const S = mk.state; const clone = x => JSON.parse(JSON.stringify(x));
+      if (res.spacing) Object.assign(S.spacing, res.spacing);
+      if (res.design) { try { applyDesign(mk, S, res.design, res.canvas); } catch (e) { /* Gestaltung ist Zugabe, das Layout kommt trotzdem */ } }
+      if (res.chrome) {
+        const c = res.chrome;
+        ['header', 'nav', 'filter', 'footer'].forEach(z => { if (!c[z]) return; S.chrome[z] = Object.assign({}, S.chrome[z], clone(c[z])); });
+        if (c.filter && !c.filter.fields.length && S.chrome.filter) S.chrome.filter.fields = S.chrome.filter.fields || [];
+        ['title', 'sub'].forEach(p => { if (c.header && p in c.header && S.chrome.header.dflt) delete S.chrome.header.dflt[p]; });
+        if (c.footer && 'text' in c.footer && S.chrome.footer.dflt) delete S.chrome.footer.dflt.text;
+        if (c.navPos) S.chrome.navPos = c.navPos;
+      }
+      if (typeof mk.setPages === 'function') return mk.setPages(res.pages, { canvas: res.canvas, quiet: !!(o && o.quiet) });
+      const st = clone(S); st.pages = clone(res.pages); st.cur = st.pages[0].id; if (res.canvas) st.canvas = Object.assign({}, st.canvas, res.canvas); mk.state = st; return true;
+    }, o);
   }
 
   // solveRects: beliebige Kachel-Rechtecke eines Inhaltsbereichs auf Rasterspuren legen (auch für Baum → Raster im Kitchen, v0.5.4)
-  const api = { readDir, fromDefinition, applyTo, applyDesign, solveRects: solvePage, _solveAxis: solveAxis, _gridRects: gridRects };
+  const api = { readDir, fromDefinition, applyTo, applyDesign, guarded, solveRects: solvePage, _solveAxis: solveAxis, _gridRects: gridRects };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.MK_PBIR = api;
 })(typeof window !== 'undefined' ? window : globalThis);

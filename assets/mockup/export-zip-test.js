@@ -69,6 +69,33 @@ assert(got[5].data.length === 0, 'leere Datei');
 assert(Z.uniqueNames([{ name: 'a.json' }, { name: 'A.json' }, { name: 'a.json' }]).map(f => f.name).join(',') === 'a.json,A_2.json,a_3.json', 'Dubletten ohne Rücksicht auf Groß/klein');
 assert(readZip(Z.zip([])).length === 0, 'leeres Archiv');
 
+// ---------------------------------------------------------------- Herkunft, Dateinamen, Slicer-Namen (Review D, Vertrag 4.x)
+const slug = s => String(s || 'seite').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'Seite';
+const leaf = visual => ({ type: 'leaf', visual });
+const pageOf = (extra, visual) => Object.assign({ id: 'p', name: 'S', layout: { type: 'split', children: [{ node: leaf(visual || { id: 'v' }) }] } }, extra);
+assert(Z.addOnlyOf({ pages: [pageOf()] }) === false, 'addOnly: neuer Entwurf ohne Herkunft = false');
+assert(Z.addOnlyOf({ pages: [pageOf({ pbir: { page: 'p1' } })] }) === true, 'addOnly: Seite aus dem PBIP (pbir)');
+assert(Z.addOnlyOf({ pages: [pageOf({ framedFrom: { name: 'Ergebnis' } })] }) === true, 'addOnly: gerahmte Seite (framedFrom)');
+assert(Z.addOnlyOf({ pages: [pageOf({}, { id: 'v', rayfin: { id: 'x' } })] }) === true, 'addOnly: Kachel aus der Fabric App (rayfin)');
+assert(Z.addOnlyOf({ pages: [pageOf({}, { id: 'v', pbir: { visual: 'x' } })] }) === true, 'addOnly: Kachel aus dem PBIP in tiefem Baum');
+for (const k of ['pbir', 'rayfin', 'fabric']) assert(Z.addOnlyOf({ source: { [k]: { name: 'x' } }, pages: [] }) === true, 'addOnly: source.' + k);
+assert(Z.addOnlyOf(null) === false, 'addOnly: kein Zustand');
+{ const n = Z.pbirFileNames([{ id: 'a', name: 'Übersicht' }, { id: 'b', name: 'Ubersicht' }, { id: 'c', name: 'ÜBERSICHT' }], slug);
+  assert(n.a === 'pbir-visuals.Ubersicht.json' && n.b === 'pbir-visuals.Ubersicht_2.json' && n.c === 'pbir-visuals.UBERSICHT_3.json', 'pbir-Dateinamen je Seite eindeutig (gleicher Slug, Groß/klein)'); }
+{ const n = Z.slicerNames([{ table: 'DimDate', name: 'Year' }, { table: 'DimFiscal', name: 'Year' }, { table: 'DimFiscal', name: 'Year' }, { table: 'X', name: 'Region' }], 2, slug);
+  assert(n.join(',') === 'mk_slicer_Year_p2,mk_slicer_DimFiscal_Year_p2,mk_slicer_DimFiscal_Year_2_p2,mk_slicer_Region_p2', 'Slicer-Namen: Tabelle bei gleichem Feldnamen, dann Nummer (wie slicer_names im Skill): ' + n.join(',')); }
+
+// ---------------------------------------------------------------- Texte exp.x.* nur aus i18n.js (kein Rückfall in export.js)
+{ const vm = require('vm'); const ctx = { console, localStorage: { getItem: () => null, setItem() {} }, document: { documentElement: { setAttribute() {} } } };
+  ctx.window = ctx; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(__dirname, 'i18n.js'), 'utf8'), ctx, { filename: 'i18n.js' });
+  const d = ctx.MK_I18N.dict, src = fs.readFileSync(path.join(__dirname, 'export.js'), 'utf8');
+  const used = [...new Set([...src.matchAll(/\bXT\([^,]+,\s*'(\w+)'/g)].map(m => m[1]))];
+  const miss = used.filter(k => !d.de['exp.x.' + k] || !d.en['exp.x.' + k]);
+  assert(used.length >= 13 && !miss.length, 'exp.x.*: jeder Text aus export.js in i18n.js, Deutsch und Englisch (' + used.length + '), fehlt: ' + miss.join(', '));
+  const xde = Object.keys(d.de).filter(k => k.startsWith('exp.x.')).sort().join(), xen = Object.keys(d.en).filter(k => k.startsWith('exp.x.')).sort().join();
+  assert(xde === xen, 'exp.x.*: gleiche Schlüssel in Deutsch und Englisch');
+  assert(!/XTXT|I18N\.has\('exp\.x\./.test(src), 'export.js ohne eigene Rückfalltexte für exp.x.*'); }
+
 // ---------------------------------------------------------------- Gegenprobe mit Python zipfile (wenn vorhanden)
 const tmp = path.join(os.tmpdir(), 'mk-zip-test-' + process.pid + '.zip'); fs.writeFileSync(tmp, zip);
 let py = null;

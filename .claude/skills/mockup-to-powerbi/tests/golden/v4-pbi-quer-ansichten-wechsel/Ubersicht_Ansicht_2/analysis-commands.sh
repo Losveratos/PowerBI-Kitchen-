@@ -5,5 +5,5 @@
 # das darf den Rest nicht abbrechen.
 
 # Nav-Button 'Übersicht' -> Seite 'Übersicht'
-pbir visuals action "Test.Report/Übersicht · Ansicht 2.Page/chrome_nav_1.Visual" --type PageNavigation --target "Übersicht"
+pbir visuals action 'Test.Report/Übersicht · Ansicht 2.Page/chrome_nav_1.Visual' --type PageNavigation --target 'Übersicht'
 

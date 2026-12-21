@@ -117,7 +117,7 @@ How sketch, check, build and governance fit together.
 
 This page is also available as [five slides to click through](../talks/dwg-cli/).
 
-dwg cli is a tool by Daten-WG under the MIT license, version 0.1.1, early preview, and not a product of Microsoft or Anthropic. The visuals are inspired by IBCS, not certified. Microsoft Fabric and Power BI are trademarks of Microsoft, Claude is a trademark of Anthropic, IBCS® is a trademark of the IBCS Association. Fabric Apps are in preview.
+dwg cli is a tool by Daten-WG under the MIT license, version 0.2.0, early preview, and not a product of Microsoft or Anthropic. The visuals are inspired by IBCS, not certified. Microsoft Fabric and Power BI are trademarks of Microsoft, Claude is a trademark of Anthropic, IBCS® is a trademark of the IBCS Association. Fabric Apps are in preview.
 
 ---
 

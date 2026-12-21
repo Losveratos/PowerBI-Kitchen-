@@ -1,0 +1,16 @@
+{
+  "specHash": "9dc6dbad",
+  "specName": "Management Report · Beispiel",
+  "addOnly": false,
+  "pages": [
+    {
+      "name": "Übersicht",
+      "dir": "Ubersicht"
+    },
+    {
+      "name": "Detail Produktlinie",
+      "dir": "Detail_Produktlinie"
+    }
+  ],
+  "stale": []
+}

@@ -192,19 +192,29 @@ figure.fig.narrow{max-width:380px;}
 <tr><td class="sname">Online</td><td><a href="mockup-kitchen.html">mockup-kitchen.html</a> öffnen, am besten am Laptop oder Desktop ab 1280 px Breite.</td></tr>
 <tr><td class="sname">Lokal aus dem Repo</td><td>Im Repo-Root <code>python -m http.server 8022</code>, dann <code>http://localhost:8022/mockup-kitchen.html</code>. Doppelklick auf die Datei geht ebenfalls.</td></tr>
 <tr><td class="sname">Eine Datei, offline</td><td><code>python scripts/build_mockup_standalone.py MockupKitchen.html</code> baut eine einzelne HTML-Datei mit eingebetteten Schriften, die ohne Netz läuft.</td></tr>
-<tr><td class="sname">Mit Claude</td><td>Die Claude-App (Kapitel 09) läuft in Claude (claude.ai oder Claude Desktop) und lässt sich dort als Desktop-App installieren.</td></tr>
+<tr><td class="sname">Mit Claude</td><td>Die Claude-App (<a href="#claude">Kapitel 11</a>) läuft in Claude (claude.ai oder Claude Desktop) und lässt sich dort als Desktop-App installieren.</td></tr>
 </tbody></table></div>
 <p>Keine Anmeldung, kein Build, keine Anfragen an fremde Server. Die Sprache stellst du oben rechts auf DE oder EN.</p>
 </section>
-<section class='doc-sec' id='first'><h2><span class='snum'>03</span>Erste Schritte</h2><p><strong>Neu</strong> öffnet den Einstieg (beim ersten Öffnen erscheint er von selbst) mit drei Wegen:</p>
+<section class='doc-sec' id='first'><h2><span class='snum'>03</span>Erste Schritte</h2><p><strong>Neu</strong> öffnet den Einstieg (beim ersten Öffnen erscheint er von selbst) mit vier Wegen:</p>
 <ol class="steps">
-<li><strong>Weiterarbeiten</strong> am zuletzt gemerkten Stand, eine andere Projektdatei (<code>.mockup.json</code>) öffnen oder einen Power-BI-Bericht einlesen: PBIP-Ordner wählen, Seiten und Kacheln kommen aus dem PBIR, das Modell aus <code>*.SemanticModel</code>.</li>
-<li><strong>Neu mit dem Assistenten:</strong> sechs Fragen (Ziel, Auflösung, Daten, Use Case, Seiten, Filter), danach eine Vorschau. „Anlegen“ baut das Grundgerüst; Strg+Z holt den vorigen Stand zurück.</li>
+<li><strong>Weiterarbeiten</strong> am zuletzt gemerkten Stand oder eine Projektdatei (<code>.mockup.json</code>) öffnen. Ohne gespeicherten Stand heißt die Karte „Projektdatei öffnen“.</li>
+<li><strong>Neu mit dem Assistenten:</strong> sieben Fragen (Ziel, Auflösung, Daten, Use Case, Seiten, Filter, Oberfläche), danach eine Vorschau. „Anlegen“ baut das Grundgerüst; Strg+Z holt den vorigen Stand zurück.</li>
 <li><strong>Direkt ins ganze Kitchen:</strong> leere Seite oder Beispielseite, ohne Fragen.</li>
+<li><strong>Bestehendes Projekt:</strong> einen Power-BI-Bericht (PBIP) oder eine Fabric App einlesen und in die DatenWG-Standards bringen. Das Original bleibt, wie es ist.</li>
 </ol>
+<h3>Bestehendes Projekt in die Standards bringen</h3>
+<p>Gedacht für den Workshop mit einem Bericht, den es schon gibt: einlesen, ansehen, was vom Standard abweicht, und Punkt für Punkt entscheiden.</p>
+<ol class="steps">
+<li><strong>Ordner wählen.</strong> Power BI: der Projektordner mit der Datei <code>.pbip</code> (darin <code>.Report</code> im PBIR-Format und <code>.SemanticModel</code>). Fabric App: der Ordner mit <code>rayfin/rayfin.yml</code>. Die Dateien bleiben auf deinem Rechner. Ordnerzugriff gibt es im Browser nur in Chrome und Edge; die Claude-App liest den Ordner selbst. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP (Claude-App „Aus Fabric holen“ oder <code>dwg fabric pull</code>).</li>
+<li><strong>Prüfen.</strong> Der Dialog <em>In DatenWG-Standards bringen</em> listet den Rahmen (Kopfband, Navigation, Filter, Fußleiste, bei einer Fabric App Burger-Menü), Pixelraster, Zwischenraum, Lücken und Farben, dazu je Kachel einen Vorschlag: ChartKitchen mit Szenario-Notation statt Säulen, Balken statt Kreis, KPI-Karte statt Tacho, die GuV mit P&amp;L Statement, Slicer ins Filterpanel. Fehlt einer Kachel die Vergleichskennzahl, schlägt das Modell eine passende vor (z. B. „Umsatz VJ“ zu „Umsatz“). Hinweise zum Einlesen (übereinanderliegende oder ausgeblendete Kacheln, Measures, die nur im Bericht stehen, fehlendes Datenmodell) stehen oben.</li>
+<li><strong>Auswählen.</strong> Jeder Punkt lässt sich abwählen. <em>Farben DatenWG</em> abwählen behält die Firmenfarben (Kunden-CI). Vorschläge, bei denen Felder verloren gingen, sind nicht vorgewählt. Der Knopf zählt, was übernommen wird.</li>
+<li><strong>Übernehmen.</strong> Geänderte Seiten bekommen den Zusatz <code>(Standard)</code> (eindeutig: „(Standard 2)“ und so weiter) und kommen beim Bau als neue Seiten neben die alten; Seiten ohne Änderung bleiben mit dem Original verbunden. <em>Vorher und nachher</em> zeigt beide Stände nebeneinander, ein Klick vergrößert das Bild. Strg+Z nimmt alles in einem Schritt zurück.</li>
+</ol>
+<p>Den Dialog öffnest du jederzeit wieder im Reiter <em>Zonen</em> mit <strong>In Standards bringen …</strong>, auch im Modus Einfach. Unter „Technische Details“ in der Karte liest <em>Ohne Standards einlesen …</em> einen Ordner 1:1 ein, ohne Vorschläge.</p>
 <p>Danach hilft <strong>◎ Tour</strong>: Essentials in zwei Minuten oder die App-Tour für Fabric Apps. Die Hilfe öffnet <code>?</code> oder F1.</p>
 </section>
-<section class='doc-sec' id='ui'><h2><span class='snum'>04</span>Bedienung im Überblick</h2><div class="feat"><h3>Einfach oder alle Optionen</h3><p>Im Modus <em>Einfach</em> siehst du nur das Wesentliche. <em>Alle Optionen</em> blendet TMDL-Import, Reiter Bericht, Typografie, Barrierefreiheit, Raster je Seite und Kachel, Drill, Small Multiples, Feldparameter und Stände vergleichen ein. Umschalten ändert nichts am Projekt.</p></div>
+<section class='doc-sec' id='ui'><h2><span class='snum'>04</span>Bedienung im Überblick</h2><div class="feat"><h3>Einfach oder alle Optionen</h3><p>Im Modus <em>Einfach</em> siehst du nur das Wesentliche. <em>Alle Optionen</em> blendet TMDL-Import, Reiter Bericht, Typografie, Barrierefreiheit, Raster je Seite und Kachel, Drill, Feldparameter und Stände vergleichen ein. Umschalten ändert nichts am Projekt.</p></div>
 <div class="feat"><h3>Ziel</h3><p>Die Pille oben links wählt <em>Power BI</em>, <em>Fabric App</em> oder <em>Wireframe</em>. Das Ziel setzt den passenden Rahmen (bei der App Burger-Menü und Kopfleiste) und bestimmt, was der Export enthält. Kacheln, die das Ziel nicht bauen kann, sind gekennzeichnet.</p></div>
 <div class="feat"><h3>Seiten und Kacheln</h3><ul class="steps">
 <li>„+ Seite“ legt eine Seite an, Doppelklick benennt um, Ziehen sortiert. Reiter <em>Seite</em>: Rolle (Navigation, Detail, Drillthrough), Ansichten, Fragestellung, Duplizieren.</li>

@@ -47,7 +47,50 @@ KITCHEN_VISUALS: dict[str, str] = {
     "zugkpi": "zugKpi",
 }
 
+# Review L10: GUID-Manifest. Ein Paket in dist/ gilt nur dann als Kitchen-Visual, wenn seine GUID
+# (package.json im Zip) hier steht; sonst nimmt catalog() es nicht auf und install() bricht ab.
+# So landet keine umbenannte, fremde oder versehentlich mit neuer GUID gebaute .pbiviz im
+# Bericht (ein Visual mit neuer GUID wäre für Desktop ein anderes Visual, alle Kacheln leer).
+KITCHEN_GUIDS: dict[str, str] = {
+    "chartkitchen": "chartKitchenByDatenWGD9DE0F7AD44D41058672C6FBF6F5A18D",   # ChartKitchen
+    "gantt": "dataKitchenGanttD7C41F0A93E24B6BA1F3C5E8A20D9B44",               # Gantt
+    "pnl": "pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358",                     # P&L Statement
+    "kpicard": "ibcsKpiCard2771CF65D0C343A19EAB34E43D7B8682",                  # IBCS KPI Card
+}
+# Ordner nicht im Repo (nur Haupt-Checkout bzw. KITCHEN_VISUALS_ROOTS), GUID hier unbekannt:
+# mindestens die Form <Ordnername> + 32 Hex-Zeichen, wie pbiviz sie anlegt
+_GUID_FORM = {name: re.compile(r"^%s[0-9A-Fa-f]{32}$" % re.escape(folder))
+              for name, folder in KITCHEN_VISUALS.items() if name not in KITCHEN_GUIDS}
+
 _GUID_RX = re.compile(r"^[A-Za-z0-9_]+$")
+
+
+class VisualGuidError(ValueError):
+    """Paket trägt nicht die GUID aus dem Manifest: nicht einbinden."""
+
+
+def guid_ok(name: str, guid: str | None) -> bool:
+    """Passt die GUID zum Kitchen-Visual `name` (Manifest bzw. Form)?"""
+    if name in KITCHEN_GUIDS:
+        return guid == KITCHEN_GUIDS[name]
+    rx = _GUID_FORM.get(name)
+    return bool(guid and rx and rx.match(guid))
+
+
+def kitchen_name_of(path: str | Path) -> str | None:
+    """Kitchen-Name, wenn die .pbiviz in <Projekt>/dist/ eines Kitchen-Visuals liegt."""
+    p = Path(path)
+    if p.parent.name.lower() != "dist":
+        return None
+    folder = p.parent.parent.name
+    return next((n for n, f in KITCHEN_VISUALS.items() if f.lower() == folder.lower()), None)
+
+
+def guid_mismatch_text(name: str, path, guid) -> str:
+    want = KITCHEN_GUIDS.get(name) or "%s + 32 Hex-Zeichen" % KITCHEN_VISUALS.get(name, name)
+    return ("%s trägt die GUID %s, erwartet für %s: %s (GUID-Manifest in visuals_install.py). "
+            "Nicht eingebunden: Paket neu bauen (pbiviz.json, visual.guid) oder das Manifest "
+            "bewusst anpassen." % (path, guid or "(keine)", name, want))
 _FILE_RX = re.compile(r"^(?P<guid>[A-Za-z0-9_]+)\.(?P<ver>\d+(?:\.\d+){1,3})\.pbiviz$")
 
 
@@ -100,10 +143,12 @@ def _default_repo_root() -> Path:
 
 
 # --------------------------------------------------------------------------- Katalog
-def catalog(repo_root: str | Path | None = None) -> dict[str, dict]:
+def catalog(repo_root: str | Path | None = None, problems: list | None = None) -> dict[str, dict]:
     """Kitchen-Name -> neueste .pbiviz {guid, version, path, displayName, apiVersion}.
     Sucht <root>/<Projekt>/dist/*.pbiviz in Repo und ggf. Haupt-Checkout; Version und GUID
-    kommen aus package.json im Zip (Dateiname nur als Plausibilitätscheck)."""
+    kommen aus package.json im Zip (Dateiname nur als Plausibilitätscheck). Pakete, deren GUID
+    nicht zum Manifest passt, fehlen im Ergebnis; mit `problems` (Liste) stehen sie dort als
+    {name, path, guid, expected, message}."""
     root = Path(repo_root) if repo_root else _default_repo_root()
     out: dict[str, dict] = {}
     for name, folder in KITCHEN_VISUALS.items():
@@ -116,6 +161,12 @@ def catalog(repo_root: str | Path | None = None) -> dict[str, dict]:
                 except (zipfile.BadZipFile, KeyError, json.JSONDecodeError):
                     continue
                 vis = pkg.get("visual", {})
+                if not guid_ok(name, vis.get("guid")):
+                    if problems is not None:
+                        problems.append({"name": name, "path": str(p), "guid": vis.get("guid"),
+                                         "expected": KITCHEN_GUIDS.get(name),
+                                         "message": guid_mismatch_text(name, p, vis.get("guid"))})
+                    continue
                 cand = {
                     "guid": vis.get("guid"),
                     "version": vis.get("version") or pkg.get("version"),
@@ -134,13 +185,17 @@ def resolve(name_or_path: str, repo_root: str | Path | None = None) -> Path:
     p = Path(name_or_path)
     if p.suffix.lower() == ".pbiviz" and p.exists():
         return p
-    cat = catalog(repo_root)
+    probs: list = []
+    cat = catalog(repo_root, problems=probs)
     key = name_or_path.lower()
     if key in cat:
         return Path(cat[key]["path"])
     for v in cat.values():  # auch per GUID
         if v["guid"] == name_or_path:
             return Path(v["path"])
+    bad = [x for x in probs if x["name"] == key]
+    if bad:
+        raise VisualGuidError(bad[-1]["message"])
     raise FileNotFoundError(f"Kein Kitchen-Visual/pbiviz gefunden: {name_or_path} (bekannt: {', '.join(cat)})")
 
 
@@ -196,8 +251,12 @@ def installed(report_dir: str | Path) -> list[dict]:
 
 # --------------------------------------------------------------------------- install
 def install(report_dir: str | Path, pbiviz_path: str | Path, *, encoding: str = "escape",
-            dry_run: bool = False) -> dict:
+            dry_run: bool = False, expect: str | None = None) -> dict:
     """Installiert/aktualisiert eine .pbiviz im Bericht. Idempotent.
+
+    Review L10: vor dem Schreiben wird die GUID geprüft: gegen `expect` (GUID, die der Aufrufer
+    erwartet) und, liegt die Datei in dist/ eines Kitchen-Visuals, gegen das GUID-Manifest.
+    Abweichung: VisualGuidError, nichts geschrieben.
 
     Rückgabe: {guid, version, previous_version, action, files_changed, report_json_changed}
     action: "installed" | "upgraded" | "downgraded" | "repaired" | "unchanged".
@@ -211,6 +270,12 @@ def install(report_dir: str | Path, pbiviz_path: str | Path, *, encoding: str = 
         guid = pkg.get("visual", {}).get("guid")
         if not guid or not _GUID_RX.match(guid):
             raise ValueError(f"Ungültige oder fehlende GUID in {pbiviz_path}: {guid!r}")
+        kname = kitchen_name_of(pbiviz_path)
+        if kname and not guid_ok(kname, guid):
+            raise VisualGuidError(guid_mismatch_text(kname, pbiviz_path, guid))
+        if expect and guid != expect:
+            raise VisualGuidError("%s trägt die GUID %s, erwartet: %s. Nicht eingebunden."
+                                  % (pbiviz_path, guid, expect))
         resources = pkg.get("resources") or []
         if not resources:
             raise ValueError(f"package.json ohne resources: {pbiviz_path}")

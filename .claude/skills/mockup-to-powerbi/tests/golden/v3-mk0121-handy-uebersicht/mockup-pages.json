@@ -1,0 +1,20 @@
+{
+  "specHash": "6ded3f8d",
+  "specName": "Neuer Bericht",
+  "addOnly": false,
+  "pages": [
+    {
+      "name": "Übersicht",
+      "dir": "Ubersicht"
+    },
+    {
+      "name": "Verlauf",
+      "dir": "Verlauf"
+    },
+    {
+      "name": "Produkte",
+      "dir": "Produkte"
+    }
+  ],
+  "stale": []
+}

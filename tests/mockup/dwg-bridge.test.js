@@ -128,6 +128,21 @@ const TOKEN = 'Tk_' + 'a1B2c3D4e5F6g7H8i9J0kLmN';
     const t2 = await page.evaluate(() => document.getElementById('toast').textContent);
     S.ok(/An dwg übergeben: showcase\.json mit 3 Seite\(n\) und 7 Kachel\(n\) geschrieben/.test(t2), 'B: Toast nennt Datei, Seiten und Kacheln', t2);
 
+    // ------------------------------------------------------------ E2 · Tippen geht vor, kaputter Stand (Review C: C9, W15)
+    S.section('E2 · Stand vom Agenten während des Tippens, kaputter Stand');
+    await page.focus('#projName');
+    pushed = JSON.parse(JSON.stringify(fixture)); pushed.name = 'Agent wartet'; rev++;
+    await page.waitForTimeout(3500);
+    const w = await page.evaluate(() => ({ name: MK.state.name, focus: document.activeElement && document.activeElement.id, toast: document.getElementById('toast').textContent }));
+    S.ok(w.name !== 'Agent wartet' && w.focus === 'projName', 'E2: neuer Stand wartet, solange ein Eingabefeld den Fokus hat', JSON.stringify(w));
+    S.ok(/wartet, bis du das Eingabefeld verlässt/.test(w.toast), 'E2: Toast sagt, dass der Stand wartet', w.toast);
+    await page.locator('#projName').blur();
+    S.ok(await page.waitForFunction(() => window.MK.state.name === 'Agent wartet', null, { timeout: 3000 }).then(() => true, () => false), 'E2: nach Verlassen des Feldes sofort übernommen');
+    pushed = { version: 2, name: 'Kaputt', canvas: { w: 1920, h: 1080 }, pages: { 0: 1 } }; rev++;
+    await page.waitForFunction(() => /kein gültiges Mockup/.test(document.getElementById('toast').textContent), null, { timeout: 4000 }).catch(() => {});
+    const k = await page.evaluate(() => ({ name: MK.state.name, toast: document.getElementById('toast').textContent, rev: window.MK_DWG.info().rev, tiles: document.querySelectorAll('#page .tile').length }));
+    S.ok(k.name === 'Agent wartet' && /kein gültiges Mockup/.test(k.toast) && k.rev === rev && k.tiles > 0, 'E2: kaputter Stand vom Agenten abgelehnt, bisheriger bleibt, rev nicht erneut geholt', JSON.stringify(k));
+
     // ------------------------------------------------------------ D · dwg beendet
     S.section('D · dwg läuft nicht mehr');
     alive = false;

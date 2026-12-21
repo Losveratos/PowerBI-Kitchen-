@@ -483,15 +483,15 @@
   function renderScheme() {
     const d = S().design, b = d.brand, has = !!(b && b.colors && b.colors.length), cur = d.scheme === 'brand' && has ? 'brand' : (d.scheme === 'clean' ? 'clean' : 'kitchen');
     $$('[data-scheme]', sch).forEach(x => x.setAttribute('aria-pressed', x.dataset.scheme === cur ? 'true' : 'false'));
-    const sw = $('#schBrandSw'); sw.className = 'sch-sw' + (has ? '' : ' empty'); sw.innerHTML = has ? b.colors.map(c => `<i style="background:${c}"></i>`).join('') : '';
+    const sw = $('#schBrandSw'); sw.className = 'sch-sw' + (has ? '' : ' empty'); sw.innerHTML = has ? b.colors.map(c => `<i style="background:${esc(c)}"></i>`).join('') : '';
     $('#schBrandName').textContent = has ? (b.name || t('scheme.brand')) : t('scheme.brand');
     $('#schBrandSub').textContent = has ? t('scheme.brandSub', { n: b.colors.length }) : t('scheme.brandEmpty');
     const det = $('#schDetail'); det.hidden = !(has && cur === 'brand');
     if (!det.hidden) {
       const m = brandMapping(b);
       if (document.activeElement !== $('#schName')) $('#schName').value = b.name || '';
-      $('#schHead').innerHTML = b.colors.map(c => `<button type="button" data-schhead="${c}" style="background:${c}" title="${c}" aria-label="${c}" aria-pressed="${c === d.headerBg ? 'true' : 'false'}"></button>`).join('');
-      $('#schAccent').innerHTML = b.colors.map(c => `<button type="button" data-schacc="${c}" style="background:${c}" title="${c}" aria-label="${c}" aria-pressed="${c === d.accent ? 'true' : 'false'}"></button>`).join('');
+      $('#schHead').innerHTML = b.colors.map(c => `<button type="button" data-schhead="${esc(c)}" style="background:${esc(c)}" title="${esc(c)}" aria-label="${esc(c)}" aria-pressed="${c === d.headerBg ? 'true' : 'false'}"></button>`).join('');
+      $('#schAccent').innerHTML = b.colors.map(c => `<button type="button" data-schacc="${esc(c)}" style="background:${esc(c)}" title="${esc(c)}" aria-label="${esc(c)}" aria-pressed="${c === d.accent ? 'true' : 'false'}"></button>`).join('');
       const low = contrast(m.accent, '#FFFFFF') < 3;
       $('#schNote').textContent = low ? t('scheme.lowContrast', { c: d.accent }) : t('scheme.note');
     } else $('#schNote').textContent = '';

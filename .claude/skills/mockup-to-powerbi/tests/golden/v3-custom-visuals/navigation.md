@@ -19,7 +19,7 @@ Ziel-Reihenfolge: Projekt & GuV. Die Buttons heißen auf jeder Seite `chrome_nav
 > `pbir visuals action --target` schreibt den Text 1:1 in `navigationSection`. Springt ein Button in Desktop nicht, den internen Seitennamen aus `definition/pages/<ordner>/page.json` (`name`) als `--target` setzen:
 
 ```bash
-pbir cat "Test.Report/Projekt & GuV.Page" | head -5   # interner name
+pbir cat 'Test.Report/Projekt & GuV.Page' | head -5   # interner name
 ```
 
 ## Drill-through

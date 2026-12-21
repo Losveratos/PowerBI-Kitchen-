@@ -34,7 +34,8 @@ Optionen:
                         registriert werden muss (Vorgabe: nur für Visuals)
     --desktop-timeout S so lange auf Desktop nach dem Start warten (Vorgabe 180)
     --close-cmd CMD     Programm, das Desktop schließt (Aufruf: CMD <pid>); Vorgabe
-                        taskkill mit Prüfung, dass die PID pbidesktop.exe ist ($MK_DESKTOP_CLOSE_CMD)
+                        taskkill ohne /T mit Prüfung, dass die PID pbidesktop.exe ist, danach nur
+                        die eigenen Hilfsprozesse von Desktop ($MK_DESKTOP_CLOSE_CMD)
     --compare-wait S    so lange auf mockup/kitchen/<seq>/tiles.json warten (Vorgabe 30)
     --shot-wait S       je Seite höchstens so lange Desktop-Bilder wiederholen, bis die Seite
                         stabil gezeichnet und keine Kachel mehr leer ist (Vorgabe 8,
@@ -97,14 +98,18 @@ from __future__ import annotations
 
 import argparse
 import copy
+import getpass
 import hashlib
 import json
 import logging
 import logging.handlers
 import os
+import platform
 import re
+import secrets
 import shlex
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -152,10 +157,16 @@ DESKTOP_IMAGE = "pbidesktop.exe"
 # Schalter für die Bridge in Desktop (Optionen → Sicherheit, nicht unter Vorschaufunktionen)
 BRIDGE_SETTING = ("Datei → Optionen und Einstellungen → Optionen → Sicherheit: „Zugriff externer "
                   "Tools über sichere lokale APIs“ einschalten")
-TERMINAL = ("applied", "blocked", "failed", "cancelled", "planned")
+TERMINAL = ("applied", "blocked", "failed", "cancelled", "planned", "interrupted")
 EXIT_CODE = {"applied": 0, "idle": 0, "planned": 0, "blocked": 2, "failed": 1,
-             "cancelled": 3}
+             "cancelled": 3, "interrupted": 1}
+EXIT_BUSY = 4                     # anderer Runner hält .state/runner.lock (Review L2)
 POLL_S, HEARTBEAT_S = 0.5, 5.0
+# Abschlussmarke einer vollständigen Sicherung backup/<seq>/ (Review L5) und die .state-Dateien,
+# die mit der Sicherung zurückkommen (sonst stünde die Vergleichsbasis auf dem neuen Stand)
+BACKUP_DONE = ".backup-complete.json"
+BACKUP_STATE_FILES = ("last-applied-spec.json", "page-map.json", "created.json",
+                      "ck-objects.json", "validate-baseline.json", "applied.json")
 
 
 def prepare_visuals(env=None) -> tuple:
@@ -272,6 +283,8 @@ CONTAINER_OBJECTS_FALLBACK = frozenset((
     "spacing", "stylePreset", "subTitle", "title", "visualHeader", "visualHeaderTooltip",
     "visualLink", "visualTooltip"))
 CUSTOM_TYPE_RX = re.compile(r"[0-9A-Fa-f]{32}$")
+# Visual-IDs aus der Spec werden Ordnernamen im Bericht (pbir-Pfade): nur diese Zeichen (Review L10e)
+VISUAL_ID_RX = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 COLOR_PROPS = {"color", "fontColor", "fillColor", "lineColor", "backgroundColor",
                "borderColor", "titleColor"}
 HEX_RX = re.compile(r"^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
@@ -490,6 +503,111 @@ class Cancelled(Exception):
     """Mensch hat den Deploy abgebrochen (deploy-confirm „cancel" oder deploy-cancel.json)."""
 
 
+class AddOnlyConflict(Blocked):
+    """Nur neue Seiten (`meta.addOnly`): der Konverter bricht mit Exit 2 ab, weil eine neue Seite
+    so heißt wie eine fremde Seite im Bericht. Nichts geschrieben (Review-Runde 2, 21.12.2026)."""
+
+    def __init__(self, msg: str, conflicts: list) -> None:
+        super().__init__(msg)
+        self.conflicts = conflicts
+
+
+# Zeile aus der Abbruchmeldung von mockup_to_pbir.py (meta.addOnly):
+#   - „<Seite>“ (im Bericht „<Name>“, Ordner <Ordner>)
+ADD_ONLY_CONFLICT_RX = re.compile(r"^\s*-\s*„(?P<page>.*)“ \(im Bericht „(?P<report>.*)“, "
+                                  r"Ordner (?P<folder>[^)]*)\)\s*$")
+
+
+def add_only_conflicts_from(stderr: str) -> list:
+    """Kollisionen aus der Meldung des Konverters: [{page, reportName, folder}]."""
+    out = []
+    for line in str(stderr or "").splitlines():
+        m = ADD_ONLY_CONFLICT_RX.match(line)
+        if m:
+            out.append({"page": m.group("page"), "reportName": m.group("report"),
+                        "folder": m.group("folder").strip()})
+    return out
+
+
+# Shell-Zeichen, die außerhalb von Anführungszeichen mehr als ein Wort bedeuten (Umleitung,
+# Pipe, Befehlsersetzung, Variable, Glob, Klammer- und Tilde-Erweiterung)
+SH_UNQUOTED_BAD = set("|;<>`()$*?[]{}~!")
+
+
+def sh_commands(line: str):
+    """Eine Zeile aus analysis-commands.sh wie bash in Befehle zerlegen, ohne Shell: einfache
+    Anführungszeichen wörtlich ('\\'' für '), doppelte mit \\-Maskierung, außerhalb \\ vor
+    einem Zeichen. Erlaubt ist nur `befehl && befehl …` (der Konverter schreibt seit dem
+    add-only-Vertrag einfache Quotes und `&&`). Jeder andere Operator, `$…` oder Glob außerhalb
+    einfacher Anführungszeichen: None (Zeile nicht ausführen).
+    Rückgabe: [argv, …] oder None."""
+    cmds, cur, word, have = [], [], [], False
+    i, n = 0, len(line)
+
+    def end_word():
+        nonlocal word, have
+        if have:
+            cur.append("".join(word))
+        word, have = [], False
+
+    while i < n:
+        c = line[i]
+        if c == "'":
+            j = line.find("'", i + 1)
+            if j < 0:
+                return None
+            word.append(line[i + 1:j])
+            have, i = True, j + 1
+            continue
+        if c == '"':
+            j, buf = i + 1, []
+            while j < n and line[j] != '"':
+                if line[j] in "$`":
+                    return None
+                if line[j] == "\\" and j + 1 < n and line[j + 1] in '"\\$`':
+                    buf.append(line[j + 1])
+                    j += 2
+                    continue
+                buf.append(line[j])
+                j += 1
+            if j >= n:
+                return None
+            word.append("".join(buf))
+            have, i = True, j + 1
+            continue
+        if c == "\\":
+            if i + 1 >= n:
+                return None
+            word.append(line[i + 1])
+            have, i = True, i + 2
+            continue
+        if c in " \t":
+            end_word()
+            i += 1
+            continue
+        if c == "#" and not have:                # Kommentar ab Wortanfang
+            break
+        if c == "&":
+            if line[i:i + 2] != "&&":
+                return None
+            end_word()
+            if not cur:
+                return None
+            cmds.append(cur)
+            cur, i = [], i + 2
+            continue
+        if c in SH_UNQUOTED_BAD or ord(c) < 32:
+            return None
+        word.append(c)
+        have, i = True, i + 1
+    end_word()
+    if cur:
+        cmds.append(cur)
+    elif cmds:                                   # endet auf &&
+        return None
+    return cmds or None
+
+
 # --------------------------------------------------------------------------- #
 # Kleinkram
 # --------------------------------------------------------------------------- #
@@ -632,16 +750,90 @@ def write_json_atomic(path: Path, data, ascii_only: bool = False) -> None:
     Codepage cp1252, aus „Fußleiste" würde sonst „FuÃŸleiste")."""
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=ascii_only, indent=2) + "\n"
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    for attempt in range(20):
+    # Eindeutiger Name je Schreiber (Review L10d): zwei Threads oder Prozesse teilen sich nie
+    # eine .tmp-Datei; fsync vor dem Umbenennen, damit nach einem Absturz keine leere Datei steht
+    tmp = path.with_name("%s.%d.%s.tmp" % (path.name, os.getpid(), uuid.uuid4().hex[:8]))
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        for attempt in range(20):
+            try:
+                os.replace(tmp, path)
+                return
+            except PermissionError:       # Windows: Leser haelt die Datei kurz offen
+                if attempt == 19:
+                    raise
+                time.sleep(0.05)
+    finally:
         try:
-            os.replace(tmp, path)
-            return
-        except PermissionError:           # Windows: Leser haelt die Datei kurz offen
-            if attempt == 19:
-                raise
-            time.sleep(0.05)
+            tmp.unlink()                  # nur nach einem Fehler noch da
+        except OSError:
+            pass
+
+
+# --- Review L9: Freigaben an Projekt und Rechner binden ------------------------------ #
+APPROVAL_KEY_NAME = "approval-key.json"
+APPROVAL_KEY_RX = re.compile(r"[0-9a-f]{32}")
+
+
+def host_tag() -> str:
+    """Kennung von Rechner und Benutzer (nur als gekürzter Hash, kein Klartext)."""
+    try:
+        user = getpass.getuser()
+    except Exception:                            # noqa: BLE001 - ohne Benutzername weiter
+        user = os.environ.get("USERNAME") or os.environ.get("USER") or ""
+    raw = "%s\n%s" % ((platform.node() or socket.gethostname() or "").lower(), user.lower())
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def load_approval_key(state_dir, log=None, create: bool = True) -> str:
+    """Bindungsschlüssel der Modell-Freigaben aus `.state/approval-key.json` (Review L9).
+    Fehlt die Datei, ist sie kaputt oder stammt sie von einem anderen Rechner oder Benutzer
+    (Ordner kopiert, ZIP, Netzlaufwerk), entsteht ein neuer Schlüssel: Freigaben in
+    model-approvals.json (die mit ins Repo geht) gelten dann nicht mehr und müssen hier neu
+    erteilt werden. `.state/` ist per .gitignore lokal, ein frischer Klon hat also nie den
+    Schlüssel eines anderen. create=False: nur lesen, "" ohne gültige Datei."""
+    if not state_dir:
+        return ""
+    path = Path(state_dir) / APPROVAL_KEY_NAME
+    cur = read_json(path, retries=1, wait=0.1)
+    host = host_tag()
+    if isinstance(cur, dict) and isinstance(cur.get("key"), str) \
+            and APPROVAL_KEY_RX.fullmatch(cur["key"]) and cur.get("host") == host:
+        return cur["key"]
+    if not create:
+        return ""
+    key = secrets.token_hex(16)
+    try:
+        write_json_atomic(path, {"key": key, "host": host, "createdAt": now_iso(),
+                                 "note": "Bindet Modell-Freigaben (model-approvals.json) an "
+                                         "dieses Projekt auf diesem Rechner. Löschen heißt: "
+                                         "alle Freigaben neu erteilen."})
+    except OSError as e:
+        if log:
+            log("Freigabe-Schlüssel nicht gespeichert (%s), gilt nur bis zum Neustart" % e)
+    if log:
+        log("Freigabe-Schlüssel neu (anderer Rechner, anderer Benutzer oder Datei kaputt): "
+            "ältere Freigaben gelten nicht mehr" if cur is not None
+            else "Freigabe-Schlüssel angelegt (.state/%s)" % APPROVAL_KEY_NAME)
+    return key
+
+
+def approval_key_of(deploy) -> str:
+    """Schlüssel eines Deploys: vom Runner, sonst aus .state gelesen bzw. angelegt (Tests mit
+    Attrappen, Vorschau)."""
+    k = getattr(deploy, "akey", None)
+    if k is None:
+        k = getattr(getattr(deploy, "r", None), "approval_key", None)
+        if not isinstance(k, str):
+            k = load_approval_key(getattr(getattr(deploy, "p", None), "state_dir", None))
+        try:
+            deploy.akey = k
+        except AttributeError:
+            pass
+    return k or ""
 
 
 def parse_json_output(text: str):
@@ -693,12 +885,18 @@ def tree_hashes(root: Path, only=None) -> dict:
     return out
 
 
-def sync_tree(src: Path, dst: Path) -> int:
-    """dst auf den Stand von src bringen; nur abweichende Dateien anfassen."""
+def sync_tree(src: Path, dst: Path, skip=()) -> int:
+    """dst auf den Stand von src bringen; nur abweichende Dateien anfassen. skip: Namen der
+    obersten Ebene, die unberührt bleiben (meta.addOnly: Seitenordner des Altbestands)."""
     changed = 0
-    src_files = {p.relative_to(src) for p in src.rglob("*") if p.is_file()}
+    skip = set(skip or ())
+    keep = lambda rel: bool(rel.parts) and rel.parts[0] in skip    # noqa: E731
+    src_files = {p.relative_to(src) for p in src.rglob("*") if p.is_file()
+                 and not keep(p.relative_to(src))}
     for p in sorted(dst.rglob("*"), reverse=True):
         rel = p.relative_to(dst)
+        if keep(rel):
+            continue
         if p.is_file() and rel not in src_files:
             p.unlink()
             changed += 1
@@ -721,6 +919,14 @@ def safe_file_name(name: str) -> str:
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     cleaned = re.sub(r"[. ]+$", "", cleaned)
     return cleaned or "page"
+
+
+def shot_file_name(name: str) -> str:
+    """Bildname für --output der Bridge-CLI: wie safe_file_name, dazu ohne & ^ % ! (Review L8,
+    Teilmaßnahme). Die Bridge-CLI ist unter Windows ein npm-Shim (.cmd); cmd.exe wertet diese
+    Zeichen in einem Pfad ohne Leerzeichen aus, ein Seitenname wie „Umsatz&calc" startete sonst
+    ein Programm. Der Pfad des Projektordners selbst ist damit nicht abgedeckt."""
+    return re.sub(r"[&^%!]", "_", safe_file_name(name))
 
 
 def import_spec_tools(converter: Path):
@@ -786,6 +992,7 @@ class Project:
         self.specs = self.state_dir / "specs"                # Spec-Stand je Deploy (Zurück zu n)
         self.log_file = self.state_dir / "runner.log"        # Protokoll (rotierend)
         self.stop_request = self.state_dir / "stop-request.json"   # mk_live stop
+        self.lock_file = self.state_dir / "runner.lock"      # ein Runner je Projekt (Review L2)
         # Korrekturrunde Demo: dauerhafte Fehler je Kachel (nicht in jedem Deploy erneut) und
         # die Seitenfläche im Desktop-Bild je Desktop-Sitzung (Rückfall der Erkennung)
         self.failures = self.state_dir / "failures.json"
@@ -831,7 +1038,8 @@ def child_env() -> dict:
 
 
 def resolve_cmd(spec: str, what: str):
-    """Programmaufruf als Argumentliste; loest npm-Shims (.cmd/.ps1) auf."""
+    """Programmaufruf als Argumentliste; findet zu einem npm-Namen bzw. .ps1 den .cmd-Shim.
+    Den Shim selbst löst run() über model_ops.safe_argv auf (node + Einstieg, ohne cmd.exe)."""
     if not spec:
         return None
     p = Path(spec)
@@ -862,10 +1070,14 @@ NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0) if os.name == "nt" else 0
 
 def run(argv, timeout=600, env=None):
     try:
+        call = MO.safe_argv(argv)                # Review L8: Shims ohne cmd.exe, sonst sicher
+    except MO.ShimError as e:
+        return 126, "", str(e)
+    try:
         e = child_env()
         if env:
             e.update({k: str(v) for k, v in env.items() if v is not None})
-        cp = subprocess.run(argv, capture_output=True, text=True, encoding="utf-8",
+        cp = subprocess.run(call, capture_output=True, text=True, encoding="utf-8",
                             errors="replace", timeout=timeout, env=e,
                             stdin=subprocess.DEVNULL, creationflags=NO_WINDOW)
         return cp.returncode, cp.stdout or "", cp.stderr or ""
@@ -1249,6 +1461,386 @@ def pid_alive(pid) -> bool:
     return name is not None
 
 
+def pid_running(pid) -> bool:
+    """Läuft ein Prozess mit dieser pid? Plattformgerecht und ohne psutil: unter Windows
+    OpenProcess und GetExitCodeProcess (os.kill(pid, 0) beendet dort den Prozess), sonst
+    os.kill(pid, 0). Für die Runner-Sperre (Review L2)."""
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return False
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        k32.OpenProcess.restype = wintypes.HANDLE
+        k32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        h = k32.OpenProcess(0x1000, False, pid)     # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return ctypes.get_last_error() == 5      # ERROR_ACCESS_DENIED: läuft, fremder Nutzer
+        try:
+            code = wintypes.DWORD()
+            if not k32.GetExitCodeProcess(h, ctypes.byref(code)):
+                return True
+            return code.value == 259                 # STILL_ACTIVE
+        finally:
+            k32.CloseHandle(h)
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+# Hilfsprozesse, die Power BI Desktop selbst startet und mit sich beendet (Review L7): die
+# Analysis-Services-Instanz, Power-Query-Container, eingebettete Browser. Alles andere, was aus
+# Desktop gestartet wurde (Externe Tools wie DAX Studio, Tabular Editor, Excel, Python, der
+# Live-Helfer selbst), gehört dem Nutzer und wird nie beendet.
+DESKTOP_HELPERS = frozenset(("msmdsrv.exe", "cefsharp.browsersubprocess.exe",
+                             "msedgewebview2.exe", "conhost.exe"))
+DESKTOP_HELPER_PREFIXES = ("microsoft.mashup.container",)
+
+
+def is_desktop_helper(name) -> bool:
+    n = str(name or "").lower()
+    return n in DESKTOP_HELPERS or n.startswith(DESKTOP_HELPER_PREFIXES)
+
+
+def _cim_time(value):
+    """CreationDate aus PowerShell (ISO 8601) bzw. wmic (yyyymmddHHMMSS.ffffff+mmm) als Text,
+    vergleichbar innerhalb einer Quelle; None ohne Wert."""
+    v = str(value or "").strip()
+    return v or None
+
+
+def process_table() -> dict:
+    """Windows: {pid: {"ppid", "name" (klein), "created"}} aller Prozesse, für den Prozessbaum
+    von Desktop (Review L7). psutil, sonst PowerShell Get-CimInstance Win32_Process, sonst
+    wmic. Leer, wenn nichts davon geht (dann wird nur Desktop selbst beendet)."""
+    if os.name != "nt":
+        return {}
+    out = {}
+    try:
+        import psutil
+        for pr in psutil.process_iter(["pid", "ppid", "name", "create_time"]):
+            i = pr.info
+            out[int(i["pid"])] = {"ppid": int(i.get("ppid") or 0),
+                                  "name": str(i.get("name") or "").lower(),
+                                  "created": i.get("create_time")}
+        if out:
+            return out
+    except Exception:                            # noqa: BLE001 - psutil fehlt oder kein Zugriff
+        out = {}
+    rc, text, _ = run(["powershell", "-NoProfile", "-NonInteractive", "-Command",
+                       "Get-CimInstance Win32_Process | Select-Object ProcessId,"
+                       "ParentProcessId,Name,@{n='Created';e={if ($_.CreationDate) "
+                       "{$_.CreationDate.ToUniversalTime().ToString('o')}}} | "
+                       "ConvertTo-Json -Compress"], timeout=60)
+    data = None
+    if rc == 0 and text.strip():
+        try:
+            data = json.loads(text.strip())
+        except ValueError:
+            data = None
+    for d in (data if isinstance(data, list) else [data] if isinstance(data, dict) else []):
+        try:
+            out[int(d.get("ProcessId"))] = {"ppid": int(d.get("ParentProcessId") or 0),
+                                            "name": str(d.get("Name") or "").lower(),
+                                            "created": _cim_time(d.get("Created"))}
+        except (TypeError, ValueError):
+            continue
+    if out:
+        return out
+    rc, text, _ = run(["wmic", "process", "get",
+                       "CreationDate,Name,ParentProcessId,ProcessId", "/format:csv"], timeout=60)
+    head = None
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.split(",")]
+        if len(cells) < 5:
+            continue
+        if head is None:
+            head = [c.lower() for c in cells]
+            continue
+        row = dict(zip(head, cells))
+        try:
+            out[int(row.get("processid"))] = {"ppid": int(row.get("parentprocessid") or 0),
+                                              "name": str(row.get("name") or "").lower(),
+                                              "created": _cim_time(row.get("creationdate"))}
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+def desktop_tree(pid, table=None):
+    """(eigene Hilfsprozesse, fremde Kindprozesse) von Power BI Desktop `pid` aus der
+    Prozesstabelle (ParentProcessId). Eigen: DESKTOP_HELPERS samt deren Nachkommen. Fremd:
+    jedes andere Kind (DAX Studio, Tabular Editor, Excel …); seine Nachkommen werden gar nicht
+    betrachtet. Ein Kind, das älter ist als sein Elternprozess, ist keins (wiederverwendete
+    pid). Rückgabe: zwei Listen [{pid, name, created}]."""
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return [], []
+    table = process_table() if table is None else table
+    kids = {}
+    for p_, info in table.items():
+        kids.setdefault(info.get("ppid"), []).append(p_)
+    own, foreign, seen = [], [], {pid}
+
+    def older(child, parent):
+        a = (table.get(child) or {}).get("created")
+        b = (table.get(parent) or {}).get("created")
+        try:
+            return a is not None and b is not None and a < b
+        except TypeError:
+            return False
+
+    def walk(parent, helper):
+        for c in sorted(kids.get(parent, [])):
+            if c in seen or older(c, parent):
+                continue
+            seen.add(c)
+            info = dict(table[c], pid=c)
+            info.pop("ppid", None)
+            if helper or is_desktop_helper(info.get("name")):
+                own.append(info)
+                walk(c, True)
+            else:
+                foreign.append(info)
+    walk(pid, False)
+    return own, foreign
+
+
+HELPER_WAIT = 10.0                               # s: so lange räumt Desktop selbst auf
+
+
+def end_desktop_helpers(helpers, wait=None) -> list:
+    """Eigene Hilfsprozesse eines beendeten Desktop beenden, die noch laufen (etwa die
+    Analysis-Services-Instanz nach einem harten Beenden). Nur Prozesse, die unter derselben pid
+    noch denselben Namen und dieselbe Startzeit haben. Kein /T. Rückgabe: beendete pids."""
+    if not helpers:                              # ohne Prozesstabelle (nicht Windows) leer
+        return []
+    deadline = time.time() + max(0.0, HELPER_WAIT if wait is None else wait)
+    while True:                                  # Desktop räumt nach dem Schließen selbst auf
+        now = process_table()
+        left = [h for h in helpers if h["pid"] in now
+                and now[h["pid"]].get("name") == h.get("name")
+                and now[h["pid"]].get("created") == h.get("created")]
+        if not left or time.time() >= deadline:
+            break
+        time.sleep(0.5)
+    if not left:
+        return []
+    argv = ["taskkill", "/F"]
+    for h in left:
+        argv += ["/PID", str(h["pid"])]
+    run(argv, timeout=60)
+    return [h["pid"] for h in left]
+
+
+def process_started(pid):
+    """Startzeit eines Prozesses (Epoch-Sekunden) oder None, wenn unbekannt (ohne psutil)."""
+    try:
+        import psutil
+        return float(psutil.Process(int(pid)).create_time())
+    except Exception:                            # noqa: BLE001 - psutil fehlt oder Prozess weg
+        return None
+
+
+class RunnerLock:
+    """Exklusive Sperre mockup/.state/runner.lock (Review L2): nur ein Runner je Projekt
+    bearbeitet Anfragen, sonst überholen sich zwei bei derselben seq und backup() löscht die
+    Sicherung des anderen. Angelegt mit O_CREAT|O_EXCL (Windows und POSIX, kein fcntl), Inhalt
+    pid, Startzeit, Rechner, Modus und ein Token. Veraltet ist die Sperre, wenn der Prozess
+    nicht mehr läuft oder die pid inzwischen einem jüngeren Prozess gehört; dann wird sie
+    ersetzt. Von einem anderen Rechner (Netzlaufwerk) gilt sie, solange dessen Herzschlag in
+    agent-status.json frisch ist."""
+
+    FRESH_S = 15.0
+
+    def __init__(self, path, mode: str = "watch") -> None:
+        self.path = Path(path)
+        self.mode = mode
+        self.token = uuid.uuid4().hex
+        self.held = False
+
+    @staticmethod
+    def read(path):
+        """Inhalt der Sperre; None ohne Sperre, {} wenn (noch) nicht lesbar."""
+        try:
+            data = json.loads(Path(path).read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return None
+        except (OSError, ValueError):
+            return {}
+        return data if isinstance(data, dict) else {}
+
+    @classmethod
+    def alive(cls, info: dict, path) -> bool:
+        path = Path(path)
+        if not info:                             # gerade im Schreiben oder kaputt
+            try:
+                return time.time() - path.stat().st_mtime < cls.FRESH_S
+            except OSError:
+                return False
+        host = info.get("host")
+        if host and host != socket.gethostname():
+            doc = read_json(path.parent.parent / "agent-status.json", retries=0) or {}
+            rn = doc.get("runner") or {}
+            try:
+                age = time.time() - datetime.fromisoformat(rn.get("heartbeatAt")).timestamp()
+            except (TypeError, ValueError):
+                return False
+            return str(rn.get("pid")) == str(info.get("pid")) and age <= cls.FRESH_S
+        if not pid_running(info.get("pid")):
+            return False
+        born, since = process_started(info.get("pid")), info.get("startedTs")
+        if born and isinstance(since, (int, float)) and born > since + 5:
+            return False                         # pid neu vergeben
+        return True
+
+    @classmethod
+    def holder(cls, path):
+        """Angaben zum lebenden Inhaber der Sperre, sonst None (frei oder veraltet)."""
+        info = cls.read(path)
+        if info is None or not cls.alive(info, path):
+            return None
+        return info
+
+    def acquire(self):
+        """Sperre nehmen. None: genommen; sonst die Angaben des lebenden Inhabers."""
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        body = {"pid": os.getpid(), "startedAt": now_iso(), "startedTs": time.time(),
+                "host": socket.gethostname(), "mode": self.mode, "version": RUNNER_VERSION,
+                "token": self.token}
+        for _ in range(5):
+            try:
+                fd = os.open(str(self.path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+            except FileExistsError:
+                info = self.read(self.path)
+                if info is None:
+                    continue                     # eben freigegeben
+                if self.alive(info, self.path):
+                    return info or {"pid": None}
+                self.drop_stale(info)
+                continue
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(json.dumps(body))
+                f.flush()
+                os.fsync(f.fileno())
+            time.sleep(0.05)                     # zweiter Starter im selben Augenblick?
+            if (self.read(self.path) or {}).get("token") != self.token:
+                return self.read(self.path) or {"pid": None}
+            self.held = True
+            return None
+        return self.read(self.path) or {"pid": None}
+
+    def drop_stale(self, info: dict) -> None:
+        """Veraltete Sperre entfernen; hat inzwischen ein anderer sie neu genommen, zurücklegen."""
+        tomb = self.path.with_name("%s.%d.%s.stale" % (self.path.name, os.getpid(),
+                                                       uuid.uuid4().hex[:6]))
+        try:
+            os.replace(self.path, tomb)
+        except OSError:
+            return
+        now = self.read(tomb)
+        if now and info and now.get("token") != info.get("token") and not self.path.exists():
+            try:
+                os.replace(tomb, self.path)
+            except OSError:
+                pass
+        try:
+            tomb.unlink()
+        except OSError:
+            pass
+
+    def release(self) -> None:
+        if not self.held:
+            return
+        self.held = False
+        if (self.read(self.path) or {}).get("token") == self.token:
+            try:
+                self.path.unlink()
+            except OSError:
+                pass
+
+
+class RunnerBusy(RunnerError):
+    """Ein anderer Runner hält die Sperre dieses Projekts."""
+
+
+def recover_interrupted(p, doc: dict, log=None) -> tuple:
+    """Absturz während eines Laufs (agent-status.json stand auf running; Review L5).
+    Vertrag: failed heißt „Bericht auf dem Stand vor dem Deploy“. Ist backup/<seq> vollständig
+    (Abschlussmarke), kommen Bericht und die .state-Dateien dieser Sicherung zurück, dazu das
+    Modell, falls te schon geschrieben hatte (modelBackup im Status). Ohne Sicherung hat der
+    Lauf den Bericht nicht angefasst (der Runner sichert immer vor dem Schreiben). Liegt eine
+    Sicherung ohne Abschlussmarke da, bleibt alles, wie es ist: Zustand interrupted.
+    -> (state, message). Läuft nur mit gehaltener Runner-Sperre."""
+    seq = doc.get("seq")
+    step = (doc.get("runner") or {}).get("current") or \
+        ((doc.get("steps") or [{}])[-1] or {}).get("id") or "?"
+    head = "Runner wurde während Deploy %s beendet (Schritt %s)." % (seq, step)
+    notes = []
+    bk = doc.get("modelBackup")
+    if bk:
+        src = p.mk / bk
+        try:
+            if not src.is_dir():
+                raise OSError("Sicherung fehlt: %s" % bk)
+            MO.restore(p.model, src)
+            done = read_json(p.model_applied, retries=0) or {}
+            for e in done.values():
+                if isinstance(e, dict) and e.get("seq") == seq and e.get("status") == "applied":
+                    e["status"], e["why"] = "reverted", "Runner während des Laufs beendet"
+            if done:
+                write_json_atomic(p.model_applied, done)
+            notes.append("Modelländerungen zurückgenommen (erneut freigeben)")
+        except Exception as e:                   # noqa: BLE001
+            notes.append("Modell nicht zurückgesetzt (%s), Sicherung mockup/%s" % (e, bk))
+    bdir = p.backups / str(seq) if isinstance(seq, int) else None
+    marker = read_json(bdir / BACKUP_DONE, retries=0) if bdir else None
+    shown = any((s or {}).get("id") in ("reload", "desktop") and (s or {}).get("state") == "ok"
+                for s in doc.get("steps") or [])
+    if isinstance(marker, dict) and (bdir / p.report.name / "definition").is_dir():
+        n = sync_tree(bdir / p.report.name, p.report)
+        for name, existed in (marker.get("state") or {}).items():
+            if name not in BACKUP_STATE_FILES:
+                continue
+            dst = p.state_dir / name
+            try:
+                if existed:
+                    shutil.copy2(bdir / ".state" / name, dst)
+                elif dst.is_file():
+                    dst.unlink()
+            except OSError as e:
+                notes.append(".state/%s nicht zurückgesetzt: %s" % (name, e))
+        msg = "%s Sicherung backup/%s zurückgespielt (%d Datei(en))." % (head, seq, n)
+        if shown:
+            notes.append("Desktop zeigt evtl. noch den neueren Stand: dort ohne Speichern neu "
+                         "laden oder schließen")
+        state = "failed"
+    elif bdir is not None and bdir.is_dir():
+        msg = ("%s Die Sicherung backup/%s ist unvollständig (keine Abschlussmarke), darum nichts "
+               "zurückgespielt. Bericht in Desktop prüfen, ältere Sicherungen liegen unter "
+               "mockup/backup/." % (head, seq))
+        state = "interrupted"
+    else:
+        msg = "%s Der Bericht war noch nicht geändert, nichts zurückzuspielen." % head
+        state = "failed"
+    if notes:
+        msg += " " + "; ".join(notes) + "."
+    if log:
+        log(msg)
+    return state, msg
+
+
 def desktop_alive(pid) -> bool:
     """Läuft unter dieser pid (noch) ein Power BI Desktop? Eine wiederverwendete pid eines
     anderen Programms zählt nicht."""
@@ -1318,7 +1910,10 @@ class Status:
 
     CARRY = ("seq", "state", "message", "finishedAt", "pages", "visuals", "desktop", "todos")
 
-    def __init__(self, project: Project, log, session_id=None) -> None:
+    def __init__(self, project: Project, log, session_id=None, recover: bool = True,
+                 approval_key: str = "") -> None:
+        """recover: einen beim Absturz unterbrochenen Lauf aufräumen (Review L5). Nur mit
+        gehaltener Runner-Sperre, sonst stünde ein zweiter Runner im Lauf des ersten."""
         self.p = project
         self.log = log
         self.lock = threading.RLock()
@@ -1328,9 +1923,18 @@ class Status:
         self.doc.setdefault("seq", 0)
         self.doc.setdefault("state", "idle")
         self.doc.pop("awaiting", None)                # eine alte Rückfrage gilt nicht mehr
-        if self.doc.get("state") == "running":      # Absturz während eines Laufs
-            self.doc["state"] = "failed"
-            self.doc["message"] = "Runner wurde während des Laufs beendet"
+        recovered = False
+        if self.doc.get("state") == "running" and recover:   # Absturz während eines Laufs
+            try:
+                state, msg = recover_interrupted(project, self.doc, log)
+            except Exception as e:               # noqa: BLE001 - Start nie daran scheitern lassen
+                state, msg = "interrupted", ("Runner wurde während Deploy %s beendet; Aufräumen "
+                                             "gescheitert (%s). Bericht in Desktop prüfen."
+                                             % (self.doc.get("seq"), e))
+            self.doc["state"], self.doc["message"] = state, msg
+            self.doc["finishedAt"] = now_iso()
+            self.doc.pop("modelBackup", None)
+            recovered = True
         hist = read_json(project.history_file, retries=0)
         self.history = [h for h in hist if isinstance(h, dict)][-HISTORY_MAX:] \
             if isinstance(hist, list) else []
@@ -1338,9 +1942,12 @@ class Status:
         self.doc["runner"] = {"version": RUNNER_VERSION, "pid": os.getpid(),
                               "heartbeatAt": now_iso(), "state": "idle",
                               "sessionId": session_id, "projectPath": str(project.root),
+                              "approvalKey": approval_key or None,
                               "current": None, "startedAt": now_iso()}
         self.prev = {}
         self.t0 = self.t_last = time.time()
+        if recovered:
+            self.save()
 
     def save(self) -> None:
         with self.lock:
@@ -1535,6 +2142,11 @@ class Deploy:
                                    # Schreiben sah (None: nicht geprüft)
         self.design_info = None    # design_state(): eingelesen, Gestaltung geändert
         self.kept_versions = []    # B7: ältere Kitchen-Visuals, die bleiben (Name, alt, neu)
+        # Nur neue Seiten (meta.addOnly, Review-Runde 2): Altbestand nie anfassen, kein Theme
+        self.add_only = False
+        self.kept_pages = set()    # Seitennamen des Altbestands (plan.json pages[].kept)
+        self.kept_folders = set()  # deren Ordner im Bericht (pbir.page)
+        self.add_only_conflict = None
 
     # ---------------- Hilfen ---------------- #
     def todo(self, kind: str, ref: str, text: str, **extra) -> None:
@@ -1952,8 +2564,14 @@ class Deploy:
                 r.update(state="skipped", msg="Zurückgenommen: %s" % short(why, 160))
         for res in self.pages.values():
             res.update(state="skipped", shot=None)
-        note = " Modelländerungen über te bleiben (in Desktop neu laden)." \
-            if self.model_reload else ""
+        # Review L6: auch das Modell zurück, sonst passt der Bericht nicht mehr zum Modell und
+        # .state/model-applied.json stünde auf „applied“. Ohne Reload (siehe rollback_model).
+        note = ""
+        if self.rollback_model("Rücknahme vor dem Neuladen: %s" % short(why, 120), resync=False):
+            self.model_reload = False
+            note = " Modelländerungen über te zurückgenommen, bitte erneut freigeben."
+        elif self.model_reload:
+            note = " Modelländerungen über te bleiben (in Desktop neu laden)."
         self.st.step("reload", "error", "nicht neu geladen, Bericht zurückgesetzt (%d Datei(en))."
                      "%s %s" % (n, note, why))
 
@@ -2024,6 +2642,9 @@ class Deploy:
                 self.st.doc["desktop"]["visualsKept"] = list(self.kept_versions)
             if self.restored:
                 self.st.doc["restored"] = self.restored
+            if getattr(self, "add_only", False):
+                self.st.doc["addOnly"] = {"keptPages": sorted(getattr(self, "kept_pages", set())),
+                                          "theme": "unverändert", "pageOrder": "unverändert"}
             if self.desk.calls:                  # Messung pbir desktop gegen Bridge-CLI
                 self.st.doc["desktop"]["calls"] = list(self.desk.calls)
             if self.desk.busy_events:
@@ -2206,6 +2827,8 @@ class Deploy:
                "at": now_iso()}
         if self.model_plan_error:
             doc["modelError"] = self.model_plan_error
+        if getattr(self, "add_only", False):
+            doc["addOnly"] = {"keptPages": sorted(getattr(self, "kept_pages", set()))}
         return doc
 
     def estimate_ms(self, restart: bool, writes: bool, pages: int) -> int:
@@ -2540,7 +3163,7 @@ class Deploy:
         try:
             raw = self.check_spec()
             nspec = self.build(raw)
-        except RunnerError as e:
+        except (RunnerError, Blocked) as e:      # auch AddOnlyConflict (meta.addOnly)
             blockers.append(str(e))
         if nspec is not None:
             self.visuals_decide(nspec)
@@ -2620,7 +3243,7 @@ class Deploy:
             try:
                 raw = self.check_spec()
                 nspec = self.build(raw)
-            except RunnerError as e:
+            except (RunnerError, Blocked) as e:  # auch AddOnlyConflict: nur Visuals, kein Theme
                 self.st.step("build", "warn", "Spec nicht gebaut, nur die Standard-Visuals: %s"
                              % e)
                 nspec = None
@@ -2796,10 +3419,22 @@ class Deploy:
                          else None}
         cur_tree = self.page_tree(self.p.report)
         src_tree = self.page_tree(src) if src else cur_tree
+        # Nur neue Seiten (meta.addOnly, Spec von n oder aktuelle): Altbestand bleibt, und
+        # Seiten, die erst nach n dazukamen und nicht vom Runner stammen, werden nicht gelöscht
+        on_n, kept_n = self.spec_add_only(spec_raw)
+        on_c, kept_c = self.spec_add_only(read_json(self.p.spec, retries=0))
+        skip = set()
+        if on_n or on_c:
+            self.add_only = True
+            self.kept_pages = set(kept_n) | set(kept_c)
+            skip = {f for f in list(kept_n.values()) + list(kept_c.values()) if f}
+            own = set((read_json(self.p.state_dir / "page-map.json", retries=0) or {}).values())
+            skip |= {f for f in cur_tree if f not in src_tree and f not in own}
+            self.kept_folders = skip
         pages, changed_pages = {}, []
         for folder in sorted(set(cur_tree) | set(src_tree)):
             a, b = cur_tree.get(folder), src_tree.get(folder)
-            if a == b:
+            if a == b or folder in skip:
                 continue
             name = self.page_display(src if b is not None else self.p.report, folder)
             a, b = a or {}, b or {}
@@ -2844,7 +3479,7 @@ class Deploy:
         if baseline is None:
             baseline, _ = self.validate_problems()
         n_files = sync_tree(src / "definition" / "pages",
-                            self.p.report / "definition" / "pages")
+                            self.p.report / "definition" / "pages", skip=skip)
         if self.p.protected_hashes() != protected:      # darf nicht passieren
             self.restore()
             raise RunnerError("Zurückspielen hätte geschützte Dateien verändert, abgebrochen")
@@ -3153,18 +3788,29 @@ class Deploy:
         """Welche Kitchen-Visuals fehlen oder sind veraltet, muss das Theme registriert werden,
         braucht dieser Deploy dafür einen Desktop-Neustart? Entscheidet nur, schreibt nichts."""
         need = self.needed_visuals(nspec) if nspec else {}
+        probs = []                               # Review L10: GUID passt nicht zum Manifest
         try:
-            cat = VI.catalog(REPO)
+            cat = VI.catalog(REPO, problems=probs)
         except Exception as e:                   # noqa: BLE001
             self.r.log("visuals_install.catalog: %s" % e)
             cat = {}
+        bad = {}
+        for pr in probs:
+            bad.setdefault(pr["name"], pr)
+            self.r.log("GUID-Manifest: %s" % pr["message"])
         for name in self.extra_visuals:          # prepare: Kitchen-Visuals für die Sitzung
             c = cat.get(str(name).lower())
             if c and c.get("guid"):
                 need.setdefault(c["guid"], {"ids": []})
+            elif c is None and str(name).lower() in bad:
+                self.todo("manual", str(name), bad[str(name).lower()]["message"])
             elif c is None:
                 self.todo("manual", str(name), "Kitchen-Visual „%s\" ist im Repo nicht gebaut "
                           "(dist/*.pbiviz fehlt)." % name)
+        for guid in need:                        # gebraucht, aber nur ein Paket mit falscher GUID
+            pr = next((x for x in bad.values() if x.get("expected") == guid), None)
+            if pr and not any(c.get("guid") == guid for c in cat.values()):
+                self.todo("manual", pr["name"], pr["message"])
         if self.scope in ("theme", "model"):
             need = {}
         self.vis_needed = need
@@ -3203,6 +3849,10 @@ class Deploy:
             theme_reg = False
             self.r.log("Theme %s nicht registriert: eingelesener Bericht, Gestaltung im Kitchen "
                        "unverändert (Theme des Berichts bleibt)" % THEME_NAME)
+        if theme_reg and getattr(self, "add_only", False):
+            theme_reg = False                    # widerspricht „nur neue Seiten"
+            self.r.log("Theme %s nicht registriert: nur neue Seiten (meta.addOnly), das Theme "
+                       "des Berichts bleibt" % THEME_NAME)
         for guid, s in self.vis_state.items():
             if s == "nobuild":
                 self.todo("manual", need[guid]["name"],
@@ -3300,7 +3950,7 @@ class Deploy:
             for guid in todo_install:
                 info = need[guid]
                 try:
-                    res = VI.install(self.p.report, info["path"])
+                    res = VI.install(self.p.report, info["path"], expect=guid)
                 except Exception as e:           # noqa: BLE001 - Kachel fällt zurück
                     self.vis_state[guid] = "failed"
                     failed.append("%s: %s" % (info["name"], e))
@@ -3423,19 +4073,32 @@ class Deploy:
                 self.st.step("desktop", "error", msg)
                 raise Blocked(msg)
             self.desktop_exe = exe
+            # Review L7: nie `taskkill /T`. Das träfe auch Programme, die der Nutzer aus Desktop
+            # gestartet hat (DAX Studio, Tabular Editor, Excel), samt ungespeicherter Arbeit.
+            # Beendet werden nur Desktop selbst und danach seine eigenen Hilfsprozesse.
+            helpers, foreign = desktop_tree(pid)
             gone = False
-            if not unsaved:                      # höflich: WM_CLOSE an den Prozessbaum
-                run(["taskkill", "/PID", str(pid), "/T"], timeout=60)
+            if not unsaved:                      # höflich: WM_CLOSE nur an Desktop selbst
+                run(["taskkill", "/PID", str(pid)], timeout=60)
                 gone = self.wait_gone(pid, 20)
             how = "geschlossen"
             if not gone:
-                run(["taskkill", "/PID", str(pid), "/T", "/F"], timeout=60)
+                run(["taskkill", "/PID", str(pid), "/F"], timeout=60)
                 how = "beendet (ungespeicherte Änderungen verworfen)" if unsaved else \
                     "beendet (reagierte nicht auf Schließen)"
                 if not self.wait_gone(pid, 30):
                     msg = "Desktop (pid %s) ließ sich nicht beenden" % pid
                     self.st.step("desktop", "error", msg)
                     raise Blocked(msg)
+            ended = end_desktop_helpers(helpers)
+            if ended:
+                how += ", %d Hilfsprozess(e) von Desktop beendet (%s)" % (len(ended), ", ".join(
+                    sorted({h["name"] for h in helpers if h["pid"] in ended})))
+            if foreign:
+                names = ", ".join(sorted({h["name"] for h in foreign}))
+                how += ", aus Desktop gestartete Programme laufen weiter (%s)" % names
+                self.r.log("Desktop pid %s: fremde Kindprozesse nicht angefasst: %s" % (
+                    pid, ", ".join("%s (%s)" % (h["name"], h["pid"]) for h in foreign)))
         # Gegenprobe: der Desktop-Status nennt das Projekt nicht mehr
         deadline = time.time() + 30
         while any(self.is_mine(i) for i in self.desk.status(wait=0)["instances"]):
@@ -3609,8 +4272,8 @@ class Deploy:
         der Basis geändert wurde, beim ersten Deploy eines nicht eingelesenen Projekts, nach
         der Registrierung des Kitchen-Themes in diesem Lauf oder auf ausdrücklichen Wunsch
         (Teilziel theme). Sonst bleibt das Theme des Berichts (z. B. ein eigenes Firmen-Theme)."""
-        if self.scope in ("layout", "model"):
-            return False
+        if self.scope in ("layout", "model") or getattr(self, "add_only", False):
+            return False                         # meta.addOnly: Theme des Berichts bleibt
         return self.scope == "theme" or self.theme_registered or bool(self.restyle_report)
 
     def theme_wanted(self) -> bool:
@@ -3652,8 +4315,9 @@ class Deploy:
     # ---------------- 3c · Modell über te (Paket C) ---------------- #
     def read_approvals(self) -> list:
         """Freigaben aus mockup/model-approvals.json, beide Formen:
-        neu  {"approvals": [{"id", "hash", "by", "at", "overrides": {"dax": …}}]}
-        alt  {"ids": [...], "overrides": {id: {...}}}  (ohne Hash, weiter lesbar)."""
+        neu  {"approvals": [{"id", "hash", "key", "by", "at", "overrides": {"dax": …}}]}
+        alt  {"ids": [...], "overrides": {id: {...}}}  (ohne Hash, weiter lesbar).
+        `key` = Bindungsschlüssel (Review L9); fehlt er, gilt die Freigabe als veraltet."""
         a = read_json(self.p.approvals, retries=1)
         out = []
         if not isinstance(a, dict):
@@ -3661,15 +4325,16 @@ class Deploy:
         for e in a.get("approvals") or []:
             if isinstance(e, dict) and e.get("id"):
                 ov = e.get("overrides") if isinstance(e.get("overrides"), dict) else {}
+                key = e.get("key") if isinstance(e.get("key"), str) else None
                 out.append({"id": str(e["id"]), "hash": e.get("hash"), "by": e.get("by"),
-                            "at": e.get("at"), "overrides": ov, "form": "hash"})
+                            "at": e.get("at"), "overrides": ov, "form": "hash", "key": key})
         ovs = a.get("overrides") if isinstance(a.get("overrides"), dict) else {}
         seen = {x["id"] for x in out}
         for i in a.get("ids") or []:
             if i and str(i) not in seen:
                 ov = ovs.get(str(i)) if isinstance(ovs.get(str(i)), dict) else {}
                 out.append({"id": str(i), "hash": None, "by": None, "at": None,
-                            "overrides": ov, "form": "ids"})
+                            "overrides": ov, "form": "ids", "key": None})
                 seen.add(str(i))
         return out
 
@@ -3702,16 +4367,25 @@ class Deploy:
         ok, _, _ = self.te_status()
         try:
             self.model_ops = MO.plan(raw, self.p.model, te=self.r.te, probe=ok,
-                                     report_dir=self.p.report_arg)
+                                     report_dir=self.p.report_arg,
+                                     approval_key=approval_key_of(self))
         except Exception as e:                   # noqa: BLE001 - Wünsche nie den Deploy kosten
             self.model_plan_error = str(e)
 
-    def approval_view(self) -> dict:
+    def approval_view(self, approvals: list | None = None) -> dict:
         """op-id -> {approved, stale, entry, why} für die aktuellen Ops. Safety-Review 5: der
         Hash deckt auch die Korrektur der Freigabe (overrides: DAX, Format, alias), also gilt
         eine Freigabe nur, wenn `hash` dem Hash der Op MIT dieser Korrektur entspricht. Die
-        alte Form {ids, overrides} hat keinen Hash und gilt als veraltet (erneut freigeben)."""
-        entries = {e["id"]: e for e in self.read_approvals()}
+        alte Form {ids, overrides} hat keinen Hash und gilt als veraltet (erneut freigeben).
+        approvals: schon gelesene Freigaben (model_step prüft und führt aus derselben Lesung
+        aus, Review L1); ohne Angabe liest die Methode selbst. Review L9: der Hash deckt auch
+        den Stand vor der Op (`before`) und den Bindungsschlüssel; eine Freigabe ohne `key`
+        (vor Review-Runde 2 oder von Hand ohne Schlüssel) oder mit fremdem `key` (anderer
+        Rechner, frischer Klon, .state gelöscht) gilt als veraltet."""
+        if approvals is None:
+            approvals = self.read_approvals()
+        key = approval_key_of(self)
+        entries = {e["id"]: e for e in approvals}
         out = {}
         for o in self.model_ops:
             e = entries.get(o["id"])
@@ -3721,9 +4395,19 @@ class Deploy:
             if e["form"] != "hash" or not e.get("hash"):
                 why = "Freigabe ohne Hash (alte Form)"
                 stale = True
+            elif not e.get("key"):
+                why = ("Freigabe ohne Bindung an diese Sitzung (alte Form ohne „key“), "
+                       "hier neu freigeben")
+                stale = True
+            elif not key or e.get("key") != key:
+                why = ("Freigabe aus einer anderen Sitzung (anderer Rechner, frischer Klon "
+                       "oder .state gelöscht), hier neu freigeben")
+                stale = True
             else:
-                stale = e.get("hash") not in MO.approval_hashes(o, e.get("overrides") or {})
-                why = "Hash passt nicht mehr" if stale else None
+                stale = e.get("hash") not in MO.approval_hashes(o, e.get("overrides") or {},
+                                                                key)
+                why = ("Hash passt nicht mehr (Vorschlag oder Stand im Modell geändert)"
+                       if stale else None)
             out[o["id"]] = {"approved": not stale, "stale": stale, "entry": e, "why": why}
         return out
 
@@ -3746,14 +4430,23 @@ class Deploy:
             self.st.step("model", "ok" if ok else "skipped", "%s · keine Modellwünsche" % te_msg)
             return
         done = read_json(self.p.model_applied, retries=0) or {}
-        view = self.approval_view()
-        entries = {e["id"]: e for e in self.read_approvals()}
-        approved, ov, stale = [], {}, []
+        # Review L1: model-approvals.json genau einmal lesen. Prüfung (Hash) und Ausführung
+        # kommen aus derselben Lesung; ausgeführt wird nur, was die Prüfung ausdrücklich
+        # freigibt. Eine nicht lesbare Datei (halb geschrieben, gesperrt) heißt: nichts frei.
+        approvals = self.read_approvals()
+        view = self.approval_view(approvals)
+        entries = {e["id"]: e for e in approvals}
+        approved, ov, stale, unknown = [], {}, [], []
         for oid, e in entries.items():
             if (done.get(oid) or {}).get("sig") == self.approval_sig(e):
                 continue                         # schon bearbeitet
-            if (view.get(oid) or {}).get("stale"):
-                stale.append(oid)
+            v = view.get(oid)
+            if v is None:                        # passt zu keiner Op dieser Spec
+                unknown.append(oid)
+                continue
+            if v.get("approved") is not True:
+                if v.get("stale"):
+                    stale.append(oid)
                 continue
             approved.append(oid)
             if e.get("overrides"):
@@ -3769,15 +4462,23 @@ class Deploy:
             self.model_applied_ids = [r["id"] for r in res.get("results") or []
                                       if r.get("status") == "applied"]
             self.model_backup = res.get("backup") if self.model_applied_ids else None
+            if self.model_backup:                # Review L5: für das Aufräumen nach einem Absturz
+                try:
+                    rel = Path(self.model_backup).resolve().relative_to(self.p.mk.resolve())
+                    with self.st.lock:
+                        self.st.doc["modelBackup"] = rel.as_posix()
+                    self.st.save()
+                except (ValueError, OSError):
+                    pass
         results = {r["id"]: r for r in ((res or {}).get("results") or [])}
-        if approved and ok:
-            for i in approved:
+        if (approved or unknown) and ok:
+            for i in approved + unknown:
                 r = results.get(i) or {}
                 e = entries[i]
                 done[i] = {"seq": self.seq, "at": now_iso(), "sig": self.approval_sig(e),
                            "status": r.get("status") or "unbekannte Op-ID",
                            "hash": e.get("hash"), "by": e.get("by"), "approvedAt": e.get("at")}
-                if i not in {o["id"] for o in ops}:
+                if i in unknown:
                     self.todo("model", i, "Freigabe für „%s“ passt zu keinem Modellwunsch "
                               "der Spec (schon erledigt oder Tippfehler)." % i)
             self.p.state_dir.mkdir(parents=True, exist_ok=True)
@@ -3796,7 +4497,9 @@ class Deploy:
                      "needsApproval": bool(o.get("needsApproval")), "hash": o.get("hash"),
                      "opKind": o.get("kind"), "target": o.get("target"),
                      "opRef": o.get("ref"), "after": o.get("after"),
-                     "newRef": o.get("newRef")}
+                     "before": o.get("before"), "newRef": o.get("newRef"),
+                     "approvalKey": approval_key_of(self) or None,
+                     "hashForm": MO.HASH_FORM}
             if o["id"] in stale:
                 n_wait += 1
                 extra["staleApproval"] = True
@@ -3824,8 +4527,9 @@ class Deploy:
             elif o.get("needsApproval"):
                 n_wait += 1
                 text = ("%s Freigabe im Kitchen (oder in mockup/model-approvals.json: "
-                        "{\"approvals\": [{\"id\": \"%s\", \"hash\": \"%s\", \"by\", \"at\"}]}), "
-                        "dann erneut deployen." % (o["summary"], o["id"], o.get("hash")))
+                        "{\"approvals\": [{\"id\": \"%s\", \"hash\": \"%s\", \"key\": \"%s\", "
+                        "\"by\", \"at\"}]}), dann erneut deployen." % (
+                            o["summary"], o["id"], o.get("hash"), approval_key_of(self)))
             else:
                 n_wait += 1
                 text = "%s Läuft automatisch, sobald te verfügbar ist." % o["summary"]
@@ -3885,15 +4589,71 @@ class Deploy:
         return raw
 
     # ---------------- 3 · Build ---------------- #
+    def build_input(self, raw: dict) -> Path:
+        """Spec-Datei für den Konverter: die geprüfte Fassung (Hash wie in der Anfrage), nicht
+        mockup-spec.json, die das Kitchen laufend weiterschreibt (Review L10a). Das ist
+        .state/specs/<seq>.json; fehlt sie oder weicht sie ab (Vorschau, Vorbereiten, Sicherung
+        gescheitert), schreibt der Runner die gelesene Fassung nach .state/build-spec.json."""
+        snap = self.p.specs / ("%s.json" % self.seq)
+        if read_json(snap, retries=0) == raw:
+            return snap
+        dst = self.p.state_dir / "build-spec.json"
+        write_json_atomic(dst, raw)
+        return dst
+
+    def spec_add_only(self, raw):
+        """(add_only, {Altbestand-Seitenname: Ordner}) einer Spec wie im Konverter
+        (mockup_spec.add_only/kept_page): `meta.addOnly`, oder eine Seite trägt `pbir` bzw.
+        `framedFrom`. Altbestand = Seite mit `pbir` ohne `framedFrom`."""
+        if not isinstance(raw, dict):
+            return False, {}
+        tools = self.r.spec_tools
+        try:
+            nspec = tools.upgrade(raw)
+            pages = nspec.get("pages") or []
+            if hasattr(tools, "add_only"):
+                on = bool(tools.add_only(nspec))
+                kept = {p["name"]: str((p.get("pbir") or {}).get("page") or "")
+                        for p in pages if on and tools.kept_page(nspec, p)}
+                return on, kept
+        except Exception:                        # noqa: BLE001 - Spec unlesbar: aus der Rohform
+            pages = raw.get("pages") if isinstance(raw.get("pages"), list) else []
+        pages = [p for p in pages if isinstance(p, dict)]
+        flag = (raw.get("meta") or {}).get("addOnly")
+        on = flag is True or (flag is not False and any(
+            p.get("pbir") or p.get("framedFrom") for p in pages))
+        kept = {str(p.get("name")): str((p.get("pbir") or {}).get("page") or "") for p in pages
+                if on and p.get("pbir") and not p.get("framedFrom")}
+        return on, kept
+
     def build(self, raw: dict) -> dict:
         out = self.out_dir
         if out.exists():
             shutil.rmtree(out, ignore_errors=True)
-        argv = [sys.executable, str(self.r.converter), str(self.p.spec), "--out", str(out),
+        self.add_only, kept = self.spec_add_only(raw)
+        self.kept_pages, self.kept_folders = set(kept), {f for f in kept.values() if f}
+        argv = [sys.executable, str(self.r.converter), str(self.build_input(raw)), "--out", str(out),
                 "--report", self.p.report_arg, "--plan"]
         if self.opt.ck_fallback:
             argv.append("--ck-fallback")
         rc, so, se = run(argv, timeout=300)
+        if rc == 2 and "meta.addOnly" in (se or ""):
+            # Vertrag add-only: eine neue Seite heißt wie eine fremde Seite im Bericht. Der
+            # Konverter hat nichts geschrieben, der Runner auch nicht: blocked, kein Rücksprung
+            conflicts = add_only_conflicts_from(se)
+            names = ", ".join("„%s“%s" % (c["page"], "" if c["reportName"] == c["page"]
+                                          else " (im Bericht „%s“)" % c["reportName"])
+                              for c in conflicts) or short(se, 300)
+            msg = ("Nur neue Seiten (meta.addOnly): %s gibt es im Bericht schon, die Seite "
+                   "stammt nicht aus dem Kitchen. Vorhandene Seiten bleiben unverändert, nichts "
+                   "geschrieben. Seite im Kitchen umbenennen und erneut deployen." % names)
+            self.add_only = True
+            self.add_only_conflict = conflicts
+            self.st.step("build", "error", msg)
+            with self.st.lock:
+                self.st.doc["addOnlyConflict"] = {"pages": conflicts}
+            self.todo("manual", "addOnly", msg)
+            raise AddOnlyConflict(msg, conflicts)
         if rc != 0:
             msg = "mockup_to_pbir.py Exit %d: %s" % (rc, short(se or so, 500))
             self.st.step("build", "error", msg)
@@ -3905,8 +4665,25 @@ class Deploy:
             raise RunnerError("Spec nicht lesbar: %s" % e)
         self.plan_json = read_json(out / "plan.json") or {}
         self.page_dirs = {pg["name"]: pg["dir"] for pg in self.plan_json.get("pages") or []}
-        self.st.step("build", "ok", "mockup_to_pbir.py --plan%s → mockup/out"
-                     % (" --ck-fallback" if self.opt.ck_fallback else ""))
+        # plan.json ist die Quelle: pages[].kept = Altbestand (dazu die eigene Rechnung oben)
+        if self.plan_json.get("addOnly"):
+            self.add_only = True
+        for pg in self.plan_json.get("pages") or []:
+            if pg.get("kept"):
+                self.kept_pages.add(pg["name"])
+        if self.kept_pages:
+            for p_ in nspec["pages"]:
+                folder = (p_.get("pbir") or {}).get("page")
+                if p_["name"] in self.kept_pages and folder:
+                    self.kept_folders.add(str(folder))
+        self.st.step("build", "ok", "mockup_to_pbir.py --plan%s → mockup/out%s"
+                     % (" --ck-fallback" if self.opt.ck_fallback else "",
+                        " · nur neue Seiten (meta.addOnly), %d Seite(n) Altbestand bleiben "
+                        "unverändert" % len(self.kept_pages) if self.add_only else ""))
+        if self.add_only:
+            self.st.step("theme", "skipped", "Nur neue Seiten (meta.addOnly): Theme des Berichts "
+                         "bleibt, keine Registrierung, keine Theme-Farben (theme-fragment.json "
+                         "nur zum Nachschlagen)")
         return nspec
 
     def page_out(self, page_name: str) -> Path:
@@ -3918,6 +4695,17 @@ class Deploy:
         return default if data is None else data
 
     # ---------------- 4 · Plan (Delta) ---------------- #
+    def bad_visual_id(self, key: str, target) -> bool:
+        """Review L10e: Visual-IDs aus der Spec werden Pfadsegmente für pbir (Ordner unter
+        definition/pages/<Seite>/visuals). Nur A-Z, a-z, 0-9, _ und -, 1 bis 64 Zeichen; sonst
+        Fehler an der Kachel und nichts schreiben (kein ../, kein Laufwerk, keine Steuerzeichen)."""
+        if VISUAL_ID_RX.match(str(target or "")):
+            return False
+        self.vres(key, "error", "Visual-ID „%s“ ungültig (erlaubt A-Z, a-z, 0-9, _ und -, "
+                  "höchstens 64 Zeichen), nicht geschrieben" % short(str(target), 80))
+        self.counts["error"] += 1
+        return True
+
     def plan(self, raw: dict, nspec: dict, report: bool = True) -> list:
         """Arbeitsliste je Seite. Reine Entscheidung, schreibt nichts (report=False: ohne
         Schritt `plan` im Status, für die Vorschau)."""
@@ -3971,9 +4759,24 @@ class Deploy:
         frame_skipped = []                       # eingelesene Seiten ohne Kitchen-Rahmen
         relayout_pages = {}                      # eingelesene Seiten: Lage aus dem Bericht
 
+        kept_changed = []                        # Altbestand, im Kitchen geändert (meta.addOnly)
         for page in nspec["pages"]:
             name = page["name"]
             origin = (page.get("pbir") or {}).get("page")
+            if name in getattr(self, "kept_pages", set()):
+                # Nur neue Seiten (meta.addOnly): Altbestand nicht anfassen, nicht prüfen, nicht
+                # als fehlend melden. Keine Bilder, kein Vergleich, keine Sichtbarkeit.
+                self.pages[name] = {"state": "skipped", "kept": True, "shot": None,
+                                    "msg": "Altbestand (nur neue Seiten, meta.addOnly): bleibt "
+                                           "unverändert, nicht geprüft",
+                                    "pbir": {"page": origin}}
+                for v in page["visuals"]:
+                    seen_keys.add(vkey(v))
+                old = last_pages.get(name)
+                if old is not None and canon([vcore(v) for v in page["visuals"]]) != \
+                        canon([vcore(v) for v in old["visuals"]]):
+                    kept_changed.append(name)
+                continue
             rp = None
             if origin:
                 rp = self.page_by_id(origin)
@@ -4055,6 +4858,8 @@ class Deploy:
                 vorigin = vpbir.get("visual")
                 lossy = bool(vpbir.get("lossy"))
                 target = vorigin or (prev or {}).get("id") or v["id"]
+                if self.bad_visual_id(key, target):
+                    continue
                 diff = set()
                 own = set()
                 if prev is None:
@@ -4275,6 +5080,17 @@ class Deploy:
                 self.todo("removed", pname, "Seite „%s\" fehlt im Mockup, steht aber im "
                           "Bericht. Nicht gelöscht." % pname)
 
+        if kept_changed:
+            self.todo("manual", "addOnly-kept", "Nur neue Seiten (meta.addOnly): %s %s "
+                      "Altbestand. Änderungen daran im Kitchen schreibt der Runner nicht in den "
+                      "Bericht. In "
+                      "Desktop übernehmen oder die Seite im Kitchen in die Standards rahmen (neue "
+                      "Seite)." % (", ".join("„%s\"" % n for n in kept_changed),
+                                   "ist" if len(kept_changed) == 1 else "sind"))
+        if getattr(self, "add_only", False) and any(pw["action"] == "create" for pw in plan):
+            self.todo("manual", "addOnly-order", "Nur neue Seiten (meta.addOnly): "
+                      "Seitenreihenfolge und Startseite des Berichts bleiben, neue Seiten stehen "
+                      "hinten. Bei Bedarf in Desktop umsortieren.")
         if frame_skipped:
             self.todo("manual", "frame", "Rahmen aus dem Kitchen (Kopfband, Filterbereich, "
                       "Navigation) schreibt der Runner nur auf neue Seiten. Eingelesene Seiten "
@@ -4627,6 +5443,17 @@ class Deploy:
             shutil.rmtree(dst)
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copytree(self.p.report, dst / self.p.report.name)
+        # Review L5: dazu die .state-Dateien von vor dem Deploy und zuletzt die Abschlussmarke.
+        # Nach einem Absturz spielt der nächste Start nur eine Sicherung mit Marke zurück.
+        saved = {}
+        for name in BACKUP_STATE_FILES:
+            f = self.p.state_dir / name
+            saved[name] = f.is_file()
+            if saved[name]:
+                (dst / ".state").mkdir(exist_ok=True)
+                shutil.copy2(f, dst / ".state" / name)
+        write_json_atomic(dst / BACKUP_DONE, {"seq": self.seq, "at": now_iso(),
+                                              "report": self.p.report.name, "state": saved})
         self.backup_dir = dst / self.p.report.name
         self.wrote = True
         self.r.prune(self.p.backups, keep)
@@ -4783,9 +5610,11 @@ class Deploy:
         self.r.log("Desktop nach Modell-Rücknahme %s (%s)"
                    % ("neu geladen" if ok else "nicht neu geladen", how))
 
-    def rollback_model(self, why: str) -> bool:
+    def rollback_model(self, why: str, resync: bool = True) -> bool:
         """Modell auf den Stand vor den Ops dieses Deploys, Freigaben gelten als „zurückgenommen“
-        (das Kitchen bietet „Erneut freigeben“ an). True, wenn zurückgesetzt wurde."""
+        (das Kitchen bietet „Erneut freigeben“ an). True, wenn zurückgesetzt wurde. resync=False:
+        Desktop nicht neu laden (Rücknahme vor dem Neuladen, dort würde ein Reload genau das
+        Ungespeicherte verwerfen, das den Deploy blockiert hat)."""
         bk = getattr(self, "model_backup", None)
         if not bk:
             return False
@@ -4807,7 +5636,8 @@ class Deploy:
                   "Modell und Bericht zusammenpassen (%s). Nach der Korrektur erneut freigeben."
                   % short(why, 160))
         self.r.log("Modell zurückgesetzt aus %s" % bk)
-        self.resync_desktop_model()
+        if resync:
+            self.resync_desktop_model()
         return True
 
     def touched_prefixes(self, plan) -> set:
@@ -4854,7 +5684,10 @@ class Deploy:
         """Reihenfolge der Kitchen-Seiten im Bericht nachziehen (Kitchen 0.6.1, Seiten ziehen).
         Seiten, die das Kitchen nicht kennt (QuickInfo-Seiten, übersprungene), behalten ihren
         Platz; die Plätze der Kitchen-Seiten werden in Kitchen-Reihenfolge belegt.
-        Rückgabe: [(seiten_id, ziel_1_basiert)], leer, wenn die Reihenfolge schon stimmt."""
+        Rückgabe: [(seiten_id, ziel_1_basiert)], leer, wenn die Reihenfolge schon stimmt.
+        Nur neue Seiten (meta.addOnly): nie, die Reihenfolge ist eine Berichtseinstellung."""
+        if getattr(self, "add_only", False):
+            return []
         meta = read_json(self.p.report / "definition" / "pages" / "pages.json", retries=1) or {}
         order = [str(x) for x in (meta.get("pageOrder") or [])]
         mine = [pw["pageId"] for pw in plan if pw.get("pageId") and pw["pageId"] in order]
@@ -5718,43 +6551,60 @@ class Deploy:
                 continue
             if it["action"] == "create" or "format" in it["changes"] or it["cat"] == "chrome":
                 by_vid[(it.get("visual") or {}).get("id") or it["target"]] = it
+        skipped = 0
         for line in path.read_text(encoding="utf-8").splitlines():
             line = line.strip()
-            if not line.startswith("pbir ") or any(t in line for t in ("&&", "||", "|", "$(", ";")):
+            if not line.startswith("pbir "):
                 continue
-            try:
-                argv = shlex.split(line, posix=True)
-            except ValueError:
+            # Seit dem add-only-Vertrag: einfache Quotes ('\\'' für ') und `a && b`. Zerlegt
+            # wie bash, ausgeführt ohne Shell; andere Operatoren, $… oder Globs: nicht ausführen
+            chain = sh_commands(line)
+            if not chain or any(not argv or argv[0] != "pbir" for argv in chain):
+                skipped += 1
+                self.r.log("analysis-commands.sh: Zeile nicht ausgeführt (Shell-Zeichen): %s"
+                           % short(line, 200))
                 continue
-            vid, idx = None, None
-            for i, tok in enumerate(argv):
-                if tok.startswith(spec_page + "/") and ".Visual" in tok:
-                    vid = tok[len(spec_page) + 1:].split(".Visual")[0]
-                    idx = i
+            for argv in chain:                   # && : nach einem Fehler nicht weiter
+                if not self.run_analysis_cmd(pw, argv, spec_page, rep_page, by_vid):
                     break
-            it = by_vid.get(vid) if vid else None
-            if not it:
-                continue
-            if it["cat"] == "ck":
-                # für das native Ersatzvisual gedacht; ChartKitchen regelt das selbst
-                self.todo("manual", "%s/%s" % (pw["name"], it["target"]),
-                          "ChartKitchen: nicht übertragen, im Format-Bereich einstellen: %s"
-                          % " ".join(argv[1:4]))
-                continue
-            if it["action"] == "update" and argv[1] == "add":
-                # add filter/annotation würde beim zweiten Lauf doppeln
-                self.todo("manual", "%s/%s" % (pw["name"], it["target"]),
-                          "Nicht wiederholt (würde doppeln): %s" % " ".join(argv[1:4]))
-                continue
-            argv[idx] = argv[idx].replace(spec_page + "/" + vid + ".Visual",
-                                          rep_page + "/" + it["target"] + ".Visual", 1)
-            rc, out, err = self.pbir(*argv[1:])
-            if rc != 0:
-                msg = "%s: %s" % (" ".join(argv[1:3]), short(err or out, 160))
-                if it["key"]:
-                    self.vres(it["key"], "warn", msg)
-                else:
-                    self.todo("manual", it["target"], msg)
+        if skipped:
+            self.r.log("analysis-commands.sh %s: %d Zeile(n) übersprungen" % (pw["name"], skipped))
+
+    def run_analysis_cmd(self, pw: dict, argv: list, spec_page: str, rep_page: str,
+                         by_vid: dict) -> bool:
+        """Ein pbir-Befehl aus analysis-commands.sh. True, wenn er lief und gelang (für &&)."""
+        vid, idx = None, None
+        for i, tok in enumerate(argv):
+            if tok.startswith(spec_page + "/") and ".Visual" in tok:
+                vid = tok[len(spec_page) + 1:].split(".Visual")[0]
+                idx = i
+                break
+        it = by_vid.get(vid) if vid else None
+        if not it:
+            return False
+        if it["cat"] == "ck":
+            # für das native Ersatzvisual gedacht; ChartKitchen regelt das selbst
+            self.todo("manual", "%s/%s" % (pw["name"], it["target"]),
+                      "ChartKitchen: nicht übertragen, im Format-Bereich einstellen: %s"
+                      % " ".join(argv[1:4]))
+            return False
+        if it["action"] == "update" and argv[1] == "add":
+            # add filter/annotation würde beim zweiten Lauf doppeln
+            self.todo("manual", "%s/%s" % (pw["name"], it["target"]),
+                      "Nicht wiederholt (würde doppeln): %s" % " ".join(argv[1:4]))
+            return False
+        argv = list(argv)
+        argv[idx] = argv[idx].replace(spec_page + "/" + vid + ".Visual",
+                                      rep_page + "/" + it["target"] + ".Visual", 1)
+        rc, out, err = self.pbir(*argv[1:])
+        if rc != 0:
+            msg = "%s: %s" % (" ".join(argv[1:3]), short(err or out, 160))
+            if it["key"]:
+                self.vres(it["key"], "warn", msg)
+            else:
+                self.todo("manual", it["target"], msg)
+            return False
+        return True
 
     # ---------------- 7 · Stand sichern ---------------- #
     def save_state(self, raw: dict, nspec: dict) -> None:
@@ -5915,7 +6765,7 @@ class Deploy:
                 if budget <= 0 or time.time() - t_extra >= budget:
                     later.append(pw["name"])
                     continue
-            target = out / ("%s.png" % safe_file_name(pw["display"] or pw["name"]))
+            target = out / ("%s.png" % shot_file_name(pw["display"] or pw["name"]))
             # Custom Visuals (ChartKitchen, Deneb) zeichnen erst Sekunden nach dem Reload:
             # Bilder wiederholen, bis die Seite stabil ist und keine Kachel mehr leer ist
             canvas = pw.get("canvas") or {}
@@ -6128,6 +6978,25 @@ class Runner:
                 setattr(opt, key, default)
         self.p = Project(opt.project)
         self.p.ensure_mockup_dir()
+        # Review L2: watch und once nur mit exklusiver Sperre .state/runner.lock (vor dem
+        # Status, denn erst mit der Sperre darf ein unterbrochener Lauf aufgeräumt werden)
+        self.run_lock = None
+        if getattr(opt, "mode", "") in ("watch", "once"):
+            self.run_lock = RunnerLock(self.p.lock_file, opt.mode)
+            other = self.run_lock.acquire()
+            if other is not None:
+                raise RunnerBusy("Für %s läuft schon ein Runner (pid %s, seit %s, Sperre "
+                                 "mockup/.state/runner.lock). Kein zweiter Start." % (
+                                     self.p.root, other.get("pid") or "?",
+                                     other.get("startedAt") or "?"))
+        try:
+            self._init_rest(opt)
+        except BaseException:
+            if self.run_lock:
+                self.run_lock.release()
+            raise
+
+    def _init_rest(self, opt) -> None:
         self._logger = self._setup_log() if getattr(opt, "mode", "") != "status" else None
         sess = read_json(self.p.session, retries=1)
         sess = sess if isinstance(sess, dict) else {}
@@ -6157,7 +7026,11 @@ class Runner:
         if close and not self.close_cmd:
             raise RunnerError("--close-cmd nicht gefunden: %s" % close)
         self.pid = None
-        self.status = Status(self.p, self.log, session_id=self.session_id)
+        # Review L9: Freigaben gelten nur mit diesem Schlüssel (Projekt + Rechner)
+        self.approval_key = load_approval_key(self.p.state_dir, self.log)
+        self.status = Status(self.p, self.log, session_id=self.session_id,
+                             recover=bool(self.run_lock and self.run_lock.held),
+                             approval_key=self.approval_key)
         if self.pin_pid:
             self.status.doc["runner"]["pinnedPid"] = self.pin_pid
         self._stop = threading.Event()
@@ -6494,6 +7367,10 @@ class Runner:
             print("  todo %-8s %s: %s" % (t.get("kind"), t.get("ref"), t.get("text")))
         backups = sorted(d.name for d in p.backups.iterdir()) if p.backups.exists() else []
         print("Backups     %s" % (", ".join(backups) or "–"))
+        lk = RunnerLock.read(p.lock_file)
+        print("Sperre      %s" % ("keine" if lk is None else "pid %s seit %s (%s)" % (
+            lk.get("pid") or "?", lk.get("startedAt") or "?",
+            "läuft" if RunnerLock.alive(lk, p.lock_file) else "veraltet")))
         if not self.opt.no_bridge:
             data = self.desktop.status()
             inst = data["instances"]
@@ -6513,14 +7390,21 @@ def main(argv=None) -> int:
     opt = build_parser().parse_args(argv)
     try:
         runner = Runner(opt)
+    except RunnerBusy as e:
+        print("Läuft schon: %s" % e, file=sys.stderr, flush=True)
+        return EXIT_BUSY
     except RunnerError as e:
         print("Fehler: %s" % e, file=sys.stderr, flush=True)
         return 1
-    if opt.mode == "once":
-        return runner.once()
-    if opt.mode == "watch":
-        return runner.watch()
-    return runner.summary()
+    try:
+        if opt.mode == "once":
+            return runner.once()
+        if opt.mode == "watch":
+            return runner.watch()
+        return runner.summary()
+    finally:
+        if runner.run_lock:
+            runner.run_lock.release()
 
 
 def build_parser() -> argparse.ArgumentParser:

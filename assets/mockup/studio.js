@@ -226,6 +226,8 @@
     const actRole = roles.find(r => r.key === active) || null;
     const keepScroll = { l: ($('.stu-col.left', dlg) || {}).scrollTop || 0, r: ($('.stu-col.right', dlg) || {}).scrollTop || 0, m: ($('.stu-col.mid', dlg) || {}).scrollTop || 0 };
     const focusId = document.activeElement && dlg.contains(document.activeElement) ? document.activeElement.getAttribute('data-stf') : null;
+    // Schreibmarke und Auswahl merken (C11): nach dem Neuzeichnen stand sie sonst immer am Ende, mitten im Tippen
+    let caret = null; if (focusId) { const a = document.activeElement; try { if (typeof a.selectionStart === 'number') caret = [a.selectionStart, a.selectionEnd, a.selectionDirection || 'none']; } catch (e) { /* kein Textfeld */ } }
     // Kopf
     const alts = window.MK_APPMODE && MK_APPMODE.altList ? MK_APPMODE.altList(v) : { list: [v], ix: 0 };
     const altLab = x => x.altLabel || ((CAT.byId[x.kind] || {}).label || x.kind).replace(/\s*\(.*\)\s*$/, '');
@@ -285,7 +287,7 @@
     dlg.innerHTML = head + `<div class="stu-body">${left}${mid}${right}</div>` + foot;
     flash = null;
     const L = $('.stu-col.left', dlg), R = $('.stu-col.right', dlg), M = $('.stu-col.mid', dlg); if (L) L.scrollTop = keepScroll.l; if (R) R.scrollTop = keepScroll.r; if (M) M.scrollTop = keepScroll.m;
-    if (focusId) { const fe = dlg.querySelector('[data-stf="' + focusId + '"]'); if (fe) { fe.focus(); try { const n = fe.value.length; fe.setSelectionRange(n, n); } catch (e) { /* kein Textfeld */ } } }
+    if (focusId) { const fe = dlg.querySelector('[data-stf="' + CSS.escape(focusId) + '"]'); if (fe) { fe.focus(); try { const n = fe.value.length; if (caret) fe.setSelectionRange(Math.min(caret[0], n), Math.min(caret[1], n), caret[2]); else fe.setSelectionRange(n, n); } catch (e) { /* kein Textfeld */ } } }
     drawPreview();
   }
   function drawPreview() { const leaf = leafOf(), box = $('#stuBox', dlg); if (!leaf || !leaf.visual || !box) return; box.innerHTML = previewSvg(leaf); }

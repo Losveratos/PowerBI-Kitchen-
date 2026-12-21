@@ -1,0 +1,12 @@
+{
+  "specHash": "069c4b71",
+  "specName": "Treue-Testfall B1",
+  "addOnly": false,
+  "pages": [
+    {
+      "name": "Fidelity",
+      "dir": "Fidelity"
+    }
+  ],
+  "stale": []
+}

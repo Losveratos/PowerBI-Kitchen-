@@ -3,6 +3,8 @@
 /* Standalone-Bau prüfen: scripts/build_mockup_standalone.py in einen Temp-Ordner, dann die Datei offline über
    file:// öffnen. Erwartet: keine Anfrage außer der Datei selbst, keine Fehler, Geist und JetBrains Mono geladen,
    Titel mit „(Standalone)“ in DE und EN genau einmal, Version gleich MK_VERSION, Export läuft.
+   Content Security Policy: die Meta-CSP der Seite mit sha256-Hashes statt 'self' in script-src, ein Hash je eingebettetem
+   Skript, kein 'unsafe-inline'; im Browser kein Verstoß, ein eingeschleustes Inline-Skript läuft nicht.
    Vorlage: mk10-1c-standalone-check.js aus Welle 1c.
 
    node tests/mockup/standalone.test.js [--quiet] [--keep] */
@@ -11,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { REPO, suite, loadPlaywright, python, runPy, tmpDir, artifactDir, mkVersion } = require('./lib/env');
+const { watchCsp, fmt, parseMetaCsp } = require('./lib/csp');
 
 const S = suite('standalone');
 
@@ -30,11 +33,24 @@ const S = suite('standalone');
   S.ok(kb > 500 && kb < 8000, 'Größe plausibel (' + kb + ' KB)');
   S.ok(!/<script[^>]+src="(?!data:)/.test(html) && !/<link[^>]+href="(?!data:|https:)/.test(html), 'keine relativen script/link-Verweise');
 
+  S.section('Content Security Policy');
+  const csp = parseMetaCsp(html);
+  S.ok(csp && csp.count === 1, 'genau eine Meta-CSP', csp && csp.count);
+  if (csp && csp.dirs) {
+    const ss = csp.dirs.get('script-src') || [];
+    const scripts = [...html.matchAll(/<script\b([^>]*)>[\s\S]*?<\/script>/gi)].filter(m => !/type="application\/(ld\+)?json"/i.test(m[1]));
+    S.ok(ss.length > 20 && ss.every(x => /^'sha256-[A-Za-z0-9+/]{43}='$/.test(x)), 'script-src nur sha256-Hashes (' + ss.length + '), kein self, kein unsafe-inline', ss.filter(x => !/^'sha256-/.test(x)).join(' '));
+    S.ok(ss.length === scripts.length && new Set(ss).size === ss.length, 'ein Hash je eingebettetem Skript (' + scripts.length + ')', ss.length + ' / ' + scripts.length);
+    S.ok((csp.dirs.get('font-src') || []).includes('data:') && (csp.dirs.get('object-src') || []).join() === "'none'", 'font-src mit data: (eingebettete Schriften), object-src none');
+  }
+
   S.section('Offline über file://');
   const self = pathToFileURL(file).href;
   const browser = await pw.chromium.launch();
   try {
-    const ctx = await browser.newContext({ offline: true, viewport: { width: 1440, height: 900 } });
+    // locale de-DE: die Startsprache folgt dem Browser (W20), der Titel soll erst Deutsch, dann Englisch sein
+    const ctx = await browser.newContext({ offline: true, viewport: { width: 1440, height: 900 }, locale: 'de-DE' });
+    const violations = await watchCsp(ctx);
     const page = await ctx.newPage();
     const reqs = [], failed = [], errors = [];
     page.on('request', r => { const u = r.url(); if (!/^(data|blob):/.test(u) && u.split('?')[0] !== self) reqs.push(u); });
@@ -63,6 +79,16 @@ const S = suite('standalone');
     S.ok(r.t1 !== r.t2, 'Titel folgt der Sprache', titles.join(' / '));
     S.ok(r.version === mkVersion() && r.specVer === r.version, 'Version gleich MK_VERSION (' + r.version + ')', r.version + ' / ' + r.specVer);
     S.ok(r.pages >= 1, 'Export läuft im Standalone');
+    S.ok(!violations.length, 'kein CSP-Verstoß (alle eingebetteten Skripte laufen)', fmt(violations));
+    // Gegentest: eingeschleustes Inline-Skript und Handler laufen nicht, der Verstoß wird gemeldet
+    const pwn = await page.evaluate(async () => {
+      window.__pwn = [];
+      const s = document.createElement('script'); s.textContent = 'window.__pwn.push("script")'; document.body.appendChild(s);
+      const d = document.createElement('div'); d.innerHTML = '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" onload="window.__pwn.push(\'img\')">'; document.body.appendChild(d);
+      await new Promise(res => setTimeout(res, 300)); d.remove(); s.remove();
+      return window.__pwn;
+    });
+    S.ok(!pwn.length && violations.some(v => v.dir === 'script-src-elem') && violations.some(v => v.dir === 'script-src-attr'), 'Gegentest: eingeschleustes Skript und Handler gesperrt', pwn.join() + ' · ' + fmt(violations));
     await page.screenshot({ path: path.join(artifactDir('standalone'), 'standalone.png') });
     await ctx.close();
   } catch (e) { S.errors++; console.log('ABBRUCH: ' + (e && e.stack || e)); }

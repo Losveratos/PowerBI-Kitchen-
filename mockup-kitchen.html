@@ -444,6 +444,7 @@ pre.code{background:#0F1E2E;color:#E8ECF1;font-family:var(--ff-mono);font-size:1
 .rolemenu button b{font-size:12px}.rolemenu button small{font-size:10.5px;color:var(--ink-mute)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:12.5px;opacity:0;transition:.2s;pointer-events:none;z-index:50}
 .toast.show{opacity:1;transform:translateX(-50%)}
+#btnSave.unsaved{border-color:#B7791F;box-shadow:0 0 0 2px #F3D9A4;color:#7A4B00}  /* Autosave scheitert (Speicher voll): bitte als Datei speichern */
 .toast.act.show{pointer-events:auto}.toast button{margin-left:10px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:2px 9px;font:inherit;font-weight:600;cursor:pointer}.toast button:hover,.toast button:focus-visible{background:#fff;color:var(--ink)}
 #btnUndo:disabled,#btnRedo:disabled{opacity:.35;cursor:default}
 .warn{background:#FFF7E6;border:1px solid #F3D9A4;color:#7A4B00;border-radius:6px;padding:6px 9px;font-size:11.5px;margin-bottom:8px}
@@ -854,6 +855,15 @@ dialog.narrow.lv-wide{width:min(96vw,1120px);max-width:min(96vw,1120px)}
 .mn-legal .legal-link{display:inline-flex;align-items:center;min-height:44px;font-size:13px;padding:0 8px}
 </style>
 <!--seo-ld:start--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"https://datenwgknowledgekitchen.com/mockup-kitchen.html","name":"MockupKitchen · Power-BI-Seiten skizzieren","inLanguage":"de","isPartOf":{"@id":"https://datenwgknowledgekitchen.com/#website"},"description":"Mockup-Tool für Power-BI-Berichtsseiten: Container-Layout, mehrere Seiten, TMDL-Felder per Drag-and-drop, Skizzen mit semantischer Notation, Export als JSON-Spec + Agent-Brief + Workshop-Doku für Claude Code.","image":"https://datenwgknowledgekitchen.com/assets/start/shots/tool-mockup-kitchen.webp","applicationCategory":"BusinessApplication","operatingSystem":"Webbrowser","publisher":{"@type":"Organization","@id":"https://datenwgknowledgekitchen.com/#org","name":"Daten-WG","url":"https://www.daten-wg.com/","logo":"https://datenwgknowledgekitchen.com/assets/favicon-192.png","sameAs":["https://www.youtube.com/@Daten-WG","https://podcasters.spotify.com/pod/show/daten-wg","https://www.daten-wg.com/"]}}</script><!--seo-ld:end-->
+<!-- CSP (Review K1, Verteidigung in der Tiefe): Skripte nur aus eigenen Dateien, kein Inline-Skript, kein eval, keine fremden
+     Server. connect-src: dwg-Brücke (dwg-bridge.js) auf 127.0.0.1 oder localhost mit wechselndem Port; [::1] versteht Chrome in
+     CSP nicht, dwg lauscht ohnehin nur auf 127.0.0.1. Steht vor allen Skripten (site-chrome.js oben in body, Module am Ende).
+     Eigene seo-ld-Marker mit Absicht: dwg mcp baut aus dieser Seite die Chat-Ansicht (ui://) mit eingebetteten Skripten und
+     wirft alles zwischen diesen Markern weg, dort gilt die CSP des Hosts; ohne die Marker sperrte diese Zeile jedes Skript der
+     Ansicht, auch mit dwg-Versionen, die es schon gibt. build_seo.js ersetzt nur den ersten Block (JSON-LD oben), dieser bleibt.
+     Der Standalone-Bau ersetzt die Zeile durch eine mit sha256-Hashes, der Bau der Claude-App nimmt sie heraus (dort gilt die
+     CSP des Artefakt-Rahmens). Prüfung: tests/mockup/csp.test.js -->
+<!--seo-ld:start--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' http://127.0.0.1:* http://localhost:*; media-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"><!--seo-ld:end-->
 </head>
 <body>
 <script src="assets/js/site-chrome.js" data-chrome="footer"></script>
