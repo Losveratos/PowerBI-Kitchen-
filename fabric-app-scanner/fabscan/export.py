@@ -1,6 +1,6 @@
 """Ausgabeordner eines Laufs: Bericht, Zusammenfassung und Daten nach festem Datenvertrag.
 
-Datenvertrag (schema_version 1), gleich für CSV, JSON und die Tabelle fabscan_findings im Notebook.
+Datenvertrag (aktuell schema_version 5), gleich für CSV, JSON und die Tabelle fabscan_findings im Notebook.
 Eine Zeile je Befund:
 
 run_id, run_date, source, scope, client, client_path, workspace, model, category, category_label,
@@ -15,6 +15,11 @@ Version 4 (fabscan 0.8): keine neue Spalte. Neue Regeln LIN-SRC-* (Thema weg). b
 den Block herkunft (abdeckung, knoten, kanten; Typen und IDs wie lineage_artifacts des Lineage-Notebooks, ohne
 Definitionen, Nutzerkennungen in Pfaden als Pseudonym) und settings (Schwere je Regel, wenn von der Vorgabe
 abweichend).
+Version 5 (fabscan 0.8.2): keine neue Spalte, aber andere Werte. Alle Texte sind vor dem Speichern maskiert
+(datenschutz.py): Geheimnisse (Passwörter, Schlüssel, Query-Strings, user:pass@) als ***, Nutzerkennungen in
+Pfaden, Adressen und E-Mails als Pseudonym „Kennung-<12 Zeichen>“ (HMAC-SHA256 mit Salz je Installation statt
+8 Zeichen SHA-256 mit festem Salz). Pseudonyme aus Läufen vor 0.8.2 passen nicht zu den neuen. befunde.json hat den
+Block datenschutz (pseudonym, geheimnisse, salz).
 """
 from __future__ import annotations
 
@@ -25,10 +30,10 @@ import json
 import os
 import uuid
 
-from . import __version__, ausnahmen, report, themen, verlauf
+from . import __version__, ausnahmen, datenschutz, report, themen, verlauf
 from .checks import CATEGORIES, AppResult
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 COLUMNS = ["run_id", "run_date", "source", "scope", "client", "client_path", "workspace", "model", "category",
            "category_label", "severity", "rule", "title", "headline", "why", "todo", "occurrences", "runs", "users",
            "scanner_version", "finding_id", "status", "exception_reason", "exception_owner", "exception_until",
@@ -71,6 +76,7 @@ def summary_md(apps: list[AppResult], title: str, html_name: str = "bericht.html
          themen.exception_sentence(aus) + (f" Dazu {n_info} {'Hinweis' if n_info == 1 else 'Hinweise'} (ℹ, färben nicht)."
                                             if n_info else ""), ""]
     L += exception_paragraph(aus)
+    L += [f"*Datenschutz:* {datenschutz.header_line(bool((extra or {}).get('klarnamen')))}", ""]
     cov = report.coverage_lines((extra or {}).get("coverage"))
     if cov:
         L += ["## Abdeckung", ""] + [f"- {x}" for x in cov] + [""]
@@ -141,6 +147,8 @@ def write_run(apps: list[AppResult], out_dir: str, root: str = "", title: str = 
     previous: befunde.json des Vorlaufs (verlauf.load_previous) für den Trend; history_path: verlauf.json, an die
     dieser Lauf angehängt wird (Zeitreihe je Thema)."""
     os.makedirs(out_dir, exist_ok=True)
+    klarnamen = bool((extra or {}).get("klarnamen"))
+    datenschutz.apps(apps, klarnamen)        # Sicherheitsnetz; idempotent, die CLI maskiert schon vor den Befund-IDs
     title = title or ("Tenant-Prüfbericht Fabric Apps" if tenant else "Prüfbericht Fabric Apps")
     run_id = uuid.uuid4().hex[:12]
     run_date = _dt.date.today().isoformat()
@@ -164,7 +172,8 @@ def write_run(apps: list[AppResult], out_dir: str, root: str = "", title: str = 
                    "apps": detail.get("apps", []), "models": (tenant or {}).get("models", []),
                    "coverage": (extra or {}).get("coverage"), "ausnahmen": (extra or {}).get("ausnahmen"),
                    **({"herkunft": extra["herkunft"]} if (extra or {}).get("herkunft") else {}),
-                   **({"settings": extra["settings"]} if (extra or {}).get("settings") else {})},
+                   **({"settings": extra["settings"]} if (extra or {}).get("settings") else {}),
+                   "datenschutz": datenschutz.describe(klarnamen)},
                   fh, ensure_ascii=False, indent=2, default=list)
     with open(paths["csv"], "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=COLUMNS)

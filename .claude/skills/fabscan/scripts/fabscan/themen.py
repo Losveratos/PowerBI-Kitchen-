@@ -93,12 +93,17 @@ def _color(a: AppResult, f: Finding) -> str | None:
 def _grey(a: AppResult) -> dict[str, str]:
     """Gründe, warum ein Thema nicht prüfbar ist."""
     sm = [b for b in a.bindings if b.connector.type == "fabric-semanticmodel"]
-    no_model = bool(sm) and all(b.model is None for b in sm)
+    missing = [b for b in sm if b.model is None]
     out = {}
-    if no_model:
+    if sm and len(missing) == len(sm):
         out["zahl"] = "Modell nicht gefunden, Abfragen nicht gegen das Modell prüfbar"
         out["weg"] = "kein Modell zugeordnet"
         out["rls"] = "Modell nicht gefunden, Rollen unbekannt"
+    elif missing:            # seit 0.8.2: ein fehlendes Modell reicht, sonst hieße grün „alles geprüft“ (Review W7)
+        names = ", ".join(f"„{b.connector.name}“" for b in missing[:3]) + (" …" if len(missing) > 3 else "")
+        out["zahl"] = f"Modell für {names} nicht gefunden, diese Abfragen nicht gegen das Modell prüfbar"
+        out["weg"] = f"für {names} kein Modell zugeordnet"
+        out["rls"] = f"Modell für {names} nicht gefunden, Rollen unbekannt"
     elif sm and all(getattr(b.model, "roles_unknown", False) for b in sm if b.model is not None):
         out["rls"] = "Rollen des Modells nicht lesbar (nur Leserecht)"
     if a.origin == "log":

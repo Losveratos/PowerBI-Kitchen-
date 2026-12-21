@@ -196,9 +196,10 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
                     ", ".join(local), os.path.relpath(rf.path, repo_root),
                     advice="Für Produktion getrennte Konfiguration ohne localhost, sonst unkritisch.")
     for b in sm_bind:
-        if b.model is not None and not b.model.roles and not getattr(b.model, "roles_unknown", False):
+        if b.model is not None and not b.model.rls_roles() and not getattr(b.model, "roles_unknown", False):
             app.add("security", "info", "SEC-NO-RLS", f"Modell „{b.model.name}“ hat keine Rollen (RLS)",
-                    "Delegierter Zugriff schützt nur, wenn das Modell Zeilen nach Nutzer einschränkt. Ohne Rollen sieht jeder mit Lesezugriff alles.",
+                    "Delegierter Zugriff schützt nur, wenn das Modell Zeilen nach Nutzer einschränkt. Ohne Rollen mit "
+                    "Filter (tablePermission) sieht jeder mit Lesezugriff alles.",
                     b.model.path, advice="Gewollt bei Demo- oder Gesamtdaten; sonst Rollen im Modell anlegen, nicht in der App.")
 
     # ---------- Sicherheit: anonyme Datenrolle (@role('anonymous', …) an Entitäten)
@@ -300,8 +301,8 @@ def check_app(app: AppResult, files: list[tsscan.SourceFile], repo_root: str, ap
             for r in q.refs:
                 if r.table is not None and r.table.lower() in q.tvars:
                     continue
-                if r.pos < q.define_end and q.defined(r.table, r.name):
-                    continue  # Kopf eines DEFINE MEASURE/COLUMN
+                if q.defined(r.table, r.name):
+                    continue  # in der Abfrage definiert (Kopf eines DEFINE oder Verwendung in EVALUATE, Review W5)
                 if r.table is not None:
                     t = m.table(r.table)
                     f, ln = _loc(q, r.line)

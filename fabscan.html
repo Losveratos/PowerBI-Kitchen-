@@ -541,7 +541,7 @@ fabscan fetch -w "Mein Workspace" --days 14</code></pre>
     <div class="grid">
       <div class="tile"><h3>Maßnahmenliste</h3><p>Bündelt kritische und zu prüfende Befunde je Regel über alle Apps zu einer Zeile: was los ist, nächster Schritt, wer handelt, grober Aufwand, betroffene Apps, Status.</p></div>
       <div class="tile"><h3>Trend</h3><p>„3 neu, 5 behoben, 12 unverändert, 2 bewusst akzeptiert“, dazu neue und verschwundene Apps oder Clients. Behoben zählt nur, wenn die App wieder geprüft wurde.</p></div>
-      <div class="tile"><h3>Pseudonyme</h3><p>Wo Nutzerkennungen erscheinen, dann als „Kennung-“ mit acht Zeichen, gleich über Läufe. Ebenso Pfade mit Nutzernamen und OneDrive-Adressen in der Herkunft. Technische Identitäten bleiben lesbar. Klartext nur mit <code>--klarnamen</code>.</p></div>
+      <div class="tile"><h3>Pseudonyme</h3><p>Wo Nutzerkennungen erscheinen, ab 0.8.2 als „Kennung-“ mit zwölf Zeichen, gleich über Läufe einer Installation (HMAC mit eigenem Salz). Ebenso Pfade mit Nutzernamen, E-Mail-Adressen und OneDrive-Adressen in Befunden, Herkunft, Bericht und Daten. Geheimnisse wie Passwörter, Schlüssel und Token erscheinen immer als <code>***</code>. Technische Identitäten bleiben lesbar. Klartext für Personen nur mit <code>--klarnamen</code>.</p></div>
     </div>
   </section>
 
@@ -621,7 +621,7 @@ fabscan fetch -w "Mein Workspace" --days 14</code></pre>
         <ol>
           <li>In einen Fabric-Workspace importieren und ein Lakehouse als Standard anhängen.</li>
           <li>Parameter ausfüllen: <code>WORKSPACES</code> (leer heißt alle), <code>DAYS</code>, bei Bedarf <code>MONITORING</code>, <code>AUSNAHMEN</code> und <code>SEVERITY</code>. <code>HERKUNFT_ONLINE</code> lädt Dataflows und Shortcuts nach (Standard an).</li>
-          <li><em>Alle ausführen</em>. Bericht und Rohdaten landen unter <code>Files/fabscan</code>, die Befunde in der Tabelle <code>fabscan_findings</code>.</li>
+          <li><em>Alle ausführen</em>. Der Bericht landet unter <code>Files/fabscan</code> (Rohdaten ab 0.8.2 nur mit <code>ROHDATEN = True</code>), die Befunde in der Tabelle <code>fabscan_findings</code>.</li>
         </ol>
         <p class="meta">Mit Admin-Rechten über den ganzen Tenant, ohne Admin-Rechte über die eigenen Workspaces. Lässt sich wöchentlich planen.</p>
         <a class="btn primary" href="downloads/fabscan_tenant.ipynb" download>fabscan_tenant.ipynb <small>170 KB</small></a>

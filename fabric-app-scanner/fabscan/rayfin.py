@@ -1,4 +1,5 @@
-"""rayfin/rayfin.yml lesen (kleiner YAML-Teil: Mappings, Listen, Skalare)."""
+"""rayfin/rayfin.yml lesen (kleiner YAML-Teil: Mappings, Listen, Skalare, seit 0.8.2 auch die Kurzschreibweise
+{a: b} und [x, y] auf einer Zeile)."""
 from __future__ import annotations
 
 import os
@@ -6,10 +7,49 @@ import re
 from dataclasses import dataclass, field
 
 
+def _split_flow(body: str) -> list[str]:
+    """Inhalt von {…} bzw. […] an Kommas der obersten Ebene trennen (Anführungszeichen und Klammern beachtet)."""
+    parts, depth, q, cur = [], 0, None, []
+    for ch in body:
+        if q:
+            q = None if ch == q else q
+        elif ch in "\"'":
+            q = ch
+        elif ch in "[{":
+            depth += 1
+        elif ch in "]}":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            parts.append("".join(cur))
+            cur = []
+            continue
+        cur.append(ch)
+    if "".join(cur).strip():
+        parts.append("".join(cur))
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _flow(v: str):
+    """{a: b, c: [x, y]} bzw. [x, y] → dict bzw. list; None, wenn v keine Kurzschreibweise ist."""
+    if len(v) >= 2 and v[0] == "[" and v[-1] == "]":
+        return [_scalar(p) for p in _split_flow(v[1:-1])]
+    if len(v) >= 2 and v[0] == "{" and v[-1] == "}":
+        out = {}
+        for p in _split_flow(v[1:-1]):
+            m = re.match(r"""^("[^"]*"|'[^']*'|[^:]+?)\s*:(?:\s+(.*))?$""", p, re.S)
+            if m:
+                out[m.group(1).strip().strip("\"'")] = _scalar(m.group(2) or "")
+        return out
+    return None
+
+
 def _scalar(v: str):
     v = v.strip()
     if not v:
         return None
+    flow = _flow(v)
+    if flow is not None:
+        return flow
     if (v[0] == v[-1]) and v[0] in "\"'" and len(v) >= 2:
         return v[1:-1]
     low = v.lower()
@@ -110,19 +150,28 @@ class RayfinApp:
         return default if cur is None else cur
 
 
+def _dict(v) -> dict:
+    """Unerwartete Form (Text statt Mapping) nicht als Absturz, sondern als leer lesen (Review 0.8.1, W1)."""
+    return v if isinstance(v, dict) else {}
+
+
 def load(app_dir: str) -> RayfinApp | None:
     p = os.path.join(app_dir, "rayfin", "rayfin.yml")
     if not os.path.exists(p):
         return None
     with open(p, encoding="utf-8-sig") as fh:
         raw = parse_yaml(fh.read()) or {}
-    cons = []
-    for c in raw.get("connectors") or []:
+    out = []
+    if not isinstance(raw, dict):
+        raw = {}
+    cons = raw.get("connectors") or []
+    for c in cons if isinstance(cons, list) else []:
         if not isinstance(c, dict):
             continue
-        cfg = c.get("config") or {}
-        auth = (c.get("auth") or {}).get("type") or "?"
-        ops = [o.get("name") for o in (c.get("operations") or []) if isinstance(o, dict)]
-        cons.append(Connector(str(c.get("name")), str(c.get("type")), str(auth),
+        cfg = _dict(c.get("config"))
+        auth = _dict(c.get("auth")).get("type") or "?"
+        ops = c.get("operations")
+        ops = [o.get("name") for o in (ops if isinstance(ops, list) else []) if isinstance(o, dict)]
+        out.append(Connector(str(c.get("name")), str(c.get("type")), str(auth),
                               str(cfg.get("workspaceId") or ""), str(cfg.get("itemId") or ""), ops))
-    return RayfinApp(p, raw, cons)
+    return RayfinApp(p, raw, out)
