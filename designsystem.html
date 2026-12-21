@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designsystem Kitchen-Stil · Daten-WG Knowledge Kitchen</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Tokens, Bausteine und Seitenvorlagen für neue Seiten der Daten-WG Knowledge Kitchen.">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="assets/css/kitchen.css">
+<style>
+/* Nur für die Musterseite */
+.ds-sec { padding-top: 48px; }
+.ds-sec > .k-h2 { margin-bottom: 6px; }
+.ds-sec > .k-text { margin-bottom: 22px; }
+.ds-ex { border: 1px solid var(--k-rule); border-radius: var(--k-radius-lg); margin-top: 26px; overflow: hidden; }
+.ds-ex-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--k-rule); background: var(--k-paper-2); }
+.ds-ex-head b { font-size: 15px; }
+.ds-ex-head span { font-size: 13px; color: var(--k-mute); }
+.ds-ex-head code { font-size: 12px; }
+.ds-demo { padding: 24px 22px; }
+.ds-demo.ds-pad0 { padding: 0; }
+.ds-ex > details { border-top: 1px solid var(--k-rule); }
+.ds-ex > details > summary { cursor: pointer; padding: 10px 18px; font-size: 13.5px; font-weight: 650; color: var(--k-accent); display: flex; justify-content: space-between; align-items: center; }
+.ds-ex > details > summary button { font-size: 12.5px; font-weight: 650; border: 1px solid var(--k-rule); background: var(--k-paper); border-radius: 100px; padding: 3px 12px; cursor: pointer; }
+.ds-ex > details > summary button:hover { border-color: var(--k-accent); color: var(--k-accent); }
+.ds-ex > details > pre { margin: 0 18px 16px; max-height: 360px; }
+.ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.ds-sw { border: 1px solid var(--k-rule); border-radius: 12px; overflow: hidden; background: var(--k-paper); }
+.ds-sw i { display: block; height: 64px; border-bottom: 1px solid var(--k-rule); }
+.ds-sw div { padding: 9px 12px 11px; font-size: 13px; line-height: 1.4; }
+.ds-sw b { display: block; font-family: var(--k-mono); font-size: 12px; }
+.ds-sw span { color: var(--k-mute); display: block; }
+.ds-sw em { font-style: normal; font-size: 11.5px; color: var(--k-ink-2); }
+.ds-type > div { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--k-rule); }
+.ds-type code { font-size: 12px; }
+.ds-space { display: flex; flex-direction: column; gap: 8px; }
+.ds-space div { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+.ds-space i { display: block; height: 14px; background: var(--k-accent); border-radius: 2px; }
+.ds-space code { width: 110px; }
+.ds-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ds-rules ul { padding-left: 1.2em; color: var(--k-ink-2); font-size: 15px; }
+.ds-rules li + li { margin-top: 6px; }
+@media (max-width: 760px) { .ds-type > div { grid-template-columns: 1fr; gap: 4px; } .ds-rules { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="k">
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<a class="k-skip" href="#inhalt">Zum Inhalt</a>
+
+<header class="k-mast k-mast--hero">
+  <div class="k-wrap">
+    <span class="k-eyebrow">Designsystem · v1.0 · Dezember 2026</span>
+    <h1>Kitchen-<em>Stil</em></h1>
+    <p class="k-dek">Ein Baukasten für neue Seiten der Knowledge Kitchen: Farben, Schrift, Abstände und fertige Bausteine in einer CSS-Datei. Abgeleitet aus Startseite, Beiträgen, Doku und „Wer kocht hier?“. Jeder Baustein unten ist live und lässt sich als HTML kopieren.</p>
+    <div class="k-actions">
+      <a class="k-btn k-btn--primary" href="#seitentypen">Mit einer Vorlage starten</a>
+      <a class="k-btn" href="assets/css/kitchen.css">kitchen.css ansehen</a>
+    </div>
+  </div>
+</header>
+
+<nav class="k-tabs" aria-label="Abschnitte">
+  <div class="k-wrap">
+    <div class="k-tabs__list">
+      <a href="#einbinden">Einbinden</a>
+      <a href="#farben" style="--k-rc:var(--k-r-visual)">Farben</a>
+      <a href="#schrift" style="--k-rc:var(--k-r-ki)">Schrift</a>
+      <a href="#raster" style="--k-rc:var(--k-r-fabric)">Raster</a>
+      <a href="#bausteine" style="--k-rc:var(--k-r-pbi)">Bausteine</a>
+      <a href="#seitentypen" style="--k-rc:var(--k-r-storys)">Seitentypen</a>
+      <a href="#story" style="--k-rc:var(--k-r-strategie)">Story</a>
+      <a href="#regeln" style="--k-rc:var(--k-r-community)">Regeln</a>
+    </div>
+  </div>
+</nav>
+
+<main id="inhalt" class="k-wrap k-main">
+
+<!-- ================================================================ Einbinden -->
+<section class="ds-sec" id="einbinden">
+  <span class="k-eyebrow">Start</span>
+  <h2 class="k-h2">Einbinden</h2>
+  <p class="k-text">Drei Zeilen im Kopf, eine Klasse am <code>body</code>. Alle Tokens heißen <code>--k-*</code>, alle Klassen <code>.k-*</code>. Deshalb lässt sich die Datei auch in bestehende Seiten holen, ohne dort etwas zu verschieben. In Unterordnern den Pfad mit <code>../</code> anpassen.</p>
+  <pre class="k-code"><code><span class="c">&lt;!-- im &lt;head&gt; --&gt;</span>
+&lt;link rel="stylesheet" href="assets/fonts/geist/geist.css"&gt;
+&lt;link rel="stylesheet" href="assets/css/kitchen.css"&gt;
+
+<span class="c">&lt;!-- body: hell (Standard) oder dunkel für Datenstorys --&gt;</span>
+&lt;body class="k"&gt;
+&lt;body class="k" data-k-theme="story"&gt;
+
+<span class="c">&lt;!-- direkt danach: Navigation und Footer der Website --&gt;</span>
+&lt;script src="assets/js/site-chrome.js" data-chrome="full"&gt;&lt;/script&gt;</code></pre>
+  <div class="k-note k-note--info" style="margin-top:16px"><b>Ressortfarbe pro Abschnitt</b>Viele Bausteine (Block-Kopf, Kicker, Badge, Kennzahl, Aufzählungszeichen) nehmen die Farbe aus <code>--k-rc</code>. Setze sie an einem Elternelement, zum Beispiel <code>style="--k-rc:var(--k-r-fabric)"</code>. Ohne Angabe gilt Kitchen-Grün.</div>
+</section>
+
+<!-- ================================================================ Farben -->
+<section class="ds-sec" id="farben">
+  <span class="k-eyebrow">Grundlagen</span>
+  <h2 class="k-h2">Farben</h2>
+  <p class="k-text">Weißes Papier, fast schwarze Schrift, Kitchen-Grün als einzige Akzentfarbe. Gelb ist das Highlight und steht nur auf dunklem Grund. Die sieben Ressortfarben ordnen Inhalte den Themen der Startseite zu.</p>
+  <h3 class="k-h4" style="margin:8px 0 12px">Marke und Flächen</h3>
+  <div class="ds-swatches" data-tokens="paper:Hintergrund|paper-2:Fläche, Kartenrand|paper-3:Fläche dunkler|ink:Schrift|ink-2:Fließtext|mute:Meta, Hilfstext|rule:Linien|rule-strong:Linien betont|accent:Links, aktiv|accent-mid:Verlauf Mitte|accent-deep:Farbkopf|night:Topbar|yel:Highlight auf Dunkel|band:Dunkles Band"></div>
+  <h3 class="k-h4" style="margin:26px 0 12px">Ressorts</h3>
+  <div class="ds-swatches" data-tokens="r-ki:KI & Agents|r-storys:Datenstorys|r-visual:Visualisierung & Finance|r-fabric:Fabric|r-pbi:Power BI & DAX|r-strategie:Strategie & Governance|r-community:Community & Events"></div>
+  <h3 class="k-h4" style="margin:26px 0 12px">Status und IBCS</h3>
+  <div class="ds-swatches" data-tokens="ok:Erfolg, positiv|info:Hinweis|warn:Achtung|bad:Fehler, negativ|ac:IBCS Ist (AC)|py:IBCS Vorjahr (PY)"></div>
+  <p class="k-small" style="margin-top:14px">Alle Text- und Ressortfarben erreichen mindestens 4,5:1 Kontrast auf Weiß bzw. mit weißer Schrift. Visualisierung und Community sind dafür minimal dunkler als bisher auf der Startseite.</p>
+</section>
+
+<!-- ================================================================ Schrift -->
+<section class="ds-sec" id="schrift" style="--k-rc:var(--k-r-ki)">
+  <span class="k-eyebrow">Grundlagen</span>
+  <h2 class="k-h2">Schrift</h2>
+  <p class="k-text">Eine Familie: <strong>Geist</strong>, selbst gehostet. Hierarchie entsteht über Gewicht (550 bis 800) und enge Laufweite, nicht über eine zweite Schrift. <strong>JetBrains Mono</strong> nur für Code und Befehle. Keine Serifen, keine Kursiven als Auszeichnung.</p>
+  <div class="ds-type">
+    <div><code>.k-display</code><span class="k-display">Daten <span class="k-hi">kochen</span></span></div>
+    <div><code>.k-h1</code><span class="k-h1">Seitentitel im Farbkopf</span></div>
+    <div><code>.k-h2</code><span class="k-h2" style="margin:0">Abschnittsüberschrift</span></div>
+    <div><code>.k-h3</code><span class="k-h3">Überschrift in Karte oder Eintrag</span></div>
+    <div><code>.k-h4</code><span class="k-h4">Kleine Überschrift</span></div>
+    <div><code>.k-lead</code><span class="k-lead">Einleitender Absatz, etwas größer, für den ersten Satz unter dem Titel.</span></div>
+    <div><code>.k-text</code><span class="k-text">Fließtext in Grau 2, höchstens 68 Zeichen breit, damit er sich gut lesen lässt.</span></div>
+    <div><code>.k-eyebrow</code><span class="k-eyebrow">Dachzeile in Versalien</span></div>
+    <div><code>.k-small</code><span class="k-small">Meta, Quellen, Stand 21.12.2026</span></div>
+    <div><code>code</code><span><code>dwg build --pbip</code></span></div>
+  </div>
+</section>
+
+<!-- ================================================================ Raster -->
+<section class="ds-sec" id="raster" style="--k-rc:var(--k-r-fabric)">
+  <span class="k-eyebrow">Grundlagen</span>
+  <h2 class="k-h2">Raster, Abstände, Formen</h2>
+  <p class="k-text">Abstände im 4er-Raster. Seitenbreite 1260 px für Übersichten, 1060 px für Profil- und Werkzeugseiten, 740 px Textspalte für Beiträge. Ecken 6, 10 und 14 px, Buttons und Pillen ganz rund.</p>
+  <div class="k-grid k-grid--2">
+    <div class="ds-space" data-space="s1 s2 s3 s4 s5 s6 s7 s8"></div>
+    <div class="k-stack">
+      <div class="k-card" style="border-radius:var(--k-radius-sm)"><code>--k-radius-sm</code> 6 px · Bilder, Block-Köpfe</div>
+      <div class="k-card" style="border-radius:var(--k-radius)"><code>--k-radius</code> 10 px · Hinweise, Tabellen, Code</div>
+      <div class="k-card"><code>--k-radius-lg</code> 14 px · Karten, Abbildungen</div>
+      <div class="k-card" style="border-radius:var(--k-radius-pill)"><code>--k-radius-pill</code> · Buttons, Pillen</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ Bausteine -->
+<section class="ds-sec" id="bausteine" style="--k-rc:var(--k-r-pbi)">
+  <span class="k-eyebrow">Bausteine</span>
+  <h2 class="k-h2">Bausteine zum Kopieren</h2>
+  <p class="k-text">Jeder Baustein ist live. Unter „HTML“ steht genau der Code, der ihn erzeugt.</p>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Farbkopf</b><span><code>.k-mast</code> · Varianten <code>--hero</code>, <code>--product</code></span></div>
+  <div class="ds-demo ds-pad0">
+<header class="k-mast">
+  <div class="k-wrap">
+    <div class="k-mast__row">
+      <div>
+        <span class="k-eyebrow">Doku</span>
+        <h1>Doku und <em>Anleitungen</em></h1>
+        <p class="k-dek">Ein Satz, worum es auf dieser Seite geht, und für wen sie gedacht ist.</p>
+      </div>
+      <nav class="k-lang" aria-label="Sprache"><a href="#" aria-current="true">DE</a><a href="#">EN</a></nav>
+    </div>
+  </div>
+</header>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Farbkopf Produkt</b><span>Für Werkzeugseiten in Ressortfarbe</span></div>
+  <div class="ds-demo ds-pad0">
+<header class="k-mast k-mast--product" style="--k-rc:var(--k-r-visual)">
+  <div class="k-wrap">
+    <span class="k-eyebrow">Power-BI-Visual · Version 1.62</span>
+    <h1>ChartKitchen <em>byDatenWG</em></h1>
+    <p class="k-dek">14 Diagramm-Modi in einem Visual, mit IBCS-Notation.</p>
+    <div class="k-actions">
+      <a class="k-btn k-btn--primary" href="#">Schnellstart</a>
+      <a class="k-btn" href="#">Dokumentation</a>
+    </div>
+  </div>
+</header>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Reiterleiste</b><span><code>.k-tabs</code> · klebt oben, Unterstrich in Ressortfarbe</span></div>
+  <div class="ds-demo ds-pad0">
+<nav class="k-tabs" style="position:static" aria-label="Abschnitte">
+  <div class="k-wrap">
+    <div class="k-tabs__list">
+      <a href="#" class="on" style="--k-rc:#111">Start</a>
+      <a href="#" style="--k-rc:var(--k-r-ki)">KI</a>
+      <a href="#" style="--k-rc:var(--k-r-fabric)">Fabric</a>
+      <a href="#" style="--k-rc:var(--k-r-pbi)">Power BI</a>
+    </div>
+    <div class="k-seg" style="align-self:center"><button class="on">Alle</button><button>Folgen</button><button>Tools</button></div>
+  </div>
+</nav>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Ressort-Block mit Einträgen</b><span><code>.k-block-head</code>, <code>.k-item</code></span></div>
+  <div class="ds-demo">
+<section class="k-block" style="--k-rc:var(--k-r-fabric);padding-top:0">
+  <div class="k-block-head"><h2>Fabric</h2><a href="#">Alle 24 ›</a></div>
+  <p class="k-sub">Ein Satz zum Ressort.</p>
+  <ul class="k-items">
+    <li class="k-item">
+      <div>
+        <span class="k-kicker">Einstieg · Doku</span>
+        <h3 class="k-hl"><a href="#">Fabric Apps im Heimrevier von Power BI</a></h3>
+        <p class="k-teaser">Was Fabric Apps für Vertrieb und Finance taugen, und wo Power BI weiter vorn liegt.</p>
+        <ul class="k-chips">
+          <li><a class="k-chip" href="#" style="--k-rc:#1B7F8C"><span class="k-badge">Start</span>Schnellstart</a></li>
+          <li><a class="k-chip" href="#" style="--k-rc:var(--k-r-visual)"><span class="k-badge">Doku</span>Dokumentation</a></li>
+        </ul>
+      </div>
+      <div class="k-pic"><img src="assets/start/shots/post-fabric-apps.webp" alt=""></div>
+    </li>
+    <li class="k-item k-item--nopic">
+      <div>
+        <span class="k-kicker">Beitrag</span>
+        <h3 class="k-hl"><a href="#">Eintrag ohne Bild</a></h3>
+        <p class="k-teaser">Mit <code>.k-item--nopic</code> nimmt der Text die ganze Breite.</p>
+        <div class="k-meta"><span>Michael Tenner</span><span>Dezember 2026</span><span>6 min</span></div>
+      </div>
+    </li>
+  </ul>
+</section>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Teaser in Spalten</b><span><code>.k-cols</code>, <code>.k-teaser-card</code></span></div>
+  <div class="ds-demo">
+<div class="k-cols" style="--k-cols:3">
+  <a class="k-teaser-card" href="#" style="--k-rc:var(--k-r-ki)">
+    <div class="k-pic"><img src="assets/start/shots/p-ki-entwicklung-zehn-tage.webp" alt=""></div>
+    <span class="k-kicker">KI-Skill</span>
+    <span class="k-hl" style="font-size:1.15rem">Großer Teaser links</span>
+    <p class="k-teaser k-clamp3">Erste Spalte darf größer sein. Text wird nach drei Zeilen gekürzt.</p>
+  </a>
+  <a class="k-teaser-card" href="#" style="--k-rc:var(--k-r-storys)">
+    <span class="k-kicker">Datenstory</span>
+    <span class="k-hl">Zweiter Teaser ohne Bild</span>
+    <p class="k-teaser">Kurz und knapp.</p>
+  </a>
+  <a class="k-teaser-card" href="#" style="--k-rc:var(--k-r-community)">
+    <span class="k-kicker">Event</span>
+    <span class="k-hl">Dritter Teaser</span>
+    <div class="k-meta"><span>Talk</span><span>5. Dezember 2026</span></div>
+  </a>
+</div>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Karten</b><span><code>.k-card</code> · <code>--soft</code>, <code>--top</code></span></div>
+  <div class="ds-demo">
+<div class="k-grid k-grid--3">
+  <a class="k-card" href="#">
+    <span class="k-eyebrow">Werkzeug</span>
+    <h3 class="k-h4">MockupKitchen</h3>
+    <p>Berichte und Apps im Browser skizzieren.</p>
+    <span class="k-go">Öffnen →</span>
+  </a>
+  <div class="k-card k-card--soft">
+    <h3 class="k-h4">Ruhige Karte</h3>
+    <p>Fläche statt Rahmen, für Nebeninhalte.</p>
+  </div>
+  <div class="k-card k-card--top" style="--k-rc:var(--k-r-storys)">
+    <h3 class="k-h4">Karte mit Farbkante</h3>
+    <p>Die Kante zeigt das Ressort.</p>
+  </div>
+</div>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Kennzahlen</b><span><code>.k-facts</code>, <code>.k-bigstat</code></span></div>
+  <div class="ds-demo">
+<div class="k-facts">
+  <div class="k-fact"><b>188</b><span>Folgen im Kanal</span></div>
+  <div class="k-fact"><b>18</b><span>Tools und Visuals</span></div>
+  <div class="k-fact" style="--k-rc:var(--k-r-storys)"><b>13</b><span>Datenstorys</span></div>
+  <div class="k-fact" style="--k-rc:var(--k-r-community)"><b>6</b><span>Talks 2026</span></div>
+</div>
+<div class="k-bigstat">
+  <b>−37 %</b>
+  <p><strong>Weniger Klicks bis zum Bericht.</strong> Eine große Zahl mit einem Satz Einordnung, für die zentrale Aussage eines Beitrags.</p>
+</div>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Buttons, Pillen, Tags</b><span><code>.k-btn</code>, <code>.k-chip</code>, <code>.k-badge</code>, <code>.k-tag</code></span></div>
+  <div class="ds-demo">
+<div class="k-actions">
+  <a class="k-btn k-btn--accent" href="#">Hauptaktion auf Weiß</a>
+  <a class="k-btn" href="#">Zweite Aktion</a>
+  <a class="k-btn k-btn--small" href="#">Klein</a>
+  <span class="k-tag">Fabric</span>
+  <span class="k-tag" style="--k-rc:var(--k-r-visual)">IBCS</span>
+  <span class="k-badge" style="--k-rc:var(--k-r-ki)">Neu</span>
+</div>
+<div class="k-band" style="margin-top:18px">
+  <span class="k-eyebrow">Auf dunklem Grund</span>
+  <div class="k-actions">
+    <a class="k-btn k-btn--primary" href="#">Gelb nur hier</a>
+    <a class="k-btn" href="#">Zweite Aktion</a>
+  </div>
+</div>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Hinweise</b><span><code>.k-note</code> · <code>--info</code>, <code>--ok</code>, <code>--warn</code>, <code>--bad</code></span></div>
+  <div class="ds-demo">
+<div class="k-grid k-grid--2">
+  <div class="k-note"><b>Gut zu wissen</b>Standard in Kitchen-Grün.</div>
+  <div class="k-note k-note--info"><b>Hinweis</b>Für Erklärungen am Rand.</div>
+  <div class="k-note k-note--ok"><b>Geschafft</b>Für Bestätigungen und Ergebnisse.</div>
+  <div class="k-note k-note--warn"><b>Achtung</b>Für Vorschau, Beta, Einschränkungen.</div>
+</div>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Schritte und Zeitleiste</b><span><code>.k-steps</code>, <code>.k-path</code></span></div>
+  <div class="ds-demo">
+<div class="k-grid k-grid--2">
+  <ol class="k-steps">
+    <li><div><h3>Visual importieren</h3><p>pbiviz-Datei in Power BI Desktop laden.</p></div></li>
+    <li><div><h3>Felder zuordnen</h3><p>Ist, Plan und Vorjahr in die Rollen ziehen.</p></div></li>
+    <li><div><h3>Modus wählen</h3><p>Einer von 14 Diagramm-Modi.</p></div></li>
+  </ol>
+  <ul class="k-path">
+    <li><b>2019</b>Erste Power-BI-Berichte im Controlling.</li>
+    <li><b>2023</b>Daten-WG gegründet.</li>
+    <li><b>Heute</b>Knowledge Kitchen als offene Werkstatt.</li>
+  </ul>
+</div>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Tabelle</b><span><code>.k-table-wrap</code> + <code>.k-table</code>, Zahlen mit <code>.num</code></span></div>
+  <div class="ds-demo">
+<div class="k-table-wrap">
+  <table class="k-table">
+    <thead><tr><th>Werkzeug</th><th>Wofür</th><th class="num">Version</th></tr></thead>
+    <tbody>
+      <tr><td>ChartKitchen</td><td>IBCS-Charts als Custom Visual</td><td class="num">1.62.0</td></tr>
+      <tr><td>P&amp;L Statement</td><td>GuV als Visual</td><td class="num">0.9.4</td></tr>
+      <tr><td>dwg cli</td><td>App und Bericht aus einer Spec</td><td class="num">0.2.0</td></tr>
+    </tbody>
+  </table>
+</div>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Fließtext</b><span><code>.k-prose</code> · für Beiträge und Doku</span></div>
+  <div class="ds-demo">
+<article class="k-prose" style="--k-rc:var(--k-r-fabric)">
+  <h2>Warum Fabric Apps?</h2>
+  <p>Fließtext steht in Grau 2 und wird nie breiter als 68 Zeichen. <strong>Fett</strong> hebt Kernaussagen hervor, <a href="#">Links</a> sind grün und unterstrichen.</p>
+  <ul>
+    <li>Aufzählungen nehmen die Ressortfarbe</li>
+    <li>Kurze Punkte, ein Gedanke pro Zeile</li>
+  </ul>
+  <blockquote>Ein Zitat oder die Kernaussage des Abschnitts.</blockquote>
+  <h3>Zwischenüberschrift</h3>
+  <p>Code im Text wie <code>EVALUATE</code> bekommt eine leichte Fläche.</p>
+  <pre class="k-code"><code><span class="c">// Code-Block</span>
+<span class="k">npx</span> dwg build <span class="s">"specs/meine.json"</span> --pbip</code></pre>
+</article>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>Abbildung</b><span><code>.k-figure</code></span></div>
+  <div class="ds-demo">
+<figure class="k-figure" style="max-width:560px">
+  <div><img src="assets/start/covers/p-dwg-plugin-post.webp" alt="Screenshot des dwg-Plugins"></div>
+  <figcaption><b>Abbildung 1.</b> Bildunterschrift mit Quelle oder Stand.</figcaption>
+</figure>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>FAQ</b><span><code>.k-faq</code> mit <code>details</code></span></div>
+  <div class="ds-demo">
+<div class="k-faq">
+  <details open><summary>Kostet das etwas?</summary><p>Nein, alle Werkzeuge sind frei nutzbar.</p></details>
+  <details><summary>Läuft das ohne Internet?</summary><p>Ja, alles läuft lokal.</p></details>
+</div>
+  </div></div>
+
+  <div class="ds-ex"><div class="ds-ex-head"><b>IBCS-Notation</b><span><code>.k-notation</code>, <code>.k-sw</code>, <code>.k-pos</code>/<code>.k-neg</code></span></div>
+  <div class="ds-demo">
+<div class="k-notation">
+  <div><span class="k-sw k-sw--ac"></span><strong>AC · Ist</strong>Ausgefüllt, dunkelgrau.</div>
+  <div><span class="k-sw k-sw--py"></span><strong>PY · Vorjahr</strong>Ausgefüllt, hellgrau.</div>
+  <div><span class="k-sw k-sw--pl"></span><strong>PL · Plan</strong>Umrandet.</div>
+  <div><span class="k-sw k-sw--fc"></span><strong>FC · Forecast</strong>Schraffiert.</div>
+</div>
+<p class="k-text" style="margin-top:12px">Abweichung: <b class="k-pos">+4,2 %</b> zum Plan, <b class="k-neg">−1,8 %</b> zum Vorjahr.</p>
+  </div></div>
+</section>
+
+<!-- ================================================================ Seitentypen -->
+<section class="ds-sec" id="seitentypen" style="--k-rc:var(--k-r-storys)">
+  <span class="k-eyebrow">Seitentypen</span>
+  <h2 class="k-h2">Mit einer Vorlage starten</h2>
+  <p class="k-text">Für fast jede neue Seite passt eine der drei Vorlagen. Datei kopieren, umbenennen, Texte ersetzen, <code>noindex</code> entfernen, in <code>sitemap-seiten.xml</code> und gegebenenfalls in den Startseiten-Feed aufnehmen.</p>
+  <div class="k-grid k-grid--3">
+    <a class="k-card k-card--top" href="vorlage-uebersicht.html" style="--k-rc:var(--k-accent)">
+      <span class="k-eyebrow">Vorlage 1</span>
+      <h3 class="k-h3">Übersicht</h3>
+      <p>Farbkopf, Reiterleiste, Ressort-Blöcke mit Einträgen. Für Sammelseiten wie Doku, Beiträge, Lernen.</p>
+      <span class="k-go">vorlage-uebersicht.html →</span>
+    </a>
+    <a class="k-card k-card--top" href="vorlage-beitrag.html" style="--k-rc:var(--k-r-fabric)">
+      <span class="k-eyebrow">Vorlage 2</span>
+      <h3 class="k-h3">Beitrag</h3>
+      <p>Kopf mit Dachzeile, Lesespalte mit Bildern, Kennzahl, Quellen und weiterführenden Links.</p>
+      <span class="k-go">vorlage-beitrag.html →</span>
+    </a>
+    <a class="k-card k-card--top" href="vorlage-werkzeug.html" style="--k-rc:var(--k-r-visual)">
+      <span class="k-eyebrow">Vorlage 3</span>
+      <h3 class="k-h3">Werkzeug und Doku</h3>
+      <p>Produktkopf, Kennzahlen, Schritte, Inhaltsverzeichnis links, Tabellen, FAQ.</p>
+      <span class="k-go">vorlage-werkzeug.html →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================================================================ Story -->
+<section class="ds-sec" id="story" style="--k-rc:var(--k-r-strategie)">
+  <span class="k-eyebrow">Thema</span>
+  <h2 class="k-h2">Story-Thema (dunkel)</h2>
+  <p class="k-text">Für Datenstorys und Scrollytelling: <code>data-k-theme="story"</code> am <code>body</code> oder an einem Abschnitt. Dieselben Token-Namen, dieselben Bausteine, nur dunkel. Navigation dort mit <code>data-chrome="mini"</code>.</p>
+  <div class="ds-ex"><div class="ds-ex-head"><b>Story-Kopf und Schritt-Karte</b><span><code>.k-story-hero</code>, <code>.k-story-step</code></span></div>
+  <div class="ds-demo ds-pad0">
+<div data-k-theme="story" style="background:var(--k-paper);color:var(--k-ink)">
+  <div class="k-story-hero" style="min-height:0;padding:56px 24px">
+    <div>
+      <span class="k-eyebrow">Zweite Erde gesucht · NASA Exoplanet Archive</span>
+      <h1>6.470 Welten.<br><em>33 Kandidaten.</em></h1>
+      <p>Ein Absatz, der in die Geschichte einführt. Zahlen fett, Quelle unten in Mono.</p>
+    </div>
+  </div>
+  <div style="padding:0 24px 40px;display:grid;gap:16px;justify-items:start">
+    <div class="k-story-step"><span class="k-big">4,2 Lj</span>Die <b>nächste Kandidatin</b> liegt näher, als man denkt.</div>
+    <div class="k-actions"><a class="k-btn k-btn--primary" href="#">Weiterlesen</a><a class="k-btn" href="#">Zur Analyse</a></div>
+    <span class="k-source">Quelle: NASA Exoplanet Archive · Stand 12/2026</span>
+  </div>
+</div>
+  </div></div>
+</section>
+
+<!-- ================================================================ Regeln -->
+<section class="ds-sec" id="regeln" style="--k-rc:var(--k-r-community)">
+  <span class="k-eyebrow">Regeln</span>
+  <h2 class="k-h2">Kurz und verbindlich</h2>
+  <div class="ds-rules">
+    <div class="k-card k-card--top" style="--k-rc:var(--k-ok)">
+      <h3 class="k-h4" style="margin-bottom:10px">So machen wir es</h3>
+      <ul>
+        <li>Neue Seiten mit <code>kitchen.css</code> und einer Vorlage starten.</li>
+        <li>Farben nur über Tokens, Ressortfarbe über <code>--k-rc</code>.</li>
+        <li>Ein Farbkopf pro Seite, darunter weißes Papier.</li>
+        <li>Gelb nur auf dunklem Grund: Farbkopf, Band, Hauptbutton.</li>
+        <li>Überschriften kräftig (700 bis 800) und eng gesetzt.</li>
+        <li>Text höchstens 68 Zeichen breit.</li>
+        <li>Eigenes CSS nur für das, was die Seite wirklich besonders macht, mit eigenem Präfix.</li>
+        <li>Navigation und Footer immer über <code>site-chrome.js</code>.</li>
+        <li>Deutsch und Englisch als Paar <code>seite.html</code> / <code>seite_en.html</code>.</li>
+      </ul>
+    </div>
+    <div class="k-card k-card--top" style="--k-rc:var(--k-bad)">
+      <h3 class="k-h4" style="margin-bottom:10px">Lassen wir weg</h3>
+      <ul>
+        <li>Serifenschriften, Kursive als Auszeichnung, Segoe-Fallbacks als Hauptschrift.</li>
+        <li>Terrakotta oder Navy als Akzent auf neuen Seiten (Terrakotta bleibt Ressortfarbe Visualisierung).</li>
+        <li>Cremefarbener Seitenhintergrund.</li>
+        <li>Gelbe Schrift auf Weiß.</li>
+        <li>Schriften, Skripte oder Styles von fremden Servern.</li>
+        <li>Neue <code>:root</code>-Variablen, die schon als <code>--k-*</code> existieren.</li>
+        <li>Schatten und Verläufe als Dekoration auf Karten.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var root = getComputedStyle(document.documentElement);
+  function hex(v) { return v.trim().toUpperCase(); }
+  // Farbfelder aus den Tokens
+  document.querySelectorAll('.ds-swatches').forEach(function (box) {
+    box.dataset.tokens.split('|').forEach(function (pair) {
+      var i = pair.indexOf(':'), t = pair.slice(0, i), use = pair.slice(i + 1);
+      var el = document.createElement('div'); el.className = 'ds-sw';
+      var sw = document.createElement('i'); sw.style.background = 'var(--k-' + t + ')';
+      var d = document.createElement('div');
+      var b = document.createElement('b'); b.textContent = '--k-' + t;
+      var s = document.createElement('span'); s.textContent = hex(root.getPropertyValue('--k-' + t));
+      var e = document.createElement('em'); e.textContent = use;
+      d.append(b, s, e); el.append(sw, d); box.append(el);
+    });
+  });
+  // Abstände
+  document.querySelectorAll('.ds-space').forEach(function (box) {
+    box.dataset.space.split(' ').forEach(function (t) {
+      var row = document.createElement('div');
+      var c = document.createElement('code'); c.textContent = '--k-' + t;
+      var bar = document.createElement('i'); bar.style.width = 'var(--k-' + t + ')';
+      var v = document.createElement('span'); v.textContent = root.getPropertyValue('--k-' + t).trim();
+      row.append(c, bar, v); box.append(row);
+    });
+  });
+  // HTML-Ansicht und Kopieren für jedes Beispiel
+  function clean(html) {
+    var lines = html.replace(/^\n+|\s+$/g, '').split('\n');
+    var ind = Math.min.apply(null, lines.filter(function (l) { return l.trim(); }).map(function (l) { return l.match(/^ */)[0].length; }));
+    return lines.map(function (l) { return l.slice(ind); }).join('\n');
+  }
+  document.querySelectorAll('.ds-ex').forEach(function (ex) {
+    var demo = ex.querySelector('.ds-demo'); if (!demo) return;
+    var src = clean(demo.innerHTML);
+    var det = document.createElement('details');
+    var sum = document.createElement('summary'); sum.textContent = 'HTML';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Kopieren';
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      (navigator.clipboard ? navigator.clipboard.writeText(src) : Promise.reject()).then(function () {
+        btn.textContent = 'Kopiert'; setTimeout(function () { btn.textContent = 'Kopieren'; }, 1400);
+      }, function () { det.open = true; });
+    });
+    sum.append(btn);
+    var pre = document.createElement('pre'); pre.className = 'k-code';
+    var code = document.createElement('code'); code.textContent = src; pre.append(code);
+    det.append(sum, pre); ex.append(det);
+  });
+  // Demo-Links nicht springen lassen
+  document.querySelectorAll('.ds-demo a[href="#"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
+  // Aktiven Reiter beim Scrollen markieren
+  var tabs = [].slice.call(document.querySelectorAll('body > nav.k-tabs .k-tabs__list a'));
+  var io = new IntersectionObserver(function (ents) {
+    ents.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      tabs.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('.ds-sec[id]').forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>

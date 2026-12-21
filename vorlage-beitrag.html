@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  VORLAGE Beitrag · Designsystem Kitchen-Stil (designsystem.html)
+  So wird daraus eine Seite:
+   1. Datei kopieren und umbenennen (englisches Gegenstück: name_en.html, lang="en").
+   2. Alle Texte in [eckigen Klammern] ersetzen, Titel, Beschreibung, canonical, og-Bild setzen.
+   3. Die Zeile mit robots/noindex löschen.
+   4. Seite in sitemap-seiten.xml eintragen; Beiträge zusätzlich in beitraege.html
+      (dann node scripts/build_start_feed.js für die Startseite).
+   5. Eigenes CSS nur im <style> unten, mit eigenem Präfix, keine neuen :root-Farben.
+-->
+<meta name="robots" content="noindex">
+<title>[Seitentitel] · Daten-WG Knowledge Kitchen</title>
+<meta name="description" content="[Ein bis zwei Sätze, worum es geht, höchstens 160 Zeichen.]">
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/[datei].html">
+<link rel="alternate" hreflang="de" href="https://datenwgknowledgekitchen.com/[datei].html">
+<link rel="alternate" hreflang="en" href="https://datenwgknowledgekitchen.com/[datei]_en.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[Seitentitel]">
+<meta property="og:description" content="[Beschreibung]">
+<meta property="og:image" content="https://datenwgknowledgekitchen.com/assets/start/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="assets/css/kitchen.css">
+<style>
+/* Nur was diese Seite besonders macht, mit eigenem Präfix. */
+</style>
+</head>
+<body class="k" style="--k-rc:var(--k-r-fabric)">
+<script src="assets/js/site-chrome.js" data-chrome="full"></script>
+<a class="k-skip" href="#inhalt">Zum Inhalt</a>
+
+<!-- Ressortfarbe des Beitrags oben am body: --k-r-ki, -storys, -visual, -fabric, -pbi, -strategie, -community -->
+<header class="k-mast">
+  <div class="k-wrap k-wrap--prose">
+    <div class="k-mast__row">
+      <span class="k-eyebrow">[Beitrag · Fabric]</span>
+      <nav class="k-lang" aria-label="Sprache"><a href="[datei].html" aria-current="true">DE</a><a href="[datei]_en.html" lang="en">EN</a></nav>
+    </div>
+    <h1>[Überschrift des Beitrags mit] <em>[Highlight]</em></h1>
+    <p class="k-dek">[Unterzeile: zwei Sätze, die sagen, warum sich das Lesen lohnt.]</p>
+    <div class="k-meta"><span>[Michael Tenner]</span><span>[21. Dezember 2026]</span><span>[7 min Lesezeit]</span></div>
+  </div>
+</header>
+
+<main id="inhalt" class="k-wrap k-wrap--prose k-main">
+  <article class="k-prose">
+    <p class="k-lead">[Einstieg: das Problem oder die Beobachtung in zwei, drei Sätzen.]</p>
+
+    <figure class="k-figure">
+      <div><img src="assets/start/shots/post-fabric-apps.webp" alt="[Was das Bild zeigt]" loading="lazy"></div>
+      <figcaption><b>Abbildung 1.</b> [Bildunterschrift, Quelle oder Stand.]</figcaption>
+    </figure>
+
+    <h2>[Erster Abschnitt]</h2>
+    <p>[Fließtext. <strong>Kernaussagen fett</strong>, <a href="[ziel].html">Links</a> im Text.]</p>
+    <ul>
+      <li>[Punkt eins]</li>
+      <li>[Punkt zwei]</li>
+    </ul>
+
+    <div class="k-bigstat"><b>[−37 %]</b><p><strong>[Kernaussage zur Zahl.]</strong> [Ein Satz Einordnung.]</p></div>
+
+    <h2>[Zweiter Abschnitt]</h2>
+    <p>[Fließtext.]</p>
+    <blockquote>[Zitat oder die wichtigste Erkenntnis.]</blockquote>
+    <h3>[Zwischenüberschrift]</h3>
+    <p>[Fließtext mit <code>Code</code> im Satz.]</p>
+    <pre class="k-code"><code>[Codeblock, falls nötig]</code></pre>
+
+    <div class="k-note"><b>[Zum Ausprobieren]</b>[Hinweis auf Werkzeug, Download oder Folge.]</div>
+
+    <h2>[Fazit]</h2>
+    <p>[Zwei, drei Sätze.]</p>
+
+    <div class="k-note k-note--info">
+      <b>Quellen</b>
+      <ul>
+        <li>[Quelle 1, mit Link]</li>
+        <li>[Quelle 2]</li>
+      </ul>
+    </div>
+
+    <div class="k-chips"><span class="k-tag">[Fabric]</span><span class="k-tag">[Power BI]</span></div>
+  </article>
+
+  <aside class="k-section">
+    <span class="k-eyebrow">Weiterlesen</span>
+    <div class="k-grid k-grid--2" style="margin-top:12px">
+      <a class="k-card" href="[ziel].html"><h3 class="k-h4">[Verwandter Beitrag]</h3><p>[Ein Satz.]</p></a>
+      <a class="k-card" href="[ziel].html"><h3 class="k-h4">[Passendes Werkzeug]</h3><p>[Ein Satz.]</p></a>
+    </div>
+  </aside>
+</main>
+</body>
+</html>
