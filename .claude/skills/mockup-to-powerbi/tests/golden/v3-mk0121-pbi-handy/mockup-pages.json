@@ -1,0 +1,20 @@
+{
+  "specHash": "97101a22",
+  "specName": "Lager und Bestände",
+  "addOnly": false,
+  "pages": [
+    {
+      "name": "Übersicht",
+      "dir": "Ubersicht"
+    },
+    {
+      "name": "Filter",
+      "dir": "Filter"
+    },
+    {
+      "name": "Details",
+      "dir": "Details"
+    }
+  ],
+  "stale": []
+}

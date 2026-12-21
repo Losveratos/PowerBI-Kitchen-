@@ -1,0 +1,12 @@
+{
+  "specHash": "84c3403c",
+  "specName": "Darstellungsvarianten-Testfall",
+  "addOnly": false,
+  "pages": [
+    {
+      "name": "Varianten",
+      "dir": "Varianten"
+    }
+  ],
+  "stale": []
+}

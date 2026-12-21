@@ -25,7 +25,7 @@ Ziel-Reihenfolge: Übersicht · Detail. Die Buttons heißen auf jeder Seite `chr
 > `pbir visuals action --target` schreibt den Text 1:1 in `navigationSection`. Springt ein Button in Desktop nicht, den internen Seitennamen aus `definition/pages/<ordner>/page.json` (`name`) als `--target` setzen:
 
 ```bash
-pbir cat "Test.Report/Übersicht.Page" | head -5   # interner name
+pbir cat 'Test.Report/Übersicht.Page' | head -5   # interner name
 ```
 
 ## Drill-through

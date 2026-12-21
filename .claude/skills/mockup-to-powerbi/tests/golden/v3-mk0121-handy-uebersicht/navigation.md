@@ -31,7 +31,7 @@ Ziel-Reihenfolge: Übersicht · Verlauf · Produkte. Die Buttons heißen auf jed
 > `pbir visuals action --target` schreibt den Text 1:1 in `navigationSection`. Springt ein Button in Desktop nicht, den internen Seitennamen aus `definition/pages/<ordner>/page.json` (`name`) als `--target` setzen:
 
 ```bash
-pbir cat "Test.Report/Übersicht.Page" | head -5   # interner name
+pbir cat 'Test.Report/Übersicht.Page' | head -5   # interner name
 ```
 
 ## Drill-through
@@ -44,45 +44,45 @@ Filter-Modus `burger` (Overlay per Burger-Button). Lesezeichen erfassen **nur di
 
 ```bash
 # Seite Übersicht
-pbir add bookmark "Test.Report" "Filter öffnen · Übersicht" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Filter öffnen · Übersicht" "chrome_filter_bg" "chrome_filter_title" "chrome_filter_close"
-pbir add bookmark "Test.Report" "Filter schließen · Übersicht" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Filter schließen · Übersicht" "chrome_filter_bg" "chrome_filter_title" "chrome_filter_close"
+pbir add bookmark Test.Report 'Filter öffnen · Übersicht' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Filter öffnen · Übersicht' chrome_filter_bg chrome_filter_title chrome_filter_close
+pbir add bookmark Test.Report 'Filter schließen · Übersicht' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Filter schließen · Übersicht' chrome_filter_bg chrome_filter_title chrome_filter_close
 #   Grundzustand: Panel ausgeblendet
-pbir visuals hide "Test.Report/Übersicht.Page/chrome_filter_bg.Visual"
-pbir visuals hide "Test.Report/Übersicht.Page/chrome_filter_title.Visual"
-pbir visuals hide "Test.Report/Übersicht.Page/chrome_filter_close.Visual"
-pbir visuals action "Test.Report/Übersicht.Page/chrome_burger.Visual" --type Bookmark --target "Filter öffnen · Übersicht"
-pbir visuals action "Test.Report/Übersicht.Page/chrome_filter_close.Visual" --type Bookmark --target "Filter schließen · Übersicht"
+pbir visuals hide 'Test.Report/Übersicht.Page/chrome_filter_bg.Visual'
+pbir visuals hide 'Test.Report/Übersicht.Page/chrome_filter_title.Visual'
+pbir visuals hide 'Test.Report/Übersicht.Page/chrome_filter_close.Visual'
+pbir visuals action 'Test.Report/Übersicht.Page/chrome_burger.Visual' --type Bookmark --target 'Filter öffnen · Übersicht'
+pbir visuals action 'Test.Report/Übersicht.Page/chrome_filter_close.Visual' --type Bookmark --target 'Filter schließen · Übersicht'
 
 # Seite Verlauf
-pbir add bookmark "Test.Report" "Filter öffnen · Verlauf" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Filter öffnen · Verlauf" "chrome_filter_bg" "chrome_filter_title" "chrome_filter_close"
-pbir add bookmark "Test.Report" "Filter schließen · Verlauf" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Filter schließen · Verlauf" "chrome_filter_bg" "chrome_filter_title" "chrome_filter_close"
+pbir add bookmark Test.Report 'Filter öffnen · Verlauf' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Filter öffnen · Verlauf' chrome_filter_bg chrome_filter_title chrome_filter_close
+pbir add bookmark Test.Report 'Filter schließen · Verlauf' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Filter schließen · Verlauf' chrome_filter_bg chrome_filter_title chrome_filter_close
 #   Grundzustand: Panel ausgeblendet
-pbir visuals hide "Test.Report/Verlauf.Page/chrome_filter_bg.Visual"
-pbir visuals hide "Test.Report/Verlauf.Page/chrome_filter_title.Visual"
-pbir visuals hide "Test.Report/Verlauf.Page/chrome_filter_close.Visual"
-pbir visuals action "Test.Report/Verlauf.Page/chrome_burger.Visual" --type Bookmark --target "Filter öffnen · Verlauf"
-pbir visuals action "Test.Report/Verlauf.Page/chrome_filter_close.Visual" --type Bookmark --target "Filter schließen · Verlauf"
+pbir visuals hide Test.Report/Verlauf.Page/chrome_filter_bg.Visual
+pbir visuals hide Test.Report/Verlauf.Page/chrome_filter_title.Visual
+pbir visuals hide Test.Report/Verlauf.Page/chrome_filter_close.Visual
+pbir visuals action Test.Report/Verlauf.Page/chrome_burger.Visual --type Bookmark --target 'Filter öffnen · Verlauf'
+pbir visuals action Test.Report/Verlauf.Page/chrome_filter_close.Visual --type Bookmark --target 'Filter schließen · Verlauf'
 
 # Seite Produkte
-pbir add bookmark "Test.Report" "Filter öffnen · Produkte" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Filter öffnen · Produkte" "chrome_filter_bg" "chrome_filter_title" "chrome_filter_close"
-pbir add bookmark "Test.Report" "Filter schließen · Produkte" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Filter schließen · Produkte" "chrome_filter_bg" "chrome_filter_title" "chrome_filter_close"
+pbir add bookmark Test.Report 'Filter öffnen · Produkte' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Filter öffnen · Produkte' chrome_filter_bg chrome_filter_title chrome_filter_close
+pbir add bookmark Test.Report 'Filter schließen · Produkte' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Filter schließen · Produkte' chrome_filter_bg chrome_filter_title chrome_filter_close
 #   Grundzustand: Panel ausgeblendet
-pbir visuals hide "Test.Report/Produkte.Page/chrome_filter_bg.Visual"
-pbir visuals hide "Test.Report/Produkte.Page/chrome_filter_title.Visual"
-pbir visuals hide "Test.Report/Produkte.Page/chrome_filter_close.Visual"
-pbir visuals action "Test.Report/Produkte.Page/chrome_burger.Visual" --type Bookmark --target "Filter öffnen · Produkte"
-pbir visuals action "Test.Report/Produkte.Page/chrome_filter_close.Visual" --type Bookmark --target "Filter schließen · Produkte"
+pbir visuals hide Test.Report/Produkte.Page/chrome_filter_bg.Visual
+pbir visuals hide Test.Report/Produkte.Page/chrome_filter_title.Visual
+pbir visuals hide Test.Report/Produkte.Page/chrome_filter_close.Visual
+pbir visuals action Test.Report/Produkte.Page/chrome_burger.Visual --type Bookmark --target 'Filter öffnen · Produkte'
+pbir visuals action Test.Report/Produkte.Page/chrome_filter_close.Visual --type Bookmark --target 'Filter schließen · Produkte'
 
 ```
 
 ```bash
-pbir bookmarks list "Test.Report"
+pbir bookmarks list Test.Report
 ```
 
 > `pbir add bookmark` legt das Lesezeichen an; den **Zustand** füllt Power BI erst, wenn das Lesezeichen in Desktop einmal aktualisiert wird (Ansicht → Lesezeichen → … → Aktualisieren). Also: Report in Desktop öffnen, Panel sichtbar schalten, „Filter öffnen" aktualisieren; Panel ausblenden, „Filter schließen" aktualisieren. Das ist der einzige Schritt dieses Skills, der Desktop braucht.
@@ -97,14 +97,14 @@ Im Mockup als Chip-Zeile unter dem Kopfband. Power BI kennt keine gespeicherten 
 | Getränke | DimProduct.Category = Getränke |
 
 ```bash
-pbir add bookmark "Test.Report" "Nord 2026" --no-current-page
-pbir add bookmark "Test.Report" "Getränke" --no-current-page
-pbir visuals action "Test.Report/Übersicht.Page/chrome_chip_1.Visual" --type Bookmark --target "Nord 2026"
-pbir visuals action "Test.Report/Übersicht.Page/chrome_chip_2.Visual" --type Bookmark --target "Getränke"
-pbir visuals action "Test.Report/Verlauf.Page/chrome_chip_1.Visual" --type Bookmark --target "Nord 2026"
-pbir visuals action "Test.Report/Verlauf.Page/chrome_chip_2.Visual" --type Bookmark --target "Getränke"
-pbir visuals action "Test.Report/Produkte.Page/chrome_chip_1.Visual" --type Bookmark --target "Nord 2026"
-pbir visuals action "Test.Report/Produkte.Page/chrome_chip_2.Visual" --type Bookmark --target "Getränke"
+pbir add bookmark Test.Report 'Nord 2026' --no-current-page
+pbir add bookmark Test.Report 'Getränke' --no-current-page
+pbir visuals action 'Test.Report/Übersicht.Page/chrome_chip_1.Visual' --type Bookmark --target 'Nord 2026'
+pbir visuals action 'Test.Report/Übersicht.Page/chrome_chip_2.Visual' --type Bookmark --target 'Getränke'
+pbir visuals action Test.Report/Verlauf.Page/chrome_chip_1.Visual --type Bookmark --target 'Nord 2026'
+pbir visuals action Test.Report/Verlauf.Page/chrome_chip_2.Visual --type Bookmark --target 'Getränke'
+pbir visuals action Test.Report/Produkte.Page/chrome_chip_1.Visual --type Bookmark --target 'Nord 2026'
+pbir visuals action Test.Report/Produkte.Page/chrome_chip_2.Visual --type Bookmark --target 'Getränke'
 ```
 
 > Ist ein Filterfeld nur als Kurzname notiert (z. B. `Year` statt `DimDate.Year`), das Feld in Desktop zuordnen.

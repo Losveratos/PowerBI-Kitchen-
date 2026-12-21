@@ -21,7 +21,7 @@ Ziel-Reihenfolge: Übersicht. Die Buttons heißen auf jeder Seite `chrome_nav_1 
 > `pbir visuals action --target` schreibt den Text 1:1 in `navigationSection`. Springt ein Button in Desktop nicht, den internen Seitennamen aus `definition/pages/<ordner>/page.json` (`name`) als `--target` setzen:
 
 ```bash
-pbir cat "Test.Report/Übersicht.Page" | head -5   # interner name
+pbir cat 'Test.Report/Übersicht.Page' | head -5   # interner name
 ```
 
 ## Drill-through
@@ -42,12 +42,12 @@ Im Mockup als Chip-Zeile unter dem Kopfband. Power BI kennt keine gespeicherten 
 | Alle Regionen | DimDate.Year = 2026 |
 
 ```bash
-pbir add bookmark "Test.Report" "Nord 2026" --no-current-page
-pbir add bookmark "Test.Report" "Alle Regionen" --no-current-page
-pbir visuals action "Test.Report/Übersicht.Page/chrome_chip_1.Visual" --type Bookmark --target "Nord 2026"
-pbir visuals action "Test.Report/Übersicht.Page/chrome_chip_2.Visual" --type Bookmark --target "Alle Regionen"
-pbir visuals action "Test.Report/Übersicht · Ansicht 2.Page/chrome_chip_1.Visual" --type Bookmark --target "Nord 2026"
-pbir visuals action "Test.Report/Übersicht · Ansicht 2.Page/chrome_chip_2.Visual" --type Bookmark --target "Alle Regionen"
+pbir add bookmark Test.Report 'Nord 2026' --no-current-page
+pbir add bookmark Test.Report 'Alle Regionen' --no-current-page
+pbir visuals action 'Test.Report/Übersicht.Page/chrome_chip_1.Visual' --type Bookmark --target 'Nord 2026'
+pbir visuals action 'Test.Report/Übersicht.Page/chrome_chip_2.Visual' --type Bookmark --target 'Alle Regionen'
+pbir visuals action 'Test.Report/Übersicht · Ansicht 2.Page/chrome_chip_1.Visual' --type Bookmark --target 'Nord 2026'
+pbir visuals action 'Test.Report/Übersicht · Ansicht 2.Page/chrome_chip_2.Visual' --type Bookmark --target 'Alle Regionen'
 ```
 
 > Ist ein Filterfeld nur als Kurzname notiert (z. B. `Year` statt `DimDate.Year`), das Feld in Desktop zuordnen.
@@ -62,12 +62,12 @@ Im Mockup schaltet ein Schalter im Kopfband zwischen Ansichten derselben Seite. 
 | a6dndwl | Ansicht 2 | Übersicht · Ansicht 2 | Ansicht · Übersicht · Ansicht 2 |
 
 ```bash
-pbir add bookmark "Test.Report" "Ansicht · Übersicht" --no-data --no-display
-pbir bookmarks page "Test.Report" "Ansicht · Übersicht" "Übersicht"
-pbir add bookmark "Test.Report" "Ansicht · Übersicht · Ansicht 2" --no-data --no-display
-pbir bookmarks page "Test.Report" "Ansicht · Übersicht · Ansicht 2" "Übersicht · Ansicht 2"
-pbir visuals action "Test.Report/Übersicht.Page/chrome_view_2.Visual" --type Bookmark --target "Ansicht · Übersicht · Ansicht 2"
-pbir visuals action "Test.Report/Übersicht · Ansicht 2.Page/chrome_view_1.Visual" --type Bookmark --target "Ansicht · Übersicht"
+pbir add bookmark Test.Report 'Ansicht · Übersicht' --no-data --no-display
+pbir bookmarks page Test.Report 'Ansicht · Übersicht' 'Übersicht'
+pbir add bookmark Test.Report 'Ansicht · Übersicht · Ansicht 2' --no-data --no-display
+pbir bookmarks page Test.Report 'Ansicht · Übersicht · Ansicht 2' 'Übersicht · Ansicht 2'
+pbir visuals action 'Test.Report/Übersicht.Page/chrome_view_2.Visual' --type Bookmark --target 'Ansicht · Übersicht · Ansicht 2'
+pbir visuals action 'Test.Report/Übersicht · Ansicht 2.Page/chrome_view_1.Visual' --type Bookmark --target 'Ansicht · Übersicht'
 ```
 
 ## Visual-Wechsel (Schalter in der Kachel)
@@ -76,55 +76,55 @@ Jede Fassung ist ein eigenes Visual am selben Platz: `<id>` ist die im Mockup ge
 
 ```bash
 # Seite Übersicht · Kachel Umsatz AC/FC vs PL je Monat (mk_07s584h)
-pbir add bookmark "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht" "mk_07s584h" "mk_07s584h_v2" "mk_07s584h_v3" "mk_07s584h_sw1_1" "mk_07s584h_sw1_2" "mk_07s584h_sw1_3" "mk_07s584h_sw2_1" "mk_07s584h_sw2_2" "mk_07s584h_sw2_3" "mk_07s584h_sw3_1" "mk_07s584h_sw3_2" "mk_07s584h_sw3_3"
-pbir add bookmark "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht" "mk_07s584h" "mk_07s584h_v2" "mk_07s584h_v3" "mk_07s584h_sw1_1" "mk_07s584h_sw1_2" "mk_07s584h_sw1_3" "mk_07s584h_sw2_1" "mk_07s584h_sw2_2" "mk_07s584h_sw2_3" "mk_07s584h_sw3_1" "mk_07s584h_sw3_2" "mk_07s584h_sw3_3"
-pbir add bookmark "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht" "mk_07s584h" "mk_07s584h_v2" "mk_07s584h_v3" "mk_07s584h_sw1_1" "mk_07s584h_sw1_2" "mk_07s584h_sw1_3" "mk_07s584h_sw2_1" "mk_07s584h_sw2_2" "mk_07s584h_sw2_3" "mk_07s584h_sw3_1" "mk_07s584h_sw3_2" "mk_07s584h_sw3_3"
+pbir add bookmark Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht' mk_07s584h mk_07s584h_v2 mk_07s584h_v3 mk_07s584h_sw1_1 mk_07s584h_sw1_2 mk_07s584h_sw1_3 mk_07s584h_sw2_1 mk_07s584h_sw2_2 mk_07s584h_sw2_3 mk_07s584h_sw3_1 mk_07s584h_sw3_2 mk_07s584h_sw3_3
+pbir add bookmark Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht' mk_07s584h mk_07s584h_v2 mk_07s584h_v3 mk_07s584h_sw1_1 mk_07s584h_sw1_2 mk_07s584h_sw1_3 mk_07s584h_sw2_1 mk_07s584h_sw2_2 mk_07s584h_sw2_3 mk_07s584h_sw3_1 mk_07s584h_sw3_2 mk_07s584h_sw3_3
+pbir add bookmark Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht' mk_07s584h mk_07s584h_v2 mk_07s584h_v3 mk_07s584h_sw1_1 mk_07s584h_sw1_2 mk_07s584h_sw1_3 mk_07s584h_sw2_1 mk_07s584h_sw2_2 mk_07s584h_sw2_3 mk_07s584h_sw3_1 mk_07s584h_sw3_2 mk_07s584h_sw3_3
 #   Grundzustand: gezeigte Fassung und ihr Schaltersatz sichtbar
-pbir visuals hide "Test.Report/Übersicht.Page/mk_07s584h_v2.Visual"
-pbir visuals hide "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual"
-pbir visuals hide "Test.Report/Übersicht.Page/mk_07s584h_sw2_2.Visual"
-pbir visuals hide "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual"
-pbir visuals hide "Test.Report/Übersicht.Page/mk_07s584h_v3.Visual"
-pbir visuals hide "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual"
-pbir visuals hide "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual"
-pbir visuals hide "Test.Report/Übersicht.Page/mk_07s584h_sw3_3.Visual"
-pbir visuals action "Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht"
-pbir visuals action "Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht"
-pbir visuals action "Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht"
-pbir visuals action "Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht"
-pbir visuals action "Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht"
-pbir visuals action "Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht"
+pbir visuals hide 'Test.Report/Übersicht.Page/mk_07s584h_v2.Visual'
+pbir visuals hide 'Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual'
+pbir visuals hide 'Test.Report/Übersicht.Page/mk_07s584h_sw2_2.Visual'
+pbir visuals hide 'Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual'
+pbir visuals hide 'Test.Report/Übersicht.Page/mk_07s584h_v3.Visual'
+pbir visuals hide 'Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual'
+pbir visuals hide 'Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual'
+pbir visuals hide 'Test.Report/Übersicht.Page/mk_07s584h_sw3_3.Visual'
+pbir visuals action 'Test.Report/Übersicht.Page/mk_07s584h_sw1_2.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht'
+pbir visuals action 'Test.Report/Übersicht.Page/mk_07s584h_sw1_3.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht'
+pbir visuals action 'Test.Report/Übersicht.Page/mk_07s584h_sw2_1.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht'
+pbir visuals action 'Test.Report/Übersicht.Page/mk_07s584h_sw2_3.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht'
+pbir visuals action 'Test.Report/Übersicht.Page/mk_07s584h_sw3_1.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht'
+pbir visuals action 'Test.Report/Übersicht.Page/mk_07s584h_sw3_2.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht'
 
 # Seite Übersicht · Ansicht 2 · Kachel Umsatz AC/FC vs PL je Monat (mk_umgpbsz)
-pbir add bookmark "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht · Ansicht 2" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht · Ansicht 2" "mk_umgpbsz" "mk_umgpbsz_v2" "mk_umgpbsz_v3" "mk_umgpbsz_sw1_1" "mk_umgpbsz_sw1_2" "mk_umgpbsz_sw1_3" "mk_umgpbsz_sw2_1" "mk_umgpbsz_sw2_2" "mk_umgpbsz_sw2_3" "mk_umgpbsz_sw3_1" "mk_umgpbsz_sw3_2" "mk_umgpbsz_sw3_3"
-pbir add bookmark "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht · Ansicht 2" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht · Ansicht 2" "mk_umgpbsz" "mk_umgpbsz_v2" "mk_umgpbsz_v3" "mk_umgpbsz_sw1_1" "mk_umgpbsz_sw1_2" "mk_umgpbsz_sw1_3" "mk_umgpbsz_sw2_1" "mk_umgpbsz_sw2_2" "mk_umgpbsz_sw2_3" "mk_umgpbsz_sw3_1" "mk_umgpbsz_sw3_2" "mk_umgpbsz_sw3_3"
-pbir add bookmark "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht · Ansicht 2" --no-data --no-current-page
-pbir bookmarks visuals "Test.Report" "Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht · Ansicht 2" "mk_umgpbsz" "mk_umgpbsz_v2" "mk_umgpbsz_v3" "mk_umgpbsz_sw1_1" "mk_umgpbsz_sw1_2" "mk_umgpbsz_sw1_3" "mk_umgpbsz_sw2_1" "mk_umgpbsz_sw2_2" "mk_umgpbsz_sw2_3" "mk_umgpbsz_sw3_1" "mk_umgpbsz_sw3_2" "mk_umgpbsz_sw3_3"
+pbir add bookmark Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht · Ansicht 2' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht · Ansicht 2' mk_umgpbsz mk_umgpbsz_v2 mk_umgpbsz_v3 mk_umgpbsz_sw1_1 mk_umgpbsz_sw1_2 mk_umgpbsz_sw1_3 mk_umgpbsz_sw2_1 mk_umgpbsz_sw2_2 mk_umgpbsz_sw2_3 mk_umgpbsz_sw3_1 mk_umgpbsz_sw3_2 mk_umgpbsz_sw3_3
+pbir add bookmark Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht · Ansicht 2' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht · Ansicht 2' mk_umgpbsz mk_umgpbsz_v2 mk_umgpbsz_v3 mk_umgpbsz_sw1_1 mk_umgpbsz_sw1_2 mk_umgpbsz_sw1_3 mk_umgpbsz_sw2_1 mk_umgpbsz_sw2_2 mk_umgpbsz_sw2_3 mk_umgpbsz_sw3_1 mk_umgpbsz_sw3_2 mk_umgpbsz_sw3_3
+pbir add bookmark Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht · Ansicht 2' --no-data --no-current-page
+pbir bookmarks visuals Test.Report 'Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht · Ansicht 2' mk_umgpbsz mk_umgpbsz_v2 mk_umgpbsz_v3 mk_umgpbsz_sw1_1 mk_umgpbsz_sw1_2 mk_umgpbsz_sw1_3 mk_umgpbsz_sw2_1 mk_umgpbsz_sw2_2 mk_umgpbsz_sw2_3 mk_umgpbsz_sw3_1 mk_umgpbsz_sw3_2 mk_umgpbsz_sw3_3
 #   Grundzustand: gezeigte Fassung und ihr Schaltersatz sichtbar
-pbir visuals hide "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_v2.Visual"
-pbir visuals hide "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw2_1.Visual"
-pbir visuals hide "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw2_2.Visual"
-pbir visuals hide "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw2_3.Visual"
-pbir visuals hide "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_v3.Visual"
-pbir visuals hide "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw3_1.Visual"
-pbir visuals hide "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw3_2.Visual"
-pbir visuals hide "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw3_3.Visual"
-pbir visuals action "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw1_2.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht · Ansicht 2"
-pbir visuals action "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw1_3.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht · Ansicht 2"
-pbir visuals action "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw2_1.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht · Ansicht 2"
-pbir visuals action "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw2_3.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht · Ansicht 2"
-pbir visuals action "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw3_1.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht · Ansicht 2"
-pbir visuals action "Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw3_2.Visual" --type Bookmark --target "Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht · Ansicht 2"
+pbir visuals hide 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_v2.Visual'
+pbir visuals hide 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw2_1.Visual'
+pbir visuals hide 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw2_2.Visual'
+pbir visuals hide 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw2_3.Visual'
+pbir visuals hide 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_v3.Visual'
+pbir visuals hide 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw3_1.Visual'
+pbir visuals hide 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw3_2.Visual'
+pbir visuals hide 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw3_3.Visual'
+pbir visuals action 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw1_2.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht · Ansicht 2'
+pbir visuals action 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw1_3.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht · Ansicht 2'
+pbir visuals action 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw2_1.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht · Ansicht 2'
+pbir visuals action 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw2_3.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Balken · Übersicht · Ansicht 2'
+pbir visuals action 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw3_1.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Säulen · Übersicht · Ansicht 2'
+pbir visuals action 'Test.Report/Übersicht · Ansicht 2.Page/mk_umgpbsz_sw3_2.Visual' --type Bookmark --target 'Fassung · Umsatz AC/FC vs PL je Monat · Tabelle · Übersicht · Ansicht 2'
 
 ```
 
 ```bash
-pbir bookmarks list "Test.Report"
+pbir bookmarks list Test.Report
 ```
 
 > Den **Zustand** der Fassungs-Lesezeichen füllt Power BI erst in Desktop: je Fassung nur ihr Visual und ihren Schaltersatz sichtbar schalten (Bereich Auswahl), dann das Lesezeichen aktualisieren. Zum Schluss den Grundzustand wiederherstellen (gezeigte Fassung sichtbar).

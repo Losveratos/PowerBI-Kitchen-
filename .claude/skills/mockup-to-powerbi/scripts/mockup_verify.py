@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -117,8 +118,10 @@ def nonint(value) -> bool:
 
 
 def fix_command(report, page, name, want) -> str:
-    return ('pbir visuals position "%s/%s.Page/%s.Visual" --x %s --y %s --width %s --height %s'
-            % (report, page, name, want.get("x"), want.get("y"), want.get("w"), want.get("h")))
+    # Seitenname gequotet (Review H5): kein $(…) oder ` aus dem Bericht in die Befehlszeile
+    target = " ".join(str("%s/%s.Page/%s.Visual" % (report, page, name)).splitlines())
+    return ('pbir visuals position %s --x %s --y %s --width %s --height %s'
+            % (shlex.quote(target), want.get("x"), want.get("y"), want.get("w"), want.get("h")))
 
 
 def type_ok(expected, actual):
@@ -135,6 +138,8 @@ def check(report, acceptance, cwd, tol, forced=False):
     exact = bool((acceptance.get("pixel") or {}).get("exact"))
     result = {"report": report, "specHash": acceptance.get("specHash"),
               "tolerance": tol, "pixelExact": exact,
+              # meta.addOnly: Seiten aus dem Bericht, die unveraendert bleiben (nicht geprueft)
+              "keptPages": list(acceptance.get("keptPages") or []),
               "pages": [], "bookmarks": [], "drillthrough": [],
               "annotation": None, "counts": {OK: 0, WARN: 0, BAD: 0}}
 
@@ -274,9 +279,9 @@ def check(report, acceptance, cwd, tol, forced=False):
             result["annotation"] = {"status": WARN,
                                     "detail": "keine Annotation `mockup-spec-hash` im "
                                               "Bericht — nach dem Bau setzen: "
-                                              "pbir add annotation \"%s\" --name "
-                                              "mockup-spec-hash --value \"%s\""
-                                              % (report, want_hash)}
+                                              "pbir add annotation %s --name "
+                                              "mockup-spec-hash --value %s"
+                                              % (shlex.quote(report), shlex.quote(want_hash))}
         tally(result["annotation"]["status"])
     return result
 
@@ -311,6 +316,10 @@ def render(result, quiet=False) -> str:
             L += ["Nur im Bericht, nicht im Mockup (wird **nicht** geloescht):", ""]
             L += ["- `%s` (%s)" % (e["visual"], e["type"]) for e in page["extra"]]
             L.append("")
+    if result.get("keptPages"):
+        L += ["## Vorhandene Seiten (nur neue Seiten, `meta.addOnly`)", "",
+              "Unverändert gelassen und nicht geprüft: %s. Ihre Visuals sind kein "
+              "Befund." % ", ".join("„%s\"" % n for n in result["keptPages"]), ""]
     if result["bookmarks"]:
         L += ["## Lesezeichen und Drill-through", "", "| Erwartet | Status |",
               "|---|---|"]

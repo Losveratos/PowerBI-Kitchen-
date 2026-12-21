@@ -1,0 +1,16 @@
+{
+  "specHash": "2f1b399c",
+  "specName": "Typografie- und Filter-Testfall",
+  "addOnly": false,
+  "pages": [
+    {
+      "name": "Übersicht",
+      "dir": "Ubersicht"
+    },
+    {
+      "name": "Detail",
+      "dir": "Detail"
+    }
+  ],
+  "stale": []
+}

@@ -23,7 +23,7 @@ Ziel-Reihenfolge: Übersicht · Detail Produktlinie. Die Buttons heißen auf jed
 > `pbir visuals action --target` schreibt den Text 1:1 in `navigationSection`. Springt ein Button in Desktop nicht, den internen Seitennamen aus `definition/pages/<ordner>/page.json` (`name`) als `--target` setzen:
 
 ```bash
-pbir cat "Test.Report/Übersicht.Page" | head -5   # interner name
+pbir cat 'Test.Report/Übersicht.Page' | head -5   # interner name
 ```
 
 ## Drill-through
@@ -32,18 +32,18 @@ Für jede Verknüpfung: **Zielseite** bekommt das Drill-through-Feld, die Quellk
 
 ```bash
 # Übersicht / mk_7rbkjp5 → Detail Produktlinie
-pbir pages drillthrough "Test.Report/Detail Produktlinie.Page" --table "DimProduct" --field "Category"
+pbir pages drillthrough 'Test.Report/Detail Produktlinie.Page' --table DimProduct --field Category
 ```
 
 Zurück-Button auf jeder Drill-Zielseite (Power BI setzt ihn beim Drill automatisch aktiv):
 
 ```bash
-pbir add visual actionButton "Test.Report/Detail Produktlinie.Page" -n chrome_back -x 24 -y 80 -w 90 -h 28
-pbir set "Test.Report/Detail Produktlinie.Page/chrome_back.Visual.text.show" --value true
-pbir set "Test.Report/Detail Produktlinie.Page/chrome_back.Visual.text.default.text" --value "← Zurück"
-pbir set "Test.Report/Detail Produktlinie.Page/chrome_back.Visual.fill.fillColor" --value "#FFFFFF"
-pbir visuals action "Test.Report/Detail Produktlinie.Page/chrome_back.Visual" --type Back
-pbir visuals position "Test.Report/Detail Produktlinie.Page/chrome_back.Visual" --z 24
+pbir add visual actionButton 'Test.Report/Detail Produktlinie.Page' -n chrome_back -x 24 -y 80 -w 90 -h 28
+pbir set 'Test.Report/Detail Produktlinie.Page/chrome_back.Visual.text.show' --value true
+pbir set 'Test.Report/Detail Produktlinie.Page/chrome_back.Visual.text.default.text' --value "← Zurück"
+pbir set 'Test.Report/Detail Produktlinie.Page/chrome_back.Visual.fill.fillColor' --value "#FFFFFF"
+pbir visuals action 'Test.Report/Detail Produktlinie.Page/chrome_back.Visual' --type Back
+pbir visuals position 'Test.Report/Detail Produktlinie.Page/chrome_back.Visual' --z 24
 ```
 
 > **Offene Entscheidung:** Das Mockup sieht für den Zurück-Button keinen eigenen Platz vor. Er liegt hier in der linken oberen Ecke des Inhaltsbereichs und überlappt damit die erste Kachel (`pbir` meldet `PBIR_VISUAL_OVERLAP`, legt ihn aber an). Mit dem Menschen klären: eigene Kachel im Mockup vorsehen, in das Kopfband schieben oder als schwebendes Icon so lassen.
@@ -53,7 +53,7 @@ pbir visuals position "Test.Report/Detail Produktlinie.Page/chrome_back.Visual" 
 Diese Kacheln sind im Mockup vom Typ `button` und tragen eine Seitenverknüpfung (die Aktion steht schon in `chrome-commands.sh`):
 
 ```bash
-pbir visuals action "Test.Report/Detail Produktlinie.Page/mk_btn01.Visual" --type PageNavigation --target "Übersicht"
+pbir visuals action 'Test.Report/Detail Produktlinie.Page/mk_btn01.Visual' --type PageNavigation --target 'Übersicht'
 ```
 
 ## Filter-Panel und Lesezeichen

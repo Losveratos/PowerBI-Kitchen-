@@ -61,6 +61,10 @@
             "wire"
           ],
           "description": "Ziel des Entwurfs (ab Tool 0.7.0): pbi = Power BI (Vorgabe, wenn das Feld fehlt), app = Fabric App (Rayfin, dwg cli), wire = Wireframe ohne Zielsystem. Zählt nicht zum specHash."
+        },
+        "addOnly": {
+          "type": "boolean",
+          "description": "Optional (ab Kitchen 0.16.0): true, wenn der Stand aus einem bestehenden Projekt kommt (eine Seite hat pbir oder framedFrom, oder der Zustand kommt aus Power BI, Rayfin oder Fabric). Bauende legen dann nur neue Seiten an: vorhandene Seiten, das Theme und die Berichtseinstellungen bleiben unverändert, keine Startseite setzen. Gibt es den Namen einer neuen Seite im Bericht schon und stammt die Seite nicht aus einem früheren Lauf, bricht der Bau mit klarer Meldung ab. Fehlt sonst. Zählt nicht zum specHash."
         }
       },
       "additionalProperties": false,
@@ -1272,6 +1276,27 @@
             "^x-": {}
           }
         },
+        "framedFrom": {
+          "description": "Optional (ab Kitchen 0.16.0): Seite wurde aus einer Seite des bestehenden Projekts in die Standards gerahmt. name = Anzeigename der Originalseite, page = deren Ordnername in <Name>.Report/definition/pages (fehlt bei Fabric Apps). Die Originalseite bleibt unverändert; diese Seite wird neu angelegt. Zählt nicht zum specHash.",
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "page": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "patternProperties": {
+            "^x-": {}
+          }
+        },
         "contentRect": {
           "$ref": "#/$defs/zone"
         },
@@ -2291,7 +2316,7 @@
           ]
         },
         "columnFormats": {
-          "description": "Ab Kitchen 0.15.2: bedingte Formatierung je Spalte einer Tabellenkachel (Bauauftrag). field = Tabelle[Feld] oder Δ abs / Δ %.",
+          "description": "Ab Kitchen 0.16.0: bedingte Formatierung je Spalte einer Tabellenkachel (Bauauftrag). field = Tabelle[Feld] oder Δ abs / Δ %.",
           "type": "array",
           "items": {
             "type": "object",

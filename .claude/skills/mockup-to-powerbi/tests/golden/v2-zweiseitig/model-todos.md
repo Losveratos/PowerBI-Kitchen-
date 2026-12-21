@@ -13,11 +13,11 @@ Diese Felder existieren im Modell noch nicht. **Zuerst anlegen**, DAX vom Mensch
 ## Vorschlag (DAX bestätigen lassen, nicht ungefragt anlegen)
 
 ```bash
-te add "_Measures/Deckungsbeitrag" -t Measure --model "<Modell>.SemanticModel" \
-  -p Expression="[Umsatz] - [Kosten]" \
-  -p description="Umsatz minus variable Kosten; Format #,##0" \
+te add _Measures/Deckungsbeitrag -t Measure --model '<Modell>.SemanticModel' \
+  -p Expression='[Umsatz] - [Kosten]' \
+  -p description='Umsatz minus variable Kosten; Format #,##0' \
   -p formatString="#,##0" --if-not-exists --save
-te validate -m "<Modell>.SemanticModel" --errors-only
+te validate -m '<Modell>.SemanticModel' --errors-only
 ```
 
 ## Offene Fragen aus dem Workshop

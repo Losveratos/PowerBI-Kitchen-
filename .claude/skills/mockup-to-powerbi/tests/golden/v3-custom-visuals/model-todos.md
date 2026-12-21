@@ -13,11 +13,11 @@ Diese Felder existieren im Modell noch nicht. **Zuerst anlegen**, DAX vom Mensch
 ## Vorschlag (DAX bestätigen lassen, nicht ungefragt anlegen)
 
 ```bash
-te add "_Measures/Marge" -t Measure --model "Test.SemanticModel" \
-  -p Expression="// TODO: DAX ergänzen" \
-  -p description="Deckungsbeitrag in Prozent" \
+te add _Measures/Marge -t Measure --model Test.SemanticModel \
+  -p Expression='// TODO: DAX ergänzen' \
+  -p description='Deckungsbeitrag in Prozent' \
   -p formatString="#,##0" --if-not-exists --save
-te validate -m "Test.SemanticModel" --errors-only
+te validate -m Test.SemanticModel --errors-only
 ```
 
 ## Offene Fragen aus dem Workshop

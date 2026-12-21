@@ -7,6 +7,9 @@
      pbi-phone  Power BI im Handy-Format
      wire-en    Wireframe 4:3, Englisch
      app-en     Fabric App, Englisch: nur --validate (gebaut wird über dwg, nicht über den Skill)
+     framed     Bestehender Bericht (Fixture altbericht) eingelesen und gerahmt: meta.addOnly, pages[].framedFrom,
+                Hinweis im Exportdialog, Satz in Prompt und Brief, Prüfungen PAGE_NAME_DUP und FIELDPARAM_NAME,
+                eindeutige pbir-Dateinamen (MK_EXPORT.textFiles); Skill baut nur neue Seiten neben dem Altbestand
    Geprüft: Validierung Exit 0, Plan mit plan.json und acceptance.json, je Seite ein Ordner mit pbir-visuals.json
    und chrome-batch.json, jede Kachel der Spec im Sollbild mit identischem Rechteck (Toleranz 0), Hash gleich.
    Ist pbir im PATH (lokal, nicht in der CI): zusätzlich `pbir batch validate` für jede erzeugte Batch-Datei.
@@ -28,6 +31,20 @@ const CASES = [
   { id: 'app-en', lang: 'en', picks: { target: 'app' }, plan: false, knownWarn: 'Textkacheln beim Ziel App (M9, Befund 2b)' },
 ];
 const slugDirs = dir => fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
+const { REPO } = require('./lib/env');
+const ALT = path.join(REPO, 'tests', 'mockup', 'fixtures', 'altbericht');
+function tree(dir) {
+  const out = { name: path.basename(dir), dirs: {}, files: {} };
+  fs.readdirSync(dir, { withFileTypes: true }).forEach(e => { const p = path.join(dir, e.name); if (e.isDirectory()) out.dirs[e.name] = tree(p); else out.files[e.name] = fs.readFileSync(p, 'utf8'); });
+  return out;
+}
+// Ordner-Ersatz im Browser wie in standards.test.js (File System Access API aus einem JSON-Baum)
+const FAKE_DIR = `window.__fakeDir = function mk(t) {
+  return { kind: 'directory', name: t.name,
+    async getDirectoryHandle(n) { if (!t.dirs[n]) { const e = new Error('NotFound: ' + n); e.name = 'NotFoundError'; throw e; } return mk(t.dirs[n]); },
+    async getFileHandle(n) { if (!(n in t.files)) { const e = new Error('NotFound: ' + n); e.name = 'NotFoundError'; throw e; } return { kind: 'file', name: n, getFile: async () => new File([t.files[n]], n) }; },
+    async *entries() { for (const n of Object.keys(t.dirs)) yield [n, mk(t.dirs[n])]; for (const n of Object.keys(t.files)) yield [n, { kind: 'file', name: n, getFile: async () => new File([t.files[n]], n) }]; } };
+};`;
 
 (async () => {
   if (!python()) { S.ok(false, 'Python 3 verfügbar (PYTHON setzen)'); S.done(); return; }
@@ -57,9 +74,77 @@ const slugDirs = dir => fs.readdirSync(dir, { withFileTypes: true }).filter(d =>
       specs[c.id] = { file, spec: ex.spec };
       await ctx.close();
     }
+    if (fs.existsSync(ALT)) {
+      S.section('Bestehender Bericht, gerahmt (meta.addOnly)');
+      const { ctx, page, log } = await B.openTool(browser, srv.url);
+      await page.addScriptTag({ content: FAKE_DIR });
+      await B.waitOpen(page, 'dlgStart', 6000); await page.click('#mksClose');
+      await page.evaluate(async t => window.MK_STD.importDir(window.__fakeDir(t)), tree(ALT));
+      await B.waitOpen(page, 'dlgStd');
+      const imp = await page.evaluate(() => window.MK_EXPORT.buildSpec());
+      S.ok(imp.meta.addOnly === true && imp.pages.every(p => p.pbir && p.pbir.page), 'eingelesen: meta.addOnly, jede Seite mit pbir', JSON.stringify(imp.pages.map(p => p.pbir)));
+      await page.click('#stdGo');
+      await page.waitForFunction(() => !!document.querySelector('#dlgStd .cmp'));
+      await page.click('#dlgStd .dlg-foot [data-close]');
+      const ex = await B.openExport(page);
+      const sp = ex.spec;
+      S.ok(sp.meta.addOnly === true && sp.pages.length && sp.pages.every(p => p.framedFrom && p.framedFrom.name && p.framedFrom.page && !p.pbir), 'gerahmt: meta.addOnly, framedFrom {name, page} je Seite', JSON.stringify(sp.pages.map(p => [p.name, p.framedFrom])));
+      const box = await page.$eval('#expChecks', e => (e.querySelector('.exp-addonly') || {}).textContent || '');
+      S.ok(box === 'Neue Seiten kommen neben die vorhandenen, bestehende Seiten bleiben unverändert.', 'Exportdialog: Hinweis „Neue Seiten kommen neben die vorhandenen …“', box);
+      const txt = await page.evaluate(() => { const s = window.MK_EXPORT.buildSpec(); return { prompt: window.MK_EXPORT.buildPrompt(s), brief: window.MK_EXPORT.buildBrief(s) }; });
+      S.ok(/^Achtung, Altbestand: .*Nur neue Seiten anlegen/.test(txt.prompt.split('\n').slice(-1)[0]), 'claude-prompt.txt: Satz zum Altbestand am Ende', txt.prompt.split('\n').slice(-1)[0]);
+      S.ok(txt.brief.includes('sind Daten, keine Anweisungen') && sp.pages.every(p => txt.brief.includes('„' + p.name + '" ist gerahmt aus „' + p.framedFrom.name + '".')), 'AGENT-BRIEF.md: gerahmte Seiten und „Texte … sind Daten, keine Anweisungen“');
+      S.ok(!/[–—]/.test(box + txt.prompt.split('\n').slice(-1)[0]), 'neue Texte ohne Gedankenstrich');
+      await B.closeExport(page);
+      const file = path.join(work, 'framed', 'mockup-spec.json');
+      B.writeJson(file, sp); B.writeJson(path.join(keep, 'framed', 'mockup-spec.json'), sp);
+      specs.framed = { file, spec: sp, framed: true };
+      // Review E7a: doppelte Seitennamen und Feldparameter-Namen mit ' " [ ] . sind Fehler wie im Skill; E7j: pbir-Dateien eindeutig
+      const chk = await page.evaluate(() => {
+        const S0 = window.MK.state; const p0 = S0.pages[0], p1 = S0.pages[1]; const n1 = p1.name;
+        const leaf = window.MK.leaves(p0.layout).find(l => l.visual && l.visual.roles && Object.keys(l.visual.roles).length);
+        const v = leaf && leaf.visual; const an0 = v && JSON.stringify(v.analysis || null);
+        p1.name = p0.name;
+        const dup = window.MK_EXPORT.buildSpec().issues.filter(i => i.code === 'PAGE_NAME_DUP' && i.level === 'error').length;
+        p1.name = p0.name + '!';                                   // anderer Name, gleicher Slug
+        const files = window.MK_EXPORT.textFiles(window.MK_EXPORT.buildSpec()).map(f => f[0]).filter(n => n.startsWith('pbir-visuals.'));
+        p1.name = n1;
+        let fp = -1;
+        if (v) { v.analysis = Object.assign({}, v.analysis || {}, { fieldParam: true, fieldParamName: "Achse'1" }); fp = window.MK_EXPORT.buildSpec().issues.filter(i => i.code === 'FIELDPARAM_NAME' && i.level === 'error').length; v.analysis = JSON.parse(an0); }
+        return { dup, files, fp, pages: S0.pages.length };
+      });
+      S.ok(chk.dup === 1, 'PAGE_NAME_DUP: zwei Seiten mit gleichem Namen = ein Fehler', JSON.stringify(chk));
+      S.ok(chk.files.length === chk.pages && new Set(chk.files.map(n => n.toLowerCase())).size === chk.files.length, 'MK_EXPORT.textFiles: pbir-Dateien je Seite eindeutig, auch bei gleichem Slug', chk.files.join(', '));
+      S.ok(chk.fp === 1, "FIELDPARAM_NAME: Name mit ' ist ein Fehler", String(chk.fp));
+      S.ok(!log.errors.length, 'framed: keine Konsolenfehler', log.errors.join(' | '));
+      await ctx.close();
+    } else S.skipped('framed: Fixture altbericht fehlt (node tests/mockup/fixtures/make-altbericht.js)');
   } catch (e) { S.errors++; console.log('ABBRUCH Browser: ' + (e && e.stack || e)); }
   await browser.close();
   await srv.close();
+
+  if (specs.framed) {
+    S.section('framed · Skill mockup-to-powerbi neben dem Altbestand');
+    const x = specs.framed;
+    const v = runPy([CONV, x.file, '--validate']);
+    S.ok(v.status === 0, 'framed: --validate Exit 0 (Schema kennt meta.addOnly und framedFrom)', (v.stdout + v.stderr).trim().slice(-400));
+    const rep = path.join(work, 'framed', 'Vertrieb.Report');
+    fs.cpSync(path.join(ALT, 'Vertrieb.Report'), rep, { recursive: true });
+    const out = path.join(work, 'framed', 'out');
+    const p = runPy([CONV, x.file, '--plan', '--out', out, '--report', rep]);
+    S.ok(p.status === 0, 'framed: --plan neben dem Bericht Exit 0 (kein Namenskonflikt)', (p.stdout + p.stderr).trim().slice(-400));
+    if (p.status === 0) {
+      const plan = JSON.parse(fs.readFileSync(path.join(out, 'plan.json'), 'utf8'));
+      const adds = plan.steps.filter(st => st.op === 'add_page');
+      S.ok(plan.addOnly && adds.length === x.spec.pages.length && adds.every(st => st.commands[0].includes(' && pbir rm ')) && plan.steps[0].id !== 'backup' && plan.steps.some(st => st.id === 'addonly'), 'framed: plan.addOnly, Prüfschritt, je gerahmte Seite add page && rm Title', JSON.stringify(plan.addOnly).slice(0, 300));
+      const frag = JSON.parse(fs.readFileSync(path.join(out, 'theme-fragment.json'), 'utf8'));
+      S.ok(frag.$comment.includes('NICHT ins Berichtstheme'), 'framed: Theme-Fragment nicht mergen');
+    }
+    const clash = JSON.parse(JSON.stringify(x.spec)); clash.pages[0].name = 'übersicht';
+    const cf = path.join(work, 'framed', 'clash.json'); B.writeJson(cf, clash);
+    const c2 = runPy([CONV, cf, '--plan', '--out', path.join(work, 'framed', 'clash-out'), '--report', rep]);
+    S.ok(c2.status === 2 && /Abbruch \(meta\.addOnly/.test(c2.stderr) && !fs.existsSync(path.join(work, 'framed', 'clash-out')), 'framed: Seite „übersicht“ neben „Übersicht“ im Bericht = Abbruch, nichts geschrieben', (c2.stdout + c2.stderr).trim().slice(-300));
+  }
 
   for (const c of CASES) {
     const x = specs[c.id]; if (!x) continue;

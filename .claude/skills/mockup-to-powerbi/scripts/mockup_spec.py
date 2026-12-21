@@ -1111,6 +1111,8 @@ def spec_hash(spec: dict) -> str:
 
 def spec_version(spec: dict) -> int:
     meta = spec.get("meta") or {}
+    if not isinstance(meta, dict):
+        raise SpecError("meta: erwartet ein Objekt, gefunden %s" % type(meta).__name__)
     if meta.get("specVersion"):
         try:
             return int(meta["specVersion"])
@@ -1124,7 +1126,10 @@ def load(path) -> dict:
     if not p.is_file():
         raise SpecError("Spec nicht gefunden: %s" % p)
     try:
-        data = json.loads(p.read_text(encoding="utf-8"))
+        # utf-8-sig: eine Spec mit BOM (Editor unter Windows) ist dieselbe Spec (Review E7e)
+        data = json.loads(p.read_text(encoding="utf-8-sig"))
+    except UnicodeDecodeError as e:
+        raise SpecError("mockup-spec.json ist kein UTF-8: %s" % e)
     except json.JSONDecodeError as e:
         raise SpecError("mockup-spec.json ist kein gueltiges JSON: %s (Zeile %d, Spalte %d)"
                         % (e.msg, e.lineno, e.colno))
@@ -1253,6 +1258,8 @@ def upgrade_file(raw: dict) -> dict:
         raise SpecError("upgrade_file() hebt nur specVersion 3 und 4; v1/v2 laufen ueber upgrade().")
     doc = json.loads(json.dumps(raw))
     meta = doc.setdefault("meta", {})
+    if not isinstance(meta, dict):
+        raise SpecError("meta: erwartet ein Objekt, gefunden %s" % type(meta).__name__)
     meta["specVersion"] = SUPPORTED_SPEC_VERSION
     for k in INTERNAL_META_KEYS:
         meta.pop(k, None)
@@ -1305,6 +1312,10 @@ def upgrade(raw: dict, page_name_override=None) -> dict:
             # gesetzt; zaehlt nicht im Spec-Hash (der kennt je Seite nur Name, Frage, Kacheln).
             if isinstance(p.get("pbir"), dict) and p["pbir"].get("page"):
                 page["pbir"] = p["pbir"]
+            # Gerahmt aus einer Seite des Berichts (Vertrag 4.x, Kitchen „In DatenWG-Standards
+            # bringen"): neue Seite neben der Originalseite, nicht im Spec-Hash
+            if isinstance(p.get("framedFrom"), dict) and p["framedFrom"].get("name"):
+                page["framedFrom"] = p["framedFrom"]
             # Pixelraster je Seite (Tool 0.13.0): nur Hinweis, nicht im Spec-Hash
             if p.get("pixelFree") is True:
                 page["pixelFree"] = True
@@ -1512,6 +1523,34 @@ def upgrade(raw: dict, page_name_override=None) -> dict:
                 v["chartKitchenMode"] = None
                 v["kpiCardWarnings"] = warn
     return out
+
+
+def add_only(nspec: dict) -> bool:
+    """Stand aus einem bestehenden Projekt (Vertrag 4.x, `meta.addOnly`): nur neue Seiten
+    anlegen; vorhandene Seiten, das berichtsweite Theme und die Berichtseinstellungen nie
+    aendern. Gilt auch ohne das Feld, wenn eine Seite aus dem Bericht stammt (`pbir`) oder
+    aus einer Seite des Berichts gerahmt wurde (`framedFrom`), wie addOnlyOf() im Tool."""
+    meta = nspec.get("meta") or {}
+    if meta.get("addOnly") is True:
+        return True
+    return any(isinstance(p, dict) and (p.get("pbir") or p.get("framedFrom"))
+               for p in nspec.get("pages") or [])
+
+
+def kept_page(nspec: dict, page: dict) -> bool:
+    """Seite, die es im Bericht schon gibt und die bei addOnly unveraendert bleibt: aus dem
+    Bericht eingelesen (`pbir`) und nicht gerahmt. Gerahmte Seiten sind neue Seiten."""
+    return add_only(nspec) and bool(page.get("pbir")) and not page.get("framedFrom")
+
+
+def check_file(raw: dict) -> list:
+    """Schema-Pruefung der Datei VOR dem Heben (v3/v4, Review E7f): ein falscher Typ
+    (`meta` als Text, `pages` als Zahl …) wird ein Befund mit Feldpfad statt eines
+    Tracebacks in upgrade(). v1/v2 haben keine Dateiform im Vertrag; sie werden nach
+    upgrade() an der Arbeitsform geprueft (leere Liste hier)."""
+    if spec_version(raw) < 3:
+        return []
+    return validate(upgrade_file(raw))
 
 
 def build_hash(nspec: dict) -> str:
@@ -1977,6 +2016,15 @@ def structural_errors(nspec: dict) -> list:
                     out.append("pages[%s].visuals: `customVisual.guid` „%s\" ist keine "
                                "PBIR-Visual-GUID (nur Buchstaben und Ziffern)."
                                % (p.get("index"), cv.get("guid")))
+    # Slicer: dasselbe Feld zweimal im Filterbereich (Review E7c). Das Tool laesst es nicht
+    # zu; aus einer Handkorrektur wuerden zwei Slicer mit gleicher Wirkung.
+    filt = (nspec.get("zones") or {}).get("filter") or {}
+    seen_refs = set()
+    for s_ in (filt.get("slicers") or []) if isinstance(filt, dict) else []:
+        ref = (s_ or {}).get("ref") if isinstance(s_, dict) else None
+        if ref and ref in seen_refs:
+            out.append("zones.filter.slicers: Feld „%s\" steht zweimal im Filterbereich." % ref)
+        seen_refs.add(ref)
     names = {p.get("name") for p in nspec["pages"]}
     by_id = {str(p.get("id")): p.get("name") for p in nspec["pages"] if p.get("id")}
     for l in nspec["links"]:

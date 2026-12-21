@@ -6,44 +6,45 @@
 
 ```bash
 # 0 · Ausgangslage sichern
-pbir backup "Test.Report"
+pbir backup Test.Report
 
 # 1 · Modell zuerst (siehe model-todos.md), dann prüfen
-te validate -m "<Modell>.SemanticModel" --errors-only
+te validate -m '<Modell>.SemanticModel' --errors-only
 ```
 
 ## 1 · Seite „Übersicht"
 
 ```bash
-# Seite anlegen (legt automatisch eine Textbox 'Title' an — entfernen)
-pbir add page "Test.Report/Ubersicht.Page" -n "Übersicht" -w 1280 -h 720
-pbir rm "Test.Report/Übersicht.Page/Title.Visual" -f
+# Seite anlegen (legt automatisch eine Textbox 'Title' an — entfernen);
+# Title nur entfernen, wenn die Seite gerade neu angelegt wurde (&&)
+pbir add page Test.Report/Ubersicht.Page -n 'Übersicht' -w 1280 -h 720 \
+  && pbir rm 'Test.Report/Übersicht.Page/Title.Visual' -f
 #   Bestehende Seite stattdessen nur umskalieren:
-# pbir pages resize "Test.Report/Übersicht.Page" -w 1280 -h 720
+# pbir pages resize 'Test.Report/Übersicht.Page' -w 1280 -h 720
 
 # Chrome-Geometrie (Flächen, Textrahmen, Buttons)
-pbir add visual "Test.Report/Übersicht.Page" --from-json "<out>/Ubersicht/chrome-visuals.json"
+pbir add visual 'Test.Report/Übersicht.Page' --from-json <out>/Ubersicht/chrome-visuals.json
 
 # Native Visuals + Slicer
-pbir add visual "Test.Report/Übersicht.Page" --from-json "<out>/Ubersicht/pbir-visuals.json"
+pbir add visual 'Test.Report/Übersicht.Page' --from-json <out>/Ubersicht/pbir-visuals.json
 
 # Text-/Button-Kacheln (als shape/actionButton, nicht als textbox)
-pbir add visual "Test.Report/Übersicht.Page" --from-json "<out>/Ubersicht/text-visuals.json"
+pbir add visual 'Test.Report/Übersicht.Page' --from-json <out>/Ubersicht/text-visuals.json
 
 # Seitenhintergrund (kann `pbir batch` nicht — nur als CLI-Aufruf)
-pbir pages background "Test.Report/Übersicht.Page" --color "#EEF1F5" --transparency 0
+pbir pages background 'Test.Report/Übersicht.Page' --color '#EEF1F5' --transparency 0
 
 # Hauptweg: alle uebrigen Setzungen in EINEM Lauf (Texte, Farben,
 #           Kachel-Container, Anzeigeeinheiten, z-Order)
-pbir batch validate "<out>/Ubersicht/chrome-batch.json"
-pbir batch plan "<out>/Ubersicht/chrome-batch.json" --root "Test.Report"
-pbir batch run "<out>/Ubersicht/chrome-batch.json" --root "Test.Report"
+pbir batch validate <out>/Ubersicht/chrome-batch.json
+pbir batch plan <out>/Ubersicht/chrome-batch.json --root Test.Report
+pbir batch run <out>/Ubersicht/chrome-batch.json --root Test.Report
 
 # Fallback, wenn batch streikt (~1,5 s je Aufruf, läuft ein paar Minuten)
-# bash "<out>/Ubersicht/chrome-commands.sh"   # PowerShell: chrome-commands.ps1
+# bash <out>/Ubersicht/chrome-commands.sh   # PowerShell: chrome-commands.ps1
 
 # Analyse: Sortierung, Top-N, Slicer-Vorauswahl, Annotationen
-bash "<out>/Ubersicht/analysis-commands.sh"
+bash <out>/Ubersicht/analysis-commands.sh
 ```
 
 > Filter-Overlay: Panel, Ueberschrift, Schliessen-Button und Slicer liegen ueber dem Inhalt und werden ausgeblendet angelegt (`pbir visuals hide` in analysis-commands.sh). Lesezeichen und Button-Aktionen stehen in navigation.md.
@@ -51,35 +52,36 @@ bash "<out>/Ubersicht/analysis-commands.sh"
 ## 2 · Seite „Detail Produktlinie"
 
 ```bash
-# Seite anlegen (legt automatisch eine Textbox 'Title' an — entfernen)
-pbir add page "Test.Report/Detail_Produktlinie.Page" -n "Detail Produktlinie" -w 1280 -h 720
-pbir rm "Test.Report/Detail Produktlinie.Page/Title.Visual" -f
+# Seite anlegen (legt automatisch eine Textbox 'Title' an — entfernen);
+# Title nur entfernen, wenn die Seite gerade neu angelegt wurde (&&)
+pbir add page Test.Report/Detail_Produktlinie.Page -n 'Detail Produktlinie' -w 1280 -h 720 \
+  && pbir rm 'Test.Report/Detail Produktlinie.Page/Title.Visual' -f
 #   Bestehende Seite stattdessen nur umskalieren:
-# pbir pages resize "Test.Report/Detail Produktlinie.Page" -w 1280 -h 720
+# pbir pages resize 'Test.Report/Detail Produktlinie.Page' -w 1280 -h 720
 
 # Chrome-Geometrie (Flächen, Textrahmen, Buttons)
-pbir add visual "Test.Report/Detail Produktlinie.Page" --from-json "<out>/Detail_Produktlinie/chrome-visuals.json"
+pbir add visual 'Test.Report/Detail Produktlinie.Page' --from-json <out>/Detail_Produktlinie/chrome-visuals.json
 
 # Native Visuals + Slicer
-pbir add visual "Test.Report/Detail Produktlinie.Page" --from-json "<out>/Detail_Produktlinie/pbir-visuals.json"
+pbir add visual 'Test.Report/Detail Produktlinie.Page' --from-json <out>/Detail_Produktlinie/pbir-visuals.json
 
 # Text-/Button-Kacheln (als shape/actionButton, nicht als textbox)
-pbir add visual "Test.Report/Detail Produktlinie.Page" --from-json "<out>/Detail_Produktlinie/text-visuals.json"
+pbir add visual 'Test.Report/Detail Produktlinie.Page' --from-json <out>/Detail_Produktlinie/text-visuals.json
 
 # Seitenhintergrund (kann `pbir batch` nicht — nur als CLI-Aufruf)
-pbir pages background "Test.Report/Detail Produktlinie.Page" --color "#EEF1F5" --transparency 0
+pbir pages background 'Test.Report/Detail Produktlinie.Page' --color '#EEF1F5' --transparency 0
 
 # Hauptweg: alle uebrigen Setzungen in EINEM Lauf (Texte, Farben,
 #           Kachel-Container, Anzeigeeinheiten, z-Order)
-pbir batch validate "<out>/Detail_Produktlinie/chrome-batch.json"
-pbir batch plan "<out>/Detail_Produktlinie/chrome-batch.json" --root "Test.Report"
-pbir batch run "<out>/Detail_Produktlinie/chrome-batch.json" --root "Test.Report"
+pbir batch validate <out>/Detail_Produktlinie/chrome-batch.json
+pbir batch plan <out>/Detail_Produktlinie/chrome-batch.json --root Test.Report
+pbir batch run <out>/Detail_Produktlinie/chrome-batch.json --root Test.Report
 
 # Fallback, wenn batch streikt (~1,5 s je Aufruf, läuft ein paar Minuten)
-# bash "<out>/Detail_Produktlinie/chrome-commands.sh"   # PowerShell: chrome-commands.ps1
+# bash <out>/Detail_Produktlinie/chrome-commands.sh   # PowerShell: chrome-commands.ps1
 
 # Analyse: Sortierung, Top-N, Slicer-Vorauswahl, Annotationen
-bash "<out>/Detail_Produktlinie/analysis-commands.sh"
+bash <out>/Detail_Produktlinie/analysis-commands.sh
 ```
 
 > Filter-Overlay: Panel, Ueberschrift, Schliessen-Button und Slicer liegen ueber dem Inhalt und werden ausgeblendet angelegt (`pbir visuals hide` in analysis-commands.sh). Lesezeichen und Button-Aktionen stehen in navigation.md.
@@ -90,8 +92,8 @@ bash "<out>/Detail_Produktlinie/analysis-commands.sh"
 Visualnamen sind stabil (`id` aus der Spec). Läuft der Bau ein zweites Mal, **nicht neu anlegen**: `pbir add visual --from-json` würde an den vorhandenen Namen scheitern. Stattdessen je Seite:
 
 ```bash
-pbir batch run "<out>/Ubersicht/delta-batch.json" --root "Test.Report"
-pbir batch run "<out>/Detail_Produktlinie/delta-batch.json" --root "Test.Report"
+pbir batch run <out>/Ubersicht/delta-batch.json --root Test.Report
+pbir batch run <out>/Detail_Produktlinie/delta-batch.json --root Test.Report
 ```
 
 Das aktualisiert Position, Größe und Feldbindung der vorhandenen Visuals. Was im Bericht steht, aber nicht mehr im Mockup: wird **nur gemeldet** (`mockup_verify.py`), nie gelöscht.
@@ -110,58 +112,58 @@ Nur über eine vorhandene Referenz-Instanz replizieren — Vorgehen in `.claude/
 
 ```bash
 # Übersicht · Umsatz (kpi → orientation cards)
-pbir add visual shape "Test.Report/Übersicht.Page" -n "mk_5z33e3b_slot" -x 16 -y 72 -w 317 -h 119 -t "ChartKitchen: kpi"
-pbir set "Test.Report/Übersicht.Page/mk_5z33e3b_slot.Visual.text.show" --value true
-pbir set "Test.Report/Übersicht.Page/mk_5z33e3b_slot.Visual.text.default.text" --value "ChartKitchen: kpi · Umsatz"
+pbir add visual shape 'Test.Report/Übersicht.Page' -n mk_5z33e3b_slot -x 16 -y 72 -w 317 -h 119 -t 'ChartKitchen: kpi'
+pbir set 'Test.Report/Übersicht.Page/mk_5z33e3b_slot.Visual.text.show' --value true
+pbir set 'Test.Report/Übersicht.Page/mk_5z33e3b_slot.Visual.text.default.text' --value 'ChartKitchen: kpi · Umsatz'
 # Übersicht · Deckungsbeitrag (kpi → orientation cards)
-pbir add visual shape "Test.Report/Übersicht.Page" -n "mk_7ixiebk_slot" -x 669 -y 72 -w 330 -h 119 -t "ChartKitchen: kpi"
-pbir set "Test.Report/Übersicht.Page/mk_7ixiebk_slot.Visual.text.show" --value true
-pbir set "Test.Report/Übersicht.Page/mk_7ixiebk_slot.Visual.text.default.text" --value "ChartKitchen: kpi · Deckungsbeitrag"
+pbir add visual shape 'Test.Report/Übersicht.Page' -n mk_7ixiebk_slot -x 669 -y 72 -w 330 -h 119 -t 'ChartKitchen: kpi'
+pbir set 'Test.Report/Übersicht.Page/mk_7ixiebk_slot.Visual.text.show' --value true
+pbir set 'Test.Report/Übersicht.Page/mk_7ixiebk_slot.Visual.text.default.text' --value 'ChartKitchen: kpi · Deckungsbeitrag'
 # Übersicht · Marge (kpi → orientation cards)
-pbir add visual shape "Test.Report/Übersicht.Page" -n "mk_ldc3xxy_slot" -x 1011 -y 72 -w 253 -h 119 -t "ChartKitchen: kpi"
-pbir set "Test.Report/Übersicht.Page/mk_ldc3xxy_slot.Visual.text.show" --value true
-pbir set "Test.Report/Übersicht.Page/mk_ldc3xxy_slot.Visual.text.default.text" --value "ChartKitchen: kpi · Marge"
+pbir add visual shape 'Test.Report/Übersicht.Page' -n mk_ldc3xxy_slot -x 1011 -y 72 -w 253 -h 119 -t 'ChartKitchen: kpi'
+pbir set 'Test.Report/Übersicht.Page/mk_ldc3xxy_slot.Visual.text.show' --value true
+pbir set 'Test.Report/Übersicht.Page/mk_ldc3xxy_slot.Visual.text.default.text' --value 'ChartKitchen: kpi · Marge'
 # Übersicht · Δ PL je Produktlinie (wfint → orientation catbridge)
-pbir add visual shape "Test.Report/Übersicht.Page" -n "mk_7rbkjp5_slot" -x 16 -y 203 -w 782 -h 477 -t "ChartKitchen: wfint"
-pbir set "Test.Report/Übersicht.Page/mk_7rbkjp5_slot.Visual.text.show" --value true
-pbir set "Test.Report/Übersicht.Page/mk_7rbkjp5_slot.Visual.text.default.text" --value "ChartKitchen: wfint · Δ PL je Produktlinie"
+pbir add visual shape 'Test.Report/Übersicht.Page' -n mk_7rbkjp5_slot -x 16 -y 203 -w 782 -h 477 -t 'ChartKitchen: wfint'
+pbir set 'Test.Report/Übersicht.Page/mk_7rbkjp5_slot.Visual.text.show' --value true
+pbir set 'Test.Report/Übersicht.Page/mk_7rbkjp5_slot.Visual.text.default.text' --value 'ChartKitchen: wfint · Δ PL je Produktlinie'
 # Übersicht · Umsatz AC/FC vs PL je Monat (varint → orientation intwaterfall)
-pbir add visual shape "Test.Report/Übersicht.Page" -n "mk_kv12rex_slot" -x 810 -y 203 -w 454 -h 233 -t "ChartKitchen: varint"
-pbir set "Test.Report/Übersicht.Page/mk_kv12rex_slot.Visual.text.show" --value true
-pbir set "Test.Report/Übersicht.Page/mk_kv12rex_slot.Visual.text.default.text" --value "ChartKitchen: varint · Umsatz AC/FC vs PL je Monat"
+pbir add visual shape 'Test.Report/Übersicht.Page' -n mk_kv12rex_slot -x 810 -y 203 -w 454 -h 233 -t 'ChartKitchen: varint'
+pbir set 'Test.Report/Übersicht.Page/mk_kv12rex_slot.Visual.text.show' --value true
+pbir set 'Test.Report/Übersicht.Page/mk_kv12rex_slot.Visual.text.default.text' --value 'ChartKitchen: varint · Umsatz AC/FC vs PL je Monat'
 # Detail Produktlinie · Umsatz (kpi → orientation cards)
-pbir add visual shape "Test.Report/Detail Produktlinie.Page" -n "mk_nav2msq_slot" -x 640 -y 72 -w 306 -h 149 -t "ChartKitchen: kpi"
-pbir set "Test.Report/Detail Produktlinie.Page/mk_nav2msq_slot.Visual.text.show" --value true
-pbir set "Test.Report/Detail Produktlinie.Page/mk_nav2msq_slot.Visual.text.default.text" --value "ChartKitchen: kpi · Umsatz"
+pbir add visual shape 'Test.Report/Detail Produktlinie.Page' -n mk_nav2msq_slot -x 640 -y 72 -w 306 -h 149 -t 'ChartKitchen: kpi'
+pbir set 'Test.Report/Detail Produktlinie.Page/mk_nav2msq_slot.Visual.text.show' --value true
+pbir set 'Test.Report/Detail Produktlinie.Page/mk_nav2msq_slot.Visual.text.default.text' --value 'ChartKitchen: kpi · Umsatz'
 # Detail Produktlinie · Marge % (kpi → orientation cards)
-pbir add visual shape "Test.Report/Detail Produktlinie.Page" -n "mk_ap1p6su_slot" -x 958 -y 72 -w 306 -h 149 -t "ChartKitchen: kpi"
-pbir set "Test.Report/Detail Produktlinie.Page/mk_ap1p6su_slot.Visual.text.show" --value true
-pbir set "Test.Report/Detail Produktlinie.Page/mk_ap1p6su_slot.Visual.text.default.text" --value "ChartKitchen: kpi · Marge %"
+pbir add visual shape 'Test.Report/Detail Produktlinie.Page' -n mk_ap1p6su_slot -x 958 -y 72 -w 306 -h 149 -t 'ChartKitchen: kpi'
+pbir set 'Test.Report/Detail Produktlinie.Page/mk_ap1p6su_slot.Visual.text.show' --value true
+pbir set 'Test.Report/Detail Produktlinie.Page/mk_ap1p6su_slot.Visual.text.default.text' --value 'ChartKitchen: kpi · Marge %'
 # Detail Produktlinie · Einzelpositionen (table → orientation table)
-pbir add visual shape "Test.Report/Detail Produktlinie.Page" -n "mk_hw8ifcv_slot" -x 16 -y 233 -w 742 -h 447 -t "ChartKitchen: table"
-pbir set "Test.Report/Detail Produktlinie.Page/mk_hw8ifcv_slot.Visual.text.show" --value true
-pbir set "Test.Report/Detail Produktlinie.Page/mk_hw8ifcv_slot.Visual.text.default.text" --value "ChartKitchen: table · Einzelpositionen"
+pbir add visual shape 'Test.Report/Detail Produktlinie.Page' -n mk_hw8ifcv_slot -x 16 -y 233 -w 742 -h 447 -t 'ChartKitchen: table'
+pbir set 'Test.Report/Detail Produktlinie.Page/mk_hw8ifcv_slot.Visual.text.show' --value true
+pbir set 'Test.Report/Detail Produktlinie.Page/mk_hw8ifcv_slot.Visual.text.default.text' --value 'ChartKitchen: table · Einzelpositionen'
 # Detail Produktlinie · Verlauf 24 Monate (line → orientation line)
-pbir add visual shape "Test.Report/Detail Produktlinie.Page" -n "mk_6g7nfw6_slot" -x 770 -y 233 -w 494 -h 447 -t "ChartKitchen: line"
-pbir set "Test.Report/Detail Produktlinie.Page/mk_6g7nfw6_slot.Visual.text.show" --value true
-pbir set "Test.Report/Detail Produktlinie.Page/mk_6g7nfw6_slot.Visual.text.default.text" --value "ChartKitchen: line · Verlauf 24 Monate"
+pbir add visual shape 'Test.Report/Detail Produktlinie.Page' -n mk_6g7nfw6_slot -x 770 -y 233 -w 494 -h 447 -t 'ChartKitchen: line'
+pbir set 'Test.Report/Detail Produktlinie.Page/mk_6g7nfw6_slot.Visual.text.show' --value true
+pbir set 'Test.Report/Detail Produktlinie.Page/mk_6g7nfw6_slot.Visual.text.default.text' --value 'ChartKitchen: line · Verlauf 24 Monate'
 ```
 
 ## Verifizieren
 
 ```bash
-pbir validate "Test.Report" --fields
-te validate -m "<Modell>.SemanticModel" --errors-only
+pbir validate Test.Report --fields
+te validate -m '<Modell>.SemanticModel' --errors-only
 
 # Abnahme gegen das Sollbild aus der Spec (Rechtecke ±1 px, Bindungen, Slicer)
-python .claude/skills/mockup-to-powerbi/scripts/mockup_verify.py "Test.Report" "<out>/acceptance.json"
+python .claude/skills/mockup-to-powerbi/scripts/mockup_verify.py Test.Report <out>/acceptance.json
 
 export PYTHONIOENCODING=utf-8   # sonst brechen beide Skripte an Umlauten ab
-python .claude/skills/powerbi-design-framework/scripts/bulk_restyle.py "Test.Report" \
-  --check --zones "<out>/Ubersicht/zones.json" --grid 0 \
-  --skip-types shape,textbox,actionButton,image,slicer --pages "Übersicht,Detail Produktlinie"
-python .claude/skills/powerbi-design-framework/scripts/render_wireframe.py "Test.Report" \
-  --zones "<out>/Ubersicht/zones.json" --pages "Übersicht,Detail Produktlinie" --html
+python .claude/skills/powerbi-design-framework/scripts/bulk_restyle.py Test.Report \
+  --check --zones <out>/Ubersicht/zones.json --grid 0 \
+  --skip-types shape,textbox,actionButton,image,slicer --pages 'Übersicht,Detail Produktlinie'
+python .claude/skills/powerbi-design-framework/scripts/render_wireframe.py Test.Report \
+  --zones <out>/Ubersicht/zones.json --pages 'Übersicht,Detail Produktlinie' --html
 ```
 
 Alle Seiten teilen dieselbe Inhaltszone, deshalb reicht eine `zones.json`. `--grid 0` weil MockupKitchen-Splits selten auf dem 8-px-Raster landen; `--skip-types` weil Chrome-Elemente absichtlich außerhalb der Content-Zone liegen. **`--pages` erwartet eine kommagetrennte Liste**, keine einzelnen Argumente.

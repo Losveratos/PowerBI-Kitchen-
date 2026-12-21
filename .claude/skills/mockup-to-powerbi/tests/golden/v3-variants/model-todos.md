@@ -17,7 +17,7 @@ Diese Kacheln holen ihre Kategorieachse aus einem **Feldparameter** — einer be
 
 ```bash
 cat > field-parameter-Achse.csx <<'CSX'
-// Feldparameter "Achse" — Achse per Slicer umschalten.
+// Feldparameter Achse, Achse per Slicer umschalten.
 // Headless-Fassung des Makros "Create Field Parameter"
 // (Skill tabular-editor:c-sharp-scripting, examples/tables/add-field-parameter.csx).
 var name = "Achse";
@@ -40,14 +40,14 @@ fieldCol.SetExtendedProperty("ParameterMetadata", "{\"version\":3,\"kind\":2}", 
 fieldCol.IsHidden = true; fieldCol.SummarizeBy = AggregateFunction.None;
 orderCol.IsHidden = true; orderCol.FormatString = "0";
 CSX
-te script "Vertrieb.SemanticModel" --script field-parameter-Achse.csx --save
-te get "Achse" -m "Vertrieb.SemanticModel" --output-format tmdl   # ParameterMetadata prüfen
-te validate -m "Vertrieb.SemanticModel" --errors-only
+te script Vertrieb.SemanticModel --script field-parameter-Achse.csx --save
+te get Achse -m Vertrieb.SemanticModel --output-format tmdl   # ParameterMetadata prüfen
+te validate -m Vertrieb.SemanticModel --errors-only
 ```
 
 ```bash
 cat > field-parameter-CK_Achse.csx <<'CSX'
-// Feldparameter "CK-Achse" — Achse per Slicer umschalten.
+// Feldparameter CK-Achse, Achse per Slicer umschalten.
 // Headless-Fassung des Makros "Create Field Parameter"
 // (Skill tabular-editor:c-sharp-scripting, examples/tables/add-field-parameter.csx).
 var name = "CK-Achse";
@@ -70,9 +70,9 @@ fieldCol.SetExtendedProperty("ParameterMetadata", "{\"version\":3,\"kind\":2}", 
 fieldCol.IsHidden = true; fieldCol.SummarizeBy = AggregateFunction.None;
 orderCol.IsHidden = true; orderCol.FormatString = "0";
 CSX
-te script "Vertrieb.SemanticModel" --script field-parameter-CK_Achse.csx --save
-te get "CK-Achse" -m "Vertrieb.SemanticModel" --output-format tmdl   # ParameterMetadata prüfen
-te validate -m "Vertrieb.SemanticModel" --errors-only
+te script Vertrieb.SemanticModel --script field-parameter-CK_Achse.csx --save
+te get CK-Achse -m Vertrieb.SemanticModel --output-format tmdl   # ParameterMetadata prüfen
+te validate -m Vertrieb.SemanticModel --errors-only
 ```
 
 So sieht die erzeugte Tabelle aus (gekürzt, **prüfen**):

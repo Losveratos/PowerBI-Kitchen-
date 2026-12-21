@@ -1,0 +1,16 @@
+{
+  "specHash": "3aaa17c5",
+  "specName": "Analyse-Testfall",
+  "addOnly": false,
+  "pages": [
+    {
+      "name": "Übersicht",
+      "dir": "Ubersicht"
+    },
+    {
+      "name": "Detail Produktlinie",
+      "dir": "Detail_Produktlinie"
+    }
+  ],
+  "stale": []
+}

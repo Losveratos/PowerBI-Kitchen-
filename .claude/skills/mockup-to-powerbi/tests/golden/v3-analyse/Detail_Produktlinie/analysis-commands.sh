@@ -5,12 +5,12 @@
 # das darf den Rest nicht abbrechen.
 
 # Nav-Button 'Übersicht' -> Seite 'Übersicht'
-pbir visuals action "Test.Report/Detail Produktlinie.Page/chrome_nav_1.Visual" --type PageNavigation --target "Übersicht"
+pbir visuals action 'Test.Report/Detail Produktlinie.Page/chrome_nav_1.Visual' --type PageNavigation --target 'Übersicht'
 
 # Button-Kachel „Zur Übersicht" -> Seite „Übersicht"
-pbir visuals action "Test.Report/Detail Produktlinie.Page/mk_btn01.Visual" --type PageNavigation --target "Übersicht"
+pbir visuals action 'Test.Report/Detail Produktlinie.Page/mk_btn01.Visual' --type PageNavigation --target 'Übersicht'
 
 # Notiz/Workshop-Status als Annotation im Bericht ablegen
-pbir add annotation "Test.Report/Detail Produktlinie.Page/mk_p6km182.Visual" --text "Drill-through-Ziel. Titel zeigt den gefilterten Wert (SELECTEDVALUE)." --author mockup-to-powerbi --category Documentation
+pbir add annotation 'Test.Report/Detail Produktlinie.Page/mk_p6km182.Visual' --text 'Drill-through-Ziel. Titel zeigt den gefilterten Wert (SELECTEDVALUE).' --author mockup-to-powerbi --category Documentation
 # Vorauswahl im Slicer „Year" = 2026
-pbir add filter DimDate Year -v "Test.Report/Detail Produktlinie.Page/mk_slicer_Year_p2.Visual" --values 2026
+pbir add filter DimDate Year -v 'Test.Report/Detail Produktlinie.Page/mk_slicer_Year_p2.Visual' --values 2026

@@ -1,0 +1,12 @@
+{
+  "specHash": "14048cc9",
+  "specName": "Nur ChartKitchen",
+  "addOnly": false,
+  "pages": [
+    {
+      "name": "Übersicht",
+      "dir": "Ubersicht"
+    }
+  ],
+  "stale": []
+}
