@@ -8,7 +8,8 @@
 
 Jeder Prüflauf schreibt einen Ordner (Standard: fabscan-bericht/) mit
 bericht.html, zusammenfassung.md, befunde.json und befunde.csv.
-Exit-Code: 0 = unter der Schwelle (--fail-on) · 1 = Befunde ab Schwelle · 2 = Aufruffehler.
+Exit-Code: 0 = unter der Schwelle (--fail-on) · 1 = Befunde ab Schwelle · 2 = Aufruf- oder Dateifehler, oder
+nichts geprüft · 3 = interner Fehler.
 """
 from __future__ import annotations
 
@@ -19,6 +20,10 @@ import sys
 
 from . import (__version__, ausnahmen, checks, config, export, fetch, herkunft, querylog, report, scanapi, tenant, tmdl,
                verlauf)
+
+
+UNCHECKED_HELP = ("Exit-Code 1 auch, wenn ein Thema nicht prüfbar war (graues ? in der Ampel, z. B. Modell nicht "
+                  "gefunden oder Datei nicht lesbar); Exit-Code 2, wenn gar nichts geprüft wurde")
 
 
 def _scan_parser(prog: str) -> argparse.ArgumentParser:
@@ -37,6 +42,7 @@ def _scan_parser(prog: str) -> argparse.ArgumentParser:
     ap.add_argument("--include-reports", action="store_true", help="auch Abfragen aus Power-BI-Berichten prüfen")
     ap.add_argument("--fail-on", choices=["fail", "warn", "never"], default="never",
                     help="ab welcher Stufe der Exit-Code 1 ist (für CI: fail)")
+    ap.add_argument("--fail-on-unchecked", dest="fail_unchecked", action="store_true", help=UNCHECKED_HELP)
     ap.add_argument("--ausnahmen", "--exceptions", dest="ausnahmen", default="",
                     help=f"Ausnahmen-Datei (JSON) mit begründet akzeptierten Befunden; Standard: {ausnahmen.FILE_NAME} "
                          "im Repo bzw. im aktuellen Ordner")
@@ -91,6 +97,7 @@ def cmd_scan(argv) -> int:
         models += scanapi.load_scan(sr)
 
     apps, tenant_info, app_sev = [], None, {}
+    git_prefix = report.repo_meta(root).get("prefix", "") if root else ""
     if root:
         app_dirs = checks.find_apps(root)
         if a.app:
@@ -107,6 +114,7 @@ def cmd_scan(argv) -> int:
                 print(f"Konfiguration: {err}", file=sys.stderr)
                 return 2
             apps.append(checks.scan_app(d, root, app_models, app_cfg.connectors, app_cfg.visible_filters))
+            apps[-1].meta["git_prefix"] = git_prefix
             app_sev[apps[-1].name] = app_cfg.severity
     for w in cfg.warnings:
         print(f"Hinweis {w}", file=sys.stderr)
@@ -135,7 +143,7 @@ def cmd_scan(argv) -> int:
         print(err, file=sys.stderr)
         return 2
     if tenant_info:
-        extra["coverage"] = tenant.coverage(models, apps, include_reports=a.include_reports)
+        extra["coverage"] = tenant.coverage(models, apps, include_reports=a.include_reports, notes=cat.notes)
     scope = os.path.basename(root) if root else "Tenant"
     try:
         prev = _previous(a.vorlauf, a.out, a.kein_vorlauf)
@@ -151,17 +159,17 @@ def cmd_scan(argv) -> int:
         with open(a.json, "w", encoding="utf-8") as fh:
             fh.write(report.to_json(apps, root))
     if not a.quiet:
-        print(report.to_text(apps) if apps else "Keine Apps oder Clients mit Abfragen gefunden.")
+        print(report.to_text(apps) if apps else "Nichts geprüft: keine Apps oder Clients mit Abfragen gefunden.")
         with open(paths["json"], encoding="utf-8") as fh:
             line = verlauf.trend_line(json.load(fh).get("trend"))
         if line:
-            print("\n" + line)
+            print("\n" + report.one_line(line, 600))
         print(f"\nBericht:          {paths['html']}\nZusammenfassung:  {paths['md']}\n"
               f"Daten:            {paths['json']} · {paths['csv']}")
     else:
         print(paths["html"])
     _report_ausnahmen(extra["ausnahmen"])
-    return _fail_code(apps, a.fail_on)
+    return _fail_code(apps, a.fail_on, a.fail_unchecked)
 
 
 def _catalog(a, tenant_id: str = "", online=None) -> herkunft.Catalog:
@@ -257,11 +265,28 @@ def _report_ausnahmen(info: dict) -> None:
         print(line, file=sys.stderr)
 
 
-def _fail_code(apps, fail_on: str) -> int:
-    if fail_on == "never":
+def _fail_code(apps, fail_on: str, unchecked: bool = False) -> int:
+    """0 unter der Schwelle, 1 Befunde ab der Schwelle (oder mit --fail-on-unchecked ein nicht prüfbares Thema),
+    2 wenn nichts geprüft wurde und der Lauf als Tor dient (--fail-on fail|warn oder --fail-on-unchecked)."""
+    if fail_on == "never" and not unchecked:
         return 0
+    if not apps:
+        print("Nichts geprüft: keine Apps oder Clients mit Abfragen gefunden. Das ist kein bestandener Lauf.",
+              file=sys.stderr)
+        return 2
     worst = min((checks.SEV_ORDER[f.severity] for x in apps for f in x.findings), default=9)
-    return 1 if worst <= checks.SEV_ORDER[fail_on] else 0
+    if fail_on != "never" and worst <= checks.SEV_ORDER[fail_on]:
+        return 1
+    if unchecked:
+        from . import themen
+        grey = [(x.name, themen.unchecked(x)) for x in apps]
+        grey = [(n, t) for n, t in grey if t]
+        if grey:
+            labels = {k: lbl for k, lbl, _ in themen.THEMES}
+            print("Nicht prüfbar (--fail-on-unchecked): "
+                  + "; ".join(f"{n}: {', '.join(labels[k] for k in t)}" for n, t in grey), file=sys.stderr)
+            return 1
+    return 0
 
 
 def cmd_fetch(argv, fetcher=None) -> int:
@@ -279,6 +304,7 @@ def cmd_fetch(argv, fetcher=None) -> int:
     ap.add_argument("-o", "--out", default="fabscan-tenant", help="Ausgabeordner (Standard: fabscan-tenant)")
     ap.add_argument("--title", default="")
     ap.add_argument("--fail-on", choices=["fail", "warn", "never"], default="never")
+    ap.add_argument("--fail-on-unchecked", dest="fail_unchecked", action="store_true", help=UNCHECKED_HELP)
     ap.add_argument("--ausnahmen", "--exceptions", dest="ausnahmen", default="",
                     help=f"Ausnahmen-Datei (JSON); Standard: {ausnahmen.FILE_NAME} im aktuellen Ordner")
     ap.add_argument("--vorlauf", default="", help="befunde.json (oder Ordner) eines früheren Laufs für den Trend; "
@@ -328,7 +354,8 @@ def cmd_fetch(argv, fetcher=None) -> int:
         for label, n in counts:
             print(f"  {label}: {n} verschiedene Abfragen")
         with open(os.path.join(raw, "abfragen.json"), "w", encoding="utf-8") as fh:
-            json.dump(rows, fh, ensure_ascii=False, default=str)
+            # wie der Bericht: Nutzerkennungen nur als Pseudonym, Klartext allein mit --klarnamen
+            json.dump(querylog.pseudonymize_rows(rows, a.klarnamen), fh, ensure_ascii=False, default=str)
     except fetch.FetchError as e:
         print(f"\nAbbruch: {e}", file=sys.stderr)
         return 2
@@ -352,7 +379,7 @@ def cmd_fetch(argv, fetcher=None) -> int:
     extra["coverage"] = tenant.coverage(
         models, log_apps, workspaces=len(ids),
         workspaces_monitoring=None if a.monitoring else len(f.monitored_ws & wanted),
-        days=a.days, include_reports=a.include_reports)
+        days=a.days, include_reports=a.include_reports, notes=f.notes)
     try:
         prev = _previous(a.vorlauf, a.out, a.kein_vorlauf)
     except ValueError as err:
@@ -361,14 +388,16 @@ def cmd_fetch(argv, fetcher=None) -> int:
     paths = export.write_run(log_apps, a.out, "", title, info, scope=scope, extra=extra, previous=prev,
                              history_path=None if a.kein_vorlauf else os.path.join(a.out, verlauf.HISTORY_FILE))
     print("4 · Bericht\n")
-    print(report.to_text(log_apps) if log_apps else "Keine Clients mit Abfragen im Zeitraum (nur Modell-Übersicht).")
+    print(report.to_text(log_apps) if log_apps else "Nichts geprüft: keine Clients mit Abfragen im Zeitraum (nur Modell-Übersicht). "
+          "Das ist kein Ergebnis „alles in Ordnung“.")
     for n in f.notes:
         print(f"\nHinweis: {n}")
     print(f"\nBericht:          {paths['html']}\nZusammenfassung:  {paths['md']}\n"
-          f"Daten:            {paths['json']} · {paths['csv']}\nRohdaten:         {raw}\n"
+          f"Daten:            {paths['json']} · {paths['csv']}\n"
+          f"Rohdaten:         {raw} (Modelle und Abfragen im Wortlaut, nicht mit dem Bericht weitergeben)\n"
           f"Angemeldet über:  {f.auth.method or '–'}")
     _report_ausnahmen(extra["ausnahmen"])
-    return _fail_code(log_apps, a.fail_on)
+    return _fail_code(log_apps, a.fail_on, a.fail_unchecked)
 
 
 def cmd_notebook(argv) -> int:
@@ -392,7 +421,11 @@ def cmd_skill(argv) -> int:
         print("In claude.ai unter Einstellungen → Fähigkeiten/Skills hochladen.")
     else:
         target = a.ziel or os.path.join(os.path.expanduser("~"), ".claude", "skills", "fabscan")
-        print(skill.install(target))
+        try:
+            print(skill.install(target))
+        except ValueError as err:
+            print(err, file=sys.stderr)
+            return 2
         print("Fertig. In Claude Code einfach fragen: „Prüf meine Fabric Apps“ oder /fabscan.")
     return 0
 
@@ -409,8 +442,33 @@ def utf8_output() -> None:
 
 
 def main(argv=None) -> int:
+    """Exit-Codes: 0 unter der Schwelle · 1 Befunde ab Schwelle · 2 Aufruf- oder Dateifehler, nichts geprüft ·
+    3 interner Fehler. Ein Absturz darf nie wie „Befunde ab Schwelle“ aussehen."""
     utf8_output()
     argv = list(sys.argv[1:] if argv is None else argv)
+    try:
+        return _dispatch(argv)
+    except (OSError, UnicodeError, json.JSONDecodeError) as err:
+        if os.environ.get("FABSCAN_DEBUG"):
+            raise
+        name = getattr(err, "filename", None)
+        print(f"Abbruch: {name + ': ' if name else ''}{getattr(err, 'strerror', None) or err} "
+              "(Datei oder Ordner nicht lesbar oder nicht beschreibbar).", file=sys.stderr)
+        return 2
+    except ValueError as err:
+        if os.environ.get("FABSCAN_DEBUG"):
+            raise
+        print(f"Abbruch: {err}", file=sys.stderr)
+        return 2
+    except Exception as err:            # noqa: BLE001  letzter Fänger, damit CI Absturz und Befund unterscheidet
+        if os.environ.get("FABSCAN_DEBUG"):
+            raise
+        print(f"Interner Fehler in fabscan ({type(err).__name__}: {err}). Bitte melden; mit FABSCAN_DEBUG=1 erscheint "
+              "die volle Fehlerspur.", file=sys.stderr)
+        return 3
+
+
+def _dispatch(argv) -> int:
     if argv and argv[0] == "fetch":
         return cmd_fetch(argv[1:])
     if argv and argv[0] == "notebook":

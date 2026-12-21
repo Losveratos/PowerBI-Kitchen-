@@ -107,17 +107,69 @@ def is_mdx(text: str) -> bool:
     return t.startswith("SELECT") or t.startswith("WITH ") or t.startswith("DRILLTHROUGH")
 
 
+SALT_ENV = "FABSCAN_PSEUDONYM_SALZ"
+SALT_FILE_ENV = "FABSCAN_PSEUDONYM_SALZ_DATEI"
+_salt_cache: dict = {}
+
+
+def salt_file() -> str:
+    """Ort des Salzes dieser Installation: FABSCAN_PSEUDONYM_SALZ_DATEI, sonst ~/.config/fabscan/pseudonym-salz."""
+    import os
+    return os.environ.get(SALT_FILE_ENV) or os.path.join(os.path.expanduser("~"), ".config", "fabscan", "pseudonym-salz")
+
+
+def salt() -> str:
+    """Salz für die Pseudonyme: FABSCAN_PSEUDONYM_SALZ, sonst ein zufälliges Salz je Installation, das beim ersten
+    Lauf entsteht (salt_file). Ohne geheimes Salz ließe sich jede Kennung mit einer Namensliste zurückrechnen. Lässt
+    sich die Datei nicht anlegen, gilt ein Zufallswert nur für diesen Lauf."""
+    import os
+    import secrets
+    env = os.environ.get(SALT_ENV)
+    if env:
+        return env
+    path = salt_file()
+    if path in _salt_cache:
+        return _salt_cache[path]
+    value = ""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            value = fh.read().strip()
+    except OSError:
+        pass
+    if len(value) < 16:
+        value = secrets.token_hex(24)
+        try:
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                fh.write(value + "\n")
+        except OSError:
+            pass
+    _salt_cache[path] = value
+    return value
+
+
 def kennung(user: str, klarnamen: bool = False) -> str:
     """Nutzerkennung für den Bericht. Technische Identitäten (is_service_principal) bleiben, Personen-Kennungen
-    werden zum Pseudonym „Kennung-<8 Zeichen>“ (SHA-256, gleich über Läufe; Salz per Umgebung
-    FABSCAN_PSEUDONYM_SALZ). Klarnamen nur auf Wunsch (--klarnamen)."""
+    werden zum Pseudonym „Kennung-<12 Zeichen>“ (HMAC-SHA-256 mit dem Salz der Installation, siehe salt; gleich über
+    Läufe mit demselben Salz). Ein Pseudonym, keine Anonymisierung. Klarnamen nur auf Wunsch (--klarnamen)."""
     u = (user or "").strip()
-    if klarnamen or not u or is_service_principal(u):
+    if klarnamen or not u or is_service_principal(u) or re.fullmatch(r"Kennung-[0-9a-f]{12}", u):
         return u
     import hashlib
-    import os
-    salt = os.environ.get("FABSCAN_PSEUDONYM_SALZ", "fabscan")
-    return "Kennung-" + hashlib.sha256((salt + "|" + u.lower()).encode("utf-8")).hexdigest()[:8]
+    import hmac
+    return "Kennung-" + hmac.new(salt().encode("utf-8"), u.lower().encode("utf-8"), hashlib.sha256).hexdigest()[:12]
+
+
+USER_FIELDS = ("ExecutingUser", "User", "executingUser", "user")
+
+
+def pseudonymize_rows(rows: list, klarnamen: bool = False) -> list:
+    """Kopie der Log-Zeilen für rohdaten/abfragen.json: Nutzerkennungen als Pseudonym, wie im Bericht."""
+    if klarnamen:
+        return rows
+    return [{k: (kennung(str(v)) if k in USER_FIELDS and v else v) for k, v in r.items()} if isinstance(r, dict) else r
+            for r in rows]
 
 
 def is_service_principal(user: str) -> bool:

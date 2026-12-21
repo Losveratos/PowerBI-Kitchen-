@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 
 from . import dax
 
-CODE_EXT = (".ts", ".tsx", ".js", ".jsx", ".mjs")
+CODE_EXT = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts", ".vue", ".svelte")
 SKIP_DIRS = {"node_modules", "dist", "build", "coverage", ".git", "test", "tests", "__tests__", "inspection", ".agents"}
 TEST_RX = re.compile(r"\.(spec|test|stories)\.[jt]sx?$")
 ALLOWED_HOSTS = ("fabric.microsoft.com", "powerbi.com", "analysis.windows.net", "microsoft.com",
@@ -21,8 +21,63 @@ SECRET_RX = [
     ("GitHub-Token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36}\b")),
     ("AWS-Schlüssel", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
 ]
+REDACTED = "‹entfernt›"
+_SECRET_NAME = (r"client[_-]?secret|api[_-]?key|access[_-]?token|auth[_-]?token|refresh[_-]?token|id[_-]?token|"
+                r"password|passwd|pwd|secret|token|sig|signature|subscription[_-]?key|x-functions-key|x-api-key|"
+                r"ocp-apim-subscription-key|authorization|accountkey|sharedaccesskey|sharedaccesssignature")
+REDACT_RX = [
+    # ?api_key=… und &sig=… in Adressen
+    (re.compile(r"(?i)([?&;](?:%s|code)=)[^&#\s\"'`<>;]+" % _SECRET_NAME), r"\1" + REDACTED),
+    # "x-functions-key": "…", password = '…', Authorization: `Bearer …`
+    (re.compile(r"(?i)((?:['\"`]?\b(?:%s)\b['\"`]?)\s*[:=,]\s*['\"`])(?:Bearer\s+|Basic\s+)?[^'\"`\s]{6,}(?=['\"`])"
+                % _SECRET_NAME), r"\1" + REDACTED),
+    # Password=…; in Verbindungszeichenfolgen
+    (re.compile(r"(?i)\b((?:password|pwd|accountkey|sharedaccesskey|sharedaccesssignature)\s*=\s*)[^;\s\"'`]{4,}"),
+     r"\1" + REDACTED),
+    (re.compile(r"(?i)\b(Bearer\s+)[A-Za-z0-9._~+/=-]{16,}"), r"\1" + REDACTED),
+    (re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}"), REDACTED),
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*"), REDACTED),
+    (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36}\b"), REDACTED),
+    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), REDACTED),
+    # user:passwort@host
+    (re.compile(r"(?i)(\b[a-z][a-z0-9+.-]*://[^/\s:@\"'`]+:)[^@/\s\"'`]+(?=@)"), r"\1" + REDACTED),
+]
+
+
+def redact(text: str) -> str:
+    """Zitierte Zeile oder Adresse ohne Geheimnisse: Werte von Schlüsseln, Token und Kennwörtern werden durch
+    ‹entfernt› ersetzt. Läuft über jede Fundstelle, bevor sie in Bericht, JSON, CSV oder Markdown steht."""
+    if not text:
+        return text or ""
+    for rx, repl in REDACT_RX:
+        text = rx.sub(repl, text)
+    return text
+
+
 STOP_FIELDS = {"id", "key", "sort", "name", "label", "typ", "type", "text", "date", "jahr", "year", "monat",
                "month", "kpi", "info", "url", "title", "code", "kind", "row", "col", "level"}
+
+
+def read_text(path: str) -> str:
+    """Datei als Text lesen, ohne an der Kodierung zu scheitern: UTF-8 (mit oder ohne BOM), UTF-16 mit BOM, sonst
+    Windows-1252. So wird eine Datei in Latin-1 geprüft statt still übersprungen. Wirft OSError, wenn sie fehlt."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return raw.decode("utf-16", errors="replace")
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")
+
+
+def inside(path: str, root: str) -> bool:
+    """Liegt die Datei wirklich unter root? Symlinks, die aus dem geprüften Ordner herausführen, werden nicht gelesen."""
+    try:
+        real, base = os.path.realpath(path), os.path.realpath(root)
+    except OSError:
+        return False
+    return real == base or real.startswith(base.rstrip(os.sep) + os.sep)
 
 
 @dataclass
@@ -47,7 +102,9 @@ class SourceFile:
         return self.text.count("\n", 0, pos) + 1
 
     def src_line(self, no: int) -> str:
-        lines = self.text.split("\n")
+        lines = self.__dict__.get("_lines")
+        if lines is None:               # einmal je Datei teilen, nicht je Zeile (sonst quadratische Laufzeit)
+            lines = self.__dict__["_lines"] = self.text.split("\n")
         return lines[no - 1].strip() if 0 < no <= len(lines) else ""
 
 
@@ -128,24 +185,35 @@ def mask_ts(text: str) -> tuple[str, list[StrLit]]:
     return "".join(out), lits
 
 
-def list_sources(app_dir: str, repo_root: str) -> list[SourceFile]:
+def list_sources(app_dir: str, repo_root: str, skipped: list | None = None) -> list[SourceFile]:
+    """skipped sammelt (Pfad, Grund) für Dateien, die nicht gelesen wurden; sie stehen dann im Bericht."""
     files = []
     for dirpath, dirnames, filenames in os.walk(app_dir):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")]
-        if os.sep + "rayfin" in dirpath.replace(app_dir, ""):
-            continue  # generierte Konnektor-Schemas
+        if "rayfin" in os.path.relpath(dirpath, app_dir).split(os.sep):
+            continue  # generierte Konnektor-Schemas: Ordner rayfin/, nicht jeder Ordner, der so beginnt
         for fn in filenames:
             if not fn.endswith(CODE_EXT) or fn.endswith(".d.ts") or TEST_RX.search(fn):
                 continue
             if fn in ("vite.config.ts", "eslint.config.js", "vitest.config.ts", "tailwind.config.js", "postcss.config.js"):
                 continue
             p = os.path.join(dirpath, fn)
-            try:
-                with open(p, encoding="utf-8") as fh:
-                    text = fh.read()
-            except (OSError, UnicodeDecodeError):
-                continue
             if "scripts" in os.path.relpath(p, app_dir).split(os.sep)[:1]:
+                continue
+            rel0 = os.path.relpath(p, repo_root)
+            if not inside(p, repo_root):
+                if skipped is not None:
+                    skipped.append((rel0, "Verknüpfung auf eine Datei außerhalb des geprüften Ordners"))
+                continue
+            try:
+                text = read_text(p)
+            except OSError:
+                if skipped is not None:
+                    skipped.append((rel0, "nicht lesbar"))
+                continue
+            if "\x00" in text[:4096]:
+                if skipped is not None:
+                    skipped.append((rel0, "keine Textdatei"))
                 continue
             masked, lits = mask_ts(text)
             rel = os.path.relpath(p, repo_root)
@@ -161,6 +229,17 @@ def dax_files(app_dir: str) -> list[str]:
     return sorted(out)
 
 
+def read_dax(path: str, repo_root: str) -> str | None:
+    """Text einer .dax-Datei, None wenn nicht lesbar (toter Link, Verknüpfung nach außen, Binärdatei)."""
+    if not inside(path, repo_root):
+        return None
+    try:
+        text = read_text(path)
+    except OSError:
+        return None
+    return None if "\x00" in text[:4096] else text
+
+
 DAX_HINT = re.compile(r"\b(EVALUATE|SUMMARIZECOLUMNS|CALCULATETABLE|SELECTCOLUMNS|TREATAS)\b")
 
 
@@ -168,7 +247,8 @@ def inline_queries(f: SourceFile) -> list[tuple[StrLit, str]]:
     """String-Literale, die nach DAX aussehen (Text, ${…} durch Platzhalter ersetzt)."""
     out = []
     for s in f.strings:
-        if s.template and DAX_HINT.search(s.value) and "EVALUATE" in s.value.upper():
+        # auch gewöhnliche Zeichenketten ("EVALUATE …"), nicht nur Template-Literale
+        if DAX_HINT.search(s.value) and re.search(r"\bEVALUATE\b", s.value, re.IGNORECASE):
             out.append((s, s.value.replace("${…}", "__X__")))
     return out
 
@@ -189,7 +269,8 @@ def calc_hits(files: list[SourceFile], fields: set[str]) -> list[Hit]:
     fields = {f for f in fields if len(f) >= 3 and f not in STOP_FIELDS}
     if not fields:
         return []
-    frx = re.compile(r"(?:\.|\[\s*['\"])(" + "|".join(re.escape(f) for f in sorted(fields, key=len, reverse=True)) + r")\b", re.IGNORECASE)
+    # r.umsatz, r["umsatz"], r["[Umsatz]"] und r["Sales[Amount]"] (so heißen die Spalten in der Antwort der Abfrage)
+    frx = re.compile(r"(?:\.|\[\s*['\"](?:[\w À-ÿ']*\[)?)(" + "|".join(re.escape(f) for f in sorted(fields, key=len, reverse=True)) + r")\b", re.IGNORECASE)
     hits = []
     for f in files:
         if f.vendor:
@@ -348,10 +429,11 @@ def entity_roles(app_dir: str, repo_root: str) -> list[dict]:
             if not fn.endswith(CODE_EXT) or fn.endswith(".d.ts") or TEST_RX.search(fn):
                 continue
             p = os.path.join(dirpath, fn)
+            if not inside(p, repo_root):
+                continue
             try:
-                with open(p, encoding="utf-8") as fh:
-                    text = fh.read()
-            except (OSError, UnicodeDecodeError):
+                text = read_text(p)
+            except OSError:
                 continue
             if "@role" not in text:
                 continue
@@ -362,11 +444,11 @@ def entity_roles(app_dir: str, repo_root: str) -> list[dict]:
                 args, close = _top_args(masked, m.end())
                 if not args:
                     continue
-                inside = lambda a: [s.value for s in lits if a[0] <= s.start < a[1] and not s.interp]
-                name = inside(args[0])
+                lits_in = lambda a: [s.value for s in lits if a[0] <= s.start < a[1] and not s.interp]
+                name = lits_in(args[0])
                 if len(name) != 1:
                     continue
-                actions = [a.strip().lower() for a in inside(args[1])] if len(args) > 1 else []
+                actions = [a.strip().lower() for a in lits_in(args[1])] if len(args) > 1 else []
                 opts = masked[args[2][0]:args[2][1]] if len(args) > 2 else ""
                 cm = _CLASS_RX.search(masked, close)
                 out.append({"file": os.path.relpath(p, repo_root), "line": text.count("\n", 0, m.start()) + 1,

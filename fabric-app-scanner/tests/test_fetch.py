@@ -208,6 +208,31 @@ class Fetch(unittest.TestCase):
         with open(os.path.join(self.tmp, "out", "befunde.json"), encoding="utf-8") as fh:
             self.assertIsNone(json.load(fh)["coverage"]["workspaces_monitoring"])   # von Hand angegeben: unbekannt
 
+    def test_workspace_by_id_falls_back_without_admin(self):
+        """-w <GUID> braucht vorher keinen Admin-Aufruf: das 403 kommt erst beim Scan und darf nicht abbrechen."""
+        rc, out, err, f = self.run_fetch(FakeFabric(admin=False), ["-w", WS])
+        self.assertEqual(rc, 0, err)
+        self.assertEqual(f.mode, "workspace")
+        self.assertEqual(self._scan_json()[0]["source"], "getDefinition")
+
+    def test_notes_reach_the_report_and_raw_data_is_pseudonymous(self):
+        rc, out, err, f = self.run_fetch(FakeFabric(admin=False), [])
+        self.assertEqual(rc, 0, err)
+        self.assertTrue(f.notes)
+        base = os.path.join(self.tmp, "out")
+        with open(os.path.join(base, "befunde.json"), encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh)["coverage"]["notes"], f.notes)
+        for name in ("bericht.html", "zusammenfassung.md"):
+            with open(os.path.join(base, name), encoding="utf-8") as fh:
+                self.assertIn("Ohne Fabric-Admin-Rechte geprüft", fh.read(), name)
+        with open(os.path.join(base, "rohdaten", "abfragen.json"), encoding="utf-8") as fh:
+            raw = fh.read()
+        self.assertNotIn("@contoso.com", raw)
+        self.assertIn("Kennung-", raw)
+        rc, out, err, f = self.run_fetch(FakeFabric(admin=False), ["--klarnamen"])
+        with open(os.path.join(base, "rohdaten", "abfragen.json"), encoding="utf-8") as fh:
+            self.assertIn("@contoso.com", fh.read())
+
     def _scan_json(self):
         with open(os.path.join(self.tmp, "out", "rohdaten", "scan.json"), encoding="utf-8") as fh:
             return json.load(fh)

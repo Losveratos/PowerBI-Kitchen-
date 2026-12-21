@@ -8,7 +8,7 @@ import re
 import subprocess
 from urllib.parse import quote
 
-from . import __version__, herkunft, themen, verlauf
+from . import __version__, ausnahmen, herkunft, themen, verlauf
 from .checks import CATEGORIES, SEV_ORDER, AppResult
 from .texts import OVERALL_LABEL, OVERALL_ORDER, RULES
 
@@ -25,7 +25,9 @@ def repo_meta(root: str) -> dict:
     remote = git("remote", "get-url", "origin")
     m = re.search(r"github\.com[:/](.+?)(?:\.git)?$", remote)
     return {"remote": f"https://github.com/{m.group(1)}" if m else "", "sha": git("rev-parse", "HEAD"),
-            "branch": git("rev-parse", "--abbrev-ref", "HEAD"), "slug": m.group(1) if m else ""}
+            "branch": git("rev-parse", "--abbrev-ref", "HEAD"), "slug": m.group(1) if m else "",
+            # Pfad des geprüften Ordners ab der Git-Wurzel ("" an der Wurzel oder ohne Git), für Links und Befund-IDs
+            "prefix": git("rev-parse", "--show-prefix") if root else ""}
 
 
 def _slash(path: str) -> str:
@@ -36,7 +38,7 @@ def _slash(path: str) -> str:
 def _link(meta: dict, path: str, line: int) -> str:
     if not meta.get("remote") or not meta.get("sha") or not path:
         return ""
-    return f"{meta['remote']}/blob/{meta['sha']}/{quote(_slash(path))}" + (f"#L{line}" if line else "")
+    return f"{meta['remote']}/blob/{meta['sha']}/{quote(_slash(meta.get('prefix') or '') + _slash(path))}" + (f"#L{line}" if line else "")
 
 
 def to_json(apps: list[AppResult], root: str) -> str:
@@ -50,7 +52,7 @@ def to_json(apps: list[AppResult], root: str) -> str:
             "connectors": [{"name": b.connector.name, "type": b.connector.type, "auth": b.connector.auth,
                             "model": b.model.name if b.model else None, "match": b.method,
                             "coverage": list(b.coverage), "queries": len(b.queries)} for b in a.bindings],
-            "findings": [{"id": f.id, "status": f.status, "category": f.category, "severity": f.severity,
+            "findings": [{"id": f.id, "exception_id": ausnahmen.exception_id(f), "status": f.status, "category": f.category, "severity": f.severity,
                           "rule": f.rule, "title": f.title, "detail": f.detail, "advice": f.advice,
                           "exception": f.exception,
                           "occurrences": [{"file": o[0], "line": o[1], "evidence": o[2]} for o in f.occurrences]}
@@ -59,14 +61,21 @@ def to_json(apps: list[AppResult], root: str) -> str:
     return json.dumps(out, ensure_ascii=False, indent=2)
 
 
+def one_line(text, limit: int = 200) -> str:
+    """Fremder Text für die Konsole: eine Zeile, ohne Steuerzeichen (auch ESC), gekürzt."""
+    s = " ".join(re.sub(r"[\x00-\x1f\x7f\u2028\u2029]", " ", str(text or "")).split())
+    return s if len(s) <= limit else s[: limit - 1] + "…"
+
+
 def to_text(apps: list[AppResult]) -> str:
     """Ampel je Thema als Textzeilen (Konsole): ✗ kritisch, ⚠ prüfen, ✓ unauffällig, ? nicht prüfbar."""
-    w = max([len(a.name) for a in apps] + [4])
+    names = {id(a): one_line(a.name, 60) for a in apps}       # Namen aus dem Repo: eine Zeile, ohne Steuerzeichen
+    w = max([len(n) for n in names.values()] + [4])
     head = "App".ljust(w) + "  " + "  ".join(f"{lbl[:16]:<16}" for _, lbl, _ in themen.THEMES)
     rows = [head, "-" * len(head)]
     for a in apps:
         ts = themen.theme_status(a)
-        rows.append(a.name.ljust(w) + "  " + "  ".join(
+        rows.append(names[id(a)].ljust(w) + "  " + "  ".join(
             f"{themen.STATE_SYM[ts[k][0]]} {themen.STATE_SHORT[ts[k][0]]:<14}" for k, _, _ in themen.THEMES))
     return "\n".join(rows)
 
@@ -209,8 +218,13 @@ def _plain(f) -> dict:
     if not t:
         return {"head": f.title, "why": f.detail, "todo": f.advice}
     head = t["head"].format(n=n, names=_names(f), x=_source_of(f))
-    if f.rule == "CALC-TS" and f.severity == "info":
-        head = f"An {n} Stellen rechnet der Darstellungscode mit Werten aus den Abfragen (Skalierung, Formatierung)."
+    if f.rule == "CALC-TS" and f.title.startswith("Rechnen mit Abfragefeldern im Darstellungscode"):
+        head = (f"An {n} Stellen rechnet der Darstellungscode mit Werten aus den Abfragen (Skalierung, Formatierung)."
+                if n != 1 else "An einer Stelle rechnet der Darstellungscode mit Werten aus den Abfragen (Skalierung, Formatierung).")
+    elif f.rule == "CALC-TS" and f.severity == "info":
+        head = (f"An {n} Stellen rechnet der App-Code vermutlich mit Werten aus den Abfragen, etwa zum Umrechnen von "
+                "Einheiten. Bitte ansehen." if n != 1 else
+                "An einer Stelle rechnet der App-Code vermutlich mit Werten aus den Abfragen. Bitte ansehen.")
     if f.rule == "SEC-ANON" and f.severity == "fail":
         head = "Die App gibt Daten aus Fabric ohne Anmeldung heraus (anonyme Rolle an einem Konnektor)."
     elif f.rule == "SEC-ANON" and f.title.startswith("App-Daten ohne Anmeldung änderbar"):
@@ -569,7 +583,7 @@ def _dev_details(a: AppResult, meta: dict) -> str:
         for f in fs:
             n = len(f.occurrences)
             parts.append(f"<details><summary><span class='pill {f.severity}'>{SEV_LABEL[f.severity]}</span>"
-                         f"<span class='t'>{e(f.title)}</span><span class='n mono'>{e(f.rule)} · {n}× · ID {e(f.id)}</span></summary>"
+                         f"<span class='t'>{e(f.title)}</span><span class='n mono'>{e(f.rule)} · {n}× · ID {e(ausnahmen.exception_id(f))}</span></summary>"
                          "<div class='body'>")
             if f.detail:
                 parts.append(f"<p>{e(f.detail)}</p>")
@@ -624,6 +638,8 @@ def coverage_lines(cov: dict | None) -> list[str]:
     parts = [f"{cov.get('models', 0)} im Scan"]
     if cov.get("models_names_only"):
         parts.append(f"{cov['models_names_only']} nur mit Namen (ohne DAX und Rollen)")
+    if cov.get("models_no_tables"):
+        parts.append(f"{cov['models_no_tables']} ohne Tabellen (nicht prüfbar)")
     if cov.get("models_unreadable"):
         parts.append(f"{cov['models_unreadable']} nicht lesbar")
     parts.append(f"{cov.get('models_queried', 0)} von Clients abgefragt")
@@ -643,7 +659,26 @@ def coverage_lines(cov: dict | None) -> list[str]:
         miss.append("alle Abfragen, weil in keinem Workspace Monitoring gefunden wurde")
     if miss:
         out.append("Nicht geprüft: " + ", ".join(miss) + ".")
+    if cov.get("systemic"):
+        out.append("Bei jedem Client nicht prüfbar (?): Abfluss, weil das Log keine Ergebnismengen enthält, und "
+                   "Zuordnung, weil der Client seinen Namen selbst meldet. Beide zählen nicht in den Kacheln.")
+    if not cov.get("clients"):
+        out.insert(0, "Nichts geprüft: Im Zeitraum wurden keine Abfragen von Clients gefunden. Das ist kein Ergebnis "
+                      "„alles in Ordnung“." + (" Gründe stehen in den Hinweisen darunter." if cov.get("notes") else ""))
+    out += [f"Hinweis: {n}" for n in cov.get("notes") or []]
     return out
+
+
+def empty_line(apps: list[AppResult], noun: str = "Apps") -> tuple[str, str, str]:
+    """Satz für das Gesamtbild, wenn kein Befund zu prüfen ist: (CSS-Klasse, Zeichen, Text). Grün nur, wenn
+    wirklich etwas geprüft wurde und kein Thema offen blieb."""
+    if not apps:
+        return ("grey", "?", f"Nichts geprüft: keine {noun} mit Abfragen gefunden. Das ist kein Ergebnis „alles in "
+                             "Ordnung“, siehe Abdeckung.")
+    if any(themen.unchecked(a) for a in apps):
+        return ("grey", "?", "Keine Befunde in den geprüften Themen. Mindestens ein Thema war nicht prüfbar (?), "
+                             "siehe Ampel je Thema.")
+    return ("ok", "✓", "Keine Befunde, die geprüft werden müssten.")
 
 
 def _accepted_section(apps: list[AppResult], aus: dict | None) -> str:
@@ -663,7 +698,7 @@ def _accepted_section(apps: list[AppResult], aus: dict | None) -> str:
             ex = f.exception or {}
             P.append(f"<tr><td>{e(a.name)}</td><td>{e(plain(f, a.origin)['head'])}</td><td>{e(str(ex.get('begruendung', '')))}</td>"
                      f"<td>{e(str(ex.get('verantwortlich', '')))}</td><td class='mono'>{e(str(ex.get('bis', '')))}</td>"
-                     f"<td class='mono'>{e(f.id)}</td></tr>")
+                     f"<td class='mono'>{e(ausnahmen.exception_id(f))}</td></tr>")
         P.append("</tbody></table></div>")
     if unused:
         P.append("<p class='meta'>Ausnahmen ohne Treffer in diesem Lauf (behoben oder veraltet): "
@@ -719,19 +754,23 @@ def _history_section(history: list[dict]) -> str:
     if len(history) < 2:
         return ""
     e = html.escape
-    runs = history[-8:]
+
+    def n(v) -> int:      # verlauf.json kann aus dem geprüften Repo stammen: nur ganze Zahlen übernehmen
+        return v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v < 10 ** 9 else 0
+    runs = [r for r in history if isinstance(r, dict)][-8:]
     P = ["<h2>Verlauf</h2><p class='meta'>Je Lauf und Thema die Zahl der Apps oder Clients mit ✗ und ⚠. Absolute Zahlen "
          "wachsen mit der Abdeckung, deshalb steht die Zahl der geprüften mit dabei.</p><div class='scroll'><table class='tbl hist'>"
          "<thead><tr><th>Lauf</th><th>geprüft</th>"]
     P += [f"<th>{e(lbl)}</th>" for _, lbl, _ in themen.THEMES]
     P.append("<th>offen</th><th>akzeptiert</th></tr></thead><tbody>")
     for r in reversed(runs):
-        P.append(f"<tr><td class='mono'>{e(_date(r.get('date', '')))}</td><td class='c'>{r.get('clients', 0)}</td>")
+        themes = r.get("themes") if isinstance(r.get("themes"), dict) else {}
+        P.append(f"<tr><td class='mono'>{e(_date(str(r.get('date', ''))[:10]))}</td><td class='c'>{n(r.get('clients'))}</td>")
         for k, _, _ in themen.THEMES:
-            c = (r.get("themes") or {}).get(k, {})
-            P.append(f"<td class='c'><span class='s fail'>{c.get('rot', 0)}</span> · "
-                     f"<span class='s warn'>{c.get('gelb', 0)}</span></td>")
-        P.append(f"<td class='c'>{r.get('open', 0)}</td><td class='c'>{r.get('accepted', 0)}</td></tr>")
+            c = themes.get(k) if isinstance(themes.get(k), dict) else {}
+            P.append(f"<td class='c'><span class='s fail'>{n(c.get('rot'))}</span> · "
+                     f"<span class='s warn'>{n(c.get('gelb'))}</span></td>")
+        P.append(f"<td class='c'>{n(r.get('open'))}</td><td class='c'>{n(r.get('accepted'))}</td></tr>")
     P.append("</tbody></table></div>")
     return "".join(P)
 
@@ -805,7 +844,8 @@ def to_html(apps: list[AppResult], root: str, title: str = "", tenant: dict | No
     for sev, sent in ov:
         P.append(f"<li><span class='s {sev}'>{SYM[sev]}</span>{sent}</li>")
     if not ov:
-        P.append("<li><span class='s ok'>✓</span>Keine Befunde, die geprüft werden müssten.</li>")
+        css, sym, text = empty_line(apps, "Clients" if tenant else "Apps")
+        P.append(f"<li><span class='s {css}'>{sym}</span>{e(text)}</li>")
     P.append("</ul>")
     if tenant:
         P.append(_tenant_section(tenant))

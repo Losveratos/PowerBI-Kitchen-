@@ -54,6 +54,9 @@ class Model:
     partitions: dict = field(default_factory=dict)
     expressions: dict = field(default_factory=dict)
     item_id: str = ""        # Fabric-Item-ID, wenn bekannt (Scan, getDefinition)
+    # Dateien des Modells, die nicht gelesen werden konnten (Pfad, Grund). Nicht leer: Modell gilt als nicht lesbar,
+    # fehlende Tabellen und Felder werden dann nicht der App angelastet.
+    problems: list = field(default_factory=list)
     workspace_id: str = ""
 
     def add_helper(self, table: str, column: str) -> None:
@@ -85,7 +88,7 @@ class Model:
 _HEAD = re.compile(r"^(measure|column|calculationItem)\s+('(?:[^']|'')+'|[^=]+?)\s*(?:=\s*(.*))?$")
 
 
-def _depth(line: str) -> int:
+def _depth(line: str, unit: int = 4) -> int:
     d = 0
     for ch in line:
         if ch == "\t":
@@ -94,8 +97,16 @@ def _depth(line: str) -> int:
             break
     if d == 0:
         sp = len(line) - len(line.lstrip(" "))
-        d = sp // 4
+        d = sp // (unit or 4)
     return d
+
+
+def _indent_unit(lines: list[str]) -> int:
+    """Einzugsbreite einer TMDL-Datei mit Leerzeichen: die der ersten eingerückten Zeile (2, 4 …). Tabs zählen einzeln."""
+    for line in lines:
+        if line.startswith(" ") and line.strip():
+            return len(line) - len(line.lstrip(" "))
+    return 4
 
 
 RE_TMDL_EXPR = re.compile(r"(?m)^expression\s+('(?:[^']|'')+'|\"[^\"]+\"|[^\s=]+)\s*=")
@@ -137,9 +148,10 @@ def read_expressions(text: str) -> dict[str, str]:
 
 
 def _parse_tmdl_table(path: str, rel: str, model: Model) -> None:
-    with open(path, encoding="utf-8-sig") as fh:
-        text = fh.read()
+    from .tsscan import read_text
+    text = read_text(path)
     lines = text.split("\n")
+    unit = _indent_unit(lines)
     head = re.search(r"(?m)^table\s+(.+?)\s*$", text)
     parts = read_partitions(text)
     if head and parts:
@@ -152,7 +164,7 @@ def _parse_tmdl_table(path: str, rel: str, model: Model) -> None:
     for no, raw in enumerate(lines, 1):
         line = raw.rstrip("\r")
         s = line.strip()
-        d = _depth(line)
+        d = _depth(line, unit)
         if fence:
             if s.startswith("```"):
                 fence = False
@@ -221,7 +233,7 @@ def split_column_ref(ref: str) -> tuple[str, str]:
 
 
 def _parse_relationships(path: str, model: Model) -> None:
-    with open(path, encoding="utf-8-sig") as fh:
+    with open(path, encoding="utf-8-sig", errors="replace") as fh:
         for raw in fh:
             m = re.match(r"^\s*(fromColumn|toColumn):\s*(.+)$", raw.rstrip("\r\n"))
             if m:
@@ -233,7 +245,7 @@ def _parse_roles(folder: str, rel_base: str, model: Model) -> None:
         if not fn.endswith(".tmdl"):
             continue
         role = None
-        with open(os.path.join(folder, fn), encoding="utf-8-sig") as fh:
+        with open(os.path.join(folder, fn), encoding="utf-8-sig", errors="replace") as fh:
             for raw in fh:
                 s = raw.strip()
                 m = re.match(r"^role\s+(.+)$", s)
@@ -294,8 +306,12 @@ def load_model(folder: str, root: str) -> Model:
         try:
             with open(plat, encoding="utf-8-sig") as fh:
                 p = json.load(fh)
-            model.name = p.get("metadata", {}).get("displayName", name)
-            model.logical_id = p.get("config", {}).get("logicalId", "")
+            meta = p.get("metadata") if isinstance(p, dict) else None
+            conf = p.get("config") if isinstance(p, dict) else None
+            if isinstance(meta, dict) and isinstance(meta.get("displayName"), str) and meta["displayName"].strip():
+                model.name = meta["displayName"]
+            if isinstance(conf, dict) and isinstance(conf.get("logicalId"), str):
+                model.logical_id = conf["logicalId"]
         except (OSError, ValueError):
             pass
     definition = os.path.join(folder, "definition")
@@ -305,20 +321,40 @@ def load_model(folder: str, root: str) -> Model:
             for fn in sorted(os.listdir(tdir)):
                 if fn.endswith(".tmdl"):
                     p = os.path.join(tdir, fn)
-                    _parse_tmdl_table(p, os.path.relpath(p, root), model)
+                    before = set(model.tables)
+                    if _guard(model, p, root, _parse_tmdl_table, p, os.path.relpath(p, root), model):
+                        new = [model.tables[k] for k in set(model.tables) - before]
+                        if not new or not any(t.columns or t.measures for t in new):
+                            model.problems.append((os.path.relpath(p, root).replace(os.sep, "/"),
+                                                   "keine Tabelle mit Spalten oder Measures erkannt"))
         rdir = os.path.join(definition, "roles")
         if os.path.isdir(rdir):
-            _parse_roles(rdir, root, model)
+            _guard(model, rdir, root, _parse_roles, rdir, root, model)
         rel = os.path.join(definition, "relationships.tmdl")
         if os.path.exists(rel):
-            _parse_relationships(rel, model)
+            _guard(model, rel, root, _parse_relationships, rel, model)
         exp = os.path.join(definition, "expressions.tmdl")
         if os.path.exists(exp):
-            with open(exp, encoding="utf-8-sig") as fh:
-                model.expressions = read_expressions(fh.read())
+            from .tsscan import read_text
+
+            def _expr():
+                model.expressions = read_expressions(read_text(exp))
+            _guard(model, exp, root, _expr)
     elif os.path.exists(os.path.join(folder, "model.bim")):
-        _parse_bim(os.path.join(folder, "model.bim"), model)
+        bim = os.path.join(folder, "model.bim")
+        _guard(model, bim, root, _parse_bim, bim, model)
     return model
+
+
+def _guard(model: Model, path: str, root: str, fn, *args) -> bool:
+    """Eine kaputte Datei darf den Lauf nicht abbrechen: Fehler als Problem des Modells merken."""
+    try:
+        fn(*args)
+        return True
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError, AttributeError, IndexError, RecursionError) as err:
+        model.problems.append((os.path.relpath(path, root).replace(os.sep, "/"),
+                               f"nicht lesbar ({type(err).__name__})"))
+        return False
 
 
 def find_models(root: str) -> list[Model]:
