@@ -77,7 +77,7 @@ const FAKE_DIR = `window.__fakeDir = function mk(t) {
     if (fs.existsSync(ALT)) {
       S.section('Bestehender Bericht, gerahmt (meta.addOnly)');
       const { ctx, page, log } = await B.openTool(browser, srv.url);
-      await page.addScriptTag({ content: FAKE_DIR });
+      await page.evaluate(FAKE_DIR);   // nicht addScriptTag: die CSP der Seite sperrt Inline-Skripte
       await B.waitOpen(page, 'dlgStart', 6000); await page.click('#mksClose');
       await page.evaluate(async t => window.MK_STD.importDir(window.__fakeDir(t)), tree(ALT));
       await B.waitOpen(page, 'dlgStd');

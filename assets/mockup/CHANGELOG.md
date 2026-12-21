@@ -5,6 +5,34 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
 
 ## Unveröffentlicht
 
+- **Review Dezember 2026, Sicherheit und Laden:** MockupKitchen prüft jeden Stand beim Laden (Arbeitsdatei, dwg-Stand,
+  Autosave) auf einer Kopie, heilt IDs, Aufzählungen, Farben und Zahlen und sichert einen kaputten Autosave, statt ihn zu
+  überschreiben. Kundentexte laufen überall durch `esc()`. `mockup-kitchen.html` hat eine Content Security Policy
+  (nur eigene Skripte, Verbindungen nur zu sich selbst und zum Live-Helfer auf 127.0.0.1), der Standalone-Build trägt
+  sie mit Hashes, die Claude-App baut ohne. Einlesen ist begrenzt (300 Seiten, 1000 Kacheln, 8 MB je Datei, 5000 Dateien
+  je Ordner), das TMDL-Erkennen läuft auch bei 200 000 Zeilen in Millisekunden. Neue Prüfungen `load-safety`, `csp`.
+- **Review, Bestehendes Projekt:** Erst lesen, dann ersetzen: scheitert das Übernehmen, bleibt der Entwurf, wie er war
+  (in Browser und Claude-App). Nur geänderte Seiten werden gerahmt, der Zusatz ist eindeutig („(Standard)“,
+  „(Standard 2)“). Hinweise beim Einlesen sind gruppiert (genähert, Reihenfolge der Kacheln, Grenzen) und in
+  Alltagssprache. Die Standards stehen im Reiter Zonen, der Einstieg erklärt vier Wege und sieben Fragen. Fabric-App-Leser:
+  Chart und Abfrage werden über Bezeichner verbunden, Kopf, Filter und Fuß einer dwg-App kommen pixelgenau.
+- **Review, add-only-Vertrag:** Die Spec sagt mit `meta.addOnly` und `pages[].framedFrom`, dass der Bestand unangetastet
+  bleibt. Skill und dwg legen dann nur neue Seiten an, mischen kein Theme ein, setzen keine Startseite und brechen bei
+  einem Namenskonflikt ab. Der Live-Modus schreibt `meta.addOnly: false`, solange keine Seite gerahmt ist, damit
+  eingelesene Seiten weiter direkt geändert werden. Befehle für Bash und PowerShell sind sicher gequotet, `.ps1` mit BOM.
+- **Review, Claude-App:** absolute Pfade und Quoting je Plattform, Ausführen nur nach geprüftem Plan
+  (`dwg deploy … --plan --json`: ersetzte Seiten gelb, Probleme rot, Deploy gesperrt), Modell in anderem Workspace aus
+  `.dwg-fabric-pull.json`, Rückfrage vor Löschen und Überschreiben, Rechte-Dialog bei fehlendem Zugriff, Datenschutz in
+  Hilfe, Über und `datenschutz.html`.
+- **Review, Live-Helfer:** Sperre `runner.lock`, Freigaben mit Hash über vorher und nachher und Sitzungsschlüssel,
+  Aufräumen nach Absturz, Rücknahme auch für Modelländerungen, add-only-Konflikt hält an (Exit 2), nur eigene Prozesse
+  werden beendet, `.cmd`-Shims ohne Shell. Im Browser verbindet nur ein Tab je Projekt (Übernehmen fragt nach).
+- **Review, Bedienung und Leistung:** Rückgängig speichert das Modell nur bei Änderung (200 Schritte 2 MB statt 481 MB,
+  Ziehen 1,4 ms statt 47 ms), Autosave gebündelt und sofort beim Seitenwechsel und Schließen. Kopierte Seiten heißen
+  „(Kopie)“, „(Kopie 2)“. Startsprache aus `?lang=`, gespeicherter Wahl oder Browser. Die Tour weicht dem Claude-Panel
+  aus. Speicher voll und zweiter Tab werden angezeigt. Neue Prüfungen `perf`, `ui-hooks`.
+- **Website:** dwg cli Version 0.2.0 auf `dwg-cli.html`, `dwg-cli-einstieg.html` (je DE und EN), `llms.txt` und im SEO-Block.
+
 - **Bericht aus dem Fabric-Workspace (Schritt 7):** In der Claude-App gibt es unter „Projekt“ den Abschnitt „Aus Fabric
   holen“: Workspace und Bericht eintragen, `dwg fabric pull` holt Bericht und Modell mit der fab-Anmeldung als PBIP
   (nur lesend, Standard-Ziel `~/Projekte/Fabric-<Bericht>`), danach öffnet MockupKitchen den Ordner wie „Projekt öffnen“

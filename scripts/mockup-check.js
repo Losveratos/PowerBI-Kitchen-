@@ -73,6 +73,9 @@ stages.push({ name: 'dwg-bridge', group: 'browser', cmd: process.execPath, args:
 stages.push({ name: 'standards', group: 'browser', cmd: process.execPath, args: ['tests/mockup/standards.test.js'].concat(q), timeout: 300 });
 stages.push({ name: 'load-safety', group: 'browser', cmd: process.execPath, args: ['tests/mockup/load-safety.test.js'].concat(q), timeout: 300 });
 stages.push({ name: 'contract', group: 'browser', cmd: process.execPath, args: ['tests/mockup/contract.test.js'], timeout: 600 });
+stages.push({ name: 'csp', group: 'browser', cmd: process.execPath, args: ['tests/mockup/csp.test.js'].concat(q), timeout: 600 });
+stages.push({ name: 'perf', group: 'browser', cmd: process.execPath, args: ['tests/mockup/perf.test.js'].concat(q), timeout: 300 });
+stages.push({ name: 'ui-hooks', group: 'browser', cmd: process.execPath, args: ['tests/mockup/ui-hooks.test.js'].concat(q), timeout: 300 });
 stages.push({ name: 'standalone', group: 'browser', cmd: process.execPath, args: ['tests/mockup/standalone.test.js'].concat(q), timeout: 600 });
 stages.push({ name: 'claude-app', group: 'browser', cmd: process.execPath, args: ['tests/mockup/claude-app.test.js'].concat(q), timeout: 600 });
 

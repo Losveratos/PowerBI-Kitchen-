@@ -27,7 +27,14 @@ steht zusätzlich in `tests/mockup/.artifacts/check-summary.json`.
 | browser | `e2e-pbir` | Export aus dem Browser, dann `mockup_to_pbir.py --validate` und `--plan`: Dateien vollständig, Hash gleich, jede Kachel im Sollbild mit identischem Rechteck; mit pbir im PATH zusätzlich `pbir batch validate` | rund 2 min |
 | browser | `tmdl-import` | TMDL-Ordner und TMDL-Skript als Einzeldatei (Dateiauswahl und Ablagefläche) aus `tmdl.fixtures/`: dasselbe Modell, Beschreibungen, mehrzeilige DAX, DAX in Dreifach-Backticks, `formatStringDefinition`, Modellname und Nachfrage | 5 s |
 | browser | `dwg-bridge` | Rundlauf mit der dwg cli (`dwg-bridge.js`, dwg-Server per `page.route`): ohne `?dwg=` unverändert; mit Parameter Stand laden, kein Einstieg, Token aus der Adresszeile, Knopf DE/EN, Neuladen ohne zweiten Abruf, POST mit Spec und Arbeitsdatei, Toast; live: Entwurf an dwg, Stand des Agenten übernommen und rückgängig; fremde Adressen und kurzes Token abgelehnt; dwg beendet | rund 15 s |
+| browser | `standards` | „Bestehendes Projekt“ und „In DatenWG-Standards bringen“ am Testprojekt Altbericht und an Fabric Apps; scheitert das Übernehmen, bleibt der Entwurf | rund 5 s |
+| browser | `load-safety` | Laden kaputter oder feindlicher Stände (Arbeitsdatei, dwg-Stand, Autosave): heilen, ablehnen, kein Skript aus Kundentexten | rund 10 s |
+| browser | `contract` | add-only-Vertrag Ende zu Ende: Export, Skill und dwg legen nur neue Seiten an, der Bestand bleibt | rund 1 min |
+| browser | `csp` | Content Security Policy der Seite, des Standalone-Builds und der Claude-App: keine Verstöße in allen Dialogen | rund 15 s |
+| browser | `perf` | Rückgängig, Ziehen, Autosave und Einlesen großer Dateien in Grenzen | rund 15 s |
+| browser | `ui-hooks` | Haken für die Claude-App (`data-mk-priv`, Tour, `mk:select`), Live schreibt `meta.addOnly` richtig | rund 10 s |
 | browser | `standalone` | `build_mockup_standalone.py`, dann offline über `file://`: keine Anfrage, Schriften, Titel, Version | 15 s |
+| browser | `claude-app` | Claude-App mit nachgebautem `window.claude`: Projekt öffnen, Plan, Deploy, Fabric holen, Rechte, Datenschutz | rund 30 s |
 
 Jede Suite läuft auch allein, z. B. `node tests/mockup/smoke.test.js` (`--headed` zeigt den Browser).
 Exporte und Bilder landen unter `tests/mockup/.artifacts/` (gitignoriert, in der CI als Artefakt).
