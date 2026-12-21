@@ -13,8 +13,17 @@
      E5   PBIP im Monorepo bleibt PBIP; Fabric App ohne Bericht → --app <Ordner> --no-pbip
      E10  abgeschnittene Ausgabe → Datei statt stdout; gemeinsames Läuft-Kennzeichen; EPERM → downloads
      W5   Rückfrage bei ungespeicherten Änderungen; Projekt ohne Modell behält das alte Modell nicht (wenn MK.reset clearModel kann)
-     D1   Hilfe und Über: Absatz zur Claude-App statt „Alles bleibt in deinem Browser“ (DE/EN)
+     D1   Hilfe und Über: Absatz zur Claude-App statt „Alles bleibt in deinem Browser“ (DE/EN), über die Haken data-mk-priv
+          des Kerns und ohne Haken über den Text (beide Wege per Stub)
      D6   Version und Baudatum im Panel
+   Runde 2:
+     W8   Hinweise beim Öffnen gehen an MK_STD.open (warnHints, noModel), auch für eine Fabric App ohne Modell
+     W9   Fehler beim Öffnen in Alltagssprache über MK_STD.errText, Rückfall ohne errText
+     Modell in anderem Workspace: Merkdatei .dwg-fabric-pull.json → --model "<Workspace>/<Modell>", Plan zeigt den Workspace
+     SERVICE_REPLACE gelb, geänderter Bericht im Workspace rot mit gesperrtem Deploy und Ausweg (erneut holen), ohne Vergleich Hinweis
+     Tour: --mk-dock-right statt CSS-Umweg
+     E10  Vollzugriff „prompt“ gilt als erlaubt (nichts beim Laden), Ablehnung → Downloads und „Berechtigungen öffnen“,
+          ENOTSUP nur einmal über Downloads
    node tests/mockup/claude-app.test.js [--quiet] [--shots <ordner>]   (--shots: Bilder von Deploy, Projekt und Über) */
 
 const fs = require('fs');
@@ -28,6 +37,10 @@ const FIX = path.join(REPO, 'tests', 'mockup', 'fixtures');
 const BUILD = '2026-12-21';
 const SHOTS = process.argv.indexOf('--shots') > 0 ? process.argv[process.argv.indexOf('--shots') + 1] : null;
 const shot = async (page, name) => { if (!SHOTS) return; fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, name + '.png') }); };
+// Temp-Ordner (Bau, Home je Plattform) am Ende wieder weg
+const TMP = [];
+const mkTmp = prefix => { const d = tmpDir(prefix); TMP.push(d); return d; };
+const cleanTmp = () => TMP.splice(0).forEach(d => { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* bleibt liegen */ } });
 const today = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 
 // ---------------------------------------------------------------- Befehlszeile zerlegen (cmd.exe + MSVCRT bzw. /bin/sh)
@@ -69,20 +82,36 @@ const opt = (args, k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1
 // ---------------------------------------------------------------- Attrappe im Browser
 const STUB = cfg => `(() => {
   const CFG = ${JSON.stringify(cfg)};
-  window.__mk = { exec: [], spawned: [], saved: [], prompts: [], toolResults: [] };
+  window.__mk = { exec: [], spawned: [], saved: [], prompts: [], toolResults: [], std: [], fsOps: 0, manage: 0, permReq: 0 };
+  // Fehler wie desktop.d.ts: die Nachricht beginnt mit dem Code (EPERM: …), ohne Eigenschaft code
+  const deny = () => new Error('EPERM: Vollzugriff abgelehnt');
   const fsCall = op => async (p, a) => {
+    window.__mk.fsOps++;
+    if (window.__mkDenyAll) throw deny();
+    if (window.__mkWriteErr && /^(writeFile|mkdir)$/.test(op)) throw new Error(window.__mkWriteErr + ': Attrappe');
     try { return await window.__mkfs(op, String(p), a instanceof Uint8Array ? new TextDecoder().decode(a) : a); }
-    catch (e) { const m = String((e && e.message) || e).replace(/^Error: /, ''); const er = new Error(m); const c = /\\b(EPERM|ENOENT|ENOSYS|EACCES)\\b/.exec(m); if (c) er.code = c[1]; throw er; }
+    catch (e) { throw new Error(String((e && e.message) || e).replace(/^Error: /, '')); }
   };
   const em = () => { const h = {}; return { on(ev, fn) { (h[ev] = h[ev] || []).push(fn); return this; }, emit(ev, ...a) { (h[ev] || []).forEach(f => f(...a)); } }; };
   const desktop = {
-    os: { platform: () => CFG.plat, homedir: () => CFG.home },
+    os: { platform: async () => CFG.plat, homedir: async () => { window.__mk.fsOps++; if (window.__mkDenyAll) throw deny(); return CFG.home; } },
     fs: { readdir: fsCall('readdir'), stat: fsCall('stat'), exists: fsCall('exists'), readFile: fsCall('readFile'), writeFile: (p, d) => fsCall('writeFile')(p, d), mkdir: fsCall('mkdir'), realpath: fsCall('realpath'), rm: fsCall('rm') },
     childProcess: {
-      exec: async (cmd, o) => { window.__mk.exec.push({ cmd, cwd: o && o.cwd, timeout: o && o.timeout }); return window.__mkexec(cmd); },
-      spawn: (cmd, args, o) => { window.__mk.spawned.push({ cmd, cwd: o && o.cwd, shell: o && o.shell }); const ch = em(); ch.stdout = em(); ch.stderr = em(); setTimeout(() => { ch.stdout.emit('data', 'Plan: keine Probleme\\n'); ch.emit('exit', 0, null); ch.emit('close', 0, null); }, 30); return ch; },
+      exec: async (cmd, o) => { if (window.__mkDenyAll) throw deny(); window.__mk.exec.push({ cmd, cwd: o && o.cwd, timeout: o && o.timeout }); return window.__mkexec(cmd); },
+      spawn: (cmd, args, o) => {
+        const ch = em(); ch.stdout = em(); ch.stderr = em();
+        if (window.__mkDenyAll) { setTimeout(() => ch.emit('error', deny()), 10); return ch; }
+        window.__mk.spawned.push({ cmd, cwd: o && o.cwd, shell: o && o.shell });
+        window.__mkspawn(cmd).then(r => { if (r.stdout) ch.stdout.emit('data', r.stdout); if (r.stderr) ch.stderr.emit('data', r.stderr); ch.emit('exit', r.code, null); ch.emit('close', r.code, null); });
+        return ch;
+      },
     },
-    permissions: { state: async () => window.__mkPerm || 'granted', request: async () => ({ 'full-access': 'granted' }) },
+    // „prompt“ fragt bei request, „denied“ nur über manage (Berechtigungen der App)
+    permissions: {
+      state: async () => window.__mkPerm || 'granted',
+      request: async () => { window.__mk.permReq++; if ((window.__mkPerm || 'granted') === 'prompt') window.__mkPerm = window.__mkPermAnswer || 'granted'; return { 'full-access': window.__mkPerm || 'granted' }; },
+      manage: async () => { window.__mk.manage++; if (window.__mkManageTo) window.__mkPerm = window.__mkManageTo; },
+    },
     shell: { showItemInFolder: async p => { window.__mk.shown = p; } },
     window: { setOptions: async () => {} }, app: { dock: { setIcon: async () => {} } },
   };
@@ -90,6 +119,8 @@ const STUB = cfg => `(() => {
   sample.limits = async () => ({ tools: true, images: false });
   const downloads = { save: async x => { window.__mk.saved.push(x.filename); } };
   window.claude = { use: async n => ({ desktop, sample, downloads })[n] || null };
+  // Rechtestand beim Laden: aus der Konfiguration oder (für das Neuladen im Test „prompt“) aus sessionStorage
+  try { const p0 = CFG.perm || sessionStorage.getItem('mkTestPerm'); if (p0) window.__mkPerm = p0; } catch (e) { if (CFG.perm) window.__mkPerm = CFG.perm; }
   try { localStorage.setItem('mockupkitchen.tour.v1', 'later'); } catch (e) { /* ohne Speicher */ }
 })();`;
 
@@ -97,12 +128,12 @@ const STUB = cfg => `(() => {
   if (!python()) { S.ok(false, 'Python 3 verfügbar (PYTHON setzen)'); S.done(); return; }
   let pw; try { pw = loadPlaywright(); } catch (e) { S.ok(false, 'Playwright verfügbar', e.message); S.done(); return; }
   if (!fs.existsSync(path.join(FIX, 'altbericht'))) require('child_process').execFileSync(process.execPath, [path.join(FIX, 'make-altbericht.js')]);
-  const dist = tmpDir('mk-claudeapp-');
+  const dist = mkTmp('mk-claudeapp-');
   S.section('Bau');
   const b = runPy([path.join(REPO, 'mockup-app', 'build.py'), dist], { cwd: REPO, env: { MK_APP_BUILD: BUILD } });
   const file = path.join(dist, 'index.html');
   S.ok(b.status === 0 && fs.existsSync(file), 'mockup-app/build.py baut index.html', (b.stdout + b.stderr).trim().slice(-400));
-  if (!fs.existsSync(file)) { S.done(); return; }
+  if (!fs.existsSync(file)) { cleanTmp(); S.done(); return; }
   const html = fs.readFileSync(file, 'utf8');
   S.ok(html.includes('claude-artifacts-manifest') && html.includes("const BUILD = '" + BUILD + "'") && !html.includes('__MK_APP_BUILD__'), 'Manifest und Baudatum im Build');
 
@@ -112,7 +143,7 @@ const STUB = cfg => `(() => {
       await runPlatform(browser, file, P);
     }
   } catch (e) { S.crash(e); }
-  finally { await browser.close(); }
+  finally { await browser.close(); cleanTmp(); }
   S.done();
 })();
 
@@ -120,7 +151,7 @@ async function runPlatform(browser, file, P) {
   const W = P.plat === 'win32';
   const tag = s => P.plat + ': ' + s;
   const J = (...parts) => parts.join(P.sep);
-  const root = tmpDir('mk-claudeapp-home-');
+  const root = mkTmp('mk-claudeapp-home-');
   const real = path.join(root, 'home');
   const H = P.home.replace(/\\/g, '/');
   const toReal = p => {
@@ -139,7 +170,11 @@ async function runPlatform(browser, file, P) {
   cp(path.join(FIX, 'rayfin-fremd'), 'Projekte/App'); fs.rmSync(path.join(real, 'Projekte/App/Vertrieb.SemanticModel'), { recursive: true, force: true });
   cp(path.join(FIX, 'rayfin-dwg'), 'Projekte/DwgApp');
   fs.mkdirSync(path.join(real, 'Projekte/Fabric-Umsatz-2026'), { recursive: true });
-  let savedState = null, deny = false, pullDelay = 0;
+  // für W8/W9: PBIP ohne Modell, Bericht im alten Format (nur report.json)
+  cp(path.join(FIX, 'altbericht', 'Vertrieb.Report'), 'Projekte/OhneModell/Vertrieb.Report'); fs.copyFileSync(path.join(FIX, 'altbericht', 'Vertrieb.pbip'), path.join(real, 'Projekte/OhneModell/Vertrieb.pbip'));
+  fs.mkdirSync(path.join(real, 'Projekte/Alt/Alt.Report'), { recursive: true }); fs.writeFileSync(path.join(real, 'Projekte/Alt/Alt.Report/report.json'), '{}');
+  // svcMode: was der Plan beim Vergleich mit dem Workspace meldet (none: nicht verglichen, same, changed, error)
+  let savedState = null, pullDelay = 0, svcMode = 'none', repulls = 0;
 
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'de-DE' });
   const page = await ctx.newPage();
@@ -147,7 +182,6 @@ async function runPlatform(browser, file, P) {
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console.error: ' + m.text().slice(0, 200)); });
   await page.exposeFunction('__mkfs', async (op, p, a) => {
-    if (deny && /^(writeFile|mkdir)$/.test(op)) throw new Error('EPERM: Vollzugriff abgelehnt');
     if (op === 'realpath') return P.home;
     const r = toReal(p);
     if (op === 'exists') return fs.existsSync(r);
@@ -165,9 +199,15 @@ async function runPlatform(browser, file, P) {
     if (args[0] === 'mockup' && args[1] === 'import') { fs.writeFileSync(toReal(opt(args, '--out')), '{"pages":[]}\n'); return { code: 0, stdout: 'app-spec.json geschrieben', stderr: '' }; }
     if (args[0] === 'check') return { code: 0, stdout: 'dwg check: 0 Fehler', stderr: '' };
     if (args[0] === 'fabric' && args[1] === 'pull') {
+      // wie dwg fabric pull --json: Merkdatei .dwg-fabric-pull.json mit Modell-Workspace; --force holt neu in denselben Ordner
       if (pullDelay) await new Promise(r => setTimeout(r, pullDelay));
-      const out = opt(args, '--out'); fs.cpSync(path.join(FIX, 'altbericht'), toReal(out), { recursive: true });
-      return { code: 0, stdout: JSON.stringify({ out, model: J(out, 'Vertrieb.SemanticModel'), notes: [] }), stderr: '' };
+      const out = opt(args, '--out'), ws = opt(args, '--workspace'), force = args.includes('--force');
+      if (force) { repulls++; svcMode = 'same'; } else fs.cpSync(path.join(FIX, 'altbericht'), toReal(out), { recursive: true });
+      const mf = path.join(toReal(out), '.dwg-fabric-pull.json');
+      const mark = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, 'utf8')) : { tool: 'dwg fabric pull', reports: {} };
+      mark.reports['Vertrieb.Report'] = { workspace: ws, report: opt(args, '--report'), pulledAt: force ? '2026-12-21T09:30:00.000Z' : '2026-12-20T10:00:00.000Z', reportHash: 'abc', model: 'Vertrieb', modelWorkspace: 'Zentral', modelDir: 'Vertrieb.SemanticModel' };
+      fs.writeFileSync(mf, JSON.stringify(mark, null, 2));
+      return { code: 0, stdout: JSON.stringify({ out, report: J(out, 'Vertrieb.Report'), model: J(out, 'Vertrieb.SemanticModel'), modelName: 'Vertrieb', modelWorkspace: 'Zentral', workspace: ws, notes: [] }), stderr: '' };
     }
     if (args[0] === 'mockup' && args[1] === 'export') {
       if (opt(args, '--out') === '-') return { code: 0, stdout: '{"state":{"name":"abgeschni', stderr: '', truncated: true };
@@ -176,9 +216,33 @@ async function runPlatform(browser, file, P) {
     }
     return { code: 2, stdout: '', stderr: 'unbekannt: ' + args.join(' ') };
   });
-  await page.addInitScript({ content: STUB({ plat: P.plat, home: P.home }) });
+  // dwg deploy über spawn: --plan --json wie deploy.mjs planJson (Ziel, Modell-Workspace, Merkdatei, SERVICE_REPLACE, Vergleich)
+  await page.exposeFunction('__mkspawn', async cmd => {
+    const { args } = split(argvOf(cmd, P.plat));
+    if (args[0] !== 'deploy') return { code: 2, stdout: '', stderr: 'unbekannt: ' + args.join(' ') };
+    if (args.includes('--yes')) return { code: 0, stdout: 'Fertig: Bericht im Workspace.\n', stderr: '' };
+    const ws = opt(args, '--workspace'), pbip = opt(args, '--pbip'), mArg = opt(args, '--model') || '';
+    const cut = mArg.indexOf('/');
+    let model = cut > 0 ? mArg.slice(cut + 1) : mArg || null, modelWorkspace = cut > 0 ? mArg.slice(0, cut) : null;
+    if (modelWorkspace && modelWorkspace.toLowerCase() === String(ws).toLowerCase()) modelWorkspace = null;
+    let pulled = null;
+    if (pbip) { try { const e = JSON.parse(fs.readFileSync(path.join(toReal(pbip), '.dwg-fabric-pull.json'), 'utf8')).reports['Vertrieb.Report']; if (e) pulled = Object.assign({}, e, { file: J(pbip, '.dwg-fabric-pull.json') }); } catch (e) { pulled = null; } }
+    const problems = [], notes = [], warnings = [];
+    const pb = pbip ? { dir: J(pbip, 'Vertrieb.Report'), name: 'Vertrieb', addOnly: args.includes('--add-only'), pulled } : null;
+    if (pulled && String(pulled.workspace).toLowerCase() === String(ws).toLowerCase()) {
+      warnings.push({ code: 'SERVICE_REPLACE', text: 'Der Bericht im Workspace wird ersetzt.' });
+      if (svcMode === 'same') { pb.service = { same: true }; notes.push('Bericht im Workspace unverändert seit dem Holen.'); }
+      if (svcMode === 'changed') { pb.service = { same: false }; problems.push('Bericht: wurde im Workspace seit dem Holen geändert; erst neu holen (--force).'); }
+      if (svcMode === 'error') { pb.service = { error: '[NotFound] Attrappe' }; notes.push('Vergleich mit dem Workspace nicht möglich.'); }
+    }
+    const j = { mode: 'plan', workspace: ws, model, modelWorkspace, pbip: pb, app: null, problems, notes, warnings, steps: [{ id: 'check', title: 'dwg check', show: 'dwg check' }, { id: 'import', title: 'Bericht importieren', show: 'fab import' }] };
+    return { code: problems.length ? 1 : 0, stdout: JSON.stringify(j, null, 2) + '\n', stderr: '' };
+  });
+  await page.addInitScript({ content: STUB({ plat: P.plat, home: P.home, perm: P.perm }) });
   await page.goto(pathToFileURL(file).href, { waitUntil: 'load' });
   await page.waitForFunction(() => window.MK && window.MK_CLAUDE && document.querySelector('#mkc.on'), null, { timeout: 15000 });
+  // MK_STD.open mitschreiben (Hinweise und noModel, W8)
+  await page.evaluate(() => { const S = window.MK_STD; if (S && S.open) { const o = S.open; S.open = opts => { window.__mk.std.push(JSON.parse(JSON.stringify(opts || {}))); return o.call(S, opts); }; } });
   const closeDialogs = () => page.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => { if (!d.classList.contains('mk-ask')) d.close(); }));
   await page.waitForTimeout(300); await closeDialogs();
   const tabBtn = name => page.locator('#mkc .tabs button', { hasText: name }).first().click();
@@ -192,7 +256,7 @@ async function runPlatform(browser, file, P) {
     await tabBtn('Projekt'); await fill('Projektordner (PBIP oder dwg-Projekt)', proj);
     await btn('Projekt öffnen (Modell und Seiten)').click();
     const asked = await answerAsk(yes !== false);
-    await waitStatus(/geöffnet|Abgebrochen|Fehler|ging nicht|Das hat nicht/);
+    await waitStatus(/geöffnet|Abgebrochen|Fehler|ging nicht|Das hat nicht|alten Format|Datenmodells|gibt es nicht|nicht geklappt|Weder/);
     await closeDialogs();
     return asked;
   };
@@ -241,7 +305,9 @@ async function runPlatform(browser, file, P) {
   M = await mk();
   const pl = split(argvOf(M.spawned[0].cmd, P.plat)).args;
   S.ok(opt(pl, '--workspace') === 'Finanzen & Controlling' && opt(pl, '--spec') === J(proj, 'mockup', 'app-spec.json'), tag('Plan: Workspace mit & und Spec-Pfad exakt'), M.spawned[0].cmd);
-  S.ok(pl.includes('--add-only') && opt(pl, '--pbip') === proj && pl.includes('--no-app') && pl[pl.length - 1] === '--plan', tag('Plan nach Import ohne Rahmen: --add-only, --pbip, --no-app (H1)'), JSON.stringify(pl));
+  S.ok(pl.includes('--add-only') && opt(pl, '--pbip') === proj && pl.includes('--no-app') && pl.slice(-2).join(' ') === '--plan --json', tag('Plan nach Import ohne Rahmen: --add-only, --pbip, --no-app, --plan --json (H1)'), JSON.stringify(pl));
+  const pv0 = await page.evaluate(() => ({ ok: !!document.querySelector('#mkc [data-mkc-planok]'), warn: document.querySelectorAll('#mkc [data-mkc-warn]').length, tgt: (document.querySelector('#mkc [data-mkc-target]') || {}).textContent || '' }));
+  S.ok(pv0.ok && !pv0.warn && /Ziel: Workspace „Finanzen & Controlling“/.test(pv0.tgt), tag('Plan aus JSON: Ziel, ohne Warnung, „Jetzt deployen“ frei'), JSON.stringify(pv0));
   S.ok(M.spawned[0].shell === true && M.spawned[0].cwd === P.home, tag('spawn mit Shell im Home-Ordner'));
   await page.evaluate(() => { const b = document.querySelector('#mkc [data-mkc-addonly]'); if (b) b.scrollIntoView(); }); await shot(page, P.plat + '-deploy');
   // E3: app-spec.json ändert sich nach dem Plan → kein --yes
@@ -255,7 +321,7 @@ async function runPlatform(browser, file, P) {
   await page.locator('#mkc button[data-job="plan"]').click();
   await page.waitForFunction(() => window.__mk.spawned.length >= 3, null, { timeout: 15000 });
   M = await mk();
-  S.ok(M.spawned[2].cmd === M.spawned[1].cmd.replace(/ --plan$/, ' --yes'), tag('Jetzt deployen: genau die Zeile des Plans mit --yes'), M.spawned[2].cmd);
+  S.ok(M.spawned[2].cmd === M.spawned[1].cmd.replace(/ --plan --json$/, ' --yes') && / --yes$/.test(M.spawned[2].cmd), tag('Jetzt deployen: genau die Zeile des Plans mit --yes'), M.spawned[2].cmd);
   // H6: % im Workspace
   await fill('Workspace', 'Vertrieb %USERNAME%');
   await btn('Deploy-Plan anzeigen').click();
@@ -293,6 +359,72 @@ async function runPlatform(browser, file, P) {
   S.ok(/Where your data goes in the Claude app/.test(privEn) && !/Everything stays in your browser/.test(privEn), tag('auch auf Englisch nach dem Sprachwechsel'));
   await page.evaluate(() => window.MK.setLang('de')); await page.waitForTimeout(150);
 
+  // Haken des Kerns (data-mk-priv) per Stub: erst mit Haken, dann ohne (Textsuche), danach der echte Stand zurück
+  const hk = await page.evaluate(async () => {
+    const a = document.querySelector('#dlgAbout .dlg-body'), h = document.querySelector('#dlgHelp .dlg-body');
+    const keepA = a.innerHTML, keepH = h.innerHTML, tick = () => new Promise(r => setTimeout(r, 60));
+    a.innerHTML = '<h3>Version</h3><p>v</p><h3>Speicherort</h3><div data-mk-priv="storage"><p>Kern-Text lokal.</p></div><p>danach</p>';
+    h.innerHTML = '<p>Vorher. <span data-mk-priv="local">Kern-Satz lokal.</span> Nachher.</p><p>Zweiter Absatz</p>';
+    await tick();
+    const hs = Array.from(a.querySelectorAll('h3')).map(x => x.textContent.trim());
+    const r = { aHook: !!a.querySelector('[data-mk-priv="storage"] [data-mkc-priv]'), aCore: /Kern-Text/.test(a.textContent), aRest: /danach/.test(a.textContent), aHeads: hs,
+      hSpan: (h.querySelector('[data-mk-priv="local"]') || {}).textContent, hAfter: !!(h.children[1] && h.children[1].hasAttribute('data-mkc-priv')), hRest: /Vorher\. .* Nachher\./.test(h.children[0].textContent) };
+    a.innerHTML = '<h3>Speicherort</h3><p>Alles bleibt hier.</p><p>danach</p>';
+    h.innerHTML = '<p>Vorher. Alles bleibt in deinem Browser. Nachher.</p>';
+    await tick();
+    r.aText = !!a.querySelector('[data-mkc-priv]') && !/Alles bleibt hier/.test(a.textContent) && /danach/.test(a.textContent);
+    r.hText = !!h.querySelector('[data-mkc-priv]') && !/Alles bleibt in deinem Browser/.test(h.textContent) && /mehr dazu direkt darunter/.test(h.textContent);
+    a.innerHTML = keepA; h.innerHTML = keepH; await tick();
+    return r;
+  });
+  S.ok(hk.aHook && !hk.aCore && hk.aRest && hk.aHeads.filter(x => /^Speicherort/.test(x)).length === 1, tag('Über mit Haken data-mk-priv="storage": Inhalt ersetzt, eine Überschrift (D1)'), JSON.stringify(hk));
+  S.ok(/mehr dazu direkt darunter/.test(hk.hSpan || '') && hk.hAfter && hk.hRest, tag('Hilfe mit Haken data-mk-priv="local": Satz ersetzt, Absatz danach (D1)'), JSON.stringify(hk));
+  S.ok(hk.aText && hk.hText, tag('ohne Haken: Textsuche wie bisher (D1)'), JSON.stringify(hk));
+
+  S.section(P.plat + ' · Tour-Angebot neben dem Panel (--mk-dock-right)');
+  const dv = await page.evaluate(async () => {
+    const g = () => document.documentElement.style.getPropertyValue('--mk-dock-right').trim(), tick = () => new Promise(r => setTimeout(r, 80));
+    const css = Array.from(document.querySelectorAll('style')).map(x => x.textContent).join('\n');
+    const on = g(); document.getElementById('btnClaude').click(); await tick(); const off = g();
+    document.getElementById('btnClaude').click(); await tick();
+    return { on, off, again: g(), w: Math.round(document.getElementById('mkc').getBoundingClientRect().width), offerRule: /\.mkt-offer\s*\{[^}]*right\s*:\s*calc\(/.test(css) && /mkc-dock[^{]*\.mkt-offer/.test(css) };
+  });
+  S.ok(dv.on === dv.w + 'px' && dv.w === 400 && dv.off === '0px' && dv.again === '400px' && !dv.offerRule, tag('angedockt Panelbreite in px, gelöst 0px, kein CSS-Umweg'), JSON.stringify(dv));
+  await page.setViewportSize({ width: 800, height: 900 }); await page.waitForTimeout(150);
+  const dvN = await page.evaluate(() => document.documentElement.style.getPropertyValue('--mk-dock-right').trim());
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(150);
+  const dvW = await page.evaluate(() => document.documentElement.style.getPropertyValue('--mk-dock-right').trim());
+  S.ok(dvN === '0px' && dvW === '400px', tag('unter 901 px liegt das Panel über der Seite: 0px'), JSON.stringify({ dvN, dvW }));
+
+  S.section(P.plat + ' · Hinweise und Fehler beim Öffnen (W8, W9)');
+  let std = (await mk()).std;
+  const hintsNow = await page.evaluate(() => window.MK_STD.hints);
+  S.ok(std.length === 1 && std[0].report === 'Vertrieb' && std[0].noModel === false && Array.isArray(std[0].hints) && !std[0].hints.some(h => /^(noModel|reportDir)$/.test(h.code)) && JSON.stringify(hintsNow) === JSON.stringify(std[0].hints),
+    tag('PBIP mit Modell: Standards-Dialog mit den Hinweisen des Einlesens, noModel false (W8)'), JSON.stringify(std));
+  await open('~/Projekte/OhneModell');
+  std = (await mk()).std;
+  S.ok(std.length === 2 && std[1].noModel === true && std[1].hints[0] && std[1].hints[0].code === 'noModel' && std[1].hints[0].key === 'std.w.noModel', tag('PBIP ohne Modell: Hinweis noModel vorneweg (W8)'), JSON.stringify(std[1]));
+  await open('~/Projekte/OhneModell/Vertrieb.Report');
+  std = (await mk()).std;
+  S.ok(std.length === 3 && std[2].noModel === true && std[2].hints[0] && std[2].hints[0].code === 'reportDir', tag('*.Report-Ordner selbst gewählt: Hinweis reportDir (W8)'), JSON.stringify(std[2]));
+  await open('~/Projekte/Vertrieb');
+  const before = await page.evaluate(() => JSON.stringify(window.MK.state.pages.map(p => p.name)));
+  await open('~/Projekte/Vertrieb/Vertrieb.SemanticModel');
+  const e1 = await status();
+  await open('~/Projekte/Gibtsnicht');
+  const e2 = await status();
+  await open('~/Projekte/Alt');
+  const e3 = await status();
+  S.ok(/„Vertrieb\.SemanticModel“ ist der Ordner des Datenmodells/.test(e1), tag('Modellordner gewählt: Satz aus MK_STD.errText (W9)'), e1);
+  S.ok(/Den Ordner .*Gibtsnicht gibt es nicht\./.test(e2) && !/ENOENT/.test(e2), tag('Ordner fehlt: eigener Satz statt ENOENT'), e2);
+  S.ok(/alten Format/.test(e3) && !/MK_PBIR/.test(e3), tag('Bericht im alten Format: Satz aus MK_STD.errText (W9)'), e3);
+  S.ok((await page.evaluate(() => JSON.stringify(window.MK.state.pages.map(p => p.name)))) === before && (await mk()).std.length === 4, tag('nach Fehlern bleibt der Entwurf, kein Standards-Dialog'));
+  await page.evaluate(() => { window.__mkErrText = window.MK_STD.errText; window.MK_STD.errText = undefined; });
+  await open('~/Projekte/Vertrieb/Vertrieb.SemanticModel');
+  const e4 = await status();
+  await page.evaluate(() => { window.MK_STD.errText = window.__mkErrText; });
+  S.ok(/^Das hat nicht geklappt: MODEL_DIR/.test(e4), tag('ohne MK_STD.errText: Rückfall auf die Meldung'), e4);
+
   S.section(P.plat + ' · Fabric App und Monorepo (E5, W5, E10b)');
   await open('~/Projekte/Monorepo');
   const mono = await page.evaluate(() => ({ pbir: window.MK.state.pages.every(p => p.pbir), rayfin: !!(window.MK.state.source || {}).rayfin, n: window.MK.state.pages.length }));
@@ -303,6 +435,8 @@ async function runPlatform(browser, file, P) {
   S.ok(app.src && app.pages >= 1, tag('Fabric App ohne Modell eingelesen (genähert)'), JSON.stringify(app).slice(0, 200));
   if (clearOk) S.ok(!/Vertrieb/.test(app.model) && !app.tables.includes('Kennzahlen'), tag('Modell des vorigen Projekts bleibt nicht (W5)'), JSON.stringify(app).slice(0, 200));
   else S.skipped(tag('MK.reset({ clearModel }) noch nicht in app.js, Modell-Prüfung entfällt'));
+  const stdApp = (await mk()).std.pop();
+  S.ok(stdApp && stdApp.noModel === true && stdApp.hints.some(h => h.code === 'noModel'), tag('Fabric App ohne Modell: noModel an MK_STD.open (W8)'), JSON.stringify(stdApp).slice(0, 300));
   savedState = await page.evaluate(() => { const s = JSON.parse(JSON.stringify(window.MK.state)); s.name = 'DwgApp'; return s; });
   await tabBtn('Spec & Deploy');
   await btn('dwg: App-Spec bauen und prüfen').click();
@@ -344,13 +478,105 @@ async function runPlatform(browser, file, P) {
   S.ok(fab.f && fab.f.workspace === 'Finanzen & Controlling' && fab.pbir, tag('geholt und geöffnet, Herkunft fabric'), JSON.stringify(fab));
   await closeDialogs();
 
+  S.section(P.plat + ' · Modell in anderem Workspace, Plan als JSON');
+  await tabBtn('Spec & Deploy');
+  const mLbl = 'Semantikmodell im Workspace (optional)';
+  await page.waitForFunction(() => { const m = document.querySelector('#mkc [data-mkc-model]'); return m && !m.hidden; }, null, { timeout: 5000 }).catch(() => {});
+  const ml = await page.evaluate(l => { const m = document.querySelector('#mkc [data-mkc-model]'); const i = document.querySelector(`#mkc input[aria-label="${l}"]`); return { t: m && !m.hidden ? m.textContent : '', ph: i ? i.placeholder : '', v: i ? i.value : null }; }, mLbl);
+  S.ok(/„Vertrieb“ im Workspace „Zentral“/.test(ml.t) && /^Zentral\/Vertrieb /.test(ml.ph) && ml.v === '', tag('Merkdatei: Modell „Vertrieb“ aus „Zentral“ als Zeile und Platzhalter, Feld leer'), JSON.stringify(ml));
+  const nEx2 = (await mk()).exec.length;
+  await btn('dwg: App-Spec bauen und prüfen').click();
+  await page.waitForFunction(n => window.__mk.exec.slice(n).some(x => / check /.test(x.cmd)), nEx2, { timeout: 15000 });
+  const planNow = async () => {
+    const n = (await mk()).spawned.length;
+    await btn('Deploy-Plan anzeigen').click();
+    await page.waitForFunction(k => window.__mk.spawned.length > k && document.querySelector('#mkc [data-mkc-target]') && !document.querySelector('#mkc button[data-mkc-perm]') && !Array.from(document.querySelectorAll('#mkc button[data-job="1"]')).some(b => b.disabled), n, { timeout: 15000 });
+    const m = await mk(); const cmd = m.spawned[m.spawned.length - 1].cmd;
+    return { cmd, args: split(argvOf(cmd, P.plat)).args, view: await page.evaluate(() => {
+      const q = s => document.querySelector('#mkc [data-mkc-plan] ' + s);
+      return { target: (q('[data-mkc-target]') || {}).textContent || '', warn: Array.from(document.querySelectorAll('#mkc [data-mkc-warn]')).map(x => x.dataset.mkcWarn + ':' + x.className + ':' + x.textContent),
+        prob: q('[data-mkc-problems]') ? { role: q('[data-mkc-problems]').getAttribute('role'), cls: q('[data-mkc-problems]').className, t: q('[data-mkc-problems]').textContent } : null,
+        way: !!q('[data-mkc-way]'), repull: !!q('button[data-mkc-repull]'), svc: (q('[data-mkc-svc]') || { dataset: {} }).dataset.mkcSvc || null, svcT: (q('[data-mkc-svc]') || {}).textContent || '',
+        ok: !!q('[data-mkc-planok]'), go: document.querySelector('#mkc button[data-job="plan"]').disabled };
+    }) };
+  };
+  svcMode = 'changed';
+  let r = await planNow();
+  S.ok(opt(r.args, '--model') === 'Zentral/Vertrieb' && opt(r.args, '--pbip') === dated && r.args.slice(-2).join(' ') === '--plan --json', tag('Plan mit --model "Zentral/Vertrieb" aus der Merkdatei'), JSON.stringify(r.args));
+  S.ok(/Ziel: Workspace „Finanzen & Controlling“, Modell „Vertrieb“ aus Workspace „Zentral“/.test(r.view.target), tag('Plan zeigt den Workspace des Modells'), r.view.target);
+  S.ok(r.view.warn.length === 1 && /^SERVICE_REPLACE:box warn:/.test(r.view.warn[0]) && /seit dem Holen am/.test(r.view.warn[0]), tag('SERVICE_REPLACE gelb, mit Zeitpunkt des Holens'), JSON.stringify(r.view.warn));
+  S.ok(r.view.prob && r.view.prob.role === 'alert' && /box bad/.test(r.view.prob.cls) && /im Workspace seit dem Holen am .* geändert/.test(r.view.prob.t) && r.view.way && r.view.repull && r.view.go === true && !r.view.ok,
+    tag('im Workspace geändert: rot, „Jetzt deployen“ gesperrt, Ausweg mit Knopf'), JSON.stringify(r.view));
+  if (SHOTS) { await page.evaluate(() => document.querySelector('#mkc [data-mkc-plan]').scrollIntoView()); await shot(page, P.plat + '-plan-geaendert'); }
+  const draft = await page.evaluate(() => JSON.stringify(window.MK.state.pages.map(p => p.name)));
+  const nEx3 = (await mk()).exec.length;
+  await page.locator('#mkc button[data-mkc-repull]').click();
+  const reAsk = await answerAsk(true, 3000);
+  await page.waitForFunction(() => document.querySelector('#mkc [data-mkc-planok]') || document.querySelector('#mkc [data-mkc-problems]:not([data-mkc-problems="0"])'), null, { timeout: 15000 }).catch(() => {});
+  await page.waitForFunction(() => !Array.from(document.querySelectorAll('#mkc button[data-job="1"]')).some(b => b.disabled), null, { timeout: 15000 }).catch(() => {});
+  M = await mk();
+  const rp = M.exec.slice(nEx3).filter(x => / pull /.test(x.cmd)).map(x => split(argvOf(x.cmd, P.plat)).args);
+  S.ok(/neu aus „Finanzen & Controlling“/.test(reAsk || '') && rp.length === 1 && opt(rp[0], '--out') === dated && rp[0].includes('--force') && opt(rp[0], '--report') === 'Umsatz 2026' && repulls === 1,
+    tag('Ausweg: fragt, holt mit --force in denselben Ordner'), JSON.stringify({ reAsk, rp }));
+  const after = await page.evaluate(() => ({ ok: !!document.querySelector('#mkc [data-mkc-planok]'), svc: (document.querySelector('#mkc [data-mkc-svc]') || { dataset: {} }).dataset.mkcSvc, go: document.querySelector('#mkc button[data-job="plan"]').disabled, names: JSON.stringify(window.MK.state.pages.map(p => p.name)) }));
+  S.ok(after.ok && after.svc === 'same' && after.go === false && after.names === draft && M.spawned.length >= 2, tag('danach neuer Plan: geprüft unverändert, Deploy frei, Entwurf bleibt'), JSON.stringify(after));
+  svcMode = 'none';
+  r = await planNow();
+  S.ok(r.view.svc === 'unchecked' && /Nicht geprüft, ob der Bericht im Workspace seit dem Holen am/.test(r.view.svcT) && r.view.ok && r.view.go === false, tag('ohne Vergleich: Hinweis „nicht geprüft“, Deploy frei'), JSON.stringify(r.view));
+  await fill(mLbl, 'Anderes Modell');
+  r = await planNow();
+  S.ok(opt(r.args, '--model') === 'Anderes Modell' && /, Modell „Anderes Modell“$/.test(r.view.target), tag('eingetragenes Modell hat Vorrang vor der Merkdatei'), JSON.stringify({ m: opt(r.args, '--model'), t: r.view.target }));
+  await fill(mLbl, '');
+
   S.section(P.plat + ' · Vollzugriff abgelehnt (E10a)');
-  deny = true;
+  await page.evaluate(() => { window.__mkWriteErr = 'EPERM'; window.__mkPerm = 'denied'; window.__mkManageTo = 'granted'; });
   const saved = await page.evaluate(async () => { await window.MK_CLAUDE.saveFile('probe.txt', 'x'); return window.__mk.saved; });
   S.ok(saved.includes('probe.txt'), tag('EPERM beim Schreiben: weiter über downloads'), JSON.stringify(saved));
   await tabBtn('Spec & Deploy');
-  S.ok(!!(await page.$('#mkc button:has-text("Vollzugriff erlauben")')), tag('danach Knopf „Vollzugriff erlauben“ statt Projektaktionen'));
-  deny = false;
+  await page.waitForFunction(() => /Berechtigungen öffnen/.test((document.querySelector('#mkc [data-mkc-perm]') || {}).textContent || ''), null, { timeout: 3000 }).catch(() => {});
+  const pbx = await page.evaluate(() => ({ b: (document.querySelector('#mkc [data-mkc-perm]') || {}).textContent, plan: !!document.querySelector('#mkc [data-mkc-plan]') }));
+  S.ok(pbx.b === 'Berechtigungen öffnen' && /Vollzugriff wurde abgelehnt\. Speichern geht weiter über Downloads/.test(await status()) && !pbx.plan, tag('danach Kasten mit „Berechtigungen öffnen“ statt Projektaktionen'), JSON.stringify(pbx) + ' ' + (await status()));
+  const sv2 = await page.evaluate(async () => { const n = window.__mk.fsOps; await window.MK_CLAUDE.saveFile('probe2.txt', 'x'); return { s: window.__mk.saved, d: window.__mk.fsOps - n }; });
+  S.ok(sv2.s.includes('probe2.txt') && sv2.d === 0, tag('weiteres Speichern direkt über downloads, ohne Dateizugriff'), JSON.stringify(sv2));
+  await page.evaluate(() => { window.__mkWriteErr = null; });
+  await page.locator('#mkc [data-mkc-perm]').click();
+  await page.waitForSelector('#mkc [data-mkc-plan]', { timeout: 5000 }).catch(() => {});
+  M = await mk();
+  S.ok(M.manage === 1 && M.permReq === 0 && !!(await page.$('#mkc [data-mkc-plan]')), tag('Knopf öffnet die Berechtigungen (manage statt request), danach wieder Deploy'), JSON.stringify({ manage: M.manage, req: M.permReq }));
+
+  S.section(P.plat + ' · Speichern ohne Rückfrage möglich (ENOTSUP)');
+  await page.evaluate(() => { window.__mkWriteErr = 'ENOTSUP'; });
+  const sv3 = await page.evaluate(async () => { const r = await window.MK_CLAUDE.saveFile('probe3.txt', 'x'); return { r, s: window.__mk.saved }; });
+  await page.evaluate(() => { window.__mkWriteErr = null; });
+  const sv4 = await page.evaluate(async () => { const r = await window.MK_CLAUDE.saveFile('probe4.txt', 'x'); return { r, s: window.__mk.saved }; });
+  S.ok(sv3.s.includes('probe3.txt') && !!(await page.$('#mkc [data-mkc-plan]')) && !(await page.$('#mkc [data-mkc-perm]')), tag('ENOTSUP: diesmal über downloads, Vollzugriff bleibt'), JSON.stringify(sv3));
+  S.ok(sv4.r && /probe4\.txt$/.test(sv4.r) && !sv4.s.includes('probe4.txt'), tag('danach wieder direkt in den Projektordner'), JSON.stringify(sv4));
+
+  S.section(P.plat + ' · Vollzugriff „prompt“ (E10)');
+  await page.evaluate(() => sessionStorage.setItem('mkTestPerm', 'prompt'));
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForFunction(() => window.MK && window.MK_CLAUDE && document.querySelector('#mkc.on'), null, { timeout: 15000 });
+  await page.waitForTimeout(300); await closeDialogs();
+  M = await mk();
+  S.ok(M.fsOps === 0 && M.permReq === 0 && M.manage === 0, tag('„prompt“: beim Laden weder Dateizugriff noch Frage'), JSON.stringify({ fsOps: M.fsOps, req: M.permReq }));
+  await tabBtn('Projekt');
+  S.ok(!!(await page.$('#mkc input[aria-label^="Projektordner"]')) && !(await page.$('#mkc [data-mkc-perm]')), tag('„prompt“ gilt als erlaubt: Projektaktionen da'));
+  // der Mensch lehnt die Frage beim ersten Zugriff ab
+  await page.evaluate(() => { window.__mkDenyAll = true; window.__mkPerm = 'denied'; window.__mkManageTo = 'granted'; });
+  await tabBtn('Spec & Deploy');
+  await btn('Testen').click();
+  await waitStatus(/Ohne Vollzugriff|Home-Ordner unbekannt|dwg antwortet/).catch(() => {});
+  const pst = await status();
+  S.ok(/Ohne Vollzugriff kann die App/.test(pst) && !/Home-Ordner unbekannt/.test(pst), tag('Frage abgelehnt: „Ohne Vollzugriff“ statt „Home-Ordner unbekannt“'), pst);
+  await tabBtn('Projekt');
+  await page.waitForFunction(() => /Berechtigungen öffnen/.test((document.querySelector('#mkc [data-mkc-perm]') || {}).textContent || ''), null, { timeout: 3000 }).catch(() => {});
+  S.ok(!(await page.$('#mkc input[aria-label^="Projektordner"]')) && !!(await page.$('#mkc [data-mkc-perm]')), tag('danach Projekt-Reiter mit Kasten statt Knöpfen'));
+  const sv5 = await page.evaluate(async () => { await window.MK_CLAUDE.saveFile('probe5.txt', 'x'); return window.__mk.saved; });
+  await page.evaluate(() => { window.__mkDenyAll = false; });
+  await page.locator('#mkc [data-mkc-perm]').click();
+  await page.waitForSelector('#mkc input[aria-label^="Projektordner"]', { timeout: 5000 }).catch(() => {});
+  M = await mk();
+  S.ok(sv5.includes('probe5.txt') && M.manage === 1 && !!(await page.$('#mkc input[aria-label^="Projektordner"]')), tag('Speichern über downloads; nach Erlauben in den Berechtigungen wieder Projektaktionen'), JSON.stringify({ sv5, manage: M.manage }));
 
   S.ok(!errors.length, tag('keine Konsolen- oder Seitenfehler'), errors.join(' | '));
   await ctx.close();

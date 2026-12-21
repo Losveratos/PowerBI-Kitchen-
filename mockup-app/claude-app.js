@@ -88,7 +88,55 @@
   }
   /** Zielordner für fabric pull, wenn der Standard schon existiert: Fabric-X-2026-12-21, dann -2, -3 … */
   const datedTargets = (base, isoDate, n) => [base].concat(Array.from({ length: n || 9 }, (_, i) => base + '-' + isoDate + (i ? '-' + (i + 1) : '')));
-  return { absPath, quoteArg, buildLine, parseDwg, addOnlyOf, uniqueNames, hashText, datedTargets, WIN_BAD };
+  const str = v => (typeof v === 'string' ? v : v == null ? '' : String(v));
+  /** --model für dwg deploy (wie dwg deployModelArg bzw. modelRefOf): „<Workspace>/<Modell>“, wenn das Modell in einem anderen
+   *  Workspace liegt als das Ziel des Deploys, sonst nur der Name; ohne Modell leer */
+  function modelArg(model, modelWs, ws) {
+    model = str(model).trim(); modelWs = str(modelWs).trim();
+    if (!model) return '';
+    return modelWs && modelWs.toLowerCase() !== str(ws).trim().toLowerCase() ? modelWs + '/' + model : model;
+  }
+  /** Eintrag der Merkdatei .dwg-fabric-pull.json ({ reports: { "<Name>.Report": {…} } }) für einen der Berichtsordner im Projekt;
+   *  Groß und klein wie unter Windows egal. Liefert { dir, workspace, report, model, modelWorkspace, pulledAt, syncedAt } oder null */
+  function pullEntry(marker, reportDirs) {
+    const reps = marker && typeof marker === 'object' && marker.reports && typeof marker.reports === 'object' ? marker.reports : null;
+    if (!reps) return null;
+    const keys = Object.keys(reps);
+    for (const n of reportDirs || []) {
+      const k = keys.find(x => x === n) || keys.find(x => x.toLowerCase() === str(n).toLowerCase());
+      const e = k && reps[k];
+      if (e && typeof e === 'object') return { dir: k, workspace: str(e.workspace), report: str(e.report), model: str(e.model), modelWorkspace: str(e.modelWorkspace), pulledAt: str(e.pulledAt), syncedAt: str(e.syncedAt) };
+    }
+    return null;
+  }
+  /** Erstes JSON-Objekt einer Ausgabe (dwg … --json); null, wenn keins da ist */
+  function jsonOf(text) {
+    const s = str(text);
+    try { return JSON.parse(s.trim()); } catch (e) { /* Text davor */ }
+    for (let i = s.indexOf('{'); i >= 0; i = s.indexOf('{', i + 1)) { if (i && s[i - 1] !== '\n') continue; try { return JSON.parse(s.slice(i).trim()); } catch (e) { /* weiter */ } }
+    return null;
+  }
+  /** Plan von `dwg deploy --plan --json` (deploy/lib/deploy.mjs planJson) für die Anzeige. service nur, wenn der Plan den Bericht
+   *  im Workspace ersetzt (SERVICE_REPLACE): same (geprüft, unverändert), changed (seit dem Holen geändert, ein Problem),
+   *  unchecked (kein Vergleich: kein Runner, fab export ging nicht, keine Prüfsumme). Kein Plan → null */
+  function planView(j) {
+    if (!j || typeof j !== 'object' || !Array.isArray(j.problems)) return null;
+    const arr = a => (Array.isArray(a) ? a : []);
+    const pb = j.pbip && typeof j.pbip === 'object' ? j.pbip : null;
+    const pu = pb && pb.pulled && typeof pb.pulled === 'object' ? pb.pulled : null;
+    const sv = pb && pb.service && typeof pb.service === 'object' ? pb.service : null;
+    const warnings = arr(j.warnings).filter(w => w && typeof w === 'object').map(w => ({ code: str(w.code), text: str(w.text) }));
+    const replace = warnings.some(w => w.code === 'SERVICE_REPLACE');
+    const service = !replace ? null : !sv || sv.error != null ? 'unchecked' : sv.same === true ? 'same' : sv.same === false ? 'changed' : 'unchecked';
+    return {
+      workspace: str(j.workspace), model: str(j.model), modelWorkspace: str(j.modelWorkspace),
+      problems: arr(j.problems).map(str), notes: arr(j.notes).map(str), warnings, replace, service,
+      serviceError: sv && sv.error != null ? str(sv.error) : '',
+      pulled: pu ? { workspace: str(pu.workspace), report: str(pu.report), pulledAt: str(pu.pulledAt), syncedAt: str(pu.syncedAt), file: str(pu.file) } : null,
+      addOnly: !!(pb && pb.addOnly), steps: arr(j.steps).filter(x => x && typeof x === 'object').map(x => ({ id: str(x.id), title: str(x.title), show: str(x.show) })),
+    };
+  }
+  return { absPath, quoteArg, buildLine, parseDwg, addOnlyOf, uniqueNames, hashText, datedTargets, modelArg, pullEntry, jsonOf, planView, WIN_BAD };
 });
 
 (function () {
@@ -153,6 +201,23 @@
       priv_h: 'Speicherort in der Claude-App',
       priv: '<p>In der Claude-App läuft MockupKitchen in Claude. Wenn du im Panel „Claude“ etwas fragst, gehen an Claude (Anthropic): deine Nachricht, der Entwurf (Seiten, Titel, Notizen, Rahmen), das geladene Modell (Tabellen, Spalten, Measures mit Beschreibungen), auf Wunsch ein Bild der aktuellen Seite und, wenn du die Befunde beheben lässt, die Ausgabe von dwg. Das läuft über dein eigenes Claude-Konto und dessen Kontingent.</p><p>Die installierte App braucht dafür Vollzugriff auf deinen Rechner. Sie liest den Projektordner, den du wählst, schreibt nach <span class="mono">&lt;Projekt&gt;/mockup/</span> und startet als Befehl nur dwg (<span class="mono">mockup import</span>, <span class="mono">check</span>, <span class="mono">deploy</span>, <span class="mono">fabric pull</span>, <span class="mono">mockup export --app</span>); fab und rayfin ruft dwg selbst auf, mit deiner eigenen Anmeldung. „Aus Fabric holen“ liest im Workspace nur. Deployen ändert den Workspace erst nach dem Plan und deinem Klick.</p><p>Im Local Storage liegen der Entwurf (<span class="mono">mockupkitchen.state.v1</span>) und die Einstellungen der App unter <span class="mono">mkapp.*</span> (Projektordner, dwg-Befehl, Workspace, Bericht, Panel). Mehr in der <a href="https://datenwgknowledgekitchen.com/datenschutz.html#mockupkitchen-claude" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>',
       priv_help: 'In der Claude-App gehen Teile davon an Claude, mehr dazu direkt darunter.',
+      p_noDir: 'Den Ordner {p} gibt es nicht.',
+      f_mws: 'Modell „{m}“ liegt im Workspace „{w}“',
+      dep_mdlPull: 'Modell aus „Aus Fabric holen“: „{m}“ im Workspace „{w}“. Bleibt das Feld leer, nimmt der Deploy dieses Modell.', dep_mdlPh: '{a} (gemerkt beim Holen)',
+      pl_run: 'Plan läuft. Er ändert nichts; einen geholten Bericht vergleicht er mit dem Stand im Workspace.',
+      pl_target: 'Ziel: Workspace „{w}“', pl_model: ', Modell „{m}“', pl_modelWs: ', Modell „{m}“ aus Workspace „{w}“',
+      pl_ok: 'Plan ohne Probleme. „Jetzt deployen“ ist frei.', pl_prob: 'Probleme im Plan ({n}), so läuft der Deploy nicht:', pl_warn: 'Warnung', pl_notes: 'Hinweise von dwg', pl_steps: 'Schritte: {l}',
+      pl_noJson: 'dwg hat keinen Plan im JSON-Format geliefert (dwg aktualisieren?).',
+      s_pull: 'dem Holen am {d}', s_dep: 'dem letzten Deploy am {d}',
+      w_replace: 'Der Bericht im Workspace wird ersetzt. Was dort seit {s} geändert wurde, geht verloren.',
+      svc_same: 'Geprüft: Der Bericht im Workspace ist seit {s} unverändert.',
+      svc_none: 'Nicht geprüft, ob der Bericht im Workspace seit {s} geändert wurde{e}. Vor dem Deploy selbst nachsehen oder erneut aus Fabric holen.',
+      svc_changed: 'Der Bericht wurde im Workspace seit {s} geändert. Ein Deploy würde diese Änderungen überschreiben, deshalb ist „Jetzt deployen“ gesperrt.',
+      svc_way: 'Ausweg: „Erneut aus Fabric holen“ holt den aktuellen Stand in denselben Projektordner, der bisherige Ordner bleibt als Sicherung daneben liegen. Dein Entwurf und die Spec bleiben, danach läuft der Plan noch einmal.',
+      svc_btn: 'Erneut aus Fabric holen',
+      re_ask: 'Den Bericht „{r}“ neu aus „{w}“ holen? Er ersetzt den Stand in {o}, der bisherige Ordner bleibt als Sicherung daneben liegen. Dein Entwurf und die Spec bleiben, wie sie sind.', re_done: 'Neu geholt nach {o}.',
+      d_permDenied: 'Vollzugriff wurde abgelehnt. Speichern geht weiter über Downloads. Erlauben lässt er sich in den Berechtigungen der App.', d_permManage: 'Berechtigungen öffnen',
+      d_permNa: 'Vollzugriff ist in diesem Fenster gerade nicht verfügbar (nur für Artifacts der eigenen Organisation, oder die App meldet sich noch an). Speichern geht über Downloads.',
     },
     en: {
       fab: 'Claude', title: 'Claude', chat: 'Chat', project: 'Project', deploy: 'Spec & deploy', close: 'Hide',
@@ -205,6 +270,23 @@
       priv_h: 'Where your data goes in the Claude app',
       priv: '<p>In the Claude app MockupKitchen runs inside Claude. When you ask something in the “Claude” panel, Claude (Anthropic) receives your message, the draft (pages, titles, notes, frame), the loaded model (tables, columns, measures with descriptions), on request an image of the current page and, when you let it fix findings, the output of dwg. This runs on your own Claude account and its usage limit.</p><p>The installed app needs full access to your computer for this. It reads the project folder you choose, writes to <span class="mono">&lt;project&gt;/mockup/</span> and runs only dwg as a command (<span class="mono">mockup import</span>, <span class="mono">check</span>, <span class="mono">deploy</span>, <span class="mono">fabric pull</span>, <span class="mono">mockup export --app</span>); dwg itself calls fab and rayfin with your own sign-in. “Get from Fabric” only reads from the workspace. Deploying changes the workspace only after the plan and your click.</p><p>Local storage holds the draft (<span class="mono">mockupkitchen.state.v1</span>) and the app settings under <span class="mono">mkapp.*</span> (project folder, dwg command, workspace, report, panel). More in the <a href="https://datenwgknowledgekitchen.com/datenschutz.html#mockupkitchen-claude" target="_blank" rel="noopener">privacy policy</a> (German).</p>',
       priv_help: 'In the Claude app parts of it go to Claude, more on this right below.',
+      p_noDir: 'The folder {p} does not exist.',
+      f_mws: 'Model “{m}” is in workspace “{w}”',
+      dep_mdlPull: 'Model from “Get from Fabric”: “{m}” in workspace “{w}”. If the field stays empty, the deploy uses this model.', dep_mdlPh: '{a} (remembered when fetched)',
+      pl_run: 'Plan running. It changes nothing; a fetched report is compared with the state in the workspace.',
+      pl_target: 'Target: workspace “{w}”', pl_model: ', model “{m}”', pl_modelWs: ', model “{m}” from workspace “{w}”',
+      pl_ok: 'Plan without problems. “Deploy now” is available.', pl_prob: 'Problems in the plan ({n}), the deploy does not run like this:', pl_warn: 'Warning', pl_notes: 'Notes from dwg', pl_steps: 'Steps: {l}',
+      pl_noJson: 'dwg did not return a plan in JSON format (update dwg?).',
+      s_pull: 'it was fetched on {d}', s_dep: 'the last deploy on {d}',
+      w_replace: 'The report in the workspace will be replaced. Anything changed there since {s} is lost.',
+      svc_same: 'Checked: the report in the workspace is unchanged since {s}.',
+      svc_none: 'Not checked whether the report in the workspace changed since {s}{e}. Check it yourself before deploying or fetch it from Fabric again.',
+      svc_changed: 'The report was changed in the workspace since {s}. A deploy would overwrite these changes, so “Deploy now” is locked.',
+      svc_way: 'Way out: “Fetch from Fabric again” gets the current state into the same project folder, the previous folder stays next to it as a backup. Your draft and the spec stay, then the plan runs again.',
+      svc_btn: 'Fetch from Fabric again',
+      re_ask: 'Fetch the report “{r}” from “{w}” again? It replaces the state in {o}, the previous folder stays next to it as a backup. Your draft and the spec stay as they are.', re_done: 'Fetched again into {o}.',
+      d_permDenied: 'Full access was declined. Saving continues through downloads. You can allow it in the app’s permissions.', d_permManage: 'Open permissions',
+      d_permNa: 'Full access is not available in this window right now (only for artifacts of your own organization, or the app is still signing in). Saving goes through downloads.',
     },
   };
   const L = () => (MK.lang === 'en' ? 'en' : 'de');
@@ -215,10 +297,18 @@
   const use = n => (window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
   // Baudatum setzt mockup-app/build.py ein (Platzhalter bleibt im ungebauten Stand)
   const BUILD = '__MK_APP_BUILD__'.indexOf('__') === 0 ? '' : '__MK_APP_BUILD__';
-  // Abgelehnter Vollzugriff (Zustand „prompt“, dann Nein) oder fehlende Fähigkeit: Fehler mit EPERM bzw. ENOSYS (Review E10a)
-  const permErr = e => /^(EPERM|ENOSYS)\b/.test(String((e && (e.code || e.message)) || e || ''));
+  // Vollzugriff (desktop.d.ts): Zustand „prompt“ gilt als erlaubt, der erste Zugriff (immer nach einem Klick) fragt. „Nicht
+  // erlauben“ bleibt gespeichert (Zustand „denied“), jeder Zugriff gibt dann EPERM; ENOSYS heißt abgeschaltet. Beides schaltet auf
+  // Downloads um (Review E10a). ENOTSUP (Fenster verdeckt, Frage geht gerade nicht) und ECANCELED (Frage weggeklickt) gelten nur für
+  // diesen einen Zugriff: Speichern nimmt dann einmal den Download, der Vollzugriff bleibt angeboten.
+  const codeOf = e => String((e && (e.code || e.message)) || e || '');
+  const permErr = e => /^(EPERM|ENOSYS)\b/.test(codeOf(e));
+  const softErr = e => /^(ENOTSUP|ECANCELED)\b/.test(codeOf(e));
   const dropFs = e => { if (!permErr(e)) return false; fsOk = false; return true; };
-  // Plattform und Home-Ordner für die Befehlszeilen (Review H6); Home braucht Vollzugriff, notfalls fs.realpath
+  // Fehler der App selbst (schon ein Satz für den Menschen): kein Umweg über MK_STD.errText
+  const appE = msg => Object.assign(new Error(msg), { mkc: true });
+  // Plattform und Home-Ordner für die Befehlszeilen (Review H6); Home braucht Vollzugriff, notfalls fs.realpath.
+  // EPERM (Vollzugriff abgelehnt) geht weiter, sonst hieße es fälschlich „Home-Ordner unbekannt“
   let PLAT = null, HOME = null;
   async function platform() {
     if (PLAT) return PLAT;
@@ -227,15 +317,16 @@
   }
   async function home() {
     if (HOME) return HOME;
-    try { HOME = String(await Promise.resolve(desktop.os.homedir())); } catch (e) { HOME = null; }
-    for (const p of ['~', '.']) { if (HOME) break; try { HOME = await desktop.fs.realpath(p); } catch (e) { HOME = null; } }
+    const tryIt = async fn => { try { return String(await Promise.resolve(fn())); } catch (e) { if (permErr(e)) { dropFs(e); throw e; } return null; } };
+    HOME = await tryIt(() => desktop.os.homedir());
+    for (const p of ['~', '.']) { if (HOME) break; HOME = await tryIt(() => desktop.fs.realpath(p)); }
     return HOME;
   }
   // Fehler der Befehlsbau-Funktionen als Satz für den Menschen
   const cmdErr = e => {
-    if (e && e.code === 'EBADCHAR') return new Error(t('w_bad', { v: String(e.value).slice(0, 80), c: /[\r\n]/.test(e.char) ? t('w_nl') : '„' + e.char + '“' }));
-    if (e && e.code === 'EHOME') return new Error(t('w_home', { v: e.value }));
-    if (e && e.code === 'EPATH') return new Error(t('w_drive', { v: e.value }));
+    if (e && e.code === 'EBADCHAR') return appE(t('w_bad', { v: String(e.value).slice(0, 80), c: /[\r\n]/.test(e.char) ? t('w_nl') : '„' + e.char + '“' }));
+    if (e && e.code === 'EHOME') return appE(t('w_home', { v: e.value }));
+    if (e && e.code === 'EPATH') return appE(t('w_drive', { v: e.value }));
     return e;
   };
   async function absP(p) { try { return AC.absPath(p, await platform(), await home()); } catch (e) { throw cmdErr(e); } }
@@ -274,9 +365,10 @@
         await desktop.fs.mkdir(dir, { recursive: true }); await desktop.fs.writeFile(path, bytes);
         MK.toast(t('savedTo', { f: path })); return path;
       } catch (e) {
-        // Vollzugriff abgelehnt: ab jetzt über die downloads-Fähigkeit speichern
-        if (!dropFs(e)) { MK.toast(t('err') + ': ' + (e.message || e)); return null; }
-        if (panel.classList.contains('on')) render();
+        // Vollzugriff abgelehnt: ab jetzt über die downloads-Fähigkeit speichern; Frage gerade nicht möglich oder weggeklickt
+        // (ENOTSUP, ECANCELED): nur diesmal über Downloads
+        if (dropFs(e)) { if (panel.classList.contains('on')) render(); }
+        else if (!softErr(e) || !downloads) { MK.toast(t('err') + ': ' + (e.message || e)); return null; }
       }
     }
     if (downloads) {
@@ -531,7 +623,6 @@
 #mkc{position:fixed;top:0;right:0;bottom:0;width:var(--mkc-w);z-index:900;display:none;flex-direction:column;background:#FAFAF7;color:#0F1E2E;border-left:1px solid #E1DFD6;font:14px/1.5 Geist,system-ui,sans-serif}
 :root{--mkc-w:min(400px,100vw)}
 html.mkc-dock .app{margin-right:var(--mkc-w)}
-@media (min-width:901px){html.mkc-dock .mkt-offer{right:calc(var(--mkc-w) + 16px)}}
 html.mkc-dock #stageInfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mkc-att{display:inline-flex;align-items:center;gap:4px;font-size:12px}
 @media (max-width:900px){html.mkc-dock .app{margin-right:0}#mkc{z-index:9001;box-shadow:-10px 0 40px rgba(15,30,46,.18)}}
@@ -574,6 +665,8 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
 #mkc .box{padding:10px 12px;border-radius:10px;margin:0 0 12px;border:1px solid #E1DFD6;background:#fff}
 #mkc .box.ok{border-color:#9FD3B3;background:#EEF8F1}
 #mkc .box.bad{border-color:#E8B9A6;background:#FBEAE4}
+#mkc .box.warn{border-color:#E3C45E;background:#FFF6D6;font-size:inherit;color:inherit}
+#mkc .box p{margin:6px 0 0;color:#0F1E2E}#mkc .box .btn{margin-top:8px}
 #mkc .box ul{margin:6px 0 0;padding-left:18px}
 #mkc label{display:block;font-size:12.5px;color:#475569;margin:8px 0 3px}
 #mkc input[type=text]{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #CFCBBE;border-radius:8px;font:16px/1.3 inherit;background:#fff;color:#0F1E2E}
@@ -594,9 +687,17 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
   document.body.append(panel);
 
   let tab = 'chat', turns = [], busy = null, log = [];
+  // Breite der angedockten Spalte für den Kern (tour.js rückt das Tour-Angebot damit nach links): Panelbreite in px, wenn das Panel
+  // neben der Bühne steht, sonst 0px (gelöst oder unter 901 px, dort liegt das Panel über der Seite)
+  const dockVar = () => {
+    const side = panel.classList.contains('on') && window.innerWidth > 900;
+    document.documentElement.style.setProperty('--mk-dock-right', (side ? Math.round(panel.getBoundingClientRect().width) : 0) + 'px');
+  };
+  window.addEventListener('resize', dockVar);
   const toggle = (on, keep) => {
     panel.classList.toggle('on', on); document.documentElement.classList.toggle('mkc-dock', on);
     fab.setAttribute('aria-pressed', on ? 'true' : 'false'); if (!keep) LS.set('dock', on ? '1' : '0');
+    dockVar();
     if (on) render();
     // Bühne an die neue Breite anpassen
     setTimeout(() => { try { window.dispatchEvent(new Event('resize')); if (MK.fitZoom) MK.fitZoom(); } catch (e) { /* nur Zoom */ } }, 30);
@@ -729,12 +830,7 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     st.append(el('button', { class: 'btn', type: 'button', text: t('d_prompt'), onclick: e => MK.copyText(EX.buildPrompt(EX.buildSpec())).then(() => MK.toast(t('copied')), () => MK.toast(t('err'))) }));
     pane.append(st);
     pane.append(el('h3', { text: t('d_desk') }));
-    if (!fsOk) {
-      pane.append(el('p', { text: t('d_nodesk') }));
-      if (desktop && desktop.permissions) { const b = el('button', { class: 'btn d', type: 'button', text: t('d_perm') }); b.onclick = () => desktop.permissions.request(['full-access']).then(r => { fsOk = r['full-access'] === 'granted' && !!desktop.fs; if (!fsOk) MK.toast(t('d_noperm')); render(); }).catch(e => MK.toast(e.message)); if (desktop.fs) pane.append(b); }
-      const inst = el('div', { class: 'row' }); paintInstall(inst, 'btn d'); pane.append(inst);
-      return;
-    }
+    if (!fsOk) { pane.append(el('p', { text: t('d_nodesk') })); permBox(pane); return; }
     const proj = () => LS.get('proj', '').trim();
     pane.append(el('p', { class: 'cur' }, [document.createTextNode(proj() ? t('p_cur', { p: proj() }) : t('p_none')), el('button', { type: 'button', text: t('p_change'), onclick: () => { tab = 'project'; render(); } })]));
     // dwg-Befehl: Programm und optional Skript (node <Pfad>/dwg.mjs); „Testen“ ruft dwg --help auf (Review H6)
@@ -764,55 +860,172 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     const wm = el('input', { type: 'text', value: LS.get('wsModel', ''), 'aria-label': t('dep_model') });
     const ra = el('input', { type: 'text', value: LS.get('rayfin', ''), 'aria-label': t('dep_app') });
     const go = el('button', { class: 'btn d', type: 'button', 'data-job': 'plan', disabled: running || !deployPlan, text: t('dep_go', { w: deployPlan ? deployPlan.ws : '…' }) });
-    [[ws, 'ws'], [wm, 'wsModel'], [ra, 'rayfin']].forEach(([i, k]) => { i.onchange = () => { LS.set(k, i.value.trim()); deployPlan = null; syncJob(); go.textContent = t('dep_go', { w: '…' }); }; });
-    pane.append(el('label', { text: t('dep_ws') }), ws, el('label', { text: t('dep_model') }), wm, el('label', { text: t('dep_app') }), ra);
+    const planBox = el('div', { 'data-mkc-plan': '1' });
+    [[ws, 'ws'], [wm, 'wsModel'], [ra, 'rayfin']].forEach(([i, k]) => { i.onchange = () => { LS.set(k, i.value.trim()); deployPlan = null; syncJob(); go.textContent = t('dep_go', { w: '…' }); planBox.textContent = ''; }; });
+    // Modell aus „Aus Fabric holen“ (Merkdatei .dwg-fabric-pull.json im Projektordner, gilt auch nach einem Neustart): Feld leer
+    // lassen, dann geht es als --model "<Workspace>/<Modell>" an dwg; ein eingetragenes Modell hat Vorrang
+    const mline = el('p', { class: 'cur', 'data-mkc-model': '1', hidden: true });
+    pane.append(el('label', { text: t('dep_ws') }), ws, el('label', { text: t('dep_model') }), wm, mline, el('label', { text: t('dep_app') }), ra);
+    const showPulled = async () => {
+      const pu = await pullInfo(proj()).catch(() => null);
+      if (!pu || !pu.model) return;
+      wm.placeholder = t('dep_mdlPh', { a: AC.modelArg(pu.model, pu.modelWorkspace || pu.workspace, ws.value.trim()) });
+      mline.textContent = t('dep_mdlPull', { m: pu.model, w: pu.modelWorkspace || pu.workspace }); mline.hidden = false;
+    };
+    if (proj()) showPulled();
+    ws.addEventListener('change', showPulled);
     const dout = el('pre', { hidden: true }); const dsay = s => { dout.hidden = false; dout.textContent += s; dout.scrollTop = dout.scrollHeight; };
     const plan = el('button', { class: 'btn p', type: 'button', 'data-job': '1', disabled: running, text: t('dep_plan') });
-    plan.onclick = job(async () => {
-      dout.textContent = ''; deployPlan = null; go.textContent = t('dep_go', { w: '…' });
+    // Plan über `dwg deploy … --plan --json`: Ziel und Modell, Warnungen (gelb), Probleme (rot), Vergleich mit dem Workspace
+    const doPlan = async () => {
+      dout.textContent = ''; planBox.textContent = ''; deployPlan = null; go.textContent = t('dep_go', { w: '…' });
       let d; try { d = await deployCmd(proj(), ws.value.trim(), wm.value.trim(), ra.value.trim()); } catch (e) { dsay(errMsg(e) + '\n'); return; }
       const hash = await specHash(d.spec);   // der Stand, den der Plan liest
-      const code = await stream(d.line + ' --plan', dsay);
-      if (code === 0 && (await specHash(d.spec)) === hash) { deployPlan = { line: d.line, spec: d.spec, hash, ws: ws.value.trim() }; go.textContent = t('dep_go', { w: deployPlan.ws }); }
+      planBox.append(el('p', { class: 'cur', role: 'status', text: t('pl_run') }));
+      const x = await collect(d.line + ' --plan --json', dsay);
+      dsay('Exit ' + x.code + (x.signal ? ' (' + x.signal + ')' : '') + '\n');
+      const pv = AC.planView(AC.jsonOf(x.stdout));
+      planBox.textContent = '';
+      if (!pv) { if (String(x.stdout).trim()) dsay(String(x.stdout).trim().slice(-4000) + '\n'); if (x.code === 0) planBox.append(el('div', { class: 'box bad', role: 'alert', text: t('pl_noJson') })); return; }
+      showPlan(planBox, pv, d, repull);
+      if (x.code === 0 && !pv.problems.length && (await specHash(d.spec)) === hash) { deployPlan = { line: d.line, spec: d.spec, hash, ws: ws.value.trim() }; go.textContent = t('dep_go', { w: deployPlan.ws }); }
+    };
+    // Ausweg bei einem im Workspace geänderten Bericht: neu holen in denselben Ordner (dwg legt den alten beiseite), Entwurf bleibt
+    const repull = job(async (pu, dir) => {
+      if (!MK.askYes || !(await MK.askYes(t('re_ask', { r: pu.report, w: pu.workspace, o: dir })))) return;
+      dout.textContent = ''; planBox.textContent = ''; deployPlan = null;
+      try {
+        const line = await dwgLine(['fabric', 'pull', '--workspace', pu.workspace, '--report', pu.report, '--out', dir, '--force', '--json']);
+        dsay('$ ' + line + '\n');
+        const x = await run(line, 600000);
+        let r = null; try { if (x.code === 0 && !x.truncated) r = JSON.parse(x.stdout); } catch (e) { r = null; }
+        if (!r || !r.out) { dsay(t('f_err', { e: why(x, 600000) }) + '\n'); return; }
+        dsay(t('re_done', { o: r.out }) + '\n');
+      } catch (e) { dsay(errMsg(e) + '\n'); return; }
+      await doPlan();
     });
+    plan.onclick = job(doPlan);
     go.onclick = job(async () => {
       const p = deployPlan; if (!p) return;
       deployPlan = null; dout.textContent = ''; go.textContent = t('dep_go', { w: '…' });
       if ((await specHash(p.spec)) !== p.hash) { dsay(t('dep_changed') + '\n'); return; }
       await stream(p.line + ' --yes', dsay);
     });
-    pane.append(el('div', { class: 'stack', style: 'margin-top:12px' }, [plan, go]), dout);
+    pane.append(el('div', { class: 'stack', style: 'margin-top:12px' }, [plan, go]), planBox, dout);
+  }
+  // Kasten ohne Vollzugriff: „prompt“ fragt per Klick, „denied“ geht nur über die Berechtigungen der App (permissions.manage),
+  // „unavailable“ (fremde Organisation, Anmeldung läuft) erklärt, dass es bei Downloads bleibt (Review E10a)
+  function permBox(pane) {
+    if (desktop && desktop.fs && desktop.permissions) {
+      const P = desktop.permissions;
+      const note = el('p', { class: 'cur', role: 'status' });
+      const b = el('button', { class: 'btn d', type: 'button', 'data-mkc-perm': '1', text: t('d_perm') });
+      const stateOf = () => Promise.resolve(P.state('full-access')).catch(() => 'unavailable');
+      stateOf().then(st => { if (st === 'denied') { note.textContent = t('d_permDenied'); if (P.manage) b.textContent = t('d_permManage'); } else if (st === 'unavailable') note.textContent = t('d_permNa'); });
+      b.onclick = async () => {
+        let st = await stateOf();
+        try {
+          if (st === 'denied' && P.manage) { await P.manage(); st = await stateOf(); }
+          else if (st !== 'granted') { const r = await P.request(['full-access']); st = (r && r['full-access']) || await stateOf(); }
+        } catch (e) { MK.toast(t('err') + ': ' + (e.message || e)); }
+        fsOk = st === 'granted';   // nach der Frage: nur ein echtes Ja (weggeklickt bleibt „prompt“, dann erneut per Knopf)
+        if (!fsOk) MK.toast(st === 'denied' ? t('d_permDenied') : st === 'unavailable' ? t('d_permNa') : t('d_noperm'));
+        render();
+      };
+      pane.append(note, b);
+    }
+    const inst = el('div', { class: 'row' }); paintInstall(inst, 'btn d'); pane.append(inst);
+  }
+  // Zeitpunkt aus der Merkdatei für die Sätze („seit dem Holen am 20.12.2026, 10:00“)
+  const since = pu => {
+    const iso = (pu && (pu.syncedAt || pu.pulledAt)) || ''; const d = new Date(iso);
+    const txt = isNaN(d.getTime()) ? iso : d.toLocaleString(L() === 'en' ? 'en-GB' : 'de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+    return t(pu && pu.syncedAt ? 's_dep' : 's_pull', { d: txt });
+  };
+  // Plan sichtbar machen: Ziel mit Modell-Workspace, SERVICE_REPLACE gelb, Vergleich (geprüft, nicht geprüft, geändert), Probleme rot
+  function showPlan(box, pv, d, repull) {
+    box.textContent = '';
+    box.append(el('p', { class: 'cur', 'data-mkc-target': '1', text: t('pl_target', { w: pv.workspace }) + (pv.model ? (pv.modelWorkspace ? t('pl_modelWs', { m: pv.model, w: pv.modelWorkspace }) : t('pl_model', { m: pv.model })) : '') }));
+    const s = since(pv.pulled);
+    pv.warnings.forEach(w => {
+      const txt = w.code === 'SERVICE_REPLACE' ? t('w_replace', { s }) : w.text;
+      box.append(el('div', { class: 'box warn', role: 'note', 'data-mkc-warn': w.code }, [el('b', { text: t('pl_warn') + (w.code ? ' · ' + w.code : '') }), el('p', { text: txt })]));
+    });
+    if (pv.service === 'same') box.append(el('div', { class: 'box ok', role: 'note', 'data-mkc-svc': 'same', text: t('svc_same', { s }) }));
+    if (pv.service === 'unchecked') box.append(el('div', { class: 'box warn', role: 'note', 'data-mkc-svc': 'unchecked', text: t('svc_none', { s, e: pv.serviceError ? ' (' + pv.serviceError.slice(0, 160) + ')' : '' }) }));
+    if (pv.problems.length || pv.service === 'changed') {
+      const pb = el('div', { class: 'box bad', role: 'alert', 'data-mkc-problems': String(pv.problems.length) });
+      if (pv.service === 'changed') {
+        pb.append(el('b', { text: t('svc_changed', { s }) }), el('p', { 'data-mkc-way': '1', text: t('svc_way') }));
+        const dir = pv.pulled && pv.pulled.file ? parentP(pv.pulled.file) : d.pullDir;
+        if (pv.pulled && pv.pulled.workspace && pv.pulled.report && dir) pb.append(el('button', { class: 'btn d', type: 'button', 'data-job': '1', 'data-mkc-repull': '1', disabled: running, text: t('svc_btn'), onclick: () => repull(pv.pulled, dir) }));
+      }
+      if (pv.problems.length) pb.append(el('p', { text: t('pl_prob', { n: pv.problems.length }) }), el('ul', {}, pv.problems.map(x => el('li', { text: x }))));
+      box.append(pb);
+    } else box.append(el('div', { class: 'box ok', role: 'status', 'data-mkc-planok': '1', text: t('pl_ok') }));
+    if (pv.notes.length) box.append(el('p', { class: 'cur', text: t('pl_notes') + ': ' + pv.notes.join(' · ') }));
+    if (pv.steps.length) box.append(el('p', { class: 'cur', text: t('pl_steps', { l: pv.steps.map((x, i) => (i + 1) + '. ' + x.title).join(', ') }) }));
   }
   const specHash = async f => { try { return AC.hashText(await desktop.fs.readFile(f, 'utf8')); } catch (e) { return 'fehlt'; } };
   async function deployCmd(projIn, ws, wsModel, rayfin) {
-    if (!projIn) throw new Error(t('d_proj') + '?'); if (!ws) throw new Error(t('dep_ws') + '?');
+    if (!projIn) throw appE(t('d_proj') + '?'); if (!ws) throw appE(t('dep_ws') + '?');
     const proj = await absP(projIn);
     const spec = joinP(joinP(proj, 'mockup'), 'app-spec.json');
-    if (!(await desktop.fs.exists(spec).catch(() => false))) throw new Error(t('dep_need'));
+    if (!(await desktop.fs.exists(spec).catch(() => false))) throw appE(t('dep_need'));
     const ents = await desktop.fs.readdir(proj).catch(() => []);
     const sm = ents.find(e => e.isDirectory && /\.SemanticModel$/i.test(e.name)); const model = sm ? joinP(proj, sm.name) : null;
     // Fabric App ohne Bericht: kein --pbip (dwg meldete sonst „hat keinen Bericht“), der Ordner selbst ist die App (Review E5b)
     const hasRep = /\.Report$/i.test(proj) || ents.some(e => e.isDirectory && /\.Report$/i.test(e.name));
     const app = rayfin ? await absP(rayfin) : (!hasRep && await isRayfinDir(proj) ? proj : '');
+    // Aus Fabric geholt: Modell und sein Workspace aus der Merkdatei, als --model "<Workspace>/<Modell>", wenn es in einem anderen
+    // Workspace liegt als das Ziel; ein eingetragenes Modell hat Vorrang
+    const pu = hasRep ? await pullInfo(proj, ents).catch(() => null) : null;
+    const mArg = wsModel || (pu && pu.model ? AC.modelArg(pu.model, pu.modelWorkspace || pu.workspace, ws) : '');
     const args = ['deploy', '--spec', spec, '--workspace', ws];
-    if (wsModel) args.push('--model', wsModel);
+    if (mArg) args.push('--model', mArg);
     if (app) args.push('--app', app); else args.push('--no-app');
     if (hasRep) args.push('--pbip', proj); else args.push('--no-pbip');
     if (model) args.push('--local-model', model);
     if (addOnly()) args.push('--add-only');
-    return { line: await dwgLine(args), spec };
+    return { line: await dwgLine(args), spec, pulled: pu, pullDir: pu ? pu.at : null };
   }
-  // Lange Läufe (deploy) mit Ausgabe nach und nach; Arbeitsordner ist der Home-Ordner (Review E10d)
-  async function stream(cmd, say) {
-    const cwd = (await home()) || undefined;
+  // Merkdatei von `dwg fabric pull` (.dwg-fabric-pull.json) neben dem Bericht: Eintrag für den Bericht im Projektordner oder null.
+  // Ist der Projektordner selbst ein *.Report, liegt die Merkdatei im Ordner darüber.
+  async function pullInfo(projIn, ents) {
+    if (!projIn) return null;
+    const proj = await absP(projIn);
+    const own = /\.Report$/i.test(proj);
+    const at = own ? parentP(proj) : proj;
+    let txt; try { txt = await desktop.fs.readFile(joinP(at, '.dwg-fabric-pull.json'), 'utf8'); } catch (e) { return null; }
+    const names = own ? [baseP(proj)] : (ents || await desktop.fs.readdir(proj).catch(() => [])).filter(e => e.isDirectory && /\.Report$/i.test(e.name)).map(e => e.name);
+    const pu = AC.pullEntry(AC.jsonOf(String(txt).replace(/^\uFEFF/, '')), names);
+    return pu ? Object.assign(pu, { at }) : null;
+  }
+  // Lange Läufe mit spawn (Shell, Arbeitsordner Home, Review E10d), ohne Grenze für die Ausgabe wie bei exec.
+  // onOut bekommt stdout, onErr stderr; Ergebnis { code, signal, stdout, stderr }. exit kommt vor dem letzten stdout: erst close.
+  async function spawnRun(cmd, onOut, onErr) {
+    let cwd; try { cwd = (await home()) || undefined; } catch (e) { onErr(errMsg(e) + '\n'); return { code: -1, signal: null, stdout: '', stderr: errMsg(e) }; }
     return new Promise(res => {
-      say('$ ' + cmd + '\n');
-      let done = false; const fin = (code, signal) => { if (done) return; done = true; say('\nExit ' + code + (signal ? ' (' + signal + ')' : '') + '\n'); res(code); };
-      let ch; try { ch = desktop.childProcess.spawn(cmd, [], { cwd, shell: true }); } catch (e) { say(errMsg(e) + '\n'); res(-1); return; }
-      if (ch.stdout) ch.stdout.on('data', d => say(String(d))); if (ch.stderr) ch.stderr.on('data', d => say(String(d)));
-      ch.on('error', e => { if (done) return; done = true; say(errMsg(e) + '\n'); res(-1); });
-      ch.on('close', fin); ch.on('exit', (c, s) => setTimeout(() => fin(c, s), 80));
+      let out = '', err = '', done = false;
+      const fin = (code, signal) => { if (done) return; done = true; res({ code, signal: signal || null, stdout: out, stderr: err }); };
+      let ch; try { ch = desktop.childProcess.spawn(cmd, [], { cwd, shell: true }); } catch (e) { onErr(errMsg(e) + '\n'); res({ code: -1, signal: null, stdout: '', stderr: String(e && e.message || e) }); return; }
+      if (ch.stdout) ch.stdout.on('data', d => { out += String(d); onOut(String(d)); });
+      if (ch.stderr) ch.stderr.on('data', d => { err += String(d); onErr(String(d)); });
+      ch.on('error', e => { if (done) return; done = true; onErr(errMsg(e) + '\n'); res({ code: -1, signal: null, stdout: out, stderr: err }); });
+      ch.on('close', fin); ch.on('exit', (c, s) => setTimeout(() => fin(c, s), 1500));
     });
+  }
+  // deploy --yes: Ausgabe nach und nach
+  async function stream(cmd, say) {
+    say('$ ' + cmd + '\n');
+    const x = await spawnRun(cmd, say, say);
+    say('\nExit ' + x.code + (x.signal ? ' (' + x.signal + ')' : '') + '\n');
+    return x.code;
+  }
+  // deploy --plan --json: stdout sammeln (JSON), stderr zeigen
+  async function collect(cmd, say) {
+    say('$ ' + cmd + '\n');
+    return spawnRun(cmd, () => {}, say);
   }
   async function testDwg() {
     const x = await run(await dwgLine(['--help']), 30000);
@@ -833,18 +1046,21 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     pane.append(el('h3', { text: t('p_h') }));
     if (!desktop || !desktop.fs) { pane.append(el('p', { text: t('p_browser') })); const inst = el('div', { class: 'row' }); paintInstall(inst, 'btn d'); pane.append(inst); return; }
     pane.append(el('p', { text: t('p_lead') }));
+    // Vollzugriff abgelehnt oder nicht verfügbar: wie im Deploy-Bereich der Weg zum Erlauben, keine Knöpfe, die nur EPERM brächten
+    if (!fsOk) { pane.append(el('p', { text: t('d_noperm') })); permBox(pane); return; }
     const proj = el('input', { type: 'text', value: LS.get('proj', ''), placeholder: '~/Projekte/Vertrieb', 'aria-label': t('d_proj') });
     proj.onchange = () => { LS.set('proj', proj.value.trim()); deployPlan = null; };
     const out = el('p', { class: 'cur', role: 'status' });
     const st = el('div', { class: 'stack', style: 'margin-top:12px' });
-    // Ein Kennzeichen für alle Läufe (job); der Projektordner wird vorher absolut (~ und relativ ab Home)
+    // Ein Kennzeichen für alle Läufe (job); der Projektordner wird vorher absolut (~ und relativ ab Home).
+    // Fehler beim Öffnen in Alltagssprache (MK_STD.errText, W9), eigene Sätze der App unverändert
     const busyDo = fn => job(async () => {
       out.textContent = '';
       try {
         const raw = proj.value.trim(); const p = raw ? await absP(raw) : '';
         if (p && p !== raw) proj.value = p;
         LS.set('proj', p); out.textContent = await fn(p);
-      } catch (e) { out.textContent = t('err') + ': ' + errMsg(e); }
+      } catch (e) { out.textContent = openErr(e); }
     });
     const bo = el('button', { class: 'btn p', type: 'button', 'data-job': '1', disabled: running, text: t('p_open') }); bo.onclick = busyDo(openProject);
     const bm = el('button', { class: 'btn', type: 'button', 'data-job': '1', disabled: running, text: t('p_model') }); bm.onclick = busyDo(async pth => { const n = await loadModel(pth); return n ? t('modelOk', { n }) : t('noModel'); });
@@ -881,7 +1097,7 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
   // Ungespeicherte Änderungen nicht still ersetzen (Review W5)
   const confirmReplace = async () => (MK.isUnchanged && MK.isUnchanged()) || !MK.askYes || !!(await MK.askYes(t('p_replace')));
   async function fabricPull(ws, rep, dst, setProj) {
-    if (!ws) throw new Error(t('f_ws') + '?'); if (!rep) throw new Error(t('f_rep') + '?');
+    if (!ws) throw appE(t('f_ws') + '?'); if (!rep) throw appE(t('f_rep') + '?');
     LS.set('fabWs', ws); LS.set('fabRep', rep);
     if (!(await confirmReplace())) return t('p_kept');
     // Standardziel schon da (zweiter Versuch, anderer Stand): neuer Ordner mit Datum statt stillem --force (Review E4)
@@ -898,15 +1114,16 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     const x = await run(await dwgLine(['fabric', 'pull', '--workspace', ws, '--report', rep, '--out', outDir, '--json']), 600000);
     let r = null; try { if (x.code === 0 && !x.truncated) r = JSON.parse(x.stdout); } catch (e) { r = null; }
     if (!r || !r.out) {
-      if (/gibt es schon|already exists/i.test(String(x.stderr) + String(x.stdout))) throw new Error(t('f_exists'));
-      throw new Error(t('f_err', { e: why(x, 600000) }));
+      if (/gibt es schon|already exists/i.test(String(x.stderr) + String(x.stdout))) throw appE(t('f_exists'));
+      throw appE(t('f_err', { e: why(x, 600000) }));
     }
-    LS.set('proj', r.out); LS.set('ws', ws); setProj(r.out); deployPlan = null;
-    if (r.model) LS.set('wsModel', baseP(r.model).replace(/\.SemanticModel$/i, ''));
-    stdNext = true;
+    // Modell und sein Workspace merkt sich dwg in <Ordner>/.dwg-fabric-pull.json; der Deploy liest es dort (auch nach einem
+    // Neustart). Ein früher eingetragenes Modell gehörte zu einem anderen Projekt: Feld leeren, sonst hätte es Vorrang
+    LS.set('proj', r.out); LS.set('ws', ws); LS.set('wsModel', ''); setProj(r.out); deployPlan = null;
     const msg = await openProject(r.out, { asked: true });
     if (MK.state) { MK.state.source = Object.assign({}, MK.state.source || {}, { fabric: { workspace: ws, report: rep, notes: r.notes || [] } }); MK.commit(); if (MK.markClean) MK.markClean(); }
-    return [base ? t('f_doneDated', { a: base, b: r.out }) : t('f_done', { o: r.out }), msg].concat(r.notes || []).join(' · ');
+    const mws = r.modelName && r.modelWorkspace && String(r.modelWorkspace).toLowerCase() !== ws.toLowerCase() ? t('f_mws', { m: r.modelName, w: r.modelWorkspace }) : null;
+    return [base ? t('f_doneDated', { a: base, b: r.out }) : t('f_done', { o: r.out }), msg, mws].filter(Boolean).concat(r.notes || []).join(' · ');
   }
   // Ordner als FileSystemDirectoryHandle-Ersatz über desktop.fs, damit MK_PBIR.readDir ihn lesen kann
   function fsDir(path, name) {
@@ -922,11 +1139,34 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     if (window.MK_RAYFIN && window.MK_RAYFIN.isRayfin) { try { return !!(await window.MK_RAYFIN.isRayfin(fsDir(p))); } catch (e) { return false; } }
     return (await desktop.fs.exists(joinP(p, 'rayfin/rayfin.yml')).catch(() => false)) || (await desktop.fs.exists(joinP(p, 'packages/frontend/src')).catch(() => false));
   }
+  // Fehler beim Öffnen für den Menschen: Vollzugriff, eigene Sätze der App, sonst MK_STD.errText (Codes von MK_PBIR.readDir und
+  // MK_RAYFIN), ohne standards.js die Meldung selbst
+  const openErr = e => {
+    if (dropFs(e)) return t('d_noperm');
+    const STD = window.MK_STD;
+    if (!(e && e.mkc) && STD && typeof STD.errText === 'function') { try { return String(STD.errText(e)); } catch (x) { /* Rückfall unten */ } }
+    return t('err') + ': ' + String((e && e.message) || e);
+  };
+  const coded = (code, msg, extra) => Object.assign(new Error(msg), { code }, extra || {});
+  // Entwurf ersetzen als ein Block (Import 2): scheitert das Übernehmen (Setter MK.state, setPages, Zeichnen), gilt wieder der Entwurf
+  // von vorher samt Modell, und es kommt ein Fehler mit Code APPLY (MK_STD.errText zeigt ihn in Alltagssprache)
+  async function replaceDraft(fn) {
+    let prev = null; try { prev = JSON.stringify(MK.state); } catch (e) { prev = null; }
+    let ok = false, why = null;
+    try { ok = (await fn()) !== false; } catch (e) { why = e; }
+    if (ok) return;
+    if (prev != null) { try { MK.state = JSON.parse(prev); } catch (e) { /* der Stand davor lief; die nächste Zeichnung zeigt ihn */ } }
+    const msg = String((why && (why.message || why.name)) || '?').slice(0, 200);
+    const I = window.MK_I18N; let txt = I && I.t ? I.t('std.err.apply', { msg }) : '';
+    if (!txt || txt === 'std.err.apply') txt = 'Übernehmen nicht möglich, der Entwurf bleibt, wie er war (' + msg + ').';
+    throw Object.assign(new Error(txt), { code: 'APPLY' });
+  }
   async function openProject(pthIn, o) {
     o = o || {};
-    if (!pthIn) throw new Error(t('d_proj') + '?');
+    if (!pthIn) throw appE(t('d_proj') + '?');
     const pth = await absP(pthIn);
-    const ents = await desktop.fs.readdir(pth);
+    if (/\.SemanticModel$/i.test(baseP(pth))) throw coded('MODEL_DIR', 'MODEL_DIR: ' + baseP(pth), { folder: baseP(pth) });
+    let ents; try { ents = await desktop.fs.readdir(pth); } catch (e) { if (/^ENOENT\b/.test(codeOf(e))) throw appE(t('p_noDir', { p: pth })); throw e; }
     const hasRep = ents.some(e => e.isDirectory && /\.Report$/i.test(e.name)) || ents.some(e => e.isDirectory && e.name === 'definition');
     const hasSm = ents.some(e => e.isDirectory && /\.SemanticModel$/i.test(e.name));
     // Fabric App nur ohne *.Report: ein PBIP im Monorepo (mit packages/ oder rayfin/) bleibt ein PBIP (Review E5a)
@@ -937,21 +1177,33 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     // Erst lesen, dann ersetzen (Review W5): Seiten und Modell in Variablen, Reset erst danach und mit leerem Modell,
     // damit das Modell des vorigen Projekts nicht bleibt, wenn dieses keins hat
     const res = await window.MK_PBIR.readDir(fsDir(pth));
-    if (!res || !res.pages || !res.pages.length) throw new Error('0 Seiten');
+    if (!res || !res.pages || !res.pages.length) throw coded('NO_PAGES', '0 Seiten');
     const tm = hasSm ? await readModelFiles(pth) : null;
     deployPlan = null;
-    MK.reset({ clearModel: true });
-    const mn = tm && tm.files.length && (await MK.ingestTmdlFiles(tm.files, { source: tm.name })) ? tm.name : null;
-    window.MK_PBIR.applyTo(MK, res);
+    let mn = null;
+    await replaceDraft(async () => {
+      MK.reset({ clearModel: true });
+      mn = tm && tm.files.length && (await MK.ingestTmdlFiles(tm.files, { source: tm.name })) ? tm.name : null;
+      return window.MK_PBIR.applyTo(MK, res, { rethrow: true, quiet: true });
+    });
     const S0 = MK.state; const nm = res.name || baseP(pth);
     if (nm) { S0.name = nm; if (S0.dflt) delete S0.dflt.name; }
     MK.commit(); if (MK.markClean) MK.markClean();
     const pn = $('#projName'); if (pn) pn.value = S0.name;
     const msg = t('p_done', { n: nm, p: res.pages.length, m: mn ? t('p_doneM', { t: (S0.model.tables || []).length }) : '' });
     MK.toast(msg);
-    // Einstieg „Bestehendes Projekt“ (0.16.0): nach dem Einlesen gleich der Dialog „In DatenWG-Standards bringen“
-    if (stdNext && window.MK_STD) { stdNext = false; window.MK_STD.open({ report: nm }); }
+    // Wie „Bestehendes Projekt“ im Browser (MK_STD.importDir): nach dem Einlesen der Dialog „In DatenWG-Standards bringen“ mit den
+    // Hinweisen des Einlesens (überlappende, ausgeblendete, unbekannte Kacheln; W8) und ohne Modell dem Hinweis dazu
+    stdOpen(nm, window.MK_STD && window.MK_STD.warnHints ? window.MK_STD.warnHints(res.warnings) : [], !mn, /\.Report$/i.test(baseP(pth)));
     return msg;
+  }
+  // Standards-Dialog mit den Hinweisen des Einlesens; ohne Modell vorneweg noModel (bzw. reportDir, wenn der *.Report-Ordner
+  // selbst gewählt wurde), wie MK_STD.importDir im Browser
+  function stdOpen(nm, hints, noModel, reportDir) {
+    const STD = window.MK_STD; if (!STD || !STD.open) return;
+    const hs = (hints || []).slice();
+    if (noModel && !hs.some(h => h && h.code === 'noModel')) hs.unshift(reportDir ? { code: 'reportDir', key: 'std.w.reportDir' } : { code: 'noModel', key: 'std.w.noModel' });
+    STD.open({ report: nm, hints: hs, noModel: !!noModel });
   }
   // Fabric App: von dwg gebaut → exakt über `dwg mockup export --app … --out - --json` (Formatbereich und Kachelarten wie dwg),
   // sonst (fremde App oder dwg fehlt) liest MK_RAYFIN den Ordner, genähert. Danach der Dialog „In DatenWG-Standards bringen“.
@@ -963,7 +1215,7 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     const dwgApp = await desktop.fs.exists(joinP(pth, 'packages/frontend/src/dwg/apps')).catch(() => false);
     let r = null;
     if (dwgApp && desktop.childProcess) r = await exportApp(pth, model).catch(e => { MK.toast(t('p_rayDwg', { e: errMsg(e) })); return null; });
-    let nm, hints, kind;
+    let nm, hints, kind, noModel = !model;
     if (r) {
       MK.state = r.state; const S0 = MK.state;
       S0.source = Object.assign({}, S0.source || {}, { rayfin: { name: S0.name, kind: 'dwg' } });
@@ -977,18 +1229,21 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
         // wie MK_RAYFIN.importDir, aber erst lesen, dann ersetzen, und ohne Modell im Ordner mit leerem Modell (Review W5)
         const input = await R.collect(dir);
         const tm = model ? await readModelFiles(pth) : null;
-        MK.reset({ clearModel: true });
-        if (tm && tm.files.length) await MK.ingestTmdlFiles(tm.files, { source: tm.name });
-        const rr = R.fromFiles(input, { model: MK.state.model });
-        R.applyTo(MK, rr);
+        let rr = null;
+        await replaceDraft(async () => {
+          MK.reset({ clearModel: true });
+          noModel = !(tm && tm.files.length && (await MK.ingestTmdlFiles(tm.files, { source: tm.name })));
+          rr = R.fromFiles(input, { model: MK.state.model });
+          return R.applyTo(MK, rr, { rethrow: true, quiet: true });
+        });
         const S0 = MK.state; S0.name = rr.name || baseP(pth); if (S0.dflt) delete S0.dflt.name; MK.commit(); if (MK.markClean) MK.markClean();
         nm = S0.name; kind = rr.kind; hints = rr.hints;
-      } else { const res = await R.importDir(dir, { open: false }); nm = res.name; kind = res.kind; hints = res.hints; }
+      } else { const res = await R.importDir(dir, { open: false }); nm = res.name; kind = res.kind; hints = res.hints; noModel = !res.model; }
     }
     const pn = $('#projName'); if (pn) pn.value = MK.state.name;
     const msg = t('p_rayDone', { n: nm, p: MK.state.pages.length, k: kind === 'dwg' ? 'dwg' : t('p_rayApprox') });
     MK.toast(msg);
-    if (window.MK_STD) { stdNext = false; window.MK_STD.open({ report: nm, hints }); }
+    stdOpen(nm, hints, noModel, false);
     return msg;
   }
   // dwg mockup export --app: Stand über stdout; ist die Ausgabe abgeschnitten, als Datei im Temp-Ordner (Review E10b)
@@ -1009,10 +1264,10 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     if (!state || !Array.isArray(state.pages)) throw new Error('dwg: Datei ohne Seiten');
     return { state, hints: hintsOf(y.stdout) };
   }
-  // Einstieg „Bestehendes Projekt“: in der Desktop-App über den Projektordner (desktop.fs), sonst wie im Browser
-  let stdNext = false;
+  // Einstieg „Bestehendes Projekt“: in der Desktop-App über den Projektordner (desktop.fs; nach dem Öffnen kommt der
+  // Standards-Dialog), sonst wie im Browser
   if (window.MK_START) window.MK_START.openExisting = () => {
-    if (desktop && desktop.fs) { stdNext = true; tab = 'project'; toggle(true); return; }
+    if (desktop && desktop.fs) { tab = 'project'; toggle(true); return; }
     if (window.MK_STD && window.MK_STD.pickAndImport) window.MK_STD.pickAndImport();
   };
 
@@ -1036,18 +1291,31 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
   }, true);
   // ---- Datenschutz (Review D1): Hilfe und Über sagen im Kern „Alles bleibt in deinem Browser … überträgt nichts“. In der
   // Claude-App stimmt das nicht; hier zur Laufzeit ersetzen, nach jedem Sprachwechsel neu (I18N.apply schreibt die Texte neu).
+  // Zuerst über die festen Haken des Kerns (help.body: <span data-mk-priv="local"> um den Satz, about.body: <div data-mk-priv=
+  // "storage"> um den Abschnitt „Speicherort“, beide Sprachen), so bricht eine Umformulierung im Kern den Ersatz nicht. Ohne
+  // Haken (ältere Kernstände) wie bisher über den Text.
   const PRIV_RX = /Alles bleibt in deinem Browser\.|Everything stays in your browser\./;
+  const PRIV_H_RX = /^(Speicherort|Where your data lives)$/i;
   function privBlock() { const h = el('h3', { 'data-mkc-priv': '1', text: t('priv_h') }); const box = el('div'); box.innerHTML = t('priv'); return [h].concat(Array.from(box.childNodes)); }
   function patchPrivacy() {
     const about = document.querySelector('#dlgAbout .dlg-body');
     if (about && !about.querySelector('[data-mkc-priv]')) {
-      const h = Array.from(about.querySelectorAll('h3')).find(x => /^(Speicherort|Where your data lives)$/i.test(x.textContent.trim()));
-      if (h) { const nx = h.nextElementSibling; if (nx && nx.tagName === 'P') nx.remove(); h.replaceWith(...privBlock()); }
+      const hook = about.querySelector('[data-mk-priv="storage"]');
+      // Haken des Kerns: Inhalt ersetzen; steht die Überschrift „Speicherort“ direkt davor, bringt privBlock die eigene mit
+      if (hook) { const ph = hook.previousElementSibling; if (ph && ph.tagName === 'H3' && PRIV_H_RX.test(ph.textContent.trim())) ph.remove(); hook.replaceChildren(...privBlock()); }
+      else {
+        const h = Array.from(about.querySelectorAll('h3')).find(x => PRIV_H_RX.test(x.textContent.trim()));
+        if (h) { const nx = h.nextElementSibling; if (nx && nx.tagName === 'P') nx.remove(); h.replaceWith(...privBlock()); }
+      }
     }
     const help = document.querySelector('#dlgHelp .dlg-body');
     if (help && !help.querySelector('[data-mkc-priv]')) {
-      const p = Array.from(help.querySelectorAll('p')).find(x => PRIV_RX.test(x.textContent));
-      if (p) { Array.from(p.childNodes).forEach(n => { if (n.nodeType === 3 && PRIV_RX.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(PRIV_RX, t('priv_help')); }); p.after(...privBlock()); }
+      const hook = help.querySelector('[data-mk-priv="local"]');
+      if (hook) { hook.textContent = t('priv_help'); (hook.closest('p') || hook).after(...privBlock()); }
+      else {
+        const p = Array.from(help.querySelectorAll('p')).find(x => PRIV_RX.test(x.textContent));
+        if (p) { Array.from(p.childNodes).forEach(n => { if (n.nodeType === 3 && PRIV_RX.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(PRIV_RX, t('priv_help')); }); p.after(...privBlock()); }
+      }
     }
   }
   async function findModelDir(proj) {
@@ -1069,7 +1337,7 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
     return ok ? tm.name : null;
   }
   async function writeSpec(projIn) {
-    if (!projIn) throw new Error(t('d_proj') + '?');
+    if (!projIn) throw appE(t('d_proj') + '?');
     const proj = await absP(projIn);
     LS.set('proj', proj); deployPlan = null;   // neue Spec: ein alter Plan gilt nicht mehr (Review E3)
     const dir = joinP(proj, 'mockup'); await desktop.fs.mkdir(dir, { recursive: true });
@@ -1100,7 +1368,13 @@ dialog.mks .mkw-inner:has(.mkc4){max-width:1240px}.mks-cards.mkc4{grid-template-
       if (r.truncated) say(t('x_trunc'));
       if (r.code !== 0) { say('Exit ' + r.code + (r.signal ? ' · ' + why(r, 120000) : '')); bad = true; if (args[1] === 'import') return bad; }
     }
-    say(t('d_cmd')); say(await dwgLine(['deploy', '--spec', app, '--workspace', '<Workspace>'].concat(addOnly() ? ['--add-only'] : [], ['--plan'])));
+    // Aus Fabric geholt: Modell mit seinem Workspace (Merkdatei), so passt der Befehl auch für ein Modell in einem anderen Workspace
+    const pu = await pullInfo(w.proj).catch(() => null);
+    const pm = pu && pu.model ? ['--model', AC.modelArg(pu.model, pu.modelWorkspace || pu.workspace, '')] : [];
+    const tail = addOnly() ? ['--add-only', '--plan'] : ['--plan'];
+    let next; try { next = await dwgLine(['deploy', '--spec', app, '--workspace', pu && pu.workspace ? pu.workspace : '<Workspace>'].concat(pm, tail)); }
+    catch (e) { next = await dwgLine(['deploy', '--spec', app, '--workspace', '<Workspace>'].concat(tail)); }   // Name mit % o. ä. unter Windows
+    say(t('d_cmd')); say(next);
     return bad;
   }
 

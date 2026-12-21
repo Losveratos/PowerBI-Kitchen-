@@ -169,10 +169,40 @@ S.ok(h1 === C.hashText('{"a":1}') && h1 !== h2 && /^[0-9a-f]{8}:\d+$/.test(h1), 
 const dt = C.datedTargets('/home/max/Projekte/Fabric-Umsatz', '2026-12-21', 3);
 S.ok(JSON.stringify(dt) === JSON.stringify(['/home/max/Projekte/Fabric-Umsatz', '/home/max/Projekte/Fabric-Umsatz-2026-12-21', '/home/max/Projekte/Fabric-Umsatz-2026-12-21-2', '/home/max/Projekte/Fabric-Umsatz-2026-12-21-3']), 'Zielordner mit Datum', JSON.stringify(dt));
 
+S.section('Modell in anderem Workspace (dwg fabric pull → deploy --model)');
+S.ok(C.modelArg('Vertrieb', 'Zentral', 'Finanzen & Controlling') === 'Zentral/Vertrieb', 'anderer Workspace: <Workspace>/<Modell>');
+S.ok(C.modelArg('Vertrieb', 'finanzen', 'Finanzen') === 'Vertrieb' && C.modelArg('Vertrieb', '', 'X') === 'Vertrieb', 'gleicher Workspace (Groß/klein egal) oder unbekannt: nur der Name');
+S.ok(C.modelArg('', 'Zentral', 'X') === '' && C.modelArg(null, null, 'X') === '', 'ohne Modell leer');
+S.ok(C.modelArg('Vertrieb', 'Zentral', '') === 'Zentral/Vertrieb', 'Ziel noch offen (Befehl fürs Terminal): mit Workspace');
+const MARK = { tool: 'dwg fabric pull', reports: { 'Umsatz 2026.Report': { workspace: 'Finanzen', report: 'Umsatz 2026', pulledAt: '2026-12-20T10:00:00.000Z', reportHash: 'ab', model: 'Vertrieb', modelWorkspace: 'Zentral', modelDir: 'Vertrieb.SemanticModel' }, 'Alt.Report': { workspace: 'W', report: 'Alt' } } };
+const pe = C.pullEntry(MARK, ['umsatz 2026.report']);
+S.ok(pe && pe.dir === 'Umsatz 2026.Report' && pe.model === 'Vertrieb' && pe.modelWorkspace === 'Zentral' && pe.workspace === 'Finanzen' && pe.report === 'Umsatz 2026', 'Merkdatei: Eintrag zum Berichtsordner (Groß/klein egal)', JSON.stringify(pe));
+S.ok(C.pullEntry(MARK, ['Anderer.Report']) === null && C.pullEntry({}, ['x']) === null && C.pullEntry(null, ['x']) === null && C.pullEntry({ reports: { 'A.Report': 'kaputt' } }, ['A.Report']) === null, 'kein passender oder kaputter Eintrag: null');
+S.ok(C.jsonOf('{"a":1}').a === 1 && C.jsonOf('Hinweis vorab\n{\n  "a": 2\n}\n').a === 2 && C.jsonOf('kein JSON') === null && C.jsonOf('') === null, 'jsonOf: JSON auch nach Text davor, sonst null');
+
+S.section('Plan aus dwg deploy --plan --json (echte Ausgaben von dwg mit Attrappe für fab)');
+// gekürzt aus `dwg deploy … --add-only --no-app --plan --json` mit DWG_DEPLOY_RUNNER=deploy/test/fake-runner.mjs (dwg 21.12.2026)
+const PLAN = { mode: 'plan', workspace: 'Test WS', model: 'ChartKitchen byDatenWG Demo', modelWorkspace: 'Zentral', problems: [], notes: [], warnings: [{ code: 'SERVICE_REPLACE', text: 'Der Bericht im Workspace wird ersetzt. Änderungen im Service seit dem Holen am 20.12.2026, 10:00 gehen verloren.' }], pbip: { name: 'DWG GuV', addOnly: true, pulled: { workspace: 'Test WS', report: 'DWG GuV', pulledAt: '2026-12-20T10:00:00.000Z', file: '/home/max/Projekte/Umsatz/.dwg-fabric-pull.json' } }, steps: [{ id: 'check', title: 'dwg check' }, { id: 'ids', title: 'IDs lesen' }] };
+const planOf = (svc, extra) => JSON.stringify(Object.assign(JSON.parse(JSON.stringify(PLAN)), extra || {}, { pbip: Object.assign({}, PLAN.pbip, svc === undefined ? {} : { service: svc }) }), null, 2);
+const changed = C.planView(C.jsonOf(planOf({ same: false }, { problems: ['Bericht: „DWG GuV“ wurde im Workspace seit dem Holen am 20.12.2026, 10:00 geändert; der Deploy würde diese Änderungen überschreiben. Erst neu holen (node dwg.mjs fabric pull --workspace "Test WS" --report "DWG GuV" --out "/home/max/Projekte/Umsatz" --force), dann erneut deployen; die Seiten baut dwg aus der Spec neu.'] })));
+S.ok(changed && changed.replace && changed.service === 'changed' && changed.problems.length === 1 && changed.pulled.report === 'DWG GuV' && changed.pulled.file.endsWith('.dwg-fabric-pull.json'), 'geändert im Workspace: SERVICE_REPLACE, service changed, Problem', JSON.stringify(changed));
+S.ok(changed.model === 'ChartKitchen byDatenWG Demo' && changed.modelWorkspace === 'Zentral' && changed.workspace === 'Test WS' && changed.addOnly, 'Plan nennt Modell und Modell-Workspace');
+const same = C.planView(C.jsonOf(planOf({ same: true }, { notes: ['Bericht im Workspace unverändert seit dem Holen am 20.12.2026, 10:00 (Vergleich per fab export).'] })));
+S.ok(same.service === 'same' && !same.problems.length && same.notes.length === 1, 'unverändert: service same, kein Problem');
+const failed = C.planView(C.jsonOf(planOf({ error: '[NotFound] Attrappe ohne Stand im Workspace' })));
+S.ok(failed.service === 'unchecked' && failed.serviceError === '[NotFound] Attrappe ohne Stand im Workspace', 'Vergleich ging nicht (fab export): unchecked mit Grund');
+const noRunner = C.planView(C.jsonOf(planOf(undefined, { notes: ['Vergleich mit dem Workspace: nicht geprüft; die Warnung SERVICE_REPLACE gilt.'] })));
+S.ok(noRunner.service === 'unchecked' && noRunner.serviceError === '', 'ohne Runner (kein Vergleich): unchecked');
+const other = C.planView(C.jsonOf(planOf(undefined, { warnings: [], notes: ['Bericht geholt aus „Test WS“ („DWG GuV“), Ziel ist „Anderer WS“ („DWG GuV“): fab import -f ersetzt dort einen gleichnamigen Bericht.'] })));
+S.ok(other.service === null && !other.replace, 'anderer Ziel-Workspace: keine Warnung, kein Vergleich');
+S.ok(C.planView({ mode: 'plan' }) === null && C.planView(null) === null && C.planView(C.jsonOf('Fehler: --spec fehlt.')) === null, 'kein Plan (Aufruffehler): null');
+
 S.section('Quelltext');
 const src = fs.readFileSync(path.join(REPO, 'mockup-app', 'claude-app.js'), 'utf8');
 S.ok(!/childProcess\.exec\([^)]*cwd:\s*(proj|pth)\b/.test(src), 'exec nie mit dem Kundenordner als Arbeitsordner');
 S.ok(!/\$\{LS\.get\('dwg'/.test(src), 'dwg-Befehl geht nie roh in die Zeile');
+S.ok(!/\.mkt-offer/.test(src) && /--mk-dock-right/.test(src), 'Tour-Angebot nicht mehr per CSS verschoben, nur die Variable --mk-dock-right');
+S.ok(/--plan --json/.test(src) && !/' --plan'\s*,/.test(src), 'Plan wird als JSON gelesen');
 const de = src.slice(src.indexOf('de: {'), src.indexOf('en: {'));
 S.ok(!/[–—]/.test(de), 'deutsche Texte ohne Gedankenstriche');
 
