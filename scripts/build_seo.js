@@ -48,8 +48,33 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const unesc = s => String(s || '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const meta = (h, re) => { const m = h.match(re); return m ? unesc(m[1]).trim() : ''; };
 const git = cmd => { try { return execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
+// Flacher Klon (Cloud-Sessions): ohne volle Historie waere jedes Datum falsch. Erst nachholen.
+if (git('git rev-parse --is-shallow-repository') === 'true') {
+  console.error('Flacher Git-Klon: erst "git fetch --unshallow origin" ausfuehren, sonst stimmen lastmod/dateModified nicht.');
+  process.exit(1);
+}
+// Aenderungsdatum = letzter Commit, der den INHALT geaendert hat. Was dieses Skript selbst schreibt
+// (JSON-LD-Block, Canonical), zaehlt nicht mit, sonst schiebt jeder SEO-Commit das Datum auf heute.
+const stripOwn = h => String(h || '').replace(/<!--seo-ld:start-->[\s\S]*?<!--seo-ld:end-->/g, '')
+  .replace(/<link\s+rel="canonical"[^>]*>\n?/gi, '');
+const showAt = (rev, f) => { try { return execSync(`git show "${rev}:${f}"`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 << 20 }); } catch { return null; } };
 const dirty = new Set(git('git status --porcelain').split('\n').filter(Boolean).map(l => l.slice(3)));
-const lastmod = f => (dirty.has(f) ? today : git(`git log -1 --format=%cs -- "${f}"`) || today);
+const lastmodCache = {};
+function lastmod(f) {
+  if (f in lastmodCache) return lastmodCache[f];
+  let d = '';
+  const work = fs.existsSync(f) ? stripOwn(fs.readFileSync(f, 'utf8')) : null;
+  const head = showAt('HEAD', f);
+  if (head === null || stripOwn(head) !== work) d = today;
+  else {
+    for (const line of git(`git log --format="%H %cs" -- "${f}"`).split('\n').filter(Boolean)) {
+      const [sha, day] = line.split(' ');
+      const cur = showAt(sha, f), prev = showAt(sha + '^', f);
+      if (prev === null || stripOwn(cur) !== stripOwn(prev)) { d = day; break; }
+    }
+  }
+  return (lastmodCache[f] = d || today);
+}
 const created = f => git(`git log --diff-filter=A --format=%cs -- "${f}"`).split('\n').pop() || lastmod(f);
 
 // Beitraege (Typ, Datum) und Vorschaubilder der Startseite

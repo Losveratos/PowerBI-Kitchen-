@@ -2,26 +2,49 @@
 
 > Markdown-Fassung von [daten_wg_learn_buckets.html](../daten_wg_learn_buckets.html) · https://datenwgknowledgekitchen.com/daten_wg_learn_buckets.html · generiert mit scripts/build_learn_md.py aus den Episodendaten — bei Abweichungen gilt die HTML-Fassung.
 
-Kanal: [@Daten-WG](https://www.youtube.com/@Daten-WG) · **185 Folgen** insgesamt · Sprachverteilung: 163 DE / 22 EN.
+Kanal: [@Daten-WG](https://www.youtube.com/@Daten-WG) · **188 Folgen** insgesamt · Sprachverteilung: 166 DE / 22 EN.
 
 ## Übersicht
 
 | Bucket | Folgen |
 | --- | --- |
-| 01 · Quarterly · Updates & News | 26 |
+| 01 · Quarterly · Updates & News | 27 |
 | 02 · Microsoft Fabric | 30 |
-| 03 · Datenmodellierung & Architektur | 37 |
+| 03 · Datenmodellierung & Architektur | 38 |
 | 04 · Self-Service & Governance | 5 |
 | 05 · Visualisierung & IBCS | 12 |
 | 06 · Power BI · Deep Dive & Vergleiche | 33 |
 | 07 · Karriere & Community | 7 |
-| 08 · Digitalisierung & Strategie | 8 |
+| 08 · Digitalisierung & Strategie | 9 |
 | 09 · Daten-WG Konferenz | 11 |
 | 10 · 1 Minute Power BI | 16 |
 
 ## 01 · Quarterly · Updates & News
 
 _Vier Mal im Jahr räumt das Quarterly-Format auf, was sich in der Microsoft Data Platform getan hat: neue Power BI Features, Fabric-Ankündigungen, was GA geht, was Preview bleibt. Wenn du nur ein Format hörst, dann das hier — komprimiertes Branchen-Briefing._
+
+### Power BI Update Dezember 2026
+
+Dezember 2026 · 10 min · DE · Tags: Update, Power BI, Power Query, TMDL, DE
+
+YouTube: https://www.youtube.com/watch?v=J5icBryGz8w
+
+Zum Jahresende bekommt Power Query Liebe: schnellerer Editor, Funktionsdoku in der Vorschau und offiziell Parameter in Web-API-URLs, getestet mit Aktualisierung im Service. Dazu die TMDL-Ansicht im Web und der Web-Editor für paginierte Berichte als GA, abgerundete Balken, Filter-Aktionsschaltflächen und der Hinweis, dass R- und Python-Visuals im Mai 2027 eingestellt werden.
+
+Kapitel:
+- [00:00](https://www.youtube.com/watch?v=J5icBryGz8w&t=0s) Intro: Power Query ist mein Favorit im Dezember
+- [00:16](https://www.youtube.com/watch?v=J5icBryGz8w&t=16s) Neuer Power-Query-Editor: schneller und Kontextmenü ohne Abfragewechsel
+- [00:56](https://www.youtube.com/watch?v=J5icBryGz8w&t=56s) Funktionsdoku direkt in der Vorschau
+- [02:03](https://www.youtube.com/watch?v=J5icBryGz8w&t=123s) Highlight: Parameter in Web-API-URLs
+- [02:57](https://www.youtube.com/watch?v=J5icBryGz8w&t=177s) Parameter im dynamischen Ausdruckseditor auswählen
+- [03:21](https://www.youtube.com/watch?v=J5icBryGz8w&t=201s) Test im Service: Aktualisierung mit Parameter
+- [04:22](https://www.youtube.com/watch?v=J5icBryGz8w&t=262s) TMDL-Ansicht im Web ist GA
+- [04:59](https://www.youtube.com/watch?v=J5icBryGz8w&t=299s) Paginierte Berichte im Web-Editor sind GA
+- [05:30](https://www.youtube.com/watch?v=J5icBryGz8w&t=330s) Abgerundete Balken und Säulen
+- [06:50](https://www.youtube.com/watch?v=J5icBryGz8w&t=410s) Filter-Aktionsschaltfläche für weitere Visuals
+- [07:09](https://www.youtube.com/watch?v=J5icBryGz8w&t=429s) Stilvoreinstellungen bequem aktualisieren
+- [08:07](https://www.youtube.com/watch?v=J5icBryGz8w&t=487s) R- und Python-Visuals werden im Mai 2027 eingestellt
+- [09:22](https://www.youtube.com/watch?v=J5icBryGz8w&t=562s) Fazit und Jahresabschluss
 
 ### Power BI Update November 2026
 
@@ -1006,6 +1029,14 @@ Basic walkthrough of Fabric and which Skill will help you with which task.
 ## 03 · Datenmodellierung & Architektur
 
 _Das Datenmodell entscheidet, ob ein Report skaliert oder kollabiert. Hier geht es um Stern-Schema vs. Data Vault, Tabellen-Denken statt Listen-Denken, Metadaten als Werkzeug — und warum Modellierung am Ende auch Governance ist._
+
+### BI Thinkers Talk nr.86
+
+Dezember 2026 · 64 min · DE · Tags: Quiz, Jahresrückblick, Community, DE
+
+YouTube: https://www.youtube.com/watch?v=aTzcah7lt6g
+
+Fast schon Tradition zum Jahresende: Marcus und Artur beschließen das Jahr mit einem Quiz zum Mitmachen. Diesmal hat Artur es mit KI gevibecodet, statt es wie sonst von Stefan Werner in Power BI bauen zu lassen.
 
 ### BI Thinkers Talk nr.85
 
@@ -2331,6 +2362,31 @@ Kapitel:
 ## 08 · Digitalisierung & Strategie
 
 _Der Blick aufs Big Picture: Was haben 20 Jahre Digitalisierung wirklich gebracht? Was funktioniert in deutschen Mittelstand-Realitäten, was bleibt PowerPoint-Folie?_
+
+### Daten-WG Life-Update | 2026 fing KI an zu liefern
+
+Gast: Ulrik Harnisch · Marcus Wegener · Artur König · Dezember 2026 · 26 min · DE · Tags: Jahresrückblick, AI, Claude Code, Strategie, DE
+
+YouTube: https://www.youtube.com/watch?v=sgrATEB16dI
+
+Jahresrückblick zu viert: Nach den persönlichen Highlights vom neuen WG-Büro bis zur FabCon in Barcelona nennt fast niemand ein Microsoft-Feature. Stattdessen geht es um Claude Cowork und Claude Code als neue Arbeitsweise, KI als Lernpartner bei einer SQL-Server-Migration, Modell-Fatigue und das Copilot-Wirrwarr, Skills und CLIs für reproduzierbare Ergebnisse und die Frage, wie viel Kontrolle schon abgegeben ist.
+
+Kapitel:
+- [00:00](https://www.youtube.com/watch?v=sgrATEB16dI&t=0s) Intro: Ende 2026, Zeit für die Highlights des Jahres
+- [00:26](https://www.youtube.com/watch?v=sgrATEB16dI&t=26s) Raus aus dem Home Office: ein Büro mit WG-Küche
+- [01:21](https://www.youtube.com/watch?v=sgrATEB16dI&t=81s) Ulrik im Übel & Gefährlich: Kid Kapichi live in Hamburg
+- [02:00](https://www.youtube.com/watch?v=sgrATEB16dI&t=120s) FabCon Barcelona: WG im Airbnb und eine Bar hinter der Kühlschranktür
+- [03:43](https://www.youtube.com/watch?v=sgrATEB16dI&t=223s) Ein halbes Jahr Elternzeit, und die Firma hat überlebt
+- [04:25](https://www.youtube.com/watch?v=sgrATEB16dI&t=265s) Claude Cowork: die größte Veränderung seit Power BI
+- [05:54](https://www.youtube.com/watch?v=sgrATEB16dI&t=354s) Marcus: KI als Lernpartner bei der SQL-Server-Migration
+- [08:07](https://www.youtube.com/watch?v=sgrATEB16dI&t=487s) Power Query von über zwei Stunden auf 25 Minuten und warum Community zählt
+- [09:36](https://www.youtube.com/watch?v=sgrATEB16dI&t=576s) Claude Code statt Copilot: wie zehn kleine Junioren
+- [11:41](https://www.youtube.com/watch?v=sgrATEB16dI&t=701s) Das MCP-Telefonat aus Vietnam: Sonnet oder Opus?
+- [13:38](https://www.youtube.com/watch?v=sgrATEB16dI&t=818s) Adoption, Copilot-Wirrwarr und Modell-Fatigue
+- [16:01](https://www.youtube.com/watch?v=sgrATEB16dI&t=961s) Investitionssicherheit, wenn sich alles ständig ändert
+- [17:56](https://www.youtube.com/watch?v=sgrATEB16dI&t=1076s) Skills, CLIs und reproduzierbare Ergebnisse
+- [21:14](https://www.youtube.com/watch?v=sgrATEB16dI&t=1274s) Kontrolle abgegeben? Verstehen, Schadcode in Skills und Plan B
+- [23:25](https://www.youtube.com/watch?v=sgrATEB16dI&t=1405s) Souveränität statt Autarkie und das Fazit: ein Jahr voller KI
 
 ### AI Analytics: Einfach Tokens draufwerfen? | Daten-WG Podcast mit Tim Ebner
 
