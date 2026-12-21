@@ -6,7 +6,7 @@ Tool · Documentation
 
 MockupKitchen sketches report pages for Power BI and Fabric Apps before anyone builds: in a workshop, on your own computer, without sign-in and without a server. The sketch becomes a machine-readable spec from which Claude Code builds the report or the dwg cli builds the app.
 
-Version · **0.15.1** · Updated · **2026-12-13** · Runs in the browser
+Version · **0.16.0** · Updated · **2026-12-13** · Runs in the browser
 
 ## Contents
 
@@ -182,6 +182,7 @@ Reports and Fabric Apps can also be sketched in **portrait format for phones**. 
 
 - **Power BI:** put the files into the PBIP folder and run the `mockup-to-powerbi` skill in Claude Code.
 - **Fabric App:** `dwg mockup import` of the [dwg cli](../dwg-cli_en.html) builds the app spec, `dwg check` checks it against the model, `dwg deploy` brings it to the workspace.
+- **Existing project back:** framed pages are added as new pages next to the old ones. The spec carries `meta.addOnly` for this and the build runs with `--add-only` (`dwg pbip pages` or `dwg deploy`): if a page already exists, dwg writes nothing and names it. `dwg mockup export --app` brings a Fabric app built by dwg back into MockupKitchen.
 - **Round trip with dwg:** `dwg mockup open` opens MockupKitchen with the state of an app spec, “Back to dwg” sends it back.
 - **Saving:** the state is kept in the browser. “Save” writes a `.mockup.json`, “Open” loads it again.
 
@@ -232,13 +233,15 @@ On request the app sends an image of the current page so Claude sees the layout 
 
 ### Open project
 
-In the installed app, “⇄ Open project” reads your PBIP folder directly: the semantic model and the existing report pages. The previous state stays reachable with Ctrl+Z.
+In the installed app, “⇄ Open project” reads your PBIP folder directly: the semantic model and the existing report pages. The previous state stays reachable with Ctrl+Z. A folder with `rayfin/rayfin.yml` is read as a Fabric app, an app built by dwg exactly through `dwg mockup export --app`. *Bring up to DatenWG standards* opens right after.
+
+**Get from Fabric:** if the report only lives in the Fabric workspace, enter workspace and report. `dwg fabric pull` fetches report and model with your fab sign-in as a PBIP into a folder (read only, default `~/Projekte/Fabric-<report>`), then it continues like “Open project”. Workspace and model are then already filled in under Spec & deploy.
 
 ### Spec & deploy
 
 1. Check of the draft, export as ZIP or `mockup-spec.json` only, copy the task for Claude Code.
 2. In the installed app: write the spec to the project folder and run `dwg mockup import` and `dwg check`. If dwg reports findings, let Claude fix them with one click.
-3. Deploy to Fabric: plan first (changes nothing), “Deploy now” only after a plan without problems. Your sign-in to fab and rayfin is used.
+3. Deploy to Fabric: plan first (changes nothing), “Deploy now” only after a plan without problems. Your sign-in to fab and rayfin is used. If the draft comes from an existing project, the deploy runs with `--add-only`: the existing pages stay untouched.
 
 > **Privacy in the Claude app:** for each request your text, a compact form of the draft, the model's field names and, if enabled, the page image or your attached image go to Claude under your Claude account. The online tool itself sends nothing.
 

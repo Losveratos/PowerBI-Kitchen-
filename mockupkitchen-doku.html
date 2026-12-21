@@ -169,7 +169,7 @@ figure.fig.narrow{max-width:380px;}
     <h1 class="doc-title">MockupKitchen <em>byDatenWG</em></h1>
     <p class="dek">MockupKitchen skizziert Berichtsseiten für Power BI und Fabric Apps, bevor jemand baut: im Workshop, am eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude Code den Bericht oder die dwg cli die App baut.</p>
     <div class="meta">
-      <span>Version · <strong>0.15.1</strong></span>
+      <span>Version · <strong>0.16.0</strong></span>
       <span>Stand · <strong>2026-12-13</strong></span>
       <span>Läuft im Browser</span>
     </div>
@@ -293,6 +293,7 @@ figure.fig.narrow{max-width:380px;}
 <ul class="steps">
 <li><strong>Power BI:</strong> Dateien in den PBIP-Ordner legen und in Claude Code den Skill <code>mockup-to-powerbi</code> aufrufen.</li>
 <li><strong>Fabric App:</strong> <code>dwg mockup import</code> der <a href="dwg-cli.html">dwg cli</a> baut daraus die App-Spec, <code>dwg check</code> prüft sie gegen das Modell, <code>dwg deploy</code> bringt sie in den Workspace.</li>
+<li><strong>Bestehendes Projekt zurück:</strong> Gerahmte Seiten kommen als neue Seiten neben die alten. Die Spec trägt dafür <code>meta.addOnly</code>, gebaut wird mit <code>--add-only</code> (<code>dwg pbip pages</code> bzw. <code>dwg deploy</code>): Gibt es eine Seite schon, schreibt dwg nichts und nennt sie. Eine von dwg gebaute Fabric App holt <code>dwg mockup export --app</code> zurück in MockupKitchen.</li>
 <li><strong>Rundlauf mit dwg:</strong> <code>dwg mockup open</code> öffnet MockupKitchen mit dem Stand einer App-Spec, „Zurück an dwg“ schickt ihn zurück.</li>
 <li><strong>Speichern:</strong> Der Stand wird im Browser gemerkt. „Speichern“ schreibt eine <code>.mockup.json</code>, „Öffnen“ lädt sie wieder.</li>
 </ul>
@@ -332,12 +333,13 @@ figure.fig.narrow{max-width:380px;}
 </tbody></table></div>
 <p>Auf Wunsch schickt die App ein Bild der aktuellen Seite mit, damit Claude das Layout sieht (Schalter „Seitenbild mitschicken“).</p>
 <h3>Projekt öffnen</h3>
-<p>In der installierten App liest „⇄ Projekt öffnen“ deinen PBIP-Ordner direkt: das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar.</p>
+<p>In der installierten App liest „⇄ Projekt öffnen“ deinen PBIP-Ordner direkt: das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar. Ein Ordner mit <code>rayfin/rayfin.yml</code> wird als Fabric App gelesen, eine von dwg gebaute App exakt über <code>dwg mockup export --app</code>. Danach öffnet sich gleich <em>In DatenWG-Standards bringen</em>.</p>
+<p><strong>Aus Fabric holen:</strong> Liegt der Bericht nur im Fabric-Workspace, trägst du Workspace und Bericht ein. <code>dwg fabric pull</code> holt Bericht und Modell mit deiner fab-Anmeldung als PBIP in einen Ordner (nur lesend, Standard <code>~/Projekte/Fabric-&lt;Bericht&gt;</code>), danach geht es weiter wie bei „Projekt öffnen“. Workspace und Modell stehen dann schon unter Spec &amp; Deploy.</p>
 <h3>Spec &amp; Deploy</h3>
 <ol class="steps">
 <li>Prüfung des Entwurfs, Export als ZIP oder nur <code>mockup-spec.json</code>, Auftrag für Claude Code kopieren.</li>
 <li>In der installierten App: Spec in den Projektordner schreiben und <code>dwg mockup import</code> sowie <code>dwg check</code> ausführen. Meldet dwg Befunde, lässt du sie mit einem Klick von Claude beheben.</li>
-<li>Deploy nach Fabric: zuerst der Plan (ändert nichts), „Jetzt deployen“ erst nach einem Plan ohne Probleme. Es gilt deine Anmeldung bei fab und rayfin.</li>
+<li>Deploy nach Fabric: zuerst der Plan (ändert nichts), „Jetzt deployen“ erst nach einem Plan ohne Probleme. Es gilt deine Anmeldung bei fab und rayfin. Kommt der Entwurf aus einem bestehenden Projekt, läuft der Deploy mit <code>--add-only</code>: Die vorhandenen Seiten bleiben unberührt.</li>
 </ol>
 <div class="notebox"><strong>Datenschutz in der Claude-App:</strong> Für jede Anfrage gehen dein Text, der Entwurf in Kurzform, die Feldnamen des Modells und auf Wunsch das Seitenbild oder dein angehängtes Bild an Claude, unter deinem Claude-Konto. Das Online-Tool selbst überträgt nichts.</div>
 </section>

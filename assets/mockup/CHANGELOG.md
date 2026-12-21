@@ -3,7 +3,11 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
-## Unveröffentlicht
+## v0.16.0 (21.12.2026)
+
+Neuer Einstieg „Bestehendes Projekt“: einen Power-BI-Bericht (PBIP), eine Fabric App oder einen Bericht aus dem
+Fabric-Workspace einlesen, in die DatenWG-Standards bringen und mit `--add-only` als neue Seiten neben die alten bauen.
+Dazu das Review Dezember 2026 (Sicherheit, Laden, Claude-App, Live).
 
 - **Review Dezember 2026, Sicherheit und Laden:** MockupKitchen prüft jeden Stand beim Laden (Arbeitsdatei, dwg-Stand,
   Autosave) auf einer Kopie, heilt IDs, Aufzählungen, Farben und Zahlen und sichert einen kaputten Autosave, statt ihn zu

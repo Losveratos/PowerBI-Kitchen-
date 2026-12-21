@@ -6,7 +6,7 @@ Werkzeug · Dokumentation
 
 MockupKitchen skizziert Berichtsseiten für Power BI und Fabric Apps, bevor jemand baut: im Workshop, am eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude Code den Bericht oder die dwg cli die App baut.
 
-Version · **0.15.1** · Stand · **2026-12-13** · Läuft im Browser
+Version · **0.16.0** · Stand · **2026-12-13** · Läuft im Browser
 
 ## Inhalt
 
@@ -182,6 +182,7 @@ Berichte und Fabric Apps lassen sich auch im **Hochformat fürs Handy** skizzier
 
 - **Power BI:** Dateien in den PBIP-Ordner legen und in Claude Code den Skill `mockup-to-powerbi` aufrufen.
 - **Fabric App:** `dwg mockup import` der [dwg cli](../dwg-cli.html) baut daraus die App-Spec, `dwg check` prüft sie gegen das Modell, `dwg deploy` bringt sie in den Workspace.
+- **Bestehendes Projekt zurück:** Gerahmte Seiten kommen als neue Seiten neben die alten. Die Spec trägt dafür `meta.addOnly`, gebaut wird mit `--add-only` (`dwg pbip pages` bzw. `dwg deploy`): Gibt es eine Seite schon, schreibt dwg nichts und nennt sie. Eine von dwg gebaute Fabric App holt `dwg mockup export --app` zurück in MockupKitchen.
 - **Rundlauf mit dwg:** `dwg mockup open` öffnet MockupKitchen mit dem Stand einer App-Spec, „Zurück an dwg“ schickt ihn zurück.
 - **Speichern:** Der Stand wird im Browser gemerkt. „Speichern“ schreibt eine `.mockup.json`, „Öffnen“ lädt sie wieder.
 
@@ -232,13 +233,15 @@ Auf Wunsch schickt die App ein Bild der aktuellen Seite mit, damit Claude das La
 
 ### Projekt öffnen
 
-In der installierten App liest „⇄ Projekt öffnen“ deinen PBIP-Ordner direkt: das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar.
+In der installierten App liest „⇄ Projekt öffnen“ deinen PBIP-Ordner direkt: das Semantikmodell und die vorhandenen Berichtsseiten. Der bisherige Stand bleibt mit Strg+Z erreichbar. Ein Ordner mit `rayfin/rayfin.yml` wird als Fabric App gelesen, eine von dwg gebaute App exakt über `dwg mockup export --app`. Danach öffnet sich gleich *In DatenWG-Standards bringen*.
+
+**Aus Fabric holen:** Liegt der Bericht nur im Fabric-Workspace, trägst du Workspace und Bericht ein. `dwg fabric pull` holt Bericht und Modell mit deiner fab-Anmeldung als PBIP in einen Ordner (nur lesend, Standard `~/Projekte/Fabric-<Bericht>`), danach geht es weiter wie bei „Projekt öffnen“. Workspace und Modell stehen dann schon unter Spec & Deploy.
 
 ### Spec & Deploy
 
 1. Prüfung des Entwurfs, Export als ZIP oder nur `mockup-spec.json`, Auftrag für Claude Code kopieren.
 2. In der installierten App: Spec in den Projektordner schreiben und `dwg mockup import` sowie `dwg check` ausführen. Meldet dwg Befunde, lässt du sie mit einem Klick von Claude beheben.
-3. Deploy nach Fabric: zuerst der Plan (ändert nichts), „Jetzt deployen“ erst nach einem Plan ohne Probleme. Es gilt deine Anmeldung bei fab und rayfin.
+3. Deploy nach Fabric: zuerst der Plan (ändert nichts), „Jetzt deployen“ erst nach einem Plan ohne Probleme. Es gilt deine Anmeldung bei fab und rayfin. Kommt der Entwurf aus einem bestehenden Projekt, läuft der Deploy mit `--add-only`: Die vorhandenen Seiten bleiben unberührt.
 
 > **Datenschutz in der Claude-App:** Für jede Anfrage gehen dein Text, der Entwurf in Kurzform, die Feldnamen des Modells und auf Wunsch das Seitenbild oder dein angehängtes Bild an Claude, unter deinem Claude-Konto. Das Online-Tool selbst überträgt nichts.
 
