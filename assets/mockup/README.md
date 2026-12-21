@@ -1,4 +1,4 @@
-# MockupKitchen (v0.15.1)
+# MockupKitchen (v0.16.0)
 
 MockupKitchen skizziert Berichtsseiten für **Power BI** und **Fabric Apps**, bevor jemand baut: im Workshop, am
 eigenen Rechner, ohne Anmeldung und ohne Server. Aus der Skizze entsteht eine maschinenlesbare Spec, aus der Claude
@@ -37,6 +37,9 @@ geht vor. Danach gilt die gemerkte Wahl.
    der Ordner es enthält) oder eine Fabric App (`rayfin/rayfin.yml`) einlesen. Danach zeigt „In Standards bringen“, was
    vom DatenWG-Standard abweicht (Rahmen, Raster, Farben, Visuals), und übernimmt die gewählten Punkte. Geänderte
    Seiten kommen als neue Seiten neben die Originale, „Vorher und nachher“ vergleicht beide.
+   Liegt der Bericht nur im Fabric-Workspace, holt ihn die Claude-App mit „Aus Fabric holen“ (oder `dwg fabric pull`)
+   vorher als PBIP. Zurück geht es mit `--add-only` (`meta.addOnly` in der Spec): dwg legt nur neue Seiten an und
+   lässt die vorhandenen unberührt.
 
 Danach hilft **◎ Tour** oben: Essentials (das Wichtigste in zwei Minuten) oder die App-Tour für das Ziel Fabric App.
 Das Angebot zur Tour unten rechts verschwindet von selbst, sobald du eine Kachel wählst oder ein Visual setzt.

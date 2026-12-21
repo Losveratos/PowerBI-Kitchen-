@@ -169,7 +169,7 @@ figure.fig.narrow{max-width:380px;}
     <h1 class="doc-title">MockupKitchen <em>byDatenWG</em></h1>
     <p class="dek">MockupKitchen sketches report pages for Power BI and Fabric Apps before anyone builds: in a workshop, on your own computer, without sign-in and without a server. The sketch becomes a machine-readable spec from which Claude Code builds the report or the dwg cli builds the app.</p>
     <div class="meta">
-      <span>Version · <strong>0.15.1</strong></span>
+      <span>Version · <strong>0.16.0</strong></span>
       <span>Updated · <strong>2026-12-13</strong></span>
       <span>Runs in the browser</span>
     </div>
@@ -293,6 +293,7 @@ figure.fig.narrow{max-width:380px;}
 <ul class="steps">
 <li><strong>Power BI:</strong> put the files into the PBIP folder and run the <code>mockup-to-powerbi</code> skill in Claude Code.</li>
 <li><strong>Fabric App:</strong> <code>dwg mockup import</code> of the <a href="dwg-cli_en.html">dwg cli</a> builds the app spec, <code>dwg check</code> checks it against the model, <code>dwg deploy</code> brings it to the workspace.</li>
+<li><strong>Existing project back:</strong> framed pages are added as new pages next to the old ones. The spec carries <code>meta.addOnly</code> for this and the build runs with <code>--add-only</code> (<code>dwg pbip pages</code> or <code>dwg deploy</code>): if a page already exists, dwg writes nothing and names it. <code>dwg mockup export --app</code> brings a Fabric app built by dwg back into MockupKitchen.</li>
 <li><strong>Round trip with dwg:</strong> <code>dwg mockup open</code> opens MockupKitchen with the state of an app spec, “Back to dwg” sends it back.</li>
 <li><strong>Saving:</strong> the state is kept in the browser. “Save” writes a <code>.mockup.json</code>, “Open” loads it again.</li>
 </ul>
@@ -332,12 +333,13 @@ figure.fig.narrow{max-width:380px;}
 </tbody></table></div>
 <p>On request the app sends an image of the current page so Claude sees the layout (switch “Send page image”).</p>
 <h3>Open project</h3>
-<p>In the installed app, “⇄ Open project” reads your PBIP folder directly: the semantic model and the existing report pages. The previous state stays reachable with Ctrl+Z.</p>
+<p>In the installed app, “⇄ Open project” reads your PBIP folder directly: the semantic model and the existing report pages. The previous state stays reachable with Ctrl+Z. A folder with <code>rayfin/rayfin.yml</code> is read as a Fabric app, an app built by dwg exactly through <code>dwg mockup export --app</code>. <em>Bring up to DatenWG standards</em> opens right after.</p>
+<p><strong>Get from Fabric:</strong> if the report only lives in the Fabric workspace, enter workspace and report. <code>dwg fabric pull</code> fetches report and model with your fab sign-in as a PBIP into a folder (read only, default <code>~/Projekte/Fabric-&lt;report&gt;</code>), then it continues like “Open project”. Workspace and model are then already filled in under Spec &amp; deploy.</p>
 <h3>Spec &amp; deploy</h3>
 <ol class="steps">
 <li>Check of the draft, export as ZIP or <code>mockup-spec.json</code> only, copy the task for Claude Code.</li>
 <li>In the installed app: write the spec to the project folder and run <code>dwg mockup import</code> and <code>dwg check</code>. If dwg reports findings, let Claude fix them with one click.</li>
-<li>Deploy to Fabric: plan first (changes nothing), “Deploy now” only after a plan without problems. Your sign-in to fab and rayfin is used.</li>
+<li>Deploy to Fabric: plan first (changes nothing), “Deploy now” only after a plan without problems. Your sign-in to fab and rayfin is used. If the draft comes from an existing project, the deploy runs with <code>--add-only</code>: the existing pages stay untouched.</li>
 </ol>
 <div class="notebox"><strong>Privacy in the Claude app:</strong> for each request your text, a compact form of the draft, the model's field names and, if enabled, the page image or your attached image go to Claude under your Claude account. The online tool itself sends nothing.</div>
 </section>
