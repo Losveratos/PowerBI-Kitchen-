@@ -82,7 +82,7 @@ def model_rows(models: list[Model], apps: list[AppResult]) -> list[dict]:
 
 def coverage(models: list[Model], apps: list[AppResult], workspaces: int | None = None,
              workspaces_monitoring: int | None = None, days: int | None = None, include_reports: bool = False,
-             max_texts: int = 400) -> dict:
+             max_texts: int = 400, notes=()) -> dict:
     """Was der Lauf gesehen hat und was nicht (Bericht: Abschnitt Abdeckung)."""
     log_apps = [a for a in apps if a.origin == "log"]
     queried = {id(b.model) for a in log_apps for b in a.bindings if b.model is not None}
@@ -91,6 +91,8 @@ def coverage(models: list[Model], apps: list[AppResult], workspaces: int | None 
         "models": len(models),
         "models_unreadable": sum(1 for m in models if getattr(m, "schema_error", "")),
         "models_names_only": sum(1 for m in models if getattr(m, "roles_unknown", False)),
+        "models_no_tables": sum(1 for m in models if not m.tables and not getattr(m, "schema_error", "")),
+        "notes": list(dict.fromkeys(str(n) for n in notes)), "systemic": True,
         "models_queried": len(queried),
         "clients": len(log_apps),
         "runs": sum(a.meta.get("runs", 0) for a in log_apps),

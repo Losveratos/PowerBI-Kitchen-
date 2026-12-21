@@ -56,7 +56,8 @@ Weitere Befehle:
 | `fabscan --app NAME` | nur eine App |
 | `fabscan --models ../modelle` | Modelle aus einem anderen Ordner (oder direkt `../modelle/X.SemanticModel`). Fehlt der Pfad, bricht der Lauf mit Exit-Code 2 ab |
 | `fabscan --config DATEI` | andere `fabscan.json`. Fehlt die Datei, bricht der Lauf mit Exit-Code 2 ab (auch bei `fetch`) |
-| `fabscan --fail-on fail` | Exit-Code 1 bei kritischen Befunden (für CI) |
+| `fabscan --fail-on fail` | Exit-Code 1 bei kritischen Befunden (für CI); `warn` schließt ⚠ ein. Wurde gar nichts geprüft, endet der Lauf dann mit Exit-Code 2 |
+| `fabscan --fail-on-unchecked` | Exit-Code 1 auch, wenn ein Thema nicht prüfbar war (graues „?“, etwa Modell nicht gefunden oder Datei nicht lesbar). Für CI zusammen mit `--fail-on` |
 | `fabscan --vorlauf alt/befunde.json` | Trend gegen einen früheren Lauf (Standard: `befunde.json` im Ausgabeordner) |
 | `fabscan --kein-vorlauf` | ohne Trend und ohne `verlauf.json` |
 | `fabscan --klarnamen` | Nutzerkennungen im Klartext statt als Pseudonym (auch bei `fetch`) |
@@ -76,10 +77,20 @@ az login                                  # oder Service Principal: AZURE_TENANT
 fabscan fetch -w "Mein Workspace" --days 14
 ```
 
+**Exit-Codes:** 0 unter der Schwelle, 1 Befunde ab der Schwelle (`--fail-on`) oder ein nicht prüfbares Thema
+(`--fail-on-unchecked`), 2 Aufruf- oder Dateifehler oder nichts geprüft, 3 interner Fehler (mit `FABSCAN_DEBUG=1`
+erscheint die Fehlerspur).
+
 `fabscan fetch` liest die Modelle über die Admin-Scanner-API und die tatsächlich ausgeführten Abfragen aus dem
 Workspace Monitoring. Die Monitoring-Datenbank findet es selbst, alternativ `--monitoring <Abfrage-URI>=<Datenbank>`.
 Ohne `-w` prüft es alle aktiven Workspaces. Ergebnis wie immer in `fabscan-tenant/`, dazu die Rohdaten unter
-`rohdaten/`. Nur Lesezugriffe.
+`rohdaten/` (Modelle und Abfragen im Wortlaut; Nutzerkennungen dort ebenfalls nur als Pseudonym, außer mit
+`--klarnamen`). Den Ordner `rohdaten/` nicht mit dem Bericht weitergeben. Nur Lesezugriffe.
+
+Findet der Lauf keine Abfragen, steht im Bericht „Nichts geprüft“ statt eines grünen Hakens, und die Hinweise des
+Abrufs (Teilscan, fehlendes Monitoring, Workspaces ohne Zugriff) stehen im Bericht, in `zusammenfassung.md` und in
+`befunde.json` unter „Abdeckung“ (`coverage.notes`). „Abfluss“ und „Zuordnung“ sind aus Logs bei keinem Client
+prüfbar; das steht einmal unter „Abdeckung“ und zählt nicht in den Kacheln.
 
 **Ohne Fabric-Admin-Rechte** antwortet die Admin-API mit 401 oder 403. `fetch` wechselt dann von selbst in den
 Workspace-Modus (oder gleich mit `--ohne-admin`):
@@ -265,9 +276,17 @@ Der **Trend** vergleicht über die stabile Befund-ID mit dem Vorlauf: „3 neu, 
 wurde. Standard ist die `befunde.json` im Ausgabeordner, also einfach immer in denselben Ordner schreiben; das Notebook
 nimmt den jüngsten Lauf unter `OUTPUT_DIR` und führt `verlauf.json` dort fort (Parameter `TREND`).
 
-**Nutzerkennungen** erscheinen nur als Pseudonym „Kennung-<8 Zeichen>“ (SHA-256, gleich über Läufe, Salz über die
-Umgebungsvariable `FABSCAN_PSEUDONYM_SALZ`). Technische Identitäten (App-IDs, `app@…`) bleiben lesbar. Klartext nur
-mit `--klarnamen` bzw. im Notebook `KLARNAMEN = True`.
+**Nutzerkennungen** erscheinen nur als Pseudonym „Kennung-<12 Zeichen>“ (HMAC-SHA-256 mit einem geheimen Salz),
+auch in Pfaden (`C:\Users\<name>\`, `/Users/<name>/`, Freigaben, OneDrive) und bei Mailadressen in Quelladressen.
+Das Salz entsteht beim ersten Lauf zufällig in `~/.config/fabscan/pseudonym-salz` (anderer Ort:
+`FABSCAN_PSEUDONYM_SALZ_DATEI`; das Notebook legt es unter `OUTPUT_DIR/.pseudonym-salz` ab). Kennungen sind damit
+über Läufe gleich, solange das Salz dasselbe ist; in CI das Salz als Geheimnis in `FABSCAN_PSEUDONYM_SALZ` setzen.
+Es ist ein Pseudonym, keine Anonymisierung: wer das Salz kennt, kann Kennungen zuordnen. Technische Identitäten
+(App-IDs, `app@…`) bleiben lesbar. Klartext nur mit `--klarnamen` bzw. im Notebook `KLARNAMEN = True`.
+
+**Geheimnisse** (Schlüssel, Token, Kennwörter in Adressen, Headern und Verbindungszeichenfolgen) ersetzt fabscan in
+jeder zitierten Zeile und Quelladresse durch „‹entfernt›“, in allen vier Ausgabedateien. `befunde.csv` ist UTF-8 mit
+BOM; Zellen, die Excel als Formel lesen würde, beginnen mit `'`.
 
 ## Ausnahmen: Befunde bewusst akzeptieren
 
@@ -276,14 +295,17 @@ aktuellen Ordner, oder `--ausnahmen DATEI`, im Notebook Parameter `AUSNAHMEN`):
 
 ```json
 {"ausnahmen": [
-  {"id": "3f2a9c1b7d4e", "begruendung": "Demo-Daten, alle dürfen alles sehen",
+  {"id": "3f2a9c1b7d4e-a81c03", "begruendung": "Demo-Daten, alle dürfen alles sehen",
    "verantwortlich": "Team Finance", "bis": "2027-03-31"},
   {"regel": "SEC-AUTH", "client": "Pipeline*", "modell": "Finanzmodell",
    "begruendung": "Nächtlicher Export, nur für das Data-Team", "verantwortlich": "Data Platform"}
 ]}
 ```
 
-Die ID steht im Bericht bei jedem Befund (Abschnitt für Entwickler) und in `befunde.csv`. Statt einer ID geht auch
+Die ID steht im Bericht bei jedem Befund (Abschnitt für Entwickler) und in `befunde.json` (`exception_id`). Sie
+besteht aus der Befund-ID und, bei Befunden mit Fundstellen, dem Stand der Fundstellen (`<id>-<stand>`). Kommt eine
+Fundstelle dazu oder ändert sich eine, gilt die Ausnahme nicht mehr; fabscan nennt dann die neue ID, damit der
+Befund neu angesehen wird. Ein `bis`, das kein Datum der Form `JJJJ-MM-TT` ist, macht die Ausnahme ungültig. Statt einer ID geht auch
 eine Regel, eingeschränkt auf `client`, `modell` und `workspace` (Platzhalter `*`). Ohne Begründung gilt eine
 Ausnahme nicht. Akzeptierte Befunde zählen nicht für Ampel, Gesamtbild und `--fail-on`, stehen aber im Abschnitt
 „Bewusst akzeptiert“ und in den Daten. Nach dem Datum `bis` zählen sie wieder, mit Vermerk. Abgelaufene Ausnahmen
@@ -296,7 +318,7 @@ statt `begruendung`, meldet fabscan als Hinweis mit Vorschlag; sie wirken nicht.
 
 ```yaml
 - run: pip install "git+https://github.com/Losveratos/PowerBI-Kitchen-.git#subdirectory=fabric-app-scanner"
-- run: fabscan . -o fabscan-bericht --fail-on fail
+- run: fabscan . -o fabscan-bericht --fail-on fail --fail-on-unchecked
 - uses: actions/upload-artifact@v4
   if: always()
   with: { name: fabscan-bericht, path: fabscan-bericht }
@@ -308,9 +330,10 @@ statt `begruendung`, meldet fabscan als Hinweis mit Vorschlag; sie wirken nicht.
 | --- | --- | --- |
 | `CALC-RAW` | ⚠ | Abfragen liefern nur Rohzeilen, kein Measure des Modells |
 | `CALC-DEFINE`, `CALC-PROJ` | ⚠ | eigene Kennzahlen bzw. Ausdrücke in der Abfrage |
-| `CALC-TS` | ⚠/ℹ | TypeScript rechnet mit Abfragefeldern |
+| `CALC-TS` | ⚠/ℹ | Code rechnet mit Abfragefeldern. ⚠ bei Summen, Quoten und Differenzen aus Abfragefeldern oder wenn die Abfragen nur Rohzeilen liefern; ℹ bei Formatierung, Skalierung und Layout |
 | `LIN-MISSING-TABLE`, `LIN-MISSING-FIELD` | ✗ | Verweis existiert im Modell nicht |
 | `LIN-NO-MODEL`, `LIN-OTHER-SOURCE` | ⚠ | Modell nicht im Repo, Datenweg am Modell vorbei |
+| `LIN-UNREADABLE` | ⚠ | `rayfin.yml`, Modell-Datei oder Quelldatei nicht lesbar (Schreibweise, Kodierung, Binärdatei, Verweis aus dem Repo heraus). Die betroffenen Themen sind „nicht prüfbar“ statt grün |
 | `LIN-SRC-PERSONAL` | ✗ | Modell liest aus persönlichem OneDrive (einstellbar über `severity`) |
 | `LIN-SRC-LOCAL`, `LIN-SRC-EMBEDDED` | ⚠ | Modell liest lokale Dateien bzw. enthält eingegebene Daten |
 | `LIN-SRC-UNKNOWN`, `LIN-SRC-EXTERNAL`, `LIN-SRC-GEN1` | ℹ | Herkunft nicht erkennbar (auch: Workspace ohne Zugriff), Quelle außerhalb von Fabric, Dataflow Gen1 im Weg |
@@ -335,7 +358,7 @@ Eintrag in den Tenant-Logs steckt, hängt davon ab, was der Client meldet.
 
 ```bash
 cd fabric-app-scanner
-python3 -m unittest discover -s tests          # 168 Tests
+python3 -m unittest discover -s tests          # 191 Tests
 python3 -m fabscan skill --ziel ../.claude/skills/fabscan   # Skill im Repo aktualisieren
 python3 -m fabscan skill --zip ../downloads/fabscan-skill.zip
 python3 -m fabscan notebook -o ../downloads/fabscan_tenant.ipynb

@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+os.environ.setdefault("FABSCAN_PSEUDONYM_SALZ", "fabscan-tests")      # festes Salz, keine Datei im Home-Ordner
 sys.path.insert(0, os.path.join(HERE, ".."))
 
 from fabscan import ausnahmen, checks, cli, export, querylog, scanapi, tenant, themen, tmdl, verlauf  # noqa: E402
@@ -74,7 +75,14 @@ class Themes(unittest.TestCase):
         for a in apps.values():
             st = themen.theme_status(a)
             self.assertEqual(st["abfluss"][0], "grau", a.name)       # keine Ergebnismengen im Log
-            self.assertEqual(st["zuordnung"][0], "gelb", a.name)     # Name kommt vom Client
+            self.assertEqual(st["zuordnung"][0], "grau", a.name)     # Name kommt vom Client: nicht prüfbar, nicht gelb
+        # systembedingt Graues zählt nicht in den Kacheln: ein sonst unauffälliger Client ist grün
+        counts = themen.worst_counts(list(apps.values()))
+        self.assertEqual(sum(counts.values()), len(apps))
+        from fabscan import report, tenant
+        cov = report.coverage_lines(tenant.coverage([], list(apps.values()), notes=["Teilscan: 3 Workspaces ohne Zugriff"]))
+        self.assertTrue(any("Bei jedem Client nicht prüfbar" in x for x in cov))
+        self.assertIn("Hinweis: Teilscan: 3 Workspaces ohne Zugriff", cov)
         self.assertEqual(states(apps["Microsoft Office"])["zahl"], "grau")   # nur MDX
 
     def test_accepted_findings_do_not_color(self):
@@ -138,7 +146,7 @@ class Trend(unittest.TestCase):
         self.assertEqual(d["schema_version"], 4)
         self.assertIsNone(d["trend"]["previous"])
         self.assertEqual({r["first_seen"] for r in d["findings"]}, {d["run_date"]})
-        with open(os.path.join(self.out, "befunde.csv"), encoding="utf-8") as fh:
+        with open(os.path.join(self.out, "befunde.csv"), encoding="utf-8-sig") as fh:
             self.assertIn("theme", next(csv.reader(fh)))
         self.assertEqual(len(load(self.out, "verlauf.json")["runs"]), 1)
 
@@ -208,7 +216,7 @@ class Pseudonyms(unittest.TestCase):
         self.assertEqual(querylog.kennung("6a1f0c3e-1111-2222-3333-444455556666"), "6a1f0c3e-1111-2222-3333-444455556666")
         self.assertEqual(querylog.kennung("app@contoso.onmicrosoft.com"), "app@contoso.onmicrosoft.com")
         p = querylog.kennung("Anna.Muster@contoso.com")
-        self.assertRegex(p, r"^Kennung-[0-9a-f]{8}$")
+        self.assertRegex(p, r"^Kennung-[0-9a-f]{12}$")
         self.assertEqual(p, querylog.kennung("anna.muster@contoso.com"), "gleich über Läufe und Schreibweise")
         self.assertEqual(querylog.kennung("Anna.Muster@contoso.com", klarnamen=True), "Anna.Muster@contoso.com")
 

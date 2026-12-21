@@ -34,17 +34,42 @@ def _files():
     yield "scripts/fabscan/skilldata/SKILL.md", os.path.join(PKG, "skilldata", "SKILL.md")
 
 
+def _is_skill(target: str) -> bool:
+    """Liegt in target schon ein fabscan-Skill (SKILL.md mit name: fabscan im Kopf)?"""
+    try:
+        with open(os.path.join(target, "SKILL.md"), encoding="utf-8") as fh:
+            head = fh.read(600)
+    except (OSError, UnicodeError):
+        return False
+    return any(line.strip().replace('"', "").replace("'", "") == "name: fabscan" for line in head.splitlines())
+
+
 def install(target: str) -> str:
-    """Schreibt den Skill-Ordner nach target (vorhandene fabscan-Dateien werden ersetzt)."""
-    scripts = os.path.join(target, "scripts")
-    if os.path.isdir(scripts):
-        shutil.rmtree(scripts)
+    """Schreibt den Skill-Ordner nach target. Nur in einen neuen oder leeren Ordner oder über einen vorhandenen
+    fabscan-Skill; sonst ValueError, damit kein fremder Ordner (etwa ein Projekt mit eigenem scripts/) überschrieben
+    wird. Ersetzt wird nur scripts/fabscan, nicht scripts/."""
+    if os.path.lexists(target) and not os.path.isdir(target):
+        raise ValueError(f"{target} ist kein Ordner.")
+    if os.path.isdir(target) and os.listdir(target) and not _is_skill(target):
+        raise ValueError(f"{target} ist nicht leer und enthält keinen fabscan-Skill. Bitte einen eigenen Ordner "
+                         "angeben, zum Beispiel .claude/skills/fabscan.")
+    own = os.path.join(target, "scripts", "fabscan")
+    if os.path.islink(own):
+        os.unlink(own)
+    elif os.path.isdir(own):
+        shutil.rmtree(own)
     os.makedirs(target, exist_ok=True)
-    for rel, src in _files():
-        dst = os.path.join(target, rel)
+
+    def fresh(dst: str) -> str:
+        # nie durch einen Symlink schreiben: erst entfernen, dann neu anlegen
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copyfile(src, dst)
-    with open(os.path.join(target, "run.py"), "w", encoding="utf-8") as fh:
+        if os.path.islink(dst):
+            os.unlink(dst)
+        return dst
+
+    for rel, src in _files():
+        shutil.copyfile(src, fresh(os.path.join(target, rel)))
+    with open(fresh(os.path.join(target, "run.py")), "w", encoding="utf-8") as fh:
         fh.write(RUN_PY)
     return target
 

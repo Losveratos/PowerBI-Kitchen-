@@ -854,7 +854,10 @@ def source_rule(node: dict) -> str:
     return "LIN-SRC-EXTERNAL"
 
 
-RE_USER_PATH = re.compile(r"(?i)([A-Za-z]:[\\/]+(?:Users|Benutzer)[\\/]+)([^\\/\"'\s]+)")
+# Name bis zum nächsten Pfadtrenner (auch mit Leerzeichen): Laufwerk, UNC-Freigabe, macOS und Linux
+RE_USER_PATH = re.compile(r"(?i)((?:[A-Za-z]:|\\\\[^\\/\"'\r\n]+)?[\\/]+(?:Users|Benutzer|home|Dokumente und Einstellungen|"
+                          r"Documents and Settings)[\\/]+)([^\\/\"'<>|\r\n]+)")
+RE_MAIL = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 RE_PERSONAL_ACC = re.compile(r"(?i)(/personal/)([^/?#\"'\s]+)")
 RE_LIVE_CID = re.compile(r"(?i)(d\.docs\.live\.net/)([0-9a-f]{8,})")
 
@@ -862,13 +865,16 @@ RE_LIVE_CID = re.compile(r"(?i)(d\.docs\.live\.net/)([0-9a-f]{8,})")
 def pseudo(text: str, klarnamen: bool = False) -> str:
     """Nutzerkennungen in Pfaden und Adressen als Pseudonym (wie Nutzer aus den Logs): C:\\Users\\<name>\\,
     …-my.sharepoint.com/personal/<konto>/, d.docs.live.net/<cid>/."""
+    from .tsscan import redact
+    text = redact(text or "")                           # Schlüssel in Adressen nie zeigen, auch nicht mit Klarnamen
     if klarnamen or not text:
-        return text or ""
+        return text
     from .querylog import kennung
 
     def sub(m):
         return m.group(1) + kennung(m.group(2))
-    return RE_LIVE_CID.sub(sub, RE_PERSONAL_ACC.sub(sub, RE_USER_PATH.sub(sub, text)))
+    text = RE_LIVE_CID.sub(sub, RE_PERSONAL_ACC.sub(sub, RE_USER_PATH.sub(sub, text)))
+    return RE_MAIL.sub(lambda m: kennung(m.group(0)), text)
 
 
 # ================================================================ Befunde und Datenvertrag

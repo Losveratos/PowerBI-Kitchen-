@@ -2,7 +2,74 @@
 
 ## Unveröffentlicht
 
-Aus dem UX-Review vom 03.12.2026 (Paket 1). Version und Website bleiben bei 0.8.1, bis die Freigabe kommt.
+### Aus dem Review vom 21.12.2026 (Pakete 1 bis 3)
+
+Version und Website bleiben bei 0.8.1, bis die Freigabe kommt.
+
+#### Achtung: geändertes Verhalten
+
+- **Ausnahmen per ID tragen den Stand der Fundstellen.** Die ID für die Ausnahmen-Datei heißt jetzt
+  `<id>-<stand>` (im Bericht und als `exception_id` in `befunde.json`). Ändert sich eine Fundstelle oder kommt eine
+  dazu, gilt die Ausnahme nicht mehr, und fabscan nennt die neue ID. Bestehende Einträge ohne Stand gelten für
+  Befunde mit Fundstellen nicht mehr; der erste Lauf nennt je Eintrag die neue ID. Ausnahmen per `regel` sind
+  nicht betroffen.
+- **Befund-IDs ändern sich einmalig**, wenn der Scan aus einem Unterordner des Repos oder unter Windows lief: Pfade
+  zählen jetzt ab der Wurzel des Repos und immer mit Schrägstrichen, damit dieselbe App überall dieselbe ID hat.
+  Zahlen in Hostnamen und IP-Adressen gehören jetzt zur ID (bisher fielen zwei Server zu einem Befund zusammen).
+- **Ungültiges `bis` macht eine Ausnahme ungültig** (bisher galt sie dann unbefristet). `ausnahmen` muss eine Liste
+  sein.
+- **Exit-Codes.** 2 auch für kaputte Eingabedateien und wenn mit `--fail-on fail|warn` gar nichts geprüft wurde
+  (bisher 0). 3 für interne Fehler, mit einer Zeile statt Fehlerspur (`FABSCAN_DEBUG=1` zeigt sie).
+- **Pseudonyme sind neu.** „Kennung-<12 Zeichen>“ per HMAC mit einem zufälligen Salz je Installation
+  (`~/.config/fabscan/pseudonym-salz`, oder `FABSCAN_PSEUDONYM_SALZ`). Kennungen aus früheren Läufen passen nicht
+  mehr zu neuen. Das feste, öffentliche Salz ließ sich mit einer Namensliste zurückrechnen.
+- **`rohdaten/abfragen.json` und `abfragen-<datum>.json` im Notebook** enthalten Nutzerkennungen nur noch als
+  Pseudonym, Klartext allein mit `--klarnamen` bzw. `KLARNAMEN = True`.
+- **`befunde.csv`** ist UTF-8 mit BOM (Excel liest Umlaute richtig); Zellen, die mit `=`, `+`, `-` oder `@`
+  beginnen, bekommen ein `'` vorangestellt.
+- **Tenant-Ampel.** „Zuordnung“ ist bei Clients aus dem Log nicht mehr fest gelb, sondern wie „Abfluss“ nicht
+  prüfbar. Beides steht einmal unter „Abdeckung“ und zählt nicht in Kacheln und Zählsatz, sodass ein sonst
+  unauffälliger Client als unauffällig zählt.
+- **Mehr Befunde bei gleichem Code.** DAX in gewöhnlichen Zeichenketten wird geprüft (bisher nur Template-Strings),
+  `CALC-TS` färbt bei echten Rechnungen gelb (bisher meist nur Hinweis), Dateien in Latin-1 oder UTF-16 und die
+  Endungen `.cjs`, `.mts`, `.cts`, `.vue`, `.svelte` werden gelesen, Ordner wie `rayfinClient/` nicht mehr
+  übersprungen. Apps, die bisher grün waren, können gelb werden.
+
+#### Neu
+
+- Regel `LIN-UNREADABLE` (⚠, Thema Datenweg): `rayfin.yml`, Modell-Datei oder Quelldatei nicht lesbar. Die
+  betroffenen Themen sind „nicht prüfbar“ statt grün.
+- Schalter `--fail-on-unchecked`: Exit-Code 1, wenn ein Thema nicht prüfbar war.
+- Hinweise des Abrufs (Teilscan, fehlendes Monitoring, Workspaces ohne Zugriff) stehen unter „Abdeckung“ im
+  Bericht, in `zusammenfassung.md` und in `befunde.json` (`coverage.notes`), auch im Notebook.
+- Ohne Clients oder Apps steht „Nichts geprüft“ statt „✓ Keine Befunde“. Modelle ohne Tabellen im Scan zählen als
+  nicht prüfbar und stehen in der Abdeckung.
+- `rayfin.yml` in Flow-Schreibweise (`{…}`, `[…]`), mit Schlüsseln in Anführungszeichen und `auth: delegated` wird
+  gelesen; Anker und Aliasse melden „nicht lesbar“ statt still grün.
+- `CALC-RAW` erkennt `EVALUATE <Tabelle>` und Spalten ohne Alias, `CALC-PROJ` Rechnungen im Tabellenkonstruktor
+  `{ … }`. TMDL mit zwei Leerzeichen Einrückung wird gelesen.
+- `fabscan fetch -w <GUID>` wechselt ohne Admin-Rechte in den Workspace-Modus (bisher Abbruch).
+
+#### Behoben
+
+- Skriptausführung im Bericht über eine `verlauf.json` aus dem geprüften Repo: Werte der Verlaufstabelle werden
+  als ganze Zahlen übernommen und escaped.
+- Geheimnisse standen im Klartext im Bericht, wenn dieselbe Zeile eine andere Regel auslöste. Jede zitierte Zeile
+  und Quelladresse läuft jetzt durch eine Schwärzung („‹entfernt›“).
+- Namen und Freitext aus dem Repo (App-Ordner, Modellnamen, Begründungen) konnten in `zusammenfassung.md` und auf
+  der Konsole eigene Überschriften und Steuerzeichen einschleusen. Sie stehen jetzt einzeilig, gekürzt und maskiert.
+- Pfade mit Leerzeichen im Nutzernamen, macOS-, Linux- und UNC-Pfade sowie Mailadressen in Quelladressen wurden
+  nicht pseudonymisiert.
+- `fabscan skill --ziel` löschte den Zielordner samt fremden Dateien. Es schreibt jetzt nur in einen leeren Ordner
+  oder einen vorhandenen fabscan-Skill und ersetzt dort nur die eigenen Dateien.
+- Abstürze mit Fehlerspur bei binären oder falsch kodierten Dateien, `.platform` als Liste, `"models": 5` und
+  ähnlichen Eingaben; Symlinks aus dem Repo heraus werden nicht mehr gelesen. Lange Dateien (20000 Zeilen)
+  brauchten über 20 Sekunden, jetzt unter einer.
+- Code-Links im Bericht stimmten nicht, wenn der Scan aus einem Unterordner des Repos lief.
+
+### Aus dem UX-Review vom 03.12.2026 (Paket 1)
+
+Version und Website bleiben bei 0.8.1, bis die Freigabe kommt.
 
 ### Achtung: geändertes Verhalten
 

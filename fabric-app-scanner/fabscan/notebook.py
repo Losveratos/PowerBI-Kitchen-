@@ -197,7 +197,11 @@ if models and not any(m.tables for m in models) and SCOPE == "Tenant":
 
 LOGS = """
 # 2 · Tatsächlich ausgeführte Abfragen aus dem Workspace Monitoring (in KQL vorab zusammengefasst)
+import os as _os
 from fabscan import querylog
+
+# Salz der Pseudonyme im Lakehouse halten, damit Kennungen über Läufe gleich bleiben (nicht im Berichtsordner)
+_os.environ.setdefault(querylog.SALT_FILE_ENV, f"{OUTPUT_DIR}/.pseudonym-salz")
 
 kql = querylog.kql(DAYS, INCLUDE_REPORT_QUERIES, LOG_TABLE)
 
@@ -210,6 +214,7 @@ def _read_kusto(cluster, database, query):
     return [r.asDict() for r in df.collect()]
 
 
+LOG_NOTES = []      # was beim Lesen der Logs fehlte; steht im Bericht unter „Abdeckung“
 # Mehrere Datenbanken auf einem Eventhouse (zentrales Monitoring) per union, je 25 in einer Abfrage
 log_rows = []
 _by_cluster = {}
@@ -234,6 +239,7 @@ for _cluster, _dbs in _by_cluster.items():
                 if len(MONITORING) == 1:
                     raise
                 print(f"{_db}: nicht lesbar ({str(e)[:200]})")
+                LOG_NOTES.append(f"Monitoring-Datenbank {_db} nicht lesbar, ihre Abfragen fehlen im Bericht.")
                 continue
             print(f"{_db}: {len(part)} verschiedene Abfragen")
             log_rows += part
@@ -242,10 +248,11 @@ entries = querylog.load_log(log_rows)
 for path in QUERY_LOG_FILES:
     entries += querylog.load_log(path)
 with open(f"{OUTPUT_DIR}/abfragen-{stamp}.json", "w", encoding="utf-8") as fh:
-    json.dump(log_rows, fh, ensure_ascii=False, default=str)
+    json.dump(querylog.pseudonymize_rows(log_rows, KLARNAMEN), fh, ensure_ascii=False, default=str)
 print(f"{sum(e.count for e in entries)} Ausführungen gelesen")
 if not MONITORING and not QUERY_LOG_FILES:
     print("Kein Workspace Monitoring angegeben: Der Bericht zeigt nur die Modell-Übersicht.")
+    LOG_NOTES.append("Kein Workspace Monitoring angegeben oder gefunden: Es wurden keine Abfragen geprüft.")
 """
 
 RUN = """
@@ -280,7 +287,8 @@ aus_info.update({"datei": AUSNAHMEN if _rules or _warns else "", "warnungen": _w
 _mon = globals().get("_f")
 coverage = tenant.coverage(models, apps, workspaces=len(ids),
                            workspaces_monitoring=len(_mon.monitored_ws & {w.lower() for w in ids}) if _mon else None,
-                           days=DAYS, include_reports=INCLUDE_REPORT_QUERIES)
+                           days=DAYS, include_reports=INCLUDE_REPORT_QUERIES,
+                           notes=(list(_mon.notes) if _mon else []) + LOG_NOTES + list(_cat.notes))
 _prev = verlauf.load_previous(verlauf.latest_run(OUTPUT_DIR, exclude=f"{OUTPUT_DIR}/{stamp}")) if TREND else None
 paths = export.write_run(apps, f"{OUTPUT_DIR}/{stamp}", "", REPORT_TITLE, info, scope=SCOPE,
                          extra={"coverage": coverage, "ausnahmen": aus_info, "herkunft": herkunft_block,
@@ -289,7 +297,8 @@ paths = export.write_run(apps, f"{OUTPUT_DIR}/{stamp}", "", REPORT_TITLE, info, 
                          history_path=f"{OUTPUT_DIR}/{verlauf.HISTORY_FILE}" if TREND else None)
 with open(paths["html"], encoding="utf-8") as fh:
     html = fh.read()
-print(report.to_text(apps) if apps else "Keine Clients im Zeitraum.")
+print(report.to_text(apps) if apps else "Nichts geprüft: keine Clients mit Abfragen im Zeitraum. "
+      "Das ist kein Ergebnis „alles in Ordnung“, siehe Abdeckung im Bericht.")
 print("\\nBericht:", paths["html"])
 """
 

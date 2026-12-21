@@ -191,13 +191,16 @@ class Fetcher:
         except AdminDenied:
             if self.admin:
                 raise
-            self.mode = "workspace"
-            self.log("  Keine Admin-Rechte: weiter im Workspace-Modus (nur Workspaces mit eigenem Zugriff)")
-            self.notes.append("Ohne Fabric-Admin-Rechte geprüft (Workspace-Modus): nur Workspaces, in denen das Konto "
-                              "Mitglied ist. Modelle kommen per getDefinition und brauchen mindestens die Rolle "
-                              "Mitwirkender. Für den ganzen Tenant: Rolle Fabric-Administrator oder ein für Admin-APIs "
-                              "freigegebener Service Principal.")
+            self._to_workspace_mode()
             return self._workspaces_member(wanted)
+
+    def _to_workspace_mode(self) -> None:
+        self.mode = "workspace"
+        self.log("  Keine Admin-Rechte: weiter im Workspace-Modus (nur Workspaces mit eigenem Zugriff)")
+        self.notes.append("Ohne Fabric-Admin-Rechte geprüft (Workspace-Modus): nur Workspaces, in denen das Konto "
+                          "Mitglied ist. Modelle kommen per getDefinition und brauchen mindestens die Rolle "
+                          "Mitwirkender. Für den ganzen Tenant: Rolle Fabric-Administrator oder ein für Admin-APIs "
+                          "freigegebener Service Principal.")
 
     def _workspaces_member(self, wanted: list[str]) -> list[str]:
         """Workspaces aus der normalen Fabric-API, in denen das Konto Mitglied ist (ohne „Mein Arbeitsbereich“)."""
@@ -254,8 +257,15 @@ class Fetcher:
         results = []
         for i in range(0, len(ids), 100):
             chunk = ids[i:i + 100]
-            req = self._call("POST", f"{POWERBI}/admin/workspaces/getInfo?lineage=False&datasourceDetails=False"
-                                     f"&datasetSchema=True&datasetExpressions=True", RES_PBI, {"workspaces": chunk})
+            try:
+                req = self._call("POST", f"{POWERBI}/admin/workspaces/getInfo?lineage=False&datasourceDetails=False"
+                                         f"&datasetSchema=True&datasetExpressions=True", RES_PBI, {"workspaces": chunk})
+            except AdminDenied:
+                # -w <GUID> braucht vorher keinen Admin-Aufruf: fehlende Rechte zeigen sich erst hier
+                if self.admin or results:
+                    raise
+                self._to_workspace_mode()
+                return [self._scan_member(self._workspaces_member(ids), timeout_s)]
             scan_id = req["id"]
             waited, delay = 0, 2
             while True:

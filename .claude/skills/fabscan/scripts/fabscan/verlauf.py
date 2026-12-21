@@ -108,7 +108,8 @@ def load_history(path: str) -> list[dict]:
     try:
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
-        return data.get("runs", []) if isinstance(data, dict) else []
+        runs = data.get("runs", []) if isinstance(data, dict) else []
+        return [r for r in runs if isinstance(r, dict)] if isinstance(runs, list) else []
     except (OSError, ValueError):
         return []
 

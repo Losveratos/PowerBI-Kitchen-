@@ -19,6 +19,7 @@ abweichend).
 from __future__ import annotations
 
 import csv
+import html
 import re
 import datetime as _dt
 import json
@@ -35,6 +36,26 @@ COLUMNS = ["run_id", "run_date", "source", "scope", "client", "client_path", "wo
            "first_seen", "theme"]
 LABEL = dict(CATEGORIES)
 SYM = {"fail": "✗", "warn": "⚠", "info": "ℹ", "ok": "✓"}
+
+
+_CTRL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u2028\u2029]")
+
+
+def md(text, limit: int = 300) -> str:
+    """Fremder Text (App-, Modell- und Dateinamen, Begründungen) für Markdown: eine Zeile, ohne Steuerzeichen, ohne
+    Überschrift, Tabelle oder Code-Zaun, gekürzt. So bleibt er im Bericht Text und wird keine eigene Überschrift."""
+    s = " ".join(_CTRL.sub(" ", str(text if text is not None else "")).split())
+    if len(s) > limit:
+        s = s[: limit - 1] + "…"
+    s = s.replace("\\", "\\\\").replace("|", "\\|").replace("`", "'").replace("<", "&lt;")
+    return re.sub(r"(?<!\w)#", "\\#", s)
+
+
+def csv_cell(v):
+    """Zellen, die Excel als Formel lesen würde (= + - @ am Anfang, auch nach Tab oder Zeilenumbruch), mit ' entschärfen."""
+    if isinstance(v, str) and v.lstrip("\t\r\n ")[:1] in ("=", "+", "-", "@"):
+        return "'" + v
+    return v
 
 
 def rows(apps: list[AppResult], scope: str = "", run_id: str | None = None, run_date: str | None = None,
@@ -61,59 +82,60 @@ def rows(apps: list[AppResult], scope: str = "", run_id: str | None = None, run_
 
 def summary_md(apps: list[AppResult], title: str, html_name: str = "bericht.html", extra: dict | None = None) -> str:
     """Kurzfassung in Klartext, für Chat, Pull Request oder Ticket."""
-    noun = "Clients" if any(a.origin == "log" for a in apps) else "Apps"
+    noun = "Clients" if any(a.origin == "log" for a in apps) or (extra or {}).get("coverage") else "Apps"
     single = noun[:-1]
     n_info = sum(1 for a in apps for f in a.findings if f.severity == "info")
     n_acc = sum(len(a.accepted) for a in apps)
     aus = (extra or {}).get("ausnahmen")
     # Zählt wie die Ampel (je App die schlechteste Themenfarbe), nicht Befunde nach Schwere (UX-Review FB-1)
-    L = [f"# {title}", "", themen.count_sentence(apps, noun), "",
+    L = [f"# {md(title)}", "", themen.count_sentence(apps, noun), "",
          themen.exception_sentence(aus) + (f" Dazu {n_info} {'Hinweis' if n_info == 1 else 'Hinweise'} (ℹ, färben nicht)."
                                             if n_info else ""), ""]
     L += exception_paragraph(aus)
     cov = report.coverage_lines((extra or {}).get("coverage"))
     if cov:
-        L += ["## Abdeckung", ""] + [f"- {x}" for x in cov] + [""]
+        L += ["## Abdeckung", ""] + [f"- {md(x, 600)}" for x in cov] + [""]
     tr = verlauf.trend_line((extra or {}).get("trend"))
     sev = report.severity_lines((extra or {}).get("settings"))
     if sev:
         L += ["## Eingestellte Schwere", ""] + [f"- {x}" for x in sev] + [""]
-    L += ["## Auf einen Blick", ""] + ([tr, ""] if tr else [])
+    L += ["## Auf einen Blick", ""] + ([md(tr, 600), ""] if tr else [])
     L += [f"| {single} | " + " | ".join(lbl for _, lbl, _ in themen.THEMES) + " |",
           "|---" * (len(themen.THEMES) + 1) + "|"]
     for a in apps:
         ts = themen.theme_status(a)
-        L.append(f"| {a.name} | " + " | ".join(themen.STATE_SYM[ts[k][0]] for k, _, _ in themen.THEMES) + " |")
+        L.append(f"| {md(a.name, 80)} | " + " | ".join(themen.STATE_SYM[ts[k][0]] for k, _, _ in themen.THEMES) + " |")
     L += ["", "✗ kritisch · ⚠ prüfen · ✓ geprüft, unauffällig · ? nicht prüfbar", ""]
-    reach = [f"{a.name}: {themen.reach(a)}" for a in apps if themen.reach(a)]
+    reach = [f"{md(a.name, 80)}: {themen.reach(a)}" for a in apps if themen.reach(a)]
     if reach:
         L += ["Datenweg: " + "; ".join(reach) + ".", ""]
     acts = themen.actions(apps, (extra or {}).get("trend"))
     if acts:
         L += ["**Die wichtigsten Maßnahmen**", ""]
         for i, g in enumerate(acts[:3], 1):
-            L.append(f"{i}. {g['head']} *Nächster Schritt:* {g['todo'] or g['why']} ({g['who']}, Aufwand {g['effort']}, "
+            L.append(f"{i}. {md(g['head'])} *Nächster Schritt:* {md(g['todo'] or g['why'])} ({md(g['who'])}, Aufwand {g['effort']}, "
                      f"{len(g['clients'])} {noun if len(g['clients']) != 1 else single})")
         L.append("")
     L += ["## Gesamtbild", ""]
     ov = report.overall(apps, noun)
-    L += [f"- {SYM[s]} " + re.sub(r"<[^>]+>", "", t) for s, t in ov] or ["- ✓ Keine Befunde, die geprüft werden müssten."]
+    L += [f"- {SYM[s]} " + md(html.unescape(re.sub(r"<[^>]+>", "", t)), 600) for s, t in ov] or ["- {1} {2}".format(*report.empty_line(apps, noun))]
     for a in apps:
         main = [f for f in a.findings if f.severity in ("fail", "warn")]
         if not main:
             continue
-        L += ["", f"### {a.name}", "", report.profile(a), ""]
+        L += ["", f"### {md(a.name, 80)}", "", md(report.profile(a), 600), ""]
         for f in main:
             t = report.plain(f, a.origin)
-            L.append(f"- {SYM[f.severity]} **{t['head']}** {t['why']}" + (f" *Was tun:* {t['todo']}" if t["todo"] else ""))
+            L.append(f"- {SYM[f.severity]} **{md(t['head'])}** {md(t['why'], 600)}"
+                     + (f" *Was tun:* {md(t['todo'], 600)}" if t["todo"] else ""))
     if n_acc:
         L += ["", "## Bewusst akzeptiert", ""]
         for a in apps:
             for f in a.accepted:
                 ex = f.exception or {}
-                L.append(f"- {a.name}: {report.plain(f, a.origin)['head']} *Begründung:* {ex.get('begruendung', '')}"
-                         + (f" ({ex['verantwortlich']}" + (f", bis {ex['bis']})" if ex.get("bis") else ")")
-                            if ex.get("verantwortlich") else "") + f" `{f.id}`")
+                L.append(f"- {md(a.name, 80)}: {md(report.plain(f, a.origin)['head'])} *Begründung:* {md(ex.get('begruendung', ''))}"
+                         + (f" ({md(ex['verantwortlich'], 80)}" + (f", bis {md(ex['bis'], 20)})" if ex.get("bis") else ")")
+                            if ex.get("verantwortlich") else "") + f" `{ausnahmen.exception_id(f)}`")
     L += ["", f"Ausführlich mit Datenweg und Fundstellen: `{html_name}`", ""]
     return "\n".join(L)
 
@@ -126,10 +148,10 @@ def exception_paragraph(aus: dict | None) -> list[str]:
         return []
     L = ["## Ausnahmen", ""]
     if old:
-        L.append(f"- Abgelaufen ({len(old)}), die Befunde zählen wieder: " + "; ".join(f"`{x}`" for x in old))
+        L.append(f"- Abgelaufen ({len(old)}), die Befunde zählen wieder: " + "; ".join(f"`{md(x, 80)}`" for x in old))
     if unused:
-        L.append(f"- Ohne Treffer in diesem Lauf ({len(unused)}), behoben oder veraltet: " + "; ".join(f"`{x}`" for x in unused))
-    L += [f"- Ausnahmen-Datei: {w}" for w in warns]
+        L.append(f"- Ohne Treffer in diesem Lauf ({len(unused)}), behoben oder veraltet: " + "; ".join(f"`{md(x, 80)}`" for x in unused))
+    L += [f"- Ausnahmen-Datei: {md(w)}" for w in warns]
     return L + [""]
 
 
@@ -166,10 +188,10 @@ def write_run(apps: list[AppResult], out_dir: str, root: str = "", title: str = 
                    **({"herkunft": extra["herkunft"]} if (extra or {}).get("herkunft") else {}),
                    **({"settings": extra["settings"]} if (extra or {}).get("settings") else {})},
                   fh, ensure_ascii=False, indent=2, default=list)
-    with open(paths["csv"], "w", encoding="utf-8", newline="") as fh:
+    with open(paths["csv"], "w", encoding="utf-8-sig", newline="") as fh:      # BOM: Excel liest Umlaute richtig
         w = csv.DictWriter(fh, fieldnames=COLUMNS)
         w.writeheader()
-        w.writerows(data)
+        w.writerows({k: csv_cell(v) for k, v in r.items()} for r in data)
     if history_path:
         verlauf.write_history(history_path, history)
         paths["history"] = history_path
