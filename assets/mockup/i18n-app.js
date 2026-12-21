@@ -238,6 +238,20 @@
     'dwg.sendFail': 'Übergabe an dwg gescheitert: {msg}',
     'dwg.pushed': 'Neuer Stand von dwg übernommen (rev {r}, {p} Seite(n)); Rückgängig holt den alten zurück',
     'dwg.gone': 'dwg läuft nicht mehr. Neu starten mit dwg mockup open, oder Export und Speichern nutzen.',
+    'dwg.badState': 'Stand von dwg ist kein gültiges Mockup und wurde nicht übernommen. Der bisherige Stand bleibt.',
+    'dwg.waiting': 'Neuer Stand von dwg wartet, bis du das Eingabefeld verlässt',
+
+    // Fremde Stände, Autosave und Teilen (Review C: K1, W15, W16, W20, C14)
+    'toast.autosaveFull': 'Nicht gesichert: Der Browserspeicher ist voll. Bitte speichern, sonst ist der Stand beim Schließen weg.',
+    'toast.saveNow': 'Speichern',
+    'toast.autosaveBack': 'Automatisch gesichert, der Browserspeicher hat wieder Platz',
+    'toast.otherTab': 'MockupKitchen ist in einem anderen Tab offen und hat den gesicherten Stand überschrieben. Beide Tabs überschreiben sich gegenseitig.',
+    'toast.reload': 'Neu laden',
+    'toast.autosaveBroken': 'Der gesicherte Stand ließ sich nicht öffnen. Er liegt jetzt im Browserspeicher unter {k}, ein neues Projekt ist gestartet.',
+    'toast.autosaveBrokenLost': 'Der gesicherte Stand ließ sich nicht öffnen und nicht beiseitelegen (Speicher voll). Ein neues Projekt ist gestartet.',
+    'toast.splitTooNarrow': 'Nicht geteilt: Kacheln wären nur {v} px breit (Minimum {min} px, sonst kaum lesbar).',
+    'toast.splitTooLow': 'Nicht geteilt: Kacheln wären nur {v} px hoch (Minimum {min} px, sonst kaum lesbar).',
+    'model.openQ': 'offen: {o}',
   };
 
   const EN = {
@@ -462,6 +476,20 @@
     'dwg.sendFail': 'Hand-over to dwg failed: {msg}',
     'dwg.pushed': 'New state from dwg applied (rev {r}, {p} page(s)); Undo brings the old one back',
     'dwg.gone': 'dwg is no longer running. Start again with dwg mockup open, or use Export and Save.',
+    'dwg.badState': 'State from dwg is not a valid mockup and was not applied. The current state stays.',
+    'dwg.waiting': 'New state from dwg waits until you leave the input field',
+
+    // Foreign states, autosave and splitting (review C: K1, W15, W16, W20, C14)
+    'toast.autosaveFull': 'Not saved: browser storage is full. Please save, otherwise the state is gone when you close the tab.',
+    'toast.saveNow': 'Save',
+    'toast.autosaveBack': 'Autosaved, browser storage has room again',
+    'toast.otherTab': 'MockupKitchen is open in another tab and overwrote the saved state. Both tabs overwrite each other.',
+    'toast.reload': 'Reload',
+    'toast.autosaveBroken': 'The saved state could not be opened. It is kept in browser storage under {k}, a new project has started.',
+    'toast.autosaveBrokenLost': 'The saved state could not be opened or set aside (storage full). A new project has started.',
+    'toast.splitTooNarrow': 'Not split: tiles would be only {v} px wide (minimum {min} px, otherwise hard to read).',
+    'toast.splitTooLow': 'Not split: tiles would be only {v} px high (minimum {min} px, otherwise hard to read).',
+    'model.openQ': 'open: {o}',
   };
 
   Object.assign(I.dict.de, DE);

@@ -184,7 +184,213 @@ window.MK_VERSION = '0.15.1';
       newFields: [],
     }, pixelDefault('pbi') ? { pixel: pixelDefault('pbi') } : {});
   }
+  // ---- Fremde Stände prüfen (K1, W15) -------------------------------------------------------------------------
+  // Arbeitsdatei, Stand von dwg und Autosave gehen nie roh in die Oberfläche. heal*() füllt fehlende Pflichtstruktur auf und prüft
+  // IDs, Aufzählungen, Farben und Zahlen gegen erlaubte Werte. Gültige Werte bleiben unverändert, Ungültiges wird ersetzt oder
+  // entfernt. Unbrauchbar (kein Objekt, keine Seiten) wirft einen Fehler; der Aufrufer meldet „kein Mockup".
+  // IDs: Buchstaben, Ziffern, _ . - (wie nodeIds() der dwg cli, dazu Umlaute), keine reinen Punkte (live.js baut daraus Ordnernamen)
+  const ID_RX = /^[\p{L}\p{N}_.-]{1,128}$/u;
+  const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  const okId = x => typeof x === 'string' && ID_RX.test(x) && !/^\.+$/.test(x);
+  const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const BAD_KEYS = ['__proto__', 'constructor', 'prototype'];
+  // Tiefe Kopie aus reinen JSON-Daten, ohne Prototyp-Schlüssel; zu tiefe Schachtelung gilt als kaputt
+  function plainCopy(v, depth) {
+    depth = depth || 0; if (depth > 400) throw new Error('state too deep');
+    if (Array.isArray(v)) return v.map(x => plainCopy(x, depth + 1));
+    if (v && typeof v === 'object') { const o = {}; Object.keys(v).forEach(k => { const x = v[k]; if (BAD_KEYS.includes(k) || x === undefined || typeof x === 'function') return; o[k] = plainCopy(x, depth + 1); }); return o; }
+    if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+    return (typeof v === 'string' || typeof v === 'boolean' || v === null) ? v : null;
+  }
+  const numIn = (v, lo, hi, def) => { const n = typeof v === 'number' ? v : (typeof v === 'string' && /^\s*-?\d+(\.\d+)?\s*$/.test(v) ? +v : NaN); return Number.isFinite(n) ? clamp(n, lo, hi) : def; };
+  const oneOf = (v, list, def) => (list.includes(v) ? v : def);
+  const strOf = v => (typeof v === 'string' ? v : ((typeof v === 'number' && Number.isFinite(v)) || typeof v === 'boolean' ? String(v) : ''));
+  const hexOf = v => { if (typeof v !== 'string') return undefined; const s = v.trim(); if (/^#[0-9a-fA-F]{6}$/.test(s)) return s; if (/^#[0-9a-fA-F]{3}$/.test(s)) return '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3]; if (/^#[0-9a-fA-F]{8}$/.test(s)) return s.slice(0, 7); return undefined; };
+  const setOrDrop = (o, k, val) => { if (val === undefined) delete o[k]; else o[k] = val; };
+  const fixKey = (o, k, fn) => { if (hasOwn(o, k)) setOrDrop(o, k, fn(o[k])); };
+  const FIELD_KINDS = ['measure', 'column'];
+  const SLICER_TYPES = ['dropdown', 'list', 'tile', 'button', 'between', 'date', 'relative', 'search'];
+  const SCEN_RX = /^[A-Za-z]{2}(\/[A-Za-z]{2}){0,5}$/;
+  const AN_ENUM = { polarity: ['higher', 'lower'], deltaBasis: ['PL', 'PY', 'BU', 'FC'], displayUnits: ['auto', 'none', 'K', 'M'], timeGrain: ['day', 'week', 'month', 'quarter', 'year'] };
+  const knownKind = k => typeof k === 'string' && hasOwn(CAT.byId, k);
+  // Gebundenes Feld (Rolle, Slicer, neues Feld): Tabelle und Name sind Pflicht, die Art ist Kennzahl oder Spalte
+  function healBinding(f) {
+    if (!isObj(f)) return null;
+    ['table', 'name'].forEach(k => { if (typeof f[k] === 'number') f[k] = String(f[k]); });
+    if (typeof f.table !== 'string' || typeof f.name !== 'string') return null;
+    fixKey(f, 'kind', x => oneOf(x, FIELD_KINDS, 'column'));
+    fixKey(f, 'type', strOf); fixKey(f, 'isNew', x => !!x);
+    return f;
+  }
+  // Standardtext-Merker (B27): { prop: 'schlüssel' } oder { prop: ['schlüssel', { n: 2 }] }
+  function healDflt(o) {
+    if (!hasOwn(o, 'dflt')) return;
+    if (!isObj(o.dflt)) { delete o.dflt; return; }
+    Object.keys(o.dflt).forEach(k => { const m = o.dflt[k]; if (!(typeof m === 'string' || (Array.isArray(m) && typeof m[0] === 'string' && (m[1] == null || isObj(m[1]))))) delete o.dflt[k]; });
+    if (!Object.keys(o.dflt).length) delete o.dflt;
+  }
+  function healAnalysis(a) {
+    if (!isObj(a)) return {};
+    Object.keys(AN_ENUM).forEach(k => fixKey(a, k, x => oneOf(x, AN_ENUM[k], undefined)));
+    fixKey(a, 'deltaKind', x => (Array.isArray(x) ? x.filter(y => y === 'abs' || y === 'rel') : undefined));
+    fixKey(a, 'decimals', x => { const n = numIn(x, 0, 20, undefined); return n === undefined ? n : Math.round(n); });
+    fixKey(a, 'topN', x => { const n = numIn(x, 1, 10000, undefined); return n === undefined ? n : Math.round(n); });
+    fixKey(a, 'sort', x => (isObj(x) && ['value', 'delta', 'category'].includes(x.by) ? Object.assign(x, { dir: oneOf(x.dir, ['asc', 'desc'], 'desc') }) : undefined));
+    ['unit', 'scaleGroup', 'message', 'fieldParamName'].forEach(k => fixKey(a, k, strOf));
+    ['cumulative', 'smallMultiples', 'fieldParam'].forEach(k => fixKey(a, k, x => !!x));
+    fixKey(a, 'columnFormats', x => (Array.isArray(x) ? x : undefined));
+    return a;
+  }
+  // Kachel: nur bekannte Typen (sonst Textkachel, Titel und Notiz bleiben), Aufzählungen und Zahlen geprüft.
+  // Die Engine richtet normVisual() am Katalog aus; link prüft healPages(), wenn alle Seiten-IDs feststehen.
+  function healVisual(v, depth) {
+    if (!isObj(v)) return null;
+    if (!knownKind(v.kind)) { v.kind = 'text'; delete v.engine; }
+    fixKey(v, 'engine', x => (typeof x === 'string' && hasOwn(CAT.engineLabel, x) ? x : undefined));
+    ['title', 'sub', 'notes', 'content', 'altLabel'].forEach(k => fixKey(v, k, strOf));
+    fixKey(v, 'scenario', x => (x === '' || (typeof x === 'string' && SCEN_RX.test(x)) ? x : undefined));
+    fixKey(v, 'priority', x => oneOf(x, ['', 'must', 'should', 'could'], ''));
+    fixKey(v, 'status', x => oneOf(x, ['open', 'agreed', 'approved'], 'open'));
+    fixKey(v, 'openQuestion', x => !!x);
+    fixKey(v, 'link', x => (typeof x === 'string' ? x : ''));
+    v.roles = isObj(v.roles) ? v.roles : {};
+    Object.keys(v.roles).forEach(k => { const l = v.roles[k]; if (Array.isArray(l)) v.roles[k] = l.map(healBinding).filter(Boolean); else delete v.roles[k]; });
+    fixKey(v, 'analysis', healAnalysis);
+    fixKey(v, 'typo', x => { if (!isObj(x)) return undefined; fixKey(x, 'scale', y => numIn(y, 0.5, 3, undefined)); return Object.keys(x).length ? x : undefined; });
+    fixKey(v, 'samples', x => { if (!isObj(x)) return undefined; ['cats', 'values', 'ref'].forEach(k => fixKey(x, k, strOf)); return x; });
+    ['interaction', 'pbir', 'visualTemplate'].forEach(k => fixKey(v, k, x => (isObj(x) ? x : undefined)));
+    fixKey(v, 'ckProps', x => { if (!isObj(x)) return undefined; Object.keys(x).forEach(k => { if (typeof x[k] !== 'string') delete x[k]; }); return x; });
+    healDflt(v);
+    if (depth) { delete v.alts; delete v.altIx; }
+    else if (hasOwn(v, 'alts')) {
+      v.alts = Array.isArray(v.alts) ? v.alts.map(a => healVisual(a, 1)).filter(Boolean) : [];
+      if (v.alts.length) v.altIx = Math.round(numIn(v.altIx, 0, v.alts.length, 0)); else { delete v.alts; delete v.altIx; }
+    }
+    return v;
+  }
+  // Layoutbaum: Blatt, Teilung (dir, children mit size) oder Raster (cols, rows, Zellen mit r, c, rs, cs)
+  function healNode(n, depth) {
+    const leaf = id => ({ id: okId(id) ? id : uid(), type: 'leaf', visual: null });
+    if (!isObj(n) || depth > 60) return leaf();
+    if (!okId(n.id)) n.id = uid();
+    if (n.type === 'split' || (n.type == null && Array.isArray(n.children) && !Array.isArray(n.cols))) {
+      n.type = 'split'; n.dir = oneOf(n.dir, ['row', 'col'], 'row');
+      n.children = (Array.isArray(n.children) ? n.children : []).filter(isObj).map(c => { c.size = numIn(c.size, 1e-6, 1e9, 1); c.node = healNode(c.node, depth + 1); return c; });
+      return n.children.length ? n : leaf(n.id);
+    }
+    if (n.type === 'grid') {
+      const tracks = a => (Array.isArray(a) ? a.map(x => numIn(x, 1e-6, 1e9, 1)) : []);
+      n.cols = tracks(n.cols); n.rows = tracks(n.rows);
+      const R = n.rows.length, C = n.cols.length, int = (x, d) => (Number.isInteger(x) ? x : d);
+      n.children = (Array.isArray(n.children) ? n.children : []).filter(isObj).filter(cl => {
+        cl.r = int(cl.r, -1); cl.c = int(cl.c, -1); if (cl.r < 0 || cl.c < 0 || cl.r >= R || cl.c >= C) return false;
+        cl.rs = clamp(int(cl.rs, 1), 1, R - cl.r); cl.cs = clamp(int(cl.cs, 1), 1, C - cl.c); cl.node = healNode(cl.node, depth + 1); return true;
+      });
+      return n.children.length ? n : leaf(n.id);
+    }
+    if (n.type !== 'leaf') { n.type = 'leaf'; delete n.children; delete n.cols; delete n.rows; delete n.dir; }
+    n.visual = n.visual == null ? null : healVisual(n.visual, 0);
+    fixKey(n, 'pixelFree', x => !!x);
+    return n;
+  }
+  function healModel(m) {
+    if (!isObj(m)) return { tables: [] };
+    m.tables = (Array.isArray(m.tables) ? m.tables : []).filter(tb => isObj(tb) && typeof tb.name === 'string');
+    m.tables.forEach(tb => {
+      ['columns', 'measures'].forEach(key => {
+        tb[key] = (Array.isArray(tb[key]) ? tb[key] : []).filter(f => isObj(f) && typeof f.name === 'string');
+        tb[key].forEach(f => { fixKey(f, 'kind', x => oneOf(x, FIELD_KINDS, key === 'measures' ? 'measure' : 'column')); ['type', 'desc', 'format', 'expr', 'formatExpr', 'folder'].forEach(k => fixKey(f, k, strOf)); fixKey(f, 'hidden', x => !!x); });
+      });
+      fixKey(tb, 'desc', strOf); fixKey(tb, 'hidden', x => !!x);
+    });
+    fixKey(m, 'source', strOf);
+    return m;
+  }
+  // Rahmen: fehlende Zonen mit den Vorgaben anlegen, Maße als Zahlen in groben Grenzen (Vorlagen setzen z. B. 56 px Tab-Leiste)
+  function healChrome(s) {
+    const c = s.chrome = isObj(s.chrome) ? s.chrome : {};
+    const zone = (k, def) => { c[k] = isObj(c[k]) ? c[k] : def; return c[k]; };
+    const bool = (o, k, def) => { o[k] = typeof o[k] === 'boolean' ? o[k] : (o[k] == null ? def : !!o[k]); };
+    const h = zone('header', { on: true, h: 56, logoPos: 'left', title: '', sub: '', navAuto: true, navOn: true, nav: [] });
+    bool(h, 'on', true); h.h = numIn(h.h, 0, 2000, 56); fixKey(h, 'logoPos', x => oneOf(x, ['left', 'right', 'none'], 'left'));
+    ['title', 'sub'].forEach(k => { h[k] = strOf(h[k]); }); fixKey(h, 'navAuto', x => !!x); fixKey(h, 'navOn', x => !!x);
+    h.nav = Array.isArray(h.nav) ? h.nav.map(strOf).filter(Boolean) : []; healDflt(h);
+    const nv = zone('nav', { on: false, w: 64 }); bool(nv, 'on', false); nv.w = numIn(nv.w, 0, 2000, 64);
+    const f = zone('filter', { on: true, side: 'right', w: 200, topH: 56, collapsible: false, fields: [] });
+    bool(f, 'on', true); f.side = oneOf(f.side, ['right', 'left', 'top', 'burger'], 'right'); f.w = numIn(f.w, 0, 2000, 200); fixKey(f, 'topH', x => numIn(x, 0, 2000, 56)); fixKey(f, 'collapsible', x => !!x);
+    f.fields = (Array.isArray(f.fields) ? f.fields : []).map(healBinding).filter(Boolean);
+    f.fields.forEach(x => { fixKey(x, 'type', y => oneOf(y, SLICER_TYPES, 'dropdown')); fixKey(x, 'default', strOf); });
+    fixKey(f, 'heading', x => { if (!isObj(x)) return undefined; fixKey(x, 'show', y => oneOf(y, ['auto', 'on', 'off'], undefined)); fixKey(x, 'text', strOf); return x; });
+    fixKey(f, 'text', strOf);
+    const ft = zone('footer', { on: true, h: 24, text: '' }); bool(ft, 'on', true); ft.h = numIn(ft.h, 0, 2000, 24); ft.text = strOf(ft.text); healDflt(ft);
+    fixKey(c, 'navPos', x => oneOf(x, ['header', 'footer', 'off', 'burger', 'tabs'], undefined));
+    fixKey(c, 'chips', x => (isObj(x) ? x : undefined));
+  }
+  function healDesign(d) {
+    ['accent', 'pageBgHex', 'tileBg', 'ink', 'headerBg', 'headerInk'].forEach(k => fixKey(d, k, hexOf));
+    fixKey(d, 'pageBg', x => oneOf(x, ['light', 'soft', 'white', 'custom'], undefined));
+    fixKey(d, 'header', x => oneOf(x, ['light', 'dark', 'accent', 'custom'], undefined));
+    fixKey(d, 'tile', x => oneOf(x, ['border', 'shadow', 'flat'], undefined));
+    fixKey(d, 'radius', x => numIn(x, 0, 64, undefined));
+    fixKey(d, 'palette', x => oneOf(x, ['teal', 'ibcs'], undefined));
+    fixKey(d, 'nativePalette', x => oneOf(x, ['neutral', 'pbi', 'kitchen', 'brand'], undefined));
+    fixKey(d, 'surface', x => oneOf(x, SURFACE_IDS.concat(['custom']), undefined));
+    fixKey(d, 'scheme', x => oneOf(x, ['kitchen', 'clean', 'brand'], undefined));
+    fixKey(d, 'logoBefore', x => oneOf(x, ['left', 'right', 'none'], undefined));
+    fixKey(d, 'zones', z => { if (!isObj(z)) return undefined; Object.keys(z).forEach(k => { if (!ZONE_KEYS.includes(k)) delete z[k]; else if (k === 'headerRule') fixKey(z, k, x => oneOf(x, ['line', 'shadow', 'none'], undefined)); else fixKey(z, k, hexOf); }); return z; });
+    fixKey(d, 'typo', ty => { if (!isObj(ty)) return undefined; fixKey(ty, 'mode', x => oneOf(x, ['auto', 'manual'], undefined)); fixKey(ty, 'scale', x => numIn(x, 0.3, 5, undefined)); ['title', 'sub', 'chart'].forEach(k => fixKey(ty, k, x => numIn(x, 2, 200, undefined))); return ty; });
+    fixKey(d, 'brand', b => {
+      if (!isObj(b)) return undefined;
+      b.colors = (Array.isArray(b.colors) ? b.colors.map(hexOf).filter(Boolean) : []); if (!b.colors.length) return undefined;
+      ['name', 'source'].forEach(k => fixKey(b, k, strOf)); ['head', 'accent', 'background', 'foreground'].forEach(k => fixKey(b, k, hexOf));
+      return b;
+    });
+  }
+  // Oberste Ebene vor der Umstellung alter Stände (die braucht chrome); Seiten und Verweise danach (healPages)
+  function healTop(s) {
+    if (!isObj(s)) throw new Error('state');
+    s.name = strOf(s.name); fixKey(s, 'demoId', x => (typeof x === 'string' ? x : undefined));
+    s.report = isObj(s.report) ? s.report : {}; Object.keys(s.report).forEach(k => { s.report[k] = strOf(s.report[k]); });
+    s.fieldMeta = isObj(s.fieldMeta) ? s.fieldMeta : {}; Object.keys(s.fieldMeta).forEach(k => { if (!isObj(s.fieldMeta[k])) delete s.fieldMeta[k]; });
+    const cv = s.canvas = isObj(s.canvas) ? s.canvas : {};
+    cv.w = Math.round(numIn(cv.w, 100, 8000, 1920)); cv.h = Math.round(numIn(cv.h, 100, 8000, 1080));
+    fixKey(cv, 'preset', x => (typeof x === 'string' && /^(\d{2,5}x\d{2,5}(@\d{2,5})?|custom)$/.test(x) ? x : 'custom'));
+    fixKey(cv, 'base', x => numIn(x, 100, 8000, undefined));
+    const sp = s.spacing = isObj(s.spacing) ? s.spacing : {};
+    sp.margin = numIn(sp.margin, 0, 200, 16); sp.gutter = numIn(sp.gutter, 0, 200, 12); sp.pad = numIn(sp.pad, 0, 200, 8);
+    fixKey(s, 'pixel', px => { if (!isObj(px) || px.mode !== 'lattice') return undefined; fixKey(px, 'n', x => Math.round(numIn(x, 1, 48, 12))); fixKey(px, 'margin', x => numIn(x, 0, 200, undefined)); return px; });
+    s.defScenario = typeof s.defScenario === 'string' && SCEN_RX.test(s.defScenario) ? s.defScenario : 'AC/PL';
+    healChrome(s);
+    s.model = healModel(s.model);
+    s.newFields = (Array.isArray(s.newFields) ? s.newFields : []).map(healBinding).filter(Boolean);
+    s.newFields.forEach(f => ['desc', 'open', 'unit', 'target', 'owner', 'source'].forEach(k => fixKey(f, k, strOf)));
+    if (isObj(s.design)) healDesign(s.design); else delete s.design;
+    healDflt(s);
+  }
+  // Seiten: ohne Seiten ist es kein Mockup. Ungültige Seiten-IDs bekommen eine neue, Verweise (aktuelle Seite, Sprungziele,
+  // Ansichten) ziehen mit. Knoten-IDs bleiben, wenn gültig (live.js nennt PBIR-Visuals danach).
+  function healPages(s) {
+    if (!Array.isArray(s.pages)) throw new Error('pages');
+    s.pages = s.pages.filter(isObj); if (!s.pages.length) throw new Error('pages');
+    const map = {};
+    s.pages.forEach((p, i) => {
+      if (!okId(p.id)) { const nid = uid(); if (typeof p.id === 'string') map[p.id] = nid; p.id = nid; }
+      p.name = typeof p.name === 'string' ? p.name : (p.name == null ? t('state.pageN', { n: i + 1 }) : strOf(p.name));
+      p.notes = strOf(p.notes); ['question', 'viewLabel'].forEach(k => fixKey(p, k, strOf));
+      fixKey(p, 'role', x => oneOf(x, PAGE_ROLES, undefined)); fixKey(p, 'pixelFree', x => !!x); fixKey(p, 'pbir', x => (isObj(x) ? x : undefined));
+      healDflt(p);
+      p.layout = healNode(p.layout, 0);
+    });
+    const ref = x => (typeof x === 'string' && hasOwn(map, x) ? map[x] : x);
+    s.pages.forEach(p => {
+      fixKey(p, 'viewOf', x => { const y = ref(x); return okId(y) && y !== p.id ? y : undefined; });
+      leaves(p.layout).forEach(l => { const v = l.visual; if (!v) return; [v].concat(v.alts || []).forEach(x => { if (hasOwn(x, 'link')) { const y = ref(x.link); x.link = okId(y) ? y : ''; } }); });
+    });
+    s.cur = ref(s.cur);
+    s.views.forEach(v => { if (!okId(v.id)) v.id = uid(); });
+  }
   function migrate(s) {
+    healTop(s);
     s.report = Object.assign({ audience: '', purpose: '', decision: '', participants: '', version: '0.1', dataDate: '' }, s.report || {});
     s.lang = (s.lang === 'en' || s.lang === 'de') ? s.lang : I18N.lang; s.fieldMeta = s.fieldMeta || {};
     s.target = TARGETS.includes(s.target) ? s.target : 'pbi'; s.views = Array.isArray(s.views) ? s.views.filter(v => v && typeof v === 'object') : [];
@@ -197,6 +403,7 @@ window.MK_VERSION = '0.15.1';
       s.chrome.filter.topH = 56;
       s.version = 2;
     }
+    healPages(s);
     s.design = Object.assign({ radius: 8, tile: 'border', pageBg: 'light', header: 'light', accent: '#C25A2D', palette: 'teal', nativePalette: 'neutral', pageBgHex: '#F4F4F1', tileBg: '#FFFFFF', ink: '#0F1E2E', headerBg: '#0F1E2E', headerInk: '#FFFFFF' }, s.design || {});
     s.pages.forEach(p => ensureIds(p.layout));
     if (!s.pages.find(p => p.id === s.cur)) s.cur = s.pages[0].id;
@@ -534,14 +741,45 @@ window.MK_VERSION = '0.15.1';
     return o;
   }
 
+  // Kaputter Autosave (W15): nicht still verwerfen, sondern unter LS_BROKEN sichern, frisch starten und es sagen (loadNote)
+  const LS_BROKEN = LS_KEY + '.broken';
+  let loadRaw = null, loadNote = '';
+  function keepBroken(raw) { let ok = false; try { localStorage.setItem(LS_BROKEN, raw); ok = true; } catch (e) { /* voll oder blockiert */ } loadNote = ok ? t('toast.autosaveBroken', { k: LS_BROKEN }) : t('toast.autosaveBrokenLost'); }
+  function freshState() { S = defaultState(); S.pages.forEach(p => markTemplate(ensureIds(p.layout))); }   // erst mit gesetztem S werden die Vorlagenfelder gebunden
   function load() {
     // Die Sprache des Projekts gewinnt über die zuletzt gemerkte UI-Sprache; ein neues Projekt erbt die UI-Sprache.
     // Beim Laden wird nichts umbenannt: Stände ohne Merker heilt migrate() einmal (dfltV), danach folgen nur markierte Standardtexte einem Sprachwechsel.
-    try { const raw = localStorage.getItem(LS_KEY); if (raw) { S = migrate(JSON.parse(raw)); I18N.set(S.lang); try { syncFieldFlags(); } catch (e) { /* Prüfung darf das Laden nie verhindern */ } return; } } catch (e) { /* ignorieren */ }
-    S = defaultState(); S.pages.forEach(p => markTemplate(ensureIds(p.layout)));   // erst jetzt ist S gesetzt → Vorlagenfelder werden gebunden
+    try { loadRaw = localStorage.getItem(LS_KEY); } catch (e) { loadRaw = null; }
+    if (loadRaw) {
+      try { S = migrate(plainCopy(JSON.parse(loadRaw))); I18N.set(S.lang); try { syncFieldFlags(); } catch (e) { /* Prüfung darf das Laden nie verhindern */ } return; }
+      catch (e) { keepBroken(loadRaw); }
+    }
+    freshState();
   }
   // mk:changed meldet jede Änderung am Stand (live.js schreibt daraufhin die Spec in den Projektordner), ohne den Zustand abzufragen
-  function persist() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) { /* voll oder blockiert */ } try { window.dispatchEvent(new Event('mk:changed')); } catch (e) { /* Listener-Fehler nicht weitertragen */ } }
+  // Speicher voll (W16): nicht mehr still, sondern Hinweis mit „Speichern", Markierung am Knopf und Warnung beim Schließen.
+  // Gesperrter Speicher (z. B. Sandbox ohne localStorage) bleibt still: dort gibt es keinen Autosave, den man verlieren könnte.
+  let saveFailed = false, saveWarnAt = 0, ownWrite = '';
+  const isQuota = e => !!e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
+  function markUnsaved(on) {
+    saveFailed = on; const b = $('#btnSave'); if (b) { b.classList.toggle('unsaved', on); b.title = t(on ? 'toast.autosaveFull' : 'tip.save'); }
+    if (!on) return; const now = Date.now(); if (now - saveWarnAt < 30000) return; saveWarnAt = now;
+    setTimeout(() => toastBtn(t('toast.autosaveFull'), t('toast.saveNow'), () => { const sb = $('#btnSave'); if (sb) sb.click(); }, 10000), 0);
+  }
+  function persist() {
+    let ok = false, quota = false; const raw = JSON.stringify(S);
+    try { localStorage.setItem(LS_KEY, raw); ok = true; ownWrite = raw; } catch (e) { quota = isQuota(e); }
+    if (quota) markUnsaved(true); else if (ok && saveFailed) { markUnsaved(false); toast(t('toast.autosaveBack')); }
+    try { window.dispatchEvent(new Event('mk:changed')); } catch (e) { /* Listener-Fehler nicht weitertragen */ }
+  }
+  window.addEventListener('beforeunload', e => { if (!saveFailed) return; try { if (cleanPrint !== null && cleanPrint === fingerprint(S)) return; } catch (x) { /* warnen */ } e.preventDefault(); e.returnValue = ''; });
+  // Zweiter Tab (W16): schreibt ein anderer Tab den Autosave, überschreiben sich beide gegenseitig. Hinweis mit „Neu laden".
+  let otherTabAt = 0;
+  window.addEventListener('storage', e => {
+    if (e.key !== LS_KEY || e.newValue == null || e.newValue === ownWrite) return;
+    const now = Date.now(); if (now - otherTabAt < 20000) return; otherTabAt = now;
+    toastBtn(t('toast.otherTab'), t('toast.reload'), () => location.reload(), 12000);
+  });
   // Verlauf: höchstens UNDO_MAX Schritte (Tooltip tip.undo nennt dieselbe Zahl). Fällt ein alter Schritt heraus, merkt sich
   // undoDropped das, damit Strg+Z am Ende ehrlich „Verlauf voll, ältere verworfen" meldet statt „nichts rückgängig zu machen".
   // undoDropped: false | 'limit' (Verlauf voll) | 'new' („Neu" hat den älteren Verlauf verworfen)
@@ -556,7 +794,8 @@ window.MK_VERSION = '0.15.1';
     persist(); if (opts && opts.keep) renderFocusSoon(); else if (opts && opts.soon) renderSoon(); else render();
     if (snap === null) snap = JSON.stringify(S);
   }
-  function mark() { if (snap !== null) pushUndo(snap); if (settleZones()) renderSoon(); snap = JSON.stringify(S); persist(); }
+  // Nur ein Schritt, wenn sich seit dem letzten Stand etwas geändert hat (W20): ein leerer Schritt leerte sonst „Wiederholen"
+  function mark() { if (snap !== null && snap !== JSON.stringify(S)) pushUndo(snap); if (settleZones()) renderSoon(); snap = JSON.stringify(S); persist(); }
   // Wiederhergestellte Stände in die aktuelle UI-Sprache bringen (die Sprache ist eine Ansichtseinstellung, kein Bearbeitungsschritt)
   function syncLang() { if (S.lang !== I18N.lang) { relabelDefaults(I18N.lang); S.lang = I18N.lang; } }
   function undo() {
@@ -651,7 +890,18 @@ window.MK_VERSION = '0.15.1';
   function leaves(node, out) { node = node || page().layout; out = out || []; if (node.type === 'leaf') out.push(node); else node.children.forEach(c => leaves(c.node, out)); return out; }
   function visuals(p) { return leaves(p ? p.layout : null).filter(l => l.visual); }
 
+  // Teilen mit Mindestgröße (W20) wie insertEdge: erst teilen, dann messen; würde eine Kachel schmaler als 100 px bzw. niedriger
+  // als 60 px (mal UI-Faktor) und kleiner als vorher, kommt der alte Baum zurück und ein Hinweis. Liefert true, wenn geteilt.
   function splitLeaf(id, dir) {
+    const pg = page(); if (!findNode(id)) return false;
+    const k = ui(), dim = dir === 'row' ? 'w' : 'h', min = Math.round((dir === 'row' ? 100 : 60) * k * 10) / 10;
+    const bak = JSON.stringify(pg.layout), selBak = sel, before = {}; computeAll(pg).leaves.forEach(l => { before[l.node.id] = l.rect[dim]; });
+    splitTree(id, dir);
+    const small = computeAll(pg).leaves.filter(l => l.rect[dim] < min && (before[l.node.id] == null || l.rect[dim] < before[l.node.id])).map(l => l.rect[dim]);
+    if (small.length) { pg.layout = JSON.parse(bak); sel = selBak; computeAll(pg); toast(t(dir === 'row' ? 'toast.splitTooNarrow' : 'toast.splitTooLow', { v: Math.min(...small), min: Math.round(min) })); return false; }
+    commit(); return true;
+  }
+  function splitTree(id, dir) {
     const f = findNode(id); if (!f) return;
     const leaf = f.node; const fresh = { id: uid(), type: 'leaf', visual: null }; const keep = { id: leaf.id, type: 'leaf', visual: leaf.visual };
     if (f.parent && f.parent.type === 'grid') {
@@ -660,7 +910,7 @@ window.MK_VERSION = '0.15.1';
       if (span > 1) {
         const cells = [];
         for (let k = 0; k < span; k++) { const nd = k === 0 ? cell.node : { id: uid(), type: 'leaf', visual: null }; cells.push(dir === 'row' ? { r: cell.r, c: cell.c + k, rs: cell.rs, cs: 1, node: nd } : { r: cell.r + k, c: cell.c, rs: 1, cs: cell.cs, node: nd }); }
-        f.parent.children.splice(f.idx, 1, ...cells); settlePage(page(), window.MK_GRIDCHECK.TOL); commit(); return;
+        f.parent.children.splice(f.idx, 1, ...cells); settlePage(page(), window.MK_GRIDCHECK.TOL); return;
       }
     }
     if (f.parent && f.parent.dir === dir) { const ch = f.parent.children[f.idx]; const half = ch.size / 2; ch.size = half; f.parent.children.splice(f.idx + 1, 0, { size: half, node: fresh }); }
@@ -671,7 +921,6 @@ window.MK_VERSION = '0.15.1';
       if (sel === leaf.id) sel = keep.id;
     }
     settlePage(page(), window.MK_GRIDCHECK.TOL);
-    commit();
   }
   // Zwei Nachbarn im selben Split verbinden: leere Kachel geht im Nachbarn auf, zwei Leaves werden eines (linke/obere Kachel behaelt ihr Visual)
   function mergeGridGutter(gi) {
@@ -922,15 +1171,24 @@ window.MK_VERSION = '0.15.1';
     if (!name) setDefault(p, 'name', 'state.pageN', { n: S.pages.length + 1 });
     S.pages.push(p); S.cur = p.id; sel = null; settlePage(p, window.MK_GRIDCHECK.TOL); commit(); return p;
   }
-  function dupPage() { const src = page(); const p = JSON.parse(JSON.stringify(src)); p.id = uid(); p.name = src.name + t('state.copySuffix'); dropDefault(p, 'name'); delete p.pbir; reId(p.layout); S.pages.splice(S.pages.indexOf(src) + 1, 0, p); S.cur = p.id; sel = null; commit(); }
+  // Kopie einer Ansicht bleibt Ansicht derselben Seite mit neuer Nummer; Kopie einer Hauptseite ist eine eigene Seite ohne Ansichten-Namen (C10)
+  function dupPage() { const src = page(); const p = JSON.parse(JSON.stringify(src)); p.id = uid(); p.name = src.name + t('state.copySuffix'); dropDefault(p, 'name'); delete p.pbir; reId(p.layout); if (p.viewOf) p.viewLabel = t('app.viewN', { n: viewFamily(src).members.length + 1 }); else delete p.viewLabel; S.pages.splice(S.pages.indexOf(src) + 1, 0, p); S.cur = p.id; sel = null; commit(); }
   // Kopien zeigen nie auf dasselbe PBIR-Objekt wie das Original (live, CONTRACT.md)
   function reId(n) { n.id = uid(); if (n.type === 'leaf') { if (n.visual) delete n.visual.pbir; } else n.children.forEach(c => reId(c.node)); }
   async function delPage(pid) {
     const p = S.pages.find(x => x.id === pid) || page();
     if (S.pages.length === 1) return toast(t('toast.lastPage'));
     if (!(await askYes(t('ask.delPage', { n: p.name })))) return;
+    const fam = viewFamily(p);
     const i = S.pages.indexOf(p); const id = p.id; S.pages.splice(i, 1); S.cur = S.pages[Math.max(0, i - 1)].id; sel = null;
     S.pages.forEach(p => visuals(p).forEach(l => { if (l.visual.link === id) l.visual.link = ''; }));
+    // Ansichten (C10): fällt die Hauptseite weg, wird die erste Ansicht Hauptseite (mit deren Rolle), sonst blieben verwaiste Ansichten
+    // ohne Schalter und ohne Platz in der Navigation. Bleibt keine Ansicht übrig, fällt auch der Ansichten-Name weg.
+    const rest = fam.members.filter(m => m !== p), root = fam.root === p ? rest[0] : fam.root;
+    if (root && fam.members.length > 1) {
+      if (fam.root === p) { delete root.viewOf; if (p.role) root.role = p.role; else delete root.role; rest.slice(1).forEach(m => { m.viewOf = root.id; }); }
+      if (rest.length < 2) delete root.viewLabel;
+    }
     commit();
   }
   function movePage(d) { const i = S.pages.indexOf(page()); movePageTo(page().id, i + d); }
@@ -948,7 +1206,7 @@ window.MK_VERSION = '0.15.1';
   function renderPages() {
     const bar = $('#pagebar'); const fa = document.activeElement;
     const keep = fa && fa !== bar && bar.contains(fa) ? (fa.id ? '#' + fa.id : ['go', 'renpage', 'delpage'].filter(k => fa.dataset[k]).map(k => `[data-${k}="${CSS.escape(fa.dataset[k])}"]`)[0]) : null;
-    bar.innerHTML = S.pages.map((p, i) => { const act = p.id === S.cur; return `<span class="ptab${act ? ' act' : ''}" data-page="${p.id}" draggable="true" title="${esc(t('pgl.drag'))}"><button type="button" class="pt-go" data-go="${p.id}" title="${esc(t('tip.pageGo', { n: p.name }))}"${act ? ' aria-current="page"' : ''}><span class="n">${i + 1}</span>${esc(p.name)}${roleBadge(p)}</button>${act ? `<button type="button" class="x" data-renpage="${p.id}" title="${esc(t('tip.pageRename'))}" aria-label="${esc(t('tip.pageRenameN', { n: p.name }))}">✎</button>` : ''}<button type="button" class="x" data-delpage="${p.id}" title="${esc(t('tip.pageDelete'))}" aria-label="${esc(t('tip.pageDeleteN', { n: p.name }))}">×</button></span>`; }).join('')
+    bar.innerHTML = S.pages.map((p, i) => { const act = p.id === S.cur; return `<span class="ptab${act ? ' act' : ''}" data-page="${esc(p.id)}" draggable="true" title="${esc(t('pgl.drag'))}"><button type="button" class="pt-go" data-go="${esc(p.id)}" title="${esc(t('tip.pageGo', { n: p.name }))}"${act ? ' aria-current="page"' : ''}><span class="n">${i + 1}</span>${esc(p.name)}${roleBadge(p)}</button>${act ? `<button type="button" class="x" data-renpage="${esc(p.id)}" title="${esc(t('tip.pageRename'))}" aria-label="${esc(t('tip.pageRenameN', { n: p.name }))}">✎</button>` : ''}<button type="button" class="x" data-delpage="${esc(p.id)}" title="${esc(t('tip.pageDelete'))}" aria-label="${esc(t('tip.pageDeleteN', { n: p.name }))}">×</button></span>`; }).join('')
       + `<button class="padd" id="btnAddPage" title="${esc(t('tip.addPage'))}">${esc(t('btn.addPage'))}</button><span class="ptools"><button class="btn sm ghost" id="btnPageLeft" title="${esc(t('tip.pageLeft'))}" aria-label="${esc(t('tip.pageLeft'))}">‹</button><button class="btn sm ghost" id="btnPageRight" title="${esc(t('tip.pageRight'))}" aria-label="${esc(t('tip.pageRight'))}">›</button></span>`;
     if (keep) { const el = $(keep, bar) || $(`[data-go="${CSS.escape(S.cur)}"]`, bar); if (el) el.focus({ preventScroll: true }); }
   }
@@ -997,12 +1255,12 @@ window.MK_VERSION = '0.15.1';
     const fa = document.activeElement; const keep = fa && box.contains(fa) ? fa.dataset.pgfocus : null;
     box.innerHTML = S.pages.map((p, i) => {
       const r = roleOf(p); const act = p.id === S.cur;
-      return `<li class="pgrow${act ? ' act' : ''}" data-page="${p.id}" draggable="true">`
+      return `<li class="pgrow${act ? ' act' : ''}" data-page="${esc(p.id)}" draggable="true">`
         + `<span class="grip" title="${esc(t('pgl.drag'))}" aria-hidden="true">⋮⋮</span><span class="n">${i + 1}</span>`
-        + `<button type="button" class="pg-go" data-pgfocus="go-${p.id}" data-go="${p.id}" title="${esc(t('pgl.open'))}"${act ? ' aria-current="page"' : ''}>${esc(p.name)}</button>`
-        + `<select class="ctl pg-role r-${r}" data-pgfocus="role-${p.id}" data-pgrole="${p.id}" aria-label="${esc(t('pgl.roleOf', { n: p.name }))}" title="${esc(t('pgl.' + r + 'Tip'))}">${PAGE_ROLES.map(k => `<option value="${k}"${k === r ? ' selected' : ''}>${esc(t('pgl.' + k))}</option>`).join('')}</select>`
-        + `<span class="pg-mv"><button type="button" class="btn sm ghost" data-pgfocus="up-${p.id}" data-pgup="${p.id}"${i === 0 ? ' disabled' : ''} title="${esc(t('pgl.up'))}" aria-label="${esc(t('pgl.up') + ': ' + p.name)}">↑</button>`
-        + `<button type="button" class="btn sm ghost" data-pgfocus="dn-${p.id}" data-pgdn="${p.id}"${i === S.pages.length - 1 ? ' disabled' : ''} title="${esc(t('pgl.down'))}" aria-label="${esc(t('pgl.down') + ': ' + p.name)}">↓</button></span></li>`;
+        + `<button type="button" class="pg-go" data-pgfocus="go-${esc(p.id)}" data-go="${esc(p.id)}" title="${esc(t('pgl.open'))}"${act ? ' aria-current="page"' : ''}>${esc(p.name)}</button>`
+        + `<select class="ctl pg-role r-${esc(r)}" data-pgfocus="role-${esc(p.id)}" data-pgrole="${esc(p.id)}" aria-label="${esc(t('pgl.roleOf', { n: p.name }))}" title="${esc(t('pgl.' + r + 'Tip'))}">${PAGE_ROLES.map(k => `<option value="${k}"${k === r ? ' selected' : ''}>${esc(t('pgl.' + k))}</option>`).join('')}</select>`
+        + `<span class="pg-mv"><button type="button" class="btn sm ghost" data-pgfocus="up-${esc(p.id)}" data-pgup="${esc(p.id)}"${i === 0 ? ' disabled' : ''} title="${esc(t('pgl.up'))}" aria-label="${esc(t('pgl.up') + ': ' + p.name)}">↑</button>`
+        + `<button type="button" class="btn sm ghost" data-pgfocus="dn-${esc(p.id)}" data-pgdn="${esc(p.id)}"${i === S.pages.length - 1 ? ' disabled' : ''} title="${esc(t('pgl.down'))}" aria-label="${esc(t('pgl.down') + ': ' + p.name)}">↓</button></span></li>`;
     }).join('');
     const none = !S.pages.some(p => roleOf(p) === 'nav'); const w = $('#pageListWarn'); if (w) { w.hidden = !none; w.textContent = none ? t('pgl.navEmpty') : ''; }
     if (keep) { const el = $(`[data-pgfocus="${CSS.escape(keep)}"]`, box); if (el) el.focus({ preventScroll: true }); }
@@ -1122,7 +1380,7 @@ window.MK_VERSION = '0.15.1';
       const nav = names.map(n => `<span class="${n === cur ? 'act' : ''}" data-goto="${esc(n)}">${esc(n)}</span>`).join('');
       const logo = pos => c.header.logoPos === pos ? `<div class="logo${pos === 'right' ? ' right' : ''}">LOGO</div>` : '';
       const burger = burgerOn(c) ? `<div class="burger" data-burger="1" title="${esc(t('tip.filterMenu'))}"><i></i><i></i><i></i>${c.filter.on && c.filter.side === 'burger' && c.filter.fields.length ? `<b>${c.filter.fields.length}</b>` : ''}</div>` : '';
-      html += `<div class="zone header ${d.header || 'light'}" style="${css(z.header)}">${burger}${logo('left')}<div style="min-width:0"><div class="ttl">${esc(c.header.title || t('canvas.pageTitle'))}</div>${c.header.sub ? `<div class="sub">${esc(c.header.sub)}</div>` : ''}</div>${vsw}${nav ? `<div class="nav${c.header.logoPos === 'right' ? ' noauto' : ''}" style="${c.header.logoPos === 'right' ? 'margin-left:auto' : ''}">${nav}</div>` : ''}${logo('right')}</div>`;
+      html += `<div class="zone header ${esc(d.header || 'light')}" style="${css(z.header)}">${burger}${logo('left')}<div style="min-width:0"><div class="ttl">${esc(c.header.title || t('canvas.pageTitle'))}</div>${c.header.sub ? `<div class="sub">${esc(c.header.sub)}</div>` : ''}</div>${vsw}${nav ? `<div class="nav${c.header.logoPos === 'right' ? ' noauto' : ''}" style="${c.header.logoPos === 'right' ? 'margin-left:auto' : ''}">${nav}</div>` : ''}${logo('right')}</div>`;
     }
     if (z.footer && navPosOf(c) === 'tabs') {
       // Tab-Leiste unten (Handy-Format, Ziel App): bis zu fünf Seiten, gleich breit, aktive Seite in Akzentfarbe
@@ -1137,7 +1395,7 @@ window.MK_VERSION = '0.15.1';
       const sl = (c.filter.fields || []).map((f, i) => { const miss = fieldStatus(f) === 'missing'; return `<div class="sl${miss ? ' missing' : ''}"${miss ? ` title="${esc(f.name + ' · ' + t('model.missingTip', { r: f.table + '.' + f.name }))}"` : ''}><span class="ty" title="${esc(t('opt.slicer.' + (f.type || 'dropdown')))}">${SLG[f.type || 'dropdown'] || '▾'}</span><span class="nm">${esc(f.name)}</span><span class="x" data-rmfilter="${i}" title="${esc(t('tip.slicerRemove'))}">✕</span></div>`; }).join('');
       const fh = c.filter.heading || {}; const showHead = fh.show === 'on' || (fh.show !== 'off' && !(c.filter.fields || []).length) || (fh.show == null && !!fh.text);
       const headTxt = fh.text || t('canvas.filter'); const ftxt = c.filter.text ? `<p class="txt">${esc(c.filter.text)}</p>` : '';
-      html += `<div class="zone filter ${c.filter.side}" style="${css(z.filter)}" data-dropfilter="1">${showHead ? `<h4>${esc(headTxt)}${c.filter.collapsible && c.filter.side !== 'top' ? ' ⧉' : ''}</h4>` : ''}${ftxt}${sl}<div class="sl ph">${esc(t('canvas.dropField'))}</div></div>`;
+      html += `<div class="zone filter ${esc(c.filter.side)}" style="${css(z.filter)}" data-dropfilter="1">${showHead ? `<h4>${esc(headTxt)}${c.filter.collapsible && c.filter.side !== 'top' ? ' ⧉' : ''}</h4>` : ''}${ftxt}${sl}<div class="sl ph">${esc(t('canvas.dropField'))}</div></div>`;
     }
     all.leaves.forEach(({ node, rect }) => { html += tileHtml(node, rect); });
     html += pxGridHtml(z);
@@ -1167,7 +1425,7 @@ window.MK_VERSION = '0.15.1';
   function chipsHtml() {
     const st = window.MK_STAGE && window.MK_STAGE.on ? window.MK_STAGE : null;
     const list = st ? st.chips() : S.views.map(v => ({ id: v.id, kind: 'view', label: v.name || t('app.viewUnnamed'), tip: v.filters || '', on: true }));
-    return `<span class="chip-cap">${esc(t('app.chipCap'))}</span>` + list.map(ch => `<span class="chip ${ch.kind}${ch.on ? ' on' : ''}" data-chip="${esc(ch.id)}" data-chipkind="${ch.kind}"${ch.tip ? ` title="${esc(ch.tip)}"` : ''}><i class="dot"></i><span class="tx">${esc(ch.label)}</span><b class="x" data-chipx="${esc(ch.id)}" aria-hidden="true">✕</b></span>`).join('')
+    return `<span class="chip-cap">${esc(t('app.chipCap'))}</span>` + list.map(ch => `<span class="chip ${esc(ch.kind)}${ch.on ? ' on' : ''}" data-chip="${esc(ch.id)}" data-chipkind="${esc(ch.kind)}"${ch.tip ? ` title="${esc(ch.tip)}"` : ''}><i class="dot"></i><span class="tx">${esc(ch.label)}</span><b class="x" data-chipx="${esc(ch.id)}" aria-hidden="true">✕</b></span>`).join('')
       + (st && st.hasFilter() ? `<span class="chip reset" data-chipreset="1">${esc(t('app.chipReset'))}</span>` : '');
   }
   // Ansichten einer Seite (ab 0.8.0): p.viewOf = ID der Hauptseite. Familie = Hauptseite plus ihre Ansichten, in Seitenreihenfolge.
@@ -1233,7 +1491,7 @@ window.MK_VERSION = '0.15.1';
     // Icon-Knöpfe: aria-label wie title, sonst lesen Screenreader nur die Glyphe vor (B30)
     const ib = (act, key, glyph) => `<button data-act="${act}" title="${esc(t(key))}" aria-label="${esc(t(key))}">${glyph}</button>`;
     const acts = `<div class="t-actions">${ib('row', 'tip.splitRow', '⇔')}${ib('col', 'tip.splitCol', '⇕')}${ib('rm', 'tip.tileRemove', '✕')}</div>`;
-    if (!v) return `<div class="tile empty${selc}" data-leaf="${node.id}" draggable="true" tabindex="0" aria-label="${esc(t('canvas.emptyTile'))}" style="${css(rect)}"><span class="plus">+</span><span class="lbl">${tiny ? '' : esc(t('canvas.emptyHint'))}</span>${acts}</div>`;
+    if (!v) return `<div class="tile empty${selc}" data-leaf="${esc(node.id)}" draggable="true" tabindex="0" aria-label="${esc(t('canvas.emptyTile'))}" style="${css(rect)}"><span class="plus">+</span><span class="lbl">${tiny ? '' : esc(t('canvas.emptyHint'))}</span>${acts}</div>`;
     const def = CAT.byId[v.kind] || {}; const pad = Math.round(S.spacing.pad * k);
     const link = v.link ? S.pages.find(p => p.id === v.link) : null;
     const chips = roleChips(v) + (link ? `<span class="rchip link" title="${esc(t('tip.linkTo'))}">↗ ${esc(link.name)}</span>` : '');
@@ -1245,23 +1503,23 @@ window.MK_VERSION = '0.15.1';
     // Notiz: Symbol in der Badge-Zeile, das Popup als eigenes Element der Seite rechtsbündig unter dem Kachelkopf (B47).
     // In .badges schrumpfte es auf deren Breite (ca. 33 px) und wurde vom overflow:hidden der Kachel abgeschnitten.
     const noteTxt = v.notes ? v.notes : (v.openQuestion ? t('canvas.openQuestionEmpty') : '');
-    const note = noteTxt ? `<span class="note-ico" data-note="${node.id}" title="${esc(v.notes ? (v.openQuestion ? t('canvas.noteOpen') : t('canvas.note')) : t('canvas.openQuestion'))}">${v.openQuestion ? '?' : '✎'}</span>` : '';
+    const note = noteTxt ? `<span class="note-ico" data-note="${esc(node.id)}" title="${esc(v.notes ? (v.openQuestion ? t('canvas.noteOpen') : t('canvas.note')) : t('canvas.openQuestion'))}">${v.openQuestion ? '?' : '✎'}</span>` : '';
     // Rechtsbündig öffnet es nach links. Reicht der Platz bis zum linken Seitenrand nicht für die volle Breite (schmale Kachel
     // links außen), öffnet es linksbündig nach rechts, statt zu einer schmalen Spalte zu schrumpfen. Abstände in Bildschirm-px.
     const gapP = 6 / zoom, edgeP = 8 / zoom, roomL = Math.floor(rect.x + rect.w - gapP - edgeP), roomR = Math.floor(S.canvas.w - rect.x - gapP - edgeP);
     const popRight = roomL < 320 / zoom && roomR > roomL;
     const popPos = popRight ? `left:calc(${rect.x}px + 6px / var(--zoom))` : `right:calc(${S.canvas.w - rect.x - rect.w}px + 6px / var(--zoom))`;
-    const notePop = noteTxt ? `<div class="note-pop" data-note-for="${node.id}" style="top:calc(${rect.y}px + 28px / var(--zoom));${popPos};max-width:min(calc(320px / var(--zoom)), ${Math.max(40, popRight ? roomR : roomL)}px)">${esc(noteTxt)}</div>` : '';
+    const notePop = noteTxt ? `<div class="note-pop" data-note-for="${esc(node.id)}" style="top:calc(${rect.y}px + 28px / var(--zoom));${popPos};max-width:min(calc(320px / var(--zoom)), ${Math.max(40, popRight ? roomR : roomL)}px)">${esc(noteTxt)}</div>` : '';
     const missing = CAT.rolesFor(def, v).filter(r => r.req && !(v.roles[r.key] || []).length).map(r => r.label);
     // Gebundene Felder, die das geladene Modell nicht kennt (Review B3): roter Punkt auch dann, wenn die Kachel zu klein für Chips ist
     const gone = []; Object.keys(v.roles || {}).forEach(key => (v.roles[key] || []).forEach(f => { if (fieldStatus(f) === 'missing' && !gone.includes(f.name)) gone.push(f.name); }));
     const reqTip = [missing.length ? t('canvas.reqEmpty', { roles: missing.join(', ') }) : '', gone.length ? t('canvas.fieldMissing', { f: gone.join(', ') }) : ''].filter(Boolean).join(' · ');
     const req = reqTip ? `<span class="reqdot" title="${esc(reqTip)}"></span>` : '';
-    const pri = v.priority ? `<span class="pri ${v.priority}" title="${esc(t('tip.badge.' + v.priority))}">${{ must: 'M', should: 'S', could: 'C' }[v.priority] || ''}</span>` : '';
-    const st = v.status && v.status !== 'open' ? `<span class="st ${v.status}" title="${esc(t('canvas.status', { s: t('opt.status.' + v.status) }))}"></span>` : '';
-    return `<div class="tile${selc}${tiny ? ' tiny' : ''} k-${v.kind}" data-leaf="${node.id}" draggable="true" tabindex="0" aria-label="${esc(v.title || def.label)}" title="${esc(t('smp.tileDrag'))}" style="${css(rect)};padding:${Math.max(0, pad - 6)}px">
-      ${headH ? `<div class="t-head" style="--tf:${tileScale(v)}"><span class="t-title">${esc(v.title || def.label)}</span>${v.sub ? `<span class="t-sub">${esc(v.sub)}</span>` : ''}</div>` : ''}
-      ${msgH ? `<div class="t-msg" title="${esc(msg)}" style="--tf:${tileScale(v)};flex:none;height:${msgH}px;line-height:${msgH}px;padding:0 calc(9px * var(--ui));font-size:calc(var(--fs-sub,9.5px) * var(--ui) * var(--tf,1));font-weight:500;color:var(--ink-page,#0F1E2E);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(msg)}</div>` : ''}
+    const pri = v.priority ? `<span class="pri ${esc(v.priority)}" title="${esc(t('tip.badge.' + v.priority))}">${{ must: 'M', should: 'S', could: 'C' }[v.priority] || ''}</span>` : '';
+    const st = v.status && v.status !== 'open' ? `<span class="st ${esc(v.status)}" title="${esc(t('canvas.status', { s: t('opt.status.' + v.status) }))}"></span>` : '';
+    return `<div class="tile${selc}${tiny ? ' tiny' : ''} k-${esc(v.kind)}" data-leaf="${esc(node.id)}" draggable="true" tabindex="0" aria-label="${esc(v.title || def.label)}" title="${esc(t('smp.tileDrag'))}" style="${css(rect)};padding:${Math.max(0, pad - 6)}px">
+      ${headH ? `<div class="t-head" style="--tf:${+tileScale(v) || 1}"><span class="t-title">${esc(v.title || def.label)}</span>${v.sub ? `<span class="t-sub">${esc(v.sub)}</span>` : ''}</div>` : ''}
+      ${msgH ? `<div class="t-msg" title="${esc(msg)}" style="--tf:${+tileScale(v) || 1};flex:none;height:${msgH}px;line-height:${msgH}px;padding:0 calc(9px * var(--ui));font-size:calc(var(--fs-sub,9.5px) * var(--ui) * var(--tf,1));font-weight:500;color:var(--ink-page,#0F1E2E);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(msg)}</div>` : ''}
       <div class="t-body">${svg}${ANTI[v.kind] ? '<div class="ap"></div>' : ''}</div>
       ${footH ? `<div class="t-foot">${chips}</div>` : ''}
       <div class="badges">${req}${st}${pri}${note}<span class="badge${v.engine === 'ck' ? ' ck' : (v.engine === 'custom' ? ' cv' : '')}" title="${esc(t('tip.badge.' + (v.engine === 'ck' ? 'ck' : v.engine === 'deneb' ? 'deneb' : v.engine === 'custom' ? 'cv' : 'pbi')))}">${v.engine === 'ck' ? 'CK' : v.engine === 'deneb' ? 'Deneb' : v.engine === 'custom' ? 'CV' : 'PBI'}</span></div>${acts}</div>${notePop}`;
@@ -1311,7 +1569,7 @@ window.MK_VERSION = '0.15.1';
     if (act && tile) {
       e.stopPropagation(); const id = tile.dataset.leaf; const nm = tileName(id);
       if (act.dataset.act === 'rm') removeTileUi(id);
-      else { splitLeaf(id, act.dataset.act); toastUndo(t(act.dataset.act === 'row' ? 'toast.act.splitRow' : 'toast.act.splitCol', { t: nm || t('toast.act.emptyTile') })); }
+      else if (splitLeaf(id, act.dataset.act)) { toastUndo(t(act.dataset.act === 'row' ? 'toast.act.splitRow' : 'toast.act.splitCol', { t: nm || t('toast.act.emptyTile') })); }
       return;
     }
     const zc = e.target.closest('[data-zcfg]'); if (zc) { openFrameSection(zc.dataset.zcfg); return; }
@@ -1531,7 +1789,7 @@ window.MK_VERSION = '0.15.1';
     const m = document.createElement('div'); m.className = 'rolemenu'; roleMenu = m;
     m.innerHTML = `<div class="rm-head">${esc(t('role.menuHead', { f: f.name }))}</div>` + roles.map(r => { const cur = v.roles[r.key] || []; const full = cur.length >= r.max; return `<button data-rk="${r.key}"><b>${esc(r.label)}</b><small>${cur.length ? esc(cur.map(x => x.name).join(', ')) + (full ? esc(t('role.replaces', { n: cur[0].name })) : '') : esc(t('role.free'))}</small></button>`; }).join('') + `<button data-rk="">${esc(t('btn.cancel'))}</button>`;
     document.body.appendChild(m);
-    const tile = document.querySelector(`.tile[data-leaf="${id}"]`); const r = tile ? tile.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+    const tile = document.querySelector(`.tile[data-leaf="${CSS.escape(String(id))}"]`); const r = tile ? tile.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
     m.style.left = Math.min(innerWidth - 280, Math.max(8, r.left + r.width / 2 - 130)) + 'px'; m.style.top = Math.min(innerHeight - 260, Math.max(8, r.top + r.height / 2 - 40)) + 'px';
     // Nach der Wahl (auch Abbrechen) steht der Fokus wieder auf der Kachel, nicht auf <body>
     m.addEventListener('click', e => { const b = e.target.closest('[data-rk]'); if (!b) return; const key = b.dataset.rk; closeRoleMenu(true); if (key) assignField(id, f, key); });
@@ -1543,7 +1801,7 @@ window.MK_VERSION = '0.15.1';
   function closeRoleMenu(refocus) {
     if (!roleMenu) return;
     const id = roleMenu.dataset.leaf; roleMenu.remove(); roleMenu = null; document.removeEventListener('mousedown', outsideRoleMenu);
-    if (refocus) { const tile = id && document.querySelector(`.tile[data-leaf="${id}"]`); if (tile) tile.focus({ preventScroll: true }); }
+    if (refocus) { const tile = id && document.querySelector(`.tile[data-leaf="${CSS.escape(String(id))}"]`); if (tile) tile.focus({ preventScroll: true }); }
   }
   function addFilterField(f) { const list = S.chrome.filter.fields; if (list.some(x => x.table === f.table && x.name === f.name)) return toast(t('toast.slicerExists')); list.push({ table: f.table, name: f.name, kind: f.kind, isNew: !!f.isNew }); commit(); }
 
@@ -1571,7 +1829,7 @@ window.MK_VERSION = '0.15.1';
       const kindLbl = r.kind === 'any' ? t('kind.any') : r.kind === 'measure' ? t('kind.measure') : t('kind.column');
       return `<div class="role" data-role="${r.key}"><div class="rl" title="${esc(t('tip.role.' + r.labelKey))}">${esc(r.label)}${r.req ? '<span class="req">*</span>' : ''}<span class="k">${esc(kindLbl)} · ${esc(t('canvas.maxN', { n: r.max }))}</span></div>${chips ? `<div class="chips">${chips}</div>` : ''}${list.length < r.max ? `<div class="drop">${esc(t('canvas.dropFieldRole'))} ${esc(t('canvas.orCreate'))} <button type="button" class="lnk" data-newfield="${r.key}" data-newkind="${r.kind}" title="${esc(t('canvas.createHereTip'))}">+ ${esc(t('canvas.createHere'))}</button></div>` : ''}</div>`;
     }).join('');
-    const links = `<option value="">${esc(t('opt.linkNone'))}</option>` + S.pages.filter(p => p.id !== S.cur).map(p => `<option value="${p.id}" ${v.link === p.id ? 'selected' : ''}>${esc(roleOf(p) === 'nav' ? p.name : t('pgl.linkRole', { n: p.name, r: t('pgl.' + roleOf(p) + 'S') }))}</option>`).join('');
+    const links = `<option value="">${esc(t('opt.linkNone'))}</option>` + S.pages.filter(p => p.id !== S.cur).map(p => `<option value="${esc(p.id)}" ${v.link === p.id ? 'selected' : ''}>${esc(roleOf(p) === 'nav' ? p.name : t('pgl.linkRole', { n: p.name, r: t('pgl.' + roleOf(p) + 'S') }))}</option>`).join('');
     const hasMeasure = rolesDef.some(r => ['ac', 'indicator', 'values', 'y'].includes(r.key));
     const variants = CAT.variantsFor(def) ? grp('variants', t('sec.variants'), `
       <label class="toggle" style="padding:0 0 6px" title="${esc(t('tip.an.smallMultiples'))}"><input type="checkbox" data-an="smallMultiples" ${an.smallMultiples ? 'checked' : ''}> ${esc(t('lbl.smallMultiples'))}</label>
@@ -1579,13 +1837,13 @@ window.MK_VERSION = '0.15.1';
       <label class="toggle" style="padding:0 0 6px" title="${esc(t('tip.an.fieldParam'))}"><input type="checkbox" data-an="fieldParam"${an.fieldParam ? 'checked' : ''}> ${esc(t('lbl.fieldParam'))}</label>
       ${an.fieldParam ? `<div class="field"><label title="${esc(t('tip.an.fieldParamName'))}">${esc(t('lbl.fieldParamName'))}</label><input class="ctl" data-an="fieldParamName" title="${esc(t('tip.an.fieldParamName'))}" value="${esc(an.fieldParamName)}" placeholder="${esc(t('lbl.fieldParamPh'))}"></div><p class="hint" style="margin:0 0 8px">${esc(t('lbl.fieldParamHint'))}</p>` : ''}
     `, false, [an.smallMultiples, an.fieldParam].filter(Boolean).length ? t('grp.on', { n: [an.smallMultiples, an.fieldParam].filter(Boolean).length }) : '') : '';
-    const opt = (list, cur, labels) => list.map(x => `<option value="${x}" ${String(cur) === String(x) ? 'selected' : ''}>${labels ? labels[x] : x}</option>`).join('');
+    const opt = (list, cur, labels) => list.map(x => `<option value="${esc(x)}" ${String(cur) === String(x) ? 'selected' : ''}>${esc(labels ? labels[x] : x)}</option>`).join('');
     // ChartKitchen-Optionen (ab 1.47): nur bei Umsetzung mit ChartKitchen; die Vorgabe des Visuals steht als „(Vorgabe)" in der Liste
     const ckOpts = (v.engine === 'ck' || v.engine === 'custom') ? CAT.ckOptsFor(v.kind) : [];
     const ckSet = ckOpts.filter(o => ((v.ckProps || {})[o.key] || o.def) !== o.def).length;
     const ckBox = ckOpts.length ? grp('ckopts', t('ck.sec'), `
       <p class="hint" style="margin:0 0 8px">${esc(t('ck.hint'))}</p>
-      <div>${ckOpts.map(o => { const labels = {}; o.values.forEach(x => { labels[x] = esc(o.def === x ? t('ck.dflt', { v: t('ck.opt.' + o.key + '.' + x) }) : t('ck.opt.' + o.key + '.' + x)); }); return `<div class="field"><label title="${esc(t('ck.tip.' + o.key))}">${esc(t('ck.lbl.' + o.key))}</label><select class="ctl" data-ckp="${o.key}" title="${esc(t('ck.tip.' + o.key))}">${opt(o.values, CAT.ckValue(v, o.key), labels)}</select></div>`; }).join('')}</div>
+      <div>${ckOpts.map(o => { const labels = {}; o.values.forEach(x => { labels[x] = o.def === x ? t('ck.dflt', { v: t('ck.opt.' + o.key + '.' + x) }) : t('ck.opt.' + o.key + '.' + x); }); return `<div class="field"><label title="${esc(t('ck.tip.' + o.key))}">${esc(t('ck.lbl.' + o.key))}</label><select class="ctl" data-ckp="${o.key}" title="${esc(t('ck.tip.' + o.key))}">${opt(o.values, CAT.ckValue(v, o.key), labels)}</select></div>`; }).join('')}</div>
       ${ckOpts.some(o => o.role && !(v.roles[o.role] || []).length) ? `<p class="hint" style="margin:0 0 8px">${esc(t('ck.trendHint'))}</p>` : ''}
     `, true, ckSet ? t('grp.set', { n: ckSet }) : '') : '';
     const analysis = hasMeasure ? grp('analysis', t('sec.analysis'), `
@@ -1594,11 +1852,11 @@ window.MK_VERSION = '0.15.1';
         ${hasBasis ? `<div class="field"><label title="${esc(t('tip.an.deltaBasis'))}">${esc(t('lbl.deltaBasis'))}</label><select class="ctl" data-an="deltaBasis" title="${esc(t('tip.an.deltaBasis'))}">${opt(['', 'PL', 'PY', 'BU', 'FC'], a.deltaBasis || '', { '': t('opt.autoBase', { v: AUTO_BASIS.find(x => es.refs.includes(x)) || es.refs[0] || '–' }), PL: 'PL', PY: 'PY', BU: 'BU', FC: 'FC' })}</select></div>` : '<div></div>'}
         <div class="field"><label title="${esc(t('tip.an.unit'))}">${esc(t('lbl.unit'))}</label><input class="ctl" data-an="unit" title="${esc(t('tip.an.unit'))}" value="${esc(an.unit)}" placeholder="${esc(t('ph.anUnit'))}"></div>
         <div class="field"><label title="${esc(t('tip.an.displayUnits'))}">${esc(t('lbl.displayUnits'))}</label><select class="ctl" data-an="displayUnits" title="${esc(t('tip.an.displayUnits'))}">${opt(['auto', 'none', 'K', 'M'], an.displayUnits, { auto: t('opt.du.auto'), none: t('opt.du.none'), K: t('opt.du.K'), M: t('opt.du.M') })}</select></div>
-        <div class="field"><label title="${esc(t('tip.an.decimals'))}">${esc(t('lbl.decimals'))}</label><input class="ctl" type="number" min="0" max="4" data-an="decimals" title="${esc(t('tip.an.decimals'))}" value="${an.decimals == null ? '' : an.decimals}" placeholder="${esc(t('ph.anDecimals'))}"></div>
+        <div class="field"><label title="${esc(t('tip.an.decimals'))}">${esc(t('lbl.decimals'))}</label><input class="ctl" type="number" min="0" max="4" data-an="decimals" title="${esc(t('tip.an.decimals'))}" value="${an.decimals == null ? '' : esc(an.decimals)}" placeholder="${esc(t('ph.anDecimals'))}"></div>
         <div class="field"><label title="${esc(t('tip.an.deltaKind'))}">${esc(t('lbl.deltaKind'))}</label><div class="row"><label class="toggle" style="padding:0" title="${esc(t('tip.an.deltaAbs'))}"><input type="checkbox" data-ank="abs" ${an.deltaKind.includes('abs') ? 'checked' : ''}> abs</label><label class="toggle" style="padding:0" title="${esc(t('tip.an.deltaRel'))}"><input type="checkbox" data-ank="rel" ${an.deltaKind.includes('rel') ? 'checked' : ''}> %</label></div></div>
         <div class="field"><label title="${esc(t('tip.an.sort'))}">${esc(t('lbl.sort'))}</label><select class="ctl" data-an="sortBy" title="${esc(t('tip.an.sort'))}">${opt(['', 'value', 'delta', 'category'], an.sort ? an.sort.by : '', { '': t('opt.sort.none'), value: t('opt.sort.value'), delta: t('opt.sort.delta'), category: t('opt.sort.category') })}</select></div>
         <div class="field"><label title="${esc(t('tip.an.sortDir'))}">${esc(t('lbl.sortDir'))}</label><select class="ctl" data-an="sortDir" title="${esc(t('tip.an.sortDir'))}">${opt(['desc', 'asc'], an.sort ? an.sort.dir : 'desc', { desc: t('opt.sort.desc'), asc: t('opt.sort.asc') })}</select></div>
-        <div class="field"><label title="${esc(t('tip.an.topN'))}">${esc(t('lbl.topN'))}</label><input class="ctl" type="number" min="1" max="100" data-an="topN" title="${esc(t('tip.an.topN'))}" value="${an.topN || ''}" placeholder="${esc(t('ph.anTopN'))}"></div>
+        <div class="field"><label title="${esc(t('tip.an.topN'))}">${esc(t('lbl.topN'))}</label><input class="ctl" type="number" min="1" max="100" data-an="topN" title="${esc(t('tip.an.topN'))}" value="${esc(an.topN || '')}" placeholder="${esc(t('ph.anTopN'))}"></div>
         <div class="field"><label title="${esc(t('tip.an.timeGrain'))}">${esc(t('lbl.timeGrain'))}</label><select class="ctl" data-an="timeGrain" title="${esc(t('tip.an.timeGrain'))}">${opt(['', 'day', 'week', 'month', 'quarter', 'year'], an.timeGrain || '', { '': t('opt.grain.none'), day: t('opt.grain.day'), week: t('opt.grain.week'), month: t('opt.grain.month'), quarter: t('opt.grain.quarter'), year: t('opt.grain.year') })}</select></div>
         <div class="field"><label title="${esc(t('tip.an.scaleGroup'))}">${esc(t('lbl.scaleGroup'))}</label><input class="ctl" data-an="scaleGroup" title="${esc(t('tip.an.scaleGroup'))}" value="${esc(an.scaleGroup)}" placeholder="${esc(t('ph.anScaleGroup'))}"></div>
         <div class="field"><label class="toggle" style="text-transform:none;letter-spacing:0" title="${esc(t('tip.an.cumulative'))}"><input type="checkbox" data-an="cumulative" ${an.cumulative ? 'checked' : ''}> ${esc(t('lbl.cumulative'))}</label></div>
@@ -1638,8 +1896,8 @@ window.MK_VERSION = '0.15.1';
   function openTileDialog(id) {
     const hit = findNode(id); const n = hit && hit.node; if (!n || !n.visual) return;
     const v = n.visual; const def = CAT.byId[v.kind] || { label: v.kind, roles: [] }; const an = analysisOf(v); const it = v.interaction || {};
-    const opt = (list, cur, labels) => list.map(x => `<option value="${x}" ${String(cur) === String(x) ? 'selected' : ''}>${labels ? labels[x] : x}</option>`).join('');
-    const links = `<option value="">${esc(t('opt.linkNone'))}</option>` + S.pages.filter(p => p.id !== S.cur).map(p => `<option value="${p.id}" ${v.link === p.id ? 'selected' : ''}>${esc(roleOf(p) === 'nav' ? p.name : t('pgl.linkRole', { n: p.name, r: t('pgl.' + roleOf(p) + 'S') }))}</option>`).join('');
+    const opt = (list, cur, labels) => list.map(x => `<option value="${esc(x)}" ${String(cur) === String(x) ? 'selected' : ''}>${esc(labels ? labels[x] : x)}</option>`).join('');
+    const links = `<option value="">${esc(t('opt.linkNone'))}</option>` + S.pages.filter(p => p.id !== S.cur).map(p => `<option value="${esc(p.id)}" ${v.link === p.id ? 'selected' : ''}>${esc(roleOf(p) === 'nav' ? p.name : t('pgl.linkRole', { n: p.name, r: t('pgl.' + roleOf(p) + 'S') }))}</option>`).join('');
     const hasCat = CAT.rolesFor(def, v).some(r => r.key === 'category'); const canVar = CAT.variantsFor(def); const isText = v.kind === 'text' || v.kind === 'button' || v.kind === 'image';
     $('#dlgTileH').textContent = v.title || def.label;
     $('#dlgTileBody').innerHTML = `<div class="tw-grid"><div class="tw-left">
@@ -1673,7 +1931,7 @@ window.MK_VERSION = '0.15.1';
     const dlg = $('#dlgTile'); mark();
     // Schließen über ✕, Esc oder Klick auf den Hintergrund: erst schließen, dann Zustand übernehmen und neu zeichnen.
     // Nicht am close-Ereignis hängen, das feuert nicht in jedem Browser zuverlässig (Oberfläche blieb sonst stehen).
-    let done = false; const finish = () => { if (done) return; done = true; if (dlg.open) dlg.close(); commit({ noUndo: true }); };
+    let done = false; const finish = () => { if (done) return; done = true; if (dlg.open) dlg.close(); if (snap !== null && snap !== JSON.stringify(S)) { pushUndo(snap); snap = null; } commit({ noUndo: true }); };
     dlg.onclose = finish; dlg.oncancel = e => { e.preventDefault(); finish(); };
     dlg.onclick = e => { if (e.target === dlg) finish(); };
     $('#dlgTileClose').onclick = finish;
@@ -1772,18 +2030,18 @@ window.MK_VERSION = '0.15.1';
   // Kleine Vorschau einer Oberfläche (Design-Reiter und Start-Assistent): Kopfband, Filterbereich, Kacheln, Fußleiste
   function surfaceArt(sf, o) {
     o = o || {}; const W = o.w || 120, H = o.h || 70, f = o.filter || 'right', r = Math.min(4, (sf.tile.radius || 0) / 3);
-    const R = (x, y, w, h, fill, extra) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra || ''}/>`;
+    const R = (x, y, w, h, fill, extra) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${esc(fill)}"${extra || ''}/>`;
     let g = R(0, 0, W, H, sf.page); const hh = 11, fh = o.footer === false ? 0 : 6; let cx = 4, cy = hh + 4, cw = W - 8, ch = H - hh - 8 - fh;
-    if (o.nav) { g += R(0, hh, 12, H - hh, sf.nav.bg) + R(3, hh + 4, 6, 4, 'none', ` rx="1" stroke="${sf.nav.ink}" stroke-opacity=".6" stroke-width=".8"`); cx += 12; cw -= 12; }
+    if (o.nav) { g += R(0, hh, 12, H - hh, sf.nav.bg) + R(3, hh + 4, 6, 4, 'none', ` rx="1" stroke="${esc(sf.nav.ink)}" stroke-opacity=".6" stroke-width=".8"`); cx += 12; cw -= 12; }
     if (f === 'right' || f === 'left') { const fw = 26, fx = f === 'right' ? W - fw : (o.nav ? 12 : 0); g += R(fx, hh, fw, H - hh - fh, sf.filter.bg) + R(f === 'right' ? fx : fx + fw - 0.6, hh, 0.6, H - hh - fh, sf.filter.line) + R(fx + 3, hh + 3, 12, 1.6, sf.filter.ink);
-      [0, 1, 2].forEach(i => { g += R(fx + 3, hh + 7 + i * 7, fw - 6, 5, sf.filter.slicerBg, ` rx="1" stroke="${sf.filter.slicerLine}" stroke-width=".5"`); }); if (f === 'right') cw -= fw; else { cx += fw; cw -= fw; } }
-    else if (f === 'top') { g += R(cx - 4 + (o.nav ? 0 : 0), hh, W - (o.nav ? 12 : 0), 9, sf.filter.bg) + R(o.nav ? 12 : 0, hh + 8.4, W, 0.6, sf.filter.line); [0, 1, 2].forEach(i => { g += R(cx + 2 + i * 20, hh + 2, 17, 5, sf.filter.slicerBg, ` rx="1" stroke="${sf.filter.slicerLine}" stroke-width=".5"`); }); cy += 9; ch -= 9; }
-    g += R(0, 0, W, hh, sf.header.bg) + R(4, 4, 26, 3, sf.header.ink) + R(W - 30, 4, 10, 3.4, sf.header.actBg, ' rx="1"') + R(W - 17, 4, 10, 3.4, 'none', ` rx="1" stroke="${sf.header.ink}" stroke-opacity=".45" stroke-width=".6"`);
+      [0, 1, 2].forEach(i => { g += R(fx + 3, hh + 7 + i * 7, fw - 6, 5, sf.filter.slicerBg, ` rx="1" stroke="${esc(sf.filter.slicerLine)}" stroke-width=".5"`); }); if (f === 'right') cw -= fw; else { cx += fw; cw -= fw; } }
+    else if (f === 'top') { g += R(cx - 4 + (o.nav ? 0 : 0), hh, W - (o.nav ? 12 : 0), 9, sf.filter.bg) + R(o.nav ? 12 : 0, hh + 8.4, W, 0.6, sf.filter.line); [0, 1, 2].forEach(i => { g += R(cx + 2 + i * 20, hh + 2, 17, 5, sf.filter.slicerBg, ` rx="1" stroke="${esc(sf.filter.slicerLine)}" stroke-width=".5"`); }); cy += 9; ch -= 9; }
+    g += R(0, 0, W, hh, sf.header.bg) + R(4, 4, 26, 3, sf.header.ink) + R(W - 30, 4, 10, 3.4, sf.header.actBg, ' rx="1"') + R(W - 17, 4, 10, 3.4, 'none', ` rx="1" stroke="${esc(sf.header.ink)}" stroke-opacity=".45" stroke-width=".6"`);
     if (sf.header.rule === 'line') g += R(0, hh - 0.6, W, 0.6, sf.line); else if (sf.header.rule === 'shadow') g += R(0, hh, W, 1.6, '#0F1E2E', ' opacity=".08"') + R(0, hh + 1.6, W, 1.2, '#0F1E2E', ' opacity=".04"');
     if (fh) g += R(0, H - fh, W, fh, sf.footer.bg) + R(0, H - fh, W, 0.6, sf.footer.line) + R(4, H - fh / 2 - 0.8, 22, 1.6, sf.footer.ink, ' opacity=".8"');
     const gap = 3, tw = (cw - gap) / 2, th = (ch - gap) / 2;
     [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(([i, j]) => { const x = cx + i * (tw + gap), y = cy + j * (th + gap); const sh = sf.tile.style === 'shadow' ? R(x + 0.4, y + 1, tw, th, '#0F1E2E', ` rx="${r}" opacity=".09"`) : '';
-      g += sh + R(x, y, tw, th, sf.tile.bg, ` rx="${r}"` + (sf.tile.style === 'border' ? ` stroke="${sf.tile.line}" stroke-width=".7"` : '')) + R(x + 3, y + 3, tw * 0.45, 1.8, sf.tile.ink, ' opacity=".85"') + R(x + 3, y + th - 6, tw - 6, 3, (S && S.design && S.design.accent) || '#C25A2D', ' opacity=".35"'); });
+      g += sh + R(x, y, tw, th, sf.tile.bg, ` rx="${r}"` + (sf.tile.style === 'border' ? ` stroke="${esc(sf.tile.line)}" stroke-width=".7"` : '')) + R(x + 3, y + 3, tw * 0.45, 1.8, sf.tile.ink, ' opacity=".85"') + R(x + 3, y + th - 6, tw - 6, 3, (S && S.design && S.design.accent) || '#C25A2D', ' opacity=".35"'); });
     return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${g}</svg>`;
   }
   function syncLook() {
@@ -2184,7 +2442,7 @@ window.MK_VERSION = '0.15.1';
     $('#nmTables').innerHTML = Array.from(new Set(m.tables.map(tb => tb.name).concat(S.newFields.map(f => f.table)))).map(n => `<option value="${esc(n)}">`).join('');
     const chip = (f, table, extra) => {
       const key = table + '|' + f.name; if (onlyUsed && !used.has(key)) return ''; if (q && !(f.name + ' ' + table).toLowerCase().includes(q)) return '';
-      return `<span class="fchip ${f.kind === 'measure' ? 'm' : 'c'}${f.isNew ? ' new' : ''}${f.missing ? ' missing' : ''}${f.hidden ? ' hid' : ''}${used.has(key) ? ' used' : ''}" draggable="${f.missing ? 'false' : 'true'}"${f.missing ? ' data-missing="1"' : ''} data-field='${esc(JSON.stringify({ table, name: f.name, kind: f.kind, type: f.type || '', isNew: !!f.isNew }))}' title="${esc((f.hidden ? t('model.hiddenTip') + (f.desc ? ' · ' : '') : '') + (f.desc || '') + (f.type ? ' · ' + f.type : '') + (f.open ? ' · offen: ' + f.open : ''))}"><span class="ico">${f.kind === 'measure' ? 'Σ' : '≡'}</span><span class="nm">${esc(f.name)}</span>${f.hidden ? `<span class="hid-ico" aria-hidden="true">⊘</span><span class="sr-only">${esc(t('model.hiddenTip'))}</span>` : ''}${extra || ''}</span>`;
+      return `<span class="fchip ${f.kind === 'measure' ? 'm' : 'c'}${f.isNew ? ' new' : ''}${f.missing ? ' missing' : ''}${f.hidden ? ' hid' : ''}${used.has(key) ? ' used' : ''}" draggable="${f.missing ? 'false' : 'true'}"${f.missing ? ' data-missing="1"' : ''} data-field='${esc(JSON.stringify({ table, name: f.name, kind: f.kind, type: f.type || '', isNew: !!f.isNew }))}' title="${esc((f.hidden ? t('model.hiddenTip') + (f.desc ? ' · ' : '') : '') + (f.desc || '') + (f.type ? ' · ' + f.type : '') + (f.open ? ' · ' + t('model.openQ', { o: f.open }) : ''))}"><span class="ico">${f.kind === 'measure' ? 'Σ' : '≡'}</span><span class="nm">${esc(f.name)}</span>${f.hidden ? `<span class="hid-ico" aria-hidden="true">⊘</span><span class="sr-only">${esc(t('model.hiddenTip'))}</span>` : ''}${extra || ''}</span>`;
     };
     let html = '';
     // Gebundene Felder, die das geladene Modell nicht kennt (Review B3): sichtbar oben, damit die Suche sie findet
@@ -2472,6 +2730,15 @@ window.MK_VERSION = '0.15.1';
     // F1 öffnet die Hilfe (und unterdrückt die Browser-Hilfe); bei offenem Dialog bleibt es still
     if (e.key === 'F1' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) { e.preventDefault(); if (!openDialog()) $('#btnHelp').click(); return; }
     const dlgOpen = openDialog(); if (dlgOpen) { if (e.key === 'Tab' && !e.altKey && !e.ctrlKey && !e.metaKey) trapTab(e, dlgOpen); return; }   // Esc schließt nativ
+    // Strg+S und Strg+E auch aus einem Eingabefeld (W20): erst das Feld verlassen (change übernimmt den Text), dann speichern bzw.
+    // exportieren; sonst speicherte der Browser die HTML-Seite. Strg+Z bleibt im Feld nativ.
+    if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 's' || e.key.toLowerCase() === 'e')) {
+      e.preventDefault(); const save = e.key.toLowerCase() === 's';
+      const inField = tgt && tgt.matches && tgt.matches('input,textarea,select,[contenteditable="true"]'); if (inField && tgt.blur) tgt.blur();
+      $(save ? '#btnSave' : '#btnExport').click();
+      if (inField && save && tgt.isConnected && tgt.focus) { try { tgt.focus({ preventScroll: true }); } catch (x) { /* weg */ } }
+      return;
+    }
     // Esc in einem Feld: Feld verlassen, Fokus auf die gewählte Kachel (sonst stünde er auf <body>, ohne sichtbaren Ring)
     if (tgt && tgt.matches && tgt.matches('input,textarea,select')) { if (e.key === 'Escape' && tgt.blur) { tgt.blur(); focusCanvas(sel); } return; }
     if (e.key === 'Escape') { const pinned = $$('.note-pop.pinned', pageEl); if (pinned.length) { pinned.forEach(p => p.classList.remove('pinned')); return; } if (document.body.classList.contains('present')) togglePresent(false); else { const was = sel; sel = null; render(); const a = document.activeElement; if (!a || a === document.body) focusCanvas(was); } }
@@ -2480,11 +2747,11 @@ window.MK_VERSION = '0.15.1';
     else if (e.key.toLowerCase() === 'g' && !e.ctrlKey && !e.metaKey && !e.altKey && latticeOn()) { pxGridShow = !pxGridShow; render(); toast(t(pxGridShow ? 'px.grid.on' : 'px.grid.off')); }
     else if (e.key.toLowerCase() === 'n' && sel && !e.ctrlKey && !e.metaKey && !e.altKey) { const hit = findNode(sel); if (hit && hit.node.visual) openTileDialog(sel); }
     else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) { e.preventDefault(); redo(); }
-    else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { const n = findNode(sel).node; if (n.visual) { n.visual = null; commit(); toast(t('toast.tileCleared')); } else removeTileUi(sel); }
+    // Entf/Rücktaste leeren die Kachel nur mit Fokus auf der Zeichenfläche (W20), nicht wenn ein Knopf im Panel den Fokus hat
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && sel && onCanvas(tgt)) { const n = findNode(sel).node; if (n.visual) { n.visual = null; commit(); toast(t('toast.tileCleared')); } else removeTileUi(sel); }
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
-    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); $('#btnSave').click(); }
-    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') { e.preventDefault(); $('#btnExport').click(); }
   });
+  const onCanvas = el => !el || el === document.body || el === document.documentElement || el === stage || pageEl.contains(el);
   // Handy-Hinweis (B6): „Trotzdem ansehen" blendet ihn für diese Sitzung aus, die Seite ist dann seitlich scrollbar.
   // Die Wahl gilt bis zum Schließen des Tabs (sessionStorage), sonst käme der Hinweis nach jedem Neuladen wieder,
   // z. B. am Desktop mit 200 % Browser-Zoom.
@@ -2493,7 +2760,13 @@ window.MK_VERSION = '0.15.1';
   $('#mobileGo').onclick = () => { document.body.classList.add('mobile-ok'); try { sessionStorage.setItem(MOBILE_OK, '1'); } catch (e) { /* blockiert */ } fitZoom(); render(); };
   $('#mobileLang').onclick = () => setLang(I18N.lang === 'de' ? 'en' : 'de');
   let toastT = null;
-  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.remove('act'); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 3200); }
+  function toast(msg, ms) { const el = $('#toast'); el.textContent = msg; el.classList.remove('act'); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 3200); }
+  // Hinweis mit eigener Schaltfläche (Autosave voll, anderer Tab): steht länger als ein einfacher Toast
+  function toastBtn(msg, label, fn, ms) {
+    const el = $('#toast'); el.textContent = msg + ' ';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = () => { el.classList.remove('show'); fn(); };
+    el.appendChild(b); el.classList.add('show', 'act'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 8000);
+  }
   // Benannte Aktion nach commit(): Toast mit „Rückgängig" und Name im Verlauf (Review 09.10.: Teilen, Entfernen, Tauschen, Rollen, Umsetzung waren stumm)
   function toastUndo(msg) {
     if (undoStack.length) undoLabels[undoLabels.length - 1] = msg;
@@ -2553,10 +2826,25 @@ window.MK_VERSION = '0.15.1';
   const askYes = msg => askDlg(msg, false);
   const askText = (msg, def) => askDlg(msg, true, def);
 
+  // Fremden Stand übernehmen (Datei öffnen, dwg, Live): erst als Kopie prüfen (migrate) und jede Seite probeweise berechnen.
+  // Erst wenn das klappt, ersetzt er Stand und Autosave; sonst bleibt alles wie vorher und der Fehler geht an den Aufrufer,
+  // der „kein Mockup" meldet (W15). Vorher war der kaputte Stand schon übernommen und gesichert, nach dem Neuladen war die App leer.
+  function probeState() { const cur = S.cur; try { S.pages.forEach(p => { S.cur = p.id; computeAll(p).leaves.forEach(l => tileHtml(l.node, l.rect)); }); } finally { S.cur = cur; } }
+  function applyState(v) {
+    const next = migrate(plainCopy(v));
+    const prev = { S, sel, snap, focusId, u: undoStack.slice(), ul: undoLabels.slice(), r: redoStack.slice(), rl: redoLabels.slice() };
+    S = next;
+    try { probeState(); try { syncFieldFlags(); } catch (e) { /* Prüfung darf das Öffnen nie verhindern */ } sel = null; syncLatKey(); commit(); }
+    catch (e) {
+      S = prev.S; sel = prev.sel; snap = prev.snap; focusId = prev.focusId; undoStack = prev.u; undoLabels = prev.ul; redoStack = prev.r; redoLabels = prev.rl;
+      try { syncLatKey(); persist(); render(); syncUndoButtons(); } catch (x) { /* der alte Stand lief vorher, Anzeige folgt beim nächsten Zeichnen */ }
+      throw e;
+    }
+  }
   // Öffentliche API für export.js
   window.MK = {
     askYes, askText,
-    get state() { return S; }, set state(v) { S = migrate(v); try { syncFieldFlags(); } catch (e) { /* Prüfung darf das Öffnen nie verhindern */ } sel = null; syncLatKey(); commit(); },
+    get state() { return S; }, set state(v) { applyState(v); },
     page, visuals, leaves, zones, computeAll, lattice, ui, ckSketchOpt, toast, findNode, insertEdge, mergeGutter, fmtOf, FORMAT_WISH, rebuildGrid, splitLeaf, removeLeaf, gridCheck, samplesOf, samplesOpt, catalog: CAT, persist, pageBg: PAGE_BG, pageBgOf, isDark, analysisOf, navPosOf, navNames, roleOf, PAGE_ROLES, typo, tileScale, a11yFindings, primaryMeasure, fieldInfo, seedOf, anti: ANTI,
     fieldStatus, refMismatch, sketchScenario, basisOfName, syncFieldFlags,
     effScen, sketchOpts, sketchInfo, tileGeom, placeholderChips, hasChips: hasChipsOf,
@@ -2581,9 +2869,15 @@ window.MK_VERSION = '0.15.1';
     // Der Verlauf beginnt neu; commit() legt danach den Stand vor „Neu" als einen Schritt ab, Strg+Z holt ihn also zurück.
     // Das geladene Modell gehört zum Arbeitsplatz, nicht zum Bericht: „Neu" behält es (Review 09.10., R5: TMDL-Import war sonst still weg)
     // build(S): Start-Assistent (0.12.0) richtet den frischen Stand vor dem commit ein, so bleibt es ein Rückgängig-Schritt
-    reset(build) { const keep = S ? { model: S.model, demoId: S.demoId } : null; S = defaultState(); if (keep && keep.model) { S.model = keep.model; if (keep.demoId) S.demoId = keep.demoId; } S.pages.forEach(p => markTemplate(ensureIds(p.layout))); if (typeof build === 'function') build(S); syncFieldFlags(); sel = null; syncLatKey(); undoDropped = undoStack.length ? 'new' : undoDropped; undoStack = []; undoLabels = []; redoStack = []; redoLabels = []; commit(); syncUndoButtons(); },
+    // reset({ clearModel: true }): neues Projekt ohne das bisherige Modell (Einstieg gegen ein anderes Projekt); reset(build, opts) und reset({ build }) gehen auch
+    reset(a, b) { const opts = (typeof a === 'function' ? b : a) || {}, build = typeof a === 'function' ? a : opts.build; const keep = S && !opts.clearModel ? { model: S.model, demoId: S.demoId } : null; S = defaultState(); if (opts.clearModel) S.model = { tables: [], source: '' }; if (keep && keep.model) { S.model = keep.model; if (keep.demoId) S.demoId = keep.demoId; } S.pages.forEach(p => markTemplate(ensureIds(p.layout))); if (typeof build === 'function') build(S); syncFieldFlags(); sel = null; syncLatKey(); undoDropped = undoStack.length ? 'new' : undoDropped; undoStack = []; undoLabels = []; redoStack = []; redoLabels = []; commit(); syncUndoButtons(); },
   };
 
   { const vEl = $('#mkVersion'); if (vEl) vEl.textContent = window.MK_VERSION; }
-  load(); syncLatKey(); I18N.apply(document); snap = JSON.stringify(S); fitZoom(); render(); syncUndoButtons();
+  // Start: läuft der gespeicherte Stand trotz Prüfung nicht durch (W15), wird er gesichert und ein frisches Projekt geöffnet
+  const boot = () => { syncLatKey(); I18N.apply(document); snap = JSON.stringify(S); fitZoom(); render(); };
+  load();
+  try { boot(); } catch (e) { if (!loadRaw || loadNote) throw e; keepBroken(loadRaw); freshState(); boot(); }
+  syncUndoButtons();
+  if (loadNote) setTimeout(() => toast(loadNote, 10000), 600);
 })();
