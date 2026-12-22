@@ -37,7 +37,7 @@ geht vor. Danach gilt die gemerkte Wahl.
    der Ordner es enthält) oder eine Fabric App (`rayfin/rayfin.yml`) einlesen. Danach zeigt „In Standards bringen“, was
    vom DatenWG-Standard abweicht (Rahmen, Raster, Farben, Visuals), und übernimmt die gewählten Punkte. Geänderte
    Seiten kommen als neue Seiten neben die Originale, „Vorher und nachher“ vergleicht beide.
-   Liegt der Bericht nur im Fabric-Workspace, holt ihn die Claude-App unter „Aus Fabric-Workspace“ (oder `dwg fabric pull`)
+   Liegt der Bericht nur im Fabric-Workspace, holt ihn die Claude-App, wenn du den Workspace bindest (oder `dwg fabric pull`)
    vorher als PBIP. Zurück geht es mit `--add-only` (`meta.addOnly` in der Spec): dwg legt nur neue Seiten an und
    lässt die vorhandenen unberührt.
 

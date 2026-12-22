@@ -61,7 +61,7 @@ Keine Anmeldung, kein Build, keine Anfragen an fremde Server. Die Sprache stells
 
 Gedacht für den Workshop mit einem Bericht, den es schon gibt: einlesen, ansehen, was vom Standard abweicht, und Punkt für Punkt entscheiden.
 
-1. **Ordner wählen.** Power BI: der Projektordner mit der Datei `.pbip` (darin `.Report` im PBIR-Format und `.SemanticModel`). Fabric App: der Ordner mit `rayfin/rayfin.yml`. Die Dateien bleiben auf deinem Rechner. Ordnerzugriff gibt es im Browser nur in Chrome und Edge; die Claude-App liest den Ordner selbst. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP (Claude-App „Bestehendes Projekt“ › „Aus Fabric-Workspace“ oder `dwg fabric pull`).
+1. **Ordner wählen.** Power BI: der Projektordner mit der Datei `.pbip` (darin `.Report` im PBIR-Format und `.SemanticModel`). Fabric App: der Ordner mit `rayfin/rayfin.yml`. Die Dateien bleiben auf deinem Rechner. Ordnerzugriff gibt es im Browser nur in Chrome und Edge; die Claude-App liest den Ordner selbst. Liegt der Bericht nur im Fabric-Workspace, hol ihn vorher als PBIP (Claude-App: Workspace binden und den Bericht öffnen, oder `dwg fabric pull`).
 2. **Prüfen.** Der Dialog *In DatenWG-Standards bringen* listet den Rahmen (Kopfband, Navigation, Filter, Fußleiste, bei einer Fabric App Burger-Menü), Pixelraster, Zwischenraum, Lücken und Farben, dazu je Kachel einen Vorschlag: ChartKitchen mit Szenario-Notation statt Säulen, Balken statt Kreis, KPI-Karte statt Tacho, die GuV mit P&L Statement, Slicer ins Filterpanel. Fehlt einer Kachel die Vergleichskennzahl, schlägt das Modell eine passende vor (z. B. „Umsatz VJ“ zu „Umsatz“). Hinweise zum Einlesen (übereinanderliegende oder ausgeblendete Kacheln, Measures, die nur im Bericht stehen, fehlendes Datenmodell) stehen oben.
 3. **Auswählen.** Jeder Punkt lässt sich abwählen. *Farben DatenWG* abwählen behält die Firmenfarben (Kunden-CI). Vorschläge, bei denen Felder verloren gingen, sind nicht vorgewählt. Der Knopf zählt, was übernommen wird.
 4. **Übernehmen.** Geänderte Seiten bekommen den Zusatz `(Standard)` (eindeutig: „(Standard 2)“ und so weiter) und kommen beim Bau als neue Seiten neben die alten; Seiten ohne Änderung bleiben mit dem Original verbunden. *Vorher und nachher* zeigt beide Stände nebeneinander, ein Klick vergrößert das Bild. Strg+Z nimmt alles in einem Schritt zurück.
@@ -231,14 +231,20 @@ Die Claude-App ist MockupKitchen mit einer **Claude-Spalte** rechts. Claude arbe
 
 Auf Wunsch schickt die App ein Bild der aktuellen Seite mit, damit Claude das Layout sieht (Schalter „Seitenbild mitschicken“).
 
-### Projekt öffnen
+### Workspace oder Projekt binden
 
-In der installierten App führen „Bestehendes Projekt“ im Startdialog und „⇄ Projekt öffnen“ in der Kopfleiste in denselben Schritt. Du wählst zwei Wege:
+In der installierten App bindest du einmal einen Fabric-Workspace oder einen Projektordner. Die App merkt sich die Bindung: Die Kopfleiste zeigt ihren Namen („⇄ Vertrieb“), und „Bestehendes Projekt“ im Startdialog führt direkt zu ihren Berichten und Apps.
 
-- **Ordner auf dem Rechner:** Links stehen „Zuletzt genutzt“ und Orte wie Dokumente und Projekte, rechts die Unterordner. Ordner mit einem Power-BI-Projekt sind mit *PBIP* markiert, Fabric Apps (`rayfin/rayfin.yml`) mit *Fabric App*. „Öffnen“ in der Zeile liest den Ordner ein, „Nur das Modell laden“ übernimmt nur das Semantikmodell. Ein Pfad lässt sich auch eintippen. Eine von dwg gebaute App liest die App exakt über `dwg mockup export --app`.
-- **Aus Fabric-Workspace:** Die App listet mit `dwg fabric list` deine Workspaces (mit Suche), danach die Berichte darin. `dwg fabric pull` holt den gewählten Bericht und sein Modell mit deiner fab-Anmeldung als PBIP (nur lesend, Ziel `~/Projekte/Fabric-<Bericht>`, gibt es den Ordner schon, mit Datum). Workspace und Modell stehen danach unter Spec & Deploy.
+- **Fabric-Workspace:** Vorher prüft die App, ob alles bereit ist: dwg (sie sucht es auch selbst), die Fabric CLI und deine Anmeldung. Fehlt etwas, steht dort der nächste Schritt, bei fehlender Anmeldung mit dem Knopf „Anmelden“ (öffnet ein Terminal mit `fab auth login`, die Anmeldung läuft im Browser). Danach wählst du den Workspace aus der Liste (mit Suche) und bindest ihn.
+- **Projektordner:** Links „Zuletzt genutzt“ und Orte, rechts die Unterordner. Power-BI-Projekte sind mit *PBIP* markiert, Fabric Apps (`rayfin/rayfin.yml`) mit *Fabric App*. „Ordner binden“ bindet den gewählten Ordner, „Nur öffnen“ liest ihn einmal ein, ohne zu binden. Ein Pfad lässt sich auch eintippen.
 
-Danach öffnet sich gleich *In DatenWG-Standards bringen*. Der bisherige Stand bleibt mit Strg+Z erreichbar. Der Reiter *Projekt* zeigt das aktuelle Projekt, „Anderes Projekt …“ und „Neu einlesen“.
+Gebunden zeigt der Dialog die Berichte und Fabric Apps des Workspace bzw. die Projekte im Ordner. Ein Klick auf „Öffnen“ liest sie ein, danach öffnet sich *In DatenWG-Standards bringen*.
+
+- **Bericht aus dem Workspace:** Die App holt ihn mit deiner Anmeldung als PBIP nach `~/Projekte/<Workspace>/<Bericht>` (nur lesend). Beim nächsten Öffnen frischt `dwg fabric pull --update` diese Kopie auf: Hat sich der Bericht im Workspace nicht geändert, bleibt alles, wie es ist; sonst kommt der neue Stand, und der alte liegt daneben. Der Ordner `mockup/` mit Spec und Entwurf bleibt unberührt.
+- **Fabric App aus dem Workspace:** Im Workspace liegt die App nur gebaut. Die App sucht den Quellordner auf deinem Rechner (`rayfin/.deployments.json` nennt Workspace und App). Findet sie keinen, wählst du ihn einmal mit „Ordner wählen“, die App merkt sich die Zuordnung.
+- **Nichts wird still ersetzt:** Hat dein Entwurf Änderungen, fragt die App vor dem Öffnen. „Nein“ lässt Entwurf und Kopie, wie sie sind.
+
+⟳ neben dem Namen in der Kopfleiste liest das zuletzt Geöffnete neu. „Anderes binden“ und „Bindung lösen“ stehen oben im Dialog. Der Reiter *Projekt* zeigt Bindung und aktuelles Projekt. Der bisherige Stand bleibt mit Strg+Z erreichbar.
 
 ### Spec & Deploy
 
