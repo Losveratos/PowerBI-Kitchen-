@@ -1,0 +1,109 @@
+name: P&L Visual — build & verify
+
+on:
+  push:
+    paths:
+      - "pnlByDatenWG/**"
+      - ".github/workflows/pnl-build.yml"
+  pull_request:
+    paths:
+      - "pnlByDatenWG/**"
+      - ".github/workflows/pnl-build.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pnlByDatenWG
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: pnlByDatenWG/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npx eslint .
+
+      - name: Package visual
+        run: npx pbiviz package
+
+      - name: Upload pbiviz package
+        uses: actions/upload-artifact@v4
+        with:
+          name: pnlByDatenWG-pbiviz
+          path: pnlByDatenWG/dist/*.pbiviz
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: calculation, texts, geometry
+            suites: test:i18n test:engine test:fix test:waterfall test:scale test:stage
+          - name: tables and mega table
+            suites: test:mega test:render test:w5
+          - name: tree, tiles, toolbar
+            suites: test:tree test:tile test:toolbar test:ease
+          - name: start, hub, finance
+            suites: test:hub test:start test:finance test:signhint
+    name: test (${{ matrix.name }})
+    defaults:
+      run:
+        working-directory: pnlByDatenWG
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: pnlByDatenWG/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run suites
+        run: |
+          failed=""
+          for s in ${{ matrix.suites }}; do
+            echo "::group::$s"
+            npm run "$s" || failed="$failed $s"
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "::error::failed:$failed"; exit 1; fi
+
+  # the time budgets are measured on a desktop; a shared runner reports, it does not block
+  perf:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: pnlByDatenWG
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: pnlByDatenWG/package-lock.json
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Time budgets
+        run: |
+          npm run test:perf
+          npm run test:megaperf

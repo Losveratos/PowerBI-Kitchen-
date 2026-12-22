@@ -1500,4 +1500,71 @@ test("1.11 davon rows in the level mode: the leaf token travels, the synthetic p
     assert.strictEqual(on.computed.ac, 150);
 });
 
+// ---- review 12/2026
+const FM = ["2026-01", "2026-02", "2026-03"];
+const months = (id, name, vals, over = {}) => vals.map((v, i) => ({ ...row(id, null, { name, values: v == null ? {} : { ac: v }, ...over }), month: FM[i] }));
+
+test("1.13 P2 a blank summand counts as 0: the EBIT of the period is the sum of its months", () => {
+    const agg = E.aggregateMonthly([
+        ...months("u", "Umsatz", [200, 200, 200]), ...months("e", "Einmalertrag", [null, 30, null]),
+        ...months("x", "EBIT", [null, null, null], { rowType: "formula", formulaDef: "[u]+[e]" }),
+        ...months("y", "Ohne", [null, null, null], { rowType: "formula", formulaDef: "[e]-[u]" }),
+        ...months("k", "Quote", [null, null, null], { rowType: "kpi", formulaDef: "[e]/[u]" }),
+        ...months("d", "Produkt", [null, null, null], { rowType: "formula", formulaDef: "[e]*2" }),
+        ...months("r", "Rest", [null, null, null], { rowType: "kpi", formulaDef: "1-[e]/[u]" }),
+    ]);
+    const m = E.buildModel(agg.rows, "U", agg.months);
+    const x = m.byId.get("x");
+    assert.deepStrictEqual(x.series.ac, [200, 230, 200]);
+    assert.strictEqual(x.computed.ac, 630);
+    assert.strictEqual(E.windowValue(m, x, "ac", 0, 2), 630, "window = whole period");
+    assert.deepStrictEqual(m.byId.get("y").series.ac, [-200, -170, -200]);
+    assert.strictEqual(m.byId.get("k").series.ac[0], null, "a ratio of a blank stays blank");
+    assert.strictEqual(m.byId.get("d").series.ac[0], null, "a product with a blank stays blank");
+    assert.strictEqual(m.byId.get("r").series.ac[0], null, "1 − blank ratio stays blank, not 100 %");
+    // both sides blank: blank, not 0
+    const none = E.buildModel([row("a", null), row("b", null), row("f", null, { rowType: "formula", formulaDef: "[a]+[b]" })], "U");
+    assert.strictEqual(none.byId.get("f").computed.ac, null);
+});
+
+test("1.13 P2 a missing stock is unknown, not zero", () => {
+    const m = E.buildModel([row("s", null, { values: { ac: 100 } }), row("t", null, { values: {} }), row("f", null, { rowType: "formula", formulaDef: "[s]+[t]" })]
+        .map(r => r.id === "f" ? r : { ...r, stock: "last" }), "U");
+    assert.strictEqual(m.byId.get("f").computed.ac, null);
+});
+
+test("1.13 P3 FY scalars: first wins per month, sum over the column categories", () => {
+    const r = (cat, month) => ({ ...row("u", null, { values: { ac: 10, fcfy: cat === "DE" ? 1200 : 300 } }), month, fyKey: cat });
+    const agg = E.aggregateMonthly([r("DE", FM[0]), r("DE", FM[1]), r("AT", FM[0]), r("AT", FM[1])]);
+    assert.strictEqual(agg.rows[0].values.fcfy, 1500);
+    assert.strictEqual("fyKey" in agg.rows[0], false);
+    const old = E.aggregateMonthly([FM[0], FM[1]].map(m => ({ ...r("DE", m), fyKey: undefined })));
+    assert.strictEqual(old.rows[0].values.fcfy, 1200, "without a column category as before");
+});
+
+test("1.13 P6 share of the base keeps the sign, cost rows stay a positive ratio", () => {
+    const m = E.buildModel([
+        row("u", null, { values: { ac: 1000 } }), row("k", null, { rowType: "subtotal" }),
+        row("k1", "k", { values: { ac: 900 }, sign: -1 }), row("k2", "k", { values: { ac: 300 }, sign: -1 }),
+        row("e", null, { rowType: "formula", formulaDef: "[u]+[k]" }),
+    ], "U");
+    const res = E.nodeResolver(m);
+    const share = id => { const n = m.byId.get(id); return E.shareOfBase(E.displayValue(n, "ac"), 1000, E.costSide(n, res)); };
+    assert.strictEqual(share("e"), -0.2);
+    assert.strictEqual(share("k"), 1.2);
+    assert.strictEqual(share("k1"), 0.9);
+    assert.strictEqual(share("u"), 1);
+    assert.strictEqual(E.shareOfBase(5, 0, false), null);
+});
+
+test("1.13 P7 a known account without data is blank, a typo stays an error", () => {
+    const rows = f => [row("u", null, { values: { ac: 500 } }), row("e", null, { rowType: "formula", formulaDef: f })];
+    const known = new Set(["u", "l", "e", "Lizenzen"]);
+    const a = E.buildModel(rows("[u]-[l]"), "U", [], { knownRefs: known }).byId.get("e");
+    assert.strictEqual(a.computed.ac, 500); assert.strictEqual(a.error, null);
+    assert.strictEqual(E.buildModel(rows("[u]-[Lizenzen]"), "U", [], { knownRefs: known }).byId.get("e").computed.ac, 500);
+    assert.ok(/unknown reference/.test(E.buildModel(rows("[u]-[x]"), "U", [], { knownRefs: known }).byId.get("e").error));
+    assert.ok(/unknown reference/.test(E.buildModel(rows("[u]-[l]"), "U").byId.get("e").error));
+});
+
 console.log(`\n${n} engine test blocks passed`);
