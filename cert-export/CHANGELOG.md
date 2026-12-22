@@ -1,5 +1,31 @@
 # Changelog · ChartKitchen byDatenWG
 
+## 1.63.0.0 (2026-12-22, Prüfung 12/2026: kleine Kacheln, Brücke, Ist und Forecast, große Matrix)
+
+Korrekturen aus der Prüfung vom 22.12.2026. Keine neue Property, keine neue Rolle. Vier Fälle ändern das Bild
+bestehender Berichte, weil es dort falsch war.
+
+- **Niedrige Säulen-Panels (C1).** In kleinen Kacheln und bei vielen Small Multiples war der Platz für die
+  Beschriftung größer als das Δ-Panel, die Skala kippte und positive Δ % zeigten nach unten. Betroffen war schon ein
+  einzelnes Diagramm mit Δ und Δ % bis 300 px Höhe. Jetzt gibt das Panel unter 4 px Zeichenhöhe
+  (`PANEL_MIN_PLOT`) Beschriftungsplatz an die Marken ab, mindestens ein Drittel der Höhe bis 24 px bleibt für die
+  Nadeln (`makePanelScale`, wie bisher schon bei Balken). Die geschnittene Achse des Wasserfalls ist ebenso gesichert
+  (`makeBrokenScale`).
+- **Abweichungsbrücke mit einseitigen Kategorien (C5).** Gibt es für eine Kategorie nur Ist oder nur den Vergleich,
+  fehlte ihr Schritt und die Schritte führten nicht zum Endwert. Eine neue Kategorie zählt jetzt mit +Ist, eine
+  entfallene mit −Vergleich, wie in der Brücke der Säulen und Balken: 250 +10 +20 −60 +50 = 270 (`bridgeDelta`).
+  Auf einer Zeitachse mit offenen Monaten, die nur Plan haben, zieht die Brücke diesen Plan ab.
+- **Ist und Forecast im selben Monat mit negativen Werten (C7).** `chart.acFcSplit` übersah bei Kosten den
+  Forecast-Teil: Ist −60 und Restmonat −40 ergeben jetzt −100. `full` stockt auf, wenn der Forecast in Richtung des
+  Istwerts weiter reicht oder das Vorzeichen dreht. Haben Ist und Forecast verschiedene Vorzeichen, zeichnet das
+  Visual eine durchgehend schraffierte Säule (auch im Stapel).
+- **Matrix mit Σ-Zeile schneller (L1).** Die Liste der summierten Zeilen entsteht einmal statt je Zeile und Spalte
+  neu. 200 Zeilen × 12 Spalten: Update von 255 auf rund 50 ms, 800 Zeilen: von 6,8 s auf 0,15 s.
+- Kontaktadresse im Paket ist jetzt die der Website.
+- Tests: `npm run test:fix` (12 Prüfungen, 8 davon gegen 1.62 rot). Der Workflow `visual-build.yml` führt jetzt auch
+  Skalen, Notation, Export, Korrekturen und `guide:check` aus. Bildvergleich gegen 1.62: 48 von 1360 Stufen anders,
+  ausschließlich Δ-Panels unter 4 px Zeichenhöhe, in 41 davon zeigten Nadeln in die falsche Richtung.
+
 ## 1.62.0.0 (2026-12-04, UX-Review: genaue Zahl im Tooltip, Leerzustand ohne Zeilen)
 
 Keine neue Property. Die Beschriftung im Diagramm zeichnet wie 1.61. Abnahme in Power BI Desktop am 04.12.2026
