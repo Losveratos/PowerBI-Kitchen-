@@ -25,11 +25,14 @@ dort, wo sie bisher falsch waren oder fehlten.
   Seitenfilter. Gewählt werden nur noch die Zeilen, aus denen die Summe besteht; ein Klick auf die Kennzahl selbst wählt
   weiter ihre Operanden.
 - Kontaktadresse im Paket ist jetzt die der Website.
+- `i18n-test.js` und `gen-stock.js --check` vergleichen ohne Zeilenenden und laufen damit auch unter Windows durch (T2).
 - Tests: fünf Blöcke in `engine-test.js`, `npm run test:fix` (14 Prüfungen im Browser, 11 davon gegen 1.12 rot), neuer
   Workflow `pnl-build.yml`. DOM-Vergleich gegen 1.12: 11 von 180 Stufen anders, überall nur das Minus an negativen
   Anteilen vom Umsatz (Finanzergebnis −16,8 → −1,0 %).
 
-@@PKG@@
+Paket `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.13.0.0.pbiviz`, 260 578 Byte,
+SHA-256 `af6ab8c692698a67a15d353728f544f9f93de676c30aeee06c0564e8bf29c871`. Paketprüfung: `privileges` und `externalJS` leer, keine der zwölf
+Netzwerk- und Speicher-Funktionen im Bundle. In Power BI Desktop noch nicht abgenommen.
 
 ## 1.12.0.0 (2026-12-04): Hinweis ohne Rechenvorzeichen, Leerzustand für Leser
 

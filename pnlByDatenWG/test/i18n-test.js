@@ -162,7 +162,9 @@ test("ChartKitchen terminology: scenario names as in its resjson", () => {
 test("src/demo.ts is in sync with its generator (test/gen-demo.js)", () => {
     const { execFileSync } = require("child_process");
     const fresh = execFileSync(process.execPath, [path.join(__dirname, "gen-demo.js"), "--print"], { encoding: "utf8" });
-    assert.strictEqual(fs.readFileSync(path.join(ROOT, "src/demo.ts"), "utf8"), fresh);
+    // line ends depend on the checkout (autocrlf), the content must not
+    const lf = s => s.replace(/\r\n/g, "\n");
+    assert.strictEqual(lf(fs.readFileSync(path.join(ROOT, "src/demo.ts"), "utf8")), lf(fresh));
 });
 
 test("1.7 the stock fixtures (test/stock-data.js, src/demo-stock.ts, demoData/*.csv) are in sync with test/gen-stock.js", () => {
