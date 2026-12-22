@@ -3,14 +3,14 @@
  "name": "Schulung",
  "typ": "thema",
  "slug": "schulung",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/schulung.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/schulung.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/schulung.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/schulung.json",
- "dokumente_gesamt": 51,
+ "dokumente_gesamt": 52,
  "kernaussagen_gesamt": 38,
  "mit_kernaussagen": 21,
  "aliase": [
@@ -37,7 +37,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 47,
+   "gemeinsame_segmente": 48,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -64,7 +64,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 33,
+   "gemeinsame_segmente": 34,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -123,6 +123,15 @@
    "datei": "copilot.md"
   },
   {
+   "id": "tool:sql",
+   "name": "SQL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 16,
+   "beleg": "",
+   "datei": "sql.md"
+  },
+  {
    "id": "tool:fabric-capacity",
    "name": "Fabric Capacity",
    "kantentyp": "ko-vorkommen",
@@ -139,15 +148,6 @@
    "gemeinsame_segmente": 15,
    "beleg": "",
    "datei": "community.md"
-  },
-  {
-   "id": "tool:sql",
-   "name": "SQL",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
-   "beleg": "",
-   "datei": "sql.md"
   },
   {
    "id": "topic:planung",
@@ -901,6 +901,31 @@
      "label": "14:02",
      "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=842s",
      "sekunde": 842
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.12,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "12:10",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=730s",
+     "sekunde": 730
+    },
+    {
+     "label": "14:14",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=854s",
+     "sekunde": 854
+    },
+    {
+     "label": "31:30",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1890s",
+     "sekunde": 1890
     }
    ]
   },

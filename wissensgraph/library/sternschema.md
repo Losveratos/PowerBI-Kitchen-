@@ -2,12 +2,12 @@
 id: "topic:sternschema"
 name: "Sternschema"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 44
-kernaussagen: 56
-mit_kernaussagen: 21
+dokumente: 45
+kernaussagen: 58
+mit_kernaussagen: 22
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sternschema.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sternschema.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/sternschema.md"
@@ -54,6 +54,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Fakt | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 16:55 | auf die Sekunde | Für das Chatten mit Daten wird von manchen empfohlen, statt eines Sternschemas große flache Tabellen zu verwenden, weil die KI diese besser verstehe. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1015s) |
+| Meinung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 17:49 | auf die Sekunde | Vitalija Bartusevičiūtė hält es für möglich, dass das Sternschema mit KI künftig nicht mehr der ideale Weg ist und sich Best Practices ändern. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1069s) |
 | Meinung | Automatisierung gewinnt \| Daten-WG Podcast mit Reinhard Mense | 2026-07 | 20:21 | auf die Sekunde | Im Supply-Chain-Beispiel lässt sich nicht alles zentral definieren; sonst entstehen Dimensionen mit sehr vielen Spalten, die nur wenige Personen nutzen. | [▶](https://www.youtube.com/watch?v=3-hXnNLKnAw&t=1221s) |
 | Fakt | Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools | 2026-06 | 36:59 | auf die Sekunde | In einem Test hat eine flache Tabelle teilweise bessere Antworten geliefert als ein klassisches Sternschema. | [▶](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=2219s) |
 | Fakt | 27 Jahre in 10 Minuten - Peter Gluchowski beim Daten-WG Offsite | 2026-05 | 01:55 | auf die Sekunde | Das 1988 entwickelte Modell mit separaten Tabellen für Kunden, Lieferanten und Artikel sowie einer zentralen Tabelle mit Schlüsseln und Kennzahlen wie Rechnungssumme und Provision entsprach im Nachhinein einem Sternschema. | [▶](https://www.youtube.com/watch?v=dKA-38gRD8Q&t=115s) |
@@ -117,8 +119,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | --- | --- | --- | --- |
 | [BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]](https://www.youtube.com/watch?v=uxYFqwe_Wiw) | 2025-12-01 | kernaussagen+zeitstempel | [10:41](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=641s) · [33:14](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=1994s) · [45:16](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=2716s) |
 | [BI Thinkers Talk - Data Modelling - Fabric Data Days Edition](https://www.youtube.com/watch?v=mUALlPmGcEk) | 2025-11-01 | kernaussagen+zeitstempel | [22:42](https://www.youtube.com/watch?v=mUALlPmGcEk&t=1362s) · [45:29](https://www.youtube.com/watch?v=mUALlPmGcEk&t=2729s) · [54:01](https://www.youtube.com/watch?v=mUALlPmGcEk&t=3241s) |
-| [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Kitchen-Caf%C3%A9%20%C2%B7%20Verkauf) |
 | [KitchenCoach: Learn Power BI with your own data](https://datenwgknowledgekitchen.com/kitchencoach_en.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html#:~:text=Kitchen%20Caf%C3%A9%20%C2%B7%20Sales) |
+| [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Kitchen-Caf%C3%A9%20%C2%B7%20Verkauf) |
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [01:01](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=61s) · [04:19](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=259s) · [33:37](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=2017s) |
 | [27 Jahre in 10 Minuten - Peter Gluchowski beim Daten-WG Offsite](https://www.youtube.com/watch?v=dKA-38gRD8Q) | 2026-05-01 | kernaussagen+zeitstempel | [06:29](https://www.youtube.com/watch?v=dKA-38gRD8Q&t=389s) |
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Eine%20Granularit%C3%A4t%20pro%20Faktentabelle) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Dimensionen%20extrahieren) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Beziehungen%201%3An) |
@@ -134,6 +136,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [P&L Statement byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/pnl-schnellstart.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-schnellstart.html#:~:text=Normale%20Hierarchie) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-schnellstart.html#:~:text=02Wie%20die%20Kontendimension%20aussieht) |
 | [Aus 126 Folgen wird ein Wissensgraph](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Was%20die%20Heuristik%20schon%20kann%2C%20bevor%20ein%20Modell%20dran%20ist) |
 | [Daten-WG Deep Dive Financial Reporting](https://www.youtube.com/watch?v=TYmKrreMO3I) | 2025-05-01 | kernaussagen+zeitstempel | [01:40](https://www.youtube.com/watch?v=TYmKrreMO3I&t=100s) · [03:13](https://www.youtube.com/watch?v=TYmKrreMO3I&t=193s) · [16:11](https://www.youtube.com/watch?v=TYmKrreMO3I&t=971s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [07:12](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=432s) · [16:44](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1004s) |
 | [Realtalk zu Self Service mit Power BI](https://www.youtube.com/watch?v=27rC2zefFOU) | 2024-02-01 | kernaussagen+zeitstempel | [17:04](https://www.youtube.com/watch?v=27rC2zefFOU&t=1024s) |
 | [Ein Jahr in Bewegung: 70.045 km aus dem Postfach](https://datenwgknowledgekitchen.com/mobilitaets-karte-post.html) | 2026-11-21 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mobilitaets-karte-post.html#:~:text=8.%20Auswerten%20in%20Power%20BI) |
 | [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Das%20Ziel-Schema) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20ins%20Modell%20geh%C3%B6rt) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Beziehungen%20definieren) |
@@ -154,9 +157,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [P&L Statement byDatenWG: Doku](https://datenwgknowledgekitchen.com/pnl-doku.html) | 2026-10-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=01%20%C2%B7%20Was%20ist%20das%20Visual%3F) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=05%20%C2%B7%20Datenmodell%20%26%20Rollen) · [Abschnitt](https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Feldrollen%20%28Reihenfolge%20wie%20im%20Feldbereich%29) |
 | [A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de) | 2026-12-05 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Das%20Modell%20beantwortet%20die%20Fragen.%20Die%20App%20zeichnet%20sie%20nur.) |
 | [BI Thinkers Talk nr.81](https://www.youtube.com/watch?v=QzpefiJPU08) | 2026-09-01 | kernaussagen+zeitstempel | [59:07](https://www.youtube.com/watch?v=QzpefiJPU08&t=3547s) |
-| [BI Thinkers Talk nr.69](https://www.youtube.com/watch?v=r416vanitYw) | 2025-11-01 | kernaussagen+zeitstempel | [01:34](https://www.youtube.com/watch?v=r416vanitYw&t=94s) |
 
-40 von 44 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/sternschema.json).
+40 von 45 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/sternschema.json).
 
 ## Hinweise
 

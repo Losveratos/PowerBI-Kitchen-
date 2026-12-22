@@ -3,8 +3,8 @@
  "name": "Dataflow",
  "typ": "tool",
  "slug": "dataflow",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/dataflow.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/dataflow.html",
@@ -1019,21 +1019,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette_en",
-   "titel": "Fabric App Toolchain",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.143,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette",
    "titel": "Fabric-App-Werkzeugkette",
    "datum": "2026-11-27",
@@ -1044,6 +1029,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
      "sekunde": null
     }
    ]

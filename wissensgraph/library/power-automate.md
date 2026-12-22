@@ -2,8 +2,8 @@
 id: "tool:power-automate"
 name: "Power Automate"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 15
 kernaussagen: 21

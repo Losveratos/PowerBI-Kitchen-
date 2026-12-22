@@ -2,12 +2,12 @@
 id: "tool:teams"
 name: "Teams"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 38
-kernaussagen: 5
-mit_kernaussagen: 3
+dokumente: 39
+kernaussagen: 6
+mit_kernaussagen: 4
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/teams.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/teams.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/teams.md"
@@ -30,9 +30,9 @@ Microsoft Teams, MS Teams
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
 | [Power Automate](power-automate.md) | Power Automate setzt-voraus Teams | automatisch extrahiert, Quellenstelle vorhanden | „ob ich Zugang sowohl zu SharePoint als auch Teams habe“ (Forms + Sharepoint + Powerautomate, 2025-08) | 3 |
-| [Power BI](power-bi.md) | Teams und Power BI im selben Segment | Heuristik, gezählt |  | 33 |
+| [Power BI](power-bi.md) | Teams und Power BI im selben Segment | Heuristik, gezählt |  | 34 |
 | [Microsoft Fabric](microsoft-fabric.md) | Teams und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 29 |
-| [KI](ki.md) | Teams und KI im selben Segment | Heuristik, gezählt |  | 26 |
+| [KI](ki.md) | Teams und KI im selben Segment | Heuristik, gezählt |  | 27 |
 | [Reporting](reporting.md) | Teams und Reporting im selben Segment | Heuristik, gezählt |  | 22 |
 | [Visualisierung](visualisierung.md) | Teams und Visualisierung im selben Segment | Heuristik, gezählt |  | 22 |
 | [Copilot](copilot.md) | Teams und Copilot im selben Segment | Heuristik, gezählt |  | 14 |
@@ -52,6 +52,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
 | Meinung | BI Thinkers Talk nr.83 | 2026-10 | 53:27 | auf die Sekunde | Ein mitlaufendes Transkript in Workshops kann dazu führen, dass Teilnehmende weniger offen reden und sich selbst zensieren. | [▶](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=3207s) |
+| Fakt | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 10:48 | auf die Sekunde | In einem genannten Anwendungsfall fragen Filialleiter kleiner Läden, die keine Power-BI-Berichte öffnen können, ihre Zahlen per Genie im Teams-Chat ab. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=648s) |
 | Fakt | Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools | 2026-06 | 15:32 | auf die Sekunde | Über Copilot Studio kann ein Agent für Lineage-Dokumentation als Chatbot in einem Teams-Kanal bereitgestellt werden. | [▶](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=932s) |
 | Fakt | Forms + Sharepoint + Powerautomate | 2025-08 | 01:50 | auf die Sekunde | Copilot prueft automatisch, ob die noetigen Zugaenge zu SharePoint und Teams fuer den vorgeschlagenen Flow vorhanden sind. | [▶](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=110s) |
 | Fakt | Forms + Sharepoint + Powerautomate | 2025-08 | 02:35 | auf die Sekunde | Die Teams-Benachrichtigung im Flow wird ueber einen Bot namens Flowbot verschickt. | [▶](https://www.youtube.com/watch?v=kP8YNW1XN_E&t=155s) |
@@ -81,6 +82,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Power BI-Teams werden Fabric-Datendienstleister](https://www.youtube.com/watch?v=YzfcMurbWNc) | — | kernaussagen+zeitstempel | [20:36](https://www.youtube.com/watch?v=YzfcMurbWNc&t=1236s) |
 | [10 Jahre BI für alle? Was Power BI wirklich verändert hat](https://www.youtube.com/watch?v=9wl_PLvgvyc) | 2025-08-01 | kernaussagen+zeitstempel | [07:33](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=453s) |
 | [600 SQL-Tabellen in Fabric](https://www.youtube.com/watch?v=RtUiF1J5XEg) | — | kernaussagen+zeitstempel | [04:14](https://www.youtube.com/watch?v=RtUiF1J5XEg&t=254s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [10:40](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=640s) |
 | [MockupKitchen byDatenWG: Dokumentation](https://datenwgknowledgekitchen.com/mockupkitchen-doku.html) | 2026-12-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-doku.html#:~:text=01%20%C2%B7%20Was%20ist%20MockupKitchen%3F) |
 | [Why Passion Beats Niche](https://www.youtube.com/watch?v=ihi7UiJ_TtQ) | 2025-09-01 | kernaussagen+zeitstempel | [33:09](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1989s) |
 | [MockupKitchen byDatenWG — Documentation](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html) | 2026-12-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/mockupkitchen-doku_en.html#:~:text=01%20%C2%B7%20What%20is%20MockupKitchen%3F) |

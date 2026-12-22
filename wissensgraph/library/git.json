@@ -3,8 +3,8 @@
  "name": "Git",
  "typ": "tool",
  "slug": "git",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/git.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/git.html",
@@ -355,26 +355,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette_en",
-   "titel": "Fabric App Toolchain",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.286,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette",
    "titel": "Fabric-App-Werkzeugkette",
    "datum": "2026-11-27",
@@ -390,6 +370,26 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.286,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
      "sekunde": null
     }
    ]
@@ -420,31 +420,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post_en",
-   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.25,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20you%20should%20%2Akeep%20in%20mind%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post",
    "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
    "datum": "2026-10-06",
@@ -465,6 +440,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Git%3A%20ein%20sauberer%20Workflow%2C%20%2Aauch%20ohne%20offiziellen%20Support%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post_en",
+   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.25,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20you%20should%20%2Akeep%20in%20mind%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A",
      "sekunde": null
     }
    ]

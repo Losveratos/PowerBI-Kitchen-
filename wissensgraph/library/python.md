@@ -2,12 +2,12 @@
 id: "tool:python"
 name: "Python"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 56
-kernaussagen: 29
-mit_kernaussagen: 19
+dokumente: 57
+kernaussagen: 30
+mit_kernaussagen: 20
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/python.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/python.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/python.md"
@@ -28,20 +28,20 @@ Keine weiteren Schreibweisen hinterlegt.
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
 | [Deneb](deneb.md) | Deneb ersetzt Python | automatisch extrahiert, Quellenstelle vorhanden | „gibt es auch Deneb, eine großartige kostenlose visuelle Oberfläche“ (Power BI Update Dezember 2026, 2026-12) | 5 |
-| [Microsoft Fabric](microsoft-fabric.md) | Python teil-von Microsoft Fabric | automatisch extrahiert, Quellenstelle vorhanden | „Fabric bietet die Möglichkeit z.B. Python Code auszuführen und darüber kann ich z.B. relativ einfach Internetseiten auslesen.“ (LogiMAT Arena Atrium 2026 \| Expert Forum - Supply Chain Risiko Management, 2026-04) | 38 |
+| [Microsoft Fabric](microsoft-fabric.md) | Python teil-von Microsoft Fabric | automatisch extrahiert, Quellenstelle vorhanden | „Fabric bietet die Möglichkeit z.B. Python Code auszuführen und darüber kann ich z.B. relativ einfach Internetseiten auslesen.“ (LogiMAT Arena Atrium 2026 \| Expert Forum - Supply Chain Risiko Management, 2026-04) | 40 |
 | [KI](ki.md) | Python und KI im selben Segment | Heuristik, gezählt |  | 39 |
 | [Power BI](power-bi.md) | Python und Power BI im selben Segment | Heuristik, gezählt |  | 37 |
 | [Notebook](notebook.md) | Python und Notebook im selben Segment | Heuristik, gezählt |  | 26 |
 | [Visualisierung](visualisierung.md) | Python und Visualisierung im selben Segment | Heuristik, gezählt |  | 23 |
-| [SQL](sql.md) | Python und SQL im selben Segment | Heuristik, gezählt |  | 16 |
+| [SQL](sql.md) | Python und SQL im selben Segment | Heuristik, gezählt |  | 19 |
 | [Reporting](reporting.md) | Python und Reporting im selben Segment | Heuristik, gezählt |  | 16 |
 | [Dataflow](dataflow.md) | Python und Dataflow im selben Segment | Heuristik, gezählt |  | 15 |
 | [Power Query](power-query.md) | Python und Power Query im selben Segment | Heuristik, gezählt |  | 12 |
+| [Spark](spark.md) | Python und Spark im selben Segment | Heuristik, gezählt |  | 10 |
 | [Warehouse](warehouse.md) | Python und Warehouse im selben Segment | Heuristik, gezählt |  | 10 |
 | [Power BI Desktop](power-bi-desktop.md) | Python und Power BI Desktop im selben Segment | Heuristik, gezählt |  | 9 |
 | [Lakehouse](lakehouse.md) | Python und Lakehouse im selben Segment | Heuristik, gezählt |  | 9 |
 | [Excel](excel.md) | Python und Excel im selben Segment | Heuristik, gezählt |  | 8 |
-| [Semantic Model](semantic-model.md) | Python und Semantic Model im selben Segment | Heuristik, gezählt |  | 8 |
 
 ## Kernaussagen
 
@@ -52,6 +52,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Warnung | Power BI Update Dezember 2026 | 2026-12 | 08:22 | auf die Sekunde | Die Unterstützung für R- und Python-Visuals läuft aus; laut Video wird die Produktion ab Mai 2027 eingestellt. | [▶](https://www.youtube.com/watch?v=J5icBryGz8w&t=502s) |
 | Empfehlung | Power BI Update Dezember 2026 | 2026-12 | 08:34 | auf die Sekunde | Als Ersatz für R- und Python-Visuals wird ein Wechsel zu Power BI Apps oder Fabric Apps empfohlen, alternativ Deneb. | [▶](https://www.youtube.com/watch?v=J5icBryGz8w&t=514s) |
 | Empfehlung | GxP Talk - Validierung vs. Nachhaltigkeit | 2026-10 | 31:03 | auf die Sekunde | Statt jedes Mal ad hoc Daten durch eine KI zu schicken, sollte man KI deterministische, prüfbare Skripte erzeugen lassen. | [▶](https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1863s) |
+| Fakt | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 08:44 | auf die Sekunde | Databricks wird im Video als kommerzielle Variante von Spark beschrieben, die hauptsächlich für Transformationen in großem Maßstab, Data Science und Analysen genutzt wird. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=524s) |
 | Fakt | Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools | 2026-06 | 01:10 | auf die Sekunde | In einem geschilderten Projekt werden Daten aus SAP per Python-Skripten oder Notebooks in ein Lake abgelegt und parallel in die alte Data-Warehouse-Landschaft sowie in einen neuen Goldlayer in Fabric geladen. | [▶](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=70s) |
 | Fakt | BI Thinkers Talk nr.76 | 2026-05 | 03:20 | auf die Sekunde | In Power BI Desktop können wegen fehlender Python-Installation aus Sicherheitsgründen keine Python-basierten Visuals wie Matplotlib, Plotly oder Seaborn genutzt werden. | [▶](https://www.youtube.com/watch?v=mlkP-6i5Kq8&t=200s) |
 | Meinung | Daten-WG 2026 Lineup | 2026-05 | 03:27 | auf die Sekunde | Notebooks gelten als effizienter Weg, um aus kleinen Fabric-Kapazitäten möglichst viel herauszuholen, und deutlich effizienter als Dataflows. | [▶](https://www.youtube.com/watch?v=AX7b8_aNekw&t=207s) |
@@ -89,10 +90,11 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [dwg cli · A Fabric App and a Power BI report from one app spec](https://datenwgknowledgekitchen.com/dwg-cli_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Requirements) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Local%2C%20no%20telemetry) |
 | [Realtalk zu Self Service mit Power BI](https://www.youtube.com/watch?v=27rC2zefFOU) | 2024-02-01 | kernaussagen+zeitstempel | [20:05](https://www.youtube.com/watch?v=27rC2zefFOU&t=1205s) · [26:05](https://www.youtube.com/watch?v=27rC2zefFOU&t=1565s) |
 | [Daten-WG Deep Dive Financial Reporting - part 5](https://www.youtube.com/watch?v=iymmxuXHh44) | 2025-07-01 | kernaussagen+zeitstempel | [32:28](https://www.youtube.com/watch?v=iymmxuXHh44&t=1948s) · [34:04](https://www.youtube.com/watch?v=iymmxuXHh44&t=2044s) · [1:05:42](https://www.youtube.com/watch?v=iymmxuXHh44&t=3942s) |
-| [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
 | [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
+| [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
 | [Daten-WG Deep Dive Financial Reporting pt.4](https://www.youtube.com/watch?v=UnW4wHhw_IY) | 2025-05-01 | kernaussagen+zeitstempel | [04:48](https://www.youtube.com/watch?v=UnW4wHhw_IY&t=288s) · [19:57](https://www.youtube.com/watch?v=UnW4wHhw_IY&t=1197s) · [24:59](https://www.youtube.com/watch?v=UnW4wHhw_IY&t=1499s) |
 | [Excel mit Microsoft Fabric Shortcut Transformation nutzen (inkl. Schema-Mismatch erklärt)](https://www.youtube.com/watch?v=lp8xNX81R2w) | 2026-07-01 | nur-zeitstempel | [09:23](https://www.youtube.com/watch?v=lp8xNX81R2w&t=563s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [08:06](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=486s) · [19:44](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1184s) · [31:30](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1890s) |
 | [Daten-WG Thinkers Talk nr.65](https://www.youtube.com/watch?v=Fqt4gP1xB5w) | 2025-07-01 | kernaussagen+zeitstempel | [21:31](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=1291s) · [26:13](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=1573s) · [28:03](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=1683s) |
 | [Mensch bleiben, wenn Power BI geht](https://www.youtube.com/watch?v=iB4vHRvaErE) | 2025-11-01 | kernaussagen+zeitstempel | [04:01](https://www.youtube.com/watch?v=iB4vHRvaErE&t=241s) · [08:50](https://www.youtube.com/watch?v=iB4vHRvaErE&t=530s) · [10:28](https://www.youtube.com/watch?v=iB4vHRvaErE&t=628s) |
 | [BI Thinkers Talk n.74](https://www.youtube.com/watch?v=rWE0gMx7v7I) | 2026-03-01 | kernaussagen+zeitstempel | [37:26](https://www.youtube.com/watch?v=rWE0gMx7v7I&t=2246s) · [54:15](https://www.youtube.com/watch?v=rWE0gMx7v7I&t=3255s) · [1:00:34](https://www.youtube.com/watch?v=rWE0gMx7v7I&t=3634s) |
@@ -122,9 +124,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk n.72](https://www.youtube.com/watch?v=luk4S4ukKmg) | 2026-01-01 | kernaussagen+zeitstempel | [20:44](https://www.youtube.com/watch?v=luk4S4ukKmg&t=1244s) · [22:26](https://www.youtube.com/watch?v=luk4S4ukKmg&t=1346s) |
 | [E-Auto-Klimabilanz: Auspuff oder Lebenszyklus?](https://datenwgknowledgekitchen.com/eauto-klimabilanz.html) | 2026-08-30 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/eauto-klimabilanz.html#:~:text=4Monte%20Carlo%3A%20die%20Bandbreite%20ehrlich%20gerechnet) |
 | [The Power of User Groups](https://www.youtube.com/watch?v=SSUpe1JON9Y) | 2025-10-01 | kernaussagen+zeitstempel | [16:39](https://www.youtube.com/watch?v=SSUpe1JON9Y&t=999s) |
-| [Daten-WG 2026 Lineup](https://www.youtube.com/watch?v=AX7b8_aNekw) | 2026-05-01 | kernaussagen+zeitstempel | [02:51](https://www.youtube.com/watch?v=AX7b8_aNekw&t=171s) · [20:46](https://www.youtube.com/watch?v=AX7b8_aNekw&t=1246s) |
 
-40 von 56 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/python.json).
+40 von 57 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/python.json).
 
 ## Hinweise
 

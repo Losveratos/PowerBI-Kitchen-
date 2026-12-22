@@ -3,8 +3,8 @@
  "name": "Translytical Task Flows",
  "typ": "tool",
  "slug": "translytical-task-flows",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/translytical-task-flows.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/translytical-task-flows.html",
@@ -712,21 +712,21 @@
    ]
   },
   {
-   "id": "yt:d1RaD9wZRCM",
-   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
-   "datum": "2026-10-01",
-   "abdeckung": "kernaussagen+zeitstempel",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
-   "sprungmarken": []
-  },
-  {
    "id": "yt:3V9DQwfm0GA",
    "titel": "Power BI Update September 2026",
    "datum": "2026-10-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=3V9DQwfm0GA",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:d1RaD9wZRCM",
+   "titel": "#015 · Daten in Power BI eingeben und speichern? So geht Writeback!",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM",
    "sprungmarken": []
   },
   {

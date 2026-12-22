@@ -3,16 +3,16 @@
  "name": "Semantic Model",
  "typ": "tool",
  "slug": "semantic-model",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/semantic-model.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/semantic-model.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/semantic-model.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/semantic-model.json",
- "dokumente_gesamt": 55,
- "kernaussagen_gesamt": 114,
- "mit_kernaussagen": 44,
+ "dokumente_gesamt": 56,
+ "kernaussagen_gesamt": 117,
+ "mit_kernaussagen": 45,
  "aliase": [
   "Semantikmodell",
   "Semantic Models",
@@ -108,7 +108,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 86,
+   "gemeinsame_segmente": 87,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -212,6 +212,33 @@
    "zeit": "21:46",
    "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1306s",
    "aussage": "Eine Semantic View bringt die Semantik wie eine SQL-Tabelle ins Lakehouse und lässt sich über Shortcuts in andere Lakehouses verknüpfen, sodass ein Direct-Lake-Modell darauf zugreifen kann."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1096,
+   "zeit": "18:16",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1096s",
+   "aussage": "Die OSI-Initiative (Open Semantic Interchange) will eine gemeinsame semantische Schicht für verschiedene Werkzeuge schaffen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1123,
+   "zeit": "18:43",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1123s",
+   "aussage": "Metric Views in Databricks sind YAML-Definitionen, in denen sich Metriken und Maße festlegen lassen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1476,
+   "zeit": "24:36",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1476s",
+   "aussage": "Metric Views sind nicht in allen Fällen ausreichend, aber für Vitalija Bartusevičiūtė deutlich besser als reines SQL in einfachen Oberflächen."
   },
   {
    "typ": "Fakt",
@@ -1188,31 +1215,6 @@
  ],
  "dokumente": [
   {
-   "id": "page:dwg-cli-einstieg_en",
-   "titel": "dwg cli in short: sketch once, get the report and the app",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.6,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli-einstieg",
    "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
    "datum": "2026-12-09",
@@ -1238,26 +1240,26 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette_en",
-   "titel": "Fabric App Toolchain",
-   "datum": "2026-11-27",
+   "id": "page:dwg-cli-einstieg_en",
+   "titel": "dwg cli in short: sketch once, get the report and the app",
+   "datum": "2026-12-09",
    "abdeckung": "nur-text",
-   "anteil": 0.429,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "anteil": 0.6,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture",
      "sekunde": null
     }
    ]
@@ -1283,6 +1285,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.429,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
      "sekunde": null
     }
    ]
@@ -2164,6 +2191,21 @@
      "label": "Abschnitt",
      "url": "https://www.youtube.com/watch?v=HXAP16trRc8",
      "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "21:24",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1284s",
+     "sekunde": 1284
     }
    ]
   },

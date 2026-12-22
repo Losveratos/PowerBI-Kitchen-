@@ -2,12 +2,12 @@
 id: "tool:snowflake"
 name: "Snowflake"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 27
-kernaussagen: 15
-mit_kernaussagen: 14
+dokumente: 28
+kernaussagen: 16
+mit_kernaussagen: 15
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/snowflake.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/snowflake.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/snowflake.md"
@@ -30,8 +30,8 @@ Keine weiteren Schreibweisen hinterlegt.
 | [Mirroring](mirroring.md) | Snowflake teil-von Mirroring | automatisch extrahiert, Quellenstelle vorhanden | „für Snowflake komplett bidirektionale Geschichte“ (Fabric & Power BI Quarterly · 2026-1, 2026-01) | 27 |
 | [Microsoft Fabric](microsoft-fabric.md) | Snowflake und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 50 |
 | [Power BI](power-bi.md) | Snowflake und Power BI im selben Segment | Heuristik, gezählt |  | 36 |
+| [SQL](sql.md) | Snowflake und SQL im selben Segment | Heuristik, gezählt |  | 23 |
 | [OneLake](onelake.md) | Snowflake und OneLake im selben Segment | Heuristik, gezählt |  | 23 |
-| [SQL](sql.md) | Snowflake und SQL im selben Segment | Heuristik, gezählt |  | 22 |
 | [DirectQuery](directquery.md) | Snowflake und DirectQuery im selben Segment | Heuristik, gezählt |  | 19 |
 | [Direct Lake](direct-lake.md) | Snowflake und Direct Lake im selben Segment | Heuristik, gezählt |  | 16 |
 | [Reporting](reporting.md) | Snowflake und Reporting im selben Segment | Heuristik, gezählt |  | 16 |
@@ -51,6 +51,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | --- | --- | --- | --- | --- | --- | --- |
 | Fakt | BI Thinkers Talk nr.83 | 2026-10 | 19:56 | auf die Sekunde | Microsoft und Snowflake arbeiten an einem gemeinsamen offenen Standard (im Transkript als Apache Oozie wiedergegeben), um semantische Modelle in beide Richtungen konvertieren zu können. | [▶](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1196s) |
 | Warnung | BI Thinkers Talk nr.83 | 2026-10 | 21:01 | auf die Sekunde | Laut Gabi ist die Konvertierung stand jetzt nicht für jede Berechnung möglich, weil der Standard Grenzen hat. | [▶](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1261s) |
+| Fakt | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 18:16 | auf die Sekunde | Die OSI-Initiative (Open Semantic Interchange) will eine gemeinsame semantische Schicht für verschiedene Werkzeuge schaffen. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1096s) |
 | Meinung | Automatisierung gewinnt \| Daten-WG Podcast mit Reinhard Mense | 2026-07 | 04:54 | auf die Sekunde | Eine neue Technologie wie Snowflake, Databricks oder Microsoft-Lösungen als Heilsbringer zu sehen, sieht Mense kritisch, weil der Ansatz und damit die Herausforderungen gleich bleiben. | [▶](https://www.youtube.com/watch?v=3-hXnNLKnAw&t=294s) |
 | Meinung | Daten-WG 2026 Lineup | 2026-05 | 11:42 | auf die Sekunde | In einem Vortrag zu Snowflake, Databricks und Fabric wird der Ansatz "kein Entweder-oder, sondern ein Und" vertreten. | [▶](https://www.youtube.com/watch?v=AX7b8_aNekw&t=702s) |
 | Warnung | Fabric Planning unboxing | 2026-03 | 51:00 | auf die Sekunde | Das Zurückschreiben ist derzeit auf SQL-Datenbanken beschränkt, während Inforiver zusätzlich nach Snowflake oder SAP schreiben konnte. | [▶](https://www.youtube.com/watch?v=xCzKEIB4W5I&t=3060s) |
@@ -81,6 +82,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Was machen die eigentlich? \| Daten-WG Podcast mit Alexander Korn und Lukasz Obst](https://www.youtube.com/watch?v=_C69B0i-QQA) | 2026-08-01 | nur-zeitstempel | [16:15](https://www.youtube.com/watch?v=_C69B0i-QQA&t=975s) |
 | [Daten-WG Thinkers Talk nr.65](https://www.youtube.com/watch?v=Fqt4gP1xB5w) | 2025-07-01 | kernaussagen+zeitstempel | [13:25](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=805s) · [15:05](https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=905s) |
 | [10 Jahre BI für alle? Was Power BI wirklich verändert hat](https://www.youtube.com/watch?v=9wl_PLvgvyc) | 2025-08-01 | kernaussagen+zeitstempel | [17:08](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1028s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [17:15](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1035s) |
 | [Why Passion Beats Niche](https://www.youtube.com/watch?v=ihi7UiJ_TtQ) | 2025-09-01 | kernaussagen+zeitstempel | [06:12](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=372s) |
 | [Fabric Planning unboxing](https://www.youtube.com/watch?v=xCzKEIB4W5I) | 2026-03-01 | kernaussagen+zeitstempel | [37:19](https://www.youtube.com/watch?v=xCzKEIB4W5I&t=2239s) · [50:19](https://www.youtube.com/watch?v=xCzKEIB4W5I&t=3019s) |
 | [Finance Reporting in Power BI: One Model, Three Visual Stacks Compared](https://datenwgknowledgekitchen.com/talks/budapest-bi26/) | 2026-11-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=The%20model%20answers%20the%20questions.%20The%20visuals%20only%20draw%20them.) |

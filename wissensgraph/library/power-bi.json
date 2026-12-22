@@ -3,16 +3,16 @@
  "name": "Power BI",
  "typ": "tool",
  "slug": "power-bi",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-bi.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-bi.json",
  "dokumente_gesamt": 199,
- "kernaussagen_gesamt": 246,
- "mit_kernaussagen": 67,
+ "kernaussagen_gesamt": 247,
+ "mit_kernaussagen": 68,
  "aliase": [
   "PowerBI",
   "Power-BI",
@@ -53,7 +53,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 397,
+   "gemeinsame_segmente": 398,
    "beleg": "irgendwann wird man bei Power VII in die Fabric wandern",
    "datei": "microsoft-fabric.md"
   },
@@ -80,7 +80,7 @@
    "name": "Tableau",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 17,
+   "gemeinsame_segmente": 18,
    "beleg": "Tableau war damals einfach zu teuer",
    "datei": "tableau.md"
   },
@@ -107,7 +107,7 @@
    "name": "Tableau",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 17,
+   "gemeinsame_segmente": 18,
    "beleg": "das war für mich viel einfacher, das war irgendwie Microsoft Kosmos, das war leichter zu lernen und so bin ich zu Power BI gekommen",
    "datei": "tableau.md"
   },
@@ -143,7 +143,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 235,
+   "gemeinsame_segmente": 237,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -247,6 +247,15 @@
    "zeit": "42:30",
    "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2550s",
    "aussage": "Die Zusammenarbeit mit KI an bereits bestehenden Berichten geht gefühlt meistens schief, während Ergebnisse bei einem leeren Blatt deutlich besser sind."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1705,
+   "zeit": "28:25",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1705s",
+   "aussage": "In Kundenprojekten, in denen Power BI wegen der Governance in Unity Catalog nur per DirectQuery auf Databricks zugreifen darf, wird es als sehr langsam empfunden, weshalb Vitalija Bartusevičiūtė dort zum Import-Modus rät."
   },
   {
    "typ": "Fakt",
@@ -2450,6 +2459,21 @@
    ]
   },
   {
+   "id": "yt:u_ezQyN3a_s",
+   "titel": "#009 · Lohnt es sich 2026 noch, Power BI zu lernen?",
+   "datum": "2026-08-01",
+   "abdeckung": "nur-zeitstempel",
+   "anteil": 1.0,
+   "url": "https://www.youtube.com/watch?v=u_ezQyN3a_s",
+   "sprungmarken": [
+    {
+     "label": "00:00",
+     "url": "https://www.youtube.com/watch?v=u_ezQyN3a_s&t=0s",
+     "sekunde": 0
+    }
+   ]
+  },
+  {
    "id": "yt:10jBGN2K52I",
    "titel": "#008 · Suchst du unsere Tutorials? Hier sind sie!",
    "datum": "2026-08-01",
@@ -2475,21 +2499,6 @@
     {
      "label": "00:00",
      "url": "https://www.youtube.com/watch?v=KCCs6e0MeWI&t=0s",
-     "sekunde": 0
-    }
-   ]
-  },
-  {
-   "id": "yt:u_ezQyN3a_s",
-   "titel": "#009 · Lohnt es sich 2026 noch, Power BI zu lernen?",
-   "datum": "2026-08-01",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 1.0,
-   "url": "https://www.youtube.com/watch?v=u_ezQyN3a_s",
-   "sprungmarken": [
-    {
-     "label": "00:00",
-     "url": "https://www.youtube.com/watch?v=u_ezQyN3a_s&t=0s",
      "sekunde": 0
     }
    ]
@@ -2550,31 +2559,6 @@
    ]
   },
   {
-   "id": "page:dwg-cli-einstieg_en",
-   "titel": "dwg cli in short: sketch once, get the report and the app",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.8,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli-einstieg",
    "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
    "datum": "2026-12-09",
@@ -2600,26 +2584,26 @@
    ]
   },
   {
-   "id": "page:chartkitchen-schnellstart_en",
-   "titel": "ChartKitchen byDatenWG — Quick Start",
-   "datum": "2026-07-15",
+   "id": "page:dwg-cli-einstieg_en",
+   "titel": "dwg cli in short: sketch once, get the report and the app",
+   "datum": "2026-12-09",
    "abdeckung": "nur-text",
    "anteil": 0.8,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=Download%20the%20visual",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=01%20%C2%B7%20Get%20going%20in%20three%20steps",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture",
      "sekunde": null
     }
    ]
@@ -2645,6 +2629,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=01%20%C2%B7%20In%20drei%20Schritten%20loslegen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-schnellstart_en",
+   "titel": "ChartKitchen byDatenWG — Quick Start",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.8,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=Download%20the%20visual",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=01%20%C2%B7%20Get%20going%20in%20three%20steps",
      "sekunde": null
     }
    ]
@@ -2825,31 +2834,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette_en",
-   "titel": "Fabric App Toolchain",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.714,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette",
    "titel": "Fabric-App-Werkzeugkette",
    "datum": "2026-11-27",
@@ -2870,6 +2854,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.714,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
      "sekunde": null
     }
    ]
@@ -3975,31 +3984,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post_en",
-   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.333,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20you%20should%20%2Akeep%20in%20mind%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=How%20we%20built%20it%3A%20%2Aa%20playbook%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post",
    "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
    "datum": "2026-10-06",
@@ -4020,6 +4004,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Wie%20wir%20es%20gebaut%20haben%3A%20%2Aein%20Playbook%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post_en",
+   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20you%20should%20%2Akeep%20in%20mind%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=How%20we%20built%20it%3A%20%2Aa%20playbook%2A",
      "sekunde": null
     }
    ]
@@ -4130,26 +4139,6 @@
    ]
   },
   {
-   "id": "yt:0n8hZ6v_0Lc",
-   "titel": "Drillthrough-Auswahl sortieren – So kontrollierst du die Reihenfolge! | Power BI Tutorial",
-   "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 0.333,
-   "url": "https://www.youtube.com/watch?v=0n8hZ6v_0Lc",
-   "sprungmarken": [
-    {
-     "label": "02:02",
-     "url": "https://www.youtube.com/watch?v=0n8hZ6v_0Lc&t=122s",
-     "sekunde": 122
-    },
-    {
-     "label": "05:16",
-     "url": "https://www.youtube.com/watch?v=0n8hZ6v_0Lc&t=316s",
-     "sekunde": 316
-    }
-   ]
-  },
-  {
    "id": "yt:8DsgIfWJkoI",
    "titel": "Die 3 Zustände der sekundären Y-Achse: Auto, Aktiv & Deaktiviert einfach erklärt | Power BI Tutorial",
    "datum": "2025-12-01",
@@ -4166,6 +4155,26 @@
      "label": "02:16",
      "url": "https://www.youtube.com/watch?v=8DsgIfWJkoI&t=136s",
      "sekunde": 136
+    }
+   ]
+  },
+  {
+   "id": "yt:0n8hZ6v_0Lc",
+   "titel": "Drillthrough-Auswahl sortieren – So kontrollierst du die Reihenfolge! | Power BI Tutorial",
+   "datum": "2025-12-01",
+   "abdeckung": "nur-zeitstempel",
+   "anteil": 0.333,
+   "url": "https://www.youtube.com/watch?v=0n8hZ6v_0Lc",
+   "sprungmarken": [
+    {
+     "label": "02:02",
+     "url": "https://www.youtube.com/watch?v=0n8hZ6v_0Lc&t=122s",
+     "sekunde": 122
+    },
+    {
+     "label": "05:16",
+     "url": "https://www.youtube.com/watch?v=0n8hZ6v_0Lc&t=316s",
+     "sekunde": 316
     }
    ]
   },
@@ -4721,6 +4730,31 @@
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Thin%20measures%2C%20no%20YTD",
      "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.24,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "09:06",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=546s",
+     "sekunde": 546
+    },
+    {
+     "label": "10:40",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=640s",
+     "sekunde": 640
+    },
+    {
+     "label": "21:24",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1284s",
+     "sekunde": 1284
     }
    ]
   },
@@ -5625,31 +5659,6 @@
    ]
   },
   {
-   "id": "page:fabscan_en",
-   "titel": "fabscan · Governance checks for Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.138,
-   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=One%20folder%20per%20run",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=When%20apps%20calculate%20outside%20the%20reports",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan",
    "titel": "fabscan: Governance-Prüfung für Fabric Apps",
    "datum": "2026-12-01",
@@ -5670,6 +5679,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.138,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=One%20folder%20per%20run",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=When%20apps%20calculate%20outside%20the%20reports",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
      "sekunde": null
     }
    ]
@@ -6493,12 +6527,12 @@
    "sprungmarken": []
   },
   {
-   "id": "yt:0QZD26KPBcU",
-   "titel": "Fabric & Power BI Quarterly · 2026-4",
+   "id": "yt:n2j_NJVb-GE",
+   "titel": "Power BI Update Oktober 2026",
    "datum": "2026-10-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=0QZD26KPBcU",
+   "url": "https://www.youtube.com/watch?v=n2j_NJVb-GE",
    "sprungmarken": []
   },
   {
@@ -6511,12 +6545,12 @@
    "sprungmarken": []
   },
   {
-   "id": "yt:n2j_NJVb-GE",
-   "titel": "Power BI Update Oktober 2026",
+   "id": "yt:0QZD26KPBcU",
+   "titel": "Fabric & Power BI Quarterly · 2026-4",
    "datum": "2026-10-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=n2j_NJVb-GE",
+   "url": "https://www.youtube.com/watch?v=0QZD26KPBcU",
    "sprungmarken": []
   },
   {
@@ -6547,15 +6581,6 @@
    "sprungmarken": []
   },
   {
-   "id": "yt:E9kgWtTmwdE",
-   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
-   "datum": "2026-09-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
-   "sprungmarken": []
-  },
-  {
    "id": "yt:HQaLWjA-E2E",
    "titel": "How to Write Back",
    "datum": "2025-12-01",
@@ -6574,21 +6599,21 @@
    "sprungmarken": []
   },
   {
-   "id": "yt:UO6SpU-hKRs",
-   "titel": "So #hackst du einen #PowerBI Bericht",
-   "datum": "2025-09-01",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=UO6SpU-hKRs",
-   "sprungmarken": []
-  },
-  {
    "id": "yt:9BpzcWErzwQ",
    "titel": "Sekundäre Y-Achse umkehren | Power BI Tutorial",
    "datum": "2025-09-01",
    "abdeckung": "nur-zeitstempel",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=9BpzcWErzwQ",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:UO6SpU-hKRs",
+   "titel": "So #hackst du einen #PowerBI Bericht",
+   "datum": "2025-09-01",
+   "abdeckung": "nur-zeitstempel",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=UO6SpU-hKRs",
    "sprungmarken": []
   },
   {

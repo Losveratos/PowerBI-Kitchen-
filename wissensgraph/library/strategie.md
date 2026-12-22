@@ -2,12 +2,12 @@
 id: "topic:strategie"
 name: "Strategie"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 24
-kernaussagen: 52
-mit_kernaussagen: 20
+kernaussagen: 54
+mit_kernaussagen: 21
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/strategie.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/strategie.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/strategie.md"
@@ -55,7 +55,9 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Meinung | GxP Talk - Validierung vs. Nachhaltigkeit | 2026-10 | 08:52 | auf die Sekunde | KI wird laut Christoph in Firmen oft als Abkürzung über das Sinnvolle hinaus eingesetzt. | [▶](https://www.youtube.com/watch?v=8emp-Fwo9fU&t=532s) |
 | Meinung | GxP Talk - Validierung vs. Nachhaltigkeit | 2026-10 | 30:24 | auf die Sekunde | KI ist oft die falsche, aber immer die teuerste Möglichkeit, ein Problem zu lösen. | [▶](https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1824s) |
 | Empfehlung | GxP Talk - Validierung vs. Nachhaltigkeit | 2026-10 | 37:30 | auf die Sekunde | Gute Beratung arbeitet die wirklichen Anforderungen heraus und fragt nach dem eigentlichen Schmerz, der gelöst werden soll. | [▶](https://www.youtube.com/watch?v=8emp-Fwo9fU&t=2250s) |
+| Meinung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 06:11 | auf die Sekunde | Für Vitalija Bartusevičiūtė ist das beste Werkzeug dasjenige, das das Kundenproblem löst und Mehrwert bietet, auch wenn es nicht ihr Lieblingswerkzeug ist. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=371s) |
 | Fakt | BI Thinkers Talk nr.81 | 2026-09 | 07:09 | auf die Sekunde | Ein Entscheidungs-Wirk-Raster (Arbeitstitel) soll vor dem Dashboard klären, welche Entscheidung ansteht, welche Handlungsoptionen es gibt und welche Informationen dafür nötig sind. | [▶](https://www.youtube.com/watch?v=QzpefiJPU08&t=429s) |
+| Empfehlung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 31:28 | auf die Sekunde | Im Video wird empfohlen, sich auf das zu lösende Geschäftsproblem zu konzentrieren statt auf das Werkzeug. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1888s) |
 | Meinung | BI Thinkers Talk nr.81 | 2026-09 | 43:24 | auf die Sekunde | Bei nutzungsabhängigen KI-Kosten wird abgewogen werden müssen, ob ein automatisierter Prozess mehr Mehrwert schafft, als er kostet. | [▶](https://www.youtube.com/watch?v=QzpefiJPU08&t=2604s) |
 | Meinung | KI hat mich abgelöst \| Daten-WG Podcast mit Burkhardt Gasber | 2026-08 | 13:15 | auf die Sekunde | Gasber sieht KI als massive Führungsaufgabe: Teams mit Daten sollten aus ihren Silos geholt und zu einer gemeinsamen Datensicht geführt werden. | [▶](https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=795s) |
 | Fakt | KI hat mich abgelöst \| Daten-WG Podcast mit Burkhardt Gasber | 2026-08 | 26:16 | auf die Sekunde | Das Tool hätte als Programmierleistung laut Gasbers Schätzung fünfstellig gekostet; er bewältigte es mit niedrigen vierstelligen Summen für Credits. | [▶](https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1576s) |

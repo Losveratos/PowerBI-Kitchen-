@@ -3,16 +3,16 @@
  "name": "Snowflake",
  "typ": "tool",
  "slug": "snowflake",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/snowflake.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/snowflake.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/snowflake.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/snowflake.json",
- "dokumente_gesamt": 27,
- "kernaussagen_gesamt": 15,
- "mit_kernaussagen": 14,
+ "dokumente_gesamt": 28,
+ "kernaussagen_gesamt": 16,
+ "mit_kernaussagen": 15,
  "aliase": [],
  "einordnung": "Microsoft und Snowflake arbeiten an einem gemeinsamen offenen Standard (im Transkript als Apache Oozie wiedergegeben), um semantische Modelle in beide Richtungen konvertieren zu können. (Stand 2026-10) Mit Snowflake Mirroring lassen sich Snowflake-Datenbanken als Kopie in Fabric einziehen, während eine Databricks-Verbindung per Link wie ein Shortcut funktioniert, ohne die Daten zu kopieren. Die OneLake Table API erlaubt den nativen Zugriff auf Delta- oder Iceberg-Tabellen und ermöglicht die bidirektionale Nutzung mit Snowflake.",
  "nachbarn": [
@@ -44,6 +44,15 @@
    "datei": "power-bi.md"
   },
   {
+   "id": "tool:sql",
+   "name": "SQL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 23,
+   "beleg": "",
+   "datei": "sql.md"
+  },
+  {
    "id": "tool:onelake",
    "name": "OneLake",
    "kantentyp": "ko-vorkommen",
@@ -51,15 +60,6 @@
    "gemeinsame_segmente": 23,
    "beleg": "",
    "datei": "onelake.md"
-  },
-  {
-   "id": "tool:sql",
-   "name": "SQL",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 22,
-   "beleg": "",
-   "datei": "sql.md"
   },
   {
    "id": "tool:directquery",
@@ -170,6 +170,15 @@
    "zeit": "21:01",
    "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1261s",
    "aussage": "Laut Gabi ist die Konvertierung stand jetzt nicht für jede Berechnung möglich, weil der Standard Grenzen hat."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1096,
+   "zeit": "18:16",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1096s",
+   "aussage": "Die OSI-Initiative (Open Semantic Interchange) will eine gemeinsame semantische Schicht für verschiedene Werkzeuge schaffen."
   },
   {
    "typ": "Meinung",
@@ -542,6 +551,21 @@
      "label": "17:08",
      "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1028s",
      "sekunde": 1028
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "17:15",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1035s",
+     "sekunde": 1035
     }
    ]
   },

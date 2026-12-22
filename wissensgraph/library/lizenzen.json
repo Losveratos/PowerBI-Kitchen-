@@ -3,14 +3,14 @@
  "name": "Lizenzen",
  "typ": "thema",
  "slug": "lizenzen",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/lizenzen.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/lizenzen.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/lizenzen.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/lizenzen.json",
- "dokumente_gesamt": 62,
+ "dokumente_gesamt": 63,
  "kernaussagen_gesamt": 49,
  "mit_kernaussagen": 27,
  "aliase": [
@@ -46,7 +46,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 81,
+   "gemeinsame_segmente": 82,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -55,7 +55,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 69,
+   "gemeinsame_segmente": 70,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -150,13 +150,13 @@
    "datei": "sql.md"
   },
   {
-   "id": "tool:copilot",
-   "name": "Copilot",
+   "id": "topic:sicherheit",
+   "name": "Sicherheit",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 23,
    "beleg": "",
-   "datei": "copilot.md"
+   "datei": "sicherheit.md"
   }
  ],
  "kernaussagen": [
@@ -1750,6 +1750,21 @@
      "label": "02:39",
      "url": "https://www.youtube.com/watch?v=RtUiF1J5XEg&t=159s",
      "sekunde": 159
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "27:27",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1647s",
+     "sekunde": 1647
     }
    ]
   },

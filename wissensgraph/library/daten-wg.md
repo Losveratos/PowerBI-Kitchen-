@@ -2,8 +2,8 @@
 id: "topic:daten-wg"
 name: "Daten-WG"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 149
 kernaussagen: 89
@@ -151,8 +151,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [P&L-Treiberbaum: interaktive Demo](https://datenwgknowledgekitchen.com/pnl-treiberbaum-demo.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-treiberbaum-demo.html) |
 | [#008 · Suchst du unsere Tutorials? Hier sind sie!](https://www.youtube.com/watch?v=10jBGN2K52I) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=10jBGN2K52I&t=0s) |
 | [MCP@Daten-WG@SQL Konferenz](https://www.youtube.com/watch?v=l_aHydZyh4s) | 2026-03-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=l_aHydZyh4s&t=0s) |
-| [So #hackst du einen #PowerBI Bericht](https://www.youtube.com/watch?v=UO6SpU-hKRs) | 2025-09-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=UO6SpU-hKRs&t=0s) |
 | [Werbung \| Daten WG Offsite in Dortmund – Power BI Event am 29.10.](https://www.youtube.com/watch?v=H0ENBDQnVcs) | 2025-09-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=H0ENBDQnVcs&t=0s) |
+| [So #hackst du einen #PowerBI Bericht](https://www.youtube.com/watch?v=UO6SpU-hKRs) | 2025-09-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=UO6SpU-hKRs&t=0s) |
 | [Willkommen auf dem Daten-WG Kanal](https://www.youtube.com/watch?v=5atgv1IOijA) | 2025-04-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=5atgv1IOijA&t=0s) |
 | [Wie war die Daten-WG? · Im Gespräch mit Artur König](https://www.youtube.com/watch?v=z4ZeHPzIeeU) | 2025-03-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1s) · [06:26](https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=386s) · [14:51](https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=891s) |
 | [Wie war die Daten-WG 2025? (Teil 1)](https://www.youtube.com/watch?v=aEXtFWW-pmo) | 2025-05-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1s) · [01:40](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=100s) · [16:12](https://www.youtube.com/watch?v=aEXtFWW-pmo&t=972s) |
@@ -162,8 +162,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Länder-Indikatoren-Explorer](https://datenwgknowledgekitchen.com/laender-indikatoren-explorer.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/laender-indikatoren-explorer.html) |
 | [Zwei Zeilen, und Claude baut Bericht und App: dwg als Plugin für Claude Code](https://datenwgknowledgekitchen.com/dwg-plugin-post.html) | 2026-12-11 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-plugin-post.html) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Installieren%20und%20widersprechen) |
 | [IBCS-Berichte in Power BI: Standard statt Bauchgefühl](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=IBCS-Berichte%20in%20Power%20BI%3A%20Standard%20statt%20Bauchgef%C3%BChl%20im%20Reporting) · [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Fazit%3A%20Erst%20die%20Sprache%20vereinbaren%2C%20dann%20die%20Berichte%20bauen) · [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Wie%20das%20konkret%20aussieht%3A%20vier%20Beispiele%20aus%20der%20Praxis) |
-| [dwg cli in short: sketch once, get the report and the app](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=See%20the%20whole%20chain) |
 | [dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Einordnen) |
+| [dwg cli in short: sketch once, get the report and the app](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=See%20the%20whole%20chain) |
 | [Power BI Update Juni 2025](https://www.youtube.com/watch?v=LnNoXBIG7Lc) | 2025-06-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=LnNoXBIG7Lc&t=0s) |
 | [Daten-WG Thinkers Talk n61](https://www.youtube.com/watch?v=KMk1k5uCLZU) | 2025-04-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=KMk1k5uCLZU&t=0s) · [01:34](https://www.youtube.com/watch?v=KMk1k5uCLZU&t=94s) · [07:46](https://www.youtube.com/watch?v=KMk1k5uCLZU&t=466s) |
 | [Was machen die eigentlich? \| Daten-WG Podcast mit Alexander Korn und Lukasz Obst](https://www.youtube.com/watch?v=_C69B0i-QQA) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=_C69B0i-QQA&t=0s) · [10:26](https://www.youtube.com/watch?v=_C69B0i-QQA&t=626s) · [19:05](https://www.youtube.com/watch?v=_C69B0i-QQA&t=1145s) |
@@ -180,8 +180,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Dein erstes Dashboard](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt) · [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt) · [Abschnitt](https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=Wenn%20du%20weitermachen%20willst) |
 | [Security & Deployment of the byDatenWG Visuals](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html) | 2026-10-20 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=01%20%C2%B7%20What%20the%20visuals%20are) · [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=08%20%C2%B7%20Contact%20%26%20status) · [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=dataKitchenGantt) |
 | [Zweite Erde gesucht: 6.470 Planeten im Test](https://datenwgknowledgekitchen.com/zweite-erde-story.html) | 2026-12-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/zweite-erde-story.html) |
-| [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) |
 | [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) |
+| [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) |
 | [Was man in 657 Mails findet](https://datenwgknowledgekitchen.com/newsletter-lupe-post.html) | 2026-11-24 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/newsletter-lupe-post.html#:~:text=Wer%20schreibt) |
 | [P&L Statement byDatenWG: die GuV als Visual](https://datenwgknowledgekitchen.com/pnl-beta-post.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/pnl-beta-post.html) |
 | [Power BI Update April 2026](https://www.youtube.com/watch?v=fbpu8zLG3cc) | 2026-04-01 | kernaussagen+zeitstempel | [04:22](https://www.youtube.com/watch?v=fbpu8zLG3cc&t=262s) |

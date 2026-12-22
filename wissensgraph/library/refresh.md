@@ -2,8 +2,8 @@
 id: "topic:refresh"
 name: "Refresh"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 57
 kernaussagen: 12
@@ -77,11 +77,11 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk Nr.62](https://www.youtube.com/watch?v=Wwvhv8WA2Qc) | 2025-05-01 | kernaussagen+zeitstempel | [46:07](https://www.youtube.com/watch?v=Wwvhv8WA2Qc&t=2767s) · [1:00:53](https://www.youtube.com/watch?v=Wwvhv8WA2Qc&t=3653s) · [1:02:29](https://www.youtube.com/watch?v=Wwvhv8WA2Qc&t=3749s) |
 | [Aus 126 Folgen wird ein Wissensgraph](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Was%20die%20Heuristik%20schon%20kann%2C%20bevor%20ein%20Modell%20dran%20ist) · [Abschnitt](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Und%20wo%20das%20Modell%20dazukommt) |
 | [Power BI Update September 2025](https://www.youtube.com/watch?v=6gQiIbyhWEc) | 2025-09-01 | nur-zeitstempel | [03:49](https://www.youtube.com/watch?v=6gQiIbyhWEc&t=229s) · [04:48](https://www.youtube.com/watch?v=6gQiIbyhWEc&t=288s) |
-| [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html) |
 | [KitchenCoach: Learn Power BI with your own data](https://datenwgknowledgekitchen.com/kitchencoach_en.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html) |
+| [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html) |
 | [dwg cli: Fabric App und Power-BI-Bericht aus einer App-Spec](https://datenwgknowledgekitchen.com/dwg-cli.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=1%20%C2%B7%20Plugin%20f%C3%BCr%20Claude%20Code) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=F%C3%BCnf%20h%C3%A4ufige%20F%C3%A4lle) |
-| [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
 | [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
+| [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
 | [Power BI Update August 2025](https://www.youtube.com/watch?v=jTXo4aEr07o) | 2025-08-01 | nur-zeitstempel | [03:53](https://www.youtube.com/watch?v=jTXo4aEr07o&t=233s) |
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20nur%20im%20Service%20geht) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Refresh-Zeiten) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Publish%20und%20ersten%20Refresh%20abwarten) |
 | [SharePoint direkt in Microsoft Fabric nutzen \| Lakehouse, Direct Lake & Power BI](https://www.youtube.com/watch?v=c-LWoo-O5PQ) | 2026-07-01 | nur-zeitstempel | [08:20](https://www.youtube.com/watch?v=c-LWoo-O5PQ&t=500s) · [16:12](https://www.youtube.com/watch?v=c-LWoo-O5PQ&t=972s) |

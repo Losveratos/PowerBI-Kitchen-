@@ -2,12 +2,12 @@
 id: "topic:datenqualitat"
 name: "Datenqualität"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 21
-kernaussagen: 64
-mit_kernaussagen: 29
+kernaussagen: 65
+mit_kernaussagen: 30
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenqualitat.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenqualitat.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/datenqualitat.md"
@@ -56,6 +56,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Fakt | GxP Talk - Validierung vs. Nachhaltigkeit | 2026-10 | 05:47 | auf die Sekunde | Computersystemvalidierung soll sicherstellen, dass ein Prozess mit reproduzierbarer Qualität von unterschiedlichen Personen ausgeführt werden kann, analog zu Laboranweisungen. | [▶](https://www.youtube.com/watch?v=8emp-Fwo9fU&t=347s) |
 | Meinung | GxP Talk - Validierung vs. Nachhaltigkeit | 2026-10 | 12:05 | auf die Sekunde | KI über alle Daten prüfen zu lassen kann besser sein als Stichproben von etwa 0,5 Prozent. | [▶](https://www.youtube.com/watch?v=8emp-Fwo9fU&t=725s) |
 | Empfehlung | GxP Talk - Validierung vs. Nachhaltigkeit | 2026-10 | 31:03 | auf die Sekunde | Statt jedes Mal ad hoc Daten durch eine KI zu schicken, sollte man KI deterministische, prüfbare Skripte erzeugen lassen. | [▶](https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1863s) |
+| Warnung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 11:16 | auf die Sekunde | Damit die KI-Abfrage mit Genie gute Ergebnisse liefert, müssen gute Daten zugrunde liegen; auf einem Datenchaos funktioniert sie nicht. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=676s) |
 | Empfehlung | BI Thinkers Talk nr.81 | 2026-09 | 11:45 | auf die Sekunde | Die Herkunft der Daten, etwa aus CRM oder ERP, ist oft nicht so einfach wie angenommen und sollte früh im Projekt geklärt und transparent gemacht werden. | [▶](https://www.youtube.com/watch?v=QzpefiJPU08&t=705s) |
 | Empfehlung | BI Thinkers Talk nr.81 | 2026-09 | 23:11 | auf die Sekunde | Bei Entscheidungen hilft die Frage, welche Genauigkeit nötig ist; hängt man einen Preis daran, verlieren Luxuswünsche wie Echtzeit oft an Gewicht. | [▶](https://www.youtube.com/watch?v=QzpefiJPU08&t=1391s) |
 | Warnung | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 07:26 | auf die Sekunde | Beim Import von Navision-Daten muss die Zeitstempel-Datentyp-Korrektur bereits im Bronze-Layer erfolgen, weil reine Zeitwerte sonst zu Fehlern fuehren. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=446s) |

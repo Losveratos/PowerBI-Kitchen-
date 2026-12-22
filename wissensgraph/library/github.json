@@ -3,8 +3,8 @@
  "name": "GitHub",
  "typ": "tool",
  "slug": "github",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/github.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/github.html",
@@ -340,26 +340,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette_en",
-   "titel": "Fabric App Toolchain",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.286,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Read%20on",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette",
    "titel": "Fabric-App-Werkzeugkette",
    "datum": "2026-11-27",
@@ -375,6 +355,26 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Weiterlesen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.286,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Read%20on",
      "sekunde": null
     }
    ]
@@ -495,21 +495,6 @@
    ]
   },
   {
-   "id": "page:kitchencoach",
-   "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
-   "datum": "2026-12-04",
-   "abdeckung": "nur-text",
-   "anteil": 0.167,
-   "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Coach%20laden%2C%20Daten%20anh%C3%A4ngen%2C%20loslegen",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:kitchencoach_en",
    "titel": "KitchenCoach: Learn Power BI with your own data",
    "datum": "2026-12-04",
@@ -520,6 +505,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html#:~:text=Get%20the%20coach%2C%20attach%20data%2C%20start",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:kitchencoach",
+   "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
+   "datum": "2026-12-04",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Coach%20laden%2C%20Daten%20anh%C3%A4ngen%2C%20loslegen",
      "sekunde": null
     }
    ]

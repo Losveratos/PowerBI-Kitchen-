@@ -3,14 +3,14 @@
  "name": "Sicherheit",
  "typ": "thema",
  "slug": "sicherheit",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sicherheit.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sicherheit.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/sicherheit.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/sicherheit.json",
- "dokumente_gesamt": 86,
+ "dokumente_gesamt": 87,
  "kernaussagen_gesamt": 54,
  "mit_kernaussagen": 31,
  "aliase": [
@@ -26,7 +26,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 68,
+   "gemeinsame_segmente": 69,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -44,7 +44,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 62,
+   "gemeinsame_segmente": 63,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -125,7 +125,7 @@
    "name": "Lizenzen",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 22,
+   "gemeinsame_segmente": 23,
    "beleg": "",
    "datei": "lizenzen.md"
   },
@@ -872,21 +872,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-schnellstart",
-   "titel": "ChartKitchen byDatenWG: Schnellstart",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.2,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=02%20%C2%B7%20Weiter%20in%20der%20Dokumentation",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:chartkitchen-schnellstart_en",
    "titel": "ChartKitchen byDatenWG — Quick Start",
    "datum": "2026-07-15",
@@ -897,6 +882,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=02%20%C2%B7%20Continue%20in%20the%20documentation",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-schnellstart",
+   "titel": "ChartKitchen byDatenWG: Schnellstart",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.2,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=02%20%C2%B7%20Weiter%20in%20der%20Dokumentation",
      "sekunde": null
     }
    ]
@@ -1788,6 +1788,21 @@
      "label": "24:41",
      "url": "https://www.youtube.com/watch?v=aEXtFWW-pmo&t=1481s",
      "sekunde": 1481
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "27:27",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1647s",
+     "sekunde": 1647
     }
    ]
   },

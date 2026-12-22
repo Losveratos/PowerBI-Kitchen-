@@ -2,12 +2,12 @@
 id: "tool:semantic-model"
 name: "Semantic Model"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 55
-kernaussagen: 114
-mit_kernaussagen: 44
+dokumente: 56
+kernaussagen: 117
+mit_kernaussagen: 45
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/semantic-model.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/semantic-model.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/semantic-model.md"
@@ -41,7 +41,7 @@ Semantikmodell, Semantic Models, Dataset, Datasets, semantisches Modell
 | [KI](ki.md) | KI setzt-voraus Semantic Model | automatisch extrahiert, Quellenstelle vorhanden | „semantisches Modell, was ein Unternehmen haben“ (Mensch bleiben, wenn Power BI geht, 2025-11) | 46 |
 | [Copilot](copilot.md) | Copilot setzt-voraus Semantic Model | automatisch extrahiert, Quellenstelle vorhanden | „du brauchst ja immer noch die semantischen Modelle“ (Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools, 2026-06) | 13 |
 | [Microsoft Fabric](microsoft-fabric.md) | Semantic Model und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 92 |
-| [Power BI](power-bi.md) | Semantic Model und Power BI im selben Segment | Heuristik, gezählt |  | 86 |
+| [Power BI](power-bi.md) | Semantic Model und Power BI im selben Segment | Heuristik, gezählt |  | 87 |
 | [Reporting](reporting.md) | Semantic Model und Reporting im selben Segment | Heuristik, gezählt |  | 72 |
 | [Workspace](workspace.md) | Semantic Model und Workspace im selben Segment | Heuristik, gezählt |  | 45 |
 | [Visualisierung](visualisierung.md) | Semantic Model und Visualisierung im selben Segment | Heuristik, gezählt |  | 33 |
@@ -60,6 +60,9 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Fakt | BI Thinkers Talk nr.83 | 2026-10 | 19:56 | auf die Sekunde | Microsoft und Snowflake arbeiten an einem gemeinsamen offenen Standard (im Transkript als Apache Oozie wiedergegeben), um semantische Modelle in beide Richtungen konvertieren zu können. | [▶](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1196s) |
 | Warnung | BI Thinkers Talk nr.83 | 2026-10 | 21:01 | auf die Sekunde | Laut Gabi ist die Konvertierung stand jetzt nicht für jede Berechnung möglich, weil der Standard Grenzen hat. | [▶](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1261s) |
 | Fakt | BI Thinkers Talk nr.83 | 2026-10 | 21:46 | auf die Sekunde | Eine Semantic View bringt die Semantik wie eine SQL-Tabelle ins Lakehouse und lässt sich über Shortcuts in andere Lakehouses verknüpfen, sodass ein Direct-Lake-Modell darauf zugreifen kann. | [▶](https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1306s) |
+| Fakt | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 18:16 | auf die Sekunde | Die OSI-Initiative (Open Semantic Interchange) will eine gemeinsame semantische Schicht für verschiedene Werkzeuge schaffen. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1096s) |
+| Fakt | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 18:43 | auf die Sekunde | Metric Views in Databricks sind YAML-Definitionen, in denen sich Metriken und Maße festlegen lassen. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1123s) |
+| Meinung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 24:36 | auf die Sekunde | Metric Views sind nicht in allen Fällen ausreichend, aber für Vitalija Bartusevičiūtė deutlich besser als reines SQL in einfachen Oberflächen. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1476s) |
 | Fakt | Fabric Workload Demo mit Alexander Korn und Lukasz Obst | 2026-08 | 06:49 | auf die Sekunde | Der Model Explorer aus dem Power BI Fixer ist auch im Developer Hub enthalten und zeigt die geladenen semantischen Modelle in einer Ordnerstruktur. | [▶](https://www.youtube.com/watch?v=e50qKdVn-24&t=409s) |
 | Fakt | Fabric Workload Demo mit Alexander Korn und Lukasz Obst | 2026-08 | 19:06 | auf die Sekunde | Aus einem unspezifischen Prompt hat der Agent Hub eigenstaendig ein Notebook, ein Lakehouse, ein Semantic Model und einen Report erstellt, inklusive eines selbst geschriebenen Fabric Clients fuer die Fabric-APIs. | [▶](https://www.youtube.com/watch?v=e50qKdVn-24&t=1146s) |
 | Fakt | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 25:45 | auf die Sekunde | Ein Composite Model, das Kennzahlen aus einem zentralen Modell in ein zweites Direct-Lake-Modell uebernehmen soll, laesst sich nicht einfach als ein Direct-Lake-Modell mit zusaetzlichen Importtabellen bauen, sondern erfordert ein Composite Model ueber beide semantischen Modelle. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=1545s) |
@@ -173,10 +176,10 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
-| [dwg cli in short: sketch once, get the report and the app](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture) |
 | [dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Gleiche%20Zahlen%2C%20gleiches%20Bild) |
-| [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
+| [dwg cli in short: sketch once, get the report and the app](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture) |
 | [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Ablauf) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
+| [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
 | [Fabric Apps on Power BI's Home Turf: Sales and Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20we%20%2Abuilt%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A) |
 | [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20man%20%2Abedenken%20sollte%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20wir%20%2Agebaut%20haben%2A) |
 | [dwg cli: Fabric App und Power-BI-Bericht aus einer App-Spec](https://datenwgknowledgekitchen.com/dwg-cli.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli.html) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=Eine%20Beschreibung%20statt%20zweier%20Handarbeiten) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=Was%20Claude%20mit%20dem%20Plugin%20kann) |
@@ -214,7 +217,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk nr.77](https://www.youtube.com/watch?v=eWfTt93anl4) | 2026-05-01 | kernaussagen+zeitstempel | [46:51](https://www.youtube.com/watch?v=eWfTt93anl4&t=2811s) · [53:05](https://www.youtube.com/watch?v=eWfTt93anl4&t=3185s) |
 | [Daten-WG Deep Dive Financial Reporting - part 5](https://www.youtube.com/watch?v=iymmxuXHh44) | 2025-07-01 | kernaussagen+zeitstempel | [1:00:55](https://www.youtube.com/watch?v=iymmxuXHh44&t=3655s) · [1:02:29](https://www.youtube.com/watch?v=iymmxuXHh44&t=3749s) |
 
-40 von 55 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/semantic-model.json).
+40 von 56 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/semantic-model.json).
 
 ## Hinweise
 

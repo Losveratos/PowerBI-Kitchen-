@@ -2,8 +2,8 @@
 id: "tool:direct-lake"
 name: "Direct Lake"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 43
 kernaussagen: 40

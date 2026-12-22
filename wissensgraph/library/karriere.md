@@ -2,10 +2,10 @@
 id: "topic:karriere"
 name: "Karriere"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 11
+dokumente: 12
 kernaussagen: 17
 mit_kernaussagen: 11
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/karriere.html"
@@ -74,6 +74,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Boring Charts, Better Insights](https://www.youtube.com/watch?v=inko8wG9jlY) | 2025-10-01 | kernaussagen+zeitstempel | [00:36](https://www.youtube.com/watch?v=inko8wG9jlY&t=36s) · [02:21](https://www.youtube.com/watch?v=inko8wG9jlY&t=141s) · [15:37](https://www.youtube.com/watch?v=inko8wG9jlY&t=937s) |
 | [Der unsichtbare Kampf: Interview mit Michael Thomanek](https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html) | 2026-10-25 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html#:~:text=Warum%20dieses%20Buch%20in%20der%20Kitchen%3F) · [Abschnitt](https://datenwgknowledgekitchen.com/der-unsichtbare-kampf-post.html#:~:text=Was%20ich%20f%C3%BCr%20mich%20mitnehme) |
 | [10 Jahre BI für alle? Was Power BI wirklich verändert hat](https://www.youtube.com/watch?v=9wl_PLvgvyc) | 2025-08-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=0s) · [04:00](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=240s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [01:02](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=62s) · [24:29](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1469s) |
 | [Mensch bleiben, wenn Power BI geht](https://www.youtube.com/watch?v=iB4vHRvaErE) | 2025-11-01 | kernaussagen+zeitstempel | [17:06](https://www.youtube.com/watch?v=iB4vHRvaErE&t=1026s) · [30:58](https://www.youtube.com/watch?v=iB4vHRvaErE&t=1858s) · [46:31](https://www.youtube.com/watch?v=iB4vHRvaErE&t=2791s) |
 | [Microsoft Fabric — braucht das wirklich jemand?](https://www.youtube.com/watch?v=mTVeZzshLzE) | — | kernaussagen+zeitstempel | [03:41](https://www.youtube.com/watch?v=mTVeZzshLzE&t=221s) · [10:01](https://www.youtube.com/watch?v=mTVeZzshLzE&t=601s) |
 | [Why Passion Beats Niche](https://www.youtube.com/watch?v=ihi7UiJ_TtQ) | 2025-09-01 | kernaussagen+zeitstempel | [06:12](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=372s) |

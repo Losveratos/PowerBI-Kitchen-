@@ -3,8 +3,8 @@
  "name": "Planung",
  "typ": "thema",
  "slug": "planung",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/planung.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/planung.html",
@@ -867,31 +867,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post_en",
-   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.333,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20we%20%2Abuilt%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Why%20we%20rely%20on%20%2Astandards%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post",
    "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
    "datum": "2026-10-06",
@@ -912,6 +887,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20wir%20auf%20%2AStandards%2A%20setzen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post_en",
+   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20we%20%2Abuilt%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Why%20we%20rely%20on%20%2Astandards%2A",
      "sekunde": null
     }
    ]
@@ -1237,21 +1237,6 @@
    ]
   },
   {
-   "id": "page:kitchencoach",
-   "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
-   "datum": "2026-12-04",
-   "abdeckung": "nur-text",
-   "anteil": 0.167,
-   "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Projekte%20%26%20Stunden",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:kitchencoach_en",
    "titel": "KitchenCoach: Learn Power BI with your own data",
    "datum": "2026-12-04",
@@ -1262,6 +1247,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html#:~:text=Projects%20%26%20Hours",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:kitchencoach",
+   "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
+   "datum": "2026-12-04",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Projekte%20%26%20Stunden",
      "sekunde": null
     }
    ]

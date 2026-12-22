@@ -3,14 +3,14 @@
  "name": "Workspace",
  "typ": "tool",
  "slug": "workspace",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/workspace.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/workspace.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/workspace.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/workspace.json",
- "dokumente_gesamt": 71,
+ "dokumente_gesamt": 72,
  "kernaussagen_gesamt": 30,
  "mit_kernaussagen": 16,
  "aliase": [
@@ -106,7 +106,7 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 40,
+   "gemeinsame_segmente": 41,
    "beleg": "",
    "datei": "sql.md"
   },
@@ -450,31 +450,6 @@
    ]
   },
   {
-   "id": "page:fabscan_en",
-   "titel": "fabscan · Governance checks for Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.414,
-   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20you%20need%20and%20what%20fabscan%20then%20sees",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Coverage%20in%20the%20report",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan",
    "titel": "fabscan: Governance-Prüfung für Fabric Apps",
    "datum": "2026-12-01",
@@ -495,6 +470,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.414,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20you%20need%20and%20what%20fabscan%20then%20sees",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Coverage%20in%20the%20report",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
      "sekunde": null
     }
    ]
@@ -575,31 +575,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post_en",
-   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.333,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20we%20%2Abuilt%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post",
    "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
    "datum": "2026-10-06",
@@ -620,6 +595,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Git%3A%20ein%20sauberer%20Workflow%2C%20%2Aauch%20ohne%20offiziellen%20Support%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post_en",
+   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20we%20%2Abuilt%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A",
      "sekunde": null
     }
    ]
@@ -830,21 +830,6 @@
    ]
   },
   {
-   "id": "page:kitchencoach",
-   "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
-   "datum": "2026-12-04",
-   "abdeckung": "nur-text",
-   "anteil": 0.167,
-   "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:kitchencoach_en",
    "titel": "KitchenCoach: Learn Power BI with your own data",
    "datum": "2026-12-04",
@@ -855,6 +840,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:kitchencoach",
+   "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
+   "datum": "2026-12-04",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
      "sekunde": null
     }
    ]
@@ -1681,6 +1681,21 @@
      "label": "1:10:37",
      "url": "https://www.youtube.com/watch?v=Wwvhv8WA2Qc&t=4237s",
      "sekunde": 4237
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "15:46",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=946s",
+     "sekunde": 946
     }
    ]
   },

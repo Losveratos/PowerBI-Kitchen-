@@ -2,10 +2,10 @@
 id: "tool:data-pipeline"
 name: "Data Pipeline"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 10
+dokumente: 11
 kernaussagen: 20
 mit_kernaussagen: 13
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/data-pipeline.html"
@@ -43,8 +43,8 @@ Pipelines, Data Factory, Pipeline
 | [OneLake](onelake.md) | Data Pipeline und OneLake im selben Segment | Heuristik, gezählt |  | 24 |
 | [Reporting](reporting.md) | Data Pipeline und Reporting im selben Segment | Heuristik, gezählt |  | 23 |
 | [Fabric Capacity](fabric-capacity.md) | Data Pipeline und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 22 |
+| [Azure](azure.md) | Data Pipeline und Azure im selben Segment | Heuristik, gezählt |  | 18 |
 | [Direct Lake](direct-lake.md) | Data Pipeline und Direct Lake im selben Segment | Heuristik, gezählt |  | 18 |
-| [Azure](azure.md) | Data Pipeline und Azure im selben Segment | Heuristik, gezählt |  | 17 |
 
 ## Kernaussagen
 
@@ -83,6 +83,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Daten-WG Deep Dive Financial Reporting](https://www.youtube.com/watch?v=TYmKrreMO3I) | 2025-05-01 | kernaussagen+zeitstempel | [44:08](https://www.youtube.com/watch?v=TYmKrreMO3I&t=2648s) · [45:48](https://www.youtube.com/watch?v=TYmKrreMO3I&t=2748s) · [52:11](https://www.youtube.com/watch?v=TYmKrreMO3I&t=3131s) |
 | [Fabric & Power BI Quarterly · 2025 Q4](https://www.youtube.com/watch?v=9TsHkV8sIRo) | — | kernaussagen+zeitstempel | [27:23](https://www.youtube.com/watch?v=9TsHkV8sIRo&t=1643s) · [30:41](https://www.youtube.com/watch?v=9TsHkV8sIRo&t=1841s) · [49:49](https://www.youtube.com/watch?v=9TsHkV8sIRo&t=2989s) |
 | [Fabric & Power BI Quarterly · 2026-3](https://www.youtube.com/watch?v=PW6MP-SDmRk) | — | kernaussagen+zeitstempel | [39:46](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2386s) · [47:55](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2875s) · [49:42](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2982s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [01:02](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=62s) · [05:39](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=339s) |
 | [Realtalk zu Self Service mit Power BI](https://www.youtube.com/watch?v=27rC2zefFOU) | 2024-02-01 | kernaussagen+zeitstempel | [20:05](https://www.youtube.com/watch?v=27rC2zefFOU&t=1205s) |
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Wie%20es%20funktioniert) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Auto-Binding) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Apps%2C%20Pipelines%20und%20Git%20im%20Alltag) |
 | [Fabric & Power BI Quarterly · 2026-1](https://www.youtube.com/watch?v=TYp5xCAU2AU) | 2026-01-01 | kernaussagen+zeitstempel | [31:33](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=1893s) · [50:46](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=3046s) |

@@ -2,12 +2,12 @@
 id: "tool:warehouse"
 name: "Warehouse"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 55
-kernaussagen: 44
-mit_kernaussagen: 22
+kernaussagen: 45
+mit_kernaussagen: 23
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/warehouse.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/warehouse.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/warehouse.md"
@@ -37,6 +37,7 @@ Data Warehouse, DWH, Datawarehouse, Data Warehousing
 | [Lakehouse](lakehouse.md) | Warehouse setzt-voraus Lakehouse | automatisch extrahiert, Quellenstelle vorhanden | „mussten wir effektiv die Lake Houses replizieren, Shortcuts in diesen Lake Houses reinsetzen und dann vom Warehouse über fully qualified Links dieser Lakees anziehen“ (600 SQL-Tabellen in Fabric) | 89 |
 | [Lakehouse](lakehouse.md) | Lakehouse gegensatz Warehouse | automatisch extrahiert, Quellenstelle vorhanden | „Beim Data Warehouse ist man hingegen auf SQL beschränkt“ (Starting with Microsft Fabric the Skills you need, 2024-08) | 89 |
 | [Data Vault](data-vault.md) | Data Vault teil-von Warehouse | automatisch extrahiert, Quellenstelle vorhanden | „Data Volt ist das Data Warehouse, wo wirklich Warehousing und Delivery komplett werden“ (Mythos Data Vault und richtig große Modelle, 2025-07) | 4 |
+| [SQL Server](sql-server.md) | Warehouse gegensatz SQL Server | automatisch extrahiert, Quellenstelle vorhanden | „hat einen Akzent Anders als "SQL" Server.“ (Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė, 2026-09) | 17 |
 | [Microsoft Fabric](microsoft-fabric.md) | Warehouse und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 105 |
 | [Power BI](power-bi.md) | Warehouse und Power BI im selben Segment | Heuristik, gezählt |  | 84 |
 | [SQL](sql.md) | Warehouse und SQL im selben Segment | Heuristik, gezählt |  | 59 |
@@ -45,7 +46,6 @@ Data Warehouse, DWH, Datawarehouse, Data Warehousing
 | [Dataflow](dataflow.md) | Warehouse und Dataflow im selben Segment | Heuristik, gezählt |  | 34 |
 | [Data Pipeline](data-pipeline.md) | Warehouse und Data Pipeline im selben Segment | Heuristik, gezählt |  | 34 |
 | [Workspace](workspace.md) | Warehouse und Workspace im selben Segment | Heuristik, gezählt |  | 33 |
-| [Notebook](notebook.md) | Warehouse und Notebook im selben Segment | Heuristik, gezählt |  | 29 |
 
 ## Kernaussagen
 
@@ -54,6 +54,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
 | Fakt | #015 · Daten in Power BI eingeben und speichern? So geht Writeback! | 2026-10 | 00:10 | auf die Sekunde | Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt. | [▶](https://www.youtube.com/watch?v=d1RaD9wZRCM&t=10s) |
+| Warnung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 20:01 | auf die Sekunde | Das Fabric Warehouse nutzt einen anderen SQL-Dialekt als SQL Server, sodass selbst einfache Anweisungen dort scheitern können. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1201s) |
 | Fakt | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 06:59 | auf die Sekunde | In diesem Kundenprojekt wurde die Bronze-Schicht bewusst als Lakehouse aufgebaut, ab Silber und Gold aber mit Warehouses gearbeitet, weil sich der Kunde mit Stored Procedures und Views sicherer fuehlt. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=419s) |
 | Meinung | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 11:57 | auf die Sekunde | Bei einem Warehouse sind viele Optimierungen, die man sonst in Notebooks oder im Lake selbst umsetzen muesste, bereits managed abgenommen, was weniger Freiheit, aber auch weniger Risiko fuer die Kapazitaet bedeutet. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=717s) |
 | Fakt | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 12:40 | auf die Sekunde | Bei einem groesseren SAP-Konzernprojekt wurden Bronze und Silber als Warehouse aufgebaut, weil das Pipeline-Feature zum Refresh der SQL-Endpunkt-Metadaten damals noch nicht existierte. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=760s) |
@@ -116,8 +117,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Fabric & Power BI Quarterly · 2025 Q3](https://www.youtube.com/watch?v=lZvpCBMKASM) | — | kernaussagen+zeitstempel | [03:02](https://www.youtube.com/watch?v=lZvpCBMKASM&t=182s) · [04:43](https://www.youtube.com/watch?v=lZvpCBMKASM&t=283s) · [33:41](https://www.youtube.com/watch?v=lZvpCBMKASM&t=2021s) |
 | [Power BI vs. Qlik](https://www.youtube.com/watch?v=vd1r02bj9Qk) | 2026-01-01 | kernaussagen+zeitstempel | [05:10](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=310s) · [07:12](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=432s) · [23:07](https://www.youtube.com/watch?v=vd1r02bj9Qk&t=1387s) |
 | [Microsoft Fabric — braucht das wirklich jemand?](https://www.youtube.com/watch?v=mTVeZzshLzE) | — | kernaussagen+zeitstempel | [10:01](https://www.youtube.com/watch?v=mTVeZzshLzE&t=601s) · [21:24](https://www.youtube.com/watch?v=mTVeZzshLzE&t=1284s) · [36:01](https://www.youtube.com/watch?v=mTVeZzshLzE&t=2161s) |
-| [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
 | [Fabric-App-Werkzeugkette](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge) |
+| [Fabric App Toolchain](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html) | 2026-11-27 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools) |
 | [Power BI Update August 2025](https://www.youtube.com/watch?v=jTXo4aEr07o) | 2025-08-01 | nur-zeitstempel | [01:21](https://www.youtube.com/watch?v=jTXo4aEr07o&t=81s) |
 | [Was wir von Iron Man für Datenprojekte lernen können (data:unplugged Vortrag)](https://www.youtube.com/watch?v=qVZhboahaDE) | 2025-04-01 | nur-zeitstempel | [06:36](https://www.youtube.com/watch?v=qVZhboahaDE&t=396s) |
 | [Starting with Microsft Fabric the Skills you need](https://www.youtube.com/watch?v=m3xNYfVih0Q) | 2024-08-01 | kernaussagen+zeitstempel | [03:18](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=198s) · [32:03](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1923s) · [46:32](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2792s) |

@@ -3,16 +3,16 @@
  "name": "Spark",
  "typ": "tool",
  "slug": "spark",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/spark.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/spark.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/spark.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/spark.json",
- "dokumente_gesamt": 14,
- "kernaussagen_gesamt": 7,
- "mit_kernaussagen": 4,
+ "dokumente_gesamt": 15,
+ "kernaussagen_gesamt": 8,
+ "mit_kernaussagen": 5,
  "aliase": [
   "PySpark"
  ],
@@ -28,11 +28,20 @@
    "datei": "copilot.md"
   },
   {
+   "id": "tool:databricks",
+   "name": "Databricks",
+   "kantentyp": "teil-von",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 3,
+   "beleg": "Der kommerzielle Aspekt von Spark, weil Spark ist die Technologie",
+   "datei": "databricks.md"
+  },
+  {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 40,
+   "gemeinsame_segmente": 42,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -41,7 +50,7 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 32,
+   "gemeinsame_segmente": 35,
    "beleg": "",
    "datei": "sql.md"
   },
@@ -143,15 +152,6 @@
    "gemeinsame_segmente": 15,
    "beleg": "",
    "datei": "refresh.md"
-  },
-  {
-   "id": "tool:data-pipeline",
-   "name": "Data Pipeline",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 15,
-   "beleg": "",
-   "datei": "data-pipeline.md"
   }
  ],
  "kernaussagen": [
@@ -163,6 +163,15 @@
    "zeit": "1:00:19",
    "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=3619s",
    "aussage": "Nach einer gemeinsamen Spark-Schulung stellt ein Gastgeber fest, dass man in Fabric nicht in allen Bereichen Experte sein kann: Zero-to-One gelingt, die Optimierung der Spark-Performance dagegen nicht allein."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 524,
+   "zeit": "08:44",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=524s",
+   "aussage": "Databricks wird im Video als kommerzielle Variante von Spark beschrieben, die hauptsächlich für Transformationen in großem Maßstab, Data Science und Analysen genutzt wird."
   },
   {
    "typ": "Fakt",
@@ -282,6 +291,31 @@
      "label": "29:15",
      "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=1755s",
      "sekunde": 1755
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.12,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "08:06",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=486s",
+     "sekunde": 486
+    },
+    {
+     "label": "19:44",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1184s",
+     "sekunde": 1184
+    },
+    {
+     "label": "31:30",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1890s",
+     "sekunde": 1890
     }
    ]
   },

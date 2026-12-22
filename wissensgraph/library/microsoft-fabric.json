@@ -3,16 +3,16 @@
  "name": "Microsoft Fabric",
  "typ": "tool",
  "slug": "microsoft-fabric",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/microsoft-fabric.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/microsoft-fabric.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/microsoft-fabric.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/microsoft-fabric.json",
- "dokumente_gesamt": 137,
- "kernaussagen_gesamt": 237,
- "mit_kernaussagen": 60,
+ "dokumente_gesamt": 138,
+ "kernaussagen_gesamt": 238,
+ "mit_kernaussagen": 61,
  "aliase": [
   "Fabric",
   "Fabrik"
@@ -51,7 +51,7 @@
    "name": "Power BI",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 397,
+   "gemeinsame_segmente": 398,
    "beleg": "irgendwann wird man bei Power VII in die Fabric wandern",
    "datei": "power-bi.md"
   },
@@ -78,7 +78,7 @@
    "name": "Python",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 38,
+   "gemeinsame_segmente": 40,
    "beleg": "Fabric bietet die Möglichkeit z.B. Python Code auszuführen und darüber kann ich z.B. relativ einfach Internetseiten auslesen.",
    "datei": "python.md"
   },
@@ -150,7 +150,7 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 116,
+   "gemeinsame_segmente": 118,
    "beleg": "",
    "datei": "sql.md"
   }
@@ -254,6 +254,15 @@
    "zeit": "58:51",
    "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=3531s",
    "aussage": "In der Runde wird berichtet, in Barcelona sei verkündet worden, dass die SQL-Datenbank auch in Pro zu haben sein soll; das ist aufgeschnappt und nicht belegt."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1201,
+   "zeit": "20:01",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1201s",
+   "aussage": "Das Fabric Warehouse nutzt einen anderen SQL-Dialekt als SQL Server, sodass selbst einfache Anweisungen dort scheitern können."
   },
   {
    "typ": "Fakt",
@@ -2377,31 +2386,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post_en",
-   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.917,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20we%20%2Abuilt%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post",
    "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
    "datum": "2026-10-06",
@@ -2427,26 +2411,26 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette_en",
-   "titel": "Fabric App Toolchain",
-   "datum": "2026-11-27",
+   "id": "page:fabric-apps-controlling-post_en",
+   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
+   "datum": "2026-10-06",
    "abdeckung": "nur-text",
-   "anteil": 0.857,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "anteil": 0.917,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Read%20on",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20we%20%2Abuilt%2A",
      "sekunde": null
     }
    ]
@@ -2472,6 +2456,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.857,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Read%20on",
      "sekunde": null
     }
    ]
@@ -2527,31 +2536,6 @@
    ]
   },
   {
-   "id": "page:dwg-cli-einstieg_en",
-   "titel": "dwg cli in short: sketch once, get the report and the app",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.8,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=See%20the%20whole%20chain",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli-einstieg",
    "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
    "datum": "2026-12-09",
@@ -2572,6 +2556,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Einordnen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli-einstieg_en",
+   "titel": "dwg cli in short: sketch once, get the report and the app",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.8,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=See%20the%20whole%20chain",
      "sekunde": null
     }
    ]
@@ -2677,31 +2686,6 @@
    ]
   },
   {
-   "id": "page:fabscan_en",
-   "titel": "fabscan · Governance checks for Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.621,
-   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Command%20line",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan",
    "titel": "fabscan: Governance-Prüfung für Fabric Apps",
    "datum": "2026-12-01",
@@ -2722,6 +2706,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Kommandozeile",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.621,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Command%20line",
      "sekunde": null
     }
    ]
@@ -3922,6 +3931,31 @@
    ]
   },
   {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.2,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "00:00",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=0s",
+     "sekunde": 0
+    },
+    {
+     "label": "18:50",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1130s",
+     "sekunde": 1130
+    },
+    {
+     "label": "19:44",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1184s",
+     "sekunde": 1184
+    }
+   ]
+  },
+  {
    "id": "yt:GWCHNmLs72M",
    "titel": "Power BI Update August 2026",
    "datum": "2026-08-01",
@@ -5082,21 +5116,6 @@
    ]
   },
   {
-   "id": "page:pnl-doku",
-   "titel": "P&L Statement byDatenWG: Doku",
-   "datum": "2026-10-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.006,
-   "url": "https://datenwgknowledgekitchen.com/pnl-doku.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=12%20%C2%B7%20Versionshinweis%201.12.0.0",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:pnl-doku_en",
    "titel": "P&L Statement byDatenWG — Documentation",
    "datum": "2026-10-15",
@@ -5112,21 +5131,27 @@
    ]
   },
   {
+   "id": "page:pnl-doku",
+   "titel": "P&L Statement byDatenWG: Doku",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.006,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=12%20%C2%B7%20Versionshinweis%201.12.0.0",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:WoL_n4zHoF8",
    "titel": "3 Jahre Fabric und 11 Dinge, die ich gelernt habe | Daten-WG Podcast mit Artur König",
    "datum": "2026-12-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=WoL_n4zHoF8",
-   "sprungmarken": []
-  },
-  {
-   "id": "yt:0QZD26KPBcU",
-   "titel": "Fabric & Power BI Quarterly · 2026-4",
-   "datum": "2026-10-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=0QZD26KPBcU",
    "sprungmarken": []
   },
   {
@@ -5139,6 +5164,15 @@
    "sprungmarken": []
   },
   {
+   "id": "yt:0QZD26KPBcU",
+   "titel": "Fabric & Power BI Quarterly · 2026-4",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=0QZD26KPBcU",
+   "sprungmarken": []
+  },
+  {
    "id": "yt:L8-LEDMLwJA",
    "titel": "Davon träumen KI-Agenten | Daten-WG Podcast mit Simon Harrer",
    "datum": "2026-09-01",
@@ -5148,21 +5182,21 @@
    "sprungmarken": []
   },
   {
-   "id": "yt:MmPs7IH0nBE",
-   "titel": "Fabric Planning Hands-On (3)",
-   "datum": "2026-05-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=MmPs7IH0nBE",
-   "sprungmarken": []
-  },
-  {
    "id": "yt:mIQU6gtnwoA",
    "titel": "Fabric Planning Hands-On (2)",
    "datum": "2026-05-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=mIQU6gtnwoA",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:MmPs7IH0nBE",
+   "titel": "Fabric Planning Hands-On (3)",
+   "datum": "2026-05-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=MmPs7IH0nBE",
    "sprungmarken": []
   },
   {

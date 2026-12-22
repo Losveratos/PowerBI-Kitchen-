@@ -3,16 +3,16 @@
  "name": "Metadaten",
  "typ": "thema",
  "slug": "metadaten",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/metadaten.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/metadaten.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/metadaten.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/metadaten.json",
  "dokumente_gesamt": 36,
- "kernaussagen_gesamt": 36,
- "mit_kernaussagen": 16,
+ "kernaussagen_gesamt": 37,
+ "mit_kernaussagen": 17,
  "aliase": [
   "Metadata",
   "Meta-Daten"
@@ -51,7 +51,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 15,
+   "gemeinsame_segmente": 16,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -156,6 +156,15 @@
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Empfehlung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 819,
+   "zeit": "13:39",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=819s",
+   "aussage": "Für Genie sollten Spaltenbeschreibungen und Synonyme gepflegt werden, die der Sprache der Endnutzer entsprechen."
+  },
   {
    "typ": "Meinung",
    "dokument": "BI Thinkers Talk nr.81",
@@ -678,6 +687,26 @@
    ]
   },
   {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.08,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "12:10",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=730s",
+     "sekunde": 730
+    },
+    {
+     "label": "12:56",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=776s",
+     "sekunde": 776
+    }
+   ]
+  },
+  {
    "id": "page:fabric_einsteiger_guide_v1",
    "titel": "Microsoft Fabric End-to-End",
    "datum": "2026-07-15",
@@ -1066,15 +1095,6 @@
      "sekunde": null
     }
    ]
-  },
-  {
-   "id": "yt:E9kgWtTmwdE",
-   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
-   "datum": "2026-09-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
-   "sprungmarken": []
   },
   {
    "id": "yt:L8-LEDMLwJA",

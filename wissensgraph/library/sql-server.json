@@ -3,16 +3,16 @@
  "name": "SQL Server",
  "typ": "tool",
  "slug": "sql-server",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql-server.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql-server.json",
- "dokumente_gesamt": 14,
- "kernaussagen_gesamt": 6,
- "mit_kernaussagen": 5,
+ "dokumente_gesamt": 15,
+ "kernaussagen_gesamt": 7,
+ "mit_kernaussagen": 6,
  "aliase": [
   "T-SQL",
   "MSSQL"
@@ -20,11 +20,20 @@
  "einordnung": "Im SSIS-Datenfluss wird über eine Quelle eine SQL-Datenbank verbunden und darüber ausgewählt, welche Tabelle und Spalten geladen werden. (Stand 2025-12) Ein Tabular-Modell im SQL Server der Standard Edition ist auf 16 GB Arbeitsspeicher begrenzt, was bei Überschreitung ein Enterprise-Lizenzthema auslöst. (Stand 2026-01) Ein selbstgeschriebenes Python-Skript exportiert SQL-Server-Tabellen als Delta-Parquet-Dateien direkt in den OneLake-Speicher, wo sie sofort als Tabelle über den SQL-Endpunkt verfügbar sind. (Stand 2025-07)",
  "nachbarn": [
   {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 17,
+   "beleg": "hat einen Akzent Anders als \"SQL\" Server.",
+   "datei": "warehouse.md"
+  },
+  {
    "id": "tool:sql",
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 52,
+   "gemeinsame_segmente": 53,
    "beleg": "",
    "datei": "sql.md"
   },
@@ -33,18 +42,9 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 21,
+   "gemeinsame_segmente": 22,
    "beleg": "",
    "datei": "microsoft-fabric.md"
-  },
-  {
-   "id": "tool:warehouse",
-   "name": "Warehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 17,
-   "beleg": "",
-   "datei": "warehouse.md"
   },
   {
    "id": "tool:lakehouse",
@@ -101,6 +101,15 @@
    "datei": "power-query.md"
   },
   {
+   "id": "tool:spark",
+   "name": "Spark",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "spark.md"
+  },
+  {
    "id": "topic:echtzeit",
    "name": "Echtzeit",
    "kantentyp": "ko-vorkommen",
@@ -128,15 +137,6 @@
    "datei": "delta-lake.md"
   },
   {
-   "id": "tool:spark",
-   "name": "Spark",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "spark.md"
-  },
-  {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
@@ -156,6 +156,15 @@
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1201,
+   "zeit": "20:01",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1201s",
+   "aussage": "Das Fabric Warehouse nutzt einen anderen SQL-Dialekt als SQL Server, sodass selbst einfache Anweisungen dort scheitern können."
+  },
   {
    "typ": "Fakt",
    "dokument": "Denken in Tabellen",
@@ -384,6 +393,21 @@
      "label": "33:13",
      "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1993s",
      "sekunde": 1993
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "19:44",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1184s",
+     "sekunde": 1184
     }
    ]
   },

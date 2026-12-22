@@ -2,12 +2,12 @@
 id: "topic:datenmodellierung"
 name: "Datenmodellierung"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 104
-kernaussagen: 170
-mit_kernaussagen: 50
+kernaussagen: 172
+mit_kernaussagen: 51
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenmodellierung.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenmodellierung.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/datenmodellierung.md"
@@ -54,6 +54,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Fakt | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 16:55 | auf die Sekunde | Für das Chatten mit Daten wird von manchen empfohlen, statt eines Sternschemas große flache Tabellen zu verwenden, weil die KI diese besser verstehe. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1015s) |
+| Meinung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 17:49 | auf die Sekunde | Vitalija Bartusevičiūtė hält es für möglich, dass das Sternschema mit KI künftig nicht mehr der ideale Weg ist und sich Best Practices ändern. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1069s) |
 | Empfehlung | BI Thinkers Talk nr.82 | 2026-09 | 44:07 | auf die Sekunde | Bei Planungs-Frontends sollte der eigentliche Wert in der Datenbank liegen, damit das Frontend jederzeit austauschbar bleibt. | [▶](https://www.youtube.com/watch?v=xVdorwCzKI8&t=2647s) |
 | Fakt | BI Thinkers Talk nr.81 | 2026-09 | 1:00:07 | auf die Sekunde | Power Table erzwingt im Beispiel einen eindeutigen Primärschlüssel, hier die Kategorie, damit klar ist, welche Zeile überschrieben wird. | [▶](https://www.youtube.com/watch?v=QzpefiJPU08&t=3607s) |
 | Fakt | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 06:59 | auf die Sekunde | In diesem Kundenprojekt wurde die Bronze-Schicht bewusst als Lakehouse aufgebaut, ab Silber und Gold aber mit Warehouses gearbeitet, weil sich der Kunde mit Stored Procedures und Views sicherer fuehlt. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=419s) |
@@ -244,10 +246,10 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Microsoft Power BI Einführung \| Florian Wiefel \| Hans-Ulrik Harnisch \| M365 Summit Mai 2022](https://www.youtube.com/watch?v=Z8vpSSOmG24) | 2022-06-01 | kernaussagen+zeitstempel | [18:05](https://www.youtube.com/watch?v=Z8vpSSOmG24&t=1085s) · [21:06](https://www.youtube.com/watch?v=Z8vpSSOmG24&t=1266s) · [24:07](https://www.youtube.com/watch?v=Z8vpSSOmG24&t=1447s) |
 | [Metadaten als Superkraft](https://www.youtube.com/watch?v=UUlPoJOhco8) | — | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=UUlPoJOhco8&t=1s) · [15:47](https://www.youtube.com/watch?v=UUlPoJOhco8&t=947s) · [21:03](https://www.youtube.com/watch?v=UUlPoJOhco8&t=1263s) |
 | [TMDL Magie: Multi Parameter Tabelle - Feldparameter Next Level! \| Power BI Tutorial](https://www.youtube.com/watch?v=sShNdgnHjr4) | 2025-10-01 | nur-zeitstempel | [03:36](https://www.youtube.com/watch?v=sShNdgnHjr4&t=216s) · [06:42](https://www.youtube.com/watch?v=sShNdgnHjr4&t=402s) |
-| [dwg cli in short: sketch once, get the report and the app](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg) |
 | [dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Mit%20dwg) |
-| [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=F%C3%BCr%20KI-Agenten%3A%20der%20Agent-Guide) |
+| [dwg cli in short: sketch once, get the report and the app](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html) | 2026-12-09 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg) |
 | [ChartKitchen byDatenWG — Quick Start](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide) |
+| [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=F%C3%BCr%20KI-Agenten%3A%20der%20Agent-Guide) |
 | [Analytics Speed Challenge \| Power BI vs. IBM Cognos Analytics](https://www.youtube.com/watch?v=g2Fijpqwcvw) | 2025-11-01 | nur-zeitstempel | [06:17](https://www.youtube.com/watch?v=g2Fijpqwcvw&t=377s) |
 | [Power BI Update Juni 2025](https://www.youtube.com/watch?v=LnNoXBIG7Lc) | 2025-06-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=LnNoXBIG7Lc&t=0s) |
 | [Starting with Microsft Fabric the Skills you need](https://www.youtube.com/watch?v=m3xNYfVih0Q) | 2024-08-01 | kernaussagen+zeitstempel | [35:12](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2112s) · [36:48](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2208s) · [38:43](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2323s) |

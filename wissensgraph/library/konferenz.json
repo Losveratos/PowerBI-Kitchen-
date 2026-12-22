@@ -3,14 +3,14 @@
  "name": "Konferenz",
  "typ": "thema",
  "slug": "konferenz",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/konferenz.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/konferenz.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/konferenz.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/konferenz.json",
- "dokumente_gesamt": 42,
+ "dokumente_gesamt": 43,
  "kernaussagen_gesamt": 87,
  "mit_kernaussagen": 19,
  "aliase": [
@@ -75,7 +75,7 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 10,
    "beleg": "",
    "datei": "sql.md"
   },
@@ -1518,6 +1518,21 @@
    ]
   },
   {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "14:14",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=854s",
+     "sekunde": 854
+    }
+   ]
+  },
+  {
    "id": "yt:6WhWLcuFvZE",
    "titel": "Prinzipien oder Paragrafen",
    "datum": "2026-02-01",
@@ -1697,21 +1712,21 @@
    "sprungmarken": []
   },
   {
-   "id": "yt:0QZD26KPBcU",
-   "titel": "Fabric & Power BI Quarterly · 2026-4",
-   "datum": "2026-10-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=0QZD26KPBcU",
-   "sprungmarken": []
-  },
-  {
    "id": "yt:3V9DQwfm0GA",
    "titel": "Power BI Update September 2026",
    "datum": "2026-10-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=3V9DQwfm0GA",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:0QZD26KPBcU",
+   "titel": "Fabric & Power BI Quarterly · 2026-4",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=0QZD26KPBcU",
    "sprungmarken": []
   }
  ],

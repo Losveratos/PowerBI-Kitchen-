@@ -3,16 +3,16 @@
  "name": "Import Mode",
  "typ": "tool",
  "slug": "import-mode",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/import-mode.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/import-mode.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/import-mode.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/import-mode.json",
  "dokumente_gesamt": 15,
- "kernaussagen_gesamt": 19,
- "mit_kernaussagen": 13,
+ "kernaussagen_gesamt": 20,
+ "mit_kernaussagen": 14,
  "aliase": [
   "Importmodus",
   "Import-Modus"
@@ -47,6 +47,15 @@
    "datei": "direct-lake.md"
   },
   {
+   "id": "tool:directquery",
+   "name": "DirectQuery",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 7,
+   "beleg": "Direkte Anfrage schlecht. Sie sollten den Modus verwenden Importieren.",
+   "datei": "directquery.md"
+  },
+  {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
@@ -54,15 +63,6 @@
    "gemeinsame_segmente": 9,
    "beleg": "",
    "datei": "power-bi.md"
-  },
-  {
-   "id": "tool:directquery",
-   "name": "DirectQuery",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
-   "beleg": "",
-   "datei": "directquery.md"
   },
   {
    "id": "topic:refresh",
@@ -156,6 +156,15 @@
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1705,
+   "zeit": "28:25",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1705s",
+   "aussage": "In Kundenprojekten, in denen Power BI wegen der Governance in Unity Catalog nur per DirectQuery auf Databricks zugreifen darf, wird es als sehr langsam empfunden, weshalb Vitalija Bartusevičiūtė dort zum Import-Modus rät."
+  },
   {
    "typ": "Fakt",
    "dokument": "Daten-WG Life-Update | Fabric Architekturen",

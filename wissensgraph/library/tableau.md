@@ -2,10 +2,10 @@
 id: "tool:tableau"
 name: "Tableau"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 18
+dokumente: 19
 kernaussagen: 4
 mit_kernaussagen: 4
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/tableau.html"
@@ -27,16 +27,16 @@ Keine weiteren Schreibweisen hinterlegt.
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Power BI](power-bi.md) | Power BI gegensatz Tableau | automatisch extrahiert, Quellenstelle vorhanden | „Tableau war damals einfach zu teuer“ (10 Jahre BI für alle? Was Power BI wirklich verändert hat, 2025-08) | 17 |
-| [Power BI](power-bi.md) | Tableau gegensatz Power BI | automatisch extrahiert, Quellenstelle vorhanden | „das war für mich viel einfacher, das war irgendwie Microsoft Kosmos, das war leichter zu lernen und so bin ich zu Power BI gekommen“ (10 Jahre Power BI, 2025-07) | 17 |
+| [Power BI](power-bi.md) | Power BI gegensatz Tableau | automatisch extrahiert, Quellenstelle vorhanden | „Tableau war damals einfach zu teuer“ (10 Jahre BI für alle? Was Power BI wirklich verändert hat, 2025-08) | 18 |
+| [Power BI](power-bi.md) | Tableau gegensatz Power BI | automatisch extrahiert, Quellenstelle vorhanden | „das war für mich viel einfacher, das war irgendwie Microsoft Kosmos, das war leichter zu lernen und so bin ich zu Power BI gekommen“ (10 Jahre Power BI, 2025-07) | 18 |
 | [Visualisierung](visualisierung.md) | Tableau und Visualisierung im selben Segment | Heuristik, gezählt |  | 7 |
 | [KI](ki.md) | Tableau und KI im selben Segment | Heuristik, gezählt |  | 5 |
 | [Excel](excel.md) | Tableau und Excel im selben Segment | Heuristik, gezählt |  | 5 |
 | [Datenmodellierung](datenmodellierung.md) | Tableau und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 4 |
 | [Schulung](schulung.md) | Tableau und Schulung im selben Segment | Heuristik, gezählt |  | 4 |
+| [SQL](sql.md) | Tableau und SQL im selben Segment | Heuristik, gezählt |  | 4 |
 | [Reporting](reporting.md) | Tableau und Reporting im selben Segment | Heuristik, gezählt |  | 3 |
 | [SAP](sap.md) | Tableau und SAP im selben Segment | Heuristik, gezählt |  | 3 |
-| [SQL](sql.md) | Tableau und SQL im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
 
@@ -61,6 +61,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk nr.69](https://www.youtube.com/watch?v=r416vanitYw) | 2025-11-01 | kernaussagen+zeitstempel | [1:06:37](https://www.youtube.com/watch?v=r416vanitYw&t=3997s) · [1:08:11](https://www.youtube.com/watch?v=r416vanitYw&t=4091s) |
 | [Daten-WG Deep Dive: AI on top of BI](https://www.youtube.com/watch?v=HXAP16trRc8) | 2025-07-01 | nur-text | [Abschnitt](https://www.youtube.com/watch?v=HXAP16trRc8) · [Abschnitt](https://www.youtube.com/watch?v=HXAP16trRc8) |
 | [10 Jahre BI für alle? Was Power BI wirklich verändert hat](https://www.youtube.com/watch?v=9wl_PLvgvyc) | 2025-08-01 | kernaussagen+zeitstempel | [03:10](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=190s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [21:24](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1284s) |
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [04:19](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=259s) |
 | [Digitalisierung seit 20 Jahren — wann sind wir endlich fertig?](https://www.youtube.com/watch?v=jETxUNQSl-w) | 2026-02-01 | kernaussagen+zeitstempel | [19:44](https://www.youtube.com/watch?v=jETxUNQSl-w&t=1184s) |
 | [Power BI Deep Dive: DAX UDF + TMDL](https://www.youtube.com/watch?v=0FPA1k5YiTs) | 2025-10-01 | kernaussagen+zeitstempel | [04:48](https://www.youtube.com/watch?v=0FPA1k5YiTs&t=288s) |

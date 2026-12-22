@@ -3,16 +3,16 @@
  "name": "Python",
  "typ": "tool",
  "slug": "python",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/python.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/python.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/python.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/python.json",
- "dokumente_gesamt": 56,
- "kernaussagen_gesamt": 29,
- "mit_kernaussagen": 19,
+ "dokumente_gesamt": 57,
+ "kernaussagen_gesamt": 30,
+ "mit_kernaussagen": 20,
  "aliase": [],
  "einordnung": "Der Roboter wird über Bluetooth von einem lokalen Laptop-Agenten angesteuert, weil eine lokale Komponente nötig ist. (Stand 2026-05) Der Agent liest aus einer SQL-Datenbank einen Backlog an Jobs, statt direkt Python-Code aufzurufen. (Stand 2026-05) Fabric-Notebooks basieren auf Python und können auch auf andere Programmiersprachen umgestellt werden. (Stand 2024-08)",
  "nachbarn": [
@@ -30,7 +30,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 38,
+   "gemeinsame_segmente": 40,
    "beleg": "Fabric bietet die Möglichkeit z.B. Python Code auszuführen und darüber kann ich z.B. relativ einfach Internetseiten auslesen.",
    "datei": "microsoft-fabric.md"
   },
@@ -75,7 +75,7 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 16,
+   "gemeinsame_segmente": 19,
    "beleg": "",
    "datei": "sql.md"
   },
@@ -105,6 +105,15 @@
    "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "power-query.md"
+  },
+  {
+   "id": "tool:spark",
+   "name": "Spark",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 10,
+   "beleg": "",
+   "datei": "spark.md"
   },
   {
    "id": "tool:warehouse",
@@ -141,15 +150,6 @@
    "gemeinsame_segmente": 8,
    "beleg": "",
    "datei": "excel.md"
-  },
-  {
-   "id": "tool:semantic-model",
-   "name": "Semantic Model",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "semantic-model.md"
   }
  ],
  "kernaussagen": [
@@ -179,6 +179,15 @@
    "zeit": "31:03",
    "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1863s",
    "aussage": "Statt jedes Mal ad hoc Daten durch eine KI zu schicken, sollte man KI deterministische, prüfbare Skripte erzeugen lassen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 524,
+   "zeit": "08:44",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=524s",
+   "aussage": "Databricks wird im Video als kommerzielle Variante von Spark beschrieben, die hauptsächlich für Transformationen in großem Maßstab, Data Science und Analysen genutzt wird."
   },
   {
    "typ": "Fakt",
@@ -552,21 +561,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette_en",
-   "titel": "Fabric App Toolchain",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.143,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette",
    "titel": "Fabric-App-Werkzeugkette",
    "datum": "2026-11-27",
@@ -577,6 +571,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
      "sekunde": null
     }
    ]
@@ -618,6 +627,31 @@
      "label": "09:23",
      "url": "https://www.youtube.com/watch?v=lp8xNX81R2w&t=563s",
      "sekunde": 563
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.12,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "08:06",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=486s",
+     "sekunde": 486
+    },
+    {
+     "label": "19:44",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1184s",
+     "sekunde": 1184
+    },
+    {
+     "label": "31:30",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1890s",
+     "sekunde": 1890
     }
    ]
   },

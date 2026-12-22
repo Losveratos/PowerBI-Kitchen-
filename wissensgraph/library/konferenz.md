@@ -2,10 +2,10 @@
 id: "topic:konferenz"
 name: "Konferenz"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 42
+dokumente: 43
 kernaussagen: 87
 mit_kernaussagen: 19
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/konferenz.html"
@@ -40,7 +40,7 @@ Conference, FabCon, Data Days, Summit, PASS, SQL Konferenz, Data Saturday, Konfe
 | [Daten-WG](daten-wg.md) | Konferenz und Daten-WG im selben Segment | Heuristik, gezählt |  | 20 |
 | [KI](ki.md) | Konferenz und KI im selben Segment | Heuristik, gezählt |  | 16 |
 | [Community](community.md) | Konferenz und Community im selben Segment | Heuristik, gezählt |  | 12 |
-| [SQL](sql.md) | Konferenz und SQL im selben Segment | Heuristik, gezählt |  | 9 |
+| [SQL](sql.md) | Konferenz und SQL im selben Segment | Heuristik, gezählt |  | 10 |
 | [Visualisierung](visualisierung.md) | Konferenz und Visualisierung im selben Segment | Heuristik, gezählt |  | 8 |
 | [Workspace](workspace.md) | Konferenz und Workspace im selben Segment | Heuristik, gezählt |  | 6 |
 | [Planung](planung.md) | Konferenz und Planung im selben Segment | Heuristik, gezählt |  | 6 |
@@ -177,6 +177,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk nr.69](https://www.youtube.com/watch?v=r416vanitYw) | 2025-11-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=r416vanitYw&t=1s) · [1:03:31](https://www.youtube.com/watch?v=r416vanitYw&t=3811s) |
 | [Gaming + Real-Time-Analytics in Fabric = Fun-o-Meter @ Fabric Meetup](https://www.youtube.com/watch?v=BDnwlOqRElY) | 2025-06-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=BDnwlOqRElY&t=0s) |
 | [Wie war die Daten-WG? (2025, Teil 2)](https://www.youtube.com/watch?v=XxPFAQfLyuA) | 2025-04-01 | kernaussagen+zeitstempel | [30:02](https://www.youtube.com/watch?v=XxPFAQfLyuA&t=1802s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [14:14](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=854s) |
 | [Prinzipien oder Paragrafen](https://www.youtube.com/watch?v=6WhWLcuFvZE) | 2026-02-01 | kernaussagen+zeitstempel | [07:30](https://www.youtube.com/watch?v=6WhWLcuFvZE&t=450s) |
 | [Ein Jahr KI-gestützte Entwicklung: Was belegbar ist](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html) | 2026-12-20 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=5.1%20Wo%20der%20Wert%20realisiert%20wird) · [Abschnitt](https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=Anhang%20B%20%C2%B7%20So%20arbeite%20ich%20%28Praxis%29) |
 | [Fabric & Power BI Quarterly \| 2025 Q2](https://www.youtube.com/watch?v=lAh9ajR2Nrw) | 2025-04-01 | kernaussagen+zeitstempel | [51:20](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=3080s) |
@@ -188,9 +189,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]](https://www.youtube.com/watch?v=uxYFqwe_Wiw) | 2025-12-01 | kernaussagen+zeitstempel | [01:34](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=94s) |
 | [Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?](https://datenwgknowledgekitchen.com/visual-standards-rechner.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visual-standards-rechner.html) |
 | [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Quellen%20%26%20%2Aweiterf%C3%BChrende%20Literatur%2A) |
-| [Daten-WG Life-Update \| 2026 fing KI an zu liefern](https://www.youtube.com/watch?v=sgrATEB16dI) | 2026-12-01 | nur-metadaten | — |
 
-40 von 42 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/konferenz.json).
+40 von 43 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/konferenz.json).
 
 ## Hinweise
 

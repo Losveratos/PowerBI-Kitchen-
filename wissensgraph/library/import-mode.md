@@ -2,12 +2,12 @@
 id: "tool:import-mode"
 name: "Import Mode"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 15
-kernaussagen: 19
-mit_kernaussagen: 13
+kernaussagen: 20
+mit_kernaussagen: 14
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/import-mode.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/import-mode.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/import-mode.md"
@@ -32,8 +32,8 @@ Importmodus, Import-Modus
 | [Direct Lake](direct-lake.md) | Direct Lake gegensatz Import Mode | automatisch extrahiert, Quellenstelle vorhanden | „Aggregation kommt vor dem Laden in den Speicher, was natürlich auch extrem gut ist“ (Daten-WG Deep Dive Financial Reporting - part 6, 2025-08) | 9 |
 | [Direct Lake](direct-lake.md) | Import Mode gegensatz Direct Lake | automatisch extrahiert, Quellenstelle vorhanden | „für Importmodelle gibt's ja Deployment Rules, für Direct Lake nicht“ (BI Thinkers Talk n.72, 2026-01) | 9 |
 | [Direct Lake](direct-lake.md) | Direct Lake ersetzt Import Mode | automatisch extrahiert, Quellenstelle vorhanden | „Verbindung für den Bericht von dem Importmodell auf den Direct Lake Modell umgestellt“ (BI Thinkers Talk nr.67, 2025-09) | 9 |
+| [DirectQuery](directquery.md) | Import Mode gegensatz DirectQuery | automatisch extrahiert, Quellenstelle vorhanden | „Direkte Anfrage schlecht. Sie sollten den Modus verwenden Importieren.“ (Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė, 2026-09) | 7 |
 | [Power BI](power-bi.md) | Import Mode und Power BI im selben Segment | Heuristik, gezählt |  | 9 |
-| [DirectQuery](directquery.md) | Import Mode und DirectQuery im selben Segment | Heuristik, gezählt |  | 7 |
 | [Refresh](refresh.md) | Import Mode und Refresh im selben Segment | Heuristik, gezählt |  | 6 |
 | [Performance](performance.md) | Import Mode und Performance im selben Segment | Heuristik, gezählt |  | 5 |
 | [Lakehouse](lakehouse.md) | Import Mode und Lakehouse im selben Segment | Heuristik, gezählt |  | 5 |
@@ -51,6 +51,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Warnung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 28:25 | auf die Sekunde | In Kundenprojekten, in denen Power BI wegen der Governance in Unity Catalog nur per DirectQuery auf Databricks zugreifen darf, wird es als sehr langsam empfunden, weshalb Vitalija Bartusevičiūtė dort zum Import-Modus rät. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1705s) |
 | Fakt | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 25:45 | auf die Sekunde | Ein Composite Model, das Kennzahlen aus einem zentralen Modell in ein zweites Direct-Lake-Modell uebernehmen soll, laesst sich nicht einfach als ein Direct-Lake-Modell mit zusaetzlichen Importtabellen bauen, sondern erfordert ein Composite Model ueber beide semantischen Modelle. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=1545s) |
 | Fakt | Fabric Planning unboxing | 2026-03 | 04:11 | auf die Sekunde | Für Direct Lake gab es weiterhin Probleme, während der Import-Modus über den SQL-Endpoint funktionierte. | [▶](https://www.youtube.com/watch?v=xCzKEIB4W5I&t=251s) |
 | Fakt | Denken in Tabellen | 2026-01 | 16:04 | auf die Sekunde | Wer über eine reine Live-Connection auf vorbereitete Views hinaus mehr Flexibilität will, landet meist beim Import-Modus und beginnt selbst zu modellieren. | [▶](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=964s) |

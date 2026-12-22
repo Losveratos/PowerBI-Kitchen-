@@ -3,14 +3,14 @@
  "name": "Azure Data Factory",
  "typ": "tool",
  "slug": "azure-data-factory",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/azure-data-factory.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/azure-data-factory.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/azure-data-factory.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/azure-data-factory.json",
- "dokumente_gesamt": 2,
+ "dokumente_gesamt": 3,
  "kernaussagen_gesamt": 3,
  "mit_kernaussagen": 2,
  "aliase": [
@@ -32,9 +32,18 @@
    "name": "Azure",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
+   "gemeinsame_segmente": 11,
    "beleg": "",
    "datei": "azure.md"
+  },
+  {
+   "id": "tool:data-pipeline",
+   "name": "Data Pipeline",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 10,
+   "beleg": "",
+   "datei": "data-pipeline.md"
   },
   {
    "id": "tool:microsoft-fabric",
@@ -44,15 +53,6 @@
    "gemeinsame_segmente": 9,
    "beleg": "",
    "datei": "microsoft-fabric.md"
-  },
-  {
-   "id": "tool:data-pipeline",
-   "name": "Data Pipeline",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
-   "beleg": "",
-   "datei": "data-pipeline.md"
   },
   {
    "id": "tool:synapse",
@@ -206,6 +206,21 @@
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Fabric-Antwort",
      "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "05:39",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=339s",
+     "sekunde": 339
     }
    ]
   },

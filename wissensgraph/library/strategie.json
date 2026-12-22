@@ -3,16 +3,16 @@
  "name": "Strategie",
  "typ": "thema",
  "slug": "strategie",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/strategie.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/strategie.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/strategie.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/strategie.json",
  "dokumente_gesamt": 24,
- "kernaussagen_gesamt": 52,
- "mit_kernaussagen": 20,
+ "kernaussagen_gesamt": 54,
+ "mit_kernaussagen": 21,
  "aliase": [
   "BI-Strategie",
   "Datenstrategie",
@@ -185,6 +185,15 @@
    "aussage": "Gute Beratung arbeitet die wirklichen Anforderungen heraus und fragt nach dem eigentlichen Schmerz, der gelöst werden soll."
   },
   {
+   "typ": "Meinung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 371,
+   "zeit": "06:11",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=371s",
+   "aussage": "Für Vitalija Bartusevičiūtė ist das beste Werkzeug dasjenige, das das Kundenproblem löst und Mehrwert bietet, auch wenn es nicht ihr Lieblingswerkzeug ist."
+  },
+  {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.81",
    "dokument_id": "yt:QzpefiJPU08",
@@ -192,6 +201,15 @@
    "zeit": "07:09",
    "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=429s",
    "aussage": "Ein Entscheidungs-Wirk-Raster (Arbeitstitel) soll vor dem Dashboard klären, welche Entscheidung ansteht, welche Handlungsoptionen es gibt und welche Informationen dafür nötig sind."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1888,
+   "zeit": "31:28",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1888s",
+   "aussage": "Im Video wird empfohlen, sich auf das zu lösende Geschäftsproblem zu konzentrieren statt auf das Werkzeug."
   },
   {
    "typ": "Meinung",

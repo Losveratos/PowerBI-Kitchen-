@@ -3,16 +3,16 @@
  "name": "SQL",
  "typ": "tool",
  "slug": "sql",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/sql.json",
- "dokumente_gesamt": 66,
- "kernaussagen_gesamt": 31,
- "mit_kernaussagen": 16,
+ "dokumente_gesamt": 67,
+ "kernaussagen_gesamt": 34,
+ "mit_kernaussagen": 17,
  "aliase": [
   "SQL-Abfrage",
   "SQL-Abfragen"
@@ -33,7 +33,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 116,
+   "gemeinsame_segmente": 118,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -42,7 +42,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 95,
+   "gemeinsame_segmente": 97,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -69,7 +69,7 @@
    "name": "SQL Server",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 52,
+   "gemeinsame_segmente": 53,
    "beleg": "",
    "datei": "sql-server.md"
   },
@@ -96,7 +96,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 41,
+   "gemeinsame_segmente": 42,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -105,7 +105,7 @@
    "name": "Workspace",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 40,
+   "gemeinsame_segmente": 41,
    "beleg": "",
    "datei": "workspace.md"
   },
@@ -128,6 +128,15 @@
    "datei": "performance.md"
   },
   {
+   "id": "tool:spark",
+   "name": "Spark",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 35,
+   "beleg": "",
+   "datei": "spark.md"
+  },
+  {
    "id": "tool:dataflow",
    "name": "Dataflow",
    "kantentyp": "ko-vorkommen",
@@ -144,18 +153,36 @@
    "gemeinsame_segmente": 34,
    "beleg": "",
    "datei": "reporting.md"
-  },
-  {
-   "id": "tool:notebook",
-   "name": "Notebook",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 34,
-   "beleg": "",
-   "datei": "notebook.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Empfehlung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 958,
+   "zeit": "15:58",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=958s",
+   "aussage": "Ein Genie Space sollte mindestens 10 Benchmarks mit korrekten SQL-Anweisungen enthalten, wobei eine Trefferquote über 80 % als gut gilt."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1201,
+   "zeit": "20:01",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1201s",
+   "aussage": "Das Fabric Warehouse nutzt einen anderen SQL-Dialekt als SQL Server, sodass selbst einfache Anweisungen dort scheitern können."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1476,
+   "zeit": "24:36",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1476s",
+   "aussage": "Metric Views sind nicht in allen Fällen ausreichend, aber für Vitalija Bartusevičiūtė deutlich besser als reines SQL in einfachen Oberflächen."
+  },
   {
    "typ": "Empfehlung",
    "dokument": "BI Thinkers Talk nr.82",
@@ -474,6 +501,31 @@
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Snippet%20%C2%B7%20View%20f%C3%BCr%20Ad-hoc-Analysen",
      "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.36,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "15:46",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=946s",
+     "sekunde": 946
+    },
+    {
+     "label": "19:44",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1184s",
+     "sekunde": 1184
+    },
+    {
+     "label": "21:24",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1284s",
+     "sekunde": 1284
     }
    ]
   },
@@ -1258,26 +1310,6 @@
    ]
   },
   {
-   "id": "page:fabscan_en",
-   "titel": "fabscan · Governance checks for Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.069,
-   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan",
    "titel": "fabscan: Governance-Prüfung für Fabric Apps",
    "datum": "2026-12-01",
@@ -1293,6 +1325,26 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.069,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits",
      "sekunde": null
     }
    ]

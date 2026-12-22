@@ -3,16 +3,16 @@
  "name": "DirectQuery",
  "typ": "tool",
  "slug": "directquery",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/directquery.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/directquery.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/directquery.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/directquery.json",
  "dokumente_gesamt": 25,
- "kernaussagen_gesamt": 14,
- "mit_kernaussagen": 10,
+ "kernaussagen_gesamt": 15,
+ "mit_kernaussagen": 11,
  "aliase": [
   "Direct Query"
  ],
@@ -44,6 +44,15 @@
    "gemeinsame_segmente": 46,
    "beleg": "glaube ich ja, dass wir da Direct Lake nicht hinbekommen, aber für so ein kleinen Use Case wird's ja Direct Query wahrscheinlich auch tun",
    "datei": "direct-lake.md"
+  },
+  {
+   "id": "tool:import-mode",
+   "name": "Import Mode",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 7,
+   "beleg": "Direkte Anfrage schlecht. Sie sollten den Modus verwenden Importieren.",
+   "datei": "import-mode.md"
   },
   {
    "id": "tool:power-bi",
@@ -143,18 +152,18 @@
    "gemeinsame_segmente": 15,
    "beleg": "",
    "datei": "row-level-security.md"
-  },
-  {
-   "id": "topic:visualisierung",
-   "name": "Visualisierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
-   "beleg": "",
-   "datei": "visualisierung.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1705,
+   "zeit": "28:25",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1705s",
+   "aussage": "In Kundenprojekten, in denen Power BI wegen der Governance in Unity Catalog nur per DirectQuery auf Databricks zugreifen darf, wird es als sehr langsam empfunden, weshalb Vitalija Bartusevičiūtė dort zum Import-Modus rät."
+  },
   {
    "typ": "Fakt",
    "dokument": "Daten-WG Life-Update | Fabric Architekturen",

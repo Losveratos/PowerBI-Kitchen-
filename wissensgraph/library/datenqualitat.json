@@ -3,16 +3,16 @@
  "name": "Datenqualität",
  "typ": "thema",
  "slug": "datenqualitat",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenqualitat.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenqualitat.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/datenqualitat.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/datenqualitat.json",
  "dokumente_gesamt": 21,
- "kernaussagen_gesamt": 64,
- "mit_kernaussagen": 29,
+ "kernaussagen_gesamt": 65,
+ "mit_kernaussagen": 30,
  "aliase": [
   "Data Quality",
   "Qualität",
@@ -184,6 +184,15 @@
    "zeit": "31:03",
    "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1863s",
    "aussage": "Statt jedes Mal ad hoc Daten durch eine KI zu schicken, sollte man KI deterministische, prüfbare Skripte erzeugen lassen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 676,
+   "zeit": "11:16",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=676s",
+   "aussage": "Damit die KI-Abfrage mit Genie gute Ergebnisse liefert, müssen gute Daten zugrunde liegen; auf einem Datenchaos funktioniert sie nicht."
   },
   {
    "typ": "Empfehlung",

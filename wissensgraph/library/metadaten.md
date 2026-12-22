@@ -2,12 +2,12 @@
 id: "topic:metadaten"
 name: "Metadaten"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 36
-kernaussagen: 36
-mit_kernaussagen: 16
+kernaussagen: 37
+mit_kernaussagen: 17
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/metadaten.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/metadaten.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/metadaten.md"
@@ -32,7 +32,7 @@ Metadata, Meta-Daten
 | [Microsoft Fabric](microsoft-fabric.md) | Metadaten und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 21 |
 | [SQL](sql.md) | Metadaten und SQL im selben Segment | Heuristik, gezählt |  | 18 |
 | [Power BI](power-bi.md) | Metadaten und Power BI im selben Segment | Heuristik, gezählt |  | 18 |
-| [KI](ki.md) | Metadaten und KI im selben Segment | Heuristik, gezählt |  | 15 |
+| [KI](ki.md) | Metadaten und KI im selben Segment | Heuristik, gezählt |  | 16 |
 | [Reporting](reporting.md) | Metadaten und Reporting im selben Segment | Heuristik, gezählt |  | 15 |
 | [OneLake](onelake.md) | Metadaten und OneLake im selben Segment | Heuristik, gezählt |  | 13 |
 | [Warehouse](warehouse.md) | Metadaten und Warehouse im selben Segment | Heuristik, gezählt |  | 12 |
@@ -51,6 +51,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Empfehlung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 13:39 | auf die Sekunde | Für Genie sollten Spaltenbeschreibungen und Synonyme gepflegt werden, die der Sprache der Endnutzer entsprechen. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=819s) |
 | Meinung | BI Thinkers Talk nr.81 | 2026-09 | 14:11 | auf die Sekunde | Missverständnisse zwischen IT und Business entstehen oft, weil Kennzahldefinitionen vorab nur locker besprochen wurden und erst bei der ersten Darstellung auffallen. | [▶](https://www.youtube.com/watch?v=QzpefiJPU08&t=851s) |
 | Meinung | BI Thinkers Talk nr.81 | 2026-09 | 15:51 | auf die Sekunde | Wer am Anfang ein sauberes Requirement definiert und umsetzt, hat damit nach Ansicht im Gespräch schon fast die Dokumentation beisammen. | [▶](https://www.youtube.com/watch?v=QzpefiJPU08&t=951s) |
 | Fakt | BI Thinkers Talk nr.82 | 2026-09 | 56:55 | auf die Sekunde | Ein Notebook nutzt die Scanner API und weitere Endpunkte, um die Items eines Workspace umfassend zu scannen und je Item ein JSON abzulegen. | [▶](https://www.youtube.com/watch?v=xVdorwCzKI8&t=3415s) |
@@ -102,6 +103,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [TMDL Magie: Multi Parameter Tabelle - Feldparameter Next Level! \| Power BI Tutorial](https://www.youtube.com/watch?v=sShNdgnHjr4) | 2025-10-01 | nur-zeitstempel | [04:46](https://www.youtube.com/watch?v=sShNdgnHjr4&t=286s) |
 | [Power BI: (Vertriebs-) Regionen in Azure Maps](https://www.youtube.com/watch?v=CvaOkO37HMU) | 2026-01-01 | kernaussagen+zeitstempel | [10:50](https://www.youtube.com/watch?v=CvaOkO37HMU&t=650s) · [16:51](https://www.youtube.com/watch?v=CvaOkO37HMU&t=1011s) |
 | [Aus 126 Folgen wird ein Wissensgraph](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Ehrlich%20eingeordnet) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [12:10](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=730s) · [12:56](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=776s) |
 | [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Weg%201%20%C2%B7%20Iceberg-Tabelle%20per%20Shortcut%20einbinden) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Weg%203%20%C2%B7%20Snowflake%20liest%20Fabric-Daten) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20zwei%20Dinge%2C%20die%20man%20wissen%20muss) |
 | [Alle 71 Sekunden ein Blitz: Was ein Jahr Kölner Blitzerdaten zeigt](https://datenwgknowledgekitchen.com/koelner-raser-post.html) | 2026-09-26 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/koelner-raser-post.html#:~:text=Selbst%20bauen) |
 | [Power BI on Claude](https://datenwgknowledgekitchen.com/power-bi-on-claude.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Das%20Modell%20lesen%20lassen) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Power%20BI%20on%20Claude%20%C2%B7%20Starter) · [Abschnitt](https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Modell%20als%20Text) |
@@ -125,7 +127,6 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk n.74](https://www.youtube.com/watch?v=rWE0gMx7v7I) | 2026-03-01 | kernaussagen+zeitstempel | [24:19](https://www.youtube.com/watch?v=rWE0gMx7v7I&t=1459s) |
 | [10 Jahre Power BI](https://www.youtube.com/watch?v=ZaDd1uxeLbI) | 2025-07-01 | kernaussagen+zeitstempel | [1:08:20](https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=4100s) |
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Stern-Schema%2C%20Rollen-Dimensionen%2C%20Granularit%C3%A4t) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Rezept%20%C2%B7%20Kalenderbasierte%20Zeitintelligenz%20%28Preview%29) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Direct%20Lake%20%28Fabric%29%20%E2%80%94%20zwei%20Varianten) |
-| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | nur-metadaten | — |
 | [Davon träumen KI-Agenten \| Daten-WG Podcast mit Simon Harrer](https://www.youtube.com/watch?v=L8-LEDMLwJA) | 2026-09-01 | nur-metadaten | — |
 | [Excel mit Microsoft Fabric Shortcut Transformation nutzen (inkl. Schema-Mismatch erklärt)](https://www.youtube.com/watch?v=lp8xNX81R2w) | 2026-07-01 | nur-zeitstempel | — |
 

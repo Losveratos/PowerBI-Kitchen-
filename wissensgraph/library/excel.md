@@ -2,10 +2,10 @@
 id: "tool:excel"
 name: "Excel"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 107
+dokumente: 108
 kernaussagen: 40
 mit_kernaussagen: 28
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/excel.html"
@@ -29,11 +29,11 @@ Keine weiteren Schreibweisen hinterlegt.
 | --- | --- | --- | --- | --- |
 | [SharePoint](sharepoint.md) | SharePoint ersetzt Excel | automatisch extrahiert, Quellenstelle vorhanden | „Wir haben es da tatsächlich erstmal, weil es schneller ging mit Excel gelöst, aber ziel ist auch da Richtung SharePoint Liste zu gehen“ (Metadaten als Superkraft) | 24 |
 | [Power Query](power-query.md) | Power Query teil-von Excel | automatisch extrahiert, Quellenstelle vorhanden | „dann unterstützt ja Excel mittlerweile Power Query“ (Denken in Tabellen, 2026-01) | 34 |
-| [Power BI](power-bi.md) | Excel und Power BI im selben Segment | Heuristik, gezählt |  | 115 |
+| [Power BI](power-bi.md) | Excel und Power BI im selben Segment | Heuristik, gezählt |  | 116 |
 | [Microsoft Fabric](microsoft-fabric.md) | Excel und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 61 |
 | [Visualisierung](visualisierung.md) | Excel und Visualisierung im selben Segment | Heuristik, gezählt |  | 49 |
 | [Reporting](reporting.md) | Excel und Reporting im selben Segment | Heuristik, gezählt |  | 48 |
-| [KI](ki.md) | Excel und KI im selben Segment | Heuristik, gezählt |  | 47 |
+| [KI](ki.md) | Excel und KI im selben Segment | Heuristik, gezählt |  | 48 |
 | [Planung](planung.md) | Excel und Planung im selben Segment | Heuristik, gezählt |  | 32 |
 | [SQL](sql.md) | Excel und SQL im selben Segment | Heuristik, gezählt |  | 31 |
 | [Performance](performance.md) | Excel und Performance im selben Segment | Heuristik, gezählt |  | 31 |
@@ -95,8 +95,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
 | [#006 · Power BI & Excel: Tabelle oder Tabellenblatt?](https://www.youtube.com/watch?v=hkUHetX61jA) | 2026-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=hkUHetX61jA&t=0s) |
-| [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Kitchen-Caf%C3%A9%20%C2%B7%20Verkauf) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Projekte%20%26%20Stunden) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Chaos-Export) |
 | [KitchenCoach: Learn Power BI with your own data](https://datenwgknowledgekitchen.com/kitchencoach_en.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html#:~:text=Kitchen%20Caf%C3%A9%20%C2%B7%20Sales) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html#:~:text=Projects%20%26%20Hours) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html#:~:text=Chaos%20Export) |
+| [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Kitchen-Caf%C3%A9%20%C2%B7%20Verkauf) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Projekte%20%26%20Stunden) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Chaos-Export) |
 | [Microsoft Fabric — braucht das wirklich jemand?](https://www.youtube.com/watch?v=mTVeZzshLzE) | — | kernaussagen+zeitstempel | [03:41](https://www.youtube.com/watch?v=mTVeZzshLzE&t=221s) · [10:01](https://www.youtube.com/watch?v=mTVeZzshLzE&t=601s) · [37:38](https://www.youtube.com/watch?v=mTVeZzshLzE&t=2258s) |
 | [Analytics Speed Challenge \| Power BI vs. IBM Cognos Analytics](https://www.youtube.com/watch?v=g2Fijpqwcvw) | 2025-11-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=g2Fijpqwcvw&t=0s) · [01:34](https://www.youtube.com/watch?v=g2Fijpqwcvw&t=94s) |
 | [Daten-WG Special: Power BI vs. Qlik -part2](https://www.youtube.com/watch?v=_Vh5fDfHWz4) | 2025-10-01 | kernaussagen+zeitstempel | [13:48](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=828s) · [26:44](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=1604s) · [31:24](https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=1884s) |
@@ -135,7 +135,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [LogiMAT Arena Atrium 2026 \| Expert Forum - Supply Chain Risiko Management](https://www.youtube.com/watch?v=DFw664hd1IE) | 2026-04-01 | kernaussagen+zeitstempel | [12:39](https://www.youtube.com/watch?v=DFw664hd1IE&t=759s) · [19:14](https://www.youtube.com/watch?v=DFw664hd1IE&t=1154s) · [24:05](https://www.youtube.com/watch?v=DFw664hd1IE&t=1445s) |
 | [Expanded Tables in DAX verstehen – Beziehungen & Filter erklärt \| Power BI Tutorial](https://www.youtube.com/watch?v=LQQEn7IOb7w) | 2025-12-01 | nur-zeitstempel | [07:47](https://www.youtube.com/watch?v=LQQEn7IOb7w&t=467s) |
 
-40 von 107 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/excel.json).
+40 von 108 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/excel.json).
 
 ## Hinweise
 

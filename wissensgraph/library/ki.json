@@ -3,16 +3,16 @@
  "name": "KI",
  "typ": "thema",
  "slug": "ki",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/ki.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/ki.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/ki.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/ki.json",
- "dokumente_gesamt": 150,
- "kernaussagen_gesamt": 208,
- "mit_kernaussagen": 53,
+ "dokumente_gesamt": 151,
+ "kernaussagen_gesamt": 217,
+ "mit_kernaussagen": 54,
  "aliase": [
   "AI",
   "Künstliche Intelligenz",
@@ -40,7 +40,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 235,
+   "gemeinsame_segmente": 237,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -157,7 +157,7 @@
    "name": "Excel",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 47,
+   "gemeinsame_segmente": 48,
    "beleg": "",
    "datei": "excel.md"
   }
@@ -399,12 +399,84 @@
   },
   {
    "typ": "Meinung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 581,
+   "zeit": "09:41",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=581s",
+   "aussage": "Databricks galt vielen als reines Werkzeug für Data Engineers und Data Scientists, spricht durch den KI-Fokus mit Genie inzwischen aber auch Fachanwender und Analysten an."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 648,
+   "zeit": "10:48",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=648s",
+   "aussage": "In einem genannten Anwendungsfall fragen Filialleiter kleiner Läden, die keine Power-BI-Berichte öffnen können, ihre Zahlen per Genie im Teams-Chat ab."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 676,
+   "zeit": "11:16",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=676s",
+   "aussage": "Damit die KI-Abfrage mit Genie gute Ergebnisse liefert, müssen gute Daten zugrunde liegen; auf einem Datenchaos funktioniert sie nicht."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 737,
+   "zeit": "12:17",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=737s",
+   "aussage": "Ein Genie Space sollte von den Fragen eines konkreten Arbeitsgebiets her aufgebaut werden, statt KI auf den gesamten Datenbestand loszulassen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 819,
+   "zeit": "13:39",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=819s",
+   "aussage": "Für Genie sollten Spaltenbeschreibungen und Synonyme gepflegt werden, die der Sprache der Endnutzer entsprechen."
+  },
+  {
+   "typ": "Meinung",
    "dokument": "BI Thinkers Talk nr.82",
    "dokument_id": "yt:xVdorwCzKI8",
    "sekunde": 936,
    "zeit": "15:36",
    "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=936s",
    "aussage": "KI macht nach Einschätzung eines der Sprecher Prozesse mit geringem Mehrwert wieder lohnenswert, bei denen sich eine saubere Schnittstelle bisher nicht gerechnet hat."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 958,
+   "zeit": "15:58",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=958s",
+   "aussage": "Ein Genie Space sollte mindestens 10 Benchmarks mit korrekten SQL-Anweisungen enthalten, wobei eine Trefferquote über 80 % als gut gilt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1015,
+   "zeit": "16:55",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1015s",
+   "aussage": "Für das Chatten mit Daten wird von manchen empfohlen, statt eines Sternschemas große flache Tabellen zu verwenden, weil die KI diese besser verstehe."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1069,
+   "zeit": "17:49",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1069s",
+   "aussage": "Vitalija Bartusevičiūtė hält es für möglich, dass das Sternschema mit KI künftig nicht mehr der ideale Weg ist und sich Best Practices ändern."
   },
   {
    "typ": "Fakt",
@@ -414,6 +486,15 @@
    "zeit": "18:13",
    "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=1093s",
    "aussage": "Beim Veröffentlichen von mit Claude gebauten Seiten lässt sich eine Veröffentlichung nicht überschreiben; jede Aktualisierung erzeugt eine neue ID, weshalb für Dauerhaftes GitHub Pages besser wäre."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1633,
+   "zeit": "27:13",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1633s",
+   "aussage": "KI-Abfragen direkt auf operativen Systemen mögen für eine einmalige Sofortanalyse genügen, eine dauerhafte Direktverbindung ist aber schlechte Praxis und es braucht ein Lakehouse."
   },
   {
    "typ": "Meinung",
@@ -2183,31 +2264,6 @@
    ]
   },
   {
-   "id": "page:dwg-cli-einstieg_en",
-   "titel": "dwg cli in short: sketch once, get the report and the app",
-   "datum": "2026-12-09",
-   "abdeckung": "nur-text",
-   "anteil": 0.8,
-   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:dwg-cli-einstieg",
    "titel": "dwg cli kurz erklärt: einmal skizzieren, Bericht und App bekommen",
    "datum": "2026-12-09",
@@ -2228,6 +2284,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg.html#:~:text=Gleiche%20Zahlen%2C%20gleiches%20Bild",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli-einstieg_en",
+   "titel": "dwg cli in short: sketch once, get the report and the app",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.8,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=With%20dwg",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli-einstieg_en.html#:~:text=Same%20numbers%2C%20same%20picture",
      "sekunde": null
     }
    ]
@@ -2833,31 +2914,6 @@
    ]
   },
   {
-   "id": "page:fabric-apps-controlling-post_en",
-   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
-   "datum": "2026-10-06",
-   "abdeckung": "nur-text",
-   "anteil": 0.417,
-   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=How%20we%20built%20it%3A%20%2Aa%20playbook%2A",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=4%20%C2%B7%20Build%2C%20test%2C%20deploy%20%E2%80%94%20Claude%20Code%20%C2%B7%20Rayfin%20CLI",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Why%20we%20rely%20on%20%2Astandards%2A",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-apps-controlling-post",
    "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
    "datum": "2026-10-06",
@@ -2878,6 +2934,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Warum%20wir%20auf%20%2AStandards%2A%20setzen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post_en",
+   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.417,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=How%20we%20built%20it%3A%20%2Aa%20playbook%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=4%20%C2%B7%20Build%2C%20test%2C%20deploy%20%E2%80%94%20Claude%20Code%20%C2%B7%20Rayfin%20CLI",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Why%20we%20rely%20on%20%2Astandards%2A",
      "sekunde": null
     }
    ]
@@ -3173,26 +3254,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette_en",
-   "titel": "Fabric App Toolchain",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.286,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette",
    "titel": "Fabric-App-Werkzeugkette",
    "datum": "2026-11-27",
@@ -3208,6 +3269,26 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.286,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Flow",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
      "sekunde": null
     }
    ]
@@ -3379,6 +3460,31 @@
      "label": "1:21:56",
      "url": "https://www.youtube.com/watch?v=ZaDd1uxeLbI&t=4916s",
      "sekunde": 4916
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.24,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "02:19",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=139s",
+     "sekunde": 139
+    },
+    {
+     "label": "10:40",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=640s",
+     "sekunde": 640
+    },
+    {
+     "label": "12:10",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=730s",
+     "sekunde": 730
     }
    ]
   },
@@ -3583,21 +3689,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-schnellstart_en",
-   "titel": "ChartKitchen byDatenWG — Quick Start",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.2,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:chartkitchen-schnellstart",
    "titel": "ChartKitchen byDatenWG: Schnellstart",
    "datum": "2026-07-15",
@@ -3608,6 +3699,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=F%C3%BCr%20KI-Agenten%3A%20der%20Agent-Guide",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-schnellstart_en",
+   "titel": "ChartKitchen byDatenWG — Quick Start",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.2,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=For%20AI%20agents%3A%20the%20Agent%20Guide",
      "sekunde": null
     }
    ]
@@ -3848,31 +3954,6 @@
    ]
   },
   {
-   "id": "page:fabscan_en",
-   "titel": "fabscan · Governance checks for Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.172,
-   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Skill%20for%20Claude",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=1%20%C2%B7%20In%20Claude",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan",
    "titel": "fabscan: Governance-Prüfung für Fabric Apps",
    "datum": "2026-12-01",
@@ -3893,6 +3974,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.172,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Skill%20for%20Claude",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=1%20%C2%B7%20In%20Claude",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
      "sekunde": null
     }
    ]
@@ -5133,26 +5239,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-doku_en",
-   "titel": "ChartKitchen byDatenWG — Documentation",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.009,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Other%20versions%20of%20this%20page",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Chart%20templates%20C01%E2%80%93C25",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:chartkitchen-doku",
    "titel": "ChartKitchen byDatenWG: Dokumentation",
    "datum": "2026-07-15",
@@ -5173,21 +5259,32 @@
    ]
   },
   {
+   "id": "page:chartkitchen-doku_en",
+   "titel": "ChartKitchen byDatenWG — Documentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.009,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Other%20versions%20of%20this%20page",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Chart%20templates%20C01%E2%80%93C25",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:sgrATEB16dI",
    "titel": "Daten-WG Life-Update | 2026 fing KI an zu liefern",
    "datum": "2026-12-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=sgrATEB16dI",
-   "sprungmarken": []
-  },
-  {
-   "id": "yt:Xd-qWYqV91k",
-   "titel": "Copilot - Besser als sein Ruf? | Daten-WG Podcast mit Enea Licaj",
-   "datum": "2026-11-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=Xd-qWYqV91k",
    "sprungmarken": []
   },
   {
@@ -5200,12 +5297,12 @@
    "sprungmarken": []
   },
   {
-   "id": "yt:gHkna-LZm0Q",
-   "titel": "Warum E-Commerce-Daten lügen | Daten-WG Podcast mit Corinna Zennig",
-   "datum": "2026-10-01",
+   "id": "yt:Xd-qWYqV91k",
+   "titel": "Copilot - Besser als sein Ruf? | Daten-WG Podcast mit Enea Licaj",
+   "datum": "2026-11-01",
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=gHkna-LZm0Q",
+   "url": "https://www.youtube.com/watch?v=Xd-qWYqV91k",
    "sprungmarken": []
   },
   {
@@ -5215,6 +5312,15 @@
    "abdeckung": "nur-metadaten",
    "anteil": 0.0,
    "url": "https://www.youtube.com/watch?v=n2j_NJVb-GE",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:gHkna-LZm0Q",
+   "titel": "Warum E-Commerce-Daten lügen | Daten-WG Podcast mit Corinna Zennig",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=gHkna-LZm0Q",
    "sprungmarken": []
   },
   {

@@ -2,8 +2,8 @@
 id: "tool:power-bi-desktop"
 name: "Power BI Desktop"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 58
 kernaussagen: 82
@@ -143,8 +143,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=Visual%20herunterladen) · [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=01%20%C2%B7%20In%20drei%20Schritten%20loslegen) |
 | [Power BI Update Juni 2025](https://www.youtube.com/watch?v=LnNoXBIG7Lc) | 2025-06-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=LnNoXBIG7Lc&t=0s) · [01:45](https://www.youtube.com/watch?v=LnNoXBIG7Lc&t=105s) |
 | [So rettest du deine kaputte Power BI Theme Datei in 5 Minuten! \| Power BI Tutorial](https://www.youtube.com/watch?v=gspmWlVrNdA) | 2025-10-01 | nur-zeitstempel | [00:01](https://www.youtube.com/watch?v=gspmWlVrNdA&t=1s) · [01:31](https://www.youtube.com/watch?v=gspmWlVrNdA&t=91s) · [07:00](https://www.youtube.com/watch?v=gspmWlVrNdA&t=420s) |
-| [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Coach%20laden%2C%20Daten%20anh%C3%A4ngen%2C%20loslegen) |
 | [KitchenCoach: Learn Power BI with your own data](https://datenwgknowledgekitchen.com/kitchencoach_en.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html#:~:text=Get%20the%20coach%2C%20attach%20data%2C%20start) |
+| [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html) · [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Coach%20laden%2C%20Daten%20anh%C3%A4ngen%2C%20loslegen) |
 | [Report-Design als Framework: der Power BI Design Skill](https://datenwgknowledgekitchen.com/powerbi-design-skill.html) | 2026-08-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/powerbi-design-skill.html#:~:text=4%20%C2%B7%20Warten%20statt%20neu%20bauen%20%E2%80%94%20Bulk%20%C2%B7%20Linter%20%C2%B7%20Wireframes) · [Abschnitt](https://datenwgknowledgekitchen.com/powerbi-design-skill.html#:~:text=Der%20Praxistest%3A%20%2Adiese%20Webseite%20als%20Branding-Quelle%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/powerbi-design-skill.html#:~:text=F%C3%BCr%20wen%3A%20%2AMenschen%20und%20Agenten%2A) |
 | [Power BI Update August 2025](https://www.youtube.com/watch?v=jTXo4aEr07o) | 2025-08-01 | nur-zeitstempel | [00:00](https://www.youtube.com/watch?v=jTXo4aEr07o&t=0s) · [02:46](https://www.youtube.com/watch?v=jTXo4aEr07o&t=166s) |
 | [Zwei Zeilen, und Claude baut Bericht und App: dwg als Plugin für Claude Code](https://datenwgknowledgekitchen.com/dwg-plugin-post.html) | 2026-12-11 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Der%20Einstieg) · [Abschnitt](https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Was%20es%20%28noch%29%20nicht%20ist) |

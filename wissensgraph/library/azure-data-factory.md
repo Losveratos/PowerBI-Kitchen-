@@ -2,10 +2,10 @@
 id: "tool:azure-data-factory"
 name: "Azure Data Factory"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 2
+dokumente: 3
 kernaussagen: 3
 mit_kernaussagen: 2
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/azure-data-factory.html"
@@ -29,9 +29,9 @@ ADF
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
 | [Gateway](gateway.md) | Azure Data Factory gegensatz Gateway | automatisch extrahiert, Quellenstelle vorhanden | „Ich glaube bei der bei der Data Factory heiß das Ding Integration Runtime.“ (Daten-WG Deep Dive Financial Reporting, 2025-05) | 0 |
-| [Azure](azure.md) | Azure Data Factory und Azure im selben Segment | Heuristik, gezählt |  | 10 |
+| [Azure](azure.md) | Azure Data Factory und Azure im selben Segment | Heuristik, gezählt |  | 11 |
+| [Data Pipeline](data-pipeline.md) | Azure Data Factory und Data Pipeline im selben Segment | Heuristik, gezählt |  | 10 |
 | [Microsoft Fabric](microsoft-fabric.md) | Azure Data Factory und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 9 |
-| [Data Pipeline](data-pipeline.md) | Azure Data Factory und Data Pipeline im selben Segment | Heuristik, gezählt |  | 9 |
 | [Synapse](synapse.md) | Azure Data Factory und Synapse im selben Segment | Heuristik, gezählt |  | 8 |
 | [Warehouse](warehouse.md) | Azure Data Factory und Warehouse im selben Segment | Heuristik, gezählt |  | 8 |
 | [SQL](sql.md) | Azure Data Factory und SQL im selben Segment | Heuristik, gezählt |  | 7 |
@@ -59,6 +59,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
 | [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Umzug%3A%20gef%C3%BChrt%2C%20aber%20kein%20Knopfdruck) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Gen2%20vs.%20Gen1%20%28Power-BI-Dataflows%29) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Fabric-Antwort) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [05:39](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=339s) |
 | [Starting with Microsft Fabric the Skills you need](https://www.youtube.com/watch?v=m3xNYfVih0Q) | 2024-08-01 | kernaussagen+zeitstempel | [14:29](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=869s) |
 
 ## Hinweise

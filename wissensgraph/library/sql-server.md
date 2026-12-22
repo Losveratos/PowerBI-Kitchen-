@@ -2,12 +2,12 @@
 id: "tool:sql-server"
 name: "SQL Server"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 14
-kernaussagen: 6
-mit_kernaussagen: 5
+dokumente: 15
+kernaussagen: 7
+mit_kernaussagen: 6
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql-server.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/sql-server.md"
@@ -29,19 +29,19 @@ T-SQL, MSSQL
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [SQL](sql.md) | SQL Server und SQL im selben Segment | Heuristik, gezählt |  | 52 |
-| [Microsoft Fabric](microsoft-fabric.md) | SQL Server und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 21 |
-| [Warehouse](warehouse.md) | SQL Server und Warehouse im selben Segment | Heuristik, gezählt |  | 17 |
+| [Warehouse](warehouse.md) | Warehouse gegensatz SQL Server | automatisch extrahiert, Quellenstelle vorhanden | „hat einen Akzent Anders als "SQL" Server.“ (Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė, 2026-09) | 17 |
+| [SQL](sql.md) | SQL Server und SQL im selben Segment | Heuristik, gezählt |  | 53 |
+| [Microsoft Fabric](microsoft-fabric.md) | SQL Server und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 22 |
 | [Lakehouse](lakehouse.md) | SQL Server und Lakehouse im selben Segment | Heuristik, gezählt |  | 16 |
 | [Power BI](power-bi.md) | SQL Server und Power BI im selben Segment | Heuristik, gezählt |  | 16 |
 | [OneLake](onelake.md) | SQL Server und OneLake im selben Segment | Heuristik, gezählt |  | 14 |
 | [Azure](azure.md) | SQL Server und Azure im selben Segment | Heuristik, gezählt |  | 12 |
 | [Data Pipeline](data-pipeline.md) | SQL Server und Data Pipeline im selben Segment | Heuristik, gezählt |  | 10 |
 | [Power Query](power-query.md) | SQL Server und Power Query im selben Segment | Heuristik, gezählt |  | 9 |
+| [Spark](spark.md) | SQL Server und Spark im selben Segment | Heuristik, gezählt |  | 9 |
 | [Echtzeit](echtzeit.md) | SQL Server und Echtzeit im selben Segment | Heuristik, gezählt |  | 9 |
 | [Performance](performance.md) | SQL Server und Performance im selben Segment | Heuristik, gezählt |  | 8 |
 | [Delta Lake](delta-lake.md) | SQL Server und Delta Lake im selben Segment | Heuristik, gezählt |  | 8 |
-| [Spark](spark.md) | SQL Server und Spark im selben Segment | Heuristik, gezählt |  | 8 |
 | [Reporting](reporting.md) | SQL Server und Reporting im selben Segment | Heuristik, gezählt |  | 8 |
 | [Dataflow](dataflow.md) | SQL Server und Dataflow im selben Segment | Heuristik, gezählt |  | 7 |
 
@@ -51,6 +51,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Warnung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 20:01 | auf die Sekunde | Das Fabric Warehouse nutzt einen anderen SQL-Dialekt als SQL Server, sodass selbst einfache Anweisungen dort scheitern können. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1201s) |
 | Fakt | Denken in Tabellen | 2026-01 | 32:44 | auf die Sekunde | Ein Tabular-Modell im SQL Server der Standard Edition ist auf 16 GB Arbeitsspeicher begrenzt, was bei Überschreitung ein Enterprise-Lizenzthema auslöst. | [▶](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=1964s) |
 | Fakt | Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric \| Fabric Tutorial | 2025-12 | 04:56 | auf die Sekunde | Im SSIS-Datenfluss wird über eine Quelle eine SQL-Datenbank verbunden und darüber ausgewählt, welche Tabelle und Spalten geladen werden. | [▶](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=296s) |
 | Meinung | Why Passion Beats Niche | 2025-09 | 03:27 | auf die Sekunde | Laut Brian Bønk ermöglicht die Kusto-Engine mit wenigen Codezeilen Auswertungen, die im SQL Server ohne Add-ons nicht möglich waren, etwa multivariate Aggregationen und Ausreißererkennung. | [▶](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=207s) |
@@ -70,6 +71,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Metadaten als Superkraft](https://www.youtube.com/watch?v=UUlPoJOhco8) | — | kernaussagen+zeitstempel | [01:34](https://www.youtube.com/watch?v=UUlPoJOhco8&t=94s) |
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Wann%20brauche%20ich%20ein%20Gateway%3F) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Datenbank-Quellen%20%C2%B7%20der%20Folding-Hebel) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Externe%20Tools%20aktivieren) |
 | [10 Jahre BI für alle? Was Power BI wirklich verändert hat](https://www.youtube.com/watch?v=9wl_PLvgvyc) | 2025-08-01 | kernaussagen+zeitstempel | [33:13](https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1993s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [19:44](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1184s) |
 | [Starting with Microsft Fabric the Skills you need](https://www.youtube.com/watch?v=m3xNYfVih0Q) | 2024-08-01 | kernaussagen+zeitstempel | [33:34](https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2014s) |
 | [Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools](https://www.youtube.com/watch?v=d3HdhRe_nK8) | 2026-06-01 | kernaussagen+zeitstempel | [02:10](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=130s) |
 | [BI Thinkers Talk n.73](https://www.youtube.com/watch?v=pOJpXxsfUt0) | 2026-02-01 | kernaussagen+zeitstempel | [09:44](https://www.youtube.com/watch?v=pOJpXxsfUt0&t=584s) |

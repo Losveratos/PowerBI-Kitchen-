@@ -2,10 +2,10 @@
 id: "tool:workspace"
 name: "Workspace"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 71
+dokumente: 72
 kernaussagen: 30
 mit_kernaussagen: 16
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/workspace.html"
@@ -39,7 +39,7 @@ Arbeitsbereich, Workspaces, Arbeitsbereiche
 | [Lakehouse](lakehouse.md) | Workspace und Lakehouse im selben Segment | Heuristik, gezählt |  | 69 |
 | [Semantic Model](semantic-model.md) | Workspace und Semantic Model im selben Segment | Heuristik, gezählt |  | 45 |
 | [KI](ki.md) | Workspace und KI im selben Segment | Heuristik, gezählt |  | 44 |
-| [SQL](sql.md) | Workspace und SQL im selben Segment | Heuristik, gezählt |  | 40 |
+| [SQL](sql.md) | Workspace und SQL im selben Segment | Heuristik, gezählt |  | 41 |
 | [Dataflow](dataflow.md) | Workspace und Dataflow im selben Segment | Heuristik, gezählt |  | 36 |
 | [Refresh](refresh.md) | Workspace und Refresh im selben Segment | Heuristik, gezählt |  | 33 |
 | [Warehouse](warehouse.md) | Workspace und Warehouse im selben Segment | Heuristik, gezählt |  | 33 |
@@ -88,13 +88,13 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
 | [Power BI Update April 2025](https://www.youtube.com/watch?v=lT-C7fPzxj4) | 2025-04-01 | nur-zeitstempel | [03:08](https://www.youtube.com/watch?v=lT-C7fPzxj4&t=188s) · [04:42](https://www.youtube.com/watch?v=lT-C7fPzxj4&t=282s) |
-| [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20you%20need%20and%20what%20fabscan%20then%20sees) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Coverage%20in%20the%20report) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant) |
 | [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20du%20brauchst%2C%20was%20fabscan%20dann%20sieht) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Abdeckung%20im%20Bericht) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant) |
+| [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20you%20need%20and%20what%20fabscan%20then%20sees) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Coverage%20in%20the%20report) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant) |
 | [Microsoft Fabric: Wo liegen meine Daten wirklich im OneLake?](https://www.youtube.com/watch?v=ZVVSPQj9dlc) | 2026-03-01 | kernaussagen+zeitstempel | [00:26](https://www.youtube.com/watch?v=ZVVSPQj9dlc&t=26s) · [02:34](https://www.youtube.com/watch?v=ZVVSPQj9dlc&t=154s) · [03:16](https://www.youtube.com/watch?v=ZVVSPQj9dlc&t=196s) |
 | [SSIS Integration Services: Microsoft Fabric Notebook per REST API starten](https://www.youtube.com/watch?v=NvtZ-ehiTrg) | 2026-02-01 | kernaussagen+zeitstempel | [01:56](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=116s) · [02:19](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=139s) · [02:32](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=152s) |
 | [Fabric Workload Demo mit Alexander Korn und Lukasz Obst](https://www.youtube.com/watch?v=e50qKdVn-24) | 2026-08-01 | kernaussagen+zeitstempel | [14:36](https://www.youtube.com/watch?v=e50qKdVn-24&t=876s) · [16:22](https://www.youtube.com/watch?v=e50qKdVn-24&t=982s) · [20:43](https://www.youtube.com/watch?v=e50qKdVn-24&t=1243s) |
-| [Fabric Apps on Power BI's Home Turf: Sales and Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20we%20%2Abuilt%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A) |
 | [Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20wir%20%2Agebaut%20haben%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Git%3A%20ein%20sauberer%20Workflow%2C%20%2Aauch%20ohne%20offiziellen%20Support%2A) |
+| [Fabric Apps on Power BI's Home Turf: Sales and Finance](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html) | 2026-10-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20we%20%2Abuilt%2A) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A) |
 | [Open Mirroring in Microsoft Fabric – Daten replizieren ohne ETL \| Fabric Tutorial](https://www.youtube.com/watch?v=7j34Ndng0Os) | 2026-01-01 | kernaussagen+zeitstempel | [04:01](https://www.youtube.com/watch?v=7j34Ndng0Os&t=241s) · [05:20](https://www.youtube.com/watch?v=7j34Ndng0Os&t=320s) · [08:39](https://www.youtube.com/watch?v=7j34Ndng0Os&t=519s) |
 | [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20das%20konkret%20hei%C3%9Ft) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20wichtigsten%20Regeln%20%28Stand%20November%202026%29) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Sicherheit%20%26%20Kosten) |
 | [Power BI-Teams werden Fabric-Datendienstleister](https://www.youtube.com/watch?v=YzfcMurbWNc) | — | kernaussagen+zeitstempel | [08:08](https://www.youtube.com/watch?v=YzfcMurbWNc&t=488s) · [09:45](https://www.youtube.com/watch?v=YzfcMurbWNc&t=585s) · [13:41](https://www.youtube.com/watch?v=YzfcMurbWNc&t=821s) |
@@ -104,8 +104,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [SharePoint direkt in Microsoft Fabric nutzen \| Lakehouse, Direct Lake & Power BI](https://www.youtube.com/watch?v=c-LWoo-O5PQ) | 2026-07-01 | nur-zeitstempel | [03:20](https://www.youtube.com/watch?v=c-LWoo-O5PQ&t=200s) · [11:20](https://www.youtube.com/watch?v=c-LWoo-O5PQ&t=680s) · [13:40](https://www.youtube.com/watch?v=c-LWoo-O5PQ&t=820s) |
 | [Microsoft Fabric Time Travel erklärt: Vergangene Daten einfach abfragen](https://www.youtube.com/watch?v=_AxvdCW0ST4) | 2026-07-01 | nur-zeitstempel | [00:01](https://www.youtube.com/watch?v=_AxvdCW0ST4&t=1s) |
 | [Gaming + Real-Time-Analytics in Fabric = Fun-o-Meter @ Fabric Meetup](https://www.youtube.com/watch?v=BDnwlOqRElY) | 2025-06-01 | kernaussagen+zeitstempel | [12:52](https://www.youtube.com/watch?v=BDnwlOqRElY&t=772s) · [17:35](https://www.youtube.com/watch?v=BDnwlOqRElY&t=1055s) · [20:57](https://www.youtube.com/watch?v=BDnwlOqRElY&t=1257s) |
-| [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html) |
 | [KitchenCoach: Learn Power BI with your own data](https://datenwgknowledgekitchen.com/kitchencoach_en.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach_en.html) |
+| [KitchenCoach: Power BI lernen mit deinen eigenen Daten](https://datenwgknowledgekitchen.com/kitchencoach.html) | 2026-12-04 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/kitchencoach.html) |
 | [Power BI Update Oktober 2025](https://www.youtube.com/watch?v=LVSttJlhrqM) | 2025-10-01 | nur-zeitstempel | [04:21](https://www.youtube.com/watch?v=LVSttJlhrqM&t=261s) |
 | [A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de) | 2026-12-05 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Gleicher%20Befehl%2C%20gleiches%20Ergebnis) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Drei%20Befehle%20nach%20Fabric%2C%20zwei%20davon%20sind%20derselbe) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Das%20Modell%20beantwortet%20die%20Fragen.%20Die%20App%20zeichnet%20sie%20nur.) |
 | [BI Thinkers Talk n.73](https://www.youtube.com/watch?v=pOJpXxsfUt0) | 2026-02-01 | kernaussagen+zeitstempel | [42:10](https://www.youtube.com/watch?v=pOJpXxsfUt0&t=2530s) · [45:23](https://www.youtube.com/watch?v=pOJpXxsfUt0&t=2723s) · [47:01](https://www.youtube.com/watch?v=pOJpXxsfUt0&t=2821s) |
@@ -128,7 +128,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk n.72](https://www.youtube.com/watch?v=luk4S4ukKmg) | 2026-01-01 | kernaussagen+zeitstempel | [37:07](https://www.youtube.com/watch?v=luk4S4ukKmg&t=2227s) · [38:43](https://www.youtube.com/watch?v=luk4S4ukKmg&t=2323s) · [40:35](https://www.youtube.com/watch?v=luk4S4ukKmg&t=2435s) |
 | [Ein CRM bauen mit Fabric Apps, inklusive MCP für Claude](https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de) | 2026-12-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de) · [Abschnitt](https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Erster%20Deploy%20nach%2039%20Minuten%2C%20abgesichert%20am%20Abend) |
 
-40 von 71 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/workspace.json).
+40 von 72 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/workspace.json).
 
 ## Hinweise
 

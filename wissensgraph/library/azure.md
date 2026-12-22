@@ -2,10 +2,10 @@
 id: "tool:azure"
 name: "Azure"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 27
+dokumente: 28
 kernaussagen: 26
 mit_kernaussagen: 14
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/azure.html"
@@ -36,7 +36,7 @@ Microsoft Azure
 | [Warehouse](warehouse.md) | Azure und Warehouse im selben Segment | Heuristik, gezählt |  | 22 |
 | [Fabric Capacity](fabric-capacity.md) | Azure und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 21 |
 | [Lakehouse](lakehouse.md) | Azure und Lakehouse im selben Segment | Heuristik, gezählt |  | 20 |
-| [Data Pipeline](data-pipeline.md) | Azure und Data Pipeline im selben Segment | Heuristik, gezählt |  | 17 |
+| [Data Pipeline](data-pipeline.md) | Azure und Data Pipeline im selben Segment | Heuristik, gezählt |  | 18 |
 | [Reporting](reporting.md) | Azure und Reporting im selben Segment | Heuristik, gezählt |  | 16 |
 | [OneLake](onelake.md) | Azure und OneLake im selben Segment | Heuristik, gezählt |  | 16 |
 | [Dataflow](dataflow.md) | Azure und Dataflow im selben Segment | Heuristik, gezählt |  | 16 |
@@ -96,9 +96,10 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Fabric & Power BI Quarterly · 2026-3](https://www.youtube.com/watch?v=PW6MP-SDmRk) | — | kernaussagen+zeitstempel | [31:49](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=1909s) · [52:46](https://www.youtube.com/watch?v=PW6MP-SDmRk&t=3166s) |
 | [Fabric & Power BI Quarterly \| 2025 Q2](https://www.youtube.com/watch?v=lAh9ajR2Nrw) | 2025-04-01 | kernaussagen+zeitstempel | [23:11](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=1391s) · [37:56](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=2276s) |
 | [BI Thinkers Talk nr.78](https://www.youtube.com/watch?v=Ot9vSKZabVE) | 2026-06-01 | kernaussagen+zeitstempel | [16:18](https://www.youtube.com/watch?v=Ot9vSKZabVE&t=978s) · [25:56](https://www.youtube.com/watch?v=Ot9vSKZabVE&t=1556s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [05:39](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=339s) |
 | [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Zwei%20Gateway-Modi%20%E2%80%94%20plus%20VNet-Variante) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Soll%20man%20von%20Power%20BI%20Premium%20auf%20Fabric%20umstellen%3F) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=03%20%C2%B7%20Deep%20Dive%3A%20%2AQuery%20Folding%2A) |
-| [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20you%20need%20and%20what%20fabscan%20then%20sees) |
 | [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Was%20du%20brauchst%2C%20was%20fabscan%20dann%20sieht) |
+| [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20you%20need%20and%20what%20fabscan%20then%20sees) |
 | [Daten-WG Life-Update \| Fabric Architekturen](https://www.youtube.com/watch?v=J-lN5JN-F5I) | 2026-08-01 | kernaussagen+zeitstempel | [00:34](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=34s) |
 | [Daten-WG Deep Dive Financial Reporting pt.4](https://www.youtube.com/watch?v=UnW4wHhw_IY) | 2025-05-01 | kernaussagen+zeitstempel | [28:07](https://www.youtube.com/watch?v=UnW4wHhw_IY&t=1687s) |
 | [Fabric & Power BI Quarterly · 2026-1](https://www.youtube.com/watch?v=TYp5xCAU2AU) | 2026-01-01 | kernaussagen+zeitstempel | [25:03](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=1503s) |

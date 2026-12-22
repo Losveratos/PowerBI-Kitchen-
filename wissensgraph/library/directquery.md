@@ -2,12 +2,12 @@
 id: "tool:directquery"
 name: "DirectQuery"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 25
-kernaussagen: 14
-mit_kernaussagen: 10
+kernaussagen: 15
+mit_kernaussagen: 11
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/directquery.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/directquery.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/directquery.md"
@@ -31,6 +31,7 @@ Direct Query
 | [Mirroring](mirroring.md) | Mirroring gegensatz DirectQuery | automatisch extrahiert, Quellenstelle vorhanden | „wenn Daten erstmal in Fabric sind gespiegelt, das ist schon besser als jetzt direct query auf irgendwelche großen Lake Systeme zu machen, die dann pro Computer halt berechnen und dann entsprechend teu“ (Fabric & Power BI Quarterly · 2026-1, 2026-01) | 9 |
 | [Sternschema](sternschema.md) | DirectQuery gegensatz Sternschema | automatisch extrahiert, Quellenstelle vorhanden | „dass äh Direct Query eigentlich kein Starschema [verträgt] (Segment 5)“ (BI Thinkers Talk nr.71, 2025-12) | 11 |
 | [Direct Lake](direct-lake.md) | Direct Lake gegensatz DirectQuery | automatisch extrahiert, Quellenstelle vorhanden | „glaube ich ja, dass wir da Direct Lake nicht hinbekommen, aber für so ein kleinen Use Case wird's ja Direct Query wahrscheinlich auch tun“ (BI Thinkers Talk Nr.62, 2025-05) | 46 |
+| [Import Mode](import-mode.md) | Import Mode gegensatz DirectQuery | automatisch extrahiert, Quellenstelle vorhanden | „Direkte Anfrage schlecht. Sie sollten den Modus verwenden Importieren.“ (Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė, 2026-09) | 7 |
 | [Power BI](power-bi.md) | DirectQuery und Power BI im selben Segment | Heuristik, gezählt |  | 39 |
 | [Microsoft Fabric](microsoft-fabric.md) | DirectQuery und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 34 |
 | [Performance](performance.md) | DirectQuery und Performance im selben Segment | Heuristik, gezählt |  | 32 |
@@ -42,7 +43,6 @@ Direct Query
 | [Snowflake](snowflake.md) | DirectQuery und Snowflake im selben Segment | Heuristik, gezählt |  | 19 |
 | [Fabric Capacity](fabric-capacity.md) | DirectQuery und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 19 |
 | [Row-Level Security](row-level-security.md) | DirectQuery und Row-Level Security im selben Segment | Heuristik, gezählt |  | 15 |
-| [Visualisierung](visualisierung.md) | DirectQuery und Visualisierung im selben Segment | Heuristik, gezählt |  | 13 |
 
 ## Kernaussagen
 
@@ -50,6 +50,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Warnung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 28:25 | auf die Sekunde | In Kundenprojekten, in denen Power BI wegen der Governance in Unity Catalog nur per DirectQuery auf Databricks zugreifen darf, wird es als sehr langsam empfunden, weshalb Vitalija Bartusevičiūtė dort zum Import-Modus rät. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1705s) |
 | Fakt | Daten-WG Life-Update \| Fabric Architekturen | 2026-08 | 07:50 | auf die Sekunde | In diesem Projekt wird bewusst weder DirectQuery noch Direct Lake genutzt, um die Fabric-Kapazitaet durch das mit Power-BI-Pro-Lizenzen ausgerollte Frontend nicht zu belasten. | [▶](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=470s) |
 | Empfehlung | Fabric & Power BI Quarterly · 2026-1 | 2026-01 | 25:32 | auf die Sekunde | Gespiegelte Daten in Fabric zu nutzen ist günstiger, als DirectQuery direkt gegen große Lake-Systeme wie Snowflake oder Databricks zu fahren, weil dort pro Abfrage Rechenkosten anfallen. | [▶](https://www.youtube.com/watch?v=TYp5xCAU2AU&t=1532s) |
 | Meinung | BI Thinkers Talk nr.71 | 2025-12 | 08:04 | Abschnittsanfang | DirectQuery unterstützt laut den Sprechern bei Quellen wie Snowflake oder Databricks kein Sternschema. | [▶](https://www.youtube.com/watch?v=LUrL8A5lNgI&t=484s) |

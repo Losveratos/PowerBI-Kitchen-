@@ -3,14 +3,14 @@
  "name": "Excel",
  "typ": "tool",
  "slug": "excel",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/excel.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/excel.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/excel.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/excel.json",
- "dokumente_gesamt": 107,
+ "dokumente_gesamt": 108,
  "kernaussagen_gesamt": 40,
  "mit_kernaussagen": 28,
  "aliase": [],
@@ -39,7 +39,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 115,
+   "gemeinsame_segmente": 116,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -75,7 +75,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 47,
+   "gemeinsame_segmente": 48,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -531,31 +531,6 @@
    ]
   },
   {
-   "id": "page:kitchencoach",
-   "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
-   "datum": "2026-12-04",
-   "abdeckung": "nur-text",
-   "anteil": 0.5,
-   "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Kitchen-Caf%C3%A9%20%C2%B7%20Verkauf",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Projekte%20%26%20Stunden",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Chaos-Export",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:kitchencoach_en",
    "titel": "KitchenCoach: Learn Power BI with your own data",
    "datum": "2026-12-04",
@@ -576,6 +551,31 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html#:~:text=Chaos%20Export",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:kitchencoach",
+   "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
+   "datum": "2026-12-04",
+   "abdeckung": "nur-text",
+   "anteil": 0.5,
+   "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Kitchen-Caf%C3%A9%20%C2%B7%20Verkauf",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Projekte%20%26%20Stunden",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Chaos-Export",
      "sekunde": null
     }
    ]
@@ -2261,6 +2261,21 @@
    ]
   },
   {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "29:01",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1741s",
+     "sekunde": 1741
+    }
+   ]
+  },
+  {
    "id": "yt:cD-5z_Bq0N4",
    "titel": "Projektcontrolling mit dynamischen Arbeitstagen in Power BI",
    "datum": "2025-05-01",
@@ -2306,21 +2321,6 @@
    ]
   },
   {
-   "id": "page:fabscan_en",
-   "titel": "fabscan · Governance checks for Fabric Apps",
-   "datum": "2026-12-01",
-   "abdeckung": "nur-text",
-   "anteil": 0.034,
-   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabscan",
    "titel": "fabscan: Governance-Prüfung für Fabric Apps",
    "datum": "2026-12-01",
@@ -2331,6 +2331,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits",
      "sekunde": null
     }
    ]
@@ -2596,21 +2611,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-doku_en",
-   "titel": "ChartKitchen byDatenWG — Documentation",
-   "datum": "2026-07-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.005,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Format%20string%3A%20scaling%20commas%20and%20decimals%20as%20in%20the%20format%20%28since%201.60%29",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:chartkitchen-doku",
    "titel": "ChartKitchen byDatenWG: Dokumentation",
    "datum": "2026-07-15",
@@ -2621,6 +2621,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Formatstring%3A%20skalierende%20Kommas%20und%20Dezimalstellen%20wie%20Format%20%28seit%201.60%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku_en",
+   "titel": "ChartKitchen byDatenWG — Documentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.005,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=Format%20string%3A%20scaling%20commas%20and%20decimals%20as%20in%20the%20format%20%28since%201.60%29",
      "sekunde": null
     }
    ]

@@ -3,16 +3,16 @@
  "name": "Warehouse",
  "typ": "tool",
  "slug": "warehouse",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/warehouse.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/warehouse.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/warehouse.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/warehouse.json",
  "dokumente_gesamt": 55,
- "kernaussagen_gesamt": 44,
- "mit_kernaussagen": 22,
+ "kernaussagen_gesamt": 45,
+ "mit_kernaussagen": 23,
  "aliase": [
   "Data Warehouse",
   "DWH",
@@ -74,6 +74,15 @@
    "gemeinsame_segmente": 4,
    "beleg": "Data Volt ist das Data Warehouse, wo wirklich Warehousing und Delivery komplett werden",
    "datei": "data-vault.md"
+  },
+  {
+   "id": "tool:sql-server",
+   "name": "SQL Server",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 17,
+   "beleg": "hat einen Akzent Anders als \"SQL\" Server.",
+   "datei": "sql-server.md"
   },
   {
    "id": "tool:microsoft-fabric",
@@ -146,15 +155,6 @@
    "gemeinsame_segmente": 33,
    "beleg": "",
    "datei": "workspace.md"
-  },
-  {
-   "id": "tool:notebook",
-   "name": "Notebook",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 29,
-   "beleg": "",
-   "datei": "notebook.md"
   }
  ],
  "kernaussagen": [
@@ -166,6 +166,15 @@
    "zeit": "00:10",
    "url": "https://www.youtube.com/watch?v=d1RaD9wZRCM&t=10s",
    "aussage": "Als Wege für Writeback werden eine Power App oder (laut Untertitel) Synapse-Data-Warehouse-Taskflows in Fabric genannt."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1201,
+   "zeit": "20:01",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1201s",
+   "aussage": "Das Fabric Warehouse nutzt einen anderen SQL-Dialekt als SQL Server, sodass selbst einfache Anweisungen dort scheitern können."
   },
   {
    "typ": "Fakt",
@@ -887,21 +896,6 @@
    ]
   },
   {
-   "id": "page:fabric-app-werkzeugkette_en",
-   "titel": "Fabric App Toolchain",
-   "datum": "2026-11-27",
-   "abdeckung": "nur-text",
-   "anteil": 0.143,
-   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:fabric-app-werkzeugkette",
    "titel": "Fabric-App-Werkzeugkette",
    "datum": "2026-11-27",
@@ -912,6 +906,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
      "sekunde": null
     }
    ]

@@ -2,10 +2,10 @@
 id: "topic:schulung"
 name: "Schulung"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 51
+dokumente: 52
 kernaussagen: 38
 mit_kernaussagen: 21
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/schulung.html"
@@ -34,19 +34,19 @@ Training, Enablement, Lernen, Schulungen, Workshop, Trainings
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
 | [Power BI](power-bi.md) | Schulung und Power BI im selben Segment | Heuristik, gezählt |  | 65 |
-| [Microsoft Fabric](microsoft-fabric.md) | Schulung und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 47 |
+| [Microsoft Fabric](microsoft-fabric.md) | Schulung und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 48 |
 | [Reporting](reporting.md) | Schulung und Reporting im selben Segment | Heuristik, gezählt |  | 35 |
 | [Visualisierung](visualisierung.md) | Schulung und Visualisierung im selben Segment | Heuristik, gezählt |  | 35 |
-| [KI](ki.md) | Schulung und KI im selben Segment | Heuristik, gezählt |  | 33 |
+| [KI](ki.md) | Schulung und KI im selben Segment | Heuristik, gezählt |  | 34 |
 | [Daten-WG](daten-wg.md) | Schulung und Daten-WG im selben Segment | Heuristik, gezählt |  | 33 |
 | [Performance](performance.md) | Schulung und Performance im selben Segment | Heuristik, gezählt |  | 20 |
 | [DAX](dax.md) | Schulung und DAX im selben Segment | Heuristik, gezählt |  | 20 |
 | [Datenmodellierung](datenmodellierung.md) | Schulung und Datenmodellierung im selben Segment | Heuristik, gezählt |  | 20 |
 | [Lizenzen](lizenzen.md) | Schulung und Lizenzen im selben Segment | Heuristik, gezählt |  | 19 |
 | [Copilot](copilot.md) | Schulung und Copilot im selben Segment | Heuristik, gezählt |  | 18 |
+| [SQL](sql.md) | Schulung und SQL im selben Segment | Heuristik, gezählt |  | 16 |
 | [Fabric Capacity](fabric-capacity.md) | Schulung und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 16 |
 | [Community](community.md) | Schulung und Community im selben Segment | Heuristik, gezählt |  | 15 |
-| [SQL](sql.md) | Schulung und SQL im selben Segment | Heuristik, gezählt |  | 14 |
 | [Planung](planung.md) | Schulung und Planung im selben Segment | Heuristik, gezählt |  | 12 |
 
 ## Kernaussagen
@@ -115,6 +115,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [IBCS-Berichte in Power BI: Standard statt Bauchgefühl](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Wo%20IBCS%20an%20Grenzen%20st%C3%B6%C3%9Ft) · [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=3.%20Eigene%20Visuals%3A%20Deneb%20oder%20ein%20ma%C3%9Fgeschneidertes%20.pbiviz) |
 | [From Oracle to Empathy](https://www.youtube.com/watch?v=1yuQVABBrNs) | 2025-09-01 | kernaussagen+zeitstempel | [06:00](https://www.youtube.com/watch?v=1yuQVABBrNs&t=360s) · [22:13](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1333s) · [23:46](https://www.youtube.com/watch?v=1yuQVABBrNs&t=1426s) |
 | [Daten-WG 2026 Lineup](https://www.youtube.com/watch?v=AX7b8_aNekw) | 2026-05-01 | kernaussagen+zeitstempel | [02:51](https://www.youtube.com/watch?v=AX7b8_aNekw&t=171s) · [04:01](https://www.youtube.com/watch?v=AX7b8_aNekw&t=241s) · [14:02](https://www.youtube.com/watch?v=AX7b8_aNekw&t=842s) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [12:10](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=730s) · [14:14](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=854s) · [31:30](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1890s) |
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [15:33](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=933s) · [17:12](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=1032s) · [29:59](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=1799s) |
 | [GxP Talk - KI im regulierten Umfeld?](https://www.youtube.com/watch?v=XtH4JqTwaqM) | 2026-05-01 | kernaussagen+zeitstempel | [42:11](https://www.youtube.com/watch?v=XtH4JqTwaqM&t=2531s) · [48:52](https://www.youtube.com/watch?v=XtH4JqTwaqM&t=2932s) · [55:31](https://www.youtube.com/watch?v=XtH4JqTwaqM&t=3331s) |
 | [Wie viel CO₂ steckt in einem Token?](https://datenwgknowledgekitchen.com/ki-co2-simulator.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/ki-co2-simulator.html#:~:text=Grenzen) |
@@ -137,9 +138,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [BI Thinkers Talk nr.84](https://www.youtube.com/watch?v=Vl0uywYVLZw) | 2026-11-01 | kernaussagen+zeitstempel | [39:09](https://www.youtube.com/watch?v=Vl0uywYVLZw&t=2349s) · [1:00:03](https://www.youtube.com/watch?v=Vl0uywYVLZw&t=3603s) |
 | [Ein CRM bauen mit Fabric Apps, inklusive MCP für Claude](https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de) | 2026-12-06 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Produktkatalog%20und%20Events%20geh%C3%B6ren%20ins%20selbe%20CRM) |
 | [Unboxing MCP Server for Power BI Modelling](https://www.youtube.com/watch?v=iinfiHxznOU) | 2025-12-01 | kernaussagen+zeitstempel | [43:00](https://www.youtube.com/watch?v=iinfiHxznOU&t=2580s) · [52:39](https://www.youtube.com/watch?v=iinfiHxznOU&t=3159s) |
-| [BI Thinkers Talk nr.68](https://www.youtube.com/watch?v=VD1N68Fhoco) | 2025-10-01 | kernaussagen+zeitstempel | [46:52](https://www.youtube.com/watch?v=VD1N68Fhoco&t=2812s) · [1:01:04](https://www.youtube.com/watch?v=VD1N68Fhoco&t=3664s) |
 
-40 von 51 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/schulung.json).
+40 von 52 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/schulung.json).
 
 ## Hinweise
 

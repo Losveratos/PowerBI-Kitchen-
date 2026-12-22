@@ -3,16 +3,16 @@
  "name": "Teams",
  "typ": "tool",
  "slug": "teams",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/teams.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/teams.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/teams.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/teams.json",
- "dokumente_gesamt": 38,
- "kernaussagen_gesamt": 5,
- "mit_kernaussagen": 3,
+ "dokumente_gesamt": 39,
+ "kernaussagen_gesamt": 6,
+ "mit_kernaussagen": 4,
  "aliase": [
   "Microsoft Teams",
   "MS Teams"
@@ -33,7 +33,7 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 33,
+   "gemeinsame_segmente": 34,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -51,7 +51,7 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 26,
+   "gemeinsame_segmente": 27,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -164,6 +164,15 @@
    "zeit": "53:27",
    "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=3207s",
    "aussage": "Ein mitlaufendes Transkript in Workshops kann dazu führen, dass Teilnehmende weniger offen reden und sich selbst zensieren."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 648,
+   "zeit": "10:48",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=648s",
+   "aussage": "In einem genannten Anwendungsfall fragen Filialleiter kleiner Läden, die keine Power-BI-Berichte öffnen können, ihre Zahlen per Genie im Teams-Chat ab."
   },
   {
    "typ": "Fakt",
@@ -575,6 +584,21 @@
      "label": "04:14",
      "url": "https://www.youtube.com/watch?v=RtUiF1J5XEg&t=254s",
      "sekunde": 254
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "10:40",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=640s",
+     "sekunde": 640
     }
    ]
   },

@@ -2,10 +2,10 @@
 id: "topic:lizenzen"
 name: "Lizenzen"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 62
+dokumente: 63
 kernaussagen: 49
 mit_kernaussagen: 27
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/lizenzen.html"
@@ -35,8 +35,8 @@ Lizenz, Lizenzierung, Licensing, Kosten, Preise, Preis
 | --- | --- | --- | --- | --- |
 | [Reporting](reporting.md) | Lizenzen und Reporting im selben Segment | Heuristik, gezählt |  | 86 |
 | [Visualisierung](visualisierung.md) | Lizenzen und Visualisierung im selben Segment | Heuristik, gezählt |  | 83 |
-| [Power BI](power-bi.md) | Lizenzen und Power BI im selben Segment | Heuristik, gezählt |  | 81 |
-| [Microsoft Fabric](microsoft-fabric.md) | Lizenzen und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 69 |
+| [Power BI](power-bi.md) | Lizenzen und Power BI im selben Segment | Heuristik, gezählt |  | 82 |
+| [Microsoft Fabric](microsoft-fabric.md) | Lizenzen und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 70 |
 | [Fabric Capacity](fabric-capacity.md) | Lizenzen und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 56 |
 | [KI](ki.md) | Lizenzen und KI im selben Segment | Heuristik, gezählt |  | 56 |
 | [IBCS](ibcs.md) | Lizenzen und IBCS im selben Segment | Heuristik, gezählt |  | 39 |
@@ -47,7 +47,7 @@ Lizenz, Lizenzierung, Licensing, Kosten, Preise, Preis
 | [Governance](governance.md) | Lizenzen und Governance im selben Segment | Heuristik, gezählt |  | 27 |
 | [Deneb](deneb.md) | Lizenzen und Deneb im selben Segment | Heuristik, gezählt |  | 27 |
 | [SQL](sql.md) | Lizenzen und SQL im selben Segment | Heuristik, gezählt |  | 23 |
-| [Copilot](copilot.md) | Lizenzen und Copilot im selben Segment | Heuristik, gezählt |  | 23 |
+| [Sicherheit](sicherheit.md) | Lizenzen und Sicherheit im selben Segment | Heuristik, gezählt |  | 23 |
 
 ## Kernaussagen
 
@@ -150,7 +150,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Denken in Tabellen](https://www.youtube.com/watch?v=hbUYMyqb6r8) | 2026-01-01 | kernaussagen+zeitstempel | [31:45](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=1905s) · [35:27](https://www.youtube.com/watch?v=hbUYMyqb6r8&t=2127s) |
 | [Alle 71 Sekunden ein Blitz: Was ein Jahr Kölner Blitzerdaten zeigt](https://datenwgknowledgekitchen.com/koelner-raser-post.html) | 2026-09-26 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/koelner-raser-post.html#:~:text=Selbst%20bauen) |
 
-40 von 62 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/lizenzen.json).
+40 von 63 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/lizenzen.json).
 
 ## Hinweise
 

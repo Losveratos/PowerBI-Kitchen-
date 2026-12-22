@@ -2,10 +2,10 @@
 id: "topic:sicherheit"
 name: "Sicherheit"
 typ: thema
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 86
+dokumente: 87
 kernaussagen: 54
 mit_kernaussagen: 31
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sicherheit.html"
@@ -31,9 +31,9 @@ Security, Datenschutz, DSGVO, Sensitivity Label
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Power BI](power-bi.md) | Sicherheit und Power BI im selben Segment | Heuristik, gezählt |  | 68 |
+| [Power BI](power-bi.md) | Sicherheit und Power BI im selben Segment | Heuristik, gezählt |  | 69 |
 | [Reporting](reporting.md) | Sicherheit und Reporting im selben Segment | Heuristik, gezählt |  | 67 |
-| [Microsoft Fabric](microsoft-fabric.md) | Sicherheit und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 62 |
+| [Microsoft Fabric](microsoft-fabric.md) | Sicherheit und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 63 |
 | [Visualisierung](visualisierung.md) | Sicherheit und Visualisierung im selben Segment | Heuristik, gezählt |  | 53 |
 | [KI](ki.md) | Sicherheit und KI im selben Segment | Heuristik, gezählt |  | 50 |
 | [Row-Level Security](row-level-security.md) | Sicherheit und Row-Level Security im selben Segment | Heuristik, gezählt |  | 46 |
@@ -42,7 +42,7 @@ Security, Datenschutz, DSGVO, Sensitivity Label
 | [Performance](performance.md) | Sicherheit und Performance im selben Segment | Heuristik, gezählt |  | 27 |
 | [Daten-WG](daten-wg.md) | Sicherheit und Daten-WG im selben Segment | Heuristik, gezählt |  | 24 |
 | [Lakehouse](lakehouse.md) | Sicherheit und Lakehouse im selben Segment | Heuristik, gezählt |  | 23 |
-| [Lizenzen](lizenzen.md) | Sicherheit und Lizenzen im selben Segment | Heuristik, gezählt |  | 22 |
+| [Lizenzen](lizenzen.md) | Sicherheit und Lizenzen im selben Segment | Heuristik, gezählt |  | 23 |
 | [IBCS](ibcs.md) | Sicherheit und IBCS im selben Segment | Heuristik, gezählt |  | 21 |
 | [OneLake](onelake.md) | Sicherheit und OneLake im selben Segment | Heuristik, gezählt |  | 20 |
 | [SQL](sql.md) | Sicherheit und SQL im selben Segment | Heuristik, gezählt |  | 20 |
@@ -121,8 +121,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Prinzipien oder Paragrafen](https://www.youtube.com/watch?v=6WhWLcuFvZE) | 2026-02-01 | kernaussagen+zeitstempel | [09:56](https://www.youtube.com/watch?v=6WhWLcuFvZE&t=596s) · [11:50](https://www.youtube.com/watch?v=6WhWLcuFvZE&t=710s) · [14:37](https://www.youtube.com/watch?v=6WhWLcuFvZE&t=877s) |
 | [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=What%20you%20need%20and%20what%20fabscan%20then%20sees) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Five%20questions%20instead%20of%20one%20score) |
 | [Fabric & Power BI Quarterly \| 2025 Q2](https://www.youtube.com/watch?v=lAh9ajR2Nrw) | 2025-04-01 | kernaussagen+zeitstempel | [15:50](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=950s) · [17:31](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=1051s) · [30:50](https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=1850s) |
-| [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=02%20%C2%B7%20Weiter%20in%20der%20Dokumentation) |
 | [ChartKitchen byDatenWG — Quick Start](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart_en.html#:~:text=02%20%C2%B7%20Continue%20in%20the%20documentation) |
+| [ChartKitchen byDatenWG: Schnellstart](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/chartkitchen-schnellstart.html#:~:text=02%20%C2%B7%20Weiter%20in%20der%20Dokumentation) |
 | [Security & Deployment of the byDatenWG Visuals](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html) | 2026-10-20 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html) · [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=08%20%C2%B7%20Contact%20%26%20status) · [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit_en.html#:~:text=02%20%C2%B7%20Data%20flow%20%26%20network) |
 | [Sicherheit & Betrieb der byDatenWG-Visuals](https://datenwgknowledgekitchen.com/visuals-sicherheit.html) | 2026-10-20 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit.html) · [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit.html#:~:text=03%20%C2%B7%20Was%20gespeichert%20wird) · [Abschnitt](https://datenwgknowledgekitchen.com/visuals-sicherheit.html#:~:text=02%20%C2%B7%20Datenfluss%20%26%20Netzwerk) |
 | [Sankey trifft IBCS-Wasserfall](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html) | 2026-10-29 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Selbst%20umschalten) · [Abschnitt](https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Warum%20das%20im%20Controlling%20%2Aeine%20echte%20Alternative%2A%20ist) |
@@ -153,7 +153,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [IBCS-Berichte in Power BI: Standard statt Bauchgefühl](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md) | 2026-09-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Governance%20nicht%20vergessen%3A%20Custom%20Visuals%20sauber%20ausrollen) |
 | [Power BI Update Mai 2025](https://www.youtube.com/watch?v=zkfdfc5fo-E) | 2025-05-01 | nur-zeitstempel | [11:21](https://www.youtube.com/watch?v=zkfdfc5fo-E&t=681s) |
 
-40 von 86 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/sicherheit.json).
+40 von 87 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/sicherheit.json).
 
 ## Hinweise
 

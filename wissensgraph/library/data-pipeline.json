@@ -3,14 +3,14 @@
  "name": "Data Pipeline",
  "typ": "tool",
  "slug": "data-pipeline",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/data-pipeline.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/data-pipeline.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/data-pipeline.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/data-pipeline.json",
- "dokumente_gesamt": 10,
+ "dokumente_gesamt": 11,
  "kernaussagen_gesamt": 20,
  "mit_kernaussagen": 13,
  "aliase": [
@@ -138,6 +138,15 @@
    "datei": "fabric-capacity.md"
   },
   {
+   "id": "tool:azure",
+   "name": "Azure",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 18,
+   "beleg": "",
+   "datei": "azure.md"
+  },
+  {
    "id": "tool:direct-lake",
    "name": "Direct Lake",
    "kantentyp": "ko-vorkommen",
@@ -145,15 +154,6 @@
    "gemeinsame_segmente": 18,
    "beleg": "",
    "datei": "direct-lake.md"
-  },
-  {
-   "id": "tool:azure",
-   "name": "Azure",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 17,
-   "beleg": "",
-   "datei": "azure.md"
   }
  ],
  "kernaussagen": [
@@ -486,6 +486,26 @@
      "label": "49:42",
      "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk&t=2982s",
      "sekunde": 2982
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.08,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "01:02",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=62s",
+     "sekunde": 62
+    },
+    {
+     "label": "05:39",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=339s",
+     "sekunde": 339
     }
    ]
   },

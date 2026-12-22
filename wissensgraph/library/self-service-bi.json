@@ -3,8 +3,8 @@
  "name": "Self-Service BI",
  "typ": "thema",
  "slug": "self-service-bi",
- "stand": "2026-12-21",
- "build": "20261221-1811",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/self-service-bi.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/self-service-bi.html",
@@ -1444,21 +1444,6 @@
    ]
   },
   {
-   "id": "page:pnl-doku",
-   "titel": "P&L Statement byDatenWG: Doku",
-   "datum": "2026-10-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.006,
-   "url": "https://datenwgknowledgekitchen.com/pnl-doku.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=03%20%C2%B7%20Der%20Start-Hub",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:pnl-doku_en",
    "titel": "P&L Statement byDatenWG — Documentation",
    "datum": "2026-10-15",
@@ -1474,16 +1459,16 @@
    ]
   },
   {
-   "id": "page:chartkitchen-doku_en",
-   "titel": "ChartKitchen byDatenWG — Documentation",
-   "datum": "2026-07-15",
+   "id": "page:pnl-doku",
+   "titel": "P&L Statement byDatenWG: Doku",
+   "datum": "2026-10-15",
    "abdeckung": "nur-text",
-   "anteil": 0.005,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
+   "anteil": 0.006,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=03%20%C2%B7%20The%20start%20hub",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=03%20%C2%B7%20Der%20Start-Hub",
      "sekunde": null
     }
    ]
@@ -1499,6 +1484,21 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=03%20%C2%B7%20Der%20Start-Hub",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku_en",
+   "titel": "ChartKitchen byDatenWG — Documentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.005,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=03%20%C2%B7%20The%20start%20hub",
      "sekunde": null
     }
    ]

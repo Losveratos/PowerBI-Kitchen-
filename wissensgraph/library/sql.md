@@ -2,12 +2,12 @@
 id: "tool:sql"
 name: "SQL"
 typ: tool
-stand: "2026-12-21"
-build: "20261221-1811"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 66
-kernaussagen: 31
-mit_kernaussagen: 16
+dokumente: 67
+kernaussagen: 34
+mit_kernaussagen: 17
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/sql.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/sql.md"
@@ -30,20 +30,20 @@ SQL-Abfrage, SQL-Abfragen
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
 | [Translytical Task Flows](translytical-task-flows.md) | Translytical Task Flows setzt-voraus SQL | automatisch extrahiert, Quellenstelle vorhanden | „auch da ein gewisser Vorlauf mit erst Sequel in Fabric GA, dann User Data Functions GA, dann Input Slicer GA und jetzt transitas, das auf all diesen Bausteinen aufbaut“ (Fabric & Power BI Quarterly · 2026-2) | 5 |
-| [Microsoft Fabric](microsoft-fabric.md) | SQL und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 116 |
-| [Power BI](power-bi.md) | SQL und Power BI im selben Segment | Heuristik, gezählt |  | 95 |
+| [Microsoft Fabric](microsoft-fabric.md) | SQL und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 118 |
+| [Power BI](power-bi.md) | SQL und Power BI im selben Segment | Heuristik, gezählt |  | 97 |
 | [Lakehouse](lakehouse.md) | SQL und Lakehouse im selben Segment | Heuristik, gezählt |  | 64 |
 | [Warehouse](warehouse.md) | SQL und Warehouse im selben Segment | Heuristik, gezählt |  | 59 |
-| [SQL Server](sql-server.md) | SQL und SQL Server im selben Segment | Heuristik, gezählt |  | 52 |
+| [SQL Server](sql-server.md) | SQL und SQL Server im selben Segment | Heuristik, gezählt |  | 53 |
 | [Direct Lake](direct-lake.md) | SQL und Direct Lake im selben Segment | Heuristik, gezählt |  | 51 |
 | [OneLake](onelake.md) | SQL und OneLake im selben Segment | Heuristik, gezählt |  | 49 |
-| [KI](ki.md) | SQL und KI im selben Segment | Heuristik, gezählt |  | 41 |
-| [Workspace](workspace.md) | SQL und Workspace im selben Segment | Heuristik, gezählt |  | 40 |
+| [KI](ki.md) | SQL und KI im selben Segment | Heuristik, gezählt |  | 42 |
+| [Workspace](workspace.md) | SQL und Workspace im selben Segment | Heuristik, gezählt |  | 41 |
 | [Fabric Capacity](fabric-capacity.md) | SQL und Fabric Capacity im selben Segment | Heuristik, gezählt |  | 37 |
 | [Performance](performance.md) | SQL und Performance im selben Segment | Heuristik, gezählt |  | 36 |
+| [Spark](spark.md) | SQL und Spark im selben Segment | Heuristik, gezählt |  | 35 |
 | [Dataflow](dataflow.md) | SQL und Dataflow im selben Segment | Heuristik, gezählt |  | 35 |
 | [Reporting](reporting.md) | SQL und Reporting im selben Segment | Heuristik, gezählt |  | 34 |
-| [Notebook](notebook.md) | SQL und Notebook im selben Segment | Heuristik, gezählt |  | 34 |
 
 ## Kernaussagen
 
@@ -51,6 +51,9 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Empfehlung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 15:58 | auf die Sekunde | Ein Genie Space sollte mindestens 10 Benchmarks mit korrekten SQL-Anweisungen enthalten, wobei eine Trefferquote über 80 % als gut gilt. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=958s) |
+| Warnung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 20:01 | auf die Sekunde | Das Fabric Warehouse nutzt einen anderen SQL-Dialekt als SQL Server, sodass selbst einfache Anweisungen dort scheitern können. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1201s) |
+| Meinung | Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė | 2026-09 | 24:36 | auf die Sekunde | Metric Views sind nicht in allen Fällen ausreichend, aber für Vitalija Bartusevičiūtė deutlich besser als reines SQL in einfachen Oberflächen. | [▶](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1476s) |
 | Empfehlung | BI Thinkers Talk nr.82 | 2026-09 | 42:48 | auf die Sekunde | Powertable wird als nützliches Excel-Frontend für SQL empfohlen, bei dem möglichst wenig Logik auf Anwendungsebene liegen sollte. | [▶](https://www.youtube.com/watch?v=xVdorwCzKI8&t=2568s) |
 | Empfehlung | BI Thinkers Talk nr.82 | 2026-09 | 44:07 | auf die Sekunde | Bei Planungs-Frontends sollte der eigentliche Wert in der Datenbank liegen, damit das Frontend jederzeit austauschbar bleibt. | [▶](https://www.youtube.com/watch?v=xVdorwCzKI8&t=2647s) |
 | Fakt | BI Thinkers Talk nr.81 | 2026-09 | 55:11 | auf die Sekunde | Power Table in Fabric Planning ist eine Excel-Oberfläche für eine SQL-Datenbank, mit der sich zum Beispiel Mapping-Tabellen für Obergruppen pflegen lassen. | [▶](https://www.youtube.com/watch?v=QzpefiJPU08&t=3311s) |
@@ -89,6 +92,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | --- | --- | --- | --- |
 | [Brian Bønks Rat an kleine Konferenzen – und warum wir ihn ernst nehmen](https://www.youtube.com/watch?v=QyhnWfGih_o) | 2026-05-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=QyhnWfGih_o&t=0s) |
 | [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Typische%20Nutzung) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Snippet%20%C2%B7%20Gold-Tabelle%20per%20CTAS%20aus%20dem%20Lakehouse) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Snippet%20%C2%B7%20View%20f%C3%BCr%20Ad-hoc-Analysen) |
+| [Databricks Explained to a Power BI Guy \| Daten-WG Podcast with Vitalija Bartusevičiūtė](https://www.youtube.com/watch?v=E9kgWtTmwdE) | 2026-09-01 | kernaussagen+zeitstempel | [15:46](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=946s) · [19:44](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1184s) · [21:24](https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1284s) |
 | [Daten-WG Life-Update \| Fabric Architekturen](https://www.youtube.com/watch?v=J-lN5JN-F5I) | 2026-08-01 | kernaussagen+zeitstempel | [00:34](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=34s) · [30:19](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=1819s) · [33:36](https://www.youtube.com/watch?v=J-lN5JN-F5I&t=2016s) |
 | [Daten-WG Deep Dive: AI on top of BI](https://www.youtube.com/watch?v=HXAP16trRc8) | 2025-07-01 | nur-text | [Abschnitt](https://www.youtube.com/watch?v=HXAP16trRc8) · [Abschnitt](https://www.youtube.com/watch?v=HXAP16trRc8) · [Abschnitt](https://www.youtube.com/watch?v=HXAP16trRc8) |
 | [Why Passion Beats Niche](https://www.youtube.com/watch?v=ihi7UiJ_TtQ) | 2025-09-01 | kernaussagen+zeitstempel | [00:00](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=0s) · [02:04](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=124s) · [25:05](https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1505s) |
@@ -123,12 +127,11 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Köln blitzt. 445.483 Mal.](https://datenwgknowledgekitchen.com/koelner-raser-story.html) | 2026-09-25 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/koelner-raser-story.html) |
 | [Daten-WG 2026 Lineup](https://www.youtube.com/watch?v=AX7b8_aNekw) | 2026-05-01 | kernaussagen+zeitstempel | [01:43](https://www.youtube.com/watch?v=AX7b8_aNekw&t=103s) · [15:33](https://www.youtube.com/watch?v=AX7b8_aNekw&t=933s) · [17:05](https://www.youtube.com/watch?v=AX7b8_aNekw&t=1025s) |
 | [BI Thinkers Talk nr.81](https://www.youtube.com/watch?v=QzpefiJPU08) | 2026-09-01 | kernaussagen+zeitstempel | [50:53](https://www.youtube.com/watch?v=QzpefiJPU08&t=3053s) · [54:19](https://www.youtube.com/watch?v=QzpefiJPU08&t=3259s) · [1:06:52](https://www.youtube.com/watch?v=QzpefiJPU08&t=4012s) |
-| [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits) |
 | [fabscan: Governance-Prüfung für Fabric Apps](https://datenwgknowledgekitchen.com/fabscan.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Im%20Bericht) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen) |
+| [fabscan · Governance checks for Fabric Apps](https://datenwgknowledgekitchen.com/fabscan_en.html) | 2026-12-01 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=In%20the%20report) · [Abschnitt](https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits) |
 | [Power BI Update August 2026](https://www.youtube.com/watch?v=GWCHNmLs72M) | 2026-08-01 | nur-zeitstempel | [07:35](https://www.youtube.com/watch?v=GWCHNmLs72M&t=455s) |
-| [Visual Analytics with Power BI](https://www.youtube.com/watch?v=UxE0DPnLgIg) | 2021-09-01 | kernaussagen+zeitstempel | [00:41](https://www.youtube.com/watch?v=UxE0DPnLgIg&t=41s) |
 
-40 von 66 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/sql.json).
+40 von 67 angezeigt, vollständige Liste in der JSON-Datei (https://datenwgknowledgekitchen.com/wissensgraph/library/sql.json).
 
 ## Hinweise
 
