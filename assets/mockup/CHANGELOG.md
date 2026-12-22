@@ -5,6 +5,15 @@ Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrpl
 
 ## Unveröffentlicht
 
+- **Claude-App: Workspace oder Projekt binden (Abnahme 22.12.2026).** Einmal einen Fabric-Workspace oder einen
+  Projektordner binden, die App merkt es sich (`mkapp.bind`): Kopfleiste mit Namen und ⟳, „Bestehendes Projekt“ führt
+  direkt zu Berichten und Fabric Apps der Bindung. Vor dem ersten Workspace ein Check über `dwg fabric status --json`
+  (dwg wird auch an üblichen Orten gesucht, fab, Anmeldung) mit Knopf „Anmelden“ (Terminal mit `fab auth login`) und
+  Satz für ein zu altes dwg. Berichte liegen als feste Kopie unter `~/Projekte/<Workspace>/<Bericht>`, aufgefrischt mit
+  `dwg fabric pull --update` (unverändert: nichts ersetzt). Fabric Apps aus dem Workspace über `dwg fabric list
+  --local`, ohne Quellordner einmal zuweisen (`mkapp.appSrc`). Ein Entwurf mit Änderungen wird nie still ersetzt.
+  Fehler von dwg kommen vollständig statt nur der letzten Zeile. Braucht dwg mit `fabric status`. Test:
+  `tests/mockup/claude-app.test.js` (180 Prüfungen).
 - **Claude-App: Einstieg „Bestehendes Projekt“ als eigener Schritt (Abnahme 21.12.2026).** Startdialog und „⇄ Projekt
   öffnen“ führen in einen Dialog mit zwei Wegen statt in die Seitenleiste vor dem Demo-Bericht. *Ordner auf dem Rechner*:
   Ordneransicht mit „Zuletzt genutzt“, Orten und markierten PBIP- und App-Ordnern, „Öffnen“ in der Zeile, „Nur das Modell
