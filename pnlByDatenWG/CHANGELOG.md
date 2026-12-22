@@ -7,7 +7,8 @@ dort, wo sie bisher falsch waren oder fehlten.
 
 - **Umbuchung ohne neue Summe (P1):** Eine Umbuchung zwischen zwei Konten oder ein umbenanntes Konto mitten in der
   Liste ließ die alte GuV stehen, weil der Fingerabdruck nur Summen, ersten und letzten Wert verglich. Er liest jetzt
-  jeden Wert an seiner Stelle (`columnHash`, gleiche Zeit je Update wie 1.12).
+  jeden Wert an seiner Stelle (`columnHash`).
+  Das kostet bei 60.000 Datenzeilen rund 60 bis 80 ms je Update, vorher meist unter 20 ms.
 - **Formeln mit leeren Konten (P2):** Bei `+` und `−` zählt ein leerer Summand als 0, wie in einer Zwischensumme. Ein
   Konto, das nur im Februar gebucht ist, nahm bisher Januar und März aus dem EBIT: aus 630 wurde 230. Sind beide Seiten
   leer, bleibt das Ergebnis leer. Kennzahlen, Divisionen und Bestände gelten nicht als 0, `1 − [Quote]` bleibt ohne
