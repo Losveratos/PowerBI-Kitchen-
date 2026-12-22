@@ -22,7 +22,8 @@ bestehender Berichte, weil es dort falsch war.
 - **Matrix mit Σ-Zeile schneller (L1).** Die Liste der summierten Zeilen entsteht einmal statt je Zeile und Spalte
   neu. 200 Zeilen × 12 Spalten: Update von 255 auf rund 50 ms, 800 Zeilen: von 6,8 s auf 0,15 s.
 - Kontaktadresse im Paket ist jetzt die der Website.
-- In Power BI Desktop noch nicht abgenommen, geprüft im Browser-Harness.
+- In Power BI Desktop an einem Demo-Cockpit geprüft: lädt, gleiche Zahlen wie 1.62. Die Korrekturfälle selbst sind im
+  Browser-Harness geprüft.
 - Tests: `npm run test:fix` (12 Prüfungen, 8 davon gegen 1.62 rot). Der Workflow `visual-build.yml` führt jetzt auch
   Skalen, Notation, Export, Korrekturen und `guide:check` aus. Bildvergleich gegen 1.62: 48 von 1360 Stufen anders,
   ausschließlich Δ-Panels unter 4 px Zeichenhöhe, in 41 davon zeigten Nadeln in die falsche Richtung.

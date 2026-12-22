@@ -32,7 +32,8 @@ dort, wo sie bisher falsch waren oder fehlten.
 
 Paket `dist/pnlByDatenWG3F9A7D2C51E64B08A1C4E7F0B92D6358.1.13.0.0.pbiviz`, 260 578 Byte,
 SHA-256 `af6ab8c692698a67a15d353728f544f9f93de676c30aeee06c0564e8bf29c871`. Paketprüfung: `privileges` und `externalJS` leer, keine der zwölf
-Netzwerk- und Speicher-Funktionen im Bundle. In Power BI Desktop noch nicht abgenommen.
+Netzwerk- und Speicher-Funktionen im Bundle. In Power BI Desktop an einem Demo-Cockpit geprüft: lädt, gleiche
+Zahlen wie 1.12. Die Korrekturfälle selbst sind im Browser-Harness geprüft.
 
 ## 1.12.0.0 (2026-12-04): Hinweis ohne Rechenvorzeichen, Leerzustand für Leser
 

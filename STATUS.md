@@ -45,7 +45,7 @@ die produktspezifischen in den Backlogs der Visuals. Kurzfassung Stand 01.12.202
   (bestätigt 01.12.). Für alle offen: Browser-Lauf ohne Netzwerk, Schwester-Repo, Showcase (dwg-cli, Fabric-Deploy).
 - **ChartKitchen 1.63.0.0 und P&L 1.13.0.0** (22.12.2026, Paket 1 der Prüfung 12/2026): Korrekturen ohne neue
   Einstellung, je mit Test (`npm run test:fix`), neuer Workflow `pnl-build.yml`. Lokal vorbereitet auf
-  `claude/review-ck-pnl-2026-12`. Offen: Abnahme in Power BI Desktop, Share-Repo, Pakete 2 bis 4 (Backlogs der Visuals).
+  `claude/review-ck-pnl-2026-12`. In Desktop an einem Demo-Cockpit geprüft. Offen: Share-Repo, Pakete 2 bis 4 (Backlogs der Visuals).
 - **P&L 1.12.0.0** (04.12.2026, UX-Review Auftrag F, PL-2): Hinweis ohne Rechenvorzeichen und Leerzustand für Leser,
   in Desktop abgenommen, seit 04.12.2026 auf `main` (PR #123).
 - **Start hier und Lernen** (20.12.2026): Neue Seiten `start-hier.html` und `lernen.html` (+ `_en`). „Start hier“ ist ein kuratierter Einstieg mit vier Wegen (Entdecken, Bauen, Lernen, Zuhören) und Daten-WG-Box; „Lernen“ ordnet alle Lernangebote nach Absicht, mit Lernpfad in drei Stufen. Der Knopf „Start hier“ (Startseite, `site-chrome.js`) zeigt jetzt dorthin statt auf `folgen.html#start`; im Lernen-Menü steht oben „Alle Lernwege“. Etappe C aus dem Plan zum Feedback von GPT Astra.
