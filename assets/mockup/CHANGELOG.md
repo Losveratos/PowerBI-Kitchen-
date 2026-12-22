@@ -3,6 +3,15 @@
 Versionsgeschichte, neueste zuerst. Nutzerdoku: [`README.md`](README.md). Fahrplan: [`PLAN-1.0.md`](PLAN-1.0.md).
 Ältere Abschnitte sind Bauprotokolle aus der jeweiligen Zeit und nennen Arbeitsstände und Branches von damals.
 
+## Unveröffentlicht
+
+- **Claude-App: Einstieg „Bestehendes Projekt“ als eigener Schritt (Abnahme 21.12.2026).** Startdialog und „⇄ Projekt
+  öffnen“ führen in einen Dialog mit zwei Wegen statt in die Seitenleiste vor dem Demo-Bericht. *Ordner auf dem Rechner*:
+  Ordneransicht mit „Zuletzt genutzt“, Orten und markierten PBIP- und App-Ordnern, „Öffnen“ in der Zeile, „Nur das Modell
+  laden“, Pfad als Ausweg. *Aus Fabric-Workspace*: Workspaces und Berichte als Listen mit Suche (`dwg fabric list`), dann
+  `dwg fabric pull` und der Standards-Dialog. Fehler und Fortschritt stehen im Dialog. Der Reiter „Projekt“ zeigt nur noch
+  das aktuelle Projekt, „Anderes Projekt …“ und „Neu einlesen“. Test: `tests/mockup/claude-app.test.js` (162 Prüfungen).
+
 ## v0.16.0 (21.12.2026)
 
 Neuer Einstieg „Bestehendes Projekt“: einen Power-BI-Bericht (PBIP), eine Fabric App oder einen Bericht aus dem
