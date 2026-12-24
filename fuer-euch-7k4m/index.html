@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1a38">
+<title>Post für Angela &amp; Uwe</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='10' width='24' height='18' rx='2' fill='%23d8432e'/%3E%3Cpath d='M14 10h4v18h-4z' fill='%23ffe3a3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/fonts/fraunces/fraunces.css">
+<link rel="stylesheet" href="../assets/fonts/geist/geist.css">
+<style>
+  :root {
+    --nacht: #0b1a38;
+    --papier: #fff8ea;
+    --tinte: #14284a;
+    --tinte-weich: #4a5a76;
+    --rot: #c93a26;
+    --linie: #d9cbb0;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Geist', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { overflow-x: hidden; background: var(--nacht); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--sans); font-size: 18px; line-height: 1.5; color: #fff; min-height: 100vh; min-height: 100svh; }
+  body:not([data-szene=gutschein]) { overflow: hidden; position: fixed; inset: 0; }
+  #meer { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  [hidden] { display: none !important; }
+
+  .ebene { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: calc(env(safe-area-inset-top) + 44px) 24px calc(env(safe-area-inset-bottom) + 30px);
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  h1, h2 { font-family: var(--serif); font-weight: 560; line-height: 1.08; text-wrap: balance; }
+  .ebene h1 { font-size: clamp(2rem, 10vw, 3.9rem); }
+  .ebene p { margin-top: 14px; font-size: 1.16rem; max-width: 21em; text-wrap: balance; }
+  .ebene .unten { margin-top: auto; width: 100%; max-width: 400px; }
+
+  .knopf { appearance: none; border: 0; cursor: pointer; font: 600 1.16rem/1.2 var(--sans); color: #fff; background: var(--rot);
+    min-height: 60px; padding: 14px 26px; border-radius: 30px; width: 100%; touch-action: manipulation; text-decoration: none;
+    display: flex; align-items: center; justify-content: center; }
+  .knopf:active { transform: translateY(2px); }
+  .knopf.zweit { background: transparent; color: var(--tinte); border: 2px solid var(--tinte); }
+  .leise { appearance: none; background: none; border: 0; color: inherit; font: 500 1rem var(--sans); text-decoration: underline;
+    text-underline-offset: 4px; min-height: 48px; padding: 8px 16px; cursor: pointer; }
+  :focus-visible { outline: 3px solid #ffd35c; outline-offset: 3px; }
+
+  #ton { position: fixed; z-index: 9; right: calc(env(safe-area-inset-right) + 10px); bottom: calc(env(safe-area-inset-bottom) + 10px);
+    width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(11,26,56,.6); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  body:not([data-szene=spiel]) #ton { display: none; }
+  #ton .aus { display: none; }
+  #ton[aria-pressed=false] .aus { display: block; }
+  #ton[aria-pressed=false] .an { display: none; }
+
+  #spiel { touch-action: none; cursor: grab; padding-left: 10px; padding-right: 10px; padding-top: calc(env(safe-area-inset-top) + 18px); }
+  .wort { display: flex; gap: clamp(3px, 1.1vw, 7px); justify-content: center; }
+  .wort span { width: clamp(27px, 8.4vw, 46px); height: clamp(38px, 11.6vw, 60px); border-radius: 7px; display: grid; place-items: center;
+    background: rgba(11,26,56,.42); border: 2px solid rgba(255,255,255,.6);
+    font: 650 clamp(1.3rem, 6.4vw, 2.2rem)/1 var(--serif); color: transparent; }
+  .wort span.da { background: var(--papier); border-color: var(--papier); color: var(--rot); animation: plopp .45s cubic-bezier(.3,1.7,.5,1); }
+  @keyframes plopp { from { transform: scale(.3) rotate(-14deg); } }
+  #ansage { margin-top: 16px; min-height: 2.6em; font-weight: 550; font-size: 1.16rem; text-shadow: 0 1px 8px rgba(11,26,56,.7); }
+  #spiel .leise { margin-top: auto; text-shadow: 0 1px 8px rgba(11,26,56,.8); }
+
+  #jubel h2 { font-size: clamp(2.6rem, 13vw, 4.6rem); margin-top: 26px; min-height: 2.2em; text-shadow: 0 2px 14px rgba(11,26,56,.55); }
+  #jubel h2.gross { color: var(--tinte); text-shadow: none; animation: plopp .7s cubic-bezier(.3,1.5,.5,1); }
+  #jubel h2.klein { font-size: clamp(1.7rem, 7.6vw, 2.6rem); }
+  #wort2 span { animation: none; transition: transform 1.1s cubic-bezier(.5,0,.2,1); }
+
+  main { position: relative; padding: calc(env(safe-area-inset-top) + 26px) 14px calc(env(safe-area-inset-bottom) + 40px); max-width: 520px; margin: 0 auto; }
+  .karte { background: var(--papier); color: var(--tinte); border-radius: 18px; filter: drop-shadow(0 14px 26px rgba(11,26,56,.28)); animation: rein .9s cubic-bezier(.2,.9,.3,1); }
+  @keyframes rein { from { transform: translateY(70vh); } }
+  .kopf { background: var(--rot); color: #fff; border-radius: 18px 18px 0 0; padding: 14px 22px; display: flex; justify-content: space-between; font-weight: 600; }
+  .innen { padding: 26px 22px 24px; }
+  .karte h1 { font-size: clamp(2.1rem, 10vw, 2.9rem); outline: none; }
+  .karte .gruss { margin-top: 14px; }
+  .riss { height: 24px; position: relative; background: radial-gradient(circle at 0 50%, transparent 11px, var(--papier) 12px) left/51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 11px, var(--papier) 12px) right/51% 100% no-repeat; margin: 0; }
+  .karte.mit-riss { background: none; }
+  .mit-riss .innen { background: var(--papier); }
+  .mit-riss .innen:last-child { border-radius: 0 0 18px 18px; }
+  .riss::after { content: ''; position: absolute; left: 20px; right: 20px; top: 11px; border-top: 2px dashed var(--linie); }
+  dl { display: grid; gap: 14px; }
+  dt { font-size: .95rem; color: var(--tinte-weich); }
+  dd { margin: 0; font: 560 1.4rem/1.2 var(--serif); }
+  .gruppe { display: grid; gap: 20px; margin-top: 22px; }
+  .wunsch { margin-top: 26px; animation: none; }
+  .wunsch h2 { font-size: 1.85rem; }
+  .wunsch p { margin-top: 10px; }
+  fieldset { border: 0; padding: 0; margin-top: 26px; min-width: 0; }
+  legend, .lab { font-weight: 600; font-size: 1.12rem; padding: 0; margin-bottom: 10px; display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+  .chips label { position: relative; cursor: pointer; }
+  .chips input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .chips span { display: flex; align-items: center; min-height: 50px; padding: 8px 18px; border: 2px solid var(--linie); border-radius: 26px; font-weight: 500; background: #fff; }
+  .chips input:checked + span { background: var(--tinte); border-color: var(--tinte); color: #fff; }
+  .chips input:focus-visible + span { outline: 3px solid var(--rot); outline-offset: 2px; }
+  .chips.monate { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .chips.monate span { justify-content: center; padding: 8px 4px; font-size: 1rem; }
+  .zeiten { display: grid; gap: 12px; }
+  .zeit { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .zeit label { font-size: 1rem; color: var(--tinte-weich); min-width: 0; }
+  .zeit input { display: block; width: 100%; min-width: 0; min-height: 52px; margin-top: 4px; padding: 8px 8px; font: 500 1rem var(--sans); color: var(--tinte); background: #fff; border: 2px solid var(--linie); border-radius: 14px; -webkit-appearance: none; appearance: none; }
+  .zeit input:focus { outline: 3px solid var(--tinte); }
+  .zeit .falsch { grid-column: 1 / -1; color: #a82a18; font-weight: 550; }
+  .mehr { padding-left: 0; }
+  textarea { width: 100%; min-height: 110px; font: 400 1.05rem/1.45 var(--sans); color: var(--tinte); background: #fff; border: 2px solid var(--linie); border-radius: 14px; padding: 12px 14px; resize: vertical; }
+  textarea::placeholder { color: #6a7488; }
+  textarea:focus { outline: 3px solid var(--tinte); }
+  .senden { display: grid; gap: 12px; margin-top: 24px; }
+  #meldung { min-height: 1.5em; text-align: center; font-weight: 550; }
+  .fuss { text-align: center; margin-top: 18px; color: #fff; }
+
+  @media (max-height: 620px) {
+    .ebene { padding-top: calc(env(safe-area-inset-top) + 18px); padding-bottom: 16px; }
+    .ebene h1 { font-size: 2rem; } .ebene p { font-size: 1.05rem; margin-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .karte, .wort span.da, #jubel h2 { animation: none; } }
+</style>
+</head>
+<body data-szene="start">
+<canvas id="meer" aria-hidden="true"></canvas>
+
+<section class="ebene" id="start">
+  <h1>Frohe Weihnachten, Angela &amp;&nbsp;Uwe!</h1>
+  <p id="starttext">Hier steht ein Paket für euch im Schnee.</p>
+  <div class="unten">
+    <button class="knopf" id="auspacken">Paket antippen</button>
+    <button class="leise" id="direkt" hidden>Direkt zum Gutschein</button>
+  </div>
+</section>
+
+<section class="ebene" id="spiel" hidden aria-label="Spiel: Buchstaben einsammeln">
+  <div class="wort" id="wort" role="img" aria-label="Zehn Felder für Buchstaben"></div>
+  <p id="ansage" role="status"></p>
+  <button class="leise" id="ueberspringen">Spiel überspringen</button>
+</section>
+
+<section class="ebene" id="jubel" hidden>
+  <div class="wort" id="wort2" aria-hidden="true"></div>
+  <h2 id="ruf" role="status"></h2>
+</section>
+
+<button id="ton" aria-pressed="true" aria-label="Ton">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="an" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="aus" d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+</button>
+
+<main id="gutschein" hidden>
+  <article class="karte mit-riss">
+    <div class="kopf"><span>Gutschein</span><span>Weihnachten 2026</span></div>
+    <div class="innen">
+      <h1 tabindex="-1" id="titel">Wir laden euch auf eine Kreuzfahrt ein!</h1>
+      <p class="gruss">Liebe Angela, lieber Uwe, das ist unser Weihnachtsgeschenk für euch. Alles Weitere planen wir in Ruhe zusammen.</p>
+    </div>
+    <div class="riss"></div>
+    <div class="innen" style="padding-top:12px">
+      <dl>
+        <div><dt>An Bord</dt><dd>Angela &amp; Uwe</dd></div>
+        <div><dt>Reisedauer</dt><dd>5 bis 7 Tage</dd></div>
+        <div><dt>Reiseziel</dt><dd>Suchen wir zusammen aus</dd></div>
+        <div><dt>Termin</dt><dd>Stimmen wir zusammen ab</dd></div>
+        <div><dt>Von Herzen</dt><dd id="absender"></dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <form class="karte wunsch" id="wunsch">
+    <div class="innen">
+      <h2>Wohin soll es gehen?</h2>
+      <p>Tippt an, was euch gefällt, gern auch mehreres. Gebucht wird erst, wenn wir gesprochen haben.</p>
+      <fieldset><legend>Ziel</legend><div class="chips" data-name="Ziel"></div></fieldset>
+      <fieldset><legend>Welche Monate passen 2027?</legend><div class="chips monate" data-name="Monate"></div></fieldset>
+      <fieldset>
+        <legend>Oder ganz genau: Da haben wir Zeit</legend>
+        <div class="zeiten" id="frei"></div>
+        <button class="leise mehr" type="button" data-fuer="frei">Weiteren Zeitraum hinzufügen</button>
+      </fieldset>
+      <fieldset>
+        <legend>Da geht es nicht</legend>
+        <div class="zeiten" id="nicht"></div>
+        <button class="leise mehr" type="button" data-fuer="nicht">Weiteren Zeitraum hinzufügen</button>
+      </fieldset>
+      <fieldset><legend>Dauer</legend><div class="chips" data-name="Dauer"></div></fieldset>
+      <fieldset>
+        <label class="lab" for="notiz">Was wir sonst wissen sollten</label>
+        <textarea id="notiz" placeholder="Zum Beispiel: Balkon wäre schön, bitte kein Flug."></textarea>
+      </fieldset>
+      <div class="senden">
+        <button class="knopf" type="submit">Mit WhatsApp schicken</button>
+        <button class="knopf zweit" type="button" id="kopieren">Wünsche kopieren</button>
+        <p id="meldung" role="status"></p>
+      </div>
+    </div>
+  </form>
+  <p class="fuss"><button class="leise" id="nochmal">Noch einmal spielen</button></p>
+</main>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- Hier anpassen ---------- */
+const ABSENDER = 'Michael & Marcus';
+const WORT = 'KREUZFAHRT';
+const REIHENFOLGE = [8, 2, 9, 6, 3, 7, 1, 5, 4, 0];   // in dieser Folge kommen die Buchstaben, sortiert wird erst am Schluss
+const AUSWAHL = {
+  Ziel: ['Norwegens Fjorde', 'Ostsee', 'Mittelmeer', 'Kanaren', 'Fluss: Rhein oder Donau', 'Überrascht uns'],
+  Monate: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+  Dauer: ['5 Tage', '6 Tage', '7 Tage']
+};
+/* ----------------------------------- */
+
+const $ = id => document.getElementById(id);
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lager = {
+  get(k) { try { return localStorage.getItem('ahoi-' + k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem('ahoi-' + k, v); } catch (e) {} }
+};
+const klemm = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* ---------- Klang ---------- */
+let ac = null, tonAn = lager.get('ton') !== 'aus';
+$('ton').setAttribute('aria-pressed', tonAn);
+function klang() {
+  const K = window.AudioContext || window.webkitAudioContext;
+  if (!ac && K) ac = new K();
+  if (ac && ac.state !== 'running') ac.resume().catch(() => {});
+}
+function note(f, wann = 0, dauer = .9, laut = .16, art = 'sine') {
+  if (!ac || !tonAn) return;
+  const t = ac.currentTime + wann;
+  [[1, laut], [2, laut * .3], [3, laut * .1]].forEach(([m, l]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = art; o.frequency.value = f * m;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(l, t + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dauer);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dauer + .05);
+  });
+}
+function horn(wann = 0) {
+  if (!ac || !tonAn) return;
+  const t = ac.currentTime + wann, g = ac.createGain(), f = ac.createBiquadFilter();
+  f.type = 'lowpass'; f.frequency.value = 520;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3, t + .12);
+  g.gain.setValueAtTime(.3, t + 1.1); g.gain.exponentialRampToValueAtTime(.0001, t + 1.6);
+  [110, 138.6, 165].forEach(h => { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = h; o.connect(f); o.start(t); o.stop(t + 1.7); });
+  f.connect(g).connect(ac.destination);
+}
+// Jeder Buchstabe spielt den nächsten Ton von „Stille Nacht“ (Melodie von 1818)
+const G = 392, A = 440, E = 329.6, D2 = 587.3, H = 493.9, C2 = 523.3;
+const MELODIE = [G, A, G, E, G, A, G, E, D2, D2];
+
+/* ---------- Zustand ---------- */
+const S = window.spiel = {
+  szene: 'start', tag: 0, tagZiel: 0, meer: 0, meerZiel: 0, tipps: 0, offen: 0, wackel: 0, spur: 0, spurZiel: 0, neig: 0,
+  dinge: [], warte: [], da: 0, fehl: 0, eisIn: 1.5, stoss: 0, funken: [], bunt: [], zeit: 0
+};
+let w, h, hy, sy, mx, halb, gr, dpr;
+const cv = $('meer'), c = cv.getContext('2d');
+function mass() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  w = innerWidth; h = innerHeight;
+  cv.width = w * dpr; cv.height = h * dpr;
+  hy = h * .46; sy = h * .82; mx = w / 2;
+  halb = Math.min(w * .42, 380);
+  gr = Math.min(w * .36, h * .23, 210) / 120;
+}
+addEventListener('resize', mass); mass();
+
+const zufall = (n => () => (n = (n * 16807) % 2147483647) / 2147483647)(24122026);
+const schnee = Array.from({ length: 110 }, () => ({ x: zufall(), y: zufall(), r: .8 + zufall() * 2.4, v: .03 + zufall() * .06, p: zufall() * 6.3 }));
+const sterne = Array.from({ length: 70 }, () => ({ x: zufall(), y: zufall() * .92, r: .5 + zufall() * 1.1, p: zufall() * 6.3 }));
+const wellen = Array.from({ length: 64 }, () => ({ x: zufall() * 2.8 - 1.4, z: zufall(), l: .06 + zufall() * .16 }));
+
+/* ---------- Farben: Winternacht, Morgenrot, Sommertag ---------- */
+const HIMMEL = {
+  oben:  [[11, 26, 56], [62, 62, 126], [84, 172, 214]],
+  unten: [[44, 74, 124], [246, 152, 108], [255, 232, 190]],
+  meerO: [[30, 62, 104], [196, 124, 126], [92, 194, 200]],
+  meerU: [[8, 26, 54], [42, 58, 108], [16, 112, 140]],
+  welle: [[128, 164, 210], [255, 206, 160], [226, 252, 250]],
+  schneeO: [[142, 166, 212], [250, 204, 190], [240, 248, 255]],
+  schneeU: [[58, 84, 142], [104, 104, 164], [150, 180, 220]],
+  furche: [[196, 214, 244], [255, 236, 226], [255, 255, 255]]
+};
+const boden = (schnee, meer, a = 1) => { const p = farbe(schnee, a).match(/[\d.]+/g), q = farbe(meer, a).match(/[\d.]+/g); return `rgba(${[0, 1, 2].map(i => Math.round(lerp(+p[i], +q[i], S.meer))).join()},${a})`; };
+function farbe(name, a = 1) {
+  const s = HIMMEL[name], t = klemm(S.tag, 0, 1) * 2, i = t < 1 ? 0 : 1, k = t - i;
+  return `rgba(${[0, 1, 2].map(j => Math.round(lerp(s[i][j], s[i + 1][j], k))).join()},${a})`;
+}
+function rund(x, y, b, ho, r) {
+  c.beginPath(); c.moveTo(x + r, y);
+  c.arcTo(x + b, y, x + b, y + ho, r); c.arcTo(x + b, y + ho, x, y + ho, r);
+  c.arcTo(x, y + ho, x, y, r); c.arcTo(x, y, x + b, y, r); c.closePath();
+}
+
+/* ---------- Kulisse ---------- */
+function kulisse() {
+  const t = S.tag, z = S.zeit;
+  let g = c.createLinearGradient(0, 0, 0, hy);
+  g.addColorStop(0, farbe('oben')); g.addColorStop(1, farbe('unten'));
+  c.fillStyle = g; c.fillRect(0, 0, w, hy + 1);
+
+  const nacht = klemm(1 - t * 2.2, 0, 1);
+  if (nacht > 0) {
+    c.fillStyle = '#fff';
+    sterne.forEach(s => { c.globalAlpha = nacht * (.45 + .4 * Math.sin(z * 1.4 + s.p)); c.beginPath(); c.arc(s.x * w, s.y * hy, s.r, 0, 7); c.fill(); });
+    c.globalAlpha = 1;
+  }
+  // Sonne steigt hinter dem Schiff auf
+  if (t > .3) {
+    const k = klemm((t - .3) / .7, 0, 1), r = Math.min(w, h) * .13, y = hy + r - k * r * 2.1;
+    g = c.createRadialGradient(mx, y, r * .4, mx, y, r * 4.5);
+    g.addColorStop(0, 'rgba(255,240,190,.85)'); g.addColorStop(1, 'rgba(255,214,150,0)');
+    c.fillStyle = g; c.fillRect(0, 0, w, hy);
+    c.save(); c.beginPath(); c.rect(0, 0, w, hy); c.clip();
+    c.fillStyle = '#fff1bd'; c.beginPath(); c.arc(mx, y, r, 0, 7); c.fill(); c.restore();
+  }
+  // Heimathafen im Schnee bleibt zurück
+  if (S.meer < 1) {
+    c.save(); c.globalAlpha = 1 - S.meer; c.translate(0, hy);
+    const e = Math.min(w / 390, 1.6);
+    [[w - 118 * e, 26], [w - 92 * e, 40], [w - 62 * e, 31], [w - 34 * e, 46], [w - 6 * e, 34]].forEach(([x, ho]) => tanne(x, 2, ho * e / 46));
+    c.fillStyle = boden('schneeO', 'schneeO'); c.beginPath(); c.moveTo(0, 1); c.lineTo(0, -26 * e); c.quadraticCurveTo(70 * e, -38 * e, 158 * e, 1); c.fill();
+    [[10, 22, 20], [38, 18, 27], [62, 24, 17], [94, 18, 14]].forEach(([x, b, ho], i) => {
+      x *= e; b *= e; ho *= e; const u = (-13 + i * 2.6) * e;
+      c.fillStyle = ['#7d3b3b', '#3f5b82', '#8a6a3c', '#4d6b5e'][i]; c.fillRect(x, u - ho, b, ho);
+      c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - 3 * e, u - ho); c.lineTo(x + b / 2, u - ho - 11 * e); c.lineTo(x + b + 3 * e, u - ho); c.fill();
+      c.fillStyle = '#ffd35c'; c.fillRect(x + b * .2, u - ho * .65, 4 * e, 5 * e); c.fillRect(x + b * .6, u - ho * .65, 4 * e, 5 * e);
+    });
+    c.restore();
+  }
+  // Palmeninsel taucht auf
+  if (S.meer > .2) {
+    const k = klemm((S.meer - .2) / .75, 0, 1), e = Math.min(w / 390, 1.6);
+    c.save(); c.beginPath(); c.rect(0, 0, w, hy); c.clip(); c.translate(w - 62 * e, hy + (1 - k) * 50 * e);
+    c.fillStyle = '#e9c98d'; c.beginPath(); c.ellipse(0, 4 * e, 52 * e, 13 * e, 0, 0, 7); c.fill();
+    [[-10, 42, -7], [12, 30, 8]].forEach(([x, ho, n]) => {
+      c.strokeStyle = '#7a5434'; c.lineWidth = 3.6 * e; c.beginPath(); c.moveTo(x * e, -4 * e); c.quadraticCurveTo(x * e, -ho * .6 * e, (x + n) * e, -ho * e); c.stroke();
+      c.strokeStyle = '#2f7d5b'; c.lineWidth = 4 * e; c.lineCap = 'round';
+      [-2.9, -2.3, -1.57, -.85, -.25].forEach(a => {
+        const px = (x + n) * e, py = -ho * e, l = 17 * e, s = Math.sin(z * 1.3) * 1.5 * e;
+        c.beginPath(); c.moveTo(px, py); c.quadraticCurveTo(px + Math.cos(a) * l * .7, py + Math.sin(a) * l * .8 - 3 * e, px + Math.cos(a) * l + s, py + Math.sin(a) * l * .5 + 6 * e); c.stroke();
+      });
+    });
+    c.restore();
+  }
+  // Meer
+  g = c.createLinearGradient(0, hy, 0, h);
+  g.addColorStop(0, boden('schneeO', 'meerO')); g.addColorStop(1, boden('schneeU', 'meerU'));
+  c.fillStyle = g; c.fillRect(0, hy, w, h - hy);
+  c.lineCap = 'round';
+  wellen.forEach(v => {
+    const p = v.z * v.z, y = hy + (h - hy) * p, s = .1 + p;
+    c.strokeStyle = boden('furche', 'welle', .12 + .38 * Math.min(p * 2, 1)); c.lineWidth = .8 + 2.6 * p;
+    const x = mx + v.x * Math.max(w * .5, halb) * (.45 + p), l = v.l * w * s;
+    c.beginPath(); c.moveTo(x - l, y); c.quadraticCurveTo(x, y - 5 * s, x + l, y); c.stroke();
+  });
+}
+
+function tanne(x, y, s) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.fillStyle = '#5b4030'; c.fillRect(-3, -8, 6, 8);
+  [[20, -6, 22], [16, -19, 18], [11, -31, 15]].forEach(([b, yy, ho]) => {
+    c.fillStyle = '#2b5a50'; c.beginPath(); c.moveTo(-b, yy); c.lineTo(0, yy - ho); c.lineTo(b, yy); c.fill();
+    c.fillStyle = '#eef5ff'; c.beginPath(); c.moveTo(-b * .42, yy - ho * .58); c.lineTo(0, yy - ho); c.lineTo(b * .42, yy - ho * .58); c.quadraticCurveTo(0, yy - ho * .38, -b * .42, yy - ho * .58); c.fill();
+  });
+  c.restore();
+}
+function kugel(x, y, s, b) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.fillStyle = 'rgba(30,50,100,.28)'; c.beginPath(); c.ellipse(0, 36, 30, 7, 0, 0, 7); c.fill();
+  c.rotate(Math.sin(S.zeit * 2.4) * .09);
+  c.fillStyle = '#e0a935'; rund(-8, -45, 16, 12, 3); c.fill();
+  c.strokeStyle = '#e0a935'; c.lineWidth = 3; c.beginPath(); c.arc(0, -49, 5, 0, 7); c.stroke();
+  c.fillStyle = '#d8432e'; c.beginPath(); c.arc(0, 0, 36, 0, 7); c.fill();
+  c.fillStyle = '#fff8ea'; c.beginPath(); c.arc(0, 0, 26, 0, 7); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 3.5; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, 31, 3.5, 4.4); c.stroke();
+  c.fillStyle = '#14284a'; c.font = "700 36px Fraunces, Georgia, serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(b, 0, 2);
+  c.restore();
+}
+function schlitten(x, y, s, neig) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.strokeStyle = 'rgba(40,62,120,.3)'; c.lineWidth = 6; c.lineCap = 'butt';
+  [-1, 1].forEach(q => { c.beginPath(); c.moveTo(q * 40, 38); c.quadraticCurveTo(q * 48, 80, q * 62, 150); c.stroke(); });
+  c.fillStyle = 'rgba(30,50,100,.25)'; c.beginPath(); c.ellipse(0, 38, 60, 8, 0, 0, 7); c.fill();
+  c.rotate(neig); c.translate(0, ruhig ? 0 : Math.abs(Math.sin(S.zeit * 6)) * -1.6);
+  // zwei warm eingepackte Fahrgäste
+  [[-22, '#2f7d6b', '#ffe3a3'], [22, '#3c5f9c', '#ffffff']].forEach(([px, m, b]) => {
+    c.fillStyle = m; rund(px - 19, -42, 38, 44, 13); c.fill();
+    c.fillStyle = '#f0c39c'; c.beginPath(); c.arc(px, -52, 13, 0, 7); c.fill();
+    c.fillStyle = m; c.beginPath(); c.arc(px, -55, 14.5, Math.PI, 0); c.lineTo(px + 14.5, -48); c.lineTo(px - 14.5, -48); c.fill();
+    c.fillStyle = b; rund(px - 16, -52, 32, 7, 3.5); c.fill(); c.beginPath(); c.arc(px, -72, 5.5, 0, 7); c.fill();
+    c.fillStyle = '#d8432e'; rund(px - 14, -44, 28, 8, 4); c.fill();
+  });
+  // Kufen und Rückwand
+  c.strokeStyle = '#e0a935'; c.lineWidth = 5; c.lineCap = 'round';
+  [-1, 1].forEach(q => { c.beginPath(); c.moveTo(q * 34, 18); c.lineTo(q * 40, 36); c.moveTo(q * 30, 38); c.lineTo(q * 50, 38); c.stroke(); });
+  c.fillStyle = '#c93a26'; c.beginPath(); c.moveTo(-58, -24); c.quadraticCurveTo(0, -10, 58, -24); c.lineTo(48, 22); c.quadraticCurveTo(0, 29, -48, 22); c.fill();
+  c.strokeStyle = '#ffe3a3'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(-58, -24); c.quadraticCurveTo(0, -10, 58, -24); c.stroke();
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = "700 11px Geist, sans-serif"; c.fillText('ANGELA & UWE', 0, 6);
+  c.restore();
+}
+function scholle(x, y, s, art) {
+  if (!art) return tanne(x, y + 24 * s, s * 2);
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.fillStyle = '#7fb0d4'; c.beginPath(); c.moveTo(-46, 8); c.lineTo(-24, 24); c.lineTo(26, 25); c.lineTo(47, 9); c.lineTo(30, 0); c.lineTo(-30, -2); c.fill();
+  c.fillStyle = '#f5fbff'; c.beginPath(); c.moveTo(-46, 8); c.lineTo(-28, -6); c.lineTo(6, -9); c.lineTo(36, -4); c.lineTo(47, 9); c.lineTo(22, 16); c.lineTo(-20, 15); c.fill();
+  if (art) { // Pinguin winkt
+    c.translate(0, -18);
+    c.fillStyle = '#1c2b45'; c.beginPath(); c.ellipse(0, 0, 13, 21, 0, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(0, 4, 8.5, 15, 0, 0, 7); c.fill();
+    c.fillStyle = '#1c2b45'; c.beginPath(); c.arc(0, -15, 9.5, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(-3.4, -16, 2.7, 0, 7); c.arc(3.4, -16, 2.7, 0, 7); c.fill();
+    c.fillStyle = '#1c2b45'; c.beginPath(); c.arc(-3, -16, 1.2, 0, 7); c.arc(3, -16, 1.2, 0, 7); c.fill();
+    c.fillStyle = '#f2a33a'; c.beginPath(); c.moveTo(-3.4, -12.5); c.lineTo(3.4, -12.5); c.lineTo(0, -8); c.fill();
+    c.fillStyle = '#d8432e'; c.fillRect(-9, -7, 18, 4.4); c.fillRect(4, -5, 4.4, 11);
+    c.strokeStyle = '#1c2b45'; c.lineWidth = 5; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(-11, -2); c.lineTo(-17, 8); c.moveTo(11, -2); c.lineTo(20, -11 + Math.sin(S.zeit * 9) * 4); c.stroke();
+  }
+  c.restore();
+}
+function schiff(x, y, s, neig) {
+  const z = S.zeit;
+  c.save(); c.translate(x, y); c.scale(s, s);
+  // Kielwasser
+  c.fillStyle = 'rgba(255,255,255,.28)';
+  c.beginPath(); c.moveTo(-34, 32); c.quadraticCurveTo(-60, 70, -78, 130); c.lineTo(-40, 130); c.quadraticCurveTo(-24, 70, 0, 38); c.quadraticCurveTo(24, 70, 40, 130); c.lineTo(78, 130); c.quadraticCurveTo(60, 70, 34, 32); c.fill();
+  c.rotate(neig + (ruhig ? 0 : Math.sin(z * 1.3) * .02)); c.translate(0, ruhig ? 0 : Math.sin(z * 1.9) * 2);
+  // Rauch
+  for (let i = 0; i < 4; i++) { const k = (z * .45 + i / 4) % 1; c.fillStyle = `rgba(255,255,255,${.5 * (1 - k)})`; c.beginPath(); c.arc(8 * k + Math.sin(k * 5 + i) * 4, -92 - k * 34, 4 + k * 10, 0, 7); c.fill(); }
+  // Schornstein
+  c.fillStyle = '#d8432e'; c.beginPath(); c.moveTo(-14, -60); c.lineTo(-11, -90); c.lineTo(11, -90); c.lineTo(14, -60); c.fill();
+  c.fillStyle = '#14284a'; c.fillRect(-11.4, -92, 22.8, 8);
+  c.fillStyle = '#fff'; c.beginPath(); c.moveTo(0, -66); c.bezierCurveTo(-13, -74, -5, -82, 0, -76); c.bezierCurveTo(5, -82, 13, -74, 0, -66); c.fill();
+  // Decks
+  [[34, -62, 15], [43, -47, 16], [51, -31, 18]].forEach(([b, yy, ho], i) => {
+    c.fillStyle = i % 2 ? '#eef2f8' : '#fff'; rund(-b, yy, b * 2, ho, 3); c.fill();
+    c.fillStyle = S.tag > .7 ? '#5fa9c9' : '#ffcf55';
+    const n = 4 + i, sch = (b * 2 - 10) / n;
+    for (let k = 0; k < n; k++) c.fillRect(-b + 5 + k * sch + sch * .18, yy + 4.5, sch * .64, ho - 9);
+  });
+  // Rumpf
+  c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-60, -14); c.lineTo(60, -14); c.lineTo(55, 14); c.lineTo(-55, 14); c.fill();
+  c.fillStyle = '#14284a'; c.beginPath(); c.moveTo(-57, 8); c.lineTo(57, 8); c.quadraticCurveTo(50, 38, 30, 41); c.lineTo(-30, 41); c.quadraticCurveTo(-50, 38, -57, 8); c.fill();
+  c.fillStyle = '#d8432e'; c.fillRect(-57, 6.5, 114, 3);
+  c.fillStyle = '#14284a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = "700 10.5px Geist, sans-serif"; c.fillText('ANGELA & UWE', 0, -3.5);
+  c.fillStyle = '#fff'; c.font = "500 7px Geist, sans-serif"; c.fillText('HEIMATHAFEN: ZUHAUSE', 0, 20);
+  // Lichterkette
+  c.strokeStyle = 'rgba(20,40,74,.6)'; c.lineWidth = .8;
+  [-1, 1].forEach(r => {
+    c.beginPath(); c.moveTo(r * 9, -90); c.quadraticCurveTo(r * 34, -62, r * 58, -16); c.stroke();
+    for (let i = 1; i < 7; i++) {
+      const k = i / 7, u = 1 - k, px = r * (u * u * 9 + 2 * u * k * 34 + k * k * 58), py = u * u * -90 + 2 * u * k * -62 + k * k * -16;
+      c.fillStyle = ['#ffd35c', '#ff7a5c', '#8fe0c8'][i % 3]; c.globalAlpha = .7 + .3 * Math.sin(z * 4 + i * 2); c.beginPath(); c.arc(px, py + 2, 2.3, 0, 7); c.fill(); c.globalAlpha = 1;
+    }
+  });
+  c.restore();
+}
+function paket(x, y, s) {
+  const o = S.offen, wk = S.wackel * Math.sin(S.zeit * 34) * .13;
+  c.save(); c.translate(x, y + (ruhig ? 0 : -Math.abs(Math.sin(S.zeit * 1.8)) * 3)); c.scale(s, s);
+  c.fillStyle = 'rgba(30,50,100,.3)'; c.beginPath(); c.ellipse(0, 40, 70, 13, 0, 0, 7); c.fill();
+  c.rotate(wk + (ruhig ? 0 : Math.sin(S.zeit * 1.2) * .03)); c.globalAlpha = klemm(1.6 - o * 1.6, 0, 1);
+  c.save(); c.translate(0, o * 60);
+  c.fillStyle = '#d8432e'; rund(-52, -34, 104, 76, 5); c.fill();
+  c.fillStyle = '#b8321f'; c.fillRect(-52, -34, 104, 9);
+  c.fillStyle = '#ffe3a3'; c.fillRect(-10, -34, 20, 76); c.restore();
+  c.save(); c.translate(o * 90, -o * 190); c.rotate(o * 1.9);
+  c.fillStyle = '#e85540'; rund(-59, -54, 118, 25, 5); c.fill();
+  c.fillStyle = '#ffe3a3'; c.fillRect(-10, -54, 20, 25);
+  c.strokeStyle = '#ffe3a3'; c.lineWidth = 8; c.lineJoin = 'round';
+  [-1, 1].forEach(r => { c.beginPath(); c.moveTo(0, -56); c.bezierCurveTo(r * 12, -92, r * 52, -86, r * 34, -64); c.quadraticCurveTo(r * 22, -54, 0, -56); c.stroke(); });
+  c.restore(); c.restore();
+}
+
+/* ---------- Spiel ---------- */
+const ansage = t => { $('ansage').textContent = t; };
+function woerter() {
+  $('wort').innerHTML = '';
+  [...WORT].forEach(() => $('wort').appendChild(document.createElement('span')));
+}
+function szene(n) {
+  S.szene = n; document.body.dataset.szene = n;
+  ['start', 'spiel', 'jubel', 'gutschein'].forEach(i => { $(i).hidden = i !== n; });
+}
+function neueDinge(dt) {
+  const ring = S.dinge.find(d => d.b);
+  if (!ring && S.warte.length) {
+    // nach zwei verpassten Versuchen kommt der Ring direkt aufs Schiff zu
+    let sp = S.fehl >= 2 ? S.spur : (Math.random() * 1.7 - .85);
+    if (S.fehl < 2 && Math.abs(sp - S.spur) < .3) sp = klemm(S.spur + (S.spur > 0 ? -.7 : .7), -.85, .85);
+    S.dinge.push({ b: WORT[S.warte[0]], i: S.warte[0], x: sp, z: 0 });
+  }
+  S.eisIn -= dt;
+  if (S.eisIn < 0 && S.da > 1 && ring && ring.z > .3 && ring.z < .6) {
+    S.eisIn = 3.6;
+    S.dinge.push({ eis: 1, art: Math.random() < .65, x: ring.x > 0 ? ring.x - .95 : ring.x + .95, z: 0 });
+  }
+}
+const ort = d => { const p = d.z * d.z, s = .14 + .86 * p; return { x: mx + d.x * halb * (.35 + .65 * p), y: hy + 8 + (sy - hy) * p, s: s * gr }; };
+function gefangen(d) {
+  S.warte.shift(); S.fehl = 0;
+  const f = $('wort').children[S.da]; f.textContent = d.b; f.className = 'da';
+  note(MELODIE[S.da % MELODIE.length], 0, 1.3, .2); S.da++;
+  S.tagZiel = S.da / WORT.length * .72;
+  const o = ort(d);
+  for (let i = 0; i < 16; i++) { const a = Math.random() * 6.3, v = 60 + Math.random() * 130; S.funken.push({ x: o.x, y: o.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, l: 1 }); }
+  const rest = WORT.length - S.da;
+  ansage(S.da === 1 ? 'Erwischt! Noch neun Buchstaben.' : S.da === 4 ? 'Es wird schon heller am Horizont.' : S.da === 7 ? 'Könnt ihr daraus etwas lesen?' : rest === 1 ? 'Nur noch einer!' : rest ? `Super! Noch ${rest}.` : '');
+  if (!rest) setTimeout(jubel, 700);
+}
+function schritt(dt) {
+  S.zeit += dt;
+  S.tag += (S.tagZiel - S.tag) * Math.min(1, dt * 1.1);
+  S.meer += (S.meerZiel - S.meer) * Math.min(1, dt * 1.6); if (S.meerZiel - S.meer < .004) S.meer = S.meerZiel;
+  S.wackel = Math.max(0, S.wackel - dt * 1.7); S.stoss = Math.max(0, S.stoss - dt * 1.6);
+  if (S.tipps >= 3) S.offen = Math.min(1, S.offen + dt * 1.2);
+  const vor = S.spur; S.spur += (S.spurZiel - S.spur) * Math.min(1, dt * 7);
+  S.neig += (klemm((S.spur - vor) / Math.max(dt, .001) * .07, -.2, .2) - S.neig) * Math.min(1, dt * 8);
+  const fahrt = S.szene === 'start' ? .05 : S.szene === 'spiel' ? .3 : .14;
+  wellen.forEach(v => { v.z += dt * fahrt; if (v.z > 1) { v.z -= 1; v.x = Math.random() * 2.8 - 1.4; } });
+  schnee.forEach(f => { f.y += f.v * dt * 1.6; f.x += Math.sin(S.zeit + f.p) * dt * .012; if (f.y > 1) f.y = 0; });
+  if (S.szene === 'spiel') {
+    if (S.taste) S.spurZiel = klemm(S.spurZiel + S.taste * dt * 1.9, -1, 1);
+    neueDinge(dt);
+    S.dinge.forEach(d => {
+      const alt = d.z; d.z += dt * .43;
+      if (alt < .96 && d.z >= .96) {
+        const nah = Math.abs(d.x - S.spur);
+        if (d.b && nah < .42) { d.weg = 1; gefangen(d); }
+        else if (d.b) { S.fehl++; ansage('Knapp vorbei! Die Kugel kommt noch mal.'); }
+        else if (nah < .34) { S.stoss = 1; note(98, 0, .4, .2, 'triangle'); ansage(d.art ? 'Hoppla! Der Pinguin grüßt trotzdem.' : 'Hoppla, ein Baum! Macht nichts, weiter geht’s.'); }
+      }
+      if (d.z > 1.22) d.weg = 1;
+    });
+    S.dinge = S.dinge.filter(d => !d.weg);
+  }
+  S.funken.forEach(f => { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 300 * dt; f.l -= dt * 1.5; });
+  S.funken = S.funken.filter(f => f.l > 0);
+  S.bunt.forEach(f => { f.x += (f.vx + Math.sin(S.zeit * 3 + f.p) * 26) * dt; f.y += f.vy * dt; f.vy = Math.min(f.vy + 260 * dt, f.end); f.vx *= 1 - dt * .9; });
+  S.bunt = S.bunt.filter(f => f.y < h + 20);
+}
+function malen() {
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  kulisse();
+  const sx = mx + S.spur * halb;
+  const vorn = d => d.z >= .96, zeig = d => { const o = ort(d); d.b ? kugel(o.x, o.y, o.s * .95, d.b) : scholle(o.x, o.y, o.s, d.art); };
+  const sort = [...S.dinge].sort((a, b) => a.z - b.z);
+  sort.filter(d => !vorn(d)).forEach(zeig);
+  if (S.szene === 'start') {
+    const y = h * .64;
+    if (S.offen > 0) schlitten(mx, lerp(y, sy, S.offen * S.offen) - 10, gr * (.4 + .6 * S.offen), 0);
+    if (S.offen < 1) paket(mx, y, gr * 1.02);
+  } else {
+    const n = S.neig + Math.sin(S.stoss * 22) * S.stoss * .13, k = klemm(S.meer * 1.5, 0, 1);
+    if (k < .5) schlitten(sx, sy, gr * (1 - k * 2 * .9), n + k * 2);
+    else schiff(sx, sy, gr * lerp(.1, 1, (k - .5) * 2), n);
+  }
+  sort.filter(vorn).forEach(zeig);
+  S.funken.forEach(f => { c.globalAlpha = f.l; c.fillStyle = '#ffe08a'; c.beginPath(); c.arc(f.x, f.y, 3.6 * f.l + 1, 0, 7); c.fill(); }); c.globalAlpha = 1;
+  const sn = klemm(1 - S.tag * .7, 0, 1) * (1 - S.meer);
+  if (sn > 0) { c.fillStyle = '#fff'; c.globalAlpha = sn * .85; schnee.forEach(f => { c.beginPath(); c.arc(f.x * w, f.y * h, f.r, 0, 7); c.fill(); }); c.globalAlpha = 1; }
+  S.bunt.forEach(f => { c.save(); c.translate(f.x, f.y); c.rotate(S.zeit * f.d + f.p); c.scale(1, Math.cos(S.zeit * 5 + f.p)); c.fillStyle = f.f; c.fillRect(-5, -3, 10, 6.5); c.restore(); });
+}
+let letzte = 0;
+function takt(t) {
+  const dt = Math.min(.05, (t - letzte) / 1000 || 0); letzte = t;
+  // unter dem fertigen Gutschein reicht ein ruhiges Bild
+  schritt(dt); malen(); requestAnimationFrame(takt);
+}
+requestAnimationFrame(takt);
+
+/* ---------- Ablauf ---------- */
+function tippen() {
+  klang();
+  if (S.tipps >= 3) return;
+  S.tipps++; S.wackel = 1; note([G, H, D2][S.tipps - 1], 0, .6, .18);
+  if (S.tipps < 3) {
+    $('auspacken').textContent = S.tipps === 1 ? 'Noch mal!' : 'Einmal noch!';
+    $('starttext').textContent = S.tipps === 1 ? 'Da rumpelt etwas drin.' : 'Gleich geht es auf.';
+    return;
+  }
+  note(784, .15, 1.2, .14); [0, .2, .4, .6].forEach(s => note(1568, .5 + s, .3, .06));
+  document.querySelector('#start h1').textContent = 'Ein Schlitten! Und sonst?';
+  $('starttext').textContent = 'Der Rest ist noch geheim. Fangt zehn Buchstaben ein: Finger auf den Schlitten und nach links und rechts schieben.';
+  $('auspacken').textContent = 'Losfahren';
+  setTimeout(() => { S.bereit = 1; }, 600);
+}
+$('start').addEventListener('click', e => {
+  if (e.target.id === 'direkt') return;
+  if (S.bereit) { if (e.target.id === 'auspacken') losfahren(); return; }
+  tippen();
+});
+function losfahren() {
+  klang(); woerter();
+  Object.assign(S, { offen: 1, tipps: 3, dinge: [], warte: [...REIHENFOLGE], da: 0, fehl: 0, spur: 0, spurZiel: 0, tag: 0, tagZiel: 0, meer: 0, meerZiel: 0, bunt: [] });
+  ansage('Schiebt den Schlitten mit dem Finger zu den Kugeln.');
+  szene('spiel');
+}
+let timer = [];
+const spaeter = (f, ms) => timer.push(setTimeout(f, ms));
+function jubel() {
+  if (S.szene !== 'spiel') return;
+  S.dinge = []; S.spurZiel = 0; S.tagZiel = .72; timer.forEach(clearTimeout); timer = [];
+  // erst durcheinander, wie gefangen
+  const box = $('wort2'), ruf = $('ruf'); box.innerHTML = '';
+  REIHENFOLGE.forEach(i => { const s = document.createElement('span'); s.className = 'da'; s.textContent = WORT[i]; s.dataset.i = i; box.appendChild(s); });
+  ruf.className = 'klein'; ruf.textContent = 'Moment, da stimmt die Reihenfolge nicht …';
+  szene('jubel');
+  spaeter(() => {
+    const k = [...box.children], x = k.map(s => s.offsetLeft);
+    k.forEach((s, j) => { s.style.transform = `translateX(${x[+s.dataset.i] - x[j]}px)`; note([G, A, H, C2, D2][j % 5], j * .09, .4, .1); });
+  }, 1900);
+  spaeter(() => { ruf.textContent = ''; [H, C2, C2, G].forEach((f, i) => note(f, i * .42, 1.3, .2)); }, 3200);
+  spaeter(() => { S.meerZiel = 1; S.tagZiel = 1; horn(.9); }, 3700);
+  spaeter(() => { ruf.className = 'gross'; ruf.textContent = 'Leinen los!'; }, 5100);
+  if (!ruhig) [4700, 5200, 5800].forEach((ms, k) => spaeter(() => {
+    const farben = ['#d8432e', '#ffd35c', '#2f9c86', '#ffffff', '#2f6fb0', '#ff8f6b'];
+    for (let i = 0; i < 55; i++) { const l = (i + k) % 2; S.bunt.push({ x: l ? 0 : w, y: h * .6, vx: (l ? 1 : -1) * (60 + Math.random() * w * .9), vy: -260 - Math.random() * h * .55, end: 90 + Math.random() * 70, p: Math.random() * 6, d: Math.random() * 6 - 3, f: farben[i % 6] }); }
+  }, ms));
+  spaeter(gutschein, 9000);
+}
+function gutschein() {
+  S.tagZiel = 1; S.meerZiel = 1; S.spurZiel = 0; S.dinge = []; S.offen = 1; S.tipps = 3;
+  lager.set('fertig', '1'); szene('gutschein'); scrollTo(0, 0); $('titel').focus({ preventScroll: true });
+}
+$('ueberspringen').addEventListener('click', () => { klang(); jubel(); });
+$('direkt').addEventListener('click', gutschein);
+$('nochmal').addEventListener('click', () => { scrollTo(0, 0); losfahren(); });
+if (lager.get('fertig')) $('direkt').hidden = false;
+
+/* Steuerung */
+const feld = $('spiel');
+const zeiger = e => { S.spurZiel = klemm((e.clientX - mx) / halb, -1, 1); };
+let zieht = false;
+feld.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; zieht = true; zeiger(e); try { feld.setPointerCapture(e.pointerId); } catch (x) {} });
+feld.addEventListener('pointermove', e => { if (zieht || e.pointerType === 'mouse') zeiger(e); });
+['pointerup', 'pointercancel'].forEach(n => feld.addEventListener(n, () => { zieht = false; }));
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft') S.taste = -1; if (e.key === 'ArrowRight') S.taste = 1; });
+addEventListener('keyup', e => { if (e.key.startsWith('Arrow')) S.taste = 0; });
+$('ton').addEventListener('click', () => { tonAn = !tonAn; lager.set('ton', tonAn ? 'an' : 'aus'); $('ton').setAttribute('aria-pressed', tonAn); klang(); });
+
+/* ---------- Wunschzettel ---------- */
+$('absender').textContent = ABSENDER;
+let merk = {}; try { merk = JSON.parse(lager.get('wunsch') || '{}') || {}; } catch (e) {}
+document.querySelectorAll('.chips').forEach(box => {
+  const n = box.dataset.name;
+  AUSWAHL[n].forEach(o => {
+    const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
+    i.type = 'checkbox'; i.name = n; i.value = o; i.checked = (merk[n] || []).includes(o); s.textContent = o; l.append(i, s); box.append(l);
+  });
+});
+$('notiz').value = merk.notiz || '';
+const heute = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+function zeitzeile(id, von = '', bis = '') {
+  const z = document.createElement('div'); z.className = 'zeit';
+  z.innerHTML = `<label>Von<input type="date" min="${heute}"></label><label>Bis<input type="date" min="${heute}"></label><p class="falsch" role="alert" hidden>„Bis“ liegt vor „Von“.</p>`;
+  const [a, b] = z.querySelectorAll('input'); a.value = von; b.value = bis;
+  const pruefe = () => { b.min = a.value || heute; z.querySelector('.falsch').hidden = !(a.value && b.value && b.value < a.value); };
+  z.addEventListener('input', pruefe); $(id).append(z); pruefe(); return a;
+}
+['frei', 'nicht'].forEach(id => { const l = (merk[id] || []).filter(p => p[0] || p[1]); (l.length ? l : [['', '']]).forEach(p => zeitzeile(id, p[0], p[1])); });
+document.querySelectorAll('.mehr').forEach(k => k.addEventListener('click', () => zeitzeile(k.dataset.fuer).focus()));
+const zeiten = id => [...$(id).children].map(z => [...z.querySelectorAll('input')].map(i => i.value)).filter(p => p[0] || p[1]);
+const tag = d => d.split('-').reverse().join('.');
+const spanne = ([v, b]) => v && b ? (v === b ? tag(v) : `${tag(v)} bis ${tag(b)}`) : v ? `ab ${tag(v)}` : `bis ${tag(b)}`;
+const gewaehlt = n => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value);
+$('wunsch').addEventListener('input', () => {
+  const m = { notiz: $('notiz').value, frei: zeiten('frei'), nicht: zeiten('nicht') }; Object.keys(AUSWAHL).forEach(n => { m[n] = gewaehlt(n); }); lager.set('wunsch', JSON.stringify(m)); $('meldung').textContent = '';
+});
+function text() {
+  const z = Object.keys(AUSWAHL).map(n => [n, gewaehlt(n)]).filter(([, v]) => v.length).map(([n, v]) => `${n === 'Monate' ? 'Monate 2027' : n}: ${v.join(', ')}`);
+  const f = zeiten('frei'), k = zeiten('nicht');
+  if (f.length) z.push(`Da haben wir Zeit: ${f.map(spanne).join('; ')}`);
+  if (k.length) z.push(`Da geht es nicht: ${k.map(spanne).join('; ')}`);
+  const n = $('notiz').value.trim(); if (n) z.push(`Außerdem: ${n}`);
+  return z.length ? ['Ahoi! Unsere Wünsche für die Kreuzfahrt:', ...z].join('\n') : '';
+}
+const falsch = () => { const p = document.querySelector('.falsch:not([hidden])'); if (p) { p.parentElement.scrollIntoView({ block: 'center' }); p.parentElement.querySelectorAll('input')[1].focus({ preventScroll: true }); } return !!p; };
+const leer = () => { $('meldung').textContent = 'Tippt zuerst mindestens einen Wunsch an.'; };
+$('wunsch').addEventListener('submit', e => {
+  e.preventDefault(); if (falsch()) return; const t = text(); if (!t) return leer();
+  location.href = 'https://wa.me/?text=' + encodeURIComponent(t);
+});
+$('kopieren').addEventListener('click', async () => {
+  if (falsch()) return; const t = text(); if (!t) return leer();
+  try { await navigator.clipboard.writeText(t); $('meldung').textContent = 'Kopiert. Jetzt in eine Nachricht einfügen.'; }
+  catch (e) { $('meldung').textContent = 'Kopieren hat nicht geklappt. Bitte per WhatsApp schicken.'; }
+});
+})();
+</script>
+</body>
+</html>
