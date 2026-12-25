@@ -3,16 +3,16 @@
  "name": "Konferenz",
  "typ": "thema",
  "slug": "konferenz",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/konferenz.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/konferenz.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/konferenz.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/konferenz.json",
- "dokumente_gesamt": 31,
- "kernaussagen_gesamt": 46,
- "mit_kernaussagen": 10,
+ "dokumente_gesamt": 43,
+ "kernaussagen_gesamt": 87,
+ "mit_kernaussagen": 19,
  "aliase": [
   "Conference",
   "FabCon",
@@ -26,20 +26,11 @@
  "einordnung": "Die Episode wurde auf der SQL-Konferenz aufgezeichnet. (Stand 2026-05) Brian hielt auf der Feb Con in Wien eine Podiumsdiskussion über Community und Benutzergruppen. (Stand 2026-05) Die Daten-WG veranstaltet im Herbst eine eigene, kleine Konferenz. (Stand 2026-05)",
  "nachbarn": [
   {
-   "id": "topic:daten-wg",
-   "name": "Daten-WG",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 19,
-   "beleg": "",
-   "datei": "daten-wg.md"
-  },
-  {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 19,
+   "gemeinsame_segmente": 25,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -48,61 +39,52 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 18,
+   "gemeinsame_segmente": 23,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
   {
-   "id": "topic:community",
-   "name": "Community",
+   "id": "topic:daten-wg",
+   "name": "Daten-WG",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
+   "gemeinsame_segmente": 20,
    "beleg": "",
-   "datei": "community.md"
+   "datei": "daten-wg.md"
   },
   {
    "id": "topic:ki",
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 16,
    "beleg": "",
    "datei": "ki.md"
+  },
+  {
+   "id": "topic:community",
+   "name": "Community",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "community.md"
   },
   {
    "id": "tool:sql",
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 10,
    "beleg": "",
    "datei": "sql.md"
-  },
-  {
-   "id": "topic:sicherheit",
-   "name": "Sicherheit",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
-   "beleg": "",
-   "datei": "sicherheit.md"
-  },
-  {
-   "id": "topic:planung",
-   "name": "Planung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "planung.md"
   },
   {
    "id": "topic:visualisierung",
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 8,
    "beleg": "",
    "datei": "visualisierung.md"
   },
@@ -111,9 +93,45 @@
    "name": "Workspace",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 6,
    "beleg": "",
    "datei": "workspace.md"
+  },
+  {
+   "id": "topic:planung",
+   "name": "Planung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "planung.md"
+  },
+  {
+   "id": "topic:sicherheit",
+   "name": "Sicherheit",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "sicherheit.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "reporting.md"
+  },
+  {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "warehouse.md"
   },
   {
    "id": "topic:echtzeit",
@@ -125,43 +143,196 @@
    "datei": "echtzeit.md"
   },
   {
-   "id": "topic:reporting",
-   "name": "Reporting",
+   "id": "tool:copilot",
+   "name": "Copilot",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
-   "datei": "reporting.md"
+   "datei": "copilot.md"
   },
   {
-   "id": "tool:warehouse",
-   "name": "Warehouse",
+   "id": "tool:onelake",
+   "name": "OneLake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 3,
    "beleg": "",
-   "datei": "warehouse.md"
-  },
-  {
-   "id": "tool:excel",
-   "name": "Excel",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "excel.md"
-  },
-  {
-   "id": "topic:datenmodellierung",
-   "name": "Datenmodellierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "datenmodellierung.md"
+   "datei": "onelake.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 191,
+   "zeit": "03:11",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=191s",
+   "aussage": "Die Feedback-Umfrage zur Daten-WG kam auf 18 Rückläufer, weniger als sich der Gastgeber gewünscht hatte."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 254,
+   "zeit": "04:14",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=254s",
+   "aussage": "Für eine Fortsetzung der Daten-WG liegen bereits Zusagen von Sponsoren und Speakern vor, obwohl Termin und Rhythmus noch offen sind."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 278,
+   "zeit": "04:38",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=278s",
+   "aussage": "Eine Minderheit der Rückmeldungen wünscht sich für die Fortsetzung einen anderen Monat als Mai, etwa mit mehr Abstand zur FabCon."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 484,
+   "zeit": "08:04",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=484s",
+   "aussage": "Nach Einschätzung der Gesprächsrunde lassen sich kleine Events schwerer füllen als große."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 550,
+   "zeit": "09:10",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=550s",
+   "aussage": "Kleine Events bedeuten laut Gespräch ähnlichen Aufwand für weniger Wirkung, und das Team hat kein Event-Business als Kerngeschäft."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 816,
+   "zeit": "13:36",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=816s",
+   "aussage": "Bei der Daten-WG sollen weiterhin auch Freelancer und Anwender kommen dürfen, nicht nur Entscheider."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 1067,
+   "zeit": "17:47",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1067s",
+   "aussage": "Kundenvorträge entstehen kaum durch offene Einreichungen; Anwender müssen aktiv angesprochen werden, etwa für gemeinsame Vorträge mit Beratern."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 1204,
+   "zeit": "20:04",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1204s",
+   "aussage": "Rückmeldungen vermissten einen eigenen Networking-Raum; dieser war beim ersten Mal vorhanden, wurde diesmal mit dem großen Raum zusammengelegt und als zu unruhig empfunden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 1271,
+   "zeit": "21:11",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1271s",
+   "aussage": "Als Idee für die nächste Daten-WG wird erwogen, den unteren Raum mit der Bar dauerhaft für Keynotes und Spezialformate zu nutzen und den großen Raum als Co-Working zu belassen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 1503,
+   "zeit": "25:03",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1503s",
+   "aussage": "Für künftige Auflagen soll die Agenda pro Raum sichtbar ausgehängt werden, weil Raumzuordnung und Ausschilderung viele beschäftigt haben."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 1837,
+   "zeit": "30:37",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1837s",
+   "aussage": "Die zeitversetzten Slots wurden teils kritisiert, hatten aber den Vorteil, dass es nie extrem voll wurde."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 2256,
+   "zeit": "37:36",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=2256s",
+   "aussage": "Inhaltlich gab es laut Gastgeber kaum Kritik am Programm; kritisiert wurde im Wesentlichen ein einzelner Vortrag als Produktwerbung."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 2427,
+   "zeit": "40:27",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=2427s",
+   "aussage": "Als Idee wird erwogen, nicht weniger Speaker, sondern weniger Slots anzubieten, indem Speaker zu thematischen Sessions mit anschließender Diskussion zusammengelegt werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 2683,
+   "zeit": "44:43",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=2683s",
+   "aussage": "Rund 70 Prozent des Veranstaltungsaufwands entfallen laut Gespräch auf Außenkommunikation und Rückfragen, weshalb sich eine Verkleinerung kaum proportional auszahlt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 3171,
+   "zeit": "52:51",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=3171s",
+   "aussage": "Für die nächste Aftercon ist eine gesteuertere Gestaltung geplant, damit Teilnehmende sich zu Themen und Gruppen zusammenfinden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.84",
+   "dokument_id": "yt:Vl0uywYVLZw",
+   "sekunde": 3386,
+   "zeit": "56:26",
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=3386s",
+   "aussage": "Ein Barcamp-Track, bei dem erst vor Ort entschieden wird, wer vorträgt, wird als Option für die Daten-WG ins Spiel gebracht."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 3531,
+   "zeit": "58:51",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=3531s",
+   "aussage": "In der Runde wird berichtet, in Barcelona sei verkündet worden, dass die SQL-Datenbank auch in Pro zu haben sein soll; das ist aufgeschnappt und nicht belegt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 1118,
+   "zeit": "18:38",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1118s",
+   "aussage": "Als Beispielfall für das Raster wird durchgespielt, eine Precon bei unter vier Teilnehmern abzusagen, wobei Handlungsoptionen und Bewertungskriterien ausgefüllt werden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 2721,
+   "zeit": "45:21",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=2721s",
+   "aussage": "Bei der Daten-WG 2025 bewertete das Publikum typische IBCS-Charts schlechter als erwartet, weil es weniger IBCS-affin war."
+  },
   {
    "typ": "Fakt",
    "dokument": "Brian Bønks Rat an kleine Konferenzen – und warum wir ihn ernst nehmen",
@@ -190,6 +361,15 @@
    "aussage": "Die Daten-WG veranstaltet im Herbst eine eigene, kleine Konferenz."
   },
   {
+   "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 19,
+   "zeit": "00:19",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=19s",
+   "aussage": "Die Planung geht von etwas über 100 Teilnehmenden aus, möglicherweise werden es mehr."
+  },
+  {
    "typ": "Meinung",
    "dokument": "Brian Bønks Rat an kleine Konferenzen – und warum wir ihn ernst nehmen",
    "dokument_id": "yt:QyhnWfGih_o",
@@ -206,6 +386,15 @@
    "zeit": "00:34",
    "url": "https://www.youtube.com/watch?v=QyhnWfGih_o&t=34s",
    "aussage": "Die Daten-WG-Konferenz findet in diesem Jahr bereits zum zweiten Mal statt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 40,
+   "zeit": "00:40",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=40s",
+   "aussage": "Für die Daten-WG 2026 sind sechs Precons geplant, sofern sie verkauft werden."
   },
   {
    "typ": "Meinung",
@@ -272,6 +461,51 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 453,
+   "zeit": "07:33",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=453s",
+   "aussage": "Mit einem Precon-Ticket ist man an allen drei Tagen der Veranstaltung willkommen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 478,
+   "zeit": "07:58",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=478s",
+   "aussage": "Die eigentliche Konferenz der Daten-WG 2026 findet am Donnerstag, 15. Oktober statt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 2090,
+   "zeit": "34:50",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=2090s",
+   "aussage": "Bei der Aftercon im Vorjahr arbeitete eine Runde von 12 Leuten intensiv zusammen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 2122,
+   "zeit": "35:22",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=2122s",
+   "aussage": "Die Aftercon soll verhindern, dass nach der Konferenz nichts umgesetzt wird, indem direkt in die Praxis gegangen wird."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3526,
+   "zeit": "58:46",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3526s",
+   "aussage": "Die Daten-WG ist laut Ankündigung fast ausverkauft und nähert sich 100 Teilnehmenden, bei einem Maximum von 200."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Power BI Update April 2026",
    "dokument_id": "yt:fbpu8zLG3cc",
    "sekunde": 270,
@@ -326,12 +560,48 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 121,
+   "zeit": "02:01",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=121s",
+   "aussage": "Das Meeting wurde in die von Microsoft durchgeführte Initiative Fabric Data Days eingebunden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 501,
+   "zeit": "08:21",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=501s",
+   "aussage": "Ioannis empfiehlt allen, die sich für das Sprechen interessieren, die Initiative New Stars of Data, weil sie mit Mentoring eine geschützte Umgebung für den Einstieg bietet."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 525,
+   "zeit": "08:45",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=525s",
+   "aussage": "Ioannis hielt seinen ersten öffentlichen Vortrag über die Struktur von Copilot hinter Fabric, danach folgten viele internationale Auftritte."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 612,
+   "zeit": "10:12",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=612s",
+   "aussage": "Ioannis hat bei den SQLBits in London einen Vortrag über benutzerdefinierte Visualisierungen in Power BI im Rahmen von Fabric February gehalten."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1390,
-   "zeit": "23:10",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1390s",
-   "aussage": "Brian Bønks Real-Time-Dashboard-Projekt wurde live auf der Data-Unplugged-Konferenz präsentiert und danach mit Community-Feedback beim SQL Saturday Rheinland weiter optimiert."
+   "sekunde": 500,
+   "zeit": "08:20",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=500s",
+   "aussage": "Hinter sichtbaren Community-Beiträgen steckt ein Vielfaches an unsichtbarem Vorbereitungsaufwand, der in der Freizeit geleistet wird."
   },
   {
    "typ": "Fakt",
@@ -560,6 +830,105 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 256,
+   "zeit": "04:16",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=256s",
+   "aussage": "Die Idee zur Daten-WG kam im Sommer als spontaner Vorschlag des Kollegen Michael, dem ein einwöchiges Bootcamp vorschwebte; daraus wurde ein kürzeres Format."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 360,
+   "zeit": "06:00",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=360s",
+   "aussage": "Ein Argument für ein weiteres Event trotz vieler bestehender war, dass deren Vielzahl auf einen vorhandenen Markt hindeutet."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 527,
+   "zeit": "08:47",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=527s",
+   "aussage": "Geistiges Vorbild der Daten-WG war unter anderem das Data Grillen in Lingen mit seiner kleinen, gemütlichen Atmosphäre."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 552,
+   "zeit": "09:12",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=552s",
+   "aussage": "Das Konzept der Daten-WG sieht Augenhöhe zwischen Speakern und Teilnehmenden vor, mit Diskussionsstarts durch Panel Leads und viel Raum für Fragen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 816,
+   "zeit": "13:36",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=816s",
+   "aussage": "Die Räume waren nach Format getrennt: Mainstage für unterhaltsamere Beiträge, Fachräume für unterschiedliche Schwerpunkte und ein Deep-Dive-Raum für mehrstündige Substanz."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1129,
+   "zeit": "18:49",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1129s",
+   "aussage": "Für die Aftercon wurde nur ein separates Ticket verkauft; die meisten Teilnehmenden buchten das All-in-Paket mit Precon."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1252,
+   "zeit": "20:52",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1252s",
+   "aussage": "Die Aftercon wurde kaum erklärt oder beworben; eine bessere Erklärung im Vorfeld hätte laut König geholfen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1303,
+   "zeit": "21:43",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1303s",
+   "aussage": "Hackathon-ähnliche Formate wie die Aftercon sind für eine Beratung wirtschaftlich nicht attraktiv und daher kein Massenprodukt, kleinere Events in diesem Format sind aber vorstellbar."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1844,
+   "zeit": "30:44",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1844s",
+   "aussage": "ColorCloud in Hamburg, eine Power-Platform-Konferenz, ist laut Plan Ende April; dort wird ein Vortrag über Fabric gehalten."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1983,
+   "zeit": "33:03",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1983s",
+   "aussage": "Die zweite Auflage der Daten-WG ist für den 15. Oktober 2026 angesetzt; die Location soll bleiben, über eine Vergrößerung ist noch nicht entschieden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 2020,
+   "zeit": "33:40",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=2020s",
+   "aussage": "Der Oktober als Termin wurde bewusst gewählt, um den Endjahresstress bei der Planung zu vermeiden."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Fabric & Power BI Quarterly · 2026-2",
    "dokument_id": "yt:pTTYySb0Cyg",
    "sekunde": null,
@@ -578,6 +947,21 @@
   }
  ],
  "dokumente": [
+  {
+   "id": "page:daten-wg-game",
+   "titel": "Daten-WG ARCADE",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 1.0,
+   "url": "https://datenwgknowledgekitchen.com/daten-wg-game.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/daten-wg-game.html",
+     "sekunde": null
+    }
+   ]
+  },
   {
    "id": "yt:QyhnWfGih_o",
    "titel": "Brian Bønks Rat an kleine Konferenzen – und warum wir ihn ernst nehmen",
@@ -612,7 +996,7 @@
    "id": "yt:z4ZeHPzIeeU",
    "titel": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
    "datum": "2025-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.429,
    "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU",
    "sprungmarken": [
@@ -661,8 +1045,8 @@
   {
    "id": "yt:eWfTt93anl4",
    "titel": "BI Thinkers Talk nr.77",
-   "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "datum": "2026-05-01",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.195,
    "url": "https://www.youtube.com/watch?v=eWfTt93anl4",
    "sprungmarken": [
@@ -712,7 +1096,7 @@
    "id": "yt:AX7b8_aNekw",
    "titel": "Daten-WG 2026 Lineup",
    "datum": "2026-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.122,
    "url": "https://www.youtube.com/watch?v=AX7b8_aNekw",
    "sprungmarken": [
@@ -749,6 +1133,31 @@
    ]
   },
   {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.105,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "00:00",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=0s",
+     "sekunde": 0
+    },
+    {
+     "label": "14:43",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=883s",
+     "sekunde": 883
+    },
+    {
+     "label": "38:12",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2292s",
+     "sekunde": 2292
+    }
+   ]
+  },
+  {
    "id": "yt:KMk1k5uCLZU",
    "titel": "Daten-WG Thinkers Talk n61",
    "datum": "2025-04-01",
@@ -777,7 +1186,7 @@
    "id": "yt:YzfcMurbWNc",
    "titel": "Power BI-Teams werden Fabric-Datendienstleister",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.091,
    "url": "https://www.youtube.com/watch?v=YzfcMurbWNc",
    "sprungmarken": [
@@ -797,7 +1206,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.088,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -822,7 +1231,7 @@
    "id": "yt:c90oD4zR1Aw",
    "titel": "More than PBIX",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.087,
    "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw",
    "sprungmarken": [
@@ -892,7 +1301,7 @@
    "id": "yt:inko8wG9jlY",
    "titel": "Boring Charts, Better Insights",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.077,
    "url": "https://www.youtube.com/watch?v=inko8wG9jlY",
    "sprungmarken": [
@@ -925,6 +1334,26 @@
      "label": "22:52",
      "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1372s",
      "sekunde": 1372
+    }
+   ]
+  },
+  {
+   "id": "page:budapest-bi26",
+   "titel": "Finance Reporting in Power BI: One Model, Three Visual Stacks Compared",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.061,
+   "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Deneb%20%28Vega%29%20%C2%B7%20HTML",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Deneb%20and%20HTML%3A%20flexibility%20paid%20in%20template%20upkeep",
+     "sekunde": null
     }
    ]
   },
@@ -1007,7 +1436,7 @@
    "id": "yt:SSUpe1JON9Y",
    "titel": "The Power of User Groups",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.05,
    "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y",
    "sprungmarken": [
@@ -1019,10 +1448,30 @@
    ]
   },
   {
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.047,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
+   "sprungmarken": [
+    {
+     "label": "01:38",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=98s",
+     "sekunde": 98
+    },
+    {
+     "label": "16:20",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=980s",
+     "sekunde": 980
+    }
+   ]
+  },
+  {
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.047,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [
@@ -1069,6 +1518,21 @@
    ]
   },
   {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "14:14",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=854s",
+     "sekunde": 854
+    }
+   ]
+  },
+  {
    "id": "yt:6WhWLcuFvZE",
    "titel": "Prinzipien oder Paragrafen",
    "datum": "2026-02-01",
@@ -1080,6 +1544,26 @@
      "label": "07:30",
      "url": "https://www.youtube.com/watch?v=6WhWLcuFvZE&t=450s",
      "sekunde": 450
+    }
+   ]
+  },
+  {
+   "id": "page:whitepaper-ki-entwicklung-2026",
+   "titel": "Ein Jahr KI-gestützte Entwicklung: Was belegbar ist",
+   "datum": "2026-12-20",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=5.1%20Wo%20der%20Wert%20realisiert%20wird",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=Anhang%20B%20%C2%B7%20So%20arbeite%20ich%20%28Praxis%29",
+     "sekunde": null
     }
    ]
   },
@@ -1099,6 +1583,36 @@
    ]
   },
   {
+   "id": "yt:Vl0uywYVLZw",
+   "titel": "BI Thinkers Talk nr.84",
+   "datum": "2026-11-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw",
+   "sprungmarken": [
+    {
+     "label": "16:41",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1001s",
+     "sekunde": 1001
+    }
+   ]
+  },
+  {
+   "id": "yt:xVdorwCzKI8",
+   "titel": "BI Thinkers Talk nr.82",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8",
+   "sprungmarken": [
+    {
+     "label": "1:00:16",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=3616s",
+     "sekunde": 3616
+    }
+   ]
+  },
+  {
    "id": "yt:4VVNDNusq4U",
    "titel": "BI Thinkers Talk nr.64",
    "datum": "2025-07-01",
@@ -1110,21 +1624,6 @@
      "label": "08:35",
      "url": "https://www.youtube.com/watch?v=4VVNDNusq4U&t=515s",
      "sekunde": 515
-    }
-   ]
-  },
-  {
-   "id": "page:visual-standards-rechner",
-   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
-   "datum": "2026-09-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.023,
-   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
-     "sekunde": null
     }
    ]
   },
@@ -1162,7 +1661,7 @@
    "id": "yt:uxYFqwe_Wiw",
    "titel": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.018,
    "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw",
    "sprungmarken": [
@@ -1172,6 +1671,63 @@
      "sekunde": 94
     }
    ]
+  },
+  {
+   "id": "page:visual-standards-rechner",
+   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.013,
+   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.006,
+   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Quellen%20%26%20%2Aweiterf%C3%BChrende%20Literatur%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:sgrATEB16dI",
+   "titel": "Daten-WG Life-Update | 2026 fing KI an zu liefern",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=sgrATEB16dI",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:3V9DQwfm0GA",
+   "titel": "Power BI Update September 2026",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=3V9DQwfm0GA",
+   "sprungmarken": []
+  },
+  {
+   "id": "yt:0QZD26KPBcU",
+   "titel": "Fabric & Power BI Quarterly · 2026-4",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=0QZD26KPBcU",
+   "sprungmarken": []
   }
  ],
  "hinweise": [

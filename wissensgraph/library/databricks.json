@@ -3,39 +3,309 @@
  "name": "Databricks",
  "typ": "tool",
  "slug": "databricks",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/databricks.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/databricks.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/databricks.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/databricks.json",
  "dokumente_gesamt": 7,
- "kernaussagen_gesamt": 8,
- "mit_kernaussagen": 7,
+ "kernaussagen_gesamt": 28,
+ "mit_kernaussagen": 13,
  "aliase": [],
- "einordnung": "Eine aus Databricks stammende Flat Table führte in Power BI zu Problemen mit einer unsauberen Zeitachse und zu wenig flexiblen Darstellungen, die zunächst mit Field Parameters adressiert wurden. (Stand 2026-01) Databricks-Entwickler ohne Analysis-Services-Datenbank lösen den Bedarf an mehrtabelligem Fachanwender-Zugriff häufig über eine gejointe View statt über ein relationales Modell. (Stand 2026-01) Beim Mirroring von Databricks-Daten werden nur die Metadaten gespiegelt, weil Fabric direkt auf denselben zugrunde liegenden Speicher wie OneLake oder ADLS Gen2 zugreift, den Databricks bereits nutzt. (Stand 2025-09)",
+ "einordnung": "Databricks bietet eine kostenlose Version an, mit der Einsteiger die Plattform ausprobieren können. (Stand 2026-09) Databricks wird im Video als kommerzielle Variante von Spark beschrieben, die hauptsächlich für Transformationen in großem Maßstab, Data Science und Analysen genutzt wird. (Stand 2026-09) In einem genannten Anwendungsfall fragen Filialleiter kleiner Läden, die keine Power-BI-Berichte öffnen können, ihre Zahlen per Genie im Teams-Chat ab. (Stand 2026-09)",
  "nachbarn": [
+  {
+   "id": "tool:spark",
+   "name": "Spark",
+   "kantentyp": "teil-von",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 3,
+   "beleg": "Der kommerzielle Aspekt von Spark, weil Spark ist die Technologie",
+   "datei": "spark.md"
+  },
   {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 10,
    "beleg": "",
    "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "tool:sql",
+   "name": "SQL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "sql.md"
+  },
+  {
+   "id": "tool:snowflake",
+   "name": "Snowflake",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "snowflake.md"
+  },
+  {
+   "id": "topic:ki",
+   "name": "KI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "ki.md"
   },
   {
    "id": "tool:azure",
    "name": "Azure",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 5,
    "beleg": "",
    "datei": "azure.md"
+  },
+  {
+   "id": "topic:lizenzen",
+   "name": "Lizenzen",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "lizenzen.md"
+  },
+  {
+   "id": "topic:sicherheit",
+   "name": "Sicherheit",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "sicherheit.md"
+  },
+  {
+   "id": "tool:onelake",
+   "name": "OneLake",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "onelake.md"
+  },
+  {
+   "id": "tool:directquery",
+   "name": "DirectQuery",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "directquery.md"
+  },
+  {
+   "id": "topic:sternschema",
+   "name": "Sternschema",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "sternschema.md"
+  },
+  {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "warehouse.md"
+  },
+  {
+   "id": "tool:mirroring",
+   "name": "Mirroring",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 3,
+   "beleg": "",
+   "datei": "mirroring.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Meinung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 205,
+   "zeit": "03:25",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=205s",
+   "aussage": "Vitalija Bartusevičiūtė schätzt an Databricks vor allem, dass sich die Plattform für Data Engineers hochgradig anpassen lässt, was ohne Fachwissen aber sehr schwierig sein kann."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 276,
+   "zeit": "04:36",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=276s",
+   "aussage": "Databricks bietet eine kostenlose Version an, mit der Einsteiger die Plattform ausprobieren können."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 371,
+   "zeit": "06:11",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=371s",
+   "aussage": "Für Vitalija Bartusevičiūtė ist das beste Werkzeug dasjenige, das das Kundenproblem löst und Mehrwert bietet, auch wenn es nicht ihr Lieblingswerkzeug ist."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 524,
+   "zeit": "08:44",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=524s",
+   "aussage": "Databricks wird im Video als kommerzielle Variante von Spark beschrieben, die hauptsächlich für Transformationen in großem Maßstab, Data Science und Analysen genutzt wird."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 581,
+   "zeit": "09:41",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=581s",
+   "aussage": "Databricks galt vielen als reines Werkzeug für Data Engineers und Data Scientists, spricht durch den KI-Fokus mit Genie inzwischen aber auch Fachanwender und Analysten an."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 648,
+   "zeit": "10:48",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=648s",
+   "aussage": "In einem genannten Anwendungsfall fragen Filialleiter kleiner Läden, die keine Power-BI-Berichte öffnen können, ihre Zahlen per Genie im Teams-Chat ab."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 676,
+   "zeit": "11:16",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=676s",
+   "aussage": "Damit die KI-Abfrage mit Genie gute Ergebnisse liefert, müssen gute Daten zugrunde liegen; auf einem Datenchaos funktioniert sie nicht."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 737,
+   "zeit": "12:17",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=737s",
+   "aussage": "Ein Genie Space sollte von den Fragen eines konkreten Arbeitsgebiets her aufgebaut werden, statt KI auf den gesamten Datenbestand loszulassen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 819,
+   "zeit": "13:39",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=819s",
+   "aussage": "Für Genie sollten Spaltenbeschreibungen und Synonyme gepflegt werden, die der Sprache der Endnutzer entsprechen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 958,
+   "zeit": "15:58",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=958s",
+   "aussage": "Ein Genie Space sollte mindestens 10 Benchmarks mit korrekten SQL-Anweisungen enthalten, wobei eine Trefferquote über 80 % als gut gilt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1096,
+   "zeit": "18:16",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1096s",
+   "aussage": "Die OSI-Initiative (Open Semantic Interchange) will eine gemeinsame semantische Schicht für verschiedene Werkzeuge schaffen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1123,
+   "zeit": "18:43",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1123s",
+   "aussage": "Metric Views in Databricks sind YAML-Definitionen, in denen sich Metriken und Maße festlegen lassen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1476,
+   "zeit": "24:36",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1476s",
+   "aussage": "Metric Views sind nicht in allen Fällen ausreichend, aber für Vitalija Bartusevičiūtė deutlich besser als reines SQL in einfachen Oberflächen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1705,
+   "zeit": "28:25",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1705s",
+   "aussage": "In Kundenprojekten, in denen Power BI wegen der Governance in Unity Catalog nur per DirectQuery auf Databricks zugreifen darf, wird es als sehr langsam empfunden, weshalb Vitalija Bartusevičiūtė dort zum Import-Modus rät."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1888,
+   "zeit": "31:28",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1888s",
+   "aussage": "Im Video wird empfohlen, sich auf das zu lösende Geschäftsproblem zu konzentrieren statt auf das Werkzeug."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 294,
+   "zeit": "04:54",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=294s",
+   "aussage": "Eine neue Technologie wie Snowflake, Databricks oder Microsoft-Lösungen als Heilsbringer zu sehen, sieht Mense kritisch, weil der Ansatz und damit die Herausforderungen gleich bleiben."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 1369,
+   "zeit": "22:49",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=1369s",
+   "aussage": "Laut einem gehörten Podcast gehen Teile des kleineren Mittelstands direkt mit Claude auf Databricks, statt Power BI zu nutzen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 702,
+   "zeit": "11:42",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=702s",
+   "aussage": "In einem Vortrag zu Snowflake, Databricks und Fabric wird der Ansatz \"kein Entweder-oder, sondern ein Und\" vertreten."
+  },
   {
    "typ": "Fakt",
    "dokument": "Denken in Tabellen",
@@ -74,12 +344,30 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 231,
+   "zeit": "03:51",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=231s",
+   "aussage": "Für den 9. Oktober ist ein Vortrag über die Integration von Databricks in Power BI bei der Berliner Benutzergruppe angekündigt."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.67",
    "dokument_id": "yt:G8s96sHUHac",
    "sekunde": 3358,
    "zeit": "55:58",
    "url": "https://www.youtube.com/watch?v=G8s96sHUHac&t=3358s",
    "aussage": "Beim Mirroring von Databricks-Daten werden nur die Metadaten gespiegelt, weil Fabric direkt auf denselben zugrunde liegenden Speicher wie OneLake oder ADLS Gen2 zugreift, den Databricks bereits nutzt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 1085,
+   "zeit": "18:05",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1085s",
+   "aussage": "Nur wer stark in eine Self-Service-Lösung auf Snowflake oder Databricks investiert hat, könnte argumentieren, dass für Fabric kein Platz mehr ist; selbst dann sieht einer der Sprecher Vorteile."
   },
   {
    "typ": "Fakt",
@@ -111,10 +399,35 @@
  ],
  "dokumente": [
   {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.52,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "07:12",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=432s",
+     "sekunde": 432
+    },
+    {
+     "label": "27:27",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1647s",
+     "sekunde": 1647
+    },
+    {
+     "label": "29:01",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1741s",
+     "sekunde": 1741
+    }
+   ]
+  },
+  {
    "id": "yt:SSUpe1JON9Y",
    "titel": "The Power of User Groups",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.1,
    "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y",
    "sprungmarken": [
@@ -161,6 +474,31 @@
    ]
   },
   {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.024,
+   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Der%20Connector-Pfad",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20ist%20das%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Zwei%20Varianten%20%E2%80%94%20die%20wichtigste%20Unterscheidung",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:HXAP16trRc8",
    "titel": "Daten-WG Deep Dive: AI on top of BI",
    "datum": "2025-07-01",
@@ -176,26 +514,11 @@
    ]
   },
   {
-   "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.008,
-   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20ist%20das%3F",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.004,
+   "anteil": 0.003,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
@@ -204,15 +527,6 @@
      "sekunde": null
     }
    ]
-  },
-  {
-   "id": "yt:E9kgWtTmwdE",
-   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
-   "datum": "2026-09-01",
-   "abdeckung": "nur-metadaten",
-   "anteil": 0.0,
-   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
-   "sprungmarken": []
   }
  ],
  "hinweise": [

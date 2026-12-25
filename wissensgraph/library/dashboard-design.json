@@ -3,16 +3,16 @@
  "name": "Dashboard Design",
  "typ": "thema",
  "slug": "dashboard-design",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/dashboard-design.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/dashboard-design.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/dashboard-design.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/dashboard-design.json",
- "dokumente_gesamt": 5,
- "kernaussagen_gesamt": 28,
- "mit_kernaussagen": 11,
+ "dokumente_gesamt": 9,
+ "kernaussagen_gesamt": 82,
+ "mit_kernaussagen": 28,
  "aliase": [
   "Dashboard",
   "Report Design",
@@ -21,72 +21,351 @@
   "Layout",
   "Design"
  ],
- "einordnung": "Die Heatmap wird als Lieblingsvisualisierung beschrieben, die über Jahre verfeinert wurde und ursprünglich aus der Bioinformatik zur Mustererkennung in großen Datenmengen stammt. (Stand 2026-08) Die neuen Quicktipps funktionieren auch auf Kacheln. (Stand 2026-01) Der maximale Wert für die Breite eines visuellen Rahmens um ein Visual in Power BI beträgt 99. (Stand 2025-12)",
+ "einordnung": "Wenn der Coding Agent mit denselben Frameworks und Tools arbeitet, sehen mehrere gebaute Apps ähnlich aus und sind wiedererkennbar. (Stand 2026-10) Beim Abnehmen mit Kalorienbudget ist das Gewicht die verzögert reagierende (lagging) Kennzahl, während die täglich steuerbare Größe die Kalorienzufuhr ist. (Stand 2026-09) Ein Entscheidungs-Wirk-Raster (Arbeitstitel) soll vor dem Dashboard klären, welche Entscheidung ansteht, welche Handlungsoptionen es gibt und welche Informationen dafür nötig sind. (Stand 2026-09)",
  "nachbarn": [
-  {
-   "id": "topic:visualisierung",
-   "name": "Visualisierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "visualisierung.md"
-  },
   {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 29,
    "beleg": "",
    "datei": "power-bi.md"
   },
   {
-   "id": "tool:power-bi-desktop",
-   "name": "Power BI Desktop",
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 28,
    "beleg": "",
-   "datei": "power-bi-desktop.md"
+   "datei": "visualisierung.md"
   },
   {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 24,
    "beleg": "",
    "datei": "reporting.md"
   },
   {
-   "id": "topic:planung",
-   "name": "Planung",
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 15,
    "beleg": "",
-   "datei": "planung.md"
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "tool:power-bi-desktop",
+   "name": "Power BI Desktop",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 13,
+   "beleg": "",
+   "datei": "power-bi-desktop.md"
   },
   {
    "id": "topic:ibcs",
    "name": "IBCS",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 10,
    "beleg": "",
    "datei": "ibcs.md"
+  },
+  {
+   "id": "tool:dax",
+   "name": "DAX",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "dax.md"
+  },
+  {
+   "id": "tool:fabric-capacity",
+   "name": "Fabric Capacity",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "fabric-capacity.md"
+  },
+  {
+   "id": "topic:schulung",
+   "name": "Schulung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 8,
+   "beleg": "",
+   "datei": "schulung.md"
+  },
+  {
+   "id": "tool:copilot",
+   "name": "Copilot",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "copilot.md"
+  },
+  {
+   "id": "topic:planung",
+   "name": "Planung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "planung.md"
+  },
+  {
+   "id": "topic:daten-wg",
+   "name": "Daten-WG",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "daten-wg.md"
+  },
+  {
+   "id": "tool:workspace",
+   "name": "Workspace",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "workspace.md"
+  },
+  {
+   "id": "topic:lizenzen",
+   "name": "Lizenzen",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "lizenzen.md"
+  },
+  {
+   "id": "tool:excel",
+   "name": "Excel",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "excel.md"
   }
  ],
  "kernaussagen": [
   {
    "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 624,
+   "zeit": "10:24",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=624s",
+   "aussage": "Wenn der Coding Agent mit denselben Frameworks und Tools arbeitet, sehen mehrere gebaute Apps ähnlich aus und sind wiedererkennbar."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 2762,
+   "zeit": "46:02",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2762s",
+   "aussage": "Je mehr eigene Skills und Vorlagen man aufgebaut hat, desto stärker wird die KI eingegrenzt und desto schneller kommt man zum gewünschten Ergebnis."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.82",
+   "dokument_id": "yt:xVdorwCzKI8",
+   "sekunde": 185,
+   "zeit": "03:05",
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=185s",
+   "aussage": "Beim Abnehmen mit Kalorienbudget ist das Gewicht die verzögert reagierende (lagging) Kennzahl, während die täglich steuerbare Größe die Kalorienzufuhr ist."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 309,
+   "zeit": "05:09",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=309s",
+   "aussage": "Der Dashboard Creation Cycle soll helfen, nicht auf der weißen Leinwand zu starten, sondern vorab fachlich abgestimmte Ideen für das Dashboard zu haben."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 429,
+   "zeit": "07:09",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=429s",
+   "aussage": "Ein Entscheidungs-Wirk-Raster (Arbeitstitel) soll vor dem Dashboard klären, welche Entscheidung ansteht, welche Handlungsoptionen es gibt und welche Informationen dafür nötig sind."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 637,
+   "zeit": "10:37",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=637s",
+   "aussage": "Dashboard-Prototyping dient der visuellen Abstimmung mit dem Fachbereich, weil Menschen mit einem sichtbaren Entwurf besser miteinander reden und mehr Kontext liefern."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 1391,
+   "zeit": "23:11",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1391s",
+   "aussage": "Bei Entscheidungen hilft die Frage, welche Genauigkeit nötig ist; hängt man einen Preis daran, verlieren Luxuswünsche wie Echtzeit oft an Gewicht."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 1505,
+   "zeit": "25:05",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1505s",
+   "aussage": "Im Beispiel eines Pick-Dashboards war die eigentliche Entscheidung der Personalbedarf und nicht die reine Anzahl der Picks."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 1588,
+   "zeit": "26:28",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1588s",
+   "aussage": "Wer eine Anforderung erhält, trifft meist auf jemanden, der schon im Solution Space ist, und sollte sie zum Problem Space zurückführen."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
    "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 243,
-   "zeit": "04:03",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=243s",
-   "aussage": "Die Heatmap wird als Lieblingsvisualisierung beschrieben, die über Jahre verfeinert wurde und ursprünglich aus der Bioinformatik zur Mustererkennung in großen Datenmengen stammt."
+   "sekunde": 306,
+   "zeit": "05:06",
+   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=306s",
+   "aussage": "Gasber baute mit Lovable und einem Prompt ein Heatmap-Tool für kollaborative Team-Analysen im Marketing."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 1147,
+   "zeit": "19:07",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=1147s",
+   "aussage": "Als Basisfarben wurden Teal und Rot statt Rot-Grün gewählt, weil das für Menschen mit Rot-Grün-Schwäche besser lesbar ist."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 1238,
+   "zeit": "20:38",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=1238s",
+   "aussage": "Mit KI lässt sich sehr viel in ein Visual einbauen, aber irgendwann wird es durch die Vielzahl an Optionen zu komplex und schwer bedienbar."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 2269,
+   "zeit": "37:49",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=2269s",
+   "aussage": "Es wird davon abgeraten, ein bereits erfolgreiches Dashboard einfach von einem BI-Tool in ein anderes zu migrieren; besser sei es, punktuell blinde Flecken zu verbessern."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 660,
+   "zeit": "11:00",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=660s",
+   "aussage": "Die Kernbotschaft muss sofort sichtbar sein und neugierig machen; Details folgen danach."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1040,
+   "zeit": "17:20",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1040s",
+   "aussage": "Bei den Diagrammtypen hält Keil Standardisierung für sehr wichtig, beim übrigen Design darf kreativ gestaltet werden, sofern die Information erkennbar bleibt."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1229,
+   "zeit": "20:29",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1229s",
+   "aussage": "Zuerst sollte sichergestellt sein, dass die dargestellte Information hilfreich ist, erst danach kommt die Frage, wie ansprechend man sie gestaltet."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1254,
+   "zeit": "20:54",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1254s",
+   "aussage": "Es gibt laut dem Gastgeber einen Survivorship Bias bei herausragenden Visualisierungen, an die man sich erinnert, während viele aufwendige unverständliche Visualisierungen vergessen werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1519,
+   "zeit": "25:19",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1519s",
+   "aussage": "Keil bezweifelt, dass Self-Service-Dashboards Nutzer ohne Datenberuf wirklich erreichen; sie kenne vor allem Datenexperten, die eigene Dashboards benutzen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1706,
+   "zeit": "28:26",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1706s",
+   "aussage": "Ein Grund, warum viele Self-Service-Dashboards laut Keil scheitern, ist, dass sie keine direkten Antworten liefern."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 2306,
+   "zeit": "38:26",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=2306s",
+   "aussage": "Der Gastgeber sieht in KI ein natürlicheres Eintauchen in Daten ohne vordefinierte Klickpfade, was er für geführtes Storytelling nutzen würde."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 2852,
+   "zeit": "47:32",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=2852s",
+   "aussage": "Als Schlusstipp rät Keil, in jeder Visualisierung und im Titel die eine wichtige Botschaft sichtbar zu machen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 741,
+   "zeit": "12:21",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=741s",
+   "aussage": "Sechs Expertinnen und Experten bilden die Jury des Dashboard Roast und bewerten eingereichte Dashboards."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 840,
+   "zeit": "14:00",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=840s",
+   "aussage": "Wer ein Dashboard für den Dashboard Roast einreicht, kann kostenlos zur Daten-WG kommen."
   },
   {
    "typ": "Meinung",
@@ -125,6 +404,24 @@
    "aussage": "Die neuen Quicktipps funktionieren auch auf Kacheln."
   },
   {
+   "typ": "Empfehlung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 352,
+   "zeit": "05:52",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=352s",
+   "aussage": "Bei Kundenwünschen nach Tortendiagrammen mit fünf oder sechs Kategorien schlägt sie je nach Datenlage ein Balkendiagramm oder eine andere Darstellung vor."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 422,
+   "zeit": "07:02",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=422s",
+   "aussage": "Wenn Nutzer an ihrer gewohnten Darstellung festhalten, sollte man sich seine Kämpfe aussuchen und nicht jede Diskussion gewinnen wollen."
+  },
+  {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.71",
    "dokument_id": "yt:LUrL8A5lNgI",
@@ -144,12 +441,228 @@
   },
   {
    "typ": "Fakt",
-   "dokument": "Daten-WG Special: Power BI vs. Qlik",
-   "dokument_id": "yt:aYHk_V8n_CE",
-   "sekunde": 543,
-   "zeit": "09:03",
-   "url": "https://www.youtube.com/watch?v=aYHk_V8n_CE&t=543s",
-   "aussage": "In einer normalen flachen Excel-Tabelle lassen sich keine flexiblen Kategorie-Filterungen oder Bedingungen umsetzen, weshalb fuer solche Auswertungen Dashboards mit echten Dimensionen noetig sind."
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 488,
+   "zeit": "08:08",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=488s",
+   "aussage": "Jasmin Simader erkennt an leeren Werten (Blanks) in Dashboards, dass in Flat Tables über Dimensionen gefiltert wurde, die nicht sauber gepflegt sind."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part3",
+   "dokument_id": "yt:iTK3xUd8V5I",
+   "sekunde": 898,
+   "zeit": "14:58",
+   "url": "https://www.youtube.com/watch?v=iTK3xUd8V5I&t=898s",
+   "aussage": "Ein direkter Vergleich mehrerer Jahre als überlagerte Linien (Spaghetti-Chart) lässt kaum erkennen, welches Jahr über oder unter einem anderen liegt."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part3",
+   "dokument_id": "yt:iTK3xUd8V5I",
+   "sekunde": 926,
+   "zeit": "15:26",
+   "url": "https://www.youtube.com/watch?v=iTK3xUd8V5I&t=926s",
+   "aussage": "Statt einer Linie je Veranstaltung wird empfohlen, die aktuell verkaufte Veranstaltung mit dem Durchschnitt aller anderen Veranstaltungen zu vergleichen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 1135,
+   "zeit": "18:55",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=1135s",
+   "aussage": "Für kurzfristiges Monitoring bleiben klassische Dashboards voraussichtlich sinnvoll, weil man Informationen schneller aufnimmt als einen Prompt abzusetzen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 1541,
+   "zeit": "25:41",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=1541s",
+   "aussage": "Stefan Werner kritisiert, KI-Tools an alle auszurollen, ohne Ausbildung dazu anzubieten, und dass Dashboards ohne Erklärung zum Lesen an Mitarbeitende verteilt werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 433,
+   "zeit": "07:13",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=433s",
+   "aussage": "Bei Visualisierungsentscheidungen stützt sich Lonneke Opsteegh auf wissenschaftliche Studien statt auf Blogbeiträge, weil Statistik das allgemeine Publikum und die Funktionsweise des Gehirns betrifft, nicht Einzelfälle."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 509,
+   "zeit": "08:29",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=509s",
+   "aussage": "Eine Leitfrage für die Standardisierung von Dashboards ist, ob die Gruppe der Endnutzer heterogen oder ähnlich ist, weil heterogene Gruppen unterschiedliche Zugänge zu Daten bevorzugen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 847,
+   "zeit": "14:07",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=847s",
+   "aussage": "Persönlichkeitstypen wie Farbmodelle sind ein fließender Übergang und kein Entweder-oder; Menschen in Schubladen zu stecken gibt die Theorie nur oberflächlich wieder."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1132,
+   "zeit": "18:52",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1132s",
+   "aussage": "Dieselbe Diagrammart immer wieder zu verwenden, ist für das Gehirn einfacher, weil die Lesestrategie wiederverwendet werden kann; wechselnde Diagrammtypen sollen kein Ersatz für fehlende Erkenntnisse sein."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1152,
+   "zeit": "19:12",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1152s",
+   "aussage": "Balkendiagramme nutzen Länge und Position, worin das Gehirn gut ist; Tortendiagramme beruhen auf der Größe von Segmenten, die weniger direkt lesbar ist."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 1154,
+   "zeit": "19:14",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1154s",
+   "aussage": "Ioannis baut Custom Visuals nicht, um Interaktivität bestehender Visuals zu verbessern, sondern für fehlende Funktionen wie bestimmte Schaltflächentypen oder Filter, die Kunden sich wünschen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1180,
+   "zeit": "19:40",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1180s",
+   "aussage": "Wer immer dieselbe Lesestrategie anwendet, braucht weniger kognitive Kapazität für das Verstehen des Visuals und hat mehr davon für die Bedeutung der Information."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1203,
+   "zeit": "20:03",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1203s",
+   "aussage": "Statt eines einfachen Balkendiagramms kann ein Bullet-Chart mit Ziel, Vergleichswert und Vorjahr zusätzliche Information liefern, ohne langweilige Standarddiagramme aufzugeben."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1248,
+   "zeit": "20:48",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1248s",
+   "aussage": "Abgerundete Balkenenden verschlechtern nach Lonneke Opsteegh ein Balkendiagramm, weil unklar bleibt, wo der Balken tatsächlich endet; das sei wissenschaftlich untersucht."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1323,
+   "zeit": "22:03",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1323s",
+   "aussage": "Farbe sollte sparsam eingesetzt werden: eine leuchtende Farbe zur Hervorhebung, der Rest dezent."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1470,
+   "zeit": "24:30",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1470s",
+   "aussage": "Ein Diagramm kann nie objektiv sein; statt Daten wegzulassen, die nicht zur Schlussfolgerung gehören, sollten sie ausgegraut werden, damit die Aussage als Meinung erkennbar bleibt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1585,
+   "zeit": "26:25",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1585s",
+   "aussage": "Balken- und Säulendiagramme betonen die Gesamtzahl und beginnen bei Null; ein Hantel-Punktdiagramm lenkt den Fokus auf die Differenz und braucht die Achse nicht bis Null."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1659,
+   "zeit": "27:39",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1659s",
+   "aussage": "Ein stark gezoomtes Liniendiagramm ist nicht grundsätzlich irreführend, kann es aber werden, wenn ein kleiner Unterschied dramatisch dargestellt wird."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1716,
+   "zeit": "28:36",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1716s",
+   "aussage": "Objektivität lässt sich nicht durch vier Matrixvisualisierungen und 20 Slicer herstellen, die die Arbeit dem Betrachter überlassen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1821,
+   "zeit": "30:21",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1821s",
+   "aussage": "Kreativität in BI bedeutet unter anderem, sich Raum zu geben, mehrere Diagrammtypen auszuprobieren, auch wenn manche nicht funktionieren."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 1954,
+   "zeit": "32:34",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=1954s",
+   "aussage": "Kreativität heißt auch, Endnutzern Fragen zu stellen und ihren Prozess zu verstehen, bevor visualisiert wird."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 2122,
+   "zeit": "35:22",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=2122s",
+   "aussage": "Ein Dashboard sollte top-down von der Kernbotschaft her entstehen und sie mit Zeitreihe, Kategorien und Gründen untermauern, statt den Analyseprozess nachzuzeichnen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Boring Charts, Better Insights",
+   "dokument_id": "yt:inko8wG9jlY",
+   "sekunde": 2319,
+   "zeit": "38:39",
+   "url": "https://www.youtube.com/watch?v=inko8wG9jlY&t=2319s",
+   "aussage": "In ihrem Kurs vermittelt Lonneke Opsteegh die Gründe für Designentscheidungen statt Klickanleitungen, damit sich die Prinzipien auch in PowerPoint oder anderen Werkzeugen anwenden lassen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2630,
+   "zeit": "43:50",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2630s",
+   "aussage": "LLMs in ihrer jetzigen Form werden nach Einschätzung von Alexander Arvidsson keine guten Dashboards und Berichte erstellen können."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 2748,
+   "zeit": "45:48",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2748s",
+   "aussage": "Vor dem Bericht sollte geklärt werden, welche Aktion er auslösen soll; viele Berichte wollen eigentlich nur einen KPI zeigen."
   },
   {
    "typ": "Meinung",
@@ -222,6 +735,42 @@
    "zeit": "19:26",
    "url": "https://www.youtube.com/watch?v=XxPFAQfLyuA&t=1166s",
    "aussage": "Bei der \"Visual Ranking Weltmeisterschaft\" auf der Daten-WG 2025 stimmten die Teilnehmenden live per Mentimeter ab, welches Visual sie als Champion einstufen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 2550,
+   "zeit": "42:30",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2550s",
+   "aussage": "Vor dem Erstellen eines Berichts sollte man mit den Beteiligten sprechen und einen Prototyp oder ein Wireframe erstellen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 558,
+   "zeit": "09:18",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=558s",
+   "aussage": "Mit einer JSON-Themedatei lassen sich Farben und Schriftart auch bei bereits fertigen Berichten auf einen Schlag anpassen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 614,
+   "zeit": "10:14",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=614s",
+   "aussage": "Einheitliche Berichtsstandards geben Empfängern Sicherheit, weil sie Filter und Navigation in jedem Bericht sofort wiederfinden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 1155,
+   "zeit": "19:15",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=1155s",
+   "aussage": "Ein einheitliches, standardisiertes Layout in allen Berichten erleichtert die Orientierung, auch für den Vorstand bei bereichsübergreifenden Reports."
   },
   {
    "typ": "Fakt",
@@ -330,6 +879,24 @@
    "zeit": "42:36",
    "url": "https://www.youtube.com/watch?v=K27nB68nR1M&t=2556s",
    "aussage": "Für den Vergleich zweier frei wählbarer Projektgruppen wird ein Wasserfall-Chart genutzt, das zeigt, welche Gruppe besser performt hat und wie groß die Abweichung insgesamt war."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Visual Analytics with Power BI",
+   "dokument_id": "yt:UxE0DPnLgIg",
+   "sekunde": 834,
+   "zeit": "13:54",
+   "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg&t=834s",
+   "aussage": "Der Bericht ist auf mehrere Seiten aufgeteilt, auf denen die Sparkassen analysiert werden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Visual Analytics with Power BI",
+   "dokument_id": "yt:UxE0DPnLgIg",
+   "sekunde": 1847,
+   "zeit": "30:47",
+   "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg&t=1847s",
+   "aussage": "Auf der letzten Seite kommen Parameter zum Einsatz."
   }
  ],
  "dokumente": [
@@ -374,31 +941,6 @@
    ]
   },
   {
-   "id": "page:chartkitchen-doku",
-   "titel": "ChartKitchen byDatenWG — Dokumentation",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.133,
-   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Zwei-Zeilen-Kompaktmodus",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=KPI-Karten",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=3%20%C2%B7%20Erster%20Vergleich%20mit%20PY",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:GWCHNmLs72M",
    "titel": "Power BI Update August 2026",
    "datum": "2026-08-01",
@@ -419,6 +961,81 @@
    ]
   },
   {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.129,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "01:37",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=97s",
+     "sekunde": 97
+    },
+    {
+     "label": "25:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1500s",
+     "sekunde": 1500
+    },
+    {
+     "label": "43:35",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2615s",
+     "sekunde": 2615
+    }
+   ]
+  },
+  {
+   "id": "page:powerbi_praxis_pfad",
+   "titel": "Dein erstes Dashboard",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.111,
+   "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=So%20geht%27s",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=So%20geht%27s",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.072,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Workspace-Typen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Embedded",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Noise%20eliminieren",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:e50qKdVn-24",
    "titel": "Fabric Workload Demo mit Alexander Korn und Lukasz Obst",
    "datum": "2026-08-01",
@@ -432,6 +1049,40 @@
      "sekunde": 462
     }
    ]
+  },
+  {
+   "id": "page:chartkitchen-doku",
+   "titel": "ChartKitchen byDatenWG: Dokumentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.055,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=KPI-Karten%3A%20ruhiges%20Raster%2C%20fehlende%20Basis%20und%20verdeckte%20Zeilen%20%28seit%201.58%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=KPI-Karten",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=Zwei-Zeilen-Kompaktmodus",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:0QZD26KPBcU",
+   "titel": "Fabric & Power BI Quarterly · 2026-4",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=0QZD26KPBcU",
+   "sprungmarken": []
   }
  ],
  "hinweise": [

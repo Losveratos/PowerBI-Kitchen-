@@ -2,12 +2,12 @@
 id: "tool:ssis"
 name: "SSIS"
 typ: tool
-stand: "2026-09-15"
-build: "20260915-2009"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
-dokumente: 6
-kernaussagen: 19
-mit_kernaussagen: 3
+dokumente: 7
+kernaussagen: 20
+mit_kernaussagen: 4
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/ssis.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/ssis.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/ssis.md"
@@ -28,14 +28,17 @@ Integration Services
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Azure](azure.md) | SSIS setzt-voraus Azure | automatisch extrahiert, Quellenstelle vorhanden | „wir benötigen das Aure Feature Pack für Integration Services“ (Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric \| Fabric Tutorial, 2025-12) | 5 |
-| [Microsoft Fabric](microsoft-fabric.md) | SSIS und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 7 |
-| [Notebook](notebook.md) | SSIS und Notebook im selben Segment | Heuristik, gezählt |  | 5 |
+| [Azure](azure.md) | SSIS setzt-voraus Azure | automatisch extrahiert, Quellenstelle vorhanden | „wir benötigen das Aure Feature Pack für Integration Services“ (Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric \| Fabric Tutorial, 2025-12) | 6 |
+| [Microsoft Fabric](microsoft-fabric.md) | SSIS und Microsoft Fabric im selben Segment | Heuristik, gezählt |  | 9 |
+| [Notebook](notebook.md) | SSIS und Notebook im selben Segment | Heuristik, gezählt |  | 6 |
+| [Lakehouse](lakehouse.md) | SSIS und Lakehouse im selben Segment | Heuristik, gezählt |  | 5 |
+| [SQL](sql.md) | SSIS und SQL im selben Segment | Heuristik, gezählt |  | 5 |
 | [Warehouse](warehouse.md) | SSIS und Warehouse im selben Segment | Heuristik, gezählt |  | 5 |
-| [SQL](sql.md) | SSIS und SQL im selben Segment | Heuristik, gezählt |  | 4 |
-| [Lakehouse](lakehouse.md) | SSIS und Lakehouse im selben Segment | Heuristik, gezählt |  | 3 |
-| [Gateway](gateway.md) | SSIS und Gateway im selben Segment | Heuristik, gezählt |  | 3 |
-| [Power BI](power-bi.md) | SSIS und Power BI im selben Segment | Heuristik, gezählt |  | 3 |
+| [OneLake](onelake.md) | SSIS und OneLake im selben Segment | Heuristik, gezählt |  | 4 |
+| [Gateway](gateway.md) | SSIS und Gateway im selben Segment | Heuristik, gezählt |  | 4 |
+| [Power BI](power-bi.md) | SSIS und Power BI im selben Segment | Heuristik, gezählt |  | 4 |
+| [Data Pipeline](data-pipeline.md) | SSIS und Data Pipeline im selben Segment | Heuristik, gezählt |  | 3 |
+| [Daten-WG](daten-wg.md) | SSIS und Daten-WG im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
 
@@ -43,6 +46,7 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 
 | Typ | Dokument | Stand | Zeit | Stelle | Aussage | Beleg |
 | --- | --- | --- | --- | --- | --- | --- |
+| Fakt | Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools | 2026-06 | 01:10 | auf die Sekunde | In einem geschilderten Projekt werden Daten aus SAP per Python-Skripten oder Notebooks in ein Lake abgelegt und parallel in die alte Data-Warehouse-Landschaft sowie in einen neuen Goldlayer in Fabric geladen. | [▶](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=70s) |
 | Fakt | SSIS Integration Services: Microsoft Fabric Notebook per REST API starten | 2026-02 | 00:01 | Abschnittsanfang | Aus einem Integration-Services-Paket (SSIS) lässt sich per REST API ein Microsoft-Fabric-Notebook starten. | [▶](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=1s) |
 | Empfehlung | SSIS Integration Services: Microsoft Fabric Notebook per REST API starten | 2026-02 | 00:08 | auf die Sekunde | Der Notebook-Aufruf eignet sich, um nach dem Hochladen von On-Premises-Daten Richtung Fabric direkt eine Weiterverarbeitung anzustoßen. | [▶](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=8s) |
 | Fakt | SSIS Integration Services: Microsoft Fabric Notebook per REST API starten | 2026-02 | 00:33 | auf die Sekunde | Im SSIS-Paket wird der Notebook-Aufruf über eine Script Task in Visual Studio umgesetzt. | [▶](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=33s) |
@@ -70,9 +74,10 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | [Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric \| Fabric Tutorial](https://www.youtube.com/watch?v=5HhNQZlB-1E) | 2025-12-01 | kernaussagen+zeitstempel | [01:15](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=75s) · [01:46](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=106s) · [03:26](https://www.youtube.com/watch?v=5HhNQZlB-1E&t=206s) |
 | [SSIS Integration Services: Microsoft Fabric Notebook per REST API starten](https://www.youtube.com/watch?v=NvtZ-ehiTrg) | 2026-02-01 | kernaussagen+zeitstempel | [00:01](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=1s) · [00:30](https://www.youtube.com/watch?v=NvtZ-ehiTrg&t=30s) |
 | [600 SQL-Tabellen in Fabric](https://www.youtube.com/watch?v=RtUiF1J5XEg) | — | kernaussagen+zeitstempel | [07:50](https://www.youtube.com/watch?v=RtUiF1J5XEg&t=470s) |
-| [Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools](https://www.youtube.com/watch?v=d3HdhRe_nK8) | 2026-06-01 | nur-zeitstempel | [00:44](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=44s) |
+| [Daten-WG Life-Update \| State of Power BI, Fabric & AI-Tools](https://www.youtube.com/watch?v=d3HdhRe_nK8) | 2026-06-01 | kernaussagen+zeitstempel | [00:44](https://www.youtube.com/watch?v=d3HdhRe_nK8&t=44s) |
 | [Daten-WG Deep Dive Financial Reporting](https://www.youtube.com/watch?v=TYmKrreMO3I) | 2025-05-01 | kernaussagen+zeitstempel | [45:48](https://www.youtube.com/watch?v=TYmKrreMO3I&t=2748s) |
-| [Microsoft Fabric — Einsteiger-Guide](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-08-31 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Bausteine) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Bausteine) |
+| [Microsoft Fabric End-to-End](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html) | 2026-07-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Aktualit%C3%A4t%20verifizieren) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Bausteine) · [Abschnitt](https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=NotebookUtils%20%E2%80%94%20der%20Werkzeugkasten) |
+| [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Updates%20einplanen) |
 
 ## Hinweise
 

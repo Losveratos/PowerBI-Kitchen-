@@ -3,25 +3,25 @@
  "name": "Snowflake",
  "typ": "tool",
  "slug": "snowflake",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/snowflake.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/snowflake.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/snowflake.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/snowflake.json",
- "dokumente_gesamt": 23,
- "kernaussagen_gesamt": 9,
- "mit_kernaussagen": 9,
+ "dokumente_gesamt": 28,
+ "kernaussagen_gesamt": 16,
+ "mit_kernaussagen": 15,
  "aliase": [],
- "einordnung": "Mit Snowflake Mirroring lassen sich Snowflake-Datenbanken als Kopie in Fabric einziehen, während eine Databricks-Verbindung per Link wie ein Shortcut funktioniert, ohne die Daten zu kopieren. Die OneLake Table API erlaubt den nativen Zugriff auf Delta- oder Iceberg-Tabellen und ermöglicht die bidirektionale Nutzung mit Snowflake. Fabric Mirroring unterstützt offiziell Snowflake und Databricks über deren eigene Delta-/Job-Mechanismen, lässt sich über Open Mirroring aber auch für eigene Datenquellen erweitern, wenn Inserts, Updates und Deletes entsprechend gekennzeichnet werden. (Stand 2025-07)",
+ "einordnung": "Microsoft und Snowflake arbeiten an einem gemeinsamen offenen Standard (im Transkript als Apache Oozie wiedergegeben), um semantische Modelle in beide Richtungen konvertieren zu können. (Stand 2026-10) Mit Snowflake Mirroring lassen sich Snowflake-Datenbanken als Kopie in Fabric einziehen, während eine Databricks-Verbindung per Link wie ein Shortcut funktioniert, ohne die Daten zu kopieren. Die OneLake Table API erlaubt den nativen Zugriff auf Delta- oder Iceberg-Tabellen und ermöglicht die bidirektionale Nutzung mit Snowflake.",
  "nachbarn": [
   {
    "id": "tool:mirroring",
    "name": "Mirroring",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 25,
+   "gemeinsame_segmente": 27,
    "beleg": "für Snowflake komplett bidirektionale Geschichte",
    "datei": "mirroring.md"
   },
@@ -30,7 +30,7 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 46,
+   "gemeinsame_segmente": 50,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -39,16 +39,25 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 31,
+   "gemeinsame_segmente": 36,
    "beleg": "",
    "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:sql",
+   "name": "SQL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 23,
+   "beleg": "",
+   "datei": "sql.md"
   },
   {
    "id": "tool:onelake",
    "name": "OneLake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 18,
+   "gemeinsame_segmente": 23,
    "beleg": "",
    "datei": "onelake.md"
   },
@@ -57,79 +66,61 @@
    "name": "DirectQuery",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 17,
+   "gemeinsame_segmente": 19,
    "beleg": "",
    "datei": "directquery.md"
-  },
-  {
-   "id": "topic:performance",
-   "name": "Performance",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
-   "beleg": "",
-   "datei": "performance.md"
-  },
-  {
-   "id": "topic:reporting",
-   "name": "Reporting",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
-   "beleg": "",
-   "datei": "reporting.md"
-  },
-  {
-   "id": "tool:lakehouse",
-   "name": "Lakehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
-   "beleg": "",
-   "datei": "lakehouse.md"
-  },
-  {
-   "id": "tool:sql",
-   "name": "SQL",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
-   "beleg": "",
-   "datei": "sql.md"
-  },
-  {
-   "id": "tool:warehouse",
-   "name": "Warehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
-   "beleg": "",
-   "datei": "warehouse.md"
   },
   {
    "id": "tool:direct-lake",
    "name": "Direct Lake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
+   "gemeinsame_segmente": 16,
    "beleg": "",
    "datei": "direct-lake.md"
   },
   {
-   "id": "topic:governance",
-   "name": "Governance",
+   "id": "topic:reporting",
+   "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 12,
+   "gemeinsame_segmente": 16,
    "beleg": "",
-   "datei": "governance.md"
+   "datei": "reporting.md"
+  },
+  {
+   "id": "topic:performance",
+   "name": "Performance",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 15,
+   "beleg": "",
+   "datei": "performance.md"
+  },
+  {
+   "id": "tool:lakehouse",
+   "name": "Lakehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 14,
+   "beleg": "",
+   "datei": "lakehouse.md"
+  },
+  {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 14,
+   "beleg": "",
+   "datei": "warehouse.md"
   },
   {
    "id": "tool:delta-lake",
    "name": "Delta Lake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
+   "gemeinsame_segmente": 13,
    "beleg": "",
    "datei": "delta-lake.md"
   },
@@ -138,21 +129,75 @@
    "name": "SAP",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 12,
    "beleg": "",
    "datei": "sap.md"
   },
   {
-   "id": "tool:excel",
-   "name": "Excel",
+   "id": "topic:governance",
+   "name": "Governance",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 11,
    "beleg": "",
-   "datei": "excel.md"
+   "datei": "governance.md"
+  },
+  {
+   "id": "tool:power-query",
+   "name": "Power Query",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 11,
+   "beleg": "",
+   "datei": "power-query.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 1196,
+   "zeit": "19:56",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1196s",
+   "aussage": "Microsoft und Snowflake arbeiten an einem gemeinsamen offenen Standard (im Transkript als Apache Oozie wiedergegeben), um semantische Modelle in beide Richtungen konvertieren zu können."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 1261,
+   "zeit": "21:01",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1261s",
+   "aussage": "Laut Gabi ist die Konvertierung stand jetzt nicht für jede Berechnung möglich, weil der Standard Grenzen hat."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1096,
+   "zeit": "18:16",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1096s",
+   "aussage": "Die OSI-Initiative (Open Semantic Interchange) will eine gemeinsame semantische Schicht für verschiedene Werkzeuge schaffen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 294,
+   "zeit": "04:54",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=294s",
+   "aussage": "Eine neue Technologie wie Snowflake, Databricks oder Microsoft-Lösungen als Heilsbringer zu sehen, sieht Mense kritisch, weil der Ansatz und damit die Herausforderungen gleich bleiben."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 702,
+   "zeit": "11:42",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=702s",
+   "aussage": "In einem Vortrag zu Snowflake, Databricks und Fabric wird der Ansatz \"kein Entweder-oder, sondern ein Und\" vertreten."
+  },
   {
    "typ": "Warnung",
    "dokument": "Fabric Planning unboxing",
@@ -190,6 +235,15 @@
    "aussage": "Es wird als zukünftige Möglichkeit gesehen, dass MCP-Server von Snowflake, Databricks oder SAP miteinander reden und Daten direkt nach Fabric schieben könnten."
   },
   {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 1085,
+   "zeit": "18:05",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1085s",
+   "aussage": "Nur wer stark in eine Self-Service-Lösung auf Snowflake oder Databricks investiert hat, könnte argumentieren, dass für Fabric kein Platz mehr ist; selbst dann sieht einer der Sprecher Vorteile."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Daten-WG Thinkers Talk nr.65",
    "dokument_id": "yt:Fqt4gP1xB5w",
@@ -197,6 +251,15 @@
    "zeit": "15:24",
    "url": "https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=924s",
    "aussage": "Fabric Mirroring unterstützt offiziell Snowflake und Databricks über deren eigene Delta-/Job-Mechanismen, lässt sich über Open Mirroring aber auch für eigene Datenquellen erweitern, wenn Inserts, Updates und Deletes entsprechend gekennzeichnet werden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 502,
+   "zeit": "08:22",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=502s",
+   "aussage": "Zum Zeitpunkt der Aufnahme unterstützt Mirroring in Fabric Azure SQL-Datenbanken, Snowflake und Cosmos DB."
   },
   {
    "typ": "Meinung",
@@ -263,10 +326,10 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.209,
+   "anteil": 0.178,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
@@ -281,7 +344,7 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Der%20Vergleich",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Der%20Connector-Pfad",
      "sekunde": null
     }
    ]
@@ -298,6 +361,31 @@
      "label": "06:29",
      "url": "https://www.youtube.com/watch?v=dKA-38gRD8Q&t=389s",
      "sekunde": 389
+    }
+   ]
+  },
+  {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.132,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "18:11",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1091s",
+     "sekunde": 1091
+    },
+    {
+     "label": "19:43",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1183s",
+     "sekunde": 1183
+    },
+    {
+     "label": "25:00",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1500s",
+     "sekunde": 1500
     }
    ]
   },
@@ -380,7 +468,7 @@
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.065,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -400,7 +488,7 @@
    "id": "yt:3-hXnNLKnAw",
    "titel": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
    "datum": "2026-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.062,
    "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw",
    "sprungmarken": [
@@ -455,7 +543,7 @@
    "id": "yt:9wl_PLvgvyc",
    "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
    "datum": "2025-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.043,
    "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
    "sprungmarken": [
@@ -463,6 +551,21 @@
      "label": "17:08",
      "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1028s",
      "sekunde": 1028
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "17:15",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1035s",
+     "sekunde": 1035
     }
    ]
   },
@@ -502,18 +605,28 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "id": "page:budapest-bi26",
+   "titel": "Finance Reporting in Power BI: One Model, Three Visual Stacks Compared",
+   "datum": "2026-11-15",
    "abdeckung": "nur-text",
-   "anteil": 0.035,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "anteil": 0.03,
+   "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Datenbank-Quellen%20%C2%B7%20der%20Folding-Hebel",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=The%20model%20answers%20the%20questions.%20The%20visuals%20only%20draw%20them.",
      "sekunde": null
-    },
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.029,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Snowflake-Variante%20%28nicht%20empfohlen%29",
@@ -522,6 +635,11 @@
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Star%20vor%20Snowflake",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Datenbank-Quellen%20%C2%B7%20der%20Folding-Hebel",
      "sekunde": null
     }
    ]
@@ -538,6 +656,21 @@
      "label": "24:38",
      "url": "https://www.youtube.com/watch?v=pTTYySb0Cyg&t=1478s",
      "sekunde": 1478
+    }
+   ]
+  },
+  {
+   "id": "yt:xVdorwCzKI8",
+   "titel": "BI Thinkers Talk nr.82",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8",
+   "sprungmarken": [
+    {
+     "label": "53:06",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=3186s",
+     "sekunde": 3186
     }
    ]
   },
@@ -560,7 +693,7 @@
    "id": "yt:VD1N68Fhoco",
    "titel": "BI Thinkers Talk nr.68",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.025,
    "url": "https://www.youtube.com/watch?v=VD1N68Fhoco",
    "sprungmarken": [
@@ -575,7 +708,7 @@
    "id": "yt:AX7b8_aNekw",
    "titel": "Daten-WG 2026 Lineup",
    "datum": "2026-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=AX7b8_aNekw",
    "sprungmarken": [
@@ -635,7 +768,7 @@
    "id": "yt:uxYFqwe_Wiw",
    "titel": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.018,
    "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw",
    "sprungmarken": [
@@ -660,6 +793,15 @@
      "sekunde": 484
     }
    ]
+  },
+  {
+   "id": "yt:0QZD26KPBcU",
+   "titel": "Fabric & Power BI Quarterly · 2026-4",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=0QZD26KPBcU",
+   "sprungmarken": []
   }
  ],
  "hinweise": [

@@ -3,16 +3,16 @@
  "name": "Git",
  "typ": "tool",
  "slug": "git",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/git.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/git.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/git.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/git.json",
- "dokumente_gesamt": 26,
- "kernaussagen_gesamt": 6,
- "mit_kernaussagen": 6,
+ "dokumente_gesamt": 44,
+ "kernaussagen_gesamt": 16,
+ "mit_kernaussagen": 14,
  "aliase": [
   "Git Integration",
   "Git-Integration",
@@ -22,29 +22,38 @@
  "einordnung": "Im Juni 2024 wurden die Fabric Deployment Pipelines Git-kompatibel, was als Durchbruch für DevOps mit Fabric beschrieben wird. Die neue Variable Library kann sowohl in Dataflows bzw. Data Pipelines als auch im CI/CD-Kontext genutzt werden, um workspace-spezifische Zielwerte für Variablen abzulegen. (Stand 2025-04) Im Agent Hub lassen sich Fabric-Items, Dateien und PDFs per Prompt referenzieren, und ueber ein Branch-Out-Feature kann bei vorhandener Git-Integration im Workspace direkt in einem eigenen Feature-Workspace gearbeitet werden. (Stand 2026-08)",
  "nachbarn": [
   {
-   "id": "tool:power-bi",
-   "name": "Power BI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 15,
-   "beleg": "",
-   "datei": "power-bi.md"
-  },
-  {
    "id": "topic:visualisierung",
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 15,
+   "gemeinsame_segmente": 51,
    "beleg": "",
    "datei": "visualisierung.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 50,
+   "beleg": "",
+   "datei": "reporting.md"
+  },
+  {
+   "id": "tool:power-bi",
+   "name": "Power BI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 49,
+   "beleg": "",
+   "datei": "power-bi.md"
   },
   {
    "id": "topic:ki",
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
+   "gemeinsame_segmente": 48,
    "beleg": "",
    "datei": "ki.md"
   },
@@ -53,93 +62,111 @@
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
+   "gemeinsame_segmente": 42,
    "beleg": "",
    "datei": "microsoft-fabric.md"
-  },
-  {
-   "id": "topic:reporting",
-   "name": "Reporting",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "reporting.md"
-  },
-  {
-   "id": "topic:daten-wg",
-   "name": "Daten-WG",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "daten-wg.md"
   },
   {
    "id": "tool:workspace",
    "name": "Workspace",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 26,
    "beleg": "",
    "datei": "workspace.md"
-  },
-  {
-   "id": "tool:azure-devops",
-   "name": "Azure DevOps",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "azure-devops.md"
-  },
-  {
-   "id": "tool:dataflow",
-   "name": "Dataflow",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "dataflow.md"
-  },
-  {
-   "id": "tool:notebook",
-   "name": "Notebook",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "notebook.md"
   },
   {
    "id": "tool:semantic-model",
    "name": "Semantic Model",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 19,
    "beleg": "",
    "datei": "semantic-model.md"
+  },
+  {
+   "id": "tool:dax",
+   "name": "DAX",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 18,
+   "beleg": "",
+   "datei": "dax.md"
+  },
+  {
+   "id": "topic:daten-wg",
+   "name": "Daten-WG",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 15,
+   "beleg": "",
+   "datei": "daten-wg.md"
+  },
+  {
+   "id": "tool:pbip",
+   "name": "PBIP",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 14,
+   "beleg": "",
+   "datei": "pbip.md"
   },
   {
    "id": "tool:github",
    "name": "GitHub",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 13,
    "beleg": "",
    "datei": "github.md"
   },
   {
-   "id": "tool:sql",
-   "name": "SQL",
+   "id": "tool:lakehouse",
+   "name": "Lakehouse",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 12,
    "beleg": "",
-   "datei": "sql.md"
+   "datei": "lakehouse.md"
+  },
+  {
+   "id": "tool:custom-visuals",
+   "name": "Custom Visuals",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "custom-visuals.md"
+  },
+  {
+   "id": "tool:tmdl",
+   "name": "TMDL",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "tmdl.md"
+  },
+  {
+   "id": "topic:governance",
+   "name": "Governance",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "governance.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Warnung",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 409,
+   "zeit": "06:49",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=409s",
+   "aussage": "Fabric Apps laufen im Moment nicht automatisch in Git; als Umweg wird der Code in ein eigenes Repository gelegt und vom Coding Agent in dasselbe Repository gepusht."
+  },
   {
    "typ": "Fakt",
    "dokument": "Fabric Workload Demo mit Alexander Korn und Lukasz Obst",
@@ -151,12 +178,84 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.80",
+   "dokument_id": "yt:tXBcz_b1PQc",
+   "sekunde": 2413,
+   "zeit": "40:13",
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2413s",
+   "aussage": "Michael pflegt in einem GitHub-Repository eine Backlog-Datei und arbeitet Punkte daraus Stück für Stück mit der KI ab."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG 2026 Lineup",
+   "dokument_id": "yt:AX7b8_aNekw",
+   "sekunde": 390,
+   "zeit": "06:30",
+   "url": "https://www.youtube.com/watch?v=AX7b8_aNekw&t=390s",
+   "aussage": "Bei Git und CI/CD in Fabric wird beobachtet, dass viele darüber reden, aber nur wenige es komplett und richtig nutzen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 966,
+   "zeit": "16:06",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=966s",
+   "aussage": "Bei Entwicklungsprojekten gehören Variablen von Anfang an in eine ENV-Datei, und eine gitignore-Datei sollte von Beginn an angelegt werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3725,
+   "zeit": "1:02:05",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3725s",
+   "aussage": "Damit ist laut Gespräch erstmals CI/CD-Tauglichkeit bei Dataflows gegeben, bislang aber nur ohne Oberfläche und nicht intuitiv zugänglich."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "GxP Talk - Validierung vs. Agilität",
    "dokument_id": "yt:KO_qFge77o8",
-   "sekunde": 446,
-   "zeit": "07:26",
-   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=446s",
-   "aussage": "Manche Pharmaunternehmen bilden ihre Validierungsprozesse bereits digital ab, etwa über einen Git-Stack oder eine DevOps-Umgebung."
+   "sekunde": 448,
+   "zeit": "07:28",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=448s",
+   "aussage": "Im Video wird berichtet, dass manche Pharmafirmen die Validierung digital umsetzen, etwa mit einem Git-Stack oder in einer DevOps-Umgebung."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 620,
+   "zeit": "10:20",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=620s",
+   "aussage": "Git-Integration und Fabric erleichtern die Zusammenarbeit im Team, etwa wenn zwei Personen parallel an unterschiedlichen Berichtsseiten arbeiten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 704,
+   "zeit": "11:44",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=704s",
+   "aussage": "Wo Kunden keine Git-Integration nutzen wollen, können Deployment Pipelines immerhin als eine Art Backup dienen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 3815,
+   "zeit": "1:03:35",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=3815s",
+   "aussage": "Beim Modellieren im Web werden frühere Modellversionen automatisch angelegt, manuelles Einchecken ist optional."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 1411,
+   "zeit": "23:31",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1411s",
+   "aussage": "Im Enterprise-Umfeld sollten die Zugriffsrechte zum Bearbeiten großer Modelle stark eingeschränkt werden, ergänzt durch Feature Branches mit späterem Merge und Deployment."
   },
   {
    "typ": "Meinung",
@@ -193,13 +292,22 @@
    "zeit": "13:54",
    "url": "https://www.youtube.com/watch?v=RtUiF1J5XEg&t=834s",
    "aussage": "Im Juni 2024 wurden die Fabric Deployment Pipelines Git-kompatibel, was als Durchbruch für DevOps mit Fabric beschrieben wird."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 1377,
+   "zeit": "22:57",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=1377s",
+   "aussage": "Änderungen der Fachbereiche am Hauptmodell werden über GitKraken im Detail nachvollzogen."
   }
  ],
  "dokumente": [
   {
    "id": "page:ki-entwicklung-zehn-tage",
    "titel": "Zehn Tage bis zum marktfähigen Stand",
-   "datum": "2026-08-31",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
    "anteil": 0.5,
    "url": "https://datenwgknowledgekitchen.com/ki-entwicklung-zehn-tage.html",
@@ -224,7 +332,7 @@
   {
    "id": "page:ki-entwicklung-zehn-tage_en",
    "titel": "Ten Days to a Market-Ready State",
-   "datum": "2026-08-31",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
    "anteil": 0.429,
    "url": "https://datenwgknowledgekitchen.com/ki-entwicklung-zehn-tage_en.html",
@@ -247,9 +355,124 @@
    ]
   },
   {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.286,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.286,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:whitepaper-ki-entwicklung-roi",
+   "titel": "Zehn Tage bis zum marktfähigen Stand (Langfassung)",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.283,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=8%20%C2%B7%20Git%3A%20das%20untersch%C3%A4tzte%20Fundament",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=8%20%C2%B7%20Git%3A%20das%20untersch%C3%A4tzte%20Fundament",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-roi.html#:~:text=Management%20Summary",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post",
+   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.25,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20man%20%2Abedenken%20sollte%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Git%3A%20ein%20sauberer%20Workflow%2C%20%2Aauch%20ohne%20offiziellen%20Support%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Git%3A%20ein%20sauberer%20Workflow%2C%20%2Aauch%20ohne%20offiziellen%20Support%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post_en",
+   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.25,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20you%20should%20%2Akeep%20in%20mind%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "page:laender-indikatoren-explorer",
-   "titel": "Country Indicator Explorer — Lebenszufriedenheit und ihre Korrelate",
-   "datum": "2026-08-14",
+   "titel": "Länder-Indikatoren-Explorer",
+   "datum": "2026-09-15",
    "abdeckung": "nur-text",
    "anteil": 0.25,
    "url": "https://datenwgknowledgekitchen.com/laender-indikatoren-explorer.html",
@@ -277,9 +500,194 @@
    ]
   },
   {
+   "id": "page:budapest-bi26",
+   "titel": "Finance Reporting in Power BI: One Model, Three Visual Stacks Compared",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.242,
+   "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Deneb%20%28Vega%29%20%C2%B7%20HTML",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Fabric%20Apps",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=Rules%20in%20the%20model.%20Pick%20the%20rung%20by%20who%20pays%20and%20who%20maintains.",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli",
+   "titel": "dwg cli: Fabric App und Power-BI-Bericht aus einer App-Spec",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.231,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=2%20%C2%B7%20Repo%20klonen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=Voraussetzungen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli.html#:~:text=F%C3%BCnf%20h%C3%A4ufige%20F%C3%A4lle",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-cli_en",
+   "titel": "dwg cli · A Fabric App and a Power BI report from one app spec",
+   "datum": "2026-12-09",
+   "abdeckung": "nur-text",
+   "anteil": 0.231,
+   "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=2%20%C2%B7%20Clone%20the%20repo",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Requirements",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-cli_en.html#:~:text=Five%20common%20cases",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:dwg-plugin-post",
+   "titel": "Zwei Zeilen, und Claude baut Bericht und App: dwg als Plugin für Claude Code",
+   "datum": "2026-12-11",
+   "abdeckung": "nur-text",
+   "anteil": 0.222,
+   "url": "https://datenwgknowledgekitchen.com/dwg-plugin-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Was%20wir%20gebaut%20haben",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/dwg-plugin-post.html#:~:text=Der%20Einstieg",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:whitepaper-ki-entwicklung-2026",
+   "titel": "Ein Jahr KI-gestützte Entwicklung: Was belegbar ist",
+   "datum": "2026-12-20",
+   "abdeckung": "nur-text",
+   "anteil": 0.169,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=6.3%20Was%20die%20Qualit%C3%A4tszahlen%20zeigen%20und%20was%20nicht",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=1%20%C2%B7%20Ausgangspunkt%3A%20Das%20Thesenpapier%20vom%20Juli",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=Anhang%20E%20%C2%B7%20Selbst%20nachmessen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:databash-2026",
+   "titel": "A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps",
+   "datum": "2026-12-05",
+   "abdeckung": "nur-text",
+   "anteil": 0.163,
+   "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Fabric%20Apps%20gl%C3%A4nzen.%20Finance%20braucht%20ein%20Arbeitspferd.",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Wochen%2C%20nicht%20Tage",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Alles%20zum%20Nachbauen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:power-bi-on-claude",
+   "titel": "Power BI on Claude",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.146,
+   "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Warum%20Kochtechnik%20und%20nicht%20Werkzeug",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=Power%20BI%20on%20Claude%20%C2%B7%20Starter",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:pnl-beta-post",
+   "titel": "P&L Statement byDatenWG: die GuV als Visual",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html#:~:text=Von%20KI%20gebaut%20%E2%80%94%20und%20offen%20dokumentiert",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "page:waermestreifen-3d",
-   "titel": "175 Jahre Klimageschichte zum Anfassen — Waermestreifen 3D",
-   "datum": "2026-08-04",
+   "titel": "175 Jahre Klimageschichte zum Anfassen",
+   "datum": "2026-07-30",
    "abdeckung": "nur-text",
    "anteil": 0.125,
    "url": "https://datenwgknowledgekitchen.com/waermestreifen-3d.html",
@@ -293,8 +701,8 @@
   },
   {
    "id": "page:ki-co2-simulator",
-   "titel": "Wie viel CO₂ steckt in einem Token? — KI-Energie-Simulator",
-   "datum": "2026-07-03",
+   "titel": "Wie viel CO₂ steckt in einem Token?",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
    "anteil": 0.111,
    "url": "https://datenwgknowledgekitchen.com/ki-co2-simulator.html",
@@ -307,9 +715,29 @@
    ]
   },
   {
+   "id": "page:finance-reporting-budapest-post",
+   "titel": "Eine GuV-Seite, sechs Sprossen: Finance Reporting in Power BI",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.1,
+   "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Deneb%20und%20Vega-Lite%20Spezifikation",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Fabric%20Apps%20Ausblick",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "page:zugfahrten-europa",
    "titel": "Die Schweiz faehrt Europa davon — Bahnnutzung 2024",
-   "datum": "2026-06-05",
+   "datum": "2026-12-21",
    "abdeckung": "nur-text",
    "anteil": 0.091,
    "url": "https://datenwgknowledgekitchen.com/zugfahrten-infografik.html",
@@ -342,24 +770,9 @@
    ]
   },
   {
-   "id": "page:pdoom-ki-risiko",
-   "titel": "Wie wahrscheinlich ist die KI-Apokalypse? — p(doom) im Ueberblick",
-   "datum": "2026-06-08",
-   "abdeckung": "nur-text",
-   "anteil": 0.077,
-   "url": "https://datenwgknowledgekitchen.com/pdoom-ki-risiko.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/pdoom-ki-risiko.html",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "page:strommix-story",
    "titel": "Was kostet ein klimaneutrales Stromsystem?",
-   "datum": "2026-08-20",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
    "anteil": 0.062,
    "url": "https://datenwgknowledgekitchen.com/strommix-story.html",
@@ -467,10 +880,40 @@
    ]
   },
   {
+   "id": "page:crm-fabric-apps",
+   "titel": "Ein CRM bauen mit Fabric Apps, inklusive MCP für Claude",
+   "datum": "2026-12-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.053,
+   "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Erster%20Deploy%20nach%2039%20Minuten%2C%20abgesichert%20am%20Abend",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:visuals-sicherheit",
+   "titel": "Sicherheit & Betrieb der byDatenWG-Visuals",
+   "datum": "2026-10-20",
+   "abdeckung": "nur-text",
+   "anteil": 0.045,
+   "url": "https://datenwgknowledgekitchen.com/visuals-sicherheit.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visuals-sicherheit.html#:~:text=Drei%20Wege%20ins%20Berichtswesen",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:c90oD4zR1Aw",
    "titel": "More than PBIX",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.043,
    "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw",
    "sprungmarken": [
@@ -497,9 +940,34 @@
    ]
   },
   {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.041,
+   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Betriebs-Frage",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Gen2%20vs.%20Gen1%20%28Power-BI-Dataflows%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Die%20Konsum-Wege",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "page:rhein-story",
    "titel": "209 Jahre, ein Fluss, zwei Wahrheiten",
-   "datum": "2026-08-16",
+   "datum": "2026-08-15",
    "abdeckung": "nur-text",
    "anteil": 0.037,
    "url": "https://datenwgknowledgekitchen.com/rhein-story.html",
@@ -527,6 +995,61 @@
    ]
   },
   {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.026,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Auto-Binding",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Apps%2C%20Pipelines%20und%20Git%20im%20Alltag",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Dataflow%20Gen1%20vs.%20Gen2%20%28Stand%20November%202026%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "06:21",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=381s",
+     "sekunde": 381
+    }
+   ]
+  },
+  {
+   "id": "yt:tXBcz_b1PQc",
+   "titel": "BI Thinkers Talk nr.80",
+   "datum": "2026-07-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc",
+   "sprungmarken": [
+    {
+     "label": "37:35",
+     "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=2255s",
+     "sekunde": 2255
+    }
+   ]
+  },
+  {
    "id": "yt:iinfiHxznOU",
    "titel": "Unboxing MCP Server for Power BI Modelling",
    "datum": "2025-12-01",
@@ -545,7 +1068,7 @@
    "id": "yt:AX7b8_aNekw",
    "titel": "Daten-WG 2026 Lineup",
    "datum": "2026-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=AX7b8_aNekw",
    "sprungmarken": [
@@ -572,21 +1095,6 @@
    ]
   },
   {
-   "id": "page:visual-standards-rechner",
-   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
-   "datum": "2026-09-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.023,
-   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.12%20%28Paket%20C2%29%3A%20sieben%20Anforderungen%2C%20sechs%20Red%20Flags%2C%20vier%20neue%20Ausgaben",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:Fqt4gP1xB5w",
    "titel": "Daten-WG Thinkers Talk nr.65",
    "datum": "2025-07-01",
@@ -603,8 +1111,8 @@
   },
   {
    "id": "page:whitepaper-strommix",
-   "titel": "Was braucht ein gesunder Strommix — und was kostet er?",
-   "datum": "2026-08-20",
+   "titel": "Was braucht ein gesunder Strommix, und was kostet er?",
+   "datum": "2026-08-15",
    "abdeckung": "nur-text",
    "anteil": 0.02,
    "url": "https://datenwgknowledgekitchen.com/whitepaper-strommix.html",
@@ -617,26 +1125,16 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "id": "page:visual-standards-rechner",
+   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
+   "datum": "2026-09-15",
    "abdeckung": "nur-text",
    "anteil": 0.013,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Auto-Binding",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20ist%20f%C3%BCr%20Power-BI-Nutzer%20relevant%3F",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Externe%20Tools%20aktivieren",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.12%20%28Paket%20C2%29%3A%20sieben%20Anforderungen%2C%20sechs%20Red%20Flags%2C%20vier%20neue%20Ausgaben",
      "sekunde": null
     }
    ]

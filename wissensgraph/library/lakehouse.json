@@ -3,27 +3,27 @@
  "name": "Lakehouse",
  "typ": "tool",
  "slug": "lakehouse",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/lakehouse.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/lakehouse.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/lakehouse.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/lakehouse.json",
- "dokumente_gesamt": 42,
- "kernaussagen_gesamt": 45,
- "mit_kernaussagen": 19,
+ "dokumente_gesamt": 55,
+ "kernaussagen_gesamt": 67,
+ "mit_kernaussagen": 31,
  "aliase": [
   "Lake House"
  ],
- "einordnung": "In diesem Projekt wurden Views im Lakehouse ueber Notebooks per Create-and-Replace angelegt, damit sie sich ueber Deployment Pipelines mitversenden lassen und je Umgebung automatisch das passende Lakehouse zugewiesen wird. (Stand 2026-08) In diesem Kundenprojekt wurde die Bronze-Schicht bewusst als Lakehouse aufgebaut, ab Silber und Gold aber mit Warehouses gearbeitet, weil sich der Kunde mit Stored Procedures und Views sicherer fuehlt. (Stand 2026-08) Bei einem strikten Layering-Ansatz wird Self-Service-Nutzern meist nur per Shortcut Zugriff auf den Gold-Layer gewaehrt, waehrend Bronze und Silber den Data Engineers vorbehalten bleiben. (Stand 2026-08)",
+ "einordnung": "Im Workspace gibt es Aufgabenflüsse (Task Flows), die typische Architekturen wie die Medallion-Architektur als Vorlage darstellen. (Stand 2024-08) Der SQL-Endpunkt eines Lakehouse erlaubt Standard-T-SQL auf den Daten, ähnlich wie man es aus dem Management Studio kennt. (Stand 2024-08) Beim Arbeiten mit einem Lakehouse wird in Fabric automatisch ein Standard-Semantikmodell erstellt, das den direkten Zugriff mit Power BI ermöglicht. (Stand 2024-08)",
  "nachbarn": [
   {
    "id": "tool:deployment-pipelines",
    "name": "Deployment Pipelines",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 13,
    "beleg": "der Analytic Endpunkt vom Lake House wird nicht die Objekte da drin werden nicht übertragen",
    "datei": "deployment-pipelines.md"
   },
@@ -32,7 +32,7 @@
    "name": "Warehouse",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 72,
+   "gemeinsame_segmente": 89,
    "beleg": "wir müssen jetzt zu WHäusern... das neue Warehouse war halt leer, ist in wenigen Klicks angelegt",
    "datei": "warehouse.md"
   },
@@ -41,7 +41,7 @@
    "name": "Warehouse",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 72,
+   "gemeinsame_segmente": 89,
    "beleg": "Beim Warehouse hat man nur append und kann das auch nicht zurück umstellen. Beim Lake House habe ich nur replaced",
    "datei": "warehouse.md"
   },
@@ -50,8 +50,17 @@
    "name": "Warehouse",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 72,
+   "gemeinsame_segmente": 89,
    "beleg": "mussten wir effektiv die Lake Houses replizieren, Shortcuts in diesen Lake Houses reinsetzen und dann vom Warehouse über fully qualified Links dieser Lakees anziehen",
+   "datei": "warehouse.md"
+  },
+  {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 89,
+   "beleg": "Beim Data Warehouse ist man hingegen auf SQL beschränkt",
    "datei": "warehouse.md"
   },
   {
@@ -59,25 +68,16 @@
    "name": "Direct Lake",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 40,
+   "gemeinsame_segmente": 52,
    "beleg": "der Kunde hat einfach ein Direct Lake Modell letztendlich ... hier quasi ein Modell, was nach dem Deployment immer noch auf dem Lake House im Test hängt",
    "datei": "direct-lake.md"
-  },
-  {
-   "id": "tool:onelake",
-   "name": "OneLake",
-   "kantentyp": "setzt-voraus",
-   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 34,
-   "beleg": "könnte ich sie in OneLake auslagern und in Lakehouse verwenden, um darauf aufbauend ein semantisches Modell zu erstellen",
-   "datei": "onelake.md"
   },
   {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 93,
+   "gemeinsame_segmente": 131,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -86,16 +86,25 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 60,
+   "gemeinsame_segmente": 74,
    "beleg": "",
    "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:workspace",
+   "name": "Workspace",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 69,
+   "beleg": "",
+   "datei": "workspace.md"
   },
   {
    "id": "tool:notebook",
    "name": "Notebook",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 51,
+   "gemeinsame_segmente": 65,
    "beleg": "",
    "datei": "notebook.md"
   },
@@ -104,7 +113,7 @@
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 49,
+   "gemeinsame_segmente": 64,
    "beleg": "",
    "datei": "sql.md"
   },
@@ -113,48 +122,57 @@
    "name": "Dataflow",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 48,
+   "gemeinsame_segmente": 60,
    "beleg": "",
    "datei": "dataflow.md"
   },
   {
-   "id": "tool:workspace",
-   "name": "Workspace",
+   "id": "tool:onelake",
+   "name": "OneLake",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 36,
+   "gemeinsame_segmente": 46,
    "beleg": "",
-   "datei": "workspace.md"
-  },
-  {
-   "id": "tool:delta-lake",
-   "name": "Delta Lake",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 28,
-   "beleg": "",
-   "datei": "delta-lake.md"
+   "datei": "onelake.md"
   },
   {
    "id": "tool:data-pipeline",
    "name": "Data Pipeline",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 27,
+   "gemeinsame_segmente": 37,
    "beleg": "",
    "datei": "data-pipeline.md"
   },
   {
-   "id": "tool:spark",
-   "name": "Spark",
+   "id": "topic:reporting",
+   "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 23,
+   "gemeinsame_segmente": 37,
    "beleg": "",
-   "datei": "spark.md"
+   "datei": "reporting.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 1306,
+   "zeit": "21:46",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1306s",
+   "aussage": "Eine Semantic View bringt die Semantik wie eine SQL-Tabelle ins Lakehouse und lässt sich über Shortcuts in andere Lakehouses verknüpfen, sodass ein Direct-Lake-Modell darauf zugreifen kann."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1633,
+   "zeit": "27:13",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1633s",
+   "aussage": "KI-Abfragen direkt auf operativen Systemen mögen für eine einmalige Sofortanalyse genügen, eine dauerhafte Direktverbindung ist aber schlechte Praxis und es braucht ein Lakehouse."
+  },
   {
    "typ": "Fakt",
    "dokument": "Daten-WG Life-Update | Fabric Architekturen",
@@ -237,6 +255,24 @@
    "aussage": "Bei einem Self-Service-Lakehouse-Ansatz werden fertige Daten aus dem Gold-Layer per Shortcut bereitgestellt, damit Fachbereichs-Excel-Mappings nicht mehr zentral in Bronze verwaltet werden muessen."
   },
   {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 440,
+   "zeit": "07:20",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=440s",
+   "aussage": "Mense meint, dieselben Prinzipien und Probleme gälten auch für Lakehouse-Ansätze und nicht nur für klassische Data Warehouses."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 70,
+   "zeit": "01:10",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=70s",
+   "aussage": "In einem geschilderten Projekt werden Daten aus SAP per Python-Skripten oder Notebooks in ein Lake abgelegt und parallel in die alte Data-Warehouse-Landschaft sowie in einen neuen Goldlayer in Fabric geladen."
+  },
+  {
    "typ": "Fakt",
    "dokument": "GxP Talk - KI im regulierten Umfeld?",
    "dokument_id": "yt:XtH4JqTwaqM",
@@ -244,6 +280,24 @@
    "zeit": "24:25",
    "url": "https://www.youtube.com/watch?v=XtH4JqTwaqM&t=1465s",
    "aussage": "Laut Christoph betreiben mittlerweile die meisten großen Pharmakonzerne hybride Cloud-Umgebungen mit mehreren Anbietern und bauen darin Lakehouses für die Datenaufbereitung auf."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3241,
+   "zeit": "54:01",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3241s",
+   "aussage": "Für Direct-Lake-Modelle mit Lakehouse-Verbindung wurde ein Skript gebaut, das die Verbindung per Suchen und Ersetzen auf eine neue Umgebung umstellt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3854,
+   "zeit": "1:04:14",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3854s",
+   "aussage": "Das Standard-Datenziel in Dataflows gilt als wenig flexibel, weil die Schreibart nicht änderbar ist."
   },
   {
    "typ": "Fakt",
@@ -328,6 +382,15 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 458,
+   "zeit": "07:38",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=458s",
+   "aussage": "Mit einer Datenplattform wird häufig in Bronze, Silber und Gold gearbeitet, und die Datenmodellierung verschiebt sich dadurch aus dem Power-BI-Tool nach unten."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Push statt Pull: So bringst du On-Prem-Daten mit SSIS nach Microsoft Fabric | Fabric Tutorial",
    "dokument_id": "yt:5HhNQZlB-1E",
    "sekunde": 529,
@@ -354,6 +417,24 @@
    "aussage": "Die Medaillon-Architektur mit Bronze-, Silber- und Gold-Schichten entspricht inhaltlich einem klassischen Aufbau aus Staging, Core und Datamarts."
   },
   {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part2",
+   "dokument_id": "yt:_Vh5fDfHWz4",
+   "sekunde": 4004,
+   "zeit": "1:06:44",
+   "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=4004s",
+   "aussage": "Mit Fabric ließe sich die Dateiverwaltung besser lösen, etwa über ein Lakehouse mit Open Mirroring zu SharePoint, was aber Zeit kosten würde."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 188,
+   "zeit": "03:08",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=188s",
+   "aussage": "Das Schema-Feature im Lakehouse wurde im Projekt nicht genutzt, weil es als Preview gilt und noch Fehler haben kann."
+  },
+  {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.67",
    "dokument_id": "yt:G8s96sHUHac",
@@ -369,25 +450,16 @@
    "sekunde": 1570,
    "zeit": "26:10",
    "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1570s",
-   "aussage": "Die Verarbeitung pro Gigabyte ist in der Custom-Datenbank laut Brian Bønk etwas teurer als bei Lakehouse und Warehouse in Microsoft Fabric."
-  },
-  {
-   "typ": "Empfehlung",
-   "dokument": "Why Passion Beats Niche",
-   "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1658,
-   "zeit": "27:38",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1658s",
-   "aussage": "Für Echtzeitanalysen nicht mehr relevante ältere Daten können laut Brian Bønk nach OneLake ausgelagert und im Lakehouse als Basis für ein semantisches Modell genutzt werden."
+   "aussage": "Die Kosten pro Gigabyte Verarbeitung liegen bei der Kusto-Datenbank höher als bei Lakehouse und Warehouse."
   },
   {
    "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1769,
-   "zeit": "29:29",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1769s",
-   "aussage": "In einem Hybrid-Setup in Fabric lassen sich laut Brian Bønk nach OneLake ausgelagerte Daten per Verknüpfung weiterhin zusammen mit nahezu in Echtzeit verfügbaren Live-Daten abfragen."
+   "sekunde": 1779,
+   "zeit": "29:39",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1779s",
+   "aussage": "Ausgelagerte Daten lassen sich per Verknüpfung (Shortcut) weiter gemeinsam mit den Live-Daten abfragen, sodass man sich nicht zwischen beiden Welten entscheiden muss."
   },
   {
    "typ": "Warnung",
@@ -408,6 +480,15 @@
    "aussage": "Um aus einem Shortcut wirklich eine nutzbare Tabelle zu machen, muss man weiterhin ein Notebook oder einen Dataflow orchestrieren, da der Shortcut selbst nicht so echtzeitfähig ist, wie er sein könnte."
   },
   {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 2919,
+   "zeit": "48:39",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=2919s",
+   "aussage": "In produktiven Umgebungen sollten die angereicherten Dimensionen persistiert werden, und der Originalzustand der Daten sollte immer irgendwo erhalten bleiben."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Daten-WG Thinkers Talk nr.65",
    "dokument_id": "yt:Fqt4gP1xB5w",
@@ -415,6 +496,60 @@
    "zeit": "1:04:43",
    "url": "https://www.youtube.com/watch?v=Fqt4gP1xB5w&t=3883s",
    "aussage": "Bei Dataflow Gen1 lag die komplette Speicherschicht in der Hand des Dataflows selbst, während man bei Gen2 sein eigenes Ziel wie Warehouse oder Lakehouse selbst verwalten muss."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 109,
+   "zeit": "01:49",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=109s",
+   "aussage": "Die Quelldaten liegen als klassische CSV-Tabellen kompatibel zu Business Central im Bronze-Lakehouse und dienen als Startpunkt für das Finanzmodell."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 150,
+   "zeit": "02:30",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=150s",
+   "aussage": "CSV-Dateien lassen sich wegen der Spaltenköpfe nicht direkt als Tabellen laden; üblicherweise ist ein Notebook oder Dataflow der erste Schritt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 263,
+   "zeit": "04:23",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=263s",
+   "aussage": "Michael wählt das Notebook statt Dataflow, weil es für ihn persönlich der einfachste Weg zum Laden von Dateien aus dem Lakehouse ist."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 406,
+   "zeit": "06:46",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=406s",
+   "aussage": "Ob ein Lakehouse mit oder ohne Schema angelegt wird, muss beim Anlegen entschieden werden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 451,
+   "zeit": "07:31",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=451s",
+   "aussage": "Ohne anderweitige Gründe wird ein Lakehouse statt eines Warehouse empfohlen, weil es vielseitiger ist, etwa wegen Notebooks und Shortcuts."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 522,
+   "zeit": "08:42",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=522s",
+   "aussage": "Sind dieselben Leute für Bronze und Silver zuständig, können beide im selben Workspace liegen; Gold wird ausgelagert, weil es mehr Menschen sehen."
   },
   {
    "typ": "Empfehlung",
@@ -451,6 +586,69 @@
    "zeit": "21:47",
    "url": "https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=1307s",
    "aussage": "User Data Functions ermöglichen es, Business Logic zu implementieren und zu kapseln und sie anschließend in einem Lakehouse, einer Data Pipeline und einem Warehouse wiederzuverwenden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 86,
+   "zeit": "01:26",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=86s",
+   "aussage": "Ein Fabric-Projekt lässt sich mit einem kleineren Anwendungsfall statt mit einem großen Enterprise-Lakehouse beginnen, weil das weniger Aufwand bedeutet."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 160,
+   "zeit": "02:40",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=160s",
+   "aussage": "Im Workspace gibt es Aufgabenflüsse (Task Flows), die typische Architekturen wie die Medallion-Architektur als Vorlage darstellen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 1940,
+   "zeit": "32:20",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1940s",
+   "aussage": "Michael Tenner bevorzugt das Lakehouse gegenüber dem Warehouse wegen der Flexibilität, weil dort SQL und Python möglich sind."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 2077,
+   "zeit": "34:37",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2077s",
+   "aussage": "Der SQL-Endpunkt eines Lakehouse erlaubt Standard-T-SQL auf den Daten, ähnlich wie man es aus dem Management Studio kennt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 2202,
+   "zeit": "36:42",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2202s",
+   "aussage": "Beim Arbeiten mit einem Lakehouse wird in Fabric automatisch ein Standard-Semantikmodell erstellt, das den direkten Zugriff mit Power BI ermöglicht."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 2842,
+   "zeit": "47:22",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2842s",
+   "aussage": "In der Medallion-Architektur benötigt man in vielen Fällen nicht alle Schichten, sondern nur Bronze und Gold."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 325,
+   "zeit": "05:25",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=325s",
+   "aussage": "Eine zentrale Artikelstammtabelle wird laut Genz einmal aus 11 bis 12 anderen Tabellen gebaut und dann für viele Zwecke bereitgestellt."
   },
   {
    "typ": "Meinung",
@@ -566,7 +764,7 @@
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.516,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -588,16 +786,41 @@
    ]
   },
   {
-   "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "id": "page:fabric-alchemie-post",
+   "titel": "Fabric Alchemie: Fabric lernen, indem man es zusammenbraut",
+   "datum": "2026-10-01",
    "abdeckung": "nur-text",
-   "anteil": 0.457,
+   "anteil": 0.5,
+   "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html#:~:text=So%20funktioniert%27s",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html#:~:text=Warum%20das%20funktioniert",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html#:~:text=Vom%20Spiel%20zur%20echten%20Plattform",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.408,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Wie%20die%20Komponenten%20die%20Schichten%20bedienen",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Aktualit%C3%A4t%20verifizieren",
      "sekunde": null
     },
     {
@@ -607,7 +830,57 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20das%20Warehouse%20exklusiv%20kann",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Snippet%20%C2%B7%20Gold-Tabelle%20per%20CTAS%20aus%20dem%20Lakehouse",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.276,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Limits",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=3%20%C2%B7%20In%20the%20tenant",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.276,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Grenzen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=3%20%C2%B7%20Im%20Tenant",
      "sekunde": null
     }
    ]
@@ -659,6 +932,31 @@
      "label": "22:53",
      "url": "https://www.youtube.com/watch?v=RtUiF1J5XEg&t=1373s",
      "sekunde": 1373
+    }
+   ]
+  },
+  {
+   "id": "page:wissensgraph-aus-transkripten",
+   "titel": "Aus 126 Folgen wird ein Wissensgraph",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.25,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Was%20die%20Heuristik%20schon%20kann%2C%20bevor%20ein%20Modell%20dran%20ist",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Und%20wo%20das%20Modell%20dazukommt",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Was%20das%20mit%20Microsoft%20Fabric%20zu%20tun%20hat",
+     "sekunde": null
     }
    ]
   },
@@ -773,10 +1071,80 @@
    ]
   },
   {
+   "id": "page:fabric-apps-controlling-post_en",
+   "titel": "Fabric Apps on Power BI's Home Turf: Sales and Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=What%20are%20%2AFabric%20Apps%3F%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post_en.html#:~:text=Git%3A%20a%20clean%20workflow%2C%20%2Aeven%20without%20official%20support%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-apps-controlling-post",
+   "titel": "Fabric Apps im Heimrevier von Power BI: Vertrieb und Finance",
+   "datum": "2026-10-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Was%20sind%20%2AFabric%20Apps%3F%2A",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-apps-controlling-post.html#:~:text=Git%3A%20ein%20sauberer%20Workflow%2C%20%2Aauch%20ohne%20offiziellen%20Support%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette",
+   "titel": "Fabric-App-Werkzeugkette",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette.html#:~:text=Werkzeuge",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-app-werkzeugkette_en",
+   "titel": "Fabric App Toolchain",
+   "datum": "2026-11-27",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-app-werkzeugkette_en.html#:~:text=Tools",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:YzfcMurbWNc",
    "titel": "Power BI-Teams werden Fabric-Datendienstleister",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.136,
    "url": "https://www.youtube.com/watch?v=YzfcMurbWNc",
    "sprungmarken": [
@@ -906,7 +1274,7 @@
    "id": "yt:UnW4wHhw_IY",
    "titel": "Daten-WG Deep Dive Financial Reporting pt.4",
    "datum": "2025-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.111,
    "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY",
    "sprungmarken": [
@@ -1016,7 +1384,7 @@
    "id": "yt:iymmxuXHh44",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 5",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.073,
    "url": "https://www.youtube.com/watch?v=iymmxuXHh44",
    "sprungmarken": [
@@ -1053,6 +1421,31 @@
    ]
   },
   {
+   "id": "page:databash-2026",
+   "titel": "A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps",
+   "datum": "2026-12-05",
+   "abdeckung": "nur-text",
+   "anteil": 0.07,
+   "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Zehn%20Delta-Tabellen%2C%20131%20Measures%2C%20Direct%20Lake",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Drei%20Pr%C3%BCfungen%2C%20die%20keine%20Pixel%20ansehen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Das%20Modell%20beantwortet%20die%20Fragen.%20Die%20App%20zeichnet%20sie%20nur.",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:G8s96sHUHac",
    "titel": "BI Thinkers Talk nr.67",
    "datum": "2025-09-01",
@@ -1081,7 +1474,7 @@
    "id": "yt:3-hXnNLKnAw",
    "titel": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
    "datum": "2026-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.062,
    "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw",
    "sprungmarken": [
@@ -1200,8 +1593,8 @@
   {
    "id": "yt:eWfTt93anl4",
    "titel": "BI Thinkers Talk nr.77",
-   "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "datum": "2026-05-01",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.049,
    "url": "https://www.youtube.com/watch?v=eWfTt93anl4",
    "sprungmarken": [
@@ -1276,7 +1669,7 @@
    "id": "yt:c90oD4zR1Aw",
    "titel": "More than PBIX",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.043,
    "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw",
    "sprungmarken": [
@@ -1299,6 +1692,61 @@
      "label": "20:57",
      "url": "https://www.youtube.com/watch?v=BDnwlOqRElY&t=1257s",
      "sekunde": 1257
+    }
+   ]
+  },
+  {
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.04,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
+   "sprungmarken": [
+    {
+     "label": "25:55",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1555s",
+     "sekunde": 1555
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.035,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Fabric%20vs.%20klassisches%20Power%20BI",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Dataflow%20Gen1%20vs.%20Gen2%20%28Stand%20November%202026%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20ist%20f%C3%BCr%20Power-BI-Nutzer%20relevant%3F",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.032,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "26:42",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s",
+     "sekunde": 1602
     }
    ]
   },
@@ -1363,10 +1811,40 @@
    ]
   },
   {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "21:19",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1279s",
+     "sekunde": 1279
+    }
+   ]
+  },
+  {
+   "id": "yt:xVdorwCzKI8",
+   "titel": "BI Thinkers Talk nr.82",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=xVdorwCzKI8",
+   "sprungmarken": [
+    {
+     "label": "56:30",
+     "url": "https://www.youtube.com/watch?v=xVdorwCzKI8&t=3390s",
+     "sekunde": 3390
+    }
+   ]
+  },
+  {
    "id": "yt:_Vh5fDfHWz4",
    "titel": "Daten-WG Special: Power BI vs. Qlik -part2",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4",
    "sprungmarken": [
@@ -1374,31 +1852,6 @@
      "label": "1:05:36",
      "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3936s",
      "sekunde": 3936
-    }
-   ]
-  },
-  {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.022,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Fabric%20vs.%20klassisches%20Power%20BI",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Was%20ist%20f%C3%BCr%20Power-BI-Nutzer%20relevant%3F",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Soll%20man%20von%20Power%20BI%20Premium%20auf%20Fabric%20umstellen%3F",
-     "sekunde": null
     }
    ]
   },

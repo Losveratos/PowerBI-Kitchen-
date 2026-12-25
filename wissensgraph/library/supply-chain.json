@@ -3,16 +3,16 @@
  "name": "Supply Chain",
  "typ": "thema",
  "slug": "supply-chain",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/supply-chain.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/supply-chain.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/supply-chain.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/supply-chain.json",
- "dokumente_gesamt": 12,
- "kernaussagen_gesamt": 18,
- "mit_kernaussagen": 2,
+ "dokumente_gesamt": 17,
+ "kernaussagen_gesamt": 23,
+ "mit_kernaussagen": 6,
  "aliase": [
   "Logistik",
   "Lieferkette",
@@ -39,6 +39,33 @@
    "datei": "performance.md"
   },
   {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "tool:power-bi",
+   "name": "Power BI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "power-bi.md"
+  },
+  {
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "visualisierung.md"
+  },
+  {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
@@ -58,6 +85,33 @@
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 1505,
+   "zeit": "25:05",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1505s",
+   "aussage": "Im Beispiel eines Pick-Dashboards war die eigentliche Entscheidung der Personalbedarf und nicht die reine Anzahl der Picks."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 1221,
+   "zeit": "20:21",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=1221s",
+   "aussage": "Im Supply-Chain-Beispiel lässt sich nicht alles zentral definieren; sonst entstehen Dimensionen mit sehr vielen Spalten, die nur wenige Personen nutzen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1576,
+   "zeit": "26:16",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1576s",
+   "aussage": "Der Gastgeber berichtet, bei einem Kunden in der Supply Chain erstellten Fachbereiche ihre Kennzahlen wie Ausschuss selbst, was faktenbasierte Gespräche ermöglicht."
+  },
   {
    "typ": "Fakt",
    "dokument": "LogiMAT Arena Atrium 2026 | Expert Forum - Supply Chain Risiko Management",
@@ -219,6 +273,24 @@
    "zeit": "04:41",
    "url": "https://www.youtube.com/watch?v=sq8AWk_yNWM&t=281s",
    "aussage": "Nach Einschätzung des Redners ist eine vollständige Automatisierung von Planungs- und Supply-Chain-Prozessen nicht möglich, weil unvorhersehbare Ereignisse wie virale Trends menschliches Eingreifen erfordern."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 310,
+   "zeit": "05:10",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=310s",
+   "aussage": "Im Lager wird auf der Fläche operativ mit Power BI gearbeitet; es schließt eine Lücke, wo die Standardsoftware nicht mehr ausreicht."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 607,
+   "zeit": "10:07",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=607s",
+   "aussage": "Bei der Automatisierung der Bedarfsanfragen an Lieferanten, deren Excel-Rückläufer heterogen sind, liegt der Automatisierungsgrad nach Schätzung bei knapp 90 Prozent; der Rest wird manuell geprüft."
   }
  ],
  "dokumente": [
@@ -263,10 +335,25 @@
    ]
   },
   {
+   "id": "page:sankey-wasserfall-post",
+   "titel": "Sankey trifft IBCS-Wasserfall",
+   "datum": "2026-10-29",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sankey-wasserfall-post.html#:~:text=Erst%20die%20Dynamik%20%2Amacht%20es%20wertvoll%2A",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.077,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -281,7 +368,7 @@
    "id": "yt:3-hXnNLKnAw",
    "titel": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
    "datum": "2026-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.062,
    "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw",
    "sprungmarken": [
@@ -300,7 +387,7 @@
   {
    "id": "page:strommix-story",
    "titel": "Was kostet ein klimaneutrales Stromsystem?",
-   "datum": "2026-08-20",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
    "anteil": 0.062,
    "url": "https://datenwgknowledgekitchen.com/strommix-story.html",
@@ -314,8 +401,8 @@
   },
   {
    "id": "page:whitepaper-strommix",
-   "titel": "Was braucht ein gesunder Strommix — und was kostet er?",
-   "datum": "2026-08-20",
+   "titel": "Was braucht ein gesunder Strommix, und was kostet er?",
+   "datum": "2026-08-15",
    "abdeckung": "nur-text",
    "anteil": 0.061,
    "url": "https://datenwgknowledgekitchen.com/whitepaper-strommix.html",
@@ -338,10 +425,30 @@
    ]
   },
   {
+   "id": "yt:Vl0uywYVLZw",
+   "titel": "BI Thinkers Talk nr.84",
+   "datum": "2026-11-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.053,
+   "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw",
+   "sprungmarken": [
+    {
+     "label": "32:44",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=1964s",
+     "sekunde": 1964
+    },
+    {
+     "label": "35:52",
+     "url": "https://www.youtube.com/watch?v=Vl0uywYVLZw&t=2152s",
+     "sekunde": 2152
+    }
+   ]
+  },
+  {
    "id": "yt:s3CveEVoDvo",
    "titel": "Von Patronen zu Prozessen (nur Ton)",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.048,
    "url": "https://www.youtube.com/watch?v=s3CveEVoDvo",
    "sprungmarken": [
@@ -401,7 +508,7 @@
    "id": "yt:-_4bfrjRCVo",
    "titel": "Objektive Daten gibt es nicht",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.03,
    "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo",
    "sprungmarken": [
@@ -413,11 +520,56 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "35:03",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=2103s",
+     "sekunde": 2103
+    }
+   ]
+  },
+  {
+   "id": "page:whitepaper-ki-entwicklung-2026",
+   "titel": "Ein Jahr KI-gestützte Entwicklung: Was belegbar ist",
+   "datum": "2026-12-20",
    "abdeckung": "nur-text",
-   "anteil": 0.004,
+   "anteil": 0.017,
+   "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/whitepaper-ki-entwicklung-2026.html#:~:text=6.4%20Governance%20und%20Sicherheit",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:pnl-doku",
+   "titel": "P&L Statement byDatenWG: Doku",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.006,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Titelblock",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.003,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {

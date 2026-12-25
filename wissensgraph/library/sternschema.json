@@ -3,16 +3,16 @@
  "name": "Sternschema",
  "typ": "thema",
  "slug": "sternschema",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sternschema.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/sternschema.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/sternschema.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/sternschema.json",
- "dokumente_gesamt": 31,
- "kernaussagen_gesamt": 31,
- "mit_kernaussagen": 12,
+ "dokumente_gesamt": 45,
+ "kernaussagen_gesamt": 58,
+ "mit_kernaussagen": 22,
  "aliase": [
   "Star Schema",
   "Faktentabelle",
@@ -20,14 +20,14 @@
   "Fakten und Dimensionen",
   "Star-Schema"
  ],
- "einordnung": "Ein Sternschema erlaubt unabhängiges Filtern über mehrere Dimensionen, ohne dass sich die Filter gegenseitig stören. (Stand 2026-01) Bei geringer Datenmenge und einfachen Measures zeigte sich in eigenen Tests kein signifikanter Performance-Unterschied zwischen Flat Table und Sternschema. (Stand 2026-01) Das 1988 entwickelte Modell mit separaten Tabellen für Kunden, Lieferanten und Artikel sowie einer zentralen Tabelle mit Schlüsseln und Kennzahlen wie Rechnungssumme und Provision entsprach im Nachhinein einem Sternschema. (Stand 2026-05)",
+ "einordnung": "Bei Rollenspieldimensionen wird dasselbe Objekt, etwa der Kunde, mehrfach mit unterschiedlicher Rolle verwendet, etwa als Liefer-, Rechnungs- oder Bestellkunde. (Stand 2025-12) Mit einer einzigen großen Verkaufstabelle lassen sich Interessenten ohne Verkäufe nicht analysieren, in einer Kundendimension des Sternschemas wären sie enthalten. (Stand 2025-12) Ein Sternschema erlaubt unabhängiges Filtern über mehrere Dimensionen, ohne dass sich die Filter gegenseitig stören. (Stand 2026-01)",
  "nachbarn": [
   {
    "id": "tool:directquery",
    "name": "DirectQuery",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 11,
    "beleg": "dass äh Direct Query eigentlich kein Starschema [verträgt] (Segment 5)",
    "datei": "directquery.md"
   },
@@ -36,7 +36,7 @@
    "name": "Datenmodellierung",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 30,
+   "gemeinsame_segmente": 34,
    "beleg": "ein Sternschema ist das, was wir zum größten Teil favorisieren",
    "datei": "datenmodellierung.md"
   },
@@ -45,7 +45,7 @@
    "name": "Data Vault",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 0,
+   "gemeinsame_segmente": 3,
    "beleg": "was ist ein Sternschema überhaupt für die Enduser ... Data World ist ja jetzt nicht unbedingt ein Modell",
    "datei": "data-vault.md"
   },
@@ -63,7 +63,7 @@
    "name": "Power BI",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 41,
+   "gemeinsame_segmente": 48,
    "beleg": "Power BI benötigt ein Sternschema, um die beste Leistung zu erzielen",
    "datei": "power-bi.md"
   },
@@ -72,93 +72,129 @@
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 29,
+   "gemeinsame_segmente": 39,
    "beleg": "",
    "datei": "reporting.md"
-  },
-  {
-   "id": "tool:power-query",
-   "name": "Power Query",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 26,
-   "beleg": "",
-   "datei": "power-query.md"
   },
   {
    "id": "tool:dax",
    "name": "DAX",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 25,
+   "gemeinsame_segmente": 35,
    "beleg": "",
    "datei": "dax.md"
   },
   {
-   "id": "tool:microsoft-fabric",
-   "name": "Microsoft Fabric",
+   "id": "tool:power-query",
+   "name": "Power Query",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 19,
+   "gemeinsame_segmente": 30,
    "beleg": "",
-   "datei": "microsoft-fabric.md"
+   "datei": "power-query.md"
   },
   {
    "id": "tool:excel",
    "name": "Excel",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 19,
+   "gemeinsame_segmente": 27,
    "beleg": "",
    "datei": "excel.md"
-  },
-  {
-   "id": "tool:lakehouse",
-   "name": "Lakehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
-   "beleg": "",
-   "datei": "lakehouse.md"
-  },
-  {
-   "id": "topic:planung",
-   "name": "Planung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 12,
-   "beleg": "",
-   "datei": "planung.md"
   },
   {
    "id": "topic:visualisierung",
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 12,
+   "gemeinsame_segmente": 25,
    "beleg": "",
    "datei": "visualisierung.md"
   },
   {
-   "id": "tool:sql",
-   "name": "SQL",
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
+   "gemeinsame_segmente": 20,
    "beleg": "",
-   "datei": "sql.md"
+   "datei": "microsoft-fabric.md"
   },
   {
-   "id": "tool:direct-lake",
-   "name": "Direct Lake",
+   "id": "topic:planung",
+   "name": "Planung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 10,
+   "gemeinsame_segmente": 18,
    "beleg": "",
-   "datei": "direct-lake.md"
+   "datei": "planung.md"
+  },
+  {
+   "id": "tool:lakehouse",
+   "name": "Lakehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 18,
+   "beleg": "",
+   "datei": "lakehouse.md"
+  },
+  {
+   "id": "tool:power-bi-desktop",
+   "name": "Power BI Desktop",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 15,
+   "beleg": "",
+   "datei": "power-bi-desktop.md"
+  },
+  {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 13,
+   "beleg": "",
+   "datei": "warehouse.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1015,
+   "zeit": "16:55",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1015s",
+   "aussage": "Für das Chatten mit Daten wird von manchen empfohlen, statt eines Sternschemas große flache Tabellen zu verwenden, weil die KI diese besser verstehe."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 1069,
+   "zeit": "17:49",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1069s",
+   "aussage": "Vitalija Bartusevičiūtė hält es für möglich, dass das Sternschema mit KI künftig nicht mehr der ideale Weg ist und sich Best Practices ändern."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 1221,
+   "zeit": "20:21",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=1221s",
+   "aussage": "Im Supply-Chain-Beispiel lässt sich nicht alles zentral definieren; sonst entstehen Dimensionen mit sehr vielen Spalten, die nur wenige Personen nutzen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 2219,
+   "zeit": "36:59",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=2219s",
+   "aussage": "In einem Test hat eine flache Tabelle teilweise bessere Antworten geliefert als ein klassisches Sternschema."
+  },
   {
    "typ": "Fakt",
    "dokument": "27 Jahre in 10 Minuten - Peter Gluchowski beim Daten-WG Offsite",
@@ -304,6 +340,51 @@
    "aussage": "DirectQuery unterstützt laut den Sprechern bei Quellen wie Snowflake oder Databricks kein Sternschema."
   },
   {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 662,
+   "zeit": "11:02",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=662s",
+   "aussage": "Im Power-BI-Kontext wird überwiegend das Sternschema bevorzugt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 776,
+   "zeit": "12:56",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=776s",
+   "aussage": "Bei Rollenspieldimensionen wird dasselbe Objekt, etwa der Kunde, mehrfach mit unterschiedlicher Rolle verwendet, etwa als Liefer-, Rechnungs- oder Bestellkunde."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 1021,
+   "zeit": "17:01",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=1021s",
+   "aussage": "Eine große, breite Tabelle soll nicht erst in Power BI aufgeteilt werden; die Aufteilung nach Dimensionen soll möglichst schon im vorgelagerten System oder in der Quelle erfolgen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 1144,
+   "zeit": "19:04",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=1144s",
+   "aussage": "Mit einer einzigen großen Verkaufstabelle lassen sich Interessenten ohne Verkäufe nicht analysieren, in einer Kundendimension des Sternschemas wären sie enthalten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 1193,
+   "zeit": "19:53",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=1193s",
+   "aussage": "Ob ein Sternschema oder eine flache Tabelle mehr Speicher braucht, hängt von der konkreten Modellierung ab."
+  },
+  {
    "typ": "Meinung",
    "dokument": "Unboxing MCP Server for Power BI Modelling",
    "dokument_id": "yt:iinfiHxznOU",
@@ -314,21 +395,57 @@
   },
   {
    "typ": "Meinung",
-   "dokument": "Datenmodellierung ist Governance",
-   "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 366,
-   "zeit": "06:06",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=366s",
-   "aussage": "Wächst ein Report zu einem Standard-Reporting mit zusätzlichen Dimensionen und unterschiedlicher Granularität, führt das meist Richtung eines dimensionalen Modells beziehungsweise Sternschemas."
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 2341,
+   "zeit": "39:01",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=2341s",
+   "aussage": "Für UND-Filter, etwa welche Kunden beide Produkte gekauft haben, hält Michael Tenner die eine große Tabelle für ungeeignet."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
+   "dokument_id": "yt:uxYFqwe_Wiw",
+   "sekunde": 2751,
+   "zeit": "45:51",
+   "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=2751s",
+   "aussage": "Im Sternschema bleibt die Messlogik robust, wenn weitere Filter auf der Faktentabelle gesetzt werden, während sie bei einer großen Tabelle dadurch gestört werden kann."
   },
   {
    "typ": "Meinung",
    "dokument": "Datenmodellierung ist Governance",
    "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 483,
-   "zeit": "08:03",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=483s",
-   "aussage": "Von Flat Tables wird abgeraten, außer für sehr eng fokussierte Auswertungen in einem begrenzten Bereich."
+   "sekunde": 305,
+   "zeit": "05:05",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=305s",
+   "aussage": "Ob eine Flat Table oder ein Sternschema sinnvoll ist, hängt vom Anwendungsfall ab; für ein reines Ad-hoc-Reporting kann eine Flat Table genügen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 350,
+   "zeit": "05:50",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=350s",
+   "aussage": "Wächst ein Ad-hoc-Report zum Standard-Reporting mit weiteren Fakten unterschiedlicher Granularität, bewegt man sich ohnehin Richtung Sternschema."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 488,
+   "zeit": "08:08",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=488s",
+   "aussage": "Jasmin Simader erkennt an leeren Werten (Blanks) in Dashboards, dass in Flat Tables über Dimensionen gefiltert wurde, die nicht sauber gepflegt sind."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 572,
+   "zeit": "09:32",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=572s",
+   "aussage": "Eine N-zu-n-Beziehung zwischen zwei Tabellen, die Fakten und Dimensionen vermischen, ersetzt kein sauberes Modell."
   },
   {
    "typ": "Meinung",
@@ -340,13 +457,22 @@
    "aussage": "Das Sternschema mit einer zentralen Faktentabelle und umgebenden Dimensionen wird von den Sprechern als bevorzugter Modellierungsansatz in Power BI favorisiert."
   },
   {
+   "typ": "Empfehlung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 669,
+   "zeit": "11:09",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=669s",
+   "aussage": "Für die Analyse sollen die 20 normalisierten Tabellen eines Vorsystems zu einer denormalisierten Kundentabelle zusammengeführt werden, in der sich Fachanwender wiederfinden."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Datenmodellierung ist Governance",
    "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 698,
-   "zeit": "11:38",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=698s",
-   "aussage": "Eine gut modellierte Dimensionstabelle wie eine Artikeltabelle lässt sich über mehrere Themenbereiche wie Produktion, Einkauf und Lagerbestand hinweg wiederverwenden."
+   "sekunde": 704,
+   "zeit": "11:44",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=704s",
+   "aussage": "Ein sauber modelliertes Dimensionsmodell bringt Modularität und Wiederverwendbarkeit, weil etwa die Artikeltabelle in Produktion, Einkauf, Verkauf und Lager gleich aufgebaut ist."
   },
   {
    "typ": "Empfehlung",
@@ -377,12 +503,39 @@
   },
   {
    "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 3902,
+   "zeit": "1:05:02",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=3902s",
+   "aussage": "Zum Thema Flat Table gegen Sternschema lautet das Fazit: Einfach ist, das Sternschema zu nutzen; im Schwierigen gilt it depends."
+  },
+  {
+   "typ": "Empfehlung",
    "dokument": "BI Thinkers Talk - Data Modelling - Fabric Data Days Edition",
    "dokument_id": "yt:mUALlPmGcEk",
    "sekunde": 4868,
    "zeit": "1:21:08",
    "url": "https://www.youtube.com/watch?v=mUALlPmGcEk&t=4868s",
    "aussage": "Sobald mehrere Faktentabellen für einen Drill-Across kombiniert werden sollen oder unternehmensweit standardisierte Dimensionen benötigt werden, ist ein dimensionales Modell mit Sternschema vorzuziehen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 3205,
+   "zeit": "53:25",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=3205s",
+   "aussage": "Im Video wird dargestellt, dass eine Flat Table in bestimmten Fällen gleich performant bis performanter als ein Sternschema sein kann."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 3739,
+   "zeit": "1:02:19",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=3739s",
+   "aussage": "Im Video wird die Meinung vertreten, dass sich Sternschema und Fabric auch für kleine Unternehmen lohnen und viele Probleme dadurch gar nicht erst entstehen."
   },
   {
    "typ": "Fakt",
@@ -397,10 +550,10 @@
    "typ": "Fakt",
    "dokument": "Why Passion Beats Niche",
    "dokument_id": "yt:ihi7UiJ_TtQ",
-   "sekunde": 1555,
-   "zeit": "25:55",
-   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1555s",
-   "aussage": "Die Custom-Engine benötigt laut Brian Bønk keine Datenmodellierung und kein Sternschema, während Power BI für die beste Performance ein Sternschema braucht."
+   "sekunde": 1495,
+   "zeit": "24:55",
+   "url": "https://www.youtube.com/watch?v=ihi7UiJ_TtQ&t=1495s",
+   "aussage": "In der Kusto-Engine braucht man keine Datenmodellierung und kein Sternschema; sie ist auf sehr breite Tabellen ohne Joins ausgelegt, während Power BI für die beste Leistung ein Sternschema benötigt."
   },
   {
    "typ": "Empfehlung",
@@ -422,6 +575,51 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 787,
+   "zeit": "13:07",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=787s",
+   "aussage": "Eine Beziehung im Modell kann nicht über zwei Spalten (Sachkonto und Mandant) laufen; dafür braucht man einen Surrogate Key."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 862,
+   "zeit": "14:22",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=862s",
+   "aussage": "Dieselbe Sachkontonummer kann in verschiedenen Mandanten unterschiedliche Konten bedeuten, daher ist die Sachkontonummer allein kein eindeutiger Schlüssel."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 1262,
+   "zeit": "21:02",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=1262s",
+   "aussage": "Eine eigene Mandantendimension zahlt sich aus, wenn das Modell später um Fakten erweitert wird, die keinen Bezug zum Sachkonto haben."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 2779,
+   "zeit": "46:19",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=2779s",
+   "aussage": "Ein sprechender Surrogate Key aus Mandant und Sachkonto erleichtert das Debuggen und kann bei Eindeutigkeit der Kombination als Text gebildet werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 3624,
+   "zeit": "1:00:24",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=3624s",
+   "aussage": "Zur Namenskonvention: Dimensionen im Singular, Fakten im Plural, sodass man auch ohne Dim- oder Fakt-Präfix die Rolle erkennt."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Daten-WG Deep Dive Financial Reporting",
    "dokument_id": "yt:TYmKrreMO3I",
    "sekunde": 158,
@@ -437,6 +635,51 @@
    "zeit": "03:55",
    "url": "https://www.youtube.com/watch?v=TYmKrreMO3I&t=235s",
    "aussage": "Die Mapping-Tabelle zwischen Konten und Berichtszeilen ist strukturell eher eine Bridge-Tabelle im Kimball-Sinn als eine klassische Faktentabelle mit Kennzahlen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Projektcontrolling mit dynamischen Arbeitstagen in Power BI",
+   "dokument_id": "yt:cD-5z_Bq0N4",
+   "sekunde": 274,
+   "zeit": "04:34",
+   "url": "https://www.youtube.com/watch?v=cD-5z_Bq0N4&t=274s",
+   "aussage": "Das Modell besteht aus Kalender und Bestellungen, wobei das Fälligkeitsdatum als zweite Beziehung über eine Role-Playing-Dimension zum Kalender läuft."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Projektcontrolling mit dynamischen Arbeitstagen in Power BI",
+   "dokument_id": "yt:cD-5z_Bq0N4",
+   "sekunde": 294,
+   "zeit": "04:54",
+   "url": "https://www.youtube.com/watch?v=cD-5z_Bq0N4&t=294s",
+   "aussage": "Feiertage hängen als Bridge-Tabelle zwischen Bundesländern und Kalender, um je Land zu bestimmen, ob ein Tag ein Arbeitstag ist."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting pt.4",
+   "dokument_id": "yt:UnW4wHhw_IY",
+   "sekunde": 2956,
+   "zeit": "49:16",
+   "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY&t=2956s",
+   "aussage": "Für die Beurteilung von Measures muss man wissen, ob die Faktentabelle Snapshots oder Transaktionen enthält."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 2132,
+   "zeit": "35:32",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2132s",
+   "aussage": "In den meisten Fällen ist ein Sternschema sinnvoll, auch wenn es bei einer einzelnen Tabelle und einer sehr einfachen Lösung übertrieben wäre."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 2925,
+   "zeit": "48:45",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=2925s",
+   "aussage": "Das Sternschema ist nicht rein technisch, weil man den Geschäftsprozess verstehen muss, um es zu modellieren."
   }
  ],
  "dokumente": [
@@ -444,7 +687,7 @@
    "id": "yt:uxYFqwe_Wiw",
    "titel": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.418,
    "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw",
    "sprungmarken": [
@@ -491,6 +734,46 @@
    ]
   },
   {
+   "id": "page:kitchencoach_en",
+   "titel": "KitchenCoach: Learn Power BI with your own data",
+   "datum": "2026-12-04",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach_en.html#:~:text=Kitchen%20Caf%C3%A9%20%C2%B7%20Sales",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:kitchencoach",
+   "titel": "KitchenCoach: Power BI lernen mit deinen eigenen Daten",
+   "datum": "2026-12-04",
+   "abdeckung": "nur-text",
+   "anteil": 0.333,
+   "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/kitchencoach.html#:~:text=Kitchen-Caf%C3%A9%20%C2%B7%20Verkauf",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:hbUYMyqb6r8",
    "titel": "Denken in Tabellen",
    "datum": "2026-01-01",
@@ -516,31 +799,6 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.218,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Dimensionen%20extrahieren",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Beziehungen%201%3An",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Eine%20Granularit%C3%A4t%20pro%20Faktentabelle",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:dKA-38gRD8Q",
    "titel": "27 Jahre in 10 Minuten - Peter Gluchowski beim Daten-WG Offsite",
    "datum": "2026-05-01",
@@ -556,10 +814,35 @@
    ]
   },
   {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.162,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Eine%20Granularit%C3%A4t%20pro%20Faktentabelle",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Dimensionen%20extrahieren",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Beziehungen%201%3An",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.161,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -609,7 +892,7 @@
    "id": "yt:iymmxuXHh44",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 5",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.146,
    "url": "https://www.youtube.com/watch?v=iymmxuXHh44",
    "sprungmarken": [
@@ -652,6 +935,21 @@
      "label": "20:19",
      "url": "https://www.youtube.com/watch?v=xCzKEIB4W5I&t=1219s",
      "sekunde": 1219
+    }
+   ]
+  },
+  {
+   "id": "page:pnl-beta-post",
+   "titel": "P&L Statement byDatenWG: die GuV als Visual",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html#:~:text=Was%20die%20Beta%20schon%20kann",
+     "sekunde": null
     }
    ]
   },
@@ -704,7 +1002,7 @@
    "id": "yt:VD1N68Fhoco",
    "titel": "BI Thinkers Talk nr.68",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.1,
    "url": "https://www.youtube.com/watch?v=VD1N68Fhoco",
    "sprungmarken": [
@@ -722,6 +1020,61 @@
      "label": "57:54",
      "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=3474s",
      "sekunde": 3474
+    }
+   ]
+  },
+  {
+   "id": "page:finance-reporting-budapest-post",
+   "titel": "Eine GuV-Seite, sechs Sprossen: Finance Reporting in Power BI",
+   "datum": "2026-11-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.1,
+   "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Eine%20GuV%20ist%20eine%20Rechnung%2C%20keine%20Rangliste",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/finance-reporting-budapest-post.html#:~:text=Ein%20Modell%2C%20vier%20Regeln",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:pnl-schnellstart",
+   "titel": "P&L Statement byDatenWG: Schnellstart",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.1,
+   "url": "https://datenwgknowledgekitchen.com/pnl-schnellstart.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-schnellstart.html#:~:text=Normale%20Hierarchie",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-schnellstart.html#:~:text=02Wie%20die%20Kontendimension%20aussieht",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:wissensgraph-aus-transkripten",
+   "titel": "Aus 126 Folgen wird ein Wissensgraph",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.083,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Was%20die%20Heuristik%20schon%20kann%2C%20bevor%20ein%20Modell%20dran%20ist",
+     "sekunde": null
     }
    ]
   },
@@ -751,27 +1104,22 @@
    ]
   },
   {
-   "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.078,
-   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
+   "id": "yt:E9kgWtTmwdE",
+   "titel": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.08,
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE",
    "sprungmarken": [
     {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20ins%20Modell%20geh%C3%B6rt",
-     "sekunde": null
+     "label": "07:12",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=432s",
+     "sekunde": 432
     },
     {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Beziehungen%20definieren",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Das%20Ziel-Schema",
-     "sekunde": null
+     "label": "16:44",
+     "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=1004s",
+     "sekunde": 1004
     }
    ]
   },
@@ -779,7 +1127,7 @@
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.077,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -791,10 +1139,50 @@
    ]
   },
   {
+   "id": "page:mobilitaets-karte-post",
+   "titel": "Ein Jahr in Bewegung: 70.045 km aus dem Postfach",
+   "datum": "2026-11-21",
+   "abdeckung": "nur-text",
+   "anteil": 0.067,
+   "url": "https://datenwgknowledgekitchen.com/mobilitaets-karte-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/mobilitaets-karte-post.html#:~:text=8.%20Auswerten%20in%20Power%20BI",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric_einsteiger_guide_v1",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.065,
+   "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Das%20Ziel-Schema",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Was%20ins%20Modell%20geh%C3%B6rt",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Beziehungen%20definieren",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:3-hXnNLKnAw",
    "titel": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
    "datum": "2026-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.062,
    "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw",
    "sprungmarken": [
@@ -814,7 +1202,7 @@
    "id": "yt:232JhS9vbQ0",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 7",
    "datum": "2025-09-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.054,
    "url": "https://www.youtube.com/watch?v=232JhS9vbQ0",
    "sprungmarken": [
@@ -889,7 +1277,7 @@
    "id": "yt:183uLZ3GYDo",
    "titel": "Data Binning and Lorenz Curve in DAX | Alberto Ferrari & Michael Tenner, Berlin Power BI User Group",
    "datum": "2023-01-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.04,
    "url": "https://www.youtube.com/watch?v=183uLZ3GYDo",
    "sprungmarken": [
@@ -936,16 +1324,16 @@
    ]
   },
   {
-   "id": "page:powerbi_praxis_pfad",
-   "titel": "Dein erstes Dashboard — Power-BI-Praxis-Pfad",
-   "datum": "2026-08-31",
+   "id": "page:budapest-bi26",
+   "titel": "Finance Reporting in Power BI: One Model, Three Visual Stacks Compared",
+   "datum": "2026-11-15",
    "abdeckung": "nur-text",
-   "anteil": 0.029,
-   "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+   "anteil": 0.03,
+   "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=Wenn%20du%20weitermachen%20willst",
+     "url": "https://datenwgknowledgekitchen.com/talks/budapest-bi26/#:~:text=The%20model%20answers%20the%20questions.%20The%20visuals%20only%20draw%20them.",
      "sekunde": null
     }
    ]
@@ -954,7 +1342,7 @@
    "id": "yt:UnW4wHhw_IY",
    "titel": "Daten-WG Deep Dive Financial Reporting pt.4",
    "datum": "2025-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.028,
    "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY",
    "sprungmarken": [
@@ -996,6 +1384,21 @@
    ]
   },
   {
+   "id": "page:power-bi-on-claude",
+   "titel": "Power BI on Claude",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.024,
+   "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power-bi-on-claude.html#:~:text=%C3%9Cbergeben",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:KMk1k5uCLZU",
    "titel": "Daten-WG Thinkers Talk n61",
    "datum": "2025-04-01",
@@ -1011,10 +1414,65 @@
    ]
   },
   {
+   "id": "page:pnl-doku",
+   "titel": "P&L Statement byDatenWG: Doku",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.023,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=01%20%C2%B7%20Was%20ist%20das%20Visual%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=05%20%C2%B7%20Datenmodell%20%26%20Rollen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Feldrollen%20%28Reihenfolge%20wie%20im%20Feldbereich%29",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:databash-2026",
+   "titel": "A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps",
+   "datum": "2026-12-05",
+   "abdeckung": "nur-text",
+   "anteil": 0.023,
+   "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Das%20Modell%20beantwortet%20die%20Fragen.%20Die%20App%20zeichnet%20sie%20nur.",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.023,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
+   "sprungmarken": [
+    {
+     "label": "59:07",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=3547s",
+     "sekunde": 3547
+    }
+   ]
+  },
+  {
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.023,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [
@@ -1037,6 +1495,46 @@
      "label": "26:22",
      "url": "https://www.youtube.com/watch?v=G8s96sHUHac&t=1582s",
      "sekunde": 1582
+    }
+   ]
+  },
+  {
+   "id": "page:powerbi_praxis_pfad",
+   "titel": "Dein erstes Dashboard",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.019,
+   "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=Wenn%20du%20weitermachen%20willst",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:pnl-doku_en",
+   "titel": "P&L Statement byDatenWG — Documentation",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.018,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=01%20%C2%B7%20What%20is%20the%20visual%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=05%20%C2%B7%20Data%20model%20%26%20roles",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=Field%20roles%20%28in%20field-well%20order%29",
+     "sekunde": null
     }
    ]
   },

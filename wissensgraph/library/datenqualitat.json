@@ -3,16 +3,16 @@
  "name": "Datenqualität",
  "typ": "thema",
  "slug": "datenqualitat",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenqualitat.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/datenqualitat.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/datenqualitat.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/datenqualitat.json",
- "dokumente_gesamt": 15,
- "kernaussagen_gesamt": 36,
- "mit_kernaussagen": 15,
+ "dokumente_gesamt": 21,
+ "kernaussagen_gesamt": 65,
+ "mit_kernaussagen": 30,
  "aliase": [
   "Data Quality",
   "Qualität",
@@ -26,36 +26,54 @@
    "name": "KI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 12,
+   "gemeinsame_segmente": 14,
    "beleg": "",
    "datei": "ki.md"
-  },
-  {
-   "id": "topic:performance",
-   "name": "Performance",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 8,
-   "beleg": "",
-   "datei": "performance.md"
   },
   {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 11,
    "beleg": "",
    "datei": "power-bi.md"
   },
   {
-   "id": "topic:sicherheit",
-   "name": "Sicherheit",
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "topic:performance",
+   "name": "Performance",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "performance.md"
+  },
+  {
+   "id": "tool:excel",
+   "name": "Excel",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 6,
    "beleg": "",
-   "datei": "sicherheit.md"
+   "datei": "excel.md"
+  },
+  {
+   "id": "topic:reporting",
+   "name": "Reporting",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "reporting.md"
   },
   {
    "id": "tool:workspace",
@@ -67,13 +85,31 @@
    "datei": "workspace.md"
   },
   {
-   "id": "tool:microsoft-fabric",
-   "name": "Microsoft Fabric",
+   "id": "topic:lizenzen",
+   "name": "Lizenzen",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 5,
    "beleg": "",
-   "datei": "microsoft-fabric.md"
+   "datei": "lizenzen.md"
+  },
+  {
+   "id": "topic:sicherheit",
+   "name": "Sicherheit",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "sicherheit.md"
+  },
+  {
+   "id": "topic:daten-wg",
+   "name": "Daten-WG",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 5,
+   "beleg": "",
+   "datei": "daten-wg.md"
   },
   {
    "id": "topic:metadaten",
@@ -85,79 +121,97 @@
    "datei": "metadaten.md"
   },
   {
-   "id": "topic:reporting",
-   "name": "Reporting",
+   "id": "topic:planung",
+   "name": "Planung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 5,
    "beleg": "",
-   "datei": "reporting.md"
+   "datei": "planung.md"
   },
   {
    "id": "topic:sternschema",
    "name": "Sternschema",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
+   "gemeinsame_segmente": 5,
    "beleg": "",
    "datei": "sternschema.md"
-  },
-  {
-   "id": "topic:row-level-security",
-   "name": "Row-Level Security",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "row-level-security.md"
   },
   {
    "id": "tool:copilot",
    "name": "Copilot",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
    "datei": "copilot.md"
-  },
-  {
-   "id": "tool:premium",
-   "name": "Premium",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "premium.md"
   },
   {
    "id": "tool:sql",
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
    "datei": "sql.md"
-  },
-  {
-   "id": "topic:governance",
-   "name": "Governance",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "governance.md"
-  },
-  {
-   "id": "topic:mittelstand",
-   "name": "Mittelstand",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "mittelstand.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 347,
+   "zeit": "05:47",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=347s",
+   "aussage": "Computersystemvalidierung soll sicherstellen, dass ein Prozess mit reproduzierbarer Qualität von unterschiedlichen Personen ausgeführt werden kann, analog zu Laboranweisungen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 725,
+   "zeit": "12:05",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=725s",
+   "aussage": "KI über alle Daten prüfen zu lassen kann besser sein als Stichproben von etwa 0,5 Prozent."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Nachhaltigkeit",
+   "dokument_id": "yt:8emp-Fwo9fU",
+   "sekunde": 1863,
+   "zeit": "31:03",
+   "url": "https://www.youtube.com/watch?v=8emp-Fwo9fU&t=1863s",
+   "aussage": "Statt jedes Mal ad hoc Daten durch eine KI zu schicken, sollte man KI deterministische, prüfbare Skripte erzeugen lassen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Databricks Explained to a Power BI Guy | Daten-WG Podcast with Vitalija Bartusevičiūtė",
+   "dokument_id": "yt:E9kgWtTmwdE",
+   "sekunde": 676,
+   "zeit": "11:16",
+   "url": "https://www.youtube.com/watch?v=E9kgWtTmwdE&t=676s",
+   "aussage": "Damit die KI-Abfrage mit Genie gute Ergebnisse liefert, müssen gute Daten zugrunde liegen; auf einem Datenchaos funktioniert sie nicht."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 705,
+   "zeit": "11:45",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=705s",
+   "aussage": "Die Herkunft der Daten, etwa aus CRM oder ERP, ist oft nicht so einfach wie angenommen und sollte früh im Projekt geklärt und transparent gemacht werden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "BI Thinkers Talk nr.81",
+   "dokument_id": "yt:QzpefiJPU08",
+   "sekunde": 1391,
+   "zeit": "23:11",
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1391s",
+   "aussage": "Bei Entscheidungen hilft die Frage, welche Genauigkeit nötig ist; hängt man einen Preis daran, verlieren Luxuswünsche wie Echtzeit oft an Gewicht."
+  },
   {
    "typ": "Warnung",
    "dokument": "Daten-WG Life-Update | Fabric Architekturen",
@@ -168,13 +222,22 @@
    "aussage": "Beim Import von Navision-Daten muss die Zeitstempel-Datentyp-Korrektur bereits im Bronze-Layer erfolgen, weil reine Zeitwerte sonst zu Fehlern fuehren."
   },
   {
-   "typ": "Fakt",
-   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
-   "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 1079,
-   "zeit": "17:59",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1079s",
-   "aussage": "Weil sich das Tool auf wenige KPIs statt auf ein vollständiges BI-System konzentriert, bleiben die extrahierten Daten schlank, statt große Excel-Dateien mit Makros oder komplexe ETL-Prozesse zu benötigen."
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 1982,
+   "zeit": "33:02",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=1982s",
+   "aussage": "Die Prüfung verlagert sich dann vom technischen Ergebnis auf die fachlich strukturierte Beschreibung im konzeptionellen Modell."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 1421,
+   "zeit": "23:41",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=1421s",
+   "aussage": "Wenn Kennzahlen spontan von einem Agenten berechnet werden, besteht das Risiko, dass sie je nach Abfrage leicht unterschiedlich ausfallen."
   },
   {
    "typ": "Fakt",
@@ -211,6 +274,24 @@
    "zeit": "1:25:29",
    "url": "https://www.youtube.com/watch?v=mlkP-6i5Kq8&t=5129s",
    "aussage": "Bei einem Praxistest baute Claude aus Schulungsdaten ein optisch beeindruckendes HTML-Dashboard, dessen Inhalte jedoch fachlich falsch waren, was laut Gast weiterhin fachliches Know-how erfordert."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Testing im GxP-Umfeld",
+   "dokument_id": "yt:B0_sSJQVG8w",
+   "sekunde": 491,
+   "zeit": "08:11",
+   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=491s",
+   "aussage": "Testen zur Bestätigung, dass etwas funktioniert, und Testen zur Fehlersuche sind zwei verschiedene Disziplinen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "GxP Talk - Testing im GxP-Umfeld",
+   "dokument_id": "yt:B0_sSJQVG8w",
+   "sekunde": 521,
+   "zeit": "08:41",
+   "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=521s",
+   "aussage": "Im Analytics- und BI-Bereich bedeutet Testen häufig nur, die Abwesenheit von Fehlern zu prüfen, nicht ob das Ergebnis richtig ist."
   },
   {
    "typ": "Warnung",
@@ -366,13 +447,85 @@
    "aussage": "Im Laufe der Demo wurde die Power-BI-Datei durch die Interaktion mit dem MCP Server korrupt, sodass sie sich nicht mehr öffnen ließ."
   },
   {
+   "typ": "Fakt",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 488,
+   "zeit": "08:08",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=488s",
+   "aussage": "Jasmin Simader erkennt an leeren Werten (Blanks) in Dashboards, dass in Flat Tables über Dimensionen gefiltert wurde, die nicht sauber gepflegt sind."
+  },
+  {
    "typ": "Warnung",
    "dokument": "Datenmodellierung ist Governance",
    "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 588,
-   "zeit": "09:48",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=588s",
-   "aussage": "Die häufigste Fehlerquelle in Datenmodellen liegt beim Verjoinen mehrerer Tabellen in Power Query, etwa durch verdoppelte oder inkonsistente Datensätze."
+   "sekunde": 586,
+   "zeit": "09:46",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=586s",
+   "aussage": "Die größte Fehlerquelle inkonsistenter Ergebnisse sind oft Joins, bei denen Datensätze verdoppelt werden; mit Dimensionen tritt das Problem nicht auf."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 834,
+   "zeit": "13:54",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=834s",
+   "aussage": "Kontextwissen aus dem realen Betrieb, etwa bei einer Betriebsprüfung, hat die KI nicht und bleibt auf absehbare Zeit beim Menschen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 1743,
+   "zeit": "29:03",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=1743s",
+   "aussage": "Die E-Rechnung könnte als Brandbeschleuniger für die Digitalisierung in Unternehmen wirken, weil dadurch Daten auf Artikelebene entstehen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part2",
+   "dokument_id": "yt:_Vh5fDfHWz4",
+   "sekunde": 149,
+   "zeit": "02:29",
+   "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=149s",
+   "aussage": "Die nutzerspezifische E-Mail-Adresse wurde in eine abstrakte Kundennummer umgewandelt, damit die Daten für alle Beteiligten anonym vorliegen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part2",
+   "dokument_id": "yt:_Vh5fDfHWz4",
+   "sekunde": 1522,
+   "zeit": "25:22",
+   "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=1522s",
+   "aussage": "Die Ticket-Typen sind nicht in jedem Jahr gleich benannt und müssen bereinigt werden, wobei Zusatzinformationen wie Early Bird erhalten bleiben sollen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 2286,
+   "zeit": "38:06",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=2286s",
+   "aussage": "Bei Demos und Challenges wird die Datenbeschaffung als etwa 80 Prozent des Aufwands genannt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 1057,
+   "zeit": "17:37",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1057s",
+   "aussage": "Die stark negativen Erlöse in der Auswertung ergeben sich aus der Soll-und-Haben-Logik, nicht aus einem tatsächlichen Verlust."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 3093,
+   "zeit": "51:33",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=3093s",
+   "aussage": "Damit sich die Zeilen zuverlässig sortieren lassen, sollte die Line Number früh in eine numerische Spalte umgewandelt werden."
   },
   {
    "typ": "Fakt",
@@ -403,6 +556,33 @@
   },
   {
    "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 531,
+   "zeit": "08:51",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=531s",
+   "aussage": "AXRO automatisiert über Daten und Datenaustausch statt über Oberflächen-Klicks, damit Roboter nicht angepasst werden müssen, wenn sich ein Feld in der Oberfläche verschiebt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 607,
+   "zeit": "10:07",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=607s",
+   "aussage": "Bei der Automatisierung der Bedarfsanfragen an Lieferanten, deren Excel-Rückläufer heterogen sind, liegt der Automatisierungsgrad nach Schätzung bei knapp 90 Prozent; der Rest wird manuell geprüft."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 725,
+   "zeit": "12:05",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=725s",
+   "aussage": "Datenqualität wird bei AXRO im laufenden Prozess permanent geprüft und verbessert, statt in einer einmaligen Aktion."
+  },
+  {
+   "typ": "Fakt",
    "dokument": "Mythos Data Vault und richtig große Modelle",
    "dokument_id": "yt:rrCi0lnGrCg",
    "sekunde": 1031,
@@ -429,6 +609,60 @@
    "aussage": "Ein solches automatisiertes Data-Vault-Tool erkennt vermutliche Geschäftsschlüssel unter anderem an den Namen oder Inhalten von Spalten."
   },
   {
+   "typ": "Warnung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 2186,
+   "zeit": "36:26",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=2186s",
+   "aussage": "Ein Dataflow hat keine Transaktionssicherheit; bei einem Abbruch ist unklar, welche Tabellen schon geschrieben wurden, außer bei Full Load mit Überschreiben."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 2575,
+   "zeit": "42:55",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=2575s",
+   "aussage": "Der Mandant sollte beim Laden als Wert aus dem Quellsystem (Mandantenname oder Business Key) ergänzt werden, solange die Herkunft der Tabelle noch bekannt ist."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 5",
+   "dokument_id": "yt:iymmxuXHh44",
+   "sekunde": 2919,
+   "zeit": "48:39",
+   "url": "https://www.youtube.com/watch?v=iymmxuXHh44&t=2919s",
+   "aussage": "In produktiven Umgebungen sollten die angereicherten Dimensionen persistiert werden, und der Originalzustand der Daten sollte immer irgendwo erhalten bleiben."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Projektcontrolling mit dynamischen Arbeitstagen in Power BI",
+   "dokument_id": "yt:cD-5z_Bq0N4",
+   "sekunde": 1447,
+   "zeit": "24:07",
+   "url": "https://www.youtube.com/watch?v=cD-5z_Bq0N4&t=1447s",
+   "aussage": "Die Datumsliste je Bundesland muss ausreichend weit in die Zukunft reichen, sonst kann eine Verschiebung aus dem Bereich des Bundeslands hinausfallen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Projektcontrolling mit dynamischen Arbeitstagen in Power BI",
+   "dokument_id": "yt:cD-5z_Bq0N4",
+   "sekunde": 2428,
+   "zeit": "40:28",
+   "url": "https://www.youtube.com/watch?v=cD-5z_Bq0N4&t=2428s",
+   "aussage": "Liegt der erste Tag auf einem Feiertag, liefert die Logik im Test ein zu spätes Enddatum; dieser Fall muss noch angepasst werden."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Data Binning and Lorenz Curve in DAX | Alberto Ferrari & Michael Tenner, Berlin Power BI User Group",
+   "dokument_id": "yt:183uLZ3GYDo",
+   "sekunde": 3067,
+   "zeit": "51:07",
+   "url": "https://www.youtube.com/watch?v=183uLZ3GYDo&t=3067s",
+   "aussage": "Das Gruppieren nach Kundennamen statt nach Kundenschlüssel ist riskant, da Kunden mit gleichem Namen zusammengefasst werden."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Microsoft Power BI Einführung | Florian Wiefel | Hans-Ulrik Harnisch | M365 Summit Mai 2022",
    "dokument_id": "yt:Z8vpSSOmG24",
@@ -436,6 +670,15 @@
    "zeit": "25:26",
    "url": "https://www.youtube.com/watch?v=Z8vpSSOmG24&t=1526s",
    "aussage": "Der erste eigene Power-BI-Bericht zur Überwachung von Datenlieferungen eines externen Partners benötigte etwa zwei Personentage Entwicklungszeit."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Visual Analytics with Power BI",
+   "dokument_id": "yt:UxE0DPnLgIg",
+   "sekunde": 680,
+   "zeit": "11:20",
+   "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg&t=680s",
+   "aussage": "Im Datensatz fehlen für einzelne Fälle Werte, die in der Lösung berücksichtigt werden müssen."
   },
   {
    "typ": "Fakt",
@@ -454,6 +697,24 @@
    "zeit": "04:18",
    "url": "https://www.youtube.com/watch?v=UUlPoJOhco8&t=258s",
    "aussage": "Es gibt keine universelle Datenqualität, weil die relevanten Qualitätskriterien immer vom jeweiligen Business Case abhängen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 470,
+   "zeit": "07:50",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=470s",
+   "aussage": "Kuratierte Tabellen müssen von schnell selbst gebauten Dataflow-Tabellen anderer Abteilungen erkennbar unterschieden werden."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 685,
+   "zeit": "11:25",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=685s",
+   "aussage": "Die Datenaufbereitungsstrecke wird vor den Nutzern versteckt; sie bekommen nur das saubere, formatierte Ergebnis."
   },
   {
    "typ": "Fakt",
@@ -484,6 +745,26 @@
   }
  ],
  "dokumente": [
+  {
+   "id": "page:pnl-beta-post",
+   "titel": "P&L Statement byDatenWG: die GuV als Visual",
+   "datum": "2026-08-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.286,
+   "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html#:~:text=Was%20die%20Beta%20schon%20kann",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-beta-post.html#:~:text=Von%20KI%20gebaut%20%E2%80%94%20und%20offen%20dokumentiert",
+     "sekunde": null
+    }
+   ]
+  },
   {
    "id": "yt:UUlPoJOhco8",
    "titel": "Metadaten als Superkraft",
@@ -531,6 +812,26 @@
      "label": "33:56",
      "url": "https://www.youtube.com/watch?v=B0_sSJQVG8w&t=2036s",
      "sekunde": 2036
+    }
+   ]
+  },
+  {
+   "id": "page:ibcs-reporting-power-bi",
+   "titel": "IBCS-Berichte in Power BI: Standard statt Bauchgefühl",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.143,
+   "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Wo%20IBCS%20an%20Grenzen%20st%C3%B6%C3%9Ft",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=3.%20Eigene%20Visuals%3A%20Deneb%20oder%20ein%20ma%C3%9Fgeschneidertes%20.pbiviz",
+     "sekunde": null
     }
    ]
   },
@@ -613,7 +914,7 @@
    "id": "yt:s3CveEVoDvo",
    "titel": "Von Patronen zu Prozessen (nur Ton)",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.095,
    "url": "https://www.youtube.com/watch?v=s3CveEVoDvo",
    "sprungmarken": [
@@ -718,7 +1019,7 @@
    "id": "yt:KwySyTxW_EI",
    "titel": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
    "datum": "2023-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.05,
    "url": "https://www.youtube.com/watch?v=KwySyTxW_EI",
    "sprungmarken": [
@@ -733,7 +1034,7 @@
    "id": "yt:iB4vHRvaErE",
    "titel": "Mensch bleiben, wenn Power BI geht",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.044,
    "url": "https://www.youtube.com/watch?v=iB4vHRvaErE",
    "sprungmarken": [
@@ -750,31 +1051,6 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
-   "abdeckung": "nur-text",
-   "anteil": 0.035,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
-   "sprungmarken": [
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Bidirektionale%20Beziehung%20manchmal%20n%C3%B6tig",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Dimension%20B%20%C2%B7%20z.%20B.%20Kunde",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Single-Direction%20Beziehungen",
-     "sekunde": null
-    }
-   ]
-  },
-  {
    "id": "yt:lAh9ajR2Nrw",
    "titel": "Fabric & Power BI Quarterly | 2025 Q2",
    "datum": "2025-04-01",
@@ -786,6 +1062,91 @@
      "label": "26:36",
      "url": "https://www.youtube.com/watch?v=lAh9ajR2Nrw&t=1596s",
      "sekunde": 1596
+    }
+   ]
+  },
+  {
+   "id": "yt:tXBcz_b1PQc",
+   "titel": "BI Thinkers Talk nr.80",
+   "datum": "2026-07-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc",
+   "sprungmarken": [
+    {
+     "label": "09:37",
+     "url": "https://www.youtube.com/watch?v=tXBcz_b1PQc&t=577s",
+     "sekunde": 577
+    }
+   ]
+  },
+  {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.023,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Dimension%20B%20%C2%B7%20z.%20B.%20Kunde",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Single-Direction%20Beziehungen",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Power%20Query%20aus%20dem%20Kanal",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.023,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
+   "sprungmarken": [
+    {
+     "label": "21:07",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=1267s",
+     "sekunde": 1267
+    }
+   ]
+  },
+  {
+   "id": "page:powerbi_praxis_pfad",
+   "titel": "Dein erstes Dashboard",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.019,
+   "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:pnl-doku",
+   "titel": "P&L Statement byDatenWG: Doku",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.006,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=Die%20Ellipse%20um%20ROI%402026%20fehlt.",
+     "sekunde": null
     }
    ]
   }

@@ -3,29 +3,29 @@
  "name": "Self-Service BI",
  "typ": "thema",
  "slug": "self-service-bi",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/self-service-bi.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/self-service-bi.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/self-service-bi.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/self-service-bi.json",
- "dokumente_gesamt": 20,
- "kernaussagen_gesamt": 43,
- "mit_kernaussagen": 16,
+ "dokumente_gesamt": 31,
+ "kernaussagen_gesamt": 86,
+ "mit_kernaussagen": 32,
  "aliase": [
   "Self-Service",
   "Self Service",
   "Selfservice"
  ],
- "einordnung": "Nach dem Proof of Concept wollten die ersten Fachbereiche die Power-BI-Lösung sofort nutzen, wodurch daraus schnell ein Einführungsszenario wurde. (Stand 2022-06) Das Microsoft-Konzept eines Center of Excellence wurde bei der Rheinland Versicherung über die IT-Abteilung abgebildet. (Stand 2022-06) Das Berechtigungskonzept wurde bereits festgelegt, bevor die ersten Teams überhaupt Zugriff auf die Power-BI-Plattform erhielten. (Stand 2022-06)",
+ "einordnung": "Fabric bringt Self-Service auch ins Backend, etwa über Low-Code-Werkzeuge wie den Data Wrangler, der Code aus Klicks erzeugt. (Stand 2024-02) Arturs Fokus liegt auf Fabric for Business, der Datenplattform für Geschäftsanwender, nicht auf fortgeschrittenen Data-Science-Workloads. (Stand 2025-08) Die kostenlose Desktop-Version senkte die Einstiegshürde für Power BI und ermöglichte es Mitarbeitenden, es sogar privat auszuprobieren. (Stand 2025-08)",
  "nachbarn": [
   {
    "id": "topic:governance",
    "name": "Governance",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 8,
    "beleg": "dieses Spannungsfeld zwischen IT Chain und Selfsice nennen wir es einfach ITQ",
    "datei": "governance.md"
   },
@@ -34,7 +34,7 @@
    "name": "Governance",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 8,
    "beleg": "dass berechtigungskonzept sehen wir als gewisse leitplanken die quasi ein unsichtbares gerüst zur einhaltung von von ein paar spielregeln",
    "datei": "governance.md"
   },
@@ -43,34 +43,34 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 22,
+   "gemeinsame_segmente": 31,
    "beleg": "",
    "datei": "power-bi.md"
-  },
-  {
-   "id": "tool:excel",
-   "name": "Excel",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 14,
-   "beleg": "",
-   "datei": "excel.md"
   },
   {
    "id": "topic:reporting",
    "name": "Reporting",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
+   "gemeinsame_segmente": 21,
    "beleg": "",
    "datei": "reporting.md"
+  },
+  {
+   "id": "tool:excel",
+   "name": "Excel",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 18,
+   "beleg": "",
+   "datei": "excel.md"
   },
   {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
+   "gemeinsame_segmente": 15,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
@@ -79,9 +79,27 @@
    "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
+   "gemeinsame_segmente": 14,
    "beleg": "",
    "datei": "visualisierung.md"
+  },
+  {
+   "id": "topic:schulung",
+   "name": "Schulung",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "schulung.md"
+  },
+  {
+   "id": "topic:lizenzen",
+   "name": "Lizenzen",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 9,
+   "beleg": "",
+   "datei": "lizenzen.md"
   },
   {
    "id": "topic:performance",
@@ -97,9 +115,36 @@
    "name": "Datenmodellierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 8,
    "beleg": "",
    "datei": "datenmodellierung.md"
+  },
+  {
+   "id": "topic:sternschema",
+   "name": "Sternschema",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 7,
+   "beleg": "",
+   "datei": "sternschema.md"
+  },
+  {
+   "id": "tool:warehouse",
+   "name": "Warehouse",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "warehouse.md"
+  },
+  {
+   "id": "tool:semantic-model",
+   "name": "Semantic Model",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 6,
+   "beleg": "",
+   "datei": "semantic-model.md"
   },
   {
    "id": "topic:ki",
@@ -109,51 +154,6 @@
    "gemeinsame_segmente": 6,
    "beleg": "",
    "datei": "ki.md"
-  },
-  {
-   "id": "topic:sicherheit",
-   "name": "Sicherheit",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "sicherheit.md"
-  },
-  {
-   "id": "topic:strategie",
-   "name": "Strategie",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "strategie.md"
-  },
-  {
-   "id": "topic:schulung",
-   "name": "Schulung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 5,
-   "beleg": "",
-   "datei": "schulung.md"
-  },
-  {
-   "id": "tool:warehouse",
-   "name": "Warehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 4,
-   "beleg": "",
-   "datei": "warehouse.md"
-  },
-  {
-   "id": "tool:lakehouse",
-   "name": "Lakehouse",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "lakehouse.md"
   }
  ],
  "kernaussagen": [
@@ -165,24 +165,6 @@
    "zeit": "13:58",
    "url": "https://www.youtube.com/watch?v=J-lN5JN-F5I&t=838s",
    "aussage": "Dataflows eignen sich weiterhin gut fuer Citizen Developer, weil Fachbereiche dadurch ueber Tabellen, Quellen und Transformationen mit dem Datenteam kommunizieren lernen."
-  },
-  {
-   "typ": "Fakt",
-   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
-   "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 1079,
-   "zeit": "17:59",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1079s",
-   "aussage": "Weil sich das Tool auf wenige KPIs statt auf ein vollständiges BI-System konzentriert, bleiben die extrahierten Daten schlank, statt große Excel-Dateien mit Makros oder komplexe ETL-Prozesse zu benötigen."
-  },
-  {
-   "typ": "Fakt",
-   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
-   "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 1155,
-   "zeit": "19:15",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1155s",
-   "aussage": "Im Tool können Teammitglieder Notizen per Sprache oder Text an jeden Wert, jede Dimension oder jeden Tag hängen, die dann in einem gemeinsamen Notes Board zusammengeführt werden."
   },
   {
    "typ": "Fakt",
@@ -204,21 +186,102 @@
   },
   {
    "typ": "Fakt",
-   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
-   "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 1340,
-   "zeit": "22:20",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1340s",
-   "aussage": "Der asynchrone Workflow erlaubt es Kunden, über das Tool zu kommentieren, ohne live in einem Meeting sitzen zu müssen, während die KI im Hintergrund weiter an den Erkenntnissen arbeitet."
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 351,
+   "zeit": "05:51",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=351s",
+   "aussage": "Ein Kernproblem im Rebuild-Cycle ist, dass neue Anforderungen des Fachbereichs zu lange dauern und der Fachbereich sich dann mit Excel selbst hilft."
   },
   {
    "typ": "Meinung",
-   "dokument": "KI hat mich abgelöst | Daten-WG Podcast mit Burkhardt Gasber",
-   "dokument_id": "yt:oh-3_65IQ2Q",
-   "sekunde": 1398,
-   "zeit": "23:18",
-   "url": "https://www.youtube.com/watch?v=oh-3_65IQ2Q&t=1398s",
-   "aussage": "Das Tool senkt die Einstiegshürde zur Datenarbeit so weit, dass keine Vorkenntnisse wie Excel oder Pivot-Tabellen nötig sind."
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 1030,
+   "zeit": "17:10",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=1030s",
+   "aussage": "Ziel der Vision ist, dass der Fachbereich nicht Wochen, sondern wenige Tage oder Stunden auf neue Anforderungen warten muss."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 1221,
+   "zeit": "20:21",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=1221s",
+   "aussage": "Im Supply-Chain-Beispiel lässt sich nicht alles zentral definieren; sonst entstehen Dimensionen mit sehr vielen Spalten, die nur wenige Personen nutzen."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
+   "dokument_id": "yt:3-hXnNLKnAw",
+   "sekunde": 2603,
+   "zeit": "43:23",
+   "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw&t=2603s",
+   "aussage": "Wird der Fachbereich zu stark eingeschränkt, landet er laut Mense am Ende wieder in Excel."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Life-Update | State of Power BI, Fabric & AI-Tools",
+   "dokument_id": "yt:d3HdhRe_nK8",
+   "sekunde": 1244,
+   "zeit": "20:44",
+   "url": "https://www.youtube.com/watch?v=d3HdhRe_nK8&t=1244s",
+   "aussage": "Die Hemmschwelle, einen Copiloten zu fragen, ist gering; er kann Nutzer so auf zertifizierte Standardberichte des Unternehmens hinweisen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1519,
+   "zeit": "25:19",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1519s",
+   "aussage": "Keil bezweifelt, dass Self-Service-Dashboards Nutzer ohne Datenberuf wirklich erreichen; sie kenne vor allem Datenexperten, die eigene Dashboards benutzen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1576,
+   "zeit": "26:16",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1576s",
+   "aussage": "Der Gastgeber berichtet, bei einem Kunden in der Supply Chain erstellten Fachbereiche ihre Kennzahlen wie Ausschuss selbst, was faktenbasierte Gespräche ermöglicht."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1706,
+   "zeit": "28:26",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1706s",
+   "aussage": "Ein Grund, warum viele Self-Service-Dashboards laut Keil scheitern, ist, dass sie keine direkten Antworten liefern."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1905,
+   "zeit": "31:45",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1905s",
+   "aussage": "Wer Nutzern nur Filtern erlaubt, aber keinen echten Zugriff auf die Daten gibt, betreibt Alibi-Self-Service."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Objektive Daten gibt es nicht",
+   "dokument_id": "yt:-_4bfrjRCVo",
+   "sekunde": 1936,
+   "zeit": "32:16",
+   "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo&t=1936s",
+   "aussage": "Self-Service funktioniert laut dem Gastgeber nur, wenn Vertrauen und Entscheidungsfreiheit wirklich abgegeben werden; sonst weichen Nutzer auf Excel-Exporte aus."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "GxP Talk - Validierung vs. Agilität",
+   "dokument_id": "yt:KO_qFge77o8",
+   "sekunde": 1614,
+   "zeit": "26:54",
+   "url": "https://www.youtube.com/watch?v=KO_qFge77o8&t=1614s",
+   "aussage": "Neben einer Entwicklungsumgebung hat sich bei einem Projekt eine Sandbox-Umgebung bewährt, in der Nutzer früh Feedback zum Solution Design geben."
   },
   {
    "typ": "Meinung",
@@ -303,21 +366,57 @@
   },
   {
    "typ": "Meinung",
-   "dokument": "Datenmodellierung ist Governance",
-   "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 784,
-   "zeit": "13:04",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=784s",
-   "aussage": "Übernimmt jemand die Ownership für eine Dimension wie Kunden oder Artikel und definiert sie als Datenprodukt, kann diese entsprechend dokumentiert und für andere bereitgestellt werden."
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 422,
+   "zeit": "07:02",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=422s",
+   "aussage": "Wenn Nutzer an ihrer gewohnten Darstellung festhalten, sollte man sich seine Kämpfe aussuchen und nicht jede Diskussion gewinnen wollen."
   },
   {
-   "typ": "Empfehlung",
+   "typ": "Meinung",
    "dokument": "Datenmodellierung ist Governance",
    "dokument_id": "yt:lH_-A8NAQ-k",
-   "sekunde": 1015,
-   "zeit": "16:55",
-   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1015s",
-   "aussage": "Die technische Umsetzung einer Datenverantwortung kann etwa an IT oder ein BI-Competence-Center delegiert werden, wichtig ist aber, dass jemand die eigentliche Verantwortung übernimmt."
+   "sekunde": 305,
+   "zeit": "05:05",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=305s",
+   "aussage": "Ob eine Flat Table oder ein Sternschema sinnvoll ist, hängt vom Anwendungsfall ab; für ein reines Ad-hoc-Reporting kann eine Flat Table genügen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 704,
+   "zeit": "11:44",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=704s",
+   "aussage": "Ein sauber modelliertes Dimensionsmodell bringt Modularität und Wiederverwendbarkeit, weil etwa die Artikeltabelle in Produktion, Einkauf, Verkauf und Lager gleich aufgebaut ist."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Mensch bleiben, wenn Power BI geht",
+   "dokument_id": "yt:iB4vHRvaErE",
+   "sekunde": 1297,
+   "zeit": "21:37",
+   "url": "https://www.youtube.com/watch?v=iB4vHRvaErE&t=1297s",
+   "aussage": "Nach Mainframes und IT-Admins hat Power BI Fachbereiche befähigt, mit Daten zu arbeiten; KI weitet die Zielgruppe nun auf alle aus, die einen Chat bedienen können."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Datenmodellierung ist Governance",
+   "dokument_id": "yt:lH_-A8NAQ-k",
+   "sekunde": 1681,
+   "zeit": "28:01",
+   "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1681s",
+   "aussage": "Dezentralisierung wird als Weg vorgeschlagen: Wer Verantwortung für einzelne Datenprodukte bei einzelnen Personen belässt, spart Entscheidungsrunden mit vielen Beteiligten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 2496,
+   "zeit": "41:36",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2496s",
+   "aussage": "Gewünscht wird, Parametertabellen direkt im Report anlegen zu können, ohne das zentrale Datenmodell dafür zu erweitern."
   },
   {
    "typ": "Meinung",
@@ -339,12 +438,138 @@
   },
   {
    "typ": "Meinung",
+   "dokument": "The Power of User Groups",
+   "dokument_id": "yt:SSUpe1JON9Y",
+   "sekunde": 1242,
+   "zeit": "20:42",
+   "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y&t=1242s",
+   "aussage": "Bei vielen erfahrenen Self-Service-Nutzern ist die Kernvisualisierung wartungsfreundlicher; bei Konsumenten, die eine app-ähnliche Erfahrung wollen, kommen Custom Visuals in Frage."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Daten-WG Special: Power BI vs. Qlik -part2",
+   "dokument_id": "yt:_Vh5fDfHWz4",
+   "sekunde": 3707,
+   "zeit": "1:01:47",
+   "url": "https://www.youtube.com/watch?v=_Vh5fDfHWz4&t=3707s",
+   "aussage": "Aus Self-Service-Sicht spricht für Power BI, dass sich Datenbereinigung ohne Skriptkenntnisse per No Code umsetzen lässt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 588,
+   "zeit": "09:48",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=588s",
+   "aussage": "Niemand will ein Data Warehouse, jeder will die Ergebnisse daraus nutzen, egal mit welchem Werkzeug."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1572,
+   "zeit": "26:12",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1572s",
+   "aussage": "Schatten-IT entsteht, wenn der saubere Aufbau Wochen dauert; Nutzern sollte stattdessen ein Werkzeug für schnelles Testen von Ideen gegeben werden, mit Prozessen zur späteren Übernahme."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "From Oracle to Empathy",
+   "dokument_id": "yt:1yuQVABBrNs",
+   "sekunde": 1871,
+   "zeit": "31:11",
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1871s",
+   "aussage": "Governance muss laut Alexander Arvidsson laufend an das Verhalten der Nutzer angepasst werden, statt nur theoretische Leitplanken zu setzen (Minimum Viable Governance)."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 870,
+   "zeit": "14:30",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=870s",
+   "aussage": "Ulrik zweifelt, ob das, was Fabric liefert, noch die angestrebte echte Selbstbedienung im Sinne von Self-Service ist."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 948,
+   "zeit": "15:48",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=948s",
+   "aussage": "Arturs Fokus liegt auf Fabric for Business, der Datenplattform für Geschäftsanwender, nicht auf fortgeschrittenen Data-Science-Workloads."
+  },
+  {
+   "typ": "Meinung",
    "dokument": "Daten-WG BI Thinkers Talk nr.66",
    "dokument_id": "yt:DQENmzAkNqw",
    "sekunde": 1440,
    "zeit": "24:00",
    "url": "https://www.youtube.com/watch?v=DQENmzAkNqw&t=1440s",
    "aussage": "Eine selbstgebaute SVG-Grafik lässt sich zwar gut über GitHub ausrollen, ist bei klar benannten Feldern nutzbar, schränkt aber die Self-Service-Tauglichkeit gegenüber Standardvisuals ein."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 1456,
+   "zeit": "24:16",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1456s",
+   "aussage": "Selbst gebaute Lösungen für das eigene Problem erzeugen technische Schulden, was laut Artur wegen der positiven Motivation grundsätzlich in Ordnung ist."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 1577,
+   "zeit": "26:17",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1577s",
+   "aussage": "Ulrik sieht in individuellen Self-Service-Lösungen eine Falle, weil andere nicht profitieren und jeder dasselbe neu baut."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 1621,
+   "zeit": "27:01",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1621s",
+   "aussage": "Eine Datenplattform kann lokale Lösungen von Netzlaufwerken in einen Rahmen holen, in dem Experten prüfen, ob sie global relevant sind."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 1725,
+   "zeit": "28:45",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=1725s",
+   "aussage": "Self-Service braucht neben dem Werkzeug auch eine Selbstbedienungskultur, die in der Organisation tatsächlich gelebt wird."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
+   "dokument_id": "yt:9wl_PLvgvyc",
+   "sekunde": 2131,
+   "zeit": "35:31",
+   "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc&t=2131s",
+   "aussage": "Die kostenlose Desktop-Version senkte die Einstiegshürde für Power BI und ermöglichte es Mitarbeitenden, es sogar privat auszuprobieren."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 1167,
+   "zeit": "19:27",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=1167s",
+   "aussage": "Matthias sieht Citizen Development kritisch, weil Prozess und Wartbarkeit nicht gesichert sind."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Von Patronen zu Prozessen (nur Ton)",
+   "dokument_id": "yt:s3CveEVoDvo",
+   "sekunde": 1268,
+   "zeit": "21:08",
+   "url": "https://www.youtube.com/watch?v=s3CveEVoDvo&t=1268s",
+   "aussage": "Der Ansatz bei AXRO lautet, Wissen zu verteilen, die Entwicklung aber gemeinsam mit dem Fachbereich zu machen."
   },
   {
    "typ": "Meinung",
@@ -372,6 +597,141 @@
    "zeit": "50:14",
    "url": "https://www.youtube.com/watch?v=Wwvhv8WA2Qc&t=3014s",
    "aussage": "Aus Anwendersicht ist der Power-BI-Teil der Writeback-Lösung self-service-tauglich, weil Business User nur vordefinierte Funktionen auswählen, ohne Modell oder Zielort zu kennen."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Starting with Microsft Fabric the Skills you need",
+   "dokument_id": "yt:m3xNYfVih0Q",
+   "sekunde": 1852,
+   "zeit": "30:52",
+   "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q&t=1852s",
+   "aussage": "Für Big-Data-Szenarien sind Notebooks laut Michael Tenner häufig die beste Wahl; Pipelines eignen sich eher für kleinere Datenmengen und Self-Service-Ansätze."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 338,
+   "zeit": "05:38",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=338s",
+   "aussage": "Vor dem Einstieg in Self-Service sollte geklärt werden, wozu er dient und wie er auf Geschäfts- und Datenstrategie einzahlt."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 400,
+   "zeit": "06:40",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=400s",
+   "aussage": "Es muss entschieden werden, welcher Self-Service-Grad gelten soll, von gemanagt mit fertigem Datensatz bis zu vollem Self-Service inklusive Datenmodellierung, und wie die Adoption gemessen wird."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 458,
+   "zeit": "07:38",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=458s",
+   "aussage": "Standards als Leitplanken gehören zu Governance, ein Thema, das trotz seines trockenen Rufs sehr wichtig ist."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 614,
+   "zeit": "10:14",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=614s",
+   "aussage": "Einheitliche Berichtsstandards geben Empfängern Sicherheit, weil sie Filter und Navigation in jedem Bericht sofort wiederfinden."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 663,
+   "zeit": "11:03",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=663s",
+   "aussage": "IT und Fachbereich sollten an einen Tisch geholt werden, um Vorurteile abzubauen und gemeinsame Ziele zu klären."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 690,
+   "zeit": "11:30",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=690s",
+   "aussage": "Hürden abbauen heißt, Mitarbeitenden die Daten in dem Umfang bereitzustellen, den sie brauchen, damit sie nicht aufwendige Umwege bauen müssen."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 890,
+   "zeit": "14:50",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=890s",
+   "aussage": "Schulungen sollten mit den eigenen Anwendungsfällen der Teilnehmenden arbeiten statt mit Standard-Demodaten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 993,
+   "zeit": "16:33",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=993s",
+   "aussage": "Eine interne Community entlastet die IT und die Verantwortlichen für Power BI, weil Unterstützung breiter geteilt wird."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 1075,
+   "zeit": "17:55",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=1075s",
+   "aussage": "Man sollte klein und agil mit dem wichtigsten Bericht und wenigen Kennzahlen starten und in kurzen Abständen Feedback einholen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 1158,
+   "zeit": "19:18",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=1158s",
+   "aussage": "Fabric bringt Self-Service auch ins Backend, etwa über Low-Code-Werkzeuge wie den Data Wrangler, der Code aus Klicks erzeugt."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 1608,
+   "zeit": "26:48",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=1608s",
+   "aussage": "Ein Teilnehmer sieht in Fabric bislang kaum Fachbereichsmitarbeitende, die selbst entwickeln, und rechnet damit auch in den nächsten Jahren nicht."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Realtalk zu Self Service mit Power BI",
+   "dokument_id": "yt:27rC2zefFOU",
+   "sekunde": 1889,
+   "zeit": "31:29",
+   "url": "https://www.youtube.com/watch?v=27rC2zefFOU&t=1889s",
+   "aussage": "Fabric kann Data Mesh unterstützen, aber nur wenn das Know-how in den Fachbereichen vorhanden ist und nicht umgekehrt erst die Plattform eingeführt wird."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 385,
+   "zeit": "06:25",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=385s",
+   "aussage": "Bei der Einführung soll man nicht mit einem riesigen Projekt starten, sondern mit kleinen, durchdachten Use Cases und später ausbauen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "The Day After Tomorrow – Nach der Einführung geht es erst richtig los | Power BI Summit 2023",
+   "dokument_id": "yt:KwySyTxW_EI",
+   "sekunde": 862,
+   "zeit": "14:22",
+   "url": "https://www.youtube.com/watch?v=KwySyTxW_EI&t=862s",
+   "aussage": "Im Schulungskonzept gilt bei der Rheinland Versicherungsgruppe die Regel, dass es ohne eigenen Use Case keine Schulung gibt."
   },
   {
    "typ": "Fakt",
@@ -428,6 +788,15 @@
    "aussage": "Es wird empfohlen, für die Power-BI-Einführung einen externen Partner mit Change-Kompetenz hinzuzuziehen, weil die Selbstservice-Tool-Einführung für viele Nutzer einen Umbruch bedeutet."
   },
   {
+   "typ": "Meinung",
+   "dokument": "Visual Analytics with Power BI",
+   "dokument_id": "yt:UxE0DPnLgIg",
+   "sekunde": 1070,
+   "zeit": "17:50",
+   "url": "https://www.youtube.com/watch?v=UxE0DPnLgIg&t=1070s",
+   "aussage": "Ein Vorteil der dynamischen Auswahl ist, dass man sich bestimmte Zahlen und Zuordnungen nicht merken muss."
+  },
+  {
    "typ": "Fakt",
    "dokument": "Was ist Self-Service und warum ist das so schwer?",
    "dokument_id": "yt:EVsJ6zyGUWc",
@@ -444,6 +813,15 @@
    "zeit": "05:13",
    "url": "https://www.youtube.com/watch?v=EVsJ6zyGUWc&t=313s",
    "aussage": "Ein zentraler Auslöser für Self-Service BI war ein IT-Flaschenhals, bei dem Anfragen von Fachbereichs-Kollegen wegen begrenzter IT-Kapazität nicht schnell genug bearbeitet werden konnten."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 400,
+   "zeit": "06:40",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=400s",
+   "aussage": "Dass Fachbereiche kuratierte Tabellen per Link selbst weiterverarbeiten können, bringt sie laut Genz auf Fabric."
   },
   {
    "typ": "Meinung",
@@ -489,6 +867,15 @@
    "zeit": "19:49",
    "url": "https://www.youtube.com/watch?v=EVsJ6zyGUWc&t=1189s",
    "aussage": "Citizen-Development-Lösungen wie ein Formular für Urlaubsanträge bringen häufig UI- und Design-Anforderungen mit sich, für die Fachanwendern die Kompetenz fehlt."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Power BI-Teams werden Fabric-Datendienstleister",
+   "dokument_id": "yt:YzfcMurbWNc",
+   "sekunde": 1319,
+   "zeit": "21:59",
+   "url": "https://www.youtube.com/watch?v=YzfcMurbWNc&t=1319s",
+   "aussage": "Im Team von Genz dürfen Fachbereichsmitarbeitende Measures im semantischen Modell schreiben; das Erstellen von Tabellen bleibt beim zentralen Team."
   },
   {
    "typ": "Meinung",
@@ -550,7 +937,7 @@
    "id": "yt:27rC2zefFOU",
    "titel": "Realtalk zu Self Service mit Power BI",
    "datum": "2024-02-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.538,
    "url": "https://www.youtube.com/watch?v=27rC2zefFOU",
    "sprungmarken": [
@@ -572,10 +959,35 @@
    ]
   },
   {
+   "id": "page:monte-carlo-kosten-je-viewer",
+   "titel": "Wie stark schwanken die Kosten je Viewer, und woran liegt es?",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.267,
+   "url": "https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=Klein%20%28Pilot%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=Mittelstand",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/sessions/visual-standards-rechner-reviews/monte-carlo-kosten-je-viewer.html#:~:text=Konzern",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:9wl_PLvgvyc",
    "titel": "10 Jahre BI für alle? Was Power BI wirklich verändert hat",
    "datum": "2025-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.261,
    "url": "https://www.youtube.com/watch?v=9wl_PLvgvyc",
    "sprungmarken": [
@@ -618,6 +1030,21 @@
      "label": "36:09",
      "url": "https://www.youtube.com/watch?v=Z8vpSSOmG24&t=2169s",
      "sekunde": 2169
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-alchemie-post",
+   "titel": "Fabric Alchemie: Fabric lernen, indem man es zusammenbraut",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html#:~:text=Gebaut%20von%20Ulrik%20Harnisch",
+     "sekunde": null
     }
    ]
   },
@@ -672,10 +1099,25 @@
    ]
   },
   {
+   "id": "page:ibcs-reporting-power-bi",
+   "titel": "IBCS-Berichte in Power BI: Standard statt Bauchgefühl",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.071,
+   "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/blog/ibcs-reporting-power-bi.md#:~:text=Warum%20Power%20BI%20das%20nicht%20von%20Haus%20aus%20kann",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:z4ZeHPzIeeU",
    "titel": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
    "datum": "2025-03-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.071,
    "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU",
    "sprungmarken": [
@@ -687,27 +1129,47 @@
    ]
   },
   {
-   "id": "page:visual-standards-rechner",
-   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
-   "datum": "2026-09-15",
-   "abdeckung": "nur-text",
-   "anteil": 0.068,
-   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+   "id": "yt:QzpefiJPU08",
+   "titel": "BI Thinkers Talk nr.81",
+   "datum": "2026-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.07,
+   "url": "https://www.youtube.com/watch?v=QzpefiJPU08",
    "sprungmarken": [
     {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Voreinstellungen%20%28Auswahl%2C%20min%20%C2%B7%20wahrscheinlich%20%C2%B7%20max%29",
-     "sekunde": null
+     "label": "01:38",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=98s",
+     "sekunde": 98
     },
     {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.13%3A%20Entscheidungspfad%20und%20Wirkungsgraph",
-     "sekunde": null
+     "label": "03:14",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=194s",
+     "sekunde": 194
     },
     {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Klickpfad%20im%20Detail",
-     "sekunde": null
+     "label": "59:07",
+     "url": "https://www.youtube.com/watch?v=QzpefiJPU08&t=3547s",
+     "sekunde": 3547
+    }
+   ]
+  },
+  {
+   "id": "yt:1yuQVABBrNs",
+   "titel": "From Oracle to Empathy",
+   "datum": "2025-09-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.065,
+   "url": "https://www.youtube.com/watch?v=1yuQVABBrNs",
+   "sprungmarken": [
+    {
+     "label": "26:42",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=1602s",
+     "sekunde": 1602
+    },
+    {
+     "label": "36:00",
+     "url": "https://www.youtube.com/watch?v=1yuQVABBrNs&t=2160s",
+     "sekunde": 2160
     }
    ]
   },
@@ -715,7 +1177,7 @@
    "id": "yt:-_4bfrjRCVo",
    "titel": "Objektive Daten gibt es nicht",
    "datum": "2026-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.061,
    "url": "https://www.youtube.com/watch?v=-_4bfrjRCVo",
    "sprungmarken": [
@@ -755,7 +1217,7 @@
    "id": "yt:SSUpe1JON9Y",
    "titel": "The Power of User Groups",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.05,
    "url": "https://www.youtube.com/watch?v=SSUpe1JON9Y",
    "sprungmarken": [
@@ -778,6 +1240,31 @@
      "label": "32:23",
      "url": "https://www.youtube.com/watch?v=lH_-A8NAQ-k&t=1943s",
      "sekunde": 1943
+    }
+   ]
+  },
+  {
+   "id": "page:visual-standards-rechner",
+   "titel": "Visual-Standards-Rechner: Paid, Flexibel oder MacGyver?",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.037,
+   "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Voreinstellungen%20%28Auswahl%2C%20min%20%C2%B7%20wahrscheinlich%20%C2%B7%20max%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=v0.13%3A%20Entscheidungspfad%20und%20Wirkungsgraph",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/visual-standards-rechner.html#:~:text=Klickpfad%20im%20Detail",
+     "sekunde": null
     }
    ]
   },
@@ -820,7 +1307,7 @@
    "id": "yt:m3xNYfVih0Q",
    "titel": "Starting with Microsft Fabric the Skills you need",
    "datum": "2024-08-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.032,
    "url": "https://www.youtube.com/watch?v=m3xNYfVih0Q",
    "sprungmarken": [
@@ -835,7 +1322,7 @@
    "id": "yt:3-hXnNLKnAw",
    "titel": "Automatisierung gewinnt | Daten-WG Podcast mit Reinhard Mense",
    "datum": "2026-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.031,
    "url": "https://www.youtube.com/watch?v=3-hXnNLKnAw",
    "sprungmarken": [
@@ -862,6 +1349,21 @@
    ]
   },
   {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "19:43",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1183s",
+     "sekunde": 1183
+    }
+   ]
+  },
+  {
    "id": "yt:DQENmzAkNqw",
    "titel": "Daten-WG BI Thinkers Talk nr.66",
    "datum": "2025-08-01",
@@ -878,10 +1380,10 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.023,
+   "anteil": 0.024,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
@@ -896,7 +1398,7 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Governance-Perspektive",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Wann%20welcher%20Modus%3F",
      "sekunde": null
     }
    ]
@@ -905,7 +1407,7 @@
    "id": "yt:uxYFqwe_Wiw",
    "titel": "BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.018,
    "url": "https://www.youtube.com/watch?v=uxYFqwe_Wiw",
    "sprungmarken": [
@@ -918,18 +1420,97 @@
   },
   {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.004,
+   "anteil": 0.012,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
      "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Aus%20dem%20Kanal%20%C2%B7%20Modellierung%20praktisch%20durchgespielt",
      "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Stern-Schema%2C%20Rollen-Dimensionen%2C%20Granularit%C3%A4t",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Apps%2C%20Pipelines%20und%20Git%20im%20Alltag",
+     "sekunde": null
     }
    ]
+  },
+  {
+   "id": "page:pnl-doku_en",
+   "titel": "P&L Statement byDatenWG — Documentation",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.006,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku_en.html#:~:text=03%20%C2%B7%20The%20start%20hub",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:pnl-doku",
+   "titel": "P&L Statement byDatenWG: Doku",
+   "datum": "2026-10-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.006,
+   "url": "https://datenwgknowledgekitchen.com/pnl-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/pnl-doku.html#:~:text=03%20%C2%B7%20Der%20Start-Hub",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku",
+   "titel": "ChartKitchen byDatenWG: Dokumentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.005,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku.html#:~:text=03%20%C2%B7%20Der%20Start-Hub",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:chartkitchen-doku_en",
+   "titel": "ChartKitchen byDatenWG — Documentation",
+   "datum": "2026-07-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.005,
+   "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/chartkitchen-doku_en.html#:~:text=03%20%C2%B7%20The%20start%20hub",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "yt:WoL_n4zHoF8",
+   "titel": "3 Jahre Fabric und 11 Dinge, die ich gelernt habe | Daten-WG Podcast mit Artur König",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=WoL_n4zHoF8",
+   "sprungmarken": []
   }
  ],
  "hinweise": [

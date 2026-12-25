@@ -3,27 +3,45 @@
  "name": "DAX Studio",
  "typ": "tool",
  "slug": "dax-studio",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/dax-studio.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/dax-studio.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/dax-studio.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/dax-studio.json",
  "dokumente_gesamt": 5,
- "kernaussagen_gesamt": 2,
- "mit_kernaussagen": 2,
+ "kernaussagen_gesamt": 5,
+ "mit_kernaussagen": 3,
  "aliase": [],
- "einordnung": "Anders als im Import-Modus zeigt Direct Lake keine Speicherstatistik im Datenmodell an, solange keine Abfrage die Daten tatsächlich geladen hat. (Stand 2025-08) Die abschließende Schulungseinheit zu Drittanbieter-Tools behandelt unter anderem den Tabular Editor, Object Level Security und DAX Studio. (Stand 2022-06)",
+ "einordnung": "Anders als im Import-Modus zeigt Direct Lake keine Speicherstatistik im Datenmodell an, solange keine Abfrage die Daten tatsächlich geladen hat. (Stand 2025-08) Die abschließende Schulungseinheit zu Drittanbieter-Tools behandelt unter anderem den Tabular Editor, Object Level Security und DAX Studio. (Stand 2022-06) Nach dem Wechsel des Filters von der Verkaufstabelle auf die Kundentabelle sank die Serverzeit auf 77 Millisekunden, tausendmal schneller als zuvor. (Stand 2023-01)",
  "nachbarn": [
+  {
+   "id": "tool:power-bi-desktop",
+   "name": "Power BI Desktop",
+   "kantentyp": "empfiehlt",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 6,
+   "beleg": "kopieren Sie die Abfrage und vergessen dann PowerB",
+   "datei": "power-bi-desktop.md"
+  },
   {
    "id": "tool:dax",
    "name": "DAX",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 19,
+   "gemeinsame_segmente": 22,
    "beleg": "",
    "datei": "dax.md"
+  },
+  {
+   "id": "topic:performance",
+   "name": "Performance",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 11,
+   "beleg": "",
+   "datei": "performance.md"
   },
   {
    "id": "topic:reporting",
@@ -35,20 +53,11 @@
    "datei": "reporting.md"
   },
   {
-   "id": "topic:performance",
-   "name": "Performance",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 9,
-   "beleg": "",
-   "datei": "performance.md"
-  },
-  {
    "id": "tool:power-bi",
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 6,
+   "gemeinsame_segmente": 7,
    "beleg": "",
    "datei": "power-bi.md"
   },
@@ -62,94 +71,85 @@
    "datei": "tabular-editor.md"
   },
   {
-   "id": "tool:power-bi-desktop",
-   "name": "Power BI Desktop",
+   "id": "topic:visualisierung",
+   "name": "Visualisierung",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
    "gemeinsame_segmente": 6,
    "beleg": "",
-   "datei": "power-bi-desktop.md"
+   "datei": "visualisierung.md"
   },
   {
-   "id": "tool:direct-lake",
-   "name": "Direct Lake",
+   "id": "tool:tmdl",
+   "name": "TMDL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 5,
    "beleg": "",
-   "datei": "direct-lake.md"
+   "datei": "tmdl.md"
   },
   {
-   "id": "topic:sternschema",
-   "name": "Sternschema",
+   "id": "tool:analysis-services",
+   "name": "Analysis Services",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 5,
    "beleg": "",
-   "datei": "sternschema.md"
-  },
-  {
-   "id": "topic:datenmodellierung",
-   "name": "Datenmodellierung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "datenmodellierung.md"
+   "datei": "analysis-services.md"
   },
   {
    "id": "topic:sicherheit",
    "name": "Sicherheit",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
    "datei": "sicherheit.md"
   },
   {
-   "id": "tool:fabric-capacity",
-   "name": "Fabric Capacity",
+   "id": "tool:directquery",
+   "name": "DirectQuery",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
-   "datei": "fabric-capacity.md"
+   "datei": "directquery.md"
+  },
+  {
+   "id": "topic:refresh",
+   "name": "Refresh",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 4,
+   "beleg": "",
+   "datei": "refresh.md"
   },
   {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
    "datei": "microsoft-fabric.md"
   },
   {
-   "id": "tool:premium",
-   "name": "Premium",
+   "id": "tool:pbip",
+   "name": "PBIP",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
-   "datei": "premium.md"
+   "datei": "pbip.md"
   },
   {
-   "id": "topic:visualisierung",
-   "name": "Visualisierung",
+   "id": "topic:daten-wg",
+   "name": "Daten-WG",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
+   "gemeinsame_segmente": 4,
    "beleg": "",
-   "datei": "visualisierung.md"
-  },
-  {
-   "id": "topic:planung",
-   "name": "Planung",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "planung.md"
+   "datei": "daten-wg.md"
   }
  ],
  "kernaussagen": [
@@ -161,6 +161,33 @@
    "zeit": "48:21",
    "url": "https://www.youtube.com/watch?v=bt81POE-9Ig&t=2901s",
    "aussage": "Anders als im Import-Modus zeigt Direct Lake keine Speicherstatistik im Datenmodell an, solange keine Abfrage die Daten tatsächlich geladen hat."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Data Binning and Lorenz Curve in DAX | Alberto Ferrari & Michael Tenner, Berlin Power BI User Group",
+   "dokument_id": "yt:183uLZ3GYDo",
+   "sekunde": 796,
+   "zeit": "13:16",
+   "url": "https://www.youtube.com/watch?v=183uLZ3GYDo&t=796s",
+   "aussage": "Nach der Messung im Performance Analyzer wird die Abfrage kopiert und in DAX Studio weiter analysiert."
+  },
+  {
+   "typ": "Empfehlung",
+   "dokument": "Data Binning and Lorenz Curve in DAX | Alberto Ferrari & Michael Tenner, Berlin Power BI User Group",
+   "dokument_id": "yt:183uLZ3GYDo",
+   "sekunde": 1029,
+   "zeit": "17:09",
+   "url": "https://www.youtube.com/watch?v=183uLZ3GYDo&t=1029s",
+   "aussage": "Um die langsamste Kennzahl zu finden, entfernt man Measures aus der Abfrage nacheinander oder kommentiert bei vielen die Hälfte aus."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Data Binning and Lorenz Curve in DAX | Alberto Ferrari & Michael Tenner, Berlin Power BI User Group",
+   "dokument_id": "yt:183uLZ3GYDo",
+   "sekunde": 2237,
+   "zeit": "37:17",
+   "url": "https://www.youtube.com/watch?v=183uLZ3GYDo&t=2237s",
+   "aussage": "Nach dem Wechsel des Filters von der Verkaufstabelle auf die Kundentabelle sank die Serverzeit auf 77 Millisekunden, tausendmal schneller als zuvor."
   },
   {
    "typ": "Fakt",
@@ -215,10 +242,10 @@
   },
   {
    "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
    "abdeckung": "nur-text",
-   "anteil": 0.039,
+   "anteil": 0.035,
    "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
    "sprungmarken": [
     {
@@ -255,15 +282,15 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.016,
+   "anteil": 0.012,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Diagnose",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Diagnose%20per%20DAX-Abfrageansicht",
      "sekunde": null
     },
     {

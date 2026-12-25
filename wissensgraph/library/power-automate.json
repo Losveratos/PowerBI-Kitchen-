@@ -3,16 +3,16 @@
  "name": "Power Automate",
  "typ": "tool",
  "slug": "power-automate",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-automate.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/power-automate.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-automate.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/power-automate.json",
- "dokumente_gesamt": 14,
- "kernaussagen_gesamt": 18,
- "mit_kernaussagen": 5,
+ "dokumente_gesamt": 15,
+ "kernaussagen_gesamt": 21,
+ "mit_kernaussagen": 8,
  "aliase": [
   "Flow"
  ],
@@ -21,9 +21,18 @@
   {
    "id": "tool:translytical-task-flows",
    "name": "Translytical Task Flows",
+   "kantentyp": "gegensatz",
+   "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
+   "gemeinsame_segmente": 4,
+   "beleg": "Ich find es auch sauberer als Power Automate",
+   "datei": "translytical-task-flows.md"
+  },
+  {
+   "id": "tool:translytical-task-flows",
+   "name": "Translytical Task Flows",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 0,
+   "gemeinsame_segmente": 4,
    "beleg": "dann hat Power Automate ja explizit über ein Power BI Connector den Refresh triggern müssen. Jetzt ist das alles in einem",
    "datei": "translytical-task-flows.md"
   },
@@ -59,9 +68,18 @@
    "name": "Power BI",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 13,
+   "gemeinsame_segmente": 14,
    "beleg": "",
    "datei": "power-bi.md"
+  },
+  {
+   "id": "tool:microsoft-fabric",
+   "name": "Microsoft Fabric",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 12,
+   "beleg": "",
+   "datei": "microsoft-fabric.md"
   },
   {
    "id": "tool:copilot",
@@ -73,20 +91,11 @@
    "datei": "copilot.md"
   },
   {
-   "id": "tool:microsoft-fabric",
-   "name": "Microsoft Fabric",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 11,
-   "beleg": "",
-   "datei": "microsoft-fabric.md"
-  },
-  {
    "id": "topic:refresh",
    "name": "Refresh",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 8,
    "beleg": "",
    "datei": "refresh.md"
   },
@@ -143,15 +152,6 @@
    "gemeinsame_segmente": 3,
    "beleg": "",
    "datei": "power-bi-desktop.md"
-  },
-  {
-   "id": "topic:sicherheit",
-   "name": "Sicherheit",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 3,
-   "beleg": "",
-   "datei": "sicherheit.md"
   }
  ],
  "kernaussagen": [
@@ -163,6 +163,24 @@
    "zeit": "51:03",
    "url": "https://www.youtube.com/watch?v=luk4S4ukKmg&t=3063s",
    "aussage": "SharePoint-Listen lassen sich derzeit nicht direkt aus einem Notebook heraus anbinden, weshalb stattdessen Mirroring oder ein Umweg über Power Automate nötig ist."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "More than PBIX",
+   "dokument_id": "yt:c90oD4zR1Aw",
+   "sekunde": 898,
+   "zeit": "14:58",
+   "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw&t=898s",
+   "aussage": "Das Zurückschreiben von Kommentaren aus dem Bericht ist ein Vorteil gegenüber Power-Automate-Workarounds, befindet sich aber noch in der Vorschau und soll nicht in produktiven Projekten verwendet werden."
+  },
+  {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 2890,
+   "zeit": "48:10",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2890s",
+   "aussage": "Ein Refresh-Button mit Translytical Task Flows ist für den Sprecher der wichtigste Use Case und wird als sauberer als Power Automate empfunden, auch aus Lizenzgründen."
   },
   {
    "typ": "Fakt",
@@ -309,6 +327,15 @@
    "aussage": "Vor den User Data Functions ließ sich Ähnliches nur über Power Automate mit Premium-Lizenz umsetzen, was als eher wackelig empfunden wurde, insbesondere bei der Kontextübergabe."
   },
   {
+   "typ": "Fakt",
+   "dokument": "Wie war die Daten-WG? · Im Gespräch mit Artur König",
+   "dokument_id": "yt:z4ZeHPzIeeU",
+   "sekunde": 1437,
+   "zeit": "23:57",
+   "url": "https://www.youtube.com/watch?v=z4ZeHPzIeeU&t=1437s",
+   "aussage": "Auf der Aftercon bauten Teilnehmende gemeinsam eine Writeback-Anwendung, indem sie Wissen zu Power Automate, paginierten Berichten und Eingabefunktion im Power-BI-Bericht aufteilten."
+  },
+  {
    "typ": "Meinung",
    "dokument": "Metadaten als Superkraft",
    "dokument_id": "yt:UUlPoJOhco8",
@@ -445,6 +472,26 @@
    ]
   },
   {
+   "id": "page:wissensgraph-aus-transkripten",
+   "titel": "Aus 126 Folgen wird ein Wissensgraph",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Kernaussagen%20und%20belegte%20Beziehungen%20LLM",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Und%20wo%20das%20Modell%20dazukommt",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:9TsHkV8sIRo",
    "titel": "Fabric & Power BI Quarterly · 2025 Q4",
    "datum": "",
@@ -548,7 +595,7 @@
    "id": "yt:s3CveEVoDvo",
    "titel": "Von Patronen zu Prozessen (nur Ton)",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.048,
    "url": "https://www.youtube.com/watch?v=s3CveEVoDvo",
    "sprungmarken": [
@@ -563,7 +610,7 @@
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.047,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [
@@ -583,7 +630,7 @@
    "id": "yt:c90oD4zR1Aw",
    "titel": "More than PBIX",
    "datum": "2025-12-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.043,
    "url": "https://www.youtube.com/watch?v=c90oD4zR1Aw",
    "sprungmarken": [

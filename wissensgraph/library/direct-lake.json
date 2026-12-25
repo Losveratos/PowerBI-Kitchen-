@@ -3,16 +3,16 @@
  "name": "Direct Lake",
  "typ": "tool",
  "slug": "direct-lake",
- "stand": "2026-09-15",
- "build": "20260915-2009",
+ "stand": "2026-12-22",
+ "build": "20261222-1840",
  "zitieren_als": "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>",
  "url": "https://datenwgknowledgekitchen.com/wissensgraph/thema/direct-lake.html",
  "canonical": "https://datenwgknowledgekitchen.com/wissensgraph/thema/direct-lake.html",
  "markdown": "https://datenwgknowledgekitchen.com/wissensgraph/library/direct-lake.md",
  "json": "https://datenwgknowledgekitchen.com/wissensgraph/library/direct-lake.json",
- "dokumente_gesamt": 34,
- "kernaussagen_gesamt": 32,
- "mit_kernaussagen": 16,
+ "dokumente_gesamt": 43,
+ "kernaussagen_gesamt": 40,
+ "mit_kernaussagen": 21,
  "aliase": [
   "DirectLake",
   "Direct-Lake"
@@ -24,7 +24,7 @@
    "name": "OneLake",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 29,
+   "gemeinsame_segmente": 50,
    "beleg": "Direct Lake on Oneel Lake, um noch mal kurz das Thema zurückzuspannen",
    "datei": "onelake.md"
   },
@@ -33,7 +33,7 @@
    "name": "Fabric Capacity",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 20,
+   "gemeinsame_segmente": 27,
    "beleg": "Also wir nutzen kein Direct Direct Query oder Direct Lake, also Direct Query ganz böse",
    "datei": "fabric-capacity.md"
   },
@@ -42,7 +42,7 @@
    "name": "SQL Endpoint",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 10,
+   "gemeinsame_segmente": 18,
    "beleg": "dem Sequel Endpoint verbundenen Direct Lake und und dem Lake verbundenen Direct Lake",
    "datei": "sql-endpoint.md"
   },
@@ -51,7 +51,7 @@
    "name": "Import Mode",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 9,
    "beleg": "Aggregation kommt vor dem Laden in den Speicher, was natürlich auch extrem gut ist",
    "datei": "import-mode.md"
   },
@@ -60,7 +60,7 @@
    "name": "Row-Level Security",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 13,
+   "gemeinsame_segmente": 19,
    "beleg": "dann sag mal tschüss zu Direct Lake. Das ist gerade aus dem Fenster",
    "datei": "row-level-security.md"
   },
@@ -69,7 +69,7 @@
    "name": "Notebook",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 18,
+   "gemeinsame_segmente": 21,
    "beleg": "tut dann die Perspektive dann eben über das Notebook jeden Morgen um 7 Uhr äh laufen lassen",
    "datei": "notebook.md"
   },
@@ -78,7 +78,7 @@
    "name": "Lakehouse",
    "kantentyp": "setzt-voraus",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 40,
+   "gemeinsame_segmente": 52,
    "beleg": "der Kunde hat einfach ein Direct Lake Modell letztendlich ... hier quasi ein Modell, was nach dem Deployment immer noch auf dem Lake House im Test hängt",
    "datei": "lakehouse.md"
   },
@@ -87,7 +87,7 @@
    "name": "Import Mode",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 9,
    "beleg": "für Importmodelle gibt's ja Deployment Rules, für Direct Lake nicht",
    "datei": "import-mode.md"
   },
@@ -96,7 +96,7 @@
    "name": "Import Mode",
    "kantentyp": "ersetzt",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 7,
+   "gemeinsame_segmente": 9,
    "beleg": "Verbindung für den Bericht von dem Importmodell auf den Direct Lake Modell umgestellt",
    "datei": "import-mode.md"
   },
@@ -105,7 +105,7 @@
    "name": "Composite Models",
    "kantentyp": "teil-von",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 5,
+   "gemeinsame_segmente": 11,
    "beleg": "Direct Lake plus Import, dann eine Art stabiles Composite Modell",
    "datei": "composite-models.md"
   },
@@ -114,48 +114,57 @@
    "name": "DirectQuery",
    "kantentyp": "gegensatz",
    "belastbarkeit": "automatisch extrahiert, Quellenstelle vorhanden",
-   "gemeinsame_segmente": 35,
+   "gemeinsame_segmente": 46,
    "beleg": "glaube ich ja, dass wir da Direct Lake nicht hinbekommen, aber für so ein kleinen Use Case wird's ja Direct Query wahrscheinlich auch tun",
    "datei": "directquery.md"
-  },
-  {
-   "id": "tool:power-bi",
-   "name": "Power BI",
-   "kantentyp": "ko-vorkommen",
-   "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 47,
-   "beleg": "",
-   "datei": "power-bi.md"
   },
   {
    "id": "tool:microsoft-fabric",
    "name": "Microsoft Fabric",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 45,
+   "gemeinsame_segmente": 65,
    "beleg": "",
    "datei": "microsoft-fabric.md"
+  },
+  {
+   "id": "tool:power-bi",
+   "name": "Power BI",
+   "kantentyp": "ko-vorkommen",
+   "belastbarkeit": "Heuristik, gezählt",
+   "gemeinsame_segmente": 61,
+   "beleg": "",
+   "datei": "power-bi.md"
   },
   {
    "id": "tool:sql",
    "name": "SQL",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 31,
+   "gemeinsame_segmente": 51,
    "beleg": "",
    "datei": "sql.md"
   },
   {
-   "id": "topic:performance",
-   "name": "Performance",
+   "id": "topic:refresh",
+   "name": "Refresh",
    "kantentyp": "ko-vorkommen",
    "belastbarkeit": "Heuristik, gezählt",
-   "gemeinsame_segmente": 31,
+   "gemeinsame_segmente": 36,
    "beleg": "",
-   "datei": "performance.md"
+   "datei": "refresh.md"
   }
  ],
  "kernaussagen": [
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.83",
+   "dokument_id": "yt:sR9tv-X0Pd0",
+   "sekunde": 1306,
+   "zeit": "21:46",
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1306s",
+   "aussage": "Eine Semantic View bringt die Semantik wie eine SQL-Tabelle ins Lakehouse und lässt sich über Shortcuts in andere Lakehouses verknüpfen, sodass ein Direct-Lake-Modell darauf zugreifen kann."
+  },
   {
    "typ": "Fakt",
    "dokument": "Daten-WG Life-Update | Fabric Architekturen",
@@ -173,6 +182,15 @@
    "zeit": "25:45",
    "url": "https://www.youtube.com/watch?v=J-lN5JN-F5I&t=1545s",
    "aussage": "Ein Composite Model, das Kennzahlen aus einem zentralen Modell in ein zweites Direct-Lake-Modell uebernehmen soll, laesst sich nicht einfach als ein Direct-Lake-Modell mit zusaetzlichen Importtabellen bauen, sondern erfordert ein Composite Model ueber beide semantischen Modelle."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.77",
+   "dokument_id": "yt:eWfTt93anl4",
+   "sekunde": 3241,
+   "zeit": "54:01",
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3241s",
+   "aussage": "Für Direct-Lake-Modelle mit Lakehouse-Verbindung wurde ein Skript gebaut, das die Verbindung per Suchen und Ersetzen auf eine neue Umgebung umstellt."
   },
   {
    "typ": "Fakt",
@@ -283,6 +301,42 @@
    "aussage": "Für Import-Modelle gibt es in Deployment Pipelines eigene Deployment Rules, für Direct Lake dagegen nicht."
   },
   {
+   "typ": "Meinung",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 2624,
+   "zeit": "43:44",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2624s",
+   "aussage": "Aus Rückmeldungen im Gespräch: Composite Models bringen größeren Overhead mit und können Berichte langsamer machen."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.69",
+   "dokument_id": "yt:r416vanitYw",
+   "sekunde": 2664,
+   "zeit": "44:24",
+   "url": "https://www.youtube.com/watch?v=r416vanitYw&t=2664s",
+   "aussage": "Im Direct-Lake-Modus sind DAX Calculated Columns laut Gespräch (Stand der Aufnahme) nicht möglich."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "BI Thinkers Talk nr.68",
+   "dokument_id": "yt:VD1N68Fhoco",
+   "sekunde": 3491,
+   "zeit": "58:11",
+   "url": "https://www.youtube.com/watch?v=VD1N68Fhoco&t=3491s",
+   "aussage": "In einem Projekt stellt sich die Frage, was bei Direct Lake auf einer F64 mit über eineinhalb Milliarden Zeilen zu tun ist."
+  },
+  {
+   "typ": "Fakt",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 340,
+   "zeit": "05:40",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=340s",
+   "aussage": "Auf dem Direct-Lake-Modell existiert bereits ein Bericht, mit dem eine erste Summen- und Saldenliste getestet wird."
+  },
+  {
    "typ": "Fakt",
    "dokument": "BI Thinkers Talk nr.67",
    "dokument_id": "yt:G8s96sHUHac",
@@ -290,6 +344,15 @@
    "zeit": "18:43",
    "url": "https://www.youtube.com/watch?v=G8s96sHUHac&t=1123s",
    "aussage": "Bei der Migration eines Importmodells zu Direct Lake wurde eine bisher per Power-Query-Abfrage angelegte Measure-Tabelle durch eine Calculated Table mit einer leeren Hilfsspalte ersetzt."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 1220,
+   "zeit": "20:20",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1220s",
+   "aussage": "Beim Umbenennen eines Measures in einem Direct-Lake-Modell wird der Bericht nicht automatisch mitgezogen, was als Direct-Lake-Bug bezeichnet wird."
   },
   {
    "typ": "Fakt",
@@ -308,6 +371,15 @@
    "zeit": "21:25",
    "url": "https://www.youtube.com/watch?v=G8s96sHUHac&t=1285s",
    "aussage": "Ein bestehender Bericht wurde im Live-Connection-Modus aus dem Power-BI-Service heruntergeladen und anschließend über die Datenverbindung von seinem ursprünglichen Importmodell auf ein neu aufgebautes Direct-Lake-Modell mit identischen Measure-Namen umgestellt."
+  },
+  {
+   "typ": "Warnung",
+   "dokument": "Daten-WG Deep Dive Financial Reporting - part 7",
+   "dokument_id": "yt:232JhS9vbQ0",
+   "sekunde": 1381,
+   "zeit": "23:01",
+   "url": "https://www.youtube.com/watch?v=232JhS9vbQ0&t=1381s",
+   "aussage": "Im Direct-Lake-Modell im Web wird die Bearbeitung für andere nicht gesperrt, sodass zwei Personen parallel am Modell arbeiten können."
   },
   {
    "typ": "Fakt",
@@ -463,10 +535,10 @@
   },
   {
    "id": "page:fabric_einsteiger_guide_v1",
-   "titel": "Microsoft Fabric — Einsteiger-Guide",
-   "datum": "2026-08-31",
+   "titel": "Microsoft Fabric End-to-End",
+   "datum": "2026-07-15",
    "abdeckung": "nur-text",
-   "anteil": 0.349,
+   "anteil": 0.343,
    "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html",
    "sprungmarken": [
     {
@@ -476,12 +548,12 @@
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Community%20%C2%B7%20Blogs%2C%20Benchmarks%20%26%20B%C3%BCcher",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Snippet%20%C2%B7%20View%20f%C3%BCr%20Ad-hoc-Analysen",
      "sekunde": null
     },
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Zwei%20Varianten%20%E2%80%94%20wichtig%20seit%202025",
+     "url": "https://datenwgknowledgekitchen.com/fabric_einsteiger_guide_v1.html#:~:text=Wann%20welcher%20Modus%3F",
      "sekunde": null
     }
    ]
@@ -557,6 +629,41 @@
    ]
   },
   {
+   "id": "page:wissensgraph-aus-transkripten",
+   "titel": "Aus 126 Folgen wird ein Wissensgraph",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Warum%20ein%20Graph%20und%20nicht%20noch%20eine%20Suche%3F",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/wissensgraph-aus-transkripten.html#:~:text=Was%20die%20Heuristik%20schon%20kann%2C%20bevor%20ein%20Modell%20dran%20ist",
+     "sekunde": null
+    }
+   ]
+  },
+  {
+   "id": "page:fabric-alchemie-post",
+   "titel": "Fabric Alchemie: Fabric lernen, indem man es zusammenbraut",
+   "datum": "2026-10-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.167,
+   "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/fabric-alchemie-post.html#:~:text=Vom%20Spiel%20zur%20echten%20Plattform",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:pOJpXxsfUt0",
    "titel": "BI Thinkers Talk n.73",
    "datum": "2026-02-01",
@@ -578,6 +685,31 @@
      "label": "38:59",
      "url": "https://www.youtube.com/watch?v=pOJpXxsfUt0&t=2339s",
      "sekunde": 2339
+    }
+   ]
+  },
+  {
+   "id": "page:crm-fabric-apps",
+   "titel": "Ein CRM bauen mit Fabric Apps, inklusive MCP für Claude",
+   "datum": "2026-12-06",
+   "abdeckung": "nur-text",
+   "anteil": 0.158,
+   "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Die%20Daten%20liegen%20in%20Fabric",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/crm-fabric-apps/?lang=de#:~:text=Claude%20arbeitet%20mit",
+     "sekunde": null
     }
    ]
   },
@@ -760,7 +892,7 @@
    "id": "yt:232JhS9vbQ0",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 7",
    "datum": "2025-09-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.081,
    "url": "https://www.youtube.com/watch?v=232JhS9vbQ0",
    "sprungmarken": [
@@ -785,7 +917,7 @@
    "id": "yt:r416vanitYw",
    "titel": "BI Thinkers Talk nr.69",
    "datum": "2025-11-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.07,
    "url": "https://www.youtube.com/watch?v=r416vanitYw",
    "sprungmarken": [
@@ -862,6 +994,31 @@
    ]
   },
   {
+   "id": "page:power_bi_einsteiger_guide_v4",
+   "titel": "Power BI von A bis Z",
+   "datum": "2026-05-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.052,
+   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Direct%20Lake%20%28Fabric%29%20%E2%80%94%20zwei%20Varianten",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Neu%20rund%20um%20Direct%20Lake%20und%20DirectQuery%20%28Stand%20November%202026%29",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Lizenzen%2C%20Kapazit%C3%A4t%20und%20Storage%20Modes%20in%20der%20Praxis",
+     "sekunde": null
+    }
+   ]
+  },
+  {
    "id": "yt:9TsHkV8sIRo",
    "titel": "Fabric & Power BI Quarterly · 2025 Q4",
    "datum": "",
@@ -878,6 +1035,26 @@
      "label": "25:36",
      "url": "https://www.youtube.com/watch?v=9TsHkV8sIRo&t=1536s",
      "sekunde": 1536
+    }
+   ]
+  },
+  {
+   "id": "page:databash-2026",
+   "titel": "A Playbook for Generating IBCS-Inspired Reproducible Fabric Apps",
+   "datum": "2026-12-05",
+   "abdeckung": "nur-text",
+   "anteil": 0.047,
+   "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de",
+   "sprungmarken": [
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Drei%20Seiten%2C%2016%20Kacheln%2C%20ein%20Semantikmodell",
+     "sekunde": null
+    },
+    {
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/talks/databash-2026/?lang=de#:~:text=Das%20Modell%20beantwortet%20die%20Fragen.%20Die%20App%20zeichnet%20sie%20nur.",
+     "sekunde": null
     }
    ]
   },
@@ -902,26 +1079,31 @@
    ]
   },
   {
-   "id": "page:power_bi_einsteiger_guide_v4",
-   "titel": "Power BI von A bis Z — Einsteiger-Guide (End-to-End)",
-   "datum": "2026-08-31",
+   "id": "page:fabscan_en",
+   "titel": "fabscan · Governance checks for Fabric Apps",
+   "datum": "2026-12-01",
    "abdeckung": "nur-text",
-   "anteil": 0.031,
-   "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan_en.html",
    "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Fabric%20vs.%20klassisches%20Power%20BI",
+     "url": "https://datenwgknowledgekitchen.com/fabscan_en.html#:~:text=Where%20do%20the%20model%27s%20numbers%20come%20from%3F",
      "sekunde": null
-    },
+    }
+   ]
+  },
+  {
+   "id": "page:fabscan",
+   "titel": "fabscan: Governance-Prüfung für Fabric Apps",
+   "datum": "2026-12-01",
+   "abdeckung": "nur-text",
+   "anteil": 0.034,
+   "url": "https://datenwgknowledgekitchen.com/fabscan.html",
+   "sprungmarken": [
     {
      "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Soll%20man%20von%20Power%20BI%20Premium%20auf%20Fabric%20umstellen%3F",
-     "sekunde": null
-    },
-    {
-     "label": "Abschnitt",
-     "url": "https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Direct%20Lake%20%28Fabric%29",
+     "url": "https://datenwgknowledgekitchen.com/fabscan.html#:~:text=Woher%20kommen%20die%20Zahlen%20des%20Modells%3F",
      "sekunde": null
     }
    ]
@@ -945,7 +1127,7 @@
    "id": "yt:PW6MP-SDmRk",
    "titel": "Fabric & Power BI Quarterly · 2026-3",
    "datum": "",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.029,
    "url": "https://www.youtube.com/watch?v=PW6MP-SDmRk",
    "sprungmarken": [
@@ -960,7 +1142,7 @@
    "id": "yt:9VX4-lLa0EI",
    "titel": "BI Thinkers Talk nr.63",
    "datum": "2025-06-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.028,
    "url": "https://www.youtube.com/watch?v=9VX4-lLa0EI",
    "sprungmarken": [
@@ -975,7 +1157,7 @@
    "id": "yt:UnW4wHhw_IY",
    "titel": "Daten-WG Deep Dive Financial Reporting pt.4",
    "datum": "2025-05-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.028,
    "url": "https://www.youtube.com/watch?v=UnW4wHhw_IY",
    "sprungmarken": [
@@ -998,6 +1180,21 @@
      "label": "09:01",
      "url": "https://www.youtube.com/watch?v=TYp5xCAU2AU&t=541s",
      "sekunde": 541
+    }
+   ]
+  },
+  {
+   "id": "yt:sR9tv-X0Pd0",
+   "titel": "BI Thinkers Talk nr.83",
+   "datum": "2026-10-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.026,
+   "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0",
+   "sprungmarken": [
+    {
+     "label": "21:19",
+     "url": "https://www.youtube.com/watch?v=sR9tv-X0Pd0&t=1279s",
+     "sekunde": 1279
     }
    ]
   },
@@ -1035,7 +1232,7 @@
    "id": "yt:VD1N68Fhoco",
    "titel": "BI Thinkers Talk nr.68",
    "datum": "2025-10-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.025,
    "url": "https://www.youtube.com/watch?v=VD1N68Fhoco",
    "sprungmarken": [
@@ -1047,10 +1244,25 @@
    ]
   },
   {
+   "id": "yt:eWfTt93anl4",
+   "titel": "BI Thinkers Talk nr.77",
+   "datum": "2026-05-01",
+   "abdeckung": "kernaussagen+zeitstempel",
+   "anteil": 0.024,
+   "url": "https://www.youtube.com/watch?v=eWfTt93anl4",
+   "sprungmarken": [
+    {
+     "label": "53:05",
+     "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3185s",
+     "sekunde": 3185
+    }
+   ]
+  },
+  {
    "id": "yt:iymmxuXHh44",
    "titel": "Daten-WG Deep Dive Financial Reporting - part 5",
    "datum": "2025-07-01",
-   "abdeckung": "nur-zeitstempel",
+   "abdeckung": "kernaussagen+zeitstempel",
    "anteil": 0.024,
    "url": "https://www.youtube.com/watch?v=iymmxuXHh44",
    "sprungmarken": [
@@ -1062,17 +1274,17 @@
    ]
   },
   {
-   "id": "yt:eWfTt93anl4",
-   "titel": "BI Thinkers Talk nr.77",
-   "datum": "",
-   "abdeckung": "nur-zeitstempel",
-   "anteil": 0.024,
-   "url": "https://www.youtube.com/watch?v=eWfTt93anl4",
+   "id": "page:powerbi_praxis_pfad",
+   "titel": "Dein erstes Dashboard",
+   "datum": "2026-09-15",
+   "abdeckung": "nur-text",
+   "anteil": 0.019,
+   "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html",
    "sprungmarken": [
     {
-     "label": "53:05",
-     "url": "https://www.youtube.com/watch?v=eWfTt93anl4&t=3185s",
-     "sekunde": 3185
+     "label": "Abschnitt",
+     "url": "https://datenwgknowledgekitchen.com/powerbi_praxis_pfad.html#:~:text=%E2%9C%85%20Kontrollpunkt",
+     "sekunde": null
     }
    ]
   },
@@ -1090,6 +1302,15 @@
      "sekunde": 2745
     }
    ]
+  },
+  {
+   "id": "yt:u5JMKAM8GB0",
+   "titel": "#013 · Import, DirectQuery, Direct Lake oder Dual Mode - was ist eigentlich was?",
+   "datum": "2026-09-01",
+   "abdeckung": "nur-metadaten",
+   "anteil": 0.0,
+   "url": "https://www.youtube.com/watch?v=u5JMKAM8GB0",
+   "sprungmarken": []
   }
  ],
  "hinweise": [

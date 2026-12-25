@@ -2,12 +2,12 @@
 id: "topic:data-vault"
 name: "Data Vault"
 typ: thema
-stand: "2026-09-15"
-build: "20260915-2009"
+stand: "2026-12-22"
+build: "20261222-1840"
 zitieren_als: "Daten-WG, <Dokumenttitel>, <mm:ss>, <url>"
 dokumente: 3
-kernaussagen: 23
-mit_kernaussagen: 3
+kernaussagen: 26
+mit_kernaussagen: 6
 url: "https://datenwgknowledgekitchen.com/wissensgraph/thema/data-vault.html"
 canonical: "https://datenwgknowledgekitchen.com/wissensgraph/thema/data-vault.html"
 markdown: "https://datenwgknowledgekitchen.com/wissensgraph/library/data-vault.md"
@@ -30,11 +30,12 @@ Datavault, Hub, Satellite
 
 | Thema | Beziehung (Lesart) | Belastbarkeit | Zitat und Quelle | Gemeinsame Segmente |
 | --- | --- | --- | --- | --- |
-| [Datenmodellierung](datenmodellierung.md) | Data Vault teil-von Datenmodellierung | automatisch extrahiert, Quellenstelle vorhanden | „Data W ist z.B. auch so eine entsprechende Modellierungsmethode... eine der Art, wie man erstmal Daten vormodellieren kann“ (BI Thinkers Talk - Data Modelling - Fabric Data Days Edition, 2025-11) | 0 |
+| [Datenmodellierung](datenmodellierung.md) | Data Vault teil-von Datenmodellierung | automatisch extrahiert, Quellenstelle vorhanden | „Data W ist z.B. auch so eine entsprechende Modellierungsmethode... eine der Art, wie man erstmal Daten vormodellieren kann“ (BI Thinkers Talk - Data Modelling - Fabric Data Days Edition, 2025-11) | 3 |
 | [Warehouse](warehouse.md) | Data Vault teil-von Warehouse | automatisch extrahiert, Quellenstelle vorhanden | „Data Volt ist das Data Warehouse, wo wirklich Warehousing und Delivery komplett werden“ (Mythos Data Vault und richtig große Modelle, 2025-07) | 4 |
-| [Sternschema](sternschema.md) | Data Vault gegensatz Sternschema | automatisch extrahiert, Quellenstelle vorhanden | „was ist ein Sternschema überhaupt für die Enduser ... Data World ist ja jetzt nicht unbedingt ein Modell“ (Mythos Data Vault und richtig große Modelle, 2025-07) | 0 |
-| [Performance](performance.md) | Data Vault und Performance im selben Segment | Heuristik, gezählt |  | 4 |
-| [Power BI](power-bi.md) | Data Vault und Power BI im selben Segment | Heuristik, gezählt |  | 3 |
+| [Sternschema](sternschema.md) | Data Vault gegensatz Sternschema | automatisch extrahiert, Quellenstelle vorhanden | „was ist ein Sternschema überhaupt für die Enduser ... Data World ist ja jetzt nicht unbedingt ein Modell“ (Mythos Data Vault und richtig große Modelle, 2025-07) | 3 |
+| [Performance](performance.md) | Data Vault und Performance im selben Segment | Heuristik, gezählt |  | 5 |
+| [Power BI](power-bi.md) | Data Vault und Power BI im selben Segment | Heuristik, gezählt |  | 4 |
+| [Reporting](reporting.md) | Data Vault und Reporting im selben Segment | Heuristik, gezählt |  | 3 |
 
 ## Kernaussagen
 
@@ -45,6 +46,8 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Fakt | 27 Jahre in 10 Minuten - Peter Gluchowski beim Daten-WG Offsite | 2026-05 | 08:08 | auf die Sekunde | Größere Unternehmen setzen auf der Ebene des Kern-Data-Warehouse heute häufig entweder auf normalisierte Datenhaltung oder auf Data Vault. | [▶](https://www.youtube.com/watch?v=dKA-38gRD8Q&t=488s) |
 | Meinung | 27 Jahre in 10 Minuten - Peter Gluchowski beim Daten-WG Offsite | 2026-05 | 08:12 | Abschnittsanfang | Data Vault bietet gegenüber klassischen Cube-Strukturen laut Peter Gluchowski eine deutlich höhere Änderungsflexibilität. | [▶](https://www.youtube.com/watch?v=dKA-38gRD8Q&t=492s) |
 | Fakt | 27 Jahre in 10 Minuten - Peter Gluchowski beim Daten-WG Offsite | 2026-05 | 08:23 | auf die Sekunde | Data Vault ist als Konzept bereits rund 25 Jahre alt, hat sich in Europa aber erst seit etwa zehn Jahren verbreitet. | [▶](https://www.youtube.com/watch?v=dKA-38gRD8Q&t=503s) |
+| Meinung | Daten-WG 2026 Lineup | 2026-05 | 24:16 | auf die Sekunde | Data Vault gilt als effizientes Verfahren, das man eigentlich automatisieren muss, um es zu nutzen; Artur selbst setzt es nur sehr selten ein. | [▶](https://www.youtube.com/watch?v=AX7b8_aNekw&t=1456s) |
+| Fakt | BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN] | 2025-12 | 09:16 | auf die Sekunde | Im Data Vault enthalten Hubs die Geschäftsschlüssel, Links verbinden sie über Transaktionen, und Satelliten tragen zusätzliche Informationen. | [▶](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=556s) |
 | Fakt | BI Thinkers Talk - Data Modelling - Fabric Data Days Edition | 2025-11 | 09:17 | auf die Sekunde | Data Vault ist eine Modellierungsmethode für die mittlere Datenschicht, die auf Hubs für Business Keys, Links für Beziehungen und Satelliten für zusätzliche Attribute aufbaut. | [▶](https://www.youtube.com/watch?v=mUALlPmGcEk&t=557s) |
 | Meinung | Mythos Data Vault und richtig große Modelle | 2025-07 | 02:52 | auf die Sekunde | Data Vault ist laut Volker Nürnberg weit weg von den Endanwendern und keine Modellierungsstruktur, mit der Nutzer selbst arbeiten sollen. | [▶](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=172s) |
 | Empfehlung | Mythos Data Vault und richtig große Modelle | 2025-07 | 03:01 | auf die Sekunde | Nutzer sollen laut Volker Nürnberg niemals direkt auf die Data-Vault-Modellierungsstruktur zugreifen. | [▶](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=181s) |
@@ -65,14 +68,15 @@ Alle Aussagen sind automatisch aus dem Transkript extrahiert und nicht redaktion
 | Empfehlung | Mythos Data Vault und richtig große Modelle | 2025-07 | 29:36 | auf die Sekunde | Dateningenieure sollen laut Volker Nürnberg keinen Code mehr schreiben, der selbst etwas tut, sondern nur noch Code, der Code generiert und mit Metadaten arbeitet. | [▶](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=1776s) |
 | Fakt | Mythos Data Vault und richtig große Modelle | 2025-07 | 30:59 | auf die Sekunde | Volker Nürnberg arbeitet seit 2005 ausschließlich mit Data Warehouses und kam in den frühen 2010er-Jahren zu Data Vault. | [▶](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=1859s) |
 | Fakt | Mythos Data Vault und richtig große Modelle | 2025-07 | 31:12 | auf die Sekunde | Es gibt weltweit nur sechs von Dan Linstedt, dem Erfinder der Methodik, zertifizierte Data-Vault-Trainer, zu denen Volker Nürnberg seit 2018 zählt. | [▶](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=1872s) |
+| Meinung | Daten-WG Deep Dive Financial Reporting pt.4 | 2025-05 | 09:19 | auf die Sekunde | Eine alternative Modellierung statt der Medaillon-Architektur (im Transkript als Data bezeichnet) wird nicht empfohlen, solange keine dafür geeigneten Tools existieren; Medaillon ist greifbarer. | [▶](https://www.youtube.com/watch?v=UnW4wHhw_IY&t=559s) |
 
 ## Dokumente
 
 | Dokument | Datum | Abdeckung | Sprungmarken |
 | --- | --- | --- | --- |
 | [Mythos Data Vault und richtig große Modelle](https://www.youtube.com/watch?v=rrCi0lnGrCg) | 2025-07-01 | kernaussagen+zeitstempel | [07:44](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=464s) · [09:20](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=560s) · [12:07](https://www.youtube.com/watch?v=rrCi0lnGrCg&t=727s) |
-| [BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]](https://www.youtube.com/watch?v=uxYFqwe_Wiw) | 2025-12-01 | nur-zeitstempel | [07:38](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=458s) · [09:09](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=549s) · [10:41](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=641s) |
-| [Power BI von A bis Z — Einsteiger-Guide (End-to-End)](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-08-31 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Star%20vor%20Snowflake) |
+| [BI Thinkers Talk - Data Modeling - Fabric Data Days Edition [EN]](https://www.youtube.com/watch?v=uxYFqwe_Wiw) | 2025-12-01 | kernaussagen+zeitstempel | [07:38](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=458s) · [09:09](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=549s) · [10:41](https://www.youtube.com/watch?v=uxYFqwe_Wiw&t=641s) |
+| [Power BI von A bis Z](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html) | 2026-05-15 | nur-text | [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Star%20vor%20Snowflake) · [Abschnitt](https://datenwgknowledgekitchen.com/power_bi_einsteiger_guide_v4.html#:~:text=Weiter%20vertiefen%20%C2%B7%20Stern-Schema%2C%20Rollen-Dimensionen%2C%20Granularit%C3%A4t) |
 
 ## Hinweise
 
