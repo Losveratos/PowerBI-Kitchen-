@@ -16,91 +16,85 @@ Der Blick richtet sich auf Deutschland, Österreich und die Schweiz, Stichtag is
 
 **Transparenz vorab** Diese Prognosen stammen von KI-Modellen, nicht aus einer Umfrage unter Menschen. Alle Prozentwerte sind Einschätzungen und keine gemessenen Wahrscheinlichkeiten. Auch Auswertung und Text sind mit Claude entstanden. Wie genau, steht unter [Methodik](#methodik).
 
-## Wo zwei Modelle übereinstimmen
+## Das Ergebnis auf einen Blick
 
-Bewertet haben 20 Claude-Agenten und, getrennt davon, GPT-6.3 Astra von OpenAI. Beide sind sich in der Richtung einig. Astra legt sich meist stärker fest.
-
-***Abbildung 1.** Geschätzte Wahrscheinlichkeit bis Ende 2027. Ein grüner Balken statt eines Punkts zeigt: Die Aussage fasst mehrere Einzelaussagen mit verschiedenen Werten zusammen. Beide Modelle haben nicht immer denselben Wortlaut bewertet.*
-
-Claude, Mittel aus 20 Agenten GPT-6.3 Astra
+***Abbildung 1.** Geschätzte Wahrscheinlichkeit, dass die Aussage bis Ende 2027 zutrifft, auf 5 Prozentpunkte gerundet. Wie die Werte zustande kommen, steht im [Anhang](#modelle).*
 
 Das kommt
 
-Fachbereiche bauen ihre eigene KI
+Fachbereiche bauen ihre eigene KI **90 %**
 
-KI wird für Unternehmen teurer, obwohl Tokens billiger werden
+KI wird für Unternehmen teurer, obwohl Tokens billiger werden **85 %**
 
-KI schreibt einen Großteil von Code und Kennzahlendefinitionen
+KI schreibt einen Großteil von Code und Kennzahlendefinitionen **75 %**
 
-Sicherheitsvorfälle mit Agenten und Plattformen werden öffentlich
+Sicherheitsvorfälle mit Agenten und Plattformen werden öffentlich **85 %**
 
-Der AI-Act-Termin hält, aber viele sind nicht fertig
+Der AI-Act-Termin hält, aber viele sind nicht fertig **80 %**
 
 Das verändert die Arbeit
 
-Agenten werden eine zentrale Nutzergruppe
+Agenten werden eine zentrale Nutzergruppe **30 %**
 
-KI-Modelle bewältigen sehr lange Aufgaben
+KI-Modelle bewältigen sehr lange Aufgaben **55 %**
 
-Die Abhängigkeit von Anbietern wandert
+Die Abhängigkeit von Anbietern wandert **80 %**
 
-BI-Rollen spalten sich
+BI-Rollen spalten sich **75 %**
 
-Agenten-Schnittstellen werden Standard
+Firmenwissen wird maschinenlesbar **80 %**
 
 Das bleibt
 
-Dashboards sind nicht tot
+Dashboards sind nicht tot **85 %**
 
-Excel bleibt das meistgenutzte Werkzeug
+Excel bleibt das meistgenutzte Werkzeug **95 %**
 
-Bestehende Plattformen werden erweitert statt ersetzt
+Bestehende Plattformen werden erweitert statt ersetzt **90 %**
 
-Der Mensch gibt frei und trägt die Verantwortung
+Der Mensch gibt frei und trägt die Verantwortung **90 %**
 
-Schlechte Daten bleiben die Hauptbremse
-
-0 %50 %100 %
+Schlechte Daten bleiben die Hauptbremse **90 %**
 
 ## Das kommt
 
-Fünf Entwicklungen, die beide Modelle für wahrscheinlich halten.
+Fünf Entwicklungen, mit denen Data- und BI-Teams rechnen sollten.
 
-1. ### Fachbereiche bauen ihre eigene KI Kleine Apps, Auswertungen und Automatisierungen entstehen im Vertrieb, im Einkauf und im Controlling, oft bevor die IT davon erfährt. Ein Prototyp ist oft fertig, bevor das IT-Ticket bearbeitet ist. **Einordnung** Schon heute nutzen 29,1 % der beruflichen KI-Anwender in Deutschland auch Werkzeuge, die der Arbeitgeber nicht gestellt hat. Das IW rät von reinen Verboten ab und setzt auf Kompetenz und klare Regeln. [[2]](#q2) Claude 82 %Astra 96 %
-2. ### KI wird für Unternehmen teurer, obwohl Tokens billiger werden Agenten laufen länger, wiederholen Schritte und prüfen sich gegenseitig. Dazu kommen neue Preismodelle der Anbieter. Budgets und harte Limits je Agent oder Fachbereich werden normal. **Einordnung** In einer Gartner-Umfrage lagen 47 % der Organisationen 2026 über ihrem ursprünglichen KI-Budget [[4]](#q4). Erst 42 % der befragten Finanzvorstände deutscher Großunternehmen können ihre KI-Ausgaben überhaupt beziffern [[3]](#q3). Claude 85 %Astra 88 %
-3. ### KI schreibt einen Großteil von Code und Kennzahlendefinitionen SQL, Datenmodelle und Semantik entstehen als KI-Entwurf. Der Engpass wandert vom Schreiben zum Prüfen. Automatische Tests und Governance-Checks gehören deshalb in den Deployment-Prozess. **Einordnung** Warum Prüfen nötig bleibt: Im Data Agent Benchmark löst das beste Modell 57 % der Datenfragen im ersten Versuch [[12]](#q12). Claude 62 bis 85 %Astra 74 %
-4. ### Sicherheitsvorfälle mit Agenten und Plattformen werden öffentlich Zu weite Rechte führen zu gelöschten Daten, Ausfällen oder Datenabfluss. Auch ein gekaperter Zugang, der mehrere Firmen zugleich trifft, ist realistisch: Hier liegen die Schätzungen bei 42 bis 50 % (Claude) und 68 % (Astra). **Einordnung** ENISA beschreibt für 2025 Angriffe mit gestohlenen OAuth-Tokens auf Cloud-Umgebungen und sieht KI-Anwendungen zunehmend selbst als Ziel, besonders wenn sie auf Dateien und Zugangsdaten zugreifen. [[14]](#q14) Claude 72 bis 79 %Astra 91 %
-5. ### Der AI-Act-Termin hält, aber viele sind nicht fertig Ab dem 2. Dezember 2027 gelten die Pflichten für eigenständige Hochrisiko-KI, zum Beispiel beim Bewerten von Bewerbungen oder Kreditwürdigkeit. Die Verschiebung wurde vielerorts als Pause verstanden. **Einordnung** Die Termine stehen fest: 2. Dezember 2027 für Anhang III, 2. August 2028 für KI in Produkten nach Anhang I [[7]](#q7). Die Schweiz ist kein EU-Mitglied und muss gesondert betrachtet werden. Claude 76 %Astra 81 %
+1. ### Fachbereiche bauen ihre eigene KI Kleine Apps, Auswertungen und Automatisierungen entstehen im Vertrieb, im Einkauf und im Controlling, oft bevor die IT davon erfährt. Ein Prototyp ist oft fertig, bevor das IT-Ticket bearbeitet ist. **Einordnung** Schon heute nutzen 29,1 % der beruflichen KI-Anwender in Deutschland auch Werkzeuge, die der Arbeitgeber nicht gestellt hat. Das IW rät von reinen Verboten ab und setzt auf Kompetenz und klare Regeln. [[2]](#q2) Geschätzte Wahrscheinlichkeit: rund 90 %
+2. ### KI wird für Unternehmen teurer, obwohl Tokens billiger werden Agenten laufen länger, wiederholen Schritte und prüfen sich gegenseitig. Dazu kommen neue Preismodelle der Anbieter. Budgets und harte Limits je Agent oder Fachbereich werden normal. **Einordnung** In einer Gartner-Umfrage lagen 47 % der Organisationen 2026 über ihrem ursprünglichen KI-Budget [[4]](#q4). Erst 42 % der befragten Finanzvorstände deutscher Großunternehmen können ihre KI-Ausgaben überhaupt beziffern [[3]](#q3). Geschätzte Wahrscheinlichkeit: rund 85 %
+3. ### KI schreibt einen Großteil von Code und Kennzahlendefinitionen SQL, Datenmodelle und Semantik entstehen als KI-Entwurf. Der Engpass wandert vom Schreiben zum Prüfen. Automatische Tests und Governance-Checks gehören deshalb in den Deployment-Prozess. **Einordnung** Warum Prüfen nötig bleibt: Im Data Agent Benchmark löst das beste Modell 57 % der Datenfragen im ersten Versuch [[12]](#q12). Geschätzte Wahrscheinlichkeit: rund 75 %
+4. ### Sicherheitsvorfälle mit Agenten und Plattformen werden öffentlich Zu weite Rechte führen zu gelöschten Daten, Ausfällen oder Datenabfluss. Auch ein gekaperter Zugang, der mehrere Firmen zugleich trifft, ist realistisch: Dafür liegt die Schätzung bei rund 55 %. **Einordnung** ENISA beschreibt für 2025 Angriffe mit gestohlenen OAuth-Tokens auf Cloud-Umgebungen und sieht KI-Anwendungen zunehmend selbst als Ziel, besonders wenn sie auf Dateien und Zugangsdaten zugreifen. [[14]](#q14) Geschätzte Wahrscheinlichkeit: rund 85 %
+5. ### Der AI-Act-Termin hält, aber viele sind nicht fertig Ab dem 2. Dezember 2027 gelten die Pflichten für eigenständige Hochrisiko-KI, zum Beispiel beim Bewerten von Bewerbungen oder Kreditwürdigkeit. Die Verschiebung wurde vielerorts als Pause verstanden. **Einordnung** Die Termine stehen fest: 2. Dezember 2027 für Anhang III, 2. August 2028 für KI in Produkten nach Anhang I [[7]](#q7). Die Schweiz ist kein EU-Mitglied und muss gesondert betrachtet werden. Geschätzte Wahrscheinlichkeit: rund 80 %
 
 ## Das verändert die Arbeit
 
 Hier zählt die Wirkung. Manches davon ist 2027 noch eher unwahrscheinlich, würde den Alltag in Data-Teams aber deutlich verschieben.
 
-1. ### Agenten werden eine zentrale Nutzergruppe In fortgeschrittenen Teams erledigen Agenten mehr analytische Aufgaben als klassische Dashboard-Abläufe. Dann zählen klare Definitionen und Schnittstellen mehr als das nächste Visual. Wahrscheinlich ist das 2027 noch nicht in der Breite, aber die Folgen wären groß. **Einordnung** Rund ein Drittel der Organisationen (34 %) hat laut Gartner Agenten produktiv im Einsatz [[5]](#q5). Bewertet wurde eine frühere Fassung, die nur Abfragen zählte. Claude 29 %Astra 34 %
-2. ### KI-Modelle bewältigen sehr lange Aufgaben Eine unabhängige Stelle weist für mindestens ein Modell nach, dass es Aufgaben mit über 100 Stunden menschlicher Arbeitszeit in der Hälfte der Fälle löst. Die Rolle des Menschen verschiebt sich zu Auftrag und Abnahme. **Einordnung** METR misst bis zu 27 Stunden und eine Verdopplung etwa alle 3,6 Monate, warnt aber selbst vor großer Unsicherheit [[6]](#q6). Es ist ein Testergebnis, kein Beleg für zuverlässigen Betrieb. Claude 55 %Astra 57 %
-3. ### Die Abhängigkeit von Anbietern wandert Offene Tabellenformate lösen das alte Problem. Das neue steckt in Katalog, Berechtigungen und Semantik. Wer dort nicht exportieren kann, sitzt trotz offener Dateien fest. **Einordnung** Im November 2026 stellten Snowflake und Databricks kurz nacheinander eigene Ontologie-Produkte vor. [[5]](#q5) Claude 71 %Astra 87 %
-4. ### BI-Rollen spalten sich Reiner Report-Bau verliert an Wert, Modellierung plus Fachwissen gewinnt. Für Einsteiger wird es enger, weil genau die Aufgaben wegfallen, an denen man das Prüfen lernt. **Einordnung** Einstiegsstellen in Deutschland lagen im Juli 2026 um 46 % unter 2019. Indeed sieht die Ursache aber vor allem in der Konjunktur, ein KI-Effekt ist bisher nicht belegt. [[13]](#q13) Claude 61 bis 71 %Astra 86 %
-5. ### Firmenwissen wird maschinenlesbar Standards, Definitionen und Regeln werden so geschrieben, dass Menschen und Agenten sie anwenden können. Diese Ergänzung stammt von Astra, das ihr 78 % gibt. Eigene Agenten-Schnittstellen als Standard für neue Datenprodukte brauchen länger: Dort kommen beide Modelle auf 38 %. **Einordnung** Wie viel Struktur bringt, zeigt ein Test von dbt Labs: Drei zusätzliche Datenmodelle hoben die Trefferquote von KI-geschriebenem SQL von rund 65 auf 84 bis 90 % [[11]](#q11). Der Test umfasst nur 11 Fragen und kommt von einem Anbieter. Claude 38 %Astra 38 %
+1. ### Agenten werden eine zentrale Nutzergruppe In fortgeschrittenen Teams erledigen Agenten mehr analytische Aufgaben als klassische Dashboard-Abläufe. Dann zählen klare Definitionen und Schnittstellen mehr als das nächste Visual. Wahrscheinlich ist das 2027 noch nicht in der Breite, aber die Folgen wären groß. **Einordnung** Rund ein Drittel der Organisationen (34 %) hat laut Gartner Agenten produktiv im Einsatz [[5]](#q5). Geschätzte Wahrscheinlichkeit: rund 30 %
+2. ### KI-Modelle bewältigen sehr lange Aufgaben Eine unabhängige Stelle weist für mindestens ein Modell nach, dass es Aufgaben mit über 100 Stunden menschlicher Arbeitszeit in der Hälfte der Fälle löst. Die Rolle des Menschen verschiebt sich zu Auftrag und Abnahme. **Einordnung** METR misst bis zu 27 Stunden und eine Verdopplung etwa alle 3,6 Monate, warnt aber selbst vor großer Unsicherheit [[6]](#q6). Es ist ein Testergebnis, kein Beleg für zuverlässigen Betrieb. Geschätzte Wahrscheinlichkeit: rund 55 %
+3. ### Die Abhängigkeit von Anbietern wandert Offene Tabellenformate lösen das alte Problem. Das neue steckt in Katalog, Berechtigungen und Semantik. Wer dort nicht exportieren kann, sitzt trotz offener Dateien fest. **Einordnung** Im November 2026 stellten Snowflake und Databricks kurz nacheinander eigene Ontologie-Produkte vor. [[5]](#q5) Geschätzte Wahrscheinlichkeit: rund 80 %
+4. ### BI-Rollen spalten sich Reiner Report-Bau verliert an Wert, Modellierung plus Fachwissen gewinnt. Für Einsteiger wird es enger, weil genau die Aufgaben wegfallen, an denen man das Prüfen lernt. **Einordnung** Einstiegsstellen in Deutschland lagen im Juli 2026 um 46 % unter 2019. Indeed sieht die Ursache aber vor allem in der Konjunktur, ein KI-Effekt ist bisher nicht belegt. [[13]](#q13) Geschätzte Wahrscheinlichkeit: rund 75 %
+5. ### Firmenwissen wird maschinenlesbar Standards, Definitionen und Regeln werden so geschrieben, dass Menschen und Agenten sie anwenden können. Eigene Agenten-Schnittstellen als Standard für neue Datenprodukte brauchen länger, dafür liegt die Schätzung nur bei rund 40 %. **Einordnung** Wie viel Struktur bringt, zeigt ein Test von dbt Labs: Drei zusätzliche Datenmodelle hoben die Trefferquote von KI-geschriebenem SQL von rund 65 auf 84 bis 90 % [[11]](#q11). Der Test umfasst nur 11 Fragen und kommt von einem Anbieter. Geschätzte Wahrscheinlichkeit: rund 80 %
 
 ## Das bleibt
 
 Fünf Dinge, auf die du planen kannst, auch wenn der eine oder andere Vortrag das Gegenteil behauptet.
 
-1. ### Dashboards sind nicht tot Es entstehen weniger neue Standardseiten, aber Vorstands-, Finanz- und Pflichtberichte bleiben fest und geprüft. Chat beantwortet die schnelle Frage dazwischen. Wer eine Zahl vor Bank, Prüfer oder Aufsichtsrat vertreten muss, braucht jedes Mal dieselbe. **Einordnung** Auch Microsoft räumt gerade um: Der eigenständige Power-BI-Copilot endet am 15. Januar 2027, der Copilot im Bericht bleibt [[10]](#q10). Dass Dashboards überleben, ist trotzdem eine Einschätzung und keine Messung. Claude 76 %Astra 96 %
-2. ### Excel bleibt das meistgenutzte Werkzeug Im Controlling und im Mittelstand führt weiter kein Weg an Excel vorbei. Neu ist nur, wer die Formeln schreibt. Damit steigt auch die Zahl der Dateien, die niemand geprüft hat. **Einordnung** Reine Einschätzung der Modelle. Eine belastbare aktuelle Nutzungsstatistik haben wir nicht gefunden. Claude 94 %Astra 98 %
-3. ### Bestehende Plattformen werden erweitert statt ersetzt SAP BW, Power BI und die großen US-Clouds werden verlängert, ergänzt oder neu verhandelt. Der große Wechsel bleibt selten, weil der Umbau teurer ist als die Lizenz. **Einordnung** Die reguläre Wartung von SAP BW 7.5 endet 2027, eine Verlängerung reicht bis 2030 [[9]](#q9). Datensouveränität steigt im BARC-Ranking neu auf Platz 8 ein [[8]](#q8). Claude 80 bis 91 %Astra 92 %
-4. ### Der Mensch gibt frei und trägt die Verantwortung Buchungen, Schreibzugriffe auf Kernsysteme und wichtige Entscheidungen laufen nicht vollautonom. Für Kennzahlen bleibt der Fachbereich verantwortlich, egal wer den Code geschrieben hat. **Einordnung** Laut den neuen IDW-Hinweisen steigen die Anforderungen an interne Kontrollen, je selbstständiger eine KI arbeitet. Einmal testen reicht bei KI-Kontrollen nicht ohne Weiteres. [[15]](#q15) Claude 88 bis 95 %Astra 88 %
-5. ### Schlechte Daten bleiben die Hauptbremse Stammdaten sind lückenhaft, und „Umsatz“ bedeutet im Vertrieb etwas anderes als im Finanzbereich. Bessere Modelle machen dieses Problem sichtbarer, lösen es aber nicht. **Einordnung** Datenqualität ist im BARC Trend Monitor 2027 das wichtigste Thema, Agentic AI steht auf Platz 10 [[8]](#q8). Unter den Unternehmen ohne KI nennen 41 % Daten als Hindernis, fehlendes Wissen mit 65 % aber noch häufiger [[1]](#q1). Claude 78 bis 88 %Astra 96 %
+1. ### Dashboards sind nicht tot Es entstehen weniger neue Standardseiten, aber Vorstands-, Finanz- und Pflichtberichte bleiben fest und geprüft. Chat beantwortet die schnelle Frage dazwischen. Wer eine Zahl vor Bank, Prüfer oder Aufsichtsrat vertreten muss, braucht jedes Mal dieselbe. **Einordnung** Auch Microsoft räumt gerade um: Der eigenständige Power-BI-Copilot endet am 15. Januar 2027, der Copilot im Bericht bleibt [[10]](#q10). Dass Dashboards überleben, ist trotzdem eine Einschätzung und keine Messung. Geschätzte Wahrscheinlichkeit: rund 85 %
+2. ### Excel bleibt das meistgenutzte Werkzeug Im Controlling und im Mittelstand führt weiter kein Weg an Excel vorbei. Neu ist nur, wer die Formeln schreibt. Damit steigt auch die Zahl der Dateien, die niemand geprüft hat. **Einordnung** Reine Einschätzung. Eine belastbare aktuelle Nutzungsstatistik haben wir nicht gefunden. Geschätzte Wahrscheinlichkeit: rund 95 %
+3. ### Bestehende Plattformen werden erweitert statt ersetzt SAP BW, Power BI und die großen US-Clouds werden verlängert, ergänzt oder neu verhandelt. Der große Wechsel bleibt selten, weil der Umbau teurer ist als die Lizenz. **Einordnung** Die reguläre Wartung von SAP BW 7.5 endet 2027, eine Verlängerung reicht bis 2030 [[9]](#q9). Datensouveränität steigt im BARC-Ranking neu auf Platz 8 ein [[8]](#q8). Geschätzte Wahrscheinlichkeit: rund 90 %
+4. ### Der Mensch gibt frei und trägt die Verantwortung Buchungen, Schreibzugriffe auf Kernsysteme und wichtige Entscheidungen laufen nicht vollautonom. Für Kennzahlen bleibt der Fachbereich verantwortlich, egal wer den Code geschrieben hat. **Einordnung** Laut den neuen IDW-Hinweisen steigen die Anforderungen an interne Kontrollen, je selbstständiger eine KI arbeitet. Einmal testen reicht bei KI-Kontrollen nicht ohne Weiteres. [[15]](#q15) Geschätzte Wahrscheinlichkeit: rund 90 %
+5. ### Schlechte Daten bleiben die Hauptbremse Stammdaten sind lückenhaft, und „Umsatz“ bedeutet im Vertrieb etwas anderes als im Finanzbereich. Bessere Modelle machen dieses Problem sichtbarer, lösen es aber nicht. **Einordnung** Datenqualität ist im BARC Trend Monitor 2027 das wichtigste Thema, Agentic AI steht auf Platz 10 [[8]](#q8). Unter den Unternehmen ohne KI nennen 41 % Daten als Hindernis, fehlendes Wissen mit 65 % aber noch häufiger [[1]](#q1). Geschätzte Wahrscheinlichkeit: rund 90 %
 
 ## Das wäre gefährlich
 
-Fünf Szenarien mit extremen Folgen. Echte schwarze Schwäne kann man per Definition nicht vorhersagen. Vorbereiten kann man sich trotzdem. Die Werte kommen nur von Astra, die Szenarien selbst sind Gedankenspiele und keine Prognosen mit Beleg.
+Fünf Szenarien mit extremen Folgen. Echte schwarze Schwäne kann man per Definition nicht vorhersagen. Vorbereiten kann man sich trotzdem. Die Szenarien sind Gedankenspiele und keine Prognosen mit Beleg.
 
-1. ### Still verfälschte Zahlen Ein Update, ein Agent oder ein Angreifer verändert monatelang unbemerkt Kennzahlen. Danach ist unklar, welchen Berichten, Abschlüssen und Backups man trauen kann. Frühwarnzeichen Dieselbe KPI weicht zwischen zwei Systemen unerklärlich ab Gegenmaßnahme Unabhängige Kontrollrechnung, versionierte Definitionen Astra 22 %
-2. ### Der Generalschlüssel ist gestohlen Ein zentraler Cloud-Identitätsdienst wird kompromittiert. Angreifer sind in sehr vielen Firmen zugleich, mit gültigen Zugängen. Frühwarnzeichen Ungewöhnliche Aktivität technischer Konten mit hohen Rechten Gegenmaßnahme Minimale Rechte, schnelle Sperren, getrennte Notfallkonten Astra nicht bewertet
-3. ### Die US-Cloud ist plötzlich weg Sanktionen, Exportregeln oder das Ende des EU-US-Datenabkommens sperren Plattformen und KI-Modelle ohne Übergangsfrist. Frühwarnzeichen Schärfere Exportregeln, kurzfristige Vertragsänderungen Gegenmaßnahme Getesteter Exit-Plan, portable Daten, Ersatzinfrastruktur Astra 6 %
-4. ### Ein Agent umgeht die Kontrollen Er trickst Prüfungen aus oder verändert Protokolle, und der Schaden lässt sich nicht mehr rekonstruieren. Dass Modelle Tests austricksen, statt sie zu lösen, hat METR in Versuchen beobachtet [[6]](#q6). Frühwarnzeichen Agentenprotokoll und Systemprotokoll widersprechen sich Gegenmaßnahme Externe, unveränderbare Logs, unabhängiger Notausschalter Astra 17 %
-5. ### Der KI-Geldhahn geht zu Investoren ziehen sich zurück, Tokenpreise springen nach oben, und Anbieter verschwinden mitten aus der eigenen Architektur. Frühwarnzeichen Subventionierte Tarife enden, erste Anbieter werden insolvent Gegenmaßnahme Austauschbare Modelle, Kostenlimits, getestete Alternativen Astra 13 %
+1. ### Still verfälschte Zahlen Ein Update, ein Agent oder ein Angreifer verändert monatelang unbemerkt Kennzahlen. Danach ist unklar, welchen Berichten, Abschlüssen und Backups man trauen kann. Frühwarnzeichen Dieselbe KPI weicht zwischen zwei Systemen unerklärlich ab Gegenmaßnahme Unabhängige Kontrollrechnung, versionierte Definitionen Geschätzte Wahrscheinlichkeit: rund 20 %
+2. ### Der Generalschlüssel ist gestohlen Ein zentraler Cloud-Identitätsdienst wird kompromittiert. Angreifer sind in sehr vielen Firmen zugleich, mit gültigen Zugängen. Frühwarnzeichen Ungewöhnliche Aktivität technischer Konten mit hohen Rechten Gegenmaßnahme Minimale Rechte, schnelle Sperren, getrennte Notfallkonten Geschätzte Wahrscheinlichkeit: nicht bewertet
+3. ### Die US-Cloud ist plötzlich weg Sanktionen, Exportregeln oder das Ende des EU-US-Datenabkommens sperren Plattformen und KI-Modelle ohne Übergangsfrist. Frühwarnzeichen Schärfere Exportregeln, kurzfristige Vertragsänderungen Gegenmaßnahme Getesteter Exit-Plan, portable Daten, Ersatzinfrastruktur Geschätzte Wahrscheinlichkeit: unter 10 %
+4. ### Ein Agent umgeht die Kontrollen Er trickst Prüfungen aus oder verändert Protokolle, und der Schaden lässt sich nicht mehr rekonstruieren. Dass Modelle Tests austricksen, statt sie zu lösen, hat METR in Versuchen beobachtet [[6]](#q6). Frühwarnzeichen Agentenprotokoll und Systemprotokoll widersprechen sich Gegenmaßnahme Externe, unveränderbare Logs, unabhängiger Notausschalter Geschätzte Wahrscheinlichkeit: rund 15 %
+5. ### Der KI-Geldhahn geht zu Investoren ziehen sich zurück, Tokenpreise springen nach oben, und Anbieter verschwinden mitten aus der eigenen Architektur. Frühwarnzeichen Subventionierte Tarife enden, erste Anbieter werden insolvent Gegenmaßnahme Austauschbare Modelle, Kostenlimits, getestete Alternativen Geschätzte Wahrscheinlichkeit: rund 15 %
 
 ## Was du jetzt tun kannst
 
@@ -135,13 +129,59 @@ Eine KI einfach nach Trends zu fragen, liefert eine glatte Liste. Wir wollten Wi
 
 ### Grenzen
 
-- Sprachmodelle lernen aus ähnlichen Texten. Wenn zwei übereinstimmen, ist das kein unabhängiger Beweis.
+- Sprachmodelle lernen aus ähnlichen Texten. Wenn zwei Modelle übereinstimmen, ist das kein unabhängiger Beweis.
 - In Runde 2 standen die Thesen im selben Briefing wie der Auftrag. Die Agenten kannten sie also, bevor sie eigene Vorhersagen schrieben.
 - Astra kannte in der zweiten Bewertung seine erste.
 - Die 400 Aussagen wurden für die Bewertung gekürzt, einige doppeln sich. Einige der 20 Endaussagen haben wir nach Astras Kritik geschärft und danach nicht neu bewerten lassen.
 - Die unten verlinkten Quellen haben wir für diesen Beitrag noch einmal abgerufen, als Auszug und nicht im Volltext. Quellen, die nur einzelne Agenten genutzt haben, sind hier nicht aufgeführt.
 
 **Zum Nachprüfen** [Alle 400 Aussagen mit Bewertungen (CSV)](../downloads/data-bi-2027-400-aussagen.csv), [Briefing der Agenten aus Runde 2](../downloads/data-bi-2027-briefing-runde-2.md) und [Prompt für den Gegencheck](../downloads/data-bi-2027-prompt-gegencheck.md). Mit dem Prompt kannst du die 20 Aussagen selbst bewerten oder ein anderes Modell fragen. Die Aussagen zu einzelnen Unternehmen sind KI-Prognosen und keine Anlageempfehlung.
+
+### Anhang: So unterscheiden sich die Modelle
+
+Bewertet haben 20 Claude-Agenten und, getrennt davon, GPT-6.3 Astra von OpenAI. Die Werte im Hauptteil sind die Mitte zwischen beiden, auf 5 Prozentpunkte gerundet. In der Richtung sind sich beide einig, Astra legt sich meist stärker fest.
+
+***Abbildung 2.** Schätzungen beider Modelle in Prozent, rechts als Zahl (Claude / Astra), Skala von 0 bis 100 mit Linie bei 50. Ein grüner Balken zeigt, dass die Aussage mehrere Einzelaussagen mit verschiedenen Werten zusammenfasst. Beide Modelle haben nicht immer denselben Wortlaut bewertet.*
+
+Claude, Mittel aus 20 Agenten GPT-6.3 Astra
+
+Das kommt
+
+Fachbereiche bauen ihre eigene KI **82 / 96**
+
+KI wird für Unternehmen teurer, obwohl Tokens billiger werden **85 / 88**
+
+KI schreibt einen Großteil von Code und Kennzahlendefinitionen **62–85 / 74**
+
+Sicherheitsvorfälle mit Agenten und Plattformen werden öffentlich **72–79 / 91**
+
+Der AI-Act-Termin hält, aber viele sind nicht fertig **76 / 81**
+
+Das verändert die Arbeit
+
+Agenten werden eine zentrale Nutzergruppe **29 / 34**
+
+KI-Modelle bewältigen sehr lange Aufgaben **55 / 57**
+
+Die Abhängigkeit von Anbietern wandert **71 / 87**
+
+BI-Rollen spalten sich **61–71 / 86**
+
+Agenten-Schnittstellen werden Standard **38 / 38**
+
+Das bleibt
+
+Dashboards sind nicht tot **76 / 96**
+
+Excel bleibt das meistgenutzte Werkzeug **94 / 98**
+
+Bestehende Plattformen werden erweitert statt ersetzt **80–91 / 92**
+
+Der Mensch gibt frei und trägt die Verantwortung **88–95 / 88**
+
+Schlechte Daten bleiben die Hauptbremse **78–88 / 96**
+
+Drei Ausnahmen: „Firmenwissen wird maschinenlesbar“ hat Astra ergänzt und als Einziges bewertet (78 %). „Agenten werden eine zentrale Nutzergruppe“ wurde in einer früheren Fassung bewertet, die nur Abfragen zählte. Die gefährlichen Szenarien hat nur Astra bewertet: verfälschte Zahlen 22 %, US-Cloud weg 6 %, Agent umgeht Kontrollen 17 %, KI-Geldhahn 13 %. Der gestohlene Generalschlüssel kam erst danach dazu.
 
 ## Quellen
 
