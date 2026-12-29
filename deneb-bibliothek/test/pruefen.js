@@ -62,8 +62,8 @@ async function formate(b){
   const GR=[[240,130],[640,360],[1280,720]];
   await parallel(b,ids,async(p,id)=>{ const o=demo(id), d=alsDeneb(id,o), vl=CKD.vegaLite(id,o), vg=JSON.parse(JSON.stringify(CKD.vega(id,o,libs.vegaLite))), htm=CKD.html(id,o,libs), hp=await p.context().newPage(), hm=[]; await hp.addInitScript({content:messen}); hp.on('console',x=>hm.push(x.text())); hp.on('pageerror',x=>hm.push(String(x)));
     for(const [W,H] of GR){ geprueft+=4; const e={}; e.deneb=await p.evaluate(([s,W,H,r])=>zeichne(s,W,H,r,{vl:true}),[d.sp,W,H,d.rows]); e.vegalite=await p.evaluate(([s,W,H])=>zeichne(s,W,H,null,{vl:true,ast:true}),[vl,W,H]); e.vega=await p.evaluate(([s,W,H])=>zeichne(s,W,H,null,{}),[vg,W,H]);
-      await hp.setViewportSize({width:W,height:H}); if(W===GR[0][0]){ await hp.route('http://ck.test/*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:htm})); await hp.goto('http://ck.test/'+id+'.html'); } await hp.waitForTimeout(180);
-      e.html=await hp.evaluate(([W,H])=>messen(document.querySelector('#ck svg'),W,H),[W,H]).catch(x=>({err:String(x).slice(0,200)})); e.html.meld=hm.slice();
+      await hp.setViewportSize({width:W,height:H}); if(W===GR[0][0]){ await hp.route('http://ck.test/*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:htm})); await hp.goto('http://ck.test/'+id+'.html'); } /* warten, bis das Bild die neue Größe hat und stillsteht, höchstens 4 s */
+      e.html=await hp.evaluate(async([W,H])=>{ let alt='', r=null; for(let i=0;i<50;i++){ await new Promise(q=>setTimeout(q,80)); const v=document.querySelector('#ck svg'); if(!v) continue; r=messen(v,W,H); const b=v.getBoundingClientRect(), da=Math.abs(b.width-W)<3&&Math.abs(b.height-H)<3; if(da&&r.sig===alt) return r; alt=r.sig; } return r||{err:'kein Bild'}; },[W,H]).catch(x=>({err:String(x).slice(0,200)})); e.html.meld=hm.slice();
       for(const k in e){ const r=e[k], wo=`${id} ${k} ${W}×${H}:`; if(r.err) { F(wo,r.err); continue; } if(r.meld.length) F(wo,'Meldung',r.meld[0].slice(0,160)); if(r.nan) F(wo,'NaN im Bild'); if(!r.T.length&&H>200) F(wo,'kein Text'); if(k==='vega'&&(r.cut.length||r.ov.length)) F(wo,'Text',r.cut.concat(r.ov).slice(0,4).join(' | ')); if(r.sig!==e.vega.sig) F(wo,'Bild weicht von Vega ab:',abstand(r.sig,e.vega.sig)); }
       if(bilder){ await p.locator('#c').screenshot({path:path.join(bilder,`${id}_${W}x${H}.png`)}); } }
     await hp.close(); });
@@ -92,6 +92,31 @@ async function flaechen(b){
 
 /* --- Zahlen: Erwartung hier getrennt gerechnet, mit Dezimalkomma wie in den Beschriftungen --- */
 const de=(x,d,plus)=>{ const r=Math.abs(x)<0.5*10**-d?0:x, s=Math.abs(r).toFixed(d).split('.'); s[0]=s[0].replace(/\B(?=(\d{3})+$)/g,'.'); return (r<0?'−':plus&&r>0?'+':'')+s.join(','); };
+/* Typen aus den Vorlagenblättern: Summen, Reste, Brücken und Kumulierung aus denselben Zufallsdaten nachgerechnet */
+function blattzahlen(nimm,z,pr,summe){
+  const nu=(id,o,roh,text)=>{ if(!CKD.TYPEN[id]) return; const fl=CKD.felder(id,Object.assign({},demo(id),o)); nimm(id,o,roh.map(x=>{ const q={}; fl.forEach(f=>{ if(f.rolle in x) q[f.name]=x[f.rolle]; }); return q; }),{text}); };
+  const d=v=>de(v,0), D=v=>de(v,0,true);
+  for(let r=0;r<3;r++){
+    const kat=Array.from({length:7+r},(_,i)=>({k:'K'+(i+1),ac:z(200,900),ref:z(200,900),ref2:z(200,900)})), sa=summe(kat,'ac'), sr=summe(kat,'ref'), s2=summe(kat,'ref2');
+    nu('balken-rest',{},kat,[...kat.map(x=>d(x.ac)),...kat.map(x=>D(x.ac-x.ref)),d(sa),D(sa-sr)]);
+    nu('bruecke-balken',{},kat,[...kat.map(x=>D(x.ac-x.ref)),d(sa),d(sr),d(s2),D(sa-sr),D(sa-s2)]);
+    const g=['A','B','C'].flatMap(G=>['x','y','q'].map(k=>({g:G,k:G+k,ac:z(200,900),ref:z(200,900),ref2:z(200,900),acb:z(2000,9000),refb:z(2000,9000),ref2b:z(2000,9000)}))), je=G=>g.filter(x=>x.g===G);
+    for(const id of ['zweiblock-zahlen','zweiblock-varianz']) nu(id,{},g,[...g.map(x=>d(x.ac)),...g.map(x=>D(x.ac-x.ref)),...['A','B','C'].flatMap(G=>[d(summe(je(G),'ac')),d(summe(je(G),'acb')),D(summe(je(G),'acb')-summe(je(G),'refb'))]),d(summe(g,'ac')),d(summe(g,'refb')),D(summe(g,'ac')-summe(g,'ref'))]);
+    /* GuV: Aufwand positiv geliefert, Vorzeichen steht im Namen */
+    const u=z(5000,9000),e=z(300,900),m=z(1000,2500),p=z(500,1500),t=z(100,400), f=()=>0.8+z(0,40)/100, guv=[['+ Umsatz',u],['+ Erträge',e],['- Material',m],['= Rohertrag',null],['- Personal',p],['- Steuern',t],['= Ergebnis',null]].map(([k,v])=>({k,ac:v,ref:v===null?null:Math.round(v*f()),ref2:v===null?null:Math.round(v*f())}));
+    const roh=q=>guv[0][q]+guv[1][q]-guv[2][q], erg=q=>roh(q)-guv[4][q]-guv[5][q];
+    for(const id of ['guv-tabelle','guv-tabelle-wasserfall','guv-kaskaden']) nu(id,{},guv,[d(roh('ac')),d(erg('ac')),d(erg('ref')),D(roh('ac')-roh('ref')),D(erg('ac')-erg('ref')),D(guv[2].ac-guv[2].ref).replace(/^/,'')]);
+    const zeit=Array.from({length:12},(_,i)=>{ const v=z(200,900), fc=i>8; return {k:'M'+(i+1),v,ac:fc?null:v,fc:fc?v:null,ref:z(200,900),ref2:z(200,900)}; }), ja=summe(zeit,'v'), jr=summe(zeit,'ref'), jy=summe(zeit,'ref2'), ytd=summe(zeit.slice(0,9),'v'), yr=summe(zeit.slice(0,9),'ref');
+    nu('saeulen-jahr',{},zeit,[...zeit.map(x=>d(x.v)),...zeit.map(x=>D(x.v-x.ref)),d(ja),d(ytd),d(ja-ytd),D(ja-jr)]);
+    nu('saeulen-bruecke',{},zeit,[...zeit.map(x=>D(x.v-x.ref)),d(ja),d(jr),d(jy),D(ja-jr),D(ja-jy)]);
+    nu('saeulen-kumuliert',{},zeit,[d(ja),d(jr),D(ytd-yr),D(ja-jr)]);
+    const st=['X','Y','Z'].flatMap(k=>['a','b','c'].map(q=>({k,g:k==='Z'?'H2':'H1',s:q,ac:z(200,900)}))), sj=k=>st.filter(x=>x.k===k);
+    nu('stapelbalken-gruppen',{},st,[...['X','Y','Z'].map(k=>d(summe(sj(k),'ac'))),d(summe(st.filter(x=>x.g==='H1'),'ac')),d(summe(st,'ac'))]);
+    nu('stapelbalken-anteil',{},st,['X','Y','Z'].map(k=>d(summe(sj(k),'ac'))));
+    nu('marimekko-waagrecht',{},st,['X','Y','Z'].map(k=>d(summe(sj(k),'ac'))));
+    nu('stapel-szenario',{klammern:'='},st,['X','Y','Z'].map(k=>d(summe(sj(k),'ac'))));
+  }
+}
 async function zahlen(b){
   let saat=7; const z=(a,b)=>{ saat=(saat*16807)%2147483647; return Math.round(a+(b-a)*(saat/2147483647)); };
   const pr=(v,r)=>r!==0&&v*r>=0?de((v-r)/Math.abs(r)*100,1,true)+'%':'n.a.', summe=(l,f)=>l.reduce((a,x)=>a+x[f],0);
@@ -116,6 +141,7 @@ async function zahlen(b){
     const lang=Array.from({length:40},(_,i)=>({k:'P'+i,ac:z(200,900),ref:z(200,900)})); nimm('balken',{referenz:'PL'},lang.map(x=>({Kategorie:x.k,AC:x.ac,PL:x.ref})),{gesamt:summe(lang,'ac')});
     nimm('pareto',{},kat.map(x=>({Kategorie:x.k,AC:x.ac})),{werte:kat.map(x=>x.ac).sort((a,b)=>b-a).map(x=>de(x,0)),anteil:(()=>{ let k=0; const s=summe(kat,'ac'); return kat.map(x=>x.ac).sort((a,b)=>b-a).map(x=>Math.round((k+=x)/s*100-1e-9)+'%'); })()});
   }
+  blattzahlen(nimm,z,pr,summe);
   await parallel(b,L.filter(x=>ids.includes(x.id)),async(p,{id,o,rows,erw})=>{ geprueft++; const e=await p.evaluate(([s])=>zeichne(s,1280,720,null,{}),[CKD.vega(id,Object.assign({nachkomma:0,einheit:1},o,id==='delta-prozent'||id==='kpi'||id==='kennzahlenbaum'?{}:{}),libs.vegaLite,rows)]); if(e.err) return F(id,'Zahlen:',e.err);
     const n=x=>x.replace(/\s+/g,' ').replace(/-/g,'−'), nach=k=>e.T.slice().sort((a,b)=>id==='pareto'?a.t-b.t:0).filter(t=>t.n===k||t.n.replace(/_\d+$/,'')===k).map(t=>n(t.s));
     for(const k in erw){ if(k==='gesamt'){ const s=nach('werte').map(t=>+t.replace(/\./g,'').replace('−','-')).reduce((a,x)=>a+x,0); if(s!==erw.gesamt) F(id,'Restzeile: Summe',s,'statt',erw.gesamt); }

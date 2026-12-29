@@ -29,6 +29,6 @@ function aufloesen(d, zeilen, felder){
         for(const x of t){ for(const k in x.d) if(x.d[k]&&x.d[k].datum) x.d[k]=new Date(x.d[k].datum); if(!x.name) continue; n++;
           const l=aufloesen(x.d,zeilen,F), s=x.s.replace(/^[=+\-−] ?/,''), txt=F.filter(f=>f.typ==='text'), soll=txt.map(f=>zeilen.map((z,k)=>k).filter(k=>String(zeilen[k][f.name]).replace(/^[=+\-−] ?/,'')===s)).find(a=>a.length);
           const wo=id+' '+W+'×'+H+' „'+x.s+'“ ('+x.name+')', melde=q=>{ fehler++; console.log('  FEHLER '+wo+': '+q); };
-          if(/^(Übrige|Summe|Gesamt|\+ \d)/.test(x.s)||/^kopf/.test(x.name)){ if(l.length) melde('wählt '+l.length+' Zeilen, sollte die Auswahl aufheben'); }
+          if(/^(Übrige \(|Summe$|Gesamt$|\+ \d)/.test(x.s)||/^kopf/.test(x.name)){ if(l.length) melde('wählt '+l.length+' Zeilen, sollte die Auswahl aufheben'); }
           else if(soll&&soll.length<zeilen.length&&!(l.length&&l.every(k=>soll.includes(k)))) melde('wählt '+(l.length?l.slice(0,4).map(k=>txt.map(f=>zeilen[k][f.name]).join('/')).join(', '):'nichts')); } } } }));
   await b.close(); console.log(`klick: ${n} Klicks, ${fehler} Fehler`); process.exit(fehler?1:0); })();

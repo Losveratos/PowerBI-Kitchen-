@@ -45,7 +45,7 @@ const seiten=[]; const seite=(titel,ids,sp,ze)=>{ const n='s'+String(seiten.leng
   schreib(`${NAME}.Report/definition/pages/${n}/page.json`,{$schema:S+'item/report/definition/page/2.0.0/schema.json',name:n,displayName:titel,displayOption:'FitToPage',height:720,width:1280});
   ids.forEach((id,i)=>{ const v=n+'_'+id.replace(/-/g,'_'); schreib(`${NAME}.Report/definition/pages/${n}/visuals/${v}/visual.json`,{$schema:S+'item/report/definition/visualContainer/2.4.0/schema.json',name:v,position:{x:G+(i%sp)*(w+G),y:G+Math.floor(i/sp)*(h+G),z:i,width:w,height:h,tabOrder:i},visual:sichten[id]}); }); };
 for(let i=0;i<CKD.REIHE.length;i+=6) seite('Typen '+(i/6+1),CKD.REIHE.slice(i,i+6),3,2);
-for(let i=0;i<CKD.REIHE.length;i+=20) seite('Klein '+(i/20+1),CKD.REIHE.slice(i,i+20),5,4);
+for(let i=0;i<CKD.REIHE.length;i+=10) seite('Klein '+(i/10+1),CKD.REIHE.slice(i,i+10),5,4);
 schreib(`${NAME}.Report/definition/pages/pages.json`,{$schema:S+'item/report/definition/pagesMetadata/1.0.0/schema.json',pageOrder:seiten,activePageName:seiten[0]});
 schreib(`${NAME}.Report/definition/version.json`,{$schema:S+'item/report/definition/versionMetadata/1.0.0/schema.json',version:'2.0.0'});
 schreib(`${NAME}.Report/definition/report.json`,{$schema:S+'item/report/definition/report/3.0.0/schema.json',themeCollection:{},publicCustomVisuals:[GUID],settings:{useStylableVisualContainerHeader:true,defaultDrillFilterOtherVisuals:true,useEnhancedTooltips:true}});
