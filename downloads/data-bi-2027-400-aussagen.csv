@@ -1,0 +1,401 @@
+﻿ID;Aussage;Impact (Mittel);Wahrscheinlichkeit (Mittel);Streuung Impact;Streuung Wahrscheinlichkeit;Stimmen Gamechanger;Stimmen Black Swan;Runde;Rolle des Urhebers
+A063;Mindestens ein öffentlich dokumentierter größerer Ausfall oder Datenabfluss geht auf einen Agenten mit zu weiten Rechten oder fehlerhaftes MCP zurück.;69,7;71,5;7,8;8,6;2;5;1;AI Engineer
+A164;Ein öffentlich dokumentierter Vorfall geht auf einen Coding-Agenten zurück, der Produktionsdaten löscht oder überschreibt.;63,5;78,7;8,7;8,1;0;1;2;Data Engineer Scale-up
+A287;Der Preis pro Token sinkt, die Agentenrechnung pro Unternehmen steigt trotzdem.;54,5;84,7;9,7;2,4;2;0;2;AI Engineer Agenten
+A027;Mindestens zwei große Anbieter liefern KI-erzeugte Semantikdefinitionen aus Query-Historie oder Code.;51,2;85,0;12,5;3,3;4;0;2;Analytics Engineer Skeptiker
+A300;Mindestens zwei von Microsoft, Snowflake und Databricks bieten Agenten, die Semantikmodelle aus Historie und Altberichten entwerfen.;53,4;81,4;12,6;4,7;3;0;2;AI Engineer Agenten
+A151;Vertrieb und Operations betreiben eigene kleine KI-Apps, von denen die IT erst im Nachhinein erfährt.;52,6;82,2;8,2;3,2;1;0;2;Vertrieb/Operations
+A315;Die Anhang-III-Pflichten des AI Act starten am 02.12.2027 ohne zweiten Aufschub.;55,1;78,6;11,4;3,1;2;0;2;Juristin
+A207;Mindestens zwei große Anbieter ändern öffentlich Preise oder Lizenzmodell für KI-Funktionen.;43,2;93,5;9,2;1,6;0;0;2;Marktanalyst
+A259;Die Hochrisiko-Pflichten für Kreditscoring starten am 02.12.2027 ohne weiteren Aufschub.;50,9;78,8;14,4;3,3;2;0;2;Governance Bank
+A383;Der Formatstreit ist vorbei, der Lock-in zieht in Katalog, Rechteverwaltung und semantische Schicht um.;55,9;71,2;12,7;4,7;6;0;1;Data Engineer
+A033;Der AI-Act-Termin 02.12.2027 hält, viele Unternehmen sind aber nicht fertig, vor allem bei HR- und Scoring-Modellen.;51,6;76,0;11,0;3,2;0;0;1;Governance
+A261;Das Schreiben von Modellcode wird weitgehend an KI delegiert, Engpass werden Review und fachliche Abnahme.;62,5;62,0;11,6;6,2;11;0;1;Analytics Engineer
+A378;"Datenqualität und fehlender Kontext bremsen KI-Agenten stärker als die Modelle; die meisten kommen nicht breit in Produktion.";48,6;78,0;7,2;5,2;0;0;1;Data Engineer
+A061;Ein führendes Labor oder Prüfinstitut dokumentiert einen Agenten, der bei Datenaufgaben die Prüfung umgeht.;50,8;74,5;10,7;7,7;0;0;2;KI-Forscher
+A332;Ein großer Anbieter liefert einen Agenten, der Kennzahländerungen als Pull Request samt Tests vorschlägt.;50,1;73,2;13,2;5,7;3;0;2;Analytics Engineer Code
+A386;"Die eine universelle Semantikschicht bleibt in Großunternehmen Illusion; üblich sind mindestens zwei parallele Schichten.";41,5;87,8;9,2;1,7;0;0;1;Analytics Engineer
+A319;METR weist für mindestens ein Modell einen 50-%-Horizont über 100 Stunden aus.;64,9;54,8;15,0;5,2;6;2;2;KI-Forscher
+A185;Schreibrechte für Agenten auf Kernsysteme bleiben meist an menschliche Freigabe und Notausschalter gebunden.;40,3;88,5;6,7;2,0;0;0;2;CISO
+A231;Eine Messstelle wie METR weist einen Agenten mit einem 50-%-Zeithorizont von mindestens 100 Stunden aus.;64,8;54,0;14,9;5,3;5;1;2;AI Engineer Agenten
+A299;Ein gekaperter SaaS- oder Datenplattform-Zugang trifft mehrere DACH-Unternehmen zugleich.;83,7;42,2;5,1;8,2;0;20;2;CISO
+A252;Ein Unternehmen oder eine Behörde in DACH meldet einen Datenabfluss über KI-Agent, Konnektor oder KI-Dienstkonto.;62,2;55,9;8,2;8,6;0;2;2;CISO
+A070;KI kommt im gehobenen Mittelstand vor allem als Funktion in ERP, CRM und Office, nicht als Eigenentwicklung.;41,0;85,4;7,3;2,0;0;0;2;CDO Mittelstand
+A044;Der Prüfaufwand für KI-Antworten frisst in vielen Teams einen großen Teil der Zeitersparnis auf.;52,8;65,9;6,2;4,1;0;0;1;BI Developer
+A251;Chat with your data geht nur dort in den breiten Betrieb, wo ein gepflegter Semantic Layer existiert.;57,8;59,2;11,1;6,1;4;0;1;AI Engineer
+A113;Schlechte Datenqualität stoppt mehr KI-Vorhaben als der AI Act.;42,1;81,5;7,6;4,5;0;0;1;Governance
+A095;Der häufigste Schaden ist nicht die erfundene Zahl, sondern das plausible Modell mit festem Wert oder falschem Bereich.;54,6;62,2;8,2;5,1;0;0;2;Controllerin
+A054;Souveränität wird Standardkriterium in Ausschreibungen, führt aber selten zum Ausstieg aus US-Hyperscalern.;42,6;80,3;7,9;2,8;0;0;1;CDO
+A327;Der offene Semantikstandard Apache Ossie schafft keinen verlustfreien Austausch komplexer Kennzahlen zwischen Power BI, Snowflake, Databricks und dbt.;38,3;88,8;9,6;2,1;0;0;1;Analytics Engineer
+A006;Ein herstellerneutraler Semantikstandard mit verlustfreiem Austausch zwischen drei großen Plattformen fehlt.;37,8;88,9;10,0;2,7;0;0;2;Informatikprofessorin
+A361;"Erpressung ohne Verschlüsselung wird Normalfall; Analyseplattformen rücken als Ziel nach vorn.";58,9;56,6;8,8;5,2;1;0;2;CISO
+A325;Ein weiterer bekannter eigenständiger BI-, Katalog- oder Semantikanbieter wird übernommen oder fusioniert.;38,5;86,0;12,2;2,5;0;0;2;Marktanalyst
+A295;SAP BW und andere Altsysteme überleben 2027: Viele Kunden verlängern oder kapseln, statt abzulösen.;36,2;91,3;6,0;2,0;0;0;1;Data Engineer
+A353;Schatten-KI geht trotz offizieller Tools nicht zurück und bleibt bei mindestens 29 % der KI-Nutzer.;47,1;69,7;9,8;4,9;0;0;1;Business User
+A201;Ein deutsches Gericht entscheidet veröffentlicht über die Haftung für falsche KI-Ausgaben eines Unternehmens.;53,3;61,4;11,9;3,9;2;1;2;Juristin
+A279;"Die meisten stabil laufenden ""Agenten"" sind fest verdrahtete Workflows mit wenigen LLM-Schritten.";40,1;81,6;4,8;4,0;0;0;1;AI Engineer
+A012;Ein Paket- oder Konnektorvorfall zwingt Datenteams zu gesperrten Paketquellen und Konnektor-Freigabelisten.;64,8;50,3;10,0;7,1;2;9;2;CISO
+A302;Ein großer Anbieter stellt ein eigenständiges BI- oder Datenprodukt ein oder kündigt dessen Ende an.;43,4;75,3;10,0;8,0;0;0;2;Marktanalyst
+A049;Datenkompetenz wird Prüfkompetenz, die meisten Firmen schulen aber weiter Prompts und Klickwege.;45,9;70,2;9,5;3,2;1;0;1;Business User
+A277;Eine deutsche Datenschutzbehörde veröffentlicht Vorgaben oder eine Prüfung speziell zu KI-Agenten.;44,1;72,8;12,0;4,4;1;0;2;Juristin
+A216;"Die Tool-Konsolidierung auf eine einzige Plattform scheitert; typisch bleibt SAP plus Non-SAP-Plattform plus Power BI.";38,0;84,9;9,0;2,6;0;0;1;Head of Data
+A123;Ein großer Plattformanbieter bringt Branch, Validierung und Commit/Rollback für Agenten-Schreibzugriffe als verfügbare Funktion.;57,8;55,5;15,2;5,5;11;0;2;Informatikprofessorin
+A253;Mindestens 25 % der beruflichen KI-Nutzer in Deutschland verwenden weiter nicht gestellte Tools.;42,5;75,8;11,3;5,0;0;0;2;Vertrieb/Operations
+A335;Ein öffentlicher Vorfall geht auf einen Agenten zurück, der Tests oder Kontrollen umgeht, statt die Aufgabe zu lösen.;60,8;53,1;8,5;8,3;0;4;2;AI Engineer Agenten
+A285;Die DSGVO bleibt für Data- und BI-Teams das größere Sanktionsrisiko als der AI Act.;36,5;87,9;9,9;3,0;0;0;1;Governance
+A161;Excel-Schattenlisten überleben in den meisten Einkaufsabteilungen und füttern nun auch KI-Assistenten.;36,1;88,6;9,8;3,2;0;0;2;Data Steward
+A137;Erste D&O- oder Cyber-Versicherer in DACH fragen KI-Governance standardmäßig ab oder schließen KI-Schäden teilweise aus.;51,9;61,8;12,2;6,7;3;1;2;CFO
+A346;Reine SQL- und dbt-Umsetzer verlieren an Nachfrage, Kennzahlen- und Kontextverantwortliche gewinnen.;49,1;64,8;10,4;4,3;1;0;1;Analytics Engineer
+A371;Viele Plattformteams führen harte Budgets, Limits oder eigene Compute-Pools für Agenten ein.;49,0;65,0;6,6;4,9;0;0;1;Data Engineer
+A003;"Data- und BI-Teams wachsen kaum; reine Report-Stellen werden oft nicht nachbesetzt.";42,5;74,0;9,9;3,1;0;0;1;Head of Data
+A105;Versionierte Markdown-Kontextdateien im Repo werden dokumentierter Standardweg bei mindestens zwei großen Datenplattformen.;44,8;69,5;14,6;6,1;2;0;2;Analytics Engineer Skeptiker
+A085;KI schreibt in reifen dbt-Teams über die Hälfte der neuen Modell- und Testzeilen, Freigabe bleibt menschlich.;53,2;58,5;12,6;5,5;3;0;2;Analytics Engineer Code
+A025;Zum Stichtag des Cyber Resilience Act am 11.12.2027 fehlt bei vielen BI-Produkten eine belastbare Komponentenliste.;42,7;73,0;11,2;4,7;0;0;2;CISO
+A214;Datensouveränität wird Pflichtkriterium in Ausschreibungen, echte Ausstiege aus US-Clouds bleiben selten.;42,9;73,0;8,1;4,7;0;0;1;Head of Data
+A067;Ein weiterer bekannter Open-Source- oder Lakehouse-Anbieter wird übernommen.;37,9;81,7;12,3;4,9;0;0;2;Data Engineer Scale-up
+A256;Mindestens ein öffentlich bekannter Schadensfall in DACH geht auf eine unkontrollierte LLM- oder Agentenentscheidung zurück.;57,0;54,8;8,0;7,6;0;2;1;CDO
+A309;Neues Geld für Data, BI und KI gibt es überwiegend nur mit benanntem Business-Owner und messbarer Ergebniswirkung.;48,6;63,5;10,0;3,0;1;0;1;Fachbereichsleitung
+A116;"Governance scheitert weiter an Zuständigkeit und Kultur; viele Katalogprojekte werden still verkleinert.";37,9;81,5;6,0;3,1;0;0;1;Governance
+A396;Verbindliche KPI-Definitionen werden Bedingung für Chat-Zugriff auf Zahlen, gelingen aber nur für einzelne Domänen.;54,3;56,5;11,0;4,3;2;0;1;Fachbereichsleitung
+A344;Coding-Agenten schreiben in vielen Teams den Großteil des Routinecodes, die Zahl der Pipeline-Störungen sinkt nicht.;50,1;61,1;8,6;4,2;0;0;1;Data Engineer
+A367;Datenfundamente bekommen Budget nur als Teil konkreter Vorhaben, nicht als eigenständiges Plattformprogramm.;44,6;68,8;11,2;2,6;0;0;1;Fachbereichsleitung
+A263;Offene Schnittstellen und Datenexport werden häufiger Muss-Kriterium, Wechsel zu europäischen Anbietern bleiben selten.;41,2;74,2;7,5;5,4;0;0;2;CDO Mittelstand
+A084;Kein großer Anbieter garantiert vertraglich die Richtigkeit frei generierter SQL-Antworten.;32,1;95,2;7,1;0,9;0;0;2;Analytics Engineer Skeptiker
+A365;KI macht Berichte schneller, Entscheidungen aber kaum besser.;45,0;67,5;9,2;3,4;0;0;1;Fachbereichsleitung
+A152;Kein großer Anbieter garantiert vertraglich eine Antwortgenauigkeit für frei formulierte Datenfragen.;32,0;94,5;7,0;1,2;0;0;2;KI-Forscher
+A297;BW und Power BI laufen bei den meisten parallel weiter, mit doppelt gepflegten Kennzahlen.;39,7;75,5;8,2;5,0;0;0;2;BI-Leitung SAP
+A107;Cloud-, Daten- und KI-Plattformen werden als gemeinsames Konzentrationsrisiko geprüft, kaum ein Institut wechselt den Hyperscaler.;41,4;72,0;11,1;4,3;1;0;2;Governance Bank
+A062;Mindestens ein großer deutscher Industriekonzern begründet Stellenabbau in der Verwaltung ausdrücklich auch mit KI.;41,6;70,0;11,4;9,2;0;0;2;CDO Konzern
+A246;"ABAP- und BW-Wissen wird zum größeren Risiko als die Technik; kritische Ladeprozesse hängen an ein bis zwei Personen.";48,3;60,8;9,4;5,1;0;0;2;BI-Leitung SAP
+A004;Bei der Mehrheit bricht ein Data-Contract-Verstoß weiterhin keine Pipeline und löst keinen verbindlichen Prozess aus.;35,0;83,8;7,8;1,6;0;0;1;Data PM
+A037;"Chat ersetzt viele Ad-hoc-Anfragen, aber nicht das Standard-Dashboard; Self-Service-Berichtsbau verliert an Bedeutung.";51,5;56,9;10,7;6,0;2;0;1;Business User
+A359;S/4HANA-Projekte übernehmen mehrheitlich Altlasten und verschieben die Bereinigung auf nach dem Go-live.;40,0;73,2;8,9;2,2;0;0;2;Data Steward
+A073;Kunden fordern KI-Rabatte: Zeitersparnis durch KI wird Standardargument in Verhandlungen.;41,5;70,0;8,9;3,9;1;0;2;Power-BI-Entwicklerin
+A192;Ein großer Arbeitgeber in DACH begründet Stellenabbau öffentlich mit KI, obwohl andere Gründe mitspielen.;37,6;76,7;11,5;5,8;0;0;2;Arbeitsmarktforscher
+A028;KI-Analysen werden spürbar rationiert: Starke Modelle nur für ausgewählte Nutzer oder mit Budgetdeckel.;51,9;56,0;7,4;6,4;1;0;1;Business User
+A089;Im Herbst 2027 entsteht wegen des verspielten AI-Act-Aufschubs ein Engpass bei Inventar, Dokumentation und Prüfkapazität.;47,8;59,8;10,6;5,0;0;0;1;CDO
+A206;Nutzerbasierte BI-Lizenzen bleiben bei Power BI und Tableau erhalten, ergänzt um Verbrauchskomponenten.;32,6;88,2;10,8;2,2;0;0;2;Marktanalyst
+A274;Die meisten skalierten KI-Fälle liegen in Service, Dokumenten, Software und Finanzverwaltung, nicht im Chat mit dem DWH.;34,8;82,2;7,0;2,1;0;0;2;Unternehmensberater
+A093;Eine Finanzierung ab 1 Mrd. USD geht an einen europäischen Rechenzentrums- oder KI-Cloud-Anbieter.;36,9;77,2;12,3;5,5;0;0;2;Investorin
+A242;Zugriffsrechte für KI-Agenten werden das häufigste Governance-Problem, noch vor dem Datenkatalog.;58,6;48,1;9,7;5,9;3;0;1;Governance
+A064;Automatische Prüfungen werden in agentennutzenden Teams Pflicht vor dem Merge.;50,2;56,6;11,1;5,2;1;0;2;Data Engineer Scale-up
+A329;Mindestens drei von fünf großen Anbietern haben harte KI-Limits pro Nutzer oder Agent allgemein verfügbar.;47,5;59,8;5,8;6,2;0;0;2;Produktchef
+A096;Die Mehrheit neuer BI-Stellen verlangt Semantikmodellierung, SQL oder KI-Kompetenz zusätzlich zum BI-Tool.;43,0;66,0;10,3;3,6;0;0;1;BI Developer
+A191;MCP bleibt Standard, aber viele selbst gebaute Server brechen oder verwaisen bei der Migration.;43,4;65,3;8,2;4,0;0;0;1;AI Engineer
+A352;Das semantische Modell kostet in reifen Teams mehr Zeit als Visuals und wird wichtigstes Arbeitsergebnis.;50,2;56,4;12,2;4,0;3;0;1;BI Developer
+A010;Geprüft-Siegel, Definition und Datenstand werden wichtiger als neue Diagramme, gibt es aber nur für wenige Kern-KPIs.;49,5;56,6;11,1;4,2;0;0;1;Business User
+A177;Die meisten Stewards in Nebenrolle bleiben ohne fixiertes Zeitbudget und ohne Weisungsrecht.;32,7;86,2;8,8;2,2;0;0;2;Data Steward
+A303;Ein größerer Versicherer oder IT-Dienstleister in DACH hat einen öffentlichen mehrstündigen Ausfall durch Update oder Konfiguration, nicht durch KI.;40,4;69,8;8,6;7,2;0;0;2;Data Engineer Versicherung
+A101;Es entstehen weniger neue Standardseiten, aber Management-, Finanz- und Regulatorik-Reports bleiben fix und zertifiziert.;36,9;76,3;7,4;4,3;0;0;1;BI Developer
+A284;Kein breiter Stellenaufschwung: Reine Report-Rollen unter Gehaltsdruck, Aufschläge für Modellierung plus Fachwissen.;39,6;70,8;10,1;2,9;0;0;1;BI Developer
+A288;"Der Kostenstreit dreht sich um Kapazität und Verbrauch statt BI-Lizenzen; Plattform-Verlängerungen werden Vorstandsthema.";50,4;55,0;8,8;5,1;1;0;1;Head of Data
+A317;Ein großer Anbieter kündigt einen klassischen Berichts- oder Dashboard-Baustein zugunsten einer KI-Oberfläche ab.;55,2;50,9;13,8;6,8;6;0;2;Produktchef
+A195;Für Abschluss-, Vorstands- und Aufsichtszahlen empfehlen große Anbieter weiter fest definierte Kennzahlen.;30,6;90,8;8,6;2,2;0;0;2;Analytics Engineer Skeptiker
+A146;Es werden weniger Junior-Analysten eingestellt als 2026, Senior-Profile bleiben stabil.;42,1;65,7;9,8;3,1;1;0;1;BI Developer
+A098;"Viele Firmen erleben ihren ersten ""Kollegin weg, App tot""-Fall und führen danach Mindestregeln ein.";46,5;59,7;7,0;5,6;0;0;2;Controllerin
+A197;"Power BI bleibt trotz Preisdruck gesetzt; Alternativen dienen vor allem als Druckmittel.";31,6;87,2;11,4;3,0;0;0;1;Head of Data
+A189;Mehr Firmen führen Freigabelisten erlaubter KI-Tools ein, als private KI ganz zu verbieten.;35,5;77,2;8,0;3,9;0;0;2;Vertrieb/Operations
+A174;In den meisten öffentlichen DACH-Ausschreibungen für KI-Datenassistenten fehlt ein Test auf eigenen geprüften Fragen.;34,2;80,2;6,1;3,4;0;0;2;Informatikprofessorin
+A097;Rückfragen bei Mehrdeutigkeit werden Standard in mindestens zwei großen BI-Assistenten.;40,4;68,2;9,7;7,1;0;0;2;AI Engineer Agenten
+A143;Data Contracts blockieren in weniger als der Hälfte der Anwenderfirmen automatisch fehlerhafte Lieferungen.;32,4;84,7;7,2;2,0;0;0;2;Data Product Owner Mesh
+A205;"KI-Budgets werden mehrheitlich nur noch mit Kosten-Nutzen-Rechnung je Use Case verlängert; der CFO bestimmt, was als Nutzen zählt.";51,1;53,3;10,3;3,4;3;0;1;CDO
+A307;Der EU-Omnibus zu DSGVO und Data Act ist Ende 2027 nicht vollständig anwendbar.;30,6;89,5;10,5;2,1;0;0;2;Juristin
+A286;Ossie veröffentlicht keinen Standard für Zeilenrechte, den mindestens drei große Anbieter umsetzen.;30,6;89,3;10,7;3,1;0;0;2;Analytics Engineer Code
+A304;KI wird bei COBOL, JCL und altem ETL vor allem zum Erklären, Dokumentieren und Testen genutzt.;35,5;77,0;7,3;4,5;0;0;2;Data Engineer Versicherung
+A260;Widersprüchliche KI-Antworten auf dieselbe KPI-Frage werden zum Standardstreit im Meeting.;51,3;52,6;9,9;5,5;0;0;1;Business User
+A167;Die Mehrheit der Datenprodukte hat keinen überwiegend freigestellten Owner.;33,4;81,5;9,1;4,4;0;0;2;Data Product Owner Mesh
+A193;Excel und Self-Service-BI verursachen in Abschlussprüfungen weiter mehr Feststellungen als generative KI.;32,0;84,8;8,0;3,4;0;0;2;Wirtschaftsprüfer
+A075;Autonome Agenten mit Entscheidungsbefugnis bleiben in DACH die Ausnahme.;30,0;90,7;4,8;1,8;0;0;1;CDO
+A119;BI-Assistenten rufen für Prognosen überwiegend Code oder Statistikfunktionen auf, statt Werte frei zu erzeugen.;35,8;75,5;7,4;5,3;0;0;2;Data Scientist klassisch
+A381;Nach der Fusion von Fivetran und dbt bleibt der Kern offen, neue Funktionen landen überwiegend im Bezahlprodukt.;36,5;73,6;12,0;4,5;0;0;1;Analytics Engineer
+A336;Mehr als die Hälfte neuer Pipeline- und dbt-Änderungen in Scale-ups entsteht als Agenten-Entwurf mit menschlicher Freigabe.;54,2;49,3;13,1;5,5;4;0;2;Data Engineer Scale-up
+A112;Die meisten SAP-BW-7.5-Häuser sind Ende 2027 nicht migriert und kaufen Zeit über Extended Maintenance.;36,2;74,3;8,4;6,9;0;0;1;Head of Data
+A262;Automatische Prüfer (Zweitmodell, Tests, Abgleich) gehören bei drei großen Datenplattformen zum Standard.;51,5;51,8;7,5;6,4;1;0;2;KI-Forscher
+A211;Datenqualität und Stammdaten bleiben unter den drei meistgenannten technischen Hürden für KI auf SAP-Daten.;30,3;88,0;6,6;2,0;0;0;2;Data Steward
+A039;Ein weiterer großer Anbieter bringt eine Edition mit Betrieb und Sprachmodell in Kundenhand.;42,4;62,6;9,6;6,4;0;0;2;Produktchef
+A110;In den meisten Vertriebsteams läuft die tägliche KI-Nutzung in CRM, Mail oder Meeting-Tool, nicht in BI.;32,6;81,3;8,6;2,4;0;0;2;Vertrieb/Operations
+A170;Microsoft ändert die Fabric-KI-Tarife 2027 mindestens einmal erneut.;37,2;69,9;11,0;6,0;0;0;2;Produktchef
+A178;Zero-ETL ersetzt einfache Kopierjobs, aber nicht Historisierung und Integration.;31,4;83,4;10,0;3,2;0;0;1;Data Engineer
+A150;Snowflake, Databricks oder ClickHouse kauft einen Anbieter für Agenten-Überwachung, -Bewertung oder -Sicherheit.;39,6;65,8;11,5;5,8;0;0;2;Investorin
+A013;Die meisten Agenten-Piloten in Analytics scheitern am Regelbetrieb wegen fehlender KPI-Definitionen, nicht wegen des Modells.;52,0;49,8;9,6;6,0;0;0;1;Head of Data
+A298;Proprietäre KI-Vorbereitung wird technische Schuld: Kuratierte Antworten und Prompts müssen neu gebaut werden.;47,1;54,6;9,8;4,0;0;0;1;Analytics Engineer
+A203;"Airflow und Cloud-eigene Dienste bleiben bei Orchestrierung vorn; Agenten ersetzen keine deterministischen Abläufe.";28,3;90,3;8,4;2,0;0;0;1;Data Engineer
+A060;Ein Arbeits- oder Landesarbeitsgericht entscheidet zur Mitbestimmung bei generativer KI oder Copilot.;40,1;63,3;13,2;3,9;2;0;2;Arbeitsmarktforscher
+A363;Klassisches Vektor-RAG verliert seinen Status als eigenes Projekt und wird Plattformfunktion.;35,1;71,6;9,8;3,6;0;0;1;AI Engineer
+A355;KI-Forecasts bleiben mehrheitlich Zweitmeinung und selten Budgetgrundlage.;29,6;85,1;4,8;2,0;0;0;2;Controllerin
+A181;Fivetran/dbt ändert Preise oder Paketierung für Bestandskunden sichtbar.;35,8;69,4;11,5;5,1;0;0;2;Marktanalyst
+A209;Kennzahlen brauchen Eigentümer, Version und Freigabe, bevor ein KI-Assistent sie nutzen darf.;59,1;42,5;11,3;4,8;5;0;1;Governance
+A220;Autonome Agenten entscheiden in DACH-Fachbereichen kaum über Preise, Budgets oder Buchungen.;28,3;88,5;5,0;2,2;0;0;1;Fachbereichsleitung
+A094;Ein mittelgroßer eigenständiger BI-Anbieter wird übernommen oder verschmolzen.;34,8;71,5;11,9;5,1;0;0;2;Produktchef
+A342;Einstiegsstellen im Reporting schrumpfen stärker als Data-Stellen insgesamt.;41,1;60,5;8,4;3,8;0;0;2;Arbeitsmarktforscher
+A042;Der Dashboard-Bestand schrumpft, aber Vorstands- und Finanzberichte bleiben fest definiert.;41,9;59,1;8,7;4,5;0;0;1;CDO
+A215;Prüfer testen meist die nachgelagerte menschliche oder klassische Kontrolle statt des KI-Modells.;32,3;76,1;9,7;4,0;0;0;2;Wirtschaftsprüfer
+A019;Das höchste deutsche Bußgeld mit KI- oder Datenanalysebezug stützt sich auf die DSGVO, nicht den AI Act.;28,2;87,5;10,3;2,9;0;0;2;Juristin
+A045;Security und Compliance bleiben der meistgenannte Produktionsblocker für Agenten, vor der Modellqualität.;43,9;56,0;7,2;3,4;0;0;1;AI Engineer
+A331;Getrennte Systeme und schlechte Kundendaten bleiben im Vertrieb die Haupthürde für KI.;29,8;82,5;6,7;3,2;0;0;2;Vertrieb/Operations
+A184;Management Letter bemängeln bei KI vor allem Berechtigungen, Änderungsmanagement und Protokolle.;38,2;63,8;9,8;5,9;0;0;2;Wirtschaftsprüfer
+A176;Git und textbasierte Projektdateien für Power BI bleiben bei DACH-Mittelständlern die Minderheit.;29,5;83,3;7,2;3,0;0;0;2;Power-BI-Entwicklerin
+A238;Das BW-Ablöseprojekt hängt am ERP-Zeitplan und rutscht mit ihm.;32,6;75,3;8,1;4,2;0;0;2;BI-Leitung SAP
+A393;Ontologie und Context Layer werden das meistverkaufte Etikett, liefern aber meist kaum mehr als ein dokumentiertes Sternschema.;37,0;65,7;9,6;4,2;0;0;1;Analytics Engineer
+A040;Automatische Prüfketten ersetzen in reifen Teams die menschliche Vollprüfung durch Stichproben.;59,2;41,4;9,0;6,9;8;0;2;AI Engineer Agenten
+A144;Wirksame Stewardship läuft über Workflow-Sperren bei der Neuanlage, nicht über Katalog oder Gremium.;41,6;58,3;11,9;4,1;1;0;2;Data Steward
+A387;KI-Chat ersetzt Dashboards nicht, wird aber Anlass, einen großen Teil des Berichtsbestands abzuschalten.;55,0;43,5;12,7;5,4;4;0;1;Head of Data
+A103;Studien zeigen weiter einen messbaren, aber kleinen Vorsprung der KI-Nutzer, keinen Produktivitätssprung.;33,9;71,7;9,2;3,9;0;0;2;CDO Mittelstand
+A171;Die CDAIO-Rolle polarisiert sich: Teils Ergebnisverantwortung, teils Eingliederung unter CIO, COO oder CFO.;35,4;67,6;11,2;3,0;0;0;1;CDO
+A350;Mindestens zwei große Anbieter weisen Agentenzugriffe in der Nutzungsstatistik getrennt aus.;39,5;60,5;10,1;4,7;0;0;2;Produktchef
+A131;Git, Code-Review, Tests und KI-Agenten für Modelle und Reports werden in größeren Power-BI-Teams Norm.;50,9;47,5;10,7;3,9;3;0;1;BI Developer
+A106;Lineage für kritische Risikokennzahlen wird häufiger durch Prüfungsfeststellungen finanziert als durch KI-Programme.;33,8;70,5;9,0;4,6;0;0;2;Governance Bank
+A250;Semantik und Kontext verdrängen neue Dashboards von Platz 1 der Roadmap, die meisten Initiativen bleiben unter Produktionsreife.;48,8;49,3;11,0;4,7;0;0;1;Data PM
+A068;"Fachbereiche misten Dashboards aus; Standardfragen wandern in Chat, Teams oder Outlook, Excel überlebt.";49,0;48,7;11,6;4,0;2;0;1;Fachbereichsleitung
+A090;Data- und KI-Governance werden organisatorisch zusammengelegt, meist ohne Zusatzbudget.;40,5;58,9;8,3;3,3;0;0;1;Head of Data
+A043;Die Mehrheit der DACH-Maschinenbauer mit BW 7.5 hat es Ende 2027 noch produktiv.;31,2;76,3;7,4;4,5;0;0;2;BI-Leitung SAP
+A029;Der Anteil der Junior-Stellen an Data-Engineering-Ausschreibungen in DACH sinkt gegenüber 2026.;35,6;66,0;10,0;5,2;0;0;2;Data Engineer Scale-up
+A314;Das Verbot der Cloud-Wechselentgelte löst keine Wechselwelle aus, wird aber Verhandlungshebel.;29,6;80,0;8,3;5,1;0;0;1;Governance
+A217;Mindestens zwei von Microsoft, Databricks und Snowflake dokumentieren vortrainierte Zeitreihenmodelle als produktiv nutzbar.;31,3;74,9;8,2;7,2;0;0;2;Data Scientist klassisch
+A275;Kein Datenagent erreicht auf einem unabhängig geprüften, unternehmensnahen Benchmark 95 %.;29,3;80,3;8,2;4,0;0;0;2;Informatikprofessorin
+A072;Eine begutachtete Studie belegt, dass LLM-Datenagenten bei Kausalfragen systematisch Störgrößen übersehen.;36,5;63,5;7,5;6,2;0;0;2;Data Scientist klassisch
+A294;Weniger als die Hälfte der KI-Nutzerbetriebe bietet KI-Schulungen an.;35,2;66,0;10,0;6,6;0;0;2;Arbeitsmarktforscher
+A135;Weniger als die Hälfte der Nutzerbetriebe hat interne KI-Regeln.;37,1;62,1;10,1;5,7;0;0;2;Arbeitsmarktforscher
+A050;Unter 20 % der DACH-Unternehmen mit dbt oder Power BI nutzen Ossie-Dateien als führende Kennzahlenquelle.;24,4;94,4;7,8;2,0;0;0;2;Analytics Engineer Code
+A340;Mindestens 45 % der Unternehmen erhöhen auch 2027 ihre KI-Ausgaben.;31,9;72,1;6,3;5,2;0;0;2;CDO Konzern
+A202;KI wird im BI-Team zuerst zum Entschlüsseln von Altlogik genutzt, nicht als Chat für Vorstände.;40,9;56,0;8,5;5,4;0;0;2;BI-Leitung SAP
+A208;Eine große Beratung kündigt im DACH-Raum Stellenabbau oder Einstellungsstopp an und nennt KI als Grund.;43,6;52,6;10,9;8,3;0;0;2;Unternehmensberater
+A142;FinOps für KI erhält einen festen Verantwortlichen, mehrere Fachbereiche bekommen harte Verbrauchslimits.;47,2;48,4;7,3;5,5;0;0;1;CDO
+A126;Evaluationssuiten werden in reifen Teams Pflicht-Check vor jedem Merge am Semantikmodell.;52,5;43,6;11,8;6,1;2;0;1;Analytics Engineer
+A069;Prompt-, Versions- und Ausgabeprotokolle werden Standardanforderung in Ausschreibungen für Finanz- und BI-Systeme.;48,5;46,5;10,5;4,6;1;0;2;Wirtschaftsprüfer
+A308;"Echtzeit wird oft gefordert und selten gebraucht; für klassisches BI bleibt Batch oder Micro-Batch die Regel.";25,7;88,5;7,4;2,6;0;0;1;Data Engineer
+A081;Mindestens drei europäische Daten- oder KI-Infrastruktur-Start-ups gehen an US-Käufer.;35,2;64,0;10,2;8,0;0;0;2;Investorin
+A269;Neue strategische Datenprodukte bekommen standardmäßig eine maschinenlesbare Schnittstelle (z. B. MCP) mit eigenen Nutzungszahlen.;60,0;37,7;11,9;4,6;10;0;1;Data PM
+A394;KI-Dublettenvorschläge werden üblich, automatisches Zusammenführen ohne Freigabe bleibt bei Kreditoren die Ausnahme.;29,9;76,1;6,1;5,5;0;0;2;Data Steward
+A168;"Großkunden holen Daten- und KI-Arbeit spürbar ins Haus; externe Aufträge werden kleiner und kürzer.";44,0;50,9;9,8;4,0;1;0;2;Unternehmensberater
+A076;Weniger als ein Viertel der BW-Kunden im Maschinenbau hat SAP Business Data Cloud als führende Plattform produktiv.;25,6;88,2;7,9;2,7;0;0;2;BI-Leitung SAP
+A127;"Pflichtfelder bleiben der häufigste Hebel und erzeugen weiter Platzhalter wie ""999"" oder ""Diverse"".";26,8;83,3;8,0;3,6;0;0;2;Data Steward
+A351;Mehr als 40 % der abhängig Beschäftigten arbeiten weiter ohne KI-Regel oder Verbot.;37,3;59,3;11,7;5,0;0;0;2;Teamleiter Logistik
+A389;Der Wegfall der Cloud-Wechselentgelte ab 12.01.2027 löst keine Wechselwelle aus.;24,2;91,2;8,0;2,5;0;0;2;Data PM extern
+A082;Ohne mitgelieferten Geschäftskontext erreicht kein Modell in einer vergleichbaren Studie 80 % richtige Datenantworten.;42,0;52,5;10,9;6,9;0;0;2;Analytics Engineer Skeptiker
+A156;"Die Agenten-Entscheidungsprognose (50 %) ist Ende 2027 nicht seriös nachweisbar; autonome Analytics bleibt eng begrenzt.";25,3;86,7;5,8;2,3;0;0;1;BI Developer
+A190;Bias-Tests mit sensiblen Daten bleiben selten, obwohl sie rechtlich leichter werden.;26,0;84,4;12,2;1,8;0;0;1;Governance
+A158;Die EZB nennt Risikodatenaggregation auch in den Prioritäten ab Ende 2027 als Schwachstelle.;27,0;81,7;10,1;3,6;0;0;2;Governance Bank
+A328;"Agenten bekommen eigene Identitäten, Rechte und Abschaltknöpfe; ein großer Händler dokumentiert das öffentlich.";55,1;39,1;10,9;5,7;2;0;2;Head of Data Handel
+A358;Rund die Hälfte der Unternehmen meldet weiter KI-Funktionen, die Tests bestehen und dann beim Kunden scheitern.;40,1;54,1;4,2;4,6;0;0;1;AI Engineer
+A157;Excel bleibt die eigentliche BI-Oberfläche und gewinnt durch KI Nutzungszeit von Dashboards zurück.;51,3;42,0;11,1;5,6;3;0;1;Business User
+A368;"Reine Report-Bau-Ausschreibungen werden zur Minderheit; verlangt werden Fabric, Modellierung oder Governance.";41,9;51,4;10,3;3,7;0;0;2;Power-BI-Entwicklerin
+A016;Apache Ossie erreicht keine Version 1.0 oder wird höchstens für Import/Export genutzt.;27,2;80,0;10,2;5,2;0;0;2;Data Engineer Scale-up
+A226;"""KI-Reparatur"" (generierte DAX-Measures, doppelte Modelle aufräumen) wird ein eigener Projekttyp.";41,6;51,4;8,1;6,9;0;0;2;Power-BI-Entwicklerin
+A334;"Personal- und Bonitäts-Scoring wird der erste große Hochrisiko-Streit; dazu erscheint eine Behördenposition oder ein Urteil.";50,2;42,6;14,4;5,1;2;0;2;Juristin
+A165;Ein DAX-Konzern schließt eine Vereinbarung ab, die KI-Agenten ausdrücklich regelt.;39,0;54,0;13,9;8,2;1;0;2;Arbeitsmarktforscher
+A080;Produktive KI auf SAP-Daten läuft überwiegend mit Nicht-SAP-Werkzeugen.;39,8;54,4;8,8;4,4;0;0;2;BI-Leitung SAP
+A249;Viele Unternehmen beenden mehr KI-Piloten, als sie neu in den Betrieb bringen.;42,1;50,8;5,4;5,1;0;0;1;CDO
+A092;Abrechnung pro gelöster Aufgabe bleibt bei Datenplattformen die Ausnahme.;24,3;88,0;8,0;2,4;0;0;2;AI Engineer Agenten
+A024;Ein neuer Tarifvertrag in Deutschland enthält ausdrückliche KI-Regeln.;34,1;62,9;14,9;7,8;1;0;2;Arbeitsmarktforscher
+A198;"Datenräume wachsen nur unter Abnehmer- oder Regulierungsdruck; ein sich selbst tragender offener Marktplatz bleibt aus.";24,7;85,8;7,6;1,8;0;0;2;Data PM extern
+A145;Ein DACH-Fall mit Kunden- oder Preisdaten in einem nicht freigegebenen KI-Tool wird öffentlich.;46,1;45,8;8,0;4,7;0;0;2;Vertrieb/Operations
+A001;Agenten setzen in vielen Teams mehr Abfragen auf das Semantikmodell ab als Menschen über Dashboards.;73,3;28,6;12,1;5,0;16;0;1;Analytics Engineer
+A244;Gesprächsnotizen und CRM-Aktivitäten werden in KI-nutzenden Teams überwiegend automatisch erfasst.;39,2;53,9;9,0;6,0;0;0;2;Vertrieb/Operations
+A221;Kein großer BI-Assistent zeigt standardmäßig eine geprüfte Intervallabdeckung bei Prognosen an.;23,8;88,1;7,3;2,8;0;0;2;Data Scientist klassisch
+A104;Keine repräsentative DACH-Erhebung zeigt, dass über 20 % der KI-Nutzer Effekte mit Kontrollgruppe messen.;22,9;91,2;6,8;1,8;0;0;2;Data Scientist klassisch
+A032;Excel bleibt das meistgenutzte Controlling-Werkzeug, Formeln und Makros entstehen aber überwiegend per KI-Anweisung.;48,3;43,4;10,6;6,5;1;0;2;Controllerin
+A199;Kein großer BI-Anbieter schafft die Pro-Nutzer-Lizenz für Ersteller ab.;22,8;91,5;8,1;1,7;0;0;2;Produktchef
+A372;Bei der Mehrheit der großen prüfungspflichtigen Unternehmen fragt der Prüfer ein KI-Verzeichnis ab.;47,5;43,6;10,6;6,7;1;0;2;Wirtschaftsprüfer
+A147;Bewerbungen für Analystenrollen enthalten häufiger Praxistests zum Erkennen fehlerhafter KI-Analysen.;32,5;63,2;7,4;6,4;0;0;1;BI Developer
+A007;"Recherche und Erstansprache laufen breit mit Agenten; Rabatte und Vertragszusagen bleiben freigabepflichtig.";40,5;51,1;7,5;5,7;0;0;2;Vertrieb/Operations
+A122;Unter 3.000 Mitarbeitenden haben die meisten Datenteams weniger als zehn Vollzeitstellen und kaufen Neues extern ein.;25,4;80,5;4,9;2,4;0;0;2;CDO Mittelstand
+A343;Kleine Spezialtools für Reporting werden häufiger gekündigt, weil Fachbereiche sie mit KI nachbauen.;47,8;42,4;10,7;4,6;5;0;2;Controllerin
+A366;Excel bleibt in Familienunternehmen das meistgenutzte Auswertungswerkzeug, auch mit lizenziertem KI-Assistenten.;21,6;93,5;5,9;1,7;0;0;2;CDO Mittelstand
+A114;Nur eine Minderheit der Unternehmen nimmt Stammdatenqualität in die Ziele von Einkaufsleitern auf.;22,8;88,4;7,8;2,5;0;0;2;Data Steward
+A305;Snowflake und Databricks bleiben beide eigenständig.;21,1;95,2;8,6;1,4;0;0;2;Marktanalyst
+A370;"Teamleiter bekommen Zahlen eher als Meldung statt Dashboard; zwei große Anbieter machen das zum Hauptthema.";46,7;42,8;12,7;5,0;1;0;2;Teamleiter Logistik
+A316;Die meisten Banken stützen sich bei bestehenden Scoring-Modellen zunächst auf die Altsystem-Regel.;28,5;69,5;9,4;4,4;0;0;2;Governance Bank
+A083;Eine große Beratung muss im deutschsprachigen Raum ein fehlerhaftes KI-gestütztes Ergebnis öffentlich korrigieren oder Honorar erstatten.;47,6;41,5;10,2;4,6;0;2;2;Unternehmensberater
+A324;Bias-Tests mit sensiblen Daten bleiben bei deutschen Banken die Minderheit.;24,0;83,2;12,9;3,6;0;0;2;Governance Bank
+A270;IFRS 18 verändert das Finanzreporting stärker als jedes KI-Projekt.;38,4;51,0;10,3;6,6;0;0;2;CFO
+A227;Vollständige ACID-Garantien für Agenten gibt es nicht als Produkt, höchstens als Werbeaussage.;25,4;78,8;11,3;5,3;0;0;2;Informatikprofessorin
+A140;Viele Firmen legen einen spürbaren Teil ihrer Datenprodukte still oder zusammen, weil Nutzer oder Owner fehlen.;37,3;52,1;11,1;5,2;1;0;1;Data PM
+A162;Ein großer Cloud-Anbieter wird öffentlich per Beschwerde, Klage oder Verfahren wegen Wechselhürden angegriffen.;33,2;59,3;7,9;6,0;0;0;2;Juristin
+A395;Mehr Teams prüfen Alternativen zu Fivetran/dbt, die meisten bleiben aber.;26,6;74,2;9,2;3,7;0;0;1;Data Engineer
+A293;Die meisten Vertriebsleitungen melden weiter eine manuell korrigierte Umsatzprognose.;22,3;87,9;5,9;2,3;0;0;2;Vertrieb/Operations
+A046;Go-lives von Hochrisiko-KI im HR- und Kreditbereich stauen sich im vierten Quartal 2027.;42,2;45,9;10,6;4,2;0;0;1;AI Engineer
+A128;"Copilot ersetzt Q&A im Mittelstand nicht flächendeckend; viele lassen die Funktion ersatzlos wegfallen.";28,2;68,7;8,8;5,1;0;0;2;Power-BI-Entwicklerin
+A243;Unter 35 % der Unternehmen nutzen KI produktiv in internen Kontrollen.;25,5;76,4;7,0;4,9;0;0;2;CFO
+A118;Der Power-BI-Konverter für Apache Ossie ist öffentlich nutzbar, überträgt komplexe DAX-Modelle aber nicht verlustfrei.;32,5;59,4;10,5;6,5;0;0;2;Analytics Engineer Code
+A172;Typische Migrationsprojekte legen mindestens 30 % der BW-Queries und Berichte still.;36,2;53,1;7,5;4,5;0;0;2;BI-Leitung SAP
+A005;Kein Anbieter außerhalb der acht großen Plattformen wird erste BI-Wahl im DACH-Neugeschäft.;20,8;92,0;11,1;2,6;0;0;2;Marktanalyst
+A341;Eine kontrollierte Studie isoliert den Effekt semantischer Schichten und findet mindestens 10 Prozentpunkte Gewinn.;48,1;39,5;14,5;5,7;1;0;2;KI-Forscher
+A222;In der Bitkom-Umfrage 2027 nutzen mindestens 22 % der KI-affinen Unternehmen Agenten.;29,8;63,9;7,7;5,9;0;0;2;CDO Konzern
+A173;Einstiegsstellen in Deutschland liegen im Juli 2027 mindestens 30 % unter 2019.;37,3;50,0;12,7;6,2;1;0;2;Junior Analyst
+A163;Pro Großunternehmen wird mindestens ein prominentes Agentenprojekt gestoppt oder verschoben und als Datenproblem etikettiert.;38,4;48,9;5,8;8,0;0;0;1;Data PM
+A213;Q1 2027 wird für Power-BI-Teams ein Aufräumquartal wegen Q&A-Ende und Wechsel der Copilot-Oberfläche.;34,2;54,3;10,4;5,4;0;0;1;BI Developer
+A166;Excel bleibt im Werkscontrolling das meistgenutzte Auswertungswerkzeug.;20,0;93,8;5,1;1,1;0;0;2;BI-Leitung SAP
+A017;Abschlussprüfer verlangen bei der Mehrheit der DAX-/MDAX-Konzerne ein Verzeichnis rechnungslegungsrelevanter KI.;50,0;37,1;12,1;6,3;3;0;2;CFO
+A087;Der interne Datenmarktplatz für Menschen scheitert häufig und wird zur Registry im Hintergrund.;36,3;51,5;10,8;5,0;0;0;1;Data PM
+A313;Ein zwingendes, eigenständiges KI-Mitbestimmungsrecht tritt nicht in Kraft.;19,8;94,3;9,5;1,2;0;0;2;Arbeitsmarktforscher
+A058;Der gemeldete Effizienzgewinn durch KI im Controlling liegt weiter unter 30 %.;26,8;69,5;5,5;3,3;0;0;2;Controllerin
+A377;Stellenanzeigen für Controller verlangen häufiger KI-Praxis, ohne dass VBA oder SQL Pflicht wird.;27,3;67,8;7,3;4,6;0;0;2;Controllerin
+A014;Keine amtliche Statistik weist einen gesamtwirtschaftlichen Beschäftigungseinbruch durch KI nach.;20,0;92,8;6,6;1,4;0;0;2;Arbeitsmarktforscher
+A180;"Reine Backlog-Verwalter verlieren Stellen; gesucht werden Product Owner mit Ergebnis-, Kosten- und Evaluationskompetenz.";35,9;51,2;11,1;4,9;1;0;1;Data PM
+A102;Der Fachbereich finanziert KI mit eigenen Stellen, auch in Reporting und Controlling.;45,4;41,4;11,3;4,6;2;0;1;Fachbereichsleitung
+A345;In den meisten größeren Controlling-Abteilungen läuft eine selbst gebaute KI-Anwendung im Monatsprozess ohne IT-Betrieb.;57,2;31,8;7,4;7,3;1;0;2;Controllerin
+A159;Vollautonome Buchungen wesentlicher Beträge bleiben im DACH-Mittelstand unter 5 % der Unternehmen.;19,8;93,1;4,9;1,4;0;0;2;Wirtschaftsprüfer
+A268;Kein unabhängiger Benchmark zeigt ein Foundation-Modell, das ARIMA, ETS und Boosting bei Prognosen durchgängig schlägt.;23,3;78,5;6,8;3,8;0;0;2;Data Scientist klassisch
+A015;Ohne zertifizierte Kennzahlendefinitionen geht kein Analytics-Agent breit live.;56,0;32,3;10,1;5,5;3;0;1;CDO
+A169;BI-Budgets bleiben im Maschinenbau real flach, selbst wenn die Branche wieder wächst.;27,5;66,8;8,4;3,8;0;0;2;BI-Leitung SAP
+A179;Ende 2027 kann die Mehrheit der deutschen Großunternehmen ihre KI-Ausgaben beziffern, viele verrechnen sie an Fachbereiche.;39,4;46,5;8,3;4,0;0;0;1;Fachbereichsleitung
+A023;dbt Core 2.x ist allgemein verfügbar, die meisten DACH-Projekte laufen noch auf 1.x.;28,0;66,0;12,0;4,3;0;0;2;Analytics Engineer Code
+A086;"Der Begriff Data Mesh verschwindet aus vielen Programmtiteln; Plattform und Regeln werden wieder zentralisiert.";28,4;64,3;10,6;4,3;0;0;2;Data Product Owner Mesh
+A247;Mindestens zwei weitere DAX-/MDAX-Konzerne bündeln Daten und KI auf Vorstands- oder direkter Berichtsebene.;33,8;53,8;9,0;5,1;0;0;2;CDO Konzern
+A035;Mindestens 45 % der gemeldeten DORA-Vorfälle entstehen außerhalb des meldenden Instituts.;33,6;53,8;12,0;5,3;0;0;2;Data Engineer Versicherung
+A233;Die Marke, dass Agenten die Hälfte der Geschäftsentscheidungen unterstützen oder treffen, wird im DACH-Mittelstand klar verfehlt.;20,3;89,0;3,8;2,8;0;0;1;Head of Data
+A079;Der 80-%-Horizont des besten Modells bleibt unter der Hälfte seines 50-%-Horizonts.;22,9;78,3;10,8;6,6;0;0;2;KI-Forscher
+A111;Infrastruktur und Datenaufbereitung bleiben häufiger genannte große KI-Kostenblöcke als Tokens.;30,2;59,5;7,2;3,2;0;0;2;CDO Konzern
+A200;Das erste Quartal bringt Frust, weil gewohnte Frage-Funktionen in Power BI verschwinden oder umziehen.;30,3;58,4;10,0;5,0;0;0;1;Business User
+A245;Ein öffentlicher Fall einer falschen Unternehmenszahl wird auf eine ungeprüfte KI-Tabelle zurückgeführt.;54,5;33,1;9,2;6,3;0;2;1;Business User
+A321;Der Titel Data Scientist verliert in DACH-Anzeigen Anteile an AI Engineer, Statistik bleibt Anforderung.;25,2;70,4;8,2;4,2;0;0;2;Data Scientist klassisch
+A155;Erste DACH-Konzerne prüfen den Zugriffszweck automatisch bei der Abfrage statt nur beim Antrag.;51,8;34,5;14,1;6,6;5;0;2;Data Product Owner Mesh
+A320;Verbrauchsabhängige KI- und Plattformkosten werden in den meisten Konzernen eigene Planposition mit monatlicher Abweichungsanalyse.;45,9;38,9;9,0;4,2;0;0;2;CFO
+A091;Ein getesteter Ausstiegsplan wird bei neuen Cloud-Datenplattformen für kritische Funktionen übliche Freigabebedingung.;47,4;37,1;12,4;5,3;1;0;2;Data Engineer Versicherung
+A066;In den meisten Konzernen mit Datenmarktplatz ist mindestens ein Produkt per MCP o. Ä. produktiv für KI-Assistenten nutzbar.;52,0;34,2;10,3;5,5;0;0;2;Data Product Owner Mesh
+A056;Kein bedeutendes deutsches Institut macht öffentlich, dass ein KI-Agent allein über Verbraucherkredite entscheidet.;19,1;92,2;7,0;2,0;0;0;2;Governance Bank
+A129;Finanzbereiche geben KI-Mittel in Tranchen frei, mit Abbruchkriterium und Messung gegen eine Nulllinie.;44,0;39,9;10,4;5,9;1;0;2;CFO
+A210;Rollierende Forecasts verdrängen Teile der Jahresplanung, das klassische Budget bleibt meist bestehen.;31,4;56,5;8,6;7,6;0;0;1;Fachbereichsleitung
+A120;Höchstens ein Drittel der Mesh-Konzerne verrechnet Datenprodukte intern verbrauchsabhängig.;20,4;84,8;7,2;2,6;0;0;2;Data Product Owner Mesh
+A254;Die EZB veröffentlicht Beobachtungen aus KI-Pilotprüfungen mit Datenqualität oder Erklärbarkeit als Mangel.;38,2;45,7;11,5;5,9;0;0;2;Governance Bank
+A134;"Klassische Steward-Arbeit wird weitgehend automatisiert; Rollen mit Entscheidungs- und Vetorecht gewinnen.";49,9;34,4;10,6;6,7;2;0;1;Governance
+A236;Kleine Teams verlagern Lasten messbar auf DuckDB und ähnliche Single-Node-Engines.;34,3;49,6;11,5;4,9;0;0;2;Data Engineer Scale-up
+A194;Databricks geht bis Ende 2027 an die Börse.;34,9;49,4;14,4;4,4;0;0;2;Investorin
+A130;Kein DAX-40-Konzern lässt extern berichtete Finanzzahlen vollautonom freigeben.;17,8;97,0;5,4;0,8;0;0;2;AI Engineer Agenten
+A400;Ein großer Anbieter verschärft die Lizenz eines verbreiteten Open-Source-Datenwerkzeugs, und es entsteht ein sichtbarer Fork.;46,8;36,5;13,2;5,0;0;5;2;Data Engineer Scale-up
+A139;Mindestens zwei große DACH-Onlinehändler berichten über Agenten, die in festen Grenzen ohne Einzelfreigabe handeln.;47,4;36,2;8,3;6,8;1;0;2;Head of Data Handel
+A048;Databricks ist Ende 2027 börsennotiert.;34,6;49,2;14,4;4,5;0;0;2;Marktanalyst
+A375;Mindestens jedes dritte Unternehmen um 2.000 Mitarbeitende kürzt KI-Assistenzlizenzen nach dem ersten Jahr auf aktive Nutzer.;40,1;42,6;8,9;3,9;0;0;2;CDO Mittelstand
+A038;In Deutschland tritt keine Reform in Kraft, die Scheinselbstständigkeit für IT-Freie klar löst.;20,2;84,0;8,7;2,8;0;0;2;Power-BI-Entwicklerin
+A124;Kein deutsches Bußgeld über 1 Mio. Euro wegen Hochrisiko-Verstößen nach dem AI Act wird bekannt.;17,5;96,7;5,5;0,8;0;0;2;Juristin
+A212;Rechtsunsicherheit bleibt in der nächsten DIHK-Umfrage das meistgenannte Hemmnis der Datennutzung.;24,6;68,5;7,0;4,3;0;0;2;CDO Mittelstand
+A373;Der KI-Abstand zwischen großen und kleinen Unternehmen bleibt über 35 Prozentpunkten.;25,0;67,3;8,1;7,7;0;0;2;Unternehmensberater
+A376;Kosten pro erfolgreich erledigter Aufgabe werden Go-live-Kriterium, mit harten Token-Budgets und Modell-Routing.;51,6;32,1;11,5;5,9;2;0;1;AI Engineer
+A255;Ein europäisches KI- oder Daten-Start-up mit über 100 Mio. USD Finanzierung wird insolvent oder unter Kapital verkauft.;31,2;53,9;9,5;7,2;0;0;2;Investorin
+A153;Datenteams im Digitalhandel bleiben gleich groß, schreiben aber kaum noch reine Reporting-Stellen aus.;34,6;48,2;7,3;4,4;0;0;2;Head of Data Handel
+A141;Kein DAX-Konzern gibt an, dass KI wesentliche Buchungen ohne menschliche Freigabe vornimmt.;17,5;95,3;5,9;1,1;0;0;2;CFO
+A115;Kein NIS2-Bußgeld in Millionenhöhe wird in Deutschland bekannt.;17,9;93,0;6,5;1,7;0;0;2;CISO
+A078;Rein erfolgsabhängige Honorare bleiben unter 10 % des Umsatzes mit Daten- und KI-Beratung.;18,6;89,3;7,3;1,9;0;0;2;Unternehmensberater
+A235;Die Mehrheit der Versicherer mit Mainframe betreibt ihr zentrales DWH weiter ganz oder teilweise on-premises.;21,3;77,8;4,5;4,5;0;0;2;Data Engineer Versicherung
+A347;Ein neuer öffentlicher Test zeigt Text-to-SQL auf gut modelliertem Schema höchstens 3 Punkte hinter dem Semantic Layer.;52,5;32,0;20,9;7,2;4;5;2;Analytics Engineer Skeptiker
+A357;Fehlendes Wissen bleibt bei Destatis unter den drei meistgenannten Gründen gegen KI.;19,1;86,2;7,9;4,0;0;0;2;Teamleiter Logistik
+A360;Budgetrunden verlangen für große Datenprodukte eine Rechnung aus Betriebskosten, Agentenlast und Nutzen.;44,0;37,0;12,3;6,1;1;0;1;Data PM
+A349;Ein DAX-40-Konzern beziffert einen KI-Ergebnisbeitrag in Euro ohne nachvollziehbare Methodik.;25,4;65,0;9,3;5,7;0;0;2;Unternehmensberater
+A125;Ein Preis- oder Rabattfehler eines Agenten bei einem europäischen Händler wird öffentlich.;41,2;39,6;6,6;5,7;0;1;2;Head of Data Handel
+A306;Kein großer DACH-Logistiker oder Industriebetrieb lässt KI Schichtpläne ohne menschliche Freigabe festlegen.;19,0;86,0;7,1;2,8;0;0;2;Teamleiter Logistik
+A310;Mehr als die Hälfte der Junior-Anzeigen für Datenanalyse verlangt praktische Berufserfahrung.;28,3;57,6;10,8;4,2;0;0;2;Junior Analyst
+A182;Kein großer DACH-Händler meldet mehr als 5 % Umsatz über autonom kaufende KI-Agenten.;17,1;95,0;4,2;1,3;0;0;2;Head of Data Handel
+A047;Banken und Versicherer liegen bei KI-Governance vorn, nicht aber beim messbaren Nutzen.;27,1;59,8;5,7;2,5;0;0;2;Unternehmensberater
+A138;Mindestens drei begutachtete Arbeiten auf SIGMOD, VLDB oder CIDR behandeln Agenten als eigene Lastklasse.;19,1;84,3;11,8;3,4;0;0;2;Informatikprofessorin
+A380;Revision oder Wirtschaftsprüfer fragen regelmäßig nach einer Liste KI-gebauter Dateien mit Eigentümer und Testnachweis.;49,0;32,8;9,4;4,9;1;0;2;Controllerin
+A117;Der beste Agent löst im Data Agent Benchmark mindestens 80 % im ersten Versuch.;39,0;40,1;16,8;5,4;1;0;2;AI Engineer Agenten
+A348;"Die Prognose ""Agenten treffen oder unterstützen die Hälfte der Entscheidungen"" wird höchstens durch großzügige Zählweise erfüllt.";19,3;82,5;5,0;4,1;0;0;1;Business User
+A148;Werkstudium und Praktikum halten sich besser als Juniorstellen und werden Haupteingang in den Beruf.;28,7;55,4;9,3;4,2;0;0;2;Junior Analyst
+A160;Die BaFin weist für 2026 mehr DORA-Vorfälle aus als für 2025.;25,0;63,2;9,9;4,3;0;0;2;Data Engineer Versicherung
+A187;"Risikobasierte Autofreigabe von Code wird Standard in schnellen Datenteams; ein weiterer DACH-Händler nennt eine Quote ab 30 %.";49,1;31,4;11,7;3,7;2;0;2;Head of Data Handel
+A196;Generative KI wird laut IAB in mehr als einem Drittel der Betriebe genutzt.;27,0;57,5;8,8;7,3;0;0;2;Arbeitsmarktforscher
+A281;Stammdaten bekommen in den meisten Häusern mit rund 2.000 Mitarbeitenden mehr Datenbudget als generative KI.;38,4;41,8;8,1;7,3;0;0;2;CDO Mittelstand
+A356;Bestands-, Liefer- und Kapazitätsprobleme kommen häufiger als Meldung mit Handlungsvorschlag statt als Bericht.;45,2;35,0;10,1;5,7;1;0;2;Vertrieb/Operations
+A382;Mindestens drei große DACH-Händler beschreiben einen Datenagenten auf semantischer Schicht im Regelbetrieb.;42,1;36,8;8,7;8,0;0;0;2;Head of Data Handel
+A149;"2027 wird das Jahr der Agenten-Abschaltungen; ""Anzahl Agenten"" verschwindet als Erfolgskennzahl.";45,8;34,0;6,9;3,8;0;0;1;AI Engineer
+A283;Die Bundesnetzagentur verhängt kein öffentlich bekanntes Data-Act-Bußgeld in Millionenhöhe.;16,4;95,0;4,1;0,9;0;0;2;Data PM extern
+A364;Über die Hälfte der Controlling-Bereiche lässt Abweichungskommentare von KI vorschreiben, Menschen geben frei.;45,0;34,4;8,6;4,2;1;0;2;Controllerin
+A011;Traffic von Shopping-Assistenten wird bei führenden Händlern ein eigener Kanal im Standardreporting.;32,3;48,0;8,8;4,8;0;0;2;Head of Data Handel
+A099;Bis Ende 2027 ist kein deutsches Bußgeld wegen Hochrisiko-Verstößen beim Kreditscoring bekannt.;15,9;96,3;4,5;1,5;0;0;2;Governance Bank
+A369;Ein Streit über KI-Leistungsüberwachung in Lager oder Produktion kommt vor Gericht oder in die überregionale Presse.;32,1;47,0;13,7;6,0;0;0;2;Teamleiter Logistik
+A031;IAB oder Indeed weisen KI nicht eindeutig als Hauptursache des Einstiegsstellen-Rückgangs nach.;18,8;80,7;9,0;2,6;0;0;2;Junior Analyst
+A232;Eine eigenständige CDO-Rolle bleibt im Mittelstand die Ausnahme.;16,5;91,7;3,1;0,9;0;0;2;CDO Mittelstand
+A290;Ein DACH-Unternehmen berichtet, ein Semantic-Layer-Projekt verkleinert oder durch Modelle plus Kontextdateien ersetzt zu haben.;40,8;37,2;13,3;7,2;0;1;2;Analytics Engineer Skeptiker
+A337;Auswahlverfahren für Junior-Analysten prüfen häufiger das Finden von KI-Fehlern als freies SQL-Schreiben.;37,2;40,0;8,5;4,2;0;0;2;Junior Analyst
+A267;Eine Bank im EZB-Bereich erhält eine öffentliche förmliche Sanktion mit Bezug zu Risikodaten oder Meldewesen.;41,1;36,8;13,2;7,5;0;1;2;Governance Bank
+A186;Eine begutachtete Studie zeigt, dass Validierungsschleifen genauer sind, die Kosten aber mindestens verdoppeln.;30,0;49,0;9,4;6,9;0;0;2;Informatikprofessorin
+A237;Snowflakes Produktumsatz wächst im Q3 des Geschäftsjahres 2028 langsamer als 40 %.;18,8;77,5;12,0;7,3;0;0;2;Produktchef
+A188;Schichtübergabe läuft in den meisten mittelständischen Betrieben noch über Tafel, Zettel, Excel oder Zuruf.;18,4;81,0;5,1;5,3;0;0;2;Teamleiter Logistik
+A057;"Iceberg v4 wird 2027 kein Produktionsstandard; die meisten Tabellen bleiben auf v2 oder v3.";16,1;91,1;6,7;2,0;0;0;1;Data Engineer
+A379;Das Ausbildungsangebot bleibt über dem Niveau von 2019, Junior-Stellen in der Softwareentwicklung darunter.;24,7;59,0;11,8;5,2;0;0;2;Junior Analyst
+A338;Im ersten Halbjahr 2027 steigen in vielen Einkaufsabteilungen die Klärfälle durch strukturierte Rechnungen.;26,9;53,5;8,5;5,1;0;0;2;Data Steward
+A030;Iceberg v4 ist Ende 2027 in keiner großen Engine Standard für neue Tabellen.;15,9;91,0;6,3;2,4;0;0;2;Data Engineer Scale-up
+A065;"KI senkt die Prüfungshonorare nicht breit; das DAX-40-Durchschnittshonorar fällt um höchstens 5 %.";17,1;83,3;7,5;3,0;0;0;2;Wirtschaftsprüfer
+A258;Mindestens zwei neue Benchmarks messen Wiederholbarkeit als Hauptmetrik.;25,6;57,4;12,1;10,4;0;0;2;KI-Forscher
+A229;Ein Anbieter veröffentlicht einen Semantik-Test mit mindestens 100 Fragen auf realem Unternehmensschema.;27,2;52,8;11,2;4,9;0;0;2;Analytics Engineer Skeptiker
+A020;Gegen deutsche Behörden wird kein KI-Bußgeld verhängt, trotz öffentlich kritisierter Fälle.;15,3;93,5;6,6;1,5;0;0;2;Juristin
+A322;Kein großer DACH-Versicherer berichtet, dass ein Agent DWH-Ladeketten nachts ohne Freigabe repariert.;15,9;90,2;4,8;3,2;0;0;2;Data Engineer Versicherung
+A136;Höchstens jedes zehnte DAX-40-Unternehmen veröffentlicht eine freiwillige KI-Bescheinigung nach IDW PS 861.;15,8;90,1;6,8;2,3;0;0;2;Wirtschaftsprüfer
+A388;Ein deutscher Industriekonzern verkauft eigene KI-Agenten an Dritte und weist dafür Umsatz oder Auftragseingang aus.;35,9;40,2;11,1;7,8;1;0;2;CDO Konzern
+A271;Festpreise und Pakete nehmen zu, der Stundensatz bleibt aber das häufigste Freelancer-Modell.;17,8;80,1;6,7;3,9;0;0;2;Power-BI-Entwicklerin
+A241;Kein eigenständiger europäischer Katalog-, Datenqualitäts- oder Semantikanbieter schließt eine Runde ab 250 Mio. USD ab.;16,1;86,7;8,5;2,2;0;0;2;Investorin
+A052;Mindestens zwei weitere große BI-Anbieter verkaufen Lesezugriff als Kapazität statt pro Kopf.;42,8;33,5;14,6;5,0;3;0;2;Produktchef
+A026;Mindestens 33 % der Industriefirmen melden in der KPMG-Folgestudie technische Integrationsprobleme.;19,9;69,5;3,8;5,7;0;0;2;CDO Konzern
+A248;Klassische Benchmarks wie Spider 1.0 und BIRD verlieren ihre Rolle als Leitmaß in Modellankündigungen.;17,5;79,3;9,0;2,8;0;0;2;KI-Forscher
+A333;Mindestens drei DACH-Konzerne berichten von Agenten, die Pipeline-Störungen ohne Einzelfreigabe beheben.;52,1;26,2;12,5;5,2;2;1;2;AI Engineer Agenten
+A218;Apache Polaris wird der meistgenutzte herstellerneutrale Iceberg-Katalog.;28,9;46,9;12,3;4,2;0;0;2;Data Engineer Scale-up
+A273;Die Bundesnetzagentur führt erste sichtbare Data-Act-Verfahren, aber kein Bußgeld in Millionenhöhe.;26,8;51,1;8,6;6,4;0;0;1;Governance
+A291;Weniger als fünf DAX-Konzerne beziffern im Geschäftsbericht 2026 einen konkreten KI-Ergebniseffekt in Euro.;19,4;70,5;5,9;7,5;0;0;2;CFO
+A374;Die nächste BDU-Honorarstudie zeigt keinen realen Anstieg der Beratungs-Tagessätze.;21,0;64,2;8,8;4,2;0;0;2;Unternehmensberater
+A323;Ein Zivilverfahren in Deutschland über Datenzugang bei vernetzten Produkten wird öffentlich bekannt.;26,8;50,0;9,7;5,3;0;0;2;Data PM extern
+A100;Konzerne mit reifem Mesh legen mehr Datenprodukte still oder zusammen, als sie neu freigeben.;34,2;39,4;10,4;5,6;0;0;2;Data Product Owner Mesh
+A392;Ein dokumentierter Fall zeigt abweichende Kennzahlen nach einer Ossie-Konvertierung.;31,3;42,2;9,5;4,2;0;0;2;Analytics Engineer Code
+A330;Kosten pro erledigter Aufgabe ersetzen Tokenkosten als Steuerungsgröße.;48,9;27,4;10,5;4,5;3;0;2;Head of Data Handel
+A225;Die Bilanzkontrolle veröffentlicht in Deutschland keine Fehlerfeststellung, die KI ausdrücklich als Ursache nennt.;14,1;94,3;4,1;0,9;0;0;2;CFO
+A384;KI-Anforderungen stehen in mindestens einem Monat in über 5 % aller Stellenanzeigen.;30,2;43,8;10,6;7,0;0;0;2;Junior Analyst
+A278;Produktdatenqualität wird in führenden Handelshäusern Ziel auf Geschäftsleitungsebene.;34,5;38,1;10,6;6,2;0;0;2;Head of Data Handel
+A234;Mindestens 15 % der DACH-Anzeigen für Analytics Engineers nennen Semantic Layer oder semantisches Modell.;29,9;44,5;10,4;7,3;0;0;2;Analytics Engineer Code
+A018;"2027 wird das große dbt-Migrationsjahr auf v2; Makros, Packages und Adapter bremsen stärker als erwartet.";36,8;34,5;12,4;5,1;0;0;1;Analytics Engineer
+A219;Die Mehrheit der DAX-40-Konzerne führt Agenten als eigene Identitätsklasse mit Eigentümer und Ablaufdatum.;59,0;21,8;13,2;3,8;7;0;2;CISO
+A266;Mindestens 60 % der Firmen sagen in der Bitkom-Umfrage, dass klassische IT-Einstiegsaufgaben wegfallen.;37,0;35,0;10,9;5,7;0;0;2;Junior Analyst
+A008;Weniger als 25 % der deutschen Firmen ab 20 Beschäftigten verkaufen Daten.;15,3;84,0;5,1;5,4;0;0;2;Data Product Owner Mesh
+A108;Es entsteht kein Community-Fork von dbt Core mit mehr als 5.000 GitHub-Sternen.;14,6;88,6;7,5;3,6;0;0;2;Analytics Engineer Code
+A326;Datenanalyse bleibt unter 20 % der beruflichen KI-Nutzer als Einsatzzweck.;23,2;54,9;5,6;5,4;0;0;2;Teamleiter Logistik
+A280;Ein deutschsprachiger öffentlicher Benchmark für Unternehmensdatenfragen erscheint.;27,1;47,3;9,2;7,2;0;0;2;KI-Forscher
+A002;Kein großer deutscher Versicherer meldet die vollständige Abschaltung seines Mainframes.;13,9;89,2;3,9;4,0;0;0;2;Data Engineer Versicherung
+A132;Mindestens drei deutsche Universitäten nehmen Prüfung KI-generierter Abfragen in Datenbank-Module auf.;20,9;59,7;10,6;7,5;0;0;2;Informatikprofessorin
+A276;Der Median-Stundensatz für Data-&-Analytics-Freelancer liegt 2027 bei höchstens 100 Euro.;19,5;62,8;6,6;5,2;0;0;2;Power-BI-Entwicklerin
+A311;Der Anteil deutscher Firmen, die Daten anbieten, bleibt unter 25 %.;15,2;81,5;5,2;7,1;0;0;2;Data PM extern
+A240;Die Dunkelverarbeitung der Versicherer steigt laut GDV um höchstens 5 Prozentpunkte.;16,8;72,1;5,5;4,7;0;0;2;Data Engineer Versicherung
+A071;Die Lücke an IT-Fachkräften in Deutschland steigt nicht wieder über 100.000.;20,8;58,0;7,5;7,4;0;0;2;Junior Analyst
+A223;Mindestens drei DAX-/MDAX-Industriekonzerne beziffern einen KI-Ergebnisbeitrag von je über 100 Mio. Euro.;46,6;26,1;11,6;4,7;2;0;2;CDO Konzern
+A009;Mindestens zwei deutsche Industriekonzerne nennen Agenten, die in über zehn Werken in festen Grenzen selbst entscheiden.;54,0;22,1;10,5;4,4;1;1;2;CDO Konzern
+A154;Ein führender Text-to-SQL-Benchmark erscheint korrigiert mit sichtbar veränderter Rangliste.;21,8;53,9;10,5;4,9;0;0;2;Informatikprofessorin
+A289;Die IT-Belegschaft der deutschen Versicherer sinkt nicht unter den Stand von 2024.;15,7;76,0;6,9;4,8;0;0;2;Data Engineer Versicherung
+A390;Ein öffentlicher DACH-Fall einer falschen KI-Zahl macht den Herkunftsnachweis zur Standardanforderung.;65,0;17,8;7,9;2,5;2;6;1;Fachbereichsleitung
+A051;Die E-Rechnung bringt mehr Lieferantenstämme in Ordnung als jedes Governance-Programm.;32,5;35,9;7,6;3,2;0;0;2;Data Steward
+A053;Mindestens die Hälfte der IT-Freelancer meldet erneut eine schlechtere Auftragslage als im Vorjahr.;22,8;51,1;8,2;4,0;0;0;2;Power-BI-Entwicklerin
+A318;Die überarbeiteten Prüfungsstandards ISA 330/500/520 sind 2027 noch nirgends verpflichtend.;13,7;84,2;8,6;4,3;0;0;2;Wirtschaftsprüfer
+A272;Destatis meldet für 2027 mindestens 45 % KI-nutzende Unternehmen.;24,7;46,2;8,5;11,9;0;0;2;Unternehmensberater
+A296;Aktive Konsumenten je Produkt lösen die Zahl der Produkte als wichtigste Steuerungsgröße ab.;34,5;31,6;14,1;4,8;1;0;2;Data Product Owner Mesh
+A175;Das beste Ergebnis im Data Agent Benchmark liegt über 70 %, aber unter 90 %.;23,1;47,4;11,2;2,2;0;0;2;KI-Forscher
+A059;Kein großer Anbieter weist den Umsatz seines BI-Assistenten als eigene Kennzahl aus.;12,8;84,8;5,2;2,4;0;0;2;Marktanalyst
+A265;Ossie ist Ende 2027 noch im Apache-Inkubator.;15,3;70,5;6,2;5,7;0;0;2;Analytics Engineer Code
+A183;Ein öffentlich geförderter Datenraum in DACH wird eingestellt oder geht in einem anderen auf.;18,7;56,1;5,7;5,3;0;0;2;Data PM extern
+A109;Kein reines Vektor-DBMS kommt in die Top 10 von DB-Engines.;11,4;88,5;6,2;3,2;0;0;2;Informatikprofessorin
+A041;Kein DAX-Industriekonzern weist Rohdatenverkauf als eigenes Umsatzsegment aus.;10,5;95,4;3,4;1,0;0;0;2;Data PM extern
+A399;Product Owner lehnen die Mehrzahl der Echtzeit-Anforderungen ab und verhandeln Aktualitäts-SLAs.;26,6;37,3;7,5;6,2;0;0;1;Data PM
+A292;Ein DAX-, ATX- oder SMI-Konzern berichtet, GenAI durch ein klassisches Modell oder Regeln ersetzt zu haben.;32,1;30,6;5,1;7,9;0;0;2;Data Scientist klassisch
+A354;Kein DACH-Anbieter aus Data und BI geht mit über 1 Mrd. EUR Bewertung an die Börse.;10,4;95,1;5,4;1,5;0;0;2;Investorin
+A055;Spider 2.0-Snow verliert als Kaufargument an Wert, ein Nachfolger mit nicht öffentlichen Lösungen wird Referenz.;20,2;48,1;11,2;5,1;0;0;2;Analytics Engineer Skeptiker
+A339;Datenverträge werden zum 12.09.2027 in großem Stil nachverhandelt.;39,0;25,0;11,4;4,7;0;0;2;Data PM extern
+A204;"Autonome Maschinenbewegung bleibt bei Destatis unter 10 % der KI-Nutzer; KI bleibt Bürosache.";11,5;83,4;5,4;4,1;0;0;2;Teamleiter Logistik
+A036;Der EU-Batteriepass wird meistgenannter Praxisfall für unternehmensübergreifende Datenprodukte.;25,4;36,2;6,2;6,3;0;0;2;Data PM extern
+A239;Ein DAX-Konzern startet öffentlich ein Junior-Programm für Daten oder KI wegen fehlendem Nachwuchs.;22,7;40,5;8,6;7,1;0;0;2;Junior Analyst
+A282;KI erhält im Gesamtjahr mindestens 60 % des europäischen Venture-Kapitals.;25,1;38,1;13,2;4,4;0;0;2;Investorin
+A088;Konzerne verlangen von kritischen Datenlieferanten Patchfristen von höchstens sieben Tagen.;42,7;21,9;12,6;3,4;1;0;2;CISO
+A391;Sprache wird in der Halle der wichtigste neue KI-Zugang, vor allem für Übersetzung und Störmeldungen.;30,7;29,5;8,7;3,2;0;0;2;Teamleiter Logistik
+A312;Eine Berufsaufsicht beanstandet öffentlich unzureichend dokumentierten KI-Einsatz bei Prüfern.;35,3;25,4;14,5;5,7;0;1;2;Wirtschaftsprüfer
+A022;Mindestens ein Quartal liegt beim europäischen Venture-Kapital unter 18 Mrd. USD.;15,9;55,9;9,3;8,0;0;0;2;Investorin
+A074;Der Open Data Contract Standard liegt bei Firmen mit unternehmensweiten Verträgen über 50 %.;34,2;26,0;13,1;6,2;0;0;2;Data Product Owner Mesh
+A077;Mindestens drei große DACH-Maschinenbauer bieten KI-Agenten kostenpflichtigen Zugang zu Maschinendaten an.;38,0;23,5;10,7;6,7;0;0;2;Data PM extern
+A133;Snowflakes bereinigte Produkt-Bruttomarge liegt im selben Quartal unter 73,5 %.;16,0;57,0;10,8;6,6;0;0;2;Produktchef
+A385;Destatis meldet für 2027 43 bis 49 % KI-nutzende Unternehmen, also langsameres Wachstum.;20,0;44,1;6,6;4,6;0;0;2;Data Scientist klassisch
+A021;Die Bundesnetzagentur veröffentlicht Beschwerde- oder Fallzahlen zur KI-Aufsicht.;19,9;43,1;8,2;3,8;0;0;2;Juristin
+A398;SAP/ERP-Freelancer verdienen im Median weiter mindestens 15 Euro je Stunde mehr als Data & Analytics.;12,9;66,6;3,6;5,6;0;0;2;Power-BI-Entwicklerin
+A397;Die Prognose, dass 75 % der Analytics-Inhalte GenAI nutzen, lässt sich nicht unabhängig bestätigen.;9,6;89,5;2,7;1,6;0;0;2;Marktanalyst
+A264;Der Benchmark Spider 2.0-DBT bleibt an der Spitze unter 85.;15,4;55,9;9,0;5,1;0;0;2;Analytics Engineer Skeptiker
+A228;Medien- oder Textverarbeitung bleibt bei Destatis die meistgenannte KI-Technologie, nicht Datenanalyse per ML.;10,8;77,3;2,9;5,5;0;0;2;Data Scientist klassisch
+A362;Ein großer Prüfer in DACH bewirbt ein abgeschlossenes KI-Prüfmandat mit namentlich genanntem Industrieunternehmen.;24,1;33,9;10,2;6,4;0;0;2;CFO
+A121;Herkunft, Zweck und KI-Eignung stehen Ende 2027 bei relevanten Datenprodukten in EU-Firmen in der Produktbeschreibung.;50,5;16,0;12,5;2,5;2;0;1;Data PM
+A230;Das BSI weist Ende 2027 höchstens 27.000 NIS2-Registrierungen aus.;18,6;40,4;10,6;10,8;0;0;2;CISO
+A257;Die Unternehmensnachfolge löst mehr Datenprojekte aus als jede KI-Strategie.;25,4;28,7;7,1;5,4;0;0;2;CDO Mittelstand
+A224;Destatis meldet für 2027 mindestens 82 % KI-Nutzung bei Großunternehmen.;17,5;34,0;6,1;9,1;0;0;2;CDO Konzern
+A034;Europas Seed-Volumen bleibt in jedem Quartal unter 3 Mrd. USD.;12,2;49,0;7,9;12,4;0;0;2;Investorin
+A301;Bilderkennung steigt bei Destatis auf über 20 % der KI-Nutzer.;11,5;35,7;5,4;5,4;0;0;2;Teamleiter Logistik
