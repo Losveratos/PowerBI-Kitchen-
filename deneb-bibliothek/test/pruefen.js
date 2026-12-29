@@ -186,6 +186,8 @@ async function regeln(b){
   /* Leere Summen und Margen ergeben dasselbe Bild wie gelieferte */
   for(const id of ['guv-kaskaden','guv-ausblick','guv-tabelle','guv-tabelle-wasserfall','wasserfall'].filter(x=>ids.includes(x))){ const num=CKD.felder(id,{}).filter(f=>f.typ==='numeric').map(f=>f.name), voll=CKD.beispiel(id,{}), ohne=voll.map(r=>{ const k=Object.values(r).find(x=>typeof x==='string'), q=Object.assign({},r); if(/^[=%]/.test(k)&&k!=='=Bestand') num.forEach(n=>q[n]=null); return q; }); const bild={}, passt=(k,a)=>e=>{ bild[k]=e.T.map(t=>t.s).sort().join('|'); return bild[k].length>50&&(bild[a]===undefined||bild[a]===bild[k]); };
     nimm(id+' mit Summen',id,{},voll,900,520,passt('voll','ohne')); nimm(id+' ohne Summen',id,{},ohne,900,520,passt('ohne','voll')); }
+  /* Name der vergrößerten Skala bleibt in der Monatsfläche, bei Enge kurz */
+  for(const [W,H] of [[242,165],[300,220],[460,300],[900,520]]) nimm('Skalenhinweis bleibt links der Jahressäule '+W,'saeulen-bruecke',{},CKD.beispiel('saeulen-bruecke',{}),W,H,e=>{ const h=e.T.filter(t=>/Skala ×/.test(t.s)), j=e.T.filter(t=>t.s==='419'); return !h.length||j.length>0&&h[0].l+h[0].s.length*4<Math.min(...j.map(t=>t.l)); });
   /* Auswahl: Summe bleibt kräftig, abgewählte Zeile blass; Klickflächen ohne Zeilenkennung */
   const kat=[['A',900,800],['B',500,600],['C',300,280],['D',200,210]].map(([Kategorie,AC,PL],i)=>({Kategorie,AC,PL,PY:PL-10,__selected__:i===1?'on':'off',__row__:i}));
   nimm('Summe nicht blass','tabelle',{},kat,640,360,e=>{ const z=Object.fromEntries(I(e,'zeilen').map(x=>[x.t,x.o])); return z.Summe===1&&z.B===1&&z.A===0.3; });

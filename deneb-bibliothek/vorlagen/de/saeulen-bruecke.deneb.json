@@ -1111,6 +1111,26 @@
   {
    "calculate": "isValid(datum._bis) ? join(split(join(split(join(split(format(datum._bis, ',.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
    "as": "_tt5"
+  },
+  {
+   "calculate": "\"Skala ×\"+join(split(join(split(join(split(format(datum._uz/datum._u_v2, '.2~r'), ','), '~'), '.'), ','), '~'), '.')",
+   "as": "_skz"
+  },
+  {
+   "calculate": "datum._gz ? datum._lm_v2*datum._sl-ckF*0.4 : datum._Re-datum._L",
+   "as": "_skw"
+  },
+  {
+   "calculate": "datum._gz ? datum._Re-datum._L-datum._lm_v2*datum._sl-ckF*0.4 : 0",
+   "as": "_skr"
+  },
+  {
+   "calculate": "\"Überleitung: \"+datum._skz",
+   "as": "_skt"
+  },
+  {
+   "calculate": "length(datum._skt)*ckF*0.55 <= max(datum._skw, datum._skr) ? datum._skt : datum._skz",
+   "as": "_skt_v2"
   }
  ],
  "layer": [
@@ -2816,7 +2836,7 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "datum._gz && datum._lm_v2*datum._sl < ckF*9 ? datum._L+datum._lm_v2*datum._sl+ckF*0.4 : datum._L"
+      "expr": "length(datum._skt_v2)*ckF*0.55 <= datum._skw || datum._skw >= datum._skr ? datum._L : datum._L+datum._lm_v2*datum._sl+ckF*0.4"
      }
     },
     "y": {
@@ -2826,7 +2846,7 @@
     },
     "text": {
      "value": {
-      "expr": "\"Überleitung: Skala ×\"+join(split(join(split(join(split(format(datum._uz/datum._u_v2, '.2~r'), ','), '~'), '.'), ','), '~'), '.')"
+      "expr": "datum._skt_v2"
      }
     },
     "fill": {
