@@ -1747,6 +1747,18 @@ PAGES: list[dict] = [
     },
     {
         **POST_COMMON,
+        "basename": "data-bi-2027",
+        "lang": "de",
+        "title": "Data, BI und KI 2027: Was kommt, was bleibt, was gefährlich wird",
+        "append_md": (
+            "---\n\n"
+            "## Weiterlesen\n\n"
+            "- HTML (maßgeblich): https://datenwgknowledgekitchen.com/data-bi-2027.html\n"
+            "- Alle 400 Aussagen: [data-bi-2027-400-aussagen.csv](../downloads/data-bi-2027-400-aussagen.csv)\n"
+        ),
+    },
+    {
+        **POST_COMMON,
         "basename": "sankey-wasserfall-post",
         "lang": "de",
         "title": "Sankey trifft IBCS-Wasserfall",
