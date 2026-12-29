@@ -75,8 +75,8 @@ function faelle(id){ const o=demo(id), fl=CKD.felder(id,o), basis=CKD.beispiel(i
   const viele=n=>Array.from({length:n},(_,i)=>{ const q=Object.assign({},basis[i%basis.length]); const k=fl.find(f=>f.rolle==='k'); if(k) q[k.name]='Pos '+(i+1); return q; }), A={
     leer:[], eine:basis.slice(0,1), zwei:basis.slice(0,2), allesNull:ab(q=>num.forEach(n=>q[n]=null)), nullen:ab(q=>num.forEach(n=>q[n]=0)), ohneReferenz:ab(q=>fl.filter(f=>/^ref/.test(f.rolle)).forEach(f=>q[f.name]=null)), refLuecke:ab((q,i)=>{ if(i%2) fl.filter(f=>/^ref/.test(f.rolle)).forEach(f=>q[f.name]=null); }), acLuecke:ab((q,i)=>{ if(i%2) num.slice(0,1).forEach(n=>q[n]=null); }), refNull:ab((q,i)=>{ if(i%2) fl.filter(f=>/^ref/.test(f.rolle)).forEach(f=>q[f.name]=0); }),
     negativ:ab(q=>num.forEach(n=>{ if(q[n]!==null) q[n]=-Math.abs(q[n]); })), gemischt:ab((q,i)=>num.forEach(n=>{ if(q[n]!==null&&i%3===1) q[n]=-q[n]; })), milliarden:ab(q=>num.forEach(n=>{ if(q[n]!==null) q[n]=q[n]*1.2345e8; })), winzig:ab(q=>num.forEach(n=>{ if(q[n]!==null) q[n]=q[n]/1e4; })), ausreisser:ab((q,i)=>num.slice(0,1).forEach(n=>{ if(q[n]!==null&&i===1) q[n]=q[n]*40; })),
-    lang:ab((q,i)=>txt.forEach(n=>q[n]=(String(q[n]).startsWith('=')?'=':'')+String(q[n]).replace('=','')+' '+LANG)), leerText:ab((q,i)=>{ if(i===1) txt.forEach(n=>q[n]=null); }), zeichen:ab((q,i)=>txt.forEach(n=>q[n]=q[n]+' <b>&"\'{}\\')), viele60:viele(60) };
-  if(fl.some(f=>f.rolle==='k')) A.viele400=viele(400); return A; }
+    lang:ab((q,i)=>txt.forEach(n=>q[n]=(String(q[n]).startsWith('=')?'=':'')+String(q[n]).replace('=','')+' '+LANG)), leerText:ab((q,i)=>{ if(i===1) txt.forEach(n=>q[n]=null); }), leerString:ab((q,i)=>{ if(i===1) txt.forEach(n=>q[n]=''); }), gruppeLeer:ab(q=>fl.filter(f=>txt.includes(f.name)&&!['k','s','z'].includes(f.rolle)).forEach(f=>q[f.name]='')), zeichen:ab((q,i)=>txt.forEach(n=>q[n]=q[n]+' <b>&"\'{}\\')), viele60:viele(60) };
+  if(fl.some(f=>f.rolle==='k')) A.viele400=viele(400); if(arg('fall')) for(const k in A) if(!arg('fall').split(',').includes(k)) delete A[k]; return A; }
 async function raender(b){
   const GR=[[130,80],[320,200],[640,360],[420,760],[1280,720]], liste=ids.flatMap(id=>Object.entries(faelle(id)).map(([n,r])=>({id,n,r}))), spec={}; for(const id of ids){ spec[id]=CKD.vega(id,demo(id),libs.vegaLite,false); }
   await parallel(b,liste,async(p,{id,n,r})=>{ for(const [W,H] of GR){ geprueft++; const e=await p.evaluate(([s,W,H,r])=>zeichne(s,W,H,r.map((z,i)=>Object.assign({__row__:i},z)),{}),[spec[id],W,H,r]), wo=`${id} [${n}] ${W}×${H}:`;
@@ -94,7 +94,7 @@ async function flaechen(b){
 const de=(x,d,plus)=>{ const r=Math.abs(x)<0.5*10**-d?0:x, s=Math.abs(r).toFixed(d).split('.'); s[0]=s[0].replace(/\B(?=(\d{3})+$)/g,'.'); return (r<0?'−':plus&&r>0?'+':'')+s.join(','); };
 /* Typen aus den Vorlagenblättern: Summen, Reste, Brücken und Kumulierung aus denselben Zufallsdaten nachgerechnet */
 function blattzahlen(nimm,z,pr,summe){
-  const nu=(id,o,roh,text)=>{ if(!CKD.TYPEN[id]) return; const fl=CKD.felder(id,Object.assign({},demo(id),o)); nimm(id,o,roh.map(x=>{ const q={}; fl.forEach(f=>{ if(f.rolle in x) q[f.name]=x[f.rolle]; }); return q; }),{text}); };
+  const nu=(id,o,roh,text,ohne)=>{ if(!CKD.TYPEN[id]) return; const fl=CKD.felder(id,Object.assign({},demo(id),o)); nimm(id,o,roh.map(x=>{ const q={}; fl.forEach(f=>{ if(f.rolle in x) q[f.name]=x[f.rolle]; }); return q; }),ohne?{text,ohne}:{text}); };
   const d=v=>de(v,0), D=v=>de(v,0,true);
   for(let r=0;r<3;r++){
     const kat=Array.from({length:7+r},(_,i)=>({k:'K'+(i+1),ac:z(200,900),ref:z(200,900),ref2:z(200,900)})), sa=summe(kat,'ac'), sr=summe(kat,'ref'), s2=summe(kat,'ref2');
@@ -106,6 +106,10 @@ function blattzahlen(nimm,z,pr,summe){
     const u=z(5000,9000),e=z(300,900),m=z(1000,2500),p=z(500,1500),t=z(100,400), f=()=>0.8+z(0,40)/100, guv=[['+ Umsatz',u],['+ Erträge',e],['- Material',m],['= Rohertrag',null],['- Personal',p],['- Steuern',t],['= Ergebnis',null]].map(([k,v])=>({k,ac:v,ref:v===null?null:Math.round(v*f()),ref2:v===null?null:Math.round(v*f())}));
     const roh=q=>guv[0][q]+guv[1][q]-guv[2][q], erg=q=>roh(q)-guv[4][q]-guv[5][q];
     for(const id of ['guv-tabelle','guv-tabelle-wasserfall','guv-kaskaden']) nu(id,{},guv,[d(roh('ac')),d(erg('ac')),d(erg('ref')),D(roh('ac')-roh('ref')),D(erg('ac')-erg('ref')),D(guv[2].ac-guv[2].ref).replace(/^/,'')]);
+    /* Tabellen: Marge auf den Umsatz mit und ohne „= Umsatz“, Aufwand negativ geliefert, zweiter Block und PY ohne Werte */
+    const P=(a,b)=>de(a/b*100,1)+'%', mg=[['+ Umsatz',u],['- Material',m],['= Rohertrag',null],['% Rohmarge',null],['- Personal',p],['= EBIT',null],['% EBIT-Marge',null]].map(([k,v])=>({k,ac:v,ref:v===null?null:Math.round(v*f())})), mr=q=>[mg[0][q]-mg[1][q],mg[0][q]-mg[1][q]-mg[4][q]], erwM=['ac','ref'].flatMap(q=>mr(q).flatMap(x=>[d(x),P(x,mg[0][q])])).concat(d(mg[1].ac),D(mg[1].ac-mg[1].ref));
+    for(const id of ['guv-tabelle','guv-tabelle-wasserfall']){ nu(id,{},mg,erwM); nu(id,{},[mg[0],{k:'= Netto',ac:null,ref:null},...mg.slice(1)],erwM); nu(id,{},mg.map(x=>x.k[0]==='-'?{...x,ac:-x.ac,ref:-x.ref}:x),erwM); }
+    for(const id of ['zweiblock-zahlen','zweiblock-varianz']) nu(id,{},g.map(x=>({g:x.g,k:x.k,ac:x.ac,ref:x.ref})),[...g.map(x=>D(x.ac-x.ref)),d(summe(g,'ac')),D(summe(g,'ac')-summe(g,'ref'))],['kumuliert','PY','ΔPY']);
     const zeit=Array.from({length:12},(_,i)=>{ const v=z(200,900), fc=i>8; return {k:'M'+(i+1),v,ac:fc?null:v,fc:fc?v:null,ref:z(200,900),ref2:z(200,900)}; }), ja=summe(zeit,'v'), jr=summe(zeit,'ref'), jy=summe(zeit,'ref2'), ytd=summe(zeit.slice(0,9),'v'), yr=summe(zeit.slice(0,9),'ref');
     nu('saeulen-jahr',{},zeit,[...zeit.map(x=>d(x.v)),...zeit.map(x=>D(x.v-x.ref)),d(ja),d(ytd),d(ja-ytd),D(ja-jr)]);
     nu('saeulen-bruecke',{},zeit,[...zeit.map(x=>D(x.v-x.ref)),d(ja),d(jr),d(jy),D(ja-jr),D(ja-jy)]);
@@ -146,6 +150,7 @@ async function zahlen(b){
     const n=x=>x.replace(/\s+/g,' ').replace(/-/g,'−'), nach=k=>e.T.slice().sort((a,b)=>id==='pareto'?a.t-b.t:0).filter(t=>t.n===k||t.n.replace(/_\d+$/,'')===k).map(t=>n(t.s));
     for(const k in erw){ if(k==='gesamt'){ const s=nach('werte').map(t=>+t.replace(/\./g,'').replace('−','-')).reduce((a,x)=>a+x,0); if(s!==erw.gesamt) F(id,'Restzeile: Summe',s,'statt',erw.gesamt); }
       else if(k==='text'){ const alle=e.T.map(t=>n(t.s)); for(const t of erw.text) if(!alle.includes(t)) F(id,'Zahl fehlt:',t,'in',alle.slice(3,40).join(' ')); }
+      else if(k==='ohne'){ const alle=e.T.map(t=>n(t.s)); for(const t of erw.ohne) if(alle.includes(t)) F(id,'gehört nicht ins Bild:',t); }
       else if(k==='prozent'){ const alle=e.T.map(t=>n(t.s)).filter(t=>/%$|n\.a\./.test(t)&&!/Δ/.test(t)); if(JSON.stringify(alle)!==JSON.stringify(erw.prozent)) F(id,'Prozent',alle.join(' '),'statt',erw.prozent.join(' ')); }
       else if(JSON.stringify(nach(k))!==JSON.stringify(erw[k])) F(id,k+':',nach(k).join(' '),'statt',erw[k].join(' ')); } });
 }

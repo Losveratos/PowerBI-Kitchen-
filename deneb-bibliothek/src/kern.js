@@ -88,11 +88,12 @@ class Kontext{
   feld(rolle){ return 'datum['+lit(this.o.felder[rolle])+']'; }
   /* Datumsspalten: Jahr, Monat oder Tag, je nachdem, worin sich die Werte unterscheiden. Monatsnamen kommen aus TEXTE,
      weil Vega sie sonst in der Sprache des Hosts schreibt. */
-  text(as, rolle, roh){ const f=this.feld(rolle); if(roh) return this.calc(as, `isValid(${f}) ? toString(${f}) : ''`);
+  /* toString('') ergibt in Vega null, length(null) bricht das Bild ab: leere Texte bleiben '' */
+  text(as, rolle, roh){ const f=this.feld(rolle); if(roh) return this.calc(as, `isValid(${f}) && ${f} !== '' ? toString(${f}) : ''`);
     this.calc('_dan',`!isDate(${f}) ? null : date(${f}) !== 1 ? 0 : month(${f}) === 0 ? 2 : 1`).calc('_den',`!isDate(${f}) ? null : date(time(${f})+86400000) !== 1 ? 0 : month(${f}) === 11 ? 2 : 1`).calc('_dja',`isDate(${f}) ? year(${f}) : null`);
     this.agg([['min','_dan','_dan'],['min','_den','_den'],['min','_dja','_dj1'],['max','_dja','_dj2']]).calc('_dan','max(datum._dan, datum._den)');
     const mon=`split(${lit(this.t.monate)}, ',')[month(${f})]`, jj=`timeFormat(${f}, '%y')`, tag=this.o.sprache==='en'?`timeFormat(${f}, '%d ')+${mon}+(datum._dj1 < datum._dj2 ? ' '+${jj} : '')`:`timeFormat(${f}, '%d.%m.')+(datum._dj1 < datum._dj2 ? ${jj} : '')`;
-    return this.calc(as, `!isValid(${f}) ? '' : !isDate(${f}) ? toString(${f}) : datum._dan === 2 && datum._dj1 < datum._dj2 ? toString(year(${f})) : datum._dan > 0 ? ${mon}+' '+${jj} : ${tag}`); }
+    return this.calc(as, `!isValid(${f}) || ${f} === '' ? '' : !isDate(${f}) ? toString(${f}) : datum._dan === 2 && datum._dj1 < datum._dj2 ? toString(year(${f})) : datum._dan > 0 ? ${mon}+' '+${jj} : ${tag}`); }
   zahl(as, rolle){ const f=this.feld(rolle); return this.calc(as, `isValid(${f}) && ${f} !== '' && isFinite(toNumber(${f})) ? toNumber(${f}) : null`); }
   hat(rolle){ return !!this.o.felder[rolle]; }
 
