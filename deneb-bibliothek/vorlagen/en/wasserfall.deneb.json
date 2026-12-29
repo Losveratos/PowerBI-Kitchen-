@@ -1610,7 +1610,7 @@
     {
      "key": "__dataset.0__",
      "name": "Period",
-     "description": "Step or month. A leading “=” turns it into a balance.",
+     "description": "Step or month. A leading “=” turns it into a balance, calculated if empty. Power BI only delivers rows without any value with “Show items with no data”.",
      "kind": "column",
      "type": "text"
     },

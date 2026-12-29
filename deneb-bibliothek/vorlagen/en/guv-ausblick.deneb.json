@@ -204,8 +204,24 @@
    "as": "_v"
   },
   {
+   "calculate": "datum._a === 4 && isValid(datum._yt) && isValid(datum._fw) ? null : datum._v",
+   "as": "_v_v2"
+  },
+  {
    "calculate": "isValid(datum[\"__dataset.3__\"]) && datum[\"__dataset.3__\"] !== '' && isFinite(toNumber(datum[\"__dataset.3__\"])) ? toNumber(datum[\"__dataset.3__\"]) : null",
    "as": "_r"
+  },
+  {
+   "calculate": "datum._a === 4 && isValid(datum._v_v2) ? datum._v_v2*100 : datum._v_v2",
+   "as": "_v_v3"
+  },
+  {
+   "calculate": "datum._a === 4 && isValid(datum._yt) ? datum._yt*100 : datum._yt",
+   "as": "_yt_v2"
+  },
+  {
+   "calculate": "datum._a === 4 && isValid(datum._r) ? datum._r*100 : datum._r",
+   "as": "_r_v2"
   },
   {
    "window": [
@@ -246,7 +262,7 @@
    "as": "_ba"
   },
   {
-   "calculate": "isValid(datum._v) ? abs(datum._v) : isValid(datum._r) ? abs(datum._r) : 0",
+   "calculate": "isValid(datum._v_v3) ? abs(datum._v_v3) : isValid(datum._r_v2) ? abs(datum._r_v2) : 0",
    "as": "_gw"
   },
   {
@@ -329,7 +345,7 @@
    "as": "_zw"
   },
   {
-   "calculate": "datum._teil ? datum._v : null",
+   "calculate": "datum._teil ? datum._v_v3 : null",
    "as": "_x0_v2"
   },
   {
@@ -354,11 +370,11 @@
    "as": "_t_v_v2"
   },
   {
-   "calculate": "datum._zw && !isValid(datum._v) && datum._g_v > 0 ? datum._t_v_v2 : datum._v",
-   "as": "_v_v2"
+   "calculate": "datum._zw && !isValid(datum._v_v3) && datum._g_v > 0 ? datum._t_v_v2 : datum._v_v3",
+   "as": "_v_v4"
   },
   {
-   "calculate": "datum._teil ? datum._yt : null",
+   "calculate": "datum._teil ? datum._yt_v2 : null",
    "as": "_x0_v3"
   },
   {
@@ -383,11 +399,11 @@
    "as": "_t_yt_v2"
   },
   {
-   "calculate": "datum._zw && !isValid(datum._yt) && datum._g_yt > 0 ? datum._t_yt_v2 : datum._yt",
-   "as": "_yt_v2"
+   "calculate": "datum._zw && !isValid(datum._yt_v2) && datum._g_yt > 0 ? datum._t_yt_v2 : datum._yt_v2",
+   "as": "_yt_v3"
   },
   {
-   "calculate": "datum._teil ? datum._r : null",
+   "calculate": "datum._teil ? datum._r_v2 : null",
    "as": "_x0_v4"
   },
   {
@@ -412,19 +428,19 @@
    "as": "_t_r_v2"
   },
   {
-   "calculate": "datum._zw && !isValid(datum._r) && datum._g_r > 0 ? datum._t_r_v2 : datum._r",
-   "as": "_r_v2"
+   "calculate": "datum._zw && !isValid(datum._r_v2) && datum._g_r > 0 ? datum._t_r_v2 : datum._r_v2",
+   "as": "_r_v3"
   },
   {
    "calculate": "(datum._teil ? datum._ba_v3 : datum._a) === 2 ? -1 : 1",
    "as": "_vz"
   },
   {
-   "calculate": "datum._a === 2 ? datum._v_v2 : null",
+   "calculate": "datum._a === 2 ? datum._v_v4 : null",
    "as": "_x0_v5"
   },
   {
-   "calculate": "datum._a === 2 ? datum._r_v2 : null",
+   "calculate": "datum._a === 2 ? datum._r_v3 : null",
    "as": "_x1_v2"
   },
   {
@@ -459,24 +475,24 @@
    "as": "_dreh"
   },
   {
-   "calculate": "isValid(datum._v_v2) ? datum._v_v2*datum._dreh : null",
-   "as": "_v_v3"
+   "calculate": "isValid(datum._v_v4) ? datum._v_v4*datum._dreh : null",
+   "as": "_v_v5"
   },
   {
    "calculate": "datum._t_v_v2*datum._dreh",
    "as": "_t_v_v3"
   },
   {
-   "calculate": "isValid(datum._yt_v2) ? datum._yt_v2*datum._dreh : null",
-   "as": "_yt_v3"
+   "calculate": "isValid(datum._yt_v3) ? datum._yt_v3*datum._dreh : null",
+   "as": "_yt_v4"
   },
   {
    "calculate": "datum._t_yt_v2*datum._dreh",
    "as": "_t_yt_v3"
   },
   {
-   "calculate": "isValid(datum._r_v2) ? datum._r_v2*datum._dreh : null",
-   "as": "_r_v3"
+   "calculate": "isValid(datum._r_v3) ? datum._r_v3*datum._dreh : null",
+   "as": "_r_v4"
   },
   {
    "calculate": "datum._t_r_v2*datum._dreh",
@@ -507,11 +523,11 @@
    "as": "_fe_v2"
   },
   {
-   "calculate": "(isValid(datum._a === 4 ? null : datum._v_v3) && datum._a === 4 ? null : datum._v_v3 !== round(datum._a === 4 ? null : datum._v_v3)) || (isValid(datum._a === 4 ? null : datum._r_v3) && datum._a === 4 ? null : datum._r_v3 !== round(datum._a === 4 ? null : datum._r_v3)) ? 1 : 0",
+   "calculate": "(isValid(datum._a === 4 ? null : datum._v_v5) && datum._a === 4 ? null : datum._v_v5 !== round(datum._a === 4 ? null : datum._v_v5)) || (isValid(datum._a === 4 ? null : datum._r_v4) && datum._a === 4 ? null : datum._r_v4 !== round(datum._a === 4 ? null : datum._r_v4)) ? 1 : 0",
    "as": "_br"
   },
   {
-   "calculate": "max(abs(datum._a === 4 ? null : datum._v_v3), abs(datum._a === 4 ? null : datum._r_v3))",
+   "calculate": "max(abs(datum._a === 4 ? null : datum._v_v5), abs(datum._a === 4 ? null : datum._r_v4))",
    "as": "_x0_v8"
   },
   {
@@ -561,15 +577,15 @@
    "as": "_tol"
   },
   {
-   "calculate": "datum._zw && isValid(datum._v_v3) && datum._g_v > 0 ? datum._v_v3-datum._t_v_v3 : null",
+   "calculate": "datum._zw && isValid(datum._v_v5) && datum._g_v > 0 ? datum._v_v5-datum._t_v_v3 : null",
    "as": "_x_v"
   },
   {
-   "calculate": "datum._zw && isValid(datum._yt_v3) && datum._g_yt > 0 ? datum._yt_v3-datum._t_yt_v3 : null",
+   "calculate": "datum._zw && isValid(datum._yt_v4) && datum._g_yt > 0 ? datum._yt_v4-datum._t_yt_v3 : null",
    "as": "_x_yt"
   },
   {
-   "calculate": "datum._zw && isValid(datum._r_v3) && datum._g_r > 0 ? datum._r_v3-datum._t_r_v3 : null",
+   "calculate": "datum._zw && isValid(datum._r_v4) && datum._g_r > 0 ? datum._r_v4-datum._t_r_v3 : null",
    "as": "_x_r"
   },
   {
@@ -589,16 +605,16 @@
    "as": "_luecke"
   },
   {
-   "calculate": "datum._luecke ? datum._x_v : datum._v_v3",
-   "as": "_v_v4"
+   "calculate": "datum._luecke ? datum._x_v : datum._v_v5",
+   "as": "_v_v6"
   },
   {
-   "calculate": "datum._luecke ? datum._x_yt : datum._yt_v3",
-   "as": "_yt_v4"
+   "calculate": "datum._luecke ? datum._x_yt : datum._yt_v4",
+   "as": "_yt_v5"
   },
   {
-   "calculate": "datum._luecke ? datum._x_r : datum._r_v3",
-   "as": "_r_v4"
+   "calculate": "datum._luecke ? datum._x_r : datum._r_v4",
+   "as": "_r_v5"
   },
   {
    "calculate": "datum._luecke ? \"Items ≠ total\" : datum._k",
@@ -633,19 +649,19 @@
    "as": "_fe_v3"
   },
   {
-   "calculate": "datum._a_v2 > 2 || datum._teil_v2 || !isValid(datum._v_v4) ? null : datum._vz*datum._v_v4",
+   "calculate": "datum._a_v2 > 2 || datum._teil_v2 || !isValid(datum._v_v6) ? null : datum._vz*datum._v_v6",
    "as": "_c_v"
   },
   {
-   "calculate": "datum._a_v2 > 2 || datum._teil_v2 || !isValid(datum._yt_v4) ? null : datum._vz*datum._yt_v4",
+   "calculate": "datum._a_v2 > 2 || datum._teil_v2 || !isValid(datum._yt_v5) ? null : datum._vz*datum._yt_v5",
    "as": "_c_yt"
   },
   {
-   "calculate": "datum._a_v2 > 2 || datum._teil_v2 || !isValid(datum._r_v4) ? null : datum._vz*datum._r_v4",
+   "calculate": "datum._a_v2 > 2 || datum._teil_v2 || !isValid(datum._r_v5) ? null : datum._vz*datum._r_v5",
    "as": "_c_r"
   },
   {
-   "calculate": "datum._a_v2 === 2 || datum._a_v2 === 0 && !datum._teil_v2 && datum._v_v4 < 0 ? datum._q_v2 : null",
+   "calculate": "datum._a_v2 === 2 || datum._a_v2 === 0 && !datum._teil_v2 && datum._v_v6 < 0 ? datum._q_v2 : null",
    "as": "_x0_v9"
   },
   {
@@ -693,7 +709,7 @@
    "as": "_mv"
   },
   {
-   "calculate": "datum._a_v2 === 3 && isValid(datum._v_v4) ? 1 : 0",
+   "calculate": "datum._a_v2 === 3 && isValid(datum._v_v6) ? 1 : 0",
    "as": "_s1_v3"
   },
   {
@@ -720,7 +736,7 @@
    ]
   },
   {
-   "calculate": "datum._s1_v3 ? datum._v_v4-datum._lv : 0",
+   "calculate": "datum._s1_v3 ? datum._v_v6-datum._lv : 0",
    "as": "_ax"
   },
   {
@@ -747,21 +763,21 @@
    "joinaggregate": [
     {
      "op": "valid",
-     "field": "_v_v4",
+     "field": "_v_v6",
      "as": "_da_v"
     }
    ]
   },
   {
-   "calculate": "datum._a_v2 === 3 && !isValid(datum._v_v4) && datum._da_v > 0 ? datum._l_v : datum._v_v4",
-   "as": "_v_v5"
+   "calculate": "datum._a_v2 === 3 && !isValid(datum._v_v6) && datum._da_v > 0 ? datum._l_v : datum._v_v6",
+   "as": "_v_v7"
   },
   {
    "calculate": "isValid(datum._c_yt) ? datum._c_yt : 0",
    "as": "_mv_v2"
   },
   {
-   "calculate": "datum._a_v2 === 3 && isValid(datum._yt_v4) ? 1 : 0",
+   "calculate": "datum._a_v2 === 3 && isValid(datum._yt_v5) ? 1 : 0",
    "as": "_s1_v4"
   },
   {
@@ -788,7 +804,7 @@
    ]
   },
   {
-   "calculate": "datum._s1_v4 ? datum._yt_v4-datum._lv_v2 : 0",
+   "calculate": "datum._s1_v4 ? datum._yt_v5-datum._lv_v2 : 0",
    "as": "_ax_v2"
   },
   {
@@ -815,21 +831,21 @@
    "joinaggregate": [
     {
      "op": "valid",
-     "field": "_yt_v4",
+     "field": "_yt_v5",
      "as": "_da_yt"
     }
    ]
   },
   {
-   "calculate": "datum._a_v2 === 3 && !isValid(datum._yt_v4) && datum._da_yt > 0 ? datum._l_yt : datum._yt_v4",
-   "as": "_yt_v5"
+   "calculate": "datum._a_v2 === 3 && !isValid(datum._yt_v5) && datum._da_yt > 0 ? datum._l_yt : datum._yt_v5",
+   "as": "_yt_v6"
   },
   {
    "calculate": "isValid(datum._c_r) ? datum._c_r : 0",
    "as": "_mv_v3"
   },
   {
-   "calculate": "datum._a_v2 === 3 && isValid(datum._r_v4) ? 1 : 0",
+   "calculate": "datum._a_v2 === 3 && isValid(datum._r_v5) ? 1 : 0",
    "as": "_s1_v5"
   },
   {
@@ -856,7 +872,7 @@
    ]
   },
   {
-   "calculate": "datum._s1_v5 ? datum._r_v4-datum._lv_v3 : 0",
+   "calculate": "datum._s1_v5 ? datum._r_v5-datum._lv_v3 : 0",
    "as": "_ax_v3"
   },
   {
@@ -883,14 +899,14 @@
    "joinaggregate": [
     {
      "op": "valid",
-     "field": "_r_v4",
+     "field": "_r_v5",
      "as": "_da_r"
     }
    ]
   },
   {
-   "calculate": "datum._a_v2 === 3 && !isValid(datum._r_v4) && datum._da_r > 0 ? datum._l_r : datum._r_v4",
-   "as": "_r_v5"
+   "calculate": "datum._a_v2 === 3 && !isValid(datum._r_v5) && datum._da_r > 0 ? datum._l_r : datum._r_v5",
+   "as": "_r_v6"
   },
   {
    "window": [
@@ -915,7 +931,7 @@
    "as": "_fe_v4"
   },
   {
-   "calculate": "datum._uz && isValid(datum._v_v5) ? (datum._a_v2 === 3 ? 1 : datum._vz)*datum._v_v5 : 0",
+   "calculate": "datum._uz && isValid(datum._v_v7) ? (datum._a_v2 === 3 ? 1 : datum._vz)*datum._v_v7 : 0",
    "as": "_x0_v10"
   },
   {
@@ -932,7 +948,7 @@
    "as": "_um_v_v2"
   },
   {
-   "calculate": "datum._uz && isValid(datum._r_v5) ? (datum._a_v2 === 3 ? 1 : datum._vz)*datum._r_v5 : 0",
+   "calculate": "datum._uz && isValid(datum._r_v6) ? (datum._a_v2 === 3 ? 1 : datum._vz)*datum._r_v6 : 0",
    "as": "_x0_v11"
   },
   {
@@ -1018,7 +1034,7 @@
    "as": "_ab_v2"
   },
   {
-   "calculate": "-max(abs(datum._v_v5), abs(datum._r_v5))",
+   "calculate": "-max(abs(datum._v_v7), abs(datum._r_v6))",
    "as": "_gr"
   },
   {
@@ -1250,27 +1266,27 @@
    "as": "_rest"
   },
   {
-   "calculate": "datum._rest ? (datum._n_v > 0 ? datum._s_v_v2 : null) : datum._v_v5",
-   "as": "_v_v6"
+   "calculate": "datum._rest ? (datum._n_v > 0 ? datum._s_v_v2 : null) : datum._v_v7",
+   "as": "_v_v8"
   },
   {
-   "calculate": "datum._rest ? datum._v_v6 : datum._c_v",
+   "calculate": "datum._rest ? datum._v_v8 : datum._c_v",
    "as": "_c_v_v2"
   },
   {
-   "calculate": "datum._rest ? (datum._n_yt > 0 ? datum._s_yt_v2 : null) : datum._yt_v5",
-   "as": "_yt_v6"
+   "calculate": "datum._rest ? (datum._n_yt > 0 ? datum._s_yt_v2 : null) : datum._yt_v6",
+   "as": "_yt_v7"
   },
   {
-   "calculate": "datum._rest ? datum._yt_v6 : datum._c_yt",
+   "calculate": "datum._rest ? datum._yt_v7 : datum._c_yt",
    "as": "_c_yt_v2"
   },
   {
-   "calculate": "datum._rest ? (datum._n_r > 0 ? datum._s_r_v2 : null) : datum._r_v5",
-   "as": "_r_v6"
+   "calculate": "datum._rest ? (datum._n_r > 0 ? datum._s_r_v2 : null) : datum._r_v6",
+   "as": "_r_v7"
   },
   {
-   "calculate": "datum._rest ? datum._r_v6 : datum._c_r",
+   "calculate": "datum._rest ? datum._r_v7 : datum._c_r",
    "as": "_c_r_v2"
   },
   {
@@ -1365,7 +1381,7 @@
    "as": "_mv_v4"
   },
   {
-   "calculate": "datum._a_v3 === 3 && isValid(datum._v_v6) ? 1 : 0",
+   "calculate": "datum._a_v3 === 3 && isValid(datum._v_v8) ? 1 : 0",
    "as": "_s1_v6"
   },
   {
@@ -1392,7 +1408,7 @@
    ]
   },
   {
-   "calculate": "datum._s1_v6 ? datum._v_v6-datum._lv_v4 : 0",
+   "calculate": "datum._s1_v6 ? datum._v_v8-datum._lv_v4 : 0",
    "as": "_ax_v4"
   },
   {
@@ -1419,17 +1435,17 @@
    "joinaggregate": [
     {
      "op": "valid",
-     "field": "_v_v6",
+     "field": "_v_v8",
      "as": "_da_v_v2"
     }
    ]
   },
   {
-   "calculate": "datum._a_v3 === 3 && !isValid(datum._v_v6) && datum._da_v_v2 > 0 ? datum._l_v_v2 : datum._v_v6",
-   "as": "_v_v7"
+   "calculate": "datum._a_v3 === 3 && !isValid(datum._v_v8) && datum._da_v_v2 > 0 ? datum._l_v_v2 : datum._v_v8",
+   "as": "_v_v9"
   },
   {
-   "calculate": "datum._teil_v2 && isValid(datum._v_v7) ? datum._vz_v2*datum._v_v7 : 0",
+   "calculate": "datum._teil_v2 && isValid(datum._v_v9) ? datum._vz_v2*datum._v_v9 : 0",
    "as": "_x0_v12"
   },
   {
@@ -1498,7 +1514,7 @@
    "as": "_mv_v5"
   },
   {
-   "calculate": "datum._a_v3 === 3 && isValid(datum._yt_v6) ? 1 : 0",
+   "calculate": "datum._a_v3 === 3 && isValid(datum._yt_v7) ? 1 : 0",
    "as": "_s1_v7"
   },
   {
@@ -1525,7 +1541,7 @@
    ]
   },
   {
-   "calculate": "datum._s1_v7 ? datum._yt_v6-datum._lv_v5 : 0",
+   "calculate": "datum._s1_v7 ? datum._yt_v7-datum._lv_v5 : 0",
    "as": "_ax_v5"
   },
   {
@@ -1552,17 +1568,17 @@
    "joinaggregate": [
     {
      "op": "valid",
-     "field": "_yt_v6",
+     "field": "_yt_v7",
      "as": "_da_yt_v2"
     }
    ]
   },
   {
-   "calculate": "datum._a_v3 === 3 && !isValid(datum._yt_v6) && datum._da_yt_v2 > 0 ? datum._l_yt_v2 : datum._yt_v6",
-   "as": "_yt_v7"
+   "calculate": "datum._a_v3 === 3 && !isValid(datum._yt_v7) && datum._da_yt_v2 > 0 ? datum._l_yt_v2 : datum._yt_v7",
+   "as": "_yt_v8"
   },
   {
-   "calculate": "datum._teil_v2 && isValid(datum._yt_v7) ? datum._vz_v2*datum._yt_v7 : 0",
+   "calculate": "datum._teil_v2 && isValid(datum._yt_v8) ? datum._vz_v2*datum._yt_v8 : 0",
    "as": "_x0_v14"
   },
   {
@@ -1631,7 +1647,7 @@
    "as": "_mv_v6"
   },
   {
-   "calculate": "datum._a_v3 === 3 && isValid(datum._r_v6) ? 1 : 0",
+   "calculate": "datum._a_v3 === 3 && isValid(datum._r_v7) ? 1 : 0",
    "as": "_s1_v8"
   },
   {
@@ -1658,7 +1674,7 @@
    ]
   },
   {
-   "calculate": "datum._s1_v8 ? datum._r_v6-datum._lv_v6 : 0",
+   "calculate": "datum._s1_v8 ? datum._r_v7-datum._lv_v6 : 0",
    "as": "_ax_v6"
   },
   {
@@ -1685,17 +1701,17 @@
    "joinaggregate": [
     {
      "op": "valid",
-     "field": "_r_v6",
+     "field": "_r_v7",
      "as": "_da_r_v2"
     }
    ]
   },
   {
-   "calculate": "datum._a_v3 === 3 && !isValid(datum._r_v6) && datum._da_r_v2 > 0 ? datum._l_r_v2 : datum._r_v6",
-   "as": "_r_v7"
+   "calculate": "datum._a_v3 === 3 && !isValid(datum._r_v7) && datum._da_r_v2 > 0 ? datum._l_r_v2 : datum._r_v7",
+   "as": "_r_v8"
   },
   {
-   "calculate": "datum._teil_v2 && isValid(datum._r_v7) ? datum._vz_v2*datum._r_v7 : 0",
+   "calculate": "datum._teil_v2 && isValid(datum._r_v8) ? datum._vz_v2*datum._r_v8 : 0",
    "as": "_x0_v16"
   },
   {
@@ -1782,7 +1798,7 @@
    ]
   },
   {
-   "calculate": "datum._a_v3 === 3 ? datum._v_v7 : null",
+   "calculate": "datum._a_v3 === 3 ? datum._v_v9 : null",
    "as": "_x0_v18"
   },
   {
@@ -1802,11 +1818,11 @@
    "as": "_le_v2"
   },
   {
-   "calculate": "datum._a_v3 !== 4 || isValid(datum._v_v7) ? datum._v_v7 : datum._eb > 0 && datum._um_v_v2 !== 0 ? datum._le_v2/datum._um_v_v2*100 : null",
-   "as": "_v_v8"
+   "calculate": "datum._a_v3 !== 4 || isValid(datum._v_v9) ? datum._v_v9 : datum._eb > 0 && datum._um_v_v2 !== 0 ? datum._le_v2/datum._um_v_v2*100 : null",
+   "as": "_v_v10"
   },
   {
-   "calculate": "datum._a_v3 === 3 ? datum._r_v7 : null",
+   "calculate": "datum._a_v3 === 3 ? datum._r_v8 : null",
    "as": "_x0_v19"
   },
   {
@@ -1826,19 +1842,19 @@
    "as": "_le_v4"
   },
   {
-   "calculate": "datum._a_v3 !== 4 || isValid(datum._r_v7) ? datum._r_v7 : datum._eb > 0 && datum._um_r_v2 !== 0 ? datum._le_v4/datum._um_r_v2*100 : null",
-   "as": "_r_v8"
+   "calculate": "datum._a_v3 !== 4 || isValid(datum._r_v8) ? datum._r_v8 : datum._eb > 0 && datum._um_r_v2 !== 0 ? datum._le_v4/datum._um_r_v2*100 : null",
+   "as": "_r_v9"
   },
   {
    "calculate": "datum._a_v3 === 4",
    "as": "_q4"
   },
   {
-   "calculate": "isValid(datum._v_v8) && isValid(datum._r_v8) ? datum._v_v8-datum._r_v8 : null",
+   "calculate": "isValid(datum._v_v10) && isValid(datum._r_v9) ? datum._v_v10-datum._r_v9 : null",
    "as": "_d"
   },
   {
-   "calculate": "isValid(datum._d) && datum._r_v8 !== 0 && datum._v_v8*datum._r_v8 >= 0 ? datum._d/abs(datum._r_v8)*100 : null",
+   "calculate": "isValid(datum._d) && datum._r_v9 !== 0 && datum._v_v10*datum._r_v9 >= 0 ? datum._d/abs(datum._r_v9)*100 : null",
    "as": "_p"
   },
   {
@@ -1984,15 +2000,15 @@
    "as": "_yb_v2"
   },
   {
-   "calculate": "datum._fc && !datum._q4 && isValid(datum._yt_v7) && isValid(datum._v_v8) && datum._yt_v7*datum._v_v8 >= 0 && abs(datum._yt_v7) > abs(datum._v_v8)",
+   "calculate": "datum._fc && !datum._q4 && isValid(datum._yt_v8) && isValid(datum._v_v10) && datum._yt_v8*datum._v_v10 >= 0 && abs(datum._yt_v8) > abs(datum._v_v10)",
    "as": "_ue"
   },
   {
-   "calculate": "datum._ue ? datum._b_v+(datum._a_v3 === 3 ? 1 : datum._vz_v2)*datum._yt_v7 : datum._l_v_v3",
+   "calculate": "datum._ue ? datum._b_v+(datum._a_v3 === 3 ? 1 : datum._vz_v2)*datum._yt_v8 : datum._l_v_v3",
    "as": "_ye"
   },
   {
-   "calculate": "(isValid(datum._q4 ? null : datum._v_v8) && datum._q4 ? null : datum._v_v8 !== round(datum._q4 ? null : datum._v_v8)) || (isValid(datum._q4 ? null : datum._r_v8) && datum._q4 ? null : datum._r_v8 !== round(datum._q4 ? null : datum._r_v8)) ? 1 : 0",
+   "calculate": "(isValid(datum._q4 ? null : datum._v_v10) && datum._q4 ? null : datum._v_v10 !== round(datum._q4 ? null : datum._v_v10)) || (isValid(datum._q4 ? null : datum._r_v9) && datum._q4 ? null : datum._r_v9 !== round(datum._q4 ? null : datum._r_v9)) ? 1 : 0",
    "as": "_br_v2"
   },
   {
@@ -2000,7 +2016,7 @@
    "as": "_hi"
   },
   {
-   "calculate": "datum._q4 ? null : isValid(datum._r_v8) ? max(0, datum._l_r_v3, datum._b_r) : 0",
+   "calculate": "datum._q4 ? null : isValid(datum._r_v9) ? max(0, datum._l_r_v3, datum._b_r) : 0",
    "as": "_hj"
   },
   {
@@ -2008,7 +2024,7 @@
    "as": "_lo"
   },
   {
-   "calculate": "datum._q4 ? null : max(abs(datum._v_v8), abs(datum._r_v8))",
+   "calculate": "datum._q4 ? null : max(abs(datum._v_v10), abs(datum._r_v9))",
    "as": "_aw"
   },
   {
@@ -2016,7 +2032,7 @@
    "as": "_kl"
   },
   {
-   "calculate": "isValid(datum._r_v8) ? 1 : 0",
+   "calculate": "isValid(datum._r_v9) ? 1 : 0",
    "as": "_rg"
   },
   {
@@ -2141,19 +2157,19 @@
    "as": "_mxr_v3"
   },
   {
-   "calculate": "datum._q4 ? (isValid(datum._v_v8) ? format(datum._v_v8, ',.0f')+'%' : '') : (isValid(datum._v_v8) ? format((datum._v_v8)/datum._div_v2, ',.'+datum._dez_v2+'f')+datum._suf_v2 : '')",
+   "calculate": "datum._q4 ? (isValid(datum._v_v10) ? format(datum._v_v10, ',.0f')+'%' : '') : (isValid(datum._v_v10) ? format((datum._v_v10)/datum._div_v2, ',.'+datum._dez_v2+'f')+datum._suf_v2 : '')",
    "as": "_tw"
   },
   {
-   "calculate": "datum._q4 ? (isValid(datum._r_v8) ? format(datum._r_v8, ',.0f')+'%' : '') : (isValid(datum._r_v8) ? format((datum._r_v8)/datum._div_v2, ',.'+datum._dez_v2+'f')+datum._suf_v2 : '')",
+   "calculate": "datum._q4 ? (isValid(datum._r_v9) ? format(datum._r_v9, ',.0f')+'%' : '') : (isValid(datum._r_v9) ? format((datum._r_v9)/datum._div_v2, ',.'+datum._dez_v2+'f')+datum._suf_v2 : '')",
    "as": "_tr"
   },
   {
-   "calculate": "datum._q4 ? '' : (isValid(datum._yt_v7) ? format((datum._yt_v7)/datum._div_v2, ',.'+datum._dez_v2+'f')+datum._suf_v2 : '')",
+   "calculate": "datum._q4 ? '' : (isValid(datum._yt_v8) ? format((datum._yt_v8)/datum._div_v2, ',.'+datum._dez_v2+'f')+datum._suf_v2 : '')",
    "as": "_ty"
   },
   {
-   "calculate": "datum._tw+(width > ckF*45 && datum._fc && isValid(datum._yt_v7) && (datum._ue || datum._yt_v7*datum._v_v8 < 0) ? ' ('+ckKopfBisher+' '+datum._ty+')' : '')",
+   "calculate": "datum._tw+(width > ckF*45 && datum._fc && isValid(datum._yt_v8) && (datum._ue || datum._yt_v8*datum._v_v10 < 0) ? ' ('+ckKopfBisher+' '+datum._ty+')' : '')",
    "as": "_tw_v2"
   },
   {
@@ -2457,15 +2473,15 @@
    "as": "_tt0"
   },
   {
-   "calculate": "isValid(datum._v_v8) ? format(datum._v_v8, ',.2~f') : ''",
+   "calculate": "isValid(datum._v_v10) ? format(datum._v_v10, ',.2~f') : ''",
    "as": "_tt1"
   },
   {
-   "calculate": "isValid(datum._yt_v7) ? format(datum._yt_v7, ',.2~f') : ''",
+   "calculate": "isValid(datum._yt_v8) ? format(datum._yt_v8, ',.2~f') : ''",
    "as": "_tt2"
   },
   {
-   "calculate": "isValid(datum._r_v8) ? format(datum._r_v8, ',.2~f') : ''",
+   "calculate": "isValid(datum._r_v9) ? format(datum._r_v9, ',.2~f') : ''",
    "as": "_tt3"
   },
   {
@@ -2729,7 +2745,7 @@
   {
    "transform": [
     {
-     "filter": "datum._zr && datum._zw_v3 && isValid(datum._r_v8)"
+     "filter": "datum._zr && datum._zw_v3 && isValid(datum._r_v9)"
     }
    ],
    "mark": {
@@ -2771,7 +2787,7 @@
   {
    "transform": [
     {
-     "filter": "datum._zr && !datum._q4 && isValid(datum._r_v8)"
+     "filter": "datum._zr && !datum._q4 && isValid(datum._r_v9)"
     }
    ],
    "mark": {
@@ -2801,7 +2817,7 @@
     },
     "fill": {
      "value": {
-      "expr": "(datum._vz_v2 < 0 || datum._a_v3 === 0 && !datum._teil_v2 && datum._r_v8 < 0) ? \"#DADADA\" : \"#B3B3B3\""
+      "expr": "(datum._vz_v2 < 0 || datum._a_v3 === 0 && !datum._teil_v2 && datum._r_v9 < 0) ? \"#DADADA\" : \"#B3B3B3\""
      }
     },
     "tooltip": [
@@ -2893,7 +2909,7 @@
   {
    "transform": [
     {
-     "filter": "datum._zr && !datum._q4 && isValid(datum._r_v8) && datum._lz"
+     "filter": "datum._zr && !datum._q4 && isValid(datum._r_v9) && datum._lz"
     }
    ],
    "mark": {
@@ -3072,7 +3088,7 @@
   {
    "transform": [
     {
-     "filter": "true && datum._zw_v3 && isValid(datum._v_v8)"
+     "filter": "true && datum._zw_v3 && isValid(datum._v_v10)"
     }
    ],
    "mark": {
@@ -3114,7 +3130,7 @@
   {
    "transform": [
     {
-     "filter": "true && !datum._q4 && isValid(datum._v_v8)"
+     "filter": "true && !datum._q4 && isValid(datum._v_v10)"
     }
    ],
    "mark": {
@@ -3147,7 +3163,7 @@
     },
     "stroke": {
      "value": {
-      "expr": "(datum._vz_v2 < 0 || datum._a_v3 === 0 && !datum._teil_v2 && datum._v_v8 < 0) ? \"#7A7A7A\" : \"#404040\""
+      "expr": "(datum._vz_v2 < 0 || datum._a_v3 === 0 && !datum._teil_v2 && datum._v_v10 < 0) ? \"#7A7A7A\" : \"#404040\""
      }
     },
     "strokeWidth": {
@@ -3198,7 +3214,7 @@
   {
    "transform": [
     {
-     "filter": "true && !datum._q4 && isValid(datum._v_v8) && datum._fc && (datum._vz_v2 < 0 || datum._a_v3 === 0 && !datum._teil_v2 && datum._v_v8 < 0)"
+     "filter": "true && !datum._q4 && isValid(datum._v_v10) && datum._fc && (datum._vz_v2 < 0 || datum._a_v3 === 0 && !datum._teil_v2 && datum._v_v10 < 0)"
     },
     {
      "calculate": "min(datum._xv+(datum._b_v)*datum._u, datum._xv+(datum._ye)*datum._u)",
@@ -3273,7 +3289,7 @@
   {
    "transform": [
     {
-     "filter": "true && !datum._q4 && isValid(datum._v_v8) && datum._fc && !(datum._vz_v2 < 0 || datum._a_v3 === 0 && !datum._teil_v2 && datum._v_v8 < 0)"
+     "filter": "true && !datum._q4 && isValid(datum._v_v10) && datum._fc && !(datum._vz_v2 < 0 || datum._a_v3 === 0 && !datum._teil_v2 && datum._v_v10 < 0)"
     },
     {
      "calculate": "min(datum._xv+(datum._b_v)*datum._u, datum._xv+(datum._ye)*datum._u)",
@@ -3348,7 +3364,7 @@
   {
    "transform": [
     {
-     "filter": "true && !datum._q4 && isValid(datum._v_v8) && (!datum._fc || isValid(datum._yt_v7) && datum._yt_v7*datum._v_v8 >= 0)"
+     "filter": "true && !datum._q4 && isValid(datum._v_v10) && (!datum._fc || isValid(datum._yt_v8) && datum._yt_v8*datum._v_v10 >= 0)"
     }
    ],
    "mark": {
@@ -3363,7 +3379,7 @@
     },
     "x2": {
      "value": {
-      "expr": "datum._ue || !datum._fc ? datum._xv+(datum._l_v_v3)*datum._u : datum._xv+(datum._b_v+(datum._l_v_v3-datum._b_v)*(datum._v_v8 !== 0 ? datum._yt_v7/datum._v_v8 : 0))*datum._u"
+      "expr": "datum._ue || !datum._fc ? datum._xv+(datum._l_v_v3)*datum._u : datum._xv+(datum._b_v+(datum._l_v_v3-datum._b_v)*(datum._v_v10 !== 0 ? datum._yt_v8/datum._v_v10 : 0))*datum._u"
      }
     },
     "y": {
@@ -3378,7 +3394,7 @@
     },
     "fill": {
      "value": {
-      "expr": "(datum._vz_v2 < 0 || datum._a_v3 === 0 && !datum._teil_v2 && datum._v_v8 < 0) ? \"#7A7A7A\" : \"#404040\""
+      "expr": "(datum._vz_v2 < 0 || datum._a_v3 === 0 && !datum._teil_v2 && datum._v_v10 < 0) ? \"#7A7A7A\" : \"#404040\""
      }
     },
     "tooltip": [
@@ -3426,7 +3442,7 @@
   {
    "transform": [
     {
-     "filter": "true && !datum._q4 && isValid(datum._v_v8) && datum._fc && !datum._ue && isValid(datum._yt_v7) && datum._yt_v7*datum._v_v8 >= 0 && datum._bh > ckF*0.95 && abs(datum._yt_v7)*datum._u > length(datum._ty)*ckF*0.57+ckF*0.3"
+     "filter": "true && !datum._q4 && isValid(datum._v_v10) && datum._fc && !datum._ue && isValid(datum._yt_v8) && datum._yt_v8*datum._v_v10 >= 0 && datum._bh > ckF*0.95 && abs(datum._yt_v8)*datum._u > length(datum._ty)*ckF*0.57+ckF*0.3"
     }
    ],
    "mark": {
@@ -3445,7 +3461,7 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "(datum._xv+(datum._b_v)*datum._u+(datum._ue || !datum._fc ? datum._xv+(datum._l_v_v3)*datum._u : datum._xv+(datum._b_v+(datum._l_v_v3-datum._b_v)*(datum._v_v8 !== 0 ? datum._yt_v7/datum._v_v8 : 0))*datum._u))/2"
+      "expr": "(datum._xv+(datum._b_v)*datum._u+(datum._ue || !datum._fc ? datum._xv+(datum._l_v_v3)*datum._u : datum._xv+(datum._b_v+(datum._l_v_v3-datum._b_v)*(datum._v_v10 !== 0 ? datum._yt_v8/datum._v_v10 : 0))*datum._u))/2"
      }
     },
     "y": {
@@ -3518,7 +3534,7 @@
   {
    "transform": [
     {
-     "filter": "true && !datum._q4 && isValid(datum._v_v8) && datum._lz"
+     "filter": "true && !datum._q4 && isValid(datum._v_v10) && datum._lz"
     }
    ],
    "mark": {
@@ -3614,7 +3630,7 @@
   {
    "transform": [
     {
-     "filter": "true && !datum._q4 && isValid(datum._v_v8) && datum._lz && ckHervorSpalte === 'wert' && datum._k_v3 !== '' && indexof(split(ckHervor, '|'), datum._k_v3) >= 0"
+     "filter": "true && !datum._q4 && isValid(datum._v_v10) && datum._lz && ckHervorSpalte === 'wert' && datum._k_v3 !== '' && indexof(split(ckHervor, '|'), datum._k_v3) >= 0"
     }
    ],
    "mark": {
@@ -5014,7 +5030,7 @@
     {
      "key": "__dataset.0__",
      "name": "Category",
-     "description": "“+” income, “-” expense (all amounts positive or all negative), “=” result, “%” margin in percent (12 = 12%), calculated if empty. No sign: component of the next “+” or “-” row; at the very top and larger than that row: income. ckHervor: names without sign, separated by “|”.",
+     "description": "“+” income, “-” expense (all amounts positive or all negative), “=” result, “%” margin as a share (0.12 for 12%). Empty totals and margins are calculated, but Power BI only delivers rows without any value with “Show items with no data”. No sign: component of the next “+” or “-” row; at the very top ",
      "kind": "column",
      "type": "text"
     },

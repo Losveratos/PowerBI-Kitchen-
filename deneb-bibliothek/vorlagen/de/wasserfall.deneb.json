@@ -1610,7 +1610,7 @@
     {
      "key": "__dataset.0__",
      "name": "Periode",
-     "description": "Schritt oder Monat. „=“ am Anfang macht daraus einen Bestand.",
+     "description": "Schritt oder Monat. „=“ am Anfang macht daraus einen Bestand, ohne Wert wird er gerechnet. Power BI liefert Zeilen ohne jeden Wert nur mit „Elemente ohne Daten anzeigen“.",
      "kind": "column",
      "type": "text"
     },

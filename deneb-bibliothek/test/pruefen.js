@@ -181,6 +181,11 @@ async function zahlen(b){
 async function regeln(b){
   const M=['Jan','Feb','Mrz','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'], L=[], nimm=(name,id,o,rows,W,H,ok)=>L.push({name,id,o,rows,W,H,ok});
   const T=(e,n)=>e.T.filter(t=>t.n.replace(/_\d+$/,'')===n).sort((a,b)=>Math.round(a.t-b.t)||a.l-b.l).map(t=>t.s), I=(e,n)=>e.I.filter(t=>t.n.replace(/_\d+$/,'')===n), hat=(e,s)=>e.T.some(t=>t.s===s), zahl=s=>+s.replace(/\./g,'').replace(',','.').replace('−','-');
+  /* Power BI entfernt Zeilen, in denen jede Kennzahl leer ist: im Beispiel darf es keine geben */
+  for(const id of ids) for(const sprache of ['de','en']){ geprueft++; const o=Object.assign({},demo(id),{sprache}), num=CKD.felder(id,o).filter(f=>f.typ==='numeric').map(f=>f.name), leer=CKD.beispiel(id,o).filter(r=>num.every(n=>r[n]===null||r[n]===undefined)).length; if(leer) F(`${id} [${sprache}]:`,leer+' Beispielzeilen ohne Wert'); }
+  /* Leere Summen und Margen ergeben dasselbe Bild wie gelieferte */
+  for(const id of ['guv-kaskaden','guv-ausblick','guv-tabelle','guv-tabelle-wasserfall','wasserfall'].filter(x=>ids.includes(x))){ const num=CKD.felder(id,{}).filter(f=>f.typ==='numeric').map(f=>f.name), voll=CKD.beispiel(id,{}), ohne=voll.map(r=>{ const k=Object.values(r).find(x=>typeof x==='string'), q=Object.assign({},r); if(/^[=%]/.test(k)&&k!=='=Bestand') num.forEach(n=>q[n]=null); return q; }); const bild={}, passt=(k,a)=>e=>{ bild[k]=e.T.map(t=>t.s).sort().join('|'); return bild[k].length>50&&(bild[a]===undefined||bild[a]===bild[k]); };
+    nimm(id+' mit Summen',id,{},voll,900,520,passt('voll','ohne')); nimm(id+' ohne Summen',id,{},ohne,900,520,passt('ohne','voll')); }
   /* Auswahl: Summe bleibt kräftig, abgewählte Zeile blass; Klickflächen ohne Zeilenkennung */
   const kat=[['A',900,800],['B',500,600],['C',300,280],['D',200,210]].map(([Kategorie,AC,PL],i)=>({Kategorie,AC,PL,PY:PL-10,__selected__:i===1?'on':'off',__row__:i}));
   nimm('Summe nicht blass','tabelle',{},kat,640,360,e=>{ const z=Object.fromEntries(I(e,'zeilen').map(x=>[x.t,x.o])); return z.Summe===1&&z.B===1&&z.A===0.3; });

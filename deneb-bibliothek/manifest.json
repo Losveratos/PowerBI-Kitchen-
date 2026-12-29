@@ -764,7 +764,7 @@
      "name": "Periode",
      "typ": "text",
      "art": "column",
-     "info": "Schritt oder Monat. „=“ am Anfang macht daraus einen Bestand."
+     "info": "Schritt oder Monat. „=“ am Anfang macht daraus einen Bestand, ohne Wert wird er gerechnet. Power BI liefert Zeilen ohne jeden Wert nur mit „Elemente ohne Daten anzeigen“."
     },
     {
      "name": "AC",
@@ -2096,7 +2096,7 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "„+“ Ertrag, „-“ Aufwand (alle Beträge positiv oder alle negativ), „=“ Ergebnis, „%“ Marge in Prozent (12 = 12 %), leer gerechnet. Ohne Zeichen: Bestandteil der nächsten „+“- oder „-“-Zeile, ganz oben und größer als diese: Ertrag. ckHervor: Namen ohne Zeichen, getrennt mit „|“."
+     "info": "„+“ Ertrag, „-“ Aufwand (alle Beträge positiv oder alle negativ), „=“ Ergebnis, „%“ Marge als Anteil (0,12 für 12 %). Leere Summen und Margen werden gerechnet, Power BI liefert Zeilen ohne jeden Wert aber nur mit „Elemente ohne Daten anzeigen“. Ohne Zeichen: Bestandteil der nächsten „+“- oder „-“-Zeile, ganz oben und größer als diese: Ertrag. ckHervor: Namen ohne Zeichen, getrennt mit „|“."
     },
     {
      "name": "AC",
@@ -2132,7 +2132,7 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "„+“ Ertrag, „-“ Aufwand (alle Beträge positiv oder alle negativ), „=“ Ergebnis, „%“ Marge in Prozent (12 = 12 %), leer gerechnet. Ohne Zeichen: Bestandteil der nächsten „+“- oder „-“-Zeile, ganz oben und größer als diese: Ertrag. ckHervor: Namen ohne Zeichen, getrennt mit „|“."
+     "info": "„+“ Ertrag, „-“ Aufwand (alle Beträge positiv oder alle negativ), „=“ Ergebnis, „%“ Marge als Anteil (0,12 für 12 %). Leere Summen und Margen werden gerechnet, Power BI liefert Zeilen ohne jeden Wert aber nur mit „Elemente ohne Daten anzeigen“. Ohne Zeichen: Bestandteil der nächsten „+“- oder „-“-Zeile, ganz oben und größer als diese: Ertrag. ckHervor: Namen ohne Zeichen, getrennt mit „|“."
     },
     {
      "name": "AC",
@@ -2552,7 +2552,7 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge als Anteil (0,40 für 40 %). Leere Summen und Margen werden gerechnet. Ohne Zeichen zählt jede Zeile als Ertrag und Δ steht als Balken."
+     "info": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge als Anteil (0,40 für 40 %). Leere Summen und Margen werden gerechnet, Power BI liefert Zeilen ohne jeden Wert aber nur mit „Elemente ohne Daten anzeigen“. Ohne Zeichen zählt jede Zeile als Ertrag und Δ steht als Balken."
     },
     {
      "name": "AC",
@@ -2594,7 +2594,7 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge als Anteil (0,40 für 40 %). Leere Summen und Margen werden gerechnet. Ohne Zeichen zählt jede Zeile als Ertrag und Δ steht als Balken."
+     "info": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge als Anteil (0,40 für 40 %). Leere Summen und Margen werden gerechnet, Power BI liefert Zeilen ohne jeden Wert aber nur mit „Elemente ohne Daten anzeigen“. Ohne Zeichen zählt jede Zeile als Ertrag und Δ steht als Balken."
     },
     {
      "name": "AC",

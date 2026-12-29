@@ -25,6 +25,8 @@ Zum Ausprobieren: [`deneb-bibliothek.html`](../deneb-bibliothek.html).
 - Gerechnete Teile (Summe, „Übrige“, Spaltenköpfe) bekommen eine Klickfläche `c.decke(…)`. Sonst wählt Deneb beim
   Klick eine beliebige Quellzeile.
 - Feldnamen mit Sonderzeichen nie in `field` oder `groupby` schreiben, sondern über `c.feld(rolle)` lesen.
+- Beispieldaten ohne Zeilen, in denen jede Kennzahl leer ist. Power BI entfernt solche Zeilen aus der Abfrage, außer
+  „Elemente ohne Daten anzeigen“ ist am Feld eingeschaltet (`regeln` prüft das).
 - Texte in Deutsch und Englisch. Notation nach dem Skill `ibcs-charts`, IBCS nur als Bezug nennen.
 
 ## Prüfen

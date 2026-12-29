@@ -4623,7 +4623,7 @@
     {
      "key": "__dataset.0__",
      "name": "Kategorie",
-     "description": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge als Anteil (0,40 für 40 %). Leere Summen und Margen werden gerechnet. Ohne Zeichen zählt jede Zeile als Ertrag und Δ steht als Balken.",
+     "description": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge als Anteil (0,40 für 40 %). Leere Summen und Margen werden gerechnet, Power BI liefert Zeilen ohne jeden Wert aber nur mit „Elemente ohne Daten anzeigen“. Ohne Zeichen zählt jede Zeil",
      "kind": "column",
      "type": "text"
     },

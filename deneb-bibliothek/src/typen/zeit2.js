@@ -39,9 +39,9 @@ function wasserfall(c,o){
   c.schrift({name:'perioden', wenn:'datum._su || (datum._kz && (datum._i-datum._sa >= datum._ks && datum._sb-datum._i >= datum._ks))', x:'datum._kx', y:'height-ckP-ckF*0.55', text:'datum._k', breite:CKD.ACHSBREITE});
   c.legende=['AC'].concat(c.hat('fc')?['FC']:[]);
 }
-const BEW=[['=Bestand',640,null],['Jan',22,null],['Feb',-14,null],['Mrz',31,null],['Apr',18,null],['Mai',-27,null],['Jun',12,null],['Jul',24,null],['Aug',-9,null],['Sep',16,null],['Okt',null,14],['Nov',null,-11],['Dez',null,19],['=Ende',null,null]];
+const BEW=[['=Bestand',640,null],['Jan',22,null],['Feb',-14,null],['Mrz',31,null],['Apr',18,null],['Mai',-27,null],['Jun',12,null],['Jul',24,null],['Aug',-9,null],['Sep',16,null],['Okt',null,14],['Nov',null,-11],['Dez',null,19],['=Ende',null,735]];
 CKD.typ('wasserfall',{gruppe:'zeit', name:{de:'Wasserfall über die Zeit',en:'Waterfall over time'}, info:{de:'Bestand, Veränderungen, Endbestand. Namen mit „=“ am Anfang sind Bestände, leere Werte werden gerechnet.',en:'Opening balance, movements, closing balance. Names starting with “=” are balances, empty ones are calculated.'},
-  felder:()=>[Object.assign({},F_KAT,{info:'Schritt oder Monat. „=“ am Anfang macht daraus einen Bestand.'}),F_AC,F_FC], vorgabe:{referenz:null}, beispiel:()=>BEW.map(([k,ac,fc])=>({k,ac,fc})),
+  felder:()=>[Object.assign({},F_KAT,{info:'Schritt oder Monat. „=“ am Anfang macht daraus einen Bestand, ohne Wert wird er gerechnet. Power BI liefert Zeilen ohne jeden Wert nur mit „Elemente ohne Daten anzeigen“.'}),F_AC,F_FC], vorgabe:{referenz:null}, beispiel:()=>BEW.map(([k,ac,fc])=>({k,ac,fc})),
   titel:T('Kundenbestand in Tausend','Customers in thousands',o=>o.sprache==='en'?'2026 AC and FC':'2026 AC und FC'), bau:wasserfall});
 
 /* --- Z-Diagramm: Monat, kumuliert, gleitende 12 Monate auf einer Skala --- */

@@ -4955,7 +4955,7 @@
     {
      "key": "__dataset.0__",
      "name": "Category",
-     "description": "P&L row. First character: “+” income, “-” expense, “=” total, “>” detail of the next row, “%” margin as a share (0.40 for 40%). Empty totals and margins are calculated. Without signs every row counts as income and Δ is shown as bars.",
+     "description": "P&L row. First character: “+” income, “-” expense, “=” total, “>” detail of the next row, “%” margin as a share (0.40 for 40%). Empty totals and margins are calculated, but Power BI only delivers rows without any value with “Show items with no data”. Without signs every row counts as income and Δ is",
      "kind": "column",
      "type": "text"
     },
