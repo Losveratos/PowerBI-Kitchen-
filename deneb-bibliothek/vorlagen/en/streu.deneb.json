@@ -329,112 +329,92 @@
    "as": "_lwm_v2"
   },
   {
-   "calculate": "floor((datum._y-datum._oT)/(ckF*1.3))",
-   "as": "_cy"
+   "calculate": "datum._seite > 0 ? datum._x+datum._rr : datum._x-datum._rr-datum._lw",
+   "as": "_lx"
   },
   {
-   "calculate": "floor((datum._x-datum._L)/(datum._lwm_v2+ckF*1.5))",
+   "calculate": "floor(datum._lx/(2*datum._lwm_v2+ckF))",
    "as": "_cx"
   },
   {
-   "calculate": "floor((datum._y-datum._oT)/(ckF*1.3)+0.5)",
-   "as": "_cy2"
-  },
-  {
-   "calculate": "floor((datum._x-datum._L)/(datum._lwm_v2+ckF*1.5)+0.5)",
+   "calculate": "floor(datum._lx/(2*datum._lwm_v2+ckF)+0.5)",
    "as": "_cx2"
   },
   {
-   "window": [
+   "calculate": "floor(datum._y/(ckF*2.2))",
+   "as": "_cy"
+  },
+  {
+   "calculate": "floor(datum._y/(ckF*2.2)+0.5)",
+   "as": "_cy2"
+  },
+  {
+   "joinaggregate": [
     {
-     "op": "rank",
+     "op": "min",
+     "field": "_i",
      "as": "_e1"
     }
    ],
    "groupby": [
     "_cx",
     "_cy"
-   ],
-   "sort": [
-    {
-     "field": "_cx"
-    },
-    {
-     "field": "_cy"
-    },
-    {
-     "field": "_i"
-    }
    ]
   },
   {
-   "window": [
+   "calculate": "isValid(datum._e1) ? datum._e1 : 0",
+   "as": "_e1_v2"
+  },
+  {
+   "joinaggregate": [
     {
-     "op": "rank",
+     "op": "min",
+     "field": "_i",
      "as": "_e2"
     }
    ],
    "groupby": [
     "_cx2",
     "_cy2"
-   ],
-   "sort": [
-    {
-     "field": "_cx2"
-    },
-    {
-     "field": "_cy2"
-    },
-    {
-     "field": "_i"
-    }
    ]
   },
   {
-   "window": [
+   "calculate": "isValid(datum._e2) ? datum._e2 : 0",
+   "as": "_e2_v2"
+  },
+  {
+   "joinaggregate": [
     {
-     "op": "rank",
+     "op": "min",
+     "field": "_i",
      "as": "_e3"
     }
    ],
    "groupby": [
     "_cx",
     "_cy2"
-   ],
-   "sort": [
-    {
-     "field": "_cx"
-    },
-    {
-     "field": "_cy2"
-    },
-    {
-     "field": "_i"
-    }
    ]
   },
   {
-   "window": [
+   "calculate": "isValid(datum._e3) ? datum._e3 : 0",
+   "as": "_e3_v2"
+  },
+  {
+   "joinaggregate": [
     {
-     "op": "rank",
+     "op": "min",
+     "field": "_i",
      "as": "_e4"
     }
    ],
    "groupby": [
     "_cx2",
     "_cy"
-   ],
-   "sort": [
-    {
-     "field": "_cx2"
-    },
-    {
-     "field": "_cy"
-    },
-    {
-     "field": "_i"
-    }
    ]
+  },
+  {
+   "calculate": "isValid(datum._e4) ? datum._e4 : 0",
+   "as": "_e4_v2"
   }
  ],
  "layer": [
@@ -971,7 +951,7 @@
   {
    "transform": [
     {
-     "filter": "(datum._seite > 0 || datum._x-datum._rr-datum._lw*1.1-ckF*0.4 > datum._L) && datum._e1 === 1 && datum._e2 === 1 && datum._e3 === 1 && datum._e4 === 1"
+     "filter": "(datum._seite > 0 || datum._x-datum._rr-datum._lw*1.1-ckF*0.4 > datum._L) && datum._e1_v2 === datum._i && datum._e2_v2 === datum._i && datum._e3_v2 === datum._i && datum._e4_v2 === datum._i"
     }
    ],
    "mark": {

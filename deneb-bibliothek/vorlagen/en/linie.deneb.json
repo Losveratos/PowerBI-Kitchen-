@@ -315,6 +315,22 @@
    "as": "_ddez"
   },
   {
+   "calculate": "height-ckP-ckF*1.5",
+   "as": "_U"
+  },
+  {
+   "calculate": "datum._U-ckO",
+   "as": "_H"
+  },
+  {
+   "calculate": "false",
+   "as": "_zr"
+  },
+  {
+   "calculate": "false",
+   "as": "_za"
+  },
+  {
    "calculate": "ckP",
    "as": "_L"
   },
@@ -362,22 +378,6 @@
   {
    "calculate": "clamp(datum._x, ckP+datum._kw/2, max(ckP+datum._kw/2, width-ckP*0.6-datum._kw/2))",
    "as": "_kx"
-  },
-  {
-   "calculate": "height-ckP-ckF*1.5",
-   "as": "_U"
-  },
-  {
-   "calculate": "datum._U-ckO",
-   "as": "_H"
-  },
-  {
-   "calculate": "false",
-   "as": "_zr"
-  },
-  {
-   "calculate": "false",
-   "as": "_za"
   },
   {
    "calculate": "0",

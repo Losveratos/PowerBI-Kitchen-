@@ -43,15 +43,15 @@ function zeitchart(c,o,b){
   c.agg([['max','_nf','_nr'],['max','_df','_dr'],['max','_hi','_mx'],['min','_lo','_mn'],['max','_d','_dx'],['min','_d','_dn'],['max','_pk','_px'],['min','_pk','_pn'],['max','_br','_brch'],['max','_v','_vx'],['min','_v','_vn']]);
   c.calc('_dx','max(0, datum._dx)').calc('_dn','min(0, datum._dn)').calc('_px','max(0, datum._px)').calc('_pn','min(0, datum._pn)');
   c.calc('_dmaxa','max(datum._dx, -datum._dn)').calc('_amax', b.basis==='ohne'?'datum._dmaxa':'max(datum._mx, -datum._mn)').zahlenformat();
-  /* waagrecht */
-  const eb=(b.abs?1:0)+(b.rel?1:0);
-  c.calc('_L', eb&&b.basis!=='ohne'?'ckP+ckF*3.3':'ckP').calc('_sl','(width-datum._L-ckP)/datum._n').calc('_x','datum._L+(datum._i-0.5)*datum._sl');
-  /* Beschriftung der Zeitachse: passt nicht jede, dann jede zweite, dritte … (vom Ende her) */
-  c.achsmass();
   /* senkrecht: Ebenen fallen weg, wenn die Kachel zu flach ist */
   c.calc('_U','height-ckP-ckF*1.5').calc('_H','datum._U-ckO');
   const mitBasis=b.basis!=='ohne';
   c.calc('_zr', b.rel?(mitBasis?'datum._H > ckF*17':(b.abs?'datum._H > ckF*10':'true')):'false').calc('_za', b.abs?(mitBasis?'datum._H > ckF*10':'true'):'false');
+  /* waagrecht */
+  const eb=(b.abs?1:0)+(b.rel?1:0);
+  c.calc('_L', eb&&b.basis!=='ohne'?'datum._za || datum._zr ? ckP+ckF*3.3 : ckP':'ckP').calc('_sl','(width-datum._L-ckP)/datum._n').calc('_x','datum._L+(datum._i-0.5)*datum._sl');
+  /* Beschriftung der Zeitachse: passt nicht jede, dann jede zweite, dritte … (vom Ende her) */
+  c.achsmass();
   c.calc('_Hr', b.rel?(mitBasis||b.abs?'datum._zr ? datum._H*0.24 : 0':'datum._H'):'0');
   /* Basis und Δ teilen sich EINE Skala: Pixel je Einheit */
   const lab='ckF*1.35';
@@ -72,6 +72,11 @@ function zeitchart(c,o,b){
   const abst=f=>`(datum.${f}*ckF*0.84+3)/datum._sl`;
   c.calc('_wz',`${passt('_twm')} || datum._i === datum._n || (datum._i === datum._ix && datum._n-datum._i > ${abst('_twm')}) || (datum._i === datum._in && datum._n-datum._i > ${abst('_twm')} && abs(datum._i-datum._ix) > ${abst('_twm')})`);
   c.calc('_dz',passt('_tdm')).calc('_pz',passt('_tpm'));
+  if(b.basis==='ohne'){ /* reine Δ-Typen: wird es eng, bleiben größte und kleinste Abweichung beschriftet */
+    const q=b.rel?'_p':'_d', z=b.rel?'_pz':'_dz', m=b.rel?'_tpm':'_tdm';
+    c.agg([['max',q,'_qx'],['min',q,'_qn']]).calc('_q1',`isValid(datum.${q}) && datum.${q} === datum._qx ? datum._i : 0`).calc('_q2',`isValid(datum.${q}) && datum.${q} === datum._qn ? datum._i : 0`).agg([['max','_q1','_j1'],['max','_q2','_j2']]);
+    c.calc(z,`datum.${z} || datum._i === datum._j1 || (datum._i === datum._j2 && (datum._qx*datum._qn < 0 || abs(datum._j1-datum._j2) > ${abst(m)}))`);
+  }
   c.tipp([['Periode','datum._k','text'],['AC/FC','datum._v']].concat(ref?[[ref,'datum._r'],['Δ'+ref,'datum._d','delta'],['Δ'+ref+' %','datum._p','prozent']]:[], ref2?[[ref2,'datum._r2']]:[]));
   c.legende=b.basis==='ohne'?['AC'].concat(c.hat('fc')?['FC']:[]).slice(0,0):['AC'].concat(c.hat('fc')?['FC']:[], ref?[b.basis==='integriert'?['linie',ref,ref==='PY'?F.vorjahr:F.ist]:b.basis==='saeule'?ref:['linie',ref,ref==='PY'?F.vorjahr:F.ist]]:[], ref2?[['dreieck',ref2,ref2==='PY'?F.vorjahr:F.grund]]:[]);
   const eins={auswahl:false,tip:false,wenn:'datum._i === 1'}, xl='datum._L', xr='width-ckP';
@@ -83,7 +88,7 @@ function zeitchart(c,o,b){
     c.achse(ref,{...eins, wenn:'datum._zr && datum._i === 1', x:xl, x2:xr, y:'datum._yr'});
     c.punkt({wenn:w+' && abs(datum._p) <= ckKappung', x:'datum._x', y, form:'square', groesse:E('pow(clamp(datum._sl*0.2, 3, ckF*0.62), 2)'), fuell:E(`datum._fc ? ${lit(F.grund)} : ${lit(F.ist)}`)});
     c.punkt({wenn:w+' && abs(datum._p) > ckKappung', x:'datum._x', y, form:E(`datum._p > 0 ? 'triangle-up' : 'triangle-down'`), groesse:E('pow(clamp(datum._sl*0.3, 4, ckF*0.8), 2)'), fuell:far, strich:far});
-    c.schrift({wenn:'datum._zr && datum._pz && isValid(datum._v)', x:'datum._x', y:`(${y}) + (isValid(datum._p) && datum._p < 0 ? 1 : -1)*ckF*0.95`, text:'datum._tp', farbe:E(`isValid(datum._p) ? ${lit(F.text)} : ${lit(F.leise)}`)});
+    c.schrift({wenn:'datum._zr && datum._pz && isValid(datum._v)', x:'clamp(datum._x, datum._tpl*ckF*0.28+1, max(datum._tpl*ckF*0.28+1, width-1-datum._tpl*ckF*0.28))', y:`(${y}) + (isValid(datum._p) && datum._p < 0 ? 1 : -1)*ckF*0.95`, text:'datum._tp', farbe:E(`isValid(datum._p) ? ${lit(F.text)} : ${lit(F.leise)}`)});
     if(mitBasis||b.abs) c.schrift({...eins, wenn:'datum._zr && datum._i === 1', align:'left', x:'ckP', y:'datum._yr', text:lit('Δ'+ref+' %'), farbe:F.leise, breite:'ckF*3.2'});
   }
   /* --- Δ-Ebene: Säulen, gleiche Skala wie die Basis --- */
@@ -92,7 +97,7 @@ function zeitchart(c,o,b){
     c.flaeche({name:'abw_absolut', ...g, wenn:w+' && !datum._fc', fuell:far});
     c.flaeche({...g, wenn:w+' && datum._fc', fuell:F.grund, strich:far, dicke:E('max(1, ckF*0.12)')}); c.schraffur({...g, wenn:w+' && datum._fc', farbe:far});
     c.achse(ref,{...eins, wenn:'datum._za && datum._i === 1', x:xl, x2:xr, y:'datum._ya'});
-    c.schrift({wenn:'datum._za && datum._dz && isValid(datum._d)', x:'datum._xa', y:'datum._ya-datum._d*datum._u*ckAbwZoom + (datum._d < 0 ? 1 : -1)*ckF*0.75', text:'datum._td'});
+    c.schrift({wenn:'datum._za && datum._dz && isValid(datum._d)', x:'clamp(datum._xa, datum._tdl*ckF*0.28+1, max(datum._tdl*ckF*0.28+1, width-1-datum._tdl*ckF*0.28))', y:'datum._ya-datum._d*datum._u*ckAbwZoom + (datum._d < 0 ? 1 : -1)*ckF*0.75', text:'datum._td'});
     if(mitBasis) c.schrift({...eins, wenn:'datum._za && datum._i === 1', align:'left', x:'ckP', y:'datum._ya', text:lit('Δ'+ref), farbe:F.leise, breite:'ckF*3.2'});
     if(mitBasis) c.schrift({...eins, wenn:'datum._za && datum._i === 1 && ckAbwZoom !== 1', align:'left', x:'ckP', y:'datum._ya+ckF*1.1', text:`${lit(c.t.zoom)}+ckAbwZoom`, farbe:F.leise, groesse:'ckF*0.8'});
   }

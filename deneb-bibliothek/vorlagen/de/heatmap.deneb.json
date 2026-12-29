@@ -293,7 +293,7 @@
    "as": "_R"
   },
   {
-   "calculate": "max(0.5, (width-datum._L-ckP-datum._R)/datum._n_v2)",
+   "calculate": "max(0.01, (width-datum._L-ckP-datum._R)/datum._n_v2)",
    "as": "_sl"
   },
   {

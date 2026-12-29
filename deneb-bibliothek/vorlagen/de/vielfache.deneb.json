@@ -204,11 +204,11 @@
    "as": "_sn_v2"
   },
   {
-   "calculate": "width-2*ckP",
+   "calculate": "max(1, width-2*ckP)",
    "as": "_W"
   },
   {
-   "calculate": "height-ckP-ckO",
+   "calculate": "max(1, height-ckP-ckO)",
    "as": "_Hh"
   },
   {

@@ -315,7 +315,23 @@
    "as": "_ddez"
   },
   {
-   "calculate": "ckP+ckF*3.3",
+   "calculate": "height-ckP-ckF*1.5",
+   "as": "_U"
+  },
+  {
+   "calculate": "datum._U-ckO",
+   "as": "_H"
+  },
+  {
+   "calculate": "datum._H > ckF*17",
+   "as": "_zr"
+  },
+  {
+   "calculate": "datum._H > ckF*10",
+   "as": "_za"
+  },
+  {
+   "calculate": "datum._za || datum._zr ? ckP+ckF*3.3 : ckP",
    "as": "_L"
   },
   {
@@ -362,22 +378,6 @@
   {
    "calculate": "clamp(datum._x, ckP+datum._kw/2, max(ckP+datum._kw/2, width-ckP*0.6-datum._kw/2))",
    "as": "_kx"
-  },
-  {
-   "calculate": "height-ckP-ckF*1.5",
-   "as": "_U"
-  },
-  {
-   "calculate": "datum._U-ckO",
-   "as": "_H"
-  },
-  {
-   "calculate": "datum._H > ckF*17",
-   "as": "_zr"
-  },
-  {
-   "calculate": "datum._H > ckF*10",
-   "as": "_za"
   },
   {
    "calculate": "datum._zr ? datum._H*0.24 : 0",
@@ -903,7 +903,7 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "datum._x"
+      "expr": "clamp(datum._x, datum._tpl*ckF*0.28+1, max(datum._tpl*ckF*0.28+1, width-1-datum._tpl*ckF*0.28))"
      }
     },
     "y": {
@@ -1311,7 +1311,7 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "datum._xa"
+      "expr": "clamp(datum._xa, datum._tdl*ckF*0.28+1, max(datum._tdl*ckF*0.28+1, width-1-datum._tdl*ckF*0.28))"
      }
     },
     "y": {

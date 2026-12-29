@@ -3,13 +3,14 @@
    node deneb-bibliothek/test/pruefen.js            alles
    node deneb-bibliothek/test/pruefen.js formate    Deneb, Vega-Lite, Vega und HTML zeichnen dasselbe Bild
    node deneb-bibliothek/test/pruefen.js raender    Randfälle in fünf Größen
+   node deneb-bibliothek/test/pruefen.js flaechen   null Pixel, extrem schmal, extrem flach, UHD
    node deneb-bibliothek/test/pruefen.js zahlen     Beschriftungen unabhängig nachgerechnet
    node deneb-bibliothek/test/pruefen.js schema     Aufbau der Deneb-Vorlagen
    Zusatz: --typ saeulen,balken   --bilder ORDNER                                                          */
 const fs=require('fs'), path=require('path'), {execSync}=require('child_process'), CKD=require('../src/alle.js');
 const V=path.join(__dirname,'..','..','assets','js','vendor'), lies=f=>fs.readFileSync(path.join(V,f),'utf8');
 const arg=n=>{ const i=process.argv.indexOf('--'+n); return i<0?undefined:process.argv[i+1]; };
-const teil=['formate','raender','zahlen','schema'].filter(t=>process.argv.includes(t)), soll=t=>!teil.length||teil.includes(t);
+const teil=['formate','raender','flaechen','zahlen','schema'].filter(t=>process.argv.includes(t)), soll=t=>!teil.length||teil.includes(t);
 const ids=arg('typ')?arg('typ').split(','):CKD.REIHE, bilder=arg('bilder'); if(bilder) fs.mkdirSync(bilder,{recursive:true});
 const fehler=[], hinweise=[]; let geprueft=0; const F=(...a)=>fehler.push(a.join(' '));
 
@@ -60,7 +61,7 @@ async function formate(b){
     for(const [W,H] of GR){ geprueft+=4; const e={}; e.deneb=await p.evaluate(([s,W,H,r])=>zeichne(s,W,H,r,{vl:true}),[d.sp,W,H,d.rows]); e.vegalite=await p.evaluate(([s,W,H])=>zeichne(s,W,H,null,{vl:true,ast:true}),[vl,W,H]); e.vega=await p.evaluate(([s,W,H])=>zeichne(s,W,H,null,{}),[vg,W,H]);
       await hp.setViewportSize({width:W,height:H}); if(W===GR[0][0]){ await hp.route('http://ck.test/*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:htm})); await hp.goto('http://ck.test/'+id+'.html'); } await hp.waitForTimeout(180); await hp.addScriptTag({content:messen}).catch(()=>{});
       e.html=await hp.evaluate(([k,W,H])=>{ if(!window.messen) (0,Function)(k)(); return messen(document.querySelector('#ck svg'),W,H); },[messen,W,H]).catch(x=>({err:String(x).slice(0,200)})); e.html.meld=hm.filter(x=>!/Content Security|Refused/.test(x));
-      for(const k in e){ const r=e[k], wo=`${id} ${k} ${W}×${H}:`; if(r.err) { F(wo,r.err); continue; } if(r.meld.length) F(wo,'Meldung',r.meld[0].slice(0,160)); if(r.nan) F(wo,'NaN im Bild'); if(!r.T.length&&H>200) F(wo,'kein Text'); if(r.sig!==e.vega.sig) F(wo,'Bild weicht von Vega ab:',abstand(r.sig,e.vega.sig)); }
+      for(const k in e){ const r=e[k], wo=`${id} ${k} ${W}×${H}:`; if(r.err) { F(wo,r.err); continue; } if(r.meld.length) F(wo,'Meldung',r.meld[0].slice(0,160)); if(r.nan) F(wo,'NaN im Bild'); if(!r.T.length&&H>200) F(wo,'kein Text'); if(k==='vega'&&(r.cut.length||r.ov.length)) F(wo,'Text',r.cut.concat(r.ov).slice(0,4).join(' | ')); if(r.sig!==e.vega.sig) F(wo,'Bild weicht von Vega ab:',abstand(r.sig,e.vega.sig)); }
       if(bilder){ await p.locator('#c').screenshot({path:path.join(bilder,`${id}_${W}x${H}.png`)}); } }
     await hp.close(); });
 }
@@ -78,6 +79,12 @@ async function raender(b){
   await parallel(b,liste,async(p,{id,n,r})=>{ for(const [W,H] of GR){ geprueft++; const e=await p.evaluate(([s,W,H,r])=>zeichne(s,W,H,r.map((z,i)=>Object.assign({__row__:i},z)),{}),[spec[id],W,H,r]), wo=`${id} [${n}] ${W}×${H}:`;
       if(e.err){ F(wo,e.err); continue; } if(e.meld.length) F(wo,'Meldung',e.meld[0].slice(0,140)); if(e.nan) F(wo,'NaN im Bild'); if(e.cut.length) F(wo,'abgeschnitten:',e.cut.slice(0,3).join(' | ').slice(0,120)); if(e.ov.length) (W<200?hinweise:fehler).push(`${wo} überlappt (${e.ov.length}): ${e.ov.slice(0,3).join(' | ').slice(0,150)}`); if(e.klein<7.9) F(wo,'Schrift',e.klein); if(n==='leer'&&!e.T.some(t=>/Keine Daten/.test(t.s))) F(wo,'Hinweis auf leere Auswahl fehlt');
       if(bilder&&W===640) await p.locator('#c').screenshot({path:path.join(bilder,`rand_${id}_${n}.png`)}); } },7);
+}
+
+/* --- Entartete Flächen: Hosts messen beim Aufbau kurz 0 oder wenige Pixel. Lesbar muss das nicht sein, aber gültig --- */
+async function flaechen(b){
+  const GR=[[0,0],[0,239],[411,0],[1,1],[12,8],[40,30],[60,500],[900,24],[3840,2160]];
+  await parallel(b,ids,async(p,id)=>{ const s=CKD.vega(id,demo(id),libs.vegaLite); for(const [W,H] of GR){ geprueft++; const e=await p.evaluate(([s,W,H])=>zeichne(s,W,H,null,{}),[s,W,H]), wo=`${id} [Fläche] ${W}×${H}:`; if(e.err) F(wo,e.err); else { if(e.nan) F(wo,'NaN im Bild'); if(e.meld.length) F(wo,'Meldung',e.meld[0].slice(0,140)); if(W>3000&&(e.cut.length||e.ov.length)) F(wo,'Text',e.cut.concat(e.ov).slice(0,3).join(' | ')); } } });
 }
 
 /* --- Zahlen: Erwartung hier getrennt gerechnet, mit Dezimalkomma wie in den Beschriftungen --- */
@@ -115,6 +122,6 @@ async function zahlen(b){
 }
 
 (async()=>{ const t0=Date.now(); if(soll('schema')) schema();
-  if(['formate','raender','zahlen'].some(soll)){ const b=await playwright().chromium.launch(); if(soll('zahlen')) await zahlen(b); if(soll('formate')) await formate(b); if(soll('raender')) await raender(b); await b.close(); }
+  if(['formate','raender','flaechen','zahlen'].some(soll)){ const b=await playwright().chromium.launch(); if(soll('zahlen')) await zahlen(b); if(soll('formate')) await formate(b); if(soll('raender')) await raender(b); if(soll('flaechen')) await flaechen(b); await b.close(); }
   if(process.argv.includes('--alle-hinweise')) hinweise.forEach(x=>console.log('  Hinweis',x)); fehler.forEach(x=>console.log('  FEHLER',x));
   console.log(`${teil.join(', ')||'alles'}: ${geprueft} Prüfungen, ${fehler.length} Fehler, ${hinweise.length} Hinweise, ${((Date.now()-t0)/1000).toFixed(0)} s`); process.exit(fehler.length?1:0); })();

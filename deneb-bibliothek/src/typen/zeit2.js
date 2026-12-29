@@ -5,7 +5,7 @@ const U=['Umsatz in Mio. EUR','Net sales in EUR m'];
 
 /* Zeitachse in Pixeln: _L Rand links, _R Rand rechts, _sl Rasterweite, _x Mitte, _kz Beschriftung zeigen */
 function achseX(c,links,rechts){
-  c.calc('_L',links||'ckP').calc('_R',rechts||'0').calc('_sl','max(0.5, (width-datum._L-ckP-datum._R)/datum._n)').calc('_x','datum._L+(datum._i-0.5)*datum._sl');
+  c.calc('_L',links||'ckP').calc('_R',rechts||'0').calc('_sl','max(0.01, (width-datum._L-ckP-datum._R)/datum._n)').calc('_x','datum._L+(datum._i-0.5)*datum._sl');
   c.achsmass().calc('_U','height-ckP-ckF*1.5').calc('_H','datum._U-ckO');
 }
 const achsText=c=>c.achstext();

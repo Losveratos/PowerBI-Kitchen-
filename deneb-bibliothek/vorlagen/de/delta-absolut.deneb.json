@@ -307,6 +307,22 @@
    "as": "_ddez"
   },
   {
+   "calculate": "height-ckP-ckF*1.5",
+   "as": "_U"
+  },
+  {
+   "calculate": "datum._U-ckO",
+   "as": "_H"
+  },
+  {
+   "calculate": "false",
+   "as": "_zr"
+  },
+  {
+   "calculate": "true",
+   "as": "_za"
+  },
+  {
    "calculate": "ckP",
    "as": "_L"
   },
@@ -354,22 +370,6 @@
   {
    "calculate": "clamp(datum._x, ckP+datum._kw/2, max(ckP+datum._kw/2, width-ckP*0.6-datum._kw/2))",
    "as": "_kx"
-  },
-  {
-   "calculate": "height-ckP-ckF*1.5",
-   "as": "_U"
-  },
-  {
-   "calculate": "datum._U-ckO",
-   "as": "_H"
-  },
-  {
-   "calculate": "false",
-   "as": "_zr"
-  },
-  {
-   "calculate": "true",
-   "as": "_za"
   },
   {
    "calculate": "0",
@@ -515,6 +515,62 @@
   {
    "calculate": "(datum._tpm_v2*ckF*0.56+3 <= datum._sl)",
    "as": "_pz"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_d",
+     "as": "_qx"
+    },
+    {
+     "op": "min",
+     "field": "_d",
+     "as": "_qn"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._qx) ? datum._qx : 0",
+   "as": "_qx_v2"
+  },
+  {
+   "calculate": "isValid(datum._qn) ? datum._qn : 0",
+   "as": "_qn_v2"
+  },
+  {
+   "calculate": "isValid(datum._d) && datum._d === datum._qx_v2 ? datum._i : 0",
+   "as": "_q1"
+  },
+  {
+   "calculate": "isValid(datum._d) && datum._d === datum._qn_v2 ? datum._i : 0",
+   "as": "_q2"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_q1",
+     "as": "_j1"
+    },
+    {
+     "op": "max",
+     "field": "_q2",
+     "as": "_j2"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._j1) ? datum._j1 : 0",
+   "as": "_j1_v2"
+  },
+  {
+   "calculate": "isValid(datum._j2) ? datum._j2 : 0",
+   "as": "_j2_v2"
+  },
+  {
+   "calculate": "datum._dz || datum._i === datum._j1_v2 || (datum._i === datum._j2_v2 && (datum._qx_v2*datum._qn_v2 < 0 || abs(datum._j1_v2-datum._j2_v2) > (datum._tdm_v2*ckF*0.84+3)/datum._sl))",
+   "as": "_dz_v2"
   },
   {
    "calculate": "datum._k",
@@ -814,7 +870,7 @@
   {
    "transform": [
     {
-     "filter": "datum._za && datum._dz && isValid(datum._d)"
+     "filter": "datum._za && datum._dz_v2 && isValid(datum._d)"
     }
    ],
    "mark": {
@@ -830,7 +886,7 @@
    "encoding": {
     "x": {
      "value": {
-      "expr": "datum._xa"
+      "expr": "clamp(datum._xa, datum._tdl*ckF*0.28+1, max(datum._tdl*ckF*0.28+1, width-1-datum._tdl*ckF*0.28))"
      }
     },
     "y": {

@@ -84,7 +84,7 @@ function heatmap(c,o){
 /* --- Kleine Vielfache: gleiche Skala in allen Feldern --- */
 function vielfache(c,o){
   const F=c.farben, ref=o.referenz; matrix(c,o,0);
-  c.calc('_W','width-2*ckP').calc('_Hh','height-ckP-ckO').calc('_mc','max(1, floor(datum._W/(ckF*7)))').calc('_mr','max(1, floor(datum._Hh/(ckF*5.5)))').calc('_gez','min(datum._sn, datum._mc*datum._mr)');
+  c.calc('_W','max(1, width-2*ckP)').calc('_Hh','max(1, height-ckP-ckO)').calc('_mc','max(1, floor(datum._W/(ckF*7)))').calc('_mr','max(1, floor(datum._Hh/(ckF*5.5)))').calc('_gez','min(datum._sn, datum._mc*datum._mr)');
   c.calc('_nc','clamp(ceil(sqrt(datum._gez*datum._W/(datum._Hh*1.7))), ceil(datum._gez/datum._mr), min(datum._mc, datum._gez))').calc('_nr','ceil(datum._gez/datum._nc)').filter('datum._si <= datum._gez');
   c.calc('_hi','max(0, datum._v, datum._r)').calc('_lo','min(0, datum._v, datum._r)'); br(c,'datum._v'); c.agg([['max','_hi','_mx'],['min','_lo','_mn'],['max','_br','_brch']]).agg([['max','_v','_vx'],['sum','_v','_sv'],['sum','_r','_sr']],['_s']).calc('_amax','max(datum._mx, -datum._mn)').calc('_dmaxa','datum._amax').zahlenformat().calc('_tw',c.fW('datum._v'));
   c.calc('_pw','datum._W/datum._nc').calc('_ph','datum._Hh/datum._nr').calc('_px','ckP+((datum._si-1) % datum._nc)*datum._pw').calc('_py','ckO+floor((datum._si-1)/datum._nc)*datum._ph').calc('_iw','datum._pw-ckF*1').calc('_sl','datum._iw/datum._n').calc('_x','datum._px+(datum._i-0.5)*datum._sl').calc('_bw',`datum._sl*${ref?0.56:0.7}`).calc('_vs',ref?'datum._bw*0.16':'0');
