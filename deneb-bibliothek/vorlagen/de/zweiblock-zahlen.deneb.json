@@ -20,7 +20,7 @@
   },
   {
    "name": "ckTitel3",
-   "value": "2026 PY, PL, AC, ΔPY, ΔPY %, ΔPL, ΔPL %"
+   "value": "2026"
   },
   {
    "name": "ckBotschaft",
@@ -188,7 +188,7 @@
    "as": "_dan_v4"
   },
   {
-   "calculate": "!isValid(datum[\"__dataset.1__\"]) ? '' : !isDate(datum[\"__dataset.1__\"]) ? toString(datum[\"__dataset.1__\"]) : datum._dan_v4 === 2 && datum._dj1_v2 < datum._dj2_v2 ? toString(year(datum[\"__dataset.1__\"])) : datum._dan_v4 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.1__\"])]+' '+timeFormat(datum[\"__dataset.1__\"], '%y') : timeFormat(datum[\"__dataset.1__\"], '%d.%m.')+(datum._dj1_v2 < datum._dj2_v2 ? timeFormat(datum[\"__dataset.1__\"], '%y') : '')",
+   "calculate": "!isValid(datum[\"__dataset.1__\"]) || datum[\"__dataset.1__\"] === '' ? '' : !isDate(datum[\"__dataset.1__\"]) ? toString(datum[\"__dataset.1__\"]) : datum._dan_v4 === 2 && datum._dj1_v2 < datum._dj2_v2 ? toString(year(datum[\"__dataset.1__\"])) : datum._dan_v4 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.1__\"])]+' '+timeFormat(datum[\"__dataset.1__\"], '%y') : timeFormat(datum[\"__dataset.1__\"], '%d.%m.')+(datum._dj1_v2 < datum._dj2_v2 ? timeFormat(datum[\"__dataset.1__\"], '%y') : '')",
    "as": "_k"
   },
   {
@@ -248,7 +248,7 @@
    "as": "_dan_v8"
   },
   {
-   "calculate": "!isValid(datum[\"__dataset.0__\"]) ? '' : !isDate(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : datum._dan_v8 === 2 && datum._dj1_v4 < datum._dj2_v4 ? toString(year(datum[\"__dataset.0__\"])) : datum._dan_v8 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.0__\"])]+' '+timeFormat(datum[\"__dataset.0__\"], '%y') : timeFormat(datum[\"__dataset.0__\"], '%d.%m.')+(datum._dj1_v4 < datum._dj2_v4 ? timeFormat(datum[\"__dataset.0__\"], '%y') : '')",
+   "calculate": "!isValid(datum[\"__dataset.0__\"]) || datum[\"__dataset.0__\"] === '' ? '' : !isDate(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : datum._dan_v8 === 2 && datum._dj1_v4 < datum._dj2_v4 ? toString(year(datum[\"__dataset.0__\"])) : datum._dan_v8 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.0__\"])]+' '+timeFormat(datum[\"__dataset.0__\"], '%y') : timeFormat(datum[\"__dataset.0__\"], '%d.%m.')+(datum._dj1_v4 < datum._dj2_v4 ? timeFormat(datum[\"__dataset.0__\"], '%y') : '')",
    "as": "_g"
   },
   {
@@ -274,6 +274,98 @@
   {
    "calculate": "isValid(datum[\"__dataset.7__\"]) && datum[\"__dataset.7__\"] !== '' && isFinite(toNumber(datum[\"__dataset.7__\"])) ? toNumber(datum[\"__dataset.7__\"]) : null",
    "as": "_m2"
+  },
+  {
+   "calculate": "isValid(datum._a1) && isValid(datum._r1) ? datum._a1-datum._r1 : null",
+   "as": "_d1"
+  },
+  {
+   "calculate": "isValid(datum._a1) && isValid(datum._r1) ? datum._r1 : null",
+   "as": "_bd1"
+  },
+  {
+   "calculate": "isValid(datum._a1) === isValid(datum._r1) ? 0 : 1",
+   "as": "_fd1"
+  },
+  {
+   "calculate": "isValid(datum._a1) && isValid(datum._m1) ? datum._a1-datum._m1 : null",
+   "as": "_t1"
+  },
+  {
+   "calculate": "isValid(datum._a1) && isValid(datum._m1) ? datum._m1 : null",
+   "as": "_bt1"
+  },
+  {
+   "calculate": "isValid(datum._a1) === isValid(datum._m1) ? 0 : 1",
+   "as": "_ft1"
+  },
+  {
+   "calculate": "isValid(datum._a2) && isValid(datum._r2) ? datum._a2-datum._r2 : null",
+   "as": "_d2"
+  },
+  {
+   "calculate": "isValid(datum._a2) && isValid(datum._r2) ? datum._r2 : null",
+   "as": "_bd2"
+  },
+  {
+   "calculate": "isValid(datum._a2) === isValid(datum._r2) ? 0 : 1",
+   "as": "_fd2"
+  },
+  {
+   "calculate": "isValid(datum._a2) && isValid(datum._m2) ? datum._a2-datum._m2 : null",
+   "as": "_t2"
+  },
+  {
+   "calculate": "isValid(datum._a2) && isValid(datum._m2) ? datum._m2 : null",
+   "as": "_bt2"
+  },
+  {
+   "calculate": "isValid(datum._a2) === isValid(datum._m2) ? 0 : 1",
+   "as": "_ft2"
+  },
+  {
+   "calculate": "max(abs(datum._a1), abs(datum._r1))",
+   "as": "_eb1"
+  },
+  {
+   "calculate": "datum._eb1 > 0 ? datum._eb1 : null",
+   "as": "_eb1_v2"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "median",
+     "field": "_eb1_v2",
+     "as": "_em1"
+    },
+    {
+     "op": "q1",
+     "field": "_eb1_v2",
+     "as": "_eq1"
+    }
+   ]
+  },
+  {
+   "calculate": "max(abs(datum._a2), abs(datum._r2))",
+   "as": "_eb2"
+  },
+  {
+   "calculate": "datum._eb2 > 0 ? datum._eb2 : null",
+   "as": "_eb2_v2"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "median",
+     "field": "_eb2_v2",
+     "as": "_em2"
+    },
+    {
+     "op": "q1",
+     "field": "_eb2_v2",
+     "as": "_eq2"
+    }
+   ]
   },
   {
    "window": [
@@ -363,6 +455,66 @@
      "as": "_g_m2"
     },
     {
+     "op": "sum",
+     "field": "_d1",
+     "as": "_g_d1"
+    },
+    {
+     "op": "sum",
+     "field": "_bd1",
+     "as": "_g_bd1"
+    },
+    {
+     "op": "sum",
+     "field": "_fd1",
+     "as": "_g_fd1"
+    },
+    {
+     "op": "sum",
+     "field": "_t1",
+     "as": "_g_t1"
+    },
+    {
+     "op": "sum",
+     "field": "_bt1",
+     "as": "_g_bt1"
+    },
+    {
+     "op": "sum",
+     "field": "_ft1",
+     "as": "_g_ft1"
+    },
+    {
+     "op": "sum",
+     "field": "_d2",
+     "as": "_g_d2"
+    },
+    {
+     "op": "sum",
+     "field": "_bd2",
+     "as": "_g_bd2"
+    },
+    {
+     "op": "sum",
+     "field": "_fd2",
+     "as": "_g_fd2"
+    },
+    {
+     "op": "sum",
+     "field": "_t2",
+     "as": "_g_t2"
+    },
+    {
+     "op": "sum",
+     "field": "_bt2",
+     "as": "_g_bt2"
+    },
+    {
+     "op": "sum",
+     "field": "_ft2",
+     "as": "_g_ft2"
+    },
+    {
      "op": "valid",
      "field": "_a1",
      "as": "_gn_a1"
@@ -391,6 +543,66 @@
      "op": "valid",
      "field": "_m2",
      "as": "_gn_m2"
+    },
+    {
+     "op": "valid",
+     "field": "_d1",
+     "as": "_gn_d1"
+    },
+    {
+     "op": "valid",
+     "field": "_bd1",
+     "as": "_gn_bd1"
+    },
+    {
+     "op": "valid",
+     "field": "_fd1",
+     "as": "_gn_fd1"
+    },
+    {
+     "op": "valid",
+     "field": "_t1",
+     "as": "_gn_t1"
+    },
+    {
+     "op": "valid",
+     "field": "_bt1",
+     "as": "_gn_bt1"
+    },
+    {
+     "op": "valid",
+     "field": "_ft1",
+     "as": "_gn_ft1"
+    },
+    {
+     "op": "valid",
+     "field": "_d2",
+     "as": "_gn_d2"
+    },
+    {
+     "op": "valid",
+     "field": "_bd2",
+     "as": "_gn_bd2"
+    },
+    {
+     "op": "valid",
+     "field": "_fd2",
+     "as": "_gn_fd2"
+    },
+    {
+     "op": "valid",
+     "field": "_t2",
+     "as": "_gn_t2"
+    },
+    {
+     "op": "valid",
+     "field": "_bt2",
+     "as": "_gn_bt2"
+    },
+    {
+     "op": "valid",
+     "field": "_ft2",
+     "as": "_gn_ft2"
     }
    ],
    "groupby": [
@@ -422,6 +634,54 @@
    "as": "_g_m2_v2"
   },
   {
+   "calculate": "isValid(datum._g_d1) ? datum._g_d1 : 0",
+   "as": "_g_d1_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_bd1) ? datum._g_bd1 : 0",
+   "as": "_g_bd1_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_fd1) ? datum._g_fd1 : 0",
+   "as": "_g_fd1_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_t1) ? datum._g_t1 : 0",
+   "as": "_g_t1_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_bt1) ? datum._g_bt1 : 0",
+   "as": "_g_bt1_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_ft1) ? datum._g_ft1 : 0",
+   "as": "_g_ft1_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_d2) ? datum._g_d2 : 0",
+   "as": "_g_d2_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_bd2) ? datum._g_bd2 : 0",
+   "as": "_g_bd2_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_fd2) ? datum._g_fd2 : 0",
+   "as": "_g_fd2_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_t2) ? datum._g_t2 : 0",
+   "as": "_g_t2_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_bt2) ? datum._g_bt2 : 0",
+   "as": "_g_bt2_v2"
+  },
+  {
+   "calculate": "isValid(datum._g_ft2) ? datum._g_ft2 : 0",
+   "as": "_g_ft2_v2"
+  },
+  {
    "calculate": "datum._gn_a1 > 0 ? datum._g_a1_v2 : null",
    "as": "_g_a1_v3"
   },
@@ -444,6 +704,54 @@
   {
    "calculate": "datum._gn_m2 > 0 ? datum._g_m2_v2 : null",
    "as": "_g_m2_v3"
+  },
+  {
+   "calculate": "datum._gn_d1 > 0 ? datum._g_d1_v2 : null",
+   "as": "_g_d1_v3"
+  },
+  {
+   "calculate": "datum._gn_bd1 > 0 ? datum._g_bd1_v2 : null",
+   "as": "_g_bd1_v3"
+  },
+  {
+   "calculate": "datum._gn_fd1 > 0 ? datum._g_fd1_v2 : null",
+   "as": "_g_fd1_v3"
+  },
+  {
+   "calculate": "datum._gn_t1 > 0 ? datum._g_t1_v2 : null",
+   "as": "_g_t1_v3"
+  },
+  {
+   "calculate": "datum._gn_bt1 > 0 ? datum._g_bt1_v2 : null",
+   "as": "_g_bt1_v3"
+  },
+  {
+   "calculate": "datum._gn_ft1 > 0 ? datum._g_ft1_v2 : null",
+   "as": "_g_ft1_v3"
+  },
+  {
+   "calculate": "datum._gn_d2 > 0 ? datum._g_d2_v2 : null",
+   "as": "_g_d2_v3"
+  },
+  {
+   "calculate": "datum._gn_bd2 > 0 ? datum._g_bd2_v2 : null",
+   "as": "_g_bd2_v3"
+  },
+  {
+   "calculate": "datum._gn_fd2 > 0 ? datum._g_fd2_v2 : null",
+   "as": "_g_fd2_v3"
+  },
+  {
+   "calculate": "datum._gn_t2 > 0 ? datum._g_t2_v2 : null",
+   "as": "_g_t2_v3"
+  },
+  {
+   "calculate": "datum._gn_bt2 > 0 ? datum._g_bt2_v2 : null",
+   "as": "_g_bt2_v3"
+  },
+  {
+   "calculate": "datum._gn_ft2 > 0 ? datum._g_ft2_v2 : null",
+   "as": "_g_ft2_v3"
   },
   {
    "joinaggregate": [
@@ -478,6 +786,66 @@
      "as": "_w_m2"
     },
     {
+     "op": "sum",
+     "field": "_d1",
+     "as": "_w_d1"
+    },
+    {
+     "op": "sum",
+     "field": "_bd1",
+     "as": "_w_bd1"
+    },
+    {
+     "op": "sum",
+     "field": "_fd1",
+     "as": "_w_fd1"
+    },
+    {
+     "op": "sum",
+     "field": "_t1",
+     "as": "_w_t1"
+    },
+    {
+     "op": "sum",
+     "field": "_bt1",
+     "as": "_w_bt1"
+    },
+    {
+     "op": "sum",
+     "field": "_ft1",
+     "as": "_w_ft1"
+    },
+    {
+     "op": "sum",
+     "field": "_d2",
+     "as": "_w_d2"
+    },
+    {
+     "op": "sum",
+     "field": "_bd2",
+     "as": "_w_bd2"
+    },
+    {
+     "op": "sum",
+     "field": "_fd2",
+     "as": "_w_fd2"
+    },
+    {
+     "op": "sum",
+     "field": "_t2",
+     "as": "_w_t2"
+    },
+    {
+     "op": "sum",
+     "field": "_bt2",
+     "as": "_w_bt2"
+    },
+    {
+     "op": "sum",
+     "field": "_ft2",
+     "as": "_w_ft2"
+    },
+    {
      "op": "valid",
      "field": "_a1",
      "as": "_wn_a1"
@@ -506,6 +874,66 @@
      "op": "valid",
      "field": "_m2",
      "as": "_wn_m2"
+    },
+    {
+     "op": "valid",
+     "field": "_d1",
+     "as": "_wn_d1"
+    },
+    {
+     "op": "valid",
+     "field": "_bd1",
+     "as": "_wn_bd1"
+    },
+    {
+     "op": "valid",
+     "field": "_fd1",
+     "as": "_wn_fd1"
+    },
+    {
+     "op": "valid",
+     "field": "_t1",
+     "as": "_wn_t1"
+    },
+    {
+     "op": "valid",
+     "field": "_bt1",
+     "as": "_wn_bt1"
+    },
+    {
+     "op": "valid",
+     "field": "_ft1",
+     "as": "_wn_ft1"
+    },
+    {
+     "op": "valid",
+     "field": "_d2",
+     "as": "_wn_d2"
+    },
+    {
+     "op": "valid",
+     "field": "_bd2",
+     "as": "_wn_bd2"
+    },
+    {
+     "op": "valid",
+     "field": "_fd2",
+     "as": "_wn_fd2"
+    },
+    {
+     "op": "valid",
+     "field": "_t2",
+     "as": "_wn_t2"
+    },
+    {
+     "op": "valid",
+     "field": "_bt2",
+     "as": "_wn_bt2"
+    },
+    {
+     "op": "valid",
+     "field": "_ft2",
+     "as": "_wn_ft2"
     }
    ]
   },
@@ -534,6 +962,54 @@
    "as": "_w_m2_v2"
   },
   {
+   "calculate": "isValid(datum._w_d1) ? datum._w_d1 : 0",
+   "as": "_w_d1_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_bd1) ? datum._w_bd1 : 0",
+   "as": "_w_bd1_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_fd1) ? datum._w_fd1 : 0",
+   "as": "_w_fd1_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_t1) ? datum._w_t1 : 0",
+   "as": "_w_t1_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_bt1) ? datum._w_bt1 : 0",
+   "as": "_w_bt1_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_ft1) ? datum._w_ft1 : 0",
+   "as": "_w_ft1_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_d2) ? datum._w_d2 : 0",
+   "as": "_w_d2_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_bd2) ? datum._w_bd2 : 0",
+   "as": "_w_bd2_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_fd2) ? datum._w_fd2 : 0",
+   "as": "_w_fd2_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_t2) ? datum._w_t2 : 0",
+   "as": "_w_t2_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_bt2) ? datum._w_bt2 : 0",
+   "as": "_w_bt2_v2"
+  },
+  {
+   "calculate": "isValid(datum._w_ft2) ? datum._w_ft2 : 0",
+   "as": "_w_ft2_v2"
+  },
+  {
    "calculate": "datum._wn_a1 > 0 ? datum._w_a1_v2 : null",
    "as": "_w_a1_v3"
   },
@@ -556,6 +1032,54 @@
   {
    "calculate": "datum._wn_m2 > 0 ? datum._w_m2_v2 : null",
    "as": "_w_m2_v3"
+  },
+  {
+   "calculate": "datum._wn_d1 > 0 ? datum._w_d1_v2 : null",
+   "as": "_w_d1_v3"
+  },
+  {
+   "calculate": "datum._wn_bd1 > 0 ? datum._w_bd1_v2 : null",
+   "as": "_w_bd1_v3"
+  },
+  {
+   "calculate": "datum._wn_fd1 > 0 ? datum._w_fd1_v2 : null",
+   "as": "_w_fd1_v3"
+  },
+  {
+   "calculate": "datum._wn_t1 > 0 ? datum._w_t1_v2 : null",
+   "as": "_w_t1_v3"
+  },
+  {
+   "calculate": "datum._wn_bt1 > 0 ? datum._w_bt1_v2 : null",
+   "as": "_w_bt1_v3"
+  },
+  {
+   "calculate": "datum._wn_ft1 > 0 ? datum._w_ft1_v2 : null",
+   "as": "_w_ft1_v3"
+  },
+  {
+   "calculate": "datum._wn_d2 > 0 ? datum._w_d2_v2 : null",
+   "as": "_w_d2_v3"
+  },
+  {
+   "calculate": "datum._wn_bd2 > 0 ? datum._w_bd2_v2 : null",
+   "as": "_w_bd2_v3"
+  },
+  {
+   "calculate": "datum._wn_fd2 > 0 ? datum._w_fd2_v2 : null",
+   "as": "_w_fd2_v3"
+  },
+  {
+   "calculate": "datum._wn_t2 > 0 ? datum._w_t2_v2 : null",
+   "as": "_w_t2_v3"
+  },
+  {
+   "calculate": "datum._wn_bt2 > 0 ? datum._w_bt2_v2 : null",
+   "as": "_w_bt2_v3"
+  },
+  {
+   "calculate": "datum._wn_ft2 > 0 ? datum._w_ft2_v2 : null",
+   "as": "_w_ft2_v3"
   },
   {
    "calculate": "datum._ng > 1 && datum._q === datum._gl_v2 ? (ckSumme && datum._q === datum._cnt ? [1,2,3] : [1,2]) : ckSumme && datum._q === datum._cnt ? [1,3] : [1]",
@@ -594,6 +1118,54 @@
    "as": "_m2_v2"
   },
   {
+   "calculate": "datum._e === 1 ? datum._d1 : datum._e === 2 ? datum._g_d1_v3 : datum._w_d1_v3",
+   "as": "_d1_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._bd1 : datum._e === 2 ? datum._g_bd1_v3 : datum._w_bd1_v3",
+   "as": "_bd1_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._fd1 : datum._e === 2 ? datum._g_fd1_v3 : datum._w_fd1_v3",
+   "as": "_fd1_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._t1 : datum._e === 2 ? datum._g_t1_v3 : datum._w_t1_v3",
+   "as": "_t1_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._bt1 : datum._e === 2 ? datum._g_bt1_v3 : datum._w_bt1_v3",
+   "as": "_bt1_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._ft1 : datum._e === 2 ? datum._g_ft1_v3 : datum._w_ft1_v3",
+   "as": "_ft1_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._d2 : datum._e === 2 ? datum._g_d2_v3 : datum._w_d2_v3",
+   "as": "_d2_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._bd2 : datum._e === 2 ? datum._g_bd2_v3 : datum._w_bd2_v3",
+   "as": "_bd2_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._fd2 : datum._e === 2 ? datum._g_fd2_v3 : datum._w_fd2_v3",
+   "as": "_fd2_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._t2 : datum._e === 2 ? datum._g_t2_v3 : datum._w_t2_v3",
+   "as": "_t2_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._bt2 : datum._e === 2 ? datum._g_bt2_v3 : datum._w_bt2_v3",
+   "as": "_bt2_v2"
+  },
+  {
+   "calculate": "datum._e === 1 ? datum._ft2 : datum._e === 2 ? datum._g_ft2_v3 : datum._w_ft2_v3",
+   "as": "_ft2_v2"
+  },
+  {
    "calculate": "datum._e === 1 ? datum._k : datum._e === 2 ? datum._g : ckSummenname",
    "as": "_k_v2"
   },
@@ -602,39 +1174,23 @@
    "as": "_off_v2"
   },
   {
-   "calculate": "isValid(datum._a1_v2) && isValid(datum._r1_v2) ? datum._a1_v2-datum._r1_v2 : null",
-   "as": "_d1"
-  },
-  {
-   "calculate": "isValid(datum._d1) && datum._r1_v2 !== 0 && datum._a1_v2*datum._r1_v2 >= 0 ? datum._d1/abs(datum._r1_v2)*100 : null",
+   "calculate": "isValid(datum._d1_v2) && datum._bd1_v2 !== 0 && (datum._bd1_v2+datum._d1_v2)*datum._bd1_v2 >= 0 ? datum._d1_v2/abs(datum._bd1_v2)*100 : null",
    "as": "_p1"
   },
   {
-   "calculate": "isValid(datum._a1_v2) && isValid(datum._m1_v2) ? datum._a1_v2-datum._m1_v2 : null",
-   "as": "_t1"
-  },
-  {
-   "calculate": "isValid(datum._t1) && datum._m1_v2 !== 0 && datum._a1_v2*datum._m1_v2 >= 0 ? datum._t1/abs(datum._m1_v2)*100 : null",
+   "calculate": "isValid(datum._t1_v2) && datum._bt1_v2 !== 0 && (datum._bt1_v2+datum._t1_v2)*datum._bt1_v2 >= 0 ? datum._t1_v2/abs(datum._bt1_v2)*100 : null",
    "as": "_u1"
   },
   {
-   "calculate": "isValid(datum._a2_v2) && isValid(datum._r2_v2) ? datum._a2_v2-datum._r2_v2 : null",
-   "as": "_d2"
-  },
-  {
-   "calculate": "isValid(datum._d2) && datum._r2_v2 !== 0 && datum._a2_v2*datum._r2_v2 >= 0 ? datum._d2/abs(datum._r2_v2)*100 : null",
+   "calculate": "isValid(datum._d2_v2) && datum._bd2_v2 !== 0 && (datum._bd2_v2+datum._d2_v2)*datum._bd2_v2 >= 0 ? datum._d2_v2/abs(datum._bd2_v2)*100 : null",
    "as": "_p2"
   },
   {
-   "calculate": "isValid(datum._a2_v2) && isValid(datum._m2_v2) ? datum._a2_v2-datum._m2_v2 : null",
-   "as": "_t2"
-  },
-  {
-   "calculate": "isValid(datum._t2) && datum._m2_v2 !== 0 && datum._a2_v2*datum._m2_v2 >= 0 ? datum._t2/abs(datum._m2_v2)*100 : null",
+   "calculate": "isValid(datum._t2_v2) && datum._bt2_v2 !== 0 && (datum._bt2_v2+datum._t2_v2)*datum._bt2_v2 >= 0 ? datum._t2_v2/abs(datum._bt2_v2)*100 : null",
    "as": "_u2"
   },
   {
-   "calculate": "ckSortSpalte === \"AC\" ? (ckSortBlock === 2 ? datum._a2_v2 : datum._a1_v2) : ckSortSpalte === \"PL\" ? (ckSortBlock === 2 ? datum._r2_v2 : datum._r1_v2) : ckSortSpalte === \"ΔPL\" ? (ckSortBlock === 2 ? datum._d2 : datum._d1) : ckSortSpalte === \"ΔPL%\" ? (ckSortBlock === 2 ? datum._p2 : datum._p1) : ckSortSpalte === \"PY\" ? (ckSortBlock === 2 ? datum._m2_v2 : datum._m1_v2) : ckSortSpalte === \"ΔPY\" ? (ckSortBlock === 2 ? datum._t2 : datum._t1) : ckSortSpalte === \"ΔPY%\" ? (ckSortBlock === 2 ? datum._u2 : datum._u1) : -datum._q",
+   "calculate": "ckSortSpalte === \"AC\" ? (ckSortBlock === 2 ? datum._a2_v2 : datum._a1_v2) : ckSortSpalte === \"PL\" ? (ckSortBlock === 2 ? datum._r2_v2 : datum._r1_v2) : ckSortSpalte === \"ΔPL\" ? (ckSortBlock === 2 ? datum._d2_v2 : datum._d1_v2) : ckSortSpalte === \"ΔPL%\" ? (ckSortBlock === 2 ? datum._p2 : datum._p1) : ckSortSpalte === \"PY\" ? (ckSortBlock === 2 ? datum._m2_v2 : datum._m1_v2) : ckSortSpalte === \"ΔPY\" ? (ckSortBlock === 2 ? datum._t2_v2 : datum._t1_v2) : ckSortSpalte === \"ΔPY%\" ? (ckSortBlock === 2 ? datum._u2 : datum._u1) : -datum._q",
    "as": "_sw"
   },
   {
@@ -850,6 +1406,66 @@
      "as": "_y_m2"
     },
     {
+     "op": "sum",
+     "field": "_d1_v2",
+     "as": "_y_d1"
+    },
+    {
+     "op": "sum",
+     "field": "_bd1_v2",
+     "as": "_y_bd1"
+    },
+    {
+     "op": "sum",
+     "field": "_fd1_v2",
+     "as": "_y_fd1"
+    },
+    {
+     "op": "sum",
+     "field": "_t1_v2",
+     "as": "_y_t1"
+    },
+    {
+     "op": "sum",
+     "field": "_bt1_v2",
+     "as": "_y_bt1"
+    },
+    {
+     "op": "sum",
+     "field": "_ft1_v2",
+     "as": "_y_ft1"
+    },
+    {
+     "op": "sum",
+     "field": "_d2_v2",
+     "as": "_y_d2"
+    },
+    {
+     "op": "sum",
+     "field": "_bd2_v2",
+     "as": "_y_bd2"
+    },
+    {
+     "op": "sum",
+     "field": "_fd2_v2",
+     "as": "_y_fd2"
+    },
+    {
+     "op": "sum",
+     "field": "_t2_v2",
+     "as": "_y_t2"
+    },
+    {
+     "op": "sum",
+     "field": "_bt2_v2",
+     "as": "_y_bt2"
+    },
+    {
+     "op": "sum",
+     "field": "_ft2_v2",
+     "as": "_y_ft2"
+    },
+    {
      "op": "valid",
      "field": "_a1_v2",
      "as": "_yn_a1"
@@ -878,6 +1494,66 @@
      "op": "valid",
      "field": "_m2_v2",
      "as": "_yn_m2"
+    },
+    {
+     "op": "valid",
+     "field": "_d1_v2",
+     "as": "_yn_d1"
+    },
+    {
+     "op": "valid",
+     "field": "_bd1_v2",
+     "as": "_yn_bd1"
+    },
+    {
+     "op": "valid",
+     "field": "_fd1_v2",
+     "as": "_yn_fd1"
+    },
+    {
+     "op": "valid",
+     "field": "_t1_v2",
+     "as": "_yn_t1"
+    },
+    {
+     "op": "valid",
+     "field": "_bt1_v2",
+     "as": "_yn_bt1"
+    },
+    {
+     "op": "valid",
+     "field": "_ft1_v2",
+     "as": "_yn_ft1"
+    },
+    {
+     "op": "valid",
+     "field": "_d2_v2",
+     "as": "_yn_d2"
+    },
+    {
+     "op": "valid",
+     "field": "_bd2_v2",
+     "as": "_yn_bd2"
+    },
+    {
+     "op": "valid",
+     "field": "_fd2_v2",
+     "as": "_yn_fd2"
+    },
+    {
+     "op": "valid",
+     "field": "_t2_v2",
+     "as": "_yn_t2"
+    },
+    {
+     "op": "valid",
+     "field": "_bt2_v2",
+     "as": "_yn_bt2"
+    },
+    {
+     "op": "valid",
+     "field": "_ft2_v2",
+     "as": "_yn_ft2"
     }
    ],
    "groupby": [
@@ -909,6 +1585,54 @@
    "as": "_y_m2_v2"
   },
   {
+   "calculate": "isValid(datum._y_d1) ? datum._y_d1 : 0",
+   "as": "_y_d1_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_bd1) ? datum._y_bd1 : 0",
+   "as": "_y_bd1_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_fd1) ? datum._y_fd1 : 0",
+   "as": "_y_fd1_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_t1) ? datum._y_t1 : 0",
+   "as": "_y_t1_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_bt1) ? datum._y_bt1 : 0",
+   "as": "_y_bt1_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_ft1) ? datum._y_ft1 : 0",
+   "as": "_y_ft1_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_d2) ? datum._y_d2 : 0",
+   "as": "_y_d2_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_bd2) ? datum._y_bd2 : 0",
+   "as": "_y_bd2_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_fd2) ? datum._y_fd2 : 0",
+   "as": "_y_fd2_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_t2) ? datum._y_t2 : 0",
+   "as": "_y_t2_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_bt2) ? datum._y_bt2 : 0",
+   "as": "_y_bt2_v2"
+  },
+  {
+   "calculate": "isValid(datum._y_ft2) ? datum._y_ft2 : 0",
+   "as": "_y_ft2_v2"
+  },
+  {
    "calculate": "datum._yn_a1 > 0 ? datum._y_a1_v2 : null",
    "as": "_y_a1_v3"
   },
@@ -931,6 +1655,54 @@
   {
    "calculate": "datum._yn_m2 > 0 ? datum._y_m2_v2 : null",
    "as": "_y_m2_v3"
+  },
+  {
+   "calculate": "datum._yn_d1 > 0 ? datum._y_d1_v2 : null",
+   "as": "_y_d1_v3"
+  },
+  {
+   "calculate": "datum._yn_bd1 > 0 ? datum._y_bd1_v2 : null",
+   "as": "_y_bd1_v3"
+  },
+  {
+   "calculate": "datum._yn_fd1 > 0 ? datum._y_fd1_v2 : null",
+   "as": "_y_fd1_v3"
+  },
+  {
+   "calculate": "datum._yn_t1 > 0 ? datum._y_t1_v2 : null",
+   "as": "_y_t1_v3"
+  },
+  {
+   "calculate": "datum._yn_bt1 > 0 ? datum._y_bt1_v2 : null",
+   "as": "_y_bt1_v3"
+  },
+  {
+   "calculate": "datum._yn_ft1 > 0 ? datum._y_ft1_v2 : null",
+   "as": "_y_ft1_v3"
+  },
+  {
+   "calculate": "datum._yn_d2 > 0 ? datum._y_d2_v2 : null",
+   "as": "_y_d2_v3"
+  },
+  {
+   "calculate": "datum._yn_bd2 > 0 ? datum._y_bd2_v2 : null",
+   "as": "_y_bd2_v3"
+  },
+  {
+   "calculate": "datum._yn_fd2 > 0 ? datum._y_fd2_v2 : null",
+   "as": "_y_fd2_v3"
+  },
+  {
+   "calculate": "datum._yn_t2 > 0 ? datum._y_t2_v2 : null",
+   "as": "_y_t2_v3"
+  },
+  {
+   "calculate": "datum._yn_bt2 > 0 ? datum._y_bt2_v2 : null",
+   "as": "_y_bt2_v3"
+  },
+  {
+   "calculate": "datum._yn_ft2 > 0 ? datum._y_ft2_v2 : null",
+   "as": "_y_ft2_v3"
   },
   {
    "joinaggregate": [
@@ -999,6 +1771,54 @@
    "as": "_m2_v3"
   },
   {
+   "calculate": "datum._weg ? datum._y_d1_v3 : datum._d1_v2",
+   "as": "_d1_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_bd1_v3 : datum._bd1_v2",
+   "as": "_bd1_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_fd1_v3 : datum._fd1_v2",
+   "as": "_fd1_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_t1_v3 : datum._t1_v2",
+   "as": "_t1_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_bt1_v3 : datum._bt1_v2",
+   "as": "_bt1_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_ft1_v3 : datum._ft1_v2",
+   "as": "_ft1_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_d2_v3 : datum._d2_v2",
+   "as": "_d2_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_bd2_v3 : datum._bd2_v2",
+   "as": "_bd2_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_fd2_v3 : datum._fd2_v2",
+   "as": "_fd2_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_t2_v3 : datum._t2_v2",
+   "as": "_t2_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_bt2_v3 : datum._bt2_v2",
+   "as": "_bt2_v3"
+  },
+  {
+   "calculate": "datum._weg ? datum._y_ft2_v3 : datum._ft2_v2",
+   "as": "_ft2_v3"
+  },
+  {
    "calculate": "datum._weg ? \"Übrige\"+' ('+datum._zc+')' : datum._k_v2",
    "as": "_k_v3"
   },
@@ -1015,35 +1835,19 @@
    "as": "_o2_v2"
   },
   {
-   "calculate": "isValid(datum._a1_v3) && isValid(datum._r1_v3) ? datum._a1_v3-datum._r1_v3 : null",
-   "as": "_d1_v2"
-  },
-  {
-   "calculate": "isValid(datum._d1_v2) && datum._r1_v3 !== 0 && datum._a1_v3*datum._r1_v3 >= 0 ? datum._d1_v2/abs(datum._r1_v3)*100 : null",
+   "calculate": "isValid(datum._d1_v3) && datum._bd1_v3 !== 0 && (datum._bd1_v3+datum._d1_v3)*datum._bd1_v3 >= 0 ? datum._d1_v3/abs(datum._bd1_v3)*100 : null",
    "as": "_p1_v2"
   },
   {
-   "calculate": "isValid(datum._a1_v3) && isValid(datum._m1_v3) ? datum._a1_v3-datum._m1_v3 : null",
-   "as": "_t1_v2"
-  },
-  {
-   "calculate": "isValid(datum._t1_v2) && datum._m1_v3 !== 0 && datum._a1_v3*datum._m1_v3 >= 0 ? datum._t1_v2/abs(datum._m1_v3)*100 : null",
+   "calculate": "isValid(datum._t1_v3) && datum._bt1_v3 !== 0 && (datum._bt1_v3+datum._t1_v3)*datum._bt1_v3 >= 0 ? datum._t1_v3/abs(datum._bt1_v3)*100 : null",
    "as": "_u1_v2"
   },
   {
-   "calculate": "isValid(datum._a2_v3) && isValid(datum._r2_v3) ? datum._a2_v3-datum._r2_v3 : null",
-   "as": "_d2_v2"
-  },
-  {
-   "calculate": "isValid(datum._d2_v2) && datum._r2_v3 !== 0 && datum._a2_v3*datum._r2_v3 >= 0 ? datum._d2_v2/abs(datum._r2_v3)*100 : null",
+   "calculate": "isValid(datum._d2_v3) && datum._bd2_v3 !== 0 && (datum._bd2_v3+datum._d2_v3)*datum._bd2_v3 >= 0 ? datum._d2_v3/abs(datum._bd2_v3)*100 : null",
    "as": "_p2_v2"
   },
   {
-   "calculate": "isValid(datum._a2_v3) && isValid(datum._m2_v3) ? datum._a2_v3-datum._m2_v3 : null",
-   "as": "_t2_v2"
-  },
-  {
-   "calculate": "isValid(datum._t2_v2) && datum._m2_v3 !== 0 && datum._a2_v3*datum._m2_v3 >= 0 ? datum._t2_v2/abs(datum._m2_v3)*100 : null",
+   "calculate": "isValid(datum._t2_v3) && datum._bt2_v3 !== 0 && (datum._bt2_v3+datum._t2_v3)*datum._bt2_v3 >= 0 ? datum._t2_v3/abs(datum._bt2_v3)*100 : null",
    "as": "_u2_v2"
   },
   {
@@ -1078,6 +1882,23 @@
      "as": "_n_v2"
     }
    ]
+  },
+  {
+   "calculate": "(datum._fd1_v3 > 0 && isValid(datum._d1_v3)) || (datum._ft1_v3 > 0 && isValid(datum._t1_v3)) || (datum._fd2_v3 > 0 && isValid(datum._d2_v3)) || (datum._ft2_v3 > 0 && isValid(datum._t2_v3)) ? 1 : 0",
+   "as": "_sn"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_sn",
+     "as": "_sn_v2"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._sn_v2) ? datum._sn_v2 : 0",
+   "as": "_sn_v3"
   },
   {
    "calculate": "datum._weg || datum._e !== 1",
@@ -1119,6 +1940,10 @@
   },
   {
    "calculate": "(ckSchwelle1 >= 0 || ckSchwelleProzent >= 0) ? 1 : 0",
+   "as": "_fb"
+  },
+  {
+   "calculate": "datum._fb+datum._sn_v3*1.2",
    "as": "_fu"
   },
   {
@@ -1210,7 +2035,7 @@
    "as": "_f1"
   },
   {
-   "calculate": "isValid(datum._d1_v2) ? datum._d1_v2 : 0",
+   "calculate": "isValid(datum._d1_v3) ? datum._d1_v3 : 0",
    "as": "_g1"
   },
   {
@@ -1218,7 +2043,7 @@
    "as": "_f2"
   },
   {
-   "calculate": "isValid(datum._d2_v2) ? datum._d2_v2 : 0",
+   "calculate": "isValid(datum._d2_v3) ? datum._d2_v3 : 0",
    "as": "_g2"
   },
   {
@@ -1243,7 +2068,7 @@
    "as": "_aw1"
   },
   {
-   "calculate": "datum._px ? 0 : max(abs(datum._d1_v2), abs(datum._t1_v2))",
+   "calculate": "datum._px ? 0 : max(abs(datum._d1_v3), abs(datum._t1_v3))",
    "as": "_dw1"
   },
   {
@@ -1251,7 +2076,7 @@
    "as": "_aw2"
   },
   {
-   "calculate": "datum._px ? 0 : max(abs(datum._d2_v2), abs(datum._t2_v2))",
+   "calculate": "datum._px ? 0 : max(abs(datum._d2_v3), abs(datum._t2_v3))",
    "as": "_dw2"
   },
   {
@@ -1295,7 +2120,47 @@
    "as": "_dw2_v3"
   },
   {
-   "calculate": "datum._aw1_v3 > 0 && datum._aw2_v3 > 0 ? min(datum._aw1_v3, datum._aw2_v3) : max(datum._aw1_v3, datum._aw2_v3)",
+   "joinaggregate": [
+    {
+     "op": "valid",
+     "field": "_m1_v3",
+     "as": "_nm1"
+    },
+    {
+     "op": "valid",
+     "field": "_m2_v3",
+     "as": "_nm2"
+    },
+    {
+     "op": "valid",
+     "field": "_a2_v3",
+     "as": "_na2"
+    },
+    {
+     "op": "valid",
+     "field": "_r2_v3",
+     "as": "_nr2"
+    }
+   ]
+  },
+  {
+   "calculate": "datum._na2+datum._nr2+datum._nm2 > 0 ? 2 : 1",
+   "as": "_bz"
+  },
+  {
+   "calculate": "datum._nm1+datum._nm2 > 0",
+   "as": "_hr2"
+  },
+  {
+   "calculate": "isValid(datum._em1) ? max(min(datum._em1, 10*datum._eq1), datum._aw1_v3/1e4) : 0",
+   "as": "_eb1_v3"
+  },
+  {
+   "calculate": "isValid(datum._em2) ? max(min(datum._em2, 10*datum._eq2), datum._aw2_v3/1e4) : 0",
+   "as": "_eb2_v3"
+  },
+  {
+   "calculate": "datum._eb1_v3 > 0 && datum._eb2_v3 > 0 ? min(datum._eb1_v3, datum._eb2_v3) : max(datum._eb1_v3, datum._eb2_v3)",
    "as": "_amax"
   },
   {
@@ -1331,19 +2196,19 @@
    "as": "_xm1"
   },
   {
-   "calculate": "datum._px ? (isValid(datum._d1_v2) ? join(split(join(split(join(split(format((datum._d1_v2)*100, '+,.'+clamp(datum._dez, 1, 2)+'f'), ','), '~'), '.'), ','), '~'), '.')+' pp' : '') : (isValid(datum._d1_v2) ? (abs((datum._d1_v2)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._d1_v2)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')",
+   "calculate": "(datum._px ? (isValid(datum._d1_v3) ? join(split(join(split(join(split(format(abs(datum._d1_v3)*100 < 0.5*pow(10,-clamp(datum._dez, 1, 2)) ? 0 : (datum._d1_v3)*100, (abs(datum._d1_v3)*100 < 0.5*pow(10,-clamp(datum._dez, 1, 2)) ? '' : '+')+',.'+clamp(datum._dez, 1, 2)+'f'), ','), '~'), '.'), ','), '~'), '.')+' pp' : '') : (isValid(datum._d1_v3) && abs((datum._d1_v3)/datum._div) < 0.5*pow(10,-datum._ddez) ? join(split(join(split(join(split(format(0, '.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : (isValid(datum._d1_v3) ? (abs((datum._d1_v3)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._d1_v3)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')))+(datum._fd1_v3 > 0 && isValid(datum._d1_v3) ? '*' : '')",
    "as": "_xd1"
   },
   {
-   "calculate": "(isValid(datum._d1_v2) ? (isValid(datum._p1_v2) ? (abs(datum._p1_v2) < 0.5*pow(10, -(ckNachkommaProzent)) ? join(split(join(split(join(split(format(0, '.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.') : join(split(join(split(join(split(format(datum._p1_v2, '+,.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.')) : \"n.a.\")+(isValid(datum._p1_v2) ? '%' : '') : '')",
+   "calculate": "((isValid(datum._d1_v3) ? (isValid(datum._p1_v2) ? (abs(datum._p1_v2) < 0.5*pow(10, -(ckNachkommaProzent)) ? join(split(join(split(join(split(format(0, '.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.') : join(split(join(split(join(split(format(datum._p1_v2, '+,.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.')) : \"n.a.\")+(isValid(datum._p1_v2) ? '%' : '') : ''))+(datum._fd1_v3 > 0 && isValid(datum._d1_v3) ? '*' : '')",
    "as": "_xp1"
   },
   {
-   "calculate": "datum._px ? (isValid(datum._t1_v2) ? join(split(join(split(join(split(format((datum._t1_v2)*100, '+,.'+clamp(datum._dez, 1, 2)+'f'), ','), '~'), '.'), ','), '~'), '.')+' pp' : '') : (isValid(datum._t1_v2) ? (abs((datum._t1_v2)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._t1_v2)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')",
+   "calculate": "(datum._px ? (isValid(datum._t1_v3) ? join(split(join(split(join(split(format(abs(datum._t1_v3)*100 < 0.5*pow(10,-clamp(datum._dez, 1, 2)) ? 0 : (datum._t1_v3)*100, (abs(datum._t1_v3)*100 < 0.5*pow(10,-clamp(datum._dez, 1, 2)) ? '' : '+')+',.'+clamp(datum._dez, 1, 2)+'f'), ','), '~'), '.'), ','), '~'), '.')+' pp' : '') : (isValid(datum._t1_v3) && abs((datum._t1_v3)/datum._div) < 0.5*pow(10,-datum._ddez) ? join(split(join(split(join(split(format(0, '.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : (isValid(datum._t1_v3) ? (abs((datum._t1_v3)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._t1_v3)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')))+(datum._ft1_v3 > 0 && isValid(datum._t1_v3) ? '*' : '')",
    "as": "_xt1"
   },
   {
-   "calculate": "(isValid(datum._t1_v2) ? (isValid(datum._u1_v2) ? (abs(datum._u1_v2) < 0.5*pow(10, -(ckNachkommaProzent)) ? join(split(join(split(join(split(format(0, '.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.') : join(split(join(split(join(split(format(datum._u1_v2, '+,.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.')) : \"n.a.\")+(isValid(datum._u1_v2) ? '%' : '') : '')",
+   "calculate": "((isValid(datum._t1_v3) ? (isValid(datum._u1_v2) ? (abs(datum._u1_v2) < 0.5*pow(10, -(ckNachkommaProzent)) ? join(split(join(split(join(split(format(0, '.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.') : join(split(join(split(join(split(format(datum._u1_v2, '+,.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.')) : \"n.a.\")+(isValid(datum._u1_v2) ? '%' : '') : ''))+(datum._ft1_v3 > 0 && isValid(datum._t1_v3) ? '*' : '')",
    "as": "_xu1"
   },
   {
@@ -1359,19 +2224,19 @@
    "as": "_xm2"
   },
   {
-   "calculate": "datum._px ? (isValid(datum._d2_v2) ? join(split(join(split(join(split(format((datum._d2_v2)*100, '+,.'+clamp(datum._dez, 1, 2)+'f'), ','), '~'), '.'), ','), '~'), '.')+' pp' : '') : (isValid(datum._d2_v2) ? (abs((datum._d2_v2)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._d2_v2)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')",
+   "calculate": "(datum._px ? (isValid(datum._d2_v3) ? join(split(join(split(join(split(format(abs(datum._d2_v3)*100 < 0.5*pow(10,-clamp(datum._dez, 1, 2)) ? 0 : (datum._d2_v3)*100, (abs(datum._d2_v3)*100 < 0.5*pow(10,-clamp(datum._dez, 1, 2)) ? '' : '+')+',.'+clamp(datum._dez, 1, 2)+'f'), ','), '~'), '.'), ','), '~'), '.')+' pp' : '') : (isValid(datum._d2_v3) && abs((datum._d2_v3)/datum._div) < 0.5*pow(10,-datum._ddez) ? join(split(join(split(join(split(format(0, '.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : (isValid(datum._d2_v3) ? (abs((datum._d2_v3)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._d2_v3)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')))+(datum._fd2_v3 > 0 && isValid(datum._d2_v3) ? '*' : '')",
    "as": "_xd2"
   },
   {
-   "calculate": "(isValid(datum._d2_v2) ? (isValid(datum._p2_v2) ? (abs(datum._p2_v2) < 0.5*pow(10, -(ckNachkommaProzent)) ? join(split(join(split(join(split(format(0, '.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.') : join(split(join(split(join(split(format(datum._p2_v2, '+,.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.')) : \"n.a.\")+(isValid(datum._p2_v2) ? '%' : '') : '')",
+   "calculate": "((isValid(datum._d2_v3) ? (isValid(datum._p2_v2) ? (abs(datum._p2_v2) < 0.5*pow(10, -(ckNachkommaProzent)) ? join(split(join(split(join(split(format(0, '.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.') : join(split(join(split(join(split(format(datum._p2_v2, '+,.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.')) : \"n.a.\")+(isValid(datum._p2_v2) ? '%' : '') : ''))+(datum._fd2_v3 > 0 && isValid(datum._d2_v3) ? '*' : '')",
    "as": "_xp2"
   },
   {
-   "calculate": "datum._px ? (isValid(datum._t2_v2) ? join(split(join(split(join(split(format((datum._t2_v2)*100, '+,.'+clamp(datum._dez, 1, 2)+'f'), ','), '~'), '.'), ','), '~'), '.')+' pp' : '') : (isValid(datum._t2_v2) ? (abs((datum._t2_v2)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._t2_v2)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')",
+   "calculate": "(datum._px ? (isValid(datum._t2_v3) ? join(split(join(split(join(split(format(abs(datum._t2_v3)*100 < 0.5*pow(10,-clamp(datum._dez, 1, 2)) ? 0 : (datum._t2_v3)*100, (abs(datum._t2_v3)*100 < 0.5*pow(10,-clamp(datum._dez, 1, 2)) ? '' : '+')+',.'+clamp(datum._dez, 1, 2)+'f'), ','), '~'), '.'), ','), '~'), '.')+' pp' : '') : (isValid(datum._t2_v3) && abs((datum._t2_v3)/datum._div) < 0.5*pow(10,-datum._ddez) ? join(split(join(split(join(split(format(0, '.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf : (isValid(datum._t2_v3) ? (abs((datum._t2_v3)/datum._div) < 0.5*pow(10,-datum._ddez) ? '0' : join(split(join(split(join(split(format((datum._t2_v3)/datum._div, '+,.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf) : '')))+(datum._ft2_v3 > 0 && isValid(datum._t2_v3) ? '*' : '')",
    "as": "_xt2"
   },
   {
-   "calculate": "(isValid(datum._t2_v2) ? (isValid(datum._u2_v2) ? (abs(datum._u2_v2) < 0.5*pow(10, -(ckNachkommaProzent)) ? join(split(join(split(join(split(format(0, '.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.') : join(split(join(split(join(split(format(datum._u2_v2, '+,.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.')) : \"n.a.\")+(isValid(datum._u2_v2) ? '%' : '') : '')",
+   "calculate": "((isValid(datum._t2_v3) ? (isValid(datum._u2_v2) ? (abs(datum._u2_v2) < 0.5*pow(10, -(ckNachkommaProzent)) ? join(split(join(split(join(split(format(0, '.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.') : join(split(join(split(join(split(format(datum._u2_v2, '+,.'+(ckNachkommaProzent)+'f'), ','), '~'), '.'), ','), '~'), '.')) : \"n.a.\")+(isValid(datum._u2_v2) ? '%' : '') : ''))+(datum._ft2_v3 > 0 && isValid(datum._t2_v3) ? '*' : '')",
    "as": "_xu2"
   },
   {
@@ -1399,7 +2264,7 @@
    "as": "_hP"
   },
   {
-   "calculate": "length(datum._k_v3)*(datum._fett ? 1.08 : 1)",
+   "calculate": "(length(datum._k_v3)+0.35*length(replace(datum._k_v3, regexp('[^A-ZÄÖÜmw%&@]', 'g'), '')))*(datum._fett ? 1.08 : 1)",
    "as": "_kl"
   },
   {
@@ -1503,11 +2368,11 @@
    "as": "_gl_v3"
   },
   {
-   "calculate": "datum._W-datum._lb-datum._gl_v3*2",
+   "calculate": "datum._W-datum._lb-datum._gl_v3*datum._bz",
    "as": "_A"
   },
   {
-   "calculate": "datum._A >= 2*(datum._wN*3+datum._wD*2+datum._wP*2+datum._gl_v3*2+datum._zu) ? 6 : datum._A >= 2*(datum._wN*2+datum._wD*1+datum._wP*1+datum._gl_v3*1+datum._zu) ? 5 : datum._A >= 2*(datum._wN*2+datum._wD*1+datum._wP*0+datum._gl_v3*1+datum._zu) ? 4 : datum._A >= 2*(datum._wN*1+datum._wD*1+datum._wP*0+datum._gl_v3*1+datum._zu) ? 2 : datum._A >= 2*(datum._wN*1+datum._wD*0+datum._wP*0+datum._gl_v3*0+datum._zu) ? 1 : 0",
+   "calculate": "datum._hr2 && datum._A >= datum._bz*(datum._wN*3+datum._wD*2+datum._wP*2+datum._gl_v3*2+datum._zu) ? 6 : datum._A >= datum._bz*(datum._wN*2+datum._wD*1+datum._wP*1+datum._gl_v3*1+datum._zu) ? 5 : datum._A >= datum._bz*(datum._wN*2+datum._wD*1+datum._wP*0+datum._gl_v3*1+datum._zu) ? 4 : datum._A >= datum._bz*(datum._wN*1+datum._wD*1+datum._wP*0+datum._gl_v3*1+datum._zu) ? 2 : datum._A >= datum._bz*(datum._wN*1+datum._wD*0+datum._wP*0+datum._gl_v3*0+datum._zu) ? 1 : 0",
    "as": "_st"
   },
   {
@@ -1539,7 +2404,7 @@
    "as": "_op"
   },
   {
-   "calculate": "datum._st > 0 ? 2 : 1",
+   "calculate": "datum._st > 0 ? datum._bz : 1",
    "as": "_nb_v2"
   },
   {
@@ -1555,7 +2420,7 @@
    "as": "_A_v2"
   },
   {
-   "calculate": "clamp(datum._A_v2/max(1, datum._op*datum._nb_v2), 1, 1.9)",
+   "calculate": "clamp(datum._A_v2/max(1, datum._op*datum._nb_v2), 1, datum._bz === 1 ? 4 : 1.9)",
    "as": "_sk"
   },
   {
@@ -1571,15 +2436,15 @@
    "as": "_bb2"
   },
   {
-   "calculate": "max(1, min(datum._kw*1.15, datum._W-datum._bb1-(datum._st > 0 ? datum._bb2+datum._gl_v3*2 : datum._gl_v3)))",
+   "calculate": "max(1, min(datum._kw*1.15, datum._W-datum._bb1-((datum._st > 0 && datum._bz === 2) ? datum._bb2+datum._gl_v3*2 : datum._gl_v3)))",
    "as": "_lb_v2"
   },
   {
-   "calculate": "ckP",
+   "calculate": "datum._bz === 2 ? ckP : ckP+datum._lb_v2+datum._gl_v3",
    "as": "_X1"
   },
   {
-   "calculate": "ckP+datum._bb1+datum._gl_v3",
+   "calculate": "datum._bz === 2 ? ckP+datum._bb1+datum._gl_v3 : ckP",
    "as": "_Xn"
   },
   {
@@ -1599,7 +2464,7 @@
    "as": "_tt2"
   },
   {
-   "calculate": "isValid(datum._d1_v2) ? join(split(join(split(join(split(format(datum._d1_v2, '+,.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
+   "calculate": "isValid(datum._d1_v3) ? join(split(join(split(join(split(format(datum._d1_v3, '+,.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
    "as": "_tt3"
   },
   {
@@ -1611,7 +2476,7 @@
    "as": "_tt5"
   },
   {
-   "calculate": "isValid(datum._t1_v2) ? join(split(join(split(join(split(format(datum._t1_v2, '+,.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
+   "calculate": "isValid(datum._t1_v3) ? join(split(join(split(join(split(format(datum._t1_v3, '+,.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
    "as": "_tt6"
   },
   {
@@ -1627,7 +2492,7 @@
    "as": "_tt9"
   },
   {
-   "calculate": "isValid(datum._d2_v2) ? join(split(join(split(join(split(format(datum._d2_v2, '+,.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
+   "calculate": "isValid(datum._d2_v3) ? join(split(join(split(join(split(format(datum._d2_v3, '+,.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
    "as": "_tt10"
   },
   {
@@ -1639,7 +2504,7 @@
    "as": "_tt12"
   },
   {
-   "calculate": "isValid(datum._t2_v2) ? join(split(join(split(join(split(format(datum._t2_v2, '+,.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
+   "calculate": "isValid(datum._t2_v3) ? join(split(join(split(join(split(format(datum._t2_v3, '+,.2~f'), ','), '~'), '.'), ','), '~'), '.') : ''",
    "as": "_tt13"
   },
   {
@@ -1664,7 +2529,7 @@
    "as": "_ax_v2"
   },
   {
-   "calculate": "max(datum._ax_v2 > 0 ? datum._ax_v2 : datum._amax, 1e-12)*0.007",
+   "calculate": "max(datum._ax_v2 > 0 ? datum._ax_v2 : datum._aw1_v3, 1e-12)*0.007",
    "as": "_ax_v3"
   },
   {
@@ -1693,7 +2558,7 @@
    "as": "_ax_v5"
   },
   {
-   "calculate": "max(datum._ax_v5 > 0 ? datum._ax_v5 : datum._amax, 1e-12)*0.007",
+   "calculate": "max(datum._ax_v5 > 0 ? datum._ax_v5 : datum._aw2_v3, 1e-12)*0.007",
    "as": "_ax_v6"
   },
   {
@@ -1712,7 +2577,7 @@
      "filter": "datum._lin === 1"
     },
     {
-     "calculate": "[[datum._Xn, datum._Xn+datum._lb_v2], (datum._st === 6) ? [datum._X1+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X1+datum._om*datum._sk] : null, (datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X1+datum._or_v2*datum._sk] : null, (true) ? [datum._X1+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X1+datum._oa*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X1+datum._ot*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X1+datum._ou*datum._sk] : null, (datum._st >= 2) ? [datum._X1+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X1+datum._od*datum._sk] : null, (datum._st >= 5) ? [datum._X1+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X1+datum._op*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X2+datum._om*datum._sk] : null, (datum._st >= 4) && datum._st > 0 ? [datum._X2+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X2+datum._or_v2*datum._sk] : null, (true) && datum._st > 0 ? [datum._X2+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X2+datum._oa*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X2+datum._ot*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X2+datum._ou*datum._sk] : null, (datum._st >= 2) && datum._st > 0 ? [datum._X2+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X2+datum._od*datum._sk] : null, (datum._st >= 5) && datum._st > 0 ? [datum._X2+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X2+datum._op*datum._sk] : null]",
+     "calculate": "[[datum._Xn, datum._Xn+datum._lb_v2], (datum._st === 6) ? [datum._X1+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X1+datum._om*datum._sk] : null, (datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X1+datum._or_v2*datum._sk] : null, (true) ? [datum._X1+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X1+datum._oa*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X1+datum._ot*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X1+datum._ou*datum._sk] : null, (datum._st >= 2) ? [datum._X1+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X1+datum._od*datum._sk] : null, (datum._st >= 5) ? [datum._X1+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X1+datum._op*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X2+datum._om*datum._sk] : null, (datum._st >= 4) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X2+datum._or_v2*datum._sk] : null, (true) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X2+datum._oa*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X2+datum._ot*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X2+datum._ou*datum._sk] : null, (datum._st >= 2) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X2+datum._od*datum._sk] : null, (datum._st >= 5) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X2+datum._op*datum._sk] : null]",
      "as": "_zl"
     },
     {
@@ -1769,7 +2634,7 @@
      "filter": "datum._lin === 2"
     },
     {
-     "calculate": "[[datum._Xn, datum._Xn+datum._lb_v2], (datum._st === 6) ? [datum._X1+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X1+datum._om*datum._sk] : null, (datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X1+datum._or_v2*datum._sk] : null, (true) ? [datum._X1+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X1+datum._oa*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X1+datum._ot*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X1+datum._ou*datum._sk] : null, (datum._st >= 2) ? [datum._X1+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X1+datum._od*datum._sk] : null, (datum._st >= 5) ? [datum._X1+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X1+datum._op*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X2+datum._om*datum._sk] : null, (datum._st >= 4) && datum._st > 0 ? [datum._X2+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X2+datum._or_v2*datum._sk] : null, (true) && datum._st > 0 ? [datum._X2+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X2+datum._oa*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X2+datum._ot*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X2+datum._ou*datum._sk] : null, (datum._st >= 2) && datum._st > 0 ? [datum._X2+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X2+datum._od*datum._sk] : null, (datum._st >= 5) && datum._st > 0 ? [datum._X2+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X2+datum._op*datum._sk] : null]",
+     "calculate": "[[datum._Xn, datum._Xn+datum._lb_v2], (datum._st === 6) ? [datum._X1+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X1+datum._om*datum._sk] : null, (datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X1+datum._or_v2*datum._sk] : null, (true) ? [datum._X1+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X1+datum._oa*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X1+datum._ot*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X1+datum._ou*datum._sk] : null, (datum._st >= 2) ? [datum._X1+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X1+datum._od*datum._sk] : null, (datum._st >= 5) ? [datum._X1+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X1+datum._op*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X2+datum._om*datum._sk] : null, (datum._st >= 4) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X2+datum._or_v2*datum._sk] : null, (true) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X2+datum._oa*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X2+datum._ot*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X2+datum._ou*datum._sk] : null, (datum._st >= 2) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X2+datum._od*datum._sk] : null, (datum._st >= 5) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X2+datum._op*datum._sk] : null]",
      "as": "_zl"
     },
     {
@@ -1828,7 +2693,7 @@
      "filter": "datum._i_v2 === 1 && datum._ks > 0"
     },
     {
-     "calculate": "[[datum._Xn, datum._Xn+datum._lb_v2], (datum._st === 6) ? [datum._X1+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X1+datum._ot*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X1+datum._ou*datum._sk] : null, (datum._st >= 2) ? [datum._X1+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X1+datum._od*datum._sk] : null, (datum._st >= 5) ? [datum._X1+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X1+datum._op*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X2+datum._ot*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X2+datum._ou*datum._sk] : null, (datum._st >= 2) && datum._st > 0 ? [datum._X2+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X2+datum._od*datum._sk] : null, (datum._st >= 5) && datum._st > 0 ? [datum._X2+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X2+datum._op*datum._sk] : null]",
+     "calculate": "[[datum._Xn, datum._Xn+datum._lb_v2], (datum._st === 6) ? [datum._X1+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X1+datum._ot*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X1+datum._ou*datum._sk] : null, (datum._st >= 2) ? [datum._X1+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X1+datum._od*datum._sk] : null, (datum._st >= 5) ? [datum._X1+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X1+datum._op*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._ot*datum._sk-(datum._w_t-ckF*0.35)*datum._sk, datum._X2+datum._ot*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._ou*datum._sk-(datum._w_u-ckF*0.35)*datum._sk, datum._X2+datum._ou*datum._sk] : null, (datum._st >= 2) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._od*datum._sk-(datum._w_d-ckF*0.35)*datum._sk, datum._X2+datum._od*datum._sk] : null, (datum._st >= 5) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._op*datum._sk-(datum._w_p-ckF*0.35)*datum._sk, datum._X2+datum._op*datum._sk] : null]",
      "as": "_zl"
     },
     {
@@ -1887,7 +2752,7 @@
      "filter": "datum._i_v2 === 1 && datum._ks > 0"
     },
     {
-     "calculate": "[(datum._st === 6) ? [datum._X1+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X1+datum._om*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X2+datum._om*datum._sk] : null]",
+     "calculate": "[(datum._st === 6) ? [datum._X1+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X1+datum._om*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._om*datum._sk-(datum._w_m-ckF*0.35)*datum._sk, datum._X2+datum._om*datum._sk] : null]",
      "as": "_zl"
     },
     {
@@ -1940,7 +2805,7 @@
      "filter": "datum._i_v2 === 1 && datum._ks > 0"
     },
     {
-     "calculate": "[(datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X1+datum._or_v2*datum._sk] : null, (datum._st >= 4) && datum._st > 0 ? [datum._X2+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X2+datum._or_v2*datum._sk] : null]",
+     "calculate": "[(datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X1+datum._or_v2*datum._sk] : null, (datum._st >= 4) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X2+datum._or_v2*datum._sk] : null]",
      "as": "_zl"
     },
     {
@@ -1999,7 +2864,7 @@
      "filter": "datum._i_v2 === 1 && datum._ks > 0"
     },
     {
-     "calculate": "[(datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X1+datum._or_v2*datum._sk] : null, (datum._st >= 4) && datum._st > 0 ? [datum._X2+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X2+datum._or_v2*datum._sk] : null]",
+     "calculate": "[(datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X1+datum._or_v2*datum._sk] : null, (datum._st >= 4) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._or_v2*datum._sk-(datum._w_r-ckF*0.35)*datum._sk, datum._X2+datum._or_v2*datum._sk] : null]",
      "as": "_zl"
     },
     {
@@ -2058,7 +2923,7 @@
      "filter": "datum._i_v2 === 1 && datum._ks > 0"
     },
     {
-     "calculate": "[(true) ? [datum._X1+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X1+datum._oa*datum._sk] : null, (true) && datum._st > 0 ? [datum._X2+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X2+datum._oa*datum._sk] : null]",
+     "calculate": "[(true) ? [datum._X1+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X1+datum._oa*datum._sk] : null, (true) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._oa*datum._sk-(datum._w_a-ckF*0.35)*datum._sk, datum._X2+datum._oa*datum._sk] : null]",
      "as": "_zl"
     },
     {
@@ -2111,7 +2976,7 @@
      "filter": "datum._i_v2 === 1 && datum._ks > 0"
     },
     {
-     "calculate": "[(datum._st === 6) ? [datum._X1+datum._om*datum._sk-ckF*0.15, \"PY\"+(ckSortSpalte === \"PY\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_m*datum._sk] : null, (datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-ckF*0.15, \"PL\"+(ckSortSpalte === \"PL\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_r*datum._sk] : null, (true) ? [datum._X1+datum._oa*datum._sk-ckF*0.15, (datum._kb === 0 && datum._st < 2 ? ckBlock1 : \"AC\"+(ckSortSpalte === \"AC\" && ckSortBlock === 1 ? '(↓)' : '')), datum._w_a*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ot*datum._sk-ckF*0.15, \"ΔPY\"+(ckSortSpalte === \"ΔPY\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_t*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ou*datum._sk-ckF*0.15, \"ΔPY%\"+(ckSortSpalte === \"ΔPY%\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_u*datum._sk] : null, (datum._st >= 2) ? [datum._X1+datum._od*datum._sk-ckF*0.15, \"ΔPL\"+(ckSortSpalte === \"ΔPL\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_d*datum._sk] : null, (datum._st >= 5) ? [datum._X1+datum._op*datum._sk-ckF*0.15, \"ΔPL%\"+(ckSortSpalte === \"ΔPL%\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_p*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._om*datum._sk-ckF*0.15, \"PY\"+(ckSortSpalte === \"PY\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_m*datum._sk] : null, (datum._st >= 4) && datum._st > 0 ? [datum._X2+datum._or_v2*datum._sk-ckF*0.15, \"PL\"+(ckSortSpalte === \"PL\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_r*datum._sk] : null, (true) && datum._st > 0 ? [datum._X2+datum._oa*datum._sk-ckF*0.15, (datum._kb === 0 && datum._st < 2 ? ckBlock2 : \"AC\"+(ckSortSpalte === \"AC\" && ckSortBlock === 2 ? '(↓)' : '')), datum._w_a*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._ot*datum._sk-ckF*0.15, \"ΔPY\"+(ckSortSpalte === \"ΔPY\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_t*datum._sk] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._ou*datum._sk-ckF*0.15, \"ΔPY%\"+(ckSortSpalte === \"ΔPY%\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_u*datum._sk] : null, (datum._st >= 2) && datum._st > 0 ? [datum._X2+datum._od*datum._sk-ckF*0.15, \"ΔPL\"+(ckSortSpalte === \"ΔPL\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_d*datum._sk] : null, (datum._st >= 5) && datum._st > 0 ? [datum._X2+datum._op*datum._sk-ckF*0.15, \"ΔPL%\"+(ckSortSpalte === \"ΔPL%\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_p*datum._sk] : null]",
+     "calculate": "[(datum._st === 6) ? [datum._X1+datum._om*datum._sk-ckF*0.15, \"PY\"+(ckSortSpalte === \"PY\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_m*datum._sk] : null, (datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-ckF*0.15, \"PL\"+(ckSortSpalte === \"PL\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_r*datum._sk] : null, (true) ? [datum._X1+datum._oa*datum._sk-ckF*0.15, (datum._kb === 0 && datum._st < 2 ? ckBlock1 : \"AC\"+(ckSortSpalte === \"AC\" && ckSortBlock === 1 ? '(↓)' : '')), datum._w_a*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ot*datum._sk-ckF*0.15, \"ΔPY\"+(ckSortSpalte === \"ΔPY\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_t*datum._sk] : null, (datum._st === 6) ? [datum._X1+datum._ou*datum._sk-ckF*0.15, \"ΔPY%\"+(ckSortSpalte === \"ΔPY%\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_u*datum._sk] : null, (datum._st >= 2) ? [datum._X1+datum._od*datum._sk-ckF*0.15, \"ΔPL\"+(ckSortSpalte === \"ΔPL\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_d*datum._sk] : null, (datum._st >= 5) ? [datum._X1+datum._op*datum._sk-ckF*0.15, \"ΔPL%\"+(ckSortSpalte === \"ΔPL%\" && ckSortBlock === 1 ? '(↓)' : ''), datum._w_p*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._om*datum._sk-ckF*0.15, \"PY\"+(ckSortSpalte === \"PY\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_m*datum._sk] : null, (datum._st >= 4) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._or_v2*datum._sk-ckF*0.15, \"PL\"+(ckSortSpalte === \"PL\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_r*datum._sk] : null, (true) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._oa*datum._sk-ckF*0.15, (datum._kb === 0 && datum._st < 2 ? ckBlock2 : \"AC\"+(ckSortSpalte === \"AC\" && ckSortBlock === 2 ? '(↓)' : '')), datum._w_a*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._ot*datum._sk-ckF*0.15, \"ΔPY\"+(ckSortSpalte === \"ΔPY\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_t*datum._sk] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._ou*datum._sk-ckF*0.15, \"ΔPY%\"+(ckSortSpalte === \"ΔPY%\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_u*datum._sk] : null, (datum._st >= 2) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._od*datum._sk-ckF*0.15, \"ΔPL\"+(ckSortSpalte === \"ΔPL\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_d*datum._sk] : null, (datum._st >= 5) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._op*datum._sk-ckF*0.15, \"ΔPL%\"+(ckSortSpalte === \"ΔPL%\" && ckSortBlock === 2 ? '(↓)' : ''), datum._w_p*datum._sk] : null]",
      "as": "_zl"
     },
     {
@@ -2249,7 +3114,7 @@
   {
    "transform": [
     {
-     "filter": "datum._i_v2 === 1 && datum._kb > 0 && datum._st > 0"
+     "filter": "datum._i_v2 === 1 && datum._kb > 0 && (datum._st > 0 && datum._bz === 2)"
     }
    ],
    "mark": {
@@ -2290,7 +3155,7 @@
   {
    "transform": [
     {
-     "filter": "datum._i_v2 === 1 && datum._kb > 0 && datum._st > 0"
+     "filter": "datum._i_v2 === 1 && datum._kb > 0 && (datum._st > 0 && datum._bz === 2)"
     }
    ],
    "mark": {
@@ -2380,7 +3245,7 @@
   {
    "transform": [
     {
-     "calculate": "[(datum._st === 6) ? [datum._X1+datum._om*datum._sk-ckF*0.15, datum._xm1, \"#262626\"] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._om*datum._sk-ckF*0.15, datum._xm2, \"#262626\"] : null]",
+     "calculate": "[(datum._st === 6) ? [datum._X1+datum._om*datum._sk-ckF*0.15, datum._xm1, \"#262626\"] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._om*datum._sk-ckF*0.15, datum._xm2, \"#262626\"] : null]",
      "as": "_zl"
     },
     {
@@ -2440,7 +3305,7 @@
   {
    "transform": [
     {
-     "calculate": "[(datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-ckF*0.15, datum._xr1, \"#262626\"] : null, (datum._st >= 4) && datum._st > 0 ? [datum._X2+datum._or_v2*datum._sk-ckF*0.15, datum._xr2, \"#262626\"] : null]",
+     "calculate": "[(datum._st >= 4) ? [datum._X1+datum._or_v2*datum._sk-ckF*0.15, datum._xr1, \"#262626\"] : null, (datum._st >= 4) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._or_v2*datum._sk-ckF*0.15, datum._xr2, \"#262626\"] : null]",
      "as": "_zl"
     },
     {
@@ -2500,7 +3365,7 @@
   {
    "transform": [
     {
-     "calculate": "[(true) ? [datum._X1+datum._oa*datum._sk-ckF*0.15, datum._xa1, \"#262626\"] : null, (true) && datum._st > 0 ? [datum._X2+datum._oa*datum._sk-ckF*0.15, datum._xa2, \"#262626\"] : null]",
+     "calculate": "[(true) ? [datum._X1+datum._oa*datum._sk-ckF*0.15, datum._xa1, \"#262626\"] : null, (true) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._oa*datum._sk-ckF*0.15, datum._xa2, \"#262626\"] : null]",
      "as": "_zl"
     },
     {
@@ -2560,7 +3425,7 @@
   {
    "transform": [
     {
-     "calculate": "[(datum._st === 6) ? [datum._X1+datum._ot*datum._sk-ckF*0.15, datum._xt1, (datum._px === 0 && isValid(datum._sq1) && isValid(datum._t1_v2) && round((datum._t1_v2/datum._div*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, datum._ddez)) < -round((datum._sq1/datum._div)*pow(10, datum._ddez)) ? ckSchlecht : \"#262626\")] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._ot*datum._sk-ckF*0.15, datum._xt2, (datum._px === 0 && isValid(datum._sq2) && isValid(datum._t2_v2) && round((datum._t2_v2/datum._div*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, datum._ddez)) < -round((datum._sq2/datum._div)*pow(10, datum._ddez)) ? ckSchlecht : \"#262626\")] : null]",
+     "calculate": "[(datum._st === 6) ? [datum._X1+datum._ot*datum._sk-ckF*0.15, datum._xt1, (datum._px === 0 && isValid(datum._sq1) && isValid(datum._t1_v3) && round((datum._t1_v3/datum._div*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, datum._ddez)) < -round((datum._sq1/datum._div)*pow(10, datum._ddez)) ? ckSchlecht : \"#262626\")] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._ot*datum._sk-ckF*0.15, datum._xt2, (datum._px === 0 && isValid(datum._sq2) && isValid(datum._t2_v3) && round((datum._t2_v3/datum._div*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, datum._ddez)) < -round((datum._sq2/datum._div)*pow(10, datum._ddez)) ? ckSchlecht : \"#262626\")] : null]",
      "as": "_zl"
     },
     {
@@ -2622,7 +3487,7 @@
   {
    "transform": [
     {
-     "calculate": "[(datum._st === 6) ? [datum._X1+datum._ou*datum._sk-ckF*0.15, datum._xu1, (ckSchwelleProzent >= 0 && isValid(datum._u1_v2) && round((datum._u1_v2*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, ckNachkommaProzent)) < -round((ckSchwelleProzent)*pow(10, ckNachkommaProzent)) ? ckSchlecht : \"#262626\")] : null, (datum._st === 6) && datum._st > 0 ? [datum._X2+datum._ou*datum._sk-ckF*0.15, datum._xu2, (ckSchwelleProzent >= 0 && isValid(datum._u2_v2) && round((datum._u2_v2*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, ckNachkommaProzent)) < -round((ckSchwelleProzent)*pow(10, ckNachkommaProzent)) ? ckSchlecht : \"#262626\")] : null]",
+     "calculate": "[(datum._st === 6) ? [datum._X1+datum._ou*datum._sk-ckF*0.15, datum._xu1, (ckSchwelleProzent >= 0 && isValid(datum._u1_v2) && round((datum._u1_v2*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, ckNachkommaProzent)) < -round((ckSchwelleProzent)*pow(10, ckNachkommaProzent)) ? ckSchlecht : \"#262626\")] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._ou*datum._sk-ckF*0.15, datum._xu2, (ckSchwelleProzent >= 0 && isValid(datum._u2_v2) && round((datum._u2_v2*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, ckNachkommaProzent)) < -round((ckSchwelleProzent)*pow(10, ckNachkommaProzent)) ? ckSchlecht : \"#262626\")] : null]",
      "as": "_zl"
     },
     {
@@ -2684,7 +3549,7 @@
   {
    "transform": [
     {
-     "calculate": "[(datum._st >= 2) ? [datum._X1+datum._od*datum._sk-ckF*0.15, datum._xd1, (datum._px === 0 && isValid(datum._sq1) && isValid(datum._d1_v2) && round((datum._d1_v2/datum._div*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, datum._ddez)) < -round((datum._sq1/datum._div)*pow(10, datum._ddez)) ? ckSchlecht : \"#262626\")] : null, (datum._st >= 2) && datum._st > 0 ? [datum._X2+datum._od*datum._sk-ckF*0.15, datum._xd2, (datum._px === 0 && isValid(datum._sq2) && isValid(datum._d2_v2) && round((datum._d2_v2/datum._div*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, datum._ddez)) < -round((datum._sq2/datum._div)*pow(10, datum._ddez)) ? ckSchlecht : \"#262626\")] : null]",
+     "calculate": "[(datum._st >= 2) ? [datum._X1+datum._od*datum._sk-ckF*0.15, datum._xd1, (datum._px === 0 && isValid(datum._sq1) && isValid(datum._d1_v3) && round((datum._d1_v3/datum._div*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, datum._ddez)) < -round((datum._sq1/datum._div)*pow(10, datum._ddez)) ? ckSchlecht : \"#262626\")] : null, (datum._st >= 2) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._od*datum._sk-ckF*0.15, datum._xd2, (datum._px === 0 && isValid(datum._sq2) && isValid(datum._d2_v3) && round((datum._d2_v3/datum._div*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, datum._ddez)) < -round((datum._sq2/datum._div)*pow(10, datum._ddez)) ? ckSchlecht : \"#262626\")] : null]",
      "as": "_zl"
     },
     {
@@ -2746,7 +3611,7 @@
   {
    "transform": [
     {
-     "calculate": "[(datum._st >= 5) ? [datum._X1+datum._op*datum._sk-ckF*0.15, datum._xp1, (ckSchwelleProzent >= 0 && isValid(datum._p1_v2) && round((datum._p1_v2*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, ckNachkommaProzent)) < -round((ckSchwelleProzent)*pow(10, ckNachkommaProzent)) ? ckSchlecht : \"#262626\")] : null, (datum._st >= 5) && datum._st > 0 ? [datum._X2+datum._op*datum._sk-ckF*0.15, datum._xp2, (ckSchwelleProzent >= 0 && isValid(datum._p2_v2) && round((datum._p2_v2*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, ckNachkommaProzent)) < -round((ckSchwelleProzent)*pow(10, ckNachkommaProzent)) ? ckSchlecht : \"#262626\")] : null]",
+     "calculate": "[(datum._st >= 5) ? [datum._X1+datum._op*datum._sk-ckF*0.15, datum._xp1, (ckSchwelleProzent >= 0 && isValid(datum._p1_v2) && round((datum._p1_v2*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, ckNachkommaProzent)) < -round((ckSchwelleProzent)*pow(10, ckNachkommaProzent)) ? ckSchlecht : \"#262626\")] : null, (datum._st >= 5) && (datum._st > 0 && datum._bz === 2) ? [datum._X2+datum._op*datum._sk-ckF*0.15, datum._xp2, (ckSchwelleProzent >= 0 && isValid(datum._p2_v2) && round((datum._p2_v2*(ckHoeherIstBesser ? 1 : -1)*datum._vz)*pow(10, ckNachkommaProzent)) < -round((ckSchwelleProzent)*pow(10, ckNachkommaProzent)) ? ckSchlecht : \"#262626\")] : null]",
      "as": "_zl"
     },
     {
@@ -2811,7 +3676,7 @@
      "filter": "datum._i_v2 === datum._n_v3 && datum._fus && datum._st >= 5 && (ckSchwelleProzent >= 0 || isValid(datum._sq1))"
     },
     {
-     "calculate": "[datum._X1+datum._oa*datum._sk > ckP+ckF*5.8 ? [datum._X1+datum._oa*datum._sk-ckF*0.15, \"Δ rot, wenn:\"] : null, (datum._st === 6) && isValid(datum._sq1) ? [datum._X1+datum._ot*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+join(split(join(split(join(split(format(datum._sq1/datum._div, ',.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf] : null, (datum._st === 6) && ckSchwelleProzent >= 0 ? [datum._X1+datum._ou*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+ckSchwelleProzent+'%'] : null, (datum._st >= 2) && isValid(datum._sq1) ? [datum._X1+datum._od*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+join(split(join(split(join(split(format(datum._sq1/datum._div, ',.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf] : null, (datum._st >= 5) && ckSchwelleProzent >= 0 ? [datum._X1+datum._op*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+ckSchwelleProzent+'%'] : null, (datum._st === 6) && datum._st > 0 && isValid(datum._sq2) ? [datum._X2+datum._ot*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+join(split(join(split(join(split(format(datum._sq2/datum._div, ',.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf] : null, (datum._st === 6) && datum._st > 0 && ckSchwelleProzent >= 0 ? [datum._X2+datum._ou*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+ckSchwelleProzent+'%'] : null, (datum._st >= 2) && datum._st > 0 && isValid(datum._sq2) ? [datum._X2+datum._od*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+join(split(join(split(join(split(format(datum._sq2/datum._div, ',.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf] : null, (datum._st >= 5) && datum._st > 0 && ckSchwelleProzent >= 0 ? [datum._X2+datum._op*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+ckSchwelleProzent+'%'] : null]",
+     "calculate": "[datum._X1+datum._oa*datum._sk > ckP+ckF*5.8 ? [datum._X1+datum._oa*datum._sk-ckF*0.15, \"Δ rot, wenn:\"] : null, (datum._st === 6) && isValid(datum._sq1) ? [datum._X1+datum._ot*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+join(split(join(split(join(split(format(datum._sq1/datum._div, ',.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf] : null, (datum._st === 6) && ckSchwelleProzent >= 0 ? [datum._X1+datum._ou*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+ckSchwelleProzent+'%'] : null, (datum._st >= 2) && isValid(datum._sq1) ? [datum._X1+datum._od*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+join(split(join(split(join(split(format(datum._sq1/datum._div, ',.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf] : null, (datum._st >= 5) && ckSchwelleProzent >= 0 ? [datum._X1+datum._op*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+ckSchwelleProzent+'%'] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) && isValid(datum._sq2) ? [datum._X2+datum._ot*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+join(split(join(split(join(split(format(datum._sq2/datum._div, ',.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf] : null, (datum._st === 6) && (datum._st > 0 && datum._bz === 2) && ckSchwelleProzent >= 0 ? [datum._X2+datum._ou*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+ckSchwelleProzent+'%'] : null, (datum._st >= 2) && (datum._st > 0 && datum._bz === 2) && isValid(datum._sq2) ? [datum._X2+datum._od*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+join(split(join(split(join(split(format(datum._sq2/datum._div, ',.'+datum._ddez+'f'), ','), '~'), '.'), ','), '~'), '.')+datum._suf] : null, (datum._st >= 5) && (datum._st > 0 && datum._bz === 2) && ckSchwelleProzent >= 0 ? [datum._X2+datum._op*datum._sk-ckF*0.15, (ckHoeherIstBesser ? '<−' : '>+')+ckSchwelleProzent+'%'] : null]",
      "as": "_zl"
     },
     {
@@ -2858,6 +3723,47 @@
     }
    },
    "name": "schwellen"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i_v2 === datum._n_v3 && datum._fus && datum._sn_v3 > 0"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "max(8, ckF*0.88)"
+    },
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._unten+ckF*(datum._fb > 0 ? 2 : 0.8)"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"* Werte fehlen, Δ nur aus Zeilen mit beiden Werten\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "hinweis"
   },
   {
    "transform": [
@@ -3610,7 +4516,7 @@
     {
      "key": "__dataset.2__",
      "name": "AC",
-     "description": "Ist. In Forecast-Perioden leer.",
+     "description": "Ist.",
      "kind": "measure",
      "type": "numeric"
     },

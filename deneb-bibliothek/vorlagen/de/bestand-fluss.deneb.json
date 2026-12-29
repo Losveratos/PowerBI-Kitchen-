@@ -168,7 +168,7 @@
    "as": "_dan_v4"
   },
   {
-   "calculate": "!isValid(datum[\"__dataset.0__\"]) ? '' : !isDate(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : datum._dan_v4 === 2 && datum._dj1_v2 < datum._dj2_v2 ? toString(year(datum[\"__dataset.0__\"])) : datum._dan_v4 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.0__\"])]+' '+timeFormat(datum[\"__dataset.0__\"], '%y') : timeFormat(datum[\"__dataset.0__\"], '%d.%m.')+(datum._dj1_v2 < datum._dj2_v2 ? timeFormat(datum[\"__dataset.0__\"], '%y') : '')",
+   "calculate": "!isValid(datum[\"__dataset.0__\"]) || datum[\"__dataset.0__\"] === '' ? '' : !isDate(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : datum._dan_v4 === 2 && datum._dj1_v2 < datum._dj2_v2 ? toString(year(datum[\"__dataset.0__\"])) : datum._dan_v4 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.0__\"])]+' '+timeFormat(datum[\"__dataset.0__\"], '%y') : timeFormat(datum[\"__dataset.0__\"], '%d.%m.')+(datum._dj1_v2 < datum._dj2_v2 ? timeFormat(datum[\"__dataset.0__\"], '%y') : '')",
    "as": "_k"
   },
   {
@@ -228,7 +228,7 @@
    "as": "_dan_v8"
   },
   {
-   "calculate": "!isValid(datum[\"__dataset.1__\"]) ? '' : !isDate(datum[\"__dataset.1__\"]) ? toString(datum[\"__dataset.1__\"]) : datum._dan_v8 === 2 && datum._dj1_v4 < datum._dj2_v4 ? toString(year(datum[\"__dataset.1__\"])) : datum._dan_v8 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.1__\"])]+' '+timeFormat(datum[\"__dataset.1__\"], '%y') : timeFormat(datum[\"__dataset.1__\"], '%d.%m.')+(datum._dj1_v4 < datum._dj2_v4 ? timeFormat(datum[\"__dataset.1__\"], '%y') : '')",
+   "calculate": "!isValid(datum[\"__dataset.1__\"]) || datum[\"__dataset.1__\"] === '' ? '' : !isDate(datum[\"__dataset.1__\"]) ? toString(datum[\"__dataset.1__\"]) : datum._dan_v8 === 2 && datum._dj1_v4 < datum._dj2_v4 ? toString(year(datum[\"__dataset.1__\"])) : datum._dan_v8 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.1__\"])]+' '+timeFormat(datum[\"__dataset.1__\"], '%y') : timeFormat(datum[\"__dataset.1__\"], '%d.%m.')+(datum._dj1_v4 < datum._dj2_v4 ? timeFormat(datum[\"__dataset.1__\"], '%y') : '')",
    "as": "_b"
   },
   {
@@ -288,23 +288,27 @@
    "as": "_dan_v12"
   },
   {
-   "calculate": "!isValid(datum[\"__dataset.2__\"]) ? '' : !isDate(datum[\"__dataset.2__\"]) ? toString(datum[\"__dataset.2__\"]) : datum._dan_v12 === 2 && datum._dj1_v6 < datum._dj2_v6 ? toString(year(datum[\"__dataset.2__\"])) : datum._dan_v12 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.2__\"])]+' '+timeFormat(datum[\"__dataset.2__\"], '%y') : timeFormat(datum[\"__dataset.2__\"], '%d.%m.')+(datum._dj1_v6 < datum._dj2_v6 ? timeFormat(datum[\"__dataset.2__\"], '%y') : '')",
+   "calculate": "!isValid(datum[\"__dataset.2__\"]) || datum[\"__dataset.2__\"] === '' ? '' : !isDate(datum[\"__dataset.2__\"]) ? toString(datum[\"__dataset.2__\"]) : datum._dan_v12 === 2 && datum._dj1_v6 < datum._dj2_v6 ? toString(year(datum[\"__dataset.2__\"])) : datum._dan_v12 > 0 ? split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum[\"__dataset.2__\"])]+' '+timeFormat(datum[\"__dataset.2__\"], '%y') : timeFormat(datum[\"__dataset.2__\"], '%d.%m.')+(datum._dj1_v6 < datum._dj2_v6 ? timeFormat(datum[\"__dataset.2__\"], '%y') : '')",
    "as": "_sz"
   },
   {
-   "calculate": "upper(slice(trim(datum._sz), 0, 2))",
+   "calculate": "upper(trim(datum._sz))",
+   "as": "_sw"
+  },
+  {
+   "calculate": "datum._sw !== '' && !test(/^(AC|IST|FC|FOR|PROG|PL|BU|SOLL)/, datum._sw)",
+   "as": "_un"
+  },
+  {
+   "calculate": "datum._un ? datum._sz : test(/^(FC|FOR|PROG)/, datum._sw) ? 'FC' : test(/^(PL|BU|SOLL)/, datum._sw) ? 'PL' : 'AC'",
    "as": "_sz_v2"
   },
   {
-   "calculate": "datum._sz_v2 === 'FC' || datum._sz_v2 === 'PL' ? datum._sz_v2 : datum._sz_v2 === 'BU' ? 'PL' : 'AC'",
-   "as": "_sz_v3"
-  },
-  {
-   "calculate": "datum._sz_v3 === 'FC'",
+   "calculate": "datum._sz_v2 === 'FC'",
    "as": "_fc"
   },
   {
-   "calculate": "datum._sz_v3 === 'PL'",
+   "calculate": "datum._sz_v2 === 'PL'",
    "as": "_pl"
   },
   {
@@ -442,7 +446,7 @@
     {
      "op": "lag",
      "as": "_vz",
-     "field": "_sz_v3"
+     "field": "_sz_v2"
     },
     {
      "op": "lag",
@@ -457,7 +461,7 @@
     {
      "op": "lead",
      "as": "_nz",
-     "field": "_sz_v3"
+     "field": "_sz_v2"
     }
    ],
    "sort": [
@@ -475,7 +479,7 @@
    "as": "_bn"
   },
   {
-   "calculate": "datum._i > 1 && datum._sz_v3 !== datum._vz ? 1 : 0",
+   "calculate": "datum._i > 1 && datum._sz_v2 !== datum._vz ? 1 : 0",
    "as": "_zn"
   },
   {
@@ -760,7 +764,7 @@
    "as": "_x"
   },
   {
-   "calculate": "length(datum._k)",
+   "calculate": "((length(datum._k)*0.556-(length(datum._k)-length(replace(datum._k, regexp('[iIjltfr .,:;|!()-]', 'g'), '')))*0.27+(length(datum._k)-length(replace(datum._k, regexp('[A-HJ-LN-VX-ZÄÖÜ]', 'g'), '')))*0.16+(length(datum._k)-length(replace(datum._k, regexp('[mMwW%&@↓]', 'g'), '')))*0.32)*1.04)",
    "as": "_kl"
   },
   {
@@ -777,19 +781,23 @@
    "as": "_klm_v2"
   },
   {
-   "calculate": "min(datum._klm_v2*ckF*0.6, max(ckF*2.6, (datum._Re-datum._L)*0.3))",
+   "calculate": "min(datum._klm_v2*ckF+1, max(ckF*2.6, (datum._Re-datum._L)*0.45))",
    "as": "_kb"
   },
   {
-   "calculate": "max(1, ceil((datum._kb+max(ckF*min(0.5, 0.25+datum._klm_v2*0.08), datum._kb*0.09+ckF*0.2)+max(0, (datum._kb-datum._sl)/2))/datum._sl))",
+   "calculate": "datum._kb+max(ckF*min(0.5, 0.25+datum._klm_v2*0.14), datum._kb*0.09+ckF*0.2)+max(0, (datum._kb-datum._sl)/2)",
+   "as": "_kab"
+  },
+  {
+   "calculate": "max(1, ceil(datum._kab/datum._sl))",
    "as": "_ks"
   },
   {
-   "calculate": "(datum._n-datum._i) % datum._ks === 0",
+   "calculate": "(datum._n-datum._i) % datum._ks === 0 || datum._i === 1 && ((datum._n-1) % datum._ks)*datum._sl >= datum._kab",
    "as": "_kz"
   },
   {
-   "calculate": "min(length(datum._k)*ckF*0.6, datum._kb)",
+   "calculate": "min(datum._kl*ckF+1, datum._kb)",
    "as": "_kw"
   },
   {
@@ -861,7 +869,7 @@
    "as": "_tt0"
   },
   {
-   "calculate": "datum._sz_v3",
+   "calculate": "datum._sz_v2",
    "as": "_tt1"
   },
   {
@@ -953,7 +961,7 @@
    "as": "_wb"
   },
   {
-   "calculate": "datum._i < datum._n && datum._i*datum._sl > (datum._m3_v2*ckF*0.57+4) && (datum._n-datum._i)*datum._sl > ckF*0.6 && datum._H > ckF*7 && (datum._sal || datum._be && datum._wb || datum._i === datum._ix_v2 && datum._frei || datum._nz !== datum._sz_v3 && datum._frei && abs(datum._i-datum._ix_v2)*datum._sl > (datum._m3_v2*ckF*0.57+4) && abs(datum._i-datum._in_v2)*datum._sl > (datum._m3_v2*ckF*0.57+4) || datum._i === datum._in_v2 && datum._frei && abs(datum._i-datum._ix_v2)*datum._sl > (datum._m3_v2*ckF*0.57+4))",
+   "calculate": "datum._i < datum._n && datum._i*datum._sl > (datum._m3_v2*ckF*0.57+4) && (datum._n-datum._i)*datum._sl > ckF*0.6 && datum._H > ckF*7 && (datum._sal || datum._be && datum._wb || datum._i === datum._ix_v2 && datum._frei || datum._nz !== datum._sz_v2 && datum._frei && abs(datum._i-datum._ix_v2)*datum._sl > (datum._m3_v2*ckF*0.57+4) && abs(datum._i-datum._in_v2)*datum._sl > (datum._m3_v2*ckF*0.57+4) || datum._i === datum._in_v2 && datum._frei && abs(datum._i-datum._ix_v2)*datum._sl > (datum._m3_v2*ckF*0.57+4))",
    "as": "_ls"
   },
   {
@@ -1535,7 +1543,19 @@
      }
     },
     "fill": {
-     "value": "#8C8C8C"
+     "value": {
+      "expr": "datum._un ? '#D0D0D0' : \"#8C8C8C\""
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "datum._un ? \"#8C8C8C\" : \"#8C8C8C\""
+     }
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "datum._un ? 1 : 0"
+     }
     },
     "tooltip": [
      {
@@ -1855,7 +1875,19 @@
      }
     },
     "fill": {
-     "value": "#404040"
+     "value": {
+      "expr": "datum._un ? '#D0D0D0' : \"#404040\""
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "datum._un ? \"#8C8C8C\" : \"#404040\""
+     }
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "datum._un ? 1 : 0"
+     }
     },
     "tooltip": [
      {
@@ -2175,7 +2207,19 @@
      }
     },
     "fill": {
-     "value": "#8C8C8C"
+     "value": {
+      "expr": "datum._un ? '#D0D0D0' : \"#8C8C8C\""
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "datum._un ? \"#8C8C8C\" : \"#8C8C8C\""
+     }
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "datum._un ? 1 : 0"
+     }
     },
     "tooltip": [
      {
@@ -2495,7 +2539,19 @@
      }
     },
     "fill": {
-     "value": "#404040"
+     "value": {
+      "expr": "datum._un ? '#D0D0D0' : \"#404040\""
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "datum._un ? \"#8C8C8C\" : \"#404040\""
+     }
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "datum._un ? 1 : 0"
+     }
     },
     "tooltip": [
      {
@@ -3577,7 +3633,7 @@
      "expr": "ckF"
     },
     "limit": {
-     "expr": "max(1, max(ckF, min(datum._ks === 1 ? max(datum._sl-ckF*0.3, datum._kb) : datum._kb*1.08, 2*min(datum._kx-datum._L, datum._Re-datum._kx))))"
+     "expr": "max(1, max(ckF, min(datum._ks === 1 ? max(datum._sl-ckF*0.3, datum._kb) : datum._kb*1.08, 2*min(datum._kx-datum._L, datum._Re-datum._kx)+ckF*0.4)))"
     },
     "clip": true,
     "tooltip": null
@@ -3691,7 +3747,7 @@
     },
     "text": {
      "value": {
-      "expr": "datum._sz_v3"
+      "expr": "datum._sz_v2"
      }
     },
     "fill": {
@@ -4089,7 +4145,7 @@
     {
      "key": "__dataset.2__",
      "name": "Szenario",
-     "description": "AC, FC oder PL je Periode.",
+     "description": "AC, FC oder PL je Periode, auch ausgeschrieben.",
      "kind": "column",
      "type": "text"
     },

@@ -1592,7 +1592,7 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "Zeile, z. B. Land. Namen wie „Übriges Europa“ gelten als Restzeile."
+     "info": "Zeile, z. B. Land. Beginnt der Name mit dem ganzen Wort Rest, Übrige, Sonstige oder Andere, gilt er als Restzeile."
     },
     {
      "name": "Serie",
@@ -1628,7 +1628,7 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "Zeile, z. B. Land. Namen wie „Übriges Europa“ gelten als Restzeile."
+     "info": "Zeile, z. B. Land. Beginnt der Name mit dem ganzen Wort Rest, Übrige, Sonstige oder Andere, gilt er als Restzeile."
     },
     {
      "name": "Serie",
@@ -1656,15 +1656,15 @@
     "en": "Horizontal Marimekko"
    },
    "info": {
-    "de": "Höhe der Zeile = Summe, Breite = Anteil der Serie. Rechts Summe und Anteil. Zu dünne Zeilen werden zu Übrige.",
-    "en": "Row height = total, width = share of the series. Total and share on the right. Very thin rows become Others."
+    "de": "Höhe der Zeile = Summe, Breite = Anteil der Serie. Rechts Summe und Anteil. Zu dünne Zeilen werden zu Übrige. Negative Werte zählen in der Summe (*), bekommen aber keine Fläche.",
+    "en": "Row height = total, width = share of the series. Total and share on the right. Very thin rows become Others. Negative values count in the total (*) but get no area."
    },
    "felder": [
     {
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "Zeile, z. B. Land. Namen wie „Übriges Europa“ gelten als Restzeile."
+     "info": "Zeile, z. B. Land. Beginnt der Name mit dem ganzen Wort Rest, Übrige, Sonstige oder Andere, gilt er als Restzeile."
     },
     {
      "name": "Serie",
@@ -1692,8 +1692,8 @@
     "en": "Stacked areas"
    },
    "info": {
-    "de": "Zusammensetzung über viele Perioden mit Summenlinie. Forecast schraffiert. Negative Werte werden nicht gezeigt.",
-    "en": "Composition over many periods with a total line. Forecast is hatched. Negative values are not shown."
+    "de": "Zusammensetzung über viele Perioden mit Summenlinie. Forecast schraffiert. Negative Werte zählen in der Summe (*), bekommen aber keine Fläche.",
+    "en": "Composition over many periods with a total line. Forecast is hatched. Negative values count in the total (*) but get no area."
    },
    "felder": [
     {
@@ -1776,8 +1776,8 @@
     "en": "Columns with bridge to full year"
    },
    "info": {
-    "de": "Von der Referenz über die Abweichung jedes Monats zum Jahr aus Ist und Forecast. Summen, Monate und Überleitung teilen sich eine Skala.",
-    "en": "From the reference through the variance of each month to the full year of actual and forecast. Totals, months and bridge share one scale."
+    "de": "Von der Referenz über die Abweichung jedes Monats zum Jahr aus Ist und Forecast. Alles auf einer Skala. Sind die Abweichungen dafür zu klein, wird die Überleitung vergrößert, der Faktor steht dabei und die Summen sind sichtbar unterbrochen.",
+    "en": "From the reference through the variance of each month to the full year of actual and forecast. One scale throughout. If variances are too small for it, the bridge is enlarged, the factor is stated and the totals show a visible break."
    },
    "felder": [
     {
@@ -1824,8 +1824,8 @@
     "en": "Columns with cumulative lines"
    },
    "info": {
-    "de": "Monatswerte als Säulen, darüber Ist, Forecast und Plan kumuliert und die gleitenden zwölf Monate (R12) auf einer Skala. Rechts der Abstand heute und am Jahresende.",
-    "en": "Monthly columns with cumulative actual, forecast and plan and the rolling twelve months (R12) on one scale. On the right the gap today and at year end."
+    "de": "Monatswerte als Säulen, darüber Ist, Forecast und Plan kumuliert und die gleitenden zwölf Monate (R12) auf einer Skala. Rechts der Abstand heute und am Jahresende. Verglichen werden nur Perioden, die beide Seiten haben, der Rest der Referenz ist gestrichelt.",
+    "en": "Monthly columns with cumulative actual, forecast and plan and the rolling twelve months (R12) on one scale. On the right the gap today and at year end. Only periods with both sides are compared, the rest of the reference is dashed."
    },
    "felder": [
     {
@@ -1892,7 +1892,7 @@
      "name": "Szenario",
      "typ": "text",
      "art": "column",
-     "info": "AC, FC oder PL je Periode."
+     "info": "AC, FC oder PL je Periode, auch ausgeschrieben."
     },
     {
      "name": "Zugang",
@@ -1926,8 +1926,8 @@
     "en": "Index lines"
    },
    "info": {
-    "de": "Jede Linie beginnt bei 100, damit sich verschieden große Reihen vergleichen lassen. Wichtige Linien sind hervorgehoben, am Ende steht der Abstand zur Basis.",
-    "en": "Every line starts at 100 so that series of different size can be compared. Key lines are highlighted, the gap to the base is shown at the end."
+    "de": "Jede Linie beginnt bei 100, damit sich verschieden große Reihen vergleichen lassen. Wichtige Linien sind hervorgehoben, am Ende steht der Abstand zur Basis. Reihen, deren erster Wert nicht positiv ist, werden nur gezählt.",
+    "en": "Every line starts at 100 so that series of different size can be compared. Key lines are highlighted, the gap to the base is shown at the end. Lines whose first value is not positive are only counted."
    },
    "felder": [
     {
@@ -2018,7 +2018,7 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "Zeile, z. B. Filiale. Namen wie „Rest …“ oder „Übrige …“ bleiben unten, „=“ am Anfang liefert die Summe."
+     "info": "Zeile, z. B. Filiale. „=“ am Anfang liefert die Summe. Namen, die mit dem Wort Rest, Übrige, Sonstige, Andere oder Other(s) beginnen, bleiben unten; der Parameter ckRest nennt die Restzeile sonst genau. ckHervor: Namen getrennt mit „|“."
     },
     {
      "name": "AC",
@@ -2054,7 +2054,7 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "Zeile, z. B. Filiale. Namen wie „Rest …“ oder „Übrige …“ bleiben unten, „=“ am Anfang liefert die Summe."
+     "info": "Zeile, z. B. Filiale. „=“ am Anfang liefert die Summe. Namen, die mit dem Wort Rest, Übrige, Sonstige, Andere oder Other(s) beginnen, bleiben unten; der Parameter ckRest nennt die Restzeile sonst genau. ckHervor: Namen getrennt mit „|“."
     },
     {
      "name": "AC",
@@ -2088,21 +2088,21 @@
     "en": "P&L with two waterfalls"
    },
    "info": {
-    "de": "Referenz und Ist (oder Plan) als Kaskaden nebeneinander, Δ in gleicher Skala, Δ% als Nadeln. Aufwand mit „-“ und positivem Betrag.",
-    "en": "Reference and actual (or plan) as waterfalls side by side, Δ on the same scale, Δ% as pins. Expenses with “-” and a positive amount."
+    "de": "Referenz und Ist (oder Plan) als Kaskaden nebeneinander, Δ in gleicher Skala, Δ% als Nadeln. Aufwand mit „-“ am Namen.",
+    "en": "Reference and actual (or plan) as waterfalls side by side, Δ on the same scale, Δ% as pins. Expenses with “-” in front of the name."
    },
    "felder": [
     {
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "GuV-Zeile. „+“ Ertrag, „-“ Aufwand (Betrag positiv), „=“ Ergebnis, „%“ Marge. Posten ohne Zeichen vor einer „+“- oder „-“-Zeile sind deren Bestandteile."
+     "info": "„+“ Ertrag, „-“ Aufwand (alle Beträge positiv oder alle negativ), „=“ Ergebnis, „%“ Marge in Prozent (12 = 12 %), leer gerechnet. Ohne Zeichen: Bestandteil der nächsten „+“- oder „-“-Zeile, ganz oben und größer als diese: Ertrag. ckHervor: Namen ohne Zeichen, getrennt mit „|“."
     },
     {
      "name": "AC",
      "typ": "numeric",
      "art": "measure",
-     "info": "Ist. Mit Forecast: der bisherige Teil des Jahres."
+     "info": "Ist, bei „=“-Zeilen leer oder geliefert."
     },
     {
      "name": "PY",
@@ -2132,13 +2132,13 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "GuV-Zeile. „+“ Ertrag, „-“ Aufwand (Betrag positiv), „=“ Ergebnis, „%“ Marge. Posten ohne Zeichen vor einer „+“- oder „-“-Zeile sind deren Bestandteile."
+     "info": "„+“ Ertrag, „-“ Aufwand (alle Beträge positiv oder alle negativ), „=“ Ergebnis, „%“ Marge in Prozent (12 = 12 %), leer gerechnet. Ohne Zeichen: Bestandteil der nächsten „+“- oder „-“-Zeile, ganz oben und größer als diese: Ertrag. ckHervor: Namen ohne Zeichen, getrennt mit „|“."
     },
     {
      "name": "AC",
      "typ": "numeric",
      "art": "measure",
-     "info": "Ist. Mit Forecast: der bisherige Teil des Jahres."
+     "info": "Ist des bisherigen Jahres (YTD), nicht das ganze Jahr. Zeilen ohne FC gelten als reines Ist."
     },
     {
      "name": "FC",
@@ -2226,8 +2226,8 @@
     "en": "Portfolio bubbles"
    },
    "info": {
-    "de": "Einheiten nach zwei Kennzahlen, Größe als Fläche mit Wert, Farbe nach Gruppe. Heißt die Gruppe AC, PY, PL oder FC, gilt deren Notation und eine Linie zeigt die Verschiebung.",
-    "en": "Units by two measures, size as area with its value, colour by group. Groups named AC, PY, PL or FC use that notation and a line shows the shift."
+    "de": "Einheiten nach zwei Kennzahlen, Größe als Fläche mit Wert, Farbe nach Gruppe. Heißt die Gruppe AC, PY, PL oder FC, gilt deren Notation, und eine Linie führt von PY (sonst PL oder BU) zu AC (sonst FC).",
+    "en": "Units by two measures, size as area with its value, colour by group. Groups named AC, PY, PL or FC use that notation and a line runs from PY (else PL or BU) to AC (else FC)."
    },
    "felder": [
     {
@@ -2444,7 +2444,7 @@
      "name": "AC",
      "typ": "numeric",
      "art": "measure",
-     "info": "Ist. In Forecast-Perioden leer."
+     "info": "Ist."
     },
     {
      "name": "PL",
@@ -2510,7 +2510,7 @@
      "name": "AC",
      "typ": "numeric",
      "art": "measure",
-     "info": "Ist. In Forecast-Perioden leer."
+     "info": "Ist."
     },
     {
      "name": "PL",
@@ -2552,13 +2552,13 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand (positiv liefern), „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge."
+     "info": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge als Anteil (0,40 für 40 %). Leere Summen und Margen werden gerechnet. Ohne Zeichen zählt jede Zeile als Ertrag und Δ steht als Balken."
     },
     {
      "name": "AC",
      "typ": "numeric",
      "art": "measure",
-     "info": "Ist. In Forecast-Perioden leer."
+     "info": "Ist."
     },
     {
      "name": "PL",
@@ -2594,13 +2594,13 @@
      "name": "Kategorie",
      "typ": "text",
      "art": "column",
-     "info": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand (positiv liefern), „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge."
+     "info": "Zeile der GuV. Zeichen am Anfang: „+“ Ertrag, „-“ Aufwand, „=“ Summe, „>“ Einzelposten der nächsten Zeile, „%“ Marge als Anteil (0,40 für 40 %). Leere Summen und Margen werden gerechnet. Ohne Zeichen zählt jede Zeile als Ertrag und Δ steht als Balken."
     },
     {
      "name": "AC",
      "typ": "numeric",
      "art": "measure",
-     "info": "Ist. In Forecast-Perioden leer."
+     "info": "Ist."
     },
     {
      "name": "PL",

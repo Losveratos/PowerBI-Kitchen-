@@ -118,11 +118,29 @@ function blattzahlen(nimm,z,pr,summe){
     nu('saeulen-jahr',{},zeit,[...zeit.map(x=>d(x.v)),...zeit.map(x=>D(x.v-x.ref)),d(ja),d(ytd),d(ja-ytd),D(ja-jr)]);
     nu('saeulen-bruecke',{},zeit,[...zeit.map(x=>D(x.v-x.ref)),d(ja),d(jr),d(jy),D(ja-jr),D(ja-jy)]);
     nu('saeulen-kumuliert',{},zeit,[d(ja),d(jr),D(ytd-yr),D(ja-jr)]);
+    /* Unvollständige Jahre: verglichen wird nur, was auf beiden Seiten steht. Einmal ohne Forecast, einmal mit zwei Lücken im Ist */
+    { let eig=101+r; const z=(a,b)=>{ eig=(eig*16807)%2147483647; return Math.round(a+(b-a)*(eig/2147483647)); };   /* eigener Zufall, verschiebt die Daten der anderen Typen nicht */
+    const y9=summe(zeit.slice(0,9),'ref2'), ohneFC=zeit.map(x=>({...x,fc:null})), lue=zeit.map((x,i)=>i===2||i===5?{...x,ac:null}:x), da=zeit.filter((x,i)=>i!==2&&i!==5), lv=summe(da,'v'), lr=summe(da,'ref'), l2=summe(da,'ref2'), ytl=ytd-zeit[2].v-zeit[5].v, yrl=yr-zeit[2].ref-zeit[5].ref;
+    nu('saeulen-jahr',{},ohneFC,[d(ytd),D(ytd-yr),'M1..M9'],[D(ytd-jr),'Summe']); const nah=ohneFC.map(x=>({...x,ref:x.v+z(-40,40)})); nu('saeulen-jahr',{},nah,[d(ytd),D(ytd-summe(nah.slice(0,9),'ref')),'PL '+d(summe(nah,'ref'))]); nu('saeulen-jahr',{},lue,[d(lv),D(lv-lr),'10 von 12'],[D(lv-jr),'Summe']);
+    nu('saeulen-bruecke',{},ohneFC,[...zeit.slice(0,9).map(x=>D(x.v-x.ref)),d(ytd),d(yr),d(y9),D(ytd-yr),D(ytd-y9),'M1..M9'],['AC+FC',D(ytd-jr),...zeit.slice(9).map(x=>D(-x.ref))]); nu('saeulen-bruecke',{},lue,[d(lv),d(lr),d(l2),D(lv-lr),D(lv-l2),'AC+FC','10 von 12'],[D(lv-jr),D(-zeit[2].ref),D(-zeit[5].ref)]);
+    nu('saeulen-kumuliert',{},ohneFC,[d(ytd),d(yr),d(jr),D(ytd-yr)],[D(ytd-jr)]); nu('saeulen-kumuliert',{},lue,[d(lv),d(lr),d(jr),D(ytl-yrl),D(lv-lr)],[D(lv-jr)]);
+    let bs=5000; const fl=['Ist','Actual','Forecast','Prognose','Plan','Budget'].map((s,i)=>{ const ein=z(200,900), aus=z(200,900); bs+=ein-aus; return {k:'M'+(i+1),b:'2026',z:s,ein,aus,stand:i===0?bs:null,erw:bs}; });
+    nu('bestand-fluss',{},fl,[...fl.map(x=>d(x.erw)),...fl.map(x=>D(x.ein-x.aus)),...fl.map(x=>d(x.ein)),'AC','FC','PL'],['Forecast','Prognose','Budget']);
+    const ix=[['A',200,z(320,600)],['B',400,z(410,480)],['C',-5,90]].flatMap(([s,a,e])=>[0,1,2,3].map(i=>({k:'M'+(i+1),b:'M'+(i+1),s,wert:a+(e-a)*i/3}))), ie=s=>{ const w=ix.filter(x=>x.s===s); return w[3].wert/w[0].wert*100; };
+    nu('index-linien',{},ix,[`A ${d(ie('A'))}`,`${D(ie('A')-100)}%`,`B ${d(ie('B'))}`,'1 Reihe ohne Index']);
+    const vm=['A','B','C'].flatMap(s=>[0,1,2,3].map(i=>{ const v=z(200,900); return {k:'M'+(i+1),s,v,ac:i<3?v:null,fc:i<3?null:v}; })), mi=k=>summe(vm.filter(x=>x.k===k),'v')/3;
+    nu('vielfache-mittel',{},vm,[...vm.map(x=>d(x.v)),...['M1','M2','M3','M4'].map(k=>d(mi(k)))]); nu('vielfache-mittel',{ansicht:'absolut'},vm,vm.map(x=>D(x.v-mi(x.k)))); }
     const st=['X','Y','Z'].flatMap(k=>['a','b','c'].map(q=>({k,g:k==='Z'?'H2':'H1',s:q,ac:z(200,900)}))), sj=k=>st.filter(x=>x.k===k);
     nu('stapelbalken-gruppen',{},st,[...['X','Y','Z'].map(k=>d(summe(sj(k),'ac'))),d(summe(st.filter(x=>x.g==='H1'),'ac')),d(summe(st,'ac'))]);
     nu('stapelbalken-anteil',{},st,['X','Y','Z'].map(k=>d(summe(sj(k),'ac'))));
     nu('marimekko-waagrecht',{},st,['X','Y','Z'].map(k=>d(summe(sj(k),'ac'))));
     nu('stapel-szenario',{klammern:'='},st,['X','Y','Z'].map(k=>d(summe(sj(k),'ac'))));
+    /* Negative Werte: X mit einem negativen Teil, Z mit negativer Nettosumme. Summen netto und mit Stern, Anteile mit Vorzeichen, Z ohne Anteil */
+    const mi=st.map(x=>({...x,g:'',ac:x.k==='X'&&x.s==='b'?-Math.round(x.ac/4):x.k==='Z'&&x.s!=='c'?-2*x.ac-900:x.ac})), mj=k=>mi.filter(x=>x.k===k), net=k=>summe(mj(k),'ac'), pos=k=>summe(mj(k).filter(x=>x.ac>0),'ac'), A=(x,k)=>de(x.ac/net(k)*100,1), alle=summe(mi,'ac');
+    nu('stapel-flaechen',{},mi,[d(net('X'))+'*',d(net('Y')),d(net('Z'))+'*','* enthält negative Werte, nicht gezeichnet'],[d(net('X')),d(net('Z')),d(pos('X')),d(pos('X'))+'*']);
+    nu('marimekko-waagrecht',{},mi,[d(net('X'))+'*',d(net('Y')),d(net('Z'))+'*',d(alle)+'*','* enthält negative Werte, nicht gezeichnet'],[d(net('X')),d(net('Z')),d(alle),d(pos('X'))+'*']);
+    nu('stapelbalken-anteil',{},mi,[...mj('X').map(x=>A(x,'X')),...mj('Y').map(x=>A(x,'Y')),'n.a.',...['X','Y','Z'].map(k=>d(net(k))),d(alle)]);
+    nu('stapel-szenario',{anteil:true},mi,[...mj('X').map(x=>A(x,'X')),'n.a.']);
   }
 }
 async function zahlen(b){
