@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ChartKitchen für Deneb · 37 Business-Charts für Deneb, Vega-Lite, Vega und HTML · Daten-WG</title>
+<link rel="canonical" href="https://datenwgknowledgekitchen.com/deneb-bibliothek.html">
+<meta name="description" content="37 Business-Charts als fertige Deneb-2-Templates, dazu Vega-Lite, reines Vega und eigenständige HTML-Dateien. Sie passen sich jeder Kachelgröße an, eigene Daten lassen sich direkt einfügen.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChartKitchen für Deneb">
+<meta property="og:description" content="37 Business-Charts für Deneb, Vega-Lite, Vega und HTML. Eine Quelle, jede Kachelgröße.">
+<meta property="og:url" content="https://datenwgknowledgekitchen.com/deneb-bibliothek.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/geist/geist.css">
+<link rel="stylesheet" href="assets/fonts/jetbrains-mono/jetbrains-mono.css">
+<style>
+/* Werkzeugseite: nur Geist und JetBrains Mono, keine Serifen */
+:root{--bg:#FAFAF7;--card:#fff;--soft:#F1F0EA;--line:#E4E2DA;--line2:#B5B2A6;--ink:#0F1E2E;--ink2:#364353;--muted:#5C6675;--accent:#B24F25;--accent-d:#8F3E1B;--sans:"Geist","Segoe UI",system-ui,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink2);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:1320px;margin:0 auto;padding:64px 20px 72px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;color:var(--ink)}
+h2{font-size:24px;margin:0 0 12px;color:var(--ink);letter-spacing:-.01em}
+h3{font-size:17px;margin:0;color:var(--ink)}
+p{margin:0 0 12px}a{color:var(--accent)}
+.vor{max-width:74ch;font-size:18px}
+.wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 40px}
+.wege>div{background:var(--card);padding:18px 20px}.wege h3{margin-bottom:6px}.wege p{font-size:14.5px;margin:0}
+.leiste{position:sticky;top:0;z-index:20;background:var(--bg);border-block:1px solid var(--line);padding:10px 0;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+label.f{display:inline-flex;gap:7px;align-items:center;font-size:14px;color:var(--muted)}
+select,input[type=text],input[type=search],textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:4px;padding:7px 9px;min-width:0}
+input[type=search]{width:170px}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:4px;padding:8px 12px}
+button:hover{border-color:var(--ink)}
+button.haupt{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;width:100%;padding:11px 14px}
+button.haupt:hover{background:var(--accent-d);border-color:var(--accent-d)}
+:is(button,select,input,textarea,a):focus-visible{outline:3px solid #1F5FBF;outline-offset:2px}
+.gruppen{display:flex;flex-wrap:wrap;gap:6px}.gruppen button{padding:6px 11px}.gruppen button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:22px}
+.karte{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.karte[hidden]{display:none}
+.bild{height:240px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:#fff;overflow:hidden;position:relative;display:block;cursor:zoom-in}
+.bild svg{display:block}
+.txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.txt p{font-size:14.5px;margin:0}
+.felder{font:12px/1.5 var(--mono);color:var(--muted)}
+.kn{margin-top:auto;display:grid;gap:8px}.kn .neben{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.kn .neben button{padding:7px 4px;font-size:13px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink2)}
+dialog[open]{display:grid;grid-template-rows:auto 1fr}
+.dkopf{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+.dkoerper{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
+.buehne{padding:18px 20px;overflow:auto;background:var(--soft);min-width:0}
+.groessen{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center;font-size:13px;color:var(--muted)}
+#gross{background:#fff;border:1px solid var(--line2);width:900px;height:506px;max-width:100%;resize:both;overflow:hidden;min-width:120px;min-height:70px;position:relative}
+.seite{overflow:auto;padding:18px 20px;border-left:1px solid var(--line);background:var(--card);display:grid;gap:14px;align-content:start}
+.seite label.z{display:grid;gap:4px;font-size:13.5px;color:var(--muted)}.seite label.z>*{width:100%}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+textarea{font:12.5px/1.45 var(--mono);min-height:150px;resize:vertical;white-space:pre;overflow:auto}
+#meldung{font-size:13.5px;min-height:1.4em;margin:0}#meldung.fehler{color:#B02A20}
+#tip{position:fixed;z-index:99;pointer-events:none;background:#262626;color:#fff;font:12px/1.45 Arial,sans-serif;padding:6px 9px;border-radius:3px;white-space:nowrap;margin:0;border:0;inset:auto}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:4px;font-size:14px;z-index:98;margin:0;border:0}
+.unten{margin-top:52px;display:grid;gap:28px;max-width:84ch}.unten li{margin-bottom:7px}
+table.pl{border-collapse:collapse;width:100%;font-size:14.5px}table.pl :is(th,td){text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tabrahmen{overflow-x:auto}code{font:.88em var(--mono);background:var(--soft);padding:1px 4px}
+[data-l]{display:none}html[lang=de] [data-l=de],html[lang=en] [data-l=en]{display:revert}
+@media(max-width:900px){dialog[open]{display:block;overflow:auto}.dkoerper{display:block}.seite{border-left:0;border-top:1px solid var(--line)}.dkopf{position:sticky;top:0;z-index:3}.leiste{position:static}}
+</style>
+</head>
+<body>
+<script src="assets/js/site-chrome.js" data-chrome="mini"></script>
+<main>
+<div data-l="de">
+<h1>ChartKitchen für Deneb</h1>
+<p class="vor"><span class="anzahl">37</span> Business-Charts, die Sie direkt in Deneb importieren. Jeder Typ rechnet seine Positionen aus der Kachelgröße und passt deshalb in die KPI-Kachel wie auf die ganze Seite. Dieselbe Quelle liefert auch Vega-Lite, reines Vega und eine eigenständige HTML-Datei.</p>
+<div class="wege">
+<div><h3>Deneb</h3><p>Template laden, in Deneb „Neu aus Vorlage“ wählen, Felder zuordnen. Für Deneb 2.0 und neuer.</p></div>
+<div><h3>Vega-Lite</h3><p>Datei mit Beispieldaten, für jeden Host mit Vega-Lite 6. Daten unter <code>data.values</code> tauschen.</p></div>
+<div><h3>Vega</h3><p>Fertig übersetzt. Vorbereitet für das Vega-Visual, das Microsoft für Power BI angekündigt hat.</p></div>
+<div><h3>HTML</h3><p>Eine Datei, ohne Netzabruf und ohne eval. Für Webseiten, iframes und Hosts, die HTML mit Skript zeigen.</p></div>
+</div>
+</div>
+<div data-l="en">
+<h1>ChartKitchen for Deneb</h1>
+<p class="vor"><span class="anzahl">37</span> business charts you import straight into Deneb. Every type computes its positions from the tile size, so it fits a KPI tile as well as a full page. The same source also gives you Vega-Lite, plain Vega and a self-contained HTML file.</p>
+<div class="wege">
+<div><h3>Deneb</h3><p>Download the template, choose “New from template” in Deneb, assign your fields. For Deneb 2.0 and later.</p></div>
+<div><h3>Vega-Lite</h3><p>File with sample data for any host with Vega-Lite 6. Replace the rows in <code>data.values</code>.</p></div>
+<div><h3>Vega</h3><p>Already compiled. Prepared for the Vega visual Microsoft has announced for Power BI.</p></div>
+<div><h3>HTML</h3><p>One file, no network access and no eval. For websites, iframes and hosts that show HTML with script.</p></div>
+</div>
+</div>
+<div class="leiste" id="leiste">
+<div class="gruppen" id="gruppen" role="group"></div>
+<label class="f"><span data-l="de">Suche</span><span data-l="en">Search</span><input type="search" id="suche"></label>
+<label class="f"><span data-l="de">Referenz</span><span data-l="en">Reference</span><select id="referenz"><option value="">Standard</option><option>PY</option><option>PL</option><option>BU</option></select></label>
+<label class="f"><span data-l="de">Farben</span><span data-l="en">Colours</span><select id="palette"></select></label>
+<label class="f"><span data-l="de">Sprache</span><span data-l="en">Language</span><select id="sprache"><option value="de">Deutsch</option><option value="en">English</option></select></label>
+</div>
+<p id="keine" hidden></p>
+<div class="raster" id="raster"></div>
+
+<div class="unten" data-l="de">
+<section><h2>In Deneb verwenden</h2><ol>
+<li>Template herunterladen und in Power BI ein Deneb-Visual anlegen.</li>
+<li>Im Deneb-Editor „Neu aus Vorlage“ wählen und die Datei importieren.</li>
+<li>Felder zuordnen. AC, FC, PY und PL sind Measures, Periode und Kategorie sind Spalten.</li>
+<li>Oben im Code stehen die Einstellungen: <code>ckTitel1</code> bis <code>ckTitel3</code>, <code>ckBotschaft</code>, <code>ckHoeherIstBesser</code>, <code>ckEinheit</code>, <code>ckNachkomma</code>, <code>ckGut</code>, <code>ckSchlecht</code>.</li></ol>
+<p>FC ist ein eigenes Measure. Es wird dort gezeichnet, wo AC leer ist. Gibt es keinen Forecast, ordnen Sie AC noch einmal zu. Die Reihenfolge der Zeilen kommt aus der Sortierung des Visuals. Im GuV-Wasserfall und im Wasserfall über die Zeit macht ein „=“ am Namensanfang aus der Zeile eine Summe.</p></section>
+<section><h2>Welche Datei für welches Visual</h2><div class="tabrahmen"><table class="pl"><tr><th>Ziel</th><th>Datei</th><th>Stand</th></tr>
+<tr><td>Deneb 2.x in Power BI</td><td>Deneb-Template</td><td>nutzbar</td></tr>
+<tr><td>Vega-Visual von Microsoft</td><td>Vega</td><td>Laut <a href="https://roadmap.fabric.microsoft.com/?product=powerbi">Roadmap</a> öffentliche Vorschau im 1. Quartal 2027. Datenbindung und Version sind noch nicht veröffentlicht, deshalb liegen Vega und Vega-Lite bei.</td></tr>
+<tr><td>HTML-Visual von Microsoft</td><td>HTML</td><td>Von Microsoft <a href="https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/announcing-the-retirement-of-r-and-python-visuals-in-power-bi/5400748">angekündigt</a>, ohne Termin. Ob es Skripte zulässt, ist offen.</td></tr>
+<tr><td>Eigenes Visual in Real-Time-Dashboards</td><td>Prompt</td><td>Vorschau. Copilot erzeugt dort das HTML, der Prompt gibt Notation und Regeln vor.</td></tr>
+<tr><td>Webseite, iframe, Fabric App</td><td>HTML</td><td>nutzbar, Daten über <code>ChartKitchen.setData(zeilen)</code> oder <code>postMessage</code></td></tr></table></div></section>
+<section><h2>Notation</h2><p>Die Darstellung lehnt sich an die IBCS-Standards an (IBCS Association, CC BY-SA 4.0). Die Bibliothek ist ein unabhängiges Projekt der Daten-WG und nicht zertifiziert. Quelltext und fertige Vorlagen liegen im <a href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/deneb-bibliothek">Repository</a>. Charts Schritt für Schritt zusammenklicken können Sie im <a href="business-chart-builder.html">Business Chart Builder</a>.</p></section>
+</div>
+<div class="unten" data-l="en">
+<section><h2>Use it in Deneb</h2><ol>
+<li>Download the template and add a Deneb visual in Power BI.</li>
+<li>In the Deneb editor choose “New from template” and import the file.</li>
+<li>Assign your fields. AC, FC, PY and PL are measures, period and category are columns.</li>
+<li>The settings are at the top of the code: <code>ckTitel1</code> to <code>ckTitel3</code> (title lines), <code>ckBotschaft</code> (message), <code>ckHoeherIstBesser</code> (higher is better), <code>ckEinheit</code> (unit divisor), <code>ckNachkomma</code> (decimals), <code>ckGut</code> and <code>ckSchlecht</code> (colours).</li></ol>
+<p>FC is a measure of its own and is drawn where AC is empty. Without a forecast, assign AC again. Row order comes from the sort order of the visual. In the waterfalls, a name starting with “=” turns the row into a total.</p></section>
+<section><h2>Which file for which visual</h2><div class="tabrahmen"><table class="pl"><tr><th>Target</th><th>File</th><th>Status</th></tr>
+<tr><td>Deneb 2.x in Power BI</td><td>Deneb template</td><td>ready</td></tr>
+<tr><td>Microsoft’s Vega visual</td><td>Vega</td><td>Public preview in Q1 2027 according to the <a href="https://roadmap.fabric.microsoft.com/?product=powerbi">roadmap</a>. Data binding and version are not published yet, which is why both Vega and Vega-Lite are included.</td></tr>
+<tr><td>Microsoft’s HTML visual</td><td>HTML</td><td><a href="https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/announcing-the-retirement-of-r-and-python-visuals-in-power-bi/5400748">Announced</a> by Microsoft without a date. Whether it allows scripts is open.</td></tr>
+<tr><td>Custom visual in Real-Time Dashboards</td><td>Prompt</td><td>Preview. Copilot writes the HTML there, the prompt sets notation and rules.</td></tr>
+<tr><td>Website, iframe, Fabric App</td><td>HTML</td><td>ready, data via <code>ChartKitchen.setData(rows)</code> or <code>postMessage</code></td></tr></table></div></section>
+<section><h2>Notation</h2><p>The design follows the ideas of the IBCS standards (IBCS Association, CC BY-SA 4.0). This library is an independent Daten-WG project and not certified. Source and ready-made templates are in the <a href="https://github.com/Losveratos/PowerBI-Kitchen-/tree/main/deneb-bibliothek">repository</a>. To put charts together step by step, use the <a href="business-chart-builder.html">Business Chart Builder</a>.</p></section>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dtitel">
+<div class="dkopf"><h2 id="dtitel" style="margin:0"></h2><button id="zu" type="button"></button></div>
+<div class="dkoerper">
+<div class="buehne"><div class="groessen" id="groessen"></div><div id="gross"></div></div>
+<form class="seite" id="form" onsubmit="return false">
+<button class="haupt" type="button" data-aus="deneb"></button>
+<div class="paar"><button type="button" data-aus="html">HTML</button><button type="button" data-aus="vl">Vega-Lite</button><button type="button" data-aus="vg">Vega</button><button type="button" data-aus="prompt">Prompt</button></div>
+<label class="z"><span data-t="t1"></span><input type="text" name="titel1"></label>
+<label class="z"><span data-t="t2"></span><input type="text" name="titel2"></label>
+<label class="z"><span data-t="t3"></span><input type="text" name="titel3"></label>
+<label class="z"><span data-t="bot"></span><input type="text" name="botschaft"></label>
+<div class="paar">
+<label class="z"><span data-t="pol"></span><select name="hoeherIstBesser"><option value="1"></option><option value=""></option></select></label>
+<label class="z"><span data-t="ref"></span><select name="referenz"><option>PY</option><option>PL</option><option>BU</option></select></label>
+<label class="z"><span data-t="ein"></span><select name="einheit"><option value="0"></option><option value="1">1</option><option value="1000">1.000</option><option value="1000000">1 Mio</option></select></label>
+<label class="z"><span data-t="dez"></span><select name="nachkomma"><option value="-1"></option><option>0</option><option>1</option><option>2</option></select></label>
+</div>
+<label class="z"><span data-t="dat"></span><textarea id="daten" spellcheck="false"></textarea></label>
+<p id="meldung" role="status"></p>
+<button type="button" id="muster"></button>
+</form>
+</div>
+</dialog>
+<div id="tip" popover="manual"></div><div class="toast" id="toast" role="status" popover="manual"></div>
+
+<script src="assets/js/vendor/vega-6.4.0.min.js"></script>
+<script src="assets/js/vendor/vega-lite-6.4.3.min.js"></script>
+<script src="assets/js/vendor/vega-interpreter-2.3.6.js"></script>
+<script src="deneb-bibliothek/src/kern.js"></script>
+<script src="deneb-bibliothek/src/typen/zeit.js"></script>
+<script src="deneb-bibliothek/src/typen/struktur.js"></script>
+<script src="deneb-bibliothek/src/typen/zeit2.js"></script>
+<script src="deneb-bibliothek/src/typen/serien.js"></script>
+<script src="deneb-bibliothek/src/typen/kpi.js"></script>
+<script src="deneb-bibliothek/src/typen/weitere.js"></script>
+<script src="deneb-bibliothek/src/ausgabe.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), TX={
+ de:{alle:'Alle',zeit:'Zeit',struktur:'Struktur',serien:'Serien',kpi:'KPI',weitere:'Weitere',deneb:'Deneb-Template laden',code:'Code',zu:'Schließen',t1:'Titel, Zeile 1 (wer)',t2:'Titel, Zeile 2 (was)',t3:'Titel, Zeile 3 (wann)',bot:'Botschaft (optional)',pol:'Höhere Werte sind',ref:'Referenz',ein:'Einheit teilen durch',dez:'Nachkommastellen',dat:'Daten (aus Excel einfügen, erste Zeile sind die Feldnamen)',muster:'Beispieldaten zurückholen',gut:'gut',schlecht:'schlecht',auto:'automatisch',gross:'Größe',oeffnen:'groß öffnen, eigene Daten',kopiert:'in die Zwischenablage kopiert',geladen:'heruntergeladen',keine:'Kein Typ passt zu dieser Suche.',zeilen:'Zeilen übernommen',fehlt:'Diese Spalten fehlen: ',leer:'Bitte eine Kopfzeile und mindestens eine Datenzeile einfügen.',zahl:'Diese Werte sind keine Zahl: ',pal:{standard:'Teal und Rot',klassisch:'Grün und Rot',barrierearm:'Blau und Orange'}},
+ en:{alle:'All',zeit:'Time',struktur:'Structure',serien:'Series',kpi:'KPI',weitere:'More',deneb:'Download Deneb template',code:'Code',zu:'Close',t1:'Title, line 1 (who)',t2:'Title, line 2 (what)',t3:'Title, line 3 (when)',bot:'Message (optional)',pol:'Higher values are',ref:'Reference',ein:'Divide units by',dez:'Decimals',dat:'Data (paste from Excel, first row holds the field names)',muster:'Restore sample data',gut:'good',schlecht:'bad',auto:'automatic',gross:'Size',oeffnen:'open large, use your own data',kopiert:'copied to clipboard',geladen:'downloaded',keine:'No type matches this search.',zeilen:'rows loaded',fehlt:'These columns are missing: ',leer:'Please paste a header row and at least one data row.',zahl:'These values are not numbers: ',pal:{standard:'Teal and red',klassisch:'Green and red',barrierearm:'Blue and orange'}}};
+let sp=new URLSearchParams(location.search).get('lang')==='en'?'en':'de', gruppe='alle', offen=null, daten=null, grossAnsicht=null; const ansichten=new Map(), t=k=>TX[sp][k];
+const tip=$('#tip'), toast=$('#toast'); let tm;
+function sag(s){ toast.textContent=s; toast.showPopover(); clearTimeout(tm); tm=setTimeout(()=>toast.hidePopover(),2200); }
+function tipp(h,e,i,w){ if(!w||typeof w!=='object'){ if(tip.matches(':popover-open')) tip.hidePopover(); return; } tip.textContent=''; for(const k in w){ if(w[k]===''||w[k]==null) continue; const z=document.createElement('div'),b=document.createElement('b'); z.textContent=k+' '; b.textContent=w[k]; z.append(b); tip.append(z); } if(tip.matches(':popover-open')) tip.hidePopover(); tip.showPopover(); const r=tip.getBoundingClientRect(); tip.style.left=Math.max(0,Math.min(innerWidth-r.width-4,e.clientX+12))+'px'; tip.style.top=Math.max(0,Math.min(innerHeight-r.height-4,e.clientY+12))+'px'; }
+function optionen(id){ const d=CKD.TYPEN[id], o=Object.assign({},d.demo,{sprache:sp,palette:$('#palette').value||'standard'}), r=$('#referenz').value; if(r&&d.vorgabe.referenz&&id!=='tornado'){ o.referenz=r; if(d.vorgabe.referenz2) o.referenz2=r==='PY'?'PL':'PY'; } return o; }
+async function zeichne(ort,id,o,rows){ const v=new vega.View(vega.parse(CKD.vega(id,o,vegaLite,rows),null,{ast:true}),{expr:vega.expressionInterpreter,renderer:'svg',container:ort,logLevel:vega.Error}); v.tooltip(tipp); v.signal('width',ort.clientWidth).signal('height',ort.clientHeight); await v.runAsync(); return v; }
+const seh=new IntersectionObserver(l=>l.forEach(async e=>{ if(!e.isIntersecting) return; seh.unobserve(e.target); const id=e.target.dataset.id; ansichten.set(id,await zeichne(e.target,id,optionen(id))); }),{rootMargin:'300px'});
+const groesser=new ResizeObserver(l=>l.forEach(e=>{ const v=e.target.id==='gross'?grossAnsicht:ansichten.get(e.target.dataset.id), w=e.target.clientWidth,h=e.target.clientHeight; if(v&&w&&h) v.signal('width',w).signal('height',h).runAsync(); }));
+const el=(n,a,...k)=>{ const e=document.createElement(n); for(const i in a) i==='on'?e.addEventListener('click',a.on):i in e?e[i]=a[i]:e.setAttribute(i,a[i]); e.append(...k); return e; };
+function karten(){
+  for(const v of ansichten.values()) v.finalize(); ansichten.clear(); seh.disconnect(); groesser.disconnect(); const R=$('#raster'); R.textContent='';
+  for(const id of CKD.REIHE){ const d=CKD.TYPEN[id], b=el('button',{type:'button',className:'bild',on:()=>oeffne(id)}); b.dataset.id=id; b.setAttribute('aria-label',d.name[sp]+', '+t('oeffnen'));
+    const k=el('article',{className:'karte'},b,el('div',{className:'txt'},el('h3',{textContent:d.name[sp]}),el('p',{textContent:d.info[sp]}),el('div',{className:'felder',textContent:CKD.felder(id,optionen(id)).map(f=>f.name).join(' · ')}),
+      el('div',{className:'kn'},el('button',{type:'button',className:'haupt',textContent:t('deneb'),on:()=>ausgabe('deneb',id,optionen(id))}),el('div',{className:'neben'},...[['HTML','html'],['Vega-Lite','vl'],['Vega','vg'],['Prompt','prompt']].map(([n,a])=>el('button',{type:'button',textContent:n,on:()=>ausgabe(a,id,optionen(id))}))))));
+    k.dataset.gruppe=d.gruppe; k.dataset.such=(id+' '+d.name.de+' '+d.name.en+' '+d.info[sp]).toLowerCase(); k.id='typ-'+id; R.append(k); seh.observe(b); groesser.observe(b); }
+  groesser.observe($('#gross')); filtern();
+}
+function filtern(){ const q=$('#suche').value.trim().toLowerCase(); let n=0; document.querySelectorAll('.karte').forEach(k=>{ k.hidden=!((gruppe==='alle'||k.dataset.gruppe===gruppe)&&(!q||k.dataset.such.includes(q))); if(!k.hidden) n++; }); $('#keine').hidden=n>0; $('#keine').textContent=t('keine'); document.querySelectorAll('#gruppen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===gruppe)); }
+let libs=null; async function bibliotheken(){ if(!libs){ const h=async u=>{ const r=await fetch(u); if(!r.ok) throw new Error(u+' '+r.status); return r.text(); }; const [v,i]=await Promise.all([h('assets/js/vendor/vega-6.4.0.min.js'),h('assets/js/vendor/vega-interpreter-2.3.6.js')]); libs={vega:v,interpreter:i,vegaLite}; } return libs; }
+function lade(name,text,typ){ const a=el('a',{href:URL.createObjectURL(new Blob([text],{type:typ})),download:name}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); sag(name+' '+t('geladen')); }
+async function ausgabe(art,id,o,rows){ const n='chartkitchen-'+id+(sp==='en'?'-en':''), j=x=>JSON.stringify(x,null,1);
+  try{ if(art==='deneb') lade(n+'.deneb.json',j(CKD.denebTemplate(id,o)),'application/json'); if(art==='vl') lade(n+'.vl.json',j(CKD.vegaLite(id,o,rows)),'application/json'); if(art==='vg') lade(n+'.vg.json',j(CKD.vega(id,o,vegaLite,rows)),'application/json'); if(art==='html') lade(n+'.html',CKD.html(id,o,await bibliotheken(),rows),'text/html');
+    if(art==='prompt'){ await navigator.clipboard.writeText(CKD.prompt(id,o)); sag('Prompt '+t('kopiert')); } }catch(e){ sag(String(e.message||e)); } }
+/* --- Großansicht --- */
+const form=$('#form'), G=[[240,120],[320,200],[640,360],[900,506],[1280,720],[420,640]];
+function dlgOpt(){ const o=optionen(offen), f=form.elements; for(const k of ['titel1','titel2','titel3','botschaft']) o[k]=f[k].value; o.hoeherIstBesser=!!f.hoeherIstBesser.value; o.einheit=+f.einheit.value; o.nachkomma=+f.nachkomma.value; const v=CKD.TYPEN[offen].vorgabe; if(v.referenz&&offen!=='tornado'){ o.referenz=f.referenz.value; if(v.referenz2) o.referenz2=o.referenz==='PY'?'PL':'PY'; } return o; }
+const tsv=rows=>{ const s=Object.keys(rows[0]); return [s.join('\t')].concat(rows.map(z=>s.map(k=>z[k]==null?'':typeof z[k]==='number'&&sp==='de'?String(z[k]).replace('.',','):String(z[k]).replace('T00:00:00','')).join('\t'))).join('\n'); };
+/* Zahlen in deutscher und englischer Schreibweise */
+function zahl(x){ let s=String(x).trim().replace(/[\s\u00a0\u202f'’]/g,'').replace('−','-').replace(/%$/,''); if(s==='') return null; const k=s.lastIndexOf(','), p=s.lastIndexOf('.'); if(k>=0&&p>=0) s=k>p?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,''); else if(k>=0) s=/^-?\d{1,3}(,\d{3})+$/.test(s)&&sp==='en'?s.replace(/,/g,''):s.replace(',','.'); else if(p>=0&&sp==='de'&&/^-?\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,''); return s!==''&&isFinite(+s)?+s:undefined; }
+function datum(x){ const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(x.trim()); return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}T00:00:00`:/^\d{4}-\d{2}-\d{2}$/.test(x.trim())?x.trim()+'T00:00:00':x.trim(); }
+function lies(text,fl){ const z=text.replace(/\r/g,'').split('\n').filter(l=>l.trim()!==''); if(z.length<2) throw new Error(t('leer')); const tr=z[0].includes('\t')?'\t':z[0].includes(';')?';':'\t', kopf=z[0].split(tr).map(s=>s.trim()), fehlt=fl.filter(f=>!kopf.includes(f.name)); if(fehlt.length) throw new Error(t('fehlt')+fehlt.map(f=>f.name).join(', ')); const falsch=[];
+  const rows=z.slice(1).map(l=>{ const c=l.split(tr), r={}; fl.forEach(f=>{ const x=c[kopf.indexOf(f.name)]??''; if(f.typ==='numeric'){ const n=zahl(x); if(n===undefined) falsch.push(x.trim()); r[f.name]=n??null; } else r[f.name]=f.typ==='dateTime'?datum(x):x.trim(); }); return r; }); if(falsch.length) throw new Error(t('zahl')+falsch.slice(0,4).join(', ')); return rows; }
+let lauf=0; async function neu(){ const id=offen, nr=++lauf, o=dlgOpt(), m=$('#meldung'); try{ daten=lies($('#daten').value,CKD.felder(id,o)); m.className=''; m.textContent=daten.length+' '+t('zeilen'); }catch(e){ m.className='fehler'; m.textContent=e.message; return; }
+  const alt=grossAnsicht; grossAnsicht=null; if(alt) alt.finalize(); const ort=$('#gross'); ort.textContent=''; const v=await zeichne(ort,id,o,daten); if(nr!==lauf){ v.finalize(); return; } grossAnsicht=v; }
+function oeffne(id){ offen=id; const o=CKD.optionen(id,optionen(id)), f=form.elements; $('#dtitel').textContent=CKD.TYPEN[id].name[sp]; for(const k of ['titel1','titel2','titel3']) f[k].value=o[k]; f.botschaft.value=''; f.hoeherIstBesser.value='1'; f.einheit.value='0'; f.nachkomma.value='-1'; f.referenz.value=o.referenz||'PY'; f.referenz.closest('label').hidden=!CKD.TYPEN[id].vorgabe.referenz||id==='tornado'; $('#daten').value=tsv(CKD.beispiel(id,optionen(id))); $('#dlg').showModal(); neu(); history.replaceState(null,'','#'+id); }
+$('#dlg').addEventListener('close',()=>{ lauf++; if(grossAnsicht) grossAnsicht.finalize(); grossAnsicht=null; $('#gross').textContent=''; const a=offen; offen=null; history.replaceState(null,'',location.pathname+location.search); document.querySelector(`[data-id="${a}"]`)?.focus(); });
+$('#zu').addEventListener('click',()=>$('#dlg').close()); let warte; form.addEventListener('input',()=>{ clearTimeout(warte); warte=setTimeout(neu,250); });
+form.elements.referenz.addEventListener('change',()=>{ const o=dlgOpt(); for(const k of ['titel1','titel2','titel3']) delete o[k]; form.elements.titel3.value=CKD.optionen(offen,o).titel3; $('#daten').value=tsv(CKD.beispiel(offen,o)); });
+$('#muster').addEventListener('click',()=>{ $('#daten').value=tsv(CKD.beispiel(offen,dlgOpt())); neu(); });
+form.querySelectorAll('[data-aus]').forEach(b=>b.addEventListener('click',()=>ausgabe(b.dataset.aus,offen,dlgOpt(),daten)));
+function sprache(){ document.documentElement.lang=sp; $('#sprache').value=sp; const p=$('#palette'), w=p.value||'standard'; p.textContent=''; for(const k in t('pal')) p.append(new Option(t('pal')[k],k)); p.value=w; $('#zu').textContent=t('zu'); form.querySelector('[data-aus=deneb]').textContent=t('deneb'); $('#muster').textContent=t('muster'); form.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  const f=form.elements; f.hoeherIstBesser.options[0].text=t('gut'); f.hoeherIstBesser.options[1].text=t('schlecht'); f.einheit.options[0].text=t('auto'); f.nachkomma.options[0].text=t('auto');
+  $('#gruppen').replaceChildren(...['alle','zeit','struktur','serien','kpi','weitere'].map(g=>{ const b=el('button',{type:'button',textContent:t(g),on:()=>{ gruppe=g; filtern(); }}); b.dataset.g=g; return b; }));
+  $('#groessen').replaceChildren(t('gross')+':',...G.map(([w,h])=>el('button',{type:'button',textContent:w+' × '+h,on:()=>{ $('#gross').style.maxWidth='none'; $('#gross').style.width=w+'px'; $('#gross').style.height=h+'px'; }}))); document.querySelectorAll('.anzahl').forEach(e=>e.textContent=CKD.REIHE.length); karten(); }
+$('#sprache').addEventListener('change',e=>{ sp=e.target.value; const u=new URL(location); sp==='en'?u.searchParams.set('lang','en'):u.searchParams.delete('lang'); history.replaceState(null,'',u); sprache(); });
+$('#referenz').addEventListener('change',karten); $('#palette').addEventListener('change',karten); $('#suche').addEventListener('input',filtern);
+sprache(); const h=location.hash.slice(1); if(CKD.TYPEN[h]) oeffne(h);
+})();
+</script>
+
+</body>
+</html>

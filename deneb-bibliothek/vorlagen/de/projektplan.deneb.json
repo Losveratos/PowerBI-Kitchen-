@@ -1,0 +1,1399 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "description": "ChartKitchen für Deneb · Projektplan (Gantt) · Notation angelehnt an IBCS (unabhängig, nicht zertifiziert) · datenwgknowledgekitchen.com",
+ "width": "container",
+ "height": "container",
+ "padding": 0,
+ "autosize": {
+  "type": "fit",
+  "contains": "padding"
+ },
+ "background": "#FFFFFF",
+ "params": [
+  {
+   "name": "ckTitel1",
+   "value": "DataKitchen Inc."
+  },
+  {
+   "name": "ckTitel2",
+   "value": "Einführung Berichtswesen"
+  },
+  {
+   "name": "ckTitel3",
+   "value": "2026, Stand 06.07.2026"
+  },
+  {
+   "name": "ckBotschaft",
+   "value": ""
+  },
+  {
+   "name": "ckHoeherIstBesser",
+   "value": true
+  },
+  {
+   "name": "ckGut",
+   "value": "#1E8F9E"
+  },
+  {
+   "name": "ckSchlecht",
+   "value": "#D64541"
+  },
+  {
+   "name": "ckNachkomma",
+   "value": -1
+  },
+  {
+   "name": "ckEinheit",
+   "value": 0
+  },
+  {
+   "name": "ckSchriftfaktor",
+   "value": 1
+  },
+  {
+   "name": "ckF",
+   "expr": "clamp(sqrt(width*height)/44, 9, 17)*ckSchriftfaktor"
+  },
+  {
+   "name": "ckP",
+   "expr": "ckF*0.7"
+  },
+  {
+   "name": "ckTitelStufe",
+   "expr": "height < ckF*9 ? 0 : height < ckF*17 ? 1 : 3"
+  },
+  {
+   "name": "ckTitelZeilen",
+   "expr": "ckTitelStufe === 0 ? 0 : ckTitelStufe === 1 ? (ckTitel2 !== \"\" || ckTitel1 !== \"\" ? 1 : 0) : (ckTitel1 !== \"\" ? 1 : 0) + (ckTitel2 !== \"\" ? 1 : 0) + (ckTitel3 !== \"\" ? 1 : 0)"
+  },
+  {
+   "name": "ckBotschaftH",
+   "expr": "ckBotschaft !== \"\" && ckTitelStufe === 3 ? ckF*1.75 : 0"
+  },
+  {
+   "name": "ckO",
+   "expr": "ckP + ckBotschaftH + ckTitelZeilen*ckF*1.32 + (ckTitelZeilen > 0 ? ckF*0.55 : 0)"
+  },
+  {
+   "name": "ckStichtag",
+   "value": ""
+  },
+  {
+   "name": "ckLegende",
+   "value": true
+  },
+  {
+   "name": "ckLegendeSichtbar",
+   "expr": "ckLegende && ckTitelStufe === 3 && width-2*ckP > ckF*(18.75+0.56*length(ckTitel3))"
+  }
+ ],
+ "data": {
+  "name": "dataset"
+ },
+ "transform": [
+  {
+   "calculate": "isDate(datum[\"__dataset.1__\"]) ? timeFormat(datum[\"__dataset.1__\"], '%b %y') : isValid(datum[\"__dataset.1__\"]) ? toString(datum[\"__dataset.1__\"]) : ''",
+   "as": "_k"
+  },
+  {
+   "calculate": "isDate(datum[\"__dataset.0__\"]) ? timeFormat(datum[\"__dataset.0__\"], '%b %y') : isValid(datum[\"__dataset.0__\"]) ? toString(datum[\"__dataset.0__\"]) : ''",
+   "as": "_g"
+  },
+  {
+   "calculate": "isValid(datum[\"__dataset.2__\"]) ? time(toDate(datum[\"__dataset.2__\"])) : null",
+   "as": "_a"
+  },
+  {
+   "calculate": "isValid(datum[\"__dataset.3__\"]) ? time(toDate(datum[\"__dataset.3__\"])) : null",
+   "as": "_b"
+  },
+  {
+   "calculate": "isValid(datum[\"__dataset.4__\"]) && datum[\"__dataset.4__\"] !== '' && isFinite(toNumber(datum[\"__dataset.4__\"])) ? toNumber(datum[\"__dataset.4__\"]) : null",
+   "as": "_f"
+  },
+  {
+   "filter": "isValid(datum._a) && isValid(datum._b)"
+  },
+  {
+   "calculate": "isValid(datum._f) ? clamp(datum._f > 1.0001 ? datum._f/100 : datum._f, 0, 1) : 0",
+   "as": "_f_v2"
+  },
+  {
+   "calculate": "datum._b <= datum._a",
+   "as": "_ms"
+  },
+  {
+   "window": [
+    {
+     "op": "row_number",
+     "as": "_q"
+    }
+   ]
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "min",
+     "field": "_q",
+     "as": "_gq"
+    },
+    {
+     "op": "min",
+     "field": "_a",
+     "as": "_ga"
+    },
+    {
+     "op": "max",
+     "field": "_b",
+     "as": "_gb"
+    }
+   ],
+   "groupby": [
+    "_g"
+   ]
+  },
+  {
+   "calculate": "isValid(datum._gq) ? datum._gq : 0",
+   "as": "_gq_v2"
+  },
+  {
+   "calculate": "isValid(datum._ga) ? datum._ga : 0",
+   "as": "_ga_v2"
+  },
+  {
+   "calculate": "isValid(datum._gb) ? datum._gb : 0",
+   "as": "_gb_v2"
+  },
+  {
+   "calculate": "datum._q === datum._gq_v2 ? [0,1] : [1]",
+   "as": "_em"
+  },
+  {
+   "flatten": [
+    "_em"
+   ],
+   "as": [
+    "_e"
+   ]
+  },
+  {
+   "window": [
+    {
+     "op": "row_number",
+     "as": "_i"
+    }
+   ],
+   "sort": [
+    {
+     "field": "_gq_v2"
+    },
+    {
+     "field": "_e"
+    },
+    {
+     "field": "_q"
+    }
+   ]
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "count",
+     "as": "_n"
+    }
+   ]
+  },
+  {
+   "calculate": "ckO+ckF*1.7",
+   "as": "_oT"
+  },
+  {
+   "calculate": "max(1, floor((height-ckP-datum._oT)/(ckF*1.25)))",
+   "as": "_m"
+  },
+  {
+   "filter": "datum._n <= datum._m || datum._e === 0"
+  },
+  {
+   "window": [
+    {
+     "op": "row_number",
+     "as": "_i_v2"
+    }
+   ],
+   "sort": [
+    {
+     "field": "_gq_v2"
+    },
+    {
+     "field": "_e"
+    },
+    {
+     "field": "_q"
+    }
+   ]
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "count",
+     "as": "_n_v2"
+    }
+   ]
+  },
+  {
+   "filter": "datum._i_v2 <= datum._m"
+  },
+  {
+   "calculate": "min(datum._n_v2, datum._m)",
+   "as": "_n_v3"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "min",
+     "field": "_ga_v2",
+     "as": "_t0"
+    },
+    {
+     "op": "max",
+     "field": "_gb_v2",
+     "as": "_t1"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._t0) ? datum._t0 : 0",
+   "as": "_t0_v2"
+  },
+  {
+   "calculate": "isValid(datum._t1) ? datum._t1 : 0",
+   "as": "_t1_v2"
+  },
+  {
+   "calculate": "datum._e === 0 ? length(datum._g)*1.08 : length(datum._k)+1.6",
+   "as": "_kl"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "max",
+     "field": "_kl",
+     "as": "_klm"
+    }
+   ]
+  },
+  {
+   "calculate": "isValid(datum._klm) ? datum._klm : 0",
+   "as": "_klm_v2"
+  },
+  {
+   "calculate": "ckP+min(datum._klm_v2*ckF*0.57+ckF*0.8, width*0.38)",
+   "as": "_X0"
+  },
+  {
+   "calculate": "(width-ckP*1.6-datum._X0)/max(1, datum._t1_v2-datum._t0_v2)",
+   "as": "_u"
+  },
+  {
+   "calculate": "min((height-ckP-datum._oT)/datum._n_v3, ckF*4)",
+   "as": "_rh"
+  },
+  {
+   "calculate": "datum._oT+(datum._i_v2-0.5)*datum._rh",
+   "as": "_y"
+  },
+  {
+   "calculate": "datum._rh*(datum._e === 0 ? 0.2 : 0.56)",
+   "as": "_bh"
+  },
+  {
+   "calculate": "datum._e === 0 ? datum._ga_v2 : datum._a",
+   "as": "_a_v2"
+  },
+  {
+   "calculate": "datum._e === 0 ? datum._gb_v2 : datum._b",
+   "as": "_b_v2"
+  },
+  {
+   "calculate": "datum._X0+(datum._a_v2-datum._t0_v2)*datum._u",
+   "as": "_xa"
+  },
+  {
+   "calculate": "datum._X0+(datum._b_v2-datum._t0_v2)*datum._u",
+   "as": "_xb"
+  },
+  {
+   "calculate": "ckStichtag === '' ? now() : time(toDate(ckStichtag))",
+   "as": "_h"
+  },
+  {
+   "calculate": "datum._e === 1 && !datum._ms && datum._f_v2 < 1 && datum._b_v2 < datum._h || datum._e === 1 && datum._ms && datum._f_v2 < 1 && datum._a_v2 < datum._h",
+   "as": "_spaet"
+  },
+  {
+   "calculate": "datum._e === 0 ? datum._g : datum._k",
+   "as": "_tt0"
+  },
+  {
+   "calculate": "(isValid(datum._a_v2) ? timeFormat(datum._a_v2, '%d.%m.%Y') : '')",
+   "as": "_tt1"
+  },
+  {
+   "calculate": "(isValid(datum._b_v2) ? timeFormat(datum._b_v2, '%d.%m.%Y') : '')",
+   "as": "_tt2"
+  },
+  {
+   "calculate": "isValid(datum._f_v2*100) ? join(split(join(split(join(split(format(datum._f_v2*100, '+,.1f'), ','), '~'), '.'), ','), '~'), '.')+' %' : ''",
+   "as": "_tt3"
+  }
+ ],
+ "layer": [
+  {
+   "transform": [
+    {
+     "filter": "datum._i_v2 === 1"
+    },
+    {
+     "calculate": "(datum._t1_v2-datum._t0_v2)*datum._u/max(1, (datum._t1_v2-datum._t0_v2)/2629800000)",
+     "as": "_mw"
+    },
+    {
+     "calculate": "timeSequence('month', datetime(year(datum._t0_v2), month(datum._t0_v2), 1), datum._t1_v2+1)",
+     "as": "_t"
+    },
+    {
+     "flatten": [
+      "_t"
+     ]
+    },
+    {
+     "calculate": "max(1, ceil(ckF*3/datum._mw))",
+     "as": "_js"
+    },
+    {
+     "filter": "(month(datum._t)+12*year(datum._t)) % (datum._js > 6 ? 12 : datum._js > 4 ? 6 : datum._js) === 0"
+    },
+    {
+     "calculate": "datum._X0+(max(time(datum._t), datum._t0_v2)-datum._t0_v2)*datum._u",
+     "as": "_xt"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xt"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xt"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._oT-ckF*0.3"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._oT+datum._n_v3*datum._rh"
+     }
+    },
+    "stroke": {
+     "value": "#E3E3E3"
+    },
+    "strokeWidth": {
+     "value": 1
+    }
+   },
+   "name": "monate"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i_v2 === 1"
+    },
+    {
+     "calculate": "(datum._t1_v2-datum._t0_v2)*datum._u/max(1, (datum._t1_v2-datum._t0_v2)/2629800000)",
+     "as": "_mw"
+    },
+    {
+     "calculate": "timeSequence('month', datetime(year(datum._t0_v2), month(datum._t0_v2), 1), datum._t1_v2+1)",
+     "as": "_t"
+    },
+    {
+     "flatten": [
+      "_t"
+     ]
+    },
+    {
+     "calculate": "max(1, ceil(ckF*3/datum._mw))",
+     "as": "_js"
+    },
+    {
+     "filter": "(month(datum._t)+12*year(datum._t)) % (datum._js > 6 ? 12 : datum._js > 4 ? 6 : datum._js) === 0"
+    },
+    {
+     "calculate": "datum._X0+(max(time(datum._t), datum._t0_v2)-datum._t0_v2)*datum._u",
+     "as": "_xt"
+    },
+    {
+     "filter": "width-ckP-datum._xt > ckF*2"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xt+ckF*0.15"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckO+ckF*0.7"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "split(\"Jan,Feb,Mrz,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez\", ',')[month(datum._t)]+(month(datum._t) === 0 ? \" '\"+slice(toString(year(datum._t)), 2) : '')"
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "monate_2"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._e === 0"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xa"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xb"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y-datum._bh/2"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y+datum._bh/2"
+     }
+    },
+    "fill": {
+     "value": "#404040"
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Vorgang"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "Beginn"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "Ende"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "Fertig"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum.__selected__ === 'off'",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "phase"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._e === 1 && !datum._ms"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xa"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xb"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y-datum._bh/2"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y+datum._bh/2"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": {
+      "expr": "datum._spaet ? ckSchlecht : \"#404040\""
+     }
+    },
+    "strokeWidth": {
+     "value": 1.2
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Vorgang"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "Beginn"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "Ende"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "Fertig"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum.__selected__ === 'off'",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "vorgang"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._e === 1 && !datum._ms && datum._f_v2 > 0"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xa"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._xa+(datum._xb-datum._xa)*datum._f_v2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y-datum._bh/2"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._y+datum._bh/2"
+     }
+    },
+    "fill": {
+     "value": "#404040"
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Vorgang"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "Beginn"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "Ende"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "Fertig"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum.__selected__ === 'off'",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "fertig"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._e === 1 && datum._ms"
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "filled": false,
+    "clip": true
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._xa"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y"
+     }
+    },
+    "size": {
+     "value": {
+      "expr": "pow(min(datum._rh*0.7, ckF*1.2), 2)"
+     }
+    },
+    "shape": {
+     "value": "diamond"
+    },
+    "fill": {
+     "value": {
+      "expr": "datum._spaet ? ckSchlecht : datum._f_v2 >= 1 ? \"#404040\" : \"#FFFFFF\""
+     }
+    },
+    "stroke": {
+     "value": {
+      "expr": "datum._spaet ? ckSchlecht : \"#404040\""
+     }
+    },
+    "strokeWidth": {
+     "value": 1.2
+    },
+    "tooltip": [
+     {
+      "field": "_tt0",
+      "type": "nominal",
+      "title": "Vorgang"
+     },
+     {
+      "field": "_tt1",
+      "type": "nominal",
+      "title": "Beginn"
+     },
+     {
+      "field": "_tt2",
+      "type": "nominal",
+      "title": "Ende"
+     },
+     {
+      "field": "_tt3",
+      "type": "nominal",
+      "title": "Fertig"
+     }
+    ],
+    "opacity": {
+     "condition": {
+      "test": "datum.__selected__ === 'off'",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "meilenstein"
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum._i_v2 === 1 && datum._h >= datum._t0_v2 && datum._h <= datum._t1_v2"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._X0+(datum._h-datum._t0_v2)*datum._u"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._X0+(datum._h-datum._t0_v2)*datum._u"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._oT-ckF*0.3"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._oT+datum._n_v3*datum._rh"
+     }
+    },
+    "stroke": {
+     "value": "#2F75B5"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1.5, ckF*0.15)"
+     }
+    }
+   },
+   "name": "stichtag"
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "fontWeight": {
+     "expr": "datum._e === 0 ? 'bold' : 'normal'"
+    },
+    "limit": {
+     "expr": "max(1, datum._X0-ckP-ckF*(datum._e === 1 ? 1.4 : 0.4))"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP+(datum._e === 1 ? ckF : 0)"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._y"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "datum._e === 0 ? datum._g : datum._k"
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    },
+    "opacity": {
+     "condition": {
+      "test": "datum.__selected__ === 'off'",
+      "value": 0.3
+     },
+     "value": 1
+    }
+   },
+   "name": "zeilen"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": {
+     "expr": "ckF*1.25"
+    },
+    "fontWeight": "bold",
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "ckBotschaftH > 0 ? ckBotschaft : \"\""
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "botschaft"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": {
+     "expr": "ckF*1.08"
+    },
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "ckTitelStufe === 3 ? ckTitel1 : ckTitelStufe === 1 && ckTitel2 === \"\" ? ckTitel1 : \"\""
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "titel_wer"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": {
+     "expr": "ckF*1.08"
+    },
+    "fontWeight": "bold",
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelStufe === 3 && ckTitel1 !== \"\" ? ckF*1.32 : 0)"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "ckTitelStufe >= 1 ? ckTitel2 : \"\""
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "titel_was"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "top",
+    "fontSize": {
+     "expr": "ckF*1.08"
+    },
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "ckP"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+((ckTitel1 !== \"\" ? 1 : 0)+(ckTitel2 !== \"\" ? 1 : 0))*ckF*1.32"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "ckTitelStufe === 3 ? ckTitel3 : \"\""
+     }
+    },
+    "fill": {
+     "value": "#262626"
+    }
+   },
+   "name": "titel_wann"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "rule",
+    "strokeCap": "butt",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*6.35"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "width-ckP-ckF*6.35+ckF"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1"
+     }
+    },
+    "stroke": {
+     "value": "#2F75B5"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1.8, ckF*0.22)"
+     }
+    }
+   },
+   "name": "legende"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*5.00"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"Stichtag\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "legende_2"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*11.80"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "width-ckP-ckF*11.80+ckF"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1-ckF*0.36"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1+ckF*0.36"
+     }
+    },
+    "fill": {
+     "value": "#FFFFFF"
+    },
+    "stroke": {
+     "value": "#404040"
+    },
+    "strokeWidth": {
+     "value": {
+      "expr": "max(1, ckF*0.12)"
+     }
+    }
+   },
+   "name": "legende_3"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*10.45"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"Offen\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "legende_4"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*17.85"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "width-ckP-ckF*17.85+ckF"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1-ckF*0.36"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1+ckF*0.36"
+     }
+    },
+    "fill": {
+     "value": "#404040"
+    }
+   },
+   "name": "legende_5"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "transform": [
+    {
+     "filter": "ckLegendeSichtbar"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width-ckP-ckF*16.50"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "ckP+ckBotschaftH+(ckTitelZeilen-0.5)*ckF*1.32-ckF*0.1"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "\"Fertig\""
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "legende_6"
+  },
+  {
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "center",
+    "baseline": "middle",
+    "fontSize": {
+     "expr": "ckF*1.1"
+    },
+    "limit": {
+     "expr": "max(1, width-2*ckP)"
+    },
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "width/2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "height/2"
+     }
+    },
+    "text": {
+     "value": {
+      "expr": "length(data('dataset')) === 0 ? \"Keine Daten für diese Auswahl\" : ''"
+     }
+    },
+    "fill": {
+     "value": "#6B6B6B"
+    }
+   },
+   "name": "leer"
+  }
+ ],
+ "usermeta": {
+  "deneb": {
+   "build": "2.0.1.0",
+   "metaVersion": 2,
+   "provider": "vegaLite",
+   "providerVersion": "6.4.3"
+  },
+  "information": {
+   "name": "ChartKitchen · Projektplan (Gantt)",
+   "description": "Phasen, Vorgänge, Meilensteine und Fortschritt mit Stichtag. Überfällige Vorgänge sind rot umrandet.",
+   "author": "Daten-WG Knowledge Kitchen",
+   "uuid": "dfcd0bd9-920f-456c-b72e-4d1fc1b7153d",
+   "generated": "2026-12-29T00:00:00.000Z",
+   "supportUri": "https://datenwgknowledgekitchen.com/deneb-bibliothek.html"
+  },
+  "datasets": {
+   "dataset": [
+    {
+     "key": "__dataset.0__",
+     "name": "Phase",
+     "description": "Phase oder Teilprojekt.",
+     "kind": "column",
+     "type": "text"
+    },
+    {
+     "key": "__dataset.1__",
+     "name": "Vorgang",
+     "description": "Name des Vorgangs. Beginn = Ende macht einen Meilenstein.",
+     "kind": "column",
+     "type": "text"
+    },
+    {
+     "key": "__dataset.2__",
+     "name": "Beginn",
+     "description": "Startdatum.",
+     "kind": "column",
+     "type": "dateTime"
+    },
+    {
+     "key": "__dataset.3__",
+     "name": "Ende",
+     "description": "Enddatum.",
+     "kind": "column",
+     "type": "dateTime"
+    },
+    {
+     "key": "__dataset.4__",
+     "name": "Fortschritt",
+     "description": "0 bis 1 oder 0 bis 100.",
+     "kind": "any",
+     "type": "numeric"
+    }
+   ]
+  },
+  "interactivity": {
+   "tooltip": true,
+   "contextMenu": true,
+   "contextMenuSelector": true,
+   "selection": true,
+   "selectionMode": "simple",
+   "highlight": false,
+   "dataPointLimit": 250
+  },
+  "config": "{\n  \"view\": {\n    \"stroke\": null,\n    \"cursor\": \"default\"\n  },\n  \"font\": \"Arial, Helvetica, sans-serif\",\n  \"text\": {\n    \"font\": \"Arial, Helvetica, sans-serif\"\n  }\n}"
+ }
+}

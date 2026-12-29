@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+/* Prüft die Bibliothek im echten Browser (Chromium über Playwright, global installiert genügt).
+   node deneb-bibliothek/test/pruefen.js            alles
+   node deneb-bibliothek/test/pruefen.js formate    Deneb, Vega-Lite, Vega und HTML zeichnen dasselbe Bild
+   node deneb-bibliothek/test/pruefen.js raender    Randfälle in fünf Größen
+   node deneb-bibliothek/test/pruefen.js zahlen     Beschriftungen unabhängig nachgerechnet
+   node deneb-bibliothek/test/pruefen.js schema     Aufbau der Deneb-Vorlagen
+   Zusatz: --typ saeulen,balken   --bilder ORDNER                                                          */
+const fs=require('fs'), path=require('path'), {execSync}=require('child_process'), CKD=require('../src/alle.js');
+const V=path.join(__dirname,'..','..','assets','js','vendor'), lies=f=>fs.readFileSync(path.join(V,f),'utf8');
+const arg=n=>{ const i=process.argv.indexOf('--'+n); return i<0?undefined:process.argv[i+1]; };
+const teil=['formate','raender','zahlen','schema'].filter(t=>process.argv.includes(t)), soll=t=>!teil.length||teil.includes(t);
+const ids=arg('typ')?arg('typ').split(','):CKD.REIHE, bilder=arg('bilder'); if(bilder) fs.mkdirSync(bilder,{recursive:true});
+const fehler=[], hinweise=[]; let geprueft=0; const F=(...a)=>fehler.push(a.join(' '));
+
+function playwright(){ for(const p of [process.env.PW,'playwright',path.join(execSync('npm root -g').toString().trim(),'playwright')]) try{ if(p) return require(p); }catch(e){} throw new Error('Playwright fehlt: npm i -g playwright'); }
+const w={exports:{}}, m={exports:{}}; new Function('module','exports',lies('vega-6.4.0.min.js'))(w,w.exports); new Function('module','exports','require',lies('vega-lite-6.4.3.min.js'))(m,m.exports,()=>w.exports);
+const libs={vega:lies('vega-6.4.0.min.js'),interpreter:lies('vega-interpreter-2.3.6.js'),vegaLite:m.exports};
+
+/* --- Schema der Vorlagen, Regeln aus dem Deneb-Template-Schema (metaVersion 2) --- */
+function schema(){
+  for(const id of ids) for(const sprache of ['de','en']){ geprueft++; const t=CKD.denebTemplate(id,{sprache}), u=t.usermeta, wo=id+'/'+sprache+' Schema:', s=JSON.stringify(Object.assign({},t,{usermeta:0}));
+    if(u.deneb.metaVersion!==2||u.deneb.provider!=='vegaLite') F(wo,'deneb-Block');
+    if(u.information.name.length>100||u.information.description.length>300||u.information.author.length>100) F(wo,'Textlänge');
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(u.information.uuid)) F(wo,'uuid',u.information.uuid);
+    if(u.interactivity.dataPointLimit<1||u.interactivity.dataPointLimit>250) F(wo,'dataPointLimit');
+    if(typeof u.config!=='string') F(wo,'config'); JSON.parse(u.config);
+    const namen=new Set();
+    for(const f of u.datasets.dataset){ if(!/^__[a-zA-Z0-9_]+\.\d+__$/.test(f.key)||f.key.length>30) F(wo,'key',f.key); if(!['column','measure','parameter','any'].includes(f.kind)||!['bool','text','numeric','dateTime','other'].includes(f.type)) F(wo,'Feldart',f.name); if(f.description.length>300||f.name.length>150) F(wo,'Feldtext'); if(!s.includes(f.key)) F(wo,'Platzhalter ungenutzt',f.name); if(namen.has(f.name)) F(wo,'Feldname doppelt',f.name); namen.add(f.name);
+      if(new RegExp('datum\\[\\\\"'+f.name.replace(/[^\w ]/g,'.')+'\\\\"\\]').test(s)) F(wo,'Feldname fest verdrahtet',f.name); }
+    if(/https?:\/\//.test(s.replace(/https:\/\/vega\.github\.io\/schema[^"]*/,'').replace(/https?:\/\/datenwg[^"]*/g,''))) F(wo,'fremde Adresse');
+    const ebenen=t.layer.map(l=>l.name).filter(Boolean); if(new Set(ebenen).size!==ebenen.length) F(wo,'Ebenenname doppelt');
+  }
+  const p=path.join(__dirname,'..','vorlagen'); for(const id of CKD.REIHE) for(const sp of ['de','en']){ const d=path.join(p,sp,id+'.deneb.json'); if(!fs.existsSync(d)) { F(id,sp,'Vorlage fehlt, build.js laufen lassen'); continue; } const a=JSON.parse(fs.readFileSync(d,'utf8')), b=CKD.denebTemplate(id,{sprache:sp},{stand:a.usermeta.information.generated}); if(JSON.stringify(a)!==JSON.stringify(b)) F(id,sp,'Vorlage veraltet, build.js laufen lassen'); }
+}
+
+/* --- Browser: eine Seite mit Vega; zeichnet eine Vega-Spec und misst --- */
+const SEITE='<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff}#c{position:absolute;left:0;top:0;overflow:hidden}</style><div id=c></div>';
+const messen=`window.messen=function(svg,W,H){ const o=svg.getBoundingClientRect(), T=[]; let cut=[], nan=/NaN|undefined|Infinity/.test(svg.outerHTML);
+  svg.querySelectorAll('text').forEach(e=>{ const s=e.textContent; if(!s.trim()) return; const r=e.getBoundingClientRect(); if(!r.width) return; let g=e.closest('g[class*="role-mark"]'); const q={s,l:r.left-o.left,t:r.top-o.top,r:r.right-o.left,b:r.bottom-o.top,f:parseFloat(getComputedStyle(e).fontSize),n:(g?g.getAttribute('class'):'').replace(/^.*role-mark\\s*/,'').replace(/_marks.*$/,'')}; T.push(q); if(q.l<-1.5||q.t<-1.5||q.r>W+1.5||q.b>H+1.5) cut.push(s); });
+  const ov=[]; for(let i=0;i<T.length;i++) for(let j=i+1;j<T.length;j++){ const a=T[i],d=T[j],x=Math.min(a.r,d.r)-Math.max(a.l,d.l),y=Math.min(a.b,d.b)-Math.max(a.t,d.t); if(x>2&&y>Math.min(a.f,d.f)*0.45) ov.push(a.s+' × '+d.s); }
+  const formen=[...svg.querySelectorAll('g[class*="role-mark"] path, g[class*="role-mark"] line')].map(e=>{ const r=e.getBoundingClientRect(); return [r.left-o.left,r.top-o.top,r.width,r.height].map(Math.round).join(','); });
+  return {T,cut,ov,nan,klein:T.length?Math.min(...T.map(t=>t.f)):99,sig:JSON.stringify([T.map(t=>[t.s,Math.round(t.l),Math.round(t.t)].join()).sort(),formen.sort()])}; };
+ window.zeichne=async function(spec,W,H,rows,opt){ const c=document.getElementById('c'); c.style.width=W+'px'; c.style.height=H+'px'; if(window.v) window.v.finalize(); c.textContent=''; const meld=[], L={level(){return this},error(...a){meld.push(a.map(String).join(' '));return this},warn(...a){meld.push(a.map(String).join(' '));return this},info(){return this},debug(){return this}};
+  try{ if(opt&&opt.vl) spec=vegaLite.compile(spec,{logger:L}).spec; const ip=opt&&opt.ast; window.v=new vega.View(vega.parse(spec,null,ip?{ast:true}:{}),Object.assign({renderer:'svg',container:c,logger:L},ip?{expr:vega.expressionInterpreter}:{})); if(rows) window.v.data('dataset',rows); await window.v.runAsync(); const e=messen(c.querySelector('svg'),W,H); e.meld=meld; return e; }catch(e){ return {err:String(e).slice(0,220),meld}; } };`;
+async function neueSeite(b){ const k0=await b.newContext({viewport:{width:1300,height:820}}), p=await k0.newPage(); await p.setContent(SEITE); for(const k of [libs.vega,lies('vega-lite-6.4.3.min.js'),libs.interpreter,messen]) await p.addScriptTag({content:k}); return p; }
+async function parallel(b,liste,arbeit,n=6){ const q=liste.slice(); await Promise.all(Array.from({length:Math.min(n,q.length)},async()=>{ const p=await neueSeite(b); let x; while((x=q.shift())!==undefined) await arbeit(p,x); await p.context().close(); })); }
+const demo=id=>Object.assign({},CKD.TYPEN[id].demo);
+
+/* --- Alle vier Ausgaben, gleiches Bild. Verglichen wird ohne Reihenfolge: nach einer Größenänderung hängt Vega neu
+   sichtbare Marken hinten an, das Bild ist dasselbe --- */
+/* Feldnamen wie sie Deneb liefert: Leerzeichen, Umlaute, Hochkomma, Prozent, Klammern */
+const boese=n=>`Kenn'zahl ${n} (%) & Größe`;
+function alsDeneb(id,o){ const t=CKD.denebTemplate(id,o); let s=JSON.stringify(t); const fl=t.usermeta.datasets.dataset; fl.forEach(f=>{ s=s.split(f.key).join(JSON.stringify(boese(f.name)).slice(1,-1)); }); const sp=JSON.parse(s); sp.config=JSON.parse(sp.usermeta.config); delete sp.usermeta;
+  const rows=CKD.beispiel(id,o).map((z,i)=>{ const q={__row__:i,__selected__:'neutral'}; fl.forEach(f=>q[boese(f.name)]=z[f.name]); return q; }); return {sp,rows}; }
+const abstand=(a,b)=>{ const x=JSON.parse(a).flat(), y=JSON.parse(b).flat(), n=x.filter(z=>!y.includes(z)), m=y.filter(z=>!x.includes(z)); return `${n.length}/${m.length} von ${y.length}, z. B. ${n.slice(0,3).join(' | ')} statt ${m.slice(0,3).join(' | ')}`; };
+async function formate(b){
+  const GR=[[240,130],[640,360],[1280,720]];
+  await parallel(b,ids,async(p,id)=>{ const o=demo(id), d=alsDeneb(id,o), vl=CKD.vegaLite(id,o), vg=JSON.parse(JSON.stringify(CKD.vega(id,o,libs.vegaLite))), htm=CKD.html(id,o,libs), hp=await p.context().newPage(), hm=[]; hp.on('console',x=>hm.push(x.text())); hp.on('pageerror',x=>hm.push(String(x)));
+    for(const [W,H] of GR){ geprueft+=4; const e={}; e.deneb=await p.evaluate(([s,W,H,r])=>zeichne(s,W,H,r,{vl:true}),[d.sp,W,H,d.rows]); e.vegalite=await p.evaluate(([s,W,H])=>zeichne(s,W,H,null,{vl:true,ast:true}),[vl,W,H]); e.vega=await p.evaluate(([s,W,H])=>zeichne(s,W,H,null,{}),[vg,W,H]);
+      await hp.setViewportSize({width:W,height:H}); if(W===GR[0][0]){ await hp.route('http://ck.test/*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:htm})); await hp.goto('http://ck.test/'+id+'.html'); } await hp.waitForTimeout(180); await hp.addScriptTag({content:messen}).catch(()=>{});
+      e.html=await hp.evaluate(([k,W,H])=>{ if(!window.messen) (0,Function)(k)(); return messen(document.querySelector('#ck svg'),W,H); },[messen,W,H]).catch(x=>({err:String(x).slice(0,200)})); e.html.meld=hm.filter(x=>!/Content Security|Refused/.test(x));
+      for(const k in e){ const r=e[k], wo=`${id} ${k} ${W}×${H}:`; if(r.err) { F(wo,r.err); continue; } if(r.meld.length) F(wo,'Meldung',r.meld[0].slice(0,160)); if(r.nan) F(wo,'NaN im Bild'); if(!r.T.length&&H>200) F(wo,'kein Text'); if(r.sig!==e.vega.sig) F(wo,'Bild weicht von Vega ab:',abstand(r.sig,e.vega.sig)); }
+      if(bilder){ await p.locator('#c').screenshot({path:path.join(bilder,`${id}_${W}x${H}.png`)}); } }
+    await hp.close(); });
+}
+
+/* --- Randfälle --- */
+const LANG='Geschäftsbereich Süddeutschland und angrenzende Regionen mit sehr langem Namen';
+function faelle(id){ const o=demo(id), fl=CKD.felder(id,o), basis=CKD.beispiel(id,o), num=fl.filter(f=>f.typ==='numeric').map(f=>f.name), txt=fl.filter(f=>f.typ==='text'&&f.rolle!=='id').map(f=>f.name), ab=fn=>basis.map((z,i)=>{ const q=Object.assign({},z); fn(q,i); return q; });
+  const viele=n=>Array.from({length:n},(_,i)=>{ const q=Object.assign({},basis[i%basis.length]); const k=fl.find(f=>f.rolle==='k'); if(k) q[k.name]='Pos '+(i+1); return q; }), A={
+    leer:[], eine:basis.slice(0,1), zwei:basis.slice(0,2), allesNull:ab(q=>num.forEach(n=>q[n]=null)), nullen:ab(q=>num.forEach(n=>q[n]=0)), ohneReferenz:ab(q=>fl.filter(f=>/^ref/.test(f.rolle)).forEach(f=>q[f.name]=null)), refLuecke:ab((q,i)=>{ if(i%2) fl.filter(f=>/^ref/.test(f.rolle)).forEach(f=>q[f.name]=null); }), acLuecke:ab((q,i)=>{ if(i%2) num.slice(0,1).forEach(n=>q[n]=null); }), refNull:ab((q,i)=>{ if(i%2) fl.filter(f=>/^ref/.test(f.rolle)).forEach(f=>q[f.name]=0); }),
+    negativ:ab(q=>num.forEach(n=>{ if(q[n]!==null) q[n]=-Math.abs(q[n]); })), gemischt:ab((q,i)=>num.forEach(n=>{ if(q[n]!==null&&i%3===1) q[n]=-q[n]; })), milliarden:ab(q=>num.forEach(n=>{ if(q[n]!==null) q[n]=q[n]*1.2345e8; })), winzig:ab(q=>num.forEach(n=>{ if(q[n]!==null) q[n]=q[n]/1e4; })), ausreisser:ab((q,i)=>num.slice(0,1).forEach(n=>{ if(q[n]!==null&&i===1) q[n]=q[n]*40; })),
+    lang:ab((q,i)=>txt.forEach(n=>q[n]=(String(q[n]).startsWith('=')?'=':'')+String(q[n]).replace('=','')+' '+LANG)), leerText:ab((q,i)=>{ if(i===1) txt.forEach(n=>q[n]=null); }), zeichen:ab((q,i)=>txt.forEach(n=>q[n]=q[n]+' <b>&"\'{}\\')), viele60:viele(60) };
+  if(fl.some(f=>f.rolle==='k')) A.viele400=viele(400); return A; }
+async function raender(b){
+  const GR=[[130,80],[320,200],[640,360],[420,760],[1280,720]], liste=ids.flatMap(id=>Object.entries(faelle(id)).map(([n,r])=>({id,n,r}))), spec={}; for(const id of ids){ spec[id]=CKD.vega(id,demo(id),libs.vegaLite,false); }
+  await parallel(b,liste,async(p,{id,n,r})=>{ for(const [W,H] of GR){ geprueft++; const e=await p.evaluate(([s,W,H,r])=>zeichne(s,W,H,r.map((z,i)=>Object.assign({__row__:i},z)),{}),[spec[id],W,H,r]), wo=`${id} [${n}] ${W}×${H}:`;
+      if(e.err){ F(wo,e.err); continue; } if(e.meld.length) F(wo,'Meldung',e.meld[0].slice(0,140)); if(e.nan) F(wo,'NaN im Bild'); if(e.cut.length) F(wo,'abgeschnitten:',e.cut.slice(0,3).join(' | ').slice(0,120)); if(e.ov.length) (W<200?hinweise:fehler).push(`${wo} überlappt (${e.ov.length}): ${e.ov.slice(0,3).join(' | ').slice(0,150)}`); if(e.klein<7.9) F(wo,'Schrift',e.klein); if(n==='leer'&&!e.T.some(t=>/Keine Daten/.test(t.s))) F(wo,'Hinweis auf leere Auswahl fehlt');
+      if(bilder&&W===640) await p.locator('#c').screenshot({path:path.join(bilder,`rand_${id}_${n}.png`)}); } },7);
+}
+
+/* --- Zahlen: Erwartung hier getrennt gerechnet, mit Dezimalkomma wie in den Beschriftungen --- */
+const de=(x,d,plus)=>{ const r=Math.abs(x)<0.5*10**-d?0:x, s=Math.abs(r).toFixed(d).split('.'); s[0]=s[0].replace(/\B(?=(\d{3})+$)/g,'.'); return (r<0?'−':plus&&r>0?'+':'')+s.join(','); };
+async function zahlen(b){
+  let saat=7; const z=(a,b)=>{ saat=(saat*16807)%2147483647; return Math.round(a+(b-a)*(saat/2147483647)); };
+  const pr=(v,r)=>r!==0&&v*r>=0?de((v-r)/Math.abs(r)*100,1,true)+'%':'n.a.', summe=(l,f)=>l.reduce((a,x)=>a+x[f],0);
+  const L=[]; const nimm=(id,o,rows,erw)=>L.push({id,o,rows,erw});
+  for(let r=0;r<4;r++){
+    const n=5+r, kat=Array.from({length:n},(_,i)=>({k:'K'+(i+1),ac:z(200,900),ref:z(200,900),ref2:z(200,900)}));
+    nimm('balken-varianz',{},kat.map(x=>({Kategorie:x.k,AC:x.ac,PL:x.ref,PY:x.ref2})),{werte:kat.map(x=>de(x.ac,0)),text:kat.flatMap(x=>[de(x.ac-x.ref,0,true)])});
+    nimm('tabelle',{},kat.map(x=>({Kategorie:x.k,AC:x.ac,PL:x.ref,PY:x.ref2})),{zahl_ac:kat.map(x=>de(x.ac,0)).concat(de(summe(kat,'ac'),0)),zahl_pl:kat.map(x=>de(x.ref,0)).concat(de(summe(kat,'ref'),0)),text:[de(summe(kat,'ac')-summe(kat,'ref'),0,true)]});
+    nimm('bruecke',{},kat.map(x=>({Kategorie:x.k,AC:x.ac,PL:x.ref})),{werte:[de(summe(kat,'ref'),0)].concat(kat.map(x=>de(x.ac-x.ref,0,true)),de(summe(kat,'ac'),0)+' ('+de(summe(kat,'ac')-summe(kat,'ref'),0,true)+')')});
+    const zeit=Array.from({length:12},(_,i)=>({k:'M'+(i+1),v:z(200,900),fc:i>8,ref:z(200,900),py:z(200,900)}));
+    nimm('saeulen-varianz',{},zeit.map(x=>({Periode:x.k,AC:x.fc?null:x.v,FC:x.fc?x.v:null,PL:x.ref,PY:x.py})),{werte:zeit.map(x=>de(x.v,0)),text:zeit.map(x=>de(x.v-x.ref,0,true))});
+    nimm('delta-prozent',{},zeit.map(x=>({Periode:x.k,AC:x.fc?null:x.v,FC:x.fc?x.v:null,PY:Math.round(x.v*(0.7+0.05*(x.v%9)))})),{prozent:zeit.map(x=>{ const y=Math.round(x.v*(0.7+0.05*(x.v%9))); return pr(x.v,y); })});
+    const lauf=zeit.reduce((a,x)=>a+x.v,0); nimm('z-diagramm',{},zeit.map(x=>({Periode:x.k,AC:x.fc?null:x.v,FC:x.fc?x.v:null,PY:x.py})),{text:[de(lauf,0),de(zeit[11].v,0)]});
+    const bew=[['=Start',5000]].concat(zeit.map(x=>[x.k,x.v-550])), ende=5000+zeit.reduce((a,x)=>a+x.v-550,0); nimm('wasserfall',{},bew.concat([['=Ende',null]]).map(([k,v])=>({Periode:k,AC:v,FC:null})),{text:['5.000',de(ende,0)]});
+    const u=z(5000,9000), m1=-z(1000,3000), p1=-z(500,1500), a1=-z(100,400); nimm('guv-wasserfall',{},[['Umsatz',u],['Material',m1],['=Rohertrag',null],['Personal',p1],['=EBITDA',null],['AfA',a1],['=EBIT',null]].map(([k,v])=>({Kategorie:k,AC:v})),{werte:[u,m1,u+m1,p1,u+m1+p1,a1,u+m1+p1+a1].map(x=>de(x,0))});
+    const g=['A','B','C'].flatMap(G=>['x','y','q'].slice(0,2+(r%2)).map(k=>({G,k,ac:z(200,900),ref:z(200,900)}))), je=G=>g.filter(x=>x.G===G);
+    nimm('tabelle-gruppen',{},g.map(x=>({Gruppe:x.G,Kategorie:x.k,AC:x.ac,PL:x.ref})),{zahl_ac:['A','B','C'].flatMap(G=>[de(summe(je(G),'ac'),0)].concat(je(G).map(x=>de(x.ac,0)))).concat(de(summe(g,'ac'),0))});
+    nimm('stapel-balken',{},g.map(x=>({Periode:x.G,Serie:x.k,AC:x.ac})),{summen:['A','B','C'].map(G=>de(summe(je(G),'ac'),0))});
+    nimm('kennzahlenbaum',{},g.map(x=>({Gruppe:x.G,Kategorie:x.k,AC:x.ac,PL:x.ref})),{text:[de(summe(g,'ac'),0),pr(summe(g,'ac'),summe(g,'ref'))].concat(['A','B','C'].map(G=>pr(summe(je(G),'ac'),summe(je(G),'ref'))))});
+    nimm('kpi',{},[{AC:kat[0].ac,PL:kat[0].ref,PY:kat[0].ref2}],{wert:[de(kat[0].ac,0)],text:[pr(kat[0].ac,kat[0].ref),pr(kat[0].ac,kat[0].ref2),de(kat[0].ac-kat[0].ref,0,true)]});
+    /* Restzeile: 40 Zeilen, Summe aller Beschriftungen bleibt die Gesamtsumme */
+    const lang=Array.from({length:40},(_,i)=>({k:'P'+i,ac:z(200,900),ref:z(200,900)})); nimm('balken',{referenz:'PL'},lang.map(x=>({Kategorie:x.k,AC:x.ac,PL:x.ref})),{gesamt:summe(lang,'ac')});
+    nimm('pareto',{},kat.map(x=>({Kategorie:x.k,AC:x.ac})),{werte:kat.map(x=>x.ac).sort((a,b)=>b-a).map(x=>de(x,0)),anteil:(()=>{ let k=0; const s=summe(kat,'ac'); return kat.map(x=>x.ac).sort((a,b)=>b-a).map(x=>Math.round((k+=x)/s*100-1e-9)+'%'); })()});
+  }
+  await parallel(b,L.filter(x=>ids.includes(x.id)),async(p,{id,o,rows,erw})=>{ geprueft++; const e=await p.evaluate(([s])=>zeichne(s,1280,720,null,{}),[CKD.vega(id,Object.assign({nachkomma:0,einheit:1},o,id==='delta-prozent'||id==='kpi'||id==='kennzahlenbaum'?{}:{}),libs.vegaLite,rows)]); if(e.err) return F(id,'Zahlen:',e.err);
+    const n=x=>x.replace(/\s+/g,' ').replace(/-/g,'−'), nach=k=>e.T.slice().sort((a,b)=>id==='pareto'?a.t-b.t:0).filter(t=>t.n===k||t.n.replace(/_\d+$/,'')===k).map(t=>n(t.s));
+    for(const k in erw){ if(k==='gesamt'){ const s=nach('werte').map(t=>+t.replace(/\./g,'').replace('−','-')).reduce((a,x)=>a+x,0); if(s!==erw.gesamt) F(id,'Restzeile: Summe',s,'statt',erw.gesamt); }
+      else if(k==='text'){ const alle=e.T.map(t=>n(t.s)); for(const t of erw.text) if(!alle.includes(t)) F(id,'Zahl fehlt:',t,'in',alle.slice(3,40).join(' ')); }
+      else if(k==='prozent'){ const alle=e.T.map(t=>n(t.s)).filter(t=>/%$|n\.a\./.test(t)&&!/Δ/.test(t)); if(JSON.stringify(alle)!==JSON.stringify(erw.prozent)) F(id,'Prozent',alle.join(' '),'statt',erw.prozent.join(' ')); }
+      else if(JSON.stringify(nach(k))!==JSON.stringify(erw[k])) F(id,k+':',nach(k).join(' '),'statt',erw[k].join(' ')); } });
+}
+
+(async()=>{ const t0=Date.now(); if(soll('schema')) schema();
+  if(['formate','raender','zahlen'].some(soll)){ const b=await playwright().chromium.launch(); if(soll('zahlen')) await zahlen(b); if(soll('formate')) await formate(b); if(soll('raender')) await raender(b); await b.close(); }
+  if(process.argv.includes('--alle-hinweise')) hinweise.forEach(x=>console.log('  Hinweis',x)); fehler.forEach(x=>console.log('  FEHLER',x));
+  console.log(`${teil.join(', ')||'alles'}: ${geprueft} Prüfungen, ${fehler.length} Fehler, ${hinweise.length} Hinweise, ${((Date.now()-t0)/1000).toFixed(0)} s`); process.exit(fehler.length?1:0); })();
