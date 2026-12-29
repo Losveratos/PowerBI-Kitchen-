@@ -127,6 +127,7 @@ function slope(c,o){
   c.schrift({name:'wert_referenz', align:'right', x:'datum._xl-ckF*0.7', y:'datum._pl', text:'datum._tl', wenn:'(datum._jl-1) % datum._kk === 0'}); c.schrift({name:'wert_ist', align:'left', x:'datum._xr+ckF*0.7', y:'datum._pr', text:'datum._tr', wenn:'(datum._jr-1) % datum._kk === 0', breite:'width*0.42'});
   c.schrift({name:'prozent', align:'right', x:'width-ckP', y:'datum._pr', text:c.fP('datum._p',undefined,true), farbe:far, wenn:'width > ckF*30 && (datum._jr-1) % datum._kk === 0'});
   c.schrift({...eins, name:'kopf', x:'datum._xl', y:'ckO+ckF*0.6', text:lit(ref), farbe:F.leise}); c.schrift({...eins, name:'kopf', x:'datum._xr', y:'ckO+ckF*0.6', text:lit('AC'), farbe:F.leise});
+  c.decke({wenn:'datum._i === 1', tip:false, x:'0', x2:'width', y:'ckO', y2:'ckO+ckF*1.2'});
 }
 CKD.typ('slope',{gruppe:'struktur', name:{de:'Vorher-Nachher',en:'Slope chart'}, info:{de:'Referenz links, Ist rechts, je Kategorie eine Linie. Beschriftungen weichen einander aus.',en:'Reference left, actual right, one line per category. Labels avoid each other.'}, vorgabe:{referenz:'PY'},
   felder:CKD.struktur.strukturFelder, beispiel:o=>CKD.TYPEN.balken.beispiel(o), titel:T(U[0],U[1],o=>'2026 AC, '+o.referenz), bau:slope});

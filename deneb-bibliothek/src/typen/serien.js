@@ -128,6 +128,7 @@ function sparktabelle(c,o){
   c.schrift({name:'kopf',...k, align:'left', x:'datum._X0', text:`length(datum._k) > 0 ? ${lit(o.sprache==='en'?'Trend':'Verlauf')}+(!ckGleicheSkala && datum._iw > ckF*12 ? ${lit(', '+c.t.jeZeile)} : '')+(datum._weg > 0 ? '  (+ '+datum._weg+')' : '') : ''`}); c.schrift({name:'kopf',...k, align:'right', x:'datum._X0+datum._iw+datum._c1', text:lit(c.t.summe)});
   c.schrift({name:'kopf',...k, wenn:k.wenn+' && datum._c2 > 0', align:'right', x:'datum._X0+datum._iw+datum._c1+datum._c2', text:lit('Δ'+ref)}); c.schrift({name:'kopf',...k, align:'right', x:'width-ckP', text:lit('Δ'+ref+' %')});
   c.legende=['AC'].concat(c.hat('fc')?['FC']:[]);
+  c.decke({wenn:k.wenn, tip:false, x:'0', x2:'width', y:'ckO', y2:'ckO+ckF*1.5'});
 }
 const Q=['Q1','Q2','Q3','Q4'], SER=[['Messer & Bretter',[42,45,47,52],[39,41,44,46]],['Töpfe',[33,35,34,40],[34,36,38,43]],['Pfannen',[30,31,33,34],[28,30,29,31]],['Kleingeräte',[21,24,25,27],[24,25,27,28]],['Textilien',[12,13,13,14],[13,14,13,15]]];
 const stapelDaten=()=>Q.flatMap((k,i)=>SER.map(([s,a])=>({k,s,ac:a[i]})));

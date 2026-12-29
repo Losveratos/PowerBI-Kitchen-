@@ -130,9 +130,9 @@ async function regeln(b){
   /* Auswahl: Summe bleibt kräftig, abgewählte Zeile blass; Klickflächen ohne Zeilenkennung */
   const kat=[['A',900,800],['B',500,600],['C',300,280],['D',200,210]].map(([Kategorie,AC,PL],i)=>({Kategorie,AC,PL,PY:PL-10,__selected__:i===1?'on':'off',__row__:i}));
   nimm('Summe nicht blass','tabelle',{},kat,640,360,e=>{ const z=Object.fromEntries(I(e,'zeilen').map(x=>[x.t,x.o])); return z.Summe===1&&z.B===1&&z.A===0.3; });
-  nimm('Summe ohne Zeilenkennung','tabelle',{},kat,640,360,e=>{ const a=I(e,'auswahl'); return a.length===1&&!('__row__' in a[0].d)&&!('Kategorie' in a[0].d); });
+  nimm('Summe ohne Zeilenkennung','tabelle',{},kat,640,360,e=>{ const a=I(e,'auswahl'); return a.length===2&&a.every(x=>!('__row__' in x.d)&&!('Kategorie' in x.d)); });
   const gr=kat.map((x,i)=>Object.assign({},x,{Gruppe:i<2?'G1':'G2',__selected__:i<2?'on':'off'}));
-  nimm('Gruppe wählt ihre Zeilen','tabelle-gruppen',{},gr,640,360,e=>{ const a=I(e,'auswahl').map(x=>x.d.Gruppe), z=Object.fromEntries(I(e,'zeilen').map(x=>[x.t,x.o])); return a.filter(Boolean).sort().join()==='G1,G2'&&a.length===3&&z.G1===1&&z.G2===0.3&&z.Summe===1; });
+  nimm('Gruppe wählt ihre Zeilen','tabelle-gruppen',{},gr,640,360,e=>{ const a=I(e,'auswahl').map(x=>x.d.Gruppe), z=Object.fromEntries(I(e,'zeilen').map(x=>[x.t,x.o])); return a.filter(Boolean).sort().join()==='G1,G2'&&a.length===4&&z.G1===1&&z.G2===0.3&&z.Summe===1; });
   nimm('KPI nie blass','kpi',{},kat.map(x=>Object.assign({},x,{__selected__:'off'})),400,240,e=>I(e,'wert').every(x=>x.o===1&&!('__row__' in x.d))&&hat(e,'1.900'));
   nimm('Brücke: Start und Ende kräftig','bruecke',{},kat,640,360,e=>{ const z=Object.fromEntries(I(e,'zeilen').map(x=>[x.t,x.o])); return z.PL===1&&z.AC===1&&z.A===0.3; });
   /* gleitende Summe */

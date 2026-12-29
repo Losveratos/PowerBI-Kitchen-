@@ -78,12 +78,13 @@ function zeilen(c,o,b){
   c.calc('_off','datum._rest ? datum._zoff : datum._off').calc('_ber','datum._rest || datum._e !== 1').calc('_q','datum._i');
   c.calc('_fett',`datum._su || datum._e === 2${b.gruppe||b.bruecke?' || datum._e === 0':''}`);
   c.calc('_rh','min(datum._H/datum._n, ckF*6.5)').calc('_y','ckO+datum._kopfH+(datum._i-0.5)*datum._rh').calc('_bh','datum._rh*0.66');
-  c.calc('_kl',`length(datum._k)*(datum._fett ? 1.08 : 1)${b.gruppe?'+(datum._e === 1 ? 1.8 : 0)':''}`);
+  c.calc('_kl',`length(datum._k)*(datum._fett ? 1.08 : 1)+(datum._fett ? 1.2 : 0)${b.gruppe?'+(datum._e === 1 ? 1.8 : 0)':''}`);
   abw(c);
 }
 /* Klicks auf gerechnete Zeilen: Gruppen wählen ihre Zeilen, Summen und Übrige heben die Auswahl auf */
 function klick(c,b){
   const f={x:'0',x2:'width',y:'datum._y-datum._rh/2',y2:'datum._y+datum._rh/2'};
+  c.decke({wenn:'datum._i === 1 && datum._kopfH > 0', tip:false, x:'0', x2:'width', y:'ckO', y2:'ckO+datum._kopfH'});   /* Spaltenköpfe */
   if(b&&b.gruppe) c.decke({...f,wenn:'datum._e === 0 && !datum._rest',rolle:'g'});
   c.decke({...f,wenn:b&&b.gruppe?'datum._ber && (datum._e !== 0 || datum._rest)':'datum._ber'});
 }

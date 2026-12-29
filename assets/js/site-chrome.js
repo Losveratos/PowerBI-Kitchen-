@@ -74,6 +74,7 @@
       ['fabscan', 'fabscan.html']
     ]],
     ['Weitere Werkzeuge', [
+      ['Deneb-Bibliothek', 'deneb-bibliothek.html'],
       ['Chart-Builder', 'business-chart-builder.html'],
       ['P&L-Treiberbaum', 'pnl-treiberbaum-demo.html'],
       ['Visual-Standards-Rechner', 'visual-standards-rechner.html'],
@@ -89,7 +90,7 @@
   var FOOTER = [
     ['Folgen', [['Alle Folgen', 'folgen.html#folgen'], ['Start hier', 'start-hier.html'], ['Suche', 'folgen.html#suche'], ['Library', 'wissensgraph/']]],
     ['Lernen', LERNEN.map(function (l) { return [l[0], l[1]]; })],
-    ['Werkzeuge', [['Fabric-App-Werkzeugkette', 'fabric-app-werkzeugkette.html'], ['MockupKitchen', 'mockup-kitchen.html'], ['dwg cli', 'dwg-cli.html'], ['fabscan', 'fabscan.html'], ['Chart-Builder', 'business-chart-builder.html'], ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'], ['P&L-Visual', 'pnl-schnellstart.html'], ['Visual-Standards-Rechner', 'visual-standards-rechner.html'], ['Alle Werkzeuge', 'beitraege.html#werkzeuge']]],
+    ['Werkzeuge', [['Fabric-App-Werkzeugkette', 'fabric-app-werkzeugkette.html'], ['MockupKitchen', 'mockup-kitchen.html'], ['dwg cli', 'dwg-cli.html'], ['fabscan', 'fabscan.html'], ['Deneb-Bibliothek', 'deneb-bibliothek.html'], ['Chart-Builder', 'business-chart-builder.html'], ['ChartKitchen Visual', 'chartkitchen-schnellstart.html'], ['P&L-Visual', 'pnl-schnellstart.html'], ['Visual-Standards-Rechner', 'visual-standards-rechner.html'], ['Alle Werkzeuge', 'beitraege.html#werkzeuge']]],
     ['Beiträge', [['Alle Beiträge', 'beitraege.html'], ['Posts', 'beitraege.html#posts'], ['Visual Stories', 'beitraege.html#stories'], ['Whitepaper', 'beitraege.html#whitepaper'], ['Talks', 'beitraege.html#talks'], ['Doku und Anleitungen', 'dokumentation.html'], ['Blog', 'blog/']]],
     ['Event-Rückblick', [['Agenda 2026', 'daten-wg-agenda.html'], ['Sponsoren', 'daten-wg-sponsoren.html'], ['Spiel', 'daten-wg-game.html']]],
     ['Abonnieren', [['YouTube', 'https://www.youtube.com/@Daten-WG'], ['Spotify', 'https://podcasters.spotify.com/pod/show/daten-wg'], ['LinkedIn', 'https://de.linkedin.com/in/michael-tenner-5b885970'], ['Skool-Community', 'https://www.skool.com/daten-wg-3203/about'], ['daten-wg.com', 'https://daten-wg.com']]],
@@ -107,6 +108,7 @@
   var TOOLS_EN = [
     ['Fabric App toolchain', 'fabric-app-werkzeugkette_en.html', 'Every tool from sketch to app at a glance'],
     ['MockupKitchen', 'mockup-kitchen.html', 'Sketch Power BI pages · EN switch top right'],
+    ['Deneb library', 'deneb-bibliothek.html?lang=en', 'Ready-made business charts for Deneb, Vega-Lite, Vega and HTML'],
     ['Business Chart Builder', 'business-chart-builder.html', 'Business charts with Deneb export'],
     ['Visual Standards Calculator', 'visual-standards-rechner.html?lang=en', 'What do IBCS standards cost?'],
     ['fabscan', 'fabscan_en.html', 'Governance checks for Fabric Apps'],

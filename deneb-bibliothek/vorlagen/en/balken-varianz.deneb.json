@@ -477,7 +477,7 @@
    "as": "_bh"
   },
   {
-   "calculate": "length(datum._k_v3)*(datum._fett ? 1.08 : 1)",
+   "calculate": "length(datum._k_v3)*(datum._fett ? 1.08 : 1)+(datum._fett ? 1.2 : 0)",
    "as": "_kl"
   },
   {
@@ -1985,6 +1985,74 @@
   {
    "transform": [
     {
+     "filter": "datum._i_v2 === 1 && datum._kopfH > 0"
+    },
+    {
+     "calculate": "0",
+     "as": "_cx"
+    },
+    {
+     "calculate": "width",
+     "as": "_cx2"
+    },
+    {
+     "calculate": "ckO",
+     "as": "_cy"
+    },
+    {
+     "calculate": "ckO+datum._kopfH",
+     "as": "_cy2"
+    },
+    {
+     "aggregate": [
+      {
+       "op": "count",
+       "as": "_cz"
+      }
+     ],
+     "groupby": [
+      "_cx",
+      "_cx2",
+      "_cy",
+      "_cy2"
+     ]
+    }
+   ],
+   "mark": {
+    "type": "rect",
+    "clip": true,
+    "tooltip": null
+   },
+   "encoding": {
+    "x": {
+     "value": {
+      "expr": "datum._cx"
+     }
+    },
+    "x2": {
+     "value": {
+      "expr": "datum._cx2"
+     }
+    },
+    "y": {
+     "value": {
+      "expr": "datum._cy"
+     }
+    },
+    "y2": {
+     "value": {
+      "expr": "datum._cy2"
+     }
+    },
+    "fill": {
+     "value": "transparent"
+    }
+   },
+   "name": "auswahl"
+  },
+  {
+   "transform": [
+    {
      "filter": "datum._ber"
     },
     {
@@ -2085,7 +2153,7 @@
      }
     ]
    },
-   "name": "auswahl"
+   "name": "auswahl_2"
   },
   {
    "data": {
